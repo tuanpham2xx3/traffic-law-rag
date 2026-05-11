@@ -35,6 +35,9 @@ todos:
   - id: glossary-abbrev
     content: "Bảng glossary (viết tắt ↔ đầy đủ): ingest nhẹ hoặc file tham chiếu + optional query expansion"
     status: pending
+  - id: raw-laws-rename
+    content: "Đồng bộ tên file data/laws/raw theo doc_id + suffix phụ lục (đã thực hiện; xem mục 6b)"
+    status: completed
 isProject: false
 ---
 
@@ -376,6 +379,78 @@ Mở rộng v2 theo topic: `vehicle_registration_plates` (thêm `ND-156-2024`, `
 4. **Kiểm tra phiên bản:** chỉ ingest bản **còn hiệu lực** và lưu `version_date` trong metadata.
 5. **Glossary:** duy trì bảng viết tắt (mục 4b), mở rộng khi gặp thuật ngữ mới trong NĐ/TT; tích hợp prompt hoặc lookup tùy kiến trúc agent.
 6. **Chốt hướng triển khai:** theo mục 5b (router + engines, location-first, rule-calculator, corpus v1) trước khi bắt đầu code.
+
+---
+
+## 6b. Đặt tên file raw `data/laws/raw` (đồng bộ `doc_id`)
+
+**Quy ước đã chốt với bạn:**
+
+- Tên file văn bản chính: **`{doc_id}.pdf`** (vd `ND-168-2024.pdf`, `TT-53-2024-BGTVT.pdf`).
+- Phụ lục / kèm / biểu mẫu: **cùng thư mục văn bản mẹ** (hoặc thư mục con `…__phu_luc`), dùng suffix `__...` (vd `TT-51-2024-BGTVT__kem.pdf`).
+- Phụ lục đánh số: **`__pl1`**, **`__pl2`**, … (**không** padding số 0). Nhiều file kèm tách riêng: **`__kem1`**, **`__kem2`** (cùng một thông tư).
+- Luật / thông tư **nhiều phần** (cùng `doc_id`): suffix **`__phan1`**, **`__phan2`** (đồng bộ với `TT-41-2024-BGTVT__phan1|phan2`); ví dụ `LAW-TTATGTDB-2024__phan1.pdf`, `LAW-TTATGTDB-2024__phan2.pdf`.
+- Ba thư mục **`pl-53-bgtvt`**, **`pl-54-bgtvt`**, **`pl-55-bgtvt`**: là **phụ lục của Thông tư 53 / 54 / 55** năm 2024 BGTVT — map `doc_id` tương ứng `TT-53-2024-BGTVT`, `TT-54-2024-BGTVT`, `TT-55-2024-BGTVT`.
+
+**Thư mục:** đã đổi `pl-53-bgtvt` → `TT-53-2024-BGTVT__phu_luc` (và tương tự 54/55) trong `LAW-TTATGTDB-2024_bundle`.
+
+### 6b.1 Đổi tên đề xuất — `pl-53-bgtvt/` → phụ lục `TT-53-2024-BGTVT`
+
+| Tên hiện tại | Tên đề xuất |
+|--------------|-------------|
+| `pl1nhomchonguoiden8.pdf` | `TT-53-2024-BGTVT__pl1.pdf` |
+| `pl2nhomotochonguoitren8.pdf` | `TT-53-2024-BGTVT__pl2.pdf` |
+| `pl3nhomotochonguoichuyendung.pdf` | `TT-53-2024-BGTVT__pl3.pdf` |
+| `pl4nhomototaithongdung.pdf` | `TT-53-2024-BGTVT__pl4.pdf` |
+| `pl5nhomototaichuyendung.pdf` | `TT-53-2024-BGTVT__pl5.pdf` |
+| `pl6nhomotochuyendung.pdf` | `TT-53-2024-BGTVT__pl6.pdf` |
+| `pl7romooc.pdf` | `TT-53-2024-BGTVT__pl7.pdf` |
+| `pl8somi.pdf` | `TT-53-2024-BGTVT__pl8.pdf` |
+| `pl9xmcd1.pdf` | `TT-53-2024-BGTVT__pl9.pdf` |
+| `pl10xmcd5.pdf` | `TT-53-2024-BGTVT__pl10.pdf` |
+| `pl11xacdinhdientichpickupvan.pdf` | `TT-53-2024-BGTVT__pl11.pdf` |
+
+*(Số thứ tự phụ lục: `__pl1`…`__pl11` — không padding số 0; có thể thêm slug mô tả sau số nếu cần tra tay, ví dụ `__pl1_nhom_chua_ngoai_den8`.)*
+
+### 6b.2 Đổi tên đề xuất — `pl-54-bgtvt/` → phụ lục `TT-54-2024-BGTVT`
+
+Ánh xạ theo số thứ tự ở đầu tên file gốc (`1.`…`21.`):
+
+| Tên hiện tại (rút gọn) | Tên đề xuất |
+|------------------------|-------------|
+| `1.phuluci-...pdf` | `TT-54-2024-BGTVT__pl1.pdf` |
+| `2.phulucii-...pdf` | `TT-54-2024-BGTVT__pl2.pdf` |
+| … | … |
+| `21.phulucxxi-...pdf` | `TT-54-2024-BGTVT__pl21.pdf` |
+
+*(Đủ 21 file như listing; khi thực hiện rename nên dùng script theo thứ tự số để tránh nhầm.)*
+
+### 6b.3 Đổi tên đề xuất — `pl-55-bgtvt/` → phụ lục `TT-55-2024-BGTVT`
+
+Ánh xạ theo số thứ tự ở đầu tên (`1-`…`16-`):
+
+| Tên hiện tại (rút gọn) | Tên đề xuất |
+|------------------------|-------------|
+| `1-phuluci-...pdf` | `TT-55-2024-BGTVT__pl1.pdf` |
+| … | … |
+| `16-phulucxvi-...pdf` | `TT-55-2024-BGTVT__pl16.pdf` |
+
+### 6b.4 `TT-41-2024-BGTVT` — hai file (đã chốt: **phan1 / phan2**)
+
+Trong `data/laws/raw/LAW-DUONGBO-2024_bundle/` có **hai PDF** cùng thông tư 41/2024/TT-BGTVT; bạn xác nhận đó là **hai phần** của cùng văn bản, đặt suffix **`phan1`**, **`phan2`** (đã đặt tên `TT-41-2024-BGTVT__phan1|phan2.pdf`).
+
+| Tên hiện tại | Tên đề xuất |
+|--------------|-------------|
+| `2024_1355 + 1356_41-2024-TT-BGTVT.pdf` | `TT-41-2024-BGTVT__phan1.pdf` |
+| `2024_1357 + 1358_41-2024-TT-BGTVT.pdf` | `TT-41-2024-BGTVT__phan2.pdf` |
+
+### 6b.5 Đã thực hiện trên đĩa (2026-05-11)
+
+- **Thư mục gốc:** `luat_duong_bo_2024` → `LAW-DUONGBO-2024_bundle`; `luat_trat_tu_an_toan_giao_thong_db_2024` → `LAW-TTATGTDB-2024_bundle`; `165-nd-cp-dung-chung` → `ND-165-2024`.
+- **Luật TTATGTĐB hai tập PDF:** `LAW-TTATGTDB-2024__tap1|tap2.pdf` → `LAW-TTATGTDB-2024__phan1|phan2.pdf` (cùng quy ước **phan** với TT 41). Nội dung: `__phan1` = **Các quy định chung**; `__phan2` = **Quy tắc giao thông đường bộ** (xem `docs/data.md`).
+- **Phụ lục TT:** thư mục `TT-53|54|55-2024-BGTVT__phu_luc` — file `…__pl1`…`__pl11` (TT 53), `…__pl1`…`__pl21` (TT 54), `…__pl1`…`__pl16` (TT 55), **không** padding số 0.
+- **TT 50:** một file thân TT `TT-50-2024-BGTVT.pdf` (không dùng `__phan1`); kèm `TT-50-2024-BGTVT__kem1.pdf`, `TT-50-2024-BGTVT__kem2.pdf` (thay cho `__kem11` / `__kem12`).
+- **QCVN kèm TT 56:** thư mục `56-bgtvt-qcvn` → `TT-56-2024-BGTVT__qcvn`; mỗi file đổi thành `TT-56-2024-BGTVT__qcvn_<tên_gốc_không_pdf>.pdf` để giữ vết nguồn cho đến khi map được số QCVN chính thức trong metadata ingest.
 
 ---
 
