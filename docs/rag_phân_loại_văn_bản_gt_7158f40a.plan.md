@@ -18,8 +18,8 @@ todos:
     content: Định schema metadata chunk (doc_id, Điều, topics, audience, effective_date)
     status: pending
   - id: corpus-core-v1
-    content: "Chốt corpus lõi v1 (6–12 văn bản) + tiêu chí mở rộng v2 theo topic"
-    status: pending
+    content: "Chốt corpus lõi v1 (6–12 văn bản) + tiêu chí mở rộng v2 theo topic — xem docs/traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md"
+    status: completed
   - id: router-specialized-engines
     content: "Thiết kế router + specialized engines (penalty/rules/procedures/registry/technical) + schema output chung"
     status: pending

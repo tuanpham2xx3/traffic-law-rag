@@ -11,13 +11,13 @@ Tài liệu này rút ra checklist triển khai cho dự án **Traffic-RAG** hi�
 
 ## 1) Chốt phạm vi sản phẩm và corpus lõi v1
 
-- [ ] **Xác định “core v1”** (6–12 văn bản) theo 4 nhóm câu hỏi phổ biến:
-  - **Penalty/points**: ít nhất `ND-168-2024` + luật gốc liên quan
-  - **Rules-of-road**: ví dụ `TT-38-2024-BGTVT`, `TT-51-2024-BGTVT`
-  - **Registry/plates**: ví dụ `TT-79-2024-BCA`
-  - **Inspection/procedures**: ví dụ `TT-47-2024-BGTVT`
-- [ ] Định nghĩa rõ **in-scope/out-of-scope** và policy **refusal** (đúng tinh thần §1.1 báo cáo: “thà từ chối còn hơn bịa”).
-- [ ] Chốt **niên độ** và **trạng thái hiệu lực** (metadata `status`, `effective_date`, `version_date`) để tránh trích văn bản cũ.
+- [x] **Xác định “core v1”** (6–12 văn bản) theo 4 nhóm câu hỏi phổ biến — **đã chốt 10 `doc_id`** trong [traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md](traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md):
+  - **Penalty/points**: `ND-168-2024` + nền `LAW-TTATGTDB-2024`, `LAW-DUONGBO-2024`; bổ trợ `TT-73-2024-BCA`
+  - **Rules-of-road**: `TT-38-2024-BGTVT`, `TT-51-2024-BGTVT` (+ `__kem`)
+  - **Registry/plates**: `TT-79-2024-BCA`
+  - **Inspection/procedures**: `TT-47-2024-BGTVT`; thêm `TT-35-2024-BGTVT` (GPLX), `TT-72-2024-BCA` (TNGT + biểu mẫu)
+- [x] Định nghĩa rõ **in-scope/out-of-scope** và policy **refusal** — xem cùng file trên (mục 2).
+- [x] Chốt **niên độ** và **trạng thái hiệu lực** (metadata `status`, `effective_date`, `version_date`) — xem cùng file (mục 3).
 
 ---
 
@@ -25,13 +25,15 @@ Tài liệu này rút ra checklist triển khai cho dự án **Traffic-RAG** hi�
 
 Đúc kết từ §2 báo cáo: pipeline offline, idempotent, dùng `pdfplumber`, xử lý bảng và nhiễu PDF rất kỹ.
 
-- [ ] Xây dựng pipeline ingest **offline + idempotent** (chạy lại được khi thêm văn bản).
-- [ ] Chuẩn hoá đầu ra ở mức **Markdown sạch** (giữ cấu trúc Chương/Điều/Khoản/Điểm).
-- [ ] Xử lý **bảng** để tránh duplicate:
+**Triển khai trong repo:** package `ingestion/` (`py -m ingestion`), manifest [data/laws/corpus_v1_manifest.yaml](../data/laws/corpus_v1_manifest.yaml), hướng dẫn [README.md](../README.md); pytest `tests/test_ingestion_unit.py`.
+
+- [x] Xây dựng pipeline ingest **offline + idempotent** (chạy lại được khi thêm văn bản).
+- [x] Chuẩn hoá đầu ra ở mức **Markdown sạch** (giữ cấu trúc Chương/Điều/Khoản/Điểm).
+- [x] Xử lý **bảng** để tránh duplicate:
   - lọc text “trong bbox bảng”
   - render bảng riêng thành Markdown table
-- [ ] Chuẩn hoá Unicode (NFC), loại header/footer/page number, merge dòng gãy câu (line-merge có điều kiện).
-- [ ] Output mỗi văn bản có:
+- [x] Chuẩn hoá Unicode (NFC), loại header/footer/page number, merge dòng gãy câu (line-merge có điều kiện).
+- [x] Output mỗi văn bản có:
   - `official_symbol` (vd `168/2024/NĐ-CP`)
   - `title`
   - `issuer`

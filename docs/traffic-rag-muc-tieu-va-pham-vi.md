@@ -73,4 +73,5 @@
 ## Liên kết tài liệu nội bộ
 
 - [data.md](data.md) — danh mục văn bản 2024.
+- [traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md](traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md) — **Giai đoạn 1:** mục tiêu đã chốt, in/out-of-scope, refusal, metadata niên độ, **corpus lõi v1** (10 `doc_id`).
 - [rag_phân_loại_văn_bản_gt_7158f40a.plan.md](rag_phân_loại_văn_bản_gt_7158f40a.plan.md) — phân loại `doc_id`, `doc_role`, metadata chunk, glossary, NĐ 165 hai tầng danh mục / một ingest.
