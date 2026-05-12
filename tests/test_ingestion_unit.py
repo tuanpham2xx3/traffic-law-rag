@@ -3,10 +3,21 @@
 from ingestion.bbox import point_inside_bbox, word_center_inside_any_table
 from ingestion.clean import clean_text, format_headings, merge_lines
 from ingestion.extract import escape_md_cell, table_to_markdown
+from ingestion.tables import (
+    flatten_hierarchical_header,
+    is_likely_real_table,
+    table_to_facts,
+)
 
 _DIEU_1 = "\u0110i\u1ec1u 1. Ph\u1ea1m vi \u0111i\u1ec1u ch\u1ec9nh"
 _HANH_VI = "H\xe0nh vi"
 _MUC_PHAT = "M\u1ee9c ph\u1ea1t"
+_LOAI_XE = "Lo\u1ea1i xe c\u01a1 gi\u1edbi"
+_TOC_DO = "T\u1ed1c \u0111\u1ed9 (km/h)"
+_DUONG_DOI = "\u0110\u01b0\u1eddng \u0111\xf4i"
+_DUONG_HAI = "\u0110\u01b0\u1eddng hai chi\u1ec1u"
+_XE_BUYT = "Xe bu\xfdt"
+_BANG_2 = "B\u1ea3ng 2"
 
 
 def test_point_inside_bbox():
@@ -49,3 +60,98 @@ def test_clean_text_nfc_and_dots():
     raw = "Tieu de\n.........\nNoi dung"
     out = clean_text(raw)
     assert "[C\u1ea7n \u0111i\u1ec1n th\xf4ng tin]" in out
+
+
+def test_flatten_hierarchical_header_merges_two_rows():
+    # row 0 has empty cell in col 2 (top spans cols 1-2); row 1 gives sub-headers.
+    rows = [
+        [_LOAI_XE, _TOC_DO, None],
+        [None, _DUONG_DOI, _DUONG_HAI],
+        [_XE_BUYT, "70", "60"],
+    ]
+    flat, n = flatten_hierarchical_header(rows)
+    assert n == 2
+    assert len(flat) == 2
+    header = flat[0]
+    assert len(header) == 3
+    assert _LOAI_XE in header[0]
+    assert _TOC_DO in header[1] and _DUONG_DOI in header[1]
+    assert _TOC_DO in header[2] and _DUONG_HAI in header[2]
+    assert flat[1] == [_XE_BUYT, "70", "60"]
+
+
+def test_flatten_hierarchical_header_no_op_when_flat():
+    rows = [["A", "B"], ["1", "2"]]
+    flat, n = flatten_hierarchical_header(rows)
+    assert n == 1
+    assert flat == [["A", "B"], ["1", "2"]]
+
+
+def test_is_likely_real_table_rejects_paragraph_mistake():
+    # Simulates the Chuong III gibberish: 26-column "table" with mostly empty
+    # cells, mid-word fragments and sparse-space tokens. Matches the actual
+    # broken output in TT-38-2024-BGTVT lines 118-124.
+    rows = [
+        ["i\u1ec7u l\u1ef1c th", "i h\xe0n"],
+        ["", "", "\u01b0 n\xe0y c\xf3", "hi\u1ec7u l", "\u1ef1c k\u1ec3", "t\u1eeb",
+         "ng\xe0y", "", "", "", "", "01 t", "", "h\xe1ng", "", "01", "n\u0103m",
+         "", "202", "5 v\xe0", "thay", "", "", "", "th\u1ebf", ""],
+        ["Th\xf4ng", "t\u01b0 s\u1ed1 31/", "2019/TT-BGT", "hi\u1ec7u l", "VT n",
+         "g\xe0y", "29", "", "", "th\xe1ng", "", "01 t", "", "8", "n\u0103",
+         "m 2", "019", "", "c\u1ee7a B", "\u1ed9 tr\u01b0\u1edfng", "thay",
+         "", "", "", "B\u1ed9", ""],
+        ["Giao t", "h\xf4ng v\u1eadn", "t\u1ea3i quy \u0111\u1ecb", "nh v\u1ec1",
+         "t\u1ed1c \u0111", "\u1ed9 v", "\xe0", "kho\u1ea3ng", "", "th\xe1ng",
+         "", "01 t", "b\u1ed9", ", thay", "n\u0103", "th", "\u1ebf", "\u0110i\u1ec1u 15",
+         "c\u1ee7a x", "Th\xf4ng", "gi\u1edbi,", "", "t\u01b0", "", "B\u1ed9", "s\u1ed1"],
+    ]
+    ok, reason = is_likely_real_table(rows)
+    assert ok is False
+    assert reason
+
+
+def test_is_likely_real_table_accepts_normal():
+    # Bang 3 shape: 2-col table of speed vs safe distance.
+    rows = [
+        ["T\u1ed1c \u0111\u1ed9 (V km/h)", "Kho\u1ea3ng c\xe1ch an to\xe0n (m)"],
+        ["V = 60", "35"],
+        ["60 < V <= 80", "55"],
+        ["80 < V <= 100", "70"],
+        ["100 < V <= 120", "100"],
+    ]
+    ok, reason = is_likely_real_table(rows)
+    assert ok is True
+    assert reason == ""
+
+
+def test_table_to_markdown_with_caption_and_facts():
+    rows = [
+        [_LOAI_XE, _TOC_DO, None],
+        [None, _DUONG_DOI, _DUONG_HAI],
+        [_XE_BUYT, "70", "60"],
+        ["\xd4 t\xf4 t\u1ea3i", "80", "70"],
+    ]
+    md = table_to_markdown(rows, caption=_BANG_2)
+    assert md.startswith(f"**{_BANG_2}**\n")
+    # Header line should contain both top and sub for cols 1 and 2.
+    header_line = md.splitlines()[1]
+    assert _TOC_DO in header_line
+    assert _DUONG_DOI in header_line
+    assert _DUONG_HAI in header_line
+    # Data rows pass through unchanged.
+    assert "| 70 | 60 |" in md
+    assert "| 80 | 70 |" in md
+    # Facts block is appended.
+    assert "> Di\u1ec5n gi\u1ea3i" in md
+    assert _BANG_2 in md
+    assert f"{_XE_BUYT}:" in md
+
+
+def test_table_to_facts_skips_when_too_few_columns():
+    assert table_to_facts(_BANG_2, ["only"], [["one"]]) == ""
+
+
+def test_table_to_facts_skips_when_too_many_rows():
+    header = ["A", "B"]
+    big = [[f"r{i}", str(i)] for i in range(25)]
+    assert table_to_facts(None, header, big, max_rows=20) == ""

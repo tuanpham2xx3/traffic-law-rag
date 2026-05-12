@@ -97,6 +97,13 @@ def _should_merge(prev: str, nxt: str) -> bool:
         return False
     if _RE_MERGE_DIEM.match(nxt):
         return False
+    # Markdown table rows / separator lines / blockquotes must stand alone.
+    if nxt.startswith(("|", ">", "**")):
+        return False
+    # A bolded caption ("**B\u1ea3ng 1**") should not be glued onto the
+    # following table row even though it is short.
+    if prev.endswith("**"):
+        return False
     # Avoid joining "... ?i?u 8 v?" + "?i?u 11 Th?ng t? n?y" into one line.
     if re.search(r"\b(v\xe0|ho\u1eb7c)\s*$", prev.rstrip(), re.I):
         return False
