@@ -110,6 +110,29 @@ def test_is_likely_real_table_rejects_paragraph_mistake():
     assert reason
 
 
+def test_is_likely_real_table_rejects_paragraph_with_long_cells():
+    # LAW-DUONGBO p.40 pattern: pdfplumber split a continuous paragraph into a
+    # 2-column "table" with long lowercase-starting cells (mid-sentence
+    # continuations). The previous fragment rule (<= 2 tokens) missed this.
+    rows = [
+        ["c\u1ea5p th\xe0nh \u0111\u01b0\u1eddng cao t\u1ed1c \u0111\u01b0\u1ee3c "
+         "th\u1ef1c hi\u1ec7n \u0111\u1ec3 \u0111\xe1p \u1ee9ng y\xeau c\u1ea7u",
+         "1. Vi\u1ec7c m\u1edf r\u1ed9ng, n\xe2ng c\u1ea5p \u0111\u01b0\u1eddng "
+         "cao t\u1ed1c ho\u1eb7c \u0111\u01b0\u1eddng b\u1ed9 \u0111ang khai th\xe1c"],
+        ["tri\u1ec3n kinh t\u1ebf - x\xe3 h\u1ed9i, v\xec l\u1ee3i \xedch qu\u1ed1c gia, "
+         "b\u1ea3o \u0111\u1ea3m y\xeau c\u1ea7u v\u1ec1 qu\u1ed1c ph\xf2ng, an ninh",
+         "1. Vi\u1ec7c m\u1edf r\u1ed9ng, n\xe2ng c\u1ea5p \u0111\u01b0\u1eddng "
+         "cao t\u1ed1c ho\u1eb7c \u0111\u01b0\u1eddng b\u1ed9 \u0111ang khai th\xe1c"],
+        ["v\xe0 ph\xf9 h\u1ee3p v\u1edbi quy ho\u1ea1ch \u0111\xe3 \u0111\u01b0\u1ee3c "
+         "c\u1ea5p c\xf3 th\u1ea9m quy\u1ec1n ph\xea duy\u1ec7t.",
+         "1. Vi\u1ec7c m\u1edf r\u1ed9ng, n\xe2ng c\u1ea5p \u0111\u01b0\u1eddng "
+         "cao t\u1ed1c ho\u1eb7c \u0111\u01b0\u1eddng b\u1ed9 \u0111ang khai th\xe1c"],
+    ]
+    ok, reason = is_likely_real_table(rows)
+    assert ok is False
+    assert reason == "fragmented_cells"
+
+
 def test_is_likely_real_table_accepts_normal():
     # Bang 3 shape: 2-col table of speed vs safe distance.
     rows = [

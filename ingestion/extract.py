@@ -74,6 +74,11 @@ def table_to_markdown(rows: list[list[Any]], caption: str | None = None) -> str:
         return ""
     header = flat[0]
     data = flat[1:]
+    # Defensive: if flatten collapsed the entire input into a single header row
+    # (e.g. raw was a 2-row 2-tier-header pattern with no data), don't emit a
+    # half-rendered table - the validator should have caught this upstream.
+    if not data:
+        return ""
     md_lines: list[str] = []
     if caption:
         md_lines.append(f"**{caption.strip()}**")
@@ -257,4 +262,19 @@ def pdf_to_raw_markdown(pdf_path: str) -> tuple[str, int, list[str]]:
                 warnings.append(f"page_{i+1}:{w}")
             chunks.append(body)
     merged = "\n\n".join(c for c in chunks if c)
+    if not merged.strip():
+        # Some legal PDFs are scanned images with no text layer. pdfplumber
+        # yields no words/text in that case, so we fall back to OCR.
+        try:
+            from ingestion.ocr import ocr_pdf_to_text
+
+            ocr_res = ocr_pdf_to_text(pdf_path)
+            if ocr_res.text.strip():
+                warnings.append("ocr_fallback_used")
+                warnings.extend(ocr_res.warnings)
+                return ocr_res.text, n_pages, warnings
+            warnings.append("ocr_fallback_failed")
+            warnings.extend(ocr_res.warnings)
+        except Exception as e:
+            warnings.append(f"ocr_fallback_error:{type(e).__name__}")
     return merged, n_pages, warnings

@@ -51,6 +51,12 @@ def is_likely_real_table(rows: list[list[Any]]) -> tuple[bool, str]:
     if not rows:
         return False, "empty_rows"
 
+    # A real table needs at least 1 header row + 1 data row. pdfplumber
+    # sometimes "detects" a single-line paragraph as a 1-row table; those
+    # have no data rows after rendering and are pure noise.
+    if len(rows) < 2:
+        return False, "too_few_rows"
+
     ncols = max((len(r) for r in rows), default=0)
     if ncols < 2:
         return False, "too_few_columns"
@@ -76,10 +82,11 @@ def is_likely_real_table(rows: list[list[Any]]) -> tuple[bool, str]:
                 continue
             if len(s) <= 2:
                 tiny_cells += 1
-            # Lowercase-letter start of a cell is almost always a mid-word
-            # split when it has <= 2 whitespace tokens. Real Vietnamese cells
-            # start with uppercase, digit or punctuation.
-            if lower_letter_re.match(s) and len(s.split()) <= 2:
+            # Lowercase-letter start of a cell is almost always a mid-sentence
+            # continuation - pdfplumber split a paragraph at column gutters.
+            # Real Vietnamese legal table cells start with uppercase, digit or
+            # punctuation (proper nouns, sentence start, numeric value).
+            if lower_letter_re.match(s):
                 fragment_cells += 1
             # Boundary fragments: the first OR last whitespace-token is 1-2
             # lowercase letters. Catches paragraph-as-table where columns cut
@@ -113,8 +120,11 @@ def is_likely_real_table(rows: list[list[Any]]) -> tuple[bool, str]:
     if tiny_ratio > 0.5 and ncols >= 3:
         return False, "too_many_tiny_cells"
 
-    # Many cells look like mid-word fragments.
-    if fragment_ratio > 0.5 and len(rows) >= 3:
+    # Many cells start with a lowercase Vietnamese letter - mid-sentence
+    # continuations of a paragraph split into columns by pdfplumber. Real
+    # legal tables start cells with uppercase or digits, so genuine tables
+    # have ratio ~0; the 0.4 threshold leaves comfortable margin.
+    if fragment_ratio > 0.4 and len(rows) >= 3:
         return False, "fragmented_cells"
 
     # Sparse-space gibberish.

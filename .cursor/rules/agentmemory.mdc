@@ -1,0 +1,10 @@
+---
+description: Dùng MCP agentmemory để lưu và nhớ ngữ cảnh dự án GP
+alwaysApply: true
+---
+
+# Agentmemory (MCP)
+
+- Server chạy **ngoài** Cursor: `npx -y @agentmemory/agentmemory` (API `http://localhost:3111`, viewer `http://localhost:3113`). MCP client chỉ nói chuyện với server khi URL này đang lắng nghe.
+- Cursor **không** tự ghi memory. Khi user nhờ nhớ / lưu / remember, hoặc sau khi chốt quyết định kỹ thuật quan trọng: gọi MCP **`memory_remember`** hoặc **`memory_save`** với vài bullet ngắn; ghi rõ file hoặc module liên quan (ví dụ `ingestion/`, `data/laws/`).
+- Nếu tool lỗi kết nối: nhắc user bật lệnh trên hoặc kiểm tra `GET http://localhost:3111/agentmemory/health`.

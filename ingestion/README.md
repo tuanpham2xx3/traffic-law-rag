@@ -15,7 +15,9 @@ Package Python triển khai mục **§2** của checklist [docs/traffic-rag-viec
 py -3 -m pip install -e ".[dev]"
 ```
 
-Lệnh trên đọc [pyproject.toml](../pyproject.toml) và kéo về `pdfplumber`, `PyYAML`, `pytest`.
+Lệnh trên đọc [pyproject.toml](../pyproject.toml) và kéo về `pdfplumber`, `PyYAML`, `pymupdf`, `pytesseract`, `pillow`, cùng `pytest` (optional `[dev]`).
+
+**OCR (Tesseract):** pipeline OCR dùng [Tesseract](https://github.com/tesseract-ocr/tesseract) đã cài trên máy (Windows: thường `C:\Program Files\Tesseract-OCR`). Ngôn ngữ **`vie`** được ưu tiên khi có file traineddata trong repo (cách lấy file: §4.7; chi tiết triển khai: §8.2).
 
 ---
 
@@ -27,18 +29,25 @@ ingestion/
 ├── __init__.py          <- version + docstring package
 ├── __main__.py          <- cho phép chạy `py -3 -m ingestion ...`
 ├── cli.py               <- argparse + orchestration (manifest, --pilot, --dry-run, ...)
-├── extract.py           <- pdfplumber: word → line, validate + render bảng → Markdown
+├── extract.py           <- pdfplumber: word → line, validate + render bảng → Markdown; fallback OCR nếu toàn bộ trang rỗng
+├── ocr.py               <- PyMuPDF render trang → Tesseract (ưu tiên `vie` + tessdata trong repo)
 ├── tables.py            <- hàm thuần: validate bảng, flatten header 2 tầng, sinh facts
 ├── bbox.py              <- helper bbox bảng (loại word nằm trong bảng đã accept)
 ├── clean.py             <- NFC, regex nhiễu, merge dòng, format heading ATX
 └── frontmatter.py       <- ghép YAML front-matter + body
 ```
 
+Script hỗ trợ (thư mục [scripts/](../scripts/)):
+
+- `fetch_tesseract_vie_tessdata.py` — tải `vie.traineddata` (tessdata_fast) và sao chép `eng`/`osd` từ bản cài hệ thống vào `data/tesseract-tessdata/tessdata/`.
+- `ingest_pilot_image_only_manifest.py` — ingest lại **chỉ** các PDF trong manifest **không có lớp text** (scan), ghi vào `_pilot/`.
+
 Phụ thuộc bên ngoài package (không chỉnh tại đây):
 
 - [data/laws/raw/](../data/laws/raw/) — PDF gốc.
 - [data/laws/corpus_v1_manifest.yaml](../data/laws/corpus_v1_manifest.yaml) — danh sách 15 file PDF v1 + metadata.
 - [data/laws/preprocessed/](../data/laws/preprocessed/) — output `.md` (tạo bởi pipeline).
+- `data/tesseract-tessdata/tessdata/*.traineddata` — gói ngôn ngữ Tesseract dùng cho OCR tiếng Việt (tạo bởi `scripts/fetch_tesseract_vie_tessdata.py`; mặc định **gitignore** để không commit file lớn).
 - [tests/test_ingestion_unit.py](../tests/test_ingestion_unit.py) — pytest cho hàm thuần.
 
 ---
@@ -47,9 +56,10 @@ Phụ thuộc bên ngoài package (không chỉnh tại đây):
 
 | File | Hàm chính | Vai trò |
 |------|-----------|---------|
-| `cli.py` | `main`, `process_one_pdf`, `load_manifest` | Đầu vào CLI; đọc manifest hoặc `--pdf`; orchestration đọc PDF → clean → ghi `.md` + `_last_ingest_stats.json`. |
+| `cli.py` | `main`, `process_one_pdf`, `load_manifest` | Đầu vào CLI; đọc manifest hoặc `--pdf`; orchestration đọc PDF → clean → ghi `.md` + `_last_ingest_stats.json`. Nếu body sau clean rỗng thì thêm `empty_after_clean` vào `warnings`. |
 | `__main__.py` | gọi `main()` | Cho phép `py -3 -m ingestion`. |
-| `extract.py` | `pdf_to_raw_markdown`, `extract_page_markdown`, `table_to_markdown`, `_accepted_tables` | Mở PDF bằng `pdfplumber` với `TABLE_SETTINGS` chặt; validate từng bảng bằng `is_likely_real_table`, render bảng đã accept (kèm caption `**Bảng N**` + diễn giải), reclaim word của bảng bị reject về luồng văn bản, đẩy `rejected_table:<reason>` vào `warnings`. |
+| `extract.py` | `pdf_to_raw_markdown`, `extract_page_markdown`, `table_to_markdown`, `_accepted_tables` | Mở PDF bằng `pdfplumber` với `TABLE_SETTINGS` chặt; validate từng bảng bằng `is_likely_real_table`, render bảng đã accept (kèm caption `**Bảng N**` + diễn giải), reclaim word của bảng bị reject về luồng văn bản, đẩy `rejected_table:<reason>` vào `warnings`. Nếu ghép toàn tài liệu vẫn rỗng (PDF scan không text layer) thì gọi `ocr.ocr_pdf_to_text` và thêm `ocr_fallback_used` (hoặc cảnh báo lỗi OCR) vào `warnings`. |
+| `ocr.py` | `ocr_pdf_to_text`, `_use_repo_tessdata_if_ready` | Render từng trang (PyMuPDF, DPI mặc định 300) → ảnh PNG → `pytesseract.image_to_string`. Đặt `TESSDATA_PREFIX` trỏ thẳng vào thư mục chứa `*.traineddata` trong repo khi đủ `vie` + `eng` (§4.7, §8.2). |
 | `tables.py` | `is_likely_real_table`, `flatten_hierarchical_header`, `table_to_facts`, `RE_TABLE_CAPTION` | Hàm thuần (không phụ thuộc `pdfplumber`): lọc bảng giả bằng heuristic (cột rỗng, fragment đầu/cuối cell), gộp header 2 tầng kiểu `Top — Sub`, sinh blockquote `> Diễn giải Bảng N: ...` cho RAG embedding. |
 | `bbox.py` | `get_table_bboxes`, `word_center_inside_any_table`, `point_inside_bbox` | Tính / kiểm tra hộp giới hạn của bảng. Dùng để không duplicate text giữa phần chữ và bảng đã accept. |
 | `clean.py` | `clean_text`, `merge_lines`, `format_headings` | NFC, bỏ header/footer/page number, ghép dòng gãy có điều kiện (giữ nguyên dòng bắt đầu bằng `|`, `>`, `**` để bảo toàn bảng/caption/blockquote), nâng `Chương` / `Phần` / `Điều N.` / `Mục N` thành `#` / `##` / `###`. |
@@ -108,6 +118,22 @@ py -3 -m ingestion --pdf data/laws/raw/LAW-TTATGTDB-2024_bundle/TT-38-2024-BGTVT
 ```bash
 py -3 -m pytest -q
 ```
+
+### 4.7 Tessdata tiếng Việt (một lần trên máy mới / sau clone)
+
+```bash
+py -3 scripts/fetch_tesseract_vie_tessdata.py
+```
+
+Tải `vie.traineddata` (từ [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast)) và sao chép `eng`/`osd` từ bản Tesseract hệ thống vào `data/tesseract-tessdata/tessdata/`. Biến môi trường `TESSDATA_PREFIX` phải trỏ tới **thư mục chứa trực tiếp** các file `*.traineddata` (code trong `ocr.py` đã xử lý đúng để `pytesseract.get_languages()` nhận `vie`).
+
+### 4.8 Pilot — chỉ ingest lại các PDF scan (không có text layer)
+
+```bash
+py -3 scripts/ingest_pilot_image_only_manifest.py
+```
+
+Đọc manifest, lọc PDF mà trang 1 không có `extract_words` / `extract_text`, ghi ra `data/laws/preprocessed/_pilot/<doc_id>/<stem>.md` với metadata đúng entry manifest. Hữu ích sau khi cập nhật tessdata hoặc chỉnh OCR.
 
 ---
 
@@ -169,6 +195,15 @@ Với bảng header 2 tầng (Bảng 1 / 2 của TT-38) header được gộp th
 
 Stats run: [data/laws/preprocessed/_runs/_last_ingest_stats.json](../data/laws/preprocessed/_runs/_last_ingest_stats.json). Trường `warnings[]` ghi nhận từng bảng bị reject với `reason` để audit.
 
+Văn bản **chỉ có ảnh scan** (không text layer): sau bước `pdfplumber`, nếu chuỗi ghép rỗng thì dùng OCR; front-matter thường có:
+
+```yaml
+warnings:
+  - ocr_fallback_used
+```
+
+(không còn `empty_after_clean` khi OCR thành công).
+
 ---
 
 ## 7. Luồng xử lý nội bộ (cho mỗi PDF)
@@ -177,30 +212,27 @@ Stats run: [data/laws/preprocessed/_runs/_last_ingest_stats.json](../data/laws/p
 manifest entry / --pdf
         │
         ▼
-extract.pdf_to_raw_markdown                 (pdfplumber per page)
+extract.pdf_to_raw_markdown
+   │
+   ├── Vòng lặp từng trang: extract.extract_page_markdown(page)   (pdfplumber)
+   │     ├── extract._accepted_tables(page)
+   │     │     ├── page.find_tables(TABLE_SETTINGS)
+   │     │     ├── pdfplumber Table.extract() → raw rows
+   │     │     └── tables.is_likely_real_table(rows)
+   │     │            ├── accept → giữ (y, rows, bbox)
+   │     │            └── reject → warnings.append("rejected_table:<reason>")
+   │     ├── extract._words_outside_tables(page, accepted_bboxes)
+   │     ├── interleave text + table theo y; caption → table_to_markdown
+   │     └── …
+   │
+   ├── Ghép các trang → raw_md
+   │
+   ├── (nếu raw_md rỗng sau ghép — PDF scan, không text layer)
+   │        ▼
+   │   ocr.ocr_pdf_to_text                         (PyMuPDF + Tesseract, ưu tiên vie)
+   │        └── warnings: ocr_fallback_used, …
    │
    ▼
-extract.extract_page_markdown(page)
-   ├── extract._accepted_tables(page)
-   │     ├── page.find_tables(TABLE_SETTINGS)         (lines strategy, stricter tol)
-   │     ├── pdfplumber Table.extract() → raw rows
-   │     └── tables.is_likely_real_table(rows)        (lọc bảng giả)
-   │            ├── accept → giữ (y, rows, bbox)
-   │            └── reject → warnings.append("rejected_table:<reason>")
-   │
-   ├── extract._words_outside_tables(page, accepted_bboxes)
-   │     └── reclaim word của bảng bị reject về luồng văn bản
-   │
-   ├── interleave text + table events theo y
-   │     └── caption (Bảng N / Phụ lục N / ...) ngay trên bảng được gắn vào bảng đó
-   │
-   └── extract.table_to_markdown(rows, caption)
-         ├── _forward_fill_rows                       (merge cell dọc)
-         ├── tables.flatten_hierarchical_header       (header 2 tầng → "Top — Sub")
-         ├── render `**caption**` + `|...|` + `| --- |`
-         └── tables.table_to_facts                    (> Diễn giải Bảng N: ...)
-        │
-        ▼
 clean.clean_text                            (NFC, regex, merge dòng có điều kiện)
         │
         ▼
@@ -219,10 +251,50 @@ data/laws/preprocessed/<doc_id>/<stem>.md
 - **`is_likely_real_table`** là lớp phòng thủ thứ hai: heuristic content-based (cell rỗng, tiny, fragment đầu/cuối, sparse-space) bắt false-positive mà `find_tables` vẫn lọt.
 - **Reclaim words**: khi reject một bảng, `_words_outside_tables` không loại words trong bbox đó nữa → khôi phục được nội dung paragraph thật (ví dụ Điều 12 của TT-38).
 - **Caption + facts trong cùng block**: bảo đảm chunker §3 không tách `Bảng N` khỏi bảng và luôn có "diễn giải" cho embedding RAG.
+- **OCR**: chỉ chạy khi `pdfplumber` không lấy được chữ; chậm hơn nhiều so với PDF có text (tỉ lệ cỡ vài giây mỗi trang ở DPI 300, phụ thuộc CPU).
 
 ---
 
-## 8. Mở rộng
+## 8. Đã thực thi trên corpus v1 và đánh giá pipeline
+
+### 8.1 Phân loại PDF trong manifest v1 (heuristic trang 1)
+
+Kiểm tra `extract_words()` và `extract_text()` trên trang đầu:
+
+| Nhóm | Số file | Ghi chú |
+|------|---------|---------|
+| Có lớp text (pdfplumber dùng được) | 9 | Hai phần Luật TTATGTĐB, Luật Đường bộ, TT-35 (+ kem), TT-38, TT-47, TT-51 (+ kem QCVN). |
+| Scan, không text layer | 6 | `ND-168-2024`, `TT-79-2024-BCA`, `TT-73-2024-BCA`, `TT-72-2024-BCA`, `TT-72-2024-BCA__bieu_mau_a3`, `TT-72-2024-BCA__bieu_mau_a4_1`. |
+
+Trước khi có OCR, 6 file scan tạo `.md` gần như rỗng; `cli.py` gắn `empty_after_clean` vì `clean_text` sau chuỗi rỗng vẫn rỗng.
+
+### 8.2 Đã triển khai thêm
+
+- **Fallback OCR** trong `extract.pdf_to_raw_markdown`: khi ghép markdown từ `pdfplumber` rỗng → `ocr.ocr_pdf_to_text`.
+- **`ingestion/ocr.py`**: render PyMuPDF (DPI mặc định 300) → Pillow → Tesseract; ưu tiên ngôn ngữ **`vie`** khi có traineddata trong repo; `TESSDATA_PREFIX` trỏ vào `data/tesseract-tessdata/tessdata` (cần đủ `vie.traineddata` + `eng.traineddata` vì khi set prefix Tesseract chỉ đọc một cây thư mục).
+- **Script** `scripts/fetch_tesseract_vie_tessdata.py` và `scripts/ingest_pilot_image_only_manifest.py` (chạy lại ingest pilot cho đúng các PDF scan).
+- **Phụ thuộc** trong [pyproject.toml](../pyproject.toml): `pymupdf`, `pytesseract`, `pillow` (cùng `pdfplumber`, `PyYAML`).
+
+### 8.3 Kết quả pilot sau OCR tiếng Việt (6 PDF scan)
+
+Đã chạy `ingest_pilot_image_only_manifest.py` trên máy dev: cả 6 file **status ok**, có body dài (thứ tự manifest: ND-168 → TT-79 → TT-73 → TT-72 + 2 phụ lục); tổng thời gian cỡ **mười mấy phút** (OCR chiếm chủ yếu).
+
+**Chất lượng:**
+
+- **Luồng pdfplumber** (9 file có text): cấu trúc Chương / Điều và bảng markdown ổn; `warnings` thường có `page_*:rejected_table:*` khi bảng bị từ chối nhưng chữ vẫn được reclaim về đoạn văn khi hợp lý.
+- **Luồng OCR + `vie`**: tiếng Việt đọc được, dấu tốt hơn hẳn so với chỉ `eng`; vẫn có lỗi kiểu nhầm ký tự số/chữ (`11` vs `l1`), vài từ ghép sai — chấp nhận được cho RAG nếu có bước post-check hoặc trích dẫn nguồn PDF.
+- **TT-38 (text)**: đôi khi dòng “Số / ngày” trên trang bìa parse thiếu trong body; metadata `official_symbol` trong YAML vẫn đúng.
+- **TT-51 (text)**: một số bản PDF chỉ là phần ban hành QCVN ngắn; nội dung QCVN đầy đủ có thể nằm file `__kem` riêng trong manifest.
+
+### 8.4 Gợi ý tiếp theo (không bắt buộc)
+
+- Giảm DPI OCR (ví dụ 200) nếu cần tăng tốc, đổi lại chất lượng.
+- Post-process OCR: chuẩn hoá “Điều / Chương” khi OCR trả về không có dấu chấm sau số điều (tuỳ corpus).
+- Thêm `vie` vào máy build CI nếu chạy ingest trong pipeline (hoặc cache `data/tesseract-tessdata`).
+
+---
+
+## 9. Mở rộng
 
 - **Thêm văn bản mới** (v2): thêm entry vào [data/laws/corpus_v1_manifest.yaml](../data/laws/corpus_v1_manifest.yaml) (hoặc một file `corpus_v2_manifest.yaml` riêng) và chạy lại lệnh full.
 - **Tinh chỉnh regex clean** khi gặp pattern noise mới: sửa [clean.py](clean.py), thêm test ở [tests/test_ingestion_unit.py](../tests/test_ingestion_unit.py).

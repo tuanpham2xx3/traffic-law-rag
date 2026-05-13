@@ -1,0 +1,21 @@
+# Normalize line endings; Git stores LF in the object DB on checkout for marked paths.
+* text=auto eol=lf
+
+*.md text
+*.txt text
+*.py text
+*.json text
+*.yaml text
+*.yml text
+*.toml text
+*.sh text
+
+# Binary assets — do not touch line endings or encoding
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.woff binary
+*.woff2 binary

@@ -1,0 +1,117 @@
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from io import BytesIO
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+# Directory that directly contains *.traineddata (Tesseract's TESSDATA_PREFIX).
+_LOCAL_TESSDATA = _REPO_ROOT / "data" / "tesseract-tessdata" / "tessdata"
+
+
+def _use_repo_tessdata_if_ready() -> bool:
+    """Point Tesseract at repo tessdata when vie+eng are present.
+
+    ``TESSDATA_PREFIX`` must be the folder containing ``*.traineddata`` files
+    (not its parent), otherwise ``--list-langs`` / pytesseract break.
+    """
+    if (_LOCAL_TESSDATA / "vie.traineddata").is_file() and (_LOCAL_TESSDATA / "eng.traineddata").is_file():
+        os.environ["TESSDATA_PREFIX"] = str(_LOCAL_TESSDATA)
+        return True
+    return False
+
+
+@dataclass
+class OcrResult:
+    text: str
+    warnings: list[str]
+
+
+def _pick_tesseract_lang() -> tuple[str, list[str]]:
+    """Pick the best available tesseract language pack.
+
+    We prefer Vietnamese (vie) when installed, but default to English (eng).
+    """
+    warnings: list[str] = []
+    _use_repo_tessdata_if_ready()
+    try:
+        import pytesseract
+
+        langs = set((pytesseract.get_languages(config="") or []))
+    except Exception as e:  # pragma: no cover - environment dependent
+        return "eng", [f"ocr_lang_list_error:{type(e).__name__}"]
+
+    if "vie" in langs:
+        return "vie", warnings
+    if "eng" in langs:
+        warnings.append("ocr_lang_fallback:eng_only")
+        return "eng", warnings
+    if langs:
+        chosen = sorted(langs)[0]
+        warnings.append(f"ocr_lang_fallback:{chosen}")
+        return chosen, warnings
+    warnings.append("ocr_lang_fallback:unknown")
+    return "eng", warnings
+
+
+def ocr_pdf_to_text(pdf_path: str, *, dpi: int = 300) -> OcrResult:
+    """OCR a PDF that has no text layer (scanned images).
+
+    Uses PyMuPDF to render each page to a bitmap and Tesseract to OCR it.
+    """
+    warnings: list[str] = []
+    lang, lang_warnings = _pick_tesseract_lang()
+    warnings.extend(lang_warnings)
+
+    try:
+        import fitz  # PyMuPDF
+    except Exception as e:  # pragma: no cover - dependency missing
+        return OcrResult("", warnings + [f"ocr_missing_pymupdf:{type(e).__name__}"])
+
+    try:
+        import pytesseract
+    except Exception as e:  # pragma: no cover - dependency missing
+        return OcrResult("", warnings + [f"ocr_missing_pytesseract:{type(e).__name__}"])
+
+    try:
+        from PIL import Image
+    except Exception as e:  # pragma: no cover - dependency missing
+        return OcrResult("", warnings + [f"ocr_missing_pillow:{type(e).__name__}"])
+
+    path = Path(pdf_path)
+    if not path.is_file():
+        return OcrResult("", warnings + ["ocr_pdf_not_found"])
+
+    out_parts: list[str] = []
+    try:
+        doc = fitz.open(str(path))
+    except Exception as e:
+        return OcrResult("", warnings + [f"ocr_open_error:{type(e).__name__}"])
+
+    try:
+        for i in range(doc.page_count):
+            page = doc.load_page(i)
+            # Scale such that the effective DPI roughly matches the requested target.
+            # PyMuPDF default resolution is 72 DPI.
+            scale = dpi / 72.0
+            mat = fitz.Matrix(scale, scale)
+            pix = page.get_pixmap(matrix=mat, alpha=False)
+            img_bytes = pix.tobytes("png")
+            try:
+                img = Image.open(BytesIO(img_bytes))
+                text = pytesseract.image_to_string(img, lang=lang)
+            except Exception as e:
+                warnings.append(f"page_{i+1}:ocr_error:{type(e).__name__}")
+                text = ""
+            text = (text or "").strip()
+            if text:
+                out_parts.append(text)
+    finally:
+        doc.close()
+
+    merged = "\n\n".join(out_parts).strip()
+    if not merged:
+        warnings.append("ocr_empty")
+    return OcrResult(merged, warnings)
+
