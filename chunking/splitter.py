@@ -1,0 +1,281 @@
+"""Hierarchical legal-document splitter for Traffic-RAG corpus v1."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import unicodedata
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from chunking.parser import body_blocks, parse_markdown_file
+from chunking.schema import ArticlePath, Chunk, ChunkStats, implements_laws_for, topics_for
+
+
+RE_CHAPTER = re.compile(r"^#\s+(Chương|Phần)\s+(.+)$", re.I)
+RE_SECTION = re.compile(r"^###\s+Mục\s+(\d+)\b(.*)$", re.I)
+RE_ARTICLE = re.compile(r"^(?:##\s+|[_\-\s]*)(Điều\s+(\d+)\.\s+.+)$", re.I)
+RE_CLAUSE = re.compile(r"^(\d+)[\.\)]\s+")
+RE_POINT = re.compile(r"^([a-zđ])\)\s+", re.I)
+RE_TABLE_CAPTION = re.compile(r"^\*\*((?:Bảng|Phụ lục|Biểu|Hình)\s+[^*]+)\*\*", re.I)
+
+ARTICLE_WORD_LIMIT = 900
+CLAUSE_WORD_LIMIT = 500
+PARAGRAPH_WORD_LIMIT = 350
+
+
+@dataclass
+class ArticleSegment:
+    article_heading: str
+    article_no: str
+    chapter: str | None
+    section: str | None
+    blocks: list[str] = field(default_factory=list)
+
+
+def _word_count(text: str) -> int:
+    return len(re.findall(r"\w+", text, flags=re.UNICODE))
+
+
+def _ascii_slug(text: str) -> str:
+    text = text.replace("đ", "dd").replace("Đ", "DD")
+    normalized = unicodedata.normalize("NFKD", text)
+    ascii_text = normalized.encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "_", ascii_text.lower()).strip("_")
+
+
+def _hash(doc_id: str, path: ArticlePath, text: str) -> str:
+    payload = json.dumps(
+        {"doc_id": doc_id, "article_path": path.as_dict(), "text": text},
+        ensure_ascii=False,
+        sort_keys=True,
+    )
+    return "sha256:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _enrich(meta: dict[str, Any], path: ArticlePath, text: str) -> str:
+    symbol = meta.get("official_symbol") or meta.get("doc_id") or ""
+    bits = [str(v) for v in [path.article, path.clause and f"Khoản {path.clause}", path.point and f"Điểm {path.point}"] if v]
+    prefix = f"Văn bản: {symbol}"
+    if bits:
+        prefix += " | " + " / ".join(bits)
+    return prefix + "\n" + text.strip()
+
+
+def _chunk_id(doc_id: str, path: ArticlePath, ordinal: int) -> str:
+    parts = [doc_id]
+    if path.article:
+        article_no = re.search(r"\d+", path.article)
+        parts.append(f"dieu_{article_no.group(0) if article_no else _ascii_slug(path.article)}")
+    if path.clause:
+        parts.append(f"khoan_{_ascii_slug(path.clause)}")
+    if path.point:
+        parts.append(f"diem_{_ascii_slug(path.point)}")
+    if path.table:
+        parts.append(_ascii_slug(path.table))
+    if not any([path.article, path.clause, path.point, path.table]):
+        parts.append("section_or_paragraph")
+    parts.append(f"{ordinal:04d}")
+    return "::".join(parts)
+
+
+def _make_chunk(
+    *,
+    meta: dict[str, Any],
+    source_md: Path,
+    path: ArticlePath,
+    heading_chain: list[str],
+    level: str,
+    text: str,
+    ordinal: int,
+) -> Chunk:
+    doc_id = str(meta.get("doc_id") or source_md.parent.name)
+    clean_text = text.strip()
+    return Chunk(
+        chunk_id=_chunk_id(doc_id, path, ordinal),
+        doc_id=doc_id,
+        official_symbol=meta.get("official_symbol"),
+        title=meta.get("title"),
+        source_md=str(source_md.as_posix()),
+        article_path=path,
+        level=level,
+        heading_chain=heading_chain,
+        topics=topics_for(doc_id),
+        implements_laws=implements_laws_for(doc_id),
+        text=clean_text,
+        enriched_text=_enrich(meta, path, clean_text),
+        content_hash=_hash(doc_id, path, clean_text),
+    )
+
+
+def _split_long_text(text: str, limit: int = PARAGRAPH_WORD_LIMIT) -> list[str]:
+    words = text.split()
+    if len(words) <= limit:
+        return [text]
+    out: list[str] = []
+    for i in range(0, len(words), limit):
+        out.append(" ".join(words[i : i + limit]))
+    return out
+
+
+def _table_name(block: str) -> str | None:
+    first = block.splitlines()[0].strip() if block.splitlines() else ""
+    match = RE_TABLE_CAPTION.match(first)
+    return match.group(1).strip() if match else None
+
+
+def _split_by_pattern(blocks: list[str], pattern: re.Pattern[str]) -> list[tuple[str | None, list[str]]]:
+    groups: list[tuple[str | None, list[str]]] = []
+    current_key: str | None = None
+    current_blocks: list[str] = []
+    for block in blocks:
+        first = block.splitlines()[0].strip()
+        match = pattern.match(first)
+        if match:
+            if current_blocks:
+                groups.append((current_key, current_blocks))
+            current_key = match.group(1)
+            current_blocks = [block]
+        else:
+            current_blocks.append(block)
+    if current_blocks:
+        groups.append((current_key, current_blocks))
+    return groups
+
+
+def _chunks_for_article(
+    segment: ArticleSegment,
+    *,
+    meta: dict[str, Any],
+    source_md: Path,
+    start_ordinal: int,
+) -> tuple[list[Chunk], int]:
+    chunks: list[Chunk] = []
+    ordinal = start_ordinal
+    heading_chain = [h for h in [segment.chapter, segment.section, segment.article_heading] if h]
+    base_path = ArticlePath(chapter=segment.chapter, section=segment.section, article=f"Điều {segment.article_no}")
+    clause_groups = _split_by_pattern(segment.blocks, RE_CLAUSE)
+    has_clause = any(key for key, _ in clause_groups)
+    if not has_clause:
+        # Emit compact articles whole, but keep tables as own chunks for lookup/debug.
+        text = "\n\n".join(segment.blocks)
+        table = _table_name(text)
+        path = ArticlePath(**base_path.as_dict())
+        path.table = table
+        level = "table" if table else "article"
+        chunks.append(_make_chunk(meta=meta, source_md=source_md, path=path, heading_chain=heading_chain, level=level, text=text, ordinal=ordinal))
+        return chunks, ordinal + 1
+
+    for clause_no, clause_blocks in clause_groups:
+        if clause_no is None:
+            for part in _split_long_text("\n\n".join(clause_blocks)):
+                chunks.append(_make_chunk(meta=meta, source_md=source_md, path=base_path, heading_chain=heading_chain, level="section_or_paragraph", text=part, ordinal=ordinal))
+                ordinal += 1
+            continue
+        point_groups = _split_by_pattern(clause_blocks, RE_POINT)
+        has_point = any(key for key, _ in point_groups)
+        clause_text = "\n\n".join(clause_blocks)
+        if not has_point:
+            path = ArticlePath(**base_path.as_dict())
+            path.clause = clause_no
+            table = _table_name(clause_text)
+            path.table = table
+            level = "table" if table else "clause"
+            chunks.append(_make_chunk(meta=meta, source_md=source_md, path=path, heading_chain=heading_chain, level=level, text=clause_text, ordinal=ordinal))
+            ordinal += 1
+            continue
+        clause_intro: list[str] = []
+        for point, point_blocks in point_groups:
+            if point is None:
+                clause_intro.extend(point_blocks)
+                continue
+            path = ArticlePath(**base_path.as_dict())
+            path.clause = clause_no
+            path.point = point.lower()
+            text = "\n\n".join(clause_intro + point_blocks)
+            table = _table_name(text)
+            path.table = table
+            level = "table" if table else "point"
+            chunks.append(_make_chunk(meta=meta, source_md=source_md, path=path, heading_chain=heading_chain, level=level, text=text, ordinal=ordinal))
+            ordinal += 1
+    return chunks, ordinal
+
+
+def chunk_markdown_file(path: Path, *, repo_root: Path | None = None) -> tuple[list[Chunk], list[str], int]:
+    parsed = parse_markdown_file(path)
+    blocks = body_blocks(parsed.body)
+    warnings: list[str] = []
+    segments: list[ArticleSegment] = []
+    preamble: list[str] = []
+    current: ArticleSegment | None = None
+    chapter: str | None = None
+    section: str | None = None
+    for block in blocks:
+        first = block.splitlines()[0].strip()
+        chapter_match = RE_CHAPTER.match(first)
+        section_match = RE_SECTION.match(first)
+        article_match = RE_ARTICLE.match(first)
+        if chapter_match:
+            chapter = first.lstrip("# ").strip()
+            continue
+        if section_match:
+            section = first.lstrip("# ").strip()
+            continue
+        if article_match:
+            if current is not None:
+                segments.append(current)
+            current = ArticleSegment(
+                article_heading=article_match.group(1).strip(),
+                article_no=article_match.group(2),
+                chapter=chapter,
+                section=section,
+                blocks=[block],
+            )
+            continue
+        if current is None:
+            preamble.append(block)
+        else:
+            current.blocks.append(block)
+    if current is not None:
+        segments.append(current)
+
+    source_for_chunk = path
+    if repo_root:
+        try:
+            source_for_chunk = path.resolve().relative_to(repo_root.resolve())
+        except ValueError:
+            source_for_chunk = path
+
+    chunks: list[Chunk] = []
+    ordinal = 1
+    if preamble:
+        warnings.append(f"{path}:preamble_without_article")
+        meta = parsed.metadata
+        path_obj = ArticlePath()
+        chunks.append(
+            _make_chunk(
+                meta=meta,
+                source_md=source_for_chunk,
+                path=path_obj,
+                heading_chain=[],
+                level="section_or_paragraph",
+                text="\n\n".join(preamble),
+                ordinal=ordinal,
+            )
+        )
+        ordinal += 1
+    for segment in segments:
+        article_chunks, ordinal = _chunks_for_article(segment, meta=parsed.metadata, source_md=source_for_chunk, start_ordinal=ordinal)
+        chunks.extend(article_chunks)
+    if not segments:
+        warnings.append(f"{path}:no_articles_found")
+    return chunks, warnings, len(segments)
+
+
+def write_jsonl(path: Path, chunks: list[Chunk]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as f:
+        for chunk in chunks:
+            f.write(json.dumps(chunk.as_dict(), ensure_ascii=False, sort_keys=True) + "\n")

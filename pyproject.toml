@@ -17,6 +17,7 @@ dev = ["pytest>=8.0"]
 
 [project.scripts]
 laws-ingest = "ingestion.cli:main"
+laws-chunk = "chunking.__main__:main"
 
 [build-system]
 requires = ["setuptools>=61"]
@@ -24,7 +25,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["ingestion*"]
+include = ["ingestion*", "chunking*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

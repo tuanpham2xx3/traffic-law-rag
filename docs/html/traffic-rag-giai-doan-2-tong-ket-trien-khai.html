@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG - Tong ket trien khai giai doan 2</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Index HTML tĩnh từ các file Markdown trong <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Tổng quan</a><div class="nav-group"><p class="nav-title">Tổng quan dự án</p><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html" style="background:#fff;font-weight:700">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Kế hoạch triển khai</p><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a></div><div class="nav-group"><p class="nav-title">Corpus và dữ liệu</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Tham khảo kỹ thuật</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic-RAG - Tong ket trien khai giai doan 2</h1>
+      <p class="meta">Nguồn: <code>traffic-rag-giai-doan-2-tong-ket-trien-khai.md</code> · Nhóm: Tổng quan dự án</p>
+    </div>
+    <a href="index.html">Về index</a>
+  </div>
+  <h1 id="traffic-rag-tong-ket-trien-khai-giai-doan-2">Traffic-RAG - Tong ket trien khai giai doan 2</h1>
+<p>Tai lieu nay tong ket ket qua da trien khai cho giai doan 2: chunking, location-first lookup va BM25 baseline tren corpus v1 hien hanh.</p>
+<h2 id="1-ket-luan-nhanh">1. Ket luan nhanh</h2>
+<p>Giai doan 2 da co pipeline offline chay duoc tu Markdown da ingest sang cac artifact phuc vu retrieval nen:</p>
+<pre><code>data/laws/preprocessed/_pilot/
+  -&gt; data/laws/chunks/corpus_v1_chunks.jsonl
+  -&gt; data/laws/chunks/corpus_v1_lookup.json
+  -&gt; data/laws/chunks/corpus_v1_bm25.json
+  -&gt; data/laws/chunks/corpus_v1_stats.json</code></pre>
+<p>Pham vi da giu dung ranh gioi cua giai doan 2: chua chatbot, chua LLM, chua vector DB production. BM25 hien la baseline local, zero-dependency rieng cho retrieval keyword.</p>
+<h2 id="2-dau-vao">2. Dau vao</h2>
+<p>Dau vao chinh la thu muc:</p>
+<pre><code>data/laws/preprocessed/_pilot/</code></pre>
+<p><code>_pilot</code> la ten lich su cua pipeline ingest. Noi dung ben trong hien duoc xem la corpus v1 chinh thuc gom 8 file Markdown tu 8 PDF da luoc bot theo quyet dinh hien tai cua du an.</p>
+<h2 id="3-phan-da-trien-khai">3. Phan da trien khai</h2>
+<h3 id="package-chunking">Package <code>chunking/</code></h3>
+<p>Da them package <code>chunking/</code> voi cac thanh phan chinh:</p>
+<div class="table-wrap"><table>
+<tr><th>Thanh phan</th><th>Vai tro</th></tr>
+<tr><td><code>chunking/parser.py</code></td><td>Doc Markdown, parse front matter YAML, gom block Markdown va giu bang/caption/facts cung nhau</td></tr>
+<tr><td><code>chunking/splitter.py</code></td><td>Nhan dien Chuong/Phan/Muc/Dieu/Khoan/Diem va sinh chunk</td></tr>
+<tr><td><code>chunking/schema.py</code></td><td>Dinh nghia schema chunk, catalog van ban va metadata</td></tr>
+<tr><td><code>chunking/lookup.py</code></td><td>Tao location index va CLI tra cuu theo Dieu/Khoan/Diem</td></tr>
+<tr><td><code>chunking/bm25.py</code></td><td>BM25 nho bang standard library</td></tr>
+<tr><td><code>chunking/search.py</code></td><td>CLI search top-k tren <code>enriched_text</code></td></tr>
+<tr><td><code>chunking/__main__.py</code></td><td>CLI build toan bo artifact</td></tr>
+</table></div>
+<h3 id="cli-build">CLI build</h3>
+<p>Lenh build chinh:</p>
+<pre><code>py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks</code></pre>
+<h3 id="cli-lookup">CLI lookup</h3>
+<p>Vi du:</p>
+<pre><code>py -3 -m chunking.lookup --query &quot;Dieu 6 Nghi dinh 168&quot;
+py -3 -m chunking.lookup --query &quot;diem d khoan 1 Dieu 6 Nghi dinh 168&quot;</code></pre>
+<p>Lookup uu tien location-first. Neu query thieu goi y van ban va nhieu van ban cung co Dieu tuong ung, he thong tra trang thai <code>ambiguous</code> thay vi doan.</p>
+<h3 id="cli-search">CLI search</h3>
+<p>Vi du:</p>
+<pre><code>py -3 -m chunking.search --query &quot;cap chung nhan dang ky xe&quot; --top-k 10</code></pre>
+<p>Search hien dung BM25 tren <code>enriched_text</code>, co ho tro filter theo <code>doc_id</code>, <code>topics</code>, <code>doc_role</code> trong index.</p>
+<h2 id="4-artifact-dau-ra">4. Artifact dau ra</h2>
+<div class="table-wrap"><table>
+<tr><th>Artifact</th><th>Vai tro</th></tr>
+<tr><td><code>data/laws/chunks/corpus_v1_chunks.jsonl</code></td><td>Danh sach chunk chuan hoa, moi dong la mot JSON object</td></tr>
+<tr><td><code>data/laws/chunks/corpus_v1_lookup.json</code></td><td>Index tra cuu theo vi tri phap ly va alias van ban</td></tr>
+<tr><td><code>data/laws/chunks/corpus_v1_bm25.json</code></td><td>BM25 index offline</td></tr>
+<tr><td><code>data/laws/chunks/corpus_v1_stats.json</code></td><td>Thong ke build, canh bao parser/chunker</td></tr>
+</table></div>
+<h2 id="5-ket-qua-build-hien-tai">5. Ket qua build hien tai</h2>
+<p>Ket qua tu <code>corpus_v1_stats.json</code> sau lan build gan nhat:</p>
+<div class="table-wrap"><table>
+<tr><th>Chi so</th><th>Gia tri</th></tr>
+<tr><td>So file dau vao</td><td>8</td></tr>
+<tr><td>Tong so chunk</td><td>4076</td></tr>
+<tr><td>Chunk level <code>article</code></td><td>20</td></tr>
+<tr><td>Chunk level <code>clause</code></td><td>1246</td></tr>
+<tr><td>Chunk level <code>point</code></td><td>2432</td></tr>
+<tr><td>Chunk level <code>section_or_paragraph</code></td><td>378</td></tr>
+<tr><td>Chunk khong thuoc Dieu</td><td>8</td></tr>
+<tr><td>Warning</td><td>8</td></tr>
+</table></div>
+<p>Phan bo chunk theo van ban:</p>
+<div class="table-wrap"><table>
+<tr><th><code>doc_id</code></th><th>So chunk</th></tr>
+<tr><td><code>LAW-DUONGBO-2024</code></td><td>754</td></tr>
+<tr><td><code>LAW-TTATGTDB-2024</code></td><td>880</td></tr>
+<tr><td><code>ND-165-2024</code></td><td>647</td></tr>
+<tr><td><code>ND-168-2024</code></td><td>986</td></tr>
+<tr><td><code>TT-47-2024-BGTVT</code></td><td>368</td></tr>
+<tr><td><code>TT-65-2024-BCA</code></td><td>55</td></tr>
+<tr><td><code>TT-79-2024-BCA</code></td><td>386</td></tr>
+</table></div>
+<p>So Dieu parse duoc theo van ban:</p>
+<div class="table-wrap"><table>
+<tr><th><code>doc_id</code></th><th>So Dieu</th></tr>
+<tr><td><code>LAW-DUONGBO-2024</code></td><td>86</td></tr>
+<tr><td><code>LAW-TTATGTDB-2024</code></td><td>89</td></tr>
+<tr><td><code>ND-165-2024</code></td><td>69</td></tr>
+<tr><td><code>ND-168-2024</code></td><td>52</td></tr>
+<tr><td><code>TT-47-2024-BGTVT</code></td><td>35</td></tr>
+<tr><td><code>TT-65-2024-BCA</code></td><td>11</td></tr>
+<tr><td><code>TT-79-2024-BCA</code></td><td>42</td></tr>
+</table></div>
+<p>Ghi chu: 8 warning hien tai la <code>preamble_without_article</code>, tuc moi file co phan mo dau/meta khong nam trong Dieu. Day la warning chap nhan duoc, khong phai loi mat noi dung.</p>
+<h2 id="6-schema-chunk-da-chot">6. Schema chunk da chot</h2>
+<p>Moi chunk JSONL co cac truong bat buoc:</p>
+<pre><code>chunk_id
+doc_id
+official_symbol
+title
+source_md
+article_path
+level
+heading_chain
+topics
+implements_laws
+text
+enriched_text
+content_hash</code></pre>
+<p><code>article_path</code> la object chuan hoa gom cac cap vi tri phap ly co the co: <code>article</code>, <code>clause</code>, <code>point</code>, <code>section</code>. <code>chunk_id</code> la ASCII on dinh, sinh tu <code>doc_id + article_path + ordinal</code>.</p>
+<h2 id="7-ket-qua-kiem-chung">7. Ket qua kiem chung</h2>
+<p>Da chay unit test:</p>
+<pre><code>py -3 -m pytest -q</code></pre>
+<p>Ket qua:</p>
+<pre><code>25 passed in 0.10s</code></pre>
+<p>Da smoke test lookup:</p>
+<pre><code>py -3 -m chunking.lookup --query &quot;diem d khoan 1 Dieu 6 Nghi dinh 168&quot;</code></pre>
+<p>Ket qua tra <code>status=ok</code>, key <code>ND-168-2024|6|1|d</code>, chunk thuoc <code>ND-168-2024</code>.</p>
+<p>Da smoke test BM25:</p>
+<pre><code>py -3 -m chunking.search --query &quot;cap chung nhan dang ky xe&quot; --top-k 3</code></pre>
+<p>Ket qua tra top-k khong rong va co diem BM25 deterministic tren cung input. Khi can ep pham vi theo thu tuc dang ky xe, dung them filter <code>doc_id=TT-79-2024-BCA</code>.</p>
+<h2 id="8-test-coverage-hien-co">8. Test coverage hien co</h2>
+<p>Da co test cho:</p>
+<ul><li>Parse Dieu/Khoan/Diem.</li><li>Parse diem <code>d)</code>.</li><li>Giu bang, caption va facts cung chunk.</li><li>Sinh <code>chunk_id</code> on dinh khi chay lai.</li><li>Chunk fallback khi khong co Dieu va co warning.</li><li>Lookup <code>Dieu 6 Nghi dinh 168</code>.</li><li>Lookup <code>khoan 2 Dieu 6 Nghi dinh 168</code>.</li><li>Lookup <code>diem a khoan 2 Dieu 6 Nghi dinh 168</code>.</li><li>Query <code>Dieu 6</code> bi ambiguous khi nhieu van ban cung co Dieu 6.</li><li>BM25 tra top-k khong rong.</li><li>Filter BM25 theo <code>doc_id</code>.</li><li>Ket qua BM25 deterministic.</li></ul>
+<p>Da tao fixture gold set:</p>
+<pre><code>tests/fixtures/gold_queries_v1.yaml</code></pre>
+<p>Viec con nen lam: them evaluator tu dong tinh Recall@10 tren gold set nay de bien nguong 0.80 thanh quality gate trong CI.</p>
+<h2 id="9-debug-checklist">9. Debug checklist</h2>
+<p>Neu chunk count qua thap:</p>
+<ul><li>Kiem tra heading <code>## Dieu</code>.</li><li>Kiem tra OCR co lam hong dau so Dieu/Khoan/Diem khong.</li><li>Kiem tra warning trong <code>corpus_v1_stats.json</code>.</li></ul>
+<p>Neu lookup sai:</p>
+<ul><li>Kiem tra alias van ban trong <code>chunking/schema.py</code>.</li><li>Kiem tra key trong <code>corpus_v1_lookup.json</code>.</li><li>Kiem tra query co thieu doc hint khong; neu thieu, trang thai dung la <code>ambiguous</code>.</li></ul>
+<p>Neu BM25 nhieu ket qua nhieu:</p>
+<ul><li>Kiem tra <code>enriched_text</code>.</li><li>Kiem tra tokenizer co giu dung so hieu van ban va tu viet tat phap ly khong.</li><li>Kiem tra filter <code>doc_id</code>, <code>topics</code>, <code>doc_role</code>.</li></ul>
+<p>Neu OCR lam hong khoan/diem:</p>
+<ul><li>Them regex cleaning hoac parser rule bang code.</li><li>Them unit test tai <code>tests/test_chunking_unit.py</code>.</li><li>Khong sua tay Markdown da ingest.</li></ul>
+<p>Neu bang bi roi caption:</p>
+<ul><li>Kiem tra logic gom block trong <code>chunking/parser.py</code>.</li><li>Them fixture bang co caption <code><strong>Bang N</strong></code> va blockquote dien giai.</li></ul>
+<h2 id="10-viec-con-lai-de-hoan-thien-giai-doan-2">10. Viec con lai de hoan thien giai doan 2</h2>
+<p>1. Them command/evaluator cho <code>tests/fixtures/gold_queries_v1.yaml</code>. 2. Quyet dinh co commit generated artifacts trong <code>data/laws/chunks/</code> hay dua vao <code>.gitignore</code>. 3. Them README ngan cho cach rebuild chunk index. 4. Chay lai end-to-end sau moi lan corpus v1 thay doi.</p>
+<h2 id="11-lenh-tai-tao-nhanh">11. Lenh tai tao nhanh</h2>
+<pre><code>py -3 -m pytest -q
+py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m chunking.lookup --query &quot;Dieu 6 Nghi dinh 168&quot;
+py -3 -m chunking.search --query &quot;cap chung nhan dang ky xe&quot; --top-k 10
+py -3 scripts/build_docs_html.py</code></pre>
+</article></main>
+  </div>
+</body>
+</html>

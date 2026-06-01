@@ -1,0 +1,135 @@
+import json
+from pathlib import Path
+
+from chunking.bm25 import build_bm25_index, search
+from chunking.lookup import build_lookup, lookup_query
+from chunking.splitter import chunk_markdown_file
+
+
+def _write_md(tmp_path: Path, name: str, body: str, doc_id: str = "ND-168-2024") -> Path:
+    p = tmp_path / name
+    p.write_text(
+        "\n".join(
+            [
+                "---",
+                f"doc_id: {doc_id}",
+                "official_symbol: 168/2024/NĐ-CP" if doc_id == "ND-168-2024" else "official_symbol: 79/2024/TT-BCA",
+                "title: Test title",
+                "issuer: Test issuer",
+                "---",
+                "",
+                body,
+            ]
+        ),
+        encoding="utf-8",
+    )
+    return p
+
+
+def test_chunker_parses_article_clause_point_and_diem_dd(tmp_path):
+    md = _write_md(
+        tmp_path,
+        "nd168.md",
+        """# Chương I QUY ĐỊNH CHUNG
+## Điều 6. Xử phạt người điều khiển xe
+1. Phạt tiền từ 100.000 đồng đến 200.000 đồng.
+a) Không chấp hành hiệu lệnh.
+đ) Không đội mũ bảo hiểm.
+2. Phạt tiền từ 300.000 đồng đến 400.000 đồng.
+""",
+    )
+    chunks, warnings, articles = chunk_markdown_file(md)
+    assert warnings == []
+    assert articles == 1
+    assert any(c.article_path.article == "Điều 6" for c in chunks)
+    assert any(c.article_path.clause == "1" for c in chunks)
+    assert any(c.article_path.point == "đ" for c in chunks)
+    ids_first = [c.chunk_id for c in chunks]
+    ids_second = [c.chunk_id for c in chunk_markdown_file(md)[0]]
+    assert ids_first == ids_second
+
+
+def test_chunker_keeps_table_caption_and_facts_together(tmp_path):
+    md = _write_md(
+        tmp_path,
+        "table.md",
+        """## Điều 7. Bảng thử
+1. Nội dung trước bảng.
+**Bảng 1**
+| A | B |
+| --- | --- |
+| X | Y |
+
+> Diễn giải Bảng 1: X có B=Y.
+""",
+    )
+    chunks, _, _ = chunk_markdown_file(md)
+    table_chunks = [c for c in chunks if "Bảng 1" in c.text]
+    assert table_chunks
+    assert "| A | B |" in table_chunks[0].text
+    assert "Diễn giải Bảng 1" in table_chunks[0].text
+
+
+def test_chunker_fallback_without_article_warns(tmp_path):
+    md = _write_md(tmp_path, "fallback.md", "Văn bản mở đầu không có Điều.")
+    chunks, warnings, articles = chunk_markdown_file(md)
+    assert articles == 0
+    assert warnings
+    assert chunks[0].level == "section_or_paragraph"
+    assert chunks[0].article_path.article is None
+
+
+def test_lookup_specific_and_ambiguous(tmp_path):
+    md1 = _write_md(
+        tmp_path,
+        "nd168.md",
+        """## Điều 6. Xử phạt
+1. Khoản một.
+2. Khoản hai.
+a) Điểm a.
+""",
+        doc_id="ND-168-2024",
+    )
+    md2 = _write_md(
+        tmp_path,
+        "tt79.md",
+        """## Điều 6. Trách nhiệm của chủ xe
+1. Chủ xe kê khai.
+""",
+        doc_id="TT-79-2024-BCA",
+    )
+    chunks = [c.as_dict() for c in chunk_markdown_file(md1)[0] + chunk_markdown_file(md2)[0]]
+    index = build_lookup(chunks)
+    result = lookup_query(index, "khoản 2 Điều 6 Nghị định 168")
+    assert result["status"] == "ok"
+    assert result["matches"]
+    assert all(m["doc_id"] == "ND-168-2024" for m in result["matches"])
+    ambiguous = lookup_query(index, "Điều 6")
+    assert ambiguous["status"] == "ambiguous"
+
+
+def test_bm25_search_and_doc_filter_is_deterministic():
+    chunks = [
+        {
+            "chunk_id": "a",
+            "doc_id": "TT-79-2024-BCA",
+            "topics": ["vehicle_registration_plates"],
+            "doc_role": "vehicle_registration_plates",
+            "text": "cấp chứng nhận đăng ký xe",
+            "enriched_text": "Thông tư 79 cấp chứng nhận đăng ký xe",
+        },
+        {
+            "chunk_id": "b",
+            "doc_id": "ND-168-2024",
+            "topics": ["penalty_points"],
+            "doc_role": "sanctions_administrative",
+            "text": "xử phạt vi phạm",
+            "enriched_text": "Nghị định 168 xử phạt vi phạm",
+        },
+    ]
+    index = build_bm25_index(chunks)
+    first = search(index, "đăng ký xe", top_k=10, doc_id="TT-79-2024-BCA")
+    second = search(json.loads(json.dumps(index, ensure_ascii=False)), "đăng ký xe", top_k=10, doc_id="TT-79-2024-BCA")
+    assert first == second
+    assert first
+    assert all(r["doc_id"] == "TT-79-2024-BCA" for r in first)
