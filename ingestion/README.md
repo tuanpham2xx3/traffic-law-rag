@@ -45,7 +45,7 @@ Script hỗ trợ (thư mục [scripts/](../scripts/)):
 Phụ thuộc bên ngoài package (không chỉnh tại đây):
 
 - [data/laws/raw/](../data/laws/raw/) — PDF gốc.
-- [data/laws/corpus_v1_manifest.yaml](../data/laws/corpus_v1_manifest.yaml) — danh sách 15 file PDF v1 + metadata.
+- [data/laws/corpus_v1_manifest.yaml](../data/laws/corpus_v1_manifest.yaml) — danh sách entry PDF corpus v1 + metadata (số lượng theo file manifest).
 - [data/laws/preprocessed/](../data/laws/preprocessed/) — output `.md` (tạo bởi pipeline).
 - `data/tesseract-tessdata/tessdata/*.traineddata` — gói ngôn ngữ Tesseract dùng cho OCR tiếng Việt (tạo bởi `scripts/fetch_tesseract_vie_tessdata.py`; mặc định **gitignore** để không commit file lớn).
 - [tests/test_ingestion_unit.py](../tests/test_ingestion_unit.py) — pytest cho hàm thuần.
@@ -101,7 +101,7 @@ Sinh `data/laws/preprocessed/_pilot/TT-38-2024-BGTVT/...md`; không đè bản f
 py -3 -m ingestion --manifest data/laws/corpus_v1_manifest.yaml
 ```
 
-Sinh `data/laws/preprocessed/<doc_id>/<stem>.md` cho cả 15 entry trong manifest + `data/laws/preprocessed/_runs/_last_ingest_stats.json`.
+Sinh `data/laws/preprocessed/<doc_id>/<stem>.md` cho mọi entry trong manifest + `data/laws/preprocessed/_runs/_last_ingest_stats.json`.
 
 ### 4.5 Một PDF rời (không cần manifest)
 
@@ -259,14 +259,9 @@ data/laws/preprocessed/<doc_id>/<stem>.md
 
 ### 8.1 Phân loại PDF trong manifest v1 (heuristic trang 1)
 
-Kiểm tra `extract_words()` và `extract_text()` trên trang đầu:
+Kiểm tra `extract_words()` và `extract_text()` trên trang đầu — **phụ thuộc nội dung manifest hiện tại**. Ví dụ sau khi chỉnh corpus v1 (8 entry): các luật PDF thường có lớp text; một số NĐ/TT-BCA bản scan (ví dụ `ND-168-2024`, `TT-79-2024-BCA`, `TT-65-2024-BCA`) có thể không có text layer và cần OCR.
 
-| Nhóm | Số file | Ghi chú |
-|------|---------|---------|
-| Có lớp text (pdfplumber dùng được) | 9 | Hai phần Luật TTATGTĐB, Luật Đường bộ, TT-35 (+ kem), TT-38, TT-47, TT-51 (+ kem QCVN). |
-| Scan, không text layer | 6 | `ND-168-2024`, `TT-79-2024-BCA`, `TT-73-2024-BCA`, `TT-72-2024-BCA`, `TT-72-2024-BCA__bieu_mau_a3`, `TT-72-2024-BCA__bieu_mau_a4_1`. |
-
-Trước khi có OCR, 6 file scan tạo `.md` gần như rỗng; `cli.py` gắn `empty_after_clean` vì `clean_text` sau chuỗi rỗng vẫn rỗng.
+Trước khi có OCR, PDF scan tạo `.md` gần như rỗng; `cli.py` gắn `empty_after_clean` vì `clean_text` sau chuỗi rỗng vẫn rỗng.
 
 ### 8.2 Đã triển khai thêm
 
@@ -275,16 +270,14 @@ Trước khi có OCR, 6 file scan tạo `.md` gần như rỗng; `cli.py` gắn 
 - **Script** `scripts/fetch_tesseract_vie_tessdata.py` và `scripts/ingest_pilot_image_only_manifest.py` (chạy lại ingest pilot cho đúng các PDF scan).
 - **Phụ thuộc** trong [pyproject.toml](../pyproject.toml): `pymupdf`, `pytesseract`, `pillow` (cùng `pdfplumber`, `PyYAML`).
 
-### 8.3 Kết quả pilot sau OCR tiếng Việt (6 PDF scan)
+### 8.3 Kết quả pilot sau OCR tiếng Việt (lịch sử chạy thử)
 
-Đã chạy `ingest_pilot_image_only_manifest.py` trên máy dev: cả 6 file **status ok**, có body dài (thứ tự manifest: ND-168 → TT-79 → TT-73 → TT-72 + 2 phụ lục); tổng thời gian cỡ **mười mấy phút** (OCR chiếm chủ yếu).
+Đã từng chạy `ingest_pilot_image_only_manifest.py` trên bộ manifest cũ gồm nhiều PDF scan BCA/NĐ (thời điểm đó khoảng sáu file lớn); tổng thời gian OCR cỡ **mười mấy phút** tùy máy. Sau mỗi lần đổi manifest, chạy lại script hoặc `py -3 -m ingestion --pilot` để cập nhật `_pilot/`.
 
 **Chất lượng:**
 
-- **Luồng pdfplumber** (9 file có text): cấu trúc Chương / Điều và bảng markdown ổn; `warnings` thường có `page_*:rejected_table:*` khi bảng bị từ chối nhưng chữ vẫn được reclaim về đoạn văn khi hợp lý.
+- **Luồng pdfplumber** (PDF có text): cấu trúc Chương / Điều và bảng markdown ổn; `warnings` thường có `page_*:rejected_table:*` khi bảng bị từ chối nhưng chữ vẫn được reclaim về đoạn văn khi hợp lý.
 - **Luồng OCR + `vie`**: tiếng Việt đọc được, dấu tốt hơn hẳn so với chỉ `eng`; vẫn có lỗi kiểu nhầm ký tự số/chữ (`11` vs `l1`), vài từ ghép sai — chấp nhận được cho RAG nếu có bước post-check hoặc trích dẫn nguồn PDF.
-- **TT-38 (text)**: đôi khi dòng “Số / ngày” trên trang bìa parse thiếu trong body; metadata `official_symbol` trong YAML vẫn đúng.
-- **TT-51 (text)**: một số bản PDF chỉ là phần ban hành QCVN ngắn; nội dung QCVN đầy đủ có thể nằm file `__kem` riêng trong manifest.
 
 ### 8.4 Gợi ý tiếp theo (không bắt buộc)
 

@@ -11,11 +11,11 @@ Tài liệu này rút ra checklist triển khai cho dự án **Traffic-RAG** hi�
 
 ## 1) Chốt phạm vi sản phẩm và corpus lõi v1
 
-- [x] **Xác định “core v1”** (6–12 văn bản) theo 4 nhóm câu hỏi phổ biến — **đã chốt 10 `doc_id`** trong [traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md](traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md):
-  - **Penalty/points**: `ND-168-2024` + nền `LAW-TTATGTDB-2024`, `LAW-DUONGBO-2024`; bổ trợ `TT-73-2024-BCA`
-  - **Rules-of-road**: `TT-38-2024-BGTVT`, `TT-51-2024-BGTVT` (+ `__kem`)
+- [x] **Xác định “core v1”** đã lược bớt — **8 file PDF trong manifest hiện tại** trong [traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md](traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md):
+  - **Penalty/points**: `ND-168-2024`, `TT-65-2024-BCA` + nền `LAW-TTATGTDB-2024`, `LAW-DUONGBO-2024`
+  - **Rules-of-road nền**: `LAW-TTATGTDB-2024__phan2`
   - **Registry/plates**: `TT-79-2024-BCA`
-  - **Inspection/procedures**: `TT-47-2024-BGTVT`; thêm `TT-35-2024-BGTVT` (GPLX), `TT-72-2024-BCA` (TNGT + biểu mẫu)
+  - **Inspection/procedures**: `TT-47-2024-BGTVT`; bổ trợ liên nhánh `ND-165-2024`
 - [x] Định nghĩa rõ **in-scope/out-of-scope** và policy **refusal** — xem cùng file trên (mục 2).
 - [x] Chốt **niên độ** và **trạng thái hiệu lực** (metadata `status`, `effective_date`, `version_date`) — xem cùng file (mục 3).
 
@@ -197,4 +197,3 @@ Báo cáo tham khảo “ghép cross-ref” bằng prompt rules; dự án hiện
   - cập nhật glossary + doc_role/topic mapping
   - thêm ít nhất vài câu gold + regression gate
   - tái index offline
-

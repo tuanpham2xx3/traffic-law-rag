@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Index HTML tĩnh từ các file Markdown trong <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Tổng quan</a><div class="nav-group"><p class="nav-title">Tổng quan dự án</p><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html" style="background:#fff;font-weight:700">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Kế hoạch triển khai</p><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a></div><div class="nav-group"><p class="nav-title">Corpus và dữ liệu</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Tham khảo kỹ thuật</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</h1>
+      <p class="meta">Nguồn: <code>traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md</code> · Nhóm: Tổng quan dự án</p>
+    </div>
+    <a href="index.html">Về index</a>
+  </div>
+  <h1 id="traffic-rag-giai-o-n-1-m-c-ti-u-ch-t-corpus-l-i-v1">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</h1>
+<p>Tài liệu này <strong>chốt</strong> nội dung mục §1 trong <a href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.md">traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.md</a> (phạm vi sản phẩm, in/out-of-scope, refusal, niên độ metadata) và <strong>danh sách corpus lõi v1</strong> (ưu tiên ingest/index trước khi mở rộng v2).</p>
+<p>Tham chiếu mục tiêu tổng quát: <a href="traffic-rag-muc-tieu-va-pham-vi.md">traffic-rag-muc-tieu-va-pham-vi.md</a>. Danh mục file gốc: <a href="data.md">data.md</a>.</p>
+<hr>
+<h2 id="1-m-c-ti-u-giai-o-n-1-b-t-u-ingest-th">1. Mục tiêu Giai đoạn 1 (đủ để bắt đầu ingest thử)</h2>
+<div class="table-wrap"><table>
+<tr><th>Mục</th><th>Chốt</th></tr>
+<tr><td><strong>Use case tối thiểu</strong></td><td>Trả lời câu hỏi phổ biến của người tham gia GTĐB và GPLX: <strong>phạt / trừ điểm</strong>, <strong>quy tắc hành lang</strong>, <strong>đăng ký &amp; biển</strong>, <strong>kiểm định &amp; thủ tục</strong>, kèm <strong>trích dẫn</strong> tới mức chi tiết có trong văn bản (Điều/Khoản/Điểm hoặc Mục/bảng).</td></tr>
+<tr><td><strong>Chống ảo giác</strong></td><td>Không suy diễn <strong>số</strong> (tiền phạt, điểm trừ, thời hạn tước GPLX, …) khi chunk không chứa đúng căn cứ; ưu tiên <strong>từ chối có kiểm soát</strong> + hướng dẫn tra cứu (đúng tinh thần báo cáo tham khảo §1.1).</td></tr>
+<tr><td><strong>Đa ý</strong></td><td>Phân tách câu hỏi nhiều phần; mỗi phần có trích dẫn hoặc được đánh dấu <em>không có trong corpus v1</em>.</td></tr>
+<tr><td><strong>Corpus</strong></td><td><strong>8 file PDF trong manifest hiện tại</strong> (7 <code>doc_id</code> duy nhất vì <code>LAW-TTATGTDB-2024</code> tách 2 phần); mở rộng v2 theo topic sau khi v1 ổn định metric.</td></tr>
+</table></div>
+<hr>
+<h2 id="2-in-scope-out-of-scope-refusal-v1">2. In-scope / Out-of-scope &amp; refusal (v1)</h2>
+<h3 id="trong-ph-m-vi-v1">Trong phạm vi v1</h3>
+<ul><li>Câu hỏi có thể <strong>giải đáp từ</strong> các văn bản thuộc <strong>bảng corpus v1</strong> (mục 4) và <strong>phần kèm</strong> đã liệt kê trong <a href="data.md">data.md</a> cho đúng <code>doc_id</code> đó.</li><li>Tra cứu <strong>định nghĩa, điều kiện, quy tắc, thủ tục, mức phạt</strong> nếu nội dung nằm trong các văn bản đó.</li></ul>
+<h3 id="ngo-i-ph-m-vi-v1-m-c-nh-refuse-ch-a-c-trong-v1">Ngoài phạm vi v1 (mặc định refuse / «chưa có trong v1»)</h3>
+<ul><li>Văn bản <strong>không</strong> nằm trong corpus v1 (dù đã có file trong <code>data/laws/raw</code> — ví dụ <code>TT-38</code>, <code>TT-51</code>, <code>TT-35</code>, <code>TT-72</code>, <code>TT-73</code>, BQP, QCVN TT 56, phụ lục NĐ 165, …): trả lời <strong>không dùng</strong> nội dung đó cho đến khi mở rộng corpus hoặc route rõ «ngoài v1».</li><li><strong>Tư vấn pháp lý cá nhân hóa</strong> thay luật sư / quyết định của cơ quan có thẩm quyền.</li><li><strong>Tình huống thực tế không được văn bản điều chỉnh</strong> (chỉ được phân tích nếu sau này có policy luồng suy luận có kiểm soát, gắn nhãn không phải trích dẫn pháp luật).</li><li><strong>Pháp luật khác lĩnh vực</strong> hoặc <strong>giao thông không đường bộ</strong> nếu không có trong v1.</li></ul>
+<h3 id="refusal-policy-ng-n">Refusal (policy ngắn)</h3>
+<p>1. <strong>Thiếu chunk / thiếu căn cứ số</strong> — không bỊa; trả lời phần chắc chắn + <code>refusal</code> cho phần còn lại (hoặc toàn bộ nếu không có đoạn nào liên quan). 2. <strong>Hỏi ngoài v1</strong> — mẫu: nêu corpus hiện tại chỉ gồm v1; gợi ý tra Cổng thông tin Chính phủ / văn bản gốc. 3. <strong>Yêu cầu quyết định pháp lý chính thức</strong> — từ chối + disclaimer.</p>
+<hr>
+<h2 id="3-ni-n-metadata-hi-u-l-c-v1">3. Niên độ &amp; metadata hiệu lực (v1)</h2>
+<p><code>doc_id</code>, <code>official_symbol</code>, <code>title</code>, <code>issuer</code>, <code>status</code> (mặc định <code>active</code> cho v1 nếu chưa có bảng sửa đổi), <code>effective_date</code> / <code>version_date</code> (điền từ văn bản gốc hoặc Cổng dữ liệu khi có; trước đó để <code>null</code> + cờ <code>effective_date_verified: false</code>).</p>
+<ul><li><strong>Niên độ corpus v1:</strong> khung <strong>Luật / NĐ / TT 2024</strong> (và TT/BCA/BQP liên quan trực tiếp đã chọn), bám nguồn PDF đã chuẩn hóa tên trong <code>data/laws/raw/</code>.</li><li><strong>Trường metadata tối thiểu</strong> (áp dụng khi ingest — khớp checklist §2):</li><li><strong>Không</strong> trích dẫn «âm thầm» văn bản chưa ingest: filter retrieval theo <strong>tập <code>doc_id</code> v1</strong>.</li></ul>
+<hr>
+<h2 id="4-corpus-l-i-v1-8-file-pdf-l-c-b-t">4. Corpus lõi v1 — 8 file PDF đã lược bớt</h2>
+<p>Đường dẫn dưới đây là <strong>tương đối</strong> trong <code>data/laws/raw/</code> (cùng quy ước <a href="data.md">data.md</a>).</p>
+<div class="table-wrap"><table>
+<tr><th>#</th><th><code>doc_id</code></th><th>Nhóm câu hỏi chính</th><th>File thân văn</th></tr>
+<tr><td>1</td><td><code>LAW-TTATGTDB-2024</code></td><td>Luật nền TTATGTĐB 2024, phần quy định chung</td><td><code>LAW-TTATGTDB-2024_bundle/LAW-TTATGTDB-2024__phan1.pdf</code></td></tr>
+<tr><td>2</td><td><code>LAW-TTATGTDB-2024</code></td><td>Luật nền TTATGTĐB 2024, phần quy tắc giao thông đường bộ</td><td><code>LAW-TTATGTDB-2024_bundle/LAW-TTATGTDB-2024__phan2.pdf</code></td></tr>
+<tr><td>3</td><td><code>LAW-DUONGBO-2024</code></td><td>Luật nền hoạt động và quản lý đường bộ</td><td><code>LAW-DUONGBO-2024_bundle/LAW-DUONGBO-2024.pdf</code></td></tr>
+<tr><td>4</td><td><code>ND-165-2024</code></td><td>Nghị định liên nhánh, hướng dẫn Luật Đường bộ và Điều 77 Luật TTATGTĐB</td><td><code>ND-165-2024/ND-165-2024.pdf</code></td></tr>
+<tr><td>5</td><td><code>ND-168-2024</code></td><td><strong>Penalty / điểm / tước GPLX</strong></td><td><code>LAW-TTATGTDB-2024_bundle/ND-168-2024.pdf</code></td></tr>
+<tr><td>6</td><td><code>TT-47-2024-BGTVT</code></td><td><strong>Kiểm định / chứng nhận ATKT&amp;MT</strong></td><td><code>LAW-TTATGTDB-2024_bundle/TT-47-2024-BGTVT.pdf</code></td></tr>
+<tr><td>7</td><td><code>TT-65-2024-BCA</code></td><td>Phục hồi điểm GPLX qua kiểm tra kiến thức pháp luật TTATGTĐB</td><td><code>LAW-TTATGTDB-2024_bundle/TT-65-2024-BCA.pdf</code></td></tr>
+<tr><td>8</td><td><code>TT-79-2024-BCA</code></td><td><strong>Đăng ký / biển số</strong></td><td><code>LAW-TTATGTDB-2024_bundle/TT-79-2024-BCA.pdf</code></td></tr>
+</table></div>
+<p><strong>Ghi chú</strong></p>
+<ul><li>Số lượng <strong>8 file PDF</strong> là lựa chọn đã lược bớt để kiểm soát chất lượng trước; riêng <code>LAW-TTATGTDB-2024</code> có 2 file PDF nhưng cùng một <code>doc_id</code>.</li><li>Các nhóm <strong>Penalty/points</strong>, <strong>Registry</strong>, <strong>Inspection/procedures</strong> và nền <strong>Rules-of-road cấp Luật</strong> đều có đại diện; hai <strong>Luật</strong> đảm bảo <code>implements_laws</code> và cross-ref sau này.</li></ul>
+<hr>
+<h2 id="5-m-r-ng-v2-kh-ng-thu-c-giai-o-n-1-ch-nh-h-ng">5. Mở rộng v2 (không thuộc Giai đoạn 1 — chỉ định hướng)</h2>
+<ul><li>Theo <strong>topic</strong> trong <a href="data.md">data.md</a>: vận tải, hàng nguy hiểm, NĐ 165 (song luật), TT BQP, QCVN TT 56, phụ lục TT 53–55 chi tiết, …</li><li>Mỗi lần mở rộng: cập nhật bảng corpus, glossary, gold set §9 checklist, và regression gate.</li></ul>
+<hr>
+<h2 id="li-n-k-t">Liên kết</h2>
+<ul><li><a href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.md">traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.md</a> — checklist đầy đủ (§1 đã thực hiện tại tài liệu này).</li><li><a href="traffic-rag-muc-tieu-va-pham-vi.md">traffic-rag-muc-tieu-va-pham-vi.md</a> — mục tiêu sản phẩm.</li><li><a href="data.md">data.md</a> — mapping file raw.</li></ul>
+</article></main>
+  </div>
+</body>
+</html>

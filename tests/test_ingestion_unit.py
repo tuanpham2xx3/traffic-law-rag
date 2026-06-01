@@ -178,3 +178,44 @@ def test_table_to_facts_skips_when_too_many_rows():
     header = ["A", "B"]
     big = [[f"r{i}", str(i)] for i in range(25)]
     assert table_to_facts(None, header, big, max_rows=20) == ""
+
+
+def test_clean_text_ocr_8_as_a_and_trailing_pipe():
+    raw = (
+        "1. Tr\xe1ch nhi\u1ec7m\n"
+        "_. 8) C\u0103n c\u1ee9 danh s\xe1ch xe\n"
+        "b) Ti\u1ebfp theo |\n"
+    )
+    out = clean_text(raw)
+    assert "a) C\u0103n c\u1ee9" in out
+    assert "|\n" not in out or "b) Ti\u1ebfp theo" in out
+    assert not out.rstrip().endswith("|")
+
+
+def test_clean_text_drops_standalone_margin_number():
+    raw = "N\u1ed9i dung h\u1ee3p l\u1ec7\n-21\nTi\u1ebfp t\u1ee5c"
+    out = clean_text(raw)
+    assert "-21" not in out.splitlines()
+    assert "Ti\u1ebfp t\u1ee5c" in out
+
+
+def test_clean_text_ocr_underbar_dieu_and_dot_number():
+    dieu = "\u0110i\u1ec1u 27. Tr\xe1ch nhi\u1ec7m"
+    raw = f"_ {dieu}\n. 2. Tr\xe1ch nhi\u1ec7m kh\xe1c"
+    out = clean_text(raw)
+    assert out.startswith(dieu) or dieu in out.splitlines()[0]
+    assert ". 2." not in out
+    assert out.splitlines()[1].startswith("2.")
+
+
+def test_clean_text_ocr_muc_pipe_and_trailing_paren_colon():
+    raw = "M\u1ee5c 7 | \u0110\u0102NG K\u00dd\n"
+    out = clean_text(raw)
+    assert "M\u1ee5c 7. \u0110\u0102NG" in out
+    raw2 = "(\u0111\u1ed1i v\u1edbi xe). :"
+    assert clean_text(raw2) == "(\u0111\u1ed1i v\u1edbi xe)."
+
+
+def test_clean_text_preserves_markdown_table_row():
+    row = "| A | B |"
+    assert clean_text(row) == row

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG — Mục tiêu và phạm vi dự án</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Index HTML tĩnh từ các file Markdown trong <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Tổng quan</a><div class="nav-group"><p class="nav-title">Tổng quan dự án</p><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html" style="background:#fff;font-weight:700">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Kế hoạch triển khai</p><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a></div><div class="nav-group"><p class="nav-title">Corpus và dữ liệu</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Tham khảo kỹ thuật</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic-RAG — Mục tiêu và phạm vi dự án</h1>
+      <p class="meta">Nguồn: <code>traffic-rag-muc-tieu-va-pham-vi.md</code> · Nhóm: Tổng quan dự án</p>
+    </div>
+    <a href="index.html">Về index</a>
+  </div>
+  <h1 id="traffic-rag-m-c-ti-u-v-ph-m-vi-d-n">Traffic-RAG — Mục tiêu và phạm vi dự án</h1>
+<h2 id="t-m-t-t">Tóm tắt</h2>
+<p><strong>Traffic-RAG</strong> là trợ lý AI trả lời câu hỏi về <strong>pháp luật giao thông đường bộ Việt Nam</strong>, ưu tiên <strong>khung pháp lý mới (2024–2025)</strong> gồm Luật, Nghị định và Thông tư đã được phân loại trong danh mục dự án (tham chiếu <a href="data.md">data.md</a> và tài liệu phân loại metadata).</p>
+<hr>
+<h2 id="m-c-ti-u-c-th">Mục tiêu cụ thể</h2>
+<h3 id="1-tr-l-i-b-m-s-t-v-n-b-n-g-c">1. Trả lời bám sát văn bản gốc</h3>
+<ul><li>Mỗi câu trả lời <strong>trích dẫn rõ nguồn</strong> tới mức chi tiết <strong>nhỏ nhất có trong văn bản</strong> (ví dụ: <strong>Điều / Khoản / Điểm</strong> đối với Luật, Nghị định; <strong>Mục / Tiểu mục / bảng</strong> đối với Thông tư hoặc Quy chuẩn kỹ thuật khi không có cấu trúc Điều-Khoản-Điểm).</li><li>Không diễn giải thành “số điều giả” hoặc trộn nội dung hai điều khác nhau nếu văn bản không cho phép suy ra.</li></ul>
+<h3 id="2-ch-ng-o-gi-c-hallucination">2. Chống ảo giác (hallucination)</h3>
+<ul><li><strong>Không bịa</strong> mức phạt tiền, mức trừ điểm, thời hạn tước GPLX, hoặc con số cụ thể nếu chunk / ngữ cảnh không chứa đúng nội dung đó.</li><li>Khi <strong>không đủ căn cứ</strong> trong kho tri thức đã truy xuất: trả lời theo hướng <strong>từ chối có kiểm soát</strong> (nêu rõ phần chưa có trong tài liệu, gợi ý tra cứu điều khoản hoặc cơ quan có thẩm quyền), thay vì suy đoán.</li><li>Phân biệt rõ <strong>niên hạn văn bản</strong> (ví dụ bộ luật 2024) với câu hỏi mang ngữ cảnh “trước đây / sau này” nếu sau này corpus mở rộng.</li></ul>
+<h3 id="3-x-l-a-multi-intent">3. Xử lý đa ý (multi-intent)</h3>
+<ul><li>Một câu hỏi tự nhiên có thể gói <strong>nhiều câu con</strong> (ví dụ: mức phạt + trừ điểm GPLX + tước quyền sử dụng GPLX + xử lý hành chính đối với phương tiện).</li><li>Hệ thống <strong>phân tách ý</strong> (decompose), trả lời <strong>từng phần có căn cứ</strong>, mỗi phần kèm trích dẫn; phần không có trong corpus thì xử lý theo mục 2.</li></ul>
+<h3 id="4-gi-i-quy-t-cross-reference-tham-chi-u-ch-o">4. Giải quyết cross-reference (tham chiếu chéo)</h3>
+<ul><li>Khi điều khoản A <strong>dẫn chiếu</strong> tới điều khoản B (cùng văn bản hoặc văn bản khác trong phạm vi corpus), pipeline <strong>bổ sung ngữ cảnh</strong> cho B (retrieval lần hai, graph, hoặc rule theo bảng mapping — tùy kiến trúc triển khai).</li><li>Có <strong>giới hạn độ sâu / số bước</strong> kéo tham chiếu để tránh nổ tổ hợp ngữ cảnh và vượt token.</li></ul>
+<h3 id="5-nh-tuy-n-a-intent-routing">5. Định tuyến đa intent (routing)</h3>
+<ul><li>Phân luồng rõ: <strong>Q&amp;A pháp luật trong phạm vi corpus</strong> / <strong>chit-chat</strong> / <strong>tra cứu thông tin ngoài văn bản (web)</strong> / <strong>out-of-scope</strong> (không phải pháp luật GTĐB VN, hoặc không thuộc niên độ đã ingest).</li><li>Chỉ dùng nội dung web hoặc mô hình “suy luận tự do” khi <strong>đã chọn đúng luồng</strong> và có chính sách rõ (ví dụ: web chỉ để bổ sung tin <strong>không</strong> mang tính quy phạm pháp luật, hoặc từ chối nếu dự án chỉ cho phép corpus khép kín).</li></ul>
+<hr>
+<h2 id="ph-m-vi-scope">Phạm vi (scope)</h2>
+<h3 id="trong-ph-m-vi">Trong phạm vi</h3>
+<ul><li>Câu hỏi có thể giải đáp từ <strong>văn bản pháp luật và dưới luật</strong> đã được đưa vào hệ thống (Luật TTATGTĐB, Luật Đường bộ, Nghị định, Thông tư theo danh mục dự án).</li><li>Tra cứu <strong>định nghĩa, điều kiện, thủ tục, mức phạt, quy tắc kỹ thuật</strong> ghi trong các văn bản đó.</li></ul>
+<h3 id="ngo-i-ph-m-vi-c-n-t-ch-i-ho-c-chuy-n-h-ng">Ngoài phạm vi (cần từ chối hoặc chuyển hướng)</h3>
+<ul><li><strong>Tư vấn pháp lý cá nhân hóa</strong> thay cho luật sư / quyết định của cơ quan có thẩm quyền.</li><li><strong>Tình huống thực tế chưa có trong văn bản</strong> (chỉ được phân tích nếu dự án sau này cho phép luồng suy luận có kiểm soát và gắn nhãn “không phải trích dẫn pháp luật”).</li><li><strong>Pháp luật khác lĩnh vực</strong> hoặc giao thông <strong>không phải đường bộ</strong> nếu không nằm trong corpus đã khai báo.</li></ul>
+<hr>
+<h2 id="i-u-ch-nh-so-v-i-phrasing-ban-u-tr-nh-hi-u-nh-m">Điều chỉnh so với phrasing ban đầu (để tránh hiểu nhầm)</h2>
+<div class="table-wrap"><table>
+<tr><th>Ý gốc</th><th>Gợi ý</th></tr>
+<tr><td>Trích dẫn tới “điểm/khoản/điều”</td><td>Bổ sung <strong>Mục/bảng</strong> cho TT và QCVN; không ép mọi nguồn vào cấu trúc Điều-Khoản-Điểm nếu văn bản không có.</td></tr>
+<tr><td>Chống ảo giác</td><td>Thêm <strong>không suy diễn số liệu</strong> và <strong>niên độ văn bản</strong> khi người dùng hỏi lịch sử hoặc so sánh thời điểm.</td></tr>
+<tr><td>Cross-reference</td><td>Thêm <strong>giới hạn độ sâu</strong> và chi phí token.</td></tr>
+<tr><td>Routing</td><td>Thêm <strong>miễn trừ</strong>: không phải quyết định pháp lý chính thức; khuyến nghị xác minh tại văn bản gốc / Cổng thông tin Chính phủ / cơ quan ban hành khi cần.</td></tr>
+</table></div>
+<hr>
+<h2 id="ti-u-ch-th-nh-c-ng-o-l-ng-sau-n-y-g-i">Tiêu chí thành công (đo lường sau này — gợi ý)</h2>
+<ul><li>Tỷ lệ câu trả lời có <strong>ít nhất một trích dẫn</strong> đúng cấp chi tiết với chunk nguồn.</li><li>Tỷ lệ câu hỏi “có số” mà hệ thống <strong>không</strong> bịa khi thiếu chunk (precision trên tập kiểm thử).</li><li>Đa ý: tỷ lệ câu con được trả lời đủ với trích dẫn tương ứng hoặc được đánh dấu “không có trong corpus”.</li></ul>
+<hr>
+<h2 id="li-n-k-t-t-i-li-u-n-i-b">Liên kết tài liệu nội bộ</h2>
+<ul><li><a href="data.md">data.md</a> — danh mục văn bản 2024.</li><li><a href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md">traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md</a> — <strong>Giai đoạn 1:</strong> mục tiêu đã chốt, in/out-of-scope, refusal, metadata niên độ, <strong>corpus lõi v1</strong> (10 <code>doc_id</code>).</li><li><a href="rag_phân_loại_văn_bản_gt_7158f40a.plan.md">rag_phân_loại_văn_bản_gt_7158f40a.plan.md</a> — phân loại <code>doc_id</code>, <code>doc_role</code>, metadata chunk, glossary, NĐ 165 hai tầng danh mục / một ingest.</li></ul>
+</article></main>
+  </div>
+</body>
+</html>

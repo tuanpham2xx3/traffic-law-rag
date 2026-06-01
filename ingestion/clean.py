@@ -23,6 +23,8 @@ RE_FOOTER_NOISE = re.compile(
     re.IGNORECASE | re.MULTILINE,
 )
 RE_PAGE_NUM = re.compile(r"^(Trang\s+)?\d+(\s*/\s*\d+)?\s*$", re.MULTILINE)
+# OCR/page margin: a line that is only a small signed integer (e.g. "-21", "7").
+RE_STANDALONE_MARGIN_NUM = re.compile(r"^-?\d{1,3}\s*$")
 RE_DOTS = re.compile(r"\.{5,}")
 RE_DATE_LINE = re.compile(
     r"(ng\xe0y\s+\d+\s+th\xe1ng\s+\d+\s+n\u0103m\s+\d{4})",
@@ -42,6 +44,34 @@ _RE_MERGE_BLOCK = re.compile(
 _RE_MERGE_KHOAN = re.compile(r"^\d+[\.\)]\s+[A-Z\u0110]")
 _RE_MERGE_DIEM = re.compile(r"^[a-z\u0111]\)\s", re.I)
 
+# OCR: bullet "a)" misread as "8)" after underscore/dot noise (common in TT scans).
+_RE_OCR_LEADING_8_AS_A = re.compile(r"^\s*[_\.\s]+\s*8\s*\)\s*", re.I)
+# Stray ". " before a numbered clause (e.g. ". 2. Trách nhiệm").
+_RE_OCR_LEADING_DOT_BEFORE_NUMBER = re.compile(r"^\.\s+(\d+\.\s+)")
+# Heading line with a leading underscore before "Điều".
+_RE_OCR_UNDERBAR_BEFORE_DIEU = re.compile(
+    r"^\s*_\s+(\u0110i\u1ec1u\s+)", re.I
+)
+# "Mục 7 | TITLE" — pipe used as separator in OCR instead of punctuation.
+_RE_OCR_MUC_PIPE = re.compile(r"^(M\u1ee5c\s+\d+)\s*\|\s*", re.I)
+
+
+def _ocr_clean_line(s: str) -> str:
+    """Fix common OCR artifacts on a single line (paragraph / heading, not tables)."""
+    t = s
+    t = _RE_OCR_LEADING_8_AS_A.sub("a) ", t)
+    t = _RE_OCR_LEADING_DOT_BEFORE_NUMBER.sub(r"\1", t)
+    t = _RE_OCR_UNDERBAR_BEFORE_DIEU.sub(r"\1", t)
+    t = _RE_OCR_MUC_PIPE.sub(r"\1. ", t)
+    # Trailing table-column pipe leaked into body text (line does not start a MD table row).
+    if not t.lstrip().startswith("|"):
+        t = re.sub(r"\s+\|\s*$", "", t)
+    # Orphan ": " after ")." at end of line (e.g. OCR "... xe). :")
+    t = re.sub(r"\)\s*\.\s*:\s*$", ").", t)
+    # Trailing underscore fragment (OCR noise after a word).
+    t = re.sub(r"\s+_\s*$", "", t)
+    return t
+
 
 def clean_text(raw: str) -> str:
     text = unicodedata.normalize("NFC", raw)
@@ -50,9 +80,13 @@ def clean_text(raw: str) -> str:
     lines = text.splitlines()
     kept: list[str] = []
     for line in lines:
-        if RE_PAGE_NUM.match(line.strip()):
+        st = line.strip()
+        if RE_PAGE_NUM.match(st):
+            continue
+        if RE_STANDALONE_MARGIN_NUM.match(st):
             continue
         s = line.rstrip()
+        s = _ocr_clean_line(s)
         s = RE_DOTS.sub(_CAN_DIEN, s)
         s = RE_CHECKBOX.sub(_LUA_CHON, s)
         s = RE_DATE_LINE.sub(lambda m: f"**{m.group(1)}**", s)

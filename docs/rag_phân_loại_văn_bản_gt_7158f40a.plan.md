@@ -311,7 +311,7 @@ Bạn đã chọn hướng:
 Thay vì một `legal_rag` chung, tách các “engine” (mỗi engine có retrieval/prompt/rule riêng):
 
 - **EnginePenalty**: câu hỏi về **mức phạt / trừ điểm / tước GPLX / xử lý phương tiện** (ưu tiên `ND-168-2024`, kèm luật gốc khi cần định nghĩa).
-- **EngineRulesOfRoad**: quy tắc tham gia giao thông (tốc độ, khoảng cách, báo hiệu) (ưu tiên `TT-38-2024-BGTVT`, `TT-51-2024-BGTVT`, + luật).
+- **EngineRulesOfRoad**: quy tắc tham gia giao thông trong v1 ưu tiên `LAW-TTATGTDB-2024__phan2`; các văn bản chuyên sâu như `TT-38-2024-BGTVT`, `TT-51-2024-BGTVT` để lại cho v2 nếu mở rộng.
 - **EngineProcedures**: thủ tục hành chính (đăng kiểm, chứng nhận ATKT&BVMT, …) (ưu tiên nhóm `administrative_procedures`).
 - **EngineRegistryPlates**: đăng ký xe, biển số, đấu giá biển (ưu tiên `TT-79-2024-BCA`, `ND-156-2024`).
 - **EngineTransportInfrastructure**: vận tải, bến bãi, cao tốc, phí (ưu tiên `ND-158-2024`, `ND-130-2024`, `ND-119-2024`, nhóm `commercial_transport_infrastructure`).
@@ -352,22 +352,21 @@ Với nhóm câu hỏi “có số” (đặc biệt NĐ 168), tránh để LLM 
   - `notes` (điều kiện áp dụng)
 - LLM chỉ làm nhiệm vụ **diễn giải** + format + gắn trích dẫn, không được “phát minh số”.
 
-### 5b.4 Corpus lõi v1 (6–12 văn bản) và mở rộng v2
+### 5b.4 Corpus lõi v1 đã lược bớt và mở rộng v2
 
-Mục tiêu v1: tối ưu 4 nhóm câu hỏi phổ biến nhất và dễ sai (số phạt/điểm, quy tắc đi đường, đăng ký/biển số, đăng kiểm).
+Mục tiêu v1: kiểm soát chất lượng trên tập nhỏ đã lược bớt, ưu tiên số phạt/điểm, nền quy tắc đi đường ở cấp Luật, đăng ký/biển số và đăng kiểm.
 
-Đề xuất “core v1” từ danh mục hiện có:
+Corpus v1 hiện hành bám manifest 8 file PDF (7 `doc_id` duy nhất, vì `LAW-TTATGTDB-2024` tách 2 phần PDF):
 
 - `LAW-TTATGTDB-2024`
 - `LAW-DUONGBO-2024`
-- `ND-168-2024` (cốt lõi penalty)
-- `ND-151-2024` (hướng dẫn TTATGT)
-- `TT-38-2024-BGTVT` (tốc độ/khoảng cách)
-- `TT-51-2024-BGTVT` (báo hiệu/QCVN)
-- `TT-79-2024-BCA` (đăng ký/biển số)
+- `ND-165-2024` (liên nhánh Luật Đường bộ / Điều 77 Luật TTATGTĐB)
+- `ND-168-2024` (cốt lõi penalty / điểm GPLX)
 - `TT-47-2024-BGTVT` (kiểm định: thủ tục kiểm định/miễn kiểm định lần đầu/cải tạo/khí thải)
+- `TT-65-2024-BCA` (kiểm tra kiến thức để phục hồi điểm GPLX)
+- `TT-79-2024-BCA` (đăng ký/biển số)
 
-Mở rộng v2 theo topic: `vehicle_registration_plates` (thêm `ND-156-2024`, `TT-81/82`), `enforcement_operations` (TT 72/73/69), `commercial_transport_infrastructure` (ND 158/130/119, TT 34/36/41/56/58), …
+Mở rộng v2 theo topic: rules-of-road chuyên sâu (`TT-38`, `TT-51`), `vehicle_registration_plates` (thêm `ND-156-2024`, `TT-81/82`), `enforcement_operations` (TT 72/73/69), `commercial_transport_infrastructure` (ND 158/130/119, TT 34/36/41/56/58), …
 
 ---
 

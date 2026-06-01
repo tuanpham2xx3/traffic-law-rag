@@ -12,7 +12,7 @@ Bảng dưới đây tổng hợp các khái niệm cần nắm khi triển khai
 | Cross-reference (tham chiếu chéo) | Khi điều khoản A dẫn chiếu B: retrieval/lookup bổ sung B (có **giới hạn độ sâu**) để câu trả lời đủ căn cứ. |
 | Routing (định tuyến) | Phân luồng: legal Q&A / chit-chat / web / out-of-scope; giảm chi phí và tránh trộn nguồn “không quy phạm” vào trả lời pháp luật. |
 | Router + specialized engines | Kiến trúc tách “engine” theo intent (penalty/rules/procedures/registry/…) để dùng filter/prompt/logic riêng, tăng chính xác. |
-| Corpus lõi v1 | Tập nhỏ (10 `doc_id`) ưu tiên ingest/index trước để kiểm soát chất lượng; là “baseline” cho metric và regression. |
+| Corpus lõi v1 | Tập nhỏ đã lược bớt còn 8 file PDF trong manifest hiện tại, ưu tiên ingest/index trước để kiểm soát chất lượng; là “baseline” cho metric và regression. |
 | Mở rộng v2 theo topic | Chiến lược tăng corpus theo chủ đề sau khi v1 ổn định; tránh mở rộng sớm làm nhiễu retrieval và khó kiểm soát chất lượng. |
 | `doc_id` | Mã định danh ổn định (ASCII) để filter/index/metadata; là khóa chính cho routing, retrieval, và trích dẫn. |
 | `official_symbol` | Số/ký hiệu văn bản (vd `168/2024/NĐ-CP`) để hiển thị và ràng buộc trích dẫn pháp lý chính xác. |
