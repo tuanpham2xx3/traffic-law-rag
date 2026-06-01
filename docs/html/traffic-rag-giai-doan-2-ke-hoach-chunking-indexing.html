@@ -94,37 +94,72 @@ blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--ac
     <a href="index.html">Về index</a>
   </div>
   <h1 id="traffic-rag-giai-o-n-2-chunking-location-first-index-v-retrieval-n-n">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</h1>
-<p>Tài liệu này chốt kế hoạch giai đoạn tiếp theo sau khi pipeline ingest PDF → Markdown đã chạy được trên corpus v1 đã lược bớt. Mục tiêu của giai đoạn 2 là biến các file Markdown sạch trong <code>data/laws/preprocessed/_pilot/</code> thành tập chunk có metadata đủ tốt để tra cứu theo Điều/Khoản/Điểm, sau đó dựng baseline retrieval có thể đo được.</p>
+<p>Tài liệu này là kế hoạch triển khai cụ thể cho giai đoạn 2 sau khi pipeline ingest PDF → Markdown đã chạy được trên corpus v1 đã lược bớt. Đầu vào của giai đoạn này là các file Markdown sạch trong <code>data/laws/preprocessed/_pilot/</code>.</p>
+<p>Lưu ý: <code>_pilot</code> là tên thư mục lịch sử của pipeline ingestion. Trong kế hoạch này, nội dung bên trong <code>_pilot</code> được xem là <strong>corpus v1 hiện hành</strong> gồm 8 file PDF theo manifest hiện tại; không bổ sung lại các tài liệu đã bị lược.</p>
 <hr>
 <h2 id="0-tr-ng-th-i-u-v-o-hi-n-t-i">0. Trạng thái đầu vào hiện tại</h2>
 <p>Pipeline ingestion hiện đã có:</p>
-<ul><li>8 file Markdown trong <code>data/laws/preprocessed/_pilot/</code> đang là corpus v1 đã lược bớt.</li><li>Run gần nhất: 8/8 file <code>ok</code>, tổng 509 trang, khoảng 1.084.632 ký tự.</li><li>OCR fallback đã dùng cho <code>ND-165-2024</code>, <code>ND-168-2024</code>, <code>TT-65-2024-BCA</code>, <code>TT-79-2024-BCA</code>.</li><li>Unit test ingestion hiện pass.</li></ul>
-<p>Điểm cần xử lý trước khi chunk/index:</p>
-<ul><li>Ghi nhận <strong>8 file PDF trong manifest hiện tại là đúng</strong> vì corpus đã được lược bớt.</li><li>Tên thư mục output vẫn là <code>_pilot</code> do lịch sử pipeline; về mặt kế hoạch, đây là tập v1 hiện hành để chunk/index.</li><li>Vì vậy giai đoạn 2 bắt đầu bằng một bản <strong>corpus contract</strong> bám đúng 8 file này, tránh đưa lại các văn bản đã lược vào v1.</li></ul>
+<ul><li>8 file Markdown trong <code>data/laws/preprocessed/_pilot/</code>.</li><li>Run gần nhất: 8/8 file <code>ok</code>, tổng 509 trang, khoảng 1.084.632 ký tự.</li><li>OCR fallback đã dùng cho <code>ND-165-2024</code>, <code>ND-168-2024</code>, <code>TT-65-2024-BCA</code>, <code>TT-79-2024-BCA</code>.</li><li>Unit test ingestion hiện pass.</li></ul>
+<p>Corpus v1 chính thức cho giai đoạn này:</p>
+<div class="table-wrap"><table>
+<tr><th>#</th><th><code>doc_id</code></th><th>File Markdown đầu vào</th></tr>
+<tr><td>1</td><td><code>LAW-TTATGTDB-2024</code></td><td><code>LAW-TTATGTDB-2024/LAW-TTATGTDB-2024__phan1.md</code></td></tr>
+<tr><td>2</td><td><code>LAW-TTATGTDB-2024</code></td><td><code>LAW-TTATGTDB-2024/LAW-TTATGTDB-2024__phan2.md</code></td></tr>
+<tr><td>3</td><td><code>LAW-DUONGBO-2024</code></td><td><code>LAW-DUONGBO-2024/LAW-DUONGBO-2024.md</code></td></tr>
+<tr><td>4</td><td><code>ND-165-2024</code></td><td><code>ND-165-2024/ND-165-2024.md</code></td></tr>
+<tr><td>5</td><td><code>ND-168-2024</code></td><td><code>ND-168-2024/ND-168-2024.md</code></td></tr>
+<tr><td>6</td><td><code>TT-47-2024-BGTVT</code></td><td><code>TT-47-2024-BGTVT/TT-47-2024-BGTVT.md</code></td></tr>
+<tr><td>7</td><td><code>TT-65-2024-BCA</code></td><td><code>TT-65-2024-BCA/TT-65-2024-BCA.md</code></td></tr>
+<tr><td>8</td><td><code>TT-79-2024-BCA</code></td><td><code>TT-79-2024-BCA/TT-79-2024-BCA.md</code></td></tr>
+</table></div>
 <hr>
-<h2 id="1-m-c-ti-u-giai-o-n-2">1. Mục tiêu giai đoạn 2</h2>
+<h2 id="1-m-c-ti-u-v-ph-m-vi">1. Mục tiêu và phạm vi</h2>
 <h3 id="m-c-ti-u-ch-nh">Mục tiêu chính</h3>
-<p>Tạo được pipeline offline:</p>
+<p>Tạo pipeline offline:</p>
 <pre><code>preprocessed Markdown
-  → structured chunks JSONL
-  → location lookup index
-  → BM25/sparse baseline
-  → retrieval smoke tests</code></pre>
-<p>Khi hoàn tất, hệ thống phải làm được ba việc:</p>
-<p>1. Tra đúng đoạn theo trích dẫn kiểu <code>Điều 13</code>, <code>khoản 4 Điều 13</code>, <code>điểm a khoản 4 Điều 13</code>, hoặc <code>Mục/Bảng/Phụ lục</code> nếu tài liệu không theo Điều. 2. Tìm top-k chunk bằng keyword/BM25 cho các câu hỏi phổ biến, chưa cần LLM. 3. Xuất metadata đủ để giai đoạn sau gắn citation và xây router/engine chuyên biệt.</p>
-<h3 id="kh-ng-l-m-trong-giai-o-n-n-y">Không làm trong giai đoạn này</h3>
-<ul><li>Chưa build chatbot/agent hoàn chỉnh.</li><li>Chưa gọi LLM để sinh câu trả lời.</li><li>Chưa làm vector DB production nếu BM25/location-first chưa ổn.</li><li>Chưa làm rule-based calculator chi tiết cho mức phạt; chỉ chuẩn bị metadata và chunk để calculator dùng ở giai đoạn sau.</li></ul>
+  -&gt; structured chunks JSONL
+  -&gt; location lookup index
+  -&gt; BM25/sparse baseline
+  -&gt; retrieval smoke tests</code></pre>
+<p>Khi hoàn tất, hệ thống phải làm được:</p>
+<p>1. Tra đúng đoạn theo trích dẫn kiểu <code>Điều 13</code>, <code>khoản 4 Điều 13</code>, <code>điểm a khoản 4 Điều 13</code>, hoặc <code>Mục/Bảng/Phụ lục</code>. 2. Tìm top-k chunk bằng keyword/BM25 cho câu hỏi phổ biến, chưa cần LLM. 3. Xuất metadata đủ để giai đoạn sau gắn citation, citation sanitation, router và specialized engines.</p>
+<h3 id="ngo-i-ph-m-vi-giai-o-n-2">Ngoài phạm vi giai đoạn 2</h3>
+<ul><li>Không build chatbot/agent hoàn chỉnh.</li><li>Không gọi LLM để sinh câu trả lời.</li><li>Không làm vector DB/Qdrant production.</li><li>Không làm rule-based calculator chi tiết cho mức phạt.</li><li>Không sửa tay Markdown đã ingest; mọi fix OCR/heading phải đi qua regex/code và test.</li></ul>
 <hr>
-<h2 id="2-vi-c-c-n-l-m-theo-th-t">2. Việc cần làm theo thứ tự</h2>
-<h3 id="2-1-ng-b-ng-corpus-contract-v1">2.1. Đóng băng corpus contract v1</h3>
-<p>Tạo một file catalog chuẩn, ví dụ <code>data/laws/corpus_v1_catalog.yaml</code>, làm nguồn thật cho chunk/index:</p>
-<ul><li>Mỗi entry có <code>doc_id</code>, <code>official_symbol</code>, <code>title</code>, <code>issuer</code>, <code>doc_role</code>, <code>topics[]</code>, <code>implements_laws[]</code>, <code>source_files[]</code>.</li><li>Cho phép một <code>doc_id</code> có nhiều file PDF/Markdown như <code>LAW-TTATGTDB-2024__phan1</code>, <code>__phan2</code>.</li><li>Xác nhận 8 file hiện tại là corpus v1 chính thức sau khi lược bớt; các văn bản đã bỏ chỉ quay lại khi mở rộng v2.</li></ul>
-<p>Khuyến nghị thực thi:</p>
-<ul><li>Chọn <strong>8 file PDF theo manifest hiện tại</strong> làm v1 chính thức.</li><li>Không bổ sung <code>TT-38</code>, <code>TT-51</code>, <code>TT-35</code>, <code>TT-73</code>, <code>TT-72</code> trong giai đoạn 2.</li><li>Nếu sau này mở rộng, tạo manifest/catalog v2 riêng thay vì sửa ngầm corpus v1.</li></ul>
-<h3 id="2-2-thi-t-k-schema-chunk-jsonl">2.2. Thiết kế schema chunk JSONL</h3>
+<h2 id="2-y-u-c-u-tri-n-khai">2. Yêu cầu triển khai</h2>
+<h3 id="runtime-v-dependency">Runtime và dependency</h3>
+<ul><li>Python 3.11+.</li><li>Tiếp tục dùng <code>PyYAML</code> đã có trong <code>pyproject.toml</code>.</li><li>Không thêm dependency mới cho BM25; implement BM25 nhỏ bằng standard library.</li><li>Không cần Tesseract/OCR trong giai đoạn này vì input là Markdown đã ingest.</li></ul>
+<h3 id="nguy-n-t-c-k-thu-t">Nguyên tắc kỹ thuật</h3>
+<ul><li>Offline, deterministic, idempotent: chạy lại cùng input phải sinh cùng <code>chunk_id</code> và cùng output chính.</li><li>Không mutate input Markdown.</li><li>Không silently drop nội dung: nếu không parse được heading/article thì vẫn sinh chunk fallback và ghi warning trong stats.</li><li>Bảng Markdown, caption <code><strong>Bảng N</strong></code>, và blockquote <code>&gt; Diễn giải...</code> phải là block nguyên tử, không bị tách rời.</li><li>Output generated nên đặt dưới <code>data/laws/chunks/</code> để dễ xoá/rebuild.</li></ul>
+<hr>
+<h2 id="3-thi-t-k-implementation">3. Thiết kế implementation</h2>
+<h3 id="package-v-cli">Package và CLI</h3>
+<p>Tạo package <code>chunking/</code>:</p>
+<pre><code>chunking/
+├── __init__.py
+├── __main__.py          # CLI build chunks/index/stats
+├── parser.py            # Markdown/front matter/block parser
+├── splitter.py          # Điều/Khoản/Điểm chunking
+├── schema.py            # dataclass + JSON serialization
+├── lookup.py            # location-first query parser/index lookup
+├── bm25.py              # zero-dependency BM25
+└── search.py            # CLI search BM25</code></pre>
+<p>CLI build chính:</p>
+<pre><code>py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks</code></pre>
+<p>Output cố định:</p>
+<ul><li><code>data/laws/chunks/corpus_v1_chunks.jsonl</code></li><li><code>data/laws/chunks/corpus_v1_lookup.json</code></li><li><code>data/laws/chunks/corpus_v1_bm25.json</code></li><li><code>data/laws/chunks/corpus_v1_stats.json</code></li></ul>
+<p>CLI hỗ trợ kiểm tra:</p>
+<pre><code>py -3 -m chunking.lookup --query &quot;Điều 6 Nghị định 168&quot;
+py -3 -m chunking.search --query &quot;đăng ký xe lần đầu&quot; --top-k 10</code></pre>
+<h3 id="data-flow">Data flow</h3>
+<p>1. Discover toàn bộ <code>*.md</code> trong input, bỏ qua thư mục không phải Markdown. 2. Parse YAML front matter để lấy <code>doc_id</code>, <code>official_symbol</code>, <code>title</code>, <code>issuer</code>, <code>status</code>, <code>source_pdf</code>, <code>warnings</code>. 3. Parse body thành block:</p>
+<p>4. Split theo cấu trúc pháp luật. 5. Sinh chunk JSONL + lookup index + BM25 index + stats.</p>
+<ul><li>heading: <code># Chương</code>, <code># Phần</code>, <code>## Điều</code>, <code>### Mục</code></li><li>paragraph</li><li>markdown table block</li><li>blockquote facts</li><li>code/fenced block nếu có</li></ul>
+<hr>
+<h2 id="4-schema-chunk-jsonl">4. Schema chunk JSONL</h2>
 <p>Mỗi dòng JSON là một chunk:</p>
 <pre><code>{
-  &quot;chunk_id&quot;: &quot;ND-168-2024::dieu_6::khoan_2::diem_a&quot;,
+  &quot;chunk_id&quot;: &quot;ND-168-2024::dieu_6::khoan_2::diem_a::0001&quot;,
   &quot;doc_id&quot;: &quot;ND-168-2024&quot;,
   &quot;official_symbol&quot;: &quot;168/2024/NĐ-CP&quot;,
   &quot;title&quot;: &quot;Decree 168 administrative sanctions TTATGTDB points GPLX&quot;,
@@ -146,53 +181,110 @@ blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--ac
   &quot;enriched_text&quot;: &quot;Văn bản: 168/2024/NĐ-CP | Điều 6 ...\n...&quot;,
   &quot;content_hash&quot;: &quot;sha256:...&quot;
 }</code></pre>
-<p>Quy ước:</p>
-<ul><li><code>chunk_id</code> ổn định, chỉ gồm ASCII, sinh từ <code>doc_id</code> + <code>article_path</code>.</li><li><code>text</code> giữ nội dung gốc sạch.</li><li><code>enriched_text</code> dùng cho retrieval, có prepend văn bản + điều khoản.</li><li><code>article_path</code> là object để lookup chính xác; không chỉ lưu string.</li><li>Bảng Markdown phải nằm cùng chunk chứa caption gần nhất, không tách caption khỏi bảng.</li></ul>
-<h3 id="2-3-implement-chunker-offline">2.3. Implement chunker offline</h3>
-<p>Thêm package hoặc module <code>chunking/</code>:</p>
-<ul><li>Đọc Markdown có YAML front matter.</li><li>Parse heading <code># Chương</code>, <code># Phần</code>, <code>## Điều</code>, <code>### Mục</code>.</li><li>Nhận dạng khoản bằng pattern <code>1. ...</code>, <code>2. ...</code>.</li><li>Nhận dạng điểm bằng pattern <code>a) ...</code>, <code>b) ...</code>, gồm cả chữ <code>đ)</code>.</li><li>Giữ bảng Markdown và blockquote diễn giải bảng như một block nguyên tử.</li><li>Nếu một Điều quá dài, split theo khoản; nếu khoản vẫn quá dài, split theo điểm; nếu vẫn dài thì split theo đoạn nhưng giữ <code>level = paragraph</code>.</li></ul>
-<p>Output:</p>
-<ul><li><code>data/laws/chunks/corpus_v1_chunks.jsonl</code></li><li><code>data/laws/chunks/corpus_v1_lookup.json</code></li><li><code>data/laws/chunks/corpus_v1_stats.json</code></li></ul>
-<p>Stats tối thiểu:</p>
-<ul><li>Số chunk theo <code>doc_id</code>.</li><li>Số chunk theo <code>level</code>.</li><li>Số heading/Điều parse được.</li><li>Số chunk quá dài.</li><li>Số chunk không có <code>article_path.article</code>.</li><li>Số bảng được giữ trong chunk.</li></ul>
-<h3 id="2-4-location-first-lookup">2.4. Location-first lookup</h3>
-<p>Tạo lookup index từ chunk JSONL:</p>
-<ul><li>Key chuẩn: <code>doc_id|article</code>, <code>doc_id|article|clause</code>, <code>doc_id|article|clause|point</code>.</li><li>Hỗ trợ alias <code>official_symbol</code> → <code>doc_id</code>.</li><li>Parser query ban đầu chỉ cần regex deterministic:</li><li><code>Điều 6 Nghị định 168</code></li><li><code>khoản 2 Điều 6</code></li><li><code>điểm a khoản 2 Điều 6</code></li><li><code>Điều 13 Thông tư 47</code></li></ul>
-<p>Acceptance:</p>
-<ul><li>Lookup trả đúng chunk hoặc danh sách chunk con.</li><li>Nếu user chỉ hỏi <code>Điều 6</code>, trả toàn bộ chunk thuộc Điều 6 theo đúng thứ tự.</li><li>Nếu hỏi thiếu doc hint, lookup trả <code>ambiguous</code> với danh sách candidate, không đoán.</li></ul>
-<h3 id="2-5-bm25-sparse-retrieval-baseline">2.5. BM25/sparse retrieval baseline</h3>
-<p>Làm baseline không cần vector DB trước:</p>
-<ul><li>Tokenize đơn giản cho tiếng Việt: lowercase, bỏ punctuation nhẹ, giữ số/ký hiệu như <code>168</code>, <code>GPLX</code>, <code>NĐ</code>.</li><li>Index trên <code>enriched_text</code>.</li><li>Filter được theo <code>doc_id</code>, <code>doc_role</code>, <code>topics</code>.</li><li>Dùng <code>rank_bm25</code> nếu chấp nhận thêm dependency; nếu muốn zero-dependency thì implement BM25 nhỏ trong repo.</li></ul>
-<p>Khuyến nghị:</p>
-<ul><li>Giai đoạn này dùng <strong>zero-dependency BM25</strong> để giảm rủi ro setup.</li><li>Vector embedding/Qdrant chuyển sang giai đoạn 3 sau khi chunk/location-first ổn.</li></ul>
-<h3 id="2-6-gold-set-nh-ki-m-th-retrieval">2.6. Gold set nhỏ để kiểm thử retrieval</h3>
-<p>Tạo <code>tests/fixtures/gold_queries_v1.yaml</code> với 20 câu hỏi đầu:</p>
-<ul><li>5 câu penalty/points.</li><li>5 câu rules-of-road.</li><li>4 câu registry/plates.</li><li>4 câu inspection/procedures.</li><li>2 câu location-only.</li></ul>
+<p>Quy ước bắt buộc:</p>
+<ul><li><code>chunk_id</code> ASCII ổn định, sinh từ <code>doc_id + article_path + ordinal</code>.</li><li><code>article_path</code> là object chuẩn hóa; không chỉ lưu string.</li><li><code>text</code> giữ nội dung gốc sạch.</li><li><code>enriched_text</code> prepend metadata tối thiểu: <code>Văn bản: &lt;official_symbol&gt; | &lt;article_path/title&gt;</code>.</li><li><code>content_hash</code> dùng SHA-256 trên <code>doc_id + article_path + text</code>.</li><li><code>topics</code> và <code>implements_laws</code> lấy từ catalog nếu có; nếu chưa có catalog thì suy từ <code>doc_id</code> bằng mapping hard-coded nhỏ cho v1.</li></ul>
+<p><code>level</code> cho phép:</p>
+<ul><li><code>article</code></li><li><code>clause</code></li><li><code>point</code></li><li><code>section_or_paragraph</code></li><li><code>table</code></li></ul>
+<hr>
+<h2 id="5-logic-chunking">5. Logic chunking</h2>
+<h3 id="parsing-c-u-tr-c">Parsing cấu trúc</h3>
+<p>Regex tối thiểu:</p>
+<ul><li>Chương/Phần: <code>^#\s+(Chương|Phần)\s+</code></li><li>Điều: <code>^##\s+Điều\s+(\d+)\.</code></li><li>Mục: <code>^###\s+Mục\s+(\d+)</code></li><li>Khoản: <code>^\d+[\.\)]\s+</code></li><li>Điểm: <code>^[a-zđ]\)\s+</code></li><li>Caption bảng: <code>^\<em>\</em>(Bảng|Phụ lục|Biểu|Hình)\s+</code></li><li>Table row: dòng bắt đầu bằng <code>|</code></li><li>Facts block: dòng bắt đầu bằng <code>&gt; </code></li></ul>
+<h3 id="split-strategy">Split strategy</h3>
+<p>Ưu tiên split:</p>
+<p>1. Điều. 2. Khoản nếu Điều quá dài hoặc có nhiều khoản rõ ràng. 3. Điểm nếu Khoản quá dài hoặc có nhiều điểm rõ ràng. 4. Đoạn fallback nếu không còn cấu trúc nhỏ hơn.</p>
+<p>Ngưỡng đề xuất:</p>
+<ul><li>Điều tối đa khoảng 900 từ trước khi split theo khoản.</li><li>Khoản tối đa khoảng 500 từ trước khi split theo điểm.</li><li>Fallback paragraph tối đa khoảng 350 từ.</li></ul>
+<p>Các ngưỡng này là cấu hình module-level, không hard-code rải rác.</p>
+<h3 id="b-ng-v-block-nguy-n-t">Bảng và block nguyên tử</h3>
+<p>Chunker phải gom các block liên tiếp sau thành một đơn vị:</p>
+<pre><code>**Bảng 1**
+| ... |
+| --- |
+| ... |
+
+&gt; Diễn giải Bảng 1: ...</code></pre>
+<p>Không split giữa caption, bảng và facts dù vượt ngưỡng. Nếu block bảng quá dài, vẫn giữ nguyên và ghi warning <code>large_table_block</code>.</p>
+<hr>
+<h2 id="6-location-first-lookup">6. Location-first lookup</h2>
+<h3 id="lookup-index">Lookup index</h3>
+<p><code>corpus_v1_lookup.json</code> gồm:</p>
+<ul><li><code>aliases</code>: map alias văn bản về <code>doc_id</code>.</li><li><code>locations</code>: map key location về danh sách <code>chunk_id</code>.</li><li><code>chunks_by_id</code>: metadata ngắn để CLI hiển thị.</li></ul>
+<p>Key chuẩn:</p>
+<ul><li><code>doc_id|article</code></li><li><code>doc_id|article|clause</code></li><li><code>doc_id|article|clause|point</code></li></ul>
+<p>Ví dụ:</p>
+<pre><code>ND-168-2024|6
+ND-168-2024|6|2
+ND-168-2024|6|2|a</code></pre>
+<h3 id="alias-s-hi-u-v-n-b-n">Alias số hiệu văn bản</h3>
+<p>Alias tối thiểu:</p>
+<ul><li><code>168/2024/NĐ-CP</code> -&gt; <code>ND-168-2024</code></li><li><code>Nghị định 168</code> -&gt; <code>ND-168-2024</code></li><li><code>165/2024/NĐ-CP</code> -&gt; <code>ND-165-2024</code></li><li><code>Thông tư 47</code> / <code>TT 47</code> -&gt; <code>TT-47-2024-BGTVT</code></li><li><code>Thông tư 65</code> / <code>TT 65</code> -&gt; <code>TT-65-2024-BCA</code></li><li><code>Thông tư 79</code> / <code>TT 79</code> -&gt; <code>TT-79-2024-BCA</code></li><li><code>Luật TTATGTĐB</code> -&gt; <code>LAW-TTATGTDB-2024</code></li><li><code>Luật Đường bộ</code> -&gt; <code>LAW-DUONGBO-2024</code></li></ul>
+<h3 id="query-behavior">Query behavior</h3>
+<ul><li>Query đủ doc hint: lookup theo key chuẩn và trả chunk đúng hoặc chunk con đúng thứ tự.</li><li>Query chỉ có <code>Điều 6</code> mà nhiều văn bản có Điều 6: trả <code>ambiguous</code>, kèm candidate <code>doc_id</code>, không đoán.</li><li>Query parse fail: trả <code>parse_failed</code>, không fallback BM25 trong CLI lookup.</li></ul>
+<hr>
+<h2 id="7-bm25-baseline">7. BM25 baseline</h2>
+<h3 id="tokenizer">Tokenizer</h3>
+<p>Tokenizer zero-dependency:</p>
+<ul><li>Lowercase Unicode.</li><li>Giữ chữ, số, dấu tiếng Việt.</li><li>Giữ cụm pháp lý như <code>gplx</code>, <code>nđ</code>, <code>tt</code>, <code>bca</code>, <code>bgtvt</code>, <code>nd-168-2024</code>.</li><li>Bỏ punctuation thông thường.</li></ul>
+<h3 id="bm25-index">BM25 index</h3>
+<p><code>corpus_v1_bm25.json</code> lưu:</p>
+<ul><li><code>doc_count</code></li><li><code>avgdl</code></li><li><code>documents</code>: list <code>{chunk_id, doc_id, topics, doc_role, length}</code></li><li><code>idf</code></li><li><code>tf</code></li></ul>
+<p>Search:</p>
+<ul><li>Query trên <code>enriched_text</code>.</li><li>Hỗ trợ <code>--top-k</code>.</li><li>Hỗ trợ filter <code>--doc-id</code>, <code>--topic</code>, <code>--doc-role</code> nếu metadata có.</li><li>Kết quả deterministic.</li></ul>
+<h3 id="ranh-gi-i-giai-o-n">Ranh giới giai đoạn</h3>
+<p>Vector embedding/Qdrant để giai đoạn 3. Giai đoạn 2 chỉ cần BM25 đủ để có baseline đo được và debug chunk quality.</p>
+<hr>
+<h2 id="8-test-plan">8. Test plan</h2>
+<h3 id="unit-tests-parser-chunker">Unit tests parser/chunker</h3>
+<p>Tạo <code>tests/test_chunking_unit.py</code>:</p>
+<ul><li>Parse đúng <code>Chương</code>, <code>Điều</code>, <code>Khoản</code>, <code>Điểm</code>.</li><li>Parse được điểm <code>đ)</code>.</li><li>Không tách bảng khỏi caption và facts.</li><li>Sinh <code>chunk_id</code> ổn định qua nhiều lần chạy.</li><li>Chunk rỗng hoặc thiếu article không crash, có warning trong stats.</li></ul>
+<h3 id="unit-tests-location-lookup">Unit tests location lookup</h3>
+<p>Tạo <code>tests/test_chunking_lookup.py</code>:</p>
+<ul><li><code>Điều 6 Nghị định 168</code> trả chunk thuộc <code>ND-168-2024</code>.</li><li><code>khoản 2 Điều 6 Nghị định 168</code> trả đúng khoản hoặc các chunk con của khoản.</li><li><code>điểm a khoản 2 Điều 6 Nghị định 168</code> trả đúng điểm nếu tồn tại.</li><li><code>Điều 6</code> khi nhiều văn bản có Điều 6 trả <code>ambiguous</code>.</li></ul>
+<h3 id="unit-tests-bm25">Unit tests BM25</h3>
+<p>Tạo <code>tests/test_chunking_bm25.py</code>:</p>
+<ul><li>Query keyword trả top-k không rỗng.</li><li>Filter <code>doc_id=TT-79-2024-BCA</code> chỉ trả chunk của <code>TT-79-2024-BCA</code>.</li><li>Kết quả deterministic khi chạy lại cùng input.</li></ul>
+<h3 id="gold-set">Gold set</h3>
+<p>Tạo <code>tests/fixtures/gold_queries_v1.yaml</code> khoảng 20 câu:</p>
+<ul><li>5 câu penalty/points.</li><li>5 câu rules-of-road nền theo Luật.</li><li>4 câu registry/plates.</li><li>4 câu inspection/procedures.</li><li>2 câu location-only.</li></ul>
 <p>Mỗi case có:</p>
 <ul><li><code>query</code></li><li><code>expected_doc_ids[]</code></li><li><code>expected_article_paths[]</code></li><li><code>mode</code>: <code>location</code> hoặc <code>bm25</code></li></ul>
 <p>Acceptance ban đầu:</p>
-<ul><li>Location-first: pass 100% trên case location.</li><li>BM25: Recall@10 đạt ít nhất 0.80 trên gold set nhỏ.</li><li>Không yêu cầu generation/citation answer ở giai đoạn này.</li></ul>
+<ul><li>Location-first: 100% case location pass.</li><li>BM25: Recall@10 đạt tối thiểu 0.80 trên gold set nhỏ.</li></ul>
 <hr>
-<h2 id="3-th-t-milestone-xu-t">3. Thứ tự milestone đề xuất</h2>
+<h2 id="9-debug-checklist">9. Debug checklist</h2>
+<ul><li><strong>Chunk count quá thấp:</strong> kiểm tra heading <code>## Điều</code>, front matter, và regex heading.</li><li><strong>Nhiều chunk không có article:</strong> kiểm tra OCR/cleaning có làm mất <code>Điều N.</code> không.</li><li><strong>Lookup sai văn bản:</strong> kiểm tra alias <code>official_symbol -&gt; doc_id</code> và duplicate số thông tư.</li><li><strong>Lookup query thiếu văn bản nhưng vẫn trả một kết quả:</strong> sửa để trả <code>ambiguous</code>, không đoán.</li><li><strong>BM25 trả nhiễu:</strong> kiểm tra <code>enriched_text</code>, tokenizer, stop punctuation và field filter.</li><li><strong>OCR làm hỏng khoản/điểm:</strong> thêm regex cleaning + unit test ở ingestion; không sửa tay Markdown output.</li><li><strong>Bảng bị rời caption:</strong> kiểm tra block grouping caption/table/facts trong parser.</li><li><strong>Chunk ID đổi giữa hai lần chạy:</strong> kiểm tra sort order input files và ordinal generation.</li></ul>
+<hr>
+<h2 id="10-milestones">10. Milestones</h2>
 <h3 id="milestone-2a-corpus-contract-v-docs">Milestone 2A — Corpus contract và docs</h3>
 <p>Kết quả:</p>
 <ul><li>Có catalog corpus v1 rõ ràng, bám đúng 8 file đã lược.</li><li>Manifest và docs thống nhất 8 file PDF là v1 hiện hành.</li><li>HTML docs được rebuild để đọc kế hoạch trong <code>docs/html/index.html</code>.</li></ul>
 <h3 id="milestone-2b-chunker-stats">Milestone 2B — Chunker + stats</h3>
 <p>Kết quả:</p>
-<ul><li>Chạy được <code>py -3 -m chunking --input data/laws/preprocessed/_pilot --out data/laws/chunks/corpus_v1_chunks.jsonl</code>.</li><li>Có <code>lookup.json</code> và <code>stats.json</code>.</li><li>Test unit parser/chunker pass.</li></ul>
+<ul><li>Chạy được:</li></ul>
+<pre><code>py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks</code></pre>
+<ul><li>Có <code>corpus_v1_chunks.jsonl</code>, <code>corpus_v1_lookup.json</code>, <code>corpus_v1_bm25.json</code>, <code>corpus_v1_stats.json</code>.</li><li>Unit test parser/chunker pass.</li></ul>
 <h3 id="milestone-2c-location-first-retrieval">Milestone 2C — Location-first retrieval</h3>
 <p>Kết quả:</p>
-<ul><li>Có CLI smoke test: nhập location query → trả chunk đúng.</li><li>Parser không đoán khi thiếu doc hint.</li></ul>
+<ul><li>Chạy được:</li></ul>
+<pre><code>py -3 -m chunking.lookup --query &quot;Điều 6 Nghị định 168&quot;</code></pre>
+<ul><li>Parser không đoán khi thiếu doc hint.</li><li>Location cases trong gold set pass 100%.</li></ul>
 <h3 id="milestone-2d-bm25-baseline-gold-set">Milestone 2D — BM25 baseline + gold set</h3>
 <p>Kết quả:</p>
-<ul><li>Có CLI query BM25 top-k.</li><li>Có gold set và test Recall@10.</li><li>Có báo cáo ngắn trong docs về chất lượng retrieval hiện tại.</li></ul>
+<ul><li>Chạy được:</li></ul>
+<pre><code>py -3 -m chunking.search --query &quot;cấp chứng nhận đăng ký xe&quot; --top-k 10</code></pre>
+<ul><li>Có gold set và test Recall@10.</li><li>Có báo cáo ngắn trong docs hoặc stats về chất lượng retrieval hiện tại.</li></ul>
 <hr>
-<h2 id="4-r-i-ro-v-c-ch-x-l">4. Rủi ro và cách xử lý</h2>
-<ul><li><strong>OCR noise làm sai heading/khoản/điểm:</strong> thêm regex hậu xử lý có test; không sửa tay từng file Markdown nếu pattern có thể tổng quát.</li><li><strong>Bảng bị tách khỏi caption:</strong> chunker coi bảng là block nguyên tử và không split giữa caption/bảng/facts.</li><li><strong>Corpus v1 không thống nhất:</strong> bắt buộc milestone 2A trước khi gọi output là v1.</li><li><strong>Markdown quá dài ở một Điều:</strong> split theo khoản/điểm trước, chỉ split đoạn khi không còn cấu trúc nhỏ hơn.</li><li><strong>Location query thiếu văn bản:</strong> trả ambiguous thay vì dùng BM25 đoán.</li></ul>
+<h2 id="11-commands-ki-m-ch-ng-cu-i-giai-o-n">11. Commands kiểm chứng cuối giai đoạn</h2>
+<pre><code>py -3 -m pytest -q
+py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m chunking.lookup --query &quot;Điều 6 Nghị định 168&quot;
+py -3 -m chunking.search --query &quot;cấp chứng nhận đăng ký xe&quot; --top-k 10
+py -3 scripts/build_docs_html.py</code></pre>
 <hr>
-<h2 id="5-ti-u-ch-ho-n-th-nh-giai-o-n-2">5. Tiêu chí hoàn thành giai đoạn 2</h2>
-<p>Giai đoạn 2 được xem là xong khi:</p>
-<ul><li>Có một corpus contract thống nhất và được docs/html phản ánh.</li><li>Có file chunks JSONL, lookup index, stats cho pilot hoặc v1 chính thức.</li><li>Location-first tra được Điều/Khoản/Điểm bằng CLI/test.</li><li>BM25 baseline chạy được và có Recall@10 trên gold set nhỏ.</li><li>Chưa cần LLM, chưa cần chatbot, nhưng dữ liệu đã sẵn sàng cho router + specialized engines ở giai đoạn 3.</li></ul>
+<h2 id="12-acceptance-criteria">12. Acceptance criteria</h2>
+<p>Giai đoạn 2 được xem là hoàn thành khi:</p>
+<ul><li>Markdown giai đoạn 2 mô tả đủ yêu cầu, artifact, CLI, schema, test, debug và milestone.</li><li>HTML docs được rebuild và trang giai đoạn 2 đọc được từ <code>docs/html/index.html</code>.</li><li>Không còn nội dung nói corpus v1 cần nâng từ 8 lên 10.</li><li>Có file chunks JSONL, lookup index, BM25 index và stats cho corpus v1.</li><li>Location-first tra được Điều/Khoản/Điểm bằng CLI/test.</li><li>BM25 baseline chạy được và có Recall@10 trên gold set nhỏ.</li><li>Chưa cần chatbot, LLM, vector DB production hay rule-calculator chi tiết.</li></ul>
 </article></main>
   </div>
 </body>
