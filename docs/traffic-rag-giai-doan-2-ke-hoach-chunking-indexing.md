@@ -340,20 +340,28 @@ Tạo `tests/test_chunking_bm25.py`:
 
 ### Gold set
 
-Tạo `tests/fixtures/gold_queries_v1.yaml` khoảng 20 câu:
+Tạo các fixture đánh giá riêng thay vì gộp location parser và RAG quality vào một file:
 
-- 5 câu penalty/points.
-- 5 câu rules-of-road nền theo Luật.
-- 4 câu registry/plates.
-- 4 câu inspection/procedures.
-- 2 câu location-only.
+```text
+tests/fixtures/location-parser-tests.yaml
+tests/fixtures/retrieval-gold-set.yaml
+tests/fixtures/rag-answer-gold-set.yaml
+```
 
-Mỗi case có:
+`location-parser-tests.yaml` chỉ kiểm tra alias và Điều/Khoản/Điểm. `retrieval-gold-set.yaml` dùng câu hỏi tự nhiên và exact `relevant_chunk_ids`. `rag-answer-gold-set.yaml` dùng `expected_answer`, `required_facts`, `forbidden_claims` và có cả case không trả lời được.
 
-- `query`
-- `expected_doc_ids[]`
-- `expected_article_paths[]`
-- `mode`: `location` hoặc `bm25`
+Retrieval case answerable phải có:
+
+- `id`
+- `question`
+- `expected_doc_ids`
+- `relevant_chunk_ids`
+- `supporting_text`
+- `category`
+- `difficulty`
+- `answerable`
+
+RAG answer case phải có thêm `expected_answer`, `required_facts`, `forbidden_claims`; case không trả lời được dùng `answerable: false` và không được bịa căn cứ pháp lý.
 
 Acceptance ban đầu:
 
@@ -449,4 +457,3 @@ Giai đoạn 2 được xem là hoàn thành khi:
 - Location-first tra được Điều/Khoản/Điểm bằng CLI/test.
 - BM25 baseline chạy được và có Recall@10 trên gold set nhỏ.
 - Chưa cần chatbot, LLM, vector DB production hay rule-calculator chi tiết.
-

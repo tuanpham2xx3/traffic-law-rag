@@ -56,12 +56,20 @@ def _hash(doc_id: str, path: ArticlePath, text: str) -> str:
 
 
 def _enrich(meta: dict[str, Any], path: ArticlePath, text: str) -> str:
-    symbol = meta.get("official_symbol") or meta.get("doc_id") or ""
-    bits = [str(v) for v in [path.article, path.clause and f"Khoản {path.clause}", path.point and f"Điểm {path.point}"] if v]
-    prefix = f"Văn bản: {symbol}"
-    if bits:
-        prefix += " | " + " / ".join(bits)
-    return prefix + "\n" + text.strip()
+    doc_id = str(meta.get("doc_id") or "")
+    symbol = str(meta.get("official_symbol") or doc_id)
+    title = str(meta.get("title") or "")
+    location_bits = [
+        path.chapter,
+        path.section,
+        path.article,
+        path.clause and f"Khoản {path.clause}",
+        path.point and f"Điểm {path.point}",
+        path.table,
+    ]
+    location = " / ".join(str(v) for v in location_bits if v)
+    metadata = " | ".join(v for v in [doc_id, symbol, title, location] if v)
+    return metadata + "\n" + text.strip()
 
 
 def _chunk_id(doc_id: str, path: ArticlePath, ordinal: int) -> str:

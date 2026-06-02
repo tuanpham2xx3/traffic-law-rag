@@ -190,13 +190,15 @@ Da co test cho:
 - Filter BM25 theo `doc_id`.
 - Ket qua BM25 deterministic.
 
-Da tao fixture gold set:
+Da tach fixture danh gia phase 2.5 thanh 3 dataset rieng:
 
 ```text
-tests/fixtures/gold_queries_v1.yaml
+tests/fixtures/location-parser-tests.yaml
+tests/fixtures/retrieval-gold-set.yaml
+tests/fixtures/rag-answer-gold-set.yaml
 ```
 
-Viec con nen lam: them evaluator tu dong tinh Recall@10 tren gold set nay de bien nguong 0.80 thanh quality gate trong CI.
+`location-parser-tests.yaml` chi dung cho alias va Dieu/Khoan/Diem. `retrieval-gold-set.yaml` moi la retrieval quality gate va yeu cau exact `relevant_chunk_ids`, khong pass bang doc-level matching. `rag-answer-gold-set.yaml` dung de danh gia answer sau nay, gom ca case answerable va unanswerable.
 
 ## 9. Debug checklist
 
@@ -231,7 +233,7 @@ Neu bang bi roi caption:
 
 ## 10. Viec con lai de hoan thien giai doan 2
 
-1. Them command/evaluator cho `tests/fixtures/gold_queries_v1.yaml`.
+1. Mo rong them case kho cho `tests/fixtures/retrieval-gold-set.yaml` va `tests/fixtures/rag-answer-gold-set.yaml`.
 2. Quyet dinh co commit generated artifacts trong `data/laws/chunks/` hay dua vao `.gitignore`.
 3. Them README ngan cho cach rebuild chunk index.
 4. Chay lai end-to-end sau moi lan corpus v1 thay doi.

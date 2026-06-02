@@ -1,0 +1,222 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from chunking.bm25 import build_bm25_index, search, tokenize
+from chunking.eval import EvalThresholds, evaluate, load_gold
+from chunking.lookup import build_lookup, lookup_query
+
+
+def _chunk_ids() -> set[str]:
+    ids = set()
+    with Path("data/laws/chunks/corpus_v1_chunks.jsonl").open(encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                ids.add(json.loads(line)["chunk_id"])
+    return ids
+
+
+def test_retrieval_gold_schema_is_valid_and_chunk_exact():
+    cases = load_gold(Path("tests/fixtures/retrieval-gold-set.yaml"))
+    assert len(cases) >= 12
+    assert len({case["id"] for case in cases}) == len(cases)
+    known_ids = _chunk_ids()
+    for case in cases:
+        assert case["question"]
+        assert case["answerable"] is True
+        assert case["relevant_chunk_ids"]
+        assert set(case["relevant_chunk_ids"]) <= known_ids
+        assert case["supporting_text"]
+        assert case["category"]
+        assert case["difficulty"] in {"easy", "medium", "hard"}
+
+
+def test_location_parser_dataset_is_not_rag_gold():
+    raw = json.loads(json.dumps(__import__("yaml").safe_load(Path("tests/fixtures/location-parser-tests.yaml").read_text(encoding="utf-8"))))
+    cases = raw["cases"]
+    assert cases
+    assert all("question" not in case for case in cases)
+    assert any(case["expected_status"] == "ambiguous" for case in cases)
+    assert any(case["expected_status"] == "parse_failed" for case in cases)
+
+
+def test_rag_answer_gold_schema_and_chunk_ids():
+    import yaml
+
+    raw = yaml.safe_load(Path("tests/fixtures/rag-answer-gold-set.yaml").read_text(encoding="utf-8"))
+    cases = raw["cases"]
+    known_ids = _chunk_ids()
+    assert any(case["answerable"] is False for case in cases)
+    assert any(case["answerable"] is True for case in cases)
+    for case in cases:
+        for field in ["id", "question", "expected_answer", "required_facts", "forbidden_claims", "relevant_chunk_ids", "category", "difficulty", "answerable"]:
+            assert field in case
+        if case["answerable"]:
+            assert case["relevant_chunk_ids"]
+            assert set(case["relevant_chunk_ids"]) <= known_ids
+        else:
+            assert case["relevant_chunk_ids"] == []
+
+
+def test_gold_schema_rejects_duplicate_id(tmp_path):
+    gold = tmp_path / "gold.yaml"
+    gold.write_text(
+        """
+cases:
+  - id: duplicate
+    question: "abc"
+    expected_doc_ids: ["ND-168-2024"]
+    relevant_chunk_ids: ["x"]
+    supporting_text: "x"
+    category: "test"
+    difficulty: "easy"
+    answerable: true
+  - id: duplicate
+    question: "def"
+    expected_doc_ids: ["ND-168-2024"]
+    relevant_chunk_ids: ["y"]
+    supporting_text: "y"
+    category: "test"
+    difficulty: "easy"
+    answerable: true
+""",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="duplicate"):
+        load_gold(gold)
+
+
+def test_gold_schema_rejects_invalid_mode(tmp_path):
+    gold = tmp_path / "gold.yaml"
+    gold.write_text(
+        """
+cases:
+  - id: bad_mode
+    query: "abc"
+    mode: vector
+    expected_status: ok
+    expected_doc_ids: ["ND-168-2024"]
+""",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="invalid mode"):
+        load_gold(gold)
+
+
+def test_lookup_alias_variants_and_ambiguous():
+    chunks = [
+        {
+            "chunk_id": "nd168-6",
+            "doc_id": "ND-168-2024",
+            "official_symbol": "168/2024/NĐ-CP",
+            "article_path": {"article": "Điều 6", "clause": "2", "point": "a"},
+            "level": "point",
+            "text": "test",
+        },
+        {
+            "chunk_id": "tt79-6",
+            "doc_id": "TT-79-2024-BCA",
+            "official_symbol": "79/2024/TT-BCA",
+            "article_path": {"article": "Điều 6"},
+            "level": "article",
+            "text": "test",
+        },
+    ]
+    index = build_lookup(chunks)
+    assert lookup_query(index, "điểm a khoản 2 Điều 6 NĐ 168")["status"] == "ok"
+    assert lookup_query(index, "diem a khoan 2 Dieu 6 ND 168")["status"] == "ok"
+    assert lookup_query(index, "Điều 6")["status"] == "ambiguous"
+
+
+def test_bm25_tokenizer_handles_diacritics_and_filters():
+    assert "dang" in tokenize("đăng ký xe")
+    chunks = [
+        {
+            "chunk_id": "tt79",
+            "doc_id": "TT-79-2024-BCA",
+            "official_symbol": "79/2024/TT-BCA",
+            "title": "vehicle registration",
+            "topics": ["vehicle_registration_plates"],
+            "doc_role": "vehicle_registration_plates",
+            "article_path": {"article": "Điều 7"},
+            "heading_chain": ["Điều 7"],
+            "enriched_text": "cấp chứng nhận đăng ký xe",
+        },
+        {
+            "chunk_id": "nd168",
+            "doc_id": "ND-168-2024",
+            "official_symbol": "168/2024/NĐ-CP",
+            "title": "sanctions",
+            "topics": ["penalty_points"],
+            "doc_role": "sanctions_administrative",
+            "article_path": {"article": "Điều 6"},
+            "heading_chain": ["Điều 6"],
+            "enriched_text": "xử phạt vi phạm giao thông",
+        },
+    ]
+    index = build_bm25_index(chunks)
+    results = search(index, "cap chung nhan dang ky xe", doc_id="TT-79-2024-BCA")
+    assert results
+    assert all(row["doc_id"] == "TT-79-2024-BCA" for row in results)
+
+
+def test_evaluator_writes_reports_and_applies_thresholds(tmp_path):
+    chunks = [
+        {
+            "chunk_id": "nd168-6",
+            "doc_id": "ND-168-2024",
+            "official_symbol": "168/2024/NĐ-CP",
+            "title": "Nghị định 168",
+            "topics": ["penalty_points"],
+            "doc_role": "sanctions_administrative",
+            "article_path": {"article": "Điều 6", "clause": "1", "point": "a"},
+            "heading_chain": ["Điều 6"],
+            "enriched_text": "Nghị định 168 xử phạt trừ điểm giấy phép lái xe",
+            "text": "xử phạt trừ điểm",
+        }
+    ]
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks_path.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in chunks) + "\n", encoding="utf-8")
+    lookup_path = tmp_path / "lookup.json"
+    lookup_path.write_text(json.dumps(build_lookup(chunks), ensure_ascii=False), encoding="utf-8")
+    bm25_path = tmp_path / "bm25.json"
+    bm25_path.write_text(json.dumps(build_bm25_index(chunks), ensure_ascii=False), encoding="utf-8")
+    gold_path = tmp_path / "gold.yaml"
+    gold_path.write_text(
+        """
+cases:
+  - id: loc
+    query: "Điều 6 Nghị định 168"
+    mode: location
+    expected_status: ok
+    expected_doc_ids: ["ND-168-2024"]
+    expected_article_paths:
+      - {article: "Điều 6"}
+    tags: ["location"]
+  - id: bm25
+    question: "tru diem giay phep lai xe"
+    expected_status: ok
+    expected_doc_ids: ["ND-168-2024"]
+    relevant_chunk_ids: ["nd168-6"]
+    supporting_text: "trừ điểm"
+    category: "test"
+    difficulty: "easy"
+    answerable: true
+    tags: ["bm25"]
+""",
+        encoding="utf-8",
+    )
+    report = evaluate(
+        gold_path=gold_path,
+        lookup_path=lookup_path,
+        bm25_path=bm25_path,
+        chunks_path=chunks_path,
+        out_dir=tmp_path / "eval",
+        thresholds=EvalThresholds(location_accuracy=1.0, recall_at_10=1.0),
+    )
+    assert report["metrics"]["location_accuracy"] == 1.0
+    assert report["metrics"]["recall_at_10"] == 1.0
+    assert (tmp_path / "eval" / "corpus_v1_retrieval_report.json").exists()
+    assert (tmp_path / "eval" / "corpus_v1_retrieval_summary.md").exists()
+    assert (tmp_path / "eval" / "corpus_v1_retrieval_failures.md").exists()

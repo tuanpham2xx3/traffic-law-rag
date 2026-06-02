@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -13,8 +14,40 @@ from typing import Any
 TOKEN_RE = re.compile(r"[\wđĐ]+(?:-[\wđĐ]+)*", re.UNICODE)
 
 
+def strip_vietnamese_accents(text: str) -> str:
+    """Fold Vietnamese accents without adding an external dependency."""
+    text = text.replace("đ", "d").replace("Đ", "D")
+    normalized = unicodedata.normalize("NFKD", text)
+    return "".join(ch for ch in normalized if not unicodedata.combining(ch)).lower()
+
+
 def tokenize(text: str) -> list[str]:
-    return [m.group(0).lower() for m in TOKEN_RE.finditer(text)]
+    tokens: list[str] = []
+    for match in TOKEN_RE.finditer(text):
+        raw = match.group(0).lower()
+        folded = strip_vietnamese_accents(raw)
+        tokens.append(raw)
+        if folded != raw:
+            tokens.append(folded)
+    return tokens
+
+
+def _searchable_text(chunk: dict[str, Any]) -> str:
+    path = chunk.get("article_path") or {}
+    path_bits = [str(v) for v in path.values() if v]
+    metadata_bits = [
+        chunk.get("doc_id"),
+        chunk.get("official_symbol"),
+        chunk.get("title"),
+        chunk.get("doc_role"),
+        " ".join(chunk.get("topics") or []),
+        " ".join(chunk.get("heading_chain") or []),
+        " ".join(path_bits),
+    ]
+    metadata = " ".join(str(v) for v in metadata_bits if v)
+    text = str(chunk.get("enriched_text") or chunk.get("text") or "")
+    # Repeat metadata lightly so short legal/procedural chunks remain findable.
+    return "\n".join([metadata, metadata, text])
 
 
 def build_bm25_index(chunks: list[dict[str, Any]]) -> dict[str, Any]:
@@ -23,7 +56,7 @@ def build_bm25_index(chunks: list[dict[str, Any]]) -> dict[str, Any]:
     term_freqs = []
     lengths = []
     for chunk in chunks:
-        tokens = tokenize(str(chunk.get("enriched_text") or chunk.get("text") or ""))
+        tokens = tokenize(_searchable_text(chunk))
         tf = Counter(tokens)
         term_freqs.append(dict(tf))
         lengths.append(len(tokens))
@@ -44,7 +77,15 @@ def build_bm25_index(chunks: list[dict[str, Any]]) -> dict[str, Any]:
     return {"doc_count": n_docs, "avgdl": avgdl, "documents": docs, "idf": idf, "tf": term_freqs}
 
 
-def search(index: dict[str, Any], query: str, *, top_k: int = 10, doc_id: str | None = None, topic: str | None = None, doc_role: str | None = None) -> list[dict[str, Any]]:
+def search(
+    index: dict[str, Any],
+    query: str,
+    *,
+    top_k: int = 10,
+    doc_id: str | None = None,
+    topic: str | None = None,
+    doc_role: str | None = None,
+) -> list[dict[str, Any]]:
     k1 = 1.5
     b = 0.75
     q_terms = tokenize(query)

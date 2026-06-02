@@ -6,55 +6,97 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
 
-ALIASES: dict[str, str] = {
-    "168/2024/nđ-cp": "ND-168-2024",
-    "168/2024/nd-cp": "ND-168-2024",
+BASE_ALIASES: dict[str, str] = {
     "nghị định 168": "ND-168-2024",
     "nghi dinh 168": "ND-168-2024",
-    "165/2024/nđ-cp": "ND-165-2024",
-    "165/2024/nd-cp": "ND-165-2024",
+    "nđ 168": "ND-168-2024",
+    "nd 168": "ND-168-2024",
+    "168/2024": "ND-168-2024",
+    "168/2024/nđ-cp": "ND-168-2024",
+    "168/2024/nd-cp": "ND-168-2024",
     "nghị định 165": "ND-165-2024",
     "nghi dinh 165": "ND-165-2024",
+    "nđ 165": "ND-165-2024",
+    "nd 165": "ND-165-2024",
+    "165/2024": "ND-165-2024",
+    "165/2024/nđ-cp": "ND-165-2024",
+    "165/2024/nd-cp": "ND-165-2024",
     "thông tư 47": "TT-47-2024-BGTVT",
+    "thông tư số 47": "TT-47-2024-BGTVT",
     "thong tu 47": "TT-47-2024-BGTVT",
     "tt 47": "TT-47-2024-BGTVT",
+    "tt47": "TT-47-2024-BGTVT",
+    "47/2024": "TT-47-2024-BGTVT",
     "thông tư 65": "TT-65-2024-BCA",
+    "thông tư số 65": "TT-65-2024-BCA",
     "thong tu 65": "TT-65-2024-BCA",
     "tt 65": "TT-65-2024-BCA",
+    "tt65": "TT-65-2024-BCA",
+    "65/2024": "TT-65-2024-BCA",
     "thông tư 79": "TT-79-2024-BCA",
+    "thông tư số 79": "TT-79-2024-BCA",
     "thong tu 79": "TT-79-2024-BCA",
     "tt 79": "TT-79-2024-BCA",
+    "tt79": "TT-79-2024-BCA",
+    "79/2024": "TT-79-2024-BCA",
     "luật ttatgtđb": "LAW-TTATGTDB-2024",
     "luat ttatgtdb": "LAW-TTATGTDB-2024",
+    "luật trật tự an toàn giao thông đường bộ": "LAW-TTATGTDB-2024",
+    "luat trat tu an toan giao thong duong bo": "LAW-TTATGTDB-2024",
+    "36/2024": "LAW-TTATGTDB-2024",
     "luật đường bộ": "LAW-DUONGBO-2024",
     "luat duong bo": "LAW-DUONGBO-2024",
+    "35/2024": "LAW-DUONGBO-2024",
 }
+
+# Backward-compatible export used by tests and callers.
+ALIASES = BASE_ALIASES
+
+
+def _strip_accents(text: str) -> str:
+    text = text.replace("đ", "d").replace("Đ", "D")
+    normalized = unicodedata.normalize("NFKD", text)
+    return "".join(ch for ch in normalized if not unicodedata.combining(ch))
 
 
 def _norm(text: str) -> str:
-    return re.sub(r"\s+", " ", text.lower()).strip()
+    text = _strip_accents(text).lower()
+    text = re.sub(r"[^\w/.-]+", " ", text, flags=re.UNICODE)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _alias_index(aliases: dict[str, str]) -> dict[str, str]:
+    expanded: dict[str, str] = {}
+    for alias, doc_id in aliases.items():
+        expanded[alias.lower()] = doc_id
+        expanded[_norm(alias)] = doc_id
+    return expanded
 
 
 def parse_location_query(query: str, aliases: dict[str, str] | None = None) -> dict[str, str | None]:
-    aliases = aliases or ALIASES
+    alias_lookup = _alias_index(aliases or ALIASES)
     q = _norm(query)
     doc_id = None
-    for alias, candidate in sorted(aliases.items(), key=lambda x: len(x[0]), reverse=True):
-        if alias in q:
+    for alias, candidate in sorted(alias_lookup.items(), key=lambda x: len(x[0]), reverse=True):
+        if alias and alias in q:
             doc_id = candidate
             break
-    article_match = re.search(r"điều\s+(\d+)|dieu\s+(\d+)", q)
-    clause_match = re.search(r"khoản\s+(\d+)|khoan\s+(\d+)", q)
-    point_match = re.search(r"điểm\s+([a-zđ])|diem\s+([a-zđ])", q)
+    article_match = re.search(r"\b(?:dieu|điều)\s+(\d+)\b", q)
+    clause_match = re.search(r"\b(?:khoan|khoản)\s+(\d+)\b", q)
+    point_match = re.search(r"\b(?:diem|điểm)\s+([a-zđd])\b", q)
+    point = point_match.group(1).lower() if point_match else None
+    if point == "d" and re.search(r"\bđiểm\s+đ\b", query.lower()):
+        point = "đ"
     return {
         "doc_id": doc_id,
-        "article": next((g for g in (article_match.groups() if article_match else []) if g), None),
-        "clause": next((g for g in (clause_match.groups() if clause_match else []) if g), None),
-        "point": next((g for g in (point_match.groups() if point_match else []) if g), None),
+        "article": article_match.group(1) if article_match else None,
+        "clause": clause_match.group(1) if clause_match else None,
+        "point": point,
     }
 
 
@@ -76,7 +118,11 @@ def build_lookup(chunks: list[dict[str, Any]]) -> dict[str, Any]:
         doc_id = chunk["doc_id"]
         official_symbol = chunk.get("official_symbol")
         if official_symbol:
+            aliases[str(official_symbol)] = doc_id
             aliases[_norm(str(official_symbol))] = doc_id
+            symbol_number = re.match(r"^(\d+/\d+)", _norm(str(official_symbol)))
+            if symbol_number:
+                aliases[symbol_number.group(1)] = doc_id
         path = chunk.get("article_path") or {}
         article_raw = path.get("article")
         article_match = re.search(r"\d+", str(article_raw or ""))
@@ -97,7 +143,7 @@ def build_lookup(chunks: list[dict[str, Any]]) -> dict[str, Any]:
             "level": chunk.get("level"),
             "text_preview": str(chunk.get("text", ""))[:240],
         }
-    return {"aliases": aliases, "locations": locations, "chunks_by_id": chunks_by_id}
+    return {"aliases": _alias_index(aliases), "locations": locations, "chunks_by_id": chunks_by_id}
 
 
 def lookup_query(index: dict[str, Any], query: str) -> dict[str, Any]:
@@ -117,6 +163,11 @@ def lookup_query(index: dict[str, Any], query: str) -> dict[str, Any]:
         doc_id = docs[0]
     key = location_key(doc_id, article, parsed.get("clause"), parsed.get("point"))
     chunk_ids = locations.get(key, [])
+    if not chunk_ids and parsed.get("point") == "d":
+        alt_key = location_key(doc_id, article, parsed.get("clause"), "đ")
+        chunk_ids = locations.get(alt_key, [])
+        if chunk_ids:
+            key = alt_key
     if not chunk_ids and parsed.get("point"):
         key = location_key(doc_id, article, parsed.get("clause"))
         chunk_ids = locations.get(key, [])

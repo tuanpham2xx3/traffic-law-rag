@@ -1,0 +1,148 @@
+description: >
+  End-to-end retrieval gold set for realistic user questions. Each answerable case
+  must retrieve exact indexed chunk IDs, not only the correct document.
+cases:
+  - id: ret_tt79_online_new_vehicle_registration
+    question: "Tôi đăng ký xe mới online toàn trình thì có phải đưa xe đến kiểm tra không?"
+    expected_doc_ids: ["TT-79-2024-BCA"]
+    relevant_chunk_ids:
+      - "TT-79-2024-BCA::dieu_6::khoan_3::0042"
+    supporting_text: "chủ xe sử dụng tài khoản định danh điện tử mức độ 2 kê khai, nộp hồ sơ qua cổng dịch vụ công hoặc Ứng dụng định danh quốc gia, không phải đưa xe đến để kiểm tra"
+    category: "vehicle_registration"
+    difficulty: "medium"
+    answerable: true
+  - id: ret_tt79_partial_online_plate_issue
+    question: "Đăng ký xe trực tuyến một phần thì khi nào được cấp biển số?"
+    expected_doc_ids: ["TT-79-2024-BCA"]
+    relevant_chunk_ids:
+      - "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098"
+    supporting_text: "Sau khi cán bộ đăng ký xe kiểm tra hồ sơ xe và thực tế xe bảo đảm hợp lệ thì được cấp biển số"
+    category: "vehicle_registration"
+    difficulty: "medium"
+    answerable: true
+  - id: ret_tt79_registration_recall_procedure
+    question: "Muốn thu hồi chứng nhận đăng ký xe và biển số thì chủ xe kê khai ở đâu?"
+    expected_doc_ids: ["TT-79-2024-BCA"]
+    relevant_chunk_ids:
+      - "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0116"
+    supporting_text: "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công"
+    category: "vehicle_registration"
+    difficulty: "easy"
+    answerable: true
+  - id: ret_tt65_scope_restore_points
+    question: "Thông tư 65 quy định việc gì liên quan đến người bị trừ hết điểm giấy phép lái xe?"
+    expected_doc_ids: ["TT-65-2024-BCA"]
+    relevant_chunk_ids:
+      - "TT-65-2024-BCA::dieu_1::0002"
+    supporting_text: "quy định kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ đối với người có giấy phép lái xe bị trừ hết điểm để được phục hồi điểm giấy phép lái xe"
+    category: "license_points_recovery"
+    difficulty: "easy"
+    answerable: true
+  - id: ret_tt65_motorbike_restore_points
+    question: "Người có GPLX mô tô bị trừ hết điểm cần đạt nội dung nào để được phục hồi điểm?"
+    expected_doc_ids: ["TT-65-2024-BCA"]
+    relevant_chunk_ids:
+      - "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029"
+    supporting_text: "người có giấy phép lái xe mô tô bị trừ hết điểm: được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu"
+    category: "license_points_recovery"
+    difficulty: "medium"
+    answerable: true
+  - id: ret_tt65_car_restore_points
+    question: "GPLX ô tô bị trừ hết điểm thì phải đạt những nội dung kiểm tra nào?"
+    expected_doc_ids: ["TT-65-2024-BCA"]
+    relevant_chunk_ids:
+      - "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030"
+    supporting_text: "được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng"
+    category: "license_points_recovery"
+    difficulty: "medium"
+    answerable: true
+  - id: ret_nd168_alcohol_over_80
+    question: "Ô tô có nồng độ cồn vượt quá 80 mg/100 ml máu thì mức phạt tiền trong nguồn hiện có là bao nhiêu?"
+    expected_doc_ids: ["ND-168-2024"]
+    relevant_chunk_ids:
+      - "ND-168-2024::dieu_6::khoan_11::diem_a::0115"
+    supporting_text: "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng ... nồng độ cồn vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở"
+    category: "sanctions"
+    difficulty: "medium"
+    answerable: true
+  - id: ret_nd168_refuse_alcohol_test
+    question: "Không chấp hành yêu cầu kiểm tra nồng độ cồn thì tìm ở chunk nào?"
+    expected_doc_ids: ["ND-168-2024"]
+    relevant_chunk_ids:
+      - "ND-168-2024::dieu_6::khoan_11::diem_b::0116"
+    supporting_text: "Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ"
+    category: "sanctions"
+    difficulty: "easy"
+    answerable: true
+  - id: ret_nd168_speed_20_to_35
+    question: "Chạy quá tốc độ trên 20 km/h đến 35 km/h theo Nghị định 168 bị phạt khoảng nào?"
+    expected_doc_ids: ["ND-168-2024"]
+    relevant_chunk_ids:
+      - "ND-168-2024::dieu_6::khoan_6::diem_a::0103"
+    supporting_text: "Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng ... chạy quá tốc độ quy định trên 20 km/h đến 35 km/h"
+    category: "sanctions"
+    difficulty: "medium"
+    answerable: true
+  - id: ret_tt47_motorbike_emission_over_5_years
+    question: "Xe mô tô trên 5 năm thì kiểm định khí thải cần mang xe và xuất trình giấy tờ gì?"
+    expected_doc_ids: ["TT-47-2024-BGTVT"]
+    relevant_chunk_ids:
+      - "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
+    supporting_text: "chủ xe phải mang xe đến cơ sở đăng kiểm để kiểm định khí thải. Chủ xe xuất trình một trong các giấy tờ sau: bản chính chứng nhận đăng ký xe..."
+    category: "inspection"
+    difficulty: "hard"
+    answerable: true
+  - id: ret_law_ttatgtdb_stop_vehicle_definition
+    question: "Dừng xe được định nghĩa như thế nào trong Luật TTATGTĐB?"
+    expected_doc_ids: ["LAW-TTATGTDB-2024"]
+    relevant_chunk_ids:
+      - "LAW-TTATGTDB-2024::dieu_18::khoan_1::0180"
+    supporting_text: "Dừng xe là trạng thái đứng yên tạm thời của xe trong một khoảng thời gian cần thiết đủ để cho người lên xe, xuống xe, xếp dỡ hàng hóa..."
+    category: "traffic_rules"
+    difficulty: "easy"
+    answerable: true
+  - id: ret_law_ttatgtdb_tunnel_stop
+    question: "Nếu buộc phải dừng xe trong hầm đường bộ vì sự cố thì người lái phải làm gì?"
+    expected_doc_ids: ["LAW-TTATGTDB-2024"]
+    relevant_chunk_ids:
+      - "LAW-TTATGTDB-2024::dieu_26::khoan_2::0015"
+    supporting_text: "phải đưa xe vào vị trí dừng xe, đỗ xe khẩn cấp, nếu không di chuyển được, phải có báo hiệu bằng đèn khẩn cấp và đặt biển hoặc đèn cảnh báo"
+    category: "traffic_rules"
+    difficulty: "medium"
+    answerable: true
+  - id: ret_law_ttatgtdb_priority_vehicles
+    question: "Những loại xe nào được coi là xe ưu tiên?"
+    expected_doc_ids: ["LAW-TTATGTDB-2024"]
+    relevant_chunk_ids:
+      - "LAW-TTATGTDB-2024::dieu_27::khoan_1::0018"
+    supporting_text: "Xe ưu tiên gồm xe chữa cháy... xe của lực lượng quân sự, công an và kiểm sát đi làm nhiệm vụ khẩn cấp; đoàn xe có xe Cảnh sát giao thông dẫn đường; xe cứu thương..."
+    category: "traffic_rules"
+    difficulty: "medium"
+    answerable: true
+  - id: ret_law_duongbo_road_components
+    question: "Theo Luật Đường bộ, đường bộ bao gồm những gì?"
+    expected_doc_ids: ["LAW-DUONGBO-2024"]
+    relevant_chunk_ids:
+      - "LAW-DUONGBO-2024::dieu_2::khoan_2::0005"
+    supporting_text: "Đường bộ bao gồm: đường, cầu đường bộ, cống đường bộ, hầm đường bộ, bến phà đường bộ, cầu phao đường bộ, đường cứu nạn và các công trình phụ trợ gắn liền với đường bộ"
+    category: "road_infrastructure"
+    difficulty: "easy"
+    answerable: true
+  - id: ret_law_duongbo_infrastructure_protection
+    question: "Người quản lý, sử dụng đường bộ phải làm gì khi phát hiện công trình hư hỏng có nguy cơ mất an toàn?"
+    expected_doc_ids: ["LAW-DUONGBO-2024"]
+    relevant_chunk_ids:
+      - "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207"
+    supporting_text: "trường hợp phát hiện công trình bị hư hỏng, nguy cơ gây ra sự cố công trình, nguy cơ mất an toàn giao thông đường bộ thì phải xử lý, sửa chữa, khắc phục kịp thời"
+    category: "road_infrastructure"
+    difficulty: "medium"
+    answerable: true
+  - id: ret_nd165_maintenance_actions
+    question: "Bảo trì kết cấu hạ tầng đường bộ theo Nghị định 165 gồm các hoạt động nào?"
+    expected_doc_ids: ["ND-165-2024"]
+    relevant_chunk_ids:
+      - "ND-165-2024::dieu_20::khoan_1::diem_a::0156"
+    supporting_text: "kiểm tra, bảo dưỡng, sửa chữa định kỳ, sửa chữa đột xuất, kiểm định chất lượng, quan trắc công trình và đánh giá an toàn đối với kết cấu hạ tầng đường bộ"
+    category: "road_infrastructure"
+    difficulty: "medium"
+    answerable: true
