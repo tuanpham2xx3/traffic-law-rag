@@ -404,3 +404,27 @@ Phase 1-3 được chốt khi đạt đủ:
 - Không đưa TF-IDF/LSA vector hybrid vào default vì chỉ hòa metric và tăng latency.
 - Không triển khai Phase 4 trước khi đã ghi biên bản kiểm tra.
 - Bước tiếp theo hợp lý: chạy neural embedding thật trong Phase 3 mở rộng hoặc chuyển sang Phase 4 reranker nếu neural embedding vẫn không cải thiện.
+
+---
+
+## 16. Biên bản kiểm tra Phase 1-3 - 2026-06-04
+
+- Ngày chạy: 2026-06-04.
+- Người chạy: Codex.
+- Commit/working tree: `c614ab9`; working tree có report research được tái sinh và biên bản này.
+- Python: `Python 3.12.10`.
+- Corpus hash: `data/laws/chunks/corpus_v1_chunks.jsonl` SHA-256 `27df439013abb60497f98e4e0ff50113800ebcc85427f1814cde33ace7ba9342`.
+- Số chunk: `4076`; số `doc_id`: `7`; manifest có `8` entry nguồn.
+- Tài liệu Phase 1-3: các file MD/HTML chính tồn tại đủ; `py -3 scripts/build_docs_html.py` chạy thành công.
+- Notebook research: `research/*.ipynb` là JSON hợp lệ; lệnh kiểm tra in `notebooks ok`.
+- Gold cases: retrieval evaluator gốc `16` case; research ablation hợp nhất `40` case.
+- Test suite: `py -3 -m pytest -q` pass với `47 passed in 0.85s`.
+- Retrieval evaluator: `py -3 -m chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval --fail-under-recall-at-10 0.80` pass; Recall@10 `0.8125`, MRR@10 `0.625`, empty result rate `0.0`.
+- Phase 2.5 winner: `bm25_safe_router`; All Recall@10 `0.775`, Mean Chunk Recall@10 `0.8167`, Supporting Doc Recall@10 `0.950`, MRR@10 `0.6536`.
+- Phase 3 best candidate: `hybrid_bm25_tfidf_char_safe_router`; All Recall@10 `0.775`, Mean Chunk Recall@10 `0.8167`, Supporting Doc Recall@10 `0.950`, MRR@10 `0.6536`, avg latency `23.396 ms`.
+- Phase 3 gate: fail để thay default vì candidate chỉ hòa `bm25_safe_router` trên All Recall@10 và Mean Chunk Recall@10, trong khi latency cao hơn baseline `11.984 ms`.
+- Default retriever sau kiểm tra: giữ `bm25_safe_router`.
+- `git diff --check`: không có whitespace error; chỉ có cảnh báo CRLF/LF ở report/docs generated.
+- Các nhóm fail còn lại: `traffic_rules` sai exact chunk với câu định nghĩa/danh sách; `road_infrastructure` còn fail ở evaluator gốc; `validity_transition` và `validity_action_required` cần metadata hiệu lực/chuyển tiếp tốt hơn; `multi-hop` còn thiếu supporting chunks ở nhóm đăng ký xe, khôi phục điểm GPLX và kiểm định khí thải.
+- Quyết định: chốt Phase 1, Phase 2, Phase 2.5 và Phase 3 local baseline làm baseline kiểm thử hiện tại; không đưa TF-IDF/LSA vector hybrid vào default.
+- Next step: nếu tiếp tục Phase 3 thì đo neural embedding thật như `intfloat/multilingual-e5-small`; nếu neural embedding vẫn không cải thiện nhóm multi-hop thì chuyển sang Phase 4 reranker hoặc graph-guided retrieval.
