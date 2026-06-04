@@ -32,7 +32,7 @@ class DocPage:
 
 CATEGORIES: list[tuple[str, list[str]]] = [
     ("Tổng quan dự án", ["traffic-rag-muc-tieu", "traffic-rag-giai-doan", "traffic-rag-viec-can-lam"]),
-    ("Kế hoạch triển khai", ["data_ingestion", "rag_phân_loại", "rag_phan_loai"]),
+    ("Kế hoạch triển khai", ["data_ingestion", "rag_phân_loại", "rag_phan_loai", "ke-hoach-test", "research"]),
     ("Corpus và dữ liệu", ["corpus_v1_docs", "data", "tong_hop_khai_niem"]),
     ("Tham khảo kỹ thuật", ["bao_cao_he_thong"]),
 ]
