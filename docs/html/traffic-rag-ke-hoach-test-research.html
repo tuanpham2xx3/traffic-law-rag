@@ -83,7 +83,7 @@ blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--ac
     <aside class="sidebar">
       <p class="brand">Traffic-RAG Docs</p>
       <p class="subtle">Index HTML tĩnh từ các file Markdown trong <code>docs/</code>.</p>
-      <a class="nav-link" href="index.html">Tổng quan</a><div class="nav-group"><p class="nav-title">Tổng quan dự án</p><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Kế hoạch triển khai</p><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html" style="background:#fff;font-weight:700">Traffic-RAG - Kế hoạch test và research</a></div><div class="nav-group"><p class="nav-title">Corpus và dữ liệu</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Tham khảo kỹ thuật</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a></div>
+      <a class="nav-link" href="index.html">Tổng quan</a><div class="nav-group"><p class="nav-title">Tổng quan dự án</p><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Kế hoạch triển khai</p><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html" style="background:#fff;font-weight:700">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a></div><div class="nav-group"><p class="nav-title">Corpus và dữ liệu</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Tham khảo kỹ thuật</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a></div>
     </aside>
     <main class="content"><article>
   <div class="topline">
@@ -110,9 +110,12 @@ blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--ac
 <tr><td>Sparse baseline</td><td>BM25 zero-dependency trong <code>chunking/bm25.py</code></td></tr>
 <tr><td>Gold retrieval</td><td><code>tests/fixtures/retrieval-gold-set.yaml</code>, 16 realistic cases</td></tr>
 <tr><td>Gold answer</td><td><code>tests/fixtures/rag-answer-gold-set.yaml</code>, 11 cases gồm cả answerable và unanswerable</td></tr>
+<tr><td>Gold validity</td><td><code>tests/fixtures/validity-gold-set.yaml</code>, 8 case hiệu lực/chuyển tiếp/bãi bỏ/thay thế</td></tr>
+<tr><td>Gold multi-hop</td><td><code>tests/fixtures/multihop-gold-set.yaml</code>, 8 case cần nhiều căn cứ</td></tr>
 <tr><td>Eval report</td><td><code>data/laws/eval/corpus_v1_retrieval_report.json</code></td></tr>
 <tr><td>Baseline gần nhất</td><td>BM25 Recall@10 = 0.812, MRR@10 = 0.625</td></tr>
 <tr><td>Nhóm fail hiện tại</td><td><code>traffic_rules</code>, <code>road_infrastructure</code>, sai exact chunk</td></tr>
+<tr><td>Research ablation mới nhất</td><td><code>data/laws/eval/research/corpus_v1_research_ablation_summary.md</code>, 40 case hợp nhất</td></tr>
 </table></div>
 <p>Kết luận: nên ưu tiên research phần retrieval/chunking trước khi làm agent, UI hoặc prompt phức tạp.</p>
 <hr>
@@ -131,10 +134,10 @@ blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--ac
 <tr><td>Location parser</td><td><code>tests/fixtures/location-parser-tests.yaml</code></td><td>Test alias, Điều/Khoản/Điểm, ambiguous handling</td><td>100% pass</td></tr>
 <tr><td>Retrieval gold</td><td><code>tests/fixtures/retrieval-gold-set.yaml</code></td><td>Đo Recall/MRR theo exact chunk</td><td>Mở rộng lên 40-60 cases</td></tr>
 <tr><td>RAG answer gold</td><td><code>tests/fixtures/rag-answer-gold-set.yaml</code></td><td>Đo facts, forbidden claims, refusal</td><td>Mở rộng case penalty và unanswerable</td></tr>
-<tr><td>Validity gold</td><td>Chưa có</td><td>Đo văn bản còn hiệu lực, sửa đổi, thay thế</td><td>Cần tạo khi mở corpus có lịch sử/phiên bản</td></tr>
-<tr><td>Multi-hop gold</td><td>Chưa có</td><td>Đo câu hỏi cần nhiều văn bản/nhiều bước</td><td>Cần tạo trước RQ11/RQ12</td></tr>
+<tr><td>Validity gold</td><td><code>tests/fixtures/validity-gold-set.yaml</code></td><td>Đo văn bản còn hiệu lực, sửa đổi, thay thế</td><td>Đã có 8 case nền</td></tr>
+<tr><td>Multi-hop gold</td><td><code>tests/fixtures/multihop-gold-set.yaml</code></td><td>Đo câu hỏi cần nhiều văn bản/nhiều bước</td><td>Đã có 8 case nền</td></tr>
 <tr><td>Eval report</td><td><code>data/laws/eval/<em>.json</code>, <code></em>.md</code></td><td>Lưu metric và failure</td><td>Tạo sau mỗi baseline</td></tr>
-<tr><td>Research results</td><td><code>research/results/</code> hoặc <code>data/laws/eval/experiments/</code></td><td>Lưu so sánh các RQ</td><td>Đặt tên theo RQ và ngày chạy</td></tr>
+<tr><td>Research results</td><td><code>data/laws/eval/research/</code></td><td>Lưu so sánh các RQ</td><td>Đã có ablation local zero-dependency</td></tr>
 </table></div>
 <p>Gold set tối thiểu cần bổ sung:</p>
 <div class="table-wrap"><table>
@@ -146,8 +149,8 @@ blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--ac
 <tr><td><code>inspection</code></td><td>1</td><td>5-6</td><td>Thêm kiểm định, khí thải, thủ tục</td></tr>
 <tr><td><code>license_points_recovery</code></td><td>3</td><td>5-6</td><td>Hiện ổn, cần regression</td></tr>
 <tr><td>Unanswerable</td><td>3 trong RAG answer</td><td>8-10</td><td>Chia theo ngoài corpus, thiếu số liệu, tư vấn cá nhân</td></tr>
-<tr><td>Validity/amendment</td><td>0</td><td>8-12</td><td>Cần khi có văn bản sửa đổi, bổ sung, thay thế</td></tr>
-<tr><td>Multi-hop/time comparison</td><td>0</td><td>8-12</td><td>Câu hỏi cần nhiều văn bản hoặc so sánh thời điểm</td></tr>
+<tr><td>Validity/amendment</td><td>8</td><td>8-12</td><td>Đã đạt mức nền, cần mở rộng khi thêm văn bản lịch sử</td></tr>
+<tr><td>Multi-hop/time comparison</td><td>8</td><td>8-12</td><td>Đã đạt mức nền, cần mở rộng thêm case so sánh thời điểm</td></tr>
 </table></div>
 <hr>
 <h2 id="6-research-questions-u-ti-n">6. Research questions ưu tiên</h2>
@@ -456,9 +459,12 @@ py -3 scripts/build_docs_html.py</code></pre>
   --fail-under-location-accuracy 1.00 `
   --fail-under-recall-at-10 0.85
 
-# Nếu sau này có evaluator riêng:
-# py -3 -m research.eval_validity --gold tests/fixtures/validity-gold-set.yaml --out-dir data/laws/eval
-# py -3 -m research.eval_multihop --gold tests/fixtures/multihop-gold-set.yaml --out-dir data/laws/eval</code></pre>
+py -3 -m research.retrieval_ablation `
+  --gold tests/fixtures/retrieval-gold-set.yaml `
+         tests/fixtures/rag-answer-gold-set.yaml `
+         tests/fixtures/validity-gold-set.yaml `
+         tests/fixtures/multihop-gold-set.yaml `
+  --out-dir data/laws/eval/research</code></pre>
 <p>Quy tắc đọc kết quả:</p>
 <ul><li>Nếu Recall@10 tăng nhưng MRR giảm mạnh, cần xem lại top rank vì RAG sẽ tốn context hơn.</li><li>Nếu overall pass nhưng một category fail dưới 0.700, không coi là ổn.</li><li>Nếu hybrid/rerank không vượt BM25 baseline, giữ BM25 cho v1 và ghi lý do.</li><li>Nếu answer có forbidden numeric claim, fail bất kể retrieval metric tốt.</li><li>Nếu dùng citation hết hiệu lực hoặc sai phiên bản, fail bất kể answer nghe hợp lý.</li><li>Nếu rewrite/HyDE tăng Recall nhưng drift topic/doc cao, không đưa vào default pipeline.</li><li>Nếu cache có stale-cache rate &gt; 0 trên case legal, chỉ được cache retrieval/embedding, chưa cache answer.</li></ul>
 <hr>
@@ -493,6 +499,30 @@ py -3 scripts/build_docs_html.py</code></pre>
 <tr><td>Caching để giảm chi phí</td><td>RQ15</td></tr>
 </table></div>
 <p>Tóm lại, các góp ý nên được đưa vào research theo 5 cụm ưu tiên: graph/quan hệ văn bản, hiệu lực pháp lý, metadata/query planning, multi-hop reasoning, và source verification/caching. Trong đó nên làm metadata/query planning và validity gold trước GraphRAG production, vì đây là nền cần để biết graph có thật sự cải thiện hay không.</p>
+<hr>
+<h2 id="14-k-t-qu-tri-n-khai-research-hi-n-t-i">14. Kết quả triển khai research hiện tại</h2>
+<p>Đã triển khai evaluator research cục bộ trong <code>research/retrieval_ablation.py</code>. Script này chạy trên 40 case hợp nhất từ retrieval gold, RAG answer gold, validity gold và multi-hop gold. Kết quả được lưu tại:</p>
+<div class="table-wrap"><table>
+<tr><th>File</th><th>Nội dung</th></tr>
+<tr><td><code>data/laws/eval/research/corpus_v1_research_ablation_report.json</code></td><td>Kết quả chi tiết từng case/từng biến thể</td></tr>
+<tr><td><code>data/laws/eval/research/corpus_v1_research_ablation_summary.md</code></td><td>Bảng metric tổng hợp</td></tr>
+<tr><td><code>data/laws/eval/research/corpus_v1_research_ablation_failures.md</code></td><td>Case fail của biến thể thắng</td></tr>
+<tr><td><code>data/laws/eval/research/corpus_v1_research_ablation_cases.csv</code></td><td>CSV để phân tích thêm</td></tr>
+</table></div>
+<p>Kết quả mới nhất:</p>
+<div class="table-wrap"><table>
+<tr><th>Variant</th><th>Any Recall@10</th><th>All Recall@10</th><th>Mean Chunk Recall@10</th><th>Doc Recall@10</th><th>MRR@10</th><th>Avg latency</th></tr>
+<tr><td><code>bm25_baseline</code></td><td>0.825</td><td>0.675</td><td>0.750</td><td>0.950</td><td>0.621</td><td>26.939 ms</td></tr>
+<tr><td><code>bm25_doc_topic_filter</code></td><td>0.900</td><td>0.725</td><td>0.808</td><td>0.925</td><td>0.652</td><td>5.665 ms</td></tr>
+<tr><td><code>bm25_query_expansion</code></td><td>0.800</td><td>0.700</td><td>0.742</td><td>0.950</td><td>0.574</td><td>33.056 ms</td></tr>
+<tr><td><code>bm25_safe_router</code></td><td>0.875</td><td>0.775</td><td>0.817</td><td>0.950</td><td>0.654</td><td>13.422 ms</td></tr>
+</table></div>
+<p>Kết luận hiện tại:</p>
+<ul><li><code>bm25_safe_router</code> là baseline local tốt nhất: tăng All Recall@10 từ 0.675 lên 0.775 và tăng MRR@10 từ 0.621 lên 0.654 so với BM25 baseline.</li><li>Metadata filter đơn thuần giúp query single-hop nhưng làm mất supporting document ở multi-hop; vì vậy không nên bật filter cứng cho mọi query.</li><li>Query expansion deterministic có ích hơn trên multi-hop, nhưng làm giảm retrieval gold single-hop; vì vậy chỉ nên dùng sau bước router.</li><li>RRF giữa query gốc và query mở rộng không thắng baseline trong corpus hiện tại.</li><li>Dense retrieval, vector DB, neural reranker, HyDE/LLM rewrite và GraphRAG/LightRAG chưa được kết luận production-ready trong lượt này vì cần thí nghiệm model/service riêng.</li></ul>
+<p>Các nhóm fail còn lại:</p>
+<ul><li><code>traffic_rules</code>: query định nghĩa/danh sách hay bị đẩy sang chunk cùng điều nhưng sai khoản.</li><li><code>validity_transition</code>: query về biểu mẫu/phôi còn tồn cần metadata hiệu lực/chuyển tiếp tốt hơn.</li><li><code>multi-hop</code>: câu hỏi cần cả Luật và Thông tư vẫn thiếu một phần supporting chunks, đặc biệt nhóm đăng ký xe và kiểm định khí thải.</li></ul>
+<p>Quyết định kỹ thuật sau research hiện tại:</p>
+<ul><li>Dùng <code>bm25_safe_router</code> làm baseline regression cho v1.1.</li><li>Chỉ đưa metadata pre-filter vào pipeline nếu có router/fallback bảo vệ multi-hop.</li><li>Ưu tiên bước tiếp theo là dense/hybrid hoặc graph-guided retrieval cho nhóm multi-hop; không cần làm GraphRAG production trước khi chứng minh được cải thiện trên <code>multihop-gold-set.yaml</code>.</li></ul>
 </article></main>
   </div>
 </body>

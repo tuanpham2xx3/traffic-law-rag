@@ -1,0 +1,146 @@
+description: >
+  Gold set cho câu hỏi cần tổng hợp nhiều căn cứ pháp lý. Mục tiêu là kiểm tra
+  khả năng truy xuất đủ các hop, nối đúng văn bản luật với thông tư/nghị định
+  hướng dẫn và tránh trả lời chỉ dựa trên một chunk đơn lẻ.
+cases:
+  - id: mh_license_points_restore_motorbike
+    question: "GPLX mô tô bị trừ hết điểm thì sau bao lâu và cần đạt nội dung kiểm tra nào để được phục hồi điểm?"
+    answerable: true
+    expected_doc_ids: ["LAW-TTATGTDB-2024", "TT-65-2024-BCA"]
+    relevant_chunk_ids:
+      - "LAW-TTATGTDB-2024::dieu_58::khoan_3::0361"
+      - "TT-65-2024-BCA::dieu_1::0002"
+      - "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029"
+    expected_hops:
+      - "Luật TTATGTĐB quy định người bị trừ hết điểm không được điều khiển phương tiện và sau ít nhất 06 tháng có thể kiểm tra để phục hồi điểm."
+      - "Thông tư 65 quy định phạm vi kiểm tra kiến thức để phục hồi điểm GPLX."
+      - "Với GPLX mô tô, người lái cần đạt kiểm tra lý thuyết kiến thức pháp luật."
+    required_facts:
+      - "Sau ít nhất 06 tháng kể từ ngày bị trừ hết điểm, người có GPLX được tham gia kiểm tra kiến thức pháp luật."
+      - "GPLX mô tô cần đạt kiểm tra lý thuyết kiến thức pháp luật."
+      - "Không được thêm yêu cầu kiểm tra mô phỏng cho GPLX mô tô."
+    category: "license_points_recovery"
+    difficulty: "hard"
+
+  - id: mh_license_points_restore_car
+    question: "GPLX ô tô bị trừ hết điểm thì căn cứ luật và thông tư yêu cầu phục hồi điểm như thế nào?"
+    answerable: true
+    expected_doc_ids: ["LAW-TTATGTDB-2024", "TT-65-2024-BCA"]
+    relevant_chunk_ids:
+      - "LAW-TTATGTDB-2024::dieu_58::khoan_3::0361"
+      - "TT-65-2024-BCA::dieu_1::0002"
+      - "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030"
+    expected_hops:
+      - "Luật TTATGTĐB đặt điều kiện ít nhất 06 tháng và phải kiểm tra kiến thức pháp luật."
+      - "Thông tư 65 là văn bản quy định kiểm tra kiến thức đối với người có GPLX bị trừ hết điểm."
+      - "Với GPLX ô tô, phải đạt cả lý thuyết và kiến thức pháp luật theo mô phỏng."
+    required_facts:
+      - "Sau ít nhất 06 tháng kể từ ngày bị trừ hết điểm, người có GPLX được tham gia kiểm tra kiến thức pháp luật."
+      - "GPLX ô tô phải đạt 02 nội dung kiểm tra: lý thuyết và mô phỏng."
+    category: "license_points_recovery"
+    difficulty: "hard"
+
+  - id: mh_license_points_auto_restore_12_months
+    question: "Nếu GPLX chưa bị trừ hết điểm và 12 tháng không bị trừ thêm thì điểm được xử lý thế nào?"
+    answerable: true
+    expected_doc_ids: ["LAW-TTATGTDB-2024"]
+    relevant_chunk_ids:
+      - "LAW-TTATGTDB-2024::dieu_58::khoan_1::0359"
+      - "LAW-TTATGTDB-2024::dieu_58::khoan_2::0360"
+    expected_hops:
+      - "Mỗi giấy phép lái xe có 12 điểm và điểm bị trừ được cập nhật vào hệ thống."
+      - "Nếu chưa bị trừ hết điểm và không bị trừ điểm trong 12 tháng từ lần trừ gần nhất thì được phục hồi đủ 12 điểm."
+    required_facts:
+      - "GPLX có 12 điểm."
+      - "Không bị trừ điểm trong 12 tháng từ lần trừ điểm gần nhất thì được phục hồi đủ 12 điểm."
+    category: "license_points_recovery"
+    difficulty: "medium"
+
+  - id: mh_online_new_vehicle_registration_conditions
+    question: "Đăng ký xe mới online toàn trình không kiểm tra xe trực tiếp thì vẫn cần đáp ứng các căn cứ chung nào về đăng ký xe?"
+    answerable: true
+    expected_doc_ids: ["LAW-TTATGTDB-2024", "TT-79-2024-BCA"]
+    relevant_chunk_ids:
+      - "LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_a::0147"
+      - "LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_b::0148"
+      - "LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_c::0149"
+      - "TT-79-2024-BCA::dieu_6::khoan_3::0042"
+    expected_hops:
+      - "Luật TTATGTĐB yêu cầu xe có chứng nhận nguồn gốc, chứng nhận quyền sở hữu hợp pháp và hoàn thành nghĩa vụ tài chính."
+      - "Thông tư 79 quy định trường hợp cấp mới đăng ký, biển số xe qua dịch vụ công trực tuyến toàn trình thì không phải đưa xe đến kiểm tra."
+    required_facts:
+      - "Không phải đưa xe đến kiểm tra chỉ áp dụng cho trường hợp cấp mới theo dịch vụ công trực tuyến toàn trình được nêu trong Thông tư 79."
+      - "Vẫn cần căn cứ chung về nguồn gốc xe, quyền sở hữu hợp pháp và nghĩa vụ tài chính theo luật."
+    category: "vehicle_registration"
+    difficulty: "hard"
+
+  - id: mh_vehicle_registration_expired_exchange
+    question: "Khi chứng nhận đăng ký xe hết hạn, căn cứ luật và thông tư yêu cầu chủ xe xử lý thế nào?"
+    answerable: true
+    expected_doc_ids: ["LAW-TTATGTDB-2024", "TT-79-2024-BCA"]
+    relevant_chunk_ids:
+      - "LAW-TTATGTDB-2024::dieu_39::khoan_3::diem_d::0155"
+      - "TT-79-2024-BCA::dieu_6::khoan_4::0043"
+      - "TT-79-2024-BCA::dieu_18::khoan_5::0126"
+    expected_hops:
+      - "Luật TTATGTĐB xác định chứng nhận đăng ký xe hoặc biển số xe hết hạn là trường hợp đổi."
+      - "Thông tư 79 quy định thời hạn 30 ngày để chủ xe làm thủ tục đổi hoặc thu hồi."
+      - "Thông tư 79 nêu đổi chứng nhận đăng ký xe khi chứng nhận hết hạn sử dụng."
+    required_facts:
+      - "Thuộc trường hợp đổi chứng nhận đăng ký xe, biển số xe."
+      - "Chủ xe phải làm thủ tục trong thời hạn 30 ngày kể từ ngày hết hạn."
+    category: "vehicle_registration"
+    difficulty: "hard"
+
+  - id: mh_motorbike_emission_over_5_years
+    question: "Xe mô tô trên 5 năm kiểm định khí thải dựa trên luật nào và thông tư yêu cầu chủ xe xuất trình gì?"
+    answerable: true
+    expected_doc_ids: ["LAW-TTATGTDB-2024", "TT-47-2024-BGTVT"]
+    relevant_chunk_ids:
+      - "LAW-TTATGTDB-2024::dieu_42::khoan_2::0191"
+      - "LAW-TTATGTDB-2024::dieu_42::khoan_5::diem_dd::0198"
+      - "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
+    expected_hops:
+      - "Luật TTATGTĐB quy định xe mô tô, xe gắn máy chỉ kiểm định khí thải."
+      - "Luật giao Bộ trưởng Bộ Giao thông vận tải quy định trình tự, thủ tục kiểm định khí thải."
+      - "Thông tư 47 quy định xe trên 05 năm phải mang xe đến cơ sở đăng kiểm và xuất trình giấy tờ đăng ký xe phù hợp."
+    required_facts:
+      - "Xe mô tô, xe gắn máy chỉ thực hiện kiểm định khí thải."
+      - "Xe trên 05 năm phải mang xe đến cơ sở đăng kiểm."
+      - "Chủ xe xuất trình chứng nhận đăng ký xe, bản sao được chứng thực hoặc giấy hẹn cấp chứng nhận đăng ký xe."
+    category: "inspection"
+    difficulty: "hard"
+
+  - id: mh_road_damage_and_maintenance_actions
+    question: "Khi phát hiện công trình đường bộ hư hỏng có nguy cơ mất an toàn, cần làm gì và bảo trì gồm những hoạt động nào?"
+    answerable: true
+    expected_doc_ids: ["LAW-DUONGBO-2024", "ND-165-2024"]
+    relevant_chunk_ids:
+      - "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207"
+      - "ND-165-2024::dieu_20::khoan_1::diem_a::0156"
+    expected_hops:
+      - "Luật Đường bộ yêu cầu xử lý, sửa chữa, khắc phục kịp thời khi phát hiện hư hỏng có nguy cơ mất an toàn."
+      - "Nghị định 165 liệt kê các hoạt động bảo trì kết cấu hạ tầng đường bộ."
+    required_facts:
+      - "Phải xử lý, sửa chữa, khắc phục kịp thời."
+      - "Bảo trì gồm kiểm tra, bảo dưỡng, sửa chữa định kỳ, sửa chữa đột xuất, kiểm định chất lượng, quan trắc và đánh giá an toàn."
+    category: "road_infrastructure"
+    difficulty: "medium"
+
+  - id: mh_tt79_transition_special_machinery_registration
+    question: "Thông tư 79 có hiệu lực từ khi nào và xe máy chuyên dùng đã đăng ký trước thời điểm đó được chuyển tiếp ra sao?"
+    answerable: true
+    expected_doc_ids: ["TT-79-2024-BCA"]
+    relevant_chunk_ids:
+      - "TT-79-2024-BCA::dieu_38::khoan_1::0314"
+      - "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+    expected_hops:
+      - "Thông tư 79 có hiệu lực từ ngày 01/01/2025."
+      - "Giấy chứng nhận và biển số xe máy chuyên dùng cấp trước 01/01/2025 được tiếp tục sử dụng đến hết ngày 31/12/2026."
+      - "Từ 01/01/2027 phải sử dụng theo mẫu quy định tại Thông tư 79."
+    required_facts:
+      - "Hiệu lực Thông tư 79 là ngày 01/01/2025."
+      - "Xe máy chuyên dùng đã đăng ký trước ngày này được sử dụng giấy chứng nhận và biển số cũ đến hết ngày 31/12/2026."
+      - "Từ ngày 01/01/2027 sử dụng theo mẫu của Thông tư 79."
+    category: "validity_transition"
+    difficulty: "hard"

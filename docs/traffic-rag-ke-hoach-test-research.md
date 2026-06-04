@@ -27,9 +27,12 @@ Kết quả mong muốn không chỉ là "chatbot chạy được", mà là hệ
 | Sparse baseline | BM25 zero-dependency trong `chunking/bm25.py` |
 | Gold retrieval | `tests/fixtures/retrieval-gold-set.yaml`, 16 realistic cases |
 | Gold answer | `tests/fixtures/rag-answer-gold-set.yaml`, 11 cases gồm cả answerable và unanswerable |
+| Gold validity | `tests/fixtures/validity-gold-set.yaml`, 8 case hiệu lực/chuyển tiếp/bãi bỏ/thay thế |
+| Gold multi-hop | `tests/fixtures/multihop-gold-set.yaml`, 8 case cần nhiều căn cứ |
 | Eval report | `data/laws/eval/corpus_v1_retrieval_report.json` |
 | Baseline gần nhất | BM25 Recall@10 = 0.812, MRR@10 = 0.625 |
 | Nhóm fail hiện tại | `traffic_rules`, `road_infrastructure`, sai exact chunk |
+| Research ablation mới nhất | `data/laws/eval/research/corpus_v1_research_ablation_summary.md`, 40 case hợp nhất |
 
 Kết luận: nên ưu tiên research phần retrieval/chunking trước khi làm agent, UI hoặc prompt phức tạp.
 
@@ -84,10 +87,10 @@ Kết luận: nên ưu tiên research phần retrieval/chunking trước khi là
 | Location parser | `tests/fixtures/location-parser-tests.yaml` | Test alias, Điều/Khoản/Điểm, ambiguous handling | 100% pass |
 | Retrieval gold | `tests/fixtures/retrieval-gold-set.yaml` | Đo Recall/MRR theo exact chunk | Mở rộng lên 40-60 cases |
 | RAG answer gold | `tests/fixtures/rag-answer-gold-set.yaml` | Đo facts, forbidden claims, refusal | Mở rộng case penalty và unanswerable |
-| Validity gold | Chưa có | Đo văn bản còn hiệu lực, sửa đổi, thay thế | Cần tạo khi mở corpus có lịch sử/phiên bản |
-| Multi-hop gold | Chưa có | Đo câu hỏi cần nhiều văn bản/nhiều bước | Cần tạo trước RQ11/RQ12 |
+| Validity gold | `tests/fixtures/validity-gold-set.yaml` | Đo văn bản còn hiệu lực, sửa đổi, thay thế | Đã có 8 case nền |
+| Multi-hop gold | `tests/fixtures/multihop-gold-set.yaml` | Đo câu hỏi cần nhiều văn bản/nhiều bước | Đã có 8 case nền |
 | Eval report | `data/laws/eval/*.json`, `*.md` | Lưu metric và failure | Tạo sau mỗi baseline |
-| Research results | `research/results/` hoặc `data/laws/eval/experiments/` | Lưu so sánh các RQ | Đặt tên theo RQ và ngày chạy |
+| Research results | `data/laws/eval/research/` | Lưu so sánh các RQ | Đã có ablation local zero-dependency |
 
 Gold set tối thiểu cần bổ sung:
 
@@ -100,8 +103,8 @@ Gold set tối thiểu cần bổ sung:
 | `inspection` | 1 | 5-6 | Thêm kiểm định, khí thải, thủ tục |
 | `license_points_recovery` | 3 | 5-6 | Hiện ổn, cần regression |
 | Unanswerable | 3 trong RAG answer | 8-10 | Chia theo ngoài corpus, thiếu số liệu, tư vấn cá nhân |
-| Validity/amendment | 0 | 8-12 | Cần khi có văn bản sửa đổi, bổ sung, thay thế |
-| Multi-hop/time comparison | 0 | 8-12 | Câu hỏi cần nhiều văn bản hoặc so sánh thời điểm |
+| Validity/amendment | 8 | 8-12 | Đã đạt mức nền, cần mở rộng khi thêm văn bản lịch sử |
+| Multi-hop/time comparison | 8 | 8-12 | Đã đạt mức nền, cần mở rộng thêm case so sánh thời điểm |
 
 ---
 
@@ -614,9 +617,12 @@ py -3 -m chunking.eval `
   --fail-under-location-accuracy 1.00 `
   --fail-under-recall-at-10 0.85
 
-# Nếu sau này có evaluator riêng:
-# py -3 -m research.eval_validity --gold tests/fixtures/validity-gold-set.yaml --out-dir data/laws/eval
-# py -3 -m research.eval_multihop --gold tests/fixtures/multihop-gold-set.yaml --out-dir data/laws/eval
+py -3 -m research.retrieval_ablation `
+  --gold tests/fixtures/retrieval-gold-set.yaml `
+         tests/fixtures/rag-answer-gold-set.yaml `
+         tests/fixtures/validity-gold-set.yaml `
+         tests/fixtures/multihop-gold-set.yaml `
+  --out-dir data/laws/eval/research
 ```
 
 Quy tắc đọc kết quả:
@@ -681,3 +687,45 @@ Mẫu kết luận cần có:
 | Caching để giảm chi phí | RQ15 |
 
 Tóm lại, các góp ý nên được đưa vào research theo 5 cụm ưu tiên: graph/quan hệ văn bản, hiệu lực pháp lý, metadata/query planning, multi-hop reasoning, và source verification/caching. Trong đó nên làm metadata/query planning và validity gold trước GraphRAG production, vì đây là nền cần để biết graph có thật sự cải thiện hay không.
+
+---
+
+## 14. Kết quả triển khai research hiện tại
+
+Đã triển khai evaluator research cục bộ trong `research/retrieval_ablation.py`. Script này chạy trên 40 case hợp nhất từ retrieval gold, RAG answer gold, validity gold và multi-hop gold. Kết quả được lưu tại:
+
+| File | Nội dung |
+|---|---|
+| `data/laws/eval/research/corpus_v1_research_ablation_report.json` | Kết quả chi tiết từng case/từng biến thể |
+| `data/laws/eval/research/corpus_v1_research_ablation_summary.md` | Bảng metric tổng hợp |
+| `data/laws/eval/research/corpus_v1_research_ablation_failures.md` | Case fail của biến thể thắng |
+| `data/laws/eval/research/corpus_v1_research_ablation_cases.csv` | CSV để phân tích thêm |
+
+Kết quả mới nhất:
+
+| Variant | Any Recall@10 | All Recall@10 | Mean Chunk Recall@10 | Doc Recall@10 | MRR@10 | Avg latency |
+|---|---:|---:|---:|---:|---:|---:|
+| `bm25_baseline` | 0.825 | 0.675 | 0.750 | 0.950 | 0.621 | 26.939 ms |
+| `bm25_doc_topic_filter` | 0.900 | 0.725 | 0.808 | 0.925 | 0.652 | 5.665 ms |
+| `bm25_query_expansion` | 0.800 | 0.700 | 0.742 | 0.950 | 0.574 | 33.056 ms |
+| `bm25_safe_router` | 0.875 | 0.775 | 0.817 | 0.950 | 0.654 | 13.422 ms |
+
+Kết luận hiện tại:
+
+- `bm25_safe_router` là baseline local tốt nhất: tăng All Recall@10 từ 0.675 lên 0.775 và tăng MRR@10 từ 0.621 lên 0.654 so với BM25 baseline.
+- Metadata filter đơn thuần giúp query single-hop nhưng làm mất supporting document ở multi-hop; vì vậy không nên bật filter cứng cho mọi query.
+- Query expansion deterministic có ích hơn trên multi-hop, nhưng làm giảm retrieval gold single-hop; vì vậy chỉ nên dùng sau bước router.
+- RRF giữa query gốc và query mở rộng không thắng baseline trong corpus hiện tại.
+- Dense retrieval, vector DB, neural reranker, HyDE/LLM rewrite và GraphRAG/LightRAG chưa được kết luận production-ready trong lượt này vì cần thí nghiệm model/service riêng.
+
+Các nhóm fail còn lại:
+
+- `traffic_rules`: query định nghĩa/danh sách hay bị đẩy sang chunk cùng điều nhưng sai khoản.
+- `validity_transition`: query về biểu mẫu/phôi còn tồn cần metadata hiệu lực/chuyển tiếp tốt hơn.
+- `multi-hop`: câu hỏi cần cả Luật và Thông tư vẫn thiếu một phần supporting chunks, đặc biệt nhóm đăng ký xe và kiểm định khí thải.
+
+Quyết định kỹ thuật sau research hiện tại:
+
+- Dùng `bm25_safe_router` làm baseline regression cho v1.1.
+- Chỉ đưa metadata pre-filter vào pipeline nếu có router/fallback bảo vệ multi-hop.
+- Ưu tiên bước tiếp theo là dense/hybrid hoặc graph-guided retrieval cho nhóm multi-hop; không cần làm GraphRAG production trước khi chứng minh được cải thiện trên `multihop-gold-set.yaml`.
