@@ -33,6 +33,7 @@ Kết quả mong muốn không chỉ là "chatbot chạy được", mà là hệ
 | Baseline gần nhất | BM25 Recall@10 = 0.812, MRR@10 = 0.625 |
 | Nhóm fail hiện tại | `traffic_rules`, `road_infrastructure`, sai exact chunk |
 | Research ablation mới nhất | `data/laws/eval/research/corpus_v1_research_ablation_summary.md`, 40 case hợp nhất |
+| Phase 3 vector/hybrid | `data/laws/eval/research/phase3_embedding_vector_summary.md`, local vector baseline chưa thắng `bm25_safe_router` |
 
 Kết luận: nên ưu tiên research phần retrieval/chunking trước khi làm agent, UI hoặc prompt phức tạp.
 
@@ -729,3 +730,31 @@ Quyết định kỹ thuật sau research hiện tại:
 - Dùng `bm25_safe_router` làm baseline regression cho v1.1.
 - Chỉ đưa metadata pre-filter vào pipeline nếu có router/fallback bảo vệ multi-hop.
 - Ưu tiên bước tiếp theo là dense/hybrid hoặc graph-guided retrieval cho nhóm multi-hop; không cần làm GraphRAG production trước khi chứng minh được cải thiện trên `multihop-gold-set.yaml`.
+
+---
+
+## 15. Kết quả Phase 3 embedding/vector/hybrid
+
+Đã triển khai `research/embedding_vector_ablation.py` và notebook `research/02_embedding_vector_ablation.ipynb`. Môi trường hiện tại có `numpy` và `scikit-learn`, chưa có `sentence-transformers`, nên lượt đầu chạy local vector baseline:
+
+- `tfidf_char`.
+- `lsa_char`.
+- Hybrid `bm25_safe_router` + vector bằng RRF.
+
+Kết quả chính:
+
+| Variant | All Recall@10 | Mean Chunk Recall@10 | Doc Recall@10 | MRR@10 |
+|---|---:|---:|---:|---:|
+| `bm25_safe_router` | 0.775 | 0.817 | 0.950 | 0.654 |
+| `dense_tfidf_char` | 0.550 | 0.608 | 0.875 | 0.384 |
+| `dense_lsa_char` | 0.475 | 0.504 | 0.838 | 0.398 |
+| `hybrid_bm25_tfidf_char_safe_router` | 0.775 | 0.817 | 0.950 | 0.654 |
+| `hybrid_bm25_lsa_char_safe_router` | 0.775 | 0.817 | 0.950 | 0.654 |
+
+Kết luận Phase 3 hiện tại:
+
+- Best overall vẫn là `bm25_safe_router`.
+- Best Phase 3 candidate là `hybrid_bm25_tfidf_char_safe_router`, nhưng chỉ hòa metric và chậm hơn baseline.
+- Gate Phase 3 chưa pass vì chưa vượt All Recall@10 và Mean Chunk Recall@10 của baseline.
+- Chưa đưa vector/hybrid local vào default retriever.
+- Bước tiếp theo nếu tiếp tục Phase 3 là cài và đo neural embedding thật như `intfloat/multilingual-e5-small`; nếu vẫn không cải thiện multi-hop thì chuyển sang reranker hoặc graph-guided retrieval.

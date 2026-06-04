@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG - Danh sách giai đoạn triển khai</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Index HTML tĩnh từ các file Markdown trong <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Tổng quan</a><div class="nav-group"><p class="nav-title">Tổng quan dự án</p><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html" style="background:#fff;font-weight:700">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Kế hoạch triển khai</p><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a></div><div class="nav-group"><p class="nav-title">Corpus và dữ liệu</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Tham khảo kỹ thuật</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic-RAG - Danh sách giai đoạn triển khai</h1>
+      <p class="meta">Nguồn: <code>traffic-rag-giai-doan-danh-sach.md</code> · Nhóm: Tổng quan dự án</p>
+    </div>
+    <a href="index.html">Về index</a>
+  </div>
+  <h1 id="traffic-rag-danh-s-ch-giai-o-n-tri-n-khai">Traffic-RAG - Danh sách giai đoạn triển khai</h1>
+<p>Tài liệu này là mục lục trạng thái các giai đoạn của dự án Traffic-RAG. Mục đích là nhìn nhanh dự án đang ở phase nào, phase nào đã có artifact, phase nào còn đang chờ triển khai.</p>
+<hr>
+<h2 id="1-t-ng-quan-phase">1. Tổng quan phase</h2>
+<div class="table-wrap"><table>
+<tr><th>Phase</th><th>Tên</th><th>Mục tiêu research</th><th>Research đã thực hiện</th><th>Trạng thái</th></tr>
+<tr><td>Phase 1</td><td>Mục tiêu và corpus lõi v1</td><td>Xác định phạm vi, corpus lõi, nguồn nào dùng/không dùng</td><td>Phân loại nguồn pháp luật, chốt corpus v1 và nguyên tắc refusal</td><td>Hoàn thành nền</td></tr>
+<tr><td>Phase 2</td><td>Chunking, lookup, BM25 baseline</td><td>Tìm cách chunk/index đủ ổn cho văn bản pháp luật</td><td>Chunk theo Điều/Khoản/Điểm, lookup location-first, BM25 zero-dependency</td><td>Hoàn thành nền</td></tr>
+<tr><td>Phase 2.5</td><td>Quality gate và research baseline</td><td>Biến retrieval thành bài toán đo được bằng gold set và report</td><td>Gold retrieval/RAG/validity/multi-hop, ablation BM25/filter/query expansion/safe router</td><td>Hoàn thành nền</td></tr>
+<tr><td>Phase 3</td><td>Embedding, vector, hybrid retrieval</td><td>Kiểm tra dense/vector/hybrid có thắng <code>bm25_safe_router</code> không</td><td>TF-IDF/LSA vector baseline và hybrid RRF; chưa chạy neural E5/BGE</td><td>Đã chạy local baseline</td></tr>
+<tr><td>Phase 4</td><td>Reranker và hybrid tuning</td><td>Kiểm tra reranker có sửa lỗi exact chunk/rank không</td><td>Chưa thực hiện</td><td>Chưa triển khai</td></tr>
+<tr><td>Phase 5</td><td>Graph, validity, multi-hop retrieval</td><td>Kiểm tra graph/validity layer có kéo đủ supporting docs không</td><td>Đã có gold set validity/multi-hop; chưa có graph layer</td><td>Chưa triển khai production</td></tr>
+<tr><td>Phase 6</td><td>Answer generation, citation, refusal</td><td>Đo câu trả lời có đủ fact, đúng citation và không bịa không</td><td>Đã có RAG answer gold; chưa chạy generator eval</td><td>Chưa triển khai</td></tr>
+<tr><td>Phase 7</td><td>Source verification và cache</td><td>Đo khả năng kiểm tra nguồn chính thống và cache an toàn</td><td>Chưa thực hiện</td><td>Chưa triển khai</td></tr>
+<tr><td>Phase 8</td><td>Router/agent/tracing production</td><td>Kiểm tra agent/router có lợi hơn pipeline thường không</td><td>Chưa thực hiện</td><td>Chưa triển khai</td></tr>
+</table></div>
+<hr>
+<h2 id="2-chi-ti-t-t-ng-phase">2. Chi tiết từng phase</h2>
+<h3 id="phase-1-m-c-ti-u-v-corpus-l-i-v1">Phase 1 - Mục tiêu và corpus lõi v1</h3>
+<div class="table-wrap"><table>
+<tr><th>Hạng mục</th><th>Nội dung</th></tr>
+<tr><td>File chính</td><td><code>docs/traffic-rag-giai-doan-1-muc-tieu-corpus-v1.md</code></td></tr>
+<tr><td>Mục tiêu</td><td>Chốt phạm vi dự án, corpus lõi và nguyên tắc trả lời</td></tr>
+<tr><td>Mục tiêu research</td><td>Xác định nguồn pháp luật nào đủ tin cậy để đưa vào corpus v1; xác định câu hỏi nào phải refuse vì ngoài phạm vi</td></tr>
+<tr><td>Research đã thực hiện</td><td>Phân loại văn bản lõi, xác định in-scope/out-of-scope, ghi nguyên tắc không bịa căn cứ ngoài corpus</td></tr>
+<tr><td>Trạng thái</td><td>Hoàn thành nền</td></tr>
+<tr><td>Artifact</td><td>Danh sách văn bản pháp luật và phạm vi in/out-of-scope</td></tr>
+</table></div>
+<h3 id="phase-2-chunking-lookup-bm25-baseline">Phase 2 - Chunking, lookup, BM25 baseline</h3>
+<div class="table-wrap"><table>
+<tr><th>Hạng mục</th><th>Nội dung</th></tr>
+<tr><td>File chính</td><td><code>docs/traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.md</code></td></tr>
+<tr><td>Tổng kết</td><td><code>docs/traffic-rag-giai-doan-2-tong-ket-trien-khai.md</code></td></tr>
+<tr><td>Mục tiêu</td><td>Tạo chunk pháp lý, lookup theo Điều/Khoản/Điểm và BM25 baseline</td></tr>
+<tr><td>Mục tiêu research</td><td>Kiểm tra cách chunk theo cấu trúc pháp lý có đủ ổn cho lookup và retrieval keyword không</td></tr>
+<tr><td>Research đã thực hiện</td><td>Chạy chunking hierarchical theo Điều/Khoản/Điểm; tạo lookup index; tạo BM25 index; smoke test parser, lookup và search</td></tr>
+<tr><td>Trạng thái</td><td>Hoàn thành nền</td></tr>
+<tr><td>Artifact</td><td><code>data/laws/chunks/corpus_v1_chunks.jsonl</code>, <code>corpus_v1_lookup.json</code>, <code>corpus_v1_bm25.json</code></td></tr>
+</table></div>
+<h3 id="phase-2-5-quality-gate-v-research-baseline">Phase 2.5 - Quality gate và research baseline</h3>
+<div class="table-wrap"><table>
+<tr><th>Hạng mục</th><th>Nội dung</th></tr>
+<tr><td>File chính</td><td><code>docs/traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.md</code></td></tr>
+<tr><td>Research plan</td><td><code>docs/traffic-rag-ke-hoach-test-research.md</code></td></tr>
+<tr><td>Mục tiêu</td><td>Tạo gold set, evaluator, report lỗi và baseline có metric</td></tr>
+<tr><td>Mục tiêu research</td><td>Đo được retrieval theo exact chunk, không chỉ đúng document; tìm baseline local tốt nhất trước khi thêm vector DB/model</td></tr>
+<tr><td>Research đã thực hiện</td><td>Tạo 4 gold set; chạy ablation <code>bm25_baseline</code>, doc/topic filter, query expansion, RRF và <code>bm25_safe_router</code> trên 40 case</td></tr>
+<tr><td>Trạng thái</td><td>Hoàn thành nền</td></tr>
+<tr><td>Artifact</td><td><code>tests/fixtures/*.yaml</code>, <code>research/retrieval_ablation.py</code>, <code>data/laws/eval/research/corpus_v1_research_ablation_summary.md</code></td></tr>
+<tr><td>Kết luận</td><td><code>bm25_safe_router</code> là baseline local tốt nhất hiện tại</td></tr>
+</table></div>
+<h3 id="phase-3-embedding-vector-hybrid-retrieval">Phase 3 - Embedding, vector, hybrid retrieval</h3>
+<div class="table-wrap"><table>
+<tr><th>Hạng mục</th><th>Nội dung</th></tr>
+<tr><td>File chính</td><td><code>docs/traffic-rag-research-giai-doan-3-embedding-vector-hybrid.md</code></td></tr>
+<tr><td>Script</td><td><code>research/embedding_vector_ablation.py</code></td></tr>
+<tr><td>Notebook</td><td><code>research/02_embedding_vector_ablation.ipynb</code></td></tr>
+<tr><td>Mục tiêu</td><td>So sánh dense/vector/hybrid với <code>bm25_safe_router</code></td></tr>
+<tr><td>Mục tiêu research</td><td>Kiểm tra vector search và hybrid RRF có cải thiện exact chunk, supporting-doc recall và multi-hop không</td></tr>
+<tr><td>Research đã thực hiện</td><td>Chạy <code>tfidf_char</code>, <code>lsa_char</code>, dense-only, dense filter, dense safe router và hybrid RRF trên 40 case</td></tr>
+<tr><td>Trạng thái</td><td>Đã chạy local vector baseline</td></tr>
+<tr><td>Artifact</td><td><code>data/laws/eval/research/phase3_embedding_vector_summary.md</code></td></tr>
+<tr><td>Kết luận hiện tại</td><td>TF-IDF/LSA hybrid chỉ hòa baseline và chậm hơn; chưa thay default retriever</td></tr>
+<tr><td>Việc còn lại</td><td>Cài và đo neural embedding thật như <code>intfloat/multilingual-e5-small</code></td></tr>
+</table></div>
+<h3 id="phase-4-reranker-v-hybrid-tuning">Phase 4 - Reranker và hybrid tuning</h3>
+<div class="table-wrap"><table>
+<tr><th>Hạng mục</th><th>Nội dung</th></tr>
+<tr><td>Mục tiêu</td><td>Kiểm tra reranker có cải thiện exact chunk và multi-hop không</td></tr>
+<tr><td>Mục tiêu research</td><td>Đo reranker có đẩy đúng chunk lên top cao hơn sau BM25/vector candidate retrieval không</td></tr>
+<tr><td>Research cần làm</td><td>So sánh none, BGE reranker, multilingual cross-encoder và LLM rerank trên cùng gold set</td></tr>
+<tr><td>Trạng thái</td><td>Chưa triển khai</td></tr>
+<tr><td>Ứng viên</td><td>BGE reranker, multilingual cross-encoder, LLM rerank</td></tr>
+<tr><td>Gate</td><td>Phải tăng All Recall@10/MRR@10 hoặc giảm fail multi-hop mà latency vẫn chấp nhận được</td></tr>
+</table></div>
+<h3 id="phase-5-graph-validity-v-multi-hop-retrieval">Phase 5 - Graph, validity và multi-hop retrieval</h3>
+<div class="table-wrap"><table>
+<tr><th>Hạng mục</th><th>Nội dung</th></tr>
+<tr><td>Mục tiêu</td><td>Xử lý quan hệ văn bản, hiệu lực, thay thế/bãi bỏ và câu hỏi nhiều căn cứ</td></tr>
+<tr><td>Mục tiêu research</td><td>Kiểm tra graph hoặc cross-ref có kéo đủ văn bản liên quan và tránh citation sai hiệu lực không</td></tr>
+<tr><td>Research đã thực hiện</td><td>Tạo <code>validity-gold-set.yaml</code> và <code>multihop-gold-set.yaml</code>; đo baseline hiện còn yếu ở multi-hop</td></tr>
+<tr><td>Research cần làm</td><td>So sánh cross-ref regex, lightweight KG, GraphRAG/LightRAG và validity metadata filter</td></tr>
+<tr><td>Trạng thái</td><td>Chưa triển khai production</td></tr>
+<tr><td>Nền đã có</td><td><code>tests/fixtures/validity-gold-set.yaml</code>, <code>tests/fixtures/multihop-gold-set.yaml</code></td></tr>
+<tr><td>Ứng viên</td><td>Cross-ref regex, lightweight KG, GraphRAG/LightRAG</td></tr>
+<tr><td>Gate</td><td>Cải thiện supporting-doc recall và valid-source accuracy</td></tr>
+</table></div>
+<h3 id="phase-6-answer-generation-citation-refusal">Phase 6 - Answer generation, citation, refusal</h3>
+<div class="table-wrap"><table>
+<tr><th>Hạng mục</th><th>Nội dung</th></tr>
+<tr><td>Mục tiêu</td><td>Sinh câu trả lời có căn cứ, citation đúng, refuse khi thiếu nguồn</td></tr>
+<tr><td>Mục tiêu research</td><td>Đo answer có đủ required facts, không có forbidden claims, citation đúng và refuse đúng khi ngoài corpus</td></tr>
+<tr><td>Research đã thực hiện</td><td>Tạo <code>rag-answer-gold-set.yaml</code> với answerable/unanswerable cases</td></tr>
+<tr><td>Research cần làm</td><td>So sánh prompt ngắn, prompt rule đầy đủ, structured output JSON và citation sanitation</td></tr>
+<tr><td>Trạng thái</td><td>Chưa triển khai</td></tr>
+<tr><td>Nền đã có</td><td><code>tests/fixtures/rag-answer-gold-set.yaml</code></td></tr>
+<tr><td>Gate</td><td>Required facts coverage cao, forbidden claims = 0 với nhóm pháp lý/số liệu</td></tr>
+</table></div>
+<h3 id="phase-7-source-verification-v-cache">Phase 7 - Source verification và cache</h3>
+<div class="table-wrap"><table>
+<tr><th>Hạng mục</th><th>Nội dung</th></tr>
+<tr><td>Mục tiêu</td><td>Đối chiếu nguồn chính thống, phát hiện stale source và cache an toàn</td></tr>
+<tr><td>Mục tiêu research</td><td>Đo source match, stale-cache rate, invalidation correctness và update detection</td></tr>
+<tr><td>Research cần làm</td><td>So sánh local corpus only, official source checker, content hash diff, query/result/answer cache</td></tr>
+<tr><td>Trạng thái</td><td>Chưa triển khai</td></tr>
+<tr><td>Gate</td><td>Stale-cache rate = 0; source match rate đủ cao</td></tr>
+</table></div>
+<h3 id="phase-8-router-agent-tracing-production">Phase 8 - Router/agent/tracing production</h3>
+<div class="table-wrap"><table>
+<tr><th>Hạng mục</th><th>Nội dung</th></tr>
+<tr><td>Mục tiêu</td><td>Chỉ thêm agent khi routing/multi-step thật sự cải thiện chất lượng</td></tr>
+<tr><td>Mục tiêu research</td><td>Đo route accuracy, wrong-route rate, cost/latency và tác động tới Recall/Citation</td></tr>
+<tr><td>Research cần làm</td><td>So sánh no-router, rule router, LLM classifier, LangGraph agent và tracing</td></tr>
+<tr><td>Trạng thái</td><td>Chưa triển khai</td></tr>
+<tr><td>Ứng viên</td><td>Rule router, LLM classifier, LangGraph agent, tracing</td></tr>
+<tr><td>Gate</td><td>Tăng chất lượng rõ ràng so với pipeline không agent và không làm latency/cost vượt ngưỡng</td></tr>
+</table></div>
+<hr>
+<h2 id="3-th-t-ti-p-theo-xu-t">3. Thứ tự tiếp theo đề xuất</h2>
+<div class="table-wrap"><table>
+<tr><th>Ưu tiên</th><th>Việc cần làm</th><th>Lý do</th></tr>
+<tr><td>1</td><td>Chạy neural embedding <code>intfloat/multilingual-e5-small</code> trong Phase 3</td><td>Local vector baseline chưa đủ đại diện cho dense retrieval thật</td></tr>
+<tr><td>2</td><td>Nếu neural embedding không thắng, triển khai Phase 4 reranker</td><td>Các fail còn lại chủ yếu là sai exact chunk/rank</td></tr>
+<tr><td>3</td><td>Triển khai Phase 5 graph/validity cho multi-hop</td><td>Gold set multi-hop còn thấp, cần kéo đủ supporting docs</td></tr>
+<tr><td>4</td><td>Sau retrieval ổn, làm Phase 6 answer/citation</td><td>Tránh tối ưu prompt khi retrieval còn yếu</td></tr>
+</table></div>
+<hr>
+<h2 id="4-quality-gate-chung">4. Quality gate chung</h2>
+<div class="table-wrap"><table>
+<tr><th>Gate</th><th>Mục tiêu</th></tr>
+<tr><td>Test suite</td><td><code>py -3 -m pytest -q</code> phải pass</td></tr>
+<tr><td>Retrieval baseline</td><td>Không thấp hơn <code>bm25_safe_router</code> nếu thay default retriever</td></tr>
+<tr><td>Exact chunk</td><td>Không pass chỉ vì đúng document</td></tr>
+<tr><td>Multi-hop</td><td>Phải đo supporting-doc recall, không chỉ any hit</td></tr>
+<tr><td>Validity</td><td>Không dùng văn bản sai hiệu lực/thay thế/bãi bỏ</td></tr>
+<tr><td>Docs</td><td>Sau mỗi phase phải cập nhật MD và build HTML</td></tr>
+</table></div>
+<hr>
+<h2 id="5-file-html-t-ng-ng">5. File HTML tương ứng</h2>
+<p>Sau khi build docs, file HTML của tài liệu này là:</p>
+<p><code>docs/html/traffic-rag-giai-doan-danh-sach.html</code></p>
+</article></main>
+  </div>
+</body>
+</html>

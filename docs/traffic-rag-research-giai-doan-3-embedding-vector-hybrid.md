@@ -239,15 +239,15 @@ Nếu hybrid tăng overall nhưng làm giảm `validity` hoặc `supporting_doc_
 
 ## 11. Checklist trước khi bắt đầu code
 
-- [ ] Chốt dùng `bm25_safe_router` làm baseline bắt buộc.
-- [ ] Chốt model đầu tiên: `intfloat/multilingual-e5-small`.
-- [ ] Chốt vector baseline đầu tiên: NumPy cosine hoặc FAISS.
-- [ ] Tạo `research/embedding_vector_ablation.py`.
-- [ ] Tạo `research/02_embedding_vector_ablation.ipynb`.
-- [ ] Thêm test tối thiểu cho fusion, metric và cache key.
-- [ ] Chạy Phase 3 trên 40 gold cases.
-- [ ] Tạo summary/report/failures/cases.
-- [ ] Cập nhật docs và build HTML.
+- [x] Chốt dùng `bm25_safe_router` làm baseline bắt buộc.
+- [ ] Chốt model neural đầu tiên: `intfloat/multilingual-e5-small`.
+- [x] Chốt vector baseline đầu tiên: `tfidf_char` và `lsa_char` bằng scikit-learn.
+- [x] Tạo `research/embedding_vector_ablation.py`.
+- [x] Tạo `research/02_embedding_vector_ablation.ipynb`.
+- [x] Thêm test tối thiểu cho fusion, metric và cache key.
+- [x] Chạy Phase 3 local vector baseline trên 40 gold cases.
+- [x] Tạo summary/report/failures/cases.
+- [x] Cập nhật docs và build HTML.
 
 ---
 
@@ -266,3 +266,61 @@ Phase 3 được coi là hoàn thành khi có đủ:
   - hoặc chuyển sang Phase 4 reranker/graph vì dense chưa đủ.
 
 Kết luận phải dựa trên metric, không dựa trên cảm giác khi hỏi thử vài câu.
+
+---
+
+## 13. Kết quả triển khai Phase 3 local vector baseline
+
+Đã triển khai Phase 3 bằng script `research/embedding_vector_ablation.py` và notebook `research/02_embedding_vector_ablation.ipynb`. Do môi trường hiện tại chưa có `sentence-transformers`, lượt này chạy các vector baseline local:
+
+- `tfidf_char`: TF-IDF char n-gram, cosine search.
+- `lsa_char`: TF-IDF char n-gram + TruncatedSVD 256 chiều, cosine search.
+- Hybrid: `bm25_safe_router` + vector bằng RRF.
+
+Report được lưu tại:
+
+| File | Nội dung |
+|---|---|
+| `data/laws/eval/research/phase3_embedding_vector_summary.md` | Tóm tắt kết quả Phase 3 |
+| `data/laws/eval/research/phase3_embedding_vector_report.json` | Report chi tiết từng case/từng variant |
+| `data/laws/eval/research/phase3_embedding_vector_failures.md` | Case fail của best overall |
+| `data/laws/eval/research/phase3_embedding_vector_cases.csv` | CSV per case/per variant |
+
+Kết quả mới nhất:
+
+| Variant | All Recall@10 | Mean Chunk Recall@10 | Doc Recall@10 | MRR@10 | Avg latency |
+|---|---:|---:|---:|---:|---:|
+| `bm25_safe_router` | 0.775 | 0.817 | 0.950 | 0.654 | 12.299 ms |
+| `dense_tfidf_char` | 0.550 | 0.608 | 0.875 | 0.384 | 14.134 ms |
+| `dense_tfidf_char_safe_router` | 0.625 | 0.696 | 0.912 | 0.550 | 11.819 ms |
+| `dense_lsa_char` | 0.475 | 0.504 | 0.838 | 0.398 | 31.523 ms |
+| `dense_lsa_char_safe_router` | 0.675 | 0.721 | 0.887 | 0.479 | 28.460 ms |
+| `hybrid_bm25_tfidf_char_safe_router` | 0.775 | 0.817 | 0.950 | 0.654 | 24.432 ms |
+| `hybrid_bm25_lsa_char_safe_router` | 0.775 | 0.817 | 0.950 | 0.654 | 42.034 ms |
+
+Build stats:
+
+| Method | Dim | Build time |
+|---|---:|---:|
+| `tfidf_char` | 49,742 | 4.328 s |
+| `lsa_char` | 256 | 12.403 s |
+
+Gate Phase 3:
+
+| Gate | Kết quả |
+|---|---|
+| Best overall | `bm25_safe_router` |
+| Best Phase 3 candidate | `hybrid_bm25_tfidf_char_safe_router` |
+| All Recall@10 phải vượt baseline | Fail |
+| Mean Chunk Recall@10 phải vượt baseline | Fail |
+| Supporting Doc Recall@10 không được giảm | Pass |
+| MRR@10 không được giảm | Pass |
+| Phase 3 passed | `False` |
+
+Kết luận:
+
+- Vector baseline local chưa thắng `bm25_safe_router`.
+- Hybrid với TF-IDF/LSA chỉ hòa metric của `bm25_safe_router` nhưng latency cao hơn, nên không đưa vào default retriever.
+- Dense local yếu hơn đáng kể ở exact chunk retrieval, đặc biệt khi không có BM25 hỗ trợ.
+- Phase 3 chưa đủ để thay đổi pipeline chính; giữ `bm25_safe_router` làm baseline/default.
+- Bước tiếp theo nên là thử neural embedding thật (`intfloat/multilingual-e5-small`) hoặc chuyển sang Phase 4 reranker/graph-guided retrieval nếu neural embedding vẫn không cải thiện multi-hop.
