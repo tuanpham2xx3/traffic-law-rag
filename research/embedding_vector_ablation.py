@@ -32,6 +32,14 @@ from research.retrieval_ablation import (
 
 BM25_SAFE_ROUTER = Variant("bm25_safe_router", safe_router=True)
 DEFAULT_METHODS = ["tfidf_char", "lsa_char"]
+E5_METHOD = "e5_base"
+DEFAULT_E5_MODEL = "intfloat/multilingual-e5-base"
+DEFAULT_E5_CACHE_DIR = Path("data/laws/vectors/e5_base")
+DEFAULT_E5_MODEL_CACHE_DIR = Path(".cache/huggingface")
+DEFAULT_E5_BATCH_SIZE = 8
+DEFAULT_E5_MAX_SEQ_LENGTH = 512
+E5_QUERY_PREFIX = "query: "
+E5_PASSAGE_PREFIX = "passage: "
 
 
 @dataclass(frozen=True)
@@ -41,6 +49,25 @@ class VectorBuildStats:
     vector_dim: int
     build_ms: float
     disk_bytes: int = 0
+    cache_hit: bool = False
+    cache_path: str | None = None
+    model_name: str | None = None
+    device: str | None = None
+
+
+@dataclass(frozen=True)
+class E5BuildConfig:
+    model_name: str = DEFAULT_E5_MODEL
+    cache_dir: Path = DEFAULT_E5_CACHE_DIR
+    model_cache_dir: Path | None = DEFAULT_E5_MODEL_CACHE_DIR
+    batch_size: int = DEFAULT_E5_BATCH_SIZE
+    max_seq_length: int = DEFAULT_E5_MAX_SEQ_LENGTH
+    device: str | None = None
+    local_files_only: bool = False
+    force_rebuild: bool = False
+    query_prefix: str = E5_QUERY_PREFIX
+    passage_prefix: str = E5_PASSAGE_PREFIX
+    show_progress_bar: bool = True
 
 
 class VectorRetriever:
@@ -110,6 +137,76 @@ class VectorRetriever:
         return results
 
 
+class SentenceTransformerVectorRetriever:
+    def __init__(
+        self,
+        *,
+        method: str,
+        chunks: list[dict[str, Any]],
+        matrix: Any,
+        model: Any,
+        config: E5BuildConfig,
+        stats: VectorBuildStats,
+    ) -> None:
+        self.method = method
+        self.chunks = chunks
+        self.matrix = matrix
+        self.model = model
+        self.config = config
+        self.stats = stats
+
+    def search(
+        self,
+        query: str,
+        *,
+        top_k: int = 10,
+        doc_id: str | None = None,
+        topic: str | None = None,
+    ) -> list[dict[str, Any]]:
+        try:
+            import numpy as np
+        except ImportError as exc:  # pragma: no cover - depends on local environment
+            raise RuntimeError("E5 search requires numpy. Install optional research dependencies.") from exc
+
+        encoded = self.model.encode(
+            [format_e5_query_text(query, self.config)],
+            batch_size=1,
+            normalize_embeddings=True,
+            convert_to_numpy=True,
+            show_progress_bar=False,
+        )
+        q_vec = np.asarray(encoded, dtype=np.float32)
+        if q_vec.ndim == 2:
+            q_vec = q_vec[0]
+
+        score_values = self.matrix @ q_vec
+        candidate_indices = []
+        for idx, chunk in enumerate(self.chunks):
+            if doc_id and chunk.get("doc_id") != doc_id:
+                continue
+            if topic and topic not in (chunk.get("topics") or []):
+                continue
+            score = float(score_values[idx])
+            if np.isfinite(score):
+                candidate_indices.append((idx, score))
+
+        candidate_indices.sort(key=lambda row: (-row[1], str(self.chunks[row[0]]["chunk_id"])))
+        results = []
+        for idx, score in candidate_indices[:top_k]:
+            chunk = self.chunks[idx]
+            results.append(
+                {
+                    "chunk_id": chunk["chunk_id"],
+                    "doc_id": chunk["doc_id"],
+                    "topics": chunk.get("topics") or [],
+                    "doc_role": chunk.get("doc_role"),
+                    "score": score,
+                    "retriever": self.method,
+                }
+            )
+        return results
+
+
 def searchable_vector_text(chunk: dict[str, Any]) -> str:
     path = chunk.get("article_path") or {}
     parts = [
@@ -127,6 +224,16 @@ def searchable_vector_text(chunk: dict[str, Any]) -> str:
     return f"{raw}\n{folded}"
 
 
+def format_e5_passage_text(chunk: dict[str, Any], config: E5BuildConfig | None = None) -> str:
+    effective_config = config or E5BuildConfig()
+    return f"{effective_config.passage_prefix}{searchable_vector_text(chunk)}"
+
+
+def format_e5_query_text(query: str, config: E5BuildConfig | None = None) -> str:
+    effective_config = config or E5BuildConfig()
+    return f"{effective_config.query_prefix}{query}"
+
+
 def corpus_hash(chunks: list[dict[str, Any]]) -> str:
     digest = hashlib.sha256()
     for chunk in chunks:
@@ -135,7 +242,140 @@ def corpus_hash(chunks: list[dict[str, Any]]) -> str:
     return digest.hexdigest()[:16]
 
 
-def build_vector_retriever(method: str, chunks: list[dict[str, Any]]) -> VectorRetriever:
+def e5_cache_key(chunks: list[dict[str, Any]], config: E5BuildConfig) -> str:
+    payload = {
+        "method": E5_METHOD,
+        "model_name": config.model_name,
+        "corpus_hash": corpus_hash(chunks),
+        "max_seq_length": config.max_seq_length,
+        "query_prefix": config.query_prefix,
+        "passage_prefix": config.passage_prefix,
+    }
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def e5_cache_paths(chunks: list[dict[str, Any]], config: E5BuildConfig) -> tuple[Path, Path, str]:
+    key = e5_cache_key(chunks, config)
+    stem = f"{E5_METHOD}_{key}"
+    return config.cache_dir / f"{stem}.npz", config.cache_dir / f"{stem}.json", key
+
+
+def expected_e5_metadata(chunks: list[dict[str, Any]], config: E5BuildConfig, cache_key: str) -> dict[str, Any]:
+    return {
+        "method": E5_METHOD,
+        "cache_key": cache_key,
+        "model_name": config.model_name,
+        "corpus_hash": corpus_hash(chunks),
+        "max_seq_length": config.max_seq_length,
+        "query_prefix": config.query_prefix,
+        "passage_prefix": config.passage_prefix,
+        "chunk_count": len(chunks),
+        "chunk_ids": [str(chunk.get("chunk_id", "")) for chunk in chunks],
+        "content_hashes": [str(chunk.get("content_hash", "")) for chunk in chunks],
+    }
+
+
+def e5_metadata_matches(metadata: dict[str, Any], chunks: list[dict[str, Any]], config: E5BuildConfig, cache_key: str) -> bool:
+    expected = expected_e5_metadata(chunks, config, cache_key)
+    return all(metadata.get(key) == value for key, value in expected.items())
+
+
+def build_sentence_transformer_retriever(
+    chunks: list[dict[str, Any]],
+    *,
+    config: E5BuildConfig | None = None,
+) -> SentenceTransformerVectorRetriever:
+    effective_config = config or E5BuildConfig()
+    try:
+        import numpy as np
+        from sentence_transformers import SentenceTransformer
+    except ImportError as exc:  # pragma: no cover - depends on local environment
+        raise RuntimeError(
+            "E5 retrieval requires sentence-transformers, numpy, and torch. "
+            "Install them with: py -3 -m pip install -r embedding/requirements.txt"
+        ) from exc
+
+    started = time.perf_counter()
+    effective_config.cache_dir.mkdir(parents=True, exist_ok=True)
+    embeddings_path, metadata_path, cache_key = e5_cache_paths(chunks, effective_config)
+
+    model_kwargs: dict[str, Any] = {}
+    if effective_config.device:
+        model_kwargs["device"] = effective_config.device
+    if effective_config.model_cache_dir is not None:
+        effective_config.model_cache_dir.mkdir(parents=True, exist_ok=True)
+        model_kwargs["cache_folder"] = str(effective_config.model_cache_dir)
+    model_kwargs["local_files_only"] = effective_config.local_files_only
+    model = SentenceTransformer(effective_config.model_name, **model_kwargs)
+    model.max_seq_length = effective_config.max_seq_length
+
+    cache_hit = False
+    if not effective_config.force_rebuild and embeddings_path.exists() and metadata_path.exists():
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        if e5_metadata_matches(metadata, chunks, effective_config, cache_key):
+            with np.load(embeddings_path) as data:
+                matrix = data["embeddings"].astype(np.float32, copy=False)
+            cache_hit = True
+        else:
+            matrix = None
+    else:
+        matrix = None
+
+    if matrix is None:
+        texts = [format_e5_passage_text(chunk, effective_config) for chunk in chunks]
+        encoded = model.encode(
+            texts,
+            batch_size=effective_config.batch_size,
+            normalize_embeddings=True,
+            convert_to_numpy=True,
+            show_progress_bar=effective_config.show_progress_bar,
+        )
+        matrix = np.asarray(encoded, dtype=np.float32)
+        np.savez_compressed(embeddings_path, embeddings=matrix)
+        metadata = {
+            **expected_e5_metadata(chunks, effective_config, cache_key),
+            "vector_dim": int(matrix.shape[1]) if matrix.ndim == 2 else 0,
+            "dtype": "float32",
+            "cache_file": embeddings_path.name,
+            "created_at_unix": time.time(),
+        }
+        metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
+
+    disk_bytes = embeddings_path.stat().st_size
+    if metadata_path.exists():
+        disk_bytes += metadata_path.stat().st_size
+    device = str(getattr(model, "device", effective_config.device or "auto"))
+    stats = VectorBuildStats(
+        method=E5_METHOD,
+        vectorizer=f"SentenceTransformer({effective_config.model_name}, max_seq_length={effective_config.max_seq_length})",
+        vector_dim=int(matrix.shape[1]) if matrix.ndim == 2 else 0,
+        build_ms=(time.perf_counter() - started) * 1000,
+        disk_bytes=disk_bytes,
+        cache_hit=cache_hit,
+        cache_path=str(embeddings_path),
+        model_name=effective_config.model_name,
+        device=device,
+    )
+    return SentenceTransformerVectorRetriever(
+        method=E5_METHOD,
+        chunks=chunks,
+        matrix=matrix,
+        model=model,
+        config=effective_config,
+        stats=stats,
+    )
+
+
+def build_vector_retriever(
+    method: str,
+    chunks: list[dict[str, Any]],
+    *,
+    e5_config: E5BuildConfig | None = None,
+) -> VectorRetriever | SentenceTransformerVectorRetriever:
+    if method == E5_METHOD:
+        return build_sentence_transformer_retriever(chunks, config=e5_config)
+
     try:
         from sklearn.decomposition import TruncatedSVD
         from sklearn.feature_extraction.text import TfidfVectorizer
@@ -194,7 +434,12 @@ def build_vector_retriever(method: str, chunks: list[dict[str, Any]]) -> VectorR
     raise ValueError(f"unknown vector method: {method}")
 
 
-def vector_search_safe(retriever: VectorRetriever, query: str, *, top_k: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def vector_search_safe(
+    retriever: VectorRetriever | SentenceTransformerVectorRetriever,
+    query: str,
+    *,
+    top_k: int,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     if looks_multihop(query):
         return retriever.search(expand_query(query), top_k=top_k), {"router": "multihop_no_filter_expanded"}
     doc_id = infer_doc_id(query)
@@ -212,7 +457,7 @@ def run_vector_variant(
     variant_name: str,
     case: dict[str, Any],
     bm25_index: dict[str, Any],
-    retriever: VectorRetriever | None,
+    retriever: VectorRetriever | SentenceTransformerVectorRetriever | None,
     top_k: int,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     query = case["query"]
@@ -263,6 +508,7 @@ def run_ablation(
     gold_paths: list[Path],
     methods: list[str],
     top_k: int,
+    e5_config: E5BuildConfig | None = None,
 ) -> dict[str, Any]:
     chunks = load_jsonl(chunks_path)
     cases = load_gold_cases(gold_paths)
@@ -272,7 +518,7 @@ def run_ablation(
         raise ValueError(f"gold set contains missing chunk ids: {missing[:10]}")
 
     bm25_index = build_bm25_index(chunks)
-    retrievers = {method: build_vector_retriever(method, chunks) for method in methods}
+    retrievers = {method: build_vector_retriever(method, chunks, e5_config=e5_config) for method in methods}
     variants = build_variants(methods)
 
     results: list[dict[str, Any]] = []
@@ -441,16 +687,18 @@ def write_summary(path: Path, report: dict[str, Any]) -> None:
     )
     for key, value in report["gate"].items():
         lines.append(f"| `{key}` | `{value}` |")
-    lines.extend(
-        [
-            "",
-            "## Decision",
-            "",
-            "- If `phase3_passed` is `true`, the best hybrid/vector variant is a candidate for the default retriever.",
-            "- If `phase3_passed` is `false`, keep `bm25_safe_router` as the default and use this report to decide whether Phase 4 should focus on reranking, graph-guided retrieval, or better neural embeddings.",
-            "- Local TF-IDF/LSA methods are vector baselines, not final neural embedding choices.",
-        ]
-    )
+    decision_lines = [
+        "",
+        "## Decision",
+        "",
+        "- If `phase3_passed` is `true`, the best hybrid/vector variant is a candidate for the default retriever.",
+        "- If `phase3_passed` is `false`, keep `bm25_safe_router` as the default and use this report to decide whether Phase 4 should focus on reranking, graph-guided retrieval, or better neural embeddings.",
+    ]
+    if E5_METHOD in report["methods"]:
+        decision_lines.append("- E5-base is an optional neural candidate and does not change the default retriever unless it passes the gate.")
+    else:
+        decision_lines.append("- Local TF-IDF/LSA methods are vector baselines, not final neural embedding choices.")
+    lines.extend(decision_lines)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -509,9 +757,35 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--methods", nargs="*", default=DEFAULT_METHODS)
     parser.add_argument("--out-dir", type=Path, default=Path("data/laws/eval/research"))
     parser.add_argument("--top-k", type=int, default=10)
+    parser.add_argument("--e5-model", default=DEFAULT_E5_MODEL)
+    parser.add_argument("--e5-cache-dir", type=Path, default=DEFAULT_E5_CACHE_DIR)
+    parser.add_argument("--e5-model-cache-dir", type=Path, default=DEFAULT_E5_MODEL_CACHE_DIR)
+    parser.add_argument("--e5-batch-size", type=int, default=DEFAULT_E5_BATCH_SIZE)
+    parser.add_argument("--e5-max-seq-length", type=int, default=DEFAULT_E5_MAX_SEQ_LENGTH)
+    parser.add_argument("--e5-device", default=None, help="Optional SentenceTransformer device, for example cuda or cpu.")
+    parser.add_argument("--e5-local-files-only", action="store_true")
+    parser.add_argument("--e5-force-rebuild", action="store_true")
+    parser.add_argument("--e5-no-progress", action="store_true")
     args = parser.parse_args(argv)
 
-    report = run_ablation(chunks_path=args.chunks, gold_paths=args.gold, methods=args.methods, top_k=args.top_k)
+    e5_config = E5BuildConfig(
+        model_name=args.e5_model,
+        cache_dir=args.e5_cache_dir,
+        model_cache_dir=args.e5_model_cache_dir,
+        batch_size=args.e5_batch_size,
+        max_seq_length=args.e5_max_seq_length,
+        device=args.e5_device,
+        local_files_only=args.e5_local_files_only,
+        force_rebuild=args.e5_force_rebuild,
+        show_progress_bar=not args.e5_no_progress,
+    )
+    report = run_ablation(
+        chunks_path=args.chunks,
+        gold_paths=args.gold,
+        methods=args.methods,
+        top_k=args.top_k,
+        e5_config=e5_config,
+    )
     write_report(report, args.out_dir)
     print(
         json.dumps(

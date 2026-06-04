@@ -1,6 +1,15 @@
 import numpy as np
 
-from research.embedding_vector_ablation import build_variants, run_vector_variant, searchable_vector_text, vector_search_safe
+from research.embedding_vector_ablation import (
+    E5BuildConfig,
+    build_variants,
+    e5_cache_key,
+    format_e5_passage_text,
+    format_e5_query_text,
+    run_vector_variant,
+    searchable_vector_text,
+    vector_search_safe,
+)
 
 
 class TinyRetriever:
@@ -29,6 +38,31 @@ def test_build_variants_adds_dense_and_hybrid_methods():
     assert "dense_lsa_char_safe_router" in names
     assert "hybrid_bm25_lsa_char_rrf" in names
     assert "hybrid_bm25_lsa_char_safe_router" in names
+
+
+def test_build_variants_adds_e5_methods():
+    variants = build_variants(["e5_base"])
+    names = [name for name, _method in variants]
+    assert "dense_e5_base" in names
+    assert "dense_e5_base_doc_topic_filter" in names
+    assert "dense_e5_base_safe_router" in names
+    assert "hybrid_bm25_e5_base_rrf" in names
+    assert "hybrid_bm25_e5_base_safe_router" in names
+
+
+def test_e5_text_helpers_apply_required_prefixes():
+    config = E5BuildConfig(query_prefix="query: ", passage_prefix="passage: ", show_progress_bar=False)
+    assert format_e5_query_text("dang ky xe", config) == "query: dang ky xe"
+    passage = format_e5_passage_text({"text": "dang ky xe"}, config)
+    assert passage.startswith("passage: ")
+    assert "dang ky xe" in passage
+
+
+def test_e5_cache_key_tracks_prefix_config():
+    chunks = [{"chunk_id": "c1", "content_hash": "h1"}]
+    default_key = e5_cache_key(chunks, E5BuildConfig(show_progress_bar=False))
+    changed_key = e5_cache_key(chunks, E5BuildConfig(query_prefix="q: ", show_progress_bar=False))
+    assert default_key != changed_key
 
 
 def test_vector_search_safe_avoids_filter_for_multihop():

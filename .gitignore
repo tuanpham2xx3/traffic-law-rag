@@ -10,5 +10,12 @@ research_thamkhao/
 # Generated Markdown + ingest stats (remove this line to commit preprocessed/)
 data/laws/preprocessed/
 
+# Local embedding/vector artifacts
+.cache/
+data/laws/vectors/
+data/index/
+*.faiss
+*.pkl
+
 # Tesseract traineddata (fetch with scripts/fetch_tesseract_vie_tessdata.py)
 data/tesseract-tessdata/tessdata/*.traineddata

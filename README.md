@@ -24,3 +24,18 @@ py -3 -m ingestion --manifest data/laws/corpus_v1_manifest.yaml
 ```
 
 Use `--dry-run` to list files only. Use `--only DOC_ID` to filter manifest entries.
+
+## Local E5 demo
+
+Run `intfloat/multilingual-e5-base` directly inside this repo:
+
+```powershell
+py -3 -m pip install -e .
+py -3 -m pip install -r embedding/requirements.txt
+py -3 -m embedding.embed_index --device cpu
+py -3 -m research.embedding_vector_ablation --methods e5_base --top-k 10 --e5-device cpu
+```
+
+The generated embedding cache is ignored by git under `data/laws/vectors/e5_base/`.
+The model cache is ignored by git under `.cache/huggingface/`.
+After the first model download, add `--e5-local-files-only` for benchmark runs.
