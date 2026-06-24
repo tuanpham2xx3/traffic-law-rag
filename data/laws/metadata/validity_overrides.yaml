@@ -1,0 +1,72 @@
+description: >
+  Validity/action metadata tối thiểu cho research Phase 4. File này chỉ
+  chứa các quan hệ và mốc thời gian đã đối chiếu từ chunk hiện có trong
+  data/laws/chunks/corpus_v1_chunks.jsonl; không phải nguồn pháp lý độc lập.
+documents:
+  TT-79-2024-BCA:
+    effective_date: "2025-01-01"
+    source_chunk_ids:
+      - "TT-79-2024-BCA::dieu_38::khoan_1::0314"
+    repeals:
+      - doc_id: "TT-24-2023-BCA"
+        exception: "Trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA."
+        source_chunk_id: "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315"
+    validity_note: "Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39."
+  TT-65-2024-BCA:
+    effective_date: "2025-01-01"
+    source_chunk_ids:
+      - "TT-65-2024-BCA::dieu_10::0049"
+  TT-47-2024-BGTVT:
+    effective_date: "2025-01-01"
+    source_chunk_ids:
+      - "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265"
+    replaces:
+      - doc_id: "TT-16-2021-BGTVT"
+        effective_date: "2025-01-01"
+        source_chunk_id: "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265"
+chunks:
+  TT-79-2024-BCA::dieu_38::khoan_1::0314:
+    effective_date: "2025-01-01"
+    validity_note: "Thông tư 79/2024/TT-BCA có hiệu lực thi hành từ ngày 01/01/2025."
+    related_chunk_ids:
+      - "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+  TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315:
+    repeals:
+      - doc_id: "TT-24-2023-BCA"
+        exception: "Trừ khoản 7 Điều 39 Thông tư 79/2024/TT-BCA."
+    validity_note: "Bãi bỏ Thông tư 24/2023/TT-BCA, trừ ngoại lệ tại khoản 7 Điều 39."
+    related_chunk_ids:
+      - "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+  TT-79-2024-BCA::dieu_39::khoan_6::0323:
+    transition_until: "2025-12-31"
+    validity_note: "Biển số xe có seri không quy định tại Thông tư 79 và mẫu chứng nhận đăng ký xe sản xuất trước ngày hiệu lực được tiếp tục sử dụng đến hết ngày 31/12/2025."
+    related_chunk_ids:
+      - "TT-79-2024-BCA::dieu_38::khoan_1::0314"
+  TT-79-2024-BCA::dieu_39::khoan_7::0324:
+    transition_until: "2026-12-31"
+    validity_note: "Giấy chứng nhận đăng ký xe máy chuyên dùng, biển số xe máy chuyên dùng đã được ngành GTVT cấp trước ngày 01/01/2025 được tiếp tục sử dụng đến hết ngày 31/12/2026."
+    related_chunk_ids:
+      - "TT-79-2024-BCA::dieu_38::khoan_1::0314"
+      - "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315"
+  LAW-TTATGTDB-2024::dieu_57::khoan_7::diem_a::0351:
+    status_hint: "invalid_when_expired"
+    validity_note: "Giấy phép lái xe không có hiệu lực khi hết thời hạn sử dụng."
+  LAW-TTATGTDB-2024::dieu_39::khoan_3::diem_d::0155:
+    status_hint: "action_required_when_expired"
+    validity_note: "Chứng nhận đăng ký xe, biển số xe hết thời hạn sử dụng thuộc trường hợp đổi chứng nhận đăng ký xe, biển số xe."
+    related_chunk_ids:
+      - "TT-79-2024-BCA::dieu_6::khoan_4::0043"
+      - "TT-79-2024-BCA::dieu_18::khoan_5::0126"
+  TT-79-2024-BCA::dieu_6::khoan_4::0043:
+    status_hint: "action_required_within_30_days"
+    validity_note: "Khi hết thời hạn chứng nhận đăng ký xe, chủ xe phải làm thủ tục đổi hoặc thu hồi trong thời hạn 30 ngày."
+    related_chunk_ids:
+      - "LAW-TTATGTDB-2024::dieu_39::khoan_3::diem_d::0155"
+      - "TT-79-2024-BCA::dieu_18::khoan_5::0126"
+  TT-79-2024-BCA::dieu_18::khoan_5::0126:
+    status_hint: "exchange_registration_when_expired"
+    validity_note: "Chứng nhận đăng ký xe hết thời hạn sử dụng là trường hợp đổi chứng nhận đăng ký xe."
+    related_chunk_ids:
+      - "LAW-TTATGTDB-2024::dieu_39::khoan_3::diem_d::0155"
+      - "TT-79-2024-BCA::dieu_6::khoan_4::0043"
+
