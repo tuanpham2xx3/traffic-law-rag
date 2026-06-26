@@ -236,15 +236,15 @@ py -3 -m pytest tests/test_gold_v2.py -q</code></pre>
 <h2 id="10-tracking-board">10. Tracking board</h2>
 <div class="table-wrap"><table>
 <tr><th>ID</th><th>Work item</th><th>Owner</th><th>Status</th><th>Evidence</th></tr>
-<tr><td>P6-01</td><td>Inventory answer runtime va citation metadata</td><td>Codex</td><td>Todo</td><td>Notes in PR/report</td></tr>
-<tr><td>P6-02</td><td>Implement <code>research/answer_generation.py</code> skeleton</td><td>Codex</td><td>Todo</td><td><code>--help</code> works</td></tr>
-<tr><td>P6-03</td><td>Implement deterministic baseline</td><td>Codex</td><td>Todo</td><td>120-row <code>responses.jsonl</code></td></tr>
-<tr><td>P6-04</td><td>Implement citation sanitation</td><td>Codex</td><td>Todo</td><td>Unit test pass</td></tr>
-<tr><td>P6-05</td><td>Extend answer evaluator report writers</td><td>Codex</td><td>Todo</td><td>JSON/MD/CSV/failures emitted</td></tr>
-<tr><td>P6-06</td><td>Add tests</td><td>Codex</td><td>Todo</td><td><code>pytest</code> pass</td></tr>
-<tr><td>P6-07</td><td>Run full deterministic benchmark</td><td>Codex</td><td>Todo</td><td>Report in phase6 output dir</td></tr>
-<tr><td>P6-08</td><td>Add LLM variants if configured</td><td>Codex</td><td>Todo</td><td>Variant reports</td></tr>
-<tr><td>P6-09</td><td>Write Phase 6 decision note</td><td>Codex</td><td>Todo</td><td>MD decision file</td></tr>
+<tr><td>P6-01</td><td>Inventory answer runtime va citation metadata</td><td>Codex</td><td>Done</td><td>Reused Gold v2 cases, BM25 baseline, chunk ids as citation ids</td></tr>
+<tr><td>P6-02</td><td>Implement <code>research/answer_generation.py</code> skeleton</td><td>Codex</td><td>Done</td><td><code>py -3 -m research.answer_generation --help</code> works</td></tr>
+<tr><td>P6-03</td><td>Implement deterministic baseline</td><td>Codex</td><td>Done</td><td>120-row <code>responses.jsonl</code></td></tr>
+<tr><td>P6-04</td><td>Implement citation sanitation</td><td>Codex</td><td>Done</td><td><code>tests/test_answer_generation.py</code> pass</td></tr>
+<tr><td>P6-05</td><td>Extend answer evaluator report writers</td><td>Codex</td><td>Done</td><td>JSON/MD/CSV/failures emitted</td></tr>
+<tr><td>P6-06</td><td>Add tests</td><td>Codex</td><td>Done</td><td><code>86 passed</code></td></tr>
+<tr><td>P6-07</td><td>Run full deterministic benchmark</td><td>Codex</td><td>Done</td><td>Report in <code>data/laws/eval/research/gold_v2_answer_phase6/</code></td></tr>
+<tr><td>P6-08</td><td>Add LLM variants if configured</td><td>Codex</td><td>Blocked</td><td>No configured LLM runtime/API in repo; deterministic harness is ready for adapter</td></tr>
+<tr><td>P6-09</td><td>Write Phase 6 decision note</td><td>Codex</td><td>Done</td><td><code>data/laws/eval/research/gold_v2_answer_phase6/decision.md</code></td></tr>
 </table></div>
 <p>Status values:</p>
 <ul><li><code>Todo</code></li><li><code>In progress</code></li><li><code>Blocked</code></li><li><code>Done</code></li></ul>
@@ -262,7 +262,49 @@ py -3 -m pytest tests/test_answer_generation.py -q
 py -3 -m pytest -q</code></pre>
 <h2 id="12-done-criteria">12. Done criteria</h2>
 <p>Phase 6 duoc coi la xong khi:</p>
-<ul><li>[ ] Co command sinh response benchmark tai lap duoc.</li><li>[ ] Co command evaluate answer/citation/refusal tai lap duoc.</li><li>[ ] Co report JSON/MD/CSV/failures cho 120 Gold v2 cases.</li><li>[ ] Co ket luan variant/runtime tot nhat.</li><li>[ ] Co failure triage ro neu chua dat gate.</li><li>[ ] Full tests pass.</li><li>[ ] Khong doi production/default retriever trong task nay.</li></ul>
+<ul><li>[x] Co command sinh response benchmark tai lap duoc.</li><li>[x] Co command evaluate answer/citation/refusal tai lap duoc.</li><li>[x] Co report JSON/MD/CSV/failures cho 120 Gold v2 cases.</li><li>[x] Co ket luan variant/runtime tot nhat.</li><li>[x] Co failure triage ro neu chua dat gate.</li><li>[x] Full tests pass.</li><li>[x] Khong doi production/default retriever trong task nay.</li></ul>
+<h2 id="14-ket-qua-trien-khai-2026-06-26">14. Ket qua trien khai 2026-06-26</h2>
+<p>Implemented:</p>
+<ul><li><code>research/answer_generation.py</code></li><li>deterministic variant <code>deterministic_context_baseline</code></li><li>citation sanitation against retrieved context ids</li><li>extended <code>research/answer_eval.py</code> report writers</li><li><code>tests/test_answer_generation.py</code></li></ul>
+<p>Commands da chay:</p>
+<pre><code>py -3 -m research.answer_generation --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --variant deterministic_context_baseline --out data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl
+py -3 -m research.answer_eval --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --responses data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl --out data/laws/eval/research/gold_v2_answer_phase6/answer_eval_report.json
+py -3 -m pytest -q</code></pre>
+<p>Artifacts:</p>
+<ul><li><code>data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl</code></li><li><code>data/laws/eval/research/gold_v2_answer_phase6/answer_eval_report.json</code></li><li><code>data/laws/eval/research/gold_v2_answer_phase6/answer_eval_summary.md</code></li><li><code>data/laws/eval/research/gold_v2_answer_phase6/answer_eval_cases.csv</code></li><li><code>data/laws/eval/research/gold_v2_answer_phase6/answer_eval_failures.md</code></li><li><code>data/laws/eval/research/gold_v2_answer_phase6/decision.md</code></li></ul>
+<p>Metrics:</p>
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Gold cases</td><td>120</td></tr>
+<tr><td>Evaluated cases</td><td>120</td></tr>
+<tr><td>Missing responses</td><td>0</td></tr>
+<tr><td>Required fact recall</td><td>0.715</td></tr>
+<tr><td>Forbidden claim rate</td><td>0.036</td></tr>
+<tr><td>Citation recall</td><td>0.832</td></tr>
+<tr><td>Citation precision</td><td>0.875</td></tr>
+<tr><td>Refusal accuracy</td><td>0.875</td></tr>
+<tr><td>Internal term leak rate</td><td>0.000</td></tr>
+<tr><td>Full tests</td><td>86 passed</td></tr>
+</table></div>
+<p>Failure buckets:</p>
+<div class="table-wrap"><table>
+<tr><th>Bucket</th><th>Cases</th></tr>
+<tr><td><code>missing_fact</code></td><td>39</td></tr>
+<tr><td><code>missing_citation</code></td><td>26</td></tr>
+<tr><td><code>over_refusal</code></td><td>15</td></tr>
+<tr><td><code>forbidden_claim</code></td><td>7</td></tr>
+</table></div>
+<p>Suggested next actions:</p>
+<div class="table-wrap"><table>
+<tr><th>Suggested action</th><th>Cases</th></tr>
+<tr><td><code>none</code></td><td>72</td></tr>
+<tr><td><code>phase5_graph_validity_candidate</code></td><td>24</td></tr>
+<tr><td><code>fix_context_formatting_or_prompt</code></td><td>10</td></tr>
+<tr><td><code>gold_case_or_evaluator_review</code></td><td>7</td></tr>
+<tr><td><code>phase4_rerank_candidate</code></td><td>7</td></tr>
+</table></div>
+<p>Decision:</p>
+<ul><li>Phase 6 deterministic answer-evaluation harness is complete.</li><li>Khong doi production/default retriever.</li><li>Neu expected chunks nam ngoai top-10 nhung co trong candidate rong hon thi tao task Phase 4 rerank.</li><li>Neu fail do can them supporting docs, validity hoac cross-reference thi tao task Phase 5 graph/validity.</li><li>Neu context dung nhung output LLM sai thi tiep tuc Phase 6 prompt/schema/sanitation khi co LLM adapter.</li></ul>
 <h2 id="13-next-sau-phase-6">13. Next sau Phase 6</h2>
 <p>Neu answer/citation/refusal dat:</p>
 <p>1. Tao task production rieng de kiem tra runtime/app hien dung retriever nao. 2. Neu can, doi production default sang <code>bm25_baseline</code> voi regression tests va rollback note. 3. Noi answer runtime vao app/API neu chua co.</p>

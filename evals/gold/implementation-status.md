@@ -16,4 +16,17 @@ Production retrieval switch note:
 - Do not change production/default retrieval in this Gold v2 release task.
 - Backlog for later production work: if the app/runtime still uses `bm25_safe_router`, create a separate implementation task to switch to `bm25_baseline` with regression tests and rollback notes.
 
-Next recommended step in the overall plan: Phase 6 answer generation, citation, and refusal evaluation on top of the approved Gold v2 dataset.
+Phase 6 status:
+
+- Status: `phase6_deterministic_answer_eval_complete`
+- Implemented at: `2026-06-26`
+- Harness: `research/answer_generation.py`
+- Evaluator/report: `research/answer_eval.py`
+- Variant: `deterministic_context_baseline`
+- Retriever: `bm25_baseline`
+- Gold cases evaluated: `120`
+- Missing responses: `0`
+- Full tests: `86 passed`
+- Report directory: `data/laws/eval/research/gold_v2_answer_phase6/`
+
+Next recommended step in the overall plan: triage Phase 6 failures. Use Phase 4 rerank only for cases where the right chunks exist in wider candidates but miss top-10; use Phase 5 graph/validity for missing supporting documents, validity, or cross-reference context; continue Phase 6 prompt/schema work when an LLM adapter is configured.

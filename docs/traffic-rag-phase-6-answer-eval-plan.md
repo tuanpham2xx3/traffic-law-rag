@@ -313,15 +313,15 @@ Suggested next action values:
 
 | ID | Work item | Owner | Status | Evidence |
 |---|---|---|---|---|
-| P6-01 | Inventory answer runtime va citation metadata | Codex | Todo | Notes in PR/report |
-| P6-02 | Implement `research/answer_generation.py` skeleton | Codex | Todo | `--help` works |
-| P6-03 | Implement deterministic baseline | Codex | Todo | 120-row `responses.jsonl` |
-| P6-04 | Implement citation sanitation | Codex | Todo | Unit test pass |
-| P6-05 | Extend answer evaluator report writers | Codex | Todo | JSON/MD/CSV/failures emitted |
-| P6-06 | Add tests | Codex | Todo | `pytest` pass |
-| P6-07 | Run full deterministic benchmark | Codex | Todo | Report in phase6 output dir |
-| P6-08 | Add LLM variants if configured | Codex | Todo | Variant reports |
-| P6-09 | Write Phase 6 decision note | Codex | Todo | MD decision file |
+| P6-01 | Inventory answer runtime va citation metadata | Codex | Done | Reused Gold v2 cases, BM25 baseline, chunk ids as citation ids |
+| P6-02 | Implement `research/answer_generation.py` skeleton | Codex | Done | `py -3 -m research.answer_generation --help` works |
+| P6-03 | Implement deterministic baseline | Codex | Done | 120-row `responses.jsonl` |
+| P6-04 | Implement citation sanitation | Codex | Done | `tests/test_answer_generation.py` pass |
+| P6-05 | Extend answer evaluator report writers | Codex | Done | JSON/MD/CSV/failures emitted |
+| P6-06 | Add tests | Codex | Done | `86 passed` |
+| P6-07 | Run full deterministic benchmark | Codex | Done | Report in `data/laws/eval/research/gold_v2_answer_phase6/` |
+| P6-08 | Add LLM variants if configured | Codex | Blocked | No configured LLM runtime/API in repo; deterministic harness is ready for adapter |
+| P6-09 | Write Phase 6 decision note | Codex | Done | `data/laws/eval/research/gold_v2_answer_phase6/decision.md` |
 
 Status values:
 
@@ -367,13 +367,82 @@ py -3 -m pytest -q
 
 Phase 6 duoc coi la xong khi:
 
-- [ ] Co command sinh response benchmark tai lap duoc.
-- [ ] Co command evaluate answer/citation/refusal tai lap duoc.
-- [ ] Co report JSON/MD/CSV/failures cho 120 Gold v2 cases.
-- [ ] Co ket luan variant/runtime tot nhat.
-- [ ] Co failure triage ro neu chua dat gate.
-- [ ] Full tests pass.
-- [ ] Khong doi production/default retriever trong task nay.
+- [x] Co command sinh response benchmark tai lap duoc.
+- [x] Co command evaluate answer/citation/refusal tai lap duoc.
+- [x] Co report JSON/MD/CSV/failures cho 120 Gold v2 cases.
+- [x] Co ket luan variant/runtime tot nhat.
+- [x] Co failure triage ro neu chua dat gate.
+- [x] Full tests pass.
+- [x] Khong doi production/default retriever trong task nay.
+
+## 14. Ket qua trien khai 2026-06-26
+
+Implemented:
+
+- `research/answer_generation.py`
+- deterministic variant `deterministic_context_baseline`
+- citation sanitation against retrieved context ids
+- extended `research/answer_eval.py` report writers
+- `tests/test_answer_generation.py`
+
+Commands da chay:
+
+```powershell
+py -3 -m research.answer_generation --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --variant deterministic_context_baseline --out data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl
+py -3 -m research.answer_eval --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --responses data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl --out data/laws/eval/research/gold_v2_answer_phase6/answer_eval_report.json
+py -3 -m pytest -q
+```
+
+Artifacts:
+
+- `data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl`
+- `data/laws/eval/research/gold_v2_answer_phase6/answer_eval_report.json`
+- `data/laws/eval/research/gold_v2_answer_phase6/answer_eval_summary.md`
+- `data/laws/eval/research/gold_v2_answer_phase6/answer_eval_cases.csv`
+- `data/laws/eval/research/gold_v2_answer_phase6/answer_eval_failures.md`
+- `data/laws/eval/research/gold_v2_answer_phase6/decision.md`
+
+Metrics:
+
+| Metric | Value |
+|---|---:|
+| Gold cases | 120 |
+| Evaluated cases | 120 |
+| Missing responses | 0 |
+| Required fact recall | 0.715 |
+| Forbidden claim rate | 0.036 |
+| Citation recall | 0.832 |
+| Citation precision | 0.875 |
+| Refusal accuracy | 0.875 |
+| Internal term leak rate | 0.000 |
+| Full tests | 86 passed |
+
+Failure buckets:
+
+| Bucket | Cases |
+|---|---:|
+| `missing_fact` | 39 |
+| `missing_citation` | 26 |
+| `over_refusal` | 15 |
+| `forbidden_claim` | 7 |
+
+Suggested next actions:
+
+| Suggested action | Cases |
+|---|---:|
+| `none` | 72 |
+| `phase5_graph_validity_candidate` | 24 |
+| `fix_context_formatting_or_prompt` | 10 |
+| `gold_case_or_evaluator_review` | 7 |
+| `phase4_rerank_candidate` | 7 |
+
+Decision:
+
+- Phase 6 deterministic answer-evaluation harness is complete.
+- Khong doi production/default retriever.
+- Neu expected chunks nam ngoai top-10 nhung co trong candidate rong hon thi tao task Phase 4 rerank.
+- Neu fail do can them supporting docs, validity hoac cross-reference thi tao task Phase 5 graph/validity.
+- Neu context dung nhung output LLM sai thi tiep tuc Phase 6 prompt/schema/sanitation khi co LLM adapter.
 
 ## 13. Next sau Phase 6
 
