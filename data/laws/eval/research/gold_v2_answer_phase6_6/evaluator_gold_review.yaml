@@ -1,0 +1,30 @@
+reviewed_at: "2026-06-26"
+gold_changed: false
+cases:
+  - case_id: "gqv2_ret_tt79_online_new_vehicle_registration"
+    outcome: "negation_false_positive"
+    action: "fixed_in_evaluator"
+  - case_id: "gqv2_rag_tt79_online_registration_no_vehicle_check"
+    outcome: "negation_false_positive"
+    action: "fixed_in_evaluator"
+  - case_id: "gqv2_rag_tt65_car_restore_points"
+    outcome: "negation_false_positive"
+    action: "fixed_in_evaluator"
+  - case_id: "gqv2_new_dev_004_tt79_repeals_tt28_article2"
+    outcome: "scope_false_positive"
+    action: "fixed_in_evaluator"
+  - case_id: "gqv2_slot_051"
+    outcome: "accepted_evaluator_artifact"
+    action: "fixed_in_evaluator"
+  - case_id: "gqv2_slot_069"
+    outcome: "scope_false_positive"
+    action: "fixed_in_evaluator"
+  - case_id: "gqv2_slot_070"
+    outcome: "negation_false_positive"
+    action: "fixed_in_evaluator"
+summary:
+  reviewed_cases: 7
+  real_forbidden_claim: 0
+  gold_review_required: 0
+  fixed_or_accepted: 7
+

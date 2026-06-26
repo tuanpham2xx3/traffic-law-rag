@@ -104,6 +104,25 @@ def test_phase5_shape_takes_precedence_for_complex_missing_support():
     assert classify_final_action(row)[0] == "phase5_graph_validity_candidate"
 
 
+def test_partial_top10_support_is_not_prompt_only():
+    row = {
+        "failure_buckets": ["missing_fact", "missing_citation"],
+        "answerable": True,
+        "expected_citations": ["a", "b"],
+        "expected_found_at_10": True,
+        "partial_expected_support_top10": True,
+        "all_expected_support_top10": False,
+        "best_expected_rank": 1,
+        "top_k": 10,
+        "rank_depth": 50,
+        "domain": "validity_transition",
+        "reasoning_type": "multi_hop",
+    }
+    action, reason = classify_final_action(row)
+    assert action == "partial_top10_support"
+    assert "partial expected support" in reason
+
+
 def test_run_triage_smoke_writes_reports(tmp_path):
     chunks = tmp_path / "chunks.jsonl"
     chunks.write_text(

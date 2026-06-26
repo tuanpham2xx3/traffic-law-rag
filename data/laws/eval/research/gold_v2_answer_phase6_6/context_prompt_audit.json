@@ -1,0 +1,78 @@
+{
+  "audited_at": "2026-06-26",
+  "cases": [
+    {
+      "case_id": "gqv2_mh_license_points_auto_restore_12_months",
+      "decision": "partial_top10_support",
+      "missing_facts": 0,
+      "notes": "facts pass; citation recall fails because only one of two sibling Article 58 citations is in packed context"
+    },
+    {
+      "case_id": "gqv2_mh_motorbike_emission_over_5_years",
+      "decision": "partial_top10_support",
+      "missing_facts": 1,
+      "notes": "inspection certificate supports are in top10, law-level motorcycle emissions support is rank 19"
+    },
+    {
+      "case_id": "gqv2_mh_tt79_transition_special_machinery_registration",
+      "decision": "partial_top10_support",
+      "missing_facts": 1,
+      "notes": "one transition clause is top1, paired same-article clause is rank 13"
+    },
+    {
+      "case_id": "gqv2_new_dev_017_old_road_law_expiry",
+      "decision": "partial_top10_support",
+      "missing_facts": 0,
+      "notes": "answer fact passes but expected effective-date citation is not in packed context"
+    },
+    {
+      "case_id": "gqv2_val_034_old_b1_transition_exchange",
+      "decision": "partial_top10_support",
+      "missing_facts": 1,
+      "notes": "one transition clause is rank 4, paired clause is rank 16"
+    },
+    {
+      "case_id": "gqv2_val_035_online_registration_vehicle_check",
+      "decision": "partial_top10_support",
+      "missing_facts": 1,
+      "notes": "online exception clause is top1, general-rule citation is absent from rank-depth"
+    },
+    {
+      "case_id": "gqv2_val_037_alcohol_car_penalty_levels",
+      "decision": "partial_top10_support",
+      "missing_facts": 1,
+      "notes": "sanction chunks are in top10, law prohibition support is rank 18"
+    },
+    {
+      "case_id": "gqv2_val_039_effective_dates_law_exception",
+      "decision": "partial_top10_support",
+      "missing_facts": 1,
+      "notes": "exception effective date is top10, general effective date is rank 13"
+    },
+    {
+      "case_id": "gqv2_val_040_rental_driver_license_requirements",
+      "decision": "partial_top10_support",
+      "missing_facts": 1,
+      "notes": "one adjacent point is rank 2, paired point is rank 14"
+    },
+    {
+      "case_id": "gqv2_val_045_clean_vehicle_inspection_transition",
+      "decision": "partial_top10_support",
+      "missing_facts": 1,
+      "notes": "transition clause is top1, effective-date clause is rank 20"
+    },
+    {
+      "case_id": "gqv2_val_047_old_training_transition",
+      "decision": "partial_top10_support",
+      "missing_facts": 1,
+      "notes": "training transition clause is top1, law effective-date clause is absent from rank-depth"
+    }
+  ],
+  "summary": {
+    "all_expected_support_top10": 0,
+    "audited_cases": 11,
+    "over_refusal_due_to_fact_mapping": 0,
+    "partial_top10_support": 11
+  }
+}
+

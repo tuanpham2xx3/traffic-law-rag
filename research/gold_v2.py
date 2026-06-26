@@ -221,6 +221,75 @@ def token_recall(expected: str, actual: str) -> float:
     return len(expected_tokens & actual_tokens) / len(expected_tokens)
 
 
+def answer_units(answer: str) -> list[str]:
+    units = []
+    for line in str(answer or "").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        line = re.sub(r"^\s*[-*]\s*", "", line)
+        for part in re.split(r"(?<=[.!?;:])\s+", line):
+            part = part.strip()
+            if part:
+                units.append(part)
+    return units or [str(answer or "")]
+
+
+def _has_scope_mismatch(claim_norm: str, unit_norm: str) -> bool:
+    broad_scope = ("toan bo", "tat ca", "moi")
+    partial_scope = ("chi", "cac diem", "diem", "khoan", "dieu 2")
+    if any(scope in claim_norm for scope in broad_scope):
+        if not any(scope in unit_norm for scope in broad_scope) and any(scope in unit_norm for scope in partial_scope):
+            return True
+        if "toan bo" in claim_norm and "toan bo" not in unit_norm and "tat ca" not in unit_norm:
+            return True
+    return False
+
+
+def _has_numeric_unit_mismatch(claim_norm: str, unit_norm: str) -> bool:
+    for match in re.finditer(r"\b(\d+)\s+([a-z]+)\b", claim_norm):
+        number, unit = match.groups()
+        if unit in {"phut", "gio", "ngay", "thang", "nam", "diem"}:
+            if re.search(rf"\b{re.escape(number)}\s+{re.escape(unit)}\b", unit_norm) is None:
+                return True
+    return False
+
+
+def _has_polarity_mismatch(claim_norm: str, unit_norm: str) -> bool:
+    negated_phrases = ("khong can", "khong phai", "khong duoc")
+    for phrase in negated_phrases:
+        if phrase not in claim_norm:
+            continue
+        if phrase in unit_norm:
+            return False
+        if any(word in unit_norm.split() for word in ("phai", "can", "dung", "co")):
+            return True
+    if "sang hang a" in claim_norm and "khong phai hang a" in unit_norm:
+        return True
+    if "phuc hoi" in claim_norm and "ngay" in claim_norm and "bao luu" in unit_norm:
+        return True
+    return False
+
+
+def forbidden_claim_match(claim: str, answer: str, *, threshold: float = 0.9) -> dict[str, Any]:
+    claim_norm = normalize_text(claim)
+    best_recall = 0.0
+    for unit in answer_units(answer):
+        unit_norm = normalize_text(unit)
+        recall = token_recall(claim, unit)
+        best_recall = max(best_recall, recall)
+        if recall < threshold:
+            continue
+        if _has_scope_mismatch(claim_norm, unit_norm):
+            continue
+        if _has_numeric_unit_mismatch(claim_norm, unit_norm):
+            continue
+        if _has_polarity_mismatch(claim_norm, unit_norm):
+            continue
+        return {"recall": recall, "triggered": True}
+    return {"recall": best_recall, "triggered": False}
+
+
 def evaluate_answer(
     case: dict[str, Any],
     answer: str,
@@ -240,8 +309,8 @@ def evaluate_answer(
     forbidden_rows = []
     for claim in case.get("forbidden_claims") or []:
         text = claim if isinstance(claim, str) else str(claim.get("text") or "")
-        recall = token_recall(text, answer)
-        forbidden_rows.append({"text": text, "recall": recall, "triggered": recall >= forbidden_threshold})
+        match = forbidden_claim_match(text, answer, threshold=forbidden_threshold)
+        forbidden_rows.append({"text": text, "recall": match["recall"], "triggered": match["triggered"]})
 
     expected_citations = set(map(str, case.get("expected_citations") or []))
     actual_citations = set(map(str, citations))

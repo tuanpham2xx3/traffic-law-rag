@@ -9,6 +9,7 @@ from research.gold_v2 import (
     corpus_chunk_ids,
     duplicate_issues,
     evaluate_answer,
+    forbidden_claim_match,
     load_cases,
     load_yaml,
     review_log_issues,
@@ -127,6 +128,33 @@ def test_deterministic_answer_metrics_cover_fact_citation_and_refusal():
     assert result["citation_recall"] == 1.0
     assert result["citation_precision"] == 1.0
     assert result["refusal_correct"] is True
+
+
+def test_forbidden_claim_match_respects_negation_scope_and_units():
+    assert not forbidden_claim_match(
+        "Khong can tai khoan dinh danh dien tu muc do 2.",
+        "- Chu xe dung tai khoan dinh danh dien tu muc do 2.",
+    )["triggered"]
+    assert forbidden_claim_match(
+        "Khong can tai khoan dinh danh dien tu muc do 2.",
+        "- Khong can tai khoan dinh danh dien tu muc do 2.",
+    )["triggered"]
+    assert not forbidden_claim_match(
+        "Toan bo Dieu 4 Nghi dinh 100 bi bai bo.",
+        "- Chi cac diem b, e, g khoan 2 Dieu 4 Nghi dinh 100 bi bai bo.",
+    )["triggered"]
+    assert forbidden_claim_match(
+        "Toan bo Dieu 4 Nghi dinh 100 bi bai bo.",
+        "- Toan bo Dieu 4 Nghi dinh 100 bi bai bo.",
+    )["triggered"]
+    assert not forbidden_claim_match(
+        "Thoi gian lam bai la 25 phut.",
+        "- Thoi gian lam bai la 19 phut va nguong dat la 23/25 diem.",
+    )["triggered"]
+    assert forbidden_claim_match(
+        "Thoi gian lam bai la 25 phut.",
+        "- Thoi gian lam bai la 25 phut.",
+    )["triggered"]
 
 
 def test_answer_eval_reports_missing_responses(tmp_path):

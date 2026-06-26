@@ -86,17 +86,23 @@ def classify_final_action(row: dict[str, Any]) -> tuple[str, str]:
         return "fix_refusal_policy", "unanswerable case was not refused"
 
     expected = set(map(str, row.get("expected_citations") or []))
-    found_at_10 = bool(row.get("expected_found_at_10"))
+    all_found_at_10 = bool(row.get("all_expected_support_top10"))
+    partial_found_at_10 = bool(row.get("partial_expected_support_top10"))
     best_rank = row.get("best_expected_rank")
     in_rerank_band = isinstance(best_rank, int) and row["top_k"] < best_rank <= row["rank_depth"]
 
     if is_phase5_shape(row) and buckets & {"missing_fact", "missing_citation", "over_refusal"}:
-        if found_at_10 and expected:
-            return "fix_context_formatting_or_prompt", "expected support is already in top-k for a complex case"
+        if all_found_at_10 and expected:
+            return "fix_context_formatting_or_prompt", "all expected support is already in top-k for a complex case"
+        if partial_found_at_10 and expected:
+            return "partial_top10_support", "only partial expected support is in top-k; context packing or support expansion is needed"
         return "phase5_graph_validity_candidate", "complex reasoning or validity case is missing support/context"
 
-    if expected and found_at_10:
-        return "fix_context_formatting_or_prompt", "expected support is already in top-k"
+    if expected and all_found_at_10:
+        return "fix_context_formatting_or_prompt", "all expected support is already in top-k"
+
+    if expected and partial_found_at_10:
+        return "partial_top10_support", "only partial expected support is in top-k"
 
     if expected and in_rerank_band:
         return "phase4_rerank_candidate", f"best expected citation is rank {best_rank}, outside top-k but inside rank depth"
@@ -155,11 +161,11 @@ def triage_row(
         "forbidden_claim_rate": result_row.get("forbidden_claim_rate"),
         **evidence,
     }
+    row["partial_expected_support_top10"] = bool(set(expected) & set(retrieved_top10))
+    row["all_expected_support_top10"] = bool(expected and set(expected) <= set(retrieved_top10))
     final_action, final_reason = classify_final_action(row)
     row["final_action"] = final_action
     row["final_reason"] = final_reason
-    row["partial_expected_support_top10"] = bool(set(expected) & set(retrieved_top10))
-    row["all_expected_support_top10"] = bool(expected and set(expected) <= set(retrieved_top10))
     return row
 
 
@@ -345,6 +351,7 @@ def write_reports(report: dict[str, Any], out_dir: Path) -> None:
     write_candidate_report(out_dir / "phase5_candidates.md", "Phase 5 graph/validity candidates", action_rows(report, "phase5_graph_validity_candidate"))
     write_candidate_report(out_dir / "evaluator_review.md", "Gold/evaluator review candidates", action_rows(report, "gold_case_or_evaluator_review"))
     write_candidate_report(out_dir / "context_prompt_candidates.md", "Context formatting or prompt candidates", action_rows(report, "fix_context_formatting_or_prompt"))
+    write_candidate_report(out_dir / "partial_top10_support.md", "Partial top-10 support candidates", action_rows(report, "partial_top10_support"))
     write_candidate_report(out_dir / "retrieval_query_gap.md", "Retrieval/query gap candidates", action_rows(report, "retrieval_query_gap"))
     write_decision(out_dir / "decision.md", report)
 
