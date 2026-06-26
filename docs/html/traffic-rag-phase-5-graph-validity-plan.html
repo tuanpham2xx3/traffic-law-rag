@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Index HTML tĩnh từ các file Markdown trong <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Tổng quan</a><div class="nav-group"><p class="nav-title">Tổng quan dự án</p><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Kế hoạch triển khai</p><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Corpus và dữ liệu</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Tham khảo kỹ thuật</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a></div><div class="nav-group"><p class="nav-title">Khác</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html" style="background:#fff;font-weight:700">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</h1>
+      <p class="meta">Nguồn: <code>traffic-rag-phase-5-graph-validity-plan.md</code> · Nhóm: Khác</p>
+    </div>
+    <a href="index.html">Về index</a>
+  </div>
+  <h1 id="traffic-rag-phase-5-graph-validity-multi-hop-retrieval-plan">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</h1>
+<p>Ngay cap nhat: 2026-06-26.</p>
+<h2 id="1-muc-tieu">1. Muc tieu</h2>
+<p>Phase 5 xu ly nhom loi con lai sau Phase 6.5 ma BM25 top-k khong keo du can cu phap ly:</p>
+<ul><li>Quan he giua cac van ban.</li><li>Hieu luc, ngay bat dau hieu luc, chuyen tiep.</li><li>Cross-reference giua dieu/khoan/diem.</li><li>Multi-hop can nhieu supporting chunks/documents.</li></ul>
+<p>Phase 5 khong thay production/default retrieval ngay. Day la research/eval implementation tren Gold v2 approved.</p>
+<h2 id="2-ly-do-uu-tien-phase-5-truoc-phase-7">2. Ly do uu tien Phase 5 truoc Phase 7</h2>
+<p>Phase 6.5 da triage 120 case:</p>
+<div class="table-wrap"><table>
+<tr><th>Final action</th><th>Cases</th></tr>
+<tr><td><code>none</code></td><td>87</td></tr>
+<tr><td><code>fix_context_formatting_or_prompt</code></td><td>11</td></tr>
+<tr><td><code>phase5_graph_validity_candidate</code></td><td>9</td></tr>
+<tr><td><code>gold_case_or_evaluator_review</code></td><td>7</td></tr>
+<tr><td><code>phase4_rerank_candidate</code></td><td>6</td></tr>
+</table></div>
+<p>Trong cac nhom actionable retrieval/context, Phase 5 la nhom lon nhat va co rui ro phap ly cao hon rerank don thuan.</p>
+<h2 id="3-candidate-cases-tu-phase-6-5">3. Candidate cases tu Phase 6.5</h2>
+<p>Nguon: <code>data/laws/eval/research/gold_v2_answer_phase6_triage/phase5_candidates.md</code></p>
+<div class="table-wrap"><table>
+<tr><th>Case</th><th>Split</th><th>Domain</th><th>Reasoning</th><th>Best expected rank</th><th>Van de</th></tr>
+<tr><td><code>gqv2_mh_online_new_vehicle_registration_conditions</code></td><td>dev</td><td>vehicle_registration</td><td>multi_hop</td><td>n/a</td><td>thieu 3 can cu Luat TTATGTDB ve nguon goc, so huu, nghia vu tai chinh</td></tr>
+<tr><td><code>gqv2_new_dev_003_old_license_continues</code></td><td>dev</td><td>validity_license</td><td>single_hop</td><td>28</td><td>hieu luc/chuyen tiep GPLX cu</td></tr>
+<tr><td><code>gqv2_new_dev_012_recovery_test_authorities</code></td><td>dev</td><td>license_points_recovery</td><td>single_hop</td><td>24</td><td>can keo 2 khoan cung Dieu 4 TT-65</td></tr>
+<tr><td><code>gqv2_new_dev_013_road_law_effective_date</code></td><td>dev</td><td>validity_effective_date</td><td>single_hop</td><td>15</td><td>ngay hieu luc Luat Duong bo</td></tr>
+<tr><td><code>gqv2_new_dev_027_self_drive_rental_and_road_eligibility</code></td><td>dev</td><td>driver_license</td><td>multi_hop</td><td>n/a</td><td>can Luat Duong bo + Luat TTATGTDB</td></tr>
+<tr><td><code>gqv2_val_042_license_expired_or_withdrawn</code></td><td>validation</td><td>validity_license</td><td>multi_hop</td><td>22</td><td>GPLX het han/bi thu hoi + dieu kien tham gia giao thong</td></tr>
+<tr><td><code>gqv2_val_046_delayed_traffic_rule</code></td><td>validation</td><td>traffic_rules</td><td>temporal</td><td>19</td><td>quy dinh co hieu luc cham</td></tr>
+<tr><td><code>gqv2_slot_052</code></td><td>test</td><td>validity_effective_date</td><td>temporal</td><td>28</td><td>ND-165 ngay hieu luc va ap dung truoc hieu luc</td></tr>
+<tr><td><code>gqv2_slot_073</code></td><td>test</td><td>validity_transition</td><td>adversarial</td><td>34</td><td>bien 5 so va bien so dinh danh/chuyen tiep</td></tr>
+</table></div>
+<h2 id="4-pham-vi">4. Pham vi</h2>
+<p>In scope:</p>
+<ul><li>Tao lightweight graph/validity expansion layer cho research.</li><li>Extract relation/cross-reference tu corpus chunks va metadata co san.</li><li>So sanh BM25 baseline voi variants co graph/validity expansion.</li><li>Chay benchmark tren 120 Gold v2 va subset Phase 5 candidates.</li><li>Do effect len Phase 6 deterministic answer eval neu context cai thien.</li></ul>
+<p>Out of scope:</p>
+<ul><li>Khong doi production/default retriever.</li><li>Khong dung external GraphRAG/LightRAG truoc khi lightweight local baseline co metric.</li><li>Khong tune tren sealed test lap lai; test split chi dung de report decision da chot.</li><li>Khong sua Gold data am tham.</li></ul>
+<h2 id="5-artifacts-hien-co">5. Artifacts hien co</h2>
+<div class="table-wrap"><table>
+<tr><th>Artifact</th><th>Vai tro</th></tr>
+<tr><td><code>research/retrieval_ablation.py</code></td><td>BM25 variants va report retrieval</td></tr>
+<tr><td><code>research/phase4_retrieval.py</code></td><td>Phase 4 retrieval framework co BM25 baseline</td></tr>
+<tr><td><code>research/answer_generation.py</code></td><td>Phase 6 deterministic answer responses</td></tr>
+<tr><td><code>research/answer_eval.py</code></td><td>Answer/citation/refusal evaluator</td></tr>
+<tr><td><code>research/answer_failure_triage.py</code></td><td>Phase 6.5 triage source</td></tr>
+<tr><td><code>data/laws/chunks/corpus_v1_chunks.jsonl</code></td><td>Corpus chunks</td></tr>
+<tr><td><code>data/laws/metadata/validity_overrides.yaml</code></td><td>Validity metadata hien co</td></tr>
+<tr><td><code>evals/gold/dev.yaml</code>, <code>validation.yaml</code>, <code>test.yaml</code></td><td>Gold v2 approved</td></tr>
+</table></div>
+<h2 id="6-output-moi-can-tao">6. Output moi can tao</h2>
+<div class="table-wrap"><table>
+<tr><th>File/thu muc</th><th>Noi dung</th></tr>
+<tr><td><code>research/phase5_graph_validity.py</code></td><td>Benchmark variants graph/validity</td></tr>
+<tr><td><code>research/graph_validity.py</code></td><td>Helper index/expansion neu can tach</td></tr>
+<tr><td><code>tests/test_phase5_graph_validity.py</code></td><td>Tests cho relation extraction/expansion/metrics</td></tr>
+<tr><td><code>data/laws/eval/research/gold_v2_phase5_graph_validity/phase5_report.json</code></td><td>Full report</td></tr>
+<tr><td><code>data/laws/eval/research/gold_v2_phase5_graph_validity/phase5_summary.md</code></td><td>Summary</td></tr>
+<tr><td><code>data/laws/eval/research/gold_v2_phase5_graph_validity/phase5_cases.csv</code></td><td>Per-case</td></tr>
+<tr><td><code>data/laws/eval/research/gold_v2_phase5_graph_validity/phase5_failures.md</code></td><td>Failures</td></tr>
+<tr><td><code>data/laws/eval/research/gold_v2_phase5_graph_validity/decision.md</code></td><td>Decision</td></tr>
+</table></div>
+<h2 id="7-variants-can-benchmark">7. Variants can benchmark</h2>
+<div class="table-wrap"><table>
+<tr><th>Variant</th><th>Mo ta</th></tr>
+<tr><td><code>bm25_baseline</code></td><td>Baseline da approved</td></tr>
+<tr><td><code>bm25_plus_same_article_neighbors</code></td><td>Them chunk cung Dieu/Khoan gan expected candidate</td></tr>
+<tr><td><code>bm25_plus_cross_ref_regex</code></td><td>Them chunk duoc nhac trong text qua regex Dieu/Khoan/van ban</td></tr>
+<tr><td><code>bm25_plus_validity_effective</code></td><td>Boost/expand chunks hieu luc, dieu khoan chuyen tiep</td></tr>
+<tr><td><code>bm25_plus_doc_role_validity</code></td><td>Khi query co hieu luc/chuyen tiep, them chunks cuoi van ban va validity metadata</td></tr>
+<tr><td><code>bm25_graph_validity_combo</code></td><td>Ket hop same-article, cross-ref, validity expansion</td></tr>
+</table></div>
+<p>Khong can variant qua phuc tap ban dau. Muc tieu la chung minh graph/validity co keo dung support khong.</p>
+<h2 id="8-metrics">8. Metrics</h2>
+<p>Retrieval metrics:</p>
+<ul><li>Any Recall@10.</li><li>All Recall@10.</li><li>Mean relevant chunk recall@10.</li><li>Supporting doc recall@10.</li><li>MRR@10.</li><li>Phase5-candidate exact support recall.</li><li>Added-context noise: so chunks them vao nhung khong expected.</li></ul>
+<p>Answer metrics rerun sau retrieval:</p>
+<ul><li>Required fact recall.</li><li>Citation recall/precision.</li><li>Refusal accuracy.</li><li>Internal term leak.</li></ul>
+<p>Latency:</p>
+<ul><li>Avg ms.</li><li>P95 ms.</li><li>Added context count.</li></ul>
+<h2 id="9-cac-buoc-trien-khai">9. Cac buoc trien khai</h2>
+<h3 id="step-1-inventory-validity-cross-reference-data">Step 1 - Inventory validity/cross-reference data</h3>
+<p>Checklist:</p>
+<ul><li>[ ] Doc <code>data/laws/metadata/validity_overrides.yaml</code>.</li><li>[ ] Inspect article_path va heading_chain trong chunks.</li><li>[ ] Xac dinh pattern text ve hieu luc: <code>co hieu luc</code>, <code>ke tu ngay</code>, <code>bai bo</code>, <code>thay the</code>, <code>chuyen tiep</code>.</li><li>[ ] Xac dinh pattern cross-ref: <code>Điều X</code>, <code>khoản Y Điều X</code>, <code>điểm a khoản Y Điều X</code>, kem van ban neu co.</li><li>[ ] Lap danh sach signal cho 9 candidate cases.</li></ul>
+<p>Acceptance:</p>
+<ul><li>Co notes trong summary ve signal nao duoc dung.</li><li>Khong hard-code theo case id.</li></ul>
+<h3 id="step-2-build-lightweight-graph-validity-index">Step 2 - Build lightweight graph/validity index</h3>
+<p>Checklist:</p>
+<ul><li>[ ] Tao <code>GraphValidityIndex</code>.</li><li>[ ] Map <code>doc_id -&gt; chunks</code>.</li><li>[ ] Map <code>doc_id/article/clause/point -&gt; chunk_id</code>.</li><li>[ ] Map same article neighbors.</li><li>[ ] Extract cross-ref edges tu chunk text/enriched_text.</li><li>[ ] Index validity/effective/repeal/transition chunks.</li></ul>
+<p>Acceptance:</p>
+<ul><li>Lookup article/clause/point deterministic.</li><li>Cross-ref extraction co test.</li><li>Validity topic query co the lay chunks hieu luc/chuyen tiep.</li></ul>
+<h3 id="step-3-expansion-strategies">Step 3 - Expansion strategies</h3>
+<p>Checklist:</p>
+<ul><li>[ ] Same-article expansion.</li><li>[ ] Cross-ref regex expansion.</li><li>[ ] Validity/effective expansion.</li><li>[ ] Multi-hop doc expansion for expected doc role/implements_laws signal.</li><li>[ ] Deduplicate va cap top-k sau expansion.</li><li>[ ] Track added chunk reason.</li></ul>
+<p>Acceptance:</p>
+<ul><li>Moi added chunk co <code>expansion_reason</code>.</li><li>Khong duplicate chunk.</li><li>Top-k final on dinh va deterministic.</li></ul>
+<h3 id="step-4-benchmark-retrieval">Step 4 - Benchmark retrieval</h3>
+<p>Checklist:</p>
+<ul><li>[ ] Chay all 120 Gold v2 retrieval-eligible cases.</li><li>[ ] Chay subset 9 Phase 5 candidate cases.</li><li>[ ] So sanh variants voi <code>bm25_baseline</code>.</li><li>[ ] Ghi summary JSON/MD/CSV/failures.</li></ul>
+<p>Acceptance:</p>
+<ul><li>Variant chi pass neu khong giam overall metric quan trong qua nguong.</li><li>Candidate subset phai cai thien ro rang.</li></ul>
+<p>Suggested command:</p>
+<pre><code>py -3 -m research.phase5_graph_validity `
+  --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
+  --chunks data/laws/chunks/corpus_v1_chunks.jsonl `
+  --triage data/laws/eval/research/gold_v2_answer_phase6_triage/triage_report.json `
+  --out-dir data/laws/eval/research/gold_v2_phase5_graph_validity `
+  --top-k 10</code></pre>
+<h3 id="step-5-rerun-phase-6-deterministic-answer-eval-with-best-phase-5-context">Step 5 - Rerun Phase 6 deterministic answer eval with best Phase 5 context</h3>
+<p>Checklist:</p>
+<ul><li>[ ] Neu retrieval variant cai thien, tao responses bang context variant moi.</li><li>[ ] Rerun answer_eval.</li><li>[ ] So sanh voi Phase 6 baseline.</li></ul>
+<p>Acceptance:</p>
+<ul><li>Phai cai thien Phase 5 candidate answer/citation/refusal metrics.</li><li>Khong lam xau refusal cases.</li></ul>
+<h3 id="step-6-tests">Step 6 - Tests</h3>
+<p>Checklist:</p>
+<ul><li>[ ] Unit test article key parser.</li><li>[ ] Unit test same-article expansion.</li><li>[ ] Unit test cross-ref extraction.</li><li>[ ] Unit test validity/effective query expansion.</li><li>[ ] Unit test dedupe/order.</li><li>[ ] Integration smoke benchmark tiny chunks/gold.</li></ul>
+<p>Commands:</p>
+<pre><code>py -3 -m pytest tests/test_phase5_graph_validity.py -q
+py -3 -m pytest -q</code></pre>
+<h2 id="10-decision-gates">10. Decision gates</h2>
+<div class="table-wrap"><table>
+<tr><th>Gate</th><th>Yeu cau</th></tr>
+<tr><td>Candidate improvement</td><td>9 Phase 5 candidate cases phai cai thien support recall/citation recall ro rang</td></tr>
+<tr><td>Overall safety</td><td>Full Gold v2 metric khong giam dang ke so voi <code>bm25_baseline</code></td></tr>
+<tr><td>Noise control</td><td>Added-context noise duoc report; khong them qua nhieu chunks khong lien quan</td></tr>
+<tr><td>Latency</td><td>Avg/P95 khong tang bat hop ly voi local deterministic layer</td></tr>
+<tr><td>Tests</td><td>Full tests pass</td></tr>
+<tr><td>Production</td><td>Khong doi production neu chua co task rieng</td></tr>
+</table></div>
+<h2 id="11-tracking-board">11. Tracking board</h2>
+<div class="table-wrap"><table>
+<tr><th>ID</th><th>Work item</th><th>Owner</th><th>Status</th><th>Evidence</th></tr>
+<tr><td>P5-01</td><td>Inventory validity/cross-ref signals</td><td>Codex</td><td>Done</td><td>Candidate notes and metadata inspection</td></tr>
+<tr><td>P5-02</td><td>Implement graph/validity index</td><td>Codex</td><td>Done</td><td><code>research/graph_validity.py</code>, unit tests</td></tr>
+<tr><td>P5-03</td><td>Implement expansion strategies</td><td>Codex</td><td>Done</td><td>Phase 5 variants in report</td></tr>
+<tr><td>P5-04</td><td>Benchmark retrieval variants</td><td>Codex</td><td>Done</td><td>JSON/MD/CSV report</td></tr>
+<tr><td>P5-05</td><td>Rerun answer eval with best context</td><td>Codex</td><td>Skipped</td><td>Retrieval gate failed; answer rerun would not be promoted</td></tr>
+<tr><td>P5-06</td><td>Add tests</td><td>Codex</td><td>Done</td><td><code>103 passed</code></td></tr>
+<tr><td>P5-07</td><td>Write decision note</td><td>Codex</td><td>Done</td><td><code>decision.md</code></td></tr>
+<tr><td>P5-08</td><td>Decide Phase 4/6/7 follow-up</td><td>Tuan/Codex</td><td>Done</td><td>Do not promote; consider route-gated future iteration</td></tr>
+</table></div>
+<h2 id="12-done-criteria">12. Done criteria</h2>
+<p>Phase 5 xong khi:</p>
+<ul><li>[x] Co command benchmark tai lap duoc.</li><li>[x] Co report retrieval variants tren Gold v2.</li><li>[x] Co report rieng cho 9 Phase 5 candidates.</li><li>[x] Co answer-eval rerun neu retrieval cai thien. Skipped vi retrieval gate failed.</li><li>[x] Co decision ro: promote research variant, reject, hay can iteration.</li><li>[x] Full tests pass.</li><li>[x] Khong doi production/default retriever.</li></ul>
+<h2 id="14-ket-qua-trien-khai-2026-06-26">14. Ket qua trien khai 2026-06-26</h2>
+<p>Implemented:</p>
+<ul><li><code>research/graph_validity.py</code></li><li><code>research/phase5_graph_validity.py</code></li><li><code>tests/test_phase5_graph_validity.py</code></li></ul>
+<p>Commands da chay:</p>
+<pre><code>py -3 -m research.phase5_graph_validity --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --chunks data/laws/chunks/corpus_v1_chunks.jsonl --triage data/laws/eval/research/gold_v2_answer_phase6_triage/triage_report.json --out-dir data/laws/eval/research/gold_v2_phase5_graph_validity --top-k 10 --candidate-k 50
+py -3 -m pytest -q</code></pre>
+<p>Artifacts:</p>
+<ul><li><code>data/laws/eval/research/gold_v2_phase5_graph_validity/phase5_report.json</code></li><li><code>data/laws/eval/research/gold_v2_phase5_graph_validity/phase5_summary.md</code></li><li><code>data/laws/eval/research/gold_v2_phase5_graph_validity/phase5_cases.csv</code></li><li><code>data/laws/eval/research/gold_v2_phase5_graph_validity/phase5_failures.md</code></li><li><code>data/laws/eval/research/gold_v2_phase5_graph_validity/decision.md</code></li></ul>
+<p>Result:</p>
+<div class="table-wrap"><table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Gold retrieval cases</td><td>105</td></tr>
+<tr><td>Phase 5 candidates</td><td>9</td></tr>
+<tr><td>Best overall variant</td><td><code>bm25_baseline</code></td></tr>
+<tr><td>Best candidate variant</td><td><code>bm25_graph_validity_combo</code></td></tr>
+<tr><td>Phase 5 gate passed</td><td><code>False</code></td></tr>
+<tr><td>Full tests</td><td><code>103 passed</code></td></tr>
+</table></div>
+<p>Candidate subset:</p>
+<div class="table-wrap"><table>
+<tr><th>Variant</th><th>All R@10</th><th>Chunk R@10</th><th>Doc R@10</th><th>MRR@10</th></tr>
+<tr><td><code>bm25_baseline</code></td><td>0.000</td><td>0.000</td><td>0.667</td><td>0.000</td></tr>
+<tr><td><code>bm25_graph_validity_combo</code></td><td>0.111</td><td>0.148</td><td>0.833</td><td>0.123</td></tr>
+</table></div>
+<p>Overall regression:</p>
+<div class="table-wrap"><table>
+<tr><th>Variant</th><th>All R@10</th><th>Chunk R@10</th><th>Doc R@10</th><th>MRR@10</th></tr>
+<tr><td><code>bm25_baseline</code></td><td>0.743</td><td>0.802</td><td>0.933</td><td>0.622</td></tr>
+<tr><td><code>bm25_graph_validity_combo</code></td><td>0.343</td><td>0.384</td><td>0.881</td><td>0.283</td></tr>
+</table></div>
+<p>Decision:</p>
+<ul><li>Phase 5 lightweight graph/validity has useful signal on candidate subset but causes unacceptable full-set regression.</li><li>Do not promote Phase 5 variant.</li><li>Keep <code>bm25_baseline</code>.</li><li>Future Phase 5 iteration should constrain expansion to query types with high confidence or use route-gated graph expansion, then rerun full Gold v2.</li></ul>
+<h2 id="13-sau-phase-5">13. Sau Phase 5</h2>
+<p>Neu Phase 5 cai thien ro:</p>
+<p>1. Tao task production rieng neu can noi graph/validity layer vao runtime. 2. Sau do xu ly 6 case Phase 4 rerank targeted. 3. Rerun Phase 6 answer eval.</p>
+<p>Neu Phase 5 khong cai thien:</p>
+<p>1. Quay lai xem query rewriting/context packing. 2. Chi thu GraphRAG/LightRAG/external graph neu lightweight layer that bai co ly do ro. 3. Khong sang Phase 7 neu retrieval/context van la blocker chinh.</p>
+</article></main>
+  </div>
+</body>
+</html>

@@ -49,3 +49,33 @@ Phase 6.5 status:
 - Report directory: `data/laws/eval/research/gold_v2_answer_phase6_triage/`
 
 Next recommended step in the overall plan after Phase 6.5: prioritize Phase 5 graph/validity. Do not move directly to Phase 7 until Phase 5, Phase 4 rerank, context/prompt, and evaluator/Gold review backlogs are accepted or scheduled.
+
+Phase 5 status:
+
+- Status: `phase5_graph_validity_not_promoted`
+- Implemented at: `2026-06-26`
+- Harness: `research/phase5_graph_validity.py`
+- Helper: `research/graph_validity.py`
+- Gold retrieval cases: `105`
+- Phase 5 candidate cases: `9`
+- Best candidate variant: `bm25_graph_validity_combo`
+- Candidate subset improved: `true`
+- Full-set gate passed: `false`
+- Decision: keep `bm25_baseline`; do not change production/default retrieval.
+- Report directory: `data/laws/eval/research/gold_v2_phase5_graph_validity/`
+
+Phase 4 targeted status:
+
+- Status: `phase4_targeted_rerank_not_promoted`
+- Implemented at: `2026-06-26`
+- Harness: `research/phase4_targeted_rerank.py`
+- Gold retrieval cases: `105`
+- Phase 4 candidate cases: `6`
+- Best candidate variant: `phrase_overlap_rerank`
+- Candidate subset improved: `true`
+- Full-set gate passed: `false`
+- Decision: keep `bm25_baseline`; do not change production/default retrieval.
+- Report directory: `data/laws/eval/research/gold_v2_phase4_targeted_rerank/`
+- Full tests after Phase 4/5: `103 passed`
+
+Next recommended step in the overall plan after Phase 4/5 research: do not promote retrieval variants. Work remaining backlogs are context/prompt formatting (`11` cases) and evaluator/Gold review (`7` cases), or design a route-gated graph/rerank experiment with a no-regression full Gold v2 gate before Phase 7.

@@ -1,0 +1,153 @@
+version: "1.0"
+phase: "6.6"
+name: "context_prompt_and_evaluator_cleanup"
+fail_closed: true
+date: "2026-06-26"
+decision:
+  next_phase: "phase_6_6"
+  hold_phase_7: true
+  reason: "Clean internal answer-eval failures before source verification/cache work."
+inputs:
+  gold:
+    - "evals/gold/dev.yaml"
+    - "evals/gold/validation.yaml"
+    - "evals/gold/test.yaml"
+  baseline_responses: "data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl"
+  baseline_answer_eval: "data/laws/eval/research/gold_v2_answer_phase6/answer_eval_report.json"
+  phase6_5_triage: "data/laws/eval/research/gold_v2_answer_phase6_triage/triage_report.json"
+  context_prompt_candidates: "data/laws/eval/research/gold_v2_answer_phase6_triage/context_prompt_candidates.md"
+  evaluator_review_candidates: "data/laws/eval/research/gold_v2_answer_phase6_triage/evaluator_review.md"
+  chunks: "data/laws/chunks/corpus_v1_chunks.jsonl"
+outputs:
+  out_dir: "data/laws/eval/research/gold_v2_answer_phase6_6"
+  context_prompt_audit_md: "data/laws/eval/research/gold_v2_answer_phase6_6/context_prompt_audit.md"
+  context_prompt_audit_json: "data/laws/eval/research/gold_v2_answer_phase6_6/context_prompt_audit.json"
+  evaluator_gold_review_md: "data/laws/eval/research/gold_v2_answer_phase6_6/evaluator_gold_review.md"
+  evaluator_gold_review_yaml: "data/laws/eval/research/gold_v2_answer_phase6_6/evaluator_gold_review.yaml"
+  responses: "data/laws/eval/research/gold_v2_answer_phase6_6/responses.jsonl"
+  answer_eval_report: "data/laws/eval/research/gold_v2_answer_phase6_6/answer_eval_report.json"
+  triage_rerun_dir: "data/laws/eval/research/gold_v2_answer_phase6_6/triage_rerun"
+candidate_sets:
+  context_prompt:
+    expected_count: 11
+    cases:
+      - "gqv2_mh_license_points_auto_restore_12_months"
+      - "gqv2_mh_motorbike_emission_over_5_years"
+      - "gqv2_mh_tt79_transition_special_machinery_registration"
+      - "gqv2_new_dev_017_old_road_law_expiry"
+      - "gqv2_val_034_old_b1_transition_exchange"
+      - "gqv2_val_035_online_registration_vehicle_check"
+      - "gqv2_val_037_alcohol_car_penalty_levels"
+      - "gqv2_val_039_effective_dates_law_exception"
+      - "gqv2_val_040_rental_driver_license_requirements"
+      - "gqv2_val_045_clean_vehicle_inspection_transition"
+      - "gqv2_val_047_old_training_transition"
+  evaluator_gold_review:
+    expected_count: 7
+    cases:
+      - "gqv2_ret_tt79_online_new_vehicle_registration"
+      - "gqv2_rag_tt79_online_registration_no_vehicle_check"
+      - "gqv2_rag_tt65_car_restore_points"
+      - "gqv2_new_dev_004_tt79_repeals_tt28_article2"
+      - "gqv2_slot_051"
+      - "gqv2_slot_069"
+      - "gqv2_slot_070"
+states:
+  planned:
+    next:
+      - "baseline_frozen"
+  baseline_frozen:
+    required_artifacts:
+      - "responses.baseline-check.jsonl"
+      - "answer_eval_report.baseline-check.json"
+    next:
+      - "context_prompt_audited"
+      - "evaluator_reviewed"
+  context_prompt_audited:
+    required_count: 11
+    allowed_root_causes:
+      - "support_mapping_gap"
+      - "citation_selection_gap"
+      - "context_packing_gap"
+      - "partial_top10_support"
+      - "over_refusal_due_to_fact_mapping"
+      - "reclassify_phase4"
+      - "reclassify_phase5"
+    next:
+      - "context_prompt_fixed"
+  context_prompt_fixed:
+    requires_tests: true
+    next:
+      - "full_answer_eval_rerun"
+  evaluator_reviewed:
+    required_count: 7
+    allowed_outcomes:
+      - "real_forbidden_claim"
+      - "negation_false_positive"
+      - "scope_false_positive"
+      - "gold_review_required"
+      - "accepted_evaluator_artifact"
+    next:
+      - "evaluator_fixed_or_accepted"
+  evaluator_fixed_or_accepted:
+    requires_tests: true
+    requires_artifact_for_gold_change: true
+    next:
+      - "full_answer_eval_rerun"
+  full_answer_eval_rerun:
+    commands:
+      - "py -3 -m research.answer_generation --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --variant deterministic_context_baseline --out data/laws/eval/research/gold_v2_answer_phase6_6/responses.jsonl"
+      - "py -3 -m research.answer_eval --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --responses data/laws/eval/research/gold_v2_answer_phase6_6/responses.jsonl --out data/laws/eval/research/gold_v2_answer_phase6_6/answer_eval_report.json"
+    required_metrics:
+      missing_responses: 0
+    next:
+      - "phase6_5_rerun"
+  phase6_5_rerun:
+    commands:
+      - "py -3 -m research.answer_failure_triage --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --report data/laws/eval/research/gold_v2_answer_phase6_6/answer_eval_report.json --chunks data/laws/chunks/corpus_v1_chunks.jsonl --out-dir data/laws/eval/research/gold_v2_answer_phase6_6/triage_rerun --top-k 10 --rank-depth 50"
+    next:
+      - "decision_written"
+  decision_written:
+    required_artifacts:
+      - "decision.md"
+    next:
+      - "phase7_ready"
+      - "phase4_backlog"
+      - "phase5_backlog"
+      - "phase6_continue"
+gates:
+  baseline_safety:
+    must_not_overwrite:
+      - "data/laws/eval/research/gold_v2_answer_phase6"
+      - "data/laws/eval/research/gold_v2_answer_phase6_triage"
+  context_audit_complete:
+    required_context_prompt_cases: 11
+  evaluator_review_complete:
+    required_evaluator_review_cases: 7
+  no_silent_gold_edits:
+    gold_paths:
+      - "evals/gold/dev.yaml"
+      - "evals/gold/validation.yaml"
+      - "evals/gold/test.yaml"
+    required_review_artifact_for_changes: true
+  no_precision_regression:
+    metrics:
+      - "citation_precision"
+      - "real_forbidden_claim_detection"
+  tests:
+    focused:
+      - "py -3 -m pytest tests/test_answer_generation.py tests/test_answer_failure_triage.py tests/test_gold_v2.py -q"
+    full:
+      - "py -3 -m pytest -q"
+done_criteria:
+  - "11 context/prompt candidates audited and fixed or reclassified."
+  - "7 evaluator/Gold candidates reviewed and fixed, accepted, or moved to approved review backlog."
+  - "Full 120-case answer generation and answer eval rerun."
+  - "Phase 6.5 triage rerun after cleanup."
+  - "Decision note explicitly states whether Phase 7 is ready."
+prohibitions:
+  - "Do not promote retrieval based on subset-only improvement."
+  - "Do not silently edit Gold files."
+  - "Do not cite chunks outside retrieved context."
+  - "Do not weaken forbidden-claim matching without regression tests."
+  - "Do not start Phase 7 before Phase 6.5 rerun."
