@@ -1,0 +1,67 @@
+{
+  "answerable": 40,
+  "by_category": {
+    "driver_license": 1,
+    "inspection": 3,
+    "license_points_recovery": 8,
+    "road_infrastructure": 6,
+    "sanctions": 6,
+    "traffic_rules": 4,
+    "validity_action_required": 1,
+    "validity_effective_date": 2,
+    "validity_license": 1,
+    "validity_repeal": 1,
+    "validity_replacement": 1,
+    "validity_transition": 3,
+    "vehicle_registration": 6
+  },
+  "by_dataset": {
+    "multihop-gold-set": 8,
+    "rag-answer-gold-set": 11,
+    "retrieval-gold-set": 16,
+    "validity-gold-set": 8
+  },
+  "by_difficulty": {
+    "easy": 10,
+    "hard": 13,
+    "medium": 20
+  },
+  "exact_duplicate_questions": {},
+  "legacy_entries": 43,
+  "potential_same_source_intents": [
+    [
+      "ret_tt79_online_new_vehicle_registration",
+      "rag_tt79_online_registration_no_vehicle_check"
+    ],
+    [
+      "ret_tt65_motorbike_restore_points",
+      "rag_tt65_motorbike_restore_points"
+    ],
+    [
+      "ret_tt65_car_restore_points",
+      "rag_tt65_car_restore_points"
+    ],
+    [
+      "ret_nd168_alcohol_over_80",
+      "rag_nd168_alcohol_over_80_penalty"
+    ],
+    [
+      "ret_nd168_speed_20_to_35",
+      "rag_nd168_speed_20_to_35_penalty"
+    ],
+    [
+      "ret_tt47_motorbike_emission_over_5_years",
+      "rag_tt47_motorbike_emission_over_5_years"
+    ],
+    [
+      "ret_law_ttatgtdb_stop_vehicle_definition",
+      "rag_law_ttatgtdb_stop_vehicle_definition"
+    ],
+    [
+      "ret_law_duongbo_road_components",
+      "rag_law_duongbo_road_components"
+    ]
+  ],
+  "retrieval_eligible": 40,
+  "unanswerable": 3
+}

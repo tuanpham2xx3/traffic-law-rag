@@ -1,4 +1,4 @@
-from research.phase4_retrieval import ChunkGraph, dedupe_candidates, heuristic_rerank_score, rerank_candidates
+from research.phase4_retrieval import ChunkGraph, build_variants, dedupe_candidates, heuristic_rerank_score, rerank_candidates
 from research.validity_metadata import apply_validity_metadata, load_validity_metadata
 
 
@@ -83,3 +83,7 @@ def test_validity_metadata_improves_action_required_score():
     )
     assert score > 2.0
 
+
+def test_phase4_always_includes_plain_and_safe_bm25_baselines():
+    variants = build_variants(include_e5=False)
+    assert variants[:2] == ["bm25_baseline", "bm25_safe_router"]

@@ -1,0 +1,59 @@
+schema_version: "1.0"
+review_batch: legacy-final-independent-a4
+reviewed_at: "2026-06-24"
+reviewer: agent-a4-legacy-final
+role: source_verifier
+scope:
+  correction_file: evals/gold/reviews/legacy-remaining-corrections.yaml
+  merged_dataset: evals/gold/dev.yaml
+  corpus: data/laws/chunks/corpus_v1_chunks.jsonl
+  checks: [exact_facts, exact_chunks, document_scope, validity, expected_citations]
+summary:
+  total: 21
+  passed: 15
+  changes_requested: 6
+records:
+  - {case_id: gqv2_rag_nd168_speed_20_to_35_penalty, verdict: passed, issues: []}
+  - {case_id: gqv2_rag_tt47_motorbike_emission_over_5_years, verdict: passed, issues: []}
+  - {case_id: gqv2_rag_law_ttatgtdb_stop_vehicle_definition, verdict: passed, issues: []}
+  - {case_id: gqv2_rag_law_duongbo_road_components, verdict: passed, issues: []}
+  - case_id: gqv2_rag_unanswerable_vehicle_insurance
+    verdict: passed
+    issues: []
+    note: "Ba refusal-evidence chunk exact-support ba nhóm phương tiện và hai khung tiền khác nhau; việc từ chối chọn một mức duy nhất khi thiếu loại xe là đúng."
+  - {case_id: gqv2_val_tt65_effective_from_2025, verdict: passed, issues: []}
+  - {case_id: gqv2_val_tt79_effective_from_2025, verdict: passed, issues: []}
+  - {case_id: gqv2_val_tt79_repeals_tt24_with_exception, verdict: passed, issues: []}
+  - {case_id: gqv2_val_tt47_replaces_tt16_from_2025, verdict: passed, issues: []}
+  - case_id: gqv2_val_tt79_old_machine_registration_until_2026
+    verdict: changes_requested
+    issues:
+      - "Khoản 7 Điều 39 quy định từ 01/01/2027 phải sử dụng chứng nhận đăng ký xe và biển số xe 'theo quy định tại Thông tư này'. Expected answer/fact đổi thành 'theo mẫu của Thông tư 79', thu hẹp nghĩa vụ và không được exact-support bởi chunk. Cần giữ nguyên cách diễn đạt 'theo quy định'."
+  - {case_id: gqv2_val_tt79_old_registration_forms_until_2025, verdict: passed, issues: []}
+  - case_id: gqv2_val_driver_license_expired_not_effective
+    verdict: changes_requested
+    issues:
+      - "Nội dung question/answer khớp Điều 89 khoản 2 điểm c, nhưng required_facts bị lỗi YAML: dấu phẩy trong flow mapping làm fact bị tách thành key text='A3 cũ chưa đổi tiếp tục dùng cho mô tô ba bánh' và key null 'xe thuộc phạm vi A1 cũ và xe tương tự.'. Evaluator không nhận được fact hoàn chỉnh; cần quote toàn bộ text thành một scalar."
+  - case_id: gqv2_val_vehicle_registration_expired_exchange
+    verdict: changes_requested
+    issues:
+      - "Required fact thứ hai bị lỗi YAML do dấu phẩy không được quote: text chỉ còn 'Quá 05 năm số biển bị thu hồi và nhập kho', phần ngoại lệ xe gắn biển trúng đấu giá trở thành key null. Cần quote lại scalar để exact fact bao gồm ngoại lệ mà answer và chunk đều nêu."
+  - case_id: gqv2_mh_license_points_restore_motorbike
+    verdict: changes_requested
+    issues:
+      - "Cả hai required_facts bị lỗi YAML flow mapping: text bị cắt tại dấu phẩy đầu tiên, còn số câu, ngưỡng điểm và điều kiện điểm liệt trở thành key null. Chunk 0022/0027 hỗ trợ answer, nhưng fact hiện tại không biểu diễn đủ nội dung cần chấm; cần quote hoặc dùng block scalar."
+  - case_id: gqv2_mh_license_points_restore_car
+    verdict: changes_requested
+    issues:
+      - "Relevant chunks/citations bị lệch một điểm: chunk diem_c::0024 thực tế là bài hạng B (20 phút, 30 câu, 27/30), còn diem_d::0025 là bài hạng C1 (22 phút, 35 câu, 32/35). Hạng C phải trỏ diem_dd::0026 (24 phút, 40 câu, 36/40). Answer hiện không được hai citation đã khai báo hỗ trợ."
+      - "Hai required_facts cũng bị lỗi YAML do dấu phẩy không quote, làm phần số câu/ngưỡng/điểm liệt thành các key null."
+  - {case_id: gqv2_mh_license_points_auto_restore_12_months, verdict: passed, issues: []}
+  - {case_id: gqv2_mh_online_new_vehicle_registration_conditions, verdict: passed, issues: []}
+  - {case_id: gqv2_mh_vehicle_registration_expired_exchange, verdict: passed, issues: []}
+  - {case_id: gqv2_mh_motorbike_emission_over_5_years, verdict: passed, issues: []}
+  - case_id: gqv2_mh_road_damage_and_maintenance_actions
+    verdict: changes_requested
+    issues:
+      - "Cả hai required_facts bị lỗi YAML do dấu phẩy không quote, khiến text bị cắt và các thành phần còn lại trở thành key null."
+      - "ND-165-2024::dieu_20::khoan_1::diem_a::0156 exact-support kiểm tra, bảo dưỡng, sửa chữa định kỳ/đột xuất, kiểm định chất lượng, quan trắc và đánh giá an toàn; nó không nêu cụm 'các công việc cần thiết khác' trong expected answer/fact. Cần bỏ cụm này hoặc dẫn thêm nguồn exact."
+  - {case_id: gqv2_mh_tt79_transition_special_machinery_registration, verdict: passed, issues: []}

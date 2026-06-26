@@ -44,11 +44,13 @@ from research.validity_metadata import DEFAULT_VALIDITY_METADATA_PATH, apply_val
 
 
 DEFAULT_VARIANTS = [
+    "bm25_baseline",
     "bm25_safe_router",
     "rerank_bm25_safe_top50",
     "rerank_bm25_safe_full_top50",
     "graph_bm25_safe_full_top20",
 ]
+BM25_BASELINE = Variant("bm25_baseline")
 BM25_SAFE_ROUTER = Variant("bm25_safe_router", safe_router=True)
 
 
@@ -248,6 +250,8 @@ def run_phase4_variant(
     config: Phase4Config,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     query = case["query"]
+    if variant_name == "bm25_baseline":
+        return search_variant(bm25_index, query, BM25_BASELINE, top_k=config.top_k)
     if variant_name == "bm25_safe_router":
         return search_variant(bm25_index, query, BM25_SAFE_ROUTER, top_k=config.top_k)
 
@@ -341,12 +345,14 @@ def run_ablation(
             by_category[variant_name][category] = summarize_results([row for row in rows if row["category"] == category])
 
     best_variant = choose_best_variant(summary)
-    phase4_candidates = [name for name in variants if name != "bm25_safe_router"]
+    baseline_variants = [name for name in ("bm25_baseline", "bm25_safe_router") if name in summary]
+    true_baseline_variant = choose_best_variant({name: summary[name] for name in baseline_variants})
+    phase4_candidates = [name for name in variants if name not in baseline_variants]
     best_phase4_candidate = choose_best_variant({name: summary[name] for name in phase4_candidates})
-    baseline = summary["bm25_safe_router"]
+    baseline = summary[true_baseline_variant]
     candidate = summary[best_phase4_candidate]
     gate = {
-        "baseline_variant": "bm25_safe_router",
+        "baseline_variant": true_baseline_variant,
         "candidate_variant": best_phase4_candidate,
         "passes_all_recall_gate": candidate["all_recall_at_10"] > baseline["all_recall_at_10"],
         "passes_chunk_recall_gate": candidate["mean_relevant_chunk_recall_at_10"] > baseline["mean_relevant_chunk_recall_at_10"],
@@ -455,7 +461,7 @@ def write_summary(path: Path, report: dict[str, Any]) -> None:
             "",
             "## Decision",
             "",
-            "- Keep `bm25_safe_router` as default unless `phase4_passed` is true.",
+            f"- Keep `{report['gate']['baseline_variant']}` as the evaluated baseline unless `phase4_passed` is true.",
             "- Treat reranker/graph variants as research candidates until they pass the gate and have regression tests.",
         ]
     )

@@ -33,14 +33,14 @@ py -3 -m pytest -q
 
 ## Trạng thái kỹ thuật hiện tại
 
-Tính đến 2026-06-04:
+Tính đến 2026-06-24:
 
-- Default retriever vẫn là `bm25_safe_router`.
+- Production/default retriever lịch sử vẫn là `bm25_safe_router`, nhưng Gold v2 cho thấy `bm25_baseline` có retrieval metric tốt hơn; cần change riêng nếu chuyển default.
 - E5-base đã chạy được trực tiếp trong repo và có cache local, nhưng dense/hybrid E5 chưa đủ để đổi default.
 - Phase 4 reranker/graph đã có script research tại `research/phase4_retrieval.py`.
-- Phase 4 đã pass gate trên 40 case hiện tại; best candidate là `graph_bm25_e5_safe_full_top20`.
+- Phase 4 từng pass gate trên 40 case; trên Gold v2, best candidate `graph_bm25_e5_safe_full_top20` không vượt true baseline `bm25_baseline`.
 - Candidate thực dụng hơn về latency là `rerank_bm25_safe_top50`.
-- Gold set mở rộng chưa triển khai; người dùng sẽ nghiên cứu và bổ sung sau cùng.
+- Gold v2 đã có 120 intent source-verified (70 Dev / 20 Validation / 30 Test), còn chờ Human Approval để thành bản final.
 
 ## Lệnh tham chiếu nhanh
 

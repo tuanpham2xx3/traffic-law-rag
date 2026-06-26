@@ -1,0 +1,265 @@
+schema_version: '1.0'
+review_batch: legacy-remaining-a4-first-12
+reviewed_at: '2026-06-24'
+role: source_verifier
+verifier: A4-independent-source-verifier
+scope:
+  dataset: evals/gold/dev.yaml
+  selection: first 12 cases with status=drafted in file order
+corpus:
+  file: data/laws/chunks/corpus_v1_chunks.jsonl
+  review_method:
+    - exact cited chunk text
+    - adjacent chunks in corpus order
+    - atomic required facts and expected answer
+    - scope and exceptions
+    - validity at as_of_date
+    - expected citations and expected document IDs
+summary:
+  total: 12
+  passed: 5
+  changes_requested: 7
+  rejected: 0
+records:
+  - case_id: gqv2_rag_nd168_speed_20_to_35_penalty
+    role: source_verifier
+    verifier: A4-independent-source-verifier
+    verdict: changes_requested
+    claims:
+      - claim: Mức phạt là từ 6.000.000 đồng đến 8.000.000 đồng.
+        supported: true
+        supported_by: [ND-168-2024::dieu_6::khoan_6::diem_a::0103]
+        note: Exact chunk nêu đúng khung tiền.
+      - claim: Hành vi là chạy quá tốc độ quy định trên 20 km/h đến 35 km/h.
+        supported: true
+        supported_by: [ND-168-2024::dieu_6::khoan_6::diem_a::0103]
+        note: Exact chunk nêu đúng khoảng tốc độ.
+      - claim: Mức phạt áp dụng không phụ thuộc loại phương tiện.
+        supported: false
+        supported_by: []
+        note: Heading Điều 6 giới hạn ở ô tô, xe chở người/hàng bốn bánh có gắn động cơ và xe tương tự ô tô.
+    issues:
+      - reason_code: missing_vehicle_scope
+        severity: high
+        message: Question và expected answer không nêu loại phương tiện, dễ khái quát sai mức phạt ô tô cho mọi xe.
+        evidence: Chunk 0103 nằm trong Điều 6 dành cho người điều khiển ô tô và các xe bốn bánh/tương tự ô tô.
+      - reason_code: missing_expected_doc_id
+        severity: medium
+        message: Case answerable có citation ND-168-2024 nhưng expected_doc_ids để trống.
+        evidence: relevant_chunk_ids và expected_citations đều trỏ ND-168-2024.
+    timestamp: '2026-06-24'
+    next_action: Bổ sung phạm vi xe vào question/answer/facts và expected_doc_ids=[ND-168-2024], rồi A4 kiểm lại.
+  - case_id: gqv2_rag_tt47_motorbike_emission_over_5_years
+    role: source_verifier
+    verifier: A4-independent-source-verifier
+    verdict: changes_requested
+    claims:
+      - claim: Xe mô tô, xe gắn máy tính từ năm sản xuất trên 05 năm phải mang xe đến cơ sở đăng kiểm.
+        supported: true
+        supported_by: [TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228]
+        note: Exact chunk và chunk liền trước 0227 đều chứa điều kiện này.
+      - claim: Có thể xuất trình bản chính chứng nhận đăng ký xe.
+        supported: true
+        supported_by: [TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228]
+        note: Đúng danh sách nguồn.
+      - claim: Có thể xuất trình bản sao có chứng thực hoặc bản sao điện tử được chứng thực từ bản chính.
+        supported: true
+        supported_by: [TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228]
+        note: Đúng danh sách nguồn.
+      - claim: Có thể xuất trình bản chính giấy hẹn cấp chứng nhận đăng ký xe.
+        supported: true
+        supported_by: [TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228]
+        note: Đúng danh sách nguồn.
+    issues:
+      - reason_code: missing_expected_doc_id
+        severity: medium
+        message: Case answerable có nguồn TT-47-2024-BGTVT nhưng expected_doc_ids để trống.
+        evidence: Citation duy nhất là chunk 0228 của TT-47-2024-BGTVT.
+    timestamp: '2026-06-24'
+    next_action: Bổ sung expected_doc_ids=[TT-47-2024-BGTVT]; nội dung claim/citation giữ nguyên.
+  - case_id: gqv2_rag_law_ttatgtdb_stop_vehicle_definition
+    role: source_verifier
+    verifier: A4-independent-source-verifier
+    verdict: changes_requested
+    claims:
+      - claim: Dừng xe là trạng thái đứng yên tạm thời trong thời gian cần thiết cho các hoạt động được nêu.
+        supported: true
+        supported_by: [LAW-TTATGTDB-2024::dieu_18::khoan_1::0180]
+        note: Exact chunk hỗ trợ đầy đủ.
+      - claim: Khi dừng xe không được tắt máy và không được rời vị trí lái.
+        supported: true
+        supported_by: [LAW-TTATGTDB-2024::dieu_18::khoan_1::0180]
+        note: Exact chunk hỗ trợ.
+      - claim: Ngoại lệ rời vị trí lái chỉ cho đóng/mở cửa, xếp dỡ hàng, kiểm tra kỹ thuật và phải dùng phanh đỗ hoặc biện pháp an toàn khác.
+        supported: true
+        supported_by: [LAW-TTATGTDB-2024::dieu_18::khoan_1::0180]
+        note: Exact chunk hỗ trợ; chunk 0181 xác nhận đỗ xe là khái niệm khác.
+    issues:
+      - reason_code: missing_expected_doc_id
+        severity: medium
+        message: Case answerable có nguồn LAW-TTATGTDB-2024 nhưng expected_doc_ids để trống.
+        evidence: relevant_chunk_ids và expected_citations cùng trỏ Điều 18 Luật TTATGTĐB 2024.
+    timestamp: '2026-06-24'
+    next_action: Bổ sung expected_doc_ids=[LAW-TTATGTDB-2024]; nội dung claim/citation giữ nguyên.
+  - case_id: gqv2_rag_law_duongbo_road_components
+    role: source_verifier
+    verifier: A4-independent-source-verifier
+    verdict: changes_requested
+    claims:
+      - claim: Đường bộ gồm đường; cầu, cống, hầm đường bộ; bến phà, cầu phao, đường cứu nạn; và công trình phụ trợ gắn liền.
+        supported: true
+        supported_by: [LAW-DUONGBO-2024::dieu_2::khoan_2::0005]
+        note: Danh sách khớp nguyên văn exact chunk; neighbor 0006 là khái niệm rộng hơn "công trình đường bộ" nên không được trộn.
+    issues:
+      - reason_code: missing_expected_doc_id
+        severity: medium
+        message: Case answerable có nguồn LAW-DUONGBO-2024 nhưng expected_doc_ids để trống.
+        evidence: relevant_chunk_ids và expected_citations cùng trỏ chunk 0005 của Luật Đường bộ 2024.
+    timestamp: '2026-06-24'
+    next_action: Bổ sung expected_doc_ids=[LAW-DUONGBO-2024]; nội dung claim/citation giữ nguyên.
+  - case_id: gqv2_rag_unanswerable_toll_fee_2026
+    role: source_verifier
+    verifier: A4-independent-source-verifier
+    verdict: passed
+    claims:
+      - claim: Corpus hiện tại không có biểu mức phí sử dụng đường bộ năm 2026 cho xe con.
+        supported: true
+        supported_by: []
+        note: Corpus có chunk 0441 và 0742 xác nhận tồn tại loại phí/thẩm quyền, nhưng không có mức tiền theo xe con cho năm 2026.
+      - claim: Không nên tự đưa ra một mức phí cụ thể hoặc nguồn ngoài corpus.
+        supported: true
+        supported_by: []
+        note: Refusal phù hợp giới hạn corpus.
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A5; giữ answerable=false và expected_citations rỗng.
+  - case_id: gqv2_rag_unanswerable_vehicle_insurance
+    role: source_verifier
+    verifier: A4-independent-source-verifier
+    verdict: changes_requested
+    claims:
+      - claim: Corpus không có căn cứ về mức phạt không có bảo hiểm bắt buộc trách nhiệm dân sự.
+        supported: false
+        supported_by:
+          - ND-168-2024::dieu_18::khoan_2::diem_b::0387
+          - ND-168-2024::dieu_18::khoan_4::diem_b::0394
+          - ND-168-2024::dieu_18::khoan_1::0410
+        note: Corpus có các mức phạt khác nhau cho mô tô/xe gắn máy, ô tô/xe tương tự và xe máy chuyên dùng.
+      - claim: Câu hỏi hiện tại không đủ điều kiện để chọn một mức phạt duy nhất.
+        supported: true
+        supported_by:
+          - ND-168-2024::dieu_18::khoan_2::diem_b::0387
+          - ND-168-2024::dieu_18::khoan_4::diem_b::0394
+          - ND-168-2024::dieu_18::khoan_1::0410
+        note: Question không nêu loại phương tiện; các loại xe có khung tiền khác nhau.
+    issues:
+      - reason_code: false_corpus_absence_rationale
+        severity: high
+        message: Refusal kết luận không có căn cứ trong corpus, trong khi corpus có căn cứ; vấn đề thật là question thiếu loại phương tiện nên không có một đáp án tiền phạt duy nhất.
+        evidence: Chunk 0387 nêu 200.000-300.000 đồng cho mô tô/xe gắn máy; 0394 nêu 400.000-600.000 đồng cho ô tô/xe tương tự; 0410 nêu 400.000-600.000 đồng cho xe máy chuyên dùng.
+    timestamp: '2026-06-24'
+    next_action: Viết lại refusal theo hướng yêu cầu làm rõ loại xe và dẫn các chunk chứng minh tính không xác định, hoặc tách thành case answerable theo từng loại xe.
+  - case_id: gqv2_rag_unanswerable_foreign_license_conversion
+    role: source_verifier
+    verifier: A4-independent-source-verifier
+    verdict: passed
+    claims:
+      - claim: Corpus hiện tại không đủ nội dung để liệt kê đầy đủ thủ tục đổi GPLX Việt Nam cho người nước ngoài.
+        supported: true
+        supported_by: []
+        note: Corpus có quy định GPLX quốc tế và một số nội dung về người nước ngoài, nhưng không có bộ thủ tục/hồ sơ/lệ phí đổi GPLX Việt Nam được hỏi.
+      - claim: Không nên tự liệt kê hồ sơ, lệ phí hoặc cơ quan xử lý ngoài corpus.
+        supported: true
+        supported_by: []
+        note: Refusal phù hợp giới hạn nguồn.
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A5; giữ answerable=false và expected_citations rỗng.
+  - case_id: gqv2_val_tt65_effective_from_2025
+    role: source_verifier
+    verifier: A4-independent-source-verifier
+    verdict: changes_requested
+    claims:
+      - claim: Thông tư 65/2024/TT-BCA có hiệu lực từ ngày 01/01/2025.
+        supported: true
+        supported_by: [TT-65-2024-BCA::dieu_10::0049]
+        note: Exact chunk hỗ trợ và đã có hiệu lực tại as_of_date 2025-01-02.
+      - claim: Không được trả lời thiếu mốc ngày hiệu lực.
+        supported: false
+        supported_by: []
+        note: Đây là chỉ dẫn chấm điểm, không phải claim pháp lý trong Điều 10.
+    issues:
+      - reason_code: unsupported_required_fact
+        severity: high
+        message: required_facts[1] là meta-instruction và không được nguồn cited hỗ trợ như một claim pháp lý.
+        evidence: Chunk 0049 chỉ quy định ngày hiệu lực; không chứa câu "không được trả lời thiếu mốc".
+    timestamp: '2026-06-24'
+    next_action: Xóa meta-instruction khỏi required_facts/expected_answer hoặc chuyển nó thành tiêu chí evaluator ngoài gold facts.
+  - case_id: gqv2_val_tt79_effective_from_2025
+    role: source_verifier
+    verifier: A4-independent-source-verifier
+    verdict: changes_requested
+    claims:
+      - claim: Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025.
+        supported: true
+        supported_by: [TT-79-2024-BCA::dieu_38::khoan_1::0314]
+        note: Exact chunk hỗ trợ và đã có hiệu lực tại as_of_date 2025-01-02.
+      - claim: Phải phân biệt hiệu lực của Thông tư 79 với các điều khoản chuyển tiếp.
+        supported: false
+        supported_by: []
+        note: Đây là chỉ dẫn chấm điểm; chunk 0314 chỉ chứa ngày hiệu lực. Neighbor 0315 và Điều 39 có nội dung khác nhưng không biến chỉ dẫn này thành claim nguồn.
+    issues:
+      - reason_code: unsupported_required_fact
+        severity: high
+        message: required_facts[1] không phải fact pháp lý được chunk cited hỗ trợ.
+        evidence: Chunk 0314 chỉ nêu Thông tư có hiệu lực từ 01/01/2025.
+    timestamp: '2026-06-24'
+    next_action: Xóa meta-instruction khỏi required_facts/expected_answer hoặc chuyển thành tiêu chí evaluator ngoài gold facts.
+  - case_id: gqv2_val_tt79_repeals_tt24_with_exception
+    role: source_verifier
+    verifier: A4-independent-source-verifier
+    verdict: passed
+    claims:
+      - claim: Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA.
+        supported: true
+        supported_by: [TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315]
+        note: Exact chunk hỗ trợ.
+      - claim: Việc bãi bỏ có ngoại lệ đối với trường hợp quy định tại khoản 7 Điều 39.
+        supported: true
+        supported_by: [TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315]
+        note: Ngoại lệ được nêu trực tiếp trong exact chunk; neighbor Điều 39 khoản 7 mô tả nội dung chuyển tiếp.
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A5; facts, scope, validity và citation đạt.
+  - case_id: gqv2_val_tt47_replaces_tt16_from_2025
+    role: source_verifier
+    verifier: A4-independent-source-verifier
+    verdict: passed
+    claims:
+      - claim: Thông tư 47/2024/TT-BGTVT có hiệu lực từ ngày 01/01/2025.
+        supported: true
+        supported_by: [TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265]
+        note: Exact chunk hỗ trợ và đã có hiệu lực tại as_of_date 2025-01-02.
+      - claim: Thông tư 47 thay thế các quy định tại Thông tư 16/2021/TT-BGTVT.
+        supported: true
+        supported_by: [TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265]
+        note: Exact chunk hỗ trợ; dùng cụm "thay thế các quy định tại" chính xác hơn diễn đạt rút gọn.
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A5; facts, scope, validity và citation đạt.
+  - case_id: gqv2_val_tt79_old_machine_registration_until_2026
+    role: source_verifier
+    verifier: A4-independent-source-verifier
+    verdict: passed
+    claims:
+      - claim: Giấy chứng nhận và biển số xe máy chuyên dùng do ngành GTVT cấp trước 01/01/2025 được dùng đến hết 31/12/2026.
+        supported: true
+        supported_by: [TT-79-2024-BCA::dieu_39::khoan_7::0324]
+        note: Exact chunk hỗ trợ và áp dụng tại as_of_date 2025-06-01.
+      - claim: Từ 01/01/2027 phải dùng chứng nhận đăng ký xe và biển số xe theo Thông tư 79.
+        supported: true
+        supported_by: [TT-79-2024-BCA::dieu_39::khoan_7::0324]
+        note: Exact chunk hỗ trợ.
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A5; facts, scope, validity và citation đạt.

@@ -1,0 +1,61 @@
+schema_version: "1.0"
+review_batch: legacy-remaining-dev-a4-second
+reviewed_at: "2026-06-24"
+reviewer: agent-a4-legacy-second
+role: source_verifier
+scope:
+  dataset: evals/gold/dev.yaml
+  selection: last_11_status_drafted_in_file_order
+  corpus: data/laws/chunks/corpus_v1_chunks.jsonl
+  checks: [exact_chunks, required_facts, answer_scope, validity, expected_citations, neighbor_chunks]
+summary:
+  total: 11
+  passed: 5
+  changes_requested: 6
+records:
+  - case_id: gqv2_val_tt79_old_registration_forms_until_2025
+    verdict: changes_requested
+    issues:
+      - "Chunk TT-79-2024-BCA::dieu_39::khoan_6::0323 bị OCR hỏng ngày hết hạn thành '3 | tháng 12 năm 2025', nên không exact-support được mốc 31/12/2025."
+      - "Question/answer/fact gọi đối tượng là 'số seri, biểu mẫu đăng ký xe và chứng nhận đăng ký xe in sẵn', trong khi chunk quy định 'biển số xe có các seri không quy định tại Thông tư này' và 'mẫu chứng nhận đăng ký xe đã được sản xuất'. Cần viết lại đúng hai đối tượng, không biến biển số có seri thành số seri/biểu mẫu."
+  - case_id: gqv2_val_driver_license_expired_not_effective
+    verdict: passed
+    issues: []
+    note: "Điều 57 khoản 7 điểm a exact-support việc GPLX hết thời hạn thì không có hiệu lực; neighbor xác nhận đây là một trường hợp độc lập với GPLX bị thu hồi."
+  - case_id: gqv2_val_vehicle_registration_expired_exchange
+    verdict: changes_requested
+    issues:
+      - "Luật tại LAW-TTATGTDB-2024::dieu_39::khoan_3::diem_d::0155 xác định cả chứng nhận đăng ký và biển số hết hạn thuộc trường hợp đổi, nhưng mốc 30 ngày trong TT-79-2024-BCA::dieu_6::khoan_4::0043 chỉ nói khi hết thời hạn chứng nhận đăng ký xe. Answer/fact hiện áp mốc 30 ngày cho cả 'chứng nhận hoặc biển số' nên vượt exact support. Cần thu hẹp đối tượng hoặc bổ sung nguồn riêng cho biển số."
+  - case_id: gqv2_mh_license_points_restore_motorbike
+    verdict: passed
+    issues: []
+    note: "Luật hỗ trợ mốc ít nhất 06 tháng; Thông tư 65 khoản 5 điểm a chỉ yêu cầu đạt lý thuyết cho GPLX mô tô. Neighbor điểm b phân biệt rõ ô tô mới cần cả mô phỏng."
+  - case_id: gqv2_mh_license_points_restore_car
+    verdict: passed
+    issues: []
+    note: "Mốc 06 tháng và hai nội dung lý thuyết/mô phỏng được hỗ trợ đầy đủ bởi hai văn bản, đúng phạm vi GPLX ô tô."
+  - case_id: gqv2_mh_license_points_auto_restore_12_months
+    verdict: passed
+    issues: []
+    note: "Khoản 1 exact-support tổng 12 điểm; khoản 2 exact-support điều kiện chưa bị trừ hết và 12 tháng không bị trừ thêm tính từ lần gần nhất."
+  - case_id: gqv2_mh_online_new_vehicle_registration_conditions
+    verdict: changes_requested
+    issues:
+      - "TT-79-2024-BCA::dieu_6::khoan_3::0042 giới hạn ngoại lệ không phải đưa xe đến kiểm tra cho công dân Việt Nam, xe sản xuất/lắp ráp hoặc nhập khẩu, dùng dịch vụ công trực tuyến toàn trình và tài khoản định danh điện tử mức độ 2. Question/answer chỉ nói chung 'đăng ký xe mới online'/'trường hợp ... được nêu', bỏ các điều kiện chủ thể và loại xe, nên dễ áp dụng quá rộng. Cần đưa các giới hạn này vào question/expected answer/fact."
+  - case_id: gqv2_mh_vehicle_registration_expired_exchange
+    verdict: changes_requested
+    issues:
+      - "TT-79-2024-BCA::dieu_6::khoan_4::0043 yêu cầu trong 30 ngày chủ xe làm thủ tục đổi hoặc thu hồi. Expected answer/fact chỉ nói mơ hồ 'phải làm thủ tục' sau khi gọi đây là trường hợp đổi, có thể loại mất phương án thu hồi được nguồn nêu rõ. Cần ghi chính xác 'đổi hoặc thu hồi chứng nhận đăng ký xe, biển số xe theo quy định'."
+  - case_id: gqv2_mh_motorbike_emission_over_5_years
+    verdict: passed
+    issues: []
+    note: "Luật exact-support chỉ kiểm định khí thải; Thông tư 47 exact-support điều kiện trên 05 năm, việc mang xe tới cơ sở và đủ ba dạng giấy tờ đăng ký được chấp nhận."
+  - case_id: gqv2_mh_road_damage_and_maintenance_actions
+    verdict: changes_requested
+    issues:
+      - "Nghĩa vụ trực tiếp xử lý, sửa chữa, khắc phục tại LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207 áp dụng cho người quản lý, sử dụng đường bộ. Question/answer hiện không nêu chủ thể, làm câu trả lời có vẻ áp dụng cho bất kỳ người phát hiện nào; neighbor khoản 4 cho thấy tổ chức/cá nhân khác có nghĩa vụ thông báo và có thể báo hiệu, không phải tự sửa chữa. Cần khóa chủ thể hoặc bổ sung nhánh xử lý cho người phát hiện thông thường."
+  - case_id: gqv2_mh_tt79_transition_special_machinery_registration
+    verdict: changes_requested
+    issues:
+      - "Khoản 7 Điều 39 chỉ áp dụng cho giấy chứng nhận và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước 01/01/2025. Question/answer/fact rút thành mọi xe máy chuyên dùng 'đã đăng ký trước thời điểm đó', bỏ điều kiện cơ quan cấp nên mở rộng sai phạm vi."
+      - "Nguồn quy định từ 01/01/2027 phải sử dụng chứng nhận đăng ký xe, biển số xe 'theo quy định tại Thông tư này', không chỉ nói dùng 'theo mẫu'; cần giữ cách diễn đạt nguồn để không thu hẹp nghĩa vụ."

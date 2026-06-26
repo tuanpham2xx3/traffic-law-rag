@@ -1,0 +1,126 @@
+schema_version: '1.0'
+review_batch: validation-new-drafts
+corpus_snapshot: corpus_v1
+records:
+- case_id: gqv2_val_028_effective_action_roads
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: Hiệu lực chung 01/01/2025 và dự án cao tốc đã phê duyệt trước đó được tiếp tục theo quyết định cũ., supported: true, supported_by: [LAW-DUONGBO-2024::dieu_85::khoan_1::0749, LAW-DUONGBO-2024::dieu_86::khoan_1::0753], note: Đủ hai hop và đúng phạm vi chuyển tiếp.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_029_license_validity_idp
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: "IDP tối đa 03 năm, không vượt thời hạn GPLX quốc gia và phải mang cả hai giấy phép còn hạn, đúng hạng.", supported: true, supported_by: [LAW-TTATGTDB-2024::dieu_57::khoan_8::diem_a::0353, LAW-TTATGTDB-2024::dieu_57::khoan_8::diem_b::0354], note: Đúng Công ước Viên và phạm vi lái tại Việt Nam.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_030_roads_repeal_exception
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: Luật 2008 hết hiệu lực từ 01/01/2025 nhưng bảo lưu trường hợp Điều 86., supported: true, supported_by: [LAW-DUONGBO-2024::dieu_85::khoan_1::0749, LAW-DUONGBO-2024::dieu_85::khoan_3::0751], note: Ngày và ngoại lệ đều được dẫn trực tiếp.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_031_inspection_rules_replacement
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: TT47 có hiệu lực 01/01/2025 và thay thế các quy định tại TT16/2021 và TT02/2023., supported: true, supported_by: [TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_b::0266], note: Không mở rộng thành bãi bỏ toàn bộ ngoài nội dung chunk.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_032_offsite_inspection_conditions
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: Xe quá khổ hoặc quá tải vượt khả năng dây chuyền được kiểm định ngoài cơ sở và vẫn phải đủ thiết bị theo quy chuẩn., supported: true, supported_by: [TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0025, TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0026], note: Đúng đối tượng và điều kiện thiết bị.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_033_overtaking_signal_decision
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: "Điều kiện vượt và tín hiệu, hành vi của xe trước khi an toàn hoặc chưa an toàn.", supported: true, supported_by: [LAW-TTATGTDB-2024::dieu_14::khoan_3::0153, LAW-TTATGTDB-2024::dieu_14::khoan_4::0154], note: Expected answer bám đủ hai khoản.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_034_old_b1_transition_exchange
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: B1 số tự động cũ chưa đổi giữ phạm vi xe quy định; khi đổi chuyển sang B hạn chế xe số tự động., supported: true, supported_by: [LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_dd::0628, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_dd::0639], note: Phân biệt đúng chưa đổi và có nhu cầu đổi.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_035_online_registration_vehicle_check
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: Ngoại lệ không kiểm tra xe cho đăng ký toàn trình và bộ giấy tờ phải nộp khi nhận kết quả., supported: true, supported_by: [TT-79-2024-BCA::dieu_6::khoan_2::0041, TT-79-2024-BCA::dieu_6::khoan_3::0042], note: "Phạm vi công dân Việt Nam và xe sản xuất, lắp ráp hoặc nhập khẩu được giữ nguyên."}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_036_roadwork_no_permit_safety
+  verifier: A4-source-doublecheck
+  verdict: changes_requested
+  claims:
+  - {claim: "Các điều kiện đồng thời để sửa chữa, thay thế không cần giấy phép thi công.", supported: true, supported_by: [LAW-DUONGBO-2024::dieu_32::khoan_3::diem_e::0342], note: Được chunk dẫn hỗ trợ đầy đủ.}
+  - {claim: Trường hợp miễn giấy phép tại khoản 3 vẫn bắt buộc toàn bộ biện pháp cảnh báo nêu ở khoản 4., supported: false, supported_by: [], note: "Chunk khoản 4 được trích chỉ áp dụng rõ cho trường hợp khoản 2, không phải trường hợp khoản 3 đang hỏi."}
+  issues: [Bỏ kết luận an toàn không được source hiện tại support hoặc bổ sung đúng chunk có phạm vi áp dụng cho thi công thuộc khoản 3.]
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_037_alcohol_car_penalty_levels
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: Cấm mọi nồng độ cồn; ô tô ở ngưỡng thấp phạt 6-8 triệu và trên 80 mg/100 ml phạt 30-40 triệu., supported: true, supported_by: [LAW-TTATGTDB-2024::dieu_9::khoan_2::0069, ND-168-2024::dieu_6::khoan_6::diem_c::0105, ND-168-2024::dieu_6::khoan_11::diem_a::0115], note: Đúng loại phương tiện và hai ngưỡng.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_038_zero_points_recovery_process
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: "Chờ ít nhất 06 tháng, đạt kiểm tra thì đồng bộ dữ liệu và tự động phục hồi đủ 12 điểm.", supported: true, supported_by: [LAW-TTATGTDB-2024::dieu_58::khoan_3::0361, ND-168-2024::dieu_51::khoan_3::diem_a::0946], note: "Luật hỗ trợ điều kiện, nghị định hỗ trợ quy trình dữ liệu."}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_039_effective_dates_law_exception
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: "Luật hiệu lực chung 01/01/2025, riêng khoản 3 Điều 10 từ 01/01/2026.", supported: true, supported_by: [LAW-TTATGTDB-2024::dieu_88::khoan_1::0618, LAW-TTATGTDB-2024::dieu_88::khoan_2::0619], note: Ngoại lệ thời gian chính xác.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_040_rental_driver_license_requirements
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: Không được cho người có GPLX hết điểm thuê tự lái và người lái phải mang đủ bốn nhóm giấy tờ., supported: true, supported_by: [LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708, LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313, LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_b::0314, LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_c::0315, LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_d::0316], note: Multi-document support đầy đủ.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_041_old_a1_optional_exchange
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: A1 cũ không bắt buộc đổi ngay; phạm vi chưa đổi và hạng A hạn chế sau đổi đúng Điều 89., supported: true, supported_by: [LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_a::0635], note: Không đánh đồng hai chế độ.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_042_license_expired_or_withdrawn
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: GPLX hết hạn hoặc bị thu hồi không có hiệu lực; còn điểm không thay thế yêu cầu còn hiệu lực., supported: true, supported_by: [LAW-TTATGTDB-2024::dieu_57::khoan_7::diem_a::0351, LAW-TTATGTDB-2024::dieu_57::khoan_7::diem_b::0352, LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313], note: Ba chunk hỗ trợ đúng từng vế.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_043_repeal_and_road_transition
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: Không có căn cứ buộc dừng cao tốc ngay; lộ trình đáp ứng quy định mới do Chính phủ quy định., supported: true, supported_by: [LAW-DUONGBO-2024::dieu_85::khoan_3::0751, LAW-DUONGBO-2024::dieu_86::khoan_2::0754], note: "Cách trả lời thận trọng, không suy diễn miễn trừ vĩnh viễn."}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_044_tt47_replacement_date
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: Ngày 20/12/2024 chưa thay thế; TT47 thay quy định tại TT30 từ 01/01/2025., supported: true, supported_by: [TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268], note: Temporal comparison đúng với ngày hiệu lực trong chunk.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_045_clean_vehicle_inspection_transition
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: Giấy và tem kiểm định xe năng lượng sạch cấp trước 01/01/2025 tiếp tục dùng đến hết hạn., supported: true, supported_by: [TT-47-2024-BGTVT::dieu_34::0263, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265], note: Điều khoản chuyển tiếp và mốc hiệu lực khớp nhau.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_046_delayed_traffic_rule
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: Tại 01/06/2025 khoản 3 Điều 10 chưa hiệu lực vì mốc riêng là 01/01/2026., supported: true, supported_by: [LAW-TTATGTDB-2024::dieu_88::khoan_1::0618, LAW-TTATGTDB-2024::dieu_88::khoan_2::0619], note: Đúng phép so sánh thời điểm.}]
+  issues: []
+  timestamp: '2026-06-24'
+- case_id: gqv2_val_047_old_training_transition
+  verifier: A4-source-doublecheck
+  verdict: passed
+  claims: [{claim: "Người đã hoặc đang đào tạo trước mốc hiệu lực mà chưa sát hạch được sát hạch, cấp GPLX theo hạng đổi, cấp lại tại khoản 3 Điều 89.", supported: true, supported_by: [LAW-TTATGTDB-2024::dieu_88::khoan_1::0618, LAW-TTATGTDB-2024::dieu_89::khoan_4::0648], note: Không có căn cứ yêu cầu học lại từ đầu.}]
+  issues: []
+  timestamp: '2026-06-24'

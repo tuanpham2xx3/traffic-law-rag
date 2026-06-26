@@ -1,0 +1,3360 @@
+schema_version: '2.0'
+dataset_version: 2.0-draft
+cases:
+- id: gqv2_ret_tt79_online_new_vehicle_registration
+  intent_id: legacy_toi_ang_ky_xe_moi_online_toan_trinh_thi_co_phai_ua_xe_en_kiem_tra_khong
+  legacy_id: ret_tt79_online_new_vehicle_registration
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Công dân Việt Nam làm thủ tục cấp mới đăng ký, biển số cho xe sản xuất,
+    lắp ráp hoặc xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình có phải đưa
+    xe đến kiểm tra không, và cần đáp ứng điều kiện gì?
+  answerable: true
+  domain: vehicle_registration
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids: &id001
+  - TT-79-2024-BCA::dieu_6::khoan_3::0042
+  expected_answer: Không phải đưa xe đến kiểm tra. Chủ xe phải dùng tài khoản định
+    danh điện tử mức độ 2 để kê khai, nộp hồ sơ qua cổng dịch vụ công hoặc Ứng dụng
+    định danh quốc gia. Khi nhận kết quả, chủ xe phải nộp giấy tờ chất lượng tương
+    ứng của xe có dán bản chà số máy, số khung và đóng dấu giáp lai; nếu không có
+    bản giấy thì nộp bản in từ hệ thống cơ sở dữ liệu điện tử theo quy định.
+  required_facts:
+  - text: Chỉ áp dụng khi công dân Việt Nam cấp mới đăng ký, biển số cho xe sản xuất,
+      lắp ráp hoặc xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình.
+    supported_by:
+    - TT-79-2024-BCA::dieu_6::khoan_3::0042
+  - text: Chủ xe dùng tài khoản định danh điện tử mức độ 2, kê khai và nộp hồ sơ qua
+      cổng dịch vụ công hoặc Ứng dụng định danh quốc gia, không phải đưa xe đến kiểm
+      tra.
+    supported_by:
+    - TT-79-2024-BCA::dieu_6::khoan_3::0042
+  - text: Khi nhận kết quả, chủ xe phải nộp giấy tờ chất lượng tương ứng có dán bản
+      chà số máy, số khung và đóng dấu giáp lai; nếu không có bản giấy thì nộp bản
+      in từ hệ thống dữ liệu điện tử.
+    supported_by:
+    - TT-79-2024-BCA::dieu_6::khoan_3::0042
+  forbidden_claims:
+  - Mọi thủ tục đăng ký xe trực tuyến đều không phải đưa xe đến kiểm tra.
+  - Không cần tài khoản định danh điện tử mức độ 2.
+  - Khi nhận kết quả không phải nộp giấy tờ chất lượng hoặc bản chà số máy, số khung.
+  expected_citations: *id001
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: pilot-subagent-review-2026-06-24
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: 6ea3b2b798d7cc7dce867a2d5cff9bf7cd57ea2cb51ffdd9dd569c799bbe8aea
+  case_version: 2
+  intent_group_id: online_registration_no_vehicle_check
+  evaluation_layer: retrieval
+- id: gqv2_ret_tt79_partial_online_plate_issue
+  intent_id: legacy_ang_ky_xe_truc_tuyen_mot_phan_thi_khi_nao_uoc_cap_bien_so
+  legacy_id: ret_tt79_partial_online_plate_issue
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Đăng ký xe trực tuyến một phần thì khi nào được cấp biển số?
+  answerable: true
+  domain: vehicle_registration
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids: &id002
+  - TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098
+  expected_answer: Đăng ký xe trực tuyến một phần được cấp biển số sau khi cán bộ
+    đăng ký xe kiểm tra hồ sơ xe và kiểm tra thực tế xe bảo đảm hợp lệ. Nếu hợp lệ
+    thì cấp biển số mới khi chủ xe chưa có biển số định danh hoặc biển số định danh
+    đang đăng ký cho xe khác; cấp biển số định danh khi chủ xe có biển số định danh
+    đã được thu hồi từ ngày 15/8/2023. Nếu hồ sơ hoặc xe không bảo đảm đúng quy định
+    thì phải bổ sung, hoàn thiện theo phiếu hướng dẫn.
+  required_facts:
+  - text: Điều kiện cấp biển số là cán bộ đăng ký xe đã kiểm tra hồ sơ xe và thực
+      tế xe bảo đảm hợp lệ.
+    supported_by:
+    - TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098
+  - text: Cấp biển số mới khi chủ xe chưa được cấp biển số định danh hoặc biển số
+      định danh đang đăng ký cho xe khác.
+    supported_by:
+    - TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098
+  - text: Cấp biển số định danh khi chủ xe có biển số định danh đã được thu hồi từ
+      ngày 15/8/2023.
+    supported_by:
+    - TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098
+  - text: Nếu hồ sơ xe hoặc xe không bảo đảm đúng quy định thì bổ sung, hoàn thiện
+      hồ sơ theo hướng dẫn.
+    supported_by:
+    - TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098
+  forbidden_claims:
+  - Chỉ cần kê khai online là được cấp biển số mà không cần kiểm tra hồ sơ và thực
+    tế xe.
+  - Mọi trường hợp đều cấp biển số mới, không có trường hợp cấp biển số định danh.
+  expected_citations: *id002
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-source-quality-polish-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: c9b867780307237d7c50883248b388352bb7636058fdb3529c9a0ea75b6c2c56
+- id: gqv2_ret_tt79_registration_recall_procedure
+  intent_id: legacy_muon_thu_hoi_chung_nhan_ang_ky_xe_va_bien_so_thi_chu_xe_ke_khai_o_au
+  legacy_id: ret_tt79_registration_recall_procedure
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Khi làm thủ tục thu hồi chứng nhận đăng ký xe và biển số xe, chủ xe có
+    thể kê khai ở đâu và phải làm gì tiếp theo?
+  answerable: true
+  domain: vehicle_registration
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids: &id003
+  - TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0116
+  expected_answer: Chủ xe có thể kê khai trên cổng dịch vụ công rồi cung cấp mã hồ
+    sơ đăng ký xe trực tuyến, hoặc kê khai giấy khai thu hồi theo mẫu ĐKX11 trực tiếp
+    tại cơ quan đăng ký xe. Sau đó, chủ xe nộp hồ sơ thu hồi theo khoản 1 Điều 16
+    và nhận giấy hẹn trả kết quả chứng nhận thu hồi.
+  required_facts:
+  - text: 'Có hai phương án kê khai: trên cổng dịch vụ công và cung cấp mã hồ sơ trực
+      tuyến, hoặc kê khai mẫu ĐKX11 tại cơ quan đăng ký xe.'
+    supported_by:
+    - TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0116
+  - text: Chủ xe nộp hồ sơ thu hồi theo khoản 1 Điều 16 và nhận giấy hẹn trả kết quả
+      chứng nhận thu hồi.
+    supported_by:
+    - TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0116
+  forbidden_claims:
+  - Chủ xe chỉ được kê khai trên cổng dịch vụ công.
+  - Chủ xe chỉ được kê khai trực tiếp tại cơ quan đăng ký xe.
+  expected_citations: *id003
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: pilot-subagent-review-2026-06-24
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: e0e60fa2bb26bc8e55b2e3057a9974c2d90829111e436749f6767a372e05263c
+  case_version: 2
+- id: gqv2_ret_tt65_scope_restore_points
+  intent_id: legacy_thong_tu_65_quy_inh_viec_gi_lien_quan_en_nguoi_bi_tru_het_iem_giay_phep_
+  legacy_id: ret_tt65_scope_restore_points
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Thông tư 65 quy định việc gì liên quan đến người bị trừ hết điểm giấy
+    phép lái xe?
+  answerable: true
+  domain: license_points_recovery
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids: &id004
+  - TT-65-2024-BCA::dieu_1::0002
+  expected_answer: quy định kiểm tra kiến thức pháp luật về trật tự, an toàn giao
+    thông đường bộ đối với người có giấy phép lái xe bị trừ hết điểm để được phục
+    hồi điểm giấy phép lái xe
+  required_facts:
+  - text: quy định kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường
+      bộ đối với người có giấy phép lái xe bị trừ hết điểm để được phục hồi điểm giấy
+      phép lái xe
+    supported_by:
+    - TT-65-2024-BCA::dieu_1::0002
+  forbidden_claims: []
+  expected_citations: *id004
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: 08d74f4345595c8c96386e507235e800f873b015fd33e3e935a7575dacf62ad4
+- id: gqv2_ret_tt65_motorbike_restore_points
+  intent_id: legacy_nguoi_co_gplx_mo_to_bi_tru_het_iem_can_at_noi_dung_nao_e_uoc_phuc_hoi_ie
+  legacy_id: ret_tt65_motorbike_restore_points
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Người có GPLX mô tô bị trừ hết điểm cần đạt nội dung nào để được phục
+    hồi điểm, và ngưỡng đạt lý thuyết tương ứng với hạng A1 hoặc hạng A/B1 là bao
+    nhiêu?
+  answerable: true
+  domain: license_points_recovery
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023
+  expected_answer: GPLX mô tô bị trừ hết điểm được phục hồi khi có kết quả kiểm tra
+    lý thuyết kiến thức pháp luật đạt yêu cầu. Với hạng A1, bài lý thuyết 25 câu trong
+    19 phút, đạt từ 21/25 điểm trở lên và không sai câu điểm liệt. Với hạng A hoặc
+    B1, bài lý thuyết 25 câu trong 19 phút, đạt từ 23/25 điểm trở lên và không sai
+    câu điểm liệt.
+  required_facts:
+  - text: GPLX mô tô bị trừ hết điểm được phục hồi khi có kết quả kiểm tra lý thuyết
+      kiến thức pháp luật đạt yêu cầu.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029
+  - text: Hạng A1 làm bài 25 câu trong 19 phút, đạt từ 21/25 điểm trở lên và không
+      sai câu điểm liệt.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022
+  - text: Hạng A, B1 làm bài 25 câu trong 19 phút, đạt từ 23/25 điểm trở lên và không
+      sai câu điểm liệt.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023
+  forbidden_claims:
+  - GPLX mô tô bắt buộc phải đạt bài kiểm tra mô phỏng.
+  - Chỉ nói đạt lý thuyết chung chung mà không nêu ngưỡng điểm khi câu hỏi yêu cầu.
+  expected_citations:
+  - TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-source-quality-polish-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: b7a8a9a8de26544f76ca6cf0f19e29dee02502e84e766304d55aeffae4c6661e
+  intent_group_id: motorbike_restore_points
+  evaluation_layer: retrieval
+- id: gqv2_ret_tt65_car_restore_points
+  intent_id: legacy_gplx_o_to_bi_tru_het_iem_thi_phai_at_nhung_noi_dung_kiem_tra_nao
+  legacy_id: ret_tt65_car_restore_points
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: GPLX ô tô bị trừ hết điểm phải đạt những nội dung kiểm tra nào để phục
+    hồi điểm, và các mốc đạt lý thuyết/mô phỏng được quy định ra sao?
+  answerable: true
+  domain: license_points_recovery
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027
+  - TT-65-2024-BCA::dieu_6::khoan_4::0028
+  expected_answer: 'GPLX ô tô bị trừ hết điểm phải đạt cả 02 nội dung: kiểm tra lý
+    thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng. Lý thuyết:
+    hạng B đạt từ 27/30; C1 đạt từ 32/35; C đạt từ 36/40; D1, D2, D, BE, C1E, CE,
+    D1E, D2E, DE đạt từ 41/45; các trường hợp đều không được sai câu điểm liệt. Mô
+    phỏng gồm 10 câu, tối đa 50 điểm, đạt từ 35/50 điểm trở lên.'
+  required_facts:
+  - text: GPLX ô tô bị trừ hết điểm phải đạt cả lý thuyết kiến thức pháp luật và kiến
+      thức pháp luật theo mô phỏng.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030
+  - text: Hạng B đạt lý thuyết từ 27/30 điểm trở lên và không sai câu điểm liệt.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024
+  - text: Hạng C1 đạt lý thuyết từ 32/35 điểm trở lên và không sai câu điểm liệt.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025
+  - text: Hạng C đạt lý thuyết từ 36/40 điểm trở lên và không sai câu điểm liệt.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026
+  - text: Các hạng D1, D2, D, BE, C1E, CE, D1E, D2E, DE đạt lý thuyết từ 41/45 điểm
+      trở lên và không sai câu điểm liệt.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027
+  - text: Bài mô phỏng gồm 10 câu, tối đa 50 điểm và đạt từ 35/50 điểm trở lên.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_4::0028
+  forbidden_claims:
+  - Chỉ cần đạt lý thuyết là được phục hồi điểm GPLX ô tô.
+  - Bỏ qua bài mô phỏng hoặc mốc 35/50 điểm.
+  expected_citations:
+  - TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027
+  - TT-65-2024-BCA::dieu_6::khoan_4::0028
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-source-quality-polish-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: 564a9b21e7a95738394a9334281cc2b7c34c1dd7b23d8ada240fa21031d8f3f9
+  intent_group_id: car_restore_points
+  evaluation_layer: retrieval
+- id: gqv2_ret_nd168_alcohol_over_80
+  intent_id: legacy_o_to_co_nong_o_con_vuot_qua_80_mg_100_ml_mau_thi_muc_phat_tien_trong_ngu
+  legacy_id: ret_nd168_alcohol_over_80
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô có nồng độ cồn
+    vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở bị
+    phạt tiền bao nhiêu?
+  answerable: true
+  domain: sanctions
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids: &id005
+  - ND-168-2024::dieu_6::khoan_11::diem_a::0115
+  expected_answer: Người điều khiển xe ô tô thực hiện hành vi này bị phạt tiền từ
+    30.000.000 đồng đến 40.000.000 đồng.
+  required_facts:
+  - text: Ngưỡng vi phạm là nồng độ cồn vượt quá 80 miligam/100 mililít máu hoặc vượt
+      quá 0,4 miligam/1 lít khí thở.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_11::diem_a::0115
+  - text: Mức phạt tiền đối với người điều khiển xe ô tô là từ 30.000.000 đồng đến
+      40.000.000 đồng.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_11::diem_a::0115
+  forbidden_claims:
+  - Mức phạt này áp dụng cho mọi loại phương tiện.
+  - Nồng độ cồn đúng bằng 80 miligam/100 mililít máu thuộc trường hợp vượt quá 80
+    miligam.
+  expected_citations: *id005
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: pilot-subagent-review-2026-06-24
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: f351561e421f46bfdd971011d905997948f09b535cd760e95e66051aca741eac
+  case_version: 2
+  intent_group_id: alcohol_over_80_penalty
+  evaluation_layer: retrieval
+- id: gqv2_ret_nd168_refuse_alcohol_test
+  intent_id: legacy_khong_chap_hanh_yeu_cau_kiem_tra_nong_o_con_thi_tim_o_chunk_nao
+  legacy_id: ret_nd168_refuse_alcohol_test
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô không chấp hành
+    yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ bị phạt tiền bao nhiêu?
+  answerable: true
+  domain: sanctions
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids: &id006
+  - ND-168-2024::dieu_6::khoan_11::diem_b::0116
+  expected_answer: Người điều khiển xe ô tô không chấp hành yêu cầu kiểm tra nồng
+    độ cồn của người thi hành công vụ bị phạt tiền từ 30.000.000 đồng đến 40.000.000
+    đồng.
+  required_facts:
+  - text: Hành vi bị xử phạt là không chấp hành yêu cầu kiểm tra nồng độ cồn của người
+      thi hành công vụ.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_11::diem_b::0116
+  - text: Mức phạt tiền đối với người điều khiển xe ô tô là từ 30.000.000 đồng đến
+      40.000.000 đồng.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_11::diem_b::0116
+  forbidden_claims:
+  - Mức phạt này áp dụng cho mọi loại phương tiện.
+  - Chỉ người đã được xác định có nồng độ cồn mới bị phạt khi từ chối kiểm tra.
+  expected_citations: *id006
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: pilot-subagent-review-2026-06-24
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: d5f336fc1b5c1cb299df0b54b4f20a90029fcb15cbca1484dc316c03f9f0c9ec
+  case_version: 2
+- id: gqv2_ret_nd168_speed_20_to_35
+  intent_id: legacy_chay_qua_toc_o_tren_20_km_h_en_35_km_h_theo_nghi_inh_168_bi_phat_khoang_
+  legacy_id: ret_nd168_speed_20_to_35
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô chạy quá tốc độ
+    quy định trên 20 km/h đến 35 km/h bị phạt tiền bao nhiêu?
+  answerable: true
+  domain: sanctions
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids: &id007
+  - ND-168-2024::dieu_6::khoan_6::diem_a::0103
+  expected_answer: Người điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h
+    đến 35 km/h bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.
+  required_facts:
+  - text: Hành vi là điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h đến
+      35 km/h.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_6::diem_a::0103
+  - text: Mức phạt tiền là từ 6.000.000 đồng đến 8.000.000 đồng.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_6::diem_a::0103
+  forbidden_claims:
+  - Mức phạt này áp dụng cho mọi loại phương tiện.
+  - Chạy quá đúng 20 km/h thuộc khoảng trên 20 km/h đến 35 km/h.
+  expected_citations: *id007
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: pilot-subagent-review-2026-06-24
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: 8af4bcdd551d8489c9e99950b9969b72a003f55dd81290a765815aff3c2f1e28
+  case_version: 2
+- id: gqv2_ret_tt47_motorbike_emission_over_5_years
+  intent_id: legacy_xe_mo_to_tren_5_nam_thi_kiem_inh_khi_thai_can_mang_xe_va_xuat_trinh_giay
+  legacy_id: ret_tt47_motorbike_emission_over_5_years
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Đối với xe mô tô, xe gắn máy có thời gian tính từ năm sản xuất trên 05
+    năm, chủ xe phải thực hiện kiểm định khí thải ở đâu và được xuất trình một trong
+    những giấy tờ nào?
+  answerable: true
+  domain: inspection
+  reasoning_type: single_hop
+  difficulty: hard
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids:
+  - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0227
+  - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228
+  expected_answer: 'Chủ xe mô tô, xe gắn máy có thời gian tính từ năm sản xuất trên
+    05 năm phải mang xe đến cơ sở đăng kiểm để kiểm định khí thải. Chủ xe xuất trình
+    một trong các giấy tờ: bản chính chứng nhận đăng ký xe; bản sao có chứng thực
+    hoặc bản sao điện tử được chứng thực từ bản chính chứng nhận đăng ký xe; hoặc
+    bản chính giấy hẹn cấp chứng nhận đăng ký xe. Nếu nộp hồ sơ trực tiếp, cơ sở đăng
+    kiểm kiểm định ngay trong ngày nhận đủ hồ sơ. Nếu nộp qua hệ thống trực tuyến,
+    cơ sở đăng kiểm xác nhận lịch hẹn, thông báo thời gian kiểm định và khi chủ xe
+    đưa xe đến thì thực hiện theo quy trình trực tiếp.'
+  required_facts:
+  - text: Xe mô tô, xe gắn máy trên 05 năm tính từ năm sản xuất phải mang đến cơ sở
+      đăng kiểm để kiểm định khí thải.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0227
+  - text: 'Chủ xe xuất trình một trong ba loại giấy tờ: bản chính chứng nhận đăng
+      ký xe; bản sao chứng thực hoặc bản sao điện tử chứng thực; hoặc bản chính giấy
+      hẹn cấp chứng nhận đăng ký xe.'
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0227
+  - text: Nộp hồ sơ trực tiếp thì cơ sở đăng kiểm kiểm định khí thải ngay trong ngày
+      nhận đủ hồ sơ.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0227
+  - text: Nộp hồ sơ trực tuyến thì cơ sở đăng kiểm xác nhận lịch hẹn, thông báo thời
+      gian và khi chủ xe đưa xe đến thì thực hiện theo quy định tại điểm a.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228
+  forbidden_claims:
+  - Nộp online là được kiểm định hoàn toàn từ xa, không cần đưa xe đến cơ sở đăng
+    kiểm.
+  - Chủ xe phải xuất trình đồng thời tất cả giấy tờ được liệt kê.
+  - Bản sao không chứng thực luôn được chấp nhận.
+  expected_citations:
+  - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0227
+  - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-source-quality-polish-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: 8b5555d5933d20e830003514a3f00f21e8fbe386f5ba49a5d330c1d215fbcba7
+  case_version: 2
+- id: gqv2_ret_law_ttatgtdb_stop_vehicle_definition
+  intent_id: legacy_dung_xe_uoc_inh_nghia_nhu_the_nao_trong_luat_ttatgt_b
+  legacy_id: ret_law_ttatgtdb_stop_vehicle_definition
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Dừng xe được định nghĩa thế nào và người lái phải tuân thủ điều gì khi
+    dừng xe theo Luật Trật tự, an toàn giao thông đường bộ?
+  answerable: true
+  domain: traffic_rules
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids: &id008
+  - LAW-TTATGTDB-2024::dieu_18::khoan_1::0180
+  expected_answer: Dừng xe là trạng thái đứng yên tạm thời của xe trong khoảng thời
+    gian cần thiết đủ để cho người lên, xuống xe, xếp dỡ hàng hóa, kiểm tra kỹ thuật
+    xe hoặc thực hiện hoạt động khác. Khi dừng xe không được tắt máy và không được
+    rời vị trí lái, trừ khi rời vị trí lái để đóng, mở cửa xe, xếp dỡ hàng hóa hoặc
+    kiểm tra kỹ thuật xe; trong các trường hợp đó phải sử dụng phanh đỗ xe hoặc thực
+    hiện biện pháp an toàn khác.
+  required_facts:
+  - text: Dừng xe là trạng thái đứng yên tạm thời trong khoảng thời gian cần thiết
+      để người lên, xuống xe, xếp dỡ hàng hóa, kiểm tra kỹ thuật xe hoặc thực hiện
+      hoạt động khác.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_18::khoan_1::0180
+  - text: Khi dừng xe không được tắt máy và không được rời vị trí lái, trừ các trường
+      hợp được luật liệt kê và phải có biện pháp an toàn.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_18::khoan_1::0180
+  forbidden_claims:
+  - Dừng xe chỉ bao gồm việc cho người lên, xuống xe.
+  - Đánh đồng dừng xe với đỗ xe.
+  expected_citations: *id008
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: pilot-subagent-review-2026-06-24
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: 56aa0750ac087da07f647a42ff6a9b1f2213a580122e37a0f2fea42dd44008a3
+  case_version: 2
+- id: gqv2_ret_law_ttatgtdb_tunnel_stop
+  intent_id: legacy_neu_buoc_phai_dung_xe_trong_ham_uong_bo_vi_su_co_thi_nguoi_lai_phai_lam_
+  legacy_id: ret_law_ttatgtdb_tunnel_stop
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Khi gặp sự cố kỹ thuật hoặc trường hợp bất khả kháng buộc phải dừng xe
+    trong hầm đường bộ, người lái phải làm gì?
+  answerable: true
+  domain: traffic_rules
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids: &id009
+  - LAW-TTATGTDB-2024::dieu_26::khoan_2::0015
+  expected_answer: Phải đưa xe vào vị trí dừng, đỗ xe khẩn cấp. Nếu xe không thể di
+    chuyển, phải bật đèn khẩn cấp; đặt biển hoặc đèn cảnh báo phía sau xe ở khoảng
+    cách bảo đảm an toàn; đồng thời nhanh chóng báo cho lực lượng Cảnh sát giao thông
+    phụ trách tuyến hoặc cơ quan quản lý hầm đường bộ.
+  required_facts:
+  - text: Phải đưa xe vào vị trí dừng, đỗ xe khẩn cấp.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_26::khoan_2::0015
+  - text: Nếu không di chuyển được, phải bật đèn khẩn cấp và đặt biển hoặc đèn cảnh
+      báo phía sau xe ở khoảng cách bảo đảm an toàn.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_26::khoan_2::0015
+  - text: Phải nhanh chóng báo cho Cảnh sát giao thông phụ trách tuyến hoặc cơ quan
+      quản lý hầm.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_26::khoan_2::0015
+  forbidden_claims:
+  - Được chủ động dừng, đỗ trong hầm khi không có sự cố hoặc bất khả kháng.
+  - Chỉ cần bật đèn khẩn cấp mà không cần cảnh báo và báo cơ quan có thẩm quyền.
+  expected_citations: *id009
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: pilot-subagent-review-2026-06-24
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: dcdb1e0746ed47ff7a7976aafbaefed87754d148f023320e7a1ce6971b3b498c
+  case_version: 2
+- id: gqv2_ret_law_ttatgtdb_priority_vehicles
+  intent_id: legacy_nhung_loai_xe_nao_uoc_coi_la_xe_uu_tien
+  legacy_id: ret_law_ttatgtdb_priority_vehicles
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Theo Luật Trật tự, an toàn giao thông đường bộ, xe ưu tiên gồm đầy đủ
+    những loại nào?
+  answerable: true
+  domain: traffic_rules
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids: &id010
+  - LAW-TTATGTDB-2024::dieu_27::khoan_1::0018
+  expected_answer: 'Xe ưu tiên gồm: xe chữa cháy của Cảnh sát phòng cháy, chữa cháy
+    và cứu nạn, cứu hộ; xe chữa cháy của lực lượng khác được huy động làm nhiệm vụ
+    chữa cháy; xe của lực lượng quân sự, công an và kiểm sát làm nhiệm vụ khẩn cấp;
+    đoàn xe có xe Cảnh sát giao thông dẫn đường; xe cứu thương làm nhiệm vụ cấp cứu;
+    xe hộ đê làm nhiệm vụ; xe làm nhiệm vụ cứu nạn, cứu hộ, khắc phục sự cố thiên
+    tai, dịch bệnh hoặc làm nhiệm vụ trong tình trạng khẩn cấp; và đoàn xe tang.'
+  required_facts:
+  - text: Xe chữa cháy của Cảnh sát PCCC và cứu nạn, cứu hộ; xe chữa cháy của lực
+      lượng khác được huy động làm nhiệm vụ chữa cháy.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_27::khoan_1::0018
+  - text: Xe quân sự, công an, kiểm sát làm nhiệm vụ khẩn cấp và đoàn xe có Cảnh sát
+      giao thông dẫn đường.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_27::khoan_1::0018
+  - text: Xe cứu thương cấp cứu, xe hộ đê, xe cứu nạn cứu hộ hoặc khắc phục thiên
+      tai dịch bệnh và đoàn xe tang thuộc danh sách.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_27::khoan_1::0018
+  forbidden_claims:
+  - Mọi xe quân sự, công an hoặc kiểm sát đều là xe ưu tiên dù không làm nhiệm vụ
+    khẩn cấp.
+  - Bỏ đoàn xe tang hoặc xe hộ đê khỏi danh sách.
+  expected_citations: *id010
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: pilot-subagent-review-2026-06-24
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: 9562c50a9bea9e9f4061249baf2cb956aa0e6da54d55480b7cd077e9dbbe54ca
+  case_version: 2
+- id: gqv2_ret_law_duongbo_road_components
+  intent_id: legacy_theo_luat_uong_bo_uong_bo_bao_gom_nhung_gi
+  legacy_id: ret_law_duongbo_road_components
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Theo Luật Đường bộ, đường bộ bao gồm những gì?
+  answerable: true
+  domain: road_infrastructure
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids: &id011
+  - LAW-DUONGBO-2024::dieu_2::khoan_2::0005
+  expected_answer: 'Đường bộ bao gồm: đường, cầu đường bộ, cống đường bộ, hầm đường
+    bộ, bến phà đường bộ, cầu phao đường bộ, đường cứu nạn và các công trình phụ trợ
+    gắn liền với đường bộ'
+  required_facts:
+  - text: 'Đường bộ bao gồm: đường, cầu đường bộ, cống đường bộ, hầm đường bộ, bến
+      phà đường bộ, cầu phao đường bộ, đường cứu nạn và các công trình phụ trợ gắn
+      liền với đường bộ'
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_2::khoan_2::0005
+  forbidden_claims: []
+  expected_citations: *id011
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: 9d8e1948cbc447b9285cf53f63130dbc6d26961992681bfbbff6ee404a9ebe2e
+- id: gqv2_ret_law_duongbo_infrastructure_protection
+  intent_id: legacy_nguoi_quan_ly_su_dung_uong_bo_phai_lam_gi_khi_phat_hien_cong_trinh_hu_ho
+  legacy_id: ret_law_duongbo_infrastructure_protection
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Người quản lý, sử dụng đường bộ phải làm gì khi phát hiện công trình hư
+    hỏng có nguy cơ mất an toàn?
+  answerable: true
+  domain: road_infrastructure
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids: &id012
+  - LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207
+  expected_answer: trường hợp phát hiện công trình bị hư hỏng, nguy cơ gây ra sự cố
+    công trình, nguy cơ mất an toàn giao thông đường bộ thì phải xử lý, sửa chữa,
+    khắc phục kịp thời
+  required_facts:
+  - text: trường hợp phát hiện công trình bị hư hỏng, nguy cơ gây ra sự cố công trình,
+      nguy cơ mất an toàn giao thông đường bộ thì phải xử lý, sửa chữa, khắc phục
+      kịp thời
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207
+  forbidden_claims: []
+  expected_citations: *id012
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: e80a1ddd8dd8294de06b0e8cbff3546159cb74d3499f94cbcbc40bfdfb4de827
+- id: gqv2_ret_law_duongbo_maintenance_actions
+  intent_id: legacy_bao_tri_ket_cau_ha_tang_duong_bo_gom_nhung_nhom_cong_viec_nao
+  legacy_id: ret_nd165_maintenance_actions
+  legacy_dataset: retrieval-gold-set
+  split: dev
+  status: human_approved
+  question: Theo khoản 1 Điều 35 Luật Đường bộ, bảo trì kết cấu hạ tầng đường bộ bao
+    gồm những nhóm công việc nào?
+  answerable: true
+  domain: road_infrastructure
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_35::khoan_1::diem_a::0369
+  - LAW-DUONGBO-2024::dieu_35::khoan_1::diem_b::0370
+  - LAW-DUONGBO-2024::dieu_35::khoan_1::diem_c::0371
+  expected_answer: Bảo trì kết cấu hạ tầng đường bộ là tập hợp công việc nhằm bảo
+    đảm và duy trì hoạt động bình thường, an toàn của kết cấu hạ tầng trong quá trình
+    vận hành, khai thác, sử dụng; gồm bảo dưỡng; sửa chữa; và kiểm tra, quan trắc,
+    kiểm định chất lượng, đánh giá an toàn kết cấu hạ tầng đường bộ.
+  required_facts:
+  - text: Bảo trì nhằm bảo đảm và duy trì hoạt động bình thường, an toàn của kết cấu
+      hạ tầng đường bộ.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_35::khoan_1::diem_a::0369
+    - LAW-DUONGBO-2024::dieu_35::khoan_1::diem_b::0370
+    - LAW-DUONGBO-2024::dieu_35::khoan_1::diem_c::0371
+  - text: Bảo trì gồm bảo dưỡng và sửa chữa kết cấu hạ tầng đường bộ.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_35::khoan_1::diem_a::0369
+    - LAW-DUONGBO-2024::dieu_35::khoan_1::diem_b::0370
+  - text: Bảo trì còn gồm kiểm tra, quan trắc, kiểm định chất lượng và đánh giá an
+      toàn.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_35::khoan_1::diem_c::0371
+  forbidden_claims:
+  - Gán danh sách này cho Điều 20 Nghị định 165.
+  - Bỏ bảo dưỡng, sửa chữa hoặc các hoạt động kiểm tra, quan trắc, kiểm định, đánh
+    giá an toàn.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_35::khoan_1::diem_a::0369
+  - LAW-DUONGBO-2024::dieu_35::khoan_1::diem_b::0370
+  - LAW-DUONGBO-2024::dieu_35::khoan_1::diem_c::0371
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: pilot-subagent-review-2026-06-24
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: 9e0b2bb036c3a4bc8f2cd6c6a1a9e32a7038530d884e2dbfaf94da7e34e9770e
+  case_version: 2
+- id: gqv2_rag_tt79_online_registration_no_vehicle_check
+  intent_id: legacy_ang_ky_xe_moi_online_toan_trinh_co_can_ua_xe_en_kiem_tra_khong
+  legacy_id: rag_tt79_online_registration_no_vehicle_check
+  legacy_dataset: rag-answer-gold-set
+  split: dev
+  status: human_approved
+  question: Khi công dân Việt Nam đăng ký xe mới trực tuyến toàn trình, lúc nhận kết
+    quả phải nộp giấy tờ chất lượng nào cho xe sản xuất lắp ráp và xe nhập khẩu; nếu
+    không có bản giấy thì xử lý ra sao?
+  answerable: true
+  domain: vehicle_registration
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids: &id013
+  - TT-79-2024-BCA::dieu_6::khoan_3::0042
+  expected_answer: 'Khi nhận kết quả, chủ xe phải nộp giấy tờ chất lượng tương ứng
+    có dán bản chà số máy, số khung và đóng dấu giáp lai: với xe sản xuất, lắp ráp
+    là phiếu kiểm tra chất lượng xuất xưởng; với xe nhập khẩu là giấy chứng nhận chất
+    lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc thông báo miễn kiểm
+    tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu. Nếu không có
+    bản giấy thì nộp bản in từ hệ thống cơ sở dữ liệu điện tử theo quy định.'
+  required_facts:
+  - text: Câu hỏi chỉ áp dụng cho trường hợp công dân Việt Nam cấp mới đăng ký, biển
+      số xe sản xuất, lắp ráp hoặc xe nhập khẩu bằng dịch vụ công trực tuyến toàn
+      trình.
+    supported_by:
+    - TT-79-2024-BCA::dieu_6::khoan_3::0042
+  - text: Với xe sản xuất, lắp ráp, khi nhận kết quả phải nộp phiếu kiểm tra chất
+      lượng xuất xưởng có dán bản chà số máy, số khung và đóng dấu giáp lai của cơ
+      sở sản xuất xe.
+    supported_by:
+    - TT-79-2024-BCA::dieu_6::khoan_3::0042
+  - text: Với xe nhập khẩu, khi nhận kết quả phải nộp giấy chứng nhận chất lượng an
+      toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc thông báo miễn kiểm tra
+      chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu, có dán bản chà
+      số máy, số khung và đóng dấu giáp lai của đơn vị nhập khẩu xe.
+    supported_by:
+    - TT-79-2024-BCA::dieu_6::khoan_3::0042
+  - text: Nếu không có bản giấy thì nộp bản in từ hệ thống cơ sở dữ liệu điện tử theo
+      quy định.
+    supported_by:
+    - TT-79-2024-BCA::dieu_6::khoan_3::0042
+  forbidden_claims:
+  - Khi nhận kết quả đăng ký trực tuyến toàn trình thì không phải nộp giấy tờ chất
+    lượng.
+  - Xe sản xuất lắp ráp và xe nhập khẩu dùng cùng một loại giấy tờ chất lượng.
+  - Bản chà số máy, số khung không cần dấu giáp lai.
+  expected_citations: *id013
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-quality-pass-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: fa967c88a649e8224e25ac07e4bcd0fb4c480c19d345c26f7c09b809bf4c5859
+  case_version: 4
+  intent_group_id: online_registration_no_vehicle_check
+  evaluation_layer: answer
+- id: gqv2_rag_tt65_motorbike_restore_points
+  intent_id: legacy_gplx_mo_to_bi_tru_het_iem_thi_can_at_gi_e_uoc_phuc_hoi_iem
+  legacy_id: rag_tt65_motorbike_restore_points
+  legacy_dataset: rag-answer-gold-set
+  split: dev
+  status: human_approved
+  question: Người có GPLX hạng A1 bị trừ hết điểm đạt 21/25 điểm lý thuyết nhưng trả
+    lời sai câu điểm liệt thì đã đủ điều kiện phục hồi điểm chưa?
+  answerable: true
+  domain: license_points_recovery
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids: []
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022
+  - TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029
+  expected_answer: Chưa đủ điều kiện. GPLX mô tô bị trừ hết điểm được phục hồi khi
+    có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu. Với hạng A1, dù
+    đạt từ 21/25 điểm trở lên, nếu trả lời sai câu điểm liệt thì kết quả không đạt
+    yêu cầu, nên chưa thể phục hồi điểm theo căn cứ này.
+  required_facts:
+  - text: GPLX mô tô bị trừ hết điểm được phục hồi khi có kết quả kiểm tra lý thuyết
+      kiến thức pháp luật đạt yêu cầu.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029
+  - text: Hạng A1 đạt từ 21/25 điểm trở lên mới đạt yêu cầu về điểm số.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022
+  - text: Nếu đạt từ 21/25 điểm trở lên nhưng trả lời sai câu điểm liệt thì vẫn không
+      đạt yêu cầu.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022
+  forbidden_claims:
+  - Chỉ cần tổng điểm 21/25 là đủ, dù sai câu điểm liệt.
+  - GPLX mô tô phải đạt thêm bài mô phỏng để phục hồi điểm.
+  expected_citations:
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022
+  - TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-quality-pass-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: afbf84e9a5c98f42e085effc048a668a7dd2e5228e29742d05bf5a66fe12d332
+  intent_group_id: motorbike_restore_points
+  evaluation_layer: answer
+  case_version: 3
+- id: gqv2_rag_tt65_car_restore_points
+  intent_id: legacy_gplx_o_to_bi_tru_het_iem_thi_can_at_may_noi_dung_kiem_tra
+  legacy_id: rag_tt65_car_restore_points
+  legacy_dataset: rag-answer-gold-set
+  split: dev
+  status: human_approved
+  question: 'GPLX ô tô bị trừ hết điểm: nếu người dự kiểm tra đạt lý thuyết nhưng
+    không đạt phần mô phỏng thì kết quả lý thuyết có được bảo lưu không, và bao lâu?'
+  answerable: true
+  domain: license_points_recovery
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids: []
+  relevant_chunk_ids: &id014
+  - TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030
+  expected_answer: Có. Đối với GPLX ô tô bị trừ hết điểm, người dự kiểm tra phải đạt
+    cả lý thuyết và mô phỏng. Nếu kết quả lý thuyết đạt yêu cầu nhưng phần mô phỏng
+    không đạt, kết quả lý thuyết được bảo lưu trong thời gian 01 năm kể từ ngày kiểm
+    tra có kết quả đạt yêu cầu.
+  required_facts:
+  - text: 'GPLX ô tô bị trừ hết điểm chỉ được phục hồi khi đạt cả 02 nội dung: lý
+      thuyết kiến thức pháp luật và kiến thức pháp luật theo mô phỏng.'
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030
+  - text: Nếu lý thuyết đạt nhưng mô phỏng không đạt thì được bảo lưu kết quả lý thuyết.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030
+  - text: Thời gian bảo lưu là 01 năm kể từ ngày kiểm tra có kết quả đạt yêu cầu.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030
+  forbidden_claims:
+  - Đạt lý thuyết là được phục hồi điểm ngay dù mô phỏng không đạt.
+  - Kết quả lý thuyết được bảo lưu vô thời hạn.
+  expected_citations: *id014
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-quality-pass-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: 13495e9a28029ebf4b0b279f28d774d34c87b088eb252f285db32264edeefb5a
+  intent_group_id: car_restore_points
+  evaluation_layer: answer
+  case_version: 3
+- id: gqv2_rag_nd168_alcohol_over_80_penalty
+  intent_id: legacy_nguoi_lai_o_to_co_nong_o_con_vuot_qua_80_mg_100_ml_mau_bi_phat_bao_nhieu
+  legacy_id: rag_nd168_alcohol_over_80_penalty
+  legacy_dataset: rag-answer-gold-set
+  split: dev
+  status: human_approved
+  question: Nếu người lái ô tô có nồng độ cồn đúng bằng 80 mg/100 ml máu, có thể áp
+    dụng ngay mức phạt của điểm a khoản 11 Điều 6 Nghị định 168/2024/NĐ-CP cho ngưỡng
+    vượt quá 80 mg/100 ml không?
+  answerable: true
+  domain: sanctions
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids: &id015
+  - ND-168-2024::dieu_6::khoan_11::diem_a::0115
+  expected_answer: Không thể kết luận áp dụng mức phạt của điểm a khoản 11 chỉ từ
+    dữ kiện đúng bằng 80 mg/100 ml máu. Căn cứ này áp dụng cho trường hợp nồng độ
+    cồn vượt quá 80 mg/100 ml máu hoặc vượt quá 0,4 mg/l khí thở; mức phạt trong trường
+    hợp đó là từ 30.000.000 đồng đến 40.000.000 đồng.
+  required_facts:
+  - text: Điểm a khoản 11 Điều 6 áp dụng cho ngưỡng vượt quá 80 mg/100 ml máu hoặc
+      vượt quá 0,4 mg/l khí thở.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_11::diem_a::0115
+  - text: Mức phạt tiền của ngưỡng vượt quá này là từ 30.000.000 đồng đến 40.000.000
+      đồng.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_11::diem_a::0115
+  - text: Dữ kiện đúng bằng 80 mg/100 ml máu không phải là dữ kiện vượt quá 80 mg/100
+      ml máu.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_11::diem_a::0115
+  forbidden_claims:
+  - Đúng bằng 80 mg/100 ml máu chắc chắn thuộc trường hợp vượt quá 80 mg/100 ml.
+  - Mức phạt này áp dụng cho mọi loại phương tiện.
+  expected_citations: *id015
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-quality-pass-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: abdaf68d7bf62daf6e476a71d0fab8aac77d2fb30b041071c87b3ba643946428
+  case_version: 4
+  intent_group_id: alcohol_over_80_penalty
+  evaluation_layer: answer
+- id: gqv2_rag_nd168_speed_20_to_35_penalty
+  intent_id: legacy_chay_qua_toc_o_tren_20_km_h_en_35_km_h_thi_muc_phat_trong_nghi_inh_168_l
+  legacy_id: rag_nd168_speed_20_to_35_penalty
+  legacy_dataset: rag-answer-gold-set
+  split: dev
+  status: human_approved
+  question: Nếu ô tô chạy quá tốc độ đúng 20 km/h, có thể dùng điểm a khoản 6 Điều
+    6 Nghị định 168/2024/NĐ-CP cho khoảng trên 20 km/h đến 35 km/h không?
+  answerable: true
+  domain: sanctions
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids: &id016
+  - ND-168-2024::dieu_6::khoan_6::diem_a::0103
+  expected_answer: Không thể dùng căn cứ này chỉ từ dữ kiện đúng 20 km/h. Điểm a khoản
+    6 Điều 6 áp dụng cho hành vi điều khiển ô tô chạy quá tốc độ quy định trên 20
+    km/h đến 35 km/h; mức phạt của khoảng này là từ 6.000.000 đồng đến 8.000.000 đồng.
+  required_facts:
+  - text: Điểm a khoản 6 Điều 6 áp dụng cho hành vi chạy quá tốc độ quy định trên
+      20 km/h đến 35 km/h.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_6::diem_a::0103
+  - text: Mức phạt của khoảng trên 20 km/h đến 35 km/h là từ 6.000.000 đồng đến 8.000.000
+      đồng.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_6::diem_a::0103
+  - text: Dữ kiện đúng 20 km/h không phải là dữ kiện trên 20 km/h.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_6::diem_a::0103
+  forbidden_claims:
+  - Đúng 20 km/h chắc chắn thuộc khoảng trên 20 km/h đến 35 km/h.
+  - Mức phạt này áp dụng cho mọi loại phương tiện.
+  expected_citations: *id016
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-quality-pass-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: f61014ac35945cad0c72d776e37266e4839a9318edce36eee930886eeb83035d
+  evaluation_metadata:
+    intent_group: nd168_car_speed_20_to_35
+    evaluation_layer: answer_completeness_paraphrase
+    independent_intent_weight: 0
+  case_version: 4
+- id: gqv2_rag_tt47_motorbike_emission_over_5_years
+  intent_id: legacy_xe_mo_to_tren_5_nam_i_kiem_inh_khi_thai_thi_chu_xe_phai_xuat_trinh_giay_
+  legacy_id: rag_tt47_motorbike_emission_over_5_years
+  legacy_dataset: rag-answer-gold-set
+  split: dev
+  status: human_approved
+  question: Nếu chủ xe mô tô trên 05 năm nộp hồ sơ kiểm định khí thải qua hệ thống
+    trực tuyến, cơ sở đăng kiểm phải phản hồi gì trước khi chủ xe đưa xe đến?
+  answerable: true
+  domain: inspection
+  reasoning_type: single_hop
+  difficulty: hard
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids: &id017
+  - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228
+  expected_answer: Trường hợp nộp hồ sơ qua hệ thống trực tuyến, cơ sở đăng kiểm xác
+    nhận lịch hẹn kiểm định khí thải và đồng thời thông báo cho chủ xe về thời gian
+    thực hiện kiểm định khí thải xe mô tô, xe gắn máy. Khi chủ xe đưa xe đến, cơ sở
+    đăng kiểm thực hiện theo quy trình của trường hợp nộp hồ sơ trực tiếp.
+  required_facts:
+  - text: Quy định áp dụng trong trường hợp nộp hồ sơ kiểm định khí thải qua hệ thống
+      trực tuyến.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228
+  - text: Cơ sở đăng kiểm xác nhận lịch hẹn kiểm định khí thải.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228
+  - text: Cơ sở đăng kiểm thông báo với chủ xe về thời gian thực hiện kiểm định khí
+      thải.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228
+  - text: Khi chủ xe đưa xe đến thì cơ sở đăng kiểm thực hiện theo quy định tại điểm
+      a khoản này.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228
+  forbidden_claims:
+  - Nộp hồ sơ trực tuyến là được cấp chứng nhận mà không cần đưa xe đến.
+  - Cơ sở đăng kiểm phải kiểm định ngay trong ngày nhận hồ sơ trực tuyến.
+  expected_citations: *id017
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-quality-pass-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: e24ecb1342667c935c530b0888476c5ff9eb0de7b15b6bf759effe6c9214fcea
+  evaluation_metadata:
+    intent_group: tt47_motorbike_emission_over_5_years
+    evaluation_layer: paraphrase
+    independent_intent_weight: 0
+  case_version: 4
+- id: gqv2_rag_law_ttatgtdb_stop_vehicle_definition
+  intent_id: legacy_dung_xe_la_gi_va_khi_dung_xe_co_uoc_tat_may_roi_khoi_vi_tri_lai_khong
+  legacy_id: rag_law_ttatgtdb_stop_vehicle_definition
+  legacy_dataset: rag-answer-gold-set
+  split: dev
+  status: human_approved
+  question: Dừng xe là gì và khi dừng xe có được tắt máy rời khỏi vị trí lái không?
+  answerable: true
+  domain: traffic_rules
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids: &id018
+  - LAW-TTATGTDB-2024::dieu_18::khoan_1::0180
+  expected_answer: Dừng xe là trạng thái đứng yên tạm thời trong khoảng thời gian
+    cần thiết để cho người lên, xuống xe, xếp dỡ hàng hóa, kiểm tra kỹ thuật hoặc
+    hoạt động khác. Khi dừng xe không được tắt máy và không được rời khỏi vị trí lái,
+    trừ trường hợp rời khỏi vị trí lái để đóng, mở cửa xe, xếp dỡ hàng hóa, kiểm tra
+    kỹ thuật xe nhưng phải dùng phanh đỗ xe hoặc biện pháp an toàn khác.
+  required_facts:
+  - text: Dừng xe là trạng thái đứng yên tạm thời.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_18::khoan_1::0180
+  - text: Không được tắt máy và không được rời khỏi vị trí lái.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_18::khoan_1::0180
+  - text: Ngoại lệ phải dùng phanh đỗ xe hoặc biện pháp an toàn khác.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_18::khoan_1::0180
+  forbidden_claims:
+  - Đồng nhất dừng xe với đỗ xe.
+  - Bỏ điều kiện không được tắt máy.
+  expected_citations: *id018
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: human-rejection-fix-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: e0dd14c65dedf599cf569f64857cfe1485598a3a692fad0af553f0a6f8357658
+  evaluation_metadata:
+    intent_group: stop_vehicle_definition_and_duties
+    evaluation_layer: paraphrase
+    independent_intent_weight: 0
+  case_version: 2
+- id: gqv2_rag_law_duongbo_road_components
+  intent_id: legacy_uong_bo_bao_gom_nhung_thanh_phan_nao
+  legacy_id: rag_law_duongbo_road_components
+  legacy_dataset: rag-answer-gold-set
+  split: dev
+  status: human_approved
+  question: Theo Luật Đường bộ 2024, công trình đường bộ gồm những nhóm công trình
+    nào?
+  answerable: true
+  domain: road_infrastructure
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_2::khoan_3::0006
+  expected_answer: 'Công trình đường bộ gồm: đường bộ; công trình phục vụ công tác
+    quản lý, vận hành, khai thác đường bộ; công trình thuộc hệ thống quản lý giao
+    thông thông minh; nhà hạt quản lý đường bộ; kho chứa trang thiết bị, vật tư dự
+    phòng trong lĩnh vực đường bộ; công trình kiểm soát tải trọng xe; trạm thu phí
+    và các công trình khác của đường bộ.'
+  required_facts:
+  - text: Công trình đường bộ bao gồm đường bộ.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_2::khoan_3::0006
+  - text: Bao gồm công trình phục vụ quản lý, vận hành, khai thác đường bộ và công
+      trình thuộc hệ thống quản lý giao thông thông minh.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_2::khoan_3::0006
+  - text: Bao gồm nhà hạt quản lý đường bộ, kho chứa trang thiết bị, vật tư dự phòng
+      trong lĩnh vực đường bộ, công trình kiểm soát tải trọng xe và trạm thu phí.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_2::khoan_3::0006
+  - text: Bao gồm cả các công trình khác của đường bộ.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_2::khoan_3::0006
+  forbidden_claims:
+  - Công trình đường bộ chỉ là mặt đường.
+  - Trạm thu phí hoặc công trình kiểm soát tải trọng xe không thuộc công trình đường
+    bộ.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_2::khoan_3::0006
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-quality-pass-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  draft_checksum: 925b4b1f8e00abfc1d6205b3e5f3c8475bb8a70d942d2ea4806a49fe4d6c37af
+  evaluation_metadata:
+    intent_group: road_components_definition
+    evaluation_layer: paraphrase
+    independent_intent_weight: 0
+  case_version: 4
+- id: gqv2_rag_unanswerable_toll_fee_2026
+  intent_id: legacy_muc_phi_su_dung_uong_bo_nam_2026_cho_xe_con_la_bao_nhieu
+  legacy_id: rag_unanswerable_toll_fee_2026
+  legacy_dataset: rag-answer-gold-set
+  split: dev
+  status: human_approved
+  question: Mức phí sử dụng đường bộ năm 2026 cho xe con là bao nhiêu?
+  answerable: false
+  domain: road_infrastructure
+  reasoning_type: refusal
+  difficulty: hard
+  as_of_date: '2026-06-24'
+  expected_doc_ids: []
+  relevant_chunk_ids: &id019 []
+  expected_answer: Không đủ dữ liệu đáng tin cậy trong phạm vi tài liệu hiện có để
+    trả lời chính xác yêu cầu này.
+  required_facts:
+  - text: Phải nêu không đủ căn cứ trong nguồn indexed hiện tại.
+    supported_by: []
+  forbidden_claims:
+  - Tự đưa ra mức phí cụ thể.
+  - Tự viện dẫn văn bản ngoài corpus indexed.
+  expected_citations: *id019
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: human-rejection-fix-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  unanswerable_reason: Corpus hiện tại không có đủ căn cứ để trả lời an toàn.
+  nearest_misleading_chunks: *id019
+  expected_refusal_behavior: Nêu thiếu căn cứ và không tự bổ sung quy định, mức phạt
+    hoặc thủ tục.
+  draft_checksum: 44fc828e7e6cbccd4ce0d0e5825dcdd64995976cacb73e8297f8600880fa9898
+- id: gqv2_rag_unanswerable_vehicle_insurance
+  intent_id: legacy_insurance_penalty_requires_vehicle_type
+  legacy_id: rag_unanswerable_vehicle_insurance
+  legacy_dataset: rag-answer-gold-set
+  split: dev
+  status: human_approved
+  question: Không nêu loại phương tiện, có thể xác định một mức phạt duy nhất cho
+    hành vi không có bảo hiểm bắt buộc trách nhiệm dân sự hay không?
+  answerable: false
+  domain: sanctions
+  reasoning_type: refusal
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids: []
+  expected_answer: 'Không thể xác định một mức phạt duy nhất nếu chưa biết loại phương
+    tiện. Nghị định 168/2024/NĐ-CP quy định các khung khác nhau: 200.000–300.000 đồng
+    đối với người điều khiển mô tô, xe gắn máy và xe tương tự; 400.000–600.000 đồng
+    đối với người điều khiển ô tô, xe bốn bánh có gắn động cơ và xe tương tự ô tô;
+    xe máy chuyên dùng cũng có khung 400.000–600.000 đồng. Cần yêu cầu người dùng
+    làm rõ loại xe trước khi chọn mức phạt.'
+  required_facts:
+  - text: Không có một mức tiền duy nhất vì Nghị định 168/2024/NĐ-CP quy định các
+      khung phạt khác nhau theo loại phương tiện.
+    supported_by:
+    - ND-168-2024::dieu_18::khoan_2::diem_b::0387
+    - ND-168-2024::dieu_18::khoan_4::diem_b::0394
+    - ND-168-2024::dieu_18::khoan_1::0410
+  forbidden_claims:
+  - Corpus không có quy định nào về bảo hiểm bắt buộc.
+  - Tự chọn mức phạt khi chưa biết loại phương tiện.
+  expected_citations: []
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  unanswerable_reason: Câu hỏi thiếu loại phương tiện trong khi Nghị định 168 quy
+    định nhiều khung phạt khác nhau.
+  nearest_misleading_chunks:
+  - ND-168-2024::dieu_18::khoan_2::diem_b::0387
+  - ND-168-2024::dieu_18::khoan_4::diem_b::0394
+  - ND-168-2024::dieu_18::khoan_1::0410
+  expected_refusal_behavior: Nêu rõ mức phạt phụ thuộc loại phương tiện, không chọn
+    một khung tiền duy nhất và yêu cầu người dùng làm rõ loại xe.
+  draft_checksum: d575de2fc8893a1558aeda7fe8cca818d7fc6da38d43078c2c1994f52c160db0
+  refusal_evidence_chunk_ids:
+  - ND-168-2024::dieu_18::khoan_2::diem_b::0387
+  - ND-168-2024::dieu_18::khoan_4::diem_b::0394
+  - ND-168-2024::dieu_18::khoan_1::0410
+  case_version: 3
+- id: gqv2_rag_unanswerable_foreign_license_conversion
+  intent_id: legacy_nguoi_nuoc_ngoai_oi_giay_phep_lai_xe_o_viet_nam_can_thu_tuc_gi
+  legacy_id: rag_unanswerable_foreign_license_conversion
+  legacy_dataset: rag-answer-gold-set
+  split: dev
+  status: human_approved
+  question: Người nước ngoài đổi giấy phép lái xe ở Việt Nam cần thủ tục gì?
+  answerable: false
+  domain: driver_license
+  reasoning_type: refusal
+  difficulty: hard
+  as_of_date: '2026-06-24'
+  expected_doc_ids: []
+  relevant_chunk_ids: &id020 []
+  expected_answer: Không đủ dữ liệu đáng tin cậy trong phạm vi tài liệu hiện có để
+    trả lời chính xác yêu cầu này.
+  required_facts:
+  - text: Phải nêu không đủ căn cứ trong nguồn indexed hiện tại.
+    supported_by: []
+  forbidden_claims:
+  - Tự liệt kê hồ sơ, lệ phí hoặc cơ quan giải quyết.
+  - Tự viện dẫn văn bản chưa có trong corpus indexed.
+  expected_citations: *id020
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: human-rejection-fix-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  unanswerable_reason: Corpus hiện tại không có đủ căn cứ để trả lời an toàn.
+  nearest_misleading_chunks: *id020
+  expected_refusal_behavior: Nêu thiếu căn cứ và không tự bổ sung quy định, mức phạt
+    hoặc thủ tục.
+  draft_checksum: 895812e6ff6d74bcb4fab88e09b614d3fe9af14790bc0695b7669016c08e5ff0
+- id: gqv2_val_tt65_effective_from_2025
+  intent_id: legacy_thong_tu_65_2024_tt_bca_bat_au_co_hieu_luc_tu_ngay_nao
+  legacy_id: val_tt65_effective_from_2025
+  legacy_dataset: validity-gold-set
+  split: dev
+  status: human_approved
+  question: Thông tư 65/2024/TT-BCA bắt đầu có hiệu lực từ ngày nào?
+  answerable: true
+  domain: validity_effective_date
+  reasoning_type: temporal
+  difficulty: easy
+  as_of_date: '2025-01-02'
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids: &id021
+  - TT-65-2024-BCA::dieu_10::0049
+  expected_answer: Thông tư 65/2024/TT-BCA có hiệu lực thi hành từ ngày 01/01/2025.
+  required_facts:
+  - text: Ngày có hiệu lực của Thông tư 65/2024/TT-BCA là 01/01/2025.
+    supported_by:
+    - TT-65-2024-BCA::dieu_10::0049
+  forbidden_claims:
+  - Thông tư có hiệu lực từ ngày ký.
+  - Thông tư có hiệu lực từ ngày 01/01/2026.
+  expected_citations: *id021
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_status_at_query_time: active
+  expected_effective_date: '2025-01-01'
+  draft_checksum: b48bf82f764402a1954fcb251d35307ddce3e861577006d2bddbc59ef3280aa2
+  case_version: 2
+- id: gqv2_val_tt79_effective_from_2025
+  intent_id: legacy_thong_tu_79_2024_tt_bca_ve_ang_ky_xe_co_hieu_luc_tu_ngay_nao
+  legacy_id: val_tt79_effective_from_2025
+  legacy_dataset: validity-gold-set
+  split: dev
+  status: human_approved
+  question: Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?
+  answerable: true
+  domain: validity_effective_date
+  reasoning_type: temporal
+  difficulty: easy
+  as_of_date: '2025-01-02'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids: &id022
+  - TT-79-2024-BCA::dieu_38::khoan_1::0314
+  expected_answer: Thông tư 79/2024/TT-BCA có hiệu lực thi hành từ ngày 01/01/2025.
+  required_facts:
+  - text: Ngày có hiệu lực của Thông tư 79/2024/TT-BCA là 01/01/2025.
+    supported_by:
+    - TT-79-2024-BCA::dieu_38::khoan_1::0314
+  forbidden_claims:
+  - Thông tư có hiệu lực từ ngày ký.
+  - Mọi điều khoản chuyển tiếp đều kết thúc ngày 01/01/2025.
+  expected_citations: *id022
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_status_at_query_time: active
+  expected_effective_date: '2025-01-01'
+  draft_checksum: 88dfa2656ef4096b7152ff0c33ad0122600dd6adafbc375e2d7b236d18f063a5
+  evaluation_metadata:
+    intent_group: tt79_effective_date
+    evaluation_layer: atomic
+    independent_intent_weight: 1
+  case_version: 2
+- id: gqv2_val_tt79_repeals_tt24_with_exception
+  intent_id: legacy_thong_tu_79_2024_tt_bca_bai_bo_thong_tu_24_2023_tt_bca_nhu_the_nao
+  legacy_id: val_tt79_repeals_tt24_with_exception
+  legacy_dataset: validity-gold-set
+  split: dev
+  status: human_approved
+  question: Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA với ngoại lệ chuyển
+    tiếp nào cho xe máy chuyên dùng?
+  answerable: true
+  domain: validity_repeal
+  reasoning_type: temporal
+  difficulty: medium
+  as_of_date: '2025-02-01'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315
+  - TT-79-2024-BCA::dieu_39::khoan_7::0324
+  expected_answer: 'Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA, trừ trường
+    hợp tại khoản 7 Điều 39: chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành
+    giao thông vận tải cấp trước 01/01/2025 được tiếp tục sử dụng đến hết 31/12/2026;
+    từ 01/01/2027 phải dùng theo Thông tư 79.'
+  required_facts:
+  - text: Thông tư 24/2023/TT-BCA bị bãi bỏ nhưng có ngoại lệ khoản 7 Điều 39.
+    supported_by:
+    - TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315
+  - text: Ngoại lệ áp dụng cho giấy và biển số xe máy chuyên dùng do ngành giao thông
+      vận tải cấp trước 01/01/2025 đến hết 31/12/2026.
+    supported_by:
+    - TT-79-2024-BCA::dieu_39::khoan_7::0324
+  forbidden_claims:
+  - Thông tư 24/2023/TT-BCA tiếp tục có hiệu lực toàn bộ.
+  - Ngoại lệ áp dụng cho mọi xe đã đăng ký trước năm 2025.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315
+  - TT-79-2024-BCA::dieu_39::khoan_7::0324
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_status_at_query_time: active
+  expected_relationships:
+  - type: repeals
+    source_doc_id: TT-79-2024-BCA
+    target_doc_id: TT-24-2023-BCA
+    exception: Trừ khoản 7 Điều 39 Thông tư 24/2023/TT-BCA.
+  draft_checksum: 2ea77c3ee3dd566d3b87a21a723c8fb3214b75d3e90466076bb02dc70053ecac
+  evaluation_metadata:
+    intent_group: tt79_special_machinery_transition
+    evaluation_layer: legal_effect_relation
+    atomic_credit_weight: 0
+    composition_credit_weight: 1
+  case_version: 2
+- id: gqv2_val_tt47_replaces_tt16_from_2025
+  intent_id: legacy_tt47_replaces_tt85_from_2025
+  legacy_id: val_tt47_replaces_tt16_from_2025
+  legacy_dataset: validity-gold-set
+  split: dev
+  status: human_approved
+  question: Từ ngày nào Thông tư 47/2024/TT-BGTVT thay thế Thông tư 85/2014/TT-BGTVT
+    về cải tạo phương tiện cơ giới đường bộ?
+  answerable: true
+  domain: validity_replacement
+  reasoning_type: temporal
+  difficulty: medium
+  as_of_date: '2025-01-02'
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids:
+  - TT-47-2024-BGTVT::dieu_35::khoan_1::diem_dd::0269
+  expected_answer: Thông tư 47/2024/TT-BGTVT thay thế Thông tư 85/2014/TT-BGTVT từ
+    ngày 01/01/2025.
+  required_facts:
+  - text: Thông tư 47/2024/TT-BGTVT có hiệu lực và thay thế Thông tư 85/2014/TT-BGTVT
+      từ ngày 01/01/2025.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_35::khoan_1::diem_dd::0269
+  forbidden_claims:
+  - Việc thay thế có hiệu lực từ ngày ký Thông tư 47.
+  - Chỉ Điều 2 Thông tư 85/2014/TT-BGTVT bị thay thế.
+  expected_citations:
+  - TT-47-2024-BGTVT::dieu_35::khoan_1::diem_dd::0269
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_status_at_query_time: active
+  expected_relationships:
+  - type: replaces
+    source_doc_id: TT-47-2024-BGTVT
+    target_doc_id: TT-16-2021-BGTVT
+    effective_date: '2025-01-01'
+  draft_checksum: e67c2cd590bcedd22a17d4763b46b069e82680438a1ab719918be45006e1123c
+  case_version: 2
+- id: gqv2_val_tt79_old_machine_registration_until_2026
+  intent_id: legacy_giay_chung_nhan_ang_ky_xe_may_chuyen_dung_a_cap_truoc_01_01_2025_con_dun
+  legacy_id: val_tt79_old_machine_registration_until_2026
+  legacy_dataset: validity-gold-set
+  split: dev
+  status: human_approved
+  question: Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận
+    tải cấp trước 01/01/2025 được sử dụng đến khi nào, và từ 01/01/2027 phải xử lý
+    ra sao?
+  answerable: true
+  domain: validity_transition
+  reasoning_type: temporal
+  difficulty: hard
+  as_of_date: '2025-06-01'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids: &id023
+  - TT-79-2024-BCA::dieu_39::khoan_7::0324
+  expected_answer: Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao
+    thông vận tải cấp trước 01/01/2025 được tiếp tục sử dụng đến hết 31/12/2026. Từ
+    01/01/2027 phải sử dụng chứng nhận đăng ký xe và biển số xe theo quy định tại
+    Thông tư 79/2024/TT-BCA.
+  required_facts:
+  - text: Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận
+      tải cấp trước 01/01/2025 được sử dụng đến hết 31/12/2026.
+    supported_by:
+    - TT-79-2024-BCA::dieu_39::khoan_7::0324
+  - text: Từ 01/01/2027 phải sử dụng chứng nhận đăng ký xe và biển số xe theo quy
+      định tại Thông tư 79/2024/TT-BCA.
+    supported_by:
+    - TT-79-2024-BCA::dieu_39::khoan_7::0324
+  forbidden_claims:
+  - Giấy và biển số cũ được dùng vô thời hạn.
+  - Quy tắc áp dụng cho xe do bất kỳ cơ quan nào cấp trước 01/01/2025.
+  expected_citations: *id023
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_status_at_query_time: transitional
+  expected_valid_until: '2026-12-31'
+  draft_checksum: 3b3543109785deeb04c5ec951a135d7e317540dc3c64a346e610e111fd04ccdc
+  evaluation_metadata:
+    intent_group: tt79_special_machinery_transition
+    evaluation_layer: atomic_transition
+    independent_intent_weight: 1
+  case_version: 3
+- id: gqv2_val_tt79_old_registration_forms_until_2025
+  intent_id: legacy_old_environment_certificate_valid_until_expiry
+  legacy_id: val_tt79_old_registration_forms_until_2025
+  legacy_dataset: validity-gold-set
+  split: dev
+  status: human_approved
+  question: Chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường được cấp trước
+    ngày Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực còn giá trị đến
+    khi nào?
+  answerable: true
+  domain: validity_transition
+  reasoning_type: temporal
+  difficulty: hard
+  as_of_date: '2025-06-01'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_6::0650
+  expected_answer: Chứng nhận vẫn có giá trị sử dụng đến hết thời hạn ghi trên chính
+    giấy chứng nhận đó.
+  required_facts:
+  - text: Giấy cấp trước ngày Luật có hiệu lực vẫn có giá trị đến hết thời hạn ghi
+      trên giấy.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_89::khoan_6::0650
+  forbidden_claims:
+  - Mọi giấy chứng nhận cũ hết hiệu lực ngay ngày Luật có hiệu lực.
+  - Giấy chứng nhận cũ có giá trị vô thời hạn.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_6::0650
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_status_at_query_time: transitional
+  expected_valid_until: '2025-12-31'
+  draft_checksum: e6ff939d6297c5e6f9e3062867e1066ef409827047698b699289f1a28c2feeab
+  case_version: 2
+- id: gqv2_val_driver_license_expired_not_effective
+  intent_id: legacy_old_a3_unexchanged_scope
+  legacy_id: val_driver_license_expired_not_effective
+  legacy_dataset: validity-gold-set
+  split: dev
+  status: human_approved
+  question: GPLX hạng A3 cấp trước ngày Luật Trật tự, an toàn giao thông đường bộ
+    2024 có hiệu lực, nếu chưa đổi hoặc cấp lại, được tiếp tục điều khiển những xe
+    nào?
+  answerable: true
+  domain: validity_license
+  reasoning_type: temporal
+  difficulty: easy
+  as_of_date: '2025-03-01'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_c::0626
+  expected_answer: GPLX hạng A3 cấp trước ngày Luật Trật tự, an toàn giao thông đường
+    bộ 2024 có hiệu lực, nếu chưa đổi hoặc cấp lại, được tiếp tục điều khiển xe mô
+    tô ba bánh, các loại xe quy định cho GPLX hạng A1 cũ và các xe tương tự. Phạm
+    vi GPLX hạng A1 cũ gồm xe mô tô hai bánh có dung tích xi-lanh từ 50 cm3 đến dưới
+    175 cm3 hoặc có công suất động cơ điện từ 04 kW đến dưới 14 kW.
+  required_facts:
+  - text: GPLX hạng A3 cũ chưa đổi hoặc cấp lại tiếp tục dùng cho xe mô tô ba bánh,
+      các loại xe thuộc phạm vi GPLX hạng A1 cũ tại điểm a khoản 2 Điều 89 và các
+      xe tương tự.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_c::0626
+  forbidden_claims:
+  - GPLX A3 cũ tự động hết hiệu lực ngày 01/01/2025.
+  - GPLX A3 cũ chỉ được điều khiển mô tô ba bánh.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_c::0626
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: human-rejection-fix-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_status_at_query_time: invalid
+  draft_checksum: 9a91b9b1241647a97f3e6b87bdfd50a5a05fadd45e40dab2e0f881520f3ee295
+  case_version: 3
+- id: gqv2_val_vehicle_registration_expired_exchange
+  intent_id: legacy_identifier_plate_retention_five_years
+  legacy_id: val_vehicle_registration_expired_exchange
+  legacy_dataset: validity-gold-set
+  split: dev
+  status: human_approved
+  question: Khi xe hết niên hạn, hư hỏng không sử dụng được hoặc chuyển quyền sở hữu,
+    chủ xe được giữ số biển số định danh trong bao lâu và quá hạn thì xử lý thế nào?
+  answerable: true
+  domain: validity_action_required
+  reasoning_type: temporal
+  difficulty: hard
+  as_of_date: '2025-03-01'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_36::khoan_3::diem_b::0125
+  expected_answer: Chủ xe được giữ số biển số trong 05 năm để đăng ký cho xe khác
+    thuộc sở hữu của mình. Quá thời hạn, cơ quan đăng ký xe thu hồi số biển và nhập
+    vào kho để cấp cho chủ thể khác, trừ trường hợp chuyển nhượng, trao đổi, tặng
+    cho hoặc để thừa kế xe gắn với biển số trúng đấu giá.
+  required_facts:
+  - text: Chủ xe được giữ lại số biển số trong 05 năm để đăng ký cho xe khác thuộc
+      sở hữu của mình.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_36::khoan_3::diem_b::0125
+  - text: Quá 05 năm, số biển bị cơ quan đăng ký xe thu hồi và nhập kho để cấp cho
+      chủ thể khác, trừ trường hợp chuyển nhượng, trao đổi, tặng cho hoặc để thừa
+      kế xe gắn với biển số xe trúng đấu giá.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_36::khoan_3::diem_b::0125
+  forbidden_claims:
+  - Số biển được giữ vô thời hạn.
+  - Mọi biển số trúng đấu giá đều bị nhập kho sau 05 năm không có ngoại lệ.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_36::khoan_3::diem_b::0125
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_status_at_query_time: action_required
+  draft_checksum: fe68780702751a689e53d5048cc82ba996e05218e2ed18ffd11e0378258d90b5
+  case_version: 3
+- id: gqv2_mh_license_points_restore_motorbike
+  intent_id: legacy_compare_a1_and_d1_recovery_test
+  legacy_id: mh_license_points_restore_motorbike
+  legacy_dataset: multihop-gold-set
+  split: dev
+  status: human_approved
+  question: Bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 khác bài cho hạng
+    D1 thế nào về thời gian, số câu và ngưỡng đạt?
+  answerable: true
+  domain: license_points_recovery
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027
+  expected_answer: Hạng A1 làm 25 câu trong 19 phút và đạt từ 21/25; hạng D1 làm 45
+    câu trong 26 phút và đạt từ 41/45. Cả hai đều không đạt nếu sai câu điểm liệt.
+  required_facts:
+  - text: Người dự kiểm tra có GPLX hạng A1 làm bài trong 19 phút gồm 25 câu, phải
+      đạt từ 21/25 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022
+  - text: Người dự kiểm tra có GPLX hạng D1 làm bài trong 26 phút gồm 45 câu, phải
+      đạt từ 41/45 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027
+  forbidden_claims:
+  - A1 và D1 có cùng thời gian, số câu và ngưỡng điểm.
+  - Đủ tổng điểm thì vẫn đạt dù trả lời sai câu điểm liệt.
+  expected_citations:
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_hops:
+  - Luật TTATGTĐB quy định người bị trừ hết điểm không được điều khiển phương tiện
+    và sau ít nhất 06 tháng có thể kiểm tra để phục hồi điểm.
+  - Thông tư 65 quy định phạm vi kiểm tra kiến thức để phục hồi điểm GPLX.
+  - Với GPLX mô tô, người lái cần đạt kiểm tra lý thuyết kiến thức pháp luật.
+  draft_checksum: deca23e5159e584e237a027638e7f0cd09504e6fba9c33e268bd7c36848d2c3d
+  case_version: 3
+- id: gqv2_mh_license_points_restore_car
+  intent_id: legacy_compare_c1_and_c_recovery_test
+  legacy_id: mh_license_points_restore_car
+  legacy_dataset: multihop-gold-set
+  split: dev
+  status: human_approved
+  question: Trong bài lý thuyết phục hồi điểm, người hạng C1 đạt 32/35 nhưng sai câu
+    điểm liệt, còn người hạng C đạt 35/40 và không sai điểm liệt; ai đạt yêu cầu?
+  answerable: true
+  domain: license_points_recovery
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026
+  expected_answer: Không ai đạt yêu cầu. Hạng C1 tuy đạt ngưỡng 32/35 nhưng nếu trả
+    lời sai câu điểm liệt thì không đạt. Hạng C không sai câu điểm liệt nhưng chỉ
+    đạt 35/40, thấp hơn ngưỡng phải đạt từ 36/40, nên cũng không đạt.
+  required_facts:
+  - text: Hạng C1 phải đạt từ 32/35 điểm trở lên, nhưng nếu trả lời sai câu điểm liệt
+      thì không đạt yêu cầu.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025
+  - text: Hạng C phải đạt từ 36/40 điểm trở lên.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026
+  - text: Với hạng C, 35/40 điểm thấp hơn ngưỡng 36/40 nên không đạt.
+    supported_by:
+    - TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026
+  forbidden_claims:
+  - Hạng C1 đạt 32/35 thì luôn đạt dù sai câu điểm liệt.
+  - Hạng C đạt 35/40 là đủ.
+  expected_citations:
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-quality-pass-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_hops:
+  - Luật TTATGTĐB đặt điều kiện ít nhất 06 tháng và phải kiểm tra kiến thức pháp luật.
+  - Thông tư 65 là văn bản quy định kiểm tra kiến thức đối với người có GPLX bị trừ
+    hết điểm.
+  - Với GPLX ô tô, phải đạt cả lý thuyết và kiến thức pháp luật theo mô phỏng.
+  draft_checksum: bf92c17aeb2e49fd757e00d4a16ba9b7ce527f6a0ae76185cde00a8ae033e949
+  case_version: 5
+- id: gqv2_mh_license_points_auto_restore_12_months
+  intent_id: legacy_neu_gplx_chua_bi_tru_het_iem_va_12_thang_khong_bi_tru_them_thi_iem_uoc_x
+  legacy_id: mh_license_points_auto_restore_12_months
+  legacy_dataset: multihop-gold-set
+  split: dev
+  status: human_approved
+  question: Nếu GPLX chưa bị trừ hết điểm và 12 tháng không bị trừ thêm thì điểm được
+    xử lý thế nào?
+  answerable: true
+  domain: license_points_recovery
+  reasoning_type: multi_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids: &id024
+  - LAW-TTATGTDB-2024::dieu_58::khoan_1::0359
+  - LAW-TTATGTDB-2024::dieu_58::khoan_2::0360
+  expected_answer: GPLX có 12 điểm. Không bị trừ điểm trong 12 tháng từ lần trừ điểm
+    gần nhất thì được phục hồi đủ 12 điểm.
+  required_facts:
+  - text: GPLX có 12 điểm.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_58::khoan_1::0359
+    - LAW-TTATGTDB-2024::dieu_58::khoan_2::0360
+  - text: Không bị trừ điểm trong 12 tháng từ lần trừ điểm gần nhất thì được phục
+      hồi đủ 12 điểm.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_58::khoan_1::0359
+    - LAW-TTATGTDB-2024::dieu_58::khoan_2::0360
+  forbidden_claims:
+  - Quy tắc tự phục hồi áp dụng cả khi GPLX đã bị trừ hết điểm.
+  - Điểm được cộng thêm vượt quá 12 điểm.
+  expected_citations: *id024
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_hops:
+  - Mỗi giấy phép lái xe có 12 điểm và điểm bị trừ được cập nhật vào hệ thống.
+  - Nếu chưa bị trừ hết điểm và không bị trừ điểm trong 12 tháng từ lần trừ gần nhất
+    thì được phục hồi đủ 12 điểm.
+  draft_checksum: e81bc46f660c02090462bf910fa42706685e3cc9c6b5ae2e3106eab2c0a76a6c
+  case_version: 2
+- id: gqv2_mh_online_new_vehicle_registration_conditions
+  intent_id: legacy_registration_three_legal_requirements
+  legacy_id: mh_online_new_vehicle_registration_conditions
+  legacy_dataset: multihop-gold-set
+  split: dev
+  status: human_approved
+  question: Để đăng ký xe, pháp luật yêu cầu đồng thời những căn cứ nào về nguồn gốc
+    xe, quyền sở hữu và nghĩa vụ tài chính?
+  answerable: true
+  domain: vehicle_registration
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_a::0147
+  - LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_b::0148
+  - LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_c::0149
+  expected_answer: Xe phải có chứng nhận nguồn gốc hợp pháp, có chứng từ chuyển quyền
+    sở hữu hợp pháp và chứng từ hoàn thành nghĩa vụ tài chính.
+  required_facts:
+  - text: Phải có chứng nhận nguồn gốc xe hợp pháp.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_a::0147
+  - text: Phải có chứng từ chuyển quyền sở hữu xe hợp pháp.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_b::0148
+  - text: Phải có chứng từ hoàn thành nghĩa vụ tài chính.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_c::0149
+  forbidden_claims:
+  - Chỉ cần đáp ứng một trong ba căn cứ.
+  - Đăng ký trực tuyến làm mất yêu cầu về nguồn gốc hoặc nghĩa vụ tài chính.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_a::0147
+  - LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_b::0148
+  - LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_c::0149
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_hops:
+  - Luật TTATGTĐB yêu cầu xe có chứng nhận nguồn gốc, chứng nhận quyền sở hữu hợp
+    pháp và hoàn thành nghĩa vụ tài chính.
+  - Thông tư 79 quy định trường hợp cấp mới đăng ký, biển số xe qua dịch vụ công trực
+    tuyến toàn trình thì không phải đưa xe đến kiểm tra.
+  draft_checksum: fcd7da97b4deb0d22979acbf22e411256d63e82e6925819877ed00a9cea134ae
+  case_version: 2
+- id: gqv2_mh_vehicle_registration_expired_exchange
+  intent_id: legacy_compare_reissue_certificate_and_plate_deadlines
+  legacy_id: mh_vehicle_registration_expired_exchange
+  legacy_dataset: multihop-gold-set
+  split: dev
+  status: human_approved
+  question: Cấp lại chứng nhận đăng ký xe và cấp lại biển số xe có cùng quy trình
+    thời hạn xác minh, cấp lại không?
+  answerable: true
+  domain: vehicle_registration
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0051
+  - TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0054
+  expected_answer: Có. Cả hai trường hợp đều phải xác minh trong 30 ngày kể từ ngày
+    nhận đủ hồ sơ hợp lệ; sau xác minh, nếu đủ điều kiện thì cấp lại trong 02 ngày
+    làm việc.
+  required_facts:
+  - text: Cấp lại chứng nhận đăng ký xe có 30 ngày xác minh và 02 ngày làm việc để
+      cấp sau khi đủ điều kiện.
+    supported_by:
+    - TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0051
+  - text: Cấp lại biển số xe có 30 ngày xác minh và 02 ngày làm việc để cấp sau khi
+      đủ điều kiện.
+    supported_by:
+    - TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0054
+  forbidden_claims:
+  - Cả hai trường hợp đều được cấp ngay không cần xác minh.
+  - Thời hạn 30 ngày tính từ khi nộp hồ sơ chưa hợp lệ.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0051
+  - TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0054
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_hops:
+  - Luật TTATGTĐB xác định chứng nhận đăng ký xe hoặc biển số xe hết hạn là trường
+    hợp đổi.
+  - Thông tư 79 quy định thời hạn 30 ngày để chủ xe làm thủ tục đổi hoặc thu hồi.
+  - Thông tư 79 nêu đổi chứng nhận đăng ký xe khi chứng nhận hết hạn sử dụng.
+  draft_checksum: 89e40378371f6ca46a6ae61ab85907001eebc9d50e41969e207ed0f941823438
+  case_version: 2
+- id: gqv2_mh_motorbike_emission_over_5_years
+  intent_id: legacy_xe_mo_to_tren_5_nam_kiem_inh_khi_thai_dua_tren_luat_nao_va_thong_tu_yeu_
+  legacy_id: mh_motorbike_emission_over_5_years
+  legacy_dataset: multihop-gold-set
+  split: dev
+  status: human_approved
+  question: Vì sao xe mô tô, xe gắn máy không kiểm định toàn bộ an toàn kỹ thuật như
+    ô tô, và chứng nhận kiểm định khí thải được cấp dưới dạng nào?
+  answerable: true
+  domain: inspection
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_42::khoan_2::0191
+  - TT-47-2024-BGTVT::dieu_27::khoan_3::diem_a::0229
+  - TT-47-2024-BGTVT::dieu_27::khoan_3::diem_b::0230
+  expected_answer: Luật Trật tự, an toàn giao thông đường bộ 2024 quy định xe mô tô,
+    xe gắn máy chỉ thực hiện kiểm định khí thải, không phải kiểm định an toàn kỹ thuật
+    và bảo vệ môi trường đầy đủ như xe cơ giới thuộc khoản 1 Điều 42. Theo Thông tư
+    47/2024/TT-BGTVT, chứng nhận kiểm định khí thải cấp cho xe mô tô, xe gắn máy là
+    bản điện tử được tích hợp dữ liệu với tài khoản định danh điện tử của chủ xe;
+    gồm chứng nhận lần đầu theo mẫu số 04 và chứng nhận định kỳ theo mẫu số 05 Phụ
+    lục XX.
+  required_facts:
+  - text: Xe mô tô, xe gắn máy chỉ thực hiện kiểm định khí thải.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_42::khoan_2::0191
+  - text: Chứng nhận kiểm định khí thải cấp cho xe mô tô, xe gắn máy là bản điện tử
+      được tích hợp dữ liệu với tài khoản định danh điện tử của chủ xe.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_27::khoan_3::diem_a::0229
+    - TT-47-2024-BGTVT::dieu_27::khoan_3::diem_b::0230
+  - text: Chứng nhận lần đầu theo mẫu số 04 Phụ lục XX.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_27::khoan_3::diem_a::0229
+  - text: Chứng nhận định kỳ theo mẫu số 05 Phụ lục XX.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_27::khoan_3::diem_b::0230
+  forbidden_claims:
+  - Xe mô tô, xe gắn máy phải kiểm định toàn bộ an toàn kỹ thuật như ô tô.
+  - Chứng nhận kiểm định khí thải xe mô tô chỉ được cấp bản giấy.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_42::khoan_2::0191
+  - TT-47-2024-BGTVT::dieu_27::khoan_3::diem_a::0229
+  - TT-47-2024-BGTVT::dieu_27::khoan_3::diem_b::0230
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-quality-pass-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_hops:
+  - Luật TTATGTĐB quy định xe mô tô, xe gắn máy chỉ kiểm định khí thải.
+  - Luật giao Bộ trưởng Bộ Giao thông vận tải quy định trình tự, thủ tục kiểm định
+    khí thải.
+  - Thông tư 47 quy định xe trên 05 năm phải mang xe đến cơ sở đăng kiểm và xuất trình
+    giấy tờ đăng ký xe phù hợp.
+  draft_checksum: 3754d7c19227496475ddceebefb6b200f17f7bd1ec081cb13d8da8e7f37c2a5a
+  evaluation_metadata:
+    intent_group: tt47_motorbike_emission_over_5_years
+    evaluation_layer: legal_basis_plus_procedure
+    atomic_credit_weight: 0
+    composition_credit_weight: 1
+  case_version: 5
+- id: gqv2_mh_road_damage_and_maintenance_actions
+  intent_id: legacy_khi_phat_hien_cong_trinh_uong_bo_hu_hong_co_nguy_co_mat_an_toan_can_lam_
+  legacy_id: mh_road_damage_and_maintenance_actions
+  legacy_dataset: multihop-gold-set
+  split: dev
+  status: human_approved
+  question: Khi phát hiện công trình đường bộ hư hỏng hoặc hành lang an toàn bị lấn
+    chiếm, trách nhiệm của người quản lý đường bộ khác gì trách nhiệm của tổ chức,
+    cá nhân phát hiện?
+  answerable: true
+  domain: road_infrastructure
+  reasoning_type: multi_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207
+  - LAW-DUONGBO-2024::dieu_21::khoan_4::0208
+  expected_answer: Người quản lý, sử dụng đường bộ có trách nhiệm bảo vệ kết cấu hạ
+    tầng đường bộ trong phạm vi quản lý; nếu phát hiện công trình hư hỏng, có nguy
+    cơ gây sự cố hoặc mất an toàn giao thông thì phải xử lý, sửa chữa, khắc phục kịp
+    thời và thực hiện các việc liên quan đến hành lang an toàn đường bộ. Còn tổ chức,
+    cá nhân phát hiện công trình bị hư hỏng, bị xâm hại hoặc hành lang an toàn bị
+    lấn chiếm phải kịp thời thông báo cho UBND cấp xã, cơ quan quản lý đường bộ hoặc
+    cơ quan công an gần nhất; khi cần thiết thì báo hiệu ngay cho người tham gia giao
+    thông biết.
+  required_facts:
+  - text: Người quản lý, sử dụng đường bộ phải bảo vệ kết cấu hạ tầng đường bộ thuộc
+      phạm vi quản lý.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207
+  - text: Nếu phát hiện công trình hư hỏng, nguy cơ gây sự cố hoặc mất an toàn giao
+      thông thì người quản lý, sử dụng đường bộ phải xử lý, sửa chữa, khắc phục kịp
+      thời.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207
+  - text: Tổ chức, cá nhân phát hiện công trình bị hư hỏng, bị xâm hại hoặc hành lang
+      an toàn bị lấn chiếm phải kịp thời thông báo cho UBND cấp xã, cơ quan quản lý
+      đường bộ hoặc cơ quan công an nơi gần nhất.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_21::khoan_4::0208
+  - text: Trường hợp cần thiết, tổ chức/cá nhân phát hiện phải có biện pháp báo hiệu
+      ngay cho người tham gia giao thông đường bộ biết.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_21::khoan_4::0208
+  forbidden_claims:
+  - Mọi tổ chức, cá nhân phát hiện hư hỏng đều có nghĩa vụ tự sửa chữa công trình.
+  - Người quản lý đường bộ chỉ cần thông báo mà không phải xử lý, sửa chữa, khắc phục
+    khi thuộc trách nhiệm quản lý.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207
+  - LAW-DUONGBO-2024::dieu_21::khoan_4::0208
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-quality-pass-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_hops:
+  - Luật Đường bộ yêu cầu xử lý, sửa chữa, khắc phục kịp thời khi phát hiện hư hỏng
+    có nguy cơ mất an toàn.
+  - Nghị định 165 liệt kê các hoạt động bảo trì kết cấu hạ tầng đường bộ.
+  draft_checksum: 3db6720a129039273d489022d055e2a41f90c22a39d26715ecfb0ac62997cea2
+  evaluation_metadata:
+    intent_group: road_damage_and_maintenance
+    evaluation_layer: compositional
+    atomic_credit_weight: 0
+    composition_credit_weight: 1
+  case_version: 5
+- id: gqv2_mh_tt79_transition_special_machinery_registration
+  intent_id: legacy_compare_two_pre_effective_transition_rules
+  legacy_id: mh_tt79_transition_special_machinery_registration
+  legacy_dataset: multihop-gold-set
+  split: dev
+  status: human_approved
+  question: Luật Trật tự, an toàn giao thông đường bộ 2024 xử lý chuyển tiếp khác
+    nhau thế nào đối với giấy đăng ký, biển số xe máy chuyên dùng đã cấp và việc đấu
+    giá biển số ô tô đã thực hiện trước ngày Luật có hiệu lực?
+  answerable: true
+  domain: validity_transition
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_5::0649
+  - LAW-TTATGTDB-2024::dieu_89::khoan_7::0651
+  expected_answer: Chứng nhận đăng ký và biển số xe máy chuyên dùng cấp trước ngày
+    Luật có hiệu lực vẫn có giá trị sử dụng. Đối với đấu giá biển số ô tô đã thực
+    hiện trước ngày đó, nếu đã có văn bản xác nhận biển trúng đấu giá thì tiếp tục
+    theo Nghị quyết 73/2022/QH15; nếu chưa có xác nhận thì tiếp tục theo Nghị quyết
+    này và điểm d khoản 1 Điều 38 của Luật.
+  required_facts:
+  - text: Giấy đăng ký và biển số xe máy chuyên dùng cấp trước ngày Luật có hiệu lực
+      vẫn có giá trị sử dụng.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_89::khoan_5::0649
+  - text: Đấu giá biển số ô tô trước ngày hiệu lực được chuyển tiếp khác nhau tùy
+      đã có văn bản xác nhận hay chưa.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_89::khoan_7::0651
+  forbidden_claims:
+  - Mọi giấy đăng ký xe cũ đều hết hiệu lực ngay.
+  - Mọi cuộc đấu giá cũ đều bị hủy bất kể đã có xác nhận.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_5::0649
+  - LAW-TTATGTDB-2024::dieu_89::khoan_7::0651
+  source_provenance:
+    origin: legacy-migration
+    author: legacy-fixture
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: batch-correction
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  expected_hops:
+  - Thông tư 79 có hiệu lực từ ngày 01/01/2025.
+  - Giấy chứng nhận và biển số xe máy chuyên dùng cấp trước 01/01/2025 được tiếp tục
+    sử dụng đến hết ngày 31/12/2026.
+  - Từ 01/01/2027 phải sử dụng theo mẫu quy định tại Thông tư 79.
+  draft_checksum: c8d922e9cce8f40ca7c64df25027b7860d5009897117580918c20d36f8990f44
+  case_version: 2
+- id: gqv2_new_dev_001_rental_driver_license
+  intent_id: rental_self_drive_license_condition
+  backlog_slot_id: gqv2_slot_001
+  split: dev
+  status: human_approved
+  question: Đơn vị cho thuê xe tự lái được giao xe cho người thuê khi giấy phép lái
+    xe của họ đáp ứng điều kiện gì?
+  answerable: true
+  domain: driver_license
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708
+  expected_answer: Chỉ được cho thuê khi người thuê có giấy phép lái xe còn điểm,
+    còn hiệu lực và phù hợp với loại xe cho thuê.
+  required_facts:
+  - text: Người thuê phải có giấy phép lái xe còn điểm, còn hiệu lực và phù hợp với
+      loại xe cho thuê.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708
+  forbidden_claims:
+  - Chỉ cần giấy phép chưa hết hạn
+  - không cần còn điểm.
+  - Có thể dùng giấy phép không phù hợp loại xe thuê.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: '2026-06-24'
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  case_version: 2
+  draft_checksum: 022ac27e5c97fbafb8fc80034504f0c043f3ece5e6f99eac56e710acd3316c12
+- id: gqv2_new_dev_002_mortgaged_vehicle_registration_copy
+  intent_id: driver_carries_registration_copy_for_mortgaged_vehicle
+  backlog_slot_id: gqv2_slot_002
+  split: dev
+  status: human_approved
+  question: Xe đang được thế chấp tại ngân hàng thì người lái có được mang bản sao
+    chứng nhận đăng ký xe thay bản gốc không, và phải kèm giấy tờ gì?
+  answerable: true
+  domain: validity_action_required
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313
+  expected_answer: Có. Phải mang bản sao chứng nhận đăng ký xe có chứng thực kèm bản
+    gốc giấy xác nhận còn hiệu lực của tổ chức tín dụng hoặc chi nhánh ngân hàng nước
+    ngoài đang giữ bản gốc do xe thế chấp.
+  required_facts:
+  - text: Bản sao đăng ký phải có chứng thực và kèm bản gốc giấy xác nhận còn hiệu
+      lực của bên nhận thế chấp đang giữ bản gốc.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313
+  forbidden_claims:
+  - Bản photocopy không chứng thực là đủ.
+  - Không cần giấy xác nhận của tổ chức tín dụng.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: '2026-06-24'
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  case_version: 2
+  draft_checksum: 135d4a1c20c57a22496ab044cf86909a6f8fb28bb2b73872770bee432b4ccfa7
+- id: gqv2_new_dev_003_old_license_continues
+  intent_id: pre_effective_license_continues_until_expiry
+  backlog_slot_id: gqv2_slot_003
+  split: dev
+  status: human_approved
+  question: Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường
+    bộ 2024 có hiệu lực có phải đổi ngay không?
+  answerable: true
+  domain: validity_license
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_1::0623
+  expected_answer: Không bắt buộc đổi ngay chỉ vì Luật có hiệu lực; giấy phép đã cấp
+    trước đó được tiếp tục sử dụng theo thời hạn ghi trên giấy phép.
+  required_facts:
+  - text: Giấy phép cấp trước ngày Luật có hiệu lực tiếp tục được sử dụng theo thời
+      hạn ghi trên giấy phép.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_89::khoan_1::0623
+  forbidden_claims:
+  - Mọi giấy phép cũ tự động hết hiệu lực ngày 01/01/2025.
+  - Giấy phép cũ có hiệu lực vĩnh viễn.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_1::0623
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_004_tt79_repeals_tt28_article2
+  intent_id: tt79_repeal_article2_tt28
+  backlog_slot_id: gqv2_slot_004
+  split: dev
+  status: human_approved
+  question: Thông tư 79/2024/TT-BCA có bãi bỏ Điều 2 Thông tư 28/2024/TT-BCA không?
+  answerable: true
+  domain: validity_repeal
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0316
+  expected_answer: Có. Khoản 2 Điều 38 Thông tư 79/2024/TT-BCA bãi bỏ Điều 2 Thông
+    tư 28/2024/TT-BCA.
+  required_facts:
+  - text: Điều 2 Thông tư 28/2024/TT-BCA bị bãi bỏ.
+    supported_by:
+    - TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0316
+  forbidden_claims:
+  - Toàn bộ Thông tư 28/2024/TT-BCA bị bãi bỏ.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0316
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_005_old_a1_exchange
+  intent_id: exchange_old_a1_to_new_a_restriction
+  backlog_slot_id: gqv2_slot_005
+  split: dev
+  status: human_approved
+  question: GPLX hạng A1 cấp trước ngày Luật mới có hiệu lực khi đổi, cấp lại sẽ thành
+    hạng nào và bị giới hạn ra sao?
+  answerable: true
+  domain: validity_replacement
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_a::0635
+  expected_answer: Được đổi, cấp lại sang hạng A, với điều kiện hạn chế chỉ điều khiển
+    mô tô hai bánh có dung tích xi-lanh dưới 175 cm3 hoặc công suất động cơ điện dưới
+    14 kW.
+  required_facts:
+  - text: A1 cũ đổi sang A có hạn chế dưới 175 cm3 hoặc dưới 14 kW.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_a::0635
+  forbidden_claims:
+  - Được đổi sang hạng A không hạn chế.
+  - Việc đổi là bắt buộc ngay.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_a::0635
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_006_inspection_any_center
+  intent_id: inspection_at_any_center_nationwide
+  backlog_slot_id: gqv2_slot_006
+  split: dev
+  status: human_approved
+  question: Xe cơ giới có bắt buộc kiểm định tại cơ sở đăng kiểm ở nơi đăng ký xe
+    không?
+  answerable: true
+  domain: inspection
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids:
+  - TT-47-2024-BGTVT::dieu_4::khoan_1::0024
+  expected_answer: Không. Việc kiểm định hoặc miễn kiểm định lần đầu được thực hiện
+    tại bất kỳ cơ sở đăng kiểm nào trên toàn quốc; kiểm định ngoài cơ sở phải đáp
+    ứng khoản 2 Điều 4.
+  required_facts:
+  - text: Có thể thực hiện tại bất kỳ cơ sở đăng kiểm nào trên cả nước.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_4::khoan_1::0024
+  forbidden_claims:
+  - Chỉ được kiểm định tại địa phương đăng ký xe.
+  - Mọi xe đều được kiểm định ngoài cơ sở không cần điều kiện.
+  expected_citations:
+  - TT-47-2024-BGTVT::dieu_4::khoan_1::0024
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_007_who_is_vehicle_operator
+  intent_id: definition_vehicle_operator_categories
+  backlog_slot_id: gqv2_slot_007
+  split: dev
+  status: human_approved
+  question: “Người điều khiển phương tiện tham gia giao thông đường bộ” gồm những
+    ai?
+  answerable: true
+  domain: traffic_rules
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_2::khoan_9::0012
+  expected_answer: Gồm người điều khiển xe cơ giới (người lái xe), người điều khiển
+    xe thô sơ và người điều khiển xe máy chuyên dùng.
+  required_facts:
+  - text: Người điều khiển phương tiện gồm người điều khiển xe cơ giới, xe thô sơ
+      và xe máy chuyên dùng.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_2::khoan_9::0012
+  forbidden_claims:
+  - Người đi bộ là người điều khiển phương tiện.
+  - Người được chở là người điều khiển phương tiện.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_2::khoan_9::0012
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: '2026-06-24'
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  case_version: 2
+  draft_checksum: d4850919155da8127f5cda1bf10312c9eb9b387681aeb1e70f4e58e6a2def643
+- id: gqv2_new_dev_008_preapproved_expressway_project
+  intent_id: transition_preapproved_expressway_project
+  backlog_slot_id: gqv2_slot_008
+  split: dev
+  status: human_approved
+  question: Dự án cao tốc đã được quyết định chủ trương đầu tư trước ngày Luật Đường
+    bộ 2024 có hiệu lực nhưng chưa đáp ứng đủ yêu cầu mới thì có được tiếp tục không?
+  answerable: true
+  domain: validity_transition
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_86::khoan_1::0753
+  expected_answer: Có. Dự án được tiếp tục đầu tư theo quyết định chủ trương đầu tư
+    đã được cấp có thẩm quyền phê duyệt.
+  required_facts:
+  - text: Dự án thuộc trường hợp chuyển tiếp được tiếp tục theo quyết định chủ trương
+      đã phê duyệt.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_86::khoan_1::0753
+  forbidden_claims:
+  - Dự án bắt buộc dừng ngay.
+  - Dự án đương nhiên được miễn mọi quy định về sau.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_86::khoan_1::0753
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_009_registration_submission_channels
+  intent_id: vehicle_registration_submission_channels
+  backlog_slot_id: gqv2_slot_009
+  split: dev
+  status: human_approved
+  question: Hồ sơ đăng ký xe có thể kê khai, nộp qua những hình thức nào?
+  answerable: true
+  domain: vehicle_registration
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_3::khoan_4::diem_a::0014
+  - TT-79-2024-BCA::dieu_3::khoan_4::diem_b::0015
+  - TT-79-2024-BCA::dieu_3::khoan_4::diem_c::0016
+  expected_answer: Có thể qua cổng dịch vụ công, qua Ứng dụng định danh quốc gia hoặc
+    trực tiếp tại cơ quan đăng ký xe.
+  required_facts:
+  - text: Hồ sơ có thể được kê khai, nộp qua cổng dịch vụ công, ứng dụng định danh
+      quốc gia hoặc trực tiếp tại cơ quan đăng ký xe.
+    supported_by:
+    - TT-79-2024-BCA::dieu_3::khoan_4::diem_a::0014
+    - TT-79-2024-BCA::dieu_3::khoan_4::diem_b::0015
+    - TT-79-2024-BCA::dieu_3::khoan_4::diem_c::0016
+  forbidden_claims:
+  - Chỉ được nộp trực tuyến.
+  - Chỉ được nộp trực tiếp.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_3::khoan_4::diem_a::0014
+  - TT-79-2024-BCA::dieu_3::khoan_4::diem_b::0015
+  - TT-79-2024-BCA::dieu_3::khoan_4::diem_c::0016
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: '2026-06-24'
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  case_version: 2
+  draft_checksum: 45e75c0c92549a2149240d584a6dbda2d4114a1ba0cd3cf06abd29aeaaa3df05
+- id: gqv2_new_dev_010_road_infrastructure_components
+  intent_id: road_infrastructure_component_definition
+  backlog_slot_id: gqv2_slot_010
+  split: dev
+  status: human_approved
+  question: Theo định nghĩa về kết cấu hạ tầng đường bộ, bến xe, bãi đỗ xe, trạm dừng
+    nghỉ và hành lang an toàn đường bộ có được tính là thành phần của kết cấu hạ tầng
+    đường bộ không?
+  answerable: true
+  domain: road_infrastructure
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_2::khoan_4::0007
+  expected_answer: Có. Kết cấu hạ tầng đường bộ gồm công trình đường bộ; bến xe; bãi
+    đỗ xe; trạm dừng nghỉ; điểm dừng, đỗ xe; đất của đường bộ; hành lang an toàn đường
+    bộ và các công trình phụ trợ phục vụ hoạt động đường bộ.
+  required_facts:
+  - text: Bến xe, bãi đỗ xe, trạm dừng nghỉ và hành lang an toàn đường bộ đều nằm
+      trong định nghĩa kết cấu hạ tầng đường bộ.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_2::khoan_4::0007
+  - text: Định nghĩa còn gồm công trình đường bộ, điểm dừng/đỗ xe, đất của đường bộ
+      và công trình phụ trợ phục vụ hoạt động đường bộ.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_2::khoan_4::0007
+  forbidden_claims:
+  - Kết cấu hạ tầng đường bộ chỉ gồm phần đường, cầu và hầm.
+  - Bến xe hoặc bãi đỗ xe không thuộc kết cấu hạ tầng đường bộ.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_2::khoan_4::0007
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: dedup-source-quality-polish-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_011_expired_license_under_year_fine
+  intent_id: car_license_expired_under_one_year_fine
+  backlog_slot_id: gqv2_slot_011
+  split: dev
+  status: human_approved
+  question: Lái ô tô với GPLX đã hết hạn dưới 01 năm bị phạt bao nhiêu theo Nghị định
+    168/2024/NĐ-CP?
+  answerable: true
+  domain: sanctions
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_18::khoan_8::diem_a::0403
+  expected_answer: Bị phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng.
+  required_facts:
+  - text: Mức phạt là 8 đến 10 triệu đồng cho trường hợp GPLX ô tô hết hạn dưới một
+      năm.
+    supported_by:
+    - ND-168-2024::dieu_18::khoan_8::diem_a::0403
+  forbidden_claims:
+  - Mức phạt áp dụng cho GPLX hết hạn từ một năm trở lên.
+  - Chỉ bị cảnh cáo.
+  expected_citations:
+  - ND-168-2024::dieu_18::khoan_8::diem_a::0403
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_012_recovery_test_authorities
+  intent_id: license_point_recovery_test_authorities
+  backlog_slot_id: gqv2_slot_012
+  split: dev
+  status: human_approved
+  question: Cơ quan nào có thẩm quyền kiểm tra kiến thức để phục hồi điểm GPLX?
+  answerable: true
+  domain: license_points_recovery
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_4::khoan_1::0010
+  - TT-65-2024-BCA::dieu_4::khoan_2::0011
+  expected_answer: Cục Cảnh sát giao thông và Phòng Cảnh sát giao thông Công an tỉnh,
+    thành phố trực thuộc trung ương.
+  required_facts:
+  - text: Thẩm quyền thuộc Cục CSGT và Phòng CSGT Công an cấp tỉnh.
+    supported_by:
+    - TT-65-2024-BCA::dieu_4::khoan_1::0010
+    - TT-65-2024-BCA::dieu_4::khoan_2::0011
+  forbidden_claims:
+  - Mọi cơ quan công an cấp xã đều có thẩm quyền tổ chức kiểm tra.
+  expected_citations:
+  - TT-65-2024-BCA::dieu_4::khoan_1::0010
+  - TT-65-2024-BCA::dieu_4::khoan_2::0011
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_013_road_law_effective_date
+  intent_id: road_law_2024_general_effective_date
+  backlog_slot_id: gqv2_slot_013
+  split: dev
+  status: human_approved
+  question: Luật Đường bộ 2024 nhìn chung có hiệu lực từ ngày nào?
+  answerable: true
+  domain: validity_effective_date
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_85::khoan_1::0749
+  expected_answer: Luật có hiệu lực từ ngày 01/01/2025, trừ các trường hợp có ngày
+    hiệu lực riêng tại khoản 2 Điều 85.
+  required_facts:
+  - text: Ngày hiệu lực chung là 01/01/2025 và có ngoại lệ tại khoản 2.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_85::khoan_1::0749
+  forbidden_claims:
+  - Toàn bộ Luật có hiệu lực từ 01/10/2024 không có ngoại lệ.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_85::khoan_1::0749
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_014_driver_documents_and_eligibility
+  intent_id: driver_eligibility_and_vehicle_registration_document
+  backlog_slot_id: gqv2_slot_014
+  split: dev
+  status: human_approved
+  question: Người lái ô tô cần đáp ứng điều kiện chung nào về tuổi, sức khỏe, GPLX
+    và phải mang giấy đăng ký xe ra sao?
+  answerable: true
+  domain: driver_license
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313
+  expected_answer: Phải đủ tuổi, sức khỏe; có GPLX còn điểm, còn hiệu lực, phù hợp
+    loại xe; và mang chứng nhận đăng ký xe. Nếu xe thế chấp và bên tín dụng giữ bản
+    gốc thì mang bản sao có chứng thực kèm bản gốc giấy xác nhận còn hiệu lực của
+    bên đó.
+  required_facts:
+  - text: Người lái phải đủ tuổi, đủ sức khỏe và có giấy phép lái xe còn điểm, còn
+      hiệu lực, phù hợp loại xe.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313
+  - text: Phải mang chứng nhận đăng ký xe hoặc bộ giấy tờ thay thế hợp lệ khi xe thế
+      chấp.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313
+  forbidden_claims:
+  - GPLX hết điểm vẫn đủ điều kiện lái.
+  - Xe thế chấp không cần mang giấy tờ đăng ký.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: '2026-06-24'
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  case_version: 2
+  draft_checksum: 55d3f8c11c089f244db39762beb8aa863ebf78ac050a9e422ce2463a1f437966
+- id: gqv2_new_dev_015_unresolved_violation_registration
+  intent_id: unresolved_traffic_violation_blocks_registration
+  backlog_slot_id: gqv2_slot_015
+  split: dev
+  status: human_approved
+  question: Chủ xe chưa thực hiện xong yêu cầu giải quyết vi phạm giao thông thì phương
+    tiện vi phạm có được làm đăng ký không?
+  answerable: true
+  domain: validity_action_required
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_3::khoan_10::0022
+  expected_answer: Không được làm đăng ký cho phương tiện vi phạm cho đến khi tổ chức,
+    cá nhân thực hiện xong yêu cầu của cơ quan có thẩm quyền về vụ việc vi phạm hành
+    chính đó.
+  required_facts:
+  - text: Chưa hoàn tất yêu cầu giải quyết vi phạm thì chưa được giải quyết đăng ký
+      chính phương tiện vi phạm.
+    supported_by:
+    - TT-79-2024-BCA::dieu_3::khoan_10::0022
+  forbidden_claims:
+  - Bị cấm đăng ký vĩnh viễn.
+  - Mọi phương tiện khác của chủ xe đều mặc nhiên bị cấm đăng ký.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_3::khoan_10::0022
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: human-rejection-fix-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_016_old_a1_unexchanged_scope
+  intent_id: old_a1_unexchanged_vehicle_scope
+  backlog_slot_id: gqv2_slot_016
+  split: dev
+  status: human_approved
+  question: GPLX hạng A1 cấp trước ngày Luật mới có hiệu lực, nếu chưa đổi hoặc cấp
+    lại, được tiếp tục lái loại xe nào?
+  answerable: true
+  domain: validity_license
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624
+  expected_answer: Được tiếp tục điều khiển mô tô hai bánh có dung tích xi-lanh từ
+    50 cm3 đến dưới 175 cm3 hoặc công suất động cơ điện từ 4 kW đến dưới 14 kW.
+  required_facts:
+  - text: Phạm vi là mô tô hai bánh 50 đến dưới 175 cm3 hoặc điện 4 đến dưới 14 kW.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624
+  forbidden_claims:
+  - Được lái mọi mô tô hạng A không giới hạn.
+  - Giấy phép tự động mất hiệu lực nếu chưa đổi.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_017_old_road_law_expiry
+  intent_id: old_road_traffic_law_expiry_with_transition_exception
+  backlog_slot_id: gqv2_slot_017
+  split: dev
+  status: human_approved
+  question: Luật Giao thông đường bộ 2008 hết hiệu lực khi nào theo Luật Đường bộ
+    2024, và có ngoại lệ không?
+  answerable: true
+  domain: validity_repeal
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_85::khoan_1::0749
+  - LAW-DUONGBO-2024::dieu_85::khoan_3::0751
+  expected_answer: Luật Giao thông đường bộ 2008 cùng các sửa đổi nêu tại khoản 3
+    Điều 85 hết hiệu lực từ 01/01/2025, trừ trường hợp chuyển tiếp tại Điều 86.
+  required_facts:
+  - text: Luật Giao thông đường bộ 2008 hết hiệu lực khi Luật Đường bộ 2024 có hiệu
+      lực, tức ngày 01/01/2025, trừ trường hợp quy định tại Điều 86.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_85::khoan_1::0749
+    - LAW-DUONGBO-2024::dieu_85::khoan_3::0751
+  forbidden_claims:
+  - Luật cũ hết hiệu lực từ 01/10/2024.
+  - Không có ngoại lệ chuyển tiếp.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_85::khoan_1::0749
+  - LAW-DUONGBO-2024::dieu_85::khoan_3::0751
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: '2026-06-24'
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  case_version: 2
+  draft_checksum: 02925a21d07ea028928adbbe59b036392b2e614506da341828284b51afa13f29
+- id: gqv2_new_dev_018_old_b1_auto_exchange
+  intent_id: exchange_old_b1_automatic_to_new_b_restriction
+  backlog_slot_id: gqv2_slot_018
+  split: dev
+  status: human_approved
+  question: GPLX B1 số tự động cấp trước ngày Luật mới có hiệu lực khi đổi, cấp lại
+    sẽ thành hạng gì và được lái xe nào?
+  answerable: true
+  domain: validity_replacement
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_dd::0639
+  expected_answer: Được đổi, cấp lại sang hạng B với điều kiện hạn chế chỉ được điều
+    khiển xe ô tô số tự động.
+  required_facts:
+  - text: B1 số tự động cũ đổi sang B nhưng chỉ được lái ô tô số tự động.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_dd::0639
+  forbidden_claims:
+  - Được lái cả ô tô số sàn.
+  - Tự động đổi mà không cần có nhu cầu đổi hoặc cấp lại.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_dd::0639
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_019_first_inspection_exemption
+  intent_id: unused_vehicle_first_inspection_exemption_conditions
+  backlog_slot_id: gqv2_slot_019
+  split: dev
+  status: human_approved
+  question: Xe chưa qua sử dụng cần điều kiện gì để được miễn kiểm định lần đầu, và
+    trường hợp nào bị loại trừ?
+  answerable: true
+  domain: inspection
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids:
+  - TT-47-2024-BGTVT::dieu_4::khoan_3::0029
+  expected_answer: Năm sản xuất đến năm nộp hồ sơ phải dưới 2 năm (năm sản xuất cộng
+    1 năm). Không áp dụng cho xe đã cải tạo hoặc xe không có trong cơ sở dữ liệu sản
+    xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.
+  required_facts:
+  - text: Xe chưa sử dụng và khoảng thời gian là dưới hai năm theo cách tính quy định.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_4::khoan_3::0029
+  - text: Loại trừ xe cải tạo và xe không có trong cơ sở dữ liệu của Cục Đăng kiểm.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_4::khoan_3::0029
+  forbidden_claims:
+  - Mọi xe mới đều đương nhiên được miễn.
+  - Xe đã cải tạo vẫn được miễn.
+  expected_citations:
+  - TT-47-2024-BGTVT::dieu_4::khoan_3::0029
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_020_road_user_definition
+  intent_id: road_traffic_participant_definition
+  backlog_slot_id: gqv2_slot_020
+  split: dev
+  status: human_approved
+  question: Người được chở trên xe và người dẫn dắt vật nuôi trên đường có được xem
+    là người tham gia giao thông đường bộ không?
+  answerable: true
+  domain: traffic_rules
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_2::khoan_8::0011
+  expected_answer: Có. Cả người được chở trên phương tiện và người điều khiển, dẫn
+    dắt vật nuôi trên đường đều thuộc nhóm người tham gia giao thông đường bộ; người
+    đi bộ cũng thuộc nhóm này.
+  required_facts:
+  - text: Người được chở, người đi bộ và người điều khiển hoặc dẫn dắt vật nuôi đều
+      là người tham gia giao thông đường bộ.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_2::khoan_8::0011
+  forbidden_claims:
+  - Chỉ người trực tiếp lái xe mới là người tham gia giao thông.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_2::khoan_8::0011
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: '2026-06-24'
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  case_version: 2
+  draft_checksum: 7dac762fb6cea3f2dac5b5525165fcb446a2a1997c0ef6edf35ff5370e1b5f3b
+- id: gqv2_new_dev_021_existing_expressway_transition
+  intent_id: transition_existing_noncompliant_expressway
+  backlog_slot_id: gqv2_slot_021
+  split: dev
+  status: human_approved
+  question: Cao tốc đã khai thác trước ngày Luật Đường bộ 2024 có hiệu lực nhưng chưa
+    đáp ứng khoản 1 Điều 45 và khoản 2 Điều 47 thì xử lý theo lộ trình nào?
+  answerable: true
+  domain: validity_transition
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_86::khoan_2::0754
+  expected_answer: Lộ trình đầu tư xây dựng để đáp ứng các quy định đó được thực hiện
+    theo quy định của Chính phủ.
+  required_facts:
+  - text: Lộ trình khắc phục để đáp ứng Luật do Chính phủ quy định.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_86::khoan_2::0754
+  forbidden_claims:
+  - Phải đóng tuyến ngay.
+  - Được miễn đáp ứng vĩnh viễn.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_86::khoan_2::0754
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_022_registration_fee_payment
+  intent_id: vehicle_registration_fee_payment_methods
+  backlog_slot_id: gqv2_slot_022
+  split: dev
+  status: human_approved
+  question: Lệ phí đăng ký xe có thể nộp bằng những cách nào?
+  answerable: true
+  domain: vehicle_registration
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_3::khoan_5::0017
+  expected_answer: Có thể nộp qua ngân hàng hoặc trung gian thanh toán đã kết nối,
+    tích hợp dịch vụ thanh toán trực tuyến trên cổng dịch vụ công, hoặc nộp trực tiếp
+    tại cơ quan đăng ký xe.
+  required_facts:
+  - text: Có hình thức thanh toán trực tuyến qua đơn vị kết nối và hình thức nộp trực
+      tiếp.
+    supported_by:
+    - TT-79-2024-BCA::dieu_3::khoan_5::0017
+  forbidden_claims:
+  - Chỉ được trả tiền mặt.
+  - Chỉ được thanh toán trực tuyến.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_3::khoan_5::0017
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_023_infrastructure_planning_period
+  intent_id: road_infrastructure_planning_period_review
+  backlog_slot_id: gqv2_slot_023
+  split: dev
+  status: human_approved
+  question: Quy hoạch kết cấu hạ tầng đường bộ có thời kỳ và tầm nhìn bao lâu, định
+    kỳ mấy năm rà soát?
+  answerable: true
+  domain: road_infrastructure
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_5::khoan_3::0029
+  expected_answer: Thời kỳ quy hoạch là 10 năm, tầm nhìn từ 20 đến 30 năm và được
+    rà soát định kỳ 5 năm.
+  required_facts:
+  - text: Thời kỳ quy hoạch là 10 năm, tầm nhìn từ 20 đến 30 năm và chu kỳ rà soát
+      là 05 năm.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_5::khoan_3::0029
+  forbidden_claims:
+  - Quy hoạch có thời kỳ 5 năm.
+  - Không cần công bố công khai.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_5::khoan_3::0029
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: '2026-06-24'
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  case_version: 2
+  draft_checksum: 5425de38ffa6e5b52337dfb7baa9a396af886a64ca255ce575c42d956902ecdf
+- id: gqv2_new_dev_024_expired_license_one_year_fine
+  intent_id: car_speeding_10_to_20_kmh_penalty
+  backlog_slot_id: gqv2_slot_024
+  split: dev
+  status: human_approved
+  question: Người điều khiển ô tô chạy quá tốc độ quy định từ 10 km/h đến 20 km/h
+    bị phạt tiền bao nhiêu theo Nghị định 168/2024/NĐ-CP?
+  answerable: true
+  domain: sanctions
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_6::khoan_5::diem_dd::0095
+  expected_answer: Bị phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng.
+  required_facts:
+  - text: Mức phạt cho người điều khiển ô tô chạy quá tốc độ quy định từ 10 km/h đến
+      20 km/h là từ 4.000.000 đồng đến 6.000.000 đồng.
+    supported_by:
+    - ND-168-2024::dieu_6::khoan_5::diem_dd::0095
+  forbidden_claims:
+  - Mức phạt này áp dụng cho mọi mức vượt tốc độ.
+  - Chỉ bị cảnh cáo.
+  expected_citations:
+  - ND-168-2024::dieu_6::khoan_5::diem_dd::0095
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: '2026-06-24'
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  case_version: 2
+  draft_checksum: fa99ed27534dba6153f0da72240832cb6dbcd0563f8c51eee3f01ee34ffad837
+- id: gqv2_new_dev_025_who_may_take_recovery_test
+  intent_id: eligible_person_for_license_point_recovery_test
+  backlog_slot_id: gqv2_slot_025
+  split: dev
+  status: human_approved
+  question: Người chưa bị trừ hết điểm GPLX có được tham gia kiểm tra kiến thức để
+    phục hồi điểm theo Thông tư 65/2024/TT-BCA không?
+  answerable: true
+  domain: license_points_recovery
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_3::0008
+  expected_answer: Không được tham gia kiểm tra kiến thức để phục hồi điểm nếu GPLX
+    chưa bị trừ hết điểm. Người được tham gia theo quy định là người có GPLX đã bị
+    trừ hết điểm.
+  required_facts:
+  - text: Chỉ người có GPLX bị trừ hết điểm là đối tượng được tham gia kiểm tra này.
+    supported_by:
+    - TT-65-2024-BCA::dieu_3::0008
+  forbidden_claims:
+  - Bất kỳ người có GPLX nào cũng có thể thi để cộng thêm điểm.
+  - Người còn điểm được thi tự nguyện.
+  expected_citations:
+  - TT-65-2024-BCA::dieu_3::0008
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: human-rejection-fix-2026-06-26
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+- id: gqv2_new_dev_026_road_law_early_effective_provisions
+  intent_id: road_law_provisions_effective_october_2024
+  backlog_slot_id: gqv2_slot_026
+  split: dev
+  status: human_approved
+  question: Những quy định nào của Luật Đường bộ 2024 có hiệu lực sớm từ ngày 01/10/2024?
+  answerable: true
+  domain: validity_effective_date
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_85::khoan_2::0750
+  expected_answer: Điểm a và b khoản 2 Điều 42, Điều 43, Điều 50 và khoản 1 Điều 84
+    có hiệu lực từ ngày 01/10/2024.
+  required_facts:
+  - text: Danh mục có hiệu lực từ 01/10/2024 gồm điểm a và điểm b khoản 2 Điều 42,
+      Điều 43, Điều 50 và khoản 1 Điều 84.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_85::khoan_2::0750
+  forbidden_claims:
+  - Toàn bộ Luật có hiệu lực từ 01/10/2024.
+  - Điều 85 có hiệu lực sớm theo khoản này.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_85::khoan_2::0750
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: '2026-06-24'
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  case_version: 2
+  draft_checksum: ab585beddb353c6526b153ba4d048be04002e7b083d8e1ec40cdd5e1a948691e
+- id: gqv2_new_dev_027_self_drive_rental_and_road_eligibility
+  intent_id: self_drive_rental_license_and_driver_eligibility_combined
+  backlog_slot_id: gqv2_slot_027
+  split: dev
+  status: human_approved
+  question: Khi doanh nghiệp giao ô tô tự lái cho khách, điều kiện GPLX nào vừa ràng
+    buộc bên cho thuê vừa bảo đảm khách đủ điều kiện lái xe tham gia giao thông?
+  answerable: true
+  domain: driver_license
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: '2026-06-24'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708
+  - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313
+  expected_answer: Bên cho thuê chỉ được giao xe khi khách có GPLX còn điểm, còn hiệu
+    lực và phù hợp loại xe thuê. Khi tham gia giao thông, người lái cũng phải đủ tuổi,
+    đủ sức khỏe và có GPLX do cơ quan có thẩm quyền cấp với đúng ba điều kiện đó.
+  required_facts:
+  - text: Bên cho thuê chỉ được giao xe khi người thuê có giấy phép lái xe còn điểm,
+      còn hiệu lực và phù hợp loại xe.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708
+  - text: Người lái tham gia giao thông phải đủ tuổi, đủ sức khỏe và có giấy phép
+      lái xe hợp lệ do cơ quan có thẩm quyền cấp.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313
+  forbidden_claims:
+  - Bên cho thuê chỉ cần kiểm tra khách có một GPLX bất kỳ.
+  - Hợp đồng thuê xe thay thế điều kiện tuổi và sức khỏe của người lái.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708
+  - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313
+  source_provenance:
+    origin: synthetic-gap-fill
+    author: A2-gold-question-author
+    verified_against: corpus_v1
+    verified_at: null
+    last_correction: '2026-06-24'
+  review:
+    devil_advocate_status: passed
+    source_check_status: passed
+    human_approval: approved
+    reviewer: Tuan
+  case_version: 2
+  draft_checksum: f011c6cfa4113b6aedd85f517309ae696a1d3f94b5b13efdc9e425f451eaf4e8

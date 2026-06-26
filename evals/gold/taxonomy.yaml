@@ -1,0 +1,35 @@
+version: "2.0"
+domains:
+  - vehicle_registration
+  - license_points_recovery
+  - driver_license
+  - sanctions
+  - inspection
+  - traffic_rules
+  - road_infrastructure
+  - validity_effective_date
+  - validity_repeal
+  - validity_replacement
+  - validity_transition
+  - validity_license
+  - validity_action_required
+reasoning_types:
+  single_hop: Một căn cứ chính đủ trả lời.
+  multi_hop: Cần từ hai chunk hoặc hai văn bản trở lên.
+  temporal: Phụ thuộc hiệu lực hoặc thời điểm áp dụng.
+  refusal: Corpus không đủ căn cứ hoặc ngoài phạm vi.
+  adversarial: Câu dễ gây suy diễn, nhầm điều kiện hoặc nhầm phạm vi.
+difficulties:
+  easy: Một fact trực tiếp, ít nhiễu.
+  medium: Có điều kiện, ngoại lệ hoặc cần phân biệt khái niệm.
+  hard: Nhiều căn cứ, thời gian, ngoại lệ hoặc ambiguity đáng kể.
+target_v2:
+  intents: 120
+  splits: {dev: 70, validation: 20, test: 30}
+  reasoning:
+    single_hop: 50
+    multi_hop: 25
+    temporal: 20
+    refusal: 15
+    adversarial: 10
+

@@ -1,0 +1,35 @@
+schema_version: "1.0"
+review_batch: new-dev-a4-cross-review
+records:
+- {case_id: gqv2_new_dev_001_rental_driver_license, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_002_mortgaged_vehicle_registration_copy, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_003_old_license_continues, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_004_tt79_repeals_tt28_article2, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_005_old_a1_exchange, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_006_inspection_any_center, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_007_who_is_vehicle_operator, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_008_preapproved_expressway_project, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_009_registration_submission_channels, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_010_road_infrastructure_components, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_011_expired_license_under_year_fine, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_012_recovery_test_authorities, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_013_road_law_effective_date, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_014_driver_documents_and_eligibility, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_015_unresolved_violation_registration, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_016_old_a1_unexchanged_scope, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_017_old_road_law_expiry, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_018_old_b1_auto_exchange, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_019_first_inspection_exemption, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_020_road_user_definition, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_021_existing_expressway_transition, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_022_registration_fee_payment, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_023_infrastructure_planning_period, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- case_id: gqv2_new_dev_024_expired_license_one_year_fine
+  role: source_verifier
+  reviewer: agent-a4-new-dev
+  verdict: changes_requested
+  issues:
+  - "Chunk được dẫn ND-168-2024::dieu_18::khoan_8::diem_a::0406 bị lỗi ranh giới/OCR: nó ghi nhầm khoản 8 và khung 8-10 triệu, trong khi chunk liền trước ND-168-2024::dieu_18::khoan_8::diem_c::0405 mở khoản 9 với khung 18-20 triệu. Claim 8-10 triệu cho GPLX hết hạn từ 01 năm trở lên không vượt qua kiểm tra chunk lân cận; cần sửa expected answer/fact và tái tạo chunk hoặc trỏ nguồn sạch của khoản 9 điểm a."
+- {case_id: gqv2_new_dev_025_who_may_take_recovery_test, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_026_road_law_early_effective_provisions, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}
+- {case_id: gqv2_new_dev_027_self_drive_rental_and_road_eligibility, role: source_verifier, reviewer: agent-a4-new-dev, verdict: passed, issues: []}

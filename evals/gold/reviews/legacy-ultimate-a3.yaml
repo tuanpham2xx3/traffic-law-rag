@@ -1,0 +1,84 @@
+schema_version: '1.0'
+review_batch: legacy-ultimate-independent-a3
+reviewed_at: '2026-06-24'
+reviewer: A3-independent-rereviewer
+role: devils_advocate
+scope:
+  - evals/gold/reviews/legacy-last-corrections.yaml
+review_basis:
+  - evals/gold/dev.yaml
+criteria:
+  - ambiguity
+  - completeness
+  - leakage
+  - evaluation_metadata
+summary:
+  total: 8
+  passed: 8
+  changes_requested: 0
+  rejected: 0
+  high_or_critical_issues: 0
+records:
+  - case_id: gqv2_rag_unanswerable_vehicle_insurance
+    reviewer: A3-independent-rereviewer
+    role: devils_advocate
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5; refusal reason, evidence chunks, nearest chunks và expected behavior hiện đã nhất quán.
+  - case_id: gqv2_val_tt79_old_machine_registration_until_2026
+    reviewer: A3-independent-rereviewer
+    role: devils_advocate
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5; question đã bao quát cả chứng nhận, biển số và mốc 2027.
+  - case_id: gqv2_val_driver_license_expired_not_effective
+    reviewer: A3-independent-rereviewer
+    role: devils_advocate
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5; required fact đã là mapping hợp lệ và giữ đủ phạm vi xe.
+  - case_id: gqv2_val_vehicle_registration_expired_exchange
+    reviewer: A3-independent-rereviewer
+    role: devils_advocate
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5; required facts đã giữ nguyên ngoại lệ biển trúng đấu giá.
+  - case_id: gqv2_mh_license_points_restore_motorbike
+    reviewer: A3-independent-rereviewer
+    role: devils_advocate
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5; facts và forbidden claims không còn bị tách bởi flow-YAML.
+  - case_id: gqv2_mh_license_points_restore_car
+    reviewer: A3-independent-rereviewer
+    role: devils_advocate
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5; facts đã giữ đủ thời gian, số câu, ngưỡng điểm và điểm liệt.
+  - case_id: gqv2_mh_motorbike_emission_over_5_years
+    reviewer: A3-independent-rereviewer
+    role: devils_advocate
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5; expected answer hiện nêu rõ Luật, vai trò của Luật và thủ tục theo Thông tư.
+  - case_id: gqv2_mh_road_damage_and_maintenance_actions
+    reviewer: A3-independent-rereviewer
+    role: devils_advocate
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5; hai required facts đã nguyên vẹn và đủ các hoạt động bảo trì.
+verification:
+  merged_target_cases_found: 8
+  unique_target_case_ids: 8
+  malformed_required_fact_cases: 0
+  contradictory_refusal_metadata_cases: 0
+  incomplete_expected_answer_cases: 0
+  blocking_leakage_cases: 0

@@ -24,7 +24,40 @@ documents:
       - doc_id: "TT-16-2021-BGTVT"
         effective_date: "2025-01-01"
         source_chunk_id: "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265"
+  ND-168-2024:
+    effective_date: "2025-01-01"
+    source_chunk_ids:
+      - "ND-168-2024::dieu_53::khoan_1::0981"
+      - "ND-168-2024::dieu_53::khoan_2::0982"
+      - "ND-168-2024::dieu_54::khoan_1::0984"
+      - "ND-168-2024::dieu_54::khoan_2::0985"
+    validity_note: "Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp."
 chunks:
+  ND-168-2024::dieu_53::khoan_1::0981:
+    effective_date: "2025-01-01"
+    validity_note: "Điều 53 khoản 1 quy định hiệu lực chung từ ngày 01/01/2025, trừ các trường hợp tại khoản 2. OCR chunk hiện có ghi sai năm; ngày đã được đối chiếu với PDF gốc trang 110."
+    related_chunk_ids:
+      - "ND-168-2024::dieu_53::khoan_2::0982"
+      - "ND-168-2024::dieu_54::khoan_1::0984"
+      - "ND-168-2024::dieu_54::khoan_2::0985"
+  ND-168-2024::dieu_53::khoan_2::0982:
+    validity_note: "Ngoại lệ hiệu lực: điểm m khoản 3 Điều 6, điểm e khoản 4 Điều 26 và điểm b khoản 1 Điều 27 có hiệu lực 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường, chưa có ngày cố định trong Nghị định."
+  ND-168-2024::dieu_26::khoan_4::diem_e::0523:
+    effective_date: "2026-01-01"
+    validity_note: "Ngoại lệ hiệu lực theo điểm a khoản 2 Điều 53."
+    related_chunk_ids:
+      - "ND-168-2024::dieu_53::khoan_2::0982"
+  ND-168-2024::dieu_27::khoan_1::diem_b::0552:
+    effective_date: "2026-01-01"
+    validity_note: "Ngoại lệ hiệu lực theo điểm a khoản 2 Điều 53."
+    related_chunk_ids:
+      - "ND-168-2024::dieu_53::khoan_2::0982"
+  ND-168-2024::dieu_54::khoan_1::0984:
+    status_hint: "transition_completed_before_effective_date"
+    validity_note: "Hành vi xảy ra và kết thúc trước ngày Nghị định có hiệu lực nhưng phát hiện sau hoặc đang giải quyết thì áp dụng văn bản có hiệu lực tại thời điểm thực hiện hành vi."
+  ND-168-2024::dieu_54::khoan_2::0985:
+    status_hint: "transition_ongoing_at_detection"
+    validity_note: "Hành vi đang diễn ra thì áp dụng văn bản có hiệu lực tại thời điểm phát hiện hành vi."
   TT-79-2024-BCA::dieu_38::khoan_1::0314:
     effective_date: "2025-01-01"
     validity_note: "Thông tư 79/2024/TT-BCA có hiệu lực thi hành từ ngày 01/01/2025."
@@ -69,4 +102,3 @@ chunks:
     related_chunk_ids:
       - "LAW-TTATGTDB-2024::dieu_39::khoan_3::diem_d::0155"
       - "TT-79-2024-BCA::dieu_6::khoan_4::0043"
-

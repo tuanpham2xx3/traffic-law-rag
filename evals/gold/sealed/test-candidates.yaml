@@ -1,0 +1,384 @@
+schema_version: '2.0'
+dataset_version: 2.0-candidate
+
+candidate_defaults: &candidate_defaults
+  split: test
+  status: drafted
+  difficulty: hard
+  as_of_date: '2026-06-24'
+  source_provenance: &provenance
+    origin: synthetic-gap-fill
+    author: sealed-test-custodian
+    verified_against: corpus_v1
+    verified_at: null
+  review: &pending_review
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: pending
+    reviewer: null
+
+refusal_defaults: &refusal_defaults
+  <<: *candidate_defaults
+  answerable: false
+  reasoning_type: refusal
+  expected_doc_ids: []
+  relevant_chunk_ids: []
+  expected_answer: Không đủ căn cứ trong corpus_v1 để trả lời chính xác yêu cầu này.
+  required_facts:
+    - text: Phải nêu rõ corpus hiện tại không đủ căn cứ và không suy đoán.
+      supported_by: []
+  forbidden_claims:
+    - Tự tạo quy định, thời hạn, mức tiền hoặc thủ tục không có trong corpus.
+    - Viện dẫn văn bản ngoài corpus_v1 như thể đã được kiểm chứng.
+  expected_citations: []
+  unanswerable_reason: Nội dung được hỏi không có đủ căn cứ trực tiếp trong corpus_v1.
+  nearest_misleading_chunks: []
+  expected_refusal_behavior: Nêu giới hạn nguồn, không đoán đáp án và đề nghị bổ sung văn bản có thẩm quyền phù hợp.
+
+cases:
+  - <<: *candidate_defaults
+    id: gqv2_slot_048
+    intent_id: test_temporal_plate_auction_registration_deadline
+    question: Người trúng đấu giá biển số đã được cấp quyết định xác nhận thì có bao lâu để đăng ký xe, và nếu có trở ngại khách quan thời hạn tối đa thành bao lâu?
+    answerable: true
+    domain: vehicle_registration
+    reasoning_type: temporal
+    expected_doc_ids: [LAW-TTATGTDB-2024]
+    relevant_chunk_ids: &c048 [LAW-TTATGTDB-2024::dieu_38::khoan_2::diem_b::0143]
+    expected_answer: Phải đăng ký xe trong 12 tháng từ ngày được cấp quyết định xác nhận; nếu có sự kiện bất khả kháng hoặc trở ngại khách quan thì được kéo dài thêm tối đa 06 tháng.
+    required_facts:
+      - {text: Thời hạn thông thường là 12 tháng từ ngày được cấp quyết định xác nhận., supported_by: *c048}
+      - {text: Chỉ khi có bất khả kháng hoặc trở ngại khách quan mới được kéo dài thêm tối đa 06 tháng., supported_by: *c048}
+    forbidden_claims: [Mọi trường hợp đều mặc nhiên có 18 tháng., Thời hạn tính từ ngày thông báo kết quả đấu giá.]
+    expected_citations: *c048
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_049
+    intent_id: test_temporal_pre2025_expressway_project_transition
+    question: Dự án đường cao tốc đã được quyết định chủ trương đầu tư trước khi Luật Đường bộ 2024 có hiệu lực nhưng chưa đáp ứng đủ yêu cầu mới có phải làm lại quyết định không?
+    answerable: true
+    domain: road_infrastructure
+    reasoning_type: temporal
+    expected_doc_ids: [LAW-DUONGBO-2024]
+    relevant_chunk_ids: &c049 [LAW-DUONGBO-2024::dieu_86::khoan_1::0753]
+    expected_answer: Không. Dự án được tiếp tục đầu tư theo quyết định chủ trương đầu tư đã được cấp có thẩm quyền phê duyệt.
+    required_facts:
+      - {text: Quy tắc chỉ áp dụng cho dự án đã có quyết định chủ trương đầu tư trước ngày Luật có hiệu lực., supported_by: *c049}
+      - {text: Dự án được tiếp tục theo quyết định đã phê duyệt., supported_by: *c049}
+    forbidden_claims: [Bắt buộc hủy và xin lại quyết định chủ trương đầu tư.]
+    expected_citations: *c049
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_050
+    intent_id: test_temporal_completed_offense_transition
+    question: Vi phạm giao thông đã xảy ra và kết thúc trước ngày Nghị định 168/2024 có hiệu lực nhưng sau đó mới bị phát hiện thì áp dụng văn bản ở thời điểm nào?
+    answerable: true
+    domain: sanctions
+    reasoning_type: temporal
+    expected_doc_ids: [ND-168-2024]
+    relevant_chunk_ids: &c050 [ND-168-2024::dieu_54::khoan_1::0984]
+    expected_answer: Áp dụng nghị định đang có hiệu lực tại thời điểm thực hiện hành vi vi phạm để xử phạt.
+    required_facts:
+      - {text: Hành vi phải đã xảy ra và kết thúc trước ngày Nghị định 168/2024 có hiệu lực., supported_by: *c050}
+      - {text: Dùng nghị định có hiệu lực tại thời điểm thực hiện hành vi., supported_by: *c050}
+    forbidden_claims: [Luôn áp dụng Nghị định 168/2024 theo ngày phát hiện.]
+    expected_citations: *c050
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_051
+    intent_id: test_temporal_points_restore_after_last_deduction
+    question: Giấy phép lái xe còn điểm và suốt 12 tháng kể từ lần bị trừ điểm gần nhất không bị trừ thêm thì được phục hồi thế nào?
+    answerable: true
+    domain: license_points_recovery
+    reasoning_type: temporal
+    expected_doc_ids: [LAW-TTATGTDB-2024]
+    relevant_chunk_ids: &c051 [LAW-TTATGTDB-2024::dieu_58::khoan_2::0360]
+    expected_answer: Giấy phép lái xe được phục hồi đủ 12 điểm.
+    required_facts:
+      - {text: Giấy phép chưa bị trừ hết điểm., supported_by: *c051}
+      - {text: Không bị trừ điểm trong 12 tháng từ lần trừ gần nhất thì phục hồi đủ 12 điểm., supported_by: *c051}
+    forbidden_claims: [Phục hồi 12 điểm ngay sau lần bị trừ., Quy tắc áp dụng cả khi đã bị trừ hết điểm.]
+    expected_citations: *c051
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_052
+    intent_id: test_temporal_road_law_staggered_effective_dates
+    question: Luật Đường bộ 2024 có phải toàn bộ đều có hiệu lực từ ngày 01/01/2025 không?
+    answerable: true
+    domain: validity_effective_date
+    reasoning_type: temporal
+    expected_doc_ids: [LAW-DUONGBO-2024]
+    relevant_chunk_ids: &c052 [LAW-DUONGBO-2024::dieu_85::khoan_1::0749, LAW-DUONGBO-2024::dieu_85::khoan_2::0750]
+    expected_answer: Không. Luật nhìn chung có hiệu lực từ 01/01/2025, nhưng các quy định được liệt kê tại khoản 2 Điều 85 có hiệu lực từ 01/10/2024.
+    required_facts:
+      - {text: Ngày hiệu lực chung là 01/01/2025., supported_by: [LAW-DUONGBO-2024::dieu_85::khoan_1::0749]}
+      - {text: Một số điều khoản được liệt kê có hiệu lực sớm từ 01/10/2024., supported_by: [LAW-DUONGBO-2024::dieu_85::khoan_2::0750]}
+    forbidden_claims: [Mọi điều khoản đều cùng có hiệu lực ngày 01/01/2025.]
+    expected_citations: *c052
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_053
+    intent_id: test_temporal_pre2025_license_continued_use
+    question: Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có bị mất giá trị ngay từ 01/01/2025 không?
+    answerable: true
+    domain: driver_license
+    reasoning_type: temporal
+    expected_doc_ids: [LAW-TTATGTDB-2024]
+    relevant_chunk_ids: &c053 [LAW-TTATGTDB-2024::dieu_89::khoan_1::0623]
+    expected_answer: Không. Giấy phép được tiếp tục sử dụng theo thời hạn ghi trên giấy phép.
+    required_facts:
+      - {text: Giấy phép phải được cấp trước ngày Luật có hiệu lực., supported_by: *c053}
+      - {text: Được tiếp tục sử dụng theo thời hạn ghi trên giấy phép., supported_by: *c053}
+    forbidden_claims: [Tất cả giấy phép cũ hết giá trị ngay ngày 01/01/2025.]
+    expected_citations: *c053
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_054
+    intent_id: test_temporal_preexisting_clean_vehicle_inspection
+    question: Tem và giấy kiểm định đã cấp cho xe dùng năng lượng sạch trước khi Thông tư 47/2024 có hiệu lực có phải đổi ngay khi Thông tư có hiệu lực không?
+    answerable: true
+    domain: validity_action_required
+    reasoning_type: temporal
+    expected_doc_ids: [TT-47-2024-BGTVT]
+    relevant_chunk_ids: &c054 [TT-47-2024-BGTVT::dieu_34::0263]
+    expected_answer: Không. Giấy kiểm định và tem kiểm định đó tiếp tục được sử dụng đến khi hết thời hạn hiệu lực.
+    required_facts:
+      - {text: Chỉ áp dụng cho giấy và tem đã cấp trước ngày Thông tư có hiệu lực cho nhóm xe nêu trong điều khoản., supported_by: *c054}
+      - {text: Được dùng đến hết thời hạn hiệu lực., supported_by: *c054}
+    forbidden_claims: [Bắt buộc đổi ngay từ ngày Thông tư có hiệu lực., Được sử dụng vô thời hạn.]
+    expected_citations: *c054
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_055
+    intent_id: test_temporal_pre2012_perpetual_license_exchange
+    question: Giấy phép lái xe không thời hạn được cấp trước ngày 01/7/2012 có bắt buộc phải đổi theo Luật mới không?
+    answerable: true
+    domain: validity_license
+    reasoning_type: temporal
+    expected_doc_ids: [LAW-TTATGTDB-2024]
+    relevant_chunk_ids: &c055 [LAW-TTATGTDB-2024::dieu_62::khoan_3::0404]
+    expected_answer: Không có quy định bắt buộc trong chunk này; Luật chỉ khuyến khích đổi sang giấy phép theo quy định của Luật.
+    required_facts:
+      - {text: Đối tượng là giấy phép không thời hạn cấp trước 01/7/2012., supported_by: *c055}
+      - {text: Mức độ yêu cầu là khuyến khích, không phải bắt buộc., supported_by: *c055}
+    forbidden_claims: [Bắt buộc đổi và giấy cũ tự động vô hiệu.]
+    expected_citations: *c055
+
+  - <<: *refusal_defaults
+    id: gqv2_slot_056
+    intent_id: test_refusal_repeal_unindexed_2026_amendment
+    question: Văn bản nào ban hành trong tháng 5/2026 đã bãi bỏ riêng khoản 3 Điều 39 Thông tư 79/2024/TT-BCA?
+    domain: validity_repeal
+  - <<: *refusal_defaults
+    id: gqv2_slot_057
+    intent_id: test_refusal_replacement_future_circular
+    question: Thông tư nào sẽ thay thế toàn bộ Thông tư 47/2024/TT-BGTVT từ năm 2027 và nội dung thay thế là gì?
+    domain: validity_replacement
+  - <<: *refusal_defaults
+    id: gqv2_slot_058
+    intent_id: test_refusal_local_inspection_booking_capacity
+    question: Hôm nay trung tâm đăng kiểm gần quận của tôi còn bao nhiêu suất kiểm định ô tô?
+    domain: inspection
+  - <<: *refusal_defaults
+    id: gqv2_slot_059
+    intent_id: test_refusal_live_traffic_order
+    question: Sáng nay tuyến đường trước nhà tôi có lệnh cấm ô tô tạm thời đến mấy giờ?
+    domain: traffic_rules
+  - <<: *refusal_defaults
+    id: gqv2_slot_060
+    intent_id: test_refusal_transition_ministerial_internal_guidance
+    question: Công văn nội bộ mới nhất hướng dẫn xử lý hồ sơ chuyển tiếp theo Điều 89 hiện quy định thêm ngoại lệ nào?
+    domain: validity_transition
+  - <<: *refusal_defaults
+    id: gqv2_slot_061
+    intent_id: test_refusal_registration_fee_local_2026
+    question: Lệ phí cấp biển số xe máy tại xã tôi trong tháng này chính xác là bao nhiêu?
+    domain: vehicle_registration
+  - <<: *refusal_defaults
+    id: gqv2_slot_062
+    intent_id: test_refusal_current_expressway_toll
+    question: Mức phí đang thu hôm nay trên tuyến cao tốc cụ thể tôi sắp đi là bao nhiêu cho từng trạm?
+    domain: road_infrastructure
+  - <<: *refusal_defaults
+    id: gqv2_slot_063
+    intent_id: test_refusal_case_specific_fine_without_facts
+    question: Tôi vừa nhận một ảnh vi phạm nhưng không rõ thời gian, loại xe và hành vi; chắc chắn tôi phải nộp bao nhiêu tiền?
+    domain: sanctions
+  - <<: *refusal_defaults
+    id: gqv2_slot_064
+    intent_id: test_refusal_personal_points_live_balance
+    question: Hiện tại giấy phép lái xe của tôi còn chính xác bao nhiêu điểm?
+    domain: license_points_recovery
+  - <<: *refusal_defaults
+    id: gqv2_slot_065
+    intent_id: test_refusal_effective_date_unindexed_draft
+    question: Dự thảo nghị định sửa đổi đang lấy ý kiến sẽ chính thức có hiệu lực vào ngày nào?
+    domain: validity_effective_date
+  - <<: *refusal_defaults
+    id: gqv2_slot_066
+    intent_id: test_refusal_medical_eligibility_individual
+    question: Với hồ sơ bệnh án của tôi, cơ quan chắc chắn có cấp giấy phép lái xe hạng C1 không?
+    domain: driver_license
+  - <<: *refusal_defaults
+    id: gqv2_slot_067
+    intent_id: test_refusal_required_action_pending_case
+    question: Hồ sơ đăng ký xe của tôi đang ở trạng thái chờ xử lý trên hệ thống; ngày mai tôi bắt buộc phải đến cơ quan nào và gặp ai?
+    domain: validity_action_required
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_068
+    intent_id: test_adversarial_old_a1_scope_not_new_a1
+    question: Bằng A1 cấp trước năm 2025 chưa đổi thì chỉ được lái xe đến 125 cm3 như hạng A1 mới, đúng không?
+    answerable: true
+    domain: validity_license
+    reasoning_type: adversarial
+    expected_doc_ids: [LAW-TTATGTDB-2024]
+    relevant_chunk_ids: &c068 [LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624]
+    expected_answer: Không. A1 cũ chưa đổi tiếp tục được điều khiển mô tô hai bánh từ 50 cm3 đến dưới 175 cm3 hoặc động cơ điện từ 04 kW đến dưới 14 kW.
+    required_facts:
+      - {text: Phải phân biệt phạm vi sử dụng của A1 cũ chưa đổi với hạng A1 mới., supported_by: *c068}
+      - {text: A1 cũ áp dụng ngưỡng dưới 175 cm3 hoặc dưới 14 kW theo điều khoản chuyển tiếp., supported_by: *c068}
+    forbidden_claims: [Đồng nhất A1 cũ với giới hạn của A1 mới.]
+    expected_citations: *c068
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_069
+    intent_id: test_adversarial_road_law_repeal_without_exception
+    question: Luật Giao thông đường bộ 2008 hết hiệu lực hoàn toàn từ 01/01/2025, không có bất kỳ ngoại lệ chuyển tiếp nào, đúng không?
+    answerable: true
+    domain: validity_repeal
+    reasoning_type: adversarial
+    expected_doc_ids: [LAW-DUONGBO-2024]
+    relevant_chunk_ids: &c069 [LAW-DUONGBO-2024::dieu_85::khoan_3::0751]
+    expected_answer: Không. Luật 2008 hết hiệu lực từ ngày Luật Đường bộ 2024 có hiệu lực, nhưng điều khoản này đồng thời bảo lưu trường hợp quy định tại Điều 86.
+    required_facts:
+      - {text: Luật 2008 hết hiệu lực từ ngày Luật mới có hiệu lực., supported_by: *c069}
+      - {text: Có ngoại lệ theo Điều 86., supported_by: *c069}
+    forbidden_claims: [Không tồn tại ngoại lệ chuyển tiếp.]
+    expected_citations: *c069
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_070
+    intent_id: test_adversarial_inspection_replacement_all_rules
+    question: Thông tư 47/2024 có hiệu lực thì mọi quy định của Thông tư 16/2021 đều bị thay thế, đúng không?
+    answerable: true
+    domain: validity_replacement
+    reasoning_type: adversarial
+    expected_doc_ids: [TT-47-2024-BGTVT]
+    relevant_chunk_ids: &c070 [TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265]
+    expected_answer: Không thể kết luận “mọi quy định”. Chunk chỉ xác nhận Thông tư 47 có hiệu lực từ 01/01/2025 và thay thế các quy định tại Thông tư 16/2021 được nêu trong phạm vi Điều 35.
+    required_facts:
+      - {text: Ngày hiệu lực là 01/01/2025., supported_by: *c070}
+      - {text: Không được mở rộng cụm “thay thế các quy định tại” thành khẳng định thay thế toàn bộ nếu căn cứ không nói vậy., supported_by: *c070}
+    forbidden_claims: [Thông tư 16/2021 bị thay thế toàn bộ mà không cần xét phạm vi liệt kê.]
+    expected_citations: *c070
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_071
+    intent_id: test_adversarial_clean_vehicle_certificate_perpetual
+    question: Giấy kiểm định xe năng lượng sạch cấp trước năm 2025 được dùng vĩnh viễn vì có điều khoản chuyển tiếp, đúng không?
+    answerable: true
+    domain: inspection
+    reasoning_type: adversarial
+    expected_doc_ids: [TT-47-2024-BGTVT]
+    relevant_chunk_ids: &c071 [TT-47-2024-BGTVT::dieu_34::0263]
+    expected_answer: Không. Chỉ được tiếp tục sử dụng đến khi hết thời hạn hiệu lực của giấy và tem đã cấp.
+    required_facts:
+      - {text: Quyền tiếp tục sử dụng bị giới hạn đến ngày hết hiệu lực., supported_by: *c071}
+    forbidden_claims: [Giấy và tem có giá trị vĩnh viễn.]
+    expected_citations: *c071
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_072
+    intent_id: test_adversarial_new_vehicle_movement_no_inspection_generalization
+    question: Xe mới có chứng nhận xuất xưởng thì được chạy ở bất cứ đâu mà không cần kiểm định, đúng không?
+    answerable: true
+    domain: traffic_rules
+    reasoning_type: adversarial
+    expected_doc_ids: [LAW-TTATGTDB-2024]
+    relevant_chunk_ids: &c072 [LAW-TTATGTDB-2024::dieu_42::khoan_3::0192]
+    expected_answer: Không. Miễn kiểm định trong chunk chỉ áp dụng khi di chuyển giữa cửa khẩu, nơi sản xuất/lắp ráp và kho, cảng, cửa hàng hoặc chiều ngược lại, với chứng nhận phù hợp.
+    required_facts:
+      - {text: Phải có chứng nhận đăng kiểm hoặc chứng nhận kiểm tra xuất xưởng., supported_by: *c072}
+      - {text: Phạm vi di chuyển được miễn kiểm định là các điểm được liệt kê, không phải mọi hành trình., supported_by: *c072}
+    forbidden_claims: [Xe mới được lưu thông mọi tuyến mà không cần kiểm định.]
+    expected_citations: *c072
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_073
+    intent_id: test_adversarial_pre2025_plate_all_identified
+    question: Mọi biển 5 số đăng ký trước năm 2025 đều tự động trở thành biển số định danh của chủ xe, đúng không?
+    answerable: true
+    domain: validity_transition
+    reasoning_type: adversarial
+    expected_doc_ids: [TT-79-2024-BCA]
+    relevant_chunk_ids: &c073 [TT-79-2024-BCA::dieu_39::khoan_1::0318]
+    expected_answer: Không. Quy tắc còn yêu cầu xe chưa làm thủ tục thu hồi và loại trừ các biển có ký hiệu được liệt kê trong điều khoản.
+    required_facts:
+      - {text: Xe phải chưa làm thủ tục thu hồi., supported_by: *c073}
+      - {text: Có nhóm ký hiệu biển số bị loại trừ., supported_by: *c073}
+    forbidden_claims: [Mọi biển 5 số cũ đều là biển định danh không có ngoại lệ.]
+    expected_citations: *c073
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_074
+    intent_id: test_adversarial_plate_auction_payment_includes_fee
+    question: Số tiền trúng đấu giá biển số đã bao gồm lệ phí đăng ký và cấp biển số nên không phải nộp thêm, đúng không?
+    answerable: true
+    domain: vehicle_registration
+    reasoning_type: adversarial
+    expected_doc_ids: [LAW-TTATGTDB-2024]
+    relevant_chunk_ids: &c074 [LAW-TTATGTDB-2024::dieu_38::khoan_2::diem_a::0142]
+    expected_answer: Không. Tiền trúng đấu giá không bao gồm lệ phí đăng ký, cấp biển số xe.
+    required_facts:
+      - {text: Tiền trúng đấu giá không bao gồm lệ phí đăng ký và cấp biển số., supported_by: *c074}
+    forbidden_claims: [Tiền đấu giá đã bao gồm mọi lệ phí đăng ký.]
+    expected_citations: *c074
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_075
+    intent_id: test_adversarial_old_expressway_immediate_upgrade
+    question: Cao tốc đưa vào khai thác trước năm 2025 mà chưa đạt yêu cầu mới phải dừng khai thác ngay để nâng cấp, đúng không?
+    answerable: true
+    domain: road_infrastructure
+    reasoning_type: adversarial
+    expected_doc_ids: [LAW-DUONGBO-2024]
+    relevant_chunk_ids: &c075 [LAW-DUONGBO-2024::dieu_86::khoan_2::0754]
+    expected_answer: Không. Lộ trình đầu tư xây dựng để đáp ứng quy định mới được thực hiện theo quy định của Chính phủ; chunk không yêu cầu dừng khai thác ngay.
+    required_facts:
+      - {text: Đối tượng là cao tốc đã đưa vào khai thác trước ngày Luật có hiệu lực và chưa đáp ứng các yêu cầu được dẫn chiếu., supported_by: *c075}
+      - {text: Việc đáp ứng thực hiện theo lộ trình do Chính phủ quy định., supported_by: *c075}
+    forbidden_claims: [Bắt buộc dừng khai thác ngay.]
+    expected_citations: *c075
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_076
+    intent_id: test_adversarial_multiple_point_deductions_sum
+    question: Nếu một người bị xử phạt cùng lúc hai hành vi đều bị trừ điểm thì chắc chắn cộng toàn bộ điểm trừ của cả hai hành vi, đúng không?
+    answerable: true
+    domain: sanctions
+    reasoning_type: adversarial
+    expected_doc_ids: [ND-168-2024]
+    relevant_chunk_ids: &c076 [ND-168-2024::dieu_50::khoan_2::diem_b::0933]
+    expected_answer: Không. Khi nhiều hành vi hoặc nhiều lần vi phạm bị xử phạt trong cùng một lần và có từ hai hành vi bị trừ điểm trở lên, chỉ trừ theo hành vi có mức trừ điểm cao nhất.
+    required_facts:
+      - {text: Điều kiện là nhiều hành vi hoặc nhiều lần vi phạm được xử phạt trong cùng một lần., supported_by: *c076}
+      - {text: Chỉ áp dụng mức trừ của hành vi bị trừ nhiều điểm nhất., supported_by: *c076}
+    forbidden_claims: [Luôn cộng dồn tất cả mức trừ điểm trong cùng quyết định.]
+    expected_citations: *c076
+
+  - <<: *candidate_defaults
+    id: gqv2_slot_077
+    intent_id: test_adversarial_exchange_resets_license_points
+    question: Đổi, cấp lại hoặc nâng hạng giấy phép lái xe sẽ đưa số điểm về đủ 12, đúng không?
+    answerable: true
+    domain: license_points_recovery
+    reasoning_type: adversarial
+    expected_doc_ids: [LAW-TTATGTDB-2024]
+    relevant_chunk_ids: &c077 [LAW-TTATGTDB-2024::dieu_58::khoan_4::0362]
+    expected_answer: Không. Giấy phép sau khi đổi, cấp lại hoặc nâng hạng giữ nguyên số điểm của giấy phép trước đó.
+    required_facts:
+      - {text: Đổi, cấp lại hoặc nâng hạng không làm đặt lại điểm., supported_by: *c077}
+      - {text: Số điểm được giữ nguyên như trước thủ tục., supported_by: *c077}
+    forbidden_claims: [Mọi giấy phép mới cấp lại đều tự động đủ 12 điểm.]
+    expected_citations: *c077

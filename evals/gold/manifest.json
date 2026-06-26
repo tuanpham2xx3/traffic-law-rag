@@ -1,0 +1,47 @@
+{
+  "baseline_sources": {
+    "data\\laws\\eval\\research\\phase4_reranker_demo\\phase4_retrieval_report.json": "022ed770bbe2ba65570603ea82cc60dd23bdfb08b89288532ce2160761629d6a",
+    "data\\laws\\eval\\research\\phase4_reranker_demo\\phase4_retrieval_summary.md": "17c84db7c8b51872b529e1ef13d11700d4506526ab3f274819d119594c074f03"
+  },
+  "corpus": "corpus_v1",
+  "dataset_version": "2.0-rc1",
+  "dedup_polished_case_count": 10,
+  "human_rejection_fixed_case_count": 20,
+  "last_dedup_polish": "2026-06-26",
+  "last_human_rejection_fix": "2026-06-26",
+  "legacy_sources": {
+    "tests\\fixtures\\multihop-gold-set.yaml": "9766d5cf7204ce44d04b55f2df58bcaf6f61441ce8888ebea181fe5351c1fd37",
+    "tests\\fixtures\\rag-answer-gold-set.yaml": "a12532842ce95d1397e79fe89d61d6590a1de14ab0604d03ee8c04e9af99db05",
+    "tests\\fixtures\\retrieval-gold-set.yaml": "f8565bfec9b43574a2f95761a14ecd0cb4943e161580dd4a63d473b04e73c212",
+    "tests\\fixtures\\validity-gold-set.yaml": "d39da4241bcd690f54ebbb5192da50a305ac377e0bac5c5c4215f497ce150b41"
+  },
+  "pilot_manifest": {
+    "entries": 20,
+    "path": "evals\\gold\\pilot-manifest.yaml",
+    "sha256": "aaa3b2243edf27b583835c7e2b429d92b24ff0355f2c22deb7860bf40d4be9c5"
+  },
+  "review_log_sha256": "5f9801c845081cff1bc8253aa6495377de32bb77a81b7facd3b8d85624f1bf41",
+  "schema_version": "2.0",
+  "sealed_test_release_reason": "Gold v2 rc1 retrieval decision benchmark",
+  "sealed_test_released": true,
+  "sealed_test_status": "consumed_for_rc1_decision_replace_before_future_tuning",
+  "splits": {
+    "dev": {
+      "entries": 70,
+      "path": "evals\\gold\\dev.yaml",
+      "sha256": "cc5d020fcd3e0b5f32a6df6d76e4e10a00e78572612d791e6c44f1d3917cb0bd"
+    },
+    "test": {
+      "entries": 30,
+      "path": "evals\\gold\\test.yaml",
+      "sealed": true,
+      "sha256": "67ce3570dcb94333944e7c74e6c4d611e84ad79c40f5cca4c12a0dd6e0001ad4"
+    },
+    "validation": {
+      "entries": 20,
+      "path": "evals\\gold\\validation.yaml",
+      "sha256": "7b5524d68cb7fb8943f62bcadcd8084e60180fca05f6fcc0f1570da35a601950"
+    }
+  },
+  "status": "source_verified_pending_human_approval"
+}

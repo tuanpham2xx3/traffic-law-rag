@@ -1,0 +1,421 @@
+schema_version: "2.0"
+dataset_version: "2.0-draft"
+cases:
+- id: gqv2_val_028_effective_action_roads
+  intent_id: val_effective_date_road_projects_action
+  split: validation
+  status: drafted
+  question: Từ ngày nào Luật Đường bộ 2024 áp dụng chung, và dự án cao tốc đã được quyết định chủ trương đầu tư trước ngày đó nhưng chưa đủ yêu cầu của Luật thì có phải làm lại quyết định hay được tiếp tục?
+  answerable: true
+  domain: validity_action_required
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-DUONGBO-2024]
+  relevant_chunk_ids: ["LAW-DUONGBO-2024::dieu_85::khoan_1::0749", "LAW-DUONGBO-2024::dieu_86::khoan_1::0753"]
+  expected_answer: Luật áp dụng chung từ ngày 01/01/2025. Dự án cao tốc đã được quyết định chủ trương đầu tư trước ngày này mà chưa đáp ứng đầy đủ yêu cầu của Luật vẫn được tiếp tục đầu tư theo quyết định chủ trương đầu tư đã được cấp có thẩm quyền phê duyệt.
+  required_facts:
+  - {text: "Ngày hiệu lực chung là 01/01/2025.", supported_by: ["LAW-DUONGBO-2024::dieu_85::khoan_1::0749"]}
+  - {text: "Dự án thuộc trường hợp chuyển tiếp được tiếp tục theo quyết định chủ trương đầu tư đã phê duyệt.", supported_by: ["LAW-DUONGBO-2024::dieu_86::khoan_1::0753"]}
+  forbidden_claims: ["Mọi quy định của Luật đều chỉ có hiệu lực từ 01/01/2025.", "Dự án bắt buộc phải xin lại quyết định chủ trương đầu tư."]
+  expected_citations: ["LAW-DUONGBO-2024::dieu_85::khoan_1::0749", "LAW-DUONGBO-2024::dieu_86::khoan_1::0753"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_029_license_validity_idp
+  intent_id: val_idp_validity_and_documents_vietnam
+  split: validation
+  status: drafted
+  question: Một người có giấy phép lái xe quốc tế do quốc gia thành viên Công ước Viên cấp muốn lái xe tại Việt Nam thì giấy phép quốc tế được có thời hạn tối đa bao lâu và phải mang kèm giấy tờ gì?
+  answerable: true
+  domain: validity_license
+  reasoning_type: multi_hop
+  difficulty: medium
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-TTATGTDB-2024]
+  relevant_chunk_ids: ["LAW-TTATGTDB-2024::dieu_57::khoan_8::diem_a::0353", "LAW-TTATGTDB-2024::dieu_57::khoan_8::diem_b::0354"]
+  expected_answer: Giấy phép lái xe quốc tế có thời hạn không quá 03 năm kể từ ngày cấp và không được dài hơn thời hạn còn hiệu lực của giấy phép lái xe quốc gia. Khi lái xe tại Việt Nam, người lái phải mang cả giấy phép quốc tế và giấy phép quốc gia phù hợp hạng xe, còn thời hạn sử dụng.
+  required_facts:
+  - {text: "Thời hạn giấy phép quốc tế không quá 03 năm và phải phù hợp thời hạn của giấy phép quốc gia.", supported_by: ["LAW-TTATGTDB-2024::dieu_57::khoan_8::diem_a::0353"]}
+  - {text: "Phải mang cả giấy phép quốc tế và giấy phép quốc gia phù hợp, còn hạn.", supported_by: ["LAW-TTATGTDB-2024::dieu_57::khoan_8::diem_b::0354"]}
+  forbidden_claims: ["Chỉ cần mang giấy phép lái xe quốc tế.", "Giấy phép quốc tế luôn có thời hạn đúng 03 năm."]
+  expected_citations: ["LAW-TTATGTDB-2024::dieu_57::khoan_8::diem_a::0353", "LAW-TTATGTDB-2024::dieu_57::khoan_8::diem_b::0354"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_030_roads_repeal_exception
+  intent_id: val_old_road_law_repeal_transition_exception
+  split: validation
+  status: drafted
+  question: Luật Giao thông đường bộ 2008 hết hiệu lực khi nào theo Luật Đường bộ 2024, và việc hết hiệu lực đó có ngoại lệ chuyển tiếp nào được nêu ngay trong Luật mới không?
+  answerable: true
+  domain: validity_repeal
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-DUONGBO-2024]
+  relevant_chunk_ids: ["LAW-DUONGBO-2024::dieu_85::khoan_1::0749", "LAW-DUONGBO-2024::dieu_85::khoan_3::0751"]
+  expected_answer: Luật Giao thông đường bộ 2008 (đã được sửa đổi, bổ sung) hết hiệu lực từ ngày 01/01/2025, là ngày Luật Đường bộ 2024 có hiệu lực chung. Tuy nhiên, khoản 3 Điều 85 bảo lưu ngoại lệ đối với các trường hợp chuyển tiếp tại Điều 86 của Luật Đường bộ 2024.
+  required_facts:
+  - {text: "Ngày hiệu lực chung của Luật Đường bộ 2024 là 01/01/2025.", supported_by: ["LAW-DUONGBO-2024::dieu_85::khoan_1::0749"]}
+  - {text: "Luật 2008 hết hiệu lực từ ngày đó, trừ trường hợp tại Điều 86.", supported_by: ["LAW-DUONGBO-2024::dieu_85::khoan_3::0751"]}
+  forbidden_claims: ["Luật 2008 hết hiệu lực toàn bộ từ 01/10/2024.", "Không có bất kỳ ngoại lệ chuyển tiếp nào."]
+  expected_citations: ["LAW-DUONGBO-2024::dieu_85::khoan_1::0749", "LAW-DUONGBO-2024::dieu_85::khoan_3::0751"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_031_inspection_rules_replacement
+  intent_id: val_tt47_replaces_tt16_and_tt02
+  split: validation
+  status: drafted
+  question: Từ ngày nào Thông tư 47/2024/TT-BGTVT thay thế các quy định về kiểm định tại Thông tư 16/2021 và văn bản sửa đổi là Thông tư 02/2023?
+  answerable: true
+  domain: validity_replacement
+  reasoning_type: multi_hop
+  difficulty: medium
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [TT-47-2024-BGTVT]
+  relevant_chunk_ids: ["TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265", "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_b::0266"]
+  expected_answer: Từ ngày 01/01/2025, Thông tư 47/2024/TT-BGTVT có hiệu lực và thay thế các quy định tại cả Thông tư 16/2021/TT-BGTVT và Thông tư 02/2023/TT-BGTVT.
+  required_facts:
+  - {text: "Thông tư 47 có hiệu lực và thay thế Thông tư 16 từ 01/01/2025.", supported_by: ["TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265"]}
+  - {text: "Thông tư 02/2023 cũng nằm trong danh sách bị thay thế.", supported_by: ["TT-47-2024-BGTVT::dieu_35::khoan_1::diem_b::0266"]}
+  forbidden_claims: ["Thông tư 02/2023 vẫn tiếp tục áp dụng độc lập sau 01/01/2025.", "Ngày thay thế là ngày ký 15/11/2024."]
+  expected_citations: ["TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265", "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_b::0266"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_032_offsite_inspection_conditions
+  intent_id: val_offsite_vehicle_inspection_case_equipment
+  split: validation
+  status: drafted
+  question: Xe cơ giới quá khổ vượt khả năng mặt bằng, thiết bị của dây chuyền đăng kiểm có thể được kiểm định ngoài cơ sở đăng kiểm không, và cơ sở đăng kiểm phải bảo đảm điều kiện thiết bị gì?
+  answerable: true
+  domain: inspection
+  reasoning_type: multi_hop
+  difficulty: medium
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [TT-47-2024-BGTVT]
+  relevant_chunk_ids: ["TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0025", "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0026"]
+  expected_answer: Có. Đây là một trường hợp được kiểm định ngoài cơ sở đăng kiểm. Khi thực hiện, cơ sở đăng kiểm vẫn phải có đủ dụng cụ, thiết bị kiểm tra theo quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm.
+  required_facts:
+  - {text: "Xe quá khổ, quá tải vượt khả năng dây chuyền thuộc trường hợp được kiểm định ngoài cơ sở.", supported_by: ["TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0025"]}
+  - {text: "Cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị theo quy chuẩn.", supported_by: ["TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0026"]}
+  forbidden_claims: ["Mọi xe đều được yêu cầu kiểm định ngoài cơ sở.", "Kiểm định ngoài cơ sở không cần thiết bị theo quy chuẩn."]
+  expected_citations: ["TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0025", "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0026"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_033_overtaking_signal_decision
+  intent_id: val_overtake_conditions_front_vehicle_signal
+  split: validation
+  status: drafted
+  question: Khi xe phía sau xin vượt, xe phía trước phải báo hiệu thế nào trong trường hợp an toàn và không an toàn, và xe sau chỉ được vượt khi những điều kiện cơ bản nào được đáp ứng?
+  answerable: true
+  domain: traffic_rules
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-TTATGTDB-2024]
+  relevant_chunk_ids: ["LAW-TTATGTDB-2024::dieu_14::khoan_3::0153", "LAW-TTATGTDB-2024::dieu_14::khoan_4::0154"]
+  expected_answer: Nếu đủ an toàn, xe trước phải giảm tốc độ, bật tín hiệu rẽ phải và đi sát bên phải đến khi xe sau vượt qua; nếu có chướng ngại vật hoặc không đủ an toàn thì bật tín hiệu rẽ trái để báo chưa được vượt. Xe sau chỉ được vượt khi phía trước không có chướng ngại vật, đoạn vượt không có xe ngược chiều, xe trước không đang xin vượt xe khác và đã có tín hiệu rẽ phải, tránh về bên phải.
+  required_facts:
+  - {text: "Xe sau chỉ vượt khi đủ các điều kiện tại khoản 3.", supported_by: ["LAW-TTATGTDB-2024::dieu_14::khoan_3::0153"]}
+  - {text: "Xe trước dùng tín hiệu rẽ phải nếu cho vượt, rẽ trái nếu chưa an toàn.", supported_by: ["LAW-TTATGTDB-2024::dieu_14::khoan_4::0154"]}
+  forbidden_claims: ["Xe trước bật tín hiệu rẽ trái để cho xe sau vượt.", "Có tín hiệu của xe trước là đủ để vượt mà không cần quan sát xe ngược chiều."]
+  expected_citations: ["LAW-TTATGTDB-2024::dieu_14::khoan_3::0153", "LAW-TTATGTDB-2024::dieu_14::khoan_4::0154"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_034_old_b1_transition_exchange
+  intent_id: val_old_b1_auto_use_and_exchange
+  split: validation
+  status: drafted
+  question: Giấy phép B1 số tự động cấp trước 01/01/2025 nếu chưa đổi thì tiếp tục dùng ra sao, còn nếu người giữ bằng có nhu cầu đổi hoặc cấp lại thì được đổi sang hạng nào?
+  answerable: true
+  domain: validity_transition
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-TTATGTDB-2024]
+  relevant_chunk_ids: ["LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_dd::0628", "LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_dd::0639"]
+  expected_answer: Nếu chưa đổi, cấp lại thì bằng B1 số tự động cũ tiếp tục cho phép điều khiển xe ô tô số tự động chở người đến 08 chỗ không kể chỗ lái và xe ô tô tải số tự động có trọng tải dưới 3.500 kg. Nếu có nhu cầu đổi hoặc cấp lại, bằng được đổi sang hạng B với điều kiện hạn chế chỉ được điều khiển xe ô tô số tự động.
+  required_facts:
+  - {text: "Bằng B1 số tự động cũ chưa đổi tiếp tục có phạm vi sử dụng theo quy định chuyển tiếp.", supported_by: ["LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_dd::0628"]}
+  - {text: "Khi đổi hoặc cấp lại, chuyển sang hạng B hạn chế xe số tự động.", supported_by: ["LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_dd::0639"]}
+  forbidden_claims: ["Bằng B1 số tự động cũ tự động mất hiệu lực ngày 01/01/2025.", "Đổi sang hạng B không có hạn chế loại hộp số."]
+  expected_citations: ["LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_dd::0628", "LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_dd::0639"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_035_online_registration_vehicle_check
+  intent_id: val_online_registration_general_rule_exception
+  split: validation
+  status: drafted
+  question: Quy tắc chung khi cấp mới đăng ký xe là phải đưa xe đến kiểm tra, vậy công dân Việt Nam đăng ký trực tuyến toàn trình cho xe sản xuất, lắp ráp hoặc nhập khẩu có ngoại lệ gì và khi nhận kết quả phải nộp gì?
+  answerable: true
+  domain: vehicle_registration
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [TT-79-2024-BCA]
+  relevant_chunk_ids: ["TT-79-2024-BCA::dieu_6::khoan_2::0041", "TT-79-2024-BCA::dieu_6::khoan_3::0042"]
+  expected_answer: Trường hợp trực tuyến toàn trình nêu trên được miễn đưa xe đến kiểm tra. Chủ xe dùng tài khoản định danh điện tử mức độ 2 để kê khai, nộp hồ sơ; khi nhận kết quả phải nộp giấy tờ chất lượng tương ứng có bản chà số máy, số khung đóng dấu giáp lai, hoặc bản in từ hệ thống dữ liệu điện tử nếu không có bản giấy.
+  required_facts:
+  - {text: "Quy tắc đưa xe đi kiểm tra có ngoại lệ đăng ký trực tuyến toàn trình.", supported_by: ["TT-79-2024-BCA::dieu_6::khoan_2::0041"]}
+  - {text: "Ngoại lệ có phạm vi, điều kiện tài khoản và nghĩa vụ nộp giấy tờ chất lượng khi nhận kết quả.", supported_by: ["TT-79-2024-BCA::dieu_6::khoan_3::0042"]}
+  forbidden_claims: ["Mọi chủ thể và mọi loại thủ tục trực tuyến đều được miễn kiểm tra xe.", "Nhận kết quả không phải nộp giấy tờ chất lượng hoặc bản chà."]
+  expected_citations: ["TT-79-2024-BCA::dieu_6::khoan_2::0041", "TT-79-2024-BCA::dieu_6::khoan_3::0042"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_036_roadwork_no_permit_safety
+  intent_id: val_road_repair_no_permit_and_safety
+  split: validation
+  status: drafted
+  question: Sửa chữa, thay thế thiết bị trên đường bộ đang khai thác trong trường hợp nào không cần giấy phép thi công, và có thể vì được miễn giấy phép mà bỏ các biện pháp cảnh báo an toàn không?
+  answerable: true
+  domain: road_infrastructure
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-DUONGBO-2024]
+  relevant_chunk_ids: ["LAW-DUONGBO-2024::dieu_32::khoan_3::diem_e::0342", "LAW-DUONGBO-2024::dieu_32::khoan_4::0348"]
+  expected_answer: Chỉ được miễn giấy phép khi đồng thời không đào, khoan, xẻ công trình; không ảnh hưởng chất lượng, tải trọng, khổ giới hạn; không gây ùn tắc, không thu hẹp mặt đường và không phải điều chỉnh, phân luồng, phân làn. Không được suy ra miễn giấy phép là miễn an toàn; việc thi công trên đường đang khai thác vẫn phải bảo đảm cảnh báo, hướng dẫn, báo hiệu, rào chắn và bảo hộ phù hợp theo quy định áp dụng.
+  required_facts:
+  - {text: "Miễn giấy phép chỉ khi đồng thời đáp ứng toàn bộ điều kiện được liệt kê.", supported_by: ["LAW-DUONGBO-2024::dieu_32::khoan_3::diem_e::0342"]}
+  - {text: "Luật đặt ra các biện pháp cảnh báo và bảo đảm an toàn trong thi công trên đường đang khai thác.", supported_by: ["LAW-DUONGBO-2024::dieu_32::khoan_4::0348"]}
+  forbidden_claims: ["Chỉ cần đáp ứng một trong các điều kiện là được miễn giấy phép.", "Miễn giấy phép đồng nghĩa miễn mọi nghĩa vụ bảo đảm an toàn."]
+  expected_citations: ["LAW-DUONGBO-2024::dieu_32::khoan_3::diem_e::0342", "LAW-DUONGBO-2024::dieu_32::khoan_4::0348"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_037_alcohol_car_penalty_levels
+  intent_id: val_car_alcohol_prohibition_low_high_penalty
+  split: validation
+  status: drafted
+  question: Luật có cấm lái xe khi chỉ phát hiện nồng độ cồn nhưng chưa vượt 50 mg/100 ml máu không, và với người lái ô tô thì mức phạt tiền ở ngưỡng thấp này khác ngưỡng vượt 80 mg/100 ml máu thế nào?
+  answerable: true
+  domain: sanctions
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-TTATGTDB-2024, ND-168-2024]
+  relevant_chunk_ids: ["LAW-TTATGTDB-2024::dieu_9::khoan_2::0069", "ND-168-2024::dieu_6::khoan_6::diem_c::0105", "ND-168-2024::dieu_6::khoan_11::diem_a::0115"]
+  expected_answer: Có. Luật cấm điều khiển phương tiện khi trong máu hoặc hơi thở có nồng độ cồn. Với người lái ô tô, mức chưa vượt 50 mg/100 ml máu hoặc 0,25 mg/lít khí thở bị phạt 6–8 triệu đồng; mức vượt 80 mg/100 ml máu hoặc 0,4 mg/lít khí thở bị phạt 30–40 triệu đồng.
+  required_facts:
+  - {text: "Có nồng độ cồn khi điều khiển phương tiện là hành vi bị cấm.", supported_by: ["LAW-TTATGTDB-2024::dieu_9::khoan_2::0069"]}
+  - {text: "Ngưỡng thấp bị phạt 6–8 triệu đồng; ngưỡng cao bị phạt 30–40 triệu đồng.", supported_by: ["ND-168-2024::dieu_6::khoan_6::diem_c::0105", "ND-168-2024::dieu_6::khoan_11::diem_a::0115"]}
+  forbidden_claims: ["Dưới 50 mg/100 ml máu thì không vi phạm.", "Hai ngưỡng có cùng mức phạt."]
+  expected_citations: ["LAW-TTATGTDB-2024::dieu_9::khoan_2::0069", "ND-168-2024::dieu_6::khoan_6::diem_c::0105", "ND-168-2024::dieu_6::khoan_11::diem_a::0115"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_038_zero_points_recovery_process
+  intent_id: val_zero_points_wait_test_auto_restore
+  split: validation
+  status: drafted
+  question: Người bị trừ hết điểm giấy phép lái xe phải chờ bao lâu mới được kiểm tra, điều kiện nào để phục hồi đủ 12 điểm và dữ liệu được cập nhật ra sao?
+  answerable: true
+  domain: license_points_recovery
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-TTATGTDB-2024, ND-168-2024]
+  relevant_chunk_ids: ["LAW-TTATGTDB-2024::dieu_58::khoan_3::0361", "ND-168-2024::dieu_51::khoan_3::diem_a::0946"]
+  expected_answer: Phải chờ ít nhất 06 tháng kể từ ngày bị trừ hết điểm mới được tham gia kiểm tra kiến thức pháp luật. Khi đạt yêu cầu, kết quả kiểm tra được cập nhật vào phần mềm, đồng bộ với cơ sở dữ liệu xử lý vi phạm và điểm giấy phép được tự động phục hồi đủ 12 điểm trong cơ sở dữ liệu.
+  required_facts:
+  - {text: "Thời gian chờ tối thiểu là 06 tháng và phải kiểm tra đạt yêu cầu.", supported_by: ["LAW-TTATGTDB-2024::dieu_58::khoan_3::0361"]}
+  - {text: "Kết quả được đồng bộ và dữ liệu điểm tự động phục hồi đủ 12 điểm.", supported_by: ["ND-168-2024::dieu_51::khoan_3::diem_a::0946"]}
+  forbidden_claims: ["Đủ 06 tháng thì tự phục hồi điểm mà không cần kiểm tra.", "Chỉ phục hồi 10 điểm."]
+  expected_citations: ["LAW-TTATGTDB-2024::dieu_58::khoan_3::0361", "ND-168-2024::dieu_51::khoan_3::diem_a::0946"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_039_effective_dates_law_exception
+  intent_id: val_traffic_safety_law_general_delayed_clause
+  split: validation
+  status: drafted
+  question: Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực chung từ ngày nào, và quy định tại khoản 3 Điều 10 có cùng ngày hiệu lực không?
+  answerable: true
+  domain: validity_effective_date
+  reasoning_type: multi_hop
+  difficulty: medium
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-TTATGTDB-2024]
+  relevant_chunk_ids: ["LAW-TTATGTDB-2024::dieu_88::khoan_1::0618", "LAW-TTATGTDB-2024::dieu_88::khoan_2::0619"]
+  expected_answer: Luật có hiệu lực chung từ ngày 01/01/2025. Riêng khoản 3 Điều 10 có hiệu lực muộn hơn, từ ngày 01/01/2026.
+  required_facts:
+  - {text: "Ngày hiệu lực chung là 01/01/2025.", supported_by: ["LAW-TTATGTDB-2024::dieu_88::khoan_1::0618"]}
+  - {text: "Khoản 3 Điều 10 có hiệu lực từ 01/01/2026.", supported_by: ["LAW-TTATGTDB-2024::dieu_88::khoan_2::0619"]}
+  forbidden_claims: ["Toàn bộ Luật có hiệu lực đồng thời ngày 01/01/2025.", "Khoản 3 Điều 10 có hiệu lực từ ngày thông qua Luật."]
+  expected_citations: ["LAW-TTATGTDB-2024::dieu_88::khoan_1::0618", "LAW-TTATGTDB-2024::dieu_88::khoan_2::0619"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_040_rental_driver_license_requirements
+  intent_id: val_self_drive_rental_license_points_documents
+  split: validation
+  status: drafted
+  question: Đơn vị cho thuê ô tô tự lái được giao xe cho người có bằng đúng hạng nhưng đã hết điểm không, và người thuê khi lái xe còn phải mang những giấy tờ cơ bản nào?
+  answerable: true
+  domain: driver_license
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-DUONGBO-2024, LAW-TTATGTDB-2024]
+  relevant_chunk_ids: ["LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_b::0314", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_c::0315", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_d::0316"]
+  expected_answer: Không. Đơn vị chỉ được cho thuê khi người thuê có giấy phép còn điểm, còn hiệu lực và phù hợp loại xe. Khi tham gia giao thông, người lái phải mang đăng ký xe (hoặc bản sao chứng thực kèm giấy xác nhận của tổ chức tín dụng trong trường hợp luật định), giấy phép lái xe phù hợp, chứng nhận kiểm định và chứng nhận bảo hiểm bắt buộc trách nhiệm dân sự.
+  required_facts:
+  - {text: "Người thuê phải có giấy phép còn điểm, còn hiệu lực, phù hợp loại xe.", supported_by: ["LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708"]}
+  - {text: "Người lái phải mang đăng ký, giấy phép lái xe, chứng nhận kiểm định và bảo hiểm bắt buộc.", supported_by: ["LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_b::0314", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_c::0315", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_d::0316"]}
+  forbidden_claims: ["Bằng đúng hạng là đủ dù đã hết điểm.", "Xe thuê tự lái không cần chứng nhận bảo hiểm bắt buộc."]
+  expected_citations: ["LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_b::0314", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_c::0315", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_d::0316"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_041_old_a1_optional_exchange
+  intent_id: val_old_a1_continued_use_or_exchange
+  split: validation
+  status: drafted
+  question: Bằng A1 cấp trước 01/01/2025 có bắt buộc đổi ngay không; nếu chưa đổi thì được lái xe nào, còn khi có nhu cầu đổi hoặc cấp lại thì chuyển sang hạng gì và bị hạn chế ra sao?
+  answerable: true
+  domain: validity_action_required
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-TTATGTDB-2024]
+  relevant_chunk_ids: ["LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624", "LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_a::0635"]
+  expected_answer: Không bắt buộc đổi ngay chỉ vì Luật có hiệu lực. Nếu chưa đổi, cấp lại, bằng A1 cũ tiếp tục dùng cho xe mô tô hai bánh từ 50 cm3 đến dưới 175 cm3 hoặc công suất động cơ điện từ 4 kW đến dưới 14 kW. Khi có nhu cầu đổi, cấp lại thì chuyển sang hạng A với điều kiện hạn chế chỉ được điều khiển xe mô tô hai bánh dưới 175 cm3 hoặc dưới 14 kW.
+  required_facts:
+  - {text: "Bằng A1 cũ chưa đổi tiếp tục có giá trị trong phạm vi chuyển tiếp.", supported_by: ["LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624"]}
+  - {text: "Khi đổi hoặc cấp lại, chuyển sang hạng A có hạn chế dưới 175 cm3 hoặc dưới 14 kW.", supported_by: ["LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_a::0635"]}
+  forbidden_claims: ["Bắt buộc đổi mọi bằng A1 cũ ngay ngày 01/01/2025.", "Bằng A sau đổi không có giới hạn dung tích hoặc công suất."]
+  expected_citations: ["LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624", "LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_a::0635"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_042_license_expired_or_withdrawn
+  intent_id: val_license_invalid_expired_withdrawn_and_driving
+  split: validation
+  status: drafted
+  question: Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn còn điểm không?
+  answerable: true
+  domain: validity_license
+  reasoning_type: multi_hop
+  difficulty: medium
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-TTATGTDB-2024]
+  relevant_chunk_ids: ["LAW-TTATGTDB-2024::dieu_57::khoan_7::diem_a::0351", "LAW-TTATGTDB-2024::dieu_57::khoan_7::diem_b::0352", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313"]
+  expected_answer: Không. Giấy phép hết thời hạn hoặc bị thu hồi đều không có hiệu lực. Người lái xe phải có giấy phép đồng thời còn điểm, còn hiệu lực và phù hợp loại xe; việc còn điểm không làm một giấy phép hết hạn hoặc bị thu hồi trở lại hợp lệ.
+  required_facts:
+  - {text: "Giấy phép hết hạn hoặc bị thu hồi không có hiệu lực.", supported_by: ["LAW-TTATGTDB-2024::dieu_57::khoan_7::diem_a::0351", "LAW-TTATGTDB-2024::dieu_57::khoan_7::diem_b::0352"]}
+  - {text: "Người lái phải có giấy phép còn điểm, còn hiệu lực và phù hợp loại xe.", supported_by: ["LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313"]}
+  forbidden_claims: ["Còn điểm thì giấy phép hết hạn vẫn dùng được.", "Giấy phép bị thu hồi chỉ tạm mất hiệu lực nếu còn điểm."]
+  expected_citations: ["LAW-TTATGTDB-2024::dieu_57::khoan_7::diem_a::0351", "LAW-TTATGTDB-2024::dieu_57::khoan_7::diem_b::0352", "LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_043_repeal_and_road_transition
+  intent_id: val_old_road_law_repeal_highway_transition
+  split: validation
+  status: drafted
+  question: Sau khi Luật Giao thông đường bộ 2008 hết hiệu lực, tuyến cao tốc đã khai thác trước Luật Đường bộ 2024 nhưng chưa đáp ứng yêu cầu mới có bị buộc dừng khai thác ngay không?
+  answerable: true
+  domain: validity_repeal
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: "2026-06-24"
+  expected_doc_ids: [LAW-DUONGBO-2024]
+  relevant_chunk_ids: ["LAW-DUONGBO-2024::dieu_85::khoan_3::0751", "LAW-DUONGBO-2024::dieu_86::khoan_2::0754"]
+  expected_answer: Không thể kết luận phải dừng ngay. Luật cũ hết hiệu lực nhưng khoản 3 Điều 85 bảo lưu trường hợp chuyển tiếp tại Điều 86. Với cao tốc đã đưa vào khai thác trước ngày Luật mới có hiệu lực mà chưa đáp ứng các yêu cầu được nêu, lộ trình đầu tư xây dựng để đáp ứng Luật mới thực hiện theo quy định của Chính phủ.
+  required_facts:
+  - {text: "Việc hết hiệu lực của Luật cũ có ngoại lệ chuyển tiếp tại Điều 86.", supported_by: ["LAW-DUONGBO-2024::dieu_85::khoan_3::0751"]}
+  - {text: "Cao tốc đã khai thác thuộc trường hợp nêu trên thực hiện lộ trình theo quy định của Chính phủ.", supported_by: ["LAW-DUONGBO-2024::dieu_86::khoan_2::0754"]}
+  forbidden_claims: ["Mọi cao tốc chưa đạt yêu cầu phải dừng khai thác ngay.", "Luật cũ vẫn tiếp tục áp dụng toàn bộ vô thời hạn."]
+  expected_citations: ["LAW-DUONGBO-2024::dieu_85::khoan_3::0751", "LAW-DUONGBO-2024::dieu_86::khoan_2::0754"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_044_tt47_replacement_date
+  intent_id: val_temporal_tt47_tt30_replacement
+  split: validation
+  status: drafted
+  question: Ngày 20/12/2024, Thông tư 47/2024 đã thay thế quy định sửa đổi về kiểm định tại Thông tư 30/2024 chưa; từ thời điểm nào việc thay thế xảy ra?
+  answerable: true
+  domain: validity_replacement
+  reasoning_type: temporal
+  difficulty: medium
+  as_of_date: "2024-12-20"
+  expected_doc_ids: [TT-47-2024-BGTVT]
+  relevant_chunk_ids: ["TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268"]
+  expected_answer: Chưa. Thông tư 47 có hiệu lực và thay thế quy định tại Thông tư 30/2024 kể từ ngày 01/01/2025; do đó tại ngày 20/12/2024 việc thay thế này chưa xảy ra.
+  required_facts:
+  - {text: "Thông tư 47 thay thế Thông tư 30 kể từ 01/01/2025.", supported_by: ["TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268"]}
+  forbidden_claims: ["Việc thay thế có hiệu lực ngay ngày ký 15/11/2024.", "Ngày 20/12/2024 Thông tư 30 đã bị thay thế."]
+  expected_citations: ["TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_045_clean_vehicle_inspection_transition
+  intent_id: val_temporal_clean_vehicle_inspection_certificate
+  split: validation
+  status: drafted
+  question: Tem kiểm định của xe sử dụng năng lượng sạch được cấp trước 01/01/2025 có mất giá trị ngay khi Thông tư 47/2024 có hiệu lực không?
+  answerable: true
+  domain: inspection
+  reasoning_type: temporal
+  difficulty: medium
+  as_of_date: "2025-01-01"
+  expected_doc_ids: [TT-47-2024-BGTVT]
+  relevant_chunk_ids: ["TT-47-2024-BGTVT::dieu_34::0263", "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265"]
+  expected_answer: Không. Dù Thông tư 47 có hiệu lực từ 01/01/2025, giấy kiểm định và tem kiểm định đã cấp trước thời điểm này cho xe sử dụng năng lượng sạch, xanh, thân thiện môi trường vẫn được tiếp tục sử dụng đến hết thời hạn hiệu lực.
+  required_facts:
+  - {text: "Giấy và tem đã cấp trước ngày hiệu lực được dùng đến hết hạn.", supported_by: ["TT-47-2024-BGTVT::dieu_34::0263"]}
+  - {text: "Thông tư 47 có hiệu lực từ 01/01/2025.", supported_by: ["TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265"]}
+  forbidden_claims: ["Mọi tem kiểm định cũ mất hiệu lực ngày 01/01/2025.", "Quy định chuyển tiếp áp dụng cho mọi loại giấy tờ không giới hạn."]
+  expected_citations: ["TT-47-2024-BGTVT::dieu_34::0263", "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_046_delayed_traffic_rule
+  intent_id: val_temporal_article10_clause3_effective
+  split: validation
+  status: drafted
+  question: Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?
+  answerable: true
+  domain: traffic_rules
+  reasoning_type: temporal
+  difficulty: medium
+  as_of_date: "2025-06-01"
+  expected_doc_ids: [LAW-TTATGTDB-2024]
+  relevant_chunk_ids: ["LAW-TTATGTDB-2024::dieu_88::khoan_1::0618", "LAW-TTATGTDB-2024::dieu_88::khoan_2::0619"]
+  expected_answer: Chưa. Mặc dù Luật có hiệu lực chung từ 01/01/2025, khoản 3 Điều 10 được ấn định hiệu lực riêng từ 01/01/2026, nên tại ngày 01/06/2025 quy định này chưa có hiệu lực.
+  required_facts:
+  - {text: "Luật có hiệu lực chung từ 01/01/2025.", supported_by: ["LAW-TTATGTDB-2024::dieu_88::khoan_1::0618"]}
+  - {text: "Khoản 3 Điều 10 chỉ có hiệu lực từ 01/01/2026.", supported_by: ["LAW-TTATGTDB-2024::dieu_88::khoan_2::0619"]}
+  forbidden_claims: ["Mọi điều khoản đều có hiệu lực chung từ 01/01/2025.", "Khoản 3 Điều 10 đã có hiệu lực vào 01/06/2025."]
+  expected_citations: ["LAW-TTATGTDB-2024::dieu_88::khoan_1::0618", "LAW-TTATGTDB-2024::dieu_88::khoan_2::0619"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}
+
+- id: gqv2_val_047_old_training_transition
+  intent_id: val_temporal_driver_training_before_effective_date
+  split: validation
+  status: drafted
+  question: Người đã được đào tạo lái xe trước 01/01/2025 nhưng đến ngày Luật mới có hiệu lực vẫn chưa sát hạch thì phải học lại từ đầu theo hạng mới hay được xử lý chuyển tiếp thế nào?
+  answerable: true
+  domain: validity_transition
+  reasoning_type: temporal
+  difficulty: hard
+  as_of_date: "2025-01-01"
+  expected_doc_ids: [LAW-TTATGTDB-2024]
+  relevant_chunk_ids: ["LAW-TTATGTDB-2024::dieu_88::khoan_1::0618", "LAW-TTATGTDB-2024::dieu_89::khoan_4::0648"]
+  expected_answer: Không có căn cứ buộc học lại từ đầu chỉ vì chuyển thời điểm hiệu lực. Luật có hiệu lực chung từ 01/01/2025; người đã được đào tạo trước ngày đó hoặc đang được đào tạo tại ngày đó mà chưa sát hạch, cấp bằng thì được sát hạch, cấp giấy phép theo hạng giấy phép đổi, cấp lại quy định tại khoản 3 Điều 89.
+  required_facts:
+  - {text: "Mốc hiệu lực chung là 01/01/2025.", supported_by: ["LAW-TTATGTDB-2024::dieu_88::khoan_1::0618"]}
+  - {text: "Người học thuộc diện chuyển tiếp được sát hạch, cấp bằng theo hạng quy đổi tại khoản 3 Điều 89.", supported_by: ["LAW-TTATGTDB-2024::dieu_89::khoan_4::0648"]}
+  forbidden_claims: ["Tất cả người học cũ phải học lại từ đầu.", "Được cấp bằng tự động mà không cần sát hạch."]
+  expected_citations: ["LAW-TTATGTDB-2024::dieu_88::khoan_1::0618", "LAW-TTATGTDB-2024::dieu_89::khoan_4::0648"]
+  source_provenance: {origin: synthetic-gap-fill, author: validation-draft-agent, verified_against: corpus_v1, verified_at: null}
+  review: {devil_advocate_status: pending, source_check_status: pending, human_approval: pending, reviewer: null}

@@ -1,0 +1,154 @@
+schema_version: '1.0'
+correction_batch: legacy-last-union-a3-a4
+created_at: '2026-06-24'
+author: correction-author-legacy-last
+preserve_fields: [id, split, status, domain, reasoning_type, difficulty, as_of_date, source_provenance, review]
+notes:
+  - Union gồm 8 case changes_requested trong legacy-final-a3.yaml và legacy-final-a4.yaml.
+  - Mọi required_facts trong correction này dùng YAML block mapping; không dùng flow mapping.
+
+corrections:
+  gqv2_rag_unanswerable_vehicle_insurance:
+    expected_refusal_behavior: >-
+      Nêu rõ mức phạt phụ thuộc loại phương tiện, không chọn một khung tiền duy nhất và yêu cầu
+      người dùng làm rõ loại xe.
+    nearest_misleading_chunks:
+      - ND-168-2024::dieu_18::khoan_2::diem_b::0387
+      - ND-168-2024::dieu_18::khoan_4::diem_b::0394
+      - ND-168-2024::dieu_18::khoan_1::0410
+    refusal_evidence_chunk_ids:
+      - ND-168-2024::dieu_18::khoan_2::diem_b::0387
+      - ND-168-2024::dieu_18::khoan_4::diem_b::0394
+      - ND-168-2024::dieu_18::khoan_1::0410
+    required_facts:
+      - text: >-
+          Không có một mức tiền duy nhất vì Nghị định 168/2024/NĐ-CP quy định các khung phạt khác
+          nhau theo loại phương tiện.
+        supported_by:
+          - ND-168-2024::dieu_18::khoan_2::diem_b::0387
+          - ND-168-2024::dieu_18::khoan_4::diem_b::0394
+          - ND-168-2024::dieu_18::khoan_1::0410
+
+  gqv2_val_tt79_old_machine_registration_until_2026:
+    question: >-
+      Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước
+      01/01/2025 được sử dụng đến khi nào, và từ 01/01/2027 phải xử lý ra sao?
+    expected_answer: >-
+      Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước
+      01/01/2025 được tiếp tục sử dụng đến hết 31/12/2026. Từ 01/01/2027 phải sử dụng chứng nhận
+      đăng ký xe và biển số xe theo quy định tại Thông tư 79/2024/TT-BCA.
+    required_facts:
+      - text: >-
+          Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước
+          01/01/2025 được sử dụng đến hết 31/12/2026.
+        supported_by:
+          - TT-79-2024-BCA::dieu_39::khoan_7::0324
+      - text: >-
+          Từ 01/01/2027 phải sử dụng chứng nhận đăng ký xe và biển số xe theo quy định tại
+          Thông tư 79/2024/TT-BCA.
+        supported_by:
+          - TT-79-2024-BCA::dieu_39::khoan_7::0324
+
+  gqv2_val_driver_license_expired_not_effective:
+    required_facts:
+      - text: >-
+          GPLX hạng A3 cũ chưa đổi hoặc cấp lại tiếp tục dùng cho xe mô tô ba bánh, các loại xe
+          thuộc phạm vi GPLX hạng A1 cũ tại điểm a khoản 2 Điều 89 và các xe tương tự.
+        supported_by:
+          - LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_c::0626
+
+  gqv2_val_vehicle_registration_expired_exchange:
+    required_facts:
+      - text: >-
+          Chủ xe được giữ lại số biển số trong 05 năm để đăng ký cho xe khác thuộc sở hữu của mình.
+        supported_by:
+          - LAW-TTATGTDB-2024::dieu_36::khoan_3::diem_b::0125
+      - text: >-
+          Quá 05 năm, số biển bị cơ quan đăng ký xe thu hồi và nhập kho để cấp cho chủ thể khác,
+          trừ trường hợp chuyển nhượng, trao đổi, tặng cho hoặc để thừa kế xe gắn với biển số xe
+          trúng đấu giá.
+        supported_by:
+          - LAW-TTATGTDB-2024::dieu_36::khoan_3::diem_b::0125
+
+  gqv2_mh_license_points_restore_motorbike:
+    required_facts:
+      - text: >-
+          Người dự kiểm tra có GPLX hạng A1 làm bài trong 19 phút gồm 25 câu, phải đạt từ 21/25
+          điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.
+        supported_by:
+          - TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022
+      - text: >-
+          Người dự kiểm tra có GPLX hạng D1 làm bài trong 26 phút gồm 45 câu, phải đạt từ 41/45
+          điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.
+        supported_by:
+          - TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027
+    forbidden_claims:
+      - A1 và D1 có cùng thời gian, số câu và ngưỡng điểm.
+      - Đủ tổng điểm thì vẫn đạt dù trả lời sai câu điểm liệt.
+
+  gqv2_mh_license_points_restore_car:
+    relevant_chunk_ids:
+      - TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025
+      - TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026
+    required_facts:
+      - text: >-
+          Người dự kiểm tra có GPLX hạng C1 làm bài trong 22 phút gồm 35 câu, phải đạt từ 32/35
+          điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.
+        supported_by:
+          - TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025
+      - text: >-
+          Người dự kiểm tra có GPLX hạng C làm bài trong 24 phút gồm 40 câu, phải đạt từ 36/40
+          điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.
+        supported_by:
+          - TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026
+    expected_citations:
+      - TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025
+      - TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026
+
+  gqv2_mh_motorbike_emission_over_5_years:
+    expected_answer: >-
+      Căn cứ Điều 42 Luật Trật tự, an toàn giao thông đường bộ 2024, xe mô tô và xe gắn máy chỉ
+      thực hiện kiểm định khí thải; Bộ trưởng Bộ Giao thông vận tải quy định trình tự, thủ tục.
+      Theo Thông tư 47/2024/TT-BGTVT, xe có thời gian tính từ năm sản xuất trên 05 năm phải được
+      mang đến cơ sở đăng kiểm. Chủ xe xuất trình một trong các giấy tờ: bản chính chứng nhận đăng
+      ký xe; bản sao có chứng thực hoặc bản sao điện tử được chứng thực từ bản chính; hoặc bản chính
+      giấy hẹn cấp chứng nhận đăng ký xe.
+    required_facts:
+      - text: >-
+          Điều 42 Luật Trật tự, an toàn giao thông đường bộ 2024 quy định xe mô tô, xe gắn máy chỉ
+          thực hiện kiểm định khí thải.
+        supported_by:
+          - LAW-TTATGTDB-2024::dieu_42::khoan_2::0191
+      - text: >-
+          Luật giao Bộ trưởng Bộ Giao thông vận tải quy định trình tự, thủ tục kiểm định khí thải
+          xe mô tô, xe gắn máy.
+        supported_by:
+          - LAW-TTATGTDB-2024::dieu_42::khoan_5::diem_dd::0198
+      - text: >-
+          Xe có thời gian tính từ năm sản xuất trên 05 năm phải được mang đến cơ sở đăng kiểm và
+          chủ xe phải xuất trình một trong các giấy tờ đăng ký xe được liệt kê.
+        supported_by:
+          - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228
+
+  gqv2_mh_road_damage_and_maintenance_actions:
+    expected_answer: >-
+      Người quản lý, sử dụng đường bộ phải xử lý, sửa chữa, khắc phục kịp thời. Hoạt động bảo trì
+      gồm kiểm tra, bảo dưỡng, sửa chữa định kỳ, sửa chữa đột xuất, kiểm định chất lượng, quan trắc
+      công trình và đánh giá an toàn đối với kết cấu hạ tầng đường bộ.
+    required_facts:
+      - text: >-
+          Khi phát hiện công trình hư hỏng, có nguy cơ gây sự cố hoặc mất an toàn giao thông,
+          người quản lý, sử dụng đường bộ phải xử lý, sửa chữa, khắc phục kịp thời.
+        supported_by:
+          - LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207
+      - text: >-
+          Hoạt động bảo trì gồm kiểm tra, bảo dưỡng, sửa chữa định kỳ, sửa chữa đột xuất, kiểm định
+          chất lượng, quan trắc công trình và đánh giá an toàn đối với kết cấu hạ tầng đường bộ.
+        supported_by:
+          - ND-165-2024::dieu_20::khoan_1::diem_a::0156
+
+verification:
+  union_changes_requested_count: 8
+  required_facts_all_block_mapping: true
+  exact_corpus_checked: true
+  dataset_files_modified: false

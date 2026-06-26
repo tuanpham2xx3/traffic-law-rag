@@ -1,0 +1,249 @@
+schema_version: '1.0'
+review_batch: corrections-independent-rereview-a3
+reviewed_at: '2026-06-24'
+reviewer: A3-independent-rereviewer
+scope:
+  - evals/gold/reviews/new-dev-validation-corrections.yaml
+  - evals/gold/reviews/new-sealed-corrections.yaml
+review_basis:
+  - evals/gold/dev.yaml
+  - evals/gold/validation.yaml
+  - evals/gold/test.yaml
+criteria:
+  - ambiguity
+  - completeness
+  - scope
+  - split_intent_leakage
+  - forbidden_claims
+  - question_realism
+summary:
+  total: 28
+  passed: 25
+  changes_requested: 3
+  rejected: 0
+  high_or_critical_issues: 3
+records:
+  - case_id: gqv2_new_dev_001_rental_driver_license
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_new_dev_002_mortgaged_vehicle_registration_copy
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_new_dev_007_who_is_vehicle_operator
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_new_dev_009_registration_submission_channels
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_new_dev_014_driver_documents_and_eligibility
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues:
+      - reason_code: intent_overlap_within_dev
+        severity: medium
+        message: Case dùng cùng Điều 56 khoản 1 điểm a và bao hàm một phần nội dung của các case Dev 002/027; vẫn có góc hỏi tổng hợp riêng nhưng làm giảm tính độc lập của intent.
+        evidence: Cùng chunk LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313 với gqv2_new_dev_002_mortgaged_vehicle_registration_copy và gqv2_new_dev_027_self_drive_rental_and_road_eligibility.
+    timestamp: '2026-06-24'
+    next_action: A5 theo dõi overlap khi tính quota intent; không phải lỗi chặn A3.
+  - case_id: gqv2_new_dev_017_old_road_law_expiry
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_new_dev_020_road_user_definition
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_new_dev_023_infrastructure_planning_period
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues:
+      - reason_code: weak_forbidden_claim
+        severity: low
+        message: Forbidden claim về công bố công khai không trực tiếp kiểm tra ba đại lượng được hỏi.
+        evidence: Question chỉ hỏi thời kỳ, tầm nhìn và chu kỳ rà soát nhưng forbidden_claims có câu "Không cần công bố công khai."
+    timestamp: '2026-06-24'
+    next_action: Có thể thay forbidden claim bằng một nhầm lẫn về tầm nhìn hoặc chu kỳ rà soát.
+  - case_id: gqv2_new_dev_024_expired_license_one_year_fine
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues:
+      - reason_code: stale_case_id
+        severity: medium
+        message: ID vật lý còn mô tả GPLX hết hạn trong khi intent và câu hỏi đã đổi sang mức phạt quá tốc độ ô tô.
+        evidence: case_id chứa expired_license_one_year_fine nhưng intent_id là car_speeding_10_to_20_kmh_penalty.
+    timestamp: '2026-06-24'
+    next_action: A5 cân nhắc đổi ID hoặc ghi alias migration để tránh lỗi bảo trì; nội dung A3 đạt.
+  - case_id: gqv2_new_dev_026_road_law_early_effective_provisions
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_new_dev_027_self_drive_rental_and_road_eligibility
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues:
+      - reason_code: intent_containment_within_dev
+        severity: medium
+        message: Đây là multi-hop hợp lệ nhưng bao hàm gần nguyên atomic intent Dev 001 và phần điều kiện GPLX của Dev 014.
+        evidence: Dùng lại LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708 của Dev 001 và LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_a::0313 của Dev 014.
+    timestamp: '2026-06-24'
+    next_action: A5 không nên đếm case này như hai intent coverage độc lập; nội dung A3 vẫn đạt.
+  - case_id: gqv2_val_028_effective_action_roads
+    reviewer: A3-independent-rereviewer
+    verdict: changes_requested
+    issues:
+      - reason_code: sealed_test_leakage
+        severity: high
+        message: Validation case ghép trực tiếp hai atomic intent hiện có trong sealed test, làm lộ cả căn cứ và expected answer của test.
+        evidence: Chunk LAW-TTATGTDB-2024::dieu_38::khoan_2::diem_b::0143 trùng gqv2_slot_048; chunk LAW-TTATGTDB-2024::dieu_38::khoan_2::diem_a::0142 trùng gqv2_slot_074. Câu validation yêu cầu chính hai nghĩa vụ tương ứng.
+    timestamp: '2026-06-24'
+    next_action: Loại hoặc thay validation intent; đồng thời A5/Custodian phải coi slot 048 và 074 đã lộ và quyết định retire/thay thế theo SEALED_TEST_POLICY.
+  - case_id: gqv2_val_030_roads_repeal_exception
+    reviewer: A3-independent-rereviewer
+    verdict: changes_requested
+    issues:
+      - reason_code: split_intent_leakage
+        severity: high
+        message: Validation case hợp nhất hai kết luận đã có nguyên dạng ở Dev nên không còn là phép thử độc lập.
+        evidence: Chunk TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315 đã có ở gqv2_val_tt79_repeals_tt24_with_exception; chunk TT-79-2024-BCA::dieu_39::khoan_7::0324 đã có ở gqv2_val_tt79_old_machine_registration_until_2026 và gqv2_mh_tt79_transition_special_machinery_registration, đều thuộc Dev.
+    timestamp: '2026-06-24'
+    next_action: Thay bằng intent validation chưa xuất hiện ở Dev, không chỉ ghép hai atomic answer đã công khai.
+  - case_id: gqv2_val_034_old_b1_transition_exchange
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues:
+      - reason_code: stale_case_id
+        severity: medium
+        message: ID vật lý còn nhắc old_b1 nhưng nội dung đã đổi sang chuyển tiếp biển số.
+        evidence: case_id gqv2_val_034_old_b1_transition_exchange khác chủ đề intent_id val_old_plate_categories_transition.
+    timestamp: '2026-06-24'
+    next_action: A5 cân nhắc đổi ID hoặc ghi alias migration; nội dung A3 đạt.
+  - case_id: gqv2_val_036_roadwork_no_permit_safety
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_val_040_rental_driver_license_requirements
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues:
+      - reason_code: stale_case_id
+        severity: medium
+        message: ID vật lý còn mô tả điều kiện GPLX khi thuê xe, không khớp intent trừ điểm trên GPLX tích hợp.
+        evidence: case_id chứa rental_driver_license_requirements nhưng intent_id là val_integrated_license_point_deduction_scope.
+    timestamp: '2026-06-24'
+    next_action: A5 cân nhắc đổi ID hoặc ghi alias migration; nội dung A3 đạt.
+  - case_id: gqv2_val_041_old_a1_optional_exchange
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues:
+      - reason_code: partial_split_overlap
+        severity: medium
+        message: Một nửa intent dùng lại quy tắc đổi/thu hồi đăng ký hết hạn đã có ở Dev, nhưng phép so sánh với trigger chuyển quyền và căn cứ thứ hai tạo yêu cầu trả lời riêng.
+        evidence: Chunk TT-79-2024-BCA::dieu_6::khoan_4::0043 trùng gqv2_val_vehicle_registration_expired_exchange và gqv2_mh_vehicle_registration_expired_exchange; chunk 0045 không trùng case khác.
+      - reason_code: stale_case_id
+        severity: medium
+        message: ID vật lý old_a1 không còn phản ánh intent hai trigger 30 ngày của đăng ký xe.
+        evidence: case_id gqv2_val_041_old_a1_optional_exchange khác intent_id val_registration_actions_two_30_day_triggers.
+    timestamp: '2026-06-24'
+    next_action: A5 định lượng near-duplicate; đổi ID hoặc ghi alias migration. Không có lỗi high để chặn A3.
+  - case_id: gqv2_val_043_repeal_and_road_transition
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues:
+      - reason_code: evaluator_meta_wording
+        severity: low
+        message: Expected answer còn cụm từ nội bộ "theo chunk được dẫn", không tự nhiên như đáp án pháp lý cho người dùng.
+        evidence: Câu cuối expected_answer viết "chỉ Điều 1 bị bãi bỏ theo chunk được dẫn."
+    timestamp: '2026-06-24'
+    next_action: Có thể bỏ cụm meta trước khi freeze; không phải lỗi chặn A3.
+  - case_id: gqv2_slot_049
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_slot_051
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_slot_052
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues:
+      - reason_code: application_scope_wording
+        severity: medium
+        message: Cụm "áp dụng nghị định này cho một quyết định" có thể bị hiểu rộng thành câu hỏi hồi tố; vế "như văn bản đã có hiệu lực" và expected answer đã giới hạn được cách chấm nhưng vẫn nên giữ nguyên giới hạn này khi biên tập.
+        evidence: Căn cứ chỉ chứng minh ngày hiệu lực 01/01/2025, không tự nó giải quyết mọi tình huống chuyển tiếp hoặc hồi tố.
+    timestamp: '2026-06-24'
+    next_action: Khi freeze có thể đổi thành "có thể coi Nghị định đã có hiệu lực tại ngày 20/12/2024 không".
+  - case_id: gqv2_slot_053
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues:
+      - reason_code: reasoning_type_fit
+        severity: low
+        message: Câu hỏi so sánh thời hạn cố định, không yêu cầu suy luận theo một mốc as_of_date; nhãn temporal hơi rộng.
+        evidence: Nội dung chỉ đối chiếu 10 năm với 05 năm kể từ ngày cấp.
+    timestamp: '2026-06-24'
+    next_action: A5 xác nhận quy ước taxonomy temporal; nội dung câu hỏi đạt.
+  - case_id: gqv2_slot_054
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_slot_068
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_slot_069
+    reviewer: A3-independent-rereviewer
+    verdict: changes_requested
+    issues:
+      - reason_code: standalone_scope_ambiguity
+        severity: high
+        message: Câu hỏi và expected answer không định danh "văn bản được sửa đổi", nên người dùng và evaluator không biết Điều 4 của văn bản nào đang được nói tới.
+        evidence: Heading nguồn là "Điều 52. Sửa đổi, bổ sung một số điều của Nghị định số 100/2019/NĐ-CP", nhưng question chỉ viết "Điều 4 của văn bản được sửa đổi" và expected answer cũng không nêu Nghị định 100/2019/NĐ-CP.
+    timestamp: '2026-06-24'
+    next_action: Nêu rõ Nghị định 100/2019/NĐ-CP trong question, expected_answer, required_fact và forbidden claims liên quan.
+  - case_id: gqv2_slot_070
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_slot_071
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.
+  - case_id: gqv2_slot_075
+    reviewer: A3-independent-rereviewer
+    verdict: passed
+    issues: []
+    timestamp: '2026-06-24'
+    next_action: Chuyển A4/A5 theo workflow.

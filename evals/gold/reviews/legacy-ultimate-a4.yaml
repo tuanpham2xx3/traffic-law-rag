@@ -1,0 +1,47 @@
+schema_version: "1.0"
+review_batch: legacy-ultimate-independent-a4
+reviewed_at: "2026-06-24"
+reviewer: agent-a4-legacy-ultimate
+role: source_verifier
+scope:
+  correction_file: evals/gold/reviews/legacy-last-corrections.yaml
+  merged_dataset: evals/gold/dev.yaml
+  corpus: data/laws/chunks/corpus_v1_chunks.jsonl
+  checks: [exact_facts, exact_chunks, document_scope, validity, expected_citations]
+summary:
+  total: 8
+  passed: 8
+  changes_requested: 0
+records:
+  - case_id: gqv2_rag_unanswerable_vehicle_insurance
+    verdict: passed
+    issues: []
+    note: "Ba refusal-evidence chunk hỗ trợ chính xác hai khung tiền theo ba nhóm phương tiện; thiếu loại xe nên không thể chọn một mức duy nhất."
+  - case_id: gqv2_val_tt79_old_machine_registration_until_2026
+    verdict: passed
+    issues: []
+    note: "Đúng chủ thể cấp, hai mốc chuyển tiếp và yêu cầu từ 01/01/2027 sử dụng theo quy định Thông tư 79."
+  - case_id: gqv2_val_driver_license_expired_not_effective
+    verdict: passed
+    issues: []
+    note: "Question, answer và fact hoàn chỉnh khớp Điều 89 khoản 2 điểm c; không còn lỗi YAML tách scalar."
+  - case_id: gqv2_val_vehicle_registration_expired_exchange
+    verdict: passed
+    issues: []
+    note: "Mốc giữ biển 05 năm, mục đích đăng ký cho xe cùng chủ, hậu quả thu hồi/nhập kho và ngoại lệ biển trúng đấu giá đều exact-support."
+  - case_id: gqv2_mh_license_points_restore_motorbike
+    verdict: passed
+    issues: []
+    note: "Hai chunk đúng hạng A1 và D1, hỗ trợ đầy đủ thời gian, số câu, ngưỡng điểm và điều kiện điểm liệt; facts đã là scalar hợp lệ."
+  - case_id: gqv2_mh_license_points_restore_car
+    verdict: passed
+    issues: []
+    note: "C1 trỏ đúng điểm d/0025 và C trỏ đúng điểm đ/0026; toàn bộ số liệu và điều kiện điểm liệt khớp."
+  - case_id: gqv2_mh_motorbike_emission_over_5_years
+    verdict: passed
+    issues: []
+    note: "Luật hỗ trợ phạm vi chỉ kiểm định khí thải và thẩm quyền quy định thủ tục; Thông tư hỗ trợ điều kiện trên 05 năm cùng danh sách giấy tờ."
+  - case_id: gqv2_mh_road_damage_and_maintenance_actions
+    verdict: passed
+    issues: []
+    note: "Chủ thể và nghĩa vụ khắc phục được khóa đúng theo Luật Đường bộ; danh sách hoạt động bảo trì khớp đầy đủ chunk Nghị định 165 và không còn claim vượt nguồn."
