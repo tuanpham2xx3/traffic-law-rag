@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Index HTML tĩnh từ các file Markdown trong <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Tổng quan</a><div class="nav-group"><p class="nav-title">Tổng quan dự án</p><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Kế hoạch triển khai</p><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Corpus và dữ liệu</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Tham khảo kỹ thuật</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a></div><div class="nav-group"><p class="nav-title">Khác</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html" style="background:#fff;font-weight:700">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</h1>
+      <p class="meta">Nguồn: <code>traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.md</code> · Nhóm: Khác</p>
+    </div>
+    <a href="index.html">Về index</a>
+  </div>
+  <h1 id="traffic-rag-k-ho-ch-ti-p-theo-sau-gold-v2-approved">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</h1>
+<p>Ngày cập nhật: 2026-06-26.</p>
+<h2 id="1-tr-ng-th-i-hi-n-t-i">1. Trạng thái hiện tại</h2>
+<p>Gold Question v2 đã hoàn tất:</p>
+<ul><li>Dataset version: <code>2.0</code>.</li><li>Status: <code>gold_v2_approved</code>.</li><li>Human approval: <code>120/120</code>.</li><li>Retrieval benchmark approved: đã chạy lại.</li><li>Decision retrieval: <code>keep_bm25_baseline</code>.</li><li>Phase 4/E5: không promote vì không vượt <code>bm25_baseline</code>.</li></ul>
+<h2 id="2-note-production">2. Note production</h2>
+<p>Không đổi production/default retrieval trong task Gold v2.</p>
+<p>Production backlog để làm sau:</p>
+<ul><li>Kiểm tra runtime/app hiện đang dùng retriever nào.</li><li>Nếu vẫn dùng <code>bm25_safe_router</code>, tạo task riêng để đổi sang <code>bm25_baseline</code>.</li><li>Task production đó phải có regression test, rollback note và đo lại latency/quality.</li></ul>
+<p>Lý do chưa làm ngay: Gold v2 release là task đánh giá và chốt benchmark. Đổi production là thay đổi runtime riêng, rủi ro khác và cần kiểm tra đường chạy thật của ứng dụng.</p>
+<h2 id="3-b-c-ti-p-theo-trong-plan-t-ng-th">3. Bước tiếp theo trong plan tổng thể</h2>
+<p>Ưu tiên tiếp theo là Phase 6: answer generation, citation và refusal evaluation.</p>
+<p>Mục tiêu:</p>
+<ul><li>Có runtime sinh câu trả lời thật từ retrieved chunks.</li><li>Đánh giá câu trả lời theo Gold v2:</li><li>đủ required facts;</li><li>không có forbidden claims;</li><li>citation đúng chunk/source;</li><li>refusal đúng khi câu hỏi ngoài phạm vi hoặc thiếu dữ liệu;</li><li>không lộ thuật ngữ nội bộ như <code>chunk</code>, <code>indexed</code>, <code>corpus_v1</code>.</li></ul>
+<h2 id="4-v-sao-kh-ng-l-m-production-ngay">4. Vì sao không làm production ngay</h2>
+<p>Benchmark đã cho biết hướng retrieval tốt nhất là <code>bm25_baseline</code>, nhưng hệ thống vẫn còn thiếu một lớp đánh giá câu trả lời cuối.</p>
+<p>Nếu đổi production retrieval trước khi có answer/citation evaluator, ta chỉ biết retrieval tốt hơn, chưa biết:</p>
+<ul><li>câu trả lời cuối có đủ điều kiện pháp lý không;</li><li>citation có gắn đúng căn cứ không;</li><li>câu refusal có từ chối đúng không;</li><li>prompt có tự thêm thông tin ngoài nguồn không.</li></ul>
+<p>Vì vậy sau Gold v2, bước có giá trị nhất là dựng answer-generation eval harness.</p>
+<h2 id="5-checklist-phase-6-xu-t">5. Checklist Phase 6 đề xuất</h2>
+<h3 id="5-1-x-c-nh-answer-runtime">5.1. Xác định answer runtime</h3>
+<ul><li>[ ] Tìm trong repo có RAG answer-generation runtime thật chưa.</li><li>[ ] Nếu chưa có, tạo research harness tối thiểu:</li><li>input: gold question;</li><li>retrieval: dùng <code>bm25_baseline</code>;</li><li>context: top-k chunks;</li><li>output JSON: <code>answer</code>, <code>citations</code>, <code>refused</code>.</li></ul>
+<h3 id="5-2-chu-n-h-a-prompt-tr-l-i">5.2. Chuẩn hóa prompt trả lời</h3>
+<ul><li>[ ] Prompt bắt buộc trả lời dựa trên context.</li><li>[ ] Không nhắc thuật ngữ nội bộ.</li><li>[ ] Nếu thiếu căn cứ thì refuse ngắn gọn.</li><li>[ ] Citation phải dùng chunk/source ids hợp lệ.</li></ul>
+<h3 id="5-3-evaluator">5.3. Evaluator</h3>
+<ul><li>[ ] Dùng <code>research/answer_eval.py</code> làm evaluator nền.</li><li>[ ] Kiểm tra required facts coverage.</li><li>[ ] Kiểm tra forbidden claims.</li><li>[ ] Kiểm tra citation overlap với expected citations.</li><li>[ ] Kiểm tra refusal đúng với 15 unanswerable cases.</li></ul>
+<h3 id="5-4-benchmark-report">5.4. Benchmark report</h3>
+<ul><li>[ ] Chạy trên 120 Gold v2 cases.</li><li>[ ] Xuất JSON/MD/CSV report.</li><li>[ ] Tách lỗi theo nhóm:</li><li>missing fact;</li><li>wrong citation;</li><li>hallucination/forbidden claim;</li><li>refusal miss;</li><li>over-refusal.</li></ul>
+<h2 id="6-definition-of-done-cho-b-c-ti-p-theo">6. Definition of Done cho bước tiếp theo</h2>
+<p>Phase 6 được coi là xong khi:</p>
+<ul><li>Có command chạy answer benchmark tái lập được.</li><li>Có report answer/citation/refusal trên Gold v2 approved.</li><li>Có kết luận rõ prompt/runtime nào đang tốt nhất.</li><li>Full tests vẫn pass.</li><li>Chưa đổi production nếu chưa có task production riêng.</li></ul>
+<h2 id="7-sau-phase-6">7. Sau Phase 6</h2>
+<p>Nếu answer/citation đạt yêu cầu:</p>
+<p>1. Tạo task production riêng để đổi retrieval default sang <code>bm25_baseline</code>. 2. Nối answer runtime vào app/API nếu chưa có. 3. Thêm regression test production.</p>
+<p>Nếu answer/citation chưa đạt:</p>
+<p>1. Sửa prompt/context packing. 2. Thêm citation sanitation. 3. Chỉ quay lại retrieval/graph nếu lỗi chủ yếu là thiếu supporting chunks.</p>
+</article></main>
+  </div>
+</body>
+</html>

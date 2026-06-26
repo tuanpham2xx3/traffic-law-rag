@@ -1,0 +1,37 @@
+{
+  "baseline_metrics": {
+    "all_recall_at_10": 0.7523809523809524,
+    "any_recall_at_10": 0.8571428571428571,
+    "cases": 105,
+    "empty_result_rate": 0.0,
+    "latency_ms_avg": 48.741164756938815,
+    "latency_ms_p95": 69.62940003722906,
+    "mean_relevant_chunk_recall_at_10": 0.8079365079365078,
+    "mean_supporting_doc_recall_at_10": 0.9714285714285714,
+    "mrr_at_10": 0.673291761148904
+  },
+  "best_phase4_candidate": "graph_bm25_e5_safe_full_top20",
+  "candidate_metrics": {
+    "all_recall_at_10": 0.7238095238095238,
+    "any_recall_at_10": 0.8380952380952381,
+    "cases": 105,
+    "empty_result_rate": 0.0,
+    "latency_ms_avg": 261.5411323739127,
+    "latency_ms_p95": 389.42310004495084,
+    "mean_relevant_chunk_recall_at_10": 0.7873015873015874,
+    "mean_supporting_doc_recall_at_10": 0.919047619047619,
+    "mrr_at_10": 0.5954572940287226
+  },
+  "decision": "keep_bm25_baseline",
+  "gate_checks": {
+    "all_recall": false,
+    "chunk_recall": false,
+    "doc_recall": false,
+    "empty_result": true,
+    "mrr": false
+  },
+  "gold_case_count": 105,
+  "phase4_beats_true_baseline": false,
+  "true_baseline": "bm25_baseline",
+  "warning": ""
+}
