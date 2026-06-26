@@ -30,3 +30,22 @@ Phase 6 status:
 - Report directory: `data/laws/eval/research/gold_v2_answer_phase6/`
 
 Next recommended step in the overall plan: triage Phase 6 failures. Use Phase 4 rerank only for cases where the right chunks exist in wider candidates but miss top-10; use Phase 5 graph/validity for missing supporting documents, validity, or cross-reference context; continue Phase 6 prompt/schema work when an LLM adapter is configured.
+
+Phase 6.5 status:
+
+- Status: `phase6_5_failure_triage_complete`
+- Implemented at: `2026-06-26`
+- Harness: `research/answer_failure_triage.py`
+- Gold cases triaged: `120`
+- Failed cases triaged: `48`
+- Rank depth: `50`
+- Final actions:
+  - `none`: `87`
+  - `fix_context_formatting_or_prompt`: `11`
+  - `phase5_graph_validity_candidate`: `9`
+  - `gold_case_or_evaluator_review`: `7`
+  - `phase4_rerank_candidate`: `6`
+- Full tests: `93 passed`
+- Report directory: `data/laws/eval/research/gold_v2_answer_phase6_triage/`
+
+Next recommended step in the overall plan after Phase 6.5: prioritize Phase 5 graph/validity. Do not move directly to Phase 7 until Phase 5, Phase 4 rerank, context/prompt, and evaluator/Gold review backlogs are accepted or scheduled.
