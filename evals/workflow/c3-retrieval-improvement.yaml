@@ -1,0 +1,61 @@
+schema_version: "1.0"
+campaign_id: c3-retrieval-improvement-2026-06-27
+status: pre_registered
+created_at: "2026-06-27"
+owner: Technical Owner
+
+purpose: >
+  Find retrieval improvement candidates after C1 failed H2, without tuning on
+  the frozen H1 holdout.
+
+control:
+  name: bm25_safe_router
+
+reference:
+  name: bm25_baseline
+
+inputs:
+  corpus:
+    path: data/laws/chunks/corpus_v1_chunks.jsonl
+  research_gold:
+    - evals/gold/dev.yaml
+    - evals/gold/validation.yaml
+  forbidden_tuning_inputs:
+    - evals/gold/h1/holdout-frozen.yaml
+
+run_config:
+  top_k: 10
+  candidate_k: 50
+  rank_depth: 50
+  repeats: 3
+  c2_reranker_allowed: false
+  h1_holdout_allowed_for_tuning: false
+
+candidate_families:
+  internal_bm25:
+    - bm25_baseline
+    - bm25_query_expansion
+    - bm25_rrf_original_expanded
+    - bm25_filter_rrf_full
+  local_rerank:
+    - phase4_targeted_rerank
+  graph_validity:
+    - phase5_graph_validity
+  external_style:
+    - local_tfidf_or_lsa_vector_if_available
+    - bm25_vector_rrf_if_available
+
+gates:
+  shortlist:
+    zero_pass_to_fail_regression_vs_control: true
+    chunk_recall_gte_control: true
+    supporting_doc_recall_gte_control: true
+    mrr_gte_control: true
+    p95_latency_ms_lte: 100.0
+    deterministic: true
+
+valid_decisions:
+  - c3_shortlist_candidate
+  - c3_no_candidate
+  - c3_dependency_proposal_required
+  - c3_invalid_run

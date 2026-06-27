@@ -12,6 +12,7 @@ from typing import Any, Iterable
 from chunking.bm25 import build_bm25_index
 from chunking.schema import doc_role_for
 from research.gold_v2 import load_cases
+from research.phase4_targeted_rerank import run_variant as run_phase4_variant
 from research.retrieval_ablation import Variant, search_variant
 
 
@@ -29,6 +30,14 @@ EXPANDED_CONTEXT_VARIANT = "deterministic_context_expanded_v1"
 SUPPORTED_VARIANTS = [SUPPORTED_FACT_VARIANT, EXPANDED_CONTEXT_VARIANT]
 INTERNAL_TERMS = ("chunk", "indexed", "corpus_v1")
 BM25_BASELINE = Variant("bm25_baseline")
+RETRIEVER_BM25_BASELINE = "bm25_baseline"
+RETRIEVER_BM25_SAFE_ROUTER = "bm25_safe_router"
+RETRIEVER_ROUTED_INTENT_RERANK = "routed_intent_rerank"
+SUPPORTED_RETRIEVERS = [
+    RETRIEVER_BM25_BASELINE,
+    RETRIEVER_BM25_SAFE_ROUTER,
+    RETRIEVER_ROUTED_INTENT_RERANK,
+]
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -256,14 +265,28 @@ def generate_response(
     rank_depth: int,
     max_context_chunks: int,
     variant: str,
+    retriever: str = RETRIEVER_BM25_BASELINE,
+    candidate_k: int = 50,
 ) -> dict[str, Any]:
     if variant not in SUPPORTED_VARIANTS:
         raise ValueError(f"unsupported answer generation variant: {variant}")
+    if retriever not in SUPPORTED_RETRIEVERS:
+        raise ValueError(f"unsupported retriever: {retriever}")
 
     query = str(case.get("question") or case.get("query") or "")
     started = time.perf_counter()
     search_k = rank_depth if variant == EXPANDED_CONTEXT_VARIANT else top_k
-    retrieved, filters = search_variant(index, query, BM25_BASELINE, top_k=search_k)
+    if retriever == RETRIEVER_BM25_BASELINE:
+        retrieved, filters = search_variant(index, query, BM25_BASELINE, top_k=search_k)
+    else:
+        retrieved, filters = run_phase4_variant(
+            variant=retriever,
+            query=query,
+            index=index,
+            chunks_by_id=chunks_by_id,
+            top_k=search_k,
+            candidate_k=candidate_k,
+        )
     latency_ms = (time.perf_counter() - started) * 1000
     initial_chunk_ids = [str(row["chunk_id"]) for row in retrieved[:top_k]]
     context_expansions: list[dict[str, Any]] = []
@@ -309,7 +332,13 @@ def generate_response(
         "refused": refused,
         "meta": {
             "variant": variant,
-            "retriever": "bm25_baseline",
+            "retriever": retriever,
+            "retriever_config": {
+                "top_k": top_k,
+                "rank_depth": search_k,
+                "candidate_k": candidate_k if retriever == RETRIEVER_ROUTED_INTENT_RERANK else None,
+            },
+            "answer_generator_variant": variant,
             "top_k": top_k,
             "rank_depth": search_k,
             "max_context_chunks": max_context_chunks if variant == EXPANDED_CONTEXT_VARIANT else top_k,
@@ -334,6 +363,8 @@ def generate_responses(
     rank_depth: int = 50,
     max_context_chunks: int = 16,
     variant: str,
+    retriever: str = RETRIEVER_BM25_BASELINE,
+    candidate_k: int = 50,
 ) -> list[dict[str, Any]]:
     cases = load_cases(gold_paths)
     chunks = load_jsonl(chunks_path)
@@ -350,6 +381,8 @@ def generate_responses(
             rank_depth=rank_depth,
             max_context_chunks=max_context_chunks,
             variant=variant,
+            retriever=retriever,
+            candidate_k=candidate_k,
         )
         for case in cases
     ]
@@ -373,6 +406,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--rank-depth", type=int, default=50)
     parser.add_argument("--max-context-chunks", type=int, default=16)
     parser.add_argument("--variant", choices=SUPPORTED_VARIANTS, default=SUPPORTED_FACT_VARIANT)
+    parser.add_argument("--retriever", choices=SUPPORTED_RETRIEVERS, default=RETRIEVER_BM25_BASELINE)
+    parser.add_argument("--candidate-k", type=int, default=50)
     args = parser.parse_args(argv)
 
     rows = generate_responses(
@@ -382,15 +417,19 @@ def main(argv: list[str] | None = None) -> int:
         rank_depth=args.rank_depth,
         max_context_chunks=args.max_context_chunks,
         variant=args.variant,
+        retriever=args.retriever,
+        candidate_k=args.candidate_k,
     )
     write_jsonl(args.out, rows)
     summary = {
         "cases": len(rows),
         "out": str(args.out),
         "variant": args.variant,
+        "retriever": args.retriever,
         "top_k": args.top_k,
         "rank_depth": args.rank_depth if args.variant == EXPANDED_CONTEXT_VARIANT else args.top_k,
         "max_context_chunks": args.max_context_chunks if args.variant == EXPANDED_CONTEXT_VARIANT else args.top_k,
+        "candidate_k": args.candidate_k,
         "refused": sum(1 for row in rows if row["refused"]),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True))

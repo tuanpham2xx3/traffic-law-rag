@@ -1,0 +1,243 @@
+schema_version: '1.0'
+campaign: R2
+artifact: runtime_integration_smoke
+created_at: '2026-06-27T17:11:05+00:00'
+decision: runtime_contract_pass
+checks:
+  rollback_variant_available: true
+  candidate_variant_available: true
+  candidate_returns_chunks: true
+  rollback_returns_chunks: true
+  observability_has_request_id: true
+  observability_has_latency: true
+  observability_has_config_version: true
+  observability_has_retrieved_ids: true
+  raw_query_not_logged_in_run_payload: true
+  no_runtime_error: true
+default_variant: bm25_safe_router
+candidate_variant: routed_intent_rerank
+rollback_variant: bm25_safe_router
+feature_flags:
+- RETRIEVER_VARIANT=bm25_safe_router
+- RETRIEVER_VARIANT=routed_intent_rerank
+observability_fields:
+- request_id
+- retriever_variant
+- config_version
+- latency_ms
+- query_sha256
+- retrieved_chunk_ids
+- retrieved_doc_ids
+- filters
+- error
+- fallback
+runs:
+  bm25_safe_router:
+    request_id: r2-smoke-bm25_safe_router
+    retriever_variant: bm25_safe_router
+    config_version: r2-runtime-adapter-v1
+    top_k: 10
+    candidate_k: null
+    latency_ms: 2437.6399000175297
+    query_sha256: 8fc054fbab48a38745d3902828f8daed69bcdece10072a8ae786d7ee2fceb1ca
+    retrieved_chunk_ids:
+    - LAW-TTATGTDB-2024::dieu_21::khoan_2::0214
+    - LAW-TTATGTDB-2024::dieu_14::khoan_5::0155
+    - ND-168-2024::dieu_6::khoan_1::diem_dd::0065
+    - ND-168-2024::dieu_7::khoan_3::diem_h::0134
+    - LAW-TTATGTDB-2024::dieu_20::khoan_1::0205
+    - LAW-TTATGTDB-2024::dieu_31::khoan_4::0056
+    - ND-168-2024::dieu_8::khoan_3::diem_c::0196
+    - ND-168-2024::dieu_9::khoan_1::diem_h::0237
+    - ND-168-2024::dieu_6::khoan_8::diem_k::0077
+    - ND-168-2024::dieu_6::khoan_8::diem_h::0076
+    retrieved_doc_ids:
+    - LAW-TTATGTDB-2024
+    - LAW-TTATGTDB-2024
+    - ND-168-2024
+    - ND-168-2024
+    - LAW-TTATGTDB-2024
+    - LAW-TTATGTDB-2024
+    - ND-168-2024
+    - ND-168-2024
+    - ND-168-2024
+    - ND-168-2024
+    ranked_chunks:
+    - rank: 1
+      chunk_id: LAW-TTATGTDB-2024::dieu_21::khoan_2::0214
+      doc_id: LAW-TTATGTDB-2024
+      score: 119.68577826383569
+      bm25_rank: null
+      title: Law TTATGTDB 2024 part 1 general provisions
+    - rank: 2
+      chunk_id: LAW-TTATGTDB-2024::dieu_14::khoan_5::0155
+      doc_id: LAW-TTATGTDB-2024
+      score: 102.94326234132593
+      bm25_rank: null
+      title: Law TTATGTDB 2024 part 1 general provisions
+    - rank: 3
+      chunk_id: ND-168-2024::dieu_6::khoan_1::diem_dd::0065
+      doc_id: ND-168-2024
+      score: 80.79538313670605
+      bm25_rank: null
+      title: Decree 168 administrative sanctions TTATGTDB points GPLX
+    - rank: 4
+      chunk_id: ND-168-2024::dieu_7::khoan_3::diem_h::0134
+      doc_id: ND-168-2024
+      score: 79.97618644627458
+      bm25_rank: null
+      title: Decree 168 administrative sanctions TTATGTDB points GPLX
+    - rank: 5
+      chunk_id: LAW-TTATGTDB-2024::dieu_20::khoan_1::0205
+      doc_id: LAW-TTATGTDB-2024
+      score: 51.05151784879853
+      bm25_rank: null
+      title: Law TTATGTDB 2024 part 1 general provisions
+    - rank: 6
+      chunk_id: LAW-TTATGTDB-2024::dieu_31::khoan_4::0056
+      doc_id: LAW-TTATGTDB-2024
+      score: 50.85585053084364
+      bm25_rank: null
+      title: Law TTATGTDB 2024 part 2 road traffic rules
+    - rank: 7
+      chunk_id: ND-168-2024::dieu_8::khoan_3::diem_c::0196
+      doc_id: ND-168-2024
+      score: 49.78423599128728
+      bm25_rank: null
+      title: Decree 168 administrative sanctions TTATGTDB points GPLX
+    - rank: 8
+      chunk_id: ND-168-2024::dieu_9::khoan_1::diem_h::0237
+      doc_id: ND-168-2024
+      score: 48.56986480858433
+      bm25_rank: null
+      title: Decree 168 administrative sanctions TTATGTDB points GPLX
+    - rank: 9
+      chunk_id: ND-168-2024::dieu_6::khoan_8::diem_k::0077
+      doc_id: ND-168-2024
+      score: 48.34870256110093
+      bm25_rank: null
+      title: Decree 168 administrative sanctions TTATGTDB points GPLX
+    - rank: 10
+      chunk_id: ND-168-2024::dieu_6::khoan_8::diem_h::0076
+      doc_id: ND-168-2024
+      score: 47.57308034939438
+      bm25_rank: null
+      title: Decree 168 administrative sanctions TTATGTDB points GPLX
+    filters:
+      router: singlehop_filter
+      doc_id: null
+      topic: null
+    error: null
+    fallback: null
+  routed_intent_rerank:
+    request_id: r2-smoke-routed_intent_rerank
+    retriever_variant: routed_intent_rerank
+    config_version: r2-runtime-adapter-v1
+    top_k: 10
+    candidate_k: 50
+    latency_ms: 2173.2079999055713
+    query_sha256: 8fc054fbab48a38745d3902828f8daed69bcdece10072a8ae786d7ee2fceb1ca
+    retrieved_chunk_ids:
+    - LAW-TTATGTDB-2024::dieu_21::khoan_2::0214
+    - LAW-TTATGTDB-2024::dieu_14::khoan_5::0155
+    - ND-168-2024::dieu_6::khoan_1::diem_dd::0065
+    - ND-168-2024::dieu_7::khoan_3::diem_h::0134
+    - LAW-TTATGTDB-2024::dieu_20::khoan_1::0205
+    - LAW-TTATGTDB-2024::dieu_31::khoan_4::0056
+    - ND-168-2024::dieu_8::khoan_3::diem_c::0196
+    - ND-168-2024::dieu_9::khoan_1::diem_h::0237
+    - ND-168-2024::dieu_6::khoan_8::diem_k::0077
+    - ND-168-2024::dieu_6::khoan_8::diem_h::0076
+    retrieved_doc_ids:
+    - LAW-TTATGTDB-2024
+    - LAW-TTATGTDB-2024
+    - ND-168-2024
+    - ND-168-2024
+    - LAW-TTATGTDB-2024
+    - LAW-TTATGTDB-2024
+    - ND-168-2024
+    - ND-168-2024
+    - ND-168-2024
+    - ND-168-2024
+    ranked_chunks:
+    - rank: 1
+      chunk_id: LAW-TTATGTDB-2024::dieu_21::khoan_2::0214
+      doc_id: LAW-TTATGTDB-2024
+      score: 119.68577826383569
+      bm25_rank: null
+      title: Law TTATGTDB 2024 part 1 general provisions
+    - rank: 2
+      chunk_id: LAW-TTATGTDB-2024::dieu_14::khoan_5::0155
+      doc_id: LAW-TTATGTDB-2024
+      score: 102.94326234132593
+      bm25_rank: null
+      title: Law TTATGTDB 2024 part 1 general provisions
+    - rank: 3
+      chunk_id: ND-168-2024::dieu_6::khoan_1::diem_dd::0065
+      doc_id: ND-168-2024
+      score: 80.79538313670605
+      bm25_rank: null
+      title: Decree 168 administrative sanctions TTATGTDB points GPLX
+    - rank: 4
+      chunk_id: ND-168-2024::dieu_7::khoan_3::diem_h::0134
+      doc_id: ND-168-2024
+      score: 79.97618644627458
+      bm25_rank: null
+      title: Decree 168 administrative sanctions TTATGTDB points GPLX
+    - rank: 5
+      chunk_id: LAW-TTATGTDB-2024::dieu_20::khoan_1::0205
+      doc_id: LAW-TTATGTDB-2024
+      score: 51.05151784879853
+      bm25_rank: null
+      title: Law TTATGTDB 2024 part 1 general provisions
+    - rank: 6
+      chunk_id: LAW-TTATGTDB-2024::dieu_31::khoan_4::0056
+      doc_id: LAW-TTATGTDB-2024
+      score: 50.85585053084364
+      bm25_rank: null
+      title: Law TTATGTDB 2024 part 2 road traffic rules
+    - rank: 7
+      chunk_id: ND-168-2024::dieu_8::khoan_3::diem_c::0196
+      doc_id: ND-168-2024
+      score: 49.78423599128728
+      bm25_rank: null
+      title: Decree 168 administrative sanctions TTATGTDB points GPLX
+    - rank: 8
+      chunk_id: ND-168-2024::dieu_9::khoan_1::diem_h::0237
+      doc_id: ND-168-2024
+      score: 48.56986480858433
+      bm25_rank: null
+      title: Decree 168 administrative sanctions TTATGTDB points GPLX
+    - rank: 9
+      chunk_id: ND-168-2024::dieu_6::khoan_8::diem_k::0077
+      doc_id: ND-168-2024
+      score: 48.34870256110093
+      bm25_rank: null
+      title: Decree 168 administrative sanctions TTATGTDB points GPLX
+    - rank: 10
+      chunk_id: ND-168-2024::dieu_6::khoan_8::diem_h::0076
+      doc_id: ND-168-2024
+      score: 47.57308034939438
+      bm25_rank: null
+      title: Decree 168 administrative sanctions TTATGTDB points GPLX
+    filters:
+      router: singlehop_filter
+      doc_id: null
+      topic: null
+      phase4:
+        variant: routed_intent_rerank
+        routed: false
+        candidate_k: 50
+    error: null
+    fallback: null
+git:
+  commit: 3ab745ce400844eeada563e35470627caea91bba
+  branch: master
+  dirty: true
+runtime:
+  python: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit
+    (AMD64)]
+  platform: Windows-11-10.0.26200-SP0
+adapter:
+  path: research/retriever_runtime.py
+  sha256: afdb80465b490ef128c6b86f6a44e2ba4583fc0eb58bd433b8be44498aa2c675

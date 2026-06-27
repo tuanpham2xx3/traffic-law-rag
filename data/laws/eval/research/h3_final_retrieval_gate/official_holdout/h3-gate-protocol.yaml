@@ -1,0 +1,64 @@
+schema_version: '1.0'
+campaign: H3
+artifact: h3_final_retrieval_gate_protocol
+status: pre_registered_revision_2_after_rehearsal_harness_gate_alignment
+created_at: '2026-06-27T16:53:52+00:00'
+objective: Decide whether C3 routed_intent_rerank passes final retrieval gate on fresh
+  frozen H3 holdout.
+candidate:
+  name: routed_intent_rerank
+  source_campaign: C3
+  config:
+    top_k: 10
+    candidate_k: 50
+  manifest: data\laws\eval\research\c3_retrieval_improvement\c3_final_manifest.yaml
+  manifest_sha256: 5c2d5d6b06b9724ce017896b0819065eb1824f8ead7e544ca0ba6b4d04489703
+control:
+  name: bm25_safe_router
+reference:
+  name: bm25_baseline
+run_config:
+  top_k: 10
+  candidate_k: 50
+  repeats: 3
+  c2_reranker_allowed: false
+  official_holdout_max_runs: 1
+inputs:
+  corpus:
+    path: data\laws\chunks\corpus_v1_chunks.jsonl
+    sha256: 27df439013abb60497f98e4e0ff50113800ebcc85427f1814cde33ace7ba9342
+  h3_holdout:
+    path: evals/gold/h3/holdout-frozen.yaml
+    sha256: 0076c4cae40b035d7980f3514b63c8b46eef8715fe2defabf803946721220145
+    manifest: evals/gold/h3/h3-holdout-manifest.yaml
+    manifest_sha256: b4c6e9a36393591c43e9593f6f904e2e8113d75390aefe3803e85bf2252ae82c
+  harness:
+    path: research/h3_final_retrieval_gate.py
+    sha256: f8dd5abecef6f3d8fd9504e5a81a9c2627fd0f6a5bfbf0821caaf7419300dc7c
+thresholds:
+  sla_p95_ms: 100.0
+  zero_regression_vs_control: true
+  supporting_doc_r10_not_decrease: true
+  determinism_required: true
+  no_missing_case: true
+  no_empty_result: true
+  bm25_reference_report_only: true
+valid_decisions:
+- final_retrieval_pass
+- keep_frozen_control
+- invalid_run
+decision_rule: final_retrieval_pass only if all registered checks pass; otherwise
+  keep_frozen_control unless predefined infrastructure invalid_run.
+prohibitions:
+- Do not tune candidate on H3 holdout.
+- Do not use C2 reranker.
+- Do not run official H3 more than once.
+- Do not use H1 holdout as H3 substitute.
+git:
+  commit: 3ab745ce400844eeada563e35470627caea91bba
+  branch: master
+  dirty: true
+updated_at: '2026-06-27T16:55:03+00:00'
+revision_notes:
+- Rehearsal found harness was incorrectly gating against BM25 reference; H3 plan gates
+  only against control. Reference remains report-only.

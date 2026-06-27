@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG — Campaign Roadmap &amp; Gate Registry</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Index HTML tĩnh từ các file Markdown trong <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Tổng quan</a><div class="nav-group"><p class="nav-title">Tổng quan dự án</p><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Kế hoạch triển khai</p><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Corpus và dữ liệu</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Tham khảo kỹ thuật</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a></div><div class="nav-group"><p class="nav-title">Khác</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html" style="background:#fff;font-weight:700">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic-RAG — Campaign Roadmap &amp; Gate Registry</h1>
+      <p class="meta">Nguồn: <code>traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.md</code> · Nhóm: Khác</p>
+    </div>
+    <a href="index.html">Về index</a>
+  </div>
+  <h1 id="traffic-rag-campaign-roadmap-gate-registry">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</h1>
+<p>Ngày lập: 2026-06-27 Owner kỹ thuật: Technical Owner Gold Owner / Final Approver: User Trạng thái tổng thể: <code>H2_completed_keep_frozen_control</code></p>
+<h2 id="1-m-c-ti-u-c-a-roadmap">1. Mục tiêu của roadmap</h2>
+<p>File này quản lý chuỗi campaign sau C1/C2:</p>
+<ul><li><code>H1</code> — Fresh Locked Holdout.</li><li><code>H2</code> — Final Retrieval Gate cho C1 <code>calibrated_doc_guard</code>.</li><li><code>AG1</code> — Answer Gate cho C1.</li><li><code>R1</code> — Runtime Integration.</li><li><code>P5</code> — Typed Legal-Edge Benchmark.</li></ul>
+<p>Nguyên tắc chính:</p>
+<ul><li>C1 chỉ đi theo đường promote: <code>H1 → H2 → AG1 → R1</code>.</li><li>P5 là nhánh benchmark graph riêng, không chen vào promotion path của C1.</li><li>C2 đã đóng, không dùng C2 reranker trong H2, AG1 hoặc R1.</li><li>Không tune prompt, threshold, query expansion hoặc retriever trên fresh holdout.</li><li>Fresh holdout chỉ được mở theo protocol đã đăng ký trước.</li></ul>
+<h2 id="2-campaign-registry">2. Campaign registry</h2>
+<div class="table-wrap"><table>
+<tr><th>Campaign</th><th>Phụ thuộc</th><th>Mục tiêu</th><th>Trạng thái/đầu ra</th></tr>
+<tr><td>H1 Fresh Locked Holdout</td><td>none</td><td>Tạo fresh holdout độc lập</td><td><code>holdout_frozen</code></td></tr>
+<tr><td>H2 Final Retrieval Gate</td><td>H1 frozen</td><td>Quyết định C1 có pass retrieval gate không</td><td><code>keep_frozen_control</code></td></tr>
+<tr><td>AG1 Answer Gate</td><td>H2 pass</td><td>Kiểm tra retrieval tốt hơn có cải thiện answer không</td><td>blocked: H2 did not pass</td></tr>
+<tr><td>R1 Runtime Integration</td><td>AG1 pass</td><td>Đưa C1 vào API/app có rollback</td><td>blocked: AG1 not opened</td></tr>
+<tr><td>P5 Typed Legal-Edge Benchmark</td><td>independent after H1</td><td>Benchmark graph/typed legal edges riêng</td><td><code>graph_benchmark_promising</code> hoặc <code>graph_not_ready</code></td></tr>
+</table></div>
+<p>Tên <code>AG1</code> được dùng thay cho <code>A1</code> để tránh nhầm với agent A1 trong H1.</p>
+<h2 id="3-th-t-th-c-hi-n-b-t-bu-c">3. Thứ tự thực hiện bắt buộc</h2>
+<pre><code>H1 Fresh Locked Holdout
+  ├─ nếu frozen/pass QA → H2 Final Retrieval Gate
+  │    ├─ nếu H2 pass → AG1 Answer Gate
+  │    │    ├─ nếu AG1 pass → R1 Runtime Integration
+  │    │    └─ nếu AG1 fail → giữ C1 research candidate, mở campaign generation riêng
+  │    └─ nếu H2 fail → keep frozen BM25/control, không mở AG1 cho C1
+  └─ P5 Typed Legal-Edge Benchmark có thể chạy riêng sau H1, không block H2/AG1/R1</code></pre>
+<p>Không được đảo thứ tự <code>H2 → AG1 → R1</code>.</p>
+<h2 id="4-h1-fresh-locked-holdout">4. H1 — Fresh Locked Holdout</h2>
+<h3 id="4-1-m-c-ti-u">4.1 Mục tiêu</h3>
+<p>Tạo fresh holdout độc lập, source-verified, không trùng intent đã tune, đủ dùng cho final retrieval/answer gate.</p>
+<h3 id="4-2-tr-ng-th-i-hi-n-t-i">4.2 Trạng thái hiện tại</h3>
+<p>Tính đến 2026-06-27:</p>
+<ul><li>Đã có 30 candidate cases.</li><li>Gold Owner đã approve 30/30.</li><li>Quota đúng:</li><li><code>single_hop</code>: 10</li><li><code>multi_hop</code>: 6</li><li><code>temporal</code>: 5</li><li><code>adversarial</code>: 5</li><li><code>refusal</code>: 4</li><li>QA kỹ thuật đã pass:</li><li>Không thiếu chunk/citation.</li><li>Không còn user-facing leak <code>Corpus/corpus/bộ dữ liệu</code>.</li><li><code>tests/test_h1_holdout.py</code> và <code>tests/test_h1_source_pack.py</code> pass.</li><li>Chưa được xem là frozen cuối cùng nếu còn thiếu:</li><li>A3 devil review final.</li><li>A4 source review final.</li><li>novelty evidence final.</li><li>freeze manifest.</li></ul>
+<p>File hiện tại:</p>
+<ul><li><code>evals/gold/h1/holdout-candidates-gold-owner-approved.yaml</code></li><li><code>evals/gold/h1/gold-owner-approval-final.yaml</code></li></ul>
+<h3 id="4-3-r-ng-bu-c">4.3 Ràng buộc</h3>
+<ul><li>Không benchmark C1/control trên H1 trong campaign H1.</li><li>Không dùng C1/C2 output, rank, score, failure list để author hoặc sửa câu hỏi.</li><li>Gold Owner là người duy nhất được approve/reject.</li><li>Nếu case bị sửa sau approval/review:</li><li>bump <code>case_version</code>;</li><li>regenerate checksum;</li><li>chạy lại novelty/source/devil review cho case đó.</li><li>H1 frozen mới được dùng cho H2.</li></ul>
+<h3 id="4-4-test-qa-b-t-bu-c">4.4 Test/QA bắt buộc</h3>
+<ul><li>YAML parse.</li><li>Exactly 30 cases.</li><li>Quota đúng <code>10/6/5/5/4</code>.</li><li>Unique <code>id</code>.</li><li>Unique <code>intent_id</code>.</li><li>All <code>split: test</code>.</li><li>All <code>review.human_approval: approved</code>.</li><li>All <code>expected_citations</code> tồn tại trong <code>corpus_v1_chunks.jsonl</code>.</li><li>All <code>relevant_chunk_ids</code> tồn tại trong <code>corpus_v1_chunks.jsonl</code>.</li><li>No user-facing leak:</li><li><code>Corpus</code></li><li><code>corpus</code></li><li><code>bộ dữ liệu</code></li><li>Novelty evidence:</li><li>no exact normalized duplicate;</li><li>no hard lexical duplicate;</li><li>semantic evidence attached;</li><li>all review-band cases adjudicated.</li><li>A3 devil review:</li><li>no duplicate intent;</li><li>no overbroad question;</li><li>no answerability ambiguity that breaks grading;</li><li>no hidden clue/leak.</li><li>A4 source review:</li><li>required facts supported;</li><li>expected answer supported;</li><li>refusal cases fail closed;</li><li>no unsupported legal claim.</li></ul>
+<h3 id="4-5-exit-gate-h1">4.5 Exit gate H1</h3>
+<p>H1 pass khi đồng thời:</p>
+<ul><li>Gold Owner approved 30/30.</li><li>A3 final review passed.</li><li>A4 final source review passed.</li><li>Novelty final passed.</li><li>Manifest SHA-256 generated.</li><li>Holdout status set to <code>frozen</code>.</li></ul>
+<p>Nếu fail:</p>
+<ul><li><code>needs_revision</code>: sửa case, rerun H1 QA/reviews.</li><li><code>insufficient_holdout</code>: tạo replacement cases theo protocol.</li></ul>
+<h2 id="5-h2-final-retrieval-gate">5. H2 — Final Retrieval Gate</h2>
+<h3 id="5-1-m-c-ti-u">5.1 Mục tiêu</h3>
+<p>Quyết định C1 <code>calibrated_doc_guard</code> có được qua retrieval gate trên fresh holdout không.</p>
+<h3 id="5-2-preconditions">5.2 Preconditions</h3>
+<ul><li>H1 đã frozen.</li><li>Frozen control/BM25 được xác định.</li><li>Candidate C1 config frozen.</li><li>Corpus/index snapshot frozen.</li><li>Gate protocol được pre-register trước khi mở holdout.</li></ul>
+<h3 id="5-3-h2-1-pre-register-gate">5.3 H2.1 — Pre-register gate</h3>
+<p>Technical Owner tạo decision protocol trước khi chạy:</p>
+<ul><li>Candidate: <code>calibrated_doc_guard</code>.</li><li>Control: frozen BM25/control hiện hành.</li><li><code>top_k = 10</code>.</li><li>Corpus SHA-256.</li><li>Index SHA-256.</li><li>Candidate config SHA-256.</li><li>Control config SHA-256.</li><li>Threshold config SHA-256.</li><li>Metric definitions:</li><li>All Recall@10.</li><li>Chunk Recall@10.</li><li>Supporting Doc Recall@10.</li><li>MRR@10.</li><li>per-case regression.</li><li>SLA:</li><li>P95 ≤ 100 ms hoặc ngưỡng chính thức hiện hành.</li><li>Zero-regression rule:</li><li>Không case nào được mất supporting evidence so với frozen control theo tiêu chí đã đăng ký.</li><li>Determinism rule:</li><li>repeated run same input/config/hash phải ra cùng ranked IDs.</li><li>Quy tắc xử lý data/runtime lỗi:</li><li>missing gold citation;</li><li>missing index entry;</li><li>runtime exception;</li><li>timeout;</li><li>corrupted config/hash mismatch.</li><li>Holdout chỉ chạy một lần cho official decision.</li></ul>
+<h3 id="5-4-h2-2-rehearsal-kh-ng-d-ng-holdout">5.4 H2.2 — Rehearsal không dùng holdout</h3>
+<p>Chạy command hoàn chỉnh trên Dev/Validation:</p>
+<ul><li>Loader hoạt động.</li><li>Candidate/control dùng cùng input.</li><li>Same corpus/index snapshot.</li><li>Metrics tính đúng.</li><li>Determinism pass.</li><li>Report/log sinh đủ:</li><li>summary metrics;</li><li>per-case metrics;</li><li>latency;</li><li>config hashes.</li><li>Không ghi nội dung holdout vào debug output.</li><li>Không thay đổi config sau rehearsal nếu không bump hash/protocol.</li></ul>
+<h3 id="5-5-h2-3-freeze-manifest">5.5 H2.3 — Freeze manifest</h3>
+<p>Tạo freeze manifest gồm:</p>
+<ul><li>Git commit.</li><li>Dirty worktree status.</li><li>Corpus SHA-256.</li><li>Index SHA-256.</li><li>Candidate config SHA-256.</li><li>Control config SHA-256.</li><li>Holdout SHA-256.</li><li>Python version.</li><li>Dependency versions.</li><li>OS/runtime info.</li><li>Exact command sẽ chạy.</li><li>Output paths.</li><li>Gate protocol SHA-256.</li></ul>
+<h3 id="5-6-h2-4-official-run">5.6 H2.4 — Official run</h3>
+<p>Trình tự:</p>
+<p>1. Verify all hashes. 2. Verify H1 status frozen. 3. Run frozen control. 4. Run C1. 5. Compute metrics. 6. Export per-case comparison. 7. Export latency report. 8. Export determinism report. 9. Write final decision.</p>
+<p>Không được:</p>
+<ul><li>đổi config rồi chạy lại;</li><li>tune threshold;</li><li>loại case sau khi thấy kết quả;</li><li>dùng C2 reranker;</li><li>sửa gold/holdout.</li></ul>
+<h3 id="5-7-test-b-t-bu-c">5.7 Test bắt buộc</h3>
+<ul><li>Unit tests cho metric computation.</li><li>Golden small fixture cho Recall@10/MRR@10.</li><li>Config hash test.</li><li>Determinism test.</li><li>Same input parity test cho control/candidate.</li><li>Missing case fail-closed test.</li><li>Log redaction test.</li><li>CLI smoke test trên Dev/Validation.</li></ul>
+<h3 id="5-8-gate-h2">5.8 Gate H2</h3>
+<p>C1 pass khi đồng thời:</p>
+<ul><li>Zero regression.</li><li>Recall/MRR đạt ngưỡng đã đăng ký.</li><li>Supporting Doc R@10 không giảm.</li><li>P95 latency đạt SLA.</li><li>Determinism pass.</li><li>Không thiếu case.</li><li>Không runtime error.</li><li>Không hash mismatch.</li></ul>
+<p>Kết luận hợp lệ chỉ có:</p>
+<ul><li><code>final_retrieval_pass</code></li><li><code>keep_frozen_control</code></li><li><code>invalid_run</code></li></ul>
+<p>Nếu <code>invalid_run</code>, chỉ rerun khi nguyên nhân thuộc nhóm lỗi hạ tầng đã định nghĩa trước protocol.</p>
+<h2 id="6-ag1-answer-gate-for-c1">6. AG1 — Answer Gate for C1</h2>
+<h3 id="6-1-m-c-ti-u">6.1 Mục tiêu</h3>
+<p>Chứng minh retrieval tốt hơn thực sự cải thiện hoặc ít nhất không làm suy giảm answer quality.</p>
+<h3 id="6-2-preconditions">6.2 Preconditions</h3>
+<ul><li>H2 decision = <code>final_retrieval_pass</code>.</li><li>Answer generator frozen.</li><li>Prompt/context policy frozen.</li><li>Evaluation protocol pre-registered.</li><li>Không tune generation trên fresh holdout.</li></ul>
+<h3 id="6-3-ag1-1-retriever-adapter">6.3 AG1.1 — Retriever adapter</h3>
+<p>Sửa answer harness để hỗ trợ:</p>
+<ul><li><code>bm25_baseline</code></li><li><code>frozen_control</code></li><li><code>calibrated_doc_guard</code></li></ul>
+<p>Không đưa C2 vào danh sách.</p>
+<p>Mỗi response phải có metadata:</p>
+<ul><li>retriever name;</li><li>retriever config/hash;</li><li>retrieved document IDs;</li><li>retrieved chunk IDs;</li><li>retrieval latency;</li><li>context builder policy;</li><li>answer generator variant/hash;</li><li>citation sanitizer version;</li><li>refusal policy version.</li></ul>
+<h3 id="6-4-ag1-2-test-k-thu-t">6.4 AG1.2 — Test kỹ thuật</h3>
+<p>Bổ sung test:</p>
+<ul><li>CLI nhận <code>--retriever calibrated_doc_guard</code>.</li><li>Chọn đúng retriever.</li><li>C1 trả về cùng result với cùng input/config.</li><li>BM25 baseline không đổi.</li><li>Citation sanitation vẫn hoạt động.</li><li>Missing retrieval response fail closed.</li><li>Empty context fail closed.</li><li>Retriever metadata được ghi đầy đủ.</li><li>No internal-term leak:</li><li><code>Corpus</code></li><li>internal config names;</li><li>debug IDs ngoài citation hợp lệ.</li></ul>
+<h3 id="6-5-ag1-3-rehearsal-dev-validation">6.5 AG1.3 — Rehearsal Dev/Validation</h3>
+<p>Giữ cố định generator, chỉ thay retriever:</p>
+<ul><li>Control → answer generator.</li><li>C1 → same answer generator.</li></ul>
+<p>So sánh từng case:</p>
+<ul><li>expected facts;</li><li>citations;</li><li>forbidden claims;</li><li>refusal correctness;</li><li>missing response;</li><li>latency.</li></ul>
+<p>Dev/Validation rehearsal phải pass trước khi dùng fresh holdout.</p>
+<h3 id="6-6-ag1-4-official-answer-gate">6.6 AG1.4 — Official answer gate</h3>
+<p>Chỉ dùng fresh holdout nếu protocol đã quy định từ đầu.</p>
+<p>Trình tự:</p>
+<p>1. Verify H2 pass. 2. Verify answer protocol/hash. 3. Run control answer. 4. Run C1 answer. 5. Score per-case. 6. Compare per-case and aggregate. 7. Write final decision.</p>
+<h3 id="6-7-test-metrics-b-t-bu-c">6.7 Test/metrics bắt buộc</h3>
+<ul><li>Required fact recall.</li><li>Citation recall.</li><li>Citation precision.</li><li>Forbidden claim rate.</li><li>Refusal accuracy.</li><li>Internal-term leak rate.</li><li>Missing responses.</li><li>End-to-end latency.</li><li>Per-case regression.</li></ul>
+<h3 id="6-8-gate-ag1">6.8 Gate AG1</h3>
+<p>AG1 pass khi đồng thời:</p>
+<ul><li>Required fact recall không regression.</li><li>Citation recall tăng hoặc không giảm.</li><li>Citation precision không giảm.</li><li>Forbidden claim rate = 0 cho claim pháp lý quan trọng.</li><li>Refusal accuracy không regression.</li><li>Internal-term leak = 0.</li><li>Missing responses = 0.</li><li>End-to-end latency đạt SLA.</li></ul>
+<p>Kết luận hợp lệ:</p>
+<ul><li><code>answer_gate_pass</code></li><li><code>retrieval_pass_answer_fail</code></li><li><code>invalid_run</code></li></ul>
+<p>Nếu H2 pass nhưng AG1 fail:</p>
+<ul><li>giữ C1 là research candidate;</li><li>không promote runtime default;</li><li>mở campaign riêng cho answer generation/context policy.</li></ul>
+<h2 id="7-r1-runtime-integration">7. R1 — Runtime Integration</h2>
+<h3 id="7-1-m-c-ti-u">7.1 Mục tiêu</h3>
+<p>Đưa C1 vào luồng thực tế có feature flag, observability và rollback BM25.</p>
+<h3 id="7-2-preconditions">7.2 Preconditions</h3>
+<ul><li>H2 pass.</li><li>AG1 pass.</li><li>Runtime contract được review.</li><li>Rollback path BM25 khả dụng.</li></ul>
+<h3 id="7-3-r1-1-runtime-contract">7.3 R1.1 — Runtime contract</h3>
+<p>Chuẩn hóa interface:</p>
+<pre><code>query
+  → retriever
+  → ranked chunks
+  → context builder
+  → answer generator
+  → citation sanitizer
+  → API response</code></pre>
+<p>Contract tối thiểu:</p>
+<ul><li>Input query schema.</li><li>Retriever output schema.</li><li>Chunk/document ID schema.</li><li>Context builder limits.</li><li>Citation sanitizer rules.</li><li>Error/fallback schema.</li><li>Response metadata schema.</li></ul>
+<h3 id="7-4-r1-2-feature-flags">7.4 R1.2 — Feature flags</h3>
+<p>Tối thiểu:</p>
+<pre><code>RETRIEVER_VARIANT=bm25_baseline
+RETRIEVER_VARIANT=calibrated_doc_guard</code></pre>
+<p>Yêu cầu:</p>
+<ul><li>BM25 luôn là rollback khả dụng.</li><li>Unknown flag fail closed về safe default hoặc explicit error theo policy.</li><li>Config version được log.</li></ul>
+<h3 id="7-5-r1-3-observability">7.5 R1.3 — Observability</h3>
+<p>Log bắt buộc:</p>
+<ul><li>request ID;</li><li>retriever variant;</li><li>config version/hash;</li><li>latency từng bước;</li><li>retrieved document IDs;</li><li>retrieved chunk IDs;</li><li>citation IDs;</li><li>refusal flag;</li><li>error/fallback reason;</li><li>answer generator variant;</li><li>context policy.</li></ul>
+<p>Không log:</p>
+<ul><li>dữ liệu nhạy cảm;</li><li>toàn bộ prompt nếu không cần;</li><li>raw user data ngoài policy;</li><li>internal debug trace trong response.</li></ul>
+<h3 id="7-6-r1-4-release-sequence">7.6 R1.4 — Release sequence</h3>
+<p>Trình tự:</p>
+<p>1. Integration tests. 2. Local smoke tests. 3. API smoke tests. 4. Shadow run. 5. Canary tỷ lệ nhỏ. 6. Monitor latency/error/fallback. 7. Promote default nếu release gate pass. 8. Rollback BM25 nếu vượt ngưỡng.</p>
+<h3 id="7-7-test-b-t-bu-c">7.7 Test bắt buộc</h3>
+<ul><li>Unit tests cho adapter.</li><li>Integration tests query → response.</li><li>Feature flag tests.</li><li>Rollback tests.</li><li>Metadata/logging tests.</li><li>Citation sanitizer tests.</li><li>Refusal safety tests.</li><li>Latency budget tests.</li><li>Smoke tests local/API.</li><li>Canary health checks.</li></ul>
+<h3 id="7-8-gate-r1">7.8 Gate R1</h3>
+<p>R1 pass khi:</p>
+<ul><li>Integration tests pass.</li><li>API smoke pass.</li><li>Shadow run không có regression nghiêm trọng.</li><li>Canary pass:</li><li>latency trong SLA;</li><li>error rate trong threshold;</li><li>fallback rate trong threshold;</li><li>no internal-term leak;</li><li>no citation sanitizer regression.</li><li>Rollback verified.</li></ul>
+<p>Kết luận hợp lệ:</p>
+<ul><li><code>runtime_default_promoted</code></li><li><code>canary_failed_rollback_bm25</code></li><li><code>integration_blocked</code></li></ul>
+<h2 id="8-p5-typed-legal-edge-benchmark">8. P5 — Typed Legal-Edge Benchmark</h2>
+<h3 id="8-1-m-c-ti-u">8.1 Mục tiêu</h3>
+<p>Đánh giá graph retrieval bằng benchmark riêng cho typed legal edges, không làm nhiễu promotion của C1.</p>
+<h3 id="8-2-preconditions">8.2 Preconditions</h3>
+<ul><li>Có corpus snapshot rõ ràng.</li><li>Có schema edge typed.</li><li>Có source-verified relation gold.</li><li>P5 không dùng H2/AG1 result để tune graph.</li></ul>
+<h3 id="8-3-p5-1-edge-schema">8.3 P5.1 — Edge schema</h3>
+<p>Edge ban đầu:</p>
+<ul><li><code>amends</code></li><li><code>repeals</code></li><li><code>replaces</code></li><li><code>implements</code></li><li><code>references</code></li><li><code>exception_to</code></li><li><code>effective_from</code></li><li><code>effective_to</code></li></ul>
+<p>Mỗi edge cần định nghĩa:</p>
+<ul><li>source node type;</li><li>target node type;</li><li>direction;</li><li>temporal semantics;</li><li>citation requirement;</li><li>confidence scale;</li><li>invalid/unsupported edge rule.</li></ul>
+<h3 id="8-4-p5-2-gold-relations">8.4 P5.2 — Gold relations</h3>
+<p>Mỗi relation cần:</p>
+<ul><li>source node;</li><li>target node;</li><li>edge type;</li><li>effective date;</li><li>supporting citation;</li><li>confidence;</li><li>source verification;</li><li>reviewer;</li><li>version/checksum.</li></ul>
+<p>Không chấp nhận relation nếu:</p>
+<ul><li>không có citation;</li><li>chỉ suy diễn từ tên văn bản;</li><li>thiếu direction;</li><li>thiếu effective date khi edge có temporal semantics;</li><li>không phân biệt repeal/replace/amend.</li></ul>
+<h3 id="8-5-p5-3-benchmark">8.5 P5.3 — Benchmark</h3>
+<p>Đo riêng:</p>
+<ul><li>Edge precision.</li><li>Edge recall.</li><li>Relation retrieval Recall@k.</li><li>Temporal validity accuracy.</li><li>Multi-hop path accuracy.</li><li>Unsupported-edge rate.</li><li>Latency.</li></ul>
+<h3 id="8-6-test-b-t-bu-c">8.6 Test bắt buộc</h3>
+<ul><li>Schema validation.</li><li>Edge direction validation.</li><li>Temporal validity fixtures.</li><li>Unsupported-edge negative fixtures.</li><li>Duplicate relation detection.</li><li>Citation existence check.</li><li>Graph query determinism.</li><li>Latency smoke test.</li></ul>
+<h3 id="8-7-gate-p5">8.7 Gate P5</h3>
+<p>P5 promising khi:</p>
+<ul><li>typed edge precision/recall đạt threshold đã đăng ký;</li><li>temporal validity accuracy cải thiện rõ trên validity cases;</li><li>multi-hop path accuracy cải thiện trên multi-document cases;</li><li>unsupported-edge rate dưới threshold;</li><li>latency trong budget.</li></ul>
+<p>Kết luận hợp lệ:</p>
+<ul><li><code>graph_benchmark_promising</code></li><li><code>graph_not_ready</code></li><li><code>invalid_run</code></li></ul>
+<p>Chỉ mở graph-runtime campaign nếu P5 = <code>graph_benchmark_promising</code>.</p>
+<h2 id="9-global-no-go-rules">9. Global no-go rules</h2>
+<p>Các việc không được làm trong toàn bộ roadmap:</p>
+<ul><li>Không tune trên fresh holdout.</li><li>Không chạy lại official holdout để chọn kết quả đẹp hơn.</li><li>Không dùng C2 reranker.</li><li>Không thay threshold sau khi pre-register gate.</li><li>Không sửa gold sau khi mở official gate, trừ khi invalid run được protocol cho phép.</li><li>Không promote C1 runtime nếu H2 hoặc AG1 fail.</li><li>Không log internal prompt/raw sensitive data ra report hoặc API response.</li><li>Không dùng graph/P5 để can thiệp C1 promotion path.</li></ul>
+<h2 id="10-artifact-checklist-theo-campaign">10. Artifact checklist theo campaign</h2>
+<h3 id="h1-artifacts">H1 artifacts</h3>
+<ul><li><code>campaign-protocol.yaml</code></li><li><code>access-matrix.yaml</code></li><li><code>contamination-registry.json</code></li><li><code>coverage-plan.yaml</code></li><li><code>question-briefs.yaml</code></li><li><code>holdout-candidates-gold-owner-approved.yaml</code></li><li><code>gold-owner-approval-final.yaml</code></li><li><code>devil-review-final.yaml</code></li><li><code>source-review-final.yaml</code></li><li><code>novelty-report-final.json</code></li><li><code>holdout-freeze-manifest.yaml</code></li></ul>
+<h3 id="h2-artifacts">H2 artifacts</h3>
+<ul><li><code>h2-gate-protocol.yaml</code></li><li><code>h2-rehearsal-report-dev-validation.yaml</code></li><li><code>h2-freeze-manifest.yaml</code></li><li><code>h2-control-run.jsonl</code></li><li><code>h2-c1-run.jsonl</code></li><li><code>h2-per-case-comparison.csv</code></li><li><code>h2-metrics-summary.yaml</code></li><li><code>h2-determinism-report.yaml</code></li><li><code>h2-final-decision.md</code></li></ul>
+<h3 id="ag1-artifacts">AG1 artifacts</h3>
+<ul><li><code>ag1-answer-gate-protocol.yaml</code></li><li><code>ag1-retriever-adapter-tests.log</code></li><li><code>ag1-dev-validation-rehearsal-report.yaml</code></li><li><code>ag1-control-answers.jsonl</code></li><li><code>ag1-c1-answers.jsonl</code></li><li><code>ag1-per-case-answer-comparison.csv</code></li><li><code>ag1-metrics-summary.yaml</code></li><li><code>ag1-final-decision.md</code></li></ul>
+<h3 id="r1-artifacts">R1 artifacts</h3>
+<ul><li><code>r1-runtime-contract.md</code></li><li><code>r1-feature-flag-config.yaml</code></li><li><code>r1-observability-spec.md</code></li><li><code>r1-integration-test-report.yaml</code></li><li><code>r1-smoke-test-report.yaml</code></li><li><code>r1-shadow-run-report.yaml</code></li><li><code>r1-canary-report.yaml</code></li><li><code>r1-release-decision.md</code></li></ul>
+<h3 id="p5-artifacts">P5 artifacts</h3>
+<ul><li><code>p5-edge-schema.yaml</code></li><li><code>p5-relation-gold.yaml</code></li><li><code>p5-source-review.yaml</code></li><li><code>p5-benchmark-protocol.yaml</code></li><li><code>p5-benchmark-results.yaml</code></li><li><code>p5-final-decision.md</code></li></ul>
+<h2 id="11-current-next-actions">11. Current next actions</h2>
+<p>Immediate next steps:</p>
+<p>1. Do not open AG1/R1 for C1 because H2 official decision is <code>keep_frozen_control</code>. 2. Keep <code>bm25_safe_router</code> / frozen control as retrieval runtime. 3. If continuing research, open a new campaign with new hypotheses on Dev/Validation only; do not reuse H1 to tune. 4. P5 Typed Legal-Edge Benchmark may proceed independently if graph research is desired.</p>
+</article></main>
+  </div>
+</body>
+</html>

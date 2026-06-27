@@ -1,0 +1,57 @@
+candidate: routed_intent_rerank
+control: bm25_safe_router
+reference: bm25_baseline
+metrics:
+  bm25_safe_router:
+    cases: 30
+    any_recall_at_10: 0.7333333333333333
+    all_recall_at_10: 0.7333333333333333
+    mean_relevant_chunk_recall_at_10: 0.7333333333333333
+    mean_supporting_doc_recall_at_10: 0.7333333333333333
+    mrr_at_10: 0.5805555555555556
+    empty_result_rate: 0.0
+    latency_ms_avg: 22.803006678198773
+    latency_ms_p95: 50.160299986600876
+  bm25_baseline:
+    cases: 30
+    any_recall_at_10: 0.9666666666666667
+    all_recall_at_10: 0.9666666666666667
+    mean_relevant_chunk_recall_at_10: 0.9666666666666667
+    mean_supporting_doc_recall_at_10: 1.0
+    mrr_at_10: 0.765
+    empty_result_rate: 0.0
+    latency_ms_avg: 40.962100005708635
+    latency_ms_p95: 49.70530001446605
+  routed_intent_rerank:
+    cases: 30
+    any_recall_at_10: 0.7333333333333333
+    all_recall_at_10: 0.7333333333333333
+    mean_relevant_chunk_recall_at_10: 0.7333333333333333
+    mean_supporting_doc_recall_at_10: 0.7333333333333333
+    mrr_at_10: 0.5805555555555556
+    empty_result_rate: 0.0
+    latency_ms_avg: 22.40872666394959
+    latency_ms_p95: 48.2524000108242
+checks:
+  zero_regression_vs_control: true
+  all_recall_gte_control: true
+  chunk_recall_gte_control: true
+  doc_recall_gte_control: true
+  mrr_gte_control: true
+  supporting_doc_r10_not_decrease: true
+  p95_sla: true
+  determinism_candidate: true
+  determinism_control: true
+  no_missing_case: true
+  no_empty_result: true
+decision: final_retrieval_pass
+regressions_vs_control: []
+regressions_vs_reference:
+- holdout-frozen::H3-002
+- holdout-frozen::H3-012
+- holdout-frozen::H3-015
+- holdout-frozen::H3-017
+- holdout-frozen::H3-021
+- holdout-frozen::H3-024
+- holdout-frozen::H3-027
+- holdout-frozen::H3-028

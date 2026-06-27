@@ -1,0 +1,1155 @@
+{
+  "shortlist": [
+    {
+      "family": "targeted",
+      "variant": "routed_intent_rerank",
+      "checks": {
+        "zero_regression": true,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": true
+      },
+      "regression_count": 0,
+      "regression_cases": [],
+      "all_recall_at_10": 0.6781609195402298,
+      "any_recall_at_10": 0.7816091954022989,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 23.244525279164655,
+      "latency_ms_p95": 73.84429988451302,
+      "mean_relevant_chunk_recall_at_10": 0.7337164750957854,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.6298029556650246
+    },
+    {
+      "family": "targeted",
+      "variant": "bm25_top50_no_rerank",
+      "checks": {
+        "zero_regression": true,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": true
+      },
+      "regression_count": 0,
+      "regression_cases": [],
+      "all_recall_at_10": 0.6551724137931034,
+      "any_recall_at_10": 0.7586206896551724,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 16.915785068453385,
+      "latency_ms_p95": 55.2093000151217,
+      "mean_relevant_chunk_recall_at_10": 0.710727969348659,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.6163929939792009
+    },
+    {
+      "family": "external",
+      "variant": "hybrid_bm25_tfidf_char_rrf",
+      "checks": {
+        "zero_regression": true,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": true
+      },
+      "regression_count": 0,
+      "regression_cases": [],
+      "all_recall_at_10": 0.6551724137931034,
+      "any_recall_at_10": 0.7586206896551724,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 41.922786190099586,
+      "latency_ms_p95": 87.26090006530285,
+      "mean_relevant_chunk_recall_at_10": 0.710727969348659,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.6163929939792009
+    },
+    {
+      "family": "external",
+      "variant": "hybrid_bm25_tfidf_char_safe_router",
+      "checks": {
+        "zero_regression": true,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": true
+      },
+      "regression_count": 0,
+      "regression_cases": [],
+      "all_recall_at_10": 0.6551724137931034,
+      "any_recall_at_10": 0.7586206896551724,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 37.67159769589873,
+      "latency_ms_p95": 88.87419989332557,
+      "mean_relevant_chunk_recall_at_10": 0.710727969348659,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.6163929939792009
+    }
+  ],
+  "all_candidates": [
+    {
+      "family": "targeted",
+      "variant": "routed_intent_rerank",
+      "checks": {
+        "zero_regression": true,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": true
+      },
+      "regression_count": 0,
+      "regression_cases": [],
+      "all_recall_at_10": 0.6781609195402298,
+      "any_recall_at_10": 0.7816091954022989,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 23.244525279164655,
+      "latency_ms_p95": 73.84429988451302,
+      "mean_relevant_chunk_recall_at_10": 0.7337164750957854,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.6298029556650246
+    },
+    {
+      "family": "targeted",
+      "variant": "bm25_top50_no_rerank",
+      "checks": {
+        "zero_regression": true,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": true
+      },
+      "regression_count": 0,
+      "regression_cases": [],
+      "all_recall_at_10": 0.6551724137931034,
+      "any_recall_at_10": 0.7586206896551724,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 16.915785068453385,
+      "latency_ms_p95": 55.2093000151217,
+      "mean_relevant_chunk_recall_at_10": 0.710727969348659,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.6163929939792009
+    },
+    {
+      "family": "external",
+      "variant": "hybrid_bm25_tfidf_char_rrf",
+      "checks": {
+        "zero_regression": true,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": true
+      },
+      "regression_count": 0,
+      "regression_cases": [],
+      "all_recall_at_10": 0.6551724137931034,
+      "any_recall_at_10": 0.7586206896551724,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 41.922786190099586,
+      "latency_ms_p95": 87.26090006530285,
+      "mean_relevant_chunk_recall_at_10": 0.710727969348659,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.6163929939792009
+    },
+    {
+      "family": "external",
+      "variant": "hybrid_bm25_tfidf_char_safe_router",
+      "checks": {
+        "zero_regression": true,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": true
+      },
+      "regression_count": 0,
+      "regression_cases": [],
+      "all_recall_at_10": 0.6551724137931034,
+      "any_recall_at_10": 0.7586206896551724,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 37.67159769589873,
+      "latency_ms_p95": 88.87419989332557,
+      "mean_relevant_chunk_recall_at_10": 0.710727969348659,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.6163929939792009
+    },
+    {
+      "family": "targeted",
+      "variant": "bm25_baseline",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": true
+      },
+      "regression_count": 2,
+      "regression_cases": [
+        "gqv2_ret_law_duongbo_road_components",
+        "gqv2_new_dev_013_road_law_effective_date"
+      ],
+      "all_recall_at_10": 0.735632183908046,
+      "any_recall_at_10": 0.8620689655172413,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 50.53349425106298,
+      "latency_ms_p95": 74.41150001250207,
+      "mean_relevant_chunk_recall_at_10": 0.8026819923371648,
+      "mean_supporting_doc_recall_at_10": 0.9770114942528736,
+      "mrr_at_10": 0.6660417806969532
+    },
+    {
+      "family": "graph",
+      "variant": "bm25_baseline",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": true
+      },
+      "regression_count": 2,
+      "regression_cases": [
+        "gqv2_ret_law_duongbo_road_components",
+        "gqv2_new_dev_013_road_law_effective_date"
+      ],
+      "all_recall_at_10": 0.735632183908046,
+      "any_recall_at_10": 0.8620689655172413,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 49.842755171074266,
+      "latency_ms_p95": 73.90299998223782,
+      "mean_relevant_chunk_recall_at_10": 0.8026819923371648,
+      "mean_supporting_doc_recall_at_10": 0.9770114942528736,
+      "mrr_at_10": 0.6660417806969532
+    },
+    {
+      "family": "internal",
+      "variant": "bm25_doc_hint_filter",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": true
+      },
+      "regression_count": 1,
+      "regression_cases": [
+        "gqv2_val_043_repeal_and_road_transition"
+      ],
+      "all_recall_at_10": 0.7241379310344828,
+      "any_recall_at_10": 0.8160919540229885,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 35.09240804893104,
+      "latency_ms_p95": 70.63570013269782,
+      "mean_relevant_chunk_recall_at_10": 0.7739463601532567,
+      "mean_supporting_doc_recall_at_10": 0.8850574712643678,
+      "mrr_at_10": 0.6464057653712826
+    },
+    {
+      "family": "external",
+      "variant": "hybrid_bm25_lsa_char_rrf",
+      "checks": {
+        "zero_regression": true,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": false
+      },
+      "regression_count": 0,
+      "regression_cases": [],
+      "all_recall_at_10": 0.6551724137931034,
+      "any_recall_at_10": 0.7586206896551724,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 59.958971268765026,
+      "latency_ms_p95": 105.18279997631907,
+      "mean_relevant_chunk_recall_at_10": 0.710727969348659,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.6163929939792009
+    },
+    {
+      "family": "external",
+      "variant": "hybrid_bm25_lsa_char_safe_router",
+      "checks": {
+        "zero_regression": true,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": false
+      },
+      "regression_count": 0,
+      "regression_cases": [],
+      "all_recall_at_10": 0.6551724137931034,
+      "any_recall_at_10": 0.7586206896551724,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 56.85428964327379,
+      "latency_ms_p95": 105.28909997083247,
+      "mean_relevant_chunk_recall_at_10": 0.710727969348659,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.6163929939792009
+    },
+    {
+      "family": "internal",
+      "variant": "bm25_baseline",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": false
+      },
+      "regression_count": 2,
+      "regression_cases": [
+        "gqv2_ret_law_duongbo_road_components",
+        "gqv2_new_dev_013_road_law_effective_date"
+      ],
+      "all_recall_at_10": 0.735632183908046,
+      "any_recall_at_10": 0.8620689655172413,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 68.68310458958149,
+      "latency_ms_p95": 142.04969978891313,
+      "mean_relevant_chunk_recall_at_10": 0.8026819923371648,
+      "mean_supporting_doc_recall_at_10": 0.9770114942528736,
+      "mrr_at_10": 0.6660417806969532
+    },
+    {
+      "family": "internal",
+      "variant": "bm25_filter_rrf_full",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": false
+      },
+      "regression_count": 2,
+      "regression_cases": [
+        "gqv2_ret_law_duongbo_road_components",
+        "gqv2_new_dev_013_road_law_effective_date"
+      ],
+      "all_recall_at_10": 0.735632183908046,
+      "any_recall_at_10": 0.8620689655172413,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 65.6285207135196,
+      "latency_ms_p95": 107.61409997940063,
+      "mean_relevant_chunk_recall_at_10": 0.8026819923371648,
+      "mean_supporting_doc_recall_at_10": 0.9770114942528736,
+      "mrr_at_10": 0.6660417806969532
+    },
+    {
+      "family": "internal",
+      "variant": "bm25_query_expansion",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": true,
+        "p95_lte_100": false
+      },
+      "regression_count": 8,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_ret_nd168_refuse_alcohol_test",
+        "gqv2_ret_law_duongbo_road_components",
+        "gqv2_ret_law_duongbo_maintenance_actions",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_new_dev_009_registration_submission_channels",
+        "gqv2_new_dev_013_road_law_effective_date",
+        "gqv2_new_dev_022_registration_fee_payment"
+      ],
+      "all_recall_at_10": 0.6781609195402298,
+      "any_recall_at_10": 0.8390804597701149,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 64.81486552758892,
+      "latency_ms_p95": 124.28479990921915,
+      "mean_relevant_chunk_recall_at_10": 0.7662835249042146,
+      "mean_supporting_doc_recall_at_10": 0.9597701149425287,
+      "mrr_at_10": 0.6461822660098522
+    },
+    {
+      "family": "internal",
+      "variant": "bm25_topic_filter",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": true
+      },
+      "regression_count": 1,
+      "regression_cases": [
+        "gqv2_new_dev_013_road_law_effective_date"
+      ],
+      "all_recall_at_10": 0.6666666666666666,
+      "any_recall_at_10": 0.7816091954022989,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 24.388771260628243,
+      "latency_ms_p95": 63.01519996486604,
+      "mean_relevant_chunk_recall_at_10": 0.7279693486590039,
+      "mean_supporting_doc_recall_at_10": 0.8850574712643678,
+      "mrr_at_10": 0.6089354132457581
+    },
+    {
+      "family": "internal",
+      "variant": "bm25_rrf_original_expanded",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 7,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_ret_nd168_refuse_alcohol_test",
+        "gqv2_ret_law_duongbo_road_components",
+        "gqv2_ret_law_duongbo_maintenance_actions",
+        "gqv2_new_dev_009_registration_submission_channels",
+        "gqv2_new_dev_013_road_law_effective_date",
+        "gqv2_new_dev_026_road_law_early_effective_provisions"
+      ],
+      "all_recall_at_10": 0.6666666666666666,
+      "any_recall_at_10": 0.8160919540229885,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 105.80106666739816,
+      "latency_ms_p95": 142.73760002106428,
+      "mean_relevant_chunk_recall_at_10": 0.7452107279693486,
+      "mean_supporting_doc_recall_at_10": 0.9597701149425287,
+      "mrr_at_10": 0.5854041233351578
+    },
+    {
+      "family": "targeted",
+      "variant": "routed_phrase_rerank",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 2,
+      "regression_cases": [
+        "gqv2_val_tt79_repeals_tt24_with_exception",
+        "gqv2_val_043_repeal_and_road_transition"
+      ],
+      "all_recall_at_10": 0.6551724137931034,
+      "any_recall_at_10": 0.7816091954022989,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 59.570542509913786,
+      "latency_ms_p95": 210.3467001579702,
+      "mean_relevant_chunk_recall_at_10": 0.7222222222222222,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.5950191570881226
+    },
+    {
+      "family": "targeted",
+      "variant": "phrase_overlap_rerank",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 4,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_val_tt79_repeals_tt24_with_exception",
+        "gqv2_val_033_overtaking_signal_decision",
+        "gqv2_val_043_repeal_and_road_transition"
+      ],
+      "all_recall_at_10": 0.6436781609195402,
+      "any_recall_at_10": 0.7816091954022989,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 108.18934711713301,
+      "latency_ms_p95": 207.37099996767938,
+      "mean_relevant_chunk_recall_at_10": 0.7164750957854407,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.5863163656267104
+    },
+    {
+      "family": "targeted",
+      "variant": "routed_hybrid_rerank",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": true,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 3,
+      "regression_cases": [
+        "gqv2_val_tt79_repeals_tt24_with_exception",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_val_043_repeal_and_road_transition"
+      ],
+      "all_recall_at_10": 0.6436781609195402,
+      "any_recall_at_10": 0.7701149425287356,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 63.789964364520436,
+      "latency_ms_p95": 183.82570007815957,
+      "mean_relevant_chunk_recall_at_10": 0.710727969348659,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.5867816091954022
+    },
+    {
+      "family": "graph",
+      "variant": "routed_article_budget2",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": true
+      },
+      "regression_count": 2,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_new_dev_013_road_law_effective_date"
+      ],
+      "all_recall_at_10": 0.632183908045977,
+      "any_recall_at_10": 0.7471264367816092,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 19.309608051660415,
+      "latency_ms_p95": 68.724500015378,
+      "mean_relevant_chunk_recall_at_10": 0.6973180076628352,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.5336526181353768
+    },
+    {
+      "family": "graph",
+      "variant": "routed_typed_budget2",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": true
+      },
+      "regression_count": 3,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_new_dev_013_road_law_effective_date",
+        "gqv2_new_dev_026_road_law_early_effective_provisions"
+      ],
+      "all_recall_at_10": 0.632183908045977,
+      "any_recall_at_10": 0.7471264367816092,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 26.169671270268402,
+      "latency_ms_p95": 95.49119998700917,
+      "mean_relevant_chunk_recall_at_10": 0.6973180076628352,
+      "mean_supporting_doc_recall_at_10": 0.8505747126436781,
+      "mrr_at_10": 0.4355363984674329
+    },
+    {
+      "family": "graph",
+      "variant": "routed_validity_budget2",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": true
+      },
+      "regression_count": 3,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_new_dev_013_road_law_effective_date",
+        "gqv2_new_dev_026_road_law_early_effective_provisions"
+      ],
+      "all_recall_at_10": 0.6206896551724138,
+      "any_recall_at_10": 0.735632183908046,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 26.153158610579613,
+      "latency_ms_p95": 95.04349995404482,
+      "mean_relevant_chunk_recall_at_10": 0.685823754789272,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.43457854406130264
+    },
+    {
+      "family": "external",
+      "variant": "dense_tfidf_char",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": true
+      },
+      "regression_count": 15,
+      "regression_cases": [
+        "gqv2_ret_tt65_scope_restore_points",
+        "gqv2_ret_nd168_alcohol_over_80",
+        "gqv2_ret_law_duongbo_maintenance_actions",
+        "gqv2_val_tt79_effective_from_2025",
+        "gqv2_val_tt79_repeals_tt24_with_exception",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_new_dev_007_who_is_vehicle_operator",
+        "gqv2_new_dev_009_registration_submission_channels",
+        "gqv2_new_dev_013_road_law_effective_date",
+        "gqv2_new_dev_015_unresolved_violation_registration"
+      ],
+      "all_recall_at_10": 0.5862068965517241,
+      "any_recall_at_10": 0.7471264367816092,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 22.470486189784676,
+      "latency_ms_p95": 32.00590005144477,
+      "mean_relevant_chunk_recall_at_10": 0.6666666666666666,
+      "mean_supporting_doc_recall_at_10": 0.9540229885057471,
+      "mrr_at_10": 0.5295475278233899
+    },
+    {
+      "family": "external",
+      "variant": "dense_lsa_char",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": true
+      },
+      "regression_count": 19,
+      "regression_cases": [
+        "gqv2_ret_tt65_scope_restore_points",
+        "gqv2_ret_tt65_motorbike_restore_points",
+        "gqv2_ret_nd168_alcohol_over_80",
+        "gqv2_ret_nd168_refuse_alcohol_test",
+        "gqv2_ret_law_duongbo_infrastructure_protection",
+        "gqv2_ret_law_duongbo_maintenance_actions",
+        "gqv2_rag_tt65_motorbike_restore_points",
+        "gqv2_val_tt79_effective_from_2025",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_new_dev_007_who_is_vehicle_operator"
+      ],
+      "all_recall_at_10": 0.5057471264367817,
+      "any_recall_at_10": 0.6436781609195402,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 42.773157486627845,
+      "latency_ms_p95": 51.723399898037314,
+      "mean_relevant_chunk_recall_at_10": 0.5766283524904214,
+      "mean_supporting_doc_recall_at_10": 0.9425287356321839,
+      "mrr_at_10": 0.4270069330414158
+    },
+    {
+      "family": "internal",
+      "variant": "bm25_doc_topic_filter",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": true
+      },
+      "regression_count": 1,
+      "regression_cases": [
+        "gqv2_val_043_repeal_and_road_transition"
+      ],
+      "all_recall_at_10": 0.6436781609195402,
+      "any_recall_at_10": 0.7471264367816092,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 15.79030575873009,
+      "latency_ms_p95": 56.80150003172457,
+      "mean_relevant_chunk_recall_at_10": 0.6992337164750958,
+      "mean_supporting_doc_recall_at_10": 0.8160919540229885,
+      "mrr_at_10": 0.6106458675424192
+    },
+    {
+      "family": "targeted",
+      "variant": "routed_location_rerank",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 5,
+      "regression_cases": [
+        "gqv2_val_tt79_repeals_tt24_with_exception",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_new_dev_021_existing_expressway_transition",
+        "gqv2_val_031_inspection_rules_replacement",
+        "gqv2_val_043_repeal_and_road_transition"
+      ],
+      "all_recall_at_10": 0.6206896551724138,
+      "any_recall_at_10": 0.7701149425287356,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 43.012468976600246,
+      "latency_ms_p95": 126.45670003257692,
+      "mean_relevant_chunk_recall_at_10": 0.6992337164750958,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.5612661923006751
+    },
+    {
+      "family": "graph",
+      "variant": "routed_rankdepth_typed_budget2",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 3,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_new_dev_013_road_law_effective_date",
+        "gqv2_new_dev_026_road_law_early_effective_provisions"
+      ],
+      "all_recall_at_10": 0.6206896551724138,
+      "any_recall_at_10": 0.735632183908046,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 41.2307977007338,
+      "latency_ms_p95": 141.38499996624887,
+      "mean_relevant_chunk_recall_at_10": 0.6839080459770115,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.4412835249042146
+    },
+    {
+      "family": "internal",
+      "variant": "bm25_expansion_doc_topic_filter",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": true
+      },
+      "regression_count": 7,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_ret_nd168_refuse_alcohol_test",
+        "gqv2_ret_law_duongbo_maintenance_actions",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_new_dev_009_registration_submission_channels",
+        "gqv2_new_dev_022_registration_fee_payment",
+        "gqv2_val_043_repeal_and_road_transition"
+      ],
+      "all_recall_at_10": 0.5977011494252874,
+      "any_recall_at_10": 0.7241379310344828,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 18.034173553038773,
+      "latency_ms_p95": 59.44050010293722,
+      "mean_relevant_chunk_recall_at_10": 0.6704980842911877,
+      "mean_supporting_doc_recall_at_10": 0.8103448275862069,
+      "mrr_at_10": 0.5941388432767742
+    },
+    {
+      "family": "external",
+      "variant": "dense_tfidf_char_safe_router",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": true
+      },
+      "regression_count": 13,
+      "regression_cases": [
+        "gqv2_ret_nd168_alcohol_over_80",
+        "gqv2_ret_law_duongbo_maintenance_actions",
+        "gqv2_val_tt79_effective_from_2025",
+        "gqv2_val_tt79_repeals_tt24_with_exception",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_new_dev_007_who_is_vehicle_operator",
+        "gqv2_new_dev_009_registration_submission_channels",
+        "gqv2_new_dev_013_road_law_effective_date",
+        "gqv2_new_dev_015_unresolved_violation_registration",
+        "gqv2_new_dev_019_first_inspection_exemption"
+      ],
+      "all_recall_at_10": 0.5287356321839081,
+      "any_recall_at_10": 0.6666666666666666,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 19.244542532739626,
+      "latency_ms_p95": 27.766300132498145,
+      "mean_relevant_chunk_recall_at_10": 0.5977011494252874,
+      "mean_supporting_doc_recall_at_10": 0.8160919540229885,
+      "mrr_at_10": 0.498595146871009
+    },
+    {
+      "family": "external",
+      "variant": "dense_tfidf_char_doc_topic_filter",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": true
+      },
+      "regression_count": 14,
+      "regression_cases": [
+        "gqv2_ret_nd168_alcohol_over_80",
+        "gqv2_ret_law_duongbo_maintenance_actions",
+        "gqv2_val_tt79_effective_from_2025",
+        "gqv2_val_tt79_repeals_tt24_with_exception",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_new_dev_007_who_is_vehicle_operator",
+        "gqv2_new_dev_009_registration_submission_channels",
+        "gqv2_new_dev_013_road_law_effective_date",
+        "gqv2_new_dev_015_unresolved_violation_registration",
+        "gqv2_new_dev_019_first_inspection_exemption"
+      ],
+      "all_recall_at_10": 0.5172413793103449,
+      "any_recall_at_10": 0.6551724137931034,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 19.899939085174907,
+      "latency_ms_p95": 31.09579998999834,
+      "mean_relevant_chunk_recall_at_10": 0.5862068965517241,
+      "mean_supporting_doc_recall_at_10": 0.8045977011494253,
+      "mrr_at_10": 0.47943805874840356
+    },
+    {
+      "family": "external",
+      "variant": "dense_lsa_char_safe_router",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": true
+      },
+      "regression_count": 15,
+      "regression_cases": [
+        "gqv2_ret_nd168_alcohol_over_80",
+        "gqv2_ret_nd168_refuse_alcohol_test",
+        "gqv2_ret_law_duongbo_maintenance_actions",
+        "gqv2_val_tt79_effective_from_2025",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_new_dev_007_who_is_vehicle_operator",
+        "gqv2_new_dev_009_registration_submission_channels",
+        "gqv2_new_dev_011_expired_license_under_year_fine",
+        "gqv2_new_dev_013_road_law_effective_date",
+        "gqv2_new_dev_015_unresolved_violation_registration"
+      ],
+      "all_recall_at_10": 0.4942528735632184,
+      "any_recall_at_10": 0.5977011494252874,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 49.78234139164032,
+      "latency_ms_p95": 80.3008999209851,
+      "mean_relevant_chunk_recall_at_10": 0.5459770114942529,
+      "mean_supporting_doc_recall_at_10": 0.8045977011494253,
+      "mrr_at_10": 0.39886425834701694
+    },
+    {
+      "family": "external",
+      "variant": "dense_lsa_char_doc_topic_filter",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": true
+      },
+      "regression_count": 16,
+      "regression_cases": [
+        "gqv2_ret_nd168_alcohol_over_80",
+        "gqv2_ret_nd168_refuse_alcohol_test",
+        "gqv2_ret_law_duongbo_maintenance_actions",
+        "gqv2_val_tt79_effective_from_2025",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_new_dev_007_who_is_vehicle_operator",
+        "gqv2_new_dev_009_registration_submission_channels",
+        "gqv2_new_dev_011_expired_license_under_year_fine",
+        "gqv2_new_dev_013_road_law_effective_date",
+        "gqv2_new_dev_015_unresolved_violation_registration"
+      ],
+      "all_recall_at_10": 0.4827586206896552,
+      "any_recall_at_10": 0.5862068965517241,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 39.79431494438871,
+      "latency_ms_p95": 46.69560003094375,
+      "mean_relevant_chunk_recall_at_10": 0.5344827586206896,
+      "mean_supporting_doc_recall_at_10": 0.7931034482758621,
+      "mrr_at_10": 0.39311713191023534
+    },
+    {
+      "family": "graph",
+      "variant": "bm25_plus_doc_role_validity",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": true,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 20,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_ret_nd168_refuse_alcohol_test",
+        "gqv2_rag_nd168_alcohol_over_80_penalty",
+        "gqv2_val_tt65_effective_from_2025",
+        "gqv2_val_tt79_effective_from_2025",
+        "gqv2_val_tt79_repeals_tt24_with_exception",
+        "gqv2_val_tt47_replaces_tt16_from_2025",
+        "gqv2_new_dev_004_tt79_repeals_tt28_article2",
+        "gqv2_new_dev_005_old_a1_exchange",
+        "gqv2_new_dev_008_preapproved_expressway_project"
+      ],
+      "all_recall_at_10": 0.45977011494252873,
+      "any_recall_at_10": 0.5517241379310345,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 93.41079769816635,
+      "latency_ms_p95": 223.85700000450015,
+      "mean_relevant_chunk_recall_at_10": 0.5095785440613028,
+      "mean_supporting_doc_recall_at_10": 0.8333333333333334,
+      "mrr_at_10": 0.390562853493888
+    },
+    {
+      "family": "graph",
+      "variant": "bm25_plus_cross_ref_regex",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 7,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_rag_nd168_alcohol_over_80_penalty",
+        "gqv2_rag_nd168_speed_20_to_35_penalty",
+        "gqv2_new_dev_021_existing_expressway_transition",
+        "gqv2_val_031_inspection_rules_replacement",
+        "gqv2_val_032_offsite_inspection_conditions",
+        "gqv2_val_043_repeal_and_road_transition"
+      ],
+      "all_recall_at_10": 0.6091954022988506,
+      "any_recall_at_10": 0.7241379310344828,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 72.13145746025204,
+      "latency_ms_p95": 144.10999999381602,
+      "mean_relevant_chunk_recall_at_10": 0.6724137931034483,
+      "mean_supporting_doc_recall_at_10": 0.7988505747126436,
+      "mrr_at_10": 0.4777047983944536
+    },
+    {
+      "family": "targeted",
+      "variant": "hybrid_lexical_location_rerank",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 8,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_val_tt79_repeals_tt24_with_exception",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_new_dev_019_first_inspection_exemption",
+        "gqv2_new_dev_022_registration_fee_payment",
+        "gqv2_val_032_offsite_inspection_conditions",
+        "gqv2_val_033_overtaking_signal_decision",
+        "gqv2_val_043_repeal_and_road_transition"
+      ],
+      "all_recall_at_10": 0.5862068965517241,
+      "any_recall_at_10": 0.735632183908046,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 131.90960918885025,
+      "latency_ms_p95": 260.42839977890253,
+      "mean_relevant_chunk_recall_at_10": 0.6647509578544062,
+      "mean_supporting_doc_recall_at_10": 0.8160919540229885,
+      "mrr_at_10": 0.5155172413793103
+    },
+    {
+      "family": "targeted",
+      "variant": "location_field_boost_rerank",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 10,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_val_tt79_repeals_tt24_with_exception",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_new_dev_019_first_inspection_exemption",
+        "gqv2_new_dev_021_existing_expressway_transition",
+        "gqv2_new_dev_022_registration_fee_payment",
+        "gqv2_val_031_inspection_rules_replacement",
+        "gqv2_val_032_offsite_inspection_conditions",
+        "gqv2_val_033_overtaking_signal_decision",
+        "gqv2_val_043_repeal_and_road_transition"
+      ],
+      "all_recall_at_10": 0.5632183908045977,
+      "any_recall_at_10": 0.735632183908046,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 63.01233104708465,
+      "latency_ms_p95": 122.73820000700653,
+      "mean_relevant_chunk_recall_at_10": 0.6551724137931034,
+      "mean_supporting_doc_recall_at_10": 0.8103448275862069,
+      "mrr_at_10": 0.47936964057653714
+    },
+    {
+      "family": "targeted",
+      "variant": "lexical_overlap_rerank",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 10,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_ret_law_duongbo_road_components",
+        "gqv2_val_tt79_repeals_tt24_with_exception",
+        "gqv2_mh_vehicle_registration_expired_exchange",
+        "gqv2_new_dev_019_first_inspection_exemption",
+        "gqv2_new_dev_022_registration_fee_payment",
+        "gqv2_val_031_inspection_rules_replacement",
+        "gqv2_val_032_offsite_inspection_conditions",
+        "gqv2_val_033_overtaking_signal_decision",
+        "gqv2_val_043_repeal_and_road_transition"
+      ],
+      "all_recall_at_10": 0.5632183908045977,
+      "any_recall_at_10": 0.7011494252873564,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 63.59544597651767,
+      "latency_ms_p95": 144.14780004881322,
+      "mean_relevant_chunk_recall_at_10": 0.6379310344827587,
+      "mean_supporting_doc_recall_at_10": 0.7988505747126436,
+      "mrr_at_10": 0.4399334063127167
+    },
+    {
+      "family": "graph",
+      "variant": "bm25_plus_validity_effective",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 20,
+      "regression_cases": [
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_ret_nd168_refuse_alcohol_test",
+        "gqv2_rag_nd168_alcohol_over_80_penalty",
+        "gqv2_val_tt65_effective_from_2025",
+        "gqv2_val_tt79_effective_from_2025",
+        "gqv2_val_tt79_repeals_tt24_with_exception",
+        "gqv2_val_tt47_replaces_tt16_from_2025",
+        "gqv2_new_dev_004_tt79_repeals_tt28_article2",
+        "gqv2_new_dev_005_old_a1_exchange",
+        "gqv2_new_dev_008_preapproved_expressway_project"
+      ],
+      "all_recall_at_10": 0.4482758620689655,
+      "any_recall_at_10": 0.5287356321839081,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 68.56251955995786,
+      "latency_ms_p95": 120.30029995366931,
+      "mean_relevant_chunk_recall_at_10": 0.4942528735632184,
+      "mean_supporting_doc_recall_at_10": 0.7988505747126436,
+      "mrr_at_10": 0.3779191753329684
+    },
+    {
+      "family": "graph",
+      "variant": "bm25_plus_same_article_neighbors",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 25,
+      "regression_cases": [
+        "gqv2_ret_tt79_online_new_vehicle_registration",
+        "gqv2_ret_tt65_scope_restore_points",
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_ret_nd168_alcohol_over_80",
+        "gqv2_ret_nd168_refuse_alcohol_test",
+        "gqv2_ret_nd168_speed_20_to_35",
+        "gqv2_ret_law_ttatgtdb_tunnel_stop",
+        "gqv2_rag_tt79_online_registration_no_vehicle_check",
+        "gqv2_rag_tt65_car_restore_points",
+        "gqv2_rag_nd168_alcohol_over_80_penalty"
+      ],
+      "all_recall_at_10": 0.367816091954023,
+      "any_recall_at_10": 0.4367816091954023,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 107.162517241213,
+      "latency_ms_p95": 214.32439982891083,
+      "mean_relevant_chunk_recall_at_10": 0.40804597701149425,
+      "mean_supporting_doc_recall_at_10": 0.7528735632183908,
+      "mrr_at_10": 0.3241652983032293
+    },
+    {
+      "family": "graph",
+      "variant": "bm25_graph_validity_combo",
+      "checks": {
+        "zero_regression": false,
+        "chunk_gte": false,
+        "doc_gte": false,
+        "mrr_gte": false,
+        "p95_lte_100": false
+      },
+      "regression_count": 31,
+      "regression_cases": [
+        "gqv2_ret_tt79_online_new_vehicle_registration",
+        "gqv2_ret_tt65_scope_restore_points",
+        "gqv2_ret_tt65_car_restore_points",
+        "gqv2_ret_nd168_alcohol_over_80",
+        "gqv2_ret_nd168_refuse_alcohol_test",
+        "gqv2_ret_nd168_speed_20_to_35",
+        "gqv2_ret_law_ttatgtdb_tunnel_stop",
+        "gqv2_rag_tt79_online_registration_no_vehicle_check",
+        "gqv2_rag_tt65_car_restore_points",
+        "gqv2_rag_nd168_alcohol_over_80_penalty"
+      ],
+      "all_recall_at_10": 0.3103448275862069,
+      "any_recall_at_10": 0.39080459770114945,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 107.05814482751249,
+      "latency_ms_p95": 228.84330013766885,
+      "mean_relevant_chunk_recall_at_10": 0.3544061302681992,
+      "mean_supporting_doc_recall_at_10": 0.8218390804597702,
+      "mrr_at_10": 0.26792556102900933
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+decision: answer_gate_pass
+checks:
+  missing_responses_zero: true
+  fact_recall_not_lower: true
+  citation_recall_not_lower: true
+  citation_precision_not_lower: true
+  forbidden_claim_rate_zero: true
+  forbidden_claim_rate_not_higher: true
+  refusal_accuracy_not_lower: true
+  internal_term_leak_zero: true
+  latency_p95_sla: true
+control_overall:
+  cases: 90
+  required_fact_recall: 0.725
+  forbidden_claim_rate: 0.0
+  citation_recall: 0.7592592592592592
+  citation_precision: 0.7777777777777778
+  refusal_accuracy: 0.7777777777777778
+  internal_term_leak_rate: 0.0
+candidate_overall:
+  cases: 90
+  required_fact_recall: 0.7472222222222222
+  forbidden_claim_rate: 0.0
+  citation_recall: 0.7814814814814814
+  citation_precision: 0.8
+  refusal_accuracy: 0.8
+  internal_term_leak_rate: 0.0
+control_latency:
+  avg_ms: 16.2203622283414
+  p95_ms: 54.45589986629784
+candidate_latency:
+  avg_ms: 18.593871109705006
+  p95_ms: 57.04069999046624
+campaign: A2
+mode: rehearsal
+case_count: 90
+evaluated_cases: 90
+control: bm25_safe_router
+candidate: routed_intent_rerank
+answer_generator: deterministic_context_expanded_v1
+top_k: 10
+rank_depth: 50
+max_context_chunks: 16
+candidate_k: 50

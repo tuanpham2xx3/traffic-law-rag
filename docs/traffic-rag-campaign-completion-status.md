@@ -84,5 +84,147 @@ open graph-runtime integration from this result.
 
 - Production/default retrieval remains `bm25_safe_router` / frozen control.
 - `calibrated_doc_guard` remains a research candidate, not default runtime.
+- `routed_intent_rerank` passed H3 retrieval gate and A2 answer gate, but is
+  not production/default until R2 runtime integration passes.
 - C2 remains closed and unused.
 - P5 graph retrieval remains research-only and not promoted.
+
+## C3 — Retrieval improvement after H2 failure
+
+Status: `research_complete_shortlist_frozen`
+
+- Plan: `docs/traffic-rag-c3-retrieval-improvement-campaign-plan.md`
+- Workflow: `evals/workflow/c3-retrieval-improvement.yaml`
+- Final manifest: `data/laws/eval/research/c3_retrieval_improvement/c3_final_manifest.yaml`
+- Decision: `c3_shortlist_candidate`
+- Shortlisted candidate: `routed_intent_rerank`
+- Implementation: `research.phase4_targeted_rerank.run_variant`
+- Frozen config:
+  - `top_k = 10`
+  - `candidate_k = 50`
+- Dev/validation metrics:
+  - All R@10: `0.678`
+  - Chunk R@10: `0.734`
+  - Doc R@10: `0.828`
+  - MRR@10: `0.630`
+  - P95 latency: `55.3 ms` in determinism rerun
+  - Pass-to-fail regressions vs control: `0`
+- Determinism: `pass`, 3/3 signatures identical
+- Tests: `38 passed`
+
+Promotion status: retrieval/answer promotion gates passed after H3 and A2.
+Runtime/default promotion is still blocked pending R2 integration with feature
+flag, observability, smoke tests, canary and rollback.
+
+## H3 — Final Retrieval Gate for C3
+
+Status: `complete / final_retrieval_pass`
+
+- Plan: `docs/traffic-rag-h3-final-retrieval-gate-plan.md`
+- Gold Owner approval: `APPROVED H3`
+- Canonical holdout: `evals/gold/h3/holdout-frozen.yaml`
+- Holdout manifest: `evals/gold/h3/h3-holdout-manifest.yaml`
+- Protocol: `data/laws/eval/research/h3_final_retrieval_gate/h3-gate-protocol.yaml`
+- Official run: `data/laws/eval/research/h3_final_retrieval_gate/official_holdout/`
+- Candidate: `routed_intent_rerank`
+- Control: `bm25_safe_router`
+- Reference/report-only: `bm25_baseline`
+- Decision: `final_retrieval_pass`
+- Cases: `30`
+- Frozen config:
+  - `top_k = 10`
+  - `candidate_k = 50`
+- Official H3 metrics:
+  - Control All/Chunk/Doc R@10: `0.733 / 0.733 / 0.733`
+  - Candidate All/Chunk/Doc R@10: `0.733 / 0.733 / 0.733`
+  - Control MRR@10: `0.581`
+  - Candidate MRR@10: `0.581`
+  - Candidate P95 latency: `48.3 ms`
+- Gate checks:
+  - zero regression vs control: `pass`
+  - All R@10 >= control: `pass`
+  - Chunk R@10 >= control: `pass`
+  - Supporting Doc R@10 >= control: `pass`
+  - MRR@10 >= control: `pass`
+  - SLA P95 <= 100 ms: `pass`
+  - determinism: `pass`
+  - no missing case / no empty result: `pass`
+
+Conclusion: C3 passed retrieval gate against the frozen control on the fresh
+H3 holdout. This does not change production/default retrieval yet; A2 answer
+gate must pass before any runtime/default integration.
+
+## A2 — Answer Gate for C3
+
+Status: `complete / answer_gate_pass`
+
+- Protocol: `data/laws/eval/research/a2_answer_gate/a2-gate-protocol.yaml`
+- Official run: `data/laws/eval/research/a2_answer_gate/official_holdout/`
+- Control retriever: `bm25_safe_router`
+- Candidate retriever: `routed_intent_rerank`
+- Fixed answer generator: `deterministic_context_expanded_v1`
+- Decision: `answer_gate_pass`
+- Cases: `30`
+- Official A2 metrics:
+  - Required fact recall: control `0.733`, candidate `0.733`
+  - Citation recall: control `0.733`, candidate `0.733`
+  - Citation precision: control `0.733`, candidate `0.733`
+  - Forbidden claim rate: control `0.000`, candidate `0.000`
+  - Refusal accuracy: control `0.733`, candidate `0.733`
+  - Internal-term leak rate: control `0.000`, candidate `0.000`
+  - Candidate P95 latency: `53.7 ms`
+- Gate checks:
+  - missing responses zero: `pass`
+  - fact/citation/refusal non-regression: `pass`
+  - forbidden claim rate zero: `pass`
+  - internal-term leak zero: `pass`
+  - latency SLA: `pass`
+
+Conclusion: C3 may proceed to R2 runtime integration. Runtime/default remains
+unchanged until R2 passes with feature flag and rollback.
+
+## R2 — Runtime Integration for C3
+
+Status: `complete / runtime_contract_pass`
+
+- Adapter: `research/retriever_runtime.py`
+- Tests: `tests/test_retriever_runtime.py`
+- Smoke artifact: `data/laws/eval/research/r2_runtime_integration/r2-runtime-smoke.yaml`
+- Smoke decision: `data/laws/eval/research/r2_runtime_integration/r2-runtime-smoke-decision.md`
+- Supported feature flags:
+  - `RETRIEVER_VARIANT=bm25_safe_router`
+  - `RETRIEVER_VARIANT=routed_intent_rerank`
+- Default/rollback: `bm25_safe_router`
+- Candidate: `routed_intent_rerank`
+- Observability fields:
+  - `request_id`
+  - `retriever_variant`
+  - `config_version`
+  - `latency_ms`
+  - `query_sha256`
+  - `retrieved_chunk_ids`
+  - `retrieved_doc_ids`
+  - `filters`
+  - `error`
+  - `fallback`
+- Smoke checks:
+  - rollback variant available: `pass`
+  - candidate variant available: `pass`
+  - both variants return chunks: `pass`
+  - observability metadata present: `pass`
+  - raw query not logged in run payload: `pass`
+  - no runtime error: `pass`
+
+Conclusion: runtime contract is wired with feature flag and rollback at the
+research/runtime-adapter layer. This repository does not contain a real
+FastAPI/Next app runtime, so API canary/shadow deployment remains an external
+integration step. Production default remains `bm25_safe_router` unless the
+deployment explicitly sets `RETRIEVER_VARIANT=routed_intent_rerank`.
+
+External deployment checklist:
+
+- add `RETRIEVER_VARIANT=routed_intent_rerank`;
+- keep `RETRIEVER_VARIANT=bm25_safe_router` as rollback;
+- log retriever variant, config, retrieved chunk IDs, citation IDs and latency;
+- run integration tests, local/API smoke tests, shadow/canary if applicable;
+- do not remove BM25 rollback.

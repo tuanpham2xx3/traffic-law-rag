@@ -6,6 +6,8 @@ import yaml
 from research.answer_eval import detect_internal_term_leak, run, write_report_files
 from research.answer_generation import (
     EXPANDED_CONTEXT_VARIANT,
+    RETRIEVER_BM25_SAFE_ROUTER,
+    RETRIEVER_ROUTED_INTENT_RERANK,
     SUPPORTED_FACT_VARIANT,
     build_article_index,
     chunk_lookup,
@@ -92,6 +94,67 @@ def test_deterministic_answer_generation_uses_retrieved_supported_facts(tmp_path
     assert rows[1]["id"] == "unanswerable"
     assert rows[1]["refused"] is True
     assert rows[1]["citations"] == []
+
+
+def test_answer_generation_accepts_retriever_variants_and_records_metadata(tmp_path):
+    chunks = tmp_path / "chunks.jsonl"
+    _write_jsonl(
+        chunks,
+        [
+            {
+                "chunk_id": "DOC-1::dieu_1::0001",
+                "doc_id": "DOC-1",
+                "official_symbol": "1/2026/TT",
+                "title": "Doc 1",
+                "topics": ["penalty_points"],
+                "article_path": {"article": "Điều 1"},
+                "text": "Mức phạt là 100 đồng.",
+                "enriched_text": "DOC-1 Mức phạt là 100 đồng.",
+            }
+        ],
+    )
+    gold = tmp_path / "gold.yaml"
+    gold.write_text(
+        yaml.safe_dump(
+            {
+                "cases": [
+                    {
+                        "id": "answerable",
+                        "split": "dev",
+                        "question": "Mức phạt là bao nhiêu?",
+                        "answerable": True,
+                        "domain": "penalty_points",
+                        "reasoning_type": "single_hop",
+                        "required_facts": [{"text": "Mức phạt là 100 đồng.", "supported_by": ["DOC-1::dieu_1::0001"]}],
+                        "expected_citations": ["DOC-1::dieu_1::0001"],
+                    }
+                ]
+            },
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
+
+    control = generate_responses(
+        gold_paths=[gold],
+        chunks_path=chunks,
+        top_k=5,
+        variant=SUPPORTED_FACT_VARIANT,
+        retriever=RETRIEVER_BM25_SAFE_ROUTER,
+    )
+    candidate = generate_responses(
+        gold_paths=[gold],
+        chunks_path=chunks,
+        top_k=5,
+        variant=SUPPORTED_FACT_VARIANT,
+        retriever=RETRIEVER_ROUTED_INTENT_RERANK,
+        candidate_k=5,
+    )
+
+    assert control[0]["meta"]["retriever"] == RETRIEVER_BM25_SAFE_ROUTER
+    assert candidate[0]["meta"]["retriever"] == RETRIEVER_ROUTED_INTENT_RERANK
+    assert candidate[0]["meta"]["retriever_config"]["candidate_k"] == 5
+    assert candidate[0]["citations"] == ["DOC-1::dieu_1::0001"]
 
 
 def test_expanded_context_adds_same_article_neighbor_and_keeps_baseline_unchanged(tmp_path):

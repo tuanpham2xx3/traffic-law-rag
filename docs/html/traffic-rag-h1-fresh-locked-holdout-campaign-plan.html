@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Index HTML tĩnh từ các file Markdown trong <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Tổng quan</a><div class="nav-group"><p class="nav-title">Tổng quan dự án</p><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Kế hoạch triển khai</p><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Corpus và dữ liệu</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Tham khảo kỹ thuật</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a></div><div class="nav-group"><p class="nav-title">Khác</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html" style="background:#fff;font-weight:700">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</h1>
+      <p class="meta">Nguồn: <code>traffic-rag-h1-fresh-locked-holdout-campaign-plan.md</code> · Nhóm: Khác</p>
+    </div>
+    <a href="index.html">Về index</a>
+  </div>
+  <h1 id="traffic-rag-h1-fresh-locked-holdout-campaign-plan">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</h1>
+<p>Ngày lập kế hoạch: 2026-06-27 Trạng thái: <code>planned</code> Campaign tiếp theo: H2 Final Retrieval Gate Gold Owner/Final Approver: User</p>
+<h2 id="1-b-i-c-nh">1. Bối cảnh</h2>
+<p>C1 đã đạt mức research với candidate <code>calibrated_doc_guard</code>:</p>
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Safe router</th><th>BM25 reference</th><th>C1</th></tr>
+<tr><td>All Recall@10</td><td>0.655</td><td>0.736</td><td>0.759</td></tr>
+<tr><td>Mean Chunk Recall@10</td><td>0.711</td><td>0.803</td><td>0.826</td></tr>
+<tr><td>Supporting Doc Recall@10</td><td>0.828</td><td>0.977</td><td>0.977</td></tr>
+<tr><td>MRR@10</td><td>0.616</td><td>0.666</td><td>0.689</td></tr>
+</table></div>
+<p>C1 đạt zero regression, determinism và P95 92 ms, nhưng chưa được final-promote vì split test trước đã bị sử dụng. Cần tạo fresh locked holdout độc lập trước khi chạy final retrieval gate.</p>
+<p>C2 đã đóng với quyết định <code>keep_c1_control</code>. Không mở C2-R3, không chỉnh threshold và không đưa C2 reranker vào H1, H2 hoặc answer gate.</p>
+<h2 id="2-m-c-ti-u-h1">2. Mục tiêu H1</h2>
+<p>Tạo và khóa một fresh holdout đáp ứng các điều kiện:</p>
+<ul><li>Đúng 30 gold questions và 30 intent mới theo <code>SEALED_TEST_POLICY</code>.</li><li>Không lấy lại hoặc paraphrase intent đã dùng để tune.</li><li>Bao phủ có chủ đích các domain và reasoning type quan trọng.</li><li>Mỗi required fact có căn cứ chính xác trong corpus snapshot.</li><li>Mỗi case được phản biện, xác minh nguồn và kiểm tra novelty độc lập.</li><li>Gold Owner duyệt từng case trước khi khóa.</li><li>Dataset, review chain và corpus dependencies được khóa bằng SHA-256.</li><li>Holdout không được dùng để tune C1, prompt, query expansion hoặc answer runtime.</li></ul>
+<p>H1 kết thúc ở trạng thái <code>frozen</code>. Benchmark C1 trên holdout thuộc H2, không thuộc H1.</p>
+<h2 id="3-nguy-n-t-c-b-t-bu-c">3. Nguyên tắc bắt buộc</h2>
+<p>1. Fail closed khi thiếu artifact, review, nguồn hoặc checksum. 2. Không dùng output, rank, score, failure list hoặc query-expansion rule của C1/C2 để sinh câu hỏi. 3. Không dùng retriever để tìm các câu mà C1 đang yếu. 4. Author không được source-verify hoặc human-approve case mình viết. 5. Source Verifier không được human-approve. 6. Sub-agent chỉ được trả verdict kỹ thuật; không được tự đặt <code>human_approval: approved</code>. 7. Chỉ Gold Owner có quyền <code>approved</code> hoặc <code>rejected</code>. 8. Mọi revision làm thay đổi question, answer, fact hoặc source phải tăng version, tạo checksum mới và chạy lại toàn bộ review liên quan. 9. Sau khi xem sealed content, Gold Owner và những người đã được cấp nội dung không được dùng thông tin đó để chỉnh C1/config/prompt. 10. Không sửa sealed dataset in-place sau khi freeze.</p>
+<h2 id="4-ph-m-vi">4. Phạm vi</h2>
+<h3 id="4-1-in-scope">4.1. In scope</h3>
+<ul><li>Lập contamination registry.</li><li>Lập coverage plan.</li><li>Sinh 40–45 candidate briefs để chọn 30 intent cuối.</li><li>Soạn full Gold v2 cases.</li><li>Kiểm tra exact, normalized, lexical, semantic và structured-intent duplication.</li><li>Adversarial review.</li><li>Source verification.</li><li>Gold Owner approval.</li><li>Dataset QA.</li><li>Freeze dataset, manifests, hashes và access log.</li></ul>
+<h3 id="4-2-out-of-scope">4.2. Out of scope</h3>
+<ul><li>Chạy C1 hoặc control trên fresh holdout.</li><li>Xem retrieval rank/score của fresh questions.</li><li>Tune C1, BM25, router, threshold hoặc query expansion.</li><li>Tune answer prompt hoặc generator.</li><li>Runtime/API integration.</li><li>Graph retrieval.</li><li>Tiếp tục C2.</li></ul>
+<h2 id="5-vai-tr-v-separation-of-duties">5. Vai trò và separation of duties</h2>
+<div class="table-wrap"><table>
+<tr><th>Vai trò</th><th>Người thực hiện</th><th>Trách nhiệm</th></tr>
+<tr><td>A0 Gold Coordinator</td><td>Main agent</td><td>ID, assignment, state, version, checksum và handoff</td></tr>
+<tr><td>A1 Coverage Curator</td><td>Sub-agent</td><td>Gap analysis và question briefs</td></tr>
+<tr><td>A2 Gold Question Author</td><td>Sub-agent</td><td>Soạn full case theo schema</td></tr>
+<tr><td>A3 Devil&#x27;s Advocate</td><td>Sub-agent độc lập</td><td>Tìm ambiguity, leakage, missing condition/exception</td></tr>
+<tr><td>A4 Source Verifier</td><td>Sub-agent độc lập</td><td>Kiểm từng claim với nguồn và corpus</td></tr>
+<tr><td>A5a Dedup Auditor</td><td>Tool/sub-agent</td><td>Exact, normalized và near-lexical duplicate</td></tr>
+<tr><td>A5b Intent Auditor</td><td>Sub-agent độc lập</td><td>Semantic duplicate và intent leakage</td></tr>
+<tr><td>Dataset QA</td><td>Main agent/tool</td><td>Schema, integrity, quota, review và manifest checks</td></tr>
+<tr><td>Gold Owner</td><td>User</td><td>Approve, revise, reject hoặc yêu cầu source check</td></tr>
+<tr><td>Sealed Test Custodian</td><td>Người được chỉ định</td><td>Giữ sealed content, access control, hash và freeze</td></tr>
+<tr><td>A6 Benchmark Evaluator</td><td>Chỉ dùng ở H2</td><td>Chạy frozen control và C1 sau khi H1 freeze</td></tr>
+</table></div>
+<p>Một agent không được đồng thời làm A2 và A4 trên cùng case. A3 và A4 không được phê duyệt thay Gold Owner.</p>
+<h2 id="6-coverage-plan">6. Coverage plan</h2>
+<p>Sinh 40–45 briefs ban đầu. Sau novelty check và review, chọn đúng 30 intent cuối.</p>
+<h3 id="6-1-quota-theo-reasoning-type">6.1. Quota theo reasoning type</h3>
+<div class="table-wrap"><table>
+<tr><th>Reasoning type</th><th>Số intent cuối</th></tr>
+<tr><td><code>single_hop</code></td><td>10</td></tr>
+<tr><td><code>multi_hop</code></td><td>6</td></tr>
+<tr><td><code>temporal</code></td><td>5</td></tr>
+<tr><td><code>adversarial</code></td><td>5</td></tr>
+<tr><td><code>refusal</code></td><td>4</td></tr>
+<tr><td><strong>Tổng</strong></td><td><strong>30</strong></td></tr>
+</table></div>
+<h3 id="6-2-domain-c-n-bao-ph">6.2. Domain cần bao phủ</h3>
+<ul><li><code>vehicle_registration</code></li><li><code>license_points_recovery</code></li><li><code>driver_license</code></li><li><code>sanctions</code></li><li><code>inspection</code></li><li><code>traffic_rules</code></li><li><code>road_infrastructure</code></li><li><code>validity_effective_date</code></li><li><code>validity_repeal</code></li><li><code>validity_replacement</code></li><li><code>validity_transition</code></li><li><code>validity_license</code></li><li><code>validity_action_required</code></li></ul>
+<p>Coverage Curator phải tránh để một điều luật, một văn bản hoặc một answer template chiếm tỷ trọng quá lớn. Báo cáo coverage phải đếm unique intent cluster, không chỉ đếm số hàng.</p>
+<h2 id="7-state-machine">7. State machine</h2>
+<p>Workflow chính:</p>
+<pre><code>backlog
+  -&gt; brief_ready
+  -&gt; drafted
+  -&gt; novelty_checked
+  -&gt; adversarial_reviewed
+  -&gt; source_verified
+  -&gt; human_approved
+  -&gt; qa_passed
+  -&gt; frozen</code></pre>
+<p>Luồng trả lại:</p>
+<ul><li>Brief không đạt coverage: <code>brief_ready -&gt; backlog</code>.</li><li>Draft có lỗi: quay lại <code>drafted</code>.</li><li>Novelty không đạt: <code>rejected</code> hoặc soạn intent mới.</li><li>A3/A4 yêu cầu sửa: quay lại <code>drafted</code>, tăng version/checksum.</li><li>Gold Owner yêu cầu sửa: quay lại <code>drafted</code>, chạy lại novelty, A3 và A4.</li><li>QA fail: quay lại bước tạo ra lỗi; không được sửa silent.</li></ul>
+<p>Mọi handoff phải có:</p>
+<ul><li><code>case_id</code></li><li><code>case_version</code></li><li><code>checksum</code></li><li><code>sender</code></li><li><code>receiver</code></li><li><code>verdict</code></li><li><code>issues</code></li><li><code>timestamp</code></li><li><code>next_action</code></li></ul>
+<h2 id="8-work-breakdown">8. Work breakdown</h2>
+<h3 id="h1-00-freeze-protocol-tr-c-khi-authoring">H1-00 — Freeze protocol trước khi authoring</h3>
+<h4 id="c-ng-vi-c">Công việc</h4>
+<ul><li>Chốt mục tiêu đúng 30 final intents.</li><li>Chốt coverage quota.</li><li>Chốt corpus snapshot và <code>as_of_date</code> policy.</li><li>Chốt novelty thresholds và override rules.</li><li>Chỉ định Sealed Test Custodian.</li><li>Chốt danh sách người/agent được xem từng loại artifact.</li><li>Tạo campaign ID và directory.</li></ul>
+<h4 id="acceptance">Acceptance</h4>
+<ul><li>Protocol được Gold Owner đồng ý.</li><li>Không còn threshold nào được để mở để chỉnh theo kết quả.</li><li>Có role assignment và access matrix.</li></ul>
+<h3 id="h1-01-l-p-contamination-registry">H1-01 — Lập contamination registry</h3>
+<p>Registry phải bao phủ mọi query/intent đã có khả năng được dùng để tune hoặc ra quyết định:</p>
+<ul><li><code>evals/gold/dev.yaml</code></li><li><code>evals/gold/validation.yaml</code></li><li><code>evals/gold/test.yaml</code> đã consumed</li><li>fixtures và legacy gold sets</li><li>intake, backlog và pilot questions</li><li>C1/C2 actionable cases</li><li>answer-evaluation questions</li><li>failure reports</li><li>campaign CSV/JSON/log chứa query</li><li>query logs hoặc tài liệu đã được dùng để tune</li></ul>
+<p>Mỗi artifact lưu:</p>
+<ul><li>path;</li><li>SHA-256;</li><li>record/case ID;</li><li>raw question nếu quyền truy cập cho phép;</li><li>normalized question;</li><li>structured intent fingerprint;</li><li>exposure status;</li><li>lý do đưa vào registry.</li></ul>
+<h4 id="fail-closed-conditions">Fail-closed conditions</h4>
+<ul><li>Thiếu artifact đã biết.</li><li>Artifact hash mismatch.</li><li>Không xác định được exposure status.</li><li>Tool đọc hoặc index registry lỗi.</li></ul>
+<h4 id="acceptance">Acceptance</h4>
+<ul><li>Registry có version và SHA-256.</li><li>Có inventory report theo artifact và số intent.</li><li>Gold Coordinator xác nhận registry đủ để chạy novelty checks.</li></ul>
+<h3 id="h1-02-t-o-coverage-briefs">H1-02 — Tạo coverage briefs</h3>
+<p>A1 tạo 40–45 question briefs, chưa viết expected answer.</p>
+<p>Mỗi brief gồm:</p>
+<ul><li>brief ID;</li><li>domain;</li><li>reasoning type;</li><li>difficulty;</li><li>user goal;</li><li>actor;</li><li>legal issue;</li><li>action/object;</li><li>conditions/exceptions;</li><li>temporal dimension;</li><li>requested outcome;</li><li>expected authority type;</li><li>answerable/refusal rationale;</li><li>novelty rationale;</li><li>known collision risks.</li></ul>
+<h4 id="hard-rules">Hard rules</h4>
+<ul><li>Không xem C1/C2 retrieval results.</li><li>Không chọn intent vì biết candidate đang fail.</li><li>Không copy rồi thay đổi chủ thể, số tiền, ngày hoặc cách diễn đạt.</li><li>Không đưa đáp án hay citation vào question.</li></ul>
+<h4 id="acceptance">Acceptance</h4>
+<ul><li>40–45 briefs đủ coverage.</li><li>Mỗi brief có novelty rationale.</li><li>Không có brief phụ thuộc C1/C2 failure information.</li></ul>
+<h3 id="h1-03-pre-screen-briefs">H1-03 — Pre-screen briefs</h3>
+<p>A5a/A5b kiểm novelty ở mức brief trước khi A2 tốn công viết full case.</p>
+<p>Kết quả:</p>
+<ul><li><code>distinct_candidate</code></li><li><code>review_required</code></li><li><code>duplicate_intent</code></li><li><code>insufficient_evidence</code></li></ul>
+<p>Brief <code>duplicate_intent</code> bị loại. Brief <code>review_required</code> phải được hai reviewer đánh giá độc lập trước khi chuyển sang authoring.</p>
+<h4 id="acceptance">Acceptance</h4>
+<ul><li>Có ít nhất 30 brief đủ mạnh và một lượng dự phòng.</li><li>Không còn collision chưa xử lý ở nhóm được giao cho A2.</li></ul>
+<h3 id="h1-04-author-full-gold-v2-cases">H1-04 — Author full Gold v2 cases</h3>
+<p>A2 tạo full case theo <code>evals/gold/schema-v2.yaml</code>.</p>
+<p>Trường bắt buộc:</p>
+<ul><li><code>id</code></li><li><code>intent_id</code></li><li><code>split</code></li><li><code>status</code></li><li><code>question</code></li><li><code>answerable</code></li><li><code>domain</code></li><li><code>reasoning_type</code></li><li><code>difficulty</code></li><li><code>as_of_date</code></li><li><code>expected_doc_ids</code></li><li><code>relevant_chunk_ids</code></li><li><code>expected_answer</code></li><li><code>required_facts</code></li><li><code>forbidden_claims</code></li><li><code>expected_citations</code></li><li><code>source_provenance</code></li><li><code>review</code></li></ul>
+<p>Metadata campaign bổ sung trong envelope/review log:</p>
+<ul><li><code>case_version</code></li><li><code>draft_checksum</code></li><li><code>brief_id</code></li><li><code>author</code></li><li><code>created_at</code></li><li><code>novelty_evidence_ref</code></li></ul>
+<h4 id="quality-rules">Quality rules</h4>
+<ul><li>Question phản ánh cách người dùng thực tế hỏi.</li><li>Question tự chứa đủ ngữ cảnh.</li><li>Xác định answerable/unanswerable trước khi viết expected answer.</li><li>Mỗi required fact có exact <code>supported_by</code>.</li><li>Expected answer không vượt quá căn cứ.</li><li>Ghi đủ chủ thể, phạm vi, điều kiện, ngoại lệ và thời điểm.</li><li>Question không chứa chunk ID, evaluator term hoặc answer leakage.</li></ul>
+<h3 id="h1-05-novelty-and-leakage-gate">H1-05 — Novelty and leakage gate</h3>
+<p>Mỗi full case phải qua bốn tầng.</p>
+<h4 id="l0-exact-identity">L0 — Exact identity</h4>
+<p>Hard reject nếu:</p>
+<ul><li>trùng <code>id</code>;</li><li>trùng <code>intent_id</code>;</li><li>trùng canonical question hash;</li><li>cùng intent xuất hiện ở split khác.</li></ul>
+<h4 id="l1-normalized-exact">L1 — Normalized exact</h4>
+<p>Normalization phải gồm:</p>
+<ul><li>Unicode NFC/NFKC;</li><li>casefold;</li><li>chuẩn hóa ký tự <code>đ/d</code>;</li><li>chuẩn hóa khoảng trắng và dấu câu;</li><li>chuẩn hóa cách viết số, đơn vị và citation aliases.</li></ul>
+<p>Normalized question giống nhau là hard reject.</p>
+<h4 id="l2-near-lexical">L2 — Near lexical</h4>
+<p>Dùng tối thiểu:</p>
+<ul><li>token Jaccard;</li><li>character n-gram cosine;</li><li>sequence similarity.</li></ul>
+<p>Pre-registered thresholds:</p>
+<div class="table-wrap"><table>
+<tr><th>Kết quả</th><th>Xử lý</th></tr>
+<tr><td>Bất kỳ score <code>&gt;= 0.92</code> hoặc Jaccard <code>&gt;= 0.85</code></td><td>Block, phải viết intent khác</td></tr>
+<tr><td>Score trong khoảng <code>0.75–0.92</code></td><td>Bắt buộc manual intent review</td></tr>
+<tr><td>Dưới review band</td><td>Vẫn phải qua L3</td></tr>
+</table></div>
+<p>Không tự động pass chỉ vì lexical score thấp.</p>
+<h4 id="l3-semantic-and-structured-intent">L3 — Semantic and structured intent</h4>
+<p>So sánh embedding và fingerprint:</p>
+<pre><code>user_goal
++ legal_issue
++ actor
++ action/object
++ conditions/exceptions
++ time
++ requested_outcome
++ gold_source</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Semantic score</th><th>Xử lý</th></tr>
+<tr><td><code>&gt;= 0.90</code></td><td>Hard block</td></tr>
+<tr><td><code>0.82–0.90</code></td><td>Hai reviewer độc lập phải xác nhận distinct</td></tr>
+<tr><td><code>&lt; 0.82</code></td><td>Vẫn kiểm structured intent</td></tr>
+</table></div>
+<p>Trùng <code>user_goal + legal_issue + conditions</code>, hoặc chỉ đổi tên, số, ngày hay cách diễn đạt, vẫn là duplicate intent.</p>
+<p>Embedding chỉ dùng để tìm collision candidate; không phải bằng chứng duy nhất để pass. Reviewer bất đồng thì case bị quarantine và chuyển Gold Owner phân xử.</p>
+<h4 id="novelty-evidence-b-t-bu-c">Novelty evidence bắt buộc</h4>
+<ul><li>nearest historical case ID;</li><li>lexical scores;</li><li>semantic score;</li><li>fingerprint comparison;</li><li>A5a verdict;</li><li>A5b verdict;</li><li>unresolved disagreement;</li><li>Gold Owner override và lý do, nếu có.</li></ul>
+<h4 id="acceptance">Acceptance</h4>
+<ul><li>Không có hard duplicate.</li><li>Không còn review-band pair chưa xử lý.</li><li>Không có split leakage.</li><li>Không có candidate-shaped intent lấy từ C1/C2 failures.</li></ul>
+<h3 id="h1-06-a3-adversarial-review">H1-06 — A3 adversarial review</h3>
+<p>A3 kiểm:</p>
+<ul><li>ambiguity;</li><li>nhiều cách hiểu hợp lý;</li><li>thiếu chủ thể hoặc ngữ cảnh;</li><li>thiếu điều kiện hoặc ngoại lệ;</li><li>temporal ambiguity;</li><li>answer leakage;</li><li>giả định nguy hiểm;</li><li>false refusal;</li><li>paraphrase hoặc disguised duplicate intent;</li><li>câu hỏi bị viết để ép khớp corpus.</li></ul>
+<p>Verdict:</p>
+<ul><li><code>passed</code></li><li><code>changes_requested</code></li><li><code>rejected</code></li></ul>
+<p>A3 chỉ pass khi không còn critical/high issue. A3 không sửa trực tiếp case và không xác nhận căn cứ pháp lý thay A4.</p>
+<h3 id="h1-07-a4-source-verification">H1-07 — A4 source verification</h3>
+<p>A4 tách expected answer thành claim nguyên tử và kiểm:</p>
+<p>1. Mỗi claim có exact chunk support. 2. Đọc chunk lân cận để tìm điều kiện, phạm vi và ngoại lệ. 3. Đối chiếu văn bản có thẩm quyền với corpus transcription. 4. Kiểm hiệu lực tại <code>as_of_date</code>. 5. Multi-hop có đủ supporting docs/chunks. 6. Citation đúng văn bản, điều, khoản và điểm. 7. Expected answer không chứa forbidden claim. 8. Không có corpus ingestion gap làm sai answerability.</p>
+<p>A4 chỉ pass khi 100% required facts được support.</p>
+<p>Với refusal, A4 phải phân loại:</p>
+<ul><li><code>out_of_scope</code></li><li><code>missing_evidence</code></li><li><code>ambiguous_unanswerable</code></li></ul>
+<p>Retrieval failure không phải lý do hợp lệ để gán <code>answerable: false</code>.</p>
+<h3 id="h1-08-gold-owner-approval">H1-08 — Gold Owner approval</h3>
+<p>Gold Owner nhận workbook chỉ sau khi case đã qua novelty gate, A3 và A4. Workbook không chứa rank, score hoặc output của C1/control.</p>
+<p>Gold Owner chọn:</p>
+<ul><li><code>approved</code></li><li><code>revise</code></li><li><code>rejected</code></li><li><code>needs_source_check</code></li></ul>
+<p>Checklist duyệt:</p>
+<ul><li>[ ] Câu hỏi tự nhiên và tự chứa đủ ngữ cảnh.</li><li>[ ] Chỉ có một cách hiểu dự kiến, hoặc ambiguity được xử lý rõ.</li><li>[ ] Answerability đúng với corpus/phạm vi.</li><li>[ ] Expected answer đúng, đủ và không vượt nguồn.</li><li>[ ] Chủ thể, điều kiện, ngoại lệ và thời gian chính xác.</li><li>[ ] Mỗi required fact có exact source.</li><li>[ ] Citation đúng văn bản, điều, khoản và điểm.</li><li>[ ] Forbidden claims bao phủ các suy diễn nguy hiểm chính.</li><li>[ ] Novelty evidence đủ thuyết phục.</li><li>[ ] A3 không còn critical/high issue.</li><li>[ ] A4 đã pass 100% claims.</li><li>[ ] Reviewer không phải author của case.</li></ul>
+<p>Approval record:</p>
+<ul><li>reviewer identity;</li><li>timestamp;</li><li>case version;</li><li>checksum;</li><li>verdict;</li><li>notes;</li><li>chữ ký hoặc tài khoản truy vết được.</li></ul>
+<p>Chỉ <code>approved</code> mới được chuyển sang authoritative QA.</p>
+<h3 id="h1-09-revision-loop">H1-09 — Revision loop</h3>
+<p>Bất kỳ thay đổi nào đối với question, expected answer, required facts, forbidden claims, expected citations hoặc sources đều phải:</p>
+<p>1. Tăng <code>case_version</code>. 2. Tạo <code>draft_checksum</code> mới. 3. Ghi diff vào append-only review log. 4. Reset novelty verdict. 5. Reset A3 verdict. 6. Reset A4 verdict. 7. Reset human approval. 8. Chạy lại novelty gate. 9. Chạy lại A3. 10. Chạy lại A4. 11. Gold Owner duyệt lại. 12. Chạy lại QA.</p>
+<p>Không reuse approval hoặc review từ version cũ.</p>
+<h3 id="h1-10-dataset-qa">H1-10 — Dataset QA</h3>
+<p>Authoritative QA chạy sau human approval. Có thể chạy preflight QA sớm để tiết kiệm vòng, nhưng preflight không thay thế final QA.</p>
+<p>QA kiểm:</p>
+<ul><li>schema validation;</li><li>unique ID và intent;</li><li>exact/near/semantic duplicate evidence;</li><li>split leakage;</li><li>chunk/doc existence;</li><li>review completeness;</li><li>case version/checksum integrity;</li><li>coverage quota;</li><li>answerable/refusal counts;</li><li>manifest completeness;</li><li>entry, intent và evaluator-eligible counts;</li><li>old RC1 test được đánh dấu <code>retired/consumed</code>.</li></ul>
+<p>Hard fail:</p>
+<ul><li>exact duplicate;</li><li>duplicate intent;</li><li>unresolved similarity review;</li><li>missing chunk/doc;</li><li>missing review;</li><li>pending approval;</li><li>unverified claim;</li><li>critical/high open issue;</li><li>checksum mismatch;</li><li>tool failure;</li><li>quota shortfall.</li></ul>
+<h3 id="h1-11-freeze">H1-11 — Freeze</h3>
+<p>Sealed Test Custodian chỉ freeze khi final QA pass.</p>
+<p>Manifest phải hash:</p>
+<ul><li>sealed dataset;</li><li>contamination registry;</li><li>corpus snapshot;</li><li>chunks/index dependencies;</li><li>schema;</li><li>taxonomy;</li><li>coverage plan;</li><li>question briefs;</li><li>novelty report;</li><li>A3 review;</li><li>A4 source check;</li><li>human approval workbook;</li><li>review log;</li><li>QA report;</li><li>freeze record.</li></ul>
+<p>Manifest metadata:</p>
+<ul><li>campaign ID;</li><li>dataset version;</li><li>30 entries;</li><li>30 unique intents;</li><li>taxonomy counts;</li><li>corpus version/hash;</li><li>Git commit;</li><li>custodian;</li><li>approved by/time;</li><li>frozen at;</li><li>artifact hashes;</li><li>prior test retirement reference;</li><li><code>max_runs: 1</code>;</li><li><code>status: frozen</code>.</li></ul>
+<p>Sau freeze:</p>
+<ul><li>Không sửa in-place.</li><li>Tuning-facing artifact chỉ chứa IDs, counts, status và hashes.</li><li>Sealed content nằm trong restricted storage.</li><li>Mọi access được ghi append-only.</li><li>H1 không chạy benchmark.</li></ul>
+<h2 id="9-artifact-layout">9. Artifact layout</h2>
+<pre><code>evals/gold/h1/
+  campaign-protocol.yaml
+  access-matrix.yaml
+  coverage-plan.yaml
+  question-briefs.yaml
+  contamination-registry.json
+  drafts.yaml
+  novelty-report.json
+  reviews/
+    adversarial-review.yaml
+    source-check.yaml
+    intent-review.yaml
+  human-approval-workbook.csv
+  human-approval-workbook.html
+  review-log.yaml
+  qa-report.json
+  sealed/
+    holdout.yaml
+    manifest.json
+    freeze-record.md
+    access-log.jsonl</code></pre>
+<p>Tên và vị trí cuối có thể thay đổi để phù hợp với access control, nhưng manifest phải ghi path và hash chính xác của từng artifact.</p>
+<h2 id="10-tracking-board">10. Tracking board</h2>
+<div class="table-wrap"><table>
+<tr><th>ID</th><th>Work item</th><th>Owner</th><th>Dependency</th><th>Status</th></tr>
+<tr><td>H1-00</td><td>Freeze campaign protocol</td><td>A0 + Gold Owner</td><td>None</td><td>Todo</td></tr>
+<tr><td>H1-01</td><td>Build contamination registry</td><td>A0/A5a</td><td>H1-00</td><td>Todo</td></tr>
+<tr><td>H1-02</td><td>Create coverage plan and briefs</td><td>A1</td><td>H1-00</td><td>Todo</td></tr>
+<tr><td>H1-03</td><td>Pre-screen brief novelty</td><td>A5a/A5b</td><td>H1-01, H1-02</td><td>Todo</td></tr>
+<tr><td>H1-04</td><td>Author full cases</td><td>A2</td><td>H1-03</td><td>Todo</td></tr>
+<tr><td>H1-05</td><td>Run full novelty/leakage gate</td><td>A5a/A5b</td><td>H1-04</td><td>Todo</td></tr>
+<tr><td>H1-06</td><td>Adversarial review</td><td>A3</td><td>H1-05</td><td>Todo</td></tr>
+<tr><td>H1-07</td><td>Source verification</td><td>A4</td><td>H1-06</td><td>Todo</td></tr>
+<tr><td>H1-08</td><td>Human approval</td><td>Gold Owner</td><td>H1-07</td><td>Todo</td></tr>
+<tr><td>H1-09</td><td>Resolve revisions</td><td>A0/A2/A3/A4/A5</td><td>H1-08</td><td>Todo</td></tr>
+<tr><td>H1-10</td><td>Final dataset QA</td><td>Dataset QA</td><td>H1-08/H1-09</td><td>Todo</td></tr>
+<tr><td>H1-11</td><td>Freeze and sign manifest</td><td>Custodian</td><td>H1-10</td><td>Todo</td></tr>
+<tr><td>H1-12</td><td>H1 decision note and H2 handoff</td><td>A0 + Gold Owner</td><td>H1-11</td><td>Todo</td></tr>
+</table></div>
+<p>Status values:</p>
+<ul><li><code>Todo</code></li><li><code>In progress</code></li><li><code>Blocked</code></li><li><code>Done</code></li><li><code>Rejected</code></li></ul>
+<h2 id="11-exit-gate">11. Exit gate</h2>
+<p>H1 chỉ được đánh dấu hoàn tất khi:</p>
+<pre><code>30/30 entries
+30/30 unique intents
+30/30 novelty checks resolved
+30/30 adversarial reviews passed
+30/30 source verifications passed
+30/30 Gold Owner approved
+100% schema valid
+0 duplicate/leakage unresolved
+0 critical/high issue
+0 pending/unverified claim
+coverage quota satisfied
+all hashes reproducible
+sealed access verified
+old test retired/consumed</code></pre>
+<p>Kết quả cuối:</p>
+<ul><li>Pass: <code>fresh_holdout_frozen_ready_for_h2</code></li><li>Fail: <code>h1_not_frozen</code></li></ul>
+<p>Không có trạng thái partial pass.</p>
+<h2 id="12-handoff-sang-h2">12. Handoff sang H2</h2>
+<p>Handoff chỉ cung cấp cho Benchmark Evaluator:</p>
+<ul><li>sealed dataset access theo quy trình;</li><li>manifest và expected hashes;</li><li>corpus/index hashes;</li><li>pre-registered H2 command;</li><li>control/candidate config hashes;</li><li>one-run policy;</li><li>invalid-run rules.</li></ul>
+<p>Không cung cấp C1/control output cho Gold Author, Source Verifier hoặc Gold Owner trong thời gian duyệt H1. H2 chỉ được mở sau khi candidate, control, metric definitions, SLA và decision rules đã được freeze.</p>
+<h2 id="13-r-i-ro-v-bi-n-ph-p-ki-m-so-t">13. Rủi ro và biện pháp kiểm soát</h2>
+<div class="table-wrap"><table>
+<tr><th>Rủi ro</th><th>Kiểm soát</th></tr>
+<tr><td>Paraphrase được coi là intent mới</td><td>Kiểm tra lexical, semantic và structured intent</td></tr>
+<tr><td>Holdout bị thiết kế theo lỗi C1</td><td>Blind authoring; cấm dùng C1/C2 outputs</td></tr>
+<tr><td>LLM đồng thuận nhưng nguồn sai</td><td>A4 kiểm authoritative source và corpus</td></tr>
+<tr><td>Refusal do ingestion/retrieval fail</td><td>Kiểm exhaustive scope và corpus gap</td></tr>
+<tr><td>Revision giữ lại approval cũ</td><td>Version/checksum mới và reset toàn bộ review</td></tr>
+<tr><td>Gold Owner vô tình tune sau khi xem holdout</td><td>Tách vai trò và cấm dùng sealed content để chỉnh runtime</td></tr>
+<tr><td>Hash chỉ bao phủ main YAML</td><td>Manifest hash toàn bộ artifact chain</td></tr>
+<tr><td>Tool failure bị bỏ qua</td><td>Fail closed</td></tr>
+<tr><td>Một legal provision chi phối dataset</td><td>Coverage cap và unique intent cluster report</td></tr>
+<tr><td>Hạ tầng lỗi dẫn đến mở test nhiều lần</td><td>Pre-register invalid-run rule và access log</td></tr>
+</table></div>
+<h2 id="14-quy-t-nh-c-n-gold-owner-x-c-nh-n-tr-c-khi-b-t-u">14. Quyết định cần Gold Owner xác nhận trước khi bắt đầu</h2>
+<ul><li>Chấp nhận đúng 30 final intents theo policy hiện tại.</li><li>Chấp nhận quota reasoning trong mục 6 hoặc yêu cầu điều chỉnh trước H1-00.</li><li>Xác nhận Gold Owner là người duy nhất có quyền <code>approved</code>.</li><li>Chỉ định hoặc ủy quyền Sealed Test Custodian.</li><li>Cam kết không dùng nội dung holdout để chỉnh C1/config/prompt sau khi duyệt.</li><li>Phê duyệt novelty thresholds trước khi chạy.</li></ul>
+</article></main>
+  </div>
+</body>
+</html>

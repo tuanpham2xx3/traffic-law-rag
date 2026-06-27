@@ -1,0 +1,65 @@
+schema_version: "0.1-draft"
+campaign_id: h3-c3-final-retrieval-gate
+status: draft_requires_fresh_holdout
+created_at: "2026-06-27"
+owner: Technical Owner
+
+purpose: >
+  Final retrieval gate for the C3 shortlisted candidate routed_intent_rerank.
+  This draft must not be used for an official run until a fresh independent
+  holdout is created, approved, and locked.
+
+candidate:
+  name: routed_intent_rerank
+  implementation: research.phase4_targeted_rerank.run_variant
+  source_campaign: c3-retrieval-improvement-2026-06-27
+
+control:
+  name: bm25_safe_router
+  implementation: research.retrieval_ablation.search_variant
+
+reference:
+  name: bm25_baseline
+  purpose: report-only reference
+
+inputs:
+  corpus:
+    path: data/laws/chunks/corpus_v1_chunks.jsonl
+  fresh_holdout:
+    path: TBD
+    sha256: TBD
+    manifest: TBD
+    manifest_sha256: TBD
+  forbidden:
+    - evals/gold/h1/holdout-frozen.yaml
+
+run_config:
+  top_k: 10
+  candidate_k: 50
+  repeats: 3
+  c2_reranker_allowed: false
+  graph_runtime_allowed: false
+  h1_holdout_allowed: false
+
+thresholds:
+  zero_regression_vs_control: true
+  candidate_all_recall_at_10: ">= control"
+  candidate_chunk_recall_at_10: ">= control"
+  candidate_supporting_doc_recall_at_10: ">= control"
+  candidate_mrr_at_10: ">= control"
+  empty_result_rate: 0.0
+  sla_p95_ms: 100.0
+  determinism:
+    candidate: true
+    control: true
+
+valid_decisions:
+  - final_retrieval_pass
+  - keep_frozen_control
+  - invalid_run
+
+official_run_policy:
+  open_holdout_once: true
+  no_threshold_tuning_after_protocol: true
+  no_gold_mutation_after_official_open: true
+  if_no_fresh_holdout: invalid_run

@@ -1,0 +1,31 @@
+schema_version: '1.0'
+campaign_id: c3-retrieval-improvement-2026-06-27
+status: research_complete_shortlist_frozen
+decision: c3_shortlist_candidate
+shortlist_count: 4
+best_candidate:
+  family: targeted
+  variant: routed_intent_rerank
+  metrics:
+    all_recall_at_10: 0.6781609195402298
+    mean_relevant_chunk_recall_at_10: 0.7337164750957854
+    mean_supporting_doc_recall_at_10: 0.8275862068965517
+    mrr_at_10: 0.6298029556650246
+    latency_ms_p95: 73.84429988451302
+  regression_count: 0
+controls:
+  default_remains: bm25_safe_router
+  c2_allowed: false
+  runtime_switch_authorized: false
+next_step: Create H3/C3-final retrieval gate for shortlisted candidate on fresh/independent holdout.
+artifact_hashes:
+  root_cause_report.md: 34a9abc7437363a20da3aa99fe65b78388549159a50b3da09db10cc42582f6d0
+  c3_candidate_gate_eval.json: c25c5ee049437b503c189bf03a28ca9dfc3a9919235839ca8f6a8866657e1394
+  c3_summary.md: 1bc813e2aa85d234b67117b01f290c934805334df2d5985eae6925f2db848ef1
+  internal_ablation/corpus_v1_research_ablation_report.json: 26cb1c8dca7635995af91e0321069e7dd21cf4b7f59fc2707e27efdb9ff02752
+  targeted_rerank/phase4_report.json: 8b122700d5d88d5f6cea8b598cde4e70f84c0b9cb15e8d0e25a0e38c3cb6c58a
+  external_baselines/phase3_embedding_vector_report.json: 85c66c4591e10203fe9e0cd1ffb95b13ab093c51c97c6ba23a4ba64124e52154
+  graph_validity/phase5_report.json: 0ca3af2336c9296d2340cc3c57c43eeaa080d691b782242d347202a32f56beb0
+determinism_report: c3_determinism_report.yaml
+final_manifest: c3_final_manifest.yaml
+promotion_blocker: fresh independent holdout required for H3; do not use H1 holdout for tuning or official rerun.

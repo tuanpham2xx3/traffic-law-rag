@@ -1,0 +1,158 @@
+{
+  "h2_failures": [
+    {
+      "id": "H1-B036",
+      "query": "Biển số đã cấp theo quy định cũ có phải đổi ngay chỉ vì quy định đăng ký xe mới bắt đầu có hiệu lực không?",
+      "expected_doc_ids": [
+        "TT-79-2024-BCA"
+      ],
+      "expected_chunks": [
+        "TT-79-2024-BCA::dieu_39::khoan_1::0318",
+        "TT-79-2024-BCA::dieu_39::khoan_3::0320"
+      ],
+      "control_chunks": [
+        "TT-79-2024-BCA::dieu_14::khoan_2::diem_c::0099",
+        "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098",
+        "TT-79-2024-BCA::dieu_39::khoan_3::0320",
+        "TT-79-2024-BCA::dieu_33::khoan_17::0263",
+        "TT-79-2024-BCA::dieu_20::khoan_3::diem_b::0141",
+        "TT-79-2024-BCA::dieu_14::khoan_1::diem_d::0096",
+        "TT-79-2024-BCA::dieu_37::khoan_7::0310",
+        "TT-79-2024-BCA::dieu_20::khoan_3::diem_a::0140",
+        "TT-79-2024-BCA::dieu_39::khoan_6::0323",
+        "TT-79-2024-BCA::dieu_39::khoan_1::0318"
+      ],
+      "c1_chunks": [
+        "TT-79-2024-BCA::dieu_14::khoan_2::diem_c::0099",
+        "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098",
+        "TT-79-2024-BCA::dieu_39::khoan_3::0320",
+        "TT-79-2024-BCA::dieu_33::khoan_17::0263",
+        "TT-79-2024-BCA::dieu_20::khoan_3::diem_b::0141",
+        "TT-47-2024-BGTVT::dieu_35::khoan_2::diem_a::0280",
+        "TT-47-2024-BGTVT::dieu_35::khoan_2::diem_b::0281",
+        "TT-79-2024-BCA::dieu_14::khoan_1::diem_d::0096",
+        "TT-47-2024-BGTVT::dieu_35::khoan_2::0290",
+        "ND-168-2024::dieu_3::khoan_4::diem_b::0039"
+      ],
+      "c1_decision": {
+        "route": "full_bm25",
+        "signals": {
+          "doc_candidates": [],
+          "topic_candidates": [
+            "vehicle_registration_plates"
+          ],
+          "doc_id": null,
+          "topic": "vehicle_registration_plates",
+          "multihop": false
+        },
+        "confidence": 0.45,
+        "fallback_reason": "calibrated_reference_fallback"
+      },
+      "full_bm25_expected_ranks": {
+        "TT-79-2024-BCA::dieu_39::khoan_1::0318": 15,
+        "TT-79-2024-BCA::dieu_39::khoan_3::0320": 3
+      },
+      "full_bm25_top10": [
+        "TT-79-2024-BCA::dieu_14::khoan_2::diem_c::0099",
+        "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098",
+        "TT-79-2024-BCA::dieu_39::khoan_3::0320",
+        "TT-79-2024-BCA::dieu_33::khoan_17::0263",
+        "TT-79-2024-BCA::dieu_20::khoan_3::diem_b::0141",
+        "TT-47-2024-BGTVT::dieu_35::khoan_2::diem_a::0280",
+        "TT-47-2024-BGTVT::dieu_35::khoan_2::diem_b::0281",
+        "TT-79-2024-BCA::dieu_14::khoan_1::diem_d::0096",
+        "TT-47-2024-BGTVT::dieu_35::khoan_2::0290",
+        "ND-168-2024::dieu_3::khoan_4::diem_b::0039"
+      ],
+      "root_cause_hypothesis": [
+        "expected_inside_rankdepth_below_top10",
+        "same_article_or_same_doc_neighbor_needed",
+        "correct_doc_wrong_chunk"
+      ]
+    },
+    {
+      "id": "H1-B008",
+      "query": "Có thể nhờ người khác làm thủ tục đăng ký kiểm tra kiến thức để phục hồi điểm giấy phép lái xe thay mình không?",
+      "expected_doc_ids": [
+        "TT-65-2024-BCA"
+      ],
+      "expected_chunks": [
+        "TT-65-2024-BCA::dieu_7::khoan_2::diem_b::0035",
+        "TT-65-2024-BCA::dieu_7::khoan_3::diem_b::0037",
+        "TT-65-2024-BCA::dieu_7::khoan_6::0038"
+      ],
+      "control_chunks": [
+        "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030",
+        "TT-65-2024-BCA::dieu_11::khoan_3::0055",
+        "TT-65-2024-BCA::dieu_7::khoan_3::diem_b::0037",
+        "TT-65-2024-BCA::dieu_7::khoan_3::diem_a::0036",
+        "TT-65-2024-BCA::section_or_paragraph::0001",
+        "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029",
+        "TT-65-2024-BCA::dieu_1::0002",
+        "TT-65-2024-BCA::dieu_7::khoan_6::0038",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+      ],
+      "c1_chunks": [
+        "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030",
+        "ND-168-2024::dieu_3::khoan_4::diem_a::0038",
+        "ND-168-2024::dieu_3::khoan_4::diem_b::0039",
+        "ND-168-2024::dieu_51::khoan_2::diem_c::0945",
+        "ND-168-2024::dieu_51::khoan_3::diem_a::0946",
+        "TT-79-2024-BCA::dieu_26::khoan_1::diem_b::0180",
+        "TT-65-2024-BCA::dieu_11::khoan_3::0055",
+        "ND-168-2024::dieu_51::khoan_3::diem_c::0948",
+        "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0045",
+        "TT-79-2024-BCA::dieu_26::khoan_1::diem_d::0178"
+      ],
+      "c1_decision": {
+        "route": "full_bm25",
+        "signals": {
+          "doc_candidates": [],
+          "topic_candidates": [
+            "license_points_recovery",
+            "procedures"
+          ],
+          "doc_id": null,
+          "topic": null,
+          "multihop": false
+        },
+        "confidence": 0.0,
+        "fallback_reason": "calibrated_reference_fallback"
+      },
+      "full_bm25_expected_ranks": {
+        "TT-65-2024-BCA::dieu_7::khoan_2::diem_b::0035": null,
+        "TT-65-2024-BCA::dieu_7::khoan_3::diem_b::0037": 12,
+        "TT-65-2024-BCA::dieu_7::khoan_6::0038": null
+      },
+      "full_bm25_top10": [
+        "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030",
+        "ND-168-2024::dieu_3::khoan_4::diem_a::0038",
+        "ND-168-2024::dieu_3::khoan_4::diem_b::0039",
+        "ND-168-2024::dieu_51::khoan_2::diem_c::0945",
+        "ND-168-2024::dieu_51::khoan_3::diem_a::0946",
+        "TT-79-2024-BCA::dieu_26::khoan_1::diem_b::0180",
+        "TT-65-2024-BCA::dieu_11::khoan_3::0055",
+        "ND-168-2024::dieu_51::khoan_3::diem_c::0948",
+        "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0045",
+        "TT-79-2024-BCA::dieu_26::khoan_1::diem_d::0178"
+      ],
+      "root_cause_hypothesis": [
+        "expected_inside_rankdepth_below_top10",
+        "expected_outside_rankdepth50",
+        "correct_doc_wrong_chunk"
+      ]
+    }
+  ],
+  "dev_validation_control_metrics": {
+    "cases": 87,
+    "any_recall_at_10": 0.7586206896551724,
+    "all_recall_at_10": 0.6551724137931034,
+    "mean_relevant_chunk_recall_at_10": 0.710727969348659,
+    "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+    "mrr_at_10": 0.6163929939792009,
+    "empty_result_rate": 0.0,
+    "latency_ms_avg": 17.01014598927878,
+    "latency_ms_p95": 60.00060006044805
+  }
+}
