@@ -1,0 +1,143 @@
+schema_version: '1.0'
+review_id: h1-a4-final-source-review-2026-06-27
+artifact_reviewed: evals/gold/h1/holdout-candidates-gold-owner-approved.yaml
+corpus_reviewed:
+  - data/laws/chunks/corpus_v1_lookup.json
+  - data/laws/chunks/corpus_v1_chunks.jsonl
+scope:
+  retrieval_used: false
+  c1_c2_used: false
+  candidate_modified: false
+summary:
+  total_cases: 30
+  passed: 30
+  needs_revision: 0
+  reject_candidate: 0
+  citation_existence:
+    unique_expected_or_relevant_chunks_checked: 72
+    missing_chunks: 0
+  structural_notes:
+    - All expected_citations, relevant_chunk_ids, and required_facts.supported_by chunk IDs exist in corpus_v1.
+    - H1-B001 and H1-B024 have one extra relevant_chunk_id not listed in expected_citations; required_facts and expected_answer remain supported by expected_citations, so this is non-blocking.
+  overall_verdict: passed
+records:
+  - case_id: H1-B004
+    verdict: passed
+    issues: []
+    evidence_notes: TT-79-2024-BCA dieu 18 supports blurred/damaged plate as exchange case; dieu 19 supports application, owner papers, and plate submitted for exchange.
+  - case_id: H1-B007
+    verdict: passed
+    issues: []
+    evidence_notes: TT-65-2024-BCA dieu 7 supports notice/attendance and retest rule for failed result only; no cited rule supports file retention for absence, so refusal is appropriate.
+  - case_id: H1-B013
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-TTATGTDB dieu 9 bans giving vehicle to unqualified driver; ND-168 dieu 32 point cited supports owner fine range with caveat to match exact condition.
+  - case_id: H1-B020
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-TTATGTDB dieu 11 yellow-light rule supports stopping before line and continuing if on/past stop line; forbidden claims are contradicted.
+  - case_id: H1-B022
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-TTATGTDB dieu 13 supports only changing lane where allowed, one adjacent lane at a time, with signal, observation, and safe distance.
+  - case_id: H1-B023
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-TTATGTDB dieu 30 supports pedestrian crossing without signal/marking only after observing and ensuring safety, with hand signal.
+  - case_id: H1-B025
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-DUONGBO dieu 16 supports no obscuring signs/sightlines, continued land use only subject to requirements, and trimming trees that obscure signs or visibility.
+  - case_id: H1-B036
+    verdict: passed
+    issues: []
+    evidence_notes: TT-79 dieu 39 supports old 5-digit plates becoming identifier plates except special groups and continued use/exchange conditions for old/special plates.
+  - case_id: H1-B040
+    verdict: passed
+    issues: []
+    evidence_notes: TT-79 dieu 6 supports old owner retaining registration/plate, 30-day recovery duty, and continued registered-owner responsibility until recovery.
+  - case_id: H1-B041
+    verdict: passed
+    issues: []
+    evidence_notes: TT-79 dieu 6 supports truthful/accurate declaration duty; dieu 18 supports exchange cases for owner info/address need, while cited law does not state a specific correction deadline for self-declared error.
+  - case_id: H1-B001
+    verdict: passed
+    issues: []
+    evidence_notes: TT-79 dieu 15 supports seller recovery then buyer transfer registration; dieu 17 supports buyer declaration, vehicle inspection, filing, appointment, fee, plate if applicable, and registration receipt. Extra relevant chunk 0116 is non-blocking.
+  - case_id: H1-B017
+    verdict: passed
+    issues: []
+    evidence_notes: TT-47 dieu 20 supports modified registered/imported used vehicle certification; dieu 21 supports one certification dossier via registry/post/online; dieu 16 supports updating changed technical data after certification.
+  - case_id: H1-B024
+    verdict: passed
+    issues: []
+    evidence_notes: ND-165 dieu 21 supports temporary construction-material use case, exclusion for expressway/national highway, traffic plan, dossier, competent authority by road, and use within permit purpose/time. Extra relevant chunk 0195 is non-blocking.
+  - case_id: H1-B032
+    verdict: passed
+    issues: []
+    evidence_notes: TT-79 dieu 38 supports effective date/repeal; dieu 39 supports transition for multi-owner transfer cases already recovered before effective date continuing under TT-24 article 31.
+  - case_id: H1-B033v2
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-DUONGBO dieu 85 supports 2025-01-01 effective date; dieu 86 supports pre-effective expressway investment decisions continuing under approved investment policy.
+  - case_id: H1-B037
+    verdict: passed
+    issues: []
+    evidence_notes: ND-165 dieu 21 supports dossier components, submission channels, and indirect-submission supplement notice deadline for missing documents.
+  - case_id: H1-B027v2
+    verdict: passed
+    issues: []
+    evidence_notes: ND-168 dieu 53 supports effective date; dieu 54 supports applying decree effective at detection time for ongoing administrative violations.
+  - case_id: H1-B028
+    verdict: passed
+    issues: []
+    evidence_notes: TT-79 dieu 38 supports effective date; dieu 39 supports transition, so answer correctly rejects applying new rules before effectiveness by signature date alone.
+  - case_id: H1-B030
+    verdict: passed
+    issues: []
+    evidence_notes: TT-79 repeal/transition clauses support that repeal alone does not automatically void completed or transitional registration matters; answer avoids overclaim.
+  - case_id: H1-B035v2
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-DUONGBO dieu 85 supports effective date; dieu 86 supports roadmap for existing expressways not yet meeting new requirements instead of immediate closure.
+  - case_id: H1-B038
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-TTATGTDB effective date and dieu 58 support 12-point license mechanism and preservation of points on exchange/reissue/upgrade; no cited source requires exchange merely to start point accounting.
+  - case_id: H1-B003
+    verdict: passed
+    issues: []
+    evidence_notes: TT-79 dieu 18 and 19 support optional certificate exchange for new address and extra file confirmation when outside agency scope; no citation supports mandatory plate exchange for same-owner residence change.
+  - case_id: H1-B008
+    verdict: passed
+    issues: []
+    evidence_notes: TT-65 dieu 7 supports permitted filing channels and personal attendance/identity check/login for test; no cited rule clearly authorizes representative filing, so refusal is appropriate.
+  - case_id: H1-B014
+    verdict: passed
+    issues: []
+    evidence_notes: ND-168 dieu 3 supports fine as principal sanction; LAW-TTATGTDB dieu 58 supports points as compliance-management mechanism and per-violation deduction, so answer correctly rejects replacement logic.
+  - case_id: H1-B021
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-TTATGTDB dieu 11 establishes traffic controller priority; dieu 27 gives priority-vehicle privileges while expressly requiring obedience to controller and temporary signs.
+  - case_id: H1-B039
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-TTATGTDB dieu 56 supports carrying license and electronic-account presentation/checking when integrated; answer correctly avoids universal physical replacement claim.
+  - case_id: H1-B015
+    verdict: passed
+    issues: []
+    evidence_notes: ND-168 dieu 1 supports Vietnam road-traffic administrative sanction scope only; no cited foreign law/rate source, so out-of-scope refusal is proper.
+  - case_id: H1-B019
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-TTATGTDB dieu 41 supports general vehicle quality/certification/regulatory authority, but not model-specific test data; refusal is proper.
+  - case_id: H1-B026
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-DUONGBO dieu 15 supports corridor width depends on road type/grade/scale/red line/landmarks and management publication; no specific route data means no concrete meter figure can be derived.
+  - case_id: H1-B042
+    verdict: passed
+    issues: []
+    evidence_notes: LAW-DUONGBO dieu 21 supports nearest commune/road manager/police reporting channels; dieu 37 supports management responsibility depends on route manager, so no single agency can be identified from a photo alone.

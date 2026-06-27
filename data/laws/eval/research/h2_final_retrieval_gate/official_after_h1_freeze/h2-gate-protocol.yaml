@@ -1,0 +1,93 @@
+schema_version: "1.0"
+campaign_id: h2-final-retrieval-gate-2026-06-27
+status: pre_registered
+created_at: "2026-06-27"
+owner: Technical Owner
+
+purpose: >
+  Decide whether C1 calibrated_doc_guard passes the final retrieval gate
+  against the frozen production control before answer-gate integration.
+
+candidate:
+  name: calibrated_doc_guard
+  implementation: research.c1_safe_router_recovery.search_recovery_variant
+  source_campaign: c1_research_control_recovery
+
+control:
+  name: bm25_safe_router
+  implementation: research.retrieval_ablation.search_variant
+  frozen_control_artifact: data/laws/eval/research/c1_research_control_recovery/frozen_control.json
+  frozen_control_sha256: 0c936880471c7b8265b14fadc339a446215bd1cc356dc53ebc20006a0c447336
+
+reference:
+  name: bm25_baseline
+  purpose: report-only regression reference
+
+inputs:
+  corpus:
+    path: data/laws/chunks/corpus_v1_chunks.jsonl
+    sha256: 27df439013abb60497f98e4e0ff50113800ebcc85427f1814cde33ace7ba9342
+  h1_holdout:
+    path: evals/gold/h1/holdout-frozen.yaml
+    sha256: 421146998c1cd739749d66e12364c8ac6a97bd490f1a6c0666494a8b6a45943f
+    manifest: evals/gold/h1/h1-frozen-manifest.yaml
+    manifest_sha256: ce12d554851a795b567ab9c196632aa0f1e862c19c4731c73f5b9ba0130637d9
+  c1_workflow:
+    path: evals/workflow/c1-research-control-recovery.yaml
+    sha256: 552cc5572ea24c0f0e4cfc43c611994afcbb26230d13149008551f1240510fac
+
+run_config:
+  top_k: 10
+  repeats: 3
+  official_holdout_max_runs: 1
+  cache_state: process-local
+  candidate_and_control_same_input: true
+  c2_reranker_allowed: false
+
+metrics:
+  - all_recall_at_10
+  - mean_relevant_chunk_recall_at_10
+  - mean_supporting_doc_recall_at_10
+  - mrr_at_10
+  - empty_result_rate
+  - latency_ms_p95
+  - per_case_pass_to_fail_regression
+
+thresholds:
+  sla_p95_ms: 100.0
+  candidate_all_recall_at_10: ">= control"
+  candidate_chunk_recall_at_10: ">= control"
+  candidate_supporting_doc_recall_at_10: ">= control"
+  candidate_mrr_at_10: ">= control"
+  empty_result_rate: 0.0
+  zero_regression_vs_control: true
+  zero_regression_vs_bm25_reference: true
+  determinism:
+    candidate: true
+    control: true
+
+official_run_policy:
+  open_holdout_once: true
+  no_threshold_tuning_after_protocol: true
+  no_gold_mutation_after_official_open: true
+  no_config_change_and_rerun: true
+  if_hash_mismatch: invalid_run
+  if_runtime_exception: invalid_run
+  if_missing_case: invalid_run
+  if_data_corruption: invalid_run
+
+valid_decisions:
+  - final_retrieval_pass
+  - keep_frozen_control
+  - invalid_run
+
+required_artifacts:
+  - h2-gate-protocol.yaml
+  - h2-rehearsal-report-dev-validation.yaml
+  - h2-freeze-manifest.yaml
+  - h2-control-run.jsonl
+  - h2-c1-run.jsonl
+  - h2-per-case-comparison.csv
+  - h2-metrics-summary.yaml
+  - h2-determinism-report.yaml
+  - h2-final-decision.md

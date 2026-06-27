@@ -1,0 +1,249 @@
+schema_version: '1.0'
+source: contamination-registry.json
+selection: top-25 token-overlap neighbors per H1 final case
+full_registry_records: 11805
+cases:
+- id: ret_tt79_partial_online_plate_issue
+  intent_id: hist:fc23017bc7b5c06f
+  question: Đăng ký xe trực tuyến một phần thì khi nào được cấp biển số?
+- id: gqv2_ret_tt79_partial_online_plate_issue
+  intent_id: hist:fc23017bc7b5c06f
+  question: Đăng ký xe trực tuyến một phần thì khi nào được cấp biển số?
+- id: gqv2_new_dev_025_who_may_take_recovery_test
+  intent_id: hist:b20fb678365fca7f
+  question: Người chưa bị trừ hết điểm GPLX có được tham gia kiểm tra kiến thức để
+    phục hồi điểm theo Thông tư 65/2024/TT-BCA không?
+- id: gqv2_new_dev_027_self_drive_rental_and_road_eligibility
+  intent_id: hist:475056e536ce184e
+  question: Khi doanh nghiệp giao ô tô tự lái cho khách, điều kiện GPLX nào vừa ràng
+    buộc bên cho thuê vừa bảo đảm khách đủ điều kiện lái xe tham gia giao thông?
+- id: line-148-15
+  intent_id: hist:475056e536ce184e
+  question: '`Khi doanh nghiệp giao ô tô tự lái cho khách, điều kiện GPLX nào vừa
+    ràng buộc bên cho thuê vừa bảo đảm khách đủ điều kiện lái xe tham gia giao thông?`'
+- id: gqv2_ret_law_ttatgtdb_stop_vehicle_definition
+  intent_id: hist:553cd8abb9170a85
+  question: Dừng xe được định nghĩa thế nào và người lái phải tuân thủ điều gì khi
+    dừng xe theo Luật Trật tự, an toàn giao thông đường bộ?
+- id: line-18-2
+  intent_id: hist:553cd8abb9170a85
+  question: '`Dừng xe được định nghĩa thế nào và người lái phải tuân thủ điều gì khi
+    dừng xe theo Luật Trật tự, an toàn giao thông đường bộ?`'
+- id: gqv2_new_dev_017_old_road_law_expiry
+  intent_id: hist:60630fdd4ddc0071
+  question: Luật Giao thông đường bộ 2008 hết hiệu lực khi nào theo Luật Đường bộ
+    2024, và có ngoại lệ không?
+- id: line-138-14
+  intent_id: hist:60630fdd4ddc0071
+  question: '`Luật Giao thông đường bộ 2008 hết hiệu lực khi nào theo Luật Đường bộ
+    2024, và có ngoại lệ không?`'
+- id: line-128-13
+  intent_id: hist:60630fdd4ddc0071
+  question: '`Luật Giao thông đường bộ 2008 hết hiệu lực khi nào theo Luật Đường bộ
+    2024, và có ngoại lệ không?`'
+- id: gqv2_mh_road_damage_and_maintenance_actions
+  intent_id: hist:539371db5ad07590
+  question: Khi phát hiện công trình đường bộ hư hỏng hoặc hành lang an toàn bị lấn
+    chiếm, trách nhiệm của người quản lý đường bộ khác gì trách nhiệm của tổ chức,
+    cá nhân phát hiện?
+- id: gqv2_slot_054
+  intent_id: hist:2b4f060ffc372ded
+  question: Tem và giấy kiểm định đã cấp cho xe dùng năng lượng sạch trước khi Thông
+    tư 47/2024 có hiệu lực có phải đổi ngay khi Thông tư có hiệu lực không?
+- id: gqv2_mh_vehicle_registration_expired_exchange
+  intent_id: hist:9d29f78470f3da16
+  question: Cấp lại chứng nhận đăng ký xe và cấp lại biển số xe có cùng quy trình
+    thời hạn xác minh, cấp lại không?
+- id: gqv2_ret_tt79_registration_recall_procedure
+  intent_id: hist:800ef8666aba682b
+  question: Khi làm thủ tục thu hồi chứng nhận đăng ký xe và biển số xe, chủ xe có
+    thể kê khai ở đâu và phải làm gì tiếp theo?
+- id: line-8-1
+  intent_id: hist:800ef8666aba682b
+  question: '`Khi làm thủ tục thu hồi chứng nhận đăng ký xe và biển số xe, chủ xe
+    có thể kê khai ở đâu và phải làm gì tiếp theo?`'
+- id: line-68-7
+  intent_id: hist:2ae1f12239f9d7e9
+  question: '`Khi chứng nhận đăng ký xe hết hạn, căn cứ luật và thông tư yêu cầu chủ
+    xe xử lý thế nào?`'
+- id: mh_vehicle_registration_expired_exchange
+  intent_id: hist:2ae1f12239f9d7e9
+  question: Khi chứng nhận đăng ký xe hết hạn, căn cứ luật và thông tư yêu cầu chủ
+    xe xử lý thế nào?
+- id: val_tt79_old_machine_registration_until_2026
+  intent_id: hist:e7eaee7ffe47b3e8
+  question: Giấy chứng nhận đăng ký xe máy chuyên dùng đã cấp trước 01/01/2025 còn
+    dùng được đến khi nào?
+- id: gqv2_new_dev_001_rental_driver_license
+  intent_id: hist:696e5e9f877efa2e
+  question: Đơn vị cho thuê xe tự lái được giao xe cho người thuê khi giấy phép lái
+    xe của họ đáp ứng điều kiện gì?
+- id: val_old_plate_categories_transition
+  intent_id: hist:60b14d4a883ebae2
+  question: Biển 5 số đã làm thủ tục thu hồi trước ngày 15/8/2023 được xử lý khác
+    thế nào so với biển 3 số, 4 số hoặc biển 5 số có ký hiệu chuyển tiếp được đăng
+    ký trước khi Thông tư 79/2024 có hiệu lực?
+- id: line-88-9
+  intent_id: hist:b9a1458013353755
+  question: '`Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông
+    đường bộ 2024 có hiệu lực có phải đổi ngay không?`'
+- id: mh_tt79_transition_special_machinery_registration
+  intent_id: hist:2af0adc11614e211
+  question: Thông tư 79 có hiệu lực từ khi nào và xe máy chuyên dùng đã đăng ký trước
+    thời điểm đó được chuyển tiếp ra sao?
+- id: gqv2_new_dev_008_preapproved_expressway_project
+  intent_id: hist:2516694b358df3a3
+  question: Dự án cao tốc đã được quyết định chủ trương đầu tư trước ngày Luật Đường
+    bộ 2024 có hiệu lực nhưng chưa đáp ứng đủ yêu cầu mới thì có được tiếp tục không?
+- id: gqv2_val_vehicle_registration_expired_exchange
+  intent_id: hist:e05f80eb3ec696b3
+  question: Khi xe hết niên hạn, hư hỏng không sử dụng được hoặc chuyển quyền sở hữu,
+    chủ xe được giữ số biển số định danh trong bao lâu và quá hạn thì xử lý thế nào?
+- id: gqv2_slot_050
+  intent_id: hist:efbcf6d0a5fbc750
+  question: Vi phạm giao thông đã xảy ra và kết thúc trước ngày Nghị định 168/2024
+    có hiệu lực nhưng sau đó mới bị phát hiện thì áp dụng văn bản ở thời điểm nào?
+- id: line-248-25
+  intent_id: hist:e8da799f8745879f
+  question: '`Nghị định 165/2024/NĐ-CP về hoạt động đường bộ bắt đầu có hiệu lực từ
+    ngày nào; có thể áp dụng nghị định này cho một quyết định ban hành ngày 20/12/2024
+    như văn bản đã có hiệu lực hay không?`'
+- id: gqv2_slot_052
+  intent_id: hist:e8da799f8745879f
+  question: Nghị định 165/2024/NĐ-CP về hoạt động đường bộ bắt đầu có hiệu lực từ
+    ngày nào; có thể áp dụng nghị định này cho một quyết định ban hành ngày 20/12/2024
+    như văn bản đã có hiệu lực hay không?
+- id: line-475-32
+  intent_id: hist:e8da799f8745879f
+  question: Nghị định 165/2024/NĐ-CP về hoạt động đường bộ bắt đầu có hiệu lực từ
+    ngày nào; có thể áp dụng nghị định này cho một quyết định ban hành ngày 20/12/2024
+    như văn bản đã có hiệu lực hay không?
+- id: gqv2_val_tt79_effective_from_2025
+  intent_id: hist:6df52d146ceaee2e
+  question: Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?
+- id: val_tt79_effective_from_2025
+  intent_id: hist:6df52d146ceaee2e
+  question: Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?
+- id: gqv2_val_043_repeal_and_road_transition
+  intent_id: hist:ee6bc33dbbd80c92
+  question: Sau khi Luật Giao thông đường bộ 2008 hết hiệu lực, tuyến cao tốc đã khai
+    thác trước Luật Đường bộ 2024 nhưng chưa đáp ứng yêu cầu mới có bị buộc dừng khai
+    thác ngay không?
+- id: gqv2_new_dev_003_old_license_continues
+  intent_id: hist:b9a1458013353755
+  question: Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường
+    bộ 2024 có hiệu lực có phải đổi ngay không?
+- id: line-98-10
+  intent_id: hist:b9a1458013353755
+  question: '`Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông
+    đường bộ 2024 có hiệu lực có phải đổi ngay không?`'
+- id: line-38-4
+  intent_id: hist:b3749ebb80fa8ffe
+  question: '`Chứng nhận đăng ký xe hoặc biển số xe hết hạn thì chủ xe phải làm gì?`'
+- id: val_vehicle_registration_expired_exchange
+  intent_id: hist:b3749ebb80fa8ffe
+  question: Chứng nhận đăng ký xe hoặc biển số xe hết hạn thì chủ xe phải làm gì?
+- id: gqv2_new_dev_012_recovery_test_authorities
+  intent_id: hist:bb991d410b4bd950
+  question: Cơ quan nào có thẩm quyền kiểm tra kiến thức để phục hồi điểm GPLX?
+- id: line-118-12
+  intent_id: hist:bb991d410b4bd950
+  question: '`Cơ quan nào có thẩm quyền kiểm tra kiến thức để phục hồi điểm GPLX?`'
+- id: line-108-11
+  intent_id: hist:bb991d410b4bd950
+  question: '`Cơ quan nào có thẩm quyền kiểm tra kiến thức để phục hồi điểm GPLX?`'
+- id: gqv2_slot_076
+  intent_id: hist:f9ca0184bc434dc3
+  question: Nếu một người bị xử phạt cùng lúc hai hành vi đều bị trừ điểm thì chắc
+    chắn cộng toàn bộ điểm trừ của cả hai hành vi, đúng không?
+- id: gqv2_new_dev_020_road_user_definition
+  intent_id: hist:3f1d447c52ee8045
+  question: Người được chở trên xe và người dẫn dắt vật nuôi trên đường có được xem
+    là người tham gia giao thông đường bộ không?
+- id: gqv2_val_036_roadwork_no_permit_safety
+  intent_id: hist:2146dfe13d217265
+  question: Sửa chữa, thay thế thiết bị trên đường bộ đang khai thác trong trường
+    hợp nào không cần giấy phép thi công, và có thể vì được miễn giấy phép mà bỏ các
+    biện pháp cảnh báo an toàn không?
+- id: gqv2_val_042_license_expired_or_withdrawn
+  intent_id: hist:6f0e919039ff594d
+  question: Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người
+    lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn
+    còn điểm không?
+- id: line-208-21
+  intent_id: hist:6f0e919039ff594d
+  question: '`Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người
+    lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn
+    còn điểm không?`'
+- id: line-258-26
+  intent_id: hist:c3973a48f33818d7
+  question: '`Xe mới có chứng nhận xuất xưởng thì được chạy ở bất cứ đâu mà không
+    cần kiểm định, đúng không?`'
+- id: gqv2_slot_072
+  intent_id: hist:c3973a48f33818d7
+  question: Xe mới có chứng nhận xuất xưởng thì được chạy ở bất cứ đâu mà không cần
+    kiểm định, đúng không?
+- id: line-700-47
+  intent_id: hist:c3973a48f33818d7
+  question: Xe mới có chứng nhận xuất xưởng thì được chạy ở bất cứ đâu mà không cần
+    kiểm định, đúng không?
+- id: line-130-9
+  intent_id: hist:68d54d5815f73b67
+  question: Không nêu loại phương tiện, có thể xác định một mức phạt duy nhất cho
+    hành vi không có bảo hiểm bắt buộc trách nhiệm dân sự hay không?
+- id: gqv2_rag_unanswerable_vehicle_insurance
+  intent_id: hist:286b938d067bbc17
+  question: Không nêu loại phương tiện, có thể xác định một mức phạt duy nhất cho
+    hành vi không có bảo hiểm bắt buộc trách nhiệm dân sự hay không?
+- id: line-85-6
+  intent_id: hist:68d54d5815f73b67
+  question: Không nêu loại phương tiện, có thể xác định một mức phạt duy nhất cho
+    hành vi không có bảo hiểm bắt buộc trách nhiệm dân sự hay không?
+- id: line-70-5
+  intent_id: hist:68d54d5815f73b67
+  question: Không nêu loại phương tiện, có thể xác định một mức phạt duy nhất cho
+    hành vi không có bảo hiểm bắt buộc trách nhiệm dân sự hay không?
+- id: legacy_insurance_penalty_requires_vehicle_type
+  intent_id: hist:1952aa1fa99ff164
+  question: Không nêu loại phương tiện, có thể xác định một mức phạt duy nhất cho
+    hành vi không có bảo hiểm bắt buộc trách nhiệm dân sự hay không?
+- id: line-580-39
+  intent_id: hist:21442bbe6c1e35ad
+  question: Mức phí đang thu hôm nay trên tuyến cao tốc cụ thể tôi sắp đi là bao nhiêu
+    cho từng trạm?
+- id: gqv2_slot_062
+  intent_id: hist:ca2c9e84c96eea19
+  question: Mức phí đang thu hôm nay trên tuyến cao tốc cụ thể tôi sắp đi là bao nhiêu
+    cho từng trạm?
+- id: line-505-34
+  intent_id: hist:21442bbe6c1e35ad
+  question: Mức phí đang thu hôm nay trên tuyến cao tốc cụ thể tôi sắp đi là bao nhiêu
+    cho từng trạm?
+- id: line-385-26
+  intent_id: hist:21442bbe6c1e35ad
+  question: Mức phí đang thu hôm nay trên tuyến cao tốc cụ thể tôi sắp đi là bao nhiêu
+    cho từng trạm?
+- id: gqv2_new_dev_010_road_infrastructure_components
+  intent_id: hist:a723b3eba92b0303
+  question: Theo định nghĩa về kết cấu hạ tầng đường bộ, bến xe, bãi đỗ xe, trạm dừng
+    nghỉ và hành lang an toàn đường bộ có được tính là thành phần của kết cấu hạ tầng
+    đường bộ không?
+- id: line-250-17
+  intent_id: hist:57783e3063556596
+  question: Theo định nghĩa về kết cấu hạ tầng đường bộ, bến xe, bãi đỗ xe, trạm dừng
+    nghỉ và hành lang an toàn đường bộ có được tính là thành phần của kết cấu hạ tầng
+    đường bộ không?
+- id: line-190-13
+  intent_id: hist:57783e3063556596
+  question: Theo định nghĩa về kết cấu hạ tầng đường bộ, bến xe, bãi đỗ xe, trạm dừng
+    nghỉ và hành lang an toàn đường bộ có được tính là thành phần của kết cấu hạ tầng
+    đường bộ không?
+- id: line-63-5
+  intent_id: hist:57783e3063556596
+  question: Theo định nghĩa về kết cấu hạ tầng đường bộ, bến xe, bãi đỗ xe, trạm dừng
+    nghỉ và hành lang an toàn đường bộ có được tính là thành phần của kết cấu hạ tầng
+    đường bộ không?
+- id: gqv2_slot_049
+  intent_id: hist:9a93eb6543af69ac
+  question: Khi phát hiện nguy cơ sự cố trên cao tốc và phải tạm dừng sử dụng tuyến,
+    người quản lý được chậm nhất bao lâu để báo người có thẩm quyền?

@@ -1,0 +1,282 @@
+campaign_id: h1-fresh-locked-holdout-2026-06-27
+review_stage: H1-03
+review_type: independent_structured_intent_adjudication
+reviewer_role: A5c
+reviewer: independent-structured-intent-adjudicator
+reviewed_at: "2026-06-27"
+human_approval: not_applicable
+scope:
+  brief_ids: [H1-B027, H1-B028, H1-B033, H1-B035, H1-B038]
+  inputs:
+    - evals/gold/h1/question-briefs.yaml
+    - evals/gold/h1/brief-intent-review.yaml
+    - evals/gold/dev.yaml
+    - evals/gold/validation.yaml
+    - evals/gold/test.yaml
+    - data/laws/chunks/corpus_v1_chunks.jsonl
+  retrieval_outputs_used: false
+  benchmark_run: false
+  authoring_changes_made: false
+  approval_granted: false
+
+verdict_definitions:
+  distinct: Structured intent differs materially from the cited historical intent and has a plausible separate corpus basis.
+  duplicate: User goal, legal issue, conditions, and requested outcome substantially reproduce an existing intent.
+  needs_revision: Distinctness or corpus scope cannot be established from the brief as written; the brief must be narrowed or bound to concrete authority before authoring.
+
+records:
+  - brief_id: H1-B027
+    nearest_historical_case_id: gqv2_slot_050
+    verdict: needs_revision
+    fingerprint:
+      user_goal:
+        brief: Chọn đúng văn bản xử phạt cho hành vi theo ngày xảy ra.
+        historical: Chọn văn bản xử phạt áp dụng cho hành vi hoàn thành trước hiệu lực nhưng bị phát hiện sau đó.
+        comparison: materially_overlapping
+      legal_issue:
+        brief: Ngày hiệu lực của nghị định xử phạt và hệ quả lựa chọn văn bản.
+        historical: Quy tắc chuyển tiếp chọn nghị định theo thời điểm thực hiện hành vi.
+        comparison: overlapping
+      actor:
+        brief: Người đánh giá một vi phạm giao thông.
+        historical: Người xử lý vi phạm được phát hiện sau thời điểm hành vi kết thúc.
+        comparison: equivalent_for_intent
+      action_object:
+        brief: Áp dụng chế tài cho hành vi xảy ra đầu năm 2025.
+        historical: Áp dụng chế tài cho hành vi xảy ra và kết thúc trước hiệu lực Nghị định 168/2024.
+        comparison: unresolved_due_to_ambiguous_date
+      conditions_exceptions:
+        brief: Hành vi nằm sát mốc chuyển năm, nhưng không nêu ngày cụ thể hoặc phía nào của mốc.
+        historical: Hành vi hoàn thành trước ngày hiệu lực và được phát hiện sau đó.
+        comparison: cannot_establish_distinctness
+      time:
+        brief: Đầu năm 2025.
+        historical: Trước hiệu lực Nghị định 168/2024, phát hiện sau hiệu lực.
+        comparison: ambiguous_overlap
+      requested_outcome:
+        brief: Mốc hiệu lực và hệ quả chọn văn bản.
+        historical: Văn bản phải áp dụng theo thời điểm thực hiện hành vi.
+        comparison: overlapping
+      gold_source:
+        brief: Điều khoản hiệu lực của nghị định xử phạt.
+        historical: ND-168-2024 Điều 54 khoản 1.
+        comparison: same_authority_family
+    corpus_scope:
+      observed_authority:
+        - ND-168-2024::dieu_54::khoan_1::0984
+      assessment: Corpus có quy tắc chuyển tiếp cụ thể, nhưng cụm "đầu năm 2025" không xác định hành vi trước, đúng hay sau mốc 01/01/2025.
+    rationale: >
+      Intent hiện tại có cùng mục tiêu lựa chọn văn bản theo thời điểm hành vi với case lịch sử.
+      Khác biệt dự kiến chỉ có thể được chứng minh nếu brief khóa một ngày/tình huống cụ thể
+      không tái hiện kịch bản "hành vi trước hiệu lực, phát hiện sau". Vì vậy chưa thể kết luận distinct.
+    required_revision: Nêu ngày hành vi cụ thể và xác định rõ câu hỏi chỉ kiểm ngày hiệu lực hay kiểm quy tắc chuyển tiếp; không giữ đồng thời hai outcome đang chồng với case lịch sử.
+    human_approval: pending
+
+  - brief_id: H1-B028
+    nearest_historical_case_id: gqv2_val_tt79_effective_from_2025
+    verdict: distinct
+    fingerprint:
+      user_goal:
+        brief: Biết quy định nào điều chỉnh hồ sơ đăng ký nộp trong giai đoạn chuyển tiếp.
+        historical: Biết ngày Thông tư 79/2024/TT-BCA có hiệu lực.
+        comparison: distinct
+      legal_issue:
+        brief: Hiệu lực theo thời gian đối với hồ sơ đã nộp và khả năng có điều khoản chuyển tiếp.
+        historical: Mốc hiệu lực danh nghĩa của một thông tư.
+        comparison: distinct
+      actor:
+        brief: Chủ xe đã nộp hồ sơ đăng ký.
+        historical: Người hỏi thông tin về văn bản.
+        comparison: distinct_context
+      action_object:
+        brief: Hồ sơ đăng ký xe nộp trước ngày hiệu lực.
+        historical: Bản thân Thông tư 79/2024/TT-BCA.
+        comparison: distinct
+      conditions_exceptions:
+        brief: Văn bản đã ban hành nhưng chưa có hiệu lực; không được giả định có hoặc không có điều khoản chuyển tiếp.
+        historical: Không có tình huống hồ sơ hoặc điều khoản chuyển tiếp.
+        comparison: distinct
+      time:
+        brief: Khoảng giữa ngày ban hành và ngày hiệu lực, cùng trạng thái hồ sơ sau mốc.
+        historical: Chỉ hỏi ngày bắt đầu hiệu lực.
+        comparison: distinct
+      requested_outcome:
+        brief: Nguyên tắc áp dụng cho hồ sơ và yêu cầu kiểm điều khoản chuyển tiếp.
+        historical: Một ngày hiệu lực.
+        comparison: distinct
+      gold_source:
+        brief: Điều khoản hiệu lực và chuyển tiếp của văn bản đăng ký xe, phải được A4 khóa cụ thể.
+        historical: TT-79-2024-BCA Điều 38 khoản 1.
+        comparison: may_share_effective_clause_but_requires_additional_transition_authority
+    corpus_scope:
+      observed_authority:
+        - TT-79-2024-BCA::dieu_38::khoan_1::0314
+      assessment: Corpus hỗ trợ mốc hiệu lực; answerability cuối cùng còn phụ thuộc A4 tìm được điều khoản xử lý hồ sơ chuyển tiếp, nhưng đây là vấn đề source verification chứ không làm intent trùng.
+    rationale: >
+      Case lịch sử chỉ kiểm một fact ngày hiệu lực. Brief mới yêu cầu quyết định trạng thái
+      của hồ sơ đã nộp trước mốc và buộc kiểm điều khoản chuyển tiếp. User goal, condition
+      và requested outcome đều khác có ý nghĩa.
+    authoring_constraint: Không biến câu hỏi trở lại thành câu chỉ hỏi ngày hiệu lực; fail closed nếu corpus không có căn cứ cho trạng thái hồ sơ.
+    human_approval: pending
+
+  - brief_id: H1-B033
+    nearest_historical_case_id: gqv2_val_046_delayed_traffic_rule
+    verdict: needs_revision
+    fingerprint:
+      user_goal:
+        brief: Tránh áp dụng nhầm nghị định hướng dẫn luật cũ sau khi luật mới có hiệu lực.
+        historical: Xác định một khoản của luật mới đã có hiệu lực tại ngày hỏi hay chưa.
+        comparison: distinct_in_principle
+      legal_issue:
+        brief: Hiệu lực tiếp tục và tính tương thích của văn bản hướng dẫn cấp dưới.
+        historical: Hiệu lực bị trì hoãn của một điều khoản luật.
+        comparison: distinct
+      actor:
+        brief: Người áp dụng pháp luật.
+        historical: Người viện dẫn khoản 3 Điều 10.
+        comparison: similar_generic_actor
+      action_object:
+        brief: Một nghị định không được định danh, ban hành theo một luật cũ không được định danh.
+        historical: Khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024.
+        comparison: distinct_but_unbound
+      conditions_exceptions:
+        brief: Luật mới đã có hiệu lực; không giả định nghị định cũ bị bãi bỏ toàn bộ.
+        historical: Luật có hiệu lực chung nhưng khoản cụ thể có mốc hiệu lực riêng.
+        comparison: distinct
+      time:
+        brief: Sau ngày luật mới có hiệu lực.
+        historical: Ngày 01/06/2025 trước mốc hiệu lực riêng 01/01/2026.
+        comparison: distinct
+      requested_outcome:
+        brief: Checklist nhiều căn cứ về tiếp tục hiệu lực, thay thế và chuyển tiếp.
+        historical: Kết luận có/không về hiệu lực của một khoản.
+        comparison: distinct
+      gold_source:
+        brief: Luật mới, nghị định cũ và điều khoản chuyển tiếp chưa được định danh.
+        historical: LAW-TTATGTDB-2024 Điều 88 khoản 1 và khoản 2.
+        comparison: insufficiently_bound
+    corpus_scope:
+      observed_authority:
+        - LAW-TTATGTDB-2024::dieu_88::khoan_1::0618
+        - LAW-TTATGTDB-2024::dieu_88::khoan_2::0619
+      assessment: Corpus có luật và nhiều nghị định, nhưng brief không chỉ ra cặp luật–nghị định hay điều khoản tiếp tục/bãi bỏ cụ thể để chứng minh answerability.
+    rationale: >
+      Intent khái niệm khác case lịch sử, nhưng còn là một câu hỏi phương pháp pháp lý tổng quát.
+      Không thể xác định gold source hoặc kiểm liệu corpus có đủ ba tầng căn cứ nếu không khóa
+      cặp văn bản. Novelty không đủ để cho authoring khi answerability chưa định hình.
+    required_revision: Chỉ định luật mới, nghị định cũ và điều khoản chuyển tiếp/bãi bỏ cần đối chiếu; chuyển requested outcome từ checklist chung sang kết luận có thể source-verify.
+    human_approval: pending
+
+  - brief_id: H1-B035
+    nearest_historical_case_id: gqv2_slot_054
+    verdict: needs_revision
+    fingerprint:
+      user_goal:
+        brief: Biết giấy chứng nhận kiểm định đã cấp còn dùng được bao lâu sau quy trình mới.
+        historical: Biết thời hạn và giấy tờ phải nộp khi khai báo xe hết niên hạn, hư hỏng hoặc bị thải bỏ.
+        comparison: distinct
+      legal_issue:
+        brief: Giá trị chuyển tiếp của giấy kiểm định đã cấp.
+        historical: Nghĩa vụ khai báo và thu hồi đăng ký, biển số.
+        comparison: distinct
+      actor:
+        brief: Chủ xe có giấy chứng nhận kiểm định còn hạn.
+        historical: Chủ xe có xe hết niên hạn, hư hỏng hoặc bị thải bỏ.
+        comparison: distinct_conditions
+      action_object:
+        brief: Giấy chứng nhận kiểm định.
+        historical: Khai báo, chứng nhận đăng ký xe và biển số.
+        comparison: distinct
+      conditions_exceptions:
+        brief: Giấy được cấp trước quy định mới, còn hạn; chưa giới hạn loại xe.
+        historical: Xe thuộc một trong ba trạng thái phải thu hồi.
+        comparison: distinct_but_brief_overbroad
+      time:
+        brief: Sau ngày quy trình kiểm định mới có hiệu lực.
+        historical: Bảy ngày làm việc từ khi xe phát sinh trạng thái thu hồi.
+        comparison: distinct
+      requested_outcome:
+        brief: Có tiếp tục sử dụng giấy đến hết hạn hay không.
+        historical: Thời hạn khai báo và bộ giấy tờ phải nộp.
+        comparison: distinct
+      gold_source:
+        brief: Điều khoản chuyển tiếp của thông tư kiểm định chưa được khóa.
+        historical: TT-79-2024-BCA Điều 6 khoản 6.
+        comparison: distinct_authority
+    corpus_scope:
+      observed_authority:
+        - TT-47-2024-BGTVT::dieu_34::0263
+        - LAW-TTATGTDB-2024::dieu_89::khoan_6::0650
+      broader_contamination_risk:
+        historical_case_id: gqv2_val_tt79_old_registration_forms_until_2025
+        assessment: Existing case already asks whether a pre-effective safety/environment certificate remains valid until the date printed on it.
+      assessment: >
+        TT-47 Điều 34 only preserves inspection papers for vehicles using clean/green/
+        environmentally friendly energy. The brief's generic wording covers all inspection
+        certificates and may collapse into the existing certificate-valid-until-expiry intent.
+    rationale: >
+      It is distinct from the A5b nearest case, but not safe to pass globally. As written it is
+      overbroad relative to TT-47 Article 34 and materially close to an existing certificate
+      transition case elsewhere in the contamination registry.
+    required_revision: Limit the actor/object to the vehicle class expressly covered by TT-47 Article 34 and state why that object is not the safety/environment certificate already tested; otherwise reject as duplicate.
+    human_approval: pending
+
+  - brief_id: H1-B038
+    nearest_historical_case_id: gqv2_new_dev_003_old_license_continues
+    verdict: distinct
+    fingerprint:
+      user_goal:
+        brief: Biết giấy phép cũ tham gia hệ thống điểm thế nào và có phải đổi giấy hay không.
+        historical: Biết giấy phép cũ có phải đổi ngay chỉ vì luật mới có hiệu lực hay không.
+        comparison: materially_extended
+      legal_issue:
+        brief: Phạm vi áp dụng cơ chế 12 điểm đối với giấy phép đã cấp trước mốc hiệu lực, kết hợp quy định chuyển tiếp về giá trị giấy.
+        historical: Giá trị tiếp tục của giấy phép đã cấp trước luật.
+        comparison: distinct_primary_issue
+      actor:
+        brief: Người có giấy phép còn hiệu lực được cấp trước cơ chế điểm.
+        historical: Người có giấy phép được cấp trước ngày luật có hiệu lực.
+        comparison: same_population
+      action_object:
+        brief: Điểm của giấy phép và nghĩa vụ đổi giấy.
+        historical: Chỉ nghĩa vụ đổi/giá trị tiếp tục của giấy phép.
+        comparison: distinct_due_to_points_dimension
+      conditions_exceptions:
+        brief: Giấy phép cũ còn hiệu lực khi cơ chế điểm bắt đầu.
+        historical: Giấy phép được cấp trước luật, không thêm điều kiện về điểm.
+        comparison: distinct
+      time:
+        brief: Trước và sau mốc cơ chế điểm có hiệu lực.
+        historical: Sau ngày luật có hiệu lực.
+        comparison: related_but_not_identical
+      requested_outcome:
+        brief: Kết luận đồng thời về 12 điểm ban đầu và việc có phải đổi giấy.
+        historical: Kết luận không phải đổi ngay và tiếp tục dùng đến hết hạn.
+        comparison: distinct_composite_outcome
+      gold_source:
+        brief: LAW-TTATGTDB-2024 Điều 58 khoản 1 về 12 điểm và Điều 89 khoản 1 về giấy phép cũ.
+        historical: LAW-TTATGTDB-2024 Điều 89 khoản 1.
+        comparison: shares_one_source_but_requires_independent_points_source
+    corpus_scope:
+      observed_authority:
+        - LAW-TTATGTDB-2024::dieu_58::khoan_1::0359
+        - LAW-TTATGTDB-2024::dieu_89::khoan_1::0623
+      assessment: Corpus có căn cứ riêng cho cơ chế 12 điểm và căn cứ chuyển tiếp cho việc tiếp tục sử dụng giấy phép cũ; A4 vẫn phải kiểm việc kết hợp hai căn cứ có cho phép kết luận "tự động" hay không.
+    rationale: >
+      Việc không phải đổi giấy đã có trong historical case, nhưng câu hỏi về giấy phép cũ có
+      nằm trong cơ chế 12 điểm là legal issue và gold source bổ sung có ý nghĩa. Intent mới chỉ
+      được giữ distinct nếu required facts thực sự bao gồm cả Điều 58 và Điều 89, không rút gọn
+      thành câu "có phải đổi ngay".
+    authoring_constraint: Không khẳng định cơ chế cấp điểm là "tự động" nếu A4 không tìm được căn cứ trực tiếp; giữ hai nhánh fact tách biệt và source-verified.
+    human_approval: pending
+
+summary:
+  reviewed: 5
+  distinct: 2
+  duplicate: 0
+  needs_revision: 3
+  distinct_ids: [H1-B028, H1-B038]
+  duplicate_ids: []
+  needs_revision_ids: [H1-B027, H1-B033, H1-B035]
+  gold_owner_action: none
+  next_action: Coordinator may use these technical verdicts for brief selection/revision; Gold Owner approval remains pending.

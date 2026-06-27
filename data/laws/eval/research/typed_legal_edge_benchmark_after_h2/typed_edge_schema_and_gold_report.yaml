@@ -1,0 +1,52 @@
+edge_schema:
+  amends:
+    source: legal_document_or_article
+    target: legal_document_or_article
+    meaning: source modifies target
+  repeals:
+    source: legal_document_or_article
+    target: legal_document_or_article
+    meaning: source repeals target, with exception metadata when present
+  replaces:
+    source: legal_document_or_article
+    target: legal_document_or_article
+    meaning: source replaces target from an effective date
+  implements:
+    source: implementing_document_or_chunk
+    target: implemented_law
+    meaning: source implements or details target law
+  references:
+    source: legal_document_or_chunk
+    target: legal_document_or_chunk
+    meaning: source cites/refers to target
+  exception_to:
+    source: exception_text_or_chunk
+    target: repeal_replace_amend_edge
+    meaning: source qualifies an edge as an exception
+  effective_from:
+    source: legal_document_or_chunk
+    target: date_node
+    meaning: source becomes effective from date
+  effective_to:
+    source: legal_document_or_chunk
+    target: date_node
+    meaning: source remains effective until date
+metrics:
+  edge_precision: 1.0
+  edge_recall: 1.0
+  relation_count: 36
+  predicted_count: 36
+  edge_type_counts:
+    effective_from: 8
+    repeals: 1
+    exception_to: 1
+    replaces: 1
+    references: 16
+    effective_to: 2
+    implements: 7
+  temporal_validity_accuracy: 1.0
+  unsupported_edge_rate: 0.0
+  latency_ms: 0.002499902620911598
+  missing_supporting_citations: []
+  benchmark_kind: seed_gold_self_consistency; use independent reviewer before runtime campaign
+gold_path: evals\gold\p5\typed-legal-edge-gold.yaml

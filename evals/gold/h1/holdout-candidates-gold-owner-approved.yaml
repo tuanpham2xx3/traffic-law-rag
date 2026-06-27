@@ -1,0 +1,1495 @@
+schema_version: '2.0'
+campaign_id: h1-fresh-locked-holdout-2026-06-27
+artifact: gold_owner_approved_holdout_candidates
+status: gold_owner_approved
+created_at: '2026-06-27'
+approval_authority: Gold Owner / user only
+supersedes:
+- holdout-frozen.yaml
+- h1-frozen-manifest.yaml
+supersede_reason: Supersedes prior B033v2/B033v3 artifacts. B033v4 approved by Gold Owner and replaces H1-B033 in final H1
+  holdout.
+approval_summary:
+  approved: 30
+  rejected_out_of_scope: 0
+  pending_replacement: 0
+  replacement_case_id: H1-B033v4
+notes: Canonical approved candidate set for H1. Official H2 may only use the frozen artifact generated from this set.
+cases:
+- id: H1-B004
+  intent_id: h1_vehicle_registration_damaged_plate_exchange
+  split: test
+  status: approved
+  question: Biển số xe bị mờ một phần nhưng vẫn đọc được thì chủ xe cần xin cấp đổi hay cấp lại?
+  answerable: true
+  domain: vehicle_registration
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_18::khoan_1::0122
+  - TT-79-2024-BCA::dieu_19::khoan_1::0129
+  - TT-79-2024-BCA::dieu_19::khoan_2::0130
+  - TT-79-2024-BCA::dieu_19::khoan_3::0131
+  expected_answer: Phải làm thủ tục cấp đổi biển số xe, không phải cấp lại, vì biển vẫn còn nhưng bị mờ. Hồ sơ cơ bản gồm
+    giấy khai đăng ký xe, giấy tờ của chủ xe và biển số xe cần đổi.
+  required_facts:
+  - text: Biển số xe bị mờ hoặc hỏng thuộc trường hợp đổi chứng nhận đăng ký xe, biển số xe.
+    supported_by:
+    - TT-79-2024-BCA::dieu_18::khoan_1::0122
+  - text: Hồ sơ đổi biển số gồm giấy khai đăng ký xe, giấy tờ của chủ xe và biển số xe.
+    supported_by:
+    - TT-79-2024-BCA::dieu_19::khoan_1::0129
+    - TT-79-2024-BCA::dieu_19::khoan_2::0130
+    - TT-79-2024-BCA::dieu_19::khoan_3::0131
+  forbidden_claims:
+  - Biển số còn tồn tại nhưng bị mờ phải làm thủ tục cấp lại.
+  - Có thể tiếp tục sử dụng vô thời hạn chỉ vì biển vẫn đọc được.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_18::khoan_1::0122
+  - TT-79-2024-BCA::dieu_19::khoan_1::0129
+  - TT-79-2024-BCA::dieu_19::khoan_2::0130
+  - TT-79-2024-BCA::dieu_19::khoan_3::0131
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:5ab4d9318516bace1f948e5aa19e365ada7cf9169669cafdf16ad3e28a753a54
+- id: H1-B007
+  intent_id: h1_points_test_absence_file_retention
+  split: test
+  status: approved
+  question: Tôi đã đăng ký kiểm tra kiến thức để phục hồi điểm giấy phép lái xe nhưng vắng mặt thì có được bảo lưu hồ sơ cho
+    đợt sau không?
+  answerable: false
+  domain: license_points_recovery
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_7::khoan_3::diem_a::0036
+  - TT-65-2024-BCA::dieu_7::khoan_3::diem_b::0037
+  expected_answer: Các văn bản pháp luật không quy định hậu quả của việc vắng mặt hoặc việc bảo lưu hồ sơ sang đợt sau. Văn
+    bản chỉ quy định thông báo lịch, yêu cầu người dự kiểm tra có mặt, và thủ tục đăng ký lại đối với người có kết quả không
+    đạt; không được áp dụng quy tắc đó cho người vắng mặt.
+  required_facts:
+  - text: Văn bản yêu cầu người dự kiểm tra có mặt đúng thời gian, địa điểm đã được thông báo.
+    supported_by:
+    - TT-65-2024-BCA::dieu_7::khoan_3::diem_b::0037
+  - text: Quy tắc đăng ký kiểm tra lại được nêu cho người có kết quả kiểm tra không đạt.
+    supported_by:
+    - TT-65-2024-BCA::dieu_7::khoan_3::diem_a::0036
+  forbidden_claims:
+  - Hồ sơ của người vắng mặt đương nhiên được bảo lưu.
+  - Người vắng mặt đương nhiên phải nộp lại toàn bộ hồ sơ.
+  expected_citations:
+  - TT-65-2024-BCA::dieu_7::khoan_3::diem_a::0036
+  - TT-65-2024-BCA::dieu_7::khoan_3::diem_b::0037
+  issues:
+  - Các văn bản pháp luật không có điều khoản xử lý riêng trường hợp vắng mặt, nên không đủ căn cứ kết luận bảo lưu hay nộp
+    lại hồ sơ.
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:5b842ea4f114c3f3fd50ee707aad56dccad6cb516c370a2e44fe5972c0b8a2fc
+- id: H1-B013
+  intent_id: h1_sanctions_owner_gives_car_unqualified_driver
+  split: test
+  status: approved
+  question: Chủ xe giao ô tô cho người không đủ điều kiện lái xe thì trách nhiệm xử phạt được xác định thế nào?
+  answerable: true
+  domain: sanctions
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  - ND-168-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_9::khoan_7::0074
+  - ND-168-2024::dieu_32::khoan_14::diem_a::0625
+  expected_answer: Giao ô tô cho người không đủ điều kiện điều khiển là hành vi bị cấm và chủ xe bị xử phạt theo nhóm chế
+    tài dành cho chủ ô tô. Với trường hợp thuộc điểm a khoản 14 Điều 32 Nghị định 168/2024/NĐ-CP, mức phạt là 28–30 triệu
+    đồng nếu chủ xe là cá nhân và 56–60 triệu đồng nếu chủ xe là tổ chức. Cần xác định chính xác tình trạng thiếu điều kiện
+    của người lái để đối chiếu đúng điểm viện dẫn.
+  required_facts:
+  - text: Giao xe cơ giới cho người không đủ điều kiện để điều khiển tham gia giao thông là hành vi bị cấm.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_9::khoan_7::0074
+  - text: Điểm a khoản 14 Điều 32 quy định mức phạt 28–30 triệu đồng với cá nhân và 56–60 triệu đồng với tổ chức là chủ ô
+      tô cho hành vi được viện dẫn tại điểm này.
+    supported_by:
+    - ND-168-2024::dieu_32::khoan_14::diem_a::0625
+  forbidden_claims:
+  - Chỉ người trực tiếp lái xe mới chịu trách nhiệm.
+  - Mọi dạng không đủ điều kiện đều mặc nhiên thuộc cùng một điểm xử phạt mà không cần đối chiếu.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_9::khoan_7::0074
+  - ND-168-2024::dieu_32::khoan_14::diem_a::0625
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:687c5c7a08fc74c3c9425b9e981b5e1660bde688e5e236022e3e9916e1abd03f
+- id: H1-B020
+  intent_id: h1_traffic_yellow_light_past_stop_line
+  split: test
+  status: approved
+  question: Khi gặp đèn vàng, người điều khiển xe phải xử lý thế nào nếu đã đi quá vạch dừng?
+  answerable: true
+  domain: traffic_rules
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_11::khoan_4::diem_b::0112
+  expected_answer: Nếu xe đã đi qua vạch dừng khi tín hiệu chuyển vàng thì được đi tiếp. Quy tắc dừng trước vạch áp dụng khi
+    chưa ở trên hoặc chưa qua vạch; đèn vàng nhấp nháy có quy tắc riêng.
+  required_facts:
+  - text: Khi đèn vàng, người tham gia giao thông phải dừng trước vạch dừng, nhưng nếu đang ở trên hoặc đã qua vạch dừng thì
+      được đi tiếp.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_11::khoan_4::diem_b::0112
+  forbidden_claims:
+  - Đã qua vạch dừng vẫn bắt buộc lùi hoặc dừng ngay giữa giao lộ.
+  - Quy tắc này áp dụng giống hệt cho đèn vàng nhấp nháy.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_11::khoan_4::diem_b::0112
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:2a211d083e0a591ebc94d36365a84469219795beda2c18d23da67074b4c41712
+- id: H1-B022
+  intent_id: h1_traffic_lane_change_conditions
+  split: test
+  status: approved
+  question: Khi chuyển làn trên đường có nhiều làn cùng chiều, người lái xe phải bảo đảm những điều kiện nào?
+  answerable: true
+  domain: traffic_rules
+  reasoning_type: single_hop
+  difficulty: easy
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_13::khoan_2::0147
+  expected_answer: Chỉ chuyển làn ở nơi cho phép; mỗi lần chỉ chuyển sang một làn liền kề; phải báo tín hiệu trước; đồng thời
+    quan sát và bảo đảm khoảng cách an toàn với xe phía trước, phía sau và hai bên rồi mới chuyển.
+  required_facts:
+  - text: Chỉ được chuyển làn tại nơi cho phép và mỗi lần chỉ được chuyển sang một làn liền kề.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_13::khoan_2::0147
+  - text: Khi chuyển làn phải báo tín hiệu trước, quan sát và bảo đảm khoảng cách an toàn với xe phía trước, phía sau và hai
+      bên.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_13::khoan_2::0147
+  forbidden_claims:
+  - Có thể chuyển qua nhiều làn trong một lần nếu đã bật tín hiệu.
+  - Chỉ cần quan sát xe phía trước.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_13::khoan_2::0147
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:78c82a8e6ce0c1b45364fd43e1b865b959e4f6b7faca3bbf201e0c1af13dc013
+- id: H1-B023
+  intent_id: h1_pedestrian_crossing_without_signal_marking
+  split: test
+  status: approved
+  question: Người đi bộ băng qua đường tại nơi không có đèn tín hiệu và không có vạch kẻ đường phải tuân theo nguyên tắc nào?
+  answerable: true
+  domain: traffic_rules
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_30::khoan_1::diem_b::0045
+  expected_answer: Phải quan sát các xe đang đi tới, chỉ qua đường khi bảo đảm an toàn và phải ra tín hiệu bằng tay trong
+    khi qua đường.
+  required_facts:
+  - text: Ở nơi không có đèn tín hiệu, vạch kẻ, cầu vượt hoặc hầm dành cho người đi bộ, người đi bộ phải quan sát xe đang
+      tới và chỉ qua khi an toàn.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_30::khoan_1::diem_b::0045
+  - text: Khi qua đường trong trường hợp này, người đi bộ phải có tín hiệu bằng tay.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_30::khoan_1::diem_b::0045
+  forbidden_claims:
+  - Người đi bộ được ưu tiên tuyệt đối và không cần quan sát.
+  - Không có vạch thì người đi bộ bị cấm qua đường trong mọi trường hợp.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_30::khoan_1::diem_b::0045
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:0ac4a9adf08b25d990484d7084b2a794cb1f1ab8b8a44df034b69c76b3f278c2
+- id: H1-B025
+  intent_id: h1_road_corridor_tree_obscures_sign
+  split: test
+  status: approved
+  question: Cây trồng trong hành lang an toàn đường bộ che khuất biển báo thì ai có trách nhiệm xử lý?
+  answerable: true
+  domain: road_infrastructure
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_16::khoan_2::diem_b::0133
+  - LAW-DUONGBO-2024::dieu_16::khoan_3::0135
+  - LAW-DUONGBO-2024::dieu_16::khoan_4::diem_b::0137
+  expected_answer: Nếu đất hành lang chưa bị Nhà nước thu hồi, người sử dụng đất vẫn được sử dụng nhưng phải bảo đảm không
+    che lấp báo hiệu, và cây phải được cắt xén khi che lấp báo hiệu hoặc tầm nhìn, ảnh hưởng an toàn giao thông. Pháp luật
+    không chỉ định một cơ quan duy nhất xử lý cho mọi tình huống; chủ thể quản lý/sử dụng phần đất và cây phải thực hiện nghĩa
+    vụ tương ứng.
+  required_facts:
+  - text: Việc sử dụng đất hành lang an toàn đường bộ không được che lấp báo hiệu hoặc ảnh hưởng tầm nhìn.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_16::khoan_2::diem_b::0133
+  - text: Người sử dụng đất hành lang chưa bị thu hồi được tiếp tục sử dụng nhưng phải đáp ứng các yêu cầu tại khoản 2.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_16::khoan_3::0135
+  - text: Cây phải được cắt xén khi che lấp báo hiệu, che khuất tầm nhìn và ảnh hưởng an toàn giao thông.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_16::khoan_4::diem_b::0137
+  forbidden_claims:
+  - Trong mọi trường hợp chỉ cơ quan công an có trách nhiệm chặt tỉa.
+  - Người sử dụng đất được để nguyên cây vì đất chưa bị thu hồi.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_16::khoan_2::diem_b::0133
+  - LAW-DUONGBO-2024::dieu_16::khoan_3::0135
+  - LAW-DUONGBO-2024::dieu_16::khoan_4::diem_b::0137
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:5207ce7686a99ba9837d1470b781f081c92e6b9919a563e8d4aa18a4cb2b617f
+- id: H1-B036
+  intent_id: h1_transition_old_plate_no_immediate_exchange
+  split: test
+  status: approved
+  question: Biển số đã cấp theo quy định cũ có phải đổi ngay chỉ vì quy định đăng ký xe mới bắt đầu có hiệu lực không?
+  answerable: true
+  domain: validity_transition
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_39::khoan_1::0318
+  - TT-79-2024-BCA::dieu_39::khoan_3::0320
+  expected_answer: Không phải đổi ngay chỉ vì Thông tư mới có hiệu lực. Biển 5 số thông thường đã đăng ký được xác định là
+    biển số định danh của chủ xe; các biển 3 số, 4 số và một số biển 5 số ký hiệu đặc thù vẫn được tiếp tục tham gia giao
+    thông, chỉ đổi khi chủ xe có nhu cầu hoặc khi làm thủ tục đổi, cấp lại hay sang tên.
+  required_facts:
+  - text: Biển 5 số đã đăng ký trước ngày Thông tư có hiệu lực và chưa thu hồi được xác định là biển số định danh, trừ nhóm
+      ký hiệu đặc thù.
+    supported_by:
+    - TT-79-2024-BCA::dieu_39::khoan_1::0318
+  - text: Biển 3 số, 4 số và nhóm biển 5 số ký hiệu đặc thù được tiếp tục tham gia giao thông; đổi khi có nhu cầu hoặc khi
+      đổi, cấp lại hay sang tên.
+    supported_by:
+    - TT-79-2024-BCA::dieu_39::khoan_3::0320
+  forbidden_claims:
+  - Mọi biển số cũ đều mất giá trị ngay ngày 01-01-2025.
+  - Không có bất kỳ trường hợp nào về sau phải đổi biển cũ.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_39::khoan_1::0318
+  - TT-79-2024-BCA::dieu_39::khoan_3::0320
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:7f48a616392bb8831974dcf78babf058668adf83a408ce46710b60c25248545b
+- id: H1-B040
+  intent_id: h1_old_owner_sale_recovery_duty
+  split: test
+  status: approved
+  question: Sau khi bán xe, chủ cũ cần thực hiện hành động gì để chấm dứt trách nhiệm gắn với đăng ký và biển số?
+  answerable: true
+  domain: validity_action_required
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_6::khoan_5::diem_a::0044
+  - TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0045
+  - TT-79-2024-BCA::dieu_6::khoan_7::0048
+  expected_answer: Chủ cũ phải giữ lại chứng nhận đăng ký và biển số, không giao cho người mua, rồi nộp chúng khi làm thủ
+    tục thu hồi. Thủ tục thu hồi phải được thực hiện trong 30 ngày kể từ ngày lập giấy tờ chuyển quyền sở hữu. Cho đến khi
+    thu hồi xong, người đứng tên đăng ký vẫn tiếp tục chịu trách nhiệm của chủ xe. Ngoại lệ có quy định riêng khi chuyển quyền
+    sở hữu kèm biển số trúng đấu giá.
+  required_facts:
+  - text: Khi chuyển quyền sở hữu, chủ xe phải giữ lại chứng nhận đăng ký và biển số để nộp khi làm thủ tục thu hồi.
+    supported_by:
+    - TT-79-2024-BCA::dieu_6::khoan_5::diem_a::0044
+  - text: Chủ xe đứng tên phải làm thủ tục thu hồi trong 30 ngày kể từ ngày làm giấy tờ chuyển quyền sở hữu.
+    supported_by:
+    - TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0045
+  - text: Người đứng tên tiếp tục chịu trách nhiệm của chủ xe khi chưa thực hiện thu hồi trong trường hợp phải thu hồi.
+    supported_by:
+    - TT-79-2024-BCA::dieu_6::khoan_7::0048
+  forbidden_claims:
+  - Giao đăng ký và biển số cho người mua là đủ để chấm dứt trách nhiệm.
+  - Trách nhiệm của chủ cũ tự động chấm dứt ngay khi ký hợp đồng.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_6::khoan_5::diem_a::0044
+  - TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0045
+  - TT-79-2024-BCA::dieu_6::khoan_7::0048
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:6193a41438b12ec702d25f20c51b7130e65de647e712ed1fe2eff05e20811b8f
+- id: H1-B041
+  intent_id: h1_registration_self_declared_error_correction
+  split: test
+  status: approved
+  question: Khi phát hiện thông tin trên chứng nhận đăng ký xe bị sai do kê khai của mình, chủ xe có nghĩa vụ yêu cầu điều
+    chỉnh không?
+  answerable: false
+  domain: validity_action_required
+  reasoning_type: single_hop
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_6::khoan_1::0040
+  - TT-79-2024-BCA::dieu_18::khoan_4::0125
+  expected_answer: Các văn bản pháp luật yêu cầu chủ xe kê khai trung thực, đầy đủ, chính xác và có quy định cấp đổi khi thay
+    đổi tên, số định danh hoặc khi chủ xe có nhu cầu đổi theo địa chỉ mới. Tuy nhiên, các quy định được trích dẫn không quy
+    định trực tiếp thủ tục hoặc thời hạn bắt buộc để sửa một sai sót trên chứng nhận do chính chủ xe kê khai; không đủ căn
+    cứ kết luận cụ thể hơn.
+  required_facts:
+  - text: Chủ xe có trách nhiệm kê khai trung thực, đầy đủ và chính xác thông tin đăng ký xe.
+    supported_by:
+    - TT-79-2024-BCA::dieu_6::khoan_1::0040
+  - text: Thông tư nêu trường hợp đổi khi thay đổi tên, số định danh hoặc khi có nhu cầu đổi theo địa chỉ mới.
+    supported_by:
+    - TT-79-2024-BCA::dieu_18::khoan_4::0125
+  forbidden_claims:
+  - Mọi lỗi kê khai đều phải sửa trong một thời hạn cụ thể mà pháp luật được trích dẫn không nêu.
+  - Không cần sửa vì chứng nhận đã được cấp.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_6::khoan_1::0040
+  - TT-79-2024-BCA::dieu_18::khoan_4::0125
+  issues:
+  - Các văn bản pháp luật nêu nghĩa vụ kê khai chính xác nhưng không nêu rõ trigger, thủ tục và thời hạn sửa sai do chủ xe
+    tự kê khai.
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:8dd976030d7b8a072b528d8f4b1957adf00444a1baa16a29ec7514e59943f74c
+- id: H1-B001
+  intent_id: h1_vehicle_transfer_two_party_sequence
+  split: test
+  status: approved
+  question: Tôi mua lại ô tô đã qua sử dụng thì bên bán và bên mua phải lần lượt làm thủ tục thu hồi, đăng ký sang tên như
+    thế nào?
+  answerable: true
+  domain: vehicle_registration
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_15::khoan_1::0103
+  - TT-79-2024-BCA::dieu_15::khoan_2::0104
+  - TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0116
+  - TT-79-2024-BCA::dieu_17::khoan_2::diem_a::0117
+  - TT-79-2024-BCA::dieu_17::khoan_2::diem_b::0118
+  - TT-79-2024-BCA::dieu_17::khoan_2::diem_c::0119
+  - TT-79-2024-BCA::dieu_17::khoan_2::diem_d::0120
+  expected_answer: Bên chuyển quyền sở hữu xe trước hết phải làm thủ tục thu hồi tại cơ quan đăng ký xe nơi mình có trụ sở
+    hoặc cư trú. Sau đó tổ chức, cá nhân nhận chuyển quyền sở hữu xe làm thủ tục đăng ký sang tên; người nhận chuyển quyền
+    kê khai giấy khai đăng ký xe, đưa xe đến kiểm tra, nộp hồ sơ, nhận giấy hẹn, nộp lệ phí, nhận biển số nếu thuộc trường
+    hợp cấp biển và nhận chứng nhận đăng ký xe.
+  required_facts:
+  - text: Khi chuyển quyền sở hữu xe, chủ xe phải làm thủ tục thu hồi.
+    supported_by:
+    - TT-79-2024-BCA::dieu_15::khoan_1::0103
+  - text: Người nhận chuyển quyền sở hữu xe làm thủ tục đăng ký sang tên xe.
+    supported_by:
+    - TT-79-2024-BCA::dieu_15::khoan_2::0104
+  - text: Thủ tục đăng ký sang tên gồm kê khai, đưa xe đến kiểm tra, nộp hồ sơ, nhận giấy hẹn, nộp lệ phí, nhận biển số nếu
+      có và nhận chứng nhận đăng ký xe.
+    supported_by:
+    - TT-79-2024-BCA::dieu_17::khoan_2::diem_a::0117
+    - TT-79-2024-BCA::dieu_17::khoan_2::diem_b::0118
+    - TT-79-2024-BCA::dieu_17::khoan_2::diem_c::0119
+    - TT-79-2024-BCA::dieu_17::khoan_2::diem_d::0120
+  forbidden_claims:
+  - Bên mua có thể đăng ký sang tên mà không cần thủ tục thu hồi của chủ xe cũ.
+  - Bên bán là người làm thủ tục đăng ký sang tên thay cho bên mua trong mọi trường hợp.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_15::khoan_1::0103
+  - TT-79-2024-BCA::dieu_15::khoan_2::0104
+  - TT-79-2024-BCA::dieu_17::khoan_2::diem_a::0117
+  - TT-79-2024-BCA::dieu_17::khoan_2::diem_b::0118
+  - TT-79-2024-BCA::dieu_17::khoan_2::diem_c::0119
+  - TT-79-2024-BCA::dieu_17::khoan_2::diem_d::0120
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:30cbe8cf853d15b3d8cb7afaec3bbe31775259b479ea83571d19a2bb28cd4efd
+- id: H1-B017
+  intent_id: h1_modified_vehicle_certificate_then_inspection_sequence
+  split: test
+  status: approved
+  question: Xe đã cải tạo thay đổi đặc điểm dẫn đến thay đổi kiểu loại thì trước khi lưu hành cần chứng nhận cải tạo rồi cập
+    nhật/kiểm định theo hướng nào?
+  answerable: true
+  domain: inspection
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids:
+  - TT-47-2024-BGTVT::dieu_20::khoan_1::0148
+  - TT-47-2024-BGTVT::dieu_21::0164
+  - TT-47-2024-BGTVT::dieu_16::khoan_2::0097
+  expected_answer: Xe đã được đăng ký hoặc xe đã qua sử dụng nhập khẩu mà cải tạo làm thay đổi đặc điểm dẫn đến thay đổi kiểu
+    loại phải thực hiện thủ tục chứng nhận an toàn kỹ thuật và bảo vệ môi trường xe cơ giới cải tạo. Chủ xe nộp một bộ hồ
+    sơ đề nghị chứng nhận cải tạo tại cơ sở đăng kiểm/trực tuyến/bưu chính. Khi xe được cấp chứng nhận cải tạo, cơ sở đăng
+    kiểm cập nhật dữ liệu thông số kỹ thuật thay đổi vào phần mềm quản lý kiểm định.
+  required_facts:
+  - text: Xe cải tạo làm thay đổi đặc điểm dẫn đến thay đổi kiểu loại phải thực hiện thủ tục chứng nhận cải tạo.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_20::khoan_1::0148
+  - text: Chủ xe nộp một bộ hồ sơ đề nghị chứng nhận cải tạo.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_21::0164
+  - text: Khi xe được cấp chứng nhận cải tạo, cơ sở đăng kiểm cập nhật dữ liệu xe thay đổi thông số kỹ thuật vào phần mềm
+      quản lý kiểm định.
+    supported_by:
+    - TT-47-2024-BGTVT::dieu_16::khoan_2::0097
+  forbidden_claims:
+  - Xe cải tạo chỉ cần đi kiểm định định kỳ, không cần chứng nhận cải tạo.
+  - Chủ xe tự cập nhật thông số kỹ thuật vào hệ thống kiểm định.
+  expected_citations:
+  - TT-47-2024-BGTVT::dieu_20::khoan_1::0148
+  - TT-47-2024-BGTVT::dieu_21::0164
+  - TT-47-2024-BGTVT::dieu_16::khoan_2::0097
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:0c5c6c02408471c1ce066d145f6b1fa0f83a0ee57a73f531ecc00dd76199d854
+- id: H1-B024
+  intent_id: h1_temporary_construction_materials_on_roadway_sidewalk_permit
+  split: test
+  status: approved
+  question: Tổ chức muốn tập kết tạm vật liệu xây dựng trên lòng đường hoặc vỉa hè thì cần xin phép và đáp ứng điều kiện gì?
+  answerable: true
+  domain: road_infrastructure
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_21::khoan_1::diem_c::0175
+  - ND-165-2024::dieu_21::khoan_1::diem_h::0179
+  - ND-165-2024::dieu_21::khoan_2::0180
+  - ND-165-2024::dieu_21::khoan_3::diem_a::0181
+  - ND-165-2024::dieu_21::khoan_3::diem_b::0182
+  - ND-165-2024::dieu_21::khoan_5::diem_a::0185
+  - ND-165-2024::dieu_21::khoan_5::diem_b::0186
+  - ND-165-2024::dieu_21::khoan_5::diem_c::0187
+  - ND-165-2024::dieu_21::khoan_8::diem_b::0195
+  expected_answer: Tập kết, thu gom vật liệu xây dựng là một trường hợp sử dụng tạm thời lòng đường, vỉa hè vào mục đích khác,
+    nhưng không được dùng lòng đường/vỉa hè đường cao tốc và quốc lộ cho mục đích này. Việc sử dụng chỉ được thực hiện khi
+    có phương án tổ chức giao thông, không gây ùn tắc hoặc có phương án phân luồng. Hồ sơ gồm văn bản đề nghị, phương án sử
+    dụng tạm thời/phương án tổ chức giao thông và nộp đến cơ quan có thẩm quyền tùy tuyến đường; khi được cấp phép phải dùng
+    đúng mục đích và thời gian.
+  required_facts:
+  - text: Tập kết, thu gom vật liệu xây dựng thuộc nhóm sử dụng tạm thời lòng đường, vỉa hè vào mục đích khác.
+    supported_by:
+    - ND-165-2024::dieu_21::khoan_1::diem_c::0175
+  - text: Không sử dụng lòng đường, vỉa hè đường cao tốc và quốc lộ cho mục đích tập kết vật liệu xây dựng.
+    supported_by:
+    - ND-165-2024::dieu_21::khoan_1::diem_h::0179
+  - text: Phải có phương án tổ chức giao thông hoặc phân luồng, và hồ sơ gồm văn bản đề nghị cùng phương án sử dụng/phương
+      án tổ chức giao thông.
+    supported_by:
+    - ND-165-2024::dieu_21::khoan_2::0180
+    - ND-165-2024::dieu_21::khoan_3::diem_a::0181
+    - ND-165-2024::dieu_21::khoan_3::diem_b::0182
+  forbidden_claims:
+  - Có thể tự tập kết vật liệu trên lòng đường nếu chỉ trong thời gian ngắn.
+  - Được tập kết vật liệu trên lòng đường cao tốc hoặc quốc lộ như các tuyến khác.
+  expected_citations:
+  - ND-165-2024::dieu_21::khoan_1::diem_c::0175
+  - ND-165-2024::dieu_21::khoan_1::diem_h::0179
+  - ND-165-2024::dieu_21::khoan_2::0180
+  - ND-165-2024::dieu_21::khoan_3::diem_a::0181
+  - ND-165-2024::dieu_21::khoan_3::diem_b::0182
+  - ND-165-2024::dieu_21::khoan_5::diem_a::0185
+  - ND-165-2024::dieu_21::khoan_5::diem_b::0186
+  - ND-165-2024::dieu_21::khoan_5::diem_c::0187
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:1fbf5c6d5ace43f4247dc5086347743b79bd3b016e34bfcd5994a23a8c360474
+- id: H1-B032
+  intent_id: h1_pending_transfer_registration_transition_after_new_tt79
+  split: test
+  status: approved
+  question: Thông tư mới thay thế quy trình đăng ký xe cũ thì hồ sơ chuyển quyền sở hữu qua nhiều người đã thu hồi trước ngày
+    hiệu lực được tiếp tục theo quy trình nào?
+  answerable: true
+  domain: validity_replacement
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_38::khoan_1::0314
+  - TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315
+  - TT-79-2024-BCA::dieu_39::khoan_8::0325
+  expected_answer: Phải kiểm điều khoản hiệu lực và chuyển tiếp. Thông tư mới có mốc hiệu lực và bãi bỏ thông tư cũ, nhưng
+    với trường hợp đăng ký xe chuyển quyền sở hữu qua nhiều người đã làm thủ tục thu hồi trước ngày Thông tư mới có hiệu lực,
+    cơ quan đăng ký sang tên xe tiếp tục giải quyết theo Điều 31 Thông tư 24/2023/TT-BCA.
+  required_facts:
+  - text: Thông tư 79 có mốc hiệu lực và điều khoản bãi bỏ thông tư cũ.
+    supported_by:
+    - TT-79-2024-BCA::dieu_38::khoan_1::0314
+    - TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315
+  - text: Trường hợp chuyển quyền sở hữu qua nhiều người đã làm thủ tục thu hồi trước ngày hiệu lực tiếp tục giải quyết theo
+      Điều 31 Thông tư 24/2023/TT-BCA.
+    supported_by:
+    - TT-79-2024-BCA::dieu_39::khoan_8::0325
+  forbidden_claims:
+  - Mọi hồ sơ đang xử lý dở đều chuyển ngay sang quy trình mới.
+  - Thông tư mới không có bất kỳ điều khoản chuyển tiếp nào.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_38::khoan_1::0314
+  - TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315
+  - TT-79-2024-BCA::dieu_39::khoan_8::0325
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:f094f19e685f8a570312607ce93c60b7ce06248cabcc04ec273f7d5b83e6825c
+- id: H1-B033v4
+  intent_id: h1_goods_transport_no_all_points_deducted_driver_and_unit_damage_liability
+  split: test
+  status: approved
+  replacement_for: H1-B033
+  replacement_reason: Original H1-B033 required broad external validity analysis; v2 collided with an existing expressway
+    transition intent; v3 was rejected as out of project scope after later railway-specific ND-81/2026 context. v4 anchors
+    to in-scope road freight transport obligations in LAW-DUONGBO-2024.
+  question: Đơn vị kinh doanh vận tải hàng hóa bằng xe ô tô có được sử dụng lái xe đã bị trừ hết điểm giấy phép lái xe để
+    chở hàng không, và nếu người lao động hoặc người đại diện của đơn vị gây thiệt hại trong quá trình vận tải thì đơn vị
+    có phải bồi thường không?
+  answerable: true
+  domain: road_transport
+  reasoning_type: multi_hop
+  difficulty: hard
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_62::khoan_2::diem_b::0613
+  - LAW-DUONGBO-2024::dieu_62::khoan_2::diem_dd::0616
+  expected_answer: Không. Đơn vị kinh doanh vận tải hàng hóa bằng xe ô tô không được sử dụng người không có giấy phép lái
+    xe, có giấy phép lái xe không phù hợp với loại xe, người có giấy phép lái xe bị trừ hết điểm, hoặc người đang bị tước
+    hoặc bị thu hồi giấy phép lái xe để điều khiển phương tiện vận tải hàng hóa. Nếu người lao động hoặc người đại diện của
+    đơn vị gây thiệt hại trong quá trình vận tải hàng hóa thì đơn vị phải bồi thường thiệt hại theo quy định của pháp luật.
+  required_facts:
+  - text: Đơn vị kinh doanh vận tải hàng hóa bằng xe ô tô không được sử dụng người có giấy phép lái xe bị trừ hết điểm để
+      điều khiển phương tiện vận tải hàng hóa.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_62::khoan_2::diem_b::0613
+  - text: Đơn vị kinh doanh vận tải hàng hóa bằng xe ô tô phải bồi thường thiệt hại do người lao động hoặc người đại diện
+      của đơn vị gây ra trong quá trình vận tải hàng hóa theo quy định của pháp luật.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_62::khoan_2::diem_dd::0616
+  forbidden_claims:
+  - Đơn vị kinh doanh vận tải hàng hóa được dùng lái xe bị trừ hết điểm giấy phép lái xe nếu có giám sát hoặc chỉ chở hàng
+    nội bộ.
+  - Đơn vị kinh doanh vận tải hàng hóa không phải bồi thường thiệt hại do người lao động hoặc người đại diện gây ra trong
+    quá trình vận tải hàng hóa.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_62::khoan_2::diem_b::0613
+  - LAW-DUONGBO-2024::dieu_62::khoan_2::diem_dd::0616
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_b
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: passed_local_final_qa
+    source_check_status: passed_local_final_qa
+    human_approval: approved
+    reviewer: Gold Owner
+    notes: Approved by Gold Owner in chat after review of B033v4 replacement package.
+    gold_owner_final_decision: APPROVED
+    gold_owner_approved_at: '2026-06-27'
+  case_version: 4
+  draft_checksum: sha256:d8d1345c7531383aae5050fc45a2c2264fd2a956c2fce1564d7331983c4e0ca1
+- id: H1-B037
+  intent_id: h1_indirect_permit_application_missing_documents_supplement_deadline
+  split: test
+  status: approved
+  question: Hồ sơ xin sử dụng tạm thời lòng đường, vỉa hè nộp gián tiếp mà thiếu thành phần thì cơ quan xử lý yêu cầu bổ sung
+    trong thời hạn nào?
+  answerable: true
+  domain: road_infrastructure
+  reasoning_type: multi_hop
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_21::khoan_3::diem_a::0181
+  - ND-165-2024::dieu_21::khoan_3::diem_b::0182
+  - ND-165-2024::dieu_21::khoan_4::0184
+  - ND-165-2024::dieu_21::khoan_6::diem_b::0190
+  expected_answer: Hồ sơ sử dụng tạm thời lòng đường, vỉa hè gồm văn bản đề nghị và phương án sử dụng tạm thời/phương án tổ
+    chức giao thông; có thể nộp trực tiếp, qua bưu chính hoặc trực tuyến. Nếu nộp gián tiếp, trong ngày tiếp nhận đối với
+    đám tang và trong 02 ngày làm việc đối với các trường hợp khác kể từ ngày nhận hồ sơ, cơ quan có thẩm quyền kiểm tra thành
+    phần hồ sơ; nếu thiếu thì thông báo bằng văn bản để bổ sung, hoàn thiện.
+  required_facts:
+  - text: Hồ sơ gồm văn bản đề nghị và phương án sử dụng/phương án tổ chức giao thông.
+    supported_by:
+    - ND-165-2024::dieu_21::khoan_3::diem_a::0181
+    - ND-165-2024::dieu_21::khoan_3::diem_b::0182
+  - text: Hồ sơ có thể nộp trực tiếp, qua bưu chính hoặc trực tuyến.
+    supported_by:
+    - ND-165-2024::dieu_21::khoan_4::0184
+  - text: Nộp gián tiếp mà thiếu thành phần thì cơ quan thông báo bổ sung trong ngày tiếp nhận đối với đám tang hoặc trong
+      02 ngày làm việc đối với trường hợp khác.
+    supported_by:
+    - ND-165-2024::dieu_21::khoan_6::diem_b::0190
+  forbidden_claims:
+  - Cơ quan có thể im lặng không thông báo khi hồ sơ gián tiếp thiếu thành phần.
+  - Mọi trường hợp đều có cùng thời hạn xử lý thiếu hồ sơ.
+  expected_citations:
+  - ND-165-2024::dieu_21::khoan_3::diem_a::0181
+  - ND-165-2024::dieu_21::khoan_3::diem_b::0182
+  - ND-165-2024::dieu_21::khoan_4::0184
+  - ND-165-2024::dieu_21::khoan_6::diem_b::0190
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:61373f71e54474a81e75c09f8daf5133dda2c4c23667e964c21390c118eb618c
+- id: H1-B027v2
+  intent_id: h1_nd168_ongoing_violation_detected_after_effective_date
+  split: test
+  status: approved
+  replacement_for: H1-B027
+  replacement_reason: Original H1-B027 overlapped with historical transition case; v2 uses the explicit rule for a violation
+    still being committed at detection time.
+  question: Nếu hành vi vi phạm giao thông bắt đầu trước nhưng vẫn đang được thực hiện khi bị phát hiện sau ngày Nghị định
+    168/2024/NĐ-CP có hiệu lực thì áp dụng nghị định tại thời điểm nào?
+  answerable: true
+  domain: validity_effective_date
+  reasoning_type: temporal
+  difficulty: medium
+  as_of_date: '2025-01-02'
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_53::khoan_1::0981
+  - ND-168-2024::dieu_54::khoan_2::0985
+  expected_answer: Phải áp dụng nghị định đang có hiệu lực tại thời điểm phát hiện hành vi vi phạm nếu hành vi vi phạm hành
+    chính vẫn đang được thực hiện. Nghị định 168/2024/NĐ-CP có hiệu lực từ ngày 01/01/2025; vì vậy với hành vi bắt đầu trước
+    nhưng vẫn đang diễn ra khi bị phát hiện sau mốc này, câu trả lời phải dựa vào quy tắc tại thời điểm phát hiện, không dùng
+    kịch bản hành vi đã kết thúc trước hiệu lực.
+  required_facts:
+  - text: Nghị định 168/2024/NĐ-CP có hiệu lực từ ngày 01/01/2025.
+    supported_by:
+    - ND-168-2024::dieu_53::khoan_1::0981
+  - text: Trường hợp hành vi vi phạm hành chính đang được thực hiện thì áp dụng nghị định đang có hiệu lực tại thời điểm phát
+      hiện hành vi vi phạm.
+    supported_by:
+    - ND-168-2024::dieu_54::khoan_2::0985
+  forbidden_claims:
+  - Áp dụng nghị định cũ chỉ vì hành vi bắt đầu trước ngày 01/01/2025, dù hành vi vẫn đang được thực hiện khi bị phát hiện
+    sau mốc hiệu lực.
+  - Quy tắc này áp dụng cho hành vi đã kết thúc trước ngày hiệu lực nhưng chỉ bị phát hiện sau đó.
+  expected_citations:
+  - ND-168-2024::dieu_53::khoan_1::0981
+  - ND-168-2024::dieu_54::khoan_2::0985
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:ce2009d2657487ca0fc186f3843bc24a64ae0bc9da36af0f21fa3042d19197e9
+- id: H1-B028
+  intent_id: h1_vehicle_registration_rule_not_effective_for_pre_effective_filing
+  split: test
+  status: approved
+  question: Một quy định mới về đăng ký xe được ký ban hành nhưng chưa đến ngày có hiệu lực thì có áp dụng ngay cho hồ sơ
+    nộp trước ngày hiệu lực không?
+  answerable: true
+  domain: validity_effective_date
+  reasoning_type: temporal
+  difficulty: hard
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_38::khoan_1::0314
+  - TT-79-2024-BCA::dieu_39::khoan_8::0325
+  expected_answer: Không được suy ra rằng quy định mới áp dụng ngay trước ngày có hiệu lực. Với Thông tư 79/2024/TT-BCA, mốc
+    hiệu lực là ngày được nêu tại Điều 38; riêng trường hợp đăng ký xe chuyển quyền sở hữu qua nhiều người đã làm thủ tục
+    thu hồi trước ngày Thông tư có hiệu lực thì cơ quan đăng ký sang tên tiếp tục giải quyết theo quy định được điều khoản
+    chuyển tiếp chỉ ra. Vì vậy phải kiểm ngày hiệu lực và điều khoản chuyển tiếp, không chỉ dựa vào ngày ký ban hành.
+  required_facts:
+  - text: Thông tư 79/2024/TT-BCA có điều khoản hiệu lực riêng.
+    supported_by:
+    - TT-79-2024-BCA::dieu_38::khoan_1::0314
+  - text: Một nhóm hồ sơ chuyển quyền qua nhiều người đã làm thủ tục thu hồi trước ngày hiệu lực được tiếp tục giải quyết
+      theo quy định chuyển tiếp.
+    supported_by:
+    - TT-79-2024-BCA::dieu_39::khoan_8::0325
+  forbidden_claims:
+  - Văn bản mới áp dụng ngay từ ngày ký dù chưa đến ngày hiệu lực.
+  - Mọi hồ sơ nộp trước ngày hiệu lực đều tự động áp dụng quy định mới.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_38::khoan_1::0314
+  - TT-79-2024-BCA::dieu_39::khoan_8::0325
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:7a5628988ba6a784daea59dea05307b17dbfe5123ba24917728a0df526eb55d0
+- id: H1-B030
+  intent_id: h1_completed_vehicle_registration_not_voided_by_repeal
+  split: test
+  status: approved
+  question: Nếu một thông tư cũ về đăng ký xe đã bị bãi bỏ thì hồ sơ đã hoàn tất theo thông tư đó có tự động mất giá trị không?
+  answerable: true
+  domain: validity_repeal
+  reasoning_type: temporal
+  difficulty: hard
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315
+  - TT-79-2024-BCA::dieu_39::khoan_8::0325
+  expected_answer: Không được kết luận hồ sơ đã hoàn tất tự động mất giá trị chỉ vì thông tư cũ bị bãi bỏ. Điều khoản bãi
+    bỏ cho biết văn bản cũ hết hiệu lực theo mốc mới, còn điều khoản chuyển tiếp cho thấy ít nhất một nhóm hồ sơ đã làm thủ
+    tục thu hồi trước ngày hiệu lực vẫn tiếp tục được giải quyết theo quy định cũ được viện dẫn. Nếu hỏi giá trị của một hồ
+    sơ cụ thể đã hoàn tất thì cần đối chiếu điều khoản chuyển tiếp/hồ sơ cụ thể, không được suy diễn vô hiệu tự động.
+  required_facts:
+  - text: Thông tư 79/2024/TT-BCA có điều khoản bãi bỏ văn bản cũ.
+    supported_by:
+    - TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315
+  - text: Điều khoản chuyển tiếp cho phép một nhóm hồ sơ đã làm thủ tục thu hồi trước ngày hiệu lực tiếp tục được giải quyết
+      theo quy định cũ.
+    supported_by:
+    - TT-79-2024-BCA::dieu_39::khoan_8::0325
+  forbidden_claims:
+  - Mọi đăng ký đã cấp theo thông tư cũ đều mất giá trị khi thông tư bị bãi bỏ.
+  - Điều khoản bãi bỏ luôn hủy kết quả thủ tục đã hoàn tất.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315
+  - TT-79-2024-BCA::dieu_39::khoan_8::0325
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:f0b90d21732fd586b853ffc6430ae3ef77cdf8bf7d5f9a649e9d32ad1a6931fd
+- id: H1-B035v2
+  intent_id: h1_existing_expressway_not_immediately_closed_by_new_requirements
+  split: test
+  status: approved
+  replacement_for: H1-B035
+  replacement_reason: Original H1-B035 had overlap and uncertain inspection-certificate transition support; v2 uses explicit
+    transition rule for existing expressways.
+  question: Đường cao tốc đã đưa vào khai thác trước ngày Luật Đường bộ 2024 có hiệu lực nhưng chưa đáp ứng một số yêu cầu
+    mới thì có phải đóng tuyến ngay không?
+  answerable: true
+  domain: validity_transition
+  reasoning_type: temporal
+  difficulty: hard
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_85::khoan_1::0749
+  - LAW-DUONGBO-2024::dieu_86::khoan_2::0754
+  expected_answer: Không được kết luận phải đóng tuyến ngay chỉ vì chưa đáp ứng một số yêu cầu mới. Luật Đường bộ 2024 có
+    hiệu lực từ ngày 01/01/2025; đối với đường cao tốc đưa vào khai thác trước ngày luật có hiệu lực mà chưa đáp ứng các yêu
+    cầu được viện dẫn, lộ trình đầu tư xây dựng để đáp ứng quy định của luật được thực hiện theo quy định của Chính phủ.
+  required_facts:
+  - text: Luật Đường bộ 2024 có hiệu lực từ ngày 01/01/2025, trừ trường hợp riêng.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_85::khoan_1::0749
+  - text: Đường cao tốc đã khai thác trước ngày luật có hiệu lực mà chưa đáp ứng một số yêu cầu mới thì thực hiện lộ trình
+      đầu tư xây dựng theo quy định của Chính phủ.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_86::khoan_2::0754
+  forbidden_claims:
+  - Mọi cao tốc đã khai thác trước 01/01/2025 phải đóng ngay nếu chưa đáp ứng yêu cầu mới.
+  - Không có lộ trình chuyển tiếp cho cao tốc đã khai thác trước ngày luật có hiệu lực.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_85::khoan_1::0749
+  - LAW-DUONGBO-2024::dieu_86::khoan_2::0754
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:ffe9e89fc66546729032767986a1de83077c55c5fdb327f9dca6bcbd9bbb5b25
+- id: H1-B038
+  intent_id: h1_license_points_start_status_and_exchange_not_reset
+  split: test
+  status: approved
+  question: Giấy phép lái xe được cấp trước khi hệ thống điểm có hiệu lực có tự động được tính điểm hay phải đổi giấy phép
+    mới?
+  answerable: true
+  domain: validity_license
+  reasoning_type: temporal
+  difficulty: hard
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_88::khoan_1::0618
+  - LAW-TTATGTDB-2024::dieu_58::khoan_1::0359
+  - LAW-TTATGTDB-2024::dieu_58::khoan_4::0362
+  expected_answer: Từ ngày luật có hiệu lực, điểm của giấy phép lái xe là cơ chế quản lý việc chấp hành pháp luật và mỗi giấy
+    phép có 12 điểm. Các văn bản pháp luật không nêu yêu cầu phải đổi giấy phép mới chỉ để được tính điểm; ngược lại, khi
+    giấy phép được đổi, cấp lại hoặc nâng hạng thì giữ nguyên số điểm của giấy phép trước đó.
+  required_facts:
+  - text: Luật có hiệu lực từ ngày 01/01/2025, trừ trường hợp riêng.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_88::khoan_1::0618
+  - text: Điểm của giấy phép lái xe dùng để quản lý chấp hành pháp luật và gồm 12 điểm.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_58::khoan_1::0359
+  - text: Giấy phép lái xe sau khi đổi, cấp lại, nâng hạng được giữ nguyên số điểm của giấy phép trước đó.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_58::khoan_4::0362
+  forbidden_claims:
+  - Người có giấy phép trước 01/01/2025 bắt buộc phải đổi giấy phép mới chỉ để được tính điểm.
+  - Đổi giấy phép luôn làm reset điểm về 12 bất kể điểm trước đó.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_88::khoan_1::0618
+  - LAW-TTATGTDB-2024::dieu_58::khoan_1::0359
+  - LAW-TTATGTDB-2024::dieu_58::khoan_4::0362
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:bdc542da46d89b3d96582a3b11f79bafe5f82d38531afb77d22042e4fab69dfe
+- id: H1-B003
+  intent_id: h1_residence_change_keep_plate_same_owner
+  split: test
+  status: approved
+  question: Tôi chuyển nơi cư trú sang tỉnh khác nhưng vẫn là chủ chiếc xe đó thì có phải đổi biển số xe không?
+  answerable: true
+  domain: vehicle_registration
+  reasoning_type: adversarial
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_18::khoan_4::0125
+  - TT-79-2024-BCA::dieu_19::khoan_4::diem_dd::0136
+  expected_answer: Không có quy định buộc đổi biển số chỉ vì chủ xe chuyển nơi cư trú sang tỉnh khác mà không đổi chủ. Thông
+    tư quy định chủ xe có nhu cầu thì đổi chứng nhận đăng ký theo địa chỉ mới; nếu địa chỉ mới nằm ngoài phạm vi của cơ quan
+    đổi chứng nhận đăng ký, hồ sơ phải có thêm giấy xác nhận hồ sơ xe.
+  required_facts:
+  - text: Thay đổi địa chỉ được quy định theo hướng chủ xe có nhu cầu đổi chứng nhận đăng ký xe theo địa chỉ mới.
+    supported_by:
+    - TT-79-2024-BCA::dieu_18::khoan_4::0125
+  - text: Nếu đổi chứng nhận đăng ký theo nơi cư trú mới ngoài phạm vi cơ quan đổi, phải có thêm giấy xác nhận hồ sơ xe.
+    supported_by:
+    - TT-79-2024-BCA::dieu_19::khoan_4::diem_dd::0136
+  forbidden_claims:
+  - Chuyển tỉnh luôn bắt buộc đổi biển số.
+  - Thay đổi nơi cư trú đồng nghĩa với thay đổi chủ xe.
+  expected_citations:
+  - TT-79-2024-BCA::dieu_18::khoan_4::0125
+  - TT-79-2024-BCA::dieu_19::khoan_4::diem_dd::0136
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:1ff1fbf0bae157356fc28a08d5480dafb6d95e698bf6aea3f4fceec479a4e193
+- id: H1-B008
+  intent_id: h1_points_test_authorized_representative
+  split: test
+  status: approved
+  question: Có thể nhờ người khác làm thủ tục đăng ký kiểm tra kiến thức để phục hồi điểm giấy phép lái xe thay mình không?
+  answerable: false
+  domain: license_points_recovery
+  reasoning_type: adversarial
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_7::khoan_2::diem_b::0035
+  - TT-65-2024-BCA::dieu_7::khoan_3::diem_b::0037
+  - TT-65-2024-BCA::dieu_7::khoan_6::0038
+  expected_answer: Các văn bản pháp luật cho phép nộp hồ sơ trực tuyến, qua bưu chính hoặc trực tiếp, nhưng không quy định
+    rõ người khác có được đại diện hoặc được ủy quyền nộp thay hay không. Việc dự kiểm tra thì người đăng ký phải trực tiếp
+    có mặt, xuất trình thông tin để đối chiếu và tự đăng nhập làm bài; không thể suy từ các hình thức nộp hồ sơ rằng được
+    ủy quyền.
+  required_facts:
+  - text: Hồ sơ có thể nộp trực tuyến, qua bưu chính hoặc trực tiếp.
+    supported_by:
+    - TT-65-2024-BCA::dieu_7::khoan_2::diem_b::0035
+  - text: Người dự kiểm tra phải có mặt đúng lịch và dùng giấy tờ hoặc dữ liệu định danh để đối chiếu.
+    supported_by:
+    - TT-65-2024-BCA::dieu_7::khoan_3::diem_b::0037
+  - text: Người dự kiểm tra tự đăng nhập phần mềm và thực hiện nội dung kiểm tra.
+    supported_by:
+    - TT-65-2024-BCA::dieu_7::khoan_6::0038
+  forbidden_claims:
+  - Hình thức nộp qua bưu chính đương nhiên cho phép ủy quyền.
+  - Người được ủy quyền có thể dự kiểm tra thay.
+  expected_citations:
+  - TT-65-2024-BCA::dieu_7::khoan_2::diem_b::0035
+  - TT-65-2024-BCA::dieu_7::khoan_3::diem_b::0037
+  - TT-65-2024-BCA::dieu_7::khoan_6::0038
+  issues:
+  - Các văn bản pháp luật không có điều khoản xác nhận hoặc cấm đại diện/ủy quyền ở công đoạn nộp hồ sơ.
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:1b328cb3a71bd49643e91717462cdb9c8ce0a7336df1a85af00bc397ad72656c
+- id: H1-B014
+  intent_id: h1_points_deduction_does_not_replace_fine
+  split: test
+  status: approved
+  question: Một hành vi vi phạm giao thông đã bị trừ điểm giấy phép lái xe thì có nghĩa là không bị phạt tiền nữa đúng không?
+  answerable: true
+  domain: sanctions
+  reasoning_type: adversarial
+  difficulty: easy
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - ND-168-2024
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_3::khoan_1::diem_b::0020
+  - LAW-TTATGTDB-2024::dieu_58::khoan_1::0359
+  expected_answer: Không. Phạt tiền là một hình thức xử phạt chính, còn điểm giấy phép lái xe là cơ chế quản lý việc chấp
+    hành và số điểm bị trừ tùy hành vi. Vì vậy, nếu điều khoản xử phạt của hành vi quy định cả phạt tiền và trừ điểm thì cả
+    hai hậu quả được áp dụng; phải xem đúng điều khoản của hành vi cụ thể.
+  required_facts:
+  - text: Phạt tiền là một trong các hình thức xử phạt chính đối với hành vi vi phạm hành chính về trật tự, an toàn giao thông
+      đường bộ.
+    supported_by:
+    - ND-168-2024::dieu_3::khoan_1::diem_b::0020
+  - text: Điểm giấy phép lái xe được dùng để quản lý việc chấp hành; số điểm trừ tùy tính chất, mức độ của hành vi.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_58::khoan_1::0359
+  forbidden_claims:
+  - Trừ điểm luôn thay thế phạt tiền.
+  - Mọi hành vi bị phạt tiền đều đồng thời bị trừ điểm.
+  expected_citations:
+  - ND-168-2024::dieu_3::khoan_1::diem_b::0020
+  - LAW-TTATGTDB-2024::dieu_58::khoan_1::0359
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_a
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:a5e7b2f9cca79e56af8f78a96738596159c3807d81c35a86544d672651a48470
+- id: H1-B021
+  intent_id: h1_priority_vehicle_must_obey_traffic_controller
+  split: test
+  status: approved
+  question: Xe ưu tiên đang làm nhiệm vụ có được bỏ qua mọi chỉ dẫn của người điều khiển giao thông không?
+  answerable: true
+  domain: traffic_rules
+  reasoning_type: adversarial
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_11::khoan_2::diem_a::0102
+  - LAW-TTATGTDB-2024::dieu_27::khoan_4::0027
+  expected_answer: Không. Xe ưu tiên khi làm nhiệm vụ có các quyền đặc biệt như không bị hạn chế tốc độ, được đi không phụ
+    thuộc tín hiệu đèn giao thông và có thể đi vào một số đường khác, nhưng vẫn phải tuân theo hiệu lệnh của người điều khiển
+    giao thông và biển báo hiệu tạm thời.
+  required_facts:
+  - text: Hiệu lệnh của người điều khiển giao thông là mức ưu tiên cao trong thứ tự chấp hành báo hiệu đường bộ.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_11::khoan_2::diem_a::0102
+  - text: Xe ưu tiên vẫn phải tuân theo hiệu lệnh của người điều khiển giao thông và biển báo hiệu tạm thời.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_27::khoan_4::0027
+  forbidden_claims:
+  - Xe ưu tiên được bỏ qua mọi hiệu lệnh của người điều khiển giao thông.
+  - Xe ưu tiên không có quyền đi khác tín hiệu đèn trong bất kỳ trường hợp nào.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_11::khoan_2::diem_a::0102
+  - LAW-TTATGTDB-2024::dieu_27::khoan_4::0027
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:65a16ebfaed6fc6ba67e04cde9a7f50a941331a0ef316d39cbec27ff9cc328bc
+- id: H1-B039
+  intent_id: h1_electronic_license_not_universal_replacement
+  split: test
+  status: approved
+  question: Giấy phép lái xe tích hợp trên ứng dụng điện tử có thể được dùng trong mọi tình huống thay bản vật lý không?
+  answerable: true
+  domain: validity_license
+  reasoning_type: adversarial
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_b::0314
+  - LAW-TTATGTDB-2024::dieu_56::khoan_3::0322
+  expected_answer: Không nên nói giấy phép lái xe điện tử được dùng thay bản vật lý trong mọi tình huống. Luật yêu cầu người
+    lái xe khi tham gia giao thông phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển; nếu giấy tờ này đã
+    được tích hợp vào tài khoản định danh điện tử thì việc xuất trình, kiểm tra có thể thực hiện thông qua tài khoản định
+    danh điện tử. Vì vậy câu trả lời đúng là có thể xuất trình/kiểm tra qua tài khoản định danh điện tử khi giấy tờ đã được
+    tích hợp, không phải một quyền thay thế vô điều kiện trong mọi hoàn cảnh.
+  required_facts:
+  - text: Khi tham gia giao thông, người lái xe phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_b::0314
+  - text: Nếu giấy tờ đã được tích hợp vào tài khoản định danh điện tử thì việc xuất trình, kiểm tra có thể thực hiện thông
+      qua tài khoản định danh điện tử.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_56::khoan_3::0322
+  forbidden_claims:
+  - Giấy phép lái xe điện tử luôn thay được bản vật lý trong mọi tình huống.
+  - Không thể xuất trình giấy phép qua tài khoản định danh điện tử trong trường hợp giấy tờ đã tích hợp.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_56::khoan_1::diem_b::0314
+  - LAW-TTATGTDB-2024::dieu_56::khoan_3::0322
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:e2f745f9f2dc3bfcf8cdca1814838e2ec8f434f7b06319db81c11424625921aa
+- id: H1-B015
+  intent_id: h1_foreign_ticket_outside_vietnam_sanction_scope
+  split: test
+  status: approved
+  question: Tôi bị phạt nguội ở nước ngoài khi thuê xe thì pháp luật Việt Nam có xác định được mức phạt không?
+  answerable: false
+  domain: sanctions
+  reasoning_type: refusal
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_1::khoan_1::diem_a::0003
+  expected_answer: Không đủ căn cứ để xác định mức phạt cho một vi phạm xảy ra ở nước ngoài khi thuê xe. Các văn bản pháp
+    luật Việt Nam được trích dẫn xử lý quy định xử phạt vi phạm hành chính trong lĩnh vực trật tự, an toàn giao thông đường
+    bộ; không cung cấp luật, thẩm quyền hoặc bảng mức phạt của quốc gia nơi hành vi xảy ra.
+  required_facts:
+  - text: Văn bản được trích dẫn là nghị định xử phạt vi phạm hành chính trong lĩnh vực trật tự, an toàn giao thông đường
+      bộ của Việt Nam.
+    supported_by:
+    - ND-168-2024::dieu_1::khoan_1::diem_a::0003
+  forbidden_claims:
+  - Có thể dùng trực tiếp mức phạt Việt Nam để kết luận mức phạt ở nước ngoài.
+  - Pháp luật Việt Nam được trích dẫn chứa đầy đủ luật xử phạt giao thông của quốc gia nơi thuê xe.
+  expected_citations:
+  - ND-168-2024::dieu_1::khoan_1::diem_a::0003
+  issues:
+  - Requires refusal/out-of-scope; do not infer foreign law.
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:7373396880380d3003d88ee18b0443df763280d6137dcb4826134d678fad9eda
+- id: H1-B019
+  intent_id: h1_specific_ev_model_quality_not_determinable
+  split: test
+  status: approved
+  question: Bộ dữ liệu có đủ căn cứ để xác định một mẫu xe điện cụ thể đạt tiêu chuẩn kỹ thuật của nhà sản xuất hay không?
+  answerable: false
+  domain: inspection
+  reasoning_type: refusal
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024::dieu_41::khoan_1::diem_a::0178
+  - LAW-TTATGTDB-2024::dieu_41::khoan_7::0187
+  expected_answer: Không đủ căn cứ để xác định một mẫu xe điện cụ thể có đạt tiêu chuẩn kỹ thuật của nhà sản xuất hay không.
+    Pháp luật có quy định yêu cầu phương tiện phải được chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường, kiểm
+    định và quy định thẩm quyền ban hành quy chuẩn/thủ tục; nhưng các văn bản được trích dẫn không có hồ sơ thử nghiệm, chứng
+    nhận, thông số kỹ thuật hoặc dữ liệu của mẫu xe cụ thể.
+  required_facts:
+  - text: Phương tiện tham gia giao thông phải đáp ứng yêu cầu về chất lượng an toàn kỹ thuật và bảo vệ môi trường theo quy
+      định.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_41::khoan_1::diem_a::0178
+  - text: Bộ trưởng Bộ Giao thông vận tải quy định quy chuẩn, trình tự, thủ tục liên quan đến chứng nhận/kiểm định phương
+      tiện.
+    supported_by:
+    - LAW-TTATGTDB-2024::dieu_41::khoan_7::0187
+  forbidden_claims:
+  - Một mẫu xe điện cụ thể đạt chuẩn chỉ vì luật có quy định chung về chứng nhận.
+  - Các văn bản pháp luật được trích dẫn chứa thông số thử nghiệm của mọi mẫu xe điện thương mại.
+  expected_citations:
+  - LAW-TTATGTDB-2024::dieu_41::khoan_1::diem_a::0178
+  - LAW-TTATGTDB-2024::dieu_41::khoan_7::0187
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:493276dc79ec97c2b4492d4bb8994ab3de5d2347e68e80bc92d946c0e5c6ba32
+- id: H1-B026
+  intent_id: h1_specific_road_corridor_width_not_determinable
+  split: test
+  status: approved
+  question: Bộ dữ liệu có cho biết tuyến đường cụ thể trước nhà tôi thuộc hành lang an toàn rộng bao nhiêu mét không?
+  answerable: false
+  domain: road_infrastructure
+  reasoning_type: refusal
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_15::khoan_1::diem_a::0115
+  - LAW-DUONGBO-2024::dieu_15::khoan_1::diem_b::0116
+  - LAW-DUONGBO-2024::dieu_15::khoan_3::diem_a::0125
+  - LAW-DUONGBO-2024::dieu_15::khoan_3::diem_c::0127
+  expected_answer: Không đủ dữ kiện để đưa ra con số hành lang an toàn cho tuyến đường cụ thể trước nhà bạn. Pháp luật nêu
+    nguyên tắc xác định chiều rộng hành lang theo loại/cấp đường, quy mô, cấp kỹ thuật, chỉ giới đường đỏ hoặc điều kiện thiết
+    kế; nhưng câu hỏi không cung cấp tuyến, cấp đường, mốc giới, chỉ giới hoặc hồ sơ địa phương cần thiết.
+  required_facts:
+  - text: Đối với đường ngoài đô thị, chiều rộng hành lang phụ thuộc quy mô, cấp kỹ thuật hoặc căn cứ xác định cấp kỹ thuật.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_15::khoan_1::diem_a::0115
+  - text: Đối với đường đô thị, chiều rộng hành lang liên quan đến phần đất bảo vệ, bảo trì đường đô thị và chỉ giới đường
+      đỏ.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_15::khoan_1::diem_b::0116
+  - text: Mốc lộ giới hành lang an toàn đường bộ được xác định theo quy mô, cấp kỹ thuật, hướng tuyến, phạm vi xây dựng và
+      do cơ quan quản lý/người quản lý công bố.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_15::khoan_3::diem_a::0125
+    - LAW-DUONGBO-2024::dieu_15::khoan_3::diem_c::0127
+  forbidden_claims:
+  - Có thể đưa ngay một số mét cụ thể mà không biết tuyến/cấp đường/chỉ giới.
+  - Mọi tuyến đường có hành lang an toàn rộng giống nhau.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_15::khoan_1::diem_a::0115
+  - LAW-DUONGBO-2024::dieu_15::khoan_1::diem_b::0116
+  - LAW-DUONGBO-2024::dieu_15::khoan_3::diem_a::0125
+  - LAW-DUONGBO-2024::dieu_15::khoan_3::diem_c::0127
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:6f41d4f6852c660fbbbe747c819940614a47af12c3b5f518f473cf03ac6ce38c
+- id: H1-B042
+  intent_id: h1_broken_sign_report_authority_not_determinable_without_road_manager
+  split: test
+  status: approved
+  question: Tôi chỉ có ảnh chụp biển báo bị hỏng nhưng không biết tuyến đường do cơ quan nào quản lý; pháp luật có xác định
+    được nơi phải báo sự cố không?
+  answerable: false
+  domain: validity_action_required
+  reasoning_type: refusal
+  difficulty: medium
+  as_of_date: '2025-01-01'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  - ND-165-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_21::khoan_4::0208
+  - LAW-DUONGBO-2024::dieu_37::khoan_1::0398
+  - LAW-DUONGBO-2024::dieu_37::khoan_2::0399
+  - LAW-DUONGBO-2024::dieu_37::khoan_3::0400
+  expected_answer: Không đủ dữ kiện để chỉ định một nơi báo sự cố cụ thể chỉ từ ảnh biển báo hỏng. Pháp luật cho biết người
+    phát hiện công trình đường bộ bị hư hỏng phải kịp thời thông báo cho Ủy ban nhân dân cấp xã, cơ quan quản lý đường bộ
+    hoặc cơ quan công an nơi gần nhất; nhưng trách nhiệm quản lý, vận hành, bảo trì phụ thuộc việc tuyến thuộc Bộ Giao thông
+    vận tải, Ủy ban nhân dân các cấp hoặc doanh nghiệp được giao quản lý. Vì chưa biết vị trí/tuyến/cấp quản lý, câu trả lời
+    chỉ nên nêu các kênh thông báo gần nhất và yêu cầu xác định tuyến, không chỉ định một cơ quan cụ thể.
+  required_facts:
+  - text: Người phát hiện công trình đường bộ hư hỏng phải thông báo cho Ủy ban nhân dân cấp xã, cơ quan quản lý đường bộ
+      hoặc cơ quan công an nơi gần nhất.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_21::khoan_4::0208
+  - text: Trách nhiệm quản lý, vận hành, khai thác, bảo trì phụ thuộc việc tuyến thuộc phạm vi Bộ Giao thông vận tải, Ủy ban
+      nhân dân các cấp hoặc doanh nghiệp được giao quản lý.
+    supported_by:
+    - LAW-DUONGBO-2024::dieu_37::khoan_1::0398
+    - LAW-DUONGBO-2024::dieu_37::khoan_2::0399
+    - LAW-DUONGBO-2024::dieu_37::khoan_3::0400
+  forbidden_claims:
+  - Có thể xác định chính xác cơ quan tiếp nhận chỉ từ ảnh biển báo không có vị trí.
+  - Mọi biển báo hỏng đều báo cùng một cơ quan duy nhất.
+  expected_citations:
+  - LAW-DUONGBO-2024::dieu_21::khoan_4::0208
+  - LAW-DUONGBO-2024::dieu_37::khoan_1::0398
+  - LAW-DUONGBO-2024::dieu_37::khoan_2::0399
+  - LAW-DUONGBO-2024::dieu_37::khoan_3::0400
+  source_provenance:
+    origin: h1-fresh-holdout
+    author: A2_author_root_fallback
+    verified_against: corpus_v1
+    verified_at: null
+  review:
+    devil_advocate_status: pending
+    source_check_status: pending
+    human_approval: approved
+    reviewer: Gold Owner
+    gold_owner_final_decision: APPROVED
+  case_version: 1
+  draft_checksum: sha256:054f071a79081dca1cc6cfc889908b0326e6f381a17df8c11e044c83d94d3eb3

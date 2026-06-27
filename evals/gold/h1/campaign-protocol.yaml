@@ -1,0 +1,292 @@
+campaign:
+  id: h1-fresh-locked-holdout-2026-06-27
+  name: H1 Fresh Locked Holdout
+  protocol_version: "1.0"
+  protocol_status: frozen_for_authoring
+  created_at: "2026-06-27"
+  git_commit_at_protocol_freeze: cf6a2c422c75bfcc7922077e088c4c38e5ebf921
+  next_campaign: h2-final-retrieval-gate
+
+authority:
+  gold_owner: user
+  final_approver: user
+  sealed_test_custodian: A0_gold_coordinator
+  approval_rule: only_gold_owner_can_set_approved_or_rejected
+  protocol_authorization:
+    status: approved_to_execute
+    approved_by: user
+    approved_at: "2026-06-27"
+    evidence: user_instruction_to_proceed_with_h1
+
+objective:
+  final_entries: 30
+  final_unique_intents: 30
+  split: test
+  dataset_status_at_exit: frozen
+  success_status: fresh_holdout_frozen_ready_for_h2
+  failure_status: h1_not_frozen
+  partial_pass_allowed: false
+  benchmark_in_h1_allowed: false
+
+normative_references:
+  sealed_test_policy: evals/gold/SEALED_TEST_POLICY.md
+  gold_schema: evals/gold/schema-v2.yaml
+  authoring_workflow: evals/workflow/gold-authoring.yaml
+  taxonomy: evals/gold/taxonomy.yaml
+  campaign_plan: docs/traffic-rag-h1-fresh-locked-holdout-campaign-plan.md
+
+sealed_test_policy:
+  exact_final_intent_count: 30
+  new_intents_only: true
+  dev_validation_reuse_forbidden: true
+  tuning_use_forbidden: true
+  retrieval_output_use_during_authoring_forbidden: true
+  c1_c2_failure_shaped_authoring_forbidden: true
+  question_answer_failure_embedding_leakage_forbidden: true
+  max_h2_runs: 1
+  retire_if_exposed_to_tuning: true
+  prior_test_split:
+    status: consumed_for_rc1_decision_replace_before_future_tuning
+    entries: 30
+    path: evals/gold/test.yaml
+    sha256: 67ce3570dcb94333944e7c74e6c4d611e84ad79c40f5cca4c12a0dd6e0001ad4
+
+corpus_snapshot:
+  corpus_id: corpus_v1
+  policy: pin_all_corpus_chunk_index_and_schema_hashes_before_dataset_freeze
+  dependency_hashes_status: pending_h1_freeze_manifest
+  mutation_after_source_verification: forbidden
+  mismatch_action: fail_closed
+  as_of_date_policy:
+    required_for_every_case: true
+    value_rule: use_the_legal_effective_date_explicitly_verified_for_the_case
+    default_date: null
+    floating_current_date_forbidden: true
+    temporal_case_requires_effective_status_check: true
+
+coverage:
+  initial_brief_target:
+    minimum: 40
+    maximum: 45
+  final_reasoning_quota:
+    single_hop: 10
+    multi_hop: 6
+    temporal: 5
+    adversarial: 5
+    refusal: 4
+  required_domains:
+    - vehicle_registration
+    - license_points_recovery
+    - driver_license
+    - sanctions
+    - inspection
+    - traffic_rules
+    - road_infrastructure
+    - validity_effective_date
+    - validity_repeal
+    - validity_replacement
+    - validity_transition
+    - validity_license
+    - validity_action_required
+  concentration_control:
+    count_unique_intent_clusters: true
+    avoid_single_provision_document_or_answer_template_dominance: true
+    unresolved_concentration_risk_action: fail_closed
+
+novelty_gate:
+  l0_identity:
+    duplicate_id: hard_block
+    duplicate_intent_id: hard_block
+    duplicate_canonical_question_hash: hard_block
+    same_intent_across_split: hard_block
+  l1_normalized_exact:
+    unicode_normalization: NFKC
+    casefold: true
+    normalize_d_stroke: true
+    normalize_whitespace_and_punctuation: true
+    normalize_numbers_units_and_citation_aliases: true
+    exact_match_action: hard_block
+  l2_lexical:
+    required_metrics:
+      - token_jaccard
+      - character_ngram_cosine
+      - sequence_similarity
+    any_score_hard_block_gte: 0.92
+    token_jaccard_hard_block_gte: 0.85
+    manual_review_band_gte: 0.75
+    manual_review_band_lt: 0.92
+    low_score_auto_pass_allowed: false
+  l3_semantic_and_structured_intent:
+    fingerprint_fields:
+      - user_goal
+      - legal_issue
+      - actor
+      - action_object
+      - conditions_exceptions
+      - time
+      - requested_outcome
+      - gold_source
+    semantic_hard_block_gte: 0.90
+    two_independent_reviews_gte: 0.82
+    two_independent_reviews_lt: 0.90
+    structured_intent_review_always_required: true
+    embedding_is_sufficient_to_pass: false
+    disagreement_action: quarantine_for_gold_owner
+    cosmetic_change_is_new_intent: false
+  thresholds_change_after_authoring_starts: forbidden
+  override:
+    allowed_actor: gold_owner
+    hard_duplicate_override_allowed: false
+    review_band_override_requires_reason: true
+    record_required: true
+
+roles:
+  A0_gold_coordinator:
+    duties: [ids, assignments, states, versions, checksums, handoffs, custody]
+  A1_coverage_curator:
+    duties: [coverage_analysis, question_briefs]
+  A2_gold_question_author:
+    duties: [draft_full_gold_v2_cases]
+  A3_devils_advocate:
+    duties: [independent_adversarial_review]
+  A4_source_verifier:
+    duties: [independent_atomic_claim_and_source_verification]
+  A5a_dedup_auditor:
+    duties: [identity_normalized_and_lexical_duplicate_audit]
+  A5b_intent_auditor:
+    duties: [semantic_and_structured_intent_audit]
+  dataset_qa:
+    duties: [schema_integrity_quota_review_and_manifest_checks]
+  gold_owner:
+    duties: [approve_revise_reject_or_request_source_check]
+  A6_benchmark_evaluator:
+    duties: [h2_only_frozen_control_and_candidate_run]
+
+separation_of_duties:
+  author_cannot_source_verify_same_case: true
+  author_cannot_adversarially_review_same_case: true
+  author_cannot_human_approve: true
+  source_verifier_cannot_human_approve: true
+  adversarial_reviewer_cannot_human_approve: true
+  subagent_can_set_human_approval: false
+  only_gold_owner_can_set_human_approval: true
+  benchmark_evaluator_access_before_h1_freeze: false
+
+workflow:
+  states:
+    backlog: [brief_ready]
+    brief_ready: [drafted, backlog]
+    drafted: [novelty_checked, brief_ready]
+    novelty_checked: [adversarial_reviewed, drafted]
+    adversarial_reviewed: [source_verified, drafted]
+    source_verified: [human_approved, drafted]
+    human_approved: [qa_passed, drafted]
+    qa_passed: [frozen, drafted]
+    frozen: []
+  required_handoff_fields:
+    - case_id
+    - case_version
+    - checksum
+    - sender
+    - receiver
+    - verdict
+    - issues
+    - timestamp
+    - next_action
+  revision_resets:
+    - novelty_verdict
+    - adversarial_review
+    - source_verification
+    - human_approval
+    - final_qa
+  revision_requires:
+    - increment_case_version
+    - new_checksum
+    - append_only_diff_log
+
+review_gates:
+  novelty:
+    all_collisions_resolved: true
+    split_leakage_allowed: false
+  adversarial:
+    allowed_pass_verdict: passed
+    open_critical_or_high_allowed: false
+  source:
+    required_fact_support_rate: 1.0
+    exact_chunk_support_required: true
+    adjacent_context_review_required: true
+    authority_and_effective_date_check_required: true
+    retrieval_failure_is_refusal_basis: false
+  human:
+    workbook_must_exclude_retrieval_outputs: true
+    allowed_verdicts: [approved, revise, rejected, needs_source_check]
+    authoritative_pass_verdict: approved
+  qa:
+    schema_valid_rate: 1.0
+    exact_entries: 30
+    exact_unique_intents: 30
+    unresolved_duplicate_count: 0
+    unresolved_critical_high_count: 0
+    pending_unverified_claim_count: 0
+    all_artifact_hashes_reproducible: true
+
+fail_closed_on:
+  - missing_known_contamination_artifact
+  - artifact_hash_mismatch
+  - unknown_exposure_status
+  - registry_tool_failure
+  - schema_invalid
+  - source_missing
+  - source_mismatch
+  - temporal_mismatch
+  - duplicate_intent
+  - split_leakage
+  - unresolved_similarity_review
+  - insufficient_review
+  - pending_human_approval
+  - checksum_mismatch
+  - coverage_quota_shortfall
+  - any_required_tool_failure
+
+freeze:
+  in_place_edit_after_freeze: forbidden
+  sealed_content_visible_to_tuning: false
+  access_log: append_only
+  tuning_facing_fields:
+    - case_ids
+    - counts
+    - status
+    - hashes
+  manifest_must_hash:
+    - sealed_dataset
+    - contamination_registry
+    - corpus_snapshot
+    - chunks_and_index_dependencies
+    - schema
+    - taxonomy
+    - coverage_plan
+    - question_briefs
+    - novelty_report
+    - adversarial_review
+    - source_check
+    - human_approval_workbook
+    - review_log
+    - qa_report
+    - freeze_record
+
+exit_gate:
+  entries: 30
+  unique_intents: 30
+  novelty_resolved: 30
+  adversarial_passed: 30
+  source_verified: 30
+  gold_owner_approved: 30
+  schema_valid_percent: 100
+  unresolved_duplicate_or_leakage: 0
+  open_critical_or_high: 0
+  pending_or_unverified_claim: 0
+  coverage_quota_satisfied: true
+  hashes_reproducible: true
+  sealed_access_verified: true
+  old_test_retired_or_consumed: true
+

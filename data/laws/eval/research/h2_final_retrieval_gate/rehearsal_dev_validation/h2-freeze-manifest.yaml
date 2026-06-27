@@ -1,0 +1,44 @@
+campaign: H2
+mode: rehearsal
+git:
+  commit: cf6a2c422c75bfcc7922077e088c4c38e5ebf921
+  branch: master
+  dirty: true
+runtime:
+  python: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit
+    (AMD64)]
+  platform: Windows-11-10.0.26200-SP0
+command:
+- C:\Users\phamt\AppData\Local\Programs\Python\Python312\python.exe
+- -m
+- research.h2_final_retrieval_gate
+- --mode
+- rehearsal
+- --gold
+- evals/gold/dev.yaml
+- evals/gold/validation.yaml
+- --protocol
+- evals/workflow/h2-final-retrieval-gate.yaml
+- --out-dir
+- data/laws/eval/research/h2_final_retrieval_gate/rehearsal_dev_validation
+- --top-k
+- '10'
+- --repeats
+- '3'
+inputs:
+- path: data\laws\chunks\corpus_v1_chunks.jsonl
+  sha256: 27df439013abb60497f98e4e0ff50113800ebcc85427f1814cde33ace7ba9342
+  bytes: 8433135
+- path: evals\gold\dev.yaml
+  sha256: cc5d020fcd3e0b5f32a6df6d76e4e10a00e78572612d791e6c44f1d3917cb0bd
+  bytes: 150510
+- path: evals\gold\validation.yaml
+  sha256: 7b5524d68cb7fb8943f62bcadcd8084e60180fca05f6fcc0f1570da35a601950
+  bytes: 42160
+h1_manifest_status: null
+candidate: calibrated_doc_guard
+control: bm25_safe_router
+reference: bm25_baseline
+top_k: 10
+sla_p95_ms: 100.0
+protocol_sha256: af2ccbba56f35aa08ea2911bc1d0cad9469d16625a4cdc4bbeae4f4f78070461

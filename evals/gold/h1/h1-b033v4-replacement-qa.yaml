@@ -1,0 +1,66 @@
+case_id: H1-B033v4
+status: qa_pass_pending_gold_owner_approval
+source_check:
+  missing_docs: []
+  missing_expected_citations: []
+checksum_check:
+  stored: sha256:5486c153210975e9786a9fd98134f2a71e2a0de595f49e10c9e1b70409fd1f7b
+  computed: sha256:5486c153210975e9786a9fd98134f2a71e2a0de595f49e10c9e1b70409fd1f7b
+  match: true
+novelty_check:
+  threshold: 0.75
+  nearest:
+  - score: 0.333
+    source: evals\gold\h1\historical-cases-from-contamination-registry.yaml
+    case_id: gqv2_val_040_rental_driver_license_requirements
+    question: Đơn vị cho thuê ô tô tự lái được giao xe cho người có bằng đúng hạng nhưng đã hết điểm không, và người thuê
+      khi lái xe còn phải mang những giấy tờ cơ bản nào?
+  - score: 0.317
+    source: evals\gold\h1\historical-cases-from-contamination-registry.yaml
+    case_id: line-76-6
+    question: Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng
+      một trong các giấy phép đó chỉ vì vẫn còn điểm không?
+  - score: 0.317
+    source: evals\gold\h1\historical-cases-from-contamination-registry.yaml
+    case_id: line-76-6
+    question: Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng
+      một trong các giấy phép đó chỉ vì vẫn còn điểm không?
+  - score: 0.317
+    source: evals\gold\h1\historical-cases-from-contamination-registry.yaml
+    case_id: line-63-5
+    question: Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng
+      một trong các giấy phép đó chỉ vì vẫn còn điểm không?
+  - score: 0.317
+    source: evals\gold\h1\historical-cases-from-contamination-registry.yaml
+    case_id: line-400-27
+    question: Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng
+      một trong các giấy phép đó chỉ vì vẫn còn điểm không?
+  - score: 0.317
+    source: evals\gold\h1\historical-cases-from-contamination-registry.yaml
+    case_id: line-340-23
+    question: Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng
+      một trong các giấy phép đó chỉ vì vẫn còn điểm không?
+  - score: 0.317
+    source: evals\gold\h1\historical-cases-from-contamination-registry.yaml
+    case_id: line-34-5
+    question: Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng
+      một trong các giấy phép đó chỉ vì vẫn còn điểm không?
+  - score: 0.317
+    source: evals\gold\h1\historical-cases-from-contamination-registry.yaml
+    case_id: line-34-5
+    question: Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng
+      một trong các giấy phép đó chỉ vì vẫn còn điểm không?
+  - score: 0.317
+    source: evals\gold\h1\historical-cases-from-contamination-registry.yaml
+    case_id: line-34-5
+    question: Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng
+      một trong các giấy phép đó chỉ vì vẫn còn điểm không?
+  - score: 0.317
+    source: evals\gold\h1\historical-cases-from-contamination-registry.yaml
+    case_id: line-34-5
+    question: Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng
+      một trong các giấy phép đó chỉ vì vẫn còn điểm không?
+scope_check:
+  in_scope: true
+  basis: LAW-DUONGBO-2024 road freight transport obligations; no railway or ND-81/2026 dependency.
+gate_note: Gold Owner approval still required before H1 can be frozen and before official H2 can be rerun.

@@ -1,0 +1,87 @@
+campaign_id: h1_fresh_locked_holdout
+artifact: coverage_plan
+version: "1.0"
+status: brief_ready
+created_at: "2026-06-27"
+owner_role: A1_Coverage_Curator
+constraints:
+  final_intents: 30
+  candidate_briefs: 42
+  question_first: true
+  excludes_expected_answers: true
+  excludes_citations: true
+  excludes_retrieval_evidence: true
+  blind_to_c1_c2_results: true
+  gold_owner_is_sole_approver: true
+final_reasoning_quota:
+  single_hop: 10
+  multi_hop: 6
+  temporal: 5
+  adversarial: 5
+  refusal: 4
+candidate_reasoning_supply:
+  single_hop: 13
+  multi_hop: 9
+  temporal: 6
+  adversarial: 9
+  refusal: 5
+selection_rules:
+  - Chọn đúng quota cuối theo reasoning type; không bù chéo giữa các nhóm.
+  - Chỉ chọn brief đã qua contamination registry và novelty pre-screen.
+  - Mỗi domain phải có ít nhất một intent trong tập cuối nếu còn candidate hợp lệ.
+  - Không để một văn bản, một điều luật hoặc một answer template chi phối tập cuối.
+  - Ưu tiên câu hỏi tự nhiên, tự chứa đủ ngữ cảnh và có một yêu cầu pháp lý rõ.
+  - Không dùng độ khó retrieval hoặc lỗi của candidate/control làm tiêu chí chọn.
+candidate_domain_supply:
+  vehicle_registration: 4
+  license_points_recovery: 4
+  driver_license: 3
+  sanctions: 4
+  inspection: 4
+  traffic_rules: 4
+  road_infrastructure: 3
+  validity_effective_date: 3
+  validity_repeal: 2
+  validity_replacement: 3
+  validity_transition: 3
+  validity_license: 2
+  validity_action_required: 3
+difficulty_supply:
+  easy: 7
+  medium: 21
+  hard: 14
+quality_gates:
+  brief_fields:
+    - brief_id
+    - question
+    - origin
+    - domain
+    - reasoning_type
+    - difficulty
+    - rationale
+    - user_goal
+    - actor
+    - legal_issue
+    - action_object
+    - conditions_exceptions
+    - temporal_dimension
+    - requested_outcome
+    - expected_authority_type
+    - answerability_rationale
+    - novelty_rationale
+    - known_collision_risks
+  prohibited_fields:
+    - expected_answer
+    - expected_doc_ids
+    - relevant_chunk_ids
+    - expected_citations
+    - required_facts
+    - forbidden_claims
+  pre_screen_verdicts:
+    - distinct_candidate
+    - review_required
+    - duplicate_intent
+    - insufficient_evidence
+handoff:
+  next_role: A5a_A5b_novelty_prescreen
+  note: Briefs are candidates only; none is human-approved or eligible for H2.

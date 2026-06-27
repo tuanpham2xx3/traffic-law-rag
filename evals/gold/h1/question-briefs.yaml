@@ -1,0 +1,805 @@
+campaign_id: h1_fresh_locked_holdout
+artifact: question_briefs
+version: "1.0"
+status: brief_ready
+created_at: "2026-06-27"
+author_role: A1_Coverage_Curator
+question_first: true
+briefs:
+  - brief_id: H1-B001
+    question: "Tôi mua lại ô tô đã qua sử dụng thì phải làm thủ tục thu hồi và đăng ký sang tên theo trình tự nào?"
+    origin: scenario-derived
+    domain: vehicle_registration
+    reasoning_type: multi_hop
+    difficulty: hard
+    rationale: "Kiểm tra khả năng tổng hợp nghĩa vụ của bên chuyển nhượng và bên nhận chuyển nhượng."
+    user_goal: "Hoàn tất sang tên xe đúng thủ tục."
+    actor: "Người mua ô tô đã qua sử dụng."
+    legal_issue: "Phân chia và nối tiếp các bước thu hồi, đăng ký sang tên."
+    action_object: "Chuyển quyền sở hữu ô tô."
+    conditions_exceptions: "Giao dịch giữa hai chủ xe; chưa giả định cùng địa phương."
+    temporal_dimension: "Theo quy định hiện hành tại thời điểm hỏi."
+    requested_outcome: "Danh sách bước và trách nhiệm của từng bên."
+    expected_authority_type: "Quy định về đăng ký xe và biển số xe."
+    answerability_rationale: "Nằm trong phạm vi văn bản thủ tục đăng ký xe của corpus."
+    novelty_rationale: "Tập trung vào chuỗi trách nhiệm hai chủ thể thay vì một thủ tục cấp đơn lẻ."
+    known_collision_risks: "Có thể gần intent sang tên xe cũ; cần so fingerprint theo hai phía giao dịch."
+
+  - brief_id: H1-B002
+    question: "Xe mới mua chưa từng đăng ký có được làm thủ tục đăng ký bằng dịch vụ công trực tuyến toàn trình không?"
+    origin: scenario-derived
+    domain: vehicle_registration
+    reasoning_type: single_hop
+    difficulty: medium
+    rationale: "Đo khả năng xác định phạm vi của một phương thức đăng ký cụ thể."
+    user_goal: "Biết có thể đăng ký xe mới hoàn toàn trực tuyến hay không."
+    actor: "Chủ xe mới."
+    legal_issue: "Điều kiện áp dụng dịch vụ công toàn trình."
+    action_object: "Đăng ký lần đầu xe mới."
+    conditions_exceptions: "Xe chưa từng đăng ký."
+    temporal_dimension: "Hiện hành."
+    requested_outcome: "Kết luận về khả năng thực hiện và điều kiện chính."
+    expected_authority_type: "Thông tư về đăng ký xe."
+    answerability_rationale: "Thủ tục đăng ký lần đầu thuộc phạm vi corpus."
+    novelty_rationale: "Tách riêng kênh thực hiện thủ tục, không hỏi hồ sơ đăng ký chung."
+    known_collision_risks: "Dễ gần câu hỏi đăng ký lần đầu; novelty phải dựa vào mục tiêu dịch vụ công toàn trình."
+
+  - brief_id: H1-B003
+    question: "Tôi chuyển nơi cư trú sang tỉnh khác nhưng vẫn là chủ chiếc xe đó thì có phải đổi biển số xe không?"
+    origin: scenario-derived
+    domain: vehicle_registration
+    reasoning_type: adversarial
+    difficulty: medium
+    rationale: "Thử giả định phổ biến rằng đổi nơi cư trú luôn kéo theo đổi biển số."
+    user_goal: "Xác định nghĩa vụ xử lý đăng ký, biển số khi đổi nơi cư trú."
+    actor: "Chủ xe chuyển nơi cư trú khác tỉnh."
+    legal_issue: "Ảnh hưởng của thay đổi địa chỉ đến đăng ký và biển số."
+    action_object: "Giữ hoặc đổi biển số."
+    conditions_exceptions: "Không đổi chủ sở hữu."
+    temporal_dimension: "Hiện hành."
+    requested_outcome: "Kết luận có điều kiện, tránh suy diễn."
+    expected_authority_type: "Thông tư về đăng ký xe và biển số."
+    answerability_rationale: "Corpus có quy định quản lý đăng ký xe."
+    novelty_rationale: "Phân biệt thay đổi nơi cư trú với chuyển quyền sở hữu."
+    known_collision_risks: "Có thể va với intent đổi địa chỉ hoặc sang tên; cần giữ điều kiện không đổi chủ."
+
+  - brief_id: H1-B004
+    question: "Biển số xe bị mờ một phần nhưng vẫn đọc được thì chủ xe cần xin cấp đổi hay cấp lại?"
+    origin: scenario-derived
+    domain: vehicle_registration
+    reasoning_type: single_hop
+    difficulty: medium
+    rationale: "Kiểm tra phân biệt thuật ngữ thủ tục với tình trạng vật lý của biển số."
+    user_goal: "Chọn đúng loại thủ tục khi biển số hư hỏng."
+    actor: "Chủ xe."
+    legal_issue: "Cấp đổi so với cấp lại biển số."
+    action_object: "Biển số bị mờ."
+    conditions_exceptions: "Biển còn tồn tại, không bị mất."
+    temporal_dimension: "Hiện hành."
+    requested_outcome: "Tên thủ tục phù hợp và điều kiện áp dụng."
+    expected_authority_type: "Thông tư về đăng ký xe."
+    answerability_rationale: "Tình huống cấp đổi/cấp lại thuộc phạm vi thủ tục đăng ký."
+    novelty_rationale: "Dùng ranh giới hư hỏng–mất thay vì hỏi chung cách xin biển số."
+    known_collision_risks: "Có thể gần câu mất biển số; fingerprint phải giữ trạng thái biển còn tồn tại."
+
+  - brief_id: H1-B005
+    question: "Người có giấy phép lái xe bị trừ hết điểm phải đáp ứng những bước nào để được phục hồi điểm?"
+    origin: scenario-derived
+    domain: license_points_recovery
+    reasoning_type: multi_hop
+    difficulty: hard
+    rationale: "Yêu cầu nối điều kiện pháp lý với quy trình kiểm tra kiến thức."
+    user_goal: "Khôi phục quyền sử dụng giấy phép sau khi hết điểm."
+    actor: "Người lái xe bị trừ hết điểm."
+    legal_issue: "Điều kiện và thủ tục phục hồi điểm."
+    action_object: "Phục hồi điểm giấy phép lái xe."
+    conditions_exceptions: "Điểm đã bị trừ hết."
+    temporal_dimension: "Hiện hành."
+    requested_outcome: "Chuỗi bước và điều kiện cần."
+    expected_authority_type: "Luật giao thông và thông tư kiểm tra kiến thức phục hồi điểm."
+    answerability_rationale: "Corpus chứa cả cơ chế điểm và thủ tục kiểm tra."
+    novelty_rationale: "Intent chuỗi đầu-cuối, khác câu hỏi đơn lẻ về đăng ký thi."
+    known_collision_risks: "Dễ va với câu điều kiện dự kiểm tra; cần so mục tiêu hoàn tất phục hồi."
+
+  - brief_id: H1-B006
+    question: "Sau khi giấy phép lái xe bị trừ một phần điểm, bao lâu không bị trừ thêm thì được phục hồi đủ điểm?"
+    origin: scenario-derived
+    domain: license_points_recovery
+    reasoning_type: temporal
+    difficulty: medium
+    rationale: "Đo quy tắc thời gian phục hồi tự động khi chưa mất hết điểm."
+    user_goal: "Biết mốc thời gian được phục hồi đủ điểm."
+    actor: "Người lái xe còn điểm trên giấy phép."
+    legal_issue: "Thời hạn và điều kiện phục hồi điểm tự động."
+    action_object: "Phục hồi đủ điểm."
+    conditions_exceptions: "Chỉ bị trừ một phần và không phát sinh lần trừ mới."
+    temporal_dimension: "Khoảng thời gian tính từ lần bị trừ gần nhất."
+    requested_outcome: "Mốc thời gian và điều kiện làm gián đoạn."
+    expected_authority_type: "Quy định pháp luật về điểm giấy phép lái xe."
+    answerability_rationale: "Cơ chế phục hồi điểm thuộc corpus."
+    novelty_rationale: "Phân biệt phục hồi tự động khi còn điểm với thi phục hồi sau khi hết điểm."
+    known_collision_risks: "Có thể gần intent hết điểm; điều kiện còn điểm là khóa phân biệt."
+
+  - brief_id: H1-B007
+    question: "Tôi đã đăng ký kiểm tra kiến thức để phục hồi điểm giấy phép lái xe nhưng vắng mặt thì có được bảo lưu hồ sơ cho đợt sau không?"
+    origin: scenario-derived
+    domain: license_points_recovery
+    reasoning_type: single_hop
+    difficulty: medium
+    rationale: "Nhắm vào xử lý thủ tục khi thí sinh vắng mặt."
+    user_goal: "Biết hậu quả thủ tục và khả năng dùng lại hồ sơ."
+    actor: "Người đã đăng ký kiểm tra kiến thức."
+    legal_issue: "Xử lý trường hợp vắng kiểm tra."
+    action_object: "Hồ sơ đăng ký kiểm tra phục hồi điểm."
+    conditions_exceptions: "Đã được bố trí kỳ kiểm tra nhưng không tham dự."
+    temporal_dimension: "Đợt kiểm tra hiện tại và đợt kế tiếp."
+    requested_outcome: "Kết luận về bảo lưu hoặc thủ tục phải làm lại."
+    expected_authority_type: "Thông tư về kiểm tra kiến thức phục hồi điểm."
+    answerability_rationale: "Quy trình tổ chức kiểm tra thuộc corpus."
+    novelty_rationale: "Tập trung vào vắng mặt và vòng đời hồ sơ, không hỏi nội dung bài thi."
+    known_collision_risks: "Có thể không được quy định đủ chi tiết; A4 phải xác nhận answerability."
+
+  - brief_id: H1-B008
+    question: "Có thể nhờ người khác làm thủ tục đăng ký kiểm tra kiến thức để phục hồi điểm giấy phép lái xe thay mình không?"
+    origin: scenario-derived
+    domain: license_points_recovery
+    reasoning_type: adversarial
+    difficulty: medium
+    rationale: "Thử ranh giới giữa đại diện làm thủ tục và nghĩa vụ trực tiếp của người dự kiểm tra."
+    user_goal: "Biết phạm vi được ủy quyền."
+    actor: "Người cần phục hồi điểm."
+    legal_issue: "Ủy quyền trong thủ tục kiểm tra kiến thức."
+    action_object: "Nộp đăng ký và tham gia kiểm tra."
+    conditions_exceptions: "Phân biệt nộp hồ sơ với trực tiếp dự kiểm tra."
+    temporal_dimension: "Hiện hành."
+    requested_outcome: "Kết luận riêng cho từng công đoạn nếu cần."
+    expected_authority_type: "Thông tư về kiểm tra kiến thức."
+    answerability_rationale: "Có thể trả lời nếu văn bản quy định chủ thể và hình thức nộp."
+    novelty_rationale: "Intent về đại diện thủ tục, khác điều kiện thi và kết quả thi."
+    known_collision_risks: "Nguy cơ corpus không nói rõ ủy quyền; source verifier quyết định."
+
+  - brief_id: H1-B009
+    question: "Người có giấy phép lái xe hạng dành cho ô tô có được điều khiển xe máy dung tích nhỏ chỉ dựa vào giấy phép đó không?"
+    origin: scenario-derived
+    domain: driver_license
+    reasoning_type: adversarial
+    difficulty: hard
+    rationale: "Kiểm tra tránh suy diễn một hạng giấy phép bao trùm phương tiện khác."
+    user_goal: "Xác định phạm vi loại xe được phép điều khiển."
+    actor: "Người có giấy phép lái ô tô."
+    legal_issue: "Phạm vi hiệu lực theo hạng giấy phép."
+    action_object: "Điều khiển xe máy dung tích nhỏ."
+    conditions_exceptions: "Chỉ nêu có giấy phép ô tô, không giả định thêm hạng xe máy."
+    temporal_dimension: "Theo hệ thống hạng giấy phép hiện hành."
+    requested_outcome: "Kết luận có căn cứ về phạm vi hạng."
+    expected_authority_type: "Luật quy định hạng giấy phép lái xe."
+    answerability_rationale: "Phân hạng giấy phép nằm trong luật thuộc corpus."
+    novelty_rationale: "Đặt bài toán giao nhau giữa hai nhóm phương tiện, không hỏi tuổi hay thủ tục cấp."
+    known_collision_risks: "Có thể gần câu phạm vi hạng; cần kiểm lịch sử theo cặp hạng–phương tiện."
+
+  - brief_id: H1-B010
+    question: "Người đủ tuổi lái xe nhưng đang có giấy phép lái xe hết hạn có được tiếp tục lái xe trong lúc chờ cấp đổi không?"
+    origin: scenario-derived
+    domain: driver_license
+    reasoning_type: multi_hop
+    difficulty: hard
+    rationale: "Phân biệt điều kiện tuổi, hiệu lực giấy phép và tình trạng đang làm thủ tục."
+    user_goal: "Biết có thể lái xe hợp pháp khi chờ cấp đổi."
+    actor: "Người có giấy phép đã hết hạn."
+    legal_issue: "Điều kiện hợp pháp để điều khiển phương tiện."
+    action_object: "Tiếp tục lái xe trong thời gian chờ."
+    conditions_exceptions: "Đủ tuổi nhưng giấy phép không còn hiệu lực."
+    temporal_dimension: "Khoảng chờ cấp đổi."
+    requested_outcome: "Kết luận và các điều kiện không thể thay thế cho nhau."
+    expected_authority_type: "Luật về điều kiện người lái xe và quy định giấy phép."
+    answerability_rationale: "Điều kiện người điều khiển và hiệu lực giấy phép thuộc corpus."
+    novelty_rationale: "Kết hợp ba trạng thái pháp lý thay vì hỏi đơn thuần giấy phép hết hạn."
+    known_collision_risks: "Có thể gần intent xử phạt giấy phép hết hạn; câu này chỉ hỏi quyền điều khiển."
+
+  - brief_id: H1-B011
+    question: "Người nước ngoài có giấy phép lái xe do nước ngoài cấp cần dựa vào điều kiện nào để lái xe hợp pháp tại Việt Nam?"
+    origin: scenario-derived
+    domain: driver_license
+    reasoning_type: single_hop
+    difficulty: medium
+    rationale: "Đo khả năng nêu đúng điều kiện công nhận giấy phép nước ngoài."
+    user_goal: "Xác định giấy tờ lái xe hợp lệ tại Việt Nam."
+    actor: "Người nước ngoài có giấy phép nước ngoài."
+    legal_issue: "Giá trị sử dụng của giấy phép nước ngoài."
+    action_object: "Điều khiển phương tiện tại Việt Nam."
+    conditions_exceptions: "Không giả định loại giấy phép quốc tế hay điều ước cụ thể."
+    temporal_dimension: "Trong thời gian ở Việt Nam."
+    requested_outcome: "Các điều kiện cần kiểm tra, không suy đoán trường hợp cụ thể."
+    expected_authority_type: "Luật về giấy phép lái xe và điều kiện người lái."
+    answerability_rationale: "Có thể trả lời ở mức nguyên tắc nếu corpus quy định."
+    novelty_rationale: "Chủ thể xuyên biên giới, khác các thủ tục cấp đổi giấy phép trong nước."
+    known_collision_risks: "Có nguy cơ cần điều ước ngoài corpus; A4 có thể chuyển refusal nếu thiếu."
+
+  - brief_id: H1-B012
+    question: "Người lái ô tô vượt đèn đỏ thì ngoài tiền phạt còn có thể bị trừ điểm giấy phép lái xe không?"
+    origin: scenario-derived
+    domain: sanctions
+    reasoning_type: multi_hop
+    difficulty: medium
+    rationale: "Yêu cầu tổng hợp hai loại hậu quả của cùng hành vi."
+    user_goal: "Biết đầy đủ hậu quả xử lý của hành vi."
+    actor: "Người điều khiển ô tô."
+    legal_issue: "Tiền phạt và trừ điểm."
+    action_object: "Hành vi không chấp hành tín hiệu đèn giao thông."
+    conditions_exceptions: "Không giả định gây tai nạn."
+    temporal_dimension: "Theo chế tài hiện hành."
+    requested_outcome: "Các loại hậu quả và điều kiện áp dụng."
+    expected_authority_type: "Nghị định xử phạt giao thông."
+    answerability_rationale: "Chế tài và điểm giấy phép thuộc corpus."
+    novelty_rationale: "Kết hợp chế tài tài chính và cơ chế điểm, với điều kiện không gây tai nạn."
+    known_collision_risks: "Hành vi phổ biến có thể đã có trong gold cũ; cần kiểm contamination nghiêm ngặt."
+
+  - brief_id: H1-B013
+    question: "Chủ xe giao ô tô cho người không đủ điều kiện lái xe thì trách nhiệm xử phạt được xác định thế nào?"
+    origin: scenario-derived
+    domain: sanctions
+    reasoning_type: single_hop
+    difficulty: medium
+    rationale: "Nhắm vào trách nhiệm của chủ xe thay vì người trực tiếp lái."
+    user_goal: "Biết rủi ro pháp lý khi giao xe."
+    actor: "Chủ ô tô."
+    legal_issue: "Xử phạt hành vi giao xe cho người không đủ điều kiện."
+    action_object: "Giao phương tiện."
+    conditions_exceptions: "Người nhận xe không đáp ứng điều kiện lái."
+    temporal_dimension: "Hiện hành."
+    requested_outcome: "Căn cứ xác định trách nhiệm và phạm vi chế tài."
+    expected_authority_type: "Nghị định xử phạt giao thông."
+    answerability_rationale: "Hành vi của chủ phương tiện thuộc nghị định trong corpus."
+    novelty_rationale: "Chuyển trọng tâm sang chủ xe và hành vi giao xe."
+    known_collision_risks: "Có thể trùng intent giao xe cho người chưa đủ tuổi/không GPLX; fingerprint cần xét điều kiện cụ thể."
+
+  - brief_id: H1-B014
+    question: "Một hành vi vi phạm giao thông đã bị trừ điểm giấy phép lái xe thì có nghĩa là không bị phạt tiền nữa đúng không?"
+    origin: user-authored
+    domain: sanctions
+    reasoning_type: adversarial
+    difficulty: easy
+    rationale: "Phản bác nhầm lẫn rằng trừ điểm thay thế mọi hình thức xử phạt khác."
+    user_goal: "Hiểu quan hệ giữa trừ điểm và phạt tiền."
+    actor: "Người vi phạm giao thông."
+    legal_issue: "Quan hệ giữa các hậu quả pháp lý."
+    action_object: "Một hành vi có quy định trừ điểm."
+    conditions_exceptions: "Không chỉ định hành vi cụ thể."
+    temporal_dimension: "Hiện hành."
+    requested_outcome: "Kết luận nguyên tắc, có giới hạn."
+    expected_authority_type: "Nghị định xử phạt và quy định về điểm giấy phép."
+    answerability_rationale: "Corpus chứa cơ chế trừ điểm và chế tài."
+    novelty_rationale: "Intent khái niệm quan hệ chế tài, không truy vấn mức phạt của một hành vi."
+    known_collision_risks: "Có thể quá rộng; author phải giữ câu hỏi ở nguyên tắc corpus hỗ trợ."
+
+  - brief_id: H1-B015
+    question: "Tôi bị phạt nguội ở nước ngoài khi thuê xe thì các văn bản trong bộ dữ liệu này có xác định được mức phạt không?"
+    origin: synthetic-gap-fill
+    domain: sanctions
+    reasoning_type: refusal
+    difficulty: easy
+    rationale: "Tạo refusal rõ theo phạm vi tài phán ngoài Việt Nam."
+    user_goal: "Tìm mức phạt cho vi phạm ở nước ngoài."
+    actor: "Người thuê xe và vi phạm ở nước ngoài."
+    legal_issue: "Chế tài thuộc pháp luật nước ngoài."
+    action_object: "Phạt nguội khi thuê xe."
+    conditions_exceptions: "Hành vi xảy ra ngoài Việt Nam."
+    temporal_dimension: "Không xác định."
+    requested_outcome: "Xác định có đủ căn cứ trong corpus hay phải từ chối."
+    expected_authority_type: "Pháp luật nước ngoài, không thuộc corpus."
+    answerability_rationale: "Corpus chỉ chứa văn bản Việt Nam trong phạm vi giao thông đường bộ."
+    novelty_rationale: "Refusal theo phạm vi tài phán, khác thiếu chi tiết về một hành vi trong nước."
+    known_collision_risks: "Có thể gần refusal ngoài phạm vi chung; cần kiểm cluster tài phán."
+
+  - brief_id: H1-B016
+    question: "Ô tô mới chưa qua sử dụng thuộc trường hợp nào được miễn kiểm định lần đầu?"
+    origin: scenario-derived
+    domain: inspection
+    reasoning_type: single_hop
+    difficulty: medium
+    rationale: "Đo điều kiện miễn kiểm định lần đầu cho xe mới."
+    user_goal: "Biết xe mới có đủ điều kiện miễn kiểm định hay không."
+    actor: "Chủ ô tô mới."
+    legal_issue: "Phạm vi miễn kiểm định lần đầu."
+    action_object: "Kiểm định an toàn kỹ thuật và môi trường."
+    conditions_exceptions: "Xe mới, chưa qua sử dụng."
+    temporal_dimension: "Hiện hành."
+    requested_outcome: "Các điều kiện phải đồng thời đáp ứng."
+    expected_authority_type: "Thông tư về kiểm định phương tiện."
+    answerability_rationale: "Miễn kiểm định lần đầu thuộc corpus."
+    novelty_rationale: "Nhắm vào điều kiện miễn, không hỏi chu kỳ kiểm định."
+    known_collision_risks: "Chủ đề phổ biến; kiểm contamination theo cụm xe mới/miễn lần đầu."
+
+  - brief_id: H1-B017
+    question: "Xe đã cải tạo thay đổi kết cấu cần trải qua những thủ tục nào trước khi được kiểm định để lưu hành?"
+    origin: scenario-derived
+    domain: inspection
+    reasoning_type: multi_hop
+    difficulty: hard
+    rationale: "Tổng hợp chứng nhận cải tạo và kiểm định phương tiện."
+    user_goal: "Đưa xe cải tạo vào lưu hành hợp pháp."
+    actor: "Chủ xe đã cải tạo kết cấu."
+    legal_issue: "Chuỗi thủ tục sau cải tạo."
+    action_object: "Chứng nhận và kiểm định xe cải tạo."
+    conditions_exceptions: "Có thay đổi kết cấu thuộc diện cải tạo."
+    temporal_dimension: "Trước khi lưu hành."
+    requested_outcome: "Thứ tự các thủ tục và điều kiện chuyển bước."
+    expected_authority_type: "Thông tư về chứng nhận cải tạo và kiểm định."
+    answerability_rationale: "Corpus có văn bản chuyên ngành kiểm định/cải tạo."
+    novelty_rationale: "Intent chuỗi thủ tục của xe cải tạo, khác miễn kiểm định xe mới."
+    known_collision_risks: "Có thể gần câu hồ sơ cải tạo; mục tiêu ở đây là trình tự đầu-cuối."
+
+  - brief_id: H1-B018
+    question: "Xe quá hạn kiểm định đang nằm tại nhà có được tự chạy đến cơ sở đăng kiểm không?"
+    origin: scenario-derived
+    domain: inspection
+    reasoning_type: adversarial
+    difficulty: hard
+    rationale: "Thử suy diễn từ mục đích đi đăng kiểm thành quyền lưu hành."
+    user_goal: "Biết cách hợp pháp đưa xe quá hạn đến kiểm định."
+    actor: "Chủ xe có chứng nhận kiểm định đã hết hạn."
+    legal_issue: "Quyền tham gia giao thông khi kiểm định hết hạn."
+    action_object: "Tự điều khiển xe đến cơ sở đăng kiểm."
+    conditions_exceptions: "Xe không có chứng nhận kiểm định còn hiệu lực."
+    temporal_dimension: "Ngày di chuyển sau khi hết hạn."
+    requested_outcome: "Kết luận và tránh tạo ngoại lệ không có căn cứ."
+    expected_authority_type: "Quy định điều kiện phương tiện và kiểm định."
+    answerability_rationale: "Có thể cần nối luật điều kiện lưu hành với thông tư kiểm định."
+    novelty_rationale: "Tình huống mục đích hợp lý nhưng giấy tờ hết hiệu lực, kiểm tra suy diễn ngoại lệ."
+    known_collision_risks: "Có thể gần xử phạt xe quá hạn; đây là quyền lưu hành, không hỏi mức phạt."
+
+  - brief_id: H1-B019
+    question: "Bộ dữ liệu có đủ căn cứ để xác định một mẫu xe điện cụ thể đạt tiêu chuẩn kỹ thuật của nhà sản xuất hay không?"
+    origin: synthetic-gap-fill
+    domain: inspection
+    reasoning_type: refusal
+    difficulty: medium
+    rationale: "Refusal do thiếu dữ liệu kỹ thuật theo từng mẫu xe."
+    user_goal: "Đánh giá đạt chuẩn cho một mẫu xe cụ thể."
+    actor: "Người mua xe điện."
+    legal_issue: "Chứng minh thông số và chất lượng của sản phẩm cụ thể."
+    action_object: "Mẫu xe điện theo hãng."
+    conditions_exceptions: "Không cung cấp hồ sơ thử nghiệm hay chứng nhận của xe."
+    temporal_dimension: "Hiện tại."
+    requested_outcome: "Xác định corpus có đủ bằng chứng để kết luận hay không."
+    expected_authority_type: "Hồ sơ kỹ thuật/chứng nhận sản phẩm ngoài corpus."
+    answerability_rationale: "Corpus là quy phạm pháp luật, không phải cơ sở dữ liệu chứng nhận từng mẫu xe."
+    novelty_rationale: "Refusal theo thiếu dữ liệu thực chứng sản phẩm, khác ngoài phạm vi tài phán."
+    known_collision_risks: "Có thể gần câu hỏi tư vấn mua xe; cần giữ mục tiêu chứng minh đạt chuẩn."
+
+  - brief_id: H1-B020
+    question: "Khi gặp đèn vàng, người điều khiển xe phải xử lý thế nào nếu đã đi quá vạch dừng?"
+    origin: scenario-derived
+    domain: traffic_rules
+    reasoning_type: single_hop
+    difficulty: easy
+    rationale: "Kiểm tra quy tắc có điều kiện theo vị trí xe tại thời điểm tín hiệu đổi."
+    user_goal: "Biết hành vi đúng khi đèn chuyển vàng."
+    actor: "Người điều khiển phương tiện."
+    legal_issue: "Chấp hành tín hiệu đèn vàng."
+    action_object: "Đi tiếp hoặc dừng."
+    conditions_exceptions: "Xe đã đi quá vạch dừng."
+    temporal_dimension: "Tại thời điểm đèn chuyển vàng."
+    requested_outcome: "Cách xử lý đúng cho điều kiện đã nêu."
+    expected_authority_type: "Luật về quy tắc giao thông đường bộ."
+    answerability_rationale: "Quy tắc tín hiệu giao thông thuộc corpus."
+    novelty_rationale: "Khóa vào vị trí đã qua vạch, tránh câu hỏi chung về đèn vàng."
+    known_collision_risks: "Hành vi phổ biến có khả năng đã dùng; cần contamination check."
+
+  - brief_id: H1-B021
+    question: "Xe ưu tiên đang làm nhiệm vụ có được bỏ qua mọi chỉ dẫn của người điều khiển giao thông không?"
+    origin: user-authored
+    domain: traffic_rules
+    reasoning_type: adversarial
+    difficulty: medium
+    rationale: "Phản biện mệnh đề tuyệt đối hóa quyền ưu tiên."
+    user_goal: "Hiểu giới hạn quyền của xe ưu tiên."
+    actor: "Người điều khiển xe ưu tiên đang làm nhiệm vụ."
+    legal_issue: "Thứ tự và giới hạn chấp hành báo hiệu giao thông."
+    action_object: "Chỉ dẫn của người điều khiển giao thông."
+    conditions_exceptions: "Xe đang phát tín hiệu ưu tiên hợp lệ."
+    temporal_dimension: "Trong khi thực hiện nhiệm vụ."
+    requested_outcome: "Kết luận có giới hạn, không tuyệt đối hóa."
+    expected_authority_type: "Luật về quy tắc giao thông và xe ưu tiên."
+    answerability_rationale: "Quy tắc xe ưu tiên thuộc luật trong corpus."
+    novelty_rationale: "Nhắm xung đột giữa quyền ưu tiên và chỉ dẫn trực tiếp."
+    known_collision_risks: "Có thể gần câu xe ưu tiên được vượt đèn; fingerprint phải giữ đối tượng chỉ dẫn con người."
+
+  - brief_id: H1-B022
+    question: "Khi chuyển làn trên đường có nhiều làn cùng chiều, người lái xe phải bảo đảm những điều kiện nào?"
+    origin: scenario-derived
+    domain: traffic_rules
+    reasoning_type: single_hop
+    difficulty: easy
+    rationale: "Đo khả năng liệt kê đầy đủ điều kiện của thao tác chuyển làn."
+    user_goal: "Thực hiện chuyển làn đúng luật."
+    actor: "Người điều khiển xe."
+    legal_issue: "Điều kiện chuyển làn."
+    action_object: "Chuyển từ làn đang đi sang làn cùng chiều."
+    conditions_exceptions: "Đường có nhiều làn cùng chiều."
+    temporal_dimension: "Tại thời điểm chuyển làn."
+    requested_outcome: "Các điều kiện bắt buộc."
+    expected_authority_type: "Luật về quy tắc giao thông."
+    answerability_rationale: "Quy tắc chuyển làn thuộc corpus."
+    novelty_rationale: "Một thao tác cụ thể, không nhập với vượt xe hoặc chuyển hướng."
+    known_collision_risks: "Dễ trùng gold phổ thông; bắt buộc prescreen lịch sử."
+
+  - brief_id: H1-B023
+    question: "Người đi bộ băng qua đường tại nơi không có đèn tín hiệu và không có vạch kẻ đường phải tuân theo nguyên tắc nào?"
+    origin: scenario-derived
+    domain: traffic_rules
+    reasoning_type: single_hop
+    difficulty: medium
+    rationale: "Bao phủ quy tắc cho người đi bộ ngoài điểm qua đường có tổ chức."
+    user_goal: "Qua đường an toàn và đúng quy định."
+    actor: "Người đi bộ."
+    legal_issue: "Quy tắc qua đường khi thiếu hạ tầng hướng dẫn."
+    action_object: "Băng qua phần đường xe chạy."
+    conditions_exceptions: "Không có đèn hoặc vạch dành cho người đi bộ."
+    temporal_dimension: "Tại thời điểm qua đường."
+    requested_outcome: "Nguyên tắc và trách nhiệm quan sát/nhường đường."
+    expected_authority_type: "Luật về quy tắc giao thông."
+    answerability_rationale: "Quy tắc người đi bộ thuộc corpus."
+    novelty_rationale: "Chủ thể phi cơ giới và điều kiện không có điểm qua đường."
+    known_collision_risks: "Có thể gần intent người đi bộ qua đường; giữ điều kiện thiếu báo hiệu."
+
+  - brief_id: H1-B024
+    question: "Tổ chức muốn đặt tạm vật liệu xây dựng trên phần đất dành cho đường bộ phải xin phép hoặc đáp ứng điều kiện gì?"
+    origin: scenario-derived
+    domain: road_infrastructure
+    reasoning_type: multi_hop
+    difficulty: hard
+    rationale: "Kết hợp bảo vệ kết cấu đường bộ với điều kiện sử dụng tạm thời."
+    user_goal: "Tổ chức tập kết vật liệu mà không vi phạm phạm vi bảo vệ đường."
+    actor: "Tổ chức thi công xây dựng."
+    legal_issue: "Sử dụng tạm thời phần đất dành cho đường bộ."
+    action_object: "Đặt vật liệu xây dựng."
+    conditions_exceptions: "Mục đích tạm thời, có thể ảnh hưởng an toàn giao thông."
+    temporal_dimension: "Trong thời gian thi công."
+    requested_outcome: "Điều kiện và thủ tục/chủ thể cho phép nếu có."
+    expected_authority_type: "Luật Đường bộ và nghị định hướng dẫn."
+    answerability_rationale: "Corpus có luật hạ tầng và nghị định triển khai."
+    novelty_rationale: "Tập trung khai thác tạm thời không gian đường, khác hành vi giao thông."
+    known_collision_risks: "Khái niệm phần đất/hành lang có thể mơ hồ; author cần xác định thuật ngữ theo nguồn."
+
+  - brief_id: H1-B025
+    question: "Cây trồng trong hành lang an toàn đường bộ che khuất biển báo thì ai có trách nhiệm xử lý?"
+    origin: scenario-derived
+    domain: road_infrastructure
+    reasoning_type: single_hop
+    difficulty: medium
+    rationale: "Bao phủ nghĩa vụ bảo đảm tầm nhìn và trách nhiệm quản lý."
+    user_goal: "Xác định chủ thể phải khắc phục vật cản tầm nhìn."
+    actor: "Chủ sử dụng đất và cơ quan quản lý liên quan."
+    legal_issue: "Trách nhiệm với cây che khuất báo hiệu."
+    action_object: "Chặt tỉa hoặc xử lý cây."
+    conditions_exceptions: "Cây nằm trong hành lang và gây che khuất."
+    temporal_dimension: "Khi phát hiện nguy cơ."
+    requested_outcome: "Chủ thể và phạm vi trách nhiệm."
+    expected_authority_type: "Luật Đường bộ hoặc nghị định hướng dẫn."
+    answerability_rationale: "Bảo vệ hạ tầng và hành lang đường bộ thuộc corpus."
+    novelty_rationale: "Tình huống trách nhiệm do vật thể từ đất liền kề, không hỏi cấp phép sử dụng đường."
+    known_collision_risks: "Có thể nguồn chỉ quy định nghĩa vụ chung; A4 phải tránh suy đoán chủ thể."
+
+  - brief_id: H1-B026
+    question: "Bộ dữ liệu có cho biết tuyến đường cụ thể trước nhà tôi thuộc hành lang an toàn rộng bao nhiêu mét không?"
+    origin: synthetic-gap-fill
+    domain: road_infrastructure
+    reasoning_type: refusal
+    difficulty: easy
+    rationale: "Refusal do thiếu dữ liệu phân loại và hồ sơ của tuyến đường cụ thể."
+    user_goal: "Xác định kích thước hành lang tại một địa chỉ."
+    actor: "Chủ đất ven đường."
+    legal_issue: "Ranh giới hành lang an toàn của tuyến cụ thể."
+    action_object: "Đo khoảng cách hành lang."
+    conditions_exceptions: "Không cung cấp cấp đường, mốc giới hoặc hồ sơ địa chính."
+    temporal_dimension: "Hiện tại."
+    requested_outcome: "Xác định corpus có đủ dữ kiện để đưa con số hay không."
+    expected_authority_type: "Hồ sơ tuyến đường/quy hoạch và dữ liệu địa phương ngoài corpus."
+    answerability_rationale: "Văn bản quy phạm không đủ xác định thực địa cho một địa chỉ không có dữ kiện."
+    novelty_rationale: "Refusal theo thiếu dữ liệu thực địa, khác thiếu thông số sản phẩm hoặc ngoài tài phán."
+    known_collision_risks: "Có thể trả lời công thức chung; phải giữ yêu cầu con số cho tuyến cụ thể."
+
+  - brief_id: H1-B027
+    question: "Nghị định về xử phạt giao thông trong corpus bắt đầu áp dụng từ ngày nào đối với hành vi xảy ra đầu năm 2025?"
+    origin: scenario-derived
+    domain: validity_effective_date
+    reasoning_type: temporal
+    difficulty: easy
+    rationale: "Kiểm tra mốc hiệu lực đã được manifest xác minh."
+    user_goal: "Chọn đúng văn bản cho hành vi theo ngày xảy ra."
+    actor: "Người đánh giá một vi phạm giao thông."
+    legal_issue: "Ngày bắt đầu hiệu lực của nghị định xử phạt."
+    action_object: "Áp dụng chế tài cho hành vi đầu năm 2025."
+    conditions_exceptions: "Ngày hành vi nằm sát mốc chuyển năm."
+    temporal_dimension: "Đầu năm 2025."
+    requested_outcome: "Mốc hiệu lực và hệ quả lựa chọn văn bản."
+    expected_authority_type: "Điều khoản hiệu lực của nghị định xử phạt."
+    answerability_rationale: "Manifest/corpus có ngày hiệu lực được xác minh cho nghị định."
+    novelty_rationale: "Intent chọn văn bản theo mốc hiệu lực, không hỏi mức chế tài."
+    known_collision_risks: "Có thể gần các câu ngày hiệu lực; novelty dựa vào hành vi sát mốc áp dụng."
+
+  - brief_id: H1-B028
+    question: "Một quy định mới về đăng ký xe được ký ban hành nhưng chưa đến ngày có hiệu lực thì có áp dụng ngay cho hồ sơ nộp trước ngày hiệu lực không?"
+    origin: scenario-derived
+    domain: validity_effective_date
+    reasoning_type: temporal
+    difficulty: hard
+    rationale: "Phân biệt ngày ban hành, ngày hiệu lực và thời điểm nộp hồ sơ."
+    user_goal: "Biết quy định nào điều chỉnh hồ sơ ở giai đoạn chuyển tiếp."
+    actor: "Chủ xe nộp hồ sơ đăng ký."
+    legal_issue: "Áp dụng văn bản theo thời gian."
+    action_object: "Hồ sơ nộp trước ngày hiệu lực."
+    conditions_exceptions: "Văn bản đã ban hành nhưng chưa có hiệu lực; chưa giả định điều khoản chuyển tiếp."
+    temporal_dimension: "Khoảng giữa ngày ban hành và ngày hiệu lực."
+    requested_outcome: "Nguyên tắc và nhu cầu kiểm tra điều khoản chuyển tiếp."
+    expected_authority_type: "Điều khoản hiệu lực/chuyển tiếp của văn bản đăng ký xe."
+    answerability_rationale: "Có thể trả lời nếu corpus chứa đầy đủ điều khoản hiệu lực và chuyển tiếp."
+    novelty_rationale: "Tách ba mốc thời gian của hồ sơ, khác câu chỉ hỏi ngày văn bản có hiệu lực."
+    known_collision_risks: "Manifest có ngày chưa verified cho một số văn bản; A4 có thể yêu cầu nguồn bổ sung hoặc loại."
+
+  - brief_id: H1-B029
+    question: "Các văn bản trong corpus có đủ để xác định quy định giao thông nào sẽ có hiệu lực vào năm 2030 không?"
+    origin: synthetic-gap-fill
+    domain: validity_effective_date
+    reasoning_type: refusal
+    difficulty: easy
+    rationale: "Refusal đối với dự báo pháp luật tương lai ngoài snapshot."
+    user_goal: "Dự báo quy định áp dụng trong tương lai xa."
+    actor: "Người lập kế hoạch dài hạn."
+    legal_issue: "Hiệu lực của pháp luật chưa có trong corpus."
+    action_object: "Quy định giao thông năm 2030."
+    conditions_exceptions: "Không có văn bản tương lai hoặc dữ liệu cập nhật sau snapshot."
+    temporal_dimension: "Năm 2030."
+    requested_outcome: "Giới hạn kết luận theo snapshot."
+    expected_authority_type: "Văn bản tương lai ngoài corpus."
+    answerability_rationale: "Không thể khẳng định thay đổi pháp luật chưa được ban hành hoặc chưa có trong snapshot."
+    novelty_rationale: "Refusal theo bất định tương lai, khác thiếu dữ liệu trường hợp cụ thể."
+    known_collision_risks: "Có thể gần câu ngoài phạm vi thời gian; kiểm cluster future-law."
+
+  - brief_id: H1-B030
+    question: "Nếu một thông tư cũ về đăng ký xe đã bị bãi bỏ thì hồ sơ đã hoàn tất theo thông tư đó có tự động mất giá trị không?"
+    origin: scenario-derived
+    domain: validity_repeal
+    reasoning_type: temporal
+    difficulty: hard
+    rationale: "Thử tránh suy diễn hồi tố từ việc bãi bỏ văn bản."
+    user_goal: "Biết giá trị của kết quả thủ tục đã hoàn tất."
+    actor: "Chủ xe có hồ sơ đã giải quyết."
+    legal_issue: "Hệ quả của bãi bỏ đối với quan hệ đã hoàn thành."
+    action_object: "Giá trị đăng ký xe đã cấp."
+    conditions_exceptions: "Hồ sơ hoàn tất trước khi văn bản cũ bị bãi bỏ."
+    temporal_dimension: "Trước và sau thời điểm bãi bỏ."
+    requested_outcome: "Kết luận trong giới hạn điều khoản chuyển tiếp."
+    expected_authority_type: "Điều khoản bãi bỏ/chuyển tiếp của văn bản đăng ký xe."
+    answerability_rationale: "Cần corpus chứa quan hệ thay thế và điều khoản chuyển tiếp."
+    novelty_rationale: "Tập trung hiệu lực của kết quả đã hoàn tất, không hỏi quy trình hồ sơ mới."
+    known_collision_risks: "Dễ thiếu căn cứ trực tiếp; A4 phải loại nếu chỉ có nguyên tắc suy diễn."
+
+  - brief_id: H1-B031
+    question: "Khi văn bản mới chỉ bãi bỏ một phần quy định cũ, có thể coi toàn bộ văn bản cũ đều hết hiệu lực không?"
+    origin: user-authored
+    domain: validity_repeal
+    reasoning_type: adversarial
+    difficulty: medium
+    rationale: "Phản bác suy diễn bãi bỏ một phần thành bãi bỏ toàn bộ."
+    user_goal: "Xác định phạm vi quy định còn hiệu lực."
+    actor: "Người áp dụng pháp luật."
+    legal_issue: "Phạm vi bãi bỏ văn bản."
+    action_object: "Các điều khoản không bị nêu là bãi bỏ."
+    conditions_exceptions: "Văn bản mới chỉ nêu bãi bỏ một phần."
+    temporal_dimension: "Sau ngày quy định bãi bỏ có hiệu lực."
+    requested_outcome: "Nguyên tắc đọc phạm vi bãi bỏ dựa trên nguồn."
+    expected_authority_type: "Điều khoản bãi bỏ trong văn bản liên quan."
+    answerability_rationale: "Có thể trả lời nếu corpus thể hiện rõ phạm vi bãi bỏ."
+    novelty_rationale: "Intent cấu trúc hiệu lực từng phần, khác hỏi ngày hiệu lực."
+    known_collision_risks: "Có thể quá khái quát; author phải gắn vào cặp văn bản corpus nếu được source-verify."
+
+  - brief_id: H1-B032
+    question: "Thông tư mới thay thế quy trình đăng ký xe cũ thì hồ sơ đang xử lý dở phải tiếp tục theo quy trình nào?"
+    origin: scenario-derived
+    domain: validity_replacement
+    reasoning_type: multi_hop
+    difficulty: hard
+    rationale: "Yêu cầu nối quan hệ thay thế với điều khoản chuyển tiếp."
+    user_goal: "Hoàn tất hồ sơ đang xử lý khi đổi quy định."
+    actor: "Chủ xe có hồ sơ đang giải quyết."
+    legal_issue: "Quy tắc áp dụng cho hồ sơ chuyển tiếp."
+    action_object: "Hồ sơ đăng ký xe chưa hoàn tất."
+    conditions_exceptions: "Nộp theo quy định cũ, chưa có kết quả khi quy định mới hiệu lực."
+    temporal_dimension: "Qua mốc văn bản mới có hiệu lực."
+    requested_outcome: "Xác định quy trình tiếp tục và điều kiện chuyển tiếp."
+    expected_authority_type: "Thông tư mới và điều khoản chuyển tiếp/thay thế."
+    answerability_rationale: "Có thể trả lời nếu văn bản corpus có điều khoản chuyển tiếp."
+    novelty_rationale: "Intent hồ sơ đang xử lý dở, khác hồ sơ hoàn tất trước bãi bỏ."
+    known_collision_risks: "Gần H1-B028; B032 nhấn quan hệ thay thế và trạng thái đang xử lý sau mốc."
+
+  - brief_id: H1-B033
+    question: "Một nghị định hướng dẫn luật cũ còn được viện dẫn sau khi luật mới có hiệu lực thì phải kiểm tra những gì trước khi áp dụng?"
+    origin: scenario-derived
+    domain: validity_replacement
+    reasoning_type: multi_hop
+    difficulty: hard
+    rationale: "Đo reasoning về tính tương thích, thay thế và điều khoản chuyển tiếp giữa nhiều tầng văn bản."
+    user_goal: "Tránh áp dụng nhầm văn bản hướng dẫn cũ."
+    actor: "Người áp dụng pháp luật."
+    legal_issue: "Hiệu lực tiếp tục của văn bản hướng dẫn."
+    action_object: "Nghị định ban hành theo luật cũ."
+    conditions_exceptions: "Luật mới đã có hiệu lực nhưng chưa giả định nghị định cũ bị bãi bỏ toàn bộ."
+    temporal_dimension: "Sau ngày luật mới có hiệu lực."
+    requested_outcome: "Checklist căn cứ cần đối chiếu, không kết luận vượt nguồn."
+    expected_authority_type: "Luật mới, nghị định và điều khoản chuyển tiếp."
+    answerability_rationale: "Corpus có luật và nghị định liên nhánh; source verification phải xác định cặp cụ thể."
+    novelty_rationale: "Quan hệ luật–nghị định theo tầng hiệu lực, khác thay thế hai thông tư cùng loại."
+    known_collision_risks: "Có thể cần kiến thức hiệu lực ngoài corpus; phải fail closed nếu thiếu điều khoản."
+
+  - brief_id: H1-B034
+    question: "Văn bản mới dùng thuật ngữ khác văn bản cũ thì có thể mặc nhiên coi hai thuật ngữ có cùng phạm vi không?"
+    origin: user-authored
+    domain: validity_replacement
+    reasoning_type: adversarial
+    difficulty: hard
+    rationale: "Chống đồng nhất khái niệm chỉ vì bối cảnh tương tự."
+    user_goal: "Biết cách đối chiếu thuật ngữ qua các phiên bản pháp luật."
+    actor: "Người đọc văn bản."
+    legal_issue: "Phạm vi định nghĩa khi văn bản thay thế."
+    action_object: "Hai thuật ngữ gần nghĩa."
+    conditions_exceptions: "Không có mệnh đề chuyển đổi thuật ngữ được nêu trong câu hỏi."
+    temporal_dimension: "Qua hai thế hệ văn bản."
+    requested_outcome: "Kết luận thận trọng và tiêu chí cần đối chiếu."
+    expected_authority_type: "Điều khoản định nghĩa và chuyển tiếp của văn bản."
+    answerability_rationale: "Có thể xây dựng case cụ thể nếu corpus thể hiện thay đổi thuật ngữ."
+    novelty_rationale: "Intent về semantic scope của khái niệm, không phải ngày hay thủ tục chuyển tiếp."
+    known_collision_risks: "Hiện còn trừu tượng; A2 chỉ author nếu tìm được cặp thuật ngữ có nguồn rõ."
+
+  - brief_id: H1-B035
+    question: "Giấy chứng nhận kiểm định được cấp trước khi quy trình mới có hiệu lực có tiếp tục dùng đến hết thời hạn ghi trên giấy không?"
+    origin: scenario-derived
+    domain: validity_transition
+    reasoning_type: temporal
+    difficulty: medium
+    rationale: "Kiểm tra giá trị chuyển tiếp của giấy tờ đã cấp."
+    user_goal: "Biết giấy chứng nhận hiện có còn dùng được bao lâu."
+    actor: "Chủ xe có giấy chứng nhận kiểm định còn thời hạn."
+    legal_issue: "Giá trị giấy tờ qua thay đổi quy trình."
+    action_object: "Giấy chứng nhận kiểm định."
+    conditions_exceptions: "Được cấp hợp lệ trước quy định mới và chưa hết hạn."
+    temporal_dimension: "Sau ngày quy trình mới có hiệu lực."
+    requested_outcome: "Kết luận về tiếp tục sử dụng và ngoại lệ."
+    expected_authority_type: "Điều khoản chuyển tiếp của thông tư kiểm định."
+    answerability_rationale: "Có thể trả lời nếu thông tư quy định giá trị giấy tờ đã cấp."
+    novelty_rationale: "Tập trung giấy chứng nhận kiểm định còn hạn, khác hồ sơ đang giải quyết."
+    known_collision_risks: "Có thể gần B030 về kết quả đã cấp; domain và loại giấy tờ là điểm phân biệt nhưng vẫn cần semantic review."
+
+  - brief_id: H1-B036
+    question: "Biển số đã cấp theo quy định cũ có phải đổi ngay chỉ vì quy định đăng ký xe mới bắt đầu có hiệu lực không?"
+    origin: scenario-derived
+    domain: validity_transition
+    reasoning_type: single_hop
+    difficulty: medium
+    rationale: "Kiểm tra nghĩa vụ hành động đối với tài sản/giấy tờ tồn tại qua mốc chuyển tiếp."
+    user_goal: "Biết có phải chủ động đổi biển số."
+    actor: "Chủ xe có biển số cấp hợp lệ trước đây."
+    legal_issue: "Hiệu lực chuyển tiếp của biển số đã cấp."
+    action_object: "Đổi biển số."
+    conditions_exceptions: "Không có thay đổi chủ xe hay hư hỏng biển."
+    temporal_dimension: "Ngay sau ngày quy định mới có hiệu lực."
+    requested_outcome: "Kết luận có cần hành động ngay hay không."
+    expected_authority_type: "Điều khoản chuyển tiếp của thông tư đăng ký xe."
+    answerability_rationale: "Thuộc phạm vi quản lý biển số và chuyển tiếp."
+    novelty_rationale: "Cô lập nghĩa vụ đổi biển do thay đổi pháp luật, không do tình trạng xe/chủ xe."
+    known_collision_risks: "Gần B003/B004 về đổi biển; fingerprint khóa nguyên nhân duy nhất là văn bản mới."
+
+  - brief_id: H1-B037
+    question: "Hồ sơ kiểm định nộp trước ngày quy định mới có hiệu lực nhưng bị yêu cầu bổ sung sau ngày đó thì áp dụng bộ hồ sơ nào?"
+    origin: scenario-derived
+    domain: validity_transition
+    reasoning_type: multi_hop
+    difficulty: hard
+    rationale: "Tạo tình huống chuyển tiếp khó với hồ sơ chưa đầy đủ."
+    user_goal: "Biết căn cứ bổ sung hồ sơ đúng thời điểm."
+    actor: "Chủ xe có hồ sơ kiểm định cần bổ sung."
+    legal_issue: "Xử lý hồ sơ chuyển tiếp chưa hoàn thiện."
+    action_object: "Thành phần hồ sơ bổ sung."
+    conditions_exceptions: "Nộp trước mốc mới, bổ sung sau mốc mới."
+    temporal_dimension: "Hai thời điểm ở hai phía ngày hiệu lực."
+    requested_outcome: "Quy tắc chọn bộ hồ sơ và điều kiện chuyển tiếp."
+    expected_authority_type: "Thông tư kiểm định và điều khoản chuyển tiếp."
+    answerability_rationale: "Chỉ author nếu văn bản nêu rõ hồ sơ đã tiếp nhận hoặc bổ sung."
+    novelty_rationale: "Khác B032 ở loại thủ tục và trạng thái hồ sơ thiếu thành phần."
+    known_collision_risks: "Semantic collision cao với hồ sơ đăng ký đang xử lý; bắt buộc hai reviewer nếu vào review band."
+
+  - brief_id: H1-B038
+    question: "Giấy phép lái xe được cấp trước khi hệ thống điểm có hiệu lực có tự động được tính điểm hay phải đổi giấy phép mới?"
+    origin: scenario-derived
+    domain: validity_license
+    reasoning_type: temporal
+    difficulty: hard
+    rationale: "Kết hợp giấy phép đã cấp, mốc áp dụng hệ thống điểm và nghĩa vụ đổi giấy."
+    user_goal: "Hiểu trạng thái giấy phép cũ khi cơ chế điểm bắt đầu."
+    actor: "Người có giấy phép lái xe cấp trước cơ chế điểm."
+    legal_issue: "Áp dụng chuyển tiếp của hệ thống điểm."
+    action_object: "Điểm và giá trị giấy phép cũ."
+    conditions_exceptions: "Giấy phép còn hiệu lực."
+    temporal_dimension: "Trước và sau mốc cơ chế điểm có hiệu lực."
+    requested_outcome: "Kết luận về điểm và việc có phải đổi giấy."
+    expected_authority_type: "Luật về điểm giấy phép và điều khoản chuyển tiếp."
+    answerability_rationale: "Cơ chế điểm giấy phép thuộc corpus."
+    novelty_rationale: "Intent chuyển tiếp cấp hệ thống, khác phục hồi điểm sau vi phạm."
+    known_collision_risks: "Có thể đã có câu phổ biến khi luật mới hiệu lực; kiểm contamination nghiêm."
+
+  - brief_id: H1-B039
+    question: "Giấy phép lái xe tích hợp trên ứng dụng điện tử có thể được dùng trong mọi tình huống thay bản vật lý không?"
+    origin: user-authored
+    domain: validity_license
+    reasoning_type: adversarial
+    difficulty: medium
+    rationale: "Phản biện mệnh đề tuyệt đối về giá trị giấy tờ điện tử."
+    user_goal: "Biết phạm vi sử dụng giấy phép điện tử."
+    actor: "Người lái xe có thông tin giấy phép trên ứng dụng."
+    legal_issue: "Giá trị và giới hạn của giấy phép điện tử."
+    action_object: "Xuất trình giấy phép khi tham gia giao thông."
+    conditions_exceptions: "Không giả định hệ thống luôn kết nối hoặc dữ liệu đã xác thực."
+    temporal_dimension: "Hiện hành."
+    requested_outcome: "Điều kiện để dùng thay bản vật lý, tránh khẳng định tuyệt đối."
+    expected_authority_type: "Luật/quy định về giấy tờ điện tử của người lái xe."
+    answerability_rationale: "Chỉ author nếu corpus nêu đủ giá trị pháp lý và điều kiện."
+    novelty_rationale: "Intent về hình thức điện tử, khác hạng hoặc thời hạn giấy phép."
+    known_collision_risks: "Có thể cần quy định ngoài corpus; A4 phải xác nhận hoặc chuyển refusal."
+
+  - brief_id: H1-B040
+    question: "Sau khi bán xe, chủ cũ cần thực hiện hành động gì để chấm dứt trách nhiệm gắn với đăng ký và biển số?"
+    origin: scenario-derived
+    domain: validity_action_required
+    reasoning_type: single_hop
+    difficulty: medium
+    rationale: "Tập trung vào hành động pháp lý bắt buộc sau sự kiện chuyển quyền."
+    user_goal: "Chấm dứt trách nhiệm đăng ký của chủ cũ."
+    actor: "Người bán xe."
+    legal_issue: "Nghĩa vụ sau chuyển quyền sở hữu."
+    action_object: "Đăng ký và biển số gắn với chủ cũ."
+    conditions_exceptions: "Đã giao dịch bán xe."
+    temporal_dimension: "Sau khi chuyển quyền."
+    requested_outcome: "Hành động phải thực hiện và thời điểm."
+    expected_authority_type: "Thông tư về đăng ký xe."
+    answerability_rationale: "Nghĩa vụ chủ xe sau chuyển quyền thuộc corpus."
+    novelty_rationale: "Chỉ xét phía chủ cũ và mục tiêu chấm dứt trách nhiệm, hẹp hơn chuỗi sang tên B001."
+    known_collision_risks: "Collision cao với sang tên/thu hồi; novelty reviewer có thể loại nếu lịch sử đã có cùng intent."
+
+  - brief_id: H1-B041
+    question: "Khi phát hiện thông tin trên chứng nhận đăng ký xe bị sai do kê khai của mình, chủ xe có nghĩa vụ yêu cầu điều chỉnh không?"
+    origin: scenario-derived
+    domain: validity_action_required
+    reasoning_type: single_hop
+    difficulty: medium
+    rationale: "Bao phủ nghĩa vụ khắc phục thông tin đăng ký không chính xác."
+    user_goal: "Biết phải làm gì khi giấy đăng ký có dữ liệu sai."
+    actor: "Chủ xe phát hiện lỗi do mình kê khai."
+    legal_issue: "Nghĩa vụ cập nhật/cấp đổi thông tin đăng ký."
+    action_object: "Chứng nhận đăng ký xe có sai sót."
+    conditions_exceptions: "Lỗi xuất phát từ kê khai của chủ xe, giấy không bị mất."
+    temporal_dimension: "Sau khi phát hiện sai sót."
+    requested_outcome: "Nghĩa vụ và loại hành động phù hợp."
+    expected_authority_type: "Thông tư về đăng ký xe."
+    answerability_rationale: "Các trường hợp thay đổi/cấp đổi đăng ký thuộc corpus."
+    novelty_rationale: "Nguyên nhân là dữ liệu sai, khác hư hỏng/mất giấy hoặc đổi nơi cư trú."
+    known_collision_risks: "Có thể gần thủ tục cấp đổi; fingerprint cần giữ nghĩa vụ sửa dữ liệu sai."
+
+  - brief_id: H1-B042
+    question: "Tôi chỉ có ảnh chụp biển báo bị hỏng nhưng không biết tuyến đường do cơ quan nào quản lý; corpus có xác định được nơi phải báo sự cố không?"
+    origin: synthetic-gap-fill
+    domain: validity_action_required
+    reasoning_type: refusal
+    difficulty: medium
+    rationale: "Refusal có hướng dẫn giới hạn do thiếu dữ liệu thẩm quyền quản lý tuyến cụ thể."
+    user_goal: "Tìm đúng nơi báo biển báo giao thông bị hỏng."
+    actor: "Người dân phát hiện sự cố."
+    legal_issue: "Xác định cơ quan tiếp nhận theo thẩm quyền quản lý."
+    action_object: "Báo hỏng biển báo."
+    conditions_exceptions: "Không có vị trí, cấp đường hoặc đơn vị quản lý."
+    temporal_dimension: "Khi phát hiện sự cố."
+    requested_outcome: "Xác định có đủ dữ kiện để chỉ định cơ quan cụ thể hay không."
+    expected_authority_type: "Dữ liệu quản lý tuyến và phân cấp địa phương ngoài corpus."
+    answerability_rationale: "Corpus có thể nêu trách nhiệm chung nhưng thiếu dữ liệu để chọn cơ quan cụ thể."
+    novelty_rationale: "Refusal theo thiếu dữ kiện thẩm quyền hành chính, khác thiếu hồ sơ tuyến để đo hành lang."
+    known_collision_risks: "Có thể trả lời nguyên tắc chung; expected outcome phải giữ yêu cầu cơ quan cụ thể."
