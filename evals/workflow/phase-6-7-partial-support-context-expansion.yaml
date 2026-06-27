@@ -1,0 +1,90 @@
+version: "1.0"
+phase: "6.7"
+name: "partial_support_context_expansion"
+fail_closed: true
+date: "2026-06-26"
+decision:
+  next_phase: "phase_6_7"
+  hold_phase_7: true
+  reason: "Resolve 11 partial top-10 support failures before source verification/cache work."
+inputs:
+  phase6_6_answer_eval: "data/laws/eval/research/gold_v2_answer_phase6_6/answer_eval_report.json"
+  phase6_6_triage: "data/laws/eval/research/gold_v2_answer_phase6_6/triage_rerun/triage_report.json"
+  phase6_6_partial_support: "data/laws/eval/research/gold_v2_answer_phase6_6/triage_rerun/partial_top10_support.md"
+  chunks: "data/laws/chunks/corpus_v1_chunks.jsonl"
+  gold:
+    - "evals/gold/dev.yaml"
+    - "evals/gold/validation.yaml"
+    - "evals/gold/test.yaml"
+outputs:
+  out_dir: "data/laws/eval/research/gold_v2_answer_phase6_7"
+  responses: "data/laws/eval/research/gold_v2_answer_phase6_7/responses.jsonl"
+  answer_eval_report: "data/laws/eval/research/gold_v2_answer_phase6_7/answer_eval_report.json"
+  triage_rerun_dir: "data/laws/eval/research/gold_v2_answer_phase6_7/triage_rerun"
+  partial_support_resolution: "data/laws/eval/research/gold_v2_answer_phase6_7/partial_support_resolution.md"
+  decision: "data/laws/eval/research/gold_v2_answer_phase6_7/decision.md"
+candidate_set:
+  expected_count: 11
+  action: "partial_top10_support"
+  cases:
+    - "gqv2_mh_license_points_auto_restore_12_months"
+    - "gqv2_mh_motorbike_emission_over_5_years"
+    - "gqv2_mh_tt79_transition_special_machinery_registration"
+    - "gqv2_new_dev_017_old_road_law_expiry"
+    - "gqv2_val_034_old_b1_transition_exchange"
+    - "gqv2_val_035_online_registration_vehicle_check"
+    - "gqv2_val_037_alcohol_car_penalty_levels"
+    - "gqv2_val_039_effective_dates_law_exception"
+    - "gqv2_val_040_rental_driver_license_requirements"
+    - "gqv2_val_045_clean_vehicle_inspection_transition"
+    - "gqv2_val_047_old_training_transition"
+variant:
+  name: "deterministic_context_expanded_v1"
+  base_retriever: "bm25_baseline"
+  top_k: 10
+  rank_depth: 50
+  max_context_chunks: 16
+  max_expanded_chunks: 6
+  context_pack_policy: "structural_neighbors_v1"
+allowed_expansion_rules:
+  - "same_article_neighbor"
+  - "same_article_transition_closure"
+  - "effective_date_closure"
+  - "law_sanction_bridge"
+  - "rank_depth_backfill"
+prohibitions:
+  - "Do not inspect expected_citations or required_facts during generation-time expansion."
+  - "Do not change Gold files."
+  - "Do not promote production/default retrieval."
+  - "Do not optimize by case id."
+  - "Do not cite chunks outside packed context."
+gates:
+  no_gold_leakage:
+    required: true
+  citation_precision_floor:
+    metric: "citation_precision"
+    min_value: 0.875
+  forbidden_claim_rate:
+    metric: "forbidden_claim_rate"
+    max_value: 0.0
+  internal_term_leak_rate:
+    metric: "internal_term_leak_rate"
+    max_value: 0.0
+  partial_support_reduction:
+    baseline_failed_cases: 11
+    target: "decrease"
+  total_failed_cases:
+    baseline_failed_cases: 41
+    target: "decrease_or_explain"
+commands:
+  generate: "py -3 -m research.answer_generation --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --variant deterministic_context_expanded_v1 --out data/laws/eval/research/gold_v2_answer_phase6_7/responses.jsonl --top-k 10 --rank-depth 50 --max-context-chunks 16"
+  evaluate: "py -3 -m research.answer_eval --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --responses data/laws/eval/research/gold_v2_answer_phase6_7/responses.jsonl --out data/laws/eval/research/gold_v2_answer_phase6_7/answer_eval_report.json"
+  triage: "py -3 -m research.answer_failure_triage --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --report data/laws/eval/research/gold_v2_answer_phase6_7/answer_eval_report.json --chunks data/laws/chunks/corpus_v1_chunks.jsonl --out-dir data/laws/eval/research/gold_v2_answer_phase6_7/triage_rerun --top-k 10 --rank-depth 50"
+  focused_tests: "py -3 -m pytest tests/test_answer_generation.py tests/test_answer_failure_triage.py tests/test_gold_v2.py -q"
+  full_tests: "py -3 -m pytest -q"
+done_criteria:
+  - "Expanded variant implemented and tested."
+  - "Full 120-case answer eval rerun exists."
+  - "Phase 6.5 triage rerun exists."
+  - "11-case partial support resolution report exists."
+  - "Decision note states whether Phase 7 can be scheduled."

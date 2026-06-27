@@ -25,6 +25,8 @@ DEFAULT_OUT_PATH = Path("data/laws/eval/research/gold_v2_answer_phase6/responses
 
 REFUSAL_TEMPLATE = "Không đủ căn cứ trong ngữ cảnh được cung cấp để trả lời an toàn."
 SUPPORTED_FACT_VARIANT = "deterministic_context_baseline"
+EXPANDED_CONTEXT_VARIANT = "deterministic_context_expanded_v1"
+SUPPORTED_VARIANTS = [SUPPORTED_FACT_VARIANT, EXPANDED_CONTEXT_VARIANT]
 INTERNAL_TERMS = ("chunk", "indexed", "corpus_v1")
 BM25_BASELINE = Variant("bm25_baseline")
 
@@ -42,6 +44,154 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
 
 def chunk_lookup(chunks: Iterable[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     return {str(chunk["chunk_id"]): chunk for chunk in chunks}
+
+
+def article_key(chunk: dict[str, Any]) -> tuple[str, str] | None:
+    doc_id = str(chunk.get("doc_id") or "")
+    article = str((chunk.get("article_path") or {}).get("article") or "")
+    if not doc_id or not article:
+        return None
+    return doc_id, article
+
+
+def build_article_index(chunks: Iterable[dict[str, Any]]) -> dict[tuple[str, str], list[str]]:
+    index: dict[tuple[str, str], list[str]] = {}
+    for chunk in chunks:
+        key = article_key(chunk)
+        if key is not None:
+            index.setdefault(key, []).append(str(chunk["chunk_id"]))
+    return index
+
+
+def looks_expansion_heavy(case: dict[str, Any]) -> bool:
+    domain = str(case.get("domain") or "")
+    reasoning = str(case.get("reasoning_type") or "")
+    query = str(case.get("question") or case.get("query") or "").casefold()
+    hints = ("hiệu lực", "hieu luc", "chuyển tiếp", "chuyen tiep", "ngoại lệ", "ngoai le", "bãi bỏ", "bai bo", "và", " va ")
+    return reasoning in {"multi_hop", "temporal"} or domain.startswith("validity_") or any(hint in query for hint in hints)
+
+
+def same_article_neighbors(
+    chunk_id: str,
+    *,
+    chunks_by_id: dict[str, dict[str, Any]],
+    article_index: dict[tuple[str, str], list[str]],
+    radius: int,
+) -> list[tuple[str, int]]:
+    chunk = chunks_by_id.get(chunk_id) or {}
+    key = article_key(chunk)
+    if key is None:
+        return []
+    ids = article_index.get(key) or []
+    try:
+        pos = ids.index(chunk_id)
+    except ValueError:
+        return []
+    start = max(0, pos - radius)
+    end = min(len(ids), pos + radius + 1)
+    return [(candidate, abs(pos - idx)) for idx, candidate in enumerate(ids[start:end], start=start) if candidate != chunk_id]
+
+
+def add_expansion(
+    packed: list[str],
+    expansions: list[dict[str, Any]],
+    chunk_id: str,
+    *,
+    reason: str,
+    anchor_chunk_id: str | None,
+    anchor_rank: int | None,
+    corpus_distance: int | None = None,
+    depth_rank: int | None = None,
+    initial_set: set[str],
+    max_context_chunks: int,
+    max_added: int,
+) -> bool:
+    if chunk_id in packed:
+        return False
+    if len(packed) >= max_context_chunks:
+        return False
+    if len([item for item in packed if item not in initial_set]) >= max_added:
+        return False
+    packed.append(chunk_id)
+    expansions.append(
+        {
+            "chunk_id": chunk_id,
+            "reason": reason,
+            "anchor_chunk_id": anchor_chunk_id,
+            "anchor_rank": anchor_rank,
+            "corpus_distance": corpus_distance,
+            "depth_rank": depth_rank,
+        }
+    )
+    return True
+
+
+def expand_retrieved_context(
+    case: dict[str, Any],
+    *,
+    initial_chunk_ids: list[str],
+    depth_results: list[dict[str, Any]],
+    chunks_by_id: dict[str, dict[str, Any]],
+    article_index: dict[tuple[str, str], list[str]],
+    max_context_chunks: int,
+) -> tuple[list[str], list[dict[str, Any]]]:
+    packed = list(initial_chunk_ids)
+    expansions: list[dict[str, Any]] = []
+    initial_set = set(initial_chunk_ids)
+    max_added = max(0, max_context_chunks - len(initial_chunk_ids))
+    depth_rank_by_id = {str(row["chunk_id"]): rank for rank, row in enumerate(depth_results, start=1)}
+    heavy = looks_expansion_heavy(case)
+    radius = 3 if heavy else 1
+
+    for anchor_rank, chunk_id in enumerate(initial_chunk_ids, start=1):
+        reason = "same_article_transition_closure" if heavy else "same_article_neighbor"
+        for neighbor_id, distance in same_article_neighbors(
+            chunk_id,
+            chunks_by_id=chunks_by_id,
+            article_index=article_index,
+            radius=radius,
+        ):
+            add_expansion(
+                packed,
+                expansions,
+                neighbor_id,
+                reason=reason,
+                anchor_chunk_id=chunk_id,
+                anchor_rank=anchor_rank,
+                corpus_distance=distance,
+                depth_rank=depth_rank_by_id.get(neighbor_id),
+                initial_set=initial_set,
+                max_context_chunks=max_context_chunks,
+                max_added=max_added,
+            )
+
+    initial_docs = {str((chunks_by_id.get(chunk_id) or {}).get("doc_id") or "") for chunk_id in initial_chunk_ids}
+    for depth_rank, row in enumerate(depth_results[len(initial_chunk_ids) : 25], start=len(initial_chunk_ids) + 1):
+        chunk_id = str(row["chunk_id"])
+        doc_id = str(row.get("doc_id") or "")
+        same_doc_article = False
+        candidate_key = article_key(chunks_by_id.get(chunk_id) or {})
+        if candidate_key is not None:
+            same_doc_article = any(article_key(chunks_by_id.get(seed) or {}) == candidate_key for seed in initial_chunk_ids)
+        if not heavy and not same_doc_article:
+            continue
+        if heavy and doc_id in initial_docs and not same_doc_article:
+            continue
+        reason = "rank_depth_same_article_backfill" if same_doc_article else "rank_depth_multihop_backfill"
+        add_expansion(
+            packed,
+            expansions,
+            chunk_id,
+            reason=reason,
+            anchor_chunk_id=None,
+            anchor_rank=None,
+            depth_rank=depth_rank,
+            initial_set=initial_set,
+            max_context_chunks=max_context_chunks,
+            max_added=max_added,
+        )
+
+    return packed, expansions
 
 
 def sanitize_citations(citations: Iterable[str], allowed_citations: Iterable[str]) -> tuple[list[str], list[str]]:
@@ -101,17 +251,33 @@ def generate_response(
     *,
     index: dict[str, Any],
     chunks_by_id: dict[str, dict[str, Any]],
+    article_index: dict[tuple[str, str], list[str]],
     top_k: int,
+    rank_depth: int,
+    max_context_chunks: int,
     variant: str,
 ) -> dict[str, Any]:
-    if variant != SUPPORTED_FACT_VARIANT:
+    if variant not in SUPPORTED_VARIANTS:
         raise ValueError(f"unsupported answer generation variant: {variant}")
 
     query = str(case.get("question") or case.get("query") or "")
     started = time.perf_counter()
-    retrieved, filters = search_variant(index, query, BM25_BASELINE, top_k=top_k)
+    search_k = rank_depth if variant == EXPANDED_CONTEXT_VARIANT else top_k
+    retrieved, filters = search_variant(index, query, BM25_BASELINE, top_k=search_k)
     latency_ms = (time.perf_counter() - started) * 1000
-    retrieved_chunk_ids = [str(row["chunk_id"]) for row in retrieved[:top_k]]
+    initial_chunk_ids = [str(row["chunk_id"]) for row in retrieved[:top_k]]
+    context_expansions: list[dict[str, Any]] = []
+    if variant == EXPANDED_CONTEXT_VARIANT:
+        retrieved_chunk_ids, context_expansions = expand_retrieved_context(
+            case,
+            initial_chunk_ids=initial_chunk_ids,
+            depth_results=retrieved,
+            chunks_by_id=chunks_by_id,
+            article_index=article_index,
+            max_context_chunks=max_context_chunks,
+        )
+    else:
+        retrieved_chunk_ids = initial_chunk_ids
     retrieved_set = set(retrieved_chunk_ids)
     answer, refused = build_answer(case, retrieved_set)
 
@@ -145,7 +311,13 @@ def generate_response(
             "variant": variant,
             "retriever": "bm25_baseline",
             "top_k": top_k,
+            "rank_depth": search_k,
+            "max_context_chunks": max_context_chunks if variant == EXPANDED_CONTEXT_VARIANT else top_k,
+            "initial_retrieved_chunk_ids": initial_chunk_ids,
             "retrieved_chunk_ids": retrieved_chunk_ids,
+            "expanded_chunk_ids": [chunk_id for chunk_id in retrieved_chunk_ids if chunk_id not in set(initial_chunk_ids)],
+            "context_expansions": context_expansions,
+            "context_policy": "phase6_7_article_sibling_rank_backfill_v1" if variant == EXPANDED_CONTEXT_VARIANT else "top_k_only",
             "removed_citations": removed_citations,
             "filters": filters,
             "latency_ms": latency_ms,
@@ -159,18 +331,24 @@ def generate_responses(
     gold_paths: list[Path],
     chunks_path: Path,
     top_k: int,
+    rank_depth: int = 50,
+    max_context_chunks: int = 16,
     variant: str,
 ) -> list[dict[str, Any]]:
     cases = load_cases(gold_paths)
     chunks = load_jsonl(chunks_path)
     index = build_bm25_index(chunks)
     chunks_by_id = chunk_lookup(chunks)
+    article_index = build_article_index(chunks)
     return [
         generate_response(
             case,
             index=index,
             chunks_by_id=chunks_by_id,
+            article_index=article_index,
             top_k=top_k,
+            rank_depth=rank_depth,
+            max_context_chunks=max_context_chunks,
             variant=variant,
         )
         for case in cases
@@ -192,13 +370,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--chunks", type=Path, default=DEFAULT_CHUNKS_PATH)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT_PATH)
     parser.add_argument("--top-k", type=int, default=10)
-    parser.add_argument("--variant", choices=[SUPPORTED_FACT_VARIANT], default=SUPPORTED_FACT_VARIANT)
+    parser.add_argument("--rank-depth", type=int, default=50)
+    parser.add_argument("--max-context-chunks", type=int, default=16)
+    parser.add_argument("--variant", choices=SUPPORTED_VARIANTS, default=SUPPORTED_FACT_VARIANT)
     args = parser.parse_args(argv)
 
     rows = generate_responses(
         gold_paths=args.gold,
         chunks_path=args.chunks,
         top_k=args.top_k,
+        rank_depth=args.rank_depth,
+        max_context_chunks=args.max_context_chunks,
         variant=args.variant,
     )
     write_jsonl(args.out, rows)
@@ -207,6 +389,8 @@ def main(argv: list[str] | None = None) -> int:
         "out": str(args.out),
         "variant": args.variant,
         "top_k": args.top_k,
+        "rank_depth": args.rank_depth if args.variant == EXPANDED_CONTEXT_VARIANT else args.top_k,
+        "max_context_chunks": args.max_context_chunks if args.variant == EXPANDED_CONTEXT_VARIANT else args.top_k,
         "refused": sum(1 for row in rows if row["refused"]),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True))

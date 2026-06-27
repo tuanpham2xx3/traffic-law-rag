@@ -57,7 +57,7 @@ def corpus_chunk_ids(path: Path = CHUNKS_PATH) -> set[str]:
 
 
 def normalize_text(value: str) -> str:
-    value = unicodedata.normalize("NFD", value.casefold())
+    value = unicodedata.normalize("NFD", value.casefold()).replace("đ", "d")
     value = "".join(ch for ch in value if unicodedata.category(ch) != "Mn")
     value = re.sub(r"[^a-z0-9]+", " ", value)
     return " ".join(value.split())
@@ -265,6 +265,8 @@ def _has_polarity_mismatch(claim_norm: str, unit_norm: str) -> bool:
         if any(word in unit_norm.split() for word in ("phai", "can", "dung", "co")):
             return True
     if "sang hang a" in claim_norm and "khong phai hang a" in unit_norm:
+        return True
+    if "tru diem" in claim_norm and "khong tru diem" in unit_norm and "khong tru diem" not in claim_norm:
         return True
     if "phuc hoi" in claim_norm and "ngay" in claim_norm and "bao luu" in unit_norm:
         return True

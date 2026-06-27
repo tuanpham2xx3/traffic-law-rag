@@ -155,6 +155,10 @@ def test_forbidden_claim_match_respects_negation_scope_and_units():
         "Thoi gian lam bai la 25 phut.",
         "- Thoi gian lam bai la 25 phut.",
     )["triggered"]
+    assert not forbidden_claim_match(
+        "Vẫn trừ điểm giấy phép đang bị tước quyền sử dụng.",
+        "- Không trừ điểm khi giấy phép đang trong thời hạn bị tước quyền sử dụng.",
+    )["triggered"]
 
 
 def test_answer_eval_reports_missing_responses(tmp_path):

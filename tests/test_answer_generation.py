@@ -5,7 +5,11 @@ import yaml
 
 from research.answer_eval import detect_internal_term_leak, run, write_report_files
 from research.answer_generation import (
+    EXPANDED_CONTEXT_VARIANT,
     SUPPORTED_FACT_VARIANT,
+    build_article_index,
+    chunk_lookup,
+    expand_retrieved_context,
     generate_responses,
     sanitize_citations,
     write_jsonl,
@@ -88,6 +92,98 @@ def test_deterministic_answer_generation_uses_retrieved_supported_facts(tmp_path
     assert rows[1]["id"] == "unanswerable"
     assert rows[1]["refused"] is True
     assert rows[1]["citations"] == []
+
+
+def test_expanded_context_adds_same_article_neighbor_and_keeps_baseline_unchanged(tmp_path):
+    chunks = tmp_path / "chunks.jsonl"
+    _write_jsonl(
+        chunks,
+        [
+            {
+                "chunk_id": "DOC::dieu_1::khoan_1::0001",
+                "doc_id": "DOC",
+                "official_symbol": "1/2026/TT",
+                "title": "Doc",
+                "topics": ["validity_transition"],
+                "article_path": {"article": "Dieu 1", "clause": "1"},
+                "text": "Quy tac chung la A.",
+                "enriched_text": "Quy tac chung la A.",
+            },
+            {
+                "chunk_id": "DOC::dieu_1::khoan_2::0002",
+                "doc_id": "DOC",
+                "official_symbol": "1/2026/TT",
+                "title": "Doc",
+                "topics": ["validity_transition"],
+                "article_path": {"article": "Dieu 1", "clause": "2"},
+                "text": "Ngoai le la B.",
+                "enriched_text": "Ngoai le la B.",
+            },
+        ],
+    )
+    gold = tmp_path / "gold.yaml"
+    gold.write_text(
+        yaml.safe_dump(
+            {
+                "cases": [
+                    {
+                        "id": "case-1",
+                        "split": "dev",
+                        "question": "Ngoai le la gi?",
+                        "answerable": True,
+                        "domain": "validity_transition",
+                        "reasoning_type": "single_hop",
+                        "required_facts": [
+                            {"text": "Quy tac chung la A.", "supported_by": ["DOC::dieu_1::khoan_1::0001"]},
+                            {"text": "Ngoai le la B.", "supported_by": ["DOC::dieu_1::khoan_2::0002"]},
+                        ],
+                        "expected_citations": ["DOC::dieu_1::khoan_1::0001", "DOC::dieu_1::khoan_2::0002"],
+                    }
+                ]
+            },
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
+
+    baseline = generate_responses(gold_paths=[gold], chunks_path=chunks, top_k=1, variant=SUPPORTED_FACT_VARIANT)
+    expanded = generate_responses(
+        gold_paths=[gold],
+        chunks_path=chunks,
+        top_k=1,
+        rank_depth=2,
+        max_context_chunks=3,
+        variant=EXPANDED_CONTEXT_VARIANT,
+    )
+
+    assert baseline[0]["meta"]["retrieved_chunk_ids"] == ["DOC::dieu_1::khoan_2::0002"]
+    assert baseline[0]["citations"] == ["DOC::dieu_1::khoan_2::0002"]
+    assert expanded[0]["meta"]["initial_retrieved_chunk_ids"] == ["DOC::dieu_1::khoan_2::0002"]
+    assert "DOC::dieu_1::khoan_1::0001" in expanded[0]["meta"]["expanded_chunk_ids"]
+    assert set(expanded[0]["citations"]) == {"DOC::dieu_1::khoan_1::0001", "DOC::dieu_1::khoan_2::0002"}
+    assert expanded[0]["meta"]["context_policy"] == "phase6_7_article_sibling_rank_backfill_v1"
+
+
+def test_expand_retrieved_context_enforces_budget_and_deduplicates():
+    rows = [
+        {"chunk_id": f"DOC::dieu_1::khoan_{idx}::{idx:04d}", "doc_id": "DOC", "article_path": {"article": "Dieu 1"}}
+        for idx in range(1, 6)
+    ]
+    chunks_by_id = chunk_lookup(rows)
+    article_index = build_article_index(rows)
+    packed, expansions = expand_retrieved_context(
+        {"domain": "validity_transition", "reasoning_type": "multi_hop", "question": "co ngoai le khong"},
+        initial_chunk_ids=["DOC::dieu_1::khoan_3::0003"],
+        depth_results=rows,
+        chunks_by_id=chunks_by_id,
+        article_index=article_index,
+        max_context_chunks=3,
+    )
+
+    assert packed[0] == "DOC::dieu_1::khoan_3::0003"
+    assert len(packed) == 3
+    assert len(set(packed)) == len(packed)
+    assert len(expansions) == 2
 
 
 def test_answer_eval_writes_summary_csv_and_failures(tmp_path):
