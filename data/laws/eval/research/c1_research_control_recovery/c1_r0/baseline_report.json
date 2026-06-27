@@ -1,0 +1,30 @@
+{
+  "deterministic": {
+    "bm25_baseline": true,
+    "bm25_safe_router": true
+  },
+  "metrics": {
+    "bm25_baseline": {
+      "all_recall_at_10": 0.735632183908046,
+      "any_recall_at_10": 0.8620689655172413,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 325.6312517326154,
+      "latency_ms_p95": 735.4955000337213,
+      "mean_relevant_chunk_recall_at_10": 0.8026819923371648,
+      "mean_supporting_doc_recall_at_10": 0.9770114942528736,
+      "mrr_at_10": 0.6660417806969532
+    },
+    "bm25_safe_router": {
+      "all_recall_at_10": 0.6551724137931034,
+      "any_recall_at_10": 0.7586206896551724,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 113.04603446403453,
+      "latency_ms_p95": 370.4148998949677,
+      "mean_relevant_chunk_recall_at_10": 0.710727969348659,
+      "mean_supporting_doc_recall_at_10": 0.8275862068965517,
+      "mrr_at_10": 0.6163929939792009
+    }
+  }
+}

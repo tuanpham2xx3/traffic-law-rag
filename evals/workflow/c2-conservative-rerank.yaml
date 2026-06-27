@@ -1,0 +1,137 @@
+version: "1.0"
+campaign: "c2_conservative_one_chunk_rerank"
+date: "2026-06-27"
+fail_closed: true
+scope: "research retrieval candidate"
+reset_reason: "C1 now freezes a research control; production integration is out of scope."
+
+dependency:
+  campaign: "c1_research_control_recovery"
+  terminal_decision_required: true
+  frozen_control_hash_required: true
+  retriage_required: true
+  stale_phase6_or_r45_triage_forbidden: true
+
+algorithm_contract:
+  candidate_pool: "frozen C1 research control top-50"
+  final_top_k: 10
+  preserve_control_top_n: 9
+  max_promoted_chunks: 1
+  promotable_rank_min: 11
+  promotable_rank_max: 50
+  route_confidence_required: true
+  score_margin_required: true
+  stable_tie_break: ["control_rank", "chunk_id"]
+  forbidden_intents:
+    - "validity"
+    - "transition"
+    - "multi_hop"
+  runtime_gold_label_usage: false
+
+budget:
+  max_improvement_rounds: 3
+  max_variants_by_round: [3, 2, 1]
+  max_variant_evaluations: 6
+  max_cross_encoder_variants: 1
+  cross_encoder_round: "C2-R2"
+  max_fresh_holdout_runs: 1
+  max_engineering_days: 2
+
+backlog_gate:
+  source: "post-C1 retriage"
+  minimum_cases_to_start: 2
+  required_fixed_formula: "max(2, ceil(0.60 * N))"
+  eligible_rank_range: [11, 50]
+  exclude_phase5_and_review_cases: true
+
+retrieval_gate:
+  compare_to: "frozen C1 research control"
+  all_recall_at_10: ">="
+  mean_chunk_recall_at_10: ">="
+  supporting_doc_recall_at_10: ">="
+  mrr_at_10: ">="
+  empty_result_rate: "<="
+  case_regressions: 0
+  domain_regressions: 0
+  changed_rank_1_to_9_queries: 0
+  unrouted_output_differences: 0
+  max_top10_replacements_per_query: 1
+  backlog_gate_required: true
+
+answer_gate:
+  required_fact_recall: ">= frozen answer baseline"
+  citation_recall: ">= frozen answer baseline"
+  citation_precision: ">= frozen answer baseline"
+  refusal_accuracy: ">= frozen answer baseline"
+  forbidden_claim_rate: 0.0
+  internal_term_leak_rate: 0.0
+  failed_case_delta_max: -1
+  new_answer_failures: 0
+
+sla_gate:
+  p95_absolute_max_ms: 250
+  p95_max_ratio_vs_c1_control: 2.0
+  fixed_c1_hardware_fingerprint_required: true
+  production_equivalent_hardware_required: false
+
+cross_encoder_policy:
+  default_promotion_candidate: false
+  local_only: true
+  deterministic: true
+  offline_runtime: true
+  external_api_forbidden: true
+  bounded_candidate_set: true
+  model_hash_required: true
+  cache_preloaded_required: true
+  reject_on_any_gate_failure: true
+
+rounds:
+  - id: "C2-R0"
+    type: "retriage"
+    variants: 0
+  - id: "C2-R1"
+    max_variants: 3
+    allowed:
+      - "phrase_margin"
+      - "location_margin"
+      - "combined_margin"
+  - id: "C2-R2"
+    max_variants: 2
+    threshold_calibration_only: true
+    optional_cross_encoder_variants: 1
+  - id: "C2-R3"
+    max_variants: 1
+    final_candidate_locked: true
+
+kill_conditions:
+  - "Two consecutive rounds fix no additional case or gain less than 0.10 subset recall."
+  - "A regression has no single explicit mitigation for the next round."
+  - "A candidate requires more than one replacement."
+  - "Two consecutive configurations fail SLA."
+  - "Cross-encoder is not deterministic, local, cached, or offline."
+  - "Three rounds or six variants are exhausted."
+  - "Fresh holdout is opened before final confirmation."
+
+required_artifacts_per_run:
+  - "run_manifest.json"
+  - "experiment_registry.jsonl"
+  - "hypothesis.md"
+  - "promotion_decisions.jsonl"
+  - "metrics.json"
+  - "cases.csv"
+  - "regressions.md"
+  - "latency.json"
+  - "ci_gate.json"
+  - "decision.md"
+  - "campaign.log"
+
+test_commands:
+  focused: "py -3 -m pytest tests/test_phase4_targeted_rerank.py tests/test_c2_conservative_rerank.py -q"
+  full: "py -3 -m pytest -q"
+  diff: "git diff --check"
+
+terminal_decisions:
+  - "promote_conservative_rerank"
+  - "keep_c1_control"
+  - "c2_not_needed"
+  - "benchmark_invalid"

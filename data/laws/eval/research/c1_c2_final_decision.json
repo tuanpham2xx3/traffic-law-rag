@@ -1,0 +1,36 @@
+{
+  "c1": {
+    "answer_gate_run": false,
+    "campaign": "c1_research_control_recovery",
+    "completed_at_utc": "2026-06-27T11:17:56.240935+00:00",
+    "dev_validation_retrieval_gate_passed": true,
+    "final_promotion": false,
+    "fresh_holdout_run": false,
+    "frozen_control": "data\\laws\\eval\\research\\c1_research_control_recovery\\frozen_control.json",
+    "frozen_control_sha256": "0c936880471c7b8265b14fadc339a446215bd1cc356dc53ebc20006a0c447336",
+    "max_variant_evaluations": 6,
+    "reason": "Retrieval gates passed; final promotion is blocked by the missing replacement holdout.",
+    "selected_candidate": "calibrated_doc_guard",
+    "status": "candidate_frozen_pending_fresh_holdout",
+    "variant_evaluations": 5
+  },
+  "c2": {
+    "best_newly_fixed_count": 1,
+    "campaign": "c2_conservative_one_chunk_rerank",
+    "completed_at_utc": "2026-06-27T11:17:56.240935+00:00",
+    "final_promotion": false,
+    "fresh_holdout_run": false,
+    "max_variant_evaluations": 6,
+    "required_fixed_count": 3,
+    "rounds_run": 2,
+    "status": "keep_c1_control",
+    "stop_rule": "two_consecutive_rounds_without_additional_fixed_cases",
+    "variant_evaluations": 5,
+    "zero_regression_all_runs": true
+  },
+  "completed_at_utc": "2026-06-27T11:17:56.240935+00:00",
+  "legacy_test_used": false,
+  "production_integration_started": false,
+  "sequence": "c1_then_c2",
+  "terminal_decision": "keep_frozen_c1_research_candidate_pending_new_holdout"
+}

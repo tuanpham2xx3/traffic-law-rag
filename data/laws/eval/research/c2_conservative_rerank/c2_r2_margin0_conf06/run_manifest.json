@@ -1,0 +1,49 @@
+{
+  "campaign": "c2_conservative_rerank",
+  "cases_sha256": "5e6955ed8684b2921ac8044722b279132afc82f6713b78f55a9d0b2a43f7f467",
+  "command": [
+    "C:\\Users\\phamt\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\PROJECT\\GP\\research\\c2_conservative_rerank.py",
+    "--frozen-control",
+    "data/laws/eval/research/c1_research_control_recovery/frozen_control.json",
+    "--out-dir",
+    "data/laws/eval/research/c2_conservative_rerank/c2_r2_margin0_conf06",
+    "--variant",
+    "combined_margin",
+    "--margin",
+    "0.0",
+    "--route-confidence",
+    "0.6"
+  ],
+  "config": {
+    "candidate_max_rank": 50,
+    "candidate_min_rank": 11,
+    "margin_threshold": 0.0,
+    "route_confidence_threshold": 0.6,
+    "top_k": 10,
+    "variant": "combined_margin"
+  },
+  "config_sha256": "1c0278247ea3789fdf1e79e825128d9f1dd68fa975d52723c1f22070c0aa0263",
+  "created_at_utc": "2026-06-27T11:16:52.689551+00:00",
+  "dependency": "c1_research_control_recovery",
+  "frozen_control": {
+    "config_hash": "26ba8bb43af653daaead7728bf7455d6c6d9c0d8cf007e5f75a1fc9d740731d4",
+    "corpus_hash": "27df439013abb60497f98e4e0ff50113800ebcc85427f1814cde33ace7ba9342",
+    "fresh_holdout_passed": false,
+    "hardware_fingerprint": "b78356c75d123239b9cde2b7c0d1f8e326ddd4af3b1b7d137c3fa167f3e2f997",
+    "metrics": {
+      "all_recall_at_10": 0.7586206896551724,
+      "any_recall_at_10": 0.8850574712643678,
+      "cases": 87,
+      "empty_result_rate": 0.0,
+      "latency_ms_avg": 53.95694827425412,
+      "latency_ms_p95": 92.26969978772104,
+      "mean_relevant_chunk_recall_at_10": 0.8256704980842912,
+      "mean_supporting_doc_recall_at_10": 0.9770114942528736,
+      "mrr_at_10": 0.6890302864440796
+    },
+    "name": "calibrated_doc_guard"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+}
