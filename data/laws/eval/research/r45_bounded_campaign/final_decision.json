@@ -1,0 +1,108 @@
+{
+  "budget": {
+    "max_variant_evaluations": 14,
+    "variant_evaluations": 9,
+    "within_budget": true
+  },
+  "campaign": "r45_bounded_improvement",
+  "completed_at_utc": "2026-06-27T06:38:09.392803+00:00",
+  "final_gate": {
+    "answer_eval_run": false,
+    "eligible": false,
+    "fresh_holdout_run": false,
+    "reason": "No branch candidate passed development and validation retrieval gates."
+  },
+  "known_limitations": [
+    "Five frozen Phase 4 cases were not fully resolved.",
+    "Eight frozen Phase 5 cases were not resolved by bounded graph/rank-depth policies.",
+    "The local benchmark environment is not yet verified as production-equivalent.",
+    "A fresh locked holdout has not been created; it was not needed because no candidate reached final gate."
+  ],
+  "phase4": {
+    "reason": "Final candidate fixed 2/5 cases; required 3/5.",
+    "rounds": 3,
+    "status": "not_promoted"
+  },
+  "phase5": {
+    "reason": "Two consecutive rounds fixed no cases and introduced regressions.",
+    "rounds": 2,
+    "status": "stopped_early"
+  },
+  "probes_excluded_from_budget": [
+    "p4_r1_probe",
+    "p5_r1_probe"
+  ],
+  "promotion_candidate": null,
+  "rounds": [
+    {
+      "candidate": "routed_phrase_rerank",
+      "hypothesis": "Three route-gated deterministic rerank policies can improve the frozen Phase 4 backlog without regression.",
+      "latency_gate": false,
+      "newly_fixed_count": 2,
+      "passed": false,
+      "phase": "phase4",
+      "regression_count": 2,
+      "round": "p4_r1",
+      "variants": [
+        "routed_phrase_rerank",
+        "routed_location_rerank",
+        "routed_hybrid_rerank"
+      ]
+    },
+    {
+      "candidate": "routed_intent_rerank",
+      "hypothesis": "An intent-specific scorer can remove validity regressions while retaining Phase 4 fixes.",
+      "latency_gate": true,
+      "newly_fixed_count": 2,
+      "passed": false,
+      "phase": "phase4",
+      "regression_count": 0,
+      "round": "p4_r2",
+      "variants": [
+        "routed_intent_rerank"
+      ]
+    },
+    {
+      "candidate": "routed_intent_rerank",
+      "hypothesis": "The locked final intent router can meet the 3-of-5 candidate gate with zero regression.",
+      "latency_gate": true,
+      "newly_fixed_count": 2,
+      "passed": false,
+      "phase": "phase4",
+      "regression_count": 0,
+      "round": "p4_r3",
+      "variants": [
+        "routed_intent_rerank"
+      ]
+    },
+    {
+      "candidate": "routed_typed_budget2",
+      "hypothesis": "Typed route-gated graph expansion with a two-chunk budget can improve Phase 5 support safely.",
+      "latency_gate": true,
+      "newly_fixed_count": 0,
+      "passed": false,
+      "phase": "phase5",
+      "regression_count": 3,
+      "round": "p5_r1",
+      "variants": [
+        "routed_validity_budget2",
+        "routed_article_budget2",
+        "routed_typed_budget2"
+      ]
+    },
+    {
+      "candidate": "routed_rankdepth_typed_budget2",
+      "hypothesis": "Typed rank-depth promotion with a two-chunk budget can recover Phase 5 support safely.",
+      "latency_gate": true,
+      "newly_fixed_count": 0,
+      "passed": false,
+      "phase": "phase5",
+      "regression_count": 3,
+      "round": "p5_r2",
+      "variants": [
+        "routed_rankdepth_typed_budget2"
+      ]
+    }
+  ],
+  "status": "keep_bm25_safe_router"
+}

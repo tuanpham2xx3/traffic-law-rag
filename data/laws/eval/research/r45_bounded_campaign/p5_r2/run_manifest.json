@@ -1,0 +1,49 @@
+{
+  "campaign": "r45_bounded_improvement",
+  "chunks_path": "data\\laws\\chunks\\corpus_v1_chunks.jsonl",
+  "config": {
+    "allow_legacy_test": false,
+    "candidate_k": 50,
+    "production_control": "bm25_safe_router",
+    "research_reference": "bm25_baseline",
+    "top_k": 10
+  },
+  "created_at_utc": "2026-06-27T06:38:09.382850+00:00",
+  "gold_paths": [
+    "evals\\gold\\dev.yaml",
+    "evals\\gold\\validation.yaml"
+  ],
+  "hypothesis": "Typed rank-depth promotion with a two-chunk budget can recover Phase 5 support safely.",
+  "phase": "phase5",
+  "round": "p5_r2",
+  "runtime": {
+    "command": [
+      "C:\\Users\\phamt\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\PROJECT\\GP\\research\\phase5_graph_validity.py",
+      "--gold",
+      "evals/gold/dev.yaml",
+      "evals/gold/validation.yaml",
+      "--triage",
+      "data/laws/eval/research/gold_v2_answer_phase6_7/triage_rerun/triage_report.json",
+      "--out-dir",
+      "data/laws/eval/research/r45_bounded_campaign/p5_r2",
+      "--top-k",
+      "10",
+      "--candidate-k",
+      "50",
+      "--variants",
+      "routed_rankdepth_typed_budget2",
+      "--candidate-variant",
+      "routed_rankdepth_typed_budget2"
+    ],
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "selected_candidate": "routed_rankdepth_typed_budget2",
+  "triage_path": "data\\laws\\eval\\research\\gold_v2_answer_phase6_7\\triage_rerun\\triage_report.json",
+  "variants": [
+    "bm25_baseline",
+    "bm25_safe_router",
+    "routed_rankdepth_typed_budget2"
+  ]
+}
