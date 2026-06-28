@@ -192,7 +192,7 @@ Acceptance:
 Suggested command:
 
 ```powershell
-py -3 -m research.phase5_graph_validity `
+py -3 -m traffic_eval.retrieval.phase5_graph_validity `
   --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
   --chunks data/laws/chunks/corpus_v1_chunks.jsonl `
   --triage data/laws/eval/research/gold_v2_answer_phase6_triage/triage_report.json `
@@ -278,7 +278,7 @@ Implemented:
 Commands da chay:
 
 ```powershell
-py -3 -m research.phase5_graph_validity --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --chunks data/laws/chunks/corpus_v1_chunks.jsonl --triage data/laws/eval/research/gold_v2_answer_phase6_triage/triage_report.json --out-dir data/laws/eval/research/gold_v2_phase5_graph_validity --top-k 10 --candidate-k 50
+py -3 -m traffic_eval.retrieval.phase5_graph_validity --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --chunks data/laws/chunks/corpus_v1_chunks.jsonl --triage data/laws/eval/research/gold_v2_answer_phase6_triage/triage_report.json --out-dir data/laws/eval/research/gold_v2_phase5_graph_validity --top-k 10 --candidate-k 50
 py -3 -m pytest -q
 ```
 

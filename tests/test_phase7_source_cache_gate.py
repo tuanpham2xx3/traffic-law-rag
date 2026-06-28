@@ -3,7 +3,7 @@ from pathlib import Path
 
 import yaml
 
-from research.phase7_source_cache_gate import main
+from traffic_eval.gates.phase7_source_cache_gate import main
 
 
 def _write_jsonl(path: Path, rows: list[dict]) -> None:

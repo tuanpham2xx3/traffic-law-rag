@@ -1,4 +1,4 @@
-from research.c2_prepare_snapshot import is_c2_actionable
+from traffic_eval.campaigns.c2_prepare_snapshot import is_c2_actionable
 
 
 def test_actionable_requires_full_support_in_rank_11_to_50() -> None:

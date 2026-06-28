@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from research.phase10_rollout_config import default_rollout_config, rollout_config_from_dict
-from research.phase10_traffic_splitter import (
+from traffic_eval.gates.phase10_rollout_config import default_rollout_config, rollout_config_from_dict
+from traffic_eval.gates.phase10_traffic_splitter import (
     MODE_CANARY,
     MODE_PROMOTED,
     MODE_ROLLBACK,

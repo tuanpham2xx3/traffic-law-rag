@@ -1,4 +1,4 @@
-from research.phase9_promotion_decision import decide_promotion
+from traffic_eval.gates.phase9_promotion_decision import decide_promotion
 
 
 def _feedback(**overrides):

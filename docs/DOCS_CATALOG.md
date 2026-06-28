@@ -124,7 +124,7 @@ Read these first when returning to the project:
 - Generated HTML can be rebuilt with:
 
 ```powershell
-py -3 scripts\build_docs_html.py
+py -3 -m tools.docs.build_docs_html
 ```
 
 - Keep new security docs in `02-security/`.

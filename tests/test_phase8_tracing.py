@@ -1,6 +1,6 @@
 import json
 
-from research.phase8_tracing import build_safe_trace, sha256_text, write_trace_jsonl
+from traffic_eval.gates.phase8_tracing import build_safe_trace, sha256_text, write_trace_jsonl
 
 
 def _trace(**overrides):

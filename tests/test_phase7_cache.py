@@ -1,6 +1,6 @@
 import json
 
-from research.rag_cache import CacheIdentity, FileJsonRAGCache, InMemoryRAGCache, build_cache_key, safe_metadata
+from traffic_rag.runtime.cache import CacheIdentity, FileJsonRAGCache, InMemoryRAGCache, build_cache_key, safe_metadata
 
 
 def _identity(**overrides):

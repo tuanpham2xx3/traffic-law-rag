@@ -25,7 +25,7 @@ The default model cache is written under `.cache/huggingface/`.
 ## Run The Phase 3 Benchmark
 
 ```powershell
-py -3 -m research.embedding_vector_ablation --methods e5_base --top-k 10 --e5-device cpu
+py -3 -m traffic_eval.retrieval.embedding_vector_ablation --methods e5_base --top-k 10 --e5-device cpu
 ```
 
 For GTX 1650, start with `--e5-batch-size 8`. If VRAM is tight, lower it to `4`.

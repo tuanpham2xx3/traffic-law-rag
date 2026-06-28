@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from research.graph_validity import GraphValidityIndex, chunk_ref, extract_article_refs, merge_ranked_rows
-from research.phase5_graph_validity import (
+from traffic_eval.retrieval.graph_validity import GraphValidityIndex, chunk_ref, extract_article_refs, merge_ranked_rows
+from traffic_eval.retrieval.phase5_graph_validity import (
     DEFAULT_GOLD_PATHS,
     _merge_budgeted_rows,
     _is_typed_phase5_query,
@@ -291,14 +291,14 @@ def test_gate_includes_mrr_zero_regression_and_noise_provenance(tmp_path, monkey
 
 def test_ci_mode_returns_nonzero_on_failed_gate(tmp_path, monkeypatch):
     monkeypatch.setattr(
-        "research.phase5_graph_validity.run_benchmark",
+        "traffic_eval.retrieval.phase5_graph_validity.run_benchmark",
         lambda **_kwargs: {
             "case_count": 1,
             "best_candidate_variant": "candidate",
             "gate": {"phase5_passed": False},
         },
     )
-    monkeypatch.setattr("research.phase5_graph_validity.write_reports", lambda *_args: None)
+    monkeypatch.setattr("traffic_eval.retrieval.phase5_graph_validity.write_reports", lambda *_args: None)
     assert main(["--ci", "--out-dir", str(tmp_path)]) == 1
     assert main(["--out-dir", str(tmp_path)]) == 0
 
@@ -355,7 +355,7 @@ def _minimal_report_with_forced_candidate_regression(tmp_path, monkeypatch):
             }
         }
 
-    monkeypatch.setattr("research.phase5_graph_validity.run_variant", fake_run_variant)
+    monkeypatch.setattr("traffic_eval.retrieval.phase5_graph_validity.run_variant", fake_run_variant)
     return run_benchmark(
         chunks_path=chunks,
         gold_paths=[gold],

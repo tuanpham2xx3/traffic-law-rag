@@ -201,14 +201,14 @@ Registry này chỉ dùng để loại trùng/leakage khi tạo fresh holdout; c
 | `evals/workflow/c2-conservative-rerank.yaml` | `0ee785d4f20465c640cd07b48d8063676b23fdaf1704f46b92965df4abf154ab` | 0 |
 | `evals/workflow/gold-authoring.yaml` | `d17ef418e1960f0e7748755ae8651823f133339d185a48ec5c6a2067602d20b3` | 0 |
 | `evals/workflow/phase-4-5-bounded-improvement.yaml` | `9f76f2e5caa2507ab74c9d0eab32cf2de3fd2d62039ec482f9e9c81b508ed8ba` | 0 |
-| `research/01_retrieval_ablation.ipynb` | `af5869bb5471ed0de9e897be3d67040a65c15263581c0771c58c43a9b952f544` | 0 |
+| `notebooks/research/01_retrieval_ablation.ipynb` | `af5869bb5471ed0de9e897be3d67040a65c15263581c0771c58c43a9b952f544` | 0 |
 | `research/answer_eval.py` | `c23b594b42bb676d5bfa3b92e79ca652d01c73a213eea50f864ed7fbaa1bae3a` | 0 |
 | `research/answer_failure_triage.py` | `ef26db70b08eae0fd63bdeb4e7d92c080de6aa5737a9007482aa24c7abc36a02` | 0 |
 | `research/answer_generation.py` | `7603f559b1af4683be2b562bbeda453269d6f0e60de85b12e38e7a5d0ec834b7` | 0 |
 | `research/c1_safe_router_recovery.py` | `0ea92f04065403286d365d941d56e1794a7fca03be2dec782d39407bff0cfe76` | 1 |
 | `research/c2_conservative_rerank.py` | `41ed934bc24206be494aa9cee726c14defc98a29e9fb2b60939480369cf60ca7` | 1 |
 | `research/c2_prepare_snapshot.py` | `7e310b124622ff2fe147c0462c34b092c96d8b8d0397c736e82d987c937cd4a2` | 0 |
-| `research/embedding_vector_ablation.py` | `825db36461601ddda0f17743eea22354ceaddc67e676596e3941a55d258e3a89` | 1 |
+| `traffic_eval/retrieval/embedding_vector_ablation.py` | `825db36461601ddda0f17743eea22354ceaddc67e676596e3941a55d258e3a89` | 1 |
 | `research/gold_v2.py` | `eaa5f265e9c61c48b85611d2a1cc0d9e18cadb7edfb6b227ac7b97c77b675f99` | 0 |
 | `research/gold_v2_apply_corrections.py` | `d8bee4e000dc20332327089610bca14437a28be81e79b1db0421a6ea84fa5213` | 0 |
 | `research/gold_v2_apply_human_rejections.py` | `53e0144baa11312e3460cc581f6750502fd9f5d5b471da9ae51f7dc007e12593` | 0 |

@@ -1,4 +1,4 @@
-from research.retrieval_ablation import expand_query, infer_doc_id, infer_topic, looks_multihop, rrf_merge, summarize_results
+from traffic_eval.retrieval.ablation import expand_query, infer_doc_id, infer_topic, looks_multihop, rrf_merge, summarize_results
 
 
 def test_infer_doc_id_from_vietnamese_legal_aliases():

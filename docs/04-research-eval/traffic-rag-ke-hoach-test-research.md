@@ -594,15 +594,15 @@ Chạy baseline hiện tại:
 
 ```powershell
 py -3 -m pytest -q
-py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
-py -3 -m chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval --fail-under-recall-at-10 0.80
-py -3 scripts/build_docs_html.py
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m traffic_corpus.chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval --fail-under-recall-at-10 0.80
+py -3 -m tools.docs.build_docs_html
 ```
 
 Sau khi mở rộng gold set:
 
 ```powershell
-py -3 -m chunking.eval `
+py -3 -m traffic_corpus.chunking.eval `
   --gold tests/fixtures/retrieval-gold-set.yaml `
   --out-dir data/laws/eval `
   --fail-under-location-accuracy 1.00 `
@@ -612,13 +612,13 @@ py -3 -m chunking.eval `
 Khi có dataset validity/multi-hop:
 
 ```powershell
-py -3 -m chunking.eval `
+py -3 -m traffic_corpus.chunking.eval `
   --gold tests/fixtures/retrieval-gold-set.yaml `
   --out-dir data/laws/eval `
   --fail-under-location-accuracy 1.00 `
   --fail-under-recall-at-10 0.85
 
-py -3 -m research.retrieval_ablation `
+py -3 -m traffic_eval.retrieval.ablation `
   --gold tests/fixtures/retrieval-gold-set.yaml `
          tests/fixtures/rag-answer-gold-set.yaml `
          tests/fixtures/validity-gold-set.yaml `
@@ -735,7 +735,7 @@ Quyết định kỹ thuật sau research hiện tại:
 
 ## 15. Kết quả Phase 3 embedding/vector/hybrid
 
-Đã triển khai `research/embedding_vector_ablation.py` và notebook `research/02_embedding_vector_ablation.ipynb`. Môi trường hiện tại có `numpy` và `scikit-learn`, chưa có `sentence-transformers`, nên lượt đầu chạy local vector baseline:
+Đã triển khai `traffic_eval/retrieval/embedding_vector_ablation.py` và notebook `notebooks/research/02_embedding_vector_ablation.ipynb`. Môi trường hiện tại có `numpy` và `scikit-learn`, chưa có `sentence-transformers`, nên lượt đầu chạy local vector baseline:
 
 - `tfidf_char`.
 - `lsa_char`.

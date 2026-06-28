@@ -1,4 +1,4 @@
-from research.source_verification import verify_sources
+from traffic_rag.runtime.source_verification import verify_sources
 
 
 CONTEXT = [

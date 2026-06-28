@@ -27,8 +27,8 @@ research = [
 ]
 
 [project.scripts]
-laws-ingest = "ingestion.cli:main"
-laws-chunk = "chunking.__main__:main"
+laws-ingest = "traffic_corpus.ingestion.cli:main"
+laws-chunk = "traffic_corpus.chunking.__main__:main"
 
 [build-system]
 requires = ["setuptools>=61"]
@@ -36,7 +36,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["ingestion*", "chunking*", "research*", "embedding*", "traffic_rag*"]
+include = ["embedding*", "traffic_rag*", "traffic_eval*", "traffic_corpus*", "tools*"]
 namespaces = false
 
 [tool.pytest.ini_options]

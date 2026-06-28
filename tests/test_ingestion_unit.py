@@ -1,9 +1,9 @@
 """Unit tests for ingestion helpers (no PDF binary required)."""
 
-from ingestion.bbox import point_inside_bbox, word_center_inside_any_table
-from ingestion.clean import clean_text, format_headings, merge_lines
-from ingestion.extract import escape_md_cell, table_to_markdown
-from ingestion.tables import (
+from traffic_corpus.ingestion.bbox import point_inside_bbox, word_center_inside_any_table
+from traffic_corpus.ingestion.clean import clean_text, format_headings, merge_lines
+from traffic_corpus.ingestion.extract import escape_md_cell, table_to_markdown
+from traffic_corpus.ingestion.tables import (
     flatten_hierarchical_header,
     is_likely_real_table,
     table_to_facts,

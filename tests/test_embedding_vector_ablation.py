@@ -1,6 +1,6 @@
 import numpy as np
 
-from research.embedding_vector_ablation import (
+from traffic_eval.retrieval.embedding_vector_ablation import (
     E5BuildConfig,
     build_variants,
     e5_cache_key,

@@ -163,10 +163,10 @@ Issue categories:
 
 Phase 9 should use Phase 8 runtime artifacts:
 
-- `research.phase8_runtime_app`
-- `research.phase8_canary_gate`
-- `research.phase8_tracing`
-- `research.phase8_router`
+- `traffic_eval.gates.phase8_runtime_app`
+- `traffic_eval.gates.phase8_canary_gate`
+- `traffic_eval.gates.phase8_tracing`
+- `traffic_rag.runtime.router`
 
 Runtime modes:
 

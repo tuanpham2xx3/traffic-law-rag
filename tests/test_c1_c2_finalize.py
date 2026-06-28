@@ -1,4 +1,4 @@
-from research.c1_c2_finalize import sha256_file
+from traffic_eval.campaigns.c1_c2_finalize import sha256_file
 
 
 def test_sha256_file_is_stable(tmp_path):

@@ -36,7 +36,7 @@ H3 tests whether this improvement survives a new holdout.
 Candidate:
 
 - Name: `routed_intent_rerank`
-- Implementation: `research.phase4_targeted_rerank.run_variant`
+- Implementation: `traffic_eval.retrieval.phase4_targeted_rerank.run_variant`
 - Frozen config:
   - `top_k = 10`
   - `candidate_k = 50`
@@ -44,7 +44,7 @@ Candidate:
 Control:
 
 - Name: `bm25_safe_router`
-- Implementation: `research.retrieval_ablation.search_variant`
+- Implementation: `traffic_eval.retrieval.ablation.search_variant`
 
 Reference:
 

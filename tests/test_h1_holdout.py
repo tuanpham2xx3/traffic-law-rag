@@ -1,6 +1,6 @@
 import hashlib
 
-from research.h1_holdout import (
+from traffic_eval.gates.h1_holdout import (
     REASONING_QUOTA,
     canonical_question_hash,
     lexical_scores,

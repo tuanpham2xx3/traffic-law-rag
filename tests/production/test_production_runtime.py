@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from research.gemini_runtime import GeminiRuntime, MockGeminiProvider, config_from_env
+from traffic_rag.runtime.gemini import GeminiRuntime, MockGeminiProvider, config_from_env
 from traffic_rag.config import ProductionConfig
 from traffic_rag.runtime import create_runtime
 

@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from research.phase10_rollout_config import (
+from traffic_eval.gates.phase10_rollout_config import (
     Phase10RolloutConfig,
     default_rollout_config,
     redact_config_payload,

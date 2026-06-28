@@ -15,7 +15,7 @@ Phase 2.5 đã có các đầu ra nền:
 | Gold validity | `tests/fixtures/validity-gold-set.yaml`, 8 case |
 | Gold multi-hop | `tests/fixtures/multihop-gold-set.yaml`, 8 case |
 | Research script | `research/retrieval_ablation.py` |
-| Research notebooks | `research/00_gold_set_status.ipynb`, `research/01_retrieval_ablation.ipynb` |
+| Research notebooks | `notebooks/research/00_gold_set_status.ipynb`, `notebooks/research/01_retrieval_ablation.ipynb` |
 | Research report | `data/laws/eval/research/corpus_v1_research_ablation_summary.md` |
 | Baseline local tốt nhất | `bm25_safe_router` |
 
@@ -107,8 +107,8 @@ Thứ tự thực tế nên làm: NumPy cosine -> FAISS hoặc Chroma -> Qdrant.
 
 | File | Mục đích |
 |---|---|
-| `research/embedding_vector_ablation.py` | CLI chính cho Phase 3 |
-| `research/02_embedding_vector_ablation.ipynb` | Notebook chạy và đọc kết quả |
+| `traffic_eval/retrieval/embedding_vector_ablation.py` | CLI chính cho Phase 3 |
+| `notebooks/research/02_embedding_vector_ablation.ipynb` | Notebook chạy và đọc kết quả |
 | `data/laws/eval/research/phase3_embedding_vector_summary.md` | Tóm tắt metric |
 | `data/laws/eval/research/phase3_embedding_vector_report.json` | Report chi tiết từng case |
 | `data/laws/eval/research/phase3_embedding_vector_failures.md` | Case fail của variant thắng |
@@ -119,10 +119,10 @@ Thứ tự thực tế nên làm: NumPy cosine -> FAISS hoặc Chroma -> Qdrant.
 
 ## 7. Thiết kế script Phase 3
 
-Script `research/embedding_vector_ablation.py` nên có các tham số:
+Script `traffic_eval/retrieval/embedding_vector_ablation.py` nên có các tham số:
 
 ```powershell
-py -3 -m research.embedding_vector_ablation `
+py -3 -m traffic_eval.retrieval.embedding_vector_ablation `
   --chunks data/laws/chunks/corpus_v1_chunks.jsonl `
   --gold tests/fixtures/retrieval-gold-set.yaml `
          tests/fixtures/rag-answer-gold-set.yaml `
@@ -220,7 +220,7 @@ Nếu hybrid tăng overall nhưng làm giảm `validity` hoặc `supporting_doc_
 
 - Cập nhật `docs/04-research-eval/traffic-rag-ke-hoach-test-research.md`.
 - Tạo/chỉnh `docs/04-research-eval/traffic-rag-research-giai-doan-3-embedding-vector-hybrid.md`.
-- Build lại HTML bằng `py -3 scripts/build_docs_html.py`.
+- Build lại HTML bằng `py -3 -m tools.docs.build_docs_html`.
 
 ---
 
@@ -242,8 +242,8 @@ Nếu hybrid tăng overall nhưng làm giảm `validity` hoặc `supporting_doc_
 - [x] Chốt dùng `bm25_safe_router` làm baseline bắt buộc.
 - [ ] Chốt model neural đầu tiên: `intfloat/multilingual-e5-small`.
 - [x] Chốt vector baseline đầu tiên: `tfidf_char` và `lsa_char` bằng scikit-learn.
-- [x] Tạo `research/embedding_vector_ablation.py`.
-- [x] Tạo `research/02_embedding_vector_ablation.ipynb`.
+- [x] Tạo `traffic_eval/retrieval/embedding_vector_ablation.py`.
+- [x] Tạo `notebooks/research/02_embedding_vector_ablation.ipynb`.
 - [x] Thêm test tối thiểu cho fusion, metric và cache key.
 - [x] Chạy Phase 3 local vector baseline trên 40 gold cases.
 - [x] Tạo summary/report/failures/cases.
@@ -271,7 +271,7 @@ Kết luận phải dựa trên metric, không dựa trên cảm giác khi hỏi
 
 ## 13. Kết quả triển khai Phase 3 local vector baseline
 
-Đã triển khai Phase 3 bằng script `research/embedding_vector_ablation.py` và notebook `research/02_embedding_vector_ablation.ipynb`. Do môi trường hiện tại chưa có `sentence-transformers`, lượt này chạy các vector baseline local:
+Đã triển khai Phase 3 bằng script `traffic_eval/retrieval/embedding_vector_ablation.py` và notebook `notebooks/research/02_embedding_vector_ablation.ipynb`. Do môi trường hiện tại chưa có `sentence-transformers`, lượt này chạy các vector baseline local:
 
 - `tfidf_char`: TF-IDF char n-gram, cosine search.
 - `lsa_char`: TF-IDF char n-gram + TruncatedSVD 256 chiều, cosine search.

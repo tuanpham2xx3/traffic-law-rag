@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from research.c2_conservative_rerank import (
+from traffic_eval.campaigns.c2_conservative_rerank import (
     PromotionConfig,
     build_exact_gate,
     load_frozen_c1_control,

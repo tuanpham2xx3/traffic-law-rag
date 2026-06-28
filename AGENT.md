@@ -11,7 +11,7 @@ Khi hoàn thành một thay đổi có liên quan đến code, dữ liệu, rese
 3. Nếu có Markdown trong `docs/`, chạy lại:
 
 ```powershell
-py -3 scripts\build_docs_html.py
+py -3 -m tools.docs.build_docs_html
 ```
 
 4. Nếu có thay đổi code hoặc test, chạy test phù hợp. Với thay đổi research/retrieval hiện tại, ưu tiên:
@@ -53,13 +53,13 @@ py -3 -m pytest -q
 Build docs HTML:
 
 ```powershell
-py -3 scripts\build_docs_html.py
+py -3 -m tools.docs.build_docs_html
 ```
 
 Chạy Phase 4 benchmark có E5 cache:
 
 ```powershell
-py -3 -m research.phase4_retrieval --top-k 10 --include-e5 --e5-device cuda --e5-batch-size 4 --e5-no-progress --e5-local-files-only --out-dir data/laws/eval/research/phase4_reranker_demo
+py -3 -m traffic_eval.retrieval.phase4_retrieval --top-k 10 --include-e5 --e5-device cuda --e5-batch-size 4 --e5-no-progress --e5-local-files-only --out-dir data/laws/eval/research/phase4_reranker_demo
 ```
 
 Đọc báo cáo tổng kết Phase 4:

@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from research.phase4_targeted_rerank import (
+from traffic_eval.retrieval.phase4_targeted_rerank import (
     PRODUCTION_CONTROL,
     build_gate,
     lexical_score,
@@ -16,7 +16,7 @@ from research.phase4_targeted_rerank import (
     run_variant,
     main,
 )
-from chunking.bm25 import build_bm25_index
+from traffic_corpus.chunking.bm25 import build_bm25_index
 
 
 def _chunk(chunk_id: str, text: str, *, doc_id: str = "DOC", article: str = "Điều 1") -> dict:
@@ -175,14 +175,14 @@ def test_legacy_test_diagnostics_are_excluded_from_gate(tmp_path):
 
 def test_ci_mode_returns_nonzero_when_gate_fails(monkeypatch, tmp_path):
     monkeypatch.setattr(
-        "research.phase4_targeted_rerank.run_benchmark",
+        "traffic_eval.retrieval.phase4_targeted_rerank.run_benchmark",
         lambda **kwargs: {
             "case_count": 1,
             "best_candidate_variant": "candidate",
             "gate": {"phase4_passed": False},
         },
     )
-    monkeypatch.setattr("research.phase4_targeted_rerank.write_reports", lambda report, out_dir: None)
+    monkeypatch.setattr("traffic_eval.retrieval.phase4_targeted_rerank.write_reports", lambda report, out_dir: None)
 
     assert main(["--ci", "--out-dir", str(tmp_path)]) == 1
 

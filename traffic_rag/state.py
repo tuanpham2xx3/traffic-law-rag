@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from research.rag_cache import canonical_json, sha256_text
+from traffic_rag.runtime.cache import canonical_json, sha256_text
 
 
 SCHEMA_VERSION = 1
@@ -190,4 +190,3 @@ class SQLiteStateStore:
                 """,
                 (cache_key, canonical_json(value), source_fingerprint, current, current + ttl_seconds),
             )
-

@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from chunking.bm25 import build_bm25_index
-from research.c1_safe_router_recovery import (
+from traffic_corpus.chunking.bm25 import build_bm25_index
+from traffic_eval.campaigns.c1_safe_router_recovery import (
     REQUIRED_ARTIFACTS,
     R1_VARIANTS,
     evaluate_quality_gate,
@@ -76,7 +76,7 @@ def test_calibrated_guard_rejects_duong_bo_substring_inside_ttat_title():
 
 
 def test_three_repeat_latency_uses_median(monkeypatch, tmp_path):
-    from research import c1_safe_router_recovery as module
+    from traffic_eval.campaigns import c1_safe_router_recovery as module
 
     chunks = tmp_path / "chunks.jsonl"
     chunks.write_text(

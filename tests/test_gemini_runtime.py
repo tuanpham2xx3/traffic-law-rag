@@ -1,4 +1,4 @@
-from research.gemini_runtime import (
+from traffic_rag.runtime.gemini import (
     GeminiRuntime,
     GeminiRuntimeConfig,
     MockGeminiProvider,

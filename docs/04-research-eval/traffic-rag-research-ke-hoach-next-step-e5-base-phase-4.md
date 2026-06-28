@@ -120,7 +120,7 @@ Pass khi:
 
 ### M2 - Mở rộng script Phase 3 cho neural embedding
 
-Mục tiêu: `research/embedding_vector_ablation.py` hỗ trợ thêm method neural.
+Mục tiêu: `traffic_eval/retrieval/embedding_vector_ablation.py` hỗ trợ thêm method neural.
 
 Thay đổi đề xuất:
 
@@ -130,7 +130,7 @@ Thay đổi đề xuất:
 | Retriever mới | `SentenceTransformerVectorRetriever` |
 | Cache key | model name + corpus hash + max length + prefix config |
 | Cache artifact | embeddings `.npy` hoặc `.npz`, metadata `.json` |
-| CLI | `py -3 -m research.embedding_vector_ablation --methods e5_base` |
+| CLI | `py -3 -m traffic_eval.retrieval.embedding_vector_ablation --methods e5_base` |
 | Variants | dense, dense filtered, dense safe router, hybrid RRF, hybrid safe router |
 
 Quy tắc text:
@@ -155,7 +155,7 @@ Mục tiêu: có kết quả so sánh trực tiếp với baseline Phase 1-3.
 Lệnh dự kiến:
 
 ```powershell
-py -3 -m research.embedding_vector_ablation --methods e5_base --top-k 10
+py -3 -m traffic_eval.retrieval.embedding_vector_ablation --methods e5_base --top-k 10
 ```
 
 Kết quả cần ghi:
@@ -254,7 +254,7 @@ Lệnh dự kiến:
 
 ```powershell
 py -3 -m pytest tests/test_research_gold_sets.py tests/test_embedding_vector_ablation.py -q
-py -3 -m research.embedding_vector_ablation --methods e5_base --top-k 10
+py -3 -m traffic_eval.retrieval.embedding_vector_ablation --methods e5_base --top-k 10
 ```
 
 Pass khi:
@@ -356,7 +356,7 @@ Gate:
 
 | Artifact | Bắt buộc |
 |---|---|
-| `research/embedding_vector_ablation.py` hỗ trợ `e5_base` | Có |
+| `traffic_eval/retrieval/embedding_vector_ablation.py` hỗ trợ `e5_base` | Có |
 | Cache embedding trong `data/laws/vectors/e5_base/` | Có |
 | Report JSON/MD/CSV mới | Có |
 | Failure report E5-base | Có |

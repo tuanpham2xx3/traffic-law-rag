@@ -38,11 +38,11 @@ Quyết định: chốt `bm25_safe_router` làm baseline/default sau vòng kiể
 
 ```powershell
 py -3 -m pytest -q
-py -3 -m chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval --fail-under-recall-at-10 0.80
-py -3 -m research.retrieval_ablation
-py -3 -m research.embedding_vector_ablation --methods tfidf_char lsa_char
+py -3 -m traffic_corpus.chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval --fail-under-recall-at-10 0.80
+py -3 -m traffic_eval.retrieval.ablation
+py -3 -m traffic_eval.retrieval.embedding_vector_ablation --methods tfidf_char lsa_char
 py -3 -c "import json; from pathlib import Path; [json.loads(p.read_text(encoding='utf-8')) for p in Path('research').glob('*.ipynb')]; print('notebooks ok')"
-py -3 scripts/build_docs_html.py
+py -3 -m tools.docs.build_docs_html
 git diff --check
 ```
 
@@ -56,7 +56,7 @@ git diff --check
 | Corpus/chunk/index đọc được | Pass | JSON/YAML đọc được |
 | BM25 search smoke test | Pass | Query answerable trả kết quả không rỗng |
 | Notebook JSON | Pass | In `notebooks ok` |
-| Build docs HTML | Pass | `py -3 scripts/build_docs_html.py` không lỗi |
+| Build docs HTML | Pass | `py -3 -m tools.docs.build_docs_html` không lỗi |
 | Full test suite | Pass | `47 passed in 0.85s` |
 | `git diff --check` | Pass | Không có whitespace error; chỉ có cảnh báo CRLF/LF |
 
@@ -89,7 +89,7 @@ Kết quả theo nhóm:
 
 ## 6. Phase 2.5 research ablation
 
-Script: `py -3 -m research.retrieval_ablation`
+Script: `py -3 -m traffic_eval.retrieval.ablation`
 
 | Metric của `bm25_safe_router` | Giá trị |
 |---|---:|
@@ -116,7 +116,7 @@ Artifact:
 
 ## 7. Phase 3 embedding/vector/hybrid
 
-Script: `py -3 -m research.embedding_vector_ablation --methods tfidf_char lsa_char`
+Script: `py -3 -m traffic_eval.retrieval.embedding_vector_ablation --methods tfidf_char lsa_char`
 
 | Variant | All Recall@10 | Mean Chunk Recall@10 | Supporting Doc Recall@10 | MRR@10 | Avg latency |
 |---|---:|---:|---:|---:|---:|

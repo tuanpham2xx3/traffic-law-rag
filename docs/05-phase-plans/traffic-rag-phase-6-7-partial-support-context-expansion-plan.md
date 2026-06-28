@@ -197,7 +197,7 @@ Acceptance:
 Commands:
 
 ```powershell
-py -3 -m research.answer_generation `
+py -3 -m traffic_eval.answer.generation `
   --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
   --variant deterministic_context_expanded_v1 `
   --out data/laws/eval/research/gold_v2_answer_phase6_7/responses.jsonl `
@@ -205,12 +205,12 @@ py -3 -m research.answer_generation `
   --rank-depth 50 `
   --max-context-chunks 16
 
-py -3 -m research.answer_eval `
+py -3 -m traffic_eval.answer.eval `
   --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
   --responses data/laws/eval/research/gold_v2_answer_phase6_7/responses.jsonl `
   --out data/laws/eval/research/gold_v2_answer_phase6_7/answer_eval_report.json
 
-py -3 -m research.answer_failure_triage `
+py -3 -m traffic_eval.answer.failure_triage `
   --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
   --report data/laws/eval/research/gold_v2_answer_phase6_7/answer_eval_report.json `
   --chunks data/laws/chunks/corpus_v1_chunks.jsonl `

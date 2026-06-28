@@ -10,5 +10,5 @@ When a future architecture report is authored as Markdown, place the source file
 here and rebuild HTML with:
 
 ```powershell
-py -3 scripts\build_docs_html.py
+py -3 -m tools.docs.build_docs_html
 ```

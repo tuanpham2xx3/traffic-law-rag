@@ -57,7 +57,7 @@ Out of scope:
 - [ ] Dev/validation khong load legacy test.
 - [ ] Control snapshot cua `bm25_safe_router` va reference `bm25_baseline` tai lap trong tolerance 0.001.
 - [ ] Benchmark environment duoc fingerprint va giu co dinh giua cac variants.
-- [ ] Xac nhan `research.retrieval_ablation.search_variant` la runtime dich cua C1.
+- [ ] Xac nhan `traffic_eval.retrieval.ablation.search_variant` la runtime dich cua C1.
 
 ## 5. Ngan sach
 
@@ -130,7 +130,7 @@ Khong duoc dung aggregate gain de che case regression.
 ### C1-R0 - Router-loss audit
 
 - [ ] Tao per-case diff `safe_router` vs `bm25_baseline`.
-- [ ] Freeze research runtime entrypoint `research.retrieval_ablation.search_variant`.
+- [ ] Freeze research runtime entrypoint `traffic_eval.retrieval.ablation.search_variant`.
 - [ ] Phan nhom: wrong doc, wrong topic, unsafe non-empty filter, multihop expansion, fallback miss.
 - [ ] Report theo dataset/domain/category.
 - [ ] Ghi top-10 IDs, route signals va expected-support loss.

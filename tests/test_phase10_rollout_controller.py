@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from research.phase10_rollout_controller import (
+from traffic_eval.gates.phase10_rollout_controller import (
     ROLLED_BACK,
     ROLLOUT_PAUSED,
     RUNTIME_PROMOTED,

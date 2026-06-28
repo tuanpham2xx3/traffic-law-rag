@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from research.h1_source_pack import (
+from traffic_eval.gates.h1_source_pack import (
     assert_blind_corpus_path,
     build_packs,
     build_source_pack,

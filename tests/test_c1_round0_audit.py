@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from research.c1_round0_audit import audit_runtime_wiring, router_losses
+from traffic_eval.campaigns.c1_round0_audit import audit_runtime_wiring, router_losses
 
 
 def test_runtime_audit_fails_closed_without_runtime_directories(tmp_path: Path) -> None:

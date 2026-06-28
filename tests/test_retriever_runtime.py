@@ -1,6 +1,6 @@
 import pytest
 
-from research.retriever_runtime import (
+from traffic_rag.runtime.retriever import (
     DEFAULT_RETRIEVER_VARIANT,
     RETRIEVER_BM25_SAFE_ROUTER,
     RETRIEVER_ROUTED_INTENT_RERANK,

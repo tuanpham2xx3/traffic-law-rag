@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from research.gemini_runtime import load_env_file
+from traffic_rag.runtime.gemini import load_env_file
 from traffic_rag.config import SECRET_NAME_RE, load_production_config
 
 

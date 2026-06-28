@@ -118,7 +118,7 @@ Xác nhận pipeline chunking/indexing hiện tại ổn định, artifact tồn
 ### Lệnh kiểm tra
 
 ```powershell
-py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
 py -3 -m pytest tests/test_chunking_unit.py tests/test_ingestion_unit.py -q
 ```
 
@@ -167,12 +167,12 @@ Xác nhận gold set đúng schema, evaluator chạy được và `bm25_safe_rou
 ```powershell
 py -3 -m pytest tests/test_research_gold_sets.py tests/test_research_ablation.py -q
 
-py -3 -m chunking.eval `
+py -3 -m traffic_corpus.chunking.eval `
   --gold tests/fixtures/retrieval-gold-set.yaml `
   --out-dir data/laws/eval `
   --fail-under-recall-at-10 0.80
 
-py -3 -m research.retrieval_ablation
+py -3 -m traffic_eval.retrieval.ablation
 ```
 
 ### Metric/kỳ vọng
@@ -214,8 +214,8 @@ Xác nhận Phase 3 đã chạy đúng trên 40 gold cases, local vector/hybrid 
 
 | File | Mục đích |
 |---|---|
-| `research/embedding_vector_ablation.py` | Script Phase 3 |
-| `research/02_embedding_vector_ablation.ipynb` | Notebook Phase 3 |
+| `traffic_eval/retrieval/embedding_vector_ablation.py` | Script Phase 3 |
+| `notebooks/research/02_embedding_vector_ablation.ipynb` | Notebook Phase 3 |
 | `tests/test_embedding_vector_ablation.py` | Unit tests Phase 3 |
 | `data/laws/eval/research/phase3_embedding_vector_summary.md` | Summary Phase 3 |
 | `data/laws/eval/research/phase3_embedding_vector_report.json` | Report chi tiết |
@@ -226,7 +226,7 @@ Xác nhận Phase 3 đã chạy đúng trên 40 gold cases, local vector/hybrid 
 
 ```powershell
 py -3 -m pytest tests/test_embedding_vector_ablation.py -q
-py -3 -m research.embedding_vector_ablation --methods tfidf_char lsa_char
+py -3 -m traffic_eval.retrieval.embedding_vector_ablation --methods tfidf_char lsa_char
 ```
 
 ### Metric/kỳ vọng
@@ -266,9 +266,9 @@ Xác nhận notebook research là JSON hợp lệ và có thể mở trong IDE.
 
 | Notebook | Mục đích |
 |---|---|
-| `research/00_gold_set_status.ipynb` | Kiểm tra coverage gold set |
-| `research/01_retrieval_ablation.ipynb` | Chạy Phase 2.5 research ablation |
-| `research/02_embedding_vector_ablation.ipynb` | Chạy Phase 3 vector/hybrid ablation |
+| `notebooks/research/00_gold_set_status.ipynb` | Kiểm tra coverage gold set |
+| `notebooks/research/01_retrieval_ablation.ipynb` | Chạy Phase 2.5 research ablation |
+| `notebooks/research/02_embedding_vector_ablation.ipynb` | Chạy Phase 3 vector/hybrid ablation |
 
 ### Lệnh kiểm tra
 
@@ -301,7 +301,7 @@ Xác nhận toàn bộ tài liệu Phase 1-3 có bản MD và HTML tương ứng
 ### Lệnh kiểm tra
 
 ```powershell
-py -3 scripts/build_docs_html.py
+py -3 -m tools.docs.build_docs_html
 ```
 
 ### Pass khi
@@ -415,11 +415,11 @@ Phase 1-3 được chốt khi đạt đủ:
 - Python: `Python 3.12.10`.
 - Corpus hash: `data/laws/chunks/corpus_v1_chunks.jsonl` SHA-256 `27df439013abb60497f98e4e0ff50113800ebcc85427f1814cde33ace7ba9342`.
 - Số chunk: `4076`; số `doc_id`: `7`; manifest có `8` entry nguồn.
-- Tài liệu Phase 1-3: các file MD/HTML chính tồn tại đủ; `py -3 scripts/build_docs_html.py` chạy thành công.
-- Notebook research: `research/*.ipynb` là JSON hợp lệ; lệnh kiểm tra in `notebooks ok`.
+- Tài liệu Phase 1-3: các file MD/HTML chính tồn tại đủ; `py -3 -m tools.docs.build_docs_html` chạy thành công.
+- Notebook research: `notebooks/research/*.ipynb` là JSON hợp lệ; lệnh kiểm tra in `notebooks ok`.
 - Gold cases: retrieval evaluator gốc `16` case; research ablation hợp nhất `40` case.
 - Test suite: `py -3 -m pytest -q` pass với `47 passed in 0.85s`.
-- Retrieval evaluator: `py -3 -m chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval --fail-under-recall-at-10 0.80` pass; Recall@10 `0.8125`, MRR@10 `0.625`, empty result rate `0.0`.
+- Retrieval evaluator: `py -3 -m traffic_corpus.chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval --fail-under-recall-at-10 0.80` pass; Recall@10 `0.8125`, MRR@10 `0.625`, empty result rate `0.0`.
 - Phase 2.5 winner: `bm25_safe_router`; All Recall@10 `0.775`, Mean Chunk Recall@10 `0.8167`, Supporting Doc Recall@10 `0.950`, MRR@10 `0.6536`.
 - Phase 3 best candidate: `hybrid_bm25_tfidf_char_safe_router`; All Recall@10 `0.775`, Mean Chunk Recall@10 `0.8167`, Supporting Doc Recall@10 `0.950`, MRR@10 `0.6536`, avg latency `23.396 ms`.
 - Phase 3 gate: fail để thay default vì candidate chỉ hòa `bm25_safe_router` trên All Recall@10 và Mean Chunk Recall@10, trong khi latency cao hơn baseline `11.984 ms`.

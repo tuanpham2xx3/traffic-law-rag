@@ -10,7 +10,7 @@ Mục tiêu của đợt này là kiểm chứng neural embedding thật, không
 
 Phạm vi đã thực hiện:
 
-- Thêm method `e5_base` vào script `research/embedding_vector_ablation.py`.
+- Thêm method `e5_base` vào script `traffic_eval/retrieval/embedding_vector_ablation.py`.
 - Dùng model `intfloat/multilingual-e5-base`.
 - Dùng prefix E5 đúng chuẩn: `query: ` cho query và `passage: ` cho passage.
 - Lưu embedding matrix bằng NumPy compressed cache.
@@ -32,7 +32,7 @@ Phạm vi chưa thực hiện trong đợt này:
 
 | Artifact | Trạng thái | Ghi chú |
 |---|---|---|
-| `research/embedding_vector_ablation.py` | Đã cập nhật | Hỗ trợ `e5_base`, cache, CLI flags CUDA/CPU/local-only |
+| `traffic_eval/retrieval/embedding_vector_ablation.py` | Đã cập nhật | Hỗ trợ `e5_base`, cache, CLI flags CUDA/CPU/local-only |
 | `embedding/embed_index.py` | Đã tạo | Precompute cache E5 trong repo |
 | `embedding/e5_server.py` | Đã tạo | Local HTTP API với `/health` và `/search` |
 | `embedding/requirements.txt` | Đã tạo | Pin dependency phù hợp với PyTorch hiện tại |
@@ -96,7 +96,7 @@ py -3 -m embedding.embed_index --device cuda --batch-size 4 --no-progress
 Benchmark bằng cache offline sau khi model đã tải:
 
 ```powershell
-py -3 -m research.embedding_vector_ablation `
+py -3 -m traffic_eval.retrieval.embedding_vector_ablation `
   --methods e5_base `
   --top-k 10 `
   --e5-device cuda `
@@ -385,7 +385,7 @@ Lệnh kiểm tra bắt buộc:
 
 ```powershell
 py -3 -m pytest -q
-py -3 -m research.embedding_vector_ablation --methods e5_base --top-k 10 --e5-device cuda --e5-batch-size 4 --e5-no-progress --e5-local-files-only --out-dir data/laws/eval/research/e5_base_demo
+py -3 -m traffic_eval.retrieval.embedding_vector_ablation --methods e5_base --top-k 10 --e5-device cuda --e5-batch-size 4 --e5-no-progress --e5-local-files-only --out-dir data/laws/eval/research/e5_base_demo
 ```
 
 Nếu đã có reranker/graph script, chạy thêm report riêng của từng nhánh.
@@ -484,5 +484,5 @@ Kết luận từ benchmark:
 Lệnh tái lập benchmark Phase 4:
 
 ```powershell
-py -3 -m research.phase4_retrieval --top-k 10 --include-e5 --e5-device cuda --e5-batch-size 4 --e5-no-progress --e5-local-files-only --out-dir data/laws/eval/research/phase4_reranker_demo
+py -3 -m traffic_eval.retrieval.phase4_retrieval --top-k 10 --include-e5 --e5-device cuda --e5-batch-size 4 --e5-no-progress --e5-local-files-only --out-dir data/laws/eval/research/phase4_reranker_demo
 ```

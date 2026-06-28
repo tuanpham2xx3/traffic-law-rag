@@ -114,7 +114,7 @@ Bat buoc:
 Checklist:
 
 - [ ] Tim runtime/generator co san trong repo.
-- [ ] Xac dinh co the reuse truc tiep `research.retrieval_ablation.search_variant` hay can tach helper.
+- [ ] Xac dinh co the reuse truc tiep `traffic_eval.retrieval.ablation.search_variant` hay can tach helper.
 - [ ] Xac dinh field citation canonical trong chunk metadata.
 - [ ] Xac dinh mapping tu retrieved chunk sang citation id dung voi `expected_citations`.
 - [ ] Viet skeleton `research/answer_generation.py`.
@@ -128,7 +128,7 @@ Acceptance:
 Test:
 
 ```powershell
-py -3 -m research.answer_generation --help
+py -3 -m traffic_eval.answer.generation --help
 py -3 -m pytest tests/test_gold_v2.py -q
 ```
 
@@ -151,7 +151,7 @@ Acceptance:
 Command:
 
 ```powershell
-py -3 -m research.answer_generation `
+py -3 -m traffic_eval.answer.generation `
   --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
   --variant deterministic_context_baseline `
   --out data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl
@@ -209,7 +209,7 @@ Acceptance:
 Command:
 
 ```powershell
-py -3 -m research.answer_eval `
+py -3 -m traffic_eval.answer.eval `
   --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
   --responses data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl `
   --out data/laws/eval/research/gold_v2_answer_phase6/answer_eval_report.json
@@ -314,7 +314,7 @@ Suggested next action values:
 | ID | Work item | Owner | Status | Evidence |
 |---|---|---|---|---|
 | P6-01 | Inventory answer runtime va citation metadata | Codex | Done | Reused Gold v2 cases, BM25 baseline, chunk ids as citation ids |
-| P6-02 | Implement `research/answer_generation.py` skeleton | Codex | Done | `py -3 -m research.answer_generation --help` works |
+| P6-02 | Implement `research/answer_generation.py` skeleton | Codex | Done | `py -3 -m traffic_eval.answer.generation --help` works |
 | P6-03 | Implement deterministic baseline | Codex | Done | 120-row `responses.jsonl` |
 | P6-04 | Implement citation sanitation | Codex | Done | `tests/test_answer_generation.py` pass |
 | P6-05 | Extend answer evaluator report writers | Codex | Done | JSON/MD/CSV/failures emitted |
@@ -388,8 +388,8 @@ Implemented:
 Commands da chay:
 
 ```powershell
-py -3 -m research.answer_generation --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --variant deterministic_context_baseline --out data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl
-py -3 -m research.answer_eval --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --responses data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl --out data/laws/eval/research/gold_v2_answer_phase6/answer_eval_report.json
+py -3 -m traffic_eval.answer.generation --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --variant deterministic_context_baseline --out data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl
+py -3 -m traffic_eval.answer.eval --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --responses data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl --out data/laws/eval/research/gold_v2_answer_phase6/answer_eval_report.json
 py -3 -m pytest -q
 ```
 

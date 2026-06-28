@@ -63,8 +63,8 @@ Tài liệu này là mục lục trạng thái các giai đoạn của dự án 
 | Hạng mục | Nội dung |
 |---|---|
 | File chính | `docs/04-research-eval/traffic-rag-research-giai-doan-3-embedding-vector-hybrid.md` |
-| Script | `research/embedding_vector_ablation.py` |
-| Notebook | `research/02_embedding_vector_ablation.ipynb` |
+| Script | `traffic_eval/retrieval/embedding_vector_ablation.py` |
+| Notebook | `notebooks/research/02_embedding_vector_ablation.ipynb` |
 | Mục tiêu | So sánh dense/vector/hybrid với `bm25_safe_router` |
 | Mục tiêu research | Kiểm tra vector search và hybrid RRF có cải thiện exact chunk, supporting-doc recall và multi-hop không |
 | Research đã thực hiện | Chạy `tfidf_char`, `lsa_char`, dense-only, dense filter, dense safe router và hybrid RRF trên 40 case |

@@ -3,8 +3,8 @@ from pathlib import Path
 
 import yaml
 
-from research.answer_eval import detect_internal_term_leak, run, write_report_files
-from research.answer_generation import (
+from traffic_eval.answer.eval import detect_internal_term_leak, run, write_report_files
+from traffic_eval.answer.generation import (
     EXPANDED_CONTEXT_VARIANT,
     RETRIEVER_BM25_SAFE_ROUTER,
     RETRIEVER_ROUTED_INTENT_RERANK,

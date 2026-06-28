@@ -1,5 +1,5 @@
-from research.gemini_runtime import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
-from research.retriever_runtime import RETRIEVER_BM25_SAFE_ROUTER, RETRIEVER_ROUTED_INTENT_RERANK
+from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
+from traffic_rag.runtime.retriever import RETRIEVER_BM25_SAFE_ROUTER, RETRIEVER_ROUTED_INTENT_RERANK
 from traffic_rag.config import ProductionConfig
 from traffic_rag.runtime import ProductionRuntime
 

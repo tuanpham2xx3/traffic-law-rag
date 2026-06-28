@@ -1,6 +1,6 @@
 import json
 
-from research.phase9_limited_user_gate import main
+from traffic_eval.gates.phase9_limited_user_gate import main
 
 
 def test_phase9_limited_user_gate_mock_writes_safe_artifacts(tmp_path):

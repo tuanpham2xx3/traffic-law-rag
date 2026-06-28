@@ -2,8 +2,8 @@ import json
 
 from argparse import Namespace
 
-from research.phase10_production_gate import build_report, main
-from research.phase10_rollout_config import default_rollout_config
+from traffic_eval.gates.phase10_production_gate import build_report, main
+from traffic_eval.gates.phase10_rollout_config import default_rollout_config
 
 
 def test_phase10_gate_completes_local_automation_and_requires_environment(tmp_path):

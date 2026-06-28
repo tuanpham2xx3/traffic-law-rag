@@ -45,5 +45,5 @@ runtime đích không tồn tại trong workspace.
 
 C1 được restart từ R0 theo
 `docs/06-campaigns/traffic-rag-c1-research-control-recovery-plan.md`, với runtime đích là
-`research.retrieval_ablation.search_variant`. Production integration được tách
+`traffic_eval.retrieval.ablation.search_variant`. Production integration được tách
 thành campaign sau C1/C2.

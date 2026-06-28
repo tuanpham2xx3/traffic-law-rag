@@ -140,12 +140,12 @@ POST /debug/replay   disabled by default
 
 The API must use existing Phase 7 components:
 
-- `research.retriever_runtime`
-- `research.answer_generation`
-- `research.source_provenance`
-- `research.source_verification`
-- `research.rag_cache`
-- `research.gemini_runtime`
+- `traffic_rag.runtime.retriever`
+- `traffic_eval.answer.generation`
+- `traffic_corpus.provenance`
+- `traffic_rag.runtime.source_verification`
+- `traffic_rag.runtime.cache`
+- `traffic_rag.runtime.gemini`
 
 ### 5.2 Canary modes
 

@@ -1,5 +1,5 @@
-from research.phase4_retrieval import ChunkGraph, build_variants, dedupe_candidates, heuristic_rerank_score, rerank_candidates
-from research.validity_metadata import apply_validity_metadata, load_validity_metadata
+from traffic_eval.retrieval.phase4_retrieval import ChunkGraph, build_variants, dedupe_candidates, heuristic_rerank_score, rerank_candidates
+from traffic_corpus.validity import apply_validity_metadata, load_validity_metadata
 
 
 def test_dedupe_candidates_tracks_sources_and_best_rank():

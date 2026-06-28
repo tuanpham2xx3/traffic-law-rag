@@ -4,8 +4,8 @@ from pathlib import Path
 
 import yaml
 
-from research.answer_eval import run
-from research.gold_v2 import (
+from traffic_eval.answer.eval import run
+from traffic_eval.gold_v2.core import (
     corpus_chunk_ids,
     duplicate_issues,
     evaluate_answer,
@@ -16,15 +16,15 @@ from research.gold_v2 import (
     validate_case,
     workflow_transition_allowed,
 )
-from research.gold_v2_audit import audit, load_legacy, migrate_case
-from research.gold_v2_backlog import build_slots
-from research.gold_v2_apply_reviews import apply_reviews
-from research.gold_v2_apply_corrections import apply_corrections
-from research.gold_v2_merge import merge_datasets
-from research.gold_v2_merge_reviews import merge_review_batches
-from research.gold_v2_apply_batch_corrections import apply_batch_corrections
-from research.gold_v2_close_backlog import close_backlog
-from research.gold_v2_workbook import coverage_report
+from traffic_eval.gold_v2.audit import audit, load_legacy, migrate_case
+from traffic_eval.gold_v2.backlog import build_slots
+from traffic_eval.gold_v2.apply_reviews import apply_reviews
+from traffic_eval.gold_v2.apply_corrections import apply_corrections
+from traffic_eval.gold_v2.merge import merge_datasets
+from traffic_eval.gold_v2.merge_reviews import merge_review_batches
+from traffic_eval.gold_v2.apply_batch_corrections import apply_batch_corrections
+from traffic_eval.gold_v2.close_backlog import close_backlog
+from traffic_eval.gold_v2.workbook import coverage_report
 
 
 SCHEMA = load_yaml(Path("evals/gold/schema-v2.yaml"))

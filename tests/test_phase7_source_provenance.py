@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from research.source_provenance import SourcePaths, file_sha256, load_source_provenance
+from traffic_corpus.provenance import SourcePaths, file_sha256, load_source_provenance
 
 
 def write_fixture(tmp_path: Path) -> SourcePaths:

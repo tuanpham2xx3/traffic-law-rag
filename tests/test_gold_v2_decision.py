@@ -1,4 +1,4 @@
-from research.gold_v2_decision import compare_reports
+from traffic_eval.gold_v2.decision import compare_reports
 
 
 def metrics(all_recall, chunk_recall, doc_recall, mrr, latency=10.0):

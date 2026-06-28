@@ -24,7 +24,7 @@ Quyết định hiện tại: chưa đổi pipeline mặc định. `bm25_safe_ro
 
 | Nhóm việc | Artifact |
 |---|---|
-| E5-base chạy trực tiếp trong repo | `embedding/`, `research/embedding_vector_ablation.py` |
+| E5-base chạy trực tiếp trong repo | `embedding/`, `traffic_eval/retrieval/embedding_vector_ablation.py` |
 | E5 vector cache local | `data/laws/vectors/e5_base/` |
 | E5 benchmark report | `data/laws/eval/research/e5_base_demo/` |
 | Validity metadata tối thiểu | `data/laws/metadata/validity_overrides.yaml` |
@@ -42,7 +42,7 @@ Lệnh đã chạy:
 
 ```powershell
 py -3 -m pytest -q
-py -3 scripts\build_docs_html.py
+py -3 -m tools.docs.build_docs_html
 ```
 
 Kết quả:
@@ -135,7 +135,7 @@ Thứ tự khuyến nghị:
 Lệnh tái lập Phase 4:
 
 ```powershell
-py -3 -m research.phase4_retrieval --top-k 10 --include-e5 --e5-device cuda --e5-batch-size 4 --e5-no-progress --e5-local-files-only --out-dir data/laws/eval/research/phase4_reranker_demo
+py -3 -m traffic_eval.retrieval.phase4_retrieval --top-k 10 --include-e5 --e5-device cuda --e5-batch-size 4 --e5-no-progress --e5-local-files-only --out-dir data/laws/eval/research/phase4_reranker_demo
 ```
 
 ---

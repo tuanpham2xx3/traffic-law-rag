@@ -9,7 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-from research.embedding_vector_ablation import (
+from traffic_eval.retrieval.embedding_vector_ablation import (
     DEFAULT_E5_BATCH_SIZE,
     DEFAULT_E5_CACHE_DIR,
     DEFAULT_E5_MAX_SEQ_LENGTH,
@@ -18,7 +18,7 @@ from research.embedding_vector_ablation import (
     E5BuildConfig,
     build_sentence_transformer_retriever,
 )
-from research.retrieval_ablation import load_jsonl
+from traffic_eval.retrieval.ablation import load_jsonl
 
 
 def make_handler(retriever):

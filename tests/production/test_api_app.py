@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from research.gemini_runtime import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
+from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
 from traffic_rag.api import create_fastapi_app
 from traffic_rag.config import API_HOST, OPS_HOST, PUBLIC_HOST, ProductionConfig
 from traffic_rag.runtime import create_runtime

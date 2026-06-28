@@ -626,7 +626,7 @@ secrets, Cloudflare Worker deployment, and live alert validation.
 - [x] Verify independent app/corpus rollback.
 
 Local implementation evidence: `traffic_rag/corpus_release.py`,
-`scripts/corpus_release.py`, `scripts/test_r2_backup.py`,
+`tools/ops/corpus_release.py`, `tools/ops/test_r2_backup.py`,
 `tests/production/test_p10_16_corpus_release.py`, and
 `data/laws/runtime/corpus/releases/corpus-v1-local-20260628/`. The local
 runtime corpus release validates checksums, warms successfully with `4076`
@@ -672,7 +672,7 @@ stop/start recovery are still required.
 Local implementation evidence: `deploy/promotion/README.md`,
 `deploy/promotion/deployment-evidence.example.json`,
 `deploy/promotion/closeout-evidence.example.json`, and
-`scripts/phase10_validate_closeout.py`. The local P10.17/P10.18 gate test
+`tools/ops/phase10_validate_closeout.py`. The local P10.17/P10.18 gate test
 suite passed with `40 passed` across deployment templates, production config,
 runtime config, corpus release rollback, production gate, and closeout
 validators. Real Gemini smoke, live rollback smoke, shadow/canary traffic

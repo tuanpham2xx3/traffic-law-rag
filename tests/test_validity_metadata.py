@@ -1,6 +1,6 @@
 import pytest
 
-from research.validity_metadata import apply_validity_metadata, load_validity_metadata, validate_validity_metadata
+from traffic_corpus.validity import apply_validity_metadata, load_validity_metadata, validate_validity_metadata
 
 
 def test_load_default_validity_metadata_contains_priority_chunks():

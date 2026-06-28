@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 
-from chunking.bm25 import build_bm25_index, search
-from chunking.lookup import build_lookup, lookup_query
-from chunking.splitter import chunk_markdown_file
+from traffic_corpus.chunking.bm25 import build_bm25_index, search
+from traffic_corpus.chunking.lookup import build_lookup, lookup_query
+from traffic_corpus.chunking.splitter import chunk_markdown_file
 
 
 def _write_md(tmp_path: Path, name: str, body: str, doc_id: str = "ND-168-2024") -> Path:

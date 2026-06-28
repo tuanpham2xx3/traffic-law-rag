@@ -3,7 +3,7 @@ from pathlib import Path
 
 import yaml
 
-from research.answer_failure_triage import (
+from traffic_eval.answer.failure_triage import (
     classify_final_action,
     expected_rank_evidence,
     run_triage,

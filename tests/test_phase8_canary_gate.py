@@ -1,6 +1,6 @@
 import json
 
-from research.phase8_canary_gate import main
+from traffic_eval.gates.phase8_canary_gate import main
 
 
 def test_phase8_canary_gate_mock_writes_artifacts(tmp_path):

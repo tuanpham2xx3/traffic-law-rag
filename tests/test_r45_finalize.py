@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from research.r45_finalize import ROUND_SPECS
+from traffic_eval.campaigns.r45_finalize import ROUND_SPECS
 
 
 def test_round_budget_is_bounded() -> None:

@@ -165,7 +165,7 @@ Acceptance:
 Command:
 
 ```powershell
-py -3 -m research.answer_failure_triage --help
+py -3 -m traffic_eval.answer.failure_triage --help
 ```
 
 ### Step 2 - Rank-depth analysis
@@ -289,7 +289,7 @@ Per-case row:
 
 | ID | Work item | Owner | Status | Evidence |
 |---|---|---|---|---|
-| P6.5-01 | Implement triage script skeleton | Codex | Done | `py -3 -m research.answer_failure_triage --help` works |
+| P6.5-01 | Implement triage script skeleton | Codex | Done | `py -3 -m traffic_eval.answer.failure_triage --help` works |
 | P6.5-02 | Add rank-depth top50 analysis | Codex | Done | `expected_ranks_top_depth` in report |
 | P6.5-03 | Add Phase 5 evidence classifier | Codex | Done | `phase5_candidates.md` |
 | P6.5-04 | Add evaluator/gold review classifier | Codex | Done | `evaluator_review.md` |
@@ -314,7 +314,7 @@ Phase 6.5 xong khi:
 ## 11. Command du kien
 
 ```powershell
-py -3 -m research.answer_failure_triage `
+py -3 -m traffic_eval.answer.failure_triage `
   --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
   --report data/laws/eval/research/gold_v2_answer_phase6/answer_eval_report.json `
   --chunks data/laws/chunks/corpus_v1_chunks.jsonl `
@@ -365,7 +365,7 @@ Implemented:
 Commands da chay:
 
 ```powershell
-py -3 -m research.answer_failure_triage --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --report data/laws/eval/research/gold_v2_answer_phase6/answer_eval_report.json --chunks data/laws/chunks/corpus_v1_chunks.jsonl --out-dir data/laws/eval/research/gold_v2_answer_phase6_triage --top-k 10 --rank-depth 50
+py -3 -m traffic_eval.answer.failure_triage --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml --report data/laws/eval/research/gold_v2_answer_phase6/answer_eval_report.json --chunks data/laws/chunks/corpus_v1_chunks.jsonl --out-dir data/laws/eval/research/gold_v2_answer_phase6_triage --top-k 10 --rank-depth 50
 py -3 -m pytest -q
 ```
 

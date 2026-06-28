@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from research.gemini_runtime import load_env_file
-from scripts.phase10_validate_closeout import main as closeout_main
+from traffic_rag.runtime.gemini import load_env_file
+from tools.ops.phase10_validate_closeout import main as closeout_main
 from traffic_rag.deploy_check import main as deploy_check_main
 
 

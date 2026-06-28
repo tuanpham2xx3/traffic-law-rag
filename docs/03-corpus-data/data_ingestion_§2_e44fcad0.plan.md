@@ -68,7 +68,7 @@ Pilot chỉ khác bước 7: ghi vào `preprocessed/_pilot/` (hoặc tên tươn
 Mục đích: kiểm tra **luồng 1→7**, bbox/bảng, và regex clean trên dữ liệu thật mà **thời gian/lỗi có thể kiểm soát**.
 
 - **Chọn file pilot:** ưu tiên một PDF **ít trang** trong corpus v1 (có thể đo nhanh bằng script một dòng `len(pdf.pages)` trên các ứng viên trong bundle, hoặc chỉ định thủ công một TT/đoạn phụ lục ngắn). Tránh ND-168 làm pilot đầu tiên (bảng dày, khó debug).
-- **Cách chạy:** `python -m ingestion --pdf data/laws/raw/.../file_ngắn.pdf` (metadata `doc_id`/`official_symbol` có thể truyền bằng cờ CLI lần đầu trước khi có manifest đầy đủ) **hoặc** manifest phụ `corpus_pilot_manifest.yaml` chỉ 1 dòng.
+- **Cách chạy:** `python -m traffic_corpus.ingestion --pdf data/laws/raw/.../file_ngắn.pdf` (metadata `doc_id`/`official_symbol` có thể truyền bằng cờ CLI lần đầu trước khi có manifest đầy đủ) **hoặc** manifest phụ `corpus_pilot_manifest.yaml` chỉ 1 dòng.
 - **Output pilot:** thư mục tách biệt (`preprocessed/_pilot/`) để so sánh tay `.md` với PDF gốc vài trang.
 - **Tiêu chí “đủ để mở rộng”:** không duplicate rõ ràng giữa dòng chữ và bảng cùng mức phạt; ít nhất một `## Điều …` (hoặc cấu trúc TT tương đương) xuất hiện đúng; không crash trên toàn bộ trang pilot.
 - **Sau pilot:** mới chạy full manifest v1 (Lô F) và tinh chỉnh regex theo log.
@@ -105,7 +105,7 @@ flowchart LR
 
 - Thêm `pyproject.toml` (hoặc `requirements.txt`) với `pdfplumber`, Python ≥3.11.
 - Tạo `data/laws/corpus_v1_manifest.yaml` (hoặc `.json`) trùng 100% file trong bảng corpus v1 (kể `__kem`, `__bieu_mau`).
-- CLI entry: `python -m ingestion` hoặc script `scripts/ingest_v1.py` với cờ `--dry-run`, `--only doc_id`, idempotent (ghi đè output deterministic).
+- CLI entry: `python -m traffic_corpus.ingestion` hoặc script `scripts/ingest_v1.py` với cờ `--dry-run`, `--only doc_id`, idempotent (ghi đè output deterministic).
 
 **Lô B — Extract + bảng (trái tim kỹ thuật)**
 

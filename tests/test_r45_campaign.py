@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from research.r45_campaign import (
+from traffic_eval.campaigns.r45_campaign import (
     benchmark_controls,
     load_frozen_backlog,
     sha256_file,

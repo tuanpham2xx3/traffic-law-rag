@@ -98,7 +98,7 @@ Status: `research_complete_shortlist_frozen`
 - Final manifest: `data/laws/eval/research/c3_retrieval_improvement/c3_final_manifest.yaml`
 - Decision: `c3_shortlist_candidate`
 - Shortlisted candidate: `routed_intent_rerank`
-- Implementation: `research.phase4_targeted_rerank.run_variant`
+- Implementation: `traffic_eval.retrieval.phase4_targeted_rerank.run_variant`
 - Frozen config:
   - `top_k = 10`
   - `candidate_k = 50`

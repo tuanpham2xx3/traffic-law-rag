@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from research import h2_final_retrieval_gate as h2
+from traffic_eval.gates import h2_final_retrieval_gate as h2
 
 
 def test_validate_official_requires_h1_manifest_for_holdout():

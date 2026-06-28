@@ -45,7 +45,7 @@ python -m pytest -q
 Phase 10 focused suite
 59 passed
 
-python -m research.phase10_production_gate --out-dir tmp/phase10_local_gate_audit
+python -m traffic_eval.gates.phase10_production_gate --out-dir tmp/phase10_local_gate_audit
 exit code 0
 local shadow SLO: pass
 rollback rehearsal: pass

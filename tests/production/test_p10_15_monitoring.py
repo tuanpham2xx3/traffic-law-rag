@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from research.gemini_runtime import GeminiRuntime, MockGeminiProvider, config_from_env
+from traffic_rag.runtime.gemini import GeminiRuntime, MockGeminiProvider, config_from_env
 from traffic_rag.api.app import create_app
 from traffic_rag.auth.security import AccessVerifier, TurnstileVerifier, make_test_access_assertion
 from traffic_rag.config import API_HOST, OPS_HOST, ProductionConfig

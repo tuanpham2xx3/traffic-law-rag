@@ -46,7 +46,7 @@ Get-Content config/r2.test.env | Where-Object { $_ -and -not $_.StartsWith("#") 
 After building and validating a local release:
 
 ```powershell
-python scripts/corpus_release.py validate data/laws/runtime/corpus/releases/corpus-v1-local-20260628
+python -m tools.ops.corpus_release validate data/laws/runtime/corpus/releases/corpus-v1-local-20260628
 ```
 
 Upload with an S3-compatible client such as `aws`:
@@ -74,8 +74,8 @@ aws s3 sync s3://traffic-rag-private/runtime/corpus-v1-local-20260628/ `
   data/laws/restore-test/corpus-v1-local-20260628/ `
   --endpoint-url $env:R2_ENDPOINT_URL
 
-python scripts/corpus_release.py validate data/laws/restore-test/corpus-v1-local-20260628
-python scripts/corpus_release.py warm data/laws/restore-test/corpus-v1-local-20260628
+python -m tools.ops.corpus_release validate data/laws/restore-test/corpus-v1-local-20260628
+python -m tools.ops.corpus_release warm data/laws/restore-test/corpus-v1-local-20260628
 ```
 
 Only after validation and warm-up may the deployment switch `corpus/current`.
@@ -85,7 +85,7 @@ Only after validation and warm-up may the deployment switch `corpus/current`.
 After `config/r2.test.env` is filled, run:
 
 ```powershell
-python scripts/test_r2_backup.py --env-file config/r2.test.env
+python -m tools.ops.test_r2_backup --env-file config/r2.test.env
 ```
 
 The smoke uploads the immutable runtime corpus release, uploads the manifest

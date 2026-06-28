@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from chunking.bm25 import build_bm25_index, search, tokenize
-from chunking.eval import EvalThresholds, evaluate, load_gold
-from chunking.lookup import build_lookup, lookup_query
+from traffic_corpus.chunking.bm25 import build_bm25_index, search, tokenize
+from traffic_corpus.chunking.eval import EvalThresholds, evaluate, load_gold
+from traffic_corpus.chunking.lookup import build_lookup, lookup_query
 
 
 def _chunk_ids() -> set[str]:

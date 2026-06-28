@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from research.gemini_runtime import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
-from research.rag_cache import sha256_text
+from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
+from traffic_rag.runtime.cache import sha256_text
 from traffic_rag.api import create_app
 from traffic_rag.auth.security import AccessVerifier, TurnstileVerifier, make_test_access_assertion
 from traffic_rag.config import ProductionConfig

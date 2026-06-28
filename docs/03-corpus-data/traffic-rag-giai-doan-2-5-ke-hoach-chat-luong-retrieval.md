@@ -88,7 +88,7 @@ Hướng khắc phục:
 - Chạy bằng CLI:
 
 ```powershell
-py -3 -m chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval
+py -3 -m traffic_corpus.chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval
 ```
 
 - Output phải có JSON và Markdown để dễ đọc.
@@ -207,13 +207,13 @@ Vai trò:
 Lệnh cơ bản:
 
 ```powershell
-py -3 -m chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval
+py -3 -m traffic_corpus.chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval
 ```
 
 Lệnh có quality gate:
 
 ```powershell
-py -3 -m chunking.eval `
+py -3 -m traffic_corpus.chunking.eval `
   --gold tests/fixtures/retrieval-gold-set.yaml `
   --out-dir data/laws/eval `
   --fail-under-location-accuracy 1.00 `
@@ -369,7 +369,7 @@ Acceptance:
 - Chạy được:
 
 ```powershell
-py -3 -m chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval
+py -3 -m traffic_corpus.chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval
 ```
 
 - Output đủ 3 file report.
@@ -438,9 +438,9 @@ Việc cần làm:
 
 ```powershell
 py -3 -m pytest -q
-py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
-py -3 -m chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval --fail-under-recall-at-10 0.80
-py -3 scripts/build_docs_html.py
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m traffic_corpus.chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval --fail-under-recall-at-10 0.80
+py -3 -m tools.docs.build_docs_html
 ```
 
 Acceptance:
@@ -477,7 +477,7 @@ Acceptance:
 
 ```powershell
 py -3 -m pytest -q
-py -3 -m chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval
+py -3 -m traffic_corpus.chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval
 ```
 
 Nếu metric giảm, phải ghi rõ nguyên nhân trong report hoặc revert thay đổi.
@@ -576,9 +576,9 @@ Sau khi implement phase 2.5:
 
 ```powershell
 py -3 -m pytest -q
-py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
-py -3 -m chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval --fail-under-recall-at-10 0.80
-py -3 scripts/build_docs_html.py
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m traffic_corpus.chunking.eval --gold tests/fixtures/retrieval-gold-set.yaml --out-dir data/laws/eval --fail-under-recall-at-10 0.80
+py -3 -m tools.docs.build_docs_html
 ```
 
 Report chính:

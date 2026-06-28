@@ -1,6 +1,6 @@
 from copy import deepcopy
 
-from research.phase10_canary_closeout_gate import CloseoutPolicy, validate_canary_closeout
+from traffic_eval.gates.phase10_canary_closeout_gate import CloseoutPolicy, validate_canary_closeout
 
 
 FINGERPRINT = "a" * 64

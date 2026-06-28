@@ -1,7 +1,7 @@
 import csv
 from pathlib import Path
 
-from research.gold_v2_human_review import export_workbook, import_decisions
+from traffic_eval.gold_v2.human_review import export_workbook, import_decisions
 
 
 def source_verified_case():

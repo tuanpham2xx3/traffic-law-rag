@@ -47,7 +47,7 @@ Da them package `chunking/` voi cac thanh phan chinh:
 Lenh build chinh:
 
 ```powershell
-py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
 ```
 
 ### CLI lookup
@@ -55,8 +55,8 @@ py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chun
 Vi du:
 
 ```powershell
-py -3 -m chunking.lookup --query "Dieu 6 Nghi dinh 168"
-py -3 -m chunking.lookup --query "diem d khoan 1 Dieu 6 Nghi dinh 168"
+py -3 -m traffic_corpus.chunking.lookup --query "Dieu 6 Nghi dinh 168"
+py -3 -m traffic_corpus.chunking.lookup --query "diem d khoan 1 Dieu 6 Nghi dinh 168"
 ```
 
 Lookup uu tien location-first. Neu query thieu goi y van ban va nhieu van ban cung co Dieu tuong ung, he thong tra trang thai `ambiguous` thay vi doan.
@@ -66,7 +66,7 @@ Lookup uu tien location-first. Neu query thieu goi y van ban va nhieu van ban cu
 Vi du:
 
 ```powershell
-py -3 -m chunking.search --query "cap chung nhan dang ky xe" --top-k 10
+py -3 -m traffic_corpus.chunking.search --query "cap chung nhan dang ky xe" --top-k 10
 ```
 
 Search hien dung BM25 tren `enriched_text`, co ho tro filter theo `doc_id`, `topics`, `doc_role` trong index.
@@ -160,7 +160,7 @@ Ket qua:
 Da smoke test lookup:
 
 ```powershell
-py -3 -m chunking.lookup --query "diem d khoan 1 Dieu 6 Nghi dinh 168"
+py -3 -m traffic_corpus.chunking.lookup --query "diem d khoan 1 Dieu 6 Nghi dinh 168"
 ```
 
 Ket qua tra `status=ok`, key `ND-168-2024|6|1|d`, chunk thuoc `ND-168-2024`.
@@ -168,7 +168,7 @@ Ket qua tra `status=ok`, key `ND-168-2024|6|1|d`, chunk thuoc `ND-168-2024`.
 Da smoke test BM25:
 
 ```powershell
-py -3 -m chunking.search --query "cap chung nhan dang ky xe" --top-k 3
+py -3 -m traffic_corpus.chunking.search --query "cap chung nhan dang ky xe" --top-k 3
 ```
 
 Ket qua tra top-k khong rong va co diem BM25 deterministic tren cung input. Khi can ep pham vi theo thu tuc dang ky xe, dung them filter `doc_id=TT-79-2024-BCA`.
@@ -242,8 +242,8 @@ Neu bang bi roi caption:
 
 ```powershell
 py -3 -m pytest -q
-py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
-py -3 -m chunking.lookup --query "Dieu 6 Nghi dinh 168"
-py -3 -m chunking.search --query "cap chung nhan dang ky xe" --top-k 10
-py -3 scripts/build_docs_html.py
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m traffic_corpus.chunking.lookup --query "Dieu 6 Nghi dinh 168"
+py -3 -m traffic_corpus.chunking.search --query "cap chung nhan dang ky xe" --top-k 10
+py -3 -m tools.docs.build_docs_html
 ```

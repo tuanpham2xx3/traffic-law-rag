@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta, timezone
 
-from research.phase10_slo_monitor import (
+from traffic_eval.gates.phase10_slo_monitor import (
     Phase10SLOThresholds,
     aggregate_metrics,
     evaluate_slo,

@@ -100,7 +100,7 @@ chunking/
 CLI build chính:
 
 ```powershell
-py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
 ```
 
 Output cố định:
@@ -113,8 +113,8 @@ Output cố định:
 CLI hỗ trợ kiểm tra:
 
 ```powershell
-py -3 -m chunking.lookup --query "Điều 6 Nghị định 168"
-py -3 -m chunking.search --query "đăng ký xe lần đầu" --top-k 10
+py -3 -m traffic_corpus.chunking.lookup --query "Điều 6 Nghị định 168"
+py -3 -m traffic_corpus.chunking.search --query "đăng ký xe lần đầu" --top-k 10
 ```
 
 ### Data flow
@@ -400,7 +400,7 @@ Kết quả:
 - Chạy được:
 
 ```powershell
-py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
 ```
 
 - Có `corpus_v1_chunks.jsonl`, `corpus_v1_lookup.json`, `corpus_v1_bm25.json`, `corpus_v1_stats.json`.
@@ -413,7 +413,7 @@ Kết quả:
 - Chạy được:
 
 ```powershell
-py -3 -m chunking.lookup --query "Điều 6 Nghị định 168"
+py -3 -m traffic_corpus.chunking.lookup --query "Điều 6 Nghị định 168"
 ```
 
 - Parser không đoán khi thiếu doc hint.
@@ -426,7 +426,7 @@ Kết quả:
 - Chạy được:
 
 ```powershell
-py -3 -m chunking.search --query "cấp chứng nhận đăng ký xe" --top-k 10
+py -3 -m traffic_corpus.chunking.search --query "cấp chứng nhận đăng ký xe" --top-k 10
 ```
 
 - Có gold set và test Recall@10.
@@ -438,10 +438,10 @@ py -3 -m chunking.search --query "cấp chứng nhận đăng ký xe" --top-k 10
 
 ```powershell
 py -3 -m pytest -q
-py -3 -m chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
-py -3 -m chunking.lookup --query "Điều 6 Nghị định 168"
-py -3 -m chunking.search --query "cấp chứng nhận đăng ký xe" --top-k 10
-py -3 scripts/build_docs_html.py
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m traffic_corpus.chunking.lookup --query "Điều 6 Nghị định 168"
+py -3 -m traffic_corpus.chunking.search --query "cấp chứng nhận đăng ký xe" --top-k 10
+py -3 -m tools.docs.build_docs_html
 ```
 
 ---
