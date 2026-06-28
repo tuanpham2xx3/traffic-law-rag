@@ -599,11 +599,20 @@ not promote live traffic.
 
 ### P10.15 - Monitoring
 
-- [ ] Add safe metrics and health/readiness.
-- [ ] Add Telegram dispatcher, suppression, and recovery.
-- [ ] Add disk/quota/queue/source/provider alerts.
-- [ ] Add Cloudflare Worker dead-man monitor.
-- [ ] Add retention cleanup jobs.
+- [x] Add safe metrics and health/readiness.
+- [x] Add Telegram dispatcher, suppression, and recovery.
+- [x] Add disk/quota/queue/source/provider alerts.
+- [x] Add Cloudflare Worker dead-man monitor.
+- [x] Add retention cleanup jobs.
+
+Local implementation evidence: `traffic_rag/monitoring/__init__.py`,
+`traffic_rag/api/app.py`, `traffic_rag/storage/sqlite.py`,
+`tests/production/test_p10_15_monitoring.py`, and
+`deploy/cloudflare/deadman-worker.js`. The protected `/ops/metrics` endpoint
+returns only safe metrics and alert candidates; public `/health/live` remains
+minimal. Telegram delivery, external dead-man scheduling, and recovery messages
+are implemented as local-safe dispatcher/Worker code but still require real
+secrets, Cloudflare Worker deployment, and live alert validation.
 
 ### P10.16 - Corpus and backup
 

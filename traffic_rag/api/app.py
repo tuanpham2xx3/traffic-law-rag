@@ -28,6 +28,7 @@ from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull, 
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
 from traffic_rag.security import InMemorySessionManager
 from traffic_rag.storage.sqlite import SQLiteStore
+from traffic_rag.monitoring import build_safe_metrics, evaluate_alerts
 
 
 def _safe_http_error(status_code: int, detail: str) -> HTTPException:
@@ -311,6 +312,31 @@ def create_app(
             raise _safe_http_error(403, "forbidden")
         runtime_health = state.runtime.health() if state.runtime else {"ready": False}
         return {"ok": True, "principal": {"email": principal.email, "role": principal.role}, "runtime": runtime_health}
+
+    @app.get("/ops/metrics")
+    async def ops_metrics(request: Request, cf_access_jwt_assertion: str | None = Header(default=None)):
+        _require_ops(request)
+        try:
+            principal = state.access.verify(cf_access_jwt_assertion)
+        except AuthError:
+            raise _safe_http_error(403, "forbidden")
+        runtime_health = state.runtime.health() if state.runtime else {"ready": False}
+        metrics = build_safe_metrics(
+            store=state.store,
+            queue=state.queue,
+            runtime_health=runtime_health,
+            state_dir=state.config.sqlite_path.parent,
+            session_quota_active=len(state.session_quotas),
+            environment="production",
+            release_id=os.environ.get("TRAFFIC_RAG_RELEASE_ID", "local"),
+        )
+        alerts = [event.safe_payload() for event in evaluate_alerts(metrics)]
+        return {
+            "ok": True,
+            "principal": {"email": principal.email, "role": principal.role},
+            "metrics": metrics.as_dict(),
+            "alerts": alerts,
+        }
 
     return app
 

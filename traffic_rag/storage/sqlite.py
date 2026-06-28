@@ -247,6 +247,70 @@ class SQLiteStore:
             ).fetchone()
         return json.loads(row["answer_json"]) if row else None
 
+    def count_rows(self, table: str) -> int:
+        if table not in REQUIRED_TABLES:
+            raise StorageError(f"unsafe table count requested: {table}")
+        with self.connect() as conn:
+            row = conn.execute(f"SELECT COUNT(*) AS count FROM {table}").fetchone()
+        return int(row["count"])
+
+    def request_status_counts(self) -> dict[str, int]:
+        with self.connect() as conn:
+            rows = conn.execute(
+                "SELECT status, COUNT(*) AS count FROM request_status GROUP BY status"
+            ).fetchall()
+        return {str(row["status"]): int(row["count"]) for row in rows}
+
+    def count_active_alerts(self) -> int:
+        with self.connect() as conn:
+            row = conn.execute("SELECT COUNT(*) AS count FROM alert_state WHERE resolved_at IS NULL").fetchone()
+        return int(row["count"])
+
+    def record_alert_sent(self, *, fingerprint: str, level: str, sent_at: float | None = None) -> None:
+        now = time.time() if sent_at is None else sent_at
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO alert_state(fingerprint, level, last_sent_at, resolved_at)
+                VALUES (?, ?, ?, NULL)
+                ON CONFLICT(fingerprint) DO UPDATE SET
+                  level=excluded.level,
+                  last_sent_at=excluded.last_sent_at,
+                  resolved_at=NULL
+                """,
+                (fingerprint, level, now),
+            )
+
+    def record_alert_recovered(self, *, fingerprint: str, resolved_at: float | None = None) -> None:
+        now = time.time() if resolved_at is None else resolved_at
+        with self.connect() as conn:
+            conn.execute(
+                "UPDATE alert_state SET resolved_at = ? WHERE fingerprint = ?",
+                (now, fingerprint),
+            )
+
+    def cleanup_expired(self, *, now: float | None = None, audit_before: float | None = None) -> dict[str, int]:
+        current = time.time() if now is None else now
+        deleted: dict[str, int] = {}
+        with self.connect() as conn:
+            for table, predicate, params in (
+                ("verified_answer_cache", "expires_at <= ?", (current,)),
+                ("feedback", "expires_at <= ?", (current,)),
+            ):
+                before = int(conn.execute(f"SELECT COUNT(*) AS count FROM {table} WHERE {predicate}", params).fetchone()["count"])
+                conn.execute(f"DELETE FROM {table} WHERE {predicate}", params)
+                deleted[table] = before
+            if audit_before is not None:
+                before = int(
+                    conn.execute(
+                        "SELECT COUNT(*) AS count FROM safe_audit_events WHERE created_at <= ?",
+                        (audit_before,),
+                    ).fetchone()["count"]
+                )
+                conn.execute("DELETE FROM safe_audit_events WHERE created_at <= ?", (audit_before,))
+                deleted["safe_audit_events"] = before
+        return deleted
+
 
 def _assert_no_forbidden_columns(conn: sqlite3.Connection) -> None:
     for table_row in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'"):
