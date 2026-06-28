@@ -228,3 +228,39 @@ External deployment checklist:
 - log retriever variant, config, retrieved chunk IDs, citation IDs and latency;
 - run integration tests, local/API smoke tests, shadow/canary if applicable;
 - do not remove BM25 rollback.
+
+## Phase 7 - Source verification, cache, and Gemini smoke
+
+Status: `complete / ready_for_canary`
+
+- Plan: `docs/traffic-rag-phase-7-source-verification-cache-api-plan.md`
+- Gate runner: `research/phase7_source_cache_gate.py`
+- Source provenance: `research/source_provenance.py`
+- Source verifier: `research/source_verification.py`
+- Cache: `research/rag_cache.py`
+- Gemini runtime: `research/gemini_runtime.py`
+- Mock gate artifact: `data/laws/eval/research/phase7_source_cache/mock_h3/`
+- Real-smoke artifact: `data/laws/eval/research/phase7_source_cache/real_smoke_h3/`
+- Recovery summary: `data/laws/eval/research/phase7_source_cache/phase7-recovery-summary.md`
+
+Final decision: `phase7_ready_for_canary`
+
+Gate checks:
+
+- source verification pass rate: `1.000`
+- unsupported claim count: `0`
+- unverified required claim count: `0`
+- citation outside context count: `0`
+- forbidden claim count: `0`
+- cold/warm cache identity: `pass`
+- stale cache invalidation: `pass`
+- mock Gemini smoke: `pass`
+- real Gemini smoke: `pass`
+
+Safety posture:
+
+- Gemini key values were not written to artifacts.
+- Raw user query is not logged by default; safe metadata uses `query_sha256`.
+- Rollback retriever remains `bm25_safe_router`.
+- Candidate retriever remains feature-flagged as `routed_intent_rerank`.
+- Canary still requires explicit deployment approval.
