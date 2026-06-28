@@ -19,3 +19,9 @@ data/index/
 
 # Tesseract traineddata (fetch with scripts/fetch_tesseract_vie_tessdata.py)
 data/tesseract-tessdata/tessdata/*.traineddata
+
+# Local secrets / provider API keys
+.env
+.env.*
+config/*.keys.env
+config/*.secrets.env
