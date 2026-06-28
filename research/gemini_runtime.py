@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -43,9 +44,11 @@ class GeminiRuntimeConfig:
     model_id: str = DEFAULT_MODEL_ID
     api_keys: tuple[str, ...] = ()
     request_timeout_seconds: float = 30.0
-    max_retries_per_key: int = 2
+    max_retries_per_key: int = 1
     rotate_on_rate_limit: bool = True
     rotate_on_quota_exceeded: bool = True
+    rate_limit_cooldown_seconds: float = 60.0
+    quota_cooldown_seconds: float = 21600.0
     fail_closed_on_all_keys_exhausted: bool = True
     config_version: str = CONFIG_VERSION
 
@@ -100,9 +103,11 @@ def config_from_env(
         model_id=values.get("GEMINI_PRIMARY_MODEL", DEFAULT_MODEL_ID),
         api_keys=parse_key_pool(values.get("GEMINI_API_KEYS")),
         request_timeout_seconds=float(values.get("GEMINI_REQUEST_TIMEOUT_SECONDS", "30")),
-        max_retries_per_key=int(values.get("GEMINI_MAX_RETRIES_PER_KEY", "2")),
+        max_retries_per_key=int(values.get("GEMINI_MAX_RETRIES_PER_KEY", "1")),
         rotate_on_rate_limit=parse_bool(values.get("GEMINI_ROTATE_ON_RATE_LIMIT"), default=True),
         rotate_on_quota_exceeded=parse_bool(values.get("GEMINI_ROTATE_ON_QUOTA_EXCEEDED"), default=True),
+        rate_limit_cooldown_seconds=float(values.get("GEMINI_RATE_LIMIT_COOLDOWN_SECONDS", "60")),
+        quota_cooldown_seconds=float(values.get("GEMINI_QUOTA_COOLDOWN_SECONDS", "21600")),
         fail_closed_on_all_keys_exhausted=parse_bool(
             values.get("GEMINI_FAIL_CLOSED_ON_ALL_KEYS_EXHAUSTED"),
             default=True,
@@ -190,8 +195,18 @@ def validate_structured_response(response: dict[str, Any]) -> dict[str, Any]:
 
 
 class GeminiRuntime:
-    def __init__(self, config: GeminiRuntimeConfig | None = None, provider: GeminiProvider | None = None) -> None:
+    def __init__(
+        self,
+        config: GeminiRuntimeConfig | None = None,
+        provider: GeminiProvider | None = None,
+        *,
+        monotonic: Any = time.monotonic,
+    ) -> None:
         self.config = config or config_from_env()
+        self._monotonic = monotonic
+        self._pool_lock = threading.Lock()
+        self._next_key_index = 0
+        self._cooldown_until: dict[str, float] = {}
         if provider is not None:
             self.provider = provider
         elif self.config.provider == "google_gemini":
@@ -213,11 +228,26 @@ class GeminiRuntime:
         request_id = request_id or str(uuid.uuid4())
         started = time.perf_counter()
         keys = self.config.api_keys or ("mock-key",)
+        ordered_keys = self._available_keys(keys)
         attempts = 0
         key_rotation_count = 0
         last_error = "not_attempted"
 
-        for key_index, api_key in enumerate(keys):
+        if not ordered_keys:
+            return self._fail_closed(
+                request_id=request_id,
+                query=query,
+                started=started,
+                retriever_variant=retriever_variant,
+                answer_generator_variant=answer_generator_variant,
+                cache_key_sha256=cache_key_sha256,
+                cache_hit=cache_hit,
+                provider_error_class="all_keys_exhausted",
+                key_rotation_count=0,
+                attempts=0,
+            )
+
+        for key_index, api_key in enumerate(ordered_keys):
             for _ in range(max(1, self.config.max_retries_per_key)):
                 attempts += 1
                 try:
@@ -228,6 +258,7 @@ class GeminiRuntime:
                         timeout_seconds=self.config.request_timeout_seconds,
                     )
                     parsed = validate_structured_response(response)
+                    self._mark_key_success(api_key, keys)
                     return {
                         "ok": True,
                         "answer": parsed["answer"],
@@ -261,7 +292,9 @@ class GeminiRuntime:
                             key_rotation_count=key_rotation_count,
                             attempts=attempts,
                         )
-            if key_index < len(keys) - 1:
+                    self._mark_key_cooldown(api_key, exc.error_class)
+                    break
+            if key_index < len(ordered_keys) - 1:
                 key_rotation_count += 1
 
         return self._fail_closed(
@@ -283,6 +316,27 @@ class GeminiRuntime:
         if error_class == "quota_exceeded":
             return self.config.rotate_on_quota_exceeded
         return False
+
+    def _available_keys(self, keys: tuple[str, ...]) -> list[str]:
+        now = float(self._monotonic())
+        with self._pool_lock:
+            start = self._next_key_index % len(keys)
+            ordered = list(keys[start:] + keys[:start])
+            return [key for key in ordered if self._cooldown_until.get(redacted_key_id(key), 0.0) <= now]
+
+    def _mark_key_success(self, api_key: str, keys: tuple[str, ...]) -> None:
+        with self._pool_lock:
+            self._cooldown_until.pop(redacted_key_id(api_key), None)
+            self._next_key_index = (keys.index(api_key) + 1) % len(keys)
+
+    def _mark_key_cooldown(self, api_key: str, error_class: str) -> None:
+        seconds = (
+            self.config.rate_limit_cooldown_seconds
+            if error_class == "rate_limit"
+            else self.config.quota_cooldown_seconds
+        )
+        with self._pool_lock:
+            self._cooldown_until[redacted_key_id(api_key)] = float(self._monotonic()) + max(0.0, seconds)
 
     def _metadata(
         self,

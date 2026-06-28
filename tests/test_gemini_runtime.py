@@ -20,6 +20,8 @@ def test_env_loader_and_key_pool_parser(tmp_path):
                 "GEMINI_API_KEYS=key-a, key-b;key-a",
                 "GEMINI_REQUEST_TIMEOUT_SECONDS=7",
                 "GEMINI_MAX_RETRIES_PER_KEY=1",
+                "GEMINI_RATE_LIMIT_COOLDOWN_SECONDS=30",
+                "GEMINI_QUOTA_COOLDOWN_SECONDS=7200",
             ]
         ),
         encoding="utf-8",
@@ -35,6 +37,8 @@ def test_env_loader_and_key_pool_parser(tmp_path):
     assert config.api_keys == ("key-a", "key-b")
     assert config.request_timeout_seconds == 7
     assert config.max_retries_per_key == 1
+    assert config.rate_limit_cooldown_seconds == 30
+    assert config.quota_cooldown_seconds == 7200
 
 
 def test_mock_runtime_returns_structured_response_without_raw_query_or_key():
@@ -115,3 +119,72 @@ def test_malformed_response_fails_closed_without_retrying_other_keys():
     assert result["error"]["class"] == "malformed_response"
     assert result["meta"]["provider_attempts"] == 1
     assert result["meta"]["key_rotation_count"] == 0
+
+
+def test_round_robin_uses_next_key_after_success():
+    provider = MockGeminiProvider(responses=[{"answer": "ok", "citations": []}])
+    runtime = GeminiRuntime(
+        GeminiRuntimeConfig(api_keys=("key-1", "key-2"), max_retries_per_key=1),
+        provider=provider,
+    )
+
+    assert runtime.generate(prompt="one", query="one")["ok"] is True
+    assert runtime.generate(prompt="two", query="two")["ok"] is True
+
+    assert [call["key_id"] for call in provider.calls] == [
+        redacted_key_id("key-1"),
+        redacted_key_id("key-2"),
+    ]
+
+
+def test_exhausted_key_is_skipped_until_cooldown_expires():
+    clock = [100.0]
+    provider = MockGeminiProvider(
+        responses=[{"answer": "ok", "citations": []}],
+        errors=["quota_exceeded"],
+    )
+    runtime = GeminiRuntime(
+        GeminiRuntimeConfig(
+            api_keys=("key-1", "key-2"),
+            max_retries_per_key=1,
+            quota_cooldown_seconds=1000,
+        ),
+        provider=provider,
+        monotonic=lambda: clock[0],
+    )
+
+    first = runtime.generate(prompt="one", query="one")
+    second = runtime.generate(prompt="two", query="two")
+
+    assert first["ok"] is True
+    assert first["meta"]["key_rotation_count"] == 1
+    assert second["ok"] is True
+    assert [call["key_id"] for call in provider.calls] == [
+        redacted_key_id("key-1"),
+        redacted_key_id("key-2"),
+        redacted_key_id("key-2"),
+    ]
+
+
+def test_all_keys_in_cooldown_fail_without_provider_call():
+    clock = [100.0]
+    provider = MockGeminiProvider(errors=["rate_limit", "quota_exceeded"])
+    runtime = GeminiRuntime(
+        GeminiRuntimeConfig(
+            api_keys=("key-1", "key-2"),
+            max_retries_per_key=1,
+            rate_limit_cooldown_seconds=60,
+            quota_cooldown_seconds=1000,
+        ),
+        provider=provider,
+        monotonic=lambda: clock[0],
+    )
+
+    first = runtime.generate(prompt="one", query="one")
+    second = runtime.generate(prompt="two", query="two")
+
+    assert first["error"]["class"] == "all_keys_exhausted"
+    assert first["meta"]["provider_attempts"] == 2
+    assert second["error"]["class"] == "all_keys_exhausted"
+    assert second["meta"]["provider_attempts"] == 0
+    assert len(provider.calls) == 2

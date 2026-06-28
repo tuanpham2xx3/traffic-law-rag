@@ -344,10 +344,12 @@ Safety posture:
 
 ## Phase 10 - Runtime promotion and production hardening
 
-Status: `repository_automation_complete / phase10_blocked_environment_required`
+Status: `repository_automation_complete / production_requirements_approved`
 
 - Plan:
   `docs/traffic-rag-phase-10-runtime-promotion-production-hardening-plan.md`
+- Production execution plan:
+  `docs/traffic-rag-phase-10-production-execution-plan.md`
 - Entry decision: `phase9_ready_for_runtime_promotion`
 - Planned rollout:
   `shadow -> 1% -> 5% -> 10% -> 25% -> 50% -> 100%`
@@ -385,7 +387,79 @@ Verification:
 - real Gemini smoke: `pass`
 - artifact redaction scan: `pass`
 
-Final decision: `phase10_blocked_environment_required`.
+Historical local-gate decision:
+`phase10_blocked_environment_required`.
+
+Current planning state:
+`production_requirements_approved / implementation_pending`.
 
 Completion summary:
 `data/laws/eval/research/phase10_runtime_promotion/phase10-completion-summary.md`
+
+Selected deployment target:
+
+- profile: `docs/traffic-rag-production-vps-profile.md`
+- architecture:
+  `docs/traffic-rag-production-deployment-architecture.md`
+- Debian 13 Trixie, user `daytona`, passwordless sudo/root verified
+- `4 vCPU`, `8 GiB RAM`, `10 GiB` application overlay
+- base-system storage is outside the overlay quota
+- disk expansion is unavailable
+- overlay persistence across restart still requires verification
+- ingress: Cloudflare Tunnel supervised without systemd
+- tunnel transport: forced HTTP/2 over outbound TCP `7844`; QUIC unavailable
+- local origin: `http://127.0.0.1:8000`
+- public app: `hoidapgiaothong.pqt69.site`
+- public API: `apihoidapgiaothong.pqt69.site`
+- protected operations: `opshoidapgiaothong.pqt69.site`
+- Gemini 3.1 Flash Lite quota: `15 RPM / 250K TPM / 500 RPD`
+- runtime guard: `12 RPM / 200K TPM / 400 RPD`
+- configured Gemini keys: `10`, from 10 distinct accounts/projects
+- aggregate Gemini quota: `150 RPM / 2.5M TPM / 5,000 RPD`
+- initial global runtime guard: `60 RPM / 1M TPM / 4,000 RPD`
+- Gemini key rotation: round-robin, `60s` rate cooldown, `6h` quota cooldown,
+  one attempt/key, fail closed when all keys are unavailable
+- traffic target: `60` generated answers/minute and `4,000`/day
+- overload control: one worker, 8 Gemini calls, bounded queue `40`, maximum
+  queue wait `20s`, then `429 Retry-After`
+- shared state: SQLite WAL; Redis deferred until horizontal scaling
+- alert channel: outbound-only Telegram bot to a private operator chat/group
+- Telegram cannot deploy, run shell commands, or trigger rollback
+- public access: Turnstile -> 30-minute anonymous session -> CSRF-protected API
+- browser API key: prohibited
+- external machine API: disabled at launch
+- operations: Cloudflare Access plus origin-side JWT validation and role checks
+- frontend: React/Vite/TypeScript using `assistant-ui` React primitives,
+  Tailwind, shadcn/ui, and Lucide
+- frontend references: `vercel/ai-chatbot` for polished UX and
+  `render-examples/RAG-chatbot-template` for citation/RAG flow only
+- UX: ChatGPT/Gemini-style multi-conversation chat with citations and sources
+- history: browser IndexedDB; raw server-side chat retention disabled at launch
+- transport: SSE progress plus verified-answer reveal, never raw Gemini tokens
+- autonomy: conversational RAG only; arbitrary agent tools disabled
+- owner-approved defaults: verified-answer reveal, Turnstile, Access,
+  Telegram alerts, private R2, Supervisor/Daytona recovery test, 30-day safe
+  telemetry, no default raw-query retention, legal disclaimer, owner-only final
+  promotion, and automatic BM25 rollback
+- selected router: `rule_router` from Phase 9 promotion evidence
+- availability: single Daytona sandbox accepted for MVP; no HA
+- dead-man monitor: scheduled Cloudflare Worker -> Telegram
+- Gemini paid budget: `0`; no automatic billing/tier upgrade
+- explicit feedback retention: `90 days`
+- CI/CD: deferred; initial production deployment is manual
+- Nginx/Certbot: omitted from the initial production stack
+- apt, Node/npm, Python/pip, Git/curl/wget, and build tools are available
+- Docker CLI 29.2.1 and Compose v5.0.2 exist, but Docker deployment is
+  unavailable because the daemon/socket does not exist
+- systemd is unavailable by sandbox design
+- production runtime: direct Python virtualenv
+- startup: Daytona entrypoint session running Supervisor in foreground
+- Supervisor manages Uvicorn and `cloudflared`; SysV services are not used
+- normal stop/start and automatic public recovery require one live preflight;
+  deletion/recreation requires snapshot, volume, or external backup
+- backup target: private Cloudflare R2 for sources/corpus/releases; private
+  GitHub for code and manifests
+- downloaded E5 cache (`~1.06 GiB`) is reproducible and excluded from backup
+- backend/corpus: independent immutable releases and rollback paths
+- production corpus: validated read-only local bundle; R2 is backup/release
+  storage, not queried during user requests

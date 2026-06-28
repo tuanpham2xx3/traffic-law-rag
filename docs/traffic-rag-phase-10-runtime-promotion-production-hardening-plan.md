@@ -2,7 +2,7 @@
 
 Date: 2026-06-28
 
-Status: `repository_automation_complete / phase10_blocked_environment_required`
+Status: `repository_automation_complete / production_requirements_approved`
 
 Entry decision: `phase9_ready_for_runtime_promotion`
 
@@ -13,6 +13,9 @@ rollback requirement from Phases 7-9.
 
 Phase 10 is a controlled runtime-promotion campaign. Planning or running local
 gates must not silently change a production deployment.
+
+Production execution plan:
+`docs/traffic-rag-phase-10-production-execution-plan.md`
 
 ## 1. Current baseline
 
@@ -119,6 +122,29 @@ Cost/request:              <= approved budget
 
 Owner-supplied production SLOs override these defaults only when they are at
 least as strict on legal safety, source verification, and secret protection.
+
+Owner approval recorded on 2026-06-28:
+
+- verified-answer-only response policy;
+- Turnstile public admission and Cloudflare Access operations protection;
+- Telegram private alert destination;
+- private R2 backup bucket `traffic-rag-private`;
+- Supervisor installation and Daytona stop/start recovery test;
+- 30-day safe trace/metric retention with no default raw-query retention;
+- explicit-feedback-only content storage;
+- legal-information disclaimer, sources, and effective dates;
+- owner-only 100% promotion/rollback authority;
+- automatic rollback to `bm25_safe_router`;
+- promoted deterministic router target: `rule_router`.
+
+Additional decisions:
+
+- single-sandbox MVP availability is accepted;
+- external dead-man monitoring uses a scheduled Cloudflare Worker and
+  Telegram;
+- paid Gemini budget is `0`; no automatic billing/tier upgrade;
+- explicit feedback content retention is 90 days;
+- CI/CD is deferred and initial deployment remains manual.
 
 ## 5. Promotion architecture
 
@@ -626,8 +652,127 @@ Full repository suite: 262 passed
 Real Gemini smoke: pass
 ```
 
-Final decision: `phase10_blocked_environment_required`.
+Historical local-gate decision:
+`phase10_blocked_environment_required`.
 
-This is not a code or safety failure. The remaining gate requires a real
-deployment target, traffic controls, metrics/alerts, production budgets,
-rollout window, and rollback owner. Production/default remains unchanged.
+This was not a code or safety failure. At the time of the local gate, the
+deployment environment was not yet defined. The environment and owner
+requirements are now approved in the production execution plan, but
+production/default remains unchanged until implementation and live rollout.
+
+## 16. Selected VPS profile
+
+The selected target is now recorded in
+`docs/traffic-rag-production-vps-profile.md`:
+
+```text
+Debian 13 (Trixie), user daytona
+4 vCPU
+8 GiB RAM
+10 GiB application overlay (base-system storage excluded)
+Disk expansion unavailable
+```
+
+The overlay was observed at 1% usage with almost 10 GiB available. This is
+accepted for a small production runtime with slim images, external monitoring,
+strict log rotation, and no raw PDFs/research artifacts on the VPS.
+
+Persistence across a real Daytona stop/start remains the next mandatory
+infrastructure verification. Deletion/recreation requires a snapshot, volume,
+or external backup.
+
+Cloudflare Tunnel is the selected production ingress. The initial deployment
+will route `cloudflared` to the application on `127.0.0.1:8000`. Docker and
+systemd are unavailable in the sandbox, so the API will run in a Python
+virtualenv. A Daytona entrypoint session will run Supervisor in the foreground;
+Supervisor will manage the API and tunnel. Nginx and Certbot are not required.
+
+The VPS sandbox permits Cloudflare Tunnel only through HTTP/2. Deployment must
+force `cloudflared --protocol http2` and allow outbound TCP port `7844`; QUIC
+and outbound UDP are not part of the production design.
+
+Selected Cloudflare hostnames:
+
+```text
+hoidapgiaothong.pqt69.site
+apihoidapgiaothong.pqt69.site
+opshoidapgiaothong.pqt69.site
+```
+
+The operations hostname must be protected by Cloudflare Access.
+
+Confirmed Gemini 3.1 Flash Lite quota:
+
+```text
+10 configured API keys
+10 distinct Google accounts/projects
+15 RPM
+250,000 TPM
+500 RPD
+```
+
+Phase 10 will warn at 70% and stop candidate generation at 80% of the daily
+quota (`400 RPD`), preserving 100 calls for operational reserve. The runtime
+hard limit is `12 RPM` and `200,000 TPM` per verified quota project. Aggregate
+capacity is `150 RPM / 2.5M TPM / 5,000 RPD`, with an initial application cap
+of `60 RPM / 1M TPM / 4,000 RPD` and a 1,000-request daily reserve.
+
+The Gemini runtime now uses round-robin key selection with a 60-second cooldown
+for rate limits and a 6-hour cooldown for quota exhaustion. It switches key
+immediately, uses one attempt per key, redacts key identities, and fails closed
+without a provider call when every key is cooling down.
+
+The initial production admission design uses one Uvicorn worker, a bounded
+40-request asyncio queue, global `60 RPM` and per-project `12 RPM` token
+buckets, a Gemini concurrency semaphore of 8, and a 20-second maximum queue
+wait. Saturation returns `429` with `Retry-After`; total provider exhaustion
+returns a controlled `503`. Persistent daily counters and verified answer-cache
+metadata use SQLite WAL; Redis is deferred until horizontal scaling is needed.
+
+Telegram bot is the selected alert channel. It will send outbound-only
+CRITICAL, WARNING, and RECOVERY notifications to a private operator chat/group.
+It will not accept production commands. Messages use safe event codes and trace
+IDs without raw queries, prompts, answers, keys, credentials, or provider
+payloads. Duplicate alerts are suppressed and external uptime monitoring sends
+to the same Telegram destination.
+
+API access is split into three zones. Public web users exchange a server-
+validated Turnstile token for a 30-minute anonymous session and use CSRF-
+protected, rate-limited `/v1/ask`; no reusable API key is embedded in the
+browser. External machine API access is disabled at launch. The operations
+hostname uses Cloudflare Access, and the origin validates the
+`Cf-Access-Jwt-Assertion` signature, issuer, audience, expiry, and owner
+allowlist before permitting pause, promotion, or rollback.
+
+The selected frontend is a React/Vite/TypeScript agent-style chat application
+using `assistant-ui` React primitives, Tailwind, shadcn/ui, and Lucide. It
+provides conversation sidebar,
+IndexedDB history, multi-turn context, citations, source inspection, feedback,
+queue/error states, and responsive chat UX. SSE reports safe processing stages;
+Gemini tokens are not exposed until answer/source verification passes. The
+initial product is conversational legal RAG, not an autonomous tool-executing
+agent.
+
+Frontend references are decision-complete: `assistant-ui/assistant-ui` supplies
+the implementation primitives, `vercel/ai-chatbot` is the UX benchmark, and
+`render-examples/RAG-chatbot-template` is a citation/RAG-flow reference. Their
+Next.js/Express/database/provider backends are not adopted.
+
+Backup direction is fixed: GitHub private stores code and reproducibility
+manifests; a private Cloudflare R2 bucket stores legal sources, corpus/index
+releases, selected evaluation evidence, and vectors. Downloaded Hugging Face
+weights are recreated from a pinned model revision and are not backed up.
+
+Backend and corpus use independent immutable releases. FastAPI loads a
+validated, read-only local corpus bundle selected through an atomic `current`
+link; R2 stores the canonical bundles. Backend and corpus can roll back
+independently. The corpus is not a separate network service and production
+queries never fetch corpus objects from R2.
+
+Host capability discovery confirmed passwordless sudo/root, apt, Node/npm,
+Python/pip, Git/curl/wget, build tools, Docker CLI 29.2.1, Compose v5.0.2, and a
+working Cloudflare HTTP/2 tunnel. Docker deployment is unavailable because no
+daemon/socket exists. The sandbox explicitly does not run systemd. Daytona
+documentation states that normal stop/start preserves the filesystem while
+process memory is cleared and configured entrypoints run in a dedicated
+session. One live stop/start recovery test remains required.
