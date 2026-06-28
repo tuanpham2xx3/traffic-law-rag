@@ -28,8 +28,8 @@ py -3 -m pytest -q
 
 - Viết báo cáo bằng tiếng Việt có dấu, lưu UTF-8.
 - Tránh để terminal mojibake làm hỏng nội dung file; khi đọc bằng PowerShell nên dùng `Get-Content -Encoding UTF8`.
-- Tên file báo cáo nên rõ pha/phạm vi, ví dụ `docs/traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.md`.
-- Nếu tạo báo cáo Markdown mới trong `docs/`, build lại HTML để có bản đọc trong `docs/html/`.
+- Tên file báo cáo nên rõ pha/phạm vi, ví dụ `docs/05-phase-plans/traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.md`.
+- Nếu tạo báo cáo Markdown mới trong `docs/`, build lại HTML để có bản đọc trong `docs/generated/html/`.
 
 ## Trạng thái kỹ thuật hiện tại
 
@@ -65,6 +65,6 @@ py -3 -m research.phase4_retrieval --top-k 10 --include-e5 --e5-device cuda --e5
 Đọc báo cáo tổng kết Phase 4:
 
 ```text
-docs/traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.md
-docs/html/traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html
+docs/05-phase-plans/traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.md
+docs/generated/html/traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html
 ```

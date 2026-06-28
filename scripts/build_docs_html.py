@@ -14,7 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS_DIR = ROOT / "docs"
-OUT_DIR = DOCS_DIR / "html"
+OUT_DIR = DOCS_DIR / "generated" / "html"
+EXCLUDED_DIRS = {"generated"}
 
 
 @dataclass(frozen=True)
@@ -29,12 +30,21 @@ class DocPage:
     def output_name(self) -> str:
         return f"{self.slug}.html"
 
+    @property
+    def source_label(self) -> str:
+        return self.source.relative_to(DOCS_DIR).as_posix()
 
-CATEGORIES: list[tuple[str, list[str]]] = [
-    ("Tổng quan dự án", ["traffic-rag-muc-tieu", "traffic-rag-giai-doan", "traffic-rag-viec-can-lam"]),
-    ("Kế hoạch triển khai", ["data_ingestion", "rag_phân_loại", "rag_phan_loai", "ke-hoach-test", "research"]),
-    ("Corpus và dữ liệu", ["corpus_v1_docs", "data", "tong_hop_khai_niem"]),
-    ("Tham khảo kỹ thuật", ["bao_cao_he_thong"]),
+
+CATEGORIES: list[tuple[str, str]] = [
+    ("00-overview", "Overview"),
+    ("01-architecture", "Architecture"),
+    ("02-security", "Security"),
+    ("03-corpus-data", "Corpus and data"),
+    ("04-research-eval", "Research and evaluation"),
+    ("05-phase-plans", "Phase plans"),
+    ("06-campaigns", "Campaigns"),
+    ("07-production", "Production"),
+    ("08-reference", "Reference"),
 ]
 
 
@@ -48,11 +58,14 @@ def slugify(path: Path) -> str:
 
 
 def classify(path: Path) -> str:
-    stem = path.stem
-    for category, patterns in CATEGORIES:
-        if any(p in stem for p in patterns):
-            return category
-    return "Khác"
+    try:
+        first_part = path.relative_to(DOCS_DIR).parts[0]
+    except ValueError:
+        first_part = path.parent.name
+    for folder, label in CATEGORIES:
+        if first_part == folder:
+            return label
+    return "Other"
 
 
 def strip_front_matter(text: str) -> str:
@@ -82,7 +95,7 @@ def first_summary(text: str) -> str:
         line = re.sub(r"[*_`>#-]", "", line).strip()
         if line:
             return line[:180]
-    return "Tài liệu Markdown trong thư mục docs."
+    return "Markdown document in the docs tree."
 
 
 def inline_md(text: str) -> str:
@@ -103,7 +116,7 @@ def render_table(lines: list[str]) -> str:
         rows.append(cells)
     if not rows:
         return ""
-    out = ["<div class=\"table-wrap\"><table>"]
+    out = ['<div class="table-wrap"><table>']
     for idx, row in enumerate(rows):
         tag = "th" if idx == 0 else "td"
         out.append("<tr>" + "".join(f"<{tag}>{inline_md(c)}</{tag}>" for c in row) + "</tr>")
@@ -233,7 +246,7 @@ a:hover { text-decoration: underline; }
 .brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
 .subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
 .nav-group { margin: 18px 0; }
-.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
 .nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
 .nav-link:hover { background: #ffffff; text-decoration: none; }
 .content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
@@ -273,18 +286,22 @@ blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--ac
 """
 
 
+def ordered_categories() -> list[str]:
+    return [label for _, label in CATEGORIES] + ["Other"]
+
+
 def page_shell(title: str, body: str, pages: list[DocPage], current: str | None = None) -> str:
     grouped: dict[str, list[DocPage]] = {}
     for page in pages:
         grouped.setdefault(page.category, []).append(page)
-    nav = ['<a class="nav-link" href="index.html">Tổng quan</a>']
-    for category in [c for c, _ in CATEGORIES] + ["Khác"]:
+    nav = ['<a class="nav-link" href="index.html">Overview</a>']
+    for category in ordered_categories():
         docs = grouped.get(category)
         if not docs:
             continue
         nav.append(f'<div class="nav-group"><p class="nav-title">{html.escape(category)}</p>')
         for doc in docs:
-            active = " style=\"background:#fff;font-weight:700\"" if doc.slug == current else ""
+            active = ' style="background:#fff;font-weight:700"' if doc.slug == current else ""
             nav.append(f'<a class="nav-link" href="{doc.output_name}"{active}>{html.escape(doc.title)}</a>')
         nav.append("</div>")
     return f"""<!doctype html>
@@ -299,7 +316,7 @@ def page_shell(title: str, body: str, pages: list[DocPage], current: str | None 
   <div class="shell">
     <aside class="sidebar">
       <p class="brand">Traffic-RAG Docs</p>
-      <p class="subtle">Index HTML tĩnh từ các file Markdown trong <code>docs/</code>.</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
       {''.join(nav)}
     </aside>
     <main class="content">{body}</main>
@@ -311,7 +328,10 @@ def page_shell(title: str, body: str, pages: list[DocPage], current: str | None 
 
 def build_pages() -> list[DocPage]:
     pages = []
-    for source in sorted(DOCS_DIR.glob("*.md")):
+    for source in sorted(DOCS_DIR.rglob("*.md")):
+        rel_parts = source.relative_to(DOCS_DIR).parts
+        if rel_parts and rel_parts[0] in EXCLUDED_DIRS:
+            continue
         text = source.read_text(encoding="utf-8")
         pages.append(
             DocPage(
@@ -330,7 +350,7 @@ def build_index(pages: list[DocPage]) -> str:
     for page in pages:
         grouped.setdefault(page.category, []).append(page)
     sections = []
-    for category in [c for c, _ in CATEGORIES] + ["Khác"]:
+    for category in ordered_categories():
         docs = grouped.get(category)
         if not docs:
             continue
@@ -340,17 +360,17 @@ def build_index(pages: list[DocPage]) -> str:
                 f"""<section class="card">
   <h3><a href="{doc.output_name}">{html.escape(doc.title)}</a></h3>
   <p>{html.escape(doc.summary)}</p>
-  <div class="meta">{html.escape(doc.source.name)}</div>
+  <div class="meta">{html.escape(doc.source_label)}</div>
 </section>"""
             )
-        sections.append(f"<h2>{html.escape(category)}</h2><div class=\"cards\">{''.join(cards)}</div>")
+        sections.append(f'<h2>{html.escape(category)}</h2><div class="cards">{"".join(cards)}</div>')
     body = f"""<section class="hero">
   <div class="topline">
     <div>
-      <h1>Index tài liệu dự án</h1>
-      <p>Trang này gom các file Markdown trong <code>docs/</code> thành HTML cơ bản, phân loại theo nhóm để đọc nhanh.</p>
+      <h1>Traffic-RAG Docs Index</h1>
+      <p>This page renders Markdown files under <code>docs/</code> into a lightweight HTML reader grouped by folder.</p>
     </div>
-    <div class="meta">{len(pages)} file Markdown</div>
+    <div class="meta">{len(pages)} Markdown files</div>
   </div>
 </section>
 {''.join(sections)}
@@ -368,9 +388,9 @@ def main() -> None:
   <div class="topline">
     <div>
       <h1>{html.escape(page.title)}</h1>
-      <p class="meta">Nguồn: <code>{html.escape(page.source.name)}</code> · Nhóm: {html.escape(page.category)}</p>
+      <p class="meta">Source: <code>{html.escape(page.source_label)}</code> - Group: {html.escape(page.category)}</p>
     </div>
-    <a href="index.html">Về index</a>
+    <a href="index.html">Back to index</a>
   </div>
   {render_markdown(text)}
 </article>"""

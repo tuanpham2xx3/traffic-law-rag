@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tổng hợp khái niệm từ docs/</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="readme.html">Architecture Docs</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html" style="background:#fff;font-weight:700">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Tổng hợp khái niệm từ docs/</h1>
+      <p class="meta">Source: <code>08-reference/tong_hop_khai_niem.md</code> - Group: Reference</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="t-ng-h-p-kh-i-ni-m-t-docs">Tổng hợp khái niệm từ <code>docs/</code></h1>
+<p>Bảng dưới đây tổng hợp các khái niệm cần nắm khi triển khai <strong>Traffic-RAG</strong> (theo các tài liệu trong thư mục <code>docs/</code>).</p>
+<div class="table-wrap"><table>
+<tr><th>Khái niệm cần tìm hiểu</th><th>Vai trò kiến thức đó trong dự án</th></tr>
+<tr><td>Traffic-RAG</td><td>Mục tiêu sản phẩm: trợ lý AI trả lời về <strong>pháp luật GTĐB VN</strong> dựa trên corpus nội bộ, ưu tiên trích dẫn chuẩn và giảm ảo giác.</td></tr>
+<tr><td>In-scope / Out-of-scope</td><td>Xác định câu hỏi nào được phép trả lời từ corpus; những gì ngoài phạm vi thì <strong>refuse</strong>/chuyển hướng để tránh trả lời sai luật.</td></tr>
+<tr><td>Refusal “có kiểm soát”</td><td>Cơ chế từ chối có lý do khi thiếu căn cứ trong chunk/corpus; giúp chống ảo giác và giữ tính “pháp lý”.</td></tr>
+<tr><td>Chống ảo giác (hallucination)</td><td>Nguyên tắc bắt buộc: <strong>không bịa số</strong> (mức phạt/điểm/tước GPLX…) nếu ngữ cảnh không có; quyết định thiết kế ảnh hưởng prompt, tool, và calculator.</td></tr>
+<tr><td>Multi-intent (đa ý) &amp; decomposition</td><td>Tách câu hỏi thành nhiều ý con; mỗi ý trả lời kèm trích dẫn hoặc đánh dấu “không có trong v1” để tăng độ tin cậy.</td></tr>
+<tr><td>Cross-reference (tham chiếu chéo)</td><td>Khi điều khoản A dẫn chiếu B: retrieval/lookup bổ sung B (có <strong>giới hạn độ sâu</strong>) để câu trả lời đủ căn cứ.</td></tr>
+<tr><td>Routing (định tuyến)</td><td>Phân luồng: legal Q&amp;A / chit-chat / web / out-of-scope; giảm chi phí và tránh trộn nguồn “không quy phạm” vào trả lời pháp luật.</td></tr>
+<tr><td>Router + specialized engines</td><td>Kiến trúc tách “engine” theo intent (penalty/rules/procedures/registry/…) để dùng filter/prompt/logic riêng, tăng chính xác.</td></tr>
+<tr><td>Corpus lõi v1</td><td>Tập nhỏ đã lược bớt còn 8 file PDF trong manifest hiện tại, ưu tiên ingest/index trước để kiểm soát chất lượng; là “baseline” cho metric và regression.</td></tr>
+<tr><td>Mở rộng v2 theo topic</td><td>Chiến lược tăng corpus theo chủ đề sau khi v1 ổn định; tránh mở rộng sớm làm nhiễu retrieval và khó kiểm soát chất lượng.</td></tr>
+<tr><td><code>doc_id</code></td><td>Mã định danh ổn định (ASCII) để filter/index/metadata; là khóa chính cho routing, retrieval, và trích dẫn.</td></tr>
+<tr><td><code>official_symbol</code></td><td>Số/ký hiệu văn bản (vd <code>168/2024/NĐ-CP</code>) để hiển thị và ràng buộc trích dẫn pháp lý chính xác.</td></tr>
+<tr><td><code>doc_role</code></td><td>Vai trò văn bản (luật/nđ xử phạt/tt thủ tục/qcvn…): dùng cho routing, ưu tiên retrieval, và giảm “lẫn loại” khi trả lời.</td></tr>
+<tr><td><code>implements_laws[]</code> (hoặc <code>parent_law[]</code>)</td><td>Liên kết dưới luật → luật mẹ; quan trọng cho cross-ref và cho trường hợp văn bản hướng dẫn <strong>nhiều luật</strong> (vd NĐ 165).</td></tr>
+<tr><td>Topic taxonomy (<code>topics[]</code>)</td><td>Gán văn bản/chunk vào 8–12 chủ đề; hỗ trợ router và giới hạn không gian tìm kiếm khi hybrid retrieval.</td></tr>
+<tr><td>Glossary/abbrev (bảng viết tắt)</td><td>Chuẩn hóa viết tắt (CSGT, GPLX, VPHC…); hỗ trợ hiển thị, query expansion, và giảm sai hiểu thuật ngữ.</td></tr>
+<tr><td>Niên độ corpus &amp; hiệu lực</td><td>Nắm “thời điểm áp dụng” (2024–2025) + metadata hiệu lực để tránh trích nhầm văn bản ngoài niên độ hoặc hết hiệu lực.</td></tr>
+<tr><td>Metadata hiệu lực (<code>status</code>, <code>effective_date</code>, <code>version_date</code>, <code>effective_date_verified</code>)</td><td>Trường dữ liệu nền để filter/hiển thị/kiểm soát truy xuất; bắt buộc để sau này xử lý sửa đổi/bãi bỏ.</td></tr>
+<tr><td>Data ingestion (offline, idempotent)</td><td>Pipeline chuẩn hóa PDF → Markdown/JSON chạy lại được; là bước nền trước chunking/embedding để ổn định dữ liệu.</td></tr>
+<tr><td>Manifest corpus (<code>corpus_v1_manifest</code>)</td><td>“Nguồn sự thật” liệt kê PDF + metadata tối thiểu; giúp ingest có kiểm soát, tái lập, và chạy theo lô.</td></tr>
+<tr><td><code>pdfplumber</code></td><td>Thư viện trọng tâm để trích text/bảng từ PDF; quyết định kỹ thuật ảnh hưởng chất lượng Markdown đầu ra.</td></tr>
+<tr><td>Xử lý bảng (bbox exclude + render Markdown table)</td><td>Tránh duplicate text bảng và tăng khả năng truy xuất “mức phạt/bảng biểu” chính xác trong RAG.</td></tr>
+<tr><td>Làm sạch văn bản (<code>clean_text</code>)</td><td>NFC Unicode, loại header/footer/page number, merge dòng gãy… để chunker và retrieval hoạt động đúng.</td></tr>
+<tr><td>Chuẩn hóa Unicode (NFC)</td><td>Giảm lỗi so khớp/regex và lỗi embedding do ký tự tổ hợp; bắt buộc trong pipeline làm sạch.</td></tr>
+<tr><td>Format headings theo cấu trúc pháp luật</td><td>Giữ cấu trúc Chương/Điều/Khoản/Điểm (hoặc Mục/Bảng/Phụ lục) để chunking và location-first lookup bám “địa chỉ”.</td></tr>
+<tr><td>Chunking phân cấp (hierarchical)</td><td>Tách theo Điều→Khoản→Điểm với ngưỡng độ dài; giúp trích dẫn đúng cấp và tối ưu retrieval.</td></tr>
+<tr><td><code>article_path</code></td><td>Biểu diễn chuẩn hóa “địa chỉ” (Điều/Khoản/Điểm…); là chìa khóa cho location-first và citation sanitation.</td></tr>
+<tr><td>Location-first retrieval</td><td>Nếu user nêu trích dẫn (Điều/Khoản/Điểm…): ưu tiên parse+lookup theo cấu trúc, chỉ fallback similarity khi thất bại.</td></tr>
+<tr><td>Hybrid retrieval (Dense + Sparse)</td><td>Kết hợp vector search và BM25 để xử lý cả truy vấn ngữ nghĩa lẫn truy vấn “từ khóa”.</td></tr>
+<tr><td>BM25 (sparse)</td><td>Bắt tốt truy vấn theo cụm từ/thuật ngữ; giảm rớt các câu hỏi “từ khóa luật” (vd “nồng độ cồn”, “vượt đèn đỏ”).</td></tr>
+<tr><td>Embedding model (đa ngôn ngữ/tiếng Việt)</td><td>Nền cho dense retrieval; ảnh hưởng trực tiếp đến recall khi user diễn đạt tự nhiên tiếng Việt.</td></tr>
+<tr><td>Vector DB có metadata filter (vd Qdrant)</td><td>Cho phép filter theo <code>doc_id</code>, <code>doc_role</code>, <code>status</code>, <code>topics</code>… để tăng chính xác và giảm nhiễu.</td></tr>
+<tr><td>RRF (Reciprocal Rank Fusion)</td><td>Hợp nhất kết quả dense+sparse mà không phụ thuộc thang điểm khác nhau; cải thiện ổn định retrieval.</td></tr>
+<tr><td>Sibling enrichment</td><td>Kéo thêm “đoạn kề” (± khoản/điểm) để đủ ngữ cảnh cho điều khoản liệt kê dài.</td></tr>
+<tr><td>Query rewrite (giới hạn)</td><td>Hạn chế rewrite ở turn đầu để không làm hại retrieval; chỉ “standalone hóa” khi có history.</td></tr>
+<tr><td>Generation output schema (structured output)</td><td>Chuẩn hóa output (<code>answer_markdown</code>, <code>citations[]</code>, <code>sub_answers[]</code>, <code>refusal...</code>) để UI/consumer không phụ thuộc engine.</td></tr>
+<tr><td>Citation sanitation</td><td>Loại trích dẫn “không khớp” metadata chunk trong context; chặn citation ảo/hallucinated citation.</td></tr>
+<tr><td>Rule-based calculator (penalty/points/suspension/measure)</td><td>Ráp kết quả “có số” một cách deterministic từ điều khoản đã truy xuất; LLM chỉ diễn giải, không tự suy ra số.</td></tr>
+<tr><td>Gold dataset (v1)</td><td>Tập câu hỏi chuẩn (25–50+) để đo chất lượng retrieval/citation/refusal; làm chuẩn hồi quy khi mở rộng.</td></tr>
+<tr><td>Retrieval metrics (Recall@K, MRR)</td><td>Đo hiệu quả truy xuất; dùng để “gate” khi thay đổi chunking/embedding/index.</td></tr>
+<tr><td>Citation metrics (Cit-P/Cit-R)</td><td>Đo đúng/sót trích dẫn; quan trọng nhất với bài toán pháp luật vì “trả lời đúng nhưng cite sai” vẫn lỗi.</td></tr>
+<tr><td>Refusal rate (gắn với Cit-R)</td><td>Đo kỷ luật từ chối; dùng cùng Cit-R để tránh “trả lời bừa” chỉ để giảm refusal.</td></tr>
+<tr><td>Regression gate (CI)</td><td>Chặn suy giảm chất lượng khi thay đổi pipeline; đảm bảo v1 ổn định trước khi mở rộng v2.</td></tr>
+<tr><td>Observability / tracing</td><td>Theo dõi token/latency theo engine/node; quản lý cost center (legal_rag) và tối ưu top_k/cross-ref.</td></tr>
+</table></div>
+<h2 id="b-sung-kh-i-ni-m-ai-computer-science-frameworks-li-n-quan-tr-c-ti-p-traffic-rag">Bổ sung khái niệm AI / Computer Science / Frameworks (liên quan trực tiếp Traffic-RAG)</h2>
+<div class="table-wrap"><table>
+<tr><th>Khái niệm cần tìm hiểu</th><th>Vai trò kiến thức đó trong dự án</th></tr>
+<tr><td>LLM (Large Language Model)</td><td>Thành phần sinh câu trả lời; cần thiết kế prompt + output schema để <strong>không bịa</strong> và bám ngữ cảnh pháp luật.</td></tr>
+<tr><td>Prompting (system/user/instructions)</td><td>Ràng buộc hành vi (trích dẫn, refusal, format multi-intent); là “hàng rào” chính chống ảo giác khi generate.</td></tr>
+<tr><td>Structured output / JSON schema</td><td>Ép mô hình trả về cấu trúc (<code>answer</code>, <code>citations[]</code>, <code>refusal...</code>) để downstream kiểm tra và hiển thị ổn định.</td></tr>
+<tr><td>Hallucination control</td><td>Tập nguyên tắc + kỹ thuật (refusal, citation sanitation, deterministic calculator) để ngăn “bịa số/bịa điều”.</td></tr>
+<tr><td>RAG (Retrieval-Augmented Generation)</td><td>Kiến trúc lõi: truy xuất đoạn luật liên quan rồi mới trả lời; bắt buộc với bài toán pháp luật cần dẫn chiếu.</td></tr>
+<tr><td>Context window / token budget</td><td>Giới hạn độ dài ngữ cảnh; ảnh hưởng top_k, cross-ref depth, sibling enrichment và chi phí/độ trễ.</td></tr>
+<tr><td>Text embedding</td><td>Biểu diễn văn bản thành vector cho dense retrieval; quyết định khả năng tìm đúng khi query tiếng Việt đa dạng.</td></tr>
+<tr><td>Embedding model (ví dụ multilingual-e5)</td><td>Lựa chọn model ảnh hưởng recall; đặc biệt quan trọng vì corpus tiếng Việt + truy vấn tự nhiên.</td></tr>
+<tr><td>Vector similarity search (ANN)</td><td>Cơ chế tìm gần đúng nhanh (HNSW/IVF…); ảnh hưởng latency và chất lượng truy xuất.</td></tr>
+<tr><td>Vector database (Qdrant/FAISS/pgvector)</td><td>Lưu vector + metadata filter; chọn giải pháp quyết định khả năng filter theo <code>doc_id</code>, <code>status</code>, <code>topics</code>.</td></tr>
+<tr><td>Sparse retrieval (BM25)</td><td>Bắt truy vấn theo từ khóa/thuật ngữ pháp luật; bổ sung cho embedding khi query rất “keyword”.</td></tr>
+<tr><td>Hybrid retrieval + fusion (RRF)</td><td>Kết hợp dense+sparse ổn định; giảm trường hợp một kênh truy xuất “lệch” làm rớt kết quả đúng.</td></tr>
+<tr><td>Reranking (cross-encoder / LLM rerank)</td><td>Sắp xếp lại top candidates để tăng precision của context đưa vào LLM (nhất là câu hỏi mơ hồ).</td></tr>
+<tr><td>Query understanding / intent classification</td><td>Nền cho router: xác định legal vs chit-chat vs web; chọn engine &amp; filter đúng để giảm nhiễu.</td></tr>
+<tr><td>Named Entity / pattern extraction (regex/NLP)</td><td>Dùng cho <strong>location-first</strong>: bắt “Điều/Khoản/Điểm”, số hiệu văn bản, năm, cơ quan ban hành.</td></tr>
+<tr><td>Information extraction (IE)</td><td>Trích các trường “có số” (mức phạt, điểm trừ…) từ đoạn luật để đưa vào calculator hoặc kiểm tra ràng buộc.</td></tr>
+<tr><td>Deterministic rules engine</td><td>Thực thi logic tính phạt/điểm/tước một cách chắc chắn; giảm phụ thuộc LLM ở phần nhạy cảm “có số”.</td></tr>
+<tr><td>Data modeling (schema/metadata)</td><td>Thiết kế <code>doc_id</code>, <code>official_symbol</code>, <code>article_path</code>, <code>topics</code>… để lookup/citation/filter chạy ổn định.</td></tr>
+<tr><td>Indexing strategy</td><td>Quyết định cách chia index theo corpus v1/v2, theo topic/role, và cách tái index khi thêm văn bản mới.</td></tr>
+<tr><td>Chunking / splitting</td><td>Kỹ thuật chia văn bản theo cấu trúc pháp lý; ảnh hưởng trực tiếp chất lượng trích dẫn và retrieval.</td></tr>
+<tr><td>Overlap / sibling context</td><td>Bổ sung đoạn kề để đủ ngữ cảnh; giảm “cắt cụt” dẫn đến hiểu sai điều khoản.</td></tr>
+<tr><td>Deduplication / hashing</td><td>Tránh chunk trùng (bảng/footers/đoạn lặp) để giảm nhiễu retrieval và tiết kiệm chi phí index.</td></tr>
+<tr><td>Evaluation (offline)</td><td>Đo chất lượng trước khi deploy: retrieval metrics, citation metrics, refusal behavior, regression gate.</td></tr>
+<tr><td>IR metrics (Recall@K, MRR, nDCG)</td><td>Định lượng hiệu quả truy xuất; dùng để so sánh embedding/chunking/hybrid/rerank.</td></tr>
+<tr><td>LLM-as-a-judge (RAGAS-lite, rubric)</td><td>Chấm chất lượng trả lời/citation theo rubric khi có ngân sách; cần dùng có kiểm soát để tránh bias.</td></tr>
+<tr><td>Regression testing</td><td>Bảo vệ chất lượng khi thay đổi ingestion/chunking/index/prompt; tránh “trôi” sau mỗi lần mở rộng.</td></tr>
+<tr><td>Caching</td><td>Giảm latency/cost cho các truy vấn lặp; đặc biệt hữu ích với lookup location-first và câu hỏi phổ biến.</td></tr>
+<tr><td>Observability (logs/traces/metrics)</td><td>Theo dõi router quyết định gì, retrieve gì, token/latency ra sao để tối ưu và debug sai lệch.</td></tr>
+<tr><td>Privacy / data governance</td><td>Quy tắc xử lý dữ liệu người dùng và corpus; quan trọng nếu sau này có web/tool hoặc log hội thoại.</td></tr>
+<tr><td>Framework orchestration (LangChain/LlamaIndex)</td><td>(Tuỳ chọn) giúp ráp router, retrieval, tool calling, tracing; cần cân nhắc độ phức tạp vs tự code pipeline.</td></tr>
+<tr><td>Python ecosystem</td><td>Nền triển khai ingestion + backend; cần nắm packaging, CLI, pytest để pipeline ổn định và tái lập.</td></tr>
+<tr><td>FastAPI (hoặc Flask)</td><td>(Nếu làm API) phục vụ endpoint Q&amp;A, ingest status, healthcheck; đóng vai trò “service layer”.</td></tr>
+<tr><td>Pydantic</td><td>Định nghĩa schema input/output + validation (citations, refusal, engine result) để giảm lỗi runtime.</td></tr>
+<tr><td>Qdrant client / SDK</td><td>(Nếu dùng Qdrant) thao tác collection, upsert, filter query; cốt lõi cho retrieval layer.</td></tr>
+<tr><td>HuggingFace Transformers/Sentence-Transformers</td><td>Tải/chạy embedding model hoặc reranker; hỗ trợ fine-tuning nếu mở rộng sau này.</td></tr>
+</table></div>
+</article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG | Kien truc he thong BE/FE</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #5b6776;
+      --line: #d8dee6;
+      --panel: #f7f9fb;
+      --panel-strong: #eef3f7;
+      --blue: #1d5f8f;
+      --green: #16705b;
+      --red: #a64038;
+      --gold: #8a641d;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 40px 0 56px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.05;
+      letter-spacing: 0;
+      margin: 0;
+      max-width: 980px;
+    }
+
+    .lead {
+      max-width: 940px;
+      color: var(--muted);
+      font-size: 18px;
+      margin: 18px 0 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      color: var(--muted);
+      background: var(--white);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    section {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: 24px;
+      margin: 0 0 14px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 17px;
+      margin: 0 0 8px;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .card p,
+    li {
+      color: var(--muted);
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+
+    li + li {
+      margin-top: 5px;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+      background: var(--panel-strong);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 5px;
+    }
+
+    .diagram {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 16px;
+    }
+
+    .flow {
+      min-width: 940px;
+      display: grid;
+      grid-template-columns: 1fr 44px 1.15fr 44px 1.25fr 44px 1fr;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .flow .node {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      padding: 14px;
+    }
+
+    .flow .arrow {
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .lane-title {
+      color: var(--blue);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .mini {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stack {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stack span {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fbfcfd;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: table;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--panel-strong);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    td {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      min-width: 70px;
+      text-align: center;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tag.get { background: var(--green); }
+    .tag.post { background: var(--blue); }
+    .tag.ops { background: var(--gold); }
+    .tag.gap { background: var(--red); }
+
+    .callout {
+      border-left: 4px solid var(--gold);
+      background: #fff8e8;
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      color: #5d4820;
+    }
+
+    .callout strong {
+      color: #3c2d11;
+    }
+
+    .two-column-list {
+      columns: 2;
+      column-gap: 26px;
+    }
+
+    .footer {
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .page {
+        width: min(100% - 24px, 1180px);
+        padding-top: 28px;
+      }
+
+      .grid.cols-2,
+      .grid.cols-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .two-column-list {
+        columns: 1;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">Traffic-RAG architecture report</p>
+      <h1>Kiến trúc hệ thống Backend / Frontend</h1>
+      <p class="lead">
+        Báo cáo này tổng hợp từ mã nguồn hiện tại bằng Repomix và rà soát trực tiếp các entrypoint BE/FE.
+        Hệ thống là ứng dụng hỏi đáp luật giao thông: frontend React/Vite, backend FastAPI, runtime RAG cục bộ,
+        SQLite WAL cho trạng thái an toàn, và pipeline offline tạo corpus từ PDF luật.
+      </p>
+      <div class="meta">
+        <span class="pill">Repo: C:\PROJECT\GP</span>
+        <span class="pill">Repomix: docs/architecture-repomix.xml</span>
+        <span class="pill">Snapshot: 154 files, 272,233 tokens</span>
+        <span class="pill">Ngày lập: 2026-06-28</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Tóm Tắt Điều Hành</h2>
+      <div class="grid cols-3">
+        <article class="card">
+          <strong>Frontend</strong>
+          <p>React 19 + Vite + TypeScript. UI chat, lịch sử cục bộ, citation panel, Turnstile/session flow và SSE subscription nằm chủ yếu trong <code>frontend/src/App.tsx</code> và <code>frontend/src/lib/api.ts</code>.</p>
+        </article>
+        <article class="card">
+          <strong>Backend</strong>
+          <p>FastAPI/Uvicorn một worker. API xác thực session + CSRF + CORS, quản lý queue/quota, gọi runtime RAG, trả trạng thái qua polling/SSE, và có ops endpoints theo hostname riêng.</p>
+        </article>
+        <article class="card">
+          <strong>RAG runtime</strong>
+          <p>Corpus local read-only, BM25/rerank retriever, rule router, Gemini generation, source verification fail-closed, cache in-memory/runtime metadata và safe trace.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Sơ Đồ Tổng Thể</h2>
+      <div class="diagram" aria-label="So do tong the BE FE">
+        <div class="flow">
+          <div class="node">
+            <div class="lane-title">Browser FE</div>
+            <div class="mini">React/Vite static app</div>
+            <div class="stack">
+              <span>Chat workspace + sidebar lịch sử</span>
+              <span>IndexedDB local conversation history</span>
+              <span>Turnstile token + CSRF in memory</span>
+              <span>SSE EventSource + polling fallback</span>
+            </div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="node">
+            <div class="lane-title">Cloudflare Edge</div>
+            <div class="mini">DNS / TLS / WAF / Turnstile / Access</div>
+            <div class="stack">
+              <span>Public: hoidapgiaothong.pqt69.site</span>
+              <span>API: apihoidapgiaothong.pqt69.site</span>
+              <span>Ops: opshoidapgiaothong.pqt69.site</span>
+            </div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="node">
+            <div class="lane-title">FastAPI BE</div>
+            <div class="mini">Uvicorn on 127.0.0.1:8000</div>
+            <div class="stack">
+              <span>Host routing public/api/ops</span>
+              <span><code>/v1/session</code>, <code>/v1/ask</code>, request status/events</span>
+              <span>Session signer, CSRF, quotas, admission queue</span>
+              <span>SQLite WAL runtime state</span>
+            </div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="node">
+            <div class="lane-title">RAG Core</div>
+            <div class="mini">Local corpus + Gemini</div>
+            <div class="stack">
+              <span>RuntimeRetriever + BM25 index</span>
+              <span>Phase 8 rule router</span>
+              <span>GeminiRuntime provider layer</span>
+              <span>Source/citation verification</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Backend Architecture</h2>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>API app factory</h3>
+          <p><code>traffic_rag/api/app.py</code> tạo <code>FastAPI</code>, migrate SQLite lúc lifespan, warm runtime, cấu hình CORS, rồi đăng ký endpoint health, legacy chat, v1 public API và ops API.</p>
+          <ul>
+            <li><code>host_and_size_guard</code> chặn host sai, route sai zone, body quá lớn.</li>
+            <li><code>ProductionState</code> giữ config, store, runtime, signer, Turnstile, Access verifier, queue và session quotas.</li>
+            <li><code>traffic_rag/api/main.py</code> là Uvicorn entrypoint: <code>app = create_fastapi_app()</code>.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Security boundary</h3>
+          <p><code>traffic_rag/auth/security.py</code> xử lý HMAC session cookie, CSRF hash verify, exact Origin, host-to-zone routing, Turnstile adapter và Cloudflare Access verifier cho ops.</p>
+          <ul>
+            <li>Session cookie dùng tên khóa <code>__Host-traffic_rag_session</code>.</li>
+            <li>Backend chỉ lưu hash session/CSRF, không lưu raw token.</li>
+            <li>Ops API yêu cầu Cloudflare Access assertion, public FE không gọi ops.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Runtime answer contract</h3>
+          <p><code>traffic_rag/runtime.py</code> nhận query/context, route retriever, retrieve chunks, gọi Gemini, kiểm tra citation nằm trong retrieved chunks, verify source rồi trả <code>AnswerResult</code>.</p>
+          <ul>
+            <li>Cache key gồm query hash, context bounded, corpus fingerprint, model, retriever, router, verifier và prompt version.</li>
+            <li>Khi provider lỗi, citation sai, runtime chưa sẵn sàng hoặc không verify được nguồn, hệ thống fail closed với <code>ok: false</code>.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>State và admission</h3>
+          <p><code>traffic_rag/storage/sqlite.py</code> quản lý SQLite WAL cho sessions, request_status, idempotency, quotas, answer cache, feedback, audit, alert, rollout.</p>
+          <ul>
+            <li><code>traffic_rag/queue/service.py</code> có bounded queue và session quota in-memory.</li>
+            <li><code>/v1/ask</code> ghi trạng thái accepted rồi admit vào queue; contract production kỳ vọng worker cập nhật stage/result.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Frontend Architecture</h2>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>Application shell</h3>
+          <p><code>frontend/src/main.tsx</code> render <code>App.tsx</code>. <code>App.tsx</code> chứa chat shell, sidebar lịch sử, composer, session banner, source panel/drawer, feedback controls và orchestration luồng gửi câu hỏi.</p>
+        </article>
+        <article class="card">
+          <h3>API client</h3>
+          <p><code>frontend/src/lib/api.ts</code> tập trung các call <code>POST /v1/session</code>, <code>POST /v1/ask</code>, SSE <code>/events</code>, polling fallback, feedback optional, error mapping và citation normalization.</p>
+        </article>
+        <article class="card">
+          <h3>Local state</h3>
+          <p><code>frontend/src/lib/history.ts</code> lưu conversation trong IndexedDB. <code>frontend/src/lib/context.ts</code> cắt context đúng giới hạn backend: tối đa 6 message và 4,000 ký tự.</p>
+        </article>
+        <article class="card">
+          <h3>Type contract</h3>
+          <p><code>frontend/src/types.ts</code> định nghĩa <code>SessionState</code>, <code>AskRequest</code>, <code>AnswerPayload</code>, <code>Citation</code>, <code>RequestStage</code>, <code>Conversation</code> và message state.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Luồng Hỏi Đáp Chính</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Bước</th>
+            <th>Thành phần</th>
+            <th>Hành vi</th>
+            <th>File liên quan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>FE session</td>
+            <td>Load app, lấy Turnstile token nếu real API, gọi <code>/v1/session</code>, giữ CSRF token trong memory.</td>
+            <td><code>frontend/src/lib/api.ts</code></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>BE session</td>
+            <td>Verify Origin + Turnstile, issue signed HttpOnly cookie, lưu hash session/CSRF vào SQLite.</td>
+            <td><code>traffic_rag/api/app.py</code>, <code>traffic_rag/auth/security.py</code></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Ask admission</td>
+            <td>FE gửi message/context/idempotency; BE verify session/CSRF/context/quota, ghi status accepted và trả request id.</td>
+            <td><code>frontend/src/lib/context.ts</code>, <code>traffic_rag/queue/service.py</code></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>RAG runtime</td>
+            <td>Router chọn retriever, BM25/rerank lấy chunks, Gemini sinh JSON answer/citations, verifier kiểm nguồn.</td>
+            <td><code>traffic_rag/runtime.py</code>, <code>research/retriever_runtime.py</code>, <code>research/phase8_router.py</code></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Result delivery</td>
+            <td>FE theo dõi SSE; nếu lỗi dùng polling <code>/v1/requests/{id}</code>; citation chips/panel render từ payload.</td>
+            <td><code>frontend/src/App.tsx</code>, <code>frontend/src/lib/api.ts</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>6. API Contract BE-FE</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Vai trò</th>
+            <th>Ghi chú bảo mật / trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag post">POST</span></td>
+            <td><code>/v1/session</code></td>
+            <td>Tạo anonymous chat session, trả CSRF token và set HttpOnly cookie.</td>
+            <td>Exact Origin, Turnstile, host zone api.</td>
+          </tr>
+          <tr>
+            <td><span class="tag post">POST</span></td>
+            <td><code>/v1/ask</code></td>
+            <td>Nhận câu hỏi, context bounded, idempotency key; trả <code>202</code> với request id.</td>
+            <td>Cookie + CSRF, quota, queue capacity, context role/size limits.</td>
+          </tr>
+          <tr>
+            <td><span class="tag get">GET</span></td>
+            <td><code>/v1/requests/{request_id}</code></td>
+            <td>Polling trạng thái/result nếu SSE lỗi.</td>
+            <td>Chỉ session sở hữu request được xem.</td>
+          </tr>
+          <tr>
+            <td><span class="tag get">GET</span></td>
+            <td><code>/v1/requests/{request_id}/events</code></td>
+            <td>SSE progress/final payload.</td>
+            <td>Contract FE hỗ trợ nhiều stage; backend hiện có thể chỉ emit accepted/completed.</td>
+          </tr>
+          <tr>
+            <td><span class="tag ops">OPS</span></td>
+            <td><code>/ops/health</code>, <code>/ops/metrics</code></td>
+            <td>Health/metrics vận hành.</td>
+            <td>Chỉ ops hostname + Cloudflare Access, không dành cho public FE.</td>
+          </tr>
+          <tr>
+            <td><span class="tag gap">GAP</span></td>
+            <td><code>/v1/feedback</code>, <code>DELETE /v1/session</code></td>
+            <td>FE đã degrade gracefully hoặc docs có nhắc.</td>
+            <td>Chưa thấy implementation tương ứng trong <code>traffic_rag/api/app.py</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>7. Pipeline Corpus Offline</h2>
+      <div class="grid cols-3">
+        <article class="card">
+          <strong>1. Ingestion PDF → Markdown</strong>
+          <p><code>ingestion/cli.py</code> đọc manifest hoặc single PDF, dùng <code>pdf_to_raw_markdown</code>, clean/format heading, thêm frontmatter rồi ghi Markdown preprocessed.</p>
+        </article>
+        <article class="card">
+          <strong>2. Chunking + metadata</strong>
+          <p><code>chunking/__main__.py</code> gọi splitter theo cấu trúc pháp lý chương/mục/điều/khoản/điểm, sinh <code>corpus_v1_chunks.jsonl</code>, lookup, stats.</p>
+        </article>
+        <article class="card">
+          <strong>3. Retrieval index</strong>
+          <p><code>chunking/bm25.py</code> tạo BM25 zero-dependency, tokenize có accent folding tiếng Việt, lặp metadata nhẹ để chunk ngắn dễ tìm.</p>
+        </article>
+      </div>
+      <p class="mini" style="margin-top: 12px;">
+        Runtime production không query PDF/raw data trực tiếp. Nó đọc corpus release local ở <code>/home/daytona/traffic-rag/corpus/current/</code>,
+        gồm chunks JSONL, BM25/lookup metadata và manifest checksum.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Deployment Architecture</h2>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>Process model</h3>
+          <p>Theo <code>docs/traffic-rag-production-deployment-architecture.md</code> và <code>deploy/daytona/README.md</code>, production dùng hai long-running process: <code>cloudflared --protocol http2</code> và <code>FastAPI + Uvicorn</code> bound <code>127.0.0.1:8000</code>, được Supervisor giữ sống.</p>
+        </article>
+        <article class="card">
+          <h3>Release model</h3>
+          <p>App release và corpus release độc lập. <code>app/current</code> trỏ tới build Python + frontend dist; <code>corpus/current</code> trỏ tới corpus bundle đã verify checksum. Rollback chỉ đổi symlink local rồi restart/warm.</p>
+        </article>
+      </div>
+      <ul class="two-column-list">
+        <li>Không Docker, Nginx, Certbot, Redis, PostgreSQL hay pgvector cho launch stack ban đầu.</li>
+        <li>Node/npm chỉ dùng khi build frontend, không chạy trong production service.</li>
+        <li>Secrets owner nhập vào VPS, example config phải fail preflight nếu thiếu secret.</li>
+        <li>Cloudflare R2 giữ corpus release bundle/backups, không nằm trong hot path user request.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>9. File Map Quan Trọng</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Khu vực</th>
+            <th>File</th>
+            <th>Vai trò</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>BE API</td>
+            <td><code>traffic_rag/api/app.py</code></td>
+            <td>FastAPI factory, endpoint, middleware host/size guard, session/ask/request/ops routes.</td>
+          </tr>
+          <tr>
+            <td>BE runtime</td>
+            <td><code>traffic_rag/runtime.py</code></td>
+            <td>RAG answer contract, router, retriever selection, Gemini call, citation/source verification.</td>
+          </tr>
+          <tr>
+            <td>BE config</td>
+            <td><code>traffic_rag/config.py</code></td>
+            <td>ProductionConfig fail-fast, hostnames, queue/quota, corpus paths, guardrails.</td>
+          </tr>
+          <tr>
+            <td>BE storage</td>
+            <td><code>traffic_rag/storage/sqlite.py</code></td>
+            <td>SQLite WAL schema và CRUD cho session/request/cache/feedback/audit/alert.</td>
+          </tr>
+          <tr>
+            <td>FE app</td>
+            <td><code>frontend/src/App.tsx</code></td>
+            <td>Chat UI orchestration, source panel, feedback, conversation lifecycle.</td>
+          </tr>
+          <tr>
+            <td>FE API</td>
+            <td><code>frontend/src/lib/api.ts</code></td>
+            <td>Fetch/SSE/polling/mock mode/error mapping/citation normalization.</td>
+          </tr>
+          <tr>
+            <td>FE contract</td>
+            <td><code>frontend/docs/backend-contract.md</code></td>
+            <td>Target BE-FE integration contract, security boundaries, known backend gaps.</td>
+          </tr>
+          <tr>
+            <td>Corpus</td>
+            <td><code>ingestion/cli.py</code>, <code>chunking/__main__.py</code>, <code>chunking/bm25.py</code></td>
+            <td>Offline PDF ingest, legal chunk creation, BM25 index generation.</td>
+          </tr>
+          <tr>
+            <td>Deploy</td>
+            <td><code>deploy/daytona/*</code></td>
+            <td>Bootstrap, preflight, smoke, supervisor, rollback app/corpus.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>10. Ghi Chú Rủi Ro / Độ Lệch Contract</h2>
+      <div class="callout">
+        <p><strong>Điểm cần chú ý khi tiếp tục triển khai:</strong></p>
+        <ul>
+          <li><code>POST /v1/feedback</code> và <code>DELETE /v1/session</code> có trong contract/FE expectation nhưng chưa có route tương ứng trong app factory hiện tại.</li>
+          <li>SSE production contract có nhiều stage, nhưng local backend hiện có thể chỉ emit <code>accepted</code> và <code>completed</code>; FE đã có polling fallback.</li>
+          <li><code>create_fastapi_app()</code> trong <code>traffic_rag/api/app.py</code> trả về <code>create_app(...)</code> sớm, làm khối compatibility/smoke phía sau trở thành unreachable code.</li>
+          <li><code>TurnstileVerifier</code> và <code>AccessVerifier</code> hiện fail-closed nếu chưa có adapter live/JWKS production; cần hoàn thiện adapter trước khi bật production thật.</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="footer">
+      Nguồn tổng hợp: Repomix snapshot <code>docs/architecture-repomix.xml</code>, đọc trực tiếp các module BE/FE/deploy, và rà soát contract trong <code>frontend/docs/backend-contract.md</code>.
+    </p>
+  </main>
+</body>
+</html>

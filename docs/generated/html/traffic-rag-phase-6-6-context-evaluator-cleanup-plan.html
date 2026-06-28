@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="readme.html">Architecture Docs</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html" style="background:#fff;font-weight:700">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</h1>
+      <p class="meta">Source: <code>05-phase-plans/traffic-rag-phase-6-6-context-evaluator-cleanup-plan.md</code> - Group: Phase plans</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="traffic-rag-phase-6-6-context-prompt-formatting-and-evaluator-gold-cleanup">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</h1>
+<p>Ngay cap nhat: 2026-06-26.</p>
+<h2 id="1-decision">1. Decision</h2>
+<p>Lam Phase 6.6 truoc, chua sang Phase 7.</p>
+<p>Ly do:</p>
+<ul><li>Phase 4 va Phase 5 deu co tin hieu tren subset nhung chua pass full Gold v2 gate, nen chua promote retrieval.</li><li>Phase 6.5 da tach duoc hai nhom viec it rui ro hon va tac dong truc tiep den answer evaluator:</li><li><code>fix_context_formatting_or_prompt</code>: 11 case.</li><li><code>gold_case_or_evaluator_review</code>: 7 case.</li><li>Neu chua lam sach lop answer eval, Phase 7 source verification/cache se de bi nhieu false signal noi bo.</li></ul>
+<p>Phase 6.6 khong sua retrieval ranking mac dinh, khong promote Phase 4/5, khong sua Gold am tham.</p>
+<h2 id="2-inputs">2. Inputs</h2>
+<div class="table-wrap"><table>
+<tr><th>Artifact</th><th>Vai tro</th></tr>
+<tr><td><code>data/laws/eval/research/gold_v2_answer_phase6/responses.jsonl</code></td><td>Baseline deterministic answer output</td></tr>
+<tr><td><code>data/laws/eval/research/gold_v2_answer_phase6/answer_eval_report.json</code></td><td>Baseline answer eval</td></tr>
+<tr><td><code>data/laws/eval/research/gold_v2_answer_phase6_triage/triage_report.json</code></td><td>Phase 6.5 final action evidence</td></tr>
+<tr><td><code>data/laws/eval/research/gold_v2_answer_phase6_triage/context_prompt_candidates.md</code></td><td>11 context/prompt candidates</td></tr>
+<tr><td><code>data/laws/eval/research/gold_v2_answer_phase6_triage/evaluator_review.md</code></td><td>7 Gold/evaluator review candidates</td></tr>
+<tr><td><code>evals/gold/dev.yaml</code>, <code>validation.yaml</code>, <code>test.yaml</code></td><td>Gold v2 canonical</td></tr>
+<tr><td><code>data/laws/chunks/corpus_v1_chunks.jsonl</code></td><td>Context source</td></tr>
+<tr><td><code>research/answer_generation.py</code></td><td>Deterministic response generator</td></tr>
+<tr><td><code>research/answer_eval.py</code></td><td>Answer/citation/refusal evaluator</td></tr>
+<tr><td><code>research/answer_failure_triage.py</code></td><td>Phase 6.5 rerunnable triage</td></tr>
+</table></div>
+<h2 id="3-output-targets">3. Output targets</h2>
+<p>Use a new isolated output directory:</p>
+<p><code>data/laws/eval/research/gold_v2_answer_phase6_6/</code></p>
+<p>Required artifacts:</p>
+<div class="table-wrap"><table>
+<tr><th>File</th><th>Noi dung</th></tr>
+<tr><td><code>context_prompt_audit.md</code></td><td>Per-case diagnosis for 11 context/prompt candidates</td></tr>
+<tr><td><code>context_prompt_audit.json</code></td><td>Machine-readable audit decisions</td></tr>
+<tr><td><code>evaluator_gold_review.md</code></td><td>Per-case review for 7 forbidden-only candidates</td></tr>
+<tr><td><code>evaluator_gold_review.yaml</code></td><td>Accepted evaluator artifacts or required fixes</td></tr>
+<tr><td><code>responses.jsonl</code></td><td>Full 120-case regenerated responses after fixes</td></tr>
+<tr><td><code>answer_eval_report.json</code></td><td>Full answer eval rerun</td></tr>
+<tr><td><code>answer_eval_summary.md</code></td><td>Summary after Phase 6.6 fixes</td></tr>
+<tr><td><code>answer_eval_cases.csv</code></td><td>Per-case metrics after fixes</td></tr>
+<tr><td><code>answer_eval_failures.md</code></td><td>Failures after fixes</td></tr>
+<tr><td><code>triage_rerun/</code></td><td>Phase 6.5 rerun output after Phase 6.6</td></tr>
+<tr><td><code>decision.md</code></td><td>Final Phase 6.6 decision and next step</td></tr>
+</table></div>
+<h2 id="4-scope">4. Scope</h2>
+<p>In scope:</p>
+<ul><li>Audit 11 cases where expected support is already in top-10 or partially in top-10 but deterministic answer still fails.</li><li>Fix context packing, support mapping, answer construction, or citation selection when evidence shows the source is already available.</li><li>Review 7 forbidden-only failures.</li><li>Distinguish real hallucination from token-overlap/negation false positive.</li><li>Add accepted evaluator artifacts only when the answer is substantively correct and the evaluator is over-triggering.</li><li>Rerun answer generation, answer eval, then Phase 6.5 triage.</li></ul>
+<p>Out of scope:</p>
+<ul><li>No Phase 7 source verification/cache work.</li><li>No production retriever change.</li><li>No default retrieval promotion.</li><li>No silent Gold edits.</li><li>No sealed-test tuning loop beyond recording the current full Gold v2 result.</li><li>No broad rewrite of chunking or BM25.</li></ul>
+<h2 id="5-workstream-a-baseline-freeze">5. Workstream A - Baseline freeze</h2>
+<p>Goal: make the starting point reproducible before any cleanup.</p>
+<p>Checklist:</p>
+<ul><li>[ ] Confirm <code>git status --short</code> and do not overwrite unrelated dirty files.</li><li>[ ] Record baseline counts from <code>triage_summary.md</code>: 11 context/prompt, 7 evaluator review, 48 failed cases.</li><li>[ ] Copy or reference baseline command lines in <code>decision.md</code>.</li><li>[ ] Confirm output directory is <code>gold_v2_answer_phase6_6</code>, not the old Phase 6 directory.</li><li>[ ] Do not edit <code>evals/gold/*.yaml</code> in this workstream.</li></ul>
+<p>Acceptance:</p>
+<ul><li>A reader can rerun the old baseline and compare it with Phase 6.6.</li><li>No generated baseline artifact is overwritten accidentally.</li></ul>
+<p>Commands:</p>
+<pre><code>git status --short
+py -3 -m research.answer_generation `
+  --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
+  --variant deterministic_context_baseline `
+  --out data/laws/eval/research/gold_v2_answer_phase6_6/responses.baseline-check.jsonl
+py -3 -m research.answer_eval `
+  --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
+  --responses data/laws/eval/research/gold_v2_answer_phase6_6/responses.baseline-check.jsonl `
+  --out data/laws/eval/research/gold_v2_answer_phase6_6/answer_eval_report.baseline-check.json</code></pre>
+<h2 id="6-workstream-b-context-prompt-formatting-cleanup">6. Workstream B - Context/prompt formatting cleanup</h2>
+<p>Goal: fix deterministic failures where the answer layer already has enough support to answer better.</p>
+<p>Candidate set:</p>
+<p>1. <code>gqv2_mh_license_points_auto_restore_12_months</code> 2. <code>gqv2_mh_motorbike_emission_over_5_years</code> 3. <code>gqv2_mh_tt79_transition_special_machinery_registration</code> 4. <code>gqv2_new_dev_017_old_road_law_expiry</code> 5. <code>gqv2_val_034_old_b1_transition_exchange</code> 6. <code>gqv2_val_035_online_registration_vehicle_check</code> 7. <code>gqv2_val_037_alcohol_car_penalty_levels</code> 8. <code>gqv2_val_039_effective_dates_law_exception</code> 9. <code>gqv2_val_040_rental_driver_license_requirements</code> 10. <code>gqv2_val_045_clean_vehicle_inspection_transition</code> 11. <code>gqv2_val_047_old_training_transition</code></p>
+<p>Per-case audit checklist:</p>
+<ul><li>[ ] Read Gold case: question, required facts, expected citations, expected docs.</li><li>[ ] Read generated response: answer, citations, refused flag, retrieved top-10.</li><li>[ ] Read retrieved chunks for expected support and adjacent provisions if top-10 contains only partial support.</li><li>[ ] Classify root cause:</li><li>[ ] <code>support_mapping_gap</code>: required fact support is in context but <code>supported_facts</code> did not include it.</li><li>[ ] <code>citation_selection_gap</code>: answer fact is present but expected citation was not emitted.</li><li>[ ] <code>context_packing_gap</code>: needed support is in retrieved top-10 but not exposed well enough to generator.</li><li>[ ] <code>partial_top10_support</code>: one expected citation in top-10, another in rank 11..20; keep out of Phase 6.6 unless a local citation policy can handle it safely.</li><li>[ ] <code>over_refusal_due_to_fact_mapping</code>: answerable case refused even though enough context exists.</li><li>[ ] Decide fix type:</li><li>[ ] update deterministic support matching.</li><li>[ ] update citation selection.</li><li>[ ] add context/support metadata to response.</li><li>[ ] no code fix, reclassify to Phase 4/5 if support is not actually sufficient.</li><li>[ ] Add or update focused tests before broad rerun.</li><li>[ ] Record evidence in <code>context_prompt_audit.md</code>.</li></ul>
+<p>Implementation checklist:</p>
+<ul><li>[ ] Keep changes local to <code>research/answer_generation.py</code>, <code>research/answer_eval.py</code>, or tests unless evidence requires otherwise.</li><li>[ ] Preserve citation sanitation: emitted citations must be in retrieved context.</li><li>[ ] Do not make deterministic baseline cite expected citations that were not retrieved.</li><li>[ ] For multi-fact answers, ensure citation selection can include all retrieved expected supports, not only the first support.</li><li>[ ] Avoid weakening evaluator thresholds just to pass context cases.</li><li>[ ] Add regression tests for the exact failure shape, not just happy path.</li></ul>
+<p>Acceptance:</p>
+<ul><li>All 11 cases have an audit decision.</li><li>Cases with all required support in top-10 improve or have a documented reason why they cannot be fixed in Phase 6.6.</li><li>No new internal term leak.</li><li>Citation precision does not decrease.</li></ul>
+<h2 id="7-workstream-c-evaluator-gold-review-cleanup">7. Workstream C - Evaluator/Gold review cleanup</h2>
+<p>Goal: separate real forbidden claims from evaluator false positives.</p>
+<p>Candidate set:</p>
+<p>1. <code>gqv2_ret_tt79_online_new_vehicle_registration</code> 2. <code>gqv2_rag_tt79_online_registration_no_vehicle_check</code> 3. <code>gqv2_rag_tt65_car_restore_points</code> 4. <code>gqv2_new_dev_004_tt79_repeals_tt28_article2</code> 5. <code>gqv2_slot_051</code> 6. <code>gqv2_slot_069</code> 7. <code>gqv2_slot_070</code></p>
+<p>Per-case review checklist:</p>
+<ul><li>[ ] Read answer text and triggered forbidden claim text.</li><li>[ ] Check whether answer affirms, denies, scopes, or merely mentions the forbidden claim.</li><li>[ ] Check required fact recall, citation recall, citation precision, and refusal correctness.</li><li>[ ] If answer affirms a forbidden claim, keep as real hallucination and fix generation.</li><li>[ ] If answer denies or corrects the forbidden claim, mark as evaluator false positive.</li><li>[ ] If claim text is too broad or token-overlap based, propose evaluator adjustment.</li><li>[ ] If Gold expected/forbidden fields are wrong, write a review artifact; do not edit Gold silently.</li></ul>
+<p>Allowed outcomes:</p>
+<div class="table-wrap"><table>
+<tr><th>Outcome</th><th>Meaning</th><th>Next action</th></tr>
+<tr><td><code>real_forbidden_claim</code></td><td>Answer substantively asserts forbidden claim</td><td>Fix generator/prompt/context</td></tr>
+<tr><td><code>negation_false_positive</code></td><td>Answer rejects the claim but evaluator flags overlap</td><td>Adjust evaluator or accepted artifact</td></tr>
+<tr><td><code>scope_false_positive</code></td><td>Answer mentions similar tokens under correct scope</td><td>Adjust evaluator matching</td></tr>
+<tr><td><code>gold_review_required</code></td><td>Gold claim/fact is ambiguous or wrong</td><td>Write review artifact, require explicit approval</td></tr>
+<tr><td><code>accepted_evaluator_artifact</code></td><td>Known harmless evaluator artifact for this run</td><td>Record in YAML and decision</td></tr>
+</table></div>
+<p>Evaluator adjustment checklist:</p>
+<ul><li>[ ] Prefer local negation/scope handling over broad threshold weakening.</li><li>[ ] Add tests for each adjusted matcher.</li><li>[ ] Keep forbidden-claim rate meaningful: real positive cases must still fail.</li><li>[ ] Accepted artifacts must include case id, reason, reviewer, date, and evidence.</li></ul>
+<p>Acceptance:</p>
+<ul><li>All 7 cases have one allowed outcome.</li><li>No Gold file is changed unless a separate approved correction artifact exists.</li><li>Evaluator changes reduce false positives without hiding real forbidden claims.</li></ul>
+<h2 id="8-workstream-d-rerun-and-re-triage">8. Workstream D - Rerun and re-triage</h2>
+<p>Goal: measure actual impact on full Gold v2 before deciding Phase 7 or returning to Phase 4/5.</p>
+<p>Commands:</p>
+<pre><code>py -3 -m research.answer_generation `
+  --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
+  --variant deterministic_context_baseline `
+  --out data/laws/eval/research/gold_v2_answer_phase6_6/responses.jsonl
+
+py -3 -m research.answer_eval `
+  --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
+  --responses data/laws/eval/research/gold_v2_answer_phase6_6/responses.jsonl `
+  --out data/laws/eval/research/gold_v2_answer_phase6_6/answer_eval_report.json
+
+py -3 -m research.answer_failure_triage `
+  --gold evals/gold/dev.yaml evals/gold/validation.yaml evals/gold/test.yaml `
+  --report data/laws/eval/research/gold_v2_answer_phase6_6/answer_eval_report.json `
+  --chunks data/laws/chunks/corpus_v1_chunks.jsonl `
+  --out-dir data/laws/eval/research/gold_v2_answer_phase6_6/triage_rerun `
+  --top-k 10 `
+  --rank-depth 50
+
+py -3 -m pytest tests/test_answer_generation.py tests/test_answer_failure_triage.py tests/test_gold_v2.py -q
+py -3 -m pytest -q</code></pre>
+<p>Rerun checklist:</p>
+<ul><li>[ ] 120 responses generated.</li><li>[ ] Missing responses = 0.</li><li>[ ] <code>fix_context_formatting_or_prompt</code> count decreases or each remaining case has documented reason.</li><li>[ ] <code>gold_case_or_evaluator_review</code> count decreases or accepted artifacts are documented.</li><li>[ ] Forbidden claim rate does not hide real hallucinations.</li><li>[ ] Citation precision does not regress.</li><li>[ ] Full tests pass.</li><li>[ ] Write <code>decision.md</code>.</li></ul>
+<h2 id="9-gates">9. Gates</h2>
+<div class="table-wrap"><table>
+<tr><th>Gate</th><th>Pass condition</th></tr>
+<tr><td>G1 baseline safety</td><td>Old Phase 6/6.5 artifacts remain reproducible</td></tr>
+<tr><td>G2 context audit complete</td><td>11/11 cases have root cause and evidence</td></tr>
+<tr><td>G3 evaluator review complete</td><td>7/7 cases have allowed outcome</td></tr>
+<tr><td>G4 no silent Gold edits</td><td>Any Gold change has explicit review artifact</td></tr>
+<tr><td>G5 full rerun clean</td><td><code>answer_generation</code>, <code>answer_eval</code>, and <code>answer_failure_triage</code> rerun on 120 cases</td></tr>
+<tr><td>G6 no precision regression</td><td>Citation precision and real forbidden detection do not regress</td></tr>
+<tr><td>G7 tests pass</td><td>Focused tests and full pytest pass</td></tr>
+</table></div>
+<p>Phase 6.6 is complete only if all gates pass or blocked items are explicitly moved to Phase 4/5/Gold-review backlog.</p>
+<h2 id="10-decision-rules-after-phase-6-6">10. Decision rules after Phase 6.6</h2>
+<p>Go to Phase 7 only if:</p>
+<ul><li>The 11 context/prompt cases are fixed or reclassified with evidence.</li><li>The 7 evaluator/Gold cases are fixed, accepted, or moved to approved review backlog.</li><li>Phase 6.5 rerun has no unexplained answer-eval internal failures.</li><li>Remaining failures are clearly Phase 4, Phase 5, retrieval/query gap, or approved Gold/evaluator review.</li></ul>
+<p>Return to Phase 4 if:</p>
+<ul><li>Expected support is repeatedly rank 11..50 and answer quality is blocked by rank depth.</li></ul>
+<p>Return to Phase 5 if:</p>
+<ul><li>Failures require cross-reference, validity, temporal, repeal/replacement, or multi-document support.</li></ul>
+<p>Stay in Phase 6 if:</p>
+<ul><li>Expected support is in top-10 but answer/citation/refusal still fails.</li></ul>
+<h2 id="11-tracking-board">11. Tracking board</h2>
+<div class="table-wrap"><table>
+<tr><th>ID</th><th>Work item</th><th>Owner</th><th>Status</th><th>Evidence</th></tr>
+<tr><td>P6.6-01</td><td>Freeze baseline and create output directory</td><td>Codex</td><td>Todo</td><td><code>responses.baseline-check.jsonl</code>, baseline eval</td></tr>
+<tr><td>P6.6-02</td><td>Audit 11 context/prompt candidates</td><td>Codex</td><td>Todo</td><td><code>context_prompt_audit.md/json</code></td></tr>
+<tr><td>P6.6-03</td><td>Implement context/support/citation fixes</td><td>Codex</td><td>Todo</td><td>code + tests</td></tr>
+<tr><td>P6.6-04</td><td>Review 7 evaluator/Gold candidates</td><td>Codex</td><td>Todo</td><td><code>evaluator_gold_review.md/yaml</code></td></tr>
+<tr><td>P6.6-05</td><td>Implement evaluator false-positive fixes or accepted artifacts</td><td>Codex</td><td>Todo</td><td>tests + review artifact</td></tr>
+<tr><td>P6.6-06</td><td>Rerun answer generation/eval full 120</td><td>Codex</td><td>Todo</td><td><code>answer_eval_report.json</code></td></tr>
+<tr><td>P6.6-07</td><td>Rerun Phase 6.5 triage</td><td>Codex</td><td>Todo</td><td><code>triage_rerun/</code></td></tr>
+<tr><td>P6.6-08</td><td>Write decision note</td><td>Codex</td><td>Todo</td><td><code>decision.md</code></td></tr>
+<tr><td>P6.6-09</td><td>Decide Phase 7 readiness</td><td>Tuan/Codex</td><td>Todo</td><td>final gate table</td></tr>
+</table></div>
+<h2 id="12-do-not-miss-checklist">12. Do-not-miss checklist</h2>
+<ul><li>[ ] Do not edit sealed Gold silently.</li><li>[ ] Do not overwrite Phase 6 or Phase 6.5 baseline outputs.</li><li>[ ] Do not promote retrieval based on subset improvement.</li><li>[ ] Do not weaken forbidden-claim evaluator globally without tests.</li><li>[ ] Do not count negated forbidden claims as hallucination if the answer clearly rejects them.</li><li>[ ] Do not cite chunks outside retrieved context.</li><li>[ ] Do not leave accepted evaluator artifacts undocumented.</li><li>[ ] Do not move to Phase 7 until Phase 6.5 is rerun after cleanup.</li></ul>
+</article></main>
+  </div>
+</body>
+</html>
