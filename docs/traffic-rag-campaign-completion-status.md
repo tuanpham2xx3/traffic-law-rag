@@ -374,12 +374,13 @@ Implemented:
 - `research/phase10_slo_monitor.py`
 - `research/phase10_rollout_controller.py`
 - `research/phase10_production_gate.py`
+- `research/phase10_canary_closeout_gate.py`
 
 Verification:
 
-- Phase 10 focused suite: `41 passed`
+- Phase 10 focused suite: `59 passed`
 - inherited Phase 7-9 regression: `52 passed`
-- full repository suite: `262 passed`
+- full repository suite: `283 passed`
 - local shadow SLO: `pass`
 - source-verification fault response: `rollback`
 - latency fault response: `pause`

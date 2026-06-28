@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from research.phase10_rollout_controller import (
@@ -74,3 +76,21 @@ def test_controller_rejects_corrupted_or_mismatched_history(tmp_path):
 
     with pytest.raises(ValueError, match="fingerprint mismatch"):
         RolloutController(config_fingerprint="different", events_path=events)
+
+
+def test_controller_rejects_tampered_state_chain_or_operator(tmp_path):
+    events = tmp_path / "events.jsonl"
+    controller = RolloutController(config_fingerprint="abc123", actor="operator-a", events_path=events)
+    controller.promote(checks_passed=True, observation_complete=True)
+    controller.promote(checks_passed=True, observation_complete=True)
+
+    rows = [json.loads(line) for line in events.read_text(encoding="utf-8").splitlines()]
+    rows[1]["previous_state"] = "planned"
+    events.write_text("\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="state chain"):
+        RolloutController(config_fingerprint="abc123", actor="operator-a", events_path=events)
+
+    rows[1]["previous_state"] = rows[0]["state"]
+    events.write_text("\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="operator mismatch"):
+        RolloutController(config_fingerprint="abc123", actor="operator-b", events_path=events)

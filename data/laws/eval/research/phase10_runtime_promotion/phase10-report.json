@@ -11,14 +11,14 @@
       "local"
     ],
     "environment": "local",
-    "fingerprint": "7177ec3a6257d320fccf46e8b140b0359dde32d40f5c91c3be1fc036a9415992",
+    "fingerprint": "f4eeacd562747d2dbbce8b0f02406e0a45101405e9d39e37d734f18aec7169c2",
     "kill_switch": false,
     "minimum_eligible_requests": 100,
     "observation_minutes": 30,
     "quota_utilization_limit": 0.8,
     "rollback_retriever": "bm25_safe_router",
     "rollback_timeout_seconds": 300,
-    "router_variant": "no_router",
+    "router_variant": "rule_router",
     "slos": {
       "availability_min": 0.995,
       "error_rate_control_tolerance": 0.005,
@@ -38,7 +38,7 @@
     ]
   },
   "controller": {
-    "config_fingerprint": "7177ec3a6257d320fccf46e8b140b0359dde32d40f5c91c3be1fc036a9415992",
+    "config_fingerprint": "f4eeacd562747d2dbbce8b0f02406e0a45101405e9d39e37d734f18aec7169c2",
     "event_count": 2,
     "paused_from": null,
     "state": "shadow_passed",
@@ -64,7 +64,7 @@
   },
   "git": {
     "branch": "master",
-    "commit": "a91b5745928a875451945ad6daebe796adb488ab",
+    "commit": "8f3aeaae0c41d7ff3203c747de1a4ab2b59c6ddf",
     "dirty": true
   },
   "owner_approved_100_percent": false,
@@ -85,7 +85,7 @@
   "rollback_rehearsal": {
     "candidate_before": "routed_intent_rerank",
     "controller_state": "rolled_back",
-    "duration_ms": 1.879099989309907,
+    "duration_ms": 5.242499988526106,
     "ok": true,
     "retriever_after": "bm25_safe_router",
     "timeout_ms": 300000
@@ -114,7 +114,7 @@
       "metrics_age_seconds": 0.0,
       "metrics_fresh": true,
       "missing_safety_metrics": [],
-      "newest_metric_timestamp": "2026-06-28T04:58:12.586077+00:00",
+      "newest_metric_timestamp": "2026-06-28T09:03:57.373647+00:00",
       "p50_latency_ms": 103.0,
       "p95_latency_ms": 106.0,
       "p99_latency_ms": 106.0,

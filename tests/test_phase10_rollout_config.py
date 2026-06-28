@@ -15,6 +15,7 @@ def test_default_config_is_safe_and_has_stable_fingerprint():
     payload = config.to_dict()
 
     assert config.rollback_retriever == "bm25_safe_router"
+    assert config.router_variant == "rule_router"
     assert config.traffic_ladder == (0, 1, 5, 10, 25, 50, 100)
     assert len(config.fingerprint) == 64
     assert payload["fingerprint"] == config.fingerprint
@@ -98,3 +99,22 @@ def test_rollout_config_is_frozen():
         config.config_version = "changed"
 
     assert isinstance(config, Phase10RolloutConfig)
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), -0.01, True])
+def test_config_rejects_invalid_cost_budget(value):
+    values = default_rollout_config().to_dict(include_fingerprint=False)
+    values["cost_per_request_limit"] = value
+
+    with pytest.raises(ValueError, match="cost limit"):
+        rollout_config_from_dict(values)
+
+
+@pytest.mark.parametrize("field", ["observation_minutes", "minimum_eligible_requests", "rollback_timeout_seconds"])
+@pytest.mark.parametrize("value", [True, 1.5])
+def test_config_rejects_non_integer_window_request_and_rollback_limits(field, value):
+    values = default_rollout_config().to_dict(include_fingerprint=False)
+    values[field] = value
+
+    with pytest.raises(ValueError):
+        rollout_config_from_dict(values)

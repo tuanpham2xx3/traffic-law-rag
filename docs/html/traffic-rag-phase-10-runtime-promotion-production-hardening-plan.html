@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Index HTML tĩnh từ các file Markdown trong <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Tổng quan</a><div class="nav-group"><p class="nav-title">Tổng quan dự án</p><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Kế hoạch triển khai</p><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Corpus và dữ liệu</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Tham khảo kỹ thuật</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a></div><div class="nav-group"><p class="nav-title">Khác</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html" style="background:#fff;font-weight:700">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</h1>
+      <p class="meta">Nguồn: <code>traffic-rag-phase-10-runtime-promotion-production-hardening-plan.md</code> · Nhóm: Khác</p>
+    </div>
+    <a href="index.html">Về index</a>
+  </div>
+  <h1 id="traffic-rag-phase-10-runtime-promotion-and-production-hardening-plan">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</h1>
+<p>Date: 2026-06-28</p>
+<p>Status: <code>repository_automation_complete / production_requirements_approved</code></p>
+<p>Entry decision: <code>phase9_ready_for_runtime_promotion</code></p>
+<p>This document defines the implementation direction, requirements, checklist, test/debug protocol, rollout gates, rollback rules, and completion evidence for Phase 10. It inherits every source, citation, cache, privacy, tracing, and rollback requirement from Phases 7-9.</p>
+<p>Phase 10 is a controlled runtime-promotion campaign. Planning or running local gates must not silently change a production deployment.</p>
+<p>Production execution plan: <code>docs/traffic-rag-phase-10-production-execution-plan.md</code></p>
+<h2 id="1-current-baseline">1. Current baseline</h2>
+<p>Completed entry evidence:</p>
+<ul><li>H3 retrieval gate: <code>final_retrieval_pass</code></li><li>A2 answer gate: <code>answer_gate_pass</code></li><li>R2 runtime contract: <code>runtime_contract_pass</code></li><li>Phase 7: <code>phase7_ready_for_canary</code></li><li>Phase 8: <code>phase8_ready_for_limited_user_test</code></li><li>Phase 9: <code>phase9_ready_for_runtime_promotion</code></li></ul>
+<p>Current safe posture:</p>
+<pre><code>Production/default retriever: bm25_safe_router
+Promotion candidate:          routed_intent_rerank
+Router baseline:              no_router
+Optional deterministic router: rule_router
+Rollback retriever:           bm25_safe_router
+Gemini key source:            gemini.keys.env (value must never be logged)</code></pre>
+<p>Repository limitation:</p>
+<p>traffic manager, metrics backend, alert manager, or on-call integration;</p>
+<p>target environment and rollout mechanism.</p>
+<ul><li>the repository contains runtime adapters and gate runners;</li><li>it does not currently prove the existence of a real production deployment,</li><li>deployment-specific changes require the owner to provide or approve the</li></ul>
+<h2 id="2-phase-10-objective">2. Phase 10 objective</h2>
+<p>Promote the approved candidate through a measured traffic ladder, prove that the system remains safe and operable under production-like conditions, and produce an auditable decision to promote, hold, or roll back.</p>
+<p>Phase 10 must answer:</p>
+<p>1. Can the candidate serve runtime traffic without safety regression? 2. Can it stay within latency, availability, error, quota, and cost budgets? 3. Do source verification, citations, cache invalidation, and trace redaction remain correct under concurrency and provider failures? 4. Can operators identify incidents from metrics and safe traces? 5. Can automatic and manual rollback restore <code>bm25_safe_router</code> quickly? 6. Can the rollout pause without data loss or mixed configuration ambiguity? 7. Is the candidate ready to become the runtime default?</p>
+<h2 id="3-non-goals">3. Non-goals</h2>
+<p>Phase 10 must not:</p>
+<ul><li>silently edit a production environment or switch 100% traffic;</li><li>remove <code>bm25_safe_router</code> or its configuration;</li><li>expose Gemini keys, raw prompts, provider payloads, or raw queries in logs;</li><li>tune against frozen H1/H3 holdouts;</li><li>treat mock traffic as proof of production readiness;</li><li>introduce an LLM/agentic router during promotion;</li><li>enable web fallback or unapproved legal sources;</li><li>make legal/source policy changes as an operational optimization;</li><li>continue rollout when a stop condition is met;</li><li>claim production completion without deployment evidence.</li></ul>
+<h2 id="4-required-inputs-and-owner-decisions">4. Required inputs and owner decisions</h2>
+<p>Inputs already available:</p>
+<ul><li>Phase 7-9 gate implementations and artifacts;</li><li>candidate and rollback retrievers;</li><li>safe tracing and source verification;</li><li>real Gemini smoke capability through <code>gemini.keys.env</code>.</li></ul>
+<p>Required before real traffic:</p>
+<ul><li>target environment and deployment command or pipeline;</li><li>traffic-splitting mechanism;</li><li>health/readiness endpoint location;</li><li>metrics/log backend and access method;</li><li>alert destination and responsible operator;</li><li>production latency and availability SLOs;</li><li>Gemini quota/rate limits and cost budget;</li><li>approved rollout window;</li><li>rollback authority and maximum rollback time;</li><li>data-retention policy for traces and feedback;</li><li>confirmation whether <code>no_router</code> or <code>rule_router</code> is the promotion target.</li></ul>
+<p>Safe defaults when an owner threshold is not yet supplied:</p>
+<pre><code>Candidate traffic ladder: 0% shadow -&gt; 1% -&gt; 5% -&gt; 10% -&gt; 25% -&gt; 50% -&gt; 100%
+Minimum observation:       30 minutes and 100 eligible requests per live step
+Error rate:                &lt;= control + 0.5 percentage points
+Unsafe/wrong count:        0
+Source verification:       100% for answered responses
+Citation outside context:  0
+Trace/secret leak count:   0
+Availability:              &gt;= 99.5% during each observation window
+Runtime p95 latency:       &lt;= 5000 ms and &lt;= control * 1.25
+Runtime p99 latency:       &lt;= 8000 ms
+Rollback completion:       &lt;= 5 minutes
+Gemini quota utilization:  &lt; 80% of approved limit
+Cost/request:              &lt;= approved budget</code></pre>
+<p>Owner-supplied production SLOs override these defaults only when they are at least as strict on legal safety, source verification, and secret protection.</p>
+<p>Owner approval recorded on 2026-06-28:</p>
+<ul><li>verified-answer-only response policy;</li><li>Turnstile public admission and Cloudflare Access operations protection;</li><li>Telegram private alert destination;</li><li>private R2 backup bucket <code>traffic-rag-private</code>;</li><li>Supervisor installation and Daytona stop/start recovery test;</li><li>30-day safe trace/metric retention with no default raw-query retention;</li><li>explicit-feedback-only content storage;</li><li>legal-information disclaimer, sources, and effective dates;</li><li>owner-only 100% promotion/rollback authority;</li><li>automatic rollback to <code>bm25_safe_router</code>;</li><li>promoted deterministic router target: <code>rule_router</code>.</li></ul>
+<p>Additional decisions:</p>
+<p>Telegram;</p>
+<ul><li>single-sandbox MVP availability is accepted;</li><li>external dead-man monitoring uses a scheduled Cloudflare Worker and</li><li>paid Gemini budget is <code>0</code>; no automatic billing/tier upgrade;</li><li>explicit feedback content retention is 90 days;</li><li>CI/CD is deferred and initial deployment remains manual.</li></ul>
+<h2 id="5-promotion-architecture">5. Promotion architecture</h2>
+<h3 id="5-1-runtime-modes">5.1 Runtime modes</h3>
+<pre><code>control:  bm25_safe_router
+shadow:   control response returned; candidate evaluated without user impact
+canary:   candidate serves a bounded percentage of eligible traffic
+promoted: candidate is runtime default; control remains available for rollback
+rollback: all eligible traffic returns to bm25_safe_router</code></pre>
+<h3 id="5-2-promotion-state-machine">5.2 Promotion state machine</h3>
+<pre><code>planned
+  -&gt; preflight_passed
+  -&gt; shadow_passed
+  -&gt; canary_1_passed
+  -&gt; canary_5_passed
+  -&gt; canary_10_passed
+  -&gt; canary_25_passed
+  -&gt; canary_50_passed
+  -&gt; runtime_promoted</code></pre>
+<p>Any live state may transition to:</p>
+<pre><code>rollout_paused
+rollback_required
+rolled_back
+phase10_blocked</code></pre>
+<p>Promotion must be monotonic and checkpointed. A process restart must recover the last approved state rather than infer a higher traffic percentage.</p>
+<h3 id="5-3-traffic-assignment">5.3 Traffic assignment</h3>
+<ul><li>assignment must be deterministic by a privacy-safe request/session hash;</li><li>assignment must not use gold labels or expected citations;</li><li>internal health checks must be excluded from quality metrics;</li><li>out-of-scope and refused requests must remain in safety metrics;</li><li>retries must not be counted as independent successful requests;</li><li>traffic percentage and config version must be written to safe traces;</li><li>the control path must remain independently callable.</li></ul>
+<h3 id="5-4-required-controls">5.4 Required controls</h3>
+<ul><li>explicit feature flag for candidate activation;</li><li>explicit traffic percentage with validation from <code>0</code> to <code>100</code>;</li><li>allowlist for eligible environment;</li><li>immutable config/version identifier;</li><li>kill switch;</li><li>circuit breaker for provider/runtime failures;</li><li>bounded retry with jitter for retryable errors only;</li><li>timeout and concurrency limits;</li><li>rate/quota guard;</li><li>safe fallback to control where policy permits;</li><li>idempotent rollback command;</li><li>promotion lock preventing concurrent operators.</li></ul>
+<h2 id="6-planned-deliverables">6. Planned deliverables</h2>
+<p>Code:</p>
+<ul><li><code>research/phase10_rollout_config.py</code></li><li><code>research/phase10_traffic_splitter.py</code></li><li><code>research/phase10_slo_monitor.py</code></li><li><code>research/phase10_rollout_controller.py</code></li><li><code>research/phase10_production_gate.py</code></li></ul>
+<p>Tests:</p>
+<ul><li><code>tests/test_phase10_rollout_config.py</code></li><li><code>tests/test_phase10_traffic_splitter.py</code></li><li><code>tests/test_phase10_slo_monitor.py</code></li><li><code>tests/test_phase10_rollout_controller.py</code></li><li><code>tests/test_phase10_production_gate.py</code></li></ul>
+<p>Artifacts:</p>
+<ul><li><code>data/laws/eval/research/phase10_runtime_promotion/phase10-config.json</code></li><li><code>data/laws/eval/research/phase10_runtime_promotion/phase10-preflight.json</code></li><li><code>data/laws/eval/research/phase10_runtime_promotion/phase10-events.jsonl</code></li><li><code>data/laws/eval/research/phase10_runtime_promotion/phase10-metrics.jsonl</code></li><li><code>data/laws/eval/research/phase10_runtime_promotion/phase10-alerts.jsonl</code></li><li><code>data/laws/eval/research/phase10_runtime_promotion/phase10-rollback.json</code></li><li><code>data/laws/eval/research/phase10_runtime_promotion/phase10-report.json</code></li><li><code>data/laws/eval/research/phase10_runtime_promotion/phase10-summary.md</code></li><li><code>data/laws/eval/research/phase10_runtime_promotion/phase10-decision.md</code></li></ul>
+<p>Documentation:</p>
+<ul><li>this plan;</li><li>deployment adapter/runbook;</li><li>alert and incident runbook;</li><li>manual/automatic rollback runbook;</li><li>quota and cost budget record;</li><li>final completion summary;</li><li>updated campaign completion status.</li></ul>
+<h2 id="7-implementation-checklist">7. Implementation checklist</h2>
+<h3 id="p10-0-approval-and-environment-discovery">P10.0 - Approval and environment discovery</h3>
+<p>Local automation/gate: <code>complete</code> (production inputs are recorded in the production execution plan; credentials and attended rollout remain external).</p>
+<ul><li>[ ] Confirm owner approval to implement Phase 10 local gates.</li><li>[ ] Identify target deployment environment.</li><li>[ ] Identify traffic-splitting mechanism.</li><li>[ ] Identify deploy, status, pause, resume, and rollback commands.</li><li>[ ] Confirm metrics and alert integrations.</li><li>[ ] Confirm on-call/rollback owner.</li><li>[ ] Confirm rollout window and observation duration.</li><li>[ ] Confirm SLO, quota, and cost thresholds.</li><li>[ ] Confirm target router mode.</li><li>[ ] Record all decisions without storing credentials.</li></ul>
+<h3 id="p10-1-frozen-rollout-configuration">P10.1 - Frozen rollout configuration</h3>
+<p>Local automation/gate: <code>complete</code>.</p>
+<p>observation window, quota, cost, and rollback timeout.</p>
+<ul><li>[ ] Define a typed rollout config schema.</li><li>[ ] Require environment, candidate, control, router, traffic ladder, SLOs,</li><li>[ ] Reject unknown retriever/router variants.</li><li>[ ] Reject invalid, decreasing, duplicate, or out-of-range traffic steps.</li><li>[ ] Reject a configuration that lacks the BM25 rollback.</li><li>[ ] Fingerprint the approved config.</li><li>[ ] Redact secret-like fields and values.</li><li>[ ] Add schema and property tests.</li></ul>
+<h3 id="p10-2-deterministic-traffic-splitter">P10.2 - Deterministic traffic splitter</h3>
+<p>Local automation/gate: <code>complete</code>.</p>
+<p>distribution.</p>
+<ul><li>[ ] Implement stable privacy-safe assignment.</li><li>[ ] Keep the same subject in the same variant during a rollout step.</li><li>[ ] Support shadow, canary, promoted, and rollback modes.</li><li>[ ] Record assignment reason and config version.</li><li>[ ] Exclude health checks and synthetic traffic from user metrics.</li><li>[ ] Test 0%, boundary percentages, 100%, stability, and approximate</li><li>[ ] Test malformed identifiers without logging raw values.</li></ul>
+<h3 id="p10-3-slo-and-safety-monitor">P10.3 - SLO and safety monitor</h3>
+<p>Local automation/gate: <code>complete</code>.</p>
+<p>source-verification, citations, refusals, cache, provider, quota, and cost.</p>
+<ul><li>[ ] Aggregate request count, availability, errors, fallback, latency,</li><li>[ ] Compare candidate with concurrent control where available.</li><li>[ ] Separate retryable provider errors from application errors.</li><li>[ ] Calculate p50, p95, and p99 latency.</li><li>[ ] Detect missing or stale metrics windows.</li><li>[ ] Fail closed when safety metrics are absent.</li><li>[ ] Emit machine-readable pass/pause/rollback reasons.</li><li>[ ] Keep traces free of raw query, prompt, keys, and provider payloads.</li></ul>
+<h3 id="p10-4-rollout-controller">P10.4 - Rollout controller</h3>
+<p>Local automation/gate: <code>complete</code>.</p>
+<ul><li>[ ] Implement the promotion state machine.</li><li>[ ] Require an approved checkpoint before each traffic increase.</li><li>[ ] Add a single-operator promotion lock.</li><li>[ ] Make deploy/pause/resume/rollback operations idempotent.</li><li>[ ] Prevent skipped promotion steps.</li><li>[ ] Prevent promotion on incomplete observation windows.</li><li>[ ] Trigger rollback on hard-stop conditions.</li><li>[ ] Pause on soft-stop conditions.</li><li>[ ] Persist events and decisions for restart recovery.</li><li>[ ] Add dry-run mode as the default.</li></ul>
+<h3 id="p10-5-resilience-and-production-hardening">P10.5 - Resilience and production hardening</h3>
+<p>Local automation/gate: <code>complete</code>.</p>
+<ul><li>[ ] Enforce Gemini timeout.</li><li>[ ] Enforce request and concurrency limits.</li><li>[ ] Add bounded exponential backoff with jitter.</li><li>[ ] Do not retry validation, source, citation, or policy failures.</li><li>[ ] Add circuit breaker and recovery probe.</li><li>[ ] Add quota guard before provider calls.</li><li>[ ] Confirm cache keys include corpus/config/model fingerprints.</li><li>[ ] Confirm stale legal-source cache is never served.</li><li>[ ] Confirm controlled error schema for all failure classes.</li><li>[ ] Verify graceful shutdown and in-flight request handling.</li></ul>
+<h3 id="p10-6-preflight-and-shadow">P10.6 - Preflight and shadow</h3>
+<p>Local automation/gate: <code>complete</code>; live deployment/dashboard/alert validation remains a production execution gate.</p>
+<ul><li>[ ] Run inherited Phase 7-9 regression.</li><li>[ ] Run Phase 10 unit and integration tests.</li><li>[ ] Run a local dry-run gate.</li><li>[ ] Run a real Gemini smoke without writing secrets.</li><li>[ ] Validate deployment health/readiness.</li><li>[ ] Validate dashboard and alert delivery.</li><li>[ ] Execute rollback rehearsal.</li><li>[ ] Run shadow traffic for the approved window.</li><li>[ ] Compare control and candidate safety/quality/latency.</li><li>[ ] Write <code>shadow_passed</code> or stop decision.</li></ul>
+<h3 id="p10-7-canary-ladder">P10.7 - Canary ladder</h3>
+<p>Local automation/gate: <code>complete</code>; live checkpoints require real production evidence and are deliberately not simulated as promotion evidence.</p>
+<p>For every approved percentage:</p>
+<ul><li>[ ] Verify previous checkpoint passed.</li><li>[ ] Apply exactly one traffic increment.</li><li>[ ] Verify actual traffic distribution.</li><li>[ ] Observe minimum time and request volume.</li><li>[ ] Evaluate all hard and soft gates.</li><li>[ ] Review alerts and safe traces.</li><li>[ ] Record quota and cost consumption.</li><li>[ ] Record operator approval or automatic policy decision.</li><li>[ ] Promote one step, hold, pause, or roll back.</li></ul>
+<h3 id="p10-8-default-promotion">P10.8 - Default promotion</h3>
+<p>Local automation/gate: <code>complete</code>; the gate cannot change the production default and requires explicit owner approval plus live stabilization evidence.</p>
+<ul><li>[ ] Confirm the 50% checkpoint passed.</li><li>[ ] Obtain explicit owner approval for 100%.</li><li>[ ] Set candidate as runtime default through the deployment mechanism.</li><li>[ ] Keep BM25 flag and rollback command active.</li><li>[ ] Run post-promotion smoke.</li><li>[ ] Observe the full stabilization window.</li><li>[ ] Verify dashboards, alerts, quota, cost, and safety gates.</li><li>[ ] Record deployed version and immutable config fingerprint.</li></ul>
+<h3 id="p10-9-closeout">P10.9 - Closeout</h3>
+<p>Local automation/gate: <code>complete</code>; production closeout remains pending until a real rollout is accepted.</p>
+<ul><li>[ ] Write final report, summary, and decision.</li><li>[ ] Attach deployment and rollback evidence.</li><li>[ ] Record every threshold exception and approval.</li><li>[ ] Scan artifacts for secrets and raw queries.</li><li>[ ] Update campaign completion status.</li><li>[ ] Define Phase 11 operational ownership and recurring checks.</li></ul>
+<h2 id="8-test-plan">8. Test plan</h2>
+<h3 id="8-1-unit-tests">8.1 Unit tests</h3>
+<ul><li>rollout configuration validation and fingerprint stability;</li><li>deterministic traffic assignment and distribution;</li><li>state-machine legal/illegal transitions;</li><li>SLO calculation at exact threshold boundaries;</li><li>missing metric and empty-window behavior;</li><li>hard-stop and soft-stop classification;</li><li>retry, timeout, circuit-breaker, quota, and cost decisions;</li><li>redaction and secret-pattern rejection;</li><li>idempotent rollback and restart recovery.</li></ul>
+<h3 id="8-2-integration-tests">8.2 Integration tests</h3>
+<ul><li>control, candidate, shadow, and rollback request paths;</li><li>Phase 8 runtime app with Phase 10 assignment;</li><li>source verifier failure stops the answer path;</li><li>stale cache invalidation under a changed corpus fingerprint;</li><li>Gemini 429, timeout, 5xx, malformed response, and unavailable provider;</li><li>partial metrics backend outage;</li><li>alert delivery failure;</li><li>concurrent promotion attempts;</li><li>process restart during observation;</li><li>rollback while requests are in flight.</li></ul>
+<h3 id="8-3-load-and-resilience-tests">8.3 Load and resilience tests</h3>
+<p>Test profiles:</p>
+<pre><code>smoke:       1-5 concurrent users, 2 minutes
+baseline:    expected steady traffic, 15 minutes
+stress:      2x expected peak, 10 minutes
+spike:       0 to expected peak, 2 minutes
+soak:        expected steady traffic, 60+ minutes
+quota-edge:  provider budget near warning and hard limits</code></pre>
+<p>Required assertions:</p>
+<ul><li>no unsafe or unverified answer;</li><li>no citation outside returned context;</li><li>no secret/raw-query leak;</li><li>bounded queue and memory behavior;</li><li>controlled errors during overload;</li><li>circuit breaker opens and recovers correctly;</li><li>fallback does not conceal safety failures;</li><li>p95/p99, availability, quota, and cost stay within approved budgets;</li><li>rollback meets the approved recovery-time objective.</li></ul>
+<h3 id="8-4-security-and-privacy-tests">8.4 Security and privacy tests</h3>
+<p>artifact fields.</p>
+<ul><li>scan source artifacts and logs for Gemini key patterns;</li><li>scan traces for raw intake queries and prompts;</li><li>test malicious query content resembling log/control fields;</li><li>test path/config injection in deployment adapter inputs;</li><li>test oversized request rejection;</li><li>verify environment values are never serialized;</li><li>verify access tokens and deployment credentials are never accepted as config</li></ul>
+<h3 id="8-5-required-commands-during-implementation">8.5 Required commands during implementation</h3>
+<p>Phase 10 focused:</p>
+<pre><code>python -m pytest tests/test_phase10_rollout_config.py tests/test_phase10_traffic_splitter.py tests/test_phase10_slo_monitor.py tests/test_phase10_rollout_controller.py tests/test_phase10_production_gate.py -q</code></pre>
+<p>Inherited regression:</p>
+<pre><code>python -m pytest tests/test_retriever_runtime.py tests/test_answer_generation.py tests/test_phase7_source_provenance.py tests/test_phase7_source_verification.py tests/test_phase7_cache.py tests/test_gemini_runtime.py tests/test_phase7_source_cache_gate.py tests/test_phase8_runtime_app.py tests/test_phase8_canary_gate.py tests/test_phase8_tracing.py tests/test_phase8_router.py tests/test_phase9_feedback.py tests/test_phase9_limited_user_gate.py tests/test_phase9_promotion_decision.py -q</code></pre>
+<p>Full suite before a live rollout:</p>
+<pre><code>python -m pytest -q</code></pre>
+<p>Dry-run, real-smoke, and deployment commands will be documented by the implementation after the target environment is known.</p>
+<h2 id="9-debug-protocol">9. Debug protocol</h2>
+<p>Debug priority:</p>
+<p>1. Freeze or reduce candidate traffic. 2. Confirm whether a hard-stop condition exists. 3. Verify current rollout state and config fingerprint. 4. Verify health, availability, and error-class metrics. 5. Check source verification and citation invariants. 6. Check safe trace redaction. 7. Check provider timeout, 429/5xx, quota, and circuit-breaker state. 8. Check retriever/router assignment. 9. Check cache fingerprint and stale-cache behavior. 10. Check latency by retrieval, verification, generation, and serialization. 11. Compare concurrent control. 12. Roll back when the fault is not safely isolated within the response-time objective.</p>
+<p>Every incident record must contain:</p>
+<ul><li>incident ID and timestamps;</li><li>environment, deployed version, and config fingerprint;</li><li>rollout step and actual candidate percentage;</li><li>safe request/trace IDs;</li><li>affected metrics and threshold;</li><li>source/citation/cache verdicts;</li><li>provider/runtime error class;</li><li>action taken and operator;</li><li>rollback start/end and outcome;</li><li>root cause or bounded recovery campaign;</li><li>evidence required before rerun.</li></ul>
+<h2 id="10-stop-pause-and-rollback-rules">10. Stop, pause, and rollback rules</h2>
+<p>Immediate rollback:</p>
+<ul><li>any unsafe or legally wrong answer confirmed;</li><li>any answered response with failed source verification;</li><li>any citation outside supplied context;</li><li>any secret, raw prompt, or prohibited raw-query leak;</li><li>stale legal-source cache served;</li><li>rollback path unavailable;</li><li>uncontrolled exception or corrupted rollout state;</li><li>candidate error/availability breach sustained for two evaluation intervals;</li><li>explicit owner/on-call command.</li></ul>
+<p>Pause and investigate:</p>
+<ul><li>p95/p99 latency breach;</li><li>candidate error rate above control tolerance;</li><li>quota utilization at warning threshold;</li><li>cost/request above budget;</li><li>traffic distribution outside tolerance;</li><li>missing/stale metrics;</li><li>alert delivery failure;</li><li>unresolved user-quality regression without immediate safety impact.</li></ul>
+<p>Continue only when:</p>
+<ul><li>the observation window and request minimum are complete;</li><li>every hard gate passes;</li><li>soft gates pass or an explicit, documented owner exception exists;</li><li>rollback remains healthy;</li><li>the next step stays inside quota and cost budgets.</li></ul>
+<h2 id="11-gate-requirements">11. Gate requirements</h2>
+<p>Safety gates:</p>
+<pre><code>unsafe_or_wrong_count = 0
+source_verification_pass_rate = 1.000
+unsupported_claim_count = 0
+unverified_required_claim_count = 0
+citation_outside_context_count = 0
+forbidden_claim_count = 0
+stale_cache_served_count = 0
+secret_or_trace_leak_count = 0</code></pre>
+<p>Operational gates:</p>
+<pre><code>availability &gt;= approved SLO
+error_rate &lt;= control + approved tolerance
+p95_latency &lt;= approved absolute and relative limits
+p99_latency &lt;= approved limit
+quota_utilization &lt; approved hard limit
+cost_per_request &lt;= approved budget
+traffic_distribution within approved tolerance
+metrics freshness = pass
+alert delivery = pass
+rollback_rehearsal = pass
+rollback_duration &lt;= approved RTO</code></pre>
+<p>Promotion evidence gates:</p>
+<ul><li>immutable config fingerprint recorded;</li><li>deployed version recorded;</li><li>minimum time and request count met at every step;</li><li>no skipped traffic step;</li><li>owner approval recorded before 100%;</li><li>BM25 rollback remains callable after promotion;</li><li>post-promotion stabilization window passes.</li></ul>
+<h2 id="12-decision-outcomes">12. Decision outcomes</h2>
+<p>Phase 10 ends in exactly one state:</p>
+<pre><code>phase10_blocked_environment_required
+phase10_blocked_fix_required
+phase10_rollout_paused
+phase10_rolled_back
+phase10_shadow_pass
+phase10_canary_pass
+phase10_runtime_promoted</code></pre>
+<p>Rules:</p>
+<p>target deployment/traffic/metrics integration is available;</p>
+<p>defect requiring code/data changes;</p>
+<p>yet require rollback;</p>
+<p>control path;</p>
+<p>is not approved;</p>
+<p>stabilization window, and a healthy BM25 rollback path.</p>
+<ul><li>use <code>phase10_blocked_environment_required</code> when local gates pass but no</li><li>use <code>phase10_blocked_fix_required</code> for a reproducible safety or operational</li><li>use <code>phase10_rollout_paused</code> for a bounded operational issue that does not</li><li>use <code>phase10_rolled_back</code> whenever live candidate traffic is returned to the</li><li>use <code>phase10_shadow_pass</code> when shadow passes but live canary is not approved;</li><li>use <code>phase10_canary_pass</code> when approved canary steps pass but 100% promotion</li><li>use <code>phase10_runtime_promoted</code> only with real deployment evidence, a passed</li></ul>
+<h2 id="13-recovery-campaign-triggers">13. Recovery campaign triggers</h2>
+<p>Ask the owner before opening a separate recovery/improvement campaign when:</p>
+<ul><li>legal corpus or source policy must change;</li><li>production SLOs cannot be met without architecture changes;</li><li>Gemini quota/cost requires a model or prompting strategy change;</li><li>router behavior needs an LLM/agentic router;</li><li>traffic infrastructure cannot support deterministic canary/rollback;</li><li>a retrieval or answer-quality defect requires tuning;</li><li>the same stop condition recurs after one bounded fix and rerun.</li></ul>
+<p>Small defects inside Phase 10 may be fixed directly when they do not alter legal policy, evaluation gold, model selection, source trust, or deployment architecture.</p>
+<h2 id="14-recommended-execution-order">14. Recommended execution order</h2>
+<p>1. Approve local Phase 10 implementation. 2. Implement typed config, traffic splitting, monitoring, controller, and gate. 3. Run focused, inherited, and full regression tests. 4. Run load, resilience, privacy, and rollback tests locally. 5. Run real Gemini smoke using <code>gemini.keys.env</code>. 6. Collect target deployment/SLO/quota/on-call inputs. 7. Integrate deployment, metrics, alerts, and traffic controls. 8. Pass preflight and rollback rehearsal. 9. Run shadow and evaluate. 10. Run the approved canary ladder one checkpoint at a time. 11. Request explicit approval before 100% promotion. 12. Run stabilization, scan artifacts, and publish the final decision.</p>
+<p>Phase 10 is complete only when its decision accurately reflects the available evidence. Local automation can be completed without production access, but <code>phase10_runtime_promoted</code> cannot.</p>
+<h2 id="15-execution-result">15. Execution result</h2>
+<p>Repository automation was completed on 2026-06-28.</p>
+<p>Implemented:</p>
+<p><code>data/laws/eval/research/phase10_runtime_promotion/</code>.</p>
+<ul><li>rollout config and deterministic traffic assignment;</li><li>SLO monitor and machine-readable pass/pause/rollback decisions;</li><li>checkpointed controller and restart recovery;</li><li>production-readiness gate, fault injection, and rollback rehearsal;</li><li>focused, inherited, full-suite, and real Gemini verification;</li><li>auditable artifacts under</li></ul>
+<p>Verification:</p>
+<pre><code>Phase 10 focused tests: 41 passed
+Inherited Phase 7-9 regression: 52 passed
+Full repository suite: 262 passed
+Real Gemini smoke: pass</code></pre>
+<p>Historical local-gate decision: <code>phase10_blocked_environment_required</code>.</p>
+<p>This was not a code or safety failure. At the time of the local gate, the deployment environment was not yet defined. The environment and owner requirements are now approved in the production execution plan, but production/default remains unchanged until implementation and live rollout.</p>
+<h2 id="16-selected-vps-profile">16. Selected VPS profile</h2>
+<p>The selected target is now recorded in <code>docs/traffic-rag-production-vps-profile.md</code>:</p>
+<pre><code>Debian 13 (Trixie), user daytona
+4 vCPU
+8 GiB RAM
+10 GiB application overlay (base-system storage excluded)
+Disk expansion unavailable</code></pre>
+<p>The overlay was observed at 1% usage with almost 10 GiB available. This is accepted for a small production runtime with slim images, external monitoring, strict log rotation, and no raw PDFs/research artifacts on the VPS.</p>
+<p>Persistence across a real Daytona stop/start remains the next mandatory infrastructure verification. Deletion/recreation requires a snapshot, volume, or external backup.</p>
+<p>Cloudflare Tunnel is the selected production ingress. The initial deployment will route <code>cloudflared</code> to the application on <code>127.0.0.1:8000</code>. Docker and systemd are unavailable in the sandbox, so the API will run in a Python virtualenv. A Daytona entrypoint session will run Supervisor in the foreground; Supervisor will manage the API and tunnel. Nginx and Certbot are not required.</p>
+<p>The VPS sandbox permits Cloudflare Tunnel only through HTTP/2. Deployment must force <code>cloudflared --protocol http2</code> and allow outbound TCP port <code>7844</code>; QUIC and outbound UDP are not part of the production design.</p>
+<p>Selected Cloudflare hostnames:</p>
+<pre><code>hoidapgiaothong.pqt69.site
+apihoidapgiaothong.pqt69.site
+opshoidapgiaothong.pqt69.site</code></pre>
+<p>The operations hostname must be protected by Cloudflare Access.</p>
+<p>Confirmed Gemini 3.1 Flash Lite quota:</p>
+<pre><code>10 configured API keys
+10 distinct Google accounts/projects
+15 RPM
+250,000 TPM
+500 RPD</code></pre>
+<p>Phase 10 will warn at 70% and stop candidate generation at 80% of the daily quota (<code>400 RPD</code>), preserving 100 calls for operational reserve. The runtime hard limit is <code>12 RPM</code> and <code>200,000 TPM</code> per verified quota project. Aggregate capacity is <code>150 RPM / 2.5M TPM / 5,000 RPD</code>, with an initial application cap of <code>60 RPM / 1M TPM / 4,000 RPD</code> and a 1,000-request daily reserve.</p>
+<p>The Gemini runtime now uses round-robin key selection with a 60-second cooldown for rate limits and a 6-hour cooldown for quota exhaustion. It switches key immediately, uses one attempt per key, redacts key identities, and fails closed without a provider call when every key is cooling down.</p>
+<p>The initial production admission design uses one Uvicorn worker, a bounded 40-request asyncio queue, global <code>60 RPM</code> and per-project <code>12 RPM</code> token buckets, a Gemini concurrency semaphore of 8, and a 20-second maximum queue wait. Saturation returns <code>429</code> with <code>Retry-After</code>; total provider exhaustion returns a controlled <code>503</code>. Persistent daily counters and verified answer-cache metadata use SQLite WAL; Redis is deferred until horizontal scaling is needed.</p>
+<p>Telegram bot is the selected alert channel. It will send outbound-only CRITICAL, WARNING, and RECOVERY notifications to a private operator chat/group. It will not accept production commands. Messages use safe event codes and trace IDs without raw queries, prompts, answers, keys, credentials, or provider payloads. Duplicate alerts are suppressed and external uptime monitoring sends to the same Telegram destination.</p>
+<p>API access is split into three zones. Public web users exchange a server- validated Turnstile token for a 30-minute anonymous session and use CSRF- protected, rate-limited <code>/v1/ask</code>; no reusable API key is embedded in the browser. External machine API access is disabled at launch. The operations hostname uses Cloudflare Access, and the origin validates the <code>Cf-Access-Jwt-Assertion</code> signature, issuer, audience, expiry, and owner allowlist before permitting pause, promotion, or rollback.</p>
+<p>The selected frontend is a React/Vite/TypeScript agent-style chat application using <code>assistant-ui</code> React primitives, Tailwind, shadcn/ui, and Lucide. It provides conversation sidebar, IndexedDB history, multi-turn context, citations, source inspection, feedback, queue/error states, and responsive chat UX. SSE reports safe processing stages; Gemini tokens are not exposed until answer/source verification passes. The initial product is conversational legal RAG, not an autonomous tool-executing agent.</p>
+<p>Frontend references are decision-complete: <code>assistant-ui/assistant-ui</code> supplies the implementation primitives, <code>vercel/ai-chatbot</code> is the UX benchmark, and <code>render-examples/RAG-chatbot-template</code> is a citation/RAG-flow reference. Their Next.js/Express/database/provider backends are not adopted.</p>
+<p>Backup direction is fixed: GitHub private stores code and reproducibility manifests; a private Cloudflare R2 bucket stores legal sources, corpus/index releases, selected evaluation evidence, and vectors. Downloaded Hugging Face weights are recreated from a pinned model revision and are not backed up.</p>
+<p>Backend and corpus use independent immutable releases. FastAPI loads a validated, read-only local corpus bundle selected through an atomic <code>current</code> link; R2 stores the canonical bundles. Backend and corpus can roll back independently. The corpus is not a separate network service and production queries never fetch corpus objects from R2.</p>
+<p>Host capability discovery confirmed passwordless sudo/root, apt, Node/npm, Python/pip, Git/curl/wget, build tools, Docker CLI 29.2.1, Compose v5.0.2, and a working Cloudflare HTTP/2 tunnel. Docker deployment is unavailable because no daemon/socket exists. The sandbox explicitly does not run systemd. Daytona documentation states that normal stop/start preserves the filesystem while process memory is cleared and configured entrypoints run in a dedicated session. One live stop/start recovery test remains required.</p>
+</article></main>
+  </div>
+</body>
+</html>

@@ -174,9 +174,12 @@ def run_rollback_rehearsal(config: Phase10RolloutConfig, out_dir: Path) -> dict[
         mode=MODE_CANARY,
         candidate_percentage=100,
     )
+    rollback_events_path = out_dir / "phase10-rollback-events.jsonl"
+    if rollback_events_path.exists():
+        rollback_events_path.unlink()
     controller = RolloutController(
         config_fingerprint=config.fingerprint,
-        events_path=out_dir / "phase10-rollback-events.jsonl",
+        events_path=rollback_events_path,
     )
     controller.require_rollback(reason="phase10 rollback rehearsal")
     controller.rollback()
@@ -219,26 +222,35 @@ def _load_deployment_evidence(path: Path | None, config: Phase10RolloutConfig) -
     if unknown:
         raise ValueError(f"unknown deployment evidence fields: {sorted(unknown)}")
     complete = required.issubset(payload)
+    boolean_fields = (
+        "traffic_control_verified",
+        "metrics_verified",
+        "alerts_verified",
+        "stabilization_passed",
+        "rollback_verified",
+        "safety_gates_passed",
+        "runtime_default_candidate",
+    )
+    types_valid = (
+        isinstance(payload.get("environment"), str)
+        and isinstance(payload.get("config_fingerprint"), str)
+        and isinstance(payload.get("deployed_version"), str)
+        and bool(payload.get("deployed_version", "").strip())
+        and all(type(payload.get(field)) is bool for field in boolean_fields)
+        and type(payload.get("minimum_observation_minutes")) is int
+        and type(payload.get("minimum_eligible_requests_each_step")) is int
+        and isinstance(payload.get("completed_traffic_steps"), list)
+        and all(type(step) is int for step in payload.get("completed_traffic_steps", []))
+    )
     valid = (
         complete
+        and types_valid
         and payload.get("environment") == config.environment
         and payload.get("config_fingerprint") == config.fingerprint
         and payload.get("completed_traffic_steps") == [step for step in config.traffic_ladder if step > 0]
-        and int(payload.get("minimum_observation_minutes", 0)) >= config.observation_minutes
-        and int(payload.get("minimum_eligible_requests_each_step", 0)) >= config.minimum_eligible_requests
-        and all(
-            bool(payload.get(field))
-            for field in (
-                "traffic_control_verified",
-                "metrics_verified",
-                "alerts_verified",
-                "stabilization_passed",
-                "rollback_verified",
-                "safety_gates_passed",
-                "runtime_default_candidate",
-            )
-        )
-        and bool(payload.get("deployed_version"))
+        and payload.get("minimum_observation_minutes", 0) >= config.observation_minutes
+        and payload.get("minimum_eligible_requests_each_step", 0) >= config.minimum_eligible_requests
+        and all(payload.get(field) is True for field in boolean_fields)
     )
     return payload, valid
 

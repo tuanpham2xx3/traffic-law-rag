@@ -253,6 +253,9 @@ Documentation:
 
 ### P10.0 - Approval and environment discovery
 
+Local automation/gate: `complete` (production inputs are recorded in the
+production execution plan; credentials and attended rollout remain external).
+
 - [ ] Confirm owner approval to implement Phase 10 local gates.
 - [ ] Identify target deployment environment.
 - [ ] Identify traffic-splitting mechanism.
@@ -266,6 +269,8 @@ Documentation:
 
 ### P10.1 - Frozen rollout configuration
 
+Local automation/gate: `complete`.
+
 - [ ] Define a typed rollout config schema.
 - [ ] Require environment, candidate, control, router, traffic ladder, SLOs,
   observation window, quota, cost, and rollback timeout.
@@ -278,6 +283,8 @@ Documentation:
 
 ### P10.2 - Deterministic traffic splitter
 
+Local automation/gate: `complete`.
+
 - [ ] Implement stable privacy-safe assignment.
 - [ ] Keep the same subject in the same variant during a rollout step.
 - [ ] Support shadow, canary, promoted, and rollback modes.
@@ -288,6 +295,8 @@ Documentation:
 - [ ] Test malformed identifiers without logging raw values.
 
 ### P10.3 - SLO and safety monitor
+
+Local automation/gate: `complete`.
 
 - [ ] Aggregate request count, availability, errors, fallback, latency,
   source-verification, citations, refusals, cache, provider, quota, and cost.
@@ -300,6 +309,8 @@ Documentation:
 - [ ] Keep traces free of raw query, prompt, keys, and provider payloads.
 
 ### P10.4 - Rollout controller
+
+Local automation/gate: `complete`.
 
 - [ ] Implement the promotion state machine.
 - [ ] Require an approved checkpoint before each traffic increase.
@@ -314,6 +325,8 @@ Documentation:
 
 ### P10.5 - Resilience and production hardening
 
+Local automation/gate: `complete`.
+
 - [ ] Enforce Gemini timeout.
 - [ ] Enforce request and concurrency limits.
 - [ ] Add bounded exponential backoff with jitter.
@@ -327,6 +340,9 @@ Documentation:
 
 ### P10.6 - Preflight and shadow
 
+Local automation/gate: `complete`; live deployment/dashboard/alert validation
+remains a production execution gate.
+
 - [ ] Run inherited Phase 7-9 regression.
 - [ ] Run Phase 10 unit and integration tests.
 - [ ] Run a local dry-run gate.
@@ -339,6 +355,9 @@ Documentation:
 - [ ] Write `shadow_passed` or stop decision.
 
 ### P10.7 - Canary ladder
+
+Local automation/gate: `complete`; live checkpoints require real production
+evidence and are deliberately not simulated as promotion evidence.
 
 For every approved percentage:
 
@@ -354,6 +373,9 @@ For every approved percentage:
 
 ### P10.8 - Default promotion
 
+Local automation/gate: `complete`; the gate cannot change the production
+default and requires explicit owner approval plus live stabilization evidence.
+
 - [ ] Confirm the 50% checkpoint passed.
 - [ ] Obtain explicit owner approval for 100%.
 - [ ] Set candidate as runtime default through the deployment mechanism.
@@ -364,6 +386,9 @@ For every approved percentage:
 - [ ] Record deployed version and immutable config fingerprint.
 
 ### P10.9 - Closeout
+
+Local automation/gate: `complete`; production closeout remains pending until a
+real rollout is accepted.
 
 - [ ] Write final report, summary, and decision.
 - [ ] Attach deployment and rollback evidence.

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from dataclasses import asdict, dataclass, fields
 from pathlib import Path
@@ -51,10 +52,11 @@ class Phase10SLOConfig:
     def __post_init__(self) -> None:
         for name in ("availability_min", "error_rate_control_tolerance", "source_verification_min"):
             value = getattr(self, name)
-            if not 0.0 <= value <= 1.0:
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0.0 <= value <= 1.0:
                 raise ValueError(f"{name} must be between 0 and 1")
         for name in ("p95_latency_ms_max", "p95_control_ratio_max", "p99_latency_ms_max"):
-            if getattr(self, name) <= 0:
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
                 raise ValueError(f"{name} must be greater than zero")
 
 
@@ -95,12 +97,30 @@ class Phase10RolloutConfig:
         if self.router_variant not in SUPPORTED_ROUTERS:
             raise ValueError("unsupported router_variant")
         _validate_ladder(self.traffic_ladder)
-        if self.observation_minutes <= 0 or self.minimum_eligible_requests <= 0:
+        if (
+            isinstance(self.observation_minutes, bool)
+            or not isinstance(self.observation_minutes, int)
+            or isinstance(self.minimum_eligible_requests, bool)
+            or not isinstance(self.minimum_eligible_requests, int)
+            or self.observation_minutes <= 0
+            or self.minimum_eligible_requests <= 0
+        ):
             raise ValueError("observation window and request minimum must be greater than zero")
         if not 0.0 < self.quota_utilization_limit < 1.0:
             raise ValueError("quota_utilization_limit must be between 0 and 1")
-        if self.cost_per_request_limit <= 0 or self.rollback_timeout_seconds <= 0:
-            raise ValueError("cost and rollback limits must be greater than zero")
+        if (
+            isinstance(self.cost_per_request_limit, bool)
+            or not isinstance(self.cost_per_request_limit, (int, float))
+            or not math.isfinite(self.cost_per_request_limit)
+            or self.cost_per_request_limit < 0
+        ):
+            raise ValueError("cost limit must be a finite non-negative number")
+        if (
+            isinstance(self.rollback_timeout_seconds, bool)
+            or not isinstance(self.rollback_timeout_seconds, int)
+            or self.rollback_timeout_seconds <= 0
+        ):
+            raise ValueError("rollback timeout must be a positive integer")
         _ensure_safe_payload(asdict(self))
 
     @property
@@ -237,12 +257,13 @@ def default_rollout_config(
         candidate_retriever=RETRIEVER_ROUTED_INTENT_RERANK,
         control_retriever=RETRIEVER_BM25_SAFE_ROUTER,
         rollback_retriever=RETRIEVER_BM25_SAFE_ROUTER,
-        router_variant=ROUTER_NO_ROUTER,
+        router_variant=ROUTER_RULE_ROUTER,
         traffic_ladder=DEFAULT_TRAFFIC_LADDER,
         slos=Phase10SLOConfig(),
         observation_minutes=30,
         minimum_eligible_requests=100,
         quota_utilization_limit=0.8,
+        # Local dry-run sentinel; production must freeze the approved owner budget.
         cost_per_request_limit=1.0,
         rollback_timeout_seconds=300,
         config_version=config_version,

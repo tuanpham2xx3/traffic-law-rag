@@ -1,6 +1,9 @@
 import json
 
-from research.phase10_production_gate import main
+from argparse import Namespace
+
+from research.phase10_production_gate import build_report, main
+from research.phase10_rollout_config import default_rollout_config
 
 
 def test_phase10_gate_completes_local_automation_and_requires_environment(tmp_path):
@@ -65,3 +68,69 @@ def test_phase10_artifacts_do_not_contain_raw_subject_or_secret_fields(tmp_path)
     assert "local-shadow-subject" not in combined
     assert "GEMINI_API_KEYS" not in combined
     assert '"raw_query"' not in combined
+
+
+def test_phase10_gate_refreshes_stale_rollback_rehearsal_log(tmp_path):
+    out_dir = tmp_path / "phase10"
+    out_dir.mkdir()
+    (out_dir / "phase10-rollback-events.jsonl").write_text(
+        json.dumps(
+            {
+                "sequence": 1,
+                "occurred_at": "2026-06-28T00:00:00+00:00",
+                "previous_state": "planned",
+                "state": "rollback_required",
+                "action": "rollback_required",
+                "actor": "phase10-gate",
+                "reason": "stale historical rehearsal",
+                "config_fingerprint": "old-fingerprint",
+                "traffic_percent": 0,
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    assert main(["--out-dir", str(out_dir)]) == 0
+
+    report = json.loads((out_dir / "phase10-report.json").read_text(encoding="utf-8"))
+    assert report["preflight"]["rollback_rehearsal_pass"] is True
+
+
+def test_phase10_gate_rejects_truthy_strings_in_deployment_evidence(tmp_path):
+    config = default_rollout_config()
+    evidence = tmp_path / "evidence.json"
+    evidence.write_text(
+        json.dumps(
+            {
+                "environment": config.environment,
+                "config_fingerprint": config.fingerprint,
+                "deployed_version": "release-1",
+                "traffic_control_verified": "true",
+                "metrics_verified": True,
+                "alerts_verified": True,
+                "stabilization_passed": True,
+                "rollback_verified": True,
+                "completed_traffic_steps": [step for step in config.traffic_ladder if step > 0],
+                "minimum_observation_minutes": config.observation_minutes,
+                "minimum_eligible_requests_each_step": config.minimum_eligible_requests,
+                "safety_gates_passed": True,
+                "runtime_default_candidate": True,
+            }
+        ),
+        encoding="utf-8",
+    )
+    args = Namespace(
+        config=None,
+        out_dir=tmp_path / "phase10",
+        deployment_evidence=evidence,
+        owner_approved=True,
+        real_gemini_smoke=False,
+        gemini_env=tmp_path / "unused.env",
+        model_id="unused",
+    )
+
+    report = build_report(args)
+
+    assert report["deployment_evidence_valid"] is False
+    assert report["decision"] == "phase10_blocked_environment_required"

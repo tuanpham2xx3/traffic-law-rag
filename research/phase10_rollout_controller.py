@@ -167,13 +167,27 @@ class RolloutController:
 
     def _load(self, path: Path) -> None:
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        previous_state = PLANNED
+        previous_traffic = 0
         for expected, row in enumerate(rows, start=1):
             event = RolloutEvent(**row)
             if event.sequence != expected:
                 raise ValueError("rollout event sequence is corrupted")
             if event.config_fingerprint != self.config_fingerprint:
                 raise ValueError("rollout config fingerprint mismatch")
+            if event.actor != self.actor:
+                raise ValueError("rollout operator mismatch")
+            if event.previous_state != previous_state:
+                raise ValueError("rollout event state chain is corrupted")
+            if event.traffic_percent < 0 or event.traffic_percent > 100:
+                raise ValueError("rollout event traffic percent is invalid")
+            if event.action in {"pause", "rollback_required"} and event.traffic_percent != previous_traffic:
+                raise ValueError("rollout event traffic chain is corrupted")
+            if event.action == "rollback" and event.traffic_percent != 0:
+                raise ValueError("rollout rollback traffic must be zero")
             self.events.append(event)
+            previous_state = event.state
+            previous_traffic = event.traffic_percent
         if self.events:
             latest = self.events[-1]
             self.state = latest.state

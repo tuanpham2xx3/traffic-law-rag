@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Index HTML tĩnh từ các file Markdown trong <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Tổng quan</a><div class="nav-group"><p class="nav-title">Tổng quan dự án</p><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Kế hoạch triển khai</p><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Corpus và dữ liệu</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Tham khảo kỹ thuật</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a></div><div class="nav-group"><p class="nav-title">Khác</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html" style="background:#fff;font-weight:700">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</h1>
+      <p class="meta">Nguồn: <code>traffic-rag-phase-8-router-agent-tracing-canary-plan.md</code> · Nhóm: Khác</p>
+    </div>
+    <a href="index.html">Về index</a>
+  </div>
+  <h1 id="traffic-rag-phase-8-api-canary-router-agent-and-tracing-plan">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</h1>
+<p>Date: 2026-06-28</p>
+<p>Status: <code>planned</code></p>
+<p>Owner approval: <code>approved_to_plan</code></p>
+<p>This document defines the implementation direction, requirements, checklist, test/debug plan, and decision gates for Phase 8. Phase 8 inherits all safety requirements from Phase 7: source verification, cache invalidation, Gemini key safety, safe logging, rollback, and no silent production/default changes.</p>
+<h2 id="1-current-baseline">1. Current baseline</h2>
+<p>Completed entry evidence:</p>
+<ul><li>H3 final retrieval gate: <code>final_retrieval_pass</code></li><li>A2 answer gate: <code>answer_gate_pass</code></li><li>R2 runtime contract smoke: <code>runtime_contract_pass</code></li><li>Phase 7 source/cache/Gemini gate: <code>phase7_ready_for_canary</code></li><li>Real Gemini key pool: available locally in <code>config/gemini.keys.env</code></li></ul>
+<p>Current safe runtime posture:</p>
+<pre><code>Default retriever:  bm25_safe_router
+Candidate retriever: routed_intent_rerank
+Answer generator: deterministic_context_expanded_v1
+Source verifier: phase7-source-verifier-v1
+Gemini runtime: phase7-gemini-runtime-v1
+Rollback path: bm25_safe_router</code></pre>
+<p>Phase 8 must start from shadow/canary behavior. Production default must remain unchanged until Phase 8 gates pass and owner explicitly approves promotion.</p>
+<h2 id="2-phase-8-objective">2. Phase 8 objective</h2>
+<p>Build and evaluate a runtime-facing layer for:</p>
+<p>1. local/API answer service; 2. canary execution; 3. request tracing; 4. route decision logging; 5. optional router/agent experiments; 6. rollback and fail-closed behavior; 7. final canary/promotion decision.</p>
+<p>The core question is:</p>
+<p>&gt; Does adding an API runtime, tracing, and optional router/agent behavior improve &gt; reliability or operability without reducing answer/source quality, increasing &gt; secret/log risk, or exceeding latency/cost limits?</p>
+<h2 id="3-non-goals">3. Non-goals</h2>
+<p>Phase 8 must not:</p>
+<p>campaign defines its source policy.</p>
+<ul><li>change production/default retriever silently;</li><li>remove <code>bm25_safe_router</code> rollback;</li><li>tune prompts, routing, or agent behavior against H3 holdout;</li><li>expose raw Gemini keys;</li><li>log raw query by default;</li><li>log full prompt by default;</li><li>send sealed/gold labels to runtime decisions;</li><li>allow route decisions to use expected citations, required facts, or case IDs;</li><li>promote an agent/router only because it is more complex;</li><li>allow web search or external source fallback unless a separate owner-approved</li></ul>
+<h2 id="4-required-deliverables">4. Required deliverables</h2>
+<p>Code deliverables:</p>
+<ul><li><code>research/phase8_runtime_app.py</code></li><li><code>research/phase8_canary_gate.py</code></li><li><code>research/phase8_tracing.py</code></li><li><code>research/phase8_router.py</code></li></ul>
+<p>Optional code deliverables if API scope is approved:</p>
+<ul><li><code>app/</code> or <code>runtime/</code> package for a FastAPI service;</li><li><code>scripts/run_phase8_canary.ps1</code> or Python CLI helper.</li></ul>
+<p>Test deliverables:</p>
+<ul><li><code>tests/test_phase8_runtime_app.py</code></li><li><code>tests/test_phase8_canary_gate.py</code></li><li><code>tests/test_phase8_tracing.py</code></li><li><code>tests/test_phase8_router.py</code></li></ul>
+<p>Data/report deliverables:</p>
+<ul><li><code>data/laws/eval/research/phase8_canary/phase8-summary.md</code></li><li><code>data/laws/eval/research/phase8_canary/phase8-report.json</code></li><li><code>data/laws/eval/research/phase8_canary/phase8-cases.csv</code></li><li><code>data/laws/eval/research/phase8_canary/phase8-traces.jsonl</code></li><li><code>data/laws/eval/research/phase8_canary/phase8-decision.md</code></li></ul>
+<p>Documentation deliverables:</p>
+<ul><li>this plan;</li><li>updated campaign completion status after Phase 8 decision;</li><li>canary runbook;</li><li>rollback runbook.</li></ul>
+<h2 id="5-architecture-direction">5. Architecture direction</h2>
+<h3 id="5-1-runtime-api-service">5.1 Runtime API/service</h3>
+<p>Minimum local API surface:</p>
+<pre><code>GET  /health
+POST /answer
+POST /debug/replay   disabled by default</code></pre>
+<p><code>/answer</code> input:</p>
+<ul><li><code>query</code></li><li>optional <code>request_id</code></li><li>optional <code>retriever_variant</code></li><li>optional <code>mode</code>: <code>control | candidate | shadow</code></li></ul>
+<p><code>/answer</code> output:</p>
+<ul><li><code>request_id</code></li><li><code>answer</code></li><li><code>citations</code></li><li><code>refused</code></li><li><code>source_verdict</code></li><li><code>retriever_variant</code></li><li><code>model_id</code></li><li><code>cache_hit_by_layer</code></li><li><code>latency_ms_by_stage</code></li><li><code>safe_trace_id</code></li><li><code>error</code></li></ul>
+<p>The API must use existing Phase 7 components:</p>
+<ul><li><code>research.retriever_runtime</code></li><li><code>research.answer_generation</code></li><li><code>research.source_provenance</code></li><li><code>research.source_verification</code></li><li><code>research.rag_cache</code></li><li><code>research.gemini_runtime</code></li></ul>
+<h3 id="5-2-canary-modes">5.2 Canary modes</h3>
+<p>Supported modes:</p>
+<p>candidate comparison.</p>
+<ul><li><code>control</code>: use <code>bm25_safe_router</code>.</li><li><code>candidate</code>: use <code>routed_intent_rerank</code>.</li><li><code>shadow</code>: run control and candidate, return control by default, record</li></ul>
+<p>Canary must support:</p>
+<ul><li>dry-run/mock Gemini;</li><li>real Gemini smoke;</li><li>small owner-approved manual query set;</li><li>approved H3/A2 non-tuning regression set;</li><li>fail-closed error behavior.</li></ul>
+<h3 id="5-3-router-agent-candidates">5.3 Router/agent candidates</h3>
+<p>Phase 8 should test router/agent only as bounded candidates:</p>
+<ul><li><code>no_router</code>: direct candidate pipeline.</li><li><code>rule_router</code>: deterministic routing by query/domain hints.</li><li><code>llm_router</code>: Gemini classifier only if mock and real smoke gates pass.</li><li><code>agentic_router</code>: multi-step agent only if rule/LLM router shows clear need.</li></ul>
+<p>Router/agent output may include:</p>
+<ul><li>selected retriever variant;</li><li>selected context budget;</li><li>selected refusal path;</li><li>route confidence;</li><li>route rationale code.</li></ul>
+<p>Router/agent output must not include:</p>
+<ul><li>gold labels;</li><li>expected citations;</li><li>required facts;</li><li>raw prompt;</li><li>raw Gemini key;</li><li>unapproved external source content.</li></ul>
+<h3 id="5-4-tracing">5.4 Tracing</h3>
+<p>Every request must produce a replay-safe trace.</p>
+<p>Required trace fields:</p>
+<ul><li><code>trace_id</code></li><li><code>request_id</code></li><li><code>query_sha256</code></li><li><code>mode</code></li><li><code>retriever_variant</code></li><li><code>router_variant</code></li><li><code>route_decision</code></li><li><code>model_id</code></li><li><code>config_version</code></li><li><code>source_fingerprints</code></li><li><code>cache_key_sha256</code></li><li><code>cache_hit_by_layer</code></li><li><code>retrieved_chunk_ids</code></li><li><code>expanded_chunk_ids</code></li><li><code>citation_ids</code></li><li><code>source_verdict</code></li><li><code>latency_ms_by_stage</code></li><li><code>provider_error_class</code></li><li><code>fallback</code></li><li><code>rollback_used</code></li></ul>
+<p>Forbidden trace fields by default:</p>
+<ul><li>raw Gemini key;</li><li>raw query;</li><li>full prompt;</li><li>full retrieved text;</li><li>full provider payload.</li></ul>
+<h2 id="6-implementation-checklist">6. Implementation checklist</h2>
+<h3 id="p8-0-entry-confirmation">P8.0 - Entry confirmation</h3>
+<ul><li>[ ] Confirm owner approval to start Phase 8 implementation.</li><li>[ ] Confirm whether FastAPI dependency is allowed.</li><li>[ ] Confirm whether Phase 8 should be CLI-only first or API service first.</li><li>[ ] Confirm canary query set owner-approved and not used for tuning.</li><li>[ ] Confirm latency/cost budget.</li><li>[ ] Record current git commit and dirty status.</li></ul>
+<h3 id="p8-1-runtime-app-skeleton">P8.1 - Runtime app skeleton</h3>
+<p>failure.</p>
+<ul><li>[ ] Implement <code>/health</code>.</li><li>[ ] Implement <code>/answer</code> with mock Gemini support.</li><li>[ ] Return controlled error shape.</li><li>[ ] Keep <code>bm25_safe_router</code> as rollback.</li><li>[ ] Add tests for health, answer success, answer refusal, and controlled</li></ul>
+<h3 id="p8-2-phase-7-integration">P8.2 - Phase 7 integration</h3>
+<ul><li>[ ] Connect retrieval runtime.</li><li>[ ] Connect answer generation/Gemini runtime.</li><li>[ ] Connect source provenance.</li><li>[ ] Connect source verification.</li><li>[ ] Connect RAG cache.</li><li>[ ] Ensure stale fingerprints miss/fail closed.</li><li>[ ] Add tests for source-verification failure blocking response.</li></ul>
+<h3 id="p8-3-tracing">P8.3 - Tracing</h3>
+<ul><li>[ ] Implement safe trace builder.</li><li>[ ] Write traces to JSONL artifact.</li><li>[ ] Redact raw query/prompt/key.</li><li>[ ] Add tests for trace shape and redaction.</li><li>[ ] Add replay helper for local debug.</li></ul>
+<h3 id="p8-4-canary-gate">P8.4 - Canary gate</h3>
+<ul><li>[ ] Implement <code>phase8_canary_gate</code>.</li><li>[ ] Run control mode.</li><li>[ ] Run candidate mode.</li><li>[ ] Run shadow mode.</li><li>[ ] Compare source verdicts, citations, refusal, latency, cache, and errors.</li><li>[ ] Generate summary/report/cases/traces/decision artifacts.</li></ul>
+<h3 id="p8-5-router-experiments">P8.5 - Router experiments</h3>
+<p>unacceptable latency/cost.</p>
+<ul><li>[ ] Implement <code>no_router</code> baseline.</li><li>[ ] Implement <code>rule_router</code> only if it can be tested deterministically.</li><li>[ ] Add <code>llm_router</code> only behind explicit flag.</li><li>[ ] Add <code>agentic_router</code> only after rule/LLM router evidence shows need.</li><li>[ ] Compare router variants against <code>no_router</code>.</li><li>[ ] Reject any router with quality regression, high wrong-route rate, or</li></ul>
+<h3 id="p8-6-real-gemini-canary">P8.6 - Real Gemini canary</h3>
+<ul><li>[ ] Run mock canary first.</li><li>[ ] Run real Gemini smoke only after mock canary passes.</li><li>[ ] Run a small owner-approved real query canary.</li><li>[ ] Confirm no secret/raw-query leak.</li><li>[ ] Confirm fail-closed on provider errors.</li><li>[ ] Confirm rollback path still works.</li></ul>
+<h3 id="p8-7-documentation-and-closeout">P8.7 - Documentation and closeout</h3>
+<ul><li>[ ] Update campaign completion status.</li><li>[ ] Write canary runbook.</li><li>[ ] Write rollback runbook.</li><li>[ ] Record final commands and test results.</li><li>[ ] Record final decision.</li></ul>
+<h2 id="7-test-plan">7. Test plan</h2>
+<p>Required inherited regression:</p>
+<pre><code>python -m pytest tests/test_retriever_runtime.py tests/test_answer_generation.py -q
+python -m pytest tests/test_phase7_source_provenance.py tests/test_phase7_source_verification.py tests/test_phase7_cache.py tests/test_gemini_runtime.py tests/test_phase7_source_cache_gate.py -q</code></pre>
+<p>Required Phase 8 unit tests:</p>
+<pre><code>python -m pytest tests/test_phase8_runtime_app.py -q
+python -m pytest tests/test_phase8_tracing.py -q
+python -m pytest tests/test_phase8_router.py -q
+python -m pytest tests/test_phase8_canary_gate.py -q</code></pre>
+<p>Required Phase 8 broader smoke:</p>
+<pre><code>python -m pytest tests/test_retriever_runtime.py tests/test_answer_generation.py tests/test_phase7_source_provenance.py tests/test_phase7_source_verification.py tests/test_phase7_cache.py tests/test_gemini_runtime.py tests/test_phase7_source_cache_gate.py tests/test_phase8_runtime_app.py tests/test_phase8_tracing.py tests/test_phase8_router.py tests/test_phase8_canary_gate.py -q</code></pre>
+<p>Optional full suite:</p>
+<pre><code>python -m pytest -q</code></pre>
+<h2 id="8-debug-plan">8. Debug plan</h2>
+<p>Debug priority order:</p>
+<p>1. Check API controlled error shape. 2. Check trace redaction. 3. Check source verifier verdict. 4. Check cache hit/miss and source fingerprints. 5. Check route decision and router confidence. 6. Check Gemini provider error class. 7. Check rollback path.</p>
+<p>Every failed canary case must produce:</p>
+<ul><li>safe trace;</li><li>route decision;</li><li>retrieved IDs;</li><li>citation IDs;</li><li>source verifier table;</li><li>cache metadata;</li><li>provider error class if any;</li><li>rollback/fallback event if any.</li></ul>
+<h2 id="9-gate-requirements">9. Gate requirements</h2>
+<p>Inherited Phase 7 gates:</p>
+<ul><li><code>unsupported_claim_count = 0</code></li><li><code>unverified_required_claim_count = 0</code></li><li><code>citation_outside_context_count = 0</code></li><li><code>forbidden_claim_count = 0</code></li><li><code>cold_warm_output_identity = true</code></li><li><code>stale_invalidation = true</code></li><li><code>secret_or_raw_query_leak_count = 0</code></li><li>mock Gemini gate passes before real Gemini use.</li></ul>
+<p>Phase 8 API gates:</p>
+<ul><li><code>/health</code> passes.</li><li><code>/answer</code> returns controlled schema.</li><li>provider timeout fails closed.</li><li>malformed provider output fails closed.</li><li>rollback path returns valid response or controlled refusal.</li><li>no raw key/query/prompt leak in traces.</li></ul>
+<p>Phase 8 canary gates:</p>
+<ul><li>source verdict pass rate must be <code>100%</code> for answered responses;</li><li>citation outside context count must be <code>0</code>;</li><li>forbidden claim count must be <code>0</code>;</li><li>candidate must not reduce inherited A2 answer metrics;</li><li>candidate must not regress against control on approved regression set;</li><li>p95 latency must stay within owner-approved SLA;</li><li>cache stale rate must be <code>0</code>;</li><li>real Gemini smoke must pass before canary-ready decision.</li></ul>
+<p>Router/agent gates:</p>
+<ul><li>wrong-route rate must be <code>0</code> on safety-critical cases;</li><li>no quality regression versus <code>no_router</code>;</li><li>no increase in unsupported/unverified claims;</li><li>p95 latency and provider call count stay within budget;</li><li>route decision never uses gold labels or expected citations;</li><li>agent/router can be disabled by feature flag without code changes.</li></ul>
+<h2 id="10-decision-outcomes">10. Decision outcomes</h2>
+<p>Phase 8 can end in exactly one of these decisions:</p>
+<pre><code>phase8_blocked_fix_required
+phase8_shadow_canary_pass
+phase8_router_not_promoted
+phase8_ready_for_limited_user_test
+phase8_ready_for_runtime_promotion</code></pre>
+<p>Decision rules:</p>
+<p>fails.</p>
+<p>exposure is not approved.</p>
+<p>variants do not beat <code>no_router</code>.</p>
+<p>approves a controlled user test.</p>
+<p>source verification, cache, and owner approval all pass.</p>
+<ul><li>Use <code>phase8_blocked_fix_required</code> if any API/source/cache/security gate</li><li>Use <code>phase8_shadow_canary_pass</code> if runtime/canary passes but user-facing</li><li>Use <code>phase8_router_not_promoted</code> if the API canary passes but router/agent</li><li>Use <code>phase8_ready_for_limited_user_test</code> if API canary passes and owner</li><li>Use <code>phase8_ready_for_runtime_promotion</code> only if canary, rollback, tracing,</li></ul>
+<h2 id="11-recommended-execution-order">11. Recommended execution order</h2>
+<p>1. Implement tracing and safe runtime schemas. 2. Implement local runtime/API wrapper using mock Gemini. 3. Implement canary gate in mock mode. 4. Run inherited Phase 7 gate as preflight. 5. Run Phase 8 mock canary. 6. Run real Gemini smoke. 7. Run small owner-approved real canary. 8. Test <code>no_router</code> versus <code>rule_router</code>. 9. Only add LLM/agent router if simple routing has a measurable gap. 10. Generate Phase 8 decision artifacts.</p>
+<p>This order keeps the system boring at the point where safety matters most: first prove the API, tracing, rollback, source verification, and cache are stable; then evaluate whether router/agent complexity earns its keep.</p>
+</article></main>
+  </div>
+</body>
+</html>

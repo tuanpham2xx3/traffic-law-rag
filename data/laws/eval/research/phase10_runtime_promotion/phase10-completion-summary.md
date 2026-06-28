@@ -16,15 +16,16 @@ Final decision: `phase10_blocked_environment_required`
 - local shadow gate with 100 eligible synthetic metric records;
 - source-verification and latency fault injection;
 - deployment-evidence validation;
+- fail-closed per-checkpoint canary, promotion, and closeout evidence validation;
 - safe artifact generation and redaction scan;
 - real Gemini smoke using `config/gemini.keys.env`.
 
 ## Test evidence
 
 ```text
-Phase 10 focused suite: 41 passed
+Phase 10 focused suite: 59 passed
 Inherited Phase 7-9 regression: 52 passed
-Full repository suite: 262 passed
+Full repository suite: 283 passed
 ```
 
 ## Gate evidence
@@ -37,6 +38,13 @@ Full repository suite: 262 passed
 - real Gemini smoke: `pass`;
 - artifact redaction scan: `pass`;
 - production/default changed: `false`.
+
+## P10.0-P10.9 local automation status
+
+All ten local automation/gate groups are complete. The final audit additionally
+closed schema validation, rollout-history integrity, strict deployment-evidence
+typing, and detailed canary/default-promotion/closeout evidence gaps. These
+validators are fail-closed and do not mutate a deployment.
 
 ## Remaining external requirement
 

@@ -8,14 +8,14 @@
     "local"
   ],
   "environment": "local",
-  "fingerprint": "7177ec3a6257d320fccf46e8b140b0359dde32d40f5c91c3be1fc036a9415992",
+  "fingerprint": "f4eeacd562747d2dbbce8b0f02406e0a45101405e9d39e37d734f18aec7169c2",
   "kill_switch": false,
   "minimum_eligible_requests": 100,
   "observation_minutes": 30,
   "quota_utilization_limit": 0.8,
   "rollback_retriever": "bm25_safe_router",
   "rollback_timeout_seconds": 300,
-  "router_variant": "no_router",
+  "router_variant": "rule_router",
   "slos": {
     "availability_min": 0.995,
     "error_rate_control_tolerance": 0.005,
