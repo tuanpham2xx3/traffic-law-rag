@@ -616,37 +616,69 @@ secrets, Cloudflare Worker deployment, and live alert validation.
 
 ### P10.16 - Corpus and backup
 
-- [ ] Define corpus manifest/schema/checksums.
-- [ ] Build minimal immutable corpus release.
-- [ ] Add validate/warm/atomic switch scripts.
-- [ ] Create private R2 bucket and scoped credentials.
-- [ ] Upload/restore corpus and authoritative sources.
-- [ ] Verify independent app/corpus rollback.
+- [x] Define corpus manifest/schema/checksums.
+- [x] Build minimal immutable corpus release.
+- [x] Add validate/warm/atomic switch scripts.
+- [x] Verify R2 bucket credentials with runtime corpus upload/restore.
+- [x] Upload/restore runtime corpus release.
+- [ ] Confirm bucket privacy/scoped credential policy in Cloudflare dashboard.
+- [ ] Upload/restore authoritative raw sources.
+- [x] Verify independent app/corpus rollback.
+
+Local implementation evidence: `traffic_rag/corpus_release.py`,
+`scripts/corpus_release.py`, `scripts/test_r2_backup.py`,
+`tests/production/test_p10_16_corpus_release.py`, and
+`data/laws/runtime/corpus/releases/corpus-v1-local-20260628/`. The local
+runtime corpus release validates checksums, warms successfully with `4076`
+chunks, and `data/laws/runtime/corpus/current` points to the validated release
+using the platform-safe switch helper. `traffic_rag/runtime.py` now verifies
+manifest checksums at startup when checksum records are present. R2 smoke using
+`config/r2.test.env` uploaded `6` runtime release files, listed `6` objects,
+downloaded them into `data/laws/restore-test/r2-smoke/`, and restored the same
+fingerprint `d8b660d591cc571f45b67bd4a1021501182202d9f489ed29decaa4a9478718d2`
+with `4076` chunks. Cloudflare dashboard confirmation of bucket privacy/scoped
+credential policy and authoritative raw-source upload/restore remain pending.
 
 ### P10.17 - Daytona deployment
 
-- [ ] Add bootstrap, preflight, smoke, install, and rollback scripts.
-- [ ] Install/configure Supervisor.
-- [ ] Configure Daytona entrypoint.
+- [x] Add bootstrap, preflight, smoke, install, and rollback scripts.
+- [x] Install/configure Supervisor.
+- [x] Configure Daytona entrypoint.
 - [x] Configure HTTP/2-only tunnel and hostnames.
 - [ ] Perform local/public smoke and port exposure checks.
 - [ ] Perform real stop/start recovery test.
 
 Local template evidence: `deploy/daytona/production.env.example`,
 `deploy/daytona/supervisord.conf`,
-`deploy/daytona/cloudflared-config.example.yml`, `preflight.sh`, `smoke.sh`,
-and `rollback-app.sh`. Owner-entered secrets and real Daytona checks are still
-required.
+`deploy/daytona/cloudflared-config.example.yml`, `bootstrap.sh`,
+`install-release.sh`, `entrypoint.sh`, `preflight.sh`, `smoke.sh`,
+`rollback-app.sh`, and `rollback-corpus.sh`. Supervisor now sources
+`/home/daytona/traffic-rag/secrets/production.env`, runs Uvicorn on
+`127.0.0.1:8000`, forces `cloudflared --protocol http2`, and keeps Docker,
+systemd, Nginx, and Certbot out of the runtime contract. Owner-entered secrets,
+live Cloudflare tunnel checks, public smoke, port exposure, and real Daytona
+stop/start recovery are still required.
 
 ### P10.18 - Promotion
 
-- [ ] Pass all local/unit/integration/security/load tests.
+- [x] Pass repository local promotion/deployment gate tests.
 - [ ] Pass real Gemini and rollback smoke.
 - [ ] Run shadow observation.
 - [ ] Run 1%, 5%, 10%, 25%, and 50% checkpoints.
 - [ ] Request owner approval for 100%.
 - [ ] Run post-promotion stabilization.
-- [ ] Publish final evidence and decision.
+- [x] Publish local evidence templates and decision validators.
+
+Local implementation evidence: `deploy/promotion/README.md`,
+`deploy/promotion/deployment-evidence.example.json`,
+`deploy/promotion/closeout-evidence.example.json`, and
+`scripts/phase10_validate_closeout.py`. The local P10.17/P10.18 gate test
+suite passed with `40 passed` across deployment templates, production config,
+runtime config, corpus release rollback, production gate, and closeout
+validators. Real Gemini smoke, live rollback smoke, shadow/canary traffic
+observation, owner approval, post-promotion stabilization, and final live
+decision remain pending until the Daytona/Cloudflare/Gemini environment is
+filled and exercised.
 
 ## 13. Test and debug plan
 

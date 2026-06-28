@@ -9,6 +9,15 @@ from research.gemini_runtime import load_env_file
 from traffic_rag.config import SECRET_NAME_RE, load_production_config
 
 
+PLACEHOLDER_MARKERS = ("<", ">", "CHANGE_ME", "REPLACE_ME", "TODO")
+
+
+def _is_missing(value: str | None) -> bool:
+    if value is None or not value.strip():
+        return True
+    return any(marker in value for marker in PLACEHOLDER_MARKERS)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--env-file", type=Path, required=True)
@@ -19,19 +28,24 @@ def main(argv: list[str] | None = None) -> int:
         for name, value in env.items()
         if not (name.startswith("TRAFFIC_RAG_") and SECRET_NAME_RE.search(name))
     }
+    public_env.pop("TRAFFIC_RAG_ENV", None)
     load_production_config(public_env)
     required = (
         "GEMINI_API_KEYS",
-        "TURNSTILE_SECRET",
-        "CLOUDFLARE_ACCESS_OWNER_EMAIL",
-        "CLOUDFLARE_ACCESS_ISS",
-        "CLOUDFLARE_ACCESS_AUD",
+        "TRAFFIC_RAG_SESSION_SECRET",
+        "TRAFFIC_RAG_TURNSTILE_SECRET",
+        "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL",
+        "TRAFFIC_RAG_CF_ACCESS_ISSUER",
+        "TRAFFIC_RAG_CF_ACCESS_AUDIENCE",
         "TELEGRAM_BOT_TOKEN",
         "TELEGRAM_ALERT_CHAT_ID",
     )
-    missing = [name for name in required if not env.get(name)]
+    missing = [name for name in required if _is_missing(env.get(name))]
     if missing:
         raise SystemExit(f"missing required production values: {', '.join(missing)}")
+    production_env = dict(env)
+    production_env["TRAFFIC_RAG_ENV"] = "production"
+    load_production_config(production_env)
     return 0
 
 

@@ -97,11 +97,11 @@ class ProductionConfig:
     frontend_dist: Path = Path("frontend/dist")
     session_cookie_name: str = "__Host-traffic_rag_session"
     session_lifetime_seconds: int = 1800
-    session_signing_secret_env: str = "TRAFFIC_RAG_SESSION_SIGNING_SECRET"
-    turnstile_secret_env: str = "TURNSTILE_SECRET"
-    access_audience_env: str = "CLOUDFLARE_ACCESS_AUD"
-    access_issuer_env: str = "CLOUDFLARE_ACCESS_ISS"
-    access_owner_email_env: str = "CLOUDFLARE_ACCESS_OWNER_EMAIL"
+    session_signing_secret_env: str = "TRAFFIC_RAG_SESSION_SECRET"
+    turnstile_secret_env: str = "TRAFFIC_RAG_TURNSTILE_SECRET"
+    access_audience_env: str = "TRAFFIC_RAG_CF_ACCESS_AUDIENCE"
+    access_issuer_env: str = "TRAFFIC_RAG_CF_ACCESS_ISSUER"
+    access_owner_email_env: str = "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL"
     queue_capacity: int = 40
     max_queue_wait_seconds: int = 20
     gemini_concurrency: int = 8

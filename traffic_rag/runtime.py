@@ -15,6 +15,7 @@ from research.phase8_router import route_query
 from research.retriever_runtime import RuntimeRetriever, RuntimeRetrieverConfig
 from research.source_verification import VERIFIER_VERSION, verify_sources
 
+from traffic_rag.corpus_release import sha256_file
 from traffic_rag.config import ProductionConfig
 
 
@@ -341,6 +342,19 @@ def load_corpus_manifest(corpus_dir: Path, supported_versions: tuple[str, ...]) 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if str(manifest.get("schema_version") or "") not in supported_versions:
         raise ValueError("unsupported corpus schema version")
+    required = manifest.get("required_files") or []
+    if not isinstance(required, list) or not all(isinstance(item, str) for item in required):
+        raise ValueError("invalid corpus required_files")
+    for name in required:
+        if not (corpus_dir / name).is_file():
+            raise ValueError(f"missing required corpus file: {name}")
+    records = manifest.get("files")
+    if isinstance(records, list):
+        by_path = {str(item.get("path")): item for item in records if isinstance(item, dict)}
+        for name in required:
+            expected = str((by_path.get(name) or {}).get("sha256") or "")
+            if expected and sha256_file(corpus_dir / name) != expected:
+                raise ValueError(f"corpus checksum mismatch: {name}")
     return manifest
 
 
