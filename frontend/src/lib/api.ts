@@ -16,6 +16,8 @@ const EVENT_TYPES: RequestStage[] = [
   'refused',
   'failed',
 ]
+const POLL_INTERVAL_MS = 1200
+const POLL_TIMEOUT_MS = 45000
 
 export class ApiRequestError extends Error {
   readonly status: number
@@ -108,6 +110,44 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }>, r
   return { requestId: payload.request_id, eventUrl: payload.event_url }
 }
 
+export async function getRequestStatus(requestId: string): Promise<AnswerPayload> {
+  if (MOCK_API || requestId.startsWith('mock-')) return mockAnswer()
+
+  const response = await fetch(`${API_BASE}/v1/requests/${encodeURIComponent(requestId)}`, {
+    method: 'GET',
+    credentials: 'include',
+  })
+
+  if (!response.ok) {
+    throw new ApiRequestError(response.status, classifyStatus(response.status), `Request status failed (${response.status})`)
+  }
+
+  return (await response.json()) as AnswerPayload
+}
+
+export async function pollRequestStatus(
+  requestId: string,
+  handlers: {
+    onStage?: (stage: RequestStage) => void
+    shouldStop?: () => boolean
+  } = {},
+): Promise<AnswerPayload> {
+  const started = Date.now()
+
+  while (!handlers.shouldStop?.()) {
+    const payload = await getRequestStatus(requestId)
+    const stage = normalizeStage(payload.status)
+    if (stage) handlers.onStage?.(stage)
+    if (stage === 'completed' || stage === 'refused' || stage === 'failed') return payload
+    if (Date.now() - started > POLL_TIMEOUT_MS) {
+      throw new ApiRequestError(408, 'poll_timeout', 'Qua thoi gian cho ket qua xac minh.')
+    }
+    await delay(POLL_INTERVAL_MS)
+  }
+
+  throw new ApiRequestError(499, 'request_cancelled', 'Da dung theo doi yeu cau.')
+}
+
 export function subscribeToRequest(
   eventUrl: string,
   handlers: {
@@ -135,7 +175,7 @@ export function subscribeToRequest(
     }
   }
 
-  const events = new EventSource(`${API_BASE}${eventUrl}`, { withCredentials: true })
+  const events = new EventSource(resolveApiUrl(eventUrl), { withCredentials: true })
   for (const type of EVENT_TYPES) {
     events.addEventListener(type, (event) => {
       handlers.onStage(type)
@@ -159,16 +199,25 @@ export function subscribeToRequest(
 
 export async function submitFeedback(input: {
   requestId?: string
+  csrfToken?: string
   rating: FeedbackRating
   categories?: string[]
   comment?: string
 }): Promise<void> {
   if (MOCK_API) return
+  const headers: Record<string, string> = { 'content-type': 'application/json' }
+  if (input.csrfToken) headers['x-csrf-token'] = input.csrfToken
   const response = await fetch(`${API_BASE}/v1/feedback`, {
     method: 'POST',
     credentials: 'include',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(input),
+    headers,
+    body: JSON.stringify({
+      requestId: input.requestId,
+      request_id: input.requestId,
+      rating: input.rating,
+      categories: input.categories,
+      comment: input.comment,
+    }),
   })
   if (!response.ok) {
     throw new ApiRequestError(response.status, classifyStatus(response.status), `Feedback failed (${response.status})`)
@@ -197,6 +246,20 @@ export function normalizeCitations(payload: AnswerPayload): Citation[] {
   })
 }
 
+export function answerTextFromPayload(payload: AnswerPayload): string {
+  const failed = payload.ok === false || payload.status === 'failed'
+  const refused = payload.status === 'refused'
+  return (
+    payload.answer ||
+    payload.error?.message ||
+    (refused
+      ? 'He thong tu choi tra loi vi chua du du lieu da xac minh hoac cau hoi nam ngoai pham vi an toan.'
+      : failed
+        ? 'He thong khong the tra loi an toan cho yeu cau nay. Vui long thu lai sau.'
+        : '')
+  )
+}
+
 export function userFacingError(error: unknown): string {
   if (error instanceof ApiRequestError) {
     if (error.status === 401) return 'Phien da het han hoac chua duoc xac thuc. Tao lai phien va gui lai cau hoi.'
@@ -210,7 +273,16 @@ export function userFacingError(error: unknown): string {
 }
 
 export function apiModeLabel(): string {
-  return MOCK_API ? 'Local mock' : `API ${new URL(API_BASE).host || PUBLIC_HOST}`
+  if (MOCK_API) return 'Local mock'
+  try {
+    return `API ${new URL(API_BASE).host || PUBLIC_HOST}`
+  } catch {
+    return `API ${PUBLIC_HOST}`
+  }
+}
+
+export function isSessionExpired(session: SessionState): boolean {
+  return session.status === 'ready' && !session.mock && session.expiresAt * 1000 <= Date.now() + 30000
 }
 
 function delay(ms: number): Promise<void> {
@@ -223,6 +295,15 @@ function classifyStatus(status: number): string {
   if (status === 429) return 'queue_or_rate_limit'
   if (status === 503) return 'runtime_unavailable'
   return 'http_error'
+}
+
+function normalizeStage(status?: string): RequestStage | undefined {
+  return EVENT_TYPES.find((stage) => stage === status)
+}
+
+function resolveApiUrl(pathOrUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl
+  return `${API_BASE}${pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`}`
 }
 
 function field<T>(item: Citation, key: string): T | undefined {

@@ -17,12 +17,24 @@ import {
   ThumbsDown,
   ThumbsUp,
   Trash2,
+  X,
 } from 'lucide-react'
-import { apiModeLabel, ask, createSession, normalizeCitations, submitFeedback, subscribeToRequest, userFacingError } from './lib/api'
+import {
+  ApiRequestError,
+  answerTextFromPayload,
+  ask,
+  createSession,
+  isSessionExpired,
+  normalizeCitations,
+  pollRequestStatus,
+  submitFeedback,
+  subscribeToRequest,
+  userFacingError,
+} from './lib/api'
 import { buildBoundedContext } from './lib/context'
 import { deleteConversation, loadConversations, saveConversation } from './lib/history'
 import { makeId, titleFromQuestion } from './lib/ids'
-import { AssistantThreadRoot, assistantUiFoundation } from './lib/assistantUi'
+import { AssistantThreadRoot } from './lib/assistantUi'
 import type { AnswerPayload, ChatMessage, Citation, Conversation, FeedbackRating, RequestStage, SessionState } from './types'
 
 const STAGE_LABELS: Record<RequestStage, string> = {
@@ -62,15 +74,14 @@ function App() {
   const [session, setSession] = useState<SessionState>({ status: 'checking' })
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [activeId, setActiveId] = useState<string>('')
-  const [query, setQuery] = useState('')
   const [search, setSearch] = useState('')
   const [selectedCitation, setSelectedCitation] = useState<Citation | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sourceOpen, setSourceOpen] = useState(true)
+  const [sourceDrawerOpen, setSourceDrawerOpen] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [composer, setComposer] = useState('')
   const [renamingId, setRenamingId] = useState<string | null>(null)
-  const [feedback, setFeedback] = useState<Record<string, FeedbackRating>>({})
   const activeRequestCleanup = useRef<(() => void) | null>(null)
   const timelineRef = useRef<HTMLDivElement | null>(null)
 
@@ -156,9 +167,28 @@ function App() {
     setRenamingId(null)
   }
 
+  function refreshSession() {
+    setSession({ status: 'checking' })
+    void createSession().then(setSession)
+  }
+
+  function selectCitation(citation: Citation) {
+    setSelectedCitation(citation)
+    setSourceOpen(true)
+    if (window.matchMedia('(max-width: 1050px)').matches) setSourceDrawerOpen(true)
+  }
+
   async function sendMessage(text = composer) {
     const message = text.trim()
     if (!message || !active || session.status !== 'ready' || isSending) return
+    if (isSessionExpired(session)) {
+      setComposer(message)
+      setSession({
+        status: 'missing',
+        message: 'Phien da het han. Xac minh lai phien bao mat roi gui lai cau hoi.',
+      })
+      return
+    }
 
     setIsSending(true)
     setComposer('')
@@ -194,13 +224,34 @@ function App() {
         message,
         context: buildBoundedContext(active.messages),
       })
+      updateAssistant(active.id, assistantMessage.id, { requestId: accepted.requestId })
       activeRequestCleanup.current?.()
-      activeRequestCleanup.current = subscribeToRequest(accepted.eventUrl, {
+      let cancelled = false
+      const cleanup = subscribeToRequest(accepted.eventUrl, {
         onStage: (stage) => updateAssistant(active.id, assistantMessage.id, { stage }),
         onCompleted: (payload) => completeAssistant(active.id, assistantMessage.id, payload),
-        onError: (error) => failAssistant(active.id, assistantMessage.id, error),
+        onError: (error) => {
+          updateAssistant(active.id, assistantMessage.id, { errorClass: `${error} Dang thu polling fallback.` })
+          void pollRequestStatus(accepted.requestId, {
+            onStage: (stage) => updateAssistant(active.id, assistantMessage.id, { stage }),
+            shouldStop: () => cancelled,
+          })
+            .then((payload) => completeAssistant(active.id, assistantMessage.id, payload))
+            .catch((pollError) => failAssistant(active.id, assistantMessage.id, `${error} ${userFacingError(pollError)}`))
+        },
       })
+      activeRequestCleanup.current = () => {
+        cancelled = true
+        cleanup()
+      }
     } catch (error) {
+      if (error instanceof ApiRequestError && error.status === 401) {
+        setComposer(message)
+        setSession({
+          status: 'missing',
+          message: 'Phien da het han hoac chua duoc xac thuc. Xac minh lai de gui tiep.',
+        })
+      }
       failAssistant(active.id, assistantMessage.id, userFacingError(error))
     }
   }
@@ -216,12 +267,14 @@ function App() {
   function completeAssistant(conversationId: string, id: string, payload: AnswerPayload) {
     const citations = normalizeCitations(payload)
     const failed = payload.ok === false || payload.status === 'failed'
+    const refused = payload.status === 'refused'
     updateAssistant(conversationId, id, {
-      content: payload.answer || (failed ? 'He thong khong the tra loi an toan cho yeu cau nay.' : ''),
+      content: answerTextFromPayload(payload),
       citations,
-      traceId: payload.safe_trace_id,
+      requestId: payload.request_id,
+      traceId: payload.safe_trace_id ?? payload.request_id,
       errorClass: payload.error?.class,
-      stage: failed ? 'failed' : payload.status === 'refused' ? 'refused' : 'completed',
+      stage: failed ? 'failed' : refused ? 'refused' : 'completed',
     })
     setSelectedCitation(citations[0] ?? null)
     setIsSending(false)
@@ -245,16 +298,29 @@ function App() {
   }
 
   async function recordFeedback(message: ChatMessage, rating: FeedbackRating) {
-    setFeedback((current) => ({ ...current, [message.id]: rating }))
+    if (!active) return
+    updateAssistant(active.id, message.id, { feedbackState: 'sending' })
     try {
       await submitFeedback({
-        requestId: message.traceId,
+        requestId: message.traceId ?? message.requestId,
+        csrfToken: session.status === 'ready' ? session.csrfToken : undefined,
         rating,
         categories: rating === 'reported' ? ['user_reported_answer'] : ['accepted_answer'],
       })
+      updateAssistant(active.id, message.id, { feedbackState: rating })
     } catch (error) {
-      if (active) updateAssistant(active.id, message.id, { errorClass: userFacingError(error) })
+      updateAssistant(active.id, message.id, { feedbackState: 'failed', errorClass: userFacingError(error) })
     }
+  }
+
+  function retryAssistant(messageId: string) {
+    if (!active) return
+    const index = active.messages.findIndex((message) => message.id === messageId)
+    const previousUser = active.messages
+      .slice(0, index)
+      .reverse()
+      .find((message) => message.role === 'user')
+    if (previousUser) void sendMessage(previousUser.content)
   }
 
   const ready = session.status === 'ready'
@@ -282,6 +348,8 @@ function App() {
           <Dialog.Portal>
             <Dialog.Overlay className="drawer-overlay" />
             <Dialog.Content className="mobile-drawer" aria-label="Danh sach hoi thoai">
+              <Dialog.Title className="sr-only">Danh sach hoi thoai</Dialog.Title>
+              <Dialog.Description className="sr-only">Tim, doi ten, xoa hoac chon hoi thoai da luu tren thiet bi.</Dialog.Description>
               <SidebarContent
                 conversations={filtered}
                 activeId={activeId}
@@ -302,26 +370,23 @@ function App() {
         </Dialog.Root>
 
         <main className="workspace">
-          <header className="topbar">
-            <div className="topbar-left">
-              <IconButton label="Mo danh sach" onClick={() => setSidebarOpen(true)} className="mobile-only">
-                <Menu size={18} />
-              </IconButton>
-              <div>
-                <p className="eyebrow">Traffic RAG</p>
-                <h1>Hoi dap phap luat giao thong</h1>
-              </div>
-            </div>
-            <div className="topbar-actions">
-              <span className="mode-chip">{apiModeLabel()}</span>
-              <IconButton label="Mo nguon" onClick={() => setSourceOpen((value) => !value)}>
-                <PanelRightOpen size={18} />
-              </IconButton>
-            </div>
-          </header>
+          <div className="workspace-tools">
+            <IconButton label="Mo danh sach" onClick={() => setSidebarOpen(true)} className="mobile-only">
+              <Menu size={18} />
+            </IconButton>
+            <IconButton
+              label={sourceOpen ? 'An nguon' : 'Mo nguon'}
+              onClick={() => {
+                setSourceOpen((value) => !value)
+                if (window.matchMedia('(max-width: 1050px)').matches) setSourceDrawerOpen(true)
+              }}
+            >
+              <PanelRightOpen size={18} />
+            </IconButton>
+          </div>
 
-          <section className="session-band" aria-live="polite">
-            <SessionStatus session={session} onRetry={() => void createSession().then(setSession)} />
+          <section className="session-band" data-visible={session.status !== 'ready'} aria-live="polite">
+            <SessionStatus session={session} onRetry={refreshSession} />
             <TurnstileChallenge
               session={session}
               onToken={(token) => {
@@ -341,11 +406,10 @@ function App() {
                     <MessageBubble
                       key={message.id}
                       message={message}
-                      onCitation={setSelectedCitation}
+                      onCitation={selectCitation}
                       onCopy={() => void navigator.clipboard?.writeText(message.content)}
-                      onRetry={() => message.role === 'assistant' && query && void sendMessage(query)}
+                      onRetry={() => message.role === 'assistant' && retryAssistant(message.id)}
                       onFeedback={(rating) => void recordFeedback(message, rating)}
-                      feedback={feedback[message.id]}
                     />
                   ))
                 )}
@@ -355,7 +419,6 @@ function App() {
                 className="composer"
                 onSubmit={(event) => {
                   event.preventDefault()
-                  setQuery(composer)
                   void sendMessage()
                 }}
               >
@@ -369,7 +432,6 @@ function App() {
                   onKeyDown={(event) => {
                     if (event.key === 'Enter' && !event.shiftKey) {
                       event.preventDefault()
-                      setQuery(composer)
                       void sendMessage()
                     }
                   }}
@@ -380,12 +442,12 @@ function App() {
                 {isSending ? (
                   <button type="button" className="send-button secondary" onClick={stopRequest}>
                     <Square size={16} />
-                    Dung
+                    <span>Dung</span>
                   </button>
                 ) : (
                   <button type="submit" className="send-button" disabled={!canSend}>
                     <Send size={16} />
-                    Gui
+                    <span>Gui</span>
                   </button>
                 )}
               </form>
@@ -394,10 +456,26 @@ function App() {
               </p>
             </AssistantThreadRoot>
 
-            <aside className="source-panel" aria-label="Nguon va trich dan">
+            <aside className="source-panel" data-open={sourceOpen} aria-label="Nguon va trich dan">
               <SourcePanel citations={activeCitations} selected={selectedCitation} onSelect={setSelectedCitation} />
             </aside>
           </div>
+
+          <Dialog.Root open={sourceDrawerOpen} onOpenChange={setSourceDrawerOpen}>
+            <Dialog.Portal>
+              <Dialog.Overlay className="drawer-overlay source-drawer-overlay" />
+              <Dialog.Content className="source-drawer" aria-label="Nguon va trich dan">
+                <Dialog.Title className="sr-only">Nguon va trich dan</Dialog.Title>
+                <Dialog.Description className="sr-only">
+                  Xem van ban, dieu khoan, ngay hieu luc va trang thai xac minh cua cau tra loi.
+                </Dialog.Description>
+                <button type="button" className="drawer-close" onClick={() => setSourceDrawerOpen(false)} aria-label="Dong nguon">
+                  <X size={18} />
+                </button>
+                <SourcePanel citations={activeCitations} selected={selectedCitation} onSelect={setSelectedCitation} />
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
         </main>
       </div>
     </Tooltip.Provider>
@@ -477,7 +555,7 @@ function SidebarContent({
         <div className="brand-mark">GT</div>
         <div>
           <strong>Giao thong RAG</strong>
-          <span>Light theme P10.14</span>
+          <span>Lich su luu tren thiet bi</span>
         </div>
       </div>
       <button type="button" className="new-chat" onClick={onNew}>
@@ -523,7 +601,7 @@ function SidebarContent({
       </div>
       <div className="foundation-note">
         <ShieldCheck size={16} />
-        <span>{assistantUiFoundation.package} installed, Cloud off</span>
+        <span>Khong luu lich su hoi dap tren may chu</span>
       </div>
     </div>
   )
@@ -536,7 +614,7 @@ function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: (
       <>
         <Check size={16} />
         <span>{session.mock ? 'Phien mock local da san sang' : 'Phien bao mat da san sang'}</span>
-        <small>CSRF active, history luu trong trinh duyet</small>
+        <small>Lich su chi luu trong trinh duyet</small>
       </>
     )
   }
@@ -544,7 +622,7 @@ function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: (
     return (
       <>
         <span>{session.message}</span>
-        <button type="button" onClick={onRetry}>
+        <button type="button" className="inline-action" onClick={onRetry}>
           Thu lai
         </button>
       </>
@@ -553,7 +631,7 @@ function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: (
   return (
     <>
       <span>{session.message}</span>
-      <button type="button" onClick={onRetry}>
+      <button type="button" className="inline-action" onClick={onRetry}>
         Kiem tra lai
       </button>
     </>
@@ -568,11 +646,10 @@ function EmptyState({ onPick }: { onPick: (text: string) => Promise<void> }) {
   ]
   return (
     <div className="empty-state">
-      <p className="eyebrow">Verified-answer reveal</p>
+      <p className="eyebrow">Tra loi co nguon</p>
       <h2>Hoi mot cau, xem nguon truoc khi tin.</h2>
       <p>
-        Frontend chi hien thi cau tra loi sau khi request di qua cac trang thai truy xuat, kiem tra nguon va kiem tra
-        trich dan.
+        Cau tra loi chi hien thi sau khi he thong truy xuat va doi chieu nguon phap ly lien quan.
       </p>
       <div className="sample-grid">
         {samples.map((sample) => (
@@ -591,14 +668,12 @@ function MessageBubble({
   onCopy,
   onRetry,
   onFeedback,
-  feedback,
 }: {
   message: ChatMessage
   onCitation: (citation: Citation) => void
   onCopy: () => void
   onRetry: () => void
   onFeedback: (rating: FeedbackRating) => void
-  feedback?: FeedbackRating
 }) {
   const assistant = message.role === 'assistant'
   return (
@@ -629,15 +704,23 @@ function MessageBubble({
             <IconButton label="Thu lai" onClick={onRetry}>
               <RotateCcw size={15} />
             </IconButton>
-            <IconButton label={feedback === 'accepted' ? 'Da chap nhan' : 'Chap nhan cau tra loi'} onClick={() => onFeedback('accepted')}>
+            <IconButton
+              label={message.feedbackState === 'accepted' ? 'Da ghi nhan huu ich' : 'Danh dau huu ich'}
+              onClick={() => onFeedback('accepted')}
+            >
               <ThumbsUp size={15} />
             </IconButton>
-            <IconButton label={feedback === 'reported' ? 'Da bao cao' : 'Bao cao cau tra loi'} onClick={() => onFeedback('reported')}>
+            <IconButton
+              label={message.feedbackState === 'reported' ? 'Da gui bao cao' : 'Bao cao cau tra loi'}
+              onClick={() => onFeedback('reported')}
+            >
               <ThumbsDown size={15} />
             </IconButton>
           </>
         ) : null}
       </div>
+      {message.feedbackState === 'sending' ? <small className="feedback-note">Dang gui phan hoi...</small> : null}
+      {message.feedbackState === 'failed' ? <small className="feedback-note">Chua gui duoc phan hoi.</small> : null}
     </article>
   )
 }
@@ -677,11 +760,17 @@ function SourcePanel({
   onSelect: (citation: Citation) => void
 }) {
   const active = selected ?? citations[0]
+  const detailRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (active) detailRef.current?.focus()
+  }, [active])
+
   return (
     <div className="source-inner">
       <div className="source-header">
         <div>
-          <p className="eyebrow">Nguon</p>
+          <p className="eyebrow">Nguon chinh thuc</p>
           <h2>Trich dan va hieu luc</h2>
         </div>
         <FileText size={19} />
@@ -706,7 +795,7 @@ function SourcePanel({
             ))}
           </div>
           {active ? (
-            <div className="source-detail">
+            <div ref={detailRef} className="source-detail" tabIndex={-1}>
               <span className="state-chip">{active.verifierStatus ?? 'verified'}</span>
               <h3>{active.title ?? active.id}</h3>
               <dl>

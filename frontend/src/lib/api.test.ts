@@ -1,5 +1,11 @@
-import { describe, expect, it } from 'vitest'
-import { normalizeCitations } from './api'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { answerTextFromPayload, createSession, normalizeCitations } from './api'
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+  vi.restoreAllMocks()
+  vi.resetModules()
+})
 
 describe('normalizeCitations', () => {
   it('maps string citations into inspectable source records', () => {
@@ -13,5 +19,210 @@ describe('normalizeCitations', () => {
       provision: 'chunk-1',
       verifierStatus: 'passed',
     })
+  })
+
+  it('maps snake_case citation metadata from backend payloads', () => {
+    const citations = normalizeCitations({
+      citations: [
+        {
+          id: 'chunk-2',
+          title: 'Van ban mau',
+          provision: 'Dieu 6',
+          effective_date: '2025-01-01',
+          verifier_status: 'passed',
+        } as never,
+      ],
+    })
+
+    expect(citations[0]).toMatchObject({
+      effectiveDate: '2025-01-01',
+      verifierStatus: 'passed',
+    })
+  })
+})
+
+describe('answerTextFromPayload', () => {
+  it('uses a controlled refused fallback when no answer is present', () => {
+    expect(answerTextFromPayload({ status: 'refused' })).toContain('tu choi tra loi')
+  })
+
+  it('uses a controlled failed fallback when no answer is present', () => {
+    expect(answerTextFromPayload({ status: 'failed', ok: false })).toContain('khong the tra loi an toan')
+  })
+})
+
+describe('session and ask API', () => {
+  it('creates a mock session without secrets in local mode', async () => {
+    await expect(createSession()).resolves.toMatchObject({
+      status: 'ready',
+      csrfToken: 'mock-csrf',
+      mock: true,
+    })
+  })
+
+  it('requires Turnstile configuration in real API mode', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+
+    const { createSession: createRealSession } = await import('./api')
+    await expect(createRealSession()).resolves.toMatchObject({
+      status: 'missing',
+      message: expect.stringContaining('VITE_TURNSTILE_SITE_KEY'),
+    })
+  })
+
+  it('requires a Turnstile token before creating a real session', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'site-key')
+
+    const { createSession: createRealSession } = await import('./api')
+    await expect(createRealSession()).resolves.toMatchObject({
+      status: 'missing',
+      message: expect.stringContaining('Turnstile'),
+    })
+  })
+
+  it('sends ask requests with credentials, csrf, idempotency, and bounded context', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ request_id: 'req-1', event_url: '/v1/requests/req-1/events' }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { ask } = await import('./api')
+    await expect(
+      ask(
+        { status: 'ready', csrfToken: 'csrf-1', expiresAt: 9999999999, mock: false },
+        {
+          conversationId: 'thread-1',
+          idempotencyKey: 'msg-1',
+          message: 'question',
+          context: [{ role: 'user', content: 'previous' }],
+        },
+      ),
+    ).resolves.toEqual({ requestId: 'req-1', eventUrl: '/v1/requests/req-1/events' })
+
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/ask', {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'content-type': 'application/json',
+        'x-csrf-token': 'csrf-1',
+      },
+      body: JSON.stringify({
+        conversation_id: 'thread-1',
+        idempotency_key: 'msg-1',
+        message: 'question',
+        context: [{ role: 'user', content: 'previous' }],
+      }),
+    })
+  })
+})
+
+describe('request status, errors, and feedback API', () => {
+  it('fetches request status with credentials in real API mode', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ status: 'completed', answer: 'done' }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { getRequestStatus } = await import('./api')
+    const payload = await getRequestStatus('request 1')
+
+    expect(payload).toMatchObject({ status: 'completed', answer: 'done' })
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/requests/request%201', {
+      method: 'GET',
+      credentials: 'include',
+    })
+  })
+
+  it('polls until a terminal request status', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve({ status: 'completed', answer: 'done' }),
+      }),
+    )
+
+    const { pollRequestStatus } = await import('./api')
+    const stages: string[] = []
+    const payload = await pollRequestStatus('request-2', { onStage: (stage) => stages.push(stage) })
+
+    expect(payload.answer).toBe('done')
+    expect(stages).toEqual(['completed'])
+  })
+
+  it.each(['refused', 'failed'])('polls until terminal %s status', async (status) => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve({ status }),
+      }),
+    )
+
+    const { pollRequestStatus } = await import('./api')
+    const payload = await pollRequestStatus(`request-${status}`)
+
+    expect(payload.status).toBe(status)
+  })
+
+  it('sends feedback with optional csrf and both request id field styles', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { submitFeedback } = await import('./api')
+    await submitFeedback({
+      requestId: 'trace-1',
+      csrfToken: 'csrf-1',
+      rating: 'accepted',
+      categories: ['accepted_answer'],
+    })
+
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/feedback', {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'content-type': 'application/json',
+        'x-csrf-token': 'csrf-1',
+      },
+      body: JSON.stringify({
+        requestId: 'trace-1',
+        request_id: 'trace-1',
+        rating: 'accepted',
+        categories: ['accepted_answer'],
+        comment: undefined,
+      }),
+    })
+  })
+
+  it('surfaces feedback failures without returning a successful acknowledgement', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 503 }))
+
+    const { submitFeedback } = await import('./api')
+
+    await expect(submitFeedback({ requestId: 'trace-1', rating: 'reported' })).rejects.toMatchObject({
+      status: 503,
+      kind: 'runtime_unavailable',
+    })
+  })
+
+  it.each([
+    [401, 'Phien da het han'],
+    [403, 'CSRF'],
+    [429, 'Hang doi dang day'],
+    [503, 'fail closed'],
+  ])('maps HTTP %i into a user-facing message', async (status, expected) => {
+    const { ApiRequestError, userFacingError } = await import('./api')
+    const message = userFacingError(new ApiRequestError(status, 'kind', `${status}`))
+
+    expect(message).toContain(expected)
   })
 })

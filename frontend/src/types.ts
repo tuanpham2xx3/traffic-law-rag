@@ -22,6 +22,7 @@ export type Citation = {
 }
 
 export type FeedbackRating = 'accepted' | 'reported'
+export type FeedbackState = 'sending' | 'accepted' | 'reported' | 'failed'
 
 export type AnswerPayload = {
   ok?: boolean
@@ -46,10 +47,12 @@ export type ChatMessage = {
   role: Role
   content: string
   createdAt: number
+  requestId?: string
   stage?: RequestStage
   citations?: Citation[]
   traceId?: string
   errorClass?: string
+  feedbackState?: FeedbackState
 }
 
 export type Conversation = {

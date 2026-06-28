@@ -2,6 +2,18 @@
 
 P10.14 light-theme chat frontend for the Traffic RAG production slice.
 
+## Project Location
+
+```text
+C:\PROJECT\GP\frontend
+```
+
+## Handoff Docs
+
+- [Frontend requirements](docs/frontend-requirements.md)
+- [Backend integration contract](docs/backend-contract.md)
+- [UI/UX acceptance checklist](docs/ui-ux-checklist.md)
+
 ## Scripts
 
 ```bash
