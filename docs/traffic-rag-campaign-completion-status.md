@@ -304,3 +304,40 @@ Safety posture:
 - Candidate retriever remains feature-flagged as `routed_intent_rerank`.
 - Raw Gemini key/query/prompt values were not written to Phase 8 artifacts.
 - Limited user test still requires explicit owner approval.
+
+## Phase 9 - Limited user test, feedback loop, and promotion gate
+
+Status: `complete / ready_for_runtime_promotion`
+
+- Plan: `docs/traffic-rag-phase-9-limited-user-test-promotion-plan.md`
+- Limited-user gate: `research/phase9_limited_user_gate.py`
+- Feedback schema: `research/phase9_feedback.py`
+- Promotion decision: `research/phase9_promotion_decision.py`
+- Mock limited-user artifact: `data/laws/eval/research/phase9_limited_user_test/`
+- Real-smoke artifact: `data/laws/eval/research/phase9_limited_user_test/real_smoke/`
+- Completion summary: `data/laws/eval/research/phase9_limited_user_test/phase9-completion-summary.md`
+
+Final decision: `phase9_ready_for_runtime_promotion`
+
+Gate checks:
+
+- accepted or minor rate: `1.000`
+- unsafe or wrong answer count: `0`
+- out-of-scope wrongly answered count: `0`
+- citation issue rate: `0.000`
+- p95 latency: `pass` under `5000 ms`
+- trace redaction issues: `0`
+- source verification issues: `0`
+- cache issues: `0`
+- runtime errors: `0`
+- traces written: `pass`
+- rollback available: `pass`
+- real Gemini smoke: `pass`
+
+Safety posture:
+
+- Rollback retriever remains `bm25_safe_router`.
+- Candidate retriever remains feature-flagged as `routed_intent_rerank`.
+- Runtime traces store `query_sha256`, not raw user questions.
+- Raw Gemini key/prompt/provider payload values were not written to Phase 9 artifacts.
+- Production/default promotion still requires an explicit deployment rollout step.
