@@ -341,3 +341,51 @@ Safety posture:
 - Runtime traces store `query_sha256`, not raw user questions.
 - Raw Gemini key/prompt/provider payload values were not written to Phase 9 artifacts.
 - Production/default promotion still requires an explicit deployment rollout step.
+
+## Phase 10 - Runtime promotion and production hardening
+
+Status: `repository_automation_complete / phase10_blocked_environment_required`
+
+- Plan:
+  `docs/traffic-rag-phase-10-runtime-promotion-production-hardening-plan.md`
+- Entry decision: `phase9_ready_for_runtime_promotion`
+- Planned rollout:
+  `shadow -> 1% -> 5% -> 10% -> 25% -> 50% -> 100%`
+- Planned controls:
+  deterministic traffic assignment, SLO monitor, promotion state machine,
+  circuit breaker, quota/cost guard, alerting, and idempotent rollback
+- Rollback retriever: `bm25_safe_router`
+
+Current posture:
+
+- No production/default setting has been changed.
+- Local Phase 10 automation is implemented and verified.
+- A real rollout additionally requires the target deployment, traffic control,
+  metrics/alerts, SLO/quota/cost budgets, and rollback owner.
+- `phase10_runtime_promoted` requires real deployment and stabilization
+  evidence; mock or local tests alone are insufficient.
+
+Implemented:
+
+- `research/phase10_rollout_config.py`
+- `research/phase10_traffic_splitter.py`
+- `research/phase10_slo_monitor.py`
+- `research/phase10_rollout_controller.py`
+- `research/phase10_production_gate.py`
+
+Verification:
+
+- Phase 10 focused suite: `41 passed`
+- inherited Phase 7-9 regression: `52 passed`
+- full repository suite: `262 passed`
+- local shadow SLO: `pass`
+- source-verification fault response: `rollback`
+- latency fault response: `pause`
+- rollback rehearsal: `pass`
+- real Gemini smoke: `pass`
+- artifact redaction scan: `pass`
+
+Final decision: `phase10_blocked_environment_required`.
+
+Completion summary:
+`data/laws/eval/research/phase10_runtime_promotion/phase10-completion-summary.md`
