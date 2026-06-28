@@ -646,6 +646,21 @@ Primary experience:
 - mobile layout with the conversation list in a drawer;
 - accessible keyboard navigation and focus management.
 
+Visual quality rules:
+
+- build the first frontend release as a light theme only; dark/auto themes are
+  deferred until the light theme passes responsive, accessibility, and visual QA;
+- avoid cheap, generic template icons for primary UI personality; icons must
+  clarify a concrete action or state, not decorate;
+- keep one icon family, one stroke weight, and stable icon button dimensions
+  across the app;
+- prefer strong typography, spacing, labels, state chips, and source metadata
+  over redundant icons when the icon would make the interface feel less
+  trustworthy;
+- do not use novelty icons, emoji-like glyphs, or repeated generic symbols for
+  legal/source states; citation, verification, queue, refusal, and error states
+  require deliberate state-specific treatment.
+
 Conversation policy:
 
 ```text

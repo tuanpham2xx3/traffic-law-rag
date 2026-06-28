@@ -491,3 +491,32 @@ Still pending before production deployment: live Cloudflare Access JWKS
 adapter, feedback retention endpoint/job, frontend, Telegram/dead-man/R2,
 Daytona bootstrap/install, public smoke, stop/start recovery, and real canary
 evidence.
+
+## Phase 10 production execution slice - P10.13
+
+Status: `runtime_safety_local_pass / deployment_pending`
+
+Completed locally:
+
+- production runtime safe route decision via `rule_router`;
+- singleton retrieval remains warmed once per process;
+- `rule_router`-selected candidate retrieval is served through a singleton
+  retriever when allowed;
+- Gemini pool fail-closed behavior propagates provider attempts and key
+  rotation metadata;
+- source/citation verification runs before any answer reveal/cache;
+- verified-answer cache identity includes corpus, router, verifier, model, and
+  prompt version;
+- BM25 control/rollback path remains `bm25_safe_router` and is used for
+  provider or verification failure.
+
+Verification:
+
+- production focused suite: `32 passed`
+- production + Phase 10 focused suite: `91 passed`
+- inherited Phase 7-9 safety/router regression: `22 passed`
+- full repository suite: `328 passed`
+
+Still pending before production deployment: live provider smoke on Daytona,
+frontend P10.14, feedback retention/JWKS completion, Telegram/dead-man/R2,
+public smoke, stop/start recovery, and real shadow/canary evidence.

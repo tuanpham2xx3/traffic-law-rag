@@ -1,8 +1,8 @@
-# Phase 10 Production Execution Slice — P10.10-P10.12/P10.17
+# Phase 10 Production Execution Slice — P10.10-P10.13/P10.17
 
 Date: 2026-06-28
 
-Decision: `production_package_local_slice_pass`
+Decision: `production_package_runtime_safety_local_pass`
 
 ## Scope completed
 
@@ -17,6 +17,10 @@ Decision: `production_package_local_slice_pass`
 - Added FastAPI app factory with host zoning, CORS, Turnstile test adapter,
   signed anonymous session, CSRF, admission/status/SSE endpoints, and
   operations Access gate.
+- Added P10.13 runtime safety: `rule_router` candidate/control selection,
+  redacted Gemini rotation/attempt metadata, source/citation verification,
+  verified-answer-only cache, rejected-answer no-cache behavior, and BM25
+  rollback metadata on fail-closed responses.
 - Added Daytona deployment templates for Supervisor, Cloudflare Tunnel HTTP/2,
   preflight, smoke, rollback, and production env placeholder.
 
@@ -33,13 +37,13 @@ Decision: `production_package_local_slice_pass`
 
 ```text
 python -m pytest tests/production -q
-28 passed
+32 passed
 
 python -m pytest tests/production tests/test_phase10_rollout_config.py tests/test_phase10_traffic_splitter.py tests/test_phase10_slo_monitor.py tests/test_phase10_rollout_controller.py tests/test_phase10_production_gate.py tests/test_phase10_canary_closeout_gate.py -q
-87 passed
+91 passed
 
 python -m pytest -q
-322 passed in 69.73s
+328 passed in 78.53s
 ```
 
 ## Production boundary

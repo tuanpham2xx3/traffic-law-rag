@@ -88,6 +88,10 @@ def test_runtime_reveals_and_caches_only_verified_answers(tmp_path):
     assert first["source_verdict"] == "passed"
     assert first["citations"] == ["chunk-1"]
     assert first["meta"]["cache_hit"] is False
+    assert first["meta"]["source_verification"]["verdict"] == "passed"
+    assert first["meta"]["source_verifier_version"]
+    assert first["meta"]["route_decision"]["router_variant"] == "rule_router"
+    assert first["meta"]["gemini"]["provider_attempts"] == 1
     assert second["meta"]["cache_hit"] is True
     assert len(provider.calls) == 1
     assert "hiệu lực quy định này" not in str(first)
@@ -103,6 +107,60 @@ def test_runtime_rejects_answer_with_citation_outside_context(tmp_path):
     assert result["answer"] == ""
     assert result["error"]["class"] == "source_verification_failed"
     assert result["retriever_variant"] == "bm25_safe_router"
+    assert result["meta"]["gemini"]["provider_attempts"] == 1
+
+
+def test_runtime_rule_router_keeps_temporal_questions_on_bm25_control(tmp_path):
+    provider = MockGeminiProvider(responses=[{"answer": "Verified answer", "citations": ["chunk-1"]}])
+    runtime = _runtime(tmp_path, provider)
+
+    result = runtime.answer({"request_id": "req-route", "query": "Văn bản này còn hiệu lực hay đã bị thay thế?"})
+
+    decision = result["meta"]["route_decision"]
+    assert result["ok"] is True
+    assert decision["router_variant"] == "rule_router"
+    assert decision["selected_retriever_variant"] == "bm25_safe_router"
+    assert decision["rollback_allowed"] is True
+    assert "query" not in decision
+
+
+def test_runtime_provider_pool_exhaustion_fails_closed_without_cache(tmp_path):
+    provider = MockGeminiProvider(errors=["rate_limit", "quota_exceeded"])
+    config = ProductionConfig(
+        sqlite_path=tmp_path / "runtime.sqlite3",
+        public_hosts=("hoidapgiaothong.pqt69.site", "testserver"),
+        api_hosts=("apihoidapgiaothong.pqt69.site", "testserver"),
+        ops_hosts=("opshoidapgiaothong.pqt69.site",),
+    )
+    gemini = GeminiRuntime(
+        GeminiRuntimeConfig(
+            provider="mock",
+            model_id="mock-model",
+            api_keys=("mock-key-1", "mock-key-2"),
+            max_retries_per_key=1,
+            rate_limit_cooldown_seconds=60,
+            quota_cooldown_seconds=60,
+        ),
+        provider=provider,
+        monotonic=lambda: 1000.0,
+    )
+    runtime = ProductionRuntime(
+        config=config,
+        state=SQLiteStateStore(config.sqlite_path),
+        retriever=StubRetriever(),
+        gemini=gemini,
+    )
+
+    first = runtime.answer({"request_id": "req-pool-1", "query": "mức phạt vượt đèn đỏ?"})
+    second = runtime.answer({"request_id": "req-pool-2", "query": "mức phạt vượt đèn đỏ?"})
+
+    assert first["ok"] is False
+    assert first["error"]["class"] == "all_keys_exhausted"
+    assert first["meta"]["gemini"]["provider_attempts"] == 2
+    assert first["meta"]["gemini"]["key_rotation_count"] == 1
+    assert second["ok"] is False
+    assert second["error"]["class"] == "all_keys_exhausted"
+    assert len(provider.calls) == 2
 
 
 def test_fastapi_host_guard_ops_guard_and_ready_health(tmp_path):

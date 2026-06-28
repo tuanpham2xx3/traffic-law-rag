@@ -11,12 +11,15 @@ from types import SimpleNamespace
 from typing import Any, Protocol
 
 from research.gemini_runtime import GeminiRuntime, MockGeminiProvider, config_from_env as gemini_config_from_env
+from research.phase8_router import route_query
 from research.retriever_runtime import RuntimeRetriever, RuntimeRetrieverConfig
+from research.source_verification import VERIFIER_VERSION, verify_sources
 
 from traffic_rag.config import ProductionConfig
 
 
-RUNTIME_VERSION = "traffic-rag-production-runtime-v1"
+RUNTIME_VERSION = "traffic-rag-production-runtime-v2"
+PROMPT_VERSION = "traffic-rag-production-prompt-v1"
 
 
 class RetrieverLike(Protocol):
@@ -77,6 +80,10 @@ class ProductionRuntime:
             "runtime_version": RUNTIME_VERSION,
         }
         self.started_at = time.time()
+        self._retrievers: dict[str, RetrieverLike] = {}
+        if retriever is not None:
+            variant = str(getattr(getattr(retriever, "config", None), "variant", "") or self.config.default_retriever)
+            self._retrievers[variant] = retriever
         self.retrieval_build_count = 1 if retriever is not None else 0
         self.ready = retriever is not None
         self._answer_cache: dict[str, dict[str, Any]] = {}
@@ -87,15 +94,24 @@ class ProductionRuntime:
 
     @property
     def retriever(self) -> RetrieverLike:
-        if self._retriever is None:
-            self._retriever = RuntimeRetriever(
-                RuntimeRetrieverConfig(
-                    variant=self.config.retriever_variant,
-                    chunks_path=self.config.chunks_path,
-                )
+        return self._retriever_for_variant(self.config.default_retriever)
+
+    def _retriever_for_variant(self, variant: str) -> RetrieverLike:
+        if variant in self._retrievers:
+            return self._retrievers[variant]
+        retriever = RuntimeRetriever(
+            RuntimeRetrieverConfig(
+                variant=variant,
+                chunks_path=self.config.chunks_path,
             )
+        )
+        self._retrievers[variant] = retriever
+        if self._retriever is None and variant == self.config.default_retriever:
+            self._retriever = retriever
             self.retrieval_build_count += 1
-        return self._retriever
+        elif variant != self.config.default_retriever:
+            self.retrieval_build_count += 1
+        return retriever
 
     @property
     def corpus_fingerprint(self) -> str:
@@ -116,7 +132,10 @@ class ProductionRuntime:
             "runtime": {
                 "version": RUNTIME_VERSION,
                 "retriever_variant": self.config.retriever_variant,
+                "candidate_retriever_variant": self.config.candidate_retriever,
+                "rollback_retriever_variant": self.config.rollback_retriever,
                 "router_variant": self.config.router_variant,
+                "source_verifier_version": VERIFIER_VERSION,
                 "corpus_fingerprint": self.corpus_fingerprint,
                 "retrieval_build_count": self.retrieval_build_count,
             },
@@ -142,6 +161,9 @@ class ProductionRuntime:
             return self._refusal(request_id, "runtime_not_ready")
         if not query.strip():
             return self._refusal(request_id, "bad_request")
+        route_decision_obj = route_query(query, router_variant=self.config.router_variant)
+        route_decision = route_decision_obj.to_dict()
+        selected_retriever = str(route_decision_obj.selected_retriever_variant or self.config.rollback_retriever)
         cache_key = sha256_text(
             json.dumps(
                 {
@@ -149,7 +171,11 @@ class ProductionRuntime:
                     "context": context[-6:],
                     "corpus": self.corpus_fingerprint,
                     "model": self.config.model_id,
-                    "retriever": self.config.retriever_variant,
+                    "retriever": selected_retriever,
+                    "router": self.config.router_variant,
+                    "route": route_decision,
+                    "verifier": VERIFIER_VERSION,
+                    "prompt": PROMPT_VERSION,
                 },
                 ensure_ascii=False,
                 sort_keys=True,
@@ -161,20 +187,48 @@ class ProductionRuntime:
             cached["meta"] = {**cached.get("meta", {}), "cache_hit": True}
             return AnswerResult(cached)
 
-        retrieval = self.retriever.retrieve(query, request_id=request_id)
+        selected_runtime_retriever = self._retriever_for_variant(selected_retriever)
+        retrieval = selected_runtime_retriever.retrieve(query, request_id=request_id)
         allowed_citations = tuple(str(item) for item in (retrieval.get("retrieved_chunk_ids") or [])[:10])
         generation = self.gemini.generate(
             prompt=_prompt(query=query, allowed_citations=allowed_citations, context=context),
             query=query,
             request_id=request_id,
-            retriever_variant=self.config.retriever_variant,
+            retriever_variant=selected_retriever,
             answer_generator_variant=RUNTIME_VERSION,
+            cache_key_sha256=cache_key,
         )
+        generation_meta = dict(generation.get("meta") or {})
         if not generation.get("ok"):
-            return self._refusal(request_id, str((generation.get("error") or {}).get("class") or "provider_error"))
+            return self._refusal(
+                request_id,
+                str((generation.get("error") or {}).get("class") or "provider_error"),
+                route_decision=route_decision,
+                generation_meta=generation_meta,
+            )
         citations = tuple(str(item) for item in generation.get("citations") or [])
         if not citations or any(item not in set(allowed_citations) for item in citations):
-            return self._refusal(request_id, "source_verification_failed")
+            return self._refusal(
+                request_id,
+                "source_verification_failed",
+                route_decision=route_decision,
+                generation_meta=generation_meta,
+            )
+        source_report = self._verify_answer(
+            query=query,
+            answer=str(generation.get("answer") or ""),
+            citations=citations,
+            retrieval=retrieval,
+            retriever=selected_runtime_retriever,
+        )
+        if source_report["verdict"] != "passed":
+            return self._refusal(
+                request_id,
+                "source_verification_failed",
+                route_decision=route_decision,
+                generation_meta=generation_meta,
+                source_report=source_report,
+            )
         result = AnswerResult({
             "ok": True,
             "request_id": request_id,
@@ -182,27 +236,100 @@ class ProductionRuntime:
             "answer": str(generation.get("answer") or ""),
             "citations": list(citations),
             "source_verdict": "passed",
+            "retriever_variant": selected_retriever,
+            "router_variant": self.config.router_variant,
             "safe_trace_id": sha256_text(f"{request_id}:{self.corpus_fingerprint}")[:24],
             "meta": {
                 "cache_hit": False,
                 "query_sha256": sha256_text(query),
                 "cache_key_sha256": cache_key,
+                "prompt_version": PROMPT_VERSION,
+                "runtime_version": RUNTIME_VERSION,
+                "source_verifier_version": VERIFIER_VERSION,
+                "route_decision": route_decision,
+                "retrieved_chunk_ids": list(allowed_citations),
+                "rollback_retriever_variant": self.config.rollback_retriever,
+                "rollback_used": False,
+                "source_verification": _safe_source_report(source_report),
+                "gemini": _safe_generation_meta(generation_meta),
             },
             "error": None,
         })
         self._answer_cache[cache_key] = result
         return result
 
-    def _refusal(self, request_id: str, error_class: str) -> AnswerResult:
+    def _verify_answer(
+        self,
+        *,
+        query: str,
+        answer: str,
+        citations: tuple[str, ...],
+        retrieval: dict[str, Any],
+        retriever: RetrieverLike,
+    ) -> dict[str, Any]:
+        context_chunks = self._context_chunks(retrieval, citations, retriever=retriever)
+        return verify_sources(
+            {
+                "id": sha256_text(query)[:16],
+                "required_facts": [],
+                "forbidden_claims": [],
+            },
+            answer,
+            citations=citations,
+            context_chunks=context_chunks,
+        )
+
+    def _context_chunks(
+        self,
+        retrieval: dict[str, Any],
+        citations: tuple[str, ...],
+        *,
+        retriever: RetrieverLike,
+    ) -> list[dict[str, Any]]:
+        chunks_by_id = getattr(retriever, "chunks_by_id", {}) or {}
+        ranked = retrieval.get("ranked_chunks") or []
+        chunk_ids = list(dict.fromkeys([*(retrieval.get("retrieved_chunk_ids") or []), *citations]))
+        context: list[dict[str, Any]] = []
+        for chunk_id in chunk_ids:
+            chunk = chunks_by_id.get(str(chunk_id))
+            if isinstance(chunk, dict):
+                context.append(dict(chunk))
+        if context:
+            return context
+        for row in ranked:
+            if isinstance(row, dict) and row.get("chunk_id"):
+                context.append({"chunk_id": str(row["chunk_id"]), **row})
+        if context:
+            return context
+        return [{"chunk_id": str(chunk_id)} for chunk_id in chunk_ids if str(chunk_id)]
+
+    def _refusal(
+        self,
+        request_id: str,
+        error_class: str,
+        *,
+        route_decision: dict[str, Any] | None = None,
+        generation_meta: dict[str, Any] | None = None,
+        source_report: dict[str, Any] | None = None,
+    ) -> AnswerResult:
         return AnswerResult({
             "ok": False,
             "request_id": request_id,
             "status": "failed" if error_class != "bad_request" else "refused",
             "answer": "",
             "citations": [],
-            "retriever_variant": self.config.retriever_variant,
+            "retriever_variant": self.config.rollback_retriever,
             "source_verdict": error_class,
             "safe_trace_id": sha256_text(f"{request_id}:{error_class}")[:24],
+            "meta": {
+                "runtime_version": RUNTIME_VERSION,
+                "source_verifier_version": VERIFIER_VERSION,
+                "rollback_retriever_variant": self.config.rollback_retriever,
+                "rollback_used": True,
+                "route_decision": route_decision or {},
+                "source_verification": _safe_source_report(source_report or {}),
+                "gemini": _safe_generation_meta(generation_meta or {}),
+            },
             "error": {"class": error_class},
         })
 
@@ -241,3 +368,27 @@ def _prompt(*, query: str, allowed_citations: tuple[str, ...], context: list[dic
         f"Context hashes: {json.dumps(safe_context, sort_keys=True)}. "
         f"Question: {query}"
     )
+
+
+def _safe_generation_meta(meta: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "model_id": meta.get("model_id"),
+        "config_version": meta.get("config_version"),
+        "provider_error_class": meta.get("provider_error_class"),
+        "key_rotation_count": meta.get("key_rotation_count"),
+        "provider_attempts": meta.get("provider_attempts"),
+        "latency_ms_by_stage": meta.get("latency_ms_by_stage") or {},
+    }
+
+
+def _safe_source_report(report: dict[str, Any]) -> dict[str, Any]:
+    metrics = report.get("metrics") if isinstance(report, dict) else {}
+    issues = report.get("issues") if isinstance(report, dict) else []
+    if not isinstance(issues, list):
+        issues = []
+    return {
+        "verdict": report.get("verdict") if isinstance(report, dict) else None,
+        "verifier_version": report.get("verifier_version") if isinstance(report, dict) else VERIFIER_VERSION,
+        "metrics": metrics if isinstance(metrics, dict) else {},
+        "issue_codes": [str(item.get("code")) for item in issues if isinstance(item, dict) and item.get("code")],
+    }

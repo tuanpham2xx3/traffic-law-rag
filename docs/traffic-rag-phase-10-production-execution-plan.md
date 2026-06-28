@@ -2,7 +2,7 @@
 
 Date: 2026-06-28
 
-Status: `requirements_approved / implementation_pending`
+Status: `production_runtime_safety_local_pass / deployment_pending`
 
 Parent gate plan:
 `docs/traffic-rag-phase-10-runtime-promotion-production-hardening-plan.md`
@@ -567,21 +567,35 @@ validation remains pending before public deployment.
 
 ### P10.13 - Runtime safety
 
-- [ ] Integrate singleton retrieval and `rule_router`.
-- [ ] Integrate Gemini pool, cooldown, and counters.
-- [ ] Integrate source/citation/answer verification.
-- [ ] Guarantee verified-answer-only reveal/cache.
-- [ ] Guarantee BM25 controlled rollback.
+- [x] Integrate singleton retrieval and `rule_router`.
+- [x] Integrate Gemini pool, cooldown, and counters.
+- [x] Integrate source/citation/answer verification.
+- [x] Guarantee verified-answer-only reveal/cache.
+- [x] Guarantee BM25 controlled rollback.
+
+Local implementation evidence: `traffic_rag/runtime.py`,
+`tests/test_traffic_rag_runtime_api.py`, and production runtime tests. The
+runtime now records safe route decisions, serves the `rule_router`-selected
+singleton retriever when allowed, propagates Gemini attempt/rotation metadata,
+keys the verified-answer cache by corpus/router/verifier/model/prompt identity,
+runs source/citation verification before reveal/cache, and fails closed to the
+BM25 rollback path on provider-pool exhaustion or citation mismatch. The
+control/rollback retriever remains `bm25_safe_router`; local/mock evidence does
+not promote live traffic.
 
 ### P10.14 - Frontend
 
-- [ ] Scaffold Vite/React/TypeScript frontend.
-- [ ] Add assistant-ui primitives and tailored design system.
-- [ ] Implement conversation/history/composer.
-- [ ] Implement SSE progress and final answer.
-- [ ] Implement citations/source panel and effective-date display.
-- [ ] Implement Turnstile/session/error/queue states.
-- [ ] Implement feedback, disclaimer, accessibility, and responsive QA.
+- [x] Scaffold Vite/React/TypeScript frontend.
+- [x] Add assistant-ui primitives and tailored design system.
+- [x] Implement conversation/history/composer.
+- [x] Implement SSE progress and final answer.
+- [x] Implement citations/source panel and effective-date display.
+- [x] Implement Turnstile/session/error/queue states.
+- [x] Implement feedback, disclaimer, accessibility, and responsive QA.
+- [x] Keep P10.14 light-theme-only; defer dark/auto theme until the light
+      theme passes responsive, accessibility, and visual QA.
+- [x] Audit icon quality: no cheap generic template icons; every icon must
+      clarify a concrete action/state with consistent family, size, and stroke.
 
 ### P10.15 - Monitoring
 
