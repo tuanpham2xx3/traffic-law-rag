@@ -1,0 +1,103 @@
+"""Bounded admission queue and quota primitives."""
+
+from __future__ import annotations
+
+import asyncio
+import time
+from dataclasses import dataclass, field
+from typing import Any
+
+
+class QueueFull(RuntimeError):
+    pass
+
+
+class QuotaExceeded(RuntimeError):
+    pass
+
+
+@dataclass
+class TokenBucket:
+    rate_per_minute: int
+    burst: int
+    monotonic: Any = time.monotonic
+    tokens: float = field(init=False)
+    updated_at: float = field(init=False)
+
+    def __post_init__(self) -> None:
+        if self.rate_per_minute <= 0 or self.burst <= 0:
+            raise ValueError("rate_per_minute and burst must be positive")
+        self.tokens = float(self.burst)
+        self.updated_at = float(self.monotonic())
+
+    def consume(self, amount: int = 1) -> bool:
+        now = float(self.monotonic())
+        refill = (now - self.updated_at) * (self.rate_per_minute / 60.0)
+        self.tokens = min(float(self.burst), self.tokens + max(0.0, refill))
+        self.updated_at = now
+        if self.tokens >= amount:
+            self.tokens -= amount
+            return True
+        return False
+
+
+@dataclass(frozen=True)
+class QueuedRequest:
+    request_id: str
+    session_hash: str
+    payload: dict[str, Any]
+    created_at: float
+
+
+class AdmissionQueue:
+    def __init__(self, *, capacity: int, max_wait_seconds: int) -> None:
+        if capacity <= 0:
+            raise ValueError("capacity must be positive")
+        self.capacity = capacity
+        self.max_wait_seconds = max_wait_seconds
+        self._queue: asyncio.Queue[QueuedRequest] = asyncio.Queue(maxsize=capacity)
+        self._cancelled: set[str] = set()
+
+    @property
+    def depth(self) -> int:
+        return self._queue.qsize()
+
+    def estimated_wait_seconds(self) -> float:
+        return float(self.depth)
+
+    async def admit(self, item: QueuedRequest) -> None:
+        if self._queue.full() or self.estimated_wait_seconds() >= self.max_wait_seconds:
+            raise QueueFull("admission queue is full")
+        self._queue.put_nowait(item)
+
+    async def next(self) -> QueuedRequest:
+        while True:
+            item = await self._queue.get()
+            if item.request_id not in self._cancelled:
+                return item
+
+    def cancel(self, request_id: str) -> None:
+        self._cancelled.add(request_id)
+
+
+@dataclass
+class SessionQuota:
+    rpm_limit: int = 6
+    daily_limit: int = 30
+    monotonic: Any = time.monotonic
+    _minute_start: float = field(init=False)
+    _minute_count: int = 0
+    _daily_count: int = 0
+
+    def __post_init__(self) -> None:
+        self._minute_start = float(self.monotonic())
+
+    def check_and_increment(self) -> None:
+        now = float(self.monotonic())
+        if now - self._minute_start >= 60:
+            self._minute_start = now
+            self._minute_count = 0
+        if self._minute_count >= self.rpm_limit or self._daily_count >= self.daily_limit:
+            raise QuotaExceeded("session quota exceeded")
+        self._minute_count += 1
+        self._daily_count += 1

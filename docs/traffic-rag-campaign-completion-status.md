@@ -464,3 +464,30 @@ Selected deployment target:
 - backend/corpus: independent immutable releases and rollback paths
 - production corpus: validated read-only local bundle; R2 is backup/release
   storage, not queried during user requests
+
+## Phase 10 production execution slice - P10.10 to P10.12
+
+Status: `production_package_local_slice_pass / deployment_pending`
+
+Completed locally:
+
+- stable `traffic_rag` production package;
+- typed fail-fast production config for the approved Daytona/direct-Python
+  deployment;
+- singleton runtime wrapper and verified-answer reveal/cache contract;
+- SQLite WAL state, quota/idempotency/cache/audit/alert/rollout schema;
+- bounded queue primitives;
+- FastAPI app factory with host zoning, CORS, Turnstile test adapter, signed
+  anonymous session, CSRF, admission/status/SSE, and protected ops gate;
+- Daytona Supervisor/cloudflared/preflight/smoke/rollback templates.
+
+Verification:
+
+- production focused suite: `28 passed`
+- production + Phase 10 focused suite: `87 passed`
+- full repository suite: `322 passed`
+
+Still pending before production deployment: live Cloudflare Access JWKS
+adapter, feedback retention endpoint/job, frontend, Telegram/dead-man/R2,
+Daytona bootstrap/install, public smoke, stop/start recovery, and real canary
+evidence.

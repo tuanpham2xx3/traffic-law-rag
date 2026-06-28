@@ -1,0 +1,164 @@
+from fastapi.testclient import TestClient
+
+from research.gemini_runtime import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
+from research.rag_cache import sha256_text
+from traffic_rag.api import create_app
+from traffic_rag.auth.security import AccessVerifier, TurnstileVerifier, make_test_access_assertion
+from traffic_rag.config import ProductionConfig
+from traffic_rag.runtime import ProductionRuntime
+from traffic_rag.state import SQLiteStateStore
+from traffic_rag.storage.sqlite import SQLiteStore
+
+
+class StubRetriever:
+    def __init__(self):
+        self.config = type(
+            "Config",
+            (),
+            {
+                "variant": "bm25_safe_router",
+                "top_k": 1,
+                "candidate_k": 50,
+                "config_version": "stub-retriever-v1",
+            },
+        )()
+        self._chunks = [{"chunk_id": "chunk-1", "doc_id": "doc-1", "title": "Doc 1", "text": "Context"}]
+        self._chunks_by_id = {"chunk-1": self._chunks[0]}
+        self._index = {"stub": True}
+        self.retrieve_calls = 0
+
+    @property
+    def chunks(self):
+        return self._chunks
+
+    @property
+    def chunks_by_id(self):
+        return self._chunks_by_id
+
+    @property
+    def index(self):
+        return self._index
+
+    def retrieve(self, query, *, request_id=None):
+        self.retrieve_calls += 1
+        return {
+            "request_id": request_id,
+            "retriever_variant": self.config.variant,
+            "config_version": self.config.config_version,
+            "top_k": 1,
+            "candidate_k": None,
+            "latency_ms": 0.0,
+            "query_sha256": sha256_text(query),
+            "retrieved_chunk_ids": ["chunk-1"],
+            "retrieved_doc_ids": ["doc-1"],
+            "ranked_chunks": [{"rank": 1, "chunk_id": "chunk-1", "doc_id": "doc-1"}],
+            "filters": {},
+            "error": None,
+            "fallback": None,
+        }
+
+
+def _runtime(tmp_path, provider):
+    config = ProductionConfig(
+        sqlite_path=tmp_path / "runtime.sqlite3",
+        public_hosts=("hoidapgiaothong.pqt69.site", "testserver"),
+        api_hosts=("apihoidapgiaothong.pqt69.site", "testserver"),
+        ops_hosts=("opshoidapgiaothong.pqt69.site",),
+    )
+    gemini = GeminiRuntime(
+        GeminiRuntimeConfig(provider="mock", model_id="mock-model", api_keys=("mock-key",), max_retries_per_key=1),
+        provider=provider,
+    )
+    return ProductionRuntime(
+        config=config,
+        state=SQLiteStateStore(config.sqlite_path),
+        retriever=StubRetriever(),
+        gemini=gemini,
+    )
+
+
+def test_runtime_reveals_and_caches_only_verified_answers(tmp_path):
+    provider = MockGeminiProvider(responses=[{"answer": "Verified answer", "citations": ["chunk-1"]}])
+    runtime = _runtime(tmp_path, provider)
+
+    first = runtime.answer({"request_id": "req-1", "query": "hiệu lực quy định này?"})
+    second = runtime.answer({"request_id": "req-2", "query": "hiệu lực quy định này?"})
+
+    assert first["ok"] is True
+    assert first["source_verdict"] == "passed"
+    assert first["citations"] == ["chunk-1"]
+    assert first["meta"]["cache_hit"] is False
+    assert second["meta"]["cache_hit"] is True
+    assert len(provider.calls) == 1
+    assert "hiệu lực quy định này" not in str(first)
+
+
+def test_runtime_rejects_answer_with_citation_outside_context(tmp_path):
+    provider = MockGeminiProvider(responses=[{"answer": "Unsafe answer", "citations": ["missing"]}])
+    runtime = _runtime(tmp_path, provider)
+
+    result = runtime.answer({"request_id": "req-bad", "query": "hiệu lực quy định này?"})
+
+    assert result["ok"] is False
+    assert result["answer"] == ""
+    assert result["error"]["class"] == "source_verification_failed"
+    assert result["retriever_variant"] == "bm25_safe_router"
+
+
+def test_fastapi_host_guard_ops_guard_and_ready_health(tmp_path):
+    runtime = _runtime(tmp_path, MockGeminiProvider(responses=[{"answer": "Verified", "citations": ["chunk-1"]}]))
+    app = create_app(
+        config=runtime.config,
+        store=SQLiteStore(runtime.config.sqlite_path),
+        runtime=runtime,
+        turnstile=TurnstileVerifier(test_mode=True),
+        access=AccessVerifier(owner_email="owner@example.com", audience="aud", issuer="iss", test_secret="access-secret"),
+        session_secret="x" * 40,
+    )
+    assertion = make_test_access_assertion(
+        email="owner@example.com",
+        audience="aud",
+        issuer="iss",
+        secret="access-secret",
+    )
+
+    with TestClient(app) as client:
+        ready = client.get("/health/ready", headers={"host": "apihoidapgiaothong.pqt69.site"})
+        bad_host = client.get("/health/live", headers={"host": "evil.test"})
+        public_ops = client.get("/ops/health", headers={"host": "apihoidapgiaothong.pqt69.site"})
+        ops = client.get("/ops/health", headers={"host": "opshoidapgiaothong.pqt69.site", "cf-access-jwt-assertion": assertion})
+
+    assert ready.status_code == 200
+    assert ready.json()["warmed"] is True
+    assert bad_host.status_code == 404
+    assert public_ops.status_code == 404
+    assert ops.status_code == 200
+
+
+def test_fastapi_chat_endpoint_and_sse_send_verified_final_only(tmp_path):
+    runtime = _runtime(tmp_path, MockGeminiProvider(responses=[{"answer": "Verified", "citations": ["chunk-1"]}]))
+    app = create_app(
+        config=runtime.config,
+        store=SQLiteStore(runtime.config.sqlite_path),
+        runtime=runtime,
+        turnstile=TurnstileVerifier(test_mode=True),
+        access=AccessVerifier(owner_email="owner@example.com", audience="aud", issuer="iss", test_secret="access-secret"),
+        session_secret="x" * 40,
+    )
+
+    with TestClient(app) as client:
+        chat = client.post(
+            "/api/chat",
+            headers={"host": "apihoidapgiaothong.pqt69.site"},
+            json={"request_id": "req-api", "query": "hiệu lực quy định này?"},
+        )
+        stream = client.get(
+            "/api/chat/stream",
+            headers={"host": "apihoidapgiaothong.pqt69.site"},
+            params={"query": "hiệu lực quy định này?"},
+        )
+
+    assert chat.status_code == 200
+    assert chat.json()["ok"] is True
+    assert "event: answer" in stream.text
+    assert "Verified" in stream.text

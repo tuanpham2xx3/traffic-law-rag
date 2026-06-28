@@ -1,0 +1,286 @@
+"""Typed production configuration with fail-fast validation."""
+
+from __future__ import annotations
+
+import os
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Mapping
+
+
+PUBLIC_HOST = "hoidapgiaothong.pqt69.site"
+API_HOST = "apihoidapgiaothong.pqt69.site"
+OPS_HOST = "opshoidapgiaothong.pqt69.site"
+DEFAULT_ALLOWED_ORIGIN = f"https://{PUBLIC_HOST}"
+DEFAULT_ROOT = Path("/home/daytona/traffic-rag")
+SUPPORTED_CORPUS_SCHEMA_VERSIONS = ("corpus-v1",)
+SECRET_NAME_RE = re.compile(r"(SECRET|TOKEN|KEY|PASSWORD|CREDENTIAL)", re.IGNORECASE)
+
+
+class ConfigError(ValueError):
+    """Raised when production configuration is unsafe or incomplete."""
+
+
+def _env(env: Mapping[str, str] | None) -> Mapping[str, str]:
+    return os.environ if env is None else env
+
+
+def _path(value: str | None, default: Path) -> Path:
+    raw = value.strip() if isinstance(value, str) else ""
+    return Path(raw) if raw else default
+
+
+def _int_between(name: str, value: str | None, *, default: int, minimum: int, maximum: int) -> int:
+    raw = value.strip() if isinstance(value, str) else ""
+    if not raw:
+        result = default
+    else:
+        if raw.casefold() in {"true", "false"} or not raw.isdigit():
+            raise ConfigError(f"{name} must be an integer")
+        result = int(raw)
+    if not minimum <= result <= maximum:
+        raise ConfigError(f"{name} must be between {minimum} and {maximum}")
+    return result
+
+
+def _bool(name: str, value: str | None, *, default: bool) -> bool:
+    raw = value.strip().casefold() if isinstance(value, str) else ""
+    if not raw:
+        return default
+    if raw in {"1", "true", "yes", "y", "on"}:
+        return True
+    if raw in {"0", "false", "no", "n", "off"}:
+        return False
+    raise ConfigError(f"{name} must be true or false")
+
+
+def _csv(value: str | None, default: tuple[str, ...]) -> tuple[str, ...]:
+    raw = value.strip() if isinstance(value, str) else ""
+    if not raw:
+        return default
+    result = tuple(item.strip() for item in raw.split(",") if item.strip())
+    if not result:
+        raise ConfigError("comma-separated value cannot be empty")
+    return result
+
+
+def _validate_hostname(name: str, host: str) -> None:
+    if host == "*":
+        raise ConfigError("wildcard hosts are forbidden")
+    if not host or "/" in host or ":" in host or host.startswith(".") or host.endswith("."):
+        raise ConfigError(f"{name} must be a bare hostname")
+
+
+def _validate_no_secret_in_public_config(values: Mapping[str, str]) -> None:
+    for name, value in values.items():
+        if not name.startswith("TRAFFIC_RAG_"):
+            continue
+        if SECRET_NAME_RE.search(name) and value:
+            raise ConfigError(f"{name} must not be supplied through public app config")
+
+
+@dataclass(frozen=True)
+class ProductionConfig:
+    public_host: str = PUBLIC_HOST
+    api_host: str = API_HOST
+    ops_host: str = OPS_HOST
+    public_hosts: tuple[str, ...] = ()
+    api_hosts: tuple[str, ...] = ()
+    ops_hosts: tuple[str, ...] = ()
+    allowed_origin: str = DEFAULT_ALLOWED_ORIGIN
+    app_root: Path = DEFAULT_ROOT
+    corpus_dir: Path = DEFAULT_ROOT / "corpus" / "current"
+    sqlite_path: Path = DEFAULT_ROOT / "state" / "runtime.sqlite3"
+    chunks_path: Path | None = None
+    state_db_path: Path | None = None
+    frontend_dist: Path = Path("frontend/dist")
+    session_cookie_name: str = "__Host-traffic_rag_session"
+    session_lifetime_seconds: int = 1800
+    session_signing_secret_env: str = "TRAFFIC_RAG_SESSION_SIGNING_SECRET"
+    turnstile_secret_env: str = "TURNSTILE_SECRET"
+    access_audience_env: str = "CLOUDFLARE_ACCESS_AUD"
+    access_issuer_env: str = "CLOUDFLARE_ACCESS_ISS"
+    access_owner_email_env: str = "CLOUDFLARE_ACCESS_OWNER_EMAIL"
+    queue_capacity: int = 40
+    max_queue_wait_seconds: int = 20
+    gemini_concurrency: int = 8
+    global_rpm: int = 60
+    session_rpm: int = 6
+    session_daily_limit: int = 30
+    max_body_bytes: int = 32 * 1024
+    max_context_messages: int = 6
+    max_context_chars: int = 4000
+    default_retriever: str = "bm25_safe_router"
+    candidate_retriever: str = "routed_intent_rerank"
+    router_variant: str = "rule_router"
+    rollback_retriever: str = "bm25_safe_router"
+    rollback_retriever_variant: str = "bm25_safe_router"
+    model_id: str = "gemini-3.1-flash-lite"
+    supported_corpus_schema_versions: tuple[str, ...] = SUPPORTED_CORPUS_SCHEMA_VERSIONS
+    expose_docs: bool = False
+    docs_enabled: bool = False
+    dry_run_auth: bool = True
+    bind_host: str = "127.0.0.1"
+    bind_port: int = 8000
+    uvicorn_workers: int = 1
+    cloudflared_protocol: str = "http2"
+    deployment_runtime: str = "direct_python"
+    process_supervisor: str = "supervisor_daytona_entrypoint"
+    global_daily_limit: int = 4000
+    per_project_rpm: int = 12
+    per_project_daily_limit: int = 400
+
+    def __post_init__(self) -> None:
+        if self.state_db_path is not None:
+            object.__setattr__(self, "sqlite_path", Path(self.state_db_path))
+        if self.chunks_path is not None:
+            object.__setattr__(self, "chunks_path", Path(self.chunks_path))
+        else:
+            object.__setattr__(self, "chunks_path", self.corpus_dir / "corpus_v1_chunks.jsonl")
+
+    @property
+    def public_hostnames(self) -> tuple[str, ...]:
+        return self.public_hosts or (self.public_host,)
+
+    @property
+    def api_hostnames(self) -> tuple[str, ...]:
+        return self.api_hosts or (self.api_host,)
+
+    @property
+    def ops_hostnames(self) -> tuple[str, ...]:
+        return self.ops_hosts or (self.ops_host,)
+
+    @property
+    def allowed_hosts(self) -> tuple[str, ...]:
+        return tuple(dict.fromkeys((*self.public_hostnames, *self.api_hostnames, *self.ops_hostnames)))
+
+    @property
+    def allowed_cors_origins(self) -> tuple[str, ...]:
+        return (self.allowed_origin,)
+
+    @property
+    def allowed_cors_origins(self) -> tuple[str, ...]:
+        return (self.allowed_origin,)
+
+    @property
+    def effective_sqlite_path(self) -> Path:
+        return self.state_db_path or self.sqlite_path
+
+    @property
+    def retriever_variant(self) -> str:
+        return self.default_retriever
+
+    @classmethod
+    def from_env(cls, env: Mapping[str, str] | None = None) -> "ProductionConfig":
+        return load_production_config(env)
+
+    def validate(self) -> "ProductionConfig":
+        for name, hosts in (
+            ("public_host", self.public_hostnames),
+            ("api_host", self.api_hostnames),
+            ("ops_host", self.ops_hostnames),
+        ):
+            for host in hosts:
+                _validate_hostname(name, host)
+        if self.allowed_origin != f"https://{self.public_host}":
+            raise ConfigError("allowed_origin must exactly match the public hostname over HTTPS")
+        if not self.public_hosts and not self.api_hosts and not self.ops_hosts and len(set(self.allowed_hosts)) != 3:
+            raise ConfigError("public/api/ops hosts must be distinct")
+        if self.session_cookie_name != "__Host-traffic_rag_session":
+            raise ConfigError("session cookie must use the locked __Host- prefix")
+        if self.queue_capacity < 1 or self.queue_capacity > 100:
+            raise ConfigError("queue_capacity must be between 1 and 100")
+        if self.gemini_concurrency < 1 or self.gemini_concurrency > self.queue_capacity:
+            raise ConfigError("gemini_concurrency must fit within queue_capacity")
+        if self.default_retriever != "bm25_safe_router":
+            raise ConfigError("production default retriever must remain bm25_safe_router")
+        if self.router_variant != "rule_router":
+            raise ConfigError("production router_variant must be rule_router")
+        if self.rollback_retriever != "bm25_safe_router" or self.rollback_retriever_variant != "bm25_safe_router":
+            raise ConfigError("rollback retriever must remain bm25_safe_router")
+        if self.expose_docs or self.docs_enabled:
+            raise ConfigError("public API docs must stay disabled in production")
+        if self.bind_host != "127.0.0.1" or self.bind_port != 8000:
+            raise ConfigError("origin must bind only to 127.0.0.1:8000")
+        if self.uvicorn_workers != 1:
+            raise ConfigError("uvicorn_workers must be 1 for singleton queue/quota state")
+        if self.cloudflared_protocol != "http2":
+            raise ConfigError("cloudflared_protocol must be http2")
+        if self.deployment_runtime != "direct_python":
+            raise ConfigError("deployment_runtime must be direct_python")
+        if self.process_supervisor != "supervisor_daytona_entrypoint":
+            raise ConfigError("process_supervisor must be supervisor_daytona_entrypoint")
+        if self.global_daily_limit > 4000 or self.per_project_daily_limit > 400:
+            raise ConfigError("Gemini daily limits exceed approved launch guardrails")
+        if self.per_project_rpm > 12:
+            raise ConfigError("per-project RPM exceeds approved launch guardrail")
+        return self
+
+
+def load_production_config(env: Mapping[str, str] | None = None) -> ProductionConfig:
+    values = _env(env)
+    production_env = values.get("TRAFFIC_RAG_ENV", "").casefold() == "production"
+    if production_env:
+        for required in (
+            "TRAFFIC_RAG_SESSION_SECRET",
+            "TRAFFIC_RAG_TURNSTILE_SECRET",
+            "TRAFFIC_RAG_CF_ACCESS_ISSUER",
+            "TRAFFIC_RAG_CF_ACCESS_AUDIENCE",
+            "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL",
+        ):
+            if not values.get(required):
+                raise ConfigError(f"{required} is required in production")
+    else:
+        _validate_no_secret_in_public_config(values)
+
+    root = _path(values.get("TRAFFIC_RAG_ROOT"), DEFAULT_ROOT)
+    config = ProductionConfig(
+        public_host=values.get("TRAFFIC_RAG_PUBLIC_HOST", PUBLIC_HOST),
+        api_host=values.get("TRAFFIC_RAG_API_HOST", API_HOST),
+        ops_host=values.get("TRAFFIC_RAG_OPS_HOST", OPS_HOST),
+        public_hosts=_csv(values.get("TRAFFIC_RAG_PUBLIC_HOSTS"), ()),
+        api_hosts=_csv(values.get("TRAFFIC_RAG_API_HOSTS"), ()),
+        ops_hosts=_csv(values.get("TRAFFIC_RAG_OPS_HOSTS"), ()),
+        allowed_origin=values.get("TRAFFIC_RAG_ALLOWED_ORIGIN", DEFAULT_ALLOWED_ORIGIN),
+        app_root=root,
+        corpus_dir=_path(values.get("TRAFFIC_RAG_CORPUS_DIR"), root / "corpus" / "current"),
+        sqlite_path=_path(values.get("TRAFFIC_RAG_SQLITE_PATH"), root / "state" / "runtime.sqlite3"),
+        state_db_path=_path(values.get("TRAFFIC_RAG_STATE_DB_PATH"), root / "state" / "runtime.sqlite3")
+        if values.get("TRAFFIC_RAG_STATE_DB_PATH")
+        else None,
+        chunks_path=_path(values.get("TRAFFIC_RAG_CHUNKS_PATH"), Path(""))
+        if values.get("TRAFFIC_RAG_CHUNKS_PATH")
+        else None,
+        frontend_dist=_path(values.get("TRAFFIC_RAG_FRONTEND_DIST"), Path("frontend/dist")),
+        queue_capacity=_int_between("TRAFFIC_RAG_QUEUE_CAPACITY", values.get("TRAFFIC_RAG_QUEUE_CAPACITY"), default=40, minimum=1, maximum=100),
+        max_queue_wait_seconds=_int_between(
+            "TRAFFIC_RAG_MAX_QUEUE_WAIT_SECONDS",
+            values.get("TRAFFIC_RAG_MAX_QUEUE_WAIT_SECONDS"),
+            default=20,
+            minimum=1,
+            maximum=120,
+        ),
+        gemini_concurrency=_int_between("TRAFFIC_RAG_GEMINI_CONCURRENCY", values.get("TRAFFIC_RAG_GEMINI_CONCURRENCY"), default=8, minimum=1, maximum=32),
+        supported_corpus_schema_versions=_csv(values.get("TRAFFIC_RAG_SUPPORTED_CORPUS_SCHEMA_VERSIONS"), SUPPORTED_CORPUS_SCHEMA_VERSIONS),
+        bind_host=values.get("TRAFFIC_RAG_BIND_HOST", "127.0.0.1"),
+        bind_port=_int_between("TRAFFIC_RAG_BIND_PORT", values.get("TRAFFIC_RAG_BIND_PORT"), default=8000, minimum=1, maximum=65535),
+        uvicorn_workers=_int_between("TRAFFIC_RAG_UVICORN_WORKERS", values.get("TRAFFIC_RAG_UVICORN_WORKERS"), default=1, minimum=1, maximum=8),
+        cloudflared_protocol=values.get("TRAFFIC_RAG_CLOUDFLARED_PROTOCOL", "http2"),
+        deployment_runtime=values.get("TRAFFIC_RAG_DEPLOYMENT_RUNTIME", "direct_python"),
+        process_supervisor=values.get("TRAFFIC_RAG_PROCESS_SUPERVISOR", "supervisor_daytona_entrypoint"),
+        rollback_retriever=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
+        rollback_retriever_variant=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
+        docs_enabled=_bool("TRAFFIC_RAG_DOCS_ENABLED", values.get("TRAFFIC_RAG_DOCS_ENABLED"), default=False),
+        dry_run_auth=not production_env,
+        global_daily_limit=_int_between("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT", values.get("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT"), default=4000, minimum=1, maximum=4000),
+        per_project_rpm=_int_between("TRAFFIC_RAG_PER_PROJECT_RPM", values.get("TRAFFIC_RAG_PER_PROJECT_RPM"), default=12, minimum=1, maximum=12),
+        per_project_daily_limit=_int_between(
+            "TRAFFIC_RAG_PER_PROJECT_DAILY_LIMIT",
+            values.get("TRAFFIC_RAG_PER_PROJECT_DAILY_LIMIT"),
+            default=400,
+            minimum=1,
+            maximum=400,
+        ),
+    )
+    return config.validate()

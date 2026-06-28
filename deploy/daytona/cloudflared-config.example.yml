@@ -1,0 +1,13 @@
+tunnel: <owner-entered-tunnel-id>
+credentials-file: /home/daytona/traffic-rag/secrets/cloudflared-credentials.json
+protocol: http2
+
+ingress:
+  - hostname: hoidapgiaothong.pqt69.site
+    service: http://127.0.0.1:8000
+  - hostname: apihoidapgiaothong.pqt69.site
+    service: http://127.0.0.1:8000
+  - hostname: opshoidapgiaothong.pqt69.site
+    service: http://127.0.0.1:8000
+  - service: http_status:404
+

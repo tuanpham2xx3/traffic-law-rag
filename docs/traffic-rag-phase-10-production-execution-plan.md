@@ -530,29 +530,40 @@ in a release artifact.
 
 ### P10.10 - Production package
 
-- [ ] Add `traffic_rag` stable package and packaging metadata.
-- [ ] Extract/wrap approved runtime behavior from research modules.
-- [ ] Add typed production configuration with fail-fast validation.
-- [ ] Add FastAPI lifespan and singleton runtime.
-- [ ] Verify one corpus load/index build per process.
+- [x] Add `traffic_rag` stable package and packaging metadata.
+- [x] Extract/wrap approved runtime behavior from research modules.
+- [x] Add typed production configuration with fail-fast validation.
+- [x] Add FastAPI lifespan and singleton runtime.
+- [x] Verify one corpus load/index build per process.
+
+Local implementation evidence: `traffic_rag/`, `tests/production/`, and
+`tests/test_traffic_rag_runtime_api.py`; full repository suite `322 passed`.
 
 ### P10.11 - State and queue
 
-- [ ] Add SQLite WAL store and migrations.
-- [ ] Add global/project/session quota counters.
-- [ ] Add bounded priority queue and cancellation.
-- [ ] Add idempotency and safe request status.
-- [ ] Add verified answer cache and invalidation.
+- [x] Add SQLite WAL store and migrations.
+- [x] Add global/project/session quota counters.
+- [x] Add bounded priority queue and cancellation.
+- [x] Add idempotency and safe request status.
+- [x] Add verified answer cache and invalidation.
+
+Local implementation evidence: `traffic_rag/storage/sqlite.py`,
+`traffic_rag/state.py`, `traffic_rag/queue/service.py`, and queue/state tests.
 
 ### P10.12 - API and security
 
-- [ ] Add strict host routing and CORS.
-- [ ] Add Turnstile server verification.
-- [ ] Add anonymous session and CSRF.
-- [ ] Add chat admission, status, cancellation, and SSE.
+- [x] Add strict host routing and CORS.
+- [x] Add Turnstile server verification.
+- [x] Add anonymous session and CSRF.
+- [x] Add chat admission, status, cancellation, and SSE.
 - [ ] Add feedback retention.
 - [ ] Add Access JWT verification and operations roles.
-- [ ] Disable external machine API and public docs.
+- [x] Disable external machine API and public docs.
+
+Local implementation evidence: `traffic_rag/api/app.py` and
+`traffic_rag/auth/security.py`. The current Access verifier is fail-closed in
+production and has a deterministic local test adapter; live Cloudflare JWKS
+validation remains pending before public deployment.
 
 ### P10.13 - Runtime safety
 
@@ -594,9 +605,15 @@ in a release artifact.
 - [ ] Add bootstrap, preflight, smoke, install, and rollback scripts.
 - [ ] Install/configure Supervisor.
 - [ ] Configure Daytona entrypoint.
-- [ ] Configure HTTP/2-only tunnel and hostnames.
+- [x] Configure HTTP/2-only tunnel and hostnames.
 - [ ] Perform local/public smoke and port exposure checks.
 - [ ] Perform real stop/start recovery test.
+
+Local template evidence: `deploy/daytona/production.env.example`,
+`deploy/daytona/supervisord.conf`,
+`deploy/daytona/cloudflared-config.example.yml`, `preflight.sh`, `smoke.sh`,
+and `rollback-app.sh`. Owner-entered secrets and real Daytona checks are still
+required.
 
 ### P10.18 - Promotion
 
