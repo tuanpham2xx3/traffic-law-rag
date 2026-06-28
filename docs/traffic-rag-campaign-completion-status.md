@@ -264,3 +264,43 @@ Safety posture:
 - Rollback retriever remains `bm25_safe_router`.
 - Candidate retriever remains feature-flagged as `routed_intent_rerank`.
 - Canary still requires explicit deployment approval.
+
+## Phase 8 - API canary, router, and tracing
+
+Status: `complete / ready_for_limited_user_test`
+
+- Plan: `docs/traffic-rag-phase-8-router-agent-tracing-canary-plan.md`
+- Runtime app: `research/phase8_runtime_app.py`
+- Canary gate: `research/phase8_canary_gate.py`
+- Tracing: `research/phase8_tracing.py`
+- Router: `research/phase8_router.py`
+- Mock canary artifact: `data/laws/eval/research/phase8_canary/mock_h3/`
+- Real-smoke artifact: `data/laws/eval/research/phase8_canary/real_smoke_h3/`
+- Completion summary: `data/laws/eval/research/phase8_canary/phase8-completion-summary.md`
+
+Final decision: `phase8_ready_for_limited_user_test`
+
+Gate checks:
+
+- health check: `pass`
+- runtime smoke: `pass`
+- candidate source verification pass rate: `1.000`
+- unsupported claim count: `0`
+- unverified required claim count: `0`
+- citation outside context count: `0`
+- forbidden claim count: `0`
+- traces written: `pass`
+- real Gemini smoke: `pass`
+
+Router result:
+
+- `no_router`: pass
+- `rule_router`: no source-verification regression versus candidate baseline
+- LLM router / agentic router: not promoted in this phase
+
+Safety posture:
+
+- Rollback retriever remains `bm25_safe_router`.
+- Candidate retriever remains feature-flagged as `routed_intent_rerank`.
+- Raw Gemini key/query/prompt values were not written to Phase 8 artifacts.
+- Limited user test still requires explicit owner approval.
