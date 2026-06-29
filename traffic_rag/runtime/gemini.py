@@ -16,7 +16,7 @@ import urllib.request
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Protocol
+from typing import Any, Callable, Protocol
 
 from traffic_rag.runtime.cache import sha256_text
 
@@ -201,12 +201,14 @@ class GeminiRuntime:
         provider: GeminiProvider | None = None,
         *,
         monotonic: Any = time.monotonic,
+        provider_call_gate: Callable[[], None] | None = None,
     ) -> None:
         self.config = config or config_from_env()
         self._monotonic = monotonic
         self._pool_lock = threading.Lock()
         self._next_key_index = 0
         self._cooldown_until: dict[str, float] = {}
+        self.provider_call_gate = provider_call_gate
         if provider is not None:
             self.provider = provider
         elif self.config.provider == "google_gemini":
@@ -251,6 +253,8 @@ class GeminiRuntime:
             for _ in range(max(1, self.config.max_retries_per_key)):
                 attempts += 1
                 try:
+                    if self.provider_call_gate is not None:
+                        self.provider_call_gate()
                     response = self.provider.generate(
                         prompt=prompt,
                         model_id=self.config.model_id,

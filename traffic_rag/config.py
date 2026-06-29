@@ -56,6 +56,17 @@ def _bool(name: str, value: str | None, *, default: bool) -> bool:
     raise ConfigError(f"{name} must be true or false")
 
 
+def _float_between(name: str, value: str | None, *, default: float, minimum: float, maximum: float) -> float:
+    raw = value.strip() if isinstance(value, str) else ""
+    try:
+        result = default if not raw else float(raw)
+    except ValueError as exc:
+        raise ConfigError(f"{name} must be a number") from exc
+    if not minimum <= result <= maximum:
+        raise ConfigError(f"{name} must be between {minimum} and {maximum}")
+    return result
+
+
 def _csv(value: str | None, default: tuple[str, ...]) -> tuple[str, ...]:
     raw = value.strip() if isinstance(value, str) else ""
     if not raw:
@@ -138,6 +149,12 @@ class ProductionConfig:
     global_daily_limit: int = 4000
     per_project_rpm: int = 12
     per_project_daily_limit: int = 400
+    request_timeout_seconds: float = 45.0
+    sse_max_seconds: float = 60.0
+    sse_poll_interval: float = 0.5
+    sse_event_max_bytes: int = 65_536
+    sse_per_session: int = 2
+    provider_daily_request_budget: int = 400
 
     def __post_init__(self) -> None:
         if self.state_db_path is not None:
@@ -360,6 +377,48 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             default=400,
             minimum=1,
             maximum=400,
+        ),
+        request_timeout_seconds=_float_between(
+            "TRAFFIC_RAG_REQUEST_TIMEOUT_SECONDS",
+            values.get("TRAFFIC_RAG_REQUEST_TIMEOUT_SECONDS"),
+            default=45.0,
+            minimum=1.0,
+            maximum=120.0,
+        ),
+        sse_max_seconds=_float_between(
+            "TRAFFIC_RAG_SSE_MAX_SECONDS",
+            values.get("TRAFFIC_RAG_SSE_MAX_SECONDS"),
+            default=60.0,
+            minimum=1.0,
+            maximum=300.0,
+        ),
+        sse_poll_interval=_float_between(
+            "TRAFFIC_RAG_SSE_POLL_INTERVAL_SECONDS",
+            values.get("TRAFFIC_RAG_SSE_POLL_INTERVAL_SECONDS"),
+            default=0.5,
+            minimum=0.05,
+            maximum=5.0,
+        ),
+        sse_event_max_bytes=_int_between(
+            "TRAFFIC_RAG_SSE_EVENT_MAX_BYTES",
+            values.get("TRAFFIC_RAG_SSE_EVENT_MAX_BYTES"),
+            default=65_536,
+            minimum=1024,
+            maximum=262_144,
+        ),
+        sse_per_session=_int_between(
+            "TRAFFIC_RAG_SSE_PER_SESSION",
+            values.get("TRAFFIC_RAG_SSE_PER_SESSION"),
+            default=2,
+            minimum=1,
+            maximum=10,
+        ),
+        provider_daily_request_budget=_int_between(
+            "TRAFFIC_RAG_PROVIDER_DAILY_REQUEST_BUDGET",
+            values.get("TRAFFIC_RAG_PROVIDER_DAILY_REQUEST_BUDGET"),
+            default=400,
+            minimum=1,
+            maximum=4000,
         ),
     )
     return config.validate()

@@ -13,6 +13,7 @@ REQUIRED_TABLES = (
     "safe_audit_events",
     "alert_state",
     "rollout_state",
+    "provider_breaker",
 )
 
 __all__ = ["REQUIRED_TABLES", "SQLiteStore"]

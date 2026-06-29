@@ -123,7 +123,13 @@ def test_delete_session_requires_origin_cookie_and_csrf(tmp_path: Path) -> None:
 
 
 def test_delete_is_idempotent_clears_cookie_and_cancels_queued_work(tmp_path: Path) -> None:
-    with TestClient(_app(tmp_path), base_url=f"https://{API_HOST}") as client:
+    app = _app(tmp_path)
+
+    async def keep_queue_paused() -> None:
+        app.state.production.store.expire_inflight_requests()
+
+    app.state.production.start_workers = keep_queue_paused
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
         cookie, csrf = _new_session(client)
         request_id = _ask(client, cookie, csrf, key="queued-before-revoke")
 

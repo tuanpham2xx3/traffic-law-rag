@@ -43,6 +43,7 @@ class SafeMetricsSnapshot:
     cache_entries: int
     active_alerts: int
     runtime: dict[str, Any] = field(default_factory=dict)
+    overload_counters: dict[str, int] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -61,6 +62,7 @@ class SafeMetricsSnapshot:
             "cache_entries": self.cache_entries,
             "active_alerts": self.active_alerts,
             "runtime": _safe_runtime(self.runtime),
+            "overload_counters": dict(sorted(self.overload_counters.items())),
         }
 
 
@@ -205,6 +207,7 @@ def build_safe_metrics(
     session_quota_active: int = 0,
     environment: str = "production",
     release_id: str = "local",
+    overload_counters: dict[str, int] | None = None,
 ) -> SafeMetricsSnapshot:
     usage = shutil.disk_usage(state_dir if state_dir.exists() else state_dir.parent)
     used_percent = (usage.used / usage.total) * 100 if usage.total else 0.0
@@ -223,6 +226,7 @@ def build_safe_metrics(
         cache_entries=int(store.count_rows("verified_answer_cache")) if hasattr(store, "count_rows") else 0,
         active_alerts=int(store.count_active_alerts()) if hasattr(store, "count_active_alerts") else 0,
         runtime=runtime_health,
+        overload_counters=dict(overload_counters or {}),
     )
 
 

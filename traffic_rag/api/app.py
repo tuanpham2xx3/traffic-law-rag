@@ -7,12 +7,13 @@ import json
 import os
 import time
 import uuid
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from typing import Any
 
 from fastapi import Cookie, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
+from starlette.background import BackgroundTask
 
 from traffic_rag.auth.security import (
     AccessVerifier,
@@ -27,14 +28,16 @@ from traffic_rag.auth.security import (
     trusted_cloudflare_client_ip,
 )
 from traffic_rag.config import ProductionConfig, load_production_config
-from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull, QuotaExceeded, SessionQuota
+from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
+from traffic_rag.runtime.gemini import GeminiRuntimeError
 from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore
 from traffic_rag.monitoring import build_safe_metrics, evaluate_alerts
 
 
-def _safe_http_error(status_code: int, detail: str) -> HTTPException:
-    return HTTPException(status_code=status_code, detail=detail)
+def _safe_http_error(status_code: int, detail: str, *, retry_after: int | None = None) -> HTTPException:
+    headers = {"Retry-After": str(max(1, int(retry_after)))} if retry_after is not None else None
+    return HTTPException(status_code=status_code, detail=detail, headers=headers)
 
 
 class ProductionState:
@@ -55,7 +58,164 @@ class ProductionState:
         self.turnstile = turnstile
         self.access = access
         self.queue = AdmissionQueue(capacity=config.queue_capacity, max_wait_seconds=config.max_queue_wait_seconds)
-        self.session_quotas: dict[str, SessionQuota] = {}
+        self.provider_semaphore = asyncio.Semaphore(config.gemini_concurrency)
+        self.worker_tasks: list[asyncio.Task[None]] = []
+        self.sse_connections: dict[str, int] = {}
+        self.overload_counters: dict[str, int] = {
+            "allowed": 0,
+            "queue_full": 0,
+            "provider_breaker_open": 0,
+        }
+        self.provider_budget_at_attempt = False
+
+    def configure_provider_budget_gate(self) -> None:
+        gemini = getattr(self.runtime, "gemini", None)
+        if gemini is None or not hasattr(gemini, "provider_call_gate"):
+            self.provider_budget_at_attempt = False
+            return
+
+        def reserve_provider_attempt() -> None:
+            decision = self.store.consume_provider_budget(
+                limit=self.config.provider_daily_request_budget
+            )
+            if not decision.allowed:
+                self.store.open_provider_breaker(
+                    reason="provider_budget_exhausted",
+                    retry_after_seconds=decision.retry_after_seconds,
+                )
+                raise GeminiRuntimeError("provider_budget_exhausted")
+
+        gemini.provider_call_gate = reserve_provider_attempt
+        self.provider_budget_at_attempt = True
+
+    async def start_workers(self) -> None:
+        self.store.expire_inflight_requests()
+        self.worker_tasks = [
+            asyncio.create_task(self._worker_loop(), name=f"traffic-rag-worker-{index}")
+            for index in range(self.config.gemini_concurrency)
+        ]
+
+    async def stop_workers(self) -> None:
+        for task in self.worker_tasks:
+            task.cancel()
+        if self.worker_tasks:
+            await asyncio.gather(*self.worker_tasks, return_exceptions=True)
+        self.worker_tasks.clear()
+
+    async def _worker_loop(self) -> None:
+        while True:
+            item = await self.queue.next()
+            try:
+                if asyncio.get_running_loop().time() - item.created_at > self.config.max_queue_wait_seconds:
+                    self.store.transition_request(
+                        request_id=item.request_id,
+                        from_statuses=("accepted",),
+                        to_status="expired",
+                        error_class="queue_expired",
+                    )
+                    continue
+                if not self.store.transition_request(
+                    request_id=item.request_id,
+                    from_statuses=("accepted",),
+                    to_status="processing",
+                ):
+                    continue
+                session = self.store.get_session(item.session_hash)
+                if not session or session.get("revoked_at") or float(session["expires_at"]) <= time.time():
+                    self.store.transition_request(
+                        request_id=item.request_id,
+                        from_statuses=("processing",),
+                        to_status="cancelled",
+                        error_class="session_inactive",
+                    )
+                    continue
+                budget = None
+                if not self.provider_budget_at_attempt:
+                    budget = self.store.consume_provider_budget(
+                        limit=self.config.provider_daily_request_budget
+                    )
+                if budget is not None and not budget.allowed:
+                    self.overload_counters["provider_breaker_open"] += 1
+                    self.store.transition_request(
+                        request_id=item.request_id,
+                        from_statuses=("processing",),
+                        to_status="failed",
+                        result={
+                            "ok": False,
+                            "error": {
+                                "class": "provider_budget_exhausted",
+                                "retry_after": budget.retry_after_seconds,
+                            },
+                        },
+                        error_class="provider_budget_exhausted",
+                    )
+                    continue
+                call_task: asyncio.Task[Any] | None = None
+                try:
+                    async with self.provider_semaphore:
+                        if self.runtime is None:
+                            raise RuntimeError("runtime unavailable")
+                        call_task = asyncio.create_task(
+                            asyncio.to_thread(
+                                self.runtime.answer,
+                                {
+                                    "request_id": item.request_id,
+                                    "message": item.payload["message"],
+                                    "context": item.payload.get("context") or [],
+                                },
+                            )
+                        )
+                        done, _ = await asyncio.wait(
+                            {call_task},
+                            timeout=self.config.request_timeout_seconds,
+                        )
+                        if not done:
+                            self.store.transition_request(
+                                request_id=item.request_id,
+                                from_statuses=("processing",),
+                                to_status="expired",
+                                error_class="request_timeout",
+                            )
+                            with suppress(Exception):
+                                await asyncio.shield(call_task)
+                            continue
+                        result = call_task.result()
+                except asyncio.CancelledError:
+                    if call_task is not None and not call_task.done():
+                        with suppress(Exception):
+                            await asyncio.shield(call_task)
+                    raise
+                except Exception:
+                    self.store.transition_request(
+                        request_id=item.request_id,
+                        from_statuses=("processing",),
+                        to_status="failed",
+                        error_class="runtime_error",
+                    )
+                    continue
+                error_class = str((result.get("error") or {}).get("class") or "")
+                if error_class in {"rate_limit", "quota_exceeded", "all_keys_exhausted"}:
+                    retry_after = 60 if error_class == "rate_limit" else 300
+                    self.store.open_provider_breaker(
+                        reason=error_class,
+                        retry_after_seconds=retry_after,
+                    )
+                if result.get("ok"):
+                    target = "completed"
+                elif error_class in {"source_verification_failed", "bad_request", "out_of_scope"}:
+                    target = "refused"
+                else:
+                    target = "failed"
+                self.store.transition_request(
+                    request_id=item.request_id,
+                    from_statuses=("processing",),
+                    to_status=target,
+                    result=result,
+                    error_class=error_class,
+                )
+            finally:
+                self.queue.acknowledge_cancel(item.request_id)
+                self.queue.task_done()
 
 
 def create_app(
@@ -106,7 +266,12 @@ def create_app(
             state.runtime = create_runtime(config)
         if not state.runtime.ready:
             state.runtime.warm()
-        yield
+        state.configure_provider_budget_gate()
+        await state.start_workers()
+        try:
+            yield
+        finally:
+            await state.stop_workers()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.production = state
@@ -259,7 +424,7 @@ def create_app(
                 ),
             )
         except AuthUnavailable:
-            raise _safe_http_error(503, "verification unavailable")
+            raise _safe_http_error(503, "verification unavailable", retry_after=5)
         except AuthError:
             raise _safe_http_error(403, "turnstile rejected")
         bundle = state.session_signer.issue(lifetime_seconds=config.session_lifetime_seconds)
@@ -300,14 +465,10 @@ def create_app(
         if any(not isinstance(item, dict) or item.get("role") not in {"user", "assistant"} for item in context):
             raise _safe_http_error(400, "invalid context role")
         session_hash = str(session["session_hash"])
-        quota = state.session_quotas.setdefault(
-            session_hash,
-            SessionQuota(rpm_limit=config.session_rpm, daily_limit=config.session_daily_limit),
-        )
-        try:
-            quota.check_and_increment()
-        except QuotaExceeded:
-            raise _safe_http_error(429, "rate limited")
+        breaker_open, breaker_retry = state.store.provider_breaker_status()
+        if breaker_open:
+            state.overload_counters["provider_breaker_open"] += 1
+            raise _safe_http_error(503, "provider unavailable", retry_after=breaker_retry)
         request_id = str(uuid.uuid4())
         idempotency_hash = sha256_text(str(payload.get("idempotency_key") or request_id))
         try:
@@ -319,10 +480,56 @@ def create_app(
         except SessionInactive:
             raise _safe_http_error(401, "invalid session")
         if not created:
+            existing = state.store.get_request_status(request_id)
+            if existing and existing["status"] == "rejected":
+                error_class = str(existing.get("error_class") or "")
+                retry_after = int(
+                    ((existing.get("result") or {}).get("error") or {}).get("retry_after") or 1
+                )
+                detail = "queue full" if error_class == "queue_full" else "rate limited"
+                raise _safe_http_error(429, detail, retry_after=retry_after)
             return JSONResponse(
                 {"request_id": request_id, "event_url": f"/v1/requests/{request_id}/events"},
                 status_code=202,
             )
+        project_key = f"project${sha256_text(config.model_id)[:16]}"
+        quota = state.store.consume_quota_layers(
+            layers=(
+                ("global:rpm", "all", 60, config.global_rpm),
+                ("global:daily", "all", 86_400, config.global_daily_limit),
+                ("project:rpm", project_key, 60, config.per_project_rpm),
+                ("project:daily", project_key, 86_400, config.per_project_daily_limit),
+                ("session:rpm", session_hash, 60, config.session_rpm),
+                ("session:daily", session_hash, 86_400, config.session_daily_limit),
+            )
+        )
+        if not quota.allowed:
+            counter = {
+                "global:rpm": "rejected_global_rpm",
+                "global:daily": "rejected_global_daily",
+                "project:rpm": "rejected_project_rpm",
+                "project:daily": "rejected_project_daily",
+                "session:rpm": "rejected_session_rpm",
+                "session:daily": "rejected_session_daily",
+                "quota_capacity": "rejected_quota_capacity",
+            }.get(quota.scope, "rejected_unknown")
+            state.overload_counters[counter] = state.overload_counters.get(counter, 0) + 1
+            state.store.transition_request(
+                request_id=request_id,
+                from_statuses=("accepted",),
+                to_status="rejected",
+                result={
+                    "ok": False,
+                    "error": {
+                        "class": "rate_limited",
+                        "scope": quota.scope,
+                        "retry_after": quota.retry_after_seconds,
+                    },
+                },
+                error_class="rate_limited",
+            )
+            raise _safe_http_error(429, "rate limited", retry_after=quota.retry_after_seconds)
+        state.overload_counters["allowed"] += 1
         try:
             await state.queue.admit(
                 QueuedRequest(
@@ -333,13 +540,19 @@ def create_app(
                 )
             )
         except QueueFull:
-            state.store.set_request_status(
+            state.overload_counters["queue_full"] += 1
+            retry_after = min(60, max(1, int(state.queue.estimated_wait_seconds()) + 1))
+            state.store.transition_request(
                 request_id=request_id,
-                session_hash=session_hash,
-                status="rejected",
+                from_statuses=("accepted",),
+                to_status="rejected",
+                result={
+                    "ok": False,
+                    "error": {"class": "queue_full", "retry_after": retry_after},
+                },
                 error_class="queue_full",
             )
-            raise _safe_http_error(429, "queue full")
+            raise _safe_http_error(429, "queue full", retry_after=retry_after)
         return JSONResponse(
             {"request_id": request_id, "event_url": f"/v1/requests/{request_id}/events"},
             status_code=202,
@@ -363,7 +576,6 @@ def create_app(
         request_ids = state.store.revoke_session_and_cancel_requests(session_hash=session_hash)
         for request_id in request_ids:
             state.queue.cancel(request_id)
-        state.session_quotas.pop(session_hash, None)
         response = Response(status_code=204)
         response.delete_cookie(
             config.session_cookie_name,
@@ -400,14 +612,64 @@ def create_app(
         status = state.store.get_request_status(request_id)
         if not status or status["session_hash"] != session["session_hash"]:
             raise _safe_http_error(404, "not found")
+        session_hash = str(session["session_hash"])
+        active = state.sse_connections.get(session_hash, 0)
+        if active >= config.sse_per_session:
+            raise _safe_http_error(429, "too many streams", retry_after=1)
+        state.sse_connections[session_hash] = active + 1
+        released = False
+
+        def release_stream_slot() -> None:
+            nonlocal released
+            if released:
+                return
+            released = True
+            remaining = state.sse_connections.get(session_hash, 1) - 1
+            if remaining > 0:
+                state.sse_connections[session_hash] = remaining
+            else:
+                state.sse_connections.pop(session_hash, None)
 
         async def events():
-            yield "event: accepted\ndata: {}\n\n"
-            result = status.get("result") or {}
-            if result:
-                yield "event: completed\ndata: " + json.dumps(result, ensure_ascii=False, sort_keys=True) + "\n\n"
+            deadline = asyncio.get_running_loop().time() + config.sse_max_seconds
+            last_status = ""
+            last_heartbeat = asyncio.get_running_loop().time()
+            terminal = {"completed", "refused", "failed", "expired", "cancelled", "rejected"}
+            try:
+                while asyncio.get_running_loop().time() < deadline:
+                    if await request.is_disconnected():
+                        return
+                    current = state.store.get_request_status(request_id)
+                    if not current or current["session_hash"] != session_hash:
+                        return
+                    current_status = str(current["status"])
+                    if current_status != last_status:
+                        body: dict[str, Any] = {"status": current_status}
+                        if current_status in terminal:
+                            body["result"] = current.get("result") or {}
+                        data = json.dumps(body, ensure_ascii=False, sort_keys=True)
+                        encoded = f"event: status\ndata: {data}\n\n".encode("utf-8")
+                        if len(encoded) > config.sse_event_max_bytes:
+                            yield 'event: transport_error\ndata: {"error":"event_too_large"}\n\n'
+                            return
+                        yield encoded.decode("utf-8")
+                        last_status = current_status
+                        if current_status in terminal:
+                            return
+                    now = asyncio.get_running_loop().time()
+                    if now - last_heartbeat >= 15:
+                        yield ": keepalive\n\n"
+                        last_heartbeat = now
+                    await asyncio.sleep(config.sse_poll_interval)
+            finally:
+                release_stream_slot()
 
-        return StreamingResponse(events(), media_type="text/event-stream")
+        return StreamingResponse(
+            events(),
+            media_type="text/event-stream",
+            headers={"X-Accel-Buffering": "no"},
+            background=BackgroundTask(release_stream_slot),
+        )
 
     async def require_ops_principal(
         request: Request,
@@ -436,9 +698,10 @@ def create_app(
             queue=state.queue,
             runtime_health=runtime_health,
             state_dir=state.config.sqlite_path.parent,
-            session_quota_active=len(state.session_quotas),
+            session_quota_active=0,
             environment="production",
             release_id=os.environ.get("TRAFFIC_RAG_RELEASE_ID", "local"),
+            overload_counters=state.overload_counters,
         )
         alerts = [event.safe_payload() for event in evaluate_alerts(metrics)]
         return {

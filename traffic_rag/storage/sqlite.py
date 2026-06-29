@@ -24,6 +24,7 @@ REQUIRED_TABLES = (
     "safe_audit_events",
     "alert_state",
     "rollout_state",
+    "provider_breaker",
 )
 
 
@@ -165,6 +166,14 @@ CREATE INDEX IF NOT EXISTS idx_project_quota_window
 CREATE INDEX IF NOT EXISTS idx_session_quota_window
   ON session_quota_counters(window_start);
 """),
+    (3, """
+CREATE TABLE IF NOT EXISTS provider_breaker (
+  name TEXT PRIMARY KEY,
+  open_until REAL NOT NULL,
+  reason TEXT NOT NULL,
+  updated_at REAL NOT NULL
+);
+"""),
 )
 
 
@@ -182,6 +191,13 @@ class QuotaDecision:
     count: int
     limit: int
     retry_after_seconds: int
+
+
+@dataclass(frozen=True)
+class LayeredQuotaDecision:
+    allowed: bool
+    scope: str = ""
+    retry_after_seconds: int = 0
 
 
 @dataclass
@@ -414,6 +430,166 @@ class SQLiteStore:
                 (scope, key, window_start),
             ).fetchone()["count"])
         return QuotaDecision(allowed, count, limit, window_start + window_seconds - current)
+
+    def consume_quota_layers(
+        self,
+        *,
+        layers: tuple[tuple[str, str, int, int], ...],
+        now: int | None = None,
+    ) -> LayeredQuotaDecision:
+        """Consume all quota layers atomically, or consume none on rejection."""
+        current = int(time.time() if now is None else now)
+        prepared: list[tuple[str, str, int, int, int]] = []
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute(
+                "DELETE FROM quota_counters WHERE window_start < ?",
+                (current - 172_800,),
+            )
+            row_count = int(
+                conn.execute("SELECT COUNT(*) AS count FROM quota_counters").fetchone()["count"]
+            )
+            if row_count >= 100_000:
+                return LayeredQuotaDecision(
+                    allowed=False,
+                    scope="quota_capacity",
+                    retry_after_seconds=60,
+                )
+            for scope, key, window_seconds, limit in layers:
+                window_start = current - current % window_seconds
+                row = conn.execute(
+                    """
+                    SELECT count FROM quota_counters
+                    WHERE scope = ? AND key = ? AND window_start = ?
+                    """,
+                    (scope, key, window_start),
+                ).fetchone()
+                count = int(row["count"]) if row else 0
+                if count >= limit:
+                    return LayeredQuotaDecision(
+                        allowed=False,
+                        scope=scope,
+                        retry_after_seconds=max(1, window_start + window_seconds - current),
+                    )
+                prepared.append((scope, key, window_start, count + 1, window_seconds))
+            for scope, key, window_start, count, _ in prepared:
+                conn.execute(
+                    """
+                    INSERT INTO quota_counters(scope, key, window_start, count)
+                    VALUES (?, ?, ?, ?)
+                    ON CONFLICT(scope, key, window_start)
+                    DO UPDATE SET count = excluded.count
+                    """,
+                    (scope, key, window_start, count),
+                )
+        return LayeredQuotaDecision(allowed=True)
+
+    def consume_provider_budget(self, *, limit: int, now: int | None = None) -> QuotaDecision:
+        return self.increment_quota(
+            scope="provider:daily",
+            key="global",
+            limit=limit,
+            window_seconds=86_400,
+            now=now,
+        )
+
+    def provider_budget_status(self, *, limit: int, now: int | None = None) -> QuotaDecision:
+        current = int(time.time() if now is None else now)
+        window_start = current - current % 86_400
+        with self.connect() as conn:
+            row = conn.execute(
+                """
+                SELECT count FROM quota_counters
+                WHERE scope = 'provider:daily' AND key = 'global' AND window_start = ?
+                """,
+                (window_start,),
+            ).fetchone()
+        count = int(row["count"]) if row else 0
+        return QuotaDecision(
+            allowed=count < limit,
+            count=count,
+            limit=limit,
+            retry_after_seconds=max(1, window_start + 86_400 - current),
+        )
+
+    def open_provider_breaker(
+        self,
+        *,
+        reason: str,
+        retry_after_seconds: int,
+        now: float | None = None,
+    ) -> None:
+        current = time.time() if now is None else now
+        bounded_retry = min(3600, max(1, int(retry_after_seconds)))
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO provider_breaker(name, open_until, reason, updated_at)
+                VALUES ('global', ?, ?, ?)
+                ON CONFLICT(name) DO UPDATE SET
+                  open_until = MAX(provider_breaker.open_until, excluded.open_until),
+                  reason = excluded.reason,
+                  updated_at = excluded.updated_at
+                """,
+                (current + bounded_retry, reason, current),
+            )
+
+    def provider_breaker_status(self, *, now: float | None = None) -> tuple[bool, int]:
+        current = time.time() if now is None else now
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT open_until FROM provider_breaker WHERE name = 'global'"
+            ).fetchone()
+        if not row or float(row["open_until"]) <= current:
+            return False, 0
+        return True, max(1, int(float(row["open_until"]) - current))
+
+    def transition_request(
+        self,
+        *,
+        request_id: str,
+        from_statuses: tuple[str, ...],
+        to_status: str,
+        result: dict[str, Any] | None = None,
+        error_class: str = "",
+    ) -> bool:
+        allowed = {
+            "accepted": {"processing", "cancelled", "expired", "rejected"},
+            "processing": {"completed", "refused", "failed", "expired", "cancelled"},
+        }
+        if not from_statuses or any(to_status not in allowed.get(status, set()) for status in from_statuses):
+            return False
+        placeholders = ",".join("?" for _ in from_statuses)
+        with self.connect() as conn:
+            cursor = conn.execute(
+                f"""
+                UPDATE request_status
+                SET status = ?, updated_at = ?, result_json = ?, error_class = ?
+                WHERE request_id = ? AND status IN ({placeholders})
+                """,
+                (
+                    to_status,
+                    time.time(),
+                    json.dumps(result or {}, ensure_ascii=False, sort_keys=True),
+                    error_class,
+                    request_id,
+                    *from_statuses,
+                ),
+            )
+        return cursor.rowcount == 1
+
+    def expire_inflight_requests(self) -> int:
+        with self.connect() as conn:
+            cursor = conn.execute(
+                """
+                UPDATE request_status
+                SET status = 'expired', updated_at = ?, result_json = '{}',
+                    error_class = 'worker_restart'
+                WHERE status IN ('accepted', 'processing')
+                """,
+                (time.time(),),
+            )
+        return int(cursor.rowcount)
 
     def set_cached_answer(self, *, cache_key: str, source_fingerprint: str,
                           value: dict[str, Any], ttl_seconds: int, now: int | None = None) -> None:
