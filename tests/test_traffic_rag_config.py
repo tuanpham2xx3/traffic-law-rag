@@ -14,6 +14,7 @@ def _production_env(**overrides):
         "TRAFFIC_RAG_CF_ACCESS_ISSUER": "https://team.cloudflareaccess.com",
         "TRAFFIC_RAG_CF_ACCESS_AUDIENCE": "audience",
         "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL": "owner@example.test",
+        "TRAFFIC_RAG_CF_ACCESS_JWKS_URL": "https://team.cloudflareaccess.com/cdn-cgi/access/certs",
     }
     env.update(overrides)
     return env
@@ -34,6 +35,15 @@ def test_production_config_requires_secret_and_access_settings():
 
     with pytest.raises(ConfigError, match="TRAFFIC_RAG_TURNSTILE_SECRET"):
         ProductionConfig.from_env(env)
+
+
+def test_production_config_requires_jwks_url_to_match_access_issuer():
+    with pytest.raises(ConfigError, match="match the HTTPS issuer"):
+        ProductionConfig.from_env(
+            _production_env(
+                TRAFFIC_RAG_CF_ACCESS_JWKS_URL="https://attacker.example/cdn-cgi/access/certs"
+            )
+        )
 
 
 def test_production_config_rejects_docs_and_wildcard_hosts():

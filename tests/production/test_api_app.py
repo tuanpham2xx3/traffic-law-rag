@@ -77,12 +77,16 @@ def test_api_rejects_chat_without_session(tmp_path):
 
 
 def test_factory_has_unique_routes_and_disables_legacy_chat_in_production(tmp_path):
-    config = ProductionConfig(sqlite_path=tmp_path / "runtime.sqlite3", dry_run_auth=False)
+    config = ProductionConfig(
+        sqlite_path=tmp_path / "runtime.sqlite3",
+        dry_run_auth=False,
+        access_jwks_url="https://team.cloudflareaccess.com/cdn-cgi/access/certs",
+    )
     app = create_fastapi_app(
         config,
         runtime=None,
         session_secret="test-session-secret-must-be-at-least-32-chars",
-        turnstile=TurnstileVerifier(test_mode=True),
+        turnstile=TurnstileVerifier(secret="turnstile-test-secret"),
         access=AccessVerifier(owner_email="owner@example.com"),
     )
     route_pairs = [
@@ -98,10 +102,41 @@ def test_factory_has_unique_routes_and_disables_legacy_chat_in_production(tmp_pa
 
 
 def test_factory_rejects_missing_session_secret(tmp_path):
-    config = ProductionConfig(sqlite_path=tmp_path / "runtime.sqlite3", dry_run_auth=False)
+    config = ProductionConfig(
+        sqlite_path=tmp_path / "runtime.sqlite3",
+        dry_run_auth=False,
+        access_jwks_url="https://team.cloudflareaccess.com/cdn-cgi/access/certs",
+    )
 
     with pytest.raises(AuthError, match="session signing secret"):
-        create_fastapi_app(config, turnstile=TurnstileVerifier(test_mode=True))
+        create_fastapi_app(config, turnstile=TurnstileVerifier(secret="turnstile-test-secret"))
+
+
+def test_factory_rejects_test_auth_adapters_in_production(tmp_path):
+    config = ProductionConfig(
+        sqlite_path=tmp_path / "runtime.sqlite3",
+        dry_run_auth=False,
+        access_jwks_url="https://team.cloudflareaccess.com/cdn-cgi/access/certs",
+    )
+
+    with pytest.raises(AuthError, match="test Turnstile"):
+        create_fastapi_app(
+            config,
+            session_secret="test-session-secret-must-be-at-least-32-chars",
+            turnstile=TurnstileVerifier(test_mode=True),
+        )
+    with pytest.raises(AuthError, match="test Access"):
+        create_fastapi_app(
+            config,
+            session_secret="test-session-secret-must-be-at-least-32-chars",
+            turnstile=TurnstileVerifier(secret="turnstile-test-secret"),
+            access=AccessVerifier(
+                owner_email="owner@example.com",
+                audience="aud",
+                issuer="iss",
+                test_secret="forbidden-test-secret",
+            ),
+        )
 
 
 def test_factory_does_not_allow_migrations_to_be_bypassed(tmp_path):

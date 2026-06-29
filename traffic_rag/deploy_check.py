@@ -37,6 +37,7 @@ def main(argv: list[str] | None = None) -> int:
         "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL",
         "TRAFFIC_RAG_CF_ACCESS_ISSUER",
         "TRAFFIC_RAG_CF_ACCESS_AUDIENCE",
+        "TRAFFIC_RAG_CF_ACCESS_JWKS_URL",
         "TELEGRAM_BOT_TOKEN",
         "TELEGRAM_ALERT_CHAT_ID",
     )

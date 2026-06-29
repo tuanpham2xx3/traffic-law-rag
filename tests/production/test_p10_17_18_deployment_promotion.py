@@ -23,6 +23,7 @@ def _production_env_text() -> str:
             "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL": "owner@example.test",
             "TRAFFIC_RAG_CF_ACCESS_ISSUER": "https://team.cloudflareaccess.com",
             "TRAFFIC_RAG_CF_ACCESS_AUDIENCE": "access-audience",
+            "TRAFFIC_RAG_CF_ACCESS_JWKS_URL": "https://team.cloudflareaccess.com/cdn-cgi/access/certs",
             "TELEGRAM_BOT_TOKEN": "123456:telegram-token",
             "TELEGRAM_ALERT_CHAT_ID": "-1001234567890",
             "R2_ENDPOINT_URL": "https://example-account.r2.cloudflarestorage.com",

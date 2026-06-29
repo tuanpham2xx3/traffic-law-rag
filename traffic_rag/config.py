@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping
+from urllib.parse import urlparse
 
 
 PUBLIC_HOST = "hoidapgiaothong.pqt69.site"
@@ -102,6 +103,13 @@ class ProductionConfig:
     access_audience_env: str = "TRAFFIC_RAG_CF_ACCESS_AUDIENCE"
     access_issuer_env: str = "TRAFFIC_RAG_CF_ACCESS_ISSUER"
     access_owner_email_env: str = "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL"
+    turnstile_verify_timeout_seconds: int = 5
+    turnstile_connect_timeout_seconds: int = 2
+    turnstile_max_age_seconds: int = 300
+    access_jwks_url: str = ""
+    access_jwks_ttl_seconds: int = 300
+    auth_clock_skew_seconds: int = 30
+    auth_request_timeout_seconds: int = 5
     queue_capacity: int = 40
     max_queue_wait_seconds: int = 20
     gemini_concurrency: int = 8
@@ -171,6 +179,10 @@ class ProductionConfig:
     def retriever_variant(self) -> str:
         return self.default_retriever
 
+    @property
+    def is_production(self) -> bool:
+        return not self.dry_run_auth
+
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> "ProductionConfig":
         return load_production_config(env)
@@ -215,6 +227,10 @@ class ProductionConfig:
             raise ConfigError("Gemini daily limits exceed approved launch guardrails")
         if self.per_project_rpm > 12:
             raise ConfigError("per-project RPM exceeds approved launch guardrail")
+        if self.is_production:
+            parsed = urlparse(self.access_jwks_url)
+            if parsed.scheme != "https" or not parsed.netloc or parsed.query or parsed.fragment:
+                raise ConfigError("Cloudflare Access JWKS URL must be an absolute HTTPS URL")
         return self
 
 
@@ -228,9 +244,29 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             "TRAFFIC_RAG_CF_ACCESS_ISSUER",
             "TRAFFIC_RAG_CF_ACCESS_AUDIENCE",
             "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL",
+            "TRAFFIC_RAG_CF_ACCESS_JWKS_URL",
         ):
             if not values.get(required):
                 raise ConfigError(f"{required} is required in production")
+        issuer = urlparse(values["TRAFFIC_RAG_CF_ACCESS_ISSUER"])
+        jwks = urlparse(values["TRAFFIC_RAG_CF_ACCESS_JWKS_URL"])
+        try:
+            invalid_access_urls = (
+                issuer.scheme != "https"
+                or jwks.scheme != "https"
+                or issuer.hostname != jwks.hostname
+                or issuer.port not in (None, 443)
+                or jwks.port not in (None, 443)
+                or issuer.username is not None
+                or jwks.username is not None
+                or jwks.path != "/cdn-cgi/access/certs"
+                or jwks.query
+                or jwks.fragment
+            )
+        except ValueError:
+            invalid_access_urls = True
+        if invalid_access_urls:
+            raise ConfigError("Cloudflare Access JWKS URL must match the HTTPS issuer origin and certs path")
     else:
         _validate_no_secret_in_public_config(values)
 
@@ -273,6 +309,49 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         rollback_retriever_variant=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
         docs_enabled=_bool("TRAFFIC_RAG_DOCS_ENABLED", values.get("TRAFFIC_RAG_DOCS_ENABLED"), default=False),
         dry_run_auth=not production_env,
+        turnstile_verify_timeout_seconds=_int_between(
+            "TRAFFIC_RAG_TURNSTILE_VERIFY_TIMEOUT_SECONDS",
+            values.get("TRAFFIC_RAG_TURNSTILE_VERIFY_TIMEOUT_SECONDS"),
+            default=5,
+            minimum=1,
+            maximum=15,
+        ),
+        turnstile_connect_timeout_seconds=_int_between(
+            "TRAFFIC_RAG_TURNSTILE_CONNECT_TIMEOUT_SECONDS",
+            values.get("TRAFFIC_RAG_TURNSTILE_CONNECT_TIMEOUT_SECONDS"),
+            default=2,
+            minimum=1,
+            maximum=10,
+        ),
+        turnstile_max_age_seconds=_int_between(
+            "TRAFFIC_RAG_TURNSTILE_MAX_AGE_SECONDS",
+            values.get("TRAFFIC_RAG_TURNSTILE_MAX_AGE_SECONDS"),
+            default=300,
+            minimum=60,
+            maximum=300,
+        ),
+        access_jwks_url=values.get("TRAFFIC_RAG_CF_ACCESS_JWKS_URL", ""),
+        access_jwks_ttl_seconds=_int_between(
+            "TRAFFIC_RAG_CF_ACCESS_JWKS_TTL_SECONDS",
+            values.get("TRAFFIC_RAG_CF_ACCESS_JWKS_TTL_SECONDS"),
+            default=300,
+            minimum=30,
+            maximum=3600,
+        ),
+        auth_clock_skew_seconds=_int_between(
+            "TRAFFIC_RAG_AUTH_CLOCK_SKEW_SECONDS",
+            values.get("TRAFFIC_RAG_AUTH_CLOCK_SKEW_SECONDS"),
+            default=30,
+            minimum=0,
+            maximum=60,
+        ),
+        auth_request_timeout_seconds=_int_between(
+            "TRAFFIC_RAG_AUTH_REQUEST_TIMEOUT_SECONDS",
+            values.get("TRAFFIC_RAG_AUTH_REQUEST_TIMEOUT_SECONDS"),
+            default=5,
+            minimum=1,
+            maximum=15,
+        ),
         global_daily_limit=_int_between("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT", values.get("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT"), default=4000, minimum=1, maximum=4000),
         per_project_rpm=_int_between("TRAFFIC_RAG_PER_PROJECT_RPM", values.get("TRAFFIC_RAG_PER_PROJECT_RPM"), default=12, minimum=1, maximum=12),
         per_project_daily_limit=_int_between(

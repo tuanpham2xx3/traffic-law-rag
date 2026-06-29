@@ -10,18 +10,21 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Any
 
-from fastapi import Cookie, FastAPI, Header, HTTPException, Request, Response
+from fastapi import Cookie, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from traffic_rag.auth.security import (
     AccessVerifier,
+    AccessPrincipal,
     AuthError,
+    AuthUnavailable,
     SessionSigner,
     TurnstileVerifier,
     require_exact_origin,
     route_zone_for_host,
     verify_csrf,
+    trusted_cloudflare_client_ip,
 )
 from traffic_rag.config import ProductionConfig, load_production_config
 from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull, QuotaExceeded, SessionQuota
@@ -67,17 +70,32 @@ def create_app(
     config = (config or load_production_config()).validate()
     store = store or SQLiteStore(config.sqlite_path)
     session_secret = session_secret or os.environ.get(config.session_signing_secret_env, "")
+    if config.is_production and turnstile is not None and turnstile.test_mode:
+        raise AuthError("test Turnstile verifier is forbidden in production")
+    if config.is_production and access is not None and access.test_secret:
+        raise AuthError("test Access verifier is forbidden in production")
     state = ProductionState(
         config=config,
         store=store,
         runtime=runtime,
         session_signer=SessionSigner(session_secret),
-        turnstile=turnstile or TurnstileVerifier(secret=os.environ.get(config.turnstile_secret_env, "")),
+        turnstile=turnstile
+        or TurnstileVerifier(
+            secret=os.environ.get(config.turnstile_secret_env, ""),
+            connect_timeout_seconds=config.turnstile_connect_timeout_seconds,
+            total_timeout_seconds=config.turnstile_verify_timeout_seconds,
+            max_age_seconds=config.turnstile_max_age_seconds,
+            clock_skew_seconds=config.auth_clock_skew_seconds,
+        ),
         access=access
         or AccessVerifier(
             owner_email=os.environ.get(config.access_owner_email_env, ""),
             audience=os.environ.get(config.access_audience_env, ""),
             issuer=os.environ.get(config.access_issuer_env, ""),
+            jwks_url=config.access_jwks_url,
+            jwks_ttl_seconds=config.access_jwks_ttl_seconds,
+            clock_skew_seconds=config.auth_clock_skew_seconds,
+            request_timeout_seconds=config.auth_request_timeout_seconds,
         ),
     )
 
@@ -189,11 +207,17 @@ def create_app(
         if payload.get("action") != "chat_session":
             raise _safe_http_error(400, "invalid action")
         try:
-            state.turnstile.verify(
+            await state.turnstile.verify(
                 token=str(payload.get("turnstile_token") or ""),
                 expected_action="chat_session",
                 expected_hostname=config.public_host,
+                remote_ip=trusted_cloudflare_client_ip(
+                    peer_host=request.client.host if request.client else None,
+                    header_value=request.headers.get("cf-connecting-ip"),
+                ),
             )
+        except AuthUnavailable:
+            raise _safe_http_error(503, "verification unavailable")
         except AuthError:
             raise _safe_http_error(403, "turnstile rejected")
         bundle = state.session_signer.issue(lifetime_seconds=config.session_lifetime_seconds)
@@ -303,23 +327,27 @@ def create_app(
 
         return StreamingResponse(events(), media_type="text/event-stream")
 
-    @app.get("/ops/health")
-    async def ops_health(request: Request, cf_access_jwt_assertion: str | None = Header(default=None)):
+    async def require_ops_principal(
+        request: Request,
+        cf_access_jwt_assertion: str | None = Header(default=None),
+    ) -> AccessPrincipal:
         _require_ops(request)
         try:
-            principal = state.access.verify(cf_access_jwt_assertion)
+            return await state.access.verify(cf_access_jwt_assertion)
         except AuthError:
             raise _safe_http_error(403, "forbidden")
+
+    @app.get("/ops/health")
+    async def ops_health(
+        principal: AccessPrincipal = Depends(require_ops_principal),
+    ):
         runtime_health = state.runtime.health() if state.runtime else {"ready": False}
-        return {"ok": True, "principal": {"email": principal.email, "role": principal.role}, "runtime": runtime_health}
+        return {"ok": True, "principal": {"role": principal.role}, "runtime": runtime_health}
 
     @app.get("/ops/metrics")
-    async def ops_metrics(request: Request, cf_access_jwt_assertion: str | None = Header(default=None)):
-        _require_ops(request)
-        try:
-            principal = state.access.verify(cf_access_jwt_assertion)
-        except AuthError:
-            raise _safe_http_error(403, "forbidden")
+    async def ops_metrics(
+        principal: AccessPrincipal = Depends(require_ops_principal),
+    ):
         runtime_health = state.runtime.health() if state.runtime else {"ready": False}
         metrics = build_safe_metrics(
             store=state.store,
@@ -333,7 +361,7 @@ def create_app(
         alerts = [event.safe_payload() for event in evaluate_alerts(metrics)]
         return {
             "ok": True,
-            "principal": {"email": principal.email, "role": principal.role},
+            "principal": {"role": principal.role},
             "metrics": metrics.as_dict(),
             "alerts": alerts,
         }
