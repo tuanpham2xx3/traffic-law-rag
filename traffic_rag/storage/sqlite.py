@@ -9,8 +9,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from traffic_rag.runtime.cache import canonical_json, sha256_text
 
-SCHEMA_VERSION = 1
+
 FORBIDDEN_CONTENT_COLUMNS = {"raw_query", "raw_prompt", "raw_answer", "gemini_key", "chat_history"}
 REQUIRED_TABLES = (
     "sessions",
@@ -26,13 +27,11 @@ REQUIRED_TABLES = (
 )
 
 
-SCHEMA = """
-PRAGMA journal_mode=WAL;
-PRAGMA busy_timeout=5000;
-
+MIGRATIONS: tuple[tuple[int, str], ...] = (
+    (1, """
 CREATE TABLE IF NOT EXISTS schema_migrations (
   version INTEGER PRIMARY KEY,
-  applied_at REAL NOT NULL
+  applied_at INTEGER NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS sessions (
@@ -53,7 +52,8 @@ CREATE TABLE IF NOT EXISTS request_status (
   created_at REAL NOT NULL,
   updated_at REAL NOT NULL,
   result_json TEXT,
-  error_class TEXT
+  error_class TEXT,
+  FOREIGN KEY(session_hash) REFERENCES sessions(session_hash)
 );
 
 CREATE TABLE IF NOT EXISTS idempotency (
@@ -61,7 +61,8 @@ CREATE TABLE IF NOT EXISTS idempotency (
   idempotency_hash TEXT NOT NULL,
   request_id TEXT NOT NULL,
   created_at REAL NOT NULL,
-  PRIMARY KEY(session_hash, idempotency_hash)
+  PRIMARY KEY(session_hash, idempotency_hash),
+  FOREIGN KEY(session_hash) REFERENCES sessions(session_hash)
 );
 
 CREATE TABLE IF NOT EXISTS project_quota_counters (
@@ -97,7 +98,9 @@ CREATE TABLE IF NOT EXISTS feedback (
   categories_json TEXT NOT NULL,
   comment_redacted TEXT,
   expires_at REAL NOT NULL,
-  created_at REAL NOT NULL
+  created_at REAL NOT NULL,
+  FOREIGN KEY(session_hash) REFERENCES sessions(session_hash),
+  FOREIGN KEY(request_id) REFERENCES request_status(request_id)
 );
 
 CREATE TABLE IF NOT EXISTS safe_audit_events (
@@ -121,32 +124,98 @@ CREATE TABLE IF NOT EXISTS rollout_state (
   value_json TEXT NOT NULL,
   updated_at REAL NOT NULL
 );
-"""
+
+CREATE TABLE IF NOT EXISTS request_status_legacy (
+  request_id TEXT PRIMARY KEY,
+  idempotency_key TEXT UNIQUE,
+  query_sha256 TEXT NOT NULL,
+  status TEXT NOT NULL,
+  response_json TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS quota_counters (
+  scope TEXT NOT NULL,
+  key TEXT NOT NULL,
+  window_start INTEGER NOT NULL,
+  count INTEGER NOT NULL,
+  PRIMARY KEY(scope, key, window_start)
+);
+
+CREATE TABLE IF NOT EXISTS verified_answer_cache_legacy (
+  cache_key TEXT PRIMARY KEY,
+  value_json TEXT NOT NULL,
+  source_fingerprint TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+"""),
+    (2, """
+CREATE INDEX IF NOT EXISTS idx_request_status_session_created
+  ON request_status(session_hash, created_at);
+CREATE INDEX IF NOT EXISTS idx_idempotency_created
+  ON idempotency(created_at);
+CREATE INDEX IF NOT EXISTS idx_verified_answer_cache_expires
+  ON verified_answer_cache(expires_at);
+CREATE INDEX IF NOT EXISTS idx_feedback_expires
+  ON feedback(expires_at);
+CREATE INDEX IF NOT EXISTS idx_project_quota_window
+  ON project_quota_counters(window_start);
+CREATE INDEX IF NOT EXISTS idx_session_quota_window
+  ON session_quota_counters(window_start);
+"""),
+)
 
 
 class StorageError(RuntimeError):
     pass
 
 
+@dataclass(frozen=True)
+class QuotaDecision:
+    allowed: bool
+    count: int
+    limit: int
+    retry_after_seconds: int
+
+
 @dataclass
 class SQLiteStore:
-    path: Path
+    path: Path | str
+
+    def __post_init__(self) -> None:
+        self.path = Path(self.path)
 
     def connect(self) -> sqlite3.Connection:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         conn = sqlite3.connect(self.path)
         conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("PRAGMA foreign_keys=ON")
         conn.execute("PRAGMA busy_timeout=5000")
         return conn
 
     def migrate(self) -> None:
         with self.connect() as conn:
-            conn.executescript(SCHEMA)
-            _assert_no_forbidden_columns(conn)
             conn.execute(
-                "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
-                (SCHEMA_VERSION, time.time()),
+                "CREATE TABLE IF NOT EXISTS schema_migrations "
+                "(version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)"
             )
+            applied = {
+                int(row["version"])
+                for row in conn.execute("SELECT version FROM schema_migrations")
+                if str(row["version"]).isdigit()
+            }
+            for version, sql in MIGRATIONS:
+                if version in applied:
+                    continue
+                conn.executescript(sql)
+                _assert_no_forbidden_columns(conn)
+                conn.execute(
+                    "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
+                    (version, int(time.time())),
+                )
 
     def table_names(self) -> set[str]:
         with self.connect() as conn:
@@ -170,17 +239,114 @@ class SQLiteStore:
 
     def remember_idempotency(self, *, session_hash: str, idempotency_hash: str, request_id: str) -> str:
         with self.connect() as conn:
-            existing = conn.execute(
+            conn.execute(
+                """
+                INSERT INTO idempotency(session_hash, idempotency_hash, request_id, created_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(session_hash, idempotency_hash) DO NOTHING
+                """,
+                (session_hash, idempotency_hash, request_id, time.time()),
+            )
+            winner = conn.execute(
                 "SELECT request_id FROM idempotency WHERE session_hash = ? AND idempotency_hash = ?",
                 (session_hash, idempotency_hash),
             ).fetchone()
-            if existing:
-                return str(existing["request_id"])
+            return str(winner["request_id"])
+
+    # Compatibility methods used by the RAG runtime. They live here so there is
+    # one SQLite implementation even while callers migrate to the product API.
+    def begin_request(self, *, request_id: str, query: str, idempotency_key: str | None = None) -> dict[str, Any]:
+        now = int(time.time())
+        with self.connect() as conn:
+            try:
+                conn.execute(
+                    """
+                    INSERT INTO request_status_legacy
+                      (request_id, idempotency_key, query_sha256, status, created_at, updated_at)
+                    VALUES (?, ?, ?, 'accepted', ?, ?)
+                    """,
+                    (request_id, idempotency_key, sha256_text(query), now, now),
+                )
+            except sqlite3.IntegrityError:
+                if not idempotency_key:
+                    raise
+                row = conn.execute(
+                    "SELECT request_id, status FROM request_status_legacy WHERE idempotency_key = ?",
+                    (idempotency_key,),
+                ).fetchone()
+                return {"created": False, "request_id": row["request_id"], "status": row["status"]}
+        return {"created": True, "request_id": request_id, "status": "accepted"}
+
+    def finish_request(self, *, request_id: str, status: str, response: dict[str, Any]) -> None:
+        with self.connect() as conn:
             conn.execute(
-                "INSERT INTO idempotency(session_hash, idempotency_hash, request_id, created_at) VALUES (?, ?, ?, ?)",
-                (session_hash, idempotency_hash, request_id, time.time()),
+                "UPDATE request_status_legacy SET status=?, response_json=?, updated_at=? WHERE request_id=?",
+                (status, canonical_json(response), int(time.time()), request_id),
             )
-            return request_id
+
+    def request_status(self, request_id: str) -> dict[str, Any] | None:
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM request_status_legacy WHERE request_id=?", (request_id,)
+            ).fetchone()
+        if row is None:
+            return None
+        return {
+            "request_id": row["request_id"],
+            "status": row["status"],
+            "query_sha256": row["query_sha256"],
+            "response": json.loads(row["response_json"]) if row["response_json"] else None,
+        }
+
+    def increment_quota(self, *, scope: str, key: str, limit: int, window_seconds: int,
+                        now: int | None = None) -> QuotaDecision:
+        current = int(time.time() if now is None else now)
+        window_start = current - current % window_seconds
+        if limit < 1:
+            return QuotaDecision(False, 0, limit, window_seconds)
+        with self.connect() as conn:
+            cursor = conn.execute(
+                """
+                INSERT INTO quota_counters(scope, key, window_start, count)
+                VALUES (?, ?, ?, 1)
+                ON CONFLICT(scope, key, window_start) DO UPDATE SET
+                  count = count + 1 WHERE count < ?
+                """,
+                (scope, key, window_start, limit),
+            )
+            allowed = cursor.rowcount > 0
+            count = int(conn.execute(
+                "SELECT count FROM quota_counters WHERE scope=? AND key=? AND window_start=?",
+                (scope, key, window_start),
+            ).fetchone()["count"])
+        return QuotaDecision(allowed, count, limit, window_start + window_seconds - current)
+
+    def set_cached_answer(self, *, cache_key: str, source_fingerprint: str,
+                          value: dict[str, Any], ttl_seconds: int, now: int | None = None) -> None:
+        current = int(time.time() if now is None else now)
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO verified_answer_cache_legacy
+                  (cache_key, value_json, source_fingerprint, created_at, expires_at)
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(cache_key) DO UPDATE SET value_json=excluded.value_json,
+                  source_fingerprint=excluded.source_fingerprint,
+                  created_at=excluded.created_at, expires_at=excluded.expires_at
+                """,
+                (cache_key, canonical_json(value), source_fingerprint, current, current + ttl_seconds),
+            )
+
+    def _get_legacy_cached_answer(self, *, cache_key: str, source_fingerprint: str,
+                                  now: int | None = None) -> dict[str, Any] | None:
+        current = int(time.time() if now is None else now)
+        with self.connect() as conn:
+            row = conn.execute(
+                """SELECT value_json FROM verified_answer_cache_legacy
+                   WHERE cache_key=? AND source_fingerprint=? AND expires_at>?""",
+                (cache_key, source_fingerprint, current),
+            ).fetchone()
+        return json.loads(row["value_json"]) if row else None
 
     def set_request_status(
         self,
@@ -236,7 +402,21 @@ class SQLiteStore:
                 (cache_key, corpus_fingerprint, verifier_version, json.dumps(answer, ensure_ascii=False, sort_keys=True), time.time(), expires_at),
             )
 
-    def get_cached_answer(self, *, cache_key: str, corpus_fingerprint: str, verifier_version: str) -> dict[str, Any] | None:
+    def get_cached_answer(
+        self,
+        *,
+        cache_key: str,
+        corpus_fingerprint: str | None = None,
+        verifier_version: str | None = None,
+        source_fingerprint: str | None = None,
+        now: int | None = None,
+    ) -> dict[str, Any] | None:
+        if source_fingerprint is not None:
+            return self._get_legacy_cached_answer(
+                cache_key=cache_key, source_fingerprint=source_fingerprint, now=now
+            )
+        if corpus_fingerprint is None or verifier_version is None:
+            raise TypeError("corpus_fingerprint and verifier_version are required")
         with self.connect() as conn:
             row = conn.execute(
                 """

@@ -1,5 +1,7 @@
+import pytest
 from fastapi.testclient import TestClient
 
+from traffic_rag.auth.security import AccessVerifier, AuthError, TurnstileVerifier
 from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
 from traffic_rag.api import create_fastapi_app
 from traffic_rag.config import API_HOST, OPS_HOST, PUBLIC_HOST, ProductionConfig
@@ -25,7 +27,13 @@ def _client(tmp_path):
             provider=MockGeminiProvider(responses=[{"answer": "Doi mu bao hiem.", "citations": ["c1"]}]),
         ),
     )
-    app = create_fastapi_app(config, runtime=runtime, migrate=True)
+    app = create_fastapi_app(
+        config,
+        runtime=runtime,
+        migrate=True,
+        session_secret="test-session-secret-must-be-at-least-32-chars",
+        turnstile=TurnstileVerifier(test_mode=True),
+    )
     return TestClient(app, base_url=f"https://{API_HOST}")
 
 
@@ -66,3 +74,42 @@ def test_api_rejects_chat_without_session(tmp_path):
         )
 
     assert response.status_code == 401
+
+
+def test_factory_has_unique_routes_and_disables_legacy_chat_in_production(tmp_path):
+    config = ProductionConfig(sqlite_path=tmp_path / "runtime.sqlite3", dry_run_auth=False)
+    app = create_fastapi_app(
+        config,
+        runtime=None,
+        session_secret="test-session-secret-must-be-at-least-32-chars",
+        turnstile=TurnstileVerifier(test_mode=True),
+        access=AccessVerifier(owner_email="owner@example.com"),
+    )
+    route_pairs = [
+        (method, route.path)
+        for route in app.routes
+        for method in getattr(route, "methods", ())
+    ]
+
+    assert len(route_pairs) == len(set(route_pairs))
+    assert ("POST", "/api/chat") not in route_pairs
+    assert ("GET", "/api/chat/stream") not in route_pairs
+    assert not {"/docs", "/redoc", "/openapi.json"} & {route.path for route in app.routes}
+
+
+def test_factory_rejects_missing_session_secret(tmp_path):
+    config = ProductionConfig(sqlite_path=tmp_path / "runtime.sqlite3", dry_run_auth=False)
+
+    with pytest.raises(AuthError, match="session signing secret"):
+        create_fastapi_app(config, turnstile=TurnstileVerifier(test_mode=True))
+
+
+def test_factory_does_not_allow_migrations_to_be_bypassed(tmp_path):
+    config = ProductionConfig(sqlite_path=tmp_path / "runtime.sqlite3")
+
+    with pytest.raises(ValueError, match="migrate=False"):
+        create_fastapi_app(
+            config,
+            migrate=False,
+            session_secret="test-session-secret-must-be-at-least-32-chars",
+        )

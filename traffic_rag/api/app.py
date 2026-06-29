@@ -26,7 +26,6 @@ from traffic_rag.auth.security import (
 from traffic_rag.config import ProductionConfig, load_production_config
 from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull, QuotaExceeded, SessionQuota
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
-from traffic_rag.security import InMemorySessionManager
 from traffic_rag.storage.sqlite import SQLiteStore
 from traffic_rag.monitoring import build_safe_metrics, evaluate_alerts
 
@@ -152,31 +151,32 @@ def create_app(
             "runtime": runtime_health,
         }
 
-    @app.post("/api/chat")
-    async def legacy_chat(request: Request) -> JSONResponse:
-        _require_api(request)
-        payload = await request.json()
-        if state.runtime is None:
-            raise _safe_http_error(503, "runtime unavailable")
-        result = state.runtime.answer(payload)
-        status = 200 if result.get("ok") else 400
-        if (result.get("error") or {}).get("class") in {"rate_limit", "quota_exceeded", "all_keys_exhausted"}:
-            status = 503
-        return JSONResponse(result, status_code=status)
-
-    @app.get("/api/chat/stream")
-    async def legacy_chat_stream(request: Request, query: str) -> StreamingResponse:
-        _require_api(request)
-
-        async def events():
+    if config.dry_run_auth:
+        @app.post("/api/chat", deprecated=True)
+        async def legacy_chat(request: Request) -> JSONResponse:
+            _require_api(request)
+            payload = await request.json()
             if state.runtime is None:
-                yield "event: error\ndata: {\"ok\":false}\n\n"
-                return
-            result = state.runtime.answer({"query": query})
-            event = "answer" if result.get("ok") else "error"
-            yield f"event: {event}\ndata: " + json.dumps(result, ensure_ascii=False, sort_keys=True) + "\n\n"
+                raise _safe_http_error(503, "runtime unavailable")
+            result = state.runtime.answer(payload)
+            status = 200 if result.get("ok") else 400
+            if (result.get("error") or {}).get("class") in {"rate_limit", "quota_exceeded", "all_keys_exhausted"}:
+                status = 503
+            return JSONResponse(result, status_code=status)
 
-        return StreamingResponse(events(), media_type="text/event-stream")
+        @app.get("/api/chat/stream", deprecated=True)
+        async def legacy_chat_stream(request: Request, query: str) -> StreamingResponse:
+            _require_api(request)
+
+            async def events():
+                if state.runtime is None:
+                    yield "event: error\ndata: {\"ok\":false}\n\n"
+                    return
+                result = state.runtime.answer({"query": query})
+                event = "answer" if result.get("ok") else "error"
+                yield f"event: {event}\ndata: " + json.dumps(result, ensure_ascii=False, sort_keys=True) + "\n\n"
+
+            return StreamingResponse(events(), media_type="text/event-stream")
 
     @app.post("/v1/session")
     async def create_session_endpoint(request: Request, response: Response, origin: str | None = Header(default=None)):
@@ -351,91 +351,18 @@ def create_fastapi_app(
     session_secret: str | None = None,
     migrate: bool = True,
 ) -> FastAPI:
-    config = (config or load_production_config()).validate()
+    """Compatibility alias for :func:`create_app`.
+
+    ``migrate`` is retained for call compatibility. Migrations are deliberately
+    owned by the canonical application's lifespan and cannot be bypassed.
+    """
+    if not migrate:
+        raise ValueError("migrate=False is no longer supported; migrations run during application lifespan")
     return create_app(
         config=config,
         store=store,
         runtime=runtime,
-        turnstile=turnstile or TurnstileVerifier(test_mode=config.dry_run_auth),
+        turnstile=turnstile,
         access=access,
-        session_secret=session_secret or "compatibility-session-secret-000000",
+        session_secret=session_secret,
     )
-    store = store or SQLiteStore(config.effective_sqlite_path)
-    runtime = runtime or create_runtime(config)
-    sessions = InMemorySessionManager(ttl_seconds=config.session_lifetime_seconds)
-
-    @asynccontextmanager
-    async def lifespan(app: FastAPI):
-        if migrate:
-            store.migrate()
-        if not runtime.ready:
-            runtime.warm()
-        yield
-
-    app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-
-    @app.middleware("http")
-    async def smoke_host_guard(request: Request, call_next):
-        host = str(request.headers.get("host") or "").split(":", 1)[0].casefold()
-        if host not in config.allowed_hosts:
-            return JSONResponse({"detail": "unknown host"}, status_code=400)
-        if request.url.path.startswith("/ops") and host not in config.ops_hostnames:
-            return JSONResponse({"detail": "not found"}, status_code=404)
-        if request.url.path.startswith("/v1") and host not in config.api_hostnames:
-            return JSONResponse({"detail": "not found"}, status_code=404)
-        return await call_next(request)
-
-    @app.get("/health/live")
-    async def smoke_health_live() -> dict[str, bool]:
-        return {"ok": True}
-
-    @app.post("/v1/session")
-    async def smoke_session(request: Request, response: Response) -> dict[str, Any]:
-        payload = await request.json()
-        if payload.get("action") != "chat_session":
-            raise _safe_http_error(400, "invalid action")
-        if payload.get("turnstile_token") not in {"dry-run", "test-pass"}:
-            raise _safe_http_error(403, "turnstile rejected")
-        session = sessions.create()
-        response.set_cookie(
-            config.session_cookie_name,
-            session.session_id,
-            max_age=config.session_lifetime_seconds,
-            secure=False,
-            httponly=True,
-            samesite="lax",
-            path="/",
-        )
-        store.create_session(session_hash=session.session_hash, csrf_hash=session.csrf_token, expires_at=session.expires_at)
-        return {"csrf_token": session.csrf_token, "expires_at": session.expires_at}
-
-    @app.post("/v1/ask")
-    async def smoke_ask(
-        request: Request,
-        x_csrf_token: str | None = Header(default=None),
-        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
-    ) -> JSONResponse:
-        if not session_cookie or not x_csrf_token or not sessions.verify(session_cookie, x_csrf_token):
-            raise _safe_http_error(401, "session required")
-        payload = await request.json()
-        message = str(payload.get("message") or payload.get("query") or "")
-        if not message.strip():
-            raise _safe_http_error(400, "message required")
-        request_id = str(payload.get("request_id") or uuid.uuid4())
-        result = runtime.answer({"request_id": request_id, "query": message, "context": payload.get("context") or []})
-        status = "completed" if result["ok"] else "refused"
-        store.set_request_status(
-            request_id=request_id,
-            session_hash=_sha(session_cookie),
-            status=status,
-            safe_trace_id=str(result["safe_trace_id"]),
-            result=result,
-            error_class="" if result["ok"] else str((result.get("error") or {}).get("class") or "runtime_error"),
-        )
-        return JSONResponse({"request_id": request_id, "status": status, "result": result}, status_code=200)
-
-    @app.get("/ops/health")
-    async def smoke_ops_health() -> dict[str, Any]:
-        return {"ok": True, "runtime": runtime.health()}
-
-    return app
