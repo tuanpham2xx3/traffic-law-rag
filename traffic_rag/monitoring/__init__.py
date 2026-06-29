@@ -44,6 +44,7 @@ class SafeMetricsSnapshot:
     active_alerts: int
     runtime: dict[str, Any] = field(default_factory=dict)
     overload_counters: dict[str, int] = field(default_factory=dict)
+    sqlite_file_bytes: dict[str, int] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -63,6 +64,7 @@ class SafeMetricsSnapshot:
             "active_alerts": self.active_alerts,
             "runtime": _safe_runtime(self.runtime),
             "overload_counters": dict(sorted(self.overload_counters.items())),
+            "sqlite": dict(sorted(self.sqlite_file_bytes.items())),
         }
 
 
@@ -212,6 +214,7 @@ def build_safe_metrics(
     usage = shutil.disk_usage(state_dir if state_dir.exists() else state_dir.parent)
     used_percent = (usage.used / usage.total) * 100 if usage.total else 0.0
     status_counts = store.request_status_counts() if hasattr(store, "request_status_counts") else {}
+    sqlite_file_bytes = store.db_file_sizes() if hasattr(store, "db_file_sizes") else {}
     return SafeMetricsSnapshot(
         timestamp=time.time(),
         environment=environment,
@@ -227,6 +230,7 @@ def build_safe_metrics(
         active_alerts=int(store.count_active_alerts()) if hasattr(store, "count_active_alerts") else 0,
         runtime=runtime_health,
         overload_counters=dict(overload_counters or {}),
+        sqlite_file_bytes=sqlite_file_bytes,
     )
 
 

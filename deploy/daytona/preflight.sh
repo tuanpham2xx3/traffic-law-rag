@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+umask 077
 
 ROOT="${TRAFFIC_RAG_ROOT:-/home/daytona/traffic-rag}"
 ENV_FILE="$ROOT/secrets/production.env"

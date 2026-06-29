@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import time
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -13,6 +15,39 @@ from traffic_rag.runtime.cache import canonical_json, sha256_text
 
 
 FORBIDDEN_CONTENT_COLUMNS = {"raw_query", "raw_prompt", "raw_answer", "gemini_key", "chat_history"}
+FORBIDDEN_PAYLOAD_KEYS = {
+    "raw_query",
+    "raw_prompt",
+    "raw_answer",
+    "query",
+    "prompt",
+    "provider_payload",
+    "gemini_key",
+    "api_key",
+    "secret",
+    "token",
+    "chat_history",
+    "free_text",
+    "comment",
+}
+SAFE_AUDIT_EVENT_CODES = {
+    "auth_denied",
+    "rate_limited",
+    "ops_access",
+    "session_revoked",
+    "cleanup_completed",
+    "provider_breaker_open",
+    "feedback_recorded",
+}
+SAFE_AUDIT_DETAIL_KEYS = {
+    "reason",
+    "scope",
+    "status",
+    "route",
+    "deleted",
+    "rating",
+    "category_count",
+}
 REQUIRED_TABLES = (
     "sessions",
     "request_status",
@@ -174,6 +209,14 @@ CREATE TABLE IF NOT EXISTS provider_breaker (
   updated_at REAL NOT NULL
 );
 """),
+    (4, """
+DELETE FROM feedback
+WHERE rowid NOT IN (
+  SELECT MAX(rowid) FROM feedback GROUP BY session_hash, request_id
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_feedback_session_request
+  ON feedback(session_hash, request_id);
+"""),
 )
 
 
@@ -214,7 +257,14 @@ class SQLiteStore:
         conn.execute("PRAGMA journal_mode=WAL")
         conn.execute("PRAGMA foreign_keys=ON")
         conn.execute("PRAGMA busy_timeout=5000")
+        self.enforce_private_permissions()
         return conn
+
+    def enforce_private_permissions(self) -> None:
+        for path in (self.path, Path(f"{self.path}-wal"), Path(f"{self.path}-shm")):
+            if path.exists():
+                with suppress_os_error():
+                    os.chmod(path, 0o600)
 
     def migrate(self) -> None:
         with self.connect() as conn:
@@ -560,6 +610,7 @@ class SQLiteStore:
         if not from_statuses or any(to_status not in allowed.get(status, set()) for status in from_statuses):
             return False
         placeholders = ",".join("?" for _ in from_statuses)
+        safe_result = safe_result_payload(result or {})
         with self.connect() as conn:
             cursor = conn.execute(
                 f"""
@@ -570,7 +621,7 @@ class SQLiteStore:
                 (
                     to_status,
                     time.time(),
-                    json.dumps(result or {}, ensure_ascii=False, sort_keys=True),
+                    json.dumps(safe_result, ensure_ascii=False, sort_keys=True),
                     error_class,
                     request_id,
                     *from_statuses,
@@ -629,6 +680,7 @@ class SQLiteStore:
         error_class: str = "",
     ) -> None:
         now = time.time()
+        safe_result = safe_result_payload(result or {})
         with self.connect() as conn:
             conn.execute(
                 """
@@ -649,7 +701,7 @@ class SQLiteStore:
                     safe_trace_id,
                     now,
                     now,
-                    json.dumps(result or {}, ensure_ascii=False, sort_keys=True),
+                    json.dumps(safe_result, ensure_ascii=False, sort_keys=True),
                     error_class,
                 ),
             )
@@ -664,13 +716,14 @@ class SQLiteStore:
         return data
 
     def cache_verified_answer(self, *, cache_key: str, corpus_fingerprint: str, verifier_version: str, answer: dict[str, Any], expires_at: float) -> None:
+        safe_answer = safe_result_payload(answer)
         with self.connect() as conn:
             conn.execute(
                 """
                 INSERT OR REPLACE INTO verified_answer_cache(cache_key, corpus_fingerprint, verifier_version, answer_json, created_at, expires_at)
                 VALUES (?, ?, ?, ?, ?, ?)
                 """,
-                (cache_key, corpus_fingerprint, verifier_version, json.dumps(answer, ensure_ascii=False, sort_keys=True), time.time(), expires_at),
+                (cache_key, corpus_fingerprint, verifier_version, json.dumps(safe_answer, ensure_ascii=False, sort_keys=True), time.time(), expires_at),
             )
 
     def get_cached_answer(
@@ -740,27 +793,163 @@ class SQLiteStore:
                 (now, fingerprint),
             )
 
-    def cleanup_expired(self, *, now: float | None = None, audit_before: float | None = None) -> dict[str, int]:
+    def record_safe_audit(
+        self,
+        *,
+        event_code: str,
+        actor_hash: str = "",
+        safe_trace_id: str = "",
+        details: dict[str, Any] | None = None,
+        created_at: float | None = None,
+    ) -> str:
+        if event_code not in SAFE_AUDIT_EVENT_CODES:
+            raise StorageError("unsafe audit event code")
+        safe_details = _safe_audit_details(details or {})
+        event_id = str(uuid.uuid4())
+        now = time.time() if created_at is None else created_at
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO safe_audit_events(
+                  event_id, event_code, actor_hash, safe_trace_id, details_json, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    event_id,
+                    event_code,
+                    actor_hash[:128],
+                    safe_trace_id[:128],
+                    json.dumps(safe_details, ensure_ascii=False, sort_keys=True),
+                    now,
+                ),
+            )
+        return event_id
+
+    def upsert_feedback(
+        self,
+        *,
+        session_hash: str,
+        request_id: str,
+        rating: str,
+        categories: list[str],
+        expires_at: float,
+        created_at: float | None = None,
+    ) -> str:
+        if rating not in {"like", "dislike"}:
+            raise StorageError("invalid feedback rating")
+        feedback_id = str(uuid.uuid4())
+        now = time.time() if created_at is None else created_at
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO feedback(
+                  feedback_id, session_hash, request_id, rating,
+                  categories_json, comment_redacted, expires_at, created_at
+                ) VALUES (?, ?, ?, ?, ?, NULL, ?, ?)
+                ON CONFLICT(session_hash, request_id) DO UPDATE SET
+                  rating=excluded.rating,
+                  categories_json=excluded.categories_json,
+                  comment_redacted=NULL,
+                  expires_at=excluded.expires_at,
+                  created_at=excluded.created_at
+                """,
+                (
+                    feedback_id,
+                    session_hash,
+                    request_id,
+                    rating,
+                    json.dumps(categories, ensure_ascii=False, sort_keys=True),
+                    expires_at,
+                    now,
+                ),
+            )
+            row = conn.execute(
+                """
+                SELECT feedback_id FROM feedback
+                WHERE session_hash = ? AND request_id = ?
+                """,
+                (session_hash, request_id),
+            ).fetchone()
+        return str(row["feedback_id"])
+
+    def cleanup_expired(
+        self,
+        *,
+        now: float | None = None,
+        audit_before: float | None = None,
+        session_ttl_seconds: int | None = None,
+        request_result_ttl_seconds: int | None = None,
+        idempotency_ttl_seconds: int | None = None,
+        quota_ttl_seconds: int | None = None,
+        feedback_ttl_seconds: int | None = None,
+        audit_ttl_seconds: int | None = None,
+        cache_ttl_seconds: int | None = None,
+    ) -> dict[str, int]:
         current = time.time() if now is None else now
         deleted: dict[str, int] = {}
+        audit_cutoff = audit_before
+        if audit_cutoff is None and audit_ttl_seconds is not None:
+            audit_cutoff = current - audit_ttl_seconds
         with self.connect() as conn:
-            for table, predicate, params in (
+            steps: list[tuple[str, str, tuple[Any, ...]]] = [
                 ("verified_answer_cache", "expires_at <= ?", (current,)),
+                ("verified_answer_cache_legacy", "expires_at <= ?", (current,)),
                 ("feedback", "expires_at <= ?", (current,)),
-            ):
+            ]
+            if cache_ttl_seconds is not None:
+                steps.extend(
+                    [
+                        ("verified_answer_cache", "created_at <= ?", (current - cache_ttl_seconds,)),
+                        ("verified_answer_cache_legacy", "created_at <= ?", (current - cache_ttl_seconds,)),
+                    ]
+                )
+            if feedback_ttl_seconds is not None:
+                steps.append(("feedback", "created_at <= ?", (current - feedback_ttl_seconds,)))
+            if request_result_ttl_seconds is not None:
+                steps.append(
+                    (
+                        "request_status",
+                        "status IN ('completed','refused','failed','expired','cancelled','rejected') AND updated_at <= ?",
+                        (current - request_result_ttl_seconds,),
+                    )
+                )
+            if idempotency_ttl_seconds is not None:
+                steps.append(("idempotency", "created_at <= ?", (current - idempotency_ttl_seconds,)))
+            if quota_ttl_seconds is not None:
+                steps.extend(
+                    [
+                        ("quota_counters", "window_start <= ?", (int(current - quota_ttl_seconds),)),
+                        ("project_quota_counters", "window_start <= ?", (int(current - quota_ttl_seconds),)),
+                        ("session_quota_counters", "window_start <= ?", (int(current - quota_ttl_seconds),)),
+                    ]
+                )
+            if audit_cutoff is not None:
+                steps.append(("safe_audit_events", "created_at <= ?", (audit_cutoff,)))
+            if session_ttl_seconds is not None:
+                steps.append(
+                    (
+                        "sessions",
+                        "(expires_at <= ? OR revoked_at <= ?) AND NOT EXISTS (SELECT 1 FROM request_status WHERE request_status.session_hash = sessions.session_hash)",
+                        (current - session_ttl_seconds, current - session_ttl_seconds),
+                    )
+                )
+            for table, predicate, params in steps:
                 before = int(conn.execute(f"SELECT COUNT(*) AS count FROM {table} WHERE {predicate}", params).fetchone()["count"])
                 conn.execute(f"DELETE FROM {table} WHERE {predicate}", params)
-                deleted[table] = before
-            if audit_before is not None:
-                before = int(
-                    conn.execute(
-                        "SELECT COUNT(*) AS count FROM safe_audit_events WHERE created_at <= ?",
-                        (audit_before,),
-                    ).fetchone()["count"]
-                )
-                conn.execute("DELETE FROM safe_audit_events WHERE created_at <= ?", (audit_before,))
-                deleted["safe_audit_events"] = before
+                deleted[table] = deleted.get(table, 0) + before
         return deleted
+
+    def checkpoint_wal(self) -> dict[str, int]:
+        with self.connect() as conn:
+            row = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+        return {"busy": int(row[0]), "log": int(row[1]), "checkpointed": int(row[2])}
+
+    def db_file_sizes(self) -> dict[str, int]:
+        return {
+            "sqlite_bytes": self.path.stat().st_size if self.path.exists() else 0,
+            "wal_bytes": Path(f"{self.path}-wal").stat().st_size if Path(f"{self.path}-wal").exists() else 0,
+            "shm_bytes": Path(f"{self.path}-shm").stat().st_size if Path(f"{self.path}-shm").exists() else 0,
+        }
 
 
 def _assert_no_forbidden_columns(conn: sqlite3.Connection) -> None:
@@ -769,3 +958,44 @@ def _assert_no_forbidden_columns(conn: sqlite3.Connection) -> None:
         for column in conn.execute(f"PRAGMA table_info({table})"):
             if str(column["name"]) in FORBIDDEN_CONTENT_COLUMNS:
                 raise StorageError(f"forbidden raw-content column in SQLite schema: {table}.{column['name']}")
+
+
+class suppress_os_error:
+    def __enter__(self) -> None:
+        return None
+
+    def __exit__(self, exc_type: Any, exc: BaseException | None, tb: Any) -> bool:
+        return isinstance(exc, OSError)
+
+
+def safe_result_payload(payload: dict[str, Any]) -> dict[str, Any]:
+    _assert_safe_json_payload(payload)
+    return json.loads(json.dumps(payload, ensure_ascii=False))
+
+
+def _assert_safe_json_payload(value: Any, *, key: str = "") -> None:
+    if key and key.casefold() in FORBIDDEN_PAYLOAD_KEYS:
+        raise StorageError(f"forbidden raw-content key: {key}")
+    if isinstance(value, dict):
+        for child_key, child in value.items():
+            _assert_safe_json_payload(child, key=str(child_key))
+    elif isinstance(value, list):
+        for child in value:
+            _assert_safe_json_payload(child)
+    else:
+        json.dumps(value, ensure_ascii=False)
+
+
+def _safe_audit_details(details: dict[str, Any]) -> dict[str, Any]:
+    if set(details) - SAFE_AUDIT_DETAIL_KEYS:
+        raise StorageError("unsafe audit detail key")
+    _assert_safe_json_payload(details)
+    safe: dict[str, Any] = {}
+    for key, value in details.items():
+        if isinstance(value, (str, int, float, bool)) or value is None:
+            safe[key] = value
+        elif key == "deleted" and isinstance(value, dict):
+            safe[key] = {str(k): int(v) for k, v in value.items() if isinstance(v, int)}
+        else:
+            safe[key] = str(value)[:128]
+    return safe

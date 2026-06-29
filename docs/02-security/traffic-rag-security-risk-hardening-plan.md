@@ -931,6 +931,7 @@ Rollback:
 
 Priority: P1
 Dependencies: BE-01
+Status: Implemented in local BE Phase 3 slice.
 
 Implementation:
 
@@ -978,6 +979,8 @@ Rollback:
 
 Priority: P1
 Dependencies: BE-04, BE-07
+Status: Implemented in local BE Phase 3 slice with session-hash ownership;
+cross-device Supabase user ownership remains deferred to BE-11.
 
 Implementation:
 

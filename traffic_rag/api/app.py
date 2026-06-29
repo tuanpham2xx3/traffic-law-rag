@@ -35,6 +35,16 @@ from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore
 from traffic_rag.monitoring import build_safe_metrics, evaluate_alerts
 
 
+FEEDBACK_CATEGORIES = {
+    "incorrect",
+    "outdated_law",
+    "wrong_citation",
+    "unclear",
+    "irrelevant",
+    "helpful",
+}
+
+
 def _safe_http_error(status_code: int, detail: str, *, retry_after: int | None = None) -> HTTPException:
     headers = {"Retry-After": str(max(1, int(retry_after)))} if retry_after is not None else None
     return HTTPException(status_code=status_code, detail=detail, headers=headers)
@@ -60,6 +70,7 @@ class ProductionState:
         self.queue = AdmissionQueue(capacity=config.queue_capacity, max_wait_seconds=config.max_queue_wait_seconds)
         self.provider_semaphore = asyncio.Semaphore(config.gemini_concurrency)
         self.worker_tasks: list[asyncio.Task[None]] = []
+        self.cleanup_task: asyncio.Task[None] | None = None
         self.sse_connections: dict[str, int] = {}
         self.overload_counters: dict[str, int] = {
             "allowed": 0,
@@ -83,6 +94,10 @@ class ProductionState:
                     reason="provider_budget_exhausted",
                     retry_after_seconds=decision.retry_after_seconds,
                 )
+                self.store.record_safe_audit(
+                    event_code="provider_breaker_open",
+                    details={"reason": "provider_budget_exhausted"},
+                )
                 raise GeminiRuntimeError("provider_budget_exhausted")
 
         gemini.provider_call_gate = reserve_provider_attempt
@@ -101,6 +116,44 @@ class ProductionState:
         if self.worker_tasks:
             await asyncio.gather(*self.worker_tasks, return_exceptions=True)
         self.worker_tasks.clear()
+
+    def run_retention_cleanup(self) -> dict[str, int]:
+        deleted = self.store.cleanup_expired(
+            session_ttl_seconds=self.config.session_retention_seconds,
+            request_result_ttl_seconds=self.config.request_result_ttl_seconds,
+            idempotency_ttl_seconds=self.config.idempotency_ttl_seconds,
+            quota_ttl_seconds=self.config.quota_ttl_seconds,
+            feedback_ttl_seconds=self.config.feedback_ttl_seconds,
+            audit_ttl_seconds=self.config.audit_ttl_seconds,
+            cache_ttl_seconds=self.config.cache_ttl_seconds,
+        )
+        self.store.checkpoint_wal()
+        self.store.record_safe_audit(
+            event_code="cleanup_completed",
+            details={"deleted": deleted},
+        )
+        return deleted
+
+    async def start_cleanup_loop(self) -> None:
+        self.store.enforce_private_permissions()
+        self.run_retention_cleanup()
+        self.cleanup_task = asyncio.create_task(
+            self._cleanup_loop(),
+            name="traffic-rag-retention-cleanup",
+        )
+
+    async def stop_cleanup_loop(self) -> None:
+        if self.cleanup_task is None:
+            return
+        self.cleanup_task.cancel()
+        await asyncio.gather(self.cleanup_task, return_exceptions=True)
+        self.cleanup_task = None
+
+    async def _cleanup_loop(self) -> None:
+        while True:
+            await asyncio.sleep(self.config.cleanup_interval_seconds)
+            with suppress(Exception):
+                self.run_retention_cleanup()
 
     async def _worker_loop(self) -> None:
         while True:
@@ -200,6 +253,10 @@ class ProductionState:
                         reason=error_class,
                         retry_after_seconds=retry_after,
                     )
+                    self.store.record_safe_audit(
+                        event_code="provider_breaker_open",
+                        details={"reason": error_class},
+                    )
                 if result.get("ok"):
                     target = "completed"
                 elif error_class in {"source_verification_failed", "bad_request", "out_of_scope"}:
@@ -262,6 +319,7 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         state.store.migrate()
+        await state.start_cleanup_loop()
         if state.runtime is None:
             state.runtime = create_runtime(config)
         if not state.runtime.ready:
@@ -271,6 +329,7 @@ def create_app(
         try:
             yield
         finally:
+            await state.stop_cleanup_loop()
             await state.stop_workers()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -362,6 +421,27 @@ def create_app(
         if str(parsed) != value:
             raise _safe_http_error(404, "not found")
         return value
+
+    def _validate_feedback_payload(payload: Any) -> tuple[str, str, list[str]]:
+        if not isinstance(payload, dict) or set(payload) != {"request_id", "rating", "categories"}:
+            raise _safe_http_error(422, "invalid feedback")
+        request_id_value = payload.get("request_id")
+        rating = payload.get("rating")
+        categories = payload.get("categories")
+        if not isinstance(request_id_value, str):
+            raise _safe_http_error(404, "not found")
+        request_id = _canonical_request_id(request_id_value)
+        if rating not in {"like", "dislike"}:
+            raise _safe_http_error(422, "invalid feedback")
+        if not isinstance(categories, list) or len(categories) > 6:
+            raise _safe_http_error(422, "invalid feedback")
+        if (
+            any(not isinstance(item, str) for item in categories)
+            or any(item not in FEEDBACK_CATEGORIES for item in categories)
+            or len(set(categories)) != len(categories)
+        ):
+            raise _safe_http_error(422, "invalid feedback")
+        return request_id, str(rating), list(categories)
 
     @app.get("/health/live")
     async def health_live() -> dict[str, bool]:
@@ -528,6 +608,11 @@ def create_app(
                 },
                 error_class="rate_limited",
             )
+            state.store.record_safe_audit(
+                event_code="rate_limited",
+                actor_hash=session_hash,
+                details={"scope": quota.scope},
+            )
             raise _safe_http_error(429, "rate limited", retry_after=quota.retry_after_seconds)
         state.overload_counters["allowed"] += 1
         try:
@@ -574,6 +659,11 @@ def create_app(
         )
         session_hash = str(session["session_hash"])
         request_ids = state.store.revoke_session_and_cancel_requests(session_hash=session_hash)
+        state.store.record_safe_audit(
+            event_code="session_revoked",
+            actor_hash=session_hash,
+            details={"status": "revoked"},
+        )
         for request_id in request_ids:
             state.queue.cancel(request_id)
         response = Response(status_code=204)
@@ -585,6 +675,39 @@ def create_app(
             samesite="lax",
         )
         return response
+
+    @app.post("/v1/feedback", status_code=204)
+    async def feedback_endpoint(
+        request: Request,
+        origin: str | None = Header(default=None),
+        x_csrf_token: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
+    ) -> Response:
+        _require_api(request)
+        session = _state_change_session(
+            origin=origin,
+            csrf_token=x_csrf_token,
+            cookie_value=session_cookie,
+        )
+        payload = await request.json()
+        request_id, rating, categories = _validate_feedback_payload(payload)
+        session_hash = str(session["session_hash"])
+        status = state.store.get_request_status(request_id)
+        if not status or status["session_hash"] != session_hash:
+            raise _safe_http_error(404, "not found")
+        state.store.upsert_feedback(
+            session_hash=session_hash,
+            request_id=request_id,
+            rating=rating,
+            categories=categories,
+            expires_at=time.time() + config.feedback_ttl_seconds,
+        )
+        state.store.record_safe_audit(
+            event_code="feedback_recorded",
+            actor_hash=session_hash,
+            details={"rating": rating, "category_count": len(categories)},
+        )
+        return Response(status_code=204)
 
     @app.get("/v1/requests/{request_id}")
     async def request_status_endpoint(

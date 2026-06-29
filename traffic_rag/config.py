@@ -155,6 +155,14 @@ class ProductionConfig:
     sse_event_max_bytes: int = 65_536
     sse_per_session: int = 2
     provider_daily_request_budget: int = 400
+    request_result_ttl_seconds: int = 3600
+    idempotency_ttl_seconds: int = 3600
+    session_retention_seconds: int = 86_400
+    quota_ttl_seconds: int = 172_800
+    feedback_ttl_seconds: int = 90 * 24 * 60 * 60
+    audit_ttl_seconds: int = 30 * 24 * 60 * 60
+    cache_ttl_seconds: int = 24 * 60 * 60
+    cleanup_interval_seconds: int = 300
 
     def __post_init__(self) -> None:
         if self.state_db_path is not None:
@@ -419,6 +427,62 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             default=400,
             minimum=1,
             maximum=4000,
+        ),
+        request_result_ttl_seconds=_int_between(
+            "TRAFFIC_RAG_REQUEST_RESULT_TTL_SECONDS",
+            values.get("TRAFFIC_RAG_REQUEST_RESULT_TTL_SECONDS"),
+            default=3600,
+            minimum=60,
+            maximum=86_400,
+        ),
+        idempotency_ttl_seconds=_int_between(
+            "TRAFFIC_RAG_IDEMPOTENCY_TTL_SECONDS",
+            values.get("TRAFFIC_RAG_IDEMPOTENCY_TTL_SECONDS"),
+            default=3600,
+            minimum=60,
+            maximum=86_400,
+        ),
+        session_retention_seconds=_int_between(
+            "TRAFFIC_RAG_SESSION_RETENTION_SECONDS",
+            values.get("TRAFFIC_RAG_SESSION_RETENTION_SECONDS"),
+            default=86_400,
+            minimum=60,
+            maximum=30 * 86_400,
+        ),
+        quota_ttl_seconds=_int_between(
+            "TRAFFIC_RAG_QUOTA_TTL_SECONDS",
+            values.get("TRAFFIC_RAG_QUOTA_TTL_SECONDS"),
+            default=172_800,
+            minimum=3600,
+            maximum=30 * 86_400,
+        ),
+        feedback_ttl_seconds=_int_between(
+            "TRAFFIC_RAG_FEEDBACK_TTL_SECONDS",
+            values.get("TRAFFIC_RAG_FEEDBACK_TTL_SECONDS"),
+            default=90 * 24 * 60 * 60,
+            minimum=86_400,
+            maximum=180 * 86_400,
+        ),
+        audit_ttl_seconds=_int_between(
+            "TRAFFIC_RAG_AUDIT_TTL_SECONDS",
+            values.get("TRAFFIC_RAG_AUDIT_TTL_SECONDS"),
+            default=30 * 24 * 60 * 60,
+            minimum=86_400,
+            maximum=180 * 86_400,
+        ),
+        cache_ttl_seconds=_int_between(
+            "TRAFFIC_RAG_CACHE_TTL_SECONDS",
+            values.get("TRAFFIC_RAG_CACHE_TTL_SECONDS"),
+            default=24 * 60 * 60,
+            minimum=60,
+            maximum=30 * 86_400,
+        ),
+        cleanup_interval_seconds=_int_between(
+            "TRAFFIC_RAG_CLEANUP_INTERVAL_SECONDS",
+            values.get("TRAFFIC_RAG_CLEANUP_INTERVAL_SECONDS"),
+            default=300,
+            minimum=30,
+            maximum=86_400,
         ),
     )
     return config.validate()
