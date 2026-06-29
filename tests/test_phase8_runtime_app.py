@@ -59,7 +59,7 @@ def test_health_exposes_function_based_runtime_components():
 
 def test_answer_schema_is_safe_and_cacheable_without_raw_query():
     query = "raw user query must not leak"
-    provider = MockGeminiProvider(responses=[{"answer": "Safe answer", "citations": [], "refused": False}])
+    provider = MockGeminiProvider(responses=[{"answer": "Safe answer", "citations": []}])
     app = _app(provider)
 
     first = app.answer({"request_id": "req-1", "query": query})

@@ -160,7 +160,6 @@ def run_mock_gemini_smoke(model_id: str) -> dict[str, Any]:
                 {
                     "answer": "Mock answer.",
                     "citations": ["MOCK::chunk"],
-                    "refused": False,
                 }
             ]
         ),
@@ -186,8 +185,8 @@ def run_real_gemini_smoke(model_id: str, *, env_path: Path) -> dict[str, Any]:
     runtime = GeminiRuntime(config=config)
     result = runtime.generate(
         prompt=(
-            "Return strict JSON only with keys answer, citations, refused. "
-            "Answer this smoke check with answer='ok', citations=[], refused=false."
+            "Return strict JSON only with exactly keys answer and citations. "
+            "Answer this smoke check with answer='ok' and citations=[]."
         ),
         request_id="phase7-real-gemini-smoke",
         query="phase7 real smoke",

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 
-CACHE_KEY_VERSION = "phase7-rag-cache-key-v1"
+CACHE_KEY_VERSION = "phase7-rag-cache-key-v2"
 
 
 def sha256_text(value: str) -> str:
@@ -44,6 +44,9 @@ class CacheIdentity:
     prompt_version: str
     source_verifier_version: str
     source_fingerprints: dict[str, str]
+    corpus_fingerprint: str = ""
+    router_variant: str = ""
+    runtime_schema_version: str = ""
     extra_config: dict[str, Any] = field(default_factory=dict)
 
     def key_material(self) -> dict[str, Any]:
@@ -63,7 +66,10 @@ class CacheIdentity:
             "gemini_model_id": self.gemini_model_id,
             "prompt_version": self.prompt_version,
             "source_verifier_version": self.source_verifier_version,
+            "corpus_fingerprint": self.corpus_fingerprint,
             "source_fingerprints": _normalized_mapping(self.source_fingerprints),
+            "router_variant": self.router_variant,
+            "runtime_schema_version": self.runtime_schema_version,
         }
 
     def key(self, *, namespace: str) -> str:
@@ -87,7 +93,10 @@ def safe_metadata(identity: CacheIdentity, *, namespace: str, cache_key: str | N
         "model_id": identity.gemini_model_id,
         "prompt_version": identity.prompt_version,
         "source_verifier_version": identity.source_verifier_version,
+        "corpus_fingerprint": identity.corpus_fingerprint,
         "source_fingerprints": _normalized_mapping(identity.source_fingerprints),
+        "router_variant": identity.router_variant,
+        "runtime_schema_version": identity.runtime_schema_version,
     }
 
 
@@ -108,6 +117,9 @@ def _entry_matches_identity(entry: dict[str, Any], identity: CacheIdentity, name
         "model_id",
         "prompt_version",
         "source_verifier_version",
+        "corpus_fingerprint",
+        "router_variant",
+        "runtime_schema_version",
     ):
         if meta.get(field_name) != expected_meta[field_name]:
             return False

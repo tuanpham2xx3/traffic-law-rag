@@ -14,6 +14,7 @@ class FakeRetriever:
                 "doc_id": "doc-1",
                 "title": "Doc 1",
                 "text": "noi dung nguon hop le",
+                "validity": {"effective_date": "2025-01-01", "status_hint": "in_force"},
             }
         }
 

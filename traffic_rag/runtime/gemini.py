@@ -125,6 +125,7 @@ class MockGeminiProvider:
         self.calls.append(
             {
                 "prompt_sha256": sha256_text(prompt),
+                "prompt": prompt,
                 "model_id": model_id,
                 "key_id": redacted_key_id(api_key),
                 "timeout_seconds": timeout_seconds,
@@ -184,6 +185,8 @@ class UrlLibGeminiProvider:
 
 def validate_structured_response(response: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(response, dict):
+        raise GeminiRuntimeError("malformed_response")
+    if set(response) != {"answer", "citations"}:
         raise GeminiRuntimeError("malformed_response")
     answer = response.get("answer")
     citations = response.get("citations", [])

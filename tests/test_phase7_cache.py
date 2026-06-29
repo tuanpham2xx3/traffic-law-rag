@@ -44,6 +44,9 @@ def test_cache_key_changes_on_config_model_prompt_and_verifier():
     assert build_cache_key(_identity(gemini_model_id="gemini-other"), namespace="answer") != base_key
     assert build_cache_key(_identity(prompt_version="prompt-v2"), namespace="answer") != base_key
     assert build_cache_key(_identity(source_verifier_version="verifier-v2"), namespace="answer") != base_key
+    assert build_cache_key(_identity(corpus_fingerprint="corpus-v2"), namespace="answer") != base_key
+    assert build_cache_key(_identity(router_variant="router-v2"), namespace="answer") != base_key
+    assert build_cache_key(_identity(runtime_schema_version="schema-v2"), namespace="answer") != base_key
 
 
 def test_in_memory_cache_misses_on_stale_fingerprint():

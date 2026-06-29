@@ -1027,6 +1027,7 @@ Rollback:
 
 Priority: P0
 Dependencies: BE-01
+Status: Implemented in local BE Phase 4 runtime-safety slice.
 
 Implementation:
 

@@ -79,7 +79,7 @@ def run_runtime_smoke(*, model_id: str) -> dict[str, Any]:
                     "GEMINI_API_KEYS": "mock-key",
                 }
             ),
-            provider=MockGeminiProvider([{"answer": "ok", "citations": [], "refused": False}]),
+            provider=MockGeminiProvider([{"answer": "ok", "citations": []}]),
         ),
     )
     encoded = json.dumps(result.get("trace") or {}, ensure_ascii=False)

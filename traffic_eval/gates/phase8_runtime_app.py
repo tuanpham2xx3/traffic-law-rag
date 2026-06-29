@@ -103,7 +103,7 @@ class RuntimeApp:
             cached["meta"] = {**cached["meta"], "cache_hit": True, "request_id": request_id}
             return cached
         retrieval = self.retriever.retrieve(query, request_id=request_id)
-        prompt = "Return strict JSON only with keys answer, citations, refused."
+        prompt = "Return strict JSON only with exactly keys answer and citations."
         generation = self.gemini.generate(
             prompt=prompt,
             query=query,
@@ -254,7 +254,7 @@ def _context_prompt(query: str, chunks: list[dict[str, Any]]) -> str:
     for chunk in chunks[:5]:
         rows.append(f"- {chunk.get('chunk_id')}: {chunk.get('title')}")
     return (
-        "Return strict JSON only with keys answer, citations, refused. "
+        "Return strict JSON only with exactly keys answer and citations. "
         "Use only these source ids if citing.\n"
         f"Question hash source query is omitted for logs. Question: {query}\n"
         "Sources:\n"
@@ -322,7 +322,6 @@ def answer_request(
                             {
                                 "answer": "Mock Phase 8 answer.",
                                 "citations": retrieval["retrieved_chunk_ids"][:1],
-                                "refused": False,
                             }
                         ]
                     ),

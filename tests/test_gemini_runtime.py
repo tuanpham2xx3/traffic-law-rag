@@ -121,6 +121,19 @@ def test_malformed_response_fails_closed_without_retrying_other_keys():
     assert result["meta"]["key_rotation_count"] == 0
 
 
+def test_structured_response_rejects_unknown_fields():
+    provider = MockGeminiProvider(responses=[{"answer": "ok", "citations": [], "debug": "leak"}])
+    runtime = GeminiRuntime(
+        GeminiRuntimeConfig(api_keys=("key-1",), max_retries_per_key=1),
+        provider=provider,
+    )
+
+    result = runtime.generate(prompt="prompt", query="query")
+
+    assert result["ok"] is False
+    assert result["error"]["class"] == "malformed_response"
+
+
 def test_round_robin_uses_next_key_after_success():
     provider = MockGeminiProvider(responses=[{"answer": "ok", "citations": []}])
     runtime = GeminiRuntime(

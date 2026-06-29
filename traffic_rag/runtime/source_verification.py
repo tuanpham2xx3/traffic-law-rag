@@ -139,7 +139,7 @@ def _context_by_id(context_chunks: Iterable[dict[str, Any]]) -> dict[str, dict[s
     return rows
 
 
-def _validity_metadata_present(chunk: dict[str, Any] | None) -> bool:
+def validity_metadata_present(chunk: dict[str, Any] | None) -> bool:
     if not chunk:
         return False
     validity = chunk.get("validity") or {}
@@ -220,7 +220,7 @@ def verify_sources(
         supported = _fact_supported(fact_text, answer, support_ids, context_ids) and citation_status == "valid"
         validity_status = "not_applicable"
         if needs_validity:
-            missing_validity = [chunk_id for chunk_id in support_ids if not _validity_metadata_present(context_by_id.get(chunk_id))]
+            missing_validity = [chunk_id for chunk_id in support_ids if not validity_metadata_present(context_by_id.get(chunk_id))]
             validity_status = "verified" if not missing_validity else "missing_metadata"
             if missing_validity:
                 issues.append(

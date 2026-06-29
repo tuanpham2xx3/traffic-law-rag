@@ -104,7 +104,6 @@ def _runtime_for_args(args: argparse.Namespace) -> GeminiRuntime:
                     {
                         "answer": "Mock Phase 9 answer for limited user review.",
                         "citations": [],
-                        "refused": False,
                     }
                 ]
             ),
@@ -209,7 +208,7 @@ def rollback_smoke(args: argparse.Namespace) -> dict[str, Any]:
                     "GEMINI_API_KEYS": "mock-key",
                 }
             ),
-            provider=MockGeminiProvider([{"answer": "rollback ok", "citations": [], "refused": False}]),
+            provider=MockGeminiProvider([{"answer": "rollback ok", "citations": []}]),
         ),
     )
     return {
