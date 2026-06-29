@@ -54,6 +54,13 @@ Frontend requirements:
 - Recreate session on expiry or `401`.
 - Never expose Turnstile secret or session signing secret.
 
+`DELETE /v1/session`
+
+- Requires the exact allowed `Origin`, session cookie, and `X-CSRF-Token`.
+- Returns `204` and clears the locked host-only cookie.
+- Revokes the session persistently and cancels queued requests.
+- Repeating deletion with the same signed, unexpired cookie remains `204`.
+
 ## Ask
 
 `POST /v1/ask`
@@ -225,7 +232,6 @@ local acknowledgement and surface controlled failure if the request is rejected.
 The frontend should code to the target contract above, but keep these current
 backend implementation gaps in mind during separate UI/UX development:
 
-- `DELETE /v1/session` is documented but not currently implemented.
 - `POST /v1/feedback` is documented but not currently implemented.
 - The target SSE contract includes all progress events, but the current local
   backend may emit only `accepted` and `completed`.

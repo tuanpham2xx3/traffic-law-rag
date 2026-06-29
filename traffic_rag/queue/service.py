@@ -73,10 +73,21 @@ class AdmissionQueue:
     async def next(self) -> QueuedRequest:
         while True:
             item = await self._queue.get()
-            if item.request_id not in self._cancelled:
-                return item
+            if item.request_id in self._cancelled:
+                self._cancelled.discard(item.request_id)
+                continue
+            return item
 
     def cancel(self, request_id: str) -> None:
+        # asyncio.Queue has no public removal API. This synchronous method runs
+        # on the owning event loop, so removing from its internal deque is
+        # atomic with respect to admit()/next() (neither yields mid-operation).
+        for index, item in enumerate(self._queue._queue):
+            if item.request_id == request_id:
+                del self._queue._queue[index]
+                self._queue._wakeup_next(self._queue._putters)
+                return
+        # Preserve a tombstone for cancel-before-admit and already-dequeued races.
         self._cancelled.add(request_id)
 
 

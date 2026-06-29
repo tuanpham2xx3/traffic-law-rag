@@ -172,6 +172,10 @@ class StorageError(RuntimeError):
     pass
 
 
+class SessionInactive(StorageError):
+    pass
+
+
 @dataclass(frozen=True)
 class QuotaDecision:
     allowed: bool
@@ -237,6 +241,45 @@ class SQLiteStore:
             row = conn.execute("SELECT * FROM sessions WHERE session_hash = ?", (session_hash,)).fetchone()
         return dict(row) if row else None
 
+    def revoke_session_and_cancel_requests(
+        self,
+        *,
+        session_hash: str,
+        revoked_at: float | None = None,
+    ) -> list[str]:
+        """Atomically revoke a session and make its non-terminal results unreadable."""
+        now = time.time() if revoked_at is None else revoked_at
+        nonterminal = ("accepted", "queued", "processing", "running")
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            session = conn.execute(
+                "SELECT session_hash FROM sessions WHERE session_hash = ?",
+                (session_hash,),
+            ).fetchone()
+            if session is None:
+                raise StorageError("session not found")
+            rows = conn.execute(
+                """
+                SELECT request_id FROM request_status
+                WHERE session_hash = ? AND status IN (?, ?, ?, ?)
+                """,
+                (session_hash, *nonterminal),
+            ).fetchall()
+            conn.execute(
+                "UPDATE sessions SET revoked_at = COALESCE(revoked_at, ?) WHERE session_hash = ?",
+                (now, session_hash),
+            )
+            conn.execute(
+                """
+                UPDATE request_status
+                SET status = 'cancelled', updated_at = ?, result_json = '{}',
+                    error_class = 'session_revoked'
+                WHERE session_hash = ? AND status IN (?, ?, ?, ?)
+                """,
+                (now, session_hash, *nonterminal),
+            )
+        return [str(row["request_id"]) for row in rows]
+
     def remember_idempotency(self, *, session_hash: str, idempotency_hash: str, request_id: str) -> str:
         with self.connect() as conn:
             conn.execute(
@@ -252,6 +295,57 @@ class SQLiteStore:
                 (session_hash, idempotency_hash),
             ).fetchone()
             return str(winner["request_id"])
+
+    def claim_request_for_active_session(
+        self,
+        *,
+        session_hash: str,
+        idempotency_hash: str,
+        request_id: str,
+        now: float | None = None,
+    ) -> tuple[str, bool]:
+        """Atomically check session activity and claim an idempotent request."""
+        current = time.time() if now is None else now
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            active = conn.execute(
+                """
+                SELECT 1 FROM sessions
+                WHERE session_hash = ? AND revoked_at IS NULL AND expires_at > ?
+                """,
+                (session_hash, current),
+            ).fetchone()
+            if active is None:
+                raise SessionInactive("session inactive")
+            conn.execute(
+                """
+                INSERT INTO idempotency(session_hash, idempotency_hash, request_id, created_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(session_hash, idempotency_hash) DO NOTHING
+                """,
+                (session_hash, idempotency_hash, request_id, current),
+            )
+            winner = str(
+                conn.execute(
+                    """
+                    SELECT request_id FROM idempotency
+                    WHERE session_hash = ? AND idempotency_hash = ?
+                    """,
+                    (session_hash, idempotency_hash),
+                ).fetchone()["request_id"]
+            )
+            created = winner == request_id
+            if created:
+                conn.execute(
+                    """
+                    INSERT INTO request_status(
+                      request_id, session_hash, status, safe_trace_id,
+                      created_at, updated_at, result_json, error_class
+                    ) VALUES (?, ?, 'accepted', '', ?, ?, '{}', '')
+                    """,
+                    (winner, session_hash, current, current),
+                )
+        return winner, created
 
     # Compatibility methods used by the RAG runtime. They live here so there is
     # one SQLite implementation even while callers migrate to the product API.
@@ -370,6 +464,7 @@ class SQLiteStore:
                   updated_at=excluded.updated_at,
                   result_json=excluded.result_json,
                   error_class=excluded.error_class
+                WHERE request_status.status IN ('accepted', 'queued', 'processing', 'running')
                 """,
                 (
                     request_id,

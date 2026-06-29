@@ -29,7 +29,7 @@ from traffic_rag.auth.security import (
 from traffic_rag.config import ProductionConfig, load_production_config
 from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull, QuotaExceeded, SessionQuota
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
-from traffic_rag.storage.sqlite import SQLiteStore
+from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore
 from traffic_rag.monitoring import build_safe_metrics, evaluate_alerts
 
 
@@ -136,6 +136,13 @@ def create_app(
             return JSONResponse({"detail": "request too large"}, status_code=413)
         return await call_next(request)
 
+    @app.middleware("http")
+    async def no_store_guard(request: Request, call_next):
+        response = await call_next(request)
+        if request.url.path.startswith("/v1/"):
+            response.headers["Cache-Control"] = "no-store"
+        return response
+
     def _require_api(request: Request) -> None:
         if getattr(request.state, "zone", "") != "api":
             raise _safe_http_error(404, "not found")
@@ -144,7 +151,11 @@ def create_app(
         if getattr(request.state, "zone", "") != "ops":
             raise _safe_http_error(404, "not found")
 
-    def _session_from_cookie(cookie_value: str | None) -> dict[str, Any]:
+    def _session_from_cookie(
+        cookie_value: str | None,
+        *,
+        allow_revoked: bool = False,
+    ) -> dict[str, Any]:
         if not cookie_value:
             raise _safe_http_error(401, "session required")
         try:
@@ -152,9 +163,40 @@ def create_app(
         except AuthError:
             raise _safe_http_error(401, "invalid session")
         session = state.store.get_session(session_hash)
-        if not session or session.get("revoked_at") or float(session["expires_at"]) <= time.time():
+        if (
+            not session
+            or (session.get("revoked_at") and not allow_revoked)
+            or float(session["expires_at"]) <= time.time()
+        ):
             raise _safe_http_error(401, "invalid session")
         return session
+
+    def _state_change_session(
+        *,
+        origin: str | None,
+        csrf_token: str | None,
+        cookie_value: str | None,
+        allow_revoked: bool = False,
+    ) -> dict[str, Any]:
+        try:
+            require_exact_origin(config, origin)
+        except AuthError:
+            raise _safe_http_error(403, "forbidden")
+        session = _session_from_cookie(cookie_value, allow_revoked=allow_revoked)
+        try:
+            verify_csrf(expected_hash=str(session["csrf_hash"]), token=csrf_token or "")
+        except AuthError:
+            raise _safe_http_error(403, "forbidden")
+        return session
+
+    def _canonical_request_id(value: str) -> str:
+        try:
+            parsed = uuid.UUID(value)
+        except (ValueError, AttributeError):
+            raise _safe_http_error(404, "not found")
+        if str(parsed) != value:
+            raise _safe_http_error(404, "not found")
+        return value
 
     @app.get("/health/live")
     async def health_live() -> dict[str, bool]:
@@ -241,15 +283,11 @@ def create_app(
         session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
     ):
         _require_api(request)
-        try:
-            require_exact_origin(config, origin)
-        except AuthError:
-            raise _safe_http_error(403, "forbidden")
-        session = _session_from_cookie(session_cookie)
-        try:
-            verify_csrf(expected_hash=str(session["csrf_hash"]), token=x_csrf_token or "")
-        except AuthError:
-            raise _safe_http_error(403, "forbidden")
+        session = _state_change_session(
+            origin=origin,
+            csrf_token=x_csrf_token,
+            cookie_value=session_cookie,
+        )
         payload = await request.json()
         message = str(payload.get("message") or payload.get("query") or "")
         context = payload.get("context") or []
@@ -272,12 +310,19 @@ def create_app(
             raise _safe_http_error(429, "rate limited")
         request_id = str(uuid.uuid4())
         idempotency_hash = sha256_text(str(payload.get("idempotency_key") or request_id))
-        request_id = state.store.remember_idempotency(
-            session_hash=session_hash,
-            idempotency_hash=idempotency_hash,
-            request_id=request_id,
-        )
-        state.store.set_request_status(request_id=request_id, session_hash=session_hash, status="accepted")
+        try:
+            request_id, created = state.store.claim_request_for_active_session(
+                session_hash=session_hash,
+                idempotency_hash=idempotency_hash,
+                request_id=request_id,
+            )
+        except SessionInactive:
+            raise _safe_http_error(401, "invalid session")
+        if not created:
+            return JSONResponse(
+                {"request_id": request_id, "event_url": f"/v1/requests/{request_id}/events"},
+                status_code=202,
+            )
         try:
             await state.queue.admit(
                 QueuedRequest(
@@ -288,11 +333,46 @@ def create_app(
                 )
             )
         except QueueFull:
+            state.store.set_request_status(
+                request_id=request_id,
+                session_hash=session_hash,
+                status="rejected",
+                error_class="queue_full",
+            )
             raise _safe_http_error(429, "queue full")
         return JSONResponse(
             {"request_id": request_id, "event_url": f"/v1/requests/{request_id}/events"},
             status_code=202,
         )
+
+    @app.delete("/v1/session", status_code=204)
+    async def delete_session_endpoint(
+        request: Request,
+        origin: str | None = Header(default=None),
+        x_csrf_token: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
+    ) -> Response:
+        _require_api(request)
+        session = _state_change_session(
+            origin=origin,
+            csrf_token=x_csrf_token,
+            cookie_value=session_cookie,
+            allow_revoked=True,
+        )
+        session_hash = str(session["session_hash"])
+        request_ids = state.store.revoke_session_and_cancel_requests(session_hash=session_hash)
+        for request_id in request_ids:
+            state.queue.cancel(request_id)
+        state.session_quotas.pop(session_hash, None)
+        response = Response(status_code=204)
+        response.delete_cookie(
+            config.session_cookie_name,
+            path="/",
+            secure=True,
+            httponly=True,
+            samesite="lax",
+        )
+        return response
 
     @app.get("/v1/requests/{request_id}")
     async def request_status_endpoint(
@@ -301,6 +381,7 @@ def create_app(
         session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
     ):
         _require_api(request)
+        request_id = _canonical_request_id(request_id)
         session = _session_from_cookie(session_cookie)
         status = state.store.get_request_status(request_id)
         if not status or status["session_hash"] != session["session_hash"]:
@@ -314,6 +395,7 @@ def create_app(
         session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
     ):
         _require_api(request)
+        request_id = _canonical_request_id(request_id)
         session = _session_from_cookie(session_cookie)
         status = state.store.get_request_status(request_id)
         if not status or status["session_hash"] != session["session_hash"]:

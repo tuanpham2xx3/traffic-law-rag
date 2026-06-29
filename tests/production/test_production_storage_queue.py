@@ -73,6 +73,20 @@ def test_admission_queue_is_bounded() -> None:
     asyncio.run(scenario())
 
 
+def test_cancelled_queue_item_releases_capacity_immediately() -> None:
+    async def scenario() -> None:
+        queue = AdmissionQueue(capacity=1, max_wait_seconds=10)
+        await queue.admit(QueuedRequest(request_id="r1", session_hash="s", payload={}, created_at=0))
+
+        queue.cancel("r1")
+        await queue.admit(QueuedRequest(request_id="r2", session_hash="s", payload={}, created_at=0))
+
+        assert queue.depth == 1
+        assert (await queue.next()).request_id == "r2"
+
+    asyncio.run(scenario())
+
+
 def _unused_async_marker_removed() -> None:
     """Regression marker: queue async behavior is exercised through asyncio.run."""
 
