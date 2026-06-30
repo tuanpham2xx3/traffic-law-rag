@@ -1,0 +1,79 @@
+# Handoff backend: API usage và model-role routing
+
+Ngày cập nhật: 30/06/2026.
+
+## Đã triển khai
+
+1. Profile quota theo model tại `config/gemini.usage-profiles.json`.
+2. Reservation SQLite hai giai đoạn `reserve/commit/cancel`.
+3. Đối soát token vào đúng cửa sổ lúc request bắt đầu.
+4. RPM/RPD/TPM và input/output/thought/total token.
+5. Mức cảnh báo utilization: 70% notice, 85% warning, 90% critical.
+6. Protected endpoint `GET /ops/api-usage`.
+7. Router vai trò nội bộ:
+   - `rag` → `gemini-3.1-flash-lite`
+   - `chore` → `gemma-4-26b-a4b-it`
+   - `chore_hard` → `gemma-4-31b-it`
+
+## Chưa nối vào request flow production
+
+### Dispatcher việc vặt
+
+Public API hiện chỉ có contract hỏi đáp RAG. Chưa có trường `task_role` đáng tin
+cậy và chưa có endpoint/job worker riêng cho việc vặt. Vì vậy
+`ModelRoleRouter` đã sẵn sàng nhưng chưa được gọi từ `/v1/ask`.
+
+Agent backend tiếp theo cần:
+
+1. Chốt contract nội bộ hoặc queue job cho `chore`/`chore_hard`.
+2. Không cho client public tự chọn model trực tiếp.
+3. Backend phải gán role từ loại job đã xác thực.
+4. Tạo `GeminiRuntime` riêng cho từng role/model để profile quota đúng model.
+5. Không dùng Gemma cho câu trả lời luật cần source verification mặc định.
+
+### Gửi cảnh báo chủ động
+
+Ops endpoint đã trả `alert_level`, nhưng chưa dispatch Telegram ở các mốc quota.
+Cần nối status quota vào `AlertDispatcher` hiện hữu, có suppression/recovery để
+tránh spam. Không đưa project secret hoặc key vào payload cảnh báo.
+
+### Token estimation
+
+Ước lượng trước request hiện dùng `ceil(len(prompt) / 2)`, bảo thủ cho text tiếng
+Việt. Số thực được reconcile sau response. Chưa gọi `countTokens` vì việc đó tạo
+thêm request và latency.
+
+Hướng cải thiện:
+
+- Tokenizer local tương thích từng model; hoặc
+- calibration định kỳ từ sai lệch estimate/actual; hoặc
+- `countTokens` chỉ cho prompt rất lớn gần TPM threshold.
+
+### Đồng bộ quota từ Google
+
+Profile hiện là cấu hình local có review. Chưa có API ổn định để tự lấy active
+rate limits của từng AI Studio project. Agent vận hành phải đối chiếu AI Studio
+khi tier/quota thay đổi rồi cập nhật JSON profile.
+
+### Notification và dashboard UI
+
+Đã có JSON ops endpoint, chưa có giao diện frontend. Có thể thêm bảng nội bộ
+hiển thị utilization, reset time, cooldown và lịch sử cảnh báo.
+
+## Quy tắc an toàn
+
+- Quota Google tính theo project, không theo API key.
+- Key cùng project phải dùng cùng `GEMINI_API_PROJECTS` label.
+- Không lưu hoặc trả raw API key.
+- Chỉ cancel reservation khi chắc chắn provider call chưa bắt đầu.
+- Lỗi sau khi request đã gửi phải giữ request count.
+- Không suy luận task role bằng cách ghi raw query vào log/database.
+
+## Lệnh kiểm thử
+
+```powershell
+py -3 -m pytest -q tests/test_gemini_api_usage.py tests/test_gemini_runtime.py tests/test_model_roles.py
+py -3 -m pytest -q tests/production/test_p10_15_monitoring.py
+```
+
+Kết quả regression toàn repo tại thời điểm handoff: `472 passed`.

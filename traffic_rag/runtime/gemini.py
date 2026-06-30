@@ -8,6 +8,7 @@ dependency at this stage.
 from __future__ import annotations
 
 import json
+import math
 import os
 import threading
 import time
@@ -18,6 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
+from traffic_rag.api_usage import UsageTracker, load_usage_profiles
 from traffic_rag.runtime.cache import sha256_text
 
 
@@ -25,12 +27,38 @@ DEFAULT_ENV_PATH = Path("config/gemini.keys.env")
 DEFAULT_MODEL_ID = "gemini-3.1-flash-lite"
 CONFIG_VERSION = "phase7-gemini-runtime-v1"
 RATE_LIMIT_ERRORS = {"rate_limit", "quota_exceeded"}
+GEMMA4_MODELS = {"gemma-4-26b-a4b-it", "gemma-4-31b-it"}
+
+
+def default_usage_limits(model_id: str) -> tuple[int, int, int | None]:
+    """Return safe 90%-RPD profiles; RPM remains capped at 12."""
+    if model_id in GEMMA4_MODELS:
+        return 12, 1350, None
+    if model_id == "gemini-3.1-flash-lite":
+        return 12, 450, 225_000
+    return 12, 400, 200_000
 
 
 class GeminiRuntimeError(RuntimeError):
     def __init__(self, error_class: str, message: str = "") -> None:
         super().__init__(message or error_class)
         self.error_class = error_class
+
+
+def final_response_text(body: dict[str, Any]) -> str:
+    try:
+        parts = body["candidates"][0]["content"]["parts"]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise GeminiRuntimeError("malformed_response") from exc
+    final_parts = [
+        part.get("text", "")
+        for part in parts
+        if isinstance(part, dict) and not part.get("thought") and isinstance(part.get("text"), str)
+    ]
+    text = "".join(final_parts).strip()
+    if not text:
+        raise GeminiRuntimeError("malformed_response")
+    return text
 
 
 class GeminiProvider(Protocol):
@@ -44,13 +72,30 @@ class GeminiRuntimeConfig:
     model_id: str = DEFAULT_MODEL_ID
     api_keys: tuple[str, ...] = ()
     request_timeout_seconds: float = 30.0
+    max_output_tokens: int = 8192
     max_retries_per_key: int = 1
     rotate_on_rate_limit: bool = True
     rotate_on_quota_exceeded: bool = True
     rate_limit_cooldown_seconds: float = 60.0
     quota_cooldown_seconds: float = 21600.0
     fail_closed_on_all_keys_exhausted: bool = True
+    project_ids: tuple[str, ...] = ()
+    usage_tracking_enabled: bool = True
+    usage_database_path: Path = Path("state/gemini_api_usage.sqlite3")
+    usage_profiles_path: Path = Path("config/gemini.usage-profiles.json")
+    usage_rpm_limit: int | None = None
+    usage_daily_limit: int | None = None
+    usage_tpm_limit: int | None = None
     config_version: str = CONFIG_VERSION
+
+    def __post_init__(self) -> None:
+        default_rpm, default_daily, default_tpm = default_usage_limits(self.model_id)
+        if self.usage_rpm_limit is None:
+            object.__setattr__(self, "usage_rpm_limit", default_rpm)
+        if self.usage_daily_limit is None:
+            object.__setattr__(self, "usage_daily_limit", default_daily)
+        if self.usage_tpm_limit is None and self.model_id not in GEMMA4_MODELS:
+            object.__setattr__(self, "usage_tpm_limit", default_tpm)
 
 
 def load_env_file(path: Path | str = DEFAULT_ENV_PATH) -> dict[str, str]:
@@ -87,6 +132,15 @@ def parse_key_pool(raw: str | None) -> tuple[str, ...]:
     return tuple(keys)
 
 
+def parse_project_ids(raw: str | None, *, api_keys: tuple[str, ...]) -> tuple[str, ...]:
+    if raw:
+        projects = tuple(item.strip() for item in raw.replace(";", ",").split(",") if item.strip())
+        if len(projects) != len(api_keys):
+            raise ValueError("GEMINI_API_PROJECTS must contain one project id per API key")
+        return projects
+    return tuple(redacted_key_id(key) for key in api_keys)
+
+
 def redacted_key_id(api_key: str) -> str:
     return f"key_sha256:{sha256_text(api_key)[:12]}"
 
@@ -98,11 +152,27 @@ def config_from_env(
 ) -> GeminiRuntimeConfig:
     values = dict(load_env_file(env_path))
     values.update(env if env is not None else os.environ)
+    api_keys = parse_key_pool(values.get("GEMINI_API_KEYS"))
+    model_id = values.get("GEMINI_PRIMARY_MODEL", DEFAULT_MODEL_ID)
+    default_rpm, default_daily, default_tpm = default_usage_limits(model_id)
+    profiles_path = Path(
+        values.get("GEMINI_USAGE_PROFILES_PATH", "config/gemini.usage-profiles.json")
+    )
+    configured_profile = load_usage_profiles(profiles_path).get(model_id)
+    if configured_profile is not None:
+        default_rpm = configured_profile.rpm
+        default_daily = configured_profile.rpd
+        default_tpm = configured_profile.tpm
+    tpm_raw = values.get("GEMINI_USAGE_TPM_LIMIT")
+    tpm_limit = default_tpm
+    if tpm_raw:
+        tpm_limit = None if tpm_raw.strip().casefold() in {"unlimited", "none"} else int(tpm_raw)
     return GeminiRuntimeConfig(
         provider=values.get("GEMINI_PROVIDER", "mock"),
-        model_id=values.get("GEMINI_PRIMARY_MODEL", DEFAULT_MODEL_ID),
-        api_keys=parse_key_pool(values.get("GEMINI_API_KEYS")),
+        model_id=model_id,
+        api_keys=api_keys,
         request_timeout_seconds=float(values.get("GEMINI_REQUEST_TIMEOUT_SECONDS", "30")),
+        max_output_tokens=int(values.get("GEMINI_MAX_OUTPUT_TOKENS", "8192")),
         max_retries_per_key=int(values.get("GEMINI_MAX_RETRIES_PER_KEY", "1")),
         rotate_on_rate_limit=parse_bool(values.get("GEMINI_ROTATE_ON_RATE_LIMIT"), default=True),
         rotate_on_quota_exceeded=parse_bool(values.get("GEMINI_ROTATE_ON_QUOTA_EXCEEDED"), default=True),
@@ -112,6 +182,15 @@ def config_from_env(
             values.get("GEMINI_FAIL_CLOSED_ON_ALL_KEYS_EXHAUSTED"),
             default=True,
         ),
+        project_ids=parse_project_ids(values.get("GEMINI_API_PROJECTS"), api_keys=api_keys),
+        usage_tracking_enabled=parse_bool(values.get("GEMINI_USAGE_TRACKING_ENABLED"), default=True),
+        usage_database_path=Path(
+            values.get("GEMINI_USAGE_DATABASE_PATH", "state/gemini_api_usage.sqlite3")
+        ),
+        usage_profiles_path=profiles_path,
+        usage_rpm_limit=int(values.get("GEMINI_USAGE_RPM_LIMIT", str(default_rpm))),
+        usage_daily_limit=int(values.get("GEMINI_USAGE_DAILY_LIMIT", str(default_daily))),
+        usage_tpm_limit=tpm_limit,
     )
 
 
@@ -138,8 +217,19 @@ class MockGeminiProvider:
         return dict(self.responses[0])
 
 
+class GeminiProviderResponse(dict[str, Any]):
+    """Structured answer carrying non-serialized provider usage metadata."""
+
+    def __init__(self, value: dict[str, Any], *, usage: dict[str, Any] | None = None) -> None:
+        super().__init__(value)
+        self.usage = dict(usage or {})
+
+
 class UrlLibGeminiProvider:
     endpoint_template = "https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
+
+    def __init__(self, *, max_output_tokens: int = 8192) -> None:
+        self.max_output_tokens = max(1, int(max_output_tokens))
 
     def generate(self, *, prompt: str, model_id: str, api_key: str, timeout_seconds: float) -> dict[str, Any]:
         payload = {
@@ -149,7 +239,10 @@ class UrlLibGeminiProvider:
                         {"text": prompt},
                     ]
                 }
-            ]
+            ],
+            "generationConfig": {
+                "maxOutputTokens": self.max_output_tokens,
+            },
         }
         request = urllib.request.Request(
             self.endpoint_template.format(model_id=model_id, api_key=api_key),
@@ -172,15 +265,12 @@ class UrlLibGeminiProvider:
         except OSError as exc:
             raise GeminiRuntimeError("provider_error") from exc
 
-        try:
-            text = body["candidates"][0]["content"]["parts"][0]["text"]
-        except (KeyError, IndexError, TypeError) as exc:
-            raise GeminiRuntimeError("malformed_response") from exc
+        text = final_response_text(body)
         try:
             parsed = json.loads(text)
         except json.JSONDecodeError:
             parsed = {"answer": text, "citations": []}
-        return parsed
+        return GeminiProviderResponse(parsed, usage=body.get("usageMetadata"))
 
 
 def validate_structured_response(response: dict[str, Any]) -> dict[str, Any]:
@@ -205,6 +295,7 @@ class GeminiRuntime:
         *,
         monotonic: Any = time.monotonic,
         provider_call_gate: Callable[[], None] | None = None,
+        usage_tracker: UsageTracker | None = None,
     ) -> None:
         self.config = config or config_from_env()
         self._monotonic = monotonic
@@ -212,10 +303,22 @@ class GeminiRuntime:
         self._next_key_index = 0
         self._cooldown_until: dict[str, float] = {}
         self.provider_call_gate = provider_call_gate
+        self.usage_tracker = usage_tracker
+        if (
+            self.usage_tracker is None
+            and self.config.provider == "google_gemini"
+            and self.config.usage_tracking_enabled
+        ):
+            self.usage_tracker = UsageTracker(
+                self.config.usage_database_path,
+                rpm_limit=int(self.config.usage_rpm_limit),
+                daily_limit=int(self.config.usage_daily_limit),
+                tpm_limit=self.config.usage_tpm_limit,
+            )
         if provider is not None:
             self.provider = provider
         elif self.config.provider == "google_gemini":
-            self.provider = UrlLibGeminiProvider()
+            self.provider = UrlLibGeminiProvider(max_output_tokens=self.config.max_output_tokens)
         else:
             self.provider = MockGeminiProvider()
 
@@ -253,16 +356,36 @@ class GeminiRuntime:
             )
 
         for key_index, api_key in enumerate(ordered_keys):
+            project_id = self._project_id_for_key(api_key, keys)
             for _ in range(max(1, self.config.max_retries_per_key)):
+                estimated_input_tokens = self._estimate_input_tokens(prompt)
+                reservation_id: str | None = None
+                if self.usage_tracker is not None:
+                    decision = self.usage_tracker.reserve(
+                        project_id=project_id,
+                        model_id=self.config.model_id,
+                        estimated_input_tokens=estimated_input_tokens,
+                    )
+                    if not decision.allowed:
+                        last_error = "local_usage_threshold"
+                        break
+                    reservation_id = decision.reservation_id
                 attempts += 1
+                provider_call_started = False
                 try:
                     if self.provider_call_gate is not None:
                         self.provider_call_gate()
+                    provider_call_started = True
                     response = self.provider.generate(
                         prompt=prompt,
                         model_id=self.config.model_id,
                         api_key=api_key,
                         timeout_seconds=self.config.request_timeout_seconds,
+                    )
+                    self._record_provider_usage(
+                        response=response,
+                        reservation_id=reservation_id,
+                        estimated_input_tokens=estimated_input_tokens,
                     )
                     parsed = validate_structured_response(response)
                     self._mark_key_success(api_key, keys)
@@ -285,6 +408,15 @@ class GeminiRuntime:
                         "error": None,
                     }
                 except GeminiRuntimeError as exc:
+                    if self.usage_tracker is not None and reservation_id is not None:
+                        if provider_call_started:
+                            self.usage_tracker.commit(
+                                reservation_id,
+                                input_tokens=estimated_input_tokens,
+                                total_tokens=estimated_input_tokens,
+                            )
+                        else:
+                            self.usage_tracker.cancel(reservation_id)
                     last_error = exc.error_class
                     if not self._should_rotate(exc.error_class):
                         return self._fail_closed(
@@ -324,12 +456,57 @@ class GeminiRuntime:
             return self.config.rotate_on_quota_exceeded
         return False
 
+    def _project_id_for_key(self, api_key: str, keys: tuple[str, ...]) -> str:
+        if self.config.project_ids:
+            return self.config.project_ids[keys.index(api_key)]
+        return redacted_key_id(api_key)
+
+    @staticmethod
+    def _estimate_input_tokens(prompt: str) -> int:
+        # Deliberately conservative for Vietnamese and mixed legal text.
+        return max(1, math.ceil(len(str(prompt)) / 2))
+
+    def _record_provider_usage(
+        self,
+        *,
+        response: dict[str, Any],
+        reservation_id: str | None,
+        estimated_input_tokens: int,
+    ) -> None:
+        if self.usage_tracker is None or reservation_id is None:
+            return
+        usage = getattr(response, "usage", None)
+        if not isinstance(usage, dict) or not usage:
+            self.usage_tracker.commit(
+                reservation_id,
+                input_tokens=estimated_input_tokens,
+                total_tokens=estimated_input_tokens,
+            )
+            return
+        self.usage_tracker.commit(
+            reservation_id,
+            input_tokens=int(usage.get("promptTokenCount") or 0),
+            output_tokens=int(usage.get("candidatesTokenCount") or 0),
+            thought_tokens=int(usage.get("thoughtsTokenCount") or 0),
+            total_tokens=int(usage.get("totalTokenCount") or 0),
+        )
+
     def _available_keys(self, keys: tuple[str, ...]) -> list[str]:
         now = float(self._monotonic())
         with self._pool_lock:
             start = self._next_key_index % len(keys)
             ordered = list(keys[start:] + keys[:start])
             return [key for key in ordered if self._cooldown_until.get(redacted_key_id(key), 0.0) <= now]
+
+    def usage_status(self) -> list[dict[str, object]]:
+        if self.usage_tracker is None:
+            return []
+        keys = self.config.api_keys or ()
+        projects = self.config.project_ids or tuple(redacted_key_id(key) for key in keys)
+        return [
+            self.usage_tracker.status(project_id=project_id, model_id=self.config.model_id)
+            for project_id in dict.fromkeys(projects)
+        ]
 
     def _mark_key_success(self, api_key: str, keys: tuple[str, ...]) -> None:
         with self._pool_lock:

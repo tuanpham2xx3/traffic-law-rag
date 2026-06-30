@@ -1,0 +1,285 @@
+{
+  "generated_at": "2026-06-30T06:10:45.022686+00:00",
+  "max_output_tokens": 8192,
+  "cases_per_model": 5,
+  "summaries": {
+    "gemma-4-26b-a4b-it": {
+      "cases": 5,
+      "correct": 5,
+      "strict_json": 5,
+      "json_recovered": 5,
+      "average_latency_ms": 5666.17,
+      "p95_latency_ms": 7178.66
+    },
+    "gemma-4-31b-it": {
+      "cases": 5,
+      "correct": 5,
+      "strict_json": 5,
+      "json_recovered": 5,
+      "average_latency_ms": 5883.22,
+      "p95_latency_ms": 8567.93
+    }
+  },
+  "rows": [
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "case_id": "arithmetic",
+      "http_status": 200,
+      "latency_ms": 5140.42,
+      "finish_reason": "STOP",
+      "correct": true,
+      "strict_json": true,
+      "json_recovered": true,
+      "output_chars": 17,
+      "thought_chars": 463,
+      "usage": {
+        "promptTokenCount": 41,
+        "candidatesTokenCount": 7,
+        "totalTokenCount": 217,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 41
+          }
+        ],
+        "thoughtsTokenCount": 169,
+        "serviceTier": "standard"
+      },
+      "error": null
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "case_id": "classification",
+      "http_status": 200,
+      "latency_ms": 5543.71,
+      "finish_reason": "STOP",
+      "correct": true,
+      "strict_json": true,
+      "json_recovered": true,
+      "output_chars": 20,
+      "thought_chars": 715,
+      "usage": {
+        "promptTokenCount": 38,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 241,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 38
+          }
+        ],
+        "thoughtsTokenCount": 197,
+        "serviceTier": "standard"
+      },
+      "error": null
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "case_id": "extraction",
+      "http_status": 200,
+      "latency_ms": 7178.66,
+      "finish_reason": "STOP",
+      "correct": true,
+      "strict_json": true,
+      "json_recovered": true,
+      "output_chars": 50,
+      "thought_chars": 644,
+      "usage": {
+        "promptTokenCount": 53,
+        "candidatesTokenCount": 24,
+        "totalTokenCount": 340,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 53
+          }
+        ],
+        "thoughtsTokenCount": 263,
+        "serviceTier": "standard"
+      },
+      "error": null
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "case_id": "text_transform",
+      "http_status": 200,
+      "latency_ms": 5534.37,
+      "finish_reason": "STOP",
+      "correct": true,
+      "strict_json": true,
+      "json_recovered": true,
+      "output_chars": 20,
+      "thought_chars": 633,
+      "usage": {
+        "promptTokenCount": 32,
+        "candidatesTokenCount": 7,
+        "totalTokenCount": 233,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 32
+          }
+        ],
+        "thoughtsTokenCount": 194,
+        "serviceTier": "standard"
+      },
+      "error": null
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "case_id": "structured_list",
+      "http_status": 200,
+      "latency_ms": 4933.71,
+      "finish_reason": "STOP",
+      "correct": true,
+      "strict_json": true,
+      "json_recovered": true,
+      "output_chars": 19,
+      "thought_chars": 512,
+      "usage": {
+        "promptTokenCount": 34,
+        "candidatesTokenCount": 9,
+        "totalTokenCount": 228,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 34
+          }
+        ],
+        "thoughtsTokenCount": 185,
+        "serviceTier": "standard"
+      },
+      "error": null
+    },
+    {
+      "model": "gemma-4-31b-it",
+      "case_id": "arithmetic",
+      "http_status": 200,
+      "latency_ms": 4312.43,
+      "finish_reason": "STOP",
+      "correct": true,
+      "strict_json": true,
+      "json_recovered": true,
+      "output_chars": 17,
+      "thought_chars": 241,
+      "usage": {
+        "promptTokenCount": 41,
+        "candidatesTokenCount": 7,
+        "totalTokenCount": 141,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 41
+          }
+        ],
+        "thoughtsTokenCount": 93,
+        "serviceTier": "standard"
+      },
+      "error": null
+    },
+    {
+      "model": "gemma-4-31b-it",
+      "case_id": "classification",
+      "http_status": 200,
+      "latency_ms": 6589.31,
+      "finish_reason": "STOP",
+      "correct": true,
+      "strict_json": true,
+      "json_recovered": true,
+      "output_chars": 20,
+      "thought_chars": 712,
+      "usage": {
+        "promptTokenCount": 38,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 240,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 38
+          }
+        ],
+        "thoughtsTokenCount": 196,
+        "serviceTier": "standard"
+      },
+      "error": null
+    },
+    {
+      "model": "gemma-4-31b-it",
+      "case_id": "extraction",
+      "http_status": 200,
+      "latency_ms": 8567.93,
+      "finish_reason": "STOP",
+      "correct": true,
+      "strict_json": true,
+      "json_recovered": true,
+      "output_chars": 63,
+      "thought_chars": 509,
+      "usage": {
+        "promptTokenCount": 53,
+        "candidatesTokenCount": 38,
+        "totalTokenCount": 309,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 53
+          }
+        ],
+        "thoughtsTokenCount": 218,
+        "serviceTier": "standard"
+      },
+      "error": null
+    },
+    {
+      "model": "gemma-4-31b-it",
+      "case_id": "text_transform",
+      "http_status": 200,
+      "latency_ms": 4719.31,
+      "finish_reason": "STOP",
+      "correct": true,
+      "strict_json": true,
+      "json_recovered": true,
+      "output_chars": 20,
+      "thought_chars": 379,
+      "usage": {
+        "promptTokenCount": 32,
+        "candidatesTokenCount": 7,
+        "totalTokenCount": 158,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 32
+          }
+        ],
+        "thoughtsTokenCount": 119,
+        "serviceTier": "standard"
+      },
+      "error": null
+    },
+    {
+      "model": "gemma-4-31b-it",
+      "case_id": "structured_list",
+      "http_status": 200,
+      "latency_ms": 5227.12,
+      "finish_reason": "STOP",
+      "correct": true,
+      "strict_json": true,
+      "json_recovered": true,
+      "output_chars": 22,
+      "thought_chars": 309,
+      "usage": {
+        "promptTokenCount": 34,
+        "candidatesTokenCount": 12,
+        "totalTokenCount": 179,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 34
+          }
+        ],
+        "thoughtsTokenCount": 133,
+        "serviceTier": "standard"
+      },
+      "error": null
+    }
+  ]
+}

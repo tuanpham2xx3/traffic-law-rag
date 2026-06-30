@@ -834,6 +834,18 @@ def create_app(
             "alerts": alerts,
         }
 
+    @app.get("/ops/api-usage")
+    async def ops_api_usage(
+        principal: AccessPrincipal = Depends(require_ops_principal),
+    ):
+        gemini = getattr(state.runtime, "gemini", None) if state.runtime else None
+        usage = gemini.usage_status() if gemini and hasattr(gemini, "usage_status") else []
+        return {
+            "ok": True,
+            "principal": {"role": principal.role},
+            "models": usage,
+        }
+
     return app
 
 

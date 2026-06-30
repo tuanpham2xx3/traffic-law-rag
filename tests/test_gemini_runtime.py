@@ -6,6 +6,7 @@ from traffic_rag.runtime.gemini import (
     load_env_file,
     parse_key_pool,
     redacted_key_id,
+    final_response_text,
 )
 
 
@@ -39,6 +40,48 @@ def test_env_loader_and_key_pool_parser(tmp_path):
     assert config.max_retries_per_key == 1
     assert config.rate_limit_cooldown_seconds == 30
     assert config.quota_cooldown_seconds == 7200
+    assert config.max_output_tokens == 8192
+    assert config.usage_daily_limit == 400
+    assert config.usage_tpm_limit == 200_000
+
+
+def test_model_specific_usage_profiles():
+    flash = GeminiRuntimeConfig(model_id="gemini-3.1-flash-lite")
+    gemma_26 = GeminiRuntimeConfig(model_id="gemma-4-26b-a4b-it")
+    gemma_31 = GeminiRuntimeConfig(model_id="gemma-4-31b-it")
+
+    assert (flash.usage_rpm_limit, flash.usage_daily_limit, flash.usage_tpm_limit) == (
+        12,
+        450,
+        225_000,
+    )
+    assert (gemma_26.usage_rpm_limit, gemma_26.usage_daily_limit, gemma_26.usage_tpm_limit) == (
+        12,
+        1350,
+        None,
+    )
+    assert (gemma_31.usage_rpm_limit, gemma_31.usage_daily_limit, gemma_31.usage_tpm_limit) == (
+        12,
+        1350,
+        None,
+    )
+
+
+def test_final_response_text_excludes_gemma_thought_parts():
+    body = {
+        "candidates": [
+            {
+                "content": {
+                    "parts": [
+                        {"thought": True, "text": "internal reasoning"},
+                        {"text": '{"answer":"ok","citations":[]}'},
+                    ]
+                }
+            }
+        ]
+    }
+
+    assert final_response_text(body) == '{"answer":"ok","citations":[]}'
 
 
 def test_mock_runtime_returns_structured_response_without_raw_query_or_key():

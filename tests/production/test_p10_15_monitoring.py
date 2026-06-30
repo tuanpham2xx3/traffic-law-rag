@@ -76,6 +76,37 @@ def test_ops_metrics_are_access_protected_and_safe(tmp_path: Path) -> None:
     assert "prompt" not in str(payload).casefold()
 
 
+def test_ops_api_usage_is_access_protected_and_secret_safe(tmp_path: Path) -> None:
+    runtime = _runtime(tmp_path)
+    app = create_app(
+        config=runtime.config,
+        store=SQLiteStore(runtime.config.sqlite_path),
+        runtime=runtime,
+        turnstile=TurnstileVerifier(test_mode=True),
+        access=AccessVerifier(
+            owner_email="owner@example.com",
+            audience="aud",
+            issuer="iss",
+            test_secret="access-secret",
+        ),
+        session_secret="x" * 40,
+    )
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        denied = client.get("/ops/api-usage", headers={"host": OPS_HOST})
+        allowed = client.get(
+            "/ops/api-usage",
+            headers={"host": OPS_HOST, "cf-access-jwt-assertion": _assertion()},
+        )
+
+    assert denied.status_code == 403
+    assert allowed.status_code == 200
+    assert allowed.json() == {
+        "ok": True,
+        "principal": {"role": "owner"},
+        "models": [],
+    }
+
+
 def test_alert_dispatcher_suppresses_duplicates_and_sends_recovery() -> None:
     now = [1000.0]
     transport = MemoryAlertTransport()
