@@ -1514,6 +1514,8 @@ feedback_detail_sent   {rating, category_count}
   free text may enter the GA4 payload.
 - Frontend implementation requirements are tracked in
   `docs/07-production/be12-frontend-requirements.md`.
+- Production activation and smoke gates are tracked in
+  `docs/07-production/be12b-ga4-production-activation.md`.
 
 Files — BE-12A:
 
@@ -1540,6 +1542,7 @@ Files — BE-12B / frontend:
 - `frontend/src/App.tsx`
 - `frontend/src/lib/analytics.test.ts` (new)
 - `docs/07-production/be12-frontend-requirements.md` (new)
+- `docs/07-production/be12b-ga4-production-activation.md` (new)
 
 Tests — BE-12A:
 
