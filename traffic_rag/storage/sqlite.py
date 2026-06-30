@@ -38,15 +38,23 @@ SAFE_AUDIT_EVENT_CODES = {
     "cleanup_completed",
     "provider_breaker_open",
     "feedback_recorded",
+    "history_write_degraded",
+    "product_reporting_degraded",
+    "product_reporting_retry_dropped",
 }
 SAFE_AUDIT_DETAIL_KEYS = {
     "reason",
     "scope",
     "status",
     "route",
+    "stage",
     "deleted",
     "rating",
     "category_count",
+    "kind",
+    "queued",
+    "dropped",
+    "retry_count",
 }
 REQUIRED_TABLES = (
     "sessions",
@@ -60,6 +68,7 @@ REQUIRED_TABLES = (
     "alert_state",
     "rollout_state",
     "provider_breaker",
+    "product_reporting_retry",
 )
 
 
@@ -216,6 +225,24 @@ WHERE rowid NOT IN (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_feedback_session_request
   ON feedback(session_hash, request_id);
+"""),
+    (5, """
+CREATE TABLE IF NOT EXISTS product_reporting_retry (
+  retry_id TEXT PRIMARY KEY,
+  kind TEXT NOT NULL CHECK(kind IN ('interaction_usage','feedback')),
+  dedupe_key TEXT NOT NULL,
+  payload_json TEXT NOT NULL,
+  created_at REAL NOT NULL,
+  updated_at REAL NOT NULL,
+  expires_at REAL NOT NULL,
+  retry_count INTEGER NOT NULL DEFAULT 0,
+  last_error_class TEXT NOT NULL DEFAULT '',
+  UNIQUE(kind, dedupe_key)
+);
+CREATE INDEX IF NOT EXISTS idx_product_reporting_retry_expiry
+  ON product_reporting_retry(expires_at);
+CREATE INDEX IF NOT EXISTS idx_product_reporting_retry_updated
+  ON product_reporting_retry(updated_at);
 """),
 )
 
@@ -872,6 +899,105 @@ class SQLiteStore:
             ).fetchone()
         return str(row["feedback_id"])
 
+    def enqueue_product_reporting_retry(
+        self,
+        *,
+        kind: str,
+        dedupe_key: str,
+        payload: dict[str, Any],
+        ttl_seconds: int = 86_400,
+        max_rows: int = 1000,
+        error_class: str = "supabase_unavailable",
+        now: float | None = None,
+    ) -> tuple[str, int]:
+        if kind not in {"interaction_usage", "feedback"}:
+            raise StorageError("invalid product retry kind")
+        dedupe_key = str(dedupe_key).strip()
+        if not dedupe_key or len(dedupe_key) > 256:
+            raise StorageError("invalid product retry dedupe key")
+        safe_payload = safe_result_payload(payload)
+        retry_id = str(uuid.uuid4())
+        current = time.time() if now is None else now
+        expires_at = current + max(60, min(int(ttl_seconds), 7 * 86_400))
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO product_reporting_retry(
+                  retry_id, kind, dedupe_key, payload_json, created_at, updated_at,
+                  expires_at, retry_count, last_error_class
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)
+                ON CONFLICT(kind, dedupe_key) DO UPDATE SET
+                  payload_json=excluded.payload_json,
+                  updated_at=excluded.updated_at,
+                  expires_at=excluded.expires_at,
+                  retry_count=product_reporting_retry.retry_count + 1,
+                  last_error_class=excluded.last_error_class
+                """,
+                (
+                    retry_id,
+                    kind,
+                    dedupe_key,
+                    json.dumps(safe_payload, ensure_ascii=False, sort_keys=True),
+                    current,
+                    current,
+                    expires_at,
+                    str(error_class)[:80],
+                ),
+            )
+            dropped = 0
+            if max_rows > 0:
+                overflow = conn.execute(
+                    """
+                    SELECT retry_id FROM product_reporting_retry
+                    ORDER BY updated_at DESC, retry_id DESC
+                    LIMIT -1 OFFSET ?
+                    """,
+                    (int(max_rows),),
+                ).fetchall()
+                if overflow:
+                    ids = [str(row["retry_id"]) for row in overflow]
+                    placeholders = ",".join("?" for _ in ids)
+                    cursor = conn.execute(
+                        f"DELETE FROM product_reporting_retry WHERE retry_id IN ({placeholders})",
+                        ids,
+                    )
+                    dropped = int(cursor.rowcount)
+            row = conn.execute(
+                "SELECT retry_id FROM product_reporting_retry WHERE kind = ? AND dedupe_key = ?",
+                (kind, dedupe_key),
+            ).fetchone()
+        return str(row["retry_id"]), dropped
+
+    def product_reporting_retry_summary(self, *, now: float | None = None) -> dict[str, Any]:
+        current = time.time() if now is None else now
+        with self.connect() as conn:
+            expired = conn.execute(
+                "DELETE FROM product_reporting_retry WHERE expires_at <= ?",
+                (current,),
+            ).rowcount
+            rows = conn.execute(
+                """
+                SELECT kind, COUNT(*) AS count, COALESCE(MAX(retry_count), 0) AS max_retry_count
+                FROM product_reporting_retry
+                GROUP BY kind
+                """
+            ).fetchall()
+            total = conn.execute(
+                "SELECT COUNT(*) AS count FROM product_reporting_retry"
+            ).fetchone()
+        by_kind = {
+            str(row["kind"]): {
+                "count": int(row["count"]),
+                "max_retry_count": int(row["max_retry_count"]),
+            }
+            for row in rows
+        }
+        return {
+            "queued": int(total["count"]) if total else 0,
+            "expired_dropped": int(expired),
+            "by_kind": by_kind,
+        }
+
     def cleanup_expired(
         self,
         *,
@@ -895,6 +1021,7 @@ class SQLiteStore:
                 ("verified_answer_cache", "expires_at <= ?", (current,)),
                 ("verified_answer_cache_legacy", "expires_at <= ?", (current,)),
                 ("feedback", "expires_at <= ?", (current,)),
+                ("product_reporting_retry", "expires_at <= ?", (current,)),
             ]
             if cache_ttl_seconds is not None:
                 steps.extend(

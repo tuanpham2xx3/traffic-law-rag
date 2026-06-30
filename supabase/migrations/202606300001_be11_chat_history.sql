@@ -144,7 +144,6 @@ $$;
 create or replace function public.append_owned_message(
   p_user_id uuid,
   p_conversation_id uuid,
-  p_create_conversation boolean,
   p_message_id uuid,
   p_request_id uuid,
   p_role text,
@@ -184,6 +183,7 @@ $$;
 create or replace function public.begin_owned_ask(
   p_user_id uuid,
   p_conversation_id uuid,
+  p_create_conversation boolean,
   p_idempotency_key text,
   p_request_id uuid,
   p_message_id uuid,

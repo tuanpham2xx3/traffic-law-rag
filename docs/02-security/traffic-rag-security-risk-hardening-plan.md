@@ -1345,13 +1345,41 @@ Decision:
 - GA4 is a secondary product-analytics sink for aggregate UI behavior only.
 - Never send chat text, feedback comments, email, provider payloads, access
   tokens, internal user IDs, request IDs, or other linkable identifiers to GA4.
+- Implement BE-12 in two slices:
+  - **BE-12A** ships authoritative Supabase usage reporting, Supabase
+    like/dislike feedback, owner-scoped reports, and degraded-reporting retry.
+  - **BE-12B** ships GA4 sanitized client events, consent/opt-out handling, and
+    frontend analytics tests after BE-12A contracts are stable.
+- The first implementation target is BE-12A. GA4 must remain disabled and
+  absent from required request flow until BE-12B.
 
-Implementation:
+Implementation — BE-12A authoritative reporting:
 
-- Reuse `traffic_rag.api_usage.UsageTracker` and the existing Gemini
-  `usageMetadata` reconciliation for input/output/thought/total tokens. Extend
-  the reporting projection only for cached tokens, provider attempts, latency,
-  response status, cache hit, user/conversation ownership, and cost metadata.
+- Status 2026-06-30: local backend implementation is complete and covered by
+  production tests. The live Supabase environment still needs the BE-12A
+  migration applied after BE-11 and an authenticated smoke check for usage,
+  feedback, and `/ops/reports/summary`.
+- Keep `traffic_rag.api_usage.UsageTracker` as the operational quota ledger.
+  Do not query the ledger to reconstruct per-request product reports.
+- Extend `GeminiRuntime.generate()` result metadata with a non-secret,
+  non-content per-request usage projection:
+
+```text
+meta.usage.input_tokens
+meta.usage.output_tokens
+meta.usage.thought_tokens
+meta.usage.total_tokens
+meta.usage.cached_tokens
+meta.provider_attempts
+meta.latency_ms
+meta.cache_hit
+meta.model_id
+meta.task_role
+```
+
+- Populate the projection from provider `usageMetadata` when available. When
+  missing, malformed, or partial, use explicit zero/unknown-safe numeric values
+  and still write an `interaction_usage` row.
 - Use the reviewed model profiles and explicit backend task roles:
   `rag -> gemini-3.1-flash-lite`, `chore -> gemma-4-26b-a4b-it`, and
   `chore_hard -> gemma-4-31b-it`. Reports group final-answer, classifier, and
@@ -1374,7 +1402,10 @@ interaction_usage
   output_tokens integer not null default 0
   cached_tokens integer not null default 0
   total_tokens integer not null default 0
+  thought_tokens integer not null default 0
+  cached_tokens integer not null default 0
   provider_attempts integer not null default 0
+  task_role text not null
   quota_scope text
   quota_used integer
   quota_limit integer
@@ -1398,10 +1429,52 @@ feedback
   unique (user_id, message_id)
 ```
 
+- Add RLS for all BE-12 product tables. Authenticated users may read only their
+  own rows where product UI requires it; normal writes occur through backend
+  service-role RPCs that repeat the owner predicate and are idempotent by
+  `request_id` or `(user_id, message_id)`.
+- Add backend repository `traffic_rag/repositories/analytics.py` with:
+  `record_interaction_usage`, `upsert_feedback`, `summary_report`, and bounded
+  non-content retry helpers. Repository methods must require explicit
+  `user_id`.
+- Write `interaction_usage` from the worker after a terminal request state is
+  known. Product reporting failures must not fail the user answer. Instead,
+  write a safe audit event and enqueue a bounded retry row containing only
+  identifiers, status, token counts, model/task role, timing, and category
+  fields; never enqueue chat text, provider payloads, access tokens, or raw
+  prompts.
+- Retry queue contract:
+  - persisted in local SQLite or Supabase product table with no content fields;
+  - bounded by count and TTL;
+  - idempotent on retry;
+  - surfaced through protected ops health/reporting as degraded reporting;
+  - dropped safely after TTL with safe audit.
 - Change `POST /v1/feedback` behavior:
   clicking thumbs-up/down immediately upserts the authoritative rating; the UI
   then offers an optional reason/comment form. Closing that form does not remove
   the rating. A later click updates rather than duplicates the record.
+- Change feedback identity from request-scoped anonymous feedback to
+  authenticated message-scoped product feedback. Preferred request body:
+
+```json
+{
+  "message_id": "assistant-message-uuid",
+  "rating": "like",
+  "categories": ["helpful"],
+  "comment": "optional short free text"
+}
+```
+
+- During the BE-12A transition, the backend may accept a legacy `request_id`
+  only to resolve the assistant `message_id`; it must reject or ignore any
+  frontend-provided `user_id`, `conversation_id`, `model_id`, or task role.
+- Verify feedback ownership against Supabase messages:
+  the assistant message must belong to the authenticated user and must not be
+  tombstoned. Foreign/missing messages return indistinguishable `404`.
+- Encrypt optional feedback comments with the same application-managed
+  AES-256-GCM envelope used by BE-11. AAD must bind
+  `user_id:message_id:feedback`. Reports expose only `has_comment`,
+  categories, and rating, not comment text.
 - Allowlist feedback categories such as `incorrect`, `outdated_law`,
   `wrong_citation`, `unclear`, `irrelevant`, and `helpful`.
 - Add admin/report queries or protected `/ops/reports/*` endpoints for:
@@ -1412,6 +1485,11 @@ feedback
 - Count these concepts separately:
   page visitors from GA4; bot users from authenticated users/sessions; active
   askers from distinct users in `interaction_usage`.
+- Create daily aggregate views/materialized tables so dashboards do not scan or
+  expose chat content.
+
+Implementation — BE-12B sanitized frontend analytics:
+
 - Define GA4 events and parameters:
 
 ```text
@@ -1427,33 +1505,57 @@ feedback_detail_sent   {rating, category_count}
   fetch application data.
 - Add consent/opt-out handling before GA4 collection. The application remains
   functional when analytics is blocked.
-- Create daily aggregate views/materialized tables so dashboards do not scan or
-  expose chat content.
+- GA4 must be configured through explicit public frontend env only. No backend
+  secret, Supabase service key, JWT, request ID, message ID, user ID, email, or
+  free text may enter the GA4 payload.
+- Frontend implementation requirements are tracked in
+  `docs/07-production/be12-frontend-requirements.md`.
 
-Files:
+Files — BE-12A:
 
 - `traffic_rag/runtime/gemini.py`
 - `traffic_rag/api/app.py`
 - `traffic_rag/repositories/analytics.py` (new)
 - `traffic_rag/monitoring/__init__.py`
+- `traffic_rag/storage/sqlite.py`
 - `supabase/migrations/*.sql` (new)
+- `tests/production/test_usage_reporting.py` (new)
+
+Implemented local files:
+
+- `traffic_rag/repositories/analytics.py`
+- `supabase/migrations/202606300002_be12a_product_analytics.sql`
+- `tests/production/test_be12a_usage_reporting.py`
+- `tests/production/test_be12a_product_analytics.py`
+- `deploy/daytona/apply-be11-supabase.sh`
+
+Files — BE-12B / frontend:
+
 - `frontend/src/lib/analytics.ts` (new)
 - `frontend/src/lib/api.ts`
 - `frontend/src/App.tsx`
-- `tests/production/test_usage_reporting.py` (new)
 - `frontend/src/lib/analytics.test.ts` (new)
+- `docs/07-production/be12-frontend-requirements.md` (new)
 
-Tests:
+Tests — BE-12A:
 
 - Provider responses with complete, partial, missing, and malformed usage
   metadata.
 - Like, dislike, change rating, duplicate delivery, optional detail, foreign
   message, and deleted user.
-- Authoritative feedback is committed once even if GA4 is blocked or fails.
-- GA4 payload schema rejects forbidden keys and free text.
 - Report totals reconcile with source rows across UTC day boundaries.
 - Token/quota counters never become negative and failed/cache-hit calls are
   categorized correctly.
+- Product-data writes are idempotent by request/message and owner scoped.
+- Reporting degradation queues bounded non-content retries and does not fail
+  the main answer.
+- Optional feedback comments are encrypted and reports expose only aggregates.
+
+Tests — BE-12B:
+
+- Authoritative feedback is committed once even if GA4 is blocked or fails.
+- GA4 payload schema rejects forbidden keys and free text.
+- Consent/opt-out disables GA4 without disabling chat or feedback.
 
 Acceptance criteria:
 
@@ -1463,8 +1565,8 @@ Acceptance criteria:
   values when the provider does not supply usage.
 - Operational tracker totals reconcile with Supabase reporting projections by
   model/role and time window without double-reserving provider quota.
-- Like/dislike exists in Supabase first and appears as a sanitized GA4 event
-  second.
+- Like/dislike exists in Supabase first. In BE-12B only, it may appear as a
+  sanitized GA4 event second.
 - No report or GA4 payload exposes chat content or directly identifying data.
 
 Rollback:

@@ -36,6 +36,7 @@ from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
 from traffic_rag.runtime.gemini import GeminiRuntimeError
 from traffic_rag.integrations.supabase import SupabaseRestClient
+from traffic_rag.repositories.analytics import AnalyticsRepository, FeedbackInput, InteractionUsage
 from traffic_rag.repositories.chat_history import ChatHistoryRepository, FirstMessage
 from traffic_rag.security import ContentCipher
 from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore
@@ -57,6 +58,52 @@ FEEDBACK_CATEGORIES = {
     "irrelevant",
     "helpful",
 }
+
+
+def _safe_int(value: Any) -> int:
+    try:
+        return max(0, int(value or 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+def _interaction_usage_from_result(
+    *,
+    request_id: str,
+    user_id: str,
+    conversation_id: str,
+    status: str,
+    result: dict[str, Any],
+) -> InteractionUsage:
+    meta = result.get("meta") if isinstance(result.get("meta"), dict) else {}
+    gemini = meta.get("gemini") if isinstance(meta.get("gemini"), dict) else {}
+    usage = gemini.get("usage") if isinstance(gemini.get("usage"), dict) else {}
+    latency_value = gemini.get("latency_ms")
+    if latency_value is None:
+        by_stage = gemini.get("latency_ms_by_stage") if isinstance(gemini.get("latency_ms_by_stage"), dict) else {}
+        latency_value = by_stage.get("gemini_generate")
+    latency_ms = None
+    try:
+        if latency_value is not None:
+            latency_ms = max(0, int(float(latency_value)))
+    except (TypeError, ValueError):
+        latency_ms = None
+    return InteractionUsage(
+        user_id=user_id,
+        request_id=request_id,
+        conversation_id=conversation_id,
+        model_id=str(gemini.get("model_id") or ""),
+        response_status=status,
+        task_role=str(gemini.get("task_role") or "rag"),
+        prompt_tokens=_safe_int(usage.get("input_tokens")),
+        output_tokens=_safe_int(usage.get("output_tokens")),
+        thought_tokens=_safe_int(usage.get("thought_tokens")),
+        total_tokens=_safe_int(usage.get("total_tokens")),
+        cached_tokens=_safe_int(usage.get("cached_tokens")),
+        provider_attempts=_safe_int(gemini.get("provider_attempts")),
+        latency_ms=latency_ms,
+        cache_hit=bool(meta.get("cache_hit") or gemini.get("cache_hit")),
+    )
 
 
 def _content_expiry(config: ProductionConfig) -> str:
@@ -83,6 +130,7 @@ class ProductionState:
         alert_transport: AlertTransport | None = None,
         user_auth: SupabaseJWTVerifier | None = None,
         chat_history: ChatHistoryRepository | None = None,
+        analytics: AnalyticsRepository | None = None,
         content_cipher: ContentCipher | None = None,
     ) -> None:
         self.config = config
@@ -94,6 +142,7 @@ class ProductionState:
         self.alert_transport = alert_transport
         self.user_auth = user_auth
         self.chat_history = chat_history
+        self.analytics = analytics
         self.content_cipher = content_cipher
         self.queue = AdmissionQueue(capacity=config.queue_capacity, max_wait_seconds=config.max_queue_wait_seconds)
         self.provider_semaphore = asyncio.Semaphore(config.gemini_concurrency)
@@ -337,16 +386,9 @@ class ProductionState:
                     target = "refused"
                 else:
                     target = "failed"
-                self.store.transition_request(
-                    request_id=item.request_id,
-                    from_statuses=("processing",),
-                    to_status=target,
-                    result=result,
-                    error_class=error_class,
-                )
+                user_id = item.payload.get("user_id")
+                conversation_id = item.payload.get("conversation_id")
                 if self.chat_history is not None and self.content_cipher is not None:
-                    user_id = item.payload.get("user_id")
-                    conversation_id = item.payload.get("conversation_id")
                     answer = result.get("answer") if result.get("ok") else None
                     if user_id and conversation_id and isinstance(answer, str) and answer:
                         message_id = str(uuid.uuid4())
@@ -367,12 +409,64 @@ class ProductionState:
                                 citation_ids=list(result.get("citations") or []),
                                 content_expires_at=_content_expiry(self.config),
                             )
+                            result = {
+                                **result,
+                                "message_id": message_id,
+                                "assistant_message_id": message_id,
+                            }
                         except Exception:
                             self.store.record_safe_audit(
                                 event_code="history_write_degraded",
                                 actor_hash=sha256_text(str(user_id)),
                                 details={"stage": "assistant"},
                             )
+                self.store.transition_request(
+                    request_id=item.request_id,
+                    from_statuses=("processing",),
+                    to_status=target,
+                    result=result,
+                    error_class=error_class,
+                )
+                if self.analytics is not None and user_id and conversation_id:
+                    usage_projection = _interaction_usage_from_result(
+                        request_id=item.request_id,
+                        user_id=str(user_id),
+                        conversation_id=str(conversation_id),
+                        status=target,
+                        result=result,
+                    )
+                    try:
+                        await self.analytics.record_interaction_usage(usage_projection)
+                    except Exception:
+                        retry_id, dropped = self.store.enqueue_product_reporting_retry(
+                            kind="interaction_usage",
+                            dedupe_key=item.request_id,
+                            payload={
+                                "request_id": item.request_id,
+                                "user_id_hash": sha256_text(str(user_id)),
+                                "conversation_id": str(conversation_id),
+                                "model_id": usage_projection.model_id,
+                                "response_status": target,
+                                "task_role": usage_projection.task_role,
+                                "prompt_tokens": usage_projection.prompt_tokens,
+                                "output_tokens": usage_projection.output_tokens,
+                                "thought_tokens": usage_projection.thought_tokens,
+                                "total_tokens": usage_projection.total_tokens,
+                                "cached_tokens": usage_projection.cached_tokens,
+                                "provider_attempts": usage_projection.provider_attempts,
+                                "latency_ms": usage_projection.latency_ms,
+                                "cache_hit": usage_projection.cache_hit,
+                            },
+                        )
+                        self.store.record_safe_audit(
+                            event_code="product_reporting_degraded",
+                            actor_hash=sha256_text(str(user_id)),
+                            details={
+                                "kind": "interaction_usage",
+                                "queued": bool(retry_id),
+                                "dropped": dropped,
+                            },
+                        )
             finally:
                 self.queue.acknowledge_cancel(item.request_id)
                 self.queue.task_done()
@@ -389,6 +483,7 @@ def create_app(
     alert_transport: AlertTransport | None = None,
     user_auth: SupabaseJWTVerifier | None = None,
     chat_history: ChatHistoryRepository | None = None,
+    analytics: AnalyticsRepository | None = None,
     content_cipher: ContentCipher | None = None,
 ) -> FastAPI:
     config = (config or load_production_config()).validate()
@@ -407,14 +502,20 @@ def create_app(
             clock_skew_seconds=config.auth_clock_skew_seconds,
             request_timeout_seconds=config.auth_request_timeout_seconds,
         )
-        if chat_history is None:
-            chat_history = ChatHistoryRepository(
-                SupabaseRestClient(
-                    url=config.supabase_url,
-                    service_role_key=os.environ.get(config.supabase_service_role_key_env, ""),
-                    timeout_seconds=config.auth_request_timeout_seconds,
-                )
+        service_role_key = os.environ.get(config.supabase_service_role_key_env, "")
+        supabase_client: SupabaseRestClient | None = None
+        if chat_history is None or (analytics is None and service_role_key):
+            supabase_client = SupabaseRestClient(
+                url=config.supabase_url,
+                service_role_key=service_role_key,
+                timeout_seconds=config.auth_request_timeout_seconds,
             )
+        if chat_history is None:
+            if supabase_client is None:
+                raise AuthError("Supabase service credential is required for history")
+            chat_history = ChatHistoryRepository(supabase_client)
+        if analytics is None and supabase_client is not None:
+            analytics = AnalyticsRepository(supabase_client)
         content_cipher = content_cipher or ContentCipher.from_base64(
             os.environ.get(config.chat_encryption_key_env, ""),
             key_version=config.chat_encryption_key_version,
@@ -445,6 +546,7 @@ def create_app(
         alert_transport=alert_transport,
         user_auth=user_auth,
         chat_history=chat_history,
+        analytics=analytics,
         content_cipher=content_cipher,
     )
 
@@ -584,6 +686,44 @@ def create_app(
         ):
             raise _safe_http_error(422, "invalid feedback")
         return request_id, str(rating), list(categories)
+
+    def _validate_product_feedback_payload(payload: Any) -> tuple[str | None, str | None, str, list[str], str | None]:
+        allowed = {"message_id", "request_id", "rating", "categories", "comment"}
+        if not isinstance(payload, dict) or set(payload) - allowed:
+            raise _safe_http_error(422, "invalid feedback")
+        message_id_value = payload.get("message_id")
+        request_id_value = payload.get("request_id")
+        message_id = None
+        request_id = None
+        if message_id_value is not None:
+            if not isinstance(message_id_value, str):
+                raise _safe_http_error(404, "not found")
+            message_id = _canonical_uuid(message_id_value)
+        if request_id_value is not None:
+            if not isinstance(request_id_value, str):
+                raise _safe_http_error(404, "not found")
+            request_id = _canonical_request_id(request_id_value)
+        if not message_id and not request_id:
+            raise _safe_http_error(422, "invalid feedback")
+        rating = payload.get("rating")
+        if rating not in {"like", "dislike"}:
+            raise _safe_http_error(422, "invalid feedback")
+        categories = payload.get("categories") or []
+        if not isinstance(categories, list) or len(categories) > 6:
+            raise _safe_http_error(422, "invalid feedback")
+        if (
+            any(not isinstance(item, str) for item in categories)
+            or any(item not in FEEDBACK_CATEGORIES for item in categories)
+            or len(set(categories)) != len(categories)
+        ):
+            raise _safe_http_error(422, "invalid feedback")
+        comment_value = payload.get("comment")
+        comment = None
+        if comment_value is not None:
+            if not isinstance(comment_value, str) or len(comment_value) > 1000:
+                raise _safe_http_error(422, "invalid feedback")
+            comment = comment_value.strip() or None
+        return message_id, request_id, str(rating), list(categories), comment
 
     @app.get("/health/live")
     async def health_live() -> dict[str, bool]:
@@ -921,6 +1061,7 @@ def create_app(
     async def feedback_endpoint(
         request: Request,
         origin: str | None = Header(default=None),
+        authorization: str | None = Header(default=None),
         x_csrf_token: str | None = Header(default=None),
         session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
     ) -> Response:
@@ -931,6 +1072,63 @@ def create_app(
             cookie_value=session_cookie,
         )
         payload = await request.json()
+        if config.history_enabled and state.analytics is not None:
+            if state.user_auth is None or state.content_cipher is None:
+                raise _safe_http_error(503, "feedback unavailable")
+            try:
+                principal = await state.user_auth.verify(authorization)
+            except AuthError:
+                raise _safe_http_error(401, "authentication required")
+            message_id, request_id, rating, categories, comment = _validate_product_feedback_payload(payload)
+            if comment and not message_id:
+                raise _safe_http_error(422, "invalid feedback")
+            comment_ciphertext = None
+            if comment and message_id:
+                comment_ciphertext = state.content_cipher.encrypt(
+                    comment,
+                    aad=f"{principal.user_id}:{message_id}:feedback",
+                )
+            feedback = FeedbackInput(
+                user_id=principal.user_id,
+                message_id=message_id,
+                request_id=request_id,
+                rating=rating,
+                categories=tuple(categories),
+                comment_ciphertext=comment_ciphertext,
+                comment_key_version=state.content_cipher.key_version if comment_ciphertext else None,
+                content_expires_at=_content_expiry(config) if comment_ciphertext else None,
+            )
+            try:
+                await state.analytics.upsert_feedback(feedback)
+            except ValueError:
+                raise _safe_http_error(422, "invalid feedback")
+            except Exception:
+                with suppress(Exception):
+                    retry_id, dropped = state.store.enqueue_product_reporting_retry(
+                        kind="feedback",
+                        dedupe_key=message_id or request_id or str(uuid.uuid4()),
+                        payload={
+                            **feedback.retry_payload(),
+                            "user_id_hash": sha256_text(principal.user_id),
+                        },
+                    )
+                    state.store.record_safe_audit(
+                        event_code="product_reporting_degraded",
+                        actor_hash=sha256_text(principal.user_id),
+                        details={
+                            "kind": "feedback",
+                            "queued": bool(retry_id),
+                            "dropped": dropped,
+                        },
+                    )
+                raise _safe_http_error(503, "feedback unavailable", retry_after=5)
+            state.store.record_safe_audit(
+                event_code="feedback_recorded",
+                actor_hash=sha256_text(principal.user_id),
+                details={"rating": rating, "category_count": len(categories)},
+            )
+            return Response(status_code=204)
+
         request_id, rating, categories = _validate_feedback_payload(payload)
         session_hash = str(session["session_hash"])
         status = state.store.get_request_status(request_id)
@@ -1230,6 +1428,26 @@ def create_app(
             "ok": True,
             "principal": {"role": principal.role},
             "models": usage,
+        }
+
+    @app.get("/ops/reports/summary")
+    async def ops_reports_summary(
+        principal: AccessPrincipal = Depends(require_ops_principal),
+    ):
+        retry_summary = state.store.product_reporting_retry_summary()
+        report: dict[str, Any] = {}
+        degraded = retry_summary.get("queued", 0) > 0
+        if state.analytics is not None:
+            try:
+                report = await state.analytics.summary_report()
+            except Exception:
+                degraded = True
+        return {
+            "ok": True,
+            "principal": {"role": principal.role},
+            "reporting_degraded": bool(degraded),
+            "retry": retry_summary,
+            "summary": report,
         }
 
     return app

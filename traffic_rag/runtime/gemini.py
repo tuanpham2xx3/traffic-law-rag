@@ -212,9 +212,8 @@ class MockGeminiProvider:
         )
         if self.errors:
             raise GeminiRuntimeError(self.errors.pop(0))
-        if len(self.responses) > 1:
-            return self.responses.pop(0)
-        return dict(self.responses[0])
+        response = self.responses.pop(0) if len(self.responses) > 1 else self.responses[0]
+        return response if hasattr(response, "usage") else dict(response)
 
 
 class GeminiProviderResponse(dict[str, Any]):
@@ -285,6 +284,26 @@ def validate_structured_response(response: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(citations, list) or not all(isinstance(item, str) for item in citations):
         raise GeminiRuntimeError("malformed_response")
     return {"answer": answer, "citations": citations}
+
+
+def usage_projection(response: dict[str, Any] | None = None) -> dict[str, int]:
+    usage = getattr(response, "usage", None) if response is not None else None
+    if not isinstance(usage, dict):
+        usage = {}
+
+    def _count(name: str) -> int:
+        try:
+            return max(0, int(usage.get(name) or 0))
+        except (TypeError, ValueError):
+            return 0
+
+    return {
+        "input_tokens": _count("promptTokenCount"),
+        "output_tokens": _count("candidatesTokenCount"),
+        "thought_tokens": _count("thoughtsTokenCount"),
+        "total_tokens": _count("totalTokenCount"),
+        "cached_tokens": _count("cachedContentTokenCount"),
+    }
 
 
 class GeminiRuntime:
@@ -404,6 +423,7 @@ class GeminiRuntime:
                             provider_error_class=None,
                             key_rotation_count=key_rotation_count,
                             attempts=attempts,
+                            usage=usage_projection(response),
                         ),
                         "error": None,
                     }
@@ -535,7 +555,9 @@ class GeminiRuntime:
         provider_error_class: str | None,
         key_rotation_count: int,
         attempts: int,
+        usage: dict[str, int] | None = None,
     ) -> dict[str, Any]:
+        latency_ms = (time.perf_counter() - started) * 1000
         return {
             "request_id": request_id,
             "query_sha256": sha256_text(query),
@@ -545,10 +567,13 @@ class GeminiRuntime:
             "config_version": self.config.config_version,
             "cache_key_sha256": cache_key_sha256,
             "cache_hit": cache_hit,
-            "latency_ms_by_stage": {"gemini_generate": (time.perf_counter() - started) * 1000},
+            "latency_ms": latency_ms,
+            "latency_ms_by_stage": {"gemini_generate": latency_ms},
             "provider_error_class": provider_error_class,
             "key_rotation_count": key_rotation_count,
             "provider_attempts": attempts,
+            "task_role": "rag",
+            "usage": usage or usage_projection(),
         }
 
     def _fail_closed(
@@ -580,6 +605,7 @@ class GeminiRuntime:
                 provider_error_class=provider_error_class,
                 key_rotation_count=key_rotation_count,
                 attempts=attempts,
+                usage=usage_projection(),
             ),
             "error": {"class": provider_error_class, "message": "gemini runtime failed closed"},
         }

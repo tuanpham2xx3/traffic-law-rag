@@ -5,15 +5,21 @@ umask 077
 ROOT="${TRAFFIC_RAG_ROOT:-/home/daytona/traffic-rag}"
 REPO="${TRAFFIC_RAG_REPO:-$ROOT/app/current}"
 ENV_FILE="${TRAFFIC_RAG_ENV_FILE:-$ROOT/secrets/production.env}"
-MIGRATION="${TRAFFIC_RAG_BE11_MIGRATION:-$REPO/supabase/migrations/202606300001_be11_chat_history.sql}"
+BE11_MIGRATION="${TRAFFIC_RAG_BE11_MIGRATION:-$REPO/supabase/migrations/202606300001_be11_chat_history.sql}"
+BE12A_MIGRATION="${TRAFFIC_RAG_BE12A_MIGRATION:-$REPO/supabase/migrations/202606300002_be12a_product_analytics.sql}"
 
 if [ ! -f "$ENV_FILE" ]; then
   echo "missing env file: $ENV_FILE" >&2
   exit 2
 fi
 
-if [ ! -f "$MIGRATION" ]; then
-  echo "missing BE-11 migration: $MIGRATION" >&2
+if [ ! -f "$BE11_MIGRATION" ]; then
+  echo "missing BE-11 migration: $BE11_MIGRATION" >&2
+  exit 2
+fi
+
+if [ ! -f "$BE12A_MIGRATION" ]; then
+  echo "missing BE-12A migration: $BE12A_MIGRATION" >&2
   exit 2
 fi
 
@@ -42,6 +48,11 @@ python -m traffic_rag.deploy_check --env-file "$ENV_FILE"
 psql "$TRAFFIC_RAG_SUPABASE_DB_URL" \
   --set=ON_ERROR_STOP=1 \
   --single-transaction \
-  --file "$MIGRATION"
+  --file "$BE11_MIGRATION"
 
-echo "BE-11 Supabase migration applied"
+psql "$TRAFFIC_RAG_SUPABASE_DB_URL" \
+  --set=ON_ERROR_STOP=1 \
+  --single-transaction \
+  --file "$BE12A_MIGRATION"
+
+echo "BE-11 and BE-12A Supabase migrations applied"

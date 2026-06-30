@@ -209,7 +209,27 @@ class ProductionRuntime:
         cached = self._cached_answer(cache_key=cache_key, cache_identity=cache_identity)
         if cached is not None:
             cached["request_id"] = request_id
-            cached["meta"] = {**cached.get("meta", {}), "cache_hit": True, "cache_identity": safe_metadata(cache_identity, namespace="answer", cache_key=cache_key)}
+            cached_meta = dict(cached.get("meta") or {})
+            cached_gemini = dict(cached_meta.get("gemini") or {})
+            cached_gemini.update(
+                {
+                    "cache_hit": True,
+                    "provider_attempts": 0,
+                    "usage": {
+                        "input_tokens": 0,
+                        "output_tokens": 0,
+                        "thought_tokens": 0,
+                        "total_tokens": 0,
+                        "cached_tokens": 0,
+                    },
+                }
+            )
+            cached["meta"] = {
+                **cached_meta,
+                "cache_hit": True,
+                "cache_identity": safe_metadata(cache_identity, namespace="answer", cache_key=cache_key),
+                "gemini": cached_gemini,
+            }
             return AnswerResult(cached)
 
         retrieval = selected_runtime_retriever.retrieve(query, request_id=request_id)
@@ -576,13 +596,24 @@ def _answer_violates_runtime_safety(answer: str) -> bool:
 
 
 def _safe_generation_meta(meta: dict[str, Any]) -> dict[str, Any]:
+    usage = meta.get("usage") if isinstance(meta.get("usage"), dict) else {}
+    safe_usage = {}
+    for name in ("input_tokens", "output_tokens", "thought_tokens", "total_tokens", "cached_tokens"):
+        try:
+            safe_usage[name] = max(0, int(usage.get(name) or 0))
+        except (TypeError, ValueError):
+            safe_usage[name] = 0
     return {
         "model_id": meta.get("model_id"),
         "config_version": meta.get("config_version"),
         "provider_error_class": meta.get("provider_error_class"),
         "key_rotation_count": meta.get("key_rotation_count"),
         "provider_attempts": meta.get("provider_attempts"),
+        "task_role": meta.get("task_role") or "rag",
+        "cache_hit": bool(meta.get("cache_hit")),
+        "latency_ms": meta.get("latency_ms"),
         "latency_ms_by_stage": meta.get("latency_ms_by_stage") or {},
+        "usage": safe_usage,
     }
 
 

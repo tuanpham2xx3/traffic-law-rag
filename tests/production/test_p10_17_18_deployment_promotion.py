@@ -87,6 +87,7 @@ def test_daytona_scripts_lock_deployment_contract() -> None:
     assert "TRAFFIC_RAG_SKIP_PUBLIC_SMOKE" in smoke
     assert "TRAFFIC_RAG_SUPABASE_DB_URL" in be11_apply
     assert "202606300001_be11_chat_history.sql" in be11_apply
+    assert "202606300002_be12a_product_analytics.sql" in be11_apply
     assert "tools.ops.be11_history_smoke" in be11_smoke
     for name in (
         "bootstrap.sh",

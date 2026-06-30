@@ -1,5 +1,12 @@
 """Owner-scoped product-data repositories."""
 
-from .chat_history import ChatHistoryRepository
+from .analytics import AnalyticsRepository, FeedbackInput, InteractionUsage
+from .chat_history import ChatHistoryRepository, FirstMessage
 
-__all__ = ["ChatHistoryRepository"]
+__all__ = [
+    "AnalyticsRepository",
+    "ChatHistoryRepository",
+    "FeedbackInput",
+    "FirstMessage",
+    "InteractionUsage",
+]
