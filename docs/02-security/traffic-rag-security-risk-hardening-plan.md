@@ -1088,6 +1088,9 @@ Implementation:
   TTL/budget settings, insecure cookie name, weak secrets, wildcard origins,
   unsafe hosts, unconfigured auth adapters, missing Supabase settings, or a
   missing/expired verified backup.
+- Reject missing/duplicate `rag`, `chore`, or `chore_hard` model profiles,
+  mismatched Gemini key/project mappings, a non-persistent or insecure API-usage
+  SQLite path, and any public contract that accepts `task_role` or `model_id`.
 - Extend `deploy/daytona/preflight.sh` to check owner/mode for secrets and SQLite
   files, corpus manifest/fingerprint, release ID, required dependency imports,
   and frontend real-API mode.
@@ -1101,6 +1104,10 @@ Implementation:
   without a provider call, followed by a completed clarification that enters
   RAG exactly once. Include a catalog-choice reply that proves neither the
   intake classifier nor Gemini is called before final RAG admission.
+- Smoke model-role isolation: legal answers use `rag`; structured internal jobs
+  use only their backend-assigned role; classifier/compactor usage is accounted
+  separately; quota alerts cross notice/warning/critical and recover without
+  exposing project labels or provider keys.
 - Do not place live credentials or JWTs in smoke artifacts. Record status,
   timestamps, release/corpus fingerprints, and safe result codes only.
 - Require completed deployment evidence before the production promotion gate.
@@ -1210,6 +1217,9 @@ messages
   `conversation_id`.
 - If `conversation_id` is present, require it to belong to the authenticated
   user and append to that conversation.
+- Persist only the backend-selected `model_id` and internal task role on
+  generated records. Reject or ignore fail-closed any client-supplied
+  `model_id`/`task_role`; public users cannot choose a provider model.
 - Rate-limit new conversations independently, for example 10 per minute per
   user, and enforce a bounded active-conversation count. New-chat creation must
   not bypass the existing ask/token/quota limits.
@@ -1300,15 +1310,28 @@ Decision:
 
 - Supabase is the source of truth for questions answered, token/quota use,
   like/dislike, optional feedback reasons, and reporting.
+- Local SQLite `UsageTracker` is the operational enforcement ledger for atomic
+  RPM/RPD/TPM reservation and provider rotation. Supabase receives an
+  idempotent reporting projection per interaction; it is not a second quota
+  engine and must not sit on the provider-call critical path.
 - GA4 is a secondary product-analytics sink for aggregate UI behavior only.
 - Never send chat text, feedback comments, email, provider payloads, access
   tokens, internal user IDs, request IDs, or other linkable identifiers to GA4.
 
 Implementation:
 
-- Extend the Gemini provider adapter to parse provider `usageMetadata` and
-  capture input/prompt tokens, output/candidate tokens, cached tokens when
-  available, total tokens, provider attempts, model ID, and latency.
+- Reuse `traffic_rag.api_usage.UsageTracker` and the existing Gemini
+  `usageMetadata` reconciliation for input/output/thought/total tokens. Extend
+  the reporting projection only for cached tokens, provider attempts, latency,
+  response status, cache hit, user/conversation ownership, and cost metadata.
+- Use the reviewed model profiles and explicit backend task roles:
+  `rag -> gemini-3.1-flash-lite`, `chore -> gemma-4-26b-a4b-it`, and
+  `chore_hard -> gemma-4-31b-it`. Reports group final-answer, classifier, and
+  compactor usage independently.
+- Poll usage snapshots outside the request path and feed them to
+  `UsageAlertMonitor`/`AlertDispatcher`. Telegram events use hashed project and
+  model references, quota dimension, level, and utilization only; send
+  suppression and recovery transitions without raw project labels or keys.
 - Add product-data tables:
 
 ```text
@@ -1410,6 +1433,8 @@ Acceptance criteria:
   Supabase without relying on browser storage or GA4.
 - Every answered request has a usage row, including explicit zero/unknown token
   values when the provider does not supply usage.
+- Operational tracker totals reconcile with Supabase reporting projections by
+  model/role and time window without double-reserving provider quota.
 - Like/dislike exists in Supabase first and appears as a sanitized GA4 event
   second.
 - No report or GA4 payload exposes chat content or directly identifying data.
@@ -1537,6 +1562,13 @@ Implementation:
 - Trigger compaction when recent uncompacted content crosses a token threshold
   or a bounded message-count threshold, rather than unconditionally after every
   answer. This avoids an extra provider call on every turn.
+- Route model-assisted compaction as the backend-only `chore_hard` role
+  (`gemma-4-31b-it`). Gemma may transform already verified records into the
+  bounded memory schema, but must not create new legal conclusions, citations,
+  amounts, dates, or user facts. Deterministic compaction remains allowed.
+- Give compaction its own per-user/global job budget and model-profile
+  accounting. Compaction quota exhaustion defers compaction and falls back to
+  the bounded server-loaded recent-message window; it must not block the answer.
 - Incremental compaction reads only the previous active memory plus new,
   uncompacted messages. It writes a new immutable memory version and atomically
   marks the previous version `superseded`.
@@ -1674,6 +1706,10 @@ Decision:
   ambiguous messages. It has a separate budget and must not be called for
   button choices, simple slot values, catalog matches, or generic
   clarification.
+- Route that optional classifier as backend-only `chore`
+  (`gemma-4-26b-a4b-it`). Do not expose role/model selection to the client.
+  `chore_hard` is not a same-message provider fallback: the one-provider-call
+  maximum still applies.
 - A missing corpus source, uncertain legal effective date, or failed source
   verification is not a user-fact gap. The gate must not ask the user to supply
   evidence that the system itself lacks.
@@ -1944,6 +1980,9 @@ Quota and abuse controls:
   a resolved query is admitted.
 - Track external classifier quota separately from final RAG quota. Configure
   per-minute, per-user daily, and global daily classifier limits.
+- Reuse the project/model `UsageTracker` for provider RPM/RPD/TPM enforcement,
+  while retaining separate application-level per-user/global classifier
+  budgets. Do not reserve from the `rag` model profile for classifier work.
 - A classifier call must not decrement final-answer quota or provider budget;
   final RAG admission must not inherit or replay classifier retries.
 - When classifier quota is unavailable, degrade to deterministic/generic

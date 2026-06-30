@@ -62,3 +62,9 @@ repo: `472 passed`.
 
 Sau khi khai báo project mapping trong file secret thật, chạy
 `py -3 -m traffic_rag.api_usage` để xác nhận từng project xuất hiện đúng.
+
+`UsageAlertMonitor` trong `traffic_rag.monitoring` đã nối snapshot quota với
+alert transition có suppression/recovery và băm project/model identifiers.
+BE-10/BE-12 sẽ
+chịu trách nhiệm chạy monitor bằng background scheduler và cấu hình Telegram
+transport trong production; không dispatch mạng trên request path.

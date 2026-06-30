@@ -12,6 +12,7 @@ from traffic_rag.monitoring import (
     AlertDispatcher,
     AlertEvent,
     MemoryAlertTransport,
+    UsageAlertMonitor,
     assert_safe_payload,
     build_safe_metrics,
     evaluate_alerts,
@@ -132,6 +133,38 @@ def test_alert_dispatcher_suppresses_duplicates_and_sends_recovery() -> None:
     assert recovery.sent is True
     assert recovery.recovered is True
     assert len(transport.deliveries) == 2
+
+
+def test_api_usage_alert_monitor_redacts_project_and_sends_recovery() -> None:
+    now = [1000.0]
+    transport = MemoryAlertTransport()
+    dispatcher = AlertDispatcher(transport=transport, monotonic=lambda: now[0])
+    monitor = UsageAlertMonitor(
+        dispatcher=dispatcher,
+        environment="test",
+        release_id="r1",
+        clock=lambda: now[0],
+    )
+    warning = {
+        "project_id": "private-project-label",
+        "model_id": "gemini-3.1-flash-lite",
+        "utilization": {"rpm": 0.86, "rpd": 0.2},
+        "alert_level": "warning",
+    }
+
+    first = monitor.refresh([warning])
+    duplicate = monitor.refresh([warning])
+    recovered = monitor.refresh(
+        [{**warning, "utilization": {"rpm": 0.1}, "alert_level": "normal"}]
+    )
+
+    assert first[0].sent is True
+    assert duplicate[0].suppressed is True
+    assert recovered[0].recovered is True
+    rendered = str(transport.deliveries)
+    assert "private-project-label" not in rendered
+    assert "gemini-3.1-flash-lite" not in rendered
+    assert "api_usage." in rendered
 
 
 def test_safe_payload_rejects_raw_content_and_secret_markers() -> None:

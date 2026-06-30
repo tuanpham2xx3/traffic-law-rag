@@ -200,6 +200,82 @@ class AlertDispatcher:
         return self.transport.send(event, recovery=True)
 
 
+class UsageAlertMonitor:
+    """Translate secret-safe API-usage snapshots into alert transitions.
+
+    Project labels are hashed before they enter an event. Callers may poll this
+    monitor from an operations/background job; duplicate suppression and
+    delivery remain owned by ``AlertDispatcher``.
+    """
+
+    _LEVELS = {
+        "notice": ("NOTICE", 70),
+        "warning": ("WARNING", 85),
+        "critical": ("CRITICAL", 90),
+    }
+
+    def __init__(
+        self,
+        *,
+        dispatcher: AlertDispatcher,
+        environment: str,
+        release_id: str,
+        clock: Any = time.time,
+    ) -> None:
+        self.dispatcher = dispatcher
+        self.environment = environment
+        self.release_id = release_id
+        self.clock = clock
+        self._active: dict[tuple[str, str], AlertEvent] = {}
+
+    def refresh(self, statuses: list[dict[str, Any]]) -> list[AlertDelivery]:
+        deliveries: list[AlertDelivery] = []
+        seen: set[tuple[str, str]] = set()
+        for status in statuses:
+            project_ref = hashlib.sha256(
+                str(status.get("project_id", "")).encode("utf-8")
+            ).hexdigest()[:12]
+            model_id = str(status.get("model_id", "unknown"))
+            model_ref = hashlib.sha256(model_id.encode("utf-8")).hexdigest()[:12]
+            scope = (project_ref, model_ref)
+            seen.add(scope)
+            level = str(status.get("alert_level", "normal")).casefold()
+            previous = self._active.get(scope)
+            if level not in self._LEVELS:
+                if previous is not None:
+                    deliveries.append(self.dispatcher.recover(previous))
+                    self._active.pop(scope, None)
+                continue
+
+            severity, threshold = self._LEVELS[level]
+            utilization = status.get("utilization")
+            ratios = utilization if isinstance(utilization, dict) else {}
+            dimension, ratio = max(
+                ((str(name), float(value)) for name, value in ratios.items()),
+                key=lambda item: item[1],
+                default=("unknown", 0.0),
+            )
+            event = AlertEvent(
+                severity=severity,
+                event_code=f"api_usage_{level}",
+                timestamp=float(self.clock()),
+                environment=self.environment,
+                release_id=self.release_id,
+                metric=f"api_usage.{model_ref}.{project_ref}.{dimension}",
+                current=round(ratio * 100, 3),
+                threshold=threshold,
+                suggested_action="Inspect protected API usage and rebalance provider projects.",
+            )
+            if previous is not None and previous.fingerprint != event.fingerprint:
+                deliveries.append(self.dispatcher.recover(previous))
+            deliveries.append(self.dispatcher.dispatch(event))
+            self._active[scope] = event
+
+        for scope in set(self._active) - seen:
+            deliveries.append(self.dispatcher.recover(self._active.pop(scope)))
+        return deliveries
+
+
 def build_safe_metrics(
     *,
     store: Any,

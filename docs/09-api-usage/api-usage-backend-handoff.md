@@ -33,9 +33,14 @@ Agent backend tiếp theo cần:
 
 ### Gửi cảnh báo chủ động
 
-Ops endpoint đã trả `alert_level`, nhưng chưa dispatch Telegram ở các mốc quota.
-Cần nối status quota vào `AlertDispatcher` hiện hữu, có suppression/recovery để
-tránh spam. Không đưa project secret hoặc key vào payload cảnh báo.
+Đã bổ sung `UsageAlertMonitor` để chuyển status quota thành `AlertEvent`, dùng
+`AlertDispatcher` hiện hữu cho suppression/recovery. Project label và model ID
+được băm trước khi vào payload; chiều quota vượt ngưỡng vẫn được giữ để vận
+hành. Tên đầy đủ chỉ xem tại protected ops endpoint. Monitor được thiết kế cho
+background/operations poller, không gửi mạng đồng bộ trên request path.
+
+Phần còn lại thuộc BE-10/BE-12: khởi tạo Telegram transport từ secret production
+và chạy monitor bằng background scheduler có lifecycle/timeout rõ ràng.
 
 ### Token estimation
 
@@ -68,6 +73,21 @@ hiển thị utilization, reset time, cooldown và lịch sử cảnh báo.
 - Chỉ cancel reservation khi chắc chắn provider call chưa bắt đầu.
 - Lỗi sau khi request đã gửi phải giữ request count.
 - Không suy luận task role bằng cách ghi raw query vào log/database.
+- Client public không được truyền `task_role` hoặc `model_id`; backend gán role
+  từ loại job đã xác thực.
+- `rag` dùng Gemini Flash-Lite. Gemma chỉ xử lý job nội bộ có schema, không tạo
+  câu trả lời pháp luật hoặc citation cho người dùng.
+
+## Ảnh hưởng tới BE-10 đến BE-15
+
+- BE-10 kiểm tra đủ ba model role, project mapping, quyền file usage SQLite và
+  smoke quota/role isolation.
+- BE-11 chỉ lưu `model_id`/role do backend quyết định; không nhận chúng từ client.
+- BE-12 tái sử dụng `UsageTracker` làm enforcement ledger và ghi projection
+  reporting sang Supabase; không xây quota engine thứ hai.
+- BE-14 có thể dùng `chore_hard` cho structured compaction sau verification.
+- BE-15 có thể dùng `chore` cho optional last-resort classifier; tối đa một
+  provider call cho mỗi message và không fallback sang model thứ hai.
 
 ## Lệnh kiểm thử
 
