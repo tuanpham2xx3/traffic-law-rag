@@ -79,7 +79,6 @@ export type SessionState =
 export type AskRequest = {
   conversationId?: string
   message: string
-  context: Array<{ role: Role; content: string }>
   idempotencyKey: string
 }
 

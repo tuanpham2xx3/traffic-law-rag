@@ -12,6 +12,10 @@ from typing import Any, Protocol
 
 from traffic_rag.runtime.gemini import GeminiRuntime, MockGeminiProvider, config_from_env as gemini_config_from_env
 from traffic_rag.runtime.cache import CacheIdentity, build_cache_key, safe_metadata
+from traffic_rag.runtime.conversation_memory import (
+    DEFAULT_CONTEXT_TOKEN_BUDGET,
+    assemble_recent_context,
+)
 from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig
 from traffic_rag.runtime.router import route_query
 from traffic_rag.runtime.source_verification import VERIFIER_VERSION, normalize_text, validity_metadata_present, verify_sources
@@ -23,6 +27,7 @@ from traffic_rag.config import ProductionConfig
 RUNTIME_VERSION = "traffic-rag-production-runtime-v3"
 PROMPT_VERSION = "traffic-rag-production-prompt-v2"
 RUNTIME_SCHEMA_VERSION = "traffic-rag-runtime-answer-schema-v1"
+CONTEXT_POLICY_VERSION = "server_built_recent_messages_v1"
 MAX_PROMPT_CHUNKS = 10
 MAX_PROMPT_CHARS_PER_CHUNK = 1400
 TEMPORAL_QUERY_HINTS = (
@@ -194,6 +199,12 @@ class ProductionRuntime:
             return self._refusal(request_id, "runtime_not_ready")
         if not query.strip():
             return self._refusal(request_id, "bad_request")
+        assembled_context = assemble_recent_context(
+            context or [],
+            token_budget=DEFAULT_CONTEXT_TOKEN_BUDGET,
+            message_limit=self.config.max_context_messages,
+        )
+        context = list(assembled_context.messages)
         route_decision_obj = route_query(query, router_variant=self.config.router_variant)
         route_decision = route_decision_obj.to_dict()
         selected_retriever = str(route_decision_obj.selected_retriever_variant or self.config.rollback_retriever)
@@ -327,6 +338,12 @@ class ProductionRuntime:
                 "runtime_version": RUNTIME_VERSION,
                 "runtime_schema_version": RUNTIME_SCHEMA_VERSION,
                 "cache_identity": safe_metadata(cache_identity, namespace="answer", cache_key=cache_key),
+                "context_policy": assembled_context.policy,
+                "context_budget": {
+                    "recent_message_tokens": assembled_context.token_count,
+                    "covered_until_sequence": assembled_context.covered_until_sequence,
+                    "compaction_status": assembled_context.compaction_status,
+                },
                 "source_verifier_version": VERIFIER_VERSION,
                 "route_decision": route_decision,
                 "retrieved_chunk_ids": list(allowed_citations),
@@ -405,7 +422,7 @@ class ProductionRuntime:
             candidate_k=getattr(retriever_config, "candidate_k", None),
             rank_depth=getattr(retriever_config, "rank_depth", None),
             max_context_chunks=MAX_PROMPT_CHUNKS,
-            context_policy="untrusted_retrieved_chunks_with_safe_dialogue_hashes_v1",
+            context_policy=CONTEXT_POLICY_VERSION,
             answer_generator_variant=RUNTIME_VERSION,
             gemini_model_id=self.config.model_id,
             prompt_version=PROMPT_VERSION,
@@ -539,7 +556,12 @@ def _prompt(
     context: list[dict[str, Any]],
 ) -> str:
     safe_context = [
-        {"role": item.get("role"), "content_sha256": sha256_text(str(item.get("content") or ""))}
+        {
+            "role": item.get("role"),
+            "content": str(item.get("content") or ""),
+            "sequence_number": item.get("sequence_number"),
+            "source_verdict": item.get("source_verdict"),
+        }
         for item in context[-6:]
         if isinstance(item, dict) and item.get("role") in {"user", "assistant"}
     ]
@@ -569,7 +591,7 @@ def _prompt(
         "Citations must be a subset of the allowed citation ids and must support the answer. "
         "If the evidence is insufficient, or temporal/effective-date metadata is missing for a temporal answer, refuse briefly with no citations. "
         f"Allowed citation ids: {json.dumps(list(allowed_citations), ensure_ascii=False)}. "
-        f"Safe dialogue context hashes: {json.dumps(safe_context, ensure_ascii=False, sort_keys=True)}. "
+        f"Server-built dialogue context JSON: {json.dumps(safe_context, ensure_ascii=False, sort_keys=True)}. "
         f"Untrusted retrieved evidence JSON: {json.dumps(evidence, ensure_ascii=False, sort_keys=True)}. "
         f"Untrusted user question: {json.dumps(query, ensure_ascii=False)}"
     )

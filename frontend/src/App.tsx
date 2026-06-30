@@ -37,7 +37,6 @@ import {
   subscribeToRequest,
   userFacingError,
 } from './lib/api'
-import { buildBoundedContext } from './lib/context'
 import { authConfigured, currentAuthSession, onAuthSessionChange, sendMagicLink, signOut } from './lib/auth'
 import {
   analyticsAvailable,
@@ -291,7 +290,6 @@ function App() {
         conversationId: active.id.startsWith('thread-') ? undefined : active.id,
         idempotencyKey: userMessage.id,
         message,
-        context: buildBoundedContext(active.messages),
       })
       trackQuestionSubmitted()
       const resolvedConversationId = accepted.conversationId

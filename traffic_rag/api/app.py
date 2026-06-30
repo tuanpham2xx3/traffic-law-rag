@@ -112,6 +112,42 @@ def _content_expiry(config: ProductionConfig) -> str:
     ).isoformat()
 
 
+async def _server_owned_recent_context(
+    *,
+    chat_history: ChatHistoryRepository,
+    content_cipher: ContentCipher,
+    user_id: str,
+    conversation_id: str,
+    exclude_message_id: str | None,
+) -> list[dict[str, Any]]:
+    rows = await chat_history.list_messages(user_id=user_id, conversation_id=conversation_id)
+    context: list[dict[str, Any]] = []
+    for row in rows:
+        if exclude_message_id and str(row.get("message_id") or "") == exclude_message_id:
+            continue
+        role = str(row.get("role") or "")
+        if role not in {"user", "assistant"}:
+            continue
+        try:
+            content = content_cipher.decrypt(
+                str(row["content_ciphertext"]),
+                aad=f"{user_id}:{conversation_id}:{row['message_id']}:{role}",
+            )
+        except Exception:
+            continue
+        context.append(
+            {
+                "message_id": row.get("message_id"),
+                "sequence_number": row.get("sequence_number"),
+                "role": role,
+                "content": content,
+                "status": row.get("status"),
+                "source_verdict": row.get("source_verdict"),
+            }
+        )
+    return context
+
+
 def _safe_http_error(status_code: int, detail: str, *, retry_after: int | None = None) -> HTTPException:
     headers = {"Retry-After": str(max(1, int(retry_after)))} if retry_after is not None else None
     return HTTPException(status_code=status_code, detail=detail, headers=headers)
@@ -828,15 +864,21 @@ def create_app(
             if any(name in payload for name in ("user_id", "model_id", "task_role")):
                 raise _safe_http_error(422, "invalid ask")
         message = str(payload.get("message") or payload.get("query") or "")
-        context = payload.get("context") or []
+        raw_context = payload.get("context") or []
         if not message.strip():
             raise _safe_http_error(400, "message required")
-        if not isinstance(context, list) or len(context) > config.max_context_messages:
-            raise _safe_http_error(400, "invalid context")
-        if sum(len(str(item.get("content") or "")) for item in context if isinstance(item, dict)) > config.max_context_chars:
-            raise _safe_http_error(400, "context too large")
-        if any(not isinstance(item, dict) or item.get("role") not in {"user", "assistant"} for item in context):
-            raise _safe_http_error(400, "invalid context role")
+        context: list[dict[str, Any]] = []
+        if config.history_enabled:
+            if raw_context not in (None, []) and raw_context != []:
+                raise _safe_http_error(422, "client context disabled")
+        else:
+            context = raw_context
+            if not isinstance(context, list) or len(context) > config.max_context_messages:
+                raise _safe_http_error(400, "invalid context")
+            if sum(len(str(item.get("content") or "")) for item in context if isinstance(item, dict)) > config.max_context_chars:
+                raise _safe_http_error(400, "context too large")
+            if any(not isinstance(item, dict) or item.get("role") not in {"user", "assistant"} for item in context):
+                raise _safe_http_error(400, "invalid context role")
         session_hash = str(session["session_hash"])
         breaker_open, breaker_retry = state.store.provider_breaker_status()
         if breaker_open:
@@ -922,6 +964,13 @@ def create_app(
                     ),
                 )
                 conversation_id = str(product_claim["conversation_id"])
+                context = await _server_owned_recent_context(
+                    chat_history=state.chat_history,
+                    content_cipher=state.content_cipher,
+                    user_id=principal.user_id,
+                    conversation_id=conversation_id,
+                    exclude_message_id=str(product_claim.get("message_id") or message_id),
+                )
                 claimed_request_id = str(product_claim.get("request_id") or request_id)
                 if claimed_request_id != request_id:
                     state.store.transition_request(

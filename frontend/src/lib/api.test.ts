@@ -81,7 +81,7 @@ describe('session and ask API', () => {
     })
   })
 
-  it('sends ask requests with credentials, csrf, idempotency, and bounded context', async () => {
+  it('sends ask requests with credentials, csrf, idempotency, and no client-built context', async () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
@@ -101,7 +101,6 @@ describe('session and ask API', () => {
           conversationId: 'thread-1',
           idempotencyKey: 'msg-1',
           message: 'question',
-          context: [{ role: 'user', content: 'previous' }],
         },
       ),
     ).resolves.toEqual({
@@ -121,7 +120,6 @@ describe('session and ask API', () => {
         conversation_id: 'thread-1',
         idempotency_key: 'msg-1',
         message: 'question',
-        context: [{ role: 'user', content: 'previous' }],
       }),
     })
   })

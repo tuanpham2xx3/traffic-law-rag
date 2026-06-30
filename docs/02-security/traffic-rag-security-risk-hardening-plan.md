@@ -1587,6 +1587,26 @@ Rollback:
 Priority: P0
 Dependencies: BE-09, BE-11, BE-12
 
+Status 2026-06-30:
+
+- **BE-14A implemented locally:** backend rejects non-empty client-supplied
+  `context` in history mode, loads owner-scoped encrypted history from
+  Supabase, decrypts it server-side, and sends only bounded server-built recent
+  dialogue context to the runtime.
+- Added deterministic `traffic_rag/runtime/conversation_memory.py` for
+  whole-message context selection, secret-like text redaction, token counting,
+  safe serialization, and prompt metadata.
+- Added Supabase migration
+  `202606300003_be14_conversation_memory.sql` for per-conversation
+  `sequence_number`, immutable memory tables, memory source links, RLS, and
+  sequence-aware RPC updates.
+- Frontend no longer builds or submits conversation context; it sends only
+  `conversation_id`, `message`, and `idempotency_key`.
+- **Still pending for later BE-14 slices:** model-assisted Gemma compaction,
+  memory rebuild/dispute lifecycle, compaction job budgets, and active memory
+  checkpoint reads. Until then, compaction stays disabled and the safe fallback
+  is the bounded server-loaded recent-message window.
+
 Decision:
 
 - Supabase stores the complete encrypted message history for user access,

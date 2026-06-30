@@ -200,7 +200,6 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }>, r
       conversation_id: request.conversationId,
       idempotency_key: request.idempotencyKey,
       message: request.message,
-      context: request.context,
     }),
   })
 

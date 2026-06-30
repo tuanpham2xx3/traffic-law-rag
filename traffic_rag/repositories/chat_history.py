@@ -119,9 +119,9 @@ class ChatHistoryRepository:
                 "select": (
                     "message_id,conversation_id,request_id,role,content_ciphertext,"
                     "content_key_version,status,model_id,task_role,source_verdict,"
-                    "citation_ids,created_at,content_expires_at"
+                    "citation_ids,sequence_number,created_at,content_expires_at"
                 ),
-                "order": "created_at.asc,message_id.asc",
+                "order": "sequence_number.asc,created_at.asc,message_id.asc",
                 "limit": str(max(1, min(limit, 500))),
             },
         )

@@ -58,6 +58,17 @@ class FakeHistory:
             }
         elif self.conversations.get(conversation_id, {}).get("user_id") != user_id:
             raise ValueError("conversation not found")
+        sequence_number = (
+            max(
+                (
+                    int(row.get("sequence_number") or 0)
+                    for row in self.messages
+                    if row["conversation_id"] == conversation_id and row["user_id"] == user_id
+                ),
+                default=0,
+            )
+            + 1
+        )
         row = {
             "message_id": str(message.message_id),
             "conversation_id": conversation_id,
@@ -69,6 +80,7 @@ class FakeHistory:
             "model_id": None,
             "source_verdict": None,
             "citation_ids": [],
+            "sequence_number": sequence_number,
             "created_at": "2026-06-30T00:00:00+00:00",
             "user_id": user_id,
         }
@@ -77,13 +89,26 @@ class FakeHistory:
             "conversation_id": conversation_id,
             "message_id": str(message.message_id),
             "request_id": str(message.request_id),
+            "sequence_number": sequence_number,
         }
         self.idempotency[key] = claim
         return {**claim, "created": True}
 
     async def append_message(self, **values) -> dict:
+        sequence_number = (
+            max(
+                (
+                    int(row.get("sequence_number") or 0)
+                    for row in self.messages
+                    if row["conversation_id"] == values["conversation_id"] and row["user_id"] == values["user_id"]
+                ),
+                default=0,
+            )
+            + 1
+        )
         row = {
             **values,
+            "sequence_number": sequence_number,
             "created_at": "2026-06-30T00:00:01+00:00",
             "user_id": values["user_id"],
         }
@@ -149,16 +174,17 @@ def build_app(tmp_path: Path, history: FakeHistory):
         supabase_jwks_url="https://example.supabase.co/auth/v1/.well-known/jwks.json",
         supabase_jwt_issuer="https://example.supabase.co/auth/v1",
     )
+    provider = MockGeminiProvider([{"answer": "verified", "citations": ["chunk-1"]}])
     runtime = ProductionRuntime(
         config=config,
         retriever=FakeRetriever(),
         gemini=GeminiRuntime(
             config=config_from_env({"GEMINI_PROVIDER": "mock", "GEMINI_API_KEYS": "mock"}),
-            provider=MockGeminiProvider([{"answer": "verified", "citations": ["chunk-1"]}]),
+            provider=provider,
         ),
         corpus_manifest={"schema_version": "corpus-v1", "required_files": []},
     )
-    return create_app(
+    app = create_app(
         config=config,
         store=SQLiteStore(config.sqlite_path),
         runtime=runtime,
@@ -179,6 +205,8 @@ def build_app(tmp_path: Path, history: FakeHistory):
         chat_history=history,
         content_cipher=ContentCipher(key=b"k" * 32, key_version=1),
     )
+    app.state.test_provider = provider
+    return app
 
 
 def create_session(client: TestClient) -> str:
@@ -236,6 +264,70 @@ def test_cross_device_history_and_cross_user_denial(tmp_path: Path) -> None:
     assert denied.status_code == 404
 
 
+def test_history_mode_rejects_client_supplied_context(tmp_path: Path) -> None:
+    history = FakeHistory()
+    app = build_app(tmp_path, history)
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        csrf = create_session(client)
+        response = client.post(
+            "/v1/ask",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "x-csrf-token": csrf,
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+            json={
+                "idempotency_key": "client-context",
+                "message": "hello",
+                "context": [{"role": "user", "content": "client supplied"}],
+            },
+        )
+
+    assert response.status_code == 422
+    assert response.json()["detail"] == "client context disabled"
+
+
+def test_followup_prompt_uses_server_loaded_history_context(tmp_path: Path) -> None:
+    history = FakeHistory()
+    app = build_app(tmp_path, history)
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        csrf = create_session(client)
+        first = client.post(
+            "/v1/ask",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "x-csrf-token": csrf,
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+            json={"idempotency_key": "first", "message": "first question"},
+        )
+        assert first.status_code == 202
+        conversation_id = first.json()["conversation_id"]
+        _wait_completed(client, first.json()["request_id"])
+
+        second = client.post(
+            "/v1/ask",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "x-csrf-token": csrf,
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+            json={
+                "conversation_id": conversation_id,
+                "idempotency_key": "second",
+                "message": "follow up",
+            },
+        )
+        assert second.status_code == 202
+        _wait_completed(client, second.json()["request_id"])
+
+    prompt = app.state.test_provider.calls[-1]["prompt"]
+    assert "Server-built dialogue context JSON" in prompt
+    assert "first question" in prompt
+    assert "verified" in prompt
+    assert "client supplied" not in prompt
+
+
 def test_content_cipher_rejects_wrong_owner_and_tampering() -> None:
     cipher = ContentCipher(key=b"k" * 32, key_version=1)
     envelope = cipher.encrypt("private", aad="user-a:conversation:message:user")
@@ -246,3 +338,15 @@ def test_content_cipher_rejects_wrong_owner_and_tampering() -> None:
         pass
     else:
         raise AssertionError("cross-owner AAD must fail closed")
+
+
+def _wait_completed(client: TestClient, request_id: str) -> dict:
+    deadline = time.time() + 2
+    status = {}
+    while time.time() < deadline:
+        response = client.get(f"/v1/requests/{request_id}")
+        status = response.json()
+        if status.get("status") in {"completed", "refused", "failed", "expired", "cancelled", "rejected"}:
+            return status
+        time.sleep(0.01)
+    raise AssertionError(f"request did not complete: {status}")
