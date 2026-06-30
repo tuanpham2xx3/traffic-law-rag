@@ -188,6 +188,12 @@ class ProductionConfig:
     memory_rebuild_job_limit_per_user: int = 20
     memory_checkpoint_keep_count: int = 5
     memory_checkpoint_max_age_days: int = 30
+    clarification_enabled: bool = True
+    clarification_catalog_path: Path = Path("config/clarification_intents.yaml")
+    clarification_max_rounds: int = 3
+    clarification_ttl_seconds: int = 1800
+    clarification_messages_per_minute: int = 20
+    clarification_classifier_enabled: bool = False
 
     def __post_init__(self) -> None:
         if self.state_db_path is not None:
@@ -649,6 +655,40 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             default=30,
             minimum=1,
             maximum=365,
+        ),
+        clarification_enabled=_bool(
+            "TRAFFIC_RAG_CLARIFICATION_ENABLED",
+            values.get("TRAFFIC_RAG_CLARIFICATION_ENABLED"),
+            default=True,
+        ),
+        clarification_catalog_path=Path(
+            values.get("TRAFFIC_RAG_CLARIFICATION_CATALOG_PATH", "config/clarification_intents.yaml")
+        ),
+        clarification_max_rounds=_int_between(
+            "TRAFFIC_RAG_CLARIFICATION_MAX_ROUNDS",
+            values.get("TRAFFIC_RAG_CLARIFICATION_MAX_ROUNDS"),
+            default=3,
+            minimum=1,
+            maximum=5,
+        ),
+        clarification_ttl_seconds=_int_between(
+            "TRAFFIC_RAG_CLARIFICATION_TTL_SECONDS",
+            values.get("TRAFFIC_RAG_CLARIFICATION_TTL_SECONDS"),
+            default=1800,
+            minimum=60,
+            maximum=86400,
+        ),
+        clarification_messages_per_minute=_int_between(
+            "TRAFFIC_RAG_CLARIFICATION_MESSAGES_PER_MINUTE",
+            values.get("TRAFFIC_RAG_CLARIFICATION_MESSAGES_PER_MINUTE"),
+            default=20,
+            minimum=1,
+            maximum=120,
+        ),
+        clarification_classifier_enabled=_bool(
+            "TRAFFIC_RAG_CLARIFICATION_CLASSIFIER_ENABLED",
+            values.get("TRAFFIC_RAG_CLARIFICATION_CLASSIFIER_ENABLED"),
+            default=False,
         ),
     )
     return config.validate()

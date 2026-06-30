@@ -33,6 +33,9 @@ def test_production_config_defaults_are_locked() -> None:
     assert config.memory_rebuild_job_limit_per_user == 20
     assert config.memory_checkpoint_keep_count == 5
     assert config.memory_checkpoint_max_age_days == 30
+    assert config.clarification_enabled is True
+    assert config.clarification_max_rounds == 3
+    assert config.clarification_classifier_enabled is False
 
 
 @pytest.mark.parametrize(
@@ -56,11 +59,13 @@ def test_be14c_memory_config_parses_rollback_flags() -> None:
         {
             "TRAFFIC_RAG_MEMORY_CONTEXT_ENABLED": "false",
             "TRAFFIC_RAG_MEMORY_REBUILD_ENABLED": "off",
+            "TRAFFIC_RAG_CLARIFICATION_ENABLED": "0",
         }
     )
 
     assert config.memory_context_enabled is False
     assert config.memory_rebuild_enabled is False
+    assert config.clarification_enabled is False
 
 
 def test_production_config_rejects_secret_like_public_env() -> None:

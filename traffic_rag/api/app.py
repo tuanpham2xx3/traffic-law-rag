@@ -36,8 +36,17 @@ from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
 from traffic_rag.runtime.gemini import GeminiRuntimeError
 from traffic_rag.integrations.supabase import SupabaseRestClient
+from traffic_rag.intake import (
+    ClarificationDecision,
+    ClarificationDecisionType,
+    IntentCatalog,
+    PendingClarification,
+    evaluate_clarification,
+    load_intent_catalog,
+)
 from traffic_rag.repositories.analytics import AnalyticsRepository, FeedbackInput, InteractionUsage
 from traffic_rag.repositories.chat_history import ChatHistoryRepository, FirstMessage
+from traffic_rag.repositories.clarification import ClarificationRecord, ClarificationRepository
 from traffic_rag.runtime.conversation_memory import (
     COMPACTOR_VERSION,
     MemoryEligibilityReason,
@@ -81,6 +90,72 @@ def _safe_int(value: Any) -> int:
         return max(0, int(value or 0))
     except (TypeError, ValueError):
         return 0
+
+
+def _clarification_response_payload(
+    *,
+    request_id: str,
+    conversation_id: str,
+    clarification_id: str,
+    decision: ClarificationDecision,
+) -> dict[str, Any]:
+    return {
+        "request_id": request_id,
+        "conversation_id": conversation_id,
+        "status": "needs_clarification",
+        "clarification": {
+            "clarification_id": clarification_id,
+            "round": max(1, int(decision.round_count or 1)),
+            "intent": decision.intent or "unknown",
+            "slot": decision.missing_slot or "",
+            "question": decision.question or "",
+            "choices": [
+                {"value": choice.value, "label": choice.label}
+                for choice in decision.choices
+            ],
+            "catalog_version": decision.catalog_version,
+        },
+    }
+
+
+def _encrypt_clarification_slots(
+    *,
+    content_cipher: ContentCipher,
+    user_id: str,
+    conversation_id: str,
+    clarification_id: str,
+    slots: dict[str, str],
+) -> str:
+    return content_cipher.encrypt(
+        json.dumps(slots, ensure_ascii=False, sort_keys=True),
+        aad=f"{user_id}:{conversation_id}:{clarification_id}:clarification_slots",
+    )
+
+
+def _decrypt_clarification_slots(
+    *,
+    content_cipher: ContentCipher,
+    user_id: str,
+    conversation_id: str,
+    record: ClarificationRecord,
+) -> dict[str, str]:
+    plaintext = content_cipher.decrypt(
+        record.collected_slots_ciphertext,
+        aad=f"{user_id}:{conversation_id}:{record.clarification_id}:clarification_slots",
+    )
+    payload = json.loads(plaintext or "{}")
+    return {str(key): str(value) for key, value in payload.items()} if isinstance(payload, dict) else {}
+
+
+def _missing_slots_for_decision(
+    *, catalog: IntentCatalog, intent: str | None, slots: dict[str, str]
+) -> tuple[str, ...]:
+    if not intent:
+        return ()
+    intent_config = catalog.intent(intent)
+    if intent_config is None:
+        return ()
+    return tuple(slot for slot in intent_config.slot_order if slot in intent_config.required_slots and slot not in slots)
 
 
 def _interaction_usage_from_result(
@@ -432,9 +507,11 @@ class ProductionState:
         alert_transport: AlertTransport | None = None,
         user_auth: SupabaseJWTVerifier | None = None,
         chat_history: ChatHistoryRepository | None = None,
+        clarification_repository: ClarificationRepository | None = None,
         memory_repository: ConversationMemoryRepository | None = None,
         analytics: AnalyticsRepository | None = None,
         content_cipher: ContentCipher | None = None,
+        clarification_catalog: IntentCatalog | None = None,
     ) -> None:
         self.config = config
         self.store = store
@@ -445,9 +522,11 @@ class ProductionState:
         self.alert_transport = alert_transport
         self.user_auth = user_auth
         self.chat_history = chat_history
+        self.clarification_repository = clarification_repository
         self.memory_repository = memory_repository
         self.analytics = analytics
         self.content_cipher = content_cipher
+        self.clarification_catalog = clarification_catalog
         self.queue = AdmissionQueue(capacity=config.queue_capacity, max_wait_seconds=config.max_queue_wait_seconds)
         self.provider_semaphore = asyncio.Semaphore(config.gemini_concurrency)
         self.worker_tasks: list[asyncio.Task[None]] = []
@@ -473,6 +552,24 @@ class ProductionState:
             "rebuild_enqueued": 0,
             "rebuild_succeeded": 0,
             "rebuild_failed": 0,
+        }
+        self.clarification_counters: dict[str, int] = {
+            "clarification_started": 0,
+            "clarification_answered": 0,
+            "clarification_completed": 0,
+            "clarification_cancelled": 0,
+            "clarification_expired": 0,
+            "clarification_max_rounds": 0,
+            "unknown_slot_selected": 0,
+            "resolved_query_admitted": 0,
+            "intake_rule_resolved": 0,
+            "intake_state_resolved": 0,
+            "intake_generic_clarification": 0,
+            "intake_local_similarity_resolved": 0,
+            "intake_classifier_calls": 0,
+            "intake_classifier_cache_hits": 0,
+            "intake_classifier_errors": 0,
+            "intake_classifier_low_confidence": 0,
         }
         self.provider_budget_at_attempt = False
 
@@ -951,9 +1048,11 @@ def create_app(
     alert_transport: AlertTransport | None = None,
     user_auth: SupabaseJWTVerifier | None = None,
     chat_history: ChatHistoryRepository | None = None,
+    clarification_repository: ClarificationRepository | None = None,
     memory_repository: ConversationMemoryRepository | None = None,
     analytics: AnalyticsRepository | None = None,
     content_cipher: ContentCipher | None = None,
+    clarification_catalog: IntentCatalog | None = None,
 ) -> FastAPI:
     config = (config or load_production_config()).validate()
     store = store or SQLiteStore(config.sqlite_path)
@@ -973,7 +1072,12 @@ def create_app(
         )
         service_role_key = os.environ.get(config.supabase_service_role_key_env, "")
         supabase_client: SupabaseRestClient | None = None
-        needs_supabase_client = chat_history is None or memory_repository is None or analytics is None
+        needs_supabase_client = (
+            chat_history is None
+            or clarification_repository is None
+            or memory_repository is None
+            or analytics is None
+        )
         if needs_supabase_client and service_role_key:
             supabase_client = SupabaseRestClient(
                 url=config.supabase_url,
@@ -986,12 +1090,16 @@ def create_app(
             chat_history = ChatHistoryRepository(supabase_client)
         if analytics is None and supabase_client is not None:
             analytics = AnalyticsRepository(supabase_client)
+        if clarification_repository is None and supabase_client is not None:
+            clarification_repository = ClarificationRepository(supabase_client)
         if memory_repository is None and supabase_client is not None:
             memory_repository = ConversationMemoryRepository(supabase_client)
         content_cipher = content_cipher or ContentCipher.from_base64(
             os.environ.get(config.chat_encryption_key_env, ""),
             key_version=config.chat_encryption_key_version,
         )
+    if config.clarification_enabled and clarification_catalog is None:
+        clarification_catalog = load_intent_catalog(config.clarification_catalog_path)
     state = ProductionState(
         config=config,
         store=store,
@@ -1018,9 +1126,11 @@ def create_app(
         alert_transport=alert_transport,
         user_auth=user_auth,
         chat_history=chat_history,
+        clarification_repository=clarification_repository,
         memory_repository=memory_repository,
         analytics=analytics,
         content_cipher=content_cipher,
+        clarification_catalog=clarification_catalog,
     )
 
     @asynccontextmanager
@@ -1319,10 +1429,6 @@ def create_app(
             if any(not isinstance(item, dict) or item.get("role") not in {"user", "assistant"} for item in context):
                 raise _safe_http_error(400, "invalid context role")
         session_hash = str(session["session_hash"])
-        breaker_open, breaker_retry = state.store.provider_breaker_status()
-        if breaker_open:
-            state.overload_counters["provider_breaker_open"] += 1
-            raise _safe_http_error(503, "provider unavailable", retry_after=breaker_retry)
         request_id = str(uuid.uuid4())
         idempotency_key = str(payload.get("idempotency_key") or "")
         if config.history_enabled and (not idempotency_key or len(idempotency_key) > 128):
@@ -1345,6 +1451,8 @@ def create_app(
                 )
                 detail = "queue full" if error_class == "queue_full" else "rate limited"
                 raise _safe_http_error(429, detail, retry_after=retry_after)
+            if existing and existing["status"] == "clarification_pending":
+                return JSONResponse(existing.get("result") or {}, status_code=200)
             return JSONResponse(
                 {
                     "request_id": request_id,
@@ -1354,6 +1462,7 @@ def create_app(
                 status_code=202,
             )
         conversation_id: str | None = None
+        active_clarification_to_complete: str | None = None
         if principal is not None and state.chat_history is not None and state.content_cipher is not None:
             raw_conversation_id = payload.get("conversation_id")
             create_conversation = raw_conversation_id in (None, "")
@@ -1431,12 +1540,209 @@ def create_app(
                         },
                         status_code=202,
                     )
+                message_id = str(product_claim.get("message_id") or message_id)
+                if (
+                    config.clarification_enabled
+                    and state.clarification_catalog is not None
+                    and state.clarification_repository is not None
+                ):
+                    clarification_action = str(payload.get("clarification_action") or "").casefold()
+                    clarification_id = str(payload.get("clarification_id") or "")
+                    if clarification_action == "cancel" and clarification_id:
+                        await state.clarification_repository.cancel_pending(
+                            user_id=principal.user_id,
+                            conversation_id=conversation_id,
+                            clarification_id=clarification_id,
+                        )
+                        state.clarification_counters["clarification_cancelled"] += 1
+                        result = {
+                            "request_id": request_id,
+                            "conversation_id": conversation_id,
+                            "status": "clarification_cancelled",
+                        }
+                        state.store.transition_request(
+                            request_id=request_id,
+                            from_statuses=("accepted",),
+                            to_status="cancelled",
+                            result=result,
+                            error_class="clarification_cancelled",
+                        )
+                        return JSONResponse(result, status_code=200)
+                    active_record = await state.clarification_repository.get_active_pending(
+                        user_id=principal.user_id,
+                        conversation_id=conversation_id,
+                    )
+                    if active_record is not None:
+                        if clarification_id and clarification_id != active_record.clarification_id:
+                            raise _safe_http_error(409, "clarification mismatch")
+                        collected_slots = _decrypt_clarification_slots(
+                            content_cipher=state.content_cipher,
+                            user_id=principal.user_id,
+                            conversation_id=conversation_id,
+                            record=active_record,
+                        )
+                        pending = PendingClarification(
+                            clarification_id=active_record.clarification_id,
+                            intent=active_record.intent,
+                            current_slot=active_record.current_slot,
+                            round_count=active_record.round_count,
+                            collected_slots=collected_slots,
+                            version=active_record.version,
+                        )
+                        decision = evaluate_clarification(
+                            catalog=state.clarification_catalog,
+                            message=message,
+                            message_id=message_id,
+                            pending=pending,
+                            action=clarification_action or None,
+                            max_rounds=config.clarification_max_rounds,
+                        )
+                        if decision.type == ClarificationDecisionType.CANCELLED:
+                            await state.clarification_repository.cancel_pending(
+                                user_id=principal.user_id,
+                                conversation_id=conversation_id,
+                                clarification_id=active_record.clarification_id,
+                            )
+                            state.clarification_counters["clarification_cancelled"] += 1
+                            result = {
+                                "request_id": request_id,
+                                "conversation_id": conversation_id,
+                                "status": "clarification_cancelled",
+                            }
+                            state.store.transition_request(
+                                request_id=request_id,
+                                from_statuses=("accepted",),
+                                to_status="cancelled",
+                                result=result,
+                                error_class="clarification_cancelled",
+                            )
+                            return JSONResponse(result, status_code=200)
+                        if decision.type == ClarificationDecisionType.READY:
+                            pending_breaker_open, pending_breaker_retry = state.store.provider_breaker_status()
+                            if pending_breaker_open:
+                                state.overload_counters["provider_breaker_open"] += 1
+                                state.store.transition_request(
+                                    request_id=request_id,
+                                    from_statuses=("accepted",),
+                                    to_status="rejected",
+                                    error_class="provider_breaker_open",
+                                )
+                                raise _safe_http_error(
+                                    503,
+                                    "provider unavailable",
+                                    retry_after=pending_breaker_retry,
+                                )
+                        missing_slots = _missing_slots_for_decision(
+                            catalog=state.clarification_catalog,
+                            intent=decision.intent,
+                            slots=decision.slots,
+                        )
+                        updated = await state.clarification_repository.update_pending(
+                            user_id=principal.user_id,
+                            conversation_id=conversation_id,
+                            clarification_id=active_record.clarification_id,
+                            expected_version=active_record.version,
+                            collected_slots_ciphertext=_encrypt_clarification_slots(
+                                content_cipher=state.content_cipher,
+                                user_id=principal.user_id,
+                                conversation_id=conversation_id,
+                                clarification_id=active_record.clarification_id,
+                                slots=decision.slots,
+                            ),
+                            collected_slots_key_version=state.content_cipher.key_version,
+                            missing_slots=missing_slots,
+                            current_slot=decision.missing_slot,
+                            round_count=decision.round_count,
+                        )
+                        state.clarification_counters["clarification_answered"] += 1
+                        if "unknown" in decision.slots.values():
+                            state.clarification_counters["unknown_slot_selected"] += 1
+                        if decision.reason_code == "max_rounds_conditional":
+                            state.clarification_counters["clarification_max_rounds"] += 1
+                        if decision.type == ClarificationDecisionType.NEEDS_CLARIFICATION:
+                            payload_result = _clarification_response_payload(
+                                request_id=request_id,
+                                conversation_id=conversation_id,
+                                clarification_id=updated.clarification_id,
+                                decision=decision,
+                            )
+                            state.store.transition_request(
+                                request_id=request_id,
+                                from_statuses=("accepted",),
+                                to_status="clarification_pending",
+                                result=payload_result,
+                            )
+                            return JSONResponse(payload_result, status_code=200)
+                        message = decision.resolved_query or message
+                        active_clarification_to_complete = active_record.clarification_id
+                        state.clarification_counters["intake_state_resolved"] += 1
+                    else:
+                        decision = evaluate_clarification(
+                            catalog=state.clarification_catalog,
+                            message=message,
+                            message_id=message_id,
+                            max_rounds=config.clarification_max_rounds,
+                        )
+                        if decision.type == ClarificationDecisionType.NEEDS_CLARIFICATION:
+                            new_clarification_id = str(uuid.uuid4())
+                            missing_slots = _missing_slots_for_decision(
+                                catalog=state.clarification_catalog,
+                                intent=decision.intent,
+                                slots=decision.slots,
+                            )
+                            pending = await state.clarification_repository.create_pending(
+                                clarification_id=new_clarification_id,
+                                user_id=principal.user_id,
+                                conversation_id=conversation_id,
+                                original_message_id=message_id,
+                                intent=decision.intent or "unknown",
+                                intent_catalog_version=decision.catalog_version,
+                                collected_slots_ciphertext=_encrypt_clarification_slots(
+                                    content_cipher=state.content_cipher,
+                                    user_id=principal.user_id,
+                                    conversation_id=conversation_id,
+                                    clarification_id=new_clarification_id,
+                                    slots=decision.slots,
+                                ),
+                                collected_slots_key_version=state.content_cipher.key_version,
+                                missing_slots=missing_slots,
+                                current_slot=decision.missing_slot or "",
+                                round_count=decision.round_count,
+                                expires_in_seconds=config.clarification_ttl_seconds,
+                            )
+                            state.clarification_counters["clarification_started"] += 1
+                            payload_result = _clarification_response_payload(
+                                request_id=request_id,
+                                conversation_id=conversation_id,
+                                clarification_id=pending.clarification_id,
+                                decision=decision,
+                            )
+                            state.store.transition_request(
+                                request_id=request_id,
+                                from_statuses=("accepted",),
+                                to_status="clarification_pending",
+                                result=payload_result,
+                            )
+                            return JSONResponse(payload_result, status_code=200)
+                        if decision.type == ClarificationDecisionType.READY and decision.resolved_query:
+                            message = decision.resolved_query
+                            state.clarification_counters["intake_rule_resolved"] += 1
             except HTTPException:
                 raise
             except ValueError:
                 raise _safe_http_error(404, "conversation not found")
             except Exception:
                 raise _safe_http_error(503, "history unavailable", retry_after=5)
+        breaker_open, breaker_retry = state.store.provider_breaker_status()
+        if breaker_open:
+            state.overload_counters["provider_breaker_open"] += 1
+            state.store.transition_request(
+                request_id=request_id,
+                from_statuses=("accepted",),
+                to_status="rejected",
+                error_class="provider_breaker_open",
+            )
+            raise _safe_http_error(503, "provider unavailable", retry_after=breaker_retry)
         project_key = f"project${sha256_text(config.model_id)[:16]}"
         quota = state.store.consume_quota_layers(
             layers=(
@@ -1508,6 +1814,21 @@ def create_app(
                 error_class="queue_full",
             )
             raise _safe_http_error(429, "queue full", retry_after=retry_after)
+        if (
+            principal is not None
+            and state.clarification_repository is not None
+            and active_clarification_to_complete is not None
+            and conversation_id is not None
+        ):
+            with suppress(Exception):
+                await state.clarification_repository.complete_pending(
+                    user_id=principal.user_id,
+                    conversation_id=conversation_id,
+                    clarification_id=active_clarification_to_complete,
+                    final_request_id=request_id,
+                )
+                state.clarification_counters["clarification_completed"] += 1
+                state.clarification_counters["resolved_query_admitted"] += 1
         return JSONResponse(
             {
                 "request_id": request_id,
@@ -1917,6 +2238,7 @@ def create_app(
             release_id=os.environ.get("TRAFFIC_RAG_RELEASE_ID", "local"),
             overload_counters=state.overload_counters,
             memory_counters=state.memory_counters,
+            clarification_counters=state.clarification_counters,
         )
         alerts = [event.safe_payload() for event in evaluate_alerts(metrics)]
         return {

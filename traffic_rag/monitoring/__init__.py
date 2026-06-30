@@ -48,6 +48,24 @@ SAFE_MEMORY_COUNTER_NAMES = {
     "key_version_missing",
     "key_version_mismatch",
 }
+SAFE_CLARIFICATION_COUNTER_NAMES = {
+    "clarification_started",
+    "clarification_answered",
+    "clarification_completed",
+    "clarification_cancelled",
+    "clarification_expired",
+    "clarification_max_rounds",
+    "unknown_slot_selected",
+    "resolved_query_admitted",
+    "intake_state_resolved",
+    "intake_rule_resolved",
+    "intake_local_similarity_resolved",
+    "intake_generic_clarification",
+    "intake_classifier_calls",
+    "intake_classifier_cache_hits",
+    "intake_classifier_errors",
+    "intake_classifier_low_confidence",
+}
 
 
 @dataclass(frozen=True)
@@ -69,6 +87,7 @@ class SafeMetricsSnapshot:
     runtime: dict[str, Any] = field(default_factory=dict)
     overload_counters: dict[str, int] = field(default_factory=dict)
     memory_counters: dict[str, int] = field(default_factory=dict)
+    clarification_counters: dict[str, int] = field(default_factory=dict)
     sqlite_file_bytes: dict[str, int] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
@@ -90,6 +109,7 @@ class SafeMetricsSnapshot:
             "runtime": _safe_runtime(self.runtime),
             "overload_counters": dict(sorted(self.overload_counters.items())),
             "memory_counters": dict(sorted(self.memory_counters.items())),
+            "clarification_counters": dict(sorted(self.clarification_counters.items())),
             "sqlite": dict(sorted(self.sqlite_file_bytes.items())),
         }
 
@@ -313,6 +333,7 @@ def build_safe_metrics(
     release_id: str = "local",
     overload_counters: dict[str, int] | None = None,
     memory_counters: dict[str, int] | None = None,
+    clarification_counters: dict[str, int] | None = None,
 ) -> SafeMetricsSnapshot:
     usage = shutil.disk_usage(state_dir if state_dir.exists() else state_dir.parent)
     used_percent = (usage.used / usage.total) * 100 if usage.total else 0.0
@@ -337,6 +358,11 @@ def build_safe_metrics(
             str(name): max(0, int(value))
             for name, value in (memory_counters or {}).items()
             if str(name) in SAFE_MEMORY_COUNTER_NAMES
+        },
+        clarification_counters={
+            str(name): max(0, int(value))
+            for name, value in (clarification_counters or {}).items()
+            if str(name) in SAFE_CLARIFICATION_COUNTER_NAMES
         },
         sqlite_file_bytes=sqlite_file_bytes,
     )

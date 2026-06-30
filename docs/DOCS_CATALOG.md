@@ -108,6 +108,8 @@ Read these first when returning to the project:
 - `07-production/be14-frontend-server-context-contract.md`
 - `07-production/be14c-memory-trust-lifecycle-plan.md`
 - `07-production/be14c-memory-trust-lifecycle-completion.md`
+- `07-production/be15-clarification-gate-plan.md`
+- `07-production/be15-clarification-gate-completion.md`
 
 ### 08 Reference
 

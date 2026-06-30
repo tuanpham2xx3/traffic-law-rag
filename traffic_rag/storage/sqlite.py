@@ -635,7 +635,8 @@ class SQLiteStore:
         error_class: str = "",
     ) -> bool:
         allowed = {
-            "accepted": {"processing", "cancelled", "expired", "rejected"},
+            "accepted": {"processing", "cancelled", "expired", "rejected", "clarification_pending"},
+            "clarification_pending": {"processing", "cancelled", "expired", "rejected"},
             "processing": {"completed", "refused", "failed", "expired", "cancelled"},
         }
         if not from_statuses or any(to_status not in allowed.get(status, set()) for status in from_statuses):
@@ -667,7 +668,7 @@ class SQLiteStore:
                 UPDATE request_status
                 SET status = 'expired', updated_at = ?, result_json = '{}',
                     error_class = 'worker_restart'
-                WHERE status IN ('accepted', 'processing')
+                WHERE status IN ('accepted', 'processing', 'clarification_pending')
                 """,
                 (time.time(),),
             )

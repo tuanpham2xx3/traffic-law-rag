@@ -1866,6 +1866,15 @@ Rollback:
 Priority: P0
 Dependencies: BE-05, BE-11, BE-14
 
+Status 2026-06-30:
+
+- **BE-15 implemented and locally verified:** deterministic intake catalog,
+  backend-owned `needs_clarification` responses, encrypted durable pending
+  state, owner-scoped Supabase RPCs, resolved-query admission, safe metrics, and
+  rollback flag are in place. Completion evidence is in
+  `docs/07-production/be15-clarification-gate-completion.md`.
+- Optional classifier/reporting remains deferred and disabled by default.
+
 Decision:
 
 - Do not modify the core retrieval, generation, and source-verification

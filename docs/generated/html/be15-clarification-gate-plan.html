@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BE-15 — Pre-RAG Clarification Gate Plan</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="be15-clarification-gate-completion.html">BE-15 Clarification Gate Completion Report</a><a class="nav-link" href="be15-clarification-gate-plan.html" style="background:#fff;font-weight:700">BE-15 — Pre-RAG Clarification Gate Plan</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>BE-15 — Pre-RAG Clarification Gate Plan</h1>
+      <p class="meta">Source: <code>07-production/be15-clarification-gate-plan.md</code> - Group: Production</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="be-15-pre-rag-clarification-gate-plan">BE-15 — Pre-RAG Clarification Gate Plan</h1>
+<p>Date: 2026-06-30</p>
+<p>Status: <code>implemented / local_verified</code></p>
+<p>Parent plan: <code>docs/02-security/traffic-rag-security-risk-hardening-plan.md</code> (<code>BE-15</code>)</p>
+<p>Prerequisites:</p>
+<ul><li>BE-05 persistent quota/rate-limit primitives.</li><li>BE-11 authenticated, owner-scoped encrypted conversation history.</li><li>BE-14A/BE-14B/BE-14C server-owned context and memory trust lifecycle.</li></ul>
+<h2 id="1-goal">1. Goal</h2>
+<p>BE-15 adds a backend-owned intake gate before the existing RAG pipeline. The gate decides whether a user message is ready for the current <code>ProductionRuntime.answer()</code> path or whether the backend must ask one bounded clarification question first.</p>
+<p>BE-15 is complete only when:</p>
+<p><code>needs_clarification</code> without entering retriever, source verification, Gemini final-answer generation, queue admission, or final-answer quota consumption;</p>
+<p>idempotent;</p>
+<p>messages;</p>
+<p>final answers;</p>
+<p>classifier;</p>
+<p>max-round fallback, and expiry all terminate safely;</p>
+<ul><li>a cataloged in-scope request that lacks required user facts returns</li><li>a complete in-scope request enters the existing RAG pipeline exactly once;</li><li>clarification state is owner-scoped, encrypted, durable, expiring, and</li><li>collected slot values are catalog-defined, normalized, and traceable to user</li><li>the intake gate never produces legal conclusions, penalties, citations, or</li><li>deterministic rules and local matching run before any optional external</li><li>cancellation, new-question override, unknown values, invalid replies,</li><li>metrics and analytics contain only low-cardinality safe counters.</li></ul>
+<h2 id="2-non-goals">2. Non-goals</h2>
+<p>post-processing for the first release.</p>
+<p>failed source verification. Those are system-evidence gaps, not user-fact gaps.</p>
+<p>regex values, or safe generic clarification.</p>
+<ul><li>Do not change core retrieval, generation, source verification, or answer</li><li>Do not use BE-15 to compensate for missing corpus evidence, stale law, or</li><li>Do not let the browser own collected slots, context, or clarification state.</li><li>Do not add legal penalties or legal-rule content to the intent catalog.</li><li>Do not require the optional classifier for normal catalog choices, aliases,</li><li>Do not compact pending clarification state into BE-14 verified legal facts.</li></ul>
+<h2 id="3-config-and-rollback-requirements">3. Config and rollback requirements</h2>
+<p>Add the BE-15 settings to <code>ProductionConfig</code>, env examples, and production config tests:</p>
+<div class="table-wrap"><table>
+<tr><th>Setting</th><th>Default</th><th>Purpose</th></tr>
+<tr><td><code>TRAFFIC_RAG_CLARIFICATION_ENABLED</code></td><td><code>true</code></td><td>Main rollback switch.</td></tr>
+<tr><td><code>TRAFFIC_RAG_CLARIFICATION_CATALOG_PATH</code></td><td><code>config/clarification_intents.yaml</code></td><td>Server-loaded reviewed catalog.</td></tr>
+<tr><td><code>TRAFFIC_RAG_CLARIFICATION_MAX_ROUNDS</code></td><td><code>3</code></td><td>Prevent infinite clarification loops.</td></tr>
+<tr><td><code>TRAFFIC_RAG_CLARIFICATION_TTL_SECONDS</code></td><td><code>1800</code></td><td>Expire abandoned pending state.</td></tr>
+<tr><td><code>TRAFFIC_RAG_CLARIFICATION_MESSAGES_PER_MINUTE</code></td><td><code>20</code></td><td>Cheap intake rate limit placeholder separate from final RAG.</td></tr>
+<tr><td><code>TRAFFIC_RAG_CLARIFICATION_CLASSIFIER_ENABLED</code></td><td><code>false</code></td><td>Optional last-resort classifier, disabled by default.</td></tr>
+</table></div>
+<p>Rollback is controlled by <code>TRAFFIC_RAG_CLARIFICATION_ENABLED=false</code>. Rollback must bypass the intake gate, keep normal BE-11/BE-14 server-owned context, and never reinterpret existing pending clarification rows as legal answers.</p>
+<h2 id="4-recommended-slicing">4. Recommended slicing</h2>
+<h3 id="be-15a-deterministic-local-clarification-gate">BE-15A — Deterministic local clarification gate</h3>
+<p>Ship first and keep external classifier disabled.</p>
+<p>and yes/no values.</p>
+<p>queue admission.</p>
+<ul><li>Config flags and limits.</li><li>Versioned intent catalog.</li><li>Pure intake decision engine.</li><li>Local slot parsing for catalog choices, aliases, numbers/ranges, units, dates,</li><li>In-memory/fake repository tests plus HTTP API tests.</li><li><code>/v1/ask</code> integration returning <code>needs_clarification</code> before RAG quota and</li></ul>
+<h3 id="be-15b-durable-supabase-state-and-concurrency">BE-15B — Durable Supabase state and concurrency</h3>
+<p>versioning.</p>
+<ul><li>Migration for <code>pending_clarifications</code> and <code>clarification_slot_sources</code>.</li><li>Service-role RPCs for create/update/cancel/complete/expire with optimistic</li><li>Repository wrapper.</li><li>Docker PostgreSQL migration and race tests.</li><li>Expiry and retention jobs.</li></ul>
+<h3 id="be-15c-optional-classifier-cache-and-reporting">BE-15C — Optional classifier, cache, and reporting</h3>
+<p>Only start after BE-15A/B are stable.</p>
+<ul><li>Backend-only structured classifier with separate chore model/profile.</li><li>Independent classifier quota and cache identity.</li><li>Failure/timeout/low-confidence fallback.</li><li>Classifier-call share reporting and safe GA4 events.</li></ul>
+<h2 id="5-current-integration-points">5. Current integration points</h2>
+<p><code>traffic_rag/api/app.py</code> currently handles <code>/v1/ask</code> in this order:</p>
+<p>1. verify API/session/CSRF/auth; 2. reject client context in history mode; 3. claim local request idempotency; 4. create/verify conversation and append encrypted user message through <code>ChatHistoryRepository.begin_ask()</code>; 5. load server-owned recent context and active memory; 6. consume final-answer quota; 7. admit the queued RAG request; 8. return <code>202</code> with <code>request_id</code>, <code>event_url</code>, and <code>conversation_id</code>.</p>
+<p>BE-15 should insert the deterministic gate after the user message is durably owned by the authenticated user and before final-answer quota/queue admission. This gives the gate a real <code>conversation_id</code>, <code>message_id</code>, and owner-scoped history while still avoiding RAG/provider cost for clarification.</p>
+<p>The provider-breaker check is currently before history append. BE-15 should move final-answer provider availability checks to the final-answer admission branch so deterministic clarification can still work when the final answer provider breaker is open. Optional classifier availability remains separate.</p>
+<h2 id="6-api-contract">6. API contract</h2>
+<h3 id="6-1-ready-branch">6.1 Ready branch</h3>
+<p>The ready branch preserves the existing accepted response:</p>
+<pre><code>{
+  &quot;request_id&quot;: &quot;uuid&quot;,
+  &quot;event_url&quot;: &quot;/v1/requests/uuid/events&quot;,
+  &quot;conversation_id&quot;: &quot;uuid&quot;
+}</code></pre>
+<p>The queued payload changes internally from the raw user message to a deterministic <code>resolved_query</code> when clarification supplied material facts.</p>
+<h3 id="6-2-clarification-branch">6.2 Clarification branch</h3>
+<p>Return a synchronous <code>200</code> response with no final-answer SSE request event stream. The local request row may still be kept for audit/idempotent replay.</p>
+<p>Recommended response:</p>
+<pre><code>{
+  &quot;status&quot;: &quot;needs_clarification&quot;,
+  &quot;request_id&quot;: &quot;uuid&quot;,
+  &quot;conversation_id&quot;: &quot;uuid&quot;,
+  &quot;clarification&quot;: {
+    &quot;clarification_id&quot;: &quot;uuid&quot;,
+    &quot;round&quot;: 1,
+    &quot;intent&quot;: &quot;speeding_penalty&quot;,
+    &quot;slot&quot;: &quot;vehicle_type&quot;,
+    &quot;question&quot;: &quot;Bạn đang điều khiển loại phương tiện nào?&quot;,
+    &quot;choices&quot;: [
+      {&quot;value&quot;: &quot;motorcycle&quot;, &quot;label&quot;: &quot;Xe máy&quot;},
+      {&quot;value&quot;: &quot;car&quot;, &quot;label&quot;: &quot;Ô tô&quot;},
+      {&quot;value&quot;: &quot;other&quot;, &quot;label&quot;: &quot;Phương tiện khác&quot;},
+      {&quot;value&quot;: &quot;unknown&quot;, &quot;label&quot;: &quot;Tôi không biết&quot;}
+    ]
+  }
+}</code></pre>
+<p>Clarification responses must not include citations, answer text, legal conclusions, like/dislike affordances, provider metadata, raw slots, or memory payloads.</p>
+<h3 id="6-3-follow-up-payload">6.3 Follow-up payload</h3>
+<p>The frontend should send only the user reply and optional explicit action:</p>
+<pre><code>{
+  &quot;conversation_id&quot;: &quot;uuid&quot;,
+  &quot;message&quot;: &quot;Xe máy&quot;,
+  &quot;idempotency_key&quot;: &quot;client-generated-key&quot;,
+  &quot;clarification_id&quot;: &quot;uuid&quot;,
+  &quot;clarification_action&quot;: &quot;answer&quot;
+}</code></pre>
+<p>Allowed actions:</p>
+<ul><li><code>answer</code></li><li><code>cancel</code></li><li><code>new_question</code></li><li>omitted, in which case backend resolves from active pending state.</li></ul>
+<p>The backend must not trust browser-provided collected slots.</p>
+<h2 id="7-intent-catalog">7. Intent catalog</h2>
+<p>Create <code>config/clarification_intents.yaml</code>.</p>
+<p>Initial catalog should be intentionally small and high-impact:</p>
+<ul><li><code>speeding_penalty</code></li><li><code>alcohol_penalty</code></li><li><code>license_violation</code></li><li><code>traffic_light_violation</code></li></ul>
+<p>Each intent defines:</p>
+<ul><li>catalog version;</li><li>required slots;</li><li>optional slots;</li><li>allowed enum values and labels;</li><li>aliases and normalization;</li><li>highest-impact slot order;</li><li>user-facing question text;</li><li>whether <code>unknown</code> is allowed and how it affects the resolved query;</li><li>positive and negative reviewed examples;</li><li>local confidence thresholds.</li></ul>
+<p>Catalog invariants:</p>
+<ul><li>No penalty amounts.</li><li>No citation IDs.</li><li>No legal conclusions.</li><li>Version bump required for behavior-changing edits.</li><li>Unknown intent must not invent required slots.</li></ul>
+<h2 id="8-runtime-design">8. Runtime design</h2>
+<p>Add modules:</p>
+<pre><code>traffic_rag/intake/__init__.py
+traffic_rag/intake/intent_catalog.py
+traffic_rag/intake/slot_extractor.py
+traffic_rag/intake/local_matcher.py
+traffic_rag/intake/clarification.py
+traffic_rag/intake/resolved_query.py
+traffic_rag/intake/classifier.py</code></pre>
+<p>Core pure types:</p>
+<pre><code>ClarificationDecision
+  READY(resolved_query, intent, slots, provenance, cache_identity_parts)
+  NEEDS_CLARIFICATION(intent, missing_slot, question, choices, round)
+  OUT_OF_SCOPE(reason_code)
+  UNCERTAIN_GENERIC(question)
+  CANCELLED
+
+SlotValue
+  slot_name
+  normalized_value
+  display_value
+  confidence
+  source_message_id
+  source = catalog_choice | alias | regex | local_similarity | classifier</code></pre>
+<p>Decision ladder:</p>
+<p>1. active pending clarification state; 2. exact choice / enum match; 3. aliases and regex parsers; 4. reviewed domain allow/deny rules; 5. local BM25/similarity against catalog examples; 6. safe generic clarification; 7. optional classifier only if enabled and still uncertain.</p>
+<p>Stop at the first sufficiently confident stage.</p>
+<h2 id="9-data-model-and-migration">9. Data model and migration</h2>
+<p>Add migration <code>supabase/migrations/202606300006_be15_clarification_gate.sql</code>.</p>
+<p>Tables:</p>
+<pre><code>pending_clarifications
+  clarification_id uuid primary key
+  user_id uuid not null
+  conversation_id uuid not null
+  original_message_id uuid not null
+  final_request_id uuid
+  intent text not null
+  intent_catalog_version text not null
+  collected_slots_ciphertext text not null
+  collected_slots_key_version integer not null
+  missing_slots text[] not null
+  current_slot text
+  round_count integer not null default 0
+  status text not null
+  version integer not null default 1
+  created_at timestamptz not null default now()
+  updated_at timestamptz not null default now()
+  expires_at timestamptz not null
+
+clarification_slot_sources
+  clarification_id uuid not null
+  slot_name text not null
+  source_message_id uuid not null
+  normalized_value_ciphertext text not null
+  confidence text not null
+  created_at timestamptz not null default now()</code></pre>
+<p>Constraints:</p>
+<ul><li><code>status in (&#x27;pending&#x27;, &#x27;ready&#x27;, &#x27;completed&#x27;, &#x27;cancelled&#x27;, &#x27;expired&#x27;)</code>;</li><li>one <code>pending</code> clarification per conversation;</li><li>owner-scoped foreign keys to conversations/messages;</li><li>slot source primary key <code>(clarification_id, slot_name)</code>;</li><li>bounded text lengths for intent, slots, confidence, and status.</li></ul>
+<p>RLS:</p>
+<ul><li>owner <code>select</code> policy for user-visible rows if needed;</li><li>service-role-only mutation RPCs;</li><li>no plaintext slot values in tables.</li></ul>
+<p>RPCs:</p>
+<ul><li><code>create_pending_clarification(...)</code></li><li><code>answer_pending_clarification(...)</code></li><li><code>cancel_pending_clarification(...)</code></li><li><code>complete_pending_clarification(...)</code></li><li><code>expire_pending_clarifications(...)</code></li></ul>
+<p>All mutating RPCs must verify <code>user_id</code>, <code>conversation_id</code>, active status, and optimistic <code>version</code> where relevant.</p>
+<h2 id="10-repository-design">10. Repository design</h2>
+<p>Add <code>traffic_rag/repositories/clarification.py</code>.</p>
+<p>Typed methods:</p>
+<ul><li><code>get_active_pending(user_id, conversation_id)</code></li><li><code>create_pending(...)</code></li><li><code>answer_pending(...)</code></li><li><code>cancel_pending(...)</code></li><li><code>complete_pending(...)</code></li><li><code>expire_pending(...)</code></li><li><code>list_slot_sources(...)</code></li></ul>
+<p>Repository rules:</p>
+<ul><li>canonical UUID validation;</li><li>bounded string/list validation;</li><li>no plaintext logs;</li><li>convert conflict/duplicate errors to typed exceptions;</li><li>compatible fake implementation for API tests.</li></ul>
+<h2 id="11-v1-ask-flow-after-be-15">11. <code>/v1/ask</code> flow after BE-15</h2>
+<p>History-enabled flow:</p>
+<pre><code>verify auth/session/csrf
+validate payload and reject client context
+claim idempotency
+create/verify conversation
+append encrypted user message
+load active pending clarification, if any
+run intake gate
+
+if needs_clarification:
+  persist/update pending clarification
+  transition local request to clarification_pending or safe terminal
+  increment clarification counters
+  return needs_clarification
+
+if out_of_scope:
+  record controlled refusal without RAG provider call
+  return safe refusal contract
+
+if ready:
+  build resolved_query
+  load server-owned context/memory
+  check final provider breaker
+  consume final-answer quota exactly once
+  admit queue with resolved_query
+  mark pending clarification completed after admission
+  return existing 202 response</code></pre>
+<p>Implementation decision to lock before coding:</p>
+<p>request to a terminal non-answer status. <code>clarification_pending</code> is better for audit and duplicate idempotency, but it touches SQLite request-state tests.</p>
+<ul><li>Add a local request status <code>clarification_pending</code>, or transition the local</li></ul>
+<h2 id="12-quota-and-provider-rules">12. Quota and provider rules</h2>
+<p>quota counters.</p>
+<ul><li>Clarification creation/answer does not consume final-answer RAG quota.</li><li>Final resolved query consumes normal quota exactly once.</li><li>Add separate intake rate limits:</li><li>per-user pending clarification count;</li><li>per-user clarification messages per minute;</li><li>max invalid replies per clarification;</li><li>max active pending per conversation = 1.</li><li>Optional classifier has separate:</li><li>enabled flag;</li><li>per-user daily limit;</li><li>global daily limit;</li><li>RPM limit;</li><li>timeout;</li><li>cache TTL.</li><li>Classifier calls must not use the final-answer <code>rag</code> profile or final-answer</li></ul>
+<h2 id="13-be-14-memory-interaction">13. BE-14 memory interaction</h2>
+<p>later, but must not become a <code>verified_answer</code>.</p>
+<p>traceable to an original user message still in encrypted history.</p>
+<p>evaluate recent server-owned messages rather than trusting skipped memory coverage.</p>
+<p>state hash so different facts cannot collide.</p>
+<ul><li>Pending clarification state may be serialized into memory under <code>active_task</code></li><li>Disliked/stale memory cannot supply required user facts unless the fact is</li><li>When active memory is omitted by BE-14C stale/dispute checks, BE-15 must still</li><li>Resolved query cache identity must include catalog version and normalized slot</li></ul>
+<h2 id="14-frontend-contract">14. Frontend contract</h2>
+<p>Files likely touched:</p>
+<ul><li><code>frontend/src/lib/api.ts</code></li><li><code>frontend/src/types.ts</code></li><li><code>frontend/src/App.tsx</code></li></ul>
+<p>Requirements:</p>
+<p>affordances on clarification questions;</p>
+<ul><li>render <code>needs_clarification</code> as an intermediate assistant state;</li><li>show choice buttons plus free-text fallback;</li><li>support <code>Tôi không biết</code>, <code>Hủy</code>, and <code>Đặt câu hỏi khác</code>;</li><li>do not show citations, final-answer status, like/dislike, or verified-answer</li><li>never store or replay collected slots from browser state as authority.</li></ul>
+<h2 id="15-observability">15. Observability</h2>
+<p>Add <code>clarification_counters</code> to safe metrics, separate from memory counters.</p>
+<p>Allowlisted counters:</p>
+<ul><li><code>clarification_started</code></li><li><code>clarification_answered</code></li><li><code>clarification_completed</code></li><li><code>clarification_cancelled</code></li><li><code>clarification_expired</code></li><li><code>clarification_max_rounds</code></li><li><code>unknown_slot_selected</code></li><li><code>resolved_query_admitted</code></li><li><code>intake_state_resolved</code></li><li><code>intake_rule_resolved</code></li><li><code>intake_local_similarity_resolved</code></li><li><code>intake_generic_clarification</code></li><li><code>intake_classifier_calls</code></li><li><code>intake_classifier_cache_hits</code></li><li><code>intake_classifier_errors</code></li><li><code>intake_classifier_low_confidence</code></li></ul>
+<p>No counter, log, GA4 event, or audit detail may contain question text, slot value text, resolved query text, message IDs, conversation IDs, or raw user IDs.</p>
+<h2 id="16-test-checklist">16. Test checklist</h2>
+<p>Pure runtime:</p>
+<p>behavior where unsafe;</p>
+<p>dates normalize deterministically;</p>
+<ul><li>catalog loads and validates version/slot schema;</li><li>catalog rejects duplicate slot values, missing questions, and unknown</li><li>complete cataloged question returns <code>READY</code>;</li><li>missing required slot returns highest-impact <code>NEEDS_CLARIFICATION</code>;</li><li>choice labels, aliases, Vietnamese vehicle terms, units, ranges, yes/no, and</li><li>ambiguous values remain uncertain and do not fabricate slots;</li><li>max-round fallback preserves unknown facts rather than choosing a value.</li></ul>
+<p>API:</p>
+<ul><li>missing slot returns <code>needs_clarification</code> without queue admission;</li><li>missing slot does not consume final-answer quota;</li><li>complete request enters RAG exactly once;</li><li>duplicate idempotency for a clarification returns the same clarification;</li><li>follow-up answer completes pending state and admits one resolved query;</li><li>cancel and new-question override terminate the pending state;</li><li>provider breaker open does not block deterministic clarification;</li><li>final-answer provider breaker still blocks ready branch safely.</li></ul>
+<p>Repository/migration:</p>
+<ul><li>create pending is owner-scoped;</li><li>one pending clarification per conversation;</li><li>user A cannot read, answer, cancel, or complete user B&#x27;s clarification;</li><li>two concurrent replies cannot complete/admit the same clarification twice;</li><li>expiry changes stale pending rows to <code>expired</code>;</li><li>slot sources remain encrypted and provenance-linked;</li><li>migration can apply cleanly and reapply idempotently on Docker PostgreSQL.</li></ul>
+<p>Classifier, when enabled:</p>
+<p>degrade to generic clarification or uncertain behavior;</p>
+<ul><li>called only after deterministic/local stages are uncertain;</li><li>never called for exact choices, simple slot replies, aliases, or regex values;</li><li>at most one classifier call per message;</li><li>malformed output, timeout, quota exhaustion, unknown slot, and low confidence</li><li>classifier cache key separates users/conversation state/catalog versions.</li></ul>
+<p>Observability:</p>
+<ul><li>safe counters include only allowlisted names;</li><li>metrics omit raw text and identifiers;</li><li>GA4 events are sanitized and optional.</li></ul>
+<p>Regression:</p>
+<ul><li>existing BE-11 history tests still pass;</li><li>existing BE-14 memory tests still pass;</li><li>full production suite passes.</li></ul>
+<h2 id="17-debug-checklist">17. Debug checklist</h2>
+<p>When BE-15 fails, inspect in this order:</p>
+<p>1. Did <code>/v1/ask</code> append the user message and preserve owner scope? 2. Did active pending state take precedence over standalone classification? 3. Did deterministic slot extraction run before local similarity/classifier? 4. Did the gate return before final-answer quota and queue admission? 5. Did duplicate idempotency reuse the same clarification/request outcome? 6. Did a follow-up answer CAS the pending version before final admission? 7. Did final admission mark clarification completed only after queue success? 8. Did metrics/logs stay content-free?</p>
+<h2 id="18-rollback">18. Rollback</h2>
+<p>Add <code>TRAFFIC_RAG_CLARIFICATION_ENABLED=false</code>.</p>
+<p>Rollback behavior:</p>
+<p>ask behavior;</p>
+<ul><li>route in-scope messages through existing backend-owned context path;</li><li>do not reinterpret pending clarification rows as legal answers;</li><li>mark active pending rows <code>cancelled</code> or leave them read-only for audit;</li><li>keep frontend compatible by treating missing <code>needs_clarification</code> as normal</li><li>keep BE-14 memory context and BE-14C trust lifecycle unchanged.</li></ul>
+<h2 id="19-definition-of-done">19. Definition of done</h2>
+<p>classifier disabled by default.</p>
+<ul><li>Plan reviewed against the security hardening BE-15 section.</li><li>BE-15A implemented with deterministic local gate and tests.</li><li>BE-15B migration/repository implemented and Docker PostgreSQL gate passed.</li><li>Optional BE-15C either implemented and tested or explicitly deferred with</li><li>Full suite passes.</li><li>Closeout report created and generated HTML rebuilt.</li><li>Commit includes tests, migration, docs, and rollback notes.</li></ul>
+</article></main>
+  </div>
+</body>
+</html>

@@ -259,6 +259,7 @@ def build_app(
     history: FakeHistory,
     memory_repository: FakeMemoryRepository | None = None,
     analytics: FakeAnalytics | None = None,
+    clarification_repository=None,
 ):
     config = ProductionConfig(
         sqlite_path=tmp_path / "runtime.sqlite3",
@@ -298,6 +299,7 @@ def build_app(
             test_secret=JWT_SECRET,
         ),
         chat_history=history,
+        clarification_repository=clarification_repository,
         memory_repository=memory_repository,
         analytics=analytics,
         content_cipher=ContentCipher(key=b"k" * 32, key_version=1),

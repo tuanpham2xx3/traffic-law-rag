@@ -1,0 +1,90 @@
+version: "be15-intake-v1"
+intents:
+  speeding_penalty:
+    description: "Penalty questions where speed excess and vehicle type materially change the answer."
+    examples:
+      - "vượt quá tốc độ bị phạt bao nhiêu"
+      - "chạy quá tốc độ 15 km/h"
+      - "xe máy vượt tốc độ"
+      - "ô tô chạy quá tốc độ"
+    required_slots:
+      - vehicle_type
+      - excess_speed_range
+    slot_order:
+      - vehicle_type
+      - excess_speed_range
+    slots:
+      vehicle_type:
+        question: "Bạn đang điều khiển loại phương tiện nào?"
+        unknown_allowed: false
+        choices:
+          - value: motorcycle
+            label: "Xe máy"
+            aliases: ["xe máy", "mô tô", "moto", "motorbike", "motorcycle"]
+          - value: car
+            label: "Ô tô"
+            aliases: ["ô tô", "oto", "xe hơi", "car"]
+          - value: other
+            label: "Phương tiện khác"
+            aliases: ["khác", "phương tiện khác"]
+      excess_speed_range:
+        question: "Bạn vượt quá tốc độ cho phép khoảng bao nhiêu km/h?"
+        unknown_allowed: true
+        choices:
+          - value: under_5
+            label: "Dưới 5 km/h"
+            aliases: ["dưới 5", "<5", "duoi 5"]
+          - value: from_5_to_10
+            label: "Từ 5 đến dưới 10 km/h"
+            aliases: ["5-10", "5 đến 10", "từ 5 đến 10"]
+          - value: from_10_to_20
+            label: "Từ 10 đến 20 km/h"
+            aliases: ["10-20", "10 đến 20", "15 km/h", "15km/h"]
+          - value: over_20
+            label: "Trên 20 km/h"
+            aliases: ["trên 20", ">20", "qua 20"]
+          - value: unknown
+            label: "Tôi không biết"
+            aliases: ["không biết", "khong biet", "unknown"]
+  alcohol_penalty:
+    description: "Alcohol violation penalty questions."
+    examples:
+      - "nồng độ cồn bị phạt bao nhiêu"
+      - "thổi nồng độ cồn xe máy"
+      - "uống rượu lái ô tô"
+    required_slots:
+      - vehicle_type
+      - measurement_type
+      - alcohol_level
+    slot_order:
+      - vehicle_type
+      - measurement_type
+      - alcohol_level
+    slots:
+      vehicle_type:
+        question: "Bạn đang điều khiển loại phương tiện nào?"
+        unknown_allowed: false
+        choices:
+          - value: motorcycle
+            label: "Xe máy"
+            aliases: ["xe máy", "mô tô", "moto"]
+          - value: car
+            label: "Ô tô"
+            aliases: ["ô tô", "oto", "xe hơi"]
+      measurement_type:
+        question: "Kết quả nồng độ cồn được đo bằng khí thở hay máu?"
+        unknown_allowed: true
+        choices:
+          - value: breath
+            label: "Khí thở"
+            aliases: ["khí thở", "hơi thở", "mg/l"]
+          - value: blood
+            label: "Máu"
+            aliases: ["máu", "mg/100ml"]
+          - value: unknown
+            label: "Tôi không biết"
+            aliases: ["không biết", "unknown"]
+      alcohol_level:
+        question: "Mức nồng độ cồn là bao nhiêu?"
+        unknown_allowed: true
+        type: bounded_measurement
