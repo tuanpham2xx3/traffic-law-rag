@@ -207,3 +207,7 @@ BE-12B:
 - GA4 payload validator rejects forbidden keys and free text.
 - Feedback analytics fires only after backend feedback success.
 - Chat and feedback still work when GA4 is blocked or throws.
+- Production activation browser smoke is available as
+  `npm run test:e2e:analytics` from `frontend/` when the deployed or local
+  bundle was built with `VITE_GA4_ENABLED=true` and a real
+  `VITE_GA4_MEASUREMENT_ID`.

@@ -39,6 +39,35 @@ Required evidence:
 - `frontend/dist` does not contain provider keys, backend secrets, JWTs, or raw
   test prompts.
 
+Optional browser smoke against a local or deployed frontend bundle:
+
+```bash
+npm run test:e2e:analytics
+```
+
+For a local activation rehearsal, start the frontend with the public GA4 build
+variables first:
+
+```bash
+VITE_GA4_ENABLED=true VITE_GA4_MEASUREMENT_ID=G-... npm run dev -- --host 127.0.0.1
+E2E_BASE_URL=http://127.0.0.1:5173/ npm run test:e2e:analytics
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:VITE_GA4_ENABLED='true'
+$env:VITE_GA4_MEASUREMENT_ID='G-...'
+npm run dev -- --host 127.0.0.1
+```
+
+Then, in another shell:
+
+```powershell
+$env:E2E_BASE_URL='http://127.0.0.1:5173/'
+npm run test:e2e:analytics
+```
+
 ## Deployment activation steps
 
 1. Keep the current production build with GA4 disabled as the rollback target.
