@@ -78,3 +78,24 @@ TRAFFIC_RAG_BE11_TURNSTILE_TOKEN='...' \
 
 The smoke verifies that user A can create/read chat history from a second
 client and that user B receives `404` for user A's conversation.
+
+## BE-12A product analytics rollout
+
+After BE-11 history smoke passes, run the BE-12A smoke with two different
+short-lived Supabase user JWTs and a Cloudflare Access JWT for the ops host.
+If the BE-12A user/session variables are empty, the smoke falls back to the
+BE-11 user/session variables so the same short-lived deploy credentials can be
+reused.
+
+```bash
+TRAFFIC_RAG_BE12A_USER_A_JWT='...' \
+TRAFFIC_RAG_BE12A_USER_B_JWT='...' \
+TRAFFIC_RAG_BE12A_TURNSTILE_TOKEN='...' \
+TRAFFIC_RAG_BE12A_OPS_ACCESS_JWT='...' \
+/home/daytona/traffic-rag/app/current/deploy/daytona/be12a-product-smoke.sh
+```
+
+The smoke verifies a completed ask exposes an assistant message ID, user A can
+submit message-scoped feedback, user B cannot submit feedback for user A's
+message, `/ops/reports/summary` records at least one new usage row and feedback
+row, and the ops summary does not leak the smoke prompt.
