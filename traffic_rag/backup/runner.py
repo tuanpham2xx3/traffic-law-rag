@@ -119,6 +119,98 @@ def write_success_health(
     )
 
 
+def upload_backup_to_s3(
+    *,
+    backup_dir: Path,
+    manifest: BackupManifest,
+    bucket: str,
+    endpoint_url: str,
+    aws_access_key_id: str,
+    aws_secret_access_key: str,
+    region_name: str = "auto",
+    client: object | None = None,
+) -> tuple[str, ...]:
+    """Upload encrypted backup artifacts to a private S3-compatible bucket.
+
+    The returned values are object keys only. Credentials and endpoint values
+    are never included in manifests, health payloads, or command output.
+    """
+
+    if not bucket or not endpoint_url or not aws_access_key_id or not aws_secret_access_key:
+        raise ValueError("missing R2 backup upload configuration")
+    if client is None:
+        try:
+            import boto3
+            from botocore.config import Config
+        except ImportError as error:
+            raise RuntimeError("missing dependency: install boto3 to upload BE-13 backups to R2") from error
+        client = boto3.client(
+            "s3",
+            endpoint_url=endpoint_url,
+            aws_access_key_id=aws_access_key_id,
+            aws_secret_access_key=aws_secret_access_key,
+            region_name=region_name or "auto",
+            config=Config(signature_version="s3v4"),
+        )
+
+    keys: list[str] = []
+    prefix = manifest.r2_prefix.strip("/")
+    for artifact in manifest.artifacts:
+        key = f"{prefix}/{artifact.name}"
+        client.upload_file(str(backup_dir / artifact.name), bucket, key)
+        keys.append(key)
+
+    manifest_key = f"{prefix}/manifest.json"
+    client.upload_file(str(backup_dir / "manifest.json"), bucket, manifest_key)
+    keys.append(manifest_key)
+
+    latest_key = f"{_root_prefix(prefix)}/latest/manifest.json"
+    client.upload_file(str(backup_dir / "manifest.json"), bucket, latest_key)
+    keys.append(latest_key)
+    return tuple(keys)
+
+
+def download_backup_from_s3(
+    *,
+    output_dir: Path,
+    bucket: str,
+    endpoint_url: str,
+    aws_access_key_id: str,
+    aws_secret_access_key: str,
+    region_name: str = "auto",
+    prefix: str = "supabase-backups/latest",
+    client: object | None = None,
+) -> BackupManifest:
+    """Download the latest/versioned encrypted backup from private R2/S3."""
+
+    if not bucket or not endpoint_url or not aws_access_key_id or not aws_secret_access_key:
+        raise ValueError("missing R2 backup download configuration")
+    if client is None:
+        try:
+            import boto3
+            from botocore.config import Config
+        except ImportError as error:
+            raise RuntimeError("missing dependency: install boto3 to download BE-13 backups from R2") from error
+        client = boto3.client(
+            "s3",
+            endpoint_url=endpoint_url,
+            aws_access_key_id=aws_access_key_id,
+            aws_secret_access_key=aws_secret_access_key,
+            region_name=region_name or "auto",
+            config=Config(signature_version="s3v4"),
+        )
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = output_dir / "manifest.json"
+    client.download_file(bucket, f"{prefix.strip('/')}/manifest.json", str(manifest_path))
+    manifest = load_backup_manifest(manifest_path)
+    artifact_prefix = manifest.r2_prefix.strip("/")
+    for artifact in manifest.artifacts:
+        client.download_file(bucket, f"{artifact_prefix}/{artifact.name}", str(output_dir / artifact.name))
+    verify_artifact_files(manifest, output_dir)
+    return manifest
+
+
 def copy_backup_to_r2_like_dir(*, backup_dir: Path, r2_root: Path, manifest: BackupManifest) -> Path:
     """Test/local adapter mirroring S3 object layout without requiring R2 credentials."""
 
@@ -158,3 +250,8 @@ def write_restore_evidence(path: Path, *, manifest: BackupManifest, restore_dir:
 
 def _aad(backup_id: str, kind: str) -> bytes:
     return f"traffic-rag:be13:{backup_id}:{kind}".encode("utf-8")
+
+
+def _root_prefix(prefix: str) -> str:
+    first = prefix.strip("/").split("/", 1)[0]
+    return first or "supabase-backups"

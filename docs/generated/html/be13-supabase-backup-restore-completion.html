@@ -97,17 +97,22 @@ blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--ac
 <p>Date: 2026-06-30</p>
 <p>Status: implemented and locally verified; production credential/R2 run remains owner-operated.</p>
 <h2 id="delivered">Delivered</h2>
-<p><code>tools/ops/supabase_restore_drill.py</code>, and <code>tools/ops/backup_health_check.py</code>.</p>
+<p><code>tools/ops/supabase_fetch_backup.py</code>, <code>tools/ops/supabase_restore_drill.py</code>, and <code>tools/ops/backup_health_check.py</code>.</p>
 <p><code>deploy/daytona/preflight.sh</code>.</p>
 <p>retention, private R2 prefix, and the base64 AES-GCM key.</p>
 <p>alerts without DB URLs, SQL content, tokens, or keys.</p>
-<ul><li>Encrypted backup core in <code>traffic_rag/backup/</code>.</li><li>Ops tools in <code>tools/ops/supabase_backup.py</code>,</li><li>Daytona/deploy wrappers in <code>deploy/backup/</code> and backup health gating in</li><li>Production config/env examples for backup freshness, restore-drill freshness,</li><li>Protected <code>/ops/metrics</code> backup health payload and stale/missing backup</li></ul>
+<p>uploaded to a versioned prefix, <code>supabase-backups/latest/manifest.json</code> is updated last, and restore drill can fetch latest backup evidence from R2 before decrypting locally.</p>
+<ul><li>Encrypted backup core in <code>traffic_rag/backup/</code>.</li><li>Ops tools in <code>tools/ops/supabase_backup.py</code>,</li><li>Daytona/deploy wrappers in <code>deploy/backup/</code> and backup health gating in</li><li>Production config/env examples for backup freshness, restore-drill freshness,</li><li>Protected <code>/ops/metrics</code> backup health payload and stale/missing backup</li><li>Private R2 upload/download support for BE-13D: encrypted artifacts are</li></ul>
 <h2 id="verification">Verification</h2>
-<ul><li><code>py -3 -m compileall -q traffic_rag tools</code></li><li><code>py -3 -m pytest -q tests/production/test_backup_manifest.py tests/production/test_backup_restore_drill.py tests/production/test_backup_health.py tests/production/test_production_config.py tests/production/test_p10_15_monitoring.py</code></li><li><code>py -3 -m pytest -q tests/production</code></li></ul>
-<p>Additional full-suite, docs build, and Docker restore-drill results are recorded in the BE-13 commit handoff.</p>
+<p><code>53 passed</code>.</p>
+<p><code>233 passed</code>.</p>
+<p><code>py -3 -m compileall -q traffic_rag tools tests</code>.</p>
+<p><code>tools.ops.supabase_backup</code> encrypted <code>roles/schema/data</code>, round-tripped versioned artifacts through a fake S3/R2 client, restored them with <code>tools.ops.supabase_restore_drill</code>, and <code>tools.ops.backup_health_check</code> returned <code>ok: true</code>.</p>
+<ul><li>Focused BE-13/config/ops metrics after R2 upload/fetch hardening:</li><li>Production suite:</li><li>Compile gate:</li><li>Local deterministic backup/restore/health smoke:</li></ul>
+<p>Full-suite and docs-build results are recorded in the final handoff/commit.</p>
 <h2 id="production-handoff">Production handoff</h2>
 <p>Before enabling the gate on Daytona:</p>
-<p>1. Put real values only in <code>/home/daytona/traffic-rag/secrets/production.env</code>. 2. Generate <code>TRAFFIC_RAG_BACKUP_ENCRYPTION_KEY</code> as base64 for exactly 32 random bytes. 3. Run <code>deploy/backup/supabase-backup.sh</code>. 4. Run <code>deploy/backup/supabase-restore-drill.sh</code>. 5. Run <code>python -m tools.ops.backup_health_check --env-file /home/daytona/traffic-rag/secrets/production.env</code>. 6. Set <code>TRAFFIC_RAG_BACKUP_ENABLED=true</code> only after the first backup and restore drill are fresh.</p>
+<p>1. Put real values only in <code>/home/daytona/traffic-rag/secrets/production.env</code>. 2. Generate <code>TRAFFIC_RAG_BACKUP_ENCRYPTION_KEY</code> as base64 for exactly 32 random bytes; keep it only in the Daytona secret env. 3. Run <code>deploy/backup/supabase-backup.sh</code>. 4. Keep <code>TRAFFIC_RAG_RESTORE_FROM_R2=true</code>, then run <code>deploy/backup/supabase-restore-drill.sh</code>. 5. Run <code>python -m tools.ops.backup_health_check --env-file /home/daytona/traffic-rag/secrets/production.env</code>. 6. Set <code>TRAFFIC_RAG_BACKUP_ENABLED=true</code> only after the first backup and restore drill are fresh.</p>
 <p>Rollback is operational only: disable the schedule/preflight gate, keep existing encrypted backup artifacts, and rotate any exposed backup credential.</p>
 </article></main>
   </div>

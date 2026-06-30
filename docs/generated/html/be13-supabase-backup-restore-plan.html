@@ -99,7 +99,7 @@ blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--ac
 <p>Owner: backend / operations.</p>
 <p>Implementation note, 2026-06-30:</p>
 <p><code>deploy/backup/</code>.</p>
-<p>a 32-byte base64 <code>TRAFFIC_RAG_BACKUP_ENCRYPTION_KEY</code>; the original plan&#x27;s <code>age</code> option remains a future deploy hardening alternative, not the current code path.</p>
+<p>a 32-byte base64 <code>TRAFFIC_RAG_BACKUP_ENCRYPTION_KEY</code>; the original plan&#x27;s <code>age</code> option remains a future deploy hardening alternative. The implemented shell wrappers call the Python ops tools and currently use the AES-GCM path.</p>
 <p><code>TRAFFIC_RAG_BACKUP_ENABLED=true</code>.</p>
 <p>needs to run the first managed Supabase/R2 backup on Daytona.</p>
 <ul><li>Local implementation shipped in <code>traffic_rag/backup/</code>, <code>tools/ops/</code>, and</li><li>The checked-in local/drill path uses deterministic gzip plus AES-256-GCM with</li><li>Production preflight enforces backup health only when</li><li>Live R2/Supabase credentials are intentionally not committed; owner still</li></ul>
