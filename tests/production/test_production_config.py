@@ -36,6 +36,12 @@ def test_production_config_defaults_are_locked() -> None:
     assert config.clarification_enabled is True
     assert config.clarification_max_rounds == 3
     assert config.clarification_classifier_enabled is False
+    assert config.backup_enabled is False
+    assert config.backup_r2_bucket == "traffic-rag-private"
+    assert config.backup_r2_prefix == "supabase-backups"
+    assert config.backup_health_path == Path("/home/daytona/traffic-rag/state/backup-health.json")
+    assert config.backup_max_age_seconds == 129600
+    assert config.restore_drill_max_age_seconds == 691200
 
 
 @pytest.mark.parametrize(
@@ -47,6 +53,9 @@ def test_production_config_defaults_are_locked() -> None:
         ("TRAFFIC_RAG_MEMORY_REBUILD_JOB_LIMIT_PER_USER", "101"),
         ("TRAFFIC_RAG_MEMORY_CHECKPOINT_KEEP_COUNT", "0"),
         ("TRAFFIC_RAG_MEMORY_CHECKPOINT_MAX_AGE_DAYS", "366"),
+        ("TRAFFIC_RAG_BACKUP_MAX_AGE_SECONDS", "3599"),
+        ("TRAFFIC_RAG_RESTORE_DRILL_MAX_AGE_SECONDS", "86399"),
+        ("TRAFFIC_RAG_BACKUP_RETENTION_DAILY", "0"),
     ],
 )
 def test_be14c_memory_config_rejects_values_outside_safe_bounds(name: str, value: str) -> None:
@@ -66,6 +75,32 @@ def test_be14c_memory_config_parses_rollback_flags() -> None:
     assert config.memory_context_enabled is False
     assert config.memory_rebuild_enabled is False
     assert config.clarification_enabled is False
+
+
+def test_be13_backup_config_parses_paths_and_private_r2_contract(tmp_path: Path) -> None:
+    config = load_production_config(
+        {
+            "TRAFFIC_RAG_ROOT": str(tmp_path),
+            "TRAFFIC_RAG_BACKUP_ENABLED": "true",
+            "TRAFFIC_RAG_BACKUP_R2_BUCKET": "traffic-rag-private",
+            "TRAFFIC_RAG_BACKUP_R2_PREFIX": "supabase-backups/nightly",
+            "TRAFFIC_RAG_BACKUP_HEALTH_PATH": str(tmp_path / "state" / "be13-health.json"),
+        }
+    )
+
+    assert config.backup_enabled is True
+    assert config.backup_health_path == tmp_path / "state" / "be13-health.json"
+    assert config.backup_r2_prefix == "supabase-backups/nightly"
+
+
+def test_be13_backup_config_rejects_public_bucket_when_enabled() -> None:
+    with pytest.raises(ConfigError, match="private traffic-rag bucket"):
+        load_production_config(
+            {
+                "TRAFFIC_RAG_BACKUP_ENABLED": "true",
+                "TRAFFIC_RAG_BACKUP_R2_BUCKET": "public-bucket",
+            }
+        )
 
 
 def test_production_config_rejects_secret_like_public_env() -> None:

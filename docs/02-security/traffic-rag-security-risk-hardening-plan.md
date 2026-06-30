@@ -2285,6 +2285,14 @@ Rollback:
 Priority: P0
 Dependencies: BE-11, BE-12, BE-14, BE-15
 
+Status 2026-06-30:
+
+- **BE-13 implemented and locally verified:** encrypted logical backup,
+  restore drill tooling, safe manifest/evidence, protected backup health
+  metrics, Daytona preflight gate, env examples, and runbooks are implemented.
+  See `docs/07-production/be13-supabase-backup-restore-plan.md` and
+  `docs/07-production/be13-supabase-backup-restore-completion.md`.
+
 Decision:
 
 - Supabase Free does not provide managed automatic daily backups. Use scheduled
@@ -2323,8 +2331,13 @@ Implementation:
 Files:
 
 - `deploy/backup/supabase-backup.sh` (new)
+- `deploy/backup/supabase-backup-loop.sh` (new)
 - `deploy/backup/supabase-restore-drill.sh` (new)
 - `deploy/backup/README.md` (new)
+- `tools/ops/supabase_backup.py` (new)
+- `tools/ops/supabase_restore_drill.py` (new)
+- `tools/ops/backup_health_check.py` (new)
+- `traffic_rag/backup/` (new)
 - `deploy/r2/README.md`
 - `deploy/daytona/supervisord.conf`
 - `deploy/daytona/preflight.sh`

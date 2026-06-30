@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BE-13 Supabase Backup and Restore Drill Plan</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be13-supabase-backup-restore-completion.html">BE-13 Supabase Backup and Restore Drill Completion</a><a class="nav-link" href="be13-supabase-backup-restore-plan.html" style="background:#fff;font-weight:700">BE-13 Supabase Backup and Restore Drill Plan</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="be15-clarification-gate-completion.html">BE-15 Clarification Gate Completion Report</a><a class="nav-link" href="be15-clarification-gate-plan.html">BE-15 — Pre-RAG Clarification Gate Plan</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>BE-13 Supabase Backup and Restore Drill Plan</h1>
+      <p class="meta">Source: <code>07-production/be13-supabase-backup-restore-plan.md</code> - Group: Production</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="be-13-supabase-backup-and-restore-drill-plan">BE-13 Supabase Backup and Restore Drill Plan</h1>
+<p>Date: 2026-06-30</p>
+<p>Status: implemented locally and committed pending production credential run.</p>
+<p>Owner: backend / operations.</p>
+<p>Implementation note, 2026-06-30:</p>
+<p><code>deploy/backup/</code>.</p>
+<p>a 32-byte base64 <code>TRAFFIC_RAG_BACKUP_ENCRYPTION_KEY</code>; the original plan&#x27;s <code>age</code> option remains a future deploy hardening alternative, not the current code path.</p>
+<p><code>TRAFFIC_RAG_BACKUP_ENABLED=true</code>.</p>
+<p>needs to run the first managed Supabase/R2 backup on Daytona.</p>
+<ul><li>Local implementation shipped in <code>traffic_rag/backup/</code>, <code>tools/ops/</code>, and</li><li>The checked-in local/drill path uses deterministic gzip plus AES-256-GCM with</li><li>Production preflight enforces backup health only when</li><li>Live R2/Supabase credentials are intentionally not committed; owner still</li></ul>
+<h2 id="goal">Goal</h2>
+<p>BE-13 makes the Supabase product database recoverable without trusting the Supabase project as the only copy. The release is complete only when an encrypted off-site backup is produced automatically, uploaded to private Cloudflare R2, verified by manifest checksums, restored into an isolated target, and surfaced through safe production health signals.</p>
+<p>This task is intentionally operational. A script that uploads a dump is not enough; the system must prove that the dump can restore the BE-11, BE-12, BE-14, and BE-15 data model.</p>
+<h2 id="scope">Scope</h2>
+<p>In scope:</p>
+<ul><li>logical Supabase database backup for roles, schema, and data;</li><li>compression, authenticated encryption, checksums, and a safe manifest;</li><li>R2 upload to a private, versioned backup prefix;</li><li>idempotent daily execution and duplicate-run protection;</li><li>weekly restore drill into an isolated PostgreSQL/Supabase-compatible target;</li><li>retention pruning plan for <code>7 daily / 4 weekly / 6 monthly</code>;</li><li>safe backup-health metrics and production preflight gates;</li><li>local deterministic tests with fake dump/encryption/R2 clients;</li><li>live runbook for Daytona plus owner-provided credentials.</li></ul>
+<p>Out of scope:</p>
+<ul><li>storing live credentials in git;</li><li>backing up raw Supabase Storage object bytes unless Storage is introduced;</li><li>replacing Supabase dashboard backups or point-in-time recovery;</li><li>restoring into production automatically;</li><li>keeping decrypted dumps after the job exits.</li></ul>
+<h2 id="current-repo-surface">Current repo surface</h2>
+<p>Existing assets:</p>
+<p>restore smoke.</p>
+<p>S3-compatible API.</p>
+<p><code>config/production.daytona.env.example</code>, and <code>deploy/daytona/production.env.example</code> already define R2 bucket, endpoint, and AWS-compatible credentials.</p>
+<p>validates release/corpus shape.</p>
+<p>concepts and should be extended rather than bypassed.</p>
+<p>must create Supabase-compatible roles such as <code>anon</code>, <code>authenticated</code>, and <code>service_role</code>; the restore drill should reuse that lesson.</p>
+<ul><li><code>deploy/r2/README.md</code> documents the private R2 corpus release layout and</li><li><code>tools/ops/test_r2_backup.py</code> proves the project already uses R2 through the</li><li><code>config/r2.test.env.example</code>, <code>deploy/r2/r2.test.env.example</code>,</li><li><code>deploy/daytona/preflight.sh</code> already calls <code>traffic_rag.deploy_check</code> and</li><li><code>traffic_rag/monitoring/__init__.py</code> already owns safe production health</li><li>BE-14 and BE-15 Docker gates already proved the local PostgreSQL bootstrap</li></ul>
+<p>Missing BE-13 assets:</p>
+<ul><li><code>deploy/backup/supabase-backup.sh</code></li><li><code>deploy/backup/supabase-restore-drill.sh</code></li><li><code>deploy/backup/README.md</code></li><li>backup manifest model/parser</li><li>backup health helper and tests</li><li>Daytona schedule entry</li><li>preflight gate for fresh verified backup / restore drill evidence</li><li>production-safe example env entries for backup-specific credentials</li><li><code>tests/production/test_backup_manifest.py</code></li></ul>
+<h2 id="external-facts-checked">External facts checked</h2>
+<p>separate backup/restore flows for CLI and dashboard backups.</p>
+<p>not Storage API object bytes.</p>
+<p>use <code>SUPABASE_DB_PASSWORD</code> for non-interactive runs.</p>
+<p><code>https://&lt;ACCOUNT_ID&gt;.r2.cloudflarestorage.com</code>; lifecycle rules are available for object management, but BE-13 should still compute retention explicitly so restore drill evidence controls deletion.</p>
+<ul><li>Supabase documents <code>supabase db dump</code> as the logical backup path and describes</li><li>Supabase&#x27;s database docs state database backups cover the database itself and</li><li>Supabase CLI commands such as <code>db dump</code> may require a linked project and can</li><li>Cloudflare R2 exposes an S3-compatible API endpoint at</li></ul>
+<p>References:</p>
+<ul><li>&lt;https://supabase.com/docs/guides/platform/backups&gt;</li><li>&lt;https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore&gt;</li><li>&lt;https://supabase.com/docs/reference/cli/introduction&gt;</li><li>&lt;https://supabase.com/docs/guides/database/overview&gt;</li><li>&lt;https://developers.cloudflare.com/r2/api/s3/api/&gt;</li><li>&lt;https://developers.cloudflare.com/r2/buckets/object-lifecycles/&gt;</li></ul>
+<h2 id="required-design">Required design</h2>
+<h3 id="backup-identity">Backup identity</h3>
+<p>Each backup run receives a stable, non-secret identity:</p>
+<pre><code>supabase-backups/YYYY/MM/DD/&lt;UTC timestamp&gt;-&lt;safe release id&gt;/</code></pre>
+<p>Example:</p>
+<pre><code>supabase-backups/2026/06/30/20260630T153012Z-release-40573a8/</code></pre>
+<p>The identity must not contain:</p>
+<ul><li>project reference;</li><li>database host;</li><li>user ID;</li><li>email;</li><li>DB password;</li><li>Supabase service role key;</li><li>R2 access key;</li><li>encryption key;</li><li>raw chat text.</li></ul>
+<h3 id="dump-files">Dump files</h3>
+<p>The backup job should create three logical dump streams:</p>
+<pre><code>roles.sql
+schema.sql
+data.sql</code></pre>
+<p>Preferred Supabase CLI shape:</p>
+<pre><code>supabase db dump --role-only --file &quot;$WORK/roles.sql&quot;
+supabase db dump --schema-only --file &quot;$WORK/schema.sql&quot;
+supabase db dump --data-only --file &quot;$WORK/data.sql&quot;</code></pre>
+<p>If Supabase CLI behavior changes, the wrapper may fall back to a documented <code>pg_dump</code> equivalent, but the output contract remains the same: roles, schema, and data are separately restorable and separately checksummed.</p>
+<h3 id="compression-and-encryption">Compression and encryption</h3>
+<p>Required per dump:</p>
+<p>1. write plaintext to a <code>mktemp</code> directory with <code>umask 077</code>; 2. gzip or zstd compress; 3. encrypt with an authenticated cipher; 4. checksum only the encrypted artifact; 5. delete plaintext and unencrypted compressed artifacts before upload returns.</p>
+<p>Recommended first implementation:</p>
+<pre><code>roles.sql.gz.age
+schema.sql.gz.age
+data.sql.gz.age</code></pre>
+<p>Use <code>age</code> recipient encryption if available because it keeps the decryption private key out of the backup job. If <code>age</code> is unavailable in the deployment target, use <code>openssl enc -aes-256-gcm</code> only with a versioned key file stored in Daytona secrets and test the decrypt path in restore drill.</p>
+<p>The manifest records <code>encryption.mode</code>, not the secret.</p>
+<h3 id="manifest-schema">Manifest schema</h3>
+<p>Write <code>manifest.json</code> next to encrypted artifacts and upload it last.</p>
+<p>Required fields:</p>
+<pre><code>{
+  &quot;schema_version&quot;: &quot;traffic-rag-supabase-backup-v1&quot;,
+  &quot;backup_id&quot;: &quot;20260630T153012Z-release-40573a8&quot;,
+  &quot;created_at&quot;: &quot;2026-06-30T15:30:12Z&quot;,
+  &quot;source&quot;: {
+    &quot;kind&quot;: &quot;supabase&quot;,
+    &quot;release_id&quot;: &quot;40573a8&quot;,
+    &quot;database_major&quot;: &quot;15&quot;,
+    &quot;migration_versions&quot;: [&quot;001&quot;, &quot;002&quot;, &quot;003&quot;, &quot;004&quot;, &quot;005&quot;, &quot;006&quot;]
+  },
+  &quot;encryption&quot;: {
+    &quot;mode&quot;: &quot;age&quot;,
+    &quot;recipient_fingerprint&quot;: &quot;safe-nonsecret-fingerprint-or-key-label&quot;
+  },
+  &quot;files&quot;: [
+    {
+      &quot;name&quot;: &quot;roles.sql.gz.age&quot;,
+      &quot;kind&quot;: &quot;roles&quot;,
+      &quot;sha256&quot;: &quot;&lt;sha256 of encrypted bytes&gt;&quot;,
+      &quot;bytes&quot;: 1234
+    }
+  ],
+  &quot;verification&quot;: {
+    &quot;integrity_verified&quot;: true,
+    &quot;restore_drill_status&quot;: &quot;not_run&quot;,
+    &quot;restore_drill_at&quot;: null
+  },
+  &quot;tool_versions&quot;: {
+    &quot;supabase_cli&quot;: &quot;...&quot;,
+    &quot;pg_dump&quot;: &quot;...&quot;,
+    &quot;backup_script&quot;: &quot;be13-v1&quot;
+  }
+}</code></pre>
+<p>Manifest rules:</p>
+<ul><li>no secrets;</li><li>no raw row content;</li><li>no chat/user content;</li><li>no full DB URL;</li><li>all uploaded encrypted files must appear in <code>files</code>;</li><li>all <code>sha256</code> values are lowercase hex and exactly 64 characters;</li><li><code>manifest.json</code> itself may be public within ops logs only after secret scan.</li></ul>
+<h3 id="r2-layout">R2 layout</h3>
+<p>Use the same private bucket as corpus backups, but separate database objects:</p>
+<pre><code>supabase-backups/YYYY/MM/DD/&lt;backup-id&gt;/manifest.json
+supabase-backups/YYYY/MM/DD/&lt;backup-id&gt;/roles.sql.gz.age
+supabase-backups/YYYY/MM/DD/&lt;backup-id&gt;/schema.sql.gz.age
+supabase-backups/YYYY/MM/DD/&lt;backup-id&gt;/data.sql.gz.age
+supabase-backups/latest/manifest.json
+supabase-backups/restore-drills/&lt;drill-id&gt;.json</code></pre>
+<p>Upload order:</p>
+<p>1. encrypted dump files; 2. per-file checksum verification after upload if the client can re-read object bytes or metadata; 3. immutable run manifest; 4. <code>latest/manifest.json</code> pointer only after the run manifest is valid.</p>
+<h3 id="credential-boundary">Credential boundary</h3>
+<p>Required Daytona secrets:</p>
+<pre><code>TRAFFIC_RAG_SUPABASE_DB_URL
+SUPABASE_DB_PASSWORD
+TRAFFIC_RAG_BACKUP_R2_BUCKET
+TRAFFIC_RAG_BACKUP_R2_ENDPOINT_URL
+TRAFFIC_RAG_BACKUP_AWS_ACCESS_KEY_ID
+TRAFFIC_RAG_BACKUP_AWS_SECRET_ACCESS_KEY
+TRAFFIC_RAG_BACKUP_AWS_DEFAULT_REGION
+TRAFFIC_RAG_BACKUP_R2_PREFIX
+TRAFFIC_RAG_BACKUP_AGE_RECIPIENT
+TRAFFIC_RAG_RESTORE_AGE_IDENTITY_FILE</code></pre>
+<p>Optional destructive/pruning credential:</p>
+<pre><code>TRAFFIC_RAG_BACKUP_PRUNE_AWS_ACCESS_KEY_ID
+TRAFFIC_RAG_BACKUP_PRUNE_AWS_SECRET_ACCESS_KEY</code></pre>
+<p>Rules:</p>
+<p>permissions make that possible;</p>
+<p>run in an isolated environment and never print decrypted content;</p>
+<p>source URL or looks like the configured production project;</p>
+<ul><li>application runtime must not need backup credentials;</li><li>backup job must not need Supabase service-role key;</li><li>prune/delete credentials must be separate from write/list credentials if R2</li><li>restore drill may need the age identity or symmetric decrypt key, but it must</li><li>restore drill must reject a target DB URL that equals the production backup</li><li>logs show safe IDs and counts only.</li></ul>
+<h2 id="slice-plan">Slice plan</h2>
+<h3 id="be-13a-deterministic-local-backup-package">BE-13A — Deterministic local backup package</h3>
+<p>Deliver:</p>
+<p>verified backup.</p>
+<ul><li><code>traffic_rag/backup/manifest.py</code></li><li>dataclasses or typed dict validators for manifest v1;</li><li>checksum and size helpers;</li><li>safe secret scanner for manifest/log strings;</li><li>retention selection helper.</li><li><code>tests/production/test_backup_manifest.py</code></li><li>manifest accepts a complete valid backup;</li><li>rejects missing required files;</li><li>rejects invalid checksum/size/schema;</li><li>rejects secret-looking values;</li><li>retention keeps 7 daily, 4 weekly, 6 monthly and never prunes the newest</li></ul>
+<p>No credentials needed.</p>
+<h3 id="be-13b-backup-and-restore-scripts">BE-13B — Backup and restore scripts</h3>
+<p>Deliver:</p>
+<p><code>python</code>, and S3 client;</p>
+<p>count sanity, and representative owner-scoped queries;</p>
+<ul><li><code>deploy/backup/supabase-backup.sh</code></li><li>strict shell, <code>umask 077</code>, <code>mktemp</code>, cleanup trap;</li><li>preflight required commands: <code>supabase</code>, <code>gzip</code> or <code>zstd</code>, encryption tool,</li><li>dump roles/schema/data separately;</li><li>compress/encrypt/checksum;</li><li>upload to R2;</li><li>write and upload manifest last;</li><li>emit a local evidence JSON with safe fields only.</li><li><code>deploy/backup/supabase-restore-drill.sh</code></li><li>fetch selected/latest manifest;</li><li>download encrypted artifacts;</li><li>verify encrypted checksums before decrypt;</li><li>decrypt in isolated temp dir;</li><li>restore roles/schema/data into an isolated DB;</li><li>verify migration table, critical tables, RLS policies, foreign keys, row</li><li>write safe drill evidence;</li><li>destroy temp target.</li><li><code>deploy/backup/README.md</code></li><li>install prerequisites;</li><li>Daytona cron/supervisor contract;</li><li>manual backup command;</li><li>manual restore drill;</li><li>emergency restore checklist;</li><li>RPO/RTO measurement instructions.</li></ul>
+<p>Local tests should mock shell dependencies or run against temporary files, not real R2.</p>
+<h3 id="be-13c-daytona-scheduling-preflight-and-monitoring">BE-13C — Daytona scheduling, preflight, and monitoring</h3>
+<p>Deliver:</p>
+<p>long-running programs, but it is not a cron replacement; the backup runner should either use a small loop with jitter/lockfile or a Daytona-supported external scheduler.</p>
+<p>skip;</p>
+<p>drill is expected.</p>
+<p>restart does not erase <code>last_success_at</code> and <code>last_restore_drill_at</code>.</p>
+<ul><li>add a scheduler wrapper if Supervisor is used directly. Supervisor restarts</li><li>add backup env examples to:</li><li><code>config/production.daytona.env.example</code>;</li><li><code>deploy/daytona/production.env.example</code>.</li><li>extend <code>deploy/daytona/preflight.sh</code>:</li><li>if history is enabled, require backup config or explicit non-production</li><li>check backup evidence file permissions;</li><li>reject latest verified backup older than 36 hours;</li><li>reject latest restore drill older than 8 days after the first production</li><li>extend <code>traffic_rag/monitoring/__init__.py</code>:</li><li><code>backup_health(...)</code> safe status helper;</li><li>counters/status fields only: no paths with secrets, no DB URL, no R2 key.</li><li>persist a safe local status/evidence JSON under Daytona state so process</li><li>update promotion gate/evidence schema if needed.</li></ul>
+<h3 id="be-13d-live-credential-drill">BE-13D — Live credential drill</h3>
+<p>Deliver after owner supplies credentials:</p>
+<ul><li>first encrypted backup uploaded to private R2;</li><li>restore drill into isolated temporary PostgreSQL/Supabase-compatible DB;</li><li>evidence committed only as safe doc text or sanitized JSON sample;</li><li>measured RTO recorded;</li><li>confirmation that pausing/deleting Supabase does not delete R2 copy.</li></ul>
+<p>This slice may remain operationally pending if live credentials are unavailable, but code/test implementation should still be complete.</p>
+<h2 id="critical-data-to-verify-in-restore-drill">Critical data to verify in restore drill</h2>
+<p>The drill must prove the current production product model, not merely that Postgres accepts SQL.</p>
+<p>Minimum checks:</p>
+<p>bootstrap when using plain PostgreSQL;</p>
+<p>roles or local JWT/RLS equivalent;</p>
+<ul><li>migration versions <code>001</code> through latest are present;</li><li><code>auth.users</code> shape is restorable or represented by Supabase-compatible local</li><li>BE-11 history tables restore with conversations/messages and RLS policies;</li><li>BE-12 usage/feedback tables restore and aggregate queries run;</li><li>BE-14 memory tables restore active/disputed/rebuilt versions and rebuild jobs;</li><li>BE-15 pending clarification tables restore encrypted pending state;</li><li>foreign keys validate;</li><li>owner-scoped RPCs reject cross-user access when tested with authenticated</li><li>representative row counts match manifest/drill expectations;</li><li>encrypted columns remain encrypted at rest and are not printed.</li></ul>
+<h2 id="debug-checklist">Debug checklist</h2>
+<p>When backup fails:</p>
+<p>volume;</p>
+<ul><li>confirm <code>supabase</code> CLI is installed and linked;</li><li>confirm <code>SUPABASE_DB_PASSWORD</code> is present only in env/secrets;</li><li>confirm DB URL is direct/pooled form supported by dump command;</li><li>run <code>supabase db dump --schema-only</code> first to isolate connectivity from data</li><li>inspect temp directory permissions and ensure <code>umask 077</code>;</li><li>verify plaintext files are deleted by cleanup trap on both success and error.</li></ul>
+<p>When encryption fails:</p>
+<p>using symmetric fallback;</p>
+<ul><li>verify age recipient or key version is configured;</li><li>verify restore identity is not the same file exposed to the backup job unless</li><li>reject zero-byte encrypted artifacts;</li><li>verify decrypt path in restore drill before marking backup verified.</li></ul>
+<p>When R2 upload fails:</p>
+<ul><li>confirm endpoint URL includes account ID and no bucket path;</li><li>confirm bucket exists and is private;</li><li>confirm credential can write/list only the backup prefix;</li><li>retry only complete encrypted files, never partial plaintext;</li><li>do not update <code>latest/manifest.json</code> until all immutable objects verify.</li></ul>
+<p>When restore drill fails:</p>
+<ul><li>verify encrypted checksums before decrypting;</li><li>restore roles before schema and schema before data;</li><li>run restore into an empty target;</li><li>record the failing phase without printing SQL contents;</li><li>keep failed drill evidence safe and mark backup health degraded.</li></ul>
+<p>When retention pruning fails:</p>
+<ul><li>dry-run retention selection first;</li><li>never delete the newest verified backup;</li><li>never delete backups newer than the last successful restore drill evidence;</li><li>require separate delete/prune credential;</li><li>emit deleted object counts only.</li></ul>
+<h2 id="test-checklist">Test checklist</h2>
+<p>Unit/production tests:</p>
+<ul><li>valid manifest parses and round-trips;</li><li>invalid schema version rejected;</li><li>missing roles/schema/data file rejected;</li><li>duplicate file kind rejected;</li><li>checksum mismatch rejected;</li><li>zero-byte encrypted artifact rejected;</li><li>secret-like string rejected in manifest and evidence;</li><li>backup ID rejects DB hosts, URLs, spaces, and path traversal;</li><li>retention selection keeps <code>7 daily / 4 weekly / 6 monthly</code>;</li><li>retention dry-run never selects newest verified backup;</li><li>old backup health triggers stale alert after 36 hours;</li><li>old restore drill triggers stale alert after 8 days;</li><li>metrics payload contains only allowlisted safe fields.</li></ul>
+<p>Script tests:</p>
+<ul><li>fake dump success produces encrypted artifacts and manifest;</li><li>partial dump exits non-zero and uploads no manifest;</li><li>encryption failure deletes plaintext and uploads nothing;</li><li>R2 timeout exits degraded and leaves no <code>latest</code> pointer;</li><li>duplicate execution with same backup ID is idempotent or fails safely;</li><li>restore drill rejects checksum mismatch before decrypt;</li><li>restore drill records measured duration/RTO without guessing;</li><li>retention prune dry-run prints only safe object keys/counts.</li></ul>
+<p>Docker/local DB tests:</p>
+<p>clarification;</p>
+<ul><li>create a temporary PostgreSQL 15 container;</li><li>apply current Supabase migrations;</li><li>seed one user, conversation, message, feedback, memory version, and pending</li><li>dump/restore into a second clean container;</li><li>verify critical row counts and owner-scoped queries.</li></ul>
+<p>Live smoke, credentials required:</p>
+<p><code>8d</code>, and measured RTO;</p>
+<ul><li>run one scheduled-style backup from Daytona;</li><li>download and restore latest backup into an isolated target;</li><li>document RPO target <code>24h</code>, stale threshold <code>36h</code>, restore drill threshold</li><li>prove no secrets appear in logs, manifest, or evidence.</li></ul>
+<h2 id="acceptance-criteria">Acceptance criteria</h2>
+<p>manifest.</p>
+<p>Supabase-backed history.</p>
+<p>secrets or content.</p>
+<p>36 hours or the latest restore drill is older than 8 days.</p>
+<p>have not been superseded by a newer verified backup.</p>
+<ul><li>Daily backup can run unattended without app-runtime credentials.</li><li>Every accepted backup has encrypted artifacts, valid checksums, and a safe</li><li>At least one restore drill succeeds before production traffic relies on</li><li>Ops health reports fresh backup and restore-drill status without exposing</li><li>Production preflight blocks promotion when no verified backup exists within</li><li>Retention pruning cannot delete the newest verified backup or backups that</li></ul>
+<h2 id="rollback">Rollback</h2>
+<p>Rollback BE-13 by disabling the schedule and preflight gate for backup freshness only after explicitly marking the environment as non-production. Do not delete existing R2 backups during rollback.</p>
+<p>If a credential or backup artifact is exposed:</p>
+<p>1. stop the schedule; 2. rotate affected Supabase/R2/encryption credentials; 3. quarantine any suspect artifacts; 4. run a fresh backup and restore drill; 5. re-enable the schedule only after evidence is clean.</p>
+<h2 id="implementation-order">Implementation order</h2>
+<p>1. Implement manifest model and tests. 2. Implement local fake-backup pipeline and safe evidence. 3. Add shell scripts and runbook. 4. Add monitoring/preflight gates. 5. Add Docker restore drill test. 6. Run live Daytona/R2 drill when credentials are available. 7. Write BE-13 completion report and commit.</p>
+</article></main>
+  </div>
+</body>
+</html>

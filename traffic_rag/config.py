@@ -194,6 +194,18 @@ class ProductionConfig:
     clarification_ttl_seconds: int = 1800
     clarification_messages_per_minute: int = 20
     clarification_classifier_enabled: bool = False
+    backup_enabled: bool = False
+    backup_r2_bucket: str = "traffic-rag-private"
+    backup_r2_prefix: str = "supabase-backups"
+    backup_r2_endpoint_url: str = ""
+    backup_encryption_key_env: str = "TRAFFIC_RAG_BACKUP_ENCRYPTION_KEY"
+    backup_database_url_env: str = "TRAFFIC_RAG_BACKUP_DATABASE_URL"
+    backup_health_path: Path | None = None
+    backup_max_age_seconds: int = 36 * 60 * 60
+    restore_drill_max_age_seconds: int = 8 * 24 * 60 * 60
+    backup_retention_daily: int = 7
+    backup_retention_weekly: int = 4
+    backup_retention_monthly: int = 6
 
     def __post_init__(self) -> None:
         if self.state_db_path is not None:
@@ -202,6 +214,8 @@ class ProductionConfig:
             object.__setattr__(self, "chunks_path", Path(self.chunks_path))
         else:
             object.__setattr__(self, "chunks_path", self.corpus_dir / "corpus_v1_chunks.jsonl")
+        if self.backup_health_path is None:
+            object.__setattr__(self, "backup_health_path", self.app_root / "state" / "backup-health.json")
 
     @property
     def public_hostnames(self) -> tuple[str, ...]:
@@ -299,6 +313,13 @@ class ProductionConfig:
                     raise ConfigError(f"{name} must be configured for history")
             if not self.supabase_jwks_url.startswith(self.supabase_url.rstrip("/") + "/"):
                 raise ConfigError("Supabase JWKS URL must belong to the configured project")
+        if self.backup_enabled:
+            if self.backup_r2_bucket != "traffic-rag-private":
+                raise ConfigError("backup_r2_bucket must remain the private traffic-rag bucket")
+            if not self.backup_r2_prefix or self.backup_r2_prefix.startswith("/") or ".." in self.backup_r2_prefix:
+                raise ConfigError("backup_r2_prefix must be a safe relative object prefix")
+            if self.backup_health_path is None:
+                raise ConfigError("backup_health_path is required when backup is enabled")
         return self
 
 
@@ -689,6 +710,61 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             "TRAFFIC_RAG_CLARIFICATION_CLASSIFIER_ENABLED",
             values.get("TRAFFIC_RAG_CLARIFICATION_CLASSIFIER_ENABLED"),
             default=False,
+        ),
+        backup_enabled=_bool(
+            "TRAFFIC_RAG_BACKUP_ENABLED",
+            values.get("TRAFFIC_RAG_BACKUP_ENABLED"),
+            default=False,
+        ),
+        backup_r2_bucket=values.get("TRAFFIC_RAG_BACKUP_R2_BUCKET", values.get("R2_BUCKET", "traffic-rag-private")),
+        backup_r2_prefix=values.get("TRAFFIC_RAG_BACKUP_R2_PREFIX", "supabase-backups"),
+        backup_r2_endpoint_url=values.get("TRAFFIC_RAG_BACKUP_R2_ENDPOINT_URL", values.get("R2_ENDPOINT_URL", "")),
+        backup_encryption_key_env=values.get(
+            "TRAFFIC_RAG_BACKUP_ENCRYPTION_KEY_ENV",
+            "TRAFFIC_RAG_BACKUP_ENCRYPTION_KEY",
+        ),
+        backup_database_url_env=values.get(
+            "TRAFFIC_RAG_BACKUP_DATABASE_URL_ENV",
+            "TRAFFIC_RAG_BACKUP_DATABASE_URL",
+        ),
+        backup_health_path=_path(
+            values.get("TRAFFIC_RAG_BACKUP_HEALTH_PATH"),
+            root / "state" / "backup-health.json",
+        ),
+        backup_max_age_seconds=_int_between(
+            "TRAFFIC_RAG_BACKUP_MAX_AGE_SECONDS",
+            values.get("TRAFFIC_RAG_BACKUP_MAX_AGE_SECONDS"),
+            default=36 * 60 * 60,
+            minimum=3600,
+            maximum=7 * 86_400,
+        ),
+        restore_drill_max_age_seconds=_int_between(
+            "TRAFFIC_RAG_RESTORE_DRILL_MAX_AGE_SECONDS",
+            values.get("TRAFFIC_RAG_RESTORE_DRILL_MAX_AGE_SECONDS"),
+            default=8 * 24 * 60 * 60,
+            minimum=86_400,
+            maximum=30 * 86_400,
+        ),
+        backup_retention_daily=_int_between(
+            "TRAFFIC_RAG_BACKUP_RETENTION_DAILY",
+            values.get("TRAFFIC_RAG_BACKUP_RETENTION_DAILY"),
+            default=7,
+            minimum=1,
+            maximum=90,
+        ),
+        backup_retention_weekly=_int_between(
+            "TRAFFIC_RAG_BACKUP_RETENTION_WEEKLY",
+            values.get("TRAFFIC_RAG_BACKUP_RETENTION_WEEKLY"),
+            default=4,
+            minimum=1,
+            maximum=52,
+        ),
+        backup_retention_monthly=_int_between(
+            "TRAFFIC_RAG_BACKUP_RETENTION_MONTHLY",
+            values.get("TRAFFIC_RAG_BACKUP_RETENTION_MONTHLY"),
+            default=6,
+            minimum=1,
+            maximum=24,
         ),
     )
     return config.validate()

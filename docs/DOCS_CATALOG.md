@@ -110,6 +110,8 @@ Read these first when returning to the project:
 - `07-production/be14c-memory-trust-lifecycle-completion.md`
 - `07-production/be15-clarification-gate-plan.md`
 - `07-production/be15-clarification-gate-completion.md`
+- `07-production/be13-supabase-backup-restore-plan.md`
+- `07-production/be13-supabase-backup-restore-completion.md`
 
 ### 08 Reference
 

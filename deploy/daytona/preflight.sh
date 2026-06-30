@@ -17,6 +17,14 @@ test -f "$ROOT/supervisor/cloudflared-config.yml"
 python -m traffic_rag.deploy_check --env-file "$ENV_FILE"
 python -m traffic_rag.corpus_release validate "$ROOT/corpus/current" >/dev/null
 
+set -a
+. "$ENV_FILE"
+set +a
+
+if [ "${TRAFFIC_RAG_BACKUP_ENABLED:-false}" = "true" ] && [ "${TRAFFIC_RAG_BACKUP_PREFLIGHT_REQUIRED:-true}" = "true" ]; then
+  python -m tools.ops.backup_health_check --env-file "$ENV_FILE"
+fi
+
 grep -q -- "--protocol http2" "$ROOT/supervisor/supervisord.conf"
 grep -q "service: http://127.0.0.1:8000" "$ROOT/supervisor/cloudflared-config.yml"
 

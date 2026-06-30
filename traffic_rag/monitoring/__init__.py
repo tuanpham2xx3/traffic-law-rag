@@ -88,6 +88,7 @@ class SafeMetricsSnapshot:
     overload_counters: dict[str, int] = field(default_factory=dict)
     memory_counters: dict[str, int] = field(default_factory=dict)
     clarification_counters: dict[str, int] = field(default_factory=dict)
+    backup_health: dict[str, Any] = field(default_factory=dict)
     sqlite_file_bytes: dict[str, int] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
@@ -110,6 +111,7 @@ class SafeMetricsSnapshot:
             "overload_counters": dict(sorted(self.overload_counters.items())),
             "memory_counters": dict(sorted(self.memory_counters.items())),
             "clarification_counters": dict(sorted(self.clarification_counters.items())),
+            "backup_health": _safe_backup_health(self.backup_health),
             "sqlite": dict(sorted(self.sqlite_file_bytes.items())),
         }
 
@@ -334,6 +336,7 @@ def build_safe_metrics(
     overload_counters: dict[str, int] | None = None,
     memory_counters: dict[str, int] | None = None,
     clarification_counters: dict[str, int] | None = None,
+    backup_health: dict[str, Any] | None = None,
 ) -> SafeMetricsSnapshot:
     usage = shutil.disk_usage(state_dir if state_dir.exists() else state_dir.parent)
     used_percent = (usage.used / usage.total) * 100 if usage.total else 0.0
@@ -364,6 +367,7 @@ def build_safe_metrics(
             for name, value in (clarification_counters or {}).items()
             if str(name) in SAFE_CLARIFICATION_COUNTER_NAMES
         },
+        backup_health=dict(backup_health or {}),
         sqlite_file_bytes=sqlite_file_bytes,
     )
 
@@ -424,6 +428,31 @@ def evaluate_alerts(metrics: SafeMetricsSnapshot) -> list[AlertEvent]:
                 suggested_action="Check corpus release, runtime warmup, and rollback health.",
             )
         )
+    backup = _safe_backup_health(metrics.backup_health)
+    if backup.get("backup_fresh") is False:
+        events.append(
+            AlertEvent(
+                **common,
+                severity="CRITICAL",
+                event_code="backup_stale_or_missing",
+                metric="backup.latest_backup_age_seconds",
+                current=backup.get("latest_backup_age_seconds") if backup.get("latest_backup_age_seconds") is not None else "missing",
+                threshold=36 * 60 * 60,
+                suggested_action="Run BE-13 backup job and verify encrypted R2 manifest evidence.",
+            )
+        )
+    if backup.get("restore_drill_fresh") is False:
+        events.append(
+            AlertEvent(
+                **common,
+                severity="WARNING",
+                event_code="restore_drill_stale_or_missing",
+                metric="backup.latest_restore_drill_age_seconds",
+                current=backup.get("latest_restore_drill_age_seconds") if backup.get("latest_restore_drill_age_seconds") is not None else "missing",
+                threshold=8 * 24 * 60 * 60,
+                suggested_action="Run BE-13 isolated restore drill and refresh safe evidence.",
+            )
+        )
     return events
 
 
@@ -446,3 +475,17 @@ def _safe_runtime(runtime: dict[str, Any]) -> dict[str, Any]:
         "corpus_schema_version",
     }
     return {key: value for key, value in runtime.items() if key in allowed}
+
+
+def _safe_backup_health(payload: dict[str, Any]) -> dict[str, Any]:
+    allowed = {
+        "ok",
+        "latest_backup_age_seconds",
+        "latest_restore_drill_age_seconds",
+        "backup_fresh",
+        "restore_drill_fresh",
+        "alerts",
+    }
+    safe = {key: value for key, value in payload.items() if key in allowed}
+    assert_safe_payload({"backup_health": safe})
+    return safe

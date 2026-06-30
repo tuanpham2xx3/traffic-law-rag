@@ -32,6 +32,7 @@ from traffic_rag.auth.security import (
     trusted_cloudflare_client_ip,
 )
 from traffic_rag.config import ProductionConfig, load_production_config
+from traffic_rag.backup import BackupManifestError, backup_health_from_file, evaluate_backup_health
 from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
 from traffic_rag.runtime.gemini import GeminiRuntimeError
@@ -90,6 +91,33 @@ def _safe_int(value: Any) -> int:
         return max(0, int(value or 0))
     except (TypeError, ValueError):
         return 0
+
+
+def _backup_monitoring_payload(config: ProductionConfig) -> dict[str, Any]:
+    try:
+        health = backup_health_from_file(config.backup_health_path or (config.app_root / "state" / "backup-health.json"))
+        alerts = evaluate_backup_health(
+            health,
+            max_backup_age_seconds=config.backup_max_age_seconds,
+            max_restore_drill_age_seconds=config.restore_drill_max_age_seconds,
+        )
+    except BackupManifestError:
+        return {
+            "ok": False,
+            "latest_backup_age_seconds": None,
+            "latest_restore_drill_age_seconds": None,
+            "backup_fresh": False,
+            "restore_drill_fresh": False,
+            "alerts": ["backup_health_invalid"],
+        }
+    return {
+        "ok": not alerts,
+        "latest_backup_age_seconds": health.age_seconds,
+        "latest_restore_drill_age_seconds": health.restore_drill_age_seconds,
+        "backup_fresh": "backup_missing_or_unverified" not in alerts and "backup_stale" not in alerts,
+        "restore_drill_fresh": "restore_drill_missing" not in alerts and "restore_drill_stale" not in alerts,
+        "alerts": list(alerts),
+    }
 
 
 def _clarification_response_payload(
@@ -2239,6 +2267,7 @@ def create_app(
             overload_counters=state.overload_counters,
             memory_counters=state.memory_counters,
             clarification_counters=state.clarification_counters,
+            backup_health=_backup_monitoring_payload(state.config),
         )
         alerts = [event.safe_payload() for event in evaluate_alerts(metrics)]
         return {
