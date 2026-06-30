@@ -108,6 +108,73 @@ def test_ops_api_usage_is_access_protected_and_secret_safe(tmp_path: Path) -> No
     }
 
 
+def test_api_usage_alert_loop_starts_with_app_and_dispatches(tmp_path: Path) -> None:
+    runtime = _runtime(tmp_path)
+    runtime.gemini.usage_status = lambda: [
+        {
+            "project_id": "project-a",
+            "model_id": "gemini-3.1-flash-lite",
+            "utilization": {"rpm": 0.9, "rpd": 0.2},
+            "alert_level": "critical",
+        }
+    ]
+    transport = MemoryAlertTransport()
+    app = create_app(
+        config=runtime.config,
+        store=SQLiteStore(runtime.config.sqlite_path),
+        runtime=runtime,
+        turnstile=TurnstileVerifier(test_mode=True),
+        access=AccessVerifier(
+            owner_email="owner@example.com",
+            audience="aud",
+            issuer="iss",
+            test_secret="access-secret",
+        ),
+        session_secret="x" * 40,
+        alert_transport=transport,
+    )
+
+    with TestClient(app):
+        deadline = time.time() + 2
+        while not transport.deliveries and time.time() < deadline:
+            time.sleep(0.01)
+        assert transport.deliveries
+        task = app.state.production.api_usage_alert_task
+        assert task is not None and not task.done()
+
+    assert app.state.production.api_usage_alert_task is None
+    assert "project-a" not in str(transport.deliveries)
+    assert "gemini-3.1-flash-lite" not in str(transport.deliveries)
+
+
+def test_ops_root_serves_dashboard_only_with_access(tmp_path: Path) -> None:
+    runtime = _runtime(tmp_path)
+    runtime.config.frontend_dist.mkdir(parents=True)
+    (runtime.config.frontend_dist / "index.html").write_text("<main>ops dashboard</main>", encoding="utf-8")
+    app = create_app(
+        config=runtime.config,
+        store=SQLiteStore(runtime.config.sqlite_path),
+        runtime=runtime,
+        turnstile=TurnstileVerifier(test_mode=True),
+        access=AccessVerifier(
+            owner_email="owner@example.com",
+            audience="aud",
+            issuer="iss",
+            test_secret="access-secret",
+        ),
+        session_secret="x" * 40,
+    )
+
+    with TestClient(app, base_url=f"https://{OPS_HOST}") as client:
+        denied = client.get("/")
+        allowed = client.get("/", headers={"cf-access-jwt-assertion": _assertion()})
+
+    assert denied.status_code == 403
+    assert allowed.status_code == 200
+    assert "ops dashboard" in allowed.text
+    assert allowed.headers["cache-control"] == "no-store"
+
+
 def test_alert_dispatcher_suppresses_duplicates_and_sends_recovery() -> None:
     now = [1000.0]
     transport = MemoryAlertTransport()

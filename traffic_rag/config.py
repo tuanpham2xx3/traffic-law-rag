@@ -163,6 +163,7 @@ class ProductionConfig:
     audit_ttl_seconds: int = 30 * 24 * 60 * 60
     cache_ttl_seconds: int = 24 * 60 * 60
     cleanup_interval_seconds: int = 300
+    api_usage_alert_interval_seconds: int = 60
 
     def __post_init__(self) -> None:
         if self.state_db_path is not None:
@@ -483,6 +484,13 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             default=300,
             minimum=30,
             maximum=86_400,
+        ),
+        api_usage_alert_interval_seconds=_int_between(
+            "TRAFFIC_RAG_API_USAGE_ALERT_INTERVAL_SECONDS",
+            values.get("TRAFFIC_RAG_API_USAGE_ALERT_INTERVAL_SECONDS"),
+            default=60,
+            minimum=10,
+            maximum=3600,
         ),
     )
     return config.validate()

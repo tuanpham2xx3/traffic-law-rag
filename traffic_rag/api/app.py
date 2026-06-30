@@ -12,7 +12,8 @@ from typing import Any
 
 from fastapi import Cookie, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.background import BackgroundTask
 
 from traffic_rag.auth.security import (
@@ -32,7 +33,14 @@ from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
 from traffic_rag.runtime.gemini import GeminiRuntimeError
 from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore
-from traffic_rag.monitoring import build_safe_metrics, evaluate_alerts
+from traffic_rag.monitoring import (
+    AlertDispatcher,
+    AlertTransport,
+    TelegramTransport,
+    UsageAlertMonitor,
+    build_safe_metrics,
+    evaluate_alerts,
+)
 
 
 FEEDBACK_CATEGORIES = {
@@ -60,6 +68,7 @@ class ProductionState:
         session_signer: SessionSigner,
         turnstile: TurnstileVerifier,
         access: AccessVerifier,
+        alert_transport: AlertTransport | None = None,
     ) -> None:
         self.config = config
         self.store = store
@@ -67,10 +76,13 @@ class ProductionState:
         self.session_signer = session_signer
         self.turnstile = turnstile
         self.access = access
+        self.alert_transport = alert_transport
         self.queue = AdmissionQueue(capacity=config.queue_capacity, max_wait_seconds=config.max_queue_wait_seconds)
         self.provider_semaphore = asyncio.Semaphore(config.gemini_concurrency)
         self.worker_tasks: list[asyncio.Task[None]] = []
         self.cleanup_task: asyncio.Task[None] | None = None
+        self.api_usage_alert_task: asyncio.Task[None] | None = None
+        self.api_usage_alert_monitor: UsageAlertMonitor | None = None
         self.sse_connections: dict[str, int] = {}
         self.overload_counters: dict[str, int] = {
             "allowed": 0,
@@ -154,6 +166,50 @@ class ProductionState:
             await asyncio.sleep(self.config.cleanup_interval_seconds)
             with suppress(Exception):
                 self.run_retention_cleanup()
+
+    def configure_api_usage_alerts(self) -> None:
+        transport = self.alert_transport
+        if transport is None:
+            bot_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+            chat_id = os.environ.get("TELEGRAM_ALERT_CHAT_ID", "").strip()
+            if not bot_token or not chat_id:
+                self.api_usage_alert_monitor = None
+                return
+            transport = TelegramTransport(bot_token=bot_token, chat_id=chat_id)
+        self.api_usage_alert_monitor = UsageAlertMonitor(
+            dispatcher=AlertDispatcher(transport=transport),
+            environment="production" if self.config.is_production else "test",
+            release_id=os.environ.get("TRAFFIC_RAG_RELEASE_ID", "local"),
+        )
+
+    async def start_api_usage_alert_loop(self) -> None:
+        self.configure_api_usage_alerts()
+        if self.api_usage_alert_monitor is None:
+            return
+        self.api_usage_alert_task = asyncio.create_task(
+            self._api_usage_alert_loop(),
+            name="traffic-rag-api-usage-alerts",
+        )
+
+    async def stop_api_usage_alert_loop(self) -> None:
+        if self.api_usage_alert_task is None:
+            return
+        self.api_usage_alert_task.cancel()
+        await asyncio.gather(self.api_usage_alert_task, return_exceptions=True)
+        self.api_usage_alert_task = None
+
+    async def _api_usage_alert_loop(self) -> None:
+        while True:
+            gemini = getattr(self.runtime, "gemini", None) if self.runtime else None
+            if gemini is not None and hasattr(gemini, "usage_status"):
+                with suppress(Exception):
+                    statuses = await asyncio.to_thread(gemini.usage_status)
+                    if self.api_usage_alert_monitor is not None:
+                        await asyncio.to_thread(
+                            self.api_usage_alert_monitor.refresh,
+                            statuses,
+                        )
+            await asyncio.sleep(self.config.api_usage_alert_interval_seconds)
 
     async def _worker_loop(self) -> None:
         while True:
@@ -283,6 +339,7 @@ def create_app(
     turnstile: TurnstileVerifier | None = None,
     access: AccessVerifier | None = None,
     session_secret: str | None = None,
+    alert_transport: AlertTransport | None = None,
 ) -> FastAPI:
     config = (config or load_production_config()).validate()
     store = store or SQLiteStore(config.sqlite_path)
@@ -314,6 +371,7 @@ def create_app(
             clock_skew_seconds=config.auth_clock_skew_seconds,
             request_timeout_seconds=config.auth_request_timeout_seconds,
         ),
+        alert_transport=alert_transport,
     )
 
     @asynccontextmanager
@@ -326,14 +384,21 @@ def create_app(
             state.runtime.warm()
         state.configure_provider_budget_gate()
         await state.start_workers()
+        await state.start_api_usage_alert_loop()
         try:
             yield
         finally:
+            await state.stop_api_usage_alert_loop()
             await state.stop_cleanup_loop()
             await state.stop_workers()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.production = state
+    app.mount(
+        "/assets",
+        StaticFiles(directory=config.frontend_dist / "assets", check_dir=False),
+        name="frontend-assets",
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[config.allowed_origin],
@@ -803,6 +868,16 @@ def create_app(
             return await state.access.verify(cf_access_jwt_assertion)
         except AuthError:
             raise _safe_http_error(403, "forbidden")
+
+    @app.get("/")
+    async def ops_dashboard(
+        request: Request,
+        principal: AccessPrincipal = Depends(require_ops_principal),
+    ):
+        index_path = state.config.frontend_dist / "index.html"
+        if not index_path.is_file():
+            raise _safe_http_error(503, "ops dashboard unavailable")
+        return FileResponse(index_path, headers={"Cache-Control": "no-store"})
 
     @app.get("/ops/health")
     async def ops_health(

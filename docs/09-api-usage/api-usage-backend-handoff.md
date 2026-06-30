@@ -39,8 +39,10 @@ Agent backend tiếp theo cần:
 hành. Tên đầy đủ chỉ xem tại protected ops endpoint. Monitor được thiết kế cho
 background/operations poller, không gửi mạng đồng bộ trên request path.
 
-Phần còn lại thuộc BE-10/BE-12: khởi tạo Telegram transport từ secret production
-và chạy monitor bằng background scheduler có lifecycle/timeout rõ ràng.
+FastAPI hiện khởi tạo Telegram transport từ secret production và chạy monitor
+bằng background task có start/stop theo lifespan. Poll interval mặc định 60
+giây, cấu hình bằng `TRAFFIC_RAG_API_USAGE_ALERT_INTERVAL_SECONDS`. Việc gửi
+Telegram chạy ngoài event loop để không chặn request.
 
 ### Token estimation
 
@@ -62,8 +64,9 @@ khi tier/quota thay đổi rồi cập nhật JSON profile.
 
 ### Notification và dashboard UI
 
-Đã có JSON ops endpoint, chưa có giao diện frontend. Có thể thêm bảng nội bộ
-hiển thị utilization, reset time, cooldown và lịch sử cảnh báo.
+Đã có dashboard nội bộ trên ops hostname, đọc `GET /ops/api-usage`, tự refresh
+30 giây và hiển thị RPM/TPM/RPD, token theo ngày, reset time và alert level.
+Trang gốc ops yêu cầu Access JWT tại origin; bundle không chứa API key.
 
 ## Quy tắc an toàn
 

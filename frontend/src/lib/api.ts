@@ -19,6 +19,25 @@ const EVENT_TYPES: RequestStage[] = [
 const POLL_INTERVAL_MS = 1200
 const POLL_TIMEOUT_MS = 45000
 
+export type ApiUsageStatus = {
+  project_id: string
+  model_id: string
+  limits: { rpm: number; rpd: number; tpm: number | null }
+  usage: {
+    rpm: number
+    rpd: number
+    input_tpm: number
+    daily_input_tokens: number
+    daily_output_tokens: number
+    daily_thought_tokens: number
+    daily_total_tokens: number
+  }
+  utilization: { rpm: number; rpd: number; tpm?: number }
+  alert_level: 'normal' | 'notice' | 'warning' | 'critical'
+  minute_reset_at: number
+  daily_reset_at: number
+}
+
 export class ApiRequestError extends Error {
   readonly status: number
   readonly kind: string
@@ -29,6 +48,23 @@ export class ApiRequestError extends Error {
     this.status = status
     this.kind = kind
   }
+}
+
+export async function getApiUsage(): Promise<ApiUsageStatus[]> {
+  const response = await fetch('/ops/api-usage', {
+    method: 'GET',
+    credentials: 'include',
+    headers: { accept: 'application/json' },
+  })
+  if (!response.ok) {
+    throw new ApiRequestError(
+      response.status,
+      classifyStatus(response.status),
+      `API usage failed (${response.status})`,
+    )
+  }
+  const payload = (await response.json()) as { models?: ApiUsageStatus[] }
+  return Array.isArray(payload.models) ? payload.models : []
 }
 
 export async function createSession(turnstileToken?: string): Promise<SessionState> {

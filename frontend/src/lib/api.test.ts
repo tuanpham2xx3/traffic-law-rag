@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { answerTextFromPayload, createSession, normalizeCitations } from './api'
+import { answerTextFromPayload, createSession, getApiUsage, normalizeCitations } from './api'
 
 afterEach(() => {
   vi.unstubAllEnvs()
@@ -115,6 +115,40 @@ describe('session and ask API', () => {
         message: 'question',
         context: [{ role: 'user', content: 'previous' }],
       }),
+    })
+  })
+})
+
+describe('ops API usage', () => {
+  it('loads protected usage rows without sending provider credentials', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({
+        models: [{
+          project_id: 'project-a',
+          model_id: 'gemini-3.1-flash-lite',
+          limits: { rpm: 12, rpd: 450, tpm: 225000 },
+          usage: {
+            rpm: 4,
+            rpd: 120,
+            input_tpm: 1200,
+            daily_input_tokens: 40000,
+            daily_output_tokens: 8000,
+            daily_thought_tokens: 3000,
+            daily_total_tokens: 51000,
+          },
+          utilization: { rpm: 0.3333, rpd: 0.2667, tpm: 0.0053 },
+          alert_level: 'normal',
+          minute_reset_at: 1,
+          daily_reset_at: 2,
+        }],
+      }), { status: 200 }),
+    )
+
+    await expect(getApiUsage()).resolves.toHaveLength(1)
+    expect(fetchMock).toHaveBeenCalledWith('/ops/api-usage', {
+      method: 'GET',
+      credentials: 'include',
+      headers: { accept: 'application/json' },
     })
   })
 })

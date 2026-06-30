@@ -65,6 +65,6 @@ Sau khi khai báo project mapping trong file secret thật, chạy
 
 `UsageAlertMonitor` trong `traffic_rag.monitoring` đã nối snapshot quota với
 alert transition có suppression/recovery và băm project/model identifiers.
-BE-10/BE-12 sẽ
-chịu trách nhiệm chạy monitor bằng background scheduler và cấu hình Telegram
-transport trong production; không dispatch mạng trên request path.
+FastAPI chạy monitor bằng background task, cấu hình Telegram transport từ
+production secret và dừng task theo lifespan; không dispatch mạng trên request
+path. Ops dashboard đọc endpoint bảo vệ để hiển thị quota và reset time.
