@@ -49,3 +49,32 @@ TRAFFIC_RAG_SKIP_PUBLIC_SMOKE=1 /home/daytona/traffic-rag/app/current/deploy/day
 
 Unset `TRAFFIC_RAG_SKIP_PUBLIC_SMOKE` after Cloudflare Tunnel and hostnames are
 live.
+
+## BE-11 Supabase history rollout
+
+When `TRAFFIC_RAG_HISTORY_ENABLED=true`, fill the Supabase project URL, JWKS,
+issuer, service-role key, and a base64-encoded 32-byte
+`TRAFFIC_RAG_CHAT_ENCRYPTION_KEY` in
+`/home/daytona/traffic-rag/secrets/production.env`. Preflight fails closed if
+the BE-11 runtime secrets are missing or the encryption key is malformed.
+
+Apply the chat-history schema with an owner-entered Postgres URL:
+
+```bash
+TRAFFIC_RAG_SUPABASE_DB_URL='postgresql://...' \
+/home/daytona/traffic-rag/app/current/deploy/daytona/apply-be11-supabase.sh
+```
+
+Then run the live history smoke using two different short-lived Supabase user
+JWTs. Provide either a real Turnstile token so the script can create a session,
+or an existing production session cookie plus CSRF token:
+
+```bash
+TRAFFIC_RAG_BE11_USER_A_JWT='...' \
+TRAFFIC_RAG_BE11_USER_B_JWT='...' \
+TRAFFIC_RAG_BE11_TURNSTILE_TOKEN='...' \
+/home/daytona/traffic-rag/app/current/deploy/daytona/be11-history-smoke.sh
+```
+
+The smoke verifies that user A can create/read chat history from a second
+client and that user B receives `404` for user A's conversation.

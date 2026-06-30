@@ -29,6 +29,8 @@ def _production_env_text() -> str:
             "R2_ENDPOINT_URL": "https://example-account.r2.cloudflarestorage.com",
             "AWS_ACCESS_KEY_ID": "r2-access",
             "AWS_SECRET_ACCESS_KEY": "r2-secret",
+            "TRAFFIC_RAG_SUPABASE_SERVICE_ROLE_KEY": "supabase-service-role-token",
+            "TRAFFIC_RAG_CHAT_ENCRYPTION_KEY": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
         }
     )
     return "\n".join(f"{key}={value}" for key, value in env.items()) + "\n"
@@ -39,6 +41,9 @@ def test_daytona_production_env_template_uses_runtime_secret_names() -> None:
 
     assert env["TRAFFIC_RAG_ENV"] == "production"
     assert "TRAFFIC_RAG_SESSION_SECRET" in env
+    assert env["TRAFFIC_RAG_HISTORY_ENABLED"] == "true"
+    assert "TRAFFIC_RAG_SUPABASE_SERVICE_ROLE_KEY" in env
+    assert "TRAFFIC_RAG_CHAT_ENCRYPTION_KEY" in env
     assert "TRAFFIC_RAG_TURNSTILE_SECRET" in env
     assert "TRAFFIC_RAG_CF_ACCESS_ISSUER" in env
     assert "TRAFFIC_RAG_CF_ACCESS_AUDIENCE" in env
@@ -61,12 +66,16 @@ def test_deploy_check_accepts_filled_env_and_rejects_placeholders(tmp_path: Path
     with pytest.raises(SystemExit) as error:
         deploy_check_main(["--env-file", str(bad)])
     assert "missing required production values" in str(error.value)
+    assert "TRAFFIC_RAG_SUPABASE_SERVICE_ROLE_KEY" in str(error.value)
+    assert "TRAFFIC_RAG_CHAT_ENCRYPTION_KEY" in str(error.value)
 
 
 def test_daytona_scripts_lock_deployment_contract() -> None:
     supervisor = (DAYTONA / "supervisord.conf").read_text(encoding="utf-8")
     preflight = (DAYTONA / "preflight.sh").read_text(encoding="utf-8")
     smoke = (DAYTONA / "smoke.sh").read_text(encoding="utf-8")
+    be11_apply = (DAYTONA / "apply-be11-supabase.sh").read_text(encoding="utf-8")
+    be11_smoke = (DAYTONA / "be11-history-smoke.sh").read_text(encoding="utf-8")
 
     assert ". /home/daytona/traffic-rag/secrets/production.env" in supervisor
     assert "--protocol http2" in supervisor
@@ -76,12 +85,17 @@ def test_daytona_scripts_lock_deployment_contract() -> None:
     assert "traffic_rag.corpus_release validate" in preflight
     assert "--protocol http2" in preflight
     assert "TRAFFIC_RAG_SKIP_PUBLIC_SMOKE" in smoke
+    assert "TRAFFIC_RAG_SUPABASE_DB_URL" in be11_apply
+    assert "202606300001_be11_chat_history.sql" in be11_apply
+    assert "tools.ops.be11_history_smoke" in be11_smoke
     for name in (
         "bootstrap.sh",
         "install-release.sh",
         "entrypoint.sh",
         "rollback-app.sh",
         "rollback-corpus.sh",
+        "apply-be11-supabase.sh",
+        "be11-history-smoke.sh",
     ):
         assert (DAYTONA / name).is_file()
 

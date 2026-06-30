@@ -1144,8 +1144,9 @@ Rollback:
 Priority: P0
 Dependencies: BE-00, BE-04
 
-Status: Implemented in the local backend/frontend slice; live Supabase RLS and
-two-device smoke evidence remain deployment work.
+Status: Implemented and locally verified. Production rollout is guarded by
+Daytona preflight, a Supabase migration script, and a two-user live smoke; live
+evidence still requires owner-provided Supabase/Turnstile credentials.
 
 Decision:
 
@@ -1273,7 +1274,11 @@ Files:
 - `frontend/src/lib/api.ts`
 - `frontend/src/App.tsx`
 - `frontend/package.json`
-- `tests/production/test_chat_history.py` (new)
+- `deploy/daytona/apply-be11-supabase.sh` (new)
+- `deploy/daytona/be11-history-smoke.sh` (new)
+- `tools/ops/be11_history_smoke.py` (new)
+- `tests/production/test_be11_chat_history.py` (new)
+- `tests/production/test_chat_history_repository.py` (new)
 
 Tests:
 
@@ -1287,6 +1292,10 @@ Tests:
 - Forged subject, expired JWT, wrong issuer/audience, unknown key, and Supabase
   outage fail closed.
 - RLS tests run with real user JWTs, not only service-role credentials.
+- Production preflight fails closed when history is enabled without the
+  service-role key or a valid 32-byte content encryption key.
+- Live smoke creates a history-backed ask as User A, reads it from a second
+  client as User A, and verifies User B receives `404`.
 - Browser bundle scan proves the service-role key and encryption key are absent.
 - Frontend tests prove no IndexedDB database is opened and no conversation is
   persisted in localStorage.

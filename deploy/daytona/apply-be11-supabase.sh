@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+ROOT="${TRAFFIC_RAG_ROOT:-/home/daytona/traffic-rag}"
+REPO="${TRAFFIC_RAG_REPO:-$ROOT/app/current}"
+ENV_FILE="${TRAFFIC_RAG_ENV_FILE:-$ROOT/secrets/production.env}"
+MIGRATION="${TRAFFIC_RAG_BE11_MIGRATION:-$REPO/supabase/migrations/202606300001_be11_chat_history.sql}"
+
+if [ ! -f "$ENV_FILE" ]; then
+  echo "missing env file: $ENV_FILE" >&2
+  exit 2
+fi
+
+if [ ! -f "$MIGRATION" ]; then
+  echo "missing BE-11 migration: $MIGRATION" >&2
+  exit 2
+fi
+
+set -a
+# shellcheck disable=SC1090
+. "$ENV_FILE"
+set +a
+
+if [ "${TRAFFIC_RAG_HISTORY_ENABLED:-false}" != "true" ]; then
+  echo "TRAFFIC_RAG_HISTORY_ENABLED must be true before applying BE-11 migration" >&2
+  exit 2
+fi
+
+if [ -z "${TRAFFIC_RAG_SUPABASE_DB_URL:-}" ]; then
+  echo "missing TRAFFIC_RAG_SUPABASE_DB_URL; use the Supabase pooled/direct Postgres URL for migration only" >&2
+  exit 2
+fi
+
+if ! command -v psql >/dev/null 2>&1; then
+  echo "missing psql CLI" >&2
+  exit 2
+fi
+
+python -m traffic_rag.deploy_check --env-file "$ENV_FILE"
+
+psql "$TRAFFIC_RAG_SUPABASE_DB_URL" \
+  --set=ON_ERROR_STOP=1 \
+  --single-transaction \
+  --file "$MIGRATION"
+
+echo "BE-11 Supabase migration applied"
