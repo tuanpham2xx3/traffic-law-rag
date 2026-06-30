@@ -1609,11 +1609,23 @@ Status 2026-06-30:
   memory linked to that assistant message as `disputed`, so it is omitted from
   future context. Rollback is controlled by
   `TRAFFIC_RAG_MEMORY_COMPACTION_ENABLED=false`.
-- **Still pending for later BE-14 slices:** model-assisted Gemma compaction,
-  rebuild worker scheduling after disputes, active stale-corpus rebuilds, and
-  richer compaction quota accounting. Until then, compaction is deterministic
-  and answer flow falls back to the bounded recent-message window when memory
-  is disabled, below threshold, stale, invalid, or disputed.
+- **BE-14C implemented and locally verified:** stale memory identity validation
+  now omits untrusted active memory before prompt assembly, durable memory
+  invalidations and rebuild jobs are recorded, disliked answers can trigger an
+  atomic feedback-plus-memory lifecycle update, rebuild writes use immutable
+  versioned compare-and-swap semantics, and bounded rebuild/retention helpers
+  plus lifecycle counters are in place.
+- BE-14C evidence is documented in
+  `docs/07-production/be14c-memory-trust-lifecycle-completion.md`: focused
+  BE-14C tests passed, full production suite passed, migrations 001-005 applied
+  against Docker PostgreSQL 15.18, migration 005 reapply was idempotent, dispute
+  rebuild and atomic feedback probes passed, and a 50-conversation concurrency
+  stress left one active memory per conversation.
+- **Still pending for later BE-14/BE-15 slices:** managed Supabase production
+  migration execution, model-assisted Gemma compaction, and BE-15 answer-quality
+  clarification-state work. Until then, compaction is deterministic and answer
+  flow falls back to the bounded recent-message window when memory is disabled,
+  below threshold, stale, invalid, or disputed.
 
 Decision:
 

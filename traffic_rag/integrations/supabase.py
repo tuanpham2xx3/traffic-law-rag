@@ -15,6 +15,17 @@ import httpx
 class SupabaseError(RuntimeError):
     """A product-data operation could not be completed safely."""
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        status_code: int | None = None,
+        error_code: str | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.error_code = error_code
+
 
 class SupabaseRestClient:
     def __init__(
@@ -62,7 +73,20 @@ class SupabaseRestClient:
                     headers=headers,
                 )
             if response.status_code >= 400:
-                raise SupabaseError(f"Supabase operation failed ({response.status_code})")
+                error_code = None
+                try:
+                    payload = response.json()
+                    if isinstance(payload, dict):
+                        candidate = str(payload.get("code") or "")
+                        if candidate.replace("_", "").isalnum() and len(candidate) <= 32:
+                            error_code = candidate
+                except ValueError:
+                    pass
+                raise SupabaseError(
+                    f"Supabase operation failed ({response.status_code})",
+                    status_code=response.status_code,
+                    error_code=error_code,
+                )
             if response.status_code == 204 or not response.content:
                 return None
             return response.json()

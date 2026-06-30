@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from enum import Enum
 from typing import Any
 
 
@@ -42,6 +43,47 @@ class ActiveMemory:
     status: str
     payload: dict[str, Any]
     token_count: int
+    source_corpus_fingerprint: str | None = None
+    source_verifier_version: str | None = None
+    payload_schema_version: int = 1
+    encryption_key_version: str | None = None
+
+
+@dataclass(frozen=True)
+class MemoryIdentity:
+    """Trust identity that must match before persisted memory can be used."""
+
+    corpus_fingerprint: str
+    verifier_version: str
+    payload_schema_version: int = 1
+    encryption_key_version: str | None = None
+
+
+class MemoryEligibilityReason(str, Enum):
+    ELIGIBLE = "eligible"
+    MISSING = "missing"
+    STATUS_NOT_ACTIVE = "status_not_active"
+    INVALID_PAYLOAD = "invalid_payload"
+    CORPUS_IDENTITY_MISSING = "corpus_identity_missing"
+    CORPUS_MISMATCH = "corpus_mismatch"
+    VERIFIER_IDENTITY_MISSING = "verifier_identity_missing"
+    VERIFIER_MISMATCH = "verifier_mismatch"
+    SCHEMA_MISMATCH = "schema_mismatch"
+    KEY_VERSION_MISSING = "key_version_missing"
+    KEY_VERSION_MISMATCH = "key_version_mismatch"
+
+
+@dataclass(frozen=True)
+class MemoryEligibility:
+    usable: bool
+    reason: MemoryEligibilityReason
+    memory: ActiveMemory | None = None
+
+    @property
+    def eligible(self) -> bool:
+        """Compatibility/readability alias."""
+
+        return self.usable
 
 
 @dataclass(frozen=True)
@@ -62,6 +104,19 @@ class DeterministicMemoryDraft:
     token_count: int
     should_compact: bool
     reason: str
+
+
+@dataclass(frozen=True)
+class InvalidationAwareReplay:
+    payload: dict[str, Any]
+    source_links: tuple[dict[str, str], ...]
+    removed_source_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class RetentionSelection:
+    keep_memory_ids: tuple[str, ...]
+    purge_memory_ids: tuple[str, ...]
 
 
 def approx_token_count(value: str) -> int:
@@ -119,7 +174,160 @@ def normalize_active_memory(row: dict[str, Any], payload: dict[str, Any]) -> Act
         status="active",
         payload=normalized_payload,
         token_count=_safe_int(row.get("memory_token_count")) or memory_payload_token_count(normalized_payload),
+        source_corpus_fingerprint=str(row.get("source_corpus_fingerprint") or "") or None,
+        source_verifier_version=str(row.get("source_verifier_version") or "") or None,
+        payload_schema_version=_safe_int(row.get("payload_schema_version")) or 1,
+        encryption_key_version=str(row.get("encryption_key_version") or "") or None,
     )
+
+
+def evaluate_memory_eligibility(
+    row_or_memory: dict[str, Any] | ActiveMemory | None,
+    payload_or_expected: dict[str, Any] | MemoryIdentity | None,
+    current_identity: MemoryIdentity | None = None,
+    *,
+    require_key_version: bool = False,
+    allowed_statuses: tuple[str, ...] = ("active",),
+) -> MemoryEligibility:
+    """Fail closed when a persisted memory's trust identity is stale or unknown."""
+
+    if isinstance(row_or_memory, dict):
+        row = row_or_memory
+        if str(row.get("status") or "") not in allowed_statuses:
+            return MemoryEligibility(False, MemoryEligibilityReason.STATUS_NOT_ACTIVE)
+        # normalize_active_memory deliberately accepts only read-path heads.
+        # Checkpoints are represented directly as ActiveMemory by callers.
+        payload = payload_or_expected if isinstance(payload_or_expected, dict) else {}
+        memory = normalize_active_memory(row, payload)
+        expected = current_identity
+        if memory is None:
+            return MemoryEligibility(False, MemoryEligibilityReason.INVALID_PAYLOAD)
+    else:
+        memory = row_or_memory
+        expected = payload_or_expected if isinstance(payload_or_expected, MemoryIdentity) else current_identity
+    if memory is None:
+        return MemoryEligibility(False, MemoryEligibilityReason.MISSING)
+    if expected is None:
+        raise TypeError("current memory identity is required")
+    if memory.status not in allowed_statuses:
+        return MemoryEligibility(False, MemoryEligibilityReason.STATUS_NOT_ACTIVE)
+    if validate_memory_payload(memory.payload) is None:
+        return MemoryEligibility(False, MemoryEligibilityReason.INVALID_PAYLOAD)
+    if not memory.source_corpus_fingerprint:
+        return MemoryEligibility(False, MemoryEligibilityReason.CORPUS_IDENTITY_MISSING)
+    if memory.source_corpus_fingerprint != expected.corpus_fingerprint:
+        return MemoryEligibility(False, MemoryEligibilityReason.CORPUS_MISMATCH)
+    if not memory.source_verifier_version:
+        return MemoryEligibility(False, MemoryEligibilityReason.VERIFIER_IDENTITY_MISSING)
+    if memory.source_verifier_version != expected.verifier_version:
+        return MemoryEligibility(False, MemoryEligibilityReason.VERIFIER_MISMATCH)
+    if memory.payload_schema_version != expected.payload_schema_version:
+        return MemoryEligibility(False, MemoryEligibilityReason.SCHEMA_MISMATCH)
+    if require_key_version or expected.encryption_key_version is not None:
+        if not memory.encryption_key_version:
+            return MemoryEligibility(False, MemoryEligibilityReason.KEY_VERSION_MISSING)
+        if memory.encryption_key_version != expected.encryption_key_version:
+            return MemoryEligibility(False, MemoryEligibilityReason.KEY_VERSION_MISMATCH)
+    return MemoryEligibility(True, MemoryEligibilityReason.ELIGIBLE, memory)
+
+
+def replay_memory_with_invalidations(
+    payload: dict[str, Any],
+    source_links: list[dict[str, Any]] | tuple[dict[str, Any], ...],
+    invalidated_source_ids: set[str] | list[str] | tuple[str, ...],
+) -> InvalidationAwareReplay:
+    """Remove every derived item linked to an invalid source, deterministically."""
+
+    normalized = validate_memory_payload(payload)
+    if normalized is None:
+        normalized = validate_memory_payload({"schema_version": 1}) or {}
+    invalid = {str(value) for value in invalidated_source_ids if str(value or "")}
+    for key in ("known_facts", "verified_answers", "user_constraints", "open_questions"):
+        normalized[key] = [
+            item
+            for item in normalized.get(key) or []
+            if not invalid.intersection(_string_list(item.get("source_message_ids")))
+        ]
+    links = [
+        {"source_message_id": str(link.get("source_message_id")), "relation": str(link.get("relation"))}
+        for link in source_links
+        if isinstance(link, dict)
+        and str(link.get("source_message_id") or "") not in invalid
+        and str(link.get("source_message_id") or "")
+        and str(link.get("relation") or "")
+    ]
+    # user_intent in schema v1 has no source field. Clear it if it exactly came
+    # from a removed fact; retaining an unattributable derived value is unsafe.
+    removed_facts = {
+        compact_item_text(str(item.get("fact") or ""))
+        for item in (validate_memory_payload(payload) or {}).get("known_facts") or []
+        if invalid.intersection(_string_list(item.get("source_message_ids")))
+    }
+    if normalized.get("user_intent") in removed_facts:
+        normalized["user_intent"] = ""
+    return InvalidationAwareReplay(
+        payload=_dedupe_payload(normalized),
+        source_links=tuple(_dedupe_links(links)),
+        removed_source_ids=tuple(sorted(invalid)),
+    )
+
+
+def select_safe_checkpoint(
+    memories: list[ActiveMemory],
+    expected_identity: MemoryIdentity,
+    *,
+    invalidated_source_ids: set[str] | list[str] | tuple[str, ...] = (),
+    at_or_before_sequence: int | None = None,
+) -> ActiveMemory | None:
+    """Pick the newest eligible checkpoint that contains no invalid source."""
+
+    invalid = {str(value) for value in invalidated_source_ids if str(value or "")}
+    candidates: list[ActiveMemory] = []
+    for memory in memories:
+        if not evaluate_memory_eligibility(
+            memory,
+            expected_identity,
+            allowed_statuses=("active", "superseded", "checkpoint"),
+        ).usable:
+            continue
+        if at_or_before_sequence is not None and memory.covered_until_sequence > at_or_before_sequence:
+            continue
+        source_ids = _payload_source_ids(memory.payload)
+        if source_ids.intersection(invalid):
+            continue
+        candidates.append(memory)
+    return max(
+        candidates,
+        key=lambda item: (item.covered_until_sequence, item.memory_version, item.memory_id),
+        default=None,
+    )
+
+
+def select_retention_candidates(
+    rows: list[dict[str, Any]],
+    *,
+    checkpoint_keep_count: int = 5,
+    protected_memory_ids: set[str] | list[str] | tuple[str, ...] = (),
+) -> RetentionSelection:
+    """Keep active/protected rows plus the newest bounded safe checkpoints."""
+
+    protected = {str(value) for value in protected_memory_ids if str(value or "")}
+    keep = set(protected)
+    checkpoints: list[tuple[int, str]] = []
+    all_ids: set[str] = set()
+    for row in rows:
+        memory_id = str(row.get("memory_id") or "")
+        if not memory_id:
+            continue
+        all_ids.add(memory_id)
+        status = str(row.get("status") or "")
+        if status == "active":
+            keep.add(memory_id)
+        elif status in {"superseded", "checkpoint"} and not row.get("stale_reason"):
+            checkpoints.append((_safe_int(row.get("memory_version")) or 0, memory_id))
+    checkpoints.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    keep.update(memory_id for _, memory_id in checkpoints[: max(0, int(checkpoint_keep_count))])
+    return RetentionSelection(tuple(sorted(keep & all_ids)), tuple(sorted(all_ids - keep)))
 
 
 def validate_memory_payload(payload: dict[str, Any]) -> dict[str, Any] | None:
@@ -341,7 +549,7 @@ def build_deterministic_memory(
             "open_questions": [],
             "entities": {},
         }
-    links: list[dict[str, str]] = []
+    links: list[dict[str, str]] = _payload_source_links(payload)
     for message in candidates:
         if not message.message_id:
             continue
@@ -475,12 +683,42 @@ def _dedupe_links(links: list[dict[str, str]]) -> list[dict[str, str]]:
     return result
 
 
+def _payload_source_links(payload: dict[str, Any]) -> list[dict[str, str]]:
+    links: list[dict[str, str]] = []
+    for key, relation in (
+        ("known_facts", "fact"),
+        ("verified_answers", "verified_answer"),
+        ("user_constraints", "constraint"),
+        ("open_questions", "open_question"),
+    ):
+        for item in payload.get(key) or []:
+            if not isinstance(item, dict):
+                continue
+            for source_message_id in _string_list(item.get("source_message_ids")):
+                links.append(
+                    {
+                        "source_message_id": source_message_id,
+                        "relation": relation,
+                    }
+                )
+    return _dedupe_links(links)
+
+
 def _string_list(value: Any) -> list[str]:
     if isinstance(value, str):
         return [value] if value else []
     if not isinstance(value, (list, tuple)):
         return []
     return [str(item) for item in value if str(item or "")]
+
+
+def _payload_source_ids(payload: dict[str, Any]) -> set[str]:
+    normalized = validate_memory_payload(payload) or {}
+    result: set[str] = set()
+    for key in ("known_facts", "verified_answers", "user_constraints", "open_questions"):
+        for item in normalized.get(key) or []:
+            result.update(_string_list(item.get("source_message_ids")))
+    return result
 
 
 def _safe_int(value: Any) -> int | None:

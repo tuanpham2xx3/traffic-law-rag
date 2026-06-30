@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from traffic_rag.runtime.conversation_memory import (
+    ActiveMemory,
     assemble_recent_context,
     build_deterministic_memory,
     should_compact_messages,
@@ -129,3 +130,67 @@ def test_compaction_does_not_run_without_verified_answer() -> None:
     ]
 
     assert not should_compact_messages(rows, covered_until_sequence=0, message_threshold=4)
+
+
+def test_incremental_compaction_carries_forward_source_links() -> None:
+    previous = ActiveMemory(
+        memory_id="memory-v1",
+        memory_version=1,
+        covered_from_sequence=1,
+        covered_until_sequence=2,
+        status="active",
+        payload={
+            "schema_version": 1,
+            "user_intent": "first question",
+            "known_facts": [
+                {
+                    "fact": "first question",
+                    "source_message_ids": ["user-1"],
+                    "confidence": "user_stated",
+                }
+            ],
+            "verified_answers": [
+                {
+                    "summary": "first answer",
+                    "source_message_ids": ["assistant-1"],
+                    "citation_ids": ["chunk-1"],
+                    "source_verdict": "passed",
+                    "effective_date": None,
+                    "status": "accepted",
+                }
+            ],
+            "user_constraints": [],
+            "open_questions": [],
+            "entities": {},
+        },
+        token_count=20,
+    )
+    rows = [
+        {
+            "message_id": "user-2",
+            "sequence_number": 3,
+            "role": "user",
+            "content": "second question",
+        },
+        {
+            "message_id": "assistant-2",
+            "sequence_number": 4,
+            "role": "assistant",
+            "content": "second answer",
+            "status": "completed",
+            "source_verdict": "passed",
+            "citation_ids": ["chunk-2"],
+        },
+    ]
+
+    draft = build_deterministic_memory(rows, previous_memory=previous, force=True)
+
+    assert {
+        (link["source_message_id"], link["relation"]) for link in draft.source_links
+    } == {
+        ("user-1", "fact"),
+        ("assistant-1", "verified_answer"),
+        ("user-2", "fact"),
+        ("user-2", "open_question"),
+        ("assistant-2", "verified_answer"),
+    }

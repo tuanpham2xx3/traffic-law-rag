@@ -267,6 +267,32 @@ def test_metrics_evaluator_flags_queue_and_runtime(tmp_path: Path) -> None:
     assert {event.event_code for event in events} >= {"queue_depth_high", "runtime_not_ready"}
 
 
+def test_be14c_memory_metrics_are_aggregate_and_non_negative(tmp_path: Path) -> None:
+    store = SQLiteStore(tmp_path / "runtime.sqlite3")
+    store.migrate()
+
+    metrics = build_safe_metrics(
+        store=store,
+        queue=object(),
+        runtime_health={"ready": True},
+        state_dir=tmp_path,
+        memory_counters={
+            "selected": 7,
+            "stale": 2,
+            "rebuild_succeeded": 1,
+            "rebuild_dead_letter": -1,
+        },
+    )
+
+    assert metrics.as_dict()["memory_counters"] == {
+        "rebuild_dead_letter": 0,
+        "rebuild_succeeded": 1,
+        "selected": 7,
+        "stale": 2,
+    }
+    assert_safe_payload(metrics.as_dict())
+
+
 def test_retention_cleanup_removes_only_expired_safe_records(tmp_path: Path) -> None:
     store = SQLiteStore(tmp_path / "runtime.sqlite3")
     store.migrate()

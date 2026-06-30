@@ -40,11 +40,20 @@ from traffic_rag.repositories.analytics import AnalyticsRepository, FeedbackInpu
 from traffic_rag.repositories.chat_history import ChatHistoryRepository, FirstMessage
 from traffic_rag.runtime.conversation_memory import (
     COMPACTOR_VERSION,
+    MemoryEligibilityReason,
+    MemoryIdentity,
     build_deterministic_memory,
+    evaluate_memory_eligibility,
     memory_context_message,
     normalize_active_memory,
 )
-from traffic_rag.repositories.conversation_memory import ConversationMemoryRepository, ConversationMemoryWrite
+from traffic_rag.repositories.conversation_memory import (
+    ConversationMemoryConflict,
+    ConversationMemoryRepository,
+    ConversationMemoryWrite,
+    MemoryRebuildJob,
+)
+from traffic_rag.runtime.source_verification import VERIFIER_VERSION
 from traffic_rag.security import ContentCipher
 from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore
 from traffic_rag.monitoring import (
@@ -119,6 +128,14 @@ def _content_expiry(config: ProductionConfig) -> str:
     ).isoformat()
 
 
+def _memory_identity(runtime: ProductionRuntime | None) -> MemoryIdentity:
+    fingerprint = str(getattr(runtime, "corpus_fingerprint", "") or "")
+    return MemoryIdentity(
+        corpus_fingerprint=fingerprint,
+        verifier_version=VERIFIER_VERSION,
+    )
+
+
 async def _server_owned_recent_context(
     *,
     chat_history: ChatHistoryRepository,
@@ -127,6 +144,10 @@ async def _server_owned_recent_context(
     user_id: str,
     conversation_id: str,
     exclude_message_id: str | None,
+    runtime: ProductionRuntime | None = None,
+    context_enabled: bool = True,
+    rebuild_enabled: bool = True,
+    memory_counters: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     rows = await _decrypted_history_rows(
         chat_history=chat_history,
@@ -135,8 +156,8 @@ async def _server_owned_recent_context(
         conversation_id=conversation_id,
     )
     active_memory = None
-    if memory_repository is not None:
-        with suppress(Exception):
+    if memory_repository is not None and context_enabled:
+        try:
             active_memory_row = await memory_repository.get_active_memory(
                 user_id=user_id,
                 conversation_id=conversation_id,
@@ -148,7 +169,54 @@ async def _server_owned_recent_context(
                         aad=f"{user_id}:{conversation_id}:conversation_memory",
                     )
                 )
-                active_memory = normalize_active_memory(active_memory_row, memory_payload)
+                eligibility = evaluate_memory_eligibility(
+                    active_memory_row,
+                    memory_payload,
+                    _memory_identity(runtime),
+                )
+                if eligibility.usable:
+                    active_memory = eligibility.memory
+                    if memory_counters is not None:
+                        memory_counters["selected"] = memory_counters.get("selected", 0) + 1
+                else:
+                    reason = eligibility.reason.value
+                    if memory_counters is not None:
+                        memory_counters[reason] = memory_counters.get(reason, 0) + 1
+                    if (
+                        rebuild_enabled
+                        and eligibility.reason
+                        in {
+                            MemoryEligibilityReason.CORPUS_MISMATCH,
+                            MemoryEligibilityReason.VERIFIER_MISMATCH,
+                            MemoryEligibilityReason.SCHEMA_MISMATCH,
+                        }
+                    ):
+                        identity = _memory_identity(runtime)
+                        stale_reason = {
+                            MemoryEligibilityReason.CORPUS_MISMATCH: "stale_corpus",
+                            MemoryEligibilityReason.VERIFIER_MISMATCH: "stale_verifier",
+                            MemoryEligibilityReason.SCHEMA_MISMATCH: "incompatible_schema",
+                        }[eligibility.reason]
+                        await memory_repository.enqueue_stale_rebuild(
+                            user_id=user_id,
+                            conversation_id=conversation_id,
+                            memory_id=str(active_memory_row["memory_id"]),
+                            memory_version=int(active_memory_row["memory_version"]),
+                            stale_reason=stale_reason,
+                            idempotency_key=sha256_text(
+                                f"{active_memory_row['memory_id']}:{reason}:"
+                                f"{identity.corpus_fingerprint}:{identity.verifier_version}"
+                            )[:64],
+                            target_corpus_fingerprint=identity.corpus_fingerprint,
+                            target_verifier_version=identity.verifier_version,
+                        )
+                        if memory_counters is not None:
+                            memory_counters["rebuild_enqueued"] = (
+                                memory_counters.get("rebuild_enqueued", 0) + 1
+                            )
+        except Exception:
+            if memory_counters is not None:
+                memory_counters["invalid_omitted"] = memory_counters.get("invalid_omitted", 0) + 1
     context: list[dict[str, Any]] = []
     if active_memory is not None:
         memory_message = memory_context_message(active_memory)
@@ -184,6 +252,7 @@ async def _compact_conversation_memory(
         conversation_id=conversation_id,
     )
     previous_memory = None
+    expected_head_id = None
     expected_previous_version = None
     if active_memory is not None:
         previous_payload = json.loads(
@@ -193,7 +262,20 @@ async def _compact_conversation_memory(
             )
         )
         previous_memory = normalize_active_memory(active_memory, previous_payload)
-        expected_previous_version = previous_memory.memory_version if previous_memory is not None else None
+        if previous_memory is not None:
+            expected_head_id = previous_memory.memory_id
+            expected_previous_version = previous_memory.memory_version
+    elif await memory_repository.get_latest_memory(
+        user_id=user_id, conversation_id=conversation_id
+    ) is not None:
+        # A disputed/stale head must be rebuilt by the lifecycle worker.
+        return False
+    invalidations = await memory_repository.list_active_invalidations(
+        user_id=user_id, conversation_id=conversation_id
+    )
+    invalidated_ids = {str(item.get("source_message_id") or "") for item in invalidations}
+    if invalidated_ids:
+        rows = [row for row in rows if str(row.get("message_id") or "") not in invalidated_ids]
     candidate = build_deterministic_memory(
         rows,
         previous_memory=previous_memory,
@@ -214,15 +296,87 @@ async def _compact_conversation_memory(
             conversation_id=conversation_id,
             compactor_version=COMPACTOR_VERSION,
             source_corpus_fingerprint=str(getattr(runtime, "corpus_fingerprint", "unknown") or "unknown"),
+            source_verifier_version=VERIFIER_VERSION,
             covered_from_sequence=candidate.covered_from_sequence,
             covered_until_sequence=candidate.covered_until_sequence,
             memory_ciphertext=ciphertext,
             memory_key_version=content_cipher.key_version,
             memory_token_count=candidate.token_count,
             source_links=tuple((link["source_message_id"], link["relation"]) for link in candidate.source_links),
-            expected_previous_version=expected_previous_version,
+            expected_head_id=expected_head_id,
+            expected_head_version=expected_previous_version,
+            expected_invalidation_generation=max(
+                (int(item.get("generation") or 0) for item in invalidations),
+                default=0,
+            ),
         )
     )
+    return True
+
+
+async def _rebuild_conversation_memory(
+    *,
+    job: MemoryRebuildJob,
+    lease_owner: str,
+    chat_history: ChatHistoryRepository,
+    memory_repository: ConversationMemoryRepository,
+    content_cipher: ContentCipher,
+    runtime: ProductionRuntime | None,
+) -> bool:
+    identity = _memory_identity(runtime)
+    if not identity.corpus_fingerprint:
+        raise RuntimeError("memory_runtime_identity_missing")
+    rows = await _decrypted_history_rows(
+        chat_history=chat_history,
+        content_cipher=content_cipher,
+        user_id=job.user_id,
+        conversation_id=job.conversation_id,
+    )
+    invalidations = await memory_repository.list_active_invalidations(
+        user_id=job.user_id,
+        conversation_id=job.conversation_id,
+    )
+    invalidated_ids = {str(item.get("source_message_id") or "") for item in invalidations}
+    safe_rows = [row for row in rows if str(row.get("message_id") or "") not in invalidated_ids]
+    candidate = build_deterministic_memory(safe_rows, force=True)
+    latest = await memory_repository.get_latest_memory(
+        user_id=job.user_id,
+        conversation_id=job.conversation_id,
+    )
+    if not candidate.should_compact or latest is None:
+        await memory_repository.complete_rebuild_job(job_id=job.job_id, lease_owner=lease_owner)
+        return False
+    memory_id = str(uuid.uuid4())
+    ciphertext = content_cipher.encrypt(
+        json.dumps(candidate.payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")),
+        aad=f"{job.user_id}:{job.conversation_id}:conversation_memory",
+    )
+    await memory_repository.write_memory(
+        ConversationMemoryWrite(
+            memory_id=memory_id,
+            user_id=job.user_id,
+            conversation_id=job.conversation_id,
+            mode="rebuild",
+            compactor_version=COMPACTOR_VERSION,
+            source_corpus_fingerprint=identity.corpus_fingerprint,
+            source_verifier_version=identity.verifier_version,
+            covered_from_sequence=candidate.covered_from_sequence,
+            covered_until_sequence=candidate.covered_until_sequence,
+            memory_ciphertext=ciphertext,
+            memory_key_version=content_cipher.key_version,
+            memory_token_count=candidate.token_count,
+            source_links=tuple(
+                (link["source_message_id"], link["relation"]) for link in candidate.source_links
+            ),
+            expected_head_id=str(latest["memory_id"]),
+            expected_head_version=int(latest["memory_version"]),
+            expected_invalidation_generation=max(
+                (int(item.get("generation") or 0) for item in invalidations),
+                default=0,
+            ),
+        )
+    )
+    await memory_repository.complete_rebuild_job(job_id=job.job_id, lease_owner=lease_owner)
     return True
 
 
@@ -299,12 +453,26 @@ class ProductionState:
         self.worker_tasks: list[asyncio.Task[None]] = []
         self.cleanup_task: asyncio.Task[None] | None = None
         self.api_usage_alert_task: asyncio.Task[None] | None = None
+        self.memory_rebuild_task: asyncio.Task[None] | None = None
+        self.memory_rebuild_lease_owner = f"memory-worker-{uuid.uuid4().hex[:16]}"
         self.api_usage_alert_monitor: UsageAlertMonitor | None = None
         self.sse_connections: dict[str, int] = {}
         self.overload_counters: dict[str, int] = {
             "allowed": 0,
             "queue_full": 0,
             "provider_breaker_open": 0,
+        }
+        self.memory_counters: dict[str, int] = {
+            "selected": 0,
+            "stale": 0,
+            "invalid_omitted": 0,
+            "compaction_succeeded": 0,
+            "compaction_degraded": 0,
+            "conflict_retried": 0,
+            "conflict_retry_exhausted": 0,
+            "rebuild_enqueued": 0,
+            "rebuild_succeeded": 0,
+            "rebuild_failed": 0,
         }
         self.provider_budget_at_attempt = False
 
@@ -428,6 +596,95 @@ class ProductionState:
                         )
             await asyncio.sleep(self.config.api_usage_alert_interval_seconds)
 
+    async def start_memory_rebuild_loop(self) -> None:
+        if (
+            not self.config.memory_rebuild_enabled
+            or self.memory_repository is None
+            or self.chat_history is None
+            or self.content_cipher is None
+        ):
+            return
+        self.memory_rebuild_task = asyncio.create_task(
+            self._memory_rebuild_loop(),
+            name="traffic-rag-memory-rebuild",
+        )
+
+    async def stop_memory_rebuild_loop(self) -> None:
+        if self.memory_rebuild_task is None:
+            return
+        self.memory_rebuild_task.cancel()
+        await asyncio.gather(self.memory_rebuild_task, return_exceptions=True)
+        self.memory_rebuild_task = None
+
+    async def _memory_rebuild_loop(self) -> None:
+        assert self.memory_repository is not None
+        assert self.chat_history is not None
+        assert self.content_cipher is not None
+        while True:
+            try:
+                jobs = await self.memory_repository.claim_rebuild_jobs(
+                    lease_owner=self.memory_rebuild_lease_owner,
+                    limit=min(10, self.config.memory_rebuild_job_limit_per_user),
+                    lease_seconds=self.config.memory_rebuild_lease_seconds,
+                )
+                for job in jobs:
+                    try:
+                        rebuilt = await _rebuild_conversation_memory(
+                            job=job,
+                            lease_owner=self.memory_rebuild_lease_owner,
+                            chat_history=self.chat_history,
+                            memory_repository=self.memory_repository,
+                            content_cipher=self.content_cipher,
+                            runtime=self.runtime,
+                        )
+                        if rebuilt:
+                            self.memory_counters["rebuild_succeeded"] += 1
+                            self.store.record_safe_audit(
+                                event_code="memory_rebuild_succeeded",
+                                actor_hash=sha256_text(job.user_id),
+                                details={"trigger_kind": job.trigger_kind},
+                            )
+                    except ConversationMemoryConflict:
+                        self.memory_counters["conflict_retried"] += 1
+                        await self.memory_repository.fail_rebuild_job(
+                            job_id=job.job_id,
+                            lease_owner=self.memory_rebuild_lease_owner,
+                            error_code="memory_version_conflict",
+                            retryable=True,
+                            max_attempts=self.config.memory_rebuild_max_attempts,
+                            retry_delay_seconds=1,
+                        )
+                    except Exception:
+                        self.memory_counters["rebuild_failed"] += 1
+                        with suppress(Exception):
+                            await self.memory_repository.fail_rebuild_job(
+                                job_id=job.job_id,
+                                lease_owner=self.memory_rebuild_lease_owner,
+                                error_code="memory_rebuild_failed",
+                                retryable=True,
+                                max_attempts=self.config.memory_rebuild_max_attempts,
+                                retry_delay_seconds=5,
+                            )
+                        self.store.record_safe_audit(
+                            event_code="memory_rebuild_failed",
+                            actor_hash=sha256_text(job.user_id),
+                            details={"trigger_kind": job.trigger_kind},
+                        )
+                if jobs:
+                    purged = await self.memory_repository.purge_expired_checkpoints(
+                        keep_count=self.config.memory_checkpoint_keep_count,
+                        max_age_days=self.config.memory_checkpoint_max_age_days,
+                    )
+                    if purged:
+                        self.memory_counters["checkpoints_purged"] = (
+                            self.memory_counters.get("checkpoints_purged", 0) + purged
+                        )
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                self.memory_counters["rebuild_failed"] += 1
+            await asyncio.sleep(1)
+
     async def maybe_compact_conversation_memory(
         self,
         *,
@@ -442,28 +699,47 @@ class ProductionState:
             or self.content_cipher is None
         ):
             return
-        try:
-            compacted = await _compact_conversation_memory(
-                chat_history=self.chat_history,
-                memory_repository=self.memory_repository,
-                content_cipher=self.content_cipher,
-                config=self.config,
-                runtime=self.runtime,
-                user_id=user_id,
-                conversation_id=conversation_id,
-            )
-            if compacted:
+        for attempt in range(self.config.memory_conflict_max_attempts):
+            try:
+                compacted = await _compact_conversation_memory(
+                    chat_history=self.chat_history,
+                    memory_repository=self.memory_repository,
+                    content_cipher=self.content_cipher,
+                    config=self.config,
+                    runtime=self.runtime,
+                    user_id=user_id,
+                    conversation_id=conversation_id,
+                )
+                if compacted:
+                    self.memory_counters["compaction_succeeded"] += 1
+                    self.store.record_safe_audit(
+                        event_code="conversation_memory_compacted",
+                        actor_hash=sha256_text(str(user_id)),
+                        details={"conversation_id_hash": sha256_text(str(conversation_id))},
+                    )
+                return
+            except ConversationMemoryConflict:
+                self.memory_counters["conflict_retried"] += 1
+                if attempt + 1 < self.config.memory_conflict_max_attempts:
+                    await asyncio.sleep(0)
+                    continue
+                self.memory_counters["conflict_retry_exhausted"] += 1
                 self.store.record_safe_audit(
-                    event_code="conversation_memory_compacted",
+                    event_code="memory_conflict_retry_exhausted",
                     actor_hash=sha256_text(str(user_id)),
                     details={"conversation_id_hash": sha256_text(str(conversation_id))},
                 )
-        except Exception:
-            self.store.record_safe_audit(
-                event_code="memory_compaction_degraded",
-                actor_hash=sha256_text(str(user_id)),
-                details={"conversation_id_hash": sha256_text(str(conversation_id)), "message_id_hash": sha256_text(assistant_message_id)},
-            )
+            except Exception:
+                self.memory_counters["compaction_degraded"] += 1
+                self.store.record_safe_audit(
+                    event_code="memory_compaction_degraded",
+                    actor_hash=sha256_text(str(user_id)),
+                    details={
+                        "conversation_id_hash": sha256_text(str(conversation_id)),
+                        "message_id_hash": sha256_text(assistant_message_id),
+                    },
+                )
+                return
 
     async def _worker_loop(self) -> None:
         while True:
@@ -758,9 +1034,11 @@ def create_app(
         state.configure_provider_budget_gate()
         await state.start_workers()
         await state.start_api_usage_alert_loop()
+        await state.start_memory_rebuild_loop()
         try:
             yield
         finally:
+            await state.stop_memory_rebuild_loop()
             await state.stop_api_usage_alert_loop()
             await state.stop_cleanup_loop()
             await state.stop_workers()
@@ -1132,6 +1410,10 @@ def create_app(
                     user_id=principal.user_id,
                     conversation_id=conversation_id,
                     exclude_message_id=str(product_claim.get("message_id") or message_id),
+                    runtime=state.runtime,
+                    context_enabled=config.memory_context_enabled,
+                    rebuild_enabled=config.memory_rebuild_enabled,
+                    memory_counters=state.memory_counters,
                 )
                 claimed_request_id = str(product_claim.get("request_id") or request_id)
                 if claimed_request_id != request_id:
@@ -1310,13 +1592,21 @@ def create_app(
                 content_expires_at=_content_expiry(config) if comment_ciphertext else None,
             )
             try:
-                await state.analytics.upsert_feedback(feedback)
-                if rating == "dislike" and message_id and state.memory_repository is not None:
-                    with suppress(Exception):
-                        await state.memory_repository.mark_disputed_by_message(
-                            user_id=principal.user_id,
-                            source_message_id=message_id,
-                        )
+                if state.memory_repository is not None:
+                    identity = _memory_identity(state.runtime)
+                    await state.analytics.upsert_feedback_with_memory_lifecycle(
+                        feedback,
+                        conversation_id=None,
+                        trigger_identity=sha256_text(
+                            f"{principal.user_id}:{message_id or request_id}:{rating}"
+                        )[:64],
+                        target_corpus_fingerprint=identity.corpus_fingerprint,
+                        target_verifier_version=identity.verifier_version,
+                    )
+                    if rating == "dislike":
+                        state.memory_counters["rebuild_enqueued"] += 1
+                else:
+                    await state.analytics.upsert_feedback(feedback)
             except ValueError:
                 raise _safe_http_error(422, "invalid feedback")
             except Exception:
@@ -1626,6 +1916,7 @@ def create_app(
             environment="production",
             release_id=os.environ.get("TRAFFIC_RAG_RELEASE_ID", "local"),
             overload_counters=state.overload_counters,
+            memory_counters=state.memory_counters,
         )
         alerts = [event.safe_payload() for event in evaluate_alerts(metrics)]
         return {

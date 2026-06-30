@@ -158,6 +158,20 @@ class FakeMemoryRepository:
                 return row
         return None
 
+    async def get_latest_memory(self, *, user_id: str, conversation_id: str):
+        rows = [
+            row
+            for row in self.memories
+            if row["user_id"] == user_id and row["conversation_id"] == conversation_id
+        ]
+        return rows[-1] if rows else None
+
+    async def list_active_invalidations(self, *, user_id: str, conversation_id: str):
+        return ()
+
+    async def claim_rebuild_jobs(self, **kwargs):
+        return ()
+
     async def write_memory(self, memory) -> dict:
         for row in self.memories:
             if row["conversation_id"] == str(memory.conversation_id) and row["user_id"] == str(memory.user_id):
@@ -170,6 +184,7 @@ class FakeMemoryRepository:
             "memory_version": len(self.memories) + 1,
             "compactor_version": memory.compactor_version,
             "source_corpus_fingerprint": memory.source_corpus_fingerprint,
+            "source_verifier_version": memory.source_verifier_version,
             "covered_from_sequence": memory.covered_from_sequence,
             "covered_until_sequence": memory.covered_until_sequence,
             "memory_ciphertext": memory.memory_ciphertext,
@@ -197,12 +212,29 @@ class FakeMemoryRepository:
 
 
 class FakeAnalytics:
-    def __init__(self) -> None:
+    def __init__(self, memory_repository: FakeMemoryRepository | None = None) -> None:
         self.feedback: list[object] = []
+        self.memory_repository = memory_repository
 
     async def upsert_feedback(self, feedback) -> dict:
         self.feedback.append(feedback)
         return {"feedback_id": str(uuid.uuid4()), "message_id": str(feedback.message_id or "")}
+
+    async def upsert_feedback_with_memory_lifecycle(self, feedback, **kwargs) -> dict:
+        row = await self.upsert_feedback(feedback)
+        invalidated = False
+        if (
+            feedback.rating == "dislike"
+            and feedback.message_id
+            and self.memory_repository is not None
+        ):
+            invalidated = bool(
+                await self.memory_repository.mark_disputed_by_message(
+                    user_id=str(feedback.user_id),
+                    source_message_id=str(feedback.message_id),
+                )
+            )
+        return {"feedback": row, "memory": {"invalidated": invalidated}}
 
 
 def token(user_id: str) -> str:
@@ -396,7 +428,7 @@ def test_followup_prompt_uses_server_loaded_history_context(tmp_path: Path) -> N
 def test_verified_turns_compact_into_active_memory_and_dislike_disputes_it(tmp_path: Path) -> None:
     history = FakeHistory()
     memory = FakeMemoryRepository()
-    analytics = FakeAnalytics()
+    analytics = FakeAnalytics(memory)
     app = build_app(tmp_path, history, memory_repository=memory, analytics=analytics)
     with TestClient(app, base_url=f"https://{API_HOST}") as client:
         csrf = create_session(client)

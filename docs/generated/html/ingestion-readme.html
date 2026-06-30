@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="ingestion-readme.html" style="background:#fff;font-weight:700">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</h1>
+      <p class="meta">Source: <code>03-corpus-data/ingestion-readme.md</code> - Group: Corpus and data</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="ingestion-pdf-markdown-pipeline-traffic-rag-2"><code>ingestion/</code> — PDF → Markdown pipeline (Traffic-RAG §2)</h1>
+<p>Package Python triển khai mục <strong>§2</strong> của checklist <a href="../docs/traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.md">docs/traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.md</a>: đọc PDF pháp luật trong <code>data/laws/raw/</code>, <strong>làm sạch</strong> và <strong>chuẩn hoá cấu trúc</strong> (Chương / Điều / Khoản / Điểm), ghi ra Markdown + YAML front-matter để chunker §3 đọc lại.</p>
+<p>&gt; Đây là tầng <strong>offline + idempotent</strong>: không embed, không chunk, không gọi LLM.</p>
+<hr>
+<h2 id="1-y-u-c-u">1. Yêu cầu</h2>
+<ul><li><strong>Python 3.11+</strong> (Windows: dùng launcher <code>py -3</code>).</li><li>Đã cài package ở chế độ editable từ thư mục gốc repo (<code>c:\PROJECT\GP</code>):</li></ul>
+<pre><code>py -3 -m pip install -e &quot;.[dev]&quot;</code></pre>
+<p>Lệnh trên đọc <a href="../pyproject.toml">pyproject.toml</a> và kéo về <code>pdfplumber</code>, <code>PyYAML</code>, <code>pymupdf</code>, <code>pytesseract</code>, <code>pillow</code>, cùng <code>pytest</code> (optional <code>[dev]</code>).</p>
+<p><strong>OCR (Tesseract):</strong> pipeline OCR dùng <a href="https://github.com/tesseract-ocr/tesseract">Tesseract</a> đã cài trên máy (Windows: thường <code>C:\Program Files\Tesseract-OCR</code>). Ngôn ngữ <strong><code>vie</code></strong> được ưu tiên khi có file traineddata trong repo (cách lấy file: §4.7; chi tiết triển khai: §8.2).</p>
+<hr>
+<h2 id="2-folder-layout">2. Folder layout</h2>
+<pre><code>ingestion/
+├── README.md            &lt;- file này
+├── __init__.py          &lt;- version + docstring package
+├── __main__.py          &lt;- cho phép chạy `py -3 -m ingestion ...`
+├── cli.py               &lt;- argparse + orchestration (manifest, --pilot, --dry-run, ...)
+├── extract.py           &lt;- pdfplumber: word → line, validate + render bảng → Markdown; fallback OCR nếu toàn bộ trang rỗng
+├── ocr.py               &lt;- PyMuPDF render trang → Tesseract (ưu tiên `vie` + tessdata trong repo)
+├── tables.py            &lt;- hàm thuần: validate bảng, flatten header 2 tầng, sinh facts
+├── bbox.py              &lt;- helper bbox bảng (loại word nằm trong bảng đã accept)
+├── clean.py             &lt;- NFC, regex nhiễu, merge dòng, format heading ATX
+└── frontmatter.py       &lt;- ghép YAML front-matter + body</code></pre>
+<p>Script hỗ trợ (thư mục <a href="../scripts/">scripts/</a>):</p>
+<ul><li><code>fetch_tesseract_vie_tessdata.py</code> — tải <code>vie.traineddata</code> (tessdata_fast) và sao chép <code>eng</code>/<code>osd</code> từ bản cài hệ thống vào <code>data/tesseract-tessdata/tessdata/</code>.</li><li><code>ingest_pilot_image_only_manifest.py</code> — ingest lại <strong>chỉ</strong> các PDF trong manifest <strong>không có lớp text</strong> (scan), ghi vào <code>_pilot/</code>.</li></ul>
+<p>Phụ thuộc bên ngoài package (không chỉnh tại đây):</p>
+<ul><li><a href="../data/laws/raw/">data/laws/raw/</a> — PDF gốc.</li><li><a href="../data/laws/corpus_v1_manifest.yaml">data/laws/corpus_v1_manifest.yaml</a> — danh sách entry PDF corpus v1 + metadata (số lượng theo file manifest).</li><li><a href="../data/laws/preprocessed/">data/laws/preprocessed/</a> — output <code>.md</code> (tạo bởi pipeline).</li><li><code>data/tesseract-tessdata/tessdata/*.traineddata</code> — gói ngôn ngữ Tesseract dùng cho OCR tiếng Việt (tạo bởi <code>scripts/fetch_tesseract_vie_tessdata.py</code>; mặc định <strong>gitignore</strong> để không commit file lớn).</li><li><a href="../tests/test_ingestion_unit.py">tests/test_ingestion_unit.py</a> — pytest cho hàm thuần.</li></ul>
+<hr>
+<h2 id="3-ch-c-n-ng-t-ng-file">3. Chức năng từng file</h2>
+<div class="table-wrap"><table>
+<tr><th>File</th><th>Hàm chính</th><th>Vai trò</th></tr>
+<tr><td><code>cli.py</code></td><td><code>main</code>, <code>process_one_pdf</code>, <code>load_manifest</code></td><td>Đầu vào CLI; đọc manifest hoặc <code>--pdf</code>; orchestration đọc PDF → clean → ghi <code>.md</code> + <code>_last_ingest_stats.json</code>. Nếu body sau clean rỗng thì thêm <code>empty_after_clean</code> vào <code>warnings</code>.</td></tr>
+<tr><td><code>__main__.py</code></td><td>gọi <code>main()</code></td><td>Cho phép <code>py -3 -m ingestion</code>.</td></tr>
+<tr><td><code>extract.py</code></td><td><code>pdf_to_raw_markdown</code>, <code>extract_page_markdown</code>, <code>table_to_markdown</code>, <code>_accepted_tables</code></td><td>Mở PDF bằng <code>pdfplumber</code> với <code>TABLE_SETTINGS</code> chặt; validate từng bảng bằng <code>is_likely_real_table</code>, render bảng đã accept (kèm caption <code><strong>Bảng N</strong></code> + diễn giải), reclaim word của bảng bị reject về luồng văn bản, đẩy <code>rejected_table:&lt;reason&gt;</code> vào <code>warnings</code>. Nếu ghép toàn tài liệu vẫn rỗng (PDF scan không text layer) thì gọi <code>ocr.ocr_pdf_to_text</code> và thêm <code>ocr_fallback_used</code> (hoặc cảnh báo lỗi OCR) vào <code>warnings</code>.</td></tr>
+<tr><td><code>ocr.py</code></td><td><code>ocr_pdf_to_text</code>, <code>_use_repo_tessdata_if_ready</code></td><td>Render từng trang (PyMuPDF, DPI mặc định 300) → ảnh PNG → <code>pytesseract.image_to_string</code>. Đặt <code>TESSDATA_PREFIX</code> trỏ thẳng vào thư mục chứa <code>*.traineddata</code> trong repo khi đủ <code>vie</code> + <code>eng</code> (§4.7, §8.2).</td></tr>
+<tr><td><code>tables.py</code></td><td><code>is_likely_real_table</code>, <code>flatten_hierarchical_header</code>, <code>table_to_facts</code>, <code>RE_TABLE_CAPTION</code></td><td>Hàm thuần (không phụ thuộc <code>pdfplumber</code>): lọc bảng giả bằng heuristic (cột rỗng, fragment đầu/cuối cell), gộp header 2 tầng kiểu <code>Top — Sub</code>, sinh blockquote <code>&gt; Diễn giải Bảng N: ...</code> cho RAG embedding.</td></tr>
+<tr><td><code>bbox.py</code></td><td><code>get_table_bboxes</code>, <code>word_center_inside_any_table</code>, <code>point_inside_bbox</code></td><td>Tính / kiểm tra hộp giới hạn của bảng. Dùng để không duplicate text giữa phần chữ và bảng đã accept.</td></tr>
+<tr><td><code>clean.py</code></td><td><code>clean_text</code>, <code>merge_lines</code>, <code>format_headings</code></td><td>NFC, bỏ header/footer/page number, ghép dòng gãy có điều kiện (giữ nguyên dòng bắt đầu bằng `</td><td><code>, </code>&gt;<code>, </code>**<code> để bảo toàn bảng/caption/blockquote), nâng </code>Chương<code> / </code>Phần<code> / </code>Điều N.<code> / </code>Mục N<code> thành </code>#<code> / </code>##<code> / </code>###`.</td></tr>
+<tr><td><code>frontmatter.py</code></td><td><code>build_markdown_file</code>, <code>dump_front_matter</code></td><td>Đóng gói metadata (doc_id, official_symbol, …) thành YAML front-matter trước body.</td></tr>
+<tr><td><code>__init__.py</code></td><td><code>__version__</code></td><td>Đánh dấu package, hằng version.</td></tr>
+</table></div>
+<hr>
+<h2 id="4-c-ch-ch-y">4. Cách chạy</h2>
+<p>&gt; Chạy từ <strong>thư mục gốc repo</strong> (<code>c:\PROJECT\GP</code>).</p>
+<h3 id="4-1-m-t-l-n-c-i-package">4.1 Một lần — cài package</h3>
+<pre><code>py -3 -m pip install -e &quot;.[dev]&quot;</code></pre>
+<h3 id="4-2-dry-run-to-n-b-manifest-ki-m-tra-tr-c-khi-x-l-th-t">4.2 Dry-run toàn bộ manifest (kiểm tra trước khi xử lý thật)</h3>
+<pre><code>py -3 -m ingestion --manifest data/laws/corpus_v1_manifest.yaml --dry-run</code></pre>
+<p>Không đọc PDF, không sinh <code>.md</code>; chỉ log từng cặp <code>pdf -&gt; md</code> để xác minh manifest + đường dẫn.</p>
+<h3 id="4-3-pilot-ch-m-t-doc-id-ghi-v-o-nh-nh-pilot">4.3 Pilot — chỉ một <code>doc_id</code>, ghi vào nhánh <code>_pilot/</code></h3>
+<pre><code>py -3 -m ingestion --pilot --only TT-38-2024-BGTVT \
+  --manifest data/laws/corpus_v1_manifest.yaml</code></pre>
+<p>Sinh <code>data/laws/preprocessed/_pilot/TT-38-2024-BGTVT/...md</code>; không đè bản full run.</p>
+<h3 id="4-4-full-corpus-v1-production">4.4 Full corpus v1 (production)</h3>
+<pre><code>py -3 -m ingestion --manifest data/laws/corpus_v1_manifest.yaml</code></pre>
+<p>Sinh <code>data/laws/preprocessed/&lt;doc_id&gt;/&lt;stem&gt;.md</code> cho mọi entry trong manifest + <code>data/laws/preprocessed/_runs/_last_ingest_stats.json</code>.</p>
+<h3 id="4-5-m-t-pdf-r-i-kh-ng-c-n-manifest">4.5 Một PDF rời (không cần manifest)</h3>
+<pre><code>py -3 -m ingestion --pdf data/laws/raw/LAW-TTATGTDB-2024_bundle/TT-38-2024-BGTVT.pdf \
+  --doc-id TT-38-2024-BGTVT \
+  --official-symbol 38/2024/TT-BGTVT \
+  --issuer &quot;Bộ GTVT&quot; \
+  --title &quot;TT38 tốc độ và khoảng cách an toàn&quot;</code></pre>
+<h3 id="4-6-test">4.6 Test</h3>
+<pre><code>py -3 -m pytest -q</code></pre>
+<h3 id="4-7-tessdata-ti-ng-vi-t-m-t-l-n-tr-n-m-y-m-i-sau-clone">4.7 Tessdata tiếng Việt (một lần trên máy mới / sau clone)</h3>
+<pre><code>py -3 -m tools.ops.fetch_tesseract_vie_tessdata</code></pre>
+<p>Tải <code>vie.traineddata</code> (từ <a href="https://github.com/tesseract-ocr/tessdata_fast">tessdata_fast</a>) và sao chép <code>eng</code>/<code>osd</code> từ bản Tesseract hệ thống vào <code>data/tesseract-tessdata/tessdata/</code>. Biến môi trường <code>TESSDATA_PREFIX</code> phải trỏ tới <strong>thư mục chứa trực tiếp</strong> các file <code>*.traineddata</code> (code trong <code>ocr.py</code> đã xử lý đúng để <code>pytesseract.get_languages()</code> nhận <code>vie</code>).</p>
+<h3 id="4-8-pilot-ch-ingest-l-i-c-c-pdf-scan-kh-ng-c-text-layer">4.8 Pilot — chỉ ingest lại các PDF scan (không có text layer)</h3>
+<pre><code>py -3 -m tools.probes.ingest_pilot_image_only_manifest</code></pre>
+<p>Đọc manifest, lọc PDF mà trang 1 không có <code>extract_words</code> / <code>extract_text</code>, ghi ra <code>data/laws/preprocessed/_pilot/&lt;doc_id&gt;/&lt;stem&gt;.md</code> với metadata đúng entry manifest. Hữu ích sau khi cập nhật tessdata hoặc chỉnh OCR.</p>
+<hr>
+<h2 id="5-c-cli-t-m-t-t">5. Cờ CLI (tóm tắt)</h2>
+<div class="table-wrap"><table>
+<tr><th>Cờ</th><th>Ý nghĩa</th><th>Mặc định</th></tr>
+<tr><td><code>--manifest &lt;path&gt;</code></td><td>YAML manifest (đường dẫn PDF + metadata)</td><td><code>data/laws/corpus_v1_manifest.yaml</code></td></tr>
+<tr><td><code>--repo-root &lt;path&gt;</code></td><td>Gốc repo để giải đường dẫn <code>data/laws/raw/...</code></td><td>Tự suy từ manifest, fallback cwd</td></tr>
+<tr><td><code>--pdf &lt;path&gt;</code></td><td>Một PDF (bỏ qua manifest)</td><td>—</td></tr>
+<tr><td><code>--doc-id</code>, <code>--official-symbol</code>, <code>--title</code>, <code>--issuer</code></td><td>Metadata khi dùng <code>--pdf</code></td><td>—</td></tr>
+<tr><td><code>--only &lt;DOC_ID&gt;</code></td><td>Lọc manifest theo <code>doc_id</code></td><td>tất cả</td></tr>
+<tr><td><code>--pilot</code></td><td>Output vào <code>data/laws/preprocessed/_pilot/...</code></td><td>tắt</td></tr>
+<tr><td><code>--out-dir &lt;path&gt;</code></td><td>Ghi đè thư mục output</td><td><code>data/laws/preprocessed</code></td></tr>
+<tr><td><code>--dry-run</code></td><td>Chỉ log, không sinh <code>.md</code></td><td>tắt</td></tr>
+<tr><td><code>-v</code>, <code>--verbose</code></td><td>Log DEBUG</td><td>INFO</td></tr>
+</table></div>
+<hr>
+<h2 id="6-output-md-m-u">6. Output <code>.md</code> mẫu</h2>
+<p>Front-matter + body điển hình:</p>
+<pre><code>---
+doc_id: TT-38-2024-BGTVT
+official_symbol: 38/2024/TT-BGTVT
+title: Circular 38 speed and safe distance
+issuer: Ministry of Transport
+status: active
+effective_date: null
+version_date: null
+effective_date_verified: false
+source_pdf: LAW-TTATGTDB-2024_bundle/TT-38-2024-BGTVT.pdf
+warnings:
+  - &quot;page_7:rejected_table:boundary_fragments&quot;
+---
+
+# Chương I QUY ĐỊNH CHUNG
+## Điều 1. Phạm vi điều chỉnh
+Thông tư này quy định về tốc độ thiết kế ...</code></pre>
+<p>Bảng có caption + (nếu có) header 2 tầng + diễn giải. Mỗi bảng tự thành một block, chunker §3 không xé được:</p>
+<pre><code>**Bảng 3**
+| Tốc độ lưu hành (V km/h) | Khoảng cách an toàn (m) |
+| --- | --- |
+| V = 60 | 35 |
+| 60 &lt; V ≤ 80 | 55 |
+| 80 &lt; V ≤ 100 | 70 |
+| 100 &lt; V ≤ 120 | 100 |
+
+&gt; Diễn giải Bảng 3: V = 60: Khoảng cách an toàn (m)=35. 60 &lt; V ≤ 80: Khoảng cách an toàn (m)=55. 80 &lt; V ≤ 100: Khoảng cách an toàn (m)=70. 100 &lt; V ≤ 120: Khoảng cách an toàn (m)=100.</code></pre>
+<p>Với bảng header 2 tầng (Bảng 1 / 2 của TT-38) header được gộp thành dạng <code>Top — Sub</code>, ví dụ <code>Tốc độ khai thác tối đa (km/h) — Đường đôi; đường một chiều có từ hai làn xe cơ giới trở lên</code>.</p>
+<p>Stats run: <a href="../data/laws/preprocessed/_runs/_last_ingest_stats.json">data/laws/preprocessed/_runs/_last_ingest_stats.json</a>. Trường <code>warnings[]</code> ghi nhận từng bảng bị reject với <code>reason</code> để audit.</p>
+<p>Văn bản <strong>chỉ có ảnh scan</strong> (không text layer): sau bước <code>pdfplumber</code>, nếu chuỗi ghép rỗng thì dùng OCR; front-matter thường có:</p>
+<pre><code>warnings:
+  - ocr_fallback_used</code></pre>
+<p>(không còn <code>empty_after_clean</code> khi OCR thành công).</p>
+<hr>
+<h2 id="7-lu-ng-x-l-n-i-b-cho-m-i-pdf">7. Luồng xử lý nội bộ (cho mỗi PDF)</h2>
+<pre><code>manifest entry / --pdf
+        │
+        ▼
+extract.pdf_to_raw_markdown
+   │
+   ├── Vòng lặp từng trang: extract.extract_page_markdown(page)   (pdfplumber)
+   │     ├── extract._accepted_tables(page)
+   │     │     ├── page.find_tables(TABLE_SETTINGS)
+   │     │     ├── pdfplumber Table.extract() → raw rows
+   │     │     └── tables.is_likely_real_table(rows)
+   │     │            ├── accept → giữ (y, rows, bbox)
+   │     │            └── reject → warnings.append(&quot;rejected_table:&lt;reason&gt;&quot;)
+   │     ├── extract._words_outside_tables(page, accepted_bboxes)
+   │     ├── interleave text + table theo y; caption → table_to_markdown
+   │     └── …
+   │
+   ├── Ghép các trang → raw_md
+   │
+   ├── (nếu raw_md rỗng sau ghép — PDF scan, không text layer)
+   │        ▼
+   │   ocr.ocr_pdf_to_text                         (PyMuPDF + Tesseract, ưu tiên vie)
+   │        └── warnings: ocr_fallback_used, …
+   │
+   ▼
+clean.clean_text                            (NFC, regex, merge dòng có điều kiện)
+        │
+        ▼
+clean.format_headings                       (# Chương / ## Điều / ### Mục)
+        │
+        ▼
+frontmatter.build_markdown_file             (YAML + body)
+        │
+        ▼
+data/laws/preprocessed/&lt;doc_id&gt;/&lt;stem&gt;.md</code></pre>
+<p>Điểm nhấn:</p>
+<ul><li><strong><code>TABLE_SETTINGS</code></strong> ép <code>vertical_strategy=&quot;lines&quot;</code> + dung sai chặt hơn để giảm bảng giả từ paragraph.</li><li><strong><code>is_likely_real_table</code></strong> là lớp phòng thủ thứ hai: heuristic content-based (cell rỗng, tiny, fragment đầu/cuối, sparse-space) bắt false-positive mà <code>find_tables</code> vẫn lọt.</li><li><strong>Reclaim words</strong>: khi reject một bảng, <code>_words_outside_tables</code> không loại words trong bbox đó nữa → khôi phục được nội dung paragraph thật (ví dụ Điều 12 của TT-38).</li><li><strong>Caption + facts trong cùng block</strong>: bảo đảm chunker §3 không tách <code>Bảng N</code> khỏi bảng và luôn có &quot;diễn giải&quot; cho embedding RAG.</li><li><strong>OCR</strong>: chỉ chạy khi <code>pdfplumber</code> không lấy được chữ; chậm hơn nhiều so với PDF có text (tỉ lệ cỡ vài giây mỗi trang ở DPI 300, phụ thuộc CPU).</li></ul>
+<hr>
+<h2 id="8-th-c-thi-tr-n-corpus-v1-v-nh-gi-pipeline">8. Đã thực thi trên corpus v1 và đánh giá pipeline</h2>
+<h3 id="8-1-ph-n-lo-i-pdf-trong-manifest-v1-heuristic-trang-1">8.1 Phân loại PDF trong manifest v1 (heuristic trang 1)</h3>
+<p>Kiểm tra <code>extract_words()</code> và <code>extract_text()</code> trên trang đầu — <strong>phụ thuộc nội dung manifest hiện tại</strong>. Ví dụ sau khi chỉnh corpus v1 (8 entry): các luật PDF thường có lớp text; một số NĐ/TT-BCA bản scan (ví dụ <code>ND-168-2024</code>, <code>TT-79-2024-BCA</code>, <code>TT-65-2024-BCA</code>) có thể không có text layer và cần OCR.</p>
+<p>Trước khi có OCR, PDF scan tạo <code>.md</code> gần như rỗng; <code>cli.py</code> gắn <code>empty_after_clean</code> vì <code>clean_text</code> sau chuỗi rỗng vẫn rỗng.</p>
+<h3 id="8-2-tri-n-khai-th-m">8.2 Đã triển khai thêm</h3>
+<ul><li><strong>Fallback OCR</strong> trong <code>extract.pdf_to_raw_markdown</code>: khi ghép markdown từ <code>pdfplumber</code> rỗng → <code>ocr.ocr_pdf_to_text</code>.</li><li><strong><code>ingestion/ocr.py</code></strong>: render PyMuPDF (DPI mặc định 300) → Pillow → Tesseract; ưu tiên ngôn ngữ <strong><code>vie</code></strong> khi có traineddata trong repo; <code>TESSDATA_PREFIX</code> trỏ vào <code>data/tesseract-tessdata/tessdata</code> (cần đủ <code>vie.traineddata</code> + <code>eng.traineddata</code> vì khi set prefix Tesseract chỉ đọc một cây thư mục).</li><li><strong>Script</strong> <code>scripts/fetch_tesseract_vie_tessdata.py</code> và <code>scripts/ingest_pilot_image_only_manifest.py</code> (chạy lại ingest pilot cho đúng các PDF scan).</li><li><strong>Phụ thuộc</strong> trong <a href="../pyproject.toml">pyproject.toml</a>: <code>pymupdf</code>, <code>pytesseract</code>, <code>pillow</code> (cùng <code>pdfplumber</code>, <code>PyYAML</code>).</li></ul>
+<h3 id="8-3-k-t-qu-pilot-sau-ocr-ti-ng-vi-t-l-ch-s-ch-y-th">8.3 Kết quả pilot sau OCR tiếng Việt (lịch sử chạy thử)</h3>
+<p>Đã từng chạy <code>ingest_pilot_image_only_manifest.py</code> trên bộ manifest cũ gồm nhiều PDF scan BCA/NĐ (thời điểm đó khoảng sáu file lớn); tổng thời gian OCR cỡ <strong>mười mấy phút</strong> tùy máy. Sau mỗi lần đổi manifest, chạy lại script hoặc <code>py -3 -m ingestion --pilot</code> để cập nhật <code>_pilot/</code>.</p>
+<p><strong>Chất lượng:</strong></p>
+<ul><li><strong>Luồng pdfplumber</strong> (PDF có text): cấu trúc Chương / Điều và bảng markdown ổn; <code>warnings</code> thường có <code>page_<em>:rejected_table:</em></code> khi bảng bị từ chối nhưng chữ vẫn được reclaim về đoạn văn khi hợp lý.</li><li><strong>Luồng OCR + <code>vie</code></strong>: tiếng Việt đọc được, dấu tốt hơn hẳn so với chỉ <code>eng</code>; vẫn có lỗi kiểu nhầm ký tự số/chữ (<code>11</code> vs <code>l1</code>), vài từ ghép sai — chấp nhận được cho RAG nếu có bước post-check hoặc trích dẫn nguồn PDF.</li></ul>
+<h3 id="8-4-g-i-ti-p-theo-kh-ng-b-t-bu-c">8.4 Gợi ý tiếp theo (không bắt buộc)</h3>
+<ul><li>Giảm DPI OCR (ví dụ 200) nếu cần tăng tốc, đổi lại chất lượng.</li><li>Post-process OCR: chuẩn hoá “Điều / Chương” khi OCR trả về không có dấu chấm sau số điều (tuỳ corpus).</li><li>Thêm <code>vie</code> vào máy build CI nếu chạy ingest trong pipeline (hoặc cache <code>data/tesseract-tessdata</code>).</li></ul>
+<hr>
+<h2 id="9-m-r-ng">9. Mở rộng</h2>
+<ul><li><strong>Thêm văn bản mới</strong> (v2): thêm entry vào <a href="../data/laws/corpus_v1_manifest.yaml">data/laws/corpus_v1_manifest.yaml</a> (hoặc một file <code>corpus_v2_manifest.yaml</code> riêng) và chạy lại lệnh full.</li><li><strong>Tinh chỉnh regex clean</strong> khi gặp pattern noise mới: sửa <a href="clean.py">clean.py</a>, thêm test ở <a href="../tests/test_ingestion_unit.py">tests/test_ingestion_unit.py</a>.</li><li><strong>Tinh chỉnh ngưỡng validator</strong> (<code>is_likely_real_table</code> trong <a href="tables.py">tables.py</a>) nếu corpus mới làm bảng thật bị reject hoặc bảng giả lọt qua: chỉnh <code>boundary_ratio</code>, <code>empty_ratio</code>, <code>fragment_ratio</code>, <code>sparse_ratio</code>. Mỗi reason đều xuất hiện trong <code>warnings</code> để tracking.</li><li><strong>Tinh chỉnh <code>TABLE_SETTINGS</code></strong> trong <a href="extract.py">extract.py</a> nếu PDF mới không có ruling lines: relax sang <code>{&quot;vertical_strategy&quot;: &quot;lines&quot;, &quot;horizontal_strategy&quot;: &quot;text&quot;}</code> hoặc <code>&quot;lines_strict&quot;</code> tuỳ trường hợp.</li><li><strong>Tuỳ biến diễn giải bảng</strong>: chỉnh <code>max_rows</code> / <code>max_label_len</code> của <code>table_to_facts</code> nếu bảng dài hoặc cột 1 quá dài; hoặc tắt facts cho một số loại bảng bằng cách thêm cờ.</li><li><strong>Strategy theo loại văn bản</strong> (TT vs NĐ vs Luật): thêm tham số <code>strategy</code> vào <code>clean_text</code> / <code>format_headings</code> nếu cần xử lý khác nhau (ví dụ phụ lục dùng <code>Mục</code> / <code>Bảng</code> thay vì <code>Điều</code>).</li></ul>
+</article></main>
+  </div>
+</body>
+</html>

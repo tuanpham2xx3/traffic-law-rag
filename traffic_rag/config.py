@@ -177,9 +177,17 @@ class ProductionConfig:
     new_conversations_per_minute: int = 10
     max_active_conversations_per_user: int = 100
     memory_compaction_enabled: bool = True
+    memory_context_enabled: bool = True
+    memory_rebuild_enabled: bool = True
     memory_context_token_budget: int = 800
     memory_compaction_message_threshold: int = 4
     memory_compaction_token_threshold: int = 600
+    memory_conflict_max_attempts: int = 3
+    memory_rebuild_max_attempts: int = 3
+    memory_rebuild_lease_seconds: int = 60
+    memory_rebuild_job_limit_per_user: int = 20
+    memory_checkpoint_keep_count: int = 5
+    memory_checkpoint_max_age_days: int = 30
 
     def __post_init__(self) -> None:
         if self.state_db_path is not None:
@@ -569,6 +577,16 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             values.get("TRAFFIC_RAG_MEMORY_COMPACTION_ENABLED"),
             default=True,
         ),
+        memory_context_enabled=_bool(
+            "TRAFFIC_RAG_MEMORY_CONTEXT_ENABLED",
+            values.get("TRAFFIC_RAG_MEMORY_CONTEXT_ENABLED"),
+            default=True,
+        ),
+        memory_rebuild_enabled=_bool(
+            "TRAFFIC_RAG_MEMORY_REBUILD_ENABLED",
+            values.get("TRAFFIC_RAG_MEMORY_REBUILD_ENABLED"),
+            default=True,
+        ),
         memory_context_token_budget=_int_between(
             "TRAFFIC_RAG_MEMORY_CONTEXT_TOKEN_BUDGET",
             values.get("TRAFFIC_RAG_MEMORY_CONTEXT_TOKEN_BUDGET"),
@@ -589,6 +607,48 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             default=600,
             minimum=100,
             maximum=8000,
+        ),
+        memory_conflict_max_attempts=_int_between(
+            "TRAFFIC_RAG_MEMORY_CONFLICT_MAX_ATTEMPTS",
+            values.get("TRAFFIC_RAG_MEMORY_CONFLICT_MAX_ATTEMPTS"),
+            default=3,
+            minimum=1,
+            maximum=5,
+        ),
+        memory_rebuild_max_attempts=_int_between(
+            "TRAFFIC_RAG_MEMORY_REBUILD_MAX_ATTEMPTS",
+            values.get("TRAFFIC_RAG_MEMORY_REBUILD_MAX_ATTEMPTS"),
+            default=3,
+            minimum=1,
+            maximum=10,
+        ),
+        memory_rebuild_lease_seconds=_int_between(
+            "TRAFFIC_RAG_MEMORY_REBUILD_LEASE_SECONDS",
+            values.get("TRAFFIC_RAG_MEMORY_REBUILD_LEASE_SECONDS"),
+            default=60,
+            minimum=15,
+            maximum=900,
+        ),
+        memory_rebuild_job_limit_per_user=_int_between(
+            "TRAFFIC_RAG_MEMORY_REBUILD_JOB_LIMIT_PER_USER",
+            values.get("TRAFFIC_RAG_MEMORY_REBUILD_JOB_LIMIT_PER_USER"),
+            default=20,
+            minimum=1,
+            maximum=100,
+        ),
+        memory_checkpoint_keep_count=_int_between(
+            "TRAFFIC_RAG_MEMORY_CHECKPOINT_KEEP_COUNT",
+            values.get("TRAFFIC_RAG_MEMORY_CHECKPOINT_KEEP_COUNT"),
+            default=5,
+            minimum=1,
+            maximum=50,
+        ),
+        memory_checkpoint_max_age_days=_int_between(
+            "TRAFFIC_RAG_MEMORY_CHECKPOINT_MAX_AGE_DAYS",
+            values.get("TRAFFIC_RAG_MEMORY_CHECKPOINT_MAX_AGE_DAYS"),
+            default=30,
+            minimum=1,
+            maximum=365,
         ),
     )
     return config.validate()

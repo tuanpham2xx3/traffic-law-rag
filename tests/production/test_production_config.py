@@ -25,6 +25,42 @@ def test_production_config_defaults_are_locked() -> None:
     assert config.global_daily_limit == 4000
     assert config.per_project_rpm == 12
     assert config.per_project_daily_limit == 400
+    assert config.memory_context_enabled is True
+    assert config.memory_rebuild_enabled is True
+    assert config.memory_conflict_max_attempts == 3
+    assert config.memory_rebuild_max_attempts == 3
+    assert config.memory_rebuild_lease_seconds == 60
+    assert config.memory_rebuild_job_limit_per_user == 20
+    assert config.memory_checkpoint_keep_count == 5
+    assert config.memory_checkpoint_max_age_days == 30
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("TRAFFIC_RAG_MEMORY_CONFLICT_MAX_ATTEMPTS", "0"),
+        ("TRAFFIC_RAG_MEMORY_REBUILD_MAX_ATTEMPTS", "11"),
+        ("TRAFFIC_RAG_MEMORY_REBUILD_LEASE_SECONDS", "14"),
+        ("TRAFFIC_RAG_MEMORY_REBUILD_JOB_LIMIT_PER_USER", "101"),
+        ("TRAFFIC_RAG_MEMORY_CHECKPOINT_KEEP_COUNT", "0"),
+        ("TRAFFIC_RAG_MEMORY_CHECKPOINT_MAX_AGE_DAYS", "366"),
+    ],
+)
+def test_be14c_memory_config_rejects_values_outside_safe_bounds(name: str, value: str) -> None:
+    with pytest.raises(ConfigError, match=name):
+        load_production_config({name: value})
+
+
+def test_be14c_memory_config_parses_rollback_flags() -> None:
+    config = load_production_config(
+        {
+            "TRAFFIC_RAG_MEMORY_CONTEXT_ENABLED": "false",
+            "TRAFFIC_RAG_MEMORY_REBUILD_ENABLED": "off",
+        }
+    )
+
+    assert config.memory_context_enabled is False
+    assert config.memory_rebuild_enabled is False
 
 
 def test_production_config_rejects_secret_like_public_env() -> None:

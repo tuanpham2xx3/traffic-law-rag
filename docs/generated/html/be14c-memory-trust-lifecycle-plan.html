@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html" style="background:#fff;font-weight:700">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</h1>
+      <p class="meta">Source: <code>07-production/be14c-memory-trust-lifecycle-plan.md</code> - Group: Production</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="be-14c-memory-trust-lifecycle-rebuild-and-concurrency-plan">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</h1>
+<p>Date: 2026-06-30</p>
+<p>Status: <code>planned / implementation_not_started</code></p>
+<p>Parent plan: <code>docs/02-security/traffic-rag-security-risk-hardening-plan.md</code> (<code>BE-14</code>)</p>
+<p>Previous slices:</p>
+<ul><li>BE-14A: server-owned conversation context.</li><li>BE-14B: deterministic encrypted memory compaction and dispute omission.</li></ul>
+<h2 id="1-m-c-ti-u-ho-n-th-nh">1. Mục tiêu hoàn thành</h2>
+<p>BE-14C hoàn tất vòng đời tin cậy của conversation memory để một memory cũ, bị dispute, hỏng hoặc được tạo đồng thời không bao giờ trở thành context đáng tin cậy.</p>
+<p>BE-14C chỉ được coi là hoàn thành khi:</p>
+<p>vào model context;</p>
+<p>bị loại trước provider call;</p>
+<p>không làm hỏng answer path và không quay lại client-supplied context;</p>
+<ul><li>chỉ memory có đúng corpus fingerprint và verifier version hiện tại được đưa</li><li>stale, disputed, failed, superseded, không giải mã được hoặc sai schema đều</li><li>việc loại memory luôn fallback sang bounded server-owned recent history,</li><li>dislike atomically tạo durable invalidation và enqueue rebuild;</li><li>rebuild tạo version mới theo thứ tự đơn điệu, không hồi sinh version cũ;</li><li>hai compaction/rebuild đồng thời không gây mất, trùng hoặc bỏ qua sequence;</li><li>retry, lease, quota và retention đều bounded;</li><li>metrics, audit và lỗi vận hành không chứa nội dung hội thoại;</li><li>migration được kiểm tra trên PostgreSQL/Supabase thật, không chỉ mock HTTP;</li><li>rollback flag đã được diễn tập và không xóa dữ liệu.</li></ul>
+<h2 id="2-ph-m-vi">2. Phạm vi</h2>
+<h3 id="2-1-trong-ph-m-vi">2.1 Trong phạm vi</h3>
+<p>1. Memory identity: <code>source_corpus_fingerprint + source_verifier_version + schema_version</code>. 2. Read-path eligibility và fail-closed stale detection. 3. Durable source invalidation khi dislike. 4. Rebuild queue, lease, retry, dead-letter và idempotency. 5. Atomic append/rebuild promotion với optimistic concurrency. 6. Safe checkpoint selection và deterministic replay. 7. Bounded retention cho memory checkpoints và jobs. 8. Memory metrics/audit có cardinality thấp, không chứa content. 9. Unit, repository, migration, API, concurrency, fault-injection và rollback tests. 10. Closeout report và generated HTML.</p>
+<h3 id="2-2-ngo-i-ph-m-vi">2.2 Ngoài phạm vi</h3>
+<ul><li>Model-assisted/Gemma compaction; nếu cần sẽ là BE-14D.</li><li>Thay đổi frontend request contract.</li><li>Thay đổi core retrieval, generation hoặc source-verification behavior.</li><li>BE-15 clarification gate.</li><li>Tự động khôi phục legal assertion khi người dùng đổi dislike thành like.</li><li>Dùng memory thay cho encrypted source message history.</li></ul>
+<h2 id="3-hi-n-tr-ng-v-blocker-x-c-nh-n">3. Hiện trạng và blocker đã xác nhận</h2>
+<p>BE-14B hiện có các giới hạn sau:</p>
+<p>fallback mà chưa phân loại stale/corrupt.</p>
+<p>reload head và recompute.</p>
+<p>durable invalidation hoặc rebuild job.</p>
+<ul><li><code>source_corpus_fingerprint</code> được ghi nhưng chưa được so với runtime khi đọc.</li><li>Schema chưa lưu <code>source_verifier_version</code>.</li><li><code>get_active_memory()</code> chỉ lọc <code>status=active</code>.</li><li><code>_server_owned_recent_context()</code> nuốt mọi lỗi load/decrypt/normalize và</li><li>conflict khi ghi memory chỉ tạo audit <code>memory_compaction_degraded</code>; chưa</li><li>dislike đổi toàn active memory liên quan thành <code>disputed</code>, nhưng chưa tạo</li><li>chưa có memory counters trong <code>/ops/metrics</code>.</li><li>chưa có migration/RPC concurrency test trên PostgreSQL/Supabase thật.</li></ul>
+<h3 id="3-1-blocker-versioning-ph-i-s-a-u-ti-n">3.1 Blocker versioning phải sửa đầu tiên</h3>
+<p>RPC BE-14B xác định version kế tiếp từ memory có <code>status=active</code>. Sau dislike, active version chuyển thành <code>disputed</code>, nên rebuild không thấy head, chọn lại <code>memory_version=1</code> và vi phạm:</p>
+<pre><code>unique (conversation_id, memory_version)</code></pre>
+<p>BE-14C phải:</p>
+<ul><li>khóa theo conversation;</li><li>lấy <code>max(memory_version) + 1</code>, không suy version chỉ từ active row;</li><li>phân biệt rõ <code>append</code> và <code>rebuild</code>;</li><li>CAS theo observed head/generation;</li><li>atomically promote đúng một active version.</li></ul>
+<p>Không triển khai worker trước khi regression test cho trường hợp <code>disputed v1 -&gt; rebuilt v2</code> pass.</p>
+<h2 id="4-invariants-b-t-bu-c">4. Invariants bắt buộc</h2>
+<p>Các invariant sau phải được enforce cả ở pure runtime validation và database:</p>
+<p>1. Tối đa một active memory cho mỗi conversation. 2. <code>memory_version</code> tăng đơn điệu và không tái sử dụng. 3. Append coverage bắt đầu đúng tại <code>active.covered_until_sequence + 1</code>. 4. Rebuild có thể bắt đầu từ sequence 1 hoặc checkpoint hợp lệ được chỉ rõ. 5. Chỉ verified assistant message có citation hợp lệ mới vào <code>verified_answers</code>. 6. Disputed/stale/unverified source không xuất hiện trong active payload hoặc source links. 7. Memory identity phải khớp runtime identity trước khi context assembly skip các raw messages mà memory tuyên bố đã cover. 8. Nếu memory không usable, raw recent messages không được skip theo <code>covered_until_sequence</code> của memory đó. 9. Like sau dislike không tự reactivate memory cũ. 10. Mọi memory/job RPC phải owner-scoped và chỉ service role được execute. 11. Job payload, audit, metrics và logs không chứa plaintext chat/memory. 12. Lỗi memory không chặn answer path.</p>
+<h2 id="5-thi-t-k-tr-ng-th-i">5. Thiết kế trạng thái</h2>
+<h3 id="5-1-memory-eligibility">5.1 Memory eligibility</h3>
+<p>Tạo pure function trả về typed result:</p>
+<pre><code>validate_memory_head(row, payload, runtime_identity)
+  -&gt; VALID
+   | STALE_CORPUS
+   | STALE_VERIFIER
+   | INCOMPATIBLE_SCHEMA
+   | DISPUTED
+   | INVALID_PAYLOAD
+   | DECRYPT_FAILED
+   | KEY_UNAVAILABLE</code></pre>
+<p>Chỉ <code>VALID</code> được serialize thành memory context. Các trạng thái khác:</p>
+<p>1. không inject memory; 2. không skip source messages đã được memory đó cover; 3. emit safe reason code; 4. enqueue một rebuild job idempotent khi có thể phục hồi; 5. fallback sang bounded server-loaded recent-message window.</p>
+<p><code>unknown</code> corpus/verifier identity trong production là fail-closed.</p>
+<h3 id="5-2-rebuild-job-state-machine">5.2 Rebuild job state machine</h3>
+<pre><code>pending
+  -&gt; running (leased)
+  -&gt; succeeded
+
+running
+  -&gt; retry_wait -&gt; running
+  -&gt; failed/dead_letter
+
+running với lease hết hạn
+  -&gt; pending/running bởi worker kế tiếp</code></pre>
+<p>Quy tắc:</p>
+<ul><li>một job generation chỉ được xử lý hiệu lực một lần;</li><li>claim dùng lease có hạn và <code>SKIP LOCKED</code> hoặc semantics tương đương;</li><li>transient DB/network/KMS error được retry bounded;</li><li>ownership, invalid input, forged link và coverage gap không được blind retry;</li><li>mặc định tối đa 3 attempts;</li><li>exhaustion ghi safe failure code và giữ chat fallback hoạt động;</li><li>duplicate trigger tạo đúng một pending/running job.</li></ul>
+<h3 id="5-3-feedback-transition">5.3 Feedback transition</h3>
+<p>Dislike phải chạy trong một owner-checked transaction:</p>
+<p>1. upsert authoritative feedback; 2. ghi durable source invalidation; 3. đánh dấu affected active memory <code>disputed</code>; 4. enqueue rebuild job; 5. commit rồi mới ACK.</p>
+<p>Nếu transaction fail, không được có trạng thái “disputed nhưng không có job” hoặc “feedback đã ACK nhưng trusted memory vẫn active”.</p>
+<p>Đổi dislike thành like:</p>
+<ul><li>không xóa tombstone và không reactivate memory cũ;</li><li>enqueue <code>feedback_changed_reverify</code> nếu sản phẩm cần xét lại;</li><li>chỉ một rebuild/reverification mới được tạo active version mới.</li></ul>
+<h3 id="5-4-rebuild-algorithm">5.4 Rebuild algorithm</h3>
+<p>1. Claim job và verify owner/conversation. 2. Load current runtime identity. 3. Load invalidations và immutable memory history. 4. Chọn checkpoint gần nhất không phụ thuộc invalidated source và có identity hợp lệ; nếu không có thì dùng empty baseline. 5. Load/decrypt source-of-truth messages theo sequence tăng dần. 6. Loại disliked, failed, refused, unverified assistant messages. 7. Revalidate citation IDs thuộc source message và corpus hiện tại. 8. Deterministically replay vào bounded schema. 9. Ngay trước promote, kiểm tra lại invalidation generation và observed head. 10. Ghi immutable candidate bằng CAS và version <code>max(version)+1</code>. 11. Atomically giữ đúng một active head. 12. Complete job, emit safe metrics, rồi chạy retention độc lập.</p>
+<p>Nếu CAS conflict:</p>
+<ul><li>reload latest head, invalidations và messages;</li><li>recompute candidate từ state mới;</li><li>tạo memory ID và ciphertext mới;</li><li>retry tối đa 3 lần;</li><li>nếu không còn sequence mới thì kết thúc clean no-op.</li></ul>
+<h2 id="6-thay-i-d-li-u-v-migration">6. Thay đổi dữ liệu và migration</h2>
+<p>Migration dự kiến:</p>
+<p><code>supabase/migrations/20260630xxxx_be14c_memory_trust_lifecycle.sql</code></p>
+<h3 id="6-1-conversation-memories">6.1 <code>conversation_memories</code></h3>
+<p>Thêm:</p>
+<pre><code>source_verifier_version text not null
+stale_reason text null
+invalidated_at timestamptz null</code></pre>
+<p>Yêu cầu migration:</p>
+<ul><li>backfill row cũ bằng <code>legacy-unknown</code>, khiến chúng stale/fail-closed;</li><li>sau backfill mới đặt <code>NOT NULL</code>;</li><li>thêm <code>stale</code> vào status check;</li><li>giữ memory payload/ciphertext immutable; chỉ lifecycle metadata được đổi;</li><li>explicit drop các overload RPC cũ để tránh gọi nhầm signature.</li></ul>
+<h3 id="6-2-durable-invalidations">6.2 Durable invalidations</h3>
+<p>Tạo:</p>
+<pre><code>conversation_memory_invalidations
+  invalidation_id uuid primary key
+  user_id uuid not null
+  conversation_id uuid not null
+  source_message_id uuid not null
+  reason text not null
+  active boolean not null default true
+  generation bigint not null
+  created_at timestamptz not null
+  resolved_at timestamptz null</code></pre>
+<p>Yêu cầu:</p>
+<ul><li>composite owner/conversation/message foreign keys;</li><li>unique/idempotency theo source + active generation;</li><li>RLS + force RLS;</li><li>không lưu feedback comment hoặc chat text.</li></ul>
+<h3 id="6-3-rebuild-jobs">6.3 Rebuild jobs</h3>
+<p>Tạo:</p>
+<pre><code>conversation_memory_rebuild_jobs
+  job_id uuid primary key
+  user_id uuid not null
+  conversation_id uuid not null
+  trigger_kind text not null
+  trigger_identity text not null
+  target_corpus_fingerprint text not null
+  target_verifier_version text not null
+  base_memory_id uuid null
+  base_memory_version integer null
+  invalidation_generation bigint not null
+  status text not null
+  attempts integer not null default 0
+  next_attempt_at timestamptz not null
+  lease_owner text null
+  lease_until timestamptz null
+  last_error_code text null
+  created_at timestamptz not null
+  updated_at timestamptz not null
+  completed_at timestamptz null</code></pre>
+<p>Indexes/constraints:</p>
+<ul><li>due-job index trên <code>(status, next_attempt_at)</code>;</li><li>owner/conversation index;</li><li>partial unique chống hai pending/running job cùng generation;</li><li>bounded lengths và enum-like checks cho kind/status/error code;</li><li>service-role-only claim/complete/fail RPC.</li></ul>
+<h3 id="6-4-rpc-b-t-bu-c">6.4 RPC bắt buộc</h3>
+<ul><li><code>write_owned_conversation_memory_v2</code></li><li>modes: <code>append | rebuild</code>;</li><li>expected head ID/version và invalidation generation;</li><li>advisory lock theo conversation;</li><li>next version từ <code>max(memory_version)+1</code>;</li><li>stable typed conflict/error codes.</li><li><code>invalidate_memory_source_and_enqueue_rebuild</code></li><li>atomic feedback-linked invalidation, dispute và enqueue.</li><li><code>enqueue_stale_memory_rebuild</code></li><li>compare-and-set theo memory ID/version và idempotency key.</li><li><code>claim_memory_rebuild_jobs</code></li><li>lease/<code>SKIP LOCKED</code>.</li><li><code>complete_memory_rebuild_job</code>.</li><li><code>fail_memory_rebuild_job</code></li><li>retry_wait hoặc dead-letter theo attempts.</li><li><code>purge_expired_memory_checkpoints</code></li><li>không xóa active hoặc checkpoint/job base đang cần.</li></ul>
+<p>Mọi function phải <code>SECURITY DEFINER</code>, fixed <code>search_path</code>, explicit <code>REVOKE</code>/<code>GRANT</code>, owner validation và không trả plaintext.</p>
+<h2 id="7-thay-i-code-d-ki-n">7. Thay đổi code dự kiến</h2>
+<h3 id="7-1-runtime">7.1 Runtime</h3>
+<p><code>traffic_rag/runtime/conversation_memory.py</code></p>
+<ul><li>thêm runtime identity và typed eligibility result;</li><li>validation corpus/verifier/schema/status/key;</li><li>deterministic invalidation-aware replay;</li><li>checkpoint selection;</li><li>token-boundary enforcement;</li><li>retention calculation;</li><li>không đặt transport/DB logic vào module pure này.</li></ul>
+<h3 id="7-2-repository">7.2 Repository</h3>
+<p><code>traffic_rag/repositories/conversation_memory.py</code></p>
+<ul><li>thêm DTO cho identity, invalidation, rebuild job và CAS write;</li><li>map stable RPC conflict thành typed exception;</li><li>không map ownership/input error thành retryable;</li><li>owner-scoped job claim/complete/fail APIs;</li><li>serialize only bounded safe codes.</li></ul>
+<h3 id="7-3-api-state-worker">7.3 API/state/worker</h3>
+<p><code>traffic_rag/api/app.py</code></p>
+<ul><li>thay broad <code>suppress(Exception)</code> bằng typed degraded paths có reason;</li><li>validate memory identity trước context assembly;</li><li>enqueue stale rebuild idempotently;</li><li>retry compaction conflict bằng reload/recompute;</li><li>transaction dislike/invalidation/rebuild;</li><li>worker lease loop có lifecycle start/stop rõ;</li><li>stop leasing khi rollback flag tắt;</li><li>answer request không chờ rebuild hoàn tất.</li></ul>
+<h3 id="7-4-config">7.4 Config</h3>
+<p>Thêm và validate:</p>
+<pre><code>TRAFFIC_RAG_MEMORY_CONTEXT_ENABLED=true
+TRAFFIC_RAG_MEMORY_REBUILD_ENABLED=true
+TRAFFIC_RAG_MEMORY_CONFLICT_MAX_ATTEMPTS=3
+TRAFFIC_RAG_MEMORY_REBUILD_MAX_ATTEMPTS=3
+TRAFFIC_RAG_MEMORY_REBUILD_LEASE_SECONDS=60
+TRAFFIC_RAG_MEMORY_REBUILD_JOB_LIMIT_PER_USER=&lt;bounded&gt;
+TRAFFIC_RAG_MEMORY_CHECKPOINT_KEEP_COUNT=5
+TRAFFIC_RAG_MEMORY_CHECKPOINT_MAX_AGE_DAYS=30</code></pre>
+<p>Các giá trị phải có min/max an toàn và xuất hiện trong cả hai production env examples cùng preflight.</p>
+<h2 id="8-observability-v-y-u-c-u-b-o-m-t">8. Observability và yêu cầu bảo mật</h2>
+<p>Safe event codes:</p>
+<ul><li><code>memory_selected</code></li><li><code>memory_stale_detected</code></li><li><code>memory_invalid_omitted</code></li><li><code>memory_rebuild_enqueued</code></li><li><code>memory_rebuild_succeeded</code></li><li><code>memory_rebuild_failed</code></li><li><code>memory_conflict_retried</code></li><li><code>memory_conflict_retry_exhausted</code></li><li><code>memory_checkpoint_purged</code></li></ul>
+<p>Aggregate counters:</p>
+<ul><li>selected/stale/disputed/invalid memory;</li><li>compaction success/degraded/conflict/retry;</li><li>rebuild queue depth, success, retry, dead-letter;</li><li>token bucket/histogram cho memory/recent/evidence/total input;</li><li>retention purged count.</li></ul>
+<p>Per-request safe trace có thể ghi version/covered sequence/token counts. Public ops metrics không được gắn user, conversation, message, citation hoặc memory UUID làm label.</p>
+<p>Forbidden in logs/audit/metrics/job error:</p>
+<ul><li>query, prompt, answer hoặc memory plaintext;</li><li>feedback comment;</li><li>ciphertext;</li><li>citation text;</li><li>raw UUID/user/session/IP;</li><li>cookie, CSRF, Turnstile, Access JWT, provider key hoặc encryption key.</li></ul>
+<h2 id="9-checklist-tri-n-khai">9. Checklist triển khai</h2>
+<h3 id="gate-0-freeze-v-regression-tr-c-thay-i">Gate 0 — Freeze và regression trước thay đổi</h3>
+<ul><li>[ ] Ghi commit baseline và working-tree status.</li><li>[ ] Chạy 13 focused BE-14 tests hiện tại.</li><li>[ ] Chạy full suite và ghi pass count/duration.</li><li>[ ] Tạo regression test đỏ cho <code>disputed v1 -&gt; rebuilt v2</code>.</li><li>[ ] Tạo regression test đỏ cho corpus/verifier mismatch không được inject.</li><li>[ ] Chốt dislike→like policy và retention policy.</li></ul>
+<h3 id="gate-1-migration-v-transaction-semantics">Gate 1 — Migration và transaction semantics</h3>
+<ul><li>[ ] Thêm verifier identity và backfill legacy rows fail-closed.</li><li>[ ] Tạo invalidation table.</li><li>[ ] Tạo rebuild jobs table, constraints và indexes.</li><li>[ ] Thay RPC write bằng append/rebuild CAS semantics.</li><li>[ ] Thêm atomic invalidate+enqueue RPC.</li><li>[ ] Thêm claim/complete/fail/purge RPC.</li><li>[ ] Rà RLS, grants, fixed search path và cross-owner denial.</li><li>[ ] Test clean install, upgrade từ migrations 003/004 và idempotency.</li><li>[ ] Test DB thật xác nhận exactly one active head.</li></ul>
+<h3 id="gate-2-pure-runtime-trust-validation">Gate 2 — Pure runtime trust validation</h3>
+<ul><li>[ ] Thêm identity/eligibility types.</li><li>[ ] Implement exact-match corpus/verifier validation.</li><li>[ ] Fail closed cho missing/unknown production identity.</li><li>[ ] Implement invalidation-aware deterministic replay.</li><li>[ ] Validate source links/citations và verified-only invariant.</li><li>[ ] Implement safe checkpoint selection.</li><li>[ ] Implement retention selection pure function.</li><li>[ ] Test malformed payload, ciphertext, AAD và key version.</li><li>[ ] Test injection text vẫn là bounded inert data.</li></ul>
+<h3 id="gate-3-repository-v-typed-errors">Gate 3 — Repository và typed errors</h3>
+<ul><li>[ ] Thêm v2 DTOs và job APIs.</li><li>[ ] Map version/generation conflict thành typed retryable exception.</li><li>[ ] Map ownership/coverage/input errors thành non-retryable.</li><li>[ ] Test request payload không chứa raw content.</li><li>[ ] Test duplicate enqueue idempotency.</li><li>[ ] Test claim lease, complete, retry và dead-letter contracts.</li></ul>
+<h3 id="gate-4-read-path-v-conflict-recovery">Gate 4 — Read path và conflict recovery</h3>
+<ul><li>[ ] Validate head trước khi skip covered messages.</li><li>[ ] Omit stale/disputed/corrupt memory trước provider call.</li><li>[ ] Enqueue stale rebuild đúng một lần.</li><li>[ ] Fallback bounded recent context khi mọi memory operation fail.</li><li>[ ] Recompute từ latest head sau conflict.</li><li>[ ] Bounded retry tối đa 3 lần.</li><li>[ ] Exhaustion chỉ degrade memory, không fail answer.</li><li>[ ] Thay broad exception suppression bằng typed audit reasons.</li></ul>
+<h3 id="gate-5-feedback-v-rebuild-worker">Gate 5 — Feedback và rebuild worker</h3>
+<ul><li>[ ] Dùng atomic dislike→invalidate→dispute→enqueue transaction.</li><li>[ ] Đảm bảo omission có hiệu lực trước feedback ACK.</li><li>[ ] Implement lease worker và graceful stop.</li><li>[ ] Rebuild từ safe checkpoint hoặc empty baseline.</li><li>[ ] Revalidate source/citations/current identity.</li><li>[ ] CAS promote immutable rebuilt version.</li><li>[ ] Handle no-op, duplicate delivery và crash recovery.</li><li>[ ] Like sau dislike không reactivate old memory.</li><li>[ ] Quota exhaustion defer job và giữ chat hoạt động.</li></ul>
+<h3 id="gate-6-retention-v-observability">Gate 6 — Retention và observability</h3>
+<ul><li>[ ] Keep active + ít nhất 5 safe checkpoints theo policy đã chốt.</li><li>[ ] Không purge pending-job base hoặc forensic evidence cần thiết.</li><li>[ ] Cascade links đúng khi purge.</li><li>[ ] Thêm safe counters, histograms và audits.</li><li>[ ] Forbidden-payload recursive scan bằng test.</li><li>[ ] Verify low-cardinality metrics labels.</li></ul>
+<h3 id="gate-7-regression-rollback-v-closeout">Gate 7 — Regression, rollback và closeout</h3>
+<ul><li>[ ] Focused unit/repository tests pass.</li><li>[ ] API/history/feedback regression pass.</li><li>[ ] PostgreSQL/Supabase migration/concurrency lane pass.</li><li>[ ] Production suite pass.</li><li>[ ] Full suite pass.</li><li>[ ] Fault-injection matrix pass.</li><li>[ ] Rollback flags stop injection, writes và leasing đúng thứ tự.</li><li>[ ] Re-enable worker resume idempotently.</li><li>[ ] Build docs HTML.</li><li>[ ] Viết closeout report tiếng Việt có commands, counts, durations và evidence.</li></ul>
+<h2 id="10-ma-tr-n-test-b-t-bu-c">10. Ma trận test bắt buộc</h2>
+<div class="table-wrap"><table>
+<tr><th>Nhóm</th><th>Case trọng yếu</th><th>Kết quả bắt buộc</th></tr>
+<tr><td>Eligibility</td><td>exact corpus + verifier</td><td>Memory được chọn</td></tr>
+<tr><td>Eligibility</td><td>corpus mismatch</td><td>Omit, raw fallback, một rebuild job</td></tr>
+<tr><td>Eligibility</td><td>verifier mismatch</td><td>Omit, raw fallback, một rebuild job</td></tr>
+<tr><td>Eligibility</td><td>disputed/failed/superseded</td><td>Không inject</td></tr>
+<tr><td>Corruption</td><td>bad ciphertext/AAD/key/JSON/schema</td><td>Không 500, không leak, safe reason</td></tr>
+<tr><td>Versioning</td><td>disputed v1 rebuild</td><td>Tạo v2 active, v1 giữ disputed</td></tr>
+<tr><td>Append</td><td>append từ active vN</td><td>vN+1, coverage liền nhau</td></tr>
+<tr><td>Rebuild</td><td>invalidated answer</td><td>Answer bị loại; safe facts còn lại</td></tr>
+<tr><td>Feedback</td><td>duplicate dislike</td><td>Một invalidation generation/job</td></tr>
+<tr><td>Feedback</td><td>dislike→like</td><td>Old memory không hồi sinh</td></tr>
+<tr><td>Concurrency</td><td>hai writers cùng đọc vN</td><td>Một thắng; loser reload/recompute</td></tr>
+<tr><td>Concurrency</td><td>compaction race dislike</td><td>Disliked answer không thể active</td></tr>
+<tr><td>Concurrency</td><td>rebuild race new answer</td><td>Không skip/duplicate sequence</td></tr>
+<tr><td>Worker</td><td>crash sau claim</td><td>Lease expiry cho phép reclaim</td></tr>
+<tr><td>Worker</td><td>crash sau write trước ACK</td><td>Replay idempotent, một active result</td></tr>
+<tr><td>Retry</td><td>conflict lần đầu rồi success</td><td>Fresh candidate và ciphertext được tạo</td></tr>
+<tr><td>Retry</td><td>luôn conflict</td><td>Tối đa 3 attempts, chat vẫn success</td></tr>
+<tr><td>Queue</td><td>transient DB/KMS failure</td><td>Backoff bounded</td></tr>
+<tr><td>Queue</td><td>poison job</td><td>Dead-letter sau max attempts</td></tr>
+<tr><td>Retention</td><td>active + N checkpoints</td><td>Không xóa recovery base</td></tr>
+<tr><td>Ownership</td><td>forged cross-user IDs</td><td>RPC từ chối, không leak existence</td></tr>
+<tr><td>Security</td><td>prompt injection trong message</td><td>Chỉ là JSON data bị bound</td></tr>
+<tr><td>Metrics</td><td>recursive forbidden scan</td><td>0 forbidden content/identifier leak</td></tr>
+<tr><td>Rollback</td><td>context/rebuild flags off</td><td>Raw server history; không client context</td></tr>
+</table></div>
+<h3 id="10-1-concurrency-stress-gate">10.1 Concurrency stress gate</h3>
+<ul><li>dùng barrier để hai task cùng đọc một observed head;</li><li>chạy tối thiểu 50 iterations với 3+ contenders;</li><li>seed và iteration count phải ghi vào closeout;</li><li>mọi lần chạy phải có:</li><li>đúng một active memory;</li><li>version tăng đơn điệu;</li><li>không coverage gap/overlap ngoài rebuild semantics;</li><li>không duplicate source links;</li><li>không mất verified safe message.</li></ul>
+<p>MockTransport không đủ chứng minh advisory lock, partial unique index hoặc <code>SKIP LOCKED</code>; gate này phải chạy trên PostgreSQL/Supabase thật.</p>
+<h2 id="11-debug-v-fault-injection-playbook">11. Debug và fault-injection playbook</h2>
+<h3 id="11-1-conflict">11.1 Conflict</h3>
+<p>1. Force RPC trả <code>memory_version_conflict</code> ở lần đầu. 2. Xác nhận repository map typed conflict. 3. Xác nhận app reload active head và messages. 4. Xác nhận candidate, memory ID và ciphertext được tạo lại. 5. Xác nhận lần hai success và coverage đúng. 6. Lặp với always-conflict; xác nhận dừng ở max attempts và answer vẫn success.</p>
+<h3 id="11-2-stale-corruption">11.2 Stale/corruption</h3>
+<p>1. Flip corpus fingerprint giữa read và promote. 2. Flip verifier version. 3. Corrupt ciphertext, AAD, JSON và schema version từng case. 4. Xác nhận memory không tới provider prompt. 5. Xác nhận raw recent context vẫn bounded. 6. Xác nhận audit chỉ có safe reason code. 7. Xác nhận enqueue dedupe.</p>
+<h3 id="11-3-feedback-rebuild-race">11.3 Feedback/rebuild race</h3>
+<p>1. Pause compactor sau head read. 2. Gửi dislike và commit invalidation generation. 3. Resume compactor. 4. CAS phải fail hoặc final validation phải loại disputed source. 5. Worker rebuild tạo version mới không chứa answer đó.</p>
+<h3 id="11-4-worker-crash-recovery">11.4 Worker crash recovery</h3>
+<p>Inject crash tại:</p>
+<ul><li>trước claim;</li><li>sau claim;</li><li>sau decrypt/replay;</li><li>sau memory commit;</li><li>trước job complete ACK.</li></ul>
+<p>Sau lease expiry/restart, xác nhận job resume idempotently và chỉ có một active result.</p>
+<h3 id="11-5-operational-inspection">11.5 Operational inspection</h3>
+<p>Khi debug production-like run:</p>
+<ul><li>truy vấn counts/status/version/coverage, không select ciphertext ra log;</li><li>đối chiếu active head với pending/running job;</li><li>kiểm tra stale/dispute reason code;</li><li>kiểm tra lease expiry và attempt count;</li><li>kiểm tra audit/metrics bằng forbidden-value scanner;</li><li>không copy plaintext source messages vào debug artifacts.</li></ul>
+<h2 id="12-l-nh-ki-m-th-v-evidence">12. Lệnh kiểm thử và evidence</h2>
+<p>Fast loop:</p>
+<pre><code>py -3 -m pytest tests/production/test_conversation_memory.py tests/production/test_conversation_memory_repository.py -q</code></pre>
+<p>API/history flow:</p>
+<pre><code>py -3 -m pytest tests/production/test_be11_chat_history.py -q</code></pre>
+<p>Các file test mới dự kiến:</p>
+<pre><code>tests/production/test_conversation_memory_staleness.py
+tests/production/test_conversation_memory_rebuild.py
+tests/production/test_conversation_memory_concurrency.py
+tests/production/test_conversation_memory_observability.py
+tests/production/test_conversation_memory_migration.py</code></pre>
+<p>Regression:</p>
+<pre><code>py -3 -m pytest tests/production -q
+py -3 -m pytest -q
+py -3 -m tools.docs.build_docs_html</code></pre>
+<p>DB integration lane phải ghi lại exact command và versions của PostgreSQL/Supabase CLI trong closeout. Skip DB integration không được tính là pass.</p>
+<p>Evidence closeout tối thiểu:</p>
+<ul><li>commit/base SHA;</li><li>migration clean-install và upgrade evidence;</li><li>exact commands, pass count và duration;</li><li>concurrency seed, contenders và iterations;</li><li>fault-injection result table;</li><li>sample redacted metrics/audit;</li><li>rollback drill;</li><li>residual risks;</li><li>quyết định default/feature flags;</li><li>generated HTML.</li></ul>
+<h2 id="13-acceptance-gates-nh-l-ng">13. Acceptance gates định lượng</h2>
+<ul><li><code>0</code> stale/disputed/failed/unverified answer xuất hiện trong provider context.</li><li><code>0</code> raw content hoặc forbidden identifier trong logs/audit/metrics.</li><li><code>1</code> active memory tối đa cho mỗi conversation sau mọi race.</li><li><code>3</code> conflict attempts tối đa mặc định.</li><li><code>&gt;=50</code> concurrency stress iterations không gap, duplicate hoặc lost update.</li><li>Duplicate trigger/delivery tạo <code>1</code> effective rebuild result.</li><li>Focused, production, full pytest và real-DB lane đều pass.</li><li>Rollback không xóa memory/jobs và không chấp nhận client context.</li></ul>
+<h2 id="14-rollback">14. Rollback</h2>
+<p>Thứ tự rollback:</p>
+<p>1. <code>TRAFFIC_RAG_MEMORY_REBUILD_ENABLED=false</code></p>
+<p>2. <code>TRAFFIC_RAG_MEMORY_COMPACTION_ENABLED=false</code></p>
+<p>3. <code>TRAFFIC_RAG_MEMORY_CONTEXT_ENABLED=false</code></p>
+<ul><li>dừng claim job mới; leased jobs được phép hết lease;</li><li>dừng write memory mới;</li><li>dừng inject memory.</li></ul>
+<p>Backend tiếp tục dùng bounded server-owned recent history. Không rollback về client context. Memory, invalidations và jobs được giữ read-only để điều tra và resume.</p>
+<p>Migration là forward-only. Không drop table/column trong incident rollback.</p>
+<h2 id="15-r-i-ro-c-n-l-i-v-quy-t-nh-c-n-ch-t">15. Rủi ro còn lại và quyết định cần chốt</h2>
+<p>1. Source messages có thể hết TTL trước rebuild:</p>
+<p><code>failed/source_unavailable</code>;</p>
+<p>2. Retention có thể xóa forensic evidence:</p>
+<p>3. Compactor version thay đổi:</p>
+<p>4. Rebuild toàn history có thể tốn tài nguyên:</p>
+<p>5. Read-path stale marking có thể race:</p>
+<ul><li>nếu không có safe checkpoint phù hợp, job chuyển</li><li>context tiếp tục raw recent fallback.</li><li>cần chốt giữ 5 checkpoints/30 ngày hoặc policy khác trước implementation.</li><li>schema incompatibility làm stale;</li><li>algorithm-only change không mặc định invalidate legal facts.</li><li>cần cap messages, tokens, runtime, jobs/user và global concurrency.</li><li>mọi transition dùng compare-and-set theo memory ID/version.</li></ul>
+<h2 id="16-definition-of-done">16. Definition of Done</h2>
+<p>BE-14C hoàn thành khi toàn bộ checklist Gate 0–7 được đánh dấu, acceptance gates định lượng đều pass, blocker <code>disputed v1 -&gt; rebuilt v2</code> được chứng minh trên DB thật, rollback drill thành công và closeout report được build thành HTML.</p>
+<p>Sau BE-14C, BE-14 mới đủ trust-lifecycle foundation để quyết định:</p>
+<ul><li>làm BE-14D model-assisted compaction; hoặc</li><li>đóng BE-14 và chuyển sang BE-15 clarification gate.</li></ul>
+</article></main>
+  </div>
+</body>
+</html>

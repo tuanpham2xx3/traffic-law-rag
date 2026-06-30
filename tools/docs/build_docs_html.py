@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DOCS_DIR = ROOT / "docs"
 OUT_DIR = DOCS_DIR / "generated" / "html"
 EXCLUDED_DIRS = {"generated"}

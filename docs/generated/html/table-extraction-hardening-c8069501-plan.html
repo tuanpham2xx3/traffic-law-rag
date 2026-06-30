@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kế hoạch: củng cố trích xuất bảng cho ingestion/</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html" style="background:#fff;font-weight:700">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Kế hoạch: củng cố trích xuất bảng cho ingestion/</h1>
+      <p class="meta">Source: <code>05-phase-plans/table-extraction-hardening-c8069501.plan.md</code> - Group: Phase plans</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="k-ho-ch-c-ng-c-tr-ch-xu-t-b-ng-cho-ingestion">Kế hoạch: củng cố trích xuất bảng cho <code>ingestion/</code></h1>
+<h2 id="b-i-c-nh-v-n-x-c-nh">Bối cảnh &amp; vấn đề đã xác định</h2>
+<p>Sau khi soi pilot output <a href="data/laws/preprocessed/_pilot/TT-38-2024-BGTVT/TT-38-2024-BGTVT.md">data/laws/preprocessed/_pilot/TT-38-2024-BGTVT/TT-38-2024-BGTVT.md</a>:</p>
+<ul><li><strong>A.</strong> Header 2 tầng (merged) bị flatten sai: dòng 67 có cột 3 rỗng, dòng 69 lặp lại &quot;Loại xe...&quot; (<code>Bảng 1, 2</code>).</li><li><strong>B.</strong> Caption &quot;Bảng 1/2/3&quot; là plain text rời, không gắn vào table → chunker có thể tách caption khỏi bảng → mất ngữ cảnh quyết định &quot;trong/ngoài khu vực đông dân cư&quot;.</li><li><strong>C.</strong> False-positive: <code>Chương III HIỆU LỰC THI HÀNH</code> (dòng 114+) bị <code>pdfplumber</code> detect nhầm thành bảng 26 cột, sinh gibberish.</li><li><strong>D.</strong> Cell text bị cắt giữa từ (dòng 73 có <code>xi téc)</code> lẻ ngoặc) — do <code>pdfplumber.extract_words()</code> chia sai ranh giới cell.</li></ul>
+<h2 id="t-ng-quan-lu-ng-d-li-u-sau-khi-s-a">Tổng quan luồng dữ liệu (sau khi sửa)</h2>
+<pre><code>flowchart TD
+    PDF[PDF page] --&gt; Detect[&quot;find_tables&lt;br/&gt;(strategy: lines)&quot;]
+    Detect --&gt; Validate[&quot;_validate_table&lt;br/&gt;heuristics&quot;]
+    Validate --&gt;|reject| Outside[&quot;coi như text&lt;br/&gt;(words_outside_tables&lt;br/&gt;vẫn extract nội dung)&quot;]
+    Validate --&gt;|accept| Flatten[&quot;_flatten_hierarchical_header&quot;]
+    Flatten --&gt; ToMd[&quot;table_to_markdown&quot;]
+    ToMd --&gt; Caption[&quot;_attach_caption&lt;br/&gt;(ghép Bảng N + table)&quot;]
+    Caption --&gt; Facts[&quot;_table_to_facts&lt;br/&gt;(diễn giải)&quot;]
+    Facts --&gt; Out[Markdown chunk]
+    Outside --&gt; Out</code></pre>
+<h2 id="ph-m-vi-thay-i">Phạm vi thay đổi</h2>
+<h3 id="file-m-i-ingestion-tables-py">File mới: <code>ingestion/tables.py</code></h3>
+<p>Tách logic bảng ra module riêng để <a href="ingestion/extract.py">extract.py</a> gọn và dễ test. Cung cấp các hàm thuần (không phụ thuộc <code>pdfplumber</code>):</p>
+<ul><li><code>is_likely_real_table(rows: list[list[Any]]) -&gt; tuple[bool, str]</code></li><li>Return <code>(False, reason)</code> nếu:</li><li><code>&gt; 6</code> cột AND tỉ lệ cell rỗng <code>&gt; 0.4</code></li><li>Tỉ lệ cell có <code>&lt;= 2</code> ký tự <code>&gt; 0.5</code> (trừ header)</li><li>Có cell bắt đầu bằng chữ thường đứng giữa, không phải Roman/digit/punct (gợi ý là fragment giữa từ)</li><li>Tổng số dòng <code>&gt;= 3</code> mà <code>&gt;= 50%</code> cell chứa khoảng trắng giữa hai ký tự đơn lẻ</li><li>Reason string ghi vào <code>warnings</code> để debug.</li></ul>
+<ul><li><code>flatten_hierarchical_header(rows) -&gt; tuple[list[list[str]], int]</code></li><li>Nếu <code>rows[0]</code> có cell <code>None</code>/empty mà <code>rows[1]</code> có giá trị tại đúng cột đó → coi <code>rows[0..1]</code> là header 2 tầng.</li><li>Build header gộp dạng <code>&quot;&lt;top&gt; — &lt;sub&gt;&quot;</code> (ưu tiên forward-fill <code>top</code> từ trái sang để xử lý merged cell ngang).</li><li>Trả về <code>([merged_header] + rows[2:], n_header_rows_consumed)</code>.</li></ul>
+<ul><li><code>table_to_facts(caption: str | None, header: list[str], data_rows: list[list[str]], max_rows: int = 20) -&gt; str</code></li><li>Sinh đoạn <code>&gt; Diễn giải &lt;caption&gt;: ...</code> chỉ khi <code>data_rows</code> có <code>&lt;= max_rows</code> (tránh bảng quá dài).</li><li>Format cho mỗi data row: <code>&quot;&lt;row[0]&gt;: &lt;header[1]&gt;=&lt;row[1]&gt;; &lt;header[2]&gt;=&lt;row[2]&gt;; ...&quot;</code>.</li><li>Encode bằng dấu chấm phẩy + chấm cuối.</li></ul>
+<h3 id="s-a-ingestion-extract-py">Sửa <code>ingestion/extract.py</code></h3>
+<ul><li><strong>Stricter <code>find_tables</code> settings</strong> trong <code>_table_y_and_md()</code>:</li></ul>
+<pre><code>table_settings = {
+    &quot;vertical_strategy&quot;: &quot;lines&quot;,
+    &quot;horizontal_strategy&quot;: &quot;lines&quot;,
+    &quot;intersection_tolerance&quot;: 5,
+    &quot;snap_tolerance&quot;: 3,
+}
+for t in (page.find_tables(table_settings=table_settings) or []):
+    ...</code></pre>
+<p>Lý do: PDF luật/thông tư VN luôn có ruling lines cho bảng thật → chiến lược <code>&quot;lines&quot;</code> loại được Chương III. Nếu thấy mất bảng nào ở pilot, sẽ relax thành <code>{&quot;vertical_strategy&quot;: &quot;lines&quot;, &quot;horizontal_strategy&quot;: &quot;text&quot;}</code>.</p>
+<ul><li><strong>Validate trước khi render</strong>: gọi <code>is_likely_real_table(data)</code>. Nếu reject → bỏ qua, không thêm vào <code>out</code>, đồng thời append warning vào danh sách warning của page.</li></ul>
+<ul><li><strong>Gắn caption</strong>: trong <code>extract_page_markdown()</code>, sau khi <code>events.sort(...)</code>:</li><li>Quét tuần tự: nếu có <code>(&quot;text&quot;, line)</code> khớp regex <code>r&quot;^(Bảng|Phụ\s*lục|Hình|Biểu)\s+\d+&quot;</code> đứng <strong>ngay trước</strong> một <code>(&quot;table&quot;, md)</code> (tức là event kế tiếp) → gộp: bỏ event text đó, prepend <code>f&quot;<strong>{line}</strong>\n&quot;</code> vào <code>md</code> của event table. Caption đi cùng table trong cùng một chunk Markdown.</li></ul>
+<ul><li><strong>Gọi <code>flatten_hierarchical_header</code> trong <code>table_to_markdown</code></strong> trước khi build markdown:</li></ul>
+<pre><code>def table_to_markdown(rows: list[list[Any]]) -&gt; str:
+    if not rows:
+        return &quot;&quot;
+    rows = _forward_fill_rows(rows)
+    header = rows[0]
+    lines = [
+        &quot;| &quot; + &quot; | &quot;.join(escape_md_cell(c) for c in header) + &quot; |&quot;,
+        &quot;| &quot; + &quot; | &quot;.join(&quot;---&quot; for _ in header) + &quot; |&quot;,
+    ]
+    for r in rows[1:]:
+        lines.append(&quot;| &quot; + &quot; | &quot;.join(escape_md_cell(c) for c in r) + &quot; |&quot;)
+    return &quot;\n&quot;.join(lines)</code></pre>
+<p>→ sửa thành:</p>
+<pre><code>def table_to_markdown(rows, caption: str | None = None) -&gt; str:
+    if not rows:
+        return &quot;&quot;
+    rows = _forward_fill_rows(rows)
+    rows, _ = flatten_hierarchical_header(rows)
+    header = rows[0]
+    data = rows[1:]
+    md_lines = []
+    if caption:
+        md_lines.append(f&quot;**{caption}**&quot;)
+    md_lines += [
+        &quot;| &quot; + &quot; | &quot;.join(escape_md_cell(c) for c in header) + &quot; |&quot;,
+        &quot;| &quot; + &quot; | &quot;.join(&quot;---&quot; for _ in header) + &quot; |&quot;,
+    ]
+    for r in data:
+        md_lines.append(&quot;| &quot; + &quot; | &quot;.join(escape_md_cell(c) for c in r) + &quot; |&quot;)
+    facts = table_to_facts(caption, [str(c) for c in header], [[str(c) for c in r] for r in data])
+    return &quot;\n&quot;.join(md_lines) + ((&quot;\n\n&quot; + facts) if facts else &quot;&quot;)</code></pre>
+<ul><li><strong>Cell fragment guard (vấn đề D)</strong>: trong <code>is_likely_real_table</code>, đếm số cell có dấu <code>)</code> không có <code>(</code> tương ứng hoặc bắt đầu bằng chữ thường không phải tiếng Việt từ đầu — nếu nhiều → ghi warning <code>&quot;table_cell_fragments&quot;</code> (không reject hẳn vì có thể là bảng thật, chỉ cảnh báo để theo dõi).</li></ul>
+<h3 id="s-a-tests-test-ingestion-unit-py">Sửa <code>tests/test_ingestion_unit.py</code></h3>
+<p>Thêm 5 test cho hàm thuần (không cần PDF):</p>
+<ul><li><code>test_flatten_hierarchical_header_merges_two_rows()</code></li><li>Input: <code>[[&quot;Loại xe&quot;, &quot;Tốc độ (km/h)&quot;, None], [None, &quot;Đường đôi&quot;, &quot;Đường hai chiều&quot;], [&quot;Xe buýt&quot;, &quot;70&quot;, &quot;60&quot;]]</code></li><li>Assert: header có 3 cell, cell 1 chứa &quot;Tốc độ (km/h)&quot; và &quot;Đường đôi&quot;; data row đầu là <code>[&quot;Xe buýt&quot;, &quot;70&quot;, &quot;60&quot;]</code>.</li></ul>
+<ul><li><code>test_flatten_hierarchical_header_no_op_when_flat()</code></li><li>Input: <code>[[&quot;A&quot;, &quot;B&quot;], [&quot;1&quot;, &quot;2&quot;]]</code> → header và rows không đổi.</li></ul>
+<ul><li><code>test_is_likely_real_table_rejects_paragraph_mistake()</code></li><li>Input: row 26 cột với <code>&gt;= 50%</code> empty cell, simulate Chương III gibberish.</li><li>Assert: trả <code>(False, reason)</code>.</li></ul>
+<ul><li><code>test_is_likely_real_table_accepts_normal()</code></li><li>Input: Bảng 3 (tốc độ vs khoảng cách an toàn) → trả <code>(True, &quot;&quot;)</code>.</li></ul>
+<ul><li><code>test_table_to_markdown_with_caption_and_facts()</code></li><li>Input rows + caption <code>&quot;Bảng 2&quot;</code> → output chứa <code><strong>Bảng 2</strong></code>, header gộp, và dòng <code>&gt; Diễn giải Bảng 2:</code> với các vế <code>&quot;Xe buýt: ... =70; ... =60&quot;</code>.</li></ul>
+<h3 id="kh-ng-thay-i">Không thay đổi</h3>
+<ul><li><a href="ingestion/clean.py">ingestion/clean.py</a>, <a href="ingestion/bbox.py">ingestion/bbox.py</a>, <a href="ingestion/cli.py">ingestion/cli.py</a>, <a href="ingestion/frontmatter.py">ingestion/frontmatter.py</a>: giữ nguyên (logic của chúng độc lập với cách render bảng).</li><li>API public của <code>table_to_markdown(rows)</code> giữ tương thích ngược (caption là optional kwarg, default <code>None</code>).</li></ul>
+<h2 id="k-t-qu-mong-i-b-ng-2-sau-khi-s-a">Kết quả mong đợi (Bảng 2 sau khi sửa)</h2>
+<pre><code>**Bảng 2**
+| Loại xe cơ giới đường bộ | Tốc độ khai thác tối đa (km/h) — Đường đôi; đường một chiều có từ hai làn xe cơ giới trở lên | Tốc độ khai thác tối đa (km/h) — Đường hai chiều; đường một chiều có một làn xe cơ giới |
+| --- | --- | --- |
+| Xe ô tô chở người đến 28 chỗ ... | 90 | 80 |
+| Xe ô tô chở người trên 28 chỗ ... | 80 | 70 |
+| Xe buýt; ô tô đầu kéo ... | 70 | 60 |
+| Ô tô kéo rơ moóc; ... | 60 | 50 |
+
+&gt; Diễn giải Bảng 2: Xe ô tô chở người đến 28 chỗ ...: Tốc độ khai thác tối đa (km/h) — Đường đôi=90; Tốc độ khai thác tối đa (km/h) — Đường hai chiều=80. Xe buýt ...: Tốc độ khai thác tối đa (km/h) — Đường đôi=70; Tốc độ khai thác tối đa (km/h) — Đường hai chiều=60. ...</code></pre>
+<p>Và Chương III: bảng giả biến mất, text gốc được phục hồi từ <code>_words_outside_tables</code> (đã có sẵn trong code).</p>
+<h2 id="ki-m-th">Kiểm thử</h2>
+<ul><li><code>py -3 -m pytest -q</code> → tất cả test cũ + 5 test mới pass.</li><li><code>py -3 -m ingestion --pilot --only TT-38-2024-BGTVT --manifest data/laws/corpus_v1_manifest.yaml</code> → ghi đè pilot output.</li><li>Diff thủ công 3 vùng: Bảng 1, Bảng 2, Chương III. Mình sẽ in side-by-side diff trước/sau cho bạn duyệt.</li></ul>
+<h2 id="r-i-ro-d-ph-ng">Rủi ro &amp; dự phòng</h2>
+<ul><li><strong>Stricter <code>find_tables</code> có thể miss bảng không có ruling lines</strong> trong các PDF khác → fallback: thử lần đầu với <code>&quot;lines&quot;</code>, nếu page không có table nào và <code>extract_words</code> trên page đó có pattern căn cột nghi ngờ, thử lại với strategy default. (Phase 2 — chỉ thêm nếu pilot khác bị mất bảng.)</li><li><strong><code>table_to_facts</code> có thể quá dài</strong> nếu cột 1 chứa nguyên đoạn văn dài (như &quot;Xe ô tô chở người đến 28 chỗ không kể chỗ của người lái xe...&quot;). Truncate cột 1 còn 80 ký tự + <code>...</code> trong facts để không bloat chunk.</li><li><strong>Header gộp dài (<code>top — sub</code>)</strong> làm bảng nhìn xấu trong preview Markdown. Đây là trade-off có chủ ý: ưu tiên embedding RAG hơn human-readable. Có thể thêm flag CLI <code>--no-flatten-header</code> về sau nếu cần bản &quot;đẹp mắt&quot;.</li></ul>
+</article></main>
+  </div>
+</body>
+</html>

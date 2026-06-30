@@ -143,6 +143,29 @@ class AnalyticsRepository:
             raise RuntimeError("feedback reporting returned no result")
         return result[0]
 
+    async def upsert_feedback_with_memory_lifecycle(
+        self,
+        feedback: FeedbackInput,
+        *,
+        conversation_id: str | UUID | None,
+        trigger_identity: str,
+        target_corpus_fingerprint: str,
+        target_verifier_version: str,
+    ) -> dict[str, Any]:
+        payload = {
+            **feedback.rpc_payload(),
+            "p_conversation_id": (
+                _uuid(conversation_id, "conversation_id") if conversation_id else None
+            ),
+            "p_trigger_identity": str(trigger_identity)[:128],
+            "p_target_corpus_fingerprint": str(target_corpus_fingerprint)[:256],
+            "p_target_verifier_version": str(target_verifier_version)[:128],
+        }
+        result = await self.client.rpc("upsert_feedback_and_invalidate_memory", payload)
+        if not isinstance(result, dict):
+            raise RuntimeError("feedback memory transaction returned no result")
+        return result
+
     async def summary_report(self, *, since: str | None = None, until: str | None = None) -> dict[str, Any]:
         result = await self.client.rpc(
             "summary_report",

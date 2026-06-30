@@ -24,6 +24,30 @@ FEEDBACK_RETENTION_SECONDS = 90 * 24 * 60 * 60
 
 SECRET_MARKERS = ("SECRET", "TOKEN", "KEY", "PASSWORD", "CREDENTIAL", "GEMINI", "TELEGRAM", "CLOUDFLARE")
 FORBIDDEN_PAYLOAD_KEYS = {"query", "prompt", "answer", "raw_query", "raw_prompt", "raw_answer", "provider_payload", "gemini_key"}
+SAFE_MEMORY_COUNTER_NAMES = {
+    "selected",
+    "stale",
+    "invalid_omitted",
+    "compaction_succeeded",
+    "compaction_degraded",
+    "conflict_retried",
+    "conflict_retry_exhausted",
+    "rebuild_enqueued",
+    "rebuild_succeeded",
+    "rebuild_failed",
+    "rebuild_dead_letter",
+    "checkpoints_purged",
+    "missing",
+    "status_not_active",
+    "invalid_payload",
+    "corpus_identity_missing",
+    "corpus_mismatch",
+    "verifier_identity_missing",
+    "verifier_mismatch",
+    "schema_mismatch",
+    "key_version_missing",
+    "key_version_mismatch",
+}
 
 
 @dataclass(frozen=True)
@@ -44,6 +68,7 @@ class SafeMetricsSnapshot:
     active_alerts: int
     runtime: dict[str, Any] = field(default_factory=dict)
     overload_counters: dict[str, int] = field(default_factory=dict)
+    memory_counters: dict[str, int] = field(default_factory=dict)
     sqlite_file_bytes: dict[str, int] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
@@ -64,6 +89,7 @@ class SafeMetricsSnapshot:
             "active_alerts": self.active_alerts,
             "runtime": _safe_runtime(self.runtime),
             "overload_counters": dict(sorted(self.overload_counters.items())),
+            "memory_counters": dict(sorted(self.memory_counters.items())),
             "sqlite": dict(sorted(self.sqlite_file_bytes.items())),
         }
 
@@ -286,6 +312,7 @@ def build_safe_metrics(
     environment: str = "production",
     release_id: str = "local",
     overload_counters: dict[str, int] | None = None,
+    memory_counters: dict[str, int] | None = None,
 ) -> SafeMetricsSnapshot:
     usage = shutil.disk_usage(state_dir if state_dir.exists() else state_dir.parent)
     used_percent = (usage.used / usage.total) * 100 if usage.total else 0.0
@@ -306,6 +333,11 @@ def build_safe_metrics(
         active_alerts=int(store.count_active_alerts()) if hasattr(store, "count_active_alerts") else 0,
         runtime=runtime_health,
         overload_counters=dict(overload_counters or {}),
+        memory_counters={
+            str(name): max(0, int(value))
+            for name, value in (memory_counters or {}).items()
+            if str(name) in SAFE_MEMORY_COUNTER_NAMES
+        },
         sqlite_file_bytes=sqlite_file_bytes,
     )
 
