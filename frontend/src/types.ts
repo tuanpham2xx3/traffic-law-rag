@@ -21,12 +21,15 @@ export type Citation = {
   excerpt?: string
 }
 
-export type FeedbackRating = 'accepted' | 'reported'
-export type FeedbackState = 'sending' | 'accepted' | 'reported' | 'failed'
+export type FeedbackRating = 'like' | 'dislike'
+export type FeedbackState = 'sending' | 'liked' | 'disliked' | 'detail_sending' | 'failed'
+export type FeedbackCategory = 'helpful' | 'incorrect' | 'outdated_law' | 'wrong_citation' | 'unclear' | 'irrelevant'
 
 export type AnswerPayload = {
   ok?: boolean
   request_id?: string
+  message_id?: string
+  assistant_message_id?: string
   status?: string
   answer?: string
   citations?: Array<string | Citation>
@@ -48,11 +51,15 @@ export type ChatMessage = {
   content: string
   createdAt: number
   requestId?: string
+  backendMessageId?: string
   stage?: RequestStage
   citations?: Citation[]
   traceId?: string
   errorClass?: string
   feedbackState?: FeedbackState
+  feedbackDetailOpen?: boolean
+  feedbackCategories?: FeedbackCategory[]
+  feedbackComment?: string
 }
 
 export type Conversation = {

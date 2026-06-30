@@ -85,7 +85,11 @@ describe('session and ask API', () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: () => Promise.resolve({ request_id: 'req-1', event_url: '/v1/requests/req-1/events' }),
+      json: () => Promise.resolve({
+        request_id: 'req-1',
+        event_url: '/v1/requests/req-1/events',
+        conversation_id: 'conversation-1',
+      }),
     })
     vi.stubGlobal('fetch', fetchMock)
 
@@ -100,7 +104,11 @@ describe('session and ask API', () => {
           context: [{ role: 'user', content: 'previous' }],
         },
       ),
-    ).resolves.toEqual({ requestId: 'req-1', eventUrl: '/v1/requests/req-1/events' })
+    ).resolves.toEqual({
+      requestId: 'req-1',
+      eventUrl: '/v1/requests/req-1/events',
+      conversationId: 'conversation-1',
+    })
 
     expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/ask', {
       method: 'POST',
@@ -267,31 +275,32 @@ describe('request status, errors, and feedback API', () => {
     expect(payload.status).toBe(status)
   })
 
-  it('sends feedback with optional csrf and both request id field styles', async () => {
+  it('sends authenticated message-scoped feedback without forbidden identifiers', async () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
     const fetchMock = vi.fn().mockResolvedValue({ ok: true })
     vi.stubGlobal('fetch', fetchMock)
 
-    const { submitFeedback } = await import('./api')
+    const { setSupabaseAccessToken, submitFeedback } = await import('./api')
+    setSupabaseAccessToken('jwt-value')
     await submitFeedback({
-      requestId: 'trace-1',
+      messageId: 'message-1',
       csrfToken: 'csrf-1',
-      rating: 'accepted',
-      categories: ['accepted_answer'],
+      rating: 'like',
+      categories: ['helpful'],
     })
 
     expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/feedback', {
       method: 'POST',
       credentials: 'include',
       headers: {
+        authorization: 'Bearer jwt-value',
         'content-type': 'application/json',
         'x-csrf-token': 'csrf-1',
       },
       body: JSON.stringify({
-        requestId: 'trace-1',
-        request_id: 'trace-1',
-        rating: 'accepted',
-        categories: ['accepted_answer'],
+        message_id: 'message-1',
+        rating: 'like',
+        categories: ['helpful'],
         comment: undefined,
       }),
     })
@@ -303,7 +312,10 @@ describe('request status, errors, and feedback API', () => {
 
     const { submitFeedback } = await import('./api')
 
-    await expect(submitFeedback({ requestId: 'trace-1', rating: 'reported' })).rejects.toMatchObject({
+    const { setSupabaseAccessToken } = await import('./api')
+    setSupabaseAccessToken('jwt-value')
+
+    await expect(submitFeedback({ messageId: 'message-1', rating: 'dislike' })).rejects.toMatchObject({
       status: 503,
       kind: 'runtime_unavailable',
     })

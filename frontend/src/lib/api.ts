@@ -5,6 +5,7 @@ import type {
   ChatMessage,
   Citation,
   Conversation,
+  FeedbackCategory,
   FeedbackRating,
   RequestStage,
   SessionState,
@@ -28,6 +29,14 @@ const EVENT_TYPES: RequestStage[] = [
 ]
 const POLL_INTERVAL_MS = 1200
 const POLL_TIMEOUT_MS = 45000
+const FEEDBACK_CATEGORY_ALLOWLIST = new Set<FeedbackCategory>([
+  'helpful',
+  'incorrect',
+  'outdated_law',
+  'wrong_citation',
+  'unclear',
+  'irrelevant',
+])
 
 export type ApiUsageStatus = {
   project_id: string
@@ -293,22 +302,25 @@ export function subscribeToRequest(
 }
 
 export async function submitFeedback(input: {
-  requestId?: string
+  messageId?: string
   csrfToken?: string
   rating: FeedbackRating
-  categories?: string[]
+  categories?: FeedbackCategory[]
   comment?: string
 }): Promise<void> {
   if (MOCK_API) return
-  const headers: Record<string, string> = { 'content-type': 'application/json' }
+  if (!input.messageId) throw new ApiRequestError(400, 'feedback_unavailable', 'Feedback requires a backend message id')
+  if (input.categories?.some((category) => !FEEDBACK_CATEGORY_ALLOWLIST.has(category))) {
+    throw new ApiRequestError(400, 'invalid_feedback_category', 'Feedback category is not allowed')
+  }
+  const headers: Record<string, string> = authenticatedHeaders({ 'content-type': 'application/json' })
   if (input.csrfToken) headers['x-csrf-token'] = input.csrfToken
   const response = await fetch(`${API_BASE}/v1/feedback`, {
     method: 'POST',
     credentials: 'include',
     headers,
     body: JSON.stringify({
-      requestId: input.requestId,
-      request_id: input.requestId,
+      message_id: input.messageId,
       rating: input.rating,
       categories: input.categories,
       comment: input.comment,
@@ -457,6 +469,7 @@ function mapConversation(row: BackendConversation): Conversation {
 function mapMessage(row: BackendMessage): ChatMessage {
   return {
     id: row.message_id,
+    backendMessageId: row.message_id,
     role: row.role,
     content: row.content,
     createdAt: timestamp(row.created_at),
@@ -469,6 +482,8 @@ function mapMessage(row: BackendMessage): ChatMessage {
 function mockAnswer(): AnswerPayload {
   return {
     ok: true,
+    message_id: 'mock-assistant-message',
+    assistant_message_id: 'mock-assistant-message',
     status: 'completed',
     answer:
       'Theo du lieu mau, cau tra loi chi nen duoc hien thi sau khi truy xuat, kiem tra nguon va kiem tra trich dan hoan tat. Khi ket noi API that, noi dung nay se duoc thay bang cau tra loi da xac minh.',

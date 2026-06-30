@@ -659,6 +659,31 @@ h3 {
   white-space: nowrap;
 }
 
+.analytics-consent {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 45;
+  width: min(430px, calc(100vw - 28px));
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.analytics-consent div,
+.feedback-detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .inline-action {
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -774,6 +799,51 @@ h3 {
   grid-column: 1 / -1;
   color: var(--muted);
   font-size: 12px;
+}
+
+.feedback-detail {
+  grid-column: 1 / -1;
+  max-width: 760px;
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel-muted);
+}
+
+.feedback-detail p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.feedback-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.feedback-category-grid label {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 12px;
+}
+
+.feedback-detail textarea {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  color: var(--text);
+  background: var(--panel);
 }
 
 .message[data-role="user"] {
@@ -1144,6 +1214,10 @@ h3 {
   }
 
   .sample-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feedback-category-grid {
     grid-template-columns: 1fr;
   }
 

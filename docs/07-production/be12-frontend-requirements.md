@@ -106,6 +106,11 @@ failed
 
 ## BE-12B GA4 analytics contract
 
+Status 2026-06-30: implemented locally in the React frontend. Production still
+needs the public GA4 measurement ID configured and a deployed browser smoke test
+that confirms opt-in loads GA4, opt-out does not, and chat/feedback still work
+when GA4 is blocked.
+
 GA4 is optional and must be disabled by default until BE-12B is explicitly
 enabled.
 

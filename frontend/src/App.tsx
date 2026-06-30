@@ -39,9 +39,28 @@ import {
 } from './lib/api'
 import { buildBoundedContext } from './lib/context'
 import { authConfigured, currentAuthSession, onAuthSessionChange, sendMagicLink, signOut } from './lib/auth'
+import {
+  analyticsAvailable,
+  getAnalyticsConsent,
+  setAnalyticsConsent,
+  trackAnswerCompleted,
+  trackAnswerFeedback,
+  trackChatStarted,
+  trackFeedbackDetailSent,
+  trackQuestionSubmitted,
+} from './lib/analytics'
 import { makeId, titleFromQuestion } from './lib/ids'
 import { AssistantThreadRoot } from './lib/assistantUi'
-import type { AnswerPayload, ChatMessage, Citation, Conversation, FeedbackRating, RequestStage, SessionState } from './types'
+import type {
+  AnswerPayload,
+  ChatMessage,
+  Citation,
+  Conversation,
+  FeedbackCategory,
+  FeedbackRating,
+  RequestStage,
+  SessionState,
+} from './types'
 
 const STAGE_LABELS: Record<RequestStage, string> = {
   idle: 'San sang',
@@ -57,6 +76,14 @@ const STAGE_LABELS: Record<RequestStage, string> = {
 }
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
+
+const FEEDBACK_CATEGORIES: Array<{ value: FeedbackCategory; label: string }> = [
+  { value: 'incorrect', label: 'Sai noi dung' },
+  { value: 'outdated_law', label: 'Van ban/cu hieu luc' },
+  { value: 'wrong_citation', label: 'Sai trich dan' },
+  { value: 'unclear', label: 'Kho hieu' },
+  { value: 'irrelevant', label: 'Khong dung cau hoi' },
+]
 
 type TurnstileApi = {
   render: (
@@ -90,6 +117,7 @@ function App() {
   const [isSending, setIsSending] = useState(false)
   const [composer, setComposer] = useState('')
   const [renamingId, setRenamingId] = useState<string | null>(null)
+  const [analyticsConsent, setAnalyticsConsentState] = useState(() => getAnalyticsConsent())
   const activeRequestCleanup = useRef<(() => void) | null>(null)
   const timelineRef = useRef<HTMLDivElement | null>(null)
 
@@ -168,6 +196,7 @@ function App() {
     setActiveId(next.id)
     setSelectedCitation(null)
     setSidebarOpen(false)
+    trackChatStarted()
   }
 
   async function removeChat(id: string) {
@@ -264,6 +293,7 @@ function App() {
         message,
         context: buildBoundedContext(active.messages),
       })
+      trackQuestionSubmitted()
       const resolvedConversationId = accepted.conversationId
       if (resolvedConversationId !== active.id) {
         setConversations((current) =>
@@ -319,9 +349,15 @@ function App() {
       content: answerTextFromPayload(payload),
       citations,
       requestId: payload.request_id,
+      backendMessageId: payload.assistant_message_id ?? payload.message_id,
       traceId: payload.safe_trace_id ?? payload.request_id,
       errorClass: payload.error?.class,
       stage: failed ? 'failed' : refused ? 'refused' : 'completed',
+    })
+    trackAnswerCompleted({
+      status: failed ? 'failed' : refused ? 'refused' : 'completed',
+      modelId: typeof payload.meta?.gemini === 'object' && payload.meta.gemini ? String((payload.meta.gemini as Record<string, unknown>).model_id ?? '') : undefined,
+      cacheHit: Boolean(payload.meta?.cache_hit),
     })
     setSelectedCitation(citations[0] ?? null)
     setIsSending(false)
@@ -346,18 +382,59 @@ function App() {
 
   async function recordFeedback(message: ChatMessage, rating: FeedbackRating) {
     if (!active) return
+    if (!message.backendMessageId) {
+      updateAssistant(active.id, message.id, { feedbackState: 'failed', errorClass: 'feedback unavailable' })
+      return
+    }
     updateAssistant(active.id, message.id, { feedbackState: 'sending' })
     try {
       await submitFeedback({
-        requestId: message.traceId ?? message.requestId,
+        messageId: message.backendMessageId,
         csrfToken: session.status === 'ready' ? session.csrfToken : undefined,
         rating,
-        categories: rating === 'reported' ? ['user_reported_answer'] : ['accepted_answer'],
+        categories: rating === 'like' ? ['helpful'] : undefined,
       })
-      updateAssistant(active.id, message.id, { feedbackState: rating })
+      updateAssistant(active.id, message.id, {
+        feedbackState: rating === 'like' ? 'liked' : 'disliked',
+        feedbackDetailOpen: rating === 'dislike',
+      })
+      trackAnswerFeedback({
+        rating,
+        hasReason: false,
+        responseStatus: message.stage,
+      })
     } catch (error) {
       updateAssistant(active.id, message.id, { feedbackState: 'failed', errorClass: userFacingError(error) })
     }
+  }
+
+  async function submitFeedbackDetail(message: ChatMessage) {
+    if (!active || !message.backendMessageId) return
+    const categories = message.feedbackCategories ?? []
+    const comment = message.feedbackComment?.trim()
+    updateAssistant(active.id, message.id, { feedbackState: 'detail_sending' })
+    try {
+      await submitFeedback({
+        messageId: message.backendMessageId,
+        csrfToken: session.status === 'ready' ? session.csrfToken : undefined,
+        rating: 'dislike',
+        categories,
+        comment: comment || undefined,
+      })
+      updateAssistant(active.id, message.id, {
+        feedbackState: 'disliked',
+        feedbackDetailOpen: false,
+        feedbackComment: '',
+      })
+      trackFeedbackDetailSent({ rating: 'dislike', categoryCount: categories.length })
+    } catch (error) {
+      updateAssistant(active.id, message.id, { feedbackState: 'failed', errorClass: userFacingError(error) })
+    }
+  }
+
+  function updateFeedbackDetail(messageId: string, patch: Pick<Partial<ChatMessage>, 'feedbackCategories' | 'feedbackComment' | 'feedbackDetailOpen'>) {
+    if (!active) return
+    updateAssistant(active.id, messageId, patch)
   }
 
   function retryAssistant(messageId: string) {
@@ -420,6 +497,13 @@ function App() {
         </Dialog.Root>
 
         <main className="workspace">
+          <AnalyticsConsentBanner
+            consent={analyticsConsent}
+            onChoose={(choice) => {
+              setAnalyticsConsent(choice)
+              setAnalyticsConsentState(choice)
+            }}
+          />
           <div className="workspace-tools">
             {authenticated ? (
               <button type="button" className="delete-thread" onClick={() => void signOut()}>
@@ -465,6 +549,8 @@ function App() {
                       onCopy={() => void navigator.clipboard?.writeText(message.content)}
                       onRetry={() => message.role === 'assistant' && retryAssistant(message.id)}
                       onFeedback={(rating) => void recordFeedback(message, rating)}
+                      onFeedbackDetail={(next) => updateFeedbackDetail(message.id, next)}
+                      onSubmitFeedbackDetail={() => void submitFeedbackDetail(message)}
                     />
                   ))
                 )}
@@ -534,6 +620,29 @@ function App() {
         </main>
       </div>
     </Tooltip.Provider>
+  )
+}
+
+function AnalyticsConsentBanner({
+  consent,
+  onChoose,
+}: {
+  consent: 'granted' | 'denied' | null
+  onChoose: (choice: 'granted' | 'denied') => void
+}) {
+  if (!analyticsAvailable() || consent !== null) return null
+  return (
+    <section className="analytics-consent" aria-label="Lua chon phan tich san pham">
+      <span>Cho phep do luong an danh de cai thien san pham? Khong gui noi dung chat, ma yeu cau hay dinh danh.</span>
+      <div>
+        <button type="button" className="inline-action" onClick={() => onChoose('denied')}>
+          Khong
+        </button>
+        <button type="button" className="inline-action" onClick={() => onChoose('granted')}>
+          Dong y
+        </button>
+      </div>
+    </section>
   )
 }
 
@@ -755,14 +864,19 @@ function MessageBubble({
   onCopy,
   onRetry,
   onFeedback,
+  onFeedbackDetail,
+  onSubmitFeedbackDetail,
 }: {
   message: ChatMessage
   onCitation: (citation: Citation) => void
   onCopy: () => void
   onRetry: () => void
   onFeedback: (rating: FeedbackRating) => void
+  onFeedbackDetail: (patch: Pick<Partial<ChatMessage>, 'feedbackCategories' | 'feedbackComment' | 'feedbackDetailOpen'>) => void
+  onSubmitFeedbackDetail: () => void
 }) {
   const assistant = message.role === 'assistant'
+  const selectedCategories = message.feedbackCategories ?? []
   return (
     <article className="message" data-role={message.role}>
       <div className="message-body">
@@ -792,14 +906,16 @@ function MessageBubble({
               <RotateCcw size={15} />
             </IconButton>
             <IconButton
-              label={message.feedbackState === 'accepted' ? 'Da ghi nhan huu ich' : 'Danh dau huu ich'}
-              onClick={() => onFeedback('accepted')}
+              label={message.feedbackState === 'liked' ? 'Da ghi nhan huu ich' : 'Danh dau huu ich'}
+              onClick={() => onFeedback('like')}
+              disabled={!message.backendMessageId}
             >
               <ThumbsUp size={15} />
             </IconButton>
             <IconButton
-              label={message.feedbackState === 'reported' ? 'Da gui bao cao' : 'Bao cao cau tra loi'}
-              onClick={() => onFeedback('reported')}
+              label={message.feedbackState === 'disliked' ? 'Da gui bao cao' : 'Bao cao cau tra loi'}
+              onClick={() => onFeedback('dislike')}
+              disabled={!message.backendMessageId}
             >
               <ThumbsDown size={15} />
             </IconButton>
@@ -807,7 +923,50 @@ function MessageBubble({
         ) : null}
       </div>
       {message.feedbackState === 'sending' ? <small className="feedback-note">Dang gui phan hoi...</small> : null}
+      {message.feedbackState === 'detail_sending' ? <small className="feedback-note">Dang gui ly do...</small> : null}
       {message.feedbackState === 'failed' ? <small className="feedback-note">Chua gui duoc phan hoi.</small> : null}
+      {assistant && message.feedbackDetailOpen ? (
+        <form
+          className="feedback-detail"
+          onSubmit={(event) => {
+            event.preventDefault()
+            onSubmitFeedbackDetail()
+          }}
+        >
+          <p>Neu muon, gui them ly do de doi san pham kiem tra nhanh hon.</p>
+          <div className="feedback-category-grid">
+            {FEEDBACK_CATEGORIES.map((category) => (
+              <label key={category.value}>
+                <input
+                  type="checkbox"
+                  checked={selectedCategories.includes(category.value)}
+                  onChange={(event) => {
+                    const next = event.currentTarget.checked
+                      ? [...selectedCategories, category.value]
+                      : selectedCategories.filter((value) => value !== category.value)
+                    onFeedbackDetail({ feedbackCategories: next })
+                  }}
+                />
+                <span>{category.label}</span>
+              </label>
+            ))}
+          </div>
+          <textarea
+            value={message.feedbackComment ?? ''}
+            maxLength={500}
+            placeholder="Ghi chu tuy chon, khong nhap thong tin ca nhan."
+            onChange={(event) => onFeedbackDetail({ feedbackComment: event.currentTarget.value })}
+          />
+          <div className="feedback-detail-actions">
+            <button type="button" className="inline-action" onClick={() => onFeedbackDetail({ feedbackDetailOpen: false })}>
+              Dong
+            </button>
+            <button type="submit" className="inline-action">
+              Gui ly do
+            </button>
+          </div>
+        </form>
+      ) : null}
     </article>
   )
 }
@@ -908,17 +1067,19 @@ function IconButton({
   label,
   onClick,
   className = '',
+  disabled = false,
   children,
 }: {
   label: string
   onClick?: () => void
   className?: string
+  disabled?: boolean
   children: React.ReactNode
 }) {
   return (
     <Tooltip.Root>
       <Tooltip.Trigger asChild>
-        <button type="button" className={`icon-button ${className}`} onClick={onClick} aria-label={label}>
+        <button type="button" className={`icon-button ${className}`} onClick={onClick} aria-label={label} disabled={disabled}>
           {children}
         </button>
       </Tooltip.Trigger>

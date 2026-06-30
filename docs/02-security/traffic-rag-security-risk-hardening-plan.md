@@ -1490,6 +1490,11 @@ feedback
 
 Implementation — BE-12B sanitized frontend analytics:
 
+- Status 2026-06-30: local frontend implementation is complete. GA4 remains
+  disabled by default and loads only after explicit browser consent. Live
+  production activation requires setting `VITE_GA4_ENABLED=true`,
+  `VITE_GA4_MEASUREMENT_ID`, and smoke-checking consent/opt-out in the deployed
+  browser bundle.
 - Define GA4 events and parameters:
 
 ```text
@@ -1501,8 +1506,7 @@ feedback_detail_sent   {rating, category_count}
 ```
 
 - Emit feedback GA4 events only after the BE accepts the authoritative
-  Supabase write. Use an event ID generated for deduplication but not usable to
-  fetch application data.
+  Supabase write.
 - Add consent/opt-out handling before GA4 collection. The application remains
   functional when analytics is blocked.
 - GA4 must be configured through explicit public frontend env only. No backend
