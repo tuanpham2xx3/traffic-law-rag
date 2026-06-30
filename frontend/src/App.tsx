@@ -24,15 +24,21 @@ import {
   answerTextFromPayload,
   ask,
   createSession,
+  deleteConversation,
+  hasAuthenticatedUser,
   isSessionExpired,
+  loadConversationMessages,
+  loadConversations,
   normalizeCitations,
   pollRequestStatus,
+  renameConversation,
+  setSupabaseAccessToken,
   submitFeedback,
   subscribeToRequest,
   userFacingError,
 } from './lib/api'
 import { buildBoundedContext } from './lib/context'
-import { deleteConversation, loadConversations, saveConversation } from './lib/history'
+import { authConfigured, currentAuthSession, onAuthSessionChange, sendMagicLink, signOut } from './lib/auth'
 import { makeId, titleFromQuestion } from './lib/ids'
 import { AssistantThreadRoot } from './lib/assistantUi'
 import type { AnswerPayload, ChatMessage, Citation, Conversation, FeedbackRating, RequestStage, SessionState } from './types'
@@ -71,6 +77,8 @@ function createConversation(): Conversation {
 }
 
 function App() {
+  const [authReady, setAuthReady] = useState(false)
+  const [authenticated, setAuthenticated] = useState(false)
   const [session, setSession] = useState<SessionState>({ status: 'checking' })
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [activeId, setActiveId] = useState<string>('')
@@ -87,6 +95,23 @@ function App() {
 
   useEffect(() => {
     void createSession().then(setSession)
+    const applyAuth = (authSession: Awaited<ReturnType<typeof currentAuthSession>>) => {
+      setSupabaseAccessToken(authSession?.access_token ?? null)
+      setAuthenticated(Boolean(authSession))
+      setAuthReady(true)
+    }
+    void currentAuthSession().then(applyAuth).catch(() => applyAuth(null))
+    return onAuthSessionChange(applyAuth)
+  }, [])
+
+  useEffect(() => {
+    if (!authReady) return
+    if (!authenticated) {
+      const first = createConversation()
+      setConversations([first])
+      setActiveId(first.id)
+      return
+    }
     void loadConversations().then((stored) => {
       if (stored.length > 0) {
         setConversations(stored)
@@ -96,8 +121,15 @@ function App() {
       const first = createConversation()
       setConversations([first])
       setActiveId(first.id)
-      void saveConversation(first)
     })
+  }, [authReady, authenticated])
+
+  useEffect(() => {
+    try {
+      window.indexedDB?.deleteDatabase('traffic-rag-chat')
+    } catch {
+      // Legacy history cleanup is best-effort and must never block startup.
+    }
   }, [])
 
   const active = conversations.find((item) => item.id === activeId) ?? conversations[0]
@@ -114,10 +146,8 @@ function App() {
     timelineRef.current?.scrollTo({ top: timelineRef.current.scrollHeight, behavior: 'smooth' })
   }, [active?.messages.length, latestAssistant?.content, latestAssistant?.stage])
 
-  function persist(next: Conversation[], changedId = activeId) {
+  function persist(next: Conversation[]) {
     setConversations(next)
-    const changed = next.find((item) => item.id === changedId)
-    if (changed) void saveConversation(changed)
   }
 
   function updateConversation(id: string, updater: (conversation: Conversation) => Conversation) {
@@ -128,7 +158,6 @@ function App() {
         changed = updater(item)
         return changed
       })
-      if (changed) void saveConversation(changed)
       return next
     })
   }
@@ -139,24 +168,24 @@ function App() {
     setActiveId(next.id)
     setSelectedCitation(null)
     setSidebarOpen(false)
-    void saveConversation(next)
   }
 
   async function removeChat(id: string) {
-    await deleteConversation(id)
+    if (hasAuthenticatedUser() && !id.startsWith('thread-') && session.status === 'ready') {
+      await deleteConversation(id, session.csrfToken)
+    }
     const remaining = conversations.filter((item) => item.id !== id)
     if (remaining.length === 0) {
       const next = createConversation()
       setConversations([next])
       setActiveId(next.id)
-      await saveConversation(next)
       return
     }
     setConversations(remaining)
     if (activeId === id) setActiveId(remaining[0].id)
   }
 
-  function renameChat(id: string, title: string) {
+  async function renameChat(id: string, title: string) {
     const clean = title.replace(/\s+/g, ' ').trim()
     if (!clean) return
     updateConversation(id, (conversation) => ({
@@ -164,7 +193,18 @@ function App() {
       title: clean.length > 64 ? `${clean.slice(0, 61).trim()}...` : clean,
       updatedAt: Date.now(),
     }))
+    if (hasAuthenticatedUser() && !id.startsWith('thread-') && session.status === 'ready') {
+      await renameConversation(id, clean, session.csrfToken)
+    }
     setRenamingId(null)
+  }
+
+  async function selectConversation(id: string) {
+    setActiveId(id)
+    const selected = conversations.find((item) => item.id === id)
+    if (!hasAuthenticatedUser() || !selected || selected.messages.length > 0 || id.startsWith('thread-')) return
+    const messages = await loadConversationMessages(id)
+    updateConversation(id, (conversation) => ({ ...conversation, messages }))
   }
 
   function refreshSession() {
@@ -219,25 +259,32 @@ function App() {
 
     try {
       const accepted = await ask(session, {
-        conversationId: active.id,
+        conversationId: active.id.startsWith('thread-') ? undefined : active.id,
         idempotencyKey: userMessage.id,
         message,
         context: buildBoundedContext(active.messages),
       })
-      updateAssistant(active.id, assistantMessage.id, { requestId: accepted.requestId })
+      const resolvedConversationId = accepted.conversationId
+      if (resolvedConversationId !== active.id) {
+        setConversations((current) =>
+          current.map((item) => (item.id === active.id ? { ...item, id: resolvedConversationId } : item)),
+        )
+        setActiveId(resolvedConversationId)
+      }
+      updateAssistant(resolvedConversationId, assistantMessage.id, { requestId: accepted.requestId })
       activeRequestCleanup.current?.()
       let cancelled = false
       const cleanup = subscribeToRequest(accepted.eventUrl, {
-        onStage: (stage) => updateAssistant(active.id, assistantMessage.id, { stage }),
-        onCompleted: (payload) => completeAssistant(active.id, assistantMessage.id, payload),
+        onStage: (stage) => updateAssistant(resolvedConversationId, assistantMessage.id, { stage }),
+        onCompleted: (payload) => completeAssistant(resolvedConversationId, assistantMessage.id, payload),
         onError: (error) => {
           updateAssistant(active.id, assistantMessage.id, { errorClass: `${error} Dang thu polling fallback.` })
           void pollRequestStatus(accepted.requestId, {
-            onStage: (stage) => updateAssistant(active.id, assistantMessage.id, { stage }),
+            onStage: (stage) => updateAssistant(resolvedConversationId, assistantMessage.id, { stage }),
             shouldStop: () => cancelled,
           })
-            .then((payload) => completeAssistant(active.id, assistantMessage.id, payload))
-            .catch((pollError) => failAssistant(active.id, assistantMessage.id, `${error} ${userFacingError(pollError)}`))
+            .then((payload) => completeAssistant(resolvedConversationId, assistantMessage.id, payload))
+            .catch((pollError) => failAssistant(resolvedConversationId, assistantMessage.id, `${error} ${userFacingError(pollError)}`))
         },
       })
       activeRequestCleanup.current = () => {
@@ -326,6 +373,9 @@ function App() {
   const ready = session.status === 'ready'
   const canSend = ready && composer.trim().length > 0 && !isSending
 
+  if (!authReady) return <div className="session-band">Dang kiem tra dang nhap...</div>
+  if (authConfigured && !authenticated) return <AuthGate />
+
   return (
     <Tooltip.Provider delayDuration={160}>
       <div className="app-shell">
@@ -338,7 +388,7 @@ function App() {
             renamingId={renamingId}
             setRenamingId={setRenamingId}
             onNew={newChat}
-            onSelect={(id) => setActiveId(id)}
+            onSelect={(id) => void selectConversation(id)}
             onDelete={removeChat}
             onRename={renameChat}
           />
@@ -359,7 +409,7 @@ function App() {
                 setRenamingId={setRenamingId}
                 onNew={newChat}
                 onSelect={(id) => {
-                  setActiveId(id)
+                  void selectConversation(id)
                   setSidebarOpen(false)
                 }}
                 onDelete={removeChat}
@@ -371,6 +421,11 @@ function App() {
 
         <main className="workspace">
           <div className="workspace-tools">
+            {authenticated ? (
+              <button type="button" className="delete-thread" onClick={() => void signOut()}>
+                Dang xuat
+              </button>
+            ) : null}
             <IconButton label="Mo danh sach" onClick={() => setSidebarOpen(true)} className="mobile-only">
               <Menu size={18} />
             </IconButton>
@@ -479,6 +534,38 @@ function App() {
         </main>
       </div>
     </Tooltip.Provider>
+  )
+}
+
+function AuthGate() {
+  const [email, setEmail] = useState('')
+  const [status, setStatus] = useState('')
+
+  return (
+    <main className="workspace">
+      <form
+        className="composer"
+        onSubmit={(event) => {
+          event.preventDefault()
+          setStatus('Dang gui lien ket...')
+          void sendMagicLink(email)
+            .then(() => setStatus('Da gui lien ket dang nhap. Hay kiem tra email.'))
+            .catch(() => setStatus('Khong the gui lien ket dang nhap.'))
+        }}
+      >
+        <label htmlFor="auth-email">Email</label>
+        <input
+          id="auth-email"
+          type="email"
+          required
+          autoComplete="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+        />
+        <button type="submit" className="send-button">Gui lien ket dang nhap</button>
+        <p aria-live="polite">{status}</p>
+      </form>
+    </main>
   )
 }
 

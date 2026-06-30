@@ -164,6 +164,18 @@ class ProductionConfig:
     cache_ttl_seconds: int = 24 * 60 * 60
     cleanup_interval_seconds: int = 300
     api_usage_alert_interval_seconds: int = 60
+    history_enabled: bool = False
+    supabase_url: str = ""
+    supabase_jwks_url: str = ""
+    supabase_jwt_issuer: str = ""
+    supabase_jwt_audience: str = "authenticated"
+    supabase_jwks_ttl_seconds: int = 300
+    supabase_service_role_key_env: str = "TRAFFIC_RAG_SUPABASE_SERVICE_ROLE_KEY"
+    chat_encryption_key_env: str = "TRAFFIC_RAG_CHAT_ENCRYPTION_KEY"
+    chat_encryption_key_version: int = 1
+    chat_content_ttl_seconds: int = 90 * 24 * 60 * 60
+    new_conversations_per_minute: int = 10
+    max_active_conversations_per_user: int = 100
 
     def __post_init__(self) -> None:
         if self.state_db_path is not None:
@@ -257,6 +269,18 @@ class ProductionConfig:
             parsed = urlparse(self.access_jwks_url)
             if parsed.scheme != "https" or not parsed.netloc or parsed.query or parsed.fragment:
                 raise ConfigError("Cloudflare Access JWKS URL must be an absolute HTTPS URL")
+        if self.history_enabled:
+            for name, value in (
+                ("supabase_url", self.supabase_url),
+                ("supabase_jwks_url", self.supabase_jwks_url),
+                ("supabase_jwt_issuer", self.supabase_jwt_issuer),
+                ("supabase_jwt_audience", self.supabase_jwt_audience),
+            ):
+                parsed = urlparse(value)
+                if not value or (name != "supabase_jwt_audience" and (parsed.scheme != "https" or not parsed.netloc)):
+                    raise ConfigError(f"{name} must be configured for history")
+            if not self.supabase_jwks_url.startswith(self.supabase_url.rstrip("/") + "/"):
+                raise ConfigError("Supabase JWKS URL must belong to the configured project")
         return self
 
 
@@ -491,6 +515,50 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             default=60,
             minimum=10,
             maximum=3600,
+        ),
+        history_enabled=_bool(
+            "TRAFFIC_RAG_HISTORY_ENABLED",
+            values.get("TRAFFIC_RAG_HISTORY_ENABLED"),
+            default=False,
+        ),
+        supabase_url=values.get("TRAFFIC_RAG_SUPABASE_URL", ""),
+        supabase_jwks_url=values.get("TRAFFIC_RAG_SUPABASE_JWKS_URL", ""),
+        supabase_jwt_issuer=values.get("TRAFFIC_RAG_SUPABASE_JWT_ISSUER", ""),
+        supabase_jwt_audience=values.get("TRAFFIC_RAG_SUPABASE_JWT_AUDIENCE", "authenticated"),
+        supabase_jwks_ttl_seconds=_int_between(
+            "TRAFFIC_RAG_SUPABASE_JWKS_TTL_SECONDS",
+            values.get("TRAFFIC_RAG_SUPABASE_JWKS_TTL_SECONDS"),
+            default=300,
+            minimum=30,
+            maximum=3600,
+        ),
+        chat_encryption_key_version=_int_between(
+            "TRAFFIC_RAG_CHAT_ENCRYPTION_KEY_VERSION",
+            values.get("TRAFFIC_RAG_CHAT_ENCRYPTION_KEY_VERSION"),
+            default=1,
+            minimum=1,
+            maximum=1_000_000,
+        ),
+        chat_content_ttl_seconds=_int_between(
+            "TRAFFIC_RAG_CHAT_CONTENT_TTL_SECONDS",
+            values.get("TRAFFIC_RAG_CHAT_CONTENT_TTL_SECONDS"),
+            default=90 * 24 * 60 * 60,
+            minimum=86_400,
+            maximum=365 * 86_400,
+        ),
+        new_conversations_per_minute=_int_between(
+            "TRAFFIC_RAG_NEW_CONVERSATIONS_PER_MINUTE",
+            values.get("TRAFFIC_RAG_NEW_CONVERSATIONS_PER_MINUTE"),
+            default=10,
+            minimum=1,
+            maximum=60,
+        ),
+        max_active_conversations_per_user=_int_between(
+            "TRAFFIC_RAG_MAX_ACTIVE_CONVERSATIONS_PER_USER",
+            values.get("TRAFFIC_RAG_MAX_ACTIVE_CONVERSATIONS_PER_USER"),
+            default=100,
+            minimum=1,
+            maximum=1000,
         ),
     )
     return config.validate()

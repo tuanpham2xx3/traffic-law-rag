@@ -1,4 +1,14 @@
-import type { AnswerPayload, AskAccepted, AskRequest, Citation, FeedbackRating, RequestStage, SessionState } from '../types'
+import type {
+  AnswerPayload,
+  AskAccepted,
+  AskRequest,
+  ChatMessage,
+  Citation,
+  Conversation,
+  FeedbackRating,
+  RequestStage,
+  SessionState,
+} from '../types'
 
 const API_BASE = import.meta.env.VITE_TRAFFIC_RAG_API_BASE?.replace(/\/$/, '') ?? ''
 const MOCK_API = import.meta.env.VITE_TRAFFIC_RAG_MOCK !== 'false' && !API_BASE
@@ -48,6 +58,53 @@ export class ApiRequestError extends Error {
     this.status = status
     this.kind = kind
   }
+}
+
+let supabaseAccessToken: string | null = null
+
+/** Keep the active token in memory; auth PKCE state is tab-scoped session storage. */
+export function setSupabaseAccessToken(token: string | null): void {
+  supabaseAccessToken = token?.trim() || null
+}
+
+export function hasAuthenticatedUser(): boolean {
+  return supabaseAccessToken !== null
+}
+
+function authenticatedHeaders(extra: Record<string, string> = {}): Record<string, string> {
+  if (!supabaseAccessToken) throw new ApiRequestError(401, 'authentication_required', 'Authentication required')
+  return { ...extra, authorization: `Bearer ${supabaseAccessToken}` }
+}
+
+export async function loadConversations(): Promise<Conversation[]> {
+  const payload = await historyRequest<{ conversations?: BackendConversation[] }>('/v1/conversations')
+  return (payload.conversations ?? []).map(mapConversation)
+}
+
+export async function loadConversationMessages(conversationId: string): Promise<ChatMessage[]> {
+  const payload = await historyRequest<{ messages?: BackendMessage[] }>(
+    `/v1/conversations/${encodeURIComponent(conversationId)}/messages`,
+  )
+  return (payload.messages ?? []).map(mapMessage)
+}
+
+export async function renameConversation(conversationId: string, title: string, csrfToken: string): Promise<Conversation> {
+  const payload = await historyRequest<BackendConversation>(
+    `/v1/conversations/${encodeURIComponent(conversationId)}`,
+    {
+      method: 'PATCH',
+      headers: authenticatedHeaders({ 'content-type': 'application/json', 'x-csrf-token': csrfToken }),
+      body: JSON.stringify({ title }),
+    },
+  )
+  return mapConversation(payload)
+}
+
+export async function deleteConversation(conversationId: string, csrfToken: string): Promise<void> {
+  await historyRequest<void>(`/v1/conversations/${encodeURIComponent(conversationId)}`, {
+    method: 'DELETE',
+    headers: authenticatedHeaders({ 'x-csrf-token': csrfToken }),
+  })
 }
 
 export async function getApiUsage(): Promise<ApiUsageStatus[]> {
@@ -118,6 +175,7 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }>, r
     return {
       requestId: `mock-${request.idempotencyKey}`,
       eventUrl: `/mock/events/${request.idempotencyKey}`,
+      conversationId: request.conversationId ?? `mock-conversation-${request.idempotencyKey}`,
     }
   }
 
@@ -127,6 +185,7 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }>, r
     headers: {
       'content-type': 'application/json',
       'x-csrf-token': session.csrfToken,
+      ...(supabaseAccessToken ? { authorization: `Bearer ${supabaseAccessToken}` } : {}),
     },
     body: JSON.stringify({
       conversation_id: request.conversationId,
@@ -142,8 +201,8 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }>, r
     throw new ApiRequestError(response.status, classifyStatus(response.status), `${response.status}${suffix}`)
   }
 
-  const payload = (await response.json()) as { request_id: string; event_url: string }
-  return { requestId: payload.request_id, eventUrl: payload.event_url }
+  const payload = (await response.json()) as { request_id: string; event_url: string; conversation_id: string }
+  return { requestId: payload.request_id, eventUrl: payload.event_url, conversationId: payload.conversation_id }
 }
 
 export async function getRequestStatus(requestId: string): Promise<AnswerPayload> {
@@ -344,6 +403,67 @@ function resolveApiUrl(pathOrUrl: string): string {
 
 function field<T>(item: Citation, key: string): T | undefined {
   return (item as unknown as Record<string, T | undefined>)[key]
+}
+
+type BackendConversation = {
+  conversation_id: string
+  title: string
+  created_at: string | number
+  updated_at: string | number
+}
+
+type BackendMessage = {
+  message_id: string
+  conversation_id: string
+  role: 'user' | 'assistant'
+  content: string
+  status: string
+  request_id?: string
+  source_verdict?: string
+  citation_ids?: string[]
+  created_at: string | number
+}
+
+async function historyRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const response = await fetch(`${API_BASE}${path}`, {
+    method: init.method ?? 'GET',
+    credentials: 'include',
+    ...init,
+    headers: init.headers ?? authenticatedHeaders({ accept: 'application/json' }),
+  })
+  if (!response.ok) {
+    throw new ApiRequestError(response.status, classifyStatus(response.status), `History request failed (${response.status})`)
+  }
+  if (response.status === 204) return undefined as T
+  return (await response.json()) as T
+}
+
+function timestamp(value: string | number): number {
+  if (typeof value === 'number') return value
+  const parsed = Date.parse(value)
+  return Number.isFinite(parsed) ? parsed : 0
+}
+
+function mapConversation(row: BackendConversation): Conversation {
+  return {
+    id: row.conversation_id,
+    title: row.title,
+    createdAt: timestamp(row.created_at),
+    updatedAt: timestamp(row.updated_at),
+    messages: [],
+  }
+}
+
+function mapMessage(row: BackendMessage): ChatMessage {
+  return {
+    id: row.message_id,
+    role: row.role,
+    content: row.content,
+    createdAt: timestamp(row.created_at),
+    requestId: row.request_id,
+    stage: normalizeStage(row.status) ?? (row.role === 'assistant' ? 'completed' : undefined),
+    citations: (row.citation_ids ?? []).map((id) => ({ id, provision: id, verifierStatus: row.source_verdict })),
+  }
 }
 
 function mockAnswer(): AnswerPayload {

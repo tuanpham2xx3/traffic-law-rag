@@ -70,7 +70,7 @@ export type SessionState =
   | { status: 'error'; message: string }
 
 export type AskRequest = {
-  conversationId: string
+  conversationId?: string
   message: string
   context: Array<{ role: Role; content: string }>
   idempotencyKey: string
@@ -79,4 +79,5 @@ export type AskRequest = {
 export type AskAccepted = {
   requestId: string
   eventUrl: string
+  conversationId: string
 }

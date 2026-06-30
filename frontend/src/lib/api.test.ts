@@ -153,6 +153,67 @@ describe('ops API usage', () => {
   })
 })
 
+describe('authenticated conversation history', () => {
+  it('loads and maps owner-scoped conversations with the bearer token', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      conversations: [{
+        conversation_id: 'conversation-1',
+        title: 'Muc phat',
+        created_at: '2026-06-30T00:00:00Z',
+        updated_at: '2026-06-30T01:00:00Z',
+      }],
+      next_cursor: null,
+    })))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const historyApi = await import('./api')
+    historyApi.setSupabaseAccessToken('jwt-value')
+    await expect(historyApi.loadConversations()).resolves.toMatchObject([
+      { id: 'conversation-1', title: 'Muc phat', messages: [] },
+    ])
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/conversations', {
+      method: 'GET',
+      credentials: 'include',
+      headers: { accept: 'application/json', authorization: 'Bearer jwt-value' },
+    })
+  })
+
+  it('requires authentication before history access', async () => {
+    const historyApi = await import('./api')
+    historyApi.setSupabaseAccessToken(null)
+    await expect(historyApi.loadConversations()).rejects.toMatchObject({
+      status: 401,
+      kind: 'authentication_required',
+    })
+  })
+
+  it('sends title-only patches with bearer and csrf credentials', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      conversation_id: 'conversation-1',
+      title: 'Ten moi',
+      created_at: 1,
+      updated_at: 2,
+    })))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const historyApi = await import('./api')
+    historyApi.setSupabaseAccessToken('jwt-value')
+    await historyApi.renameConversation('conversation-1', 'Ten moi', 'csrf-value')
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/conversations/conversation-1', {
+      method: 'PATCH',
+      credentials: 'include',
+      headers: {
+        authorization: 'Bearer jwt-value',
+        'content-type': 'application/json',
+        'x-csrf-token': 'csrf-value',
+      },
+      body: JSON.stringify({ title: 'Ten moi' }),
+    })
+  })
+})
+
 describe('request status, errors, and feedback API', () => {
   it('fetches request status with credentials in real API mode', async () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')

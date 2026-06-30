@@ -8,6 +8,7 @@ import os
 import time
 import uuid
 from contextlib import asynccontextmanager, suppress
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from fastapi import Cookie, Depends, FastAPI, Header, HTTPException, Request, Response
@@ -22,6 +23,8 @@ from traffic_rag.auth.security import (
     AuthError,
     AuthUnavailable,
     SessionSigner,
+    SupabaseJWTVerifier,
+    SupabasePrincipal,
     TurnstileVerifier,
     require_exact_origin,
     route_zone_for_host,
@@ -32,6 +35,9 @@ from traffic_rag.config import ProductionConfig, load_production_config
 from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
 from traffic_rag.runtime.gemini import GeminiRuntimeError
+from traffic_rag.integrations.supabase import SupabaseRestClient
+from traffic_rag.repositories.chat_history import ChatHistoryRepository, FirstMessage
+from traffic_rag.security import ContentCipher
 from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore
 from traffic_rag.monitoring import (
     AlertDispatcher,
@@ -53,6 +59,12 @@ FEEDBACK_CATEGORIES = {
 }
 
 
+def _content_expiry(config: ProductionConfig) -> str:
+    return (
+        datetime.now(timezone.utc) + timedelta(seconds=config.chat_content_ttl_seconds)
+    ).isoformat()
+
+
 def _safe_http_error(status_code: int, detail: str, *, retry_after: int | None = None) -> HTTPException:
     headers = {"Retry-After": str(max(1, int(retry_after)))} if retry_after is not None else None
     return HTTPException(status_code=status_code, detail=detail, headers=headers)
@@ -69,6 +81,9 @@ class ProductionState:
         turnstile: TurnstileVerifier,
         access: AccessVerifier,
         alert_transport: AlertTransport | None = None,
+        user_auth: SupabaseJWTVerifier | None = None,
+        chat_history: ChatHistoryRepository | None = None,
+        content_cipher: ContentCipher | None = None,
     ) -> None:
         self.config = config
         self.store = store
@@ -77,6 +92,9 @@ class ProductionState:
         self.turnstile = turnstile
         self.access = access
         self.alert_transport = alert_transport
+        self.user_auth = user_auth
+        self.chat_history = chat_history
+        self.content_cipher = content_cipher
         self.queue = AdmissionQueue(capacity=config.queue_capacity, max_wait_seconds=config.max_queue_wait_seconds)
         self.provider_semaphore = asyncio.Semaphore(config.gemini_concurrency)
         self.worker_tasks: list[asyncio.Task[None]] = []
@@ -326,6 +344,35 @@ class ProductionState:
                     result=result,
                     error_class=error_class,
                 )
+                if self.chat_history is not None and self.content_cipher is not None:
+                    user_id = item.payload.get("user_id")
+                    conversation_id = item.payload.get("conversation_id")
+                    answer = result.get("answer") if result.get("ok") else None
+                    if user_id and conversation_id and isinstance(answer, str) and answer:
+                        message_id = str(uuid.uuid4())
+                        aad = f"{user_id}:{conversation_id}:{message_id}:assistant"
+                        try:
+                            await self.chat_history.append_message(
+                                user_id=user_id,
+                                conversation_id=conversation_id,
+                                message_id=message_id,
+                                request_id=item.request_id,
+                                role="assistant",
+                                content_ciphertext=self.content_cipher.encrypt(answer, aad=aad),
+                                content_key_version=self.content_cipher.key_version,
+                                status="completed",
+                                model_id=self.config.model_id,
+                                task_role="rag",
+                                source_verdict=result.get("source_verdict"),
+                                citation_ids=list(result.get("citations") or []),
+                                content_expires_at=_content_expiry(self.config),
+                            )
+                        except Exception:
+                            self.store.record_safe_audit(
+                                event_code="history_write_degraded",
+                                actor_hash=sha256_text(str(user_id)),
+                                details={"stage": "assistant"},
+                            )
             finally:
                 self.queue.acknowledge_cancel(item.request_id)
                 self.queue.task_done()
@@ -340,6 +387,9 @@ def create_app(
     access: AccessVerifier | None = None,
     session_secret: str | None = None,
     alert_transport: AlertTransport | None = None,
+    user_auth: SupabaseJWTVerifier | None = None,
+    chat_history: ChatHistoryRepository | None = None,
+    content_cipher: ContentCipher | None = None,
 ) -> FastAPI:
     config = (config or load_production_config()).validate()
     store = store or SQLiteStore(config.sqlite_path)
@@ -348,6 +398,27 @@ def create_app(
         raise AuthError("test Turnstile verifier is forbidden in production")
     if config.is_production and access is not None and access.test_secret:
         raise AuthError("test Access verifier is forbidden in production")
+    if config.history_enabled:
+        user_auth = user_auth or SupabaseJWTVerifier(
+            issuer=config.supabase_jwt_issuer,
+            audience=config.supabase_jwt_audience,
+            jwks_url=config.supabase_jwks_url,
+            jwks_ttl_seconds=config.supabase_jwks_ttl_seconds,
+            clock_skew_seconds=config.auth_clock_skew_seconds,
+            request_timeout_seconds=config.auth_request_timeout_seconds,
+        )
+        if chat_history is None:
+            chat_history = ChatHistoryRepository(
+                SupabaseRestClient(
+                    url=config.supabase_url,
+                    service_role_key=os.environ.get(config.supabase_service_role_key_env, ""),
+                    timeout_seconds=config.auth_request_timeout_seconds,
+                )
+            )
+        content_cipher = content_cipher or ContentCipher.from_base64(
+            os.environ.get(config.chat_encryption_key_env, ""),
+            key_version=config.chat_encryption_key_version,
+        )
     state = ProductionState(
         config=config,
         store=store,
@@ -372,6 +443,9 @@ def create_app(
             request_timeout_seconds=config.auth_request_timeout_seconds,
         ),
         alert_transport=alert_transport,
+        user_auth=user_auth,
+        chat_history=chat_history,
+        content_cipher=content_cipher,
     )
 
     @asynccontextmanager
@@ -404,7 +478,7 @@ def create_app(
         allow_origins=[config.allowed_origin],
         allow_credentials=True,
         allow_methods=["GET", "POST", "DELETE"],
-        allow_headers=["X-CSRF-Token", "Content-Type"],
+        allow_headers=["Authorization", "X-CSRF-Token", "Content-Type"],
     )
 
     @app.middleware("http")
@@ -486,6 +560,9 @@ def create_app(
         if str(parsed) != value:
             raise _safe_http_error(404, "not found")
         return value
+
+    def _canonical_uuid(value: str) -> str:
+        return _canonical_request_id(value)
 
     def _validate_feedback_payload(payload: Any) -> tuple[str, str, list[str]]:
         if not isinstance(payload, dict) or set(payload) != {"request_id", "rating", "categories"}:
@@ -589,6 +666,7 @@ def create_app(
     async def ask_endpoint(
         request: Request,
         origin: str | None = Header(default=None),
+        authorization: str | None = Header(default=None),
         x_csrf_token: str | None = Header(default=None),
         session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
     ):
@@ -599,6 +677,16 @@ def create_app(
             cookie_value=session_cookie,
         )
         payload = await request.json()
+        principal: SupabasePrincipal | None = None
+        if config.history_enabled:
+            if state.user_auth is None or state.chat_history is None or state.content_cipher is None:
+                raise _safe_http_error(503, "history unavailable")
+            try:
+                principal = await state.user_auth.verify(authorization)
+            except AuthError:
+                raise _safe_http_error(401, "authentication required")
+            if any(name in payload for name in ("user_id", "model_id", "task_role")):
+                raise _safe_http_error(422, "invalid ask")
         message = str(payload.get("message") or payload.get("query") or "")
         context = payload.get("context") or []
         if not message.strip():
@@ -615,7 +703,10 @@ def create_app(
             state.overload_counters["provider_breaker_open"] += 1
             raise _safe_http_error(503, "provider unavailable", retry_after=breaker_retry)
         request_id = str(uuid.uuid4())
-        idempotency_hash = sha256_text(str(payload.get("idempotency_key") or request_id))
+        idempotency_key = str(payload.get("idempotency_key") or "")
+        if config.history_enabled and (not idempotency_key or len(idempotency_key) > 128):
+            raise _safe_http_error(422, "invalid idempotency key")
+        idempotency_hash = sha256_text(idempotency_key or request_id)
         try:
             request_id, created = state.store.claim_request_for_active_session(
                 session_hash=session_hash,
@@ -634,9 +725,85 @@ def create_app(
                 detail = "queue full" if error_class == "queue_full" else "rate limited"
                 raise _safe_http_error(429, detail, retry_after=retry_after)
             return JSONResponse(
-                {"request_id": request_id, "event_url": f"/v1/requests/{request_id}/events"},
+                {
+                    "request_id": request_id,
+                    "event_url": f"/v1/requests/{request_id}/events",
+                    "conversation_id": payload.get("conversation_id"),
+                },
                 status_code=202,
             )
+        conversation_id: str | None = None
+        if principal is not None and state.chat_history is not None and state.content_cipher is not None:
+            raw_conversation_id = payload.get("conversation_id")
+            create_conversation = raw_conversation_id in (None, "")
+            try:
+                if create_conversation:
+                    new_chat_quota = state.store.consume_quota_layers(
+                        layers=(
+                            (
+                                "user:new_conversation",
+                                sha256_text(principal.user_id),
+                                60,
+                                config.new_conversations_per_minute,
+                            ),
+                        )
+                    )
+                    if not new_chat_quota.allowed:
+                        state.store.transition_request(
+                            request_id=request_id,
+                            from_statuses=("accepted",),
+                            to_status="rejected",
+                            error_class="new_conversation_rate_limited",
+                        )
+                        raise _safe_http_error(
+                            429,
+                            "new conversation rate limited",
+                            retry_after=new_chat_quota.retry_after_seconds,
+                        )
+                conversation_id = (
+                    str(uuid.uuid4())
+                    if create_conversation
+                    else _canonical_uuid(str(raw_conversation_id))
+                )
+                message_id = str(uuid.uuid4())
+                aad = f"{principal.user_id}:{conversation_id}:{message_id}:user"
+                product_claim = await state.chat_history.begin_ask(
+                    user_id=principal.user_id,
+                    conversation_id=conversation_id,
+                    create_conversation=create_conversation,
+                    message=FirstMessage(
+                        idempotency_key=idempotency_key,
+                        request_id=request_id,
+                        message_id=message_id,
+                        content_ciphertext=state.content_cipher.encrypt(message, aad=aad),
+                        content_key_version=state.content_cipher.key_version,
+                        title=message.strip()[:160] if create_conversation else None,
+                        content_expires_at=_content_expiry(config),
+                    ),
+                )
+                conversation_id = str(product_claim["conversation_id"])
+                claimed_request_id = str(product_claim.get("request_id") or request_id)
+                if claimed_request_id != request_id:
+                    state.store.transition_request(
+                        request_id=request_id,
+                        from_statuses=("accepted",),
+                        to_status="cancelled",
+                        error_class="duplicate_user_idempotency",
+                    )
+                    return JSONResponse(
+                        {
+                            "request_id": claimed_request_id,
+                            "event_url": f"/v1/requests/{claimed_request_id}/events",
+                            "conversation_id": conversation_id,
+                        },
+                        status_code=202,
+                    )
+            except HTTPException:
+                raise
+            except ValueError:
+                raise _safe_http_error(404, "conversation not found")
+            except Exception:
+                raise _safe_http_error(503, "history unavailable", retry_after=5)
         project_key = f"project${sha256_text(config.model_id)[:16]}"
         quota = state.store.consume_quota_layers(
             layers=(
@@ -685,7 +852,12 @@ def create_app(
                 QueuedRequest(
                     request_id=request_id,
                     session_hash=session_hash,
-                    payload={"message": message, "context": context},
+                    payload={
+                        "message": message,
+                        "context": context,
+                        "user_id": principal.user_id if principal else None,
+                        "conversation_id": conversation_id,
+                    },
                     created_at=asyncio.get_event_loop().time(),
                 )
             )
@@ -704,7 +876,11 @@ def create_app(
             )
             raise _safe_http_error(429, "queue full", retry_after=retry_after)
         return JSONResponse(
-            {"request_id": request_id, "event_url": f"/v1/requests/{request_id}/events"},
+            {
+                "request_id": request_id,
+                "event_url": f"/v1/requests/{request_id}/events",
+                "conversation_id": conversation_id,
+            },
             status_code=202,
         )
 
@@ -868,6 +1044,141 @@ def create_app(
             return await state.access.verify(cf_access_jwt_assertion)
         except AuthError:
             raise _safe_http_error(403, "forbidden")
+
+    async def require_user_principal(
+        authorization: str | None = Header(default=None),
+    ) -> SupabasePrincipal:
+        if state.user_auth is None:
+            raise _safe_http_error(503, "history unavailable")
+        try:
+            return await state.user_auth.verify(authorization)
+        except AuthError:
+            raise _safe_http_error(401, "authentication required")
+
+    @app.get("/v1/conversations")
+    async def list_conversations_endpoint(
+        request: Request,
+        principal: SupabasePrincipal = Depends(require_user_principal),
+    ):
+        _require_api(request)
+        if state.chat_history is None:
+            raise _safe_http_error(503, "history unavailable")
+        try:
+            rows = await state.chat_history.list_conversations(user_id=principal.user_id)
+        except Exception:
+            raise _safe_http_error(503, "history unavailable", retry_after=5)
+        return {"conversations": rows, "next_cursor": None}
+
+    @app.get("/v1/conversations/{conversation_id}/messages")
+    async def list_messages_endpoint(
+        request: Request,
+        conversation_id: str,
+        principal: SupabasePrincipal = Depends(require_user_principal),
+    ):
+        _require_api(request)
+        if state.chat_history is None or state.content_cipher is None:
+            raise _safe_http_error(503, "history unavailable")
+        try:
+            conversation_id = _canonical_uuid(conversation_id)
+            if not await state.chat_history.get_conversation(
+                user_id=principal.user_id,
+                conversation_id=conversation_id,
+            ):
+                raise _safe_http_error(404, "not found")
+            rows = await state.chat_history.list_messages(
+                user_id=principal.user_id,
+                conversation_id=conversation_id,
+            )
+            messages = []
+            for row in rows:
+                aad = (
+                    f"{principal.user_id}:{conversation_id}:"
+                    f"{row['message_id']}:{row['role']}"
+                )
+                messages.append(
+                    {
+                        key: value
+                        for key, value in {
+                            **row,
+                            "content": state.content_cipher.decrypt(
+                                str(row["content_ciphertext"]),
+                                aad=aad,
+                            ),
+                        }.items()
+                        if key != "content_ciphertext"
+                    }
+                )
+        except HTTPException:
+            raise
+        except ValueError:
+            raise _safe_http_error(404, "not found")
+        except Exception:
+            raise _safe_http_error(503, "history unavailable", retry_after=5)
+        return {"messages": messages, "next_cursor": None}
+
+    @app.patch("/v1/conversations/{conversation_id}")
+    async def rename_conversation_endpoint(
+        request: Request,
+        conversation_id: str,
+        principal: SupabasePrincipal = Depends(require_user_principal),
+        origin: str | None = Header(default=None),
+        x_csrf_token: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
+    ):
+        _require_api(request)
+        _state_change_session(
+            origin=origin,
+            csrf_token=x_csrf_token,
+            cookie_value=session_cookie,
+        )
+        payload = await request.json()
+        if not isinstance(payload, dict) or set(payload) != {"title"}:
+            raise _safe_http_error(422, "invalid title")
+        if state.chat_history is None:
+            raise _safe_http_error(503, "history unavailable")
+        try:
+            row = await state.chat_history.rename_conversation(
+                user_id=principal.user_id,
+                conversation_id=_canonical_uuid(conversation_id),
+                title=str(payload["title"]),
+            )
+        except ValueError:
+            raise _safe_http_error(422, "invalid title")
+        except Exception:
+            raise _safe_http_error(503, "history unavailable", retry_after=5)
+        if not row:
+            raise _safe_http_error(404, "not found")
+        return row
+
+    @app.delete("/v1/conversations/{conversation_id}", status_code=204)
+    async def delete_conversation_endpoint(
+        request: Request,
+        conversation_id: str,
+        principal: SupabasePrincipal = Depends(require_user_principal),
+        origin: str | None = Header(default=None),
+        x_csrf_token: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
+    ) -> Response:
+        _require_api(request)
+        _state_change_session(
+            origin=origin,
+            csrf_token=x_csrf_token,
+            cookie_value=session_cookie,
+        )
+        if state.chat_history is None:
+            raise _safe_http_error(503, "history unavailable")
+        try:
+            deleted = await state.chat_history.delete_conversation(
+                user_id=principal.user_id,
+                conversation_id=_canonical_uuid(conversation_id),
+            )
+        except ValueError:
+            raise _safe_http_error(404, "not found")
+        except Exception:
+            raise _safe_http_error(503, "history unavailable", retry_after=5)
+        if not deleted:
+            raise _safe_http_error(404, "not found")
+        return Response(status_code=204)
 
     @app.get("/")
     async def ops_dashboard(

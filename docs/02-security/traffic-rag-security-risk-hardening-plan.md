@@ -1144,6 +1144,9 @@ Rollback:
 Priority: P0
 Dependencies: BE-00, BE-04
 
+Status: Implemented in the local backend/frontend slice; live Supabase RLS and
+two-device smoke evidence remain deployment work.
+
 Decision:
 
 - Use Supabase Auth as the user identity provider.
@@ -1156,6 +1159,20 @@ Decision:
   change.
 - Keep anonymous abuse prevention (Turnstile, CSRF, rate limits) separate from
   authenticated identity.
+- Use Supabase Auth PKCE magic-link login in the browser. Only the publishable
+  project key may enter Vite configuration; the service-role key stays on
+  Daytona.
+- Require both the Supabase Bearer JWT and the existing anonymous
+  session/CSRF boundary for `/v1/ask` and history mutations. Read-only history
+  endpoints require the Bearer JWT.
+- Use PostgREST for owner-scoped reads/mutations and `SECURITY DEFINER` RPCs
+  restricted to `service_role` for atomic lazy conversation creation,
+  first-message persistence, and user-scoped idempotency.
+- Encrypt message content with AES-256-GCM using a random nonce per row. The
+  authenticated data binds user, conversation, message, and role; persist a
+  versioned envelope and rotate through the configured key version.
+- Rollout is controlled by `TRAFFIC_RAG_HISTORY_ENABLED`. Disabling it stops
+  product-history integration without restoring browser persistence.
 
 Implementation:
 
@@ -1209,6 +1226,8 @@ messages
   `GET /v1/conversations`,
   `GET/PATCH/DELETE /v1/conversations/{id}`, and
   `GET /v1/conversations/{id}/messages`.
+- Response contracts use snake_case, bounded lists, and opaque future cursors.
+  Missing or foreign resources return the same `404` response.
 - “New chat” is a frontend-only empty state. It must not call Supabase or create
   a database row.
 - Create a conversation lazily on the first `/v1/ask` when

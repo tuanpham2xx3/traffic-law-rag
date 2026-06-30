@@ -1,0 +1,248 @@
+from __future__ import annotations
+
+import time
+import uuid
+from pathlib import Path
+
+import jwt
+from fastapi.testclient import TestClient
+
+from traffic_rag.api.app import create_app
+from traffic_rag.auth.security import AccessVerifier, SupabaseJWTVerifier, TurnstileVerifier
+from traffic_rag.config import API_HOST, ProductionConfig
+from traffic_rag.repositories.chat_history import FirstMessage
+from traffic_rag.runtime import ProductionRuntime
+from traffic_rag.runtime.gemini import GeminiRuntime, MockGeminiProvider, config_from_env
+from traffic_rag.security import ContentCipher
+from traffic_rag.storage.sqlite import SQLiteStore
+
+
+USER_A = str(uuid.uuid4())
+USER_B = str(uuid.uuid4())
+JWT_SECRET = "test-user-jwt-secret-that-is-long-enough"
+
+
+class FakeRetriever:
+    def retrieve(self, query: str, *, request_id: str | None = None) -> dict:
+        return {
+            "retrieved_chunk_ids": ["chunk-1"],
+            "retriever_variant": "bm25_safe_router",
+            "latency_ms": 1.0,
+        }
+
+
+class FakeHistory:
+    def __init__(self) -> None:
+        self.conversations: dict[str, dict] = {}
+        self.messages: list[dict] = []
+        self.idempotency: dict[tuple[str, str], dict] = {}
+
+    async def begin_ask(
+        self,
+        *,
+        user_id: str,
+        conversation_id: str,
+        create_conversation: bool,
+        message: FirstMessage,
+    ) -> dict:
+        key = (user_id, message.idempotency_key)
+        if key in self.idempotency:
+            return {**self.idempotency[key], "created": False}
+        if create_conversation:
+            self.conversations[conversation_id] = {
+                "conversation_id": conversation_id,
+                "user_id": user_id,
+                "title": message.title,
+                "created_at": "2026-06-30T00:00:00+00:00",
+                "updated_at": "2026-06-30T00:00:00+00:00",
+            }
+        elif self.conversations.get(conversation_id, {}).get("user_id") != user_id:
+            raise ValueError("conversation not found")
+        row = {
+            "message_id": str(message.message_id),
+            "conversation_id": conversation_id,
+            "request_id": str(message.request_id),
+            "role": "user",
+            "content_ciphertext": message.content_ciphertext,
+            "content_key_version": message.content_key_version,
+            "status": "submitted",
+            "model_id": None,
+            "source_verdict": None,
+            "citation_ids": [],
+            "created_at": "2026-06-30T00:00:00+00:00",
+            "user_id": user_id,
+        }
+        self.messages.append(row)
+        claim = {
+            "conversation_id": conversation_id,
+            "message_id": str(message.message_id),
+            "request_id": str(message.request_id),
+        }
+        self.idempotency[key] = claim
+        return {**claim, "created": True}
+
+    async def append_message(self, **values) -> dict:
+        row = {
+            **values,
+            "created_at": "2026-06-30T00:00:01+00:00",
+            "user_id": values["user_id"],
+        }
+        self.messages.append(row)
+        return row
+
+    async def list_conversations(self, *, user_id: str) -> list[dict]:
+        return [
+            {key: value for key, value in row.items() if key != "user_id"}
+            for row in self.conversations.values()
+            if row["user_id"] == user_id
+        ]
+
+    async def get_conversation(self, *, user_id: str, conversation_id: str):
+        row = self.conversations.get(conversation_id)
+        return row if row and row["user_id"] == user_id else None
+
+    async def list_messages(self, *, user_id: str, conversation_id: str) -> list[dict]:
+        return [
+            {key: value for key, value in row.items() if key != "user_id"}
+            for row in self.messages
+            if row["user_id"] == user_id and row["conversation_id"] == conversation_id
+        ]
+
+    async def rename_conversation(self, *, user_id: str, conversation_id: str, title: str):
+        row = await self.get_conversation(user_id=user_id, conversation_id=conversation_id)
+        if row:
+            row["title"] = title
+        return row
+
+    async def delete_conversation(self, *, user_id: str, conversation_id: str) -> bool:
+        row = await self.get_conversation(user_id=user_id, conversation_id=conversation_id)
+        if not row:
+            return False
+        del self.conversations[conversation_id]
+        return True
+
+
+def token(user_id: str) -> str:
+    now = int(time.time())
+    return jwt.encode(
+        {
+            "sub": user_id,
+            "role": "authenticated",
+            "iss": "https://example.supabase.co/auth/v1",
+            "aud": "authenticated",
+            "iat": now,
+            "nbf": now - 1,
+            "exp": now + 3600,
+        },
+        JWT_SECRET,
+        algorithm="HS256",
+    )
+
+
+def build_app(tmp_path: Path, history: FakeHistory):
+    config = ProductionConfig(
+        sqlite_path=tmp_path / "runtime.sqlite3",
+        corpus_dir=tmp_path / "corpus",
+        frontend_dist=tmp_path / "dist",
+        history_enabled=True,
+        supabase_url="https://example.supabase.co",
+        supabase_jwks_url="https://example.supabase.co/auth/v1/.well-known/jwks.json",
+        supabase_jwt_issuer="https://example.supabase.co/auth/v1",
+    )
+    runtime = ProductionRuntime(
+        config=config,
+        retriever=FakeRetriever(),
+        gemini=GeminiRuntime(
+            config=config_from_env({"GEMINI_PROVIDER": "mock", "GEMINI_API_KEYS": "mock"}),
+            provider=MockGeminiProvider([{"answer": "verified", "citations": ["chunk-1"]}]),
+        ),
+        corpus_manifest={"schema_version": "corpus-v1", "required_files": []},
+    )
+    return create_app(
+        config=config,
+        store=SQLiteStore(config.sqlite_path),
+        runtime=runtime,
+        turnstile=TurnstileVerifier(test_mode=True),
+        access=AccessVerifier(
+            owner_email="owner@example.com",
+            audience="aud",
+            issuer="iss",
+            test_secret="access-secret",
+        ),
+        session_secret="x" * 40,
+        user_auth=SupabaseJWTVerifier(
+            issuer=config.supabase_jwt_issuer,
+            audience=config.supabase_jwt_audience,
+            jwks_url=config.supabase_jwks_url,
+            test_secret=JWT_SECRET,
+        ),
+        chat_history=history,
+        content_cipher=ContentCipher(key=b"k" * 32, key_version=1),
+    )
+
+
+def create_session(client: TestClient) -> str:
+    response = client.post(
+        "/v1/session",
+        headers={"origin": "https://hoidapgiaothong.pqt69.site"},
+        json={"turnstile_token": "test-pass", "action": "chat_session"},
+    )
+    assert response.status_code == 200
+    return response.json()["csrf_token"]
+
+
+def test_cross_device_history_and_cross_user_denial(tmp_path: Path) -> None:
+    history = FakeHistory()
+    app = build_app(tmp_path, history)
+    with TestClient(app, base_url=f"https://{API_HOST}") as first:
+        csrf = create_session(first)
+        asked = first.post(
+            "/v1/ask",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "x-csrf-token": csrf,
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+            json={"idempotency_key": "first", "message": "hello"},
+        )
+        assert asked.status_code == 202
+        conversation_id = asked.json()["conversation_id"]
+        request_id = asked.json()["request_id"]
+        deadline = time.time() + 2
+        while time.time() < deadline:
+            status = first.get(f"/v1/requests/{request_id}")
+            if status.json().get("status") == "completed":
+                break
+            time.sleep(0.01)
+
+    with TestClient(app, base_url=f"https://{API_HOST}") as second:
+        listed = second.get(
+            "/v1/conversations",
+            headers={"authorization": f"Bearer {token(USER_A)}"},
+        )
+        messages = second.get(
+            f"/v1/conversations/{conversation_id}/messages",
+            headers={"authorization": f"Bearer {token(USER_A)}"},
+        )
+        denied = second.get(
+            f"/v1/conversations/{conversation_id}/messages",
+            headers={"authorization": f"Bearer {token(USER_B)}"},
+        )
+
+    assert listed.status_code == 200
+    assert listed.json()["conversations"][0]["conversation_id"] == conversation_id
+    assert messages.status_code == 200
+    assert [row["content"] for row in messages.json()["messages"]] == ["hello", "verified"]
+    assert denied.status_code == 404
+
+
+def test_content_cipher_rejects_wrong_owner_and_tampering() -> None:
+    cipher = ContentCipher(key=b"k" * 32, key_version=1)
+    envelope = cipher.encrypt("private", aad="user-a:conversation:message:user")
+    assert cipher.decrypt(envelope, aad="user-a:conversation:message:user") == "private"
+    try:
+        cipher.decrypt(envelope, aad="user-b:conversation:message:user")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("cross-owner AAD must fail closed")
