@@ -176,6 +176,10 @@ class ProductionConfig:
     chat_content_ttl_seconds: int = 90 * 24 * 60 * 60
     new_conversations_per_minute: int = 10
     max_active_conversations_per_user: int = 100
+    memory_compaction_enabled: bool = True
+    memory_context_token_budget: int = 800
+    memory_compaction_message_threshold: int = 4
+    memory_compaction_token_threshold: int = 600
 
     def __post_init__(self) -> None:
         if self.state_db_path is not None:
@@ -559,6 +563,32 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             default=100,
             minimum=1,
             maximum=1000,
+        ),
+        memory_compaction_enabled=_bool(
+            "TRAFFIC_RAG_MEMORY_COMPACTION_ENABLED",
+            values.get("TRAFFIC_RAG_MEMORY_COMPACTION_ENABLED"),
+            default=True,
+        ),
+        memory_context_token_budget=_int_between(
+            "TRAFFIC_RAG_MEMORY_CONTEXT_TOKEN_BUDGET",
+            values.get("TRAFFIC_RAG_MEMORY_CONTEXT_TOKEN_BUDGET"),
+            default=800,
+            minimum=100,
+            maximum=4000,
+        ),
+        memory_compaction_message_threshold=_int_between(
+            "TRAFFIC_RAG_MEMORY_COMPACTION_MESSAGE_THRESHOLD",
+            values.get("TRAFFIC_RAG_MEMORY_COMPACTION_MESSAGE_THRESHOLD"),
+            default=4,
+            minimum=1,
+            maximum=50,
+        ),
+        memory_compaction_token_threshold=_int_between(
+            "TRAFFIC_RAG_MEMORY_COMPACTION_TOKEN_THRESHOLD",
+            values.get("TRAFFIC_RAG_MEMORY_COMPACTION_TOKEN_THRESHOLD"),
+            default=600,
+            minimum=100,
+            maximum=8000,
         ),
     )
     return config.validate()

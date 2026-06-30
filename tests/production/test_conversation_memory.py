@@ -1,6 +1,10 @@
 from __future__ import annotations
 
-from traffic_rag.runtime.conversation_memory import assemble_recent_context
+from traffic_rag.runtime.conversation_memory import (
+    assemble_recent_context,
+    build_deterministic_memory,
+    should_compact_messages,
+)
 
 
 def test_recent_context_is_bounded_and_redacts_secret_like_text() -> None:
@@ -54,3 +58,74 @@ def test_recent_context_keeps_whole_newest_messages_under_budget() -> None:
 
     assert [item["sequence_number"] for item in context.messages] == [7, 8, 9]
     assert all("message" in item["content"] for item in context.messages)
+
+
+def test_deterministic_compaction_keeps_only_verified_assistant_answers() -> None:
+    rows = [
+        {"message_id": "u1", "sequence_number": 1, "role": "user", "content": "Muc phat vuot den do?"},
+        {
+            "message_id": "a1",
+            "sequence_number": 2,
+            "role": "assistant",
+            "content": "Verified legal answer.",
+            "status": "completed",
+            "source_verdict": "passed",
+            "citation_ids": ["chunk-1"],
+        },
+        {
+            "message_id": "a2",
+            "sequence_number": 3,
+            "role": "assistant",
+            "content": "Unverified answer.",
+            "status": "completed",
+            "source_verdict": "source_verification_failed",
+            "citation_ids": ["chunk-2"],
+        },
+    ]
+
+    candidate = build_deterministic_memory(rows, force=True)
+
+    assert candidate.should_compact
+    assert candidate.covered_until_sequence == 3
+    assert candidate.payload["verified_answers"] == [
+        {
+            "summary": "Verified legal answer.",
+            "source_message_ids": ["a1"],
+            "citation_ids": ["chunk-1"],
+            "source_verdict": "passed",
+            "effective_date": None,
+            "status": "accepted",
+        }
+    ]
+    assert {"source_message_id": "a1", "relation": "verified_answer"} in candidate.source_links
+    assert all(link["source_message_id"] != "a2" for link in candidate.source_links)
+
+
+def test_compaction_threshold_uses_uncovered_sequences_only() -> None:
+    rows = [
+        {"message_id": f"m{index}", "sequence_number": index, "role": "user", "content": "short"}
+        for index in range(1, 7)
+    ]
+    rows.append(
+        {
+            "message_id": "a7",
+            "sequence_number": 7,
+            "role": "assistant",
+            "content": "Verified.",
+            "status": "completed",
+            "source_verdict": "passed",
+            "citation_ids": ["chunk-1"],
+        }
+    )
+
+    assert should_compact_messages(rows, covered_until_sequence=2, message_threshold=4)
+    assert not should_compact_messages(rows, covered_until_sequence=7, message_threshold=4, token_threshold=10_000)
+
+
+def test_compaction_does_not_run_without_verified_answer() -> None:
+    rows = [
+        {"message_id": f"m{index}", "sequence_number": index, "role": "user", "content": "short"}
+        for index in range(1, 7)
+    ]
+
+    assert not should_compact_messages(rows, covered_until_sequence=0, message_threshold=4)

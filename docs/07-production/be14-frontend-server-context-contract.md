@@ -7,6 +7,10 @@ production, `/v1/ask` accepts only the current message, the conversation ID, and
 an idempotency key. The backend owns conversation context assembly from
 encrypted Supabase history.
 
+BE-14B adds deterministic backend memory compaction. This does not change the
+frontend request contract: compacted memory is read and decrypted only by the
+backend, and dislike feedback can cause linked active memory to be disputed.
+
 ## `/v1/ask` request body
 
 Allowed fields:

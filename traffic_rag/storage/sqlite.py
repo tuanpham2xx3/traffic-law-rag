@@ -39,6 +39,8 @@ SAFE_AUDIT_EVENT_CODES = {
     "provider_breaker_open",
     "feedback_recorded",
     "history_write_degraded",
+    "conversation_memory_compacted",
+    "memory_compaction_degraded",
     "product_reporting_degraded",
     "product_reporting_retry_dropped",
 }
@@ -55,6 +57,8 @@ SAFE_AUDIT_DETAIL_KEYS = {
     "queued",
     "dropped",
     "retry_count",
+    "conversation_id_hash",
+    "message_id_hash",
 }
 REQUIRED_TABLES = (
     "sessions",

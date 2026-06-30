@@ -38,6 +38,13 @@ from traffic_rag.runtime.gemini import GeminiRuntimeError
 from traffic_rag.integrations.supabase import SupabaseRestClient
 from traffic_rag.repositories.analytics import AnalyticsRepository, FeedbackInput, InteractionUsage
 from traffic_rag.repositories.chat_history import ChatHistoryRepository, FirstMessage
+from traffic_rag.runtime.conversation_memory import (
+    COMPACTOR_VERSION,
+    build_deterministic_memory,
+    memory_context_message,
+    normalize_active_memory,
+)
+from traffic_rag.repositories.conversation_memory import ConversationMemoryRepository, ConversationMemoryWrite
 from traffic_rag.security import ContentCipher
 from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore
 from traffic_rag.monitoring import (
@@ -115,16 +122,120 @@ def _content_expiry(config: ProductionConfig) -> str:
 async def _server_owned_recent_context(
     *,
     chat_history: ChatHistoryRepository,
+    memory_repository: ConversationMemoryRepository | None,
     content_cipher: ContentCipher,
     user_id: str,
     conversation_id: str,
     exclude_message_id: str | None,
 ) -> list[dict[str, Any]]:
-    rows = await chat_history.list_messages(user_id=user_id, conversation_id=conversation_id)
+    rows = await _decrypted_history_rows(
+        chat_history=chat_history,
+        content_cipher=content_cipher,
+        user_id=user_id,
+        conversation_id=conversation_id,
+    )
+    active_memory = None
+    if memory_repository is not None:
+        with suppress(Exception):
+            active_memory_row = await memory_repository.get_active_memory(
+                user_id=user_id,
+                conversation_id=conversation_id,
+            )
+            if active_memory_row is not None:
+                memory_payload = json.loads(
+                    content_cipher.decrypt(
+                        str(active_memory_row["memory_ciphertext"]),
+                        aad=f"{user_id}:{conversation_id}:conversation_memory",
+                    )
+                )
+                active_memory = normalize_active_memory(active_memory_row, memory_payload)
     context: list[dict[str, Any]] = []
+    if active_memory is not None:
+        memory_message = memory_context_message(active_memory)
+        if memory_message is not None:
+            context.append(memory_message)
     for row in rows:
         if exclude_message_id and str(row.get("message_id") or "") == exclude_message_id:
             continue
+        if active_memory is not None and _safe_int(row.get("sequence_number")) <= active_memory.covered_until_sequence:
+            continue
+        context.append(row)
+    return context
+
+
+async def _compact_conversation_memory(
+    *,
+    chat_history: ChatHistoryRepository,
+    memory_repository: ConversationMemoryRepository,
+    content_cipher: ContentCipher,
+    config: ProductionConfig,
+    runtime: ProductionRuntime | None,
+    user_id: str,
+    conversation_id: str,
+) -> bool:
+    rows = await _decrypted_history_rows(
+        chat_history=chat_history,
+        content_cipher=content_cipher,
+        user_id=user_id,
+        conversation_id=conversation_id,
+    )
+    active_memory = await memory_repository.get_active_memory(
+        user_id=user_id,
+        conversation_id=conversation_id,
+    )
+    previous_memory = None
+    expected_previous_version = None
+    if active_memory is not None:
+        previous_payload = json.loads(
+            content_cipher.decrypt(
+                str(active_memory["memory_ciphertext"]),
+                aad=f"{user_id}:{conversation_id}:conversation_memory",
+            )
+        )
+        previous_memory = normalize_active_memory(active_memory, previous_payload)
+        expected_previous_version = previous_memory.memory_version if previous_memory is not None else None
+    candidate = build_deterministic_memory(
+        rows,
+        previous_memory=previous_memory,
+        message_threshold=config.memory_compaction_message_threshold,
+        token_threshold=config.memory_compaction_token_threshold,
+    )
+    if not candidate.should_compact:
+        return False
+    memory_id = str(uuid.uuid4())
+    ciphertext = content_cipher.encrypt(
+        json.dumps(candidate.payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")),
+        aad=f"{user_id}:{conversation_id}:conversation_memory",
+    )
+    await memory_repository.write_memory(
+        ConversationMemoryWrite(
+            memory_id=memory_id,
+            user_id=user_id,
+            conversation_id=conversation_id,
+            compactor_version=COMPACTOR_VERSION,
+            source_corpus_fingerprint=str(getattr(runtime, "corpus_fingerprint", "unknown") or "unknown"),
+            covered_from_sequence=candidate.covered_from_sequence,
+            covered_until_sequence=candidate.covered_until_sequence,
+            memory_ciphertext=ciphertext,
+            memory_key_version=content_cipher.key_version,
+            memory_token_count=candidate.token_count,
+            source_links=tuple((link["source_message_id"], link["relation"]) for link in candidate.source_links),
+            expected_previous_version=expected_previous_version,
+        )
+    )
+    return True
+
+
+async def _decrypted_history_rows(
+    *,
+    chat_history: ChatHistoryRepository,
+    content_cipher: ContentCipher,
+    user_id: str,
+    conversation_id: str,
+) -> list[dict[str, Any]]:
+    rows = await chat_history.list_messages(user_id=user_id, conversation_id=conversation_id)
+    context: list[dict[str, Any]] = []
+    for row in rows:
         role = str(row.get("role") or "")
         if role not in {"user", "assistant"}:
             continue
@@ -143,6 +254,7 @@ async def _server_owned_recent_context(
                 "content": content,
                 "status": row.get("status"),
                 "source_verdict": row.get("source_verdict"),
+                "citation_ids": row.get("citation_ids") or [],
             }
         )
     return context
@@ -166,6 +278,7 @@ class ProductionState:
         alert_transport: AlertTransport | None = None,
         user_auth: SupabaseJWTVerifier | None = None,
         chat_history: ChatHistoryRepository | None = None,
+        memory_repository: ConversationMemoryRepository | None = None,
         analytics: AnalyticsRepository | None = None,
         content_cipher: ContentCipher | None = None,
     ) -> None:
@@ -178,6 +291,7 @@ class ProductionState:
         self.alert_transport = alert_transport
         self.user_auth = user_auth
         self.chat_history = chat_history
+        self.memory_repository = memory_repository
         self.analytics = analytics
         self.content_cipher = content_cipher
         self.queue = AdmissionQueue(capacity=config.queue_capacity, max_wait_seconds=config.max_queue_wait_seconds)
@@ -313,6 +427,43 @@ class ProductionState:
                             statuses,
                         )
             await asyncio.sleep(self.config.api_usage_alert_interval_seconds)
+
+    async def maybe_compact_conversation_memory(
+        self,
+        *,
+        user_id: str,
+        conversation_id: str,
+        assistant_message_id: str,
+    ) -> None:
+        if (
+            not self.config.memory_compaction_enabled
+            or self.chat_history is None
+            or self.memory_repository is None
+            or self.content_cipher is None
+        ):
+            return
+        try:
+            compacted = await _compact_conversation_memory(
+                chat_history=self.chat_history,
+                memory_repository=self.memory_repository,
+                content_cipher=self.content_cipher,
+                config=self.config,
+                runtime=self.runtime,
+                user_id=user_id,
+                conversation_id=conversation_id,
+            )
+            if compacted:
+                self.store.record_safe_audit(
+                    event_code="conversation_memory_compacted",
+                    actor_hash=sha256_text(str(user_id)),
+                    details={"conversation_id_hash": sha256_text(str(conversation_id))},
+                )
+        except Exception:
+            self.store.record_safe_audit(
+                event_code="memory_compaction_degraded",
+                actor_hash=sha256_text(str(user_id)),
+                details={"conversation_id_hash": sha256_text(str(conversation_id)), "message_id_hash": sha256_text(assistant_message_id)},
+            )
 
     async def _worker_loop(self) -> None:
         while True:
@@ -450,6 +601,11 @@ class ProductionState:
                                 "message_id": message_id,
                                 "assistant_message_id": message_id,
                             }
+                            await self.maybe_compact_conversation_memory(
+                                user_id=str(user_id),
+                                conversation_id=str(conversation_id),
+                                assistant_message_id=message_id,
+                            )
                         except Exception:
                             self.store.record_safe_audit(
                                 event_code="history_write_degraded",
@@ -519,6 +675,7 @@ def create_app(
     alert_transport: AlertTransport | None = None,
     user_auth: SupabaseJWTVerifier | None = None,
     chat_history: ChatHistoryRepository | None = None,
+    memory_repository: ConversationMemoryRepository | None = None,
     analytics: AnalyticsRepository | None = None,
     content_cipher: ContentCipher | None = None,
 ) -> FastAPI:
@@ -540,7 +697,8 @@ def create_app(
         )
         service_role_key = os.environ.get(config.supabase_service_role_key_env, "")
         supabase_client: SupabaseRestClient | None = None
-        if chat_history is None or (analytics is None and service_role_key):
+        needs_supabase_client = chat_history is None or memory_repository is None or analytics is None
+        if needs_supabase_client and service_role_key:
             supabase_client = SupabaseRestClient(
                 url=config.supabase_url,
                 service_role_key=service_role_key,
@@ -552,6 +710,8 @@ def create_app(
             chat_history = ChatHistoryRepository(supabase_client)
         if analytics is None and supabase_client is not None:
             analytics = AnalyticsRepository(supabase_client)
+        if memory_repository is None and supabase_client is not None:
+            memory_repository = ConversationMemoryRepository(supabase_client)
         content_cipher = content_cipher or ContentCipher.from_base64(
             os.environ.get(config.chat_encryption_key_env, ""),
             key_version=config.chat_encryption_key_version,
@@ -582,6 +742,7 @@ def create_app(
         alert_transport=alert_transport,
         user_auth=user_auth,
         chat_history=chat_history,
+        memory_repository=memory_repository,
         analytics=analytics,
         content_cipher=content_cipher,
     )
@@ -966,6 +1127,7 @@ def create_app(
                 conversation_id = str(product_claim["conversation_id"])
                 context = await _server_owned_recent_context(
                     chat_history=state.chat_history,
+                    memory_repository=state.memory_repository,
                     content_cipher=state.content_cipher,
                     user_id=principal.user_id,
                     conversation_id=conversation_id,
@@ -1149,6 +1311,12 @@ def create_app(
             )
             try:
                 await state.analytics.upsert_feedback(feedback)
+                if rating == "dislike" and message_id and state.memory_repository is not None:
+                    with suppress(Exception):
+                        await state.memory_repository.mark_disputed_by_message(
+                            user_id=principal.user_id,
+                            source_message_id=message_id,
+                        )
             except ValueError:
                 raise _safe_http_error(422, "invalid feedback")
             except Exception:

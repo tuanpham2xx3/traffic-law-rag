@@ -147,6 +147,64 @@ class FakeHistory:
         return True
 
 
+class FakeMemoryRepository:
+    def __init__(self) -> None:
+        self.memories: list[dict] = []
+        self.disputed: list[str] = []
+
+    async def get_active_memory(self, *, user_id: str, conversation_id: str):
+        for row in reversed(self.memories):
+            if row["user_id"] == user_id and row["conversation_id"] == conversation_id and row["status"] == "active":
+                return row
+        return None
+
+    async def write_memory(self, memory) -> dict:
+        for row in self.memories:
+            if row["conversation_id"] == str(memory.conversation_id) and row["user_id"] == str(memory.user_id):
+                if row["status"] == "active":
+                    row["status"] = "superseded"
+        row = {
+            "memory_id": str(memory.memory_id),
+            "conversation_id": str(memory.conversation_id),
+            "user_id": str(memory.user_id),
+            "memory_version": len(self.memories) + 1,
+            "compactor_version": memory.compactor_version,
+            "source_corpus_fingerprint": memory.source_corpus_fingerprint,
+            "covered_from_sequence": memory.covered_from_sequence,
+            "covered_until_sequence": memory.covered_until_sequence,
+            "memory_ciphertext": memory.memory_ciphertext,
+            "memory_key_version": memory.memory_key_version,
+            "memory_token_count": memory.memory_token_count,
+            "source_links": memory.source_links,
+            "status": "active",
+        }
+        self.memories.append(row)
+        return row
+
+    async def mark_disputed_by_message(self, *, user_id: str, source_message_id: str) -> int:
+        count = 0
+        for row in self.memories:
+            if row["user_id"] != user_id or row["status"] != "active":
+                continue
+            def linked_message_id(link):
+                return link.get("source_message_id") if isinstance(link, dict) else link[0]
+
+            if any(str(linked_message_id(link)) == source_message_id for link in row.get("source_links", ())):
+                row["status"] = "disputed"
+                self.disputed.append(source_message_id)
+                count += 1
+        return count
+
+
+class FakeAnalytics:
+    def __init__(self) -> None:
+        self.feedback: list[object] = []
+
+    async def upsert_feedback(self, feedback) -> dict:
+        self.feedback.append(feedback)
+        return {"feedback_id": str(uuid.uuid4()), "message_id": str(feedback.message_id or "")}
+
+
 def token(user_id: str) -> str:
     now = int(time.time())
     return jwt.encode(
@@ -164,7 +222,12 @@ def token(user_id: str) -> str:
     )
 
 
-def build_app(tmp_path: Path, history: FakeHistory):
+def build_app(
+    tmp_path: Path,
+    history: FakeHistory,
+    memory_repository: FakeMemoryRepository | None = None,
+    analytics: FakeAnalytics | None = None,
+):
     config = ProductionConfig(
         sqlite_path=tmp_path / "runtime.sqlite3",
         corpus_dir=tmp_path / "corpus",
@@ -203,6 +266,8 @@ def build_app(tmp_path: Path, history: FakeHistory):
             test_secret=JWT_SECRET,
         ),
         chat_history=history,
+        memory_repository=memory_repository,
+        analytics=analytics,
         content_cipher=ContentCipher(key=b"k" * 32, key_version=1),
     )
     app.state.test_provider = provider
@@ -326,6 +391,57 @@ def test_followup_prompt_uses_server_loaded_history_context(tmp_path: Path) -> N
     assert "first question" in prompt
     assert "verified" in prompt
     assert "client supplied" not in prompt
+
+
+def test_verified_turns_compact_into_active_memory_and_dislike_disputes_it(tmp_path: Path) -> None:
+    history = FakeHistory()
+    memory = FakeMemoryRepository()
+    analytics = FakeAnalytics()
+    app = build_app(tmp_path, history, memory_repository=memory, analytics=analytics)
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        csrf = create_session(client)
+        headers = {
+            "origin": "https://hoidapgiaothong.pqt69.site",
+            "x-csrf-token": csrf,
+            "authorization": f"Bearer {token(USER_A)}",
+        }
+        first = client.post("/v1/ask", headers=headers, json={"idempotency_key": "m1", "message": "first question"})
+        assert first.status_code == 202
+        conversation_id = first.json()["conversation_id"]
+        first_status = _wait_completed(client, first.json()["request_id"])
+
+        second = client.post(
+            "/v1/ask",
+            headers=headers,
+            json={"conversation_id": conversation_id, "idempotency_key": "m2", "message": "second question"},
+        )
+        assert second.status_code == 202
+        second_status = _wait_completed(client, second.json()["request_id"])
+
+        assert len(memory.memories) == 1
+        assert memory.memories[0]["status"] == "active"
+        assert memory.memories[0]["covered_until_sequence"] == 4
+
+        third = client.post(
+            "/v1/ask",
+            headers=headers,
+            json={"conversation_id": conversation_id, "idempotency_key": "m3", "message": "follow memory"},
+        )
+        assert third.status_code == 202
+        _wait_completed(client, third.json()["request_id"])
+
+        feedback = client.post(
+            "/v1/feedback",
+            headers=headers,
+            json={"message_id": second_status["result"]["assistant_message_id"], "rating": "dislike"},
+        )
+
+    assert feedback.status_code == 204
+    assert app.state.test_provider.calls[-1]["prompt"].count('"role": "memory"') >= 1
+    assert first_status["status"] == "completed"
+    assert second_status["status"] == "completed"
+    assert memory.memories[0]["status"] == "disputed"
+    assert str(second_status["result"]["assistant_message_id"]) in memory.disputed
 
 
 def test_content_cipher_rejects_wrong_owner_and_tampering() -> None:

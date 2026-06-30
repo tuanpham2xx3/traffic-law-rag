@@ -563,7 +563,7 @@ def _prompt(
             "source_verdict": item.get("source_verdict"),
         }
         for item in context[-6:]
-        if isinstance(item, dict) and item.get("role") in {"user", "assistant"}
+        if isinstance(item, dict) and item.get("role") in {"memory", "user", "assistant"}
     ]
     evidence = []
     for chunk in evidence_chunks[:MAX_PROMPT_CHUNKS]:
@@ -610,6 +610,28 @@ def _safe_validity(value: Any) -> dict[str, Any]:
 def _query_requires_validity(query: str) -> bool:
     normalized = normalize_text(str(query or ""))
     return any(hint in normalized for hint in TEMPORAL_QUERY_HINTS)
+
+
+def _extract_active_memory(context: list[dict[str, Any]]) -> dict[str, Any] | None:
+    for item in context:
+        if not isinstance(item, dict):
+            continue
+        content = str(item.get("content") or "")
+        if item.get("role") == "memory":
+            raw_payload = content
+        elif content.startswith("Structured conversation memory JSON: "):
+            raw_payload = content.removeprefix("Structured conversation memory JSON: ").strip()
+        else:
+            continue
+        try:
+            payload = json.loads(raw_payload or "{}")
+        except json.JSONDecodeError:
+            continue
+        if isinstance(payload, dict):
+            if item.get("covered_until_sequence") is not None:
+                payload = {**payload, "covered_until_sequence": item.get("covered_until_sequence")}
+            return payload
+    return None
 
 
 def _answer_violates_runtime_safety(answer: str) -> bool:

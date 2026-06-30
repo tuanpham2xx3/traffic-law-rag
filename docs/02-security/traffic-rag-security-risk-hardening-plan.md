@@ -1602,10 +1602,18 @@ Status 2026-06-30:
   sequence-aware RPC updates.
 - Frontend no longer builds or submits conversation context; it sends only
   `conversation_id`, `message`, and `idempotency_key`.
+- **BE-14B implemented locally:** deterministic compaction writes encrypted
+  immutable active memory after verified assistant answers cross configured
+  message/token thresholds; subsequent requests include active structured
+  memory plus only recent uncovered messages. Dislike feedback marks active
+  memory linked to that assistant message as `disputed`, so it is omitted from
+  future context. Rollback is controlled by
+  `TRAFFIC_RAG_MEMORY_COMPACTION_ENABLED=false`.
 - **Still pending for later BE-14 slices:** model-assisted Gemma compaction,
-  memory rebuild/dispute lifecycle, compaction job budgets, and active memory
-  checkpoint reads. Until then, compaction stays disabled and the safe fallback
-  is the bounded server-loaded recent-message window.
+  rebuild worker scheduling after disputes, active stale-corpus rebuilds, and
+  richer compaction quota accounting. Until then, compaction is deterministic
+  and answer flow falls back to the bounded recent-message window when memory
+  is disabled, below threshold, stale, invalid, or disputed.
 
 Decision:
 
