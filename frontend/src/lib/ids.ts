@@ -8,3 +8,11 @@ export function titleFromQuestion(question: string): string {
   if (!normalized) return 'Cuoc tro chuyen moi'
   return normalized.length > 54 ? `${normalized.slice(0, 51).trim()}...` : normalized
 }
+
+export function conversationIdForAsk(conversationId: string): string | undefined {
+  return /^thread[-_]/.test(conversationId) ? undefined : conversationId
+}
+
+export function isLocalConversationId(conversationId: string): boolean {
+  return /^thread[-_]/.test(conversationId)
+}

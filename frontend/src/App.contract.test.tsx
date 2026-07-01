@@ -1,0 +1,181 @@
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { AnswerPayload, AskRequest, SessionState } from './types'
+
+const apiMocks = vi.hoisted(() => ({
+  ask: vi.fn(),
+  createSession: vi.fn(),
+  resolveCitations: vi.fn(),
+  subscribeToRequest: vi.fn(),
+}))
+
+vi.mock('./lib/api', () => {
+  class ApiRequestError extends Error {
+    readonly status: number
+    readonly kind: string
+
+    constructor(status: number, kind: string, message: string) {
+      super(message)
+      this.status = status
+      this.kind = kind
+    }
+  }
+
+  return {
+    ApiRequestError,
+    answerTextFromPayload: (payload: AnswerPayload) => payload.answer ?? payload.clarification?.question ?? '',
+    apiModeLabel: () => 'Local mock',
+    ask: apiMocks.ask,
+    createSession: apiMocks.createSession,
+    deleteConversation: vi.fn(),
+    hasAuthenticatedUser: () => false,
+    isSessionExpired: () => false,
+    loadConversationMessages: vi.fn(),
+    loadConversations: vi.fn(),
+    mergeCitationDetails: vi.fn((citations, details) =>
+      citations.map((citation: { id: string }) => {
+        const detail = details.find((item: { id: string }) => item.id === citation.id)
+        return detail ? { ...citation, ...detail, sourceUnavailable: false } : { ...citation, sourceUnavailable: true }
+      }),
+    ),
+    normalizeCitations: (payload: AnswerPayload) =>
+      (payload.citations ?? []).map((citation, index) =>
+        typeof citation === 'string'
+          ? { id: citation, title: `Nguon ${index + 1}`, provision: citation, verifierStatus: payload.source_verdict }
+          : citation,
+      ),
+    pollRequestStatus: vi.fn(),
+    renameConversation: vi.fn(),
+    resolveCitations: apiMocks.resolveCitations,
+    setSupabaseAccessToken: vi.fn(),
+    submitFeedback: vi.fn(),
+    subscribeToRequest: apiMocks.subscribeToRequest,
+    userFacingError: (error: unknown) => (error instanceof Error ? error.message : 'Yeu cau that bai'),
+  }
+})
+
+vi.mock('./lib/auth', () => ({
+  authConfigured: false,
+  currentAuthSession: vi.fn().mockResolvedValue(null),
+  onAuthSessionChange: vi.fn(() => () => undefined),
+  signInWithGoogle: vi.fn(),
+  signOut: vi.fn(),
+}))
+
+vi.mock('./lib/analytics', () => ({
+  analyticsAvailable: () => false,
+  getAnalyticsConsent: () => null,
+  setAnalyticsConsent: vi.fn(),
+  trackAnswerCompleted: vi.fn(),
+  trackAnswerFeedback: vi.fn(),
+  trackChatStarted: vi.fn(),
+  trackFeedbackDetailSent: vi.fn(),
+  trackQuestionSubmitted: vi.fn(),
+}))
+
+const readySession: SessionState = {
+  status: 'ready',
+  csrfToken: 'csrf-test',
+  expiresAt: Date.now() / 1000 + 1800,
+  mock: true,
+}
+
+beforeEach(() => {
+  window.history.replaceState(null, '', '/')
+  Element.prototype.scrollTo = vi.fn()
+  window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  }))
+})
+
+afterEach(() => {
+  cleanup()
+  vi.clearAllMocks()
+})
+
+describe('App backend contract boundaries', () => {
+  it('renders the login route as a Google-only account surface without credential controls', async () => {
+    const App = (await import('./App')).default
+    apiMocks.createSession.mockResolvedValue(readySession)
+
+    window.history.replaceState(null, '', '/login')
+    render(<App />)
+
+    expect(await screen.findByRole('heading', { name: /Dang nhap bang Google/ })).toBeTruthy()
+    expect(screen.getAllByText(/Auth chua cau hinh/).length).toBeGreaterThan(0)
+    expect(screen.queryByLabelText('Nhap cau hoi')).toBeNull()
+    expect(document.querySelector('input[type="email"]')).toBeNull()
+    expect(document.querySelector('input[type="password"]')).toBeNull()
+    expect(screen.queryByText(/magic|phone|anonymous/i)).toBeNull()
+  })
+
+  it('keeps chat visible and shows a controlled unavailable source for source deep links', async () => {
+    const App = (await import('./App')).default
+    apiMocks.createSession.mockResolvedValue(readySession)
+
+    window.history.replaceState(null, '', '/chat/conversation-1/sources/LAW-1%3A%3Achunk-1')
+    render(<App />)
+
+    expect(await screen.findByLabelText('Nhap cau hoi')).toBeTruthy()
+    expect(screen.getByText(/Dang nhap bang Google de mo lich su hoi thoai nay/)).toBeTruthy()
+    expect(screen.getAllByText('LAW-1::chunk-1').length).toBeGreaterThan(0)
+    expect(screen.getByText(/Chua tai duoc chi tiet nguon/)).toBeTruthy()
+  })
+
+  it('omits local thread IDs on the first ask, then uses the server conversation ID for follow-up asks', async () => {
+    const App = (await import('./App')).default
+    apiMocks.createSession.mockResolvedValue(readySession)
+    apiMocks.resolveCitations.mockRejectedValue(new Error('citation resolve unavailable'))
+    apiMocks.ask
+      .mockResolvedValueOnce({
+        requestId: 'req-1',
+        eventUrl: '/v1/requests/req-1/events',
+        conversationId: 'conversation-1',
+      })
+      .mockResolvedValueOnce({
+        requestId: 'req-2',
+        eventUrl: '/v1/requests/req-2/events',
+        conversationId: 'conversation-1',
+      })
+    apiMocks.subscribeToRequest.mockImplementation(
+      (_eventUrl: string, handlers: { onStage: (stage: string) => void; onCompleted: (payload: AnswerPayload) => void }) => {
+        handlers.onStage('completed')
+        handlers.onCompleted({
+          ok: true,
+          status: 'completed',
+          answer: 'Cau tra loi da xac minh.',
+          citations: ['LAW-1::chunk-1'],
+          source_verdict: 'passed',
+          request_id: 'req-completed',
+          assistant_message_id: 'assistant-message-1',
+        })
+        return vi.fn()
+      },
+    )
+
+    render(<App />)
+
+    await screen.findByLabelText('Nhap cau hoi')
+    await userEvent.type(screen.getByLabelText('Nhap cau hoi'), 'Cau hoi dau tien')
+    await userEvent.click(screen.getByRole('button', { name: /Gui/ }))
+
+    await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(1))
+    expect((apiMocks.ask.mock.calls[0][1] as AskRequest).conversationId).toBeUndefined()
+    expect(screen.getByText('Cau tra loi da xac minh.')).toBeTruthy()
+    expect(screen.getByRole('button', { name: /\[1\] LAW-1::chunk-1/ })).toBeTruthy()
+
+    await userEvent.type(screen.getByLabelText('Nhap cau hoi'), 'Cau hoi tiep theo')
+    await userEvent.click(screen.getByRole('button', { name: /Gui/ }))
+
+    await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(2))
+    expect((apiMocks.ask.mock.calls[1][1] as AskRequest).conversationId).toBe('conversation-1')
+  }, 15000)
+})

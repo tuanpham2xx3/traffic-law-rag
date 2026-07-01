@@ -3,19 +3,12 @@ import * as Dialog from '@radix-ui/react-dialog'
 import * as Tooltip from '@radix-ui/react-tooltip'
 import {
   Check,
-  Copy,
   Edit3,
-  FileText,
   Menu,
   MessageSquarePlus,
   PanelRightOpen,
-  RotateCcw,
   Search,
-  Send,
   ShieldCheck,
-  Square,
-  ThumbsDown,
-  ThumbsUp,
   Trash2,
   X,
 } from 'lucide-react'
@@ -51,44 +44,25 @@ import {
   trackFeedbackDetailSent,
   trackQuestionSubmitted,
 } from './lib/analytics'
-import { makeId, titleFromQuestion } from './lib/ids'
+import { conversationIdForAsk, isLocalConversationId, makeId, titleFromQuestion } from './lib/ids'
 import { AssistantThreadRoot } from './lib/assistantUi'
+import { AuthSurface } from './components/AuthSurface'
+import { Composer } from './components/Composer'
+import { EmptyState } from './components/EmptyState'
+import { MessageBubble } from './components/MessageBubble'
+import { SourcePanel } from './components/SourcePanel'
+import { chatPath, parsePublicRoute, sourcePath, type PublicRoute } from './lib/routes'
 import type {
   AnswerPayload,
   ChatMessage,
   Citation,
   ClarificationAction,
-  ClarificationPrompt as ClarificationPromptType,
   Conversation,
-  FeedbackCategory,
   FeedbackRating,
-  RequestStage,
   SessionState,
 } from './types'
 
-const STAGE_LABELS: Record<RequestStage, string> = {
-  idle: 'San sang',
-  accepted: 'Da nhan yeu cau',
-  queued: 'Dang xep hang',
-  retrieving: 'Dang truy xuat nguon',
-  verifying_sources: 'Dang kiem tra nguon',
-  generating: 'Dang tao cau tra loi',
-  verifying_answer: 'Dang kiem tra cau tra loi',
-  needs_clarification: 'Can lam ro',
-  completed: 'Da xac minh',
-  refused: 'Tu choi an toan',
-  failed: 'Loi co kiem soat',
-}
-
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
-
-const FEEDBACK_CATEGORIES: Array<{ value: FeedbackCategory; label: string }> = [
-  { value: 'incorrect', label: 'Sai noi dung' },
-  { value: 'outdated_law', label: 'Van ban/cu hieu luc' },
-  { value: 'wrong_citation', label: 'Sai trich dan' },
-  { value: 'unclear', label: 'Kho hieu' },
-  { value: 'irrelevant', label: 'Khong dung cau hoi' },
-]
 
 type TurnstileApi = {
   render: (
@@ -109,6 +83,7 @@ function createConversation(): Conversation {
 }
 
 function App() {
+  const [route, setRoute] = useState<PublicRoute>(() => parsePublicRoute(window.location.pathname))
   const [authReady, setAuthReady] = useState(false)
   const [authenticated, setAuthenticated] = useState(false)
   const [session, setSession] = useState<SessionState>({ status: 'checking' })
@@ -174,12 +149,79 @@ function App() {
     return conversations.filter((item) => item.title.toLowerCase().includes(needle))
   }, [conversations, search])
 
-  const latestAssistant = [...(active?.messages ?? [])].reverse().find((message) => message.role === 'assistant')
-  const activeCitations = latestAssistant?.stage === 'completed' ? latestAssistant.citations ?? [] : []
+  const latestAssistant = useMemo(
+    () => [...(active?.messages ?? [])].reverse().find((message) => message.role === 'assistant'),
+    [active?.messages],
+  )
+  const activeCitations = useMemo(
+    () => (latestAssistant?.stage === 'completed' ? latestAssistant.citations ?? [] : []),
+    [latestAssistant],
+  )
+  const routedCitationId = route.surface === 'chat' ? route.citationId : undefined
+  const routedCitationFallback =
+    routedCitationId && !activeCitations.some((citation) => citation.id === routedCitationId)
+      ? [{ id: routedCitationId, provision: routedCitationId, sourceUnavailable: true }]
+      : []
+  const sourceCitations = activeCitations.length > 0 ? activeCitations : routedCitationFallback
+  const sourceSelection = selectedCitation ?? routedCitationFallback[0] ?? null
+
+  useEffect(() => {
+    if (window.location.pathname === '/') {
+      window.history.replaceState(null, '', chatPath())
+      setRoute(parsePublicRoute(chatPath()))
+    }
+    const onPopState = () => setRoute(parsePublicRoute(window.location.pathname))
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
 
   useEffect(() => {
     timelineRef.current?.scrollTo({ top: timelineRef.current.scrollHeight, behavior: 'smooth' })
   }, [active?.messages.length, latestAssistant?.content, latestAssistant?.stage])
+
+  useEffect(() => {
+    if (route.surface !== 'chat' || !route.conversationId || conversations.length === 0) return
+    const routed = conversations.find((conversation) => conversation.id === route.conversationId)
+    if (!routed) {
+      setOperationError(
+        authenticated
+          ? 'Khong tim thay hoi thoai nay trong lich su tai khoan.'
+          : 'Dang nhap bang Google de mo lich su hoi thoai nay. Chat hien tai van dung duoc trong phien tam thoi.',
+      )
+      return
+    }
+    setOperationError('')
+    if (activeId !== routed.id) setActiveId(routed.id)
+    if (!hasAuthenticatedUser() || routed.messages.length > 0 || isLocalConversationId(routed.id)) return
+    void loadConversationMessages(routed.id)
+      .then((messages) => {
+        setConversations((current) =>
+          current.map((conversation) => (conversation.id === routed.id ? { ...conversation, messages } : conversation)),
+        )
+      })
+      .catch((error) => {
+        setOperationError(`Chua tai duoc lich su hoi thoai: ${userFacingError(error)}`)
+      })
+  }, [route, conversations, activeId, authenticated])
+
+  useEffect(() => {
+    if (route.surface !== 'chat' || !route.citationId) return
+    const citation = activeCitations.find((item) => item.id === route.citationId)
+    setSourceOpen(true)
+    if (citation) setSelectedCitation(citation)
+    else setSelectedCitation(null)
+    if (window.matchMedia('(max-width: 1050px)').matches) setSourceDrawerOpen(true)
+  }, [route, activeCitations])
+
+  function navigate(path: string, options: { replace?: boolean } = {}) {
+    if (window.location.pathname === path) {
+      setRoute(parsePublicRoute(path))
+      return
+    }
+    const method = options.replace ? 'replaceState' : 'pushState'
+    window.history[method](null, '', path)
+    setRoute(parsePublicRoute(path))
+  }
 
   function persist(next: Conversation[]) {
     setConversations(next)
@@ -203,6 +245,7 @@ function App() {
     setActiveId(next.id)
     setSelectedCitation(null)
     setSidebarOpen(false)
+    navigate(chatPath())
     trackChatStarted()
   }
 
@@ -248,8 +291,9 @@ function App() {
 
   async function selectConversation(id: string) {
     setActiveId(id)
+    navigate(isLocalConversationId(id) ? chatPath() : chatPath(id))
     const selected = conversations.find((item) => item.id === id)
-    if (!hasAuthenticatedUser() || !selected || selected.messages.length > 0 || id.startsWith('thread-')) return
+    if (!hasAuthenticatedUser() || !selected || selected.messages.length > 0 || isLocalConversationId(id)) return
     try {
       const messages = await loadConversationMessages(id)
       updateConversation(id, (conversation) => ({ ...conversation, messages }))
@@ -267,6 +311,8 @@ function App() {
     setSelectedCitation(citation)
     setSourceOpen(true)
     if (window.matchMedia('(max-width: 1050px)').matches) setSourceDrawerOpen(true)
+    const serverConversationId = active ? conversationIdForAsk(active.id) : undefined
+    if (serverConversationId) navigate(sourcePath(serverConversationId, citation.id))
   }
 
   async function sendMessage(
@@ -317,7 +363,7 @@ function App() {
 
     try {
       const accepted = await ask(session, {
-        conversationId: active.id.startsWith('thread-') ? undefined : active.id,
+        conversationId: conversationIdForAsk(active.id),
         idempotencyKey: userMessage.id,
         message,
         clarificationId: clarification?.id,
@@ -330,6 +376,7 @@ function App() {
           current.map((item) => (item.id === active.id ? { ...item, id: resolvedConversationId } : item)),
         )
         setActiveId(resolvedConversationId)
+        navigate(chatPath(resolvedConversationId), { replace: true })
       }
       updateAssistant(resolvedConversationId, assistantMessage.id, { requestId: accepted.requestId })
       activeRequestCleanup.current?.()
@@ -533,6 +580,8 @@ function App() {
 
   const ready = session.status === 'ready'
   const canSend = ready && composer.trim().length > 0 && !isSending
+  const showChatRoute = route.surface === 'chat'
+  const showSourcePanel = showChatRoute && sourceOpen
 
   if (!authReady) return <div className="session-band">Dang kiem tra dang nhap...</div>
 
@@ -613,6 +662,11 @@ function App() {
                   Dang xuat
                 </button>
               ) : null}
+              {!authenticated && authConfigured ? (
+                <button type="button" className="sign-out-button" onClick={() => navigate('/login')}>
+                  Dang nhap
+                </button>
+              ) : null}
               <IconButton label="Mo danh sach" onClick={() => setSidebarOpen(true)} className="mobile-only">
                 <Menu size={18} />
               </IconButton>
@@ -641,10 +695,19 @@ function App() {
             />
           </section>
 
-          <div className="chat-grid" data-source-open={sourceOpen}>
+          <div className="chat-grid" data-source-open={showSourcePanel}>
             <AssistantThreadRoot className="thread-panel">
               <div ref={timelineRef} className="timeline" aria-label="Noi dung hoi thoai">
-                {(active?.messages.length ?? 0) === 0 ? (
+                {route.surface === 'login' ? (
+                  <AuthSurface
+                    configured={authConfigured}
+                    authenticated={authenticated}
+                    onGoogleLogin={signInWithGoogle}
+                    onBackToChat={() => navigate(chatPath())}
+                  />
+                ) : route.surface === 'not_found' ? (
+                  <RouteFallback path={route.path} onBackToChat={() => navigate(chatPath(), { replace: true })} />
+                ) : (active?.messages.length ?? 0) === 0 ? (
                   <EmptyState onPick={sendMessage} />
                 ) : (
                   active?.messages.map((message) => (
@@ -664,49 +727,26 @@ function App() {
                 )}
               </div>
 
-              <form
-                className="composer"
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  void sendMessage()
-                }}
-              >
-                <label htmlFor="composer" className="sr-only">
-                  Nhap cau hoi
-                </label>
-                <textarea
-                  id="composer"
-                  value={composer}
-                  onChange={(event) => setComposer(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' && !event.shiftKey) {
-                      event.preventDefault()
-                      void sendMessage()
-                    }
-                  }}
-                  placeholder="Dat cau hoi ve luat giao thong, muc phat, hieu luc van ban..."
-                  rows={1}
-                  disabled={!ready}
-                />
-                {isSending ? (
-                  <button type="button" className="send-button secondary" onClick={stopRequest}>
-                    <Square size={16} />
-                    <span>Dung</span>
-                  </button>
-                ) : (
-                  <button type="submit" className="send-button" disabled={!canSend}>
-                    <Send size={16} />
-                    <span>Gui</span>
-                  </button>
-                )}
-              </form>
-              <p className="disclaimer">
-                Thong tin chi de tham khao. Luon doi chieu van ban chinh thuc va ngay hieu luc truoc khi ap dung.
-              </p>
+              {showChatRoute ? (
+                <>
+                  <Composer
+                    value={composer}
+                    ready={ready}
+                    isSending={isSending}
+                    canSend={canSend}
+                    onChange={setComposer}
+                    onSubmit={() => void sendMessage()}
+                    onStop={stopRequest}
+                  />
+                  <p className="disclaimer">
+                    Thong tin chi de tham khao. Luon doi chieu van ban chinh thuc va ngay hieu luc truoc khi ap dung.
+                  </p>
+                </>
+              ) : null}
             </AssistantThreadRoot>
 
             <aside className="source-panel" data-open={sourceOpen} aria-label="Nguon va trich dan">
-              <SourcePanel citations={activeCitations} selected={selectedCitation} onSelect={setSelectedCitation} />
+              <SourcePanel citations={sourceCitations} selected={sourceSelection} onSelect={selectCitation} />
             </aside>
           </div>
 
@@ -721,7 +761,7 @@ function App() {
                 <button type="button" className="drawer-close" onClick={() => setSourceDrawerOpen(false)} aria-label="Dong nguon">
                   <X size={18} />
                 </button>
-                <SourcePanel citations={activeCitations} selected={selectedCitation} onSelect={setSelectedCitation} />
+                <SourcePanel citations={sourceCitations} selected={sourceSelection} onSelect={selectCitation} />
               </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>
@@ -748,6 +788,21 @@ function AnalyticsConsentBanner({
         </button>
         <button type="button" className="inline-action" onClick={() => onChoose('granted')}>
           Dong y
+        </button>
+      </div>
+    </section>
+  )
+}
+
+function RouteFallback({ path, onBackToChat }: { path: string; onBackToChat: () => void }) {
+  return (
+    <section className="empty-state" aria-labelledby="route-fallback-title">
+      <p className="eyebrow">Duong dan khong ho tro</p>
+      <h2 id="route-fallback-title">Khong tim thay man hinh nay.</h2>
+      <p>Duong dan {path} khong thuoc public chat workspace. Quay lai chat de tiep tuc hoi dap.</p>
+      <div className="sample-grid">
+        <button type="button" onClick={onBackToChat}>
+          Quay lai chat
         </button>
       </div>
     </section>
@@ -959,337 +1014,6 @@ function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: (
         Kiem tra lai
       </button>
     </>
-  )
-}
-
-function EmptyState({ onPick }: { onPick: (text: string) => Promise<void> }) {
-  const samples = [
-    'Xe may khong doi mu bao hiem bi xu phat the nao?',
-    'Quy dinh ve diem giay phep lai xe co hieu luc tu ngay nao?',
-    'Nguon nao dang duoc dung de tra loi cau hoi nay?',
-  ]
-  return (
-    <div className="empty-state">
-      <p className="eyebrow">Tra loi co nguon</p>
-      <h2>Hoi mot cau, xem nguon truoc khi tin.</h2>
-      <p>
-        Cau tra loi chi hien thi sau khi he thong truy xuat va doi chieu nguon phap ly lien quan.
-      </p>
-      <div className="sample-grid">
-        {samples.map((sample) => (
-          <button type="button" key={sample} onClick={() => void onPick(sample)}>
-            {sample}
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function MessageBubble({
-  message,
-  onCitation,
-  onCopy,
-  onRetry,
-  onFeedback,
-  onFeedbackDetail,
-  onSubmitFeedbackDetail,
-  onClarification,
-  clarificationDisabled,
-}: {
-  message: ChatMessage
-  onCitation: (citation: Citation) => void
-  onCopy: () => void
-  onRetry: () => void
-  onFeedback: (rating: FeedbackRating) => void
-  onFeedbackDetail: (patch: Pick<Partial<ChatMessage>, 'feedbackCategories' | 'feedbackComment' | 'feedbackDetailOpen'>) => void
-  onSubmitFeedbackDetail: () => void
-  onClarification: (text: string, action: ClarificationAction) => void
-  clarificationDisabled: boolean
-}) {
-  const assistant = message.role === 'assistant'
-  const finalAnswer = assistant && message.stage === 'completed'
-  const clarification = assistant && message.stage === 'needs_clarification' ? message.clarification : null
-  const selectedCategories = message.feedbackCategories ?? []
-  return (
-    <article className="message" data-role={message.role}>
-      <div className="message-body">
-        {assistant && message.stage && message.stage !== 'completed' ? (
-          <ProgressStrip stage={message.stage} />
-        ) : null}
-        {message.content ? <p>{message.content}</p> : assistant ? <SkeletonAnswer /> : null}
-        {clarification ? (
-          <ClarificationPrompt prompt={clarification} onSubmit={onClarification} disabled={clarificationDisabled} />
-        ) : null}
-        {finalAnswer && message.citations && message.citations.length > 0 ? (
-          <div className="citation-row">
-            {message.citations.map((citation, index) => (
-              <button type="button" key={citation.id} onClick={() => onCitation(citation)}>
-                [{index + 1}] {citation.provision ?? citation.id}
-              </button>
-            ))}
-          </div>
-        ) : null}
-        {finalAnswer && message.traceId ? <small className="trace">Trace {message.traceId}</small> : null}
-        {message.errorClass ? <small className="trace">State {message.errorClass}</small> : null}
-      </div>
-      <div className="message-actions" aria-label="Hanh dong tin nhan">
-        <IconButton label="Sao chep" onClick={onCopy}>
-          <Copy size={15} />
-        </IconButton>
-        {finalAnswer ? (
-          <>
-            <IconButton label="Thu lai" onClick={onRetry}>
-              <RotateCcw size={15} />
-            </IconButton>
-            <IconButton
-              label={message.feedbackState === 'liked' ? 'Da ghi nhan huu ich' : 'Danh dau huu ich'}
-              onClick={() => onFeedback('like')}
-              disabled={message.stage !== 'completed' || !message.backendMessageId}
-            >
-              <ThumbsUp size={15} />
-            </IconButton>
-            <IconButton
-              label={message.feedbackState === 'disliked' ? 'Da gui bao cao' : 'Bao cao cau tra loi'}
-              onClick={() => onFeedback('dislike')}
-              disabled={message.stage !== 'completed' || !message.backendMessageId}
-            >
-              <ThumbsDown size={15} />
-            </IconButton>
-          </>
-        ) : null}
-      </div>
-      {message.feedbackState === 'sending' ? <small className="feedback-note">Dang gui phan hoi...</small> : null}
-      {message.feedbackState === 'detail_sending' ? <small className="feedback-note">Dang gui ly do...</small> : null}
-      {message.feedbackState === 'failed' ? <small className="feedback-note">Chua gui duoc phan hoi.</small> : null}
-      {finalAnswer && message.feedbackDetailOpen ? (
-        <form
-          className="feedback-detail"
-          onSubmit={(event) => {
-            event.preventDefault()
-            onSubmitFeedbackDetail()
-          }}
-        >
-          <p>Neu muon, gui them ly do de doi san pham kiem tra nhanh hon.</p>
-          <div className="feedback-category-grid">
-            {FEEDBACK_CATEGORIES.map((category) => (
-              <label key={category.value}>
-                <input
-                  type="checkbox"
-                  checked={selectedCategories.includes(category.value)}
-                  onChange={(event) => {
-                    const next = event.currentTarget.checked
-                      ? [...selectedCategories, category.value]
-                      : selectedCategories.filter((value) => value !== category.value)
-                    onFeedbackDetail({ feedbackCategories: next })
-                  }}
-                />
-                <span>{category.label}</span>
-              </label>
-            ))}
-          </div>
-          <textarea
-            value={message.feedbackComment ?? ''}
-            maxLength={500}
-            placeholder="Ghi chu tuy chon, khong nhap thong tin ca nhan."
-            onChange={(event) => onFeedbackDetail({ feedbackComment: event.currentTarget.value })}
-          />
-          <div className="feedback-detail-actions">
-            <button type="button" className="inline-action" onClick={() => onFeedbackDetail({ feedbackDetailOpen: false })}>
-              Dong
-            </button>
-            <button type="submit" className="inline-action">
-              Gui ly do
-            </button>
-          </div>
-        </form>
-      ) : null}
-    </article>
-  )
-}
-
-function ClarificationPrompt({
-  prompt,
-  onSubmit,
-  disabled,
-}: {
-  prompt: ClarificationPromptType
-  onSubmit: (text: string, action: ClarificationAction) => void
-  disabled: boolean
-}) {
-  const [value, setValue] = useState('')
-  const firstActionRef = useRef<HTMLElement | null>(null)
-
-  useEffect(() => {
-    firstActionRef.current?.focus()
-  }, [prompt.clarification_id])
-
-  const choices = prompt.choices ?? []
-  const unknownChoice = choices.find((choice) => choice.value === 'unknown')
-
-  return (
-    <section className="clarification-box" aria-live="polite" aria-label="Can lam ro cau hoi">
-      {choices.length > 0 ? (
-        <div className="clarification-choice-grid">
-          {choices.map((choice, index) => (
-            <button
-              type="button"
-              key={choice.value}
-              ref={index === 0 ? (node) => { firstActionRef.current = node } : undefined}
-              onClick={() => onSubmit(choice.label, 'answer')}
-              disabled={disabled}
-            >
-              {choice.label}
-            </button>
-          ))}
-        </div>
-      ) : null}
-      <form
-        className="clarification-freeform"
-        onSubmit={(event) => {
-          event.preventDefault()
-          const clean = value.trim()
-          if (clean) onSubmit(clean, 'answer')
-        }}
-      >
-        <label htmlFor={`clarification-${prompt.clarification_id}`}>Tra loi bang noi dung khac</label>
-        <textarea
-          id={`clarification-${prompt.clarification_id}`}
-          ref={choices.length === 0 ? (node) => { firstActionRef.current = node } : undefined}
-          value={value}
-          onChange={(event) => setValue(event.currentTarget.value)}
-          rows={2}
-          placeholder="Nhap thong tin bo sung neu cac lua chon chua phu hop"
-          disabled={disabled}
-        />
-        <div className="clarification-actions">
-          {unknownChoice ? (
-            <button type="button" className="inline-action" disabled={disabled} onClick={() => onSubmit(unknownChoice.label, 'answer')}>
-              Toi khong biet
-            </button>
-          ) : null}
-          <button type="button" className="inline-action" disabled={disabled} onClick={() => onSubmit('Huy lam ro', 'cancel')}>
-            Huy
-          </button>
-          <button type="button" className="inline-action" disabled={disabled || !value.trim()} onClick={() => onSubmit(value.trim(), 'new_question')}>
-            Hoi cau moi
-          </button>
-          <button type="submit" className="inline-action" disabled={disabled || !value.trim()}>
-            Gui lam ro
-          </button>
-        </div>
-      </form>
-    </section>
-  )
-}
-
-function ProgressStrip({ stage }: { stage: RequestStage }) {
-  const order: RequestStage[] = ['accepted', 'queued', 'retrieving', 'verifying_sources', 'generating', 'verifying_answer']
-  const index = Math.max(0, order.indexOf(stage))
-  return (
-    <div className="progress-strip" aria-live="polite">
-      <span>{STAGE_LABELS[stage]}</span>
-      <div>
-        {order.map((item, itemIndex) => (
-          <i key={item} data-active={itemIndex <= index} />
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function SkeletonAnswer() {
-  return (
-    <div className="skeleton-answer" aria-label="Dang cho cau tra loi da xac minh">
-      <span />
-      <span />
-      <span />
-    </div>
-  )
-}
-
-export function SourcePanel({
-  citations,
-  selected,
-  onSelect,
-}: {
-  citations: Citation[]
-  selected: Citation | null
-  onSelect: (citation: Citation) => void
-}) {
-  const active = selected ?? citations[0]
-  const detailRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    if (active) detailRef.current?.focus()
-  }, [active])
-
-  return (
-    <div className="source-inner">
-      <div className="source-header">
-        <div>
-          <p className="eyebrow">Nguon chinh thuc</p>
-          <h2>Trich dan va hieu luc</h2>
-        </div>
-        <FileText size={19} />
-      </div>
-      {citations.length === 0 ? (
-        <div className="source-empty">
-          <p>Chua co trich dan. Khi cau tra loi duoc xac minh, nguon se hien tai day.</p>
-        </div>
-      ) : (
-        <>
-          <div className="source-list">
-            {citations.map((citation, index) => (
-              <button
-                type="button"
-                key={citation.id}
-                data-active={active?.id === citation.id}
-                onClick={() => onSelect(citation)}
-              >
-                <span>[{index + 1}]</span>
-                <strong>{citation.title ?? citation.id}</strong>
-              </button>
-            ))}
-          </div>
-          {active ? (
-            <div ref={detailRef} className="source-detail" tabIndex={-1}>
-              <span className="state-chip">{active.verifierStatus ?? 'verified'}</span>
-              <h3>{active.title ?? active.id}</h3>
-              <dl>
-                <div>
-                  <dt>So hieu</dt>
-                  <dd>{active.officialSymbol ?? active.docId ?? 'Chua co metadata'}</dd>
-                </div>
-                <div>
-                  <dt>Dieu khoan</dt>
-                  <dd>{active.provision ?? active.id}</dd>
-                </div>
-                <div>
-                  <dt>Ngay hieu luc</dt>
-                  <dd>{active.effectiveDate ?? 'Chua co metadata'}</dd>
-                </div>
-              </dl>
-              {active.headingChain && active.headingChain.length > 0 ? (
-                <p className="source-heading-chain">{active.headingChain.join(' / ')}</p>
-              ) : null}
-              {active.sourceUnavailable ? (
-                <p>Chua tai duoc chi tiet nguon. Citation ID van duoc giu de kiem tra lai.</p>
-              ) : null}
-              {active.fullText ?? active.text ?? active.excerpt ? (
-                <pre className="source-full-text">{active.fullText ?? active.text ?? active.excerpt}</pre>
-              ) : null}
-              {active.contentHash || active.corpusVersion ? (
-                <small className="trace">
-                  {active.corpusVersion ? `Corpus ${active.corpusVersion}` : ''}
-                  {active.contentHash ? ` - ${active.contentHash.slice(0, 18)}...` : ''}
-                </small>
-              ) : null}
-            </div>
-          ) : null}
-        </>
-      )}
-    </div>
   )
 }
 

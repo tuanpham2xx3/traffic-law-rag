@@ -1,6 +1,6 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { SourcePanel } from './App'
+import { SourcePanel } from './components/SourcePanel'
 import type { Citation } from './types'
 
 afterEach(() => {

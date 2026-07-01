@@ -110,6 +110,7 @@ describe('resolveCitations', () => {
       body: JSON.stringify({ citation_ids: ['LAW-TEST::dieu_6::0001'] }),
     })
     const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(Object.keys(body)).toEqual(['citation_ids'])
     expect(body).not.toHaveProperty('answer')
     expect(body).not.toHaveProperty('message')
     expect(body).not.toHaveProperty('question')
@@ -219,6 +220,7 @@ describe('session and ask API', () => {
       }),
     })
     const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(Object.keys(body).sort()).toEqual(['conversation_id', 'idempotency_key', 'message'])
     expect(body).not.toHaveProperty('context')
     expect(body).not.toHaveProperty('messages')
     expect(body).not.toHaveProperty('model_id')
@@ -226,6 +228,35 @@ describe('session and ask API', () => {
     expect(body).not.toHaveProperty('user_id')
     expect(body).not.toHaveProperty('memory')
     expect(body).not.toHaveProperty('slot')
+  })
+
+  it('omits conversation_id when the caller has no server conversation id yet', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({
+        request_id: 'req-new-chat',
+        event_url: '/v1/requests/req-new-chat/events',
+        conversation_id: 'conversation-1',
+      }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { ask } = await import('./api')
+    await ask(
+      { status: 'ready', csrfToken: 'csrf-1', expiresAt: 9999999999, mock: false },
+      {
+        idempotencyKey: 'msg-new-chat',
+        message: 'first question',
+      },
+    )
+
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body).toEqual({
+      idempotency_key: 'msg-new-chat',
+      message: 'first question',
+    })
+    expect(body).not.toHaveProperty('conversation_id')
   })
 
   it.each([
@@ -256,7 +287,15 @@ describe('session and ask API', () => {
       },
     )
 
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(Object.keys(body).sort()).toEqual([
+      'clarification_action',
+      'clarification_id',
+      'conversation_id',
+      'idempotency_key',
+      'message',
+    ])
+    expect(body).toEqual({
       conversation_id: 'conversation-1',
       idempotency_key: `msg-${action}`,
       message: action === 'new_question' ? 'new question' : 'clarifying reply',
@@ -469,6 +508,13 @@ describe('request status, errors, and feedback API', () => {
         comment: undefined,
       }),
     })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(Object.keys(body).sort()).toEqual(['categories', 'message_id', 'rating'])
+    expect(body).not.toHaveProperty('conversation_id')
+    expect(body).not.toHaveProperty('request_id')
+    expect(body).not.toHaveProperty('user_id')
+    expect(body).not.toHaveProperty('model_id')
+    expect(body).not.toHaveProperty('task_role')
   })
 
   it('resolves citation detail through the backend only', async () => {
@@ -503,6 +549,7 @@ describe('request status, errors, and feedback API', () => {
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({ citation_ids: ['chunk-1'] }),
     })
+    expect(Object.keys(JSON.parse(fetchMock.mock.calls[0][1].body))).toEqual(['citation_ids'])
   })
 
   it('surfaces feedback failures without returning a successful acknowledgement', async () => {
