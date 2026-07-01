@@ -41,6 +41,11 @@ Use this checklist before handing frontend work back to backend/production.
 - [ ] Turnstile uses action `chat_session`.
 - [ ] `/v1/session` uses credentials.
 - [ ] `/v1/ask` sends `X-CSRF-Token`.
+- [ ] Supabase auth gate uses only the Google OAuth primary action.
+- [ ] Auth gate has no email input, password input, magic-link copy, phone login,
+      anonymous login, or custom credential controls.
+- [ ] Google OAuth callback/session detection updates authenticated UI state.
+- [ ] Sign-out calls Supabase `signOut`.
 - [ ] `401`, `403`, `429`, `503`, offline, and SSE disconnect states are visible
       and understandable.
 
@@ -113,4 +118,5 @@ Use this checklist before handing frontend work back to backend/production.
 - [ ] Browser smoke sends a mock question and receives final answer.
 - [ ] Browser smoke confirms citation/source panel.
 - [ ] Browser smoke confirms BE-15-compatible clarification prompt flow.
+- [ ] Browser smoke confirms Google-only auth gate when Supabase config is set.
 - [ ] Browser smoke confirms mobile drawer and no horizontal overflow.

@@ -61,6 +61,23 @@ Frontend requirements:
 - Revokes the session persistently and cancels queued requests.
 - Repeating deletion with the same signed, unexpired cookie remains `204`.
 
+## Supabase Auth
+
+First-release frontend authentication is Google-only through Supabase OAuth.
+
+Frontend requirements:
+
+- Use Supabase browser auth with PKCE.
+- Start login with `signInWithOAuth({ provider: "google" })`.
+- Do not render email/password, magic-link, phone, anonymous, or custom
+  credential login controls.
+- Do not ask the user to type an email address for authentication.
+- After OAuth callback/session detection, keep only the Supabase access token in
+  memory for backend `Authorization: Bearer ...` calls.
+- Do not send Google OAuth client secrets, Google ID tokens directly from the
+  browser, or provider-specific profile payloads to the backend.
+- Sign-out must call Supabase `signOut`.
+
 ## Ask
 
 `POST /v1/ask`

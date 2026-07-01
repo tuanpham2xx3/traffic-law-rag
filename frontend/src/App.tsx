@@ -38,7 +38,7 @@ import {
   subscribeToRequest,
   userFacingError,
 } from './lib/api'
-import { authConfigured, currentAuthSession, onAuthSessionChange, sendMagicLink, signOut } from './lib/auth'
+import { authConfigured, currentAuthSession, onAuthSessionChange, signInWithGoogle, signOut } from './lib/auth'
 import {
   analyticsAvailable,
   getAnalyticsConsent,
@@ -731,33 +731,31 @@ function AnalyticsConsentBanner({
 }
 
 function AuthGate() {
-  const [email, setEmail] = useState('')
   const [status, setStatus] = useState('')
 
   return (
-    <main className="workspace">
-      <form
-        className="composer"
-        onSubmit={(event) => {
-          event.preventDefault()
-          setStatus('Dang gui lien ket...')
-          void sendMagicLink(email)
-            .then(() => setStatus('Da gui lien ket dang nhap. Hay kiem tra email.'))
-            .catch(() => setStatus('Khong the gui lien ket dang nhap.'))
-        }}
-      >
-        <label htmlFor="auth-email">Email</label>
-        <input
-          id="auth-email"
-          type="email"
-          required
-          autoComplete="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-        <button type="submit" className="send-button">Gui lien ket dang nhap</button>
-        <p aria-live="polite">{status}</p>
-      </form>
+    <main className="auth-shell">
+      <section className="auth-panel" aria-labelledby="auth-title">
+        <div className="brand-mark">GT</div>
+        <div>
+          <p className="eyebrow">Dang nhap bao mat</p>
+          <h1 id="auth-title">Giao thong RAG</h1>
+          <p>Dang nhap bang Google de tai lich su hoi thoai theo tai khoan Supabase.</p>
+        </div>
+        <button
+          type="button"
+          className="send-button auth-google-button"
+          onClick={() => {
+            setStatus('Dang chuyen den Google...')
+            void signInWithGoogle().catch(() => setStatus('Khong the bat dau dang nhap Google.'))
+          }}
+        >
+          Dang nhap bang Google
+        </button>
+        <p className="auth-note" aria-live="polite">
+          {status || 'Frontend chi su dung Supabase access token cho cac yeu cau backend.'}
+        </p>
+      </section>
     </main>
   )
 }

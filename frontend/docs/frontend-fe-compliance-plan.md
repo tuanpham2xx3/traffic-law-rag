@@ -45,6 +45,25 @@ Additional verification pass:
   - clarification e2e now covers choice, free text, unknown, cancel,
     new-question, mobile overflow, and double-click duplicate-send behavior.
 
+New requirement delta on 2026-07-01:
+
+- FE-11 must replace magic-link auth with Google-only Supabase OAuth.
+- The unauthenticated auth gate must not render email/password/phone/anonymous
+  controls or magic-link copy.
+- OAuth must call Supabase `signInWithOAuth({ provider: "google" })` and rely on
+  Supabase PKCE/session handling.
+- Backend calls still receive only the Supabase Bearer access token.
+
+Implemented on 2026-07-01:
+
+- FE-11 Google-only OAuth replaced the previous magic-link UI and helper.
+- Auth helper now calls Supabase `signInWithOAuth({ provider: "google" })`
+  while preserving PKCE/session handling.
+- Auth gate renders one primary Google login action and no credential inputs.
+- Added `src/lib/auth.test.ts` and `e2e/auth-gate-smoke.spec.ts`.
+- Verification added:
+  - `npm run test:e2e:auth` passes with fake Supabase public config.
+
 ## Ground Rules
 
 - Do not name frontend backlog items as BE tasks.
@@ -534,6 +553,55 @@ ownership.
 - Future readers are not guided toward deprecated IndexedDB or browser-context
   behavior.
 
+## FE-11: Google-Only Supabase OAuth
+
+Backend contract: BE-11.
+
+### Goal
+
+Replace the previous magic-link/email auth gate with a Google-only Supabase
+OAuth flow for the first release.
+
+### Requirements
+
+- When Supabase public config is present, unauthenticated users see one primary
+  action: `Dang nhap bang Google`.
+- The UI must not render email inputs, password inputs, phone login, anonymous
+  login, magic-link controls, or custom credential controls.
+- Login uses Supabase browser auth with PKCE and
+  `signInWithOAuth({ provider: "google" })`.
+- OAuth callback/session detection continues through Supabase session handling.
+- The frontend stores only the Supabase access token in memory for backend
+  `Authorization: Bearer ...` calls.
+- Backend must not receive Google OAuth client secrets, Google ID tokens
+  directly from the browser, or provider-specific profile payloads.
+- A visible sign-out action calls Supabase `signOut`.
+- If public Supabase config is missing, copy must fail closed as auth not
+  configured.
+
+### Dev Checklist
+
+- [ ] Replace `sendMagicLink()` with `signInWithGoogle()` in `src/lib/auth.ts`.
+- [ ] Remove email state/input/copy from `AuthGate`.
+- [ ] Render a single Google login primary action.
+- [ ] Keep PKCE/session handling and session storage.
+- [ ] Keep sign-out behavior.
+- [ ] Update docs/checklists that mention magic-link auth.
+
+### Test And Debug Checklist
+
+- [ ] Unit test `signInWithGoogle()` calls Supabase OAuth provider `google`.
+- [ ] Unit test auth helper fails closed when Supabase config is missing.
+- [ ] Browser smoke with fake Supabase public config shows only Google login.
+- [ ] Browser smoke verifies email/password/magic-link controls are absent.
+- [ ] Existing chat/session tests still pass in mock unauthenticated mode.
+
+### Acceptance Criteria
+
+- No runtime UI path asks the user to type an email for authentication.
+- No source code path calls Supabase OTP/magic-link login.
+- Google-only auth gate meets the first-release requirements.
+
 ## Recommended Implementation Order
 
 1. FE-10: create and maintain this plan document.
@@ -542,7 +610,8 @@ ownership.
 4. FE-01 and FE-05: fix copy and top bar mode indicators.
 5. FE-06, FE-07, and FE-08: harden error, feedback, and source rules.
 6. FE-09: complete test gate and browser QA.
-7. FE-10 final pass: update docs and handoff notes.
+7. FE-11: replace magic-link auth with Google-only OAuth.
+8. FE-10 final pass: update docs and handoff notes.
 
 ## Overall Definition Of Done
 
@@ -559,3 +628,4 @@ ownership.
 - [ ] `npm run build` passes.
 - [ ] Browser smoke passes at desktop and mobile widths.
 - [ ] Docs use FE ownership labels and do not revive deprecated requirements.
+- [ ] Auth gate is Google-only when Supabase auth is configured.

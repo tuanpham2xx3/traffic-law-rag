@@ -30,11 +30,11 @@ export function onAuthSessionChange(callback: (session: Session | null) => void)
   return () => data.subscription.unsubscribe()
 }
 
-export async function sendMagicLink(email: string): Promise<void> {
+export async function signInWithGoogle(): Promise<void> {
   if (!client) throw new Error('Supabase Auth is not configured')
-  const { error } = await client.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: window.location.origin },
+  const { error } = await client.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: window.location.origin },
   })
   if (error) throw error
 }

@@ -539,6 +539,38 @@ input:focus-visible,
   flex-direction: column;
 }
 
+.auth-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg);
+}
+
+.auth-panel {
+  width: min(420px, 100%);
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.auth-panel p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.auth-google-button {
+  width: 100%;
+}
+
+.auth-note {
+  font-size: 13px;
+}
+
 .top-bar {
   min-height: 64px;
   display: flex;
