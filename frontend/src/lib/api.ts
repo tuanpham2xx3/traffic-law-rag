@@ -95,11 +95,13 @@ function authenticatedHeaders(extra: Record<string, string> = {}): Record<string
 }
 
 export async function loadConversations(): Promise<Conversation[]> {
+  if (MOCK_API) return []
   const payload = await historyRequest<{ conversations?: BackendConversation[] }>('/v1/conversations')
   return (payload.conversations ?? []).map(mapConversation)
 }
 
 export async function loadConversationMessages(conversationId: string): Promise<ChatMessage[]> {
+  if (MOCK_API) return []
   const payload = await historyRequest<{ messages?: BackendMessage[] }>(
     `/v1/conversations/${encodeURIComponent(conversationId)}/messages`,
   )
@@ -107,6 +109,10 @@ export async function loadConversationMessages(conversationId: string): Promise<
 }
 
 export async function renameConversation(conversationId: string, title: string, csrfToken: string): Promise<Conversation> {
+  if (MOCK_API) {
+    const now = Date.now()
+    return { id: conversationId, title, createdAt: now, updatedAt: now, messages: [] }
+  }
   const payload = await historyRequest<BackendConversation>(
     `/v1/conversations/${encodeURIComponent(conversationId)}`,
     {
@@ -119,6 +125,7 @@ export async function renameConversation(conversationId: string, title: string, 
 }
 
 export async function deleteConversation(conversationId: string, csrfToken: string): Promise<void> {
+  if (MOCK_API) return
   await historyRequest<void>(`/v1/conversations/${encodeURIComponent(conversationId)}`, {
     method: 'DELETE',
     headers: authenticatedHeaders({ 'x-csrf-token': csrfToken }),

@@ -19,6 +19,10 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    env: {
+      VITE_TRAFFIC_RAG_MOCK: 'false',
+      VITE_DEV_AUTH_BYPASS: 'false',
+    },
     exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
   },
 })

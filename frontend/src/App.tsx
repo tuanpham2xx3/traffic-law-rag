@@ -62,6 +62,8 @@ import type {
 } from './types'
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
+const DEV_AUTH_BYPASS =
+  import.meta.env.MODE === 'development' && import.meta.env.VITE_DEV_AUTH_BYPASS === 'true'
 
 type TurnstileApi = {
   render: (
@@ -108,6 +110,14 @@ function App() {
 
   useEffect(() => {
     void createSession().then(setSession)
+    if (DEV_AUTH_BYPASS) {
+      setSupabaseAccessToken('dev-auth-bypass')
+      setAuthenticated(true)
+      authRevisionRef.current += 1
+      setAuthRevision(authRevisionRef.current)
+      setAuthReady(true)
+      return
+    }
     const applyAuth = (authSession: Awaited<ReturnType<typeof currentAuthSession>>) => {
       setSupabaseAccessToken(authSession?.access_token ?? null)
       setAuthenticated(Boolean(authSession))
