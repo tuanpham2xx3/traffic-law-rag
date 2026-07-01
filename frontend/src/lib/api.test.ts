@@ -162,7 +162,7 @@ describe('session and ask API', () => {
     const { createSession: createRealSession } = await import('./api')
     await expect(createRealSession()).resolves.toMatchObject({
       status: 'missing',
-      message: expect.stringContaining('VITE_TURNSTILE_SITE_KEY'),
+      message: expect.stringContaining('Cloudflare Turnstile'),
     })
   })
 

@@ -155,14 +155,14 @@ export async function createSession(turnstileToken?: string): Promise<SessionSta
   if (!TURNSTILE_SITE_KEY) {
     return {
       status: 'missing',
-      message: 'Real API mode requires VITE_TURNSTILE_SITE_KEY before a browser session can be created.',
+      message: 'Chua cau hinh khoa Cloudflare Turnstile cho phien bao mat.',
     }
   }
 
   if (!turnstileToken) {
     return {
       status: 'missing',
-      message: 'Turnstile verification is required before creating a chat session.',
+      message: 'Can xac minh Cloudflare Turnstile truoc khi tao phien bao mat.',
     }
   }
 
@@ -174,7 +174,7 @@ export async function createSession(turnstileToken?: string): Promise<SessionSta
       body: JSON.stringify({ turnstile_token: turnstileToken, action: 'chat_session' }),
     })
     if (!response.ok) {
-      return { status: 'error', message: `Session rejected (${response.status})` }
+      return { status: 'error', message: `Khong tao duoc phien bao mat (${response.status}).` }
     }
     const payload = (await response.json()) as { csrf_token: string; expires_at: number }
     return {
@@ -184,7 +184,13 @@ export async function createSession(turnstileToken?: string): Promise<SessionSta
       mock: false,
     }
   } catch (error) {
-    return { status: 'error', message: error instanceof Error ? error.message : 'Session failed' }
+    return {
+      status: 'error',
+      message:
+        error instanceof TypeError
+          ? 'Khong ket noi duoc may chu. Kiem tra ket noi hoac thu lai sau.'
+          : 'Khong tao duoc phien bao mat. Vui long thu lai.',
+    }
   }
 }
 

@@ -68,6 +68,7 @@ type TurnstileApi = {
     element: HTMLElement,
     options: { sitekey: string; action: string; callback: (token: string) => void },
   ) => string
+  remove: (widgetId: string) => void
 }
 
 function createConversation(): Conversation {
@@ -1005,6 +1006,9 @@ function AuthHistoryPrompt() {
 function TurnstileChallenge({ session, onToken }: { session: SessionState; onToken: (token: string) => void }) {
   const ref = useRef<HTMLDivElement | null>(null)
   const rendered = useRef(false)
+  const widgetId = useRef<string | null>(null)
+  const onTokenRef = useRef(onToken)
+  onTokenRef.current = onToken
 
   useEffect(() => {
     if (session.status !== 'missing') {
@@ -1030,17 +1034,30 @@ function TurnstileChallenge({ session, onToken }: { session: SessionState; onTok
         document.head.appendChild(script)
       })
 
+    let disposed = false
     void ensureScript().then(() => {
       const api = turnstileApi()
-      if (!api || !ref.current || rendered.current) return
-      api.render(ref.current, {
+      if (disposed || !api || !ref.current || rendered.current) return
+      widgetId.current = api.render(ref.current, {
         sitekey: TURNSTILE_SITE_KEY,
         action: 'chat_session',
-        callback: onToken,
+        callback: (token) => onTokenRef.current(token),
       })
       rendered.current = true
     })
-  }, [session, onToken])
+    return () => {
+      disposed = true
+      const id = widgetId.current
+      widgetId.current = null
+      rendered.current = false
+      if (!id) return
+      try {
+        turnstileApi()?.remove(id)
+      } catch {
+        // The script can discard the widget first during navigation.
+      }
+    }
+  }, [session.status])
 
   if (session.status !== 'missing' || !TURNSTILE_SITE_KEY) return null
   return <div ref={ref} className="turnstile-slot" aria-label="Turnstile verification" />
