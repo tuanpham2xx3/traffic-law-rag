@@ -348,6 +348,35 @@ export async function submitFeedback(input: {
   }
 }
 
+export async function resolveCitations(citationIds: string[]): Promise<Citation[]> {
+  const uniqueIds = [...new Set(citationIds.map((id) => id.trim()).filter(Boolean))]
+  if (uniqueIds.length === 0) return []
+  if (MOCK_API) {
+    return uniqueIds.map((id, index) => ({
+      id,
+      title: `Nguon ${index + 1}`,
+      provision: id,
+      verifierStatus: 'mock',
+      sourceUnavailable: true,
+    }))
+  }
+  const response = await fetch(`${API_BASE}/v1/citations/resolve`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: {
+      'content-type': 'application/json',
+      accept: 'application/json',
+      ...(supabaseAccessToken ? { authorization: `Bearer ${supabaseAccessToken}` } : {}),
+    },
+    body: JSON.stringify({ citation_ids: uniqueIds }),
+  })
+  if (!response.ok) {
+    throw new ApiRequestError(response.status, classifyStatus(response.status), `Citation resolve failed (${response.status})`)
+  }
+  const payload = (await response.json()) as { citations?: Array<Record<string, unknown>> }
+  return (payload.citations ?? []).map(mapCitationDetail)
+}
+
 export function normalizeCitations(payload: AnswerPayload): Citation[] {
   const raw = payload.citations ?? []
   return raw.map((item, index) => {
@@ -361,12 +390,30 @@ export function normalizeCitations(payload: AnswerPayload): Citation[] {
     }
     return {
       id: item.id,
+      docId: item.docId ?? field<string>(item, 'doc_id'),
       title: item.title ?? `Nguon ${index + 1}`,
       provision: item.provision,
-        effectiveDate: item.effectiveDate ?? field<string>(item, 'effective_date'),
-        verifierStatus: item.verifierStatus ?? field<string>(item, 'verifier_status') ?? payload.source_verdict ?? 'verified',
-        excerpt: item.excerpt,
+      effectiveDate: item.effectiveDate ?? field<string>(item, 'effective_date'),
+      verifierStatus: item.verifierStatus ?? field<string>(item, 'verifier_status') ?? payload.source_verdict ?? 'verified',
+      excerpt: item.excerpt,
+      officialSymbol: item.officialSymbol ?? field<string>(item, 'official_symbol'),
+      articlePath: item.articlePath ?? field<Record<string, string | null>>(item, 'article_path'),
+      headingChain: item.headingChain ?? field<string[]>(item, 'heading_chain'),
+      text: item.text,
+      fullText: item.fullText ?? field<string>(item, 'full_text') ?? item.text,
+      contentHash: item.contentHash ?? field<string>(item, 'content_hash'),
+      corpusVersion: item.corpusVersion ?? field<string>(item, 'corpus_version'),
+      corpusFingerprint: item.corpusFingerprint ?? field<string>(item, 'corpus_fingerprint'),
+      sourceUnavailable: item.sourceUnavailable ?? field<boolean>(item, 'source_unavailable'),
     }
+  })
+}
+
+export function mergeCitationDetails(citations: Citation[], details: Citation[]): Citation[] {
+  const byId = new Map(details.map((detail) => [detail.id, detail]))
+  return citations.map((citation) => {
+    const detail = byId.get(citation.id)
+    return detail ? { ...citation, ...detail } : citation
   })
 }
 
@@ -437,6 +484,47 @@ function resolveApiUrl(pathOrUrl: string): string {
 
 function field<T>(item: Citation, key: string): T | undefined {
   return (item as unknown as Record<string, T | undefined>)[key]
+}
+
+function stringField(item: Record<string, unknown>, key: string): string | undefined {
+  const value = item[key]
+  return typeof value === 'string' ? value : undefined
+}
+
+function stringArrayField(item: Record<string, unknown>, key: string): string[] | undefined {
+  const value = item[key]
+  return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : undefined
+}
+
+function articlePathField(item: Record<string, unknown>, key: string): Record<string, string | null> | undefined {
+  const value = item[key]
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
+  const result: Record<string, string | null> = {}
+  for (const [entryKey, entryValue] of Object.entries(value)) {
+    if (typeof entryValue === 'string' || entryValue === null) result[entryKey] = entryValue
+  }
+  return result
+}
+
+function mapCitationDetail(item: Record<string, unknown>): Citation {
+  const id = stringField(item, 'id') ?? ''
+  return {
+    id,
+    docId: stringField(item, 'doc_id'),
+    title: stringField(item, 'title'),
+    provision: stringField(item, 'provision'),
+    effectiveDate: stringField(item, 'effective_date'),
+    verifierStatus: stringField(item, 'verifier_status'),
+    officialSymbol: stringField(item, 'official_symbol'),
+    articlePath: articlePathField(item, 'article_path'),
+    headingChain: stringArrayField(item, 'heading_chain'),
+    text: stringField(item, 'text'),
+    fullText: stringField(item, 'full_text') ?? stringField(item, 'text'),
+    contentHash: stringField(item, 'content_hash'),
+    corpusVersion: stringField(item, 'corpus_version'),
+    corpusFingerprint: stringField(item, 'corpus_fingerprint'),
+    sourceUnavailable: item.source_unavailable === true,
+  }
 }
 
 type BackendConversation = {

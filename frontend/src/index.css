@@ -1248,6 +1248,23 @@ h3 {
   line-height: 1.55;
 }
 
+.source-heading-chain {
+  font-size: 13px;
+}
+
+.source-full-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--panel-muted);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.6;
+}
+
 .drawer-overlay {
   position: fixed;
   inset: 0;

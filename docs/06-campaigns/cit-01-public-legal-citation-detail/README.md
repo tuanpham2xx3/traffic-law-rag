@@ -1,6 +1,6 @@
 # CIT-01 — Public Legal Citation Detail
 
-Status: planned.
+Status: implemented locally; R2 live sync command documented.
 
 Owner: backend + frontend + corpus/release.
 
@@ -86,7 +86,8 @@ Out of scope for CIT-01 MVP:
    - official symbol;
    - effective metadata;
    - corpus version/content hash.
-5. R2 corpus release/sync runbook update.
+5. R2 corpus release/sync runbook update:
+   `tools/ops/corpus_r2_sync.py`.
 6. Backend and frontend tests.
 
 ## Definition of Done
@@ -100,9 +101,10 @@ Out of scope for CIT-01 MVP:
   secrets, provider payloads, JWT data, or user identifiers.
 - Source detail remains stable after answer history reload.
 - Tests pass:
-  - backend citation resolver/API tests;
-  - frontend API/SourcePanel tests;
-  - production suite remains green.
+- backend citation resolver/API tests;
+- frontend API/SourcePanel tests;
+- R2 corpus layout dry-run tests;
+- targeted production CIT tests remain green.
 
 ## Campaign slices
 

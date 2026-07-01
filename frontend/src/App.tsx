@@ -30,9 +30,11 @@ import {
   isSessionExpired,
   loadConversationMessages,
   loadConversations,
+  mergeCitationDetails,
   normalizeCitations,
   pollRequestStatus,
   renameConversation,
+  resolveCitations,
   setSupabaseAccessToken,
   submitFeedback,
   subscribeToRequest,
@@ -410,6 +412,23 @@ function App() {
       cacheHit: Boolean(payload.meta?.cache_hit),
     })
     setSelectedCitation(payload.status === 'completed' ? citations[0] ?? null : null)
+    if (!failed && !refused && citations.length > 0) {
+      void resolveCitations(citations.map((citation) => citation.id))
+        .then((details) => {
+          if (details.length === 0) return
+          const enriched = mergeCitationDetails(citations, details)
+          updateAssistant(conversationId, id, { citations: enriched })
+          setSelectedCitation((current) => {
+            if (!current) return enriched[0] ?? null
+            return enriched.find((citation) => citation.id === current.id) ?? current
+          })
+        })
+        .catch(() => {
+          updateAssistant(conversationId, id, {
+            citations: citations.map((citation) => ({ ...citation, sourceUnavailable: true })),
+          })
+        })
+    }
     requestInFlight.current = false
     setIsSending(false)
   }
@@ -1232,6 +1251,10 @@ function SourcePanel({
               <h3>{active.title ?? active.id}</h3>
               <dl>
                 <div>
+                  <dt>So hieu</dt>
+                  <dd>{active.officialSymbol ?? active.docId ?? 'Chua co metadata'}</dd>
+                </div>
+                <div>
                   <dt>Dieu khoan</dt>
                   <dd>{active.provision ?? active.id}</dd>
                 </div>
@@ -1240,7 +1263,21 @@ function SourcePanel({
                   <dd>{active.effectiveDate ?? 'Chua co metadata'}</dd>
                 </div>
               </dl>
-              {active.excerpt ? <p>{active.excerpt}</p> : null}
+              {active.headingChain && active.headingChain.length > 0 ? (
+                <p className="source-heading-chain">{active.headingChain.join(' / ')}</p>
+              ) : null}
+              {active.sourceUnavailable ? (
+                <p>Chua tai duoc chi tiet nguon. Citation ID van duoc giu de kiem tra lai.</p>
+              ) : null}
+              {active.fullText ?? active.text ?? active.excerpt ? (
+                <pre className="source-full-text">{active.fullText ?? active.text ?? active.excerpt}</pre>
+              ) : null}
+              {active.contentHash || active.corpusVersion ? (
+                <small className="trace">
+                  {active.corpusVersion ? `Corpus ${active.corpusVersion}` : ''}
+                  {active.contentHash ? ` - ${active.contentHash.slice(0, 18)}...` : ''}
+                </small>
+              ) : null}
             </div>
           ) : null}
         </>

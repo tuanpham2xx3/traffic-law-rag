@@ -15,11 +15,21 @@ export type RequestStage =
 
 export type Citation = {
   id: string
+  docId?: string
   title?: string
   provision?: string
   effectiveDate?: string
   verifierStatus?: string
   excerpt?: string
+  officialSymbol?: string
+  articlePath?: Record<string, string | null>
+  headingChain?: string[]
+  text?: string
+  fullText?: string
+  contentHash?: string
+  corpusVersion?: string
+  corpusFingerprint?: string
+  sourceUnavailable?: boolean
 }
 
 export type FeedbackRating = 'like' | 'dislike'

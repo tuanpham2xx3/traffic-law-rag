@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { answerTextFromPayload, getApiUsage, normalizeCitations } from './api'
+import {
+  answerTextFromPayload,
+  getApiUsage,
+  mergeCitationDetails,
+  normalizeCitations,
+  resolveCitations,
+} from './api'
 
 afterEach(() => {
   vi.unstubAllEnvs()
@@ -38,6 +44,63 @@ describe('normalizeCitations', () => {
       effectiveDate: '2025-01-01',
       verifierStatus: 'passed',
     })
+  })
+
+  it('merges resolved citation details without changing citation order', () => {
+    const merged = mergeCitationDetails(
+      [{ id: 'chunk-1', provision: 'chunk-1' }, { id: 'chunk-2', provision: 'chunk-2' }],
+      [{ id: 'chunk-2', title: 'Van ban 2', fullText: 'Nguyen van 2' }],
+    )
+
+    expect(merged.map((citation) => citation.id)).toEqual(['chunk-1', 'chunk-2'])
+    expect(merged[0]).toMatchObject({ provision: 'chunk-1' })
+    expect(merged[1]).toMatchObject({ title: 'Van ban 2', fullText: 'Nguyen van 2' })
+  })
+})
+
+describe('resolveCitations', () => {
+  it('sends only citation IDs and maps backend detail fields', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      citations: [{
+        id: 'LAW-TEST::dieu_6::0001',
+        doc_id: 'LAW-TEST',
+        title: 'Luật kiểm thử',
+        official_symbol: '01/2026/QH-TEST',
+        provision: 'Điều 6 khoản 5 điểm d',
+        text: 'Nội dung điều khoản.',
+        content_hash: 'sha256:testhash',
+        corpus_version: 'corpus-test',
+        verifier_status: 'passed',
+      }],
+      missing: [],
+    })))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await expect(resolveCitations(['LAW-TEST::dieu_6::0001'])).resolves.toMatchObject([
+      {
+        id: 'LAW-TEST::dieu_6::0001',
+        docId: 'LAW-TEST',
+        officialSymbol: '01/2026/QH-TEST',
+        text: 'Nội dung điều khoản.',
+        contentHash: 'sha256:testhash',
+        corpusVersion: 'corpus-test',
+        verifierStatus: 'passed',
+      },
+    ])
+
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('/v1/citations/resolve'), {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ citation_ids: ['LAW-TEST::dieu_6::0001'] }),
+    })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body).not.toHaveProperty('answer')
+    expect(body).not.toHaveProperty('message')
+    expect(body).not.toHaveProperty('question')
   })
 })
 
@@ -380,6 +443,40 @@ describe('request status, errors, and feedback API', () => {
         categories: ['helpful'],
         comment: undefined,
       }),
+    })
+  })
+
+  it('resolves citation detail through the backend only', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      citations: [{
+        id: 'chunk-1',
+        doc_id: 'LAW-1',
+        title: 'Van ban 1',
+        official_symbol: '01/2026/QH',
+        provision: 'Dieu 6 khoan 5 diem d',
+        text: 'Nguyen van diem d',
+        content_hash: 'sha256:test',
+        corpus_version: 'corpus-v1-test',
+      }],
+      missing: [],
+    })))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { resolveCitations } = await import('./api')
+    await expect(resolveCitations(['chunk-1', 'chunk-1'])).resolves.toMatchObject([
+      {
+        id: 'chunk-1',
+        docId: 'LAW-1',
+        officialSymbol: '01/2026/QH',
+        fullText: 'Nguyen van diem d',
+      },
+    ])
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/citations/resolve', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ citation_ids: ['chunk-1'] }),
     })
   })
 

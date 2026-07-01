@@ -1,0 +1,229 @@
+"""Safe legal citation resolution from the deployed local corpus."""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Iterable
+
+from traffic_rag.corpus_release import CorpusReleaseError, validate_release
+
+
+_SAFE_CITATION_ID_RE = re.compile(r"^[A-Za-z0-9_.:=-]+$")
+_LOCAL_PATH_MARKERS = ("source_md", "data/laws", "\\", "/home/", "C:\\")
+
+
+class CitationResolutionError(RuntimeError):
+    """Raised when the local citation corpus cannot be used safely."""
+
+
+class MalformedCitationId(ValueError):
+    """Raised when a citation ID is not an opaque corpus chunk ID."""
+
+
+@dataclass(frozen=True)
+class CitationDetail:
+    id: str
+    doc_id: str
+    title: str
+    official_symbol: str
+    provision: str
+    article_path: dict[str, Any]
+    heading_chain: list[str]
+    text: str
+    effective_date: str | None
+    content_hash: str
+    corpus_version: str
+    corpus_fingerprint: str
+    verifier_status: str = "passed"
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "doc_id": self.doc_id,
+            "title": self.title,
+            "official_symbol": self.official_symbol,
+            "provision": self.provision,
+            "article_path": self.article_path,
+            "heading_chain": self.heading_chain,
+            "text": self.text,
+            "effective_date": self.effective_date,
+            "content_hash": self.content_hash,
+            "corpus_version": self.corpus_version,
+            "corpus_fingerprint": self.corpus_fingerprint,
+            "verifier_status": self.verifier_status,
+            "verified": True,
+        }
+
+
+class CitationResolver:
+    """Resolve citation IDs against a validated local corpus release."""
+
+    def __init__(self, corpus_dir: Path, *, supported_versions: tuple[str, ...] = ("corpus-v1",)) -> None:
+        self.corpus_dir = Path(corpus_dir)
+        self.supported_versions = supported_versions
+        self._loaded = False
+        self._manifest: dict[str, Any] = {}
+        self._by_id: dict[str, CitationDetail] = {}
+
+    @property
+    def corpus_version(self) -> str:
+        self._ensure_loaded()
+        return str(self._manifest.get("corpus_version") or "")
+
+    def resolve(self, citation_id: str) -> CitationDetail | None:
+        clean = validate_citation_id(citation_id)
+        self._ensure_loaded()
+        return self._by_id.get(clean)
+
+    def resolve_many(self, citation_ids: Iterable[str]) -> tuple[list[CitationDetail], list[str]]:
+        details: list[CitationDetail] = []
+        missing: list[str] = []
+        for raw_id in citation_ids:
+            clean = validate_citation_id(raw_id)
+            detail = self.resolve(clean)
+            if detail is None:
+                missing.append(clean)
+            else:
+                details.append(detail)
+        return details, missing
+
+    def _ensure_loaded(self) -> None:
+        if self._loaded:
+            return
+        try:
+            manifest = validate_release(self.corpus_dir, supported_versions=self.supported_versions)
+        except (CorpusReleaseError, OSError, json.JSONDecodeError) as exc:
+            raise CitationResolutionError("citation corpus unavailable") from exc
+        chunks_path = self.corpus_dir / "corpus_v1_chunks.jsonl"
+        by_id: dict[str, CitationDetail] = {}
+        corpus_version = str(manifest.get("corpus_version") or "")
+        corpus_fingerprint = str(manifest.get("fingerprint") or "")
+        try:
+            with chunks_path.open("r", encoding="utf-8") as handle:
+                for line_number, line in enumerate(handle, start=1):
+                    if not line.strip():
+                        continue
+                    try:
+                        chunk = json.loads(line)
+                    except json.JSONDecodeError as exc:
+                        raise CitationResolutionError(f"invalid citation corpus line {line_number}") from exc
+                    if not isinstance(chunk, dict):
+                        raise CitationResolutionError(f"invalid citation corpus row {line_number}")
+                    detail = _detail_from_chunk(
+                        chunk,
+                        corpus_version=corpus_version,
+                        corpus_fingerprint=corpus_fingerprint,
+                    )
+                    by_id[detail.id] = detail
+        except OSError as exc:
+            raise CitationResolutionError("citation corpus unavailable") from exc
+        if not by_id:
+            raise CitationResolutionError("citation corpus is empty")
+        self._manifest = manifest
+        self._by_id = by_id
+        self._loaded = True
+
+
+def validate_citation_id(value: str) -> str:
+    if not isinstance(value, str):
+        raise MalformedCitationId("citation id must be a string")
+    clean = value.strip()
+    if not clean or len(clean) > 256:
+        raise MalformedCitationId("citation id length is invalid")
+    if ".." in clean or "/" in clean or "\\" in clean:
+        raise MalformedCitationId("citation id contains forbidden path characters")
+    if any(ord(char) < 32 for char in clean):
+        raise MalformedCitationId("citation id contains control characters")
+    if not _SAFE_CITATION_ID_RE.fullmatch(clean):
+        raise MalformedCitationId("citation id contains unsupported characters")
+    return clean
+
+
+def _detail_from_chunk(
+    chunk: dict[str, Any],
+    *,
+    corpus_version: str,
+    corpus_fingerprint: str,
+) -> CitationDetail:
+    citation_id = validate_citation_id(str(chunk.get("chunk_id") or ""))
+    article_path = _safe_dict(chunk.get("article_path"))
+    heading_chain = _safe_string_list(chunk.get("heading_chain"))
+    text = _safe_text(chunk.get("text") or chunk.get("enriched_text") or "")
+    detail = CitationDetail(
+        id=citation_id,
+        doc_id=_safe_text(chunk.get("doc_id") or ""),
+        title=_safe_text(chunk.get("title") or ""),
+        official_symbol=_safe_text(chunk.get("official_symbol") or ""),
+        provision=_provision_label(article_path, heading_chain, fallback=citation_id),
+        article_path=article_path,
+        heading_chain=heading_chain,
+        text=text,
+        effective_date=_optional_text(
+            chunk.get("effective_date")
+            or chunk.get("effective_from")
+            or chunk.get("valid_from")
+        ),
+        content_hash=_safe_text(chunk.get("content_hash") or ""),
+        corpus_version=corpus_version,
+        corpus_fingerprint=corpus_fingerprint,
+    )
+    payload = json.dumps(detail.as_dict(), ensure_ascii=False)
+    if any(marker in payload for marker in _LOCAL_PATH_MARKERS):
+        raise CitationResolutionError(f"unsafe citation payload for {citation_id}")
+    return detail
+
+
+def _safe_dict(value: Any) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        return {}
+    return {
+        str(key): _safe_text(item) if item is not None else None
+        for key, item in value.items()
+        if isinstance(key, str) and key != "source_md"
+    }
+
+
+def _safe_string_list(value: Any) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    return [_safe_text(item) for item in value if item is not None]
+
+
+def _safe_text(value: Any) -> str:
+    text = str(value)
+    return "".join(char for char in text if char == "\n" or ord(char) >= 32).strip()
+
+
+def _optional_text(value: Any) -> str | None:
+    text = _safe_text(value) if value is not None else ""
+    return text or None
+
+
+def _provision_label(article_path: dict[str, Any], heading_chain: list[str], *, fallback: str) -> str:
+    ordered = (
+        article_path.get("chapter"),
+        article_path.get("section"),
+        article_path.get("article"),
+        _prefix("khoản", article_path.get("clause")),
+        _prefix("điểm", article_path.get("point")),
+        article_path.get("appendix"),
+        article_path.get("table"),
+    )
+    label = " ".join(str(item).strip() for item in ordered if item)
+    if label:
+        return label
+    if heading_chain:
+        return heading_chain[-1]
+    return fallback
+
+
+def _prefix(prefix: str, value: Any) -> str:
+    if value is None:
+        return ""
+    text = str(value).strip()
+    if not text:
+        return ""
+    return text if text.casefold().startswith(prefix) else f"{prefix} {text}"

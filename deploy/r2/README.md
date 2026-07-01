@@ -16,7 +16,8 @@ Recommended layout:
 ```text
 sources/raw/<source-version>/
 corpus/preprocessed/<corpus-version>/
-runtime/<release-id>/
+laws/corpus/releases/<corpus-version>/
+laws/corpus/current/
 eval/<campaign-id>/
 vectors/<embedding-version>/
 manifests/
@@ -49,20 +50,20 @@ After building and validating a local release:
 python -m tools.ops.corpus_release validate data/laws/runtime/corpus/releases/corpus-v1-local-20260628
 ```
 
-Upload with an S3-compatible client such as `aws`:
+Preferred CIT-01 upload command:
 
 ```powershell
-aws s3 sync data/laws/runtime/corpus/releases/corpus-v1-local-20260628 `
-  s3://traffic-rag-private/runtime/corpus-v1-local-20260628/ `
-  --endpoint-url $env:R2_ENDPOINT_URL
+python -m tools.ops.corpus_r2_sync --env-file config/r2.test.env upload-release `
+  --release-dir data/laws/runtime/corpus/releases/corpus-v1-local-20260628 `
+  --update-current
 ```
 
-Also upload the manifest to the manifest index:
+Dry-run the object layout without network writes:
 
 ```powershell
-aws s3 cp data/laws/runtime/corpus/releases/corpus-v1-local-20260628/corpus-manifest.json `
-  s3://traffic-rag-private/manifests/corpus-v1-local-20260628.corpus-manifest.json `
-  --endpoint-url $env:R2_ENDPOINT_URL
+python -m tools.ops.corpus_r2_sync --env-file config/r2.test.env --dry-run upload-release `
+  --release-dir data/laws/runtime/corpus/releases/corpus-v1-local-20260628 `
+  --update-current
 ```
 
 ## Restore Verification
@@ -70,12 +71,11 @@ aws s3 cp data/laws/runtime/corpus/releases/corpus-v1-local-20260628/corpus-mani
 Download to a temporary directory and validate checksums before switching:
 
 ```powershell
-aws s3 sync s3://traffic-rag-private/runtime/corpus-v1-local-20260628/ `
-  data/laws/restore-test/corpus-v1-local-20260628/ `
-  --endpoint-url $env:R2_ENDPOINT_URL
+python -m tools.ops.corpus_r2_sync --env-file config/r2.test.env download-current `
+  --target-dir data/laws/restore-test/cit-01-r2-current
 
-python -m tools.ops.corpus_release validate data/laws/restore-test/corpus-v1-local-20260628
-python -m tools.ops.corpus_release warm data/laws/restore-test/corpus-v1-local-20260628
+python -m tools.ops.corpus_release validate data/laws/restore-test/cit-01-r2-current
+python -m tools.ops.corpus_release warm data/laws/restore-test/cit-01-r2-current
 ```
 
 Only after validation and warm-up may the deployment switch `corpus/current`.

@@ -57,6 +57,11 @@ from traffic_rag.runtime.conversation_memory import (
     memory_context_message,
     normalize_active_memory,
 )
+from traffic_rag.runtime.citations import (
+    CitationResolutionError,
+    CitationResolver,
+    MalformedCitationId,
+)
 from traffic_rag.repositories.conversation_memory import (
     ConversationMemoryConflict,
     ConversationMemoryRepository,
@@ -555,6 +560,10 @@ class ProductionState:
         self.analytics = analytics
         self.content_cipher = content_cipher
         self.clarification_catalog = clarification_catalog
+        self.citation_resolver = CitationResolver(
+            config.corpus_dir,
+            supported_versions=config.supported_corpus_schema_versions,
+        )
         self.queue = AdmissionQueue(capacity=config.queue_capacity, max_wait_seconds=config.max_queue_wait_seconds)
         self.provider_semaphore = asyncio.Semaphore(config.gemini_concurrency)
         self.worker_tasks: list[asyncio.Task[None]] = []
@@ -1349,6 +1358,42 @@ def create_app(
             "ok": bool(runtime_health.get("ready")),
             "warmed": bool(runtime_health.get("ready")),
             "runtime": runtime_health,
+        }
+
+    @app.get("/v1/citations/{citation_id}")
+    async def citation_detail_endpoint(request: Request, citation_id: str) -> dict[str, Any]:
+        _require_api(request)
+        try:
+            detail = state.citation_resolver.resolve(citation_id)
+        except MalformedCitationId:
+            raise _safe_http_error(400, "invalid citation id")
+        except CitationResolutionError:
+            raise _safe_http_error(503, "citation corpus unavailable", retry_after=30)
+        if detail is None:
+            raise _safe_http_error(404, "citation not found")
+        return detail.as_dict()
+
+    @app.post("/v1/citations/resolve")
+    async def citation_batch_endpoint(request: Request) -> dict[str, Any]:
+        _require_api(request)
+        payload = await request.json()
+        if not isinstance(payload, dict) or set(payload) != {"citation_ids"}:
+            raise _safe_http_error(422, "invalid citation request")
+        citation_ids = payload.get("citation_ids")
+        if not isinstance(citation_ids, list) or len(citation_ids) > 50:
+            raise _safe_http_error(422, "invalid citation request")
+        if any(not isinstance(item, str) for item in citation_ids):
+            raise _safe_http_error(400, "invalid citation id")
+        try:
+            details, missing = state.citation_resolver.resolve_many(citation_ids)
+        except MalformedCitationId:
+            raise _safe_http_error(400, "invalid citation id")
+        except CitationResolutionError:
+            raise _safe_http_error(503, "citation corpus unavailable", retry_after=30)
+        return {
+            "citations": [detail.as_dict() for detail in details],
+            "missing": missing,
+            "corpus_version": state.citation_resolver.corpus_version,
         }
 
     if config.dry_run_auth:
