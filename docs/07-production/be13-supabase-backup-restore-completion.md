@@ -1,9 +1,9 @@
 # BE-13 Supabase Backup and Restore Drill Completion
 
-Date: 2026-06-30
+Date: 2026-06-30; live drill updated 2026-07-01
 
-Status: implemented and locally verified; production credential/R2 run remains
-owner-operated.
+Status: implemented, locally verified, and live Supabase/R2 backup-restore
+drill completed.
 
 ## Delivered
 
@@ -24,6 +24,27 @@ owner-operated.
   before decrypting locally.
 
 ## Verification
+
+Live BE-13D drill, 2026-07-01:
+
+- Source: live Supabase database after BE-11, BE-12A, BE-14/14B/14C, and BE-15
+  migrations were applied and verified.
+- Dump path: Docker `postgres:17-alpine` `pg_dump` fallback produced
+  `roles.sql`, `schema.sql`, and `data.sql`.
+- Backup ID: `20260701T070012Z-b19c410`.
+- R2 prefix:
+  `supabase-backups/2026/07/01/20260701T070012Z-b19c410`.
+- Encrypted artifacts uploaded to private R2 and fetched back through
+  `supabase-backups/latest`.
+- Restore drill decrypted all three artifacts and wrote safe evidence:
+  `roles_exists=true`, `schema_exists=true`, `data_exists=true`.
+- Additional isolated restore smoke applied restored `schema.sql` and `data.sql`
+  into a disposable PostgreSQL 17 container with Supabase-compatible `auth`
+  bootstrap and confirmed 12 restored public tables.
+- `tools.ops.backup_health_check --health-file state/backup-health.json`
+  returned `ok: true`.
+- Plaintext dump and decrypted restore directories were removed after the drill;
+  local runtime `state/` artifacts are git-ignored.
 
 - Focused BE-13/config/ops metrics after R2 upload/fetch hardening:
   `53 passed`.
