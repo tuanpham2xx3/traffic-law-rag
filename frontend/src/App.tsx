@@ -249,6 +249,26 @@ function App() {
     trackChatStarted()
   }
 
+  async function handleSignOut() {
+    setOperationError('')
+    try {
+      await signOut()
+    } catch (error) {
+      setOperationError(`Chua dang xuat duoc: ${userFacingError(error)}`)
+      return
+    }
+    setSupabaseAccessToken(null)
+    setAuthenticated(false)
+    const next = createConversation()
+    setConversations([next])
+    setActiveId(next.id)
+    setSearch('')
+    setSelectedCitation(null)
+    setRenamingId(null)
+    setSidebarOpen(false)
+    navigate(chatPath(), { replace: true })
+  }
+
   async function removeChat(id: string) {
     setOperationError('')
     try {
@@ -603,6 +623,8 @@ function App() {
             historyMode={historyMode(session, authenticated)}
             authenticated={authenticated}
             authAvailable={authConfigured}
+            authEntryVisible={route.surface !== 'login'}
+            onLogin={() => navigate('/login')}
           />
         </aside>
 
@@ -629,6 +651,11 @@ function App() {
                 historyMode={historyMode(session, authenticated)}
                 authenticated={authenticated}
                 authAvailable={authConfigured}
+                authEntryVisible={route.surface !== 'login'}
+                onLogin={() => {
+                  navigate('/login')
+                  setSidebarOpen(false)
+                }}
               />
             </Dialog.Content>
           </Dialog.Portal>
@@ -658,7 +685,7 @@ function App() {
             </div>
             <div className="top-actions">
               {authenticated ? (
-                <button type="button" className="sign-out-button" onClick={() => void signOut()}>
+                <button type="button" className="sign-out-button" onClick={() => void handleSignOut()}>
                   Dang xuat
                 </button>
               ) : null}
@@ -810,28 +837,13 @@ function RouteFallback({ path, onBackToChat }: { path: string; onBackToChat: () 
 }
 
 function AuthHistoryPrompt() {
-  const [status, setStatus] = useState('')
-
   return (
     <section className="history-auth-prompt" aria-labelledby="history-auth-title">
       <div>
         <p className="eyebrow">Lich su tai khoan</p>
-        <h2 id="history-auth-title">Dang nhap de tai lich su server</h2>
-        <p>Chat hien tai van tam thoi trong tab nay. Lich su theo tai khoan can Supabase Google OAuth.</p>
+        <h2 id="history-auth-title">Dang nhap de mo lich su</h2>
+        <p>Chat hien tai van tam thoi trong tab nay. Lich su theo tai khoan nam tren server.</p>
       </div>
-      <button
-        type="button"
-        className="send-button auth-google-button"
-        onClick={() => {
-          setStatus('Dang chuyen den Google...')
-          void signInWithGoogle().catch(() => setStatus('Khong the bat dau dang nhap Google.'))
-        }}
-      >
-        Dang nhap bang Google
-      </button>
-      <p className="auth-note" aria-live="polite">
-        {status || 'Chi Supabase access token duoc dung cho backend history.'}
-      </p>
     </section>
   )
 }
@@ -912,6 +924,8 @@ function SidebarContent({
   historyMode,
   authenticated,
   authAvailable,
+  authEntryVisible,
+  onLogin,
 }: {
   conversations: Conversation[]
   activeId: string
@@ -926,7 +940,10 @@ function SidebarContent({
   historyMode: string
   authenticated: boolean
   authAvailable: boolean
+  authEntryVisible: boolean
+  onLogin: () => void
 }) {
+  const showHistory = authenticated
   return (
     <div className="sidebar-inner">
       <div className="brand-block">
@@ -940,13 +957,22 @@ function SidebarContent({
         <MessageSquarePlus size={17} />
         Cuoc tro chuyen moi
       </button>
-      {authAvailable && !authenticated ? <AuthHistoryPrompt /> : null}
-      <label className="search-box">
-        <Search size={16} />
-        <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tim hoi thoai" />
-      </label>
-      <div className="thread-list">
-        {conversations.map((conversation) => (
+      {authAvailable && !authenticated && authEntryVisible ? (
+        <>
+          <AuthHistoryPrompt />
+          <button type="button" className="history-login-link" onClick={onLogin}>
+            Dang nhap bang Google
+          </button>
+        </>
+      ) : null}
+      {showHistory ? (
+        <label className="search-box">
+          <Search size={16} />
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tim hoi thoai" />
+        </label>
+      ) : null}
+      <div className="thread-list" data-history-visible={showHistory}>
+        {showHistory ? conversations.map((conversation) => (
           <div
             key={conversation.id}
             className="thread-row"
@@ -976,7 +1002,12 @@ function SidebarContent({
               <Trash2 size={15} />
             </button>
           </div>
-        ))}
+        )) : (
+          <div className="ephemeral-history-note" aria-label="Chat tam thoi">
+            <strong>Chat tam thoi dang san sang</strong>
+            <span>{conversations[0]?.messages.length ?? 0} tin nhan trong tab nay</span>
+          </div>
+        )}
       </div>
       <div className="foundation-note">
         <ShieldCheck size={16} />

@@ -548,6 +548,38 @@ input:focus-visible,
   background: var(--accent-soft);
 }
 
+.history-login-link {
+  min-height: 40px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  color: #ffffff;
+  background: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.history-login-link:hover {
+  background: var(--accent-strong);
+}
+
+.ephemeral-history-note {
+  display: grid;
+  gap: 5px;
+  padding: 13px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  background: var(--panel-muted);
+}
+
+.ephemeral-history-note strong {
+  font-size: 13px;
+}
+
+.ephemeral-history-note span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .auth-surface {
   max-width: 620px;
   margin: 8vh auto 0;

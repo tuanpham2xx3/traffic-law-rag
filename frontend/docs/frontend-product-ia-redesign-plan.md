@@ -271,27 +271,38 @@ Purpose: make Google login a clear history/account flow, not a sidebar notice.
 
 Dev checklist:
 
-- [ ] Create `/login` surface with one primary Google action.
-- [ ] Keep sidebar auth prompt as a lightweight entry point to `/login`.
-- [ ] Keep unauthenticated ephemeral chat usable.
-- [ ] Hide or simplify history search/list when unauthenticated.
-- [ ] Load server-backed conversations only after authenticated session exists.
-- [ ] Preserve sign-out behavior and clear authenticated history state.
-- [ ] Ensure missing Supabase public config fails closed with clear copy.
+- [x] Create `/login` surface with one primary Google action.
+- [x] Keep sidebar auth prompt as a lightweight entry point to `/login`.
+- [x] Keep unauthenticated ephemeral chat usable.
+- [x] Hide or simplify history search/list when unauthenticated.
+- [x] Load server-backed conversations only after authenticated session exists.
+- [x] Preserve sign-out behavior and clear authenticated history state.
+- [x] Ensure missing Supabase public config fails closed with clear copy.
 
 Tests:
 
-- [ ] Auth smoke with fake Supabase config: only Google action is present.
-- [ ] Absence tests: no email/password/magic-link/phone/anonymous controls.
+- [x] Auth smoke with fake Supabase config: only Google action is present.
+- [x] Absence tests: no email/password/magic-link/phone/anonymous controls.
 - [ ] OAuth callback/session detection smoke where practical.
-- [ ] Sign-out clears authenticated UI state.
-- [ ] Unauthenticated composer remains visible and usable in mock/session-ready
+- [x] Sign-out clears authenticated UI state.
+- [x] Unauthenticated composer remains visible and usable in mock/session-ready
       mode.
 
 Acceptance:
 
 - Users understand that login unlocks server-backed history, not the ability to
   ask a public legal question.
+
+Progress:
+
+- [x] Sidebar unauthenticated state now shows only new chat, a compact history
+      login entry point, and current ephemeral chat status.
+- [x] Sidebar login entry navigates to `/login`; OAuth starts only from the
+      account surface.
+- [x] `/login` hides duplicate sidebar Google actions and keeps credential
+      controls absent.
+- [x] Sign-out clears Supabase token, authenticated history, selected source,
+      search, rename state, and returns to `/chat` with a local conversation.
 
 ### Phase 4: Source Inspection IA
 

@@ -1,4 +1,5 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ChatMessage, Conversation, SessionState } from './types'
 
@@ -13,6 +14,8 @@ const apiMocks = vi.hoisted(() => ({
 const authMocks = vi.hoisted(() => ({
   currentAuthSession: vi.fn(),
   onAuthSessionChange: vi.fn(),
+  signInWithGoogle: vi.fn(),
+  signOut: vi.fn(),
 }))
 
 vi.mock('./lib/api', () => ({
@@ -47,8 +50,8 @@ vi.mock('./lib/auth', () => ({
   authConfigured: true,
   currentAuthSession: authMocks.currentAuthSession,
   onAuthSessionChange: authMocks.onAuthSessionChange,
-  signInWithGoogle: vi.fn(),
-  signOut: vi.fn(),
+  signInWithGoogle: authMocks.signInWithGoogle,
+  signOut: authMocks.signOut,
 }))
 
 vi.mock('./lib/analytics', () => ({
@@ -95,6 +98,8 @@ beforeEach(() => {
   apiMocks.loadConversations.mockResolvedValue([serverConversation])
   authMocks.currentAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
   authMocks.onAuthSessionChange.mockReturnValue(() => undefined)
+  authMocks.signInWithGoogle.mockResolvedValue(undefined)
+  authMocks.signOut.mockResolvedValue(undefined)
 })
 
 afterEach(() => {
@@ -148,5 +153,70 @@ describe('App route integration', () => {
     await waitFor(() => expect(apiMocks.loadConversationMessages).toHaveBeenCalledWith('conversation-1'))
     expect(await screen.findByRole('heading', { name: 'Loaded source' })).toBeTruthy()
     expect(screen.queryByText(/Chua tai duoc chi tiet nguon/)).toBeNull()
+  })
+
+  it('keeps unauthenticated chat usable while simplifying history to a login entry point', async () => {
+    apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+    authMocks.currentAuthSession.mockResolvedValue(null)
+    const user = userEvent.setup()
+
+    const App = (await import('./App')).default
+    render(<App />)
+
+    expect(await screen.findByRole('textbox', { name: /Nhap cau hoi/ })).toBeTruthy()
+    expect(apiMocks.loadConversations).not.toHaveBeenCalled()
+    expect(screen.queryByPlaceholderText('Tim hoi thoai')).toBeNull()
+    expect(screen.getByText(/Chat hien tai van tam thoi trong tab nay/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Dang nhap bang Google' })).toBeTruthy()
+    expect(screen.getByLabelText('Chat tam thoi')).toBeTruthy()
+
+    await user.click(screen.getByRole('button', { name: 'Dang nhap bang Google' }))
+    expect(authMocks.signInWithGoogle).not.toHaveBeenCalled()
+    expect(window.location.pathname).toBe('/login')
+    expect(screen.getAllByRole('button', { name: 'Dang nhap bang Google' })).toHaveLength(1)
+  })
+
+  it('does not load server history for an unauthenticated direct conversation route', async () => {
+    apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+    authMocks.currentAuthSession.mockResolvedValue(null)
+
+    window.history.replaceState(null, '', '/chat/conversation-1')
+    const App = (await import('./App')).default
+    render(<App />)
+
+    expect(await screen.findByRole('textbox', { name: /Nhap cau hoi/ })).toBeTruthy()
+    await waitFor(() => expect(screen.getByText(/Dang nhap bang Google de mo lich su hoi thoai nay/)).toBeTruthy())
+    expect(apiMocks.loadConversations).not.toHaveBeenCalled()
+    expect(apiMocks.loadConversationMessages).not.toHaveBeenCalled()
+  })
+
+  it('shows a single Google primary action on the login route', async () => {
+    apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+    authMocks.currentAuthSession.mockResolvedValue(null)
+
+    window.history.replaceState(null, '', '/login')
+    const App = (await import('./App')).default
+    render(<App />)
+
+    expect(await screen.findByRole('heading', { name: /Dang nhap bang Google/ })).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: 'Dang nhap bang Google' })).toHaveLength(1)
+    expect(document.querySelector('input[type="email"]')).toBeNull()
+    expect(document.querySelector('input[type="password"]')).toBeNull()
+  })
+
+  it('signs out by clearing authenticated history state and returning to /chat', async () => {
+    const user = userEvent.setup()
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    expect(await screen.findByText('Loaded history')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Dang xuat' }))
+
+    await waitFor(() => expect(authMocks.signOut).toHaveBeenCalledTimes(1))
+    expect(apiMocks.setSupabaseAccessToken).toHaveBeenLastCalledWith(null)
+    expect(window.location.pathname).toBe('/chat')
+    expect(screen.queryByText('Loaded history')).toBeNull()
+    expect(screen.getByLabelText('Chat tam thoi')).toBeTruthy()
   })
 })
