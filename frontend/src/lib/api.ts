@@ -72,6 +72,12 @@ export class ApiRequestError extends Error {
   }
 }
 
+export type UserFacingError = {
+  message: string
+  preserveComposer: boolean
+  requiresSessionRecovery: boolean
+}
+
 let supabaseAccessToken: string | null = null
 
 /** Keep the active token in memory; auth PKCE state is tab-scoped session storage. */
@@ -434,19 +440,58 @@ export function answerTextFromPayload(payload: AnswerPayload): string {
   )
 }
 
-export function userFacingError(error: unknown): string {
+export function userFacingErrorState(error: unknown): UserFacingError {
   if (error instanceof ApiRequestError) {
     if (error.status === 400 || error.status === 422) {
-      return 'Cau hoi hoac du lieu gui len chua hop le. Hay chinh lai noi dung va gui lai.'
+      return {
+        message: 'Noi dung chua the gui. Hay kiem tra lai cau hoi va thu lai.',
+        preserveComposer: true,
+        requiresSessionRecovery: false,
+      }
     }
-    if (error.status === 401) return 'Phien da het han hoac chua duoc xac thuc. Tao lai phien va gui lai cau hoi.'
-    if (error.status === 403) return 'Phien bi tu choi boi CSRF, CORS hoac Turnstile. Kiem tra cau hinh public/API host.'
-    if (error.status === 429) return `Hang doi dang day hoac vuot gioi han tan suat. ${error.message}`
-    if (error.status === 503) return 'Provider hoac runtime tam thoi khong san sang. He thong da fail closed.'
-    return `Yeu cau that bai: ${error.message}`
+    if (error.status === 401 || error.status === 403) {
+      return {
+        message: 'Phien bao mat can duoc xac minh lai. Cau hoi cua ban van duoc giu nguyen.',
+        preserveComposer: true,
+        requiresSessionRecovery: true,
+      }
+    }
+    if (error.status === 429) {
+      return {
+        message: `He thong dang tiep nhan nhieu cau hoi. ${error.message}`,
+        preserveComposer: true,
+        requiresSessionRecovery: false,
+      }
+    }
+    if (error.status === 503) {
+      return {
+        message: 'He thong tam thoi chua the tra loi an toan. Cau hoi cua ban van duoc giu de thu lai sau.',
+        preserveComposer: true,
+        requiresSessionRecovery: false,
+      }
+    }
+    return {
+      message: `Chua gui duoc yeu cau: ${error.message}`,
+      preserveComposer: true,
+      requiresSessionRecovery: false,
+    }
   }
-  if (!navigator.onLine) return 'Trinh duyet dang offline. Kiem tra ket noi roi thu lai.'
-  return error instanceof Error ? error.message : 'Yeu cau that bai.'
+  if (!navigator.onLine) {
+    return {
+      message: 'Ban dang offline. Kiem tra ket noi, sau do thu lai cau hoi da duoc giu.',
+      preserveComposer: true,
+      requiresSessionRecovery: false,
+    }
+  }
+  return {
+    message: error instanceof Error ? error.message : 'Chua gui duoc yeu cau.',
+    preserveComposer: true,
+    requiresSessionRecovery: false,
+  }
+}
+
+export function userFacingError(error: unknown): string {
+  return userFacingErrorState(error).message
 }
 
 export function apiModeLabel(): string {

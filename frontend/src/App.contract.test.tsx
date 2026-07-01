@@ -59,6 +59,11 @@ vi.mock('./lib/api', () => {
     submitFeedback: vi.fn(),
     subscribeToRequest: apiMocks.subscribeToRequest,
     userFacingError: (error: unknown) => (error instanceof Error ? error.message : 'Yeu cau that bai'),
+    userFacingErrorState: (error: unknown) => ({
+      message: error instanceof Error ? error.message : 'Yeu cau that bai',
+      preserveComposer: true,
+      requiresSessionRecovery: error instanceof ApiRequestError && (error.status === 401 || error.status === 403),
+    }),
   }
 })
 
@@ -202,4 +207,28 @@ describe('App backend contract boundaries', () => {
     await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(2))
     expect((apiMocks.ask.mock.calls[1][1] as AskRequest).conversationId).toBe('conversation-1')
   }, 15000)
+
+  it('keeps the draft and rolls back optimistic messages when session admission fails', async () => {
+    const { ApiRequestError } = await import('./lib/api')
+    const App = (await import('./App')).default
+    authMocks.authConfigured = true
+    authMocks.currentAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
+    apiMocks.hasAuthenticatedUser.mockReturnValue(true)
+    apiMocks.createSession.mockResolvedValue(readySession)
+    apiMocks.ask.mockRejectedValue(
+      new ApiRequestError(401, 'session', 'Phien bao mat can duoc xac minh lai. Cau hoi cua ban van duoc giu nguyen.'),
+    )
+
+    render(<App />)
+
+    const composer = await screen.findByLabelText('Nhap cau hoi')
+    await userEvent.type(composer, 'Cau hoi can gui lai')
+    await userEvent.click(screen.getByRole('button', { name: /Gui/ }))
+
+    await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(1))
+    expect(composer).toHaveProperty('value', 'Cau hoi can gui lai')
+    expect(screen.getByLabelText('Noi dung hoi thoai').textContent).not.toContain('Cau hoi can gui lai')
+    expect(screen.getAllByText('Cuoc tro chuyen moi').length).toBeGreaterThan(0)
+    expect(screen.getByRole('button', { name: 'Xac minh lai phien' })).toBeTruthy()
+  })
 })

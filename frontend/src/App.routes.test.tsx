@@ -46,6 +46,11 @@ vi.mock('./lib/api', () => ({
   submitFeedback: vi.fn(),
   subscribeToRequest: vi.fn(),
   userFacingError: (error: unknown) => (error instanceof Error ? error.message : 'Yeu cau that bai'),
+  userFacingErrorState: (error: unknown) => ({
+    message: error instanceof Error ? error.message : 'Yeu cau that bai',
+    preserveComposer: true,
+    requiresSessionRecovery: false,
+  }),
 }))
 
 vi.mock('./lib/auth', () => ({

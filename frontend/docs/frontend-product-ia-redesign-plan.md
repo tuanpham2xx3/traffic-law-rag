@@ -355,27 +355,40 @@ Purpose: turn backend/session states into user-facing product states.
 
 Dev checklist:
 
-- [ ] Replace technical session copy with product-language state map.
-- [ ] Preserve composer text on 400/422/401 and session expiry.
-- [ ] Provide retry/recreate-session CTA for 401 and session expired.
-- [ ] Provide clear Turnstile action copy when required.
-- [ ] Keep 429 retry guidance and `Retry-After` when present.
-- [ ] Keep 503 fail-closed state.
-- [ ] Keep `needs_clarification` as intermediate state with choices, free text,
+- [x] Replace technical session copy with product-language state map.
+- [x] Preserve composer text on 400/422/401/403/429/503 and session expiry.
+- [x] Provide retry/recreate-session CTA for 401/403 and session expired.
+- [x] Provide clear Turnstile action copy when required.
+- [x] Keep 429 retry guidance and `Retry-After` when present.
+- [x] Keep 503 fail-closed state.
+- [x] Keep `needs_clarification` as intermediate state with choices, free text,
       unknown, cancel, and new question.
 
 Tests:
 
-- [ ] Unit tests for `userFacingError()` status mapping.
+- [x] Unit tests for `userFacingError()` status mapping.
 - [ ] E2E session recovery for 401/403 where mockable.
 - [ ] E2E clarification choices, free text, unknown, cancel, new question.
-- [ ] Duplicate-click clarification does not duplicate sends.
-- [ ] SSE disconnect falls back to polling and preserves conversation UI.
+- [x] Duplicate-click clarification does not duplicate sends.
+- [x] SSE disconnect falls back to polling and preserves conversation UI.
 
 Acceptance:
 
 - Error and recovery states feel like part of the product, not leaked backend
   internals.
+
+Progress:
+
+- [x] HTTP failures now map to product-language recovery state without exposing
+      CSRF, CORS, provider, or fail-closed implementation terms.
+- [x] Failed sends restore the submitted question for correction or retry.
+- [x] 401/403 move the workspace into session verification with a clear action.
+- [x] Clarification actions are hidden while a response is in flight and are
+      restored when admission fails.
+- [x] Turnstile can render again after a ready session later expires or is
+      rejected.
+- [x] Rejected admission rolls back optimistic transcript entries before the
+      preserved draft is retried.
 
 ### Phase 6: Visual Hierarchy Polish
 

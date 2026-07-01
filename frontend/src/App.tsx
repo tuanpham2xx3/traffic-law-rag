@@ -13,7 +13,6 @@ import {
   X,
 } from 'lucide-react'
 import {
-  ApiRequestError,
   answerTextFromPayload,
   apiModeLabel,
   ask,
@@ -32,6 +31,7 @@ import {
   submitFeedback,
   subscribeToRequest,
   userFacingError,
+  userFacingErrorState,
 } from './lib/api'
 import { authConfigured, currentAuthSession, onAuthSessionChange, signInWithGoogle, signOut } from './lib/auth'
 import {
@@ -388,7 +388,10 @@ function App() {
     setSourceOpen(false)
     setSourceDrawerOpen(false)
     if (clarification?.sourceMessageId) {
-      updateAssistant(active.id, clarification.sourceMessageId, { feedbackDetailOpen: false })
+      updateAssistant(active.id, clarification.sourceMessageId, {
+        feedbackDetailOpen: false,
+        clarificationHandled: true,
+      })
     }
 
     const userMessage: ChatMessage = {
@@ -434,17 +437,28 @@ function App() {
       updateAssistant(resolvedConversationId, assistantMessage.id, { requestId: accepted.requestId })
       activeRequestCleanup.current?.()
       let cancelled = false
+      let pollingStarted = false
       const cleanup = subscribeToRequest(accepted.eventUrl, {
         onStage: (stage) => updateAssistant(resolvedConversationId, assistantMessage.id, { stage }),
         onCompleted: (payload) => completeAssistant(resolvedConversationId, assistantMessage.id, payload),
         onError: (error) => {
-          updateAssistant(active.id, assistantMessage.id, { errorClass: `${error} Dang thu polling fallback.` })
+          if (pollingStarted) return
+          pollingStarted = true
+          updateAssistant(resolvedConversationId, assistantMessage.id, {
+            errorClass: 'Ket noi truc tiep bi gian doan. Dang tiep tuc cho ket qua.',
+          })
           void pollRequestStatus(accepted.requestId, {
             onStage: (stage) => updateAssistant(resolvedConversationId, assistantMessage.id, { stage }),
             shouldStop: () => cancelled,
           })
             .then((payload) => completeAssistant(resolvedConversationId, assistantMessage.id, payload))
-            .catch((pollError) => failAssistant(resolvedConversationId, assistantMessage.id, `${error} ${userFacingError(pollError)}`))
+            .catch((pollError) => {
+              const recovery = userFacingErrorState(pollError)
+              if (recovery.requiresSessionRecovery) {
+                setSession({ status: 'missing', message: recovery.message })
+              }
+              failAssistant(resolvedConversationId, assistantMessage.id, `${error} ${recovery.message}`)
+            })
         },
       })
       activeRequestCleanup.current = () => {
@@ -452,16 +466,28 @@ function App() {
         cleanup()
       }
     } catch (error) {
-      if (error instanceof ApiRequestError && (error.status === 400 || error.status === 422 || error.status === 401)) {
-        setComposer(message)
+      const recovery = userFacingErrorState(error)
+      if (recovery.preserveComposer) setComposer(message)
+      updateConversation(active.id, (conversation) => ({
+        ...conversation,
+        title: active.title,
+        updatedAt: active.updatedAt,
+        messages: conversation.messages.filter(
+          (item) => item.id !== userMessage.id && item.id !== assistantMessage.id,
+        ),
+      }))
+      setOperationError(recovery.message)
+      if (clarification?.sourceMessageId) {
+        updateAssistant(active.id, clarification.sourceMessageId, { clarificationHandled: false })
       }
-      if (error instanceof ApiRequestError && error.status === 401) {
+      if (recovery.requiresSessionRecovery) {
         setSession({
           status: 'missing',
-          message: 'Phien da het han hoac chua duoc xac thuc. Xac minh lai de gui tiep.',
+          message: recovery.message,
         })
       }
-      failAssistant(active.id, assistantMessage.id, userFacingError(error))
+      requestInFlight.current = false
+      setIsSending(false)
     }
   }
 
@@ -604,7 +630,7 @@ function App() {
   }
 
   function answerClarification(message: ChatMessage, text: string, action: ClarificationAction) {
-    if (!message.clarification) return
+    if (!message.clarification || message.clarificationHandled || requestInFlight.current) return
     void sendMessage(text, {
       id: message.clarification.clarification_id,
       action,
@@ -874,7 +900,11 @@ function TurnstileChallenge({ session, onToken }: { session: SessionState; onTok
   const rendered = useRef(false)
 
   useEffect(() => {
-    if (session.status !== 'missing' || !TURNSTILE_SITE_KEY || rendered.current || !ref.current) return
+    if (session.status !== 'missing') {
+      rendered.current = false
+      return
+    }
+    if (!TURNSTILE_SITE_KEY || rendered.current || !ref.current) return
     const ensureScript = () =>
       new Promise<void>((resolve, reject) => {
         const existing = document.querySelector<HTMLScriptElement>('script[data-turnstile="true"]')
@@ -1050,13 +1080,12 @@ function SidebarContent({
 }
 
 function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: () => void }) {
-  if (session.status === 'checking') return <span>Dang khoi tao phien an danh...</span>
+  if (session.status === 'checking') return <span>Dang chuan bi phien bao mat...</span>
   if (session.status === 'ready') {
     return (
       <>
         <Check size={16} />
-        <span>{session.mock ? 'Phien mock local da san sang' : 'Phien bao mat da san sang'}</span>
-        <small>{session.mock ? 'Hoi thoai mock chi giu trong bo nho tab nay' : 'CSRF chi giu trong bo nho phien hien tai'}</small>
+        <span>{session.mock ? 'Che do thu nghiem da san sang' : 'Phien bao mat da san sang'}</span>
       </>
     )
   }
@@ -1065,7 +1094,7 @@ function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: (
       <>
         <span>{session.message}</span>
         <button type="button" className="inline-action" onClick={onRetry}>
-          Thu lai
+          Xac minh lai phien
         </button>
       </>
     )
@@ -1074,7 +1103,7 @@ function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: (
     <>
       <span>{session.message}</span>
       <button type="button" className="inline-action" onClick={onRetry}>
-        Kiem tra lai
+        Xac minh lai phien
       </button>
     </>
   )

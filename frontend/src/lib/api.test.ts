@@ -568,16 +568,19 @@ describe('request status, errors, and feedback API', () => {
   })
 
   it.each([
-    [400, 'chua hop le'],
-    [422, 'chua hop le'],
-    [401, 'Phien da het han'],
-    [403, 'CSRF'],
-    [429, 'Hang doi dang day'],
-    [503, 'fail closed'],
-  ])('maps HTTP %i into a user-facing message', async (status, expected) => {
-    const { ApiRequestError, userFacingError } = await import('./api')
-    const message = userFacingError(new ApiRequestError(status, 'kind', `${status}`))
+    [400, 'Noi dung chua the gui', true, false],
+    [422, 'Noi dung chua the gui', true, false],
+    [401, 'xac minh lai', true, true],
+    [403, 'xac minh lai', true, true],
+    [429, 'tiep nhan nhieu cau hoi', true, false],
+    [503, 'tam thoi chua the tra loi an toan', true, false],
+  ])('maps HTTP %i into a product recovery state', async (status, expected, preserveComposer, requiresSessionRecovery) => {
+    const { ApiRequestError, userFacingErrorState } = await import('./api')
+    const recovery = userFacingErrorState(new ApiRequestError(status, 'kind', `${status}`))
 
-    expect(message).toContain(expected)
+    expect(recovery.message).toContain(expected)
+    expect(recovery.preserveComposer).toBe(preserveComposer)
+    expect(recovery.requiresSessionRecovery).toBe(requiresSessionRecovery)
+    expect(recovery.message).not.toMatch(/CSRF|CORS|provider|fail closed/i)
   })
 })

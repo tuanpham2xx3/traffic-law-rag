@@ -83,6 +83,7 @@ export type ChatMessage = {
   stage?: RequestStage
   citations?: Citation[]
   clarification?: ClarificationPrompt
+  clarificationHandled?: boolean
   traceId?: string
   errorClass?: string
   feedbackState?: FeedbackState

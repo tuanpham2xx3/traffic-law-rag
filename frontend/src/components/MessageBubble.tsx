@@ -56,7 +56,8 @@ export function MessageBubble({
 }) {
   const assistant = message.role === 'assistant'
   const finalAnswer = assistant && message.stage === 'completed'
-  const clarification = assistant && message.stage === 'needs_clarification' ? message.clarification : null
+  const clarification =
+    assistant && message.stage === 'needs_clarification' && !message.clarificationHandled ? message.clarification : null
   const selectedCategories = message.feedbackCategories ?? []
 
   return (

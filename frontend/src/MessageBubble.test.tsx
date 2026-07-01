@@ -96,6 +96,25 @@ describe('MessageBubble', () => {
     expect(onClarification).toHaveBeenLastCalledWith('Bien so xe', 'answer')
   })
 
+  it('hides clarification actions while the submitted response is being handled', () => {
+    renderBubble({
+      id: 'message-1',
+      role: 'assistant',
+      content: 'Can bo sung thong tin nao?',
+      createdAt: Date.now(),
+      stage: 'needs_clarification',
+      clarificationHandled: true,
+      clarification: {
+        clarification_id: 'clarification-1',
+        question: 'Can bo sung thong tin nao?',
+        choices: [{ value: 'motorbike', label: 'Xe may' }],
+      },
+    })
+
+    expect(screen.queryByLabelText('Can lam ro cau hoi')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Xe may' })).toBeNull()
+  })
+
   it('renders completed citations and keeps feedback disabled without a backend message ID', async () => {
     const user = userEvent.setup()
     const onCitation = vi.fn()
