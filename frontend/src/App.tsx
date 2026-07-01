@@ -51,7 +51,7 @@ import { Composer } from './components/Composer'
 import { EmptyState } from './components/EmptyState'
 import { MessageBubble } from './components/MessageBubble'
 import { SourcePanel } from './components/SourcePanel'
-import { chatPath, parsePublicRoute, sourcePath, type PublicRoute } from './lib/routes'
+import { chatPath, homePath, parsePublicRoute, sourcePath, type PublicRoute } from './lib/routes'
 import type {
   AnswerPayload,
   ChatMessage,
@@ -117,9 +117,8 @@ function App() {
   useEffect(() => {
     if (!authReady) return
     if (!authenticated) {
-      const first = createConversation()
-      setConversations([first])
-      setActiveId(first.id)
+      setConversations([])
+      setActiveId('')
       return
     }
     void loadConversations().then((stored) => {
@@ -166,14 +165,22 @@ function App() {
   const sourceSelection = selectedCitation ?? routedCitationFallback[0] ?? null
 
   useEffect(() => {
-    if (window.location.pathname === '/') {
-      window.history.replaceState(null, '', chatPath())
-      setRoute(parsePublicRoute(chatPath()))
-    }
     const onPopState = () => setRoute(parsePublicRoute(window.location.pathname))
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
+
+  useEffect(() => {
+    if (!authReady) return
+    if (!authenticated && route.surface === 'chat') {
+      setOperationError('')
+      navigate(homePath(), { replace: true })
+      return
+    }
+    if (authenticated && (route.surface === 'home' || route.surface === 'login')) {
+      navigate(chatPath(), { replace: true })
+    }
+  }, [authReady, authenticated, route])
 
   useEffect(() => {
     timelineRef.current?.scrollTo({ top: timelineRef.current.scrollHeight, behavior: 'smooth' })
@@ -186,7 +193,7 @@ function App() {
       setOperationError(
         authenticated
           ? 'Khong tim thay hoi thoai nay trong lich su tai khoan.'
-          : 'Dang nhap bang Google de mo lich su hoi thoai nay. Chat hien tai van dung duoc trong phien tam thoi.',
+          : 'Dang nhap bang Google de vao chat va mo lich su hoi thoai nay.',
       )
       return
     }
@@ -259,14 +266,13 @@ function App() {
     }
     setSupabaseAccessToken(null)
     setAuthenticated(false)
-    const next = createConversation()
-    setConversations([next])
-    setActiveId(next.id)
+    setConversations([])
+    setActiveId('')
     setSearch('')
     setSelectedCitation(null)
     setRenamingId(null)
     setSidebarOpen(false)
-    navigate(chatPath(), { replace: true })
+    navigate(homePath(), { replace: true })
   }
 
   async function removeChat(id: string) {
@@ -623,8 +629,8 @@ function App() {
             historyMode={historyMode(session, authenticated)}
             authenticated={authenticated}
             authAvailable={authConfigured}
-            authEntryVisible={route.surface !== 'login'}
-            onLogin={() => navigate('/login')}
+            authEntryVisible={route.surface !== 'login' && route.surface !== 'home'}
+            onLogin={() => navigate(homePath())}
           />
         </aside>
 
@@ -651,9 +657,9 @@ function App() {
                 historyMode={historyMode(session, authenticated)}
                 authenticated={authenticated}
                 authAvailable={authConfigured}
-                authEntryVisible={route.surface !== 'login'}
+                authEntryVisible={route.surface !== 'login' && route.surface !== 'home'}
                 onLogin={() => {
-                  navigate('/login')
+                  navigate(homePath())
                   setSidebarOpen(false)
                 }}
               />
@@ -689,8 +695,8 @@ function App() {
                   Dang xuat
                 </button>
               ) : null}
-              {!authenticated && authConfigured ? (
-                <button type="button" className="sign-out-button" onClick={() => navigate('/login')}>
+              {!authenticated && authConfigured && route.surface !== 'home' && route.surface !== 'login' ? (
+                <button type="button" className="sign-out-button" onClick={() => navigate(homePath())}>
                   Dang nhap
                 </button>
               ) : null}
@@ -725,12 +731,12 @@ function App() {
           <div className="chat-grid" data-source-open={showSourcePanel}>
             <AssistantThreadRoot className="thread-panel">
               <div ref={timelineRef} className="timeline" aria-label="Noi dung hoi thoai">
-                {route.surface === 'login' ? (
+                {route.surface === 'home' || route.surface === 'login' ? (
                   <AuthSurface
                     configured={authConfigured}
                     authenticated={authenticated}
                     onGoogleLogin={signInWithGoogle}
-                    onBackToChat={() => navigate(chatPath())}
+                    onBackToHome={() => navigate(homePath())}
                   />
                 ) : route.surface === 'not_found' ? (
                   <RouteFallback path={route.path} onBackToChat={() => navigate(chatPath(), { replace: true })} />
@@ -842,7 +848,7 @@ function AuthHistoryPrompt() {
       <div>
         <p className="eyebrow">Lich su tai khoan</p>
         <h2 id="history-auth-title">Dang nhap de mo lich su</h2>
-        <p>Chat hien tai van tam thoi trong tab nay. Lich su theo tai khoan nam tren server.</p>
+        <p>Dang nhap de vao chat va tai lich su theo tai khoan tren server.</p>
       </div>
     </section>
   )
@@ -1003,9 +1009,9 @@ function SidebarContent({
             </button>
           </div>
         )) : (
-          <div className="ephemeral-history-note" aria-label="Chat tam thoi">
-            <strong>Chat tam thoi dang san sang</strong>
-            <span>{conversations[0]?.messages.length ?? 0} tin nhan trong tab nay</span>
+          <div className="ephemeral-history-note" aria-label="Chat bi khoa">
+            <strong>Chat dang khoa</strong>
+            <span>Dang nhap bang Google de bat dau hoi dap.</span>
           </div>
         )}
       </div>

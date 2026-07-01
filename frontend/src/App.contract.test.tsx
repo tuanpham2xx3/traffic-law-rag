@@ -6,8 +6,15 @@ import type { AnswerPayload, AskRequest, SessionState } from './types'
 const apiMocks = vi.hoisted(() => ({
   ask: vi.fn(),
   createSession: vi.fn(),
+  hasAuthenticatedUser: vi.fn(),
+  loadConversations: vi.fn(),
   resolveCitations: vi.fn(),
   subscribeToRequest: vi.fn(),
+}))
+
+const authMocks = vi.hoisted(() => ({
+  authConfigured: false,
+  currentAuthSession: vi.fn(),
 }))
 
 vi.mock('./lib/api', () => {
@@ -29,10 +36,10 @@ vi.mock('./lib/api', () => {
     ask: apiMocks.ask,
     createSession: apiMocks.createSession,
     deleteConversation: vi.fn(),
-    hasAuthenticatedUser: () => false,
+    hasAuthenticatedUser: apiMocks.hasAuthenticatedUser,
     isSessionExpired: () => false,
     loadConversationMessages: vi.fn(),
-    loadConversations: vi.fn(),
+    loadConversations: apiMocks.loadConversations,
     mergeCitationDetails: vi.fn((citations, details) =>
       citations.map((citation: { id: string }) => {
         const detail = details.find((item: { id: string }) => item.id === citation.id)
@@ -56,8 +63,10 @@ vi.mock('./lib/api', () => {
 })
 
 vi.mock('./lib/auth', () => ({
-  authConfigured: false,
-  currentAuthSession: vi.fn().mockResolvedValue(null),
+  get authConfigured() {
+    return authMocks.authConfigured
+  },
+  currentAuthSession: authMocks.currentAuthSession,
   onAuthSessionChange: vi.fn(() => () => undefined),
   signInWithGoogle: vi.fn(),
   signOut: vi.fn(),
@@ -83,6 +92,10 @@ const readySession: SessionState = {
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/')
+  apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+  apiMocks.loadConversations.mockResolvedValue([])
+  authMocks.authConfigured = false
+  authMocks.currentAuthSession.mockResolvedValue(null)
   Element.prototype.scrollTo = vi.fn()
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
     matches: false,
@@ -117,21 +130,23 @@ describe('App backend contract boundaries', () => {
     expect(screen.queryByText(/magic|phone|anonymous/i)).toBeNull()
   })
 
-  it('keeps chat visible and shows a controlled unavailable source for source deep links', async () => {
+  it('redirects source deep links home when the user is not authenticated', async () => {
     const App = (await import('./App')).default
     apiMocks.createSession.mockResolvedValue(readySession)
 
     window.history.replaceState(null, '', '/chat/conversation-1/sources/LAW-1%3A%3Achunk-1')
     render(<App />)
 
-    expect(await screen.findByLabelText('Nhap cau hoi')).toBeTruthy()
-    expect(screen.getByText(/Dang nhap bang Google de mo lich su hoi thoai nay/)).toBeTruthy()
-    expect(screen.getAllByText('LAW-1::chunk-1').length).toBeGreaterThan(0)
-    expect(screen.getByText(/Chua tai duoc chi tiet nguon/)).toBeTruthy()
+    await waitFor(() => expect(window.location.pathname).toBe('/'))
+    expect(await screen.findByRole('heading', { name: /Dang nhap bang Google/ })).toBeTruthy()
+    expect(screen.queryByLabelText('Nhap cau hoi')).toBeNull()
   })
 
   it('omits local thread IDs on the first ask, then uses the server conversation ID for follow-up asks', async () => {
     const App = (await import('./App')).default
+    authMocks.authConfigured = true
+    authMocks.currentAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
+    apiMocks.hasAuthenticatedUser.mockReturnValue(true)
     apiMocks.createSession.mockResolvedValue(readySession)
     apiMocks.resolveCitations.mockRejectedValue(new Error('citation resolve unavailable'))
     apiMocks.ask

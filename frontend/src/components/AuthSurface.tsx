@@ -4,12 +4,12 @@ export function AuthSurface({
   configured,
   authenticated,
   onGoogleLogin,
-  onBackToChat,
+  onBackToHome,
 }: {
   configured: boolean
   authenticated: boolean
   onGoogleLogin: () => Promise<void>
-  onBackToChat: () => void
+  onBackToHome: () => void
 }) {
   const [status, setStatus] = useState('')
 
@@ -18,7 +18,7 @@ export function AuthSurface({
       <p className="eyebrow">Tai khoan va lich su</p>
       <h2 id="auth-surface-title">Dang nhap bang Google de xem lich su server</h2>
       <p>
-        Chat cong khai van dung duoc trong phien hien tai. Dang nhap chi mo lich su hoi thoai theo tai khoan.
+        Dang nhap la bat buoc de vao chat, tai lich su hoi thoai va xem nguon da xac minh theo tai khoan.
       </p>
       {authenticated ? (
         <p className="auth-note" aria-live="polite">Ban da dang nhap.</p>
@@ -39,8 +39,8 @@ export function AuthSurface({
       <p className="auth-note" aria-live="polite">
         {status || 'Backend chi nhan Supabase Bearer access token, khong nhan Google token truc tiep.'}
       </p>
-      <button type="button" className="inline-action" onClick={onBackToChat}>
-        Quay lai chat
+      <button type="button" className="inline-action" onClick={onBackToHome}>
+        Ve trang chu
       </button>
     </section>
   )

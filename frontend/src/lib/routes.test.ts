@@ -10,7 +10,7 @@ import {
 
 describe('parsePublicRoute', () => {
   it.each([
-    ['/', { surface: 'chat' }],
+    ['/', { surface: 'home' }],
     ['/chat', { surface: 'chat' }],
     ['/chat/', { surface: 'chat' }],
     ['/chat?utm=ignored#top', { surface: 'chat' }],
@@ -64,7 +64,7 @@ describe('route builders', () => {
 
   it('round trips every supported route shape', () => {
     const routes: PublicRoute[] = [
-      { surface: 'chat' },
+    { surface: 'chat' },
       { surface: 'chat', conversationId: 'conversation:1' },
       { surface: 'chat', conversationId: 'conversation:1', citationId: 'LAW 1::dieu 6::0001' },
     ]

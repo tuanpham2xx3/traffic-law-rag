@@ -17,7 +17,7 @@ describe('AuthSurface', () => {
         configured={true}
         authenticated={false}
         onGoogleLogin={onGoogleLogin}
-        onBackToChat={vi.fn()}
+        onBackToHome={vi.fn()}
       />,
     )
 
@@ -36,7 +36,7 @@ describe('AuthSurface', () => {
         configured={false}
         authenticated={false}
         onGoogleLogin={vi.fn()}
-        onBackToChat={vi.fn()}
+        onBackToHome={vi.fn()}
       />,
     )
 

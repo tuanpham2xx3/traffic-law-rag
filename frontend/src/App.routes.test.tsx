@@ -155,7 +155,7 @@ describe('App route integration', () => {
     expect(screen.queryByText(/Chua tai duoc chi tiet nguon/)).toBeNull()
   })
 
-  it('keeps unauthenticated chat usable while simplifying history to a login entry point', async () => {
+  it('redirects unauthenticated home login entry without starting OAuth from the sidebar', async () => {
     apiMocks.hasAuthenticatedUser.mockReturnValue(false)
     authMocks.currentAuthSession.mockResolvedValue(null)
     const user = userEvent.setup()
@@ -163,20 +163,19 @@ describe('App route integration', () => {
     const App = (await import('./App')).default
     render(<App />)
 
-    expect(await screen.findByRole('textbox', { name: /Nhap cau hoi/ })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: /Dang nhap bang Google/ })).toBeTruthy()
     expect(apiMocks.loadConversations).not.toHaveBeenCalled()
     expect(screen.queryByPlaceholderText('Tim hoi thoai')).toBeNull()
-    expect(screen.getByText(/Chat hien tai van tam thoi trong tab nay/)).toBeTruthy()
+    expect(screen.queryByRole('textbox', { name: /Nhap cau hoi/ })).toBeNull()
     expect(screen.getByRole('button', { name: 'Dang nhap bang Google' })).toBeTruthy()
-    expect(screen.getByLabelText('Chat tam thoi')).toBeTruthy()
 
     await user.click(screen.getByRole('button', { name: 'Dang nhap bang Google' }))
-    expect(authMocks.signInWithGoogle).not.toHaveBeenCalled()
-    expect(window.location.pathname).toBe('/login')
+    expect(authMocks.signInWithGoogle).toHaveBeenCalledTimes(1)
+    expect(window.location.pathname).toBe('/')
     expect(screen.getAllByRole('button', { name: 'Dang nhap bang Google' })).toHaveLength(1)
   })
 
-  it('does not load server history for an unauthenticated direct conversation route', async () => {
+  it('redirects unauthenticated direct conversation routes home without loading history', async () => {
     apiMocks.hasAuthenticatedUser.mockReturnValue(false)
     authMocks.currentAuthSession.mockResolvedValue(null)
 
@@ -184,8 +183,9 @@ describe('App route integration', () => {
     const App = (await import('./App')).default
     render(<App />)
 
-    expect(await screen.findByRole('textbox', { name: /Nhap cau hoi/ })).toBeTruthy()
-    await waitFor(() => expect(screen.getByText(/Dang nhap bang Google de mo lich su hoi thoai nay/)).toBeTruthy())
+    await waitFor(() => expect(window.location.pathname).toBe('/'))
+    expect(await screen.findByRole('heading', { name: /Dang nhap bang Google/ })).toBeTruthy()
+    expect(screen.queryByRole('textbox', { name: /Nhap cau hoi/ })).toBeNull()
     expect(apiMocks.loadConversations).not.toHaveBeenCalled()
     expect(apiMocks.loadConversationMessages).not.toHaveBeenCalled()
   })
@@ -204,7 +204,7 @@ describe('App route integration', () => {
     expect(document.querySelector('input[type="password"]')).toBeNull()
   })
 
-  it('signs out by clearing authenticated history state and returning to /chat', async () => {
+  it('signs out by clearing authenticated history state and returning home', async () => {
     const user = userEvent.setup()
     const App = (await import('./App')).default
 
@@ -215,8 +215,8 @@ describe('App route integration', () => {
 
     await waitFor(() => expect(authMocks.signOut).toHaveBeenCalledTimes(1))
     expect(apiMocks.setSupabaseAccessToken).toHaveBeenLastCalledWith(null)
-    expect(window.location.pathname).toBe('/chat')
+    expect(window.location.pathname).toBe('/')
     expect(screen.queryByText('Loaded history')).toBeNull()
-    expect(screen.getByLabelText('Chat tam thoi')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /Dang nhap bang Google/ })).toBeTruthy()
   })
 })

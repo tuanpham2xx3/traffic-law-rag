@@ -73,11 +73,11 @@ shows it is needed.
 
 ### Public Routes
 
-- `/` redirects or aliases to `/chat`.
-- `/chat` renders the chat workspace with a new local empty conversation.
+- `/` renders the home auth gate.
+- `/chat` renders the chat workspace only after Google login.
 - `/chat/:conversationId` renders a specific authenticated conversation when
-  signed in. If unauthenticated, show the workspace plus a history login prompt
-  and keep the current ephemeral chat usable.
+  signed in. If unauthenticated, replace the route back to `/` and keep chat
+  unavailable.
 - `/chat/:conversationId/sources/:citationId` opens source inspection only when
   the conversation and final-answer citation are loaded. If not available, show
   a controlled unavailable state and keep chat visible.
@@ -117,10 +117,10 @@ Keep the current host split, but make the boundary explicit:
 - Sidebar should mean history. It should not carry product identity, auth,
   session, search, thread status, and notices with equal weight.
 - Unauthenticated state:
-  - user can use ephemeral chat when session is ready;
-  - sidebar is minimal or collapsed;
-  - history area says sign in with Google to see server-backed history;
-  - local fake thread labels must not imply authenticated history exists.
+  - user cannot enter chat, source detail, or history;
+  - router replaces protected chat/source routes with `/`;
+  - home says sign in with Google to use chat and see server-backed history;
+  - no local fake thread labels imply anonymous history exists.
 - Authenticated state:
   - sidebar shows server-backed conversations;
   - load/rename/delete failures appear visibly and do not silently diverge;
@@ -255,7 +255,7 @@ Acceptance:
 
 Progress:
 
-- [x] App route state now parses public routes, aliases `/` to `/chat`, and
+- [x] App route state now parses public routes, keeps `/` as home, and
       handles `popstate`.
 - [x] New chat, conversation select, server conversation ID transition, and
       citation select update the URL without exposing local `thread_*` IDs.
@@ -273,7 +273,7 @@ Dev checklist:
 
 - [x] Create `/login` surface with one primary Google action.
 - [x] Keep sidebar auth prompt as a lightweight entry point to `/login`.
-- [x] Keep unauthenticated ephemeral chat usable.
+- [x] Block unauthenticated chat and redirect protected chat/source routes home.
 - [x] Hide or simplify history search/list when unauthenticated.
 - [x] Load server-backed conversations only after authenticated session exists.
 - [x] Preserve sign-out behavior and clear authenticated history state.
@@ -290,19 +290,18 @@ Tests:
 
 Acceptance:
 
-- Users understand that login unlocks server-backed history, not the ability to
-  ask a public legal question.
+- Users understand that Google login is required before entering chat, viewing
+  server-backed history, or opening source deep links.
 
 Progress:
 
-- [x] Sidebar unauthenticated state now shows only new chat, a compact history
-      login entry point, and current ephemeral chat status.
+- [x] Sidebar unauthenticated state no longer exposes chat history controls.
 - [x] Sidebar login entry navigates to `/login`; OAuth starts only from the
       account surface.
 - [x] `/login` hides duplicate sidebar Google actions and keeps credential
       controls absent.
 - [x] Sign-out clears Supabase token, authenticated history, selected source,
-      search, rename state, and returns to `/chat` with a local conversation.
+      search, rename state, and returns to `/`.
 
 ### Phase 4: Source Inspection IA
 
@@ -422,7 +421,7 @@ Manual/browser QA:
 - [ ] `/login` shows Google-only auth.
 - [ ] `/chat` direct load works.
 - [ ] `/chat/:conversationId` handles authenticated load and unauthenticated
-      fallback.
+      redirect home.
 - [ ] Source detail route/drawer works and failure is controlled.
 - [ ] Clarification flow works across choice/free text/unknown/cancel/new
       question.
@@ -446,7 +445,7 @@ Manual/browser QA:
 
 - [ ] Product route model exists for chat, login, and source inspection.
 - [ ] Auth is clearly a Google-only history/account flow.
-- [ ] Chat remains usable before login when anonymous session is ready.
+- [ ] Chat is blocked before login and protected routes redirect home.
 - [ ] Source panel is contextual and does not occupy desktop space before
       final-answer citations.
 - [ ] Backend payload invariants are covered by tests.
