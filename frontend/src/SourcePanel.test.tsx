@@ -30,7 +30,8 @@ describe('SourcePanel', () => {
     expect(screen.getByText('36/2024/QH15')).toBeTruthy()
     expect(screen.getByText('Dieu 6 khoan 5 diem d')).toBeTruthy()
     expect(screen.getByText('Nguyen van quy dinh public ve trat tu an toan giao thong.')).toBeTruthy()
-    expect(screen.getByText(/Corpus corpus-v1-local-20260628/)).toBeTruthy()
+    expect(document.body.textContent).not.toContain('corpus-v1-local-20260628')
+    expect(document.body.textContent).not.toContain('sha256:')
     await waitFor(() => expect(document.activeElement?.className).toContain('source-detail'))
   })
 
@@ -43,7 +44,10 @@ describe('SourcePanel', () => {
         fullText: '<img src=x onerror=alert(1)>Noi dung dang text',
         sourceUnavailable: true,
         source_md: 'C:\\private\\source.md',
-      } as Citation & { source_md: string },
+        source_url: 'file:///C:/private/source.pdf',
+        raw_path: '/var/private/source.pdf',
+        provider_payload: '{"secret":"raw"}',
+      } as Citation & { source_md: string; source_url: string; raw_path: string; provider_payload: string },
     ]
 
     const { container } = render(<SourcePanel citations={citations} selected={citations[0]} onSelect={vi.fn()} />)
@@ -55,7 +59,12 @@ describe('SourcePanel', () => {
     expect(container.innerHTML).toContain('&lt;strong&gt;Khong render HTML&lt;/strong&gt;')
     expect(container.innerHTML).not.toContain('<img src=x')
     expect(container.textContent).not.toContain('source_md')
+    expect(container.textContent).not.toContain('source_url')
+    expect(container.textContent).not.toContain('raw_path')
+    expect(container.textContent).not.toContain('provider_payload')
     expect(container.textContent).not.toContain('C:\\')
+    expect(container.textContent).not.toContain('file:///')
     expect(container.textContent).not.toContain('/var/')
+    expect(container.textContent).not.toContain('raw')
   })
 })

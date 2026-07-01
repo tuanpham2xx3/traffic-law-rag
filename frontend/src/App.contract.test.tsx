@@ -176,7 +176,7 @@ describe('App backend contract boundaries', () => {
       },
     )
 
-    render(<App />)
+    const { container } = render(<App />)
 
     await screen.findByLabelText('Nhap cau hoi')
     await userEvent.type(screen.getByLabelText('Nhap cau hoi'), 'Cau hoi dau tien')
@@ -184,6 +184,15 @@ describe('App backend contract boundaries', () => {
 
     await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(1))
     expect((apiMocks.ask.mock.calls[0][1] as AskRequest).conversationId).toBeUndefined()
+    expect(screen.getByText('Cau tra loi da xac minh.')).toBeTruthy()
+    expect(screen.getByRole('button', { name: /\[1\] LAW-1::chunk-1/ })).toBeTruthy()
+    expect(container.querySelector('.chat-grid')?.getAttribute('data-source-open')).toBe('false')
+
+    await userEvent.click(screen.getByRole('button', { name: /\[1\] LAW-1::chunk-1/ }))
+
+    await waitFor(() => expect(container.querySelector('.chat-grid')?.getAttribute('data-source-open')).toBe('true'))
+    expect(window.location.pathname).toBe('/chat/conversation-1/sources/LAW-1%3A%3Achunk-1')
+    await waitFor(() => expect(screen.getByText(/Chua tai duoc chi tiet nguon/)).toBeTruthy())
     expect(screen.getByText('Cau tra loi da xac minh.')).toBeTruthy()
     expect(screen.getByRole('button', { name: /\[1\] LAW-1::chunk-1/ })).toBeTruthy()
 

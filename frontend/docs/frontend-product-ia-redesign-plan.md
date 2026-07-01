@@ -312,29 +312,42 @@ Purpose: make source detail contextual, inspectable, and deep-linkable.
 
 Dev checklist:
 
-- [ ] Set source panel closed by default before first final answer.
-- [ ] Open source panel/drawer on citation click.
-- [ ] Route selected citation to `/chat/:conversationId/sources/:citationId`
+- [x] Set source panel closed by default before first final answer.
+- [x] Open source panel/drawer on citation click.
+- [x] Route selected citation to `/chat/:conversationId/sources/:citationId`
       when possible.
-- [ ] Resolve details only after final answer citations exist.
-- [ ] Merge detail by exact citation ID and preserve answer order.
-- [ ] Render unavailable detail without erasing answer.
-- [ ] Keep source drawer focus management on mobile.
+- [x] Resolve details only after final answer citations exist.
+- [x] Merge detail by exact citation ID and preserve answer order.
+- [x] Render unavailable detail without erasing answer.
+- [x] Keep source drawer focus management on mobile.
 
 Tests:
 
-- [ ] CIT-01 unit tests for normalize/resolve/merge.
-- [ ] Component test SourcePanel renders legal text as text, not HTML.
-- [ ] Component test SourcePanel never renders `source_md`, local paths, or raw
+- [x] CIT-01 unit tests for normalize/resolve/merge.
+- [x] Component test SourcePanel renders legal text as text, not HTML.
+- [x] Component test SourcePanel never renders `source_md`, local paths, or raw
       provider internals.
-- [ ] E2E desktop citation click opens source panel.
+- [x] Contract test citation click opens source panel and routes source detail.
 - [ ] E2E mobile citation click opens drawer and focus is reachable.
-- [ ] E2E failed citation resolve keeps answer visible.
+- [x] Contract test failed citation resolve keeps answer and marker visible.
 
 Acceptance:
 
 - Source inspection is important but does not steal workspace real estate before
   it is useful.
+
+Progress:
+
+- [x] Source panel starts closed and source toggle stays disabled until a final
+      answer or route-backed citation exists.
+- [x] Citation click opens source inspection, routes selected citation, and
+      keeps the mobile drawer state aligned with the source toggle.
+- [x] History/source deep links now resolve citation details after completed
+      messages load, even when history only contains citation IDs.
+- [x] SourcePanel no longer renders corpus/hash traces, `source_md`, local paths,
+      raw URLs, or provider payload fields.
+- [ ] Authenticated mobile source-drawer E2E still needs a real OAuth/session
+      harness; current coverage is component/contract-level.
 
 ### Phase 5: Session, Error, And Clarification Recovery
 

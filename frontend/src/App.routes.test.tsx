@@ -8,6 +8,8 @@ const apiMocks = vi.hoisted(() => ({
   hasAuthenticatedUser: vi.fn(),
   loadConversationMessages: vi.fn(),
   loadConversations: vi.fn(),
+  mergeCitationDetails: vi.fn(),
+  resolveCitations: vi.fn(),
   setSupabaseAccessToken: vi.fn(),
 }))
 
@@ -35,11 +37,11 @@ vi.mock('./lib/api', () => ({
   isSessionExpired: () => false,
   loadConversationMessages: apiMocks.loadConversationMessages,
   loadConversations: apiMocks.loadConversations,
-  mergeCitationDetails: vi.fn(),
+  mergeCitationDetails: apiMocks.mergeCitationDetails,
   normalizeCitations: vi.fn(),
   pollRequestStatus: vi.fn(),
   renameConversation: vi.fn(),
-  resolveCitations: vi.fn(),
+  resolveCitations: apiMocks.resolveCitations,
   setSupabaseAccessToken: apiMocks.setSupabaseAccessToken,
   submitFeedback: vi.fn(),
   subscribeToRequest: vi.fn(),
@@ -96,6 +98,13 @@ beforeEach(() => {
   apiMocks.createSession.mockResolvedValue(readySession)
   apiMocks.hasAuthenticatedUser.mockReturnValue(true)
   apiMocks.loadConversations.mockResolvedValue([serverConversation])
+  apiMocks.mergeCitationDetails.mockImplementation((citations, details) =>
+    citations.map((citation: { id: string }) => {
+      const detail = details.find((item: { id: string }) => item.id === citation.id)
+      return detail ? { ...citation, ...detail, sourceUnavailable: false } : { ...citation, sourceUnavailable: true }
+    }),
+  )
+  apiMocks.resolveCitations.mockResolvedValue([])
   authMocks.currentAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
   authMocks.onAuthSessionChange.mockReturnValue(() => undefined)
   authMocks.signInWithGoogle.mockResolvedValue(undefined)
@@ -141,18 +150,51 @@ describe('App route integration', () => {
         content: 'Loaded answer with source',
         createdAt: 4,
         stage: 'completed',
-        citations: [{ id: 'LAW-1::chunk-1', title: 'Loaded source', provision: 'Dieu 1' }],
+        citations: [{ id: 'LAW-1::chunk-1', title: 'Loaded source', provision: 'Dieu 1', fullText: 'Loaded source text' }],
       },
     ]
     apiMocks.loadConversationMessages.mockResolvedValue(messages)
 
     window.history.replaceState(null, '', '/chat/conversation-1/sources/LAW-1%3A%3Achunk-1')
     const App = (await import('./App')).default
-    render(<App />)
+    const { container } = render(<App />)
 
     await waitFor(() => expect(apiMocks.loadConversationMessages).toHaveBeenCalledWith('conversation-1'))
     expect(await screen.findByRole('heading', { name: 'Loaded source' })).toBeTruthy()
     expect(screen.queryByText(/Chua tai duoc chi tiet nguon/)).toBeNull()
+    expect(container.querySelector('.chat-grid')?.getAttribute('data-source-open')).toBe('true')
+  })
+
+  it('resolves source details after a history deep link loads citation IDs only', async () => {
+    const messages: ChatMessage[] = [
+      {
+        id: 'assistant-message-1',
+        backendMessageId: 'assistant-message-1',
+        role: 'assistant',
+        content: 'Loaded answer with unresolved source',
+        createdAt: 4,
+        stage: 'completed',
+        citations: [{ id: 'chunk-1', provision: 'chunk-1' }],
+      },
+    ]
+    apiMocks.loadConversationMessages.mockResolvedValue(messages)
+    apiMocks.resolveCitations.mockResolvedValue([
+      {
+        id: 'chunk-1',
+        title: 'Resolved legal source',
+        provision: 'Dieu 9',
+        fullText: 'Noi dung phap ly da resolve.',
+      },
+    ])
+
+    window.history.replaceState(null, '', '/chat/conversation-1/sources/chunk-1')
+    const App = (await import('./App')).default
+    render(<App />)
+
+    await waitFor(() => expect(apiMocks.loadConversationMessages).toHaveBeenCalledWith('conversation-1'))
+    await waitFor(() => expect(apiMocks.resolveCitations).toHaveBeenCalledWith(['chunk-1']))
+    expect(await screen.findByRole('heading', { name: 'Resolved legal source' })).toBeTruthy()
+    expect(screen.getByText('Noi dung phap ly da resolve.')).toBeTruthy()
   })
 
   it('redirects unauthenticated home login entry without starting OAuth from the sidebar', async () => {

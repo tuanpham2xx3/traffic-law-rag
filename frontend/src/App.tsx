@@ -92,7 +92,7 @@ function App() {
   const [search, setSearch] = useState('')
   const [selectedCitation, setSelectedCitation] = useState<Citation | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [sourceOpen, setSourceOpen] = useState(true)
+  const [sourceOpen, setSourceOpen] = useState(false)
   const [sourceDrawerOpen, setSourceDrawerOpen] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [composer, setComposer] = useState('')
@@ -219,6 +219,31 @@ function App() {
     else setSelectedCitation(null)
     if (window.matchMedia('(max-width: 1050px)').matches) setSourceDrawerOpen(true)
   }, [route, activeCitations])
+
+  useEffect(() => {
+    if (!active || !latestAssistant || latestAssistant.stage !== 'completed') return
+    const citations = latestAssistant.citations ?? []
+    const shouldResolve = citations.some((citation) => !citation.sourceUnavailable && !hasSourceDetail(citation))
+    if (!shouldResolve) return
+
+    void resolveCitations(citations.map((citation) => citation.id))
+      .then((details) => {
+        const enriched = mergeCitationDetails(citations, details)
+        updateAssistant(active.id, latestAssistant.id, { citations: enriched })
+        setSelectedCitation((current) => {
+          if (!current) return current
+          return enriched.find((citation) => citation.id === current.id) ?? current
+        })
+      })
+      .catch(() => {
+        const unavailable = citations.map((citation) => ({ ...citation, sourceUnavailable: true }))
+        updateAssistant(active.id, latestAssistant.id, { citations: unavailable })
+        setSelectedCitation((current) => {
+          if (!current) return current
+          return unavailable.find((citation) => citation.id === current.id) ?? current
+        })
+      })
+  }, [active, latestAssistant, activeCitations])
 
   function navigate(path: string, options: { replace?: boolean } = {}) {
     if (window.location.pathname === path) {
@@ -360,6 +385,8 @@ function App() {
     setIsSending(true)
     setComposer('')
     setSelectedCitation(null)
+    setSourceOpen(false)
+    setSourceDrawerOpen(false)
     if (clarification?.sourceMessageId) {
       updateAssistant(active.id, clarification.sourceMessageId, { feedbackDetailOpen: false })
     }
@@ -485,25 +512,6 @@ function App() {
       cacheHit: Boolean(payload.meta?.cache_hit),
     })
     setSelectedCitation(payload.status === 'completed' ? citations[0] ?? null : null)
-    if (!failed && !refused && citations.length > 0) {
-      void resolveCitations(citations.map((citation) => citation.id))
-        .then((details) => {
-          const enriched = mergeCitationDetails(citations, details)
-          updateAssistant(conversationId, id, { citations: enriched })
-          setSelectedCitation((current) => {
-            if (!current) return enriched[0] ?? null
-            return enriched.find((citation) => citation.id === current.id) ?? current
-          })
-        })
-        .catch(() => {
-          const unavailable = citations.map((citation) => ({ ...citation, sourceUnavailable: true }))
-          updateAssistant(conversationId, id, { citations: unavailable })
-          setSelectedCitation((current) => {
-            if (!current) return unavailable[0] ?? null
-            return unavailable.find((citation) => citation.id === current.id) ?? current
-          })
-        })
-    }
     requestInFlight.current = false
     setIsSending(false)
   }
@@ -607,7 +615,8 @@ function App() {
   const ready = session.status === 'ready'
   const canSend = ready && composer.trim().length > 0 && !isSending
   const showChatRoute = route.surface === 'chat'
-  const showSourcePanel = showChatRoute && sourceOpen
+  const sourceAvailable = sourceCitations.length > 0
+  const showSourcePanel = showChatRoute && sourceOpen && sourceAvailable
 
   if (!authReady) return <div className="session-band">Dang kiem tra dang nhap...</div>
 
@@ -704,10 +713,15 @@ function App() {
                 <Menu size={18} />
               </IconButton>
               <IconButton
-                label={sourceOpen ? 'An nguon' : 'Mo nguon'}
+                label={sourceAvailable ? (sourceOpen ? 'An nguon' : 'Mo nguon') : 'Chua co nguon'}
+                disabled={!sourceAvailable}
                 onClick={() => {
-                  setSourceOpen((value) => !value)
-                  if (window.matchMedia('(max-width: 1050px)').matches) setSourceDrawerOpen(true)
+                  const mobile = window.matchMedia('(max-width: 1050px)').matches
+                  setSourceOpen((value) => {
+                    const next = !value
+                    if (mobile) setSourceDrawerOpen(next)
+                    return next
+                  })
                 }}
               >
                 <PanelRightOpen size={18} />
@@ -897,6 +911,17 @@ function TurnstileChallenge({ session, onToken }: { session: SessionState; onTok
 
 function turnstileApi(): TurnstileApi | undefined {
   return (window as unknown as { turnstile?: TurnstileApi }).turnstile
+}
+
+function hasSourceDetail(citation: Citation): boolean {
+  return Boolean(
+    citation.fullText ||
+      citation.text ||
+      citation.excerpt ||
+      citation.officialSymbol ||
+      citation.effectiveDate ||
+      (citation.headingChain && citation.headingChain.length > 0),
+  )
 }
 
 function historyMode(session: SessionState, authenticated: boolean): string {

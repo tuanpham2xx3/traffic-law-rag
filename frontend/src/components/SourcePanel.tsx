@@ -73,12 +73,6 @@ export function SourcePanel({
               {active.fullText ?? active.text ?? active.excerpt ? (
                 <pre className="source-full-text">{active.fullText ?? active.text ?? active.excerpt}</pre>
               ) : null}
-              {active.contentHash || active.corpusVersion ? (
-                <small className="trace">
-                  {active.corpusVersion ? `Corpus ${active.corpusVersion}` : ''}
-                  {active.contentHash ? ` - ${active.contentHash.slice(0, 18)}...` : ''}
-                </small>
-              ) : null}
             </div>
           ) : null}
         </>
