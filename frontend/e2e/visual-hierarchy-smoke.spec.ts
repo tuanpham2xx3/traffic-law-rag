@@ -21,8 +21,8 @@ for (const viewport of viewports) {
 
     await expect(page.locator('.home-page')).toBeVisible()
     await expect(page.locator('.workspace')).toHaveCount(0)
-    await expect(page.getByRole('textbox', { name: /Nhap cau hoi/ })).toHaveCount(0)
-    await expect(page.getByRole('heading', { name: /Dang nhap bang Google/ })).toBeVisible()
+    await expect(page.getByRole('textbox', { name: /Nhập câu hỏi/ })).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: /Đăng nhập bằng Google/ })).toBeVisible()
     await expect(page.getByText(/Trace |State |Session \+ CSRF|API/i)).toHaveCount(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 

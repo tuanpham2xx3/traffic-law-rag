@@ -26,7 +26,7 @@ export function Composer({
       }}
     >
       <label htmlFor="composer" className="sr-only">
-        Nhap cau hoi
+        Nhập câu hỏi
       </label>
       <textarea
         id="composer"
@@ -38,19 +38,19 @@ export function Composer({
             onSubmit()
           }
         }}
-        placeholder="Dat cau hoi ve luat giao thong, muc phat, hieu luc van ban..."
+        placeholder="Đặt câu hỏi về luật giao thông, mức phạt, hiệu lực văn bản..."
         rows={1}
         disabled={!ready}
       />
       {isSending ? (
         <button type="button" className="send-button secondary" onClick={onStop}>
           <Square size={16} />
-          <span>Dung</span>
+          <span>Dừng</span>
         </button>
       ) : (
         <button type="submit" className="send-button" disabled={!canSend}>
           <Send size={16} />
-          <span>Gui</span>
+          <span>Gửi</span>
         </button>
       )}
     </form>

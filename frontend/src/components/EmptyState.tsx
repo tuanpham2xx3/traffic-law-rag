@@ -1,16 +1,16 @@
 const SAMPLE_QUESTIONS = [
-  'Xe may khong doi mu bao hiem bi xu phat the nao?',
-  'Quy dinh ve diem giay phep lai xe co hieu luc tu ngay nao?',
-  'Vuot den do bi phat bao nhieu tien?',
+  'Xe máy không đội mũ bảo hiểm bị xử phạt thế nào?',
+  'Quy định về điểm giấy phép lái xe có hiệu lực từ ngày nào?',
+  'Vượt đèn đỏ bị phạt bao nhiêu tiền?',
 ]
 
 export function EmptyState({ onPick }: { onPick: (text: string) => void | Promise<void> }) {
   return (
     <div className="empty-state">
-      <p className="eyebrow">Hoi dap phap ly giao thong</p>
-      <h2>Ban can tra cuu quy dinh nao?</h2>
+      <p className="eyebrow">Hỏi đáp pháp lý giao thông</p>
+      <h2>Bạn cần tra cứu quy định nào?</h2>
       <p>
-        Dat cau hoi cu the. Moi cau tra loi deu kem nguon de ban doi chieu.
+        Đặt câu hỏi cụ thể. Mỗi câu trả lời đều kèm nguồn để bạn đối chiếu.
       </p>
       <div className="sample-grid">
         {SAMPLE_QUESTIONS.map((sample) => (

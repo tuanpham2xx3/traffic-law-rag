@@ -15,6 +15,6 @@ describe('conversationIdForAsk', () => {
 
 describe('titleFromQuestion', () => {
   it('keeps new empty chats local and untitled until a user question exists', () => {
-    expect(titleFromQuestion('   ')).toBe('Cuoc tro chuyen moi')
+    expect(titleFromQuestion('   ')).toBe('Cuộc trò chuyện mới')
   })
 })

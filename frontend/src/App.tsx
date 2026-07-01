@@ -77,7 +77,7 @@ function createConversation(): Conversation {
   const now = Date.now()
   return {
     id: makeId('thread'),
-    title: 'Cuoc tro chuyen moi',
+    title: 'Cuộc trò chuyện mới',
     createdAt: now,
     updatedAt: now,
     messages: [],
@@ -154,7 +154,7 @@ function App() {
       .catch((error) => {
         if (cancelled) return
         const recovery = userFacingErrorState(error)
-        setOperationError(`Chua tai duoc lich su hoi thoai: ${recovery.message}`)
+        setOperationError(`Chưa tải được lịch sử hội thoại: ${recovery.message}`)
         if (recovery.requiresSessionRecovery) setSession({ status: 'missing', message: recovery.message })
       })
     return () => {
@@ -168,7 +168,7 @@ function App() {
     const timer = window.setTimeout(() => {
       setSession({
         status: 'missing',
-        message: 'Phien bao mat da het han. Xac minh lai truoc khi dang nhap hoac gui cau hoi.',
+        message: 'Phiên bảo mật đã hết hạn. Xác minh lại trước khi đăng nhập hoặc gửi câu hỏi.',
       })
     }, delay)
     return () => window.clearTimeout(timer)
@@ -222,7 +222,7 @@ function App() {
       navigate(chatPath(), { replace: true })
       return
     }
-    if (authenticated && (route.surface === 'home' || route.surface === 'login')) {
+    if (!DEV_AUTH_BYPASS && authenticated && (route.surface === 'home' || route.surface === 'login')) {
       navigate(chatPath(), { replace: true })
     }
   }, [authReady, authenticated, route])
@@ -237,8 +237,8 @@ function App() {
     if (!routed) {
       setOperationError(
         authenticated
-          ? 'Khong tim thay hoi thoai nay trong lich su tai khoan.'
-          : 'Dang nhap bang Google de vao chat va mo lich su hoi thoai nay.',
+          ? 'Không tìm thấy hội thoại này trong lịch sử tài khoản.'
+          : 'Đăng nhập bằng Google để vào chat và mở lịch sử hội thoại này.',
       )
       return
     }
@@ -252,7 +252,7 @@ function App() {
         )
       })
       .catch((error) => {
-        setOperationError(`Chua tai duoc lich su hoi thoai: ${userFacingError(error)}`)
+        setOperationError(`Chưa tải được lịch sử hội thoại: ${userFacingError(error)}`)
       })
   }, [route, conversations, activeId, authenticated])
 
@@ -331,7 +331,7 @@ function App() {
     try {
       await signOut()
     } catch (error) {
-      setOperationError(`Chua dang xuat duoc: ${userFacingError(error)}`)
+      setOperationError(`Chưa đăng xuất được: ${userFacingError(error)}`)
       return
     }
     activeRequestCleanup.current?.()
@@ -354,7 +354,7 @@ function App() {
     setOperationError('')
     const serverBacked = !isLocalConversationId(id)
     if (serverBacked && session.status !== 'ready') {
-      setOperationError('Can xac minh lai phien bao mat truoc khi xoa hoi thoai.')
+      setOperationError('Cần xác minh lại phiên bảo mật trước khi xóa hội thoại.')
       return
     }
     try {
@@ -362,7 +362,7 @@ function App() {
         await deleteConversation(id, session.csrfToken)
       }
     } catch (error) {
-      setOperationError(`Chua xoa duoc hoi thoai: ${userFacingError(error)}`)
+      setOperationError(`Chưa xóa được hội thoại: ${userFacingError(error)}`)
       return
     }
     const remaining = conversations.filter((item) => item.id !== id)
@@ -386,7 +386,7 @@ function App() {
     setOperationError('')
     const serverBacked = !isLocalConversationId(id)
     if (serverBacked && session.status !== 'ready') {
-      setOperationError('Can xac minh lai phien bao mat truoc khi doi ten hoi thoai.')
+      setOperationError('Cần xác minh lại phiên bảo mật trước khi đổi tên hội thoại.')
       return
     }
     try {
@@ -400,7 +400,7 @@ function App() {
       }))
       setRenamingId(null)
     } catch (error) {
-      setOperationError(`Chua doi ten duoc hoi thoai: ${userFacingError(error)}`)
+      setOperationError(`Chưa đổi tên được hội thoại: ${userFacingError(error)}`)
     }
   }
 
@@ -415,7 +415,7 @@ function App() {
       if (revision !== authRevisionRef.current) return
       updateConversation(id, (conversation) => ({ ...conversation, messages }))
     } catch (error) {
-      setOperationError(`Chua tai duoc lich su hoi thoai: ${userFacingError(error)}`)
+      setOperationError(`Chưa tải được lịch sử hội thoại: ${userFacingError(error)}`)
     }
   }
 
@@ -442,7 +442,7 @@ function App() {
       setComposer(message)
       setSession({
         status: 'missing',
-        message: 'Phien da het han. Xac minh lai phien bao mat roi gui lai cau hoi.',
+        message: 'Phiên đã hết hạn. Xác minh lại phiên bảo mật rồi gửi lại câu hỏi.',
       })
       return
     }
@@ -512,7 +512,7 @@ function App() {
         if (pollingStarted) return
         pollingStarted = true
         updateAssistant(resolvedConversationId, assistantMessage.id, {
-          errorClass: 'Ket noi truc tiep bi gian doan. Dang tiep tuc cho ket qua.',
+          errorClass: 'Kết nối trực tiếp bị gián đoạn. Đang tiếp tục chờ kết quả.',
         })
         void pollRequestStatus(accepted.requestId, {
           onStage: (stage) => updateAssistant(resolvedConversationId, assistantMessage.id, { stage }),
@@ -536,7 +536,7 @@ function App() {
         })
       } catch (error) {
         cleanup = () => undefined
-        startPolling(error instanceof Error ? error.message : 'Khong mo duoc ket noi truc tiep.')
+        startPolling(error instanceof Error ? error.message : 'Không mở được kết nối trực tiếp.')
       }
       const target = activeRequestTarget.current
       if (target?.conversationId === resolvedConversationId && target.messageId === assistantMessage.id) {
@@ -598,7 +598,7 @@ function App() {
 
   function completeAssistant(conversationId: string, id: string, payload: AnswerPayload) {
     if (payload.status === 'needs_clarification' && !payload.clarification) {
-      failAssistant(conversationId, id, 'Backend yeu cau lam ro nhung thieu noi dung cau hoi. Vui long thu lai.')
+      failAssistant(conversationId, id, 'Hệ thống yêu cầu làm rõ nhưng thiếu nội dung câu hỏi. Vui lòng thử lại.')
       return
     }
     if (payload.status === 'needs_clarification' && payload.clarification) {
@@ -656,7 +656,7 @@ function App() {
     setIsSending(false)
     if (target) {
       updateAssistant(target.conversationId, target.messageId, {
-        content: 'Da dung cho ket qua tren thiet bi nay.',
+        content: 'Đã dừng chờ kết quả trên thiết bị này.',
         stage: 'failed',
         errorClass: 'local subscription cancelled',
       })
@@ -745,7 +745,7 @@ function App() {
   const sourceAvailable = sourceCitations.length > 0
   const showSourcePanel = showChatRoute && sourceOpen && sourceAvailable
 
-  if (!authReady) return <div className="session-band">Dang kiem tra dang nhap...</div>
+  if (!authReady) return <div className="session-band">Đang kiểm tra đăng nhập...</div>
   if (route.surface === 'home' || route.surface === 'login') {
     return (
       <AuthSurface
@@ -774,7 +774,7 @@ function App() {
   return (
     <Tooltip.Provider delayDuration={160}>
       <div className="app-shell">
-        <aside className="sidebar desktop-sidebar" aria-label="Danh sach hoi thoai">
+        <aside className="sidebar desktop-sidebar" aria-label="Danh sách hội thoại">
           <SidebarContent
             conversations={filtered}
             activeId={activeId}
@@ -797,9 +797,9 @@ function App() {
         <Dialog.Root open={sidebarOpen} onOpenChange={setSidebarOpen}>
           <Dialog.Portal>
             <Dialog.Overlay className="drawer-overlay" />
-            <Dialog.Content className="mobile-drawer" aria-label="Danh sach hoi thoai">
-              <Dialog.Title className="sr-only">Danh sach hoi thoai</Dialog.Title>
-              <Dialog.Description className="sr-only">Tim, doi ten, xoa hoac chon hoi thoai hien co.</Dialog.Description>
+            <Dialog.Content className="mobile-drawer" aria-label="Danh sách hội thoại">
+              <Dialog.Title className="sr-only">Danh sách hội thoại</Dialog.Title>
+              <Dialog.Description className="sr-only">Tìm, đổi tên, xóa hoặc chọn hội thoại hiện có.</Dialog.Description>
               <SidebarContent
                 conversations={filtered}
                 activeId={activeId}
@@ -840,26 +840,26 @@ function App() {
             <div className="top-identity">
               <div className="brand-mark compact">GT</div>
               <div>
-                <strong>Giao thong RAG</strong>
-                <span>Hoi dap phap ly co nguon</span>
+                <strong>Giao thông RAG</strong>
+                <span>Hỏi đáp pháp lý có nguồn</span>
               </div>
             </div>
             <div className="top-actions">
               {authenticated ? (
                 <button type="button" className="sign-out-button" onClick={() => void handleSignOut()}>
-                  Dang xuat
+                  Đăng xuất
                 </button>
               ) : null}
               {!authenticated && authConfigured ? (
                 <button type="button" className="sign-out-button" onClick={() => navigate(homePath())}>
-                  Dang nhap
+                  Đăng nhập
                 </button>
               ) : null}
-              <IconButton label="Mo danh sach" onClick={() => setSidebarOpen(true)} className="mobile-only">
+              <IconButton label="Mở danh sách" onClick={() => setSidebarOpen(true)} className="mobile-only">
                 <Menu size={18} />
               </IconButton>
               <IconButton
-                label={sourceAvailable ? (sourceOpen ? 'An nguon' : 'Mo nguon') : 'Chua co nguon'}
+                label={sourceAvailable ? (sourceOpen ? 'Ẩn nguồn' : 'Mở nguồn') : 'Chưa có nguồn'}
                 className={sourceAvailable ? 'source-action' : ''}
                 disabled={!sourceAvailable}
                 onClick={() => {
@@ -896,7 +896,7 @@ function App() {
 
           <div className="chat-grid" data-source-open={showSourcePanel}>
             <AssistantThreadRoot className="thread-panel">
-              <div ref={timelineRef} className="timeline" aria-label="Noi dung hoi thoai">
+              <div ref={timelineRef} className="timeline" aria-label="Nội dung hội thoại">
                 {route.surface === 'not_found' ? (
                   <RouteFallback path={route.path} onBackToChat={() => navigate(chatPath(), { replace: true })} />
                 ) : (active?.messages.length ?? 0) === 0 ? (
@@ -931,13 +931,13 @@ function App() {
                     onStop={stopRequest}
                   />
                   <p className="disclaimer">
-                    Thong tin chi de tham khao. Luon doi chieu van ban chinh thuc va ngay hieu luc truoc khi ap dung.
+                    Thông tin chỉ để tham khảo. Luôn đối chiếu văn bản chính thức và ngày hiệu lực trước khi áp dụng.
                   </p>
                 </>
               ) : null}
             </AssistantThreadRoot>
 
-            <aside className="source-panel" data-open={sourceOpen} aria-label="Nguon va trich dan">
+            <aside className="source-panel" data-open={sourceOpen} aria-label="Nguồn và trích dẫn">
               <SourcePanel citations={sourceCitations} selected={sourceSelection} onSelect={selectCitation} />
             </aside>
           </div>
@@ -945,12 +945,12 @@ function App() {
           <Dialog.Root open={sourceDrawerOpen} onOpenChange={setSourceDrawerOpen}>
             <Dialog.Portal>
               <Dialog.Overlay className="drawer-overlay source-drawer-overlay" />
-              <Dialog.Content className="source-drawer" aria-label="Nguon va trich dan">
-                <Dialog.Title className="sr-only">Nguon va trich dan</Dialog.Title>
+              <Dialog.Content className="source-drawer" aria-label="Nguồn và trích dẫn">
+                <Dialog.Title className="sr-only">Nguồn và trích dẫn</Dialog.Title>
                 <Dialog.Description className="sr-only">
-                  Xem van ban, dieu khoan, ngay hieu luc va trang thai xac minh cua cau tra loi.
+                  Xem văn bản, điều khoản, ngày hiệu lực và trạng thái xác minh của câu trả lời.
                 </Dialog.Description>
-                <button type="button" className="drawer-close" onClick={() => setSourceDrawerOpen(false)} aria-label="Dong nguon">
+                <button type="button" className="drawer-close" onClick={() => setSourceDrawerOpen(false)} aria-label="Đóng nguồn">
                   <X size={18} />
                 </button>
                 <SourcePanel citations={sourceCitations} selected={sourceSelection} onSelect={selectCitation} />
@@ -972,14 +972,14 @@ function AnalyticsConsentBanner({
 }) {
   if (!analyticsAvailable() || consent !== null) return null
   return (
-    <section className="analytics-consent" aria-label="Lua chon phan tich san pham">
-      <span>Cho phep do luong an danh de cai thien san pham? Khong gui noi dung chat, ma yeu cau hay dinh danh.</span>
+    <section className="analytics-consent" aria-label="Lựa chọn phân tích sản phẩm">
+      <span>Cho phép đo lường ẩn danh để cải thiện sản phẩm? Không gửi nội dung chat, mã yêu cầu hay định danh.</span>
       <div>
         <button type="button" className="inline-action" onClick={() => onChoose('denied')}>
-          Khong
+          Không
         </button>
         <button type="button" className="inline-action" onClick={() => onChoose('granted')}>
-          Dong y
+          Đồng ý
         </button>
       </div>
     </section>
@@ -989,12 +989,12 @@ function AnalyticsConsentBanner({
 function RouteFallback({ path, onBackToChat }: { path: string; onBackToChat: () => void }) {
   return (
     <section className="empty-state" aria-labelledby="route-fallback-title">
-      <p className="eyebrow">Duong dan khong ho tro</p>
-      <h2 id="route-fallback-title">Khong tim thay man hinh nay.</h2>
-      <p>Duong dan {path} khong thuoc public chat workspace. Quay lai chat de tiep tuc hoi dap.</p>
+      <p className="eyebrow">Đường dẫn không hỗ trợ</p>
+      <h2 id="route-fallback-title">Không tìm thấy màn hình này.</h2>
+      <p>Đường dẫn {path} không thuộc khu vực chat công khai. Quay lại chat để tiếp tục hỏi đáp.</p>
       <div className="sample-grid">
         <button type="button" onClick={onBackToChat}>
-          Quay lai chat
+          Quay lại chat
         </button>
       </div>
     </section>
@@ -1005,9 +1005,9 @@ function AuthHistoryPrompt() {
   return (
     <section className="history-auth-prompt" aria-labelledby="history-auth-title">
       <div>
-        <p className="eyebrow">Lich su tai khoan</p>
-        <h2 id="history-auth-title">Dang nhap de mo lich su</h2>
-        <p>Dang nhap de vao chat va tai lich su theo tai khoan tren server.</p>
+        <p className="eyebrow">Lịch sử tài khoản</p>
+        <h2 id="history-auth-title">Đăng nhập để mở lịch sử</h2>
+        <p>Đăng nhập để vào chat và tải lịch sử theo tài khoản trên máy chủ.</p>
       </div>
     </section>
   )
@@ -1070,7 +1070,7 @@ function TurnstileChallenge({ session, onToken }: { session: SessionState; onTok
   }, [session.status])
 
   if (session.status !== 'missing' || !TURNSTILE_SITE_KEY) return null
-  return <div ref={ref} className="turnstile-slot" aria-label="Turnstile verification" />
+  return <div ref={ref} className="turnstile-slot" aria-label="Xác minh Turnstile" />
 }
 
 function turnstileApi(): TurnstileApi | undefined {
@@ -1089,9 +1089,9 @@ function hasSourceDetail(citation: Citation): boolean {
 }
 
 function historyMode(session: SessionState, authenticated: boolean): string {
-  if (session.status === 'ready' && session.mock) return 'Mock local, hoi thoai chi giu trong bo nho tab nay'
-  if (authenticated) return 'Lich su server-backed theo tai khoan'
-  return 'Hoi thoai hien tai giu tam trong phien nay'
+  if (session.status === 'ready' && session.mock) return 'Bản thử nghiệm, hội thoại chỉ lưu trong tab này'
+  if (authenticated) return 'Lịch sử được lưu theo tài khoản'
+  return 'Hội thoại hiện tại được giữ tạm trong phiên này'
 }
 
 function SidebarContent({
@@ -1133,26 +1133,26 @@ function SidebarContent({
       <div className="brand-block">
         <div className="brand-mark">GT</div>
         <div>
-          <strong>Giao thong RAG</strong>
+          <strong>Giao thông RAG</strong>
           <span>{historyMode}</span>
         </div>
       </div>
       <button type="button" className="new-chat" onClick={onNew}>
         <MessageSquarePlus size={17} />
-        Cuoc tro chuyen moi
+        Cuộc trò chuyện mới
       </button>
       {authAvailable && !authenticated && authEntryVisible ? (
         <>
           <AuthHistoryPrompt />
           <button type="button" className="history-login-link" onClick={onLogin}>
-            Dang nhap bang Google
+            Đăng nhập bằng Google
           </button>
         </>
       ) : null}
       {showHistory ? (
         <label className="search-box">
           <Search size={16} />
-          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tim hoi thoai" />
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm hội thoại" />
         </label>
       ) : null}
       <div className="thread-list" data-history-visible={showHistory}>
@@ -1165,7 +1165,7 @@ function SidebarContent({
             {renamingId === conversation.id ? (
               <input
                 className="rename-input"
-                aria-label={`Doi ten hoi thoai ${conversation.title}`}
+                aria-label={`Đổi tên hội thoại ${conversation.title}`}
                 defaultValue={conversation.title}
                 autoFocus
                 onBlur={(event) => onRename(conversation.id, event.currentTarget.value)}
@@ -1177,20 +1177,20 @@ function SidebarContent({
             ) : (
               <button type="button" className="thread-select" onClick={() => onSelect(conversation.id)}>
                 <strong>{conversation.title}</strong>
-                <small>{conversation.messages.length} tin nhan</small>
+                <small>{conversation.messages.length} tin nhắn</small>
               </button>
             )}
-            <button type="button" className="delete-thread" onClick={() => setRenamingId(conversation.id)} aria-label="Doi ten hoi thoai">
+            <button type="button" className="delete-thread" onClick={() => setRenamingId(conversation.id)} aria-label="Đổi tên hội thoại">
               <Edit3 size={15} />
             </button>
-            <button type="button" className="delete-thread" onClick={() => void onDelete(conversation.id)} aria-label="Xoa hoi thoai">
+            <button type="button" className="delete-thread" onClick={() => void onDelete(conversation.id)} aria-label="Xóa hội thoại">
               <Trash2 size={15} />
             </button>
           </div>
         )) : (
-          <div className="ephemeral-history-note" aria-label="Chat bi khoa">
-            <strong>Chat dang khoa</strong>
-            <span>Dang nhap bang Google de bat dau hoi dap.</span>
+          <div className="ephemeral-history-note" aria-label="Chat bị khóa">
+            <strong>Chat đang khóa</strong>
+            <span>Đăng nhập bằng Google để bắt đầu hỏi đáp.</span>
           </div>
         )}
       </div>
@@ -1203,12 +1203,12 @@ function SidebarContent({
 }
 
 function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: () => void }) {
-  if (session.status === 'checking') return <span>Dang chuan bi phien bao mat...</span>
+  if (session.status === 'checking') return <span>Đang chuẩn bị phiên bảo mật...</span>
   if (session.status === 'ready') {
     return (
       <>
         <Check size={16} />
-        <span>{session.mock ? 'Che do thu nghiem da san sang' : 'Phien bao mat da san sang'}</span>
+        <span>{session.mock ? 'Chế độ thử nghiệm đã sẵn sàng' : 'Phiên bảo mật đã sẵn sàng'}</span>
       </>
     )
   }
@@ -1217,7 +1217,7 @@ function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: (
       <>
         <span>{session.message}</span>
         <button type="button" className="inline-action" onClick={onRetry}>
-          Xac minh lai phien
+          Xác minh lại phiên
         </button>
       </>
     )
@@ -1226,7 +1226,7 @@ function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: (
     <>
       <span>{session.message}</span>
       <button type="button" className="inline-action" onClick={onRetry}>
-        Xac minh lai phien
+        Xác minh lại phiên
       </button>
     </>
   )

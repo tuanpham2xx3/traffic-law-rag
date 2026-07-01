@@ -14,9 +14,9 @@ describe('EmptyState', () => {
 
     render(<EmptyState onPick={onPick} />)
 
-    expect(screen.getByRole('heading', { name: 'Ban can tra cuu quy dinh nao?' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Bạn cần tra cứu quy định nào?' })).toBeTruthy()
 
-    await user.click(screen.getByRole('button', { name: 'Xe may khong doi mu bao hiem bi xu phat the nao?' }))
-    expect(onPick).toHaveBeenCalledWith('Xe may khong doi mu bao hiem bi xu phat the nao?')
+    await user.click(screen.getByRole('button', { name: 'Xe máy không đội mũ bảo hiểm bị xử phạt thế nào?' }))
+    expect(onPick).toHaveBeenCalledWith('Xe máy không đội mũ bảo hiểm bị xử phạt thế nào?')
   })
 })

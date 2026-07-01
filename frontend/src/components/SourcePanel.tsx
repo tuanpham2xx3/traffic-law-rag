@@ -15,14 +15,14 @@ export function SourcePanel({
     <div className="source-inner">
       <div className="source-header">
         <div>
-          <p className="eyebrow">Nguon chinh thuc</p>
-          <h2>Trich dan va hieu luc</h2>
+          <p className="eyebrow">Nguồn chính thức</p>
+          <h2>Trích dẫn và hiệu lực</h2>
         </div>
         <FileText size={19} />
       </div>
       {citations.length === 0 ? (
         <div className="source-empty">
-          <p>Chua co trich dan. Khi cau tra loi duoc xac minh, nguon se hien tai day.</p>
+          <p>Chưa có trích dẫn. Khi câu trả lời được xác minh, nguồn sẽ hiện tại đây.</p>
         </div>
       ) : (
         <>
@@ -45,23 +45,23 @@ export function SourcePanel({
               <h3>{active.title ?? active.id}</h3>
               <dl>
                 <div>
-                  <dt>So hieu</dt>
-                  <dd>{active.officialSymbol ?? active.docId ?? 'Chua co metadata'}</dd>
+                  <dt>Số hiệu</dt>
+                  <dd>{active.officialSymbol ?? active.docId ?? 'Chưa có thông tin'}</dd>
                 </div>
                 <div>
-                  <dt>Dieu khoan</dt>
+                  <dt>Điều khoản</dt>
                   <dd>{active.provision ?? active.id}</dd>
                 </div>
                 <div>
-                  <dt>Ngay hieu luc</dt>
-                  <dd>{active.effectiveDate ?? 'Chua co metadata'}</dd>
+                  <dt>Ngày hiệu lực</dt>
+                  <dd>{active.effectiveDate ?? 'Chưa có thông tin'}</dd>
                 </div>
               </dl>
               {active.headingChain && active.headingChain.length > 0 ? (
                 <p className="source-heading-chain">{active.headingChain.join(' / ')}</p>
               ) : null}
               {active.sourceUnavailable ? (
-                <p>Chua tai duoc chi tiet nguon. Ban co the thu mo lai sau.</p>
+                <p>Chưa tải được chi tiết nguồn. Bạn có thể thử mở lại sau.</p>
               ) : null}
               {active.fullText ?? active.text ?? active.excerpt ? (
                 <pre className="source-full-text">{active.fullText ?? active.text ?? active.excerpt}</pre>
@@ -75,7 +75,7 @@ export function SourcePanel({
 }
 
 function sourceStatusLabel(status?: string) {
-  if (!status || status === 'verified' || status === 'passed') return 'Da xac minh'
-  if (status === 'failed' || status === 'rejected') return 'Can kiem tra lai'
-  return 'Dang doi chieu'
+  if (!status || status === 'verified' || status === 'passed') return 'Đã xác minh'
+  if (status === 'failed' || status === 'rejected') return 'Cần kiểm tra lại'
+  return 'Đang đối chiếu'
 }

@@ -5,7 +5,7 @@ export function makeId(prefix: string): string {
 
 export function titleFromQuestion(question: string): string {
   const normalized = question.replace(/\s+/g, ' ').trim()
-  if (!normalized) return 'Cuoc tro chuyen moi'
+  if (!normalized) return 'Cuộc trò chuyện mới'
   return normalized.length > 54 ? `${normalized.slice(0, 51).trim()}...` : normalized
 }
 

@@ -25,7 +25,7 @@ describe('Composer', () => {
       />,
     )
 
-    const input = screen.getByLabelText('Nhap cau hoi')
+    const input = screen.getByLabelText('Nhập câu hỏi')
     await user.click(input)
     await user.keyboard('{Shift>}{Enter}{/Shift}')
     expect(onSubmit).not.toHaveBeenCalled()
@@ -47,8 +47,8 @@ describe('Composer', () => {
       />,
     )
 
-    expect(screen.getByLabelText('Nhap cau hoi')).toHaveProperty('disabled', true)
-    expect(screen.getByRole('button', { name: /gui/i })).toHaveProperty('disabled', true)
+    expect(screen.getByLabelText('Nhập câu hỏi')).toHaveProperty('disabled', true)
+    expect(screen.getByRole('button', { name: /gửi/i })).toHaveProperty('disabled', true)
   })
 
   it('shows the stop action while a request is streaming', async () => {
@@ -67,7 +67,7 @@ describe('Composer', () => {
       />,
     )
 
-    await user.click(screen.getByRole('button', { name: /dung/i }))
+    await user.click(screen.getByRole('button', { name: /dừng/i }))
     expect(onStop).toHaveBeenCalledTimes(1)
   })
 })

@@ -12,25 +12,25 @@ import type {
 } from '../types'
 
 const STAGE_LABELS: Record<RequestStage, string> = {
-  idle: 'San sang',
-  accepted: 'Da nhan yeu cau',
-  queued: 'Dang xep hang',
-  retrieving: 'Dang truy xuat nguon',
-  verifying_sources: 'Dang kiem tra nguon',
-  generating: 'Dang tao cau tra loi',
-  verifying_answer: 'Dang kiem tra cau tra loi',
-  needs_clarification: 'Can lam ro',
-  completed: 'Da xac minh',
-  refused: 'Tu choi an toan',
-  failed: 'Loi co kiem soat',
+  idle: 'Sẵn sàng',
+  accepted: 'Đã nhận yêu cầu',
+  queued: 'Đang xếp hàng',
+  retrieving: 'Đang truy xuất nguồn',
+  verifying_sources: 'Đang kiểm tra nguồn',
+  generating: 'Đang tạo câu trả lời',
+  verifying_answer: 'Đang kiểm tra câu trả lời',
+  needs_clarification: 'Cần làm rõ',
+  completed: 'Đã xác minh',
+  refused: 'Từ chối an toàn',
+  failed: 'Lỗi có kiểm soát',
 }
 
 const FEEDBACK_CATEGORIES: Array<{ value: FeedbackCategory; label: string }> = [
-  { value: 'incorrect', label: 'Sai noi dung' },
-  { value: 'outdated_law', label: 'Van ban/cu hieu luc' },
-  { value: 'wrong_citation', label: 'Sai trich dan' },
-  { value: 'unclear', label: 'Kho hieu' },
-  { value: 'irrelevant', label: 'Khong dung cau hoi' },
+  { value: 'incorrect', label: 'Sai nội dung' },
+  { value: 'outdated_law', label: 'Văn bản cũ/hết hiệu lực' },
+  { value: 'wrong_citation', label: 'Sai trích dẫn' },
+  { value: 'unclear', label: 'Khó hiểu' },
+  { value: 'irrelevant', label: 'Không đúng câu hỏi' },
 ]
 
 export function MessageBubble({
@@ -78,24 +78,24 @@ export function MessageBubble({
           </div>
         ) : null}
       </div>
-      <div className="message-actions" aria-label="Hanh dong tin nhan">
-        <IconButton label="Sao chep" onClick={onCopy}>
+      <div className="message-actions" aria-label="Hành động tin nhắn">
+        <IconButton label="Sao chép" onClick={onCopy}>
           <Copy size={15} />
         </IconButton>
         {finalAnswer ? (
           <>
-            <IconButton label="Thu lai" onClick={onRetry}>
+            <IconButton label="Thử lại" onClick={onRetry}>
               <RotateCcw size={15} />
             </IconButton>
             <IconButton
-              label={message.feedbackState === 'liked' ? 'Da ghi nhan huu ich' : 'Danh dau huu ich'}
+              label={message.feedbackState === 'liked' ? 'Đã ghi nhận hữu ích' : 'Đánh dấu hữu ích'}
               onClick={() => onFeedback('like')}
               disabled={message.stage !== 'completed' || !message.backendMessageId}
             >
               <ThumbsUp size={15} />
             </IconButton>
             <IconButton
-              label={message.feedbackState === 'disliked' ? 'Da gui bao cao' : 'Bao cao cau tra loi'}
+              label={message.feedbackState === 'disliked' ? 'Đã gửi báo cáo' : 'Báo cáo câu trả lời'}
               onClick={() => onFeedback('dislike')}
               disabled={message.stage !== 'completed' || !message.backendMessageId}
             >
@@ -104,9 +104,9 @@ export function MessageBubble({
           </>
         ) : null}
       </div>
-      {message.feedbackState === 'sending' ? <small className="feedback-note">Dang gui phan hoi...</small> : null}
-      {message.feedbackState === 'detail_sending' ? <small className="feedback-note">Dang gui ly do...</small> : null}
-      {message.feedbackState === 'failed' ? <small className="feedback-note">Chua gui duoc phan hoi.</small> : null}
+      {message.feedbackState === 'sending' ? <small className="feedback-note">Đang gửi phản hồi...</small> : null}
+      {message.feedbackState === 'detail_sending' ? <small className="feedback-note">Đang gửi lý do...</small> : null}
+      {message.feedbackState === 'failed' ? <small className="feedback-note">Chưa gửi được phản hồi.</small> : null}
       {finalAnswer && message.feedbackDetailOpen ? (
         <form
           className="feedback-detail"
@@ -115,7 +115,7 @@ export function MessageBubble({
             onSubmitFeedbackDetail()
           }}
         >
-          <p>Neu muon, gui them ly do de doi san pham kiem tra nhanh hon.</p>
+          <p>Nếu muốn, gửi thêm lý do để đội sản phẩm kiểm tra nhanh hơn.</p>
           <div className="feedback-category-grid">
             {FEEDBACK_CATEGORIES.map((category) => (
               <label key={category.value}>
@@ -133,20 +133,20 @@ export function MessageBubble({
               </label>
             ))}
           </div>
-          <label className="sr-only" htmlFor={`feedback-comment-${message.id}`}>Ghi chu phan hoi</label>
+          <label className="sr-only" htmlFor={`feedback-comment-${message.id}`}>Ghi chú phản hồi</label>
           <textarea
             id={`feedback-comment-${message.id}`}
             value={message.feedbackComment ?? ''}
             maxLength={500}
-            placeholder="Ghi chu tuy chon, khong nhap thong tin ca nhan."
+            placeholder="Ghi chú tùy chọn, không nhập thông tin cá nhân."
             onChange={(event) => onFeedbackDetail({ feedbackComment: event.currentTarget.value })}
           />
           <div className="feedback-detail-actions">
             <button type="button" className="inline-action" onClick={() => onFeedbackDetail({ feedbackDetailOpen: false })}>
-              Dong
+              Đóng
             </button>
             <button type="submit" className="inline-action">
-              Gui ly do
+              Gửi lý do
             </button>
           </div>
         </form>
@@ -175,7 +175,7 @@ function ClarificationPrompt({
   const unknownChoice = choices.find((choice) => choice.value === 'unknown')
 
   return (
-    <section className="clarification-box" aria-live="polite" aria-label="Can lam ro cau hoi">
+    <section className="clarification-box" aria-live="polite" aria-label="Cần làm rõ câu hỏi">
       {choices.length > 0 ? (
         <div className="clarification-choice-grid">
           {choices.map((choice, index) => (
@@ -205,7 +205,7 @@ function ClarificationPrompt({
           if (clean) onSubmit(clean, 'answer')
         }}
       >
-        <label htmlFor={`clarification-${prompt.clarification_id}`}>Tra loi bang noi dung khac</label>
+        <label htmlFor={`clarification-${prompt.clarification_id}`}>Trả lời bằng nội dung khác</label>
         <textarea
           id={`clarification-${prompt.clarification_id}`}
           ref={
@@ -218,23 +218,23 @@ function ClarificationPrompt({
           value={value}
           onChange={(event) => setValue(event.currentTarget.value)}
           rows={2}
-          placeholder="Nhap thong tin bo sung neu cac lua chon chua phu hop"
+          placeholder="Nhập thông tin bổ sung nếu các lựa chọn chưa phù hợp"
           disabled={disabled}
         />
         <div className="clarification-actions">
           {unknownChoice ? (
             <button type="button" className="inline-action" disabled={disabled} onClick={() => onSubmit(unknownChoice.label, 'answer')}>
-              Toi khong biet
+              Tôi không biết
             </button>
           ) : null}
-          <button type="button" className="inline-action" disabled={disabled} onClick={() => onSubmit('Huy lam ro', 'cancel')}>
-            Huy
+          <button type="button" className="inline-action" disabled={disabled} onClick={() => onSubmit('Hủy làm rõ', 'cancel')}>
+            Hủy
           </button>
           <button type="button" className="inline-action" disabled={disabled || !value.trim()} onClick={() => onSubmit(value.trim(), 'new_question')}>
-            Hoi cau moi
+            Hỏi câu mới
           </button>
           <button type="submit" className="inline-action" disabled={disabled || !value.trim()}>
-            Gui lam ro
+            Gửi làm rõ
           </button>
         </div>
       </form>
@@ -260,7 +260,7 @@ function ProgressStrip({ stage }: { stage: RequestStage }) {
 
 function SkeletonAnswer() {
   return (
-    <div className="skeleton-answer" aria-label="Dang cho cau tra loi da xac minh">
+    <div className="skeleton-answer" aria-label="Đang chờ câu trả lời đã xác minh">
       <span />
       <span />
       <span />

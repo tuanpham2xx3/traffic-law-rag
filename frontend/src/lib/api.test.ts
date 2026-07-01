@@ -119,11 +119,11 @@ describe('resolveCitations', () => {
 
 describe('answerTextFromPayload', () => {
   it('uses a controlled refused fallback when no answer is present', () => {
-    expect(answerTextFromPayload({ status: 'refused' })).toContain('tu choi tra loi')
+    expect(answerTextFromPayload({ status: 'refused' })).toContain('từ chối trả lời')
   })
 
   it('uses a controlled failed fallback when no answer is present', () => {
-    expect(answerTextFromPayload({ status: 'failed', ok: false })).toContain('khong the tra loi an toan')
+    expect(answerTextFromPayload({ status: 'failed', ok: false })).toContain('không thể trả lời an toàn')
   })
 })
 
@@ -568,12 +568,12 @@ describe('request status, errors, and feedback API', () => {
   })
 
   it.each([
-    [400, 'Noi dung chua the gui', true, false],
-    [422, 'Noi dung chua the gui', true, false],
-    [401, 'xac minh lai', true, true],
-    [403, 'xac minh lai', true, true],
-    [429, 'tiep nhan nhieu cau hoi', true, false],
-    [503, 'tam thoi chua the tra loi an toan', true, false],
+    [400, 'Nội dung chưa thể gửi', true, false],
+    [422, 'Nội dung chưa thể gửi', true, false],
+    [401, 'xác minh lại', true, true],
+    [403, 'xác minh lại', true, true],
+    [429, 'tiếp nhận nhiều câu hỏi', true, false],
+    [503, 'tạm thời chưa thể trả lời an toàn', true, false],
   ])('maps HTTP %i into a product recovery state', async (status, expected, preserveComposer, requiresSessionRecovery) => {
     const { ApiRequestError, userFacingErrorState } = await import('./api')
     const recovery = userFacingErrorState(new ApiRequestError(status, 'kind', `${status}`))

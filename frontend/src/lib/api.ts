@@ -162,14 +162,14 @@ export async function createSession(turnstileToken?: string): Promise<SessionSta
   if (!TURNSTILE_SITE_KEY) {
     return {
       status: 'missing',
-      message: 'Chua cau hinh khoa Cloudflare Turnstile cho phien bao mat.',
+      message: 'Chưa cấu hình khóa Cloudflare Turnstile cho phiên bảo mật.',
     }
   }
 
   if (!turnstileToken) {
     return {
       status: 'missing',
-      message: 'Can xac minh Cloudflare Turnstile truoc khi tao phien bao mat.',
+      message: 'Cần xác minh Cloudflare Turnstile trước khi tạo phiên bảo mật.',
     }
   }
 
@@ -181,7 +181,7 @@ export async function createSession(turnstileToken?: string): Promise<SessionSta
       body: JSON.stringify({ turnstile_token: turnstileToken, action: 'chat_session' }),
     })
     if (!response.ok) {
-      return { status: 'error', message: `Khong tao duoc phien bao mat (${response.status}).` }
+      return { status: 'error', message: `Không tạo được phiên bảo mật (${response.status}).` }
     }
     const payload = (await response.json()) as { csrf_token: string; expires_at: number }
     return {
@@ -195,8 +195,8 @@ export async function createSession(turnstileToken?: string): Promise<SessionSta
       status: 'error',
       message:
         error instanceof TypeError
-          ? 'Khong ket noi duoc may chu. Kiem tra ket noi hoac thu lai sau.'
-          : 'Khong tao duoc phien bao mat. Vui long thu lai.',
+          ? 'Không kết nối được máy chủ. Kiểm tra kết nối hoặc thử lại sau.'
+          : 'Không tạo được phiên bảo mật. Vui lòng thử lại.',
     }
   }
 }
@@ -235,7 +235,7 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }>, r
 
   if (!response.ok) {
     const retryAfter = response.headers.get('retry-after')
-    const suffix = retryAfter ? ` Thu lai sau ${retryAfter}s.` : ''
+    const suffix = retryAfter ? ` Thử lại sau ${retryAfter}s.` : ''
     throw new ApiRequestError(response.status, classifyStatus(response.status), `${response.status}${suffix}`)
   }
 
@@ -282,7 +282,7 @@ export async function pollRequestStatus(
     await delay(POLL_INTERVAL_MS)
   }
 
-  throw new ApiRequestError(499, 'request_cancelled', 'Da dung theo doi yeu cau.')
+  throw new ApiRequestError(499, 'request_cancelled', 'Đã dừng theo dõi yêu cầu.')
 }
 
 export function subscribeToRequest(
@@ -325,7 +325,7 @@ export function subscribeToRequest(
         try {
           handlers.onCompleted(JSON.parse((event as MessageEvent).data || '{}') as AnswerPayload)
         } catch {
-          handlers.onError('Khong doc duoc SSE payload.')
+          handlers.onError('Không đọc được dữ liệu phản hồi trực tiếp.')
         } finally {
           events.close()
         }
@@ -375,7 +375,7 @@ export async function resolveCitations(citationIds: string[]): Promise<Citation[
   if (MOCK_API) {
     return uniqueIds.map((id, index) => ({
       id,
-      title: `Nguon ${index + 1}`,
+      title: `Nguồn ${index + 1}`,
       provision: id,
       verifierStatus: 'mock',
       sourceUnavailable: true,
@@ -404,7 +404,7 @@ export function normalizeCitations(payload: AnswerPayload): Citation[] {
     if (typeof item === 'string') {
       return {
         id: item,
-        title: `Nguon ${index + 1}`,
+        title: `Nguồn ${index + 1}`,
         provision: item,
         verifierStatus: payload.source_verdict ?? 'verified',
       }
@@ -412,7 +412,7 @@ export function normalizeCitations(payload: AnswerPayload): Citation[] {
     return {
       id: item.id,
       docId: item.docId ?? field<string>(item, 'doc_id'),
-      title: item.title ?? `Nguon ${index + 1}`,
+      title: item.title ?? `Nguồn ${index + 1}`,
       provision: item.provision,
       effectiveDate: item.effectiveDate ?? field<string>(item, 'effective_date'),
       verifierStatus: item.verifierStatus ?? field<string>(item, 'verifier_status') ?? payload.source_verdict ?? 'verified',
@@ -439,16 +439,16 @@ export function mergeCitationDetails(citations: Citation[], details: Citation[])
 }
 
 export function answerTextFromPayload(payload: AnswerPayload): string {
-  if (payload.status === 'needs_clarification') return payload.clarification?.question ?? 'Can lam ro them truoc khi tra loi.'
+  if (payload.status === 'needs_clarification') return payload.clarification?.question ?? 'Cần làm rõ thêm trước khi trả lời.'
   const failed = payload.ok === false || payload.status === 'failed'
   const refused = payload.status === 'refused'
   return (
     payload.answer ||
     payload.error?.message ||
     (refused
-      ? 'He thong tu choi tra loi vi chua du du lieu da xac minh hoac cau hoi nam ngoai pham vi an toan.'
+      ? 'Hệ thống từ chối trả lời vì chưa đủ dữ liệu đã xác minh hoặc câu hỏi nằm ngoài phạm vi an toàn.'
       : failed
-        ? 'He thong khong the tra loi an toan cho yeu cau nay. Vui long thu lai sau.'
+        ? 'Hệ thống không thể trả lời an toàn cho yêu cầu này. Vui lòng thử lại sau.'
         : '')
   )
 }
@@ -457,47 +457,47 @@ export function userFacingErrorState(error: unknown): UserFacingError {
   if (error instanceof ApiRequestError) {
     if (error.status === 400 || error.status === 422) {
       return {
-        message: 'Noi dung chua the gui. Hay kiem tra lai cau hoi va thu lai.',
+        message: 'Nội dung chưa thể gửi. Hãy kiểm tra lại câu hỏi và thử lại.',
         preserveComposer: true,
         requiresSessionRecovery: false,
       }
     }
     if (error.status === 401 || error.status === 403) {
       return {
-        message: 'Phien bao mat can duoc xac minh lai. Cau hoi cua ban van duoc giu nguyen.',
+        message: 'Phiên bảo mật cần được xác minh lại. Câu hỏi của bạn vẫn được giữ nguyên.',
         preserveComposer: true,
         requiresSessionRecovery: true,
       }
     }
     if (error.status === 429) {
       return {
-        message: `He thong dang tiep nhan nhieu cau hoi. ${error.message}`,
+        message: `Hệ thống đang tiếp nhận nhiều câu hỏi. ${error.message}`,
         preserveComposer: true,
         requiresSessionRecovery: false,
       }
     }
     if (error.status === 503) {
       return {
-        message: 'He thong tam thoi chua the tra loi an toan. Cau hoi cua ban van duoc giu de thu lai sau.',
+        message: 'Hệ thống tạm thời chưa thể trả lời an toàn. Câu hỏi của bạn vẫn được giữ để thử lại sau.',
         preserveComposer: true,
         requiresSessionRecovery: false,
       }
     }
     return {
-      message: `Chua gui duoc yeu cau: ${error.message}`,
+      message: `Chưa gửi được yêu cầu: ${error.message}`,
       preserveComposer: true,
       requiresSessionRecovery: false,
     }
   }
   if (!navigator.onLine) {
     return {
-      message: 'Ban dang offline. Kiem tra ket noi, sau do thu lai cau hoi da duoc giu.',
+      message: 'Bạn đang ngoại tuyến. Kiểm tra kết nối, sau đó thử lại câu hỏi đã được giữ.',
       preserveComposer: true,
       requiresSessionRecovery: false,
     }
   }
   return {
-    message: error instanceof Error ? error.message : 'Chua gui duoc yeu cau.',
+    message: error instanceof Error ? error.message : 'Chưa gửi được yêu cầu.',
     preserveComposer: true,
     requiresSessionRecovery: false,
   }
@@ -656,20 +656,20 @@ function mockAnswer(): AnswerPayload {
     assistant_message_id: 'mock-assistant-message',
     status: 'completed',
     answer:
-      'Theo du lieu mau, cau tra loi chi nen duoc hien thi sau khi truy xuat, kiem tra nguon va kiem tra trich dan hoan tat. Khi ket noi API that, noi dung nay se duoc thay bang cau tra loi da xac minh.',
+      'Theo dữ liệu mẫu, câu trả lời chỉ hiển thị sau khi truy xuất, kiểm tra nguồn và kiểm tra trích dẫn hoàn tất. Khi kết nối API thật, nội dung này sẽ được thay bằng câu trả lời đã xác minh.',
     citations: [
       {
         id: 'LAW-TTATGTDB-2024:57',
-        title: 'Luat Trat tu, an toan giao thong duong bo 2024',
-        provision: 'Dieu 57',
+        title: 'Luật Trật tự, an toàn giao thông đường bộ 2024',
+        provision: 'Điều 57',
         effectiveDate: '2025-01-01',
         verifierStatus: 'passed',
-        excerpt: 'Nguon mau dung de kiem tra citation panel va effective date.',
+        excerpt: 'Nguồn mẫu dùng để kiểm tra bảng trích dẫn và ngày hiệu lực.',
       },
       {
         id: 'ND-168-2024:6',
-        title: 'Nghi dinh 168/2024/ND-CP',
-        provision: 'Dieu 6',
+        title: 'Nghị định 168/2024/NĐ-CP',
+        provision: 'Điều 6',
         effectiveDate: '2025-01-01',
         verifierStatus: 'passed',
       },
@@ -692,11 +692,11 @@ function mockClarification(): AnswerPayload {
       round: 1,
       intent: 'traffic_penalty',
       slot: 'vehicle_type',
-      question: 'Ban dang hoi ve loai xe nao?',
+      question: 'Bạn đang hỏi về loại xe nào?',
       choices: [
-        { value: 'motorcycle', label: 'Xe may' },
-        { value: 'car', label: 'O to' },
-        { value: 'unknown', label: 'Toi khong biet' },
+        { value: 'motorcycle', label: 'Xe máy' },
+        { value: 'car', label: 'Ô tô' },
+        { value: 'unknown', label: 'Tôi không biết' },
       ],
     },
     error: null,

@@ -10,32 +10,32 @@ const viewports = [
 ]
 
 async function askMockQuestion(page: import('@playwright/test').Page) {
-  await page.getByPlaceholder(/Dat cau hoi/).fill('Xe may khong doi mu bao hiem bi xu phat the nao?')
-  await page.getByRole('button', { name: /Gui/ }).click()
-  await expect(page.getByText(/Theo du lieu mau/)).toBeVisible({ timeout: 10000 })
+  await page.getByPlaceholder(/Đặt câu hỏi/).fill('Xe máy khong doi mu bao hiem bi xu phat the nao?')
+  await page.getByRole('button', { name: /Gửi/ }).click()
+  await expect(page.getByText(/Theo dữ liệu mẫu/)).toBeVisible({ timeout: 10000 })
   await expect(page.locator('.citation-row button')).toHaveCount(2)
 }
 
 for (const viewport of viewports) {
   test(`chat source flow has no horizontal overflow at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport)
-    await page.goto(baseUrl)
+    await page.goto(new URL('/chat', baseUrl).toString())
 
     await expect(page.locator('.workspace')).toBeVisible()
     if (viewport.width < 1050) {
-      await page.getByRole('button', { name: /Mo danh sach/ }).click()
-      await expect(page.getByRole('dialog', { name: /Danh sach hoi thoai/ })).toBeVisible()
+      await page.getByRole('button', { name: /Mở danh sách/ }).click()
+      await expect(page.getByRole('dialog', { name: /Danh sách hội thoại/ })).toBeVisible()
       await page.keyboard.press('Escape')
     }
     await askMockQuestion(page)
 
     if (viewport.width < 1050) {
       await page.locator('.citation-row button').first().click()
-      await expect(page.getByRole('dialog', { name: /Nguon va trich dan/ })).toBeVisible()
+      await expect(page.getByRole('dialog', { name: /Nguồn và trích dẫn/ })).toBeVisible()
     } else {
       await page.locator('.citation-row button').first().click()
-      await expect(page.getByRole('heading', { name: /Trich dan va hieu luc/ })).toBeVisible()
-      await page.getByRole('button', { name: /An nguon/ }).click()
+      await expect(page.getByRole('heading', { name: /Trích dẫn và hiệu lực/ })).toBeVisible()
+      await page.getByRole('button', { name: /Ẩn nguồn/ }).click()
     }
 
     const metrics = await page.evaluate(() => ({

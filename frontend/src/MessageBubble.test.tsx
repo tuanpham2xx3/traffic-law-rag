@@ -49,8 +49,8 @@ describe('MessageBubble', () => {
       },
     })
 
-    expect(screen.getByLabelText('Can lam ro cau hoi')).toBeTruthy()
-    expect(screen.getByText('Can lam ro')).toBeTruthy()
+    expect(screen.getByLabelText('Cần làm rõ câu hỏi')).toBeTruthy()
+    expect(screen.getByText('Cần làm rõ')).toBeTruthy()
     expect(screen.queryByRole('button', { name: /\[1\]/ })).toBeNull()
     expect(screen.queryByText(/Trace trace-should-not-render/)).toBeNull()
     expect(screen.queryByRole('button', { name: 'Danh dau huu ich' })).toBeNull()
@@ -82,17 +82,17 @@ describe('MessageBubble', () => {
     await user.click(screen.getByRole('button', { name: 'Xe may' }))
     expect(onClarification).toHaveBeenLastCalledWith('Xe may', 'answer')
 
-    await user.click(screen.getByRole('button', { name: 'Toi khong biet' }))
+    await user.click(screen.getByRole('button', { name: 'Tôi không biết' }))
     expect(onClarification).toHaveBeenLastCalledWith('Toi khong chac', 'answer')
 
-    await user.click(screen.getByRole('button', { name: 'Huy' }))
-    expect(onClarification).toHaveBeenLastCalledWith('Huy lam ro', 'cancel')
+    await user.click(screen.getByRole('button', { name: 'Hủy' }))
+    expect(onClarification).toHaveBeenLastCalledWith('Hủy làm rõ', 'cancel')
 
-    await user.type(screen.getByLabelText('Tra loi bang noi dung khac'), 'Bien so xe')
-    await user.click(screen.getByRole('button', { name: 'Hoi cau moi' }))
+    await user.type(screen.getByLabelText('Trả lời bằng nội dung khác'), 'Bien so xe')
+    await user.click(screen.getByRole('button', { name: 'Hỏi câu mới' }))
     expect(onClarification).toHaveBeenLastCalledWith('Bien so xe', 'new_question')
 
-    await user.click(screen.getByRole('button', { name: 'Gui lam ro' }))
+    await user.click(screen.getByRole('button', { name: 'Gửi làm rõ' }))
     expect(onClarification).toHaveBeenLastCalledWith('Bien so xe', 'answer')
   })
 
@@ -111,7 +111,7 @@ describe('MessageBubble', () => {
       },
     })
 
-    expect(screen.queryByLabelText('Can lam ro cau hoi')).toBeNull()
+    expect(screen.queryByLabelText('Cần làm rõ câu hỏi')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Xe may' })).toBeNull()
   })
 
@@ -137,10 +137,10 @@ describe('MessageBubble', () => {
     expect(onCitation).toHaveBeenCalledWith(expect.objectContaining({ id: 'LAW-1::chunk-1' }))
     expect(screen.queryByText('Trace trace-1')).toBeNull()
 
-    const actions = screen.getByLabelText('Hanh dong tin nhan')
-    expect(within(actions).getByRole('button', { name: 'Danh dau huu ich' })).toHaveProperty('disabled', true)
-    expect(within(actions).getByRole('button', { name: 'Bao cao cau tra loi' })).toHaveProperty('disabled', true)
-    await user.click(within(actions).getByRole('button', { name: 'Danh dau huu ich' }))
+    const actions = screen.getByLabelText('Hành động tin nhắn')
+    expect(within(actions).getByRole('button', { name: 'Đánh dấu hữu ích' })).toHaveProperty('disabled', true)
+    expect(within(actions).getByRole('button', { name: 'Báo cáo câu trả lời' })).toHaveProperty('disabled', true)
+    await user.click(within(actions).getByRole('button', { name: 'Đánh dấu hữu ích' }))
     expect(onFeedback).not.toHaveBeenCalled()
   })
 
@@ -164,15 +164,15 @@ describe('MessageBubble', () => {
       { onFeedbackDetail, onSubmitFeedbackDetail },
     )
 
-    await user.click(screen.getByRole('checkbox', { name: 'Sai trich dan' }))
+    await user.click(screen.getByRole('checkbox', { name: 'Sai trích dẫn' }))
     expect(onFeedbackDetail).toHaveBeenCalledWith({ feedbackCategories: ['incorrect', 'wrong_citation'] })
 
-    fireEvent.change(screen.getByPlaceholderText('Ghi chu tuy chon, khong nhap thong tin ca nhan.'), {
+    fireEvent.change(screen.getByPlaceholderText('Ghi chú tùy chọn, không nhập thông tin cá nhân.'), {
       target: { value: 'Can kiem tra lai' },
     })
     expect(onFeedbackDetail).toHaveBeenLastCalledWith({ feedbackComment: 'Can kiem tra lai' })
 
-    await user.click(screen.getByRole('button', { name: 'Gui ly do' }))
+    await user.click(screen.getByRole('button', { name: 'Gửi lý do' }))
     expect(onSubmitFeedbackDetail).toHaveBeenCalledTimes(1)
   })
 })

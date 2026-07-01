@@ -24,34 +24,34 @@ export function AuthSurface({
   return (
     <div className="home-page">
       <header className="home-header">
-        <a href="/" className="home-brand" aria-label="Giao thong RAG - Trang chu">
+        <a href="/" className="home-brand" aria-label="Giao thông RAG - Trang chủ">
           <img src="/favicon.svg" alt="" />
           <span>
-            <strong>Giao thong RAG</strong>
-            <small>Hoi dap phap ly co nguon</small>
+            <strong>Giao thông RAG</strong>
+            <small>Hỏi đáp pháp lý có nguồn</small>
           </span>
         </a>
       </header>
 
       <main className="home-main">
         <section className="home-intro" aria-labelledby="home-title">
-          <p className="eyebrow">Tra cuu phap luat giao thong</p>
-          <h1 id="home-title">Hoi ro quy dinh. Doc ky nguon.</h1>
+          <p className="eyebrow">Tra cứu pháp luật giao thông</p>
+          <h1 id="home-title">Hỏi rõ quy định. Đọc kỹ nguồn.</h1>
           <p className="home-lede">
-            Tra cuu muc phat, hieu luc van ban va dieu khoan lien quan trong mot cuoc hoi thoai co doi chieu nguon.
+            Tra cứu mức phạt, hiệu lực văn bản và điều khoản liên quan trong một cuộc hội thoại có đối chiếu nguồn.
           </p>
-          <div className="home-trust-list" aria-label="Nguyen tac tra loi">
-            <span><FileCheck2 size={18} /> Trich dan theo tung cau tra loi</span>
-            <span><ShieldCheck size={18} /> Lich su duoc bao ve theo tai khoan</span>
+          <div className="home-trust-list" aria-label="Nguyên tắc trả lời">
+            <span><FileCheck2 size={18} /> Trích dẫn theo từng câu trả lời</span>
+            <span><ShieldCheck size={18} /> Lịch sử được bảo vệ theo tài khoản</span>
           </div>
         </section>
 
         <section className="auth-surface" aria-labelledby="auth-surface-title">
-          <p className="eyebrow">Bat dau</p>
-          <h2 id="auth-surface-title">Dang nhap bang Google</h2>
-          <p>Dang nhap de vao chat, xem lai lich su va mo nguon da xac minh.</p>
+          <p className="eyebrow">Bắt đầu</p>
+          <h2 id="auth-surface-title">Đăng nhập bằng Google</h2>
+          <p>Đăng nhập để vào chat, xem lại lịch sử và mở nguồn đã xác minh.</p>
           {authenticated ? (
-            <p className="auth-note" aria-live="polite">Ban da dang nhap.</p>
+            <p className="auth-note" aria-live="polite">Bạn đã đăng nhập.</p>
           ) : configured ? (
             <>
               {securityControl}
@@ -61,33 +61,33 @@ export function AuthSurface({
                 disabled={googleDisabled}
                 onClick={() => {
                   if (googleDisabled) return
-                  setStatus('Dang chuyen den Google...')
-                  void onGoogleLogin().catch(() => setStatus('Khong the bat dau dang nhap Google.'))
+                  setStatus('Đang chuyển đến Google...')
+                  void onGoogleLogin().catch(() => setStatus('Không thể bắt đầu đăng nhập Google.'))
                 }}
               >
                 <LogIn size={17} />
-                Dang nhap bang Google
+                Đăng nhập bằng Google
               </button>
               {!securityReady ? (
-                <p className="auth-note" role="status">Xac minh Cloudflare Turnstile truoc khi dang nhap Google.</p>
+                <p className="auth-note" role="status">Xác minh Cloudflare Turnstile trước khi đăng nhập Google.</p>
               ) : null}
             </>
           ) : (
-            <p className="auth-note" role="alert">Auth chua cau hinh. Thieu Supabase public config.</p>
+            <p className="auth-note" role="alert">Chưa cấu hình đăng nhập. Thiếu cấu hình Supabase công khai.</p>
           )}
           <p className="auth-note" aria-live="polite">
-            {status || 'Tai khoan Google duoc dung de bao ve lich su hoi thoai cua ban.'}
+            {status || 'Tài khoản Google được dùng để bảo vệ lịch sử hội thoại của bạn.'}
           </p>
           {showBack ? (
             <button type="button" className="inline-action home-back" onClick={onBackToHome}>
-              Ve trang chu
+              Về trang chủ
             </button>
           ) : null}
         </section>
       </main>
 
       <footer className="home-footer">
-        Thong tin chi de tham khao. Luon doi chieu van ban chinh thuc truoc khi ap dung.
+        Thông tin chỉ để tham khảo. Luôn đối chiếu văn bản chính thức trước khi áp dụng.
       </footer>
     </div>
   )

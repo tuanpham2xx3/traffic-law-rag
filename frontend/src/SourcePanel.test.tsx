@@ -52,7 +52,7 @@ describe('SourcePanel', () => {
 
     const { container } = render(<SourcePanel citations={citations} selected={citations[0]} onSelect={vi.fn()} />)
 
-    expect(screen.getByText('Chua tai duoc chi tiet nguon. Ban co the thu mo lai sau.')).toBeTruthy()
+    expect(screen.getByText('Chưa tải được chi tiết nguồn. Bạn có thể thử mở lại sau.')).toBeTruthy()
     expect(screen.getAllByText('<strong>Khong render HTML</strong>')).toHaveLength(2)
     expect(screen.getByText('<img src=x onerror=alert(1)>Noi dung dang text')).toBeTruthy()
     expect(container.querySelector('img')).toBeNull()

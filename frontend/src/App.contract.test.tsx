@@ -132,9 +132,9 @@ describe('App backend contract boundaries', () => {
     window.history.replaceState(null, '', '/login')
     render(<App />)
 
-    expect(await screen.findByRole('heading', { name: /Dang nhap bang Google/ })).toBeTruthy()
-    expect(screen.getAllByText(/Auth chua cau hinh/).length).toBeGreaterThan(0)
-    expect(screen.queryByLabelText('Nhap cau hoi')).toBeNull()
+    expect(await screen.findByRole('heading', { name: /Đăng nhập bằng Google/ })).toBeTruthy()
+    expect(screen.getAllByText(/Chưa cấu hình đăng nhập/).length).toBeGreaterThan(0)
+    expect(screen.queryByLabelText('Nhập câu hỏi')).toBeNull()
     expect(document.querySelector('input[type="email"]')).toBeNull()
     expect(document.querySelector('input[type="password"]')).toBeNull()
     expect(screen.queryByText(/magic|phone|anonymous/i)).toBeNull()
@@ -148,8 +148,8 @@ describe('App backend contract boundaries', () => {
     render(<App />)
 
     await waitFor(() => expect(window.location.pathname).toBe('/'))
-    expect(await screen.findByRole('heading', { name: /Dang nhap bang Google/ })).toBeTruthy()
-    expect(screen.queryByLabelText('Nhap cau hoi')).toBeNull()
+    expect(await screen.findByRole('heading', { name: /Đăng nhập bằng Google/ })).toBeTruthy()
+    expect(screen.queryByLabelText('Nhập câu hỏi')).toBeNull()
   })
 
   it('does not enable Google login when the initial ready session is already expired', async () => {
@@ -164,11 +164,11 @@ describe('App backend contract boundaries', () => {
 
     render(<App />)
 
-    const googleButton = await screen.findByRole('button', { name: 'Dang nhap bang Google' })
+    const googleButton = await screen.findByRole('button', { name: 'Đăng nhập bằng Google' })
     expect(googleButton.hasAttribute('disabled')).toBe(true)
 
     await user.click(googleButton)
-    expect(screen.getByText(/Xac minh Cloudflare Turnstile/)).toBeTruthy()
+    expect(screen.getByText(/Xác minh Cloudflare Turnstile/)).toBeTruthy()
   })
 
   it('omits local thread IDs on the first ask, then uses the server conversation ID for follow-up asks', async () => {
@@ -207,9 +207,9 @@ describe('App backend contract boundaries', () => {
 
     const { container } = render(<App />)
 
-    await screen.findByLabelText('Nhap cau hoi')
-    await userEvent.type(screen.getByLabelText('Nhap cau hoi'), 'Cau hoi dau tien')
-    await userEvent.click(screen.getByRole('button', { name: /Gui/ }))
+    await screen.findByLabelText('Nhập câu hỏi')
+    await userEvent.type(screen.getByLabelText('Nhập câu hỏi'), 'Cau hoi dau tien')
+    await userEvent.click(screen.getByRole('button', { name: /Gửi/ }))
 
     await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(1))
     expect((apiMocks.ask.mock.calls[0][1] as AskRequest).conversationId).toBeUndefined()
@@ -221,12 +221,12 @@ describe('App backend contract boundaries', () => {
 
     await waitFor(() => expect(container.querySelector('.chat-grid')?.getAttribute('data-source-open')).toBe('true'))
     expect(window.location.pathname).toBe('/chat/conversation-1/sources/LAW-1%3A%3Achunk-1')
-    await waitFor(() => expect(screen.getByText(/Chua tai duoc chi tiet nguon/)).toBeTruthy())
+    await waitFor(() => expect(screen.getByText(/Chưa tải được chi tiết nguồn/)).toBeTruthy())
     expect(screen.getByText('Cau tra loi da xac minh.')).toBeTruthy()
     expect(screen.getByRole('button', { name: /\[1\] LAW-1::chunk-1/ })).toBeTruthy()
 
-    await userEvent.type(screen.getByLabelText('Nhap cau hoi'), 'Cau hoi tiep theo')
-    await userEvent.click(screen.getByRole('button', { name: /Gui/ }))
+    await userEvent.type(screen.getByLabelText('Nhập câu hỏi'), 'Cau hoi tiep theo')
+    await userEvent.click(screen.getByRole('button', { name: /Gửi/ }))
 
     await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(2))
     expect((apiMocks.ask.mock.calls[1][1] as AskRequest).conversationId).toBe('conversation-1')
@@ -240,20 +240,20 @@ describe('App backend contract boundaries', () => {
     apiMocks.hasAuthenticatedUser.mockReturnValue(true)
     apiMocks.createSession.mockResolvedValue(readySession)
     apiMocks.ask.mockRejectedValue(
-      new ApiRequestError(401, 'session', 'Phien bao mat can duoc xac minh lai. Cau hoi cua ban van duoc giu nguyen.'),
+      new ApiRequestError(401, 'session', 'Phien bao mat can duoc xác minh lại. Cau hoi cua ban van duoc giu nguyen.'),
     )
 
     render(<App />)
 
-    const composer = await screen.findByLabelText('Nhap cau hoi')
+    const composer = await screen.findByLabelText('Nhập câu hỏi')
     await userEvent.type(composer, 'Cau hoi can gui lai')
-    await userEvent.click(screen.getByRole('button', { name: /Gui/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Gửi/ }))
 
     await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(1))
     expect(composer).toHaveProperty('value', 'Cau hoi can gui lai')
-    expect(screen.getByLabelText('Noi dung hoi thoai').textContent).not.toContain('Cau hoi can gui lai')
-    expect(screen.getAllByText('Cuoc tro chuyen moi').length).toBeGreaterThan(0)
-    expect(screen.getByRole('button', { name: 'Xac minh lai phien' })).toBeTruthy()
+    expect(screen.getByLabelText('Nội dung hội thoại').textContent).not.toContain('Cau hoi can gui lai')
+    expect(screen.getAllByText('Cuộc trò chuyện mới').length).toBeGreaterThan(0)
+    expect(screen.getByRole('button', { name: 'Xác minh lại phiên' })).toBeTruthy()
   })
 
   it('falls back to polling when SSE construction throws after admission', async () => {
@@ -280,9 +280,9 @@ describe('App backend contract boundaries', () => {
 
     render(<App />)
 
-    const composer = await screen.findByLabelText('Nhap cau hoi')
+    const composer = await screen.findByLabelText('Nhập câu hỏi')
     await userEvent.type(composer, 'Kiem tra fallback')
-    await userEvent.click(screen.getByRole('button', { name: /Gui/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Gửi/ }))
 
     expect(await screen.findByText('Ket qua tu polling.')).toBeTruthy()
     expect(apiMocks.pollRequestStatus).toHaveBeenCalledWith(
@@ -312,16 +312,16 @@ describe('App backend contract boundaries', () => {
 
     render(<App />)
 
-    const composer = await screen.findByLabelText('Nhap cau hoi')
+    const composer = await screen.findByLabelText('Nhập câu hỏi')
     await userEvent.type(composer, 'Cau hoi dang cho')
-    await userEvent.click(screen.getByRole('button', { name: /Gui/ }))
-    await screen.findByRole('button', { name: /Dung/ })
+    await userEvent.click(screen.getByRole('button', { name: /Gửi/ }))
+    await screen.findByRole('button', { name: /Dừng/ })
 
     await userEvent.click(screen.getByRole('button', { name: /Hoi thoai B/ }))
-    await userEvent.click(screen.getByRole('button', { name: /Dung/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Dừng/ }))
     await userEvent.click(screen.getByRole('button', { name: /Cau hoi dang cho/ }))
 
     expect(cleanupSubscription).toHaveBeenCalledTimes(1)
-    expect(await screen.findByText('Da dung cho ket qua tren thiet bi nay.')).toBeTruthy()
+    expect(await screen.findByText('Đã dừng chờ kết quả trên thiết bị này.')).toBeTruthy()
   })
 })
