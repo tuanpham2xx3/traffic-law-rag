@@ -9,7 +9,8 @@ function url(path: string) {
 test('direct /chat redirects unauthenticated users home', async ({ page }) => {
   await page.goto(url('/chat'))
 
-  await expect(page.locator('.workspace')).toBeVisible()
+  await expect(page.locator('.home-page')).toBeVisible()
+  await expect(page.locator('.workspace')).toHaveCount(0)
   await expect(page.getByRole('heading', { name: /Dang nhap bang Google/ })).toBeVisible()
   await expect(page.getByRole('textbox', { name: /Nhap cau hoi/ })).toHaveCount(0)
   await expect(page).toHaveURL(/\/$/)
@@ -18,7 +19,8 @@ test('direct /chat redirects unauthenticated users home', async ({ page }) => {
 test('root renders the home auth gate', async ({ page }) => {
   await page.goto(baseUrl)
 
-  await expect(page.locator('.workspace')).toBeVisible()
+  await expect(page.locator('.home-page')).toBeVisible()
+  await expect(page.locator('.workspace')).toHaveCount(0)
   await expect(page.getByRole('heading', { name: /Dang nhap bang Google/ })).toBeVisible()
   await expect(page).toHaveURL(/\/$/)
 })

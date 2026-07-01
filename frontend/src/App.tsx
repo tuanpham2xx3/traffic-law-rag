@@ -735,6 +735,30 @@ function App() {
   const showSourcePanel = showChatRoute && sourceOpen && sourceAvailable
 
   if (!authReady) return <div className="session-band">Dang kiem tra dang nhap...</div>
+  if (route.surface === 'home' || route.surface === 'login') {
+    return (
+      <AuthSurface
+        configured={authConfigured}
+        authenticated={authenticated}
+        securityReady={session.status === 'ready' && !isSessionExpired(session)}
+        securityControl={
+          <div className="home-security" data-status={session.status} aria-live="polite">
+            <SessionStatus session={session} onRetry={refreshSession} />
+            <TurnstileChallenge
+              session={session}
+              onToken={(token) => {
+                setSession({ status: 'checking' })
+                void createSession(token).then(setSession)
+              }}
+            />
+          </div>
+        }
+        showBack={route.surface === 'login'}
+        onGoogleLogin={signInWithGoogle}
+        onBackToHome={() => navigate(homePath())}
+      />
+    )
+  }
 
   return (
     <Tooltip.Provider delayDuration={160}>
@@ -754,7 +778,7 @@ function App() {
             historyMode={historyMode(session, authenticated)}
             authenticated={authenticated}
             authAvailable={authConfigured}
-            authEntryVisible={route.surface !== 'login' && route.surface !== 'home'}
+            authEntryVisible={true}
             onLogin={() => navigate(homePath())}
           />
         </aside>
@@ -782,7 +806,7 @@ function App() {
                 historyMode={historyMode(session, authenticated)}
                 authenticated={authenticated}
                 authAvailable={authConfigured}
-                authEntryVisible={route.surface !== 'login' && route.surface !== 'home'}
+                authEntryVisible={true}
                 onLogin={() => {
                   navigate(homePath())
                   setSidebarOpen(false)
@@ -815,7 +839,7 @@ function App() {
                   Dang xuat
                 </button>
               ) : null}
-              {!authenticated && authConfigured && route.surface !== 'home' && route.surface !== 'login' ? (
+              {!authenticated && authConfigured ? (
                 <button type="button" className="sign-out-button" onClick={() => navigate(homePath())}>
                   Dang nhap
                 </button>
@@ -862,15 +886,7 @@ function App() {
           <div className="chat-grid" data-source-open={showSourcePanel}>
             <AssistantThreadRoot className="thread-panel">
               <div ref={timelineRef} className="timeline" aria-label="Noi dung hoi thoai">
-                {route.surface === 'home' || route.surface === 'login' ? (
-                  <AuthSurface
-                    configured={authConfigured}
-                    authenticated={authenticated}
-                    securityReady={session.status === 'ready' && !isSessionExpired(session)}
-                    onGoogleLogin={signInWithGoogle}
-                    onBackToHome={() => navigate(homePath())}
-                  />
-                ) : route.surface === 'not_found' ? (
+                {route.surface === 'not_found' ? (
                   <RouteFallback path={route.path} onBackToChat={() => navigate(chatPath(), { replace: true })} />
                 ) : (active?.messages.length ?? 0) === 0 ? (
                   <EmptyState onPick={sendMessage} />
