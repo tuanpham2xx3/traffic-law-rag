@@ -135,7 +135,7 @@ describe('MessageBubble', () => {
 
     await user.click(screen.getByRole('button', { name: /\[1\] Dieu 1/ }))
     expect(onCitation).toHaveBeenCalledWith(expect.objectContaining({ id: 'LAW-1::chunk-1' }))
-    expect(screen.getByText('Trace trace-1')).toBeTruthy()
+    expect(screen.queryByText('Trace trace-1')).toBeNull()
 
     const actions = screen.getByLabelText('Hanh dong tin nhan')
     expect(within(actions).getByRole('button', { name: 'Danh dau huu ich' })).toHaveProperty('disabled', true)

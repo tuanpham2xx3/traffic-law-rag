@@ -14,7 +14,7 @@ describe('EmptyState', () => {
 
     render(<EmptyState onPick={onPick} />)
 
-    expect(screen.getByRole('heading', { name: 'Hoi mot cau, xem nguon truoc khi tin.' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Ban can tra cuu quy dinh nao?' })).toBeTruthy()
 
     await user.click(screen.getByRole('button', { name: 'Xe may khong doi mu bao hiem bi xu phat the nao?' }))
     expect(onPick).toHaveBeenCalledWith('Xe may khong doi mu bao hiem bi xu phat the nao?')

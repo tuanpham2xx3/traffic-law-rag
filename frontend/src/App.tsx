@@ -14,7 +14,6 @@ import {
 } from 'lucide-react'
 import {
   answerTextFromPayload,
-  apiModeLabel,
   ask,
   createSession,
   deleteConversation,
@@ -719,11 +718,6 @@ function App() {
                 <span>Hoi dap phap ly co nguon</span>
               </div>
             </div>
-            <div className="top-status" aria-label="Trang thai ung dung">
-              <span className="mode-chip">{apiModeLabel()}</span>
-              <span className="mode-chip">{authStatusLabel(authenticated)}</span>
-              <span className="mode-chip">{sessionStatusLabel(session)}</span>
-            </div>
             <div className="top-actions">
               {authenticated ? (
                 <button type="button" className="sign-out-button" onClick={() => void handleSignOut()}>
@@ -740,6 +734,7 @@ function App() {
               </IconButton>
               <IconButton
                 label={sourceAvailable ? (sourceOpen ? 'An nguon' : 'Mo nguon') : 'Chua co nguon'}
+                className={sourceAvailable ? 'source-action' : ''}
                 disabled={!sourceAvailable}
                 onClick={() => {
                   const mobile = window.matchMedia('(max-width: 1050px)').matches
@@ -757,7 +752,12 @@ function App() {
 
           {operationError ? <div className="operation-error" role="alert">{operationError}</div> : null}
 
-          <section className="session-band" data-visible={session.status !== 'ready'} aria-live="polite">
+          <section
+            className="session-band"
+            data-visible={session.status !== 'ready'}
+            data-status={session.status}
+            aria-live="polite"
+          >
             <SessionStatus session={session} onRetry={refreshSession} />
             <TurnstileChallenge
               session={session}
@@ -958,18 +958,6 @@ function historyMode(session: SessionState, authenticated: boolean): string {
   if (session.status === 'ready' && session.mock) return 'Mock local, hoi thoai chi giu trong bo nho tab nay'
   if (authenticated) return 'Lich su server-backed theo tai khoan'
   return 'Hoi thoai hien tai giu tam trong phien nay'
-}
-
-function authStatusLabel(authenticated: boolean): string {
-  if (!authConfigured) return 'Auth chua cau hinh'
-  return authenticated ? 'Da dang nhap' : 'Chua dang nhap'
-}
-
-function sessionStatusLabel(session: SessionState): string {
-  if (session.status === 'checking') return 'Dang tao phien'
-  if (session.status === 'ready') return session.mock ? 'Phien mock san sang' : 'Phien bao mat san sang'
-  if (session.status === 'missing') return 'Can xac minh phien'
-  return 'Phien loi'
 }
 
 function SidebarContent({

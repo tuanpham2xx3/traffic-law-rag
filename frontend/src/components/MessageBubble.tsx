@@ -77,8 +77,6 @@ export function MessageBubble({
             ))}
           </div>
         ) : null}
-        {finalAnswer && message.traceId ? <small className="trace">Trace {message.traceId}</small> : null}
-        {message.errorClass ? <small className="trace">State {message.errorClass}</small> : null}
       </div>
       <div className="message-actions" aria-label="Hanh dong tin nhan">
         <IconButton label="Sao chep" onClick={onCopy}>
@@ -135,7 +133,9 @@ export function MessageBubble({
               </label>
             ))}
           </div>
+          <label className="sr-only" htmlFor={`feedback-comment-${message.id}`}>Ghi chu phan hoi</label>
           <textarea
+            id={`feedback-comment-${message.id}`}
             value={message.feedbackComment ?? ''}
             maxLength={500}
             placeholder="Ghi chu tuy chon, khong nhap thong tin ca nhan."

@@ -396,22 +396,22 @@ Purpose: make the existing product IA read clearly without a full visual reset.
 
 Dev checklist:
 
-- [ ] Reduce visible technical chips in top bar.
-- [ ] Make primary actions obvious: send, login when needed, source after final
+- [x] Reduce visible technical chips in top bar.
+- [x] Make primary actions obvious: send, login when needed, source after final
       answer.
-- [ ] Make secondary actions quieter: history, source toggle, retry.
-- [ ] Make destructive/error/security states visually distinct.
-- [ ] Tighten empty state into compact chat-first state.
-- [ ] Use cards only for messages, source entries, drawers, and modals.
-- [ ] Audit mobile text wrapping and fixed control dimensions.
+- [x] Make secondary actions quieter: history, source toggle, retry.
+- [x] Make destructive/error/security states visually distinct.
+- [x] Tighten empty state into compact chat-first state.
+- [x] Use cards only for messages, source entries, drawers, and modals.
+- [x] Audit mobile text wrapping and fixed control dimensions.
 
 Tests:
 
-- [ ] Browser QA at 1440x900, 768x1024, 430x932, 390x844.
-- [ ] No horizontal overflow.
-- [ ] No severe console errors.
-- [ ] Keyboard reaches sidebar/drawer/source/clarification/composer.
-- [ ] Reduced-motion mode does not hide essential information.
+- [x] Browser QA at 1440x900, 768x1024, 430x932, 390x844.
+- [x] No horizontal overflow.
+- [x] No severe console errors.
+- [x] Keyboard reaches sidebar/drawer/source/clarification/composer.
+- [x] Reduced-motion mode does not hide essential information.
 
 Acceptance:
 

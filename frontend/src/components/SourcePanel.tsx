@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react'
 import { FileText } from 'lucide-react'
 import type { Citation } from '../types'
 
@@ -12,12 +11,6 @@ export function SourcePanel({
   onSelect: (citation: Citation) => void
 }) {
   const active = selected ?? citations[0]
-  const detailRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    if (active) detailRef.current?.focus()
-  }, [active])
-
   return (
     <div className="source-inner">
       <div className="source-header">
@@ -47,8 +40,8 @@ export function SourcePanel({
             ))}
           </div>
           {active ? (
-            <div ref={detailRef} className="source-detail" tabIndex={-1}>
-              <span className="state-chip">{active.verifierStatus ?? 'verified'}</span>
+            <div className="source-detail">
+              <span className="state-chip">{sourceStatusLabel(active.verifierStatus)}</span>
               <h3>{active.title ?? active.id}</h3>
               <dl>
                 <div>
@@ -68,7 +61,7 @@ export function SourcePanel({
                 <p className="source-heading-chain">{active.headingChain.join(' / ')}</p>
               ) : null}
               {active.sourceUnavailable ? (
-                <p>Chua tai duoc chi tiet nguon. Citation ID van duoc giu de kiem tra lai.</p>
+                <p>Chua tai duoc chi tiet nguon. Ban co the thu mo lai sau.</p>
               ) : null}
               {active.fullText ?? active.text ?? active.excerpt ? (
                 <pre className="source-full-text">{active.fullText ?? active.text ?? active.excerpt}</pre>
@@ -79,4 +72,10 @@ export function SourcePanel({
       )}
     </div>
   )
+}
+
+function sourceStatusLabel(status?: string) {
+  if (!status || status === 'verified' || status === 'passed') return 'Da xac minh'
+  if (status === 'failed' || status === 'rejected') return 'Can kiem tra lai'
+  return 'Dang doi chieu'
 }

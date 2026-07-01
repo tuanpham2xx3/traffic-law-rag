@@ -47,7 +47,7 @@ export function AuthSurface({
         <p className="auth-note" role="alert">Auth chua cau hinh. Thieu Supabase public config.</p>
       )}
       <p className="auth-note" aria-live="polite">
-        {status || 'Backend chi nhan Supabase Bearer access token, khong nhan Google token truc tiep.'}
+        {status || 'Tai khoan Google duoc dung de bao ve lich su hoi thoai cua ban.'}
       </p>
       <button type="button" className="inline-action" onClick={onBackToHome}>
         Ve trang chu

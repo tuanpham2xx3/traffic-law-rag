@@ -1,16 +1,16 @@
 const SAMPLE_QUESTIONS = [
   'Xe may khong doi mu bao hiem bi xu phat the nao?',
   'Quy dinh ve diem giay phep lai xe co hieu luc tu ngay nao?',
-  'Nguon nao dang duoc dung de tra loi cau hoi nay?',
+  'Vuot den do bi phat bao nhieu tien?',
 ]
 
 export function EmptyState({ onPick }: { onPick: (text: string) => void | Promise<void> }) {
   return (
     <div className="empty-state">
-      <p className="eyebrow">Tra loi co nguon</p>
-      <h2>Hoi mot cau, xem nguon truoc khi tin.</h2>
+      <p className="eyebrow">Hoi dap phap ly giao thong</p>
+      <h2>Ban can tra cuu quy dinh nao?</h2>
       <p>
-        Cau tra loi chi hien thi sau khi he thong truy xuat va doi chieu nguon phap ly lien quan.
+        Dat cau hoi cu the. Moi cau tra loi deu kem nguon de ban doi chieu.
       </p>
       <div className="sample-grid">
         {SAMPLE_QUESTIONS.map((sample) => (

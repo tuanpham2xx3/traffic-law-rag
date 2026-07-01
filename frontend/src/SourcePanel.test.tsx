@@ -32,7 +32,7 @@ describe('SourcePanel', () => {
     expect(screen.getByText('Nguyen van quy dinh public ve trat tu an toan giao thong.')).toBeTruthy()
     expect(document.body.textContent).not.toContain('corpus-v1-local-20260628')
     expect(document.body.textContent).not.toContain('sha256:')
-    await waitFor(() => expect(document.activeElement?.className).toContain('source-detail'))
+    await waitFor(() => expect(document.activeElement?.className).not.toContain('source-detail'))
   })
 
   it('shows a controlled unavailable state and does not expose source internals or raw HTML markup', () => {
@@ -52,7 +52,7 @@ describe('SourcePanel', () => {
 
     const { container } = render(<SourcePanel citations={citations} selected={citations[0]} onSelect={vi.fn()} />)
 
-    expect(screen.getByText('Chua tai duoc chi tiet nguon. Citation ID van duoc giu de kiem tra lai.')).toBeTruthy()
+    expect(screen.getByText('Chua tai duoc chi tiet nguon. Ban co the thu mo lai sau.')).toBeTruthy()
     expect(screen.getAllByText('<strong>Khong render HTML</strong>')).toHaveLength(2)
     expect(screen.getByText('<img src=x onerror=alert(1)>Noi dung dang text')).toBeTruthy()
     expect(container.querySelector('img')).toBeNull()
