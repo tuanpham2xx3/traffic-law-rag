@@ -46,6 +46,8 @@ These cannot regress during the redesign.
   mutation paths that require it.
 - Google-only Supabase OAuth remains the only auth UI. No email, password,
   magic link, phone, anonymous, or custom credential login.
+- Google OAuth must remain disabled until the Cloudflare Turnstile-backed
+  browser session is ready.
 - Backend receives only the Supabase Bearer access token, never Google tokens,
   client secrets, provider profile payloads, or JWT-derived user IDs.
 - A new chat remains a frontend-only empty state until the first `/v1/ask`.
@@ -300,6 +302,7 @@ Progress:
       account surface.
 - [x] `/login` hides duplicate sidebar Google actions and keeps credential
       controls absent.
+- [x] Google login is disabled until the Turnstile-backed session is ready.
 - [x] Sign-out clears Supabase token, authenticated history, selected source,
       search, rename state, and returns to `/`.
 

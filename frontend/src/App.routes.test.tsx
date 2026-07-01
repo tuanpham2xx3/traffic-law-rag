@@ -204,6 +204,27 @@ describe('App route integration', () => {
     expect(document.querySelector('input[type="password"]')).toBeNull()
   })
 
+  it('requires the Turnstile-backed session before starting Google login', async () => {
+    apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+    apiMocks.createSession.mockResolvedValue({
+      status: 'missing',
+      message: 'Turnstile verification is required before creating a chat session.',
+    })
+    authMocks.currentAuthSession.mockResolvedValue(null)
+    const user = userEvent.setup()
+
+    const App = (await import('./App')).default
+    render(<App />)
+
+    const googleButton = await screen.findByRole('button', { name: 'Dang nhap bang Google' })
+    expect((googleButton as HTMLButtonElement).disabled).toBe(true)
+    expect(screen.getByText(/Xac minh Cloudflare Turnstile/)).toBeTruthy()
+
+    await user.click(googleButton)
+
+    expect(authMocks.signInWithGoogle).not.toHaveBeenCalled()
+  })
+
   it('signs out by clearing authenticated history state and returning home', async () => {
     const user = userEvent.setup()
     const App = (await import('./App')).default

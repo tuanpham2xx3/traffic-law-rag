@@ -735,6 +735,7 @@ function App() {
                   <AuthSurface
                     configured={authConfigured}
                     authenticated={authenticated}
+                    securityReady={session.status === 'ready'}
                     onGoogleLogin={signInWithGoogle}
                     onBackToHome={() => navigate(homePath())}
                   />
