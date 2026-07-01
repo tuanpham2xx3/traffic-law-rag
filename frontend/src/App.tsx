@@ -415,7 +415,6 @@ function App() {
     if (!failed && !refused && citations.length > 0) {
       void resolveCitations(citations.map((citation) => citation.id))
         .then((details) => {
-          if (details.length === 0) return
           const enriched = mergeCitationDetails(citations, details)
           updateAssistant(conversationId, id, { citations: enriched })
           setSelectedCitation((current) => {
@@ -424,8 +423,11 @@ function App() {
           })
         })
         .catch(() => {
-          updateAssistant(conversationId, id, {
-            citations: citations.map((citation) => ({ ...citation, sourceUnavailable: true })),
+          const unavailable = citations.map((citation) => ({ ...citation, sourceUnavailable: true }))
+          updateAssistant(conversationId, id, { citations: unavailable })
+          setSelectedCitation((current) => {
+            if (!current) return unavailable[0] ?? null
+            return unavailable.find((citation) => citation.id === current.id) ?? current
           })
         })
     }
@@ -533,7 +535,6 @@ function App() {
   const canSend = ready && composer.trim().length > 0 && !isSending
 
   if (!authReady) return <div className="session-band">Dang kiem tra dang nhap...</div>
-  if (authConfigured && !authenticated) return <AuthGate />
 
   return (
     <Tooltip.Provider delayDuration={160}>
@@ -551,6 +552,8 @@ function App() {
             onDelete={removeChat}
             onRename={renameChat}
             historyMode={historyMode(session, authenticated)}
+            authenticated={authenticated}
+            authAvailable={authConfigured}
           />
         </aside>
 
@@ -575,6 +578,8 @@ function App() {
                 onDelete={removeChat}
                 onRename={renameChat}
                 historyMode={historyMode(session, authenticated)}
+                authenticated={authenticated}
+                authAvailable={authConfigured}
               />
             </Dialog.Content>
           </Dialog.Portal>
@@ -749,33 +754,30 @@ function AnalyticsConsentBanner({
   )
 }
 
-function AuthGate() {
+function AuthHistoryPrompt() {
   const [status, setStatus] = useState('')
 
   return (
-    <main className="auth-shell">
-      <section className="auth-panel" aria-labelledby="auth-title">
-        <div className="brand-mark">GT</div>
-        <div>
-          <p className="eyebrow">Dang nhap bao mat</p>
-          <h1 id="auth-title">Giao thong RAG</h1>
-          <p>Dang nhap bang Google de tai lich su hoi thoai theo tai khoan Supabase.</p>
-        </div>
-        <button
-          type="button"
-          className="send-button auth-google-button"
-          onClick={() => {
-            setStatus('Dang chuyen den Google...')
-            void signInWithGoogle().catch(() => setStatus('Khong the bat dau dang nhap Google.'))
-          }}
-        >
-          Dang nhap bang Google
-        </button>
-        <p className="auth-note" aria-live="polite">
-          {status || 'Frontend chi su dung Supabase access token cho cac yeu cau backend.'}
-        </p>
-      </section>
-    </main>
+    <section className="history-auth-prompt" aria-labelledby="history-auth-title">
+      <div>
+        <p className="eyebrow">Lich su tai khoan</p>
+        <h2 id="history-auth-title">Dang nhap de tai lich su server</h2>
+        <p>Chat hien tai van tam thoi trong tab nay. Lich su theo tai khoan can Supabase Google OAuth.</p>
+      </div>
+      <button
+        type="button"
+        className="send-button auth-google-button"
+        onClick={() => {
+          setStatus('Dang chuyen den Google...')
+          void signInWithGoogle().catch(() => setStatus('Khong the bat dau dang nhap Google.'))
+        }}
+      >
+        Dang nhap bang Google
+      </button>
+      <p className="auth-note" aria-live="polite">
+        {status || 'Chi Supabase access token duoc dung cho backend history.'}
+      </p>
+    </section>
   )
 }
 
@@ -853,6 +855,8 @@ function SidebarContent({
   onDelete,
   onRename,
   historyMode,
+  authenticated,
+  authAvailable,
 }: {
   conversations: Conversation[]
   activeId: string
@@ -865,6 +869,8 @@ function SidebarContent({
   onDelete: (id: string) => void
   onRename: (id: string, title: string) => void
   historyMode: string
+  authenticated: boolean
+  authAvailable: boolean
 }) {
   return (
     <div className="sidebar-inner">
@@ -879,6 +885,7 @@ function SidebarContent({
         <MessageSquarePlus size={17} />
         Cuoc tro chuyen moi
       </button>
+      {authAvailable && !authenticated ? <AuthHistoryPrompt /> : null}
       <label className="search-box">
         <Search size={16} />
         <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tim hoi thoai" />
@@ -1201,7 +1208,7 @@ function SkeletonAnswer() {
   )
 }
 
-function SourcePanel({
+export function SourcePanel({
   citations,
   selected,
   onSelect,

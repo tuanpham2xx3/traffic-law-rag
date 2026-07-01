@@ -12,7 +12,9 @@ import type {
 } from '../types'
 
 const API_BASE = import.meta.env.VITE_TRAFFIC_RAG_API_BASE?.replace(/\/$/, '') ?? ''
-const MOCK_API = import.meta.env.VITE_TRAFFIC_RAG_MOCK !== 'false' && !API_BASE
+const MOCK_API =
+  import.meta.env.VITE_TRAFFIC_RAG_MOCK === 'true' ||
+  (import.meta.env.VITE_TRAFFIC_RAG_MOCK !== 'false' && !API_BASE)
 const PUBLIC_HOST = import.meta.env.VITE_TRAFFIC_RAG_PUBLIC_HOST ?? 'hoidapgiaothong.pqt69.site'
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
 
@@ -410,10 +412,10 @@ export function normalizeCitations(payload: AnswerPayload): Citation[] {
 }
 
 export function mergeCitationDetails(citations: Citation[], details: Citation[]): Citation[] {
-  const byId = new Map(details.map((detail) => [detail.id, detail]))
+  const byId = new Map(details.filter((detail) => detail.id).map((detail) => [detail.id, detail]))
   return citations.map((citation) => {
     const detail = byId.get(citation.id)
-    return detail ? { ...citation, ...detail } : citation
+    return detail ? { ...citation, ...detail, sourceUnavailable: false } : { ...citation, sourceUnavailable: true }
   })
 }
 

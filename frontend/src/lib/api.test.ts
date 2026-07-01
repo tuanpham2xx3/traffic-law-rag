@@ -53,8 +53,20 @@ describe('normalizeCitations', () => {
     )
 
     expect(merged.map((citation) => citation.id)).toEqual(['chunk-1', 'chunk-2'])
-    expect(merged[0]).toMatchObject({ provision: 'chunk-1' })
+    expect(merged[0]).toMatchObject({ provision: 'chunk-1', sourceUnavailable: true })
     expect(merged[1]).toMatchObject({ title: 'Van ban 2', fullText: 'Nguyen van 2' })
+  })
+
+  it('marks unresolved citations unavailable by exact ID only', () => {
+    const merged = mergeCitationDetails(
+      [{ id: 'chunk-1', provision: 'chunk-1' }, { id: 'chunk-10', provision: 'chunk-10' }],
+      [{ id: 'chunk-10', title: 'Dung ID', fullText: 'Noi dung dung ID' }, { id: '', title: 'Bo qua' }],
+    )
+
+    expect(merged).toMatchObject([
+      { id: 'chunk-1', sourceUnavailable: true },
+      { id: 'chunk-10', title: 'Dung ID', sourceUnavailable: false },
+    ])
   })
 })
 
@@ -118,6 +130,19 @@ describe('session and ask API', () => {
   it('creates a mock session without secrets in local mode', async () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', '')
     vi.stubEnv('VITE_TRAFFIC_RAG_MOCK', '')
+    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', '')
+
+    const { createSession: createMockSession } = await import('./api')
+    await expect(createMockSession()).resolves.toMatchObject({
+      status: 'ready',
+      csrfToken: 'mock-csrf',
+      mock: true,
+    })
+  })
+
+  it('lets explicit mock mode override a configured API base for local smoke tests', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubEnv('VITE_TRAFFIC_RAG_MOCK', 'true')
     vi.stubEnv('VITE_TURNSTILE_SITE_KEY', '')
 
     const { createSession: createMockSession } = await import('./api')

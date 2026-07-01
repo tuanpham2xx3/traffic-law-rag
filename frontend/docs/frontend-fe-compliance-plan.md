@@ -581,26 +581,128 @@ OAuth flow for the first release.
 
 ### Dev Checklist
 
-- [ ] Replace `sendMagicLink()` with `signInWithGoogle()` in `src/lib/auth.ts`.
-- [ ] Remove email state/input/copy from `AuthGate`.
-- [ ] Render a single Google login primary action.
-- [ ] Keep PKCE/session handling and session storage.
-- [ ] Keep sign-out behavior.
-- [ ] Update docs/checklists that mention magic-link auth.
+- [x] Replace `sendMagicLink()` with `signInWithGoogle()` in `src/lib/auth.ts`.
+- [x] Remove email state/input/copy from `AuthGate`.
+- [x] Render a single Google login primary action.
+- [x] Keep PKCE/session handling and session storage.
+- [x] Keep sign-out behavior.
+- [x] Update docs/checklists that mention magic-link auth.
 
 ### Test And Debug Checklist
 
-- [ ] Unit test `signInWithGoogle()` calls Supabase OAuth provider `google`.
-- [ ] Unit test auth helper fails closed when Supabase config is missing.
-- [ ] Browser smoke with fake Supabase public config shows only Google login.
-- [ ] Browser smoke verifies email/password/magic-link controls are absent.
-- [ ] Existing chat/session tests still pass in mock unauthenticated mode.
+- [x] Unit test `signInWithGoogle()` calls Supabase OAuth provider `google`.
+- [x] Unit test auth helper fails closed when Supabase config is missing.
+- [x] Browser smoke with fake Supabase public config shows only Google login.
+- [x] Browser smoke verifies email/password/magic-link controls are absent.
+- [x] Existing chat/session tests still pass in mock unauthenticated mode.
 
 ### Acceptance Criteria
 
 - No runtime UI path asks the user to type an email for authentication.
 - No source code path calls Supabase OTP/magic-link login.
 - Google-only auth gate meets the first-release requirements.
+
+## FE-12: CIT-01 Citation Detail Resolution
+
+Backend contract: CIT-01.
+
+### Goal
+
+Make final-answer sources inspectable through backend-resolved citation details
+only. The browser must treat citation IDs as opaque and must preserve the answer
+when detail resolution is missing or fails.
+
+### Requirements
+
+- Resolve source details only through `POST /v1/citations/resolve`.
+- Send only `citation_ids` in the request body.
+- Do not fetch official-law websites, R2, Supabase storage, raw PDF URLs, local
+  paths, provider payloads, answer text, chat text, JWT-derived user IDs, or
+  trace internals for citation detail.
+- Merge resolved details into the existing citation array by exact ID while
+  preserving backend answer order.
+- Show document title, official symbol, provision label, effective date/status,
+  verifier/source status, full public legal text, content hash, and corpus
+  version when present.
+- Render legal text as text, never unsanitized HTML.
+- If resolution fails or a citation is unknown, keep inline markers and show a
+  controlled "source detail unavailable" state.
+- Show source detail only for final assistant answers.
+
+### Dev Checklist
+
+- [x] Keep `resolveCitations()` scoped to `/v1/citations/resolve`.
+- [x] Filter/unique citation IDs before sending.
+- [x] Map snake_case backend detail fields into frontend citation metadata.
+- [x] Add unavailable markers for citations missing from resolve output.
+- [x] Ensure SourcePanel hides local path/source internals and raw HTML.
+- [x] Keep source drawer keyboard focus after selecting/resolving details.
+
+### Test And Debug Checklist
+
+- [x] Unit test `normalizeCitations()` preserves opaque IDs and verifier status.
+- [x] Unit test `resolveCitations()` sends only citation IDs.
+- [x] Unit test merge preserves answer order and marks unknown citations
+      unavailable.
+- [x] Component test SourcePanel renders legal text and provision metadata.
+- [x] Component test SourcePanel never renders `source_md`, local paths, or raw
+      HTML as markup.
+- [x] Browser smoke final-answer source panel on desktop and mobile widths.
+
+### Acceptance Criteria
+
+- Source inspection is backend-controlled and safe.
+- A citation resolve failure never erases or reclassifies the answer.
+- Users can see when details are unavailable without losing citation markers.
+
+## FE-13: Authenticated History Access Prompt
+
+Backend contract: BE-11.
+
+### Goal
+
+Google OAuth should gate authenticated server-backed history access, not the
+entire public chat workspace. Unauthenticated users can still use the active
+ephemeral tab/session chat when the anonymous session is ready.
+
+### Requirements
+
+- When Supabase auth is configured and the user is unauthenticated, render the
+  chat workspace with an in-context Google-only login prompt before history
+  access.
+- The login prompt must expose one primary action:
+  `Dang nhap bang Google`.
+- Do not render email, password, magic-link, phone, anonymous, or custom
+  credential controls.
+- Keep unauthenticated conversation state in memory only.
+- After OAuth/session detection, load server-backed conversations and send only
+  the Supabase Bearer access token to backend history endpoints.
+- Keep sign-out visible when authenticated and clear authenticated UI state
+  after Supabase `signOut`.
+
+### Dev Checklist
+
+- [x] Remove the full-app unauthenticated return gate.
+- [x] Add a sidebar/top-bar Google login prompt for server history access.
+- [x] Keep local new chat, composer, Turnstile/session handling, and source
+      panel reachable while unauthenticated.
+- [x] Keep history load/rename/delete behind `hasAuthenticatedUser()`.
+- [x] Preserve auth-not-configured copy when Supabase public values are missing.
+
+### Test And Debug Checklist
+
+- [x] Browser smoke with auth configured shows chat workspace plus only Google
+      login controls.
+- [x] Browser smoke confirms email/password/magic-link controls are absent.
+- [x] Browser smoke confirms the composer remains visible in unauthenticated
+      ephemeral mode.
+- [x] Unit/e2e coverage keeps sign-out and signed-in status behavior intact.
+
+### Acceptance Criteria
+
+- Google login is required for authenticated history, not for reading the public
+  chat UI.
+- Public chat and session recovery remain usable before login.
 
 ## Recommended Implementation Order
 
@@ -611,7 +713,9 @@ OAuth flow for the first release.
 5. FE-06, FE-07, and FE-08: harden error, feedback, and source rules.
 6. FE-09: complete test gate and browser QA.
 7. FE-11: replace magic-link auth with Google-only OAuth.
-8. FE-10 final pass: update docs and handoff notes.
+8. FE-12: harden backend-resolved citation detail.
+9. FE-13: make auth the history access prompt, not a full workspace lock.
+10. FE-10 final pass: update docs and handoff notes.
 
 ## Overall Definition Of Done
 
@@ -626,6 +730,9 @@ OAuth flow for the first release.
 - [ ] `npm run lint` passes.
 - [ ] `npm run test` passes.
 - [ ] `npm run build` passes.
-- [ ] Browser smoke passes at desktop and mobile widths.
+- [x] Browser smoke passes at desktop and mobile widths.
 - [ ] Docs use FE ownership labels and do not revive deprecated requirements.
 - [ ] Auth gate is Google-only when Supabase auth is configured.
+- [x] Citation detail is resolved only through backend `/v1/citations/resolve`.
+- [x] Authenticated history access is Google-gated without blocking ephemeral
+      chat.
