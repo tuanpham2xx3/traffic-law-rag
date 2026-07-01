@@ -29,6 +29,7 @@ public chat UI, except for the separate ops surface loaded only on the ops host.
 - `@assistant-ui/react` primitives/custom-runtime foundation.
 - Lucide icons only when an icon clarifies a concrete action or state.
 - Supabase browser auth may use only public/publishable Supabase values.
+- Authentication is Google-only through Supabase OAuth for the first release.
 - Static production build served by FastAPI.
 
 ## Current backend-aligned rules
@@ -36,8 +37,17 @@ public chat UI, except for the separate ops surface loaded only on the ops host.
 ### BE-11 — authenticated server-backed history
 
 - Supabase Auth is the source of authenticated user identity.
-- The frontend must support Supabase PKCE/magic-link login when auth is
-  configured.
+- The frontend must support Google-only Supabase OAuth login when auth is
+  configured:
+  - call Supabase `signInWithOAuth({ provider: "google" })`;
+  - use Supabase PKCE/session handling in the browser;
+  - do not implement email/password, magic-link, phone, anonymous, or custom
+    credential login UI;
+  - do not ask the user to type an email address for authentication;
+  - show a single primary action such as "Đăng nhập bằng Google".
+- The backend still receives only the Supabase Bearer access token. It must not
+  receive Google OAuth client secrets, Google ID tokens directly from the
+  browser, or provider-specific profile payloads.
 - Persistent conversation history is server-backed, owner-scoped, and loaded
   through backend endpoints:
   - `GET /v1/conversations`
@@ -185,8 +195,13 @@ Clarification UI requirements:
    - Store the returned CSRF token only in browser memory.
 
 2. Authentication and conversation management.
-   - If Supabase Auth is configured, show a clear login flow before
+   - If Supabase Auth is configured, show a clear Google-only login flow before
      authenticated history access.
+   - The unauthenticated auth gate must not render email input, password input,
+     magic-link copy, phone login, or anonymous login controls.
+   - After Google OAuth callback/session detection, store only the Supabase
+     access token in memory for backend `Authorization: Bearer ...` calls.
+   - Provide a visible sign-out action that calls Supabase `signOut`.
    - Create a new local empty chat.
    - Load server-backed conversations for the authenticated user.
    - Rename conversation through the backend.
@@ -289,6 +304,10 @@ Clarification UI requirements:
   configuration:
   - `VITE_SUPABASE_URL`
   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+- Google-only auth mode requires Supabase Google provider to be enabled and the
+  production/local app origins to be registered in Google OAuth and Supabase
+  redirect URL settings. The frontend must fail closed with "auth not
+  configured" copy when either public Supabase value is missing.
 - Optional GA4 mode requires:
   - `VITE_GA4_ENABLED=true`
   - `VITE_GA4_MEASUREMENT_ID=G-...`
@@ -299,5 +318,11 @@ Clarification UI requirements:
   - `npm run test`
   - `npm run build`
   - browser smoke at desktop and mobile widths
+  - Google OAuth browser smoke:
+    - unauthenticated UI shows only the Google login action;
+    - OAuth redirects through Supabase and returns to the app;
+    - authenticated top bar/session state changes to signed in;
+    - sign-out clears authenticated UI state;
+    - email/password/magic-link controls are absent;
   - BE-15 clarification browser smoke once implemented
   - GA4 activation smoke only when GA4 is explicitly enabled

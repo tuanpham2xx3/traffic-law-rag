@@ -23,7 +23,21 @@ data/tesseract-tessdata/tessdata/*.traineddata
 # Local secrets / provider API keys
 .env
 .env.*
+!.env.example
+!frontend/.env.example
 config/*.keys.env
 config/*.secrets.env
 config/*.test.env
 deploy/**/*.test.env
+
+# Filled production/live env files copied from templates.
+# Keep *.template and *.example files trackable; ignore only real env copies.
+secrets/
+production.env
+config/production.daytona.env
+config/env-templates/*.env
+deploy/daytona/production.env
+deploy/**/production.env
+*.local.env
+!*.env.example
+!**/*.env.example
