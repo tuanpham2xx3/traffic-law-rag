@@ -23,6 +23,7 @@ const EVENT_TYPES: RequestStage[] = [
   'verifying_sources',
   'generating',
   'verifying_answer',
+  'needs_clarification',
   'completed',
   'refused',
   'failed',
@@ -181,12 +182,24 @@ export async function createSession(turnstileToken?: string): Promise<SessionSta
 
 export async function ask(session: Extract<SessionState, { status: 'ready' }>, request: AskRequest): Promise<AskAccepted> {
   if (MOCK_API) {
+    const mockKind = request.clarificationAction
+      ? 'clarified'
+      : request.message.toLowerCase().includes('clarification') || request.message.toLowerCase().includes('lam ro')
+        ? 'clarify'
+        : 'answer'
     return {
-      requestId: `mock-${request.idempotencyKey}`,
-      eventUrl: `/mock/events/${request.idempotencyKey}`,
+      requestId: `mock-${mockKind}-${request.idempotencyKey}`,
+      eventUrl: `/mock/events/${mockKind}-${request.idempotencyKey}`,
       conversationId: request.conversationId ?? `mock-conversation-${request.idempotencyKey}`,
     }
   }
+  const body: Record<string, string | undefined> = {
+    conversation_id: request.conversationId,
+    idempotency_key: request.idempotencyKey,
+    message: request.message,
+  }
+  if (request.clarificationId) body.clarification_id = request.clarificationId
+  if (request.clarificationAction) body.clarification_action = request.clarificationAction
 
   const response = await fetch(`${API_BASE}/v1/ask`, {
     method: 'POST',
@@ -196,11 +209,7 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }>, r
       'x-csrf-token': session.csrfToken,
       ...(supabaseAccessToken ? { authorization: `Bearer ${supabaseAccessToken}` } : {}),
     },
-    body: JSON.stringify({
-      conversation_id: request.conversationId,
-      idempotency_key: request.idempotencyKey,
-      message: request.message,
-    }),
+    body: JSON.stringify(body),
   })
 
   if (!response.ok) {
@@ -214,7 +223,9 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }>, r
 }
 
 export async function getRequestStatus(requestId: string): Promise<AnswerPayload> {
-  if (MOCK_API || requestId.startsWith('mock-')) return mockAnswer()
+  if (MOCK_API || requestId.startsWith('mock-')) {
+    return requestId.includes('clarify-') ? mockClarification() : mockAnswer()
+  }
 
   const response = await fetch(`${API_BASE}/v1/requests/${encodeURIComponent(requestId)}`, {
     method: 'GET',
@@ -241,7 +252,9 @@ export async function pollRequestStatus(
     const payload = await getRequestStatus(requestId)
     const stage = normalizeStage(payload.status)
     if (stage) handlers.onStage?.(stage)
-    if (stage === 'completed' || stage === 'refused' || stage === 'failed') return payload
+    if (stage === 'completed' || stage === 'refused' || stage === 'failed' || stage === 'needs_clarification') {
+      return payload
+    }
     if (Date.now() - started > POLL_TIMEOUT_MS) {
       throw new ApiRequestError(408, 'poll_timeout', 'Qua thoi gian cho ket qua xac minh.')
     }
@@ -269,6 +282,11 @@ export function subscribeToRequest(
         await delay(stage === 'queued' ? 420 : 280)
       }
       if (closed) return
+      if (eventUrl.includes('clarify-')) {
+        handlers.onStage('needs_clarification')
+        handlers.onCompleted(mockClarification())
+        return
+      }
       handlers.onStage('completed')
       handlers.onCompleted(mockAnswer())
     }
@@ -282,7 +300,7 @@ export function subscribeToRequest(
   for (const type of EVENT_TYPES) {
     events.addEventListener(type, (event) => {
       handlers.onStage(type)
-      if (type === 'completed' || type === 'refused' || type === 'failed') {
+      if (type === 'completed' || type === 'refused' || type === 'failed' || type === 'needs_clarification') {
         try {
           handlers.onCompleted(JSON.parse((event as MessageEvent).data || '{}') as AnswerPayload)
         } catch {
@@ -353,6 +371,7 @@ export function normalizeCitations(payload: AnswerPayload): Citation[] {
 }
 
 export function answerTextFromPayload(payload: AnswerPayload): string {
+  if (payload.status === 'needs_clarification') return payload.clarification?.question ?? 'Can lam ro them truoc khi tra loi.'
   const failed = payload.ok === false || payload.status === 'failed'
   const refused = payload.status === 'refused'
   return (
@@ -368,6 +387,9 @@ export function answerTextFromPayload(payload: AnswerPayload): string {
 
 export function userFacingError(error: unknown): string {
   if (error instanceof ApiRequestError) {
+    if (error.status === 400 || error.status === 422) {
+      return 'Cau hoi hoac du lieu gui len chua hop le. Hay chinh lai noi dung va gui lai.'
+    }
     if (error.status === 401) return 'Phien da het han hoac chua duoc xac thuc. Tao lai phien va gui lai cau hoi.'
     if (error.status === 403) return 'Phien bi tu choi boi CSRF, CORS hoac Turnstile. Kiem tra cau hinh public/API host.'
     if (error.status === 429) return `Hang doi dang day hoac vuot gioi han tan suat. ${error.message}`
@@ -396,6 +418,7 @@ function delay(ms: number): Promise<void> {
 }
 
 function classifyStatus(status: number): string {
+  if (status === 400 || status === 422) return 'invalid_request'
   if (status === 401) return 'session'
   if (status === 403) return 'forbidden'
   if (status === 429) return 'queue_or_rate_limit'
@@ -506,6 +529,28 @@ function mockAnswer(): AnswerPayload {
     source_verdict: 'passed',
     safe_trace_id: 'mock-trace-verified',
     meta: { retrieved_chunk_ids: ['LAW-TTATGTDB-2024:57', 'ND-168-2024:6'] },
+    error: null,
+  }
+}
+
+function mockClarification(): AnswerPayload {
+  return {
+    ok: true,
+    status: 'needs_clarification',
+    request_id: 'mock-request-needs-clarification',
+    conversation_id: 'mock-conversation-needs-clarification',
+    clarification: {
+      clarification_id: 'mock-clarification-vehicle-type',
+      round: 1,
+      intent: 'traffic_penalty',
+      slot: 'vehicle_type',
+      question: 'Ban dang hoi ve loai xe nao?',
+      choices: [
+        { value: 'motorcycle', label: 'Xe may' },
+        { value: 'car', label: 'O to' },
+        { value: 'unknown', label: 'Toi khong biet' },
+      ],
+    },
     error: null,
   }
 }

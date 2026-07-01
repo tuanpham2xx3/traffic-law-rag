@@ -76,13 +76,9 @@ Request:
 
 ```json
 {
-  "conversation_id": "client-generated-id",
-  "idempotency_key": "client-generated-id",
-  "message": "current user question",
-  "context": [
-    { "role": "user", "content": "bounded prior user message" },
-    { "role": "assistant", "content": "bounded prior assistant answer" }
-  ]
+  "conversation_id": "server-conversation-id-or-omitted-for-new-chat",
+  "idempotency_key": "stable-client-message-id",
+  "message": "current user question"
 }
 ```
 
@@ -92,12 +88,25 @@ Constraints enforced by backend:
 - Valid CSRF token.
 - Exact CORS origin.
 - `message` required.
-- `context` is an array.
-- Context roles are only `user` or `assistant`.
-- Latest six context messages maximum.
-- 4,000 context characters maximum.
+- The browser must not send prior-message `context`.
+- The backend owns server-built context and memory.
 - Session RPM and daily limits.
 - Queue saturation returns `429`.
+
+Clarification follow-up request:
+
+```json
+{
+  "conversation_id": "server-conversation-id",
+  "idempotency_key": "stable-client-message-id",
+  "message": "user clarification reply or new question",
+  "clarification_id": "clarification-id",
+  "clarification_action": "answer"
+}
+```
+
+Allowed `clarification_action` values are `answer`, `cancel`, and
+`new_question`.
 
 Accepted response:
 
@@ -119,7 +128,7 @@ Response:
 ```json
 {
   "request_id": "safe-request-id",
-  "status": "accepted|completed|failed|refused",
+  "status": "accepted|needs_clarification|completed|failed|refused",
   "result": {}
 }
 ```
@@ -141,6 +150,7 @@ retrieving
 verifying_sources
 generating
 verifying_answer
+needs_clarification
 completed
 refused
 failed
@@ -150,7 +160,9 @@ Current local backend may emit only `accepted` and `completed`; the frontend mus
 still support all event names because the production contract includes all of
 them.
 
-`completed`, `refused`, and `failed` events may include final payload data.
+`needs_clarification`, `completed`, `refused`, and `failed` events may include
+payload data. The frontend must treat `needs_clarification` as an intermediate
+assistant state, not as a final legal answer.
 
 Expected final payload shape:
 
@@ -188,6 +200,28 @@ The frontend should also tolerate richer citation/source objects:
 }
 ```
 
+Expected clarification payload shape:
+
+```json
+{
+  "status": "needs_clarification",
+  "request_id": "safe-request-id",
+  "conversation_id": "server-conversation-id",
+  "clarification": {
+    "clarification_id": "clarification-id",
+    "round": 1,
+    "intent": "speeding_penalty",
+    "slot": "vehicle_type",
+    "question": "Ban dang di xe gi?",
+    "choices": [
+      { "value": "motorcycle", "label": "Xe may" },
+      { "value": "car", "label": "O to" },
+      { "value": "unknown", "label": "Toi khong biet" }
+    ]
+  }
+}
+```
+
 ## Feedback
 
 Planned endpoint:
@@ -198,19 +232,20 @@ Frontend payload should be bounded and explicit:
 
 ```json
 {
-  "requestId": "safe-trace-or-request-id",
-  "rating": "accepted|reported",
-  "categories": ["accepted_answer"],
+  "message_id": "assistant-message-uuid",
+  "rating": "like",
+  "categories": ["helpful"],
   "comment": "optional bounded comment"
 }
 ```
 
-If feedback endpoint is not available yet, the UI must not break. It may show
-local acknowledgement and surface controlled failure if the request is rejected.
+Feedback is authenticated and message-scoped. The frontend must not send user id,
+conversation id, model id, task role, JWT claims, provider metadata, request
+status payloads, or fabricated message ids.
 
 ## Error Mapping
 
-- `400`: invalid message/context, keep composer content and explain correction.
+- `400`: invalid message/payload, keep composer content and explain correction.
 - `401`: session missing/expired, recreate session.
 - `403`: Turnstile/CSRF/CORS rejected, show security/configuration message.
 - `429`: rate limit or queue full, show retry guidance.
@@ -222,8 +257,8 @@ local acknowledgement and surface controlled failure if the request is rejected.
 - No browser API key.
 - No Gemini/provider SDK calls from browser.
 - No Assistant Cloud.
-- No upstream persistence.
-- No raw server-side chat retention by default.
+- No browser-authored conversation history persistence.
+- Authenticated history is server-backed and owner-scoped.
 - No operations endpoints in public UI.
 - No hidden web fallback or unapproved source fallback.
 

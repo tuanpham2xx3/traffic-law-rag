@@ -539,7 +539,58 @@ input:focus-visible,
   flex-direction: column;
 }
 
-.workspace-tools,
+.top-bar {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 96px 12px 22px;
+  border-bottom: 1px solid var(--border);
+  background: rgb(248 250 249 / 0.96);
+}
+
+.top-identity {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark.compact {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+.top-identity strong,
+.top-identity span {
+  display: block;
+}
+
+.top-identity span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.top-status,
+.top-actions {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.top-status {
+  justify-content: flex-end;
+}
+
+.top-actions {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
 .session-band,
 .source-header,
 .message-actions,
@@ -549,11 +600,23 @@ input:focus-visible,
   gap: 10px;
 }
 
-.workspace-tools {
-  position: fixed;
-  top: 18px;
-  right: 18px;
-  z-index: 35;
+.sign-out-button {
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0 12px;
+  color: var(--text);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.operation-error {
+  padding: 8px 22px;
+  border-bottom: 1px solid #efc8c3;
+  color: var(--danger);
+  background: #fff5f3;
+  font-size: 13px;
 }
 
 .eyebrow {
@@ -662,7 +725,7 @@ h3 {
 .analytics-consent {
   position: fixed;
   right: 18px;
-  bottom: 18px;
+  top: 78px;
   z-index: 45;
   width: min(430px, calc(100vw - 28px));
   display: grid;
@@ -844,6 +907,69 @@ h3 {
   padding: 9px 10px;
   color: var(--text);
   background: var(--panel);
+}
+
+.clarification-box {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+
+.clarification-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.clarification-choice-grid button {
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  font-size: 13px;
+  font-weight: 750;
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.clarification-choice-grid button:hover {
+  border-color: var(--accent);
+  background: #cdebe3;
+}
+
+.clarification-freeform {
+  display: grid;
+  gap: 8px;
+}
+
+.clarification-freeform label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.clarification-freeform textarea {
+  width: 100%;
+  min-height: 68px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  color: var(--text);
+  background: var(--panel);
+}
+
+.clarification-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .message[data-role="user"] {
@@ -1175,20 +1301,32 @@ h3 {
 }
 
 @media (max-width: 720px) {
-  .workspace-tools {
-    top: 12px;
+  .analytics-consent {
+    top: 88px;
     right: 14px;
-    left: 14px;
-    justify-content: space-between;
-    pointer-events: none;
   }
 
-  .workspace-tools .icon-button {
-    pointer-events: auto;
+  .top-bar {
+    min-height: 62px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 112px 10px 14px;
+  }
+
+  .top-status {
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .top-status::-webkit-scrollbar {
+    display: none;
   }
 
   .timeline {
-    padding: 74px 14px 18px;
+    padding: 18px 14px 18px;
   }
 
   .empty-state {
@@ -1219,6 +1357,18 @@ h3 {
 
   .feedback-category-grid {
     grid-template-columns: 1fr;
+  }
+
+  .clarification-choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clarification-actions {
+    justify-content: stretch;
+  }
+
+  .clarification-actions .inline-action {
+    flex: 1 1 auto;
   }
 
   .composer {

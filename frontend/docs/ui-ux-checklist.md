@@ -17,8 +17,9 @@ Use this checklist before handing frontend work back to backend/production.
 - [ ] Rename works and persists.
 - [ ] Delete works and persists.
 - [ ] Search filters local conversations.
-- [ ] Conversation history persists in IndexedDB.
-- [ ] Server raw-history storage is not assumed.
+- [ ] Authenticated conversation history loads from server-backed owner-scoped endpoints.
+- [ ] Unauthenticated/mock conversations are ephemeral in-memory UI state.
+- [ ] Legacy `traffic-rag-chat` IndexedDB is deleted best-effort only.
 - [ ] Thread title is deterministic first-question truncation.
 
 ## Composer
@@ -28,7 +29,9 @@ Use this checklist before handing frontend work back to backend/production.
 - [ ] Send disabled without session or empty input.
 - [ ] Stop/cancel clearly says it is local subscription cancellation unless a
       backend cancel endpoint exists.
-- [ ] Latest six messages and 4,000 total context characters are enforced.
+- [ ] `/v1/ask` sends only the current user message, idempotency key, optional
+      server conversation id, and optional clarification fields.
+- [ ] Browser does not build or submit prior-message context.
 - [ ] Idempotency key is generated per send action.
 
 ## Session and Security
@@ -49,10 +52,13 @@ Use this checklist before handing frontend work back to backend/production.
 - [ ] Supports `verifying_sources`.
 - [ ] Supports `generating`.
 - [ ] Supports `verifying_answer`.
+- [ ] Supports `needs_clarification`.
 - [ ] Supports `completed`.
 - [ ] Supports `refused`.
 - [ ] Supports `failed`.
 - [ ] No raw Gemini/provider token is displayed before backend verification.
+- [ ] Clarification prompts do not show citations, feedback, source verdict, or
+      final-answer affordances.
 - [ ] Final answer is tied to the originating conversation, even if the user
       switches threads before SSE completes.
 
@@ -75,6 +81,8 @@ Use this checklist before handing frontend work back to backend/production.
 - [ ] Report/problem works.
 - [ ] Feedback failures do not erase the answer.
 - [ ] Optional comments are bounded if implemented.
+- [ ] Feedback is available only for final assistant answers with backend
+      message ids.
 
 ## Visual Quality
 
@@ -104,4 +112,5 @@ Use this checklist before handing frontend work back to backend/production.
 - [ ] `npm run build` passes.
 - [ ] Browser smoke sends a mock question and receives final answer.
 - [ ] Browser smoke confirms citation/source panel.
+- [ ] Browser smoke confirms BE-15-compatible clarification prompt flow.
 - [ ] Browser smoke confirms mobile drawer and no horizontal overflow.

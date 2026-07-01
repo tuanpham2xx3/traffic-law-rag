@@ -122,6 +122,50 @@ describe('session and ask API', () => {
         message: 'question',
       }),
     })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body).not.toHaveProperty('context')
+    expect(body).not.toHaveProperty('messages')
+    expect(body).not.toHaveProperty('model_id')
+    expect(body).not.toHaveProperty('task_role')
+    expect(body).not.toHaveProperty('user_id')
+    expect(body).not.toHaveProperty('memory')
+    expect(body).not.toHaveProperty('slot')
+  })
+
+  it.each([
+    ['answer', { clarification_id: 'clarify-1', clarification_action: 'answer' }],
+    ['cancel', { clarification_id: 'clarify-1', clarification_action: 'cancel' }],
+    ['new_question', { clarification_id: 'clarify-1', clarification_action: 'new_question' }],
+  ] as const)('sends exact clarification %s ask payload', async (action, expectedClarificationFields) => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({
+        request_id: 'req-clarify',
+        event_url: '/v1/requests/req-clarify/events',
+        conversation_id: 'conversation-1',
+      }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { ask } = await import('./api')
+    await ask(
+      { status: 'ready', csrfToken: 'csrf-1', expiresAt: 9999999999, mock: false },
+      {
+        conversationId: 'conversation-1',
+        idempotencyKey: `msg-${action}`,
+        message: action === 'new_question' ? 'new question' : 'clarifying reply',
+        clarificationId: 'clarify-1',
+        clarificationAction: action,
+      },
+    )
+
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      conversation_id: 'conversation-1',
+      idempotency_key: `msg-${action}`,
+      message: action === 'new_question' ? 'new question' : 'clarifying reply',
+      ...expectedClarificationFields,
+    })
   })
 })
 
@@ -257,6 +301,33 @@ describe('request status, errors, and feedback API', () => {
     expect(stages).toEqual(['completed'])
   })
 
+  it('polls until a needs_clarification user-action payload', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve({
+          status: 'needs_clarification',
+          request_id: 'request-clarify',
+          clarification: {
+            clarification_id: 'clarify-1',
+            question: 'Ban dang hoi ve loai xe nao?',
+            choices: [{ value: 'motorcycle', label: 'Xe may' }],
+          },
+        }),
+      }),
+    )
+
+    const { pollRequestStatus } = await import('./api')
+    const stages: string[] = []
+    const payload = await pollRequestStatus('request-clarify', { onStage: (stage) => stages.push(stage) })
+
+    expect(payload.status).toBe('needs_clarification')
+    expect(payload.clarification?.clarification_id).toBe('clarify-1')
+    expect(stages).toEqual(['needs_clarification'])
+  })
+
   it.each(['refused', 'failed'])('polls until terminal %s status', async (status) => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
     vi.stubGlobal(
@@ -320,6 +391,8 @@ describe('request status, errors, and feedback API', () => {
   })
 
   it.each([
+    [400, 'chua hop le'],
+    [422, 'chua hop le'],
     [401, 'Phien da het han'],
     [403, 'CSRF'],
     [429, 'Hang doi dang day'],

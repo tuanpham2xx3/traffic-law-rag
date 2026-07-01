@@ -73,7 +73,7 @@ Design read: product UI cho hoi dap phap luat giao thong, audience la nguoi dung
 ## 5. Visual And Copy Polish
 
 - [x] Thay `Light theme P10.14` bang copy san pham.
-- [x] Thay `@assistant-ui/react installed, Cloud off` bang `Lich su luu tren thiet bi` hoac copy tuong duong.
+- [x] Thay `@assistant-ui/react installed, Cloud off` bang copy mode-aware: mock local, ephemeral session, hoac authenticated server-backed history.
 - [x] Thay `Verified-answer reveal` bang ngon ngu nguoi dung.
 - [x] Empty state tap trung vao loi ich: hoi, doi xac minh, xem nguon.
 - [x] Source panel dung label gan voi san pham: `Nguon chinh thuc`, `Dieu khoan`, `Ngay hieu luc`, `Trang thai xac minh`.
@@ -145,7 +145,7 @@ Design read: product UI cho hoi dap phap luat giao thong, audience la nguoi dung
 
 ## Current Audit Notes
 
-- Existing implementation already has mock/real session, Turnstile action `chat_session`, CSRF in memory, ask contract, bounded context, SSE event support, IndexedDB conversation persistence, citation normalization, and basic error mapping.
+- Existing implementation has mock/real session, Turnstile action `chat_session`, CSRF in memory, minimal ask contract without browser-built context, SSE/polling support, server-backed authenticated history, legacy IndexedDB delete-only cleanup, citation normalization, BE-15-compatible clarification handling, and basic error mapping.
 - Resolved BE risks: polling fallback, session expiry/401 recovery prompt, `request_id` storage, refused/failed fallback copy, retry-from-source-message.
 - Resolved UI risks: mobile source drawer, citation-to-source flow, desktop source close overflow, internal/debug copy, focus-visible coverage.
 - Remaining external risk: backend still needs to confirm feedback CSRF/field naming, SSE URL shape, retry/polling policy, and exact terminal payload guarantees.

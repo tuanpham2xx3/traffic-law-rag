@@ -8,6 +8,7 @@ export type RequestStage =
   | 'verifying_sources'
   | 'generating'
   | 'verifying_answer'
+  | 'needs_clarification'
   | 'completed'
   | 'refused'
   | 'failed'
@@ -24,14 +25,31 @@ export type Citation = {
 export type FeedbackRating = 'like' | 'dislike'
 export type FeedbackState = 'sending' | 'liked' | 'disliked' | 'detail_sending' | 'failed'
 export type FeedbackCategory = 'helpful' | 'incorrect' | 'outdated_law' | 'wrong_citation' | 'unclear' | 'irrelevant'
+export type ClarificationAction = 'answer' | 'cancel' | 'new_question'
+
+export type ClarificationChoice = {
+  value: string
+  label: string
+}
+
+export type ClarificationPrompt = {
+  clarification_id: string
+  round?: number
+  intent?: string
+  slot?: string
+  question: string
+  choices?: ClarificationChoice[]
+}
 
 export type AnswerPayload = {
   ok?: boolean
   request_id?: string
+  conversation_id?: string
   message_id?: string
   assistant_message_id?: string
   status?: string
   answer?: string
+  clarification?: ClarificationPrompt
   citations?: Array<string | Citation>
   source_verdict?: string
   safe_trace_id?: string
@@ -54,6 +72,7 @@ export type ChatMessage = {
   backendMessageId?: string
   stage?: RequestStage
   citations?: Citation[]
+  clarification?: ClarificationPrompt
   traceId?: string
   errorClass?: string
   feedbackState?: FeedbackState
@@ -80,6 +99,8 @@ export type AskRequest = {
   conversationId?: string
   message: string
   idempotencyKey: string
+  clarificationId?: string
+  clarificationAction?: ClarificationAction
 }
 
 export type AskAccepted = {

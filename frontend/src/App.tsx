@@ -22,6 +22,7 @@ import {
 import {
   ApiRequestError,
   answerTextFromPayload,
+  apiModeLabel,
   ask,
   createSession,
   deleteConversation,
@@ -54,6 +55,8 @@ import type {
   AnswerPayload,
   ChatMessage,
   Citation,
+  ClarificationAction,
+  ClarificationPrompt as ClarificationPromptType,
   Conversation,
   FeedbackCategory,
   FeedbackRating,
@@ -69,6 +72,7 @@ const STAGE_LABELS: Record<RequestStage, string> = {
   verifying_sources: 'Dang kiem tra nguon',
   generating: 'Dang tao cau tra loi',
   verifying_answer: 'Dang kiem tra cau tra loi',
+  needs_clarification: 'Can lam ro',
   completed: 'Da xac minh',
   refused: 'Tu choi an toan',
   failed: 'Loi co kiem soat',
@@ -116,8 +120,10 @@ function App() {
   const [isSending, setIsSending] = useState(false)
   const [composer, setComposer] = useState('')
   const [renamingId, setRenamingId] = useState<string | null>(null)
+  const [operationError, setOperationError] = useState('')
   const [analyticsConsent, setAnalyticsConsentState] = useState(() => getAnalyticsConsent())
   const activeRequestCleanup = useRef<(() => void) | null>(null)
+  const requestInFlight = useRef(false)
   const timelineRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -167,7 +173,7 @@ function App() {
   }, [conversations, search])
 
   const latestAssistant = [...(active?.messages ?? [])].reverse().find((message) => message.role === 'assistant')
-  const activeCitations = latestAssistant?.citations ?? []
+  const activeCitations = latestAssistant?.stage === 'completed' ? latestAssistant.citations ?? [] : []
 
   useEffect(() => {
     timelineRef.current?.scrollTo({ top: timelineRef.current.scrollHeight, behavior: 'smooth' })
@@ -199,8 +205,14 @@ function App() {
   }
 
   async function removeChat(id: string) {
-    if (hasAuthenticatedUser() && !id.startsWith('thread-') && session.status === 'ready') {
-      await deleteConversation(id, session.csrfToken)
+    setOperationError('')
+    try {
+      if (hasAuthenticatedUser() && !id.startsWith('thread-') && session.status === 'ready') {
+        await deleteConversation(id, session.csrfToken)
+      }
+    } catch (error) {
+      setOperationError(`Chua xoa duoc hoi thoai: ${userFacingError(error)}`)
+      return
     }
     const remaining = conversations.filter((item) => item.id !== id)
     if (remaining.length === 0) {
@@ -216,23 +228,32 @@ function App() {
   async function renameChat(id: string, title: string) {
     const clean = title.replace(/\s+/g, ' ').trim()
     if (!clean) return
-    updateConversation(id, (conversation) => ({
-      ...conversation,
-      title: clean.length > 64 ? `${clean.slice(0, 61).trim()}...` : clean,
-      updatedAt: Date.now(),
-    }))
-    if (hasAuthenticatedUser() && !id.startsWith('thread-') && session.status === 'ready') {
-      await renameConversation(id, clean, session.csrfToken)
+    setOperationError('')
+    try {
+      if (hasAuthenticatedUser() && !id.startsWith('thread-') && session.status === 'ready') {
+        await renameConversation(id, clean, session.csrfToken)
+      }
+      updateConversation(id, (conversation) => ({
+        ...conversation,
+        title: clean.length > 64 ? `${clean.slice(0, 61).trim()}...` : clean,
+        updatedAt: Date.now(),
+      }))
+      setRenamingId(null)
+    } catch (error) {
+      setOperationError(`Chua doi ten duoc hoi thoai: ${userFacingError(error)}`)
     }
-    setRenamingId(null)
   }
 
   async function selectConversation(id: string) {
     setActiveId(id)
     const selected = conversations.find((item) => item.id === id)
     if (!hasAuthenticatedUser() || !selected || selected.messages.length > 0 || id.startsWith('thread-')) return
-    const messages = await loadConversationMessages(id)
-    updateConversation(id, (conversation) => ({ ...conversation, messages }))
+    try {
+      const messages = await loadConversationMessages(id)
+      updateConversation(id, (conversation) => ({ ...conversation, messages }))
+    } catch (error) {
+      setOperationError(`Chua tai duoc lich su hoi thoai: ${userFacingError(error)}`)
+    }
   }
 
   function refreshSession() {
@@ -246,9 +267,12 @@ function App() {
     if (window.matchMedia('(max-width: 1050px)').matches) setSourceDrawerOpen(true)
   }
 
-  async function sendMessage(text = composer) {
+  async function sendMessage(
+    text = composer,
+    clarification?: { id: string; action: ClarificationAction; sourceMessageId?: string },
+  ) {
     const message = text.trim()
-    if (!message || !active || session.status !== 'ready' || isSending) return
+    if (!message || !active || session.status !== 'ready' || requestInFlight.current) return
     if (isSessionExpired(session)) {
       setComposer(message)
       setSession({
@@ -258,9 +282,13 @@ function App() {
       return
     }
 
+    requestInFlight.current = true
     setIsSending(true)
     setComposer('')
     setSelectedCitation(null)
+    if (clarification?.sourceMessageId) {
+      updateAssistant(active.id, clarification.sourceMessageId, { feedbackDetailOpen: false })
+    }
 
     const userMessage: ChatMessage = {
       id: makeId('msg'),
@@ -290,6 +318,8 @@ function App() {
         conversationId: active.id.startsWith('thread-') ? undefined : active.id,
         idempotencyKey: userMessage.id,
         message,
+        clarificationId: clarification?.id,
+        clarificationAction: clarification?.action,
       })
       trackQuestionSubmitted()
       const resolvedConversationId = accepted.conversationId
@@ -320,8 +350,10 @@ function App() {
         cleanup()
       }
     } catch (error) {
-      if (error instanceof ApiRequestError && error.status === 401) {
+      if (error instanceof ApiRequestError && (error.status === 400 || error.status === 422 || error.status === 401)) {
         setComposer(message)
+      }
+      if (error instanceof ApiRequestError && error.status === 401) {
         setSession({
           status: 'missing',
           message: 'Phien da het han hoac chua duoc xac thuc. Xac minh lai de gui tiep.',
@@ -340,6 +372,26 @@ function App() {
   }
 
   function completeAssistant(conversationId: string, id: string, payload: AnswerPayload) {
+    if (payload.status === 'needs_clarification' && !payload.clarification) {
+      failAssistant(conversationId, id, 'Backend yeu cau lam ro nhung thieu noi dung cau hoi. Vui long thu lai.')
+      return
+    }
+    if (payload.status === 'needs_clarification' && payload.clarification) {
+      updateAssistant(conversationId, id, {
+        content: payload.clarification.question,
+        requestId: payload.request_id,
+        clarification: payload.clarification,
+        citations: [],
+        backendMessageId: undefined,
+        traceId: undefined,
+        errorClass: undefined,
+        stage: 'needs_clarification',
+      })
+      setSelectedCitation(null)
+      requestInFlight.current = false
+      setIsSending(false)
+      return
+    }
     const citations = normalizeCitations(payload)
     const failed = payload.ok === false || payload.status === 'failed'
     const refused = payload.status === 'refused'
@@ -357,7 +409,8 @@ function App() {
       modelId: typeof payload.meta?.gemini === 'object' && payload.meta.gemini ? String((payload.meta.gemini as Record<string, unknown>).model_id ?? '') : undefined,
       cacheHit: Boolean(payload.meta?.cache_hit),
     })
-    setSelectedCitation(citations[0] ?? null)
+    setSelectedCitation(payload.status === 'completed' ? citations[0] ?? null : null)
+    requestInFlight.current = false
     setIsSending(false)
   }
 
@@ -366,13 +419,16 @@ function App() {
       content: error,
       stage: 'failed',
       errorClass: error,
+      citations: [],
     })
+    requestInFlight.current = false
     setIsSending(false)
   }
 
   function stopRequest() {
     activeRequestCleanup.current?.()
     activeRequestCleanup.current = null
+    requestInFlight.current = false
     setIsSending(false)
     const pending = [...(active?.messages ?? [])].reverse().find((message) => message.role === 'assistant' && message.stage !== 'completed')
     if (pending && active) updateAssistant(active.id, pending.id, { stage: 'failed', errorClass: 'local subscription cancelled' })
@@ -380,7 +436,7 @@ function App() {
 
   async function recordFeedback(message: ChatMessage, rating: FeedbackRating) {
     if (!active) return
-    if (!message.backendMessageId) {
+    if (message.stage !== 'completed' || !message.backendMessageId) {
       updateAssistant(active.id, message.id, { feedbackState: 'failed', errorClass: 'feedback unavailable' })
       return
     }
@@ -445,6 +501,15 @@ function App() {
     if (previousUser) void sendMessage(previousUser.content)
   }
 
+  function answerClarification(message: ChatMessage, text: string, action: ClarificationAction) {
+    if (!message.clarification) return
+    void sendMessage(text, {
+      id: message.clarification.clarification_id,
+      action,
+      sourceMessageId: message.id,
+    })
+  }
+
   const ready = session.status === 'ready'
   const canSend = ready && composer.trim().length > 0 && !isSending
 
@@ -466,6 +531,7 @@ function App() {
             onSelect={(id) => void selectConversation(id)}
             onDelete={removeChat}
             onRename={renameChat}
+            historyMode={historyMode(session, authenticated)}
           />
         </aside>
 
@@ -474,7 +540,7 @@ function App() {
             <Dialog.Overlay className="drawer-overlay" />
             <Dialog.Content className="mobile-drawer" aria-label="Danh sach hoi thoai">
               <Dialog.Title className="sr-only">Danh sach hoi thoai</Dialog.Title>
-              <Dialog.Description className="sr-only">Tim, doi ten, xoa hoac chon hoi thoai da luu tren thiet bi.</Dialog.Description>
+              <Dialog.Description className="sr-only">Tim, doi ten, xoa hoac chon hoi thoai hien co.</Dialog.Description>
               <SidebarContent
                 conversations={filtered}
                 activeId={activeId}
@@ -489,6 +555,7 @@ function App() {
                 }}
                 onDelete={removeChat}
                 onRename={renameChat}
+                historyMode={historyMode(session, authenticated)}
               />
             </Dialog.Content>
           </Dialog.Portal>
@@ -500,27 +567,44 @@ function App() {
             onChoose={(choice) => {
               setAnalyticsConsent(choice)
               setAnalyticsConsentState(choice)
+              if (choice === 'granted') trackChatStarted()
             }}
           />
-          <div className="workspace-tools">
-            {authenticated ? (
-              <button type="button" className="delete-thread" onClick={() => void signOut()}>
-                Dang xuat
-              </button>
-            ) : null}
-            <IconButton label="Mo danh sach" onClick={() => setSidebarOpen(true)} className="mobile-only">
-              <Menu size={18} />
-            </IconButton>
-            <IconButton
-              label={sourceOpen ? 'An nguon' : 'Mo nguon'}
-              onClick={() => {
-                setSourceOpen((value) => !value)
-                if (window.matchMedia('(max-width: 1050px)').matches) setSourceDrawerOpen(true)
-              }}
-            >
-              <PanelRightOpen size={18} />
-            </IconButton>
+          <div className="top-bar">
+            <div className="top-identity">
+              <div className="brand-mark compact">GT</div>
+              <div>
+                <strong>Giao thong RAG</strong>
+                <span>Hoi dap phap ly co nguon</span>
+              </div>
+            </div>
+            <div className="top-status" aria-label="Trang thai ung dung">
+              <span className="mode-chip">{apiModeLabel()}</span>
+              <span className="mode-chip">{authStatusLabel(authenticated)}</span>
+              <span className="mode-chip">{sessionStatusLabel(session)}</span>
+            </div>
+            <div className="top-actions">
+              {authenticated ? (
+                <button type="button" className="sign-out-button" onClick={() => void signOut()}>
+                  Dang xuat
+                </button>
+              ) : null}
+              <IconButton label="Mo danh sach" onClick={() => setSidebarOpen(true)} className="mobile-only">
+                <Menu size={18} />
+              </IconButton>
+              <IconButton
+                label={sourceOpen ? 'An nguon' : 'Mo nguon'}
+                onClick={() => {
+                  setSourceOpen((value) => !value)
+                  if (window.matchMedia('(max-width: 1050px)').matches) setSourceDrawerOpen(true)
+                }}
+              >
+                <PanelRightOpen size={18} />
+              </IconButton>
+            </div>
           </div>
+
+          {operationError ? <div className="operation-error" role="alert">{operationError}</div> : null}
 
           <section className="session-band" data-visible={session.status !== 'ready'} aria-live="polite">
             <SessionStatus session={session} onRetry={refreshSession} />
@@ -549,6 +633,8 @@ function App() {
                       onFeedback={(rating) => void recordFeedback(message, rating)}
                       onFeedbackDetail={(next) => updateFeedbackDetail(message.id, next)}
                       onSubmitFeedbackDetail={() => void submitFeedbackDetail(message)}
+                      onClarification={(text, action) => answerClarification(message, text, action)}
+                      clarificationDisabled={isSending}
                     />
                   ))
                 )}
@@ -720,6 +806,24 @@ function turnstileApi(): TurnstileApi | undefined {
   return (window as unknown as { turnstile?: TurnstileApi }).turnstile
 }
 
+function historyMode(session: SessionState, authenticated: boolean): string {
+  if (session.status === 'ready' && session.mock) return 'Mock local, hoi thoai chi giu trong bo nho tab nay'
+  if (authenticated) return 'Lich su server-backed theo tai khoan'
+  return 'Hoi thoai hien tai giu tam trong phien nay'
+}
+
+function authStatusLabel(authenticated: boolean): string {
+  if (!authConfigured) return 'Auth chua cau hinh'
+  return authenticated ? 'Da dang nhap' : 'Chua dang nhap'
+}
+
+function sessionStatusLabel(session: SessionState): string {
+  if (session.status === 'checking') return 'Dang tao phien'
+  if (session.status === 'ready') return session.mock ? 'Phien mock san sang' : 'Phien bao mat san sang'
+  if (session.status === 'missing') return 'Can xac minh phien'
+  return 'Phien loi'
+}
+
 function SidebarContent({
   conversations,
   activeId,
@@ -731,6 +835,7 @@ function SidebarContent({
   onSelect,
   onDelete,
   onRename,
+  historyMode,
 }: {
   conversations: Conversation[]
   activeId: string
@@ -742,6 +847,7 @@ function SidebarContent({
   onSelect: (id: string) => void
   onDelete: (id: string) => void
   onRename: (id: string, title: string) => void
+  historyMode: string
 }) {
   return (
     <div className="sidebar-inner">
@@ -749,7 +855,7 @@ function SidebarContent({
         <div className="brand-mark">GT</div>
         <div>
           <strong>Giao thong RAG</strong>
-          <span>Lich su luu tren thiet bi</span>
+          <span>{historyMode}</span>
         </div>
       </div>
       <button type="button" className="new-chat" onClick={onNew}>
@@ -758,7 +864,7 @@ function SidebarContent({
       </button>
       <label className="search-box">
         <Search size={16} />
-        <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tim lich su cuc bo" />
+        <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tim hoi thoai" />
       </label>
       <div className="thread-list">
         {conversations.map((conversation) => (
@@ -795,7 +901,7 @@ function SidebarContent({
       </div>
       <div className="foundation-note">
         <ShieldCheck size={16} />
-        <span>Khong luu lich su hoi dap tren may chu</span>
+        <span>{historyMode}</span>
       </div>
     </div>
   )
@@ -808,7 +914,7 @@ function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: (
       <>
         <Check size={16} />
         <span>{session.mock ? 'Phien mock local da san sang' : 'Phien bao mat da san sang'}</span>
-        <small>Lich su chi luu trong trinh duyet</small>
+        <small>{session.mock ? 'Hoi thoai mock chi giu trong bo nho tab nay' : 'CSRF chi giu trong bo nho phien hien tai'}</small>
       </>
     )
   }
@@ -864,6 +970,8 @@ function MessageBubble({
   onFeedback,
   onFeedbackDetail,
   onSubmitFeedbackDetail,
+  onClarification,
+  clarificationDisabled,
 }: {
   message: ChatMessage
   onCitation: (citation: Citation) => void
@@ -872,8 +980,12 @@ function MessageBubble({
   onFeedback: (rating: FeedbackRating) => void
   onFeedbackDetail: (patch: Pick<Partial<ChatMessage>, 'feedbackCategories' | 'feedbackComment' | 'feedbackDetailOpen'>) => void
   onSubmitFeedbackDetail: () => void
+  onClarification: (text: string, action: ClarificationAction) => void
+  clarificationDisabled: boolean
 }) {
   const assistant = message.role === 'assistant'
+  const finalAnswer = assistant && message.stage === 'completed'
+  const clarification = assistant && message.stage === 'needs_clarification' ? message.clarification : null
   const selectedCategories = message.feedbackCategories ?? []
   return (
     <article className="message" data-role={message.role}>
@@ -882,7 +994,10 @@ function MessageBubble({
           <ProgressStrip stage={message.stage} />
         ) : null}
         {message.content ? <p>{message.content}</p> : assistant ? <SkeletonAnswer /> : null}
-        {message.citations && message.citations.length > 0 ? (
+        {clarification ? (
+          <ClarificationPrompt prompt={clarification} onSubmit={onClarification} disabled={clarificationDisabled} />
+        ) : null}
+        {finalAnswer && message.citations && message.citations.length > 0 ? (
           <div className="citation-row">
             {message.citations.map((citation, index) => (
               <button type="button" key={citation.id} onClick={() => onCitation(citation)}>
@@ -891,14 +1006,14 @@ function MessageBubble({
             ))}
           </div>
         ) : null}
-        {message.traceId ? <small className="trace">Trace {message.traceId}</small> : null}
+        {finalAnswer && message.traceId ? <small className="trace">Trace {message.traceId}</small> : null}
         {message.errorClass ? <small className="trace">State {message.errorClass}</small> : null}
       </div>
       <div className="message-actions" aria-label="Hanh dong tin nhan">
         <IconButton label="Sao chep" onClick={onCopy}>
           <Copy size={15} />
         </IconButton>
-        {assistant ? (
+        {finalAnswer ? (
           <>
             <IconButton label="Thu lai" onClick={onRetry}>
               <RotateCcw size={15} />
@@ -906,14 +1021,14 @@ function MessageBubble({
             <IconButton
               label={message.feedbackState === 'liked' ? 'Da ghi nhan huu ich' : 'Danh dau huu ich'}
               onClick={() => onFeedback('like')}
-              disabled={!message.backendMessageId}
+              disabled={message.stage !== 'completed' || !message.backendMessageId}
             >
               <ThumbsUp size={15} />
             </IconButton>
             <IconButton
               label={message.feedbackState === 'disliked' ? 'Da gui bao cao' : 'Bao cao cau tra loi'}
               onClick={() => onFeedback('dislike')}
-              disabled={!message.backendMessageId}
+              disabled={message.stage !== 'completed' || !message.backendMessageId}
             >
               <ThumbsDown size={15} />
             </IconButton>
@@ -923,7 +1038,7 @@ function MessageBubble({
       {message.feedbackState === 'sending' ? <small className="feedback-note">Dang gui phan hoi...</small> : null}
       {message.feedbackState === 'detail_sending' ? <small className="feedback-note">Dang gui ly do...</small> : null}
       {message.feedbackState === 'failed' ? <small className="feedback-note">Chua gui duoc phan hoi.</small> : null}
-      {assistant && message.feedbackDetailOpen ? (
+      {finalAnswer && message.feedbackDetailOpen ? (
         <form
           className="feedback-detail"
           onSubmit={(event) => {
@@ -966,6 +1081,81 @@ function MessageBubble({
         </form>
       ) : null}
     </article>
+  )
+}
+
+function ClarificationPrompt({
+  prompt,
+  onSubmit,
+  disabled,
+}: {
+  prompt: ClarificationPromptType
+  onSubmit: (text: string, action: ClarificationAction) => void
+  disabled: boolean
+}) {
+  const [value, setValue] = useState('')
+  const firstActionRef = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    firstActionRef.current?.focus()
+  }, [prompt.clarification_id])
+
+  const choices = prompt.choices ?? []
+  const unknownChoice = choices.find((choice) => choice.value === 'unknown')
+
+  return (
+    <section className="clarification-box" aria-live="polite" aria-label="Can lam ro cau hoi">
+      {choices.length > 0 ? (
+        <div className="clarification-choice-grid">
+          {choices.map((choice, index) => (
+            <button
+              type="button"
+              key={choice.value}
+              ref={index === 0 ? (node) => { firstActionRef.current = node } : undefined}
+              onClick={() => onSubmit(choice.label, 'answer')}
+              disabled={disabled}
+            >
+              {choice.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <form
+        className="clarification-freeform"
+        onSubmit={(event) => {
+          event.preventDefault()
+          const clean = value.trim()
+          if (clean) onSubmit(clean, 'answer')
+        }}
+      >
+        <label htmlFor={`clarification-${prompt.clarification_id}`}>Tra loi bang noi dung khac</label>
+        <textarea
+          id={`clarification-${prompt.clarification_id}`}
+          ref={choices.length === 0 ? (node) => { firstActionRef.current = node } : undefined}
+          value={value}
+          onChange={(event) => setValue(event.currentTarget.value)}
+          rows={2}
+          placeholder="Nhap thong tin bo sung neu cac lua chon chua phu hop"
+          disabled={disabled}
+        />
+        <div className="clarification-actions">
+          {unknownChoice ? (
+            <button type="button" className="inline-action" disabled={disabled} onClick={() => onSubmit(unknownChoice.label, 'answer')}>
+              Toi khong biet
+            </button>
+          ) : null}
+          <button type="button" className="inline-action" disabled={disabled} onClick={() => onSubmit('Huy lam ro', 'cancel')}>
+            Huy
+          </button>
+          <button type="button" className="inline-action" disabled={disabled || !value.trim()} onClick={() => onSubmit(value.trim(), 'new_question')}>
+            Hoi cau moi
+          </button>
+          <button type="submit" className="inline-action" disabled={disabled || !value.trim()}>
+            Gui lam ro
+          </button>
+        </div>
+      </form>
+    </section>
   )
 }
 
