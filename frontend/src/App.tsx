@@ -85,6 +85,7 @@ function App() {
   const [route, setRoute] = useState<PublicRoute>(() => parsePublicRoute(window.location.pathname))
   const [authReady, setAuthReady] = useState(false)
   const [authenticated, setAuthenticated] = useState(false)
+  const [authRevision, setAuthRevision] = useState(0)
   const [session, setSession] = useState<SessionState>({ status: 'checking' })
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [activeId, setActiveId] = useState<string>('')
@@ -99,6 +100,8 @@ function App() {
   const [operationError, setOperationError] = useState('')
   const [analyticsConsent, setAnalyticsConsentState] = useState(() => getAnalyticsConsent())
   const activeRequestCleanup = useRef<(() => void) | null>(null)
+  const activeRequestTarget = useRef<{ conversationId: string; messageId: string } | null>(null)
+  const authRevisionRef = useRef(0)
   const requestInFlight = useRef(false)
   const timelineRef = useRef<HTMLDivElement | null>(null)
 
@@ -107,6 +110,8 @@ function App() {
     const applyAuth = (authSession: Awaited<ReturnType<typeof currentAuthSession>>) => {
       setSupabaseAccessToken(authSession?.access_token ?? null)
       setAuthenticated(Boolean(authSession))
+      authRevisionRef.current += 1
+      setAuthRevision(authRevisionRef.current)
       setAuthReady(true)
     }
     void currentAuthSession().then(applyAuth).catch(() => applyAuth(null))
@@ -115,22 +120,48 @@ function App() {
 
   useEffect(() => {
     if (!authReady) return
+    let cancelled = false
     if (!authenticated) {
       setConversations([])
       setActiveId('')
-      return
-    }
-    void loadConversations().then((stored) => {
-      if (stored.length > 0) {
-        setConversations(stored)
-        setActiveId(stored[0].id)
-        return
+      return () => {
+        cancelled = true
       }
-      const first = createConversation()
-      setConversations([first])
-      setActiveId(first.id)
-    })
-  }, [authReady, authenticated])
+    }
+    void loadConversations()
+      .then((stored) => {
+        if (cancelled) return
+        if (stored.length > 0) {
+          setConversations(stored)
+          setActiveId(stored[0].id)
+          return
+        }
+        const first = createConversation()
+        setConversations([first])
+        setActiveId(first.id)
+      })
+      .catch((error) => {
+        if (cancelled) return
+        const recovery = userFacingErrorState(error)
+        setOperationError(`Chua tai duoc lich su hoi thoai: ${recovery.message}`)
+        if (recovery.requiresSessionRecovery) setSession({ status: 'missing', message: recovery.message })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [authReady, authenticated, authRevision])
+
+  useEffect(() => {
+    if (session.status !== 'ready' || session.mock) return
+    const delay = Math.max(0, session.expiresAt * 1000 - Date.now() - 30000)
+    const timer = window.setTimeout(() => {
+      setSession({
+        status: 'missing',
+        message: 'Phien bao mat da het han. Xac minh lai truoc khi dang nhap hoac gui cau hoi.',
+      })
+    }, delay)
+    return () => window.clearTimeout(timer)
+  }, [session])
 
   useEffect(() => {
     try {
@@ -171,9 +202,13 @@ function App() {
 
   useEffect(() => {
     if (!authReady) return
-    if (!authenticated && route.surface === 'chat') {
+    if (!authenticated && (route.surface === 'chat' || route.surface === 'history')) {
       setOperationError('')
       navigate(homePath(), { replace: true })
+      return
+    }
+    if (authenticated && route.surface === 'history') {
+      navigate(chatPath(), { replace: true })
       return
     }
     if (authenticated && (route.surface === 'home' || route.surface === 'login')) {
@@ -288,6 +323,11 @@ function App() {
       setOperationError(`Chua dang xuat duoc: ${userFacingError(error)}`)
       return
     }
+    activeRequestCleanup.current?.()
+    activeRequestCleanup.current = null
+    activeRequestTarget.current = null
+    requestInFlight.current = false
+    setIsSending(false)
     setSupabaseAccessToken(null)
     setAuthenticated(false)
     setConversations([])
@@ -301,8 +341,13 @@ function App() {
 
   async function removeChat(id: string) {
     setOperationError('')
+    const serverBacked = !isLocalConversationId(id)
+    if (serverBacked && session.status !== 'ready') {
+      setOperationError('Can xac minh lai phien bao mat truoc khi xoa hoi thoai.')
+      return
+    }
     try {
-      if (hasAuthenticatedUser() && !id.startsWith('thread-') && session.status === 'ready') {
+      if (hasAuthenticatedUser() && serverBacked && session.status === 'ready') {
         await deleteConversation(id, session.csrfToken)
       }
     } catch (error) {
@@ -314,18 +359,27 @@ function App() {
       const next = createConversation()
       setConversations([next])
       setActiveId(next.id)
+      navigate(chatPath(), { replace: true })
       return
     }
     setConversations(remaining)
-    if (activeId === id) setActiveId(remaining[0].id)
+    if (activeId === id) {
+      setActiveId(remaining[0].id)
+      navigate(isLocalConversationId(remaining[0].id) ? chatPath() : chatPath(remaining[0].id), { replace: true })
+    }
   }
 
   async function renameChat(id: string, title: string) {
     const clean = title.replace(/\s+/g, ' ').trim()
     if (!clean) return
     setOperationError('')
+    const serverBacked = !isLocalConversationId(id)
+    if (serverBacked && session.status !== 'ready') {
+      setOperationError('Can xac minh lai phien bao mat truoc khi doi ten hoi thoai.')
+      return
+    }
     try {
-      if (hasAuthenticatedUser() && !id.startsWith('thread-') && session.status === 'ready') {
+      if (hasAuthenticatedUser() && serverBacked && session.status === 'ready') {
         await renameConversation(id, clean, session.csrfToken)
       }
       updateConversation(id, (conversation) => ({
@@ -344,8 +398,10 @@ function App() {
     navigate(isLocalConversationId(id) ? chatPath() : chatPath(id))
     const selected = conversations.find((item) => item.id === id)
     if (!hasAuthenticatedUser() || !selected || selected.messages.length > 0 || isLocalConversationId(id)) return
+    const revision = authRevisionRef.current
     try {
       const messages = await loadConversationMessages(id)
+      if (revision !== authRevisionRef.current) return
       updateConversation(id, (conversation) => ({ ...conversation, messages }))
     } catch (error) {
       setOperationError(`Chua tai duoc lich su hoi thoai: ${userFacingError(error)}`)
@@ -414,8 +470,10 @@ function App() {
       updatedAt: Date.now(),
       messages: [...baseMessages, assistantMessage],
     }
+    activeRequestTarget.current = { conversationId: active.id, messageId: assistantMessage.id }
     persist(conversations.map((item) => (item.id === active.id ? optimistic : item)))
 
+    let admittedConversationId: string | null = null
     try {
       const accepted = await ask(session, {
         conversationId: conversationIdForAsk(active.id),
@@ -426,6 +484,8 @@ function App() {
       })
       trackQuestionSubmitted()
       const resolvedConversationId = accepted.conversationId
+      admittedConversationId = resolvedConversationId
+      activeRequestTarget.current = { conversationId: resolvedConversationId, messageId: assistantMessage.id }
       if (resolvedConversationId !== active.id) {
         setConversations((current) =>
           current.map((item) => (item.id === active.id ? { ...item, id: resolvedConversationId } : item)),
@@ -437,35 +497,51 @@ function App() {
       activeRequestCleanup.current?.()
       let cancelled = false
       let pollingStarted = false
-      const cleanup = subscribeToRequest(accepted.eventUrl, {
-        onStage: (stage) => updateAssistant(resolvedConversationId, assistantMessage.id, { stage }),
-        onCompleted: (payload) => completeAssistant(resolvedConversationId, assistantMessage.id, payload),
-        onError: (error) => {
-          if (pollingStarted) return
-          pollingStarted = true
-          updateAssistant(resolvedConversationId, assistantMessage.id, {
-            errorClass: 'Ket noi truc tiep bi gian doan. Dang tiep tuc cho ket qua.',
+      const startPolling = (connectionError: string) => {
+        if (pollingStarted) return
+        pollingStarted = true
+        updateAssistant(resolvedConversationId, assistantMessage.id, {
+          errorClass: 'Ket noi truc tiep bi gian doan. Dang tiep tuc cho ket qua.',
+        })
+        void pollRequestStatus(accepted.requestId, {
+          onStage: (stage) => updateAssistant(resolvedConversationId, assistantMessage.id, { stage }),
+          shouldStop: () => cancelled,
+        })
+          .then((payload) => completeAssistant(resolvedConversationId, assistantMessage.id, payload))
+          .catch((pollError) => {
+            const recovery = userFacingErrorState(pollError)
+            if (recovery.requiresSessionRecovery) {
+              setSession({ status: 'missing', message: recovery.message })
+            }
+            failAssistant(resolvedConversationId, assistantMessage.id, `${connectionError} ${recovery.message}`)
           })
-          void pollRequestStatus(accepted.requestId, {
-            onStage: (stage) => updateAssistant(resolvedConversationId, assistantMessage.id, { stage }),
-            shouldStop: () => cancelled,
-          })
-            .then((payload) => completeAssistant(resolvedConversationId, assistantMessage.id, payload))
-            .catch((pollError) => {
-              const recovery = userFacingErrorState(pollError)
-              if (recovery.requiresSessionRecovery) {
-                setSession({ status: 'missing', message: recovery.message })
-              }
-              failAssistant(resolvedConversationId, assistantMessage.id, `${error} ${recovery.message}`)
-            })
-        },
-      })
-      activeRequestCleanup.current = () => {
-        cancelled = true
+      }
+      let cleanup: () => void
+      try {
+        cleanup = subscribeToRequest(accepted.eventUrl, {
+          onStage: (stage) => updateAssistant(resolvedConversationId, assistantMessage.id, { stage }),
+          onCompleted: (payload) => completeAssistant(resolvedConversationId, assistantMessage.id, payload),
+          onError: startPolling,
+        })
+      } catch (error) {
+        cleanup = () => undefined
+        startPolling(error instanceof Error ? error.message : 'Khong mo duoc ket noi truc tiep.')
+      }
+      const target = activeRequestTarget.current
+      if (target?.conversationId === resolvedConversationId && target.messageId === assistantMessage.id) {
+        activeRequestCleanup.current = () => {
+          cancelled = true
+          cleanup()
+        }
+      } else {
         cleanup()
       }
     } catch (error) {
       const recovery = userFacingErrorState(error)
+      if (admittedConversationId) {
+        failAssistant(admittedConversationId, assistantMessage.id, recovery.message)
+        return
+      }
       if (recovery.preserveComposer) setComposer(message)
       updateConversation(active.id, (conversation) => ({
         ...conversation,
@@ -486,6 +562,7 @@ function App() {
         })
       }
       requestInFlight.current = false
+      activeRequestTarget.current = null
       setIsSending(false)
     }
   }
@@ -496,6 +573,16 @@ function App() {
       updatedAt: Date.now(),
       messages: conversation.messages.map((message) => (message.id === id ? { ...message, ...patch } : message)),
     }))
+  }
+
+  function finishRequest(conversationId: string, messageId: string) {
+    const target = activeRequestTarget.current
+    if (!target || target.conversationId !== conversationId || target.messageId !== messageId) return
+    activeRequestCleanup.current?.()
+    activeRequestCleanup.current = null
+    activeRequestTarget.current = null
+    requestInFlight.current = false
+    setIsSending(false)
   }
 
   function completeAssistant(conversationId: string, id: string, payload: AnswerPayload) {
@@ -515,8 +602,7 @@ function App() {
         stage: 'needs_clarification',
       })
       setSelectedCitation(null)
-      requestInFlight.current = false
-      setIsSending(false)
+      finishRequest(conversationId, id)
       return
     }
     const citations = normalizeCitations(payload)
@@ -537,8 +623,7 @@ function App() {
       cacheHit: Boolean(payload.meta?.cache_hit),
     })
     setSelectedCitation(payload.status === 'completed' ? citations[0] ?? null : null)
-    requestInFlight.current = false
-    setIsSending(false)
+    finishRequest(conversationId, id)
   }
 
   function failAssistant(conversationId: string, id: string, error: string) {
@@ -548,17 +633,23 @@ function App() {
       errorClass: error,
       citations: [],
     })
-    requestInFlight.current = false
-    setIsSending(false)
+    finishRequest(conversationId, id)
   }
 
   function stopRequest() {
+    const target = activeRequestTarget.current
     activeRequestCleanup.current?.()
     activeRequestCleanup.current = null
+    activeRequestTarget.current = null
     requestInFlight.current = false
     setIsSending(false)
-    const pending = [...(active?.messages ?? [])].reverse().find((message) => message.role === 'assistant' && message.stage !== 'completed')
-    if (pending && active) updateAssistant(active.id, pending.id, { stage: 'failed', errorClass: 'local subscription cancelled' })
+    if (target) {
+      updateAssistant(target.conversationId, target.messageId, {
+        content: 'Da dung cho ket qua tren thiet bi nay.',
+        stage: 'failed',
+        errorClass: 'local subscription cancelled',
+      })
+    }
   }
 
   async function recordFeedback(message: ChatMessage, rating: FeedbackRating) {
@@ -775,7 +866,7 @@ function App() {
                   <AuthSurface
                     configured={authConfigured}
                     authenticated={authenticated}
-                    securityReady={session.status === 'ready'}
+                    securityReady={session.status === 'ready' && !isSessionExpired(session)}
                     onGoogleLogin={signInWithGoogle}
                     onBackToHome={() => navigate(homePath())}
                   />
@@ -1031,6 +1122,7 @@ function SidebarContent({
             {renamingId === conversation.id ? (
               <input
                 className="rename-input"
+                aria-label={`Doi ten hoi thoai ${conversation.title}`}
                 defaultValue={conversation.title}
                 autoFocus
                 onBlur={(event) => onRename(conversation.id, event.currentTarget.value)}

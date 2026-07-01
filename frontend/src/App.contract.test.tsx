@@ -1,13 +1,16 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { AnswerPayload, AskRequest, SessionState } from './types'
+import type { AnswerPayload, AskRequest, Conversation, SessionState } from './types'
 
 const apiMocks = vi.hoisted(() => ({
   ask: vi.fn(),
   createSession: vi.fn(),
   hasAuthenticatedUser: vi.fn(),
+  isSessionExpired: vi.fn(),
+  loadConversationMessages: vi.fn(),
   loadConversations: vi.fn(),
+  pollRequestStatus: vi.fn(),
   resolveCitations: vi.fn(),
   subscribeToRequest: vi.fn(),
 }))
@@ -37,8 +40,8 @@ vi.mock('./lib/api', () => {
     createSession: apiMocks.createSession,
     deleteConversation: vi.fn(),
     hasAuthenticatedUser: apiMocks.hasAuthenticatedUser,
-    isSessionExpired: () => false,
-    loadConversationMessages: vi.fn(),
+    isSessionExpired: apiMocks.isSessionExpired,
+    loadConversationMessages: apiMocks.loadConversationMessages,
     loadConversations: apiMocks.loadConversations,
     mergeCitationDetails: vi.fn((citations, details) =>
       citations.map((citation: { id: string }) => {
@@ -52,7 +55,7 @@ vi.mock('./lib/api', () => {
           ? { id: citation, title: `Nguon ${index + 1}`, provision: citation, verifierStatus: payload.source_verdict }
           : citation,
       ),
-    pollRequestStatus: vi.fn(),
+    pollRequestStatus: apiMocks.pollRequestStatus,
     renameConversation: vi.fn(),
     resolveCitations: apiMocks.resolveCitations,
     setSupabaseAccessToken: vi.fn(),
@@ -98,6 +101,8 @@ const readySession: SessionState = {
 beforeEach(() => {
   window.history.replaceState(null, '', '/')
   apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+  apiMocks.isSessionExpired.mockReturnValue(false)
+  apiMocks.loadConversationMessages.mockResolvedValue([])
   apiMocks.loadConversations.mockResolvedValue([])
   authMocks.authConfigured = false
   authMocks.currentAuthSession.mockResolvedValue(null)
@@ -145,6 +150,25 @@ describe('App backend contract boundaries', () => {
     await waitFor(() => expect(window.location.pathname).toBe('/'))
     expect(await screen.findByRole('heading', { name: /Dang nhap bang Google/ })).toBeTruthy()
     expect(screen.queryByLabelText('Nhap cau hoi')).toBeNull()
+  })
+
+  it('does not enable Google login when the initial ready session is already expired', async () => {
+    const App = (await import('./App')).default
+    authMocks.authConfigured = true
+    apiMocks.isSessionExpired.mockReturnValue(true)
+    apiMocks.createSession.mockResolvedValue({
+      ...readySession,
+      expiresAt: Date.now() / 1000 - 1,
+    })
+    const user = userEvent.setup()
+
+    render(<App />)
+
+    const googleButton = await screen.findByRole('button', { name: 'Dang nhap bang Google' })
+    expect(googleButton.hasAttribute('disabled')).toBe(true)
+
+    await user.click(googleButton)
+    expect(screen.getByText(/Xac minh Cloudflare Turnstile/)).toBeTruthy()
   })
 
   it('omits local thread IDs on the first ask, then uses the server conversation ID for follow-up asks', async () => {
@@ -230,5 +254,74 @@ describe('App backend contract boundaries', () => {
     expect(screen.getByLabelText('Noi dung hoi thoai').textContent).not.toContain('Cau hoi can gui lai')
     expect(screen.getAllByText('Cuoc tro chuyen moi').length).toBeGreaterThan(0)
     expect(screen.getByRole('button', { name: 'Xac minh lai phien' })).toBeTruthy()
+  })
+
+  it('falls back to polling when SSE construction throws after admission', async () => {
+    const App = (await import('./App')).default
+    authMocks.authConfigured = true
+    authMocks.currentAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
+    apiMocks.hasAuthenticatedUser.mockReturnValue(true)
+    apiMocks.createSession.mockResolvedValue(readySession)
+    apiMocks.ask.mockResolvedValue({
+      requestId: 'req-sse-constructor',
+      eventUrl: '://invalid-event-url',
+      conversationId: 'conversation-sse',
+    })
+    apiMocks.subscribeToRequest.mockImplementation(() => {
+      throw new Error('EventSource construction failed')
+    })
+    apiMocks.pollRequestStatus.mockResolvedValue({
+      ok: true,
+      status: 'completed',
+      answer: 'Ket qua tu polling.',
+      citations: [],
+      request_id: 'req-sse-constructor',
+    })
+
+    render(<App />)
+
+    const composer = await screen.findByLabelText('Nhap cau hoi')
+    await userEvent.type(composer, 'Kiem tra fallback')
+    await userEvent.click(screen.getByRole('button', { name: /Gui/ }))
+
+    expect(await screen.findByText('Ket qua tu polling.')).toBeTruthy()
+    expect(apiMocks.pollRequestStatus).toHaveBeenCalledWith(
+      'req-sse-constructor',
+      expect.objectContaining({ onStage: expect.any(Function), shouldStop: expect.any(Function) }),
+    )
+  })
+
+  it('stops the owned request after the user switches conversations', async () => {
+    const App = (await import('./App')).default
+    const cleanupSubscription = vi.fn()
+    const conversations: Conversation[] = [
+      { id: 'conversation-a', title: 'Hoi thoai A', createdAt: 1, updatedAt: 2, messages: [] },
+      { id: 'conversation-b', title: 'Hoi thoai B', createdAt: 1, updatedAt: 1, messages: [] },
+    ]
+    authMocks.authConfigured = true
+    authMocks.currentAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
+    apiMocks.hasAuthenticatedUser.mockReturnValue(true)
+    apiMocks.createSession.mockResolvedValue(readySession)
+    apiMocks.loadConversations.mockResolvedValue(conversations)
+    apiMocks.ask.mockResolvedValue({
+      requestId: 'req-owned',
+      eventUrl: '/v1/requests/req-owned/events',
+      conversationId: 'conversation-a',
+    })
+    apiMocks.subscribeToRequest.mockReturnValue(cleanupSubscription)
+
+    render(<App />)
+
+    const composer = await screen.findByLabelText('Nhap cau hoi')
+    await userEvent.type(composer, 'Cau hoi dang cho')
+    await userEvent.click(screen.getByRole('button', { name: /Gui/ }))
+    await screen.findByRole('button', { name: /Dung/ })
+
+    await userEvent.click(screen.getByRole('button', { name: /Hoi thoai B/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Dung/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Cau hoi dang cho/ }))
+
+    expect(cleanupSubscription).toHaveBeenCalledTimes(1)
+    expect(await screen.findByText('Da dung cho ket qua tren thiet bi nay.')).toBeTruthy()
   })
 })

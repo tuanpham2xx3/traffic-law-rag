@@ -1,10 +1,11 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ChatMessage, Conversation, SessionState } from './types'
 
 const apiMocks = vi.hoisted(() => ({
   createSession: vi.fn(),
+  deleteConversation: vi.fn(),
   hasAuthenticatedUser: vi.fn(),
   loadConversationMessages: vi.fn(),
   loadConversations: vi.fn(),
@@ -32,7 +33,7 @@ vi.mock('./lib/api', () => ({
   apiModeLabel: () => 'Local mock',
   ask: vi.fn(),
   createSession: apiMocks.createSession,
-  deleteConversation: vi.fn(),
+  deleteConversation: apiMocks.deleteConversation,
   hasAuthenticatedUser: apiMocks.hasAuthenticatedUser,
   isSessionExpired: () => false,
   loadConversationMessages: apiMocks.loadConversationMessages,
@@ -87,6 +88,16 @@ const serverConversation: Conversation = {
   messages: [],
 }
 
+function deferred<T>() {
+  let resolve!: (value: T) => void
+  let reject!: (reason?: unknown) => void
+  const promise = new Promise<T>((resolvePromise, rejectPromise) => {
+    resolve = resolvePromise
+    reject = rejectPromise
+  })
+  return { promise, resolve, reject }
+}
+
 beforeEach(() => {
   window.history.replaceState(null, '', '/')
   Element.prototype.scrollTo = vi.fn()
@@ -101,6 +112,7 @@ beforeEach(() => {
     dispatchEvent: vi.fn(),
   }))
   apiMocks.createSession.mockResolvedValue(readySession)
+  apiMocks.deleteConversation.mockResolvedValue(undefined)
   apiMocks.hasAuthenticatedUser.mockReturnValue(true)
   apiMocks.loadConversations.mockResolvedValue([serverConversation])
   apiMocks.mergeCitationDetails.mockImplementation((citations, details) =>
@@ -237,6 +249,30 @@ describe('App route integration', () => {
     expect(apiMocks.loadConversationMessages).not.toHaveBeenCalled()
   })
 
+  it('redirects unauthenticated /history home without loading account history', async () => {
+    apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+    authMocks.currentAuthSession.mockResolvedValue(null)
+    window.history.replaceState(null, '', '/history')
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    await waitFor(() => expect(window.location.pathname).toBe('/'))
+    expect(await screen.findByRole('heading', { name: /Dang nhap bang Google/ })).toBeTruthy()
+    expect(apiMocks.loadConversations).not.toHaveBeenCalled()
+  })
+
+  it('loads account history on /history for an authenticated user', async () => {
+    window.history.replaceState(null, '', '/history')
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    expect(await screen.findByText('Loaded history')).toBeTruthy()
+    expect(apiMocks.loadConversations).toHaveBeenCalledTimes(1)
+    expect(window.location.pathname).toBe('/chat')
+  })
+
   it('shows a single Google primary action on the login route', async () => {
     apiMocks.hasAuthenticatedUser.mockReturnValue(false)
     authMocks.currentAuthSession.mockResolvedValue(null)
@@ -286,5 +322,82 @@ describe('App route integration', () => {
     expect(window.location.pathname).toBe('/')
     expect(screen.queryByText('Loaded history')).toBeNull()
     expect(screen.getByRole('heading', { name: /Dang nhap bang Google/ })).toBeTruthy()
+  })
+
+  it('does not repopulate history when a delayed load resolves after auth loss', async () => {
+    const historyLoad = deferred<Conversation[]>()
+    let emitAuthSession!: (session: { access_token: string } | null) => void
+    apiMocks.loadConversations.mockReturnValue(historyLoad.promise)
+    authMocks.onAuthSessionChange.mockImplementation((listener) => {
+      emitAuthSession = listener
+      return () => undefined
+    })
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    await waitFor(() => expect(apiMocks.loadConversations).toHaveBeenCalledTimes(1))
+    await act(async () => emitAuthSession(null))
+    await waitFor(() => expect(window.location.pathname).toBe('/'))
+
+    await act(async () => historyLoad.resolve([serverConversation]))
+
+    expect(screen.queryByText('Loaded history')).toBeNull()
+    expect(screen.getByRole('heading', { name: /Dang nhap bang Google/ })).toBeTruthy()
+  })
+
+  it('gives the conversation rename input an accessible name', async () => {
+    const user = userEvent.setup()
+    const App = (await import('./App')).default
+    render(<App />)
+
+    expect(await screen.findByText('Loaded history')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Doi ten hoi thoai' }))
+
+    expect(screen.getByRole('textbox', { name: /^Doi ten hoi thoai/ })).toBeTruthy()
+  })
+
+  it('keeps the chat usable and reports an initial history load failure', async () => {
+    apiMocks.loadConversations.mockRejectedValue(new Error('history unavailable'))
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    expect((await screen.findByRole('alert')).textContent).toMatch(/history unavailable/)
+    expect(screen.getByRole('textbox', { name: 'Nhap cau hoi' })).toBeTruthy()
+  })
+
+  it('does not remove server history locally while the security session is unavailable', async () => {
+    apiMocks.createSession.mockResolvedValue({
+      status: 'missing',
+      message: 'Can xac minh phien',
+    })
+    const user = userEvent.setup()
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    expect(await screen.findByText('Loaded history')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Xoa hoi thoai' }))
+
+    expect((await screen.findByRole('alert')).textContent).toMatch(/xac minh lai phien/)
+    expect(screen.getByText('Loaded history')).toBeTruthy()
+    expect(apiMocks.deleteConversation).not.toHaveBeenCalled()
+  })
+
+  it('leaves a deleted conversation route when the active server thread is removed', async () => {
+    window.history.replaceState(null, '', '/chat/conversation-1')
+    apiMocks.loadConversationMessages.mockResolvedValue([])
+    const user = userEvent.setup()
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    expect(await screen.findByText('Loaded history')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Xoa hoi thoai' }))
+
+    await waitFor(() => expect(window.location.pathname).toBe('/chat'))
+    expect(apiMocks.deleteConversation).toHaveBeenCalledWith('conversation-1', 'csrf-test')
+    expect(screen.queryByText(/Khong tim thay hoi thoai/)).toBeNull()
   })
 })
