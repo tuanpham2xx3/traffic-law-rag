@@ -30,6 +30,22 @@ FORBIDDEN_PAYLOAD_KEYS = {
     "free_text",
     "comment",
 }
+TERMINAL_STATUSES = {"completed", "refused", "failed", "expired", "cancelled", "rejected"}
+REQUEST_STAGES = {
+    "accepted",
+    "queued",
+    "retrieving",
+    "verifying_sources",
+    "generating",
+    "verifying_answer",
+    "needs_clarification",
+    "completed",
+    "refused",
+    "failed",
+    "expired",
+    "cancelled",
+    "rejected",
+}
 SAFE_AUDIT_EVENT_CODES = {
     "auth_denied",
     "rate_limited",
@@ -248,6 +264,12 @@ CREATE INDEX IF NOT EXISTS idx_product_reporting_retry_expiry
 CREATE INDEX IF NOT EXISTS idx_product_reporting_retry_updated
   ON product_reporting_retry(updated_at);
 """),
+    (6, """
+ALTER TABLE request_status ADD COLUMN stage TEXT;
+ALTER TABLE request_status ADD COLUMN stage_updated_at REAL;
+ALTER TABLE request_status ADD COLUMN queue_position INTEGER;
+ALTER TABLE request_status ADD COLUMN estimated_wait_seconds INTEGER;
+"""),
 )
 
 
@@ -370,10 +392,12 @@ class SQLiteStore:
                 """
                 UPDATE request_status
                 SET status = 'cancelled', updated_at = ?, result_json = '{}',
-                    error_class = 'session_revoked'
+                    error_class = 'session_revoked', stage = 'cancelled',
+                    stage_updated_at = ?, queue_position = NULL,
+                    estimated_wait_seconds = NULL
                 WHERE session_hash = ? AND status IN (?, ?, ?, ?)
                 """,
-                (now, session_hash, *nonterminal),
+                (now, now, session_hash, *nonterminal),
             )
         return [str(row["request_id"]) for row in rows]
 
@@ -437,10 +461,11 @@ class SQLiteStore:
                     """
                     INSERT INTO request_status(
                       request_id, session_hash, status, safe_trace_id,
-                      created_at, updated_at, result_json, error_class
-                    ) VALUES (?, ?, 'accepted', '', ?, ?, '{}', '')
+                      created_at, updated_at, result_json, error_class,
+                      stage, stage_updated_at
+                    ) VALUES (?, ?, 'accepted', '', ?, ?, '{}', '', 'accepted', ?)
                     """,
-                    (winner, session_hash, current, current),
+                    (winner, session_hash, current, current, current),
                 )
         return winner, created
 
@@ -643,18 +668,66 @@ class SQLiteStore:
             return False
         placeholders = ",".join("?" for _ in from_statuses)
         safe_result = safe_result_payload(result or {})
+        now = time.time()
+        stage = _stage_for_status(to_status)
+        queue_position = None if to_status in TERMINAL_STATUSES else None
+        estimated_wait_seconds = None if to_status in TERMINAL_STATUSES else None
         with self.connect() as conn:
             cursor = conn.execute(
                 f"""
                 UPDATE request_status
-                SET status = ?, updated_at = ?, result_json = ?, error_class = ?
+                SET status = ?, updated_at = ?, result_json = ?, error_class = ?,
+                    stage = ?, stage_updated_at = ?,
+                    queue_position = ?, estimated_wait_seconds = ?
                 WHERE request_id = ? AND status IN ({placeholders})
                 """,
                 (
                     to_status,
-                    time.time(),
+                    now,
                     json.dumps(safe_result, ensure_ascii=False, sort_keys=True),
                     error_class,
+                    stage,
+                    now,
+                    queue_position,
+                    estimated_wait_seconds,
+                    request_id,
+                    *from_statuses,
+                ),
+            )
+        return cursor.rowcount == 1
+
+    def update_request_stage(
+        self,
+        *,
+        request_id: str,
+        from_statuses: tuple[str, ...],
+        stage: str,
+        queue_position: int | None = None,
+        estimated_wait_seconds: int | None = None,
+    ) -> bool:
+        if stage not in REQUEST_STAGES:
+            raise StorageError(f"unsupported request stage: {stage}")
+        if not from_statuses:
+            return False
+        placeholders = ",".join("?" for _ in from_statuses)
+        now = time.time()
+        bounded_position = None if queue_position is None else max(0, int(queue_position))
+        bounded_wait = None if estimated_wait_seconds is None else max(0, int(estimated_wait_seconds))
+        with self.connect() as conn:
+            cursor = conn.execute(
+                f"""
+                UPDATE request_status
+                SET stage = ?, stage_updated_at = ?,
+                    queue_position = ?, estimated_wait_seconds = ?,
+                    updated_at = ?
+                WHERE request_id = ? AND status IN ({placeholders})
+                """,
+                (
+                    stage,
+                    now,
+                    bounded_position,
+                    bounded_wait,
+                    now,
                     request_id,
                     *from_statuses,
                 ),
@@ -667,10 +740,12 @@ class SQLiteStore:
                 """
                 UPDATE request_status
                 SET status = 'expired', updated_at = ?, result_json = '{}',
-                    error_class = 'worker_restart'
+                    error_class = 'worker_restart', stage = 'expired',
+                    stage_updated_at = ?, queue_position = NULL,
+                    estimated_wait_seconds = NULL
                 WHERE status IN ('accepted', 'processing', 'clarification_pending')
                 """,
-                (time.time(),),
+                (time.time(), time.time()),
             )
         return int(cursor.rowcount)
 
@@ -713,17 +788,24 @@ class SQLiteStore:
     ) -> None:
         now = time.time()
         safe_result = safe_result_payload(result or {})
+        stage = _stage_for_status(status)
         with self.connect() as conn:
             conn.execute(
                 """
-                INSERT INTO request_status(request_id, session_hash, status, safe_trace_id, created_at, updated_at, result_json, error_class)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO request_status(
+                  request_id, session_hash, status, safe_trace_id,
+                  created_at, updated_at, result_json, error_class,
+                  stage, stage_updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(request_id) DO UPDATE SET
                   status=excluded.status,
                   safe_trace_id=excluded.safe_trace_id,
                   updated_at=excluded.updated_at,
                   result_json=excluded.result_json,
-                  error_class=excluded.error_class
+                  error_class=excluded.error_class,
+                  stage=excluded.stage,
+                  stage_updated_at=excluded.stage_updated_at
                 WHERE request_status.status IN ('accepted', 'queued', 'processing', 'running')
                 """,
                 (
@@ -735,6 +817,8 @@ class SQLiteStore:
                     now,
                     json.dumps(safe_result, ensure_ascii=False, sort_keys=True),
                     error_class,
+                    stage,
+                    now,
                 ),
             )
 
@@ -745,6 +829,14 @@ class SQLiteStore:
             return None
         data = dict(row)
         data["result"] = json.loads(data.pop("result_json") or "{}")
+        data["stage"] = _normalize_stage(data.get("stage"), data.get("status"))
+        data["stage_updated_at"] = data.get("stage_updated_at") or data.get("updated_at")
+        position = data.pop("queue_position", None)
+        wait_seconds = data.pop("estimated_wait_seconds", None)
+        data["queue"] = {
+            "position": position if position is None else max(0, int(position)),
+            "estimated_wait_seconds": wait_seconds if wait_seconds is None else max(0, int(wait_seconds)),
+        }
         return data
 
     def cache_verified_answer(self, *, cache_key: str, corpus_fingerprint: str, verifier_version: str, answer: dict[str, Any], expires_at: float) -> None:
@@ -1103,6 +1195,26 @@ class suppress_os_error:
 def safe_result_payload(payload: dict[str, Any]) -> dict[str, Any]:
     _assert_safe_json_payload(payload)
     return json.loads(json.dumps(payload, ensure_ascii=False))
+
+
+def _stage_for_status(status: Any) -> str:
+    value = str(status or "")
+    if value == "accepted":
+        return "accepted"
+    if value == "processing":
+        return "generating"
+    if value == "clarification_pending":
+        return "needs_clarification"
+    if value in TERMINAL_STATUSES:
+        return value
+    return "accepted"
+
+
+def _normalize_stage(stage: Any, status: Any) -> str:
+    value = str(stage or "")
+    if value in REQUEST_STAGES:
+        return value
+    return _stage_for_status(status)
 
 
 def _assert_safe_json_payload(value: Any, *, key: str = "") -> None:

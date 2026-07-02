@@ -241,6 +241,22 @@ def _content_expiry(config: ProductionConfig) -> str:
     ).isoformat()
 
 
+def _request_snapshot(status: dict[str, Any], *, include_result: bool = True) -> dict[str, Any]:
+    payload: dict[str, Any] = {
+        "request_id": status["request_id"],
+        "status": status["status"],
+        "stage": status.get("stage") or status["status"],
+        "queue": status.get("queue") or {
+            "position": None,
+            "estimated_wait_seconds": None,
+        },
+        "updated_at": status.get("updated_at"),
+    }
+    if include_result:
+        payload["result"] = status.get("result") or {}
+    return payload
+
+
 def _memory_identity(runtime: ProductionRuntime | None) -> MemoryIdentity:
     fingerprint = str(getattr(runtime, "corpus_fingerprint", "") or "")
     return MemoryIdentity(
@@ -898,6 +914,11 @@ class ProductionState:
                     to_status="processing",
                 ):
                     continue
+                self.store.update_request_stage(
+                    request_id=item.request_id,
+                    from_statuses=("processing",),
+                    stage="retrieving",
+                )
                 session = self.store.get_session(item.session_hash)
                 if not session or session.get("revoked_at") or float(session["expires_at"]) <= time.time():
                     self.store.transition_request(
@@ -933,6 +954,11 @@ class ProductionState:
                     async with self.provider_semaphore:
                         if self.runtime is None:
                             raise RuntimeError("runtime unavailable")
+                        self.store.update_request_stage(
+                            request_id=item.request_id,
+                            from_statuses=("processing",),
+                            stage="generating",
+                        )
                         call_task = asyncio.create_task(
                             asyncio.to_thread(
                                 self.runtime.answer,
@@ -958,6 +984,11 @@ class ProductionState:
                                 await asyncio.shield(call_task)
                             continue
                         result = call_task.result()
+                        self.store.update_request_stage(
+                            request_id=item.request_id,
+                            from_statuses=("processing",),
+                            stage="verifying_answer",
+                        )
                 except asyncio.CancelledError:
                     if call_task is not None and not call_task.done():
                         with suppress(Exception):
@@ -1531,8 +1562,18 @@ def create_app(
                 raise _safe_http_error(429, detail, retry_after=retry_after)
             if existing and existing["status"] == "clarification_pending":
                 return JSONResponse(existing.get("result") or {}, status_code=200)
+            snapshot = _request_snapshot(existing, include_result=False) if existing else {
+                "request_id": request_id,
+                "status": "accepted",
+                "stage": "accepted",
+                "queue": {
+                    "position": None,
+                    "estimated_wait_seconds": None,
+                },
+            }
             return JSONResponse(
                 {
+                    **snapshot,
                     "request_id": request_id,
                     "event_url": f"/v1/requests/{request_id}/events",
                     "conversation_id": payload.get("conversation_id"),
@@ -1615,6 +1656,12 @@ def create_app(
                             "request_id": claimed_request_id,
                             "event_url": f"/v1/requests/{claimed_request_id}/events",
                             "conversation_id": conversation_id,
+                            "status": "accepted",
+                            "stage": "accepted",
+                            "queue": {
+                                "position": None,
+                                "estimated_wait_seconds": None,
+                            },
                         },
                         status_code=202,
                     )
@@ -1864,6 +1911,11 @@ def create_app(
             )
             raise _safe_http_error(429, "rate limited", retry_after=quota.retry_after_seconds)
         state.overload_counters["allowed"] += 1
+        queue_position = state.queue.depth + 1
+        estimated_wait_seconds = min(
+            config.max_queue_wait_seconds,
+            max(0, int(state.queue.estimated_wait_seconds())),
+        )
         try:
             await state.queue.admit(
                 QueuedRequest(
@@ -1892,6 +1944,13 @@ def create_app(
                 error_class="queue_full",
             )
             raise _safe_http_error(429, "queue full", retry_after=retry_after)
+        state.store.update_request_stage(
+            request_id=request_id,
+            from_statuses=("accepted",),
+            stage="queued",
+            queue_position=queue_position,
+            estimated_wait_seconds=estimated_wait_seconds,
+        )
         if (
             principal is not None
             and state.clarification_repository is not None
@@ -1912,6 +1971,12 @@ def create_app(
                 "request_id": request_id,
                 "event_url": f"/v1/requests/{request_id}/events",
                 "conversation_id": conversation_id,
+                "status": "accepted",
+                "stage": "queued",
+                "queue": {
+                    "position": queue_position,
+                    "estimated_wait_seconds": estimated_wait_seconds,
+                },
             },
             status_code=202,
         )
@@ -2068,7 +2133,7 @@ def create_app(
         status = state.store.get_request_status(request_id)
         if not status or status["session_hash"] != session["session_hash"]:
             raise _safe_http_error(404, "not found")
-        return {"request_id": request_id, "status": status["status"], "result": status["result"]}
+        return _request_snapshot(status)
 
     @app.get("/v1/requests/{request_id}/events")
     async def request_events_endpoint(
@@ -2102,7 +2167,7 @@ def create_app(
 
         async def events():
             deadline = asyncio.get_running_loop().time() + config.sse_max_seconds
-            last_status = ""
+            last_fingerprint = ""
             last_heartbeat = asyncio.get_running_loop().time()
             terminal = {"completed", "refused", "failed", "expired", "cancelled", "rejected"}
             try:
@@ -2113,8 +2178,10 @@ def create_app(
                     if not current or current["session_hash"] != session_hash:
                         return
                     current_status = str(current["status"])
-                    if current_status != last_status:
-                        body: dict[str, Any] = {"status": current_status}
+                    current_stage = str(current.get("stage") or current_status)
+                    fingerprint = f"{current_status}:{current_stage}:{current.get('updated_at')}"
+                    if fingerprint != last_fingerprint:
+                        body = _request_snapshot(current, include_result=False)
                         if current_status in terminal:
                             body["result"] = current.get("result") or {}
                         data = json.dumps(body, ensure_ascii=False, sort_keys=True)
@@ -2123,7 +2190,7 @@ def create_app(
                             yield 'event: transport_error\ndata: {"error":"event_too_large"}\n\n'
                             return
                         yield encoded.decode("utf-8")
-                        last_status = current_status
+                        last_fingerprint = fingerprint
                         if current_status in terminal:
                             return
                     now = asyncio.get_running_loop().time()

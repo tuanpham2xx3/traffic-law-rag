@@ -35,7 +35,53 @@ def test_sqlite_store_migrates_wal_schema_without_raw_content_columns(tmp_path: 
         "alert_state",
         "rollout_state",
     }.issubset(tables)
+    assert {
+        "stage",
+        "stage_updated_at",
+        "queue_position",
+        "estimated_wait_seconds",
+    }.issubset(columns)
     assert not {"raw_query", "raw_prompt", "raw_answer", "gemini_key", "chat_history"} & columns
+
+
+def test_request_progress_stage_is_separate_from_lifecycle_status(tmp_path: Path) -> None:
+    store = SQLiteStore(tmp_path / "runtime.sqlite3")
+    store.migrate()
+    store.create_session(session_hash="session-hash", csrf_hash="csrf-hash", expires_at=time.time() + 60)
+    request_id, created = store.claim_request_for_active_session(
+        session_hash="session-hash",
+        idempotency_hash="idem",
+        request_id="request-1",
+    )
+    assert created
+
+    assert store.update_request_stage(
+        request_id=request_id,
+        from_statuses=("accepted",),
+        stage="queued",
+        queue_position=2,
+        estimated_wait_seconds=5,
+    )
+    queued = store.get_request_status(request_id)
+    assert queued is not None
+    assert queued["status"] == "accepted"
+    assert queued["stage"] == "queued"
+    assert queued["queue"] == {"position": 2, "estimated_wait_seconds": 5}
+
+    assert store.transition_request(
+        request_id=request_id,
+        from_statuses=("accepted",),
+        to_status="processing",
+    )
+    assert store.update_request_stage(
+        request_id=request_id,
+        from_statuses=("processing",),
+        stage="generating",
+    )
+    processing = store.get_request_status(request_id)
+    assert processing is not None
+    assert processing["status"] == "processing"
+    assert processing["stage"] == "generating"
 
 
 def test_sqlite_idempotency_and_cache_are_stable(tmp_path: Path) -> None:

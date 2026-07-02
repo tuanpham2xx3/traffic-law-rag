@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import threading
 import time
+import json
 from typing import Any
 
 from fastapi.testclient import TestClient
@@ -104,7 +105,11 @@ def _ask(client: TestClient, csrf: str, *, key: str) -> str:
         json={"message": "What is the rule?", "context": [], "idempotency_key": key},
     )
     assert response.status_code == 202, response.text
-    return str(response.json()["request_id"])
+    body = response.json()
+    assert body["status"] == "accepted"
+    assert body["stage"] == "queued"
+    assert set(body["queue"]) == {"position", "estimated_wait_seconds"}
+    return str(body["request_id"])
 
 
 def _wait_for_terminal(client: TestClient, request_id: str, timeout: float = 3) -> dict[str, Any]:
@@ -120,6 +125,17 @@ def _wait_for_terminal(client: TestClient, request_id: str, timeout: float = 3) 
             return body
         time.sleep(0.01)
     raise AssertionError(f"request {request_id} did not reach a terminal state")
+
+
+def _sse_status_payloads(body: bytes) -> list[dict[str, Any]]:
+    payloads: list[dict[str, Any]] = []
+    for event in body.decode("utf-8").split("\n\n"):
+        if "event: status" not in event:
+            continue
+        data_lines = [line.removeprefix("data: ") for line in event.splitlines() if line.startswith("data: ")]
+        if data_lines:
+            payloads.append(json.loads("\n".join(data_lines)))
+    return payloads
 
 
 def test_store_rejects_illegal_and_terminal_state_transitions(tmp_path):
@@ -219,7 +235,30 @@ def test_worker_consumes_accepted_request_and_records_success(tmp_path):
 
     assert status["status"] == "completed"
     assert status["result"]["ok"] is True
+    assert status["stage"] == "completed"
+    assert status["queue"] == {"position": None, "estimated_wait_seconds": None}
     assert runtime.calls == 1
+
+
+def test_polling_exposes_progress_stage_and_safe_queue_snapshot(tmp_path):
+    runtime = RecordingRuntime(delay_seconds=0.2)
+    with _client(_config(tmp_path), runtime) as client:
+        csrf = _create_session(client)
+        request_id = _ask(client, csrf, key="progress-snapshot")
+        first = client.get(f"/v1/requests/{request_id}", headers={"host": API_HOST})
+        assert first.status_code == 200
+        body = first.json()
+        assert body["status"] in {"accepted", "processing", "completed"}
+        assert body["stage"] in {
+            "queued",
+            "retrieving",
+            "generating",
+            "verifying_answer",
+            "completed",
+        }
+        assert set(body["queue"]) == {"position", "estimated_wait_seconds"}
+        assert body["result"] == {} or body["status"] == "completed"
+        assert "What is the rule?" not in first.text
 
 
 def test_worker_maps_provider_failure_and_timeout_to_terminal_states(tmp_path):
@@ -231,6 +270,7 @@ def test_worker_maps_provider_failure_and_timeout_to_terminal_states(tmp_path):
         failed_id = _ask(client, csrf, key="failure")
         failed = _wait_for_terminal(client, failed_id)
     assert failed["status"] == "failed"
+    assert failed["stage"] == "failed"
 
     slow_runtime = RecordingRuntime(delay_seconds=0.2)
     with _client(
@@ -241,6 +281,7 @@ def test_worker_maps_provider_failure_and_timeout_to_terminal_states(tmp_path):
         timeout_id = _ask(client, csrf, key="timeout")
         timed_out = _wait_for_terminal(client, timeout_id)
     assert timed_out["status"] in {"failed", "expired"}
+    assert timed_out["stage"] in {"failed", "expired"}
 
 
 def test_session_revocation_cancels_worker_result(tmp_path):
@@ -265,6 +306,7 @@ def test_session_revocation_cancels_worker_result(tmp_path):
             time.sleep(0.01)
 
     assert stored["status"] == "cancelled"
+    assert stored["stage"] == "cancelled"
     assert stored["result"] == {}
 
 
@@ -284,6 +326,7 @@ def test_provider_budget_blocks_call_after_application_restart(tmp_path):
         blocked = _wait_for_terminal(client, blocked_id)
 
     assert blocked["status"] == "failed"
+    assert blocked["stage"] == "failed"
     assert restarted_runtime.calls == 0
 
 
@@ -320,3 +363,26 @@ def test_sse_stream_has_a_bounded_lifetime(tmp_path):
 
     assert elapsed < 1
     assert len(body) <= 4096
+
+
+def test_sse_emits_status_snapshot_and_terminal_result(tmp_path):
+    runtime = RecordingRuntime(delay_seconds=0.05)
+    with _client(_config(tmp_path, sse_max_seconds=2), runtime) as client:
+        csrf = _create_session(client)
+        request_id = _ask(client, csrf, key="sse-status-snapshot")
+        with client.stream(
+            "GET",
+            f"/v1/requests/{request_id}/events",
+            headers={"host": API_HOST},
+        ) as response:
+            assert response.status_code == 200
+            body = b"".join(response.iter_bytes())
+
+    payloads = _sse_status_payloads(body)
+    assert payloads
+    assert payloads[0]["request_id"] == request_id
+    assert payloads[0]["stage"] in {"queued", "retrieving", "generating", "verifying_answer", "completed"}
+    assert payloads[-1]["status"] == "completed"
+    assert payloads[-1]["stage"] == "completed"
+    assert payloads[-1]["result"]["ok"] is True
+    assert "What is the rule?" not in body.decode("utf-8")

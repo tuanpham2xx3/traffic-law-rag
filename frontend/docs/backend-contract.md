@@ -158,26 +158,17 @@ Use this as fallback/polling if SSE disconnects or browser support is limited.
 
 Use `EventSource` with credentials. Only the owning session may subscribe.
 
-Required event types:
+The backend emits progress using a single SSE event name:
 
 ```text
-accepted
-queued
-retrieving
-verifying_sources
-generating
-verifying_answer
-needs_clarification
-completed
-refused
-failed
+status
 ```
 
-Current local backend may emit only `accepted` and `completed`; the frontend must
-still support all event names because the production contract includes all of
-them.
+The JSON payload includes both lifecycle `status` and UI `stage`. See
+`frontend/docs/backend-progress-contract.md` for the authoritative progress
+snapshot contract.
 
-`needs_clarification`, `completed`, `refused`, and `failed` events may include
+`needs_clarification`, `completed`, `refused`, and `failed` snapshots may include
 payload data. The frontend must treat `needs_clarification` as an intermediate
 assistant state, not as a final legal answer.
 
@@ -285,8 +276,6 @@ The frontend should code to the target contract above, but keep these current
 backend implementation gaps in mind during separate UI/UX development:
 
 - `POST /v1/feedback` is documented but not currently implemented.
-- The target SSE contract includes all progress events, but the current local
-  backend may emit only `accepted` and `completed`.
 - Queue saturation is documented to return `Retry-After`, but the current local
   backend may return `429` without that header.
 - Operations endpoints beyond `/ops/health` are not part of this public FE and
