@@ -21,7 +21,12 @@ from traffic_rag.auth.security import (
 )
 from traffic_rag.config import API_HOST, OPS_HOST, ProductionConfig
 from traffic_rag.integrations.supabase import SupabaseRestClient
-from traffic_rag.repositories.analytics import AnalyticsRepository, FeedbackInput, InteractionUsage
+from traffic_rag.repositories.analytics import (
+    AnalyticsRepository,
+    FeedbackAlreadySubmitted,
+    FeedbackInput,
+    InteractionUsage,
+)
 from traffic_rag.repositories.chat_history import FirstMessage
 from traffic_rag.runtime import ProductionRuntime
 from traffic_rag.runtime.gemini import GeminiProviderResponse, GeminiRuntime, MockGeminiProvider, config_from_env
@@ -119,6 +124,12 @@ class FakeAnalytics:
     async def upsert_feedback(self, feedback: FeedbackInput) -> dict:
         if str(feedback.user_id) != USER_A:
             raise RuntimeError("message not found")
+        if any(
+            str(existing.user_id) == str(feedback.user_id)
+            and str(existing.message_id) == str(feedback.message_id)
+            for existing in self.feedback
+        ):
+            raise FeedbackAlreadySubmitted("feedback already submitted")
         self.feedback.append(feedback)
         return {
             "feedback_id": str(uuid.uuid4()),
@@ -270,6 +281,34 @@ def test_worker_records_usage_projection_and_message_feedback(tmp_path: Path) ->
     assert "short encrypted reason" not in analytics.feedback[0].comment_ciphertext
 
 
+def test_message_feedback_rejects_duplicate_primary_rating(tmp_path: Path) -> None:
+    analytics = FakeAnalytics()
+    with TestClient(build_app(tmp_path, analytics=analytics), base_url=f"https://{API_HOST}") as client:
+        csrf = create_session(client)
+        _, message_id = ask_and_wait(client, csrf)
+        headers = {
+            "origin": ORIGIN,
+            "x-csrf-token": csrf,
+            "authorization": f"Bearer {token(USER_A)}",
+        }
+        first = client.post(
+            "/v1/feedback",
+            headers=headers,
+            json={"message_id": message_id, "rating": "like", "categories": ["helpful"]},
+        )
+        duplicate = client.post(
+            "/v1/feedback",
+            headers=headers,
+            json={"message_id": message_id, "rating": "dislike", "categories": ["incorrect"]},
+        )
+
+    assert first.status_code == 204
+    assert duplicate.status_code == 409
+    assert duplicate.json()["detail"] == "feedback_already_submitted"
+    assert len(analytics.feedback) == 1
+    assert analytics.feedback[0].rating == "like"
+
+
 def test_usage_reporting_failure_queues_retry_without_failing_answer(tmp_path: Path) -> None:
     analytics = FakeAnalytics(fail_usage=True)
     with TestClient(build_app(tmp_path, analytics=analytics), base_url=f"https://{API_HOST}") as client:
@@ -355,3 +394,30 @@ async def test_analytics_repository_uses_owner_scoped_rpcs_without_leaking_key()
         "record_interaction_usage",
         "upsert_feedback",
     ]
+
+
+@pytest.mark.asyncio
+async def test_analytics_repository_maps_duplicate_feedback_conflict() -> None:
+    owner, request_id, message_id = (uuid.uuid4() for _ in range(3))
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url.path.endswith("/rpc/upsert_feedback")
+        return httpx.Response(
+            409,
+            json={
+                "code": "23505",
+                "message": "feedback_already_submitted",
+            },
+        )
+
+    repository = AnalyticsRepository(supabase_client(handler))
+    with pytest.raises(FeedbackAlreadySubmitted):
+        await repository.upsert_feedback(
+            FeedbackInput(
+                user_id=owner,
+                message_id=message_id,
+                request_id=request_id,
+                rating="like",
+                categories=("helpful",),
+            )
+        )

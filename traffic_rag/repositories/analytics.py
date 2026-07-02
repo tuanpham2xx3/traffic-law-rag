@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
 
-from traffic_rag.integrations.supabase import SupabaseRestClient
+from traffic_rag.integrations.supabase import SupabaseError, SupabaseRestClient
 from traffic_rag.repositories.chat_history import _uuid
 
 
@@ -18,6 +18,10 @@ ALLOWED_FEEDBACK_CATEGORIES = {
     "irrelevant",
     "helpful",
 }
+
+
+class FeedbackAlreadySubmitted(RuntimeError):
+    """The user already has a primary rating for this assistant message."""
 
 
 def _nonnegative_int(value: Any) -> int:
@@ -138,7 +142,12 @@ class AnalyticsRepository:
         return result[0]
 
     async def upsert_feedback(self, feedback: FeedbackInput) -> dict[str, Any]:
-        result = await self.client.rpc("upsert_feedback", feedback.rpc_payload())
+        try:
+            result = await self.client.rpc("upsert_feedback", feedback.rpc_payload())
+        except SupabaseError as exc:
+            if exc.error_code == "23505":
+                raise FeedbackAlreadySubmitted("feedback already submitted") from exc
+            raise
         if not isinstance(result, list) or not result:
             raise RuntimeError("feedback reporting returned no result")
         return result[0]
@@ -161,7 +170,12 @@ class AnalyticsRepository:
             "p_target_corpus_fingerprint": str(target_corpus_fingerprint)[:256],
             "p_target_verifier_version": str(target_verifier_version)[:128],
         }
-        result = await self.client.rpc("upsert_feedback_and_invalidate_memory", payload)
+        try:
+            result = await self.client.rpc("upsert_feedback_and_invalidate_memory", payload)
+        except SupabaseError as exc:
+            if exc.error_code == "23505":
+                raise FeedbackAlreadySubmitted("feedback already submitted") from exc
+            raise
         if not isinstance(result, dict):
             raise RuntimeError("feedback memory transaction returned no result")
         return result

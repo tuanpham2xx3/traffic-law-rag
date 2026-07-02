@@ -236,14 +236,12 @@ begin
       p_categories, p_comment_ciphertext, p_comment_key_version,
       p_content_expires_at
     )
-    on conflict (user_id, message_id) do update set
-      rating = excluded.rating,
-      categories = excluded.categories,
-      comment_ciphertext = excluded.comment_ciphertext,
-      comment_key_version = excluded.comment_key_version,
-      content_expires_at = excluded.content_expires_at,
-      updated_at = now()
+    on conflict (user_id, message_id) do nothing
     returning *;
+  if not found then
+    raise exception using errcode = '23505',
+      message = 'feedback_already_submitted';
+  end if;
 end;
 $$;
 

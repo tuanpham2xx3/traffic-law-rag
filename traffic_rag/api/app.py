@@ -45,7 +45,12 @@ from traffic_rag.intake import (
     evaluate_clarification,
     load_intent_catalog,
 )
-from traffic_rag.repositories.analytics import AnalyticsRepository, FeedbackInput, InteractionUsage
+from traffic_rag.repositories.analytics import (
+    AnalyticsRepository,
+    FeedbackAlreadySubmitted,
+    FeedbackInput,
+    InteractionUsage,
+)
 from traffic_rag.repositories.chat_history import ChatHistoryRepository, FirstMessage
 from traffic_rag.repositories.clarification import ClarificationRecord, ClarificationRepository
 from traffic_rag.runtime.conversation_memory import (
@@ -2001,6 +2006,8 @@ def create_app(
                         state.memory_counters["rebuild_enqueued"] += 1
                 else:
                     await state.analytics.upsert_feedback(feedback)
+            except FeedbackAlreadySubmitted:
+                raise _safe_http_error(409, "feedback_already_submitted")
             except ValueError:
                 raise _safe_http_error(422, "invalid feedback")
             except Exception:
