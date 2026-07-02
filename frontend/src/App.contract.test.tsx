@@ -164,7 +164,7 @@ describe('App backend contract boundaries', () => {
 
     render(<App />)
 
-    const googleButton = await screen.findByRole('button', { name: 'Đăng nhập để bắt đầu' })
+    const googleButton = await screen.findByRole('button', { name: 'Đăng nhập với Google' })
     expect(googleButton.hasAttribute('disabled')).toBe(true)
 
     await user.click(googleButton)

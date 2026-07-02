@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CalendarDays, FileCheck2, History, LogIn, ShieldCheck } from 'lucide-react'
+import { CalendarDays, FileCheck2, History, ShieldCheck } from 'lucide-react'
 
 export function AuthSurface({
   configured,
@@ -51,7 +51,7 @@ export function AuthSurface({
               <div className="home-cta-row">
                 <button
                   type="button"
-                  className="send-button home-login-button"
+                  className="send-button home-login-button google-login-button"
                   disabled={googleDisabled}
                   onClick={() => {
                     if (googleDisabled) return
@@ -59,8 +59,8 @@ export function AuthSurface({
                     void onGoogleLogin().catch(() => setStatus('Không thể bắt đầu đăng nhập Google.'))
                   }}
                 >
-                  <LogIn size={17} />
-                  Đăng nhập để bắt đầu
+                  <GoogleLogo />
+                  Đăng nhập với Google
                 </button>
               </div>
               {!securityReady ? (
@@ -69,17 +69,18 @@ export function AuthSurface({
             </>
           ) : authenticated ? (
             <div className="home-cta-row">
-              <a className="send-button home-login-button" href="/chat">
-                Đăng nhập để bắt đầu
+              <a className="send-button home-login-button google-login-button" href="/chat">
+                <GoogleLogo />
+                Đăng nhập với Google
               </a>
             </div>
           ) : (
             <p className="auth-note" role="alert">Chưa cấu hình đăng nhập. Thiếu cấu hình Supabase công khai.</p>
           )}
           <div className="home-trust-list" aria-label="Nguyên tắc trả lời">
-            <span><FileCheck2 size={18} /> Dẫn nguồn văn bản chính thức</span>
-            <span><History size={18} /> Lưu lịch sử hỏi đáp</span>
-            <span><ShieldCheck size={18} /> Bảo vệ theo tài khoản</span>
+            <span data-trust="source"><FileCheck2 size={18} /> Dẫn nguồn văn bản chính thức</span>
+            <span data-trust="security"><ShieldCheck size={18} /> Bảo mật cuộc trò chuyện</span>
+            <span data-trust="history"><History size={18} /> Lưu lịch sử hỏi đáp</span>
           </div>
           {status ? <p className="auth-note" aria-live="polite">{status}</p> : null}
           {showBack ? (
@@ -120,8 +121,31 @@ export function AuthSurface({
       </main>
 
       <footer className="home-footer">
-        Thông tin chỉ để tham khảo. Luôn đối chiếu văn bản chính thức trước khi áp dụng.
+        Thông tin chỉ để tham khảo. Luôn đối chiếu văn bản chính thức và ngày hiệu lực trước khi áp dụng.
       </footer>
     </div>
+  )
+}
+
+function GoogleLogo() {
+  return (
+    <svg className="google-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        fill="#4285F4"
+        d="M23.04 12.26c0-.82-.07-1.61-.21-2.36H12v4.46h6.19a5.29 5.29 0 0 1-2.29 3.47v2.88h3.71c2.17-2 3.43-4.94 3.43-8.45z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23.5c3.09 0 5.68-1.02 7.57-2.79l-3.71-2.88c-1.03.69-2.34 1.09-3.86 1.09-2.98 0-5.5-2.01-6.4-4.71H1.76v2.98A11.49 11.49 0 0 0 12 23.5z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.6 14.21a6.9 6.9 0 0 1 0-4.42V6.81H1.76a11.49 11.49 0 0 0 0 10.38l3.84-2.98z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 5.08c1.68 0 3.19.58 4.38 1.71l3.27-3.27A10.98 10.98 0 0 0 12 .5 11.49 11.49 0 0 0 1.76 6.81L5.6 9.79c.9-2.7 3.42-4.71 6.4-4.71z"
+      />
+    </svg>
   )
 }

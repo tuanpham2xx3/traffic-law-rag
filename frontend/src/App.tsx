@@ -84,6 +84,7 @@ type AccountSummary = {
   name: string
   plan: string
   initials: string
+  avatarUrl?: string
 }
 
 function createConversation(): Conversation {
@@ -105,6 +106,10 @@ function accountFromSession(authSession: NonNullable<Awaited<ReturnType<typeof c
     typeof authSession.user.email === 'string' ? authSession.user.email.split('@')[0] :
     'GptPlus'
   const name = rawName.trim() || 'GptPlus'
+  const avatarUrl =
+    typeof metadata.avatar_url === 'string' ? metadata.avatar_url :
+    typeof metadata.picture === 'string' ? metadata.picture :
+    undefined
   const initials = name
     .split(/\s+/)
     .slice(0, 2)
@@ -116,6 +121,7 @@ function accountFromSession(authSession: NonNullable<Awaited<ReturnType<typeof c
     name,
     plan: 'Plus',
     initials,
+    avatarUrl,
   }
 }
 
@@ -138,6 +144,7 @@ function App() {
   const [sourcePanelWidth, setSourcePanelWidth] = useState(358)
   const [sourcePanelResizing, setSourcePanelResizing] = useState(false)
   const [sourceDrawerOpen, setSourceDrawerOpen] = useState(false)
+  const [upgradeDialogOpen, setUpgradeDialogOpen] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [composer, setComposer] = useState('')
   const [renamingId, setRenamingId] = useState<string | null>(null)
@@ -924,8 +931,7 @@ function App() {
             authAvailable={authConfigured}
             authEntryVisible={true}
             onLogin={() => navigate(homePath())}
-            onUpgrade={() => setOperationError('Tính năng nâng cấp gói sẽ được mở sau.')}
-            onSettings={() => setOperationError('Cài đặt tài khoản sẽ được mở sau.')}
+            onUpgrade={() => setUpgradeDialogOpen(true)}
             onLogout={() => void handleSignOut()}
           />
           <div
@@ -985,8 +991,10 @@ function App() {
                   navigate(homePath())
                   setSidebarOpen(false)
                 }}
-                onUpgrade={() => setOperationError('Tính năng nâng cấp gói sẽ được mở sau.')}
-                onSettings={() => setOperationError('Cài đặt tài khoản sẽ được mở sau.')}
+                onUpgrade={() => {
+                  setSidebarOpen(false)
+                  setUpgradeDialogOpen(true)
+                }}
                 onLogout={() => void handleSignOut()}
               />
             </Dialog.Content>
@@ -1144,9 +1152,95 @@ function App() {
               </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>
+
+          <UpgradePlanDialog open={upgradeDialogOpen} onOpenChange={setUpgradeDialogOpen} />
         </main>
       </div>
     </Tooltip.Provider>
+  )
+}
+
+function UpgradePlanDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}) {
+  const plans = [
+    {
+      name: 'Free',
+      price: '0đ',
+      unit: '/ tháng',
+      note: 'Tiếp tục hỏi đáp với quyền truy cập cơ bản.',
+      badge: 'Đang dùng',
+      featureTitle: 'Bao gồm',
+      features: ['Hỏi đáp giao thông đường bộ', 'Dẫn nguồn văn bản chính thức', 'Lưu lịch sử hỏi đáp cơ bản'],
+      action: 'Gói hiện tại',
+      current: true,
+    },
+    {
+      name: 'Pro',
+      price: '99.000đ',
+      unit: '/ tháng',
+      note: 'Tối ưu cho người dùng cần tra cứu thường xuyên.',
+      badge: 'Gợi ý',
+      featureTitle: 'Nâng cấp thêm',
+      features: ['Ưu tiên xử lý câu hỏi', 'Lịch sử hỏi đáp mở rộng', 'Theo dõi thay đổi văn bản mới', 'Xuất tóm tắt câu trả lời'],
+      action: 'Nâng cấp lên Pro',
+      current: false,
+    },
+  ]
+
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="drawer-overlay upgrade-overlay" />
+        <Dialog.Content className="upgrade-dialog" aria-describedby="upgrade-dialog-description">
+          <div className="upgrade-dialog-header">
+            <div>
+              <Dialog.Title className="upgrade-dialog-title">Nâng cấp gói</Dialog.Title>
+              <Dialog.Description id="upgrade-dialog-description" className="upgrade-dialog-description">
+                Chọn gói phù hợp với nhu cầu hỏi đáp và lưu lịch sử của bạn.
+              </Dialog.Description>
+            </div>
+            <Dialog.Close className="upgrade-dialog-close" aria-label="Đóng">
+              <X size={18} />
+            </Dialog.Close>
+          </div>
+
+          <div className="plan-grid">
+            {plans.map((plan) => (
+              <article key={plan.name} className="plan-card" data-featured={!plan.current}>
+                <div className="plan-card-top">
+                  <div>
+                    <span className="plan-name">{plan.name}</span>
+                    <span className="plan-price">
+                      <strong>{plan.price}</strong>
+                      <small>{plan.unit}</small>
+                    </span>
+                  </div>
+                  <span className="plan-badge">{plan.badge}</span>
+                </div>
+                <p>{plan.note}</p>
+                <button type="button" className="plan-action" disabled={plan.current}>
+                  {plan.action}
+                </button>
+                <span className="plan-feature-title">{plan.featureTitle}</span>
+                <ul>
+                  {plan.features.map((feature) => (
+                    <li key={feature}>
+                      <Check size={16} />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }
 
@@ -1292,7 +1386,6 @@ function SidebarContent({
   authEntryVisible,
   onLogin,
   onUpgrade,
-  onSettings,
   onLogout,
 }: {
   conversations: Conversation[]
@@ -1311,7 +1404,6 @@ function SidebarContent({
   authEntryVisible: boolean
   onLogin: () => void
   onUpgrade: () => void
-  onSettings: () => void
   onLogout: () => void
 }) {
   const showHistory = authenticated
@@ -1382,10 +1474,10 @@ function SidebarContent({
                   <strong>{conversation.title}</strong>
                 </button>
               )}
-              <button type="button" className="delete-thread" onClick={() => setRenamingId(conversation.id)} aria-label="Đổi tên hội thoại">
+              <button type="button" className="delete-thread edit-thread" onClick={() => setRenamingId(conversation.id)} aria-label="Đổi tên hội thoại">
                 <Edit3 size={15} />
               </button>
-              <button type="button" className="delete-thread" onClick={() => void onDelete(conversation.id)} aria-label="Xóa hội thoại">
+              <button type="button" className="delete-thread remove-thread" onClick={() => void onDelete(conversation.id)} aria-label="Xóa hội thoại">
                 <Trash2 size={15} />
               </button>
             </div>
@@ -1401,8 +1493,8 @@ function SidebarContent({
         <div ref={accountMenuRef} className="account-menu" data-open={accountMenuOpen}>
           {accountMenuOpen ? (
             <div className="account-popover" role="menu" aria-label="Tài khoản">
-              <button type="button" className="account-menu-profile" role="menuitem">
-                <span className="account-avatar">{accountInfo.initials}</span>
+              <button type="button" className="account-menu-profile" role="menuitem" aria-disabled="true">
+                <AccountAvatar account={accountInfo} />
                 <span className="account-copy">
                   <strong>{accountInfo.name}</strong>
                   <small>{accountInfo.plan}</small>
@@ -1426,10 +1518,7 @@ function SidebarContent({
                 type="button"
                 className="account-menu-item"
                 role="menuitem"
-                onClick={() => {
-                  setAccountMenuOpen(false)
-                  onSettings()
-                }}
+                aria-disabled="true"
               >
                 <Settings size={18} />
                 <span>Cài đặt</span>
@@ -1456,7 +1545,7 @@ function SidebarContent({
             aria-expanded={accountMenuOpen}
             onClick={() => setAccountMenuOpen((open) => !open)}
           >
-            <span className="account-avatar">{accountInfo.initials}</span>
+            <AccountAvatar account={accountInfo} />
             <span className="account-copy">
               <strong>{accountInfo.name}</strong>
               <small>{accountInfo.plan}</small>
@@ -1465,6 +1554,14 @@ function SidebarContent({
         </div>
       ) : null}
     </div>
+  )
+}
+
+function AccountAvatar({ account }: { account: AccountSummary }) {
+  return (
+    <span className="account-avatar">
+      {account.avatarUrl ? <img src={account.avatarUrl} alt="" referrerPolicy="no-referrer" /> : account.initials}
+    </span>
   )
 }
 

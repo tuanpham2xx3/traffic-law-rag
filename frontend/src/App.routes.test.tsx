@@ -226,12 +226,12 @@ describe('App route integration', () => {
     expect(apiMocks.loadConversations).not.toHaveBeenCalled()
     expect(screen.queryByPlaceholderText('Tìm hội thoại')).toBeNull()
     expect(screen.queryByRole('textbox', { name: /Nhập câu hỏi/ })).toBeNull()
-    expect(screen.getByRole('button', { name: 'Đăng nhập để bắt đầu' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Đăng nhập với Google' })).toBeTruthy()
 
-    await user.click(screen.getByRole('button', { name: 'Đăng nhập để bắt đầu' }))
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập với Google' }))
     expect(authMocks.signInWithGoogle).toHaveBeenCalledTimes(1)
     expect(window.location.pathname).toBe('/')
-    expect(screen.getAllByRole('button', { name: 'Đăng nhập để bắt đầu' })).toHaveLength(1)
+    expect(screen.getAllByRole('button', { name: 'Đăng nhập với Google' })).toHaveLength(1)
   })
 
   it('redirects unauthenticated direct conversation routes home without loading history', async () => {
@@ -282,7 +282,7 @@ describe('App route integration', () => {
     render(<App />)
 
     expect(await screen.findByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: 'Đăng nhập để bắt đầu' })).toHaveLength(1)
+    expect(screen.getAllByRole('button', { name: 'Đăng nhập với Google' })).toHaveLength(1)
     expect(document.querySelector('input[type="email"]')).toBeNull()
     expect(document.querySelector('input[type="password"]')).toBeNull()
   })
@@ -299,7 +299,7 @@ describe('App route integration', () => {
     const App = (await import('./App')).default
     render(<App />)
 
-    const googleButton = await screen.findByRole('button', { name: 'Đăng nhập để bắt đầu' })
+    const googleButton = await screen.findByRole('button', { name: 'Đăng nhập với Google' })
     expect((googleButton as HTMLButtonElement).disabled).toBe(true)
     expect(screen.getByText(/Xác minh Cloudflare Turnstile/)).toBeTruthy()
 
