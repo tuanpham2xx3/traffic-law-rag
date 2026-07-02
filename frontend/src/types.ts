@@ -12,6 +12,9 @@ export type RequestStage =
   | 'completed'
   | 'refused'
   | 'failed'
+  | 'expired'
+  | 'cancelled'
+  | 'rejected'
 
 export type Citation = {
   id: string
@@ -58,6 +61,13 @@ export type AnswerPayload = {
   message_id?: string
   assistant_message_id?: string
   status?: string
+  stage?: RequestStage
+  updated_at?: number
+  queue?: {
+    position: number | null
+    estimated_wait_seconds: number | null
+  }
+  result?: Record<string, unknown> | null
   answer?: string
   clarification?: ClarificationPrompt
   citations?: Array<string | Citation>
@@ -118,4 +128,10 @@ export type AskAccepted = {
   requestId: string
   eventUrl: string
   conversationId: string
+  status?: string
+  stage?: RequestStage
+  queue?: {
+    position: number | null
+    estimated_wait_seconds: number | null
+  }
 }

@@ -63,12 +63,14 @@ import type {
   ClarificationAction,
   Conversation,
   FeedbackRating,
+  RequestStage,
   SessionState,
 } from './types'
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
 const DEV_AUTH_BYPASS =
   import.meta.env.MODE === 'development' && import.meta.env.VITE_DEV_AUTH_BYPASS === 'true'
+const TERMINAL_STAGES = new Set<RequestStage>(['completed', 'refused', 'failed', 'expired', 'cancelled', 'rejected'])
 
 type TurnstileApi = {
   render: (
@@ -687,11 +689,16 @@ function App() {
   }
 
   function completeAssistant(conversationId: string, id: string, payload: AnswerPayload) {
-    if (payload.status === 'needs_clarification' && !payload.clarification) {
+    const terminalStage = terminalStageFromPayload(payload)
+    const needsClarification =
+      payload.stage === 'needs_clarification' ||
+      payload.status === 'clarification_pending' ||
+      payload.status === 'needs_clarification'
+    if (needsClarification && !payload.clarification) {
       failAssistant(conversationId, id, 'Hệ thống yêu cầu làm rõ nhưng thiếu nội dung câu hỏi. Vui lòng thử lại.')
       return
     }
-    if (payload.status === 'needs_clarification' && payload.clarification) {
+    if (needsClarification && payload.clarification) {
       updateAssistant(conversationId, id, {
         content: payload.clarification.question,
         requestId: payload.request_id,
@@ -707,8 +714,7 @@ function App() {
       return
     }
     const citations = normalizeCitations(payload)
-    const failed = payload.ok === false || payload.status === 'failed'
-    const refused = payload.status === 'refused'
+    const finalStage = payload.ok === false ? 'failed' : terminalStage
     updateAssistant(conversationId, id, {
       content: answerTextFromPayload(payload),
       citations,
@@ -716,10 +722,10 @@ function App() {
       backendMessageId: payload.assistant_message_id ?? payload.message_id,
       traceId: payload.safe_trace_id ?? payload.request_id,
       errorClass: payload.error?.class,
-      stage: failed ? 'failed' : refused ? 'refused' : 'completed',
+      stage: finalStage,
     })
     trackAnswerCompleted({
-      status: failed ? 'failed' : refused ? 'refused' : 'completed',
+      status: finalStage,
       modelId: typeof payload.meta?.gemini === 'object' && payload.meta.gemini ? String((payload.meta.gemini as Record<string, unknown>).model_id ?? '') : undefined,
       cacheHit: Boolean(payload.meta?.cache_hit),
     })
@@ -735,6 +741,12 @@ function App() {
       citations: [],
     })
     finishRequest(conversationId, id)
+  }
+
+  function terminalStageFromPayload(payload: AnswerPayload): RequestStage {
+    if (payload.stage && TERMINAL_STAGES.has(payload.stage)) return payload.stage
+    if (payload.status && TERMINAL_STAGES.has(payload.status as RequestStage)) return payload.status as RequestStage
+    return 'completed'
   }
 
   function stopRequest() {

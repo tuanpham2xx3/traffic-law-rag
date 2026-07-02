@@ -23,6 +23,9 @@ const STAGE_LABELS: Record<RequestStage, string> = {
   completed: 'Đã xác minh',
   refused: 'Từ chối an toàn',
   failed: 'Lỗi có kiểm soát',
+  expired: 'Yeu cau het han',
+  cancelled: 'Yeu cau da huy',
+  rejected: 'Yeu cau bi tu choi',
 }
 
 const FEEDBACK_CATEGORIES: Array<{ value: FeedbackCategory; label: string }> = [

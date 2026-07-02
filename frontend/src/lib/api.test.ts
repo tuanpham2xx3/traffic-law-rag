@@ -436,6 +436,33 @@ describe('request status, errors, and feedback API', () => {
     expect(stages).toEqual(['completed'])
   })
 
+  it('uses backend stage for polling progress and unwraps terminal result payloads', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({ status: 'processing', stage: 'generating' }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({
+          request_id: 'request-stage',
+          status: 'completed',
+          stage: 'completed',
+          result: { ok: true, answer: 'done from result', citations: ['LAW-1'] },
+        }),
+      })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { pollRequestStatus } = await import('./api')
+    const stages: string[] = []
+    const payload = await pollRequestStatus('request-stage', { onStage: (stage) => stages.push(stage) })
+
+    expect(payload.answer).toBe('done from result')
+    expect(payload.citations).toEqual(['LAW-1'])
+    expect(stages).toEqual(['generating', 'completed'])
+  })
+
   it('polls until a needs_clarification user-action payload', async () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
     vi.stubGlobal(
@@ -443,7 +470,8 @@ describe('request status, errors, and feedback API', () => {
       vi.fn().mockResolvedValue({
         ok: true,
         json: () => Promise.resolve({
-          status: 'needs_clarification',
+          status: 'clarification_pending',
+          stage: 'needs_clarification',
           request_id: 'request-clarify',
           clarification: {
             clarification_id: 'clarify-1',
@@ -458,12 +486,12 @@ describe('request status, errors, and feedback API', () => {
     const stages: string[] = []
     const payload = await pollRequestStatus('request-clarify', { onStage: (stage) => stages.push(stage) })
 
-    expect(payload.status).toBe('needs_clarification')
+    expect(payload.status).toBe('clarification_pending')
     expect(payload.clarification?.clarification_id).toBe('clarify-1')
     expect(stages).toEqual(['needs_clarification'])
   })
 
-  it.each(['refused', 'failed'])('polls until terminal %s status', async (status) => {
+  it.each(['refused', 'failed', 'expired', 'cancelled', 'rejected'])('polls until terminal %s status', async (status) => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
     vi.stubGlobal(
       'fetch',
@@ -477,6 +505,53 @@ describe('request status, errors, and feedback API', () => {
     const payload = await pollRequestStatus(`request-${status}`)
 
     expect(payload.status).toBe(status)
+  })
+
+  it('subscribes to the BE-16 status SSE event and completes from payload status', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const listeners = new Map<string, (event: MessageEvent) => void>()
+    const close = vi.fn()
+    const EventSourceMock = vi.fn(function EventSourceMock(this: {
+      addEventListener: (type: string, listener: (event: MessageEvent) => void) => void
+      close: () => void
+      onerror: null
+    }) {
+      this.addEventListener = vi.fn((type: string, listener: (event: MessageEvent) => void) => {
+        listeners.set(type, listener)
+      })
+      this.close = close
+      this.onerror = null
+    })
+    vi.stubGlobal('EventSource', EventSourceMock)
+
+    const { subscribeToRequest } = await import('./api')
+    const stages: string[] = []
+    const completed: unknown[] = []
+    subscribeToRequest('/v1/requests/request-sse/events', {
+      onStage: (stage) => stages.push(stage),
+      onCompleted: (payload) => completed.push(payload),
+      onError: (message) => {
+        throw new Error(message)
+      },
+    })
+
+    expect(EventSourceMock).toHaveBeenCalledWith('https://api.example.test/v1/requests/request-sse/events', {
+      withCredentials: true,
+    })
+    expect([...listeners.keys()]).toEqual(['status'])
+
+    listeners.get('status')?.(new MessageEvent('status', {
+      data: JSON.stringify({
+        request_id: 'request-sse',
+        status: 'completed',
+        stage: 'completed',
+        result: { ok: true, answer: 'done over sse' },
+      }),
+    }))
+
+    expect(stages).toEqual(['completed'])
+    expect(completed).toMatchObject([{ status: 'completed', answer: 'done over sse' }])
+    expect(close).toHaveBeenCalled()
   })
 
   it('sends authenticated message-scoped feedback without forbidden identifiers', async () => {

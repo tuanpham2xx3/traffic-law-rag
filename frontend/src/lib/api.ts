@@ -29,7 +29,11 @@ const EVENT_TYPES: RequestStage[] = [
   'completed',
   'refused',
   'failed',
+  'expired',
+  'cancelled',
+  'rejected',
 ]
+const TERMINAL_STATUSES = new Set(['completed', 'refused', 'failed', 'expired', 'cancelled', 'rejected'])
 const POLL_INTERVAL_MS = 1200
 const POLL_TIMEOUT_MS = 45000
 const FEEDBACK_CATEGORY_ALLOWLIST = new Set<FeedbackCategory>([
@@ -239,8 +243,22 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }>, r
     throw new ApiRequestError(response.status, classifyStatus(response.status), `${response.status}${suffix}`)
   }
 
-  const payload = (await response.json()) as { request_id: string; event_url: string; conversation_id: string }
-  return { requestId: payload.request_id, eventUrl: payload.event_url, conversationId: payload.conversation_id }
+  const payload = (await response.json()) as {
+    request_id: string
+    event_url: string
+    conversation_id: string | null
+    status?: string
+    stage?: string
+    queue?: AskAccepted['queue']
+  }
+  return {
+    requestId: payload.request_id,
+    eventUrl: payload.event_url,
+    conversationId: payload.conversation_id ?? request.conversationId ?? '',
+    status: payload.status,
+    stage: normalizeStage({ status: payload.status, stage: payload.stage as RequestStage | undefined }),
+    queue: payload.queue,
+  }
 }
 
 export async function getRequestStatus(requestId: string): Promise<AnswerPayload> {
@@ -257,7 +275,7 @@ export async function getRequestStatus(requestId: string): Promise<AnswerPayload
     throw new ApiRequestError(response.status, classifyStatus(response.status), `Request status failed (${response.status})`)
   }
 
-  return (await response.json()) as AnswerPayload
+  return normalizeProgressPayload((await response.json()) as AnswerPayload)
 }
 
 export async function pollRequestStatus(
@@ -271,9 +289,9 @@ export async function pollRequestStatus(
 
   while (!handlers.shouldStop?.()) {
     const payload = await getRequestStatus(requestId)
-    const stage = normalizeStage(payload.status)
+    const stage = normalizeStage(payload)
     if (stage) handlers.onStage?.(stage)
-    if (stage === 'completed' || stage === 'refused' || stage === 'failed' || stage === 'needs_clarification') {
+    if (isCompletePayload(payload)) {
       return payload
     }
     if (Date.now() - started > POLL_TIMEOUT_MS) {
@@ -318,20 +336,20 @@ export function subscribeToRequest(
   }
 
   const events = new EventSource(resolveApiUrl(eventUrl), { withCredentials: true })
-  for (const type of EVENT_TYPES) {
-    events.addEventListener(type, (event) => {
-      handlers.onStage(type)
-      if (type === 'completed' || type === 'refused' || type === 'failed' || type === 'needs_clarification') {
-        try {
-          handlers.onCompleted(JSON.parse((event as MessageEvent).data || '{}') as AnswerPayload)
-        } catch {
-          handlers.onError('Không đọc được dữ liệu phản hồi trực tiếp.')
-        } finally {
-          events.close()
-        }
+  events.addEventListener('status', (event) => {
+    try {
+      const payload = normalizeProgressPayload(JSON.parse((event as MessageEvent).data || '{}') as AnswerPayload)
+      const stage = normalizeStage(payload)
+      if (stage) handlers.onStage(stage)
+      if (isCompletePayload(payload)) {
+        handlers.onCompleted(payload)
+        events.close()
       }
-    })
-  }
+    } catch {
+      handlers.onError('Không đọc được dữ liệu phản hồi trực tiếp.')
+      events.close()
+    }
+  })
   events.onerror = () => {
     handlers.onError('Mat ket noi SSE hoac phien da het han.')
     events.close()
@@ -439,7 +457,12 @@ export function mergeCitationDetails(citations: Citation[], details: Citation[])
 }
 
 export function answerTextFromPayload(payload: AnswerPayload): string {
-  if (payload.status === 'needs_clarification') return payload.clarification?.question ?? 'Cần làm rõ thêm trước khi trả lời.'
+  if (isClarificationPayload(payload)) return payload.clarification?.question ?? 'Cần làm rõ thêm trước khi trả lời.'
+  if (payload.status === 'expired') return payload.answer || payload.error?.message || 'Yêu cầu đã hết hạn. Vui lòng gửi lại câu hỏi.'
+  if (payload.status === 'cancelled') return payload.answer || payload.error?.message || 'Yêu cầu đã được hủy.'
+  if (payload.status === 'rejected') {
+    return payload.answer || payload.error?.message || 'Yêu cầu bị từ chối trước khi xử lý. Vui lòng kiểm tra nội dung và thử lại.'
+  }
   const failed = payload.ok === false || payload.status === 'failed'
   const refused = payload.status === 'refused'
   return (
@@ -533,8 +556,44 @@ function classifyStatus(status: number): string {
   return 'http_error'
 }
 
-function normalizeStage(status?: string): RequestStage | undefined {
-  return EVENT_TYPES.find((stage) => stage === status)
+function normalizeStage(payload?: Pick<AnswerPayload, 'stage' | 'status'> | string): RequestStage | undefined {
+  const stage = typeof payload === 'string' ? payload : payload?.stage
+  const status = typeof payload === 'string' ? undefined : payload?.status
+  const normalizedStage = EVENT_TYPES.find((item) => item === stage)
+  if (normalizedStage) return normalizedStage
+  if (status === 'clarification_pending') return 'needs_clarification'
+  if (status === 'processing') return undefined
+  return EVENT_TYPES.find((item) => item === status)
+}
+
+function normalizeProgressPayload(payload: AnswerPayload): AnswerPayload {
+  const result = payload.result && typeof payload.result === 'object' && !Array.isArray(payload.result)
+    ? payload.result
+    : {}
+  return {
+    ...payload,
+    ...result,
+    request_id: payload.request_id ?? stringField(result, 'request_id'),
+    conversation_id: payload.conversation_id ?? stringField(result, 'conversation_id'),
+    message_id: payload.message_id ?? stringField(result, 'message_id'),
+    assistant_message_id: payload.assistant_message_id ?? stringField(result, 'assistant_message_id'),
+    status: payload.status,
+    stage: normalizeStage(payload),
+    result: payload.result,
+  } as AnswerPayload
+}
+
+function isClarificationPayload(payload: Pick<AnswerPayload, 'status' | 'stage' | 'clarification'>): boolean {
+  return Boolean(
+    payload.clarification &&
+      (payload.status === 'clarification_pending' ||
+        payload.status === 'needs_clarification' ||
+        payload.stage === 'needs_clarification'),
+  )
+}
+
+function isCompletePayload(payload: AnswerPayload): boolean {
+  return TERMINAL_STATUSES.has(payload.status ?? '') || isClarificationPayload(payload)
 }
 
 function resolveApiUrl(pathOrUrl: string): string {
@@ -688,7 +747,8 @@ function mockAnswer(): AnswerPayload {
 function mockClarification(): AnswerPayload {
   return {
     ok: true,
-    status: 'needs_clarification',
+    status: 'clarification_pending',
+    stage: 'needs_clarification',
     request_id: 'mock-request-needs-clarification',
     conversation_id: 'mock-conversation-needs-clarification',
     clarification: {
