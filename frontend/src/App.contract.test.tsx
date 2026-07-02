@@ -132,7 +132,7 @@ describe('App backend contract boundaries', () => {
     window.history.replaceState(null, '', '/login')
     render(<App />)
 
-    expect(await screen.findByRole('heading', { name: /Đăng nhập bằng Google/ })).toBeTruthy()
+    expect(await screen.findByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeTruthy()
     expect(screen.getAllByText(/Chưa cấu hình đăng nhập/).length).toBeGreaterThan(0)
     expect(screen.queryByLabelText('Nhập câu hỏi')).toBeNull()
     expect(document.querySelector('input[type="email"]')).toBeNull()
@@ -148,7 +148,7 @@ describe('App backend contract boundaries', () => {
     render(<App />)
 
     await waitFor(() => expect(window.location.pathname).toBe('/'))
-    expect(await screen.findByRole('heading', { name: /Đăng nhập bằng Google/ })).toBeTruthy()
+    expect(await screen.findByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeTruthy()
     expect(screen.queryByLabelText('Nhập câu hỏi')).toBeNull()
   })
 
@@ -164,7 +164,7 @@ describe('App backend contract boundaries', () => {
 
     render(<App />)
 
-    const googleButton = await screen.findByRole('button', { name: 'Đăng nhập bằng Google' })
+    const googleButton = await screen.findByRole('button', { name: 'Đăng nhập để bắt đầu' })
     expect(googleButton.hasAttribute('disabled')).toBe(true)
 
     await user.click(googleButton)
@@ -252,7 +252,7 @@ describe('App backend contract boundaries', () => {
     await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(1))
     expect(composer).toHaveProperty('value', 'Cau hoi can gui lai')
     expect(screen.getByLabelText('Nội dung hội thoại').textContent).not.toContain('Cau hoi can gui lai')
-    expect(screen.getAllByText('Cuộc trò chuyện mới').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Đoạn chat mới').length).toBeGreaterThan(0)
     expect(screen.getByRole('button', { name: 'Xác minh lại phiên' })).toBeTruthy()
   })
 

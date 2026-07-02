@@ -59,6 +59,12 @@ export function MessageBubble({
   const clarification =
     assistant && message.stage === 'needs_clarification' && !message.clarificationHandled ? message.clarification : null
   const selectedCategories = message.feedbackCategories ?? []
+  const feedbackComment = message.feedbackComment ?? ''
+  const hasFeedbackReason = selectedCategories.length > 0 || feedbackComment.trim().length > 0
+  const feedbackSubmitted = message.feedbackState === 'liked' || message.feedbackState === 'disliked'
+  const feedbackBusy = message.feedbackState === 'sending' || message.feedbackState === 'detail_sending'
+  const feedbackDisabled =
+    message.stage !== 'completed' || !message.backendMessageId || feedbackSubmitted || feedbackBusy || Boolean(message.feedbackDetailOpen)
 
   return (
     <article className="message" data-role={message.role}>
@@ -90,14 +96,14 @@ export function MessageBubble({
             <IconButton
               label={message.feedbackState === 'liked' ? 'Đã ghi nhận hữu ích' : 'Đánh dấu hữu ích'}
               onClick={() => onFeedback('like')}
-              disabled={message.stage !== 'completed' || !message.backendMessageId}
+              disabled={feedbackDisabled}
             >
               <ThumbsUp size={15} />
             </IconButton>
             <IconButton
               label={message.feedbackState === 'disliked' ? 'Đã gửi báo cáo' : 'Báo cáo câu trả lời'}
               onClick={() => onFeedback('dislike')}
-              disabled={message.stage !== 'completed' || !message.backendMessageId}
+              disabled={feedbackDisabled}
             >
               <ThumbsDown size={15} />
             </IconButton>
@@ -115,7 +121,7 @@ export function MessageBubble({
             onSubmitFeedbackDetail()
           }}
         >
-          <p>Nếu muốn, gửi thêm lý do để đội sản phẩm kiểm tra nhanh hơn.</p>
+          <p>Chọn ít nhất một lý do hoặc nhập ghi chú để gửi báo cáo.</p>
           <div className="feedback-category-grid">
             {FEEDBACK_CATEGORIES.map((category) => (
               <label key={category.value}>
@@ -136,16 +142,20 @@ export function MessageBubble({
           <label className="sr-only" htmlFor={`feedback-comment-${message.id}`}>Ghi chú phản hồi</label>
           <textarea
             id={`feedback-comment-${message.id}`}
-            value={message.feedbackComment ?? ''}
+            value={feedbackComment}
             maxLength={500}
             placeholder="Ghi chú tùy chọn, không nhập thông tin cá nhân."
             onChange={(event) => onFeedbackDetail({ feedbackComment: event.currentTarget.value })}
           />
           <div className="feedback-detail-actions">
-            <button type="button" className="inline-action" onClick={() => onFeedbackDetail({ feedbackDetailOpen: false })}>
+            <button
+              type="button"
+              className="inline-action"
+              onClick={() => onFeedbackDetail({ feedbackDetailOpen: false, feedbackCategories: [], feedbackComment: '' })}
+            >
               Đóng
             </button>
-            <button type="submit" className="inline-action">
+            <button type="submit" className="inline-action" disabled={!hasFeedbackReason || feedbackBusy}>
               Gửi lý do
             </button>
           </div>

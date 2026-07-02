@@ -1,14 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import * as Tooltip from '@radix-ui/react-tooltip'
 import {
   Check,
+  ChevronRight,
   Edit3,
-  Menu,
-  MessageSquarePlus,
+  LogOut,
+  PanelLeftClose,
+  PanelLeftOpen,
+  SquarePen,
   PanelRightOpen,
   Search,
-  ShieldCheck,
+  Settings,
+  Sparkles,
   Trash2,
   X,
 } from 'lucide-react'
@@ -73,6 +78,12 @@ type TurnstileApi = {
   remove: (widgetId: string) => void
 }
 
+type AccountSummary = {
+  name: string
+  plan: string
+  initials: string
+}
+
 function createConversation(): Conversation {
   const now = Date.now()
   return {
@@ -84,10 +95,33 @@ function createConversation(): Conversation {
   }
 }
 
+function accountFromSession(authSession: NonNullable<Awaited<ReturnType<typeof currentAuthSession>>>): AccountSummary {
+  const metadata = authSession.user.user_metadata as Record<string, unknown>
+  const rawName =
+    typeof metadata.full_name === 'string' ? metadata.full_name :
+    typeof metadata.name === 'string' ? metadata.name :
+    typeof authSession.user.email === 'string' ? authSession.user.email.split('@')[0] :
+    'GptPlus'
+  const name = rawName.trim() || 'GptPlus'
+  const initials = name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase() || 'GP'
+
+  return {
+    name,
+    plan: 'Plus',
+    initials,
+  }
+}
+
 function App() {
   const [route, setRoute] = useState<PublicRoute>(() => parsePublicRoute(window.location.pathname))
   const [authReady, setAuthReady] = useState(false)
   const [authenticated, setAuthenticated] = useState(false)
+  const [account, setAccount] = useState<AccountSummary | null>(null)
   const [authRevision, setAuthRevision] = useState(0)
   const [session, setSession] = useState<SessionState>({ status: 'checking' })
   const [conversations, setConversations] = useState<Conversation[]>([])
@@ -95,7 +129,12 @@ function App() {
   const [search, setSearch] = useState('')
   const [selectedCitation, setSelectedCitation] = useState<Citation | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [desktopSidebarCollapsed, setDesktopSidebarCollapsed] = useState(false)
+  const [desktopSidebarWidth, setDesktopSidebarWidth] = useState(304)
+  const [desktopSidebarResizing, setDesktopSidebarResizing] = useState(false)
   const [sourceOpen, setSourceOpen] = useState(false)
+  const [sourcePanelWidth, setSourcePanelWidth] = useState(358)
+  const [sourcePanelResizing, setSourcePanelResizing] = useState(false)
   const [sourceDrawerOpen, setSourceDrawerOpen] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [composer, setComposer] = useState('')
@@ -107,12 +146,61 @@ function App() {
   const authRevisionRef = useRef(0)
   const requestInFlight = useRef(false)
   const timelineRef = useRef<HTMLDivElement | null>(null)
+  const sidebarResizeRef = useRef<{ pointerId: number; startX: number; startWidth: number } | null>(null)
+  const sourceResizeRef = useRef<{ pointerId: number; startX: number; startWidth: number } | null>(null)
+
+  function startSidebarResize(event: ReactPointerEvent<HTMLDivElement>) {
+    event.currentTarget.setPointerCapture(event.pointerId)
+    setDesktopSidebarResizing(true)
+    sidebarResizeRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startWidth: desktopSidebarWidth,
+    }
+  }
+
+  function resizeSidebar(event: ReactPointerEvent<HTMLDivElement>) {
+    const resize = sidebarResizeRef.current
+    if (!resize || resize.pointerId !== event.pointerId) return
+    setDesktopSidebarWidth(Math.min(440, Math.max(248, resize.startWidth + event.clientX - resize.startX)))
+  }
+
+  function stopSidebarResize(event: ReactPointerEvent<HTMLDivElement>) {
+    if (sidebarResizeRef.current?.pointerId !== event.pointerId) return
+    sidebarResizeRef.current = null
+    setDesktopSidebarResizing(false)
+    event.currentTarget.releasePointerCapture(event.pointerId)
+  }
+
+  function startSourceResize(event: ReactPointerEvent<HTMLDivElement>) {
+    event.currentTarget.setPointerCapture(event.pointerId)
+    setSourcePanelResizing(true)
+    sourceResizeRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startWidth: sourcePanelWidth,
+    }
+  }
+
+  function resizeSource(event: ReactPointerEvent<HTMLDivElement>) {
+    const resize = sourceResizeRef.current
+    if (!resize || resize.pointerId !== event.pointerId) return
+    setSourcePanelWidth(Math.min(520, Math.max(280, resize.startWidth + resize.startX - event.clientX)))
+  }
+
+  function stopSourceResize(event: ReactPointerEvent<HTMLDivElement>) {
+    if (sourceResizeRef.current?.pointerId !== event.pointerId) return
+    sourceResizeRef.current = null
+    setSourcePanelResizing(false)
+    event.currentTarget.releasePointerCapture(event.pointerId)
+  }
 
   useEffect(() => {
     void createSession().then(setSession)
     if (DEV_AUTH_BYPASS) {
       setSupabaseAccessToken('dev-auth-bypass')
       setAuthenticated(true)
+      setAccount({ name: 'GptPlus', plan: 'Plus', initials: 'GP' })
       authRevisionRef.current += 1
       setAuthRevision(authRevisionRef.current)
       setAuthReady(true)
@@ -121,6 +209,7 @@ function App() {
     const applyAuth = (authSession: Awaited<ReturnType<typeof currentAuthSession>>) => {
       setSupabaseAccessToken(authSession?.access_token ?? null)
       setAuthenticated(Boolean(authSession))
+      setAccount(authSession ? accountFromSession(authSession) : null)
       authRevisionRef.current += 1
       setAuthRevision(authRevisionRef.current)
       setAuthReady(true)
@@ -341,6 +430,7 @@ function App() {
     setIsSending(false)
     setSupabaseAccessToken(null)
     setAuthenticated(false)
+    setAccount(null)
     setConversations([])
     setActiveId('')
     setSearch('')
@@ -665,8 +755,25 @@ function App() {
 
   async function recordFeedback(message: ChatMessage, rating: FeedbackRating) {
     if (!active) return
+    if (
+      message.feedbackState === 'sending' ||
+      message.feedbackState === 'detail_sending' ||
+      message.feedbackState === 'liked' ||
+      message.feedbackState === 'disliked'
+    ) {
+      return
+    }
     if (message.stage !== 'completed' || !message.backendMessageId) {
       updateAssistant(active.id, message.id, { feedbackState: 'failed', errorClass: 'feedback unavailable' })
+      return
+    }
+    if (rating === 'dislike') {
+      updateAssistant(active.id, message.id, {
+        feedbackDetailOpen: true,
+        feedbackCategories: [],
+        feedbackComment: '',
+        errorClass: undefined,
+      })
       return
     }
     updateAssistant(active.id, message.id, { feedbackState: 'sending' })
@@ -674,15 +781,15 @@ function App() {
       await submitFeedback({
         messageId: message.backendMessageId,
         csrfToken: session.status === 'ready' ? session.csrfToken : undefined,
-        rating,
-        categories: rating === 'like' ? ['helpful'] : undefined,
+        rating: 'like',
+        categories: ['helpful'],
       })
       updateAssistant(active.id, message.id, {
-        feedbackState: rating === 'like' ? 'liked' : 'disliked',
-        feedbackDetailOpen: rating === 'dislike',
+        feedbackState: 'liked',
+        feedbackDetailOpen: false,
       })
       trackAnswerFeedback({
-        rating,
+        rating: 'like',
         hasReason: false,
         responseStatus: message.stage,
       })
@@ -695,6 +802,7 @@ function App() {
     if (!active || !message.backendMessageId) return
     const categories = message.feedbackCategories ?? []
     const comment = message.feedbackComment?.trim()
+    if (categories.length === 0 && !comment) return
     updateAssistant(active.id, message.id, { feedbackState: 'detail_sending' })
     try {
       await submitFeedback({
@@ -773,8 +881,21 @@ function App() {
 
   return (
     <Tooltip.Provider delayDuration={160}>
-      <div className="app-shell">
+      <div
+        className="app-shell"
+        data-sidebar-collapsed={desktopSidebarCollapsed}
+        data-sidebar-resizing={desktopSidebarResizing}
+        style={{ '--sidebar-width': `${desktopSidebarWidth}px` } as CSSProperties}
+      >
         <aside className="sidebar desktop-sidebar" aria-label="Danh sách hội thoại">
+          <button
+            type="button"
+            className="sidebar-collapse-button"
+            aria-label="Thu gọn thanh bên"
+            onClick={() => setDesktopSidebarCollapsed(true)}
+          >
+            <PanelLeftClose size={18} />
+          </button>
           <SidebarContent
             conversations={filtered}
             activeId={activeId}
@@ -786,11 +907,33 @@ function App() {
             onSelect={(id) => void selectConversation(id)}
             onDelete={removeChat}
             onRename={renameChat}
-            historyMode={historyMode(session, authenticated)}
             authenticated={authenticated}
+            account={account}
             authAvailable={authConfigured}
             authEntryVisible={true}
             onLogin={() => navigate(homePath())}
+            onUpgrade={() => setOperationError('Tính năng nâng cấp gói sẽ được mở sau.')}
+            onSettings={() => setOperationError('Cài đặt tài khoản sẽ được mở sau.')}
+            onLogout={() => void handleSignOut()}
+          />
+          <div
+            className="sidebar-resizer"
+            role="separator"
+            aria-label="Thay đổi chiều rộng thanh bên"
+            aria-orientation="vertical"
+            aria-valuemin={248}
+            aria-valuemax={440}
+            aria-valuenow={desktopSidebarWidth}
+            tabIndex={0}
+            onPointerDown={startSidebarResize}
+            onPointerMove={resizeSidebar}
+            onPointerUp={stopSidebarResize}
+            onPointerCancel={stopSidebarResize}
+            onDoubleClick={() => setDesktopSidebarWidth(304)}
+            onKeyDown={(event) => {
+              if (event.key === 'ArrowLeft') setDesktopSidebarWidth((width) => Math.max(248, width - 16))
+              if (event.key === 'ArrowRight') setDesktopSidebarWidth((width) => Math.min(440, width + 16))
+            }}
           />
         </aside>
 
@@ -800,6 +943,14 @@ function App() {
             <Dialog.Content className="mobile-drawer" aria-label="Danh sách hội thoại">
               <Dialog.Title className="sr-only">Danh sách hội thoại</Dialog.Title>
               <Dialog.Description className="sr-only">Tìm, đổi tên, xóa hoặc chọn hội thoại hiện có.</Dialog.Description>
+              <button
+                type="button"
+                className="sidebar-collapse-button mobile-drawer-collapse-button"
+                aria-label="Đóng thanh bên"
+                onClick={() => setSidebarOpen(false)}
+              >
+                <PanelLeftClose size={18} />
+              </button>
               <SidebarContent
                 conversations={filtered}
                 activeId={activeId}
@@ -814,20 +965,41 @@ function App() {
                 }}
                 onDelete={removeChat}
                 onRename={renameChat}
-                historyMode={historyMode(session, authenticated)}
                 authenticated={authenticated}
+                account={account}
                 authAvailable={authConfigured}
                 authEntryVisible={true}
                 onLogin={() => {
                   navigate(homePath())
                   setSidebarOpen(false)
                 }}
+                onUpgrade={() => setOperationError('Tính năng nâng cấp gói sẽ được mở sau.')}
+                onSettings={() => setOperationError('Cài đặt tài khoản sẽ được mở sau.')}
+                onLogout={() => void handleSignOut()}
               />
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>
 
         <main className="workspace">
+          <button
+            type="button"
+            className="mobile-sidebar-open mobile-only"
+            aria-label="Mở thanh bên"
+            onClick={() => setSidebarOpen(true)}
+          >
+            <PanelLeftOpen size={18} />
+          </button>
+          {desktopSidebarCollapsed ? (
+            <button
+              type="button"
+              className="desktop-sidebar-reopen"
+              aria-label="Mở thanh bên"
+              onClick={() => setDesktopSidebarCollapsed(false)}
+            >
+              <PanelLeftOpen size={18} />
+            </button>
+          ) : null}
           <AnalyticsConsentBanner
             consent={analyticsConsent}
             onChoose={(choice) => {
@@ -836,44 +1008,23 @@ function App() {
               if (choice === 'granted') trackChatStarted()
             }}
           />
-          <div className="top-bar">
-            <div className="top-identity">
-              <div className="brand-mark compact">GT</div>
-              <div>
-                <strong>Giao thông RAG</strong>
-                <span>Hỏi đáp pháp lý có nguồn</span>
-              </div>
-            </div>
-            <div className="top-actions">
-              {authenticated ? (
-                <button type="button" className="sign-out-button" onClick={() => void handleSignOut()}>
-                  Đăng xuất
-                </button>
-              ) : null}
-              {!authenticated && authConfigured ? (
-                <button type="button" className="sign-out-button" onClick={() => navigate(homePath())}>
-                  Đăng nhập
-                </button>
-              ) : null}
-              <IconButton label="Mở danh sách" onClick={() => setSidebarOpen(true)} className="mobile-only">
-                <Menu size={18} />
-              </IconButton>
-              <IconButton
-                label={sourceAvailable ? (sourceOpen ? 'Ẩn nguồn' : 'Mở nguồn') : 'Chưa có nguồn'}
-                className={sourceAvailable ? 'source-action' : ''}
-                disabled={!sourceAvailable}
-                onClick={() => {
-                  const mobile = window.matchMedia('(max-width: 1050px)').matches
-                  setSourceOpen((value) => {
-                    const next = !value
-                    if (mobile) setSourceDrawerOpen(next)
-                    return next
-                  })
-                }}
-              >
-                <PanelRightOpen size={18} />
-              </IconButton>
-            </div>
+          <div className="source-toolbar">
+            <button
+              type="button"
+              className={`icon-button ${sourceAvailable ? 'source-action' : ''}`}
+              aria-label={sourceAvailable ? (sourceOpen ? 'Ẩn nguồn' : 'Mở nguồn') : 'Chưa có nguồn'}
+              disabled={!sourceAvailable}
+              onClick={() => {
+                const mobile = window.matchMedia('(max-width: 1050px)').matches
+                setSourceOpen((value) => {
+                  const next = !value
+                  if (mobile) setSourceDrawerOpen(next)
+                  return next
+                })
+              }}
+            >
+              <PanelRightOpen size={18} />
+            </button>
           </div>
 
           {operationError ? <div className="operation-error" role="alert">{operationError}</div> : null}
@@ -894,7 +1045,12 @@ function App() {
             />
           </section>
 
-          <div className="chat-grid" data-source-open={showSourcePanel}>
+          <div
+            className="chat-grid"
+            data-source-open={showSourcePanel}
+            data-source-resizing={sourcePanelResizing}
+            style={{ '--source-width': `${sourcePanelWidth}px` } as CSSProperties}
+          >
             <AssistantThreadRoot className="thread-panel">
               <div ref={timelineRef} className="timeline" aria-label="Nội dung hội thoại">
                 {route.surface === 'not_found' ? (
@@ -938,6 +1094,25 @@ function App() {
             </AssistantThreadRoot>
 
             <aside className="source-panel" data-open={sourceOpen} aria-label="Nguồn và trích dẫn">
+              <div
+                className="source-resizer"
+                role="separator"
+                aria-label="Thay đổi chiều rộng tab Luật"
+                aria-orientation="vertical"
+                aria-valuemin={280}
+                aria-valuemax={520}
+                aria-valuenow={sourcePanelWidth}
+                tabIndex={0}
+                onPointerDown={startSourceResize}
+                onPointerMove={resizeSource}
+                onPointerUp={stopSourceResize}
+                onPointerCancel={stopSourceResize}
+                onDoubleClick={() => setSourcePanelWidth(358)}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowLeft') setSourcePanelWidth((width) => Math.min(520, width + 16))
+                  if (event.key === 'ArrowRight') setSourcePanelWidth((width) => Math.max(280, width - 16))
+                }}
+              />
               <SourcePanel citations={sourceCitations} selected={sourceSelection} onSelect={selectCitation} />
             </aside>
           </div>
@@ -1088,12 +1263,6 @@ function hasSourceDetail(citation: Citation): boolean {
   )
 }
 
-function historyMode(session: SessionState, authenticated: boolean): string {
-  if (session.status === 'ready' && session.mock) return 'Bản thử nghiệm, hội thoại chỉ lưu trong tab này'
-  if (authenticated) return 'Lịch sử được lưu theo tài khoản'
-  return 'Hội thoại hiện tại được giữ tạm trong phiên này'
-}
-
 function SidebarContent({
   conversations,
   activeId,
@@ -1105,11 +1274,14 @@ function SidebarContent({
   onSelect,
   onDelete,
   onRename,
-  historyMode,
   authenticated,
+  account,
   authAvailable,
   authEntryVisible,
   onLogin,
+  onUpgrade,
+  onSettings,
+  onLogout,
 }: {
   conversations: Conversation[]
   activeId: string
@@ -1121,83 +1293,165 @@ function SidebarContent({
   onSelect: (id: string) => void
   onDelete: (id: string) => void
   onRename: (id: string, title: string) => void
-  historyMode: string
   authenticated: boolean
+  account: AccountSummary | null
   authAvailable: boolean
   authEntryVisible: boolean
   onLogin: () => void
+  onUpgrade: () => void
+  onSettings: () => void
+  onLogout: () => void
 }) {
   const showHistory = authenticated
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false)
+  const accountMenuRef = useRef<HTMLDivElement | null>(null)
+  const accountInfo = account ?? { name: 'GptPlus', plan: 'Plus', initials: 'GP' }
+
+  useEffect(() => {
+    if (!accountMenuOpen) return
+    function closeOnOutsidePointer(event: PointerEvent) {
+      const target = event.target
+      if (!(target instanceof Node)) return
+      if (accountMenuRef.current?.contains(target)) return
+      setAccountMenuOpen(false)
+    }
+    document.addEventListener('pointerdown', closeOnOutsidePointer, true)
+    return () => document.removeEventListener('pointerdown', closeOnOutsidePointer, true)
+  }, [accountMenuOpen])
+
   return (
     <div className="sidebar-inner">
       <div className="brand-block">
-        <div className="brand-mark">GT</div>
+        <span className="brand-mark" aria-hidden="true" />
         <div>
-          <strong>Giao thông RAG</strong>
-          <span>{historyMode}</span>
+          <strong>Hỏi Đáp GTĐB</strong>
         </div>
       </div>
-      <button type="button" className="new-chat" onClick={onNew}>
-        <MessageSquarePlus size={17} />
-        Cuộc trò chuyện mới
-      </button>
-      {authAvailable && !authenticated && authEntryVisible ? (
-        <>
-          <AuthHistoryPrompt />
-          <button type="button" className="history-login-link" onClick={onLogin}>
-            Đăng nhập bằng Google
-          </button>
-        </>
-      ) : null}
-      {showHistory ? (
-        <label className="search-box">
-          <Search size={16} />
-          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm hội thoại" />
-        </label>
-      ) : null}
-      <div className="thread-list" data-history-visible={showHistory}>
-        {showHistory ? conversations.map((conversation) => (
-          <div
-            key={conversation.id}
-            className="thread-row"
-            data-active={conversation.id === activeId}
-          >
-            {renamingId === conversation.id ? (
-              <input
-                className="rename-input"
-                aria-label={`Đổi tên hội thoại ${conversation.title}`}
-                defaultValue={conversation.title}
-                autoFocus
-                onBlur={(event) => onRename(conversation.id, event.currentTarget.value)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter') onRename(conversation.id, event.currentTarget.value)
-                  if (event.key === 'Escape') setRenamingId(null)
-                }}
-              />
-            ) : (
-              <button type="button" className="thread-select" onClick={() => onSelect(conversation.id)}>
-                <strong>{conversation.title}</strong>
-                <small>{conversation.messages.length} tin nhắn</small>
+      <div className="sidebar-menu">
+        <button type="button" className="new-chat" onClick={onNew}>
+          <SquarePen size={18} />
+          Đoạn chat mới
+        </button>
+        {authAvailable && !authenticated && authEntryVisible ? (
+          <>
+            <AuthHistoryPrompt />
+            <button type="button" className="history-login-link" onClick={onLogin}>
+              Đăng nhập bằng Google
+            </button>
+          </>
+        ) : null}
+        {showHistory ? (
+          <label className="search-box">
+            <Search size={16} />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm hội thoại" />
+          </label>
+        ) : null}
+        <div className="thread-list" data-history-visible={showHistory}>
+          {showHistory ? conversations.map((conversation) => (
+            <div
+              key={conversation.id}
+              className="thread-row"
+              data-active={conversation.id === activeId}
+            >
+              {renamingId === conversation.id ? (
+                <input
+                  className="rename-input"
+                  aria-label={`Đổi tên hội thoại ${conversation.title}`}
+                  defaultValue={conversation.title}
+                  autoFocus
+                  onBlur={(event) => onRename(conversation.id, event.currentTarget.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') onRename(conversation.id, event.currentTarget.value)
+                    if (event.key === 'Escape') setRenamingId(null)
+                  }}
+                />
+              ) : (
+                <button type="button" className="thread-select" onClick={() => onSelect(conversation.id)}>
+                  <strong>{conversation.title}</strong>
+                </button>
+              )}
+              <button type="button" className="delete-thread" onClick={() => setRenamingId(conversation.id)} aria-label="Đổi tên hội thoại">
+                <Edit3 size={15} />
               </button>
-            )}
-            <button type="button" className="delete-thread" onClick={() => setRenamingId(conversation.id)} aria-label="Đổi tên hội thoại">
-              <Edit3 size={15} />
-            </button>
-            <button type="button" className="delete-thread" onClick={() => void onDelete(conversation.id)} aria-label="Xóa hội thoại">
-              <Trash2 size={15} />
-            </button>
-          </div>
-        )) : (
-          <div className="ephemeral-history-note" aria-label="Chat bị khóa">
-            <strong>Chat đang khóa</strong>
-            <span>Đăng nhập bằng Google để bắt đầu hỏi đáp.</span>
-          </div>
-        )}
+              <button type="button" className="delete-thread" onClick={() => void onDelete(conversation.id)} aria-label="Xóa hội thoại">
+                <Trash2 size={15} />
+              </button>
+            </div>
+          )) : (
+            <div className="ephemeral-history-note" aria-label="Chat bị khóa">
+              <strong>Chat đang khóa</strong>
+              <span>Đăng nhập bằng Google để bắt đầu hỏi đáp.</span>
+            </div>
+          )}
+        </div>
       </div>
-      <div className="foundation-note">
-        <ShieldCheck size={16} />
-        <span>{historyMode}</span>
-      </div>
+      {authenticated ? (
+        <div ref={accountMenuRef} className="account-menu" data-open={accountMenuOpen}>
+          {accountMenuOpen ? (
+            <div className="account-popover" role="menu" aria-label="Tài khoản">
+              <button type="button" className="account-menu-profile" role="menuitem">
+                <span className="account-avatar">{accountInfo.initials}</span>
+                <span className="account-copy">
+                  <strong>{accountInfo.name}</strong>
+                  <small>{accountInfo.plan}</small>
+                </span>
+                <ChevronRight size={18} />
+              </button>
+              <div className="account-menu-separator" />
+              <button
+                type="button"
+                className="account-menu-item"
+                role="menuitem"
+                onClick={() => {
+                  setAccountMenuOpen(false)
+                  onUpgrade()
+                }}
+              >
+                <Sparkles size={18} />
+                <span>Nâng cấp gói</span>
+              </button>
+              <button
+                type="button"
+                className="account-menu-item"
+                role="menuitem"
+                onClick={() => {
+                  setAccountMenuOpen(false)
+                  onSettings()
+                }}
+              >
+                <Settings size={18} />
+                <span>Cài đặt</span>
+              </button>
+              <div className="account-menu-separator" />
+              <button
+                type="button"
+                className="account-menu-item"
+                role="menuitem"
+                onClick={() => {
+                  setAccountMenuOpen(false)
+                  onLogout()
+                }}
+              >
+                <LogOut size={18} />
+                <span>Đăng xuất</span>
+              </button>
+            </div>
+          ) : null}
+          <button
+            type="button"
+            className="account-trigger"
+            aria-haspopup="menu"
+            aria-expanded={accountMenuOpen}
+            onClick={() => setAccountMenuOpen((open) => !open)}
+          >
+            <span className="account-avatar">{accountInfo.initials}</span>
+            <span className="account-copy">
+              <strong>{accountInfo.name}</strong>
+              <small>{accountInfo.plan}</small>
+            </span>
+          </button>
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -1229,35 +1483,6 @@ function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: (
         Xác minh lại phiên
       </button>
     </>
-  )
-}
-
-function IconButton({
-  label,
-  onClick,
-  className = '',
-  disabled = false,
-  children,
-}: {
-  label: string
-  onClick?: () => void
-  className?: string
-  disabled?: boolean
-  children: React.ReactNode
-}) {
-  return (
-    <Tooltip.Root>
-      <Tooltip.Trigger asChild>
-        <button type="button" className={`icon-button ${className}`} onClick={onClick} aria-label={label} disabled={disabled}>
-          {children}
-        </button>
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Content sideOffset={8} className="tooltip">
-          {label}
-        </Tooltip.Content>
-      </Tooltip.Portal>
-    </Tooltip.Root>
   )
 }
 

@@ -28,7 +28,7 @@ describe('SourcePanel', () => {
 
     expect(screen.getAllByText('Luat Trat tu, an toan giao thong duong bo 2024')).toHaveLength(2)
     expect(screen.getByText('36/2024/QH15')).toBeTruthy()
-    expect(screen.getByText('Dieu 6 khoan 5 diem d')).toBeTruthy()
+    expect(screen.getAllByText('Dieu 6 khoan 5 diem d')).toHaveLength(2)
     expect(screen.getByText('Nguyen van quy dinh public ve trat tu an toan giao thong.')).toBeTruthy()
     expect(document.body.textContent).not.toContain('corpus-v1-local-20260628')
     expect(document.body.textContent).not.toContain('sha256:')

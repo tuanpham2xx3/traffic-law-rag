@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FileCheck2, LogIn, ShieldCheck } from 'lucide-react'
+import { CalendarDays, FileCheck2, History, LogIn, ShieldCheck } from 'lucide-react'
 
 export function AuthSurface({
   configured,
@@ -24,10 +24,15 @@ export function AuthSurface({
   return (
     <div className="home-page">
       <header className="home-header">
-        <a href="/" className="home-brand" aria-label="Giao thông RAG - Trang chủ">
-          <img src="/favicon.svg" alt="" />
+        <a href="/" className="home-brand" aria-label="Hỏi Đáp Giao Thông Đường Bộ - Trang chủ">
+          <img
+            src="/logo-48x48.png"
+            srcSet="/logo-48x48.png 48w, /logo-512x512.png 512w"
+            sizes="38px"
+            alt=""
+          />
           <span>
-            <strong>Giao thông RAG</strong>
+            <strong>Hỏi Đáp Giao Thông Đường Bộ</strong>
             <small>Hỏi đáp pháp lý có nguồn</small>
           </span>
         </a>
@@ -35,54 +40,82 @@ export function AuthSurface({
 
       <main className="home-main">
         <section className="home-intro" aria-labelledby="home-title">
-          <p className="eyebrow">Tra cứu pháp luật giao thông</p>
-          <h1 id="home-title">Hỏi rõ quy định. Đọc kỹ nguồn.</h1>
+          <p className="eyebrow">Trợ lý pháp luật giao thông</p>
+          <h1 id="home-title">Hỏi luật giao thông. Nhận câu trả lời có căn cứ.</h1>
           <p className="home-lede">
-            Tra cứu mức phạt, hiệu lực văn bản và điều khoản liên quan trong một cuộc hội thoại có đối chiếu nguồn.
+            Tra cứu mức phạt, quy định và căn cứ pháp lý từ văn bản chính thức qua hội thoại AI.
           </p>
-          <div className="home-trust-list" aria-label="Nguyên tắc trả lời">
-            <span><FileCheck2 size={18} /> Trích dẫn theo từng câu trả lời</span>
-            <span><ShieldCheck size={18} /> Lịch sử được bảo vệ theo tài khoản</span>
-          </div>
-        </section>
-
-        <section className="auth-surface" aria-labelledby="auth-surface-title">
-          <p className="eyebrow">Bắt đầu</p>
-          <h2 id="auth-surface-title">Đăng nhập bằng Google</h2>
-          <p>Đăng nhập để vào chat, xem lại lịch sử và mở nguồn đã xác minh.</p>
-          {authenticated ? (
-            <p className="auth-note" aria-live="polite">Bạn đã đăng nhập.</p>
-          ) : configured ? (
+          {configured && !authenticated ? (
             <>
               {securityControl}
-              <button
-                type="button"
-                className="send-button auth-google-button"
-                disabled={googleDisabled}
-                onClick={() => {
-                  if (googleDisabled) return
-                  setStatus('Đang chuyển đến Google...')
-                  void onGoogleLogin().catch(() => setStatus('Không thể bắt đầu đăng nhập Google.'))
-                }}
-              >
-                <LogIn size={17} />
-                Đăng nhập bằng Google
-              </button>
+              <div className="home-cta-row">
+                <button
+                  type="button"
+                  className="send-button home-login-button"
+                  disabled={googleDisabled}
+                  onClick={() => {
+                    if (googleDisabled) return
+                    setStatus('Đang chuyển đến Google...')
+                    void onGoogleLogin().catch(() => setStatus('Không thể bắt đầu đăng nhập Google.'))
+                  }}
+                >
+                  <LogIn size={17} />
+                  Đăng nhập để bắt đầu
+                </button>
+              </div>
               {!securityReady ? (
                 <p className="auth-note" role="status">Xác minh Cloudflare Turnstile trước khi đăng nhập Google.</p>
               ) : null}
             </>
+          ) : authenticated ? (
+            <div className="home-cta-row">
+              <a className="send-button home-login-button" href="/chat">
+                Đăng nhập để bắt đầu
+              </a>
+            </div>
           ) : (
             <p className="auth-note" role="alert">Chưa cấu hình đăng nhập. Thiếu cấu hình Supabase công khai.</p>
           )}
-          <p className="auth-note" aria-live="polite">
-            {status || 'Tài khoản Google được dùng để bảo vệ lịch sử hội thoại của bạn.'}
-          </p>
+          <div className="home-trust-list" aria-label="Nguyên tắc trả lời">
+            <span><FileCheck2 size={18} /> Dẫn nguồn văn bản chính thức</span>
+            <span><History size={18} /> Lưu lịch sử hỏi đáp</span>
+            <span><ShieldCheck size={18} /> Bảo vệ theo tài khoản</span>
+          </div>
+          {status ? <p className="auth-note" aria-live="polite">{status}</p> : null}
           {showBack ? (
             <button type="button" className="inline-action home-back" onClick={onBackToHome}>
               Về trang chủ
             </button>
           ) : null}
+        </section>
+
+        <section id="home-demo-preview" className="home-demo" aria-label="Ví dụ hỏi đáp có nguồn">
+          <div className="demo-user-message">
+            <span>Bạn</span>
+            <p>Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?</p>
+          </div>
+          <div className="demo-answer">
+            <span className="demo-speaker">Hỏi Đáp Giao Thông Đường Bộ</span>
+            <p>
+              Người điều khiển xe máy không chấp hành hiệu lệnh của đèn tín hiệu giao thông có thể bị phạt:
+            </p>
+            <div className="demo-penalty">
+              <span>Mức phạt tiền</span>
+              <strong>4–6 triệu đồng</strong>
+              <small>Có thể bị trừ 4 điểm giấy phép lái xe</small>
+            </div>
+            <div className="demo-source" aria-label="Nguồn văn bản chính thức">
+              <span>
+                <small>Nguồn văn bản chính thức</small>
+                <strong>Nghị định 168/2024/NĐ-CP</strong>
+                <small className="demo-source-provision">Theo điểm c khoản 7 Điều 7</small>
+              </span>
+              <FileCheck2 size={17} aria-hidden="true" />
+            </div>
+          </div>
+          <div className="demo-meta">
+            <span><CalendarDays size={15} /> Quy định có hiệu lực từ 01/01/2025</span>
+          </div>
         </section>
       </main>
 

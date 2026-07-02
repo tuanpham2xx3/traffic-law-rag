@@ -144,6 +144,32 @@ describe('MessageBubble', () => {
     expect(onFeedback).not.toHaveBeenCalled()
   })
 
+  it('locks like and dislike controls after one successful feedback action', async () => {
+    const user = userEvent.setup()
+    const onFeedback = vi.fn()
+
+    renderBubble(
+      {
+        id: 'message-1',
+        role: 'assistant',
+        content: 'Cau tra loi da xac minh.',
+        createdAt: Date.now(),
+        stage: 'completed',
+        backendMessageId: 'backend-message-1',
+        feedbackState: 'liked',
+      },
+      { onFeedback },
+    )
+
+    const actions = document.querySelector('.message-actions') as HTMLElement
+    const buttons = within(actions).getAllByRole('button')
+    expect(buttons[2]).toHaveProperty('disabled', true)
+    expect(buttons[3]).toHaveProperty('disabled', true)
+
+    await user.click(buttons[3])
+    expect(onFeedback).not.toHaveBeenCalled()
+  })
+
   it('updates feedback detail and submits the second explicit dislike action', async () => {
     const user = userEvent.setup()
     const onFeedbackDetail = vi.fn()
@@ -174,5 +200,40 @@ describe('MessageBubble', () => {
 
     await user.click(screen.getByRole('button', { name: 'Gửi lý do' }))
     expect(onSubmitFeedbackDetail).toHaveBeenCalledTimes(1)
+  })
+
+  it('requires a reason before submitting dislike detail and resets when closed', async () => {
+    const user = userEvent.setup()
+    const onFeedbackDetail = vi.fn()
+    const onSubmitFeedbackDetail = vi.fn()
+
+    renderBubble(
+      {
+        id: 'message-1',
+        role: 'assistant',
+        content: 'Cau tra loi da xac minh.',
+        createdAt: Date.now(),
+        stage: 'completed',
+        backendMessageId: 'backend-message-1',
+        feedbackDetailOpen: true,
+        feedbackCategories: [],
+        feedbackComment: '',
+      },
+      { onFeedbackDetail, onSubmitFeedbackDetail },
+    )
+
+    const detailForm = document.querySelector('.feedback-detail') as HTMLElement
+    const buttons = within(detailForm).getAllByRole('button')
+    expect(buttons[1]).toHaveProperty('disabled', true)
+
+    await user.click(buttons[1])
+    expect(onSubmitFeedbackDetail).not.toHaveBeenCalled()
+
+    await user.click(buttons[0])
+    expect(onFeedbackDetail).toHaveBeenCalledWith({
+      feedbackDetailOpen: false,
+      feedbackCategories: [],
+      feedbackComment: '',
+    })
   })
 })

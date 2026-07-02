@@ -222,16 +222,16 @@ describe('App route integration', () => {
     const App = (await import('./App')).default
     render(<App />)
 
-    expect(await screen.findByRole('heading', { name: /Đăng nhập bằng Google/ })).toBeTruthy()
+    expect(await screen.findByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeTruthy()
     expect(apiMocks.loadConversations).not.toHaveBeenCalled()
     expect(screen.queryByPlaceholderText('Tìm hội thoại')).toBeNull()
     expect(screen.queryByRole('textbox', { name: /Nhập câu hỏi/ })).toBeNull()
-    expect(screen.getByRole('button', { name: 'Đăng nhập bằng Google' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Đăng nhập để bắt đầu' })).toBeTruthy()
 
-    await user.click(screen.getByRole('button', { name: 'Đăng nhập bằng Google' }))
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập để bắt đầu' }))
     expect(authMocks.signInWithGoogle).toHaveBeenCalledTimes(1)
     expect(window.location.pathname).toBe('/')
-    expect(screen.getAllByRole('button', { name: 'Đăng nhập bằng Google' })).toHaveLength(1)
+    expect(screen.getAllByRole('button', { name: 'Đăng nhập để bắt đầu' })).toHaveLength(1)
   })
 
   it('redirects unauthenticated direct conversation routes home without loading history', async () => {
@@ -243,7 +243,7 @@ describe('App route integration', () => {
     render(<App />)
 
     await waitFor(() => expect(window.location.pathname).toBe('/'))
-    expect(await screen.findByRole('heading', { name: /Đăng nhập bằng Google/ })).toBeTruthy()
+    expect(await screen.findByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeTruthy()
     expect(screen.queryByRole('textbox', { name: /Nhập câu hỏi/ })).toBeNull()
     expect(apiMocks.loadConversations).not.toHaveBeenCalled()
     expect(apiMocks.loadConversationMessages).not.toHaveBeenCalled()
@@ -258,7 +258,7 @@ describe('App route integration', () => {
     render(<App />)
 
     await waitFor(() => expect(window.location.pathname).toBe('/'))
-    expect(await screen.findByRole('heading', { name: /Đăng nhập bằng Google/ })).toBeTruthy()
+    expect(await screen.findByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeTruthy()
     expect(apiMocks.loadConversations).not.toHaveBeenCalled()
   })
 
@@ -281,8 +281,8 @@ describe('App route integration', () => {
     const App = (await import('./App')).default
     render(<App />)
 
-    expect(await screen.findByRole('heading', { name: /Đăng nhập bằng Google/ })).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: 'Đăng nhập bằng Google' })).toHaveLength(1)
+    expect(await screen.findByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: 'Đăng nhập để bắt đầu' })).toHaveLength(1)
     expect(document.querySelector('input[type="email"]')).toBeNull()
     expect(document.querySelector('input[type="password"]')).toBeNull()
   })
@@ -299,7 +299,7 @@ describe('App route integration', () => {
     const App = (await import('./App')).default
     render(<App />)
 
-    const googleButton = await screen.findByRole('button', { name: 'Đăng nhập bằng Google' })
+    const googleButton = await screen.findByRole('button', { name: 'Đăng nhập để bắt đầu' })
     expect((googleButton as HTMLButtonElement).disabled).toBe(true)
     expect(screen.getByText(/Xác minh Cloudflare Turnstile/)).toBeTruthy()
 
@@ -308,20 +308,15 @@ describe('App route integration', () => {
     expect(authMocks.signInWithGoogle).not.toHaveBeenCalled()
   })
 
-  it('signs out by clearing authenticated history state and returning home', async () => {
-    const user = userEvent.setup()
+  it('keeps account actions out of the chat workspace header', async () => {
     const App = (await import('./App')).default
 
     render(<App />)
 
     expect(await screen.findByText('Loaded history')).toBeTruthy()
-    await user.click(screen.getByRole('button', { name: 'Đăng xuất' }))
-
-    await waitFor(() => expect(authMocks.signOut).toHaveBeenCalledTimes(1))
-    expect(apiMocks.setSupabaseAccessToken).toHaveBeenLastCalledWith(null)
-    expect(window.location.pathname).toBe('/')
-    expect(screen.queryByText('Loaded history')).toBeNull()
-    expect(screen.getByRole('heading', { name: /Đăng nhập bằng Google/ })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Đăng xuất' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Đăng nhập' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Chưa có nguồn' })).toBeTruthy()
   })
 
   it('does not repopulate history when a delayed load resolves after auth loss', async () => {
@@ -343,7 +338,7 @@ describe('App route integration', () => {
     await act(async () => historyLoad.resolve([serverConversation]))
 
     expect(screen.queryByText('Loaded history')).toBeNull()
-    expect(screen.getByRole('heading', { name: /Đăng nhập bằng Google/ })).toBeTruthy()
+    expect(screen.getByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeTruthy()
   })
 
   it('gives the conversation rename input an accessible name', async () => {

@@ -1,4 +1,3 @@
-import { FileText } from 'lucide-react'
 import type { Citation } from '../types'
 
 export function SourcePanel({
@@ -18,7 +17,6 @@ export function SourcePanel({
           <p className="eyebrow">Nguồn chính thức</p>
           <h2>Trích dẫn và hiệu lực</h2>
         </div>
-        <FileText size={19} />
       </div>
       {citations.length === 0 ? (
         <div className="source-empty">
@@ -35,7 +33,10 @@ export function SourcePanel({
                 onClick={() => onSelect(citation)}
               >
                 <span>[{index + 1}]</span>
-                <strong>{citation.title ?? citation.id}</strong>
+                <span className="source-list-copy">
+                  <strong>{citation.title ?? citation.id}</strong>
+                  {citation.provision ? <small>{citation.provision}</small> : null}
+                </span>
               </button>
             ))}
           </div>

@@ -656,27 +656,31 @@ function mockAnswer(): AnswerPayload {
     assistant_message_id: 'mock-assistant-message',
     status: 'completed',
     answer:
-      'Theo dữ liệu mẫu, câu trả lời chỉ hiển thị sau khi truy xuất, kiểm tra nguồn và kiểm tra trích dẫn hoàn tất. Khi kết nối API thật, nội dung này sẽ được thay bằng câu trả lời đã xác minh.',
+      'Người điều khiển xe máy không chấp hành hiệu lệnh của đèn tín hiệu giao thông có thể bị phạt:\n\n4–6 triệu đồng\nCó thể bị trừ 4 điểm giấy phép lái xe.',
     citations: [
       {
         id: 'LAW-TTATGTDB-2024:57',
         title: 'Luật Trật tự, an toàn giao thông đường bộ 2024',
+        officialSymbol: '36/2024/QH15',
         provision: 'Điều 57',
         effectiveDate: '2025-01-01',
         verifierStatus: 'passed',
-        excerpt: 'Nguồn mẫu dùng để kiểm tra bảng trích dẫn và ngày hiệu lực.',
+        excerpt: 'Quy định về điểm của giấy phép lái xe, căn cứ đối chiếu khi câu trả lời nêu việc trừ điểm.',
       },
       {
-        id: 'ND-168-2024:6',
+        id: 'ND-168-2024:diem-c-khoan-7-dieu-7',
         title: 'Nghị định 168/2024/NĐ-CP',
-        provision: 'Điều 6',
+        officialSymbol: '168/2024/NĐ-CP',
+        provision: 'điểm c khoản 7 Điều 7',
         effectiveDate: '2025-01-01',
         verifierStatus: 'passed',
+        excerpt:
+          'Nguồn mẫu: hành vi vượt đèn đỏ bằng xe máy có mức phạt tiền 4–6 triệu đồng và có thể bị trừ 4 điểm giấy phép lái xe.',
       },
     ],
     source_verdict: 'passed',
     safe_trace_id: 'mock-trace-verified',
-    meta: { retrieved_chunk_ids: ['LAW-TTATGTDB-2024:57', 'ND-168-2024:6'] },
+    meta: { retrieved_chunk_ids: ['LAW-TTATGTDB-2024:57', 'ND-168-2024:diem-c-khoan-7-dieu-7'] },
     error: null,
   }
 }

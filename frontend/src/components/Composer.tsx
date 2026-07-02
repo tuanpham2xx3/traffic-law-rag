@@ -1,3 +1,4 @@
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { Send, Square } from 'lucide-react'
 
 export function Composer({
@@ -17,9 +18,45 @@ export function Composer({
   onSubmit: () => void
   onStop: () => void
 }) {
+  const composerRef = useRef<HTMLFormElement>(null)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const [multiline, setMultiline] = useState(false)
+
+  const resizeTextarea = useCallback(() => {
+    const textarea = textareaRef.current
+    if (!textarea) return
+
+    textarea.style.height = 'auto'
+    const contentHeight = textarea.scrollHeight
+    const styles = window.getComputedStyle(textarea)
+    const singleLineHeight =
+      Number.parseFloat(styles.lineHeight) +
+      Number.parseFloat(styles.paddingTop) +
+      Number.parseFloat(styles.paddingBottom)
+
+    textarea.style.height = `${Math.min(contentHeight, 132)}px`
+    textarea.style.overflowY = contentHeight > 132 ? 'auto' : 'hidden'
+    setMultiline(contentHeight > singleLineHeight + 1)
+  }, [])
+
+  useLayoutEffect(() => {
+    resizeTextarea()
+  }, [resizeTextarea, value])
+
+  useLayoutEffect(() => {
+    const composer = composerRef.current
+    if (!composer || typeof ResizeObserver === 'undefined') return
+
+    const observer = new ResizeObserver(resizeTextarea)
+    observer.observe(composer)
+    return () => observer.disconnect()
+  }, [resizeTextarea])
+
   return (
     <form
+      ref={composerRef}
       className="composer"
+      data-multiline={multiline}
       onSubmit={(event) => {
         event.preventDefault()
         onSubmit()
@@ -29,6 +66,7 @@ export function Composer({
         Nhập câu hỏi
       </label>
       <textarea
+        ref={textareaRef}
         id="composer"
         value={value}
         onChange={(event) => onChange(event.target.value)}
