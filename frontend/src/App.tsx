@@ -80,7 +80,13 @@ const TERMINAL_STAGES = new Set<RequestStage>(['completed', 'refused', 'failed',
 type TurnstileApi = {
   render: (
     element: HTMLElement,
-    options: { sitekey: string; action: string; callback: (token: string) => void },
+    options: {
+      sitekey: string
+      action: string
+      callback: (token: string) => void
+      language: string
+      size: 'flexible'
+    },
   ) => string
   remove: (widgetId: string) => void
 }
@@ -1495,6 +1501,8 @@ function TurnstileChallenge({ session, onToken }: { session: SessionState; onTok
       widgetId.current = api.render(ref.current, {
         sitekey: TURNSTILE_SITE_KEY,
         action: 'chat_session',
+        language: 'vi',
+        size: 'flexible',
         callback: (token) => onTokenRef.current(token),
       })
       rendered.current = true
@@ -1729,32 +1737,38 @@ function AccountAvatar({ account }: { account: AccountSummary }) {
 }
 
 function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: () => void }) {
-  if (session.status === 'checking') return <span>Đang chuẩn bị phiên bảo mật...</span>
+  if (session.status === 'checking') {
+    return (
+      <div className="security-status" data-state="checking">
+        <span>Đang chuẩn bị phiên bảo mật...</span>
+      </div>
+    )
+  }
   if (session.status === 'ready') {
     return (
-      <>
+      <div className="security-status" data-state="ready">
         <Check size={16} />
         <span>{session.mock ? 'Chế độ thử nghiệm đã sẵn sàng' : 'Phiên bảo mật đã sẵn sàng'}</span>
-      </>
+      </div>
     )
   }
   if (session.status === 'error') {
     return (
-      <>
-        <span>{session.message}</span>
-        <button type="button" className="inline-action" onClick={onRetry}>
+      <div className="security-status" data-state="error">
+        <span className="security-status-message">{session.message}</span>
+        <button type="button" className="inline-action security-retry" onClick={onRetry}>
           Xác minh lại phiên
         </button>
-      </>
+      </div>
     )
   }
   return (
-    <>
-      <span>{session.message}</span>
-      <button type="button" className="inline-action" onClick={onRetry}>
+    <div className="security-status" data-state="missing">
+      <span className="security-status-message">{session.message}</span>
+      <button type="button" className="inline-action security-retry" onClick={onRetry}>
         Xác minh lại phiên
       </button>
-    </>
+    </div>
   )
 }
 

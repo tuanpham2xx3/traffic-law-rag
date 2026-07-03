@@ -1343,13 +1343,15 @@ input:focus-visible,
 }
 
 .home-security {
+  width: min(100%, 360px);
   min-height: 44px;
   display: grid;
-  gap: 10px;
+  justify-items: stretch;
+  gap: 12px;
   align-items: center;
-  padding: 10px 0;
+  padding: 4px 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .home-security[data-status="missing"],
@@ -1357,8 +1359,45 @@ input:focus-visible,
   color: var(--danger);
 }
 
+.security-status {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.home-security .security-status {
+  display: grid;
+  gap: 10px;
+}
+
+.home-security .security-status[data-state="ready"] {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.security-status-message {
+  overflow-wrap: anywhere;
+}
+
+.home-security .security-retry {
+  width: fit-content;
+  min-height: 40px;
+  padding: 8px 16px;
+  justify-self: start;
+  color: var(--accent-strong);
+  border-color: var(--border-strong);
+  background: rgb(255 255 255 / 0.74);
+}
+
+.home-security .security-retry:hover {
+  border-color: var(--accent);
+  background: #ffffff;
+}
+
 .home-security .turnstile-slot {
-  margin-left: 0;
+  width: 100%;
+  margin: 0;
 }
 
 .home-back {
@@ -1564,8 +1603,15 @@ h3 {
 }
 
 .turnstile-slot {
+  width: min(100%, 360px);
   min-height: 32px;
   margin-left: auto;
+  overflow: hidden;
+}
+
+.turnstile-slot > div,
+.turnstile-slot iframe {
+  max-width: 100%;
 }
 
 .chat-grid {
@@ -2674,6 +2720,33 @@ h3 {
 
   .home-login-button {
     width: 100%;
+  }
+
+  .home-security {
+    width: 100%;
+    justify-items: center;
+    gap: 12px;
+    padding-block: 2px;
+  }
+
+  .home-security .security-status {
+    width: min(100%, 360px);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .home-security .security-status[data-state="ready"] {
+    display: flex;
+    justify-content: center;
+  }
+
+  .home-security .security-retry {
+    width: min(100%, 360px);
+    justify-self: center;
+  }
+
+  .home-security .turnstile-slot {
+    width: min(100%, 360px);
   }
 
   .home-demo {
