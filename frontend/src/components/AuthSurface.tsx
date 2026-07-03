@@ -33,14 +33,13 @@ export function AuthSurface({
           />
           <span>
             <strong>Hỏi Đáp Giao Thông Đường Bộ</strong>
-            <small>Hỏi đáp pháp lý có nguồn</small>
+            <small>Trợ lý pháp luật giao thông</small>
           </span>
         </a>
       </header>
 
       <main className="home-main">
         <section className="home-intro" aria-labelledby="home-title">
-          <p className="eyebrow">Trợ lý pháp luật giao thông</p>
           <h1 id="home-title">Hỏi luật giao thông. Nhận câu trả lời có căn cứ.</h1>
           <p className="home-lede">
             Tra cứu mức phạt, quy định và căn cứ pháp lý từ văn bản chính thức qua hội thoại AI.
