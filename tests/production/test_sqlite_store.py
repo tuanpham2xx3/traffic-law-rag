@@ -54,7 +54,7 @@ def test_sqlite_store_migration_is_idempotent_and_idempotency_claim_is_atomic(tm
                 "SELECT version, COUNT(*) FROM schema_migrations GROUP BY version"
             )
         ]
-    assert versions == [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (9, 1)]
+    assert versions == [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (9, 1), (10, 1)]
 
 
 def test_revocation_blocks_new_claims_and_cancelled_status_is_terminal(tmp_path):

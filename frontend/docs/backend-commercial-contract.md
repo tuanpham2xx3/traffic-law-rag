@@ -334,3 +334,17 @@ Subscription conflict:
 
 Frontend should preserve the account menu and show a controlled retry state
 rather than falling back to hard-coded paid pricing.
+
+## Ops Admin Boundary
+
+BE-17E admin commercial endpoints live under `/ops/commercial/...` on the ops
+host only. Product-facing FE must not call them.
+
+Ops/admin UI rules:
+
+- Require the existing ops access assertion; anonymous/API-host calls are denied.
+- Promotion and subscription mutations require a non-empty audit reason.
+- Backend stores only `reason_hash`, actor hash, target user hash, and safe
+  snapshots. Do not display or depend on raw audit notes.
+- Manual subscription grant/revoke is an admin override, not a payment success
+  signal. Product FE should still rely on `/v1/account/plan`.

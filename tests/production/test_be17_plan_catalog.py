@@ -210,6 +210,18 @@ def create_session(client: TestClient) -> str:
     return response.json()["csrf_token"]
 
 
+def ops_headers() -> dict[str, str]:
+    return {
+        "host": OPS_HOST,
+        "cf-access-jwt-assertion": make_test_access_assertion(
+            email="owner@example.com",
+            audience="aud",
+            issuer="iss",
+            secret="access",
+        ),
+    }
+
+
 def write_catalog(
     tmp_path: Path,
     *,
@@ -650,15 +662,7 @@ def test_ops_entitlement_debug_endpoint_uses_access_and_hides_raw_user_id(tmp_pa
         )
         allowed = client.get(
             f"/ops/commercial/entitlements/{USER_A}",
-            headers={
-                "host": OPS_HOST,
-                "cf-access-jwt-assertion": make_test_access_assertion(
-                    email="owner@example.com",
-                    audience="aud",
-                    issuer="iss",
-                    secret="access",
-                ),
-            },
+            headers=ops_headers(),
         )
 
     assert denied.status_code == 403
@@ -668,6 +672,104 @@ def test_ops_entitlement_debug_endpoint_uses_access_and_hides_raw_user_id(tmp_pa
     assert payload["entitlements"]["law_update_tracking"] is True
     assert payload["user_id_hash"]
     assert USER_A not in allowed.text
+
+
+def test_ops_can_pause_promotion_with_reason_and_audit(tmp_path: Path) -> None:
+    client, store = build_app(tmp_path)
+    store.migrate()
+    now = time.time()
+    store.create_promotion(
+        promotion_id="promo_ops",
+        code_normalized=normalize_coupon_code("OPS20"),
+        name="Ops coupon",
+        display_label="Ops",
+        promotion_type="percentage_off",
+        value={"percent_off": 20},
+        starts_at=now - 60,
+        ends_at=now + 3600,
+        eligible_plan_codes=["pro"],
+    )
+    with client:
+        denied = client.patch(
+            "/ops/commercial/promotions/promo_ops",
+            headers={"host": OPS_HOST},
+            json={"status": "paused", "reason": "abuse investigation"},
+        )
+        missing_reason = client.patch(
+            "/ops/commercial/promotions/promo_ops",
+            headers=ops_headers(),
+            json={"status": "paused"},
+        )
+        updated = client.patch(
+            "/ops/commercial/promotions/promo_ops",
+            headers=ops_headers(),
+            json={"status": "paused", "reason": "abuse investigation"},
+        )
+        listed = client.get("/ops/commercial/promotions", headers=ops_headers())
+
+    assert denied.status_code == 403
+    assert missing_reason.status_code == 422
+    assert updated.status_code == 200
+    assert updated.json()["promotion"]["status"] == "paused"
+    assert listed.status_code == 200
+    assert listed.json()["promotions"][0]["promotion_id"] == "promo_ops"
+    with store.connect() as connection:
+        audit = connection.execute(
+            "SELECT * FROM commercial_audit_log WHERE action = 'promotion_updated'"
+        ).fetchone()
+    assert audit["target_type"] == "promotion"
+    assert audit["target_id"] == "promo_ops"
+    assert audit["reason_hash"]
+    assert audit["reason_hash"] != "abuse investigation"
+    assert "OPS20" not in audit["before_json"]
+    assert "OPS20" not in audit["after_json"]
+    assert "abuse investigation" not in audit["before_json"] + audit["after_json"]
+
+
+def test_ops_grant_and_revoke_subscription_require_reason_and_audit(tmp_path: Path) -> None:
+    client, store = build_app(tmp_path)
+    with client:
+        missing_reason = client.post(
+            "/ops/commercial/subscriptions/grant",
+            headers=ops_headers(),
+            json={"user_id": USER_A, "plan_code": "pro"},
+        )
+        granted = client.post(
+            "/ops/commercial/subscriptions/grant",
+            headers=ops_headers(),
+            json={
+                "user_id": USER_A,
+                "plan_code": "pro",
+                "status": "active",
+                "reason": "manual migration",
+            },
+        )
+        revoked = client.post(
+            "/ops/commercial/subscriptions/revoke",
+            headers=ops_headers(),
+            json={"user_id": USER_A, "reason": "refund requested"},
+        )
+
+    assert missing_reason.status_code == 422
+    assert granted.status_code == 200
+    assert granted.json()["plan_code"] == "pro"
+    assert granted.json()["user_id_hash"]
+    assert granted.json()["subscription_id_hash"]
+    assert "subscription_id" not in granted.json()
+    assert USER_A not in granted.text
+    assert store.current_user_subscriptions(user_id=USER_A) == []
+    assert revoked.status_code == 200
+    assert revoked.json()["revoked"] == 1
+    with store.connect() as connection:
+        audits = connection.execute(
+            "SELECT action, target_id, reason_hash, before_json, after_json FROM commercial_audit_log ORDER BY created_at"
+        ).fetchall()
+    assert [row["action"] for row in audits] == ["subscription_granted", "subscription_revoked"]
+    assert audits[0]["reason_hash"] != "manual migration"
+    assert audits[1]["reason_hash"] != "refund requested"
+    assert USER_A not in "\n".join(row["target_id"] + row["before_json"] + row["after_json"] for row in audits)
+    assert "manual migration" not in "\n".join(row["reason_hash"] + row["before_json"] + row["after_json"] for row in audits)
+    assert "refund requested" not in "\n".join(row["reason_hash"] + row["before_json"] + row["after_json"] for row in audits)
 
 
 def test_promotion_validate_applies_coupon_without_trusting_frontend_price(tmp_path: Path) -> None:

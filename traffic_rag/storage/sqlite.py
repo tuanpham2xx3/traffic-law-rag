@@ -60,11 +60,17 @@ SAFE_AUDIT_EVENT_CODES = {
     "product_reporting_degraded",
     "product_reporting_retry_dropped",
     "promotion_validate_failed",
+    "commercial_admin_promotion_status_changed",
+    "commercial_admin_subscription_granted",
+    "commercial_admin_subscription_revoked",
 }
 SAFE_AUDIT_DETAIL_KEYS = {
+    "action",
     "reason",
+    "reason_hash",
     "scope",
     "status",
+    "previous_status",
     "route",
     "stage",
     "deleted",
@@ -76,9 +82,12 @@ SAFE_AUDIT_DETAIL_KEYS = {
     "retry_count",
     "conversation_id_hash",
     "message_id_hash",
+    "promotion_id",
     "promotion_result_reason",
     "target_plan_code",
     "billing_interval",
+    "target_user_id_hash",
+    "subscription_id_hash",
 }
 REQUIRED_TABLES = (
     "sessions",
@@ -98,6 +107,7 @@ REQUIRED_TABLES = (
     "promotion_redemptions",
     "payment_provider_checkouts",
     "billing_events",
+    "commercial_audit_log",
 )
 
 
@@ -375,6 +385,21 @@ CREATE TABLE IF NOT EXISTS billing_events (
 CREATE INDEX IF NOT EXISTS idx_billing_events_user_created
   ON billing_events(user_id, created_at);
 """),
+    (10, """
+CREATE TABLE IF NOT EXISTS commercial_audit_log (
+  audit_id TEXT PRIMARY KEY,
+  actor_hash TEXT NOT NULL,
+  action TEXT NOT NULL,
+  target_type TEXT NOT NULL,
+  target_id TEXT NOT NULL,
+  reason_hash TEXT NOT NULL,
+  before_json TEXT NOT NULL,
+  after_json TEXT NOT NULL,
+  created_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_commercial_audit_target_created
+  ON commercial_audit_log(target_type, target_id, created_at);
+"""),
 )
 
 
@@ -507,6 +532,84 @@ class SQLiteStore:
             ).fetchall()
         return [dict(row) for row in rows]
 
+    def admin_grant_subscription(
+        self,
+        *,
+        user_id: str,
+        plan_code: str,
+        current_period_end: float | None = None,
+        subscription_id: str | None = None,
+        now: float | None = None,
+    ) -> str:
+        if not user_id or not plan_code:
+            raise StorageError("invalid subscription grant")
+        now_value = time.time() if now is None else now
+        subscription_id = subscription_id or f"sub_{uuid.uuid4().hex}"
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute(
+                """
+                UPDATE user_subscriptions
+                SET status = 'cancelled',
+                    cancel_at_period_end = 0,
+                    updated_at = ?
+                WHERE user_id = ? AND status IN ('active', 'trialing')
+                """,
+                (now_value, user_id),
+            )
+            conn.execute(
+                """
+                INSERT INTO user_subscriptions(
+                  subscription_id, user_id, plan_code, status,
+                  current_period_start, current_period_end, cancel_at_period_end,
+                  source, created_at, updated_at
+                )
+                VALUES (?, ?, ?, 'active', ?, ?, 0, 'admin', ?, ?)
+                """,
+                (
+                    subscription_id,
+                    user_id,
+                    plan_code,
+                    now_value,
+                    current_period_end,
+                    now_value,
+                    now_value,
+                ),
+            )
+        return subscription_id
+
+    def admin_revoke_current_subscriptions(
+        self,
+        *,
+        user_id: str,
+        now: float | None = None,
+    ) -> list[dict[str, Any]]:
+        now_value = time.time() if now is None else now
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            rows = conn.execute(
+                """
+                SELECT subscription_id, user_id, plan_code, status,
+                       current_period_start, current_period_end,
+                       cancel_at_period_end, source, created_at, updated_at
+                FROM user_subscriptions
+                WHERE user_id = ? AND status IN ('active', 'trialing')
+                ORDER BY updated_at DESC, subscription_id DESC
+                """,
+                (user_id,),
+            ).fetchall()
+            conn.execute(
+                """
+                UPDATE user_subscriptions
+                SET status = 'cancelled',
+                    cancel_at_period_end = 0,
+                    updated_at = ?
+                WHERE user_id = ? AND status IN ('active', 'trialing')
+                """,
+                (now_value, user_id),
+            )
+        return [dict(row) for row in rows]
+
     def create_promotion(
         self,
         *,
@@ -597,6 +700,112 @@ class SQLiteStore:
                 (promotion_id,),
             ).fetchone()
         return _promotion_row(row) if row else None
+
+    def update_promotion_status(
+        self,
+        *,
+        promotion_id: str,
+        status: str,
+        now: float | None = None,
+    ) -> dict[str, Any] | None:
+        if status not in {"paused", "archived"}:
+            raise StorageError("invalid promotion status")
+        now_value = time.time() if now is None else now
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            before = conn.execute(
+                "SELECT * FROM promotions WHERE promotion_id = ?",
+                (promotion_id,),
+            ).fetchone()
+            if before is None:
+                return None
+            conn.execute(
+                """
+                UPDATE promotions
+                SET status = ?, updated_at = ?
+                WHERE promotion_id = ?
+                """,
+                (status, now_value, promotion_id),
+            )
+            after = conn.execute(
+                "SELECT * FROM promotions WHERE promotion_id = ?",
+                (promotion_id,),
+            ).fetchone()
+        return _promotion_row(after) if after else None
+
+    def list_promotions(self, *, include_archived: bool = False) -> list[dict[str, Any]]:
+        predicate = "" if include_archived else "WHERE status != 'archived'"
+        with self.connect() as conn:
+            rows = conn.execute(
+                f"""
+                SELECT *
+                FROM promotions
+                {predicate}
+                ORDER BY updated_at DESC, promotion_id ASC
+                """
+            ).fetchall()
+        return [_promotion_row(row) for row in rows]
+
+    def update_promotion_admin(
+        self,
+        *,
+        promotion_id: str,
+        actor_hash: str,
+        reason: str,
+        status: str | None = None,
+        max_redemptions: int | None = None,
+        starts_at: float | None = None,
+        ends_at: float | None = None,
+        now: float | None = None,
+    ) -> dict[str, Any] | None:
+        safe_reason = _audit_reason(reason)
+        if status is not None and status not in {"draft", "active", "paused", "expired", "archived"}:
+            raise StorageError("invalid promotion status")
+        if max_redemptions is not None and max_redemptions < 0:
+            raise StorageError("invalid max_redemptions")
+        now_value = time.time() if now is None else now
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            before_row = conn.execute(
+                "SELECT * FROM promotions WHERE promotion_id = ?",
+                (promotion_id,),
+            ).fetchone()
+            if before_row is None:
+                return None
+            before = _promotion_row(before_row)
+            next_status = status if status is not None else str(before["status"])
+            next_max = max_redemptions if max_redemptions is not None else before.get("max_redemptions")
+            next_starts = starts_at if starts_at is not None else float(before["starts_at"])
+            next_ends = ends_at if ends_at is not None else float(before["ends_at"])
+            if next_ends <= next_starts:
+                raise StorageError("promotion ends_at must be after starts_at")
+            conn.execute(
+                """
+                UPDATE promotions
+                SET status = ?, max_redemptions = ?, starts_at = ?, ends_at = ?, updated_at = ?
+                WHERE promotion_id = ?
+                """,
+                (next_status, next_max, next_starts, next_ends, now_value, promotion_id),
+            )
+            after_row = conn.execute(
+                "SELECT * FROM promotions WHERE promotion_id = ?",
+                (promotion_id,),
+            ).fetchone()
+            if after_row is None:
+                raise StorageError("promotion update failed")
+            after = _promotion_row(after_row)
+            self._record_commercial_audit_conn(
+                conn,
+                actor_hash=actor_hash,
+                action="promotion_updated",
+                target_type="promotion",
+                target_id=promotion_id,
+                reason=safe_reason,
+                before=_promotion_audit_snapshot(before),
+                after=_promotion_audit_snapshot(after),
+                now=now_value,
+            )
+        return after
 
     def promotion_redemption_counts(
         self,
@@ -777,6 +986,123 @@ class SQLiteStore:
         if row is None:
             raise StorageError("checkout insert failed")
         return _checkout_row(row), True
+
+    def cancel_current_user_subscriptions(
+        self,
+        *,
+        user_id: str,
+        actor_hash: str,
+        reason: str,
+        now: float | None = None,
+    ) -> int:
+        safe_reason = _audit_reason(reason)
+        now_value = time.time() if now is None else now
+        target_hash = sha256_text(user_id)
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            before_rows = conn.execute(
+                """
+                SELECT subscription_id, plan_code, status, current_period_end, cancel_at_period_end
+                FROM user_subscriptions
+                WHERE user_id = ? AND status IN ('active', 'trialing')
+                ORDER BY updated_at DESC, subscription_id DESC
+                """,
+                (user_id,),
+            ).fetchall()
+            cursor = conn.execute(
+                """
+                UPDATE user_subscriptions
+                SET status = 'cancelled', source = 'admin', updated_at = ?
+                WHERE user_id = ? AND status IN ('active', 'trialing')
+                """,
+                (now_value, user_id),
+            )
+            after_rows = conn.execute(
+                """
+                SELECT subscription_id, plan_code, status, current_period_end, cancel_at_period_end
+                FROM user_subscriptions
+                WHERE user_id = ?
+                ORDER BY updated_at DESC, subscription_id DESC
+                """,
+                (user_id,),
+            ).fetchall()
+            self._record_commercial_audit_conn(
+                conn,
+                actor_hash=actor_hash,
+                action="subscription_revoked",
+                target_type="user_subscription",
+                target_id=target_hash,
+                reason=safe_reason,
+                before={"subscriptions": [_subscription_audit_snapshot(dict(row)) for row in before_rows]},
+                after={"subscriptions": [_subscription_audit_snapshot(dict(row)) for row in after_rows]},
+                now=now_value,
+            )
+        return int(cursor.rowcount)
+
+    def record_commercial_audit(
+        self,
+        *,
+        actor_hash: str,
+        action: str,
+        target_type: str,
+        target_id: str,
+        reason: str,
+        before: dict[str, Any],
+        after: dict[str, Any],
+        now: float | None = None,
+    ) -> str:
+        safe_reason = _audit_reason(reason)
+        now_value = time.time() if now is None else now
+        with self.connect() as conn:
+            return self._record_commercial_audit_conn(
+                conn,
+                actor_hash=actor_hash,
+                action=action,
+                target_type=target_type,
+                target_id=target_id,
+                reason=safe_reason,
+                before=before,
+                after=after,
+                now=now_value,
+            )
+
+    def _record_commercial_audit_conn(
+        self,
+        conn: sqlite3.Connection,
+        *,
+        actor_hash: str,
+        action: str,
+        target_type: str,
+        target_id: str,
+        reason: str,
+        before: dict[str, Any],
+        after: dict[str, Any],
+        now: float,
+    ) -> str:
+        _assert_safe_json_payload(before)
+        _assert_safe_json_payload(after)
+        audit_id = f"audit_{uuid.uuid4().hex}"
+        conn.execute(
+            """
+            INSERT INTO commercial_audit_log(
+              audit_id, actor_hash, action, target_type, target_id,
+              reason_hash, before_json, after_json, created_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                audit_id,
+                str(actor_hash)[:128],
+                str(action)[:64],
+                str(target_type)[:64],
+                str(target_id)[:128],
+                sha256_text(reason),
+                json.dumps(before, ensure_ascii=False, sort_keys=True),
+                json.dumps(after, ensure_ascii=False, sort_keys=True),
+                now,
+            ),
+        )
+        return audit_id
 
     def record_billing_event(
         self,
@@ -1739,3 +2065,34 @@ def _checkout_row(row: sqlite3.Row) -> dict[str, Any]:
     data = dict(row)
     data["price_snapshot"] = json.loads(str(data.pop("price_snapshot_json") or "{}"))
     return data
+
+
+def _audit_reason(value: str) -> str:
+    reason = " ".join(str(value or "").strip().split())
+    if len(reason) < 8 or len(reason) > 500:
+        raise StorageError("audit reason required")
+    return sha256_text(reason)
+
+
+def _promotion_audit_snapshot(promotion: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "promotion_id": str(promotion.get("promotion_id") or ""),
+        "status": str(promotion.get("status") or ""),
+        "promotion_type": str(promotion.get("promotion_type") or ""),
+        "starts_at": float(promotion.get("starts_at") or 0),
+        "ends_at": float(promotion.get("ends_at") or 0),
+        "max_redemptions": promotion.get("max_redemptions"),
+        "max_redemptions_per_user": int(promotion.get("max_redemptions_per_user") or 1),
+        "eligible_plan_codes": [str(item) for item in promotion.get("eligible_plan_codes") or []],
+        "eligible_billing_intervals": [str(item) for item in promotion.get("eligible_billing_intervals") or []],
+    }
+
+
+def _subscription_audit_snapshot(subscription: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "subscription_id_hash": sha256_text(str(subscription.get("subscription_id") or "")),
+        "plan_code": str(subscription.get("plan_code") or ""),
+        "status": str(subscription.get("status") or ""),
+        "current_period_end": subscription.get("current_period_end"),
+        "cancel_at_period_end": int(subscription.get("cancel_at_period_end") or 0),
+    }

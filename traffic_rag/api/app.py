@@ -1293,6 +1293,19 @@ def create_app(
         if getattr(request.state, "zone", "") != "ops":
             raise _safe_http_error(404, "not found")
 
+    def _require_commercial_admin(principal: AccessPrincipal) -> None:
+        if principal.role != "owner":
+            raise _safe_http_error(403, "forbidden")
+
+    def _commercial_admin_reason(payload: dict[str, Any]) -> tuple[str, str]:
+        reason = payload.get("reason")
+        if not isinstance(reason, str):
+            raise _safe_http_error(422, "reason_required")
+        normalized = " ".join(reason.strip().split())
+        if len(normalized) < 8 or len(normalized) > 500:
+            raise _safe_http_error(422, "reason_required")
+        return normalized, sha256_text(normalized)
+
     def _session_from_cookie(
         cookie_value: str | None,
         *,
@@ -2813,6 +2826,161 @@ def create_app(
             "status": account_plan["status"],
             "catalog_version": account_plan["catalog_version"],
             "entitlements": entitlements,
+        }
+
+    @app.get("/ops/commercial/promotions")
+    async def ops_commercial_promotions(
+        include_archived: bool = False,
+        principal: AccessPrincipal = Depends(require_ops_principal),
+    ):
+        promotions = []
+        for promotion in state.store.list_promotions(include_archived=include_archived):
+            counts = state.store.promotion_redemption_counts(
+                promotion_id=str(promotion["promotion_id"]),
+                user_id="",
+                target_plan_code="",
+                billing_interval="",
+            )
+            promotions.append(
+                {
+                    "promotion_id": promotion["promotion_id"],
+                    "name": promotion["name"],
+                    "display_label": promotion.get("display_label"),
+                    "promotion_type": promotion["promotion_type"],
+                    "status": promotion["status"],
+                    "starts_at": promotion["starts_at"],
+                    "ends_at": promotion["ends_at"],
+                    "max_redemptions": promotion.get("max_redemptions"),
+                    "max_redemptions_per_user": promotion.get("max_redemptions_per_user"),
+                    "eligible_plan_codes": promotion.get("eligible_plan_codes") or [],
+                    "eligible_billing_intervals": promotion.get("eligible_billing_intervals") or [],
+                    "redemptions": {"global": counts["global"]},
+                }
+            )
+        return {"ok": True, "principal": {"role": principal.role}, "promotions": promotions}
+
+    @app.patch("/ops/commercial/promotions/{promotion_id}")
+    async def ops_commercial_update_promotion(
+        promotion_id: str,
+        request: Request,
+        principal: AccessPrincipal = Depends(require_ops_principal),
+    ):
+        _require_commercial_admin(principal)
+        payload = await request.json()
+        allowed = {"reason", "status", "max_redemptions", "starts_at", "ends_at"}
+        if not isinstance(payload, dict) or set(payload) - allowed or "reason" not in payload:
+            raise _safe_http_error(422, "invalid promotion update")
+        reason, _reason_hash = _commercial_admin_reason(payload)
+        try:
+            updated = state.store.update_promotion_admin(
+                promotion_id=promotion_id,
+                actor_hash=sha256_text(principal.email),
+                reason=reason,
+                status=payload.get("status") if "status" in payload else None,
+                max_redemptions=payload.get("max_redemptions") if "max_redemptions" in payload else None,
+                starts_at=float(payload["starts_at"]) if "starts_at" in payload else None,
+                ends_at=float(payload["ends_at"]) if "ends_at" in payload else None,
+            )
+        except (TypeError, ValueError, StorageError):
+            raise _safe_http_error(422, "invalid promotion update")
+        if updated is None:
+            raise _safe_http_error(404, "promotion_not_found")
+        return {
+            "ok": True,
+            "principal": {"role": principal.role},
+            "promotion": {
+                "promotion_id": updated["promotion_id"],
+                "status": updated["status"],
+                "starts_at": updated["starts_at"],
+                "ends_at": updated["ends_at"],
+                "max_redemptions": updated.get("max_redemptions"),
+            },
+        }
+
+    @app.post("/ops/commercial/subscriptions/grant")
+    async def ops_commercial_grant_subscription(
+        request: Request,
+        principal: AccessPrincipal = Depends(require_ops_principal),
+    ):
+        _require_commercial_admin(principal)
+        payload = await request.json()
+        allowed = {"user_id", "plan_code", "status", "current_period_end", "reason"}
+        if not isinstance(payload, dict) or set(payload) - allowed:
+            raise _safe_http_error(422, "invalid subscription grant")
+        user_id = str(payload.get("user_id") or "").strip()
+        plan_code = str(payload.get("plan_code") or "").strip()
+        status = str(payload.get("status") or "active").strip()
+        reason, _reason_hash = _commercial_admin_reason(payload)
+        if not user_id or not plan_code or status != "active":
+            raise _safe_http_error(422, "invalid subscription grant")
+        try:
+            state.commercial_catalog.assert_active_target_plan(plan_code=plan_code, billing_interval="month")
+            subscription_id = state.store.admin_grant_subscription(
+                user_id=user_id,
+                plan_code=plan_code,
+                current_period_end=payload.get("current_period_end"),
+            )
+            state.store.record_commercial_audit(
+                actor_hash=sha256_text(principal.email),
+                action="subscription_granted",
+                target_type="user_subscription",
+                target_id=sha256_text(user_id),
+                reason=reason,
+                before={"subscriptions": []},
+                after={
+                    "subscription_id_hash": sha256_text(subscription_id),
+                    "plan_code": plan_code,
+                    "status": status,
+                    "current_period_end": payload.get("current_period_end"),
+                },
+            )
+            state.store.record_billing_event(
+                event_type="subscription_changed",
+                user_id=user_id,
+                subscription_id=subscription_id,
+                payload={"source": "admin", "target_plan_code": plan_code, "status": status},
+            )
+        except CommercialCatalogError as exc:
+            if str(exc) == "plan_not_supported":
+                raise _safe_http_error(404, "plan_not_supported")
+            raise _safe_http_error(400, str(exc) or "invalid plan")
+        except StorageError:
+            raise _safe_http_error(422, "invalid subscription grant")
+        return {
+            "ok": True,
+            "principal": {"role": principal.role},
+            "subscription_id_hash": sha256_text(subscription_id),
+            "user_id_hash": sha256_text(user_id),
+            "plan_code": plan_code,
+            "status": status,
+        }
+
+    @app.post("/ops/commercial/subscriptions/revoke")
+    async def ops_commercial_revoke_subscription(
+        request: Request,
+        principal: AccessPrincipal = Depends(require_ops_principal),
+    ):
+        _require_commercial_admin(principal)
+        payload = await request.json()
+        if not isinstance(payload, dict) or set(payload) - {"user_id", "reason"}:
+            raise _safe_http_error(422, "invalid subscription revoke")
+        user_id = str(payload.get("user_id") or "").strip()
+        reason, _reason_hash = _commercial_admin_reason(payload)
+        if not user_id:
+            raise _safe_http_error(422, "invalid subscription revoke")
+        try:
+            revoked = state.store.cancel_current_user_subscriptions(
+                user_id=user_id,
+                actor_hash=sha256_text(principal.email),
+                reason=reason,
+            )
+        except StorageError:
+            raise _safe_http_error(422, "invalid subscription revoke")
+        return {
+            "ok": True,
+            "principal": {"role": principal.role},
+            "user_id_hash": sha256_text(user_id),
+            "revoked": revoked,
         }
 
     @app.get("/ops/reports/summary")

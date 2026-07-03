@@ -2,7 +2,7 @@
 
 Date: 2026-07-03
 
-Status: `BE-17A-D implemented with provider disabled / BE-17E planned`
+Status: `BE-17A-E minimal implemented with provider disabled`
 
 Owner-facing goal: backend quản lý được gói Free/Pro, giá tiền, ưu đãi giảm
 giá, trạng thái khuyến mãi, quyền lợi theo gói, và cung cấp contract ổn định
@@ -571,10 +571,11 @@ Important cases:
 
 ### BE-17E — Admin operations and audit
 
-- Admin CRUD/mutation endpoints.
-- Audit log.
-- Price version scheduling.
+- Ops-only admin mutation endpoints for promotion status/caps/windows.
+- Ops-only manual subscription grant/revoke.
+- Commercial audit log with reason-required mutations.
 - Promotion pause/archive.
+- Price version scheduling remains out of the minimal BE-17E scope.
 
 ## 13. Test plan
 
@@ -921,13 +922,39 @@ Implementation notes:
 
 ### 18.5 BE-17E checklist
 
-- [ ] Add admin role authorization.
-- [ ] Add admin mutation endpoints or scripts.
-- [ ] Add audit log for every mutation.
-- [ ] Add reason-required active price/promotion changes.
-- [ ] Add price version scheduling tests.
-- [ ] Add promotion pause/archive tests.
-- [ ] Add rollback/runbook docs.
+- [x] Add admin role authorization for ops commercial mutations.
+- [x] Add admin mutation endpoints:
+  - `GET /ops/commercial/promotions`;
+  - `PATCH /ops/commercial/promotions/{promotion_id}`;
+  - `POST /ops/commercial/subscriptions/grant`;
+  - `POST /ops/commercial/subscriptions/revoke`.
+- [x] Add `commercial_audit_log` append-only audit rows for each admin
+  mutation.
+- [x] Require an audit reason for promotion and subscription mutations.
+- [x] Store only `reason_hash`, actor hash, target user hash, and safe
+  before/after snapshots; do not store raw admin notes, raw user IDs, coupon
+  codes, or raw subscription IDs in audit JSON.
+- [x] Add promotion pause/archive and manual grant/revoke tests.
+- [ ] Price version scheduling tests are deferred until price-management API is
+  introduced.
+- [x] Add rollback/runbook notes: disable ops commercial mutation routes or
+  revert to read-only catalog/promotions; do not drop commercial/billing audit
+  tables.
+
+### 18.6 BE-17E implementation notes
+
+- Admin operations are hosted only on the ops zone and require the existing
+  Cloudflare Access principal. Current accepted admin role is `owner`.
+- Mutations are not exposed on `/v1`; browser-facing FE must not call these
+  endpoints.
+- Audit reason is required but persisted as `reason_hash` to avoid storing
+  free-form PII in SQLite/logs.
+- Manual grant uses `source=admin`, cancels any active/trialing subscription
+  before inserting the new active row, and writes a billing event.
+- Manual revoke cancels current active/trialing subscriptions and records an
+  audited safe before/after snapshot.
+- Promotion admin updates support status/cap/window changes. First-release UI
+  should prefer pause/archive over deleting rows.
 
 ## 19. Migration and rollout plan
 

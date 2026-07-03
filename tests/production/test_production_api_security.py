@@ -105,13 +105,18 @@ def test_ops_health_requires_access_assertion(tmp_path: Path) -> None:
 def test_every_ops_route_denies_anonymous_requests(tmp_path: Path) -> None:
     with _client(tmp_path) as client:
         ops_routes = [
-            route.path
+            (route.path, sorted((getattr(route, "methods", set()) or set()) - {"HEAD", "OPTIONS"}))
             for route in client.app.routes
             if route.path.startswith("/ops/")
         ]
 
         assert ops_routes
-        for path in ops_routes:
-            response = client.get(path, headers={"host": OPS_HOST})
+        for path, methods in ops_routes:
+            method = methods[0]
+            url = (
+                path.replace("{user_id}", "user-test")
+                .replace("{promotion_id}", "promo-test")
+            )
+            response = client.request(method, url, headers={"host": OPS_HOST}, json={})
             assert response.status_code == 403, path
             assert response.json() == {"detail": "forbidden"}
