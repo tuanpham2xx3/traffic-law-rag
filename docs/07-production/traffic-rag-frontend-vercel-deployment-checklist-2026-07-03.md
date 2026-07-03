@@ -17,26 +17,26 @@ Khong can tach `frontend` thanh repository rieng. Vercel se dung `frontend` lam 
 ## Trang thai tong
 
 - [ ] Hoan tat kiem tra source code
-- [ ] Day monorepo len private GitHub repository
-- [ ] Tao va cau hinh Vercel project
-- [ ] Cau hinh production environment variables
+- [x] Day monorepo len private GitHub repository
+- [x] Tao va cau hinh Vercel project
+- [x] Cau hinh production environment variables
 - [ ] Cau hinh custom domain va DNS
-- [ ] Deploy production frontend
+- [x] Deploy production frontend
 - [ ] Hoan tat smoke test
 - [ ] Xac nhan rollback procedure
 
 ## 1. Kiem tra source code
 
-- [ ] Xac nhan `GP` la Git repository root.
-- [ ] Xac nhan frontend nam tai `GP/frontend`.
+- [x] Xac nhan `GP` la Git repository root.
+- [x] Xac nhan frontend nam tai `GP/frontend`.
 - [ ] Kiem tra thay doi chua commit bang `git status`.
 - [ ] Dam bao khong commit `.env.local` hoac file chua secret.
-- [ ] Dam bao frontend co SPA fallback cho cac route:
+- [x] Dam bao frontend co SPA fallback cho cac route:
   - `/chat`
   - `/history`
   - `/chat/:id`
   - `/chat/:id/sources/:citationId`
-- [ ] Neu chua co, them `frontend/vercel.json`:
+- [x] Them `frontend/vercel.json`:
 
 ```json
 {
@@ -68,21 +68,22 @@ npm run lint
 npm test
 ```
 
-- [ ] Build production:
+- [x] Build production:
 
 ```powershell
 npm run build
 ```
 
-- [ ] Xac nhan thu muc `frontend/dist` duoc tao thanh cong.
+- [x] Xac nhan thu muc `frontend/dist` duoc tao thanh cong.
 
 ## 2. Tao private GitHub repository
 
-- [ ] Tao private repository tren GitHub, vi du `GP`.
-- [ ] Khong khoi tao them README hoac `.gitignore` neu local repository da co.
-- [ ] Them GitHub remote cho local repository.
-- [ ] Push production branch, du kien la `main`.
-- [ ] Mo GitHub va xac nhan source da day du.
+- [x] Tao private repository tren GitHub: `tuanpham2xx3/GP_TRAFFIC_RAG_PHAMQUANGTUAN`.
+- [x] Khong khoi tao them README hoac `.gitignore` neu local repository da co.
+- [x] Them GitHub remote cho local repository.
+- [x] Push production branch `main`.
+- [x] Mo GitHub va xac nhan source da day du.
+- [x] Loai thu muc log Playwright khoi Git.
 - [ ] Xac nhan `.env.local`, credentials va secrets khong xuat hien trong repository.
 
 Vi du lenh khi repository chua co remote:
@@ -94,11 +95,11 @@ git push -u origin main
 
 ## 3. Tao Vercel project
 
-- [ ] Dang nhap Vercel bang tai khoan co quyen truy cap GitHub repository.
+- [x] Dang nhap Vercel bang tai khoan `tuanpham2xx3`.
 - [ ] Cai dat hoac cap quyen Vercel GitHub App cho private repository `GP`.
-- [ ] Chon **Add New > Project**.
-- [ ] Import repository `GP`.
-- [ ] Cau hinh:
+- [x] Tao Vercel project `tuanpham2xx3s-projects/traffic-rag-frontend`.
+- [ ] Ket noi project voi GitHub repository `GP`.
+- [x] Cau hinh local project tu thu muc `frontend`:
 
 | Setting | Value |
 | --- | --- |
@@ -115,15 +116,15 @@ git push -u origin main
 
 Them cac bien sau cho moi truong **Production**:
 
-- [ ] `VITE_TRAFFIC_RAG_API_BASE=https://apihoidapgiaothong.pqt69.site`
-- [ ] `VITE_TRAFFIC_RAG_PUBLIC_HOST=hoidapgiaothong.pqt69.site`
-- [ ] `VITE_TRAFFIC_RAG_OPS_HOST=opshoidapgiaothong.pqt69.site`
-- [ ] `VITE_TRAFFIC_RAG_MOCK=false`
-- [ ] `VITE_DEV_AUTH_BYPASS=false`
-- [ ] `VITE_TURNSTILE_SITE_KEY=<public-site-key>`
-- [ ] `VITE_SUPABASE_URL=<supabase-project-url>`
-- [ ] `VITE_SUPABASE_PUBLISHABLE_KEY=<supabase-publishable-key>`
-- [ ] De GA4 tat trong lan deploy dau, tru khi da san sang kiem thu analytics.
+- [x] `VITE_TRAFFIC_RAG_API_BASE=https://apihoidapgiaothong.pqt69.site`
+- [x] `VITE_TRAFFIC_RAG_PUBLIC_HOST=hoidapgiaothong.pqt69.site`
+- [x] `VITE_TRAFFIC_RAG_OPS_HOST=opshoidapgiaothong.pqt69.site`
+- [x] `VITE_TRAFFIC_RAG_MOCK=false`
+- [x] `VITE_DEV_AUTH_BYPASS=false`
+- [x] `VITE_TURNSTILE_SITE_KEY=<public-site-key>`
+- [x] `VITE_SUPABASE_URL=<supabase-project-url>`
+- [x] `VITE_SUPABASE_PUBLISHABLE_KEY=<supabase-publishable-key>`
+- [x] De GA4 tat trong lan deploy dau, tru khi da san sang kiem thu analytics.
 
 Khong dua cac secret sau vao Vercel frontend:
 
@@ -158,8 +159,8 @@ TRAFFIC_RAG_OPS_HOST=opshoidapgiaothong.pqt69.site
 
 ## 6. Cau hinh custom domain va DNS
 
-- [ ] Trong Vercel project, mo **Settings > Domains**.
-- [ ] Them `hoidapgiaothong.pqt69.site`.
+- [x] Trong Vercel project, mo **Settings > Domains**.
+- [x] Them `hoidapgiaothong.pqt69.site`.
 - [ ] Tao DNS record theo gia tri Vercel hien thi.
 - [ ] Cho DNS propagation hoan tat.
 - [ ] Xac nhan Vercel cap SSL certificate thanh cong.
@@ -169,10 +170,10 @@ Khong dung `*.vercel.app` lam production smoke-test domain cho auth/session. Pre
 
 ## 7. Production deploy
 
-- [ ] Kiem tra lai production environment variables.
-- [ ] Bam **Deploy** hoac push commit vao `main`.
-- [ ] Theo doi Vercel build logs.
-- [ ] Xac nhan build khong co warning lien quan den environment variables bi thieu.
+- [x] Kiem tra lai production environment variables.
+- [x] Deploy production bang Vercel CLI.
+- [x] Theo doi Vercel build logs.
+- [x] Xac nhan production build thanh cong.
 - [ ] Xac nhan deployment duoc gan voi custom domain.
 - [ ] Luu deployment URL va Git commit SHA vao release note.
 
@@ -229,13 +230,12 @@ Can kiem tra lai hanh vi cua lenh nay tren Vercel truoc khi bat chinh thuc, dac 
 | Field | Value |
 | --- | --- |
 | Release date | |
-| Git repository | |
+| Git repository | `https://github.com/tuanpham2xx3/GP_TRAFFIC_RAG_PHAMQUANGTUAN` |
 | Branch | `main` |
-| Commit SHA | |
-| Vercel deployment URL | |
+| Commit SHA | `9b1b53d` |
+| Vercel deployment URL | `https://traffic-rag-frontend.vercel.app` |
 | Production domain | `https://hoidapgiaothong.pqt69.site` |
 | Deployer | |
 | Smoke-test result | |
 | Rollback deployment | |
 | Notes | |
-
