@@ -206,6 +206,7 @@ class ProductionConfig:
     backup_retention_daily: int = 7
     backup_retention_weekly: int = 4
     backup_retention_monthly: int = 6
+    commercial_catalog_path: Path = Path("config/commercial/catalog.json")
 
     def __post_init__(self) -> None:
         if self.state_db_path is not None:
@@ -765,6 +766,9 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             default=6,
             minimum=1,
             maximum=24,
+        ),
+        commercial_catalog_path=Path(
+            values.get("TRAFFIC_RAG_COMMERCIAL_CATALOG_PATH", "config/commercial/catalog.json")
         ),
     )
     return config.validate()

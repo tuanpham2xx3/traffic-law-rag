@@ -33,6 +33,7 @@ from traffic_rag.auth.security import (
 )
 from traffic_rag.config import ProductionConfig, load_production_config
 from traffic_rag.backup import BackupManifestError, backup_health_from_file, evaluate_backup_health
+from traffic_rag.commercial import CommercialCatalog, CommercialCatalogError, load_commercial_catalog
 from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
 from traffic_rag.runtime.gemini import GeminiRuntimeError
@@ -566,6 +567,7 @@ class ProductionState:
         analytics: AnalyticsRepository | None = None,
         content_cipher: ContentCipher | None = None,
         clarification_catalog: IntentCatalog | None = None,
+        commercial_catalog: CommercialCatalog | None = None,
     ) -> None:
         self.config = config
         self.store = store
@@ -581,6 +583,7 @@ class ProductionState:
         self.analytics = analytics
         self.content_cipher = content_cipher
         self.clarification_catalog = clarification_catalog
+        self.commercial_catalog = commercial_catalog or load_commercial_catalog(config.commercial_catalog_path)
         self.citation_resolver = CitationResolver(
             config.corpus_dir,
             supported_versions=config.supported_corpus_schema_versions,
@@ -598,6 +601,11 @@ class ProductionState:
             "allowed": 0,
             "queue_full": 0,
             "provider_breaker_open": 0,
+        }
+        self.commercial_counters: dict[str, int] = {
+            "plan_catalog_fetch": 0,
+            "account_plan_fetch": 0,
+            "checkout_not_available": 0,
         }
         self.memory_counters: dict[str, int] = {
             "selected": 0,
@@ -1126,6 +1134,7 @@ def create_app(
     analytics: AnalyticsRepository | None = None,
     content_cipher: ContentCipher | None = None,
     clarification_catalog: IntentCatalog | None = None,
+    commercial_catalog: CommercialCatalog | None = None,
 ) -> FastAPI:
     config = (config or load_production_config()).validate()
     store = store or SQLiteStore(config.sqlite_path)
@@ -1204,6 +1213,7 @@ def create_app(
         analytics=analytics,
         content_cipher=content_cipher,
         clarification_catalog=clarification_catalog,
+        commercial_catalog=commercial_catalog,
     )
 
     @asynccontextmanager
@@ -1262,7 +1272,7 @@ def create_app(
     @app.middleware("http")
     async def no_store_guard(request: Request, call_next):
         response = await call_next(request)
-        if request.url.path.startswith("/v1/"):
+        if request.url.path.startswith("/v1/") and request.url.path != "/v1/plans":
             response.headers["Cache-Control"] = "no-store"
         return response
 
@@ -1323,6 +1333,41 @@ def create_app(
 
     def _canonical_uuid(value: str) -> str:
         return _canonical_request_id(value)
+
+    def _commercial_entitlements_for_user(user_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        account_plan = _resolved_account_plan_for_user(user_id)
+        entitlements = account_plan.get("entitlements")
+        if not isinstance(entitlements, dict):
+            raise _safe_http_error(503, "commercial catalog unavailable", retry_after=30)
+        return account_plan, entitlements
+
+    def _require_boolean_entitlement(user_id: str, entitlement_key: str, detail: str) -> dict[str, Any]:
+        account_plan, entitlements = _commercial_entitlements_for_user(user_id)
+        if not bool(entitlements.get(entitlement_key)):
+            raise _safe_http_error(403, detail)
+        return account_plan
+
+    def _history_cutoff(entitlements: dict[str, Any]) -> datetime:
+        days = _safe_int(entitlements.get("conversations_history_days"))
+        return datetime.now(timezone.utc) - timedelta(days=max(0, days))
+
+    def _row_datetime(row: dict[str, Any], *keys: str) -> datetime | None:
+        for key in keys:
+            value = row.get(key)
+            if not value:
+                continue
+            if isinstance(value, datetime):
+                return value.astimezone(timezone.utc)
+            if isinstance(value, str):
+                try:
+                    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+                except ValueError:
+                    continue
+        return None
+
+    def _within_history_window(row: dict[str, Any], cutoff: datetime, *keys: str) -> bool:
+        timestamp = _row_datetime(row, *keys)
+        return timestamp is None or timestamp >= cutoff
 
     def _validate_feedback_payload(payload: Any) -> tuple[str, str, list[str]]:
         if not isinstance(payload, dict) or set(payload) != {"request_id", "rating", "categories"}:
@@ -1431,6 +1476,33 @@ def create_app(
             "missing": missing,
             "corpus_version": state.citation_resolver.corpus_version,
         }
+
+    @app.get("/v1/plans")
+    async def plan_catalog_endpoint(request: Request, response: Response) -> dict[str, Any]:
+        _require_api(request)
+        try:
+            state.commercial_counters["plan_catalog_fetch"] += 1
+            payload = state.commercial_catalog.public_catalog()
+            response.headers["Cache-Control"] = f"public, max-age={int(payload['cache']['max_age_seconds'])}"
+            return payload
+        except CommercialCatalogError:
+            raise _safe_http_error(503, "commercial catalog unavailable", retry_after=30)
+
+    def _resolved_account_plan_for_user(user_id: str | None) -> dict[str, Any]:
+        try:
+            if not user_id:
+                return state.commercial_catalog.account_plan(plan_code="free", status="active")
+            subscriptions = state.store.current_user_subscriptions(user_id=user_id)
+            if len(subscriptions) > 1:
+                raise _safe_http_error(409, "subscription_conflict")
+            subscription = subscriptions[0] if subscriptions else None
+            return state.commercial_catalog.account_plan(
+                plan_code=str((subscription or {}).get("plan_code") or "free"),
+                status=str((subscription or {}).get("status") or "active"),
+                current_period_end=(subscription or {}).get("current_period_end"),
+            )
+        except CommercialCatalogError:
+            raise _safe_http_error(503, "commercial catalog unavailable", retry_after=30)
 
     if config.dry_run_auth:
         @app.post("/api/chat", deprecated=True)
@@ -1858,6 +1930,25 @@ def create_app(
                 raise _safe_http_error(404, "conversation not found")
             except Exception:
                 raise _safe_http_error(503, "history unavailable", retry_after=5)
+        try:
+            account_plan = _resolved_account_plan_for_user(principal.user_id if principal else None)
+        except HTTPException as exc:
+            state.store.transition_request(
+                request_id=request_id,
+                from_statuses=("accepted",),
+                to_status="rejected",
+                result={
+                    "ok": False,
+                    "error": {"class": str(exc.detail or "entitlement_unavailable")},
+                },
+                error_class=str(exc.detail or "entitlement_unavailable"),
+            )
+            raise
+        entitlements = account_plan["entitlements"]
+        questions_per_day = int(entitlements["questions_per_day"])
+        priority_queue = bool(entitlements["priority_queue"])
+        plan_code = str(account_plan["current_plan_code"])
+        user_quota_key = sha256_text(principal.user_id) if principal else session_hash
         breaker_open, breaker_retry = state.store.provider_breaker_status()
         if breaker_open:
             state.overload_counters["provider_breaker_open"] += 1
@@ -1869,6 +1960,14 @@ def create_app(
             )
             raise _safe_http_error(503, "provider unavailable", retry_after=breaker_retry)
         project_key = f"project${sha256_text(config.model_id)[:16]}"
+        identity_daily_layers = (
+            (("user:questions_daily", user_quota_key, 86_400, questions_per_day),)
+            if principal is not None
+            else (
+                ("session:daily", session_hash, 86_400, config.session_daily_limit),
+                ("user:questions_daily", user_quota_key, 86_400, questions_per_day),
+            )
+        )
         quota = state.store.consume_quota_layers(
             layers=(
                 ("global:rpm", "all", 60, config.global_rpm),
@@ -1876,7 +1975,7 @@ def create_app(
                 ("project:rpm", project_key, 60, config.per_project_rpm),
                 ("project:daily", project_key, 86_400, config.per_project_daily_limit),
                 ("session:rpm", session_hash, 60, config.session_rpm),
-                ("session:daily", session_hash, 86_400, config.session_daily_limit),
+                *identity_daily_layers,
             )
         )
         if not quota.allowed:
@@ -1887,34 +1986,39 @@ def create_app(
                 "project:daily": "rejected_project_daily",
                 "session:rpm": "rejected_session_rpm",
                 "session:daily": "rejected_session_daily",
+                "user:questions_daily": "rejected_plan_daily",
                 "quota_capacity": "rejected_quota_capacity",
             }.get(quota.scope, "rejected_unknown")
             state.overload_counters[counter] = state.overload_counters.get(counter, 0) + 1
+            error_payload = {
+                "class": "rate_limited",
+                "scope": quota.scope,
+                "retry_after": quota.retry_after_seconds,
+            }
+            if quota.scope == "user:questions_daily":
+                error_payload["plan_code"] = plan_code
             state.store.transition_request(
                 request_id=request_id,
                 from_statuses=("accepted",),
                 to_status="rejected",
                 result={
                     "ok": False,
-                    "error": {
-                        "class": "rate_limited",
-                        "scope": quota.scope,
-                        "retry_after": quota.retry_after_seconds,
-                    },
+                    "error": error_payload,
                 },
                 error_class="rate_limited",
             )
             state.store.record_safe_audit(
                 event_code="rate_limited",
-                actor_hash=session_hash,
+                actor_hash=user_quota_key if quota.scope == "user:questions_daily" else session_hash,
                 details={"scope": quota.scope},
             )
             raise _safe_http_error(429, "rate limited", retry_after=quota.retry_after_seconds)
         state.overload_counters["allowed"] += 1
-        queue_position = state.queue.depth + 1
+        queue_priority = 0 if priority_queue else 100
+        queue_position = state.queue.position_for_priority(queue_priority)
         estimated_wait_seconds = min(
             config.max_queue_wait_seconds,
-            max(0, int(state.queue.estimated_wait_seconds())),
+            max(0, int(max(0, queue_position - 1))),
         )
         try:
             await state.queue.admit(
@@ -1928,6 +2032,7 @@ def create_app(
                         "conversation_id": conversation_id,
                     },
                     created_at=asyncio.get_event_loop().time(),
+                    priority=queue_priority,
                 )
             )
         except QueueFull:
@@ -2228,6 +2333,57 @@ def create_app(
         except AuthError:
             raise _safe_http_error(401, "authentication required")
 
+    @app.get("/v1/account/plan")
+    async def account_plan_endpoint(
+        request: Request,
+        principal: SupabasePrincipal = Depends(require_user_principal),
+    ) -> dict[str, Any]:
+        _require_api(request)
+        state.commercial_counters["account_plan_fetch"] += 1
+        return _resolved_account_plan_for_user(principal.user_id)
+
+    @app.post("/v1/billing/checkout")
+    async def checkout_endpoint(
+        request: Request,
+        principal: SupabasePrincipal = Depends(require_user_principal),
+        origin: str | None = Header(default=None),
+        x_csrf_token: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
+    ) -> dict[str, Any]:
+        _require_api(request)
+        _state_change_session(
+            origin=origin,
+            csrf_token=x_csrf_token,
+            cookie_value=session_cookie,
+        )
+        payload = await request.json()
+        if not isinstance(payload, dict):
+            raise _safe_http_error(422, "invalid checkout")
+        target_plan_code = str(payload.get("target_plan_code") or "")
+        billing_interval = str(payload.get("billing_interval") or "month")
+        if not target_plan_code:
+            raise _safe_http_error(422, "invalid checkout")
+        try:
+            state.commercial_catalog.assert_active_target_plan(
+                plan_code=target_plan_code,
+                billing_interval=billing_interval,
+            )
+        except CommercialCatalogError as exc:
+            reason = str(exc)
+            if reason == "unsupported_billing_interval":
+                raise _safe_http_error(400, "unsupported_billing_interval")
+            if reason == "plan_not_supported":
+                raise _safe_http_error(404, "plan_not_supported")
+            raise _safe_http_error(503, "commercial catalog unavailable", retry_after=30)
+        subscriptions = state.store.current_user_subscriptions(user_id=principal.user_id)
+        if len(subscriptions) > 1:
+            raise _safe_http_error(409, "subscription_conflict")
+        current_plan = str((subscriptions[0] if subscriptions else {}).get("plan_code") or "free")
+        if current_plan == target_plan_code:
+            raise _safe_http_error(409, "already_on_plan")
+        state.commercial_counters["checkout_not_available"] += 1
+        return state.commercial_catalog.checkout_unavailable_payload()
+
     @app.get("/v1/conversations")
     async def list_conversations_endpoint(
         request: Request,
@@ -2237,7 +2393,16 @@ def create_app(
         if state.chat_history is None:
             raise _safe_http_error(503, "history unavailable")
         try:
+            _account_plan, entitlements = _commercial_entitlements_for_user(principal.user_id)
+            cutoff = _history_cutoff(entitlements)
             rows = await state.chat_history.list_conversations(user_id=principal.user_id)
+            rows = [
+                row
+                for row in rows
+                if _within_history_window(row, cutoff, "updated_at", "created_at")
+            ]
+        except HTTPException:
+            raise
         except Exception:
             raise _safe_http_error(503, "history unavailable", retry_after=5)
         return {"conversations": rows, "next_cursor": None}
@@ -2252,16 +2417,24 @@ def create_app(
         if state.chat_history is None or state.content_cipher is None:
             raise _safe_http_error(503, "history unavailable")
         try:
+            _account_plan, entitlements = _commercial_entitlements_for_user(principal.user_id)
+            cutoff = _history_cutoff(entitlements)
             conversation_id = _canonical_uuid(conversation_id)
-            if not await state.chat_history.get_conversation(
+            conversation = await state.chat_history.get_conversation(
                 user_id=principal.user_id,
                 conversation_id=conversation_id,
-            ):
+            )
+            if not conversation or not _within_history_window(conversation, cutoff, "updated_at", "created_at"):
                 raise _safe_http_error(404, "not found")
             rows = await state.chat_history.list_messages(
                 user_id=principal.user_id,
                 conversation_id=conversation_id,
             )
+            rows = [
+                row
+                for row in rows
+                if _within_history_window(row, cutoff, "created_at")
+            ]
             messages = []
             for row in rows:
                 aad = (
@@ -2288,6 +2461,32 @@ def create_app(
         except Exception:
             raise _safe_http_error(503, "history unavailable", retry_after=5)
         return {"messages": messages, "next_cursor": None}
+
+    @app.get("/v1/conversations/{conversation_id}/export")
+    async def export_conversation_endpoint(
+        request: Request,
+        conversation_id: str,
+        principal: SupabasePrincipal = Depends(require_user_principal),
+    ) -> dict[str, Any]:
+        _require_api(request)
+        _canonical_uuid(conversation_id)
+        _require_boolean_entitlement(principal.user_id, "export_summary", "export_summary_required")
+        return {
+            "status": "not_available",
+            "message": "T\u00ednh n\u0103ng xu\u1ea5t t\u00f3m t\u1eaft s\u1ebd \u0111\u01b0\u1ee3c m\u1edf sau.",
+        }
+
+    @app.get("/v1/law-updates")
+    async def law_updates_endpoint(
+        request: Request,
+        principal: SupabasePrincipal = Depends(require_user_principal),
+    ) -> dict[str, Any]:
+        _require_api(request)
+        _require_boolean_entitlement(principal.user_id, "law_update_tracking", "law_update_tracking_required")
+        return {
+            "status": "not_available",
+            "message": "T\u00ednh n\u0103ng theo d\u00f5i c\u1eadp nh\u1eadt v\u0103n b\u1ea3n s\u1ebd \u0111\u01b0\u1ee3c m\u1edf sau.",
+        }
 
     @app.patch("/v1/conversations/{conversation_id}")
     async def rename_conversation_endpoint(
@@ -2408,6 +2607,22 @@ def create_app(
             "models": usage,
         }
 
+    @app.get("/ops/commercial/entitlements/{user_id}")
+    async def ops_commercial_entitlements(
+        user_id: str,
+        principal: AccessPrincipal = Depends(require_ops_principal),
+    ):
+        account_plan, entitlements = _commercial_entitlements_for_user(user_id)
+        return {
+            "ok": True,
+            "principal": {"role": principal.role},
+            "user_id_hash": sha256_text(user_id),
+            "current_plan_code": account_plan["current_plan_code"],
+            "status": account_plan["status"],
+            "catalog_version": account_plan["catalog_version"],
+            "entitlements": entitlements,
+        }
+
     @app.get("/ops/reports/summary")
     async def ops_reports_summary(
         principal: AccessPrincipal = Depends(require_ops_principal),
@@ -2440,6 +2655,7 @@ def create_fastapi_app(
     access: AccessVerifier | None = None,
     session_secret: str | None = None,
     migrate: bool = True,
+    commercial_catalog: CommercialCatalog | None = None,
 ) -> FastAPI:
     """Compatibility alias for :func:`create_app`.
 
@@ -2455,4 +2671,5 @@ def create_fastapi_app(
         turnstile=turnstile,
         access=access,
         session_secret=session_secret,
+        commercial_catalog=commercial_catalog,
     )

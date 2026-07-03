@@ -1,0 +1,76 @@
+{
+  "currency": "VND",
+  "plans": [
+    {
+      "code": "free",
+      "display_name": "Free",
+      "description": "Tiếp tục hỏi đáp với quyền truy cập cơ bản.",
+      "badge_label": null,
+      "sort_order": 10,
+      "status": "active",
+      "feature_title": "Bao gồm",
+      "features": [
+        "Hỏi đáp giao thông đường bộ",
+        "Dẫn nguồn văn bản chính thức",
+        "Lưu lịch sử hỏi đáp cơ bản"
+      ],
+      "prices": [
+        {
+          "currency": "VND",
+          "amount_minor": 0,
+          "billing_interval": "month",
+          "tax_included": true,
+          "display": "0đ",
+          "display_suffix": "/ tháng",
+          "effective_from": "2026-07-03T00:00:00Z",
+          "effective_until": null,
+          "status": "active"
+        }
+      ],
+      "entitlements": {
+        "questions_per_day": 20,
+        "conversations_history_days": 7,
+        "priority_queue": false,
+        "export_summary": false,
+        "law_update_tracking": false,
+        "max_context_memories": 0
+      }
+    },
+    {
+      "code": "pro",
+      "display_name": "Pro",
+      "description": "Tối ưu cho người dùng cần tra cứu thường xuyên.",
+      "badge_label": "Gợi ý",
+      "sort_order": 20,
+      "status": "active",
+      "feature_title": "Nâng cấp thêm",
+      "features": [
+        "Ưu tiên xử lý câu hỏi",
+        "Lịch sử hỏi đáp mở rộng",
+        "Theo dõi thay đổi văn bản mới",
+        "Xuất tóm tắt câu trả lời"
+      ],
+      "prices": [
+        {
+          "currency": "VND",
+          "amount_minor": 99000,
+          "billing_interval": "month",
+          "tax_included": true,
+          "display": "99.000đ",
+          "display_suffix": "/ tháng",
+          "effective_from": "2026-07-03T00:00:00Z",
+          "effective_until": null,
+          "status": "active"
+        }
+      ],
+      "entitlements": {
+        "questions_per_day": 200,
+        "conversations_history_days": 365,
+        "priority_queue": true,
+        "export_summary": true,
+        "law_update_tracking": true,
+        "max_context_memories": 50
+      }
+    }
+  ]
+}

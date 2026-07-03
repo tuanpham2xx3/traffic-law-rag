@@ -89,6 +89,7 @@ REQUIRED_TABLES = (
     "rollout_state",
     "provider_breaker",
     "product_reporting_retry",
+    "user_subscriptions",
 )
 
 
@@ -270,6 +271,22 @@ ALTER TABLE request_status ADD COLUMN stage_updated_at REAL;
 ALTER TABLE request_status ADD COLUMN queue_position INTEGER;
 ALTER TABLE request_status ADD COLUMN estimated_wait_seconds INTEGER;
 """),
+    (7, """
+CREATE TABLE IF NOT EXISTS user_subscriptions (
+  subscription_id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  plan_code TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('active','trialing','past_due','cancelled','expired')),
+  current_period_start REAL,
+  current_period_end REAL,
+  cancel_at_period_end INTEGER NOT NULL DEFAULT 0,
+  source TEXT NOT NULL DEFAULT 'system',
+  created_at REAL NOT NULL,
+  updated_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_user_subscriptions_user_status
+  ON user_subscriptions(user_id, status, updated_at);
+"""),
 )
 
 
@@ -344,6 +361,63 @@ class SQLiteStore:
         with self.connect() as conn:
             rows = conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall()
         return {str(row["name"]) for row in rows}
+
+    def create_user_subscription(
+        self,
+        *,
+        user_id: str,
+        plan_code: str,
+        status: str = "active",
+        current_period_start: float | None = None,
+        current_period_end: float | None = None,
+        cancel_at_period_end: bool = False,
+        source: str = "system",
+        subscription_id: str | None = None,
+        now: float | None = None,
+    ) -> str:
+        if status not in {"active", "trialing", "past_due", "cancelled", "expired"}:
+            raise StorageError("invalid subscription status")
+        now_value = time.time() if now is None else now
+        subscription_id = subscription_id or f"sub_{uuid.uuid4().hex}"
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO user_subscriptions(
+                  subscription_id, user_id, plan_code, status,
+                  current_period_start, current_period_end, cancel_at_period_end,
+                  source, created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    subscription_id,
+                    user_id,
+                    plan_code,
+                    status,
+                    current_period_start,
+                    current_period_end,
+                    1 if cancel_at_period_end else 0,
+                    source,
+                    now_value,
+                    now_value,
+                ),
+            )
+        return subscription_id
+
+    def current_user_subscriptions(self, *, user_id: str) -> list[dict[str, Any]]:
+        with self.connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT subscription_id, user_id, plan_code, status,
+                       current_period_start, current_period_end,
+                       cancel_at_period_end, source, created_at, updated_at
+                FROM user_subscriptions
+                WHERE user_id = ? AND status IN ('active', 'trialing')
+                ORDER BY updated_at DESC, subscription_id DESC
+                """,
+                (user_id,),
+            ).fetchall()
+        return [dict(row) for row in rows]
 
     def create_session(self, *, session_hash: str, csrf_hash: str, expires_at: float) -> None:
         with self.connect() as conn:

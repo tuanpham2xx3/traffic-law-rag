@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+import heapq
+import itertools
 import time
 from dataclasses import dataclass, field
 from typing import Any
@@ -47,6 +49,7 @@ class QueuedRequest:
     session_hash: str
     payload: dict[str, Any]
     created_at: float
+    priority: int = 100
 
 
 class AdmissionQueue:
@@ -55,8 +58,9 @@ class AdmissionQueue:
             raise ValueError("capacity must be positive")
         self.capacity = capacity
         self.max_wait_seconds = max_wait_seconds
-        self._queue: asyncio.Queue[QueuedRequest] = asyncio.Queue(maxsize=capacity)
+        self._queue: asyncio.PriorityQueue[tuple[int, int, QueuedRequest]] = asyncio.PriorityQueue(maxsize=capacity)
         self._cancelled: set[str] = set()
+        self._sequence = itertools.count()
 
     @property
     def depth(self) -> int:
@@ -65,14 +69,17 @@ class AdmissionQueue:
     def estimated_wait_seconds(self) -> float:
         return float(self.depth)
 
+    def position_for_priority(self, priority: int) -> int:
+        return sum(1 for queued_priority, _sequence, _item in self._queue._queue if queued_priority <= priority) + 1
+
     async def admit(self, item: QueuedRequest) -> None:
         if self._queue.full() or self.estimated_wait_seconds() >= self.max_wait_seconds:
             raise QueueFull("admission queue is full")
-        self._queue.put_nowait(item)
+        self._queue.put_nowait((item.priority, next(self._sequence), item))
 
     async def next(self) -> QueuedRequest:
         while True:
-            item = await self._queue.get()
+            _priority, _sequence, item = await self._queue.get()
             if item.request_id in self._cancelled:
                 self._cancelled.discard(item.request_id)
                 self._queue.task_done()
@@ -89,9 +96,10 @@ class AdmissionQueue:
         # asyncio.Queue has no public removal API. This synchronous method runs
         # on the owning event loop, so removing from its internal deque is
         # atomic with respect to admit()/next() (neither yields mid-operation).
-        for index, item in enumerate(self._queue._queue):
+        for index, (_priority, _sequence, item) in enumerate(self._queue._queue):
             if item.request_id == request_id:
                 del self._queue._queue[index]
+                heapq.heapify(self._queue._queue)
                 self._queue.task_done()
                 self._queue._wakeup_next(self._queue._putters)
                 return

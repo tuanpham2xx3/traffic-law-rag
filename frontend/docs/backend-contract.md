@@ -260,6 +260,15 @@ status payloads, or fabricated message ids.
 - `503`: runtime/provider unavailable, fail closed with retry later message.
 - Network/SSE error: preserve conversation and allow retry.
 
+## Commercial Plans
+
+Plan/pricing display is backend-owned. The frontend should use
+`GET /v1/plans` for upgrade modal cards and `GET /v1/account/plan` for the
+authenticated user's current plan and entitlements. See
+`frontend/docs/backend-commercial-contract.md` for the BE-17A/BE-17B contract.
+`questions_per_day` and `priority_queue` are enforced by backend; FE uses
+entitlements for display and UX hints only.
+
 ## Security Boundaries
 
 - No browser API key.
