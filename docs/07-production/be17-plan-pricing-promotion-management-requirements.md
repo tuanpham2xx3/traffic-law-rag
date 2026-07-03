@@ -2,7 +2,7 @@
 
 Date: 2026-07-03
 
-Status: `BE-17A-C implemented / BE-17D-E planned`
+Status: `BE-17A-D implemented with provider disabled / BE-17E planned`
 
 Owner-facing goal: backend quản lý được gói Free/Pro, giá tiền, ưu đãi giảm
 giá, trạng thái khuyến mãi, quyền lợi theo gói, và cung cấp contract ổn định
@@ -892,12 +892,32 @@ Implementation notes:
 ### 18.4 BE-17D checklist
 
 - [ ] Pick payment provider and hosted checkout mode.
-- [ ] Add checkout session persistence.
-- [ ] Add idempotency key handling.
-- [ ] Add provider webhook verification.
-- [ ] Add subscription mutation only after verified provider success.
-- [ ] Add billing event append-only writes.
-- [ ] Add tests for timeout, duplicate webhook, and failed payment.
+- [x] Add checkout session persistence.
+- [x] Add idempotency key handling.
+- [x] Add provider webhook fail-closed skeleton.
+- [ ] Add provider webhook verification after provider selection.
+- [x] Add subscription mutation only after verified provider success.
+- [x] Add billing event append-only writes.
+- [x] Add tests for provider-disabled checkout, idempotent retry, stale promotion,
+  and fail-closed webhook.
+- [ ] Add tests for timeout, duplicate webhook, and failed payment once a provider
+  adapter exists.
+
+Implementation notes:
+
+- Provider remains disabled, so checkout returns `not_available`.
+- Checkout still persists a safe checkout intent and append-only
+  `checkout_not_available` billing event.
+- Checkout recomputes price and optional `promotion_id` at submit time; expired
+  promotions fail before checkout intent creation.
+- Duplicate checkout retries with the same idempotency key return the same
+  checkout intent and do not append duplicate billing events.
+- `idempotency_key` is optional, but duplicate requests with the same key return
+  the same `checkout_id` and do not duplicate billing events.
+- Checkout recomputes catalog price and promotion server-side; FE-submitted
+  price fields are ignored.
+- No subscription row is created or changed by checkout while provider/webhook
+  verification is absent.
 
 ### 18.5 BE-17E checklist
 
@@ -1078,9 +1098,11 @@ Production readiness should fail or alert if:
 - Checkout rejects hidden/deprecated target plan.
 - Checkout rejects already-current plan with `409 already_on_plan`.
 - Checkout returns `not_available` when provider is disabled.
-- Checkout writes billing event when provider integration is enabled.
+- Checkout writes a `checkout_not_available` billing event while provider is
+  disabled.
 - Duplicate checkout retries are idempotent.
 - Subscription changes only after verified provider success/webhook.
+- Provider webhook endpoint fails closed while provider is disabled.
 
 ### 21.6 Security tests
 

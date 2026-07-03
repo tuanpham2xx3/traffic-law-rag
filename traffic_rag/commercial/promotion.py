@@ -65,7 +65,53 @@ def validate_promotion(
     promotion = store.get_promotion_by_code(code_normalized=code)
     if promotion is None:
         return _invalid("not_found")
+    return validate_promotion_record(
+        store=store,
+        catalog=catalog,
+        user_id=request.user_id,
+        promotion=promotion,
+        target_plan_code=request.target_plan_code,
+        billing_interval=request.billing_interval,
+        now=current,
+    )
 
+
+def validate_promotion_id(
+    *,
+    store: SQLiteStore,
+    catalog: CommercialCatalog,
+    user_id: str,
+    promotion_id: str,
+    target_plan_code: str,
+    billing_interval: str = SUPPORTED_BILLING_INTERVAL,
+    now: float | None = None,
+) -> dict[str, Any]:
+    promotion = store.get_promotion_by_id(promotion_id=promotion_id)
+    if promotion is None:
+        return _invalid("not_found")
+    current = datetime.now(timezone.utc).timestamp() if now is None else float(now)
+    return validate_promotion_record(
+        store=store,
+        catalog=catalog,
+        user_id=user_id,
+        promotion=promotion,
+        target_plan_code=target_plan_code,
+        billing_interval=billing_interval,
+        now=current,
+    )
+
+
+def validate_promotion_record(
+    *,
+    store: SQLiteStore,
+    catalog: CommercialCatalog,
+    user_id: str,
+    promotion: dict[str, Any],
+    target_plan_code: str,
+    billing_interval: str = SUPPORTED_BILLING_INTERVAL,
+    now: float | None = None,
+) -> dict[str, Any]:
+    current = datetime.now(timezone.utc).timestamp() if now is None else float(now)
     status = str(promotion.get("status") or "")
     if status in {"paused", "draft", "archived"}:
         return _invalid("paused")
@@ -75,17 +121,17 @@ def validate_promotion(
     currency = promotion.get("currency")
     if currency is not None and str(currency).upper() != SUPPORTED_CURRENCY:
         return _invalid("currency_not_supported")
-    if request.target_plan_code not in set(str(item) for item in promotion.get("eligible_plan_codes") or []):
+    if target_plan_code not in set(str(item) for item in promotion.get("eligible_plan_codes") or []):
         return _invalid("not_eligible")
     intervals = set(str(item) for item in promotion.get("eligible_billing_intervals") or [SUPPORTED_BILLING_INTERVAL])
-    if request.billing_interval not in intervals:
+    if billing_interval not in intervals:
         return _invalid("not_eligible")
 
     counts = store.promotion_redemption_counts(
         promotion_id=str(promotion["promotion_id"]),
-        user_id=request.user_id,
-        target_plan_code=request.target_plan_code,
-        billing_interval=request.billing_interval,
+        user_id=user_id,
+        target_plan_code=target_plan_code,
+        billing_interval=billing_interval,
     )
     max_per_user = max(1, int(promotion.get("max_redemptions_per_user") or 1))
     if counts["user"] >= max_per_user:
@@ -96,8 +142,8 @@ def validate_promotion(
 
     try:
         price = catalog.current_public_price(
-            plan_code=request.target_plan_code,
-            billing_interval=request.billing_interval,
+            plan_code=target_plan_code,
+            billing_interval=billing_interval,
         )
     except CommercialCatalogError:
         return _invalid("plan_not_supported")

@@ -39,6 +39,7 @@ from traffic_rag.commercial import (
     PromotionValidationInput,
     load_commercial_catalog,
     validate_promotion,
+    validate_promotion_id,
 )
 from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
@@ -82,7 +83,7 @@ from traffic_rag.repositories.conversation_memory import (
 )
 from traffic_rag.runtime.source_verification import VERIFIER_VERSION
 from traffic_rag.security import ContentCipher
-from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore
+from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore, StorageError
 from traffic_rag.monitoring import (
     AlertDispatcher,
     AlertTransport,
@@ -1359,6 +1360,79 @@ def create_app(
         days = _safe_int(entitlements.get("conversations_history_days"))
         return datetime.now(timezone.utc) - timedelta(days=max(0, days))
 
+    def _checkout_price_snapshot(
+        *,
+        user_id: str,
+        target_plan_code: str,
+        billing_interval: str,
+        promotion_id: str | None,
+    ) -> tuple[dict[str, Any], str | None]:
+        try:
+            price = state.commercial_catalog.current_public_price(
+                plan_code=target_plan_code,
+                billing_interval=billing_interval,
+            )
+        except CommercialCatalogError as exc:
+            reason = str(exc)
+            if reason == "unsupported_billing_interval":
+                raise _safe_http_error(400, "unsupported_billing_interval")
+            if reason == "plan_not_supported":
+                raise _safe_http_error(404, "plan_not_supported")
+            raise _safe_http_error(503, "commercial catalog unavailable", retry_after=30)
+
+        price_before = int(price.get("amount_minor") or 0)
+        snapshot: dict[str, Any] = {
+            "price_before": {
+                "amount_minor": price_before,
+                "currency": str(price.get("currency") or ""),
+                "billing_interval": billing_interval,
+            },
+            "discount": {"amount_minor": 0},
+            "price_after": {
+                "amount_minor": price_before,
+                "currency": str(price.get("currency") or ""),
+                "billing_interval": billing_interval,
+            },
+            "promotion": None,
+        }
+        if not promotion_id:
+            return snapshot, None
+
+        result = validate_promotion_id(
+            store=state.store,
+            catalog=state.commercial_catalog,
+            user_id=user_id,
+            promotion_id=promotion_id,
+            target_plan_code=target_plan_code,
+            billing_interval=billing_interval,
+        )
+        if not result.get("valid"):
+            reason = str(result.get("reason") or "not_eligible")
+            detail = "promotion_expired" if reason == "expired" else f"promotion_{reason}"
+            raise _safe_http_error(409, detail)
+        safe_promotion_id = str(result.get("promotion_id") or promotion_id)
+        snapshot = {
+            "price_before": {
+                "amount_minor": int((result.get("price_before") or {}).get("amount_minor") or price_before),
+                "currency": str(price.get("currency") or ""),
+                "billing_interval": billing_interval,
+            },
+            "discount": {
+                "amount_minor": int((result.get("discount") or {}).get("amount_minor") or 0),
+            },
+            "price_after": {
+                "amount_minor": int((result.get("price_after") or {}).get("amount_minor") or price_before),
+                "currency": str(price.get("currency") or ""),
+                "billing_interval": billing_interval,
+            },
+            "promotion": {
+                "promotion_id": safe_promotion_id,
+                "display_label": result.get("display_label"),
+                "expires_at": result.get("expires_at"),
+            },
+        }
+        return snapshot, safe_promotion_id
+
     def _row_datetime(row: dict[str, Any], *keys: str) -> datetime | None:
         for key in keys:
             value = row.get(key)
@@ -2426,9 +2500,16 @@ def create_app(
         payload = await request.json()
         if not isinstance(payload, dict):
             raise _safe_http_error(422, "invalid checkout")
-        target_plan_code = str(payload.get("target_plan_code") or "")
-        billing_interval = str(payload.get("billing_interval") or "month")
-        if not target_plan_code:
+        target_plan_code = str(payload.get("target_plan_code") or "").strip()
+        billing_interval = str(payload.get("billing_interval") or "month").strip()
+        promotion_id = payload.get("promotion_id")
+        idempotency_key = payload.get("idempotency_key")
+        if (
+            not target_plan_code
+            or not billing_interval
+            or (promotion_id is not None and not isinstance(promotion_id, str))
+            or (idempotency_key is not None and (not isinstance(idempotency_key, str) or len(idempotency_key) > 128))
+        ):
             raise _safe_http_error(422, "invalid checkout")
         try:
             state.commercial_catalog.assert_active_target_plan(
@@ -2448,8 +2529,52 @@ def create_app(
         current_plan = str((subscriptions[0] if subscriptions else {}).get("plan_code") or "free")
         if current_plan == target_plan_code:
             raise _safe_http_error(409, "already_on_plan")
+        promotion_id_value = promotion_id.strip() if isinstance(promotion_id, str) and promotion_id.strip() else None
+        price_snapshot, applied_promotion_id = _checkout_price_snapshot(
+            user_id=principal.user_id,
+            target_plan_code=target_plan_code,
+            billing_interval=billing_interval,
+            promotion_id=promotion_id_value,
+        )
+        try:
+            checkout, created = state.store.create_checkout_intent(
+                user_id=principal.user_id,
+                target_plan_code=target_plan_code,
+                billing_interval=billing_interval,
+                promotion_id=applied_promotion_id,
+                idempotency_key=idempotency_key.strip() if isinstance(idempotency_key, str) and idempotency_key.strip() else None,
+                price_snapshot=price_snapshot,
+                provider="disabled",
+                status="not_available",
+            )
+            if created:
+                state.store.record_billing_event(
+                    event_type="checkout_not_available",
+                    user_id=principal.user_id,
+                    checkout_id=str(checkout["checkout_id"]),
+                    promotion_id=applied_promotion_id,
+                    payload={
+                        "target_plan_code": target_plan_code,
+                        "billing_interval": billing_interval,
+                        "checkout_status": "not_available",
+                        "provider": "disabled",
+                        "promotion_id": applied_promotion_id or "",
+                        "catalog_version": state.commercial_catalog.version,
+                    },
+                )
+        except StorageError:
+            raise _safe_http_error(503, "checkout unavailable", retry_after=30)
         state.commercial_counters["checkout_not_available"] += 1
-        return state.commercial_catalog.checkout_unavailable_payload()
+        return {
+            **state.commercial_catalog.checkout_unavailable_payload(),
+            "checkout_id": checkout["checkout_id"],
+            "idempotency_replayed": not created,
+        }
+
+    @app.post("/v1/billing/webhook/{provider}")
+    async def billing_provider_webhook(provider: str, request: Request) -> dict[str, Any]:
+        _require_api(request)
+        raise _safe_http_error(503, "billing_provider_unavailable", retry_after=300)
 
     @app.get("/v1/conversations")
     async def list_conversations_endpoint(

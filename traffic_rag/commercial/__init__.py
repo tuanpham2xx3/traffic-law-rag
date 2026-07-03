@@ -11,6 +11,7 @@ from traffic_rag.commercial.promotion import (
     PromotionValidationInput,
     normalize_coupon_code,
     validate_promotion,
+    validate_promotion_id,
 )
 
 __all__ = [
@@ -22,4 +23,5 @@ __all__ = [
     "load_commercial_catalog",
     "normalize_coupon_code",
     "validate_promotion",
+    "validate_promotion_id",
 ]

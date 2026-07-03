@@ -389,9 +389,135 @@ def test_checkout_boundary_validates_session_target_and_never_trusts_client_pric
     assert invalid_plan.status_code == 404
     assert response.status_code == 200
     assert response.json()["status"] == "not_available"
+    assert response.json()["checkout_id"].startswith("chk_")
     assert "price" not in response.text
     assert already.status_code == 409
     assert already.json()["detail"] == "already_on_plan"
+
+
+def test_checkout_is_idempotent_records_event_and_does_not_mutate_subscription(tmp_path: Path) -> None:
+    client, store = build_app(tmp_path)
+    store.migrate()
+    now = time.time()
+    store.create_promotion(
+        promotion_id="promo_checkout",
+        code_normalized=normalize_coupon_code("CHECK20"),
+        name="Checkout coupon",
+        display_label="Giam 20%",
+        promotion_type="percentage_off",
+        value={"percent_off": 20},
+        starts_at=now - 60,
+        ends_at=now + 3600,
+        eligible_plan_codes=["pro"],
+    )
+    with client:
+        csrf = create_session(client)
+        headers = {
+            "authorization": f"Bearer {token(USER_A)}",
+            "origin": ORIGIN,
+            "x-csrf-token": csrf,
+        }
+        first = client.post(
+            "/v1/billing/checkout",
+            headers=headers,
+            json={
+                "target_plan_code": "pro",
+                "billing_interval": "month",
+                "promotion_id": "promo_checkout",
+                "idempotency_key": "checkout-same",
+                "price_after": 1,
+            },
+        )
+        second = client.post(
+            "/v1/billing/checkout",
+            headers=headers,
+            json={
+                "target_plan_code": "pro",
+                "billing_interval": "month",
+                "promotion_id": "promo_checkout",
+                "idempotency_key": "checkout-same",
+            },
+        )
+
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert first.json()["status"] == "not_available"
+    assert first.json()["checkout_id"] == second.json()["checkout_id"]
+    assert first.json()["idempotency_replayed"] is False
+    assert second.json()["idempotency_replayed"] is True
+    assert store.current_user_subscriptions(user_id=USER_A) == []
+    with store.connect() as connection:
+        checkout = connection.execute(
+            "SELECT * FROM payment_provider_checkouts WHERE checkout_id = ?",
+            (first.json()["checkout_id"],),
+        ).fetchone()
+        event_count = connection.execute(
+            """
+            SELECT COUNT(*) AS count
+            FROM billing_events
+            WHERE checkout_id = ? AND event_type = 'checkout_not_available'
+            """,
+            (first.json()["checkout_id"],),
+        ).fetchone()["count"]
+
+    assert checkout["target_plan_code"] == "pro"
+    assert checkout["promotion_id"] == "promo_checkout"
+    assert checkout["status"] == "not_available"
+    price_snapshot = json.loads(checkout["price_snapshot_json"])
+    assert price_snapshot["price_before"]["amount_minor"] == 99000
+    assert price_snapshot["discount"]["amount_minor"] == 19800
+    assert price_snapshot["price_after"]["amount_minor"] == 79200
+    assert event_count == 1
+
+
+def test_checkout_recomputes_promotion_and_rejects_expired_selection(tmp_path: Path) -> None:
+    client, store = build_app(tmp_path)
+    store.migrate()
+    now = time.time()
+    store.create_promotion(
+        promotion_id="promo_expired_checkout",
+        code_normalized=normalize_coupon_code("OLD-CHECKOUT"),
+        name="Expired checkout coupon",
+        promotion_type="percentage_off",
+        value={"percent_off": 20},
+        starts_at=now - 3600,
+        ends_at=now - 60,
+        eligible_plan_codes=["pro"],
+    )
+    with client:
+        csrf = create_session(client)
+        response = client.post(
+            "/v1/billing/checkout",
+            headers={
+                "authorization": f"Bearer {token(USER_A)}",
+                "origin": ORIGIN,
+                "x-csrf-token": csrf,
+            },
+            json={
+                "target_plan_code": "pro",
+                "billing_interval": "month",
+                "promotion_id": "promo_expired_checkout",
+                "idempotency_key": "expired-checkout",
+            },
+        )
+
+    assert response.status_code == 409
+    assert response.json()["detail"] == "promotion_expired"
+    with store.connect() as connection:
+        checkout_count = connection.execute("SELECT COUNT(*) AS count FROM payment_provider_checkouts").fetchone()["count"]
+        event_count = connection.execute("SELECT COUNT(*) AS count FROM billing_events").fetchone()["count"]
+    assert checkout_count == 0
+    assert event_count == 0
+
+
+def test_billing_webhook_fails_closed_without_provider_and_does_not_mutate_subscription(tmp_path: Path) -> None:
+    client, store = build_app(tmp_path)
+    with client:
+        response = client.post("/v1/billing/webhook/stripe", json={"type": "checkout.session.completed"})
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == "billing_provider_unavailable"
+    assert store.current_user_subscriptions(user_id=USER_A) == []
 
 
 def test_ask_enforces_questions_per_day_from_free_plan(tmp_path: Path) -> None:

@@ -2,7 +2,7 @@
 
 Date: 2026-07-03
 
-Status: BE-17A/B plus BE-17C promotion validation
+Status: BE-17A-D with payment provider disabled
 
 The frontend must use backend commercial APIs for plan cards, pricing, current
 plan state, and entitlements. Do not hard-code product pricing, feature lists,
@@ -252,11 +252,12 @@ Allowed invalid reasons:
 Rules:
 
 - FE must not calculate discount locally.
-- FE may pass a coupon code, target plan, and billing interval only.
+- FE may pass a coupon code, target plan, and billing interval only to
+  `/v1/promotions/validate`.
 - Backend normalizes coupon code case, spaces, hyphens, and underscores.
 - Backend does not log raw coupon attempts.
-- Validation does not redeem the coupon. Checkout must still recompute the
-  promotion server-side when BE-17D provider/session work lands.
+- Validation does not redeem the coupon. Checkout recomputes the selected
+  promotion server-side before creating a checkout intent.
 
 ## Checkout Boundary
 
@@ -274,24 +275,38 @@ Request:
 ```json
 {
   "target_plan_code": "pro",
-  "billing_interval": "month"
+  "billing_interval": "month",
+  "promotion_id": "promo_gproad20",
+  "idempotency_key": "client-generated-retry-key"
 }
 ```
 
-BE-17A response:
+BE-17D provider-disabled response:
 
 ```json
 {
   "status": "not_available",
-  "message": "Tính năng thanh toán sẽ được mở sau."
+  "message": "Tính năng thanh toán sẽ được mở sau.",
+  "checkout_id": "chk_...",
+  "idempotency_replayed": false
 }
 ```
 
 Rules:
 
 - Frontend must not send or trust price fields for checkout.
+- Frontend may pass `promotion_id` returned by promotion validation; backend
+  recomputes price and promotion eligibility.
+- Use a stable `idempotency_key` when retrying the same checkout action. The
+  backend returns the same `checkout_id` for duplicate keys and sets
+  `idempotency_replayed=true`.
+- Promotion failures at checkout are fresh server decisions: `409
+  promotion_expired`, `409 promotion_not_found`, `409 promotion_not_eligible`,
+  or `409 promotion_already_redeemed`.
 - Backend validates auth, CSRF, target plan, billing interval, and current plan
   before returning `not_available`.
+- Checkout persistence does not change the user's subscription while the
+  payment provider is disabled.
 - `409 already_on_plan` means disable the target CTA or mark it as current.
 - `404 plan_not_supported` means the target plan is not purchasable.
 - `400 unsupported_billing_interval` means FE sent an unsupported interval.

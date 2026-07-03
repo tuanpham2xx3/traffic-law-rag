@@ -96,6 +96,8 @@ REQUIRED_TABLES = (
     "user_subscriptions",
     "promotions",
     "promotion_redemptions",
+    "payment_provider_checkouts",
+    "billing_events",
 )
 
 
@@ -331,6 +333,48 @@ CREATE TABLE IF NOT EXISTS promotion_redemptions (
 CREATE INDEX IF NOT EXISTS idx_promotion_redemptions_promotion
   ON promotion_redemptions(promotion_id, status, created_at);
 """),
+    (9, """
+CREATE TABLE IF NOT EXISTS payment_provider_checkouts (
+  checkout_id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  target_plan_code TEXT NOT NULL,
+  billing_interval TEXT NOT NULL,
+  promotion_id TEXT,
+  idempotency_hash TEXT,
+  provider TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('not_available','checkout_created','expired','cancelled','completed')),
+  price_snapshot_json TEXT NOT NULL,
+  created_at REAL NOT NULL,
+  updated_at REAL NOT NULL,
+  expires_at REAL NOT NULL,
+  UNIQUE(user_id, idempotency_hash)
+);
+CREATE INDEX IF NOT EXISTS idx_payment_provider_checkouts_user_created
+  ON payment_provider_checkouts(user_id, created_at);
+CREATE TABLE IF NOT EXISTS billing_events (
+  event_id TEXT PRIMARY KEY,
+  event_type TEXT NOT NULL CHECK(event_type IN (
+    'checkout_not_available',
+    'checkout_created',
+    'checkout_completed',
+    'payment_failed',
+    'promotion_redeemed',
+    'subscription_created',
+    'subscription_changed',
+    'subscription_cancelled'
+  )),
+  user_id TEXT NOT NULL,
+  checkout_id TEXT,
+  subscription_id TEXT,
+  promotion_id TEXT,
+  payload_json TEXT NOT NULL,
+  created_at REAL NOT NULL,
+  FOREIGN KEY(checkout_id) REFERENCES payment_provider_checkouts(checkout_id),
+  FOREIGN KEY(promotion_id) REFERENCES promotions(promotion_id)
+);
+CREATE INDEX IF NOT EXISTS idx_billing_events_user_created
+  ON billing_events(user_id, created_at);
+"""),
 )
 
 
@@ -546,6 +590,14 @@ class SQLiteStore:
             ).fetchone()
         return _promotion_row(row) if row else None
 
+    def get_promotion_by_id(self, *, promotion_id: str) -> dict[str, Any] | None:
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM promotions WHERE promotion_id = ?",
+                (promotion_id,),
+            ).fetchone()
+        return _promotion_row(row) if row else None
+
     def promotion_redemption_counts(
         self,
         *,
@@ -658,6 +710,121 @@ class SQLiteStore:
                 ),
             )
         return redemption_id, True
+
+    def create_checkout_intent(
+        self,
+        *,
+        user_id: str,
+        target_plan_code: str,
+        billing_interval: str,
+        price_snapshot: dict[str, Any],
+        promotion_id: str | None = None,
+        idempotency_key: str | None = None,
+        provider: str = "disabled",
+        status: str = "not_available",
+        expires_in_seconds: int = 900,
+        checkout_id: str | None = None,
+        now: float | None = None,
+    ) -> tuple[dict[str, Any], bool]:
+        if status not in {"not_available", "checkout_created", "expired", "cancelled", "completed"}:
+            raise StorageError("invalid checkout status")
+        if not target_plan_code or not billing_interval:
+            raise StorageError("invalid checkout target")
+        _assert_safe_json_payload(price_snapshot)
+        now_value = time.time() if now is None else now
+        checkout_id = checkout_id or f"chk_{uuid.uuid4().hex}"
+        idempotency_hash = sha256_text(idempotency_key) if idempotency_key else None
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            if idempotency_hash:
+                existing = conn.execute(
+                    """
+                    SELECT * FROM payment_provider_checkouts
+                    WHERE user_id = ? AND idempotency_hash = ?
+                    """,
+                    (user_id, idempotency_hash),
+                ).fetchone()
+                if existing is not None:
+                    return _checkout_row(existing), False
+            conn.execute(
+                """
+                INSERT INTO payment_provider_checkouts(
+                  checkout_id, user_id, target_plan_code, billing_interval,
+                  promotion_id, idempotency_hash, provider, status,
+                  price_snapshot_json, created_at, updated_at, expires_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    checkout_id,
+                    user_id,
+                    target_plan_code,
+                    billing_interval,
+                    promotion_id,
+                    idempotency_hash,
+                    provider,
+                    status,
+                    json.dumps(price_snapshot, ensure_ascii=False, sort_keys=True),
+                    now_value,
+                    now_value,
+                    now_value + max(1, int(expires_in_seconds)),
+                ),
+            )
+            row = conn.execute(
+                "SELECT * FROM payment_provider_checkouts WHERE checkout_id = ?",
+                (checkout_id,),
+            ).fetchone()
+        if row is None:
+            raise StorageError("checkout insert failed")
+        return _checkout_row(row), True
+
+    def record_billing_event(
+        self,
+        *,
+        event_type: str,
+        user_id: str,
+        payload: dict[str, Any],
+        checkout_id: str | None = None,
+        subscription_id: str | None = None,
+        promotion_id: str | None = None,
+        event_id: str | None = None,
+        now: float | None = None,
+    ) -> str:
+        allowed = {
+            "checkout_not_available",
+            "checkout_created",
+            "checkout_completed",
+            "payment_failed",
+            "promotion_redeemed",
+            "subscription_created",
+            "subscription_changed",
+            "subscription_cancelled",
+        }
+        if event_type not in allowed:
+            raise StorageError("invalid billing event type")
+        _assert_safe_json_payload(payload)
+        event_id = event_id or f"evt_{uuid.uuid4().hex}"
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO billing_events(
+                  event_id, event_type, user_id, checkout_id,
+                  subscription_id, promotion_id, payload_json, created_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    event_id,
+                    event_type,
+                    user_id,
+                    checkout_id,
+                    subscription_id,
+                    promotion_id,
+                    json.dumps(payload, ensure_ascii=False, sort_keys=True),
+                    time.time() if now is None else now,
+                ),
+            )
+        return event_id
 
     def create_session(self, *, session_hash: str, csrf_hash: str, expires_at: float) -> None:
         with self.connect() as conn:
@@ -1565,4 +1732,10 @@ def _promotion_row(row: sqlite3.Row) -> dict[str, Any]:
     data["eligible_plan_codes"] = json.loads(str(data.pop("eligible_plan_codes_json") or "[]"))
     data["eligible_billing_intervals"] = json.loads(str(data.pop("eligible_billing_intervals_json") or '["month"]'))
     data["eligible_user_segments"] = json.loads(str(data.pop("eligible_user_segments_json") or "[]"))
+    return data
+
+
+def _checkout_row(row: sqlite3.Row) -> dict[str, Any]:
+    data = dict(row)
+    data["price_snapshot"] = json.loads(str(data.pop("price_snapshot_json") or "{}"))
     return data
