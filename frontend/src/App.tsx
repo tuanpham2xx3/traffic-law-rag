@@ -20,8 +20,11 @@ import {
 import {
   answerTextFromPayload,
   ask,
+  createCheckout,
   createSession,
   deleteConversation,
+  loadAccountPlan,
+  loadPlanCatalog,
   hasAuthenticatedUser,
   isSessionExpired,
   loadConversationMessages,
@@ -34,9 +37,11 @@ import {
   setSupabaseAccessToken,
   submitFeedback,
   subscribeToRequest,
+  validatePromotion,
   userFacingError,
   userFacingErrorState,
 } from './lib/api'
+import type { AccountPlan, CommercialPlan, PromotionValidationResult } from './lib/api'
 import { authConfigured, currentAuthSession, onAuthSessionChange, signInWithGoogle, signOut } from './lib/auth'
 import {
   analyticsAvailable,
@@ -99,11 +104,12 @@ function createConversation(): Conversation {
 }
 
 function accountFromSession(authSession: NonNullable<Awaited<ReturnType<typeof currentAuthSession>>>): AccountSummary {
-  const metadata = authSession.user.user_metadata as Record<string, unknown>
+  const user = authSession.user as typeof authSession.user | undefined
+  const metadata = (user?.user_metadata ?? {}) as Record<string, unknown>
   const rawName =
     typeof metadata.full_name === 'string' ? metadata.full_name :
     typeof metadata.name === 'string' ? metadata.name :
-    typeof authSession.user.email === 'string' ? authSession.user.email.split('@')[0] :
+    typeof user?.email === 'string' ? user.email.split('@')[0] :
     'GptPlus'
   const name = rawName.trim() || 'GptPlus'
   const avatarUrl =
@@ -119,10 +125,24 @@ function accountFromSession(authSession: NonNullable<Awaited<ReturnType<typeof c
 
   return {
     name,
-    plan: 'Plus',
+    plan: 'Free',
     initials,
     avatarUrl,
   }
+}
+
+function planDisplayName(planCode: string | undefined, plans: CommercialPlan[]): string {
+  if (!planCode) return 'Free'
+  const plan = plans.find((item) => item.code === planCode)
+  return plan?.display_name ?? planCode.charAt(0).toUpperCase() + planCode.slice(1)
+}
+
+function includedPlanFeatures(plan: CommercialPlan): string[] {
+  const featureItems = plan.feature_items
+    ?.filter((item) => item.included)
+    .sort((left, right) => left.sort_order - right.sort_order)
+    .map((item) => item.label)
+  return featureItems?.length ? featureItems : plan.features
 }
 
 function App() {
@@ -145,6 +165,9 @@ function App() {
   const [sourcePanelResizing, setSourcePanelResizing] = useState(false)
   const [sourceDrawerOpen, setSourceDrawerOpen] = useState(false)
   const [upgradeDialogOpen, setUpgradeDialogOpen] = useState(false)
+  const [planCatalog, setPlanCatalog] = useState<CommercialPlan[]>([])
+  const [planCatalogLoadedAt, setPlanCatalogLoadedAt] = useState(0)
+  const [accountPlan, setAccountPlan] = useState<AccountPlan | null>(null)
   const [isSending, setIsSending] = useState(false)
   const [composer, setComposer] = useState('')
   const [renamingId, setRenamingId] = useState<string | null>(null)
@@ -209,7 +232,7 @@ function App() {
     if (DEV_AUTH_BYPASS) {
       setSupabaseAccessToken('dev-auth-bypass')
       setAuthenticated(true)
-      setAccount({ name: 'GptPlus', plan: 'Plus', initials: 'GP' })
+      setAccount({ name: 'GptPlus', plan: 'Free', initials: 'GP' })
       authRevisionRef.current += 1
       setAuthRevision(authRevisionRef.current)
       setAuthReady(true)
@@ -226,6 +249,67 @@ function App() {
     void currentAuthSession().then(applyAuth).catch(() => applyAuth(null))
     return onAuthSessionChange(applyAuth)
   }, [])
+
+  useEffect(() => {
+    let cancelled = false
+    void loadPlanCatalog()
+      .then((catalog) => {
+        if (cancelled) return
+        setPlanCatalog([...catalog.plans].sort((left, right) => left.sort_order - right.sort_order))
+        setPlanCatalogLoadedAt(Date.now())
+      })
+      .catch(() => {
+        if (!cancelled) setPlanCatalog([])
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!upgradeDialogOpen) return
+    if (planCatalog.length > 0 && Date.now() - planCatalogLoadedAt < 300000) return
+    let cancelled = false
+    void loadPlanCatalog()
+      .then((catalog) => {
+        if (cancelled) return
+        setPlanCatalog([...catalog.plans].sort((left, right) => left.sort_order - right.sort_order))
+        setPlanCatalogLoadedAt(Date.now())
+      })
+      .catch(() => {
+        if (!cancelled) setPlanCatalog([])
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [upgradeDialogOpen, planCatalog.length, planCatalogLoadedAt])
+
+  useEffect(() => {
+    if (!authReady) return
+    let cancelled = false
+    if (!authenticated) {
+      setAccountPlan(null)
+      return () => {
+        cancelled = true
+      }
+    }
+    void loadAccountPlan()
+      .then((plan) => {
+        if (cancelled) return
+        setAccountPlan(plan)
+        setAccount((current) =>
+          current ? { ...current, plan: planDisplayName(plan.current_plan_code, planCatalog) } : current,
+        )
+      })
+      .catch((error) => {
+        if (cancelled) return
+        const recovery = userFacingErrorState(error)
+        if (recovery.requiresSessionRecovery) setSession({ status: 'missing', message: recovery.message })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [authReady, authenticated, authRevision, planCatalog])
 
   useEffect(() => {
     if (!authReady) return
@@ -1153,7 +1237,13 @@ function App() {
             </Dialog.Portal>
           </Dialog.Root>
 
-          <UpgradePlanDialog open={upgradeDialogOpen} onOpenChange={setUpgradeDialogOpen} />
+          <UpgradePlanDialog
+            open={upgradeDialogOpen}
+            onOpenChange={setUpgradeDialogOpen}
+            plans={planCatalog}
+            accountPlan={accountPlan}
+            session={session}
+          />
         </main>
       </div>
     </Tooltip.Provider>
@@ -1163,34 +1253,76 @@ function App() {
 function UpgradePlanDialog({
   open,
   onOpenChange,
+  plans,
+  accountPlan,
+  session,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
+  plans: CommercialPlan[]
+  accountPlan: AccountPlan | null
+  session: SessionState
 }) {
-  const plans = [
-    {
-      name: 'Free',
-      price: '0đ',
-      unit: '/ tháng',
-      note: 'Tiếp tục hỏi đáp với quyền truy cập cơ bản.',
-      badge: 'Đang dùng',
-      featureTitle: 'Bao gồm',
-      features: ['Hỏi đáp giao thông đường bộ', 'Dẫn nguồn văn bản chính thức', 'Lưu lịch sử hỏi đáp cơ bản'],
-      action: 'Gói hiện tại',
-      current: true,
-    },
-    {
-      name: 'Pro',
-      price: '99.000đ',
-      unit: '/ tháng',
-      note: 'Tối ưu cho người dùng cần tra cứu thường xuyên.',
-      badge: 'Gợi ý',
-      featureTitle: 'Nâng cấp thêm',
-      features: ['Ưu tiên xử lý câu hỏi', 'Lịch sử hỏi đáp mở rộng', 'Theo dõi thay đổi văn bản mới', 'Xuất tóm tắt câu trả lời'],
-      action: 'Nâng cấp lên Pro',
-      current: false,
-    },
-  ]
+  const currentPlanCode = accountPlan?.current_plan_code ?? 'free'
+  const [couponCode, setCouponCode] = useState('')
+  const [promotionResult, setPromotionResult] = useState<PromotionValidationResult | null>(null)
+  const [pendingPlanCode, setPendingPlanCode] = useState<string | null>(null)
+  const [checkoutNotice, setCheckoutNotice] = useState('')
+  const [checkoutError, setCheckoutError] = useState('')
+  const sortedPlans = useMemo(
+    () => [...plans].sort((left, right) => left.sort_order - right.sort_order),
+    [plans],
+  )
+
+  useEffect(() => {
+    if (!open) {
+      setPromotionResult(null)
+      setPendingPlanCode(null)
+      setCheckoutNotice('')
+      setCheckoutError('')
+    }
+  }, [open])
+
+  async function startCheckout(plan: CommercialPlan) {
+    if (session.status !== 'ready') {
+      setCheckoutError('Phiên bảo mật chưa sẵn sàng. Vui lòng thử lại sau ít giây.')
+      return
+    }
+    setPendingPlanCode(plan.code)
+    setCheckoutNotice('')
+    setCheckoutError('')
+    setPromotionResult(null)
+    try {
+      let promotionId: string | undefined
+      const normalizedCoupon = couponCode.trim()
+      if (normalizedCoupon) {
+        const promotion = await validatePromotion(
+          normalizedCoupon,
+          plan.code,
+          plan.price.billing_interval,
+          session.csrfToken,
+        )
+        setPromotionResult(promotion)
+        if (!promotion.valid) {
+          setCheckoutError(`Mã ưu đãi không hợp lệ: ${promotion.reason ?? 'không áp dụng được'}.`)
+          return
+        }
+        promotionId = promotion.promotion_id
+      }
+      const checkout = await createCheckout(
+        plan.code,
+        plan.price.billing_interval,
+        session.csrfToken,
+        promotionId,
+        makeId('checkout'),
+      )
+      setCheckoutNotice(checkout.message || 'Yêu cầu nâng cấp đã được ghi nhận.')
+    } catch (error) {
+      setCheckoutError(userFacingError(error))
+    } finally {
+      setPendingPlanCode(null)
+    }
+  }
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -1209,26 +1341,56 @@ function UpgradePlanDialog({
             </Dialog.Close>
           </div>
 
+          <label className="coupon-field">
+            <span>Mã ưu đãi</span>
+            <input
+              value={couponCode}
+              onChange={(event) => setCouponCode(event.currentTarget.value)}
+              placeholder="Nhập mã nếu có"
+              autoComplete="off"
+            />
+          </label>
+          {promotionResult?.valid ? (
+            <p className="checkout-status" data-tone="success">
+              {promotionResult.display_label ?? 'Mã ưu đãi hợp lệ'}
+              {promotionResult.price_after?.display ? ` - còn ${promotionResult.price_after.display}` : ''}
+            </p>
+          ) : null}
+          {checkoutNotice ? <p className="checkout-status" data-tone="success">{checkoutNotice}</p> : null}
+          {checkoutError ? <p className="checkout-status" data-tone="error">{checkoutError}</p> : null}
+
           <div className="plan-grid">
-            {plans.map((plan) => (
-              <article key={plan.name} className="plan-card" data-featured={!plan.current}>
+            {sortedPlans.length === 0 ? (
+              <p className="checkout-status">Đang tải danh sách gói...</p>
+            ) : null}
+            {sortedPlans.map((plan) => {
+              const current = plan.code === currentPlanCode
+              const pending = pendingPlanCode === plan.code
+              const badge = current ? 'Gói hiện tại' : plan.badge_label
+              return (
+              <article key={plan.code} className="plan-card" data-featured={!current}>
                 <div className="plan-card-top">
                   <div>
-                    <span className="plan-name">{plan.name}</span>
+                    <span className="plan-name">{plan.display_name}</span>
                     <span className="plan-price">
-                      <strong>{plan.price}</strong>
-                      <small>{plan.unit}</small>
+                      <strong>{plan.price.display}</strong>
+                      <small>{plan.price.display_suffix}</small>
                     </span>
                   </div>
-                  <span className="plan-badge">{plan.badge}</span>
+                  {badge ? <span className="plan-badge">{badge}</span> : null}
                 </div>
-                <p>{plan.note}</p>
-                <button type="button" className="plan-action" disabled={plan.current}>
-                  {plan.action}
+                <p>{plan.description}</p>
+                <button
+                  type="button"
+                  className="plan-action"
+                  disabled={current || pending || session.status !== 'ready'}
+                  onClick={() => void startCheckout(plan)}
+                >
+                  {current ? 'Gói hiện tại' : pending ? 'Đang xử lý...' : `Nâng cấp lên ${plan.display_name}`}
                 </button>
-                <span className="plan-feature-title">{plan.featureTitle}</span>
+                <span className="plan-feature-title">{plan.feature_title}</span>
                 <ul>
-                  {plan.features.map((feature) => (
+                  {includedPlanFeatures(plan).map((feature) => (
                     <li key={feature}>
                       <Check size={16} />
                       <span>{feature}</span>
@@ -1236,7 +1398,8 @@ function UpgradePlanDialog({
                   ))}
                 </ul>
               </article>
-            ))}
+              )
+            })}
           </div>
         </Dialog.Content>
       </Dialog.Portal>

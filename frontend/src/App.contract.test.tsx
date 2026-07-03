@@ -5,14 +5,18 @@ import type { AnswerPayload, AskRequest, Conversation, SessionState } from './ty
 
 const apiMocks = vi.hoisted(() => ({
   ask: vi.fn(),
+  createCheckout: vi.fn(),
   createSession: vi.fn(),
   hasAuthenticatedUser: vi.fn(),
   isSessionExpired: vi.fn(),
+  loadAccountPlan: vi.fn(),
   loadConversationMessages: vi.fn(),
   loadConversations: vi.fn(),
+  loadPlanCatalog: vi.fn(),
   pollRequestStatus: vi.fn(),
   resolveCitations: vi.fn(),
   subscribeToRequest: vi.fn(),
+  validatePromotion: vi.fn(),
 }))
 
 const authMocks = vi.hoisted(() => ({
@@ -37,12 +41,15 @@ vi.mock('./lib/api', () => {
     answerTextFromPayload: (payload: AnswerPayload) => payload.answer ?? payload.clarification?.question ?? '',
     apiModeLabel: () => 'Local mock',
     ask: apiMocks.ask,
+    createCheckout: apiMocks.createCheckout,
     createSession: apiMocks.createSession,
     deleteConversation: vi.fn(),
     hasAuthenticatedUser: apiMocks.hasAuthenticatedUser,
     isSessionExpired: apiMocks.isSessionExpired,
+    loadAccountPlan: apiMocks.loadAccountPlan,
     loadConversationMessages: apiMocks.loadConversationMessages,
     loadConversations: apiMocks.loadConversations,
+    loadPlanCatalog: apiMocks.loadPlanCatalog,
     mergeCitationDetails: vi.fn((citations, details) =>
       citations.map((citation: { id: string }) => {
         const detail = details.find((item: { id: string }) => item.id === citation.id)
@@ -61,6 +68,7 @@ vi.mock('./lib/api', () => {
     setSupabaseAccessToken: vi.fn(),
     submitFeedback: vi.fn(),
     subscribeToRequest: apiMocks.subscribeToRequest,
+    validatePromotion: apiMocks.validatePromotion,
     userFacingError: (error: unknown) => (error instanceof Error ? error.message : 'Yeu cau that bai'),
     userFacingErrorState: (error: unknown) => ({
       message: error instanceof Error ? error.message : 'Yeu cau that bai',
@@ -102,8 +110,18 @@ beforeEach(() => {
   window.history.replaceState(null, '', '/')
   apiMocks.hasAuthenticatedUser.mockReturnValue(false)
   apiMocks.isSessionExpired.mockReturnValue(false)
+  apiMocks.loadAccountPlan.mockResolvedValue({
+    current_plan_code: 'free',
+    status: 'active',
+    current_period_end: null,
+    entitlements: {},
+    eligible_promotions: [],
+    catalog_version: 'plans-test',
+    price: null,
+  })
   apiMocks.loadConversationMessages.mockResolvedValue([])
   apiMocks.loadConversations.mockResolvedValue([])
+  apiMocks.loadPlanCatalog.mockResolvedValue({ currency: 'VND', plans: [] })
   authMocks.authConfigured = false
   authMocks.currentAuthSession.mockResolvedValue(null)
   Element.prototype.scrollTo = vi.fn()

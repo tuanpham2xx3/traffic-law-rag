@@ -2289,6 +2289,47 @@ h3 {
   line-height: 1.45;
 }
 
+.coupon-field {
+  display: grid;
+  gap: 7px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.coupon-field input {
+  min-height: 42px;
+  width: min(100%, 320px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 12px;
+  color: var(--text);
+  background: rgb(255 255 255 / 0.82);
+  font: inherit;
+  font-weight: 650;
+  outline: none;
+}
+
+.coupon-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 0.12);
+}
+
+.checkout-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.checkout-status[data-tone="success"] {
+  color: var(--accent-strong);
+}
+
+.checkout-status[data-tone="error"] {
+  color: var(--danger);
+}
+
 .plan-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

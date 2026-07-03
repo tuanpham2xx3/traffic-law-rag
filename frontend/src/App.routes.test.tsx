@@ -4,14 +4,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ChatMessage, Conversation, SessionState } from './types'
 
 const apiMocks = vi.hoisted(() => ({
+  createCheckout: vi.fn(),
   createSession: vi.fn(),
   deleteConversation: vi.fn(),
   hasAuthenticatedUser: vi.fn(),
+  loadAccountPlan: vi.fn(),
   loadConversationMessages: vi.fn(),
   loadConversations: vi.fn(),
+  loadPlanCatalog: vi.fn(),
   mergeCitationDetails: vi.fn(),
   resolveCitations: vi.fn(),
   setSupabaseAccessToken: vi.fn(),
+  validatePromotion: vi.fn(),
 }))
 
 const authMocks = vi.hoisted(() => ({
@@ -32,12 +36,15 @@ vi.mock('./lib/api', () => ({
   answerTextFromPayload: vi.fn(),
   apiModeLabel: () => 'Local mock',
   ask: vi.fn(),
+  createCheckout: apiMocks.createCheckout,
   createSession: apiMocks.createSession,
   deleteConversation: apiMocks.deleteConversation,
   hasAuthenticatedUser: apiMocks.hasAuthenticatedUser,
   isSessionExpired: () => false,
+  loadAccountPlan: apiMocks.loadAccountPlan,
   loadConversationMessages: apiMocks.loadConversationMessages,
   loadConversations: apiMocks.loadConversations,
+  loadPlanCatalog: apiMocks.loadPlanCatalog,
   mergeCitationDetails: apiMocks.mergeCitationDetails,
   normalizeCitations: vi.fn(),
   pollRequestStatus: vi.fn(),
@@ -46,6 +53,7 @@ vi.mock('./lib/api', () => ({
   setSupabaseAccessToken: apiMocks.setSupabaseAccessToken,
   submitFeedback: vi.fn(),
   subscribeToRequest: vi.fn(),
+  validatePromotion: apiMocks.validatePromotion,
   userFacingError: (error: unknown) => (error instanceof Error ? error.message : 'Yeu cau that bai'),
   userFacingErrorState: (error: unknown) => ({
     message: error instanceof Error ? error.message : 'Yeu cau that bai',
@@ -114,7 +122,17 @@ beforeEach(() => {
   apiMocks.createSession.mockResolvedValue(readySession)
   apiMocks.deleteConversation.mockResolvedValue(undefined)
   apiMocks.hasAuthenticatedUser.mockReturnValue(true)
+  apiMocks.loadAccountPlan.mockResolvedValue({
+    current_plan_code: 'free',
+    status: 'active',
+    current_period_end: null,
+    entitlements: {},
+    eligible_promotions: [],
+    catalog_version: 'plans-test',
+    price: null,
+  })
   apiMocks.loadConversations.mockResolvedValue([serverConversation])
+  apiMocks.loadPlanCatalog.mockResolvedValue({ currency: 'VND', plans: [] })
   apiMocks.mergeCitationDetails.mockImplementation((citations, details) =>
     citations.map((citation: { id: string }) => {
       const detail = details.find((item: { id: string }) => item.id === citation.id)

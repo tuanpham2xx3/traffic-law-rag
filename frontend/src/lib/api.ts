@@ -82,6 +82,70 @@ export type UserFacingError = {
   requiresSessionRecovery: boolean
 }
 
+export type CommercialPrice = {
+  amount_minor: number
+  currency: string
+  billing_interval: string
+  display: string
+  display_suffix?: string | null
+  tax_included?: boolean
+}
+
+export type CommercialFeatureItem = {
+  label: string
+  included: boolean
+  sort_order: number
+}
+
+export type CommercialPlan = {
+  code: string
+  display_name: string
+  description: string
+  badge_label?: string | null
+  sort_order: number
+  price: CommercialPrice
+  feature_title: string
+  features: string[]
+  feature_items?: CommercialFeatureItem[]
+}
+
+export type CommercialPlanCatalog = {
+  currency: string
+  plans: CommercialPlan[]
+  cache?: {
+    version: string
+    max_age_seconds: number
+  }
+}
+
+export type AccountPlan = {
+  current_plan_code: string
+  status: string
+  current_period_end: string | number | null
+  entitlements: Record<string, boolean | number>
+  eligible_promotions: unknown[]
+  catalog_version: string
+  price?: CommercialPrice | null
+}
+
+export type PromotionValidationResult = {
+  valid: boolean
+  promotion_id?: string
+  display_label?: string
+  price_before?: Pick<CommercialPrice, 'amount_minor' | 'display'>
+  discount?: Pick<CommercialPrice, 'amount_minor' | 'display'>
+  price_after?: Pick<CommercialPrice, 'amount_minor' | 'display'>
+  expires_at?: string | null
+  reason?: string
+}
+
+export type CheckoutResult = {
+  status: string
+  message: string
+  checkout_id: string
+  idempotency_replayed: boolean
+}
+
 let supabaseAccessToken: string | null = null
 
 /** Keep the active token in memory; auth PKCE state is tab-scoped session storage. */
@@ -96,6 +160,169 @@ export function hasAuthenticatedUser(): boolean {
 function authenticatedHeaders(extra: Record<string, string> = {}): Record<string, string> {
   if (!supabaseAccessToken) throw new ApiRequestError(401, 'authentication_required', 'Authentication required')
   return { ...extra, authorization: `Bearer ${supabaseAccessToken}` }
+}
+
+const MOCK_PLAN_CATALOG: CommercialPlanCatalog = {
+  currency: 'VND',
+  plans: [
+    {
+      code: 'free',
+      display_name: 'Free',
+      description: 'Tiep tuc hoi dap voi quyen truy cap co ban.',
+      badge_label: null,
+      sort_order: 10,
+      price: {
+        amount_minor: 0,
+        currency: 'VND',
+        billing_interval: 'month',
+        display: '0d',
+        display_suffix: '/ thang',
+        tax_included: true,
+      },
+      feature_title: 'Bao gom',
+      features: ['Hoi dap giao thong duong bo', 'Dan nguon van ban chinh thuc', 'Luu lich su hoi dap co ban'],
+      feature_items: [
+        { label: 'Hoi dap giao thong duong bo', included: true, sort_order: 10 },
+        { label: 'Dan nguon van ban chinh thuc', included: true, sort_order: 20 },
+        { label: 'Luu lich su hoi dap co ban', included: true, sort_order: 30 },
+      ],
+    },
+    {
+      code: 'pro',
+      display_name: 'Pro',
+      description: 'Toi uu cho nguoi dung can tra cuu thuong xuyen.',
+      badge_label: 'Goi y',
+      sort_order: 20,
+      price: {
+        amount_minor: 99000,
+        currency: 'VND',
+        billing_interval: 'month',
+        display: '99.000d',
+        display_suffix: '/ thang',
+        tax_included: true,
+      },
+      feature_title: 'Nang cap them',
+      features: ['Uu tien xu ly cau hoi', 'Lich su hoi dap mo rong', 'Theo doi thay doi van ban moi', 'Xuat tom tat cau tra loi'],
+      feature_items: [
+        { label: 'Uu tien xu ly cau hoi', included: true, sort_order: 10 },
+        { label: 'Lich su hoi dap mo rong', included: true, sort_order: 20 },
+        { label: 'Theo doi thay doi van ban moi', included: true, sort_order: 30 },
+        { label: 'Xuat tom tat cau tra loi', included: true, sort_order: 40 },
+      ],
+    },
+  ],
+  cache: { version: 'mock-plans', max_age_seconds: 300 },
+}
+
+export async function loadPlanCatalog(): Promise<CommercialPlanCatalog> {
+  if (MOCK_API) return MOCK_PLAN_CATALOG
+  const response = await fetch(`${API_BASE}/v1/plans`, {
+    method: 'GET',
+    credentials: 'include',
+    headers: { accept: 'application/json' },
+  })
+  if (!response.ok) {
+    throw new ApiRequestError(response.status, classifyStatus(response.status), `Plan catalog failed (${response.status})`)
+  }
+  return (await response.json()) as CommercialPlanCatalog
+}
+
+export async function loadAccountPlan(): Promise<AccountPlan> {
+  if (MOCK_API) {
+    return {
+      current_plan_code: 'free',
+      status: 'active',
+      current_period_end: null,
+      entitlements: {
+        questions_per_day: 20,
+        conversations_history_days: 7,
+        priority_queue: false,
+        export_summary: false,
+        law_update_tracking: false,
+        max_context_memories: 0,
+      },
+      eligible_promotions: [],
+      catalog_version: 'mock-plans',
+      price: MOCK_PLAN_CATALOG.plans[0].price,
+    }
+  }
+  return historyRequest<AccountPlan>('/v1/account/plan')
+}
+
+export async function validatePromotion(
+  couponCode: string,
+  targetPlanCode: string,
+  billingInterval: string,
+  csrfToken: string,
+): Promise<PromotionValidationResult> {
+  if (MOCK_API) {
+    const normalized = couponCode.trim().toUpperCase()
+    return normalized
+      ? {
+          valid: true,
+          promotion_id: 'promo_mock',
+          display_label: 'Mock discount',
+          price_before: { amount_minor: 99000, display: '99.000d' },
+          discount: { amount_minor: 19800, display: '19.800d' },
+          price_after: { amount_minor: 79200, display: '79.200d' },
+          expires_at: null,
+        }
+      : { valid: false, reason: 'not_found' }
+  }
+  const response = await fetch(`${API_BASE}/v1/promotions/validate`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: authenticatedHeaders({
+      accept: 'application/json',
+      'content-type': 'application/json',
+      'x-csrf-token': csrfToken,
+    }),
+    body: JSON.stringify({
+      coupon_code: couponCode,
+      target_plan_code: targetPlanCode,
+      billing_interval: billingInterval,
+    }),
+  })
+  if (!response.ok) {
+    throw new ApiRequestError(response.status, classifyStatus(response.status), `Promotion validation failed (${response.status})`)
+  }
+  return (await response.json()) as PromotionValidationResult
+}
+
+export async function createCheckout(
+  targetPlanCode: string,
+  billingInterval: string,
+  csrfToken: string,
+  promotionId?: string,
+  idempotencyKey?: string,
+): Promise<CheckoutResult> {
+  if (MOCK_API) {
+    return {
+      status: 'not_available',
+      message: 'Tinh nang thanh toan se duoc mo sau.',
+      checkout_id: idempotencyKey ? `mock-${idempotencyKey}` : 'mock-checkout',
+      idempotency_replayed: false,
+    }
+  }
+  const response = await fetch(`${API_BASE}/v1/billing/checkout`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: authenticatedHeaders({
+      accept: 'application/json',
+      'content-type': 'application/json',
+      'x-csrf-token': csrfToken,
+    }),
+    body: JSON.stringify({
+      target_plan_code: targetPlanCode,
+      billing_interval: billingInterval,
+      ...(promotionId ? { promotion_id: promotionId } : {}),
+      ...(idempotencyKey ? { idempotency_key: idempotencyKey } : {}),
+    }),
+  })
+  if (!response.ok) {
+    throw new ApiRequestError(response.status, classifyStatus(response.status), `Checkout failed (${response.status})`)
+  }
+  return (await response.json()) as CheckoutResult
 }
 
 export async function loadConversations(): Promise<Conversation[]> {

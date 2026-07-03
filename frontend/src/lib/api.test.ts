@@ -117,6 +117,115 @@ describe('resolveCitations', () => {
   })
 })
 
+describe('commercial APIs', () => {
+  it('loads public plan catalog without auth headers', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      currency: 'VND',
+      plans: [],
+      cache: { version: 'plans-test', max_age_seconds: 300 },
+    })))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { loadPlanCatalog } = await import('./api')
+    await expect(loadPlanCatalog()).resolves.toMatchObject({ currency: 'VND' })
+
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/plans', {
+      method: 'GET',
+      credentials: 'include',
+      headers: { accept: 'application/json' },
+    })
+  })
+
+  it('loads account plan with bearer credentials', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      current_plan_code: 'free',
+      status: 'active',
+      current_period_end: null,
+      entitlements: { questions_per_day: 20 },
+      eligible_promotions: [],
+      catalog_version: 'plans-test',
+      price: null,
+    })))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { loadAccountPlan, setSupabaseAccessToken } = await import('./api')
+    setSupabaseAccessToken('jwt-value')
+    await expect(loadAccountPlan()).resolves.toMatchObject({ current_plan_code: 'free' })
+
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/account/plan', {
+      method: 'GET',
+      credentials: 'include',
+      headers: { accept: 'application/json', authorization: 'Bearer jwt-value' },
+    })
+  })
+
+  it('validates promotions without sending client-side price fields', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      valid: true,
+      promotion_id: 'promo_gproad20',
+      display_label: 'Giam 20%',
+    })))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { setSupabaseAccessToken, validatePromotion } = await import('./api')
+    setSupabaseAccessToken('jwt-value')
+    await validatePromotion('GPROAD20', 'pro', 'month', 'csrf-value')
+
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/promotions/validate', {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'x-csrf-token': 'csrf-value',
+        authorization: 'Bearer jwt-value',
+      },
+      body: expect.any(String),
+    })
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      coupon_code: 'GPROAD20',
+      target_plan_code: 'pro',
+      billing_interval: 'month',
+    })
+  })
+
+  it('creates checkout intents without trusting price fields', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      status: 'not_available',
+      message: 'Coming soon',
+      checkout_id: 'chk_test',
+      idempotency_replayed: false,
+    })))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { createCheckout, setSupabaseAccessToken } = await import('./api')
+    setSupabaseAccessToken('jwt-value')
+    await createCheckout('pro', 'month', 'csrf-value', 'promo_gproad20', 'checkout-1')
+
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/billing/checkout', {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'x-csrf-token': 'csrf-value',
+        authorization: 'Bearer jwt-value',
+      },
+      body: expect.any(String),
+    })
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      target_plan_code: 'pro',
+      billing_interval: 'month',
+      promotion_id: 'promo_gproad20',
+      idempotency_key: 'checkout-1',
+    })
+  })
+})
+
 describe('answerTextFromPayload', () => {
   it('uses a controlled refused fallback when no answer is present', () => {
     expect(answerTextFromPayload({ status: 'refused' })).toContain('từ chối trả lời')
