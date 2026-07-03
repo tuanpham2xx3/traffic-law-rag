@@ -95,6 +95,11 @@ describe('isOpsSurface', () => {
       pathname: '/ops-preview/usage',
       opsHost: DEFAULT_OPS_HOST,
     })).toBe(true)
+    expect(isOpsSurface({
+      hostname: '127.0.0.1',
+      pathname: '/ops-preview/usage',
+      opsHost: DEFAULT_OPS_HOST,
+    })).toBe(true)
   })
 
   it('does not treat public /ops routes or similar prefixes as ops preview', () => {
@@ -106,6 +111,16 @@ describe('isOpsSurface', () => {
     expect(isOpsSurface({
       hostname: 'localhost',
       pathname: '/ops-previewing',
+      opsHost: DEFAULT_OPS_HOST,
+    })).toBe(false)
+    expect(isOpsSurface({
+      hostname: 'hoidapgiaothong.pqt69.site',
+      pathname: '/ops-preview',
+      opsHost: DEFAULT_OPS_HOST,
+    })).toBe(false)
+    expect(isOpsSurface({
+      hostname: 'traffic-rag.vercel.app',
+      pathname: '/ops-preview/usage',
       opsHost: DEFAULT_OPS_HOST,
     })).toBe(false)
   })

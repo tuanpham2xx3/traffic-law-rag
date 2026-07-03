@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   answerTextFromPayload,
-  getApiUsage,
   mergeCitationDetails,
   normalizeCitations,
   resolveCitations,
@@ -415,6 +414,8 @@ describe('session and ask API', () => {
 
 describe('ops API usage', () => {
   it('loads protected usage rows without sending provider credentials', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.resetModules()
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(JSON.stringify({
         models: [{
@@ -438,6 +439,7 @@ describe('ops API usage', () => {
       }), { status: 200 }),
     )
 
+    const { getApiUsage } = await import('./api')
     await expect(getApiUsage()).resolves.toHaveLength(1)
     expect(fetchMock).toHaveBeenCalledWith('/ops/api-usage', {
       method: 'GET',

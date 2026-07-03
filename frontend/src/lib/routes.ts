@@ -54,7 +54,7 @@ export function sourcePath(conversationId: string, citationId: string): string {
 }
 
 export function isOpsSurface(input: { hostname: string; pathname: string; opsHost: string }): boolean {
-  return input.hostname === input.opsHost || isOpsPreviewPath(input.pathname)
+  return input.hostname === input.opsHost || (isLocalPreviewHost(input.hostname) && isOpsPreviewPath(input.pathname))
 }
 
 function normalizePath(pathname: string): string {
@@ -74,6 +74,10 @@ function parsePathname(input: string): string {
 function isOpsPreviewPath(pathname: string): boolean {
   const normalized = normalizePath(pathname)
   return normalized === '/ops-preview' || normalized.startsWith('/ops-preview/')
+}
+
+function isLocalPreviewHost(hostname: string): boolean {
+  return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]'
 }
 
 function encodeSegment(segment: string): string {

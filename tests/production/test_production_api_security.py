@@ -85,6 +85,27 @@ def test_session_csrf_and_idempotent_chat_admission(tmp_path: Path) -> None:
         assert first.json()["request_id"] == second.json()["request_id"]
 
 
+def test_cors_preflight_allows_conversation_rename_patch(tmp_path: Path) -> None:
+    with _client(tmp_path) as client:
+        response = client.options(
+            "/v1/conversations/conversation-1",
+            headers={
+                "host": API_HOST,
+                "origin": f"https://{PUBLIC_HOST}",
+                "access-control-request-method": "PATCH",
+                "access-control-request-headers": "authorization,x-csrf-token,content-type",
+            },
+        )
+
+        assert response.status_code == 200
+        assert "PATCH" in response.headers["access-control-allow-methods"]
+        assert response.headers["access-control-allow-origin"] == f"https://{PUBLIC_HOST}"
+        allowed_headers = response.headers["access-control-allow-headers"].lower()
+        assert "authorization" in allowed_headers
+        assert "x-csrf-token" in allowed_headers
+        assert "content-type" in allowed_headers
+
+
 def test_ops_health_requires_access_assertion(tmp_path: Path) -> None:
     with _client(tmp_path) as client:
         denied = client.get("/ops/health", headers={"host": OPS_HOST})

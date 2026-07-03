@@ -42,3 +42,6 @@ deploy/**/production.env
 *.local.env
 !*.env.example
 !**/*.env.example
+
+# Local Playwright MCP logs and page snapshots
+**/.playwright-mcp/

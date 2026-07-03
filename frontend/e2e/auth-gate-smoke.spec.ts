@@ -5,10 +5,11 @@ const baseUrl = process.env.E2E_BASE_URL ?? 'http://localhost:5175/'
 test('configured auth prompt gates chat behind Google login', async ({ page }) => {
   await page.goto(baseUrl)
 
-  await expect(page.getByRole('button', { name: /Đăng nhập để bắt đầu/ })).toBeVisible()
-  await expect(page.getByRole('textbox', { name: /Nhập câu hỏi/ })).toHaveCount(0)
-  await expect(page.getByText(/Đăng nhập bằng Google để vào chat/)).toHaveCount(0)
+  await expect(page.locator('.home-page')).toBeVisible()
+  await expect(page.locator('.google-login-button')).toBeVisible()
+  await expect(page.locator('.workspace')).toHaveCount(0)
+  await expect(page.getByRole('textbox')).toHaveCount(0)
   await expect(page.locator('input[type="email"]')).toHaveCount(0)
   await expect(page.locator('input[type="password"]')).toHaveCount(0)
-  await expect(page.getByText(/lien ket dang nhap|magic|password|phone|anonymous/i)).toHaveCount(0)
+  await expect(page.getByText(/magic|password|phone|anonymous/i)).toHaveCount(0)
 })
