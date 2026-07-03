@@ -33,7 +33,13 @@ from traffic_rag.auth.security import (
 )
 from traffic_rag.config import ProductionConfig, load_production_config
 from traffic_rag.backup import BackupManifestError, backup_health_from_file, evaluate_backup_health
-from traffic_rag.commercial import CommercialCatalog, CommercialCatalogError, load_commercial_catalog
+from traffic_rag.commercial import (
+    CommercialCatalog,
+    CommercialCatalogError,
+    PromotionValidationInput,
+    load_commercial_catalog,
+    validate_promotion,
+)
 from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
 from traffic_rag.runtime.gemini import GeminiRuntimeError
@@ -606,6 +612,8 @@ class ProductionState:
             "plan_catalog_fetch": 0,
             "account_plan_fetch": 0,
             "checkout_not_available": 0,
+            "promotion_validate": 0,
+            "promotion_validate_invalid": 0,
         }
         self.memory_counters: dict[str, int] = {
             "selected": 0,
@@ -2341,6 +2349,65 @@ def create_app(
         _require_api(request)
         state.commercial_counters["account_plan_fetch"] += 1
         return _resolved_account_plan_for_user(principal.user_id)
+
+    @app.post("/v1/promotions/validate")
+    async def promotion_validate_endpoint(
+        request: Request,
+        principal: SupabasePrincipal = Depends(require_user_principal),
+        origin: str | None = Header(default=None),
+        x_csrf_token: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
+    ) -> dict[str, Any]:
+        _require_api(request)
+        _state_change_session(
+            origin=origin,
+            csrf_token=x_csrf_token,
+            cookie_value=session_cookie,
+        )
+        payload = await request.json()
+        allowed = {"coupon_code", "target_plan_code", "billing_interval"}
+        if not isinstance(payload, dict) or set(payload) - allowed:
+            raise _safe_http_error(422, "invalid promotion")
+        coupon_code = payload.get("coupon_code")
+        target_plan_code = payload.get("target_plan_code")
+        billing_interval = payload.get("billing_interval") or "month"
+        if (
+            not isinstance(coupon_code, str)
+            or not isinstance(target_plan_code, str)
+            or not isinstance(billing_interval, str)
+            or not coupon_code.strip()
+            or not target_plan_code.strip()
+        ):
+            raise _safe_http_error(422, "invalid promotion")
+        target_plan_code = target_plan_code.strip()
+        billing_interval = billing_interval.strip()
+        state.commercial_counters["promotion_validate"] += 1
+        try:
+            result = validate_promotion(
+                store=state.store,
+                catalog=state.commercial_catalog,
+                request=PromotionValidationInput(
+                    user_id=principal.user_id,
+                    coupon_code=coupon_code,
+                    target_plan_code=target_plan_code,
+                    billing_interval=billing_interval,
+                ),
+            )
+        except CommercialCatalogError:
+            raise _safe_http_error(503, "commercial catalog unavailable", retry_after=30)
+        if not result.get("valid"):
+            state.commercial_counters["promotion_validate_invalid"] += 1
+            with suppress(Exception):
+                state.store.record_safe_audit(
+                    event_code="promotion_validate_failed",
+                    actor_hash=sha256_text(principal.user_id),
+                    details={
+                        "promotion_result_reason": str(result.get("reason") or "not_eligible"),
+                        "target_plan_code": target_plan_code,
+                        "billing_interval": billing_interval,
+                    },
+                )
+        return result
 
     @app.post("/v1/billing/checkout")
     async def checkout_endpoint(

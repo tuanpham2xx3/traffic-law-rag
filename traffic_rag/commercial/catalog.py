@@ -111,6 +111,23 @@ class CommercialCatalog:
         if price is None:
             raise CommercialCatalogError("current_price_unavailable")
 
+    def current_public_price(
+        self,
+        *,
+        plan_code: str,
+        billing_interval: str = SUPPORTED_BILLING_INTERVAL,
+        now: datetime | None = None,
+    ) -> dict[str, Any]:
+        current = _utc_now() if now is None else _as_utc(now)
+        self.assert_active_target_plan(plan_code=plan_code, billing_interval=billing_interval)
+        plan = self.plan(plan_code)
+        if plan is None:
+            raise CommercialCatalogError("plan_not_supported")
+        price = _current_price(plan, currency=self.currency, billing_interval=billing_interval, now=current)
+        if price is None:
+            raise CommercialCatalogError("current_price_unavailable")
+        return _public_price(price)
+
     @staticmethod
     def checkout_unavailable_payload() -> dict[str, str]:
         return {

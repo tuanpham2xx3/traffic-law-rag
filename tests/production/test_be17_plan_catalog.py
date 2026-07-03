@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 from traffic_rag.api.app import create_app
 from traffic_rag.auth.security import AccessVerifier, SupabaseJWTVerifier, TurnstileVerifier, make_test_access_assertion
 from traffic_rag.commercial import CommercialCatalogError, load_commercial_catalog
+from traffic_rag.commercial.promotion import normalize_coupon_code
 from traffic_rag.config import API_HOST, OPS_HOST, PUBLIC_HOST, ProductionConfig
 from traffic_rag.repositories.chat_history import FirstMessage
 from traffic_rag.runtime import create_runtime
@@ -541,6 +542,129 @@ def test_ops_entitlement_debug_endpoint_uses_access_and_hides_raw_user_id(tmp_pa
     assert payload["entitlements"]["law_update_tracking"] is True
     assert payload["user_id_hash"]
     assert USER_A not in allowed.text
+
+
+def test_promotion_validate_applies_coupon_without_trusting_frontend_price(tmp_path: Path) -> None:
+    client, store = build_app(tmp_path)
+    store.migrate()
+    now = time.time()
+    store.create_promotion(
+        promotion_id="promo_gproad20",
+        code_normalized=normalize_coupon_code("GPRO-AD20"),
+        name="Launch coupon",
+        display_label="Giam 20%",
+        promotion_type="percentage_off",
+        value={"percent_off": 20},
+        starts_at=now - 60,
+        ends_at=now + 3600,
+        eligible_plan_codes=["pro"],
+    )
+    with client:
+        csrf = create_session(client)
+        response = client.post(
+            "/v1/promotions/validate",
+            headers={
+                "authorization": f"Bearer {token(USER_A)}",
+                "origin": ORIGIN,
+                "x-csrf-token": csrf,
+            },
+            json={
+                "coupon_code": " gpro_ad20 ",
+                "target_plan_code": "pro",
+                "billing_interval": "month",
+            },
+        )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["valid"] is True
+    assert payload["promotion_id"] == "promo_gproad20"
+    assert payload["price_before"]["amount_minor"] == 99000
+    assert payload["discount"]["amount_minor"] == 19800
+    assert payload["price_after"]["amount_minor"] == 79200
+    assert "price" not in payload
+
+
+def test_promotion_validate_returns_safe_invalid_reasons_and_logs_without_coupon(tmp_path: Path) -> None:
+    client, store = build_app(tmp_path)
+    store.migrate()
+    now = time.time()
+    store.create_promotion(
+        promotion_id="promo_paused",
+        code_normalized=normalize_coupon_code("PAUSE20"),
+        name="Paused coupon",
+        display_label="Paused",
+        promotion_type="percentage_off",
+        value={"percent_off": 20},
+        starts_at=now - 60,
+        ends_at=now + 3600,
+        eligible_plan_codes=["pro"],
+        status="paused",
+    )
+    store.create_promotion(
+        promotion_id="promo_old",
+        code_normalized=normalize_coupon_code("OLD20"),
+        name="Old coupon",
+        display_label="Old",
+        promotion_type="percentage_off",
+        value={"percent_off": 20},
+        starts_at=now - 3600,
+        ends_at=now - 60,
+        eligible_plan_codes=["pro"],
+    )
+    store.create_promotion(
+        promotion_id="promo_used",
+        code_normalized=normalize_coupon_code("USED20"),
+        name="Used coupon",
+        display_label="Used",
+        promotion_type="amount_off",
+        value={"amount_minor": 30000},
+        starts_at=now - 60,
+        ends_at=now + 3600,
+        eligible_plan_codes=["pro"],
+    )
+    store.create_promotion_redemption(
+        user_id=USER_A,
+        promotion_id="promo_used",
+        target_plan_code="pro",
+        billing_interval="month",
+    )
+    cases = [
+        ("NOPE20", "pro", "not_found"),
+        ("PAUSE20", "pro", "paused"),
+        ("OLD20", "pro", "expired"),
+        ("USED20", "pro", "already_redeemed"),
+        ("USED20", "team", "plan_not_supported"),
+    ]
+    with client:
+        csrf = create_session(client)
+        headers = {
+            "authorization": f"Bearer {token(USER_A)}",
+            "origin": ORIGIN,
+            "x-csrf-token": csrf,
+        }
+        responses = [
+            client.post(
+                "/v1/promotions/validate",
+                headers=headers,
+                json={"coupon_code": code, "target_plan_code": plan, "billing_interval": "month"},
+            )
+            for code, plan, _reason in cases
+        ]
+
+    assert [response.status_code for response in responses] == [200] * len(cases)
+    assert [response.json() for response in responses] == [
+        {"valid": False, "reason": reason}
+        for _code, _plan, reason in cases
+    ]
+    with store.connect() as connection:
+        audits = connection.execute(
+            "SELECT details_json FROM safe_audit_events WHERE event_code = 'promotion_validate_failed'"
+        ).fetchall()
+    assert len(audits) == len(cases)
+    serialized = "\n".join(row["details_json"] for row in audits)
+    assert "NOPE20" not in serialized
+    assert "PAUSE20" not in serialized
 
 
 def test_catalog_validation_rejects_missing_current_price(tmp_path: Path) -> None:

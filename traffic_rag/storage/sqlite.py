@@ -59,6 +59,7 @@ SAFE_AUDIT_EVENT_CODES = {
     "memory_compaction_degraded",
     "product_reporting_degraded",
     "product_reporting_retry_dropped",
+    "promotion_validate_failed",
 }
 SAFE_AUDIT_DETAIL_KEYS = {
     "reason",
@@ -75,6 +76,9 @@ SAFE_AUDIT_DETAIL_KEYS = {
     "retry_count",
     "conversation_id_hash",
     "message_id_hash",
+    "promotion_result_reason",
+    "target_plan_code",
+    "billing_interval",
 }
 REQUIRED_TABLES = (
     "sessions",
@@ -90,6 +94,8 @@ REQUIRED_TABLES = (
     "provider_breaker",
     "product_reporting_retry",
     "user_subscriptions",
+    "promotions",
+    "promotion_redemptions",
 )
 
 
@@ -287,6 +293,44 @@ CREATE TABLE IF NOT EXISTS user_subscriptions (
 CREATE INDEX IF NOT EXISTS idx_user_subscriptions_user_status
   ON user_subscriptions(user_id, status, updated_at);
 """),
+    (8, """
+CREATE TABLE IF NOT EXISTS promotions (
+  promotion_id TEXT PRIMARY KEY,
+  code_normalized TEXT UNIQUE,
+  name TEXT NOT NULL,
+  display_label TEXT,
+  promotion_type TEXT NOT NULL CHECK(promotion_type IN ('percentage_off','amount_off','trial_days','intro_price','coupon_code')),
+  value_json TEXT NOT NULL,
+  currency TEXT,
+  starts_at REAL NOT NULL,
+  ends_at REAL NOT NULL,
+  max_redemptions INTEGER,
+  max_redemptions_per_user INTEGER NOT NULL DEFAULT 1,
+  eligible_plan_codes_json TEXT NOT NULL,
+  eligible_billing_intervals_json TEXT NOT NULL DEFAULT '["month"]',
+  eligible_user_segments_json TEXT NOT NULL DEFAULT '[]',
+  stacking_policy TEXT NOT NULL CHECK(stacking_policy IN ('exclusive')),
+  status TEXT NOT NULL CHECK(status IN ('draft','active','paused','expired','archived')),
+  created_at REAL NOT NULL,
+  updated_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_promotions_status_window
+  ON promotions(status, starts_at, ends_at);
+CREATE TABLE IF NOT EXISTS promotion_redemptions (
+  redemption_id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  promotion_id TEXT NOT NULL,
+  target_plan_code TEXT NOT NULL,
+  billing_interval TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('reserved','redeemed','cancelled')) DEFAULT 'redeemed',
+  created_at REAL NOT NULL,
+  updated_at REAL NOT NULL,
+  UNIQUE(user_id, promotion_id, target_plan_code, billing_interval),
+  FOREIGN KEY(promotion_id) REFERENCES promotions(promotion_id)
+);
+CREATE INDEX IF NOT EXISTS idx_promotion_redemptions_promotion
+  ON promotion_redemptions(promotion_id, status, created_at);
+"""),
 )
 
 
@@ -418,6 +462,202 @@ class SQLiteStore:
                 (user_id,),
             ).fetchall()
         return [dict(row) for row in rows]
+
+    def create_promotion(
+        self,
+        *,
+        promotion_id: str,
+        name: str,
+        promotion_type: str,
+        value: dict[str, Any],
+        starts_at: float,
+        ends_at: float,
+        eligible_plan_codes: list[str],
+        eligible_billing_intervals: list[str] | None = None,
+        code_normalized: str | None = None,
+        display_label: str | None = None,
+        currency: str | None = None,
+        max_redemptions: int | None = None,
+        max_redemptions_per_user: int = 1,
+        eligible_user_segments: list[str] | None = None,
+        stacking_policy: str = "exclusive",
+        status: str = "active",
+        now: float | None = None,
+    ) -> str:
+        if status not in {"draft", "active", "paused", "expired", "archived"}:
+            raise StorageError("invalid promotion status")
+        if promotion_type not in {"percentage_off", "amount_off", "trial_days", "intro_price", "coupon_code"}:
+            raise StorageError("invalid promotion type")
+        if stacking_policy != "exclusive":
+            raise StorageError("invalid promotion stacking policy")
+        if ends_at <= starts_at:
+            raise StorageError("promotion ends_at must be after starts_at")
+        if max_redemptions is not None and max_redemptions < 0:
+            raise StorageError("invalid max_redemptions")
+        if max_redemptions_per_user < 1:
+            raise StorageError("invalid max_redemptions_per_user")
+        intervals = eligible_billing_intervals or ["month"]
+        if not eligible_plan_codes or any(not isinstance(item, str) or not item for item in eligible_plan_codes):
+            raise StorageError("invalid eligible plan codes")
+        if not intervals or any(not isinstance(item, str) or not item for item in intervals):
+            raise StorageError("invalid eligible billing intervals")
+        now_value = time.time() if now is None else now
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO promotions(
+                  promotion_id, code_normalized, name, display_label,
+                  promotion_type, value_json, currency, starts_at, ends_at,
+                  max_redemptions, max_redemptions_per_user,
+                  eligible_plan_codes_json, eligible_billing_intervals_json,
+                  eligible_user_segments_json,
+                  stacking_policy, status, created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    promotion_id,
+                    code_normalized,
+                    name,
+                    display_label,
+                    promotion_type,
+                    json.dumps(value, ensure_ascii=False, sort_keys=True),
+                    currency,
+                    starts_at,
+                    ends_at,
+                    max_redemptions,
+                    max_redemptions_per_user,
+                    json.dumps(eligible_plan_codes, ensure_ascii=False, sort_keys=True),
+                    json.dumps(intervals, ensure_ascii=False, sort_keys=True),
+                    json.dumps(eligible_user_segments or [], ensure_ascii=False, sort_keys=True),
+                    stacking_policy,
+                    status,
+                    now_value,
+                    now_value,
+                ),
+            )
+        return promotion_id
+
+    def get_promotion_by_code(self, *, code_normalized: str) -> dict[str, Any] | None:
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM promotions WHERE code_normalized = ?",
+                (code_normalized,),
+            ).fetchone()
+        return _promotion_row(row) if row else None
+
+    def promotion_redemption_counts(
+        self,
+        *,
+        promotion_id: str,
+        user_id: str,
+        target_plan_code: str,
+        billing_interval: str,
+    ) -> dict[str, int]:
+        with self.connect() as conn:
+            global_row = conn.execute(
+                """
+                SELECT COUNT(*) AS count
+                FROM promotion_redemptions
+                WHERE promotion_id = ? AND status IN ('reserved', 'redeemed')
+                """,
+                (promotion_id,),
+            ).fetchone()
+            user_row = conn.execute(
+                """
+                SELECT COUNT(*) AS count
+                FROM promotion_redemptions
+                WHERE user_id = ? AND promotion_id = ?
+                  AND target_plan_code = ? AND billing_interval = ?
+                  AND status IN ('reserved', 'redeemed')
+                """,
+                (user_id, promotion_id, target_plan_code, billing_interval),
+            ).fetchone()
+        return {
+            "global": int(global_row["count"] if global_row else 0),
+            "user": int(user_row["count"] if user_row else 0),
+        }
+
+    def create_promotion_redemption(
+        self,
+        *,
+        user_id: str,
+        promotion_id: str,
+        target_plan_code: str,
+        billing_interval: str,
+        max_redemptions: int | None = None,
+        max_redemptions_per_user: int = 1,
+        status: str = "redeemed",
+        redemption_id: str | None = None,
+        now: float | None = None,
+    ) -> tuple[str, bool]:
+        if status not in {"reserved", "redeemed"}:
+            raise StorageError("invalid promotion redemption status")
+        if max_redemptions is not None and max_redemptions < 0:
+            raise StorageError("invalid max_redemptions")
+        if max_redemptions_per_user < 1:
+            raise StorageError("invalid max_redemptions_per_user")
+        redemption_id = redemption_id or f"red_{uuid.uuid4().hex}"
+        now_value = time.time() if now is None else now
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            existing = conn.execute(
+                """
+                SELECT redemption_id
+                FROM promotion_redemptions
+                WHERE user_id = ? AND promotion_id = ?
+                  AND target_plan_code = ? AND billing_interval = ?
+                  AND status IN ('reserved', 'redeemed')
+                """,
+                (user_id, promotion_id, target_plan_code, billing_interval),
+            ).fetchone()
+            if existing is not None:
+                return str(existing["redemption_id"]), False
+
+            user_count = conn.execute(
+                """
+                SELECT COUNT(*) AS count
+                FROM promotion_redemptions
+                WHERE user_id = ? AND promotion_id = ? AND status IN ('reserved', 'redeemed')
+                """,
+                (user_id, promotion_id),
+            ).fetchone()
+            if int(user_count["count"] if user_count else 0) >= max_redemptions_per_user:
+                raise StorageError("promotion user redemption cap exceeded")
+
+            if max_redemptions is not None:
+                global_count = conn.execute(
+                    """
+                    SELECT COUNT(*) AS count
+                    FROM promotion_redemptions
+                    WHERE promotion_id = ? AND status IN ('reserved', 'redeemed')
+                    """,
+                    (promotion_id,),
+                ).fetchone()
+                if int(global_count["count"] if global_count else 0) >= max_redemptions:
+                    raise StorageError("promotion global redemption cap exceeded")
+
+            conn.execute(
+                """
+                INSERT INTO promotion_redemptions(
+                  redemption_id, user_id, promotion_id,
+                  target_plan_code, billing_interval, status,
+                  created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    redemption_id,
+                    user_id,
+                    promotion_id,
+                    target_plan_code,
+                    billing_interval,
+                    status,
+                    now_value,
+                    now_value,
+                ),
+            )
+        return redemption_id, True
 
     def create_session(self, *, session_hash: str, csrf_hash: str, expires_at: float) -> None:
         with self.connect() as conn:
@@ -1317,3 +1557,12 @@ def _safe_audit_details(details: dict[str, Any]) -> dict[str, Any]:
         else:
             safe[key] = str(value)[:128]
     return safe
+
+
+def _promotion_row(row: sqlite3.Row) -> dict[str, Any]:
+    data = dict(row)
+    data["value"] = json.loads(str(data.pop("value_json") or "{}"))
+    data["eligible_plan_codes"] = json.loads(str(data.pop("eligible_plan_codes_json") or "[]"))
+    data["eligible_billing_intervals"] = json.loads(str(data.pop("eligible_billing_intervals_json") or '["month"]'))
+    data["eligible_user_segments"] = json.loads(str(data.pop("eligible_user_segments_json") or "[]"))
+    return data

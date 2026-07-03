@@ -2,7 +2,7 @@
 
 Date: 2026-07-03
 
-Status: BE-17A plus BE-17B entitlement enforcement
+Status: BE-17A/B plus BE-17C promotion validation
 
 The frontend must use backend commercial APIs for plan cards, pricing, current
 plan state, and entitlements. Do not hard-code product pricing, feature lists,
@@ -192,8 +192,71 @@ upgrade target: Nâng cấp lên <display_name>
 checkout unavailable: show backend message/toast
 ```
 
-Do not derive discounts locally. Future promotion and checkout endpoints will
-return `price_before`, `discount`, and `price_after` from backend.
+Do not derive discounts locally. Promotion validation returns `price_before`,
+`discount`, and `price_after` from backend; checkout must recompute them again
+server-side when provider/session work lands.
+
+## Promotion Validation
+
+Endpoint:
+
+```text
+POST /v1/promotions/validate
+Authorization: Bearer <supabase-access-token>
+X-CSRF-Token: <session-csrf>
+```
+
+Request:
+
+```json
+{
+  "coupon_code": "GPROAD20",
+  "target_plan_code": "pro",
+  "billing_interval": "month"
+}
+```
+
+Valid response:
+
+```json
+{
+  "valid": true,
+  "promotion_id": "promo_gproad20",
+  "display_label": "Giam 20%",
+  "price_before": {"amount_minor": 99000, "display": "99.000d"},
+  "discount": {"amount_minor": 19800, "display": "19.800d"},
+  "price_after": {"amount_minor": 79200, "display": "79.200d"},
+  "expires_at": "2026-08-01T00:00:00Z"
+}
+```
+
+Invalid response:
+
+```json
+{
+  "valid": false,
+  "reason": "not_eligible"
+}
+```
+
+Allowed invalid reasons:
+
+- `not_found`
+- `expired`
+- `paused`
+- `not_eligible`
+- `already_redeemed`
+- `plan_not_supported`
+- `currency_not_supported`
+
+Rules:
+
+- FE must not calculate discount locally.
+- FE may pass a coupon code, target plan, and billing interval only.
+- Backend normalizes coupon code case, spaces, hyphens, and underscores.
+- Backend does not log raw coupon attempts.
+- Validation does not redeem the coupon. Checkout must still recompute the
+  promotion server-side when BE-17D provider/session work lands.
 
 ## Checkout Boundary
 

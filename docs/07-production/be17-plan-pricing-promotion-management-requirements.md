@@ -2,7 +2,7 @@
 
 Date: 2026-07-03
 
-Status: `BE-17A implemented / BE-17B partial implemented / BE-17C-E planned`
+Status: `BE-17A-C implemented / BE-17D-E planned`
 
 Owner-facing goal: backend quản lý được gói Free/Pro, giá tiền, ưu đãi giảm
 giá, trạng thái khuyến mãi, quyền lợi theo gói, và cung cấp contract ổn định
@@ -867,14 +867,27 @@ Implementation notes:
 
 ### 18.3 BE-17C checklist
 
-- [ ] Add promotion tables and migrations.
-- [ ] Add coupon normalization helper.
-- [ ] Add promotion eligibility resolver.
-- [ ] Add `POST /v1/promotions/validate`.
-- [ ] Add idempotent redemption model.
-- [ ] Add concurrency-safe max redemption enforcement.
-- [ ] Add invalid reason contract tests.
-- [ ] Add sanitized logging for invalid coupon attempts.
+- [x] Add promotion tables and migrations.
+- [x] Add coupon normalization helper.
+- [x] Add promotion eligibility resolver.
+- [x] Add `POST /v1/promotions/validate`.
+- [x] Add idempotent redemption model.
+- [x] Add concurrency-safe max redemption enforcement.
+- [x] Add invalid reason contract tests.
+- [x] Add sanitized logging for invalid coupon attempts.
+
+Implementation notes:
+
+- Coupon matching is normalized server-side and case-insensitive.
+- Validation recomputes target plan price from the commercial catalog; FE price
+  fields are rejected by the endpoint contract.
+- Invalid validation attempts write safe audit events with low-cardinality
+  reason, target plan, and billing interval only. Raw coupon attempts are not
+  logged.
+- Redemption reservation/consumption is modeled in SQLite and protected by an
+  immediate transaction plus unique idempotency key.
+- Checkout still recomputes promotions later in BE-17D before provider/session
+  creation.
 
 ### 18.4 BE-17D checklist
 

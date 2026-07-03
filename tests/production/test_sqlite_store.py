@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 
 from traffic_rag.storage import REQUIRED_TABLES, SQLiteStore
-from traffic_rag.storage.sqlite import SessionInactive
+from traffic_rag.storage.sqlite import SessionInactive, StorageError
 
 
 def test_sqlite_store_migrates_required_tables_and_wal(tmp_path):
@@ -54,7 +54,7 @@ def test_sqlite_store_migration_is_idempotent_and_idempotency_claim_is_atomic(tm
                 "SELECT version, COUNT(*) FROM schema_migrations GROUP BY version"
             )
         ]
-    assert versions == [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1)]
+    assert versions == [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1)]
 
 
 def test_revocation_blocks_new_claims_and_cancelled_status_is_terminal(tmp_path):
@@ -108,3 +108,64 @@ def test_terminal_request_status_cannot_be_reopened_or_overwritten(tmp_path):
     status = store.get_request_status("request")
     assert status["status"] == "completed"
     assert status["result"] == {"answer": "final"}
+
+
+def test_promotion_redemption_is_idempotent_and_cap_safe(tmp_path):
+    store = SQLiteStore(tmp_path / "runtime.sqlite3")
+    store.migrate()
+    store.create_promotion(
+        promotion_id="promo",
+        code_normalized="PROMO",
+        name="Promo",
+        promotion_type="amount_off",
+        value={"amount_minor": 1000},
+        starts_at=1,
+        ends_at=9999999999,
+        eligible_plan_codes=["pro"],
+    )
+
+    def same_user_redeem(_index):
+        return store.create_promotion_redemption(
+            user_id="user-a",
+            promotion_id="promo",
+            target_plan_code="pro",
+            billing_interval="month",
+            max_redemptions=10,
+            max_redemptions_per_user=1,
+        )
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        same_user_results = list(pool.map(same_user_redeem, range(2)))
+
+    assert {redemption_id for redemption_id, _created in same_user_results} == {same_user_results[0][0]}
+    assert sorted(created for _redemption_id, created in same_user_results) == [False, True]
+
+    store.create_promotion(
+        promotion_id="promo-capped",
+        code_normalized="CAP",
+        name="Capped",
+        promotion_type="amount_off",
+        value={"amount_minor": 1000},
+        starts_at=1,
+        ends_at=9999999999,
+        eligible_plan_codes=["pro"],
+    )
+
+    def capped_redeem(user_id):
+        try:
+            return store.create_promotion_redemption(
+                user_id=user_id,
+                promotion_id="promo-capped",
+                target_plan_code="pro",
+                billing_interval="month",
+                max_redemptions=1,
+                max_redemptions_per_user=1,
+            )
+        except StorageError:
+            return "cap_exceeded"
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        capped_results = list(pool.map(capped_redeem, ("user-a", "user-b")))
+
+    assert sum(1 for result in capped_results if isinstance(result, tuple) and result[1] is True) == 1
+    assert capped_results.count("cap_exceeded") == 1
