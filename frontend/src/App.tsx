@@ -275,18 +275,11 @@ function App() {
       setSupabaseAccessToken(authSession?.access_token ?? null)
       setAuthenticated(Boolean(authSession))
       setAccount(authSession ? accountFromSession(authSession) : null)
-      if (!authSession) {
-        authRevisionRef.current += 1
-        setAuthRevision(authRevisionRef.current)
-        return false
-      }
-      return true
+      return Boolean(authSession)
     } catch {
       setSupabaseAccessToken(null)
       setAuthenticated(false)
       setAccount(null)
-      authRevisionRef.current += 1
-      setAuthRevision(authRevisionRef.current)
       return false
     }
   }

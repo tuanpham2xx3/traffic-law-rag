@@ -17,6 +17,8 @@ const client = authConfigured
     })
   : null
 
+let sessionProbe: Promise<Session | null> | null = null
+
 export async function currentAuthSession(): Promise<Session | null> {
   if (!client) return null
   const { data, error } = await client.auth.getSession()
@@ -26,9 +28,10 @@ export async function currentAuthSession(): Promise<Session | null> {
 
 export async function refreshAuthSession(): Promise<Session | null> {
   if (!client) return null
-  const { data, error } = await client.auth.refreshSession()
-  if (error) throw error
-  return data.session
+  sessionProbe ??= currentAuthSession().finally(() => {
+    sessionProbe = null
+  })
+  return sessionProbe
 }
 
 export function onAuthSessionChange(callback: (session: Session | null) => void): () => void {
