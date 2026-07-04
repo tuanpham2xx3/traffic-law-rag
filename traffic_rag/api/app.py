@@ -1673,12 +1673,25 @@ def create_app(
         session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
     ):
         _require_api(request)
-        session = _state_change_session(
-            origin=origin,
-            csrf_token=x_csrf_token,
-            cookie_value=session_cookie,
-        )
         payload = await request.json()
+        issued_session_cookie: str | None = None
+
+        def _with_issued_session_cookie(api_response: JSONResponse) -> JSONResponse:
+            if issued_session_cookie:
+                api_response.set_cookie(
+                    config.session_cookie_name,
+                    issued_session_cookie,
+                    max_age=config.session_lifetime_seconds,
+                    secure=True,
+                    httponly=True,
+                    samesite="lax",
+                    path="/",
+                )
+            return api_response
+
+        def _ask_json_response(*args: Any, **kwargs: Any) -> JSONResponse:
+            return _with_issued_session_cookie(JSONResponse(*args, **kwargs))
+
         principal: SupabasePrincipal | None = None
         if config.history_enabled:
             if state.user_auth is None or state.chat_history is None or state.content_cipher is None:
@@ -1686,9 +1699,34 @@ def create_app(
             try:
                 principal = await state.user_auth.verify(authorization)
             except AuthError:
-                raise _safe_http_error(401, "authentication required")
+                principal = await _verify_user_principal_with_supabase(authorization)
+                if principal is None:
+                    raise _safe_http_error(401, "authentication required")
+            try:
+                require_exact_origin(config, origin)
+            except AuthError:
+                raise _safe_http_error(403, "forbidden")
+            try:
+                session = _session_from_cookie(session_cookie)
+            except HTTPException:
+                bundle = state.session_signer.issue(lifetime_seconds=config.session_lifetime_seconds)
+                state.store.create_session(
+                    session_hash=bundle.session_hash,
+                    csrf_hash=bundle.csrf_hash,
+                    expires_at=bundle.expires_at,
+                )
+                issued_session_cookie = bundle.cookie_value
+                session = state.store.get_session(bundle.session_hash)
+                if not session:
+                    raise _safe_http_error(503, "session unavailable")
             if any(name in payload for name in ("user_id", "model_id", "task_role")):
                 raise _safe_http_error(422, "invalid ask")
+        else:
+            session = _state_change_session(
+                origin=origin,
+                csrf_token=x_csrf_token,
+                cookie_value=session_cookie,
+            )
         message = str(payload.get("message") or payload.get("query") or "")
         raw_context = payload.get("context") or []
         if not message.strip():
@@ -1729,7 +1767,7 @@ def create_app(
                 detail = "queue full" if error_class == "queue_full" else "rate limited"
                 raise _safe_http_error(429, detail, retry_after=retry_after)
             if existing and existing["status"] == "clarification_pending":
-                return JSONResponse(existing.get("result") or {}, status_code=200)
+                return _ask_json_response(existing.get("result") or {}, status_code=200)
             snapshot = _request_snapshot(existing, include_result=False) if existing else {
                 "request_id": request_id,
                 "status": "accepted",
@@ -1739,7 +1777,7 @@ def create_app(
                     "estimated_wait_seconds": None,
                 },
             }
-            return JSONResponse(
+            return _ask_json_response(
                 {
                     **snapshot,
                     "request_id": request_id,
@@ -1819,7 +1857,7 @@ def create_app(
                         to_status="cancelled",
                         error_class="duplicate_user_idempotency",
                     )
-                    return JSONResponse(
+                    return _ask_json_response(
                         {
                             "request_id": claimed_request_id,
                             "event_url": f"/v1/requests/{claimed_request_id}/events",
@@ -1860,7 +1898,7 @@ def create_app(
                             result=result,
                             error_class="clarification_cancelled",
                         )
-                        return JSONResponse(result, status_code=200)
+                        return _ask_json_response(result, status_code=200)
                     active_record = await state.clarification_repository.get_active_pending(
                         user_id=principal.user_id,
                         conversation_id=conversation_id,
@@ -1909,7 +1947,7 @@ def create_app(
                                 result=result,
                                 error_class="clarification_cancelled",
                             )
-                            return JSONResponse(result, status_code=200)
+                            return _ask_json_response(result, status_code=200)
                         if decision.type == ClarificationDecisionType.READY:
                             pending_breaker_open, pending_breaker_retry = state.store.provider_breaker_status()
                             if pending_breaker_open:
@@ -1965,7 +2003,7 @@ def create_app(
                                 to_status="clarification_pending",
                                 result=payload_result,
                             )
-                            return JSONResponse(payload_result, status_code=200)
+                            return _ask_json_response(payload_result, status_code=200)
                         message = decision.resolved_query or message
                         active_clarification_to_complete = active_record.clarification_id
                         state.clarification_counters["intake_state_resolved"] += 1
@@ -2016,7 +2054,7 @@ def create_app(
                                 to_status="clarification_pending",
                                 result=payload_result,
                             )
-                            return JSONResponse(payload_result, status_code=200)
+                            return _ask_json_response(payload_result, status_code=200)
                         if decision.type == ClarificationDecisionType.READY and decision.resolved_query:
                             message = decision.resolved_query
                             state.clarification_counters["intake_rule_resolved"] += 1
@@ -2167,7 +2205,7 @@ def create_app(
                 )
                 state.clarification_counters["clarification_completed"] += 1
                 state.clarification_counters["resolved_query_admitted"] += 1
-        return JSONResponse(
+        return _ask_json_response(
             {
                 "request_id": request_id,
                 "event_url": f"/v1/requests/{request_id}/events",
