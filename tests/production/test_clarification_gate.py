@@ -32,6 +32,67 @@ def test_cataloged_missing_slot_returns_clarification_without_fabricating() -> N
     assert "km/h" in (decision.question or "")
 
 
+def test_helmet_penalty_does_not_trigger_speeding_clarification() -> None:
+    catalog = load_intent_catalog()
+    decision = evaluate_clarification(
+        catalog=catalog,
+        message="Xe máy không đội mũ bảo hiểm bị xử phạt thế nào?",
+        message_id=str(uuid.uuid4()),
+    )
+    assert decision.type == ClarificationDecisionType.READY
+    assert decision.intent is None
+    assert decision.reason_code == "uncataloged_pass_through"
+
+
+def test_red_light_clarification_does_not_ask_for_speed_range() -> None:
+    catalog = load_intent_catalog()
+    decision = evaluate_clarification(
+        catalog=catalog,
+        message="V\u01b0\u1ee3t \u0111\u00e8n \u0111\u1ecf b\u1ecb ph\u1ea1t bao nhi\u00eau ti\u1ec1n?",
+        message_id=str(uuid.uuid4()),
+    )
+    assert decision.type == ClarificationDecisionType.NEEDS_CLARIFICATION
+    assert decision.intent == "traffic_light_violation"
+    assert decision.missing_slot == "vehicle_type"
+
+    follow_up = evaluate_clarification(
+        catalog=catalog,
+        message="\u00d4 t\u00f4",
+        message_id=str(uuid.uuid4()),
+        pending=PendingClarification(
+            clarification_id=str(uuid.uuid4()),
+            intent=decision.intent or "",
+            current_slot=decision.missing_slot,
+            round_count=decision.round_count,
+            collected_slots=decision.slots,
+        ),
+    )
+    assert follow_up.type == ClarificationDecisionType.READY
+    assert follow_up.intent == "traffic_light_violation"
+    assert follow_up.slots == {"vehicle_type": "car"}
+    assert "excess_speed_range" not in follow_up.slots
+
+
+def test_pending_speeding_clarification_allows_unrelated_new_question() -> None:
+    catalog = load_intent_catalog()
+    pending = PendingClarification(
+        clarification_id=str(uuid.uuid4()),
+        intent="speeding_penalty",
+        current_slot="excess_speed_range",
+        round_count=1,
+        collected_slots={"vehicle_type": "motorcycle"},
+    )
+    decision = evaluate_clarification(
+        catalog=catalog,
+        message="Xe máy không đội mũ bảo hiểm bị xử phạt thế nào?",
+        message_id=str(uuid.uuid4()),
+        pending=pending,
+    )
+    assert decision.type == ClarificationDecisionType.READY
+    assert decision.intent is None
+    assert decision.reason_code == "uncataloged_pass_through"
+
+
 def test_pending_reply_merges_slot_and_builds_resolved_query() -> None:
     catalog = load_intent_catalog()
     message_id = str(uuid.uuid4())

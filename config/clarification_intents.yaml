@@ -88,3 +88,28 @@ intents:
         question: "Mức nồng độ cồn là bao nhiêu?"
         unknown_allowed: true
         type: bounded_measurement
+  traffic_light_violation:
+    description: "Traffic signal and red-light violation penalty questions where vehicle type materially changes the answer."
+    examples:
+      - "vượt đèn đỏ bị phạt bao nhiêu"
+      - "ô tô vượt đèn đỏ phạt bao nhiêu tiền"
+      - "xe máy không chấp hành đèn tín hiệu"
+      - "không chấp hành hiệu lệnh đèn tín hiệu giao thông"
+    required_slots:
+      - vehicle_type
+    slot_order:
+      - vehicle_type
+    slots:
+      vehicle_type:
+        question: "Bạn đang điều khiển loại phương tiện nào?"
+        unknown_allowed: false
+        choices:
+          - value: motorcycle
+            label: "Xe máy"
+            aliases: ["xe máy", "mô tô", "moto", "motorbike", "motorcycle"]
+          - value: car
+            label: "Ô tô"
+            aliases: ["ô tô", "oto", "xe hơi", "car"]
+          - value: other
+            label: "Phương tiện khác"
+            aliases: ["khác", "phương tiện khác"]
