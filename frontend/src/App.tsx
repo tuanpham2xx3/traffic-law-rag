@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react'
 import {
+  ApiRequestError,
   answerTextFromPayload,
   ask,
   createCheckout,
@@ -269,6 +270,15 @@ function App() {
     return onAuthSessionChange(applyAuth)
   }, [])
 
+  function clearAuthenticatedSession(): void {
+    setSupabaseAccessToken(null)
+    setAuthenticated(false)
+    setAccount(null)
+    setAccountPlan(null)
+    setConversations([])
+    setActiveId('')
+  }
+
   async function refreshAuthForServerRead(): Promise<boolean> {
     try {
       const authSession = await refreshAuthSession()
@@ -277,9 +287,7 @@ function App() {
       setAccount(authSession ? accountFromSession(authSession) : null)
       return Boolean(authSession)
     } catch {
-      setSupabaseAccessToken(null)
-      setAuthenticated(false)
-      setAccount(null)
+      clearAuthenticatedSession()
       return false
     }
   }
@@ -338,6 +346,9 @@ function App() {
       })
       .catch((error) => {
         if (cancelled) return
+        if (error instanceof ApiRequestError && error.kind === 'authentication_required') {
+          clearAuthenticatedSession()
+        }
         const recovery = userFacingErrorState(error)
         if (recovery.requiresSessionRecovery) setSession({ status: 'missing', message: recovery.message })
       })
@@ -371,6 +382,9 @@ function App() {
       })
       .catch((error) => {
         if (cancelled) return
+        if (error instanceof ApiRequestError && error.kind === 'authentication_required') {
+          clearAuthenticatedSession()
+        }
         const recovery = userFacingErrorState(error)
         setOperationError(`Chưa tải được lịch sử hội thoại: ${recovery.message}`)
         if (recovery.requiresSessionRecovery) setSession({ status: 'missing', message: recovery.message })
