@@ -50,6 +50,7 @@ from traffic_rag.intake import (
     ClarificationDecision,
     ClarificationDecisionType,
     IntentCatalog,
+    ORIGINAL_MESSAGE_SLOT,
     PendingClarification,
     evaluate_clarification,
     load_intent_catalog,
@@ -203,6 +204,18 @@ def _missing_slots_for_decision(
     if intent_config is None:
         return ()
     return tuple(slot for slot in intent_config.slot_order if slot in intent_config.required_slots and slot not in slots)
+
+def _clarification_slots_for_storage(
+    *,
+    decision_slots: dict[str, str],
+    existing_slots: dict[str, str] | None = None,
+    original_message: str | None = None,
+) -> dict[str, str]:
+    slots = dict(decision_slots)
+    original = str((existing_slots or {}).get(ORIGINAL_MESSAGE_SLOT) or original_message or "").strip()
+    if original:
+        slots[ORIGINAL_MESSAGE_SLOT] = original[:2000]
+    return slots
 
 
 def _interaction_usage_from_result(
@@ -1978,7 +1991,10 @@ def create_app(
                                 user_id=principal.user_id,
                                 conversation_id=conversation_id,
                                 clarification_id=active_record.clarification_id,
-                                slots=decision.slots,
+                                slots=_clarification_slots_for_storage(
+                                    decision_slots=decision.slots,
+                                    existing_slots=collected_slots,
+                                ),
                             ),
                             collected_slots_key_version=state.content_cipher.key_version,
                             missing_slots=missing_slots,
@@ -2033,7 +2049,10 @@ def create_app(
                                     user_id=principal.user_id,
                                     conversation_id=conversation_id,
                                     clarification_id=new_clarification_id,
-                                    slots=decision.slots,
+                                    slots=_clarification_slots_for_storage(
+                                        decision_slots=decision.slots,
+                                        original_message=message,
+                                    ),
                                 ),
                                 collected_slots_key_version=state.content_cipher.key_version,
                                 missing_slots=missing_slots,

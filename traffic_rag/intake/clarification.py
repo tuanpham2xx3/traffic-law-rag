@@ -11,6 +11,9 @@ from traffic_rag.runtime.cache import canonical_json, sha256_text
 from .intent_catalog import Choice, Intent, IntentCatalog, Slot
 
 
+ORIGINAL_MESSAGE_SLOT = "__original_message"
+
+
 class ClarificationDecisionType(StrEnum):
     READY = "ready"
     NEEDS_CLARIFICATION = "needs_clarification"
@@ -212,12 +215,18 @@ def normalize_text(value: str) -> str:
 
 
 def build_resolved_query(*, intent: Intent, slots: dict[str, str], original_message: str = "") -> str:
-    facts = "; ".join(f"{name}={value}" for name, value in sorted(slots.items()))
-    prefix = f"Original request: {original_message.strip()}\n" if original_message.strip() else ""
+    clean_slots = _public_slots(slots)
+    recovered_original = original_message.strip() or str(slots.get(ORIGINAL_MESSAGE_SLOT) or "").strip()
+    facts = "; ".join(f"{name}={value}" for name, value in sorted(clean_slots.items()))
+    prefix = f"Original request: {recovered_original}\n" if recovered_original else ""
     return (
         f"{prefix}User-provided facts: {facts}.\n"
         "Question: Under currently effective Vietnamese traffic law, what penalty or legal consequence applies to this case?"
     )
+
+
+def _public_slots(slots: dict[str, str]) -> dict[str, str]:
+    return {name: value for name, value in slots.items() if not name.startswith("__")}
 
 
 def _decision_for_intent(
@@ -231,13 +240,14 @@ def _decision_for_intent(
     max_rounds: int,
     original_message: str = "",
 ) -> ClarificationDecision:
-    missing = [slot for slot in intent.slot_order if slot in intent.required_slots and slot not in collected]
+    public_collected = _public_slots(collected)
+    missing = [slot for slot in intent.slot_order if slot in intent.required_slots and slot not in public_collected]
     if not missing or round_count > max_rounds:
         return ClarificationDecision(
             type=ClarificationDecisionType.READY,
             intent=intent.name,
             resolved_query=build_resolved_query(intent=intent, slots=collected, original_message=original_message),
-            slots=dict(collected),
+            slots=dict(public_collected),
             slot_values=slot_values,
             catalog_version=catalog.version,
             round_count=round_count,
@@ -251,7 +261,7 @@ def _decision_for_intent(
         missing_slot=current,
         question=slot.question,
         choices=tuple(ClarificationChoice(value=choice.value, label=choice.label) for choice in slot.choices),
-        slots=dict(collected),
+        slots=dict(public_collected),
         slot_values=slot_values,
         catalog_version=catalog.version,
         round_count=round_count,

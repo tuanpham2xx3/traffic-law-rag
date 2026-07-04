@@ -5,6 +5,7 @@ from .clarification import (
     ClarificationDecision,
     ClarificationDecisionType,
     ClarificationSlotValue,
+    ORIGINAL_MESSAGE_SLOT,
     PendingClarification,
     evaluate_clarification,
 )
@@ -16,6 +17,7 @@ __all__ = [
     "ClarificationDecisionType",
     "ClarificationSlotValue",
     "IntentCatalog",
+    "ORIGINAL_MESSAGE_SLOT",
     "PendingClarification",
     "evaluate_clarification",
     "load_intent_catalog",

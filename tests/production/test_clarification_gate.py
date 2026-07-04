@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from traffic_rag.config import API_HOST
 from traffic_rag.integrations.supabase import SupabaseRestClient
-from traffic_rag.intake import PendingClarification, evaluate_clarification, load_intent_catalog
+from traffic_rag.intake import ORIGINAL_MESSAGE_SLOT, PendingClarification, evaluate_clarification, load_intent_catalog
 from traffic_rag.intake.clarification import ClarificationDecisionType
 from traffic_rag.repositories.clarification import ClarificationRecord, ClarificationRepository
 from traffic_rag.security import ContentCipher
@@ -64,13 +64,17 @@ def test_red_light_clarification_does_not_ask_for_speed_range() -> None:
             intent=decision.intent or "",
             current_slot=decision.missing_slot,
             round_count=decision.round_count,
-            collected_slots=decision.slots,
+            collected_slots={
+                **decision.slots,
+                ORIGINAL_MESSAGE_SLOT: "V\u01b0\u1ee3t \u0111\u00e8n \u0111\u1ecf b\u1ecb ph\u1ea1t bao nhi\u00eau ti\u1ec1n?",
+            },
         ),
     )
     assert follow_up.type == ClarificationDecisionType.READY
     assert follow_up.intent == "traffic_light_violation"
     assert follow_up.slots == {"vehicle_type": "car"}
     assert "excess_speed_range" not in follow_up.slots
+    assert "V\u01b0\u1ee3t \u0111\u00e8n \u0111\u1ecf" in (follow_up.resolved_query or "")
 
 
 def test_pending_speeding_clarification_allows_unrelated_new_question() -> None:
@@ -304,3 +308,38 @@ def test_api_clarification_reply_admits_one_resolved_query(tmp_path) -> None:
     assert app.state.test_provider.calls
     assert "from_10_to_20" in app.state.test_provider.calls[0]["prompt"]
     assert repo.completed == [clarification_id]
+
+def test_api_red_light_reply_keeps_original_question_in_resolved_query(tmp_path) -> None:
+    repo = FakeClarificationRepository()
+    app = build_app(tmp_path, FakeHistory(), clarification_repository=repo)
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        csrf = _csrf(app, client)
+        first = client.post(
+            "/v1/ask",
+            headers=_headers(app, csrf),
+            json={
+                "idempotency_key": "clarify-red-light-1",
+                "message": "V\u01b0\u1ee3t \u0111\u00e8n \u0111\u1ecf b\u1ecb ph\u1ea1t bao nhi\u00eau ti\u1ec1n?",
+            },
+        )
+        conversation_id = first.json()["conversation_id"]
+        clarification_id = first.json()["clarification"]["clarification_id"]
+        second = client.post(
+            "/v1/ask",
+            headers=_headers(app, csrf),
+            json={
+                "conversation_id": conversation_id,
+                "idempotency_key": "clarify-red-light-2",
+                "message": "Xe m\u00e1y",
+                "clarification_id": clarification_id,
+            },
+        )
+    assert first.status_code == 200
+    assert first.json()["clarification"]["intent"] == "traffic_light_violation"
+    assert first.json()["clarification"]["slot"] == "vehicle_type"
+    assert second.status_code == 202
+    assert app.state.test_provider.calls
+    assert "V\u01b0\u1ee3t \u0111\u00e8n \u0111\u1ecf" in app.state.test_provider.calls[0]["prompt"]
+    assert "vehicle_type=motorcycle" in app.state.test_provider.calls[0]["prompt"]
+    assert repo.completed == [clarification_id]
+
