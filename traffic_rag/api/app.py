@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager, suppress
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+import httpx
 from fastapi import Cookie, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
@@ -2426,7 +2427,37 @@ def create_app(
         try:
             return await state.user_auth.verify(authorization)
         except AuthError:
-            raise _safe_http_error(401, "authentication required")
+            principal = await _verify_user_principal_with_supabase(authorization)
+            if principal is None:
+                raise _safe_http_error(401, "authentication required")
+            return principal
+
+    async def _verify_user_principal_with_supabase(authorization: str | None) -> SupabasePrincipal | None:
+        if not authorization or not authorization.startswith("Bearer "):
+            return None
+        service_role_key = os.environ.get(config.supabase_service_role_key_env, "").strip()
+        if not config.supabase_url or not service_role_key:
+            return None
+        try:
+            async with httpx.AsyncClient(timeout=config.auth_request_timeout_seconds, follow_redirects=False) as client:
+                response = await client.get(
+                    f"{config.supabase_url.rstrip('/')}/auth/v1/user",
+                    headers={
+                        "accept": "application/json",
+                        "apikey": service_role_key,
+                        "authorization": authorization,
+                    },
+                )
+            if response.status_code != 200:
+                return None
+            payload = response.json()
+            user_id = str(uuid.UUID(str(payload.get("id") or "")))
+            role = str(payload.get("role") or "authenticated")
+            if role != "authenticated":
+                return None
+            return SupabasePrincipal(user_id=user_id, role=role)
+        except Exception:
+            return None
 
     @app.get("/v1/account/plan")
     async def account_plan_endpoint(
