@@ -4,6 +4,7 @@ const authMocks = vi.hoisted(() => ({
   signInWithOAuth: vi.fn(),
   signOut: vi.fn(),
   getSession: vi.fn(),
+  refreshSession: vi.fn(),
   onAuthStateChange: vi.fn(),
   createClient: vi.fn(),
 }))
@@ -22,6 +23,7 @@ function mockSupabaseClient() {
   authMocks.signInWithOAuth.mockResolvedValue({ error: null })
   authMocks.signOut.mockResolvedValue({ error: null })
   authMocks.getSession.mockResolvedValue({ data: { session: null }, error: null })
+  authMocks.refreshSession.mockResolvedValue({ data: { session: null }, error: null })
   authMocks.onAuthStateChange.mockReturnValue({
     data: { subscription: { unsubscribe: vi.fn() } },
   })
@@ -30,6 +32,7 @@ function mockSupabaseClient() {
       signInWithOAuth: authMocks.signInWithOAuth,
       signOut: authMocks.signOut,
       getSession: authMocks.getSession,
+      refreshSession: authMocks.refreshSession,
       onAuthStateChange: authMocks.onAuthStateChange,
     },
   })

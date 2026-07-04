@@ -42,7 +42,7 @@ import {
   userFacingErrorState,
 } from './lib/api'
 import type { AccountPlan, CommercialPlan, PromotionValidationResult } from './lib/api'
-import { authConfigured, currentAuthSession, onAuthSessionChange, signInWithGoogle, signOut } from './lib/auth'
+import { authConfigured, currentAuthSession, onAuthSessionChange, refreshAuthSession, signInWithGoogle, signOut } from './lib/auth'
 import {
   analyticsAvailable,
   getAnalyticsConsent,
@@ -269,6 +269,28 @@ function App() {
     return onAuthSessionChange(applyAuth)
   }, [])
 
+  async function refreshAuthForServerRead(): Promise<boolean> {
+    try {
+      const authSession = await refreshAuthSession()
+      setSupabaseAccessToken(authSession?.access_token ?? null)
+      setAuthenticated(Boolean(authSession))
+      setAccount(authSession ? accountFromSession(authSession) : null)
+      if (!authSession) {
+        authRevisionRef.current += 1
+        setAuthRevision(authRevisionRef.current)
+        return false
+      }
+      return true
+    } catch {
+      setSupabaseAccessToken(null)
+      setAuthenticated(false)
+      setAccount(null)
+      authRevisionRef.current += 1
+      setAuthRevision(authRevisionRef.current)
+      return false
+    }
+  }
+
   useEffect(() => {
     let cancelled = false
     void loadPlanCatalog()
@@ -312,9 +334,10 @@ function App() {
         cancelled = true
       }
     }
-    void loadAccountPlan()
+    void refreshAuthForServerRead()
+      .then((ready) => (ready ? loadAccountPlan() : null))
       .then((plan) => {
-        if (cancelled) return
+        if (cancelled || !plan) return
         setAccountPlan(plan)
         setAccount((current) =>
           current ? { ...current, plan: planDisplayName(plan.current_plan_code, planCatalog) } : current,
@@ -340,7 +363,8 @@ function App() {
         cancelled = true
       }
     }
-    void loadConversations()
+    void refreshAuthForServerRead()
+      .then((ready) => (ready ? loadConversations() : []))
       .then((stored) => {
         if (cancelled) return
         if (stored.length > 0) {

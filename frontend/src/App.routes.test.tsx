@@ -21,6 +21,7 @@ const apiMocks = vi.hoisted(() => ({
 const authMocks = vi.hoisted(() => ({
   currentAuthSession: vi.fn(),
   onAuthSessionChange: vi.fn(),
+  refreshAuthSession: vi.fn(),
   signInWithGoogle: vi.fn(),
   signOut: vi.fn(),
 }))
@@ -66,6 +67,7 @@ vi.mock('./lib/auth', () => ({
   authConfigured: true,
   currentAuthSession: authMocks.currentAuthSession,
   onAuthSessionChange: authMocks.onAuthSessionChange,
+  refreshAuthSession: authMocks.refreshAuthSession,
   signInWithGoogle: authMocks.signInWithGoogle,
   signOut: authMocks.signOut,
 }))
@@ -141,6 +143,7 @@ beforeEach(() => {
   )
   apiMocks.resolveCitations.mockResolvedValue([])
   authMocks.currentAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
+  authMocks.refreshAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
   authMocks.onAuthSessionChange.mockReturnValue(() => undefined)
   authMocks.signInWithGoogle.mockResolvedValue(undefined)
   authMocks.signOut.mockResolvedValue(undefined)

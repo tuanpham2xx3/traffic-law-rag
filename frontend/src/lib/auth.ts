@@ -24,6 +24,13 @@ export async function currentAuthSession(): Promise<Session | null> {
   return data.session
 }
 
+export async function refreshAuthSession(): Promise<Session | null> {
+  if (!client) return null
+  const { data, error } = await client.auth.refreshSession()
+  if (error) throw error
+  return data.session
+}
+
 export function onAuthSessionChange(callback: (session: Session | null) => void): () => void {
   if (!client) return () => undefined
   const { data } = client.auth.onAuthStateChange((_event, session) => callback(session))

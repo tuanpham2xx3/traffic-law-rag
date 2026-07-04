@@ -722,6 +722,13 @@ export function answerTextFromPayload(payload: AnswerPayload): string {
 
 export function userFacingErrorState(error: unknown): UserFacingError {
   if (error instanceof ApiRequestError) {
+    if (error.kind === 'authentication_required') {
+      return {
+        message: 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để tải lịch sử hội thoại.',
+        preserveComposer: true,
+        requiresSessionRecovery: false,
+      }
+    }
     if (error.status === 400 || error.status === 422) {
       return {
         message: 'Nội dung chưa thể gửi. Hãy kiểm tra lại câu hỏi và thử lại.',
@@ -951,7 +958,9 @@ async function historyError(response: Response): Promise<ApiRequestError> {
   }
   const kind = response.status === 503 && detail === 'history unavailable'
     ? 'history_unavailable'
-    : classifyStatus(response.status)
+    : response.status === 401 && detail === 'authentication required'
+      ? 'authentication_required'
+      : classifyStatus(response.status)
   return new ApiRequestError(response.status, kind, `History request failed (${response.status})`)
 }
 

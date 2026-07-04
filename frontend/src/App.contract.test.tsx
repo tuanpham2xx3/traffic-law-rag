@@ -22,6 +22,7 @@ const apiMocks = vi.hoisted(() => ({
 const authMocks = vi.hoisted(() => ({
   authConfigured: false,
   currentAuthSession: vi.fn(),
+  refreshAuthSession: vi.fn(),
 }))
 
 vi.mock('./lib/api', () => {
@@ -83,6 +84,7 @@ vi.mock('./lib/auth', () => ({
     return authMocks.authConfigured
   },
   currentAuthSession: authMocks.currentAuthSession,
+  refreshAuthSession: authMocks.refreshAuthSession,
   onAuthSessionChange: vi.fn(() => () => undefined),
   signInWithGoogle: vi.fn(),
   signOut: vi.fn(),
@@ -124,6 +126,7 @@ beforeEach(() => {
   apiMocks.loadPlanCatalog.mockResolvedValue({ currency: 'VND', plans: [] })
   authMocks.authConfigured = false
   authMocks.currentAuthSession.mockResolvedValue(null)
+  authMocks.refreshAuthSession.mockResolvedValue(null)
   Element.prototype.scrollTo = vi.fn()
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
     matches: false,
@@ -193,6 +196,7 @@ describe('App backend contract boundaries', () => {
     const App = (await import('./App')).default
     authMocks.authConfigured = true
     authMocks.currentAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
+    authMocks.refreshAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
     apiMocks.hasAuthenticatedUser.mockReturnValue(true)
     apiMocks.createSession.mockResolvedValue(readySession)
     apiMocks.resolveCitations.mockRejectedValue(new Error('citation resolve unavailable'))
@@ -255,6 +259,7 @@ describe('App backend contract boundaries', () => {
     const App = (await import('./App')).default
     authMocks.authConfigured = true
     authMocks.currentAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
+    authMocks.refreshAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
     apiMocks.hasAuthenticatedUser.mockReturnValue(true)
     apiMocks.createSession.mockResolvedValue(readySession)
     apiMocks.ask.mockRejectedValue(
@@ -279,6 +284,7 @@ describe('App backend contract boundaries', () => {
     const App = (await import('./App')).default
     authMocks.authConfigured = true
     authMocks.currentAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
+    authMocks.refreshAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
     apiMocks.hasAuthenticatedUser.mockReturnValue(true)
     apiMocks.createSession.mockResolvedValue(readySession)
     apiMocks.ask.mockResolvedValue({
@@ -319,6 +325,7 @@ describe('App backend contract boundaries', () => {
     ]
     authMocks.authConfigured = true
     authMocks.currentAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
+    authMocks.refreshAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
     apiMocks.hasAuthenticatedUser.mockReturnValue(true)
     apiMocks.createSession.mockResolvedValue(readySession)
     apiMocks.loadConversations.mockResolvedValue(conversations)
