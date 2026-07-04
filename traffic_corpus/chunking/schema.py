@@ -82,8 +82,18 @@ CATALOG: dict[str, dict[str, list[str] | str]] = {
         "topics": ["road_infrastructure", "procedures"],
         "implements_laws": ["LAW-DUONGBO-2024", "LAW-TTATGTDB-2024"],
     },
+    "ND-241-2026": {
+        "doc_role": "amending_decree",
+        "topics": ["road_infrastructure", "procedures"],
+        "implements_laws": ["LAW-DUONGBO-2024", "LAW-TTATGTDB-2024"],
+    },
     "ND-168-2024": {
         "doc_role": "sanctions_administrative",
+        "topics": ["penalty_points"],
+        "implements_laws": ["LAW-TTATGTDB-2024"],
+    },
+    "ND-238-2026": {
+        "doc_role": "amending_decree",
         "topics": ["penalty_points"],
         "implements_laws": ["LAW-TTATGTDB-2024"],
     },
@@ -97,8 +107,23 @@ CATALOG: dict[str, dict[str, list[str] | str]] = {
         "topics": ["penalty_points", "license_points_recovery"],
         "implements_laws": ["LAW-TTATGTDB-2024"],
     },
+    "TT-105-2026-BCA": {
+        "doc_role": "amending_circular",
+        "topics": ["penalty_points", "license_points_recovery"],
+        "implements_laws": ["LAW-TTATGTDB-2024"],
+    },
     "TT-79-2024-BCA": {
         "doc_role": "vehicle_registration_plates",
+        "topics": ["vehicle_registration_plates"],
+        "implements_laws": ["LAW-TTATGTDB-2024"],
+    },
+    "TT-13-2025-BCA": {
+        "doc_role": "amending_circular",
+        "topics": ["vehicle_registration_plates", "penalty_points"],
+        "implements_laws": ["LAW-TTATGTDB-2024"],
+    },
+    "TT-51-2025-BCA": {
+        "doc_role": "amending_circular",
         "topics": ["vehicle_registration_plates"],
         "implements_laws": ["LAW-TTATGTDB-2024"],
     },

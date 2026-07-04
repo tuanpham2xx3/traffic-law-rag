@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from traffic_corpus.chunking.__main__ import _disambiguate_duplicate_ids
 from traffic_corpus.chunking.bm25 import build_bm25_index, search
 from traffic_corpus.chunking.lookup import build_lookup, lookup_query
 from traffic_corpus.chunking.splitter import chunk_markdown_file
@@ -133,3 +134,12 @@ def test_bm25_search_and_doc_filter_is_deterministic():
     assert first == second
     assert first
     assert all(r["doc_id"] == "TT-79-2024-BCA" for r in first)
+def test_disambiguate_split_source_duplicate_chunk_ids():
+    rows = [
+        {"chunk_id": "DOC::section::0001", "source_md": "DOC__phan1.md"},
+        {"chunk_id": "DOC::section::0001", "source_md": "DOC__phan2.md"},
+    ]
+    result = _disambiguate_duplicate_ids(rows)
+    assert result[0]["chunk_id"] == "DOC::section::0001"
+    assert result[1]["chunk_id"] == "DOC::section::0001::source_phan2"
+    assert result[1]["chunk_id_disambiguated_from"] == "DOC::section::0001"

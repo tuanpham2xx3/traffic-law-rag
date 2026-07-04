@@ -21,6 +21,15 @@ RE_CLAUSE = re.compile(r"^(\d+)[\.\)]\s+")
 RE_POINT = re.compile(r"^([a-zđ])\)\s+", re.I)
 RE_TABLE_CAPTION = re.compile(r"^\*\*((?:Bảng|Phụ lục|Biểu|Hình)\s+[^*]+)\*\*", re.I)
 
+# OCR fallback can strip or distort Vietnamese diacritics in newly published
+# scanned PDFs. Keep the legacy patterns above for stable existing chunks, then
+# widen heading recognition for ASCII/OCR variants.
+RE_CHAPTER = re.compile(r"^(?:#\s+)?(?:Chương|Phần|ChÆ°Æ¡ng|Pháº§n|Chuong|Phan)\s+(.+)$", re.I)
+RE_SECTION = re.compile(r"^(?:###\s+)?(?:Mục|Má»¥c|Muc)\s+(\d+)\b(.*)$", re.I)
+RE_ARTICLE = re.compile(r"^(?:##\s+|[_\-\s]*)((?:Äiá»u|Điều|Dieu|Diéu|DIEU)\s+(\d+)[\.,]\s+.+)$", re.I)
+
+RE_ARTICLE_NO = re.compile(r"(?:Điều|Dieu|Diéu|DIEU|Äiá»u|Ã„ÂiÃ¡Â»Âu)\s+(\d+)", re.I)
+
 ARTICLE_WORD_LIMIT = 900
 CLAUSE_WORD_LIMIT = 500
 PARAGRAPH_WORD_LIMIT = 350
@@ -234,9 +243,14 @@ def chunk_markdown_file(path: Path, *, repo_root: Path | None = None) -> tuple[l
         if article_match:
             if current is not None:
                 segments.append(current)
+            article_heading = article_match.group(1).strip()
+            article_no_match = RE_ARTICLE_NO.search(article_heading)
+            if article_no_match is None:
+                preamble.append(block)
+                continue
             current = ArticleSegment(
-                article_heading=article_match.group(1).strip(),
-                article_no=article_match.group(2),
+                article_heading=article_heading,
+                article_no=article_no_match.group(1),
                 chapter=chapter,
                 section=section,
                 blocks=[block],

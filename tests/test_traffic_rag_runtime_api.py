@@ -28,7 +28,11 @@ class StubRetriever:
                 "doc_id": "doc-1",
                 "title": "Doc 1",
                 "text": "Context",
-                "validity": {"effective_date": "2025-01-01", "status_hint": "in_force"},
+                "validity": {
+                    "effective_date": "2025-01-01",
+                    "effective_date_verified": True,
+                    "status_hint": "in_force",
+                },
             }
         ]
         self._chunks_by_id = {"chunk-1": self._chunks[0]}
@@ -163,6 +167,18 @@ def test_runtime_temporal_answer_requires_validity_metadata(tmp_path):
     assert result["ok"] is False
     assert result["error"]["class"] == "source_verification_failed"
     assert "missing_validity_metadata" in result["meta"]["source_verification"]["issue_codes"]
+
+
+def test_runtime_temporal_answer_rejects_unverified_date(tmp_path):
+    retriever = StubRetriever()
+    retriever._chunks[0]["validity"]["effective_date_verified"] = False
+    provider = MockGeminiProvider(responses=[{"answer": "Van ban con hieu luc.", "citations": ["chunk-1"]}])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "req-unverified", "query": "Van ban nay con hieu luc khong?"})
+
+    assert result["ok"] is False
+    assert result["error"]["class"] == "source_verification_failed"
 
 
 def test_runtime_cache_misses_after_corpus_fingerprint_switch(tmp_path):

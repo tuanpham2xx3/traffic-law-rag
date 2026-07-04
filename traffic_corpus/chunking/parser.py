@@ -62,6 +62,15 @@ def body_blocks(body: str) -> list[str]:
             flush_current()
             current = [line.rstrip()]
             continue
+        if re.match(
+            r"^[\"“”']?\s*(?:Đii?ều|Điều|Dieu|Diéu|DIEU)\s+\d+[\.,]\s+",
+            stripped,
+            re.I,
+        ) or re.match(r"^(?:Chuong|Phan)\s+\S+", stripped, re.I):
+            flush_table()
+            flush_current()
+            blocks.append(line.rstrip())
+            continue
         starts_table_context = stripped.startswith("**") and any(
             marker in stripped for marker in ("Bảng", "Phụ lục", "Biểu", "Hình")
         )

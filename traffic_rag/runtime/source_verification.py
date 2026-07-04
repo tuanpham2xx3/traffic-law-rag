@@ -17,6 +17,7 @@ REFUSAL_HINTS = (
 )
 VALIDITY_FIELDS = {
     "effective_date",
+    "effective_date_verified",
     "expiry_date",
     "transition_until",
     "validity_note",
@@ -24,6 +25,7 @@ VALIDITY_FIELDS = {
     "replaces",
     "repeals",
     "amends",
+    "amended_by",
 }
 
 
@@ -146,6 +148,15 @@ def validity_metadata_present(chunk: dict[str, Any] | None) -> bool:
     return any(validity.get(field) not in (None, "", [], {}) for field in VALIDITY_FIELDS)
 
 
+def effective_date_verified(chunk: dict[str, Any] | None) -> bool:
+    if not chunk:
+        return False
+    validity = chunk.get("validity") or {}
+    if validity.get("status_hint") == "in_force_as_amended_corpus_incomplete":
+        return False
+    return bool(validity.get("effective_date")) and validity.get("effective_date_verified") is True
+
+
 def _needs_validity(case: dict[str, Any]) -> bool:
     reasoning = str(case.get("reasoning_type") or "")
     domain = str(case.get("domain") or "")
@@ -220,7 +231,7 @@ def verify_sources(
         supported = _fact_supported(fact_text, answer, support_ids, context_ids) and citation_status == "valid"
         validity_status = "not_applicable"
         if needs_validity:
-            missing_validity = [chunk_id for chunk_id in support_ids if not validity_metadata_present(context_by_id.get(chunk_id))]
+            missing_validity = [chunk_id for chunk_id in support_ids if not effective_date_verified(context_by_id.get(chunk_id))]
             validity_status = "verified" if not missing_validity else "missing_metadata"
             if missing_validity:
                 issues.append(

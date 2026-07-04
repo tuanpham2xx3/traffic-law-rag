@@ -21,7 +21,7 @@ class _ReadyRuntime:
         return {"ok": True, "answer": "ok", "citations": []}
 
 
-def _write_corpus(tmp_path, *, corrupt_manifest: bool = False):
+def _write_corpus(tmp_path, *, corrupt_manifest: bool = False, first_text: str | None = None):
     corpus = tmp_path / "corpus"
     corpus.mkdir()
     chunks = [
@@ -47,6 +47,8 @@ def _write_corpus(tmp_path, *, corrupt_manifest: bool = False):
             "content_hash": "sha256:test-content-2",
         },
     ]
+    if first_text is not None:
+        chunks[0]["text"] = first_text
     (corpus / "corpus_v1_chunks.jsonl").write_text(
         "\n".join(json.dumps(row, ensure_ascii=False) for row in chunks) + "\n",
         encoding="utf-8",
@@ -122,6 +124,25 @@ def test_citation_api_rejects_malformed_ids(tmp_path):
 def test_citation_api_fails_closed_when_manifest_checksum_is_invalid(tmp_path):
     citation_id = "LAW-TTATGTDB-2024::dieu_6::khoan_5::diem_d::0001"
     with _client(_write_corpus(tmp_path, corrupt_manifest=True), tmp_path) as client:
+        response = client.get(f"/v1/citations/{citation_id}", headers={"host": API_HOST})
+
+    assert response.status_code == 503
+
+
+def test_citation_api_allows_multiline_legal_text(tmp_path):
+    citation_id = "LAW-TTATGTDB-2024::dieu_6::khoan_5::diem_d::0001"
+    corpus = _write_corpus(tmp_path, first_text="Dong mot.\nDong hai.")
+    with _client(corpus, tmp_path) as client:
+        response = client.get(f"/v1/citations/{citation_id}", headers={"host": API_HOST})
+
+    assert response.status_code == 200
+    assert response.json()["text"] == "Dong mot.\nDong hai."
+
+
+def test_citation_api_still_rejects_real_local_path_leakage(tmp_path):
+    citation_id = "LAW-TTATGTDB-2024::dieu_6::khoan_5::diem_d::0001"
+    corpus = _write_corpus(tmp_path, first_text=r"Leaked C:\secret\keys.env")
+    with _client(corpus, tmp_path) as client:
         response = client.get(f"/v1/citations/{citation_id}", headers={"host": API_HOST})
 
     assert response.status_code == 503

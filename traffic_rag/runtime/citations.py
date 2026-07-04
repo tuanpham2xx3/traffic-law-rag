@@ -12,7 +12,11 @@ from traffic_rag.corpus_release import CorpusReleaseError, validate_release
 
 
 _SAFE_CITATION_ID_RE = re.compile(r"^[A-Za-z0-9_.:=-]+$")
-_LOCAL_PATH_MARKERS = ("source_md", "data/laws", "\\", "/home/", "C:\\")
+_LOCAL_PATH_RE = re.compile(
+    r"(?:^|[\s\"'])"
+    r"(?:[A-Za-z]:\\|\\\\[^\\\s]+\\|/(?:home|root|mnt)/|data/laws/)",
+    re.IGNORECASE,
+)
 
 
 class CitationResolutionError(RuntimeError):
@@ -152,6 +156,13 @@ def _detail_from_chunk(
     article_path = _safe_dict(chunk.get("article_path"))
     heading_chain = _safe_string_list(chunk.get("heading_chain"))
     text = _safe_text(chunk.get("text") or chunk.get("enriched_text") or "")
+    validity = _safe_dict(chunk.get("validity"))
+    if "effective_date" in chunk:
+        effective_date = chunk.get("effective_date")
+    elif "effective_date" in validity:
+        effective_date = validity.get("effective_date")
+    else:
+        effective_date = chunk.get("effective_from") or chunk.get("valid_from")
     detail = CitationDetail(
         id=citation_id,
         doc_id=_safe_text(chunk.get("doc_id") or ""),
@@ -161,19 +172,27 @@ def _detail_from_chunk(
         article_path=article_path,
         heading_chain=heading_chain,
         text=text,
-        effective_date=_optional_text(
-            chunk.get("effective_date")
-            or chunk.get("effective_from")
-            or chunk.get("valid_from")
-        ),
+        effective_date=_optional_text(effective_date),
         content_hash=_safe_text(chunk.get("content_hash") or ""),
         corpus_version=corpus_version,
         corpus_fingerprint=corpus_fingerprint,
     )
-    payload = json.dumps(detail.as_dict(), ensure_ascii=False)
-    if any(marker in payload for marker in _LOCAL_PATH_MARKERS):
+    if _contains_local_path(detail.as_dict()):
         raise CitationResolutionError(f"unsafe citation payload for {citation_id}")
     return detail
+
+
+def _contains_local_path(value: Any) -> bool:
+    if isinstance(value, str):
+        return bool(_LOCAL_PATH_RE.search(value))
+    if isinstance(value, dict):
+        return any(
+            _contains_local_path(key) or _contains_local_path(item)
+            for key, item in value.items()
+        )
+    if isinstance(value, (list, tuple)):
+        return any(_contains_local_path(item) for item in value)
+    return False
 
 
 def _safe_dict(value: Any) -> dict[str, Any]:

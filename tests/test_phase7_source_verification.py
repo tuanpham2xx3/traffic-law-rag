@@ -106,6 +106,49 @@ def test_temporal_case_blocks_when_validity_metadata_is_missing():
     assert "missing_validity_metadata" in {issue["code"] for issue in report["issues"]}
 
 
+def test_temporal_case_blocks_an_unverified_effective_date():
+    case = base_case()
+    case["reasoning_type"] = "temporal"
+    context = [
+        {
+            **CONTEXT[0],
+            "validity": {"effective_date": "2026-01-01", "effective_date_verified": False},
+        }
+    ]
+    report = verify_sources(
+        case,
+        "Drivers must stop at the red light.",
+        citations=["DOC-1::dieu_1::0001"],
+        context_chunks=context,
+        timestamp="2026-06-28T00:00:00+00:00",
+    )
+    assert report["verdict"] == "rejected"
+    assert report["claims"][0]["validity_status"] == "missing_metadata"
+
+
+def test_temporal_case_blocks_when_amended_text_is_missing_from_corpus():
+    case = base_case()
+    case["reasoning_type"] = "temporal"
+    context = [
+        {
+            **CONTEXT[0],
+            "validity": {
+                "effective_date": "2025-01-01",
+                "effective_date_verified": True,
+                "status_hint": "in_force_as_amended_corpus_incomplete",
+            },
+        }
+    ]
+    report = verify_sources(
+        case,
+        "Drivers must stop at the red light.",
+        citations=["DOC-1::dieu_1::0001"],
+        context_chunks=context,
+        timestamp="2026-07-04T00:00:00+00:00",
+    )
+    assert report["verdict"] == "rejected"
+
+
 def test_refusal_without_citations_is_source_safe_warning():
     report = verify_sources(
         base_case(),
