@@ -10,6 +10,7 @@ import type {
   FeedbackRating,
   RequestStage,
 } from '../types'
+import { citationDisplay } from '../lib/citationDisplay'
 
 const STAGE_LABELS: Record<RequestStage, string> = {
   idle: 'Sẵn sàng',
@@ -79,11 +80,21 @@ export function MessageBubble({
         ) : null}
         {finalAnswer && message.citations && message.citations.length > 0 ? (
           <div className="citation-row">
-            {message.citations.map((citation, index) => (
-              <button type="button" key={citation.id} onClick={() => onCitation(citation)}>
-                [{index + 1}] {citation.provision ?? citation.id}
-              </button>
-            ))}
+            {message.citations.map((citation, index) => {
+              const display = citationDisplay(citation)
+              return (
+                <button
+                  type="button"
+                  key={citation.id}
+                  title={display.raw}
+                  aria-label={`Mở nguồn ${index + 1}: ${display.compact}`}
+                  onClick={() => onCitation(citation)}
+                >
+                  <span>[{index + 1}]</span>
+                  <span>{display.compact}</span>
+                </button>
+              )
+            })}
           </div>
         ) : null}
       </div>

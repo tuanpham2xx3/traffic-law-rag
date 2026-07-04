@@ -10,8 +10,12 @@ import type {
   RequestStage,
   SessionState,
 } from '../types'
+import { displayTextFromCitationId } from './citationDisplay'
 
 const API_BASE = import.meta.env.VITE_TRAFFIC_RAG_API_BASE?.replace(/\/$/, '') ?? ''
+const OPS_BASE =
+  import.meta.env.VITE_TRAFFIC_RAG_OPS_BASE?.replace(/\/$/, '') ||
+  (import.meta.env.VITE_TRAFFIC_RAG_OPS_HOST ? `https://${import.meta.env.VITE_TRAFFIC_RAG_OPS_HOST}` : '')
 const MOCK_API =
   import.meta.env.VITE_TRAFFIC_RAG_MOCK === 'true' ||
   (import.meta.env.VITE_TRAFFIC_RAG_MOCK !== 'false' && !API_BASE)
@@ -369,7 +373,7 @@ export async function deleteConversation(conversationId: string, csrfToken: stri
 }
 
 export async function getApiUsage(): Promise<ApiUsageStatus[]> {
-  const response = await fetch('/ops/api-usage', {
+  const response = await fetch(resolveOpsUrl('/ops/api-usage'), {
     method: 'GET',
     credentials: 'include',
     headers: { accept: 'application/json' },
@@ -437,7 +441,7 @@ export async function createSession(turnstileToken?: string): Promise<SessionSta
   }
 }
 
-export async function ask(session: Extract<SessionState, { status: 'ready' }>, request: AskRequest): Promise<AskAccepted> {
+export async function ask(session: Extract<SessionState, { status: 'ready' }> | undefined, request: AskRequest): Promise<AskAccepted> {
   if (MOCK_API) {
     const mockKind = request.clarificationAction
       ? 'clarified'
@@ -450,11 +454,12 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }>, r
       conversationId: request.conversationId ?? `mock-conversation-${request.idempotencyKey}`,
     }
   }
-  const body: Record<string, string | undefined> = {
+  const body: Record<string, unknown> = {
     conversation_id: request.conversationId,
     idempotency_key: request.idempotencyKey,
     message: request.message,
   }
+  if (request.clientTags?.length) body.client_tags = request.clientTags
   if (request.clarificationId) body.clarification_id = request.clarificationId
   if (request.clarificationAction) body.clarification_action = request.clarificationAction
 
@@ -463,7 +468,7 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }>, r
     credentials: 'include',
     headers: {
       'content-type': 'application/json',
-      'x-csrf-token': session.csrfToken,
+      ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
       ...(supabaseAccessToken ? { authorization: `Bearer ${supabaseAccessToken}` } : {}),
     },
     body: JSON.stringify(body),
@@ -623,13 +628,16 @@ export async function resolveCitations(citationIds: string[]): Promise<Citation[
   const uniqueIds = [...new Set(citationIds.map((id) => id.trim()).filter(Boolean))]
   if (uniqueIds.length === 0) return []
   if (MOCK_API) {
-    return uniqueIds.map((id, index) => ({
-      id,
-      title: `Nguồn ${index + 1}`,
-      provision: id,
-      verifierStatus: 'mock',
-      sourceUnavailable: true,
-    }))
+    return uniqueIds.map((id, index) => {
+      const display = displayTextFromCitationId(id)
+      return {
+        id,
+        title: display?.title ?? `Nguồn ${index + 1}`,
+        provision: display?.provision ?? id,
+        verifierStatus: 'mock',
+        sourceUnavailable: true,
+      }
+    })
   }
   const response = await fetch(`${API_BASE}/v1/citations/resolve`, {
     method: 'POST',
@@ -652,20 +660,24 @@ export function normalizeCitations(payload: AnswerPayload): Citation[] {
   const raw = payload.citations ?? []
   return raw.map((item, index) => {
     if (typeof item === 'string') {
+      const display = displayTextFromCitationId(item)
       return {
         id: item,
-        title: `Nguồn ${index + 1}`,
-        provision: item,
-        verifierStatus: payload.source_verdict ?? 'verified',
+        title: display?.title ?? `Nguồn ${index + 1}`,
+        provision: display?.provision ?? item,
+        verifierStatus: payload.source_verdict,
       }
     }
+    const display = displayTextFromCitationId(item.id)
     return {
       id: item.id,
       docId: item.docId ?? field<string>(item, 'doc_id'),
-      title: item.title ?? `Nguồn ${index + 1}`,
-      provision: item.provision,
+      title: item.title ?? display?.title ?? `Nguồn ${index + 1}`,
+      provision: item.provision ?? display?.provision,
       effectiveDate: item.effectiveDate ?? field<string>(item, 'effective_date'),
-      verifierStatus: item.verifierStatus ?? field<string>(item, 'verifier_status') ?? payload.source_verdict ?? 'verified',
+      effectiveDateVerified:
+        item.effectiveDateVerified ?? field<boolean>(item, 'effective_date_verified'),
+      verifierStatus: item.verifierStatus ?? field<string>(item, 'verifier_status') ?? payload.source_verdict,
       excerpt: item.excerpt,
       officialSymbol: item.officialSymbol ?? field<string>(item, 'official_symbol'),
       articlePath: item.articlePath ?? field<Record<string, string | null>>(item, 'article_path'),
@@ -732,6 +744,13 @@ export function userFacingErrorState(error: unknown): UserFacingError {
       }
     }
     if (error.status === 503) {
+      if (error.kind === 'history_unavailable') {
+        return {
+          message: 'Lịch sử hội thoại chưa được bật trong môi trường này. Bạn vẫn có thể bắt đầu đoạn chat mới.',
+          preserveComposer: true,
+          requiresSessionRecovery: false,
+        }
+      }
       return {
         message: 'Hệ thống tạm thời chưa thể trả lời an toàn. Câu hỏi của bạn vẫn được giữ để thử lại sau.',
         preserveComposer: true,
@@ -833,6 +852,12 @@ function resolveApiUrl(pathOrUrl: string): string {
   return `${API_BASE}${pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`}`
 }
 
+function resolveOpsUrl(pathOrUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl
+  const path = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`
+  return OPS_BASE ? `${OPS_BASE}${path}` : path
+}
+
 function field<T>(item: Citation, key: string): T | undefined {
   return (item as unknown as Record<string, T | undefined>)[key]
 }
@@ -840,6 +865,11 @@ function field<T>(item: Citation, key: string): T | undefined {
 function stringField(item: Record<string, unknown>, key: string): string | undefined {
   const value = item[key]
   return typeof value === 'string' ? value : undefined
+}
+
+function booleanField(item: Record<string, unknown>, key: string): boolean | undefined {
+  const value = item[key]
+  return typeof value === 'boolean' ? value : undefined
 }
 
 function stringArrayField(item: Record<string, unknown>, key: string): string[] | undefined {
@@ -859,12 +889,14 @@ function articlePathField(item: Record<string, unknown>, key: string): Record<st
 
 function mapCitationDetail(item: Record<string, unknown>): Citation {
   const id = stringField(item, 'id') ?? ''
+  const display = displayTextFromCitationId(id)
   return {
     id,
     docId: stringField(item, 'doc_id'),
-    title: stringField(item, 'title'),
-    provision: stringField(item, 'provision'),
+    title: stringField(item, 'title') ?? display?.title,
+    provision: stringField(item, 'provision') ?? display?.provision,
     effectiveDate: stringField(item, 'effective_date'),
+    effectiveDateVerified: booleanField(item, 'effective_date_verified'),
     verifierStatus: stringField(item, 'verifier_status'),
     officialSymbol: stringField(item, 'official_symbol'),
     articlePath: articlePathField(item, 'article_path'),
@@ -904,11 +936,23 @@ async function historyRequest<T>(path: string, init: RequestInit = {}): Promise<
     ...init,
     headers: init.headers ?? authenticatedHeaders({ accept: 'application/json' }),
   })
-  if (!response.ok) {
-    throw new ApiRequestError(response.status, classifyStatus(response.status), `History request failed (${response.status})`)
-  }
+  if (!response.ok) throw await historyError(response)
   if (response.status === 204) return undefined as T
   return (await response.json()) as T
+}
+
+async function historyError(response: Response): Promise<ApiRequestError> {
+  let detail = ''
+  try {
+    const payload = (await response.clone().json()) as { detail?: unknown }
+    detail = typeof payload.detail === 'string' ? payload.detail : ''
+  } catch {
+    // Some intermediaries can return HTML or an empty body; keep the status-based fallback.
+  }
+  const kind = response.status === 503 && detail === 'history unavailable'
+    ? 'history_unavailable'
+    : classifyStatus(response.status)
+  return new ApiRequestError(response.status, kind, `History request failed (${response.status})`)
 }
 
 function timestamp(value: string | number): number {

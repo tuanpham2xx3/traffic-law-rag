@@ -76,6 +76,18 @@ const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
 const DEV_AUTH_BYPASS =
   import.meta.env.MODE === 'development' && import.meta.env.VITE_DEV_AUTH_BYPASS === 'true'
 const TERMINAL_STAGES = new Set<RequestStage>(['completed', 'refused', 'failed', 'expired', 'cancelled', 'rejected'])
+const QUICK_TAGS = [
+  { value: 'driver_points', label: 'Điểm lái xe' },
+  { value: 'motorbike', label: 'Xe máy' },
+  { value: 'car', label: 'Ô tô' },
+  { value: 'payment', label: 'Nộp phạt' },
+  { value: 'fine', label: 'Mức phạt' },
+  { value: 'vehicle_docs', label: 'Giấy tờ xe' },
+  { value: 'inspection', label: 'Đăng kiểm' },
+  { value: 'alcohol', label: 'Nồng độ cồn' },
+  { value: 'speeding', label: 'Tốc độ' },
+  { value: 'red_light', label: 'Đèn đỏ' },
+] as const
 
 type TurnstileApi = {
   render: (
@@ -178,6 +190,7 @@ function App() {
   const [composer, setComposer] = useState('')
   const [renamingId, setRenamingId] = useState<string | null>(null)
   const [operationError, setOperationError] = useState('')
+  const [selectedTags, setSelectedTags] = useState<string[]>([])
   const [analyticsConsent, setAnalyticsConsentState] = useState(() => getAnalyticsConsent())
   const activeRequestCleanup = useRef<(() => void) | null>(null)
   const activeRequestTarget = useRef<{ conversationId: string; messageId: string } | null>(null)
@@ -626,8 +639,10 @@ function App() {
     clarification?: { id: string; action: ClarificationAction; sourceMessageId?: string },
   ) {
     const message = text.trim()
-    if (!message || !active || session.status !== 'ready' || requestInFlight.current) return
-    if (isSessionExpired(session)) {
+    const authenticatedAsk = hasAuthenticatedUser()
+    const readySession = !authenticatedAsk && session.status === 'ready' ? session : undefined
+    if (!message || !active || (!authenticatedAsk && !readySession) || requestInFlight.current) return
+    if (!authenticatedAsk && readySession && isSessionExpired(readySession)) {
       setComposer(message)
       setSession({
         status: 'missing',
@@ -675,10 +690,11 @@ function App() {
 
     let admittedConversationId: string | null = null
     try {
-      const accepted = await ask(session, {
+      const accepted = await ask(readySession, {
         conversationId: conversationIdForAsk(active.id),
         idempotencyKey: userMessage.id,
         message,
+        clientTags: selectedTags,
         clarificationId: clarification?.id,
         clarificationAction: clarification?.action,
       })
@@ -742,7 +758,7 @@ function App() {
         failAssistant(admittedConversationId, assistantMessage.id, recovery.message)
         return
       }
-      if (recovery.preserveComposer) setComposer(message)
+      setComposer(message)
       updateConversation(active.id, (conversation) => ({
         ...conversation,
         title: active.title,
@@ -956,7 +972,15 @@ function App() {
     })
   }
 
-  const ready = session.status === 'ready'
+  function toggleTag(tag: string) {
+    setSelectedTags((current) =>
+      current.includes(tag)
+        ? current.filter((item) => item !== tag)
+        : [...current, tag],
+    )
+  }
+
+  const ready = authenticated || session.status === 'ready'
   const canSend = ready && composer.trim().length > 0 && !isSending
   const showChatRoute = route.surface === 'chat'
   const sourceAvailable = sourceCitations.length > 0
@@ -1139,21 +1163,23 @@ function App() {
 
           {operationError ? <div className="operation-error" role="alert">{operationError}</div> : null}
 
-          <section
-            className="session-band"
-            data-visible={session.status !== 'ready'}
-            data-status={session.status}
-            aria-live="polite"
-          >
-            <SessionStatus session={session} onRetry={refreshSession} />
-            <TurnstileChallenge
-              session={session}
-              onToken={(token) => {
-                setSession({ status: 'checking' })
-                void createSession(token).then(setSession)
-              }}
-            />
-          </section>
+          {!authenticated ? (
+            <section
+              className="session-band"
+              data-visible={session.status !== 'ready'}
+              data-status={session.status}
+              aria-live="polite"
+            >
+              <SessionStatus session={session} onRetry={refreshSession} />
+              <TurnstileChallenge
+                session={session}
+                onToken={(token) => {
+                  setSession({ status: 'checking' })
+                  void createSession(token).then(setSession)
+                }}
+              />
+            </section>
+          ) : null}
 
           <div
             className="chat-grid"
@@ -1187,6 +1213,24 @@ function App() {
 
               {showChatRoute ? (
                 <>
+                  <div className="quick-tags" aria-label="Ngữ cảnh câu hỏi">
+                    <span>Ngữ cảnh:</span>
+                    {QUICK_TAGS.map((tag) => (
+                      <button
+                        key={tag.value}
+                        type="button"
+                        data-active={selectedTags.includes(tag.value)}
+                        onClick={() => toggleTag(tag.value)}
+                      >
+                        {tag.label}
+                      </button>
+                    ))}
+                    {selectedTags.length ? (
+                      <button type="button" className="clear-tags" onClick={() => setSelectedTags([])}>
+                        Xóa tag
+                      </button>
+                    ) : null}
+                  </div>
                   <Composer
                     value={composer}
                     ready={ready}

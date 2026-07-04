@@ -133,7 +133,7 @@ describe('MessageBubble', () => {
       { onCitation, onFeedback },
     )
 
-    await user.click(screen.getByRole('button', { name: /\[1\] Dieu 1/ }))
+    await user.click(screen.getByRole('button', { name: /Mở nguồn 1: LAW-1, Dieu 1/ }))
     expect(onCitation).toHaveBeenCalledWith(expect.objectContaining({ id: 'LAW-1::chunk-1' }))
     expect(screen.queryByText('Trace trace-1')).toBeNull()
 

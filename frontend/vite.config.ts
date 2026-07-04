@@ -5,6 +5,12 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    allowedHosts: ['local-hoidapgiaothong.pqt69.site'],
+  },
+  preview: {
+    allowedHosts: ['local-hoidapgiaothong.pqt69.site'],
+  },
   build: {
     rollupOptions: {
       output: {

@@ -27,6 +27,8 @@ def _write_release(path: Path) -> Path:
         },
         "heading_chain": ["Chương I", "Điều 6. Quy định kiểm thử"],
         "text": "Điểm d khoản 5 Điều 6 quy định nội dung kiểm thử.",
+        "effective_date": "2026-01-01",
+        "effective_date_verified": True,
         "content_hash": "sha256:testhash",
         "source_md": "data/laws/preprocessed/private/LAW-TEST.md",
     }
@@ -46,7 +48,8 @@ def test_citation_resolver_returns_safe_public_detail(tmp_path):
     payload = detail.as_dict()
     assert payload["title"] == "Luật kiểm thử"
     assert payload["official_symbol"] == "01/2026/QH-TEST"
-    assert payload["provision"] == "Chương I Điều 6 khoản 5 điểm d"
+    assert payload["provision"] == "Điều 6 khoản 5 điểm d"
+    assert payload["effective_date_verified"] is True
     assert payload["text"] == "Điểm d khoản 5 Điều 6 quy định nội dung kiểm thử."
     assert payload["corpus_version"] == "corpus-test-20260701"
     serialized = json.dumps(payload, ensure_ascii=False)
@@ -60,6 +63,28 @@ def test_citation_resolver_rejects_path_like_ids(tmp_path):
 
     with pytest.raises(MalformedCitationId):
         resolver.resolve("../secret")
+
+
+def test_citation_resolver_does_not_infer_date_verification(tmp_path):
+    corpus = _write_release(tmp_path / "corpus")
+    chunks_path = corpus / "corpus_v1_chunks.jsonl"
+    row = json.loads(chunks_path.read_text(encoding="utf-8"))
+    row.pop("effective_date_verified")
+    chunks_path.write_text(json.dumps(row, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_manifest(corpus, build_manifest(corpus, corpus_version="corpus-test-20260701"))
+
+    detail = CitationResolver(corpus).resolve("LAW-TEST-2026::dieu_6::0001")
+
+    assert detail is not None
+    assert detail.as_dict()["effective_date_verified"] is False
+    assert detail.as_dict()["verifier_status"] == "passed"
+
+
+def test_compact_provision_uses_appendix_table_before_heading_fallback():
+    from traffic_rag.runtime.citations import _provision_label
+
+    assert _provision_label({"appendix": "Phụ lục I", "table": "Bảng 2"}, [], fallback="id") == "Phụ lục I Bảng 2"
+    assert _provision_label({}, ["Chương I", "Điều khoản cuối"], fallback="id") == "Điều khoản cuối"
 
 
 def test_citation_api_resolves_batch_without_requiring_answer_text(tmp_path):

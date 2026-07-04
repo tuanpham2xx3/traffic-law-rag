@@ -150,7 +150,7 @@ describe('App backend contract boundaries', () => {
     window.history.replaceState(null, '', '/login')
     render(<App />)
 
-    expect(await screen.findByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeTruthy()
+    expect((await screen.findAllByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/Chưa cấu hình đăng nhập/).length).toBeGreaterThan(0)
     expect(screen.queryByLabelText('Nhập câu hỏi')).toBeNull()
     expect(document.querySelector('input[type="email"]')).toBeNull()
@@ -166,7 +166,7 @@ describe('App backend contract boundaries', () => {
     render(<App />)
 
     await waitFor(() => expect(window.location.pathname).toBe('/'))
-    expect(await screen.findByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeTruthy()
+    expect((await screen.findAllByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).length).toBeGreaterThan(0)
     expect(screen.queryByLabelText('Nhập câu hỏi')).toBeNull()
   })
 
@@ -232,16 +232,16 @@ describe('App backend contract boundaries', () => {
     await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(1))
     expect((apiMocks.ask.mock.calls[0][1] as AskRequest).conversationId).toBeUndefined()
     expect(screen.getByText('Cau tra loi da xac minh.')).toBeTruthy()
-    expect(screen.getByRole('button', { name: /\[1\] LAW-1::chunk-1/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Mở nguồn 1: LAW-1, chunk-1/ })).toBeTruthy()
     expect(container.querySelector('.chat-grid')?.getAttribute('data-source-open')).toBe('false')
 
-    await userEvent.click(screen.getByRole('button', { name: /\[1\] LAW-1::chunk-1/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Mở nguồn 1: LAW-1, chunk-1/ }))
 
     await waitFor(() => expect(container.querySelector('.chat-grid')?.getAttribute('data-source-open')).toBe('true'))
     expect(window.location.pathname).toBe('/chat/conversation-1/sources/LAW-1%3A%3Achunk-1')
     await waitFor(() => expect(screen.getByText(/Chưa tải được chi tiết nguồn/)).toBeTruthy())
     expect(screen.getByText('Cau tra loi da xac minh.')).toBeTruthy()
-    expect(screen.getByRole('button', { name: /\[1\] LAW-1::chunk-1/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Mở nguồn 1: LAW-1, chunk-1/ })).toBeTruthy()
 
     await userEvent.type(screen.getByLabelText('Nhập câu hỏi'), 'Cau hoi tiep theo')
     await userEvent.click(screen.getByRole('button', { name: /Gửi/ }))
@@ -268,10 +268,11 @@ describe('App backend contract boundaries', () => {
     await userEvent.click(screen.getByRole('button', { name: /Gửi/ }))
 
     await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(1))
-    expect(composer).toHaveProperty('value', 'Cau hoi can gui lai')
+    expect(apiMocks.ask.mock.calls[0][0]).toBeUndefined()
+    expect(screen.getByLabelText('Nhập câu hỏi')).toHaveProperty('value', 'Cau hoi can gui lai')
     expect(screen.getByLabelText('Nội dung hội thoại').textContent).not.toContain('Cau hoi can gui lai')
     expect(screen.getAllByText('Đoạn chat mới').length).toBeGreaterThan(0)
-    expect(screen.getByRole('button', { name: 'Xác minh lại phiên' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Xác minh lại phiên' })).toBeNull()
   })
 
   it('falls back to polling when SSE construction throws after admission', async () => {

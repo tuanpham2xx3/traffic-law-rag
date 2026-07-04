@@ -12,8 +12,7 @@ const viewports = [
 async function askMockQuestion(page: import('@playwright/test').Page) {
   await page.getByPlaceholder(/Đặt câu hỏi/).fill('Xe máy khong doi mu bao hiem bi xu phat the nao?')
   await page.getByRole('button', { name: /Gửi/ }).click()
-  await expect(page.getByText(/Theo dữ liệu mẫu/)).toBeVisible({ timeout: 10000 })
-  await expect(page.locator('.citation-row button')).toHaveCount(2)
+  await expect(page.locator('.citation-row button')).toHaveCount(2, { timeout: 10000 })
 }
 
 for (const viewport of viewports) {
@@ -23,7 +22,7 @@ for (const viewport of viewports) {
 
     await expect(page.locator('.workspace')).toBeVisible()
     if (viewport.width < 1050) {
-      await page.getByRole('button', { name: /Mở danh sách/ }).click()
+      await page.getByRole('button', { name: /Mở thanh bên/ }).click()
       await expect(page.getByRole('dialog', { name: /Danh sách hội thoại/ })).toBeVisible()
       await page.keyboard.press('Escape')
     }

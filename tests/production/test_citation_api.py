@@ -33,6 +33,8 @@ def _write_corpus(tmp_path, *, corrupt_manifest: bool = False, first_text: str |
             "article_path": {"article": "Điều 6", "clause": "5", "point": "d"},
             "heading_chain": ["Chương I", "Điều 6. Chính sách của Nhà nước"],
             "text": "d) Nguyên văn điểm d dùng để kiểm tra nguồn công khai.",
+            "effective_date": "2025-01-01",
+            "effective_date_verified": True,
             "content_hash": "sha256:test-content",
             "source_md": "data/laws/preprocessed/_pilot/local.md",
         },
@@ -84,6 +86,7 @@ def test_single_citation_resolves_without_local_path_leakage(tmp_path):
     assert payload["id"] == citation_id
     assert payload["official_symbol"] == "36/2024/QH15"
     assert payload["provision"] == "Điều 6 khoản 5 điểm d"
+    assert payload["effective_date_verified"] is True
     assert "Nguyên văn điểm d" in payload["text"]
     serialized = json.dumps(payload, ensure_ascii=False)
     assert "source_md" not in serialized

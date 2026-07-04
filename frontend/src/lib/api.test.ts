@@ -26,6 +26,19 @@ describe('normalizeCitations', () => {
     })
   })
 
+  it('formats structured legal citation IDs for display without changing the raw id', () => {
+    const citations = normalizeCitations({
+      citations: ['ND-168-2024::dieu_12::khoan_5::diem_a::0287'],
+      source_verdict: 'passed',
+    })
+
+    expect(citations[0]).toMatchObject({
+      id: 'ND-168-2024::dieu_12::khoan_5::diem_a::0287',
+      title: 'Nghị định 168/2024/NĐ-CP',
+      provision: 'Điều 12, khoản 5, điểm a',
+    })
+  })
+
   it('maps snake_case citation metadata from backend payloads', () => {
     const citations = normalizeCitations({
       citations: [
@@ -34,6 +47,7 @@ describe('normalizeCitations', () => {
           title: 'Van ban mau',
           provision: 'Dieu 6',
           effective_date: '2025-01-01',
+          effective_date_verified: true,
           verifier_status: 'passed',
         } as never,
       ],
@@ -41,6 +55,7 @@ describe('normalizeCitations', () => {
 
     expect(citations[0]).toMatchObject({
       effectiveDate: '2025-01-01',
+      effectiveDateVerified: true,
       verifierStatus: 'passed',
     })
   })
@@ -82,6 +97,7 @@ describe('resolveCitations', () => {
         content_hash: 'sha256:testhash',
         corpus_version: 'corpus-test',
         verifier_status: 'passed',
+        effective_date_verified: true,
       }],
       missing: [],
     })))
@@ -96,6 +112,7 @@ describe('resolveCitations', () => {
         contentHash: 'sha256:testhash',
         corpusVersion: 'corpus-test',
         verifierStatus: 'passed',
+        effectiveDateVerified: true,
       },
     ])
 
@@ -367,6 +384,32 @@ describe('session and ask API', () => {
     expect(body).not.toHaveProperty('conversation_id')
   })
 
+  it('sends selected client tags as untrusted ask metadata', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({
+        request_id: 'req-tags',
+        event_url: '/v1/requests/req-tags/events',
+        conversation_id: 'conversation-1',
+      }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { ask } = await import('./api')
+    await ask(
+      { status: 'ready', csrfToken: 'csrf-1', expiresAt: 9999999999, mock: false },
+      {
+        idempotencyKey: 'msg-tags',
+        message: 'nộp phạt ở đâu?',
+        clientTags: ['motorbike', 'driver_points'],
+      },
+    )
+
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body.client_tags).toEqual(['motorbike', 'driver_points'])
+  })
+
   it.each([
     ['answer', { clarification_id: 'clarify-1', clarification_action: 'answer' }],
     ['cancel', { clarification_id: 'clarify-1', clarification_action: 'cancel' }],
@@ -415,6 +458,7 @@ describe('session and ask API', () => {
 describe('ops API usage', () => {
   it('loads protected usage rows without sending provider credentials', async () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubEnv('VITE_TRAFFIC_RAG_OPS_BASE', 'https://ops.example.test')
     vi.resetModules()
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(JSON.stringify({
@@ -441,7 +485,7 @@ describe('ops API usage', () => {
 
     const { getApiUsage } = await import('./api')
     await expect(getApiUsage()).resolves.toHaveLength(1)
-    expect(fetchMock).toHaveBeenCalledWith('/ops/api-usage', {
+    expect(fetchMock).toHaveBeenCalledWith('https://ops.example.test/ops/api-usage', {
       method: 'GET',
       credentials: 'include',
       headers: { accept: 'application/json' },
@@ -768,5 +812,26 @@ describe('request status, errors, and feedback API', () => {
     expect(recovery.preserveComposer).toBe(preserveComposer)
     expect(recovery.requiresSessionRecovery).toBe(requiresSessionRecovery)
     expect(recovery.message).not.toMatch(/CSRF|CORS|provider|fail closed/i)
+  })
+
+  it('maps disabled backend history to a history-specific recovery message', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ detail: 'history unavailable' }), { status: 503 }),
+    ))
+
+    const historyApi = await import('./api')
+    historyApi.setSupabaseAccessToken('jwt-value')
+
+    await expect(historyApi.loadConversations()).rejects.toMatchObject({
+      status: 503,
+      kind: 'history_unavailable',
+    })
+
+    try {
+      await historyApi.loadConversations()
+    } catch (error) {
+      expect(historyApi.userFacingError(error)).toContain('Lịch sử hội thoại chưa được bật')
+    }
   })
 })

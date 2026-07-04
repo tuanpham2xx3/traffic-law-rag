@@ -15,6 +15,11 @@ from traffic_corpus.chunking.bm25 import build_bm25_index, write_bm25
 from traffic_corpus.chunking.lookup import build_lookup
 from traffic_corpus.chunking.schema import ChunkStats, doc_role_for
 from traffic_corpus.chunking.splitter import chunk_markdown_file
+from traffic_corpus.citation_quality import (
+    apply_citation_quality,
+    load_document_registry,
+    load_ocr_corrections,
+)
 from traffic_corpus.validity import apply_validity_metadata, load_validity_metadata
 
 
@@ -62,6 +67,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--input", type=Path, default=Path("data/laws/preprocessed/_pilot"))
     parser.add_argument("--out-dir", type=Path, default=Path("data/laws/chunks"))
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
+    parser.add_argument("--document-registry", type=Path, default=Path("data/laws/metadata/documents.yaml"))
+    parser.add_argument("--ocr-corrections", type=Path, default=Path("data/laws/metadata/ocr_corrections.yaml"))
     args = parser.parse_args(argv)
 
     input_dir = args.input
@@ -87,6 +94,11 @@ def main(argv: list[str] | None = None) -> int:
         all_chunks.extend(chunks)
 
     chunk_rows = _disambiguate_duplicate_ids([chunk.as_dict() for chunk in all_chunks])
+    chunk_rows = apply_citation_quality(
+        chunk_rows,
+        load_document_registry(args.document_registry),
+        load_ocr_corrections(args.ocr_corrections),
+    )
     for row in chunk_rows:
         row["doc_role"] = doc_role_for(row["doc_id"])
     validity_metadata = load_validity_metadata()

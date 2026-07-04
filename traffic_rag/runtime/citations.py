@@ -38,6 +38,7 @@ class CitationDetail:
     heading_chain: list[str]
     text: str
     effective_date: str | None
+    effective_date_verified: bool
     content_hash: str
     corpus_version: str
     corpus_fingerprint: str
@@ -54,6 +55,7 @@ class CitationDetail:
             "heading_chain": self.heading_chain,
             "text": self.text,
             "effective_date": self.effective_date,
+            "effective_date_verified": self.effective_date_verified,
             "content_hash": self.content_hash,
             "corpus_version": self.corpus_version,
             "corpus_fingerprint": self.corpus_fingerprint,
@@ -163,6 +165,10 @@ def _detail_from_chunk(
         effective_date = validity.get("effective_date")
     else:
         effective_date = chunk.get("effective_from") or chunk.get("valid_from")
+    if "effective_date_verified" in chunk:
+        effective_date_verified = chunk.get("effective_date_verified") is True
+    else:
+        effective_date_verified = validity.get("effective_date_verified") is True
     detail = CitationDetail(
         id=citation_id,
         doc_id=_safe_text(chunk.get("doc_id") or ""),
@@ -173,6 +179,7 @@ def _detail_from_chunk(
         heading_chain=heading_chain,
         text=text,
         effective_date=_optional_text(effective_date),
+        effective_date_verified=effective_date_verified,
         content_hash=_safe_text(chunk.get("content_hash") or ""),
         corpus_version=corpus_version,
         corpus_fingerprint=corpus_fingerprint,
@@ -223,17 +230,20 @@ def _optional_text(value: Any) -> str | None:
 
 def _provision_label(article_path: dict[str, Any], heading_chain: list[str], *, fallback: str) -> str:
     ordered = (
-        article_path.get("chapter"),
-        article_path.get("section"),
         article_path.get("article"),
         _prefix("khoản", article_path.get("clause")),
         _prefix("điểm", article_path.get("point")),
-        article_path.get("appendix"),
-        article_path.get("table"),
     )
     label = " ".join(str(item).strip() for item in ordered if item)
     if label:
         return label
+    locator = " ".join(
+        str(item).strip()
+        for item in (article_path.get("appendix"), article_path.get("table"))
+        if item
+    )
+    if locator:
+        return locator
     if heading_chain:
         return heading_chain[-1]
     return fallback

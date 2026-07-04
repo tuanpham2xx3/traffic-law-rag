@@ -22,6 +22,7 @@ export type Citation = {
   title?: string
   provision?: string
   effectiveDate?: string
+  effectiveDateVerified?: boolean
   verifierStatus?: string
   excerpt?: string
   officialSymbol?: string
@@ -120,6 +121,7 @@ export type AskRequest = {
   conversationId?: string
   message: string
   idempotencyKey: string
+  clientTags?: string[]
   clarificationId?: string
   clarificationAction?: ClarificationAction
 }
