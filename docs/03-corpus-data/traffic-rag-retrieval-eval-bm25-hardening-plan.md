@@ -969,6 +969,181 @@ Rollback/block triggers:
 - any unsafe provider output accepted/cached.
 - any artifact redaction failure.
 
+---
+
+## 14. Next Fix: Location-Locked BM25 Validity Candidate
+
+Status:
+
+```text
+design accepted / implementation pending / shadow-only
+```
+
+Current production state remains unchanged:
+
+- Production default: `bm25_safe_router`.
+- Rollback retriever: `bm25_safe_router`.
+- Existing `bm25_validity_candidate`: opt-in/shadow only.
+- New candidate target: `bm25_validity_location_locked_candidate`.
+- Hybrid/vector retrieval: design-only.
+
+Why this is the next fix:
+
+- Shadow gate blocked on exact-citation retrieval, not answer hygiene.
+- Candidate recall@10 was `0.3738738738738739`; control recall@10 was `0.8288288288288288`.
+- Pass-to-fail regressions were `107`.
+- Wrong top-1 exact citations were `135`.
+- Validity regressions were `0`.
+- Source verification stayed `1.0`.
+- Candidate p95/control p95 ratio was `2.29493192284295`.
+
+Principle:
+
+```text
+Exact legal citation location must outrank semantic, normalized, and validity metadata scoring.
+```
+
+Location/legal correctness first. Retrieval score second.
+
+### Defender Review
+
+The defender subagent agreed this is the right minimal fix because `bm25_validity_candidate` currently calls normalized rerank directly. Validity boosts can promote effective-date or validity-heading chunks before the cited legal location is secured. The fix should create a new candidate variant rather than mutating the old one.
+
+Recommended reuse:
+
+- `traffic_corpus/chunking/bm25.py`: `query_hints()`, `normalize_query()`, `tokenize()`, `rerank_boost()`, and indexed metadata fields.
+- `traffic_rag/runtime/retriever.py`: retriever variant constants, `ALLOWED_RETRIEVER_VARIANTS`, `RuntimeRetrieverConfig`, and runtime filter telemetry.
+- `traffic_corpus/chunking/eval.py`: `_canonical_location()`, `_expected_location()`, `_location_matches()`, `_validity_matches()`.
+- `traffic_eval/gates/bm25_validity_shadow_gate.py`: paired metrics, redacted artifacts, and decision model.
+
+Minimal route:
+
+```text
+query
+  -> parse legal citation/location
+  -> if high-confidence location exists:
+       lock candidate set by doc/article/clause/point
+       apply validity rerank only inside that locked set
+     else:
+       use unlocked normalized rerank with explicit fallback telemetry
+```
+
+Required filter telemetry:
+
+- `router`
+- `query_strategy`
+- `query_date`
+- `location_lock.applied`
+- `location_lock.confidence`
+- `location_lock.level`
+- `location_lock.parsed_location`
+- `location_lock.candidate_count`
+- `location_lock.fallback_reason`
+
+### Critic Review
+
+The critic subagent approved the direction only with guardrails:
+
+- Treat `bm25_validity_location_locked_candidate` as a new shadow-only candidate. Do not reuse old candidate labels in artifacts.
+- Do not lock ambiguous citations. Missing doc/article, unclear point variants such as `d/đ/dd`, or multiple plausible documents must return ambiguous/unresolved telemetry.
+- Do not silently promote semantic fallback as an exact legal answer.
+- Gate must bind release manifest, chunk/index fingerprint, candidate constant, `bm25_text_mode`, `query_strategy`, and query date.
+- Add p99/per-stage latency checks, not only p95 ratio.
+- Do not treat retrieval shadow source pass rate as full answer safety evidence. Answer shadow with real or replayed contexts is still required before canary.
+- Default/rollback leak checks must assert `bm25_safe_router` remains production default and rollback.
+
+### Required Triage Artifact
+
+Generate:
+
+```text
+data/laws/eval/bm25_validity_shadow_gate/wrong_top1_triage.jsonl
+```
+
+Each row should include:
+
+- `query_id` or `query_hash`
+- `query`
+- `expected_chunk_id`
+- `top1_chunk_id`
+- `expected_location`
+- `top1_location`
+- `parsed_query_location`
+- `expected_rank`
+- `top1_score`
+- `expected_score`
+- `failure_family`
+- `reason`
+
+Allowed failure families:
+
+- `missing_expected`
+- `wrong_doc`
+- `wrong_article`
+- `wrong_clause`
+- `wrong_point`
+- `ambiguous_citation`
+- `parse_failed`
+- `metadata_noise`
+- `validity_overboost`
+- `text_only_signal_loss`
+
+### Location Lock Levels
+
+```text
+Level 4: doc + article + clause + point
+Level 3: doc + article + clause
+Level 2: doc + article
+Level 1: doc only
+```
+
+Locking is allowed only when confidence is high enough for the level. If an exact citation is parsed but cannot be uniquely resolved, the route must fail closed with `ambiguous` or `unresolved` telemetry.
+
+### Ablation Benchmark
+
+Compare:
+
+- `bm25_safe_router`
+- `bm25_validity_candidate`
+- `bm25_validity_location_locked_candidate`
+
+Report:
+
+- Recall@1
+- Recall@5
+- Recall@10
+- MRR@10
+- wrong top-1 exact citations
+- pass-to-fail regressions
+- validity regressions
+- source verification proxy for retrieval shadow
+- p95 and p99 latency
+- latency ratio versus control
+
+### Tests
+
+Required tests before rerunning shadow:
+
+- exact doc/article/clause/point lock.
+- partial citation lock.
+- validity rerank does not override exact citation.
+- ambiguous citation fails closed.
+- no production default promotion.
+- triage artifact is generated for wrong top-1 cases.
+- filters include lock telemetry and no raw query/prompt/provider payload.
+- exact citation is included by default for the location-locked candidate gate.
+
+### Acceptance Criteria
+
+- Exact citation wrong top-1 count drops to `0` on the location-lock gate.
+- No pass-to-fail regressions versus `bm25_safe_router` by family.
+- Validity lookup Recall@10 is not below control.
+- Safety/redaction counts remain zero.
+- Retrieval shadow source-verification proxy remains `1.0`.
+- p95 and p99 latency stay within budget.
+- Owner approval explicitly names `bm25_validity_location_locked_candidate` before any canary.
+- Production default remains `bm25_safe_router`.
+
 ### Hybrid Sequencing
 
 Hybrid/vector retrieval remains design-only after this phase. It can be revisited only after controlled shadow/canary evidence for `bm25_validity_candidate` is stable. A future hybrid gate must beat `bm25_safe_router` on chunk recall, MRR, supporting-doc recall, exact citation, validity behavior, and latency before it can enter rollout planning.
