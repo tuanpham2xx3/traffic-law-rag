@@ -53,6 +53,7 @@ _PHRASE_FIXES: list[tuple[str, re.Pattern[str], str]] = [
 
 _LINE_FIXES: list[tuple[str, re.Pattern[str], str]] = [
     ("point_marker_A_to_a", re.compile(r"^(\s*)A\)\s+", re.M), r"\1a) "),
+    ("point_marker_leading_comma_to_plain", re.compile(r"^(\s*),([a-zđ])\)\s+", re.M), r"\1\2) "),
     ("point_marker_dot_to_paren", re.compile(r"^(\s*)([a-zđ])\.\s+", re.M), r"\1\2) "),
     ("clause_marker_roman_i_sua_doi_to_1", re.compile(r"^(\s*)I\.\s+(Sửa)\b", re.M), r"\g<1>1. \2"),
     ("point_marker_8_to_g_van_chuyen_hanh_khach", re.compile(r"^(\s*)8\)\s+(Điều khiển xe vận)", re.M), r"\1g) \2"),

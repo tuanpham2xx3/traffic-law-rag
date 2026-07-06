@@ -103,6 +103,13 @@ def test_apply_safe_ocr_fixes_corrects_reviewed_nd238_markers():
     }
 
 
+def test_apply_safe_ocr_fixes_removes_leading_comma_before_point_marker():
+    raw = ",b) \u0110\u01b0a ph\u01b0\u01a1ng ti\u1ec7n kh\u00f4ng c\u00f3 gi\u1ea5y ch\u1ee9ng nh\u1eadn ki\u1ec3m \u0111\u1ecbnh kh\u00ed th\u1ea3i"
+    fixed, audit = apply_safe_ocr_fixes(raw)
+    assert fixed.startswith("b) \u0110\u01b0a ph\u01b0\u01a1ng ti\u1ec7n")
+    assert any(item.fix_id == "point_marker_leading_comma_to_plain" for item in audit)
+
+
 def test_flatten_hierarchical_header_merges_two_rows():
     # row 0 has empty cell in col 2 (top spans cols 1-2); row 1 gives sub-headers.
     rows = [

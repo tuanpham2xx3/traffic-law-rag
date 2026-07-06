@@ -144,10 +144,10 @@ documents:
     effective_date_verified: true
     status_hint: in_force
     source_chunk_ids:
-    - ND-168-2024::dieu_53::khoan_1::0980
-    - ND-168-2024::dieu_53::khoan_2::0981
-    - ND-168-2024::dieu_54::khoan_1::0983
-    - ND-168-2024::dieu_54::khoan_2::0984
+    - ND-168-2024::dieu_53::khoan_1::0981
+    - ND-168-2024::dieu_53::khoan_2::0982
+    - ND-168-2024::dieu_54::khoan_1::0984
+    - ND-168-2024::dieu_54::khoan_2::0985
     official_source_refs:
     - https://vanban.chinhphu.vn/?docid=212167&pageid=27160
     amended_by:
@@ -321,7 +321,7 @@ chunks:
     validity_note: Điểm l khoản 7 Điều 26 về dữ liệu thiết bị ghi nhận hình ảnh khoang
       chở khách thuộc ngoại lệ hiệu lực từ 01/01/2029 theo khoản 4 Điều 53 được bổ
       sung.
-  ND-168-2024::dieu_53::khoan_2::0981:
+  ND-168-2024::dieu_53::khoan_2::0982:
     validity_note: 'Ngoại lệ hiệu lực: điểm m khoản 3 Điều 6, điểm e khoản 4 Điều
       26 và điểm b khoản 1 Điều 27 có hiệu lực 01/01/2026; điểm b khoản 1 Điều 32
       có hiệu lực theo pháp luật bảo vệ môi trường, chưa có ngày cố định trong Nghị
@@ -330,45 +330,45 @@ chunks:
     effective_date: '2026-01-01'
     effective_date_verified: true
     source_chunk_ids:
-    - ND-168-2024::dieu_53::khoan_2::0981
+    - ND-168-2024::dieu_53::khoan_2::0982
     official_source_refs:
     - https://vanban.chinhphu.vn/?docid=212167&pageid=27160
     validity_note: Ngoại lệ hiệu lực theo điểm a khoản 2 Điều 53.
     related_chunk_ids:
-    - ND-168-2024::dieu_53::khoan_2::0981
+    - ND-168-2024::dieu_53::khoan_2::0982
   ND-168-2024::dieu_27::khoan_1::diem_b::0553:
     effective_date: '2026-01-01'
     effective_date_verified: true
     source_chunk_ids:
-    - ND-168-2024::dieu_53::khoan_2::0981
+    - ND-168-2024::dieu_53::khoan_2::0982
     official_source_refs:
     - https://vanban.chinhphu.vn/?docid=212167&pageid=27160
     validity_note: Ngoại lệ hiệu lực theo điểm a khoản 2 Điều 53.
     related_chunk_ids:
-    - ND-168-2024::dieu_53::khoan_2::0981
+    - ND-168-2024::dieu_53::khoan_2::0982
   ND-168-2024::dieu_6::khoan_1::diem_m::0078:
     effective_date: '2026-01-01'
     effective_date_verified: true
     source_chunk_ids:
-    - ND-168-2024::dieu_53::khoan_2::0981
+    - ND-168-2024::dieu_53::khoan_2::0982
     official_source_refs:
     - https://vanban.chinhphu.vn/?docid=212167&pageid=27160
     validity_note: OCR gắn nhầm khoản; nội dung điểm m về thiết bị an toàn trẻ em
       thuộc ngoại lệ tại điểm a khoản 2 Điều 53.
     related_chunk_ids:
-    - ND-168-2024::dieu_53::khoan_2::0981
-  ND-168-2024::dieu_32::khoan_1::diem_a::0582:
+    - ND-168-2024::dieu_53::khoan_2::0982
+  ND-168-2024::dieu_32::khoan_1::diem_b::0583:
     effective_date: null
     effective_date_verified: false
     status_hint: conditional_effective_date
     source_chunk_ids:
-    - ND-168-2024::dieu_53::khoan_2::0981
+    - ND-168-2024::dieu_53::khoan_2::0982
     official_source_refs:
     - https://vanban.chinhphu.vn/?docid=212167&pageid=27160
-    validity_note: Chunk OCR gộp điểm a và b khoản 1 Điều 32; điểm b có hiệu lực theo
-      pháp luật bảo vệ môi trường nên toàn chunk fail-closed đến khi tách lại.
+    validity_note: Điểm b khoản 1 Điều 32 có hiệu lực theo quy định của pháp luật
+      bảo vệ môi trường về kiểm định khí thải xe mô tô, xe gắn máy.
     related_chunk_ids:
-    - ND-168-2024::dieu_53::khoan_2::0981
+    - ND-168-2024::dieu_53::khoan_2::0982
   LAW-TTATGTDB-2024::dieu_10::khoan_3::0099:
     effective_date: '2026-01-01'
     effective_date_verified: true
@@ -379,12 +379,12 @@ chunks:
     validity_note: Ngoại lệ hiệu lực theo khoản 2 Điều 88.
     related_chunk_ids:
     - LAW-TTATGTDB-2024::dieu_88::khoan_2::0619
-  ND-168-2024::dieu_54::khoan_1::0983:
+  ND-168-2024::dieu_54::khoan_1::0984:
     status_hint: transition_completed_before_effective_date
     validity_note: Hành vi xảy ra và kết thúc trước ngày Nghị định có hiệu lực nhưng
       phát hiện sau hoặc đang giải quyết thì áp dụng văn bản có hiệu lực tại thời
       điểm thực hiện hành vi.
-  ND-168-2024::dieu_54::khoan_2::0984:
+  ND-168-2024::dieu_54::khoan_2::0985:
     status_hint: transition_ongoing_at_detection
     validity_note: Hành vi đang diễn ra thì áp dụng văn bản có hiệu lực tại thời điểm
       phát hiện hành vi.

@@ -567,7 +567,7 @@ Ket qua post-fix tren candidate `ocr_auto_duel_vie_candidate`:
 - OCR quality issues giam tu 170 xuong 45.
 - Cac `possible_ocr_error` giam tu 119 xuong 0.
 - 45 issue con lai la `suspect_point_marker` / `suspect_clause_marker`, chu yeu `I.`, `A.`, `B.`, `C.` trong phu luc/muc hoac marker mo ho. Nhom nay khong auto-fix.
-- Chunking sau fix: 4821 chunks / 14 files sau khi sua marker OCR ND-238-2026.
+- Chunking sau fix: 4822 chunks / 14 files sau khi sua marker OCR ND-238-2026 va tach `ND-168-2024::dieu_32::khoan_1::diem_a/b`.
 - Retrieval Recall@10 van 0.625; fail con lai chu yeu do `chunk_id` ordinal drift/eval theo chunk id cu, khong phai do cac loi tieng Viet da fix.
 
 Exit criteria:
@@ -675,7 +675,7 @@ Nguon metadata hien tai:
 So lieu kiem tra 2026-07-06:
 
 - `validity_overrides.yaml` co 12 document overrides, 5 provision overrides, 26 chunk overrides.
-- Corpus cu co 4075 chunk IDs; corpus OCR fixed moi co 4821 chunk IDs.
+- Corpus cu co 4075 chunk IDs; corpus OCR fixed moi co 4822 chunk IDs.
 - Chunk IDs trung truc tiep: 2691. Phan con lai can map lai, khong duoc copy mu.
 - Corpus OCR fixed hien chua co field `validity`, `effective_date`, `status_hint` vi build bang `--skip-validity-metadata`.
 
@@ -778,7 +778,8 @@ Ket qua run 2026-07-06:
   - `ND-238-2026::dieu_7::khoan_1::diem_d::0017` -> `ND-238-2026::dieu_7::khoan_1::diem_dd::0017` cho noi dung diem n khoan 5 Dieu 20, hieu luc 01/01/2029.
   - `ND-238-2026::dieu_9::khoan_1::0032` -> `ND-238-2026::dieu_9::khoan_1::diem_l::0031` cho diem l khoan 7 Dieu 26, hieu luc 01/01/2029.
 - `reference_issues: 0`, `validate_validity_references: pass`.
-- Build OCR validity chunks thanh cong vao `data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/`: 4821 chunks, 4821 unique IDs, 4820 verified chunks, 1 unverified chunk.
+- Build OCR validity chunks thanh cong vao `data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/`: 4822 chunks, 4822 unique IDs, 4821 verified chunks, 1 unverified chunk.
+- Unverified chunk con lai la `ND-168-2024::dieu_32::khoan_1::diem_b::0583`: da tach rieng khoi diem a, giu `conditional_effective_date` vi ND-168 quy dinh hieu luc theo phap luat bao ve moi truong ve kiem dinh khi thai xe mo to, xe gan may.
 - Test: `py -3 -m pytest tests/test_validity_metadata.py tests/test_validity_migration.py tests/test_ocr_pipeline_unit.py tests/test_ingestion_unit.py -q` -> pass.
 
 Luu y phap ly/RAG:
