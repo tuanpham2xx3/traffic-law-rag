@@ -223,6 +223,37 @@ def test_query_normalization_and_rerank_are_deterministic():
     assert reranked[0]["rerank_boost"] > 0
 
 
+def test_validity_rerank_demotes_future_effective_distractors():
+    chunks = [
+        {
+            "chunk_id": "future",
+            "doc_id": "TT-105-2026-BCA",
+            "official_symbol": "105/2026/TT-BCA",
+            "article_path": {"article": "Dieu 6"},
+            "heading_chain": ["Dieu 6. Hieu luc thi hanh"],
+            "text": "co hieu luc thi hanh dang ky xe",
+            "effective_date": "2026-07-01",
+            "effective_date_verified": True,
+            "status_hint": "future_effective",
+        },
+        {
+            "chunk_id": "current",
+            "doc_id": "TT-79-2024-BCA",
+            "official_symbol": "79/2024/TT-BCA",
+            "article_path": {"article": "Dieu 38"},
+            "heading_chain": ["Dieu 38. Hieu luc thi hanh"],
+            "text": "co hieu luc thi hanh dang ky xe",
+            "effective_date": "2025-01-01",
+            "effective_date_verified": True,
+            "status_hint": "in_force",
+        },
+    ]
+    index = build_bm25_index(chunks, text_mode="text_only")
+    results = search(index, "dang ky xe co hieu luc khi nao", query_strategy="normalized_rerank", query_date="2026-06-24")
+    assert results[0]["chunk_id"] == "current"
+    assert next(row for row in results if row["chunk_id"] == "future")["rerank_boost"] < 0
+
+
 def test_evaluator_writes_reports_and_applies_thresholds(tmp_path):
     chunks = [
         {
@@ -354,3 +385,57 @@ cases:
             bm25_text_modes=["text_only", "enriched_text_lite"],
             bm25_query_strategies=["base", "normalized"],
         )
+
+
+def test_typed_bm25_does_not_apply_location_validity_to_other_accepted_chunk(tmp_path):
+    chunks = [
+        {
+            "chunk_id": "doc::dieu_1::khoan_2::0002",
+            "doc_id": "DOC",
+            "article_path": {"article": "Dieu 1", "clause": "2"},
+            "text": "alpha alpha alpha",
+            "status_hint": "wrong_status",
+            "effective_date": "2025-01-01",
+            "effective_date_verified": True,
+        },
+        {
+            "chunk_id": "doc::dieu_1::khoan_1::0001",
+            "doc_id": "DOC",
+            "article_path": {"article": "Dieu 1", "clause": "1"},
+            "text": "alpha",
+            "status_hint": "right_status",
+            "effective_date": "2025-01-01",
+            "effective_date_verified": True,
+        },
+    ]
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks_path.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in chunks) + "\n", encoding="utf-8")
+    lookup_path = tmp_path / "lookup.json"
+    lookup_path.write_text(json.dumps(build_lookup(chunks), ensure_ascii=False), encoding="utf-8")
+    bm25_path = tmp_path / "bm25.json"
+    bm25_path.write_text(json.dumps(build_bm25_index(chunks, text_mode="text_only"), ensure_ascii=False), encoding="utf-8")
+    gold_path = tmp_path / "gold.yaml"
+    gold_path.write_text(
+        """
+cases:
+  - id: multi
+    type: validity_lookup
+    query: "alpha"
+    accepted_chunk_ids: ["doc::dieu_1::khoan_1::0001", "doc::dieu_1::khoan_2::0002"]
+    expected_location: {doc_id: "DOC", article: "1", clause: "1"}
+    expected_validity: {status_hint: "right_status", effective_date: "2025-01-01", effective_date_verified: true}
+""",
+        encoding="utf-8",
+    )
+    report = evaluate(
+        gold_path=gold_path,
+        lookup_path=lookup_path,
+        bm25_path=bm25_path,
+        chunks_path=chunks_path,
+        out_dir=tmp_path / "eval",
+        thresholds=EvalThresholds(),
+    )
+    result = report["results"][0]
+    assert result["passed"] is True
+    assert result["rank"] == 1
+    assert result["failure_types"] == []

@@ -230,6 +230,7 @@ def evaluate_bm25_case(case: dict[str, Any], bm25_index: dict[str, Any], *, top_
         topic=filters.get("topic"),
         doc_role=filters.get("doc_role"),
         query_strategy=str(case.get("query_strategy") or "base"),
+        query_date=case.get("query_date") or DEFAULT_QUERY_DATE,
     )
     expected_docs = set(case.get("expected_doc_ids") or [])
     relevant_chunks = set(case.get("relevant_chunk_ids") or [])
@@ -317,11 +318,12 @@ def evaluate_typed_bm25_case(
     query_strategy: str = "base",
 ) -> dict[str, Any]:
     query = str(case.get("query") or case.get("question"))
-    results = search(bm25_index, query, top_k=top_k, query_strategy=query_strategy)
+    results = search(bm25_index, query, top_k=top_k, query_strategy=query_strategy, query_date=case.get("query_date") or DEFAULT_QUERY_DATE)
     accepted = _accepted_chunk_ids(case)
     expected_location = _expected_location(case)
     rank = None
     matched_chunk = None
+    matched_by_location = False
     for idx, row in enumerate(results, start=1):
         chunk = chunks_by_id.get(row.get("chunk_id"))
         location_ok = bool(case.get("expected_location") and chunk and _location_matches(expected_location, _canonical_location(chunk)))
@@ -329,8 +331,10 @@ def evaluate_typed_bm25_case(
         if chunk_ok or location_ok:
             rank = idx
             matched_chunk = chunk
+            matched_by_location = location_ok
             break
-    validity_ok, validity_failures = _validity_matches(matched_chunk, case.get("expected_validity"))
+    expected_validity = case.get("expected_validity") if matched_by_location or not case.get("expected_location") else None
+    validity_ok, validity_failures = _validity_matches(matched_chunk, expected_validity)
     relation_ok = True
     if case.get("expected_relation_type") and matched_chunk:
         validity = matched_chunk.get("validity") or {}

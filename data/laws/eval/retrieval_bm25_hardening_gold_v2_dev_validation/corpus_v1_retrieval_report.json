@@ -17,12 +17,12 @@
   "lookup_path": "data\\laws\\preprocessed\\_runs\\ocr_auto_duel_vie_validity_chunks\\corpus_v1_lookup.json",
   "metrics": {
     "bm25_cases": 783,
-    "bm25_passed": 656,
+    "bm25_passed": 664,
     "by_bm25_combo": {
       "enriched_text_full::base": {
-        "accuracy": 0.8160919540229885,
+        "accuracy": 0.8275862068965517,
         "cases": 87,
-        "passed": 71,
+        "passed": 72,
         "recall_at_10": 0.8275862068965517
       },
       "enriched_text_full::normalized": {
@@ -38,92 +38,92 @@
         "recall_at_10": 0.8275862068965517
       },
       "enriched_text_lite::base": {
-        "accuracy": 0.8390804597701149,
+        "accuracy": 0.8505747126436781,
         "cases": 87,
-        "passed": 73,
+        "passed": 74,
         "recall_at_10": 0.8505747126436781
       },
       "enriched_text_lite::normalized": {
-        "accuracy": 0.8275862068965517,
+        "accuracy": 0.8390804597701149,
         "cases": 87,
-        "passed": 72,
+        "passed": 73,
         "recall_at_10": 0.8390804597701149
       },
       "enriched_text_lite::normalized_rerank": {
-        "accuracy": 0.8505747126436781,
+        "accuracy": 0.8620689655172413,
         "cases": 87,
-        "passed": 74,
+        "passed": 75,
         "recall_at_10": 0.8620689655172413
       },
       "text_only::base": {
-        "accuracy": 0.8505747126436781,
+        "accuracy": 0.8620689655172413,
         "cases": 87,
-        "passed": 74,
+        "passed": 75,
         "recall_at_10": 0.8620689655172413
       },
       "text_only::normalized": {
-        "accuracy": 0.8505747126436781,
+        "accuracy": 0.8620689655172413,
         "cases": 87,
-        "passed": 74,
+        "passed": 75,
         "recall_at_10": 0.8620689655172413
       },
       "text_only::normalized_rerank": {
-        "accuracy": 0.8735632183908046,
+        "accuracy": 0.896551724137931,
         "cases": 87,
-        "passed": 76,
-        "recall_at_10": 0.8850574712643678
+        "passed": 78,
+        "recall_at_10": 0.896551724137931
       }
     },
     "by_bm25_query_strategy": {
       "base": {
-        "accuracy": 0.8352490421455939,
+        "accuracy": 0.8467432950191571,
         "cases": 261,
-        "passed": 218,
+        "passed": 221,
         "recall_at_1": 0.5287356321839081,
         "recall_at_10": 0.8467432950191571,
         "recall_at_5": 0.789272030651341
       },
       "normalized": {
-        "accuracy": 0.8275862068965517,
+        "accuracy": 0.8352490421455939,
         "cases": 261,
-        "passed": 216,
+        "passed": 218,
         "recall_at_1": 0.5325670498084292,
         "recall_at_10": 0.8352490421455939,
         "recall_at_5": 0.7509578544061303
       },
       "normalized_rerank": {
-        "accuracy": 0.8505747126436781,
+        "accuracy": 0.8620689655172413,
         "cases": 261,
-        "passed": 222,
-        "recall_at_1": 0.5517241379310345,
-        "recall_at_10": 0.8582375478927203,
-        "recall_at_5": 0.7739463601532567
+        "passed": 225,
+        "recall_at_1": 0.5555555555555556,
+        "recall_at_10": 0.8620689655172413,
+        "recall_at_5": 0.7816091954022989
       }
     },
     "by_bm25_text_mode": {
       "enriched_text_full": {
-        "accuracy": 0.8160919540229885,
+        "accuracy": 0.8199233716475096,
         "cases": 261,
-        "passed": 213,
+        "passed": 214,
         "recall_at_1": 0.4789272030651341,
         "recall_at_10": 0.8199233716475096,
         "recall_at_5": 0.7432950191570882
       },
       "enriched_text_lite": {
-        "accuracy": 0.8390804597701149,
+        "accuracy": 0.8505747126436781,
         "cases": 261,
-        "passed": 219,
+        "passed": 222,
         "recall_at_1": 0.5593869731800766,
         "recall_at_10": 0.8505747126436781,
         "recall_at_5": 0.789272030651341
       },
       "text_only": {
-        "accuracy": 0.8582375478927203,
+        "accuracy": 0.8735632183908046,
         "cases": 261,
-        "passed": 224,
-        "recall_at_1": 0.5747126436781609,
-        "recall_at_10": 0.8697318007662835,
-        "recall_at_5": 0.7816091954022989
+        "passed": 228,
+        "recall_at_1": 0.578544061302682,
+        "recall_at_10": 0.8735632183908046,
+        "recall_at_5": 0.789272030651341
       }
     },
     "by_tag": {
@@ -143,9 +143,9 @@
         "passed": 602
       },
       "gold_v2_validation": {
-        "accuracy": 0.8552036199095022,
+        "accuracy": 0.8914027149321267,
         "cases": 221,
-        "passed": 189
+        "passed": 197
       },
       "inspection": {
         "accuracy": 0.9466666666666667,
@@ -158,9 +158,9 @@
         "passed": 114
       },
       "multi_hop": {
-        "accuracy": 0.8530465949820788,
+        "accuracy": 0.8781362007168458,
         "cases": 279,
-        "passed": 238
+        "passed": 245
       },
       "road_infrastructure": {
         "accuracy": 0.8690476190476191,
@@ -178,19 +178,19 @@
         "passed": 450
       },
       "temporal": {
-        "accuracy": 0.8306451612903226,
+        "accuracy": 0.8387096774193549,
         "cases": 124,
-        "passed": 103
+        "passed": 104
       },
       "traffic_rules": {
-        "accuracy": 0.6707317073170732,
+        "accuracy": 0.6829268292682927,
         "cases": 82,
-        "passed": 55
+        "passed": 56
       },
       "validity_action_required": {
-        "accuracy": 0.8653846153846154,
+        "accuracy": 1.0,
         "cases": 52,
-        "passed": 45
+        "passed": 52
       },
       "validity_effective_date": {
         "accuracy": 0.5882352941176471,
@@ -249,17 +249,18 @@
         "recall_at_5": 0.7693920335429769
       },
       "validity_lookup": {
-        "accuracy": 0.8006535947712419,
+        "accuracy": 0.826797385620915,
         "cases": 306,
         "confusion": {
-          "missing": 54,
-          "validity_wrong": 7
+          "wrong_article": 10,
+          "wrong_clause": 6,
+          "wrong_doc": 37
         },
-        "mrr_at_10": 0.6465751115260917,
-        "passed": 245,
-        "recall_at_1": 0.545751633986928,
-        "recall_at_10": 0.8235294117647058,
-        "recall_at_5": 0.7745098039215687
+        "mrr_at_10": 0.6507962444236952,
+        "passed": 253,
+        "recall_at_1": 0.5490196078431373,
+        "recall_at_10": 0.826797385620915,
+        "recall_at_5": 0.7810457516339869
       }
     },
     "cases": 918,
@@ -267,10 +268,10 @@
     "location_accuracy": 1.0,
     "location_cases": 135,
     "location_passed": 135,
-    "mrr_at_10": 0.6417948873887571,
-    "overall_accuracy": 0.8616557734204793,
-    "passed": 791,
-    "recall_at_10": 0.8378033205619413
+    "mrr_at_10": 0.6434445255326481,
+    "overall_accuracy": 0.8703703703703703,
+    "passed": 799,
+    "recall_at_10": 0.8480204342273308
   },
   "results": [
     {
@@ -13574,34 +13575,34 @@
       "failure_types": [],
       "id": "gqv2_dev_gqv2_val_tt65_effective_from_2025::text_only::normalized_rerank",
       "matched_chunk_ids": [
+        "TT-65-2024-BCA::dieu_10::0049",
         "TT-105-2026-BCA::dieu_6::khoan_4::0028",
         "TT-105-2026-BCA::dieu_6::khoan_2::0025",
-        "TT-65-2024-BCA::dieu_10::0049",
         "TT-105-2026-BCA::dieu_6::khoan_5::0029",
-        "TT-105-2026-BCA::dieu_4::0019",
-        "TT-51-2025-BCA::dieu_3::khoan_1::0015",
-        "TT-13-2025-BCA::dieu_14::khoan_1::0180",
         "TT-79-2024-BCA::dieu_38::khoan_1::0319",
-        "TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027",
-        "LAW-DUONGBO-2024::dieu_85::khoan_2::0750"
+        "LAW-DUONGBO-2024::dieu_85::khoan_2::0750",
+        "TT-105-2026-BCA::dieu_4::0019",
+        "LAW-TTATGTDB-2024::dieu_88::khoan_4::0621",
+        "ND-165-2024::dieu_68::khoan_1::0633",
+        "TT-51-2025-BCA::dieu_3::khoan_1::0015"
       ],
       "matched_doc_ids": [
-        "TT-105-2026-BCA",
-        "TT-105-2026-BCA",
         "TT-65-2024-BCA",
         "TT-105-2026-BCA",
         "TT-105-2026-BCA",
-        "TT-51-2025-BCA",
-        "TT-13-2025-BCA",
-        "TT-79-2024-BCA",
         "TT-105-2026-BCA",
-        "LAW-DUONGBO-2024"
+        "TT-79-2024-BCA",
+        "LAW-DUONGBO-2024",
+        "TT-105-2026-BCA",
+        "LAW-TTATGTDB-2024",
+        "ND-165-2024",
+        "TT-51-2025-BCA"
       ],
       "mode": "bm25",
       "passed": true,
       "query": "Thông tư 65/2024/TT-BCA bắt đầu có hiệu lực từ ngày nào?",
       "query_date": "2025-01-02",
-      "rank": 3,
+      "rank": 1,
       "relevant_chunk_ids": [
         "TT-65-2024-BCA::dieu_10::0049"
       ],
@@ -13742,10 +13743,10 @@
         "TT-105-2026-BCA::dieu_6::khoan_5::0029",
         "TT-105-2026-BCA::dieu_6::khoan_4::0028",
         "TT-105-2026-BCA::dieu_6::khoan_6::0030",
-        "TT-13-2025-BCA::dieu_14::khoan_2::0214",
-        "TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027",
-        "TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026",
-        "TT-79-2024-BCA::dieu_38::khoan_1::0319"
+        "TT-79-2024-BCA::dieu_38::khoan_1::0319",
+        "LAW-DUONGBO-2024::dieu_85::khoan_3::0751",
+        "LAW-DUONGBO-2024::dieu_85::khoan_1::0749",
+        "TT-13-2025-BCA::dieu_14::khoan_2::0214"
       ],
       "matched_doc_ids": [
         "TT-65-2024-BCA",
@@ -13754,10 +13755,10 @@
         "TT-105-2026-BCA",
         "TT-105-2026-BCA",
         "TT-105-2026-BCA",
-        "TT-13-2025-BCA",
-        "TT-105-2026-BCA",
-        "TT-105-2026-BCA",
-        "TT-79-2024-BCA"
+        "TT-79-2024-BCA",
+        "LAW-DUONGBO-2024",
+        "LAW-DUONGBO-2024",
+        "TT-13-2025-BCA"
       ],
       "mode": "bm25",
       "passed": true,
@@ -13788,7 +13789,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_val_tt65_effective_from_2025::enriched_text_full::base",
       "matched_chunk_ids": [
@@ -13905,11 +13906,11 @@
         "TT-65-2024-BCA::dieu_11::khoan_2::diem_b::0054",
         "TT-65-2024-BCA::dieu_11::khoan_1::diem_a::0051",
         "TT-65-2024-BCA::dieu_11::khoan_1::diem_d::0052",
-        "TT-105-2026-BCA::dieu_6::khoan_1::0024",
         "TT-65-2024-BCA::dieu_11::khoan_3::0055",
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "TT-65-2024-BCA::dieu_11::khoan_2::diem_a::0053",
-        "TT-105-2026-BCA::dieu_6::khoan_4::0028"
+        "TT-65-2024-BCA::dieu_11::0050",
+        "TT-65-2024-BCA::section_or_paragraph::0001",
+        "TT-65-2024-BCA::dieu_8::khoan_4::0044"
       ],
       "matched_doc_ids": [
         "TT-13-2025-BCA",
@@ -13917,11 +13918,11 @@
         "TT-65-2024-BCA",
         "TT-65-2024-BCA",
         "TT-65-2024-BCA",
-        "TT-105-2026-BCA",
         "TT-65-2024-BCA",
-        "TT-105-2026-BCA",
         "TT-65-2024-BCA",
-        "TT-105-2026-BCA"
+        "TT-65-2024-BCA",
+        "TT-65-2024-BCA",
+        "TT-65-2024-BCA"
       ],
       "mode": "bm25",
       "passed": true,
@@ -13991,7 +13992,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_val_tt79_effective_from_2025::text_only::base",
       "matched_chunk_ids": [
@@ -14047,7 +14048,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_val_tt79_effective_from_2025::text_only::normalized",
       "matched_chunk_ids": [
@@ -14103,32 +14104,32 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_article"
       ],
       "id": "gqv2_dev_gqv2_val_tt79_effective_from_2025::text_only::normalized_rerank",
       "matched_chunk_ids": [
         "TT-79-2024-BCA::dieu_3::khoan_7::0389",
         "TT-79-2024-BCA::dieu_39::khoan_3::0325",
-        "TT-51-2025-BCA::dieu_37::khoan_6::0010",
         "TT-79-2024-BCA::dieu_3::khoan_8::0390",
-        "TT-51-2025-BCA::dieu_37::khoan_4::0008",
         "TT-79-2024-BCA::dieu_39::khoan_8::0330",
-        "TT-51-2025-BCA::dieu_37::0007",
         "TT-79-2024-BCA::dieu_40::khoan_2::0340",
-        "TT-105-2026-BCA::dieu_6::khoan_4::0028",
-        "TT-13-2025-BCA::dieu_12::0159"
+        "TT-79-2024-BCA::section_or_paragraph::0001",
+        "TT-79-2024-BCA::dieu_39::khoan_6::0328",
+        "TT-79-2024-BCA::dieu_39::khoan_1::0323",
+        "TT-51-2025-BCA::dieu_37::khoan_6::0010",
+        "TT-79-2024-BCA::dieu_3::khoan_5::0387"
       ],
       "matched_doc_ids": [
         "TT-79-2024-BCA",
         "TT-79-2024-BCA",
-        "TT-51-2025-BCA",
+        "TT-79-2024-BCA",
+        "TT-79-2024-BCA",
+        "TT-79-2024-BCA",
+        "TT-79-2024-BCA",
+        "TT-79-2024-BCA",
         "TT-79-2024-BCA",
         "TT-51-2025-BCA",
-        "TT-79-2024-BCA",
-        "TT-51-2025-BCA",
-        "TT-79-2024-BCA",
-        "TT-105-2026-BCA",
-        "TT-13-2025-BCA"
+        "TT-79-2024-BCA"
       ],
       "mode": "bm25",
       "passed": false,
@@ -14159,7 +14160,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_article"
       ],
       "id": "gqv2_dev_gqv2_val_tt79_effective_from_2025::enriched_text_lite::base",
       "matched_chunk_ids": [
@@ -14215,7 +14216,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_article"
       ],
       "id": "gqv2_dev_gqv2_val_tt79_effective_from_2025::enriched_text_lite::normalized",
       "matched_chunk_ids": [
@@ -14271,7 +14272,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_article"
       ],
       "id": "gqv2_dev_gqv2_val_tt79_effective_from_2025::enriched_text_lite::normalized_rerank",
       "matched_chunk_ids": [
@@ -14327,7 +14328,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_article"
       ],
       "id": "gqv2_dev_gqv2_val_tt79_effective_from_2025::enriched_text_full::base",
       "matched_chunk_ids": [
@@ -14383,7 +14384,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_article"
       ],
       "id": "gqv2_dev_gqv2_val_tt79_effective_from_2025::enriched_text_full::normalized",
       "matched_chunk_ids": [
@@ -14439,7 +14440,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_article"
       ],
       "id": "gqv2_dev_gqv2_val_tt79_effective_from_2025::enriched_text_full::normalized_rerank",
       "matched_chunk_ids": [
@@ -14534,7 +14535,7 @@
         "point": "a"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_val_tt79_repeals_tt24_with_exception::text_only::base",
       "matched_chunk_ids": [
@@ -14591,7 +14592,7 @@
         "point": "a"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_val_tt79_repeals_tt24_with_exception::text_only::normalized",
       "matched_chunk_ids": [
@@ -14651,33 +14652,33 @@
       "id": "gqv2_dev_gqv2_val_tt79_repeals_tt24_with_exception::text_only::normalized_rerank",
       "matched_chunk_ids": [
         "TT-79-2024-BCA::dieu_39::khoan_8::0330",
-        "TT-51-2025-BCA::dieu_37::khoan_6::0010",
         "TT-79-2024-BCA::dieu_3::khoan_175::0382",
         "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321",
+        "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0320",
+        "TT-51-2025-BCA::dieu_37::khoan_6::0010",
+        "TT-79-2024-BCA::section_or_paragraph::0001",
         "TT-105-2026-BCA::dieu_4::0019",
         "TT-51-2025-BCA::dieu_37::khoan_4::0008",
         "TT-13-2025-BCA::dieu_12::0159",
-        "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0320",
-        "TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027",
-        "TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026"
+        "TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027"
       ],
       "matched_doc_ids": [
         "TT-79-2024-BCA",
-        "TT-51-2025-BCA",
         "TT-79-2024-BCA",
+        "TT-79-2024-BCA",
+        "TT-79-2024-BCA",
+        "TT-51-2025-BCA",
         "TT-79-2024-BCA",
         "TT-105-2026-BCA",
         "TT-51-2025-BCA",
         "TT-13-2025-BCA",
-        "TT-79-2024-BCA",
-        "TT-105-2026-BCA",
         "TT-105-2026-BCA"
       ],
       "mode": "bm25",
       "passed": true,
       "query": "Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA với ngoại lệ chuyển tiếp nào cho xe máy chuyên dùng?",
       "query_date": "2025-02-01",
-      "rank": 8,
+      "rank": 4,
       "relevant_chunk_ids": [
         "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0320",
         "TT-79-2024-BCA::dieu_39::khoan_7::0329"
@@ -14820,11 +14821,11 @@
         "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321",
         "TT-79-2024-BCA::dieu_39::khoan_7::0329",
         "TT-79-2024-BCA::dieu_25::khoan_1::0170",
-        "TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026",
-        "TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027",
         "TT-79-2024-BCA::dieu_3::0353",
         "TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0311",
-        "TT-79-2024-BCA::dieu_4::khoan_1::0024"
+        "TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026",
+        "TT-79-2024-BCA::dieu_4::khoan_1::0024",
+        "TT-79-2024-BCA::dieu_40::khoan_2::0344"
       ],
       "matched_doc_ids": [
         "TT-79-2024-BCA",
@@ -14832,9 +14833,9 @@
         "TT-79-2024-BCA",
         "TT-79-2024-BCA",
         "TT-79-2024-BCA",
-        "TT-105-2026-BCA",
-        "TT-105-2026-BCA",
         "TT-79-2024-BCA",
+        "TT-79-2024-BCA",
+        "TT-105-2026-BCA",
         "TT-79-2024-BCA",
         "TT-79-2024-BCA"
       ],
@@ -14983,21 +14984,21 @@
         "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0320",
         "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321",
         "TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0311",
-        "TT-105-2026-BCA::dieu_4::khoan_2::0021",
         "TT-79-2024-BCA::dieu_33::khoan_2::diem_c::0234",
-        "TT-105-2026-BCA::dieu_4::0019",
         "TT-79-2024-BCA::dieu_39::khoan_7::0329",
         "TT-79-2024-BCA::dieu_25::khoan_1::0170",
         "TT-79-2024-BCA::dieu_39::khoan_8::0330",
-        "TT-79-2024-BCA::dieu_24::khoan_1::0164"
+        "TT-79-2024-BCA::dieu_24::khoan_1::0164",
+        "TT-79-2024-BCA::section_or_paragraph::0001",
+        "TT-79-2024-BCA::dieu_3::0353"
       ],
       "matched_doc_ids": [
         "TT-79-2024-BCA",
         "TT-79-2024-BCA",
         "TT-79-2024-BCA",
-        "TT-105-2026-BCA",
         "TT-79-2024-BCA",
-        "TT-105-2026-BCA",
+        "TT-79-2024-BCA",
+        "TT-79-2024-BCA",
         "TT-79-2024-BCA",
         "TT-79-2024-BCA",
         "TT-79-2024-BCA",
@@ -21981,8 +21982,8 @@
         "TT-79-2024-BCA::dieu_27::khoan_1::diem_d::0182",
         "TT-79-2024-BCA::dieu_3::khoan_5::0387",
         "TT-51-2025-BCA::dieu_37::khoan_4::0008",
-        "TT-105-2026-BCA::dieu_6::khoan_4::0028",
-        "LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_dd::0628"
+        "LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_dd::0628",
+        "TT-79-2024-BCA::dieu_25::khoan_3::0172"
       ],
       "matched_doc_ids": [
         "LAW-TTATGTDB-2024",
@@ -21993,8 +21994,8 @@
         "TT-79-2024-BCA",
         "TT-79-2024-BCA",
         "TT-51-2025-BCA",
-        "TT-105-2026-BCA",
-        "LAW-TTATGTDB-2024"
+        "LAW-TTATGTDB-2024",
+        "TT-79-2024-BCA"
       ],
       "mode": "bm25",
       "passed": true,
@@ -22146,8 +22147,8 @@
         "LAW-TTATGTDB-2024::dieu_89::khoan_5::0649",
         "TT-13-2025-BCA::dieu_14::khoan_4::0242",
         "TT-79-2024-BCA::dieu_39::khoan_7::0329",
-        "TT-105-2026-BCA::dieu_6::khoan_4::0028",
-        "TT-47-2024-BGTVT::dieu_35::khoan_2::0290"
+        "TT-47-2024-BGTVT::dieu_35::khoan_2::0290",
+        "TT-13-2025-BCA::section_or_paragraph::0001::source_phan2"
       ],
       "matched_doc_ids": [
         "LAW-TTATGTDB-2024",
@@ -22158,8 +22159,8 @@
         "LAW-TTATGTDB-2024",
         "TT-13-2025-BCA",
         "TT-79-2024-BCA",
-        "TT-105-2026-BCA",
-        "TT-47-2024-BGTVT"
+        "TT-47-2024-BGTVT",
+        "TT-13-2025-BCA"
       ],
       "mode": "bm25",
       "passed": true,
@@ -23484,7 +23485,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_clause"
       ],
       "id": "gqv2_dev_gqv2_new_dev_003_old_license_continues::text_only::base",
       "matched_chunk_ids": [
@@ -23540,7 +23541,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_clause"
       ],
       "id": "gqv2_dev_gqv2_new_dev_003_old_license_continues::text_only::normalized",
       "matched_chunk_ids": [
@@ -23596,7 +23597,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_clause"
       ],
       "id": "gqv2_dev_gqv2_new_dev_003_old_license_continues::text_only::normalized_rerank",
       "matched_chunk_ids": [
@@ -23652,7 +23653,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_clause"
       ],
       "id": "gqv2_dev_gqv2_new_dev_003_old_license_continues::enriched_text_lite::base",
       "matched_chunk_ids": [
@@ -23708,7 +23709,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_clause"
       ],
       "id": "gqv2_dev_gqv2_new_dev_003_old_license_continues::enriched_text_lite::normalized",
       "matched_chunk_ids": [
@@ -23764,7 +23765,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_clause"
       ],
       "id": "gqv2_dev_gqv2_new_dev_003_old_license_continues::enriched_text_lite::normalized_rerank",
       "matched_chunk_ids": [
@@ -23820,7 +23821,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_new_dev_003_old_license_continues::enriched_text_full::base",
       "matched_chunk_ids": [
@@ -23876,7 +23877,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_new_dev_003_old_license_continues::enriched_text_full::normalized",
       "matched_chunk_ids": [
@@ -23932,7 +23933,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_new_dev_003_old_license_continues::enriched_text_full::normalized_rerank",
       "matched_chunk_ids": [
@@ -24027,7 +24028,7 @@
         "point": "b"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_new_dev_004_tt79_repeals_tt28_article2::text_only::base",
       "matched_chunk_ids": [
@@ -24083,7 +24084,7 @@
         "point": "b"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_new_dev_004_tt79_repeals_tt28_article2::text_only::normalized",
       "matched_chunk_ids": [
@@ -24141,20 +24142,18 @@
       "failure_types": [],
       "id": "gqv2_dev_gqv2_new_dev_004_tt79_repeals_tt28_article2::text_only::normalized_rerank",
       "matched_chunk_ids": [
+        "TT-51-2025-BCA::dieu_37::khoan_6::0010",
         "TT-105-2026-BCA::dieu_4::0019",
         "TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027",
-        "TT-51-2025-BCA::dieu_37::khoan_6::0010",
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
-        "TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026",
         "TT-51-2025-BCA::dieu_37::khoan_5::0009",
         "TT-51-2025-BCA::dieu_37::khoan_4::0008",
         "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321",
         "TT-13-2025-BCA::dieu_12::khoan_12::0175",
+        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
+        "TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026",
         "TT-13-2025-BCA::dieu_12::0159"
       ],
       "matched_doc_ids": [
-        "TT-105-2026-BCA",
-        "TT-105-2026-BCA",
         "TT-51-2025-BCA",
         "TT-105-2026-BCA",
         "TT-105-2026-BCA",
@@ -24162,13 +24161,15 @@
         "TT-51-2025-BCA",
         "TT-79-2024-BCA",
         "TT-13-2025-BCA",
+        "TT-105-2026-BCA",
+        "TT-105-2026-BCA",
         "TT-13-2025-BCA"
       ],
       "mode": "bm25",
       "passed": true,
       "query": "Thông tư 79/2024/TT-BCA có bãi bỏ Điều 2 Thông tư 28/2024/TT-BCA không?",
       "query_date": "2026-06-24",
-      "rank": 8,
+      "rank": 6,
       "relevant_chunk_ids": [
         "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321"
       ],
@@ -24310,9 +24311,9 @@
         "TT-105-2026-BCA::dieu_4::khoan_1::0020",
         "TT-13-2025-BCA::dieu_12::khoan_11::0174",
         "TT-51-2025-BCA::dieu_37::khoan_4::0008",
-        "TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027",
         "TT-79-2024-BCA::dieu_38::khoan_1::0319",
-        "TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026"
+        "TT-51-2025-BCA::dieu_37::khoan_6::0010",
+        "TT-51-2025-BCA::dieu_37::khoan_5::0009"
       ],
       "matched_doc_ids": [
         "TT-79-2024-BCA",
@@ -24322,9 +24323,9 @@
         "TT-105-2026-BCA",
         "TT-13-2025-BCA",
         "TT-51-2025-BCA",
-        "TT-105-2026-BCA",
         "TT-79-2024-BCA",
-        "TT-105-2026-BCA"
+        "TT-51-2025-BCA",
+        "TT-51-2025-BCA"
       ],
       "mode": "bm25",
       "passed": true,
@@ -24467,23 +24468,23 @@
       "matched_chunk_ids": [
         "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0320",
         "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321",
-        "TT-105-2026-BCA::dieu_4::khoan_2::0021",
-        "TT-105-2026-BCA::dieu_4::0019",
-        "TT-105-2026-BCA::dieu_4::khoan_1::0020",
         "TT-79-2024-BCA::dieu_33::khoan_2::diem_c::0234",
         "TT-13-2025-BCA::dieu_12::khoan_11::0174",
+        "TT-105-2026-BCA::dieu_4::khoan_2::0021",
         "TT-79-2024-BCA::dieu_33::khoan_4::diem_b::0238",
+        "TT-105-2026-BCA::dieu_4::0019",
         "TT-79-2024-BCA::dieu_33::khoan_4::diem_a::0237",
-        "TT-79-2024-BCA::dieu_33::khoan_4::diem_c::0239"
+        "TT-79-2024-BCA::dieu_33::khoan_4::diem_c::0239",
+        "TT-79-2024-BCA::dieu_6::khoan_6::0048"
       ],
       "matched_doc_ids": [
         "TT-79-2024-BCA",
         "TT-79-2024-BCA",
-        "TT-105-2026-BCA",
-        "TT-105-2026-BCA",
-        "TT-105-2026-BCA",
         "TT-79-2024-BCA",
         "TT-13-2025-BCA",
+        "TT-105-2026-BCA",
+        "TT-79-2024-BCA",
+        "TT-105-2026-BCA",
         "TT-79-2024-BCA",
         "TT-79-2024-BCA",
         "TT-79-2024-BCA"
@@ -26252,24 +26253,24 @@
         "LAW-DUONGBO-2024::dieu_86::khoan_1::0753",
         "ND-241-2026::dieu_28::khoan_3::0206",
         "LAW-DUONGBO-2024::dieu_86::khoan_2::0754",
-        "ND-241-2026::dieu_28::khoan_4::diem_a::0207",
         "LAW-DUONGBO-2024::dieu_47::khoan_5::0473",
         "LAW-DUONGBO-2024::dieu_48::khoan_2::diem_b::0477",
         "LAW-TTATGTDB-2024::dieu_89::khoan_7::0651",
         "ND-165-2024::dieu_56::khoan_3::diem_b::0548",
         "ND-165-2024::dieu_69::khoan_5::diem_b::0643",
+        "ND-241-2026::dieu_28::khoan_4::diem_a::0207",
         "ND-165-2024::dieu_69::khoan_5::diem_c::0644"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
         "ND-241-2026",
         "LAW-DUONGBO-2024",
-        "ND-241-2026",
         "LAW-DUONGBO-2024",
         "LAW-DUONGBO-2024",
         "LAW-TTATGTDB-2024",
         "ND-165-2024",
         "ND-165-2024",
+        "ND-241-2026",
         "ND-165-2024"
       ],
       "mode": "bm25",
@@ -26581,8 +26582,8 @@
         "ND-165-2024::dieu_56::khoan_3::diem_b::0548",
         "LAW-DUONGBO-2024::dieu_86::khoan_2::0754",
         "ND-165-2024::dieu_55::khoan_1::diem_a::0538",
-        "ND-241-2026::dieu_22::0168",
-        "LAW-DUONGBO-2024::dieu_47::khoan_3::0471"
+        "LAW-DUONGBO-2024::dieu_47::khoan_3::0471",
+        "ND-165-2024::dieu_55::khoan_4::diem_a::0543"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
@@ -26593,8 +26594,8 @@
         "ND-165-2024",
         "LAW-DUONGBO-2024",
         "ND-165-2024",
-        "ND-241-2026",
-        "LAW-DUONGBO-2024"
+        "LAW-DUONGBO-2024",
+        "ND-165-2024"
       ],
       "mode": "bm25",
       "passed": true,
@@ -29061,9 +29062,9 @@
         "LAW-TTATGTDB-2024::dieu_88::khoan_2::0619",
         "TT-65-2024-BCA::dieu_10::0049",
         "LAW-TTATGTDB-2024::dieu_88::khoan_4::0621",
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
-        "TT-105-2026-BCA::dieu_6::khoan_4::0028",
-        "LAW-TTATGTDB-2024::dieu_88::khoan_1::0618"
+        "LAW-TTATGTDB-2024::dieu_88::khoan_1::0618",
+        "TT-51-2025-BCA::dieu_3::khoan_1::0015",
+        "LAW-DUONGBO-2024::dieu_86::khoan_2::0754"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
@@ -29073,9 +29074,9 @@
         "LAW-TTATGTDB-2024",
         "TT-65-2024-BCA",
         "LAW-TTATGTDB-2024",
-        "TT-105-2026-BCA",
-        "TT-105-2026-BCA",
-        "LAW-TTATGTDB-2024"
+        "LAW-TTATGTDB-2024",
+        "TT-51-2025-BCA",
+        "LAW-DUONGBO-2024"
       ],
       "mode": "bm25",
       "passed": true,
@@ -29106,7 +29107,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_new_dev_013_road_law_effective_date::enriched_text_lite::base",
       "matched_chunk_ids": [
@@ -29223,11 +29224,11 @@
         "LAW-DUONGBO-2024::dieu_85::khoan_2::0750",
         "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
         "LAW-TTATGTDB-2024::dieu_88::khoan_4::0621",
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "LAW-TTATGTDB-2024::dieu_88::khoan_2::0619",
         "LAW-TTATGTDB-2024::dieu_88::khoan_1::0618",
-        "TT-105-2026-BCA::dieu_6::khoan_6::0030",
-        "TT-105-2026-BCA::dieu_6::khoan_4::0028"
+        "ND-168-2024::dieu_53::khoan_2::0982",
+        "TT-65-2024-BCA::dieu_10::0049",
+        "TT-79-2024-BCA::dieu_38::khoan_1::0319"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
@@ -29235,11 +29236,11 @@
         "LAW-DUONGBO-2024",
         "LAW-TTATGTDB-2024",
         "LAW-TTATGTDB-2024",
-        "TT-105-2026-BCA",
         "LAW-TTATGTDB-2024",
         "LAW-TTATGTDB-2024",
-        "TT-105-2026-BCA",
-        "TT-105-2026-BCA"
+        "ND-168-2024",
+        "TT-65-2024-BCA",
+        "TT-79-2024-BCA"
       ],
       "mode": "bm25",
       "passed": true,
@@ -29270,7 +29271,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_new_dev_013_road_law_effective_date::enriched_text_full::base",
       "matched_chunk_ids": [
@@ -29326,7 +29327,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_article"
       ],
       "id": "gqv2_dev_gqv2_new_dev_013_road_law_effective_date::enriched_text_full::normalized",
       "matched_chunk_ids": [
@@ -29382,7 +29383,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_article"
       ],
       "id": "gqv2_dev_gqv2_new_dev_013_road_law_effective_date::enriched_text_full::normalized_rerank",
       "matched_chunk_ids": [
@@ -31166,26 +31167,26 @@
       "matched_chunk_ids": [
         "LAW-DUONGBO-2024::dieu_85::khoan_3::0751",
         "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "LAW-DUONGBO-2024::dieu_85::khoan_2::0750",
+        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "LAW-TTATGTDB-2024::dieu_88::khoan_4::0621",
-        "TT-105-2026-BCA::dieu_6::khoan_4::0028",
-        "ND-241-2026::dieu_3::0250",
         "LAW-DUONGBO-2024::dieu_84::khoan_2::0743",
-        "TT-105-2026-BCA::dieu_6::khoan_5::0029",
-        "LAW-DUONGBO-2024::dieu_23::khoan_8::diem_b::0249"
+        "LAW-DUONGBO-2024::dieu_23::khoan_8::diem_b::0249",
+        "LAW-DUONGBO-2024::dieu_86::khoan_2::0754",
+        "LAW-DUONGBO-2024::dieu_84::khoan_1::0742",
+        "TT-105-2026-BCA::dieu_6::khoan_4::0028"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
         "LAW-TTATGTDB-2024",
-        "TT-105-2026-BCA",
         "LAW-DUONGBO-2024",
+        "TT-105-2026-BCA",
         "LAW-TTATGTDB-2024",
-        "TT-105-2026-BCA",
-        "ND-241-2026",
         "LAW-DUONGBO-2024",
-        "TT-105-2026-BCA",
-        "LAW-DUONGBO-2024"
+        "LAW-DUONGBO-2024",
+        "LAW-DUONGBO-2024",
+        "LAW-DUONGBO-2024",
+        "TT-105-2026-BCA"
       ],
       "mode": "bm25",
       "passed": true,
@@ -31331,26 +31332,26 @@
       "matched_chunk_ids": [
         "LAW-DUONGBO-2024::dieu_85::khoan_3::0751",
         "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "LAW-TTATGTDB-2024::dieu_88::khoan_4::0621",
-        "TT-105-2026-BCA::dieu_6::khoan_5::0029",
-        "TT-105-2026-BCA::dieu_6::khoan_4::0028",
+        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "LAW-DUONGBO-2024::dieu_85::khoan_2::0750",
+        "TT-105-2026-BCA::dieu_6::khoan_5::0029",
         "LAW-DUONGBO-2024::dieu_84::khoan_1::0742",
         "ND-168-2024::dieu_3::khoan_4::diem_b::0039",
-        "LAW-DUONGBO-2024::dieu_85::khoan_1::0749"
+        "LAW-DUONGBO-2024::dieu_85::khoan_1::0749",
+        "LAW-TTATGTDB-2024::dieu_56::khoan_2::diem_a::0317"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
         "LAW-TTATGTDB-2024",
-        "TT-105-2026-BCA",
         "LAW-TTATGTDB-2024",
         "TT-105-2026-BCA",
+        "LAW-DUONGBO-2024",
         "TT-105-2026-BCA",
         "LAW-DUONGBO-2024",
-        "LAW-DUONGBO-2024",
         "ND-168-2024",
-        "LAW-DUONGBO-2024"
+        "LAW-DUONGBO-2024",
+        "LAW-TTATGTDB-2024"
       ],
       "mode": "bm25",
       "passed": true,
@@ -31499,11 +31500,11 @@
         "LAW-DUONGBO-2024::dieu_34::khoan_2::diem_c::0361",
         "LAW-DUONGBO-2024::dieu_63::khoan_1::diem_a::0618",
         "LAW-DUONGBO-2024::dieu_17::khoan_2::diem_c::0147",
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "LAW-DUONGBO-2024::dieu_84::khoan_4::0747",
         "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_i::0345",
         "LAW-DUONGBO-2024::dieu_5::khoan_4::0030",
-        "LAW-DUONGBO-2024::dieu_58::khoan_2::diem_g::0576"
+        "LAW-DUONGBO-2024::dieu_58::khoan_2::diem_g::0576",
+        "LAW-DUONGBO-2024::dieu_62::khoan_2::diem_b::0613"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
@@ -31511,7 +31512,7 @@
         "LAW-DUONGBO-2024",
         "LAW-DUONGBO-2024",
         "LAW-DUONGBO-2024",
-        "TT-105-2026-BCA",
+        "LAW-DUONGBO-2024",
         "LAW-DUONGBO-2024",
         "LAW-DUONGBO-2024",
         "LAW-DUONGBO-2024",
@@ -33317,9 +33318,9 @@
         "ND-165-2024::dieu_55::khoan_1::diem_a::0538",
         "ND-165-2024::dieu_55::khoan_1::diem_b::0539",
         "LAW-DUONGBO-2024::dieu_85::khoan_2::0750",
-        "ND-241-2026::dieu_28::khoan_2::0205",
         "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
-        "LAW-DUONGBO-2024::dieu_49::0481"
+        "LAW-DUONGBO-2024::dieu_49::0481",
+        "LAW-TTATGTDB-2024::dieu_89::khoan_4::0648"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
@@ -33329,9 +33330,9 @@
         "ND-165-2024",
         "ND-165-2024",
         "LAW-DUONGBO-2024",
-        "ND-241-2026",
         "LAW-TTATGTDB-2024",
-        "LAW-DUONGBO-2024"
+        "LAW-DUONGBO-2024",
+        "LAW-TTATGTDB-2024"
       ],
       "mode": "bm25",
       "passed": true,
@@ -35950,11 +35951,11 @@
         "LAW-DUONGBO-2024::dieu_85::khoan_1::0749",
         "TT-65-2024-BCA::dieu_10::0049",
         "LAW-DUONGBO-2024::dieu_85::khoan_3::0751",
-        "ND-241-2026::dieu_3::0250",
         "LAW-TTATGTDB-2024::dieu_88::khoan_1::0618",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268",
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
-        "TT-105-2026-BCA::dieu_6::khoan_4::0028"
+        "ND-168-2024::dieu_53::khoan_2::0982",
+        "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
+        "LAW-DUONGBO-2024::dieu_86::khoan_2::0754"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
@@ -35962,11 +35963,11 @@
         "LAW-DUONGBO-2024",
         "TT-65-2024-BCA",
         "LAW-DUONGBO-2024",
-        "ND-241-2026",
         "LAW-TTATGTDB-2024",
         "TT-47-2024-BGTVT",
-        "TT-105-2026-BCA",
-        "TT-105-2026-BCA"
+        "ND-168-2024",
+        "LAW-TTATGTDB-2024",
+        "LAW-DUONGBO-2024"
       ],
       "mode": "bm25",
       "passed": true,
@@ -36114,9 +36115,9 @@
         "TT-65-2024-BCA::dieu_10::0049",
         "LAW-TTATGTDB-2024::dieu_88::khoan_1::0618",
         "ND-168-2024::dieu_53::khoan_2::0982",
-        "ND-238-2026::dieu_21::khoan_4::0108",
-        "TT-105-2026-BCA::dieu_6::khoan_6::0030",
-        "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620"
+        "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
+        "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268",
+        "LAW-TTATGTDB-2024::dieu_88::khoan_4::0621"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
@@ -36126,8 +36127,8 @@
         "TT-65-2024-BCA",
         "LAW-TTATGTDB-2024",
         "ND-168-2024",
-        "ND-238-2026",
-        "TT-105-2026-BCA",
+        "LAW-TTATGTDB-2024",
+        "TT-47-2024-BGTVT",
         "LAW-TTATGTDB-2024"
       ],
       "mode": "bm25",
@@ -36159,7 +36160,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_new_dev_026_road_law_early_effective_provisions::enriched_text_full::base",
       "matched_chunk_ids": [
@@ -36215,7 +36216,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_dev_gqv2_new_dev_026_road_law_early_effective_provisions::enriched_text_full::normalized",
       "matched_chunk_ids": [
@@ -39127,7 +39128,7 @@
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_h::0272",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_e::0270",
-        "TT-105-2026-BCA::dieu_4::0019"
+        "TT-47-2024-BGTVT::dieu_35::khoan_6::0355"
       ],
       "matched_doc_ids": [
         "TT-47-2024-BGTVT",
@@ -39139,7 +39140,7 @@
         "TT-47-2024-BGTVT",
         "TT-47-2024-BGTVT",
         "TT-47-2024-BGTVT",
-        "TT-105-2026-BCA"
+        "TT-47-2024-BGTVT"
       ],
       "mode": "bm25",
       "passed": true,
@@ -41674,9 +41675,9 @@
         "LAW-DUONGBO-2024::dieu_35::khoan_5::diem_c::0382",
         "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_g::0343",
         "LAW-DUONGBO-2024::dieu_35::khoan_4::diem_a::0376",
-        "ND-241-2026::dieu_10::khoan_11::0102",
         "LAW-DUONGBO-2024::dieu_35::khoan_4::diem_c::0378",
-        "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_l::0347"
+        "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_l::0347",
+        "ND-165-2024::dieu_54::khoan_2::diem_b::0536"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
@@ -41686,9 +41687,9 @@
         "LAW-DUONGBO-2024",
         "LAW-DUONGBO-2024",
         "LAW-DUONGBO-2024",
-        "ND-241-2026",
         "LAW-DUONGBO-2024",
-        "LAW-DUONGBO-2024"
+        "LAW-DUONGBO-2024",
+        "ND-165-2024"
       ],
       "mode": "bm25",
       "passed": true,
@@ -41835,24 +41836,24 @@
         "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_dd::0341",
         "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_e::0342",
         "ND-241-2026::dieu_7::khoan_2::0069",
-        "ND-241-2026::dieu_10::khoan_8::0101",
-        "ND-241-2026::dieu_10::khoan_11::0102",
         "LAW-DUONGBO-2024::dieu_33::khoan_1::0353",
         "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_k::0346",
         "TT-13-2025-BCA::dieu_1::khoan_3::0025",
+        "ND-241-2026::dieu_10::khoan_8::0101",
         "ND-168-2024::dieu_3::khoan_4::diem_b::0039",
+        "ND-241-2026::dieu_10::khoan_11::0102",
         "ND-165-2024::dieu_54::khoan_2::diem_b::0536"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
         "LAW-DUONGBO-2024",
         "ND-241-2026",
-        "ND-241-2026",
-        "ND-241-2026",
         "LAW-DUONGBO-2024",
         "LAW-DUONGBO-2024",
         "TT-13-2025-BCA",
+        "ND-241-2026",
         "ND-168-2024",
+        "ND-241-2026",
         "ND-165-2024"
       ],
       "mode": "bm25",
@@ -42001,24 +42002,24 @@
         "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_e::0342",
         "ND-241-2026::dieu_7::khoan_2::0069",
         "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_k::0346",
-        "ND-241-2026::dieu_10::khoan_8::0101",
-        "ND-241-2026::dieu_10::khoan_11::0102",
         "TT-13-2025-BCA::dieu_1::khoan_3::0025",
         "ND-168-2024::dieu_3::khoan_4::diem_b::0039",
         "ND-165-2024::dieu_54::khoan_2::diem_b::0536",
-        "LAW-DUONGBO-2024::dieu_33::khoan_1::0353"
+        "ND-241-2026::dieu_10::khoan_8::0101",
+        "LAW-DUONGBO-2024::dieu_33::khoan_1::0353",
+        "ND-241-2026::dieu_10::khoan_11::0102"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
         "LAW-DUONGBO-2024",
         "ND-241-2026",
         "LAW-DUONGBO-2024",
-        "ND-241-2026",
-        "ND-241-2026",
         "TT-13-2025-BCA",
         "ND-168-2024",
         "ND-165-2024",
-        "LAW-DUONGBO-2024"
+        "ND-241-2026",
+        "LAW-DUONGBO-2024",
+        "ND-241-2026"
       ],
       "mode": "bm25",
       "passed": true,
@@ -43436,34 +43437,34 @@
       "failure_types": [],
       "id": "gqv2_validation_gqv2_val_039_effective_dates_law_exception::text_only::normalized_rerank",
       "matched_chunk_ids": [
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
+        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "LAW-DUONGBO-2024::dieu_85::khoan_2::0750",
-        "TT-105-2026-BCA::dieu_6::khoan_4::0028",
         "LAW-DUONGBO-2024::dieu_85::khoan_3::0751",
         "LAW-TTATGTDB-2024::dieu_88::khoan_2::0619",
         "TT-65-2024-BCA::dieu_10::0049",
-        "ND-241-2026::dieu_3::0250",
+        "TT-105-2026-BCA::dieu_6::khoan_4::0028",
         "LAW-DUONGBO-2024::dieu_85::khoan_1::0749",
-        "LAW-TTATGTDB-2024::dieu_88::khoan_1::0618"
+        "LAW-TTATGTDB-2024::dieu_88::khoan_1::0618",
+        "LAW-TTATGTDB-2024::dieu_88::khoan_4::0621"
       ],
       "matched_doc_ids": [
-        "TT-105-2026-BCA",
         "LAW-TTATGTDB-2024",
-        "LAW-DUONGBO-2024",
         "TT-105-2026-BCA",
+        "LAW-DUONGBO-2024",
         "LAW-DUONGBO-2024",
         "LAW-TTATGTDB-2024",
         "TT-65-2024-BCA",
-        "ND-241-2026",
+        "TT-105-2026-BCA",
         "LAW-DUONGBO-2024",
+        "LAW-TTATGTDB-2024",
         "LAW-TTATGTDB-2024"
       ],
       "mode": "bm25",
       "passed": true,
       "query": "Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực chung từ ngày nào, và quy định tại khoản 3 Điều 10 có cùng ngày hiệu lực không?",
       "query_date": "2026-06-24",
-      "rank": 6,
+      "rank": 5,
       "relevant_chunk_ids": [
         "LAW-TTATGTDB-2024::dieu_88::khoan_1::0618",
         "LAW-TTATGTDB-2024::dieu_88::khoan_2::0619"
@@ -43489,7 +43490,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_039_effective_dates_law_exception::enriched_text_lite::base",
       "matched_chunk_ids": [
@@ -43546,7 +43547,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_039_effective_dates_law_exception::enriched_text_lite::normalized",
       "matched_chunk_ids": [
@@ -43605,34 +43606,34 @@
       "failure_types": [],
       "id": "gqv2_validation_gqv2_val_039_effective_dates_law_exception::enriched_text_lite::normalized_rerank",
       "matched_chunk_ids": [
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
-        "TT-105-2026-BCA::dieu_6::khoan_4::0028",
-        "TT-105-2026-BCA::dieu_6::khoan_6::0030",
+        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "LAW-TTATGTDB-2024::dieu_88::khoan_2::0619",
         "TT-65-2024-BCA::dieu_10::0049",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271",
+        "TT-105-2026-BCA::dieu_6::khoan_4::0028",
         "LAW-DUONGBO-2024::dieu_85::khoan_3::0751",
-        "ND-241-2026::dieu_2::khoan_2::0222",
-        "TT-105-2026-BCA::dieu_6::khoan_5::0029"
+        "ND-168-2024::dieu_53::khoan_2::0982",
+        "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268",
+        "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_b::0266"
       ],
       "matched_doc_ids": [
-        "TT-105-2026-BCA",
         "LAW-TTATGTDB-2024",
-        "TT-105-2026-BCA",
         "TT-105-2026-BCA",
         "LAW-TTATGTDB-2024",
         "TT-65-2024-BCA",
         "TT-47-2024-BGTVT",
+        "TT-105-2026-BCA",
         "LAW-DUONGBO-2024",
-        "ND-241-2026",
-        "TT-105-2026-BCA"
+        "ND-168-2024",
+        "TT-47-2024-BGTVT",
+        "TT-47-2024-BGTVT"
       ],
       "mode": "bm25",
       "passed": true,
       "query": "Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực chung từ ngày nào, và quy định tại khoản 3 Điều 10 có cùng ngày hiệu lực không?",
       "query_date": "2026-06-24",
-      "rank": 5,
+      "rank": 3,
       "relevant_chunk_ids": [
         "LAW-TTATGTDB-2024::dieu_88::khoan_1::0618",
         "LAW-TTATGTDB-2024::dieu_88::khoan_2::0619"
@@ -43658,7 +43659,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_039_effective_dates_law_exception::enriched_text_full::base",
       "matched_chunk_ids": [
@@ -43715,7 +43716,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_039_effective_dates_law_exception::enriched_text_full::normalized",
       "matched_chunk_ids": [
@@ -43772,7 +43773,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_039_effective_dates_law_exception::enriched_text_full::normalized_rerank",
       "matched_chunk_ids": [
@@ -43784,8 +43785,8 @@
         "ND-241-2026::dieu_3::0250",
         "ND-241-2026::dieu_2::khoan_4::0227",
         "ND-241-2026::dieu_28::khoan_2::0210",
-        "ND-241-2026::dieu_2::khoan_2::0224",
-        "ND-241-2026::dieu_2::0219"
+        "TT-13-2025-BCA::dieu_14::khoan_4::0242",
+        "ND-241-2026::dieu_2::khoan_2::0224"
       ],
       "matched_doc_ids": [
         "TT-13-2025-BCA",
@@ -43796,7 +43797,7 @@
         "ND-241-2026",
         "ND-241-2026",
         "ND-241-2026",
-        "ND-241-2026",
+        "TT-13-2025-BCA",
         "ND-241-2026"
       ],
       "mode": "bm25",
@@ -44479,9 +44480,7 @@
         "doc_id": "TT-79-2024-BCA",
         "point": null
       },
-      "failure_types": [
-        "validity_wrong"
-      ],
+      "failure_types": [],
       "id": "gqv2_validation_gqv2_val_041_old_a1_optional_exchange::text_only::base",
       "matched_chunk_ids": [
         "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046",
@@ -44508,7 +44507,7 @@
         "TT-79-2024-BCA"
       ],
       "mode": "bm25",
-      "passed": false,
+      "passed": true,
       "query": "Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?",
       "query_date": "2026-06-24",
       "rank": 1,
@@ -44536,9 +44535,7 @@
         "doc_id": "TT-79-2024-BCA",
         "point": null
       },
-      "failure_types": [
-        "validity_wrong"
-      ],
+      "failure_types": [],
       "id": "gqv2_validation_gqv2_val_041_old_a1_optional_exchange::text_only::normalized",
       "matched_chunk_ids": [
         "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046",
@@ -44565,7 +44562,7 @@
         "TT-47-2024-BGTVT"
       ],
       "mode": "bm25",
-      "passed": false,
+      "passed": true,
       "query": "Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?",
       "query_date": "2026-06-24",
       "rank": 1,
@@ -44593,9 +44590,7 @@
         "doc_id": "TT-79-2024-BCA",
         "point": null
       },
-      "failure_types": [
-        "validity_wrong"
-      ],
+      "failure_types": [],
       "id": "gqv2_validation_gqv2_val_041_old_a1_optional_exchange::text_only::normalized_rerank",
       "matched_chunk_ids": [
         "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046",
@@ -44622,7 +44617,7 @@
         "TT-47-2024-BGTVT"
       ],
       "mode": "bm25",
-      "passed": false,
+      "passed": true,
       "query": "Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?",
       "query_date": "2026-06-24",
       "rank": 1,
@@ -44650,9 +44645,7 @@
         "doc_id": "TT-79-2024-BCA",
         "point": null
       },
-      "failure_types": [
-        "validity_wrong"
-      ],
+      "failure_types": [],
       "id": "gqv2_validation_gqv2_val_041_old_a1_optional_exchange::enriched_text_lite::base",
       "matched_chunk_ids": [
         "TT-47-2024-BGTVT::dieu_23::khoan_2::diem_b::0191",
@@ -44679,7 +44672,7 @@
         "TT-79-2024-BCA"
       ],
       "mode": "bm25",
-      "passed": false,
+      "passed": true,
       "query": "Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?",
       "query_date": "2026-06-24",
       "rank": 2,
@@ -44707,9 +44700,7 @@
         "doc_id": "TT-79-2024-BCA",
         "point": null
       },
-      "failure_types": [
-        "validity_wrong"
-      ],
+      "failure_types": [],
       "id": "gqv2_validation_gqv2_val_041_old_a1_optional_exchange::enriched_text_lite::normalized",
       "matched_chunk_ids": [
         "TT-47-2024-BGTVT::dieu_23::khoan_2::diem_b::0191",
@@ -44736,7 +44727,7 @@
         "TT-47-2024-BGTVT"
       ],
       "mode": "bm25",
-      "passed": false,
+      "passed": true,
       "query": "Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?",
       "query_date": "2026-06-24",
       "rank": 2,
@@ -44764,9 +44755,7 @@
         "doc_id": "TT-79-2024-BCA",
         "point": null
       },
-      "failure_types": [
-        "validity_wrong"
-      ],
+      "failure_types": [],
       "id": "gqv2_validation_gqv2_val_041_old_a1_optional_exchange::enriched_text_lite::normalized_rerank",
       "matched_chunk_ids": [
         "TT-47-2024-BGTVT::dieu_23::khoan_2::diem_b::0191",
@@ -44793,7 +44782,7 @@
         "TT-47-2024-BGTVT"
       ],
       "mode": "bm25",
-      "passed": false,
+      "passed": true,
       "query": "Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?",
       "query_date": "2026-06-24",
       "rank": 2,
@@ -44821,9 +44810,7 @@
         "doc_id": "TT-79-2024-BCA",
         "point": null
       },
-      "failure_types": [
-        "validity_wrong"
-      ],
+      "failure_types": [],
       "id": "gqv2_validation_gqv2_val_041_old_a1_optional_exchange::enriched_text_full::base",
       "matched_chunk_ids": [
         "TT-47-2024-BGTVT::dieu_23::khoan_2::diem_b::0191",
@@ -44850,7 +44837,7 @@
         "TT-47-2024-BGTVT"
       ],
       "mode": "bm25",
-      "passed": false,
+      "passed": true,
       "query": "Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?",
       "query_date": "2026-06-24",
       "rank": 3,
@@ -45067,7 +45054,7 @@
         "point": "a"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_042_license_expired_or_withdrawn::text_only::base",
       "matched_chunk_ids": [
@@ -45125,7 +45112,7 @@
         "point": "a"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_042_license_expired_or_withdrawn::text_only::normalized",
       "matched_chunk_ids": [
@@ -45183,7 +45170,7 @@
         "point": "a"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_042_license_expired_or_withdrawn::text_only::normalized_rerank",
       "matched_chunk_ids": [
@@ -45241,7 +45228,7 @@
         "point": "a"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_042_license_expired_or_withdrawn::enriched_text_lite::base",
       "matched_chunk_ids": [
@@ -45299,7 +45286,7 @@
         "point": "a"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_042_license_expired_or_withdrawn::enriched_text_lite::normalized",
       "matched_chunk_ids": [
@@ -45357,7 +45344,7 @@
         "point": "a"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_042_license_expired_or_withdrawn::enriched_text_lite::normalized_rerank",
       "matched_chunk_ids": [
@@ -45415,7 +45402,7 @@
         "point": "a"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_042_license_expired_or_withdrawn::enriched_text_full::base",
       "matched_chunk_ids": [
@@ -45473,7 +45460,7 @@
         "point": "a"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_042_license_expired_or_withdrawn::enriched_text_full::normalized",
       "matched_chunk_ids": [
@@ -45531,7 +45518,7 @@
         "point": "a"
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_042_license_expired_or_withdrawn::enriched_text_full::normalized_rerank",
       "matched_chunk_ids": [
@@ -45822,24 +45809,24 @@
         "LAW-DUONGBO-2024::dieu_85::khoan_3::0751",
         "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
         "LAW-TTATGTDB-2024::dieu_89::khoan_7::0651",
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "ND-168-2024::dieu_54::khoan_1::0984",
+        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "ND-241-2026::dieu_3::0250",
         "TT-105-2026-BCA::dieu_6::khoan_4::0028",
-        "ND-238-2026::section_or_paragraph::0001",
-        "ND-241-2026::dieu_28::khoan_2::0210"
+        "LAW-TTATGTDB-2024::dieu_58::khoan_1::0359",
+        "ND-238-2026::section_or_paragraph::0001"
       ],
       "matched_doc_ids": [
         "LAW-TTATGTDB-2024",
         "LAW-DUONGBO-2024",
         "LAW-TTATGTDB-2024",
         "LAW-TTATGTDB-2024",
-        "TT-105-2026-BCA",
         "ND-168-2024",
+        "TT-105-2026-BCA",
         "ND-241-2026",
         "TT-105-2026-BCA",
-        "ND-238-2026",
-        "ND-241-2026"
+        "LAW-TTATGTDB-2024",
+        "ND-238-2026"
       ],
       "mode": "bm25",
       "passed": true,
@@ -45986,25 +45973,25 @@
         "LAW-TTATGTDB-2024::dieu_88::khoan_4::0621",
         "LAW-TTATGTDB-2024::dieu_89::khoan_7::0651",
         "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "LAW-DUONGBO-2024::dieu_85::khoan_3::0751",
+        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "TT-105-2026-BCA::dieu_6::khoan_4::0028",
         "TT-105-2026-BCA::dieu_6::khoan_5::0029",
         "ND-168-2024::dieu_54::khoan_1::0984",
-        "ND-241-2026::dieu_28::khoan_1::0204",
-        "TT-105-2026-BCA::dieu_6::khoan_6::0030"
+        "LAW-TTATGTDB-2024::dieu_89::khoan_6::0650",
+        "ND-241-2026::dieu_28::khoan_1::0204"
       ],
       "matched_doc_ids": [
         "LAW-TTATGTDB-2024",
         "LAW-TTATGTDB-2024",
         "LAW-TTATGTDB-2024",
-        "TT-105-2026-BCA",
         "LAW-DUONGBO-2024",
         "TT-105-2026-BCA",
         "TT-105-2026-BCA",
+        "TT-105-2026-BCA",
         "ND-168-2024",
-        "ND-241-2026",
-        "TT-105-2026-BCA"
+        "LAW-TTATGTDB-2024",
+        "ND-241-2026"
       ],
       "mode": "bm25",
       "passed": true,
@@ -46036,7 +46023,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_article"
       ],
       "id": "gqv2_validation_gqv2_val_043_repeal_and_road_transition::enriched_text_full::base",
       "matched_chunk_ids": [
@@ -46093,7 +46080,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_043_repeal_and_road_transition::enriched_text_full::normalized",
       "matched_chunk_ids": [
@@ -46153,33 +46140,33 @@
       "id": "gqv2_validation_gqv2_val_043_repeal_and_road_transition::enriched_text_full::normalized_rerank",
       "matched_chunk_ids": [
         "LAW-DUONGBO-2024::dieu_85::khoan_3::0751",
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
         "LAW-TTATGTDB-2024::dieu_88::khoan_4::0621",
         "LAW-DUONGBO-2024::dieu_84::khoan_4::0747",
         "LAW-TTATGTDB-2024::dieu_89::khoan_7::0651",
-        "ND-241-2026::dieu_28::khoan_2::0210",
-        "ND-241-2026::dieu_28::khoan_1::0204",
         "ND-168-2024::dieu_32::khoan_8::diem_dd::0606",
         "ND-168-2024::dieu_32::khoan_12::diem_a::0620",
-        "LAW-TTATGTDB-2024::dieu_4::khoan_3::0029"
+        "LAW-TTATGTDB-2024::dieu_4::khoan_3::0029",
+        "ND-168-2024::dieu_32::khoan_1::0634",
+        "ND-168-2024::dieu_51::khoan_3::diem_a::0946",
+        "ND-168-2024::dieu_37::khoan_3::diem_b::0705"
       ],
       "matched_doc_ids": [
         "LAW-DUONGBO-2024",
-        "TT-105-2026-BCA",
         "LAW-TTATGTDB-2024",
         "LAW-DUONGBO-2024",
         "LAW-TTATGTDB-2024",
-        "ND-241-2026",
-        "ND-241-2026",
         "ND-168-2024",
         "ND-168-2024",
-        "LAW-TTATGTDB-2024"
+        "LAW-TTATGTDB-2024",
+        "ND-168-2024",
+        "ND-168-2024",
+        "ND-168-2024"
       ],
       "mode": "bm25",
       "passed": true,
       "query": "Khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực, Luật Giao thông đường bộ 2008 và Nghị quyết 73/2022/QH15 hết hiệu lực với những ngoại lệ chuyển tiếp nào?",
       "query_date": "2026-06-24",
-      "rank": 3,
+      "rank": 2,
       "relevant_chunk_ids": [
         "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
         "LAW-TTATGTDB-2024::dieu_88::khoan_4::0621"
@@ -46395,25 +46382,25 @@
       "matched_chunk_ids": [
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268",
         "TT-105-2026-BCA::dieu_4::0019",
-        "TT-51-2025-BCA::dieu_37::khoan_4::0008",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_i::0273",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_e::0270",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_h::0272",
-        "ND-241-2026::dieu_25::khoan_3::0185",
-        "TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026",
-        "TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027",
-        "ND-241-2026::dieu_25::0183"
+        "TT-51-2025-BCA::dieu_37::khoan_4::0008",
+        "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_b::0266",
+        "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267",
+        "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265",
+        "ND-241-2026::dieu_25::khoan_3::0185"
       ],
       "matched_doc_ids": [
         "TT-47-2024-BGTVT",
         "TT-105-2026-BCA",
+        "TT-47-2024-BGTVT",
+        "TT-47-2024-BGTVT",
+        "TT-47-2024-BGTVT",
         "TT-51-2025-BCA",
         "TT-47-2024-BGTVT",
         "TT-47-2024-BGTVT",
         "TT-47-2024-BGTVT",
-        "ND-241-2026",
-        "TT-105-2026-BCA",
-        "TT-105-2026-BCA",
         "ND-241-2026"
       ],
       "mode": "bm25",
@@ -46561,9 +46548,9 @@
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_h::0272",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_b::0266",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267",
-        "TT-105-2026-BCA::dieu_4::0019",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_dd::0269",
+        "TT-105-2026-BCA::dieu_4::0019",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265"
       ],
       "matched_doc_ids": [
@@ -46573,9 +46560,9 @@
         "TT-47-2024-BGTVT",
         "TT-47-2024-BGTVT",
         "TT-47-2024-BGTVT",
+        "TT-47-2024-BGTVT",
+        "TT-47-2024-BGTVT",
         "TT-105-2026-BCA",
-        "TT-47-2024-BGTVT",
-        "TT-47-2024-BGTVT",
         "TT-47-2024-BGTVT"
       ],
       "mode": "bm25",
@@ -46717,27 +46704,27 @@
       "failure_types": [],
       "id": "gqv2_validation_gqv2_val_044_tt47_replacement_date::enriched_text_full::normalized_rerank",
       "matched_chunk_ids": [
-        "TT-105-2026-BCA::dieu_4::0019",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_i::0273",
+        "TT-105-2026-BCA::dieu_4::0019",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268",
-        "TT-105-2026-BCA::dieu_4::khoan_2::0021",
-        "TT-105-2026-BCA::dieu_4::khoan_1::0020",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_e::0270",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_h::0272",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_b::0266",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267",
+        "TT-105-2026-BCA::dieu_4::khoan_2::0021",
+        "TT-105-2026-BCA::dieu_4::khoan_1::0020",
         "TT-47-2024-BGTVT::dieu_20::khoan_5::diem_b::0156"
       ],
       "matched_doc_ids": [
-        "TT-105-2026-BCA",
-        "TT-47-2024-BGTVT",
         "TT-47-2024-BGTVT",
         "TT-105-2026-BCA",
+        "TT-47-2024-BGTVT",
+        "TT-47-2024-BGTVT",
+        "TT-47-2024-BGTVT",
+        "TT-47-2024-BGTVT",
+        "TT-47-2024-BGTVT",
         "TT-105-2026-BCA",
-        "TT-47-2024-BGTVT",
-        "TT-47-2024-BGTVT",
-        "TT-47-2024-BGTVT",
-        "TT-47-2024-BGTVT",
+        "TT-105-2026-BCA",
         "TT-47-2024-BGTVT"
       ],
       "mode": "bm25",
@@ -47389,7 +47376,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_046_delayed_traffic_rule::text_only::base",
       "matched_chunk_ids": [
@@ -47446,7 +47433,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_046_delayed_traffic_rule::text_only::normalized",
       "matched_chunk_ids": [
@@ -47502,39 +47489,37 @@
         "doc_id": "LAW-TTATGTDB-2024",
         "point": null
       },
-      "failure_types": [
-        "missing"
-      ],
+      "failure_types": [],
       "id": "gqv2_validation_gqv2_val_046_delayed_traffic_rule::text_only::normalized_rerank",
       "matched_chunk_ids": [
         "TT-105-2026-BCA::dieu_6::khoan_2::0025",
-        "TT-105-2026-BCA::dieu_6::khoan_4::0028",
-        "ND-241-2026::dieu_3::0250",
-        "ND-241-2026::dieu_28::khoan_2::0210",
         "TT-65-2024-BCA::dieu_10::0049",
         "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267",
         "LAW-DUONGBO-2024::dieu_85::khoan_3::0751",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271",
-        "LAW-DUONGBO-2024::dieu_85::khoan_1::0749"
+        "LAW-DUONGBO-2024::dieu_85::khoan_1::0749",
+        "LAW-TTATGTDB-2024::dieu_88::khoan_1::0618",
+        "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_h::0272",
+        "TT-105-2026-BCA::dieu_6::khoan_4::0028"
       ],
       "matched_doc_ids": [
         "TT-105-2026-BCA",
-        "TT-105-2026-BCA",
-        "ND-241-2026",
-        "ND-241-2026",
         "TT-65-2024-BCA",
         "LAW-TTATGTDB-2024",
         "TT-47-2024-BGTVT",
         "LAW-DUONGBO-2024",
         "TT-47-2024-BGTVT",
-        "LAW-DUONGBO-2024"
+        "LAW-DUONGBO-2024",
+        "LAW-TTATGTDB-2024",
+        "TT-47-2024-BGTVT",
+        "TT-105-2026-BCA"
       ],
       "mode": "bm25",
-      "passed": false,
+      "passed": true,
       "query": "Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?",
       "query_date": "2025-06-01",
-      "rank": null,
+      "rank": 8,
       "relevant_chunk_ids": [
         "LAW-TTATGTDB-2024::dieu_88::khoan_1::0618",
         "LAW-TTATGTDB-2024::dieu_88::khoan_2::0619"
@@ -47560,7 +47545,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_046_delayed_traffic_rule::enriched_text_lite::base",
       "matched_chunk_ids": [
@@ -47617,7 +47602,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_046_delayed_traffic_rule::enriched_text_lite::normalized",
       "matched_chunk_ids": [
@@ -47674,30 +47659,30 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_046_delayed_traffic_rule::enriched_text_lite::normalized_rerank",
       "matched_chunk_ids": [
-        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
-        "ND-241-2026::dieu_1::0211",
-        "ND-241-2026::dieu_2::khoan_4::0227",
-        "ND-241-2026::dieu_28::khoan_2::0210",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267",
-        "ND-241-2026::dieu_3::khoan_2::diem_d::0255",
         "LAW-TTATGTDB-2024::dieu_88::khoan_3::0620",
         "TT-13-2025-BCA::dieu_5::khoan_2::0040",
         "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271",
-        "ND-241-2026::dieu_2::khoan_2::0222"
+        "TT-105-2026-BCA::dieu_6::khoan_2::0025",
+        "ND-241-2026::dieu_1::0211",
+        "TT-13-2025-BCA::dieu_5::khoan_1::diem_c::0052",
+        "TT-65-2024-BCA::dieu_10::0049",
+        "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_h::0272",
+        "ND-241-2026::dieu_2::khoan_4::0227"
       ],
       "matched_doc_ids": [
-        "TT-105-2026-BCA",
-        "ND-241-2026",
-        "ND-241-2026",
-        "ND-241-2026",
         "TT-47-2024-BGTVT",
-        "ND-241-2026",
         "LAW-TTATGTDB-2024",
         "TT-13-2025-BCA",
+        "TT-47-2024-BGTVT",
+        "TT-105-2026-BCA",
+        "ND-241-2026",
+        "TT-13-2025-BCA",
+        "TT-65-2024-BCA",
         "TT-47-2024-BGTVT",
         "ND-241-2026"
       ],
@@ -47731,7 +47716,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_046_delayed_traffic_rule::enriched_text_full::base",
       "matched_chunk_ids": [
@@ -47788,7 +47773,7 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_046_delayed_traffic_rule::enriched_text_full::normalized",
       "matched_chunk_ids": [
@@ -47845,32 +47830,32 @@
         "point": null
       },
       "failure_types": [
-        "missing"
+        "wrong_doc"
       ],
       "id": "gqv2_validation_gqv2_val_046_delayed_traffic_rule::enriched_text_full::normalized_rerank",
       "matched_chunk_ids": [
+        "ND-168-2024::dieu_26::khoan_4::diem_b::0520",
+        "TT-65-2024-BCA::dieu_7::khoan_3::diem_b::0037",
+        "ND-168-2024::dieu_52::khoan_1::0950",
+        "LAW-TTATGTDB-2024::dieu_5::khoan_7::0040",
         "ND-241-2026::dieu_2::khoan_4::0227",
         "ND-241-2026::dieu_1::0211",
-        "ND-241-2026::dieu_28::khoan_4::diem_b::0208",
-        "ND-241-2026::dieu_28::khoan_2::0210",
-        "ND-241-2026::dieu_3::khoan_2::diem_d::0255",
-        "ND-241-2026::dieu_2::khoan_2::diem_e::0233",
-        "ND-168-2024::dieu_26::khoan_4::diem_b::0520",
-        "ND-241-2026::dieu_2::khoan_4::0237",
-        "ND-241-2026::dieu_2::khoan_2::0222",
-        "ND-241-2026::dieu_25::0183"
+        "TT-47-2024-BGTVT::dieu_35::khoan_2::0290",
+        "TT-13-2025-BCA::dieu_14::khoan_3::0194",
+        "ND-168-2024::dieu_26::khoan_14::diem_b::0550",
+        "ND-168-2024::dieu_20::khoan_10::diem_c::0445"
       ],
       "matched_doc_ids": [
-        "ND-241-2026",
-        "ND-241-2026",
-        "ND-241-2026",
-        "ND-241-2026",
-        "ND-241-2026",
-        "ND-241-2026",
         "ND-168-2024",
+        "TT-65-2024-BCA",
+        "ND-168-2024",
+        "LAW-TTATGTDB-2024",
         "ND-241-2026",
         "ND-241-2026",
-        "ND-241-2026"
+        "TT-47-2024-BGTVT",
+        "TT-13-2025-BCA",
+        "ND-168-2024",
+        "ND-168-2024"
       ],
       "mode": "bm25",
       "passed": false,

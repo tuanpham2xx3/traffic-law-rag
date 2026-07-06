@@ -343,7 +343,7 @@ Rules:
 - [x] Re-eval old runtime vs OCR validity candidate.
   - Old runtime corpus: `data/laws/chunks` voi 4076 chunks/7 docs.
   - OCR validity corpus: `data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks` voi 4822 chunks/12 docs.
-  - Ket luan hien tai: OCR validity corpus pass exact-citation nhung BM25 aggregate thap hon old runtime baseline, chua promote runtime/default.
+  - Ket luan hien tai: OCR validity corpus pass exact-citation va best BM25 combo da ngang old runtime best combo; aggregate matrix van thap hon do diagnostic modes, chua promote runtime/default.
 - [~] Chon BM25 mode default dua tren P0 gate, khong dua tren aggregate score.
   - Tam thoi giu query strategy `base`; `text_only` la mode tot nhat tren ca hai corpus, nhung old runtime van thang OCR validity tren BM25 R@10.
 - [ ] Chi thiet ke hybrid sau khi BM25 P0 pass.
@@ -404,14 +404,14 @@ Eval:
 | Metric | Value |
 |---|---:|
 | Total eval rows | 918 |
-| Overall accuracy | 0.862 |
+| Overall accuracy | 0.870 |
 | Exact citation accuracy | 1.000 |
-| BM25 Recall@10 | 0.838 |
-| BM25 MRR@10 | 0.642 |
+| BM25 Recall@10 | 0.848 |
+| BM25 MRR@10 | 0.643 |
 
 | Mode | Cases | R@10 |
 |---|---:|---:|
-| `text_only` | 261 | 0.870 |
+| `text_only` | 261 | 0.874 |
 | `enriched_text_lite` | 261 | 0.851 |
 | `enriched_text_full` | 261 | 0.820 |
 
@@ -419,7 +419,7 @@ Eval:
 |---|---:|---:|---|
 | `base` | 261 | 0.847 | Keep as default |
 | `normalized` | 261 | 0.835 | Eval only |
-| `normalized_rerank` | 261 | 0.858 | Best OCR candidate, still eval only |
+| `normalized_rerank` | 261 | 0.862 | Best OCR candidate, still eval only |
 
 Best observed combo:
 
@@ -427,7 +427,7 @@ Best observed combo:
 |---|---:|---:|
 | `text_only::base` | 87 | 0.862 |
 | `text_only::normalized` | 87 | 0.862 |
-| `text_only::normalized_rerank` | 87 | 0.885 |
+| `text_only::normalized_rerank` | 87 | 0.897 |
 
 Old runtime baseline command:
 
@@ -453,7 +453,7 @@ Old runtime vs OCR validity:
 | Corpus | Chunks | Docs | Exact citation | BM25 R@10 | BM25 MRR@10 | Best combo |
 |---|---:|---:|---:|---:|---:|---|
 | Old runtime `data/laws/chunks` | 4076 | 7 | 1.000 | 0.879 | 0.680 | `text_only::base` / `text_only::normalized` / `text_only::normalized_rerank` at 0.897 |
-| OCR validity candidate | 4822 | 12 | 1.000 | 0.838 | 0.642 | `text_only::normalized_rerank` at 0.885 |
+| OCR validity candidate | 4822 | 12 | 1.000 | 0.848 | 0.643 | `text_only::normalized_rerank` at 0.897 |
 
 Family comparison:
 
@@ -461,20 +461,20 @@ Family comparison:
 |---|---:|---:|---|
 | `exact_citation_lookup` | 1.000 | 1.000 | No regression |
 | `natural_scenario_lookup` | 0.853 | 0.862 | OCR slightly better |
-| `validity_lookup` | 0.918 | 0.824 | OCR regression; fix before promotion |
+| `validity_lookup` | 0.918 | 0.827 | OCR regression remains in aggregate; best combo is acceptable candidate |
 
 Observed regression pattern:
 
 - Validity regression concentrates in `validity_lookup`, not exact citation.
 - OCR validity corpus adds newer amending/future documents; BM25 often retrieves TT-51/TT-105/ND-241/TT-13 chunks ahead of the original effective/repeal article.
 - Some OCR output includes appendix/form-template noise such as `[Cần điền thông tin]`, `Mặt trước`, `Mặt sau`, and pseudo articles like `Điều 1. Quyết định này có hiệu lực từ ngày ký`, which can compete with real legal validity clauses.
-- Heading-aware rerank plus stronger explicit-doc boost improves OCR best combo from 0.862 to 0.885, but still does not beat old runtime best 0.897; keep it eval-only under `normalized_rerank`.
+- Heading-aware rerank, stronger explicit-doc boost, and query-date demotion for future-effective distractors improve OCR best combo from 0.862 to 0.897, matching old runtime best combo; keep it eval-only under `normalized_rerank` until runtime candidate wiring is explicit.
 
 Decision:
 
 ```text
 Do not promote OCR validity corpus/runtime candidate yet.
-Keep old runtime/default while investigating validity_lookup regressions and BM25 metadata/text-mode behavior.
+Keep old runtime/default until `text_only::normalized_rerank` is wired as an explicit candidate route and smoke-tested.
 ```
 
 Sealed `evals/gold/test.yaml` is not used for tuning this hardening phase. It can be converted only as a diagnostic holdout run with an explicit command.
@@ -492,7 +492,7 @@ Phase nay done khi:
 - [ ] `amendment_mapping_lookup` dung relation/chunk sua doi.
 - [ ] `validity_lookup` dung query date, future/conditional khong bi tra nhu active global.
 - [ ] BM25 Recall@10 >= old runtime baseline tren P0/P1, nhung P1 khong duoc bu diem P0.
-  - Current status: fail vs old runtime baseline (`0.838` OCR validity vs `0.879` old runtime BM25 R@10; best combo `0.885` vs `0.897`).
+  - Current status: aggregate matrix remains below old runtime (`0.848` OCR validity vs `0.879` old runtime BM25 R@10), but best combo is now tied (`0.897` vs `0.897`).
 - [ ] Location/citation khong regression.
 - [ ] Runtime smoke test pass neu build release candidate.
 - [ ] RAG answer khong lo cac tu noi bo nhu `chunk`, `indexed`, `theo nguon indexed`.

@@ -211,7 +211,7 @@
 
 - Query: `Thông tư 65/2024/TT-BCA bắt đầu có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `TT-65-2024-BCA`
 - Matched docs: `TT-13-2025-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-13-2025-BCA, TT-47-2024-BGTVT, TT-13-2025-BCA, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `TT-13-2025-BCA::dieu_14::khoan_2::0214, TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0311, TT-79-2024-BCA::dieu_3::khoan_2::0010, TT-13-2025-BCA::dieu_14::khoan_2::0186, TT-47-2024-BGTVT::dieu_4::khoan_1::0024, TT-13-2025-BCA::dieu_14::khoan_3::0235, LAW-TTATGTDB-2024::dieu_27::khoan_2::diem_dd::0023, LAW-TTATGTDB-2024::dieu_27::khoan_2::diem_c::0021, LAW-TTATGTDB-2024::dieu_27::khoan_2::diem_b::0020, LAW-TTATGTDB-2024::dieu_22::khoan_1::0216`
@@ -220,7 +220,7 @@
 
 - Query: `Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-105-2026-BCA, TT-51-2025-BCA, TT-51-2025-BCA, TT-13-2025-BCA, TT-51-2025-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-79-2024-BCA, TT-105-2026-BCA, TT-51-2025-BCA`
 - Matched chunks: `TT-105-2026-BCA::dieu_6::khoan_4::0028, TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-13-2025-BCA::dieu_12::0159, TT-51-2025-BCA::dieu_37::0007, TT-79-2024-BCA::dieu_39::khoan_8::0330, TT-51-2025-BCA::dieu_37::khoan_5::0009, TT-79-2024-BCA::dieu_3::khoan_7::0389, TT-105-2026-BCA::dieu_6::khoan_2::0025, TT-51-2025-BCA::section_or_paragraph::0001`
@@ -229,7 +229,7 @@
 
 - Query: `Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-51-2025-BCA, TT-51-2025-BCA, TT-51-2025-BCA, TT-79-2024-BCA, TT-13-2025-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-105-2026-BCA, TT-51-2025-BCA, TT-79-2024-BCA`
 - Matched chunks: `TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-51-2025-BCA::dieu_37::0007, TT-79-2024-BCA::dieu_3::khoan_7::0389, TT-13-2025-BCA::dieu_12::0159, TT-79-2024-BCA::dieu_39::khoan_3::0325, TT-79-2024-BCA::dieu_3::khoan_8::0390, TT-105-2026-BCA::dieu_6::khoan_4::0028, TT-51-2025-BCA::dieu_37::khoan_5::0009, TT-79-2024-BCA::dieu_39::khoan_8::0330`
@@ -238,16 +238,16 @@
 
 - Query: `Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_article`
 - Expected docs: `TT-79-2024-BCA`
-- Matched docs: `TT-79-2024-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-79-2024-BCA, TT-105-2026-BCA, TT-13-2025-BCA`
-- Matched chunks: `TT-79-2024-BCA::dieu_3::khoan_7::0389, TT-79-2024-BCA::dieu_39::khoan_3::0325, TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-79-2024-BCA::dieu_3::khoan_8::0390, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-79-2024-BCA::dieu_39::khoan_8::0330, TT-51-2025-BCA::dieu_37::0007, TT-79-2024-BCA::dieu_40::khoan_2::0340, TT-105-2026-BCA::dieu_6::khoan_4::0028, TT-13-2025-BCA::dieu_12::0159`
+- Matched docs: `TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-79-2024-BCA`
+- Matched chunks: `TT-79-2024-BCA::dieu_3::khoan_7::0389, TT-79-2024-BCA::dieu_39::khoan_3::0325, TT-79-2024-BCA::dieu_3::khoan_8::0390, TT-79-2024-BCA::dieu_39::khoan_8::0330, TT-79-2024-BCA::dieu_40::khoan_2::0340, TT-79-2024-BCA::section_or_paragraph::0001, TT-79-2024-BCA::dieu_39::khoan_6::0328, TT-79-2024-BCA::dieu_39::khoan_1::0323, TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-79-2024-BCA::dieu_3::khoan_5::0387`
 
 ## gqv2_dev_gqv2_val_tt79_effective_from_2025::enriched_text_lite::base
 
 - Query: `Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_article`
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-105-2026-BCA, TT-79-2024-BCA, TT-79-2024-BCA`
 - Matched chunks: `TT-79-2024-BCA::dieu_2::0346, TT-79-2024-BCA::dieu_2::0349, TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0320, TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321, TT-79-2024-BCA::dieu_39::khoan_3::0325, TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0311, TT-79-2024-BCA::dieu_39::khoan_4::0326, TT-105-2026-BCA::dieu_6::khoan_4::0028, TT-79-2024-BCA::dieu_39::khoan_8::0330, TT-79-2024-BCA::dieu_39::khoan_6::0328`
@@ -256,7 +256,7 @@
 
 - Query: `Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_article`
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA`
 - Matched chunks: `TT-79-2024-BCA::dieu_39::khoan_3::0325, TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0311, TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0320, TT-79-2024-BCA::dieu_39::khoan_1::0323, TT-79-2024-BCA::dieu_37::khoan_8::diem_b::0302, TT-79-2024-BCA::dieu_37::khoan_4::diem_b::0305, TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321, TT-79-2024-BCA::dieu_39::khoan_6::0328, TT-79-2024-BCA::dieu_37::khoan_6::diem_a::0312, TT-79-2024-BCA::dieu_37::khoan_2::0300`
@@ -265,7 +265,7 @@
 
 - Query: `Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_article`
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA`
 - Matched chunks: `TT-79-2024-BCA::dieu_39::khoan_3::0325, TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0311, TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0320, TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321, TT-79-2024-BCA::dieu_39::khoan_1::0323, TT-79-2024-BCA::dieu_37::khoan_8::diem_b::0302, TT-79-2024-BCA::dieu_37::khoan_4::diem_b::0305, TT-79-2024-BCA::dieu_39::khoan_6::0328, TT-79-2024-BCA::dieu_37::khoan_6::diem_a::0312, TT-79-2024-BCA::dieu_37::khoan_2::0300`
@@ -274,7 +274,7 @@
 
 - Query: `Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_article`
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA`
 - Matched chunks: `TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0311, TT-79-2024-BCA::dieu_3::khoan_2::0010, TT-79-2024-BCA::dieu_37::0298, TT-79-2024-BCA::dieu_37::khoan_2::0300, TT-79-2024-BCA::dieu_1::0002, TT-79-2024-BCA::dieu_37::khoan_1::0299, TT-79-2024-BCA::dieu_4::khoan_6::0034, TT-79-2024-BCA::dieu_33::khoan_15::diem_a::0261, TT-79-2024-BCA::dieu_37::khoan_4::diem_a::0304, TT-79-2024-BCA::dieu_37::khoan_4::diem_b::0305`
@@ -283,7 +283,7 @@
 
 - Query: `Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_article`
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA`
 - Matched chunks: `TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0311, TT-79-2024-BCA::dieu_3::khoan_2::0010, TT-79-2024-BCA::dieu_1::0002, TT-79-2024-BCA::dieu_16::khoan_1::diem_dd::0111, TT-79-2024-BCA::dieu_33::khoan_15::diem_a::0261, TT-79-2024-BCA::dieu_15::0103, TT-79-2024-BCA::dieu_14::khoan_1::diem_d::0097, TT-79-2024-BCA::dieu_33::khoan_15::diem_c::0263, TT-79-2024-BCA::dieu_9::khoan_1::0066, TT-79-2024-BCA::dieu_15::khoan_1::0104`
@@ -292,7 +292,7 @@
 
 - Query: `Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_article`
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA`
 - Matched chunks: `TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0311, TT-79-2024-BCA::dieu_3::khoan_2::0010, TT-79-2024-BCA::dieu_1::0002, TT-79-2024-BCA::dieu_16::khoan_1::diem_dd::0111, TT-79-2024-BCA::dieu_33::khoan_15::diem_a::0261, TT-79-2024-BCA::dieu_15::0103, TT-79-2024-BCA::dieu_14::khoan_1::diem_d::0097, TT-79-2024-BCA::dieu_33::khoan_15::diem_c::0263, TT-79-2024-BCA::dieu_9::khoan_1::0066, TT-79-2024-BCA::dieu_15::khoan_1::0104`
@@ -301,7 +301,7 @@
 
 - Query: `Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA với ngoại lệ chuyển tiếp nào cho xe máy chuyên dùng?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-51-2025-BCA, TT-13-2025-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-51-2025-BCA, TT-105-2026-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-51-2025-BCA, TT-79-2024-BCA`
 - Matched chunks: `TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-13-2025-BCA::dieu_12::0159, TT-79-2024-BCA::dieu_39::khoan_8::0330, TT-51-2025-BCA::dieu_37::0007, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-105-2026-BCA::dieu_4::0019, TT-79-2024-BCA::dieu_3::khoan_175::0382, TT-51-2025-BCA::dieu_37::khoan_5::0009, TT-51-2025-BCA::section_or_paragraph::0001, TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321`
@@ -310,7 +310,7 @@
 
 - Query: `Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA với ngoại lệ chuyển tiếp nào cho xe máy chuyên dùng?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-51-2025-BCA, TT-79-2024-BCA, TT-105-2026-BCA, TT-51-2025-BCA, TT-13-2025-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-105-2026-BCA, TT-105-2026-BCA, TT-79-2024-BCA`
 - Matched chunks: `TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-79-2024-BCA::dieu_39::khoan_8::0330, TT-105-2026-BCA::dieu_4::0019, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-13-2025-BCA::dieu_12::0159, TT-79-2024-BCA::dieu_3::khoan_175::0382, TT-51-2025-BCA::dieu_37::0007, TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027, TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026, TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321`
@@ -400,7 +400,7 @@
 
 - Query: `Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có phải đổi ngay không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_clause`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_b::0636, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_c::0637, LAW-TTATGTDB-2024::dieu_89::khoan_4::0648, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_dd::0639, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_d::0627, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_c::0626, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_dd::0628, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_e::0629, LAW-TTATGTDB-2024::dieu_58::khoan_1::0359, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_g::0630`
@@ -409,7 +409,7 @@
 
 - Query: `Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có phải đổi ngay không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_clause`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `LAW-TTATGTDB-2024::dieu_89::khoan_4::0648, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_b::0636, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_c::0637, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_d::0627, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_c::0626, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_dd::0639, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_e::0629, LAW-TTATGTDB-2024::dieu_58::khoan_1::0359, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_dd::0628, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_g::0630`
@@ -418,7 +418,7 @@
 
 - Query: `Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có phải đổi ngay không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_clause`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `LAW-TTATGTDB-2024::dieu_89::khoan_4::0648, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_b::0636, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_c::0637, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_d::0627, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_c::0626, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_dd::0639, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_e::0629, LAW-TTATGTDB-2024::dieu_58::khoan_1::0359, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_dd::0628, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_g::0630`
@@ -427,7 +427,7 @@
 
 - Query: `Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có phải đổi ngay không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_clause`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_dd::0628, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_e::0629, LAW-TTATGTDB-2024::dieu_89::khoan_4::0648, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_i::0632, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_g::0630, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_k::0633, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_c::0626, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_dd::0639, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_d::0638, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_b::0636`
@@ -436,7 +436,7 @@
 
 - Query: `Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có phải đổi ngay không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_clause`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `LAW-TTATGTDB-2024::dieu_89::khoan_4::0648, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_dd::0628, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_e::0629, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_i::0632, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_g::0630, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_k::0633, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_c::0626, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_d::0627, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_d::0638, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_b::0625`
@@ -445,7 +445,7 @@
 
 - Query: `Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có phải đổi ngay không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_clause`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `LAW-TTATGTDB-2024::dieu_89::khoan_4::0648, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_dd::0628, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_e::0629, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_i::0632, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_g::0630, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_k::0633, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_c::0626, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_d::0627, LAW-TTATGTDB-2024::dieu_89::khoan_3::diem_d::0638, LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_b::0625`
@@ -454,7 +454,7 @@
 
 - Query: `Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có phải đổi ngay không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `TT-13-2025-BCA, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, TT-105-2026-BCA, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024`
 - Matched chunks: `TT-13-2025-BCA::dieu_6::0120, ND-168-2024::dieu_32::khoan_1::0634, ND-168-2024::dieu_17::khoan_10::diem_c::0910, ND-168-2024::dieu_17::khoan_10::diem_b::0909, ND-168-2024::dieu_51::khoan_3::diem_a::0946, TT-105-2026-BCA::dieu_1::khoan_1::0016, ND-168-2024::dieu_21::khoan_2::diem_dd::0454, ND-168-2024::dieu_50::khoan_3::diem_a::0938, ND-168-2024::dieu_32::khoan_19::diem_dd::0653, ND-168-2024::dieu_32::khoan_20::0658`
@@ -463,7 +463,7 @@
 
 - Query: `Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có phải đổi ngay không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, TT-13-2025-BCA, ND-168-2024, ND-168-2024, ND-168-2024`
 - Matched chunks: `ND-168-2024::dieu_32::khoan_1::0634, ND-168-2024::dieu_17::khoan_10::diem_c::0910, ND-168-2024::dieu_17::khoan_10::diem_b::0909, ND-168-2024::dieu_51::khoan_3::diem_a::0946, ND-168-2024::dieu_32::khoan_19::diem_dd::0653, ND-168-2024::dieu_50::khoan_3::diem_a::0938, TT-13-2025-BCA::dieu_6::0120, ND-168-2024::dieu_21::khoan_2::diem_dd::0454, ND-168-2024::dieu_32::khoan_20::0658, ND-168-2024::dieu_32::khoan_12::diem_d::0622`
@@ -472,7 +472,7 @@
 
 - Query: `Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có phải đổi ngay không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-168-2024, ND-168-2024, TT-13-2025-BCA, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, TT-13-2025-BCA, TT-65-2024-BCA, ND-168-2024`
 - Matched chunks: `ND-168-2024::dieu_32::khoan_1::0634, ND-168-2024::dieu_17::khoan_10::diem_c::0910, TT-13-2025-BCA::dieu_14::khoan_4::0242, ND-168-2024::dieu_17::khoan_10::diem_b::0909, ND-168-2024::dieu_51::khoan_3::diem_a::0946, ND-168-2024::dieu_32::khoan_19::diem_dd::0653, ND-168-2024::dieu_50::khoan_3::diem_a::0938, TT-13-2025-BCA::dieu_6::0120, TT-65-2024-BCA::dieu_11::khoan_3::0055, ND-168-2024::dieu_21::khoan_2::diem_dd::0454`
@@ -481,7 +481,7 @@
 
 - Query: `Thông tư 79/2024/TT-BCA có bãi bỏ Điều 2 Thông tư 28/2024/TT-BCA không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-105-2026-BCA, TT-51-2025-BCA, TT-51-2025-BCA, TT-105-2026-BCA, TT-105-2026-BCA, TT-51-2025-BCA, TT-51-2025-BCA, TT-13-2025-BCA, TT-13-2025-BCA, TT-51-2025-BCA`
 - Matched chunks: `TT-105-2026-BCA::dieu_4::0019, TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-51-2025-BCA::dieu_37::khoan_5::0009, TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027, TT-105-2026-BCA::dieu_6::khoan_2::0025, TT-51-2025-BCA::section_or_paragraph::0001, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-13-2025-BCA::dieu_12::0159, TT-13-2025-BCA::dieu_12::khoan_12::0175, TT-51-2025-BCA::dieu_37::0007`
@@ -490,7 +490,7 @@
 
 - Query: `Thông tư 79/2024/TT-BCA có bãi bỏ Điều 2 Thông tư 28/2024/TT-BCA không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-105-2026-BCA, TT-51-2025-BCA, TT-105-2026-BCA, TT-51-2025-BCA, TT-51-2025-BCA, TT-105-2026-BCA, TT-105-2026-BCA, TT-13-2025-BCA, TT-13-2025-BCA, TT-51-2025-BCA`
 - Matched chunks: `TT-105-2026-BCA::dieu_4::0019, TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027, TT-51-2025-BCA::dieu_37::khoan_5::0009, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-105-2026-BCA::dieu_6::khoan_2::0025, TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026, TT-13-2025-BCA::dieu_12::khoan_12::0175, TT-13-2025-BCA::dieu_12::0159, TT-51-2025-BCA::dieu_37::0007`
@@ -688,7 +688,7 @@
 
 - Query: `Luật Đường bộ 2024 nhìn chung có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-DUONGBO-2024`
 - Matched docs: `LAW-TTATGTDB-2024, LAW-DUONGBO-2024, TT-105-2026-BCA, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, TT-13-2025-BCA, TT-13-2025-BCA, TT-79-2024-BCA, TT-79-2024-BCA`
 - Matched chunks: `LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, LAW-DUONGBO-2024::dieu_85::khoan_3::0751, TT-105-2026-BCA::dieu_6::khoan_2::0025, LAW-TTATGTDB-2024::dieu_88::khoan_4::0621, LAW-TTATGTDB-2024::dieu_88::khoan_2::0619, LAW-TTATGTDB-2024::dieu_88::khoan_1::0618, TT-13-2025-BCA::dieu_2::0003, TT-13-2025-BCA::dieu_2::0006, TT-79-2024-BCA::dieu_2::0346, TT-79-2024-BCA::dieu_2::0349`
@@ -697,7 +697,7 @@
 
 - Query: `Luật Đường bộ 2024 nhìn chung có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-DUONGBO-2024`
 - Matched docs: `LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-DUONGBO-2024, TT-79-2024-BCA, ND-168-2024, TT-13-2025-BCA, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, TT-13-2025-BCA, LAW-TTATGTDB-2024`
 - Matched chunks: `LAW-TTATGTDB-2024::dieu_20::khoan_1::0205, LAW-TTATGTDB-2024::dieu_27::khoan_2::diem_d::0022, LAW-DUONGBO-2024::dieu_2::khoan_5::0008, TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0311, ND-168-2024::dieu_8::khoan_3::diem_c::0196, TT-13-2025-BCA::dieu_14::khoan_2::0214, LAW-TTATGTDB-2024::dieu_27::khoan_2::diem_dd::0023, LAW-TTATGTDB-2024::dieu_27::khoan_2::diem_c::0021, TT-13-2025-BCA::dieu_14::khoan_2::0186, LAW-TTATGTDB-2024::dieu_17::khoan_2::diem_a::0176`
@@ -706,7 +706,7 @@
 
 - Query: `Luật Đường bộ 2024 nhìn chung có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_article`
 - Expected docs: `LAW-DUONGBO-2024`
 - Matched docs: `LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, TT-13-2025-BCA, TT-79-2024-BCA, LAW-TTATGTDB-2024, TT-13-2025-BCA, LAW-TTATGTDB-2024, LAW-DUONGBO-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `LAW-DUONGBO-2024::dieu_2::khoan_5::0008, LAW-DUONGBO-2024::dieu_32::khoan_3::diem_i::0345, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_c::0142, TT-13-2025-BCA::dieu_14::khoan_2::0214, TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0311, LAW-TTATGTDB-2024::dieu_20::khoan_1::0205, TT-13-2025-BCA::dieu_14::khoan_2::0186, LAW-TTATGTDB-2024::dieu_27::khoan_2::diem_d::0022, LAW-DUONGBO-2024::dieu_24::khoan_5::0255, LAW-TTATGTDB-2024::dieu_17::khoan_2::diem_a::0176`
@@ -715,7 +715,7 @@
 
 - Query: `Luật Đường bộ 2024 nhìn chung có hiệu lực từ ngày nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_article`
 - Expected docs: `LAW-DUONGBO-2024`
 - Matched docs: `LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, TT-13-2025-BCA, LAW-DUONGBO-2024, TT-13-2025-BCA, LAW-DUONGBO-2024`
 - Matched chunks: `LAW-DUONGBO-2024::dieu_2::khoan_5::0008, LAW-DUONGBO-2024::dieu_32::khoan_3::diem_i::0345, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_c::0142, LAW-DUONGBO-2024::dieu_24::khoan_5::0255, LAW-DUONGBO-2024::dieu_5::khoan_3::0029, LAW-DUONGBO-2024::dieu_16::khoan_2::diem_b::0133, TT-13-2025-BCA::dieu_14::khoan_2::0214, LAW-DUONGBO-2024::dieu_16::khoan_4::diem_b::0137, TT-13-2025-BCA::dieu_14::khoan_2::0186, LAW-DUONGBO-2024::dieu_23::khoan_5::diem_c::0241`
@@ -760,7 +760,7 @@
 
 - Query: `Những quy định nào của Luật Đường bộ 2024 có hiệu lực sớm từ ngày 01/10/2024?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-DUONGBO-2024`
 - Matched docs: `TT-13-2025-BCA, TT-13-2025-BCA, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `TT-13-2025-BCA::dieu_14::khoan_2::0214, TT-13-2025-BCA::dieu_14::khoan_2::0186, LAW-TTATGTDB-2024::dieu_27::khoan_2::diem_d::0022, LAW-TTATGTDB-2024::dieu_8::khoan_1::0059, LAW-TTATGTDB-2024::dieu_6::khoan_3::0044, LAW-TTATGTDB-2024::dieu_5::khoan_1::0034, LAW-TTATGTDB-2024::dieu_3::khoan_4::0022, LAW-TTATGTDB-2024::dieu_6::khoan_1::0042, LAW-TTATGTDB-2024::dieu_9::khoan_24::0091, LAW-TTATGTDB-2024::dieu_9::khoan_13::0080`
@@ -769,7 +769,7 @@
 
 - Query: `Những quy định nào của Luật Đường bộ 2024 có hiệu lực sớm từ ngày 01/10/2024?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-DUONGBO-2024`
 - Matched docs: `TT-13-2025-BCA, TT-13-2025-BCA, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-DUONGBO-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `TT-13-2025-BCA::dieu_14::khoan_2::0214, TT-13-2025-BCA::dieu_14::khoan_2::0186, LAW-TTATGTDB-2024::dieu_27::khoan_2::diem_d::0022, LAW-TTATGTDB-2024::dieu_80::khoan_3::0547, LAW-TTATGTDB-2024::dieu_8::khoan_1::0059, LAW-DUONGBO-2024::dieu_5::khoan_4::0030, LAW-TTATGTDB-2024::dieu_6::khoan_3::0044, LAW-TTATGTDB-2024::dieu_9::khoan_24::0091, LAW-TTATGTDB-2024::dieu_3::khoan_4::0022, LAW-TTATGTDB-2024::dieu_4::khoan_5::0031`
@@ -859,7 +859,7 @@
 
 - Query: `Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực chung từ ngày nào, và quy định tại khoản 3 Điều 10 có cùng ngày hiệu lực không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `TT-105-2026-BCA, LAW-TTATGTDB-2024, ND-241-2026, TT-105-2026-BCA, ND-241-2026, ND-241-2026, ND-241-2026, TT-105-2026-BCA, TT-47-2024-BGTVT, ND-241-2026`
 - Matched chunks: `TT-105-2026-BCA::dieu_6::khoan_2::0025, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, ND-241-2026::dieu_2::khoan_2::0222, TT-105-2026-BCA::dieu_6::khoan_4::0028, ND-241-2026::dieu_1::0211, ND-241-2026::dieu_3::khoan_2::diem_d::0255, ND-241-2026::dieu_2::khoan_4::0227, TT-105-2026-BCA::dieu_6::khoan_6::0030, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, ND-241-2026::dieu_2::khoan_2::0224`
@@ -868,7 +868,7 @@
 
 - Query: `Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực chung từ ngày nào, và quy định tại khoản 3 Điều 10 có cùng ngày hiệu lực không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `TT-105-2026-BCA, LAW-TTATGTDB-2024, TT-105-2026-BCA, TT-47-2024-BGTVT, ND-241-2026, ND-241-2026, ND-241-2026, TT-105-2026-BCA, TT-47-2024-BGTVT, ND-241-2026`
 - Matched chunks: `TT-105-2026-BCA::dieu_6::khoan_2::0025, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, TT-105-2026-BCA::dieu_6::khoan_4::0028, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, ND-241-2026::dieu_2::khoan_2::0222, ND-241-2026::dieu_1::0211, ND-241-2026::dieu_3::khoan_2::diem_d::0255, TT-105-2026-BCA::dieu_6::khoan_6::0030, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268, ND-241-2026::dieu_2::khoan_4::0227`
@@ -877,7 +877,7 @@
 
 - Query: `Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực chung từ ngày nào, và quy định tại khoản 3 Điều 10 có cùng ngày hiệu lực không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026`
 - Matched chunks: `ND-241-2026::dieu_3::0250, ND-241-2026::dieu_2::khoan_2::0222, ND-241-2026::dieu_2::khoan_2::diem_e::0233, ND-241-2026::dieu_28::khoan_2::0210, ND-241-2026::dieu_1::0211, ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_2::0219, ND-241-2026::dieu_3::khoan_2::diem_d::0255, ND-241-2026::dieu_2::khoan_2::0224, ND-241-2026::dieu_3::0248`
@@ -886,7 +886,7 @@
 
 - Query: `Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực chung từ ngày nào, và quy định tại khoản 3 Điều 10 có cùng ngày hiệu lực không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026`
 - Matched chunks: `ND-241-2026::dieu_1::0211, ND-241-2026::dieu_3::khoan_2::diem_d::0255, ND-241-2026::dieu_2::khoan_2::diem_e::0233, ND-241-2026::dieu_2::khoan_2::0222, ND-241-2026::dieu_3::0250, ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_28::khoan_2::0210, ND-241-2026::dieu_2::khoan_2::0224, ND-241-2026::dieu_2::0219, ND-241-2026::dieu_2::khoan_4::0237`
@@ -895,79 +895,16 @@
 
 - Query: `Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực chung từ ngày nào, và quy định tại khoản 3 Điều 10 có cùng ngày hiệu lực không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
-- Matched docs: `TT-13-2025-BCA, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026`
-- Matched chunks: `TT-13-2025-BCA::dieu_14::khoan_2::0186, ND-241-2026::dieu_1::0211, ND-241-2026::dieu_3::khoan_2::diem_d::0255, ND-241-2026::dieu_2::khoan_2::diem_e::0233, ND-241-2026::dieu_2::khoan_2::0222, ND-241-2026::dieu_3::0250, ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_28::khoan_2::0210, ND-241-2026::dieu_2::khoan_2::0224, ND-241-2026::dieu_2::0219`
-
-## gqv2_validation_gqv2_val_041_old_a1_optional_exchange::text_only::base
-
-- Query: `Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?`
-- Mode: `bm25`
-- Failure types: `validity_wrong`
-- Expected docs: `TT-79-2024-BCA`
-- Matched docs: `TT-79-2024-BCA, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA`
-- Matched chunks: `TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046, TT-79-2024-BCA::dieu_6::khoan_4::0044, TT-47-2024-BGTVT::dieu_22::khoan_1::diem_h::0185, TT-47-2024-BGTVT::dieu_21::khoan_1::diem_i::0173, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_b::0202, TT-47-2024-BGTVT::dieu_23::khoan_2::diem_b::0191, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_a::0201, TT-79-2024-BCA::dieu_32::khoan_3::diem_b::0225, TT-79-2024-BCA::dieu_6::khoan_5::diem_a::0045, TT-79-2024-BCA::dieu_7::khoan_4::diem_a::0059`
-
-## gqv2_validation_gqv2_val_041_old_a1_optional_exchange::text_only::normalized
-
-- Query: `Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?`
-- Mode: `bm25`
-- Failure types: `validity_wrong`
-- Expected docs: `TT-79-2024-BCA`
-- Matched docs: `TT-79-2024-BCA, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-79-2024-BCA, TT-47-2024-BGTVT`
-- Matched chunks: `TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046, TT-79-2024-BCA::dieu_6::khoan_4::0044, TT-47-2024-BGTVT::dieu_22::khoan_1::diem_h::0185, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_b::0202, TT-47-2024-BGTVT::dieu_21::khoan_1::diem_i::0173, TT-47-2024-BGTVT::dieu_23::khoan_2::diem_b::0191, TT-79-2024-BCA::dieu_32::khoan_3::diem_b::0225, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_a::0201, TT-79-2024-BCA::dieu_6::khoan_5::diem_a::0045, TT-47-2024-BGTVT::dieu_24::khoan_5::diem_b::0204`
-
-## gqv2_validation_gqv2_val_041_old_a1_optional_exchange::text_only::normalized_rerank
-
-- Query: `Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?`
-- Mode: `bm25`
-- Failure types: `validity_wrong`
-- Expected docs: `TT-79-2024-BCA`
-- Matched docs: `TT-79-2024-BCA, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-79-2024-BCA, TT-47-2024-BGTVT`
-- Matched chunks: `TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046, TT-79-2024-BCA::dieu_6::khoan_4::0044, TT-47-2024-BGTVT::dieu_22::khoan_1::diem_h::0185, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_b::0202, TT-47-2024-BGTVT::dieu_21::khoan_1::diem_i::0173, TT-47-2024-BGTVT::dieu_23::khoan_2::diem_b::0191, TT-79-2024-BCA::dieu_32::khoan_3::diem_b::0225, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_a::0201, TT-79-2024-BCA::dieu_6::khoan_5::diem_a::0045, TT-47-2024-BGTVT::dieu_24::khoan_5::diem_b::0204`
-
-## gqv2_validation_gqv2_val_041_old_a1_optional_exchange::enriched_text_lite::base
-
-- Query: `Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?`
-- Mode: `bm25`
-- Failure types: `validity_wrong`
-- Expected docs: `TT-79-2024-BCA`
-- Matched docs: `TT-47-2024-BGTVT, TT-79-2024-BCA, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-79-2024-BCA, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-79-2024-BCA`
-- Matched chunks: `TT-47-2024-BGTVT::dieu_23::khoan_2::diem_b::0191, TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046, TT-79-2024-BCA::dieu_32::khoan_3::diem_b::0225, TT-47-2024-BGTVT::dieu_24::khoan_5::diem_b::0204, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_b::0202, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_a::0201, TT-79-2024-BCA::dieu_6::khoan_4::0044, TT-79-2024-BCA::dieu_3::0355, TT-47-2024-BGTVT::dieu_22::khoan_1::diem_h::0185, TT-79-2024-BCA::dieu_32::khoan_3::diem_a::0224`
-
-## gqv2_validation_gqv2_val_041_old_a1_optional_exchange::enriched_text_lite::normalized
-
-- Query: `Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?`
-- Mode: `bm25`
-- Failure types: `validity_wrong`
-- Expected docs: `TT-79-2024-BCA`
-- Matched docs: `TT-47-2024-BGTVT, TT-79-2024-BCA, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-79-2024-BCA, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT`
-- Matched chunks: `TT-47-2024-BGTVT::dieu_23::khoan_2::diem_b::0191, TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046, TT-79-2024-BCA::dieu_32::khoan_3::diem_b::0225, TT-47-2024-BGTVT::dieu_24::khoan_5::diem_b::0204, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_b::0202, TT-79-2024-BCA::dieu_6::khoan_4::0044, TT-79-2024-BCA::dieu_3::0355, TT-47-2024-BGTVT::dieu_22::khoan_1::diem_h::0185, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_a::0201, TT-47-2024-BGTVT::dieu_23::khoan_2::diem_a::0190`
-
-## gqv2_validation_gqv2_val_041_old_a1_optional_exchange::enriched_text_lite::normalized_rerank
-
-- Query: `Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?`
-- Mode: `bm25`
-- Failure types: `validity_wrong`
-- Expected docs: `TT-79-2024-BCA`
-- Matched docs: `TT-47-2024-BGTVT, TT-79-2024-BCA, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-79-2024-BCA, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT`
-- Matched chunks: `TT-47-2024-BGTVT::dieu_23::khoan_2::diem_b::0191, TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046, TT-79-2024-BCA::dieu_32::khoan_3::diem_b::0225, TT-47-2024-BGTVT::dieu_24::khoan_5::diem_b::0204, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_b::0202, TT-79-2024-BCA::dieu_6::khoan_4::0044, TT-79-2024-BCA::dieu_3::0355, TT-47-2024-BGTVT::dieu_22::khoan_1::diem_h::0185, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_a::0201, TT-47-2024-BGTVT::dieu_23::khoan_2::diem_a::0190`
-
-## gqv2_validation_gqv2_val_041_old_a1_optional_exchange::enriched_text_full::base
-
-- Query: `Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?`
-- Mode: `bm25`
-- Failure types: `validity_wrong`
-- Expected docs: `TT-79-2024-BCA`
-- Matched docs: `TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-79-2024-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-79-2024-BCA, TT-47-2024-BGTVT, TT-47-2024-BGTVT`
-- Matched chunks: `TT-47-2024-BGTVT::dieu_23::khoan_2::diem_b::0191, TT-47-2024-BGTVT::dieu_24::khoan_5::diem_b::0204, TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046, TT-79-2024-BCA::dieu_6::khoan_4::0044, TT-79-2024-BCA::dieu_32::khoan_3::diem_b::0225, TT-47-2024-BGTVT::dieu_24::khoan_4::diem_b::0202, TT-47-2024-BGTVT::dieu_24::khoan_5::diem_a::0203, TT-79-2024-BCA::dieu_3::0355, TT-47-2024-BGTVT::dieu_21::khoan_1::diem_i::0173, TT-47-2024-BGTVT::dieu_22::khoan_1::diem_h::0185`
+- Matched docs: `TT-13-2025-BCA, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, TT-13-2025-BCA, ND-241-2026`
+- Matched chunks: `TT-13-2025-BCA::dieu_14::khoan_2::0186, ND-241-2026::dieu_1::0211, ND-241-2026::dieu_3::khoan_2::diem_d::0255, ND-241-2026::dieu_2::khoan_2::diem_e::0233, ND-241-2026::dieu_2::khoan_2::0222, ND-241-2026::dieu_3::0250, ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_28::khoan_2::0210, TT-13-2025-BCA::dieu_14::khoan_4::0242, ND-241-2026::dieu_2::khoan_2::0224`
 
 ## gqv2_validation_gqv2_val_042_license_expired_or_withdrawn::text_only::base
 
 - Query: `Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn còn điểm không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, LAW-DUONGBO-2024, LAW-TTATGTDB-2024, LAW-DUONGBO-2024, ND-168-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `ND-168-2024::dieu_18::khoan_8::diem_b::0407, ND-168-2024::dieu_18::khoan_7::diem_b::0400, ND-168-2024::dieu_18::khoan_5::diem_a::0395, ND-168-2024::dieu_50::khoan_2::diem_c::0934, ND-168-2024::dieu_19::khoan_2::0412, LAW-DUONGBO-2024::dieu_58::khoan_2::diem_g::0576, LAW-TTATGTDB-2024::dieu_58::khoan_3::0361, LAW-DUONGBO-2024::dieu_62::khoan_2::diem_b::0613, ND-168-2024::dieu_21::khoan_12::diem_c::0479, LAW-TTATGTDB-2024::dieu_57::khoan_8::diem_a::0353`
@@ -976,7 +913,7 @@
 
 - Query: `Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn còn điểm không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, LAW-DUONGBO-2024, ND-168-2024, LAW-TTATGTDB-2024, LAW-DUONGBO-2024, ND-168-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `ND-168-2024::dieu_18::khoan_8::diem_b::0407, ND-168-2024::dieu_18::khoan_5::diem_a::0395, ND-168-2024::dieu_18::khoan_7::diem_b::0400, ND-168-2024::dieu_50::khoan_2::diem_c::0934, LAW-DUONGBO-2024::dieu_58::khoan_2::diem_g::0576, ND-168-2024::dieu_19::khoan_2::0412, LAW-TTATGTDB-2024::dieu_58::khoan_3::0361, LAW-DUONGBO-2024::dieu_62::khoan_2::diem_b::0613, ND-168-2024::dieu_3::khoan_4::diem_b::0039, LAW-TTATGTDB-2024::dieu_62::khoan_5::diem_c::0408`
@@ -985,7 +922,7 @@
 
 - Query: `Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn còn điểm không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, LAW-DUONGBO-2024, ND-168-2024, LAW-TTATGTDB-2024, LAW-DUONGBO-2024, ND-168-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `ND-168-2024::dieu_18::khoan_8::diem_b::0407, ND-168-2024::dieu_18::khoan_5::diem_a::0395, ND-168-2024::dieu_18::khoan_7::diem_b::0400, ND-168-2024::dieu_50::khoan_2::diem_c::0934, LAW-DUONGBO-2024::dieu_58::khoan_2::diem_g::0576, ND-168-2024::dieu_19::khoan_2::0412, LAW-TTATGTDB-2024::dieu_58::khoan_3::0361, LAW-DUONGBO-2024::dieu_62::khoan_2::diem_b::0613, ND-168-2024::dieu_3::khoan_4::diem_b::0039, LAW-TTATGTDB-2024::dieu_62::khoan_5::diem_c::0408`
@@ -994,7 +931,7 @@
 
 - Query: `Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn còn điểm không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-168-2024, ND-168-2024, LAW-TTATGTDB-2024, ND-168-2024, ND-168-2024, ND-168-2024, LAW-TTATGTDB-2024, ND-168-2024, LAW-TTATGTDB-2024, ND-168-2024`
 - Matched chunks: `ND-168-2024::dieu_3::khoan_4::diem_b::0039, ND-168-2024::dieu_19::khoan_2::0412, LAW-TTATGTDB-2024::dieu_58::khoan_3::0361, ND-168-2024::dieu_18::khoan_5::diem_a::0395, ND-168-2024::dieu_18::khoan_8::diem_b::0407, ND-168-2024::dieu_18::khoan_7::diem_b::0400, LAW-TTATGTDB-2024::dieu_62::khoan_5::diem_c::0408, ND-168-2024::dieu_51::khoan_2::diem_c::0945, LAW-TTATGTDB-2024::dieu_57::khoan_8::diem_a::0353, ND-168-2024::dieu_50::khoan_2::diem_c::0934`
@@ -1003,7 +940,7 @@
 
 - Query: `Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn còn điểm không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-168-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024`
 - Matched chunks: `ND-168-2024::dieu_3::khoan_4::diem_b::0039, LAW-TTATGTDB-2024::dieu_62::khoan_5::diem_c::0408, LAW-TTATGTDB-2024::dieu_58::khoan_3::0361, ND-168-2024::dieu_19::khoan_2::0412, ND-168-2024::dieu_18::khoan_5::diem_a::0395, ND-168-2024::dieu_51::khoan_2::diem_c::0945, ND-168-2024::dieu_18::khoan_8::diem_b::0407, ND-168-2024::dieu_18::khoan_7::diem_b::0400, ND-168-2024::dieu_3::khoan_4::diem_a::0038, ND-168-2024::dieu_50::khoan_2::diem_c::0934`
@@ -1012,7 +949,7 @@
 
 - Query: `Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn còn điểm không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-168-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024`
 - Matched chunks: `ND-168-2024::dieu_3::khoan_4::diem_b::0039, LAW-TTATGTDB-2024::dieu_62::khoan_5::diem_c::0408, LAW-TTATGTDB-2024::dieu_58::khoan_3::0361, ND-168-2024::dieu_19::khoan_2::0412, ND-168-2024::dieu_18::khoan_5::diem_a::0395, ND-168-2024::dieu_51::khoan_2::diem_c::0945, ND-168-2024::dieu_18::khoan_8::diem_b::0407, ND-168-2024::dieu_18::khoan_7::diem_b::0400, ND-168-2024::dieu_3::khoan_4::diem_a::0038, ND-168-2024::dieu_50::khoan_2::diem_c::0934`
@@ -1021,7 +958,7 @@
 
 - Query: `Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn còn điểm không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-168-2024, LAW-TTATGTDB-2024, ND-168-2024, ND-168-2024, LAW-TTATGTDB-2024, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `ND-168-2024::dieu_3::khoan_4::diem_b::0039, LAW-TTATGTDB-2024::dieu_62::khoan_5::diem_c::0408, ND-168-2024::dieu_3::khoan_4::diem_a::0038, ND-168-2024::dieu_19::khoan_2::0412, LAW-TTATGTDB-2024::dieu_58::khoan_3::0361, ND-168-2024::dieu_51::khoan_2::diem_c::0945, ND-168-2024::dieu_18::khoan_5::diem_a::0395, ND-168-2024::dieu_18::khoan_8::diem_b::0407, ND-168-2024::dieu_18::khoan_7::diem_b::0400, LAW-TTATGTDB-2024::dieu_62::khoan_2::diem_b::0399`
@@ -1030,7 +967,7 @@
 
 - Query: `Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn còn điểm không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-168-2024, ND-168-2024, LAW-TTATGTDB-2024, ND-168-2024, LAW-TTATGTDB-2024, ND-168-2024, ND-168-2024, TT-13-2025-BCA, ND-168-2024, TT-47-2024-BGTVT`
 - Matched chunks: `ND-168-2024::dieu_3::khoan_4::diem_b::0039, ND-168-2024::dieu_3::khoan_4::diem_a::0038, LAW-TTATGTDB-2024::dieu_62::khoan_5::diem_c::0408, ND-168-2024::dieu_51::khoan_2::diem_c::0945, LAW-TTATGTDB-2024::dieu_58::khoan_3::0361, ND-168-2024::dieu_19::khoan_2::0412, ND-168-2024::dieu_51::khoan_2::diem_a::0943, TT-13-2025-BCA::dieu_14::khoan_4::0242, ND-168-2024::dieu_51::khoan_3::diem_c::0948, TT-47-2024-BGTVT::dieu_35::khoan_2::0290`
@@ -1039,7 +976,7 @@
 
 - Query: `Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không, và người lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn còn điểm không?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-168-2024, ND-168-2024, LAW-TTATGTDB-2024, ND-168-2024, LAW-TTATGTDB-2024, TT-13-2025-BCA, ND-168-2024, TT-65-2024-BCA, ND-168-2024, ND-168-2024`
 - Matched chunks: `ND-168-2024::dieu_3::khoan_4::diem_b::0039, ND-168-2024::dieu_3::khoan_4::diem_a::0038, LAW-TTATGTDB-2024::dieu_62::khoan_5::diem_c::0408, ND-168-2024::dieu_51::khoan_2::diem_c::0945, LAW-TTATGTDB-2024::dieu_58::khoan_3::0361, TT-13-2025-BCA::dieu_14::khoan_4::0242, ND-168-2024::dieu_19::khoan_2::0412, TT-65-2024-BCA::dieu_11::khoan_3::0055, ND-168-2024::dieu_51::khoan_2::diem_a::0943, ND-168-2024::dieu_51::khoan_3::diem_c::0948`
@@ -1048,7 +985,7 @@
 
 - Query: `Khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực, Luật Giao thông đường bộ 2008 và Nghị quyết 73/2022/QH15 hết hiệu lực với những ngoại lệ chuyển tiếp nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_article`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `LAW-TTATGTDB-2024, ND-241-2026, ND-168-2024, ND-168-2024, LAW-DUONGBO-2024, ND-241-2026, ND-168-2024, ND-168-2024, TT-105-2026-BCA, ND-241-2026`
 - Matched chunks: `LAW-TTATGTDB-2024::dieu_4::khoan_3::0029, ND-241-2026::dieu_28::khoan_1::0204, ND-168-2024::dieu_51::khoan_3::diem_a::0946, ND-168-2024::dieu_32::khoan_8::diem_dd::0606, LAW-DUONGBO-2024::dieu_85::khoan_3::0751, ND-241-2026::dieu_28::khoan_2::0210, ND-168-2024::dieu_32::khoan_12::diem_a::0620, ND-168-2024::dieu_32::khoan_1::0634, TT-105-2026-BCA::dieu_6::khoan_2::0025, ND-241-2026::dieu_28::khoan_3::0206`
@@ -1057,7 +994,7 @@
 
 - Query: `Khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực, Luật Giao thông đường bộ 2008 và Nghị quyết 73/2022/QH15 hết hiệu lực với những ngoại lệ chuyển tiếp nào?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-TTATGTDB-2024, ND-241-2026, ND-241-2026, ND-168-2024, ND-168-2024, LAW-TTATGTDB-2024, TT-105-2026-BCA, ND-168-2024`
 - Matched chunks: `LAW-DUONGBO-2024::dieu_85::khoan_3::0751, LAW-DUONGBO-2024::dieu_84::khoan_4::0747, LAW-TTATGTDB-2024::dieu_89::khoan_7::0651, ND-241-2026::dieu_28::khoan_2::0210, ND-241-2026::dieu_28::khoan_1::0204, ND-168-2024::dieu_32::khoan_8::diem_dd::0606, ND-168-2024::dieu_32::khoan_12::diem_a::0620, LAW-TTATGTDB-2024::dieu_4::khoan_3::0029, TT-105-2026-BCA::dieu_6::khoan_2::0025, ND-168-2024::dieu_32::khoan_1::0634`
@@ -1066,7 +1003,7 @@
 
 - Query: `Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `TT-105-2026-BCA, ND-241-2026, ND-241-2026, TT-105-2026-BCA, ND-241-2026, LAW-TTATGTDB-2024, TT-105-2026-BCA, TT-47-2024-BGTVT, TT-47-2024-BGTVT, ND-241-2026`
 - Matched chunks: `TT-105-2026-BCA::dieu_6::khoan_2::0025, ND-241-2026::dieu_3::0250, ND-241-2026::dieu_28::khoan_2::0210, TT-105-2026-BCA::dieu_6::khoan_4::0028, ND-241-2026::dieu_1::0211, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, TT-105-2026-BCA::section_or_paragraph::0001, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267, ND-241-2026::dieu_2::khoan_2::0222`
@@ -1075,25 +1012,16 @@
 
 - Query: `Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `TT-105-2026-BCA, ND-241-2026, ND-241-2026, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-105-2026-BCA, ND-241-2026, LAW-TTATGTDB-2024, TT-65-2024-BCA`
 - Matched chunks: `TT-105-2026-BCA::dieu_6::khoan_2::0025, ND-241-2026::dieu_3::0250, ND-241-2026::dieu_28::khoan_2::0210, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_h::0272, TT-105-2026-BCA::dieu_6::khoan_4::0028, ND-241-2026::dieu_1::0211, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, TT-65-2024-BCA::dieu_10::0049`
-
-## gqv2_validation_gqv2_val_046_delayed_traffic_rule::text_only::normalized_rerank
-
-- Query: `Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?`
-- Mode: `bm25`
-- Failure types: `missing`
-- Expected docs: `LAW-TTATGTDB-2024`
-- Matched docs: `TT-105-2026-BCA, TT-105-2026-BCA, ND-241-2026, ND-241-2026, TT-65-2024-BCA, LAW-TTATGTDB-2024, TT-47-2024-BGTVT, LAW-DUONGBO-2024, TT-47-2024-BGTVT, LAW-DUONGBO-2024`
-- Matched chunks: `TT-105-2026-BCA::dieu_6::khoan_2::0025, TT-105-2026-BCA::dieu_6::khoan_4::0028, ND-241-2026::dieu_3::0250, ND-241-2026::dieu_28::khoan_2::0210, TT-65-2024-BCA::dieu_10::0049, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267, LAW-DUONGBO-2024::dieu_85::khoan_3::0751, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, LAW-DUONGBO-2024::dieu_85::khoan_1::0749`
 
 ## gqv2_validation_gqv2_val_046_delayed_traffic_rule::enriched_text_lite::base
 
 - Query: `Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, TT-13-2025-BCA, ND-241-2026, TT-105-2026-BCA, TT-13-2025-BCA, ND-241-2026`
 - Matched chunks: `ND-241-2026::dieu_1::0211, ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_28::khoan_2::0210, ND-241-2026::dieu_28::khoan_4::diem_b::0208, ND-241-2026::dieu_3::khoan_2::diem_d::0255, TT-13-2025-BCA::dieu_5::khoan_2::0040, ND-241-2026::dieu_2::khoan_2::0222, TT-105-2026-BCA::dieu_6::khoan_2::0025, TT-13-2025-BCA::dieu_5::khoan_1::diem_c::0052, ND-241-2026::dieu_2::khoan_2::diem_e::0233`
@@ -1102,7 +1030,7 @@
 
 - Query: `Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-241-2026, ND-241-2026, ND-241-2026, TT-47-2024-BGTVT, TT-105-2026-BCA, ND-241-2026, TT-13-2025-BCA, TT-47-2024-BGTVT, ND-241-2026, ND-241-2026`
 - Matched chunks: `ND-241-2026::dieu_1::0211, ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_28::khoan_2::0210, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267, TT-105-2026-BCA::dieu_6::khoan_2::0025, ND-241-2026::dieu_3::khoan_2::diem_d::0255, TT-13-2025-BCA::dieu_5::khoan_2::0040, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, ND-241-2026::dieu_2::khoan_2::0222, ND-241-2026::dieu_28::khoan_4::diem_b::0208`
@@ -1111,16 +1039,16 @@
 
 - Query: `Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
-- Matched docs: `TT-105-2026-BCA, ND-241-2026, ND-241-2026, ND-241-2026, TT-47-2024-BGTVT, ND-241-2026, LAW-TTATGTDB-2024, TT-13-2025-BCA, TT-47-2024-BGTVT, ND-241-2026`
-- Matched chunks: `TT-105-2026-BCA::dieu_6::khoan_2::0025, ND-241-2026::dieu_1::0211, ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_28::khoan_2::0210, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267, ND-241-2026::dieu_3::khoan_2::diem_d::0255, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, TT-13-2025-BCA::dieu_5::khoan_2::0040, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, ND-241-2026::dieu_2::khoan_2::0222`
+- Matched docs: `TT-47-2024-BGTVT, LAW-TTATGTDB-2024, TT-13-2025-BCA, TT-47-2024-BGTVT, TT-105-2026-BCA, ND-241-2026, TT-13-2025-BCA, TT-65-2024-BCA, TT-47-2024-BGTVT, ND-241-2026`
+- Matched chunks: `TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, TT-13-2025-BCA::dieu_5::khoan_2::0040, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, TT-105-2026-BCA::dieu_6::khoan_2::0025, ND-241-2026::dieu_1::0211, TT-13-2025-BCA::dieu_5::khoan_1::diem_c::0052, TT-65-2024-BCA::dieu_10::0049, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_h::0272, ND-241-2026::dieu_2::khoan_4::0227`
 
 ## gqv2_validation_gqv2_val_046_delayed_traffic_rule::enriched_text_full::base
 
 - Query: `Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-168-2024, ND-241-2026, ND-168-2024, ND-241-2026, ND-241-2026, ND-241-2026`
 - Matched chunks: `ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_1::0211, ND-241-2026::dieu_28::khoan_4::diem_b::0208, ND-241-2026::dieu_28::khoan_2::0210, ND-168-2024::dieu_26::khoan_4::diem_b::0520, ND-241-2026::dieu_3::khoan_2::diem_d::0255, ND-168-2024::dieu_52::khoan_1::0950, ND-241-2026::dieu_2::khoan_2::diem_e::0233, ND-241-2026::dieu_2::khoan_4::0237, ND-241-2026::dieu_25::0183`
@@ -1129,7 +1057,7 @@
 
 - Query: `Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-168-2024, ND-241-2026, ND-241-2026, ND-241-2026`
 - Matched chunks: `ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_1::0211, ND-241-2026::dieu_28::khoan_4::diem_b::0208, ND-241-2026::dieu_28::khoan_2::0210, ND-241-2026::dieu_3::khoan_2::diem_d::0255, ND-241-2026::dieu_2::khoan_2::diem_e::0233, ND-168-2024::dieu_26::khoan_4::diem_b::0520, ND-241-2026::dieu_2::khoan_4::0237, ND-241-2026::dieu_2::khoan_2::0222, ND-241-2026::dieu_25::0183`
@@ -1138,7 +1066,7 @@
 
 - Query: `Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?`
 - Mode: `bm25`
-- Failure types: `missing`
+- Failure types: `wrong_doc`
 - Expected docs: `LAW-TTATGTDB-2024`
-- Matched docs: `ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-168-2024, ND-241-2026, ND-241-2026, ND-241-2026`
-- Matched chunks: `ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_1::0211, ND-241-2026::dieu_28::khoan_4::diem_b::0208, ND-241-2026::dieu_28::khoan_2::0210, ND-241-2026::dieu_3::khoan_2::diem_d::0255, ND-241-2026::dieu_2::khoan_2::diem_e::0233, ND-168-2024::dieu_26::khoan_4::diem_b::0520, ND-241-2026::dieu_2::khoan_4::0237, ND-241-2026::dieu_2::khoan_2::0222, ND-241-2026::dieu_25::0183`
+- Matched docs: `ND-168-2024, TT-65-2024-BCA, ND-168-2024, LAW-TTATGTDB-2024, ND-241-2026, ND-241-2026, TT-47-2024-BGTVT, TT-13-2025-BCA, ND-168-2024, ND-168-2024`
+- Matched chunks: `ND-168-2024::dieu_26::khoan_4::diem_b::0520, TT-65-2024-BCA::dieu_7::khoan_3::diem_b::0037, ND-168-2024::dieu_52::khoan_1::0950, LAW-TTATGTDB-2024::dieu_5::khoan_7::0040, ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_1::0211, TT-47-2024-BGTVT::dieu_35::khoan_2::0290, TT-13-2025-BCA::dieu_14::khoan_3::0194, ND-168-2024::dieu_26::khoan_14::diem_b::0550, ND-168-2024::dieu_20::khoan_10::diem_c::0445`

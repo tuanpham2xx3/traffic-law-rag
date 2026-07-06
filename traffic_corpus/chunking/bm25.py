@@ -7,6 +7,7 @@ import math
 import re
 import unicodedata
 from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -109,6 +110,15 @@ def _group(pattern: str, value: str) -> str | None:
 def _article_number(value: Any) -> str | None:
     match = re.search(r"\d+", str(value or ""))
     return match.group(0) if match else None
+
+
+def _date_value(value: Any) -> date | None:
+    if not value:
+        return None
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return None
 
 
 def _point_value(value: Any) -> str | None:
@@ -219,6 +229,7 @@ def search(
     topic: str | None = None,
     doc_role: str | None = None,
     query_strategy: str = "base",
+    query_date: str | None = None,
 ) -> list[dict[str, Any]]:
     if query_strategy not in BM25_QUERY_STRATEGIES:
         raise ValueError(f"invalid BM25 query strategy: {query_strategy}")
@@ -226,6 +237,8 @@ def search(
     b = 0.75
     normalized = normalize_query(query) if query_strategy in {"normalized", "normalized_rerank"} else {"query": query, "applied": []}
     hints = query_hints(query)
+    if query_date:
+        hints["query_date"] = query_date
     q_terms = tokenize(normalized["query"])
     avgdl = float(index.get("avgdl") or 0.0) or 1.0
     idf = index.get("idf", {})
@@ -279,6 +292,10 @@ def rerank_boost(doc: dict[str, Any], hints: dict[str, Any]) -> float:
             boost += 0.5
         if doc.get("status_hint"):
             boost += 0.25
+        doc_effective = _date_value(doc.get("effective_date"))
+        query_date_value = _date_value(hints.get("query_date"))
+        if doc_effective and query_date_value and doc_effective > query_date_value and doc.get("doc_id") != hints.get("doc_id"):
+            boost -= 8.0
     return boost
 
 
