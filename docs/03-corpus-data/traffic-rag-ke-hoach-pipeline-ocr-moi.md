@@ -744,28 +744,41 @@ Luu y: `--validity-metadata` la flag can them vao `traffic_corpus.chunking.__mai
 
 Checklist implementation:
 
-- [ ] Them migration tool `traffic_corpus/validity_migration.py`.
-- [ ] Them flag `--validity-metadata` cho chunking CLI de apply candidate metadata ma khong ghi de file review chinh.
-- [ ] Them text/location matching helper co score va confidence ro rang.
-- [ ] Validate document IDs trong metadata cu ton tai trong corpus OCR moi.
-- [ ] Validate provision prefixes co it nhat mot chunk OCR moi match.
-- [ ] Rewrite chunk override IDs chi khi confidence `exact` hoac `high`.
-- [ ] Rewrite `source_chunk_ids`, `related_chunk_ids`, nested `source_chunk_id`.
-- [ ] Sinh report Markdown de review cac match ambiguous/unmatched.
-- [ ] Chay apply validity vao OCR fixed chunks bang migrated metadata.
-- [ ] Chay `py -3 -m pytest tests/test_validity_metadata.py -q`.
+- [x] Them migration tool `traffic_corpus/validity_migration.py`.
+- [x] Them flag `--validity-metadata` cho chunking CLI de apply candidate metadata ma khong ghi de file review chinh.
+- [x] Them text/location matching helper co score va confidence ro rang.
+- [x] Validate document IDs trong metadata cu ton tai trong corpus OCR moi.
+- [x] Validate provision prefixes co it nhat mot chunk OCR moi match.
+- [x] Rewrite chunk override IDs chi khi confidence `exact` hoac `high`.
+- [x] Rewrite `source_chunk_ids`, `related_chunk_ids`, nested `source_chunk_id`.
+- [x] Sinh report Markdown de review cac match ambiguous/unmatched.
+- [x] Chay apply validity vao OCR fixed chunks bang migrated metadata.
+- [x] Chay `py -3 -m pytest tests/test_validity_metadata.py tests/test_validity_migration.py -q`.
 - [ ] Chay retrieval/eval validity nho truoc khi promote runtime corpus.
 
 Exit criteria:
 
-- [ ] 12/12 document-level validity overrides duoc reuse hoac co ly do fail ro.
-- [ ] 5/5 provision-level overrides match prefix trong corpus OCR moi.
-- [ ] 100% chunk overrides duoc phan loai exact/high/medium/ambiguous/unmatched trong report.
-- [ ] Khong auto-apply override nao co confidence ambiguous/unmatched.
-- [ ] Tat ca `source_chunk_ids` trong migrated metadata tro den chunk OCR moi hoac duoc dua vao report can review.
-- [ ] `validate_validity_metadata()` pass.
-- [ ] `validate_validity_references()` pass voi migrated corpus.
+- [x] 12/12 document-level validity overrides duoc reuse hoac co ly do fail ro.
+- [x] 5/5 provision-level overrides match prefix trong corpus OCR moi.
+- [x] 100% chunk overrides duoc phan loai exact/high/medium/ambiguous/unmatched trong report.
+- [x] Khong auto-apply override nao co confidence ambiguous/unmatched.
+- [x] Tat ca `source_chunk_ids` trong migrated metadata tro den chunk OCR moi hoac duoc dua vao report can review.
+- [x] `validate_validity_metadata()` pass.
+- [x] `validate_validity_references()` pass voi migrated corpus.
 - [ ] Query co moc thoi gian hieu luc khong regression, dac biet cac van ban 2026 chua/toi ngay hieu luc.
+
+Ket qua run 2026-07-06:
+
+- Sinh candidate `data/laws/metadata/validity_overrides.ocr_migrated.yaml`.
+- Sinh report local trong `data/laws/preprocessed/_runs/validity_migration/`.
+- Reuse duoc 12/12 document overrides va 5/5 provision overrides.
+- Migrated 23/26 chunk overrides; 3 override ND-238-2026 duoc skip fail-closed vi OCR moi khong con target chunk ro rang:
+  - `ND-238-2026::dieu_7::khoan_1::diem_c::0015`
+  - `ND-238-2026::dieu_7::khoan_1::diem_d::0017`
+  - `ND-238-2026::dieu_9::khoan_1::0032`
+- `reference_issues: 0`, `validate_validity_references: pass`.
+- Build OCR validity chunks thanh cong vao `data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/`: 4818 chunks, 4818 unique IDs, 4817 verified chunks, 1 unverified chunk.
+- Test: `py -3 -m pytest tests/test_validity_metadata.py tests/test_validity_migration.py -q` -> 20 passed.
 
 Luu y phap ly/RAG:
 

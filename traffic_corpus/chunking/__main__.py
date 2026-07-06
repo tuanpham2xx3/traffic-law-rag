@@ -20,7 +20,7 @@ from traffic_corpus.citation_quality import (
     load_document_registry,
     load_ocr_corrections,
 )
-from traffic_corpus.validity import apply_validity_metadata, load_validity_metadata
+from traffic_corpus.validity import DEFAULT_VALIDITY_METADATA_PATH, apply_validity_metadata, load_validity_metadata
 
 
 def _load_jsonl(path: Path) -> list[dict]:
@@ -79,6 +79,12 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Skip validity enrichment; useful for isolated benchmark artifacts.",
     )
+    parser.add_argument(
+        "--validity-metadata",
+        type=Path,
+        default=DEFAULT_VALIDITY_METADATA_PATH,
+        help="Path to validity metadata overrides to apply.",
+    )
     args = parser.parse_args(argv)
 
     input_dir = args.input
@@ -112,7 +118,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     for row in chunk_rows:
         row["doc_role"] = doc_role_for(row["doc_id"])
-    validity_metadata = {} if args.skip_validity_metadata else load_validity_metadata()
+    validity_metadata = {} if args.skip_validity_metadata else load_validity_metadata(args.validity_metadata)
     if not args.skip_validity_metadata:
         chunk_rows = apply_validity_metadata(chunk_rows, validity_metadata, validate_references=True)
     _write_jsonl_rows(chunks_path, chunk_rows)
