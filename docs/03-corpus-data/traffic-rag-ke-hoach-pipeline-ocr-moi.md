@@ -567,7 +567,7 @@ Ket qua post-fix tren candidate `ocr_auto_duel_vie_candidate`:
 - OCR quality issues giam tu 170 xuong 45.
 - Cac `possible_ocr_error` giam tu 119 xuong 0.
 - 45 issue con lai la `suspect_point_marker` / `suspect_clause_marker`, chu yeu `I.`, `A.`, `B.`, `C.` trong phu luc/muc hoac marker mo ho. Nhom nay khong auto-fix.
-- Chunking sau fix: 4818 chunks / 14 files.
+- Chunking sau fix: 4821 chunks / 14 files sau khi sua marker OCR ND-238-2026.
 - Retrieval Recall@10 van 0.625; fail con lai chu yeu do `chunk_id` ordinal drift/eval theo chunk id cu, khong phai do cac loi tieng Viet da fix.
 
 Exit criteria:
@@ -675,7 +675,7 @@ Nguon metadata hien tai:
 So lieu kiem tra 2026-07-06:
 
 - `validity_overrides.yaml` co 12 document overrides, 5 provision overrides, 26 chunk overrides.
-- Corpus cu co 4075 chunk IDs; corpus OCR fixed moi co 4818 chunk IDs.
+- Corpus cu co 4075 chunk IDs; corpus OCR fixed moi co 4821 chunk IDs.
 - Chunk IDs trung truc tiep: 2691. Phan con lai can map lai, khong duoc copy mu.
 - Corpus OCR fixed hien chua co field `validity`, `effective_date`, `status_hint` vi build bang `--skip-validity-metadata`.
 
@@ -772,13 +772,14 @@ Ket qua run 2026-07-06:
 - Sinh candidate `data/laws/metadata/validity_overrides.ocr_migrated.yaml`.
 - Sinh report local trong `data/laws/preprocessed/_runs/validity_migration/`.
 - Reuse duoc 12/12 document overrides va 5/5 provision overrides.
-- Migrated 23/26 chunk overrides; 3 override ND-238-2026 duoc skip fail-closed vi OCR moi khong con target chunk ro rang:
-  - `ND-238-2026::dieu_7::khoan_1::diem_c::0015`
-  - `ND-238-2026::dieu_7::khoan_1::diem_d::0017`
-  - `ND-238-2026::dieu_9::khoan_1::0032`
+- Migrated 26/26 chunk overrides.
+- 3 mapping ND-238-2026 can manual map co review source chinh thuc:
+  - `ND-238-2026::dieu_21::0108` -> `ND-238-2026::dieu_21::0107` cho evidence hieu luc 01/01/2028.
+  - `ND-238-2026::dieu_7::khoan_1::diem_d::0017` -> `ND-238-2026::dieu_7::khoan_1::diem_dd::0017` cho noi dung diem n khoan 5 Dieu 20, hieu luc 01/01/2029.
+  - `ND-238-2026::dieu_9::khoan_1::0032` -> `ND-238-2026::dieu_9::khoan_1::diem_l::0031` cho diem l khoan 7 Dieu 26, hieu luc 01/01/2029.
 - `reference_issues: 0`, `validate_validity_references: pass`.
-- Build OCR validity chunks thanh cong vao `data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/`: 4818 chunks, 4818 unique IDs, 4817 verified chunks, 1 unverified chunk.
-- Test: `py -3 -m pytest tests/test_validity_metadata.py tests/test_validity_migration.py -q` -> 20 passed.
+- Build OCR validity chunks thanh cong vao `data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/`: 4821 chunks, 4821 unique IDs, 4820 verified chunks, 1 unverified chunk.
+- Test: `py -3 -m pytest tests/test_validity_metadata.py tests/test_validity_migration.py tests/test_ocr_pipeline_unit.py tests/test_ingestion_unit.py -q` -> pass.
 
 Luu y phap ly/RAG:
 

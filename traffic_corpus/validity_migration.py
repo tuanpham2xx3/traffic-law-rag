@@ -23,6 +23,7 @@ SPACE_RE = re.compile(r"\s+")
 TOKEN_RE = re.compile(r"[a-z0-9_]+", re.IGNORECASE)
 CHUNK_ID_FIELDS = {"source_chunk_id", "chunk_id", "target_chunk_id"}
 CHUNK_ID_LIST_FIELDS = {"source_chunk_ids", "related_chunk_ids"}
+DEFAULT_MANUAL_MAP_PATH = Path("data/laws/metadata/validity_ocr_manual_map.yaml")
 
 
 @dataclass(frozen=True)
@@ -166,11 +167,24 @@ def extend_mapping_for_metadata_ids(
     mapping: dict[str, ChunkMatch],
     metadata: dict[str, Any],
     new_chunks: list[dict[str, Any]],
+    manual_map: dict[str, Any] | None = None,
 ) -> dict[str, ChunkMatch]:
     """Resolve metadata IDs that may already point at the rebuilt corpus, not the old one."""
     extended = dict(mapping)
     new_by_id = {str(row.get("chunk_id") or ""): row for row in new_chunks}
     new_by_prefix = build_candidate_index(new_chunks)
+    for old_id, entry in (manual_map or {}).items():
+        new_id = str((entry or {}).get("new_chunk_id") or "")
+        if new_id not in new_by_id:
+            raise ValueError(f"manual map for {old_id} points to missing OCR chunk: {new_id}")
+        extended[str(old_id)] = ChunkMatch(
+            str(old_id),
+            new_id,
+            "manual",
+            1.0,
+            str((entry or {}).get("reason") or "manual map"),
+            (new_id,),
+        )
     metadata_ids = set(str(key) for key in (metadata.get("chunks") or {}))
     metadata_ids.update(collect_metadata_chunk_ids(metadata))
     for chunk_id in sorted(metadata_ids):
@@ -219,7 +233,7 @@ def extend_mapping_for_metadata_ids(
 
 def map_chunk_id(chunk_id: str, mapping: dict[str, ChunkMatch], *, allow_medium: bool = True) -> tuple[str | None, dict[str, Any] | None]:
     match = mapping.get(str(chunk_id))
-    allowed = {"exact", "high"} | ({"medium"} if allow_medium else set())
+    allowed = {"exact", "high", "manual"} | ({"medium"} if allow_medium else set())
     if match and match.new_id and match.confidence in allowed:
         return match.new_id, None
     return None, {
@@ -298,6 +312,7 @@ def migrate_metadata(
     }
     report = {
         "old_chunk_mapping": dict(Counter(match.confidence for match in mapping.values())),
+        "manual_mappings_total": sum(1 for match in mapping.values() if match.confidence == "manual"),
         "documents_total": len(migrated["documents"]),
         "documents_missing_in_new_chunks": sorted(set(migrated["documents"]) - new_doc_ids),
         "provisions_total": len(migrated["provisions"]),
@@ -338,6 +353,7 @@ def write_markdown(path: Path, report: dict[str, Any]) -> None:
         "## Summary",
         "",
         f"- Old chunk mapping: `{report['old_chunk_mapping']}`",
+        f"- Manual mappings: {report['manual_mappings_total']}",
         f"- Documents: {report['documents_total']}, missing: {len(report['documents_missing_in_new_chunks'])}",
         f"- Provisions: {report['provisions_total']}, missing: {len(report['provisions_missing_in_new_chunks'])}",
         f"- Chunk overrides migrated: {report['chunk_overrides_migrated_total']}/{report['chunk_overrides_old_total']}",
@@ -368,12 +384,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out-metadata", type=Path, required=True)
     parser.add_argument("--out-report-json", type=Path, required=True)
     parser.add_argument("--out-report-md", type=Path, required=True)
+    parser.add_argument(
+        "--manual-map",
+        type=Path,
+        default=DEFAULT_MANUAL_MAP_PATH,
+        help="Optional YAML map for reviewed old chunk IDs that OCR chunking changed too much for automatic matching.",
+    )
     args = parser.parse_args(argv)
 
     old_chunks = load_jsonl(args.old_chunks)
     new_chunks = load_jsonl(args.new_chunks)
     metadata = load_validity_metadata(args.metadata)
-    mapping = extend_mapping_for_metadata_ids(build_chunk_mapping(old_chunks, new_chunks), metadata, new_chunks)
+    manual_map = {}
+    if args.manual_map and args.manual_map.exists():
+        raw_manual = yaml.safe_load(args.manual_map.read_text(encoding="utf-8")) or {}
+        manual_map = raw_manual.get("chunk_id_map") or {}
+    mapping = extend_mapping_for_metadata_ids(build_chunk_mapping(old_chunks, new_chunks), metadata, new_chunks, manual_map)
     migrated, report = migrate_metadata(metadata, mapping, new_chunks)
     write_yaml(args.out_metadata, migrated)
     write_json(args.out_report_json, report)

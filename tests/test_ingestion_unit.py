@@ -89,6 +89,20 @@ def test_apply_safe_ocr_fixes_leaves_ambiguous_numbers_for_review():
     assert audit == []
 
 
+def test_apply_safe_ocr_fixes_corrects_reviewed_nd238_markers():
+    raw = (
+        "I. S\u1eeda \u0111\u1ed5i, b\u1ed5 sung m\u1ed9t s\u1ed1 \u0111i\u1ec3m c\u1ee7a kho\u1ea3n 5 nh\u01b0 sau:\n"
+        "8) \u0110i\u1ec1u khi\u1ec3n xe v\u1eadn chuy\u00ean h\u00e0nh kh\u00e1ch theo h\u1ee3p \u0111\u1ed3ng"
+    )
+    fixed, audit = apply_safe_ocr_fixes(raw)
+    assert fixed.startswith("1. S\u1eeda \u0111\u1ed5i")
+    assert "\ng) \u0110i\u1ec1u khi\u1ec3n xe v\u1eadn chuy\u00ean h\u00e0nh kh\u00e1ch" in fixed
+    assert {item.fix_id for item in audit} >= {
+        "clause_marker_roman_i_sua_doi_to_1",
+        "point_marker_8_to_g_van_chuyen_hanh_khach",
+    }
+
+
 def test_flatten_hierarchical_header_merges_two_rows():
     # row 0 has empty cell in col 2 (top spans cols 1-2); row 1 gives sub-headers.
     rows = [
