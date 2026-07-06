@@ -325,19 +325,42 @@ Rules:
 
 ## 10. Checklist
 
-- [ ] Freeze OCR validity corpus candidate path.
-- [ ] Tao eval set 30-50 cau voi 4 family.
-- [ ] Dinh nghia canonical location evaluator doc/article/clause/point/text span.
-- [ ] Them `query_date` vao validity eval.
-- [ ] Chay location/citation eval tren corpus candidate.
-- [ ] Build BM25 3 mode: `text_only`, `enriched_text_lite`, `enriched_text_full`.
-- [ ] Xuat confusion table theo family.
+- [x] Freeze OCR validity corpus candidate path.
+- [~] Tao eval set 30-50 cau voi 4 family.
+  - Seed fixture da tao: `tests/fixtures/retrieval-bm25-hardening-gold.yaml` voi 7 case ban dau.
+  - Con viec: mo rong len 30-50 case sau khi seed runner on dinh.
+- [x] Dinh nghia canonical location evaluator doc/article/clause/point/text span.
+- [x] Them `query_date` vao validity eval.
+- [~] Chay location/citation eval tren corpus candidate.
+  - Runner da co; can lap lai sau moi lan them gold case.
+- [x] Build BM25 3 mode: `text_only`, `enriched_text_lite`, `enriched_text_full`.
+- [x] Xuat confusion table theo family.
 - [ ] Them query normalization deterministic.
 - [ ] Them metadata-aware rerank.
 - [ ] Re-eval old runtime vs OCR validity candidate.
 - [ ] Chon BM25 mode default dua tren P0 gate, khong dua tren aggregate score.
 - [ ] Chi thiet ke hybrid sau khi BM25 P0 pass.
 - [ ] Build runtime candidate release sau khi retrieval eval pass.
+
+Implementation entrypoints da co:
+
+```powershell
+py -3 -m traffic_corpus.chunking.eval `
+  --gold tests/fixtures/retrieval-bm25-hardening-gold.yaml `
+  --chunks data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/corpus_v1_chunks.jsonl `
+  --lookup-index data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/corpus_v1_lookup.json `
+  --bm25-index data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/corpus_v1_bm25.json `
+  --out-dir data/laws/eval/retrieval_bm25_hardening `
+  --bm25-text-modes text_only,enriched_text_lite,enriched_text_full
+```
+
+Output moi:
+
+```text
+data/laws/eval/retrieval_bm25_hardening/report.json
+data/laws/eval/retrieval_bm25_hardening/report.md
+data/laws/eval/retrieval_bm25_hardening/failures.md
+```
 
 ---
 

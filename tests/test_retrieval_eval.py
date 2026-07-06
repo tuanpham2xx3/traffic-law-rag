@@ -165,6 +165,30 @@ def test_bm25_tokenizer_handles_diacritics_and_filters():
     assert all(row["doc_id"] == "TT-79-2024-BCA" for row in results)
 
 
+def test_bm25_text_modes_are_recorded_and_distinct():
+    chunks = [
+        {
+            "chunk_id": "c1",
+            "doc_id": "ND-238-2026",
+            "official_symbol": "238/2026/ND-CP",
+            "title": "Amending decree",
+            "article_path": {"article": "Dieu 20", "clause": "1"},
+            "text": "Nghi dinh nay co hieu luc thi hanh.",
+            "enriched_text": "Nghi dinh nay co hieu luc thi hanh tu ngay 15 thang 8 nam 2026.",
+            "effective_date": "2026-08-15",
+            "effective_date_verified": True,
+            "status_hint": "future_effective",
+            "validity": {"status_hint": "future_effective", "effective_date": "2026-08-15"},
+        }
+    ]
+    text_only = build_bm25_index(chunks, text_mode="text_only")
+    full = build_bm25_index(chunks, text_mode="enriched_text_full")
+    assert text_only["text_mode"] == "text_only"
+    assert full["text_mode"] == "enriched_text_full"
+    assert search(full, "2026 08 15 future_effective")
+    assert not search(text_only, "2026 08 15 future_effective")
+
+
 def test_evaluator_writes_reports_and_applies_thresholds(tmp_path):
     chunks = [
         {
@@ -224,3 +248,62 @@ cases:
     assert (tmp_path / "eval" / "corpus_v1_retrieval_report.json").exists()
     assert (tmp_path / "eval" / "corpus_v1_retrieval_summary.md").exists()
     assert (tmp_path / "eval" / "corpus_v1_retrieval_failures.md").exists()
+
+
+def test_typed_retrieval_hardening_eval_writes_alias_reports(tmp_path):
+    chunks = [
+        {
+            "chunk_id": "ND-168-2024::dieu_32::khoan_1::diem_b::0583",
+            "doc_id": "ND-168-2024",
+            "official_symbol": "168/2024/ND-CP",
+            "title": "Decree 168",
+            "topics": ["penalty_points"],
+            "doc_role": "sanctions_administrative",
+            "article_path": {"article": "Dieu 32", "clause": "1", "point": "b"},
+            "heading_chain": ["Dieu 32"],
+            "text": "kiem dinh khi thai xe may",
+            "enriched_text": "diem b khoan 1 Dieu 32 kiem dinh khi thai xe may",
+            "effective_date": None,
+            "effective_date_verified": True,
+            "status_hint": "conditional_effective_date",
+            "conditional_validity": {"special_case": True},
+            "validity": {"status_hint": "conditional_effective_date", "conditional_validity": {"special_case": True}},
+        }
+    ]
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks_path.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in chunks) + "\n", encoding="utf-8")
+    lookup_path = tmp_path / "lookup.json"
+    lookup_path.write_text(json.dumps(build_lookup(chunks), ensure_ascii=False), encoding="utf-8")
+    bm25_path = tmp_path / "bm25.json"
+    bm25_path.write_text(json.dumps(build_bm25_index(chunks), ensure_ascii=False), encoding="utf-8")
+    gold_path = tmp_path / "hardening.yaml"
+    gold_path.write_text(
+        """
+cases:
+  - id: exact
+    type: exact_citation_lookup
+    query: "diem b khoan 1 Dieu 32 ND 168"
+    expected_chunk_id: "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+    expected_location: {doc_id: "ND-168-2024", article: "32", clause: "1", point: "b"}
+  - id: validity
+    type: validity_lookup
+    query: "kiem dinh khi thai xe may co hieu luc khi nao"
+    expected_chunk_id: "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+    expected_validity: {status_hint: "conditional_effective_date", conditional_special_case: true, effective_date_verified: true}
+""",
+        encoding="utf-8",
+    )
+    report = evaluate(
+        gold_path=gold_path,
+        lookup_path=lookup_path,
+        bm25_path=bm25_path,
+        chunks_path=chunks_path,
+        out_dir=tmp_path / "eval",
+        thresholds=EvalThresholds(exact_recall_at_1=1.0),
+        bm25_text_modes=["text_only", "enriched_text_lite"],
+    )
+    assert report["typed_case_count"] == 2
+    assert report["metrics"]["by_type"]["exact_citation_lookup"]["recall_at_1"] == 1.0
+    assert (tmp_path / "eval" / "report.json").exists()
+    assert (tmp_path / "eval" / "report.md").exists()
+    assert (tmp_path / "eval" / "failures.md").exists()

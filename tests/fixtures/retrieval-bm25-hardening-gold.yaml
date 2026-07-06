@@ -1,0 +1,60 @@
+description: Seed retrieval hardening set for the OCR validity corpus.
+default_query_date: "2026-07-06"
+cases:
+  - id: nd168_d32_k1_a_exact
+    type: exact_citation_lookup
+    query: "diem a khoan 1 Dieu 32 Nghi dinh 168"
+    expected_chunk_id: "ND-168-2024::dieu_32::khoan_1::diem_a::0582"
+    expected_location: {doc_id: "ND-168-2024", article: "32", clause: "1", point: "a"}
+    tags: ["p0", "exact_citation"]
+
+  - id: nd168_d32_k1_b_exact_conditional_special
+    type: exact_citation_lookup
+    query: "diem b khoan 1 Dieu 32 Nghi dinh 168"
+    expected_chunk_id: "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+    expected_location: {doc_id: "ND-168-2024", article: "32", clause: "1", point: "b"}
+    note: "Special conditional effective-date case; do not silently treat as globally active."
+    tags: ["p0", "exact_citation", "special_case"]
+
+  - id: nd238_d20_k5_n_amendment
+    type: amendment_mapping_lookup
+    query: "diem n khoan 5 Dieu 20 duoc bo sung boi Nghi dinh 238"
+    expected_chunk_id: "ND-238-2026::dieu_7::khoan_1::diem_dd::0017"
+    expected_location: {doc_id: "ND-238-2026", article: "7", clause: "1", point: "d"}
+    expected_relation_type: "amends"
+    expected_validity: {status_hint: "future_effective", effective_date: "2029-01-01", effective_date_verified: true}
+    tags: ["p0", "amendment_mapping"]
+
+  - id: nd238_d26_k7_l_amendment
+    type: amendment_mapping_lookup
+    query: "diem l khoan 7 Dieu 26 ve du lieu thiet bi ghi nhan hinh anh khoang cho khach Nghi dinh 238"
+    expected_chunk_id: "ND-238-2026::dieu_9::khoan_1::diem_l::0031"
+    expected_location: {doc_id: "ND-238-2026", article: "9", clause: "1", point: "l"}
+    expected_relation_type: "amends"
+    expected_validity: {status_hint: "future_effective", effective_date: "2029-01-01", effective_date_verified: true}
+    tags: ["p0", "amendment_mapping"]
+
+  - id: nd168_emissions_conditional_validity
+    type: validity_lookup
+    query: "diem b khoan 1 Dieu 32 Nghi dinh 168 co hieu luc khi nao kiem dinh khi thai xe may"
+    expected_chunk_id: "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+    expected_location: {doc_id: "ND-168-2024", article: "32", clause: "1", point: "b"}
+    expected_validity: {status_hint: "conditional_effective_date", conditional_special_case: true, effective_date_verified: true}
+    note: "Special conditional effective-date case captured from OCR validity migration."
+    tags: ["p0", "validity", "special_case"]
+
+  - id: nd238_effective_date_future
+    type: validity_lookup
+    query: "Nghi dinh 238 co hieu luc tu ngay nao"
+    expected_chunk_id: "ND-238-2026::dieu_20::khoan_1::0126"
+    expected_location: {doc_id: "ND-238-2026", article: "20", clause: "1"}
+    expected_validity: {status_hint: "future_effective", effective_date: "2026-08-15", effective_date_verified: true}
+    tags: ["p0", "validity"]
+
+  - id: law_vehicle_registration_expired_plate
+    type: natural_scenario_lookup
+    query: "bien so xe het han su dung thi can doi chung nhan dang ky xe khong"
+    expected_chunk_id: "LAW-TTATGTDB-2024::dieu_39::khoan_3::diem_d::0155"
+    expected_location: {doc_id: "LAW-TTATGTDB-2024", article: "39", clause: "3", point: "d"}
+    expected_validity: {status_hint: "action_required_when_expired", effective_date_verified: true}
+    tags: ["p1", "natural_scenario"]

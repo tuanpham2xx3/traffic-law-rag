@@ -11,6 +11,9 @@ from pathlib import Path
 from typing import Any
 
 
+BM25_TEXT_MODES = {"text_only", "enriched_text_lite", "enriched_text_full"}
+
+
 TOKEN_RE = re.compile(r"[\wđĐ]+(?:-[\wđĐ]+)*", re.UNICODE)
 
 
@@ -32,10 +35,34 @@ def tokenize(text: str) -> list[str]:
     return tokens
 
 
-def _searchable_text(chunk: dict[str, Any]) -> str:
+def _validity_bits(chunk: dict[str, Any]) -> list[str]:
+    validity = chunk.get("validity") or {}
+    conditional = chunk.get("conditional_validity") or validity.get("conditional_validity") or {}
+    bits = [
+        chunk.get("effective_date"),
+        chunk.get("status_hint"),
+        chunk.get("validity_note"),
+        validity.get("effective_date"),
+        validity.get("status_hint"),
+        validity.get("validity_note"),
+        "effective_date_verified" if chunk.get("effective_date_verified") else None,
+    ]
+    for key in ("amends", "amended_by"):
+        for rel in validity.get(key) or []:
+            if isinstance(rel, dict):
+                bits.extend([key, rel.get("doc_id"), rel.get("effective_date"), rel.get("status_hint")])
+    if conditional:
+        bits.extend(["conditional_validity", conditional.get("condition"), "special_case" if conditional.get("special_case") else None])
+        for item in conditional.get("schedule") or []:
+            if isinstance(item, dict):
+                bits.extend([item.get("applies_to"), item.get("effective_date")])
+    return [str(bit) for bit in bits if bit]
+
+
+def _metadata_bits(chunk: dict[str, Any]) -> list[Any]:
     path = chunk.get("article_path") or {}
     path_bits = [str(v) for v in path.values() if v]
-    metadata_bits = [
+    return [
         chunk.get("doc_id"),
         chunk.get("official_symbol"),
         chunk.get("title"),
@@ -44,19 +71,31 @@ def _searchable_text(chunk: dict[str, Any]) -> str:
         " ".join(chunk.get("heading_chain") or []),
         " ".join(path_bits),
     ]
-    metadata = " ".join(str(v) for v in metadata_bits if v)
-    text = str(chunk.get("enriched_text") or chunk.get("text") or "")
+
+
+def searchable_text(chunk: dict[str, Any], *, text_mode: str = "enriched_text_lite") -> str:
+    if text_mode not in BM25_TEXT_MODES:
+        raise ValueError(f"invalid BM25 text mode: {text_mode}")
+    text = str(chunk.get("text") or "")
+    if text_mode == "text_only":
+        return text
+    lite_text = text or str(chunk.get("enriched_text") or "")
+    metadata = " ".join(str(v) for v in _metadata_bits(chunk) if v)
+    if text_mode == "enriched_text_full":
+        return "\n".join([metadata, metadata, str(chunk.get("enriched_text") or lite_text), " ".join(_validity_bits(chunk))])
     # Repeat metadata lightly so short legal/procedural chunks remain findable.
-    return "\n".join([metadata, metadata, text])
+    return "\n".join([metadata, metadata, lite_text])
 
 
-def build_bm25_index(chunks: list[dict[str, Any]]) -> dict[str, Any]:
+def build_bm25_index(chunks: list[dict[str, Any]], *, text_mode: str = "enriched_text_lite") -> dict[str, Any]:
+    if text_mode not in BM25_TEXT_MODES:
+        raise ValueError(f"invalid BM25 text mode: {text_mode}")
     docs = []
     df: dict[str, int] = defaultdict(int)
     term_freqs = []
     lengths = []
     for chunk in chunks:
-        tokens = tokenize(_searchable_text(chunk))
+        tokens = tokenize(searchable_text(chunk, text_mode=text_mode))
         tf = Counter(tokens)
         term_freqs.append(dict(tf))
         lengths.append(len(tokens))
@@ -74,7 +113,7 @@ def build_bm25_index(chunks: list[dict[str, Any]]) -> dict[str, Any]:
     n_docs = len(docs)
     avgdl = sum(lengths) / n_docs if n_docs else 0.0
     idf = {term: math.log(1 + (n_docs - freq + 0.5) / (freq + 0.5)) for term, freq in df.items()}
-    return {"doc_count": n_docs, "avgdl": avgdl, "documents": docs, "idf": idf, "tf": term_freqs}
+    return {"doc_count": n_docs, "avgdl": avgdl, "documents": docs, "idf": idf, "tf": term_freqs, "text_mode": text_mode}
 
 
 def search(
