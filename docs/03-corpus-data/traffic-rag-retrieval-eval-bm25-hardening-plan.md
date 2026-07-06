@@ -328,7 +328,8 @@ Rules:
 - [x] Freeze OCR validity corpus candidate path.
 - [~] Tao eval set 30-50 cau voi 4 family.
   - Seed fixture da tao: `tests/fixtures/retrieval-bm25-hardening-gold.yaml` voi 7 case ban dau.
-  - Con viec: mo rong len 30-50 case sau khi seed runner on dinh.
+  - Gold v2 dev/validation da migrate thanh `tests/fixtures/retrieval-bm25-hardening-gold-v2-dev-validation.yaml`: 87/90 case dung duoc, 3 refusal skip, 15 chunk refs remap bang canonical location.
+  - Con viec: review failure theo domain/family, khong tune tren sealed test.
 - [x] Dinh nghia canonical location evaluator doc/article/clause/point/text span.
 - [x] Them `query_date` vao validity eval.
 - [~] Chay location/citation eval tren corpus candidate.
@@ -361,6 +362,30 @@ data/laws/eval/retrieval_bm25_hardening/report.json
 data/laws/eval/retrieval_bm25_hardening/report.md
 data/laws/eval/retrieval_bm25_hardening/failures.md
 ```
+
+Gold v2 reuse command:
+
+```powershell
+py -3 -m traffic_corpus.chunking.gold_v2_migrate
+
+py -3 -m traffic_corpus.chunking.eval `
+  --gold tests/fixtures/retrieval-bm25-hardening-gold-v2-dev-validation.yaml `
+  --chunks data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/corpus_v1_chunks.jsonl `
+  --lookup-index data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/corpus_v1_lookup.json `
+  --bm25-index data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/corpus_v1_bm25.json `
+  --out-dir data/laws/eval/retrieval_bm25_hardening_gold_v2_dev_validation `
+  --bm25-text-modes text_only,enriched_text_lite,enriched_text_full
+```
+
+Gold v2 dev/validation result on OCR validity corpus:
+
+| Mode | Cases | R@10 |
+|---|---:|---:|
+| `text_only` | 87 | 0.862 |
+| `enriched_text_lite` | 87 | 0.851 |
+| `enriched_text_full` | 87 | 0.828 |
+
+Sealed `evals/gold/test.yaml` is not used for tuning this hardening phase. It can be converted only as a diagnostic holdout run with an explicit command.
 
 ---
 

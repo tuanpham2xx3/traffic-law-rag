@@ -1,0 +1,216 @@
+{
+  "by_domain": {
+    "driver_license": 4,
+    "inspection": 7,
+    "license_points_recovery": 11,
+    "road_infrastructure": 8,
+    "sanctions": 8,
+    "traffic_rules": 8,
+    "validity_action_required": 5,
+    "validity_effective_date": 5,
+    "validity_license": 5,
+    "validity_repeal": 5,
+    "validity_replacement": 5,
+    "validity_transition": 7,
+    "vehicle_registration": 9
+  },
+  "by_reasoning_type": {
+    "multi_hop": 25,
+    "single_hop": 50,
+    "temporal": 12
+  },
+  "by_split": {
+    "dev": 67,
+    "validation": 20
+  },
+  "by_type": {
+    "natural_scenario_lookup": 53,
+    "validity_lookup": 34
+  },
+  "chunks_path": "data\\laws\\preprocessed\\_runs\\ocr_auto_duel_vie_validity_chunks\\corpus_v1_chunks.jsonl",
+  "converted_cases": 87,
+  "gold_paths": [
+    "evals\\gold\\dev.yaml",
+    "evals\\gold\\validation.yaml"
+  ],
+  "input_cases": 90,
+  "out_path": "tests\\fixtures\\retrieval-bm25-hardening-gold-v2-dev-validation.yaml",
+  "remapped_chunk_refs": 15,
+  "remaps": [
+    {
+      "location": {
+        "article": "6",
+        "clause": "3",
+        "doc_id": "TT-79-2024-BCA"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0043",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0042"
+    },
+    {
+      "location": {
+        "article": "14",
+        "clause": "2",
+        "doc_id": "TT-79-2024-BCA",
+        "point": "b"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0099",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098"
+    },
+    {
+      "location": {
+        "article": "17",
+        "clause": "1",
+        "doc_id": "TT-79-2024-BCA",
+        "point": "a"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0118",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0116"
+    },
+    {
+      "location": {
+        "article": "6",
+        "clause": "3",
+        "doc_id": "TT-79-2024-BCA"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0043",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0042"
+    },
+    {
+      "location": {
+        "article": "38",
+        "clause": "1",
+        "doc_id": "TT-79-2024-BCA"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_38::khoan_1::0319",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_38::khoan_1::0314"
+    },
+    {
+      "location": {
+        "article": "38",
+        "clause": "2",
+        "doc_id": "TT-79-2024-BCA",
+        "point": "a"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0320",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315"
+    },
+    {
+      "location": {
+        "article": "39",
+        "clause": "7",
+        "doc_id": "TT-79-2024-BCA"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_39::khoan_7::0329",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+    },
+    {
+      "location": {
+        "article": "39",
+        "clause": "7",
+        "doc_id": "TT-79-2024-BCA"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_39::khoan_7::0329",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+    },
+    {
+      "location": {
+        "article": "7",
+        "clause": "1",
+        "doc_id": "TT-79-2024-BCA",
+        "point": "b"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0052",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0051"
+    },
+    {
+      "location": {
+        "article": "7",
+        "clause": "2",
+        "doc_id": "TT-79-2024-BCA",
+        "point": "c"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0055",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0054"
+    },
+    {
+      "location": {
+        "article": "38",
+        "clause": "2",
+        "doc_id": "TT-79-2024-BCA",
+        "point": "b"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0316"
+    },
+    {
+      "location": {
+        "article": "6",
+        "clause": "2",
+        "doc_id": "TT-79-2024-BCA"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_6::khoan_2::0042",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_6::khoan_2::0041"
+    },
+    {
+      "location": {
+        "article": "6",
+        "clause": "3",
+        "doc_id": "TT-79-2024-BCA"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0043",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0042"
+    },
+    {
+      "location": {
+        "article": "6",
+        "clause": "4",
+        "doc_id": "TT-79-2024-BCA"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_6::khoan_4::0044",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_6::khoan_4::0043"
+    },
+    {
+      "location": {
+        "article": "6",
+        "clause": "5",
+        "doc_id": "TT-79-2024-BCA",
+        "point": "b"
+      },
+      "method": "canonical_location",
+      "new_chunk_id": "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046",
+      "old_chunk_id": "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0045"
+    }
+  ],
+  "skipped": [
+    {
+      "answerable": false,
+      "id": "gqv2_rag_unanswerable_toll_fee_2026",
+      "reason": "not_retrieval_eligible"
+    },
+    {
+      "answerable": false,
+      "id": "gqv2_rag_unanswerable_vehicle_insurance",
+      "reason": "not_retrieval_eligible"
+    },
+    {
+      "answerable": false,
+      "id": "gqv2_rag_unanswerable_foreign_license_conversion",
+      "reason": "not_retrieval_eligible"
+    }
+  ],
+  "skipped_cases": 3
+}
