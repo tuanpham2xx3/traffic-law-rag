@@ -8,6 +8,7 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -72,6 +73,10 @@ def strip_vietnamese_accents(text: str) -> str:
     return "".join(ch for ch in normalized if not unicodedata.combining(ch)).lower()
 
 
+def _alias_text(text: str) -> str:
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", strip_vietnamese_accents(text)).split())
+
+
 def tokenize(text: str) -> list[str]:
     tokens: list[str] = []
     for match in TOKEN_RE.finditer(text):
@@ -84,17 +89,23 @@ def tokenize(text: str) -> list[str]:
 
 
 def query_hints(query: str) -> dict[str, Any]:
+    return json.loads(_query_hints_cached(query))
+
+
+@lru_cache(maxsize=4096)
+def _query_hints_cached(query: str) -> str:
     folded = strip_vietnamese_accents(query)
+    alias_folded = _alias_text(query)
     doc_id = None
     for candidate, aliases in DOC_HINTS:
-        if any(alias in folded for alias in aliases):
+        if any(alias in folded or alias in alias_folded for alias in aliases):
             doc_id = candidate
             break
     article = _group(r"\b(?:dieu)\s+(\d+)\b", folded)
     clause = _group(r"\b(?:khoan)\s+(\d+)\b", folded)
-    point = _group(r"\b(?:diem)\s+([a-z]+)\b", folded)
+    point = _group(r"\b(?:diem)\s+(dd|[a-z])\b", folded)
     ambiguous_point = bool(point == "dd")
-    return {
+    hints = {
         "doc_id": doc_id,
         "article": article,
         "clause": clause,
@@ -102,6 +113,7 @@ def query_hints(query: str) -> dict[str, Any]:
         "ambiguous_point": ambiguous_point,
         "validity_query": any(term in folded for term in ["hieu luc", "ap dung tu", "bai bo", "thay the", "het hieu luc"]),
     }
+    return json.dumps(hints, ensure_ascii=False, sort_keys=True)
 
 
 def parse_legal_location(query: str) -> dict[str, Any]:
@@ -200,16 +212,22 @@ def parse_legal_location(query: str) -> dict[str, Any]:
 
 
 def normalize_query(query: str) -> dict[str, Any]:
+    return json.loads(_normalize_query_cached(query))
+
+
+@lru_cache(maxsize=4096)
+def _normalize_query_cached(query: str) -> str:
     folded = strip_vietnamese_accents(query)
+    alias_folded = _alias_text(query)
     additions: list[str] = []
     for doc_id, aliases in DOC_HINTS:
-        if any(alias in folded for alias in aliases):
+        if any(alias in folded or alias in alias_folded for alias in aliases):
             additions.append(doc_id)
     for trigger, expansion in QUERY_EXPANSIONS:
         if trigger in folded:
             additions.append(expansion)
     normalized = " ".join([query, folded, *additions]).strip()
-    return {"query": normalized, "applied": additions}
+    return json.dumps({"query": normalized, "applied": additions}, ensure_ascii=False, sort_keys=True)
 
 
 def _group(pattern: str, value: str) -> str | None:
@@ -241,10 +259,13 @@ def _point_value(value: Any) -> str | None:
 def _matches_location(
     doc: dict[str, Any],
     *,
+    doc_id: str | None = None,
     article: str | None = None,
     clause: str | None = None,
     point: str | None = None,
 ) -> bool:
+    if doc_id and doc.get("doc_id") != doc_id:
+        return False
     if article and doc.get("article") != article:
         return False
     if clause and doc.get("clause") != clause:
@@ -310,40 +331,147 @@ def searchable_text(chunk: dict[str, Any], *, text_mode: str = "enriched_text_li
     return "\n".join([metadata, metadata, lite_text])
 
 
+def _location_key(
+    *,
+    doc_id: str | None = None,
+    article: str | None = None,
+    clause: str | None = None,
+    point: str | None = None,
+) -> str:
+    return "\x1f".join(str(part or "") for part in (doc_id, article, clause, point))
+
+
+def _add_location_index_entry(index: dict[str, list[int]], doc: dict[str, Any], doc_index: int) -> None:
+    doc_id = str(doc.get("doc_id") or "")
+    article = doc.get("article")
+    clause = doc.get("clause")
+    point = doc.get("point")
+    if not doc_id:
+        return
+    index[_location_key(doc_id=doc_id)].append(doc_index)
+    if article:
+        index[_location_key(doc_id=doc_id, article=str(article))].append(doc_index)
+    if article and clause:
+        index[_location_key(doc_id=doc_id, article=str(article), clause=str(clause))].append(doc_index)
+    if article and clause and point:
+        index[_location_key(doc_id=doc_id, article=str(article), clause=str(clause), point=str(point))].append(doc_index)
+
+
+def _location_index_lookup(
+    index: dict[str, Any],
+    *,
+    doc_id: str | None = None,
+    article: str | None = None,
+    clause: str | None = None,
+    point: str | None = None,
+) -> list[int] | None:
+    if not any((doc_id, article, clause, point)):
+        return None
+    if not doc_id:
+        return None
+    location_index = index.get("location_index")
+    if not isinstance(location_index, dict):
+        return None
+    key = _location_key(doc_id=doc_id, article=article, clause=clause, point=point)
+    values = location_index.get(key)
+    if values is None:
+        return []
+    doc_count = len(index.get("documents", []))
+    doc_indexes = []
+    for value in values:
+        try:
+            doc_index = int(value)
+        except (TypeError, ValueError):
+            continue
+        if 0 <= doc_index < doc_count:
+            doc_indexes.append(doc_index)
+    return doc_indexes
+
+
+def location_candidate_indexes(
+    index: dict[str, Any],
+    *,
+    doc_id: str | None = None,
+    article: str | None = None,
+    clause: str | None = None,
+    point: str | None = None,
+) -> list[int]:
+    docs = index.get("documents", [])
+    indexed = _location_index_lookup(index, doc_id=doc_id, article=article, clause=clause, point=point)
+    if indexed is not None:
+        return indexed
+    return [
+        i
+        for i, doc in enumerate(docs)
+        if _matches_location(doc, doc_id=doc_id, article=article, clause=clause, point=point)
+    ]
+
+
+def _posting_candidate_indexes(index: dict[str, Any], q_terms: list[str]) -> list[int] | None:
+    postings = index.get("postings")
+    if not isinstance(postings, dict) or not q_terms:
+        return None
+    doc_indexes: set[int] = set()
+    doc_count = len(index.get("documents", []))
+    for term in set(q_terms):
+        for value in postings.get(term, []):
+            try:
+                doc_index = int(value)
+            except (TypeError, ValueError):
+                continue
+            if 0 <= doc_index < doc_count:
+                doc_indexes.add(doc_index)
+    return sorted(doc_indexes)
+
+
 def build_bm25_index(chunks: list[dict[str, Any]], *, text_mode: str = "enriched_text_lite") -> dict[str, Any]:
     if text_mode not in BM25_TEXT_MODES:
         raise ValueError(f"invalid BM25 text mode: {text_mode}")
     docs = []
+    location_index: dict[str, list[int]] = defaultdict(list)
+    postings: dict[str, list[int]] = defaultdict(list)
     df: dict[str, int] = defaultdict(int)
     term_freqs = []
     lengths = []
-    for chunk in chunks:
+    for doc_index, chunk in enumerate(chunks):
         tokens = tokenize(searchable_text(chunk, text_mode=text_mode))
         tf = Counter(tokens)
         term_freqs.append(dict(tf))
         lengths.append(len(tokens))
         for term in tf:
             df[term] += 1
-        docs.append(
-            {
-                "chunk_id": chunk["chunk_id"],
-                "doc_id": chunk["doc_id"],
-                "topics": chunk.get("topics", []),
-                "doc_role": chunk.get("doc_role"),
-                "article": _article_number((chunk.get("article_path") or {}).get("article")),
-                "clause": str((chunk.get("article_path") or {}).get("clause")) if (chunk.get("article_path") or {}).get("clause") is not None else None,
-                "point": _point_value((chunk.get("article_path") or {}).get("point")),
-                "heading_text": _heading_text(chunk),
-                "effective_date": chunk.get("effective_date"),
-                "effective_date_verified": chunk.get("effective_date_verified"),
-                "status_hint": chunk.get("status_hint") or (chunk.get("validity") or {}).get("status_hint"),
-                "length": len(tokens),
-            }
-        )
+            postings[term].append(doc_index)
+        doc = {
+            "chunk_id": chunk["chunk_id"],
+            "doc_id": chunk["doc_id"],
+            "topics": chunk.get("topics", []),
+            "doc_role": chunk.get("doc_role"),
+            "article": _article_number((chunk.get("article_path") or {}).get("article")),
+            "clause": str((chunk.get("article_path") or {}).get("clause")) if (chunk.get("article_path") or {}).get("clause") is not None else None,
+            "point": _point_value((chunk.get("article_path") or {}).get("point")),
+            "heading_text": _heading_text(chunk),
+            "effective_date": chunk.get("effective_date"),
+            "effective_date_verified": chunk.get("effective_date_verified"),
+            "status_hint": chunk.get("status_hint") or (chunk.get("validity") or {}).get("status_hint"),
+            "length": len(tokens),
+        }
+        docs.append(doc)
+        _add_location_index_entry(location_index, doc, doc_index)
     n_docs = len(docs)
     avgdl = sum(lengths) / n_docs if n_docs else 0.0
     idf = {term: math.log(1 + (n_docs - freq + 0.5) / (freq + 0.5)) for term, freq in df.items()}
-    return {"doc_count": n_docs, "avgdl": avgdl, "documents": docs, "idf": idf, "tf": term_freqs, "text_mode": text_mode}
+    return {
+        "doc_count": n_docs,
+        "avgdl": avgdl,
+        "documents": docs,
+        "idf": idf,
+        "tf": term_freqs,
+        "text_mode": text_mode,
+        "location_index_version": 1,
+        "location_index": {key: values for key, values in location_index.items()},
+        "postings_index_version": 1,
+        "postings": {key: values for key, values in postings.items()},
+    }
 
 
 def search(
@@ -373,7 +501,24 @@ def search(
     avgdl = float(index.get("avgdl") or 0.0) or 1.0
     idf = index.get("idf", {})
     results = []
-    for i, doc in enumerate(index.get("documents", [])):
+    documents = index.get("documents", [])
+    term_freqs = index.get("tf", [])
+    posting_indexes = None if include_zero_score else _posting_candidate_indexes(index, q_terms)
+    if any((doc_id, article, clause, point)):
+        location_indexes = location_candidate_indexes(index, doc_id=doc_id, article=article, clause=clause, point=point)
+        if posting_indexes is not None:
+            posting_set = set(posting_indexes)
+            doc_indexes = [doc_index for doc_index in location_indexes if doc_index in posting_set]
+        else:
+            doc_indexes = location_indexes
+    elif posting_indexes is not None:
+        doc_indexes = posting_indexes
+    else:
+        doc_indexes = list(range(len(documents)))
+    for i in doc_indexes:
+        if i >= len(documents) or i >= len(term_freqs):
+            continue
+        doc = documents[i]
         if doc_id and doc.get("doc_id") != doc_id:
             continue
         if topic and topic not in (doc.get("topics") or []):
@@ -382,7 +527,7 @@ def search(
             continue
         if not _matches_location(doc, article=article, clause=clause, point=point):
             continue
-        tf = index.get("tf", [])[i]
+        tf = term_freqs[i]
         dl = float(doc.get("length") or 0.0)
         score = 0.0
         for term in q_terms:

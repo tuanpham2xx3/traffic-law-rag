@@ -11,7 +11,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from traffic_corpus.chunking.bm25 import build_bm25_index, parse_legal_location, search, strip_vietnamese_accents
+from traffic_corpus.chunking.bm25 import (
+    build_bm25_index,
+    location_candidate_indexes,
+    parse_legal_location,
+    search,
+    strip_vietnamese_accents,
+)
 from traffic_corpus.chunking.schema import doc_role_for
 
 
@@ -89,6 +95,12 @@ EXPANSIONS = [
     ("bai bo", "bai bo thay the het hieu luc"),
     ("thay the", "thay the bai bo hieu luc"),
 ]
+
+VALIDITY_FALLBACK_DOC_IDS = (
+    "LAW-TTATGTDB-2024",
+    "LAW-DUONGBO-2024",
+    "TT-79-2024-BCA",
+)
 
 
 @dataclass(frozen=True)
@@ -229,19 +241,37 @@ def _location_lock_filter_kwargs(parsed: dict[str, Any]) -> dict[str, str]:
     return filters
 
 
+def _location_candidate_doc_indexes(index: dict[str, Any], filters: dict[str, str]) -> list[int]:
+    return location_candidate_indexes(
+        index,
+        doc_id=filters.get("doc_id"),
+        article=filters.get("article"),
+        clause=filters.get("clause"),
+        point=filters.get("point"),
+    )
+
+
 def _location_candidate_count(index: dict[str, Any], filters: dict[str, str]) -> int:
-    count = 0
-    for doc in index.get("documents", []):
-        if filters.get("doc_id") and doc.get("doc_id") != filters["doc_id"]:
+    return len(_location_candidate_doc_indexes(index, filters))
+
+
+def _short_circuit_location_rows(index: dict[str, Any], doc_indexes: list[int], *, top_k: int) -> list[dict[str, Any]]:
+    documents = index.get("documents", [])
+    rows: list[dict[str, Any]] = []
+    for rank, doc_index in enumerate(doc_indexes[:top_k], start=1):
+        if doc_index >= len(documents):
             continue
-        if filters.get("article") and doc.get("article") != filters["article"]:
-            continue
-        if filters.get("clause") and doc.get("clause") != filters["clause"]:
-            continue
-        if filters.get("point") and doc.get("point") != filters["point"]:
-            continue
-        count += 1
-    return count
+        doc = documents[doc_index]
+        rows.append(
+            {
+                "score": 1_000_000.0 - rank,
+                "base_score": 0.0,
+                "rerank_boost": 0.0,
+                "score_source": "location_index_short_circuit",
+                **doc,
+            }
+        )
+    return rows
 
 
 def _validity_focus_score(row: dict[str, Any]) -> float:
@@ -290,6 +320,74 @@ def _search_doc_only_validity_focus(
     return rescored[:top_k]
 
 
+def _validity_unresolved_doc_ids(query: str) -> list[str]:
+    folded = normalize(query)
+    doc_ids: list[str] = []
+    if any(term in folded for term in ("gplx", "giay phep lai xe", "sat hach", "luat moi", "luat trat tu")):
+        doc_ids.append("LAW-TTATGTDB-2024")
+    if any(term in folded for term in ("duong bo", "duong dang khai thac", "thi cong", "cong trinh duong", "bao hanh")):
+        doc_ids.append("LAW-DUONGBO-2024")
+    if any(term in folded for term in ("dang ky", "bien so", "chung nhan dang ky")):
+        doc_ids.extend(["TT-79-2024-BCA", "LAW-TTATGTDB-2024"])
+    for doc_id in VALIDITY_FALLBACK_DOC_IDS:
+        if doc_id not in doc_ids:
+            doc_ids.append(doc_id)
+    return doc_ids
+
+
+def _transition_detail_query(query: str) -> bool:
+    folded = normalize(query)
+    return any(
+        term in folded
+        for term in (
+            "doi cap lai",
+            "cap lai",
+            "chua doi",
+            "duoc tiep tuc",
+            "duoc dung",
+            "duoc lai",
+            "hang nao",
+            "loai xe",
+            "xe nao",
+        )
+    )
+
+
+def _search_unresolved_validity_focus(
+    index: dict[str, Any],
+    query: str,
+    *,
+    top_k: int,
+    query_date: str | None,
+) -> list[dict[str, Any]]:
+    merged: list[dict[str, Any]] = []
+    for doc_id in _validity_unresolved_doc_ids(query):
+        if _transition_detail_query(query):
+            merged.extend(
+                search(
+                    index,
+                    query,
+                    top_k=top_k,
+                    doc_id=doc_id,
+                    query_strategy="normalized_rerank",
+                    query_date=query_date,
+                )
+            )
+        else:
+            merged.extend(_search_doc_only_validity_focus(index, query, doc_id=doc_id, top_k=top_k, query_date=query_date))
+    deduped: dict[str, dict[str, Any]] = {}
+    for row in merged:
+        chunk_id = str(row.get("chunk_id") or "")
+        if not chunk_id:
+            continue
+        previous = deduped.get(chunk_id)
+        if previous is None or float(row.get("score") or 0.0) > float(previous.get("score") or 0.0):
+            deduped[chunk_id] = row
+    rows = list(deduped.values())
+    rows.sort(key=lambda row: (-float(row.get("score") or 0.0), int(row.get("bm25_rank") or 999999), str(row.get("chunk_id"))))
+    return rows[:top_k]
+
+
 def _search_validity_location_locked(
     index: dict[str, Any],
     query: str,
@@ -307,6 +405,10 @@ def _search_validity_location_locked(
         "level": int(parsed.get("level") or 0),
         "parsed_location": parsed.get("parsed_location") or {},
         "candidate_count": 0,
+        "candidate_count_total": 0,
+        "candidate_count_ranked": 0,
+        "short_circuit": False,
+        "score_source": None,
         "reason": parsed.get("reason"),
         "fallback_reason": None,
     }
@@ -317,17 +419,39 @@ def _search_validity_location_locked(
         "location_lock": location_lock,
     }
     if parsed.get("ambiguous"):
-        rows, safe_filters = _search_safe_router(index, query, top_k=top_k)
         location_lock["fallback_reason"] = str(parsed.get("reason") or "ambiguous_citation")
-        filters["fallback"] = "bm25_safe_router_for_unresolved_location"
-        filters["fallback_filters"] = safe_filters
+        if parsed.get("validity_query"):
+            rows = _search_unresolved_validity_focus(index, query, top_k=top_k, query_date=query_date)
+            filters["fallback"] = "validity_intent_unresolved_location"
+        else:
+            rows, safe_filters = _search_safe_router(index, query, top_k=top_k)
+            filters["fallback"] = "bm25_safe_router_for_unresolved_location"
+            filters["fallback_filters"] = safe_filters
         return rows, filters
     hard_lock_allowed = bool(parsed.get("lockable")) and not (parsed.get("validity_query") and int(parsed.get("level") or 0) < 4)
     if hard_lock_allowed:
         lock_filters = _location_lock_filter_kwargs(parsed)
         candidate_count = _location_candidate_count(index, lock_filters)
         location_lock["candidate_count"] = candidate_count
+        location_lock["candidate_count_total"] = candidate_count
         if candidate_count:
+            candidate_doc_indexes = _location_candidate_doc_indexes(index, lock_filters)
+            short_circuit_allowed = bool(
+                candidate_doc_indexes
+                and (
+                    candidate_count == 1
+                    or (location_lock["level"] == 4 and not location_lock["validity_query"])
+                )
+            )
+            if short_circuit_allowed:
+                rows = _short_circuit_location_rows(index, candidate_doc_indexes, top_k=top_k)
+                if rows:
+                    location_lock["applied"] = True
+                    location_lock["candidate_count_ranked"] = len(rows)
+                    location_lock["short_circuit"] = True
+                    location_lock["score_source"] = "location_index_short_circuit"
+                    filters["location_filter"] = lock_filters
+                    return rows, filters
             rows = search(
                 index,
                 query,
@@ -339,6 +463,8 @@ def _search_validity_location_locked(
             )
             if rows:
                 location_lock["applied"] = True
+                location_lock["candidate_count_ranked"] = len(rows)
+                location_lock["score_source"] = "bm25_locked_normalized_rerank"
                 filters["location_filter"] = lock_filters
                 return rows, filters
         location_lock["fallback_reason"] = "no_matching_location"
@@ -354,9 +480,8 @@ def _search_validity_location_locked(
             else str(parsed.get("reason") or "not_lockable")
         )
         if int(parsed.get("level") or 0) == 0 and parsed.get("validity_query"):
-            rows, safe_filters = _search_safe_router(index, query, top_k=top_k)
-            filters["fallback"] = "bm25_safe_router_for_unresolved_validity_location"
-            filters["fallback_filters"] = safe_filters
+            rows = _search_unresolved_validity_focus(index, query, top_k=top_k, query_date=query_date)
+            filters["fallback"] = "validity_intent_unresolved_location"
             return rows, filters
         if int(parsed.get("level") or 0) == 1:
             doc_id = (parsed.get("parsed_location") or {}).get("doc_id")
@@ -368,9 +493,16 @@ def _search_validity_location_locked(
             filters["fallback"] = "bm25_safe_router_for_doc_only_location"
             filters["fallback_filters"] = safe_filters
             return rows, filters
+        if int(parsed.get("level") or 0) >= 2 and parsed.get("validity_query"):
+            doc_id = (parsed.get("parsed_location") or {}).get("doc_id")
+            if doc_id:
+                rows = _search_doc_only_validity_focus(index, query, doc_id=str(doc_id), top_k=top_k, query_date=query_date)
+                filters["fallback"] = "doc_validity_focus_for_unresolved_location"
+                return rows, filters
     rows = search(index, query, top_k=top_k, query_strategy="normalized_rerank", query_date=query_date)
     if not rows:
         location_lock["fallback_reason"] = "unlocked_normalized_rerank_empty"
+    location_lock["candidate_count_ranked"] = len(rows)
     return rows, filters
 
 
@@ -487,15 +619,21 @@ class RuntimeRetriever:
     def retrieve(self, query: str, *, request_id: str | None = None, query_date: str | None = None) -> dict[str, Any]:
         request_id = request_id or str(uuid.uuid4())
         started = time.perf_counter()
+        cold_start = self._index is None
+        index_started = time.perf_counter()
+        index = self.index
+        index_latency_ms = (time.perf_counter() - index_started) * 1000
+        search_started = time.perf_counter()
         rows, filters = run_variant(
             variant=self.config.variant,
             query=query,
-            index=self.index,
+            index=index,
             top_k=self.config.top_k,
             candidate_k=self.config.candidate_k,
             query_date=query_date or self.config.query_date,
         )
-        latency_ms = (time.perf_counter() - started) * 1000
+        search_latency_ms = (time.perf_counter() - search_started) * 1000
+        ranking_started = time.perf_counter()
         ranked_chunks = []
         for rank, row in enumerate(rows, start=1):
             chunk_id = str(row["chunk_id"])
@@ -510,6 +648,8 @@ class RuntimeRetriever:
                     "title": chunk.get("title"),
                 }
             )
+        ranking_latency_ms = (time.perf_counter() - ranking_started) * 1000
+        latency_ms = (time.perf_counter() - started) * 1000
         return {
             "request_id": request_id,
             "retriever_variant": self.config.variant,
@@ -518,6 +658,13 @@ class RuntimeRetriever:
             "candidate_k": self.config.candidate_k if self.config.variant == RETRIEVER_ROUTED_INTENT_RERANK else None,
             "bm25_text_mode": self.config.bm25_text_mode,
             "latency_ms": latency_ms,
+            "cold_start": cold_start,
+            "stage_timings_ms": {
+                "index_load": index_latency_ms,
+                "search": search_latency_ms,
+                "ranked_chunks": ranking_latency_ms,
+                "total": latency_ms,
+            },
             "query_sha256": query_hash(query),
             "retrieved_chunk_ids": [row["chunk_id"] for row in ranked_chunks],
             "retrieved_doc_ids": [row["doc_id"] for row in ranked_chunks],

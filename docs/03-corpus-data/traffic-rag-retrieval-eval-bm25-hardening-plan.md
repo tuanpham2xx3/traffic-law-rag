@@ -1208,7 +1208,7 @@ Location/legal correctness first. Retrieval score second.
 Status:
 
 ```text
-planned / shadow-only / no default promotion
+implemented / shadow gate keep-shadow / no default promotion
 ```
 
 Baseline from Phase 14:
@@ -1233,6 +1233,65 @@ bm25_validity_location_locked_candidate:
 ```
 
 Conclusion: the candidate is not worse than `bm25_safe_router` on main retrieval quality. The remaining weaknesses are p99 latency, validity lift, and stronger audit proof that exact citation `1.000` is not caused by an easy eval set or leakage.
+
+Phase 15 implementation result:
+
+```text
+Retrieval ablation:
+  bm25_safe_router:
+    R@1 0.473
+    R@5 0.743
+    R@10 0.829
+    MRR@10 0.587
+    wrong top-1 exact 78
+    validity_lookup R@10 0.882
+    warm p95 ratio 1.000
+    warm p99 ratio 1.000
+
+  bm25_validity_candidate:
+    R@1 0.221
+    R@5 0.338
+    R@10 0.374
+    MRR@10 0.275
+    wrong top-1 exact 135
+    pass-to-fail 107
+    validity_lookup R@10 0.912
+    warm p95 ratio 2.095
+    warm p99 ratio 1.943
+
+  bm25_validity_location_locked_candidate:
+    R@1 0.811
+    R@5 0.937
+    R@10 0.973
+    MRR@10 0.866
+    exact_citation R@1 1.000
+    exact_citation R@10 1.000
+    wrong top-1 exact 0
+    pass-to-fail 0
+    validity_lookup R@10 0.971
+    validity regressions 0
+    warm p95 ratio 1.001
+    warm p99 ratio 1.178
+
+Shadow gate:
+  decision bm25_validity_shadow_keep_shadow
+  candidate R@10 0.973
+  control R@10 0.829
+  source verification proxy 1.0
+  warm p95 ratio 0.989
+  warm p99 ratio 1.065
+  slow_query_triage rows 4
+  owner approval false
+
+Answer hygiene:
+  decision candidate_answer_hygiene_pass
+  source pass rate 1.0
+  internal leak count 0
+  dirty provider cases fail closed
+  cache surface redacted
+```
+
+Phase 15 is implemented and passes the technical gates. The final decision remains keep-shadow because owner approval is absent. The next allowed step is controlled canary planning, not production default promotion and not hybrid/vector work.
 
 Current production state remains unchanged:
 

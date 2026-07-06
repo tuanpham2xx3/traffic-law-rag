@@ -30,5 +30,6 @@ Decision: `bm25_validity_shadow_keep_shadow`
 - `latency_ratio_gate`: `True`
 - `latency_p99_gate`: `True`
 - `latency_p99_ratio_gate`: `True`
+- `cold_warm_latency_split_present`: `True`
 - `rollback_rehearsal_pass`: `True`
 - `owner_approval_present`: `False`

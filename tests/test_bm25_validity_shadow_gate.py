@@ -150,6 +150,21 @@ def test_bm25_validity_shadow_gate_keeps_shadow_without_owner_approval(tmp_path)
     assert (out_dir / "runs.jsonl").exists()
     assert (out_dir / "summary.md").exists()
     assert (out_dir / "decision.md").exists()
+    assert (out_dir / "slow_query_triage.jsonl").exists()
+    slow_rows = [json.loads(line) for line in (out_dir / "slow_query_triage.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert slow_rows
+    assert set(slow_rows[0]) >= {
+        "query_sha256",
+        "case_id",
+        "case_family",
+        "route_variant",
+        "latency_ms",
+        "cold_start",
+        "stage_timings_ms",
+        "redaction_passed",
+    }
+    assert "query" not in slow_rows[0]
+    assert report["checks"]["cold_warm_latency_split_present"] is True
 
 
 def test_bm25_validity_shadow_gate_can_advance_only_with_owner_approval(tmp_path):

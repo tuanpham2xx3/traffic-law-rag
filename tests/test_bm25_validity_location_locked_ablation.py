@@ -91,3 +91,5 @@ def test_location_locked_candidate_exact_citation_recall_at_10_is_one(tmp_path):
     assert new_exact["recall_at_10"] == 1.0
     assert new_exact["recall_at_1"] == 1.0
     assert report["metrics"][RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE]["wrong_top1_exact_citation_count"] == 0
+    assert "warm_latency_ms" in report["metrics"][RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE]
+    assert "warm_latency_p99_control_ratio" in report["metrics"][RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE]

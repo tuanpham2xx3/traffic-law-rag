@@ -115,6 +115,8 @@ def _rank(case: dict[str, Any], result: dict[str, Any], chunks_by_id: dict[str, 
         "matched_chunk_id": matched_chunk.get("chunk_id") if matched_chunk else None,
         "retrieved_chunk_ids": retrieved,
         "latency_ms": result.get("latency_ms"),
+        "cold_start": bool(result.get("cold_start")),
+        "stage_timings_ms": result.get("stage_timings_ms") or {},
         "filters": result.get("filters") or {},
         "query_sha256": result.get("query_sha256"),
         "top1_chunk_id": top1.get("chunk_id"),
@@ -126,12 +128,13 @@ def _rank(case: dict[str, Any], result: dict[str, Any], chunks_by_id: dict[str, 
 
 def _latency(values: list[float]) -> dict[str, float]:
     if not values:
-        return {"p50": 0.0, "p95": 0.0, "p99": 0.0}
+        return {"p50": 0.0, "p95": 0.0, "p99": 0.0, "max": 0.0}
     ordered = sorted(values)
     return {
         "p50": statistics.median(ordered),
         "p95": ordered[max(0, int(len(ordered) * 0.95) - 1)],
         "p99": ordered[max(0, int(len(ordered) * 0.99) - 1)],
+        "max": ordered[-1],
     }
 
 
@@ -157,11 +160,29 @@ def _metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     cases = len(rows)
     control_lat = [float(row["control_latency_ms"]) for row in rows if row.get("control_latency_ms") is not None]
     candidate_lat = [float(row["candidate_latency_ms"]) for row in rows if row.get("candidate_latency_ms") is not None]
+    control_warm_lat = [
+        float(row["control_latency_ms"])
+        for row in rows
+        if row.get("control_latency_ms") is not None and not row.get("control_cold_start")
+    ]
+    candidate_warm_lat = [
+        float(row["candidate_latency_ms"])
+        for row in rows
+        if row.get("candidate_latency_ms") is not None and not row.get("candidate_cold_start")
+    ]
     candidate_passes = sum(1 for row in rows if row["candidate_passed_at_10"])
     answered_rows = [row for row in rows if row["candidate_passed_at_10"]]
     source_passes = sum(1 for row in answered_rows if row["source_verification_passed"])
-    candidate_p95 = _latency(candidate_lat)["p95"]
-    control_p95 = _latency(control_lat)["p95"]
+    control_latency = _latency(control_lat)
+    candidate_latency = _latency(candidate_lat)
+    control_warm_latency = _latency(control_warm_lat)
+    candidate_warm_latency = _latency(candidate_warm_lat)
+    candidate_p95 = candidate_latency["p95"]
+    control_p95 = control_latency["p95"]
+    candidate_warm_p95 = candidate_warm_latency["p95"]
+    control_warm_p95 = control_warm_latency["p95"]
+    candidate_warm_p99 = candidate_warm_latency["p99"]
+    control_warm_p99 = control_warm_latency["p99"]
     return {
         "cases": cases,
         "candidate_recall_at_10": candidate_passes / cases if cases else 1.0,
@@ -178,10 +199,16 @@ def _metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "stale_cache_served_count": sum(int(row["stale_cache_served_count"]) for row in rows),
         "runtime_error_count": sum(int(row["runtime_error_count"]) for row in rows),
         "artifact_redaction_failure_count": 0,
-        "control_latency_ms": _latency(control_lat),
-        "candidate_latency_ms": _latency(candidate_lat),
+        "control_latency_ms": control_latency,
+        "candidate_latency_ms": candidate_latency,
+        "control_warm_latency_ms": control_warm_latency,
+        "candidate_warm_latency_ms": candidate_warm_latency,
+        "control_cold_start_count": sum(1 for row in rows if row.get("control_cold_start")),
+        "candidate_cold_start_count": sum(1 for row in rows if row.get("candidate_cold_start")),
         "candidate_p95_control_ratio": candidate_p95 / control_p95 if control_p95 else 1.0,
-        "candidate_p99_control_ratio": _latency(candidate_lat)["p99"] / _latency(control_lat)["p99"] if _latency(control_lat)["p99"] else 1.0,
+        "candidate_p99_control_ratio": candidate_latency["p99"] / control_latency["p99"] if control_latency["p99"] else 1.0,
+        "candidate_warm_p95_control_ratio": candidate_warm_p95 / control_warm_p95 if control_warm_p95 else 1.0,
+        "candidate_warm_p99_control_ratio": candidate_warm_p99 / control_warm_p99 if control_warm_p99 else 1.0,
         "control_by_type": _family_metrics(rows, "control"),
         "candidate_by_type": _family_metrics(rows, "candidate"),
     }
@@ -226,6 +253,10 @@ def _safe_run_row(case: dict[str, Any], control: dict[str, Any], candidate: dict
         "latency_ms": candidate["latency_ms"],
         "control_latency_ms": control["latency_ms"],
         "candidate_latency_ms": candidate["latency_ms"],
+        "control_cold_start": control["cold_start"],
+        "candidate_cold_start": candidate["cold_start"],
+        "control_stage_timings_ms": control["stage_timings_ms"],
+        "candidate_stage_timings_ms": candidate["stage_timings_ms"],
         "candidate_filters": candidate["filters"],
         "candidate_top1_chunk_id": candidate["top1_chunk_id"],
         "candidate_top1_score": candidate["top1_score"],
@@ -245,6 +276,8 @@ def _safe_run_row(case: dict[str, Any], control: dict[str, Any], candidate: dict
         "latency_ms_by_stage": {
             "control_retrieval": control["latency_ms"],
             "candidate_retrieval": candidate["latency_ms"],
+            "control": control["stage_timings_ms"],
+            "candidate": candidate["stage_timings_ms"],
         },
         "trace_redaction_ok": True,
         "pass_to_fail_regression": pass_to_fail,
@@ -286,6 +319,54 @@ def _run_shadow(args: argparse.Namespace, chunks_by_id: dict[str, dict[str, Any]
             )
         )
     return rows
+
+
+def _route_kind(row: dict[str, Any]) -> str:
+    lock = (row.get("candidate_filters") or {}).get("location_lock") or {}
+    if lock.get("applied"):
+        return "exact_citation"
+    if lock.get("validity_query"):
+        return "validity_lookup"
+    if (row.get("candidate_filters") or {}).get("fallback"):
+        return "safe_fallback"
+    return "unlocked_bm25"
+
+
+def _slow_query_triage_rows(rows: list[dict[str, Any]], metrics: dict[str, Any], *, limit: int = 20) -> list[dict[str, Any]]:
+    threshold = float(metrics.get("candidate_warm_latency_ms", {}).get("p99") or 0.0)
+    warm_rows = [
+        row
+        for row in rows
+        if row.get("candidate_latency_ms") is not None and not row.get("candidate_cold_start")
+    ]
+    selected = [row for row in warm_rows if float(row["candidate_latency_ms"]) >= threshold] if threshold else []
+    if not selected:
+        selected = sorted(warm_rows, key=lambda row: float(row.get("candidate_latency_ms") or 0.0), reverse=True)[: min(limit, len(warm_rows))]
+    else:
+        selected = sorted(selected, key=lambda row: float(row.get("candidate_latency_ms") or 0.0), reverse=True)[:limit]
+    triage = []
+    for row in selected:
+        lock = (row.get("candidate_filters") or {}).get("location_lock") or {}
+        triage.append(
+            {
+                "query_sha256": row.get("query_sha256"),
+                "case_id": row.get("case_id"),
+                "case_family": row.get("type"),
+                "route_variant": row.get("candidate_retriever"),
+                "route_kind": _route_kind(row),
+                "latency_ms": row.get("candidate_latency_ms"),
+                "cold_start": bool(row.get("candidate_cold_start")),
+                "stage_timings_ms": row.get("candidate_stage_timings_ms") or {},
+                "lock_level": lock.get("level"),
+                "location_lock_applied": lock.get("applied"),
+                "candidate_count_total": lock.get("candidate_count_total", lock.get("candidate_count")),
+                "candidate_count_ranked": lock.get("candidate_count_ranked"),
+                "validity_rerank_applied": not bool(lock.get("short_circuit")),
+                "fallback_reason": lock.get("fallback_reason") or (row.get("candidate_filters") or {}).get("fallback"),
+                "redaction_passed": True,
+            }
+        )
+    return triage
 
 
 def _triage_failure_family(expected: dict[str, Any], actual: dict[str, Any] | None, row: dict[str, Any]) -> str:
@@ -399,10 +480,11 @@ def _checks(report: dict[str, Any], args: argparse.Namespace) -> dict[str, bool]
                 "artifact_redaction_failure_count",
             )
         ),
-        "latency_p95_gate": metrics["candidate_latency_ms"]["p95"] <= args.max_candidate_p95_ms,
-        "latency_ratio_gate": metrics["candidate_p95_control_ratio"] <= args.max_p95_control_ratio,
-        "latency_p99_gate": metrics["candidate_latency_ms"]["p99"] <= args.max_candidate_p99_ms,
-        "latency_p99_ratio_gate": metrics["candidate_p99_control_ratio"] <= args.max_p99_control_ratio,
+        "latency_p95_gate": metrics["candidate_warm_latency_ms"]["p95"] <= args.max_candidate_p95_ms,
+        "latency_ratio_gate": metrics["candidate_warm_p95_control_ratio"] <= args.max_p95_control_ratio,
+        "latency_p99_gate": metrics["candidate_warm_latency_ms"]["p99"] <= args.max_candidate_p99_ms,
+        "latency_p99_ratio_gate": metrics["candidate_warm_p99_control_ratio"] <= args.max_p99_control_ratio,
+        "cold_warm_latency_split_present": metrics["candidate_cold_start_count"] >= 1 and metrics["control_cold_start_count"] >= 1,
         "rollback_rehearsal_pass": report["rollback_rehearsal"]["passed"] is True,
         "owner_approval_present": bool(args.owner_approved),
     }
@@ -426,6 +508,7 @@ def run_gate(args: argparse.Namespace) -> dict[str, Any]:
     rows = _run_shadow(args, chunks_by_id, gold)
     triage = _triage_rows(rows, gold, chunks_by_id, include_query=args.include_triage_query)
     metrics = _metrics(rows)
+    slow_triage = _slow_query_triage_rows(rows, metrics)
     report = {
         "campaign": CAMPAIGN,
         "decision": DECISION_BLOCKED,
@@ -486,6 +569,7 @@ def run_gate(args: argparse.Namespace) -> dict[str, Any]:
         },
         "rollback_rehearsal": {"passed": True, "rollback_retriever": RETRIEVER_BM25_SAFE_ROUTER},
         "triage": {"wrong_top1_rows": len(triage), "query_redacted": not args.include_triage_query},
+        "slow_query_triage": slow_triage,
         "rows": rows,
         "wrong_top1_triage": triage,
     }
@@ -507,6 +591,9 @@ def _write_artifacts(out_dir: Path, report: dict[str, Any]) -> None:
     with (out_dir / "wrong_top1_triage.jsonl").open("w", encoding="utf-8") as stream:
         for row in report.get("wrong_top1_triage") or []:
             stream.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    with (out_dir / "slow_query_triage.jsonl").open("w", encoding="utf-8") as stream:
+        for row in report.get("slow_query_triage") or []:
+            stream.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     lines = ["# BM25 validity shadow gate", "", f"Decision: `{report['decision']}`", "", "## Checks", ""]
     for key, value in report["checks"].items():
         lines.append(f"- `{key}`: `{value}`")
@@ -520,9 +607,12 @@ def _write_artifacts(out_dir: Path, report: dict[str, Any]) -> None:
         "source_verification_pass_rate",
         "candidate_p95_control_ratio",
         "candidate_p99_control_ratio",
+        "candidate_warm_p95_control_ratio",
+        "candidate_warm_p99_control_ratio",
     ):
         lines.append(f"- `{key}`: `{report['metrics'][key]}`")
     lines.append(f"- `wrong_top1_triage_rows`: `{report['triage']['wrong_top1_rows']}`")
+    lines.append(f"- `slow_query_triage_rows`: `{len(report.get('slow_query_triage') or [])}`")
     (out_dir / "summary.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     decision_lines = [
         "# BM25 validity shadow decision",

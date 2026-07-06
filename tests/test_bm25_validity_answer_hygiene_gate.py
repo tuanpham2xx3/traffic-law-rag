@@ -2,6 +2,7 @@ import json
 
 import traffic_eval.gates.bm25_validity_answer_hygiene_gate as gate
 from traffic_eval.gates.bm25_validity_answer_hygiene_gate import RAW_QUERY_SENTINEL, main, response_surface_leaks
+from traffic_rag.runtime.retriever import RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE
 
 
 def test_bm25_validity_answer_hygiene_gate_writes_artifacts(tmp_path):
@@ -41,6 +42,18 @@ def test_bm25_validity_answer_hygiene_artifacts_are_redacted(tmp_path):
     assert "RAW_QUERY_SHOULD_NOT_LEAK" not in combined
     assert "GEMINI_API_KEY=dirty-secret" not in combined
     assert '"prompt"' not in combined
+
+
+def test_bm25_validity_answer_hygiene_runs_for_location_locked_candidate(tmp_path):
+    out_dir = tmp_path / "answer-hygiene-location-locked"
+
+    assert main(["--out-dir", str(out_dir), "--candidate-variant", RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE, "--ci"]) == 0
+
+    report = json.loads((out_dir / "report.json").read_text(encoding="utf-8"))
+    assert report["decision"] == "candidate_answer_hygiene_pass"
+    assert report["scope"]["forced_gate_retriever"] == RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE
+    assert report["checks"]["candidate_route_forced_in_gate"] is True
+    assert report["checks"]["candidate_success_rows_use_candidate_variant"] is True
 
 
 def test_bm25_validity_answer_hygiene_detector_flags_response_surface_leaks():

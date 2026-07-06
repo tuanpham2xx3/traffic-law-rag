@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from traffic_corpus.chunking.bm25 import build_bm25_index, location_candidate_indexes, parse_legal_location, query_hints, search
 from traffic_rag.runtime.retriever import (
     DEFAULT_RETRIEVER_VARIANT,
     RETRIEVER_BM25_VALIDITY_CANDIDATE,
@@ -135,6 +136,67 @@ def _write_location_lock_chunks(tmp_path):
     return chunks_path
 
 
+def test_location_candidate_index_matches_scan_filtering():
+    chunks = [
+        *_location_lock_chunks(),
+        {
+            "chunk_id": "ND-168-2024::dieu_32::khoan_1::diem_c::0584",
+            "doc_id": "ND-168-2024",
+            "official_symbol": "168/2024/ND-CP",
+            "title": "Nghi dinh 168",
+            "article_path": {"article": "Dieu 32", "clause": "1", "point": "c"},
+            "heading_chain": ["Dieu 32"],
+            "text": "kiem dinh khi thai xe may diem c",
+            "effective_date": "2025-01-01",
+        },
+    ]
+    indexed = build_bm25_index(chunks, text_mode="text_only")
+    scan_only = {
+        key: value
+        for key, value in indexed.items()
+        if key not in {"location_index", "location_index_version", "postings", "postings_index_version"}
+    }
+
+    indexed_rows = search(
+        indexed,
+        "khoan 1 Dieu 32 Nghi dinh 168",
+        top_k=10,
+        doc_id="ND-168-2024",
+        article="32",
+        clause="1",
+        include_zero_score=True,
+    )
+    scan_rows = search(
+        scan_only,
+        "khoan 1 Dieu 32 Nghi dinh 168",
+        top_k=10,
+        doc_id="ND-168-2024",
+        article="32",
+        clause="1",
+        include_zero_score=True,
+    )
+
+    assert [row["chunk_id"] for row in indexed_rows] == [row["chunk_id"] for row in scan_rows]
+    assert location_candidate_indexes(indexed, doc_id="ND-168-2024", article="32", clause="1") == [0, 2]
+
+
+def test_location_parser_does_not_treat_question_words_as_point_letters():
+    parsed = parse_legal_location("diem nao khoan 1 Dieu 32 Nghi dinh 168 quy dinh gi")
+
+    assert parsed["parsed_location"] == {"doc_id": "ND-168-2024", "article": "32", "clause": "1", "point": None}
+    assert parsed["level"] == 3
+    assert parsed["ambiguous"] is False
+
+
+def test_query_hints_cache_returns_defensive_copy_without_query_date_leak():
+    hints = query_hints("Nghi dinh 168 co hieu luc khi nao")
+    hints["query_date"] = "2025-01-01"
+
+    fresh = query_hints("Nghi dinh 168 co hieu luc khi nao")
+
+    assert "query_date" not in fresh
+
+
 def test_location_locked_candidate_exact_citation_wins_validity_rerank(tmp_path):
     retriever = RuntimeRetriever(
         RuntimeRetrieverConfig(
@@ -157,7 +219,43 @@ def test_location_locked_candidate_exact_citation_wins_validity_rerank(tmp_path)
     assert lock["applied"] is True
     assert lock["level"] == 4
     assert lock["candidate_count"] == 1
+    assert lock["short_circuit"] is True
+    assert lock["score_source"] == "location_index_short_circuit"
     assert result["filters"]["query_strategy"] == "normalized_rerank"
+
+
+def test_location_locked_candidate_does_not_short_circuit_partial_multi_candidate_lock(tmp_path):
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks = [
+        *_location_lock_chunks(),
+        {
+            "chunk_id": "ND-168-2024::dieu_32::khoan_1::diem_c::0584",
+            "doc_id": "ND-168-2024",
+            "official_symbol": "168/2024/ND-CP",
+            "title": "Nghi dinh 168",
+            "article_path": {"article": "Dieu 32", "clause": "1", "point": "c"},
+            "heading_chain": ["Dieu 32"],
+            "text": "kiem dinh khi thai xe may diem c",
+            "effective_date": "2025-01-01",
+        },
+    ]
+    chunks_path.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in chunks) + "\n", encoding="utf-8")
+    retriever = RuntimeRetriever(
+        RuntimeRetrieverConfig(
+            variant=RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
+            chunks_path=chunks_path,
+            top_k=3,
+            bm25_text_mode="text_only",
+        )
+    )
+
+    result = retriever.retrieve("khoan 1 Dieu 32 Nghi dinh 168 quy dinh gi", request_id="partial-multi")
+
+    lock = result["filters"]["location_lock"]
+    assert lock["applied"] is True
+    assert lock["level"] == 3
+    assert lock["candidate_count_total"] == 2
+    assert lock["short_circuit"] is False
 
 
 def test_location_locked_candidate_partial_citation_locks_doc_article_clause(tmp_path):

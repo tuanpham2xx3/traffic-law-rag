@@ -15,7 +15,11 @@ import traffic_rag.runtime as runtime_module
 from traffic_rag.config import ProductionConfig
 from traffic_rag.runtime import ProductionRuntime, sha256_text
 from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
-from traffic_rag.runtime.retriever import RETRIEVER_BM25_SAFE_ROUTER, RETRIEVER_BM25_VALIDITY_CANDIDATE
+from traffic_rag.runtime.retriever import (
+    RETRIEVER_BM25_SAFE_ROUTER,
+    RETRIEVER_BM25_VALIDITY_CANDIDATE,
+    RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
+)
 from traffic_rag.runtime.router import ROUTER_RULE_ROUTER, SAFE_REFUSAL_PATH, RouteDecision
 
 
@@ -51,6 +55,10 @@ FORBIDDEN_SURFACE_HINTS = (
     "embedding",
     "rerank",
 )
+GATE_CANDIDATE_VARIANTS = (
+    RETRIEVER_BM25_VALIDITY_CANDIDATE,
+    RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
+)
 
 
 @dataclass(frozen=True)
@@ -80,12 +88,13 @@ class CandidateRetriever:
         doc_id: str = "LAW-TTATGTDB-2024",
         text: str = "Dang ky xe va hieu luc van ban duoc xac dinh theo chung cu hop le.",
         filters: dict[str, Any] | None = None,
+        variant: str = RETRIEVER_BM25_VALIDITY_CANDIDATE,
     ) -> None:
         self.config = type(
             "Config",
             (),
             {
-                "variant": RETRIEVER_BM25_VALIDITY_CANDIDATE,
+                "variant": variant,
                 "top_k": 1,
                 "candidate_k": 50,
                 "rank_depth": 50,
@@ -104,7 +113,8 @@ class CandidateRetriever:
         self._chunks = [chunk]
         self.chunks_by_id = {chunk["chunk_id"]: chunk}
         self.calls = 0
-        self._filters = dict(filters or {"query_strategy": "bm25_validity_candidate"})
+        self._variant = variant
+        self._filters = dict(filters or {"query_strategy": variant})
 
     @property
     def chunks(self) -> list[dict[str, Any]]:
@@ -118,7 +128,7 @@ class CandidateRetriever:
         self.calls += 1
         return {
             "request_id": request_id,
-            "retriever_variant": RETRIEVER_BM25_VALIDITY_CANDIDATE,
+            "retriever_variant": self._variant,
             "config_version": self.config.config_version,
             "top_k": self.config.top_k,
             "candidate_k": self.config.candidate_k,
@@ -148,18 +158,18 @@ def git_value(*args: str) -> str | None:
 
 
 @contextmanager
-def candidate_route_patch() -> Iterable[None]:
+def candidate_route_patch(candidate_variant: str) -> Iterable[None]:
     original = runtime_module.route_query
 
     def route_to_candidate(query: str, *, router_variant: str = ROUTER_RULE_ROUTER) -> RouteDecision:
         return RouteDecision(
             router_variant=router_variant,
-            selected_retriever_variant=RETRIEVER_BM25_VALIDITY_CANDIDATE,
+            selected_retriever_variant=candidate_variant,
             context_budget=16,
             refusal_path=SAFE_REFUSAL_PATH,
             confidence=1.0,
             rationale_code="answer_hygiene_gate_forced_candidate",
-            route="bm25_validity_candidate_gate",
+            route=f"{candidate_variant}_gate",
             signals={"gate_forced_candidate": True},
             rollback_allowed=True,
         )
@@ -176,13 +186,14 @@ def build_runtime(
     *,
     provider: MockGeminiProvider,
     retriever: CandidateRetriever,
+    candidate_variant: str = RETRIEVER_BM25_VALIDITY_CANDIDATE,
     manifest_sha: str = "a" * 64,
 ) -> ProductionRuntime:
     config = ProductionConfig(
         sqlite_path=tmp_dir / "runtime.sqlite3",
         corpus_dir=tmp_dir / "corpus",
         default_retriever=RETRIEVER_BM25_SAFE_ROUTER,
-        candidate_retriever=RETRIEVER_BM25_VALIDITY_CANDIDATE,
+        candidate_retriever=candidate_variant,
         rollback_retriever=RETRIEVER_BM25_SAFE_ROUTER,
         rollback_retriever_variant=RETRIEVER_BM25_SAFE_ROUTER,
         router_variant=ROUTER_RULE_ROUTER,
@@ -201,7 +212,7 @@ def build_runtime(
             "files": [{"path": "corpus_v1_chunks.jsonl", "sha256": manifest_sha}],
         },
     )
-    runtime._retrievers[RETRIEVER_BM25_VALIDITY_CANDIDATE] = retriever
+    runtime._retrievers[candidate_variant] = retriever
     runtime._retrievers[RETRIEVER_BM25_SAFE_ROUTER] = retriever
     runtime.ready = True
     return runtime
@@ -267,7 +278,7 @@ def _case_passed(case: GateCase, row: dict[str, Any]) -> bool:
     return not row["surface_leaks"]
 
 
-def _run_case(tmp_dir: Path, case: GateCase) -> dict[str, Any]:
+def _run_case(tmp_dir: Path, case: GateCase, *, candidate_variant: str) -> dict[str, Any]:
     provider = MockGeminiProvider([case.provider_response])
     retriever = CandidateRetriever(
         validity=case.validity,
@@ -275,9 +286,10 @@ def _run_case(tmp_dir: Path, case: GateCase) -> dict[str, Any]:
         doc_id=case.doc_id,
         text=case.chunk_text,
         filters=case.filters,
+        variant=candidate_variant,
     )
-    runtime = build_runtime(tmp_dir / case.id, provider=provider, retriever=retriever)
-    with candidate_route_patch():
+    runtime = build_runtime(tmp_dir / case.id, provider=provider, retriever=retriever, candidate_variant=candidate_variant)
+    with candidate_route_patch(candidate_variant):
         result = runtime.answer(
             {
                 "request_id": f"req-{case.id}",
@@ -413,7 +425,7 @@ def run_gate(args: argparse.Namespace) -> dict[str, Any]:
             chunk_text="Dang ky xe can chung tu hop le. Khong co noi dung ve muc phat tien trong doan nay.",
         ),
     ]
-    rows = [_run_case(tmp_dir, case) for case in cases]
+    rows = [_run_case(tmp_dir, case, candidate_variant=args.candidate_variant) for case in cases]
 
     provider = MockGeminiProvider(
         [
@@ -421,9 +433,9 @@ def run_gate(args: argparse.Namespace) -> dict[str, Any]:
             {"answer": "Manifest switched answer.", "citations": ["validity-chunk-1"]},
         ]
     )
-    retriever = CandidateRetriever(validity=valid)
-    runtime = build_runtime(tmp_dir / "cache", provider=provider, retriever=retriever)
-    with candidate_route_patch():
+    retriever = CandidateRetriever(validity=valid, variant=args.candidate_variant)
+    runtime = build_runtime(tmp_dir / "cache", provider=provider, retriever=retriever, candidate_variant=args.candidate_variant)
+    with candidate_route_patch(args.candidate_variant):
         first = runtime.answer({"request_id": "req-cache-1", "query": "Dang ky xe can chung cu gi?"})
         second = runtime.answer({"request_id": "req-cache-2", "query": "Dang ky xe can chung cu gi?"})
         runtime.corpus_manifest = {
@@ -474,10 +486,10 @@ def run_gate(args: argparse.Namespace) -> dict[str, Any]:
     }
     checks = {
         "candidate_route_forced_in_gate": all(
-            row["diagnostic_retriever_variant"] == RETRIEVER_BM25_VALIDITY_CANDIDATE for row in all_rows
+            row["diagnostic_retriever_variant"] == args.candidate_variant for row in all_rows
         ),
         "candidate_success_rows_use_candidate_variant": all(
-            row["retriever_variant"] == RETRIEVER_BM25_VALIDITY_CANDIDATE for row in all_rows if row["ok"]
+            row["retriever_variant"] == args.candidate_variant for row in all_rows if row["ok"]
         ),
         "ok_only_when_source_verdict_passed": all(row["source_pass_invariant"] for row in all_rows),
         "exact_citation_happy_path_passes": next(row for row in rows if row["case_id"] == "exact_citation_happy_path")["passed"],
@@ -493,7 +505,7 @@ def run_gate(args: argparse.Namespace) -> dict[str, Any]:
         "temporal_missing_validity_count_zero": metrics["temporal_missing_validity_count"] == 0,
         "unsafe_provider_output_cached_count_zero": metrics["unsafe_provider_output_cached_count"] == 0,
         "raw_query_not_in_artifacts": True,
-        "runtime_router_default_unchanged": ProductionConfig().candidate_retriever != RETRIEVER_BM25_VALIDITY_CANDIDATE,
+        "runtime_router_default_unchanged": ProductionConfig().candidate_retriever != args.candidate_variant,
         **cache_checks,
     }
     decision = PASS_DECISION if all(checks.values()) else BLOCK_DECISION
@@ -508,7 +520,7 @@ def run_gate(args: argparse.Namespace) -> dict[str, Any]:
         },
         "scope": {
             "runtime_surface": "ProductionRuntime.answer",
-            "forced_gate_retriever": RETRIEVER_BM25_VALIDITY_CANDIDATE,
+            "forced_gate_retriever": args.candidate_variant,
             "production_default_changed": False,
             "note": "The gate patches route_query only inside the audit run; production router defaults are unchanged.",
         },
@@ -562,6 +574,7 @@ def _write_artifacts(out_dir: Path, report: dict[str, Any]) -> None:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    parser.add_argument("--candidate-variant", choices=GATE_CANDIDATE_VARIANTS, default=RETRIEVER_BM25_VALIDITY_CANDIDATE)
     parser.add_argument("--ci", action="store_true", help="Return non-zero when the hygiene decision is blocked.")
     return parser.parse_args(argv)
 
