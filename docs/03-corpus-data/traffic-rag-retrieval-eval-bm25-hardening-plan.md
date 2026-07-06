@@ -1938,3 +1938,135 @@ Phase 18 pass requires sanitized live observation input with:
 ### Next Decision
 
 The next valid action is to collect a sanitized live 5 percent canary observation log plus live rollback event log, then rerun the Phase 18 gate. Until that exists, the correct state is incomplete, not pass and not default promotion.
+
+## Phase 19 - Live Canary Log Capture and Rollback Evidence
+
+Phase 19 goal:
+
+```text
+Standardize the live observation log and rollback evidence contract required by the Phase 18 gate.
+Do not change production default.
+Do not promote bm25_validity_location_locked_candidate.
+Do not build hybrid/vector retrieval.
+```
+
+### Defender vs Critic Resolution
+
+Defender position:
+
+- Implement Phase 19 as a narrow capture contract and validator feeding the existing Phase 18 observation gate.
+- Require `schema_version`, `capture_source=live_canary_router`, UTC timestamps, `observation_window_id`, hash-only query/chunk identifiers, exact `config_fingerprint`, served route metadata, safety/source fields, and sanitized location-lock metadata.
+- Require rollback evidence to name the candidate, rollback route, approved fingerprint, and event sequence.
+- Keep default and rollback pinned to `bm25_safe_router`.
+
+Critic position:
+
+- A supplied but empty live log must not fall back to replay and pass.
+- CLI `--observation-minutes` must not fake a live observation window; live rows need valid timestamps.
+- Missing live `config_fingerprint` must fail instead of silently inheriting the approved fingerprint.
+- Boolean-only rollback evidence is too weak; it must include timestamped runtime events.
+- Unknown fields and raw query/answer/provider/message payloads must fail closed.
+
+Resolution:
+
+```text
+Tighten the Phase 18 live input path with a Phase 19 schema contract.
+Live logs must be schema-valid before they count as live canary evidence.
+Rollback logs must show pre-rollback candidate probe, kill-switch rollback, and candidate-disabled rollback.
+Default promotion remains out of scope.
+```
+
+### Live Observation Contract
+
+Each JSONL row must be sanitized and include:
+
+```json
+{
+  "schema_version": "phase19-live-canary-observation-v1",
+  "capture_source": "live_canary_router",
+  "observation_window_id": "window-id",
+  "request_id": "hash_or_uuid",
+  "timestamp": "2026-07-06T00:00:00Z",
+  "query_hash": "sha256",
+  "query_type": "exact_citation_lookup | validity_lookup | legal_citation_lookup",
+  "served_variant": "candidate | control",
+  "served_retriever": "bm25_validity_location_locked_candidate | bm25_safe_router",
+  "canary_enabled": true,
+  "canary_percent": 5,
+  "subject_sha256": "sha256",
+  "config_fingerprint": "27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c",
+  "top1_chunk_id_hash": "sha256",
+  "topk_chunk_id_hashes": ["sha256"],
+  "latency_ms": 123.4,
+  "validity_ok": true,
+  "answer_hygiene_ok": true,
+  "fallback_used": false,
+  "rollback_route": "bm25_safe_router"
+}
+```
+
+Allowed live canary scope remains narrow:
+
+- `exact_citation_lookup`.
+- `validity_lookup`.
+- `legal_citation_lookup`.
+
+Rows outside this scope must not count as live candidate evidence.
+
+### Rollback Evidence Contract
+
+Rollback evidence must use:
+
+```json
+{
+  "schema_version": "phase19-rollback-evidence-v1",
+  "observation_window_id": "window-id",
+  "candidate_retriever": "bm25_validity_location_locked_candidate",
+  "rollback_retriever": "bm25_safe_router",
+  "config_fingerprint": "27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c",
+  "events": [
+    {"event_type": "pre_rollback_candidate_probe"},
+    {"event_type": "kill_switch"},
+    {"event_type": "candidate_disabled"}
+  ]
+}
+```
+
+Each event must include a valid timestamp, rollback test id, matching config fingerprint, served route, and route-specific success fields. Boolean-only rollback logs are rejected.
+
+### Implemented Changes
+
+Updated gate:
+
+```text
+traffic_eval/gates/bm25_location_locked_canary_observation_gate.py
+```
+
+Updated tests:
+
+```text
+tests/test_bm25_location_locked_canary_observation_gate.py
+```
+
+New/updated artifact outputs:
+
+```text
+data/laws/eval/bm25_location_locked_canary_observation/
+  live_observation_schema.json
+  live_schema_validation.json
+  rollback_log_schema.json
+```
+
+### Fail-Closed Rules
+
+- Live log absent, empty, malformed, non-live, or wrong `capture_source`: incomplete or blocked.
+- Missing timestamp cannot be repaired by CLI `--observation-minutes`.
+- Missing or mismatched live `config_fingerprint`: blocked.
+- `served_variant` and `served_retriever` mismatch: blocked.
+- Candidate/control or latency denominator missing: incomplete or paused.
+- Raw query, prompt, answer, provider payload, messages, secret, trace, or unknown live schema fields: blocked.
+- Rollback evidence missing pre-candidate probe, kill-switch event, or candidate-disabled event: rollback required.
+
+### Current Phase 19 Result
+
+Phase 19 implementation is complete as a capture/validation contract. The repo still has no real live canary log and no real live rollback execution log committed, so the Phase 18 observation decision remains incomplete until those inputs are provided.

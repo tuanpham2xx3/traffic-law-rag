@@ -13,6 +13,33 @@
     "status": "inherited_from_phase17_answer_hygiene"
   },
   "campaign": "bm25_location_locked_canary_observation",
+  "capture_contract": {
+    "allowed_query_types": [
+      "exact_citation_lookup",
+      "legal_citation_lookup",
+      "validity_lookup"
+    ],
+    "forbidden_keys": [
+      "answer",
+      "answerText",
+      "messages",
+      "prompt",
+      "providerPayload",
+      "providerResponse",
+      "provider_payload",
+      "rawAnswer",
+      "rawPrompt",
+      "rawQuery",
+      "raw_answer",
+      "raw_prompt",
+      "raw_query",
+      "responseText",
+      "userQuery",
+      "user_query"
+    ],
+    "live_observation_schema_version": "phase19-live-canary-observation-v1",
+    "rollback_schema_version": "phase19-rollback-evidence-v1"
+  },
   "checks": {
     "ambiguous_fallback_fail_closed": true,
     "candidate_latency_denominator_present": true,
@@ -29,8 +56,10 @@
     "live_observation_log_present": false,
     "live_rollback_log_pass": false,
     "live_rollback_log_present": false,
+    "live_schema_valid": true,
     "minimum_candidate_eligible_requests_met": false,
     "minimum_control_eligible_requests_met": true,
+    "minimum_eligible_requests_met": true,
     "observation_window_complete": false,
     "owner_approval_valid": true,
     "paired_control_latency_denominator_present": true,
@@ -50,9 +79,15 @@
   "default_promotion_evidence": false,
   "git": {
     "branch": "main",
-    "commit": "77a3f25faaab7be69e54aff177be1f5415225fb7"
+    "commit": "a006c53ef2666ff27da624d6fddd0e46b0db049f"
   },
   "live_canary_started": false,
+  "live_schema_validation": {
+    "capture_source": "live_canary_router",
+    "failure_count": 0,
+    "failures": [],
+    "schema_version": "phase19-live-canary-observation-v1"
+  },
   "metrics": {
     "actual_candidate_percent": 4.054054054054054,
     "ambiguous_confident_answer_count": 0,
@@ -115,10 +150,10 @@
     "output_scan": {
       "failures": [],
       "passed": true,
-      "scanned_files": 9
+      "scanned_files": 12
     },
     "passed": true,
-    "scanned_files": 11
+    "scanned_files": 14
   },
   "rollback_verification": {
     "assignment_rehearsal": {

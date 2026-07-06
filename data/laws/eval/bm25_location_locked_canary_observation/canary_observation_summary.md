@@ -42,6 +42,8 @@ Observation mode: `replay_controlled`
 - `rollback_variant_safe`: `True`
 - `target_percent_bounded`: `True`
 - `live_observation_log_present`: `False`
+- `live_schema_valid`: `True`
+- `minimum_eligible_requests_met`: `True`
 - `observation_window_complete`: `False`
 - `minimum_candidate_eligible_requests_met`: `False`
 - `minimum_control_eligible_requests_met`: `True`
