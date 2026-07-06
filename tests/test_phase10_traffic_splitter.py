@@ -56,6 +56,16 @@ def test_shadow_promoted_and_rollback_modes():
     assert rollback.served_retriever == "bm25_safe_router"
 
 
+def test_promoted_mode_can_serve_bm25_validity_candidate_when_configured():
+    config = _config(candidate_retriever="bm25_validity_candidate")
+
+    promoted = assign_traffic("s", config=config, mode=MODE_PROMOTED, candidate_percentage=100)
+    rollback = assign_traffic("s", config=config, mode=MODE_ROLLBACK)
+
+    assert promoted.served_retriever == "bm25_validity_candidate"
+    assert rollback.served_retriever == "bm25_safe_router"
+
+
 def test_kill_switch_and_disabled_flag_force_control():
     killed = assign_traffic(
         "s",

@@ -33,11 +33,16 @@ Current safe posture:
 ```text
 Production/default retriever: bm25_safe_router
 Promotion candidate:          routed_intent_rerank
+Allowed opt-in candidate:     bm25_validity_candidate
 Router baseline:              no_router
 Optional deterministic router: rule_router
 Rollback retriever:           bm25_safe_router
 Gemini key source:            gemini.keys.env (value must never be logged)
 ```
+
+`bm25_validity_candidate` is allowed in rollout configuration only as an
+explicitly selected candidate after its dedicated smoke gate passes. It does
+not replace the default Phase 10 candidate or the production/default retriever.
 
 Repository limitation:
 

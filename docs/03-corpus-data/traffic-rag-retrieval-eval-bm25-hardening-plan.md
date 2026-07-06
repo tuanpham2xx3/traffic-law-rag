@@ -352,6 +352,10 @@ Rules:
 - [x] Build runtime candidate release route sau khi retrieval eval pass.
   - Da co route runtime opt-in, observability fields gom `bm25_text_mode`, `filters.query_strategy`, `filters.query_date`.
   - Runtime smoke gate tren release corpus da pass cho non-exact BM25 families; exact citation tiep tuc duoc bao ve bang lookup/location gate rieng.
+- [x] Cho phep Phase 10 rollout config nhan `bm25_validity_candidate` nhu explicit opt-in candidate.
+  - Default Phase 10 candidate van la `routed_intent_rerank`.
+  - Control/rollback van bat buoc la `bm25_safe_router`.
+  - Chua promote runtime/default.
 
 Implementation entrypoints da co:
 
@@ -479,7 +483,7 @@ Decision:
 ```text
 Do not promote OCR validity corpus/runtime candidate as default yet.
 Runtime candidate route is now explicit and opt-in only.
-Keep old runtime/default until `bm25_validity_candidate` is smoke-tested on the release corpus and passes holdout gates.
+Keep old runtime/default; `bm25_validity_candidate` may be selected only by explicit rollout config after smoke evidence is reviewed.
 ```
 
 Runtime candidate flags:
