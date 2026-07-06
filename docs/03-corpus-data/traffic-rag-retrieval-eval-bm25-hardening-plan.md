@@ -404,22 +404,22 @@ Eval:
 | Metric | Value |
 |---|---:|
 | Total eval rows | 918 |
-| Overall accuracy | 0.858 |
+| Overall accuracy | 0.862 |
 | Exact citation accuracy | 1.000 |
-| BM25 Recall@10 | 0.834 |
-| BM25 MRR@10 | 0.637 |
+| BM25 Recall@10 | 0.838 |
+| BM25 MRR@10 | 0.642 |
 
 | Mode | Cases | R@10 |
 |---|---:|---:|
-| `text_only` | 261 | 0.862 |
+| `text_only` | 261 | 0.870 |
 | `enriched_text_lite` | 261 | 0.851 |
-| `enriched_text_full` | 261 | 0.816 |
+| `enriched_text_full` | 261 | 0.820 |
 
 | Query strategy | Cases | R@10 | Decision |
 |---|---:|---:|---|
 | `base` | 261 | 0.847 | Keep as default |
 | `normalized` | 261 | 0.835 | Eval only |
-| `normalized_rerank` | 261 | 0.847 | Eval only |
+| `normalized_rerank` | 261 | 0.858 | Best OCR candidate, still eval only |
 
 Best observed combo:
 
@@ -427,7 +427,7 @@ Best observed combo:
 |---|---:|---:|
 | `text_only::base` | 87 | 0.862 |
 | `text_only::normalized` | 87 | 0.862 |
-| `text_only::normalized_rerank` | 87 | 0.862 |
+| `text_only::normalized_rerank` | 87 | 0.885 |
 
 Old runtime baseline command:
 
@@ -452,8 +452,8 @@ Old runtime vs OCR validity:
 
 | Corpus | Chunks | Docs | Exact citation | BM25 R@10 | BM25 MRR@10 | Best combo |
 |---|---:|---:|---:|---:|---:|---|
-| Old runtime `data/laws/chunks` | 4076 | 7 | 1.000 | 0.877 | 0.678 | `text_only::base` / `text_only::normalized` / `text_only::normalized_rerank` at 0.897 |
-| OCR validity candidate | 4822 | 12 | 1.000 | 0.834 | 0.637 | `text_only::*` at 0.862 |
+| Old runtime `data/laws/chunks` | 4076 | 7 | 1.000 | 0.879 | 0.680 | `text_only::base` / `text_only::normalized` / `text_only::normalized_rerank` at 0.897 |
+| OCR validity candidate | 4822 | 12 | 1.000 | 0.838 | 0.642 | `text_only::normalized_rerank` at 0.885 |
 
 Family comparison:
 
@@ -461,14 +461,14 @@ Family comparison:
 |---|---:|---:|---|
 | `exact_citation_lookup` | 1.000 | 1.000 | No regression |
 | `natural_scenario_lookup` | 0.853 | 0.862 | OCR slightly better |
-| `validity_lookup` | 0.915 | 0.814 | OCR regression; fix before promotion |
+| `validity_lookup` | 0.918 | 0.824 | OCR regression; fix before promotion |
 
 Observed regression pattern:
 
 - Validity regression concentrates in `validity_lookup`, not exact citation.
 - OCR validity corpus adds newer amending/future documents; BM25 often retrieves TT-51/TT-105/ND-241/TT-13 chunks ahead of the original effective/repeal article.
 - Some OCR output includes appendix/form-template noise such as `[Cần điền thông tin]`, `Mặt trước`, `Mặt sau`, and pseudo articles like `Điều 1. Quyết định này có hiệu lực từ ngày ký`, which can compete with real legal validity clauses.
-- A small heading-aware rerank boost for `Hiệu lực thi hành` improves OCR only marginally; it is kept eval-only under `normalized_rerank`.
+- Heading-aware rerank plus stronger explicit-doc boost improves OCR best combo from 0.862 to 0.885, but still does not beat old runtime best 0.897; keep it eval-only under `normalized_rerank`.
 
 Decision:
 
@@ -492,7 +492,7 @@ Phase nay done khi:
 - [ ] `amendment_mapping_lookup` dung relation/chunk sua doi.
 - [ ] `validity_lookup` dung query date, future/conditional khong bi tra nhu active global.
 - [ ] BM25 Recall@10 >= old runtime baseline tren P0/P1, nhung P1 khong duoc bu diem P0.
-  - Current status: fail vs old runtime baseline (`0.834` OCR validity vs `0.877` old runtime BM25 R@10).
+  - Current status: fail vs old runtime baseline (`0.838` OCR validity vs `0.879` old runtime BM25 R@10; best combo `0.885` vs `0.897`).
 - [ ] Location/citation khong regression.
 - [ ] Runtime smoke test pass neu build release candidate.
 - [ ] RAG answer khong lo cac tu noi bo nhu `chunk`, `indexed`, `theo nguon indexed`.

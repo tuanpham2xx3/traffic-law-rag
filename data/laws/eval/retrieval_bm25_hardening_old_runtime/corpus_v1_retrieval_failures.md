@@ -220,10 +220,10 @@
 
 - Query: `Theo Luật Đường bộ, đường bộ bao gồm những gì?`
 - Mode: `bm25`
-- Failure types: `wrong_doc`
+- Failure types: `wrong_article`
 - Expected docs: `LAW-DUONGBO-2024`
-- Matched docs: `LAW-TTATGTDB-2024, ND-165-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, ND-165-2024, LAW-TTATGTDB-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024`
-- Matched chunks: `LAW-TTATGTDB-2024::dieu_83::khoan_2::diem_d::0571, ND-165-2024::dieu_8::khoan_1::0047, LAW-DUONGBO-2024::dieu_35::khoan_2::diem_a::0372, LAW-DUONGBO-2024::dieu_36::khoan_2::diem_e::0394, ND-165-2024::dieu_20::khoan_1::diem_dd::0159, LAW-TTATGTDB-2024::dieu_72::khoan_1::diem_dd::0487, LAW-DUONGBO-2024::dieu_32::khoan_3::diem_h::0344, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_b::0141, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_c::0142, LAW-DUONGBO-2024::dieu_36::khoan_2::diem_b::0390`
+- Matched docs: `LAW-DUONGBO-2024, LAW-TTATGTDB-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, ND-165-2024, LAW-DUONGBO-2024`
+- Matched chunks: `LAW-DUONGBO-2024::dieu_35::khoan_2::diem_a::0372, LAW-TTATGTDB-2024::dieu_83::khoan_2::diem_d::0571, LAW-DUONGBO-2024::dieu_36::khoan_2::diem_e::0394, LAW-DUONGBO-2024::dieu_32::khoan_3::diem_h::0344, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_b::0141, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_c::0142, LAW-DUONGBO-2024::dieu_36::khoan_2::diem_b::0390, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_a::0140, ND-165-2024::dieu_8::khoan_1::0047, LAW-DUONGBO-2024::dieu_13::khoan_1::diem_a::0092`
 
 ## gqv2_dev_gqv2_ret_law_duongbo_road_components::enriched_text_lite::base
 
@@ -854,12 +854,3 @@
 - Expected docs: `LAW-TTATGTDB-2024`
 - Matched docs: `TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, LAW-TTATGTDB-2024, TT-47-2024-BGTVT`
 - Matched chunks: `TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_h::0272, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_b::0266, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, TT-47-2024-BGTVT::dieu_35::khoan_2::0290, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_i::0273, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, TT-47-2024-BGTVT::dieu_35::khoan_6::0355`
-
-## gqv2_validation_gqv2_val_046_delayed_traffic_rule::enriched_text_full::normalized_rerank
-
-- Query: `Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?`
-- Mode: `bm25`
-- Failure types: `wrong_doc`
-- Expected docs: `LAW-TTATGTDB-2024`
-- Matched docs: `TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT, LAW-TTATGTDB-2024, TT-65-2024-BCA, TT-47-2024-BGTVT, TT-47-2024-BGTVT, TT-47-2024-BGTVT`
-- Matched chunks: `TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_h::0272, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_b::0266, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, TT-65-2024-BCA::dieu_10::0049, TT-47-2024-BGTVT::dieu_35::khoan_2::0290, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_i::0273, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265`

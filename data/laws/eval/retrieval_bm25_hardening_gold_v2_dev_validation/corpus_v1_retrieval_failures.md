@@ -184,10 +184,10 @@
 
 - Query: `Theo Luật Đường bộ, đường bộ bao gồm những gì?`
 - Mode: `bm25`
-- Failure types: `wrong_doc`
+- Failure types: `wrong_article`
 - Expected docs: `LAW-DUONGBO-2024`
-- Matched docs: `LAW-TTATGTDB-2024, ND-165-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, ND-165-2024, LAW-DUONGBO-2024, LAW-TTATGTDB-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024`
-- Matched chunks: `LAW-TTATGTDB-2024::dieu_83::khoan_2::diem_d::0571, ND-165-2024::dieu_8::khoan_1::0047, LAW-DUONGBO-2024::dieu_35::khoan_2::diem_a::0372, LAW-DUONGBO-2024::dieu_36::khoan_2::diem_e::0394, ND-165-2024::dieu_20::khoan_1::diem_dd::0159, LAW-DUONGBO-2024::dieu_32::khoan_3::diem_h::0344, LAW-TTATGTDB-2024::dieu_72::khoan_1::diem_dd::0487, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_b::0141, LAW-DUONGBO-2024::dieu_36::khoan_2::diem_b::0390, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_c::0142`
+- Matched docs: `LAW-DUONGBO-2024, LAW-TTATGTDB-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, ND-165-2024`
+- Matched chunks: `LAW-DUONGBO-2024::dieu_35::khoan_2::diem_a::0372, LAW-TTATGTDB-2024::dieu_83::khoan_2::diem_d::0571, LAW-DUONGBO-2024::dieu_36::khoan_2::diem_e::0394, LAW-DUONGBO-2024::dieu_32::khoan_3::diem_h::0344, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_b::0141, LAW-DUONGBO-2024::dieu_36::khoan_2::diem_b::0390, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_c::0142, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_a::0140, LAW-DUONGBO-2024::dieu_36::khoan_2::diem_g::0395, ND-165-2024::dieu_8::khoan_1::0047`
 
 ## gqv2_dev_gqv2_ret_law_duongbo_road_components::enriched_text_lite::base
 
@@ -240,8 +240,8 @@
 - Mode: `bm25`
 - Failure types: `missing`
 - Expected docs: `TT-79-2024-BCA`
-- Matched docs: `TT-51-2025-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-51-2025-BCA, TT-13-2025-BCA, TT-79-2024-BCA, TT-79-2024-BCA, TT-105-2026-BCA, TT-79-2024-BCA, TT-79-2024-BCA`
-- Matched chunks: `TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-79-2024-BCA::dieu_3::khoan_7::0389, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-51-2025-BCA::dieu_37::0007, TT-13-2025-BCA::dieu_12::0159, TT-79-2024-BCA::dieu_39::khoan_3::0325, TT-79-2024-BCA::dieu_3::khoan_8::0390, TT-105-2026-BCA::dieu_6::khoan_4::0028, TT-79-2024-BCA::dieu_39::khoan_8::0330, TT-79-2024-BCA::dieu_40::khoan_2::0340`
+- Matched docs: `TT-79-2024-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-79-2024-BCA, TT-105-2026-BCA, TT-13-2025-BCA`
+- Matched chunks: `TT-79-2024-BCA::dieu_3::khoan_7::0389, TT-79-2024-BCA::dieu_39::khoan_3::0325, TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-79-2024-BCA::dieu_3::khoan_8::0390, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-79-2024-BCA::dieu_39::khoan_8::0330, TT-51-2025-BCA::dieu_37::0007, TT-79-2024-BCA::dieu_40::khoan_2::0340, TT-105-2026-BCA::dieu_6::khoan_4::0028, TT-13-2025-BCA::dieu_12::0159`
 
 ## gqv2_dev_gqv2_val_tt79_effective_from_2025::enriched_text_lite::base
 
@@ -314,15 +314,6 @@
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-51-2025-BCA, TT-79-2024-BCA, TT-105-2026-BCA, TT-51-2025-BCA, TT-13-2025-BCA, TT-79-2024-BCA, TT-51-2025-BCA, TT-105-2026-BCA, TT-105-2026-BCA, TT-79-2024-BCA`
 - Matched chunks: `TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-79-2024-BCA::dieu_39::khoan_8::0330, TT-105-2026-BCA::dieu_4::0019, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-13-2025-BCA::dieu_12::0159, TT-79-2024-BCA::dieu_3::khoan_175::0382, TT-51-2025-BCA::dieu_37::0007, TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027, TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026, TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321`
-
-## gqv2_dev_gqv2_val_tt79_repeals_tt24_with_exception::text_only::normalized_rerank
-
-- Query: `Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA với ngoại lệ chuyển tiếp nào cho xe máy chuyên dùng?`
-- Mode: `bm25`
-- Failure types: `missing`
-- Expected docs: `TT-79-2024-BCA`
-- Matched docs: `TT-51-2025-BCA, TT-79-2024-BCA, TT-105-2026-BCA, TT-51-2025-BCA, TT-13-2025-BCA, TT-79-2024-BCA, TT-105-2026-BCA, TT-105-2026-BCA, TT-51-2025-BCA, TT-79-2024-BCA`
-- Matched chunks: `TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-79-2024-BCA::dieu_39::khoan_8::0330, TT-105-2026-BCA::dieu_4::0019, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-13-2025-BCA::dieu_12::0159, TT-79-2024-BCA::dieu_3::khoan_175::0382, TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027, TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026, TT-51-2025-BCA::dieu_37::0007, TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321`
 
 ## gqv2_dev_gqv2_mh_online_new_vehicle_registration_conditions::text_only::base
 
@@ -483,8 +474,8 @@
 - Mode: `bm25`
 - Failure types: `missing`
 - Expected docs: `LAW-TTATGTDB-2024`
-- Matched docs: `ND-168-2024, ND-168-2024, ND-168-2024, TT-13-2025-BCA, ND-168-2024, ND-168-2024, ND-168-2024, TT-13-2025-BCA, ND-168-2024, ND-168-2024`
-- Matched chunks: `ND-168-2024::dieu_32::khoan_1::0634, ND-168-2024::dieu_17::khoan_10::diem_c::0910, ND-168-2024::dieu_17::khoan_10::diem_b::0909, TT-13-2025-BCA::dieu_14::khoan_4::0242, ND-168-2024::dieu_51::khoan_3::diem_a::0946, ND-168-2024::dieu_32::khoan_19::diem_dd::0653, ND-168-2024::dieu_50::khoan_3::diem_a::0938, TT-13-2025-BCA::dieu_6::0120, ND-168-2024::dieu_21::khoan_2::diem_dd::0454, ND-168-2024::dieu_32::khoan_20::0658`
+- Matched docs: `ND-168-2024, ND-168-2024, TT-13-2025-BCA, ND-168-2024, ND-168-2024, ND-168-2024, ND-168-2024, TT-13-2025-BCA, TT-65-2024-BCA, ND-168-2024`
+- Matched chunks: `ND-168-2024::dieu_32::khoan_1::0634, ND-168-2024::dieu_17::khoan_10::diem_c::0910, TT-13-2025-BCA::dieu_14::khoan_4::0242, ND-168-2024::dieu_17::khoan_10::diem_b::0909, ND-168-2024::dieu_51::khoan_3::diem_a::0946, ND-168-2024::dieu_32::khoan_19::diem_dd::0653, ND-168-2024::dieu_50::khoan_3::diem_a::0938, TT-13-2025-BCA::dieu_6::0120, TT-65-2024-BCA::dieu_11::khoan_3::0055, ND-168-2024::dieu_21::khoan_2::diem_dd::0454`
 
 ## gqv2_dev_gqv2_new_dev_004_tt79_repeals_tt28_article2::text_only::base
 
@@ -503,15 +494,6 @@
 - Expected docs: `TT-79-2024-BCA`
 - Matched docs: `TT-105-2026-BCA, TT-51-2025-BCA, TT-105-2026-BCA, TT-51-2025-BCA, TT-51-2025-BCA, TT-105-2026-BCA, TT-105-2026-BCA, TT-13-2025-BCA, TT-13-2025-BCA, TT-51-2025-BCA`
 - Matched chunks: `TT-105-2026-BCA::dieu_4::0019, TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027, TT-51-2025-BCA::dieu_37::khoan_5::0009, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-105-2026-BCA::dieu_6::khoan_2::0025, TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026, TT-13-2025-BCA::dieu_12::khoan_12::0175, TT-13-2025-BCA::dieu_12::0159, TT-51-2025-BCA::dieu_37::0007`
-
-## gqv2_dev_gqv2_new_dev_004_tt79_repeals_tt28_article2::text_only::normalized_rerank
-
-- Query: `Thông tư 79/2024/TT-BCA có bãi bỏ Điều 2 Thông tư 28/2024/TT-BCA không?`
-- Mode: `bm25`
-- Failure types: `missing`
-- Expected docs: `TT-79-2024-BCA`
-- Matched docs: `TT-105-2026-BCA, TT-51-2025-BCA, TT-105-2026-BCA, TT-51-2025-BCA, TT-105-2026-BCA, TT-51-2025-BCA, TT-105-2026-BCA, TT-13-2025-BCA, TT-13-2025-BCA, TT-51-2025-BCA`
-- Matched chunks: `TT-105-2026-BCA::dieu_4::0019, TT-51-2025-BCA::dieu_37::khoan_6::0010, TT-105-2026-BCA::dieu_6::khoan_3::diem_b::0027, TT-51-2025-BCA::dieu_37::khoan_5::0009, TT-105-2026-BCA::dieu_6::khoan_2::0025, TT-51-2025-BCA::dieu_37::khoan_4::0008, TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0026, TT-13-2025-BCA::dieu_12::khoan_12::0175, TT-13-2025-BCA::dieu_12::0159, TT-51-2025-BCA::dieu_37::0007`
 
 ## gqv2_dev_gqv2_new_dev_006_inspection_any_center::enriched_text_lite::normalized
 
@@ -735,8 +717,8 @@
 - Mode: `bm25`
 - Failure types: `missing`
 - Expected docs: `LAW-DUONGBO-2024`
-- Matched docs: `LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, TT-13-2025-BCA, TT-13-2025-BCA, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, TT-79-2024-BCA, LAW-TTATGTDB-2024`
-- Matched chunks: `LAW-DUONGBO-2024::dieu_2::khoan_5::0008, LAW-DUONGBO-2024::dieu_32::khoan_3::diem_i::0345, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_c::0142, TT-13-2025-BCA::dieu_14::khoan_2::0214, TT-13-2025-BCA::dieu_14::khoan_2::0186, LAW-DUONGBO-2024::dieu_24::khoan_5::0255, LAW-DUONGBO-2024::dieu_5::khoan_3::0029, LAW-DUONGBO-2024::dieu_16::khoan_2::diem_b::0133, TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0311, LAW-TTATGTDB-2024::dieu_20::khoan_1::0205`
+- Matched docs: `LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, LAW-DUONGBO-2024, TT-13-2025-BCA, LAW-DUONGBO-2024, TT-13-2025-BCA, LAW-DUONGBO-2024`
+- Matched chunks: `LAW-DUONGBO-2024::dieu_2::khoan_5::0008, LAW-DUONGBO-2024::dieu_32::khoan_3::diem_i::0345, LAW-DUONGBO-2024::dieu_16::khoan_6::diem_c::0142, LAW-DUONGBO-2024::dieu_24::khoan_5::0255, LAW-DUONGBO-2024::dieu_5::khoan_3::0029, LAW-DUONGBO-2024::dieu_16::khoan_2::diem_b::0133, TT-13-2025-BCA::dieu_14::khoan_2::0214, LAW-DUONGBO-2024::dieu_16::khoan_4::diem_b::0137, TT-13-2025-BCA::dieu_14::khoan_2::0186, LAW-DUONGBO-2024::dieu_23::khoan_5::diem_c::0241`
 
 ## gqv2_dev_gqv2_new_dev_022_registration_fee_payment::enriched_text_lite::normalized
 
@@ -791,15 +773,6 @@
 - Expected docs: `LAW-DUONGBO-2024`
 - Matched docs: `TT-13-2025-BCA, TT-13-2025-BCA, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-DUONGBO-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024`
 - Matched chunks: `TT-13-2025-BCA::dieu_14::khoan_2::0214, TT-13-2025-BCA::dieu_14::khoan_2::0186, LAW-TTATGTDB-2024::dieu_27::khoan_2::diem_d::0022, LAW-TTATGTDB-2024::dieu_80::khoan_3::0547, LAW-TTATGTDB-2024::dieu_8::khoan_1::0059, LAW-DUONGBO-2024::dieu_5::khoan_4::0030, LAW-TTATGTDB-2024::dieu_6::khoan_3::0044, LAW-TTATGTDB-2024::dieu_9::khoan_24::0091, LAW-TTATGTDB-2024::dieu_3::khoan_4::0022, LAW-TTATGTDB-2024::dieu_4::khoan_5::0031`
-
-## gqv2_dev_gqv2_new_dev_026_road_law_early_effective_provisions::enriched_text_full::normalized_rerank
-
-- Query: `Những quy định nào của Luật Đường bộ 2024 có hiệu lực sớm từ ngày 01/10/2024?`
-- Mode: `bm25`
-- Failure types: `missing`
-- Expected docs: `LAW-DUONGBO-2024`
-- Matched docs: `TT-13-2025-BCA, TT-13-2025-BCA, LAW-DUONGBO-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-TTATGTDB-2024, LAW-DUONGBO-2024, LAW-TTATGTDB-2024, LAW-DUONGBO-2024`
-- Matched chunks: `TT-13-2025-BCA::dieu_14::khoan_2::0214, TT-13-2025-BCA::dieu_14::khoan_2::0186, LAW-DUONGBO-2024::dieu_5::khoan_4::0030, LAW-TTATGTDB-2024::dieu_27::khoan_2::diem_d::0022, LAW-TTATGTDB-2024::dieu_80::khoan_3::0547, LAW-TTATGTDB-2024::dieu_8::khoan_1::0059, LAW-TTATGTDB-2024::dieu_6::khoan_3::0044, LAW-DUONGBO-2024::dieu_7::khoan_4::0046, LAW-TTATGTDB-2024::dieu_9::khoan_24::0091, LAW-DUONGBO-2024::dieu_7::khoan_1::0043`
 
 ## gqv2_dev_gqv2_new_dev_027_self_drive_rental_and_road_eligibility::text_only::base
 
@@ -924,8 +897,8 @@
 - Mode: `bm25`
 - Failure types: `missing`
 - Expected docs: `LAW-TTATGTDB-2024`
-- Matched docs: `ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, TT-13-2025-BCA, ND-241-2026, ND-241-2026`
-- Matched chunks: `ND-241-2026::dieu_1::0211, ND-241-2026::dieu_3::khoan_2::diem_d::0255, ND-241-2026::dieu_2::khoan_2::diem_e::0233, ND-241-2026::dieu_2::khoan_2::0222, ND-241-2026::dieu_3::0250, ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_28::khoan_2::0210, TT-13-2025-BCA::dieu_14::khoan_2::0186, ND-241-2026::dieu_2::khoan_2::0224, ND-241-2026::dieu_2::0219`
+- Matched docs: `TT-13-2025-BCA, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026, ND-241-2026`
+- Matched chunks: `TT-13-2025-BCA::dieu_14::khoan_2::0186, ND-241-2026::dieu_1::0211, ND-241-2026::dieu_3::khoan_2::diem_d::0255, ND-241-2026::dieu_2::khoan_2::diem_e::0233, ND-241-2026::dieu_2::khoan_2::0222, ND-241-2026::dieu_3::0250, ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_28::khoan_2::0210, ND-241-2026::dieu_2::khoan_2::0224, ND-241-2026::dieu_2::0219`
 
 ## gqv2_validation_gqv2_val_041_old_a1_optional_exchange::text_only::base
 
@@ -1068,8 +1041,8 @@
 - Mode: `bm25`
 - Failure types: `missing`
 - Expected docs: `LAW-TTATGTDB-2024`
-- Matched docs: `ND-168-2024, ND-168-2024, LAW-TTATGTDB-2024, ND-168-2024, LAW-TTATGTDB-2024, ND-168-2024, TT-13-2025-BCA, ND-168-2024, TT-65-2024-BCA, ND-168-2024`
-- Matched chunks: `ND-168-2024::dieu_3::khoan_4::diem_b::0039, ND-168-2024::dieu_3::khoan_4::diem_a::0038, LAW-TTATGTDB-2024::dieu_62::khoan_5::diem_c::0408, ND-168-2024::dieu_51::khoan_2::diem_c::0945, LAW-TTATGTDB-2024::dieu_58::khoan_3::0361, ND-168-2024::dieu_19::khoan_2::0412, TT-13-2025-BCA::dieu_14::khoan_4::0242, ND-168-2024::dieu_51::khoan_2::diem_a::0943, TT-65-2024-BCA::dieu_11::khoan_3::0055, ND-168-2024::dieu_51::khoan_3::diem_c::0948`
+- Matched docs: `ND-168-2024, ND-168-2024, LAW-TTATGTDB-2024, ND-168-2024, LAW-TTATGTDB-2024, TT-13-2025-BCA, ND-168-2024, TT-65-2024-BCA, ND-168-2024, ND-168-2024`
+- Matched chunks: `ND-168-2024::dieu_3::khoan_4::diem_b::0039, ND-168-2024::dieu_3::khoan_4::diem_a::0038, LAW-TTATGTDB-2024::dieu_62::khoan_5::diem_c::0408, ND-168-2024::dieu_51::khoan_2::diem_c::0945, LAW-TTATGTDB-2024::dieu_58::khoan_3::0361, TT-13-2025-BCA::dieu_14::khoan_4::0242, ND-168-2024::dieu_19::khoan_2::0412, TT-65-2024-BCA::dieu_11::khoan_3::0055, ND-168-2024::dieu_51::khoan_2::diem_a::0943, ND-168-2024::dieu_51::khoan_3::diem_c::0948`
 
 ## gqv2_validation_gqv2_val_043_repeal_and_road_transition::enriched_text_full::base
 
@@ -1113,8 +1086,8 @@
 - Mode: `bm25`
 - Failure types: `missing`
 - Expected docs: `LAW-TTATGTDB-2024`
-- Matched docs: `TT-105-2026-BCA, ND-241-2026, TT-105-2026-BCA, ND-241-2026, TT-65-2024-BCA, TT-47-2024-BGTVT, LAW-TTATGTDB-2024, TT-47-2024-BGTVT, TT-47-2024-BGTVT, LAW-DUONGBO-2024`
-- Matched chunks: `TT-105-2026-BCA::dieu_6::khoan_2::0025, ND-241-2026::dieu_3::0250, TT-105-2026-BCA::dieu_6::khoan_4::0028, ND-241-2026::dieu_28::khoan_2::0210, TT-65-2024-BCA::dieu_10::0049, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_h::0272, LAW-DUONGBO-2024::dieu_85::khoan_3::0751`
+- Matched docs: `TT-105-2026-BCA, TT-105-2026-BCA, ND-241-2026, ND-241-2026, TT-65-2024-BCA, LAW-TTATGTDB-2024, TT-47-2024-BGTVT, LAW-DUONGBO-2024, TT-47-2024-BGTVT, LAW-DUONGBO-2024`
+- Matched chunks: `TT-105-2026-BCA::dieu_6::khoan_2::0025, TT-105-2026-BCA::dieu_6::khoan_4::0028, ND-241-2026::dieu_3::0250, ND-241-2026::dieu_28::khoan_2::0210, TT-65-2024-BCA::dieu_10::0049, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267, LAW-DUONGBO-2024::dieu_85::khoan_3::0751, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, LAW-DUONGBO-2024::dieu_85::khoan_1::0749`
 
 ## gqv2_validation_gqv2_val_046_delayed_traffic_rule::enriched_text_lite::base
 
@@ -1140,8 +1113,8 @@
 - Mode: `bm25`
 - Failure types: `missing`
 - Expected docs: `LAW-TTATGTDB-2024`
-- Matched docs: `ND-241-2026, TT-105-2026-BCA, ND-241-2026, ND-241-2026, TT-47-2024-BGTVT, ND-241-2026, TT-13-2025-BCA, TT-47-2024-BGTVT, ND-241-2026, LAW-TTATGTDB-2024`
-- Matched chunks: `ND-241-2026::dieu_1::0211, TT-105-2026-BCA::dieu_6::khoan_2::0025, ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_28::khoan_2::0210, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267, ND-241-2026::dieu_3::khoan_2::diem_d::0255, TT-13-2025-BCA::dieu_5::khoan_2::0040, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, ND-241-2026::dieu_2::khoan_2::0222, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620`
+- Matched docs: `TT-105-2026-BCA, ND-241-2026, ND-241-2026, ND-241-2026, TT-47-2024-BGTVT, ND-241-2026, LAW-TTATGTDB-2024, TT-13-2025-BCA, TT-47-2024-BGTVT, ND-241-2026`
+- Matched chunks: `TT-105-2026-BCA::dieu_6::khoan_2::0025, ND-241-2026::dieu_1::0211, ND-241-2026::dieu_2::khoan_4::0227, ND-241-2026::dieu_28::khoan_2::0210, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267, ND-241-2026::dieu_3::khoan_2::diem_d::0255, LAW-TTATGTDB-2024::dieu_88::khoan_3::0620, TT-13-2025-BCA::dieu_5::khoan_2::0040, TT-47-2024-BGTVT::dieu_35::khoan_1::diem_g::0271, ND-241-2026::dieu_2::khoan_2::0222`
 
 ## gqv2_validation_gqv2_val_046_delayed_traffic_rule::enriched_text_full::base
 

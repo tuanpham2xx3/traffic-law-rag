@@ -262,7 +262,7 @@ def search(
 def rerank_boost(doc: dict[str, Any], hints: dict[str, Any]) -> float:
     boost = 0.0
     if hints.get("doc_id") and doc.get("doc_id") == hints["doc_id"]:
-        boost += 3.0
+        boost += 8.0
     if hints.get("article") and doc.get("article") == hints["article"]:
         boost += 2.0
     if hints.get("clause") and doc.get("clause") == hints["clause"]:
@@ -272,7 +272,7 @@ def rerank_boost(doc: dict[str, Any], hints: dict[str, Any]) -> float:
     if hints.get("validity_query"):
         heading = strip_vietnamese_accents(str(doc.get("heading_text") or ""))
         if "hieu luc thi hanh" in heading or "dieu khoan thi hanh" in heading:
-            boost += 3.0
+            boost += 5.0
         if doc.get("effective_date"):
             boost += 0.75
         if doc.get("effective_date_verified"):
