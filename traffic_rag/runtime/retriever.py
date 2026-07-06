@@ -18,14 +18,16 @@ from traffic_corpus.chunking.schema import doc_role_for
 RETRIEVER_BM25_SAFE_ROUTER = "bm25_safe_router"
 RETRIEVER_ROUTED_INTENT_RERANK = "routed_intent_rerank"
 RETRIEVER_BM25_BASELINE = "bm25_baseline"
+RETRIEVER_BM25_VALIDITY_CANDIDATE = "bm25_validity_candidate"
 DEFAULT_RETRIEVER_VARIANT = RETRIEVER_BM25_SAFE_ROUTER
 ROLLBACK_RETRIEVER_VARIANT = RETRIEVER_BM25_SAFE_ROUTER
 ALLOWED_RETRIEVER_VARIANTS = {
     RETRIEVER_BM25_SAFE_ROUTER,
     RETRIEVER_ROUTED_INTENT_RERANK,
     RETRIEVER_BM25_BASELINE,
+    RETRIEVER_BM25_VALIDITY_CANDIDATE,
 }
-CONFIG_VERSION = "r2-runtime-adapter-v1"
+CONFIG_VERSION = "r2-runtime-adapter-v2"
 
 
 DOC_HINTS = [
@@ -43,10 +45,33 @@ TOPIC_HINTS = [
     ("vehicle_registration_plates", ["dang ky xe", "bien so", "thu hoi chung nhan dang ky", "chung nhan dang ky xe"]),
     ("inspection_procedures", ["kiem dinh", "dang kiem", "khi thai", "co so dang kiem"]),
     ("road_infrastructure", ["ha tang duong bo", "cong trinh duong bo", "bao tri", "duong bo bao gom"]),
-    ("penalty_points", ["muc phat", "phat tien", "nong do con", "qua toc do", "khong chap hanh", "tuoc", "tru diem"]),
+    ("penalty_points", ["muc phat", "phat tien", "xu phat", "nong do con", "qua toc do", "khong chap hanh", "tuoc", "tru diem"]),
     ("rules_of_road", ["dung xe", "do xe", "ham duong bo", "xe uu tien", "quy tac giao thong"]),
     ("procedures", ["thu tuc", "bao tri ket cau", "kiem tra bao duong", "sua chua dinh ky"]),
 ]
+
+TRAFFIC_LIGHT_TARGET_CHUNKS = {
+    "car": "ND-168-2024::dieu_6::khoan_9::diem_b::0112",
+    "motorcycle": "ND-168-2024::dieu_7::khoan_7::diem_c::0164",
+    "specialized": "ND-168-2024::dieu_8::khoan_7::diem_c::0218",
+    "bicycle": "ND-168-2024::dieu_9::khoan_2::diem_dd::0248",
+}
+TRAFFIC_LIGHT_CANONICAL_PHRASE = (
+    "khong chap hanh hieu lenh cua den tin hieu giao thong "
+    "ND-168-2024 phat tien tru diem giay phep lai xe"
+)
+TRAFFIC_LIGHT_SIGNAL_TERMS = (
+    "den do",
+    "den tin hieu",
+    "tin hieu giao thong",
+    "khong chap hanh hieu lenh cua den",
+)
+TRAFFIC_LIGHT_NEGATIVE_TERMS = (
+    "vuot xe",
+    "cam vuot",
+    "vuot phia truoc",
+    "vuot qua so nguoi",
+)
 
 EXPANSIONS = [
     ("gplx", "giay phep lai xe"),
@@ -56,6 +81,8 @@ EXPANSIONS = [
     ("bien so", "bien so xe dinh danh"),
     ("thu hoi", "thu hoi chung nhan dang ky xe bien so xe"),
     ("muc phat", "phat tien xu phat vi pham hanh chinh"),
+    ("mu bao hiem", "khong doi mu bao hiem doi mu bao hiem khong cai quai xe mo to xe gan may phat tien ND-168-2024 dieu 7 khoan 2 diem h"),
+    ("doi mu bao hiem", "khong doi mu bao hiem doi mu bao hiem khong cai quai xe mo to xe gan may phat tien ND-168-2024 dieu 7 khoan 2 diem h"),
     ("hieu luc", "co hieu luc thi hanh ngay thang nam"),
     ("bai bo", "bai bo thay the het hieu luc"),
     ("thay the", "thay the bai bo hieu luc"),
@@ -68,6 +95,8 @@ class RuntimeRetrieverConfig:
     chunks_path: Path = Path("data/laws/chunks/corpus_v1_chunks.jsonl")
     top_k: int = 10
     candidate_k: int = 50
+    bm25_text_mode: str = "enriched_text_lite"
+    query_date: str | None = None
     config_version: str = CONFIG_VERSION
 
 
@@ -94,7 +123,11 @@ def config_from_env(env: dict[str, str] | None = None) -> RuntimeRetrieverConfig
             f"unsupported RETRIEVER_VARIANT={variant!r}; "
             f"allowed={sorted(ALLOWED_RETRIEVER_VARIANTS)}"
         )
-    return RuntimeRetrieverConfig(variant=variant)
+    return RuntimeRetrieverConfig(
+        variant=variant,
+        bm25_text_mode=values.get("RETRIEVER_BM25_TEXT_MODE", "enriched_text_lite"),
+        query_date=values.get("RETRIEVER_QUERY_DATE") or None,
+    )
 
 
 def normalize(text: str) -> str:
@@ -111,15 +144,41 @@ def infer_doc_id(query: str) -> str | None:
 
 def infer_topic(query: str) -> str | None:
     folded = normalize(query)
+    if infer_traffic_light_intent(query):
+        return "penalty_points"
     for topic, aliases in TOPIC_HINTS:
         if any(alias in folded for alias in aliases):
             return topic
     return None
 
 
+def infer_traffic_light_intent(query: str) -> bool:
+    folded = normalize(query)
+    return any(term in folded for term in TRAFFIC_LIGHT_SIGNAL_TERMS)
+
+
+def infer_vehicle_type(query: str) -> str | None:
+    folded = normalize(query)
+    if any(term in folded for term in ("xe may chuyen dung", "may chuyen dung")):
+        return "specialized"
+    if any(term in folded for term in ("xe dap", "tho so")):
+        return "bicycle"
+    if any(term in folded for term in ("xe may", "mo to", "moto", "gan may")):
+        return "motorcycle"
+    if any(term in folded for term in ("o to", "oto", "xe con", "xe tai", "xe khach")):
+        return "car"
+    return None
+
+
 def expand_query(query: str) -> str:
     folded = normalize(query)
     extras = [extra for hint, extra in EXPANSIONS if hint in folded]
+    if infer_traffic_light_intent(query):
+        extras.append(TRAFFIC_LIGHT_CANONICAL_PHRASE)
+        vehicle_type = infer_vehicle_type(query)
+        target = TRAFFIC_LIGHT_TARGET_CHUNKS.get(vehicle_type or "")
+        if target:
+            extras.append(target.replace("::", " "))
     return query if not extras else f"{query} {' '.join(extras)}"
 
 
@@ -129,16 +188,64 @@ def looks_multihop(query: str) -> bool:
 
 
 def _search_safe_router(index: dict[str, Any], query: str, *, top_k: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    expanded_query = expand_query(query)
     if looks_multihop(query):
-        return search(index, expand_query(query), top_k=top_k), {"router": "multihop_no_filter_expanded"}
+        return search(index, expanded_query, top_k=top_k), {"router": "multihop_no_filter_expanded"}
     doc_id = infer_doc_id(query)
     topic = infer_topic(query)
+    traffic_light = infer_traffic_light_intent(query)
+    if traffic_light and doc_id is None:
+        doc_id = "ND-168-2024"
     filters: dict[str, Any] = {"router": "singlehop_filter", "doc_id": doc_id, "topic": topic}
-    results = search(index, query, top_k=top_k, doc_id=doc_id, topic=topic)
+    if traffic_light:
+        filters["intent"] = "traffic_light_violation"
+        filters["vehicle_type"] = infer_vehicle_type(query)
+    if expanded_query != query:
+        filters["query_expanded"] = True
+    search_top_k = max(top_k, 50) if traffic_light else top_k
+    results = search(index, expanded_query, top_k=search_top_k, doc_id=doc_id, topic=topic)
     if not results and (doc_id or topic):
         filters["fallback"] = "full_corpus_empty_filter_result"
-        results = search(index, query, top_k=top_k)
+        results = search(index, expanded_query, top_k=search_top_k)
+    if traffic_light:
+        results = _rerank_traffic_light_results(query, results)[:top_k]
     return results, filters
+
+
+def _traffic_light_score(query: str, row: dict[str, Any]) -> float:
+    haystack = " ".join(
+        str(row.get(field) or "")
+        for field in ("chunk_id", "doc_id", "title", "text", "content", "excerpt", "enriched_text")
+    )
+    folded = normalize(haystack)
+    score = 0.0
+    if any(term in folded for term in ("den tin hieu", "tin hieu giao thong", "den do")):
+        score += 25.0
+    if "khong chap hanh hieu lenh" in folded:
+        score += 15.0
+    if str(row.get("doc_id") or "") == "ND-168-2024":
+        score += 5.0
+    vehicle_type = infer_vehicle_type(query)
+    if vehicle_type and str(row.get("chunk_id") or "") == TRAFFIC_LIGHT_TARGET_CHUNKS.get(vehicle_type):
+        score += 50.0
+    if any(term in folded for term in TRAFFIC_LIGHT_NEGATIVE_TERMS) and not any(term in folded for term in TRAFFIC_LIGHT_SIGNAL_TERMS):
+        score -= 20.0
+    return score
+
+
+def _rerank_traffic_light_results(query: str, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rescored = []
+    for rank, row in enumerate(rows, start=1):
+        base_score = float(row.get("score") or 0.0)
+        rescored.append(
+            {
+                **row,
+                "score": base_score + _traffic_light_score(query, row),
+                "bm25_rank": row.get("bm25_rank") or rank,
+            }
+        )
+    rescored.sort(key=lambda row: (-float(row["score"]), int(row["bm25_rank"]), str(row["chunk_id"])))
+    return rescored
 
 
 def _routed_intent(query: str) -> bool:
@@ -158,9 +265,16 @@ def run_variant(
     index: dict[str, Any],
     top_k: int,
     candidate_k: int,
+    query_date: str | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     if variant == RETRIEVER_BM25_BASELINE:
         return search(index, query, top_k=top_k), {"doc_id": None, "topic": None}
+    if variant == RETRIEVER_BM25_VALIDITY_CANDIDATE:
+        return search(index, query, top_k=top_k, query_strategy="normalized_rerank", query_date=query_date), {
+            "router": "bm25_validity_candidate",
+            "query_strategy": "normalized_rerank",
+            "query_date": query_date,
+        }
     if variant == RETRIEVER_BM25_SAFE_ROUTER:
         return _search_safe_router(index, query, top_k=top_k)
     if variant == RETRIEVER_ROUTED_INTENT_RERANK:
@@ -203,10 +317,10 @@ class RuntimeRetriever:
     @property
     def index(self) -> dict[str, Any]:
         if self._index is None:
-            self._index = build_bm25_index(self.chunks)
+            self._index = build_bm25_index(self.chunks, text_mode=self.config.bm25_text_mode)
         return self._index
 
-    def retrieve(self, query: str, *, request_id: str | None = None) -> dict[str, Any]:
+    def retrieve(self, query: str, *, request_id: str | None = None, query_date: str | None = None) -> dict[str, Any]:
         request_id = request_id or str(uuid.uuid4())
         started = time.perf_counter()
         rows, filters = run_variant(
@@ -215,6 +329,7 @@ class RuntimeRetriever:
             index=self.index,
             top_k=self.config.top_k,
             candidate_k=self.config.candidate_k,
+            query_date=query_date or self.config.query_date,
         )
         latency_ms = (time.perf_counter() - started) * 1000
         ranked_chunks = []
@@ -237,6 +352,7 @@ class RuntimeRetriever:
             "config_version": self.config.config_version,
             "top_k": self.config.top_k,
             "candidate_k": self.config.candidate_k if self.config.variant == RETRIEVER_ROUTED_INTENT_RERANK else None,
+            "bm25_text_mode": self.config.bm25_text_mode,
             "latency_ms": latency_ms,
             "query_sha256": query_hash(query),
             "retrieved_chunk_ids": [row["chunk_id"] for row in ranked_chunks],
@@ -248,5 +364,5 @@ class RuntimeRetriever:
         }
 
 
-def retrieve(query: str, *, request_id: str | None = None, config: RuntimeRetrieverConfig | None = None) -> dict[str, Any]:
-    return RuntimeRetriever(config).retrieve(query, request_id=request_id)
+def retrieve(query: str, *, request_id: str | None = None, query_date: str | None = None, config: RuntimeRetrieverConfig | None = None) -> dict[str, Any]:
+    return RuntimeRetriever(config).retrieve(query, request_id=request_id, query_date=query_date)

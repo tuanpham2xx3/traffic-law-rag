@@ -345,9 +345,13 @@ Rules:
   - OCR validity corpus: `data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks` voi 4822 chunks/12 docs.
   - Ket luan hien tai: OCR validity corpus pass exact-citation va best BM25 combo da ngang old runtime best combo; aggregate matrix van thap hon do diagnostic modes, chua promote runtime/default.
 - [~] Chon BM25 mode default dua tren P0 gate, khong dua tren aggregate score.
-  - Tam thoi giu query strategy `base`; `text_only` la mode tot nhat tren ca hai corpus, nhung old runtime van thang OCR validity tren BM25 R@10.
+  - Default runtime van giu `bm25_safe_router`.
+  - Candidate opt-in da wire: `RETRIEVER_VARIANT=bm25_validity_candidate`, `RETRIEVER_BM25_TEXT_MODE=text_only`, `RETRIEVER_QUERY_DATE=YYYY-MM-DD`.
+  - Candidate nay dung `normalized_rerank` de match combo eval tot nhat `text_only::normalized_rerank`; chua promote lam default vi aggregate OCR validity van thap hon old runtime.
 - [ ] Chi thiet ke hybrid sau khi BM25 P0 pass.
-- [ ] Build runtime candidate release sau khi retrieval eval pass.
+- [x] Build runtime candidate release route sau khi retrieval eval pass.
+  - Da co route runtime opt-in, observability fields gom `bm25_text_mode`, `filters.query_strategy`, `filters.query_date`.
+  - Con viec truoc promotion: runtime smoke test tren corpus release va gate live/holdout.
 
 Implementation entrypoints da co:
 
@@ -473,8 +477,25 @@ Observed regression pattern:
 Decision:
 
 ```text
-Do not promote OCR validity corpus/runtime candidate yet.
-Keep old runtime/default until `text_only::normalized_rerank` is wired as an explicit candidate route and smoke-tested.
+Do not promote OCR validity corpus/runtime candidate as default yet.
+Runtime candidate route is now explicit and opt-in only.
+Keep old runtime/default until `bm25_validity_candidate` is smoke-tested on the release corpus and passes holdout gates.
+```
+
+Runtime candidate flags:
+
+```powershell
+$env:RETRIEVER_VARIANT="bm25_validity_candidate"
+$env:RETRIEVER_BM25_TEXT_MODE="text_only"
+$env:RETRIEVER_QUERY_DATE="2026-07-06"
+```
+
+Rollback flags:
+
+```powershell
+$env:RETRIEVER_VARIANT="bm25_safe_router"
+Remove-Item Env:\RETRIEVER_BM25_TEXT_MODE -ErrorAction SilentlyContinue
+Remove-Item Env:\RETRIEVER_QUERY_DATE -ErrorAction SilentlyContinue
 ```
 
 Sealed `evals/gold/test.yaml` is not used for tuning this hardening phase. It can be converted only as a diagnostic holdout run with an explicit command.
@@ -494,7 +515,8 @@ Phase nay done khi:
 - [ ] BM25 Recall@10 >= old runtime baseline tren P0/P1, nhung P1 khong duoc bu diem P0.
   - Current status: aggregate matrix remains below old runtime (`0.848` OCR validity vs `0.879` old runtime BM25 R@10), but best combo is now tied (`0.897` vs `0.897`).
 - [ ] Location/citation khong regression.
-- [ ] Runtime smoke test pass neu build release candidate.
+- [~] Runtime smoke test pass neu build release candidate.
+  - Unit/runtime candidate tests pass; release-corpus smoke gate con phai chay truoc promotion.
 - [ ] RAG answer khong lo cac tu noi bo nhu `chunk`, `indexed`, `theo nguon indexed`.
 
 Nguyen tac chot:
