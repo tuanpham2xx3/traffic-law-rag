@@ -746,6 +746,190 @@ Phase nay done khi:
   - Decision: `candidate_answer_hygiene_pass`.
   - Artifacts: `data/laws/eval/bm25_validity_answer_hygiene_gate/`.
 
+---
+
+## 13. Next Phase: Shadow Evidence Before Promotion
+
+Status:
+
+```text
+shadow-only / no default change
+```
+
+Phase BM25 Candidate Stabilization is complete. `bm25_validity_candidate` is ready for controlled opt-in rollout and paired shadow evaluation. It is not promoted as the production default.
+
+Current state:
+
+- BM25 hardening: DONE.
+- Answer hygiene: DONE.
+- Runtime candidate opt-in: DONE.
+- Hybrid/vector: DESIGN ONLY.
+- Production default: NOT PROMOTED.
+- Production default and rollback remain `bm25_safe_router`.
+
+### Critic Review Summary
+
+Two independent read-only critics reviewed the next-step plan.
+
+Critic A objections:
+
+- Default promotion is premature because the aggregate OCR validity BM25 matrix remains below old runtime (`0.848` vs `0.879`), even though the selected best combo ties old runtime at `0.897`.
+- Generic Phase 10 evidence is not enough for BM25 default promotion; it must bind `bm25_validity_candidate`, `text_only`, `normalized_rerank`, release corpus fingerprint, rollout config fingerprint, and rollback retriever.
+- Runtime smoke currently skips exact citation by design unless `--include-exact-citation` is used; default promotion must include exact-citation runtime evidence.
+- Answer hygiene is necessary but synthetic because it uses mock provider/retriever fixtures; live or recorded production-context samples are still required before promotion.
+- A non-tuned holdout or production shadow evidence gate is required before any default switch.
+
+Critic B objections:
+
+- Do not collapse shadow eval, promotion, and hybrid/vector into one step.
+- Hybrid/vector remains design-only; it must not become default until a dedicated fresh gate beats `bm25_safe_router` on retrieval quality and latency.
+- Phase 10 currently blocks promotion without real deployment evidence and owner approval.
+- `bm25_validity_candidate` smoke pass supports shadow/controlled rollout, not default promotion, especially while exact citation was skipped in the runtime smoke and candidate latency is higher than control.
+
+### Shadow-Only Goal
+
+Collect paired evidence while continuing to serve the control path:
+
+```text
+served path: bm25_safe_router
+shadow candidate: bm25_validity_candidate
+candidate text mode: text_only
+candidate strategy: normalized_rerank
+rollback retriever: bm25_safe_router
+```
+
+No user-visible production default changes are allowed in this phase.
+
+### Required Entry State
+
+- Default and rollback retriever remain `bm25_safe_router`.
+- Candidate retriever is feature-flagged/opt-in only.
+- `bm25_validity_candidate_smoke` passes, rerun with `--include-exact-citation --ci` before any promotion decision.
+- `bm25_validity_answer_hygiene_gate --ci` passes.
+- Hybrid/vector remains `hybrid_design_only` unless a separate dedicated gate passes.
+- Phase 10 remains blocked until real deployment evidence is supplied.
+
+### Shadow Artifacts
+
+Next implementation target:
+
+```text
+traffic_eval/gates/bm25_validity_shadow_gate.py
+```
+
+Required artifacts:
+
+```text
+data/laws/eval/bm25_validity_shadow_gate/report.json
+data/laws/eval/bm25_validity_shadow_gate/runs.jsonl
+data/laws/eval/bm25_validity_shadow_gate/summary.md
+data/laws/eval/bm25_validity_shadow_gate/decision.md
+```
+
+Per-request artifact fields must be privacy-safe and include:
+
+- `request_id`
+- `query_sha256`
+- `served_retriever`
+- `candidate_retriever`
+- `control_retrieved_chunk_ids`
+- `candidate_retrieved_chunk_ids`
+- `source_verdict`
+- `citation_outside_context_count`
+- `unsupported_claim_count`
+- `unverified_required_claim_count`
+- `fallback_used`
+- `rollback_used`
+- `cache_hit`
+- `latency_ms_by_stage`
+- `trace_redaction_ok`
+
+Forbidden artifact fields/text:
+
+- raw query
+- raw prompt
+- provider payload
+- API key or secret
+- raw user content
+- unredacted production trace
+
+### Shadow Metrics
+
+Required paired candidate/control metrics:
+
+- exact-citation Recall@1 and Recall@10.
+- validity Recall@10 and MRR@10.
+- natural-scenario Recall@10 and MRR@10.
+- source verification pass rate for answered responses.
+- citation outside context count.
+- empty citation count.
+- temporal missing validity count.
+- unsupported/hallucinated legal claim count.
+- internal retrieval-term leak count.
+- stale cache served count.
+- runtime/provider error rate.
+- fallback/refusal correctness.
+- p95 and p99 latency, including ratio against control.
+- rollback rehearsal result.
+
+Aggregate pass must not hide family-level regressions.
+
+### Promotion Gate
+
+Allowed decisions:
+
+```text
+bm25_validity_shadow_keep_shadow
+bm25_validity_shadow_advance_to_canary
+bm25_validity_shadow_blocked
+```
+
+Only advance from shadow to canary if all are true:
+
+- control remains served during shadow.
+- candidate shows zero safety regressions.
+- no wrong top-1 exact citation.
+- no validity regression by family versus control.
+- source verification remains 100% for answered responses.
+- no internal retrieval-term leak.
+- no stale cache answer.
+- fallback/refusal behavior remains controlled.
+- p95/p99 latency is within budget and ratio threshold.
+- rollback rehearsal passes.
+- owner approval explicitly names `bm25_validity_candidate` for canary/traffic change.
+
+Default promotion is blocked unless BM25-specific promotion evidence is attached. Generic Phase 10 `runtime_default_candidate=true` is insufficient.
+
+Required BM25 promotion evidence:
+
+- `candidate_retriever == bm25_validity_candidate`.
+- `control_retriever == bm25_safe_router`.
+- `rollback_retriever == bm25_safe_router`.
+- `bm25_text_mode == text_only`.
+- `query_strategy == normalized_rerank`.
+- release corpus manifest/fingerprint matches evaluated artifact.
+- rollout config fingerprint matches evaluated artifact.
+- exact-citation runtime smoke included and passes with no wrong top-1.
+- validity lookup does not regress versus control by family.
+- answer hygiene passes on mocked dirty cases and sampled real/shadow contexts.
+- owner approval explicitly names `bm25_validity_candidate` default promotion.
+
+Rollback/block triggers:
+
+- any wrong top-1 exact citation.
+- any citation outside retrieved/context ids.
+- any source-verification miss on an answered response.
+- any temporal validity miss.
+- any internal retrieval-term leak.
+- any stale cache answer.
+- any unexplained validity-family regression.
+- any unsafe provider output accepted/cached.
+- any artifact redaction failure.
+
+### Hybrid Sequencing
+
+Hybrid/vector retrieval remains design-only after this phase. It can be revisited only after controlled shadow/canary evidence for `bm25_validity_candidate` is stable. A future hybrid gate must beat `bm25_safe_router` on chunk recall, MRR, supporting-doc recall, exact citation, validity behavior, and latency before it can enter rollout planning.
+
 Nguyen tac chot:
 
 ```text
