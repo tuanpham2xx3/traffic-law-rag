@@ -758,6 +758,8 @@ shadow-only / no default change
 
 Phase BM25 Candidate Stabilization is complete. `bm25_validity_candidate` is ready for controlled opt-in rollout and paired shadow evaluation. It is not promoted as the production default.
 
+Note: sau khi phase shadow/controlled rollout nay done, buoc tiep theo la vao phan thong bao/owner notification voi artifacts va decision kem theo; khong tu dong promote production default.
+
 Current state:
 
 - BM25 hardening: DONE.
