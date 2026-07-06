@@ -2070,3 +2070,108 @@ data/laws/eval/bm25_location_locked_canary_observation/
 ### Current Phase 19 Result
 
 Phase 19 implementation is complete as a capture/validation contract. The repo still has no real live canary log and no real live rollback execution log committed, so the Phase 18 observation decision remains incomplete until those inputs are provided.
+
+## Phase 20 - Live 5 Percent Controlled Canary Capture
+
+Phase 20 goal:
+
+```text
+Capture live controlled-canary evidence for bm25_validity_location_locked_candidate.
+Use the Phase 19 schema and feed the Phase 18 observation gate.
+Do not synthesize, replay, or relabel offline rows as live traffic.
+Do not promote production default.
+```
+
+### Defender vs Critic Resolution
+
+Defender position:
+
+- Capture belongs at the live canary router/runtime boundary around `ProductionRuntime.answer()`, where assignment, served retriever, retrieval diagnostics, answer status, and latency are available.
+- Logs must use the Phase 19 sanitized schema: hash-only query/chunk identifiers, exact config fingerprint, candidate/control route, answer/source/safety fields, and safe location-lock fields only.
+- Local-live or dry-run artifacts are useful for rehearsal, but they must not become Phase 18 pass evidence unless they are actual live-router capture.
+
+Critic position:
+
+- Schema-valid JSON alone is still self-attested and can fake live traffic.
+- Phase 20 must require an independent router/access log join, not only `served_variant`/`served_retriever` fields inside the observation rows.
+- Duplicate request IDs, router/observation route mismatch, rollback window mismatch, or production default drift must fail closed.
+- Phase 20 pass cannot be default-promotion evidence.
+
+Resolution:
+
+```text
+Implement a separate Phase 20 capture gate.
+It runs the Phase 18 observation gate with the supplied live logs.
+It only returns observed when Phase 18 passes with observation_mode=live_sanitized and an independent router_access_log matches every captured request.
+Without router access evidence, the correct decision is waiting_for_live_logs, not observed.
+```
+
+### Implemented Gate
+
+```text
+traffic_eval/gates/bm25_location_locked_live_canary_capture.py
+tests/test_bm25_location_locked_live_canary_capture.py
+```
+
+Default output:
+
+```text
+data/laws/eval/bm25_location_locked_live_canary_capture/
+  report.json
+  capture_metrics.json
+  capture_summary.md
+  phase18_report.json
+  phase18_observation/
+```
+
+When real live input exists, the gate also writes sanitized copies:
+
+```text
+live_observation.jsonl
+rollback_log.json
+router_access_log.jsonl
+```
+
+### Required Inputs
+
+Phase 20 observed requires all three:
+
+- `--live-observation-log`: Phase 19 JSONL from live canary router.
+- `--live-rollback-log`: Phase 19 rollback evidence with pre-candidate probe, kill-switch, and candidate-disabled events.
+- `--router-access-log`: independent router/access log with `evidence_source=live_canary_router_access_log`.
+
+The router access log must match each observation row by:
+
+- `request_id`.
+- `observation_window_id`.
+- `served_variant`.
+- `served_retriever`.
+- `subject_sha256`.
+- `config_fingerprint`.
+- `bucket`.
+- `assignment_reason`.
+
+It must also show:
+
+- `runtime_answer_observed=true`.
+- `production_default_retriever=bm25_safe_router`.
+- `rollback_retriever=bm25_safe_router`.
+
+### Current Phase 20 Result
+
+Current repo state:
+
+```text
+phase20_live_canary_capture_waiting_for_live_logs
+```
+
+Reason:
+
+```text
+No committed real live observation log.
+No committed real live rollback log.
+No independent router access log.
+Production default remains bm25_safe_router.
+```
+
+This is the correct state until an actual live 5 percent canary window is captured. Hybrid/vector, Graphiti/LangGraph, and default promotion remain out of scope.

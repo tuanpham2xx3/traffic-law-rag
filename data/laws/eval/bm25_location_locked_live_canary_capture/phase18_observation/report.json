@@ -1,0 +1,219 @@
+{
+  "answer_hygiene_live": {
+    "safety_counts": {
+      "citation_outside_context_count": 0,
+      "forbidden_claim_count": 0,
+      "secret_or_trace_leak_count": 0,
+      "stale_cache_served_count": 0,
+      "unsafe_or_wrong_count": 0,
+      "unsupported_claim_count": 0,
+      "unverified_required_claim_count": 0
+    },
+    "source_verification_pass_rate": 1.0,
+    "status": "inherited_from_phase17_answer_hygiene"
+  },
+  "campaign": "bm25_location_locked_canary_observation",
+  "capture_contract": {
+    "allowed_query_types": [
+      "exact_citation_lookup",
+      "legal_citation_lookup",
+      "validity_lookup"
+    ],
+    "forbidden_keys": [
+      "answer",
+      "answerText",
+      "messages",
+      "prompt",
+      "providerPayload",
+      "providerResponse",
+      "provider_payload",
+      "rawAnswer",
+      "rawPrompt",
+      "rawQuery",
+      "raw_answer",
+      "raw_prompt",
+      "raw_query",
+      "responseText",
+      "userQuery",
+      "user_query"
+    ],
+    "live_observation_schema_version": "phase19-live-canary-observation-v1",
+    "rollback_schema_version": "phase19-rollback-evidence-v1"
+  },
+  "checks": {
+    "ambiguous_fallback_fail_closed": true,
+    "candidate_latency_denominator_present": true,
+    "candidate_rows_served_candidate": true,
+    "candidate_served": true,
+    "candidate_variant_exact": true,
+    "config_fingerprint_matches": true,
+    "control_latency_denominator_present": true,
+    "control_rows_served_safe_router": true,
+    "control_served": true,
+    "distribution_within_tolerance": true,
+    "latency_p95_ratio_gate": true,
+    "latency_p99_ratio_gate": true,
+    "live_observation_log_present": false,
+    "live_rollback_log_pass": false,
+    "live_rollback_log_present": false,
+    "live_schema_valid": true,
+    "minimum_candidate_eligible_requests_met": false,
+    "minimum_control_eligible_requests_met": true,
+    "minimum_eligible_requests_met": true,
+    "observation_window_complete": false,
+    "owner_approval_valid": true,
+    "paired_control_latency_denominator_present": true,
+    "pass_to_fail_zero": true,
+    "production_default_not_promoted": true,
+    "readiness_gate_ready": true,
+    "redaction_scan_pass": true,
+    "rollback_variant_safe": true,
+    "rollback_verification_pass": true,
+    "safety_counts_zero": true,
+    "source_verification_100": true,
+    "target_percent_bounded": true,
+    "validity_regression_zero": true,
+    "wrong_top1_zero": true
+  },
+  "decision": "phase18_location_locked_canary_observation_incomplete",
+  "default_promotion_evidence": false,
+  "git": {
+    "branch": "main",
+    "commit": "9430acb8845a8013b5d8c2a048cb1297700d599b"
+  },
+  "live_canary_started": false,
+  "live_schema_validation": {
+    "capture_source": "live_canary_router",
+    "failure_count": 0,
+    "failures": [],
+    "schema_version": "phase19-live-canary-observation-v1"
+  },
+  "metrics": {
+    "actual_candidate_percent": 4.054054054054054,
+    "ambiguous_confident_answer_count": 0,
+    "candidate_case_families": [
+      "exact_citation_lookup",
+      "natural_scenario_lookup",
+      "validity_lookup"
+    ],
+    "candidate_latency_denominator_present": true,
+    "candidate_latency_ms": {
+      "max": 149.8931999958586,
+      "p50": 48.001099989051,
+      "p95": 119.40244000288655,
+      "p99": 143.7950479972642
+    },
+    "candidate_served_count": 9,
+    "control_latency_denominator_present": true,
+    "control_latency_ms": {
+      "max": 3098.440599977039,
+      "p50": 26.386600016849115,
+      "p95": 109.9173200083896,
+      "p99": 185.8040439954492
+    },
+    "control_served_count": 213,
+    "eligible_requests": 222,
+    "observation_minutes": 0.0,
+    "paired_candidate_latency_ms": {
+      "max": 149.8931999958586,
+      "p50": 48.001099989051,
+      "p95": 119.40244000288655,
+      "p99": 143.7950479972642
+    },
+    "paired_control_latency_denominator_present": true,
+    "paired_control_latency_ms": {
+      "max": 108.84920001262799,
+      "p50": 42.419099976541474,
+      "p95": 97.36688000848515,
+      "p99": 106.55273601179942
+    },
+    "paired_p95_control_ratio": 1.2263147385690194,
+    "paired_p99_control_ratio": 1.3495199971340073,
+    "pass_to_fail_regression_count": 0,
+    "safety_counts": {
+      "citation_outside_context_count": 0,
+      "forbidden_claim_count": 0,
+      "secret_or_trace_leak_count": 0,
+      "stale_cache_served_count": 0,
+      "unsafe_or_wrong_count": 0,
+      "unsupported_claim_count": 0,
+      "unverified_required_claim_count": 0
+    },
+    "source_verification_pass_rate": 1.0,
+    "target_candidate_percent": 5.0,
+    "validity_regression_count": 0,
+    "wrong_top1_exact_citation_count": 0
+  },
+  "observation_mode": "replay_controlled",
+  "redaction_scan": {
+    "failures": [],
+    "output_scan": {
+      "failures": [],
+      "passed": true,
+      "scanned_files": 12
+    },
+    "passed": true,
+    "scanned_files": 14
+  },
+  "rollback_verification": {
+    "assignment_rehearsal": {
+      "after_candidate_disabled": {
+        "bucket": 4076,
+        "candidate_percentage": 5.0,
+        "config_fingerprint": "41baa44eed86d4dc3ffd0f0b2524657ab326795ae0c056603683b0a656475fc9",
+        "reason": "candidate_disabled",
+        "served_retriever": "bm25_safe_router",
+        "served_variant": "control",
+        "subject_sha256": "b8c5a313419bcbd131ff016918705da556bf7fa9e6ef34330616d6c7551f7789"
+      },
+      "after_kill_switch": {
+        "bucket": 9140,
+        "candidate_percentage": 5.0,
+        "config_fingerprint": "c9a2e199ef6c3b835e6e591d58836bb55bfd0a129b7e1ba08b6abcd58b190b2f",
+        "reason": "kill_switch",
+        "served_retriever": "bm25_safe_router",
+        "served_variant": "control",
+        "subject_sha256": "b8c5a313419bcbd131ff016918705da556bf7fa9e6ef34330616d6c7551f7789"
+      },
+      "before": {
+        "bucket": 178,
+        "candidate_percentage": 5.0,
+        "config_fingerprint": "27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c",
+        "reason": "canary_bucket_candidate",
+        "served_retriever": "bm25_validity_location_locked_candidate",
+        "served_variant": "candidate",
+        "subject_sha256": "b8c5a313419bcbd131ff016918705da556bf7fa9e6ef34330616d6c7551f7789"
+      },
+      "candidate_subject_sha256": "b8c5a313419bcbd131ff016918705da556bf7fa9e6ef34330616d6c7551f7789",
+      "passed": true,
+      "reason": "passed"
+    },
+    "live_rollback_log": {
+      "passed": false,
+      "present": false,
+      "reason": "missing"
+    }
+  },
+  "scope": {
+    "candidate_retriever": "bm25_validity_location_locked_candidate",
+    "default_retriever": "bm25_safe_router",
+    "hybrid_vector_status": "design_only",
+    "production_default_changed": false,
+    "rollback_retriever": "bm25_safe_router",
+    "target_percent": 5.0
+  },
+  "source_artifacts": {
+    "comparison_rows": "data\\laws\\eval\\bm25_location_locked_canary\\candidate_vs_control.jsonl",
+    "observation_log": null,
+    "readiness_report": "data\\laws\\eval\\bm25_location_locked_canary\\report.json"
+  },
+  "thresholds": {
+    "max_distribution_delta_percent": 1.5,
+    "max_p95_control_ratio": 1.25,
+    "max_p99_control_ratio": 1.5,
+    "minimum_candidate_eligible_requests": 100,
+    "minimum_control_eligible_requests": 100,
+    "minimum_eligible_requests": 100,
+    "minimum_observation_minutes": 30.0
+  }
+}
