@@ -828,6 +828,47 @@ data/laws/eval/bm25_validity_shadow_gate/summary.md
 data/laws/eval/bm25_validity_shadow_gate/decision.md
 ```
 
+Implemented gate:
+
+```text
+traffic_eval/gates/bm25_validity_shadow_gate.py
+```
+
+Current run artifact:
+
+```text
+data/laws/eval/bm25_validity_shadow_gate/
+```
+
+Current decision:
+
+```text
+bm25_validity_shadow_blocked
+```
+
+Run summary:
+
+- `bm25_safe_router` remained the served/control path.
+- `bm25_validity_candidate` was evaluated only as shadow.
+- Exact-citation cases were included.
+- Candidate recall@10: `0.3738738738738739`.
+- Control recall@10: `0.8288288288288288`.
+- Pass-to-fail regressions: `107`.
+- Wrong top-1 exact citations: `135`.
+- Validity regressions: `0`.
+- Source verification pass rate: `1.0`.
+- Candidate p95/control p95 ratio: `2.29493192284295`.
+
+Blocked checks:
+
+- `exact_no_wrong_top1`
+- `exact_recall_at_10_gate`
+- `no_pass_to_fail_regressions`
+- `latency_ratio_gate`
+- `owner_approval_present`
+
+Conclusion: Phase 13 shadow gate implementation and artifact generation are done, but the rollout decision is blocked. `bm25_validity_candidate` must remain opt-in/shadow-only. Production default and rollback stay on `bm25_safe_router`. The next step is owner notification with the blocked decision and artifacts; no automatic canary or default promotion is allowed.
+
 Per-request artifact fields must be privacy-safe and include:
 
 - `request_id`
