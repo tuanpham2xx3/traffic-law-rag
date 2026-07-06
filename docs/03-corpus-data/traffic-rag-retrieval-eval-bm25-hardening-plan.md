@@ -2175,3 +2175,179 @@ Production default remains bm25_safe_router.
 ```
 
 This is the correct state until an actual live 5 percent canary window is captured. Hybrid/vector, Graphiti/LangGraph, and default promotion remain out of scope.
+
+## Phase 21 - Live 5 Percent Canary Evidence Capture
+
+Phase 21 goal:
+
+```text
+Capture real live 5 percent controlled-canary evidence for bm25_validity_location_locked_candidate.
+Do not add retrieval/framework changes.
+Do not promote production default.
+Do not use replay/shadow rows as live evidence.
+```
+
+Current entry state:
+
+```text
+Phase 20 committed: 5033e33 Add BM25 live canary capture gate
+Phase 20 decision: phase20_live_canary_capture_waiting_for_live_logs
+Production default: bm25_safe_router
+Candidate: bm25_validity_location_locked_candidate
+Default promotion: not allowed
+```
+
+### Required Live Inputs
+
+Phase 21 must produce three real files from the same observation window:
+
+```text
+data/laws/eval/bm25_location_locked_live_canary_capture/live_observation_log.jsonl
+data/laws/eval/bm25_location_locked_live_canary_capture/live_rollback_log.json
+data/laws/eval/bm25_location_locked_live_canary_capture/router_access_log.jsonl
+```
+
+The logs must be captured from live serving, not generated from replay fixtures:
+
+- `live_observation_log.jsonl`: sanitized Phase 19 observation rows emitted at the runtime/router boundary.
+- `router_access_log.jsonl`: independent router/access evidence proving each request was actually routed and served.
+- `live_rollback_log.json`: rollback evidence from the same observation window.
+
+### Canary Scope
+
+Enable the candidate only for the narrow approved scope:
+
+- exact citation queries.
+- validity/effectivity queries.
+- legal citation queries with document plus article/clause/point signals.
+
+Do not include broad natural-scenario traffic in the first live canary window.
+
+### Capture Contract
+
+Each observation row must include the Phase 19 fields:
+
+```text
+schema_version=phase19-live-canary-observation-v1
+capture_source=live_canary_router
+observation_window_id=<same window for all three files>
+request_id=<stable id or hash>
+query_hash/query_sha256=<sha256 only>
+served_variant=candidate|control
+served_retriever=bm25_validity_location_locked_candidate|bm25_safe_router
+canary_enabled=true
+candidate_percentage=5
+bucket=<assignment bucket>
+assignment_reason=canary_bucket_candidate|canary_bucket_control
+subject_sha256=<sha256>
+config_fingerprint=27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c
+latency_ms=<positive number>
+rollback_route=bm25_safe_router
+```
+
+The router access log must independently match each observation row by:
+
+```text
+request_id
+observation_window_id
+served_variant
+served_retriever
+subject_sha256
+config_fingerprint
+bucket
+assignment_reason
+```
+
+It must also assert:
+
+```text
+evidence_source=live_canary_router_access_log
+runtime_answer_observed=true
+production_default_retriever=bm25_safe_router
+rollback_retriever=bm25_safe_router
+```
+
+Rollback evidence must include:
+
+```text
+schema_version=phase19-rollback-evidence-v1
+observation_window_id=<same window>
+candidate_retriever=bm25_validity_location_locked_candidate
+rollback_retriever=bm25_safe_router
+config_fingerprint=27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c
+events:
+  pre_rollback_candidate_probe
+  kill_switch
+  candidate_disabled
+```
+
+### Gate Command
+
+Run Phase 20 with the three real files:
+
+```powershell
+py -3 -m traffic_eval.gates.bm25_location_locked_live_canary_capture `
+  --out-dir data/laws/eval/bm25_location_locked_live_canary_capture `
+  --live-observation-log data/laws/eval/bm25_location_locked_live_canary_capture/live_observation_log.jsonl `
+  --live-rollback-log data/laws/eval/bm25_location_locked_live_canary_capture/live_rollback_log.json `
+  --router-access-log data/laws/eval/bm25_location_locked_live_canary_capture/router_access_log.jsonl `
+  --ci
+```
+
+Expected pass decision:
+
+```text
+phase20_live_canary_capture_observed
+```
+
+Anything else is not enough evidence for expanding canary or promotion.
+
+### Pass Criteria
+
+The live evidence can be accepted only if:
+
+- Phase 18 pass decision is `phase18_location_locked_canary_observation_pass`.
+- Phase 18 observation mode is `live_sanitized`.
+- Phase 20 decision is `phase20_live_canary_capture_observed`.
+- candidate-served live rows are greater than `0` and meet the configured threshold.
+- control-served live rows are greater than `0` and meet the configured threshold.
+- router access join passes for every request.
+- rollback evidence passes.
+- redaction/schema validation passes.
+- wrong top-1 exact citation remains `0`.
+- pass-to-fail remains `0`.
+- validity regressions remain `0`.
+- source verification remains at the approved threshold.
+- p95/p99 latency remains within budget.
+
+### Stop Conditions
+
+Immediately stop or keep waiting if any are true:
+
+- any raw query, prompt, answer, provider payload, message, secret, or trace appears in artifacts.
+- `router_access_log.jsonl` is missing or does not join all observation rows.
+- `observation_window_id` differs between observation, router, and rollback logs.
+- production default is not `bm25_safe_router`.
+- rollback route is not `bm25_safe_router`.
+- candidate rows are not actually served by `bm25_validity_location_locked_candidate`.
+- control rows are not served by `bm25_safe_router`.
+
+### Next Decision
+
+If Phase 21 evidence passes:
+
+```text
+live canary observed
+```
+
+Then the next allowed decision is controlled canary expansion or owner review. It is still not default promotion.
+
+If Phase 21 evidence does not pass:
+
+```text
+keep bm25_safe_router as production default
+fix capture/logging/rollback evidence
+rerun Phase 20
+```
+
+Hybrid BM25+vector, Graphiti, LangGraph, and broader framework work remain blocked until live canary evidence is stable.
