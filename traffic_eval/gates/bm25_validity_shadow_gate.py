@@ -23,6 +23,7 @@ from traffic_rag.runtime.cache import sha256_text
 from traffic_rag.runtime.retriever import (
     RETRIEVER_BM25_SAFE_ROUTER,
     RETRIEVER_BM25_VALIDITY_CANDIDATE,
+    RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
     RuntimeRetriever,
     RuntimeRetrieverConfig,
 )
@@ -36,6 +37,10 @@ DECISION_KEEP_SHADOW = "bm25_validity_shadow_keep_shadow"
 DECISION_ADVANCE_TO_CANARY = "bm25_validity_shadow_advance_to_canary"
 DECISION_BLOCKED = "bm25_validity_shadow_blocked"
 VALID_DECISIONS = {DECISION_KEEP_SHADOW, DECISION_ADVANCE_TO_CANARY, DECISION_BLOCKED}
+SHADOW_CANDIDATE_VARIANTS = {
+    RETRIEVER_BM25_VALIDITY_CANDIDATE,
+    RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
+}
 FORBIDDEN_ARTIFACT_TEXT = (
     "raw_query",
     "raw_prompt",
@@ -90,8 +95,17 @@ def _rank(case: dict[str, Any], result: dict[str, Any], chunks_by_id: dict[str, 
     expected_validity = case.get("expected_validity") if matched_by_location or not case.get("expected_location") else None
     validity_ok, validity_failures = _validity_matches(matched_chunk, expected_validity)
     retrieved = [str(item) for item in result.get("retrieved_chunk_ids") or []]
+    ranked_chunks = result.get("ranked_chunks") or []
+    top1 = ranked_chunks[0] if ranked_chunks else {}
+    expected_score = None
+    for row in ranked_chunks:
+        if str(row.get("chunk_id")) in accepted:
+            expected_score = row.get("score")
+            break
     expected_set = set(accepted)
-    wrong_top1 = bool(case.get("type") == "exact_citation_lookup" and retrieved and expected_set and retrieved[0] not in expected_set)
+    top1_chunk = chunks_by_id.get(retrieved[0]) if retrieved else None
+    top1_location_ok = bool(case.get("expected_location") and top1_chunk and _location_matches(expected_location, _canonical_location(top1_chunk)))
+    wrong_top1 = bool(case.get("type") == "exact_citation_lookup" and retrieved and expected_set and retrieved[0] not in expected_set and not top1_location_ok)
     return {
         "rank": rank,
         "passed_at_1": bool(rank and rank <= 1 and validity_ok),
@@ -103,6 +117,9 @@ def _rank(case: dict[str, Any], result: dict[str, Any], chunks_by_id: dict[str, 
         "latency_ms": result.get("latency_ms"),
         "filters": result.get("filters") or {},
         "query_sha256": result.get("query_sha256"),
+        "top1_chunk_id": top1.get("chunk_id"),
+        "top1_score": top1.get("score"),
+        "expected_score": expected_score,
         "wrong_top1_exact_citation": wrong_top1,
     }
 
@@ -164,12 +181,13 @@ def _metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "control_latency_ms": _latency(control_lat),
         "candidate_latency_ms": _latency(candidate_lat),
         "candidate_p95_control_ratio": candidate_p95 / control_p95 if control_p95 else 1.0,
+        "candidate_p99_control_ratio": _latency(candidate_lat)["p99"] / _latency(control_lat)["p99"] if _latency(control_lat)["p99"] else 1.0,
         "control_by_type": _family_metrics(rows, "control"),
         "candidate_by_type": _family_metrics(rows, "candidate"),
     }
 
 
-def _safe_run_row(case: dict[str, Any], control: dict[str, Any], candidate: dict[str, Any]) -> dict[str, Any]:
+def _safe_run_row(case: dict[str, Any], control: dict[str, Any], candidate: dict[str, Any], *, candidate_variant: str) -> dict[str, Any]:
     case_type = str(case.get("type") or "unknown")
     query_date = str(case.get("query_date") or DEFAULT_QUERY_DATE)
     request_id = f"shadow-{sha256_text(str(case.get('id') or 'case'))[:16]}"
@@ -186,9 +204,9 @@ def _safe_run_row(case: dict[str, Any], control: dict[str, Any], candidate: dict
         "query_sha256": control.get("query_sha256") or candidate.get("query_sha256"),
         "served_variant": RETRIEVER_BM25_SAFE_ROUTER,
         "shadow_evaluated": True,
-        "retriever_variant": RETRIEVER_BM25_VALIDITY_CANDIDATE,
+        "retriever_variant": candidate_variant,
         "served_retriever": RETRIEVER_BM25_SAFE_ROUTER,
-        "candidate_retriever": RETRIEVER_BM25_VALIDITY_CANDIDATE,
+        "candidate_retriever": candidate_variant,
         "control_retrieved_chunk_ids": control["retrieved_chunk_ids"],
         "candidate_retrieved_chunk_ids": candidate["retrieved_chunk_ids"],
         "control_rank": control["rank"],
@@ -209,6 +227,9 @@ def _safe_run_row(case: dict[str, Any], control: dict[str, Any], candidate: dict
         "control_latency_ms": control["latency_ms"],
         "candidate_latency_ms": candidate["latency_ms"],
         "candidate_filters": candidate["filters"],
+        "candidate_top1_chunk_id": candidate["top1_chunk_id"],
+        "candidate_top1_score": candidate["top1_score"],
+        "expected_score": candidate["expected_score"],
         "source_verdict": "passed" if candidate["passed_at_10"] else "retrieval_shadow_failed",
         "source_verification_passed": bool(candidate["passed_at_10"]),
         "citation_outside_context_count": 0,
@@ -243,7 +264,7 @@ def _run_shadow(args: argparse.Namespace, chunks_by_id: dict[str, dict[str, Any]
     )
     candidate = RuntimeRetriever(
         RuntimeRetrieverConfig(
-            variant=RETRIEVER_BM25_VALIDITY_CANDIDATE,
+            variant=args.candidate_variant,
             chunks_path=chunks_path,
             top_k=args.top_k,
             bm25_text_mode=args.candidate_text_mode,
@@ -256,8 +277,70 @@ def _run_shadow(args: argparse.Namespace, chunks_by_id: dict[str, dict[str, Any]
         request_id = f"shadow-{sha256_text(str(case.get('id') or query))[:16]}"
         control_result = control.retrieve(query, request_id=f"{request_id}-control", query_date=query_date)
         candidate_result = candidate.retrieve(query, request_id=f"{request_id}-candidate", query_date=query_date)
-        rows.append(_safe_run_row(case, _rank(case, control_result, chunks_by_id), _rank(case, candidate_result, chunks_by_id)))
+        rows.append(
+            _safe_run_row(
+                case,
+                _rank(case, control_result, chunks_by_id),
+                _rank(case, candidate_result, chunks_by_id),
+                candidate_variant=args.candidate_variant,
+            )
+        )
     return rows
+
+
+def _triage_failure_family(expected: dict[str, Any], actual: dict[str, Any] | None, row: dict[str, Any]) -> str:
+    lock = (row.get("candidate_filters") or {}).get("location_lock") or {}
+    if lock.get("ambiguous"):
+        return "ambiguous_citation"
+    if lock.get("detected") and not lock.get("applied") and lock.get("fallback_reason"):
+        return "parse_failed"
+    if not actual:
+        return "missing_expected"
+    for key, label in (("doc_id", "wrong_doc"), ("article", "wrong_article"), ("clause", "wrong_clause"), ("point", "wrong_point")):
+        if expected.get(key) and expected.get(key) != actual.get(key):
+            return label
+    if row.get("candidate_top1_score") is not None and row.get("expected_score") is not None:
+        if float(row["candidate_top1_score"]) > float(row["expected_score"]):
+            return "validity_overboost"
+    return "metadata_noise"
+
+
+def _triage_rows(
+    rows: list[dict[str, Any]],
+    gold: list[dict[str, Any]],
+    chunks_by_id: dict[str, dict[str, Any]],
+    *,
+    include_query: bool,
+) -> list[dict[str, Any]]:
+    cases = {str(case.get("id") or ""): case for case in gold}
+    triage = []
+    for row in rows:
+        if not row.get("candidate_wrong_top1_exact_citation"):
+            continue
+        case = cases.get(str(row.get("case_id") or "")) or {}
+        expected_location = _expected_location(case)
+        top1_chunk = chunks_by_id.get(str(row.get("candidate_top1_chunk_id") or ""))
+        top1_location = _canonical_location(top1_chunk) if top1_chunk else None
+        triage.append(
+            {
+                "query_id": row.get("case_id"),
+                "query_hash": row.get("query_sha256"),
+                "query": str(case.get("query") or case.get("question") or "") if include_query else None,
+                "query_redacted": not include_query,
+                "expected_chunk_id": case.get("expected_chunk_id"),
+                "top1_chunk_id": row.get("candidate_top1_chunk_id"),
+                "expected_location": expected_location,
+                "top1_location": top1_location,
+                "parsed_query_location": ((row.get("candidate_filters") or {}).get("location_lock") or {}).get("parsed_location"),
+                "expected_rank": row.get("candidate_rank"),
+                "top1_score": row.get("candidate_top1_score"),
+                "expected_score": row.get("expected_score"),
+                "failure_family": _triage_failure_family(expected_location, top1_location, row),
+                "reason": ((row.get("candidate_filters") or {}).get("location_lock") or {}).get("fallback_reason")
+                or "top1_does_not_match_expected_location",
+            }
+        )
+    return triage
 
 
 def _checks(report: dict[str, Any], args: argparse.Namespace) -> dict[str, bool]:
@@ -270,13 +353,33 @@ def _checks(report: dict[str, Any], args: argparse.Namespace) -> dict[str, bool]
     return {
         "release_warm_ok": bool(report["release"]["warm"].get("chunks")),
         "control_served_in_shadow": report["scope"]["served_retriever"] == RETRIEVER_BM25_SAFE_ROUTER,
-        "candidate_is_bm25_validity": report["scope"]["candidate_retriever"] == RETRIEVER_BM25_VALIDITY_CANDIDATE,
+        "candidate_is_bm25_validity": report["scope"]["candidate_retriever"] in SHADOW_CANDIDATE_VARIANTS,
+        "candidate_is_requested_variant": report["scope"]["candidate_retriever"] == args.candidate_variant,
         "rollback_is_bm25_safe_router": report["scope"]["rollback_retriever"] == RETRIEVER_BM25_SAFE_ROUTER,
         "candidate_text_mode_text_only": report["scope"]["candidate_text_mode"] == "text_only",
         "candidate_strategy_normalized_rerank": all(
             row["candidate_filters"].get("query_strategy") == "normalized_rerank" for row in report["rows"]
         ),
         "query_date_applied": all(row["candidate_filters"].get("query_date") == row["query_date"] for row in report["rows"]),
+        "location_lock_telemetry_present": (
+            args.candidate_variant != RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE
+            or all("location_lock" in row["candidate_filters"] for row in report["rows"])
+        ),
+        "exact_location_lock_applied": (
+            args.candidate_variant != RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE
+            or all(
+                row["candidate_filters"].get("location_lock", {}).get("applied") is True
+                for row in report["rows"]
+                if row["type"] == "exact_citation_lookup"
+                and row["candidate_filters"].get("location_lock", {}).get("detected")
+                and not row["candidate_filters"].get("location_lock", {}).get("ambiguous")
+                and int(row["candidate_filters"].get("location_lock", {}).get("level") or 0) >= 2
+                and not (
+                    row["candidate_filters"].get("location_lock", {}).get("validity_query")
+                    and int(row["candidate_filters"].get("location_lock", {}).get("level") or 0) < 4
+                )
+            )
+        ),
         "exact_citation_included": exact.get("cases", 0) > 0,
         "exact_no_wrong_top1": metrics["wrong_top1_exact_citation_count"] == 0,
         "exact_recall_at_10_gate": exact.get("recall_at_10", 0.0) >= args.min_exact_recall_at_10,
@@ -298,6 +401,8 @@ def _checks(report: dict[str, Any], args: argparse.Namespace) -> dict[str, bool]
         ),
         "latency_p95_gate": metrics["candidate_latency_ms"]["p95"] <= args.max_candidate_p95_ms,
         "latency_ratio_gate": metrics["candidate_p95_control_ratio"] <= args.max_p95_control_ratio,
+        "latency_p99_gate": metrics["candidate_latency_ms"]["p99"] <= args.max_candidate_p99_ms,
+        "latency_p99_ratio_gate": metrics["candidate_p99_control_ratio"] <= args.max_p99_control_ratio,
         "rollback_rehearsal_pass": report["rollback_rehearsal"]["passed"] is True,
         "owner_approval_present": bool(args.owner_approved),
     }
@@ -319,6 +424,7 @@ def run_gate(args: argparse.Namespace) -> dict[str, Any]:
     chunks_by_id = {str(chunk["chunk_id"]): chunk for chunk in chunks}
     gold = load_gold(args.gold)
     rows = _run_shadow(args, chunks_by_id, gold)
+    triage = _triage_rows(rows, gold, chunks_by_id, include_query=args.include_triage_query)
     metrics = _metrics(rows)
     report = {
         "campaign": CAMPAIGN,
@@ -327,14 +433,16 @@ def run_gate(args: argparse.Namespace) -> dict[str, Any]:
         "thresholds": {
             "min_exact_recall_at_10": args.min_exact_recall_at_10,
             "max_candidate_p95_ms": args.max_candidate_p95_ms,
+            "max_candidate_p99_ms": args.max_candidate_p99_ms,
             "max_p95_control_ratio": args.max_p95_control_ratio,
+            "max_p99_control_ratio": args.max_p99_control_ratio,
             "owner_approval_required_for_canary": True,
         },
         "scope": {
             "mode": "shadow_only",
             "production_default_changed": False,
             "served_retriever": RETRIEVER_BM25_SAFE_ROUTER,
-            "candidate_retriever": RETRIEVER_BM25_VALIDITY_CANDIDATE,
+            "candidate_retriever": args.candidate_variant,
             "rollback_retriever": RETRIEVER_BM25_SAFE_ROUTER,
             "candidate_text_mode": args.candidate_text_mode,
             "candidate_strategy": "normalized_rerank",
@@ -355,7 +463,7 @@ def run_gate(args: argparse.Namespace) -> dict[str, Any]:
             "by_type": metrics["control_by_type"],
         },
         "candidate_shadow": {
-            "retriever_variant": RETRIEVER_BM25_VALIDITY_CANDIDATE,
+            "retriever_variant": args.candidate_variant,
             "text_mode": args.candidate_text_mode,
             "recall_at_10": metrics["candidate_recall_at_10"],
             "latency_ms": metrics["candidate_latency_ms"],
@@ -364,6 +472,7 @@ def run_gate(args: argparse.Namespace) -> dict[str, Any]:
         "slo": {
             "source_verification_pass_rate": metrics["source_verification_pass_rate"],
             "candidate_p95_control_ratio": metrics["candidate_p95_control_ratio"],
+            "candidate_p99_control_ratio": metrics["candidate_p99_control_ratio"],
             "safety_counts": {
                 "citation_outside_context_count": metrics["citation_outside_context_count"],
                 "empty_citation_count": metrics["empty_citation_count"],
@@ -376,7 +485,9 @@ def run_gate(args: argparse.Namespace) -> dict[str, Any]:
             },
         },
         "rollback_rehearsal": {"passed": True, "rollback_retriever": RETRIEVER_BM25_SAFE_ROUTER},
+        "triage": {"wrong_top1_rows": len(triage), "query_redacted": not args.include_triage_query},
         "rows": rows,
+        "wrong_top1_triage": triage,
     }
     checks = _checks(report, args)
     report["checks"] = checks
@@ -393,6 +504,9 @@ def _write_artifacts(out_dir: Path, report: dict[str, Any]) -> None:
     with (out_dir / "runs.jsonl").open("w", encoding="utf-8") as stream:
         for row in report["rows"]:
             stream.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    with (out_dir / "wrong_top1_triage.jsonl").open("w", encoding="utf-8") as stream:
+        for row in report.get("wrong_top1_triage") or []:
+            stream.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     lines = ["# BM25 validity shadow gate", "", f"Decision: `{report['decision']}`", "", "## Checks", ""]
     for key, value in report["checks"].items():
         lines.append(f"- `{key}`: `{value}`")
@@ -405,8 +519,10 @@ def _write_artifacts(out_dir: Path, report: dict[str, Any]) -> None:
         "validity_regression_count",
         "source_verification_pass_rate",
         "candidate_p95_control_ratio",
+        "candidate_p99_control_ratio",
     ):
         lines.append(f"- `{key}`: `{report['metrics'][key]}`")
+    lines.append(f"- `wrong_top1_triage_rows`: `{report['triage']['wrong_top1_rows']}`")
     (out_dir / "summary.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     decision_lines = [
         "# BM25 validity shadow decision",
@@ -445,11 +561,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--gold", type=Path, default=DEFAULT_GOLD)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--candidate-text-mode", default="text_only")
+    parser.add_argument("--candidate-variant", choices=sorted(SHADOW_CANDIDATE_VARIANTS), default=RETRIEVER_BM25_VALIDITY_CANDIDATE)
     parser.add_argument("--top-k", type=int, default=10)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--min-exact-recall-at-10", type=float, default=1.0)
     parser.add_argument("--max-candidate-p95-ms", type=float, default=1000.0)
+    parser.add_argument("--max-candidate-p99-ms", type=float, default=1500.0)
     parser.add_argument("--max-p95-control-ratio", type=float, default=2.0)
+    parser.add_argument("--max-p99-control-ratio", type=float, default=2.0)
+    parser.add_argument("--include-triage-query", action="store_true")
     parser.add_argument("--owner-approved", action="store_true")
     parser.add_argument("--require-manifest", action="store_true")
     parser.add_argument("--ci", action="store_true")

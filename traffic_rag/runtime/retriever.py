@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from traffic_corpus.chunking.bm25 import build_bm25_index, search, strip_vietnamese_accents
+from traffic_corpus.chunking.bm25 import build_bm25_index, parse_legal_location, search, strip_vietnamese_accents
 from traffic_corpus.chunking.schema import doc_role_for
 
 
@@ -19,6 +19,7 @@ RETRIEVER_BM25_SAFE_ROUTER = "bm25_safe_router"
 RETRIEVER_ROUTED_INTENT_RERANK = "routed_intent_rerank"
 RETRIEVER_BM25_BASELINE = "bm25_baseline"
 RETRIEVER_BM25_VALIDITY_CANDIDATE = "bm25_validity_candidate"
+RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE = "bm25_validity_location_locked_candidate"
 DEFAULT_RETRIEVER_VARIANT = RETRIEVER_BM25_SAFE_ROUTER
 ROLLBACK_RETRIEVER_VARIANT = RETRIEVER_BM25_SAFE_ROUTER
 ALLOWED_RETRIEVER_VARIANTS = {
@@ -26,6 +27,7 @@ ALLOWED_RETRIEVER_VARIANTS = {
     RETRIEVER_ROUTED_INTENT_RERANK,
     RETRIEVER_BM25_BASELINE,
     RETRIEVER_BM25_VALIDITY_CANDIDATE,
+    RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
 }
 CONFIG_VERSION = "r2-runtime-adapter-v2"
 
@@ -212,6 +214,166 @@ def _search_safe_router(index: dict[str, Any], query: str, *, top_k: int) -> tup
     return results, filters
 
 
+def _location_lock_filter_kwargs(parsed: dict[str, Any]) -> dict[str, str]:
+    location = parsed.get("parsed_location") or {}
+    level = int(parsed.get("level") or 0)
+    filters: dict[str, str] = {}
+    if level >= 1 and location.get("doc_id"):
+        filters["doc_id"] = str(location["doc_id"])
+    if level >= 2 and location.get("article"):
+        filters["article"] = str(location["article"])
+    if level >= 3 and location.get("clause"):
+        filters["clause"] = str(location["clause"])
+    if level >= 4 and location.get("point"):
+        filters["point"] = str(location["point"])
+    return filters
+
+
+def _location_candidate_count(index: dict[str, Any], filters: dict[str, str]) -> int:
+    count = 0
+    for doc in index.get("documents", []):
+        if filters.get("doc_id") and doc.get("doc_id") != filters["doc_id"]:
+            continue
+        if filters.get("article") and doc.get("article") != filters["article"]:
+            continue
+        if filters.get("clause") and doc.get("clause") != filters["clause"]:
+            continue
+        if filters.get("point") and doc.get("point") != filters["point"]:
+            continue
+        count += 1
+    return count
+
+
+def _validity_focus_score(row: dict[str, Any]) -> float:
+    heading = normalize(str(row.get("heading_text") or ""))
+    score = 0.0
+    if "hieu luc thi hanh" in heading or "dieu khoan thi hanh" in heading:
+        score += 100.0
+    if row.get("effective_date"):
+        score += 20.0
+    if row.get("effective_date_verified"):
+        score += 10.0
+    if row.get("status_hint"):
+        score += 5.0
+    return score
+
+
+def _search_doc_only_validity_focus(
+    index: dict[str, Any],
+    query: str,
+    *,
+    doc_id: str,
+    top_k: int,
+    query_date: str | None,
+) -> list[dict[str, Any]]:
+    candidates = search(
+        index,
+        query,
+        top_k=max(top_k, 100),
+        doc_id=doc_id,
+        query_strategy="normalized_rerank",
+        query_date=query_date,
+        include_zero_score=True,
+    )
+    rescored = []
+    for rank, row in enumerate(candidates, start=1):
+        focus = _validity_focus_score(row)
+        rescored.append(
+            {
+                **row,
+                "score": focus + float(row.get("score") or 0.0) * 0.01,
+                "validity_focus_score": focus,
+                "bm25_rank": row.get("bm25_rank") or rank,
+            }
+        )
+    rescored.sort(key=lambda row: (-float(row["score"]), int(row["bm25_rank"]), str(row["chunk_id"])))
+    return rescored[:top_k]
+
+
+def _search_validity_location_locked(
+    index: dict[str, Any],
+    query: str,
+    *,
+    top_k: int,
+    query_date: str | None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    parsed = parse_legal_location(query)
+    location_lock = {
+        "applied": False,
+        "detected": bool(parsed.get("detected")),
+        "ambiguous": bool(parsed.get("ambiguous")),
+        "validity_query": bool(parsed.get("validity_query")),
+        "confidence": parsed.get("confidence"),
+        "level": int(parsed.get("level") or 0),
+        "parsed_location": parsed.get("parsed_location") or {},
+        "candidate_count": 0,
+        "reason": parsed.get("reason"),
+        "fallback_reason": None,
+    }
+    filters: dict[str, Any] = {
+        "router": "bm25_validity_location_locked_candidate",
+        "query_strategy": "normalized_rerank",
+        "query_date": query_date,
+        "location_lock": location_lock,
+    }
+    if parsed.get("ambiguous"):
+        rows, safe_filters = _search_safe_router(index, query, top_k=top_k)
+        location_lock["fallback_reason"] = str(parsed.get("reason") or "ambiguous_citation")
+        filters["fallback"] = "bm25_safe_router_for_unresolved_location"
+        filters["fallback_filters"] = safe_filters
+        return rows, filters
+    hard_lock_allowed = bool(parsed.get("lockable")) and not (parsed.get("validity_query") and int(parsed.get("level") or 0) < 4)
+    if hard_lock_allowed:
+        lock_filters = _location_lock_filter_kwargs(parsed)
+        candidate_count = _location_candidate_count(index, lock_filters)
+        location_lock["candidate_count"] = candidate_count
+        if candidate_count:
+            rows = search(
+                index,
+                query,
+                top_k=top_k,
+                query_strategy="normalized_rerank",
+                query_date=query_date,
+                include_zero_score=location_lock["level"] >= 2,
+                **lock_filters,
+            )
+            if rows:
+                location_lock["applied"] = True
+                filters["location_filter"] = lock_filters
+                return rows, filters
+        location_lock["fallback_reason"] = "no_matching_location"
+        if location_lock["level"] >= 2:
+            rows, safe_filters = _search_safe_router(index, query, top_k=top_k)
+            filters["fallback"] = "bm25_safe_router_for_unresolved_location"
+            filters["fallback_filters"] = safe_filters
+            return rows, filters
+    elif parsed.get("detected"):
+        location_lock["fallback_reason"] = (
+            "validity_query_uses_unlocked_rerank"
+            if parsed.get("validity_query") and int(parsed.get("level") or 0) < 4
+            else str(parsed.get("reason") or "not_lockable")
+        )
+        if int(parsed.get("level") or 0) == 0 and parsed.get("validity_query"):
+            rows, safe_filters = _search_safe_router(index, query, top_k=top_k)
+            filters["fallback"] = "bm25_safe_router_for_unresolved_validity_location"
+            filters["fallback_filters"] = safe_filters
+            return rows, filters
+        if int(parsed.get("level") or 0) == 1:
+            doc_id = (parsed.get("parsed_location") or {}).get("doc_id")
+            if parsed.get("validity_query") and doc_id:
+                rows = _search_doc_only_validity_focus(index, query, doc_id=str(doc_id), top_k=top_k, query_date=query_date)
+                filters["fallback"] = "doc_only_validity_focus"
+                return rows, filters
+            rows, safe_filters = _search_safe_router(index, query, top_k=top_k)
+            filters["fallback"] = "bm25_safe_router_for_doc_only_location"
+            filters["fallback_filters"] = safe_filters
+            return rows, filters
+    rows = search(index, query, top_k=top_k, query_strategy="normalized_rerank", query_date=query_date)
+    if not rows:
+        location_lock["fallback_reason"] = "unlocked_normalized_rerank_empty"
+    return rows, filters
+
+
 def _traffic_light_score(query: str, row: dict[str, Any]) -> float:
     haystack = " ".join(
         str(row.get(field) or "")
@@ -275,6 +437,8 @@ def run_variant(
             "query_strategy": "normalized_rerank",
             "query_date": query_date,
         }
+    if variant == RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE:
+        return _search_validity_location_locked(index, query, top_k=top_k, query_date=query_date)
     if variant == RETRIEVER_BM25_SAFE_ROUTER:
         return _search_safe_router(index, query, top_k=top_k)
     if variant == RETRIEVER_ROUTED_INTENT_RERANK:

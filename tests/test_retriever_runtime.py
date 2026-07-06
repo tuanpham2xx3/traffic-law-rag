@@ -5,8 +5,10 @@ import pytest
 from traffic_rag.runtime.retriever import (
     DEFAULT_RETRIEVER_VARIANT,
     RETRIEVER_BM25_VALIDITY_CANDIDATE,
+    RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
     RETRIEVER_BM25_SAFE_ROUTER,
     RETRIEVER_ROUTED_INTENT_RERANK,
+    ROLLBACK_RETRIEVER_VARIANT,
     RuntimeRetriever,
     RuntimeRetrieverConfig,
     config_from_env,
@@ -34,6 +36,14 @@ def test_config_accepts_validity_candidate_feature_flag():
     assert config.variant == RETRIEVER_BM25_VALIDITY_CANDIDATE
     assert config.bm25_text_mode == "text_only"
     assert config.query_date == "2026-06-24"
+
+
+def test_config_accepts_location_locked_candidate_without_default_promotion():
+    config = config_from_env({"RETRIEVER_VARIANT": RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE})
+
+    assert config.variant == RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE
+    assert DEFAULT_RETRIEVER_VARIANT == RETRIEVER_BM25_SAFE_ROUTER
+    assert ROLLBACK_RETRIEVER_VARIANT == RETRIEVER_BM25_SAFE_ROUTER
 
 
 def test_config_rejects_unknown_retriever_variant():
@@ -85,6 +95,107 @@ def test_validity_candidate_uses_text_only_normalized_rerank_and_query_date(tmp_
     assert result["filters"]["query_strategy"] == "normalized_rerank"
     assert result["filters"]["query_date"] == "2026-06-24"
     assert result["retrieved_chunk_ids"][0] == "current"
+
+
+def _location_lock_chunks() -> list[dict]:
+    return [
+        {
+            "chunk_id": "ND-168-2024::dieu_32::khoan_1::diem_b::0583",
+            "doc_id": "ND-168-2024",
+            "official_symbol": "168/2024/ND-CP",
+            "title": "Nghi dinh 168",
+            "article_path": {"article": "Dieu 32", "clause": "1", "point": "b"},
+            "heading_chain": ["Dieu 32"],
+            "text": "kiem dinh khi thai xe may",
+            "effective_date": "2025-01-01",
+            "effective_date_verified": True,
+            "status_hint": "conditional_effective_date",
+        },
+        {
+            "chunk_id": "ND-168-2024::dieu_99::0001",
+            "doc_id": "ND-168-2024",
+            "official_symbol": "168/2024/ND-CP",
+            "title": "Nghi dinh 168",
+            "article_path": {"article": "Dieu 99"},
+            "heading_chain": ["Dieu 99. Hieu luc thi hanh"],
+            "text": "Nghi dinh 168 co hieu luc thi hanh effective_date validity kiem dinh khi thai xe may",
+            "effective_date": "2025-01-01",
+            "effective_date_verified": True,
+            "status_hint": "in_force",
+        },
+    ]
+
+
+def _write_location_lock_chunks(tmp_path):
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks_path.write_text(
+        "\n".join(json.dumps(row, ensure_ascii=False) for row in _location_lock_chunks()) + "\n",
+        encoding="utf-8",
+    )
+    return chunks_path
+
+
+def test_location_locked_candidate_exact_citation_wins_validity_rerank(tmp_path):
+    retriever = RuntimeRetriever(
+        RuntimeRetrieverConfig(
+            variant=RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
+            chunks_path=_write_location_lock_chunks(tmp_path),
+            top_k=2,
+            bm25_text_mode="text_only",
+            query_date="2026-07-06",
+        )
+    )
+
+    result = retriever.retrieve(
+        "diem b khoan 1 Dieu 32 Nghi dinh 168 co hieu luc khi nao",
+        request_id="location-lock-exact",
+    )
+
+    lock = result["filters"]["location_lock"]
+    assert result["retriever_variant"] == RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE
+    assert result["retrieved_chunk_ids"][0] == "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+    assert lock["applied"] is True
+    assert lock["level"] == 4
+    assert lock["candidate_count"] == 1
+    assert result["filters"]["query_strategy"] == "normalized_rerank"
+
+
+def test_location_locked_candidate_partial_citation_locks_doc_article_clause(tmp_path):
+    retriever = RuntimeRetriever(
+        RuntimeRetrieverConfig(
+            variant=RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
+            chunks_path=_write_location_lock_chunks(tmp_path),
+            top_k=2,
+            bm25_text_mode="text_only",
+        )
+    )
+
+    result = retriever.retrieve("khoan 1 Dieu 32 Nghi dinh 168 quy dinh gi", request_id="location-lock-partial")
+
+    lock = result["filters"]["location_lock"]
+    assert result["retrieved_chunk_ids"][0] == "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+    assert lock["applied"] is True
+    assert lock["level"] == 3
+    assert lock["parsed_location"] == {"doc_id": "ND-168-2024", "article": "32", "clause": "1", "point": None}
+
+
+def test_location_locked_candidate_ambiguous_point_fails_closed(tmp_path):
+    retriever = RuntimeRetriever(
+        RuntimeRetrieverConfig(
+            variant=RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
+            chunks_path=_write_location_lock_chunks(tmp_path),
+            top_k=2,
+            bm25_text_mode="text_only",
+        )
+    )
+
+    result = retriever.retrieve("diem dd khoan 1 Dieu 32 Nghi dinh 168 quy dinh gi", request_id="location-lock-ambiguous")
+
+    lock = result["filters"]["location_lock"]
+    assert lock["applied"] is False
+    assert lock["ambiguous"] is True
+    assert lock["fallback_reason"] == "ambiguous_point_dd"
+    assert result["filters"]["fallback"] == "bm25_safe_router_for_unresolved_location"
 
 
 def test_runtime_retriever_returns_observability_without_raw_query():

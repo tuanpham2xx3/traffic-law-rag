@@ -51,6 +51,19 @@ QUERY_EXPANSIONS = [
     ("thay the", "thay the bai bo hieu luc replace"),
 ]
 
+LEGAL_CITATION_TERMS = (
+    "nghi dinh",
+    "nd ",
+    "nd-",
+    "thong tu",
+    "tt ",
+    "tt-",
+    "luat",
+    "dieu",
+    "khoan",
+    "diem",
+)
+
 
 def strip_vietnamese_accents(text: str) -> str:
     """Fold Vietnamese accents without adding an external dependency."""
@@ -80,12 +93,109 @@ def query_hints(query: str) -> dict[str, Any]:
     article = _group(r"\b(?:dieu)\s+(\d+)\b", folded)
     clause = _group(r"\b(?:khoan)\s+(\d+)\b", folded)
     point = _group(r"\b(?:diem)\s+([a-z]+)\b", folded)
+    ambiguous_point = bool(point == "dd")
     return {
         "doc_id": doc_id,
         "article": article,
         "clause": clause,
         "point": "d" if point == "dd" else point,
+        "ambiguous_point": ambiguous_point,
         "validity_query": any(term in folded for term in ["hieu luc", "ap dung tu", "bai bo", "thay the", "het hieu luc"]),
+    }
+
+
+def parse_legal_location(query: str) -> dict[str, Any]:
+    """Parse a conservative legal citation lock from a query.
+
+    This intentionally returns telemetry instead of raising so runtime callers can
+    fail closed and record why a location lock was not applied.
+    """
+    folded = strip_vietnamese_accents(query)
+    hints = query_hints(query)
+    validity_query = bool(hints.get("validity_query"))
+    parsed_location = {
+        "doc_id": hints.get("doc_id"),
+        "article": hints.get("article"),
+        "clause": hints.get("clause"),
+        "point": hints.get("point"),
+    }
+    if hints.get("ambiguous_point"):
+        return {
+            "detected": True,
+            "lockable": False,
+            "ambiguous": True,
+            "level": 0,
+            "confidence": "none",
+            "parsed_location": parsed_location,
+            "validity_query": validity_query,
+            "reason": "ambiguous_point_dd",
+        }
+    detected = any(term in folded for term in LEGAL_CITATION_TERMS) or bool(
+        parsed_location["doc_id"] or parsed_location["article"] or parsed_location["clause"] or parsed_location["point"]
+    )
+    has_specific_location = bool(parsed_location["article"] or parsed_location["clause"] or parsed_location["point"])
+    if not detected:
+        return {
+            "detected": False,
+            "lockable": False,
+            "ambiguous": False,
+            "level": 0,
+            "confidence": "none",
+            "parsed_location": parsed_location,
+            "validity_query": validity_query,
+            "reason": "no_legal_citation_signal",
+        }
+    if has_specific_location and not parsed_location["doc_id"]:
+        return {
+            "detected": True,
+            "lockable": False,
+            "ambiguous": True,
+            "level": 0,
+            "confidence": "none",
+            "parsed_location": parsed_location,
+            "validity_query": validity_query,
+            "reason": "missing_doc_id_for_specific_citation",
+        }
+    if (parsed_location["clause"] or parsed_location["point"]) and not parsed_location["article"]:
+        return {
+            "detected": True,
+            "lockable": False,
+            "ambiguous": True,
+            "level": 0,
+            "confidence": "none",
+            "parsed_location": parsed_location,
+            "validity_query": validity_query,
+            "reason": "missing_article_for_specific_citation",
+        }
+    if parsed_location["point"] and not parsed_location["clause"]:
+        return {
+            "detected": True,
+            "lockable": False,
+            "ambiguous": True,
+            "level": 0,
+            "confidence": "none",
+            "parsed_location": parsed_location,
+            "validity_query": validity_query,
+            "reason": "missing_clause_for_point_citation",
+        }
+    level = 0
+    if parsed_location["doc_id"]:
+        level = 1
+    if parsed_location["doc_id"] and parsed_location["article"]:
+        level = 2
+    if parsed_location["doc_id"] and parsed_location["article"] and parsed_location["clause"]:
+        level = 3
+    if parsed_location["doc_id"] and parsed_location["article"] and parsed_location["clause"] and parsed_location["point"]:
+        level = 4
+    return {
+        "detected": True,
+        "lockable": level >= 2,
+        "ambiguous": False,
+        "level": level,
+        "confidence": "high" if level >= 2 else "doc_only",
+        "parsed_location": parsed_location,
+        "validity_query": validity_query,
+        "reason": "lockable" if level >= 2 else "doc_only_no_lock",
     }
 
 
@@ -126,6 +236,22 @@ def _point_value(value: Any) -> str | None:
         return None
     point = str(value).lower().replace("đ", "d")
     return "d" if point == "dd" else point
+
+
+def _matches_location(
+    doc: dict[str, Any],
+    *,
+    article: str | None = None,
+    clause: str | None = None,
+    point: str | None = None,
+) -> bool:
+    if article and doc.get("article") != article:
+        return False
+    if clause and doc.get("clause") != clause:
+        return False
+    if point and doc.get("point") != point:
+        return False
+    return True
 
 
 def _heading_text(chunk: dict[str, Any]) -> str:
@@ -228,8 +354,12 @@ def search(
     doc_id: str | None = None,
     topic: str | None = None,
     doc_role: str | None = None,
+    article: str | None = None,
+    clause: str | None = None,
+    point: str | None = None,
     query_strategy: str = "base",
     query_date: str | None = None,
+    include_zero_score: bool = False,
 ) -> list[dict[str, Any]]:
     if query_strategy not in BM25_QUERY_STRATEGIES:
         raise ValueError(f"invalid BM25 query strategy: {query_strategy}")
@@ -250,6 +380,8 @@ def search(
             continue
         if doc_role and doc.get("doc_role") != doc_role:
             continue
+        if not _matches_location(doc, article=article, clause=clause, point=point):
+            continue
         tf = index.get("tf", [])[i]
         dl = float(doc.get("length") or 0.0)
         score = 0.0
@@ -259,7 +391,7 @@ def search(
                 continue
             denom = freq + k1 * (1 - b + b * dl / avgdl)
             score += float(idf.get(term, 0.0)) * (freq * (k1 + 1) / denom)
-        if score > 0:
+        if score > 0 or include_zero_score:
             row = {"score": score, "base_score": score, **doc}
             if normalized["applied"]:
                 row["normalization_applied"] = normalized["applied"]

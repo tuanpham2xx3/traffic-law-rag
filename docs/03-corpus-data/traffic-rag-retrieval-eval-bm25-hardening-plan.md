@@ -976,7 +976,7 @@ Rollback/block triggers:
 Status:
 
 ```text
-design accepted / implementation pending / shadow-only
+implemented / shadow gate keep-shadow / no default promotion
 ```
 
 Current production state remains unchanged:
@@ -986,6 +986,53 @@ Current production state remains unchanged:
 - Existing `bm25_validity_candidate`: opt-in/shadow only.
 - New candidate target: `bm25_validity_location_locked_candidate`.
 - Hybrid/vector retrieval: design-only.
+
+Implementation artifacts:
+
+```text
+traffic_rag/runtime/retriever.py
+traffic_corpus/chunking/bm25.py
+traffic_eval/gates/bm25_validity_shadow_gate.py
+traffic_eval/gates/bm25_validity_location_locked_ablation.py
+tests/test_retriever_runtime.py
+tests/test_bm25_validity_shadow_gate.py
+```
+
+Evidence artifacts:
+
+```text
+data/laws/eval/bm25_validity_shadow_gate/
+data/laws/eval/bm25_validity_shadow_gate_location_locked/
+data/laws/eval/bm25_validity_location_locked_ablation/
+```
+
+Current location-locked shadow decision:
+
+```text
+bm25_validity_shadow_keep_shadow
+```
+
+Current location-locked shadow metrics:
+
+- Candidate Recall@10: `0.9594594594594594`.
+- Control Recall@10: `0.8288288288288288`.
+- Pass-to-fail regressions: `0`.
+- Wrong top-1 exact citations: `0`.
+- Validity regressions: `0`.
+- Source verification proxy: `1.0`.
+- Candidate p95/control p95 ratio: `1.0501638696589393`.
+- Candidate p99/control p99 ratio: `1.5661895552815002`.
+- Wrong top-1 triage rows: `0`.
+
+Current three-route ablation:
+
+```text
+bm25_safe_router: R@10 0.829, wrong top-1 78, pass-to-fail 0, validity reg 0, p95 ratio 1.000, p99 ratio 1.000
+bm25_validity_candidate: R@10 0.374, wrong top-1 135, pass-to-fail 107, validity reg 0, p95 ratio 2.279, p99 ratio 1.923
+bm25_validity_location_locked_candidate: R@10 0.959, wrong top-1 0, pass-to-fail 0, validity reg 0, p95 ratio 0.997, p99 ratio 1.376
+```
+
+Conclusion: the location-locked candidate fixed the exact-citation regression and restored rollout-quality retrieval evidence for controlled shadow. It is still not promoted to production default. Advancement beyond keep-shadow requires owner approval explicitly naming `bm25_validity_location_locked_candidate` and separate answer-shadow evidence with real or replayed contexts.
 
 Why this is the next fix:
 
@@ -1146,7 +1193,7 @@ Required tests before rerunning shadow:
 
 ### Hybrid Sequencing
 
-Hybrid/vector retrieval remains design-only after this phase. It can be revisited only after controlled shadow/canary evidence for `bm25_validity_candidate` is stable. A future hybrid gate must beat `bm25_safe_router` on chunk recall, MRR, supporting-doc recall, exact citation, validity behavior, and latency before it can enter rollout planning.
+Hybrid/vector retrieval remains design-only after this phase. It can be revisited only after controlled shadow/canary evidence for `bm25_validity_location_locked_candidate` is stable. A future hybrid gate must beat `bm25_safe_router` on chunk recall, MRR, supporting-doc recall, exact citation, validity behavior, and latency before it can enter rollout planning.
 
 Nguyen tac chot:
 
