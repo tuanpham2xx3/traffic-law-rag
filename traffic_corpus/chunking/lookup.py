@@ -141,6 +141,8 @@ def build_lookup(chunks: list[dict[str, Any]]) -> dict[str, Any]:
             "official_symbol": official_symbol,
             "article_path": path,
             "level": chunk.get("level"),
+            "page_start": chunk.get("page_start"),
+            "page_end": chunk.get("page_end"),
             "text_preview": str(chunk.get("text", ""))[:240],
         }
     return {"aliases": _alias_index(aliases), "locations": locations, "chunks_by_id": chunks_by_id}

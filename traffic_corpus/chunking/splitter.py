@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from traffic_corpus.chunking.parser import body_blocks, parse_markdown_file
+from traffic_corpus.chunking.parser import BodyBlock, body_blocks_with_pages, parse_markdown_file
 from traffic_corpus.chunking.schema import ArticlePath, Chunk, ChunkStats, implements_laws_for, topics_for
 
 
@@ -30,6 +30,14 @@ RE_ARTICLE = re.compile(r"^(?:##\s+|[_\-\s]*)((?:Äiá»u|Điều|Dieu|Diéu
 
 RE_ARTICLE_NO = re.compile(r"(?:Điều|Dieu|Diéu|DIEU|Äiá»u|Ã„ÂiÃ¡Â»Âu)\s+(\d+)", re.I)
 
+ARTICLE_WORD = (
+    r"\u0110i\u1ec1u|\u0110iu|\u00d0iu|Diu|Dieu|DIEU|Di\u00e9u|"
+    r"\u00c4\u0090i\u00e1\u00bb\u0081u|"
+    r"\u00c3\u0084\u00c2\u0090i\u00c3\u00a1\u00c2\u00bb\u00c2\u0081u"
+)
+RE_ARTICLE = re.compile(rf"^(?:##\s+|[_\-\s]*)((?:{ARTICLE_WORD})\s+(\d+)[\.,]\s+.+)$", re.I)
+RE_ARTICLE_NO = re.compile(rf"(?:{ARTICLE_WORD})\s+(\d+)", re.I)
+
 ARTICLE_WORD_LIMIT = 900
 CLAUSE_WORD_LIMIT = 500
 PARAGRAPH_WORD_LIMIT = 350
@@ -41,7 +49,7 @@ class ArticleSegment:
     article_no: str
     chapter: str | None
     section: str | None
-    blocks: list[str] = field(default_factory=list)
+    blocks: list[BodyBlock] = field(default_factory=list)
 
 
 def _word_count(text: str) -> int:
@@ -107,6 +115,8 @@ def _make_chunk(
     level: str,
     text: str,
     ordinal: int,
+    page_start: int | None = None,
+    page_end: int | None = None,
 ) -> Chunk:
     doc_id = str(meta.get("doc_id") or source_md.parent.name)
     clean_text = text.strip()
@@ -124,6 +134,9 @@ def _make_chunk(
         text=clean_text,
         enriched_text=_enrich(meta, path, clean_text),
         content_hash=_hash(doc_id, path, clean_text),
+        extract_method=meta.get("extract_method"),
+        page_start=page_start,
+        page_end=page_end,
     )
 
 
@@ -143,12 +156,32 @@ def _table_name(block: str) -> str | None:
     return match.group(1).strip() if match else None
 
 
-def _split_by_pattern(blocks: list[str], pattern: re.Pattern[str]) -> list[tuple[str | None, list[str]]]:
-    groups: list[tuple[str | None, list[str]]] = []
+def _block_text(block: BodyBlock | str) -> str:
+    return block.text if isinstance(block, BodyBlock) else str(block)
+
+
+def _join_blocks(blocks: list[BodyBlock]) -> str:
+    return "\n\n".join(_block_text(block) for block in blocks)
+
+
+def _page_span(blocks: list[BodyBlock]) -> tuple[int | None, int | None]:
+    pages = [
+        page
+        for block in blocks
+        for page in (block.page_start, block.page_end)
+        if page is not None
+    ]
+    if not pages:
+        return None, None
+    return min(pages), max(pages)
+
+
+def _split_by_pattern(blocks: list[BodyBlock], pattern: re.Pattern[str]) -> list[tuple[str | None, list[BodyBlock]]]:
+    groups: list[tuple[str | None, list[BodyBlock]]] = []
     current_key: str | None = None
-    current_blocks: list[str] = []
+    current_blocks: list[BodyBlock] = []
     for block in blocks:
-        first = block.splitlines()[0].strip()
+        first = _block_text(block).splitlines()[0].strip()
         match = pattern.match(first)
         if match:
             if current_blocks:
@@ -177,33 +210,36 @@ def _chunks_for_article(
     has_clause = any(key for key, _ in clause_groups)
     if not has_clause:
         # Emit compact articles whole, but keep tables as own chunks for lookup/debug.
-        text = "\n\n".join(segment.blocks)
+        text = _join_blocks(segment.blocks)
         table = _table_name(text)
         path = ArticlePath(**base_path.as_dict())
         path.table = table
         level = "table" if table else "article"
-        chunks.append(_make_chunk(meta=meta, source_md=source_md, path=path, heading_chain=heading_chain, level=level, text=text, ordinal=ordinal))
+        page_start, page_end = _page_span(segment.blocks)
+        chunks.append(_make_chunk(meta=meta, source_md=source_md, path=path, heading_chain=heading_chain, level=level, text=text, ordinal=ordinal, page_start=page_start, page_end=page_end))
         return chunks, ordinal + 1
 
     for clause_no, clause_blocks in clause_groups:
         if clause_no is None:
-            for part in _split_long_text("\n\n".join(clause_blocks)):
-                chunks.append(_make_chunk(meta=meta, source_md=source_md, path=base_path, heading_chain=heading_chain, level="section_or_paragraph", text=part, ordinal=ordinal))
+            page_start, page_end = _page_span(clause_blocks)
+            for part in _split_long_text(_join_blocks(clause_blocks)):
+                chunks.append(_make_chunk(meta=meta, source_md=source_md, path=base_path, heading_chain=heading_chain, level="section_or_paragraph", text=part, ordinal=ordinal, page_start=page_start, page_end=page_end))
                 ordinal += 1
             continue
         point_groups = _split_by_pattern(clause_blocks, RE_POINT)
         has_point = any(key for key, _ in point_groups)
-        clause_text = "\n\n".join(clause_blocks)
+        clause_text = _join_blocks(clause_blocks)
         if not has_point:
             path = ArticlePath(**base_path.as_dict())
             path.clause = clause_no
             table = _table_name(clause_text)
             path.table = table
             level = "table" if table else "clause"
-            chunks.append(_make_chunk(meta=meta, source_md=source_md, path=path, heading_chain=heading_chain, level=level, text=clause_text, ordinal=ordinal))
+            page_start, page_end = _page_span(clause_blocks)
+            chunks.append(_make_chunk(meta=meta, source_md=source_md, path=path, heading_chain=heading_chain, level=level, text=clause_text, ordinal=ordinal, page_start=page_start, page_end=page_end))
             ordinal += 1
             continue
-        clause_intro: list[str] = []
+        clause_intro: list[BodyBlock] = []
         for point, point_blocks in point_groups:
             if point is None:
                 clause_intro.extend(point_blocks)
@@ -211,26 +247,28 @@ def _chunks_for_article(
             path = ArticlePath(**base_path.as_dict())
             path.clause = clause_no
             path.point = point.lower()
-            text = "\n\n".join(clause_intro + point_blocks)
+            text_blocks = clause_intro + point_blocks
+            text = _join_blocks(text_blocks)
             table = _table_name(text)
             path.table = table
             level = "table" if table else "point"
-            chunks.append(_make_chunk(meta=meta, source_md=source_md, path=path, heading_chain=heading_chain, level=level, text=text, ordinal=ordinal))
+            page_start, page_end = _page_span(text_blocks)
+            chunks.append(_make_chunk(meta=meta, source_md=source_md, path=path, heading_chain=heading_chain, level=level, text=text, ordinal=ordinal, page_start=page_start, page_end=page_end))
             ordinal += 1
     return chunks, ordinal
 
 
 def chunk_markdown_file(path: Path, *, repo_root: Path | None = None) -> tuple[list[Chunk], list[str], int]:
     parsed = parse_markdown_file(path)
-    blocks = body_blocks(parsed.body)
+    blocks = body_blocks_with_pages(parsed.body)
     warnings: list[str] = []
     segments: list[ArticleSegment] = []
-    preamble: list[str] = []
+    preamble: list[BodyBlock] = []
     current: ArticleSegment | None = None
     chapter: str | None = None
     section: str | None = None
     for block in blocks:
-        first = block.splitlines()[0].strip()
+        first = _block_text(block).splitlines()[0].strip()
         chapter_match = RE_CHAPTER.match(first)
         section_match = RE_SECTION.match(first)
         article_match = RE_ARTICLE.match(first)
@@ -283,8 +321,10 @@ def chunk_markdown_file(path: Path, *, repo_root: Path | None = None) -> tuple[l
                 path=path_obj,
                 heading_chain=[],
                 level="section_or_paragraph",
-                text="\n\n".join(preamble),
+                text=_join_blocks(preamble),
                 ordinal=ordinal,
+                page_start=_page_span(preamble)[0],
+                page_end=_page_span(preamble)[1],
             )
         )
         ordinal += 1

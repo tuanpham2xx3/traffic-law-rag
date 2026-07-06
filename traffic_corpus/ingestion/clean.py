@@ -34,11 +34,12 @@ RE_CHECKBOX = re.compile(r"[\u2610\u2611\u25A1\u25A0]")
 
 _RE_HEAD_CHUONG = re.compile(r"^(Ch\u01b0\u01a1ng\s+[IVXLCDM0-9]+)", re.I)
 _RE_HEAD_PHAN = re.compile(r"^(Ph\u1ea7n\s+[IVXLCDM0-9]+)", re.I)
+_RE_DIEU_WORD = r"(?:\u0110i\u1ec1u|\u0110iu|\u00d0iu|Diu)"
 # Require a dot after the article number so "?i?u 11 Th?ng t?" (citation) is not a heading.
-_RE_HEAD_DIEU = re.compile(r"^(\u0110i\u1ec1u\s+\d+)\.\s+\S")
+_RE_HEAD_DIEU = re.compile(rf"^({_RE_DIEU_WORD}\s+\d+)\.\s+\S", re.I)
 _RE_HEAD_MUC = re.compile(r"^(M\u1ee5c\s+\d+)", re.I)
 _RE_MERGE_BLOCK = re.compile(
-    r"^(Ch\u01b0\u01a1ng|Ph\u1ea7n|\u0110i\u1ec1u|M\u1ee5c)\b",
+    rf"^(Ch\u01b0\u01a1ng|Ph\u1ea7n|{_RE_DIEU_WORD}|M\u1ee5c)\b",
     re.I,
 )
 _RE_MERGE_KHOAN = re.compile(r"^\d+[\.\)]\s+[A-Z\u0110]")
@@ -50,7 +51,7 @@ _RE_OCR_LEADING_8_AS_A = re.compile(r"^\s*[_\.\s]+\s*8\s*\)\s*", re.I)
 _RE_OCR_LEADING_DOT_BEFORE_NUMBER = re.compile(r"^\.\s+(\d+\.\s+)")
 # Heading line with a leading underscore before "Điều".
 _RE_OCR_UNDERBAR_BEFORE_DIEU = re.compile(
-    r"^\s*_\s+(\u0110i\u1ec1u\s+)", re.I
+    rf"^\s*_\s+({_RE_DIEU_WORD}\s+)", re.I
 )
 # "Mục 7 | TITLE" — pipe used as separator in OCR instead of punctuation.
 _RE_OCR_MUC_PIPE = re.compile(r"^(M\u1ee5c\s+\d+)\s*\|\s*", re.I)

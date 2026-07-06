@@ -5,7 +5,9 @@ from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
 
-_REPO_ROOT = Path(__file__).resolve().parent.parent
+from traffic_corpus.ingestion.schema import ExtractBlock, ExtractedDocument
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
 # Directory that directly contains *.traineddata (Tesseract's TESSDATA_PREFIX).
 _LOCAL_TESSDATA = _REPO_ROOT / "data" / "tesseract-tessdata" / "tessdata"
 
@@ -55,7 +57,13 @@ def _pick_tesseract_lang() -> tuple[str, list[str]]:
     return "eng", warnings
 
 
-def ocr_pdf_to_text(pdf_path: str, *, dpi: int = 300) -> OcrResult:
+def ocr_pdf_to_text(
+    pdf_path: str,
+    *,
+    dpi: int = 300,
+    timeout_seconds: int = 30,
+    max_pages: int | None = None,
+) -> OcrResult:
     """OCR a PDF that has no text layer (scanned images).
 
     Uses PyMuPDF to render each page to a bitmap and Tesseract to OCR it.
@@ -90,7 +98,10 @@ def ocr_pdf_to_text(pdf_path: str, *, dpi: int = 300) -> OcrResult:
         return OcrResult("", warnings + [f"ocr_open_error:{type(e).__name__}"])
 
     try:
-        for i in range(doc.page_count):
+        page_count = doc.page_count if max_pages is None else min(doc.page_count, max_pages)
+        if max_pages is not None and doc.page_count > max_pages:
+            warnings.append(f"ocr_page_limit_reached:{max_pages}/{doc.page_count}")
+        for i in range(page_count):
             page = doc.load_page(i)
             # Scale such that the effective DPI roughly matches the requested target.
             # PyMuPDF default resolution is 72 DPI.
@@ -100,7 +111,7 @@ def ocr_pdf_to_text(pdf_path: str, *, dpi: int = 300) -> OcrResult:
             img_bytes = pix.tobytes("png")
             try:
                 img = Image.open(BytesIO(img_bytes))
-                text = pytesseract.image_to_string(img, lang=lang)
+                text = pytesseract.image_to_string(img, lang=lang, timeout=timeout_seconds)
             except Exception as e:
                 warnings.append(f"page_{i+1}:ocr_error:{type(e).__name__}")
                 text = ""
@@ -114,4 +125,34 @@ def ocr_pdf_to_text(pdf_path: str, *, dpi: int = 300) -> OcrResult:
     if not merged:
         warnings.append("ocr_empty")
     return OcrResult(merged, warnings)
+
+
+def extract_with_tesseract(
+    pdf_path: str,
+    *,
+    dpi: int = 300,
+    timeout_seconds: int = 30,
+    max_pages: int | None = None,
+) -> ExtractedDocument:
+    """Return OCR output using the normalized extraction schema."""
+    result = ocr_pdf_to_text(pdf_path, dpi=dpi, timeout_seconds=timeout_seconds, max_pages=max_pages)
+    blocks: list[ExtractBlock] = []
+    if result.text.strip():
+        for index, page_text in enumerate(result.text.split("\n\n"), start=1):
+            if page_text.strip():
+                blocks.append(
+                    ExtractBlock(
+                        text=page_text.strip(),
+                        page=index,
+                        method="tesseract",
+                        block_type="text",
+                    )
+                )
+    return ExtractedDocument(
+        source_file=str(pdf_path),
+        method="tesseract",
+        blocks=blocks,
+        markdown=result.text,
+        warnings=list(result.warnings),
+    )
 

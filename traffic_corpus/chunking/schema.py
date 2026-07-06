@@ -35,6 +35,9 @@ class Chunk:
     text: str
     enriched_text: str
     content_hash: str
+    extract_method: str | None = None
+    page_start: int | None = None
+    page_end: int | None = None
 
     def as_dict(self) -> dict[str, Any]:
         data = asdict(self)

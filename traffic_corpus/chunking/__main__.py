@@ -69,6 +69,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
     parser.add_argument("--document-registry", type=Path, default=Path("data/laws/metadata/documents.yaml"))
     parser.add_argument("--ocr-corrections", type=Path, default=Path("data/laws/metadata/ocr_corrections.yaml"))
+    parser.add_argument(
+        "--skip-citation-quality",
+        action="store_true",
+        help="Skip registry/correction enrichment; useful for OCR benchmark runs with partial or broken parses.",
+    )
+    parser.add_argument(
+        "--skip-validity-metadata",
+        action="store_true",
+        help="Skip validity enrichment; useful for isolated benchmark artifacts.",
+    )
     args = parser.parse_args(argv)
 
     input_dir = args.input
@@ -94,15 +104,17 @@ def main(argv: list[str] | None = None) -> int:
         all_chunks.extend(chunks)
 
     chunk_rows = _disambiguate_duplicate_ids([chunk.as_dict() for chunk in all_chunks])
-    chunk_rows = apply_citation_quality(
-        chunk_rows,
-        load_document_registry(args.document_registry),
-        load_ocr_corrections(args.ocr_corrections),
-    )
+    if not args.skip_citation_quality:
+        chunk_rows = apply_citation_quality(
+            chunk_rows,
+            load_document_registry(args.document_registry),
+            load_ocr_corrections(args.ocr_corrections),
+        )
     for row in chunk_rows:
         row["doc_role"] = doc_role_for(row["doc_id"])
-    validity_metadata = load_validity_metadata()
-    chunk_rows = apply_validity_metadata(chunk_rows, validity_metadata, validate_references=True)
+    validity_metadata = {} if args.skip_validity_metadata else load_validity_metadata()
+    if not args.skip_validity_metadata:
+        chunk_rows = apply_validity_metadata(chunk_rows, validity_metadata, validate_references=True)
     _write_jsonl_rows(chunks_path, chunk_rows)
     lookup = build_lookup(chunk_rows)
     lookup_path.parent.mkdir(parents=True, exist_ok=True)
@@ -118,6 +130,8 @@ def main(argv: list[str] | None = None) -> int:
                 "verified_chunks": sum(row.get("effective_date_verified") is True for row in chunk_rows),
                 "unverified_chunks": sum(row.get("effective_date_verified") is False for row in chunk_rows),
                 "documents": validity_metadata.get("documents") or {},
+                "citation_quality_skipped": bool(args.skip_citation_quality),
+                "validity_metadata_skipped": bool(args.skip_validity_metadata),
             },
             allow_unicode=True,
             sort_keys=False,

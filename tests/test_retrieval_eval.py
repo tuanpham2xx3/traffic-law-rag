@@ -112,6 +112,8 @@ def test_lookup_alias_variants_and_ambiguous():
             "official_symbol": "168/2024/NĐ-CP",
             "article_path": {"article": "Điều 6", "clause": "2", "point": "a"},
             "level": "point",
+            "page_start": 10,
+            "page_end": 11,
             "text": "test",
         },
         {
@@ -124,6 +126,8 @@ def test_lookup_alias_variants_and_ambiguous():
         },
     ]
     index = build_lookup(chunks)
+    assert index["chunks_by_id"]["nd168-6"]["page_start"] == 10
+    assert index["chunks_by_id"]["nd168-6"]["page_end"] == 11
     assert lookup_query(index, "điểm a khoản 2 Điều 6 NĐ 168")["status"] == "ok"
     assert lookup_query(index, "diem a khoan 2 Dieu 6 ND 168")["status"] == "ok"
     assert lookup_query(index, "Điều 6")["status"] == "ambiguous"

@@ -30,6 +30,8 @@ def _write_release(path: Path) -> Path:
         "effective_date": "2026-01-01",
         "effective_date_verified": True,
         "content_hash": "sha256:testhash",
+        "page_start": 12,
+        "page_end": 13,
         "source_md": "data/laws/preprocessed/private/LAW-TEST.md",
     }
     (path / "corpus_v1_chunks.jsonl").write_text(json.dumps(chunk, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -50,12 +52,31 @@ def test_citation_resolver_returns_safe_public_detail(tmp_path):
     assert payload["official_symbol"] == "01/2026/QH-TEST"
     assert payload["provision"] == "Điều 6 khoản 5 điểm d"
     assert payload["effective_date_verified"] is True
+    assert payload["page_start"] == 12
+    assert payload["page_end"] == 13
     assert payload["text"] == "Điểm d khoản 5 Điều 6 quy định nội dung kiểm thử."
     assert payload["corpus_version"] == "corpus-test-20260701"
     serialized = json.dumps(payload, ensure_ascii=False)
     assert "source_md" not in serialized
     assert "data/laws" not in serialized
     assert "preprocessed" not in serialized
+
+
+def test_citation_resolver_replaces_generic_english_corpus_title_with_doc_id(tmp_path):
+    corpus = _write_release(tmp_path / "corpus")
+    chunks_path = corpus / "corpus_v1_chunks.jsonl"
+    row = json.loads(chunks_path.read_text(encoding="utf-8"))
+    row["chunk_id"] = "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+    row["doc_id"] = "ND-168-2024"
+    row["title"] = "Decree 168 administrative sanctions TTATGTDB points GPLX"
+    row["official_symbol"] = "168/2024/Nd-CP"
+    chunks_path.write_text(json.dumps(row, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_manifest(corpus, build_manifest(corpus, corpus_version="corpus-test-20260701"))
+
+    detail = CitationResolver(corpus).resolve("ND-168-2024::dieu_7::khoan_7::diem_c::0164")
+
+    assert detail is not None
+    assert detail.as_dict()["title"] == "ND-168-2024"
 
 
 def test_citation_resolver_rejects_path_like_ids(tmp_path):

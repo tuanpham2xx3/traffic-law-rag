@@ -13,8 +13,11 @@ from typing import Any
 import yaml
 
 from traffic_corpus.ingestion.clean import clean_text, format_headings
-from traffic_corpus.ingestion.extract import pdf_to_raw_markdown
+from traffic_corpus.ingestion.extract import extract_document
 from traffic_corpus.ingestion.frontmatter import build_markdown_file
+from traffic_corpus.ingestion.render import document_to_markdown
+from traffic_corpus.ingestion.safe_ocr_fixer import apply_safe_ocr_fixes
+from traffic_corpus.ingestion.vietnamese_ocr_checker import find_ocr_issues, write_ocr_quality_markdown
 
 
 @dataclass
@@ -69,6 +72,12 @@ def process_one_pdf(
     entry: ManifestEntry,
     out_md: Path,
     dry_run: bool,
+    ocr_backend: str = "auto",
+    mineru_command: str | None = None,
+    mineru_work_dir: Path | None = None,
+    mineru_timeout_seconds: int = 300,
+    tesseract_timeout_seconds: int = 30,
+    tesseract_max_pages: int | None = None,
 ) -> dict[str, Any]:
     record: dict[str, Any] = {
         "source_pdf": str(pdf_path),
@@ -82,12 +91,32 @@ def process_one_pdf(
         record["status"] = "dry_run"
         return record
 
-    raw_md, pages, extract_warnings = pdf_to_raw_markdown(str(pdf_path))
+    extracted = extract_document(
+        str(pdf_path),
+        backend=ocr_backend,
+        mineru_command=mineru_command,
+        mineru_work_dir=mineru_work_dir,
+        mineru_timeout_seconds=mineru_timeout_seconds,
+        tesseract_timeout_seconds=tesseract_timeout_seconds,
+        tesseract_max_pages=tesseract_max_pages,
+    )
+    raw_md = document_to_markdown(extracted)
+    pages = int(extracted.quality.get("page_count") or 0)
+    extract_warnings = list(extracted.warnings)
     cleaned = clean_text(raw_md)
-    final_body = format_headings(cleaned)
+    fixed, ocr_safe_fixes = apply_safe_ocr_fixes(cleaned)
+    final_body = format_headings(fixed)
     warnings = list(extract_warnings)
+    if ocr_safe_fixes:
+        warnings.append(f"ocr_safe_fixes:{sum(fix.count for fix in ocr_safe_fixes)}")
     if not final_body.strip():
         warnings.append("empty_after_clean")
+    ocr_issues = find_ocr_issues(
+        final_body,
+        source_file=str(pdf_path),
+        doc_id=entry.doc_id,
+        extract_method=extracted.method,
+    )
 
     fm_fields: dict[str, Any] = {
         "doc_id": entry.doc_id,
@@ -99,6 +128,11 @@ def process_one_pdf(
         "version_date": entry.version_date,
         "effective_date_verified": entry.effective_date_verified,
         "source_pdf": str(entry.relative_path).replace("\\", "/"),
+        "extract_method": extracted.method,
+        "extract_methods": _extract_methods(extracted.method, extract_warnings),
+        "page_count": pages,
+        "quality_report": "_runs/ocr_quality_report.json",
+        "ocr_safe_fix_count": sum(fix.count for fix in ocr_safe_fixes),
         "warnings": warnings,
     }
     doc = build_markdown_file(fm_fields, final_body)
@@ -108,7 +142,27 @@ def process_one_pdf(
     record["pages"] = pages
     record["chars"] = len(final_body)
     record["warnings"] = warnings
+    record["extract_method"] = extracted.method
+    record["extract_quality"] = extracted.quality
+    record["extract_raw_path"] = extracted.raw_path
+    record["ocr_safe_fixes"] = [fix.__dict__ for fix in ocr_safe_fixes]
+    record["ocr_issues"] = ocr_issues
     return record
+
+
+def _extract_methods(selected_method: str, warnings: list[str]) -> list[str]:
+    methods = ["pdfplumber"]
+    if any(w.startswith("mineru_fallback_used") or w.startswith("mineru_") for w in warnings):
+        methods.append("mineru")
+    if selected_method == "mineru" and "mineru" not in methods:
+        methods.append("mineru")
+    if selected_method == "tesseract" or any(w.startswith("ocr_fallback_used") for w in warnings):
+        if "mineru" not in methods:
+            methods.append("mineru")
+        methods.append("tesseract")
+    if selected_method not in methods:
+        methods.append(selected_method)
+    return list(dict.fromkeys(methods))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -138,7 +192,49 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", dest="only_doc_id", type=str, default=None, help="Filter manifest by doc_id")
     parser.add_argument("--pilot", action="store_true", help="Write under data/laws/preprocessed/_pilot/")
     parser.add_argument("--out-dir", type=Path, default=None, help="Override output base directory")
+    parser.add_argument(
+        "--runs-dir",
+        type=Path,
+        default=None,
+        help="Override report/raw-output directory (default: data/laws/preprocessed/_runs)",
+    )
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--ocr-backend",
+        choices=("auto", "pdfplumber", "mineru", "tesseract"),
+        default="auto",
+        help="Extraction backend: auto routes pdfplumber -> MinerU -> Tesseract.",
+    )
+    parser.add_argument(
+        "--mineru-command",
+        type=str,
+        default=None,
+        help="Optional MinerU command template. Supports {pdf} and {out_dir}; runs without a shell.",
+    )
+    parser.add_argument(
+        "--mineru-work-dir",
+        type=Path,
+        default=None,
+        help="Directory for MinerU raw outputs (default: data/laws/preprocessed/_runs/mineru_raw).",
+    )
+    parser.add_argument(
+        "--mineru-timeout-seconds",
+        type=int,
+        default=300,
+        help="Timeout for one MinerU subprocess run.",
+    )
+    parser.add_argument(
+        "--tesseract-timeout-seconds",
+        type=int,
+        default=30,
+        help="Timeout for one Tesseract page OCR call.",
+    )
+    parser.add_argument(
+        "--tesseract-max-pages",
+        type=int,
+        default=None,
+        help="Optional maximum pages to OCR per PDF; mainly for benchmark/smoke runs.",
+    )
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
 
@@ -164,8 +260,11 @@ def main(argv: list[str] | None = None) -> int:
     base_out = args.out_dir or (repo_root / "data" / "laws" / "preprocessed")
     if args.pilot:
         base_out = base_out / "_pilot"
-    runs_dir = repo_root / "data" / "laws" / "preprocessed" / "_runs"
+    runs_dir = args.runs_dir or (repo_root / "data" / "laws" / "preprocessed" / "_runs")
+    if not runs_dir.is_absolute():
+        runs_dir = (repo_root / runs_dir).resolve()
     runs_dir.mkdir(parents=True, exist_ok=True)
+    mineru_work_dir = args.mineru_work_dir or (runs_dir / "mineru_raw")
 
     stats = RunStats()
     entries: list[ManifestEntry] = []
@@ -232,6 +331,12 @@ def main(argv: list[str] | None = None) -> int:
             entry=entry,
             out_md=rel,
             dry_run=bool(args.dry_run),
+            ocr_backend=args.ocr_backend,
+            mineru_command=args.mineru_command,
+            mineru_work_dir=mineru_work_dir,
+            mineru_timeout_seconds=args.mineru_timeout_seconds,
+            tesseract_timeout_seconds=args.tesseract_timeout_seconds,
+            tesseract_max_pages=args.tesseract_max_pages,
         )
         stats.files.append(rec)
 
@@ -240,7 +345,61 @@ def main(argv: list[str] | None = None) -> int:
         json.dumps({"started": stats.started, "files": stats.files}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    route_report_path = runs_dir / "ocr_route_report.json"
+    route_records = [
+        {
+            "source_pdf": row.get("source_pdf"),
+            "doc_id": row.get("doc_id"),
+            "status": row.get("status"),
+            "selected_backend": row.get("extract_method"),
+            "quality": row.get("extract_quality") or {},
+            "raw_path": row.get("extract_raw_path"),
+            "warnings": row.get("warnings") or [],
+        }
+        for row in stats.files
+        if row.get("extract_method")
+    ]
+    route_report_path.write_text(
+        json.dumps(
+            {
+                "schema_version": "ocr-route-report-v1",
+                "started": stats.started,
+                "requested_backend": args.ocr_backend,
+                "mineru_work_dir": str(mineru_work_dir),
+                "mineru_timeout_seconds": args.mineru_timeout_seconds,
+                "tesseract_timeout_seconds": args.tesseract_timeout_seconds,
+                "tesseract_max_pages": args.tesseract_max_pages,
+                "files": route_records,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    ocr_issues = [
+        issue
+        for row in stats.files
+        for issue in (row.get("ocr_issues") or [])
+        if isinstance(issue, dict)
+    ]
+    quality_report_path = runs_dir / "ocr_quality_report.json"
+    quality_report_path.write_text(
+        json.dumps(
+            {
+                "schema_version": "ocr-quality-report-v1",
+                "started": stats.started,
+                "issues": ocr_issues,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    quality_report_md_path = runs_dir / "ocr_quality_report.md"
+    quality_report_md_path.write_text(write_ocr_quality_markdown(ocr_issues), encoding="utf-8")
     log.info("Wrote stats %s", stats_path)
+    log.info("Wrote OCR route report %s", route_report_path)
+    log.info("Wrote OCR quality report %s", quality_report_path)
     return 0
 
 

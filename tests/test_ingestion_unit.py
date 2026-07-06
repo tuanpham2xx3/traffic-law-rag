@@ -3,6 +3,7 @@
 from traffic_corpus.ingestion.bbox import point_inside_bbox, word_center_inside_any_table
 from traffic_corpus.ingestion.clean import clean_text, format_headings, merge_lines
 from traffic_corpus.ingestion.extract import escape_md_cell, table_to_markdown
+from traffic_corpus.ingestion.safe_ocr_fixer import apply_safe_ocr_fixes
 from traffic_corpus.ingestion.tables import (
     flatten_hierarchical_header,
     is_likely_real_table,
@@ -56,10 +57,36 @@ def test_format_headings_dieu():
     assert "## " + _DIEU_1 in out
 
 
+def test_format_headings_accepts_mineru_diu_variant():
+    text = "\u0110iu 6. X\u1eed ph\u1ea1t\nN\u1ed9i dung."
+    out = format_headings(text)
+    assert "## \u0110iu 6. X\u1eed ph\u1ea1t" in out
+
+
 def test_clean_text_nfc_and_dots():
     raw = "Tieu de\n.........\nNoi dung"
     out = clean_text(raw)
     assert "[C\u1ea7n \u0111i\u1ec1n th\xf4ng tin]" in out
+
+
+def test_apply_safe_ocr_fixes_corrects_high_confidence_legal_terms():
+    raw = (
+        "\u0110i\u00eau 1. S\u1eeda \u0111\u1ed7i, b\u00f4 sung h\u00f4 s\u01a1\n"
+        "A) Ch\u1ee7 xe n\u1ed9p gi\u00e2y khai, bi\u00ean s\u1ed1 xe.\n"
+        "\u0111i\u00eam b kho\u1ea3n 1 do c\u01a1 quan c\u00f3 th\u00e2m quy\u1ec1n."
+    )
+    fixed, audit = apply_safe_ocr_fixes(raw)
+    assert "\u0110i\u1ec1u 1. S\u1eeda \u0111\u1ed5i, b\u1ed5 sung h\u1ed3 s\u01a1" in fixed
+    assert "a) Ch\u1ee7 xe n\u1ed9p gi\u1ea5y khai, bi\u1ec3n s\u1ed1 xe." in fixed
+    assert "\u0111i\u1ec3m b kho\u1ea3n 1 do c\u01a1 quan c\u00f3 th\u1ea9m quy\u1ec1n" in fixed
+    assert sum(item.count for item in audit) >= 7
+
+
+def test_apply_safe_ocr_fixes_leaves_ambiguous_numbers_for_review():
+    raw = "kho\u1ea3n \u00a7 \u0110i\u1ec1u 7\n\u0110i\u1ec1u \u00a7. N\u1ed9i dung"
+    fixed, audit = apply_safe_ocr_fixes(raw)
+    assert fixed == raw
+    assert audit == []
 
 
 def test_flatten_hierarchical_header_merges_two_rows():

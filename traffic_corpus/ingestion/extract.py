@@ -3,15 +3,20 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 from typing import Any
 
 from traffic_corpus.ingestion.bbox import get_table_bboxes, word_center_inside_any_table
+from traffic_corpus.ingestion.quality import evaluate_text_layer_quality, is_text_layer_good, text_layer_route_reasons
+from traffic_corpus.ingestion.render import document_to_markdown
+from traffic_corpus.ingestion.schema import ExtractBlock, ExtractedDocument
 from traffic_corpus.ingestion.tables import (
     RE_TABLE_CAPTION,
     flatten_hierarchical_header,
     is_likely_real_table,
     table_to_facts,
 )
+from traffic_corpus.ingestion.vietnamese_ocr_checker import find_ocr_issues
 
 # Stricter table detection: require ruling lines, ignore tiny spurious edges.
 # Empirically reduces false-positive tables (e.g. plain paragraphs detected as
@@ -242,14 +247,145 @@ def extract_page_markdown(page: Any, out_warnings: list[str] | None = None) -> s
     return "\n".join(parts).strip()
 
 
-def pdf_to_raw_markdown(pdf_path: str) -> tuple[str, int, list[str]]:
-    """Full document: pages separated by form feed marker (stripped later)."""
+def pdf_to_raw_markdown(
+    pdf_path: str,
+    *,
+    backend: str = "auto",
+    mineru_command: str | None = None,
+    mineru_work_dir: str | Path | None = None,
+    mineru_timeout_seconds: int = 300,
+    tesseract_timeout_seconds: int = 30,
+    tesseract_max_pages: int | None = None,
+) -> tuple[str, int, list[str]]:
+    """Full document text using the legacy tuple contract."""
+    doc = extract_document(
+        pdf_path,
+        backend=backend,
+        mineru_command=mineru_command,
+        mineru_work_dir=mineru_work_dir,
+        mineru_timeout_seconds=mineru_timeout_seconds,
+        tesseract_timeout_seconds=tesseract_timeout_seconds,
+        tesseract_max_pages=tesseract_max_pages,
+    )
+    return (
+        document_to_markdown(doc, include_page_markers=False),
+        int(doc.quality.get("page_count") or _max_page(doc)),
+        list(doc.warnings),
+    )
+
+
+def extract_document(
+    pdf_path: str | Path,
+    *,
+    backend: str = "auto",
+    mineru_command: str | None = None,
+    mineru_work_dir: str | Path | None = None,
+    mineru_timeout_seconds: int = 300,
+    tesseract_timeout_seconds: int = 30,
+    tesseract_max_pages: int | None = None,
+) -> ExtractedDocument:
+    """Extract a PDF with backend routing while keeping Markdown as output."""
+    backend = backend.lower()
+    if backend == "pdfplumber":
+        return extract_with_pdfplumber(pdf_path)
+    if backend == "tesseract":
+        from traffic_corpus.ingestion.ocr import extract_with_tesseract
+
+        doc = extract_with_tesseract(
+            str(pdf_path),
+            timeout_seconds=tesseract_timeout_seconds,
+            max_pages=tesseract_max_pages,
+        )
+        doc.quality = evaluate_text_layer_quality(doc)
+        return doc
+    if backend == "mineru":
+        return extract_with_mineru(
+            pdf_path,
+            command=mineru_command,
+            work_dir=mineru_work_dir,
+            timeout_seconds=mineru_timeout_seconds,
+        )
+    if backend != "auto":
+        raise ValueError(f"unsupported OCR backend: {backend!r}")
+
+    pdf_doc = extract_with_pdfplumber(pdf_path)
+    if is_text_layer_good(pdf_doc):
+        return pdf_doc
+
+    route_reasons = text_layer_route_reasons(pdf_doc.quality)
+    try:
+        mineru_doc = extract_with_mineru(
+            pdf_path,
+            command=mineru_command,
+            work_dir=mineru_work_dir,
+            timeout_seconds=mineru_timeout_seconds,
+        )
+        mineru_doc.warnings.insert(0, "mineru_fallback_used")
+        mineru_doc.warnings.extend(f"pdfplumber_route:{reason}" for reason in route_reasons)
+    except Exception as e:
+        from traffic_corpus.ingestion.ocr import extract_with_tesseract
+
+        ocr_doc = extract_with_tesseract(
+            str(pdf_path),
+            timeout_seconds=tesseract_timeout_seconds,
+            max_pages=tesseract_max_pages,
+        )
+        ocr_doc.warnings.insert(0, "ocr_fallback_used")
+        ocr_doc.warnings.append(f"mineru_fallback_error:{type(e).__name__}")
+        ocr_doc.warnings.extend(f"pdfplumber_route:{reason}" for reason in route_reasons)
+        ocr_doc.quality = evaluate_text_layer_quality(ocr_doc)
+        ocr_doc.quality["page_count"] = pdf_doc.quality.get("page_count") or _max_page(pdf_doc)
+        return ocr_doc
+
+    from traffic_corpus.ingestion.ocr import extract_with_tesseract
+
+    ocr_doc = extract_with_tesseract(
+        str(pdf_path),
+        timeout_seconds=tesseract_timeout_seconds,
+        max_pages=tesseract_max_pages,
+    )
+    ocr_doc.warnings.insert(0, "ocr_candidate_used_for_quality_compare")
+    ocr_doc.warnings.extend(f"pdfplumber_route:{reason}" for reason in route_reasons)
+    ocr_doc.quality = evaluate_text_layer_quality(ocr_doc)
+    ocr_doc.quality["page_count"] = pdf_doc.quality.get("page_count") or _max_page(pdf_doc)
+
+    mineru_score = _ocr_quality_penalty(mineru_doc)
+    tesseract_score = _ocr_quality_penalty(ocr_doc)
+    if tesseract_score < mineru_score:
+        ocr_doc.warnings.append(f"ocr_quality_selected:tesseract<{mineru_score}:{tesseract_score}")
+        return ocr_doc
+    mineru_doc.warnings.append(f"ocr_quality_selected:mineru<={mineru_score}:{tesseract_score}")
+    return mineru_doc
+
+
+def _ocr_quality_penalty(doc: ExtractedDocument) -> int:
+    text = doc.markdown or "\n".join(block.text or "" for block in doc.blocks)
+    metrics = doc.quality or evaluate_text_layer_quality(doc)
+    chars_total = int(metrics.get("chars_total") or len(text or ""))
+    article_heading_count = int(metrics.get("article_heading_count") or 0)
+    bad_char_count = int(metrics.get("bad_char_count") or 0)
+    mojibake_count = int(metrics.get("mojibake_count") or 0)
+    issues = find_ocr_issues(
+        text,
+        source_file=doc.source_file,
+        doc_id="",
+        extract_method=doc.method,
+    )
+    issue_penalty = sum(25 if issue.get("severity") == "error" else 3 for issue in issues)
+    structure_penalty = 500 if chars_total > 5000 and article_heading_count == 0 else 0
+    short_text_penalty = max(0, 3000 - chars_total) // 10
+    bad_char_penalty = (bad_char_count * 25) + (mojibake_count * 5)
+    return issue_penalty + structure_penalty + short_text_penalty + bad_char_penalty
+
+
+def extract_with_pdfplumber(pdf_path: str | Path) -> ExtractedDocument:
+    """Extract PDF text/tables with pdfplumber and normalized metadata."""
     import pdfplumber
 
     warnings: list[str] = []
-    chunks: list[str] = []
+    blocks: list[ExtractBlock] = []
     n_pages = 0
-    with pdfplumber.open(pdf_path) as pdf:
+    with pdfplumber.open(str(pdf_path)) as pdf:
         n_pages = len(pdf.pages)
         for i, page in enumerate(pdf.pages):
             page_warnings: list[str] = []
@@ -260,21 +396,45 @@ def pdf_to_raw_markdown(pdf_path: str) -> tuple[str, int, list[str]]:
                 body = ""
             for w in page_warnings:
                 warnings.append(f"page_{i+1}:{w}")
-            chunks.append(body)
-    merged = "\n\n".join(c for c in chunks if c)
-    if not merged.strip():
-        # Some legal PDFs are scanned images with no text layer. pdfplumber
-        # yields no words/text in that case, so we fall back to OCR.
-        try:
-            from traffic_corpus.ingestion.ocr import ocr_pdf_to_text
+            blocks.append(
+                ExtractBlock(
+                    text=body,
+                    page=i + 1,
+                    method="pdfplumber",
+                    block_type="page",
+                )
+            )
+    merged = "\n\n".join(block.text for block in blocks if block.text.strip()).strip()
+    doc = ExtractedDocument(
+        source_file=str(pdf_path),
+        method="pdfplumber",
+        blocks=blocks,
+        markdown=merged,
+        warnings=warnings,
+        quality={"page_count": n_pages},
+    )
+    doc.quality.update(evaluate_text_layer_quality(doc))
+    doc.quality["page_count"] = n_pages
+    return doc
 
-            ocr_res = ocr_pdf_to_text(pdf_path)
-            if ocr_res.text.strip():
-                warnings.append("ocr_fallback_used")
-                warnings.extend(ocr_res.warnings)
-                return ocr_res.text, n_pages, warnings
-            warnings.append("ocr_fallback_failed")
-            warnings.extend(ocr_res.warnings)
-        except Exception as e:
-            warnings.append(f"ocr_fallback_error:{type(e).__name__}")
-    return merged, n_pages, warnings
+
+def extract_with_mineru(
+    pdf_path: str | Path,
+    *,
+    command: str | None = None,
+    work_dir: str | Path | None = None,
+    timeout_seconds: int = 300,
+) -> ExtractedDocument:
+    """Run the optional MinerU subprocess adapter."""
+    from traffic_corpus.ingestion.mineru import extract_with_mineru_subprocess
+
+    return extract_with_mineru_subprocess(
+        pdf_path,
+        command=command,
+        work_dir=work_dir,
+        timeout_seconds=timeout_seconds,
+    )
+
+
+def _max_page(doc: ExtractedDocument) -> int:
+    return max((block.page for block in doc.blocks), default=0)

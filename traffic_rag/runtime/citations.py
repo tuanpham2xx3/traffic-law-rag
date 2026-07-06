@@ -17,6 +17,10 @@ _LOCAL_PATH_RE = re.compile(
     r"(?:[A-Za-z]:\\|\\\\[^\\\s]+\\|/(?:home|root|mnt)/|data/laws/)",
     re.IGNORECASE,
 )
+_GENERIC_ENGLISH_TITLE_RE = re.compile(
+    r"^(?:Decree|Law|Circular|Resolution|Decision)\b.*\b(?:traffic|administrative|sanctions|road|circular|law)\b",
+    re.IGNORECASE,
+)
 
 
 class CitationResolutionError(RuntimeError):
@@ -37,6 +41,8 @@ class CitationDetail:
     article_path: dict[str, Any]
     heading_chain: list[str]
     text: str
+    page_start: int | None
+    page_end: int | None
     effective_date: str | None
     effective_date_verified: bool
     content_hash: str
@@ -54,6 +60,8 @@ class CitationDetail:
             "article_path": self.article_path,
             "heading_chain": self.heading_chain,
             "text": self.text,
+            "page_start": self.page_start,
+            "page_end": self.page_end,
             "effective_date": self.effective_date,
             "effective_date_verified": self.effective_date_verified,
             "content_hash": self.content_hash,
@@ -172,12 +180,14 @@ def _detail_from_chunk(
     detail = CitationDetail(
         id=citation_id,
         doc_id=_safe_text(chunk.get("doc_id") or ""),
-        title=_safe_text(chunk.get("title") or ""),
+        title=_public_title(chunk),
         official_symbol=_safe_text(chunk.get("official_symbol") or ""),
         provision=_provision_label(article_path, heading_chain, fallback=citation_id),
         article_path=article_path,
         heading_chain=heading_chain,
         text=text,
+        page_start=_optional_int(chunk.get("page_start")),
+        page_end=_optional_int(chunk.get("page_end")),
         effective_date=_optional_text(effective_date),
         effective_date_verified=effective_date_verified,
         content_hash=_safe_text(chunk.get("content_hash") or ""),
@@ -212,6 +222,13 @@ def _safe_dict(value: Any) -> dict[str, Any]:
     }
 
 
+def _public_title(chunk: dict[str, Any]) -> str:
+    title = _safe_text(chunk.get("title") or "")
+    if title and not _GENERIC_ENGLISH_TITLE_RE.search(title):
+        return title
+    return _safe_text(chunk.get("doc_id") or chunk.get("official_symbol") or title)
+
+
 def _safe_string_list(value: Any) -> list[str]:
     if not isinstance(value, list):
         return []
@@ -226,6 +243,15 @@ def _safe_text(value: Any) -> str:
 def _optional_text(value: Any) -> str | None:
     text = _safe_text(value) if value is not None else ""
     return text or None
+
+
+def _optional_int(value: Any) -> int | None:
+    if value is None or value == "":
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
 
 
 def _provision_label(article_path: dict[str, Any], heading_chain: list[str], *, fallback: str) -> str:
