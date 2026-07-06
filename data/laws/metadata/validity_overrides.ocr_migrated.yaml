@@ -359,12 +359,32 @@ chunks:
     - ND-168-2024::dieu_53::khoan_2::0982
   ND-168-2024::dieu_32::khoan_1::diem_b::0583:
     effective_date: null
-    effective_date_verified: false
+    effective_date_verified: true
     status_hint: conditional_effective_date
     source_chunk_ids:
     - ND-168-2024::dieu_53::khoan_2::0982
     official_source_refs:
     - https://vanban.chinhphu.vn/?docid=212167&pageid=27160
+    - https://vanban.chinhphu.vn/?classid=1&docid=217560&orggroupid=3&pageid=27160
+    - https://vanban.chinhphu.vn/?classid=1&docid=218635&pageid=27160&typegroupid=6
+    conditional_validity:
+      special_case: true
+      condition: Áp dụng theo lộ trình kiểm định khí thải xe mô tô, xe gắn máy; không
+        có một ngày hiệu lực toàn quốc duy nhất.
+      legal_basis:
+      - doc_id: QD-13-2026-QD-TTG
+        effective_date: '2026-05-16'
+        official_source_ref: https://vanban.chinhphu.vn/?classid=1&docid=217560&orggroupid=3&pageid=27160
+      - doc_id: TT-30-2026-TT-BXD
+        effective_date: '2026-07-01'
+        official_source_ref: https://vanban.chinhphu.vn/?classid=1&docid=218635&pageid=27160&typegroupid=6
+      schedule:
+      - applies_to: Hà Nội và Thành phố Hồ Chí Minh
+        effective_date: '2027-07-01'
+      - applies_to: Các thành phố trực thuộc Trung ương khác
+        effective_date: '2028-07-01'
+      - applies_to: Các tỉnh, thành phố còn lại
+        effective_date: '2030-07-01'
     validity_note: Điểm b khoản 1 Điều 32 có hiệu lực theo quy định của pháp luật
       bảo vệ môi trường về kiểm định khí thải xe mô tô, xe gắn máy.
     related_chunk_ids:

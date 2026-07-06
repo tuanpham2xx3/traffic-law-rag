@@ -26,7 +26,8 @@ LIST_FIELDS = {
 }
 BOOLEAN_FIELDS = {"effective_date_verified"}
 SCALAR_FIELDS = {"validity_note", "status_hint"}
-VALIDITY_FIELDS = DATE_FIELDS | LIST_FIELDS | BOOLEAN_FIELDS | SCALAR_FIELDS
+STRUCTURED_FIELDS = {"conditional_validity"}
+VALIDITY_FIELDS = DATE_FIELDS | LIST_FIELDS | BOOLEAN_FIELDS | SCALAR_FIELDS | STRUCTURED_FIELDS
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ALLOWED_STATUS_HINTS = {
     "action_required_when_expired",
@@ -93,11 +94,38 @@ def validate_validity_metadata(metadata: dict[str, Any]) -> None:
             for field in BOOLEAN_FIELDS:
                 if field in value and not isinstance(value[field], bool):
                     raise ValueError(f"{scope}.{key}.{field} must be a boolean")
+            conditional = value.get("conditional_validity")
+            if conditional is not None:
+                if not isinstance(conditional, dict):
+                    raise ValueError(f"{scope}.{key}.conditional_validity must be a mapping")
+                if not conditional.get("condition"):
+                    raise ValueError(f"{scope}.{key}.conditional_validity requires condition")
+                schedule = conditional.get("schedule")
+                if schedule is not None:
+                    if not isinstance(schedule, list):
+                        raise ValueError(f"{scope}.{key}.conditional_validity.schedule must be a list")
+                    for index, item in enumerate(schedule):
+                        if not isinstance(item, dict):
+                            raise ValueError(f"{scope}.{key}.conditional_validity.schedule[{index}] must be a mapping")
+                        if not item.get("applies_to"):
+                            raise ValueError(f"{scope}.{key}.conditional_validity.schedule[{index}] requires applies_to")
+                        raw_date = str(item.get("effective_date") or "")
+                        if not DATE_RE.match(raw_date):
+                            raise ValueError(
+                                f"{scope}.{key}.conditional_validity.schedule[{index}].effective_date must be YYYY-MM-DD"
+                            )
+                        try:
+                            date.fromisoformat(raw_date)
+                        except ValueError as exc:
+                            raise ValueError(
+                                f"{scope}.{key}.conditional_validity.schedule[{index}].effective_date must be a real ISO date"
+                            ) from exc
             status_hint = value.get("status_hint")
             if status_hint is not None and status_hint not in ALLOWED_STATUS_HINTS:
                 raise ValueError(f"{scope}.{key}.status_hint is not supported: {status_hint}")
             if value.get("effective_date_verified") is True:
-                if not value.get("effective_date"):
+                verified_conditional = status_hint == "conditional_effective_date" and bool(conditional)
+                if not value.get("effective_date") and not verified_conditional:
                     raise ValueError(f"{scope}.{key} marks a missing effective_date as verified")
                 if not value.get("source_chunk_ids"):
                     raise ValueError(f"{scope}.{key} verified date requires source_chunk_ids")
@@ -174,7 +202,7 @@ def apply_validity_metadata(
             continue
         row = dict(chunk)
         row["validity"] = merged
-        for field in DATE_FIELDS | BOOLEAN_FIELDS | SCALAR_FIELDS:
+        for field in DATE_FIELDS | BOOLEAN_FIELDS | SCALAR_FIELDS | STRUCTURED_FIELDS:
             if field in merged:
                 row[field] = copy.deepcopy(merged[field])
         related = merged.get("related_chunk_ids") or []
@@ -233,6 +261,13 @@ def validity_to_text(validity: dict[str, Any]) -> str:
     for field in ("status_hint", "validity_note"):
         if validity.get(field):
             parts.append(str(validity[field]))
+    conditional = validity.get("conditional_validity")
+    if isinstance(conditional, dict):
+        if conditional.get("condition"):
+            parts.append(f"conditional_validity {conditional['condition']}")
+        for item in conditional.get("schedule") or []:
+            if isinstance(item, dict) and item.get("applies_to") and item.get("effective_date"):
+                parts.append(f"{item['applies_to']} effective_date {item['effective_date']}")
     return "; ".join(parts)
 
 

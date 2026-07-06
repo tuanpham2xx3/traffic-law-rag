@@ -778,8 +778,8 @@ Ket qua run 2026-07-06:
   - `ND-238-2026::dieu_7::khoan_1::diem_d::0017` -> `ND-238-2026::dieu_7::khoan_1::diem_dd::0017` cho noi dung diem n khoan 5 Dieu 20, hieu luc 01/01/2029.
   - `ND-238-2026::dieu_9::khoan_1::0032` -> `ND-238-2026::dieu_9::khoan_1::diem_l::0031` cho diem l khoan 7 Dieu 26, hieu luc 01/01/2029.
 - `reference_issues: 0`, `validate_validity_references: pass`.
-- Build OCR validity chunks thanh cong vao `data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/`: 4822 chunks, 4822 unique IDs, 4821 verified chunks, 1 unverified chunk.
-- Unverified chunk con lai la `ND-168-2024::dieu_32::khoan_1::diem_b::0583`: da tach rieng khoi diem a, giu `conditional_effective_date` vi ND-168 quy dinh hieu luc theo phap luat bao ve moi truong ve kiem dinh khi thai xe mo to, xe gan may.
+- Build OCR validity chunks thanh cong vao `data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/`: 4822 chunks, 4822 unique IDs, 4822 verified chunks, 0 unverified chunks.
+- Truong hop dac biet `ND-168-2024::dieu_32::khoan_1::diem_b::0583` la `verified conditional`: `effective_date: null`, `effective_date_verified: true`, `status_hint: conditional_effective_date`, co `conditional_validity.special_case: true` va lich rieng theo QD-13-2026-QD-TTG/TT-30-2026-TT-BXD.
 - Test: `py -3 -m pytest tests/test_validity_metadata.py tests/test_validity_migration.py tests/test_ocr_pipeline_unit.py tests/test_ingestion_unit.py -q` -> pass.
 
 Luu y phap ly/RAG:

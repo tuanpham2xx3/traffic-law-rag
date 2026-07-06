@@ -123,6 +123,40 @@ def test_unknown_date_is_materialized_as_explicit_null():
     assert row["validity"]["effective_date"] is None
 
 
+def test_verified_conditional_effective_date_requires_structured_schedule():
+    metadata = {
+        "documents": {"DOC": {"effective_date": "2025-01-01", "effective_date_verified": True, "source_chunk_ids": ["DOC::source"], "official_source_refs": ["https://example.invalid/doc"]}},
+        "chunks": {
+            "DOC::dieu_1::0001": {
+                "effective_date": None,
+                "effective_date_verified": True,
+                "status_hint": "conditional_effective_date",
+                "source_chunk_ids": ["DOC::source"],
+                "official_source_refs": ["https://example.invalid/doc", "https://example.invalid/schedule"],
+                "validity_note": "Special conditional schedule.",
+                "conditional_validity": {
+                    "special_case": True,
+                    "condition": "Applies by locality schedule.",
+                    "schedule": [
+                        {"applies_to": "City A", "effective_date": "2027-07-01"},
+                    ],
+                },
+            }
+        },
+    }
+
+    rows = [
+        {"chunk_id": "DOC::source", "doc_id": "DOC", "content_hash": "sha256:source"},
+        {"chunk_id": "DOC::dieu_1::0001", "doc_id": "DOC", "content_hash": "sha256:abc"},
+    ]
+    enriched = apply_validity_metadata(rows, metadata, validate_references=True)
+    target = [row for row in enriched if row["chunk_id"] == "DOC::dieu_1::0001"][0]
+    assert target["effective_date"] is None
+    assert target["effective_date_verified"] is True
+    assert target["conditional_validity"]["schedule"][0]["effective_date"] == "2027-07-01"
+    assert "City A effective_date 2027-07-01" in target["enriched_text"]
+
+
 def test_most_specific_provision_override_wins():
     metadata = {
         "documents": {"DOC": {"effective_date": "2025-01-01", "effective_date_verified": False}},
