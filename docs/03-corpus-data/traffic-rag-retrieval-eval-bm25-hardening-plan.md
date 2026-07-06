@@ -1807,3 +1807,134 @@ Stop and rollback if any of these appear:
 - rollback rehearsal or kill switch fails.
 
 Next valid decision after controlled canary evidence is a separate default-promotion review. Default promotion must not be inferred from Phase 17.
+
+## Phase 18 - Controlled Canary Observation
+
+Phase 18 goal:
+
+```text
+Observe a bounded 5 percent canary for bm25_validity_location_locked_candidate.
+Require real candidate-served evidence before declaring observation pass.
+Keep bm25_safe_router as production default and rollback.
+Do not promote default.
+```
+
+### Defender vs Critic Resolution
+
+Defender position:
+
+- Implement Phase 18 as a separate observation gate and artifact set.
+- Reuse Phase 17 readiness evidence, canary assignment, rollback rehearsal, and redaction scanning.
+- Validate target percent, distribution, latency, safety counts, source verification, rollback, and artifact hygiene.
+- Never emit a promotion/default decision from the observation gate.
+
+Critic position:
+
+- Phase 17 `ready_for_controlled_canary` is not live traffic evidence.
+- Current `candidate_vs_control.jsonl` is shadow/offline comparison; it must not be counted as candidate-served production traffic.
+- A 5 percent observation must require enough candidate-served requests, not only total eligible requests.
+- Missing live rollback event evidence must not pass.
+- Redaction must catch camelCase raw/provider payload fields, not only snake_case fields.
+
+Resolution:
+
+```text
+Implement Phase 18 gate now.
+Default repo artifact may be replay-controlled/incomplete.
+Only sanitized live observation rows plus live rollback evidence may produce phase18 pass.
+```
+
+### Implemented Gate
+
+```text
+traffic_eval/gates/bm25_location_locked_canary_observation_gate.py
+tests/test_bm25_location_locked_canary_observation_gate.py
+```
+
+Default output:
+
+```text
+data/laws/eval/bm25_location_locked_canary_observation/
+  report.json
+  observation_metrics.json
+  canary_observation_summary.md
+  candidate_vs_control_live.jsonl
+  regressions.jsonl
+  latency_live.json
+  answer_hygiene_live.json
+  rollback_verification.json
+  redaction_scan.json
+```
+
+### Current Phase 18 Result
+
+Current command:
+
+```text
+python -m traffic_eval.gates.bm25_location_locked_canary_observation_gate --out-dir data/laws/eval/bm25_location_locked_canary_observation
+```
+
+Current decision:
+
+```text
+phase18_location_locked_canary_observation_incomplete
+```
+
+Reason:
+
+```text
+observation_mode=replay_controlled
+live_canary_started=False
+default_promotion_evidence=False
+```
+
+Incomplete checks:
+
+```text
+live_observation_log_present=False
+live_rollback_log_present=False
+live_rollback_log_pass=False
+minimum_candidate_eligible_requests_met=False
+observation_window_complete=False
+```
+
+Replay-controlled metrics:
+
+```text
+eligible requests: 222
+candidate-assigned replay rows: 9
+control-assigned replay rows: 213
+actual candidate fraction: 4.054054054054054 percent
+candidate families: exact_citation_lookup, natural_scenario_lookup, validity_lookup
+wrong top-1 exact: 0
+pass-to-fail: 0
+validity regressions: 0
+source verification: 1.0
+paired p95 ratio: 1.2263147385690194
+paired p99 ratio: 1.3495199971340073
+redaction scan: pass
+```
+
+These replay metrics are useful as a dry-run sanity check, but they are not sufficient to mark Phase 18 passed.
+
+### Pass Requirements
+
+Phase 18 pass requires sanitized live observation input with:
+
+- `served_variant=candidate` rows actually served by `bm25_validity_location_locked_candidate`.
+- `served_variant=control` rows served by `bm25_safe_router`.
+- at least `100` eligible candidate-served requests.
+- at least `100` eligible control-served requests.
+- at least `30` observation minutes.
+- live rollback evidence showing kill switch and candidate-disabled paths return to `bm25_safe_router`.
+- no raw query, prompt, answer text, provider payload, messages, secret, or trace leak in artifacts.
+- wrong top-1 exact `0`.
+- pass-to-fail `0`.
+- validity regressions `0`.
+- source verification pass rate `1.0`.
+- safety counts `0`.
+- p95/p99 latency ratios within approved budgets.
+
+### Next Decision
+
+The next valid action is to collect a sanitized live 5 percent canary observation log plus live rollback event log, then rerun the Phase 18 gate. Until that exists, the correct state is incomplete, not pass and not default promotion.
