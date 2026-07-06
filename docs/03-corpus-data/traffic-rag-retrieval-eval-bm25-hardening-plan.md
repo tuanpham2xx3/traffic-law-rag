@@ -2230,6 +2230,69 @@ Candidate/control/rollback variants are fixed and validated.
 Production default remains bm25_safe_router.
 ```
 
+### Consolidated Operational Rollup
+
+The detailed Phase 16/18/19/20/21 artifacts remain the audit trail. The rollup below is only the operator dashboard for the same evidence chain; it must not weaken any gate or rename a schema-valid artifact as live proof.
+
+```text
+Phase A: BM25 Candidate Hardening - DONE
+Phase B: Canary Safety Gate - DONE
+Phase C: Runtime Live Capture Instrumentation - DONE
+Phase D: Live Evidence Capture - WAITING_FOR_LIVE_LOGS
+Phase E: Controlled Canary Observation - NOT_STARTED
+Phase F: Default Promotion Decision - BLOCKED
+```
+
+Phase A includes corpus/BM25 hardening, answer hygiene, location lock, direct location index, validity improvement, shadow gate, and ablation.
+
+Frozen metrics:
+
+```text
+Overall R@10: 0.829 -> 0.973
+Exact citation R@10: 1.000
+Validity R@10: 0.971
+Wrong top-1 exact: 0
+Pass-to-fail: 0
+Validity regressions: 0
+```
+
+Phase B includes canary-only owner approval, rollback rehearsal, redaction scan, schema validation, fake-live/replay relabeling prevention, and router access log requirements. It means ready for a controlled canary window, not observed live evidence.
+
+Phase C is implemented by commit `2d61604 Add BM25 live canary runtime capture`. It includes opt-in 5 percent assignment, fail-closed runtime config, sanitized observation capture, router access capture after `ProductionRuntime.answer()`, query/chunk hashing, and fingerprint validation.
+
+Verification for Phase C:
+
+```text
+py_compile: pass
+targeted runtime/gate tests: 25 passed
+quick final canary/gate tests: 11 passed
+graphify update: completed
+full pytest: 729 passed, 4 failed outside Phase C scope due existing dirty changes
+```
+
+The 4 full-suite failures are not Phase C blockers if they remain confirmed outside scope, but they must be fixed or explicitly isolated before any default-promotion decision.
+
+Phase D is the only next active phase. It must capture real serving evidence for the narrow approved scope:
+
+```text
+exact citation queries
+validity/effectivity queries
+legal citation queries with document/article/clause/point signals
+```
+
+Phase E starts only after Phase D passes. If the live window passes, keep 5 percent for another observation window or request owner review for 10/25 percent expansion. If it fails, disable canary, keep/rollback to `bm25_safe_router`, and triage regressions/logs.
+
+Phase F is blocked. Default promotion requires Phase D observed/pass, Phase E stability, rollback verification, a clean or formally isolated test suite, and a separate owner approval explicitly naming default promotion.
+
+Evidence wording guard:
+
+```text
+Do not write: "the gate fully prevents fake-live."
+Write: "the gate blocks replay/schema-only relabeling when router access evidence is truly independent."
+```
+
+`live_sanitized`, `runtime_answer_observed=true`, and `source_verification_passed=true` are contract fields. They do not by themselves prove live provenance. Live proof still depends on request lifecycle evidence from the serving path, the same observation window, matching router/access rows, and rollback evidence.
+
 ### Required Live Inputs
 
 Phase 21 must produce three real files from the same observation window:
