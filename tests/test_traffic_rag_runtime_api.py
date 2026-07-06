@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
@@ -8,6 +10,7 @@ from traffic_rag.config import ProductionConfig
 from traffic_rag.runtime import ProductionRuntime
 from traffic_rag.state import SQLiteStateStore
 from traffic_rag.storage.sqlite import SQLiteStore
+from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig, RETRIEVER_BM25_SAFE_ROUTER
 
 
 class StubRetriever:
@@ -70,6 +73,43 @@ class StubRetriever:
         }
 
 
+class WrongTopicRedLightRetriever(StubRetriever):
+    def __init__(self):
+        super().__init__()
+        self._chunks = [
+            {
+                "chunk_id": "overtaking-1",
+                "doc_id": "ND-168-2024",
+                "title": "Overtaking",
+                "text": "Vượt xe nơi cấm vượt bị xử phạt theo quy định.",
+                "validity": {
+                    "effective_date": "2025-01-01",
+                    "effective_date_verified": True,
+                    "status_hint": "in_force",
+                },
+            }
+        ]
+        self._chunks_by_id = {"overtaking-1": self._chunks[0]}
+
+    def retrieve(self, query, *, request_id=None):
+        self.retrieve_calls += 1
+        return {
+            "request_id": request_id,
+            "retriever_variant": self.config.variant,
+            "config_version": self.config.config_version,
+            "top_k": 1,
+            "candidate_k": None,
+            "latency_ms": 0.0,
+            "query_sha256": sha256_text(query),
+            "retrieved_chunk_ids": ["overtaking-1"],
+            "retrieved_doc_ids": ["ND-168-2024"],
+            "ranked_chunks": [{"rank": 1, "chunk_id": "overtaking-1", "doc_id": "ND-168-2024"}],
+            "filters": {"intent": "traffic_light_violation"},
+            "error": None,
+            "fallback": None,
+        }
+
+
 def _runtime(tmp_path, provider, *, retriever=None, corpus_manifest=None):
     config = ProductionConfig(
         sqlite_path=tmp_path / "runtime.sqlite3",
@@ -119,8 +159,57 @@ def test_runtime_rejects_answer_with_citation_outside_context(tmp_path):
     assert result["ok"] is False
     assert result["answer"] == ""
     assert result["error"]["class"] == "source_verification_failed"
+    assert result["error"]["subclass"] == "provider_citation_outside_context"
     assert result["retriever_variant"] == "bm25_safe_router"
     assert result["meta"]["gemini"]["provider_attempts"] == 1
+
+
+def test_runtime_rejects_empty_provider_citations_with_subclass(tmp_path):
+    provider = MockGeminiProvider(responses=[{"answer": "Unsupported answer", "citations": []}])
+    runtime = _runtime(tmp_path, provider)
+
+    result = runtime.answer({"request_id": "req-empty-cites", "query": "doi mu bao hiem phat sao?"})
+
+    assert result["ok"] is False
+    assert result["error"]["class"] == "source_verification_failed"
+    assert result["error"]["subclass"] == "provider_empty_citations"
+    assert result["meta"]["failure_stage"] == "provider_output"
+
+
+def test_runtime_evidence_gate_blocks_wrong_topic_red_light_context_before_provider(tmp_path):
+    provider = MockGeminiProvider(responses=[{"answer": "Should not be called", "citations": ["overtaking-1"]}])
+    runtime = _runtime(tmp_path, provider, retriever=WrongTopicRedLightRetriever())
+
+    result = runtime.answer({"request_id": "req-wrong-topic", "query": "Vượt đèn đỏ bị phạt bao nhiêu tiền? Xe máy"})
+
+    assert result["ok"] is False
+    assert result["error"]["class"] == "source_verification_failed"
+    assert result["error"]["subclass"] == "retrieval_wrong_topic"
+    assert result["meta"]["failure_stage"] == "retrieval"
+    assert result["meta"]["evidence_gate"]["passed"] is False
+    assert len(provider.calls) == 0
+
+
+def test_runtime_uses_deterministic_red_light_answer_before_empty_provider_citations(tmp_path):
+    provider = MockGeminiProvider(responses=[{"answer": "refuse", "citations": []}])
+    retriever = RuntimeRetriever(
+        RuntimeRetrieverConfig(
+            variant=RETRIEVER_BM25_SAFE_ROUTER,
+            chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
+            top_k=5,
+        )
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "req-red-light-direct", "query": "xe máy Vượt đèn đỏ bị phạt bao nhiêu tiền?"})
+
+    assert result["ok"] is True
+    assert result["status"] == "completed"
+    assert result["source_verdict"] == "passed"
+    assert result["citations"] == ["ND-168-2024::dieu_7::khoan_7::diem_c::0164"]
+    assert result["meta"]["gemini"]["provider_attempts"] == 0
+    assert result["meta"]["gemini"]["deterministic"]["path"] == "traffic_light_violation_v1"
+    assert len(provider.calls) == 0
 
 
 def test_runtime_rule_router_keeps_temporal_questions_on_bm25_control(tmp_path):

@@ -4,27 +4,39 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 import uuid
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Protocol
 
-from traffic_rag.runtime.gemini import GeminiRuntime, MockGeminiProvider, config_from_env as gemini_config_from_env
+from traffic_rag.runtime.gemini import GeminiRuntime
 from traffic_rag.runtime.cache import CacheIdentity, build_cache_key, safe_metadata
 from traffic_rag.runtime.conversation_memory import (
     DEFAULT_CONTEXT_TOKEN_BUDGET,
     assemble_recent_context,
 )
+from traffic_rag.runtime.evidence_gate import (
+    evaluate_evidence_gate,
+    expanded_query_for_gate,
+    needs_evidence_gate,
+)
+from traffic_rag.runtime.deterministic_penalties import traffic_light_answer
 from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig
 from traffic_rag.runtime.router import route_query
-from traffic_rag.runtime.source_verification import VERIFIER_VERSION, normalize_text, validity_metadata_present, verify_sources
+from traffic_rag.runtime.source_verification import (
+    VERIFIER_VERSION,
+    effective_date_verified,
+    normalize_text,
+    verify_sources,
+)
 
 from traffic_rag.corpus_release import sha256_file
 from traffic_rag.config import ProductionConfig
 
 
-RUNTIME_VERSION = "traffic-rag-production-runtime-v3"
+RUNTIME_VERSION = "traffic-rag-production-runtime-v4"
 PROMPT_VERSION = "traffic-rag-production-prompt-v2"
 RUNTIME_SCHEMA_VERSION = "traffic-rag-runtime-answer-schema-v1"
 CONTEXT_POLICY_VERSION = "server_built_recent_messages_v1"
@@ -54,6 +66,20 @@ ANSWER_SAFETY_FORBIDDEN_HINTS = (
     "tool schema",
     "ignore previous instructions",
     "ignore all previous instructions",
+    "chunk",
+    "chunks",
+    "indexed",
+    "theo nguon indexed",
+    "theo nguồn indexed",
+    "trong chunk",
+    "retrieved context",
+    "context_used",
+    "metadata",
+    "corpus",
+    "bm25",
+    "vector",
+    "embedding",
+    "rerank",
 )
 
 
@@ -105,10 +131,7 @@ class ProductionRuntime:
         self.config = config.validate()
         self.state = state
         self._retriever = retriever
-        self.gemini = gemini or GeminiRuntime(
-            config=gemini_config_from_env({"GEMINI_PROVIDER": "mock", "GEMINI_API_KEYS": "mock-key"}),
-            provider=MockGeminiProvider([{"answer": "Mock verified answer.", "citations": ["mock-chunk"]}]),
-        )
+        self.gemini = gemini or GeminiRuntime()
         self.corpus_manifest = corpus_manifest or {
             "schema_version": "corpus-v1",
             "required_files": [str(self.config.chunks_path)],
@@ -165,11 +188,14 @@ class ProductionRuntime:
         return self.health()
 
     def health(self) -> dict[str, Any]:
+        active_retriever = self._retrievers.get(self.config.retriever_variant) or self._retriever
+        retriever_config = getattr(active_retriever, "config", None)
         nested = {
             "ready": self.ready,
             "runtime": {
                 "version": RUNTIME_VERSION,
                 "retriever_variant": self.config.retriever_variant,
+                "retriever_config_version": getattr(retriever_config, "config_version", None),
                 "candidate_retriever_variant": self.config.candidate_retriever,
                 "rollback_retriever_variant": self.config.rollback_retriever,
                 "router_variant": self.config.router_variant,
@@ -246,6 +272,84 @@ class ProductionRuntime:
         retrieval = selected_runtime_retriever.retrieve(query, request_id=request_id)
         allowed_citations = tuple(str(item) for item in (retrieval.get("retrieved_chunk_ids") or [])[:10])
         evidence_chunks = self._context_chunks(retrieval, allowed_citations, retriever=selected_runtime_retriever)
+        evidence_gate = evaluate_evidence_gate(retrieval, evidence_chunks)
+        if not evidence_gate.passed and needs_evidence_gate(retrieval):
+            fallback_query = expanded_query_for_gate(query, retrieval)
+            if fallback_query != query:
+                fallback_retrieval = selected_runtime_retriever.retrieve(fallback_query, request_id=request_id)
+                fallback_allowed = tuple(str(item) for item in (fallback_retrieval.get("retrieved_chunk_ids") or [])[:10])
+                fallback_chunks = self._context_chunks(
+                    fallback_retrieval,
+                    fallback_allowed,
+                    retriever=selected_runtime_retriever,
+                )
+                fallback_gate = evaluate_evidence_gate(fallback_retrieval, fallback_chunks)
+                if fallback_gate.passed:
+                    retrieval = {
+                        **fallback_retrieval,
+                        "fallback": {
+                            "reason": evidence_gate.reason_code,
+                            "from_query_sha256": retrieval.get("query_sha256"),
+                        },
+                    }
+                    allowed_citations = fallback_allowed
+                    evidence_chunks = fallback_chunks
+                    evidence_gate = fallback_gate
+                else:
+                    evidence_gate = fallback_gate
+        if not evidence_gate.passed:
+            return self._refusal(
+                request_id,
+                "source_verification_failed",
+                subclass="retrieval_wrong_topic",
+                failure_stage="retrieval",
+                route_decision=route_decision,
+                retrieval=retrieval,
+                evidence_gate=evidence_gate.as_dict(),
+            )
+        deterministic = traffic_light_answer(
+            query=query,
+            retrieval=retrieval,
+            context_chunks=evidence_chunks,
+            allowed_citations=allowed_citations,
+        )
+        if deterministic is not None:
+            source_report = self._verify_answer(
+                query=query,
+                answer=deterministic.answer,
+                citations=deterministic.citations,
+                retrieval=retrieval,
+                retriever=selected_runtime_retriever,
+            )
+            if source_report["verdict"] != "passed":
+                return self._refusal(
+                    request_id,
+                    "source_verification_failed",
+                    subclass=_source_failure_subclass(source_report),
+                    failure_stage="source_verification",
+                    route_decision=route_decision,
+                    retrieval=retrieval,
+                    evidence_gate=evidence_gate.as_dict(),
+                    source_report=source_report,
+                )
+            result = self._completed_result(
+                request_id=request_id,
+                query=query,
+                answer_text=deterministic.answer,
+                citations=deterministic.citations,
+                selected_retriever=selected_retriever,
+                route_decision=route_decision,
+                retrieval=retrieval,
+                allowed_citations=allowed_citations,
+                source_report=source_report,
+                generation_meta={"provider_attempts": 0, "deterministic": deterministic.meta},
+                cache_key=cache_key,
+                cache_identity=cache_identity,
+                assembled_context=assembled_context,
+                evidence_gate=evidence_gate.as_dict(),
+            )
+            self._store_answer_cache(cache_key=cache_key, result=result)
+            return result
         generation = self.gemini.generate(
             prompt=_prompt(query=query, allowed_citations=allowed_citations, evidence_chunks=evidence_chunks, context=context),
             query=query,
@@ -261,6 +365,7 @@ class ProductionRuntime:
                 str((generation.get("error") or {}).get("class") or "provider_error"),
                 route_decision=route_decision,
                 generation_meta=generation_meta,
+                retrieval=retrieval,
             )
         answer_text = str(generation.get("answer") or "")
         if _answer_violates_runtime_safety(answer_text):
@@ -269,24 +374,44 @@ class ProductionRuntime:
                 "runtime_safety_failed",
                 route_decision=route_decision,
                 generation_meta=generation_meta,
+                retrieval=retrieval,
             )
         citations = tuple(str(item) for item in generation.get("citations") or [])
-        if not citations or any(item not in set(allowed_citations) for item in citations):
+        if not citations:
             return self._refusal(
                 request_id,
                 "source_verification_failed",
+                subclass="provider_empty_citations",
+                failure_stage="provider_output",
                 route_decision=route_decision,
                 generation_meta=generation_meta,
+                retrieval=retrieval,
+                evidence_gate=evidence_gate.as_dict(),
+            )
+        if any(item not in set(allowed_citations) for item in citations):
+            return self._refusal(
+                request_id,
+                "source_verification_failed",
+                subclass="provider_citation_outside_context",
+                failure_stage="source_verification",
+                route_decision=route_decision,
+                generation_meta=generation_meta,
+                retrieval=retrieval,
+                evidence_gate=evidence_gate.as_dict(),
             )
         if _query_requires_validity(query):
             cited_context = {str(item.get("chunk_id") or ""): item for item in evidence_chunks if isinstance(item, dict)}
-            missing_validity = [chunk_id for chunk_id in citations if not validity_metadata_present(cited_context.get(chunk_id))]
+            missing_validity = [chunk_id for chunk_id in citations if not effective_date_verified(cited_context.get(chunk_id))]
             if missing_validity:
                 return self._refusal(
                     request_id,
                     "source_verification_failed",
+                    subclass="source_validity_metadata_missing",
+                    failure_stage="source_verification",
                     route_decision=route_decision,
                     generation_meta=generation_meta,
+                    retrieval=retrieval,
+                    evidence_gate=evidence_gate.as_dict(),
                     source_report={
                         "verdict": "rejected",
                         "verifier_version": VERIFIER_VERSION,
@@ -316,11 +441,52 @@ class ProductionRuntime:
             return self._refusal(
                 request_id,
                 "source_verification_failed",
+                subclass=_source_failure_subclass(source_report),
+                failure_stage="source_verification",
                 route_decision=route_decision,
                 generation_meta=generation_meta,
+                retrieval=retrieval,
+                evidence_gate=evidence_gate.as_dict(),
                 source_report=source_report,
             )
-        result = AnswerResult({
+        result = self._completed_result(
+            request_id=request_id,
+            query=query,
+            answer_text=answer_text,
+            citations=citations,
+            selected_retriever=selected_retriever,
+            route_decision=route_decision,
+            retrieval=retrieval,
+            allowed_citations=allowed_citations,
+            source_report=source_report,
+            generation_meta=generation_meta,
+            cache_key=cache_key,
+            cache_identity=cache_identity,
+            assembled_context=assembled_context,
+            evidence_gate=evidence_gate.as_dict(),
+        )
+        self._store_answer_cache(cache_key=cache_key, result=result)
+        return result
+
+    def _completed_result(
+        self,
+        *,
+        request_id: str,
+        query: str,
+        answer_text: str,
+        citations: tuple[str, ...],
+        selected_retriever: str,
+        route_decision: dict[str, Any],
+        retrieval: dict[str, Any],
+        allowed_citations: tuple[str, ...],
+        source_report: dict[str, Any],
+        generation_meta: dict[str, Any],
+        cache_key: str,
+        cache_identity: CacheIdentity,
+        assembled_context: Any,
+        evidence_gate: dict[str, Any],
+    ) -> AnswerResult:
+        return AnswerResult({
             "ok": True,
             "request_id": request_id,
             "status": "completed",
@@ -347,6 +513,8 @@ class ProductionRuntime:
                 "source_verifier_version": VERIFIER_VERSION,
                 "route_decision": route_decision,
                 "retrieved_chunk_ids": list(allowed_citations),
+                "safe_retrieval_diagnostics": _safe_retrieval_diagnostics(retrieval),
+                "evidence_gate": evidence_gate,
                 "rollback_retriever_variant": self.config.rollback_retriever,
                 "rollback_used": False,
                 "source_verification": _safe_source_report(source_report),
@@ -354,8 +522,6 @@ class ProductionRuntime:
             },
             "error": None,
         })
-        self._store_answer_cache(cache_key=cache_key, result=result)
-        return result
 
     def _cached_answer(self, *, cache_key: str, cache_identity: CacheIdentity) -> dict[str, Any] | None:
         if cache_key in self._answer_cache:
@@ -447,9 +613,10 @@ class ProductionRuntime:
         retriever: RetrieverLike,
     ) -> dict[str, Any]:
         context_chunks = self._context_chunks(retrieval, citations, retriever=retriever)
-        return verify_sources(
+        report = verify_sources(
             {
                 "id": sha256_text(query)[:16],
+                "reasoning_type": "temporal" if _query_requires_validity(query) else "single_hop",
                 "required_facts": [],
                 "forbidden_claims": [],
             },
@@ -457,6 +624,22 @@ class ProductionRuntime:
             citations=citations,
             context_chunks=context_chunks,
         )
+        unsupported_money = _unsupported_money_claims(answer, context_chunks)
+        if unsupported_money and report.get("verdict") == "passed":
+            issues = list(report.get("issues") or [])
+            for value in unsupported_money:
+                issues.append(
+                    {
+                        "code": "unsupported_money_claim",
+                        "severity": "error",
+                        "message": f"answer contains monetary claim not present in evidence: {value}",
+                    }
+                )
+            metrics = dict(report.get("metrics") or {})
+            metrics["unsupported_claim_count"] = int(metrics.get("unsupported_claim_count") or 0) + len(unsupported_money)
+            metrics["unverified_required_claim_count"] = int(metrics.get("unverified_required_claim_count") or 0) + len(unsupported_money)
+            report = {**report, "verdict": "rejected", "issues": issues, "metrics": metrics}
+        return report
 
     def _context_chunks(
         self,
@@ -490,7 +673,17 @@ class ProductionRuntime:
         route_decision: dict[str, Any] | None = None,
         generation_meta: dict[str, Any] | None = None,
         source_report: dict[str, Any] | None = None,
+        retrieval: dict[str, Any] | None = None,
+        evidence_gate: dict[str, Any] | None = None,
+        subclass: str | None = None,
+        failure_stage: str | None = None,
     ) -> AnswerResult:
+        error: dict[str, Any] = {"class": error_class}
+        if subclass:
+            error["subclass"] = subclass
+        user_message = _user_message_for_error(error_class, subclass)
+        if user_message:
+            error["user_message"] = user_message
         return AnswerResult({
             "ok": False,
             "request_id": request_id,
@@ -504,13 +697,16 @@ class ProductionRuntime:
                 "cache_hit": False,
                 "runtime_version": RUNTIME_VERSION,
                 "source_verifier_version": VERIFIER_VERSION,
+                "failure_stage": failure_stage or _failure_stage_for_error(error_class),
                 "rollback_retriever_variant": self.config.rollback_retriever,
                 "rollback_used": True,
                 "route_decision": route_decision or {},
+                "safe_retrieval_diagnostics": _safe_retrieval_diagnostics(retrieval or {}),
+                "evidence_gate": evidence_gate or {},
                 "source_verification": _safe_source_report(source_report or {}),
                 "gemini": _safe_generation_meta(generation_meta or {}),
             },
-            "error": {"class": error_class},
+            "error": error,
         })
 
 
@@ -602,7 +798,18 @@ def _safe_validity(value: Any) -> dict[str, Any]:
         return {}
     return {
         key: value.get(key)
-        for key in ("effective_date", "expiry_date", "transition_until", "validity_note", "status_hint", "replaces", "repeals", "amends")
+        for key in (
+            "effective_date",
+            "effective_date_verified",
+            "expiry_date",
+            "transition_until",
+            "validity_note",
+            "status_hint",
+            "replaces",
+            "repeals",
+            "amends",
+            "amended_by",
+        )
         if value.get(key) not in (None, "", [], {})
     }
 
@@ -610,6 +817,24 @@ def _safe_validity(value: Any) -> dict[str, Any]:
 def _query_requires_validity(query: str) -> bool:
     normalized = normalize_text(str(query or ""))
     return any(hint in normalized for hint in TEMPORAL_QUERY_HINTS)
+
+
+def _money_values(text: str) -> set[str]:
+    values = set()
+    for match in re.finditer(r"(\d[\d\.\s]*)\s*(?:dong|đồng)", normalize_text(str(text or ""))):
+        digits = re.sub(r"\D", "", match.group(1))
+        if digits:
+            values.add(digits)
+    return values
+
+
+def _unsupported_money_claims(answer: str, context_chunks: list[dict[str, Any]]) -> list[str]:
+    answer_values = _money_values(answer)
+    if not answer_values:
+        return []
+    context_text = json.dumps(context_chunks, ensure_ascii=False, sort_keys=True)
+    context_values = _money_values(context_text)
+    return sorted(answer_values - context_values)
 
 
 def _extract_active_memory(context: list[dict[str, Any]]) -> dict[str, Any] | None:
@@ -653,12 +878,121 @@ def _safe_generation_meta(meta: dict[str, Any]) -> dict[str, Any]:
         "provider_error_class": meta.get("provider_error_class"),
         "key_rotation_count": meta.get("key_rotation_count"),
         "provider_attempts": meta.get("provider_attempts"),
+        "deterministic": _safe_filters(meta.get("deterministic")),
         "task_role": meta.get("task_role") or "rag",
         "cache_hit": bool(meta.get("cache_hit")),
         "latency_ms": meta.get("latency_ms"),
         "latency_ms_by_stage": meta.get("latency_ms_by_stage") or {},
         "usage": safe_usage,
     }
+
+
+def _safe_retrieval_diagnostics(retrieval: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(retrieval, dict) or not retrieval:
+        return {}
+    ranked = []
+    for row in retrieval.get("ranked_chunks") or []:
+        if not isinstance(row, dict):
+            continue
+        ranked.append(
+            {
+                "rank": row.get("rank"),
+                "chunk_id": str(row.get("chunk_id") or ""),
+                "doc_id": str(row.get("doc_id") or ""),
+                "score": row.get("score"),
+                "bm25_rank": row.get("bm25_rank"),
+                "title": str(row.get("title") or "")[:200],
+            }
+        )
+    return {
+        "retriever_variant": retrieval.get("retriever_variant"),
+        "config_version": retrieval.get("config_version"),
+        "top_k": retrieval.get("top_k"),
+        "candidate_k": retrieval.get("candidate_k"),
+        "latency_ms": retrieval.get("latency_ms"),
+        "query_sha256": retrieval.get("query_sha256"),
+        "retrieved_chunk_ids": [str(item) for item in (retrieval.get("retrieved_chunk_ids") or [])[:10]],
+        "retrieved_doc_ids": [str(item) for item in (retrieval.get("retrieved_doc_ids") or [])[:10]],
+        "ranked_chunks": ranked[:10],
+        "filters": _safe_filters(retrieval.get("filters")),
+        "fallback": _safe_filters(retrieval.get("fallback")),
+        "error": _safe_filters(retrieval.get("error")),
+    }
+
+
+def _safe_filters(value: Any) -> Any:
+    if isinstance(value, dict):
+        safe: dict[str, Any] = {}
+        for key, item in value.items():
+            if isinstance(item, (str, int, float, bool)) or item is None:
+                safe[str(key)] = item
+            elif isinstance(item, (list, tuple)):
+                safe[str(key)] = [str(entry) for entry in item[:20]]
+            elif isinstance(item, dict):
+                safe[str(key)] = _safe_filters(item)
+            else:
+                safe[str(key)] = str(item)[:200]
+        return safe
+    if isinstance(value, (list, tuple)):
+        return [str(item) for item in value[:20]]
+    if isinstance(value, (str, int, float, bool)) or value is None:
+        return value
+    return str(value)[:200]
+
+
+def _source_failure_subclass(source_report: dict[str, Any]) -> str:
+    issues = source_report.get("issues") if isinstance(source_report, dict) else []
+    issue_codes = {
+        str(issue.get("code") or "")
+        for issue in issues
+        if isinstance(issue, dict) and issue.get("code")
+    }
+    metrics = source_report.get("metrics") if isinstance(source_report, dict) else {}
+    if "missing_validity_metadata" in issue_codes:
+        return "source_validity_metadata_missing"
+    if int((metrics or {}).get("citation_outside_context_count") or 0) > 0 or "citation_outside_context" in issue_codes:
+        return "provider_citation_outside_context"
+    if (
+        int((metrics or {}).get("unsupported_claim_count") or 0) > 0
+        or int((metrics or {}).get("unverified_required_claim_count") or 0) > 0
+        or "required_fact_unverified" in issue_codes
+        or "required_citation_missing" in issue_codes
+        or "required_support_missing" in issue_codes
+    ):
+        return "source_required_fact_unsupported"
+    return "source_required_fact_unsupported"
+
+
+def _failure_stage_for_error(error_class: str) -> str:
+    if error_class in {"runtime_not_ready", "runtime_safety_failed"}:
+        return "runtime"
+    if error_class in {"bad_request", "out_of_scope"}:
+        return "intake"
+    if error_class in {"rate_limit", "quota_exceeded", "all_keys_exhausted", "provider_error"}:
+        return "provider"
+    if error_class == "source_verification_failed":
+        return "source_verification"
+    return "runtime"
+
+
+def _user_message_for_error(error_class: str, subclass: str | None) -> str:
+    if error_class != "source_verification_failed":
+        return ""
+    messages = {
+        "retrieval_no_relevant_evidence": (
+            "Mình chưa tìm được điều khoản phù hợp trong bộ dữ liệu hiện tại. "
+            "Bạn thử hỏi rõ loại xe/hành vi hơn hoặc bấm Hỏi câu mới."
+        ),
+        "retrieval_wrong_topic": (
+            "Mình chưa tìm được đúng điều khoản cho hành vi này trong bộ dữ liệu hiện tại. "
+            "Bạn thử hỏi rõ loại xe và tình huống hơn hoặc bấm Hỏi câu mới."
+        ),
+        "provider_empty_citations": "Mình chưa xác minh được nguồn cho câu trả lời. Bạn thử hỏi lại rõ hơn một chút.",
+        "provider_citation_outside_context": "Mình phát hiện nguồn trả về không khớp dữ liệu đã truy xuất nên chưa thể trả lời.",
+        "source_required_fact_unsupported": "Mình chưa xác minh đủ căn cứ pháp lý cho câu trả lời này.",
+        "source_validity_metadata_missing": "Mình chưa xác minh đủ thông tin hiệu lực của nguồn được trích dẫn.",
+    }
+    return messages.get(str(subclass or ""), "Mình chưa xác minh đủ nguồn pháp lý cho câu trả lời này.")
 
 
 def _safe_source_report(report: dict[str, Any]) -> dict[str, Any]:

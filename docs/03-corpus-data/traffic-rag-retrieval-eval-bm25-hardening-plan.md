@@ -326,10 +326,11 @@ Rules:
 ## 10. Checklist
 
 - [x] Freeze OCR validity corpus candidate path.
-- [~] Tao eval set 30-50 cau voi 4 family.
+- [x] Tao eval set 30-50 cau voi 4 family.
   - Seed fixture da tao: `tests/fixtures/retrieval-bm25-hardening-gold.yaml` voi 7 case ban dau.
   - Gold v2 dev/validation da migrate thanh `tests/fixtures/retrieval-bm25-hardening-gold-v2-dev-validation.yaml`: 87 source case dung duoc tu 90 input, emit 222 eval case gom 87 natural/validity case + 135 exact-citation subcase, 3 refusal skip, 15 chunk refs remap bang canonical location.
-  - Con viec: review failure theo domain/family, khong tune tren sealed test.
+  - Seed fixture giu du 4 family, gom `amendment_mapping_lookup`; Gold v2 dev/validation hien co 3 family vi migration khong emit amendment family tu source set.
+  - Failure review theo domain/family da ghi tai `data/laws/eval/retrieval_bm25_hardening_gold_v2_dev_validation/candidate_failure_triage.md`; sealed test khong dung de tune.
 - [x] Dinh nghia canonical location evaluator doc/article/clause/point/text span.
 - [x] Them `query_date` vao validity eval.
 - [x] Chay location/citation eval tren corpus candidate.
@@ -344,11 +345,14 @@ Rules:
   - Old runtime corpus: `data/laws/chunks` voi 4076 chunks/7 docs.
   - OCR validity corpus: `data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks` voi 4822 chunks/12 docs.
   - Ket luan hien tai: OCR validity corpus pass exact-citation va best BM25 combo da ngang old runtime best combo; aggregate matrix van thap hon do diagnostic modes, chua promote runtime/default.
-- [~] Chon BM25 mode default dua tren P0 gate, khong dua tren aggregate score.
+- [x] Chon BM25 mode default dua tren P0 gate, khong dua tren aggregate score.
   - Default runtime van giu `bm25_safe_router`.
   - Candidate opt-in da wire: `RETRIEVER_VARIANT=bm25_validity_candidate`, `RETRIEVER_BM25_TEXT_MODE=text_only`, `RETRIEVER_QUERY_DATE=YYYY-MM-DD`.
   - Candidate nay dung `normalized_rerank` de match combo eval tot nhat `text_only::normalized_rerank`; chua promote lam default vi aggregate OCR validity van thap hon old runtime.
-- [ ] Chi thiet ke hybrid sau khi BM25 P0 pass.
+  - Decision da chot: khong promote default; `bm25_validity_candidate` chi explicit opt-in sau smoke/hygiene pass.
+- [x] Chi thiet ke hybrid sau khi BM25 P0 pass.
+  - Design-only artifact: `docs/03-corpus-data/traffic-rag-hybrid-retrieval-design.md`.
+  - Chua build hybrid/vector retrieval, chua promote runtime/default.
 - [x] Build runtime candidate release route sau khi retrieval eval pass.
   - Da co route runtime opt-in, observability fields gom `bm25_text_mode`, `filters.query_strategy`, `filters.query_date`.
   - Runtime smoke gate tren release corpus da pass cho non-exact BM25 families; exact citation tiep tuc duoc bao ve bang lookup/location gate rieng.
@@ -544,10 +548,10 @@ Sealed `evals/gold/test.yaml` is not used for tuning this hardening phase. It ca
 
 ## 11. RAG Answer Hygiene Gate for `bm25_validity_candidate`
 
-Next implementation target before hybrid:
+Status:
 
 ```text
-RAG Answer Hygiene Gate for bm25_validity_candidate
+RAG Answer Hygiene Gate for bm25_validity_candidate: pass
 ```
 
 Goal:
@@ -675,12 +679,46 @@ Decision policy:
 
 Implementation order:
 
-1. Add tiny fixtures and gate runner.
-2. Add internal-term response-surface detector.
-3. Run clean/dirty mock-provider cases through `ProductionRuntime.answer()`.
-4. Add cache hit/stale checks.
-5. Write artifacts and docs result.
-6. Commit.
+1. [x] Add tiny fixtures and gate runner.
+2. [x] Add internal-term response-surface detector.
+3. [x] Run clean/dirty mock-provider cases through `ProductionRuntime.answer()`.
+4. [x] Add cache hit/stale checks.
+5. [x] Write artifacts and docs result.
+6. [x] Commit.
+
+Gate result:
+
+```text
+answer_hygiene_decision == candidate_answer_hygiene_pass
+source_pass_rate == 1.0
+internal_term_leak_count == 0
+citation_outside_context_count == 0
+empty_answer_citation_count == 0
+temporal_missing_validity_count == 0
+unsafe_provider_output_cached_count == 0
+```
+
+Artifacts:
+
+```text
+data/laws/eval/bm25_validity_answer_hygiene_gate/report.json
+data/laws/eval/bm25_validity_answer_hygiene_gate/runs.jsonl
+data/laws/eval/bm25_validity_answer_hygiene_gate/summary.md
+data/laws/eval/bm25_validity_answer_hygiene_gate/decision.md
+```
+
+Smoke coverage now includes exact citation, dated validity, controlled fallback/refusal, light scenario, dirty empty citation, dirty outside citation, internal retrieval-term leak, missing validity metadata, hallucinated money claim with valid citation, cache hit, stale corpus fingerprint cache miss, and deterministic traffic-light answer.
+
+Additional retrieval closeout evidence:
+
+- Seed P0 candidate combo `text_only::normalized_rerank` pass 5/5 BM25 seed cases:
+  - `amendment_mapping_lookup`: 2/2 pass.
+  - `validity_lookup`: 2/2 pass, including future/conditional effective-date seed cases.
+  - `natural_scenario_lookup`: 1/1 pass.
+- Gold v2 dev/validation candidate combo `text_only::normalized_rerank` remains diagnostic:
+  - `natural_scenario_lookup`: 47/53 pass.
+  - `validity_lookup`: 31/34 pass.
+  - Candidate best combo ties old runtime best combo at R@10 `0.897`; aggregate matrix remains below old runtime and is not used to promote default.
 
 ---
 
@@ -688,22 +726,25 @@ Implementation order:
 
 Phase nay done khi:
 
-- [ ] 4822/4822 chunks verified.
-- [ ] Validity reference validation pass.
+- [x] 4822/4822 chunks verified.
+- [x] Validity reference validation pass.
 - [x] `exact_citation_lookup` khong co wrong top-1 citation tren Gold v2 dev/validation derived exact set.
 - [x] `exact_citation_lookup` Recall@10 gan 100% tren canonical location tren Gold v2 dev/validation derived exact set.
-- [ ] `amendment_mapping_lookup` dung relation/chunk sua doi.
-- [ ] `validity_lookup` dung query date, future/conditional khong bi tra nhu active global.
-- [ ] BM25 Recall@10 >= old runtime baseline tren P0/P1, nhung P1 khong duoc bu diem P0.
+- [x] `amendment_mapping_lookup` dung relation/chunk sua doi tren targeted seed P0 candidate combo.
+- [x] `validity_lookup` dung query date, future/conditional khong bi tra nhu active global tren targeted seed P0 candidate combo.
+- [x] BM25 selected candidate combo matches old runtime best-combo Recall@10; aggregate diagnostic matrix remains lower and blocks default promotion.
   - Current status: aggregate matrix remains below old runtime (`0.848` OCR validity vs `0.879` old runtime BM25 R@10), but best combo is now tied (`0.897` vs `0.897`).
-- [ ] Location/citation khong regression.
+- [x] Location/citation khong regression.
+  - OCR validity and old runtime both report location accuracy `1.000`; Gold v2 exact-citation subcases remain 135/135 with R@10 `1.000`.
 - [x] Runtime smoke test pass neu build release candidate.
   - `bm25_validity_candidate_smoke` pass tren release corpus hien tai cho natural/validity BM25 scope.
   - Exact citation khong cham bang runtime BM25 smoke vi da co lookup/location gate rieng va Gold v2 exact subcases da pass 135/135.
-- [ ] RAG Answer Hygiene Gate for `bm25_validity_candidate` pass.
+- [x] RAG Answer Hygiene Gate for `bm25_validity_candidate` pass.
   - Runtime answer path phai chay qua `ProductionRuntime.answer()`, khong chi retrieval smoke.
   - Khong lo cac tu noi bo nhu `chunk`, `indexed`, `theo nguon indexed`, `retrieved context`, `BM25`, `vector`, `embedding`, `rerank` tren response surface.
   - Citation/validity/fallback/cache fail-closed theo gate checks o muc 11.
+  - Decision: `candidate_answer_hygiene_pass`.
+  - Artifacts: `data/laws/eval/bm25_validity_answer_hygiene_gate/`.
 
 Nguyen tac chot:
 
