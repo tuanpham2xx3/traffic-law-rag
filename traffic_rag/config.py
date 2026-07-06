@@ -135,6 +135,19 @@ class ProductionConfig:
     router_variant: str = "rule_router"
     rollback_retriever: str = "bm25_safe_router"
     rollback_retriever_variant: str = "bm25_safe_router"
+    live_canary_enabled: bool = False
+    live_canary_capture_enabled: bool = False
+    live_canary_percent: float = 5.0
+    live_canary_candidate_retriever: str = "bm25_validity_location_locked_candidate"
+    live_canary_control_retriever: str = "bm25_safe_router"
+    live_canary_rollback_retriever: str = "bm25_safe_router"
+    live_canary_environment: str = "local"
+    live_canary_observation_window_id: str = ""
+    live_canary_observation_log_path: Path | None = None
+    live_canary_router_access_log_path: Path | None = None
+    live_canary_rollback_log_path: Path | None = None
+    live_canary_kill_switch: bool = False
+    live_canary_candidate_disabled: bool = False
     model_id: str = "gemini-3.1-flash-lite"
     supported_corpus_schema_versions: tuple[str, ...] = SUPPORTED_CORPUS_SCHEMA_VERSIONS
     expose_docs: bool = False
@@ -282,6 +295,22 @@ class ProductionConfig:
             raise ConfigError("production router_variant must be rule_router")
         if self.rollback_retriever != "bm25_safe_router" or self.rollback_retriever_variant != "bm25_safe_router":
             raise ConfigError("rollback retriever must remain bm25_safe_router")
+        if self.live_canary_candidate_retriever != "bm25_validity_location_locked_candidate":
+            raise ConfigError("live canary candidate must remain bm25_validity_location_locked_candidate")
+        if self.live_canary_control_retriever != "bm25_safe_router" or self.live_canary_rollback_retriever != "bm25_safe_router":
+            raise ConfigError("live canary control and rollback retrievers must remain bm25_safe_router")
+        if not 0.0 < float(self.live_canary_percent) <= 5.0:
+            raise ConfigError("live canary percent must be > 0 and <= 5")
+        if self.live_canary_enabled and not self.live_canary_capture_enabled:
+            raise ConfigError("live canary requires live canary capture")
+        if self.live_canary_capture_enabled and not self.live_canary_enabled:
+            raise ConfigError("live canary capture requires live_canary_enabled")
+        if self.live_canary_enabled and not str(self.live_canary_observation_window_id or "").strip():
+            raise ConfigError("live canary observation window id is required when canary is enabled")
+        if self.live_canary_capture_enabled and (
+            self.live_canary_observation_log_path is None or self.live_canary_router_access_log_path is None
+        ):
+            raise ConfigError("live canary capture requires observation and router access log paths")
         if self.expose_docs or self.docs_enabled:
             raise ConfigError("public API docs must stay disabled in production")
         if self.bind_host != "127.0.0.1" or self.bind_port != 8000:
@@ -397,6 +426,50 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         process_supervisor=values.get("TRAFFIC_RAG_PROCESS_SUPERVISOR", "supervisor_daytona_entrypoint"),
         rollback_retriever=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
         rollback_retriever_variant=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
+        live_canary_enabled=_bool(
+            "TRAFFIC_RAG_LIVE_CANARY_ENABLED",
+            values.get("TRAFFIC_RAG_LIVE_CANARY_ENABLED"),
+            default=False,
+        ),
+        live_canary_capture_enabled=_bool(
+            "TRAFFIC_RAG_LIVE_CANARY_CAPTURE_ENABLED",
+            values.get("TRAFFIC_RAG_LIVE_CANARY_CAPTURE_ENABLED"),
+            default=False,
+        ),
+        live_canary_percent=_float_between(
+            "TRAFFIC_RAG_LIVE_CANARY_PERCENT",
+            values.get("TRAFFIC_RAG_LIVE_CANARY_PERCENT"),
+            default=5.0,
+            minimum=0.000001,
+            maximum=5.0,
+        ),
+        live_canary_candidate_retriever=values.get(
+            "TRAFFIC_RAG_LIVE_CANARY_CANDIDATE_RETRIEVER",
+            "bm25_validity_location_locked_candidate",
+        ),
+        live_canary_control_retriever=values.get("TRAFFIC_RAG_LIVE_CANARY_CONTROL_RETRIEVER", "bm25_safe_router"),
+        live_canary_rollback_retriever=values.get("TRAFFIC_RAG_LIVE_CANARY_ROLLBACK_RETRIEVER", "bm25_safe_router"),
+        live_canary_environment=values.get("TRAFFIC_RAG_LIVE_CANARY_ENVIRONMENT", "local"),
+        live_canary_observation_window_id=values.get("TRAFFIC_RAG_LIVE_CANARY_OBSERVATION_WINDOW_ID", ""),
+        live_canary_observation_log_path=_path(values.get("TRAFFIC_RAG_LIVE_CANARY_OBSERVATION_LOG"), Path(""))
+        if values.get("TRAFFIC_RAG_LIVE_CANARY_OBSERVATION_LOG")
+        else None,
+        live_canary_router_access_log_path=_path(values.get("TRAFFIC_RAG_LIVE_CANARY_ROUTER_ACCESS_LOG"), Path(""))
+        if values.get("TRAFFIC_RAG_LIVE_CANARY_ROUTER_ACCESS_LOG")
+        else None,
+        live_canary_rollback_log_path=_path(values.get("TRAFFIC_RAG_LIVE_CANARY_ROLLBACK_LOG"), Path(""))
+        if values.get("TRAFFIC_RAG_LIVE_CANARY_ROLLBACK_LOG")
+        else None,
+        live_canary_kill_switch=_bool(
+            "TRAFFIC_RAG_LIVE_CANARY_KILL_SWITCH",
+            values.get("TRAFFIC_RAG_LIVE_CANARY_KILL_SWITCH"),
+            default=False,
+        ),
+        live_canary_candidate_disabled=_bool(
+            "TRAFFIC_RAG_LIVE_CANARY_CANDIDATE_DISABLED",
+            values.get("TRAFFIC_RAG_LIVE_CANARY_CANDIDATE_DISABLED"),
+            default=False,
+        ),
         docs_enabled=_bool("TRAFFIC_RAG_DOCS_ENABLED", values.get("TRAFFIC_RAG_DOCS_ENABLED"), default=False),
         dry_run_auth=not production_env,
         turnstile_verify_timeout_seconds=_int_between(

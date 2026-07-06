@@ -45,6 +45,7 @@ from traffic_rag.commercial import (
 from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
 from traffic_rag.runtime.gemini import GeminiRuntimeError
+from traffic_rag.runtime.live_canary_capture import record_live_canary_router_access
 from traffic_rag.integrations.supabase import SupabaseRestClient
 from traffic_rag.intake import (
     ClarificationDecision,
@@ -1015,6 +1016,8 @@ class ProductionState:
                                 await asyncio.shield(call_task)
                             continue
                         result = call_task.result()
+                        with suppress(Exception):
+                            record_live_canary_router_access(self.config, result)
                         self.store.update_request_stage(
                             request_id=item.request_id,
                             from_statuses=("processing",),

@@ -22,6 +22,12 @@ from traffic_rag.runtime.evidence_gate import (
     expanded_query_for_gate,
     needs_evidence_gate,
 )
+from traffic_rag.runtime.live_canary_capture import (
+    LiveCanaryAssignment,
+    assign_live_canary_request,
+    canary_config_from_production,
+    record_live_canary_observation,
+)
 from traffic_rag.runtime.deterministic_penalties import traffic_light_answer
 from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig
 from traffic_rag.runtime.router import route_query
@@ -221,6 +227,7 @@ class ProductionRuntime:
             request_id = str(request_id or uuid.uuid4())
             query = str(payload or "")
             context = context or []
+        answer_started = time.perf_counter()
         if not self.ready:
             return self._refusal(request_id, "runtime_not_ready")
         if not query.strip():
@@ -234,6 +241,18 @@ class ProductionRuntime:
         route_decision_obj = route_query(query, router_variant=self.config.router_variant)
         route_decision = route_decision_obj.to_dict()
         selected_retriever = str(route_decision_obj.selected_retriever_variant or self.config.rollback_retriever)
+        live_canary_assignment = assign_live_canary_request(
+            query=query,
+            request_id=request_id,
+            config=canary_config_from_production(self.config),
+        )
+        if live_canary_assignment is not None:
+            selected_retriever = live_canary_assignment.served_retriever
+            route_decision = {
+                **route_decision,
+                "selected_retriever_variant": selected_retriever,
+                "live_canary_route": True,
+            }
         selected_runtime_retriever = self._retriever_for_variant(selected_retriever)
         cache_identity = self._cache_identity(
             query=query,
@@ -243,6 +262,15 @@ class ProductionRuntime:
             route_decision=route_decision,
         )
         cache_key = build_cache_key(cache_identity, namespace="answer")
+
+        def finish(result: AnswerResult) -> AnswerResult:
+            return self._finalize_live_canary_result(
+                result,
+                query=query,
+                assignment=live_canary_assignment,
+                latency_ms=(time.perf_counter() - answer_started) * 1000,
+            )
+
         cached = self._cached_answer(cache_key=cache_key, cache_identity=cache_identity)
         if cached is not None:
             cached["request_id"] = request_id
@@ -264,10 +292,12 @@ class ProductionRuntime:
             cached["meta"] = {
                 **cached_meta,
                 "cache_hit": True,
+                "route_decision": route_decision,
                 "cache_identity": safe_metadata(cache_identity, namespace="answer", cache_key=cache_key),
                 "gemini": cached_gemini,
             }
-            return AnswerResult(cached)
+            cached["retriever_variant"] = selected_retriever
+            return finish(AnswerResult(cached))
 
         retrieval = selected_runtime_retriever.retrieve(query, request_id=request_id)
         allowed_citations = tuple(str(item) for item in (retrieval.get("retrieved_chunk_ids") or [])[:10])
@@ -298,14 +328,16 @@ class ProductionRuntime:
                 else:
                     evidence_gate = fallback_gate
         if not evidence_gate.passed:
-            return self._refusal(
-                request_id,
-                "source_verification_failed",
-                subclass="retrieval_wrong_topic",
-                failure_stage="retrieval",
-                route_decision=route_decision,
-                retrieval=retrieval,
-                evidence_gate=evidence_gate.as_dict(),
+            return finish(
+                self._refusal(
+                    request_id,
+                    "source_verification_failed",
+                    subclass="retrieval_wrong_topic",
+                    failure_stage="retrieval",
+                    route_decision=route_decision,
+                    retrieval=retrieval,
+                    evidence_gate=evidence_gate.as_dict(),
+                )
             )
         deterministic = traffic_light_answer(
             query=query,
@@ -322,15 +354,17 @@ class ProductionRuntime:
                 retriever=selected_runtime_retriever,
             )
             if source_report["verdict"] != "passed":
-                return self._refusal(
-                    request_id,
-                    "source_verification_failed",
-                    subclass=_source_failure_subclass(source_report),
-                    failure_stage="source_verification",
-                    route_decision=route_decision,
-                    retrieval=retrieval,
-                    evidence_gate=evidence_gate.as_dict(),
-                    source_report=source_report,
+                return finish(
+                    self._refusal(
+                        request_id,
+                        "source_verification_failed",
+                        subclass=_source_failure_subclass(source_report),
+                        failure_stage="source_verification",
+                        route_decision=route_decision,
+                        retrieval=retrieval,
+                        evidence_gate=evidence_gate.as_dict(),
+                        source_report=source_report,
+                    )
                 )
             result = self._completed_result(
                 request_id=request_id,
@@ -349,7 +383,7 @@ class ProductionRuntime:
                 evidence_gate=evidence_gate.as_dict(),
             )
             self._store_answer_cache(cache_key=cache_key, result=result)
-            return result
+            return finish(result)
         generation = self.gemini.generate(
             prompt=_prompt(query=query, allowed_citations=allowed_citations, evidence_chunks=evidence_chunks, context=context),
             query=query,
@@ -360,75 +394,85 @@ class ProductionRuntime:
         )
         generation_meta = dict(generation.get("meta") or {})
         if not generation.get("ok"):
-            return self._refusal(
-                request_id,
-                str((generation.get("error") or {}).get("class") or "provider_error"),
-                route_decision=route_decision,
-                generation_meta=generation_meta,
-                retrieval=retrieval,
+            return finish(
+                self._refusal(
+                    request_id,
+                    str((generation.get("error") or {}).get("class") or "provider_error"),
+                    route_decision=route_decision,
+                    generation_meta=generation_meta,
+                    retrieval=retrieval,
+                )
             )
         answer_text = str(generation.get("answer") or "")
         if _answer_violates_runtime_safety(answer_text):
-            return self._refusal(
-                request_id,
-                "runtime_safety_failed",
-                route_decision=route_decision,
-                generation_meta=generation_meta,
-                retrieval=retrieval,
+            return finish(
+                self._refusal(
+                    request_id,
+                    "runtime_safety_failed",
+                    route_decision=route_decision,
+                    generation_meta=generation_meta,
+                    retrieval=retrieval,
+                )
             )
         citations = tuple(str(item) for item in generation.get("citations") or [])
         if not citations:
-            return self._refusal(
-                request_id,
-                "source_verification_failed",
-                subclass="provider_empty_citations",
-                failure_stage="provider_output",
-                route_decision=route_decision,
-                generation_meta=generation_meta,
-                retrieval=retrieval,
-                evidence_gate=evidence_gate.as_dict(),
-            )
-        if any(item not in set(allowed_citations) for item in citations):
-            return self._refusal(
-                request_id,
-                "source_verification_failed",
-                subclass="provider_citation_outside_context",
-                failure_stage="source_verification",
-                route_decision=route_decision,
-                generation_meta=generation_meta,
-                retrieval=retrieval,
-                evidence_gate=evidence_gate.as_dict(),
-            )
-        if _query_requires_validity(query):
-            cited_context = {str(item.get("chunk_id") or ""): item for item in evidence_chunks if isinstance(item, dict)}
-            missing_validity = [chunk_id for chunk_id in citations if not effective_date_verified(cited_context.get(chunk_id))]
-            if missing_validity:
-                return self._refusal(
+            return finish(
+                self._refusal(
                     request_id,
                     "source_verification_failed",
-                    subclass="source_validity_metadata_missing",
+                    subclass="provider_empty_citations",
+                    failure_stage="provider_output",
+                    route_decision=route_decision,
+                    generation_meta=generation_meta,
+                    retrieval=retrieval,
+                    evidence_gate=evidence_gate.as_dict(),
+                )
+            )
+        if any(item not in set(allowed_citations) for item in citations):
+            return finish(
+                self._refusal(
+                    request_id,
+                    "source_verification_failed",
+                    subclass="provider_citation_outside_context",
                     failure_stage="source_verification",
                     route_decision=route_decision,
                     generation_meta=generation_meta,
                     retrieval=retrieval,
                     evidence_gate=evidence_gate.as_dict(),
-                    source_report={
-                        "verdict": "rejected",
-                        "verifier_version": VERIFIER_VERSION,
-                        "metrics": {
-                            "unsupported_claim_count": 0,
-                            "unverified_required_claim_count": len(missing_validity),
-                            "citation_outside_context_count": 0,
-                            "forbidden_claim_count": 0,
+                )
+            )
+        if _query_requires_validity(query):
+            cited_context = {str(item.get("chunk_id") or ""): item for item in evidence_chunks if isinstance(item, dict)}
+            missing_validity = [chunk_id for chunk_id in citations if not effective_date_verified(cited_context.get(chunk_id))]
+            if missing_validity:
+                return finish(
+                    self._refusal(
+                        request_id,
+                        "source_verification_failed",
+                        subclass="source_validity_metadata_missing",
+                        failure_stage="source_verification",
+                        route_decision=route_decision,
+                        generation_meta=generation_meta,
+                        retrieval=retrieval,
+                        evidence_gate=evidence_gate.as_dict(),
+                        source_report={
+                            "verdict": "rejected",
+                            "verifier_version": VERIFIER_VERSION,
+                            "metrics": {
+                                "unsupported_claim_count": 0,
+                                "unverified_required_claim_count": len(missing_validity),
+                                "citation_outside_context_count": 0,
+                                "forbidden_claim_count": 0,
+                            },
+                            "issues": [
+                                {
+                                    "code": "missing_validity_metadata",
+                                    "severity": "error",
+                                    "message": "temporal answer cited chunks without validity metadata",
+                                }
+                            ],
                         },
-                        "issues": [
-                            {
-                                "code": "missing_validity_metadata",
-                                "severity": "error",
-                                "message": "temporal answer cited chunks without validity metadata",
-                            }
-                        ],
-                    },
+                    )
                 )
         source_report = self._verify_answer(
             query=query,
@@ -438,16 +482,18 @@ class ProductionRuntime:
             retriever=selected_runtime_retriever,
         )
         if source_report["verdict"] != "passed":
-            return self._refusal(
-                request_id,
-                "source_verification_failed",
-                subclass=_source_failure_subclass(source_report),
-                failure_stage="source_verification",
-                route_decision=route_decision,
-                generation_meta=generation_meta,
-                retrieval=retrieval,
-                evidence_gate=evidence_gate.as_dict(),
-                source_report=source_report,
+            return finish(
+                self._refusal(
+                    request_id,
+                    "source_verification_failed",
+                    subclass=_source_failure_subclass(source_report),
+                    failure_stage="source_verification",
+                    route_decision=route_decision,
+                    generation_meta=generation_meta,
+                    retrieval=retrieval,
+                    evidence_gate=evidence_gate.as_dict(),
+                    source_report=source_report,
+                )
             )
         result = self._completed_result(
             request_id=request_id,
@@ -466,6 +512,32 @@ class ProductionRuntime:
             evidence_gate=evidence_gate.as_dict(),
         )
         self._store_answer_cache(cache_key=cache_key, result=result)
+        return finish(result)
+
+    def _finalize_live_canary_result(
+        self,
+        result: AnswerResult,
+        *,
+        query: str,
+        assignment: LiveCanaryAssignment | None,
+        latency_ms: float,
+    ) -> AnswerResult:
+        if assignment is None:
+            return result
+        meta = dict(result.get("meta") or {})
+        meta["live_canary_assignment"] = assignment.to_dict()
+        result["meta"] = meta
+        result["retriever_variant"] = assignment.served_retriever
+        try:
+            record_live_canary_observation(
+                production_config=self.config,
+                query=query,
+                result=result,
+                assignment=assignment,
+                latency_ms=latency_ms,
+            )
+        except Exception:
+            return result
         return result
 
     def _completed_result(

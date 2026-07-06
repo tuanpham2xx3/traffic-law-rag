@@ -2197,6 +2197,39 @@ Candidate: bm25_validity_location_locked_candidate
 Default promotion: not allowed
 ```
 
+Current implementation state:
+
+```text
+Runtime canary assignment: implemented, opt-in only
+Runtime observation capture: implemented, writes sanitized Phase 19 rows
+API router/access evidence capture: implemented after ProductionRuntime.answer() completes
+Live traffic evidence: not captured yet in repo artifacts
+Phase 20 observed/pass: still requires real live logs and rollback evidence
+```
+
+Operational flags:
+
+```text
+TRAFFIC_RAG_LIVE_CANARY_ENABLED=true
+TRAFFIC_RAG_LIVE_CANARY_CAPTURE_ENABLED=true
+TRAFFIC_RAG_LIVE_CANARY_PERCENT=5
+TRAFFIC_RAG_LIVE_CANARY_OBSERVATION_WINDOW_ID=<window id>
+TRAFFIC_RAG_LIVE_CANARY_OBSERVATION_LOG=data/laws/eval/bm25_location_locked_live_canary_capture/live_observation_log.jsonl
+TRAFFIC_RAG_LIVE_CANARY_ROUTER_ACCESS_LOG=data/laws/eval/bm25_location_locked_live_canary_capture/router_access_log.jsonl
+TRAFFIC_RAG_LIVE_CANARY_ROLLBACK_LOG=data/laws/eval/bm25_location_locked_live_canary_capture/live_rollback_log.json
+TRAFFIC_RAG_LIVE_CANARY_KILL_SWITCH=false
+TRAFFIC_RAG_LIVE_CANARY_CANDIDATE_DISABLED=false
+```
+
+Fail-closed guard:
+
+```text
+Live canary cannot be enabled without capture enabled.
+Capture cannot be enabled without observation and router-access log paths.
+Candidate/control/rollback variants are fixed and validated.
+Production default remains bm25_safe_router.
+```
+
 ### Required Live Inputs
 
 Phase 21 must produce three real files from the same observation window:
