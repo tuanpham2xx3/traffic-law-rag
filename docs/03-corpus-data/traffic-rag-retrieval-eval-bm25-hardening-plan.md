@@ -340,9 +340,12 @@ Rules:
   - Hien chi dung trong eval strategy `normalized`; chua promote lam default vi R@10 giam tren Gold v2 dev/validation.
 - [x] Them metadata-aware rerank.
   - Hien chi dung trong eval strategy `normalized_rerank`; chua promote lam default vi chua vuot `base`.
-- [ ] Re-eval old runtime vs OCR validity candidate.
+- [x] Re-eval old runtime vs OCR validity candidate.
+  - Old runtime corpus: `data/laws/chunks` voi 4076 chunks/7 docs.
+  - OCR validity corpus: `data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks` voi 4822 chunks/12 docs.
+  - Ket luan hien tai: OCR validity corpus pass exact-citation nhung BM25 aggregate thap hon old runtime baseline, chua promote runtime/default.
 - [~] Chon BM25 mode default dua tren P0 gate, khong dua tren aggregate score.
-  - Tam thoi giu query strategy `base`; text mode tot nhat tren Gold v2 dev/validation la `text_only`, can so voi old runtime truoc khi doi runtime default.
+  - Tam thoi giu query strategy `base`; `text_only` la mode tot nhat tren ca hai corpus, nhung old runtime van thang OCR validity tren BM25 R@10.
 - [ ] Chi thiet ke hybrid sau khi BM25 P0 pass.
 - [ ] Build runtime candidate release sau khi retrieval eval pass.
 
@@ -401,22 +404,22 @@ Eval:
 | Metric | Value |
 |---|---:|
 | Total eval rows | 918 |
-| Overall accuracy | 0.856 |
+| Overall accuracy | 0.858 |
 | Exact citation accuracy | 1.000 |
-| BM25 Recall@10 | 0.831 |
+| BM25 Recall@10 | 0.834 |
 | BM25 MRR@10 | 0.637 |
 
 | Mode | Cases | R@10 |
 |---|---:|---:|
 | `text_only` | 261 | 0.862 |
-| `enriched_text_lite` | 261 | 0.847 |
-| `enriched_text_full` | 261 | 0.812 |
+| `enriched_text_lite` | 261 | 0.851 |
+| `enriched_text_full` | 261 | 0.816 |
 
 | Query strategy | Cases | R@10 | Decision |
 |---|---:|---:|---|
 | `base` | 261 | 0.847 | Keep as default |
 | `normalized` | 261 | 0.835 | Eval only |
-| `normalized_rerank` | 261 | 0.839 | Eval only |
+| `normalized_rerank` | 261 | 0.847 | Eval only |
 
 Best observed combo:
 
@@ -425,6 +428,54 @@ Best observed combo:
 | `text_only::base` | 87 | 0.862 |
 | `text_only::normalized` | 87 | 0.862 |
 | `text_only::normalized_rerank` | 87 | 0.862 |
+
+Old runtime baseline command:
+
+```powershell
+py -3 -m traffic_corpus.chunking.gold_v2_migrate `
+  --chunks data/laws/chunks/corpus_v1_chunks.jsonl `
+  --out tests/fixtures/retrieval-bm25-hardening-gold-v2-dev-validation-old-runtime.yaml `
+  --report-json data/laws/eval/retrieval_bm25_hardening_old_runtime/gold_v2_migration_report.json `
+  --report-md data/laws/eval/retrieval_bm25_hardening_old_runtime/gold_v2_migration_report.md
+
+py -3 -m traffic_corpus.chunking.eval `
+  --gold tests/fixtures/retrieval-bm25-hardening-gold-v2-dev-validation-old-runtime.yaml `
+  --chunks data/laws/chunks/corpus_v1_chunks.jsonl `
+  --lookup-index data/laws/chunks/corpus_v1_lookup.json `
+  --bm25-index data/laws/chunks/corpus_v1_bm25.json `
+  --out-dir data/laws/eval/retrieval_bm25_hardening_old_runtime `
+  --bm25-text-modes text_only,enriched_text_lite,enriched_text_full `
+  --bm25-query-strategies base,normalized,normalized_rerank
+```
+
+Old runtime vs OCR validity:
+
+| Corpus | Chunks | Docs | Exact citation | BM25 R@10 | BM25 MRR@10 | Best combo |
+|---|---:|---:|---:|---:|---:|---|
+| Old runtime `data/laws/chunks` | 4076 | 7 | 1.000 | 0.877 | 0.678 | `text_only::base` / `text_only::normalized` / `text_only::normalized_rerank` at 0.897 |
+| OCR validity candidate | 4822 | 12 | 1.000 | 0.834 | 0.637 | `text_only::*` at 0.862 |
+
+Family comparison:
+
+| Family | Old runtime R@10 | OCR validity R@10 | Decision |
+|---|---:|---:|---|
+| `exact_citation_lookup` | 1.000 | 1.000 | No regression |
+| `natural_scenario_lookup` | 0.853 | 0.862 | OCR slightly better |
+| `validity_lookup` | 0.915 | 0.814 | OCR regression; fix before promotion |
+
+Observed regression pattern:
+
+- Validity regression concentrates in `validity_lookup`, not exact citation.
+- OCR validity corpus adds newer amending/future documents; BM25 often retrieves TT-51/TT-105/ND-241/TT-13 chunks ahead of the original effective/repeal article.
+- Some OCR output includes appendix/form-template noise such as `[Cần điền thông tin]`, `Mặt trước`, `Mặt sau`, and pseudo articles like `Điều 1. Quyết định này có hiệu lực từ ngày ký`, which can compete with real legal validity clauses.
+- A small heading-aware rerank boost for `Hiệu lực thi hành` improves OCR only marginally; it is kept eval-only under `normalized_rerank`.
+
+Decision:
+
+```text
+Do not promote OCR validity corpus/runtime candidate yet.
+Keep old runtime/default while investigating validity_lookup regressions and BM25 metadata/text-mode behavior.
+```
 
 Sealed `evals/gold/test.yaml` is not used for tuning this hardening phase. It can be converted only as a diagnostic holdout run with an explicit command.
 
@@ -441,6 +492,7 @@ Phase nay done khi:
 - [ ] `amendment_mapping_lookup` dung relation/chunk sua doi.
 - [ ] `validity_lookup` dung query date, future/conditional khong bi tra nhu active global.
 - [ ] BM25 Recall@10 >= old runtime baseline tren P0/P1, nhung P1 khong duoc bu diem P0.
+  - Current status: fail vs old runtime baseline (`0.834` OCR validity vs `0.877` old runtime BM25 R@10).
 - [ ] Location/citation khong regression.
 - [ ] Runtime smoke test pass neu build release candidate.
 - [ ] RAG answer khong lo cac tu noi bo nhu `chunk`, `indexed`, `theo nguon indexed`.

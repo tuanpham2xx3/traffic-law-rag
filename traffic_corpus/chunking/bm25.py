@@ -118,6 +118,10 @@ def _point_value(value: Any) -> str | None:
     return "d" if point == "dd" else point
 
 
+def _heading_text(chunk: dict[str, Any]) -> str:
+    return " ".join(str(bit) for bit in chunk.get("heading_chain") or [] if bit)
+
+
 def _validity_bits(chunk: dict[str, Any]) -> list[str]:
     validity = chunk.get("validity") or {}
     conditional = chunk.get("conditional_validity") or validity.get("conditional_validity") or {}
@@ -193,6 +197,7 @@ def build_bm25_index(chunks: list[dict[str, Any]], *, text_mode: str = "enriched
                 "article": _article_number((chunk.get("article_path") or {}).get("article")),
                 "clause": str((chunk.get("article_path") or {}).get("clause")) if (chunk.get("article_path") or {}).get("clause") is not None else None,
                 "point": _point_value((chunk.get("article_path") or {}).get("point")),
+                "heading_text": _heading_text(chunk),
                 "effective_date": chunk.get("effective_date"),
                 "effective_date_verified": chunk.get("effective_date_verified"),
                 "status_hint": chunk.get("status_hint") or (chunk.get("validity") or {}).get("status_hint"),
@@ -265,6 +270,9 @@ def rerank_boost(doc: dict[str, Any], hints: dict[str, Any]) -> float:
     if hints.get("point") and doc.get("point") == hints["point"]:
         boost += 1.0
     if hints.get("validity_query"):
+        heading = strip_vietnamese_accents(str(doc.get("heading_text") or ""))
+        if "hieu luc thi hanh" in heading or "dieu khoan thi hanh" in heading:
+            boost += 3.0
         if doc.get("effective_date"):
             boost += 0.75
         if doc.get("effective_date_verified"):
