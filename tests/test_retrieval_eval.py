@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from traffic_corpus.chunking.bm25 import build_bm25_index, search, tokenize
+from traffic_corpus.chunking.bm25 import build_bm25_index, normalize_query, search, tokenize
 from traffic_corpus.chunking.eval import EvalThresholds, evaluate, load_gold
 from traffic_corpus.chunking.lookup import build_lookup, lookup_query
 
@@ -189,6 +189,40 @@ def test_bm25_text_modes_are_recorded_and_distinct():
     assert not search(text_only, "2026 08 15 future_effective")
 
 
+def test_query_normalization_and_rerank_are_deterministic():
+    normalized = normalize_query("Thong tu 79 co hieu luc khi nao")
+    assert "TT-79-2024-BCA" in normalized["query"]
+    assert "effective_date validity" in normalized["query"]
+    chunks = [
+        {
+            "chunk_id": "wrong",
+            "doc_id": "TT-13-2025-BCA",
+            "official_symbol": "13/2025/TT-BCA",
+            "article_path": {"article": "Dieu 12"},
+            "text": "co hieu luc thi hanh",
+            "effective_date": "2025-03-01",
+            "effective_date_verified": True,
+            "status_hint": "in_force",
+        },
+        {
+            "chunk_id": "right",
+            "doc_id": "TT-79-2024-BCA",
+            "official_symbol": "79/2024/TT-BCA",
+            "article_path": {"article": "Dieu 38"},
+            "text": "co hieu luc thi hanh",
+            "effective_date": "2025-01-01",
+            "effective_date_verified": True,
+            "status_hint": "in_force",
+        },
+    ]
+    index = build_bm25_index(chunks, text_mode="text_only")
+    base = search(index, "Thong tu 79 co hieu luc khi nao", query_strategy="base")
+    reranked = search(index, "Thong tu 79 co hieu luc khi nao", query_strategy="normalized_rerank")
+    assert base
+    assert reranked[0]["chunk_id"] == "right"
+    assert reranked[0]["rerank_boost"] > 0
+
+
 def test_evaluator_writes_reports_and_applies_thresholds(tmp_path):
     chunks = [
         {
@@ -301,9 +335,22 @@ cases:
         out_dir=tmp_path / "eval",
         thresholds=EvalThresholds(exact_recall_at_1=1.0),
         bm25_text_modes=["text_only", "enriched_text_lite"],
+        bm25_query_strategies=["base", "normalized"],
     )
     assert report["typed_case_count"] == 2
+    assert report["bm25_query_strategies"] == ["base", "normalized"]
     assert report["metrics"]["by_type"]["exact_citation_lookup"]["recall_at_1"] == 1.0
     assert (tmp_path / "eval" / "report.json").exists()
     assert (tmp_path / "eval" / "report.md").exists()
     assert (tmp_path / "eval" / "failures.md").exists()
+    with pytest.raises(ValueError, match="requires exactly one BM25 text mode"):
+        evaluate(
+            gold_path=gold_path,
+            lookup_path=lookup_path,
+            bm25_path=bm25_path,
+            chunks_path=chunks_path,
+            out_dir=tmp_path / "eval-threshold-matrix",
+            thresholds=EvalThresholds(recall_at_10=1.0),
+            bm25_text_modes=["text_only", "enriched_text_lite"],
+            bm25_query_strategies=["base", "normalized"],
+        )

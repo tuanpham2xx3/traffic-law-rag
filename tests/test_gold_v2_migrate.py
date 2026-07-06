@@ -42,11 +42,19 @@ def test_gold_v2_converter_remaps_chunk_id_by_canonical_location():
     ]
     converted, report = convert_cases(cases, chunks)
     assert report["input_cases"] == 2
-    assert report["converted_cases"] == 1
+    assert report["source_cases_converted"] == 1
+    assert report["emitted_cases"] == 2
+    assert report["converted_cases"] == 2
     assert report["skipped_cases"] == 1
     assert report["remapped_chunk_refs"] == 1
     assert converted[0]["expected_chunk_id"] == "TT-79-2024-BCA::dieu_6::khoan_3::0043"
     assert converted[0]["expected_location"] == {"doc_id": "TT-79-2024-BCA", "article": "6", "clause": "3"}
+    assert converted[1]["type"] == "exact_citation_lookup"
+    assert converted[1]["query"] == "khoan 3 Dieu 6 79/2024"
+    assert converted[1]["expected_chunk_id"] == "TT-79-2024-BCA::dieu_6::khoan_3::0043"
+    assert converted[1]["domain"] == "vehicle_registration"
+    assert converted[1]["reasoning_type"] == "single_hop"
+    assert converted[1]["difficulty"] == "easy"
 
 
 def test_gold_v2_converter_cli_writes_yaml_and_reports(tmp_path):
@@ -110,5 +118,7 @@ def test_gold_v2_converter_cli_writes_yaml_and_reports(tmp_path):
     written = yaml.safe_load(out.read_text(encoding="utf-8"))
     assert written["cases"][0]["type"] == "validity_lookup"
     assert written["cases"][0]["expected_validity"]["status_hint"] == "in_force"
+    assert written["cases"][1]["type"] == "exact_citation_lookup"
+    assert written["cases"][1]["query"] == "khoan 1 Dieu 1 DOC"
     assert report_json.exists()
     assert report_md.exists()

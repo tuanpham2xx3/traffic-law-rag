@@ -12,7 +12,7 @@ from typing import Any
 
 import yaml
 
-from traffic_corpus.chunking.bm25 import BM25_TEXT_MODES, build_bm25_index, search
+from traffic_corpus.chunking.bm25 import BM25_QUERY_STRATEGIES, BM25_TEXT_MODES, build_bm25_index, search
 from traffic_corpus.chunking.lookup import lookup_query
 
 
@@ -229,6 +229,7 @@ def evaluate_bm25_case(case: dict[str, Any], bm25_index: dict[str, Any], *, top_
         doc_id=filters.get("doc_id"),
         topic=filters.get("topic"),
         doc_role=filters.get("doc_role"),
+        query_strategy=str(case.get("query_strategy") or "base"),
     )
     expected_docs = set(case.get("expected_doc_ids") or [])
     relevant_chunks = set(case.get("relevant_chunk_ids") or [])
@@ -313,9 +314,10 @@ def evaluate_typed_bm25_case(
     chunks_by_id: dict[str, dict[str, Any]],
     *,
     top_k: int = 10,
+    query_strategy: str = "base",
 ) -> dict[str, Any]:
     query = str(case.get("query") or case.get("question"))
-    results = search(bm25_index, query, top_k=top_k)
+    results = search(bm25_index, query, top_k=top_k, query_strategy=query_strategy)
     accepted = _accepted_chunk_ids(case)
     expected_location = _expected_location(case)
     rank = None
@@ -350,6 +352,7 @@ def evaluate_typed_bm25_case(
         "mode": "bm25",
         "type": case.get("type"),
         "bm25_text_mode": bm25_index.get("text_mode"),
+        "bm25_query_strategy": query_strategy,
         "query": query,
         "query_date": case.get("query_date") or DEFAULT_QUERY_DATE,
         "tags": case.get("tags") or [case.get("type")],
@@ -433,6 +436,36 @@ def _metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
         row["recall_at_1"] = _rate(row["recall_at_1"], cases)
         row["recall_at_5"] = _rate(row["recall_at_5"], cases)
         row["recall_at_10"] = _rate(row["recall_at_10"], cases)
+    by_bm25_query_strategy: dict[str, dict[str, Any]] = {}
+    for result in bm25:
+        strategy = str(result.get("bm25_query_strategy") or "base")
+        row = by_bm25_query_strategy.setdefault(strategy, {"cases": 0, "passed": 0, "recall_at_1": 0, "recall_at_5": 0, "recall_at_10": 0})
+        row["cases"] += 1
+        row["passed"] += int(bool(result["passed"]))
+        rank = result.get("rank")
+        if rank:
+            row["recall_at_1"] += int(rank <= 1)
+            row["recall_at_5"] += int(rank <= 5)
+            row["recall_at_10"] += int(rank <= 10)
+    for row in by_bm25_query_strategy.values():
+        cases = row["cases"]
+        row["accuracy"] = _rate(row["passed"], cases)
+        row["recall_at_1"] = _rate(row["recall_at_1"], cases)
+        row["recall_at_5"] = _rate(row["recall_at_5"], cases)
+        row["recall_at_10"] = _rate(row["recall_at_10"], cases)
+    by_bm25_combo: dict[str, dict[str, Any]] = {}
+    for result in bm25:
+        combo = f"{result.get('bm25_text_mode') or 'existing_index'}::{result.get('bm25_query_strategy') or 'base'}"
+        row = by_bm25_combo.setdefault(combo, {"cases": 0, "passed": 0, "recall_at_10": 0})
+        row["cases"] += 1
+        row["passed"] += int(bool(result["passed"]))
+        rank = result.get("rank")
+        if rank:
+            row["recall_at_10"] += int(rank <= 10)
+    for row in by_bm25_combo.values():
+        cases = row["cases"]
+        row["accuracy"] = _rate(row["passed"], cases)
+        row["recall_at_10"] = _rate(row["recall_at_10"], cases)
     return {
         "cases": len(results),
         "passed": sum(1 for r in results if r["passed"]),
@@ -448,6 +481,8 @@ def _metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
         "by_tag": by_tag,
         "by_type": by_type,
         "by_bm25_text_mode": by_bm25_text_mode,
+        "by_bm25_query_strategy": by_bm25_query_strategy,
+        "by_bm25_combo": by_bm25_combo,
     }
 
 
@@ -483,6 +518,14 @@ def _write_summary(path: Path, report: dict[str, Any]) -> None:
         lines.extend(["", "## BM25 text modes", "", "| Mode | Cases | Passed | R@1 | R@5 | R@10 |", "|---|---:|---:|---:|---:|---:|"])
         for mode, row in sorted(metrics["by_bm25_text_mode"].items()):
             lines.append(f"| `{mode}` | {row['cases']} | {row['passed']} | {row['recall_at_1']:.3f} | {row['recall_at_5']:.3f} | {row['recall_at_10']:.3f} |")
+    if metrics.get("by_bm25_query_strategy"):
+        lines.extend(["", "## BM25 query strategies", "", "| Strategy | Cases | Passed | R@1 | R@5 | R@10 |", "|---|---:|---:|---:|---:|---:|"])
+        for strategy, row in sorted(metrics["by_bm25_query_strategy"].items()):
+            lines.append(f"| `{strategy}` | {row['cases']} | {row['passed']} | {row['recall_at_1']:.3f} | {row['recall_at_5']:.3f} | {row['recall_at_10']:.3f} |")
+    if metrics.get("by_bm25_combo"):
+        lines.extend(["", "## BM25 mode x strategy", "", "| Combo | Cases | Passed | R@10 |", "|---|---:|---:|---:|"])
+        for combo, row in sorted(metrics["by_bm25_combo"].items()):
+            lines.append(f"| `{combo}` | {row['cases']} | {row['passed']} | {row['recall_at_10']:.3f} |")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -518,6 +561,7 @@ def evaluate(
     out_dir: Path,
     thresholds: EvalThresholds,
     bm25_text_modes: list[str] | None = None,
+    bm25_query_strategies: list[str] | None = None,
 ) -> dict[str, Any]:
     cases = load_gold(gold_path)
     lookup_index = _load_json(lookup_path)
@@ -530,6 +574,13 @@ def evaluate(
         if mode not in BM25_TEXT_MODES:
             raise ValueError(f"invalid BM25 text mode: {mode}")
         indexes_by_mode[mode] = build_bm25_index(chunks, text_mode=mode)
+    query_strategies = bm25_query_strategies or ["base"]
+    for strategy in query_strategies:
+        if strategy not in BM25_QUERY_STRATEGIES:
+            raise ValueError(f"invalid BM25 query strategy: {strategy}")
+    effective_modes = bm25_text_modes or [bm25_index.get("text_mode", "existing_index")]
+    if thresholds.recall_at_10 is not None and (len(effective_modes) > 1 or len(query_strategies) > 1):
+        raise ValueError("recall_at_10 threshold requires exactly one BM25 text mode and one query strategy; matrix runs are diagnostic")
     results = []
     for case in cases:
         if case.get("type") == "exact_citation_lookup":
@@ -537,11 +588,13 @@ def evaluate(
         elif case.get("type"):
             if indexes_by_mode:
                 for mode, index in indexes_by_mode.items():
-                    row = evaluate_typed_bm25_case(case, index, chunks_by_id)
-                    row["id"] = f"{row['id']}::{mode}"
-                    results.append(row)
+                    for strategy in query_strategies:
+                        row = evaluate_typed_bm25_case(case, index, chunks_by_id, query_strategy=strategy)
+                        row["id"] = f"{row['id']}::{mode}::{strategy}"
+                        results.append(row)
             else:
-                results.append(evaluate_typed_bm25_case(case, bm25_index, chunks_by_id))
+                for strategy in query_strategies:
+                    results.append(evaluate_typed_bm25_case(case, bm25_index, chunks_by_id, query_strategy=strategy))
         elif case["mode"] == "location":
             results.append(evaluate_location_case(case, lookup_index))
         else:
@@ -553,7 +606,8 @@ def evaluate(
         "chunks_path": str(chunks_path),
         "chunk_count": len(chunks),
         "typed_case_count": len(typed_cases),
-        "bm25_text_modes": bm25_text_modes or [bm25_index.get("text_mode", "existing_index")],
+        "bm25_text_modes": effective_modes,
+        "bm25_query_strategies": query_strategies,
         "metrics": _metrics(results),
         "results": results,
     }
@@ -598,6 +652,11 @@ def main(argv: list[str] | None = None) -> int:
         default="",
         help="Comma-separated modes to rebuild from --chunks for typed BM25 cases: text_only,enriched_text_lite,enriched_text_full",
     )
+    parser.add_argument(
+        "--bm25-query-strategies",
+        default="base",
+        help="Comma-separated query strategies for typed BM25 cases: base,normalized,normalized_rerank",
+    )
     args = parser.parse_args(argv)
     report = evaluate(
         gold_path=args.gold,
@@ -611,6 +670,7 @@ def main(argv: list[str] | None = None) -> int:
             exact_recall_at_1=args.fail_under_exact_recall_at_1,
         ),
         bm25_text_modes=[mode.strip() for mode in args.bm25_text_modes.split(",") if mode.strip()],
+        bm25_query_strategies=[strategy.strip() for strategy in args.bm25_query_strategies.split(",") if strategy.strip()],
     )
     print(json.dumps({"metrics": report["metrics"], "failed_thresholds": report["failed_thresholds"]}, ensure_ascii=False, indent=2))
     return 1 if report["failed_thresholds"] else 0

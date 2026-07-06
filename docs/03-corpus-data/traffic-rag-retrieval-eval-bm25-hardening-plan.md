@@ -328,18 +328,21 @@ Rules:
 - [x] Freeze OCR validity corpus candidate path.
 - [~] Tao eval set 30-50 cau voi 4 family.
   - Seed fixture da tao: `tests/fixtures/retrieval-bm25-hardening-gold.yaml` voi 7 case ban dau.
-  - Gold v2 dev/validation da migrate thanh `tests/fixtures/retrieval-bm25-hardening-gold-v2-dev-validation.yaml`: 87/90 case dung duoc, 3 refusal skip, 15 chunk refs remap bang canonical location.
+  - Gold v2 dev/validation da migrate thanh `tests/fixtures/retrieval-bm25-hardening-gold-v2-dev-validation.yaml`: 87 source case dung duoc tu 90 input, emit 222 eval case gom 87 natural/validity case + 135 exact-citation subcase, 3 refusal skip, 15 chunk refs remap bang canonical location.
   - Con viec: review failure theo domain/family, khong tune tren sealed test.
 - [x] Dinh nghia canonical location evaluator doc/article/clause/point/text span.
 - [x] Them `query_date` vao validity eval.
-- [~] Chay location/citation eval tren corpus candidate.
-  - Runner da co; can lap lai sau moi lan them gold case.
+- [x] Chay location/citation eval tren corpus candidate.
+  - Gold v2 exact-citation subcases: 135/135 pass, location accuracy 1.000.
 - [x] Build BM25 3 mode: `text_only`, `enriched_text_lite`, `enriched_text_full`.
 - [x] Xuat confusion table theo family.
-- [ ] Them query normalization deterministic.
-- [ ] Them metadata-aware rerank.
+- [x] Them query normalization deterministic.
+  - Hien chi dung trong eval strategy `normalized`; chua promote lam default vi R@10 giam tren Gold v2 dev/validation.
+- [x] Them metadata-aware rerank.
+  - Hien chi dung trong eval strategy `normalized_rerank`; chua promote lam default vi chua vuot `base`.
 - [ ] Re-eval old runtime vs OCR validity candidate.
-- [ ] Chon BM25 mode default dua tren P0 gate, khong dua tren aggregate score.
+- [~] Chon BM25 mode default dua tren P0 gate, khong dua tren aggregate score.
+  - Tam thoi giu query strategy `base`; text mode tot nhat tren Gold v2 dev/validation la `text_only`, can so voi old runtime truoc khi doi runtime default.
 - [ ] Chi thiet ke hybrid sau khi BM25 P0 pass.
 - [ ] Build runtime candidate release sau khi retrieval eval pass.
 
@@ -374,16 +377,54 @@ py -3 -m traffic_corpus.chunking.eval `
   --lookup-index data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/corpus_v1_lookup.json `
   --bm25-index data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/corpus_v1_bm25.json `
   --out-dir data/laws/eval/retrieval_bm25_hardening_gold_v2_dev_validation `
-  --bm25-text-modes text_only,enriched_text_lite,enriched_text_full
+  --bm25-text-modes text_only,enriched_text_lite,enriched_text_full `
+  --bm25-query-strategies base,normalized,normalized_rerank
 ```
 
 Gold v2 dev/validation result on OCR validity corpus:
 
+Migration:
+
+| Metric | Value |
+|---|---:|
+| Input cases | 90 |
+| Source cases converted | 87 |
+| Emitted eval cases | 222 |
+| Exact citation subcases | 135 |
+| Natural scenario cases | 53 |
+| Validity cases | 34 |
+| Skipped refusal/unanswerable | 3 |
+| Remapped chunk refs | 15 |
+
+Eval:
+
+| Metric | Value |
+|---|---:|
+| Total eval rows | 918 |
+| Overall accuracy | 0.856 |
+| Exact citation accuracy | 1.000 |
+| BM25 Recall@10 | 0.831 |
+| BM25 MRR@10 | 0.637 |
+
 | Mode | Cases | R@10 |
 |---|---:|---:|
-| `text_only` | 87 | 0.862 |
-| `enriched_text_lite` | 87 | 0.851 |
-| `enriched_text_full` | 87 | 0.828 |
+| `text_only` | 261 | 0.862 |
+| `enriched_text_lite` | 261 | 0.847 |
+| `enriched_text_full` | 261 | 0.812 |
+
+| Query strategy | Cases | R@10 | Decision |
+|---|---:|---:|---|
+| `base` | 261 | 0.847 | Keep as default |
+| `normalized` | 261 | 0.835 | Eval only |
+| `normalized_rerank` | 261 | 0.839 | Eval only |
+
+Best observed combo:
+
+| Combo | Cases | R@10 |
+|---|---:|---:|
+| `text_only::base` | 87 | 0.862 |
+| `text_only::normalized` | 87 | 0.862 |
+| `text_only::normalized_rerank` | 87 | 0.862 |
 
 Sealed `evals/gold/test.yaml` is not used for tuning this hardening phase. It can be converted only as a diagnostic holdout run with an explicit command.
 
@@ -395,8 +436,8 @@ Phase nay done khi:
 
 - [ ] 4822/4822 chunks verified.
 - [ ] Validity reference validation pass.
-- [ ] `exact_citation_lookup` khong co wrong top-1 citation.
-- [ ] `exact_citation_lookup` Recall@10 gan 100% tren canonical location.
+- [x] `exact_citation_lookup` khong co wrong top-1 citation tren Gold v2 dev/validation derived exact set.
+- [x] `exact_citation_lookup` Recall@10 gan 100% tren canonical location tren Gold v2 dev/validation derived exact set.
 - [ ] `amendment_mapping_lookup` dung relation/chunk sua doi.
 - [ ] `validity_lookup` dung query date, future/conditional khong bi tra nhu active global.
 - [ ] BM25 Recall@10 >= old runtime baseline tren P0/P1, nhung P1 khong duoc bu diem P0.

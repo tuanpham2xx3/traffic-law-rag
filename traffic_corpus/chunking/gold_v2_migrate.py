@@ -18,6 +18,19 @@ DEFAULT_OUT_PATH = Path("tests/fixtures/retrieval-bm25-hardening-gold-v2-dev-val
 DEFAULT_REPORT_JSON = Path("data/laws/eval/retrieval_bm25_hardening/gold_v2_migration_report.json")
 DEFAULT_REPORT_MD = Path("data/laws/eval/retrieval_bm25_hardening/gold_v2_migration_report.md")
 
+DOC_QUERY_ALIASES = {
+    "ND-168-2024": "168/2024",
+    "ND-165-2024": "165/2024",
+    "ND-238-2026": "238/2026",
+    "ND-241-2026": "241/2026",
+    "TT-47-2024-BGTVT": "47/2024",
+    "TT-65-2024-BCA": "65/2024",
+    "TT-79-2024-BCA": "79/2024",
+    "TT-105-2026-BCA": "105/2026",
+    "LAW-TTATGTDB-2024": "36/2024",
+    "LAW-DUONGBO-2024": "35/2024",
+}
+
 
 def _load_jsonl(path: Path) -> list[dict[str, Any]]:
     rows = []
@@ -137,11 +150,29 @@ def _expected_validity(case_type: str, chunk: dict[str, Any]) -> dict[str, Any] 
     return {key: value for key, value in expected.items() if value is not None}
 
 
-def convert_cases(cases: list[dict[str, Any]], chunks: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def exact_query_for_location(location: dict[str, str | None]) -> str | None:
+    if not location.get("doc_id") or not location.get("article"):
+        return None
+    parts = []
+    if location.get("point"):
+        parts.extend(["diem", str(location["point"])])
+    if location.get("clause"):
+        parts.extend(["khoan", str(location["clause"])])
+    parts.extend(["Dieu", str(location["article"]), DOC_QUERY_ALIASES.get(str(location["doc_id"]), str(location["doc_id"]))])
+    return " ".join(parts)
+
+
+def convert_cases(
+    cases: list[dict[str, Any]],
+    chunks: list[dict[str, Any]],
+    *,
+    include_exact_citations: bool = True,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     chunks_by_id, chunks_by_location = build_chunk_lookup(chunks)
     converted: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
     remaps: list[dict[str, Any]] = []
+    source_cases_converted = 0
     for case in cases:
         relevant = [str(chunk_id) for chunk_id in case.get("relevant_chunk_ids") or []]
         if not case.get("answerable") or not relevant:
@@ -190,13 +221,46 @@ def convert_cases(cases: list[dict[str, Any]], chunks: list[dict[str, Any]]) -> 
             item["chunk_id_migration"] = changed
             remaps.extend(changed)
         converted.append(item)
+        source_cases_converted += 1
+        if include_exact_citations:
+            for chunk in mapped_chunks:
+                location = location_from_chunk(chunk)
+                exact_query = exact_query_for_location(location)
+                if not exact_query:
+                    continue
+                converted.append(
+                    {
+                        "id": f"gqv2_{case['split']}_{case['id']}__exact__{chunk['chunk_id']}",
+                        "type": "exact_citation_lookup",
+                        "query": exact_query,
+                        "query_date": str(case.get("as_of_date") or "2026-07-06"),
+                        "expected_chunk_id": chunk["chunk_id"],
+                        "expected_location": _location_for_output(location),
+                        "tags": [
+                            f"gold_v2_{case.get('split')}",
+                            "exact_citation",
+                            str(case.get("domain") or "unknown_domain"),
+                            str(case.get("reasoning_type") or "unknown_reasoning"),
+                        ],
+                        "source_case_id": case.get("id"),
+                        "source_split": case.get("split"),
+                        "source_path": case.get("_source_path"),
+                        "domain": case.get("domain"),
+                        "reasoning_type": case.get("reasoning_type"),
+                        "difficulty": case.get("difficulty"),
+                        "migration_note": "Exact citation case derived from Gold v2 relevant_chunk_ids; source gold files are unchanged.",
+                    }
+                )
     report = {
         "input_cases": len(cases),
+        "source_cases_converted": source_cases_converted,
+        "emitted_cases": len(converted),
         "converted_cases": len(converted),
         "skipped_cases": len(skipped),
         "skipped": skipped,
         "remapped_chunk_refs": len(remaps),
         "remaps": remaps,
+        "include_exact_citations": include_exact_citations,
         "by_type": dict(Counter(case["type"] for case in converted)),
         "by_split": dict(Counter(case["source_split"] for case in converted)),
         "by_reasoning_type": dict(Counter(str(case.get("reasoning_type")) for case in converted)),
@@ -219,7 +283,8 @@ def write_outputs(cases: list[dict[str, Any]], report: dict[str, Any], out_path:
         "# Gold v2 to retrieval hardening migration",
         "",
         f"- Input cases: `{report['input_cases']}`",
-        f"- Converted cases: `{report['converted_cases']}`",
+        f"- Source cases converted: `{report['source_cases_converted']}`",
+        f"- Emitted cases: `{report['emitted_cases']}`",
         f"- Skipped cases: `{report['skipped_cases']}`",
         f"- Remapped chunk refs: `{report['remapped_chunk_refs']}`",
         "",
@@ -244,15 +309,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT_PATH)
     parser.add_argument("--report-json", type=Path, default=DEFAULT_REPORT_JSON)
     parser.add_argument("--report-md", type=Path, default=DEFAULT_REPORT_MD)
+    parser.add_argument("--no-exact-citations", action="store_true", help="Do not emit exact_citation_lookup cases derived from relevant chunks.")
     args = parser.parse_args(argv)
     cases = _load_cases(args.gold)
     chunks = _load_jsonl(args.chunks)
-    converted, report = convert_cases(cases, chunks)
+    converted, report = convert_cases(cases, chunks, include_exact_citations=not args.no_exact_citations)
     report["gold_paths"] = [str(path) for path in args.gold]
     report["chunks_path"] = str(args.chunks)
     report["out_path"] = str(args.out)
     write_outputs(converted, report, args.out, args.report_json, args.report_md)
-    print(json.dumps({key: report[key] for key in ("input_cases", "converted_cases", "skipped_cases", "remapped_chunk_refs", "by_type")}, ensure_ascii=False, indent=2))
+    print(
+        json.dumps(
+            {key: report[key] for key in ("input_cases", "source_cases_converted", "emitted_cases", "skipped_cases", "remapped_chunk_refs", "by_type")},
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
     return 0
 
 

@@ -12,9 +12,43 @@ from typing import Any
 
 
 BM25_TEXT_MODES = {"text_only", "enriched_text_lite", "enriched_text_full"}
+BM25_QUERY_STRATEGIES = {"base", "normalized", "normalized_rerank"}
 
 
 TOKEN_RE = re.compile(r"[\wđĐ]+(?:-[\wđĐ]+)*", re.UNICODE)
+
+DOC_HINTS = [
+    ("ND-168-2024", ["nghi dinh 168", "nd 168", "168/2024"]),
+    ("ND-165-2024", ["nghi dinh 165", "nd 165", "165/2024"]),
+    ("ND-238-2026", ["nghi dinh 238", "nd 238", "238/2026"]),
+    ("ND-241-2026", ["nghi dinh 241", "nd 241", "241/2026"]),
+    ("TT-47-2024-BGTVT", ["thong tu 47", "tt 47", "47/2024"]),
+    ("TT-65-2024-BCA", ["thong tu 65", "tt 65", "65/2024"]),
+    ("TT-79-2024-BCA", ["thong tu 79", "tt 79", "79/2024"]),
+    ("TT-105-2026-BCA", ["thong tu 105", "tt 105", "105/2026"]),
+    ("LAW-TTATGTDB-2024", ["luat trat tu an toan giao thong duong bo", "luat ttatgtdb", "36/2024"]),
+    ("LAW-DUONGBO-2024", ["luat duong bo", "35/2024"]),
+]
+
+QUERY_EXPANSIONS = [
+    ("gplx", "giay phep lai xe"),
+    ("phuc hoi diem", "kiem tra kien thuc phap luat phuc hoi diem giay phep lai xe"),
+    ("tru het diem", "bi tru het diem giay phep lai xe"),
+    ("dang ky xe", "cap chung nhan dang ky xe bien so xe chu xe"),
+    ("bien so", "bien so xe dinh danh"),
+    ("thu hoi", "thu hoi chung nhan dang ky xe bien so xe"),
+    ("kiem dinh khi thai", "dang kiem khi thai xe mo to xe gan may"),
+    ("khi thai", "kiem dinh khi thai xe mo to xe gan may"),
+    ("muc phat", "phat tien xu phat vi pham hanh chinh"),
+    ("nong do con", "miligam 100 mililit mau lit khi tho"),
+    ("qua toc do", "chay qua toc do quy dinh"),
+    ("bao tri", "kiem tra bao duong sua chua dinh ky sua chua dot xuat"),
+    ("hieu luc", "effective_date validity co hieu luc thi hanh"),
+    ("co hieu luc", "effective_date validity"),
+    ("ap dung tu", "effective_date validity"),
+    ("bai bo", "bai bo thay the het hieu luc repeal"),
+    ("thay the", "thay the bai bo hieu luc replace"),
+]
 
 
 def strip_vietnamese_accents(text: str) -> str:
@@ -33,6 +67,55 @@ def tokenize(text: str) -> list[str]:
         if folded != raw:
             tokens.append(folded)
     return tokens
+
+
+def query_hints(query: str) -> dict[str, Any]:
+    folded = strip_vietnamese_accents(query)
+    doc_id = None
+    for candidate, aliases in DOC_HINTS:
+        if any(alias in folded for alias in aliases):
+            doc_id = candidate
+            break
+    article = _group(r"\b(?:dieu)\s+(\d+)\b", folded)
+    clause = _group(r"\b(?:khoan)\s+(\d+)\b", folded)
+    point = _group(r"\b(?:diem)\s+([a-z]+)\b", folded)
+    return {
+        "doc_id": doc_id,
+        "article": article,
+        "clause": clause,
+        "point": "d" if point == "dd" else point,
+        "validity_query": any(term in folded for term in ["hieu luc", "ap dung tu", "bai bo", "thay the", "het hieu luc"]),
+    }
+
+
+def normalize_query(query: str) -> dict[str, Any]:
+    folded = strip_vietnamese_accents(query)
+    additions: list[str] = []
+    for doc_id, aliases in DOC_HINTS:
+        if any(alias in folded for alias in aliases):
+            additions.append(doc_id)
+    for trigger, expansion in QUERY_EXPANSIONS:
+        if trigger in folded:
+            additions.append(expansion)
+    normalized = " ".join([query, folded, *additions]).strip()
+    return {"query": normalized, "applied": additions}
+
+
+def _group(pattern: str, value: str) -> str | None:
+    match = re.search(pattern, value)
+    return match.group(1) if match else None
+
+
+def _article_number(value: Any) -> str | None:
+    match = re.search(r"\d+", str(value or ""))
+    return match.group(0) if match else None
+
+
+def _point_value(value: Any) -> str | None:
+    if value is None:
+        return None
+    point = str(value).lower().replace("đ", "d")
+    return "d" if point == "dd" else point
 
 
 def _validity_bits(chunk: dict[str, Any]) -> list[str]:
@@ -107,6 +190,12 @@ def build_bm25_index(chunks: list[dict[str, Any]], *, text_mode: str = "enriched
                 "doc_id": chunk["doc_id"],
                 "topics": chunk.get("topics", []),
                 "doc_role": chunk.get("doc_role"),
+                "article": _article_number((chunk.get("article_path") or {}).get("article")),
+                "clause": str((chunk.get("article_path") or {}).get("clause")) if (chunk.get("article_path") or {}).get("clause") is not None else None,
+                "point": _point_value((chunk.get("article_path") or {}).get("point")),
+                "effective_date": chunk.get("effective_date"),
+                "effective_date_verified": chunk.get("effective_date_verified"),
+                "status_hint": chunk.get("status_hint") or (chunk.get("validity") or {}).get("status_hint"),
                 "length": len(tokens),
             }
         )
@@ -124,10 +213,15 @@ def search(
     doc_id: str | None = None,
     topic: str | None = None,
     doc_role: str | None = None,
+    query_strategy: str = "base",
 ) -> list[dict[str, Any]]:
+    if query_strategy not in BM25_QUERY_STRATEGIES:
+        raise ValueError(f"invalid BM25 query strategy: {query_strategy}")
     k1 = 1.5
     b = 0.75
-    q_terms = tokenize(query)
+    normalized = normalize_query(query) if query_strategy in {"normalized", "normalized_rerank"} else {"query": query, "applied": []}
+    hints = query_hints(query)
+    q_terms = tokenize(normalized["query"])
     avgdl = float(index.get("avgdl") or 0.0) or 1.0
     idf = index.get("idf", {})
     results = []
@@ -148,9 +242,36 @@ def search(
             denom = freq + k1 * (1 - b + b * dl / avgdl)
             score += float(idf.get(term, 0.0)) * (freq * (k1 + 1) / denom)
         if score > 0:
-            results.append({"score": score, **doc})
+            row = {"score": score, "base_score": score, **doc}
+            if normalized["applied"]:
+                row["normalization_applied"] = normalized["applied"]
+            if query_strategy == "normalized_rerank":
+                boost = rerank_boost(doc, hints)
+                row["rerank_boost"] = boost
+                row["score"] = score + boost
+            results.append(row)
     results.sort(key=lambda r: (-r["score"], r["chunk_id"]))
     return results[:top_k]
+
+
+def rerank_boost(doc: dict[str, Any], hints: dict[str, Any]) -> float:
+    boost = 0.0
+    if hints.get("doc_id") and doc.get("doc_id") == hints["doc_id"]:
+        boost += 3.0
+    if hints.get("article") and doc.get("article") == hints["article"]:
+        boost += 2.0
+    if hints.get("clause") and doc.get("clause") == hints["clause"]:
+        boost += 1.25
+    if hints.get("point") and doc.get("point") == hints["point"]:
+        boost += 1.0
+    if hints.get("validity_query"):
+        if doc.get("effective_date"):
+            boost += 0.75
+        if doc.get("effective_date_verified"):
+            boost += 0.5
+        if doc.get("status_hint"):
+            boost += 0.25
+    return boost
 
 
 def write_bm25(path: Path, index: dict[str, Any]) -> None:
