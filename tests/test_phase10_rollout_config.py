@@ -60,15 +60,16 @@ def test_config_rejects_unknown_variants_and_missing_bm25_rollback():
         rollout_config_from_dict(values)
 
 
-def test_config_accepts_bm25_validity_candidate_without_changing_default():
+@pytest.mark.parametrize("candidate", ["bm25_validity_candidate", "bm25_validity_location_locked_candidate"])
+def test_config_accepts_bm25_validity_candidates_without_changing_default(candidate):
     default = default_rollout_config()
     assert default.candidate_retriever == "routed_intent_rerank"
 
     values = default.to_dict(include_fingerprint=False)
-    values["candidate_retriever"] = "bm25_validity_candidate"
+    values["candidate_retriever"] = candidate
     config = rollout_config_from_dict(values)
 
-    assert config.candidate_retriever == "bm25_validity_candidate"
+    assert config.candidate_retriever == candidate
     assert config.control_retriever == "bm25_safe_router"
     assert config.rollback_retriever == "bm25_safe_router"
 

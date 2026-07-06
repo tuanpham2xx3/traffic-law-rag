@@ -1,0 +1,70 @@
+{
+  "checks": {
+    "ablation_candidate_present": true,
+    "ablation_exact_r10_gate": true,
+    "ablation_overall_r10_ge_control": true,
+    "ablation_pass_to_fail_zero": true,
+    "ablation_validity_r10_ge_control": true,
+    "ablation_validity_regression_zero": true,
+    "ablation_warm_p99_ratio_gate": true,
+    "ablation_wrong_top1_zero": true,
+    "answer_hygiene_checks_pass": true,
+    "answer_hygiene_for_location_locked": true,
+    "answer_hygiene_pass": true,
+    "canary_config_bounded_to_5_percent": true,
+    "canary_config_candidate_exact": true,
+    "canary_config_scope_narrow": true,
+    "owner_approval_valid": false,
+    "production_candidate_not_promoted": true,
+    "production_default_remains_bm25_safe_router": true,
+    "production_rollback_safe": true,
+    "rollback_rehearsal_pass": true,
+    "shadow_candidate_exact": true,
+    "shadow_exact_recall_at_10_gate": true,
+    "shadow_latency_denominators_present": true,
+    "shadow_pass_to_fail_zero": true,
+    "shadow_source_verification_100": true,
+    "shadow_technical_checks_pass": true,
+    "shadow_validity_recall_at_10_not_below_control": true,
+    "shadow_validity_regression_zero": true,
+    "shadow_warm_p95_ratio_gate": true,
+    "shadow_warm_p99_ratio_gate": true,
+    "shadow_wrong_top1_zero": true,
+    "source_artifact_redaction_pass": true
+  },
+  "decision": "phase16_location_locked_keep_shadow",
+  "metrics": {
+    "ablation": {
+      "candidate_exact_recall_at_10": 1.0,
+      "candidate_pass_to_fail_regression_count": 0,
+      "candidate_recall_at_10": 0.972972972972973,
+      "candidate_source_verification_proxy": 0.972972972972973,
+      "candidate_validity_recall_at_10": 0.9705882352941176,
+      "candidate_validity_regression_count": 0,
+      "candidate_warm_latency_ms": {
+        "max": 153.81789999082685,
+        "p95": 99.4905999978073,
+        "p99": 141.36259999941103
+      },
+      "candidate_warm_latency_p95_control_ratio": 1.0008470279665962,
+      "candidate_warm_latency_p99_control_ratio": 1.1780442457750657,
+      "candidate_wrong_top1_exact_citation_count": 0,
+      "control_exact_recall_at_10": 0.8148148148148148,
+      "control_recall_at_10": 0.8288288288288288,
+      "control_validity_recall_at_10": 0.8823529411764706,
+      "control_wrong_top1_exact_citation_count": 78
+    },
+    "shadow": {
+      "candidate_exact_recall_at_10": 1.0,
+      "candidate_recall_at_10": 0.972972972972973,
+      "candidate_validity_recall_at_10": 0.9705882352941176,
+      "candidate_warm_p95_control_ratio": 0.9886414259530505,
+      "candidate_warm_p99_control_ratio": 1.064871293222507,
+      "control_recall_at_10": 0.8288288288288288,
+      "pass_to_fail_regression_count": 0,
+      "source_verification_pass_rate": 1.0,
+      "validity_regression_count": 0,
+      "wrong_top1_exact_citation_count": 0
+    }
+  }
+}

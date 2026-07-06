@@ -3,7 +3,7 @@
 Status:
 
 ```text
-approval_requested / canary_only / production_default_not_promoted
+phase16_gate_implemented / approval_requested / canary_only / production_default_not_promoted
 ```
 
 Candidate:
@@ -79,7 +79,9 @@ Generic Phase 10 `--owner-approved` or deployment evidence with `runtime_default
 
 ## Blockers Before Live Canary
 
-Live canary remains blocked until all of these exist and pass:
+Live canary remains blocked until owner approval is supplied and the gate remains passing.
+
+Implemented and passing:
 
 - candidate-specific canary config supports `bm25_validity_location_locked_candidate`.
 - feature flag or kill switch can route immediately back to `bm25_safe_router`.
@@ -87,6 +89,29 @@ Live canary remains blocked until all of these exist and pass:
 - answer-shadow uses `ProductionRuntime.answer()` with real or replayed contexts.
 - artifact/log redaction scan is real, not hardcoded.
 - latency gate includes warm p95/p99 absolute values and p95/p99 control ratios.
+
+Still required:
+
+- owner approval JSON with `approval_type=canary_only`.
+- approved canary config fingerprint.
+
+Phase 16 gate output:
+
+```text
+data/laws/eval/bm25_location_locked_canary/
+```
+
+Current gate decision:
+
+```text
+phase16_location_locked_keep_shadow
+```
+
+Only failing check:
+
+```text
+owner_approval_valid=False
+```
 
 ## Planned Runtime Flags
 

@@ -1599,6 +1599,8 @@ Planned output:
 
 ```text
 data/laws/eval/bm25_location_locked_canary/
+  report.json
+  canary_config.json
   canary_summary.md
   canary_metrics.json
   candidate_vs_control.jsonl
@@ -1610,6 +1612,65 @@ data/laws/eval/bm25_location_locked_canary/
 ```
 
 `candidate_vs_control.jsonl` must be redacted. It may include hashes, case IDs, route kind, metrics, and chunk IDs. It must not include raw query text, prompts, provider payloads, or answer text.
+
+Implementation status:
+
+```text
+implemented / phase16_location_locked_keep_shadow / live_canary_not_started
+```
+
+Implemented gate:
+
+```text
+traffic_eval/gates/bm25_location_locked_canary_gate.py
+tests/test_bm25_location_locked_canary_gate.py
+```
+
+Actual output:
+
+```text
+data/laws/eval/bm25_location_locked_canary/
+```
+
+Actual Phase 16 decision:
+
+```text
+phase16_location_locked_keep_shadow
+```
+
+Only failing check:
+
+```text
+owner_approval_valid=False
+```
+
+Technical checks passing:
+
+```text
+shadow technical checks: pass
+answer hygiene: pass
+redaction scan: pass
+rollback rehearsal: pass
+production default unchanged: pass
+candidate config bounded to 5 percent: pass
+```
+
+Actual Phase 16 metrics:
+
+```text
+Shadow overall R@10: 0.8288288288288288 -> 0.972972972972973
+Shadow exact citation R@10: 1.0
+Shadow validity R@10: 0.9705882352941176
+Shadow wrong top-1 exact: 0
+Shadow pass-to-fail: 0
+Shadow validity regressions: 0
+Shadow source verification: 1.0
+Shadow warm p95 ratio: 0.9886414259530505
+Shadow warm p99 ratio: 1.064871293222507
+Ablation warm p99 ratio: 1.1780442457750657
+```
+
+Phase 16 is complete as a canary-readiness implementation. Live canary remains blocked until a valid owner approval JSON names `bm25_validity_location_locked_candidate`, `canary_only`, `bm25_safe_router` rollback, bounded traffic, and the approved canary config fingerprint.
 
 ### Stop Conditions
 
