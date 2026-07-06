@@ -1,0 +1,363 @@
+# Traffic-RAG - Retrieval Evaluation + BM25 Hardening
+
+Tai lieu nay la plan thuc thi cho phase tiep theo sau OCR validity corpus. Muc tieu la lam chac location/citation retrieval va BM25 baseline truoc khi dua hybrid/vector vao runtime.
+
+Phase hien tai:
+
+```text
+Retrieval Evaluation + BM25 Hardening
+```
+
+Chua thuoc phase nay:
+
+```text
+Production Hybrid
+Graphiti
+LangGraph
+Agent Runtime
+```
+
+---
+
+## 1. Corpus candidate
+
+Freeze corpus candidate hien tai:
+
+```text
+data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks
+```
+
+Trang thai:
+
+| Metric | Value |
+|---|---:|
+| Chunks | 4822 |
+| Unique chunk IDs | 4822 |
+| Verified chunks | 4822 |
+| Unverified chunks | 0 |
+| Validity reference validation | pass |
+
+Nguyen tac:
+
+- Khong sua OCR output nua tru khi co blocker bug.
+- Moi thay doi retrieval phai eval tren corpus candidate nay.
+- Neu OCR/chunking thay doi lam drift chunk ID, evaluator phai uu tien canonical location hon raw ordinal chunk ID.
+
+---
+
+## 2. Eval families
+
+Eval set can co 30-50 query ban dau, chia rieng thanh cac family:
+
+| Type | Muc dich | Gate |
+|---|---|---|
+| `exact_citation_lookup` | Query co citation ro, expect dung doc/article/clause/point | P0 |
+| `amendment_mapping_lookup` | Query hoi noi dung bi sua doi, expect chunk trong van ban sua doi | P0 |
+| `validity_lookup` | Query hoi hieu luc/ngay ap dung/hien hanh/future/conditional | P0 |
+| `natural_scenario_lookup` | Query doi thuong, dien dat tu nhien | P1 diagnostic |
+
+Gate gan 100% chi ap dung cho `exact_citation_lookup` tren canonical location, khong ap dat cho query amendment mapping hoac natural scenario.
+
+### Gold schema
+
+Moi eval item nen co:
+
+```yaml
+- id: nd168_d32_k1_b_exact
+  type: exact_citation_lookup
+  query: "diem b khoan 1 Dieu 32 Nghi dinh 168"
+  query_date: "2026-07-06"
+  expected_chunk_id: "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+  expected_location:
+    doc_id: "ND-168-2024"
+    article: "32"
+    clause: "1"
+    point: "b"
+  note: "Exact citation lookup; semantic/vector must not override."
+```
+
+Fields supported:
+
+- `id`
+- `type`
+- `query`
+- `query_date`
+- `expected_chunk_id`
+- `accepted_chunk_ids`
+- `expected_location`
+- `expected_validity`
+- `expected_relation_type`
+- `note`
+
+### Seed cases
+
+```yaml
+- id: nd168_d32_k1_b_exact
+  type: exact_citation_lookup
+  query: "diem b khoan 1 Dieu 32 Nghi dinh 168"
+  query_date: "2026-07-06"
+  expected_chunk_id: "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+  expected_location: {doc_id: "ND-168-2024", article: "32", clause: "1", point: "b"}
+
+- id: nd238_d20_k5_n_amendment
+  type: amendment_mapping_lookup
+  query: "diem n khoan 5 Dieu 20 Nghi dinh 238"
+  query_date: "2026-07-06"
+  expected_chunk_id: "ND-238-2026::dieu_7::khoan_1::diem_dd::0017"
+  expected_relation_type: "amends"
+  note: "Query noi Dieu 20 cua van ban bi sua doi; expected la chunk Dieu 7 cua ND-238."
+
+- id: nd238_d26_k7_l_amendment
+  type: amendment_mapping_lookup
+  query: "diem l khoan 7 Dieu 26 Nghi dinh 238"
+  query_date: "2026-07-06"
+  expected_chunk_id: "ND-238-2026::dieu_9::khoan_1::diem_l::0031"
+  expected_relation_type: "amends"
+  note: "Query noi Dieu 26 cua van ban bi sua doi; expected la chunk Dieu 9 cua ND-238."
+
+- id: nd168_emissions_conditional_validity
+  type: validity_lookup
+  query: "diem b khoan 1 Dieu 32 Nghi dinh 168 co hieu luc khi nao"
+  query_date: "2026-07-06"
+  expected_chunk_id: "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+  expected_validity:
+    status_hint: "conditional_effective_date"
+    conditional_special_case: true
+```
+
+---
+
+## 3. Canonical location evaluator
+
+Khong chi cham bang raw `chunk_id`, vi OCR moi co the lam drift ordinal ID.
+
+Canonical match gom:
+
+```text
+doc_id
+article
+clause
+point
+text span / snippet khi can
+```
+
+Policy:
+
+- Exact citation parse duoc va match duy nhat: hard match thang BM25/vector.
+- Exact citation parse duoc nhung khong tim thay: fail closed, khong am tham fallback semantic.
+- Exact citation parse duoc nhung co nhieu candidate: return/log `ambiguous`, khong doan.
+- Exact citation top-1 sai nang hon no-match.
+
+Confusion labels:
+
+| Label | Meaning |
+|---|---|
+| `missing` | Khong co ket qua dung trong top-k |
+| `wrong_doc` | Sai van ban |
+| `wrong_article` | Dung doc nhung sai Dieu |
+| `wrong_clause` | Dung Dieu nhung sai Khoan |
+| `wrong_point` | Dung Khoan nhung sai Diem |
+| `ambiguous` | Nhieu candidate khong du confidence |
+| `validity_wrong` | Retrieval/evidence dung chunk nhung sai trang thai hieu luc |
+| `gold_unclear` | Gold chua du ro |
+
+---
+
+## 4. Metrics and gates
+
+Metrics:
+
+```text
+Recall@1
+Recall@5
+Recall@10
+MRR@10
+doc_id match
+article match
+clause match
+point match
+confusion table
+```
+
+P0 gate:
+
+- `exact_citation_lookup`: near 100% location lookup, uu tien Recall@1/MRR hon aggregate Recall@10.
+- `amendment_mapping_lookup`: accepted chunk/location phai dung relation sua doi, khong chi dung doc.
+- `validity_lookup`: phai dung evidence va trang thai hieu luc theo `query_date`.
+- No wrong top-1 citation cho exact citation.
+- Exact citation ambiguity phai fail closed.
+
+P1 diagnostic:
+
+- `natural_scenario_lookup` theo doi Recall/MRR, khong cho bu diem P0.
+
+Default `query_date` neu item khong khai bao:
+
+```text
+2026-07-06
+```
+
+---
+
+## 5. BM25 modes
+
+So sanh 3 mode tren cung eval set:
+
+| Mode | Content |
+|---|---|
+| `text_only` | Chi `text` chunk goc |
+| `enriched_text_lite` | `text` + `doc_id` + title + article/khoan/diem path |
+| `enriched_text_full` | lite + validity/effective/status/source metadata |
+
+Risk:
+
+- `enriched_text_full` co the thang do leak metadata/title/status, khong phai vi semantic text tot hon.
+- Khong chon full lam default neu no lam hong exact citation hoac overfit validity gold.
+
+Expected default candidate:
+
+```text
+enriched_text_lite
+```
+
+`enriched_text_full` chi nen uu tien cho query hoi hieu luc/thoi gian neu eval chung minh co loi.
+
+---
+
+## 6. Query normalization
+
+Search phai chay ca:
+
+```text
+original_query
+normalized_query
+```
+
+Normalization seed:
+
+| Input | Output |
+|---|---|
+| `nghi dinh 168` | `ND-168-2024` |
+| `nghi dinh 238` | `ND-238-2026` |
+| `dieu 32 khoan 1 diem b` | `dieu_32 khoan_1 diem_b` |
+| `hieu luc`, `co hieu luc`, `ap dung tu` | `effective_date validity` |
+| `xe may` | `xe mo to, xe gan may` |
+| `xi nhan` | `tin hieu bao re` |
+| `vuot den do` | `khong chap hanh hieu lenh den tin hieu giao thong` |
+| `kiem dinh khi thai xe may` | `kiem dinh khi thai xe mo to, xe gan may` |
+
+Can log normalization applied de debug false positive.
+
+---
+
+## 7. Metadata-aware rerank
+
+Sau BM25 top-k, rerank nhe bang metadata:
+
+Positive signals:
+
+- exact `doc_id` match
+- exact article match
+- exact clause/khoan match
+- exact point/diem match
+- `effective_date` / `status_hint` match khi query hoi validity
+- `official_source_refs` va `effective_date_verified` khi query hoi moc phap ly
+
+Negative signals:
+
+- `future_effective` penalty neu user hoi luat hien hanh tai query date.
+- `conditional_effective_date` phai duoc tra nhu conditional, khong coi nhu active global.
+
+Hard invariant:
+
+```text
+semantic/vector must not override exact citation hard match
+```
+
+---
+
+## 8. Re-eval matrix
+
+Moi thay doi phai so sanh:
+
+| Run | Purpose |
+|---|---|
+| old runtime corpus | baseline hien hanh |
+| OCR validity corpus before normalization/rerank | baseline candidate |
+| OCR validity corpus after normalization/rerank | candidate improved |
+| BM25 text_only | content-only control |
+| BM25 enriched_text_lite | likely default |
+| BM25 enriched_text_full | validity-heavy diagnostic |
+
+Report outputs:
+
+```text
+data/laws/eval/retrieval_bm25_hardening/report.json
+data/laws/eval/retrieval_bm25_hardening/report.md
+data/laws/eval/retrieval_bm25_hardening/failures.md
+```
+
+---
+
+## 9. Hybrid retrieval gate
+
+Chi bat hybrid sau khi BM25 hard gates pass.
+
+Hybrid design later:
+
+```text
+BM25 top 50
+Vector top 50
+Merge candidates
+Rerank by citation/location/metadata
+Final top 10
+```
+
+Hybrid dung chu yeu cho `natural_scenario_lookup`.
+
+Rules:
+
+- Vector khong override exact citation.
+- Neu exact parser kich hoat va co hard match, semantic chi duoc rerank trong tap candidate phu hop location hoac khong chay.
+- Negative tests phai bao gom citation khong ton tai, ambiguous citation, query truoc/sau ngay hieu luc, van ban future-effective.
+
+---
+
+## 10. Checklist
+
+- [ ] Freeze OCR validity corpus candidate path.
+- [ ] Tao eval set 30-50 cau voi 4 family.
+- [ ] Dinh nghia canonical location evaluator doc/article/clause/point/text span.
+- [ ] Them `query_date` vao validity eval.
+- [ ] Chay location/citation eval tren corpus candidate.
+- [ ] Build BM25 3 mode: `text_only`, `enriched_text_lite`, `enriched_text_full`.
+- [ ] Xuat confusion table theo family.
+- [ ] Them query normalization deterministic.
+- [ ] Them metadata-aware rerank.
+- [ ] Re-eval old runtime vs OCR validity candidate.
+- [ ] Chon BM25 mode default dua tren P0 gate, khong dua tren aggregate score.
+- [ ] Chi thiet ke hybrid sau khi BM25 P0 pass.
+- [ ] Build runtime candidate release sau khi retrieval eval pass.
+
+---
+
+## 11. Definition of Done
+
+Phase nay done khi:
+
+- [ ] 4822/4822 chunks verified.
+- [ ] Validity reference validation pass.
+- [ ] `exact_citation_lookup` khong co wrong top-1 citation.
+- [ ] `exact_citation_lookup` Recall@10 gan 100% tren canonical location.
+- [ ] `amendment_mapping_lookup` dung relation/chunk sua doi.
+- [ ] `validity_lookup` dung query date, future/conditional khong bi tra nhu active global.
+- [ ] BM25 Recall@10 >= old runtime baseline tren P0/P1, nhung P1 khong duoc bu diem P0.
+- [ ] Location/citation khong regression.
+- [ ] Runtime smoke test pass neu build release candidate.
+- [ ] RAG answer khong lo cac tu noi bo nhu `chunk`, `indexed`, `theo nguon indexed`.
+
+Nguyen tac chot:
+
+```text
+Location/legal correctness first. Retrieval score second.
+```
