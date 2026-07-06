@@ -660,6 +660,120 @@ Ket qua smoke gan nhat:
 - MinerU smoke 2026-07-05 tren `ND-168-2024`: ingest thanh cong, route `mineru`, 121 article headings, chunking thanh 1058 chunks. Van con nhieu OCR warning ve dau tieng Viet, can benchmark/review truoc khi thay corpus chinh.
 - Batch `auto` OCR duel voi Tesseract `vie`: 4813 chunks, backend route 6 `pdfplumber`, 7 `tesseract`, 1 `mineru`; Recall@10 hien tai 0.625 va chua dat nguong promote.
 
+### Phase OCR-7 - Migrate validity metadata tu corpus cu
+
+Muc tieu: dua metadata thoi gian hieu luc phap ly tu corpus cu sang corpus OCR moi, nhung khong gan nham vao chunk moi khi `chunk_id` bi lech do OCR/chunking thay doi.
+
+Nguon metadata hien tai:
+
+| File | Vai tro |
+|---|---|
+| `data/laws/metadata/validity_overrides.yaml` | Metadata hieu luc da review cho corpus cu |
+| `data/laws/chunks/corpus_v1_chunks.jsonl` | Corpus cu da co chunk IDs dung trong validity overrides |
+| `data/laws/preprocessed/_runs/ocr_auto_duel_vie_fixed_chunks/corpus_v1_chunks.jsonl` | Corpus OCR moi da fix tieng Viet, chua apply validity |
+
+So lieu kiem tra 2026-07-06:
+
+- `validity_overrides.yaml` co 12 document overrides, 5 provision overrides, 26 chunk overrides.
+- Corpus cu co 4075 chunk IDs; corpus OCR fixed moi co 4818 chunk IDs.
+- Chunk IDs trung truc tiep: 2691. Phan con lai can map lai, khong duoc copy mu.
+- Corpus OCR fixed hien chua co field `validity`, `effective_date`, `status_hint` vi build bang `--skip-validity-metadata`.
+
+Quy tac tai su dung:
+
+| Loai metadata | Cach migrate | Rui ro |
+|---|---|---|
+| Document-level | Reuse theo `doc_id` neu van co document trong corpus OCR moi | Thap |
+| Provision-level | Reuse theo prefix `doc_id::dieu_x::...` neu prefix match chunk moi | Thap-vua |
+| Chunk override | Phai map old chunk -> new chunk bang exact ID hoac stable location/text similarity | Cao |
+| `source_chunk_ids` / `related_chunk_ids` | Phai rewrite sang chunk moi neu target chunk ID doi | Cao |
+| Official source refs | Reuse nguyen trang, khong phu thuoc chunk ID | Thap |
+
+Thiet ke mapping:
+
+1. Tao index cho old chunks va OCR chunks theo cac key:
+   - `chunk_id` exact.
+   - `doc_id`.
+   - provision prefix, vi du `ND-238-2026::dieu_7::khoan_1::diem_c`.
+   - `article_path` gom dieu/khoan/diem neu co.
+   - normalized text fingerprint: lower-case, strip dau cau thua, bo page marker, lay hash ngan.
+2. Map theo thu tu uu tien:
+   - Exact `chunk_id` match: confidence `exact`.
+   - Same `doc_id` + same provision prefix + text similarity cao: confidence `high`.
+   - Same `doc_id` + same article_path + gan nhat ve text/page: confidence `medium`.
+   - Nhieu ung vien hoac khong co ung vien: confidence `ambiguous`/`unmatched`, khong auto-apply.
+3. Rewrite metadata:
+   - Giu `documents` va `provisions` neu validate duoc tren corpus OCR moi.
+   - Tao section `chunks` moi voi key OCR chunk ID moi cho cac override high-confidence.
+   - Rewrite tat ca `source_chunk_ids`, `related_chunk_ids`, va nested `source_chunk_id` neu old ID da map duoc.
+   - Neu source/reference khong map duoc thi giu trong report, khong dua vao candidate authoritative.
+4. Sinh report de review:
+   - Tong so exact/high/medium/ambiguous/unmatched.
+   - Danh sach old ID -> new ID, confidence, score, snippet old/new.
+   - Danh sach document/provision khong con match.
+   - Danh sach relation/source ref khong rewrite duoc.
+
+Artifact du kien:
+
+```text
+data/laws/metadata/validity_overrides.ocr_migrated.yaml
+data/laws/preprocessed/_runs/validity_migration/validity_migration_report.json
+data/laws/preprocessed/_runs/validity_migration/validity_migration_report.md
+data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/
+```
+
+Command du kien:
+
+```powershell
+py -3 -m traffic_corpus.validity_migration `
+  --old-chunks data/laws/chunks/corpus_v1_chunks.jsonl `
+  --new-chunks data/laws/preprocessed/_runs/ocr_auto_duel_vie_fixed_chunks/corpus_v1_chunks.jsonl `
+  --metadata data/laws/metadata/validity_overrides.yaml `
+  --out-metadata data/laws/metadata/validity_overrides.ocr_migrated.yaml `
+  --out-report-json data/laws/preprocessed/_runs/validity_migration/validity_migration_report.json `
+  --out-report-md data/laws/preprocessed/_runs/validity_migration/validity_migration_report.md
+
+py -3 -m traffic_corpus.chunking `
+  --input data/laws/preprocessed/_runs/ocr_auto_duel_vie_fixed_md `
+  --out-dir data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks `
+  --skip-citation-quality `
+  --validity-metadata data/laws/metadata/validity_overrides.ocr_migrated.yaml
+```
+
+Luu y: `--validity-metadata` la flag can them vao `traffic_corpus.chunking.__main__` trong phase nay; hien CLI chi load duong dan mac dinh `data/laws/metadata/validity_overrides.yaml`.
+
+Checklist implementation:
+
+- [ ] Them migration tool `traffic_corpus/validity_migration.py`.
+- [ ] Them flag `--validity-metadata` cho chunking CLI de apply candidate metadata ma khong ghi de file review chinh.
+- [ ] Them text/location matching helper co score va confidence ro rang.
+- [ ] Validate document IDs trong metadata cu ton tai trong corpus OCR moi.
+- [ ] Validate provision prefixes co it nhat mot chunk OCR moi match.
+- [ ] Rewrite chunk override IDs chi khi confidence `exact` hoac `high`.
+- [ ] Rewrite `source_chunk_ids`, `related_chunk_ids`, nested `source_chunk_id`.
+- [ ] Sinh report Markdown de review cac match ambiguous/unmatched.
+- [ ] Chay apply validity vao OCR fixed chunks bang migrated metadata.
+- [ ] Chay `py -3 -m pytest tests/test_validity_metadata.py -q`.
+- [ ] Chay retrieval/eval validity nho truoc khi promote runtime corpus.
+
+Exit criteria:
+
+- [ ] 12/12 document-level validity overrides duoc reuse hoac co ly do fail ro.
+- [ ] 5/5 provision-level overrides match prefix trong corpus OCR moi.
+- [ ] 100% chunk overrides duoc phan loai exact/high/medium/ambiguous/unmatched trong report.
+- [ ] Khong auto-apply override nao co confidence ambiguous/unmatched.
+- [ ] Tat ca `source_chunk_ids` trong migrated metadata tro den chunk OCR moi hoac duoc dua vao report can review.
+- [ ] `validate_validity_metadata()` pass.
+- [ ] `validate_validity_references()` pass voi migrated corpus.
+- [ ] Query co moc thoi gian hieu luc khong regression, dac biet cac van ban 2026 chua/toi ngay hieu luc.
+
+Luu y phap ly/RAG:
+
+- Fail closed: neu khong map duoc metadata hieu luc, chunk do khong duoc gan hieu luc suy doan.
+- Ngay hien tai khi lap ke hoach la 2026-07-06; `ND-238-2026` co `effective_date: 2026-08-15`, nen van phai duoc xem la `future_effective` cho toi 2026-08-15.
+- `status_hint` trong metadata chi la hint; runtime nen tinh trang thai theo ngay truy van khi co `effective_date`, `expiry_date`, amendment/repeal relation.
+- Official source URL va note da review duoc giu nguyen, nhung chunk-level citation/source evidence phai tro ve chunk OCR moi.
+
 ---
 
 ## 9. Checklist kiem thu
