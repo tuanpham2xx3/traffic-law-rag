@@ -15,7 +15,7 @@
     "canary_config_bounded_to_5_percent": true,
     "canary_config_candidate_exact": true,
     "canary_config_scope_narrow": true,
-    "owner_approval_valid": false,
+    "owner_approval_valid": true,
     "production_candidate_not_promoted": true,
     "production_default_remains_bm25_safe_router": true,
     "production_rollback_safe": true,
@@ -51,10 +51,10 @@
       "legal_citation"
     ]
   },
-  "decision": "phase16_location_locked_keep_shadow",
+  "decision": "phase16_location_locked_ready_for_controlled_canary",
   "git": {
     "branch": "main",
-    "commit": "5caa9d35717e8353a71963afde7c6861ea3a1373"
+    "commit": "3f2c0bf0d3e2af38a2349d7f3bf7b7c48f11f2e7"
   },
   "metrics": {
     "ablation": {
@@ -91,20 +91,45 @@
     }
   },
   "owner_approval": {
-    "present": false,
-    "reason": "missing",
-    "redacted_payload": null,
-    "valid": false
+    "checks": {
+      "approval_type_canary_only": true,
+      "artifact_evidence_present": true,
+      "candidate_exact": true,
+      "config_fingerprint_matches": true,
+      "max_traffic_percent_bounded": true,
+      "minimum_requests_sufficient": true,
+      "observation_window_sufficient": true,
+      "owner_id_present": true,
+      "rollback_owner_present": true,
+      "rollback_retriever_safe": true
+    },
+    "present": true,
+    "reason": "valid",
+    "redacted_payload": {
+      "approval_type": "canary_only",
+      "approved_at": "2026-07-06T00:00:00Z",
+      "canary_config_fingerprint": "27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c",
+      "candidate": "bm25_validity_location_locked_candidate",
+      "max_traffic_percent": 5.0,
+      "minimum_eligible_requests": 100,
+      "notes": "Approved for controlled canary readiness only. Production default remains bm25_safe_router. This does not approve 100 percent traffic, default promotion, or hybrid/vector rollout.",
+      "observation_minutes": 30,
+      "owner_id": "[REDACTED]",
+      "phase15_artifact_commit": "21c3d54",
+      "rollback_owner": "[REDACTED]",
+      "rollback_retriever": "bm25_safe_router"
+    },
+    "valid": true
   },
   "redaction_scan": {
     "failures": [],
     "output_scan": {
       "failures": [],
       "passed": true,
-      "scanned_files": 10
+      "scanned_files": 11
     },
     "passed": true,
-    "scanned_files": 14
+    "scanned_files": 15
   },
   "rollback_check": {
     "after_candidate_disabled": {

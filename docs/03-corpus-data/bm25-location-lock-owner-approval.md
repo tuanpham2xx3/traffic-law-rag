@@ -3,7 +3,7 @@
 Status:
 
 ```text
-phase16_gate_implemented / approval_requested / canary_only / production_default_not_promoted
+phase17_approval_validated / controlled_canary_ready / production_default_not_promoted
 ```
 
 Candidate:
@@ -90,10 +90,17 @@ Implemented and passing:
 - artifact/log redaction scan is real, not hardcoded.
 - latency gate includes warm p95/p99 absolute values and p95/p99 control ratios.
 
-Still required:
+Approval artifact:
 
-- owner approval JSON with `approval_type=canary_only`.
-- approved canary config fingerprint.
+```text
+data/laws/eval/bm25_location_locked_canary/controlled_canary_owner_approval.json
+```
+
+Approved canary config fingerprint:
+
+```text
+27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c
+```
 
 Phase 16 gate output:
 
@@ -104,14 +111,16 @@ data/laws/eval/bm25_location_locked_canary/
 Current gate decision:
 
 ```text
-phase16_location_locked_keep_shadow
+phase16_location_locked_ready_for_controlled_canary
 ```
 
-Only failing check:
+Current approval check:
 
 ```text
-owner_approval_valid=False
+owner_approval_valid=True
 ```
+
+All Phase 17 gate checks pass. This approval is canary-only and does not approve production default promotion.
 
 ## Planned Runtime Flags
 
@@ -149,4 +158,4 @@ Pause or rollback immediately if any occur:
 
 ## Next Decision
 
-The next valid decision is controlled canary planning. Production default promotion remains a later, separate owner decision after successful canary evidence.
+The next valid decision is controlled canary observation using the bounded canary config. Production default promotion remains a later, separate owner decision after successful canary evidence.

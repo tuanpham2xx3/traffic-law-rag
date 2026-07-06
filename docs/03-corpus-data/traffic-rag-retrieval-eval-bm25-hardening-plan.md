@@ -1690,4 +1690,120 @@ Pause or rollback immediately if any stop condition appears:
 
 Successful Phase 16 canary evidence may justify a later owner review for broader rollout. It does not by itself promote production default.
 
-Production default promotion requires a separate Phase 17 decision with fresh evidence and explicit owner approval naming default promotion. Hybrid/vector remains design-only until after the BM25 canary/default question is resolved.
+Production default promotion requires a separate later decision with fresh evidence and explicit owner approval naming default promotion. Hybrid/vector remains design-only until after the BM25 canary/default question is resolved.
+
+## Phase 17 - Owner Approval Artifact and Controlled Canary Enablement
+
+Phase 17 goal:
+
+```text
+Validate canary-only owner approval for bm25_validity_location_locked_candidate.
+Move the gate from keep-shadow to ready-for-controlled-canary.
+Do not promote production default.
+Do not enable 100 percent traffic.
+```
+
+### Critique Before Action
+
+The next step is approval and controlled canary enablement, not retrieval tuning. The candidate has already cleared the technical blockers that motivated location lock.
+
+Important corrections:
+
+- The informal JSON shape with `approved`, `approval_scope`, `config_fingerprint`, and `rollback_route` is not accepted by the Phase 16 gate.
+- The valid gate schema requires `approval_type=canary_only`, `canary_config_fingerprint`, `rollback_retriever`, `owner_id`, `rollback_owner`, traffic/window bounds, and Phase 15 evidence.
+- A canary approval is not default promotion approval.
+- A ready canary gate is not a hybrid/vector signal.
+- Live serving must remain bounded by `RAG_CANARY_PERCENT=5` and rollback to `bm25_safe_router`.
+
+### Approval Artifact
+
+Created owner approval artifact:
+
+```text
+data/laws/eval/bm25_location_locked_canary/controlled_canary_owner_approval.json
+```
+
+Approved config fingerprint:
+
+```text
+27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c
+```
+
+Approval scope:
+
+```text
+canary_only / max_traffic_percent=5 / production_default_not_promoted
+```
+
+### Gate Result
+
+Command:
+
+```text
+python -m traffic_eval.gates.bm25_location_locked_canary_gate --out-dir data/laws/eval/bm25_location_locked_canary --owner-approval data/laws/eval/bm25_location_locked_canary/controlled_canary_owner_approval.json --ci
+```
+
+Decision:
+
+```text
+phase16_location_locked_ready_for_controlled_canary
+```
+
+Gate checks:
+
+```text
+all checks pass
+owner_approval_valid=True
+production_default_changed=False
+live_canary_started=False
+```
+
+Metrics:
+
+```text
+Shadow overall R@10: 0.8288288288288288 -> 0.972972972972973
+Shadow exact citation R@10: 1.0
+Shadow validity R@10: 0.9705882352941176
+Shadow wrong top-1 exact: 0
+Shadow pass-to-fail: 0
+Shadow validity regressions: 0
+Shadow source verification: 1.0
+Shadow warm p95 ratio: 0.9886414259530505
+Shadow warm p99 ratio: 1.064871293222507
+Ablation warm p99 ratio: 1.1780442457750657
+Rollback rehearsal: pass
+Redaction scan: pass, 15 files
+```
+
+### Controlled Canary Boundary
+
+Controlled canary is approved only for the narrow scope:
+
+- exact citation queries.
+- validity/effectivity queries.
+- legal citation queries with document plus article/clause/point signals.
+
+Production default remains:
+
+```text
+bm25_safe_router
+```
+
+Rollback remains:
+
+```text
+bm25_safe_router
+```
+
+Stop and rollback if any of these appear:
+
+- wrong top-1 exact citation count exceeds `0`.
+- pass-to-fail regression count exceeds `0`.
+- validity regression count exceeds `0`.
+- source verification pass rate drops below `1.0`.
+- answer hygiene fails.
+- redaction scan fails.
+- warm p99 ratio exceeds approved budget.
+- rollback rehearsal or kill switch fails.
+
+Next valid decision after controlled canary evidence is a separate default-promotion review. Default promotion must not be inferred from Phase 17.

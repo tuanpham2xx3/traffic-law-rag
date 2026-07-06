@@ -14,7 +14,7 @@
     "canary_config_bounded_to_5_percent": true,
     "canary_config_candidate_exact": true,
     "canary_config_scope_narrow": true,
-    "owner_approval_valid": false,
+    "owner_approval_valid": true,
     "production_candidate_not_promoted": true,
     "production_default_remains_bm25_safe_router": true,
     "production_rollback_safe": true,
@@ -32,7 +32,7 @@
     "shadow_wrong_top1_zero": true,
     "source_artifact_redaction_pass": true
   },
-  "decision": "phase16_location_locked_keep_shadow",
+  "decision": "phase16_location_locked_ready_for_controlled_canary",
   "metrics": {
     "ablation": {
       "candidate_exact_recall_at_10": 1.0,

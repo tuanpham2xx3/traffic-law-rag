@@ -1,0 +1,14 @@
+{
+  "approval_type": "canary_only",
+  "approved_at": "2026-07-06T00:00:00Z",
+  "canary_config_fingerprint": "27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c",
+  "candidate": "bm25_validity_location_locked_candidate",
+  "max_traffic_percent": 5.0,
+  "minimum_eligible_requests": 100,
+  "notes": "Approved for controlled canary readiness only. Production default remains bm25_safe_router. This does not approve 100 percent traffic, default promotion, or hybrid/vector rollout.",
+  "observation_minutes": 30,
+  "owner_id": "user-request-2026-07-06",
+  "phase15_artifact_commit": "21c3d54",
+  "rollback_owner": "traffic-rag-ops",
+  "rollback_retriever": "bm25_safe_router"
+}

@@ -1,6 +1,6 @@
 # BM25 location-locked canary gate
 
-Decision: `phase16_location_locked_keep_shadow`
+Decision: `phase16_location_locked_ready_for_controlled_canary`
 
 ## Scope
 
@@ -64,9 +64,9 @@ Decision: `phase16_location_locked_keep_shadow`
 - `ablation_warm_p99_ratio_gate`: `True`
 - `rollback_rehearsal_pass`: `True`
 - `source_artifact_redaction_pass`: `True`
-- `owner_approval_valid`: `False`
+- `owner_approval_valid`: `True`
 
 ## Owner Approval
 
-- `present`: `False`
-- `valid`: `False`
+- `present`: `True`
+- `valid`: `True`
