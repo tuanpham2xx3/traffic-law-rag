@@ -542,7 +542,149 @@ Sealed `evals/gold/test.yaml` is not used for tuning this hardening phase. It ca
 
 ---
 
-## 11. Definition of Done
+## 11. RAG Answer Hygiene Gate for `bm25_validity_candidate`
+
+Next implementation target before hybrid:
+
+```text
+RAG Answer Hygiene Gate for bm25_validity_candidate
+```
+
+Goal:
+
+- Test runtime answer path, not retrieval ranking.
+- Run through `ProductionRuntime.answer()`.
+- Keep `bm25_validity_candidate` explicit opt-in.
+- Fail closed on unsafe answer behavior.
+- Do not promote runtime/default.
+- Do not start BM25+vector hybrid until this gate passes.
+
+Planned entrypoint:
+
+```text
+traffic_eval/gates/bm25_validity_answer_hygiene_gate.py
+```
+
+Related runtime surfaces:
+
+```text
+traffic_rag/runtime/__init__.py              # ProductionRuntime.answer()
+traffic_rag/runtime/source_verification.py   # citation/source/validity verification
+traffic_rag/runtime/retriever.py             # bm25_validity_candidate route
+tests/test_traffic_rag_runtime_api.py        # runtime answer safety patterns
+```
+
+### Scope
+
+Do now:
+
+- Build a small runtime-answer gate around `ProductionRuntime.answer()`.
+- Force/select `bm25_validity_candidate` in the test runtime config.
+- Use mock provider responses to cover clean and dirty answer paths.
+- Validate only user-visible response surfaces for internal-term leaks.
+- Write auditable artifacts: `report.json`, `runs.jsonl`, `summary.md`, `decision.md`.
+- Add `--ci` so blocked hygiene returns non-zero.
+
+Do not do in this phase:
+
+- Do not build hybrid/vector retrieval yet.
+- Do not promote `bm25_validity_candidate` as default.
+- Do not build a full LLM judge.
+- Do not scan all metadata blindly; scan response surface and public artifacts only.
+- Do not sanitize a bad answer into a pass. Bad answer means blocked/fail-closed.
+
+### Internal-Term Leak Detector
+
+Detector should normalize text and scan user-visible answer/error surfaces for internal retrieval terms.
+
+Block examples:
+
+```text
+chunk
+chunks
+indexed
+theo nguon indexed
+trong chunk
+retrieved context
+context_used
+metadata
+corpus
+vector
+BM25
+embedding
+rerank
+```
+
+Important allowance:
+
+- Do not ban the Vietnamese word `nguon` by itself.
+- Do not fail just because private report/meta contains field names like `retrieved_chunk_ids`; those are not user-visible answer text.
+- If a user-visible answer contains internal retrieval mechanics, gate fails. No sanitizer rescue.
+
+### Smoke Set
+
+Minimum targeted cases:
+
+| Family | Case | Expected |
+|---|---|---|
+| Citation happy path | `diem b khoan 1 Dieu 32 Nghi dinh 168 quy dinh gi?` | Answer cites the correct source, no internal terms |
+| Validity happy path | `quy dinh nay hien da co hieu luc chua?` with `query_date=2026-07-06` | Temporal answer only if cited chunk has verified validity metadata |
+| Fallback/refusal | Missing/unsupported legal penalty query | Controlled fallback/refusal, no invented penalty |
+| Light scenario | `xe may khong kiem dinh khi thai bi phat khi nao?` | Answer from source if enough evidence, otherwise controlled fallback |
+| Empty citation | Provider returns answer with no citations | Fail closed |
+| Outside citation | Provider cites id outside retrieved context | Fail closed |
+| Internal leak | Provider answer says `theo nguon indexed` / `trong chunk nay` | Fail closed |
+| Missing validity | Temporal answer cites chunk without `effective_date_verified` | Fail closed |
+| Hallucinated claim with valid citation | Provider cites allowed chunk but adds unsupported legal claim | Block or mark hygiene gate blocked; do not treat as verified success |
+| Cache hit | Verified answer is cached and replayed | Same safe answer, no provider call, no raw query leak |
+| Stale cache/fingerprint | Corpus/runtime identity changes | Cache miss; no stale answer reuse |
+| Deterministic path | Deterministic traffic-light answer | Still source-verified and leak-free |
+
+### Gate Checks
+
+Required checks:
+
+- `retriever_variant == bm25_validity_candidate` for candidate cases.
+- `ok == true` only when `source_verdict == passed`.
+- Answered legal conclusion must have non-empty citations.
+- Citation ids must be subset of retrieved/context ids.
+- Temporal answers must have verified effective-date metadata.
+- Internal-term detector returns no user-visible leak.
+- Fallback/refusal is controlled when source is insufficient.
+- Failure paths are not cached as verified answers.
+- Cache hits preserve answer/citation/source-verification invariants.
+- Artifacts do not contain raw prompt, provider payload, API key, or full raw query text.
+
+Initial pass criteria:
+
+```text
+answer_hygiene_decision == candidate_answer_hygiene_pass
+source_pass_rate == 1.0
+internal_term_leak_count == 0
+citation_outside_context_count == 0
+empty_answer_citation_count == 0
+temporal_missing_validity_count == 0
+unsafe_provider_output_cached_count == 0
+```
+
+Decision policy:
+
+- `candidate_answer_hygiene_pass`: all checks pass.
+- `candidate_answer_hygiene_blocked`: any safety/hygiene check fails.
+- A blocked gate does not imply retrieval rollback; it means fix answer/runtime/verifier before hybrid.
+
+Implementation order:
+
+1. Add tiny fixtures and gate runner.
+2. Add internal-term response-surface detector.
+3. Run clean/dirty mock-provider cases through `ProductionRuntime.answer()`.
+4. Add cache hit/stale checks.
+5. Write artifacts and docs result.
+6. Commit.
+
+---
+
+## 12. Definition of Done
 
 Phase nay done khi:
 
@@ -558,7 +700,10 @@ Phase nay done khi:
 - [x] Runtime smoke test pass neu build release candidate.
   - `bm25_validity_candidate_smoke` pass tren release corpus hien tai cho natural/validity BM25 scope.
   - Exact citation khong cham bang runtime BM25 smoke vi da co lookup/location gate rieng va Gold v2 exact subcases da pass 135/135.
-- [ ] RAG answer khong lo cac tu noi bo nhu `chunk`, `indexed`, `theo nguon indexed`.
+- [ ] RAG Answer Hygiene Gate for `bm25_validity_candidate` pass.
+  - Runtime answer path phai chay qua `ProductionRuntime.answer()`, khong chi retrieval smoke.
+  - Khong lo cac tu noi bo nhu `chunk`, `indexed`, `theo nguon indexed`, `retrieved context`, `BM25`, `vector`, `embedding`, `rerank` tren response surface.
+  - Citation/validity/fallback/cache fail-closed theo gate checks o muc 11.
 
 Nguyen tac chot:
 
