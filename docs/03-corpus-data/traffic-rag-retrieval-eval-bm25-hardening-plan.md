@@ -1454,3 +1454,179 @@ Completion notification:
 ```text
 When Phase 15 is implemented and gates pass, report the final metrics and decision explicitly before starting any canary or hybrid/vector work.
 ```
+
+---
+
+## 16. Owner Approval and Controlled Canary Planning
+
+Status:
+
+```text
+planned / approval-request ready / live canary blocked until candidate-specific gate exists
+```
+
+Phase 16 goal:
+
+```text
+Prepare owner approval and a bounded canary/shadow rollout plan for bm25_validity_location_locked_candidate.
+Do not promote production default.
+Keep bm25_safe_router as default, control, and rollback.
+```
+
+### Defender vs Critic Resolution
+
+Defender position:
+
+- Phase 15 technical evidence is strong enough to request controlled canary approval.
+- Shadow gate is blocked only by `owner_approval_present=False`.
+- Candidate beats control on retrieval, exact citation, validity recall, and source proxy while keeping pass-to-fail and wrong top-1 exact at `0`.
+- Warm latency ratios are within Phase 15 budget.
+
+Critic position:
+
+- Live canary is still blocked until owner approval and candidate-specific canary infrastructure exist.
+- Generic Phase 10 rollout config currently defaults to `routed_intent_rerank` and does not support `bm25_validity_location_locked_candidate` as a supported rollout candidate.
+- Generic `--owner-approved` booleans and `runtime_default_candidate=true` deployment evidence are not valid approval for this BM25 candidate.
+- Phase 16 must not reuse a ladder that silently permits 100% traffic or default promotion.
+
+Resolution:
+
+```text
+Create owner approval and canary plan now.
+Do not start live canary yet.
+Implement a candidate-specific canary gate before any live traffic is served by bm25_validity_location_locked_candidate.
+```
+
+### Owner Approval Note
+
+Owner approval request artifact:
+
+```text
+docs/03-corpus-data/bm25-location-lock-owner-approval.md
+```
+
+The approval request must be canary-only and must explicitly name:
+
+- candidate: `bm25_validity_location_locked_candidate`.
+- approval type: `canary_only`.
+- max traffic percentage.
+- observation window.
+- rollback route: `bm25_safe_router`.
+- rollback owner.
+- approved Phase 15 artifact fingerprints or commit hash.
+- approved canary config fingerprint after that config exists.
+
+This approval does not approve production default promotion, 100% traffic, or hybrid/vector rollout.
+
+### Frozen Evidence
+
+Freeze these Phase 15 artifacts. Do not overwrite or retune them when preparing Phase 16 approval:
+
+```text
+data/laws/eval/bm25_validity_location_locked_ablation/
+data/laws/eval/bm25_validity_shadow_gate_location_locked/
+data/laws/eval/bm25_validity_answer_hygiene_gate_location_locked/
+```
+
+Key metrics to cite:
+
+```text
+Overall R@10: 0.829 -> 0.973
+Exact citation R@10: 0.815 -> 1.000
+Validity R@10: 0.882 -> 0.971
+Wrong top-1 exact: 78 -> 0
+Pass-to-fail: 0
+Validity regressions: 0
+Shadow warm p95 ratio: 0.989
+Shadow warm p99 ratio: 1.065
+Answer hygiene: candidate_answer_hygiene_pass
+```
+
+### Canary Scope
+
+Initial canary scope must be narrow:
+
+- exact citation queries.
+- validity/effectivity queries.
+- queries with legal document plus article/clause/point signals.
+
+Do not include the full natural-scenario population until the candidate-specific canary gate passes and the owner approves widening the scope.
+
+### Feature Flag Plan
+
+Suggested runtime flags for the implementation phase:
+
+```text
+RAG_RETRIEVER_DEFAULT=bm25_safe_router
+RAG_RETRIEVER_CANARY=bm25_validity_location_locked_candidate
+RAG_CANARY_ENABLED=true
+RAG_CANARY_PERCENT=5
+RAG_CANARY_SCOPE=exact_citation,validity,legal_citation
+RAG_CANARY_KILL_SWITCH=false
+```
+
+Shadow mode remains allowed before live canary:
+
+```text
+served_retriever=bm25_safe_router
+candidate_shadow_retriever=bm25_validity_location_locked_candidate
+```
+
+### Candidate-Specific Canary Gate
+
+Do not use Phase 8 or Phase 10 generic gates as the primary approval evidence for this candidate until they explicitly support `bm25_validity_location_locked_candidate`.
+
+Required gate checks:
+
+- retrieval shadow pass for exact candidate label and config fingerprint.
+- answer-shadow through `ProductionRuntime.answer()` with real or replayed contexts.
+- wrong top-1 exact citation count `0`.
+- pass-to-fail regressions `0`.
+- validity regressions `0`.
+- source verification pass rate `1.0`.
+- answer hygiene pass.
+- no internal term leak on response surface.
+- no raw query, prompt, answer text, provider payload, or secret in artifacts/logs.
+- warm p95 and p99 latency absolute values inside budget.
+- warm p95 and p99 latency control ratios inside budget.
+- fallback is fail-closed for ambiguous/unresolved exact legal citations.
+- kill switch and rollback rehearsal route immediately to `bm25_safe_router`.
+- production default remains `bm25_safe_router`.
+
+### Canary Artifacts
+
+Planned output:
+
+```text
+data/laws/eval/bm25_location_locked_canary/
+  canary_summary.md
+  canary_metrics.json
+  candidate_vs_control.jsonl
+  regressions.jsonl
+  latency.json
+  rollback_check.json
+  redaction_scan.json
+  owner_approval.json
+```
+
+`candidate_vs_control.jsonl` must be redacted. It may include hashes, case IDs, route kind, metrics, and chunk IDs. It must not include raw query text, prompts, provider payloads, or answer text.
+
+### Stop Conditions
+
+Pause or rollback immediately if any stop condition appears:
+
+- wrong top-1 exact citation count exceeds `0`.
+- pass-to-fail regression count exceeds `0`.
+- validity regression count exceeds `0`.
+- source verification pass rate drops below `1.0`.
+- unsupported claim, citation outside context, or stale cache appears.
+- internal response-surface term leak appears.
+- warm p99 ratio exceeds approved budget.
+- fallback returns a confident legal answer for ambiguous/unresolved exact citation.
+- rollback flag or kill switch fails.
+
+### Promotion Boundary
+
+Successful Phase 16 canary evidence may justify a later owner review for broader rollout. It does not by itself promote production default.
+
+Production default promotion requires a separate Phase 17 decision with fresh evidence and explicit owner approval naming default promotion. Hybrid/vector remains design-only until after the BM25 canary/default question is resolved.
