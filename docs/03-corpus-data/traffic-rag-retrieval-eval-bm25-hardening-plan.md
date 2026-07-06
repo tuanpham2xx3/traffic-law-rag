@@ -351,7 +351,7 @@ Rules:
 - [ ] Chi thiet ke hybrid sau khi BM25 P0 pass.
 - [x] Build runtime candidate release route sau khi retrieval eval pass.
   - Da co route runtime opt-in, observability fields gom `bm25_text_mode`, `filters.query_strategy`, `filters.query_date`.
-  - Con viec truoc promotion: runtime smoke test tren corpus release va gate live/holdout.
+  - Runtime smoke gate tren release corpus da pass cho non-exact BM25 families; exact citation tiep tuc duoc bao ve bang lookup/location gate rieng.
 
 Implementation entrypoints da co:
 
@@ -498,6 +498,42 @@ Remove-Item Env:\RETRIEVER_BM25_TEXT_MODE -ErrorAction SilentlyContinue
 Remove-Item Env:\RETRIEVER_QUERY_DATE -ErrorAction SilentlyContinue
 ```
 
+Runtime candidate smoke command:
+
+```powershell
+py -3 -m traffic_eval.gates.bm25_validity_candidate_smoke `
+  --release-dir data/laws/runtime/corpus/current `
+  --gold tests/fixtures/retrieval-bm25-hardening-gold-v2-dev-validation.yaml `
+  --out-dir data/laws/eval/retrieval_bm25_validity_candidate_smoke `
+  --max-latency-p95-ms 1000 `
+  --ci
+```
+
+Runtime candidate smoke result:
+
+| Metric | Control `bm25_safe_router` | Candidate `bm25_validity_candidate` |
+|---|---:|---:|
+| Cases | 87 | 87 |
+| Scope | non-exact BM25 families | non-exact BM25 families |
+| Recall@1 | 0.552 | 0.563 |
+| Recall@10 | 0.851 | 0.897 |
+| MRR@10 | 0.644 | 0.678 |
+| Empty result rate | 0.000 | 0.000 |
+| p95 latency ms | 106.062 | 281.435 |
+| `natural_scenario_lookup` R@10 | 0.830 | 0.887 |
+| `validity_lookup` R@10 | 0.882 | 0.912 |
+
+Decision: `candidate_smoke_pass`.
+
+Artifacts:
+
+```text
+data/laws/eval/retrieval_bm25_validity_candidate_smoke/report.json
+data/laws/eval/retrieval_bm25_validity_candidate_smoke/runs.jsonl
+data/laws/eval/retrieval_bm25_validity_candidate_smoke/summary.md
+data/laws/eval/retrieval_bm25_validity_candidate_smoke/decision.md
+```
+
 Sealed `evals/gold/test.yaml` is not used for tuning this hardening phase. It can be converted only as a diagnostic holdout run with an explicit command.
 
 ---
@@ -515,8 +551,9 @@ Phase nay done khi:
 - [ ] BM25 Recall@10 >= old runtime baseline tren P0/P1, nhung P1 khong duoc bu diem P0.
   - Current status: aggregate matrix remains below old runtime (`0.848` OCR validity vs `0.879` old runtime BM25 R@10), but best combo is now tied (`0.897` vs `0.897`).
 - [ ] Location/citation khong regression.
-- [~] Runtime smoke test pass neu build release candidate.
-  - Unit/runtime candidate tests pass; release-corpus smoke gate con phai chay truoc promotion.
+- [x] Runtime smoke test pass neu build release candidate.
+  - `bm25_validity_candidate_smoke` pass tren release corpus hien tai cho natural/validity BM25 scope.
+  - Exact citation khong cham bang runtime BM25 smoke vi da co lookup/location gate rieng va Gold v2 exact subcases da pass 135/135.
 - [ ] RAG answer khong lo cac tu noi bo nhu `chunk`, `indexed`, `theo nguon indexed`.
 
 Nguyen tac chot:
