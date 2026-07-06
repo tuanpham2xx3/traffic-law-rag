@@ -1200,3 +1200,198 @@ Nguyen tac chot:
 ```text
 Location/legal correctness first. Retrieval score second.
 ```
+
+---
+
+## 15. Next Improvement: Location-Lock Audit, Latency, and Validity Intent
+
+Status:
+
+```text
+planned / shadow-only / no default promotion
+```
+
+Baseline from Phase 14:
+
+```text
+bm25_safe_router:
+  R@10 0.829
+  R@1 0.473
+  MRR@10 0.587
+  wrong top-1 exact 78
+  validity_lookup R@10 0.882
+
+bm25_validity_location_locked_candidate:
+  R@10 0.959
+  R@1 0.833
+  MRR@10 0.874
+  wrong top-1 exact 0
+  exact_citation R@1 1.000
+  exact_citation R@10 1.000
+  validity_lookup R@10 0.882
+  p99 latency ratio about 1.37x in ablation
+```
+
+Conclusion: the candidate is not worse than `bm25_safe_router` on main retrieval quality. The remaining weaknesses are p99 latency, validity lift, and stronger audit proof that exact citation `1.000` is not caused by an easy eval set or leakage.
+
+Current production state remains unchanged:
+
+- Production default: `bm25_safe_router`.
+- Rollback retriever: `bm25_safe_router`.
+- `bm25_validity_location_locked_candidate`: opt-in/shadow only.
+- Hybrid/vector retrieval: design-only.
+
+### Critic Review Summary
+
+Latency/index critic:
+
+- Do not optimize p99 before splitting cold-start from warm latency. `RuntimeRetriever.retrieve()` currently starts timing before index construction, so cold requests can pollute tail latency.
+- A direct location index is reasonable, but it must store document/index integers that preserve alignment with BM25 `documents[i]` and `tf[i]`; do not duplicate stale document payloads.
+- Short-circuiting must be narrow. Use it only for full level-4 citation or a unique single candidate, never for broad level-2/level-3 locks with multiple clause/point matches.
+- Cache parse/normalization results only with immutable/copy-on-read values. Do not leak mutable `query_date` or request hints across requests.
+- Cap rerank top-N last. Validity-focused search may need zero/base-low chunks, so an early cap can silently lower validity recall.
+
+Validity/rollout critic:
+
+- Do not sell the current candidate as a validity fix yet. It restores exact citation and overall retrieval, but validity R@10 is only equal to control.
+- Keep `enriched_text_full` out of the default path. Validity-aware ranking should be filter/rerank by intent, not metadata stuffed into the shared text index.
+- Retrieval source pass rate is only a proxy. Before canary, require answer-shadow evidence from `ProductionRuntime.answer()` on real or replayed contexts.
+- Parameterize answer hygiene for `bm25_validity_location_locked_candidate`; do not rely on gates hardcoded to `bm25_validity_candidate`.
+- Canary must require retrieval shadow pass, answer-shadow pass, owner approval naming the exact candidate, and default/rollback still pinned to `bm25_safe_router`.
+
+### Implementation Order
+
+1. Add audit-only latency artifacts first.
+   - Emit `slow_query_triage.jsonl` under `data/laws/eval/bm25_validity_location_lock_audit/`.
+   - Split `cold_start_latency_ms`, `warm_latency_p95_ms`, `warm_latency_p99_ms`, and `max_latency_ms`.
+   - Add per-stage timing where available: parse, normalize, location lookup, BM25 search, validity rerank, fallback.
+   - Keep the artifact redacted: use `query_sha256` and case IDs, not raw user query text.
+
+2. Add parser and normalization cache.
+   - Cache citation parse and normalized query by query text plus release/index fingerprint.
+   - Return immutable objects or defensive copies.
+   - Include tests for the same query with different `query_date` values.
+
+3. Add direct location index without behavior change first.
+   - Build keys for `(doc_id, article, clause, point)`, `(doc_id, article, clause)`, and `(doc_id, article)`.
+   - Store BM25 document indexes, not copied documents.
+   - Fall back to scan-based filtering when an old index JSON lacks the location index.
+   - Add equivalence tests: direct index search must match current scan search for full and partial location filters.
+
+4. Use direct index for candidate counting and filtering.
+   - Keep current ranking behavior initially.
+   - Report `location_lock.candidate_count_total` before caps and `location_lock.candidate_count_ranked` after any top-N limit.
+   - Preserve exact R@1/R@10 and wrong top-1 metrics before enabling short-circuit.
+
+5. Add narrow exact-citation short-circuit.
+   - Allowed only when lock level is 4 or the direct index resolves a single canonical candidate.
+   - Disabled when the query has validity intent unless validity rerank can run strictly inside the locked candidate set.
+   - Level 2/3 with multiple candidates must continue through scoring and ambiguity telemetry.
+
+6. Add validity-intent-only rerank.
+   - Classify route kind as `exact_citation`, `validity_lookup`, or `safe_fallback`.
+   - For validity queries without hard exact citation, apply validity metadata scoring: verified effective date, official source refs, status hint, query-date compatibility, and demotion for future/expired/replaced docs when applicable.
+   - For exact citation queries, validity may only tie-break inside the locked set; it must not override location.
+   - Do not switch the shared index to `enriched_text_full`.
+
+7. Consider fielded scoring and natural ontology expansion only after the above gates pass.
+   - Fielded scoring can separate `content_text`, `doc_id`, `title`, `article_path`, `clause_path`, `point_path`, `validity_text`, `effective_date`, and `source_refs`.
+   - Natural ontology expansion can improve `natural_scenario_lookup` R@1, but it must never replace the original query.
+
+### Candidate Naming
+
+If the direct index and validity-intent changes materially alter scoring semantics, create a new shadow-only variant such as `bm25_validity_location_index_candidate`. If the existing label is reused, artifacts must pin feature flags and index fingerprints so Phase 14 and Phase 15 runs are not confused.
+
+### Required Artifacts
+
+```text
+data/laws/eval/bm25_validity_location_lock_audit/slow_query_triage.jsonl
+data/laws/eval/bm25_validity_location_lock_audit/validity_failure_triage.jsonl
+data/laws/eval/bm25_validity_location_lock_audit/answer_shadow_summary.json
+```
+
+`slow_query_triage.jsonl` fields:
+
+- `query_sha256`
+- `case_id`
+- `case_family`
+- `route_variant`
+- `route_kind`
+- `latency_ms`
+- `cold_start`
+- `stage_timings_ms`
+- `lock_level`
+- `location_lock_applied`
+- `candidate_count_total`
+- `candidate_count_ranked`
+- `validity_rerank_applied`
+- `fallback_reason`
+- `redaction_passed`
+
+`validity_failure_triage.jsonl` fields:
+
+- `query_sha256`
+- `case_id`
+- `expected_chunk_id`
+- `topk_chunk_ids`
+- `expected_validity`
+- `topk_validity`
+- `query_date`
+- `route_kind`
+- `fallback_reason`
+- `missed_expected_rank`
+- `metadata_fields`
+- `reason`
+
+### Tests
+
+Required tests before rerunning shadow:
+
+- Direct location index equals scan-based filtering for doc/article/clause/point and partial locks.
+- Full exact citation keeps exact R@1 and exact R@10 at `1.000`.
+- Wrong top-1 exact citation remains `0`.
+- Short-circuit triggers only for level 4 or unique single-candidate locks.
+- Level 2/3 with multiple candidates does not short-circuit.
+- Ambiguous point variants such as `d/dd` fail closed.
+- Natural phrases such as `diem nao` or `diem khong` are not parsed as legal point letters.
+- Same query with different `query_date` does not reuse mutable cached hints incorrectly.
+- Old index JSON without direct location index remains backward-compatible.
+- Slow-query triage artifact is generated and contains no raw query, prompt, provider payload, or answer text.
+- Answer hygiene gate can run against `bm25_validity_location_locked_candidate`.
+- Canary gate requires answer-shadow evidence in addition to retrieval shadow evidence.
+
+### Gate Thresholds
+
+Do not reduce:
+
+- exact citation R@1: `1.000`
+- exact citation R@10: `1.000`
+- wrong top-1 exact: `0`
+- pass-to-fail regressions: `0`
+- validity regressions: `0`
+- retrieval source-verification proxy: `1.0`
+
+Must improve or prove bounded:
+
+- warm p99 latency ratio moves closer to `1.0`; initial target `<= 1.25`, stretch target `<= 1.10`.
+- warm p95 latency ratio remains near control; target `<= 1.05`.
+- validity_lookup R@10 beats `bm25_safe_router` baseline `0.882`; initial target `> 0.882`, stretch target `>= 0.90`.
+- answer-shadow pass rate is `1.0` for citation-in-context, temporal validity, unsupported-claim blocking, and internal-term leak checks.
+
+### Rollout Rule
+
+This phase still does not promote production default. The next allowed decision after all Phase 15 gates pass is controlled canary planning, not default promotion.
+
+Canary prerequisites:
+
+- Retrieval shadow pass for the exact candidate label and feature flags.
+- Answer-shadow pass using `ProductionRuntime.answer()` with real or replayed contexts.
+- Owner approval explicitly naming the candidate variant.
+- Kill switch and rollback route verified as `bm25_safe_router`.
+- Hybrid/vector still marked design-only.
+
+Completion notification:
+
+```text
+When Phase 15 is implemented and gates pass, report the final metrics and decision explicitly before starting any canary or hybrid/vector work.
+```
