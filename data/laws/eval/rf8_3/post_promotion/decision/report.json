@@ -1,0 +1,33 @@
+{
+  "campaign": "RF8.3",
+  "checks": {
+    "config_drift_guard_pass": true,
+    "exact_validity_route_unchanged": true,
+    "graphiti_not_enabled": true,
+    "issue_safety_pass": true,
+    "latency_stability_pass": true,
+    "live_monitoring_pass": true,
+    "monitoring_policy_valid": true,
+    "rollback_probe_pass": true,
+    "route_protection_pass": true,
+    "safe_rollback_route_available": true,
+    "stage_b_decision_is_langgraph_default_promoted": true
+  },
+  "decision": "langgraph_post_promotion_stable",
+  "failures": [],
+  "gate": "rf8_3_langgraph_post_promotion_decision",
+  "metrics": {
+    "exact_validity_checks": 10,
+    "latency_p95_ms": 84.0,
+    "latency_p99_ms": 84.0,
+    "low_confidence_fallback_checks": 10,
+    "natural_scenario_rows": 80,
+    "node_error_count": 0,
+    "observation_rows": 100,
+    "redaction_violation_count": 0,
+    "route_mismatch_count": 0,
+    "safety_counter_total": 0,
+    "trace_redaction_violation_count": 0
+  },
+  "stage": "C"
+}

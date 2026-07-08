@@ -1,0 +1,32 @@
+{
+  "answer_preflight_decision": "framework_scenario_answer_preflight_pass",
+  "campaign": "framework_scenario_answer_preflight_gate",
+  "checks": {
+    "dirty_provider_cases_fail_closed": true,
+    "fallback_no_fake_issue_bucket": true,
+    "framework_route_forced_in_gate": true,
+    "ok_only_when_source_verdict_passed": true,
+    "production_default_unchanged": true,
+    "raw_query_not_in_artifacts": true,
+    "rollback_unchanged": true,
+    "scenario_answer_happy_path_passes": true,
+    "scenario_support_metadata_present": true,
+    "source_pass_rate_100": true,
+    "success_rows_use_framework_variant": true,
+    "surface_leak_count_zero": true
+  },
+  "decision": "framework_scenario_answer_preflight_pass",
+  "pass_criteria": {
+    "failed_closed_dirty_case_count": 4,
+    "scenario_support_metadata_rows": 5,
+    "scenario_supported_issue_count": 9,
+    "source_pass_rate": 1.0,
+    "surface_leak_count": 0
+  },
+  "scope": {
+    "forced_gate_retriever": "framework_scenario_candidate",
+    "note": "The route is forced only inside this gate; production defaults are unchanged.",
+    "production_default_changed": false,
+    "runtime_surface": "ProductionRuntime.answer"
+  }
+}

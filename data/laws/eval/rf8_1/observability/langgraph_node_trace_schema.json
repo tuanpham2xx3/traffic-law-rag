@@ -1,0 +1,62 @@
+{
+  "allowed_fields": [
+    "campaign",
+    "config_fingerprint",
+    "fallback_used",
+    "issue_count",
+    "latency_ms",
+    "node",
+    "node_status",
+    "query_type",
+    "request_id",
+    "supported_issue_count",
+    "timestamp"
+  ],
+  "campaign": "RF8.1",
+  "disallowed_fields": [
+    "access_token",
+    "authorization",
+    "cookie",
+    "email",
+    "full_answer",
+    "ip_address",
+    "messages",
+    "phone",
+    "prompt",
+    "provider_payload",
+    "raw_chunk_text",
+    "raw_query",
+    "refresh_token",
+    "retrieval_query",
+    "source_span",
+    "user_id"
+  ],
+  "nodes": [
+    "classify_query",
+    "route_query",
+    "parse_situation",
+    "decompose_issues",
+    "retrieve_per_issue",
+    "filter_issue_evidence",
+    "validate_citations",
+    "validate_validity",
+    "answer_hygiene",
+    "fallback",
+    "finalize_answer"
+  ],
+  "redaction_version": "rf8_1",
+  "required_fields": [
+    "campaign",
+    "config_fingerprint",
+    "fallback_used",
+    "issue_count",
+    "latency_ms",
+    "node",
+    "node_status",
+    "query_type",
+    "request_id",
+    "supported_issue_count",
+    "timestamp"
+  ],
+  "schema": "langgraph_node_trace_schema_v1"
+}

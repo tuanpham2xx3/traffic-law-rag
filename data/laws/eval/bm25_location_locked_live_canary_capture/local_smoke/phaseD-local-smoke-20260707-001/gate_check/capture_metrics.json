@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "candidate_route_exact": true,
+    "candidate_rows_present": false,
+    "control_rows_present": true,
+    "default_not_promoted": true,
+    "default_retriever_safe": true,
+    "live_canary_started": false,
+    "live_inputs_present": false,
+    "phase18_gate_passed": false,
+    "phase18_live_rollback_pass": false,
+    "phase18_no_default_promotion_evidence": true,
+    "phase18_observation_mode_live": true,
+    "phase18_redaction_pass": true,
+    "phase18_schema_valid": true,
+    "phase20_output_redaction_pass": true,
+    "rollback_retriever_safe": true,
+    "router_access_join_pass": true,
+    "router_access_log_present": true,
+    "router_access_log_redaction_pass": true
+  },
+  "decision": "phase20_live_canary_capture_waiting_for_live_logs",
+  "metrics": {
+    "actual_candidate_percent": 0.0,
+    "candidate_served_count": 0,
+    "control_served_count": 7,
+    "eligible_requests": 7,
+    "observation_minutes": 1.1782707833333332,
+    "phase18_candidate_served_count": 0,
+    "phase18_control_served_count": 7,
+    "phase18_decision": "phase18_location_locked_canary_observation_incomplete",
+    "phase18_exit_code": 0
+  }
+}

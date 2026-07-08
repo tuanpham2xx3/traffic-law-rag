@@ -1,0 +1,29 @@
+from traffic_rag.query_understanding.query_decomposer import decompose_query
+
+
+def test_decomposer_splits_driver_passenger_helmet_and_red_light():
+    issues = decompose_query(
+        "Tôi đi xe máy không đội mũ, chở bạn cũng không đội mũ, lại vượt đèn đỏ thì phạt sao?",
+        vehicle_type=("xe mô tô", "xe gắn máy"),
+        normalized_terms=("không đội mũ bảo hiểm", "đèn tín hiệu giao thông"),
+    )
+
+    assert [issue.issue_id for issue in issues] == ["issue_1", "issue_2", "issue_3"]
+    assert issues[0].actor == ("người điều khiển",)
+    assert issues[1].actor == ("người ngồi sau",)
+    assert issues[2].action == "không chấp hành hiệu lệnh đèn tín hiệu giao thông"
+    assert all(issue.retrieval_query.startswith("Tôi đi xe máy") for issue in issues)
+
+
+def test_decomposer_keeps_exception_scope_on_right_turn_issue_only():
+    issues = decompose_query(
+        "Tôi đi xe máy rẽ phải khi đèn đỏ, có biển cho phép rẽ phải nhưng không bật xi nhan thì bị phạt không?",
+        vehicle_type=("xe mô tô", "xe gắn máy"),
+        normalized_terms=("tín hiệu báo rẽ",),
+    )
+
+    assert len(issues) == 2
+    assert issues[0].action == "rẽ phải khi đèn đỏ"
+    assert issues[0].exceptions == ("có biển cho phép rẽ phải",)
+    assert issues[1].action == "không bật tín hiệu báo rẽ"
+    assert issues[1].exceptions == ()

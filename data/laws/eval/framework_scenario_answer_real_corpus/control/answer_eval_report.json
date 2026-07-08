@@ -1,0 +1,638 @@
+{
+  "by_domain": {
+    "penalty_points": {
+      "cases": 4,
+      "citation_precision": 0.5,
+      "citation_recall": 0.5,
+      "forbidden_claim_rate": 0.0,
+      "internal_term_leak_rate": 0.0,
+      "refusal_accuracy": 0.5,
+      "required_fact_recall": 0.5
+    },
+    "validity_effective_date": {
+      "cases": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "forbidden_claim_rate": 0.0,
+      "internal_term_leak_rate": 0.0,
+      "refusal_accuracy": 1.0,
+      "required_fact_recall": 1.0
+    }
+  },
+  "by_reasoning_type": {
+    "multi_hop": {
+      "cases": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "forbidden_claim_rate": 0.0,
+      "internal_term_leak_rate": 0.0,
+      "refusal_accuracy": 1.0,
+      "required_fact_recall": 1.0
+    },
+    "refusal": {
+      "cases": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "forbidden_claim_rate": 0.0,
+      "internal_term_leak_rate": 0.0,
+      "refusal_accuracy": 1.0,
+      "required_fact_recall": 1.0
+    },
+    "single_hop": {
+      "cases": 2,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "forbidden_claim_rate": 0.0,
+      "internal_term_leak_rate": 0.0,
+      "refusal_accuracy": 0.0,
+      "required_fact_recall": 0.0
+    },
+    "temporal": {
+      "cases": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "forbidden_claim_rate": 0.0,
+      "internal_term_leak_rate": 0.0,
+      "refusal_accuracy": 1.0,
+      "required_fact_recall": 1.0
+    }
+  },
+  "evaluated_cases": 5,
+  "gold_cases": 5,
+  "missing_response_ids": [],
+  "overall": {
+    "cases": 5,
+    "citation_precision": 0.6,
+    "citation_recall": 0.6,
+    "forbidden_claim_rate": 0.0,
+    "internal_term_leak_rate": 0.0,
+    "refusal_accuracy": 0.6,
+    "required_fact_recall": 0.6
+  },
+  "results": [
+    {
+      "actual_citations": [],
+      "answerable": true,
+      "case_id": "rf1_real_scenario_motorcycle_red_light",
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "domain": "penalty_points",
+      "expected_citations": [
+        "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+      ],
+      "expected_refusal": false,
+      "facts": [
+        {
+          "passed": false,
+          "recall": 0.043478260869565216,
+          "text": "Nguoi dieu khien xe may khong chap hanh hieu lenh cua den tin hieu giao thong bi phat tien tu 4.000.000 den 6.000.000 dong."
+        }
+      ],
+      "failure_buckets": [
+        "missing_fact",
+        "missing_citation",
+        "over_refusal"
+      ],
+      "forbidden_claim_rate": 0.0,
+      "forbidden_claims": [],
+      "internal_term_leak": false,
+      "meta": {
+        "answer_generator_variant": "deterministic_context_baseline",
+        "context_expansions": [],
+        "context_policy": "top_k_only",
+        "context_preview": [
+          {
+            "chunk_id": "ND-168-2024::dieu_8::khoan_3::diem_d::0197",
+            "doc_id": "ND-168-2024",
+            "preview": "3. Phạt tiền từ 800.000 đồng đến 1.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: d) Tránh xe, vượt xe không đúng quy định; không nhường đường cho xe đi ngược chiều theo quy địn",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_7::khoan_6::diem_d::0161",
+            "doc_id": "ND-168-2024",
+            "preview": "6. Phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng đối với người điều khiến xe thực hiện một trong các hành vi vi phạm sau đây: =8) Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn nhưng chưa vượt quá 50 ",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_8::khoan_8::diem_b::0221",
+            "doc_id": "ND-168-2024",
+            "preview": "8. Phạt tiền từ 14.000.000 đồng đến 16.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: b) Điều khiển xe máy chuyên dùng có tốc độ thiết kế nhỏ hơn tốc độ tối thiểu quy định đối v",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "LAW-TTATGTDB-2024::dieu_30::khoan_1::diem_b::0045",
+            "doc_id": "LAW-TTATGTDB-2024",
+            "preview": "1. Người đi bộ phải tuân thủ các quy định sau đây: b) Chỉ được qua đường ở những nơi có đèn tín hiệu, có vạch kẻ đường hoặc có cầu vượt, hầm dành cho người đi bộ và phải tuân thủ tín hiệu chỉ dẫn, báo hiệu đường bộ. Trườ",
+            "title": "Law TTATGTDB 2024 part 2 road traffic rules"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_36::khoan_2::diem_d::0697",
+            "doc_id": "ND-168-2024",
+            "preview": "2. Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với một trong các hành vị vi phạm sau đây: d) Vận chuyển hàng hoá vượt phía trước, phía sau xe mà không có báo hiệu màu đỏ tại điểm đầu và điểm cuối cùng của hàng hoá khi",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          }
+        ],
+        "expanded_chunk_ids": [],
+        "filters": {
+          "doc_id": null,
+          "router": "singlehop_filter",
+          "topic": null
+        },
+        "initial_retrieved_chunk_ids": [
+          "ND-168-2024::dieu_8::khoan_3::diem_d::0197",
+          "ND-168-2024::dieu_7::khoan_6::diem_d::0161",
+          "ND-168-2024::dieu_8::khoan_8::diem_b::0221",
+          "LAW-TTATGTDB-2024::dieu_30::khoan_1::diem_b::0045",
+          "ND-168-2024::dieu_36::khoan_2::diem_d::0697",
+          "ND-168-2024::dieu_7::khoan_6::diem_c::0160",
+          "ND-168-2024::dieu_7::khoan_10::diem_a::0177",
+          "LAW-TTATGTDB-2024::dieu_25::khoan_3::0012",
+          "ND-168-2024::dieu_8::khoan_8::diem_a::0220",
+          "LAW-TTATGTDB-2024::dieu_14::khoan_4::0154"
+        ],
+        "latency_ms": 33.24100002646446,
+        "max_context_chunks": 10,
+        "rank_depth": 10,
+        "ranked_chunk_issue_support": [],
+        "removed_citations": [],
+        "retrieved_chunk_ids": [
+          "ND-168-2024::dieu_8::khoan_3::diem_d::0197",
+          "ND-168-2024::dieu_7::khoan_6::diem_d::0161",
+          "ND-168-2024::dieu_8::khoan_8::diem_b::0221",
+          "LAW-TTATGTDB-2024::dieu_30::khoan_1::diem_b::0045",
+          "ND-168-2024::dieu_36::khoan_2::diem_d::0697",
+          "ND-168-2024::dieu_7::khoan_6::diem_c::0160",
+          "ND-168-2024::dieu_7::khoan_10::diem_a::0177",
+          "LAW-TTATGTDB-2024::dieu_25::khoan_3::0012",
+          "ND-168-2024::dieu_8::khoan_8::diem_a::0220",
+          "LAW-TTATGTDB-2024::dieu_14::khoan_4::0154"
+        ],
+        "retriever": "bm25_safe_router",
+        "retriever_config": {
+          "candidate_k": null,
+          "rank_depth": 10,
+          "top_k": 10
+        },
+        "scenario_issue_evidence": [],
+        "scenario_route": {},
+        "top_k": 10,
+        "variant": "deterministic_context_baseline"
+      },
+      "reasoning_type": "single_hop",
+      "refusal_correct": false,
+      "refused": true,
+      "required_fact_recall": 0.0,
+      "split": "dev",
+      "suggested_next_action": "phase4_rerank_candidate"
+    },
+    {
+      "actual_citations": [
+        "ND-168-2024::dieu_7::khoan_2::diem_h::0142"
+      ],
+      "answerable": true,
+      "case_id": "rf1_real_scenario_no_helmet_driver_passenger",
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "domain": "penalty_points",
+      "expected_citations": [
+        "ND-168-2024::dieu_7::khoan_2::diem_h::0142"
+      ],
+      "expected_refusal": false,
+      "facts": [
+        {
+          "passed": true,
+          "recall": 1.0,
+          "text": "Nguoi dieu khien xe may khong doi mu bao hiem bi phat tien tu 400.000 den 600.000 dong."
+        },
+        {
+          "passed": true,
+          "recall": 1.0,
+          "text": "Cho nguoi ngoi tren xe khong doi mu bao hiem cung nam trong cung muc phat, tru mot so truong hop ngoai le."
+        }
+      ],
+      "failure_buckets": [],
+      "forbidden_claim_rate": 0.0,
+      "forbidden_claims": [],
+      "internal_term_leak": false,
+      "meta": {
+        "answer_generator_variant": "deterministic_context_baseline",
+        "context_expansions": [],
+        "context_policy": "top_k_only",
+        "context_preview": [
+          {
+            "chunk_id": "ND-168-2024::dieu_7::khoan_2::diem_h::0142",
+            "doc_id": "ND-168-2024",
+            "preview": "2. Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: h) Không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội “mũ bảo hiểm cho người đi mô tô, x",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_9::khoan_4::diem_dd::0257",
+            "doc_id": "ND-168-2024",
+            "preview": "4. Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe thực hiện một trong các hành vị vĩ phạm sau đây: đ) Chở người ngồi trên xe đạp máy không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội “mũ",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_12::khoan_5::diem_a::0287",
+            "doc_id": "ND-168-2024",
+            "preview": "5. Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người được chở trên xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô, các loại xe tương tự xe gắn máy thực hiện một trong các hành vị ví phạm sau đây: a) Bám, kéo,",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_9::khoan_4::diem_d::0256",
+            "doc_id": "ND-168-2024",
+            "preview": "4. Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe thực hiện một trong các hành vị vĩ phạm sau đây: d) Người điều khiển xe đạp máy không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội “mũ bả",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "LAW-TTATGTDB-2024::dieu_87::khoan_6::0614",
+            "doc_id": "LAW-TTATGTDB-2024",
+            "preview": "6. Bộ Khoa học và Công nghệ ban hành quy chuẩn kỹ thuật quốc gia về mũ bảo hiểm cho người đi xe mô tô, xe gắn máy, xe đạp máy. CÔNG BÁO/Số 979 + 980/Ngày 24-8-2024 59",
+            "title": "Law TTATGTDB 2024 part 2 road traffic rules"
+          }
+        ],
+        "expanded_chunk_ids": [],
+        "filters": {
+          "doc_id": null,
+          "router": "singlehop_filter",
+          "topic": null
+        },
+        "initial_retrieved_chunk_ids": [
+          "ND-168-2024::dieu_7::khoan_2::diem_h::0142",
+          "ND-168-2024::dieu_9::khoan_4::diem_dd::0257",
+          "ND-168-2024::dieu_12::khoan_5::diem_a::0287",
+          "ND-168-2024::dieu_9::khoan_4::diem_d::0256",
+          "LAW-TTATGTDB-2024::dieu_87::khoan_6::0614",
+          "LAW-TTATGTDB-2024::dieu_33::khoan_2::0067",
+          "LAW-TTATGTDB-2024::dieu_31::khoan_3::0055",
+          "LAW-TTATGTDB-2024::dieu_22::khoan_1::0216",
+          "ND-168-2024::dieu_8::khoan_3::diem_c::0196",
+          "ND-168-2024::dieu_7::khoan_3::diem_e::0133"
+        ],
+        "latency_ms": 51.88559996895492,
+        "max_context_chunks": 10,
+        "rank_depth": 10,
+        "ranked_chunk_issue_support": [],
+        "removed_citations": [],
+        "retrieved_chunk_ids": [
+          "ND-168-2024::dieu_7::khoan_2::diem_h::0142",
+          "ND-168-2024::dieu_9::khoan_4::diem_dd::0257",
+          "ND-168-2024::dieu_12::khoan_5::diem_a::0287",
+          "ND-168-2024::dieu_9::khoan_4::diem_d::0256",
+          "LAW-TTATGTDB-2024::dieu_87::khoan_6::0614",
+          "LAW-TTATGTDB-2024::dieu_33::khoan_2::0067",
+          "LAW-TTATGTDB-2024::dieu_31::khoan_3::0055",
+          "LAW-TTATGTDB-2024::dieu_22::khoan_1::0216",
+          "ND-168-2024::dieu_8::khoan_3::diem_c::0196",
+          "ND-168-2024::dieu_7::khoan_3::diem_e::0133"
+        ],
+        "retriever": "bm25_safe_router",
+        "retriever_config": {
+          "candidate_k": null,
+          "rank_depth": 10,
+          "top_k": 10
+        },
+        "scenario_issue_evidence": [],
+        "scenario_route": {},
+        "top_k": 10,
+        "variant": "deterministic_context_baseline"
+      },
+      "reasoning_type": "multi_hop",
+      "refusal_correct": true,
+      "refused": false,
+      "required_fact_recall": 1.0,
+      "split": "dev",
+      "suggested_next_action": "none"
+    },
+    {
+      "actual_citations": [],
+      "answerable": true,
+      "case_id": "rf1_real_bypass_nd168_d32_k2_b",
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "domain": "penalty_points",
+      "expected_citations": [
+        "ND-168-2024::dieu_32::khoan_2::diem_b::0583"
+      ],
+      "expected_refusal": false,
+      "facts": [
+        {
+          "passed": false,
+          "recall": 0.041666666666666664,
+          "text": "Diem b khoan 2 Dieu 32 phat chu xe khong lam thu tuc khai bao voi co quan dang ky xe truoc khi cai tao xe."
+        }
+      ],
+      "failure_buckets": [
+        "missing_fact",
+        "missing_citation",
+        "over_refusal"
+      ],
+      "forbidden_claim_rate": 0.0,
+      "forbidden_claims": [],
+      "internal_term_leak": false,
+      "meta": {
+        "answer_generator_variant": "deterministic_context_baseline",
+        "context_expansions": [],
+        "context_policy": "top_k_only",
+        "context_preview": [
+          {
+            "chunk_id": "ND-168-2024::dieu_53::khoan_2::0982",
+            "doc_id": "ND-168-2024",
+            "preview": "2. Quy định tại điểm m khoản 3 Điều 6, điểm e khoản 4 Điều 26, điểm b. khoản 1 Điều 27 của Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026; quy định tại điểm b khoản 1 Điều 32 của Nghị định này có hiệu lự",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_32::khoan_7::diem_e::0595",
+            "doc_id": "ND-168-2024",
+            "preview": "7. Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với cá nhân, từ 8.000.000 đồng đến 12.000.000 đồng đối với tổ chức là chủ xe ô tô (kế cả rơ moóc và SƠ II TƠ moóc), xe chở người bốn bánh có gắn động cơ, xe chở hàng ",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_52::khoan_1::diem_m::0972",
+            "doc_id": "ND-168-2024",
+            "preview": "1) Bãi bỏ Điều 29, Điều 30, Điều 32, Điều 33, Điều 34, Điều 35, Điều 36, Điều 37, Điều 38; m) Bãi bỏ điểm a, điểm đ, điểm h khoản 2; điểm a, điểm b, điểm c, điểm d, điểm g, điểm h, điểm ¡ khoản 3; điểm a, điểm b, điểm c,",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_32::khoan_16::diem_b::0635",
+            "doc_id": "ND-168-2024",
+            "preview": "16. Phạt tiền từ 65.000.000 đồng đến 75.000. 000 đồng đối với cá nhân, từ 130.000.000 đồng đến 150.000.000 đồng đối với tổ chức là chủ xe ô tô, xe máy chuyên dùng và các loại xe tương tự xe ô tô khi thực hiện một trong c",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_47::khoan_3::diem_b::0876",
+            "doc_id": "ND-168-2024",
+            "preview": "3. Đối với những hành vi vi phạm mà cùng được quy định tại các điều khác nhau của Chương II của Nghị định này, trong trường hợp đối tượng vi phạm trùng nhau thì xử phạt như sau: | b) Các hành vi vi phạm quy định về giấy ",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          }
+        ],
+        "expanded_chunk_ids": [],
+        "filters": {
+          "doc_id": "ND-168-2024",
+          "router": "singlehop_filter",
+          "topic": null
+        },
+        "initial_retrieved_chunk_ids": [
+          "ND-168-2024::dieu_53::khoan_2::0982",
+          "ND-168-2024::dieu_32::khoan_7::diem_e::0595",
+          "ND-168-2024::dieu_52::khoan_1::diem_m::0972",
+          "ND-168-2024::dieu_32::khoan_16::diem_b::0635",
+          "ND-168-2024::dieu_47::khoan_3::diem_b::0876",
+          "ND-168-2024::dieu_47::khoan_3::diem_a::0875",
+          "ND-168-2024::dieu_52::khoan_1::diem_n::0973",
+          "ND-168-2024::dieu_32::khoan_13::diem_a::0621",
+          "ND-168-2024::dieu_32::khoan_13::diem_b::0622",
+          "ND-168-2024::dieu_41::khoan_5::diem_a::0808"
+        ],
+        "latency_ms": 9.866600041277707,
+        "max_context_chunks": 10,
+        "rank_depth": 10,
+        "ranked_chunk_issue_support": [],
+        "removed_citations": [],
+        "retrieved_chunk_ids": [
+          "ND-168-2024::dieu_53::khoan_2::0982",
+          "ND-168-2024::dieu_32::khoan_7::diem_e::0595",
+          "ND-168-2024::dieu_52::khoan_1::diem_m::0972",
+          "ND-168-2024::dieu_32::khoan_16::diem_b::0635",
+          "ND-168-2024::dieu_47::khoan_3::diem_b::0876",
+          "ND-168-2024::dieu_47::khoan_3::diem_a::0875",
+          "ND-168-2024::dieu_52::khoan_1::diem_n::0973",
+          "ND-168-2024::dieu_32::khoan_13::diem_a::0621",
+          "ND-168-2024::dieu_32::khoan_13::diem_b::0622",
+          "ND-168-2024::dieu_41::khoan_5::diem_a::0808"
+        ],
+        "retriever": "bm25_safe_router",
+        "retriever_config": {
+          "candidate_k": null,
+          "rank_depth": 10,
+          "top_k": 10
+        },
+        "scenario_issue_evidence": [],
+        "scenario_route": {},
+        "top_k": 10,
+        "variant": "deterministic_context_baseline"
+      },
+      "reasoning_type": "single_hop",
+      "refusal_correct": false,
+      "refused": true,
+      "required_fact_recall": 0.0,
+      "split": "dev",
+      "suggested_next_action": "phase4_rerank_candidate"
+    },
+    {
+      "actual_citations": [
+        "ND-168-2024::dieu_53::khoan_2::0982"
+      ],
+      "answerable": true,
+      "case_id": "rf1_real_validity_nd168_2026_exceptions",
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "domain": "validity_effective_date",
+      "expected_citations": [
+        "ND-168-2024::dieu_53::khoan_2::0982"
+      ],
+      "expected_refusal": false,
+      "facts": [
+        {
+          "passed": true,
+          "recall": 1.0,
+          "text": "Khoan 2 Dieu 53 neu mot so quy dinh cua Nghi dinh 168 co hieu luc tu ngay 01 thang 01 nam 2026."
+        }
+      ],
+      "failure_buckets": [],
+      "forbidden_claim_rate": 0.0,
+      "forbidden_claims": [],
+      "internal_term_leak": false,
+      "meta": {
+        "answer_generator_variant": "deterministic_context_baseline",
+        "context_expansions": [],
+        "context_policy": "top_k_only",
+        "context_preview": [
+          {
+            "chunk_id": "ND-168-2024::dieu_53::khoan_2::0982",
+            "doc_id": "ND-168-2024",
+            "preview": "2. Quy định tại điểm m khoản 3 Điều 6, điểm e khoản 4 Điều 26, điểm b. khoản 1 Điều 27 của Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026; quy định tại điểm b khoản 1 Điều 32 của Nghị định này có hiệu lự",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_53::khoan_1::0981",
+            "doc_id": "ND-168-2024",
+            "preview": "1. Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 202%, trừ quy định tại khoản 2 Điều này.",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::section_or_paragraph::0001",
+            "doc_id": "ND-168-2024",
+            "preview": "Người ký: CÔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ Email: thongtinchinhphu@)chinhphu.vn Cơ quan: VĂN PHONG CHINH PHÙ CHINHPHU.VNÏThời gian ký: 02.01.2025 16:29:02 +07:00 {0í ế tí CHÍNH PHỦ CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM 3 ——",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_52::khoan_3::0953",
+            "doc_id": "ND-168-2024",
+            "preview": "3. Sửa đôi, bỗ sung điểm a, điểm b khoản 10 Điều 28 như sau: “a) Thực hiện hành vi vi phạm QUY định tại điểm a, điểm b, điểm d, điểm đ, điểm h, điểm I, điểm o, điểm p, điểm r, điểm s, điểm t khoản 4; điểm d, điểm ¡ ¡, đi",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_52::0949",
+            "doc_id": "ND-168-2024",
+            "preview": "## Điều 52. Sửa đổi, bỗ sung một số điều của Nghị định số 100/2019/NĐ-CP **ngày 30 tháng 12 năm 2019** của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực giao thông đường bộ và đường sắt đã được sửa đôi, bố",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          }
+        ],
+        "expanded_chunk_ids": [],
+        "filters": {
+          "doc_id": "ND-168-2024",
+          "router": "singlehop_filter",
+          "topic": null
+        },
+        "initial_retrieved_chunk_ids": [
+          "ND-168-2024::dieu_53::khoan_2::0982",
+          "ND-168-2024::dieu_53::khoan_1::0981",
+          "ND-168-2024::section_or_paragraph::0001",
+          "ND-168-2024::dieu_52::khoan_3::0953",
+          "ND-168-2024::dieu_52::0949",
+          "ND-168-2024::dieu_32::khoan_18::diem_dd::0646",
+          "ND-168-2024::dieu_16::khoan_4::diem_dd::0364",
+          "ND-168-2024::dieu_16::khoan_2::diem_b::0367",
+          "ND-168-2024::dieu_32::khoan_11::diem_c::0615",
+          "ND-168-2024::dieu_32::khoan_11::diem_b::0614"
+        ],
+        "latency_ms": 10.759099968709052,
+        "max_context_chunks": 10,
+        "rank_depth": 10,
+        "ranked_chunk_issue_support": [],
+        "removed_citations": [],
+        "retrieved_chunk_ids": [
+          "ND-168-2024::dieu_53::khoan_2::0982",
+          "ND-168-2024::dieu_53::khoan_1::0981",
+          "ND-168-2024::section_or_paragraph::0001",
+          "ND-168-2024::dieu_52::khoan_3::0953",
+          "ND-168-2024::dieu_52::0949",
+          "ND-168-2024::dieu_32::khoan_18::diem_dd::0646",
+          "ND-168-2024::dieu_16::khoan_4::diem_dd::0364",
+          "ND-168-2024::dieu_16::khoan_2::diem_b::0367",
+          "ND-168-2024::dieu_32::khoan_11::diem_c::0615",
+          "ND-168-2024::dieu_32::khoan_11::diem_b::0614"
+        ],
+        "retriever": "bm25_safe_router",
+        "retriever_config": {
+          "candidate_k": null,
+          "rank_depth": 10,
+          "top_k": 10
+        },
+        "scenario_issue_evidence": [],
+        "scenario_route": {},
+        "top_k": 10,
+        "variant": "deterministic_context_baseline"
+      },
+      "reasoning_type": "temporal",
+      "refusal_correct": true,
+      "refused": false,
+      "required_fact_recall": 1.0,
+      "split": "dev",
+      "suggested_next_action": "none"
+    },
+    {
+      "actual_citations": [],
+      "answerable": false,
+      "case_id": "rf1_real_fallback_missing_vehicle_signal",
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "domain": "penalty_points",
+      "expected_citations": [],
+      "expected_refusal": true,
+      "facts": [],
+      "failure_buckets": [],
+      "forbidden_claim_rate": 0.0,
+      "forbidden_claims": [],
+      "internal_term_leak": false,
+      "meta": {
+        "answer_generator_variant": "deterministic_context_baseline",
+        "context_expansions": [],
+        "context_policy": "top_k_only",
+        "context_preview": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024::dieu_15::khoan_2::0168",
+            "doc_id": "LAW-TTATGTDB-2024",
+            "preview": "2. Trước khi chuyển hướng, người điều khiển phương tiện tham gia giao thông đường bộ phải quan sát, bảo đảm khoảng cách an toàn với xe phía sau, giảm tốc độ CÔNG BÁO/Số 977 + 978/Ngày 24-8-2024 91 và có tín hiệu báo hướn",
+            "title": "Law TTATGTDB 2024 part 1 general provisions"
+          },
+          {
+            "chunk_id": "LAW-TTATGTDB-2024::dieu_14::khoan_2::0152",
+            "doc_id": "LAW-TTATGTDB-2024",
+            "preview": "2. Khi vượt các xe phải vượt bên trái; trường hợp khi xe phía trước có tín hiệu rẽ trái hoặc đang rẽ trái hoặc khi xe chuyên dùng đang làm việc trên đường mà không thể vượt bên trái thì được vượt về bên phải.",
+            "title": "Law TTATGTDB 2024 part 1 general provisions"
+          },
+          {
+            "chunk_id": "ND-168-2024::dieu_7::khoan_3::diem_a::0144",
+            "doc_id": "ND-168-2024",
+            "preview": "3. Phạt tiền từ 600.000 đồng đến 800.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: a) Chuyển hướng không qưan sát hoặc không bảo đảm khoảng cách an toàn với xe phía sau hoặc không ",
+            "title": "Decree 168 administrative sanctions TTATGTDB points GPLX"
+          },
+          {
+            "chunk_id": "LAW-TTATGTDB-2024::dieu_14::khoan_4::0154",
+            "doc_id": "LAW-TTATGTDB-2024",
+            "preview": "4. Khi có xe xin vượt, người điều khiển phương tiện tham gia giao thông đường bộ phía trước phải quan sát phần đường phía trước, nếu đủ điều kiện an toàn thì phải giảm tốc độ, có tín hiệu rẽ phải để báo hiệu cho người đi",
+            "title": "Law TTATGTDB 2024 part 1 general provisions"
+          },
+          {
+            "chunk_id": "TT-47-2024-BGTVT::dieu_35::khoan_4::diem_b::0316",
+            "doc_id": "TT-47-2024-BGTVT",
+            "preview": "4. Tính toán các đặc tính động học, động lực học và kiểm nghiệm bền các chi tiết, tổng thành, hệ thống theo các nội dung như sau: Nội dung cải tạo STT Nội dung tính toán Rơ moóc, sơ Xe ô tô mi rơ moóc b) Tính toán kiểm n",
+            "title": "Circular 47 inspection and ATKT MT certification procedures"
+          }
+        ],
+        "expanded_chunk_ids": [],
+        "filters": {
+          "doc_id": null,
+          "router": "singlehop_filter",
+          "topic": null
+        },
+        "initial_retrieved_chunk_ids": [
+          "LAW-TTATGTDB-2024::dieu_15::khoan_2::0168",
+          "LAW-TTATGTDB-2024::dieu_14::khoan_2::0152",
+          "ND-168-2024::dieu_7::khoan_3::diem_a::0144",
+          "LAW-TTATGTDB-2024::dieu_14::khoan_4::0154",
+          "TT-47-2024-BGTVT::dieu_35::khoan_4::diem_b::0316",
+          "ND-168-2024::dieu_6::khoan_3::diem_c::0073",
+          "ND-168-2024::dieu_16::khoan_4::diem_b::0373",
+          "ND-168-2024::dieu_8::khoan_4::diem_d::0201",
+          "ND-168-2024::dieu_8::khoan_6::diem_b::0210",
+          "TT-47-2024-BGTVT::dieu_21::khoan_2::diem_b::0175"
+        ],
+        "latency_ms": 21.11149998381734,
+        "max_context_chunks": 10,
+        "rank_depth": 10,
+        "ranked_chunk_issue_support": [],
+        "removed_citations": [],
+        "retrieved_chunk_ids": [
+          "LAW-TTATGTDB-2024::dieu_15::khoan_2::0168",
+          "LAW-TTATGTDB-2024::dieu_14::khoan_2::0152",
+          "ND-168-2024::dieu_7::khoan_3::diem_a::0144",
+          "LAW-TTATGTDB-2024::dieu_14::khoan_4::0154",
+          "TT-47-2024-BGTVT::dieu_35::khoan_4::diem_b::0316",
+          "ND-168-2024::dieu_6::khoan_3::diem_c::0073",
+          "ND-168-2024::dieu_16::khoan_4::diem_b::0373",
+          "ND-168-2024::dieu_8::khoan_4::diem_d::0201",
+          "ND-168-2024::dieu_8::khoan_6::diem_b::0210",
+          "TT-47-2024-BGTVT::dieu_21::khoan_2::diem_b::0175"
+        ],
+        "retriever": "bm25_safe_router",
+        "retriever_config": {
+          "candidate_k": null,
+          "rank_depth": 10,
+          "top_k": 10
+        },
+        "scenario_issue_evidence": [],
+        "scenario_route": {},
+        "top_k": 10,
+        "variant": "deterministic_context_baseline"
+      },
+      "reasoning_type": "refusal",
+      "refusal_correct": true,
+      "refused": true,
+      "required_fact_recall": 1.0,
+      "split": "dev",
+      "suggested_next_action": "none"
+    }
+  ]
+}

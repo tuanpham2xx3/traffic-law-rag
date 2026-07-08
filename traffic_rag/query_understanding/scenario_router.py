@@ -1,0 +1,64 @@
+"""Scenario candidate routing contract."""
+
+from __future__ import annotations
+
+from traffic_corpus.chunking.bm25 import parse_legal_location
+
+from traffic_rag.query_understanding.scenario_schema import (
+    CONFIDENCE_LOW,
+    ScenarioRoutePlan,
+)
+from traffic_rag.query_understanding.situation_parser import parse_situation
+
+
+VARIANT_SAFE_ROUTER = "bm25_safe_router"
+VARIANT_LOCATION_LOCKED = "bm25_validity_location_locked_candidate"
+
+
+def _sanitized_issues(parse_result) -> tuple[dict, ...]:
+    issues = []
+    for issue in parse_result.issues:
+        issues.append(
+            {
+                "issue_id": issue.issue_id,
+                "actor": list(issue.actor),
+                "action": issue.action,
+                "vehicle_type": list(issue.vehicle_type),
+                "condition_count": len(issue.conditions),
+                "exception_count": len(issue.exceptions),
+            }
+        )
+    return tuple(issues)
+
+
+def build_scenario_route(query: str, *, query_date: str | None = None) -> ScenarioRoutePlan:
+    location = parse_legal_location(query)
+    if location.get("detected") and (
+        bool(location.get("ambiguous")) or bool(location.get("validity_query")) or int(location.get("level") or 0) >= 2
+    ):
+        return ScenarioRoutePlan(
+            decision="bypass_legal_location",
+            reason=str(location.get("reason") or "legal_location_detected"),
+            retrieval_queries=(query,),
+            delegated_variant=VARIANT_LOCATION_LOCKED,
+        )
+
+    parse_result = parse_situation(query, query_date=query_date)
+    if parse_result.confidence == CONFIDENCE_LOW or parse_result.needs_clarification:
+        return ScenarioRoutePlan(
+            decision="fallback_safe_router",
+            reason="low_confidence_or_needs_clarification",
+            parse=parse_result,
+            retrieval_queries=(query,),
+            delegated_variant=VARIANT_SAFE_ROUTER,
+            sanitized_issues=_sanitized_issues(parse_result),
+        )
+
+    return ScenarioRoutePlan(
+        decision="scenario_decomposed",
+        reason="parser_confident",
+        parse=parse_result,
+        retrieval_queries=parse_result.retrieval_queries or (query,),
+        delegated_variant=VARIANT_SAFE_ROUTER,
+        sanitized_issues=_sanitized_issues(parse_result),
+    )

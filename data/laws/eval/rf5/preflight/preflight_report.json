@@ -1,0 +1,137 @@
+{
+  "allowlist": {
+    "checks": {
+      "not_required": true
+    },
+    "present": false,
+    "reason": "not_required",
+    "valid": true
+  },
+  "campaign": "RF5",
+  "checks": {
+    "allowlist_valid_for_mode": true,
+    "bounded_exposure_valid": true,
+    "config_fail_closed": true,
+    "exact_citation_bypass_dry_run_pass": true,
+    "feature_flag_currently_off_before_window": true,
+    "kill_switch_initially_false": true,
+    "log_dir_writable": true,
+    "low_confidence_fallback_dry_run_pass": true,
+    "no_default_route_change": true,
+    "owner_approval_valid": true,
+    "redaction_scan_pass": true,
+    "rf4_decision_is_controlled_canary_observed_pass": true,
+    "rf4_freeze_valid": true,
+    "rollback_route_reachable": true,
+    "rollout_config_exists": true,
+    "rollout_config_fingerprint_valid": true,
+    "runtime_default_config_guard_pass": true,
+    "scenario_candidate_assignment_dry_run_pass": true,
+    "scenario_control_assignment_dry_run_pass": true,
+    "validity_route_dry_run_pass": true
+  },
+  "config": {
+    "allowlist_path": "",
+    "candidate_disabled": false,
+    "candidate_route": "framework_scenario_candidate",
+    "config_error": null,
+    "config_version": "rf5-framework-scenario-gradual-rollout-v1",
+    "control_route": "bm25_safe_router",
+    "environment": "local",
+    "exact_validity_route": "bm25_validity_location_locked_candidate",
+    "fingerprint": "3fdeccc580c2e8e0262eaa4f312a9b28adc6e512065b94a99c7d241ce1c04fe7",
+    "kill_switch": false,
+    "log_dir": "data/laws/eval/rf5/live_capture",
+    "max_percent": 10.0,
+    "mode": "staging",
+    "percent": 10.0,
+    "rollback_route": "bm25_safe_router",
+    "rollout_enabled": true,
+    "rollout_step": "rf5:rollout_live_evidence",
+    "stage": "stage_2",
+    "window_id": "rf5-rollout-window-2026-07-08-001"
+  },
+  "decision": "rf5_preflight_pass",
+  "failures": [],
+  "gate": "rf5_preflight",
+  "inputs": {
+    "allowlist": {
+      "campaign": null,
+      "decision": null,
+      "exists": false,
+      "path": "data\\laws\\eval\\rf5\\rollout_config\\allowlist.json",
+      "sha256": null
+    },
+    "owner_approval": {
+      "campaign": "RF5",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf5\\owner_approval\\rf5_rollout_owner_approval.json",
+      "sha256": "10e8dcfbf2dd4c62be2e2516e0d599ff935190e8b51f824d35d5078ad6e37b1f"
+    },
+    "rf4_decision": {
+      "campaign": "RF5",
+      "decision": "controlled_canary_observed_pass",
+      "exists": true,
+      "path": "data\\laws\\eval\\rf5\\freeze\\rf4_decision_snapshot.json",
+      "sha256": "d75440ef80ce89079a8cfc2797e7b444b030245f996ca2c33398450814f8b52a"
+    },
+    "rf4_freeze": {
+      "campaign": "RF5",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf5\\freeze\\rf4_artifact_manifest.json",
+      "sha256": "0f72fa93c54f840b0f6f41bacad6262bb7a087b04fb40c74703ad5ad8553fc05"
+    },
+    "rollout_config": {
+      "campaign": null,
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf5\\rollout_config\\effective_rollout_config.json",
+      "sha256": "b7769589912b128e4ac1fdc9a161dcbf951ee0fc24cd92828cbebf7c7308ec3f"
+    },
+    "route_baseline": {
+      "campaign": "RF5",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf5\\freeze\\route_baseline.json",
+      "sha256": "f00ee1daedc53ac78c91c1190bafdea5da2f5b18f8cf7279ab07de4b71e2be57"
+    }
+  },
+  "metrics": {
+    "max_candidate_percent": 10,
+    "min_candidate_observations": 50,
+    "min_control_observations": 50,
+    "redaction_scan_violation_count": 0
+  },
+  "owner_approval": {
+    "checks": {
+      "approval_type": true,
+      "approved_at": true,
+      "approved_by": true,
+      "campaign": true,
+      "candidate_route": true,
+      "config_fingerprint": true,
+      "decision_requested": true,
+      "explicit_non_approval": true,
+      "max_candidate_percent": true,
+      "max_total_duration_minutes": true,
+      "owner_id": true,
+      "rollback_owner": true,
+      "stages": true
+    },
+    "present": true,
+    "reason": "valid",
+    "valid": true
+  },
+  "redaction_scan": {
+    "failures": [],
+    "output_scan": {
+      "failures": [],
+      "passed": true,
+      "scanned_files": 7
+    },
+    "passed": true,
+    "scanned_files": 12
+  }
+}

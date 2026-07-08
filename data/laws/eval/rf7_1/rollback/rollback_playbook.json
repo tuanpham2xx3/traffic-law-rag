@@ -1,0 +1,26 @@
+{
+  "campaign": "RF7.1",
+  "exact_validity_route_after_rollback": "bm25_validity_location_locked_candidate",
+  "hard_stop_conditions": [
+    "redaction_leak",
+    "exact_citation_routed_through_framework",
+    "validity_route_changed",
+    "unsupported_issue_answer",
+    "cross_issue_citation",
+    "answer_hygiene_leak",
+    "route_mismatch",
+    "rollback_probe_failed",
+    "forbidden_config_drift"
+  ],
+  "rollback_route": "bm25_safe_router",
+  "rollback_steps": [
+    "detect_hard_stop_condition",
+    "enable_rollback_kill_switch",
+    "force_eligible_natural_scenario_traffic_to_bm25_safe_router",
+    "verify_exact_validity_route_remains_bm25_validity_location_locked_candidate",
+    "run_rollback_smoke",
+    "check_redaction_and_safety_counters",
+    "write_rollback_report",
+    "open_fix_campaign_if_confirmed"
+  ]
+}

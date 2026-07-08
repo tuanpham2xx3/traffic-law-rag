@@ -1,0 +1,19 @@
+{
+  "core": {
+    "eligible_natural_scenario_default": "langgraph_scenario_candidate",
+    "exact_validity_route": "bm25_validity_location_locked_candidate",
+    "previous_natural_scenario_default": "framework_scenario_candidate",
+    "safe_rollback_route": "bm25_safe_router"
+  },
+  "orchestration": {
+    "graphiti": "not_enabled",
+    "langgraph": "enabled_for_eligible_natural_scenario_default"
+  },
+  "safety": {
+    "answer_hygiene": "enabled",
+    "exact_citation_bypass": "enabled",
+    "location_lock": "enabled",
+    "redaction": "enabled",
+    "validity_checker": "enabled"
+  }
+}

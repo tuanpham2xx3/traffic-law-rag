@@ -1,0 +1,32 @@
+{
+  "baseline_route": "framework_scenario_candidate",
+  "campaign": "RF8",
+  "candidate_route": "langgraph_scenario_candidate",
+  "checks": {
+    "citation_precision_gte_baseline": true,
+    "citation_recall_gte_baseline": true,
+    "exact_validity_regression_count_zero": true,
+    "langgraph_parity_pass": true,
+    "latency_budget_pass": true,
+    "node_error_rate_within_threshold": true,
+    "refusal_accuracy_gte_baseline": true,
+    "required_fact_recall_gte_baseline": true,
+    "safety_counter_total_zero": true
+  },
+  "decision": "rf8_langgraph_parity_pass",
+  "failures": [],
+  "gate": "rf8_langgraph_parity",
+  "metrics": {
+    "answer_required_fact_recall_delta": 0.0,
+    "case_count": 64,
+    "citation_precision_delta": 0.0,
+    "citation_recall_delta": 0.0,
+    "exact_validity_regression_count": 0,
+    "fallback_rate": 0.375,
+    "latency_p95_ms": 84.0,
+    "latency_p99_ms": 84.0,
+    "node_error_rate": 0.0,
+    "refusal_accuracy_delta": 0.0,
+    "safety_counter_total": 0
+  }
+}

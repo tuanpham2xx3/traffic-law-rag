@@ -1,0 +1,84 @@
+{
+  "campaign": "bm25_location_locked_live_canary_capture",
+  "checks": {
+    "candidate_route_exact": true,
+    "candidate_rows_present": false,
+    "control_rows_present": true,
+    "default_not_promoted": true,
+    "default_retriever_safe": true,
+    "live_canary_started": false,
+    "live_inputs_present": false,
+    "phase18_gate_passed": false,
+    "phase18_live_rollback_pass": false,
+    "phase18_no_default_promotion_evidence": true,
+    "phase18_observation_mode_live": true,
+    "phase18_redaction_pass": true,
+    "phase18_schema_valid": true,
+    "phase20_output_redaction_pass": true,
+    "rollback_retriever_safe": true,
+    "router_access_join_pass": true,
+    "router_access_log_present": true,
+    "router_access_log_redaction_pass": true
+  },
+  "decision": "phase20_live_canary_capture_waiting_for_live_logs",
+  "git": {
+    "branch": "main",
+    "commit": "7c65f77cb6f5cf60adea7482a19f070cc4fc5f33"
+  },
+  "metrics": {
+    "actual_candidate_percent": 0.0,
+    "candidate_served_count": 0,
+    "control_served_count": 7,
+    "eligible_requests": 7,
+    "observation_minutes": 1.1782707833333332,
+    "phase18_candidate_served_count": 0,
+    "phase18_control_served_count": 7,
+    "phase18_decision": "phase18_location_locked_canary_observation_incomplete",
+    "phase18_exit_code": 0
+  },
+  "notes": [
+    "Phase 20 does not synthesize or replay live traffic.",
+    "A pass requires Phase 18 to pass with observation_mode=live_sanitized.",
+    "Production default remains bm25_safe_router."
+  ],
+  "output_artifacts": {
+    "live_observation": "data\\laws\\eval\\bm25_location_locked_live_canary_capture\\local_smoke\\phaseD-local-smoke-20260707-001\\gate_check\\live_observation.jsonl",
+    "phase18_dir": "data\\laws\\eval\\bm25_location_locked_live_canary_capture\\local_smoke\\phaseD-local-smoke-20260707-001\\gate_check\\phase18_observation",
+    "phase18_report": "data\\laws\\eval\\bm25_location_locked_live_canary_capture\\local_smoke\\phaseD-local-smoke-20260707-001\\gate_check\\phase18_report.json",
+    "rollback_log": null,
+    "router_access_log": "data\\laws\\eval\\bm25_location_locked_live_canary_capture\\local_smoke\\phaseD-local-smoke-20260707-001\\gate_check\\router_access_log.jsonl"
+  },
+  "redaction_scan": {
+    "failures": [],
+    "passed": true,
+    "scanned_files": 18
+  },
+  "router_evidence": {
+    "failures": [],
+    "matched_request_count": 7,
+    "observation_row_count": 7,
+    "observation_window_ids": [
+      "phaseD-local-smoke-20260707-001"
+    ],
+    "passed": true,
+    "rollback_window_id": null,
+    "router_row_count": 7,
+    "router_window_ids": [
+      "phaseD-local-smoke-20260707-001"
+    ]
+  },
+  "scope": {
+    "candidate_retriever": "bm25_validity_location_locked_candidate",
+    "default_retriever": "bm25_safe_router",
+    "hybrid_vector_status": "design_only",
+    "production_default_changed": false,
+    "rollback_retriever": "bm25_safe_router",
+    "target_percent": 5.0
+  },
+  "source_artifacts": {
+    "comparison_rows": "data\\laws\\eval\\bm25_location_locked_canary\\candidate_vs_control.jsonl",
+    "live_observation_log": "data\\laws\\eval\\bm25_location_locked_live_canary_capture\\local_smoke\\phaseD-local-smoke-20260707-001\\live_observation_log.jsonl",
+    "live_rollback_log": null,
+    "readiness_report": "data\\laws\\eval\\bm25_location_locked_canary\\report.json"
+  }
+}

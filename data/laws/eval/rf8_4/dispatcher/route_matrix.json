@@ -1,0 +1,13 @@
+{
+  "campaign": "RF8.4",
+  "graphiti_enabled": false,
+  "routes": {
+    "rf8-4-smoke-adapter-failure": "framework_scenario_candidate",
+    "rf8-4-smoke-ambiguous": "bm25_safe_router",
+    "rf8-4-smoke-emergency": "bm25_safe_router",
+    "rf8-4-smoke-exact": "bm25_validity_location_locked_candidate",
+    "rf8-4-smoke-low": "bm25_safe_router",
+    "rf8-4-smoke-scenario": "langgraph_scenario_candidate",
+    "rf8-4-smoke-validity": "bm25_validity_location_locked_candidate"
+  }
+}

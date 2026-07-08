@@ -14,6 +14,11 @@ from traffic_corpus.chunking.schema import doc_role_for
 from traffic_eval.gold_v2.core import load_cases
 from traffic_eval.retrieval.ablation import Variant, search_variant
 from traffic_eval.retrieval.phase4_targeted_rerank import run_variant as run_phase4_variant
+from traffic_rag.runtime.retriever import (
+    RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
+    RuntimeRetriever,
+    RuntimeRetrieverConfig,
+)
 
 
 DEFAULT_GOLD_PATHS = [
@@ -33,10 +38,14 @@ BM25_BASELINE = Variant("bm25_baseline")
 RETRIEVER_BM25_BASELINE = "bm25_baseline"
 RETRIEVER_BM25_SAFE_ROUTER = "bm25_safe_router"
 RETRIEVER_ROUTED_INTENT_RERANK = "routed_intent_rerank"
+RUNTIME_RETRIEVERS = {
+    RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
+}
 SUPPORTED_RETRIEVERS = [
     RETRIEVER_BM25_BASELINE,
     RETRIEVER_BM25_SAFE_ROUTER,
     RETRIEVER_ROUTED_INTENT_RERANK,
+    RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
 ]
 
 
@@ -255,6 +264,124 @@ def context_preview(chunk: dict[str, Any], *, max_chars: int = 220) -> str:
     return " ".join(text.split())[:max_chars]
 
 
+def _safe_scenario_route(filters: dict[str, Any]) -> dict[str, Any]:
+    route = filters.get("scenario_route") if isinstance(filters.get("scenario_route"), dict) else {}
+    issues = route.get("issues") if isinstance(route.get("issues"), list) else []
+    return {
+        "decision": route.get("decision"),
+        "reason": route.get("reason"),
+        "delegated_variant": route.get("delegated_variant"),
+        "query_type": route.get("query_type"),
+        "confidence": route.get("confidence"),
+        "needs_clarification": route.get("needs_clarification"),
+        "issue_count": route.get("issue_count"),
+        "retrieval_query_count": route.get("retrieval_query_count"),
+        "missing_fields": route.get("missing_fields") or [],
+        "parser_warnings": route.get("parser_warnings") or [],
+        "issues": [
+            {
+                "issue_id": issue.get("issue_id"),
+                "action": issue.get("action"),
+                "vehicle_type": [str(item) for item in issue.get("vehicle_type") or []],
+                "condition_count": issue.get("condition_count"),
+                "exception_count": issue.get("exception_count"),
+            }
+            for issue in issues
+            if isinstance(issue, dict)
+        ],
+    }
+
+
+def _safe_scenario_issue_evidence(filters: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = filters.get("scenario_issue_filters") or []
+    if not isinstance(rows, list):
+        return []
+    evidence: list[dict[str, Any]] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        evidence.append(
+            {
+                "issue_id": row.get("issue_id"),
+                "ranked_count": row.get("ranked_count"),
+                "delegated_router": row.get("delegated_router"),
+                "intent": row.get("intent"),
+                "vehicle_type": row.get("vehicle_type"),
+                "fallback": row.get("fallback"),
+            }
+        )
+    return evidence
+
+
+def _ranked_chunk_issue_support(rows: list[dict[str, Any]], *, top_k: int) -> list[dict[str, Any]]:
+    support: list[dict[str, Any]] = []
+    for rank, row in enumerate(rows[:top_k], start=1):
+        if "scenario_issue_ids" not in row:
+            continue
+        support.append(
+            {
+                "rank": rank,
+                "chunk_id": str(row.get("chunk_id") or ""),
+                "scenario_issue_ids": [str(item) for item in row.get("scenario_issue_ids") or []],
+                "scenario_supported_issue_ids": [str(item) for item in row.get("scenario_supported_issue_ids") or []],
+                "primary_issue_id": row.get("primary_issue_id"),
+                "source_rank": row.get("source_rank"),
+                "source_variant": row.get("source_variant"),
+            }
+        )
+    return support
+
+
+def _safe_framework_filters(filters: dict[str, Any]) -> dict[str, Any]:
+    safe: dict[str, Any] = {
+        "router": filters.get("router"),
+        "fallback": filters.get("fallback"),
+        "scenario_route": _safe_scenario_route(filters),
+        "scenario_issue_filters": _safe_scenario_issue_evidence(filters),
+    }
+    delegated = filters.get("delegated_filters") if isinstance(filters.get("delegated_filters"), dict) else {}
+    if delegated:
+        safe["delegated_filters"] = {
+            "router": delegated.get("router"),
+            "doc_id": delegated.get("doc_id"),
+            "topic": delegated.get("topic"),
+            "intent": delegated.get("intent"),
+            "vehicle_type": delegated.get("vehicle_type"),
+            "fallback": delegated.get("fallback"),
+            "query_expanded": delegated.get("query_expanded"),
+        }
+    return {key: value for key, value in safe.items() if value not in (None, [], {})}
+
+
+def _safe_filters(*, retriever: str, filters: dict[str, Any]) -> dict[str, Any]:
+    if retriever == RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE:
+        return _safe_framework_filters(filters)
+    return filters
+
+
+def _runtime_retrieve(
+    *,
+    retriever: str,
+    query: str,
+    index: dict[str, Any],
+    chunks_by_id: dict[str, dict[str, Any]],
+    top_k: int,
+    candidate_k: int,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    runtime_retriever = RuntimeRetriever(
+        RuntimeRetrieverConfig(
+            variant=retriever,
+            top_k=top_k,
+            candidate_k=candidate_k,
+        )
+    )
+    runtime_retriever._index = index
+    runtime_retriever._chunks_by_id = chunks_by_id
+    runtime_retriever._chunks = list(chunks_by_id.values())
+    result = runtime_retriever.retrieve(query)
+    return list(result.get("ranked_chunks") or []), dict(result.get("filters") or {})
+
+
 def generate_response(
     case: dict[str, Any],
     *,
@@ -278,6 +405,15 @@ def generate_response(
     search_k = rank_depth if variant == EXPANDED_CONTEXT_VARIANT else top_k
     if retriever == RETRIEVER_BM25_BASELINE:
         retrieved, filters = search_variant(index, query, BM25_BASELINE, top_k=search_k)
+    elif retriever in RUNTIME_RETRIEVERS:
+        retrieved, filters = _runtime_retrieve(
+            retriever=retriever,
+            query=query,
+            index=index,
+            chunks_by_id=chunks_by_id,
+            top_k=search_k,
+            candidate_k=candidate_k,
+        )
     else:
         retrieved, filters = run_phase4_variant(
             variant=retriever,
@@ -336,7 +472,7 @@ def generate_response(
             "retriever_config": {
                 "top_k": top_k,
                 "rank_depth": search_k,
-                "candidate_k": candidate_k if retriever == RETRIEVER_ROUTED_INTENT_RERANK else None,
+                "candidate_k": candidate_k if retriever in {RETRIEVER_ROUTED_INTENT_RERANK, *RUNTIME_RETRIEVERS} else None,
             },
             "answer_generator_variant": variant,
             "top_k": top_k,
@@ -348,7 +484,12 @@ def generate_response(
             "context_expansions": context_expansions,
             "context_policy": "phase6_7_article_sibling_rank_backfill_v1" if variant == EXPANDED_CONTEXT_VARIANT else "top_k_only",
             "removed_citations": removed_citations,
-            "filters": filters,
+            "filters": _safe_filters(retriever=retriever, filters=filters),
+            "scenario_route": _safe_scenario_route(filters) if retriever == RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE else {},
+            "scenario_issue_evidence": _safe_scenario_issue_evidence(filters) if retriever == RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE else [],
+            "ranked_chunk_issue_support": _ranked_chunk_issue_support(retrieved, top_k=top_k)
+            if retriever == RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE
+            else [],
             "latency_ms": latency_ms,
             "context_preview": context_rows,
         },

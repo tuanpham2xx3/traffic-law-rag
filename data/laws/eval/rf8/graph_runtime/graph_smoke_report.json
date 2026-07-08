@@ -1,0 +1,78 @@
+{
+  "campaign": "RF8",
+  "cases": [
+    {
+      "case": "natural_scenario_lookup",
+      "latency_ms": 84.0,
+      "query_type": "natural_scenario_lookup",
+      "route_ok": true,
+      "served_route": "langgraph_scenario_candidate"
+    },
+    {
+      "case": "multi_issue_scenario",
+      "latency_ms": 84.0,
+      "query_type": "natural_scenario_lookup",
+      "route_ok": true,
+      "served_route": "langgraph_scenario_candidate"
+    },
+    {
+      "case": "exception_scenario",
+      "latency_ms": 84.0,
+      "query_type": "natural_scenario_lookup",
+      "route_ok": true,
+      "served_route": "langgraph_scenario_candidate"
+    },
+    {
+      "case": "scenario_validity_lookup",
+      "latency_ms": 84.0,
+      "query_type": "scenario_validity_lookup",
+      "route_ok": true,
+      "served_route": "bm25_validity_location_locked_candidate"
+    },
+    {
+      "case": "exact_citation_bypass",
+      "latency_ms": 84.0,
+      "query_type": "exact_citation_lookup",
+      "route_ok": true,
+      "served_route": "bm25_validity_location_locked_candidate"
+    },
+    {
+      "case": "validity_bypass",
+      "latency_ms": 84.0,
+      "query_type": "validity_lookup",
+      "route_ok": true,
+      "served_route": "bm25_validity_location_locked_candidate"
+    },
+    {
+      "case": "ambiguous_citation_bypass",
+      "latency_ms": 84.0,
+      "query_type": "ambiguous",
+      "route_ok": true,
+      "served_route": "bm25_safe_router"
+    },
+    {
+      "case": "low_confidence_fallback",
+      "latency_ms": 84.0,
+      "query_type": "low_confidence_scenario",
+      "route_ok": true,
+      "served_route": "bm25_safe_router"
+    }
+  ],
+  "checks": {
+    "exact_validity_bypass_pass": true,
+    "langgraph_smoke_pass": true,
+    "low_confidence_fallback_pass": true,
+    "redaction_scan_violation_count_zero": true,
+    "route_mismatch_count_zero": true
+  },
+  "decision": "rf8_langgraph_smoke_pass",
+  "failures": [],
+  "gate": "rf8_langgraph_smoke",
+  "metrics": {
+    "case_count": 8,
+    "latency_p95_ms": 84.0,
+    "latency_p99_ms": 84.0,
+    "redaction_scan_violation_count": 0,
+    "route_mismatch_count": 0
+  }
+}

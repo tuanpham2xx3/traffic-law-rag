@@ -1,0 +1,28 @@
+{
+  "campaign": "rf2_owner_review_gate",
+  "checks": {
+    "frozen_case_count_min": true,
+    "frozen_cases_review_status_passed": true,
+    "gold_paths_exist": true,
+    "review_evidence_exists": true,
+    "review_log_exists": true,
+    "reviewed_answer_unit_coverage": true,
+    "reviewed_issue_citation_coverage": true,
+    "separation_of_duties_zero": true
+  },
+  "config": {
+    "gold": [
+      "evals\\gold\\rf2\\framework-scenario-answer-real-corpus-gold-v1.yaml"
+    ],
+    "min_frozen_cases": 50,
+    "review_log": "evals\\gold\\reviews\\rf2\\reviews.yaml"
+  },
+  "decision": "rf2_owner_review_pass",
+  "metrics": {
+    "frozen_cases": 50,
+    "gold_cases": 50,
+    "min_frozen_cases": 50,
+    "review_issue_count": 0,
+    "review_issue_counts": {}
+  }
+}

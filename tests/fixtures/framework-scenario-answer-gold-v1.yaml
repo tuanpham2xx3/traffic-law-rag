@@ -1,0 +1,113 @@
+cases:
+  - id: rf1_scenario_answer_fixture
+    split: dev
+    question: "Toi di xe may re phai khi den do co bien cho phep re phai nhung khong bat xi nhan thi bi phat khong? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: true
+    domain: penalty_points
+    reasoning_type: multi_hop
+    required_facts:
+      - text: "Den tin hieu giao thong mau do can duoc xu ly rieng."
+        supported_by:
+          - "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+      - text: "Tin hieu bao re can duoc xu ly rieng."
+        supported_by:
+          - "ND-168-2024::dieu_7::khoan_3::diem_a::0149"
+    expected_citations:
+      - "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+      - "ND-168-2024::dieu_7::khoan_3::diem_a::0149"
+
+  - id: rf1_low_confidence_fallback_fixture
+    split: dev
+    question: "Phat sao? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: false
+    domain: penalty_points
+    reasoning_type: refusal
+    required_facts: []
+    expected_citations: []
+
+  - id: rf1_exact_citation_bypass_fixture
+    split: dev
+    question: "diem b khoan 1 Dieu 32 Nghi dinh 168 quy dinh gi? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: true
+    domain: inspection_procedures
+    reasoning_type: single_hop
+    required_facts:
+      - text: "Diem b khoan 1 Dieu 32 quy dinh ve kiem dinh khi thai xe may."
+        supported_by:
+          - "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+    expected_citations:
+      - "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+
+  - id: rf1_multi_issue_different_type_fixture
+    split: dev
+    question: "Toi di xe may cho 3 nguoi va qua toc do thi bi xu ly the nao? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: true
+    domain: penalty_points
+    reasoning_type: multi_hop
+    required_facts:
+      - text: "Cho qua so nguoi quy dinh can duoc xu ly rieng."
+        supported_by:
+          - "ND-168-2024::dieu_7::khoan_2::diem_l::0155"
+      - text: "Chay qua toc do quy dinh can duoc xu ly rieng."
+        supported_by:
+          - "ND-168-2024::dieu_7::khoan_4::diem_c::0158"
+    expected_citations:
+      - "ND-168-2024::dieu_7::khoan_2::diem_l::0155"
+      - "ND-168-2024::dieu_7::khoan_4::diem_c::0158"
+
+  - id: rf1_partial_parse_missing_vehicle_fallback_fixture
+    split: dev
+    question: "Khong bat xi nhan khi re thi bi phat khong? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: false
+    domain: penalty_points
+    reasoning_type: refusal
+    required_facts: []
+    expected_citations: []
+
+  - id: rf1_ambiguous_ontology_fallback_fixture
+    split: dev
+    question: "Toi mat bang lai xe thi co bi phat khong? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: false
+    domain: penalty_points
+    reasoning_type: refusal
+    required_facts: []
+    expected_citations: []
+
+  - id: rf1_exception_scope_fixture
+    split: dev
+    question: "Toi di xe may re phai khi den do co bien cho phep re phai thi co bi phat khong? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: true
+    domain: penalty_points
+    reasoning_type: single_hop
+    required_facts:
+      - text: "Bien cho phep re phai la ngoai le can duoc gan voi issue den do."
+        supported_by:
+          - "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+    expected_citations:
+      - "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+
+  - id: rf1_validity_doc_only_bypass_fixture
+    split: dev
+    question: "Nghi dinh 168 con hieu luc khong? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: true
+    domain: validity_status
+    reasoning_type: temporal
+    required_facts:
+      - text: "Hieu luc cua Nghi dinh 168 can duoc tra cuu theo van ban."
+        supported_by:
+          - "ND-168-2024::validity::0001"
+    expected_citations:
+      - "ND-168-2024::validity::0001"
+
+  - id: rf1_mixed_exact_citation_plus_scenario_fixture
+    split: dev
+    question: "diem b khoan 1 Dieu 32 Nghi dinh 168 quy dinh gi va toi khong bat xi nhan thi sao? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: true
+    domain: inspection_procedures
+    reasoning_type: single_hop
+    required_facts:
+      - text: "Exact citation phai uu tien location-lock truoc scenario parser."
+        supported_by:
+          - "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+    expected_citations:
+      - "ND-168-2024::dieu_32::khoan_1::diem_b::0583"

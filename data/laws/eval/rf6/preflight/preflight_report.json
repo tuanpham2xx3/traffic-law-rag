@@ -1,0 +1,85 @@
+{
+  "campaign": "RF6",
+  "checks": {
+    "ambiguous_citation_fail_closed_dry_run_pass": true,
+    "exact_citation_bypass_dry_run_pass": true,
+    "forbidden_config_change_count_zero": true,
+    "pre_promotion_config_valid": true,
+    "promotion_diff_valid": true,
+    "redaction_scan_pass": true,
+    "rf5_decision_is_default_promotion_ready": true,
+    "rf5_freeze_valid": true,
+    "rf6_owner_approval_valid": true,
+    "rollback_authorized": true,
+    "rollback_route_reachable": true,
+    "runtime_current_default_guard_pass": true,
+    "scenario_default_dry_run_pass": true,
+    "validity_route_dry_run_pass": true
+  },
+  "decision": "rf6_preflight_pass",
+  "failures": [],
+  "gate": "rf6_pre_promotion",
+  "inputs": {
+    "owner_approval": {
+      "campaign": "RF6",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf6\\owner_approval\\rf6_default_promotion_owner_approval.json",
+      "sha256": "2bf4af51452590407e5ae31ca9c3b9eb64eb2435c3f1fe16e453ac5b1b015df6"
+    },
+    "pre_config": {
+      "campaign": "RF6",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf6\\promotion_config\\pre_promotion_config_snapshot.json",
+      "sha256": "327a4a4d955f71dd953daaf05b07def285803a0af5d39c6803e98d801c66fe4e"
+    },
+    "promotion_diff": {
+      "campaign": "RF6",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf6\\promotion_config\\promotion_config_diff.json",
+      "sha256": "13532a8da944408ab97143e617ba0a2644276cf5cb70458e017acaa660ab15ea"
+    },
+    "rf5_decision": {
+      "campaign": "RF6",
+      "decision": "default_promotion_ready",
+      "exists": true,
+      "path": "data\\laws\\eval\\rf6\\freeze\\rf5_decision_snapshot.json",
+      "sha256": "7fb228359cc69f54b42ba4509ea87fae9bb213061f3ee89c764549a0d4218e9e"
+    },
+    "rf5_freeze": {
+      "campaign": "RF6",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf6\\freeze\\rf5_artifact_manifest.json",
+      "sha256": "1c0f17ef7be3c501d2923285405d469f560fe435cfde9db0ed9599a4514c8f04"
+    }
+  },
+  "owner_approval": {
+    "checks": {
+      "approval_scope": true,
+      "approved_at": true,
+      "approved_by": true,
+      "campaign": true,
+      "candidate_route": true,
+      "decision_requested": true,
+      "explicit_constraints": true,
+      "explicit_non_approval": true,
+      "rollback_authorized": true
+    },
+    "present": true,
+    "reason": "valid",
+    "valid": true
+  },
+  "redaction_scan": {
+    "failures": [],
+    "output_scan": {
+      "failures": [],
+      "passed": true,
+      "scanned_files": 3
+    },
+    "passed": true,
+    "scanned_files": 5
+  }
+}

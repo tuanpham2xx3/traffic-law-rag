@@ -1,0 +1,39 @@
+{
+  "approval_scope": [
+    "bounded_langgraph_controlled_canary",
+    "live_observation_capture",
+    "router_access_capture",
+    "node_trace_capture",
+    "kill_switch_rehearsal",
+    "rollback_rehearsal"
+  ],
+  "approved_at": "2026-07-08T13:09:56.192862Z",
+  "approved_by": "owner",
+  "bounded_exposure": {
+    "allowed_subjects": "internal_allowlist_or_staging",
+    "max_candidate_observations": 100,
+    "max_candidate_percent": 5,
+    "max_duration_minutes": 60,
+    "min_candidate_observations": 10,
+    "min_control_observations": 10
+  },
+  "campaign": "RF8.2",
+  "candidate_route": "langgraph_scenario_candidate",
+  "constraints": [
+    "exact_citation_must_bypass_langgraph",
+    "validity_query_must_bypass_langgraph_unless_safe_scenario_validity",
+    "ambiguous_citation_must_fail_closed",
+    "framework_scenario_candidate_remains_current_default",
+    "bm25_safe_router_remains_safe_rollback"
+  ],
+  "control_route": "framework_scenario_candidate",
+  "decision_requested": "start_bounded_controlled_canary",
+  "explicit_non_approval": [
+    "langgraph_promotion",
+    "production_default_change",
+    "replacing_framework_scenario_candidate_default",
+    "graphiti_enablement",
+    "unbounded_rollout"
+  ],
+  "notes": "Owner approves bounded LangGraph controlled canary only."
+}

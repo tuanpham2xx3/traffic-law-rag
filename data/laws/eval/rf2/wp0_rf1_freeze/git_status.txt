@@ -1,0 +1,114 @@
+ M .gitignore
+ M config/commercial/catalog.json
+ M docs/03-corpus-data/traffic-rag-retrieval-eval-bm25-hardening-plan.md
+ M frontend/src/App.routes.test.tsx
+ M frontend/src/App.tsx
+ M frontend/src/lib/api.test.ts
+ M frontend/src/lib/api.ts
+ M supabase/migrations/202606300003_be14_conversation_memory.sql
+ M tests/production/test_access_jwks.py
+ M tests/production/test_be11_chat_history.py
+ M tests/production/test_clarification_gate.py
+ M tests/test_answer_generation.py
+ M tests/test_gemini_runtime.py
+ M traffic_eval/answer/generation.py
+ M traffic_rag/api/app.py
+ M traffic_rag/auth/security.py
+ M traffic_rag/intake/clarification.py
+ M traffic_rag/integrations/supabase.py
+ M traffic_rag/runtime/__init__.py
+ M traffic_rag/runtime/gemini.py
+ M traffic_rag/runtime/retriever.py
+ M traffic_rag/storage/sqlite.py
+?? .codex/
+?? .graphifyignore
+?? .tmp/
+?? .vercel/
+?? AGENTS.md
+?? data/laws/eval/bm25_location_locked_live_canary_capture/local_candidate_smoke/
+?? data/laws/eval/bm25_location_locked_live_canary_capture/local_smoke/
+?? data/laws/eval/framework_scenario_answer_offline/
+?? data/laws/eval/framework_scenario_answer_preflight/
+?? data/laws/eval/framework_scenario_answer_real_corpus/
+?? data/laws/eval/framework_scenario_candidate/
+?? data/laws/eval/retrieval_bm25_validity_candidate_smoke_exact/
+?? data/laws/eval/rf2/
+?? data/laws/eval/situation_parser/
+?? data/laws/eval/validity_v1_amend_candidate/
+?? data/laws/raw/LAW-TTATGTDB-2024_bundle/733704626_122119420599023516_5029825976278567952_n.jpg
+?? data/laws/raw/LAW-TTATGTDB-2024_bundle/735193525_122117392910949290_5001790253645273915_n.jpg
+?? data/laws/raw/LAW-TTATGTDB-2024_bundle/736188317_122117413712949290_7956690925250126083_n.jpg
+?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737025869_122119477605023516_808857166055679217_n.jpg
+?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737091594_122117453732949290_8053396008280912137_n.jpg
+?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737619965_122117499104949290_2784431956503450688_n.jpg
+?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737746367_122119490673023516_1510818622324536815_n.jpg
+?? data/laws/raw/LAW-TTATGTDB-2024_bundle/738244316_122117651576949290_6413445149412474559_n.jpg
+?? "data/laws/raw/LAW-TTATGTDB-2024_bundle/738330589_122117557262949290_4863083171095325125_n (1).jpg"
+?? data/laws/raw/LAW-TTATGTDB-2024_bundle/738330589_122117557262949290_4863083171095325125_n.jpg
+?? data/laws/raw/LAW-TTATGTDB-2024_bundle/739548530_122117574494949290_3677269882731732790_n.jpg
+?? data/laws/raw/ND-241-2026/
+?? data/laws/raw/TT-105-2026-BCA/
+?? data/laws/raw/TT-51-2025-BCA/
+?? data/laws/raw/validity_amendments/
+?? data/laws/runtime/corpus/previous/
+?? data/laws/runtime/corpus/releases/corpus-v1-cit02-candidate-20260704/
+?? data/laws/runtime/corpus/releases/corpus-v1-cit02-ocrfix-20260704/
+?? data/laws/runtime/corpus/releases/corpus-v1-validity-amend-candidate-20260704-v5/
+?? data/laws/runtime/corpus/releases/corpus-v1-validity-amendments-20260704-v1/
+?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v4/
+?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v5/
+?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v7/
+?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v8/
+?? deploy/local-production-like/
+?? docs/05-phase-plans/traffic-rag-situation-parser-plan.md
+?? docs/06-campaigns/rf2-gold-owner-review-2026-07-07.csv
+?? docs/06-campaigns/rf2-gold-owner-review-2026-07-07.html
+?? docs/06-campaigns/rf2-gold-owner-review-checklist-2026-07-07.md
+?? docs/06-campaigns/rf2-real-corpus-sourcing-plan.md
+?? docs/06-campaigns/traffic-rag-rf1-implementation-run-2026-07-07.md
+?? docs/06-campaigns/traffic-rag-rf1-rag-framework-architecture-campaign-plan.md
+?? docs/06-campaigns/traffic-rag-rf2-implementation-run-2026-07-07.md
+?? docs/06-campaigns/traffic-rag-rf2-scenario-answer-gold-evidence-filtering-campaign-plan.md
+?? docs/06-campaigns/traffic-rag-rf2-wp3-strict-issue-evidence-filtering-plan.md
+?? docs/06-campaigns/traffic-rag-rf2-wp4-candidate-vs-control-answer-eval-plan.md
+?? docs/07-production/be18-gemma-intake-policy-tags-plan.md
+?? docs/07-production/be19-policy-clarification-source-verifier-recovery-plan.md
+?? docs/07-production/police-source-verifier-overrefusal-fix-plan-2026-07-04.md
+?? docs/07-production/traffic-rag-be-local-production-like-deployment-plan-2026-07-03.md
+?? docs/07-production/traffic-rag-be-local-production-like-deployment-run-2026-07-03.md
+?? evals/gold/reviews/rf2/
+?? evals/gold/rf2/
+?? supabase/migrations/202607030001_fix_sequence_number_ambiguity.sql
+?? tests/fixtures/framework-scenario-answer-chunks-v1.jsonl
+?? tests/fixtures/framework-scenario-answer-gold-v1.yaml
+?? tests/fixtures/framework-scenario-answer-real-corpus-gold-v1.yaml
+?? tests/fixtures/framework-scenario-gold-v1.yaml
+?? tests/fixtures/situation-parser-gold-v1.yaml
+?? tests/test_framework_scenario_answer_offline_gate.py
+?? tests/test_framework_scenario_answer_preflight_gate.py
+?? tests/test_framework_scenario_answer_real_corpus_gate.py
+?? tests/test_framework_scenario_candidate.py
+?? tests/test_framework_scenario_candidate_gate.py
+?? tests/test_intake_policy_agent.py
+?? tests/test_query_decomposer.py
+?? tests/test_rf2_gold_integrity_gate.py
+?? tests/test_rf2_issue_evidence_gate.py
+?? tests/test_rf2_owner_review_gate.py
+?? tests/test_rf2_scenario_answer_gold_gate.py
+?? tests/test_rf2_wp0_freeze_gate.py
+?? tests/test_situation_parser.py
+?? tests/test_situation_parser_gate.py
+?? tests/test_traffic_ontology.py
+?? tools/data/
+?? traffic_eval/gates/framework_scenario_answer_offline_gate.py
+?? traffic_eval/gates/framework_scenario_answer_preflight_gate.py
+?? traffic_eval/gates/framework_scenario_answer_real_corpus_gate.py
+?? traffic_eval/gates/framework_scenario_candidate_gate.py
+?? traffic_eval/gates/rf2_gold_integrity_gate.py
+?? traffic_eval/gates/rf2_issue_evidence_gate.py
+?? traffic_eval/gates/rf2_owner_review_gate.py
+?? traffic_eval/gates/rf2_scenario_answer_gold_gate.py
+?? traffic_eval/gates/rf2_wp0_freeze_gate.py
+?? traffic_eval/gates/situation_parser_gate.py
+?? traffic_rag/intake/policy_agent.py
+?? traffic_rag/query_understanding/

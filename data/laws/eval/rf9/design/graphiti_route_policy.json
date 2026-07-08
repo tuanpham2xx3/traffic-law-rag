@@ -1,0 +1,12 @@
+{
+  "control_route": "langgraph_scenario_candidate",
+  "emergency_rollback": "bm25_safe_router",
+  "exact_validity_route": "bm25_validity_location_locked_candidate",
+  "experimental_route": "langgraph_graphiti_sidecar_candidate",
+  "fallback_route": "bm25_safe_router",
+  "graphiti_can_answer_directly": false,
+  "graphiti_can_generate_citations": false,
+  "graphiti_can_override_validity": false,
+  "graphiti_promoted": false,
+  "production_default_unchanged": "langgraph_scenario_candidate"
+}

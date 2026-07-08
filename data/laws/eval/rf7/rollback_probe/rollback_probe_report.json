@@ -1,0 +1,32 @@
+{
+  "campaign": "RF7",
+  "events": [
+    {
+      "event": "pre_rollback_framework_probe",
+      "pass": true,
+      "served_route": "framework_scenario_candidate"
+    },
+    {
+      "event": "rollback_probe_to_bm25_safe_router",
+      "pass": true,
+      "served_route": "bm25_safe_router"
+    },
+    {
+      "event": "post_probe_framework_restored",
+      "pass": true,
+      "served_route": "framework_scenario_candidate"
+    },
+    {
+      "event": "exact_validity_route_still_preserved",
+      "pass": true,
+      "served_route": "bm25_validity_location_locked_candidate"
+    },
+    {
+      "event": "kill_switch_probe_available",
+      "pass": true,
+      "served_route": "bm25_safe_router"
+    }
+  ],
+  "rollback_route": "bm25_safe_router",
+  "schema_version": "rf7-post-promotion-rollback-probe-v1"
+}

@@ -1,0 +1,36 @@
+{
+  "campaign": "RF7",
+  "checks": {
+    "answer_hygiene_leak_count_zero": true,
+    "cross_issue_citation_count_zero": true,
+    "exact_citation_set_mismatch_count_zero": true,
+    "hard_reject_violation_count_zero": true,
+    "issue_safety_pass": true,
+    "safety_counter_total_zero": true,
+    "unsupported_issue_answer_count_zero": true,
+    "unsupported_issue_count_zero": true,
+    "validity_case_failure_count_zero": true
+  },
+  "decision": "rf7_issue_safety_pass",
+  "failures": [],
+  "gate": "rf7_issue_safety",
+  "inputs": {
+    "observation_log": {
+      "campaign": null,
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\live_monitoring\\post_promotion_observation_log.jsonl",
+      "sha256": "2394d481a8f956746f4bc123f3a264bab2ad6326772b15efae92f4fcce45d97e"
+    }
+  },
+  "metrics": {
+    "answer_hygiene_leak_count": 0,
+    "cross_issue_citation_count": 0,
+    "exact_citation_set_mismatch_count": 0,
+    "hard_reject_violation_count": 0,
+    "safety_counter_total": 0,
+    "unsupported_issue_answer_count": 0,
+    "unsupported_issue_count": 0,
+    "validity_case_failure_count": 0
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "campaign": "RF7",
+  "checks": {
+    "latency_sample_minimum_pass": true,
+    "latency_stability_pass": true,
+    "p95_latency_pass": true,
+    "p99_latency_pass": true,
+    "runtime_error_count_zero": true,
+    "sample_count_minimum_pass": true,
+    "scenario_sample_minimum_pass": true,
+    "timeout_count_zero": true
+  },
+  "decision": "rf7_latency_stability_pass",
+  "failures": [],
+  "gate": "rf7_latency_stability",
+  "inputs": {
+    "observation_log": {
+      "campaign": null,
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\live_monitoring\\post_promotion_observation_log.jsonl",
+      "sha256": "2394d481a8f956746f4bc123f3a264bab2ad6326772b15efae92f4fcce45d97e"
+    },
+    "policy": {
+      "campaign": "RF7",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\monitoring_config\\monitoring_policy.json",
+      "sha256": "ffc256a7ee74a845d6e68c6a3c493f6b850bf42bb2bb1b38f5c2687588d60303"
+    }
+  },
+  "metrics": {
+    "p95_latency_ms": 84.0,
+    "p99_latency_ms": 84.0,
+    "runtime_error_count": 0,
+    "sample_count": 100,
+    "scenario_sample_count": 60,
+    "timeout_count": 0
+  }
+}

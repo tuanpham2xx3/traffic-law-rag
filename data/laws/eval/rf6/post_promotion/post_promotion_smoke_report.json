@@ -1,0 +1,60 @@
+{
+  "campaign": "RF6",
+  "checks": {
+    "ambiguous_fail_closed": true,
+    "exact_validity_route_preserved": true,
+    "latency_budget_pass": true,
+    "live_logs_exist": true,
+    "redaction_scan_pass": true,
+    "router_access_join_pass": true,
+    "safety_counters_zero": true,
+    "scenario_default_route_used": true
+  },
+  "decision": "rf6_post_promotion_smoke_pass",
+  "failures": [],
+  "gate": "rf6_post_promotion_smoke",
+  "inputs": {
+    "observation_log": {
+      "campaign": null,
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf6\\post_promotion\\post_promotion_observation_log.jsonl",
+      "sha256": "fe06a31d602f42cef37ca0bb4319248a91ceee96de21244c13e40d04f1e665cf"
+    },
+    "router_access_log": {
+      "campaign": null,
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf6\\post_promotion\\post_promotion_router_access_log.jsonl",
+      "sha256": "7236224f8c4943e6786b66821fe74b3a16af8212a8e6f281b6b46bfedc289b58"
+    }
+  },
+  "metrics": {
+    "ambiguous_row_count": 2,
+    "exact_row_count": 1,
+    "latency_p95_ms": 84.0,
+    "latency_p99_ms": 84.0,
+    "observation_row_count": 5,
+    "redaction_scan_violation_count": 0,
+    "route_mismatch_count": 0,
+    "router_access_row_count": 5,
+    "safety_counter_total": 0,
+    "scenario_row_count": 1,
+    "validity_row_count": 1
+  },
+  "redaction_scan": {
+    "failures": [],
+    "output_scan": {
+      "failures": [],
+      "passed": true,
+      "scanned_files": 5
+    },
+    "passed": true,
+    "scanned_files": 2
+  },
+  "router_access_join": {
+    "failures": [],
+    "joined_count": 5,
+    "valid": true
+  }
+}

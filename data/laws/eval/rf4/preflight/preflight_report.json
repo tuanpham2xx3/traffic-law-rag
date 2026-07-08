@@ -1,0 +1,138 @@
+{
+  "allowlist": {
+    "checks": {
+      "not_required": true
+    },
+    "present": false,
+    "reason": "not_required",
+    "valid": true
+  },
+  "campaign": "RF4",
+  "checks": {
+    "allowlist_valid_for_mode": true,
+    "bounded_exposure_valid": true,
+    "canary_config_exists": true,
+    "canary_config_fingerprint_valid": true,
+    "config_fail_closed": true,
+    "exact_citation_bypass_dry_run_pass": true,
+    "feature_flag_currently_off_before_window": true,
+    "kill_switch_initially_false": true,
+    "log_dir_writable": true,
+    "low_confidence_fallback_dry_run_pass": true,
+    "no_default_route_change": true,
+    "owner_approval_valid": true,
+    "redaction_scan_pass": true,
+    "rf3_decision_ready_for_controlled_canary": true,
+    "rf3_freeze_valid": true,
+    "rollback_route_reachable": true,
+    "runtime_default_config_guard_pass": true,
+    "scenario_candidate_assignment_dry_run_pass": true,
+    "scenario_control_assignment_dry_run_pass": true,
+    "validity_route_dry_run_pass": true
+  },
+  "config": {
+    "allowlist_path": "",
+    "canary_enabled": true,
+    "candidate_disabled": false,
+    "candidate_route": "framework_scenario_candidate",
+    "config_error": null,
+    "config_version": "rf4-framework-scenario-controlled-canary-v1",
+    "control_route": "bm25_safe_router",
+    "environment": "local",
+    "exact_validity_route": "bm25_validity_location_locked_candidate",
+    "fingerprint": "87502284f9884cbb78f87f81574ef6d1f4f6c9a7d2bd426871977ba6c0474263",
+    "kill_switch": false,
+    "log_dir": "data/laws/eval/rf4/canary_capture",
+    "max_percent": 5.0,
+    "mode": "staging",
+    "percent": 5.0,
+    "rollback_route": "bm25_safe_router",
+    "rollout_step": "rf4:controlled_canary_live_evidence",
+    "window_id": "rf4-controlled-canary-window-2026-07-08-001"
+  },
+  "decision": "rf4_preflight_pass",
+  "failures": [],
+  "gate": "rf4_preflight",
+  "inputs": {
+    "allowlist": {
+      "campaign": null,
+      "decision": null,
+      "exists": false,
+      "path": "data\\laws\\eval\\rf4\\config\\canary_allowlist.json",
+      "sha256": null
+    },
+    "canary_config": {
+      "campaign": null,
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf4\\config\\controlled_canary_config.json",
+      "sha256": "34ed1dbd447bb9bf18208bb6230e59efc044d7c330ce224fc077f0df5b2ee025"
+    },
+    "owner_approval": {
+      "campaign": "RF4",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf4\\owner_approval\\rf4_controlled_canary_owner_approval.json",
+      "sha256": "601007e7d857e8299d88eddf1ef2ae49cc04d44e22db25c8d61f45db1b3274ef"
+    },
+    "rf3_decision": {
+      "campaign": "RF4",
+      "decision": "ready_for_controlled_canary",
+      "exists": true,
+      "path": "data\\laws\\eval\\rf4\\freeze\\rf3_decision_snapshot.json",
+      "sha256": "987b8508729fb6a2fdf763249dff61e1c98c3104be2e95c765f68acf66ab1a29"
+    },
+    "rf3_freeze": {
+      "campaign": "RF4",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf4\\freeze\\rf3_artifact_manifest.json",
+      "sha256": "87aed9442a6b9ce7b9af46673b483184d2307af4725d1d9c71051eca7d00ca5c"
+    },
+    "route_baseline": {
+      "campaign": "RF4",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf4\\freeze\\route_baseline.json",
+      "sha256": "bf58f083fd88abb5665fd69b34a4e1e2e270557ef4adfca87d69521483ed30c7"
+    }
+  },
+  "metrics": {
+    "max_candidate_percent": 5.0,
+    "min_candidate_observations": 10,
+    "min_control_observations": 10,
+    "redaction_scan_violation_count": 0
+  },
+  "owner_approval": {
+    "checks": {
+      "approval_type": true,
+      "approved_at": true,
+      "approved_by": true,
+      "campaign": true,
+      "candidate_route": true,
+      "config_fingerprint": true,
+      "decision_requested": true,
+      "explicit_non_approval": true,
+      "max_candidate_observations": true,
+      "max_candidate_percent": true,
+      "max_duration_minutes": true,
+      "min_candidate_observations": true,
+      "min_control_observations": true,
+      "owner_id": true,
+      "rollback_owner": true
+    },
+    "present": true,
+    "reason": "valid",
+    "valid": true
+  },
+  "redaction_scan": {
+    "failures": [],
+    "output_scan": {
+      "failures": [],
+      "passed": true,
+      "scanned_files": 7
+    },
+    "passed": true,
+    "scanned_files": 12
+  }
+}

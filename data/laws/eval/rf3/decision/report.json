@@ -1,0 +1,184 @@
+{
+  "campaign": "RF3",
+  "checks": {
+    "canary_config_exists": true,
+    "canary_config_fingerprint_valid": true,
+    "capture_mode_local_rehearsal": true,
+    "config_fail_closed": true,
+    "exact_citation_bypass_pass": true,
+    "feature_flag_default_off": true,
+    "kill_switch_test_pass": true,
+    "latency_budget_pass": true,
+    "live_canary_not_started": true,
+    "low_confidence_fallback_pass": true,
+    "no_default_route_change": true,
+    "observation_schema_valid": true,
+    "owner_approval_valid": true,
+    "production_default_not_promoted": true,
+    "redaction_scan_pass": true,
+    "rf2_decision_prepare_canary_package": true,
+    "rf2_freeze_valid": true,
+    "rollback_rehearsal_pass": true,
+    "router_access_join_pass": true,
+    "router_access_schema_valid": true,
+    "scenario_candidate_assignment_pass": true,
+    "validity_route_preserved": true
+  },
+  "config": {
+    "canary_enabled": true,
+    "candidate_disabled": false,
+    "candidate_route": "framework_scenario_candidate",
+    "config_error": null,
+    "config_version": "rf3-framework-scenario-canary-v1",
+    "control_route": "bm25_safe_router",
+    "environment": "local",
+    "exact_validity_route": "bm25_validity_location_locked_candidate",
+    "fingerprint": "46509fc3789e9330e56a678d1466e72e34dace5ace7bb19ee080eab13ae57b3d",
+    "kill_switch": false,
+    "log_dir": "data/laws/eval/rf3/canary_capture",
+    "percent": 5.0,
+    "rollback_route": "bm25_safe_router",
+    "rollout_step": "rf3:canary_package"
+  },
+  "decision": "ready_for_controlled_canary",
+  "failures": [],
+  "inputs": {
+    "canary_config": {
+      "campaign": null,
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf3\\canary_capture\\canary_config.json",
+      "sha256": "973d0a84fb33265478605b51d34123af60ca37b008f8353e4f128d6a71ec3f3c"
+    },
+    "observation_log": {
+      "campaign": null,
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf3\\canary_capture\\observation_log.jsonl",
+      "sha256": "38e018e72a1b1d1c6194f7246b3d89eb04ea7fb715ad0b2d4783495f69404804"
+    },
+    "owner_approval": {
+      "campaign": "RF3",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf3\\owner_approval\\framework_scenario_canary_owner_approval.json",
+      "sha256": "4d1c3695b2804ca8c1ceb803b1dff9e33c6ee4218e3bdcfddc7021945c9e87d8"
+    },
+    "rf2_decision": {
+      "campaign": "RF3",
+      "decision": "prepare_canary_package",
+      "exists": true,
+      "path": "data\\laws\\eval\\rf3\\freeze\\rf2_decision_snapshot.json",
+      "sha256": "3b311b244a0fe256cf6d62ccaccf0e9c0768fd2c4b92d2ef4850f7477e76c43f"
+    },
+    "rf2_freeze": {
+      "campaign": "RF3",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf3\\freeze\\rf2_artifact_manifest.json",
+      "sha256": "108661f010bd848069e193bcb35b36caacb7c1c05bedc247cdbe5d3db8a4f51a"
+    },
+    "rollback_log": {
+      "campaign": "RF3",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf3\\canary_capture\\rollback_log.json",
+      "sha256": "6380743fe2fa03dbe899f88f806674f4b4dc4c3af37d4b1ece3f2c19b015089e"
+    },
+    "route_baseline": {
+      "campaign": "RF3",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf3\\freeze\\route_baseline.json",
+      "sha256": "cfa5679905ff9942bcd1691559f38b8f32cee480ffe9119f6e597e08e8c8ebc2"
+    },
+    "router_access_log": {
+      "campaign": null,
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf3\\canary_capture\\router_access_log.jsonl",
+      "sha256": "445d08cd8ec9f75831c8d91b5295dc992d4ff551e765c9ae8dd17137c13ba27b"
+    }
+  },
+  "metrics": {
+    "ambiguous_route_rows": 1,
+    "canary_config_exists": true,
+    "exact_route_rows": 1,
+    "latency_budget_ms": 500.0,
+    "latency_p95_ms": 93.4,
+    "live_canary_evidence_count": 0,
+    "observation_row_count": 4,
+    "redaction_scan_violation_count": 0,
+    "route_mismatch_count": 0,
+    "router_access_joined_count": 4,
+    "router_access_row_count": 4,
+    "scenario_route_rows": 1,
+    "validity_route_rows": 1
+  },
+  "observation_schema": {
+    "failures": [],
+    "row_count": 4,
+    "valid": true
+  },
+  "owner_approval": {
+    "checks": {
+      "approval_type": true,
+      "approved_at": true,
+      "approved_by": true,
+      "campaign": true,
+      "candidate_route": true,
+      "config_fingerprint": true,
+      "decision_requested": true,
+      "explicit_non_approval": true,
+      "owner_id": true,
+      "rollback_owner": true
+    },
+    "present": true,
+    "reason": "valid",
+    "valid": true
+  },
+  "redaction_scan": {
+    "failures": [],
+    "output_scan": {
+      "failures": [],
+      "passed": true,
+      "scanned_files": 12
+    },
+    "passed": true,
+    "scanned_files": 20
+  },
+  "rollback_check": {
+    "checks": {
+      "campaign": true,
+      "candidate_route": true,
+      "capture_mode": true,
+      "config_fingerprint": true,
+      "event_sequence": true,
+      "known_events_only": true,
+      "required_events": true,
+      "rollback_route": true,
+      "schema_version": true
+    },
+    "event_count": 3,
+    "failures": [],
+    "valid": true
+  },
+  "router_access_join": {
+    "failures": [],
+    "joined_count": 4,
+    "valid": true
+  },
+  "router_access_schema": {
+    "failures": [],
+    "row_count": 4,
+    "valid": true
+  },
+  "scope": {
+    "candidate_route": "framework_scenario_candidate",
+    "default_retriever": "bm25_safe_router",
+    "exact_validity_route": "bm25_validity_location_locked_candidate",
+    "live_canary_started": false,
+    "production_default_changed": false,
+    "rollback_route": "bm25_safe_router"
+  }
+}

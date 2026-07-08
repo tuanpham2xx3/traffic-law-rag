@@ -1,0 +1,49 @@
+{
+  "allow_online_writes": false,
+  "edge_types": [
+    "DOCUMENT_HAS_ARTICLE",
+    "ARTICLE_HAS_CLAUSE",
+    "CLAUSE_HAS_POINT",
+    "POINT_HAS_PENALTY",
+    "POINT_APPLIES_TO_ACTOR",
+    "POINT_APPLIES_TO_VEHICLE",
+    "POINT_HAS_CONDITION",
+    "POINT_HAS_EXCEPTION",
+    "POINT_HAS_VALIDITY_PERIOD",
+    "POINT_EVIDENCED_BY_CHUNK",
+    "POINT_SUPERSEDES_POINT",
+    "POINT_AMENDS_POINT",
+    "TOPIC_RELATED_TO_POINT",
+    "VIOLATION_MAPS_TO_POINT"
+  ],
+  "graphiti_source_of_truth": false,
+  "node_types": [
+    "LegalDocument",
+    "Article",
+    "Clause",
+    "Point",
+    "LegalTopic",
+    "Violation",
+    "Actor",
+    "VehicleType",
+    "Condition",
+    "Exception",
+    "Penalty",
+    "ValidityPeriod",
+    "SourceChunk"
+  ],
+  "read_only": true,
+  "required_provenance_fields": [
+    "source_doc_id",
+    "source_chunk_id",
+    "article",
+    "clause",
+    "point",
+    "validity_start",
+    "validity_end",
+    "confidence",
+    "created_by"
+  ],
+  "route": "langgraph_graphiti_sidecar_candidate",
+  "source_of_truth": "legal_corpus_chunks_and_validity_metadata"
+}

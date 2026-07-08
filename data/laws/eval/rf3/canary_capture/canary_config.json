@@ -1,0 +1,15 @@
+{
+  "environment": "local",
+  "candidate_route": "framework_scenario_candidate",
+  "control_route": "bm25_safe_router",
+  "exact_validity_route": "bm25_validity_location_locked_candidate",
+  "rollback_route": "bm25_safe_router",
+  "canary_enabled": true,
+  "candidate_disabled": false,
+  "kill_switch": false,
+  "percent": 5.0,
+  "log_dir": "data/laws/eval/rf3/canary_capture",
+  "config_version": "rf3-framework-scenario-canary-v1",
+  "rollout_step": "rf3:canary_package",
+  "fingerprint": "46509fc3789e9330e56a678d1466e72e34dace5ace7bb19ee080eab13ae57b3d"
+}

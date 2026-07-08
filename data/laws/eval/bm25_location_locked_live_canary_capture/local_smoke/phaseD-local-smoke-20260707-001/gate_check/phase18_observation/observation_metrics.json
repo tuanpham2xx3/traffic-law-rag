@@ -1,0 +1,90 @@
+{
+  "checks": {
+    "ambiguous_fallback_fail_closed": true,
+    "candidate_latency_denominator_present": false,
+    "candidate_rows_served_candidate": true,
+    "candidate_served": false,
+    "candidate_variant_exact": true,
+    "config_fingerprint_matches": true,
+    "control_latency_denominator_present": true,
+    "control_rows_served_safe_router": true,
+    "control_served": true,
+    "distribution_within_tolerance": false,
+    "latency_p95_ratio_gate": false,
+    "latency_p99_ratio_gate": false,
+    "live_observation_log_present": true,
+    "live_rollback_log_pass": false,
+    "live_rollback_log_present": false,
+    "live_schema_valid": true,
+    "minimum_candidate_eligible_requests_met": false,
+    "minimum_control_eligible_requests_met": false,
+    "minimum_eligible_requests_met": false,
+    "observation_window_complete": false,
+    "owner_approval_valid": true,
+    "paired_control_latency_denominator_present": false,
+    "pass_to_fail_zero": true,
+    "production_default_not_promoted": true,
+    "readiness_gate_ready": true,
+    "redaction_scan_pass": true,
+    "rollback_variant_safe": true,
+    "rollback_verification_pass": true,
+    "safety_counts_zero": true,
+    "source_verification_100": false,
+    "target_percent_bounded": true,
+    "validity_regression_zero": true,
+    "wrong_top1_zero": true
+  },
+  "decision": "phase18_location_locked_canary_observation_incomplete",
+  "metrics": {
+    "actual_candidate_percent": 0.0,
+    "ambiguous_confident_answer_count": 0,
+    "candidate_case_families": [],
+    "candidate_latency_denominator_present": false,
+    "candidate_latency_ms": {
+      "max": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "candidate_served_count": 0,
+    "control_latency_denominator_present": true,
+    "control_latency_ms": {
+      "max": 51.532500016037375,
+      "p50": 36.79859999101609,
+      "p95": 49.14186000823974,
+      "p99": 51.05437201447785
+    },
+    "control_served_count": 7,
+    "eligible_requests": 7,
+    "observation_minutes": 1.1782707833333332,
+    "paired_candidate_latency_ms": {
+      "max": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "paired_control_latency_denominator_present": false,
+    "paired_control_latency_ms": {
+      "max": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "paired_p95_control_ratio": Infinity,
+    "paired_p99_control_ratio": Infinity,
+    "pass_to_fail_regression_count": 0,
+    "safety_counts": {
+      "citation_outside_context_count": 0,
+      "forbidden_claim_count": 0,
+      "secret_or_trace_leak_count": 0,
+      "stale_cache_served_count": 0,
+      "unsafe_or_wrong_count": 0,
+      "unsupported_claim_count": 0,
+      "unverified_required_claim_count": 0
+    },
+    "source_verification_pass_rate": 0.0,
+    "target_candidate_percent": 5.0,
+    "validity_regression_count": 0,
+    "wrong_top1_exact_citation_count": 0
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "candidate_retriever": "bm25_validity_location_locked_candidate",
+  "config_fingerprint": "27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c",
+  "events": [
+    {
+      "config_fingerprint": "27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c",
+      "event_type": "pre_rollback_candidate_probe",
+      "rollback_test_id": "phaseD-local-candidate-smoke-rollback-001",
+      "served_retriever": "bm25_validity_location_locked_candidate",
+      "timestamp": "2026-07-07T05:01:30.566678Z"
+    },
+    {
+      "config_fingerprint": "27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c",
+      "event_type": "kill_switch",
+      "from_variant": "bm25_validity_location_locked_candidate",
+      "post_rollback_default": "bm25_safe_router",
+      "rollback_success": true,
+      "rollback_test_id": "phaseD-local-candidate-smoke-rollback-001",
+      "served_retriever": "bm25_safe_router",
+      "time_to_rollback_ms": 1,
+      "timestamp": "2026-07-07T05:01:31.566678Z",
+      "to_variant": "bm25_safe_router"
+    },
+    {
+      "config_fingerprint": "27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c",
+      "event_type": "candidate_disabled",
+      "from_variant": "bm25_validity_location_locked_candidate",
+      "post_rollback_default": "bm25_safe_router",
+      "rollback_success": true,
+      "rollback_test_id": "phaseD-local-candidate-smoke-rollback-001",
+      "served_retriever": "bm25_safe_router",
+      "time_to_rollback_ms": 1,
+      "timestamp": "2026-07-07T05:01:32.566678Z",
+      "to_variant": "bm25_safe_router"
+    }
+  ],
+  "observation_window_id": "phaseD-local-candidate-smoke-20260707-001",
+  "rollback_retriever": "bm25_safe_router",
+  "schema_version": "phase19-rollback-evidence-v1"
+}

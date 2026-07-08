@@ -1,0 +1,32 @@
+{
+  "approval_scope": [
+    "bounded_controlled_canary",
+    "live_runtime_capture",
+    "rollback"
+  ],
+  "approval_type": "bounded_controlled_canary_only",
+  "approved_at": "2026-07-08T09:00:00Z",
+  "approved_by": "owner",
+  "bounded_exposure": {
+    "allowed_subjects": "hashed_only",
+    "max_candidate_observations": 100,
+    "max_candidate_percent": 5.0,
+    "max_duration_minutes": 30,
+    "min_candidate_observations": 10,
+    "min_control_observations": 10
+  },
+  "campaign": "RF4",
+  "canary_config_fingerprint": "87502284f9884cbb78f87f81574ef6d1f4f6c9a7d2bd426871977ba6c0474263",
+  "candidate_route": "framework_scenario_candidate",
+  "decision_requested": "start_bounded_controlled_canary",
+  "explicit_non_approval": [
+    "production_default_promotion",
+    "unbounded_rollout",
+    "langgraph_enablement",
+    "graphiti_enablement",
+    "permanent_candidate_enablement"
+  ],
+  "notes": "RF4 bounded controlled-canary approval only; no production default promotion.",
+  "owner_id": "runtime-owner",
+  "rollback_owner": "retrieval-owner"
+}

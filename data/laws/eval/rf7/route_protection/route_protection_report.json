@@ -1,0 +1,30 @@
+{
+  "campaign": "RF7",
+  "checks": {
+    "ambiguous_route_unsafe_count_zero": true,
+    "exact_citation_framework_route_count_zero": true,
+    "low_confidence_framework_route_count_zero": true,
+    "route_protection_pass": true,
+    "scenario_not_framework_count_zero": true,
+    "validity_route_changed_count_zero": true
+  },
+  "decision": "rf7_route_protection_pass",
+  "failures": [],
+  "gate": "rf7_route_protection",
+  "inputs": {
+    "observation_log": {
+      "campaign": null,
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\live_monitoring\\post_promotion_observation_log.jsonl",
+      "sha256": "2394d481a8f956746f4bc123f3a264bab2ad6326772b15efae92f4fcce45d97e"
+    }
+  },
+  "metrics": {
+    "ambiguous_route_unsafe_count": 0,
+    "exact_citation_framework_route_count": 0,
+    "low_confidence_framework_route_count": 0,
+    "scenario_not_framework_count": 0,
+    "validity_route_changed_count": 0
+  }
+}

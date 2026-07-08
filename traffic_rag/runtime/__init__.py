@@ -29,7 +29,8 @@ from traffic_rag.runtime.live_canary_capture import (
     record_live_canary_observation,
 )
 from traffic_rag.runtime.deterministic_penalties import traffic_light_answer
-from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig
+from traffic_rag.runtime.langgraph_dispatcher_adapter import dispatch_langgraph_default
+from traffic_rag.runtime.retriever import RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE, RuntimeRetriever, RuntimeRetrieverConfig
 from traffic_rag.runtime.router import route_query
 from traffic_rag.runtime.source_verification import (
     VERIFIER_VERSION,
@@ -241,6 +242,14 @@ class ProductionRuntime:
         route_decision_obj = route_query(query, router_variant=self.config.router_variant)
         route_decision = route_decision_obj.to_dict()
         selected_retriever = str(route_decision_obj.selected_retriever_variant or self.config.rollback_retriever)
+        if self.config.default_retriever == RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE:
+            langgraph_decision = dispatch_langgraph_default(query)
+            selected_retriever = langgraph_decision.selected_retriever_variant
+            route_decision = {
+                **route_decision,
+                **langgraph_decision.to_dict(),
+                "production_langgraph_dispatcher": True,
+            }
         live_canary_assignment = assign_live_canary_request(
             query=query,
             request_id=request_id,
@@ -966,16 +975,21 @@ def _safe_retrieval_diagnostics(retrieval: dict[str, Any]) -> dict[str, Any]:
     for row in retrieval.get("ranked_chunks") or []:
         if not isinstance(row, dict):
             continue
-        ranked.append(
-            {
-                "rank": row.get("rank"),
-                "chunk_id": str(row.get("chunk_id") or ""),
-                "doc_id": str(row.get("doc_id") or ""),
-                "score": row.get("score"),
-                "bm25_rank": row.get("bm25_rank"),
-                "title": str(row.get("title") or "")[:200],
-            }
-        )
+        safe_row = {
+            "rank": row.get("rank"),
+            "chunk_id": str(row.get("chunk_id") or ""),
+            "doc_id": str(row.get("doc_id") or ""),
+            "score": row.get("score"),
+            "bm25_rank": row.get("bm25_rank"),
+            "title": str(row.get("title") or "")[:200],
+        }
+        for key in ("scenario_issue_ids", "scenario_supported_issue_ids"):
+            if key in row:
+                safe_row[key] = [str(item) for item in (row.get(key) or [])[:20]]
+        for key in ("primary_issue_id", "source_rank", "source_variant"):
+            if key in row:
+                safe_row[key] = row.get(key)
+        ranked.append(safe_row)
     return {
         "retriever_variant": retrieval.get("retriever_variant"),
         "config_version": retrieval.get("config_version"),

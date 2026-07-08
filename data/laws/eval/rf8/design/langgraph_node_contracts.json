@@ -1,0 +1,63 @@
+{
+  "campaign": "RF8",
+  "nodes": [
+    {
+      "input_schema": "redacted_graph_state",
+      "name": "classify_query",
+      "output_schema": "redacted_graph_state"
+    },
+    {
+      "input_schema": "redacted_graph_state",
+      "name": "route_query",
+      "output_schema": "redacted_graph_state"
+    },
+    {
+      "input_schema": "redacted_graph_state",
+      "name": "parse_situation",
+      "output_schema": "redacted_graph_state"
+    },
+    {
+      "input_schema": "redacted_graph_state",
+      "name": "decompose_issues",
+      "output_schema": "redacted_graph_state"
+    },
+    {
+      "input_schema": "redacted_graph_state",
+      "name": "retrieve_per_issue",
+      "output_schema": "redacted_graph_state"
+    },
+    {
+      "input_schema": "redacted_graph_state",
+      "name": "filter_issue_evidence",
+      "output_schema": "redacted_graph_state"
+    },
+    {
+      "input_schema": "redacted_graph_state",
+      "name": "validate_citations",
+      "output_schema": "redacted_graph_state"
+    },
+    {
+      "input_schema": "redacted_graph_state",
+      "name": "validate_validity",
+      "output_schema": "redacted_graph_state"
+    },
+    {
+      "input_schema": "redacted_graph_state",
+      "name": "answer_hygiene",
+      "output_schema": "redacted_graph_state"
+    },
+    {
+      "input_schema": "redacted_graph_state",
+      "name": "fallback",
+      "output_schema": "redacted_graph_state"
+    },
+    {
+      "input_schema": "redacted_graph_state",
+      "name": "finalize_answer",
+      "output_schema": "redacted_graph_state"
+    }
+  ],
+  "raw_query_allowed_in_trace": false,
+  "raw_source_text_allowed_in_trace": false,
+  "route": "langgraph_scenario_candidate"
+}

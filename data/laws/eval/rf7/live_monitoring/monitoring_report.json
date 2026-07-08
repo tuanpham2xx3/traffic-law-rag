@@ -1,0 +1,51 @@
+{
+  "campaign": "RF7",
+  "checks": {
+    "config_fingerprint_match": true,
+    "duplicate_request_id_count_zero": true,
+    "logs_exist": true,
+    "min_ambiguous_fail_closed_checks_met": true,
+    "min_exact_citation_route_checks_met": true,
+    "min_exact_validity_route_checks_met": true,
+    "min_low_confidence_fallback_checks_met": true,
+    "min_scenario_observations_met": true,
+    "min_total_observations_met": true,
+    "min_validity_route_checks_met": true,
+    "query_type_diversity_pass": true,
+    "redaction_scan_pass": true,
+    "request_id_join_pass": true,
+    "schema_validation_pass": true
+  },
+  "decision": "rf7_post_promotion_monitoring_pass",
+  "duplicate_request_ids": [],
+  "failures": [],
+  "gate": "rf7_post_promotion_monitoring",
+  "join_failures": [],
+  "live_monitoring_pass": true,
+  "metrics": {
+    "ambiguous_fail_closed_check_count": 15,
+    "duplicate_request_id_count": 0,
+    "exact_citation_route_check_count": 5,
+    "exact_validity_route_check_count": 10,
+    "low_confidence_fallback_check_count": 15,
+    "observation_row_count": 100,
+    "redaction_scan_violation_count": 0,
+    "route_mismatch_count": 0,
+    "router_access_row_count": 100,
+    "scenario_observation_count": 60,
+    "schema_violation_count": 0,
+    "validity_route_check_count": 5
+  },
+  "query_type_diversity_pass": true,
+  "redaction_scan": {
+    "failures": [],
+    "output_scan": {
+      "failures": [],
+      "passed": true,
+      "scanned_files": 10
+    },
+    "passed": true,
+    "scanned_files": 2
+  },
+  "schema_failures": []
+}

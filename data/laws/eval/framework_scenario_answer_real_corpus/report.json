@@ -1,0 +1,85 @@
+{
+  "campaign": "framework_scenario_answer_real_corpus_gate",
+  "candidate_latency": {
+    "avg_ms": 60.290239995811135,
+    "p95_ms": 45.062099990900606
+  },
+  "candidate_overall": {
+    "cases": 5,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "forbidden_claim_rate": 0.0,
+    "internal_term_leak_rate": 0.0,
+    "refusal_accuracy": 1.0,
+    "required_fact_recall": 1.0
+  },
+  "checks": {
+    "artifact_redaction_passed": true,
+    "bypass_legal_location_present": true,
+    "bypass_rows_have_no_issue_support": true,
+    "candidate_payload_redacted": true,
+    "candidate_retriever_used": true,
+    "citation_precision_not_lower": true,
+    "citation_recall_not_lower": true,
+    "fact_recall_not_lower": true,
+    "fallback_rows_have_no_issue_support": true,
+    "fallback_safe_router_present": true,
+    "forbidden_claim_rate_zero": true,
+    "frozen_context_policy": true,
+    "gold_case_count_min": true,
+    "internal_term_leak_zero": true,
+    "missing_responses_zero": true,
+    "ranked_chunk_issue_support_present": true,
+    "real_corpus_chunks_exists": true,
+    "real_corpus_chunks_used": true,
+    "refusal_accuracy_not_lower": true,
+    "scenario_decomposed_present": true,
+    "scenario_issue_evidence_present": true,
+    "scenario_supported_issue_ids_present": true
+  },
+  "config": {
+    "answer_generator": "deterministic_context_baseline",
+    "candidate_k": 50,
+    "chunks": "data\\laws\\chunks\\corpus_v1_chunks.jsonl",
+    "gold": [
+      "tests\\fixtures\\framework-scenario-answer-real-corpus-gold-v1.yaml"
+    ],
+    "max_context_chunks": 16,
+    "rank_depth": 50,
+    "top_k": 10
+  },
+  "control_latency": {
+    "avg_ms": 25.372759997844696,
+    "p95_ms": 33.24100002646446
+  },
+  "control_overall": {
+    "cases": 5,
+    "citation_precision": 0.6,
+    "citation_recall": 0.6,
+    "forbidden_claim_rate": 0.0,
+    "internal_term_leak_rate": 0.0,
+    "refusal_accuracy": 0.6,
+    "required_fact_recall": 0.6
+  },
+  "decision": "framework_scenario_answer_real_corpus_pass",
+  "metrics": {
+    "candidate_citation_recall": 1.0,
+    "candidate_internal_term_leak_rate": 0.0,
+    "candidate_latency_p95_ms": 45.062099990900606,
+    "candidate_required_fact_recall": 1.0,
+    "control_citation_recall": 0.6,
+    "control_required_fact_recall": 0.6,
+    "evaluated_cases": 5,
+    "gold_cases": 5
+  },
+  "scope": {
+    "a2_protocol_changed": false,
+    "candidate": "framework_scenario_candidate",
+    "control": "bm25_safe_router",
+    "fixture_backed": false,
+    "production_default_changed": false,
+    "promotion_gate": false,
+    "real_corpus_smoke": true,
+    "surface": "deterministic generator + Gold v2 evaluator"
+  }
+}

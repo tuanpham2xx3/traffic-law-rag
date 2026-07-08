@@ -7,6 +7,7 @@ from traffic_eval.answer.eval import detect_internal_term_leak, run, write_repor
 from traffic_eval.answer.generation import (
     EXPANDED_CONTEXT_VARIANT,
     RETRIEVER_BM25_SAFE_ROUTER,
+    RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
     RETRIEVER_ROUTED_INTENT_RERANK,
     SUPPORTED_FACT_VARIANT,
     build_article_index,
@@ -155,6 +156,104 @@ def test_answer_generation_accepts_retriever_variants_and_records_metadata(tmp_p
     assert candidate[0]["meta"]["retriever"] == RETRIEVER_ROUTED_INTENT_RERANK
     assert candidate[0]["meta"]["retriever_config"]["candidate_k"] == 5
     assert candidate[0]["citations"] == ["DOC-1::dieu_1::0001"]
+
+
+def test_answer_generation_supports_framework_scenario_candidate_metadata(tmp_path):
+    red_light = "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+    signal = "ND-168-2024::dieu_7::khoan_3::diem_a::0149"
+    chunks = tmp_path / "chunks.jsonl"
+    _write_jsonl(
+        chunks,
+        [
+            {
+                "chunk_id": red_light,
+                "doc_id": "ND-168-2024",
+                "official_symbol": "168/2024/ND-CP",
+                "title": "Nghi dinh 168",
+                "topics": ["penalty_points"],
+                "article_path": {"article": "Dieu 7", "clause": "7", "point": "c"},
+                "heading_chain": ["Dieu 7"],
+                "text": "xe mo to xe gan may khong chap hanh hieu lenh cua den tin hieu giao thong den do phat tien tru diem",
+                "enriched_text": "khong chap hanh hieu lenh cua den tin hieu giao thong den do xe may",
+            },
+            {
+                "chunk_id": signal,
+                "doc_id": "ND-168-2024",
+                "official_symbol": "168/2024/ND-CP",
+                "title": "Nghi dinh 168",
+                "topics": ["penalty_points"],
+                "article_path": {"article": "Dieu 7", "clause": "3", "point": "a"},
+                "heading_chain": ["Dieu 7"],
+                "text": "xe mo to xe gan may chuyen huong khong co tin hieu bao re bao hieu huong re phat tien",
+                "enriched_text": "khong bat tin hieu bao re xi nhan chuyen huong xe may",
+            },
+        ],
+    )
+    query = "Toi di xe may re phai khi den do, co bien cho phep re phai nhung khong bat xi nhan thi bi phat khong?"
+    gold = tmp_path / "gold.yaml"
+    gold.write_text(
+        yaml.safe_dump(
+            {
+                "cases": [
+                    {
+                        "id": "scenario",
+                        "split": "dev",
+                        "question": query,
+                        "answerable": True,
+                        "domain": "penalty_points",
+                        "reasoning_type": "multi_hop",
+                        "required_facts": [
+                            {"text": "Den tin hieu giao thong mau do can duoc xu ly rieng.", "supported_by": [red_light]},
+                            {"text": "Tin hieu bao re can duoc xu ly rieng.", "supported_by": [signal]},
+                        ],
+                        "expected_citations": [red_light, signal],
+                    },
+                    {
+                        "id": "fallback",
+                        "split": "dev",
+                        "question": "Phat sao?",
+                        "answerable": False,
+                        "domain": "penalty_points",
+                        "reasoning_type": "refusal",
+                        "required_facts": [],
+                        "expected_citations": [],
+                    }
+                ]
+            },
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
+
+    rows = generate_responses(
+        gold_paths=[gold],
+        chunks_path=chunks,
+        top_k=5,
+        variant=SUPPORTED_FACT_VARIANT,
+        retriever=RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
+        candidate_k=5,
+    )
+
+    scenario = next(row for row in rows if row["id"] == "scenario")
+    fallback = next(row for row in rows if row["id"] == "fallback")
+    assert scenario["citations"] == [red_light, signal]
+    assert scenario["refused"] is False
+    assert scenario["meta"]["retriever"] == RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE
+    assert scenario["meta"]["retriever_config"]["candidate_k"] == 5
+    assert scenario["meta"]["scenario_route"]["decision"] == "scenario_decomposed"
+    assert scenario["meta"]["filters"]["scenario_route"]["decision"] == "scenario_decomposed"
+    assert scenario["meta"]["scenario_issue_evidence"]
+    assert scenario["meta"]["ranked_chunk_issue_support"]
+    assert any(row["scenario_supported_issue_ids"] for row in scenario["meta"]["ranked_chunk_issue_support"])
+    assert fallback["refused"] is True
+    assert fallback["meta"]["scenario_route"]["decision"] == "fallback_safe_router"
+    assert fallback["meta"]["ranked_chunk_issue_support"] == []
+    payload = json.dumps(scenario, ensure_ascii=False)
+    assert query not in payload
+    assert '"raw_query"' not in payload
+    assert '"retrieval_query"' not in payload
+    assert "retrieval_queries" not in payload
+    assert '"source_span"' not in payload
 
 
 def test_expanded_context_adds_same_article_neighbor_and_keeps_baseline_unchanged(tmp_path):

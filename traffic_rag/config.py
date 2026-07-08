@@ -289,8 +289,8 @@ class ProductionConfig:
             raise ConfigError("queue_capacity must be between 1 and 100")
         if self.gemini_concurrency < 1 or self.gemini_concurrency > self.queue_capacity:
             raise ConfigError("gemini_concurrency must fit within queue_capacity")
-        if self.default_retriever != "bm25_safe_router":
-            raise ConfigError("production default retriever must remain bm25_safe_router")
+        if self.default_retriever not in {"bm25_safe_router", "langgraph_scenario_candidate"}:
+            raise ConfigError("production default retriever must remain bm25_safe_router or approved langgraph_scenario_candidate")
         if self.router_variant != "rule_router":
             raise ConfigError("production router_variant must be rule_router")
         if self.rollback_retriever != "bm25_safe_router" or self.rollback_retriever_variant != "bm25_safe_router":
@@ -424,6 +424,7 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         cloudflared_protocol=values.get("TRAFFIC_RAG_CLOUDFLARED_PROTOCOL", "http2"),
         deployment_runtime=values.get("TRAFFIC_RAG_DEPLOYMENT_RUNTIME", "direct_python"),
         process_supervisor=values.get("TRAFFIC_RAG_PROCESS_SUPERVISOR", "supervisor_daytona_entrypoint"),
+        default_retriever=values.get("TRAFFIC_RAG_DEFAULT_RETRIEVER", "bm25_safe_router"),
         rollback_retriever=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
         rollback_retriever_variant=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
         live_canary_enabled=_bool(

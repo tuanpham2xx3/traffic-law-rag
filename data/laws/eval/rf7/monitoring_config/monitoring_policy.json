@@ -1,0 +1,37 @@
+{
+  "campaign": "RF7",
+  "exact_validity_route": "bm25_validity_location_locked_candidate",
+  "expected_invariants": {
+    "eligible_natural_scenario_default": "framework_scenario_candidate",
+    "exact_validity_route": "bm25_validity_location_locked_candidate",
+    "graphiti_enabled": false,
+    "langgraph_enabled": false,
+    "rollback_route": "bm25_safe_router"
+  },
+  "hard_stop_conditions": [
+    "redaction_leak",
+    "exact_citation_framework_route",
+    "validity_route_changed",
+    "unsupported_issue_answer",
+    "cross_issue_citation",
+    "rollback_probe_failed",
+    "kill_switch_failed",
+    "config_drift_forbidden"
+  ],
+  "latency_limits": {
+    "p95_ms": 500,
+    "p99_ms": 1000
+  },
+  "monitored_route": "framework_scenario_candidate",
+  "monitoring_window": {
+    "max_duration_minutes": 240,
+    "min_ambiguous_fail_closed_checks": 5,
+    "min_exact_citation_route_checks": 5,
+    "min_exact_validity_route_checks": 10,
+    "min_low_confidence_fallback_checks": 5,
+    "min_scenario_observations": 50,
+    "min_total_observations": 100,
+    "min_validity_route_checks": 5
+  },
+  "rollback_route": "bm25_safe_router"
+}

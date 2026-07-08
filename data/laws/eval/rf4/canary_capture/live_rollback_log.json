@@ -1,0 +1,35 @@
+{
+  "campaign": "RF4",
+  "candidate_route": "framework_scenario_candidate",
+  "capture_mode": "live_runtime",
+  "capture_source": "framework_scenario_controlled_canary_runtime",
+  "config_fingerprint": "87502284f9884cbb78f87f81574ef6d1f4f6c9a7d2bd426871977ba6c0474263",
+  "events": [
+    {
+      "event": "pre_rollback_candidate_probe",
+      "pass": true,
+      "request_id": "rf4-rollback-before",
+      "served_route": "framework_scenario_candidate",
+      "timestamp": "2026-07-08T06:44:44.120408Z"
+    },
+    {
+      "event": "kill_switch_enabled",
+      "pass": true,
+      "request_id": "rf4-rollback-kill",
+      "served_route": "bm25_safe_router",
+      "timestamp": "2026-07-08T06:44:44.120408Z"
+    },
+    {
+      "event": "post_rollback_safe_router_probe",
+      "pass": true,
+      "request_id": "rf4-rollback-disabled",
+      "served_route": "bm25_safe_router",
+      "timestamp": "2026-07-08T06:44:44.120408Z"
+    }
+  ],
+  "rollback_route": "bm25_safe_router",
+  "runtime_answer_observed": true,
+  "schema_version": "rf4-framework-scenario-live-rollback-v1",
+  "traffic_mode": "staging",
+  "window_id": "rf4-controlled-canary-window-2026-07-08-001"
+}

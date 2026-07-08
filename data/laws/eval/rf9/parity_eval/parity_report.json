@@ -1,0 +1,33 @@
+{
+  "campaign": "RF9",
+  "checks": {
+    "accepted_false_expansion_count_zero": true,
+    "exact_validity_regression_count_zero": true,
+    "graphiti_parity_pass": true,
+    "latency_budget_pass": true,
+    "safety_counter_total_zero": true
+  },
+  "decision": "graphiti_parity_pass",
+  "failures": [],
+  "gate": "rf9_graphiti_parity",
+  "metrics": {
+    "accepted_false_expansion_count": 0,
+    "answer_hygiene_leak_count": 0,
+    "answer_required_fact_recall_delta": 0.0,
+    "citation_precision_delta": 0.0,
+    "citation_recall_delta": 0.0,
+    "cross_issue_citation_count": 0,
+    "eval_case_count": 60,
+    "exact_citation_set_match": 1.0,
+    "fallback_rate": 0.2,
+    "graph_expansion_precision": 1.0,
+    "graph_false_expansion_count": 0,
+    "latency_p95_ms": 100.0,
+    "latency_p99_ms": 100.0,
+    "refusal_accuracy_delta": 0.0,
+    "route_mismatch_count": 0,
+    "trace_redaction_violation_count": 0,
+    "unsupported_issue_answer_count": 0,
+    "validity_case_accuracy_delta": 0.0
+  }
+}

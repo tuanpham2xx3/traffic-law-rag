@@ -1,0 +1,24 @@
+{
+  "campaign": "RF3",
+  "candidate_route": "framework_scenario_candidate",
+  "approval_type": "canary_only",
+  "decision_requested": "ready_for_controlled_canary",
+  "approved_by": "retrieval-runtime-owner",
+  "owner_id": "traffic-rag-runtime-owner",
+  "rollback_owner": "traffic-rag-retrieval-owner",
+  "approved_at": "2026-07-08T09:00:00+07:00",
+  "approval_scope": [
+    "bounded_controlled_canary_preparation",
+    "local_rehearsal_observability",
+    "kill_switch_validation",
+    "rollback_rehearsal"
+  ],
+  "explicit_non_approval": [
+    "production_default_promotion",
+    "unbounded_live_rollout",
+    "langgraph_enablement",
+    "graphiti_enablement"
+  ],
+  "canary_config_fingerprint": "46509fc3789e9330e56a678d1466e72e34dace5ace7bb19ee080eab13ae57b3d",
+  "notes": "Owner approval is limited to RF3 canary package readiness. It does not approve production default promotion or live traffic."
+}

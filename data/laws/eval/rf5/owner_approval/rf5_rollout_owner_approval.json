@@ -1,0 +1,49 @@
+{
+  "approval_scope": [
+    "extended_controlled_rollout",
+    "live_observation_capture",
+    "router_access_capture",
+    "kill_switch_rehearsal",
+    "rollback_rehearsal",
+    "default_promotion_readiness_assessment"
+  ],
+  "approval_type": "gradual_rollout_default_readiness_only",
+  "approved_at": "2026-07-08T09:00:00Z",
+  "approved_by": "owner",
+  "bounded_exposure": {
+    "allowed_subjects": "internal_allowlist_or_opt_in",
+    "max_candidate_percent": 10,
+    "max_total_duration_minutes": 240,
+    "stages": [
+      {
+        "candidate_percent": 5,
+        "max_duration_minutes": 120,
+        "min_candidate_observations": 25,
+        "min_control_observations": 25,
+        "stage": "stage_1"
+      },
+      {
+        "candidate_percent": 10,
+        "max_duration_minutes": 120,
+        "min_candidate_observations": 50,
+        "min_control_observations": 50,
+        "stage": "stage_2"
+      }
+    ]
+  },
+  "campaign": "RF5",
+  "candidate_route": "framework_scenario_candidate",
+  "decision_requested": "gradual_rollout_default_readiness",
+  "explicit_non_approval": [
+    "automatic_default_promotion",
+    "unbounded_rollout",
+    "langgraph_enablement",
+    "graphiti_enablement",
+    "removing_bm25_safe_router",
+    "changing_rollback_route"
+  ],
+  "notes": "Owner approves gradual rollout/default-readiness assessment only; no automatic default promotion.",
+  "owner_id": "runtime-owner",
+  "rollback_owner": "retrieval-owner",
+  "rollout_config_fingerprint": "3fdeccc580c2e8e0262eaa4f312a9b28adc6e512065b94a99c7d241ce1c04fe7"
+}

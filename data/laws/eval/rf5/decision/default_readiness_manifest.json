@@ -1,0 +1,15 @@
+{
+  "campaign": "RF5",
+  "candidate": "framework_scenario_candidate",
+  "control": "bm25_safe_router",
+  "decision": "default_promotion_ready",
+  "default_promotion_ready": true,
+  "gradual_rollout_observed_pass": false,
+  "notes": [
+    "RF5 evidence is bounded gradual-rollout evidence only.",
+    "Exact and validity traffic remain protected on bm25_validity_location_locked_candidate.",
+    "Production default promotion is outside RF5 scope."
+  ],
+  "production_default_changed": false,
+  "rollback": "bm25_safe_router"
+}

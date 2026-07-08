@@ -1,0 +1,134 @@
+{
+  "campaign": "RF7",
+  "checks": {
+    "answer_hygiene_leak_count_zero": true,
+    "config_drift_guard_pass": true,
+    "cross_issue_citation_count_zero": true,
+    "duplicate_request_id_count_zero": true,
+    "exact_citation_framework_route_count_zero": true,
+    "graphiti_disabled": true,
+    "hard_reject_violation_count_zero": true,
+    "issue_safety_pass": true,
+    "kill_switch_probe_pass": true,
+    "langgraph_disabled": true,
+    "latency_stability_pass": true,
+    "live_monitoring_pass": true,
+    "monitoring_policy_valid": true,
+    "p95_latency_pass": true,
+    "p99_latency_pass": true,
+    "query_type_diversity_pass": true,
+    "redaction_scan_pass": true,
+    "redaction_scan_violation_count_zero": true,
+    "rf6_decision_is_default_promoted": true,
+    "rf6_freeze_valid": true,
+    "rf6_post_promotion_fingerprint_match": true,
+    "rf7_baseline_routes_valid": true,
+    "rollback_probe_pass": true,
+    "rollback_route_available": true,
+    "route_mismatch_count_zero": true,
+    "route_protection_pass": true,
+    "router_access_join_pass": true,
+    "safety_counter_total_zero": true,
+    "schema_violation_count_zero": true,
+    "unsupported_issue_answer_count_zero": true,
+    "validity_route_changed_count_zero": true
+  },
+  "decision": "post_promotion_stable",
+  "failures": [],
+  "gate": "rf7_post_promotion_decision",
+  "inputs": {
+    "config_drift_report": {
+      "campaign": "RF7",
+      "decision": "rf7_config_drift_pass",
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\monitoring_config\\config_drift_report.json",
+      "sha256": "f7c8d060cdda1e7c90651049548db852de8e1fdfc857d58f24d306bcf3b7bcdf"
+    },
+    "issue_safety_report": {
+      "campaign": "RF7",
+      "decision": "rf7_issue_safety_pass",
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\live_monitoring\\issue_safety_report.json",
+      "sha256": "edd8d9e059ca1937e1226ead73bf1e8966f045697a8978d6b30c24442c8a2ddb"
+    },
+    "monitoring_policy_report": {
+      "campaign": "RF7",
+      "decision": "rf7_monitoring_policy_pass",
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\monitoring_config\\monitoring_policy_report.json",
+      "sha256": "d2906916bb1ae1510b0704aea6b77beb80d53b59b0aba664bd0aaf3af2716564"
+    },
+    "monitoring_report": {
+      "campaign": "RF7",
+      "decision": "rf7_post_promotion_monitoring_pass",
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\live_monitoring\\monitoring_report.json",
+      "sha256": "3b9111dce15680ef07e76f7441f46a847c89e1e53e64096a527244904aff0c0d"
+    },
+    "rf6_artifact_manifest": {
+      "campaign": "RF7",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\freeze\\rf6_artifact_manifest.json",
+      "sha256": "d04ad7a758b6d44514c0e413f07962ce0d6ce4dbd247f24392d93e5fc69622af"
+    },
+    "rf6_decision_snapshot": {
+      "campaign": "RF7",
+      "decision": null,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\freeze\\rf6_decision_snapshot.json",
+      "sha256": "c4cac1c737911ec8789abbec8fe514616dc582dd03e4e4e5789430a6dabe5419"
+    },
+    "rollback_probe_gate_report": {
+      "campaign": "RF7",
+      "decision": "rf7_rollback_probe_pass",
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\rollback_probe\\rollback_probe_gate_report.json",
+      "sha256": "cfbdfb86a41ce22aa878311d7eeafe821af5bf5002347db81d33a071b602dbd8"
+    },
+    "route_protection_report": {
+      "campaign": "RF7",
+      "decision": "rf7_route_protection_pass",
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\route_protection\\route_protection_report.json",
+      "sha256": "561dd23df1a378e3e51d23004ce493accecb5223418355d38d0d5fceb001ddbf"
+    },
+    "stability_report": {
+      "campaign": "RF7",
+      "decision": "rf7_latency_stability_pass",
+      "exists": true,
+      "path": "data\\laws\\eval\\rf7\\live_monitoring\\stability_report.json",
+      "sha256": "a22284321ab825a85a5c6d0d78745bcc7a39f2e1eb88113a1dd98600970b7f31"
+    }
+  },
+  "metrics": {
+    "duplicate_request_id_count": 0,
+    "forbidden_config_drift_count": 0,
+    "latency_p95_ms": 84.0,
+    "latency_p99_ms": 84.0,
+    "observation_row_count": 100,
+    "redaction_scan_violation_count": 0,
+    "rollback_event_count": 5,
+    "route_mismatch_count": 0,
+    "router_access_row_count": 100,
+    "safety_counter_total": 0,
+    "schema_violation_count": 0
+  },
+  "redaction_scan": {
+    "failures": [],
+    "output_scan": {
+      "failures": [],
+      "passed": true,
+      "scanned_files": 7
+    },
+    "passed": true,
+    "scanned_files": 9
+  },
+  "scope": {
+    "eligible_natural_scenario_default": "framework_scenario_candidate",
+    "exact_validity_route": "bm25_validity_location_locked_candidate",
+    "graphiti_enabled": false,
+    "langgraph_enabled": false,
+    "rollback_route": "bm25_safe_router"
+  }
+}

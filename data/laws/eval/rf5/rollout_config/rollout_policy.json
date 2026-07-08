@@ -1,0 +1,44 @@
+{
+  "campaign": "RF5",
+  "candidate_route": "framework_scenario_candidate",
+  "control_route": "bm25_safe_router",
+  "default_route_must_remain": "bm25_safe_router",
+  "exact_validity_route": "bm25_validity_location_locked_candidate",
+  "hard_stop_conditions": [
+    "redaction_leak",
+    "exact_citation_framework_route",
+    "validity_regression",
+    "cross_issue_citation",
+    "unsupported_issue_answer",
+    "hard_reject_violation",
+    "router_join_failure",
+    "rollback_failure",
+    "kill_switch_failure",
+    "default_route_changed"
+  ],
+  "max_candidate_percent": 10,
+  "mode": "staging",
+  "policy_version": "rf5-framework-scenario-rollout-v1",
+  "rollback_route": "bm25_safe_router",
+  "stages": [
+    {
+      "candidate_percent": 5,
+      "latency_p95_ms_limit": 500,
+      "latency_p99_ms_limit": 1000,
+      "max_duration_minutes": 120,
+      "min_candidate_observations": 25,
+      "min_control_observations": 25,
+      "stage": "stage_1"
+    },
+    {
+      "candidate_percent": 10,
+      "latency_p95_ms_limit": 500,
+      "latency_p99_ms_limit": 1000,
+      "max_duration_minutes": 120,
+      "min_candidate_observations": 50,
+      "min_control_observations": 50,
+      "requires_previous_stage": "stage_1",
+      "stage": "stage_2"
+    }
+  ]
+}

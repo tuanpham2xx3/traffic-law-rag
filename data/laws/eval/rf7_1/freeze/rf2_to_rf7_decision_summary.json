@@ -1,0 +1,33 @@
+{
+  "campaigns": [
+    {
+      "campaign": "RF2",
+      "decision": "prepare_canary_package"
+    },
+    {
+      "campaign": "RF3",
+      "decision": "ready_for_controlled_canary"
+    },
+    {
+      "campaign": "RF4",
+      "decision": "controlled_canary_observed_pass"
+    },
+    {
+      "campaign": "RF5",
+      "decision": "default_promotion_ready"
+    },
+    {
+      "campaign": "RF6",
+      "decision": "default_promoted"
+    },
+    {
+      "campaign": "RF7",
+      "decision": "post_promotion_stable"
+    }
+  ],
+  "current_default_for_eligible_natural_scenario": "framework_scenario_candidate",
+  "exact_validity_route": "bm25_validity_location_locked_candidate",
+  "graphiti_enabled": false,
+  "langgraph_enabled": false,
+  "rollback_route": "bm25_safe_router"
+}

@@ -1,0 +1,42 @@
+{
+  "allowed_changes": [
+    {
+      "after": true,
+      "before": false,
+      "field": "production_dispatcher_langgraph_wired"
+    },
+    {
+      "after": "langgraph_scenario_candidate",
+      "before": "bm25_safe_router",
+      "field": "default_retriever"
+    },
+    {
+      "after": "langgraph_scenario_candidate",
+      "before": "framework_scenario_candidate",
+      "field": "eligible_natural_scenario_default"
+    },
+    {
+      "after": {
+        "langgraph_scenario_candidate": {
+          "enabled": true,
+          "entrypoint": "traffic_rag.runtime.langgraph_dispatcher_adapter.dispatch_langgraph_default",
+          "graphiti_enabled": false,
+          "underlying_retrieval": "framework_scenario_candidate"
+        }
+      },
+      "before": {
+        "langgraph_scenario_candidate": {
+          "enabled": false,
+          "entrypoint": "traffic_rag.runtime.langgraph_dispatcher_adapter.dispatch_langgraph_default",
+          "graphiti_enabled": false,
+          "underlying_retrieval": "framework_scenario_candidate"
+        }
+      },
+      "field": "adapter_registry"
+    }
+  ],
+  "campaign": "RF8.4",
+  "diff_valid": true,
+  "forbidden_changes_detected": [],
+  "forbidden_config_change_count": 0
+}

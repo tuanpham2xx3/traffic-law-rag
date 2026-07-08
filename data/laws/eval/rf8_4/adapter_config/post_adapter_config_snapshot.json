@@ -1,0 +1,23 @@
+{
+  "adapter_registry": {
+    "langgraph_scenario_candidate": {
+      "enabled": true,
+      "entrypoint": "traffic_rag.runtime.langgraph_dispatcher_adapter.dispatch_langgraph_default",
+      "graphiti_enabled": false,
+      "underlying_retrieval": "framework_scenario_candidate"
+    }
+  },
+  "campaign": "RF8.4",
+  "config_fingerprint": "9c19968bfd083eb5c7e44cacd9999f1c282075285f387f35c1f2b77afa557759",
+  "default_retriever": "langgraph_scenario_candidate",
+  "eligible_natural_scenario_default": "langgraph_scenario_candidate",
+  "emergency_rollback": "bm25_safe_router",
+  "exact_validity_route": "bm25_validity_location_locked_candidate",
+  "graphiti_enabled": false,
+  "live_canary_candidate_retriever": "bm25_validity_location_locked_candidate",
+  "previous_natural_scenario_default": "framework_scenario_candidate",
+  "primary_adapter_failure_rollback": "framework_scenario_candidate",
+  "production_dispatcher_langgraph_wired": true,
+  "rollback_retriever": "bm25_safe_router",
+  "router_variant": "rule_router"
+}

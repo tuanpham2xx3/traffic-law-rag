@@ -1,0 +1,25 @@
+{
+  "campaign": "RF7.1",
+  "core": {
+    "exact_validity_route": "bm25_validity_location_locked_candidate",
+    "rollback_route": "bm25_safe_router",
+    "safe_router": "bm25_safe_router",
+    "scenario_default": "framework_scenario_candidate"
+  },
+  "future_experiments": {
+    "graphiti": "not_enabled",
+    "langgraph": "not_enabled"
+  },
+  "safety": {
+    "answer_hygiene": "enabled",
+    "exact_citation_bypass": "enabled",
+    "location_lock": "enabled",
+    "redaction": "enabled",
+    "validity_checker": "enabled"
+  },
+  "understanding": {
+    "issue_level_evidence_filtering": "enabled",
+    "query_decomposer": "enabled",
+    "situation_parser": "enabled"
+  }
+}

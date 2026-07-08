@@ -1,0 +1,29 @@
+{
+  "campaign": "RF7",
+  "checks": {
+    "answer_hygiene_enabled": true,
+    "campaign": true,
+    "corpus_index_unchanged": true,
+    "current_config_fingerprint_match": true,
+    "eligible_natural_scenario_default": true,
+    "exact_validity_route": true,
+    "graphiti_disabled": true,
+    "langgraph_disabled": true,
+    "redaction_policy_unchanged": true,
+    "rf6_post_promotion_fingerprint_match": true,
+    "rollback_route": true
+  },
+  "config_drift_guard_pass": true,
+  "decision": "rf7_config_drift_pass",
+  "failures": [],
+  "forbidden_config_drift_count": 0,
+  "gate": "rf7_config_drift",
+  "metrics": {
+    "forbidden_config_drift_count": 0,
+    "rf6_post_promotion_fingerprint_match": true
+  },
+  "redaction_scan": {
+    "failures": [],
+    "passed": true
+  }
+}

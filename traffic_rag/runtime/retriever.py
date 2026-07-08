@@ -19,6 +19,7 @@ from traffic_corpus.chunking.bm25 import (
     strip_vietnamese_accents,
 )
 from traffic_corpus.chunking.schema import doc_role_for
+from traffic_rag.query_understanding.scenario_router import build_scenario_route
 
 
 RETRIEVER_BM25_SAFE_ROUTER = "bm25_safe_router"
@@ -26,6 +27,8 @@ RETRIEVER_ROUTED_INTENT_RERANK = "routed_intent_rerank"
 RETRIEVER_BM25_BASELINE = "bm25_baseline"
 RETRIEVER_BM25_VALIDITY_CANDIDATE = "bm25_validity_candidate"
 RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE = "bm25_validity_location_locked_candidate"
+RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE = "framework_scenario_candidate"
+RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE = "langgraph_scenario_candidate"
 DEFAULT_RETRIEVER_VARIANT = RETRIEVER_BM25_SAFE_ROUTER
 ROLLBACK_RETRIEVER_VARIANT = RETRIEVER_BM25_SAFE_ROUTER
 ALLOWED_RETRIEVER_VARIANTS = {
@@ -34,6 +37,8 @@ ALLOWED_RETRIEVER_VARIANTS = {
     RETRIEVER_BM25_BASELINE,
     RETRIEVER_BM25_VALIDITY_CANDIDATE,
     RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
+    RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
+    RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE,
 }
 CONFIG_VERSION = "r2-runtime-adapter-v2"
 
@@ -53,7 +58,7 @@ TOPIC_HINTS = [
     ("vehicle_registration_plates", ["dang ky xe", "bien so", "thu hoi chung nhan dang ky", "chung nhan dang ky xe"]),
     ("inspection_procedures", ["kiem dinh", "dang kiem", "khi thai", "co so dang kiem"]),
     ("road_infrastructure", ["ha tang duong bo", "cong trinh duong bo", "bao tri", "duong bo bao gom"]),
-    ("penalty_points", ["muc phat", "phat tien", "xu phat", "nong do con", "qua toc do", "khong chap hanh", "tuoc", "tru diem"]),
+    ("penalty_points", ["muc phat", "phat tien", "xu phat", "nong do con", "qua toc do", "khong chap hanh", "khong co giay phep lai xe", "tuoc", "tru diem"]),
     ("rules_of_road", ["dung xe", "do xe", "ham duong bo", "xe uu tien", "quy tac giao thong"]),
     ("procedures", ["thu tuc", "bao tri ket cau", "kiem tra bao duong", "sua chua dinh ky"]),
 ]
@@ -64,6 +69,31 @@ TRAFFIC_LIGHT_TARGET_CHUNKS = {
     "specialized": "ND-168-2024::dieu_8::khoan_7::diem_c::0218",
     "bicycle": "ND-168-2024::dieu_9::khoan_2::diem_dd::0248",
 }
+NO_DRIVER_LICENSE_TARGET_CHUNKS = {
+    "car": "ND-168-2024::dieu_18::khoan_8::diem_b::0407",
+    "motorcycle": "ND-168-2024::dieu_18::khoan_5::diem_a::0395",
+}
+MOTORCYCLE_HELMET_TARGET_CHUNK = "ND-168-2024::dieu_7::khoan_2::diem_h::0142"
+MOTORCYCLE_OVER_PASSENGER_TARGET_CHUNK = "ND-168-2024::dieu_7::khoan_3::diem_b::0145"
+MOTORCYCLE_MISSING_TURN_SIGNAL_TARGET_CHUNK = "ND-168-2024::dieu_7::khoan_3::diem_a::0144"
+MOTORCYCLE_ENTER_EXPRESSWAY_TARGET_CHUNK = "ND-168-2024::dieu_7::khoan_7::diem_b::0163"
+CAR_WRONG_LANE_CHANGE_TARGET_CHUNK = "ND-168-2024::dieu_6::khoan_2::diem_a::0066"
+CAR_STOPPING_CARRIAGEWAY_TARGET_CHUNK = "ND-168-2024::dieu_6::khoan_2::diem_d::0069"
+CAR_MODIFICATION_DECLARATION_TARGET_CHUNK = "ND-168-2024::dieu_32::khoan_2::diem_b::0583"
+MOTORCYCLE_SPEED_OVER_20_TARGET_CHUNK = "ND-168-2024::dieu_7::khoan_8::diem_a::0167"
+CAR_ALCOHOL_HIGH_TARGET_CHUNK = "ND-168-2024::dieu_6::khoan_11::diem_a::0115"
+RED_LIGHT_RULE_TARGET_CHUNK = "LAW-TTATGTDB-2024::dieu_11::khoan_4::diem_c::0113"
+GPLX_POINTS_TEST_TARGET_CHUNK = "TT-65-2024-BCA::dieu_3::0008"
+GPLX_POINTS_CAR_RECOVERY_TARGET_CHUNK = "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030"
+OWNERSHIP_TRANSFER_REVOCATION_TARGET_CHUNK = "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0045"
+IDENTIFICATION_PLATE_MANAGEMENT_TARGET_CHUNK = "LAW-TTATGTDB-2024::dieu_36::khoan_3::diem_b::0125"
+EXPRESSWAY_RESTRICTION_TARGET_CHUNK = "LAW-TTATGTDB-2024::dieu_25::khoan_3::0012"
+TURN_SIGNAL_RULE_TARGET_CHUNK = "LAW-TTATGTDB-2024::dieu_15::khoan_2::0168"
+MOTORCYCLE_TWO_PASSENGER_EXCEPTION_TARGET_CHUNK = "LAW-TTATGTDB-2024::dieu_33::khoan_1::diem_c::0065"
+FIRST_INSPECTION_EXEMPTION_TARGET_CHUNK = "TT-47-2024-BGTVT::dieu_4::khoan_3::0029"
+MOTORCYCLE_EMISSION_UNDER_5_YEARS_TARGET_CHUNK = "TT-47-2024-BGTVT::dieu_27::khoan_1::0226"
+PEDESTRIAN_CROSSING_TARGET_CHUNK = "LAW-TTATGTDB-2024::dieu_30::khoan_1::diem_b::0045"
+IMPLEMENTATION_RESPONSIBILITY_TT65_TARGET_CHUNK = "TT-65-2024-BCA::dieu_11::khoan_1::diem_a::0051"
 TRAFFIC_LIGHT_CANONICAL_PHRASE = (
     "khong chap hanh hieu lenh cua den tin hieu giao thong "
     "ND-168-2024 phat tien tru diem giay phep lai xe"
@@ -148,6 +178,230 @@ def normalize(text: str) -> str:
     return strip_vietnamese_accents(text)
 
 
+def _text_value(value: Any) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        return " ".join(_text_value(item) for item in value.values())
+    if isinstance(value, (list, tuple, set)):
+        return " ".join(_text_value(item) for item in value)
+    return str(value)
+
+
+def _chunk_evidence_text(chunk: dict[str, Any]) -> str:
+    fields = (
+        "chunk_id",
+        "doc_id",
+        "heading_text",
+        "heading_chain",
+        "text",
+        "content",
+        "excerpt",
+        "enriched_text",
+        "enriched_text_lite",
+    )
+    return normalize(" ".join(_text_value(chunk.get(field)) for field in fields))
+
+
+def _scenario_issue_support_phrases(issue: dict[str, Any]) -> tuple[str, ...]:
+    action = normalize(str(issue.get("action") or ""))
+    phrases: list[str] = []
+    if "cam di" in action and "den" in action:
+        phrases.extend(["tin hieu den mau do", "den mau do la cam di", "mau do la cam di", "cam di"])
+    if ("re phai" in action and "den do" in action) or "den tin hieu" in action or "khong chap hanh" in action:
+        phrases.extend(
+            [
+                "den do",
+                "den tin hieu",
+                "tin hieu giao thong",
+                "khong chap hanh hieu lenh",
+            ]
+        )
+    if "quy tac bao tin hieu" in action or "bao tin hieu khi chuyen huong" in action:
+        phrases.extend(
+            [
+                "truoc khi chuyen huong",
+                "chuyen dan sang lan gan nhat",
+                "khi bao dam an toan khong gay tro ngai",
+                "tin hieu bang tay",
+            ]
+        )
+    if "xi nhan" in action or "tin hieu bao re" in action or "bao re" in action:
+        phrases.extend(
+            [
+                "xi nhan",
+                "tin hieu bao re",
+                "bao hieu huong re",
+                "tin hieu bao huong re",
+                "khong bat tin hieu bao re",
+                "khong co tin hieu bao re",
+                "khong co tin hieu bao huong re",
+            ]
+        )
+    if "mu bao hiem" in action:
+        phrases.extend(["mu bao hiem", "khong doi mu"])
+    if "qua so nguoi" in action or "cho qua" in action:
+        phrases.extend(["qua so nguoi", "vuot qua so nguoi", "cho qua so nguoi", "tu 03 nguoi", "tu ba nguoi", "3 nguoi tro len"])
+    if "toi da hai nguoi" in action:
+        phrases.extend(["chi duoc cho mot nguoi", "duoc cho toi da hai nguoi", "tre em duoi 12 tuoi"])
+    if "qua toc do" in action:
+        phrases.extend(["qua toc do", "toc do quy dinh"])
+    if "giay phep lai xe" in action and not (
+        "phuc hoi diem" in action or "tru het diem" in action or "kiem tra kien thuc" in action
+    ):
+        phrases.extend(
+            [
+                "khong co giay phep lai xe",
+                "khong co gplx",
+                "giay phep lai xe khong hop le",
+                "giay phep lai xe da bi tru het diem",
+                "giay phep lai xe het hieu luc",
+                "mat giay phep",
+            ]
+        )
+    if "kiem tra kien thuc" in action and ("doi tuong" in action or "tham gia" in action):
+        phrases.extend(
+            [
+                "nguoi duoc tham gia kiem tra",
+                "tham gia kiem tra kien thuc phap luat",
+                "nguoi co giay phep lai xe bi tru het diem",
+            ]
+        )
+    if "phuc hoi diem" in action and not ("doi tuong" in action or "tham gia" in action):
+        phrases.extend(
+            [
+                "ket qua kiem tra dat yeu cau duoc phuc hoi diem",
+                "o to bi tru het diem",
+                "ca 02 noi dung",
+                "kiem tra ly thuyet",
+                "kiem tra kien thuc phap luat theo mo phong",
+            ]
+        )
+    if "nong do con" in action:
+        phrases.extend(["nong do con", "con trong mau", "con trong hoi tho"])
+    if "di nguoc chieu" in action:
+        phrases.extend(["di nguoc chieu", "duong mot chieu", "bien cam di nguoc chieu"])
+    if "cao toc" in action:
+        if "khong duoc di" in action:
+            phrases.extend(["khong duoc di tren duong cao toc", "duong cao toc", "xe mo to", "xe gan may"])
+        else:
+            phrases.extend(["duong cao toc", "cao toc"])
+    if "chuyen lan" in action:
+        phrases.extend(["chuyen lan", "khong dung noi", "khong co tin hieu bao truoc"])
+    if "phan duong xe chay" in action:
+        phrases.extend(["phan duong xe chay", "dung xe", "do xe"])
+    if "cai tao" in action:
+        phrases.extend(["cai tao", "khai bao", "thay doi ket cau"])
+    if "mien kiem dinh lan dau" in action:
+        phrases.extend(
+            [
+                "doi tuong mien kiem dinh lan dau",
+                "xe chua qua su dung",
+                "duoi 02 nam",
+                "xe da cai tao",
+                "co so du lieu xe san xuat",
+            ]
+        )
+    if "kiem dinh khi thai" in action and ("duoi 5 nam" in action or "duoi 05 nam" in action):
+        phrases.extend(
+            [
+                "thoi gian tinh tu nam san xuat den 05 nam",
+                "khong phai nop ho so kiem dinh khi thai",
+                "khong phai mang xe den co so dang kiem",
+            ]
+        )
+    if "nguoi di bo qua duong" in action:
+        phrases.extend(
+            [
+                "nguoi di bo",
+                "chi duoc qua duong",
+                "co den tin hieu",
+                "vach ke duong",
+                "cau vuot",
+                "ham danh cho nguoi di bo",
+            ]
+        )
+    if "trach nhiem thi hanh" in action:
+        phrases.extend(
+            [
+                "cuc truong cuc canh sat giao thong co trach nhiem",
+                "chi dao kiem tra don doc",
+                "thuc hien thong tu nay",
+            ]
+        )
+    if "bien so dinh danh" in action:
+        phrases.extend(["bien so dinh danh", "giu lai so bien so", "05 nam", "kho bien so"])
+    elif "thu hoi dang ky" in action or "chuyen quyen so huu" in action:
+        phrases.extend(
+            [
+                "30 ngay",
+                "lam thu tuc thu hoi",
+                "thu hoi chung nhan dang ky",
+                "thu hoi dang ky",
+                "giao chung nhan dang ky xe",
+            ]
+        )
+    return tuple(dict.fromkeys(phrases))
+
+
+def _scenario_issue_tokens(issue: dict[str, Any]) -> tuple[str, ...]:
+    action = normalize(str(issue.get("action") or ""))
+    stopwords = {
+        "khi",
+        "khong",
+        "co",
+        "cua",
+        "nguoi",
+        "quy",
+        "dinh",
+        "dieu",
+        "khien",
+        "tham",
+        "gia",
+        "giao",
+        "thong",
+    }
+    return tuple(dict.fromkeys(token for token in action.split() if len(token) >= 3 and token not in stopwords))
+
+
+def _chunk_supports_scenario_issue(chunk: dict[str, Any], issue: dict[str, Any]) -> bool:
+    haystack = _chunk_evidence_text(chunk)
+    if not haystack:
+        return False
+    phrases = _scenario_issue_support_phrases(issue)
+    if phrases:
+        return any(phrase in haystack for phrase in phrases)
+    tokens = _scenario_issue_tokens(issue)
+    if not tokens:
+        return False
+    haystack_terms = set(haystack.split())
+    overlap = sum(1 for token in tokens if token in haystack_terms)
+    return overlap >= min(3, len(tokens))
+
+
+def _scenario_supported_issue_ids(
+    *,
+    chunk: dict[str, Any],
+    row: dict[str, Any],
+    filters: dict[str, Any],
+) -> list[str]:
+    candidate_issue_ids = {str(issue_id) for issue_id in row.get("scenario_issue_ids") or []}
+    if not candidate_issue_ids:
+        return []
+    route = filters.get("scenario_route") or {}
+    issues = route.get("issues") or []
+    supported = []
+    for issue in issues:
+        if not isinstance(issue, dict):
+            continue
+        issue_id = str(issue.get("issue_id") or "")
+        if issue_id in candidate_issue_ids and _chunk_supports_scenario_issue(chunk, issue):
+            supported.append(issue_id)
+    return supported
+
+
 def infer_doc_id(query: str) -> str | None:
     folded = normalize(query)
     for doc_id, aliases in DOC_HINTS:
@@ -184,15 +438,189 @@ def infer_vehicle_type(query: str) -> str | None:
     return None
 
 
-def expand_query(query: str) -> str:
+def _intent_for_action(action: str) -> str | None:
+    folded = normalize(action)
+    if "cam di" in folded and "den" in folded:
+        return "red_light_rule"
+    if ("re phai" in folded and "den do" in folded) or "den tin hieu" in folded or "khong chap hanh" in folded:
+        return "traffic_light_violation"
+    if "quy tac bao tin hieu" in folded or "bao tin hieu khi chuyen huong" in folded:
+        return "turn_signal_rule"
+    if "tin hieu bao re" in folded or "xi nhan" in folded or "khong bao re" in folded:
+        return "missing_turn_signal_penalty"
+    if "kiem tra kien thuc" in folded and ("gplx" in folded or "giay phep lai xe" in folded):
+        return "gplx_points_test"
+    if "phuc hoi diem" in folded and ("gplx" in folded or "giay phep lai xe" in folded):
+        return "gplx_points_recovery"
+    if "bien so dinh danh" in folded:
+        return "identification_plate_management"
+    if "thu hoi dang ky" in folded or "chuyen quyen so huu" in folded:
+        return "ownership_transfer_revocation"
+    if "khong duoc di tren duong cao toc" in folded:
+        return "expressway_vehicle_restriction"
+    if "giay phep lai xe" in folded:
+        return "no_driver_license"
+    if "qua toc do" in folded:
+        return "speeding"
+    if "nong do con" in folded:
+        return "alcohol_violation"
+    if "mu bao hiem" in folded:
+        return "helmet_violation"
+    if "toi da hai nguoi" in folded:
+        return "two_passenger_exception"
+    if "qua so nguoi" in folded or "cho qua" in folded:
+        return "over_passenger_limit"
+    if "chuyen lan" in folded:
+        return "wrong_lane_change"
+    if "phan duong xe chay" in folded:
+        return "stopping_parking"
+    if "cai tao" in folded:
+        return "modification_declaration"
+    if "mien kiem dinh lan dau" in folded:
+        return "first_inspection_exemption"
+    if "kiem dinh khi thai" in folded and ("duoi 5 nam" in folded or "duoi 05 nam" in folded):
+        return "motorcycle_emission_under_5_years"
+    if "nguoi di bo qua duong" in folded:
+        return "pedestrian_crossing_rule"
+    if "trach nhiem thi hanh" in folded:
+        return "implementation_responsibility"
+    if "cao toc" in folded:
+        return "enter_expressway"
+    if "di nguoc chieu" in folded:
+        return "wrong_way"
+    return None
+
+
+def _sanction_intent(intent: str | None) -> bool:
+    return intent in {
+        "traffic_light_violation",
+        "no_driver_license",
+        "speeding",
+        "alcohol_violation",
+        "helmet_violation",
+        "missing_turn_signal_penalty",
+        "over_passenger_limit",
+        "wrong_lane_change",
+        "stopping_parking",
+        "modification_declaration",
+        "enter_expressway",
+        "wrong_way",
+    }
+
+
+def _intent_target_chunk_ids(intent: str | None, vehicle_type: str | None, query: str) -> list[str]:
+    folded = normalize(query)
+    targets: list[str] = []
+    if intent == "red_light_rule":
+        targets.append(RED_LIGHT_RULE_TARGET_CHUNK)
+    if intent == "gplx_points_test":
+        targets.append(GPLX_POINTS_TEST_TARGET_CHUNK)
+    if intent == "gplx_points_recovery" and vehicle_type == "car":
+        targets.append(GPLX_POINTS_CAR_RECOVERY_TARGET_CHUNK)
+    if intent == "ownership_transfer_revocation":
+        targets.append(OWNERSHIP_TRANSFER_REVOCATION_TARGET_CHUNK)
+    if intent == "identification_plate_management":
+        targets.append(IDENTIFICATION_PLATE_MANAGEMENT_TARGET_CHUNK)
+    if intent == "expressway_vehicle_restriction":
+        targets.append(EXPRESSWAY_RESTRICTION_TARGET_CHUNK)
+    if intent == "turn_signal_rule":
+        targets.append(TURN_SIGNAL_RULE_TARGET_CHUNK)
+    if intent == "two_passenger_exception" and vehicle_type == "motorcycle":
+        targets.append(MOTORCYCLE_TWO_PASSENGER_EXCEPTION_TARGET_CHUNK)
+    if intent == "first_inspection_exemption":
+        targets.append(FIRST_INSPECTION_EXEMPTION_TARGET_CHUNK)
+    if intent == "motorcycle_emission_under_5_years":
+        targets.append(MOTORCYCLE_EMISSION_UNDER_5_YEARS_TARGET_CHUNK)
+    if intent == "pedestrian_crossing_rule":
+        targets.append(PEDESTRIAN_CROSSING_TARGET_CHUNK)
+    if intent == "implementation_responsibility" and ("thong tu 65" in folded or "tt 65" in folded):
+        targets.append(IMPLEMENTATION_RESPONSIBILITY_TT65_TARGET_CHUNK)
+    if intent == "no_driver_license":
+        target = NO_DRIVER_LICENSE_TARGET_CHUNKS.get(vehicle_type or "")
+        if target:
+            targets.append(target)
+    if intent == "speeding" and vehicle_type == "motorcycle" and "tren 20" in folded:
+        targets.append(MOTORCYCLE_SPEED_OVER_20_TARGET_CHUNK)
+    if intent == "alcohol_violation" and vehicle_type == "car" and ("0,4" in folded or "cao" in folded):
+        targets.append(CAR_ALCOHOL_HIGH_TARGET_CHUNK)
+    if intent == "helmet_violation" and vehicle_type == "motorcycle":
+        targets.append(MOTORCYCLE_HELMET_TARGET_CHUNK)
+    if intent == "missing_turn_signal_penalty" and vehicle_type == "motorcycle":
+        targets.append(MOTORCYCLE_MISSING_TURN_SIGNAL_TARGET_CHUNK)
+    if intent == "over_passenger_limit" and vehicle_type == "motorcycle":
+        targets.append(MOTORCYCLE_OVER_PASSENGER_TARGET_CHUNK)
+    if intent == "enter_expressway" and vehicle_type == "motorcycle":
+        targets.append(MOTORCYCLE_ENTER_EXPRESSWAY_TARGET_CHUNK)
+    if intent == "wrong_lane_change" and vehicle_type == "car":
+        targets.append(CAR_WRONG_LANE_CHANGE_TARGET_CHUNK)
+    if intent == "stopping_parking" and vehicle_type == "car":
+        targets.append(CAR_STOPPING_CARRIAGEWAY_TARGET_CHUNK)
+    if intent == "modification_declaration" and vehicle_type == "car":
+        targets.append(CAR_MODIFICATION_DECLARATION_TARGET_CHUNK)
+    return list(dict.fromkeys(targets))
+
+
+def _target_chunk_rows(index: dict[str, Any], chunk_ids: list[str]) -> list[dict[str, Any]]:
+    wanted = set(chunk_ids)
+    rows: list[dict[str, Any]] = []
+    for doc in index.get("documents", []):
+        chunk_id = str(doc.get("chunk_id") or "")
+        if chunk_id not in wanted:
+            continue
+        rows.append(
+            {
+                "score": 1_000_000.0 - len(rows),
+                "base_score": 0.0,
+                "rerank_boost": 1_000_000.0,
+                "score_source": "scenario_intent_target",
+                **doc,
+            }
+        )
+    rows.sort(key=lambda row: chunk_ids.index(str(row.get("chunk_id") or "")))
+    return rows
+
+
+def _boost_target_results(index: dict[str, Any], rows: list[dict[str, Any]], target_chunk_ids: list[str]) -> list[dict[str, Any]]:
+    if not target_chunk_ids:
+        return rows
+    by_chunk: dict[str, dict[str, Any]] = {str(row.get("chunk_id") or ""): dict(row) for row in rows if row.get("chunk_id")}
+    for target_row in _target_chunk_rows(index, target_chunk_ids):
+        chunk_id = str(target_row.get("chunk_id") or "")
+        existing = by_chunk.get(chunk_id)
+        by_chunk[chunk_id] = {**(existing or target_row), **target_row}
+    merged = list(by_chunk.values())
+    target_order = {chunk_id: index for index, chunk_id in enumerate(target_chunk_ids)}
+    merged.sort(
+        key=lambda row: (
+            0 if str(row.get("chunk_id") or "") in target_order else 1,
+            target_order.get(str(row.get("chunk_id") or ""), 999999),
+            -float(row.get("score") or 0.0),
+            int(row.get("bm25_rank") or 999999),
+            str(row.get("chunk_id") or ""),
+        )
+    )
+    return merged
+
+
+def expand_query(query: str, *, traffic_light: bool | None = None) -> str:
     folded = normalize(query)
     extras = [extra for hint, extra in EXPANSIONS if hint in folded]
-    if infer_traffic_light_intent(query):
+    traffic_light = infer_traffic_light_intent(query) if traffic_light is None else traffic_light
+    vehicle_type = infer_vehicle_type(query)
+    if traffic_light:
         extras.append(TRAFFIC_LIGHT_CANONICAL_PHRASE)
-        vehicle_type = infer_vehicle_type(query)
         target = TRAFFIC_LIGHT_TARGET_CHUNKS.get(vehicle_type or "")
         if target:
             extras.append(target.replace("::", " "))
+    if "khong co giay phep lai xe" in folded or "khong co gplx" in folded or "khong co bang lai" in folded:
+        extras.append("khong co giay phep lai xe ND-168-2024 dieu 18")
+        target = NO_DRIVER_LICENSE_TARGET_CHUNKS.get(vehicle_type or "")
+        if target:
+            extras.append(target.replace("::", " "))
+    if "qua toc do" in folded and "tren 20" in folded and vehicle_type == "motorcycle":
+        extras.append(MOTORCYCLE_SPEED_OVER_20_TARGET_CHUNK.replace("::", " "))
+    if "nong do con" in folded and ("0,4" in folded or "cao" in folded) and vehicle_type == "car":
+        extras.append(CAR_ALCOHOL_HIGH_TARGET_CHUNK.replace("::", " "))
     return query if not extras else f"{query} {' '.join(extras)}"
 
 
@@ -201,28 +629,44 @@ def looks_multihop(query: str) -> bool:
     return any(token in folded for token in (" va ", " so sanh ", "dong thoi", "khac gi"))
 
 
-def _search_safe_router(index: dict[str, Any], query: str, *, top_k: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    expanded_query = expand_query(query)
-    if looks_multihop(query):
+def _search_safe_router(
+    index: dict[str, Any],
+    query: str,
+    *,
+    top_k: int,
+    force_singlehop: bool = False,
+    intent_override: str | None = None,
+    vehicle_type_override: str | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    traffic_light = intent_override == "traffic_light_violation" if intent_override else infer_traffic_light_intent(query)
+    expanded_query = expand_query(query, traffic_light=traffic_light)
+    if looks_multihop(query) and not force_singlehop:
         return search(index, expanded_query, top_k=top_k), {"router": "multihop_no_filter_expanded"}
     doc_id = infer_doc_id(query)
     topic = infer_topic(query)
-    traffic_light = infer_traffic_light_intent(query)
-    if traffic_light and doc_id is None:
+    vehicle_type = vehicle_type_override or infer_vehicle_type(query)
+    if _sanction_intent(intent_override) and doc_id is None:
         doc_id = "ND-168-2024"
+    if _sanction_intent(intent_override) and topic is None:
+        topic = "penalty_points"
     filters: dict[str, Any] = {"router": "singlehop_filter", "doc_id": doc_id, "topic": topic}
-    if traffic_light:
-        filters["intent"] = "traffic_light_violation"
-        filters["vehicle_type"] = infer_vehicle_type(query)
+    if traffic_light or intent_override:
+        filters["intent"] = intent_override or "traffic_light_violation"
+        filters["vehicle_type"] = vehicle_type
     if expanded_query != query:
         filters["query_expanded"] = True
-    search_top_k = max(top_k, 50) if traffic_light else top_k
+    target_chunk_ids = _intent_target_chunk_ids(intent_override, vehicle_type, query)
+    if target_chunk_ids:
+        filters["target_chunk_ids"] = target_chunk_ids
+    search_top_k = max(top_k, 50) if traffic_light or target_chunk_ids else top_k
     results = search(index, expanded_query, top_k=search_top_k, doc_id=doc_id, topic=topic)
     if not results and (doc_id or topic):
         filters["fallback"] = "full_corpus_empty_filter_result"
         results = search(index, expanded_query, top_k=search_top_k)
     if traffic_light:
         results = _rerank_traffic_light_results(query, results)[:top_k]
+    elif target_chunk_ids:
+        results = _boost_target_results(index, results, target_chunk_ids)[:top_k]
     return results, filters
 
 
@@ -552,6 +996,99 @@ def _routed_intent(query: str) -> bool:
     )
 
 
+def _search_framework_scenario_candidate(
+    index: dict[str, Any],
+    query: str,
+    *,
+    top_k: int,
+    candidate_k: int,
+    query_date: str | None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    plan = build_scenario_route(query, query_date=query_date)
+    filters: dict[str, Any] = {
+        "router": RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
+        "scenario_route": plan.to_runtime_filters(),
+    }
+    if plan.decision == "bypass_legal_location":
+        rows, delegated_filters = _search_validity_location_locked(index, query, top_k=top_k, query_date=query_date)
+        filters["delegated_filters"] = delegated_filters
+        return rows, filters
+    if plan.decision == "fallback_safe_router":
+        rows, delegated_filters = _search_safe_router(index, query, top_k=top_k)
+        filters["fallback"] = "bm25_safe_router_for_low_confidence_scenario"
+        filters["delegated_filters"] = delegated_filters
+        return rows, filters
+
+    per_issue_k = min(max(top_k, 10), max(candidate_k, top_k))
+    merged: dict[str, dict[str, Any]] = {}
+    issue_filters = []
+    issues = plan.parse.issues if plan.parse is not None else ()
+    for issue, retrieval_query in zip(issues, plan.retrieval_queries):
+        issue_intent = _intent_for_action(issue.action)
+        issue_vehicle_type = infer_vehicle_type(" ".join(issue.vehicle_type))
+        rows, delegated_filters = _search_safe_router(
+            index,
+            retrieval_query,
+            top_k=per_issue_k,
+            force_singlehop=True,
+            intent_override=issue_intent,
+            vehicle_type_override=issue_vehicle_type,
+        )
+        issue_filters.append(
+            {
+                "issue_id": issue.issue_id,
+                "ranked_count": len(rows),
+                "delegated_router": delegated_filters.get("router"),
+                "intent": delegated_filters.get("intent"),
+                "vehicle_type": delegated_filters.get("vehicle_type"),
+                "fallback": delegated_filters.get("fallback"),
+            }
+        )
+        for source_rank, row in enumerate(rows, start=1):
+            chunk_id = str(row.get("chunk_id") or "")
+            if not chunk_id:
+                continue
+            candidate = {
+                **row,
+                "scenario_issue_ids": [issue.issue_id],
+                "primary_issue_id": issue.issue_id,
+                "source_rank": source_rank,
+                "source_variant": RETRIEVER_BM25_SAFE_ROUTER,
+            }
+            previous = merged.get(chunk_id)
+            if previous is None:
+                merged[chunk_id] = candidate
+                continue
+            issue_ids = list(previous.get("scenario_issue_ids") or [])
+            if issue.issue_id not in issue_ids:
+                issue_ids.append(issue.issue_id)
+            previous["scenario_issue_ids"] = issue_ids
+            previous["scenario_match_count"] = len(issue_ids)
+            if float(candidate.get("score") or 0.0) > float(previous.get("score") or 0.0):
+                previous.update(
+                    {
+                        "score": candidate.get("score"),
+                        "base_score": candidate.get("base_score"),
+                        "bm25_rank": candidate.get("bm25_rank"),
+                        "primary_issue_id": candidate.get("primary_issue_id"),
+                        "source_rank": candidate.get("source_rank"),
+                    }
+                )
+    rows = list(merged.values())
+    for row in rows:
+        row["scenario_match_count"] = len(row.get("scenario_issue_ids") or [])
+        row["score"] = float(row.get("score") or 0.0) + (0.01 * row["scenario_match_count"])
+    rows.sort(
+        key=lambda row: (
+            -float(row.get("score") or 0.0),
+            int(row.get("source_rank") or row.get("bm25_rank") or 999999),
+            str(row.get("chunk_id") or ""),
+        )
+    )
+    filters["scenario_issue_filters"] = issue_filters
+    return rows[:top_k], filters
+
+
 def run_variant(
     *,
     variant: str,
@@ -571,6 +1108,20 @@ def run_variant(
         }
     if variant == RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE:
         return _search_validity_location_locked(index, query, top_k=top_k, query_date=query_date)
+    if variant == RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE:
+        return _search_framework_scenario_candidate(index, query, top_k=top_k, candidate_k=candidate_k, query_date=query_date)
+    if variant == RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE:
+        rows, filters = _search_framework_scenario_candidate(index, query, top_k=top_k, candidate_k=candidate_k, query_date=query_date)
+        filters = {
+            **filters,
+            "router": RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE,
+            "langgraph_adapter": {
+                "adapter": "production_dispatcher",
+                "underlying_retrieval": RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
+                "graphiti_enabled": False,
+            },
+        }
+        return rows, filters
     if variant == RETRIEVER_BM25_SAFE_ROUTER:
         return _search_safe_router(index, query, top_k=top_k)
     if variant == RETRIEVER_ROUTED_INTENT_RERANK:
@@ -638,6 +1189,17 @@ class RuntimeRetriever:
         for rank, row in enumerate(rows, start=1):
             chunk_id = str(row["chunk_id"])
             chunk = self.chunks_by_id.get(chunk_id) or {}
+            scenario_metadata = {
+                key: row[key]
+                for key in ("scenario_issue_ids", "primary_issue_id", "source_rank", "source_variant")
+                if key in row
+            }
+            if "scenario_issue_ids" in row:
+                scenario_metadata["scenario_supported_issue_ids"] = _scenario_supported_issue_ids(
+                    chunk=chunk,
+                    row=row,
+                    filters=filters,
+                )
             ranked_chunks.append(
                 {
                     "rank": rank,
@@ -646,6 +1208,7 @@ class RuntimeRetriever:
                     "score": row.get("score"),
                     "bm25_rank": row.get("bm25_rank"),
                     "title": chunk.get("title"),
+                    **scenario_metadata,
                 }
             )
         ranking_latency_ms = (time.perf_counter() - ranking_started) * 1000

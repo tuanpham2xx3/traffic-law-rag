@@ -1,0 +1,64 @@
+cases:
+  - id: rf1_real_scenario_motorcycle_red_light
+    split: dev
+    question: "Toi di xe may vuot den do thi bi phat bao nhieu? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: true
+    domain: penalty_points
+    reasoning_type: single_hop
+    required_facts:
+      - text: "Nguoi dieu khien xe may khong chap hanh hieu lenh cua den tin hieu giao thong bi phat tien tu 4.000.000 den 6.000.000 dong."
+        supported_by:
+          - "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+    expected_citations:
+      - "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+
+  - id: rf1_real_scenario_no_helmet_driver_passenger
+    split: dev
+    question: "Toi di xe may khong doi mu bao hiem va cho ban ngoi sau cung khong doi mu thi bi phat the nao? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: true
+    domain: penalty_points
+    reasoning_type: multi_hop
+    required_facts:
+      - text: "Nguoi dieu khien xe may khong doi mu bao hiem bi phat tien tu 400.000 den 600.000 dong."
+        supported_by:
+          - "ND-168-2024::dieu_7::khoan_2::diem_h::0142"
+      - text: "Cho nguoi ngoi tren xe khong doi mu bao hiem cung nam trong cung muc phat, tru mot so truong hop ngoai le."
+        supported_by:
+          - "ND-168-2024::dieu_7::khoan_2::diem_h::0142"
+    expected_citations:
+      - "ND-168-2024::dieu_7::khoan_2::diem_h::0142"
+
+  - id: rf1_real_bypass_nd168_d32_k2_b
+    split: dev
+    question: "diem b khoan 2 Dieu 32 Nghi dinh 168 quy dinh gi? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: true
+    domain: penalty_points
+    reasoning_type: single_hop
+    required_facts:
+      - text: "Diem b khoan 2 Dieu 32 phat chu xe khong lam thu tuc khai bao voi co quan dang ky xe truoc khi cai tao xe."
+        supported_by:
+          - "ND-168-2024::dieu_32::khoan_2::diem_b::0583"
+    expected_citations:
+      - "ND-168-2024::dieu_32::khoan_2::diem_b::0583"
+
+  - id: rf1_real_validity_nd168_2026_exceptions
+    split: dev
+    question: "Nhung quy dinh nao cua Nghi dinh 168 co hieu luc tu ngay 01 thang 01 nam 2026? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: true
+    domain: validity_effective_date
+    reasoning_type: temporal
+    required_facts:
+      - text: "Khoan 2 Dieu 53 neu mot so quy dinh cua Nghi dinh 168 co hieu luc tu ngay 01 thang 01 nam 2026."
+        supported_by:
+          - "ND-168-2024::dieu_53::khoan_2::0982"
+    expected_citations:
+      - "ND-168-2024::dieu_53::khoan_2::0982"
+
+  - id: rf1_real_fallback_missing_vehicle_signal
+    split: dev
+    question: "Khong bat xi nhan khi re thi bi phat khong? RF1_RAW_QUERY_SHOULD_NOT_LEAK"
+    answerable: false
+    domain: penalty_points
+    reasoning_type: refusal
+    required_facts: []
+    expected_citations: []
