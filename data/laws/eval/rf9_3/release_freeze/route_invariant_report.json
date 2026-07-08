@@ -1,0 +1,16 @@
+{
+  "campaign": "RF9.3",
+  "checks": {
+    "exact_validity_route_unchanged": true,
+    "graphiti_not_production_retriever": true,
+    "graphiti_not_source_of_truth": true,
+    "graphiti_sidecar_read_only": true,
+    "natural_scenario_route_preserved": true,
+    "no_raw_chunk_persistence": true,
+    "no_raw_query_persistence": true,
+    "online_writes_disabled": true,
+    "rf9_1_baseline_preserved": true,
+    "safe_rollback_route_unchanged": true
+  },
+  "route_invariants_pass": true
+}

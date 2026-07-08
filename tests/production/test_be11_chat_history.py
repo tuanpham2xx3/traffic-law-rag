@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import time
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 import jwt
@@ -20,6 +21,10 @@ from traffic_rag.storage.sqlite import SQLiteStore
 USER_A = str(uuid.uuid4())
 USER_B = str(uuid.uuid4())
 JWT_SECRET = "test-user-jwt-secret-that-is-long-enough"
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
 
 
 class FakeRetriever:
@@ -53,8 +58,8 @@ class FakeHistory:
                 "conversation_id": conversation_id,
                 "user_id": user_id,
                 "title": message.title,
-                "created_at": "2026-06-30T00:00:00+00:00",
-                "updated_at": "2026-06-30T00:00:00+00:00",
+                "created_at": now_iso(),
+                "updated_at": now_iso(),
             }
         elif self.conversations.get(conversation_id, {}).get("user_id") != user_id:
             raise ValueError("conversation not found")
@@ -81,7 +86,7 @@ class FakeHistory:
             "source_verdict": None,
             "citation_ids": [],
             "sequence_number": sequence_number,
-            "created_at": "2026-06-30T00:00:00+00:00",
+            "created_at": now_iso(),
             "user_id": user_id,
         }
         self.messages.append(row)
@@ -109,7 +114,7 @@ class FakeHistory:
         row = {
             **values,
             "sequence_number": sequence_number,
-            "created_at": "2026-06-30T00:00:01+00:00",
+            "created_at": now_iso(),
             "user_id": values["user_id"],
         }
         self.messages.append(row)
@@ -330,7 +335,7 @@ def test_cross_device_history_and_cross_user_denial(tmp_path: Path) -> None:
                 "x-csrf-token": csrf,
                 "authorization": f"Bearer {token(USER_A)}",
             },
-            json={"idempotency_key": "first", "message": "hello"},
+            json={"idempotency_key": "first", "message": "first question"},
         )
         assert asked.status_code == 202
         conversation_id = asked.json()["conversation_id"]
@@ -359,8 +364,47 @@ def test_cross_device_history_and_cross_user_denial(tmp_path: Path) -> None:
     assert listed.status_code == 200
     assert listed.json()["conversations"][0]["conversation_id"] == conversation_id
     assert messages.status_code == 200
-    assert [row["content"] for row in messages.json()["messages"]] == ["hello", "verified"]
+    assert [row["content"] for row in messages.json()["messages"]] == ["first question", "verified"]
     assert denied.status_code == 404
+
+
+def test_authenticated_user_can_delete_history_without_turnstile_session(tmp_path: Path) -> None:
+    history = FakeHistory()
+    app = build_app(tmp_path, history)
+    with TestClient(app, base_url=f"https://{API_HOST}") as first:
+        asked = first.post(
+            "/v1/ask",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+            json={"idempotency_key": "delete-with-bearer", "message": "first question"},
+        )
+        assert asked.status_code == 202
+        conversation_id = asked.json()["conversation_id"]
+        _wait_completed(first, asked.json()["request_id"])
+
+    with TestClient(app, base_url=f"https://{API_HOST}") as second:
+        missing_origin = second.delete(
+            f"/v1/conversations/{conversation_id}",
+            headers={"authorization": f"Bearer {token(USER_A)}"},
+        )
+        deleted = second.delete(
+            f"/v1/conversations/{conversation_id}",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+        )
+        listed = second.get(
+            "/v1/conversations",
+            headers={"authorization": f"Bearer {token(USER_A)}"},
+        )
+
+    assert missing_origin.status_code == 403
+    assert deleted.status_code == 204
+    assert listed.status_code == 200
+    assert listed.json()["conversations"] == []
 
 
 def test_history_mode_rejects_client_supplied_context(tmp_path: Path) -> None:
@@ -384,6 +428,165 @@ def test_history_mode_rejects_client_supplied_context(tmp_path: Path) -> None:
 
     assert response.status_code == 422
     assert response.json()["detail"] == "client context disabled"
+
+
+def test_authenticated_ask_does_not_require_turnstile_session(tmp_path: Path) -> None:
+    history = FakeHistory()
+    app = build_app(tmp_path, history)
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        response = client.post(
+            "/v1/ask",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+            json={"idempotency_key": "auth-no-turnstile", "message": "hello"},
+        )
+        assert response.status_code == 202
+        assert "__Host-traffic_rag_session" in response.headers.get("set-cookie", "")
+        status = _wait_completed(client, response.json()["request_id"])
+
+    assert status["status"] == "completed"
+    assert history.messages[0]["content_ciphertext"]
+
+
+def test_greeting_smalltalk_completes_without_provider_or_citations(tmp_path: Path) -> None:
+    history = FakeHistory()
+    app = build_app(tmp_path, history)
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        response = client.post(
+            "/v1/ask",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+            json={
+                "idempotency_key": "smalltalk-hi",
+                "message": "xin chào",
+                "client_tags": ["motorbike", "driver_points"],
+            },
+        )
+        assert response.status_code == 202
+        status = _wait_completed(client, response.json()["request_id"])
+        conversation_id = response.json()["conversation_id"]
+        messages = client.get(
+            f"/v1/conversations/{conversation_id}/messages",
+            headers={"authorization": f"Bearer {token(USER_A)}"},
+        )
+
+    assert status["status"] == "completed"
+    result = status["result"]
+    assert result["ok"] is True
+    assert result["citations"] == []
+    assert result["source_verdict"] == "not_required"
+    assert result["meta"]["applied_tags"] == ["motorbike", "driver_points"]
+    assert result["meta"]["intake"]["route"] == "smalltalk"
+    assert "Bạn muốn hỏi nhóm nào trước" in result["answer"]
+    assert app.state.test_provider.calls == []
+    assert messages.status_code == 200
+    assert [row["role"] for row in messages.json()["messages"]] == ["user", "assistant"]
+    assert "trợ lý hỏi đáp" in messages.json()["messages"][1]["content"]
+
+
+def test_payment_procedure_guidance_completes_without_provider_refusal(tmp_path: Path) -> None:
+    history = FakeHistory()
+    app = build_app(tmp_path, history)
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        response = client.post(
+            "/v1/ask",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+            json={
+                "idempotency_key": "payment-where",
+                "message": "nộp phạt ở đâu?",
+                "client_tags": ["payment", "motorbike"],
+            },
+        )
+        assert response.status_code == 202
+        status = _wait_completed(client, response.json()["request_id"])
+
+    assert status["status"] == "completed"
+    result = status["result"]
+    assert result["ok"] is True
+    assert result["source_verdict"] == "not_required"
+    assert result["meta"]["intake"]["route"] == "procedure_guidance"
+    assert result["meta"]["applied_tags"] == ["payment", "motorbike"]
+    assert "biên bản" in result["answer"]
+    assert app.state.test_provider.calls == []
+
+
+def test_client_tags_are_allowlisted(tmp_path: Path) -> None:
+    history = FakeHistory()
+    app = build_app(tmp_path, history)
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        response = client.post(
+            "/v1/ask",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+            json={
+                "idempotency_key": "bad-tags",
+                "message": "first question",
+                "client_tags": ["motorbike", "drop_table"],
+            },
+        )
+
+    assert response.status_code == 422
+    assert response.json()["detail"] == "invalid client tags"
+
+
+def test_payment_procedure_guidance_completes_without_hard_refusal(tmp_path: Path) -> None:
+    history = FakeHistory()
+    app = build_app(tmp_path, history)
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        response = client.post(
+            "/v1/ask",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+            json={
+                "idempotency_key": "payment-where",
+                "message": "nộp phạt ở đâu?",
+                "client_tags": ["payment", "car"],
+            },
+        )
+        assert response.status_code == 202
+        status = _wait_completed(client, response.json()["request_id"])
+
+    result = status["result"]
+    assert status["status"] == "completed"
+    assert result["source_verdict"] == "not_required"
+    assert result["meta"]["intake"]["route"] == "procedure_guidance"
+    assert "Cổng Dịch vụ công" in result["answer"]
+    assert app.state.test_provider.calls == []
+
+
+def test_client_tags_enrich_rag_query_and_dedupe(tmp_path: Path) -> None:
+    history = FakeHistory()
+    app = build_app(tmp_path, history)
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        response = client.post(
+            "/v1/ask",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+            json={
+                "idempotency_key": "tagged-rag",
+                "message": "vượt đèn đỏ bị sao?",
+                "client_tags": ["motorbike", "red-light", "motorbike"],
+            },
+        )
+        assert response.status_code == 202
+        _wait_completed(client, response.json()["request_id"])
+
+    assert app.state.test_provider.calls
+    prompt = app.state.test_provider.calls[-1]["prompt"]
+    assert "Ngữ cảnh người dùng đã chọn: xe máy, đèn đỏ." in prompt
 
 
 def test_followup_prompt_uses_server_loaded_history_context(tmp_path: Path) -> None:

@@ -5,7 +5,9 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import sys
 import time
+import unicodedata
 import uuid
 from contextlib import asynccontextmanager, suppress
 from datetime import datetime, timedelta, timezone
@@ -46,7 +48,7 @@ from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
 from traffic_rag.runtime.gemini import GeminiRuntimeError
 from traffic_rag.runtime.live_canary_capture import record_live_canary_router_access
-from traffic_rag.integrations.supabase import SupabaseRestClient
+from traffic_rag.integrations.supabase import SupabaseError, SupabaseRestClient
 from traffic_rag.intake import (
     ClarificationDecision,
     ClarificationDecisionType,
@@ -56,6 +58,7 @@ from traffic_rag.intake import (
     evaluate_clarification,
     load_intent_catalog,
 )
+from traffic_rag.intake.policy_agent import IntakeAgent, build_intake_agent
 from traffic_rag.repositories.analytics import (
     AnalyticsRepository,
     FeedbackAlreadySubmitted,
@@ -106,12 +109,214 @@ FEEDBACK_CATEGORIES = {
     "helpful",
 }
 
+CLIENT_TAG_ALLOWLIST = {
+    "motorbike",
+    "car",
+    "truck",
+    "driver_points",
+    "fine",
+    "payment",
+    "vehicle_docs",
+    "inspection",
+    "alcohol",
+    "speeding",
+    "red_light",
+    "helmet",
+    "license",
+    "registration",
+}
+CLIENT_TAG_LABELS = {
+    "motorbike": "xe máy",
+    "car": "ô tô",
+    "truck": "xe tải",
+    "driver_points": "điểm giấy phép lái xe",
+    "fine": "mức phạt",
+    "payment": "nộp phạt",
+    "vehicle_docs": "giấy tờ xe",
+    "inspection": "đăng kiểm",
+    "alcohol": "nồng độ cồn",
+    "speeding": "tốc độ",
+    "red_light": "đèn đỏ",
+    "helmet": "mũ bảo hiểm",
+    "license": "giấy phép lái xe",
+    "registration": "đăng ký xe",
+}
+MAX_CLIENT_TAGS = 8
+MAX_CLIENT_TAG_LENGTH = 40
+SMALLTALK_GREETING_NORMALIZED = {
+    "xin chao",
+    "chao",
+    "chao ban",
+    "alo",
+}
+LEGAL_SIGNAL_NORMALIZED = (
+    "phat",
+    "xu phat",
+    "muc phat",
+    "nop phat",
+    "tru diem",
+    "diem lai xe",
+    "gplx",
+    "bang lai",
+    "toc do",
+    "nong do con",
+    "den do",
+    "mu bao hiem",
+    "dang kiem",
+    "giay to",
+    "quy dinh",
+    "nghi dinh",
+    "dieu ",
+    "khoan ",
+)
+PAYMENT_PROCEDURE_SIGNALS = (
+    "nop phat",
+    "dong phat",
+    "tra phat",
+    "nop tien phat",
+    "dong tien phat",
+)
+
 
 def _safe_int(value: Any) -> int:
     try:
         return max(0, int(value or 0))
     except (TypeError, ValueError):
         return 0
+
+
+def _normalize_plain_text(value: str) -> str:
+    decomposed = unicodedata.normalize("NFD", str(value or "").casefold())
+    stripped = "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
+    return " ".join(stripped.replace("đ", "d").split())
+
+
+def _validate_client_tags(payload: dict[str, Any]) -> list[str]:
+    raw = payload.get("client_tags")
+    if raw in (None, ""):
+        return []
+    if not isinstance(raw, list) or len(raw) > MAX_CLIENT_TAGS:
+        raise _safe_http_error(422, "invalid client tags")
+    tags: list[str] = []
+    seen: set[str] = set()
+    for item in raw:
+        if not isinstance(item, str):
+            raise _safe_http_error(422, "invalid client tags")
+        tag = item.strip().casefold().replace("-", "_")
+        if not tag or len(tag) > MAX_CLIENT_TAG_LENGTH or tag not in CLIENT_TAG_ALLOWLIST:
+            raise _safe_http_error(422, "invalid client tags")
+        if tag not in seen:
+            tags.append(tag)
+            seen.add(tag)
+    return tags
+
+
+def _is_deterministic_smalltalk(message: str) -> bool:
+    normalized = _normalize_plain_text(message)
+    if normalized not in SMALLTALK_GREETING_NORMALIZED:
+        return False
+    return not any(signal in normalized for signal in LEGAL_SIGNAL_NORMALIZED)
+
+
+def _smalltalk_answer(*, applied_tags: list[str]) -> str:
+    tag_note = ""
+    if applied_tags:
+        labels = ", ".join(_client_tag_label(tag) for tag in applied_tags[:MAX_CLIENT_TAGS])
+        tag_note = f"\n\nMình đang ghi nhận ngữ cảnh bạn chọn: {labels}."
+    return (
+        "Chào bạn, mình là trợ lý hỏi đáp về giao thông đường bộ Việt Nam. "
+        "Bạn có thể hỏi về mức phạt, điểm giấy phép lái xe, xe máy, ô tô, nộp phạt, "
+        "giấy tờ xe, đăng kiểm, nồng độ cồn, tốc độ hoặc đèn tín hiệu."
+        f"{tag_note}\n\nBạn muốn hỏi nhóm nào trước?"
+    )
+
+
+def _is_payment_procedure_question(message: str, *, applied_tags: list[str]) -> bool:
+    normalized = _normalize_plain_text(message)
+    if "payment" in applied_tags and any(token in normalized for token in ("o dau", "nhu the nao", "cach", "huong dan", "lam sao")):
+        return True
+    return any(signal in normalized for signal in PAYMENT_PROCEDURE_SIGNALS)
+
+
+def _procedure_payment_answer(*, applied_tags: list[str]) -> str:
+    tag_note = ""
+    if applied_tags:
+        labels = ", ".join(_client_tag_label(tag) for tag in applied_tags[:MAX_CLIENT_TAGS])
+        tag_note = f"\n\nNgữ cảnh đang áp dụng: {labels}."
+    return (
+        "Với câu hỏi nộp phạt, bạn nên xem đúng thông tin trên biên bản hoặc quyết định xử phạt trước. "
+        "Thông thường người vi phạm có thể nộp theo một trong các kênh được ghi trong hồ sơ xử phạt: "
+        "Cổng Dịch vụ công, ngân hàng/kho bạc hoặc đơn vị được cơ quan xử phạt hướng dẫn.\n\n"
+        "Nếu bạn muốn mình chỉ đúng hơn, gửi thêm: bạn bị lập biên bản trực tiếp hay phạt nguội, "
+        "loại xe, tỉnh/thành và trên giấy tờ đang ghi cơ quan nào xử lý. "
+        "Mình sẽ hướng dẫn tiếp theo ngữ cảnh đó."
+        f"{tag_note}"
+    )
+
+
+def _client_tag_label(tag: str) -> str:
+    return CLIENT_TAG_LABELS.get(tag, tag)
+
+
+def _message_with_client_tags(message: str, tags: list[str]) -> str:
+    if not tags:
+        return message
+    labels = ", ".join(_client_tag_label(tag) for tag in tags[:MAX_CLIENT_TAGS])
+    return f"Ngữ cảnh người dùng đã chọn: {labels}.\n\nCâu hỏi: {message}"
+
+
+def _direct_intake_result(
+    *,
+    request_id: str,
+    answer: str,
+    applied_tags: list[str],
+    route: str,
+    reason_code: str,
+    task_role: str,
+    policy: str = "allow",
+    intake_provider: str = "local_rule",
+    gemini_meta: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    provider_meta = dict(gemini_meta or {})
+    return {
+        "ok": True,
+        "request_id": request_id,
+        "status": "completed",
+        "stage": "completed",
+        "answer": answer,
+        "citations": [],
+        "source_verdict": "not_required",
+        "safe_trace_id": sha256_text(f"{request_id}:{route}")[:24],
+        "meta": {
+            "cache_hit": False,
+            "applied_tags": list(applied_tags),
+            "intake": {
+                "route": route,
+                "policy": policy,
+                "reason_code": reason_code,
+                "provider": intake_provider,
+            },
+            "gemini": {
+                "model_id": provider_meta.get("model_id"),
+                "config_version": provider_meta.get("config_version"),
+                "provider_error_class": provider_meta.get("provider_error_class"),
+                "key_rotation_count": provider_meta.get("key_rotation_count", 0),
+                "provider_attempts": provider_meta.get("provider_attempts", 0),
+                "task_role": task_role,
+                "cache_hit": False,
+                "latency_ms": provider_meta.get("latency_ms", 0),
+                "latency_ms_by_stage": provider_meta.get("latency_ms_by_stage", {}),
+                "usage": provider_meta.get("usage") or {
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "thought_tokens": 0,
+                    "total_tokens": 0,
+                    "cached_tokens": 0,
+                },
+            },
+        },
+        "error": None,
+    }
 
 
 def _backup_monitoring_payload(config: ProductionConfig) -> dict[str, Any]:
@@ -205,6 +410,7 @@ def _missing_slots_for_decision(
     if intent_config is None:
         return ()
     return tuple(slot for slot in intent_config.slot_order if slot in intent_config.required_slots and slot not in slots)
+
 
 def _clarification_slots_for_storage(
     *,
@@ -590,6 +796,7 @@ class ProductionState:
         content_cipher: ContentCipher | None = None,
         clarification_catalog: IntentCatalog | None = None,
         commercial_catalog: CommercialCatalog | None = None,
+        intake_agent: IntakeAgent | None = None,
     ) -> None:
         self.config = config
         self.store = store
@@ -606,6 +813,7 @@ class ProductionState:
         self.content_cipher = content_cipher
         self.clarification_catalog = clarification_catalog
         self.commercial_catalog = commercial_catalog or load_commercial_catalog(config.commercial_catalog_path)
+        self.intake_agent = intake_agent
         self.citation_resolver = CitationResolver(
             config.corpus_dir,
             supported_versions=config.supported_corpus_schema_versions,
@@ -996,7 +1204,10 @@ class ProductionState:
                                 self.runtime.answer,
                                 {
                                     "request_id": item.request_id,
-                                    "message": item.payload["message"],
+                                    "message": _message_with_client_tags(
+                                        str(item.payload["message"]),
+                                        list(item.payload.get("client_tags") or []),
+                                    ),
                                     "context": item.payload.get("context") or [],
                                 },
                             )
@@ -1161,6 +1372,7 @@ def create_app(
     content_cipher: ContentCipher | None = None,
     clarification_catalog: IntentCatalog | None = None,
     commercial_catalog: CommercialCatalog | None = None,
+    intake_agent: IntakeAgent | None = None,
 ) -> FastAPI:
     config = (config or load_production_config()).validate()
     store = store or SQLiteStore(config.sqlite_path)
@@ -1208,6 +1420,13 @@ def create_app(
         )
     if config.clarification_enabled and clarification_catalog is None:
         clarification_catalog = load_intent_catalog(config.clarification_catalog_path)
+    if intake_agent is None and os.environ.get("TRAFFIC_RAG_GEMMA_INTAKE_ENABLED", "").casefold() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }:
+        intake_agent = build_intake_agent()
     state = ProductionState(
         config=config,
         store=store,
@@ -1240,6 +1459,7 @@ def create_app(
         content_cipher=content_cipher,
         clarification_catalog=clarification_catalog,
         commercial_catalog=commercial_catalog,
+        intake_agent=intake_agent,
     )
 
     @asynccontextmanager
@@ -1360,6 +1580,12 @@ def create_app(
         except AuthError:
             raise _safe_http_error(403, "forbidden")
         return session
+
+    def _require_user_state_change_origin(*, origin: str | None) -> None:
+        try:
+            require_exact_origin(config, origin)
+        except AuthError:
+            raise _safe_http_error(403, "forbidden")
 
     def _canonical_request_id(value: str) -> str:
         try:
@@ -1683,6 +1909,7 @@ def create_app(
     @app.post("/v1/ask")
     async def ask_endpoint(
         request: Request,
+        response: Response,
         origin: str | None = Header(default=None),
         authorization: str | None = Header(default=None),
         x_csrf_token: str | None = Header(default=None),
@@ -1690,10 +1917,12 @@ def create_app(
     ):
         _require_api(request)
         payload = await request.json()
+        principal: SupabasePrincipal | None = None
+        session: dict[str, Any]
         issued_session_cookie: str | None = None
 
         def _with_issued_session_cookie(api_response: JSONResponse) -> JSONResponse:
-            if issued_session_cookie:
+            if issued_session_cookie is not None:
                 api_response.set_cookie(
                     config.session_cookie_name,
                     issued_session_cookie,
@@ -1705,19 +1934,13 @@ def create_app(
                 )
             return api_response
 
-        def _ask_json_response(*args: Any, **kwargs: Any) -> JSONResponse:
-            return _with_issued_session_cookie(JSONResponse(*args, **kwargs))
-
-        principal: SupabasePrincipal | None = None
         if config.history_enabled:
             if state.user_auth is None or state.chat_history is None or state.content_cipher is None:
                 raise _safe_http_error(503, "history unavailable")
             try:
                 principal = await state.user_auth.verify(authorization)
             except AuthError:
-                principal = await _verify_user_principal_with_supabase(authorization)
-                if principal is None:
-                    raise _safe_http_error(401, "authentication required")
+                raise _safe_http_error(401, "authentication required")
             try:
                 require_exact_origin(config, origin)
             except AuthError:
@@ -1744,6 +1967,7 @@ def create_app(
                 cookie_value=session_cookie,
             )
         message = str(payload.get("message") or payload.get("query") or "")
+        client_tags = _validate_client_tags(payload)
         raw_context = payload.get("context") or []
         if not message.strip():
             raise _safe_http_error(400, "message required")
@@ -1783,7 +2007,7 @@ def create_app(
                 detail = "queue full" if error_class == "queue_full" else "rate limited"
                 raise _safe_http_error(429, detail, retry_after=retry_after)
             if existing and existing["status"] == "clarification_pending":
-                return _ask_json_response(existing.get("result") or {}, status_code=200)
+                return _with_issued_session_cookie(JSONResponse(existing.get("result") or {}, status_code=200))
             snapshot = _request_snapshot(existing, include_result=False) if existing else {
                 "request_id": request_id,
                 "status": "accepted",
@@ -1793,7 +2017,7 @@ def create_app(
                     "estimated_wait_seconds": None,
                 },
             }
-            return _ask_json_response(
+            return _with_issued_session_cookie(JSONResponse(
                 {
                     **snapshot,
                     "request_id": request_id,
@@ -1801,7 +2025,7 @@ def create_app(
                     "conversation_id": payload.get("conversation_id"),
                 },
                 status_code=202,
-            )
+            ))
         conversation_id: str | None = None
         active_clarification_to_complete: str | None = None
         if principal is not None and state.chat_history is not None and state.content_cipher is not None:
@@ -1873,7 +2097,7 @@ def create_app(
                         to_status="cancelled",
                         error_class="duplicate_user_idempotency",
                     )
-                    return _ask_json_response(
+                    return _with_issued_session_cookie(JSONResponse(
                         {
                             "request_id": claimed_request_id,
                             "event_url": f"/v1/requests/{claimed_request_id}/events",
@@ -1886,7 +2110,7 @@ def create_app(
                             },
                         },
                         status_code=202,
-                    )
+                    ))
                 message_id = str(product_claim.get("message_id") or message_id)
                 if (
                     config.clarification_enabled
@@ -1914,7 +2138,7 @@ def create_app(
                             result=result,
                             error_class="clarification_cancelled",
                         )
-                        return _ask_json_response(result, status_code=200)
+                        return _with_issued_session_cookie(JSONResponse(result, status_code=200))
                     active_record = await state.clarification_repository.get_active_pending(
                         user_id=principal.user_id,
                         conversation_id=conversation_id,
@@ -1963,7 +2187,7 @@ def create_app(
                                 result=result,
                                 error_class="clarification_cancelled",
                             )
-                            return _ask_json_response(result, status_code=200)
+                            return _with_issued_session_cookie(JSONResponse(result, status_code=200))
                         if decision.type == ClarificationDecisionType.READY:
                             pending_breaker_open, pending_breaker_retry = state.store.provider_breaker_status()
                             if pending_breaker_open:
@@ -2022,7 +2246,7 @@ def create_app(
                                 to_status="clarification_pending",
                                 result=payload_result,
                             )
-                            return _ask_json_response(payload_result, status_code=200)
+                            return _with_issued_session_cookie(JSONResponse(payload_result, status_code=200))
                         message = decision.resolved_query or message
                         active_clarification_to_complete = active_record.clarification_id
                         state.clarification_counters["intake_state_resolved"] += 1
@@ -2076,7 +2300,7 @@ def create_app(
                                 to_status="clarification_pending",
                                 result=payload_result,
                             )
-                            return _ask_json_response(payload_result, status_code=200)
+                            return _with_issued_session_cookie(JSONResponse(payload_result, status_code=200))
                         if decision.type == ClarificationDecisionType.READY and decision.resolved_query:
                             message = decision.resolved_query
                             state.clarification_counters["intake_rule_resolved"] += 1
@@ -2084,7 +2308,32 @@ def create_app(
                 raise
             except ValueError:
                 raise _safe_http_error(404, "conversation not found")
-            except Exception:
+            except Exception as exc:
+                state.store.transition_request(
+                    request_id=request_id,
+                    from_statuses=("accepted",),
+                    to_status="failed",
+                    result={
+                        "ok": False,
+                        "error": {"class": "history_unavailable"},
+                    },
+                    error_class="history_unavailable",
+                )
+                print(
+                    json.dumps(
+                        {
+                            "event": "history_begin_ask_failed",
+                            "request_id": request_id,
+                            "exception": type(exc).__name__,
+                            "supabase_status": getattr(exc, "status_code", None),
+                            "supabase_code": getattr(exc, "error_code", None),
+                            "supabase_detail": getattr(exc, "error_detail", None),
+                        },
+                        ensure_ascii=False,
+                    ),
+                    file=sys.stderr,
+                    flush=True,
+                )
                 raise _safe_http_error(503, "history unavailable", retry_after=5)
         try:
             account_plan = _resolved_account_plan_for_user(principal.user_id if principal else None)
@@ -2105,16 +2354,6 @@ def create_app(
         priority_queue = bool(entitlements["priority_queue"])
         plan_code = str(account_plan["current_plan_code"])
         user_quota_key = sha256_text(principal.user_id) if principal else session_hash
-        breaker_open, breaker_retry = state.store.provider_breaker_status()
-        if breaker_open:
-            state.overload_counters["provider_breaker_open"] += 1
-            state.store.transition_request(
-                request_id=request_id,
-                from_statuses=("accepted",),
-                to_status="rejected",
-                error_class="provider_breaker_open",
-            )
-            raise _safe_http_error(503, "provider unavailable", retry_after=breaker_retry)
         project_key = f"project${sha256_text(config.model_id)[:16]}"
         identity_daily_layers = (
             (("user:questions_daily", user_quota_key, 86_400, questions_per_day),)
@@ -2170,6 +2409,164 @@ def create_app(
             )
             raise _safe_http_error(429, "rate limited", retry_after=quota.retry_after_seconds)
         state.overload_counters["allowed"] += 1
+        direct_route = ""
+        direct_task_role = ""
+        direct_reason_code = ""
+        direct_answer = ""
+        direct_policy = "allow"
+        direct_provider = "local_rule"
+        direct_gemini_meta: dict[str, Any] | None = None
+        if _is_deterministic_smalltalk(message):
+            direct_route = "smalltalk"
+            direct_task_role = "smalltalk"
+            direct_reason_code = "deterministic_greeting"
+            direct_answer = _smalltalk_answer(applied_tags=client_tags)
+        elif _is_payment_procedure_question(message, applied_tags=client_tags):
+            direct_route = "procedure_guidance"
+            direct_task_role = "procedure_guidance"
+            direct_reason_code = "deterministic_payment_procedure"
+            direct_answer = _procedure_payment_answer(applied_tags=client_tags)
+        elif state.intake_agent is not None:
+            decision = await asyncio.to_thread(
+                state.intake_agent.classify,
+                message=message,
+                client_tags=tuple(client_tags),
+                request_id=request_id,
+            )
+            if decision is not None:
+                intake = decision.value
+                client_tags = list(dict.fromkeys([*client_tags, *intake["tags"]]))[:MAX_CLIENT_TAGS]
+                direct_route = str(intake["route"])
+                direct_policy = str(intake["policy"])
+                direct_reason_code = str(intake["reason_code"])
+                direct_task_role = "chore" if decision.used_fallback else "chore_hard"
+                direct_provider = "gemma"
+                direct_gemini_meta = decision.meta
+                safe_reply = str(intake.get("safe_reply") or "").strip()
+                if direct_policy == "refuse":
+                    direct_answer = safe_reply
+                elif (
+                    direct_route in {"smalltalk", "onboarding", "out_of_scope"}
+                    and not bool(intake["needs_citation"])
+                ):
+                    direct_answer = safe_reply
+        if direct_answer:
+            result = _direct_intake_result(
+                request_id=request_id,
+                answer=direct_answer,
+                applied_tags=client_tags,
+                route=direct_route,
+                reason_code=direct_reason_code,
+                task_role=direct_task_role,
+                policy=direct_policy,
+                intake_provider=direct_provider,
+                gemini_meta=direct_gemini_meta,
+            )
+            if principal is not None and conversation_id and state.chat_history is not None and state.content_cipher is not None:
+                message_id = str(uuid.uuid4())
+                aad = f"{principal.user_id}:{conversation_id}:{message_id}:assistant"
+                try:
+                    await state.chat_history.append_message(
+                        user_id=principal.user_id,
+                        conversation_id=conversation_id,
+                        message_id=message_id,
+                        request_id=request_id,
+                        role="assistant",
+                        content_ciphertext=state.content_cipher.encrypt(direct_answer, aad=aad),
+                        content_key_version=state.content_cipher.key_version,
+                        status="completed",
+                        model_id="local-intake",
+                        task_role=direct_task_role,
+                        source_verdict="not_required",
+                        citation_ids=[],
+                        content_expires_at=_content_expiry(config),
+                    )
+                    result = {
+                        **result,
+                        "message_id": message_id,
+                        "assistant_message_id": message_id,
+                    }
+                except Exception:
+                    state.store.record_safe_audit(
+                        event_code="history_write_degraded",
+                        actor_hash=sha256_text(str(principal.user_id)),
+                        details={"stage": f"{direct_task_role}_assistant"},
+                    )
+            state.store.transition_request(
+                request_id=request_id,
+                from_statuses=("accepted",),
+                to_status="processing",
+            )
+            state.store.transition_request(
+                request_id=request_id,
+                from_statuses=("processing",),
+                to_status="completed",
+                result=result,
+            )
+            if state.analytics is not None and principal is not None and conversation_id:
+                usage_projection = _interaction_usage_from_result(
+                    request_id=request_id,
+                    user_id=principal.user_id,
+                    conversation_id=conversation_id,
+                    status="completed",
+                    result=result,
+                )
+                try:
+                    await state.analytics.record_interaction_usage(usage_projection)
+                except Exception:
+                    retry_id, dropped = state.store.enqueue_product_reporting_retry(
+                        kind="interaction_usage",
+                        dedupe_key=request_id,
+                        payload={
+                            "request_id": request_id,
+                            "user_id_hash": sha256_text(str(principal.user_id)),
+                            "conversation_id": str(conversation_id),
+                            "model_id": usage_projection.model_id,
+                            "response_status": "completed",
+                            "task_role": usage_projection.task_role,
+                            "prompt_tokens": usage_projection.prompt_tokens,
+                            "output_tokens": usage_projection.output_tokens,
+                            "thought_tokens": usage_projection.thought_tokens,
+                            "total_tokens": usage_projection.total_tokens,
+                            "cached_tokens": usage_projection.cached_tokens,
+                            "provider_attempts": usage_projection.provider_attempts,
+                            "latency_ms": usage_projection.latency_ms,
+                            "cache_hit": usage_projection.cache_hit,
+                        },
+                    )
+                    state.store.record_safe_audit(
+                        event_code="product_reporting_degraded",
+                        actor_hash=sha256_text(str(principal.user_id)),
+                        details={
+                            "kind": "interaction_usage",
+                            "queued": bool(retry_id),
+                            "dropped": dropped,
+                        },
+                    )
+            return _with_issued_session_cookie(JSONResponse(
+                {
+                    "request_id": request_id,
+                    "event_url": f"/v1/requests/{request_id}/events",
+                    "conversation_id": conversation_id,
+                    "status": "completed",
+                    "stage": "completed",
+                    "queue": {
+                        "position": None,
+                        "estimated_wait_seconds": None,
+                    },
+                },
+                status_code=202,
+            ))
+        breaker_open, breaker_retry = state.store.provider_breaker_status()
+        if breaker_open:
+            state.overload_counters["provider_breaker_open"] += 1
+            state.store.transition_request(
+                request_id=request_id,
+                from_statuses=("accepted",),
+                to_status="rejected",
+                error_class="provider_breaker_open",
+            )
+            raise _safe_http_error(503, "provider unavailable", retry_after=breaker_retry)
         queue_priority = 0 if priority_queue else 100
         queue_position = state.queue.position_for_priority(queue_priority)
         estimated_wait_seconds = min(
@@ -2184,6 +2581,7 @@ def create_app(
                     payload={
                         "message": message,
                         "context": context,
+                        "client_tags": client_tags,
                         "user_id": principal.user_id if principal else None,
                         "conversation_id": conversation_id,
                     },
@@ -2227,7 +2625,7 @@ def create_app(
                 )
                 state.clarification_counters["clarification_completed"] += 1
                 state.clarification_counters["resolved_query_admitted"] += 1
-        return _ask_json_response(
+        return _with_issued_session_cookie(JSONResponse(
             {
                 "request_id": request_id,
                 "event_url": f"/v1/requests/{request_id}/events",
@@ -2240,7 +2638,7 @@ def create_app(
                 },
             },
             status_code=202,
-        )
+        ))
 
     @app.delete("/v1/session", status_code=204)
     async def delete_session_endpoint(
@@ -2790,15 +3188,9 @@ def create_app(
         conversation_id: str,
         principal: SupabasePrincipal = Depends(require_user_principal),
         origin: str | None = Header(default=None),
-        x_csrf_token: str | None = Header(default=None),
-        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
     ):
         _require_api(request)
-        _state_change_session(
-            origin=origin,
-            csrf_token=x_csrf_token,
-            cookie_value=session_cookie,
-        )
+        _require_user_state_change_origin(origin=origin)
         payload = await request.json()
         if not isinstance(payload, dict) or set(payload) != {"title"}:
             raise _safe_http_error(422, "invalid title")
@@ -2824,15 +3216,9 @@ def create_app(
         conversation_id: str,
         principal: SupabasePrincipal = Depends(require_user_principal),
         origin: str | None = Header(default=None),
-        x_csrf_token: str | None = Header(default=None),
-        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
     ) -> Response:
         _require_api(request)
-        _state_change_session(
-            origin=origin,
-            csrf_token=x_csrf_token,
-            cookie_value=session_cookie,
-        )
+        _require_user_state_change_origin(origin=origin)
         if state.chat_history is None:
             raise _safe_http_error(503, "history unavailable")
         try:

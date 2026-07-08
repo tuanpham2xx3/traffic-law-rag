@@ -1,0 +1,12 @@
+{
+  "campaign": "RF9.3",
+  "failed_tests": [
+    "tests/production/test_be11_chat_history.py::test_cross_device_history_and_cross_user_denial",
+    "tests/production/test_be11_chat_history.py::test_greeting_smalltalk_completes_without_provider_or_citations",
+    "tests/production/test_be12a_product_analytics.py::test_worker_records_usage_projection_and_message_feedback",
+    "tests/production/test_be12a_product_analytics.py::test_usage_reporting_failure_queues_retry_without_failing_answer",
+    "tests/production/test_be17_plan_catalog.py::test_account_plan_requires_auth_and_falls_back_to_free",
+    "tests/production/test_session_revocation.py::test_delete_is_idempotent_clears_cookie_and_cancels_queued_work"
+  ],
+  "historical_failures_reproduced": true
+}

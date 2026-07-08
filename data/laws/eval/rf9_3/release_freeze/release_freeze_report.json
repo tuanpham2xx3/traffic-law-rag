@@ -1,0 +1,32 @@
+{
+  "campaign": "RF9.3",
+  "checks": {
+    "all_failures_classified": true,
+    "all_files_classified": true,
+    "all_fixable_failures_fixed": true,
+    "full_suite_clean": true,
+    "no_blocker_files": true,
+    "no_false_full_suite_clean_claim": true,
+    "regression_subset_pass": true,
+    "release_checkpoint_created": true,
+    "rf9_1_baseline_preserved": true,
+    "rf9_2_waiver_resolved": true,
+    "route_invariants_pass": true,
+    "targeted_pass": true
+  },
+  "decision": "release_freeze_complete_with_external_dirty",
+  "failures": [],
+  "gate": "rf9_3_release_freeze",
+  "metrics": {
+    "external_dirty_file_count": 161,
+    "full_suite_failed": 0
+  },
+  "scope": {
+    "exact_validity_route": "bm25_validity_location_locked_candidate",
+    "graphiti_sidecar": "enabled_read_only_for_eligible_natural_scenario",
+    "graphiti_source_of_truth": false,
+    "natural_scenario_route": "langgraph_scenario_candidate",
+    "online_writes_enabled": false,
+    "safe_rollback_route": "bm25_safe_router"
+  }
+}
