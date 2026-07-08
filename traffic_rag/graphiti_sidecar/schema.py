@@ -16,7 +16,7 @@ from traffic_rag.runtime.retriever import (
 
 
 GRAPHITI_SIDECAR_ROUTE = "langgraph_graphiti_sidecar_candidate"
-GRAPHITI_MODES = {"disabled", "offline_eval", "experimental_sidecar"}
+GRAPHITI_MODES = {"disabled", "offline_eval", "experimental_sidecar", "production_read_only_sidecar"}
 NODE_TYPES = (
     "LegalDocument",
     "Article",

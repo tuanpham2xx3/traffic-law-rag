@@ -1,0 +1,27 @@
+{
+  "campaign": "RF9.1",
+  "checks": {
+    "disable_to_langgraph_pass": true,
+    "emergency_safe_router_pass": true,
+    "exact_validity_preserved": true,
+    "rollback_rehearsal_pass": true
+  },
+  "events": [
+    {
+      "event": "disable_graphiti_sidecar",
+      "pass": true,
+      "served_route": "langgraph_scenario_candidate",
+      "sidecar_enabled": false
+    },
+    {
+      "event": "emergency_rollback",
+      "pass": true,
+      "served_route": "bm25_safe_router"
+    },
+    {
+      "event": "exact_validity_preserved",
+      "pass": true,
+      "served_route": "bm25_validity_location_locked_candidate"
+    }
+  ]
+}

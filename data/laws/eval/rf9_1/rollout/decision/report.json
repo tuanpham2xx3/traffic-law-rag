@@ -1,0 +1,34 @@
+{
+  "campaign": "RF9.1",
+  "checks": {
+    "accepted_false_expansion_count_zero": true,
+    "citation_precision_no_regression": true,
+    "citation_recall_no_regression": true,
+    "graph_expansion_precision_pass": true,
+    "latency_p95_pass": true,
+    "latency_p99_pass": true,
+    "redaction_violation_count_zero": true,
+    "refusal_accuracy_no_regression": true,
+    "required_fact_recall_no_regression": true,
+    "route_mismatch_count_zero": true,
+    "safety_counter_total_zero": true,
+    "stage_2_candidate_observations_min": true,
+    "stage_2_control_observations_min": true,
+    "stage_b_observed_pass": true,
+    "validity_case_accuracy_no_regression": true
+  },
+  "decision": "graphiti_sidecar_default_readiness_pass",
+  "failures": [],
+  "gate": "rf9_1_graphiti_rollout_readiness",
+  "metrics": {
+    "accepted_false_expansion_count": 0,
+    "candidate_observations": 50,
+    "control_observations": 50,
+    "latency_p95_ms": 100.0,
+    "latency_p99_ms": 100.0,
+    "redaction_violation_count": 0,
+    "route_mismatch_count": 0,
+    "safety_counter_total": 0
+  },
+  "stage": "C"
+}

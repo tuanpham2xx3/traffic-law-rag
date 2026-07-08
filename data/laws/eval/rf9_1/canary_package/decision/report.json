@@ -1,0 +1,23 @@
+{
+  "campaign": "RF9.1",
+  "checks": {
+    "approval_scope_is_canary_package_only": true,
+    "baseline_default_unchanged": true,
+    "exact_validity_bypass_pass": true,
+    "graphiti_canary_default_off": true,
+    "graphiti_config_fail_closed": true,
+    "graphiti_read_only": true,
+    "low_confidence_fallback_pass": true,
+    "online_writes_disabled": true,
+    "owner_approval_valid": true,
+    "rf9_artifact_manifest_valid": true,
+    "rf9_decision_is_graphiti_experimental_pass": true,
+    "rollback_rehearsal_pass": true,
+    "route_policy_valid": true,
+    "trace_redaction_violation_count_zero": true
+  },
+  "decision": "graphiti_canary_package_ready",
+  "failures": [],
+  "gate": "rf9_1_graphiti_canary_package",
+  "stage": "A"
+}

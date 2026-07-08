@@ -1,0 +1,28 @@
+{
+  "allowed_fields": [
+    "request_id",
+    "campaign",
+    "route",
+    "query_type",
+    "graphiti_enabled",
+    "graphiti_read_only",
+    "graph_node_hits",
+    "graph_edge_hits",
+    "expansion_count",
+    "expansion_rejected_count",
+    "fallback_used",
+    "fallback_reason",
+    "latency_ms",
+    "config_fingerprint"
+  ],
+  "campaign": "RF9.1",
+  "disallowed_fields": [
+    "raw_query",
+    "raw_chunk_text",
+    "prompt",
+    "messages",
+    "provider_payload",
+    "user_id",
+    "authorization"
+  ]
+}

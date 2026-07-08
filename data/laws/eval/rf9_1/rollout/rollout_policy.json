@@ -1,0 +1,15 @@
+{
+  "allow_online_writes": false,
+  "campaign": "RF9.1",
+  "candidate_route": "langgraph_graphiti_sidecar_candidate",
+  "config_fingerprint": "be751c056955a5d70fc5111eb821cda5fd1d902235e6066f97da71ee419b767c",
+  "control_route": "langgraph_scenario_candidate",
+  "exact_validity_route": "bm25_validity_location_locked_candidate",
+  "graphiti_canary_enabled": true,
+  "graphiti_canary_max_percent": 5,
+  "graphiti_canary_percent": 5,
+  "graphiti_read_only": true,
+  "kill_switch": false,
+  "production_default_unchanged": "langgraph_scenario_candidate",
+  "safe_rollback_route": "bm25_safe_router"
+}

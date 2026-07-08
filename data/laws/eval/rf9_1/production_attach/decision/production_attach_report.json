@@ -1,0 +1,20 @@
+{
+  "campaign": "RF9.1",
+  "checks": {
+    "allowed_config_diff_only": true,
+    "attach_option_1_langgraph_route_retained": true,
+    "exact_validity_route_unchanged": true,
+    "graphiti_source_of_truth_false": true,
+    "online_writes_disabled": true,
+    "owner_approval_valid": true,
+    "post_attach_smoke_pass": true,
+    "rollback_rehearsal_pass": true,
+    "safe_rollback_route_unchanged": true,
+    "sidecar_enabled_for_langgraph": true,
+    "stage_c_default_readiness_pass": true
+  },
+  "decision": "graphiti_sidecar_attached",
+  "failures": [],
+  "gate": "rf9_1_graphiti_production_attach",
+  "stage": "D"
+}
