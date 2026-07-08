@@ -1,0 +1,47 @@
+{
+  "architecture": {
+    "answer_hygiene": "enabled",
+    "exact_validity_route": "bm25_validity_location_locked_candidate",
+    "graphiti_sidecar": "enabled_read_only_for_eligible_natural_scenario",
+    "graphiti_source_of_truth": false,
+    "location_lock": "enabled",
+    "natural_scenario_route": "langgraph_scenario_candidate",
+    "online_writes_enabled": false,
+    "previous_no_graphiti_baseline": "langgraph_scenario_candidate",
+    "redaction": "enabled",
+    "safe_rollback_route": "bm25_safe_router",
+    "validity_checker": "enabled"
+  },
+  "campaign": "RF9.2",
+  "checks": {
+    "exact_validity_route_unchanged": true,
+    "graphiti_not_source_of_truth": true,
+    "graphiti_sidecar_read_only": true,
+    "natural_scenario_route_is_langgraph": true,
+    "online_writes_disabled": true,
+    "rf9_1_decision_is_graphiti_sidecar_bundle_complete": true,
+    "safe_rollback_route_unchanged": true
+  },
+  "rf9_1_decision": "graphiti_sidecar_bundle_complete",
+  "route_matrix": {
+    "ambiguous_citation_lookup": "bm25_safe_router",
+    "emergency_rollback": "bm25_safe_router",
+    "exact_citation_lookup": "bm25_validity_location_locked_candidate",
+    "exception_scenario": "langgraph_scenario_candidate + Graphiti read-only sidecar",
+    "graphiti_unavailable": "langgraph_scenario_candidate without sidecar",
+    "low_confidence_scenario": "bm25_safe_router",
+    "multi_issue_scenario": "langgraph_scenario_candidate + Graphiti read-only sidecar",
+    "natural_scenario_lookup": "langgraph_scenario_candidate + Graphiti read-only sidecar",
+    "safe_scenario_validity_lookup": "sidecar_suggest_only_final_validity_validator",
+    "validity_lookup": "bm25_validity_location_locked_candidate"
+  },
+  "scope": {
+    "exact_validity_route": "bm25_validity_location_locked_candidate",
+    "graphiti_sidecar": "enabled_read_only_for_eligible_natural_scenario",
+    "graphiti_source_of_truth": false,
+    "natural_scenario_route": "langgraph_scenario_candidate",
+    "online_writes_enabled": false,
+    "safe_rollback_route": "bm25_safe_router"
+  },
+  "source_campaign": "RF9.1"
+}
