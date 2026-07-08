@@ -12,11 +12,11 @@ The reviewer warned that the repository was not near cleanup-only: modified runt
 
 The RF9.4 gate package concluded `final_repo_cleanup_blocked` for the current workspace. This is deliberate: the campaign did not convert source/runtime changes or large corpus inputs into RF9.4 cleanup without explicit ownership evidence.
 
-Current inventory:
+Final inventory after the RF9.4 implementation commit:
 
-- Visible paths: `310`
+- Visible paths: `302`
 - Modified tracked paths: `15`
-- Untracked paths: `295`
+- Untracked paths: `287`
 - Archive candidates: `79`
 - Temporary/delete candidates requiring manifest review: `177`
 - Owner-review paths: `46`

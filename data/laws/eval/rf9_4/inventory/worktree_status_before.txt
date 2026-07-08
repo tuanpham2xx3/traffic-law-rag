@@ -284,8 +284,6 @@
 ?? deploy/local-production-like/start-origin.sh
 ?? deploy/local-production-like/test-supervisor-restart.sh
 ?? docs/05-phase-plans/traffic-rag-situation-parser-plan.md
-?? docs/06-campaigns/traffic-rag-rf9-4-external-worktree-cleanup-final-freeze-plan.md
-?? docs/06-campaigns/traffic-rag-rf9-4-implementation-run-2026-07-09.md
 ?? docs/07-production/be18-gemma-intake-policy-tags-plan.md
 ?? docs/07-production/be19-policy-clarification-source-verifier-recovery-plan.md
 ?? docs/07-production/police-source-verifier-overrefusal-fix-plan-2026-07-04.md
@@ -295,16 +293,10 @@
 ?? evals/gold/rf2/framework-scenario-answer-real-corpus-gold-v1.yaml
 ?? supabase/migrations/202607030001_fix_sequence_number_ambiguity.sql
 ?? tests/test_intake_policy_agent.py
-?? tests/test_rf9_4_external_worktree_cleanup.py
-?? tests/test_rf9_4_gates.py
 ?? tools/data/export_rf2_gold_review_artifacts.py
 ?? tools/data/freeze_rf2_gold_from_approved_csv.py
 ?? tools/data/normalize_rf2_gold_vietnamese.py
 ?? tools/data/tesseract-tessdata/tessdata/eng.traineddata
 ?? tools/data/tesseract-tessdata/tessdata/osd.traineddata
 ?? tools/data/tesseract-tessdata/tessdata/vie.traineddata
-?? traffic_eval/gates/rf9_4_cleanup_action_gate.py
-?? traffic_eval/gates/rf9_4_final_repo_freeze_gate.py
-?? traffic_eval/gates/rf9_4_worktree_inventory_gate.py
 ?? traffic_rag/intake/policy_agent.py
-?? traffic_rag/runtime/external_worktree_cleanup.py

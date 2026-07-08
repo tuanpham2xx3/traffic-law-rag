@@ -14,5 +14,5 @@ Decision: `final_repo_cleanup_blocked`
 - `regression_subset_pass`: `True`
 - `no_false_full_suite_clean_claim`: `True`
 - `final_git_status_clean`: `False`
-- `checkpoint_commit_recorded`: `False`
-- `checkpoint_tag_recorded`: `False`
+- `checkpoint_commit_recorded`: `True`
+- `checkpoint_tag_recorded`: `True`
