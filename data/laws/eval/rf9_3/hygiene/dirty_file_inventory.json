@@ -57,12 +57,6 @@
       "status": "M"
     },
     {
-      "classification": "rf9_3_scope",
-      "path": "tests/production/test_be11_chat_history.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "M"
-    },
-    {
       "classification": "external_keep",
       "path": "tests/production/test_clarification_gate.py",
       "reason": "Pre-existing non-RF9.3 dirty code/test/config path classified and not staged",
@@ -72,12 +66,6 @@
       "classification": "external_keep",
       "path": "tests/test_gemini_runtime.py",
       "reason": "Pre-existing non-RF9.3 dirty code/test/config path classified and not staged",
-      "status": "M"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "traffic_rag/api/app.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
       "status": "M"
     },
     {
@@ -138,12 +126,6 @@
       "classification": "external_keep",
       "path": "AGENTS.md",
       "reason": "Pre-existing external dirty or untracked path classified and not staged",
-      "status": "??"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "data/laws/eval/rf9_3/",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
       "status": "??"
     },
     {
@@ -303,18 +285,6 @@
       "status": "??"
     },
     {
-      "classification": "rf9_3_scope",
-      "path": "docs/06-campaigns/traffic-rag-rf9-3-full-suite-cleanup-release-freeze-plan.md",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "??"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "docs/06-campaigns/traffic-rag-rf9-3-implementation-run-2026-07-09.md",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "??"
-    },
-    {
       "classification": "external_keep",
       "path": "docs/07-production/be18-gemma-intake-policy-tags-plan.md",
       "reason": "Pre-existing external corpus/docs/tooling work preserved outside RF9.3",
@@ -369,69 +339,9 @@
       "status": "??"
     },
     {
-      "classification": "rf9_3_scope",
-      "path": "tests/test_rf9_3_failure_triage_gate.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "??"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "tests/test_rf9_3_full_suite_gate.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "??"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "tests/test_rf9_3_hygiene_gate.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "??"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "tests/test_rf9_3_release_checkpoint_gate.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "??"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "tests/test_rf9_3_release_freeze_gate.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "??"
-    },
-    {
       "classification": "external_keep",
       "path": "tools/data/",
       "reason": "Pre-existing external corpus/docs/tooling work preserved outside RF9.3",
-      "status": "??"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "traffic_eval/gates/rf9_3_failure_triage_gate.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "??"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "traffic_eval/gates/rf9_3_full_suite_gate.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "??"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "traffic_eval/gates/rf9_3_hygiene_gate.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "??"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "traffic_eval/gates/rf9_3_release_checkpoint_gate.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "??"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "traffic_eval/gates/rf9_3_release_freeze_gate.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
       "status": "??"
     },
     {
@@ -439,19 +349,13 @@
       "path": "traffic_rag/intake/policy_agent.py",
       "reason": "Pre-existing external dirty or untracked path classified and not staged",
       "status": "??"
-    },
-    {
-      "classification": "rf9_3_scope",
-      "path": "traffic_rag/runtime/release_cleanup.py",
-      "reason": "RF9.3 implementation, fix, test, doc, or evidence file",
-      "status": "??"
     }
   ],
   "metrics": {
     "blocker_file_count": 0,
-    "dirty_file_count": 73,
+    "dirty_file_count": 57,
     "external_dirty_file_count": 161,
     "needs_review_file_count": 0,
-    "untracked_file_count": 333
+    "untracked_file_count": 287
   }
 }

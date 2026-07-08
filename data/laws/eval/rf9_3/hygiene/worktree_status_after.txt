@@ -6,10 +6,8 @@
  M frontend/src/lib/api.ts
  M supabase/migrations/202606300003_be14_conversation_memory.sql
  M tests/production/test_access_jwks.py
- M tests/production/test_be11_chat_history.py
  M tests/production/test_clarification_gate.py
  M tests/test_gemini_runtime.py
- M traffic_rag/api/app.py
  M traffic_rag/auth/security.py
  M traffic_rag/intake/clarification.py
  M traffic_rag/integrations/supabase.py
@@ -20,7 +18,6 @@
 ?? .tmp/
 ?? .vercel/
 ?? AGENTS.md
-?? data/laws/eval/rf9_3/
 ?? data/laws/raw/LAW-TTATGTDB-2024_bundle/733704626_122119420599023516_5029825976278567952_n.jpg
 ?? data/laws/raw/LAW-TTATGTDB-2024_bundle/735193525_122117392910949290_5001790253645273915_n.jpg
 ?? data/laws/raw/LAW-TTATGTDB-2024_bundle/736188317_122117413712949290_7956690925250126083_n.jpg
@@ -47,8 +44,6 @@
 ?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v8/
 ?? deploy/local-production-like/
 ?? docs/05-phase-plans/traffic-rag-situation-parser-plan.md
-?? docs/06-campaigns/traffic-rag-rf9-3-full-suite-cleanup-release-freeze-plan.md
-?? docs/06-campaigns/traffic-rag-rf9-3-implementation-run-2026-07-09.md
 ?? docs/07-production/be18-gemma-intake-policy-tags-plan.md
 ?? docs/07-production/be19-policy-clarification-source-verifier-recovery-plan.md
 ?? docs/07-production/police-source-verifier-overrefusal-fix-plan-2026-07-04.md
@@ -58,16 +53,5 @@
 ?? evals/gold/rf2/
 ?? supabase/migrations/202607030001_fix_sequence_number_ambiguity.sql
 ?? tests/test_intake_policy_agent.py
-?? tests/test_rf9_3_failure_triage_gate.py
-?? tests/test_rf9_3_full_suite_gate.py
-?? tests/test_rf9_3_hygiene_gate.py
-?? tests/test_rf9_3_release_checkpoint_gate.py
-?? tests/test_rf9_3_release_freeze_gate.py
 ?? tools/data/
-?? traffic_eval/gates/rf9_3_failure_triage_gate.py
-?? traffic_eval/gates/rf9_3_full_suite_gate.py
-?? traffic_eval/gates/rf9_3_hygiene_gate.py
-?? traffic_eval/gates/rf9_3_release_checkpoint_gate.py
-?? traffic_eval/gates/rf9_3_release_freeze_gate.py
 ?? traffic_rag/intake/policy_agent.py
-?? traffic_rag/runtime/release_cleanup.py
