@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 from typing import Any, Iterable, Mapping
+from collections import Counter
 
 from traffic_eval.gates.rf10_2_answer_completeness_gate import (
     DEFAULT_EVAL_CASES,
@@ -51,6 +52,15 @@ def _by_case(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     return {str(row.get("case_id")): row for row in rows}
 
 
+def _error_class(row: Mapping[str, Any]) -> str | None:
+    error = row.get("error")
+    if isinstance(error, Mapping):
+        return str(error.get("class") or "unknown_error")
+    if error:
+        return str(error)
+    return None
+
+
 def build_report(
     *,
     candidate_report: Path,
@@ -74,6 +84,7 @@ def build_report(
 
     candidate = _load_json(candidate_report)
     candidate_rows = _load_jsonl(candidate_results)
+    error_counts = Counter(error for row in candidate_rows if (error := _error_class(row)))
     cases = _case_map(eval_cases)
     candidate_summary = candidate.get("summary") or {}
     actual_cases = int(candidate_summary.get("cases") or len(candidate_rows))
@@ -89,6 +100,16 @@ def build_report(
                 "required": min_cases,
                 "actual": actual_cases,
                 "detail": "RF10.4 target is a 100-case answer-generation benchmark, but the current normalized eval set has fewer eligible answer-generation cases.",
+            }
+        )
+    if error_counts.get("all_keys_exhausted"):
+        missing.append(
+            {
+                "requirement": "provider_capacity",
+                "status": "blocked",
+                "error_class": "all_keys_exhausted",
+                "actual": error_counts["all_keys_exhausted"],
+                "detail": "Gemini runtime failed closed before all selected cases produced valid benchmark answers.",
             }
         )
     metric_failures = []
@@ -150,6 +171,7 @@ def build_report(
             "context_chars": (candidate.get("inputs") or {}).get("context_chars"),
             "selected_case_count": (candidate.get("inputs") or {}).get("selected_case_count"),
             "max_cases": (candidate.get("inputs") or {}).get("max_cases"),
+            "error_counts": dict(sorted(error_counts.items())),
         },
         "rf10_3_reference": {
             "report": str(rf10_3_report) if rf10_3_report else None,

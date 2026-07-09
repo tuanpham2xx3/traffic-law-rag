@@ -1,0 +1,31 @@
+{
+  "added_required_fact_cases": 44,
+  "after": {
+    "eligible": 100,
+    "expected_refusal": 15,
+    "no_expected_citations": 15,
+    "no_required_facts": 195,
+    "no_retrieval_row": 4,
+    "no_retrieved_citations": 0,
+    "retrieval_miss": 9
+  },
+  "before": {
+    "eligible": 56,
+    "expected_refusal": 15,
+    "no_expected_citations": 15,
+    "no_required_facts": 239,
+    "no_retrieval_row": 4,
+    "no_retrieved_citations": 0,
+    "retrieval_miss": 9
+  },
+  "campaign": "RF10.4a",
+  "decision": "rf10_4a_gold_expansion_ready",
+  "inputs": {
+    "chunks_path": "data\\laws\\runtime\\corpus\\current\\corpus_v1_chunks.jsonl",
+    "eval_cases": "data\\laws\\eval\\rf10\\eval_set\\eval_cases_normalized.json",
+    "max_facts_per_case": 2,
+    "retrieval_results": "data\\laws\\eval\\rf10\\retrieval_benchmark_official\\rf10_retrieval_benchmark_results.jsonl",
+    "target_eligible": 100
+  },
+  "missing": []
+}

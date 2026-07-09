@@ -1,0 +1,78 @@
+{
+  "campaign": "RF10.4a",
+  "changed_cases": 3,
+  "changes": [
+    {
+      "case_id": "framework_scenario_gold_v1::rf1_scenario_red_light_right_turn_signal",
+      "original_facts": [
+        "Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vị vị phạm sau đây",
+        "Không chấp hành hiệu lệnh của đèn tín hiệu giao thông"
+      ],
+      "rejected": [
+        {
+          "fact_index": "2",
+          "manual_note": "câu hỏi có hỏi \"bị phạt không\" thì trả lời là có hoặc không , nếu có thì dẫn chứng luật rõ ra , vi phạm điều gì , phạt bao nhiêu tiền, phạt những gì ,..",
+          "rejected_fact": "Không chấp hành hiệu lệnh của đèn tín hiệu giao thông",
+          "replacement_fact": "Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vị vị phạm sau đây: c) Không chấp hành hiệu lệnh của đèn tín hiệu giao thông"
+        }
+      ],
+      "reviewed_facts": [
+        "Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vị vị phạm sau đây",
+        "Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vị vị phạm sau đây: c) Không chấp hành hiệu lệnh của đèn tín hiệu giao thông"
+      ]
+    },
+    {
+      "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_ret_law_ttatgtdb_tunnel_stop",
+      "original_facts": [
+        "Không dừng xe, đỗ xe trong hầm đường bộ"
+      ],
+      "rejected": [
+        {
+          "fact_index": "1",
+          "manual_note": "sai vì  trường hợp gặp sự cố kỹ thuật hoặc bất khả kháng khác buộc phải dừng xe, đỗ xe, người lái xe, người điều khiển xe máy chuyên dùng phải đưa xe vào vị trí dừng xe, đỗ xe khẩn cấp, nếu không di chuyển được, phải có báo hiệu bằng đèn khẩn cấp và đặt biển hoặc đèn cảnh báo về phía sau xe khoảng cách bảo đảm an toàn, nhanh chóng báo cho cơ quan Cảnh sát giao thông thực hiện nhiệm vụ bảo đảm trật tự, an toàn giao thông trên tuyến hoặc cơ quan quản lý hầm đường bộ;",
+          "rejected_fact": "Không dừng xe, đỗ xe trong hầm đường bộ",
+          "replacement_fact": "trường hợp gặp sự cố kỹ thuật hoặc bất khả kháng khác buộc phải dừng xe, đỗ xe, người lái xe, người điều khiển xe máy chuyên dùng phải đưa xe vào vị trí dừng xe, đỗ xe khẩn cấp, nếu không di chuyển được, phải có báo hiệu bằng đèn khẩn cấp và đặt biển hoặc đèn cảnh báo về phía sau xe khoảng cách bảo đảm an toàn, nhanh chóng báo cho cơ quan Cảnh sát giao thông thực hiện nhiệm vụ bảo đảm trật tự, an toàn giao thông trên tuyến hoặc cơ quan quản lý hầm đường bộ;"
+        }
+      ],
+      "reviewed_facts": [
+        "trường hợp gặp sự cố kỹ thuật hoặc bất khả kháng khác buộc phải dừng xe, đỗ xe, người lái xe, người điều khiển xe máy chuyên dùng phải đưa xe vào vị trí dừng xe, đỗ xe khẩn cấp, nếu không di chuyển được, phải có báo hiệu bằng đèn khẩn cấp và đặt biển hoặc đèn cảnh báo về phía sau xe khoảng cách bảo đảm an toàn, nhanh chóng báo cho cơ quan Cảnh sát giao thông thực hiện nhiệm vụ bảo đảm trật tự, an toàn giao thông trên tuyến hoặc cơ quan quản lý hầm đường bộ;"
+      ]
+    },
+    {
+      "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_ret_law_ttatgtdb_tunnel_stop__exact__LAW-TTATGTDB-2024::dieu_26::khoan_2::0015",
+      "original_facts": [
+        "Không dừng xe, đỗ xe trong hầm đường bộ"
+      ],
+      "rejected": [
+        {
+          "fact_index": "1",
+          "manual_note": "không đầy đủ",
+          "rejected_fact": "Không dừng xe, đỗ xe trong hầm đường bộ",
+          "replacement_fact": "Không dừng xe, đỗ xe trong hầm đường bộ; trường hợp gặp sự cố kỹ thuật hoặc bất khả kháng khác buộc phải dừng xe, đỗ xe, người lái xe, người điều khiển xe máy chuyên dùng phải đưa xe vào vị trí dừng xe, đỗ xe khẩn cấp, nếu không di chuyển được, phải có báo hiệu bằng đèn khẩn cấp và đặt biển hoặc đèn cảnh báo về phía sau xe khoảng cách bảo đảm an toàn, nhanh chóng báo cho cơ quan Cảnh sát giao thông thực hiện nhiệm vụ bảo đảm trật tự, an toàn giao thông trên tuyến hoặc cơ quan quản lý hầm đường bộ"
+        }
+      ],
+      "reviewed_facts": [
+        "Không dừng xe, đỗ xe trong hầm đường bộ; trường hợp gặp sự cố kỹ thuật hoặc bất khả kháng khác buộc phải dừng xe, đỗ xe, người lái xe, người điều khiển xe máy chuyên dùng phải đưa xe vào vị trí dừng xe, đỗ xe khẩn cấp, nếu không di chuyển được, phải có báo hiệu bằng đèn khẩn cấp và đặt biển hoặc đèn cảnh báo về phía sau xe khoảng cách bảo đảm an toàn, nhanh chóng báo cho cơ quan Cảnh sát giao thông thực hiện nhiệm vụ bảo đảm trật tự, an toàn giao thông trên tuyến hoặc cơ quan quản lý hầm đường bộ"
+      ]
+    }
+  ],
+  "decision": "rf10_4a_owner_review_applied",
+  "eligibility_after_review": {
+    "eligible": 100,
+    "expected_refusal": 15,
+    "no_expected_citations": 15,
+    "no_required_facts": 195,
+    "no_retrieval_row": 4,
+    "no_retrieved_citations": 0,
+    "retrieval_miss": 9
+  },
+  "inputs": {
+    "chunks_path": "data\\laws\\runtime\\corpus\\current\\corpus_v1_chunks.jsonl",
+    "expanded_cases_path": "data\\laws\\eval\\rf10_4a\\eval_set\\eval_cases_expanded.json",
+    "retrieval_results_path": "data\\laws\\eval\\rf10\\retrieval_benchmark_official\\rf10_retrieval_benchmark_results.jsonl",
+    "review_csv": "data\\laws\\eval\\rf10_4a\\gold_review\\rf10_4a_derived_gold_review.csv",
+    "target_eligible": 100
+  },
+  "missing": [],
+  "review_rows": 82
+}

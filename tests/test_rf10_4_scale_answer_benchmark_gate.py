@@ -74,6 +74,34 @@ def test_rf10_4_gate_blocks_when_less_than_100_cases(tmp_path: Path) -> None:
     assert (tmp_path / "out" / "missing_requirements.json").is_file()
 
 
+def test_rf10_4_gate_blocks_on_provider_capacity_errors(tmp_path: Path) -> None:
+    candidate_report = tmp_path / "candidate_report.json"
+    candidate_results = tmp_path / "candidate_results.jsonl"
+    _report(candidate_report, cases=100)
+    rows = _rows(100)
+    rows[0]["ok"] = False
+    rows[0]["error"] = {"class": "all_keys_exhausted", "message": "failed closed"}
+    _write_jsonl(candidate_results, rows)
+
+    report = build_report(
+        candidate_report=candidate_report,
+        candidate_results=candidate_results,
+        rf10_3_report=None,
+        rf10_3_results=None,
+        eval_cases=None,
+        min_cases=100,
+        min_coverage=0.90,
+        min_citation_faithfulness=0.97,
+        min_ok_rate=0.90,
+        low_threshold=0.5,
+        regression_case_id="case-1",
+    )
+
+    assert report["decision"] == DECISION_BLOCKED
+    assert {item["requirement"] for item in report["missing"]} == {"provider_capacity"}
+    assert report["candidate"]["error_counts"]["all_keys_exhausted"] == 1
+
+
 def test_rf10_4_gate_passes_when_scale_targets_are_met(tmp_path: Path) -> None:
     candidate_report = tmp_path / "candidate_report.json"
     candidate_results = tmp_path / "candidate_results.jsonl"

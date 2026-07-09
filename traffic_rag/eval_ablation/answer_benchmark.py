@@ -332,6 +332,7 @@ def run_benchmark(
     context_chunks: int,
     context_chars: int,
     prompt_variant: str = PROMPT_VARIANT_V1,
+    resume_results_path: Path | None = None,
     runtime: GeminiRuntime | None = None,
 ) -> dict[str, Any]:
     if prompt_variant not in PROMPT_VARIANTS:
@@ -345,7 +346,11 @@ def run_benchmark(
         raise ValueError(f"RF10.1 requires {MODEL_LOCK}, got {config.model_id}")
     gemini = runtime or GeminiRuntime(config)
     usage_before = gemini.usage_status()
-    rows = []
+    rows_by_case: dict[str, dict[str, Any]] = {}
+    if resume_results_path and resume_results_path.is_file():
+        for row in _load_jsonl(resume_results_path):
+            if row.get("ok"):
+                rows_by_case[str(row.get("case_id"))] = row
     for index, case in enumerate(selected, start=1):
         case_id = str(case["case_id"])
         retrieval_row = retrieval[case_id]
@@ -357,6 +362,23 @@ def run_benchmark(
             context_chars=context_chars,
             prompt_variant=prompt_variant,
         )
+        prompt_sha256 = __import__("hashlib").sha256(prompt.encode("utf-8")).hexdigest()
+        if case_id in rows_by_case and rows_by_case[case_id].get("prompt_sha256") == prompt_sha256:
+            cached = dict(rows_by_case[case_id])
+            response = {"answer": cached.get("answer") or "", "citations": cached.get("citations") or []}
+            refreshed = evaluate_answer(case, retrieval_row, response, ok=bool(cached.get("ok")))
+            cached.update(
+                {
+                    "query_group": case.get("query_group"),
+                    "query": sanitize_query(case.get("query")),
+                    "expected_citations": case.get("expected_citations") or [],
+                    "expected_required_facts": case.get("expected_required_facts") or [],
+                    "retrieved_citations": retrieval_row.get("retrieved_citations") or [],
+                    **refreshed,
+                }
+            )
+            rows_by_case[case_id] = cached
+            continue
         started = time.perf_counter()
         response = gemini.generate(
             prompt=prompt,
@@ -370,14 +392,14 @@ def run_benchmark(
         )
         elapsed_ms = (time.perf_counter() - started) * 1000
         evaluation = evaluate_answer(case, retrieval_row, response, ok=bool(response.get("ok")))
-        rows.append(
+        rows_by_case[case_id] = (
             {
                 "case_id": case_id,
                 "query_group": case.get("query_group"),
                 "query": sanitize_query(case.get("query")),
                 "retrieval_variant": CONTROL_VARIANT,
                 "model_id": MODEL_LOCK,
-                "prompt_sha256": __import__("hashlib").sha256(prompt.encode("utf-8")).hexdigest(),
+                "prompt_sha256": prompt_sha256,
                 "latency_ms": elapsed_ms,
                 "gemini_meta": response.get("meta"),
                 "error": response.get("error"),
@@ -388,6 +410,7 @@ def run_benchmark(
             }
         )
     usage_after = gemini.usage_status()
+    rows = [rows_by_case[str(case["case_id"])] for case in selected if str(case["case_id"]) in rows_by_case]
     summary = summarize(rows)
     report = {
         "campaign": RF10_1_CAMPAIGN,
@@ -409,6 +432,7 @@ def run_benchmark(
             "context_chunks": context_chunks,
             "context_chars": context_chars,
             "prompt_variant": prompt_variant,
+            "resume_results_path": str(resume_results_path) if resume_results_path else None,
         },
         "usage_before": usage_before,
         "usage_after": usage_after,
@@ -492,6 +516,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--context-chunks", type=int, default=6)
     parser.add_argument("--context-chars", type=int, default=900)
     parser.add_argument("--prompt-variant", choices=sorted(PROMPT_VARIANTS), default=PROMPT_VARIANT_V1)
+    parser.add_argument("--resume-results", type=Path, default=None)
     return parser
 
 
@@ -509,6 +534,7 @@ def main(argv: list[str] | None = None) -> int:
         context_chunks=args.context_chunks,
         context_chars=args.context_chars,
         prompt_variant=args.prompt_variant,
+        resume_results_path=args.resume_results,
     )
     print(
         json.dumps(
