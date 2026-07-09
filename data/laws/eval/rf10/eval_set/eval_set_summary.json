@@ -1,0 +1,116 @@
+{
+  "campaign": "RF10",
+  "checks": {
+    "case_count_gte_min_final": true,
+    "citation_gold_gte_min_threshold": true,
+    "eval_set_frozen": true,
+    "no_duplicate_case_id": true,
+    "no_source_parse_errors": true,
+    "query_groups_covered_for_final": true,
+    "required_fact_gold_gte_min_threshold": true,
+    "sources_loaded": true
+  },
+  "decision": "rf10_eval_set_final_ready",
+  "gate": "rf10_eval_set_gate",
+  "min_supported_gold_cases": 50,
+  "missing_sources": [],
+  "mode": "retrieval-only",
+  "source_errors": [],
+  "source_reports": [
+    {
+      "case_count": 55,
+      "error": null,
+      "exists": true,
+      "path": "tests\\fixtures\\situation-parser-gold-v1.yaml",
+      "sha256": "ac7c0ae7297bed5d3192a8dd56d0f0cbb214328a6388fff6e58c83983f2b8dc7"
+    },
+    {
+      "case_count": 5,
+      "error": null,
+      "exists": true,
+      "path": "tests\\fixtures\\framework-scenario-answer-real-corpus-gold-v1.yaml",
+      "sha256": "d36f0b200c4db95fc2c556a28e5832ffd78d84886175be2c70ffe036db60201c"
+    },
+    {
+      "case_count": 4,
+      "error": null,
+      "exists": true,
+      "path": "tests\\fixtures\\framework-scenario-gold-v1.yaml",
+      "sha256": "30e41c08d10355892f731aeafa070895550211c9e7b58ede763b44a39ad4e2de"
+    },
+    {
+      "case_count": 9,
+      "error": null,
+      "exists": true,
+      "path": "tests\\fixtures\\framework-scenario-answer-gold-v1.yaml",
+      "sha256": "a4ea7b7f81e6ac87c0b8f7d55be7ce0bb284272d0b3eb59340f4e82d24a92884"
+    },
+    {
+      "case_count": 8,
+      "error": null,
+      "exists": true,
+      "path": "tests\\fixtures\\validity-gold-set.yaml",
+      "sha256": "d39da4241bcd690f54ebbb5192da50a305ac377e0bac5c5c4215f497ce150b41"
+    },
+    {
+      "case_count": 16,
+      "error": null,
+      "exists": true,
+      "path": "tests\\fixtures\\retrieval-gold-set.yaml",
+      "sha256": "f8565bfec9b43574a2f95761a14ecd0cb4943e161580dd4a63d473b04e73c212"
+    },
+    {
+      "case_count": 8,
+      "error": null,
+      "exists": true,
+      "path": "tests\\fixtures\\multihop-gold-set.yaml",
+      "sha256": "9766d5cf7204ce44d04b55f2df58bcaf6f61441ce8888ebea181fe5351c1fd37"
+    },
+    {
+      "case_count": 11,
+      "error": null,
+      "exists": true,
+      "path": "tests\\fixtures\\rag-answer-gold-set.yaml",
+      "sha256": "a12532842ce95d1397e79fe89d61d6590a1de14ab0604d03ee8c04e9af99db05"
+    },
+    {
+      "case_count": 222,
+      "error": null,
+      "exists": true,
+      "path": "tests\\fixtures\\retrieval-bm25-hardening-gold-v2-dev-validation.yaml",
+      "sha256": "76f1718a62f72b4a1a0a906847d139e8b36ae165a44acd156cc289d74634ea4d"
+    }
+  ],
+  "summary": {
+    "case_count": 338,
+    "cases_with_expected_citations": 236,
+    "cases_with_issue_level_gold": 286,
+    "cases_with_required_facts": 87,
+    "duplicate_case_ids": [],
+    "final_benchmark_ready": true,
+    "min_final_cases": 100,
+    "missing_gold_field_counts": {
+      "expected_articles": 103,
+      "expected_citations": 102,
+      "expected_required_facts": 251,
+      "issue_level_required_facts": 27
+    },
+    "missing_query_groups_for_final": [],
+    "query_group_counts": {
+      "ambiguous": 8,
+      "exact_guard": 150,
+      "exception": 6,
+      "low_confidence": 2,
+      "multi_issue": 25,
+      "natural_scenario": 96,
+      "scenario_validity": 22,
+      "validity_guard": 29
+    },
+    "route_family_counts": {
+      "exact_validity": 179,
+      "fallback": 10,
+      "scenario": 149
+    },
+    "smoke_usable": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "artifact_dir": "data\\laws\\eval\\rf10\\decision_triage",
+  "best_variant": "B_parser_only_router_guard",
+  "campaign": "RF10-D",
+  "case_count": 334,
+  "caveats": [
+    "RF10-D is retrieval-only and does not evaluate answer generation.",
+    "Variant D does not prove independent Graphiti gain because no concrete graph/facts artifact is consumed by the runner.",
+    "Excluded stale gold cases are tracked as debt and do not block RF10-D decision."
+  ],
+  "decision": "B_parser_only_router_guard_selected_for_RF10_1",
+  "failures": [],
+  "mode": "retrieval-only",
+  "reasons": [
+    "B has best overall Hit@K/MRR in RF10 retrieval-only benchmark.",
+    "B does not regress against C overall.",
+    "B has lower fallback rate than C/D.",
+    "B keeps exact/validity/scenario-validity guard groups above critical threshold.",
+    "C/D fallback behavior is documented and materially higher than B.",
+    "D used frozen evidence only and shows no independent gain over C.",
+    "Stale gold exclusions are documented as non-blocking debt."
+  ],
+  "selected_rf10_1_control": "B_parser_only_router_guard"
+}

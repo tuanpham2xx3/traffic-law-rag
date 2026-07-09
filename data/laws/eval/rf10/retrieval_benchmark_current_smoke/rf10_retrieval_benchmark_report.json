@@ -1,0 +1,753 @@
+{
+  "agent_assisted_eval": {
+    "used_as_sole_judge": false,
+    "used_for_final_answers": false
+  },
+  "answer_generation_enabled": false,
+  "best_variant": "B_parser_only_router_guard",
+  "by_query_group": {
+    "A_no_parser_no_framework": {
+      "ambiguous": {
+        "cases": 8,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 26.469649987120647,
+        "latency_ms_p95": 40.91579996747896,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.0
+      },
+      "exact_guard": {
+        "cases": 148,
+        "exact_citation_hit_rate": 0.9594594594594594,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 0.9594594594594594,
+        "latency_ms_avg": 24.370064863359328,
+        "latency_ms_p95": 42.49830002663657,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.6336711711711711
+      },
+      "exception": {
+        "cases": 6,
+        "exact_citation_hit_rate": 0.8333333333333334,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 0.8333333333333334,
+        "latency_ms_avg": 51.39526667577835,
+        "latency_ms_p95": 80.29900002293289,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.0
+      },
+      "low_confidence": {
+        "cases": 2,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 7.33464999939315,
+        "latency_ms_p95": 8.46300000557676,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.0
+      },
+      "multi_issue": {
+        "cases": 24,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 60.41027501002342,
+        "latency_ms_p95": 111.61570000695065,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.08333333333333333
+      },
+      "natural_scenario": {
+        "cases": 96,
+        "exact_citation_hit_rate": 0.8854166666666666,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 0.8854166666666666,
+        "latency_ms_avg": 43.51860833230603,
+        "latency_ms_p95": 74.3279000162147,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.3873387896825397
+      },
+      "scenario_validity": {
+        "cases": 22,
+        "exact_citation_hit_rate": 0.9090909090909091,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 0.9090909090909091,
+        "latency_ms_avg": 70.89547728273001,
+        "latency_ms_p95": 97.97260002233088,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.5113636363636364
+      },
+      "validity_guard": {
+        "cases": 28,
+        "exact_citation_hit_rate": 0.75,
+        "expected_doc_hit_rate": 0.8928571428571429,
+        "fallback_rate": 0.0,
+        "hit_at_k": 0.75,
+        "latency_ms_avg": 45.0710500029215,
+        "latency_ms_p95": 85.71910002501681,
+        "location_token_hit_rate": 0.8928571428571429,
+        "mrr": 0.18452380952380953
+      }
+    },
+    "B_parser_only_router_guard": {
+      "ambiguous": {
+        "cases": 8,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 30.020112506463192,
+        "latency_ms_p95": 53.26980003155768,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.0
+      },
+      "exact_guard": {
+        "cases": 148,
+        "exact_citation_hit_rate": 0.9594594594594594,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 0.9594594594594594,
+        "latency_ms_avg": 12.622993916896096,
+        "latency_ms_p95": 28.29879999626428,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.6773648648648649
+      },
+      "exception": {
+        "cases": 6,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 30.584583340290312,
+        "latency_ms_p95": 38.87000004760921,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.16666666666666666
+      },
+      "low_confidence": {
+        "cases": 2,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 9.968850004952401,
+        "latency_ms_p95": 10.202899982687086,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.0
+      },
+      "multi_issue": {
+        "cases": 24,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 61.74892916412015,
+        "latency_ms_p95": 90.04759998060763,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.08333333333333333
+      },
+      "natural_scenario": {
+        "cases": 96,
+        "exact_citation_hit_rate": 0.90625,
+        "expected_doc_hit_rate": 0.9895833333333334,
+        "fallback_rate": 0.0,
+        "hit_at_k": 0.90625,
+        "latency_ms_avg": 28.31349791752776,
+        "latency_ms_p95": 72.56269996287301,
+        "location_token_hit_rate": 0.9895833333333334,
+        "mrr": 0.4264012896825397
+      },
+      "scenario_validity": {
+        "cases": 22,
+        "exact_citation_hit_rate": 0.8636363636363636,
+        "expected_doc_hit_rate": 0.9090909090909091,
+        "fallback_rate": 0.0,
+        "hit_at_k": 0.8636363636363636,
+        "latency_ms_avg": 59.75910000481897,
+        "latency_ms_p95": 108.69760002242401,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.4431818181818182
+      },
+      "validity_guard": {
+        "cases": 28,
+        "exact_citation_hit_rate": 0.9285714285714286,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 0.9285714285714286,
+        "latency_ms_avg": 30.08797500349049,
+        "latency_ms_p95": 82.9844000400044,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.31398809523809523
+      }
+    },
+    "C_parser_framework": {
+      "ambiguous": {
+        "cases": 8,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 22.20992498769192,
+        "latency_ms_p95": 41.55269998591393,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.0
+      },
+      "exact_guard": {
+        "cases": 148,
+        "exact_citation_hit_rate": 0.9594594594594594,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 1.0,
+        "hit_at_k": 0.9594594594594594,
+        "latency_ms_avg": 13.135458784794587,
+        "latency_ms_p95": 29.612499987706542,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.6773648648648649
+      },
+      "exception": {
+        "cases": 6,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 46.53598333243281,
+        "latency_ms_p95": 64.88960003480315,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.08333333333333333
+      },
+      "low_confidence": {
+        "cases": 2,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 7.511349976994097,
+        "latency_ms_p95": 8.074399956967682,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.0
+      },
+      "multi_issue": {
+        "cases": 24,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 57.22346666880185,
+        "latency_ms_p95": 97.98600000794977,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.08333333333333333
+      },
+      "natural_scenario": {
+        "cases": 96,
+        "exact_citation_hit_rate": 0.8958333333333334,
+        "expected_doc_hit_rate": 0.9791666666666666,
+        "fallback_rate": 0.0,
+        "hit_at_k": 0.8958333333333334,
+        "latency_ms_avg": 24.45727812361535,
+        "latency_ms_p95": 74.93980001891032,
+        "location_token_hit_rate": 0.9895833333333334,
+        "mrr": 0.39688740079365076
+      },
+      "scenario_validity": {
+        "cases": 22,
+        "exact_citation_hit_rate": 0.9090909090909091,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 1.0,
+        "hit_at_k": 0.9090909090909091,
+        "latency_ms_avg": 41.236136359988116,
+        "latency_ms_p95": 81.57959999516606,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.48863636363636365
+      },
+      "validity_guard": {
+        "cases": 28,
+        "exact_citation_hit_rate": 0.8571428571428571,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 1.0,
+        "hit_at_k": 0.8571428571428571,
+        "latency_ms_avg": 19.656314285904436,
+        "latency_ms_p95": 46.13219999009743,
+        "location_token_hit_rate": 0.8928571428571429,
+        "mrr": 0.2976190476190476
+      }
+    },
+    "D_parser_framework_graphiti_frozen": {
+      "ambiguous": {
+        "cases": 8,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 24.435837505734526,
+        "latency_ms_p95": 46.39919998589903,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.0
+      },
+      "exact_guard": {
+        "cases": 148,
+        "exact_citation_hit_rate": 0.9594594594594594,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 1.0,
+        "hit_at_k": 0.9594594594594594,
+        "latency_ms_avg": 14.494156755972654,
+        "latency_ms_p95": 30.412600026465952,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.6773648648648649
+      },
+      "exception": {
+        "cases": 6,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 37.73511666804552,
+        "latency_ms_p95": 63.372000004164875,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.08333333333333333
+      },
+      "low_confidence": {
+        "cases": 2,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 8.175549999577925,
+        "latency_ms_p95": 8.25559999793768,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.0
+      },
+      "multi_issue": {
+        "cases": 24,
+        "exact_citation_hit_rate": 1.0,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 0.0,
+        "hit_at_k": 1.0,
+        "latency_ms_avg": 56.283458327622306,
+        "latency_ms_p95": 92.82449999591336,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.08333333333333333
+      },
+      "natural_scenario": {
+        "cases": 96,
+        "exact_citation_hit_rate": 0.8958333333333334,
+        "expected_doc_hit_rate": 0.9791666666666666,
+        "fallback_rate": 0.0,
+        "hit_at_k": 0.8958333333333334,
+        "latency_ms_avg": 24.462117707419868,
+        "latency_ms_p95": 77.39089999813586,
+        "location_token_hit_rate": 0.9895833333333334,
+        "mrr": 0.39688740079365076
+      },
+      "scenario_validity": {
+        "cases": 22,
+        "exact_citation_hit_rate": 0.9090909090909091,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 1.0,
+        "hit_at_k": 0.9090909090909091,
+        "latency_ms_avg": 43.385727262251415,
+        "latency_ms_p95": 89.12229997804388,
+        "location_token_hit_rate": 1.0,
+        "mrr": 0.48863636363636365
+      },
+      "validity_guard": {
+        "cases": 28,
+        "exact_citation_hit_rate": 0.8571428571428571,
+        "expected_doc_hit_rate": 1.0,
+        "fallback_rate": 1.0,
+        "hit_at_k": 0.8571428571428571,
+        "latency_ms_avg": 19.275614284976786,
+        "latency_ms_p95": 43.217700032982975,
+        "location_token_hit_rate": 0.8928571428571429,
+        "mrr": 0.2976190476190476
+      }
+    }
+  },
+  "campaign": "RF10",
+  "decision": "rf10_retrieval_only_benchmark_complete",
+  "gemini_model_lock": "gemini-3.1-flash-lite",
+  "git": {
+    "cwd": "C:\\PROJECT\\GP",
+    "head": "a86151b6cc44d0092a56692af178cf418949012f",
+    "status_short": [
+      "M .gitignore",
+      " M docs/03-corpus-data/traffic-rag-retrieval-eval-bm25-hardening-plan.md",
+      " M frontend/src/App.routes.test.tsx",
+      " M frontend/src/App.tsx",
+      " M frontend/src/lib/api.test.ts",
+      " M frontend/src/lib/api.ts",
+      " M supabase/migrations/202606300003_be14_conversation_memory.sql",
+      " M tests/production/test_access_jwks.py",
+      " M tests/production/test_clarification_gate.py",
+      " M tests/test_gemini_runtime.py",
+      " M traffic_rag/auth/security.py",
+      " M traffic_rag/intake/clarification.py",
+      " M traffic_rag/integrations/supabase.py",
+      " M traffic_rag/runtime/gemini.py",
+      " M traffic_rag/storage/sqlite.py",
+      "?? .codex/",
+      "?? .graphifyignore",
+      "?? .tmp/",
+      "?? .vercel/",
+      "?? AGENTS.md",
+      "?? data/laws/eval/rf10/",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/733704626_122119420599023516_5029825976278567952_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/735193525_122117392910949290_5001790253645273915_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/736188317_122117413712949290_7956690925250126083_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737025869_122119477605023516_808857166055679217_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737091594_122117453732949290_8053396008280912137_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737619965_122117499104949290_2784431956503450688_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737746367_122119490673023516_1510818622324536815_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/738244316_122117651576949290_6413445149412474559_n.jpg",
+      "?? \"data/laws/raw/LAW-TTATGTDB-2024_bundle/738330589_122117557262949290_4863083171095325125_n (1).jpg\"",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/738330589_122117557262949290_4863083171095325125_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/739548530_122117574494949290_3677269882731732790_n.jpg",
+      "?? data/laws/raw/ND-241-2026/",
+      "?? data/laws/raw/TT-105-2026-BCA/",
+      "?? data/laws/raw/TT-51-2025-BCA/",
+      "?? data/laws/raw/validity_amendments/",
+      "?? data/laws/runtime/corpus/previous/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-cit02-candidate-20260704/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-cit02-ocrfix-20260704/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-amend-candidate-20260704-v5/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-amendments-20260704-v1/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v4/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v5/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v7/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v8/",
+      "?? deploy/local-production-like/",
+      "?? docs/05-phase-plans/traffic-rag-situation-parser-plan.md",
+      "?? docs/06-campaigns/traffic-rag-rf10-parser-framework-graphiti-ablation-plan.md",
+      "?? docs/07-production/be18-gemma-intake-policy-tags-plan.md",
+      "?? docs/07-production/be19-policy-clarification-source-verifier-recovery-plan.md",
+      "?? docs/07-production/police-source-verifier-overrefusal-fix-plan-2026-07-04.md",
+      "?? docs/07-production/traffic-rag-be-local-production-like-deployment-plan-2026-07-03.md",
+      "?? docs/07-production/traffic-rag-be-local-production-like-deployment-run-2026-07-03.md",
+      "?? evals/gold/reviews/rf2/",
+      "?? evals/gold/rf2/",
+      "?? supabase/migrations/202607030001_fix_sequence_number_ambiguity.sql",
+      "?? tests/test_gemini_runtime_comparison_benchmark.py",
+      "?? tests/test_intake_policy_agent.py",
+      "?? tests/test_rf10_benchmark_readiness_gate.py",
+      "?? tests/test_rf10_eval_set_gate.py",
+      "?? tests/test_rf10_official_worktree_gate.py",
+      "?? tests/test_rf10_retrieval_benchmark.py",
+      "?? tests/test_rf10_setup_gate.py",
+      "?? tools/benchmark_gemini_runtime.py",
+      "?? tools/data/",
+      "?? traffic_eval/gates/rf10_benchmark_readiness_gate.py",
+      "?? traffic_eval/gates/rf10_eval_set_gate.py",
+      "?? traffic_eval/gates/rf10_official_worktree_gate.py",
+      "?? traffic_eval/gates/rf10_retrieval_benchmark_gate.py",
+      "?? traffic_eval/gates/rf10_setup_gate.py",
+      "?? traffic_rag/eval_ablation/",
+      "?? traffic_rag/intake/policy_agent.py"
+    ]
+  },
+  "graphiti_frozen_evidence": {
+    "all_required_paths_exist": true,
+    "mode": "frozen_rf9_rf9_1_evidence_only",
+    "paths": [
+      {
+        "bytes": 660,
+        "exists": true,
+        "path": "data\\laws\\eval\\rf9\\graph_build\\graph_build_report.json"
+      },
+      {
+        "bytes": 306,
+        "exists": true,
+        "path": "data\\laws\\eval\\rf9\\graph_build\\graph_provenance_report.json"
+      },
+      {
+        "bytes": 1126,
+        "exists": true,
+        "path": "data\\laws\\eval\\rf9\\design\\graphiti_schema_contract.json"
+      },
+      {
+        "bytes": 507,
+        "exists": true,
+        "path": "data\\laws\\eval\\rf9\\design\\graphiti_route_policy.json"
+      },
+      {
+        "bytes": 1960,
+        "exists": true,
+        "path": "data\\laws\\eval\\rf9\\decision\\report.json"
+      }
+    ],
+    "rebuild_attempted": false
+  },
+  "inputs": {
+    "bm25_index_path": "data\\laws\\runtime\\corpus\\current\\corpus_v1_bm25.json",
+    "candidate_k": 50,
+    "case_count": 334,
+    "cases_path": "data\\laws\\eval\\rf10\\eval_set\\eval_cases_normalized.json",
+    "chunk_count": 4825,
+    "chunks_path": "data\\laws\\runtime\\corpus\\current\\corpus_v1_chunks.jsonl",
+    "excluded_case_count": 4,
+    "excluded_cases": [
+      {
+        "case_id": "framework_scenario_answer_gold_v1::rf1_exact_citation_bypass_fixture",
+        "reason": "expected_citation_not_in_corpus",
+        "unresolved_expected_citations": [
+          "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+        ]
+      },
+      {
+        "case_id": "framework_scenario_answer_gold_v1::rf1_multi_issue_different_type_fixture",
+        "reason": "expected_citation_not_in_corpus",
+        "unresolved_expected_citations": [
+          "ND-168-2024::dieu_7::khoan_2::diem_l::0155"
+        ]
+      },
+      {
+        "case_id": "framework_scenario_answer_gold_v1::rf1_validity_doc_only_bypass_fixture",
+        "reason": "expected_citation_not_in_corpus",
+        "unresolved_expected_citations": [
+          "ND-168-2024::validity::0001"
+        ]
+      },
+      {
+        "case_id": "framework_scenario_answer_gold_v1::rf1_mixed_exact_citation_plus_scenario_fixture",
+        "reason": "expected_citation_not_in_corpus",
+        "unresolved_expected_citations": [
+          "ND-168-2024::dieu_32::khoan_1::diem_b::0583"
+        ]
+      }
+    ],
+    "expected_citation_canonicalizations": [
+      {
+        "case_id": "framework_scenario_answer_real_corpus_gold_v1::rf1_real_validity_nd168_2026_exceptions",
+        "from": "ND-168-2024::dieu_53::khoan_2::0982",
+        "to": "ND-168-2024::dieu_53::khoan_2::0980"
+      },
+      {
+        "case_id": "framework_scenario_answer_gold_v1::rf1_scenario_answer_fixture",
+        "from": "ND-168-2024::dieu_7::khoan_3::diem_a::0149",
+        "to": "ND-168-2024::dieu_7::khoan_3::diem_a::0144"
+      },
+      {
+        "case_id": "framework_scenario_answer_gold_v1::rf1_multi_issue_different_type_fixture",
+        "from": "ND-168-2024::dieu_7::khoan_4::diem_c::0158",
+        "to": "ND-168-2024::dieu_7::khoan_4::diem_c::0154"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_ret_tt79_online_new_vehicle_registration",
+        "from": "TT-79-2024-BCA::dieu_6::khoan_3::0043",
+        "to": "TT-79-2024-BCA::dieu_6::khoan_3::0042"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_ret_tt79_online_new_vehicle_registration__exact__TT-79-2024-BCA::dieu_6::khoan_3::0043",
+        "from": "TT-79-2024-BCA::dieu_6::khoan_3::0043",
+        "to": "TT-79-2024-BCA::dieu_6::khoan_3::0042"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_ret_tt79_partial_online_plate_issue",
+        "from": "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0099",
+        "to": "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_ret_tt79_partial_online_plate_issue__exact__TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0099",
+        "from": "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0099",
+        "to": "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_ret_tt79_registration_recall_procedure",
+        "from": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0118",
+        "to": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0116"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_ret_tt79_registration_recall_procedure__exact__TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0118",
+        "from": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0118",
+        "to": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0116"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_rag_tt79_online_registration_no_vehicle_check",
+        "from": "TT-79-2024-BCA::dieu_6::khoan_3::0043",
+        "to": "TT-79-2024-BCA::dieu_6::khoan_3::0042"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_rag_tt79_online_registration_no_vehicle_check__exact__TT-79-2024-BCA::dieu_6::khoan_3::0043",
+        "from": "TT-79-2024-BCA::dieu_6::khoan_3::0043",
+        "to": "TT-79-2024-BCA::dieu_6::khoan_3::0042"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_val_tt79_effective_from_2025",
+        "from": "TT-79-2024-BCA::dieu_38::khoan_1::0319",
+        "to": "TT-79-2024-BCA::dieu_38::khoan_1::0314"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_val_tt79_effective_from_2025__exact__TT-79-2024-BCA::dieu_38::khoan_1::0319",
+        "from": "TT-79-2024-BCA::dieu_38::khoan_1::0319",
+        "to": "TT-79-2024-BCA::dieu_38::khoan_1::0314"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_val_tt79_repeals_tt24_with_exception__exact__TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0320",
+        "from": "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0320",
+        "to": "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_val_tt79_repeals_tt24_with_exception__exact__TT-79-2024-BCA::dieu_39::khoan_7::0329",
+        "from": "TT-79-2024-BCA::dieu_39::khoan_7::0329",
+        "to": "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_val_tt79_old_machine_registration_until_2026",
+        "from": "TT-79-2024-BCA::dieu_39::khoan_7::0329",
+        "to": "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_val_tt79_old_machine_registration_until_2026__exact__TT-79-2024-BCA::dieu_39::khoan_7::0329",
+        "from": "TT-79-2024-BCA::dieu_39::khoan_7::0329",
+        "to": "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_mh_vehicle_registration_expired_exchange__exact__TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0052",
+        "from": "TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0052",
+        "to": "TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0051"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_mh_vehicle_registration_expired_exchange__exact__TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0055",
+        "from": "TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0055",
+        "to": "TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0054"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_new_dev_004_tt79_repeals_tt28_article2",
+        "from": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321",
+        "to": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0316"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_new_dev_004_tt79_repeals_tt28_article2__exact__TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321",
+        "from": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0321",
+        "to": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0316"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_validation_gqv2_val_035_online_registration_vehicle_check__exact__TT-79-2024-BCA::dieu_6::khoan_2::0042",
+        "from": "TT-79-2024-BCA::dieu_6::khoan_2::0042",
+        "to": "TT-79-2024-BCA::dieu_6::khoan_2::0041"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_validation_gqv2_val_035_online_registration_vehicle_check__exact__TT-79-2024-BCA::dieu_6::khoan_3::0043",
+        "from": "TT-79-2024-BCA::dieu_6::khoan_3::0043",
+        "to": "TT-79-2024-BCA::dieu_6::khoan_3::0042"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_validation_gqv2_val_038_zero_points_recovery_process__exact__ND-168-2024::dieu_51::khoan_3::diem_a::0946",
+        "from": "ND-168-2024::dieu_51::khoan_3::diem_a::0946",
+        "to": "ND-168-2024::dieu_51::khoan_3::diem_a::0944"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_validation_gqv2_val_040_rental_driver_license_requirements__exact__ND-168-2024::dieu_50::khoan_2::diem_d::0935",
+        "from": "ND-168-2024::dieu_50::khoan_2::diem_d::0935",
+        "to": "ND-168-2024::dieu_50::khoan_2::diem_d::0933"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_validation_gqv2_val_040_rental_driver_license_requirements__exact__ND-168-2024::dieu_50::khoan_2::diem_dd::0936",
+        "from": "ND-168-2024::dieu_50::khoan_2::diem_dd::0936",
+        "to": "ND-168-2024::dieu_50::khoan_2::diem_dd::0934"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_validation_gqv2_val_041_old_a1_optional_exchange__exact__TT-79-2024-BCA::dieu_6::khoan_4::0044",
+        "from": "TT-79-2024-BCA::dieu_6::khoan_4::0044",
+        "to": "TT-79-2024-BCA::dieu_6::khoan_4::0043"
+      },
+      {
+        "case_id": "retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_validation_gqv2_val_041_old_a1_optional_exchange__exact__TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046",
+        "from": "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0046",
+        "to": "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0045"
+      }
+    ],
+    "index_source": "prebuilt_bm25_index",
+    "missing_expected_citations_in_corpus": [
+      "ND-168-2024::dieu_32::khoan_1::diem_b::0583",
+      "ND-168-2024::dieu_7::khoan_2::diem_l::0155",
+      "ND-168-2024::validity::0001"
+    ],
+    "original_case_count": 338,
+    "top_k": 10
+  },
+  "mode": "retrieval-only",
+  "summary": {
+    "A_no_parser_no_framework": {
+      "cases": 334,
+      "exact_citation_hit_rate": 0.9191616766467066,
+      "expected_doc_hit_rate": 0.9910179640718563,
+      "fallback_rate": 0.0,
+      "hit_at_k": 0.9191616766467066,
+      "latency_ms_avg": 37.697277246022175,
+      "latency_ms_p95": 82.07509998464957,
+      "location_token_hit_rate": 0.9910179640718563,
+      "mrr": 0.44725905332192756
+    },
+    "B_parser_only_router_guard": {
+      "cases": 334,
+      "exact_citation_hit_rate": 0.9401197604790419,
+      "expected_doc_hit_rate": 0.9910179640718563,
+      "fallback_rate": 0.0,
+      "hit_at_k": 0.9401197604790419,
+      "latency_ms_avg": 25.9552179641595,
+      "latency_ms_p95": 78.81700003053993,
+      "location_token_hit_rate": 0.9970059880239521,
+      "mrr": 0.4872041631023667
+    },
+    "C_parser_framework": {
+      "cases": 334,
+      "exact_citation_hit_rate": 0.9341317365269461,
+      "expected_doc_hit_rate": 0.9940119760479041,
+      "fallback_rate": 0.592814371257485,
+      "hit_at_k": 0.9341317365269461,
+      "latency_ms_avg": 22.73892095761407,
+      "latency_ms_p95": 68.4703000006266,
+      "location_token_hit_rate": 0.9880239520958084,
+      "mrr": 0.4788458796692329
+    },
+    "D_parser_framework_graphiti_frozen": {
+      "cases": 334,
+      "exact_citation_hit_rate": 0.9341317365269461,
+      "expected_doc_hit_rate": 0.9940119760479041,
+      "fallback_rate": 0.592814371257485,
+      "hit_at_k": 0.9341317365269461,
+      "latency_ms_avg": 23.283692213956233,
+      "latency_ms_p95": 73.58690002001822,
+      "location_token_hit_rate": 0.9880239520958084,
+      "mrr": 0.4788458796692329
+    }
+  },
+  "variants": [
+    {
+      "framework_enabled": false,
+      "graphiti_frozen_enabled": false,
+      "notes": "plain BM25 over the same frozen corpus",
+      "parser_enabled": false,
+      "retrieval_variant": "bm25_baseline",
+      "variant": "A_no_parser_no_framework"
+    },
+    {
+      "framework_enabled": false,
+      "graphiti_frozen_enabled": false,
+      "notes": "parser/routing guard effect without framework decomposition",
+      "parser_enabled": true,
+      "retrieval_variant": "bm25_safe_router",
+      "variant": "B_parser_only_router_guard"
+    },
+    {
+      "framework_enabled": true,
+      "graphiti_frozen_enabled": false,
+      "notes": "parser plus framework scenario decomposition",
+      "parser_enabled": true,
+      "retrieval_variant": "framework_scenario_candidate",
+      "variant": "C_parser_framework"
+    },
+    {
+      "framework_enabled": true,
+      "graphiti_frozen_enabled": true,
+      "notes": "same retrieval as C plus frozen RF9/RF9.1 Graphiti sidecar evidence metadata; no rebuild",
+      "parser_enabled": true,
+      "retrieval_variant": "framework_scenario_candidate",
+      "variant": "D_parser_framework_graphiti_frozen"
+    }
+  ]
+}

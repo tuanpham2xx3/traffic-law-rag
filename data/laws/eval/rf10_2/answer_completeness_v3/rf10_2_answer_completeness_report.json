@@ -1,0 +1,29 @@
+{
+  "baseline": {
+    "cases": 50,
+    "citation_faithfulness_rate": 1.0,
+    "expected_citation_hit_rate": 0.78,
+    "mean_required_fact_coverage": 0.7933333333333333,
+    "report": "data\\laws\\eval\\rf10_1\\answer_benchmark\\rf10_1_answer_benchmark_report.json",
+    "reported_mean_required_fact_coverage": 0.616,
+    "total_tokens": 123517
+  },
+  "campaign": "RF10.2",
+  "candidate": {
+    "cases": 50,
+    "citation_faithfulness_rate": 0.98,
+    "context_chars": 1200,
+    "context_chunks": 10,
+    "expected_citation_hit_rate": 0.9,
+    "mean_required_fact_coverage": 0.815,
+    "prompt_variant": "gemini_answer_completeness_v3",
+    "report": "data\\laws\\eval\\rf10_2\\answer_completeness_v3\\rf10_1_answer_benchmark_report.json",
+    "reported_mean_required_fact_coverage": 0.815,
+    "total_tokens": 227764
+  },
+  "coverage_delta": 0.021666666666666612,
+  "decision": "rf10_2_answer_completeness_no_improvement",
+  "improved_case_count": 3,
+  "missing": [],
+  "regressed_case_count": 0
+}

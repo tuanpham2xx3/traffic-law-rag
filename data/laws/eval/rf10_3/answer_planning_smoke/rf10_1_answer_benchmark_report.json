@@ -1,0 +1,648 @@
+{
+  "campaign": "RF10.1",
+  "decision": "rf10_1_answer_benchmark_complete",
+  "git": {
+    "head": "a86151b6cc44d0092a56692af178cf418949012f",
+    "status_short": [
+      "M .gitignore",
+      " M docs/03-corpus-data/traffic-rag-retrieval-eval-bm25-hardening-plan.md",
+      " M frontend/src/App.routes.test.tsx",
+      " M frontend/src/App.tsx",
+      " M frontend/src/lib/api.test.ts",
+      " M frontend/src/lib/api.ts",
+      " M supabase/migrations/202606300003_be14_conversation_memory.sql",
+      " M tests/production/test_access_jwks.py",
+      " M tests/production/test_clarification_gate.py",
+      " M tests/test_gemini_runtime.py",
+      " M traffic_rag/auth/security.py",
+      " M traffic_rag/intake/clarification.py",
+      " M traffic_rag/integrations/supabase.py",
+      " M traffic_rag/runtime/gemini.py",
+      " M traffic_rag/storage/sqlite.py",
+      "?? .codex/",
+      "?? .graphifyignore",
+      "?? .tmp/",
+      "?? .vercel/",
+      "?? AGENTS.md",
+      "?? data/laws/eval/rf10/",
+      "?? data/laws/eval/rf10_1/",
+      "?? data/laws/eval/rf10_2/",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/733704626_122119420599023516_5029825976278567952_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/735193525_122117392910949290_5001790253645273915_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/736188317_122117413712949290_7956690925250126083_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737025869_122119477605023516_808857166055679217_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737091594_122117453732949290_8053396008280912137_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737619965_122117499104949290_2784431956503450688_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737746367_122119490673023516_1510818622324536815_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/738244316_122117651576949290_6413445149412474559_n.jpg",
+      "?? \"data/laws/raw/LAW-TTATGTDB-2024_bundle/738330589_122117557262949290_4863083171095325125_n (1).jpg\"",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/738330589_122117557262949290_4863083171095325125_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/739548530_122117574494949290_3677269882731732790_n.jpg",
+      "?? data/laws/raw/ND-241-2026/",
+      "?? data/laws/raw/TT-105-2026-BCA/",
+      "?? data/laws/raw/TT-51-2025-BCA/",
+      "?? data/laws/raw/validity_amendments/",
+      "?? data/laws/runtime/corpus/previous/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-cit02-candidate-20260704/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-cit02-ocrfix-20260704/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-amend-candidate-20260704-v5/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-amendments-20260704-v1/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v4/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v5/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v7/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v8/",
+      "?? deploy/local-production-like/",
+      "?? docs/05-phase-plans/traffic-rag-situation-parser-plan.md",
+      "?? docs/06-campaigns/traffic-rag-rf10-1-gemini-answer-benchmark-run-2026-07-09.md",
+      "?? docs/06-campaigns/traffic-rag-rf10-2-answer-completeness-run-2026-07-09.md",
+      "?? docs/06-campaigns/traffic-rag-rf10-parser-framework-graphiti-ablation-plan.md",
+      "?? docs/06-campaigns/traffic-rag-rf10-retrieval-decision-triage-run-2026-07-08.md",
+      "?? docs/07-production/be18-gemma-intake-policy-tags-plan.md",
+      "?? docs/07-production/be19-policy-clarification-source-verifier-recovery-plan.md",
+      "?? docs/07-production/police-source-verifier-overrefusal-fix-plan-2026-07-04.md",
+      "?? docs/07-production/traffic-rag-be-local-production-like-deployment-plan-2026-07-03.md",
+      "?? docs/07-production/traffic-rag-be-local-production-like-deployment-run-2026-07-03.md",
+      "?? evals/gold/reviews/rf2/",
+      "?? evals/gold/rf2/",
+      "?? supabase/migrations/202607030001_fix_sequence_number_ambiguity.sql",
+      "?? tests/test_gemini_runtime_comparison_benchmark.py",
+      "?? tests/test_intake_policy_agent.py",
+      "?? tests/test_rf10_1_answer_benchmark.py",
+      "?? tests/test_rf10_2_answer_completeness_gate.py",
+      "?? tests/test_rf10_3_answer_planning_gate.py",
+      "?? tests/test_rf10_benchmark_readiness_gate.py",
+      "?? tests/test_rf10_eval_set_gate.py",
+      "?? tests/test_rf10_official_worktree_gate.py",
+      "?? tests/test_rf10_retrieval_benchmark.py",
+      "?? tests/test_rf10_retrieval_decision_triage_gate.py",
+      "?? tests/test_rf10_setup_gate.py",
+      "?? tools/benchmark_gemini_runtime.py",
+      "?? tools/data/",
+      "?? traffic_eval/gates/rf10_1_answer_benchmark_gate.py",
+      "?? traffic_eval/gates/rf10_2_answer_completeness_gate.py",
+      "?? traffic_eval/gates/rf10_3_answer_planning_gate.py",
+      "?? traffic_eval/gates/rf10_benchmark_readiness_gate.py",
+      "?? traffic_eval/gates/rf10_eval_set_gate.py",
+      "?? traffic_eval/gates/rf10_official_worktree_gate.py",
+      "?? traffic_eval/gates/rf10_retrieval_benchmark_gate.py",
+      "?? traffic_eval/gates/rf10_retrieval_decision_triage_gate.py",
+      "?? traffic_eval/gates/rf10_setup_gate.py",
+      "?? traffic_rag/eval_ablation/",
+      "?? traffic_rag/intake/policy_agent.py"
+    ]
+  },
+  "inputs": {
+    "chunks_path": "data\\laws\\runtime\\corpus\\current\\corpus_v1_chunks.jsonl",
+    "chunks_sha256": "174da3757cd51bb46b29d18b151f6e88761ca07e52a25a3c7332d9276562028d",
+    "context_chars": 1200,
+    "context_chunks": 10,
+    "eval_cases_path": "data\\laws\\eval\\rf10\\eval_set\\eval_cases_normalized.json",
+    "eval_cases_sha256": "75b1a2956e03465604690b8999d4843b85a6a756fe90cd1add8ac0505e2f79c9",
+    "gemini_env": "config\\gemini.keys.env",
+    "max_cases": 5,
+    "prompt_variant": "gemini_answer_fact_slot_planner_v4",
+    "retrieval_results_path": "data\\laws\\eval\\rf10\\retrieval_benchmark_official\\rf10_retrieval_benchmark_results.jsonl",
+    "retrieval_results_sha256": "761eba24e7e38e5086811213ffe17468ddaf59bfeab3138db0bb3e15389dd066",
+    "selected_case_count": 5
+  },
+  "mode": "answer_generation",
+  "model_id": "gemini-3.1-flash-lite",
+  "retrieval_control": "B_parser_only_router_guard",
+  "summary": {
+    "cases": 5,
+    "citation_faithfulness_rate": 1.0,
+    "expected_citation_hit_rate": 0.6,
+    "input_tokens": 32439,
+    "latency_ms_avg": 1823.7808199948631,
+    "latency_ms_p95": 2399.9622000264935,
+    "mean_required_fact_coverage": 1.0,
+    "ok_rate": 1.0,
+    "output_tokens": 1208,
+    "refusal_rate": 0.0,
+    "total_tokens": 33647
+  },
+  "usage_after": [
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:81255c0c539e",
+      "usage": {
+        "daily_input_tokens": 6613,
+        "daily_output_tokens": 168,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 6781,
+        "input_tpm": 6613,
+        "rpd": 1,
+        "rpm": 1
+      },
+      "utilization": {
+        "rpd": 0.0022,
+        "rpm": 0.0833,
+        "tpm": 0.0294
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:bd5456ce0834",
+      "usage": {
+        "daily_input_tokens": 6648,
+        "daily_output_tokens": 148,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 6796,
+        "input_tpm": 6648,
+        "rpd": 1,
+        "rpm": 1
+      },
+      "utilization": {
+        "rpd": 0.0022,
+        "rpm": 0.0833,
+        "tpm": 0.0295
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:d6391c232000",
+      "usage": {
+        "daily_input_tokens": 6104,
+        "daily_output_tokens": 333,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 6437,
+        "input_tpm": 6104,
+        "rpd": 1,
+        "rpm": 1
+      },
+      "utilization": {
+        "rpd": 0.0022,
+        "rpm": 0.0833,
+        "tpm": 0.0271
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:f0410da2717a",
+      "usage": {
+        "daily_input_tokens": 6718,
+        "daily_output_tokens": 147,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 6865,
+        "input_tpm": 6718,
+        "rpd": 1,
+        "rpm": 1
+      },
+      "utilization": {
+        "rpd": 0.0022,
+        "rpm": 0.0833,
+        "tpm": 0.0299
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:2dc8169b0ae1",
+      "usage": {
+        "daily_input_tokens": 6356,
+        "daily_output_tokens": 412,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 6768,
+        "input_tpm": 6356,
+        "rpd": 1,
+        "rpm": 1
+      },
+      "utilization": {
+        "rpd": 0.0022,
+        "rpm": 0.0833,
+        "tpm": 0.0282
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:9408308b8bc4",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:10ab2c4cb305",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:9f480e3a58dc",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:8a870d9f8d8a",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:dd42e7ddf179",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    }
+  ],
+  "usage_before": [
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:81255c0c539e",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:bd5456ce0834",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:d6391c232000",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:f0410da2717a",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:2dc8169b0ae1",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:9408308b8bc4",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:10ab2c4cb305",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:9f480e3a58dc",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:8a870d9f8d8a",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    },
+    {
+      "alert_level": "normal",
+      "daily_reset_at": 1783666800,
+      "limits": {
+        "rpd": 450,
+        "rpm": 12,
+        "tpm": 225000
+      },
+      "minute_reset_at": 1783580580,
+      "model_id": "gemini-3.1-flash-lite",
+      "project_id": "key_sha256:dd42e7ddf179",
+      "usage": {
+        "daily_input_tokens": 0,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 0,
+        "input_tpm": 0,
+        "rpd": 0,
+        "rpm": 0
+      },
+      "utilization": {
+        "rpd": 0.0,
+        "rpm": 0.0,
+        "tpm": 0.0
+      }
+    }
+  ]
+}

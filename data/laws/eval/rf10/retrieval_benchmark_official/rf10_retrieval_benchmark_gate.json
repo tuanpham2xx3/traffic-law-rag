@@ -1,0 +1,68 @@
+{
+  "best_variant": "B_parser_only_router_guard",
+  "campaign": "RF10",
+  "case_count": 334,
+  "decision": "rf10_retrieval_only_benchmark_pass",
+  "gate": "rf10_retrieval_benchmark_gate",
+  "missing": [],
+  "mode": "retrieval-only",
+  "report_path": "data\\laws\\eval\\rf10\\retrieval_benchmark_official\\rf10_retrieval_benchmark_report.json",
+  "summary": {
+    "A_no_parser_no_framework": {
+      "cases": 334,
+      "exact_citation_hit_rate": 0.9191616766467066,
+      "expected_doc_hit_rate": 0.9910179640718563,
+      "fallback_rate": 0.0,
+      "hit_at_k": 0.9191616766467066,
+      "latency_ms_avg": 37.30987065836291,
+      "latency_ms_p95": 75.3518000128679,
+      "location_token_hit_rate": 0.9910179640718563,
+      "mrr": 0.44725905332192756
+    },
+    "B_parser_only_router_guard": {
+      "cases": 334,
+      "exact_citation_hit_rate": 0.9401197604790419,
+      "expected_doc_hit_rate": 0.9910179640718563,
+      "fallback_rate": 0.0,
+      "hit_at_k": 0.9401197604790419,
+      "latency_ms_avg": 25.906803591273068,
+      "latency_ms_p95": 77.12590001756325,
+      "location_token_hit_rate": 0.9970059880239521,
+      "mrr": 0.4872041631023667
+    },
+    "C_parser_framework": {
+      "cases": 334,
+      "exact_citation_hit_rate": 0.9341317365269461,
+      "expected_doc_hit_rate": 0.9940119760479041,
+      "fallback_rate": 0.592814371257485,
+      "hit_at_k": 0.9341317365269461,
+      "latency_ms_avg": 22.41594281656149,
+      "latency_ms_p95": 68.42909997794777,
+      "location_token_hit_rate": 0.9880239520958084,
+      "mrr": 0.4788458796692329
+    },
+    "D_parser_framework_graphiti_frozen": {
+      "cases": 334,
+      "exact_citation_hit_rate": 0.9341317365269461,
+      "expected_doc_hit_rate": 0.9940119760479041,
+      "fallback_rate": 0.592814371257485,
+      "hit_at_k": 0.9341317365269461,
+      "latency_ms_avg": 22.97336736507156,
+      "latency_ms_p95": 73.2164999935776,
+      "location_token_hit_rate": 0.9880239520958084,
+      "mrr": 0.4788458796692329
+    }
+  },
+  "warnings": [
+    {
+      "details": [
+        "ND-168-2024::dieu_32::khoan_1::diem_b::0583",
+        "ND-168-2024::dieu_7::khoan_2::diem_l::0155",
+        "ND-168-2024::validity::0001"
+      ],
+      "excluded_case_count": 4,
+      "requirement": "expected_citations_in_corpus",
+      "status": "excluded_from_evaluated_subset"
+    }
+  ]
+}

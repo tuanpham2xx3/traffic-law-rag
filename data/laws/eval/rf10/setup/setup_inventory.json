@@ -1,0 +1,267 @@
+{
+  "agent_assisted_eval": {
+    "allowed_roles": [
+      "critique",
+      "triage",
+      "adversarial_case_generation"
+    ],
+    "disabled_for_phase_0_1": true,
+    "final_answer_generation_allowed": false,
+    "sole_judge_allowed": false
+  },
+  "authoritative_scope": "non_authoritative_setup_smoke_only",
+  "campaign": "RF10",
+  "checks": {
+    "agent_setup_resolved_or_disabled": true,
+    "clean_checkpoint_resolved": true,
+    "corpus_path_resolved": true,
+    "current_worktree_authoritative": false,
+    "current_worktree_smoke_only": true,
+    "eval_set_source_resolved": true,
+    "gemini_model_lock_pass": true,
+    "graphiti_frozen_evidence_resolved": true,
+    "location_metadata_resolved": true,
+    "no_unresolved_required_inputs_for_phase_0_1": true,
+    "repo_state_recorded": true,
+    "retrieval_only_mode_approved": true,
+    "validity_metadata_resolved": true
+  },
+  "corpus": {
+    "bm25_index": {
+      "bytes": 15375273,
+      "exists": true,
+      "path": "data\\laws\\runtime\\corpus\\current\\corpus_v1_bm25.json",
+      "sha256": "631e86ade6b92c7a4d438404fc8f6e14db8c897414f2689b0f760fe32f588410"
+    },
+    "chunks": {
+      "bytes": 16314751,
+      "exists": true,
+      "path": "data\\laws\\runtime\\corpus\\current\\corpus_v1_chunks.jsonl",
+      "sha256": "174da3757cd51bb46b29d18b151f6e88761ca07e52a25a3c7332d9276562028d"
+    },
+    "lookup": {
+      "bytes": 4937560,
+      "exists": true,
+      "path": "data\\laws\\runtime\\corpus\\current\\corpus_v1_lookup.json",
+      "sha256": "ee5f08e2bb4ada083ecd17f2ab679c2182b622eaecd06f49bb3b0c5a796183cb"
+    },
+    "manifest": {
+      "bytes": 1123,
+      "exists": true,
+      "path": "data\\laws\\runtime\\corpus\\current\\corpus-manifest.json",
+      "sha256": "a7d9857677a7ecbaf35db8c8244acad1f65878ccff28a41ec042e3db54015f5d"
+    }
+  },
+  "decision": "rf10_setup_pass",
+  "eval_sources": [
+    {
+      "bytes": 20825,
+      "exists": true,
+      "path": "tests\\fixtures\\situation-parser-gold-v1.yaml",
+      "sha256": "ac7c0ae7297bed5d3192a8dd56d0f0cbb214328a6388fff6e58c83983f2b8dc7"
+    },
+    {
+      "bytes": 2691,
+      "exists": true,
+      "path": "tests\\fixtures\\framework-scenario-answer-real-corpus-gold-v1.yaml",
+      "sha256": "d36f0b200c4db95fc2c556a28e5832ffd78d84886175be2c70ffe036db60201c"
+    },
+    {
+      "bytes": 975,
+      "exists": true,
+      "path": "tests\\fixtures\\framework-scenario-gold-v1.yaml",
+      "sha256": "30e41c08d10355892f731aeafa070895550211c9e7b58ede763b44a39ad4e2de"
+    },
+    {
+      "bytes": 4206,
+      "exists": true,
+      "path": "tests\\fixtures\\framework-scenario-answer-gold-v1.yaml",
+      "sha256": "a4ea7b7f81e6ac87c0b8f7d55be7ce0bb284272d0b3eb59340f4e82d24a92884"
+    },
+    {
+      "bytes": 6049,
+      "exists": true,
+      "path": "tests\\fixtures\\validity-gold-set.yaml",
+      "sha256": "d39da4241bcd690f54ebbb5192da50a305ac377e0bac5c5c4215f497ce150b41"
+    },
+    {
+      "bytes": 9202,
+      "exists": true,
+      "path": "tests\\fixtures\\retrieval-gold-set.yaml",
+      "sha256": "f8565bfec9b43574a2f95761a14ecd0cb4943e161580dd4a63d473b04e73c212"
+    },
+    {
+      "bytes": 9502,
+      "exists": true,
+      "path": "tests\\fixtures\\multihop-gold-set.yaml",
+      "sha256": "9766d5cf7204ce44d04b55f2df58bcaf6f61441ce8888ebea181fe5351c1fd37"
+    },
+    {
+      "bytes": 11447,
+      "exists": true,
+      "path": "tests\\fixtures\\rag-answer-gold-set.yaml",
+      "sha256": "a12532842ce95d1397e79fe89d61d6590a1de14ab0604d03ee8c04e9af99db05"
+    },
+    {
+      "bytes": 192156,
+      "exists": true,
+      "path": "tests\\fixtures\\retrieval-bm25-hardening-gold-v2-dev-validation.yaml",
+      "sha256": "76f1718a62f72b4a1a0a906847d139e8b36ae165a44acd156cc289d74634ea4d"
+    }
+  ],
+  "gate": "rf10_setup_gate",
+  "gemini": {
+    "api_key_count": 10,
+    "env_path": "config\\gemini.keys.env",
+    "env_path_exists": true,
+    "model_id": "gemini-3.1-flash-lite",
+    "model_lock": "gemini-3.1-flash-lite",
+    "model_lock_pass": true,
+    "project_count": 10,
+    "provider": "google_gemini",
+    "usage_daily_limit": 450,
+    "usage_database_path": "state\\gemini_api_usage.sqlite3",
+    "usage_rpm_limit": 12,
+    "usage_tpm_limit": 225000,
+    "usage_tracking_enabled": true
+  },
+  "git": {
+    "clean_checkpoint": "rf9.3-release-freeze-clean",
+    "clean_checkpoint_commit": "de96896d2547706d7e4489cd9be57907cbb1f958",
+    "log_oneline_5": [
+      "a86151b Record RF9.4 cleanup checkpoint",
+      "e178059 Add RF9.4 external cleanup gate",
+      "e4f10d7 Record RF9.3 release checkpoint",
+      "de96896 Add RF9.3 release cleanup and clean freeze",
+      "4abc512 Add RF9.2 release freeze gate"
+    ],
+    "rf9_tags": [
+      "rf9.3-release-freeze-clean",
+      "rf9.4-final-cleanup-blocked"
+    ],
+    "status_short": [
+      "M .gitignore",
+      " M docs/03-corpus-data/traffic-rag-retrieval-eval-bm25-hardening-plan.md",
+      " M frontend/src/App.routes.test.tsx",
+      " M frontend/src/App.tsx",
+      " M frontend/src/lib/api.test.ts",
+      " M frontend/src/lib/api.ts",
+      " M supabase/migrations/202606300003_be14_conversation_memory.sql",
+      " M tests/production/test_access_jwks.py",
+      " M tests/production/test_clarification_gate.py",
+      " M tests/test_gemini_runtime.py",
+      " M traffic_rag/auth/security.py",
+      " M traffic_rag/intake/clarification.py",
+      " M traffic_rag/integrations/supabase.py",
+      " M traffic_rag/runtime/gemini.py",
+      " M traffic_rag/storage/sqlite.py",
+      "?? .codex/",
+      "?? .graphifyignore",
+      "?? .tmp/",
+      "?? .vercel/",
+      "?? AGENTS.md",
+      "?? data/laws/eval/rf10/",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/733704626_122119420599023516_5029825976278567952_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/735193525_122117392910949290_5001790253645273915_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/736188317_122117413712949290_7956690925250126083_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737025869_122119477605023516_808857166055679217_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737091594_122117453732949290_8053396008280912137_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737619965_122117499104949290_2784431956503450688_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/737746367_122119490673023516_1510818622324536815_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/738244316_122117651576949290_6413445149412474559_n.jpg",
+      "?? \"data/laws/raw/LAW-TTATGTDB-2024_bundle/738330589_122117557262949290_4863083171095325125_n (1).jpg\"",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/738330589_122117557262949290_4863083171095325125_n.jpg",
+      "?? data/laws/raw/LAW-TTATGTDB-2024_bundle/739548530_122117574494949290_3677269882731732790_n.jpg",
+      "?? data/laws/raw/ND-241-2026/",
+      "?? data/laws/raw/TT-105-2026-BCA/",
+      "?? data/laws/raw/TT-51-2025-BCA/",
+      "?? data/laws/raw/validity_amendments/",
+      "?? data/laws/runtime/corpus/previous/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-cit02-candidate-20260704/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-cit02-ocrfix-20260704/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-amend-candidate-20260704-v5/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-amendments-20260704-v1/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v4/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v5/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v7/",
+      "?? data/laws/runtime/corpus/releases/corpus-v1-validity-candidate-20260704-v8/",
+      "?? deploy/local-production-like/",
+      "?? docs/05-phase-plans/traffic-rag-situation-parser-plan.md",
+      "?? docs/06-campaigns/traffic-rag-rf10-parser-framework-graphiti-ablation-plan.md",
+      "?? docs/07-production/be18-gemma-intake-policy-tags-plan.md",
+      "?? docs/07-production/be19-policy-clarification-source-verifier-recovery-plan.md",
+      "?? docs/07-production/police-source-verifier-overrefusal-fix-plan-2026-07-04.md",
+      "?? docs/07-production/traffic-rag-be-local-production-like-deployment-plan-2026-07-03.md",
+      "?? docs/07-production/traffic-rag-be-local-production-like-deployment-run-2026-07-03.md",
+      "?? evals/gold/reviews/rf2/",
+      "?? evals/gold/rf2/",
+      "?? supabase/migrations/202607030001_fix_sequence_number_ambiguity.sql",
+      "?? tests/test_gemini_runtime_comparison_benchmark.py",
+      "?? tests/test_intake_policy_agent.py",
+      "?? tests/test_rf10_benchmark_readiness_gate.py",
+      "?? tests/test_rf10_eval_set_gate.py",
+      "?? tests/test_rf10_official_worktree_gate.py",
+      "?? tests/test_rf10_setup_gate.py",
+      "?? tools/benchmark_gemini_runtime.py",
+      "?? tools/data/",
+      "?? traffic_eval/gates/rf10_benchmark_readiness_gate.py",
+      "?? traffic_eval/gates/rf10_eval_set_gate.py",
+      "?? traffic_eval/gates/rf10_official_worktree_gate.py",
+      "?? traffic_eval/gates/rf10_setup_gate.py",
+      "?? traffic_rag/eval_ablation/",
+      "?? traffic_rag/intake/policy_agent.py"
+    ]
+  },
+  "graphiti_frozen_evidence": [
+    {
+      "bytes": 660,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf9\\graph_build\\graph_build_report.json",
+      "sha256": "3e7d7f696b3286b70b7ded6a0ec38f37c6ef324db6ca72e53a00a507a52099da"
+    },
+    {
+      "bytes": 306,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf9\\graph_build\\graph_provenance_report.json",
+      "sha256": "362724a7e162276280ff4aed5bd5b04d13281290ced087dff0e66e95a308ce6b"
+    },
+    {
+      "bytes": 1126,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf9\\design\\graphiti_schema_contract.json",
+      "sha256": "0394638184dbb4eeb0dc9aebbe90b177612d05dab3e735721eecbea6fcde372d"
+    },
+    {
+      "bytes": 507,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf9\\design\\graphiti_route_policy.json",
+      "sha256": "3657a49ae31ae588776e001cb0239594f2e06ecc0732230fbc998756ba98ef7c"
+    },
+    {
+      "bytes": 1960,
+      "exists": true,
+      "path": "data\\laws\\eval\\rf9\\decision\\report.json",
+      "sha256": "1bc90d91f638ba7f39826c1a38bef1d6ba9e647d81819fb6c37246cc5e0b1f67"
+    }
+  ],
+  "metadata": {
+    "location": {
+      "bytes": 2563,
+      "exists": true,
+      "path": "data\\laws\\metadata\\documents.yaml",
+      "sha256": "ae60fdf27bda5bd4e75a3f1a86d7af2564d83a9ec35795183c8fbe0d0776e40c"
+    },
+    "validity": {
+      "bytes": 23465,
+      "exists": true,
+      "path": "data\\laws\\metadata\\validity_overrides.yaml",
+      "sha256": "986d82f757837e061be92dde743fa55c1608272f70753c8ab1e12753a676add5"
+    }
+  },
+  "missing": [],
+  "mode": "retrieval-only",
+  "official_benchmark_blockers": [
+    "current_worktree_dirty_non_authoritative",
+    "create_or_use_separate_clean_worktree_before_official_benchmark"
+  ]
+}

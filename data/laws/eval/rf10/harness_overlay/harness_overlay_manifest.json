@@ -1,0 +1,146 @@
+﻿{
+    "campaign":  "RF10",
+    "mode":  "retrieval-only",
+    "baseline_checkpoint":  "rf9.3-release-freeze-clean",
+    "baseline_commit":  "de96896d2547706d7e4489cd9be57907cbb1f958",
+    "overlay_source":  "C:\\PROJECT\\GP",
+    "official_worktree":  "C:\\PROJECT\\GP-rf10-official",
+    "note":  "RF10 benchmark harness overlay on clean baseline; production baseline source remains checkpoint commit.",
+    "files":  [
+                  {
+                      "path":  "traffic_rag\\eval_ablation\\retrieval_benchmark.py",
+                      "sha256":  "5ffb4652f3f069de99acef1728c99630861bb2b5e35b5d6b1a3208745ffa6773",
+                      "bytes":  20797
+                  },
+                  {
+                      "path":  "traffic_rag\\eval_ablation\\schemas.py",
+                      "sha256":  "f396242c4ab2fbb268e40529e437954b880f6f21917faca3a05f35be1f348345",
+                      "bytes":  15408
+                  },
+                  {
+                      "path":  "traffic_rag\\eval_ablation\\__init__.py",
+                      "sha256":  "a7c554e07f69f8ec8f653a6a1d9e0a7e4d34396f5d600cac34582201d141487a",
+                      "bytes":  40
+                  },
+                  {
+                      "path":  "traffic_eval\\gates\\rf10_setup_gate.py",
+                      "sha256":  "5bf69b9fb7cb852b978dc155ee236292840cb9b768aecc624ba3bfd4dac383d1",
+                      "bytes":  12705
+                  },
+                  {
+                      "path":  "traffic_eval\\gates\\rf10_eval_set_gate.py",
+                      "sha256":  "7f598aa05bb8207a34e7a4b4af7106ec7d588fe6b3b8440ab1d8ea2aecba30bd",
+                      "bytes":  9688
+                  },
+                  {
+                      "path":  "traffic_eval\\gates\\rf10_official_worktree_gate.py",
+                      "sha256":  "b382d71ec6f85b5a2bd1fb2718cd4feefb47592e2268aa64588e2a34d67446e6",
+                      "bytes":  8394
+                  },
+                  {
+                      "path":  "traffic_eval\\gates\\rf10_benchmark_readiness_gate.py",
+                      "sha256":  "f0bd7b91eab020d3695878d3ba916d8b9bf2635aabe38262b69b45f6f324363c",
+                      "bytes":  6377
+                  },
+                  {
+                      "path":  "traffic_eval\\gates\\rf10_retrieval_benchmark_gate.py",
+                      "sha256":  "38e7746658af4ec25970d276cf093f83f849507202a3e81d9fdfdd5d0bb8c23f",
+                      "bytes":  6169
+                  },
+                  {
+                      "path":  "tests\\test_rf10_retrieval_benchmark.py",
+                      "sha256":  "92330d907a304cfe9546ea8dfd637a91ade744cf8e3bfad875a8a35b117e6d5e",
+                      "bytes":  2767
+                  },
+                  {
+                      "path":  "tests\\test_rf10_eval_set_gate.py",
+                      "sha256":  "cb74b95c24b966c46b0671de6ec8b000d89f34b02ec7aad10b54d479be5a67d5",
+                      "bytes":  4178
+                  },
+                  {
+                      "path":  "tests\\test_rf10_setup_gate.py",
+                      "sha256":  "2058987240a21296018b487875231918dc4948431c4e540ef5c873bbd0b0e8bb",
+                      "bytes":  2214
+                  },
+                  {
+                      "path":  "tests\\test_rf10_official_worktree_gate.py",
+                      "sha256":  "16e39aac3fe98836902ee15ccd21103782de699e6d818dc5348df03f373d9982",
+                      "bytes":  1217
+                  },
+                  {
+                      "path":  "tests\\test_rf10_benchmark_readiness_gate.py",
+                      "sha256":  "96d3c48f649c2c77f7e4a3d3b23288c48974802161e3ff47aff098f72059073c",
+                      "bytes":  2275
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\eval_set\\eval_cases_normalized.json",
+                      "sha256":  "75b1a2956e03465604690b8999d4843b85a6a756fe90cd1add8ac0505e2f79c9",
+                      "bytes":  440753
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\eval_set\\eval_cases_raw.json",
+                      "sha256":  "da8667603e43d40bd200f76bc55ba890dcb9051f6b3ce40dd0c252c282a961be",
+                      "bytes":  359353
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\eval_set\\eval_set_freeze_report.md",
+                      "sha256":  "5ccfee8732d1f0ab4125ece276d65f57b5e0c3f59b8611588e169bc4ffdf8ceb",
+                      "bytes":  861
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\eval_set\\eval_set_summary.json",
+                      "sha256":  "8f08eff07cbddc89ef4f081ab1ff502bdbda6f59b6db07e80b5ef2e2becdb045",
+                      "bytes":  3603
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\eval_set\\missing_requirements.json",
+                      "sha256":  "b30adae87cde64e42806f2d14dcaae2f8efa98bbe7c102ededed594e505abf60",
+                      "bytes":  152
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\setup\\missing_requirements.json",
+                      "sha256":  "fcb8bf6a87d6378b08c26c348081ca79abb576adab6096c87ad743ed0f6519e2",
+                      "bytes":  272
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\setup\\setup_inventory.json",
+                      "sha256":  "e95f0c4cc5dc7293f4784c8b1cb8385d4b9a36312bcc955ef9ab854287a76485",
+                      "bytes":  11216
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\setup\\setup_summary.md",
+                      "sha256":  "91365664f22821273d61580cfd828a52a1e156f93980fbebc4a9b0a6af402cd7",
+                      "bytes":  1009
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\official_worktree\\missing_requirements.json",
+                      "sha256":  "e72eadff6e17c61e26d1932ad02b3180dac1d4e1615c90519b02d5fa9da1fdec",
+                      "bytes":  135
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\official_worktree\\official_worktree_report.json",
+                      "sha256":  "0e1118abe79bd63e8a0c2dc29ad796cb0615351c102eedbaf46157337ebba28f",
+                      "bytes":  1068
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\official_worktree\\official_worktree_report.md",
+                      "sha256":  "3de9a8b7290e3b14b2b0c9562857301b427c2263ed63543ceaba58527818566f",
+                      "bytes":  346
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\readiness\\benchmark_readiness.json",
+                      "sha256":  "866478cc78ada538715c15111c86f8194b090c6d7131c4e80fbebb3a91f2b08f",
+                      "bytes":  1225
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\readiness\\benchmark_readiness.md",
+                      "sha256":  "41c8d6d26263ce9a4a26b9d85967ae81549af571b1a5f9ff3496cda6481ba206",
+                      "bytes":  306
+                  },
+                  {
+                      "path":  "data\\laws\\eval\\rf10\\readiness\\missing_requirements.json",
+                      "sha256":  "d858a92bf76059a5f59cf28c66d429d16295177824135ab1da4679cbcaf6af71",
+                      "bytes":  138
+                  }
+              ]
+}
