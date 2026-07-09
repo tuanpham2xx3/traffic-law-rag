@@ -148,6 +148,10 @@ SMALLTALK_GREETING_NORMALIZED = {
     "chao",
     "chao ban",
     "alo",
+    "cam on",
+    "cam on ban",
+    "ok",
+    "oke",
 }
 LEGAL_SIGNAL_NORMALIZED = (
     "phat",

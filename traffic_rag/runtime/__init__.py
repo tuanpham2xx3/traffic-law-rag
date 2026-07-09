@@ -41,6 +41,7 @@ from traffic_rag.runtime.source_verification import (
 
 from traffic_rag.corpus_release import sha256_file
 from traffic_rag.config import ProductionConfig
+from traffic_rag.conversation.context_fingerprint import build_context_fingerprint_from_messages
 
 
 RUNTIME_VERSION = "traffic-rag-production-runtime-v4"
@@ -681,6 +682,7 @@ class ProductionRuntime:
             extra_config={
                 "route_decision": route_decision,
                 "dialogue_context_sha256": sha256_text(json.dumps(context[-6:], ensure_ascii=False, sort_keys=True)),
+                "conversation_context_fingerprint": build_context_fingerprint_from_messages(context[-6:]),
             },
         )
 

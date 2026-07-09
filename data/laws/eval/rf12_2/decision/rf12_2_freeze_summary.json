@@ -1,0 +1,31 @@
+{
+  "base_before_freeze": "2e4a6c0",
+  "branch": "main",
+  "checkpoint": "RF12.2-F All-Flow Stability Freeze",
+  "context_limited": true,
+  "decision": "rf12_2_all_flow_stability_pass_context_limited",
+  "dirty_out_of_scope_recorded": true,
+  "metrics": {
+    "case_count": 240,
+    "context_fingerprint_present_rate": 1.0,
+    "fail_closed_count": 8,
+    "failure_count": 0,
+    "invented_citation_count": 0,
+    "legal_question_not_required_count": 0,
+    "ok_rate": 1.0,
+    "p95_latency_ms": 441.3495999760926,
+    "p99_latency_ms": 575.1296000089496,
+    "route_accuracy": 1.0,
+    "smalltalk_gemma_call_count": 0,
+    "smalltalk_provider_call_count": 0,
+    "smalltalk_rag_call_count": 0
+  },
+  "reproducibility": {
+    "benchmark_gate": "rf12_2_all_flow_benchmark_pass",
+    "decision_gate": "rf12_2_all_flow_stability_pass_context_limited",
+    "eval_set_gate": "rf12_2_eval_set_pass",
+    "regression_tests": "51 passed",
+    "rf12_2_tests": "7 passed"
+  },
+  "scope_note": "Context-limited all-flow stability freeze before RF13; does not claim full Supabase-backed context persistence readiness."
+}

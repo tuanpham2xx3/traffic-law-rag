@@ -97,6 +97,7 @@ def safe_metadata(identity: CacheIdentity, *, namespace: str, cache_key: str | N
         "source_fingerprints": _normalized_mapping(identity.source_fingerprints),
         "router_variant": identity.router_variant,
         "runtime_schema_version": identity.runtime_schema_version,
+        "extra_config": _normalized_mapping(identity.extra_config),
     }
 
 
