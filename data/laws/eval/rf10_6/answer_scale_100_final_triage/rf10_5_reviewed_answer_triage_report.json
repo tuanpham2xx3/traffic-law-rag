@@ -1,0 +1,41 @@
+{
+  "benchmark_summary": {
+    "cases": 100,
+    "citation_faithfulness_rate": 1.0,
+    "context_chars": 1200,
+    "context_chunks": 10,
+    "error_counts": {},
+    "expected_citation_hit_rate": 0.9,
+    "input_tokens": 561082,
+    "latency_ms_avg": 1928.7196320004296,
+    "latency_ms_p95": 2931.3936000107788,
+    "max_cases": 100,
+    "mean_required_fact_coverage": 0.9941666666666668,
+    "ok_rate": 1.0,
+    "output_tokens": 24944,
+    "prompt_variant": "gemini_answer_fact_slot_planner_v4",
+    "refusal_rate": 0.0,
+    "report": "data\\laws\\eval\\rf10_6\\answer_scale_100_final\\rf10_1_answer_benchmark_report.json",
+    "reported_mean_required_fact_coverage": 0.9941666666666668,
+    "selected_case_count": 100,
+    "total_tokens": 586026
+  },
+  "campaign": "RF10.5",
+  "decision": "rf10_5_reviewed_answer_triage_complete",
+  "inputs": {
+    "benchmark_report": "data\\laws\\eval\\rf10_6\\answer_scale_100_final_gate\\rf10_4_scale_answer_benchmark_report.json",
+    "benchmark_results": "data\\laws\\eval\\rf10_6\\answer_scale_100_final\\rf10_1_answer_benchmark_results.jsonl",
+    "low_threshold": 0.5,
+    "rf10_3_delta": "data\\laws\\eval\\rf10_6\\answer_scale_100_final_gate\\rf10_3_to_rf10_4_delta_cases.jsonl"
+  },
+  "low_coverage_by_cause": {},
+  "low_coverage_count": 0,
+  "missing": [],
+  "recommendations": [
+    "Track minor RF10.3 regression cases, but do not change planner v4 unless the same cases fail after gold cleanup."
+  ],
+  "regression_by_cause": {
+    "minor_coverage_regression": 1
+  },
+  "regression_count": 1
+}

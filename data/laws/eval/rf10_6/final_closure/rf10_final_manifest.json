@@ -1,0 +1,59 @@
+{
+  "answer_summary": {
+    "cases": 100,
+    "citation_faithfulness_rate": 1.0,
+    "expected_citation_hit_rate": 0.9,
+    "input_tokens": 561082,
+    "latency_ms_avg": 1928.7196320004296,
+    "latency_ms_p95": 2931.3936000107788,
+    "mean_required_fact_coverage": 0.9941666666666668,
+    "ok_rate": 1.0,
+    "output_tokens": 24944,
+    "refusal_rate": 0.0,
+    "total_tokens": 586026
+  },
+  "artifact_sha256": {
+    "answer_report": "9e4d3954e5cedb0e81f6afe6f9425c716fee5f2c9fa7af8238420aba4a71fc63",
+    "eval_cases": "8ff97bf28c94cc23c52cf24f330745e1887adadd18b76936b76950dc958086e6",
+    "metadata_guard": "fb01bc9525e0da30faaba7687b19c2fd751499b7109d8f0cef3fc8cee6d052fc",
+    "retrieval_decision": "4741fb0dfc50e3fb513a82dc385c04da01007768a4b77a4a1246b382b52dfd0e",
+    "scale_gate": "5559c6051007dc852c4076a8edc8a0736ace592f8a2a507995f753ce8f8c44a1",
+    "triage_report": "8ee32a414257d4acd5af1da856861d1a7ff929c6791ac8282cd276e96f1a7337"
+  },
+  "campaign": "RF10",
+  "decision": "rf10_closed_cleaned_100_case_answer_benchmark_pass",
+  "graphiti_gain": "unproven_until_concrete_graph_facts_artifact_is_consumed",
+  "model": "gemini-3.1-flash-lite",
+  "official_answer_eval_input": "data\\laws\\eval\\rf10_6\\eval_set_answer_gold_cleaned\\eval_cases_answer_gold_cleaned.json",
+  "prompt_variant": "gemini_answer_fact_slot_planner_v4",
+  "retrieval_control": "B_parser_only_router_guard",
+  "retrieval_decision": "B_parser_only_router_guard_selected_for_RF10_1",
+  "scale_candidate": {
+    "cases": 100,
+    "citation_faithfulness_rate": 1.0,
+    "context_chars": 1200,
+    "context_chunks": 10,
+    "error_counts": {},
+    "expected_citation_hit_rate": 0.9,
+    "input_tokens": 561082,
+    "latency_ms_avg": 1928.7196320004296,
+    "latency_ms_p95": 2931.3936000107788,
+    "max_cases": 100,
+    "mean_required_fact_coverage": 0.9941666666666668,
+    "ok_rate": 1.0,
+    "output_tokens": 24944,
+    "prompt_variant": "gemini_answer_fact_slot_planner_v4",
+    "refusal_rate": 0.0,
+    "report": "data\\laws\\eval\\rf10_6\\answer_scale_100_final\\rf10_1_answer_benchmark_report.json",
+    "reported_mean_required_fact_coverage": 0.9941666666666668,
+    "selected_case_count": 100,
+    "total_tokens": 586026
+  },
+  "triage_summary": {
+    "low_coverage_count": 0,
+    "regression_by_cause": {
+      "minor_coverage_regression": 1
+    },
+    "regression_count": 1
+  }
+}

@@ -1,0 +1,21 @@
+# RF10.6 Answer-Scope Metadata Gold Cleanup
+
+Decision: `rf10_6_answer_scope_metadata_gold_cleanup_applied`
+Answer cases: `100`
+Changed cases: `13`
+
+## Changed Cases
+
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_val_tt65_effective_from_2025`
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_val_tt47_replaces_tt16_from_2025`
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_val_tt79_old_machine_registration_until_2026`
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_val_tt79_old_registration_forms_until_2025`
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_new_dev_005_old_a1_exchange`
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_new_dev_008_preapproved_expressway_project`
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_new_dev_013_road_law_effective_date`
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_new_dev_015_unresolved_violation_registration`
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_new_dev_016_old_a1_unexchanged_scope`
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_new_dev_018_old_b1_auto_exchange`
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_new_dev_021_existing_expressway_transition`
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_dev_gqv2_new_dev_026_road_law_early_effective_provisions`
+- `retrieval_bm25_hardening_gold_v2_dev_validation::gqv2_validation_gqv2_val_044_tt47_replacement_date`
