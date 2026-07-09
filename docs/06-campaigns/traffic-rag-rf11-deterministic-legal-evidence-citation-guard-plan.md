@@ -1,6 +1,6 @@
 # RF11 Deterministic Legal Evidence & Citation Guard
 
-Status: planned, RF11.0 complete
+Status: implemented through RF11.5 limited-scope decision
 
 ## Baseline
 
@@ -418,15 +418,42 @@ data/laws/runtime/legal_index/current/
 - [x] RF11.0 legal unit index implemented.
 - [x] RF11.0 tests pass.
 - [x] RF11.0 gate passes with warnings.
-- [ ] RF11.1 legal evidence pack builder implemented.
-- [ ] RF11.1 gate passes.
-- [ ] RF11.2 citation auditor implemented.
-- [ ] RF11.2 gate passes.
-- [ ] RF11.3 runtime integration implemented behind feature guard.
-- [ ] RF11.3 gate passes.
-- [ ] RF11.4 legal enumeration benchmark built and run.
-- [ ] RF11.4 gate passes or records no-improvement decision.
-- [ ] RF11.5 production guard decision recorded.
+- [x] RF11.1 legal evidence pack builder implemented.
+- [x] RF11.1 gate passes.
+- [x] RF11.2 citation auditor implemented.
+- [x] RF11.2 gate passes.
+- [x] RF11.3 runtime integration implemented behind feature guard.
+- [x] RF11.3 gate passes.
+- [x] RF11.4 legal enumeration benchmark built and run.
+- [x] RF11.4 gate passes or records no-improvement decision.
+- [x] RF11.5 production guard decision recorded.
+
+## Current Implementation Result
+
+Verification commands:
+
+```powershell
+py -3 -m pytest tests/test_rf11_0_legal_unit_index.py tests/test_rf11_1_legal_evidence_pack.py tests/test_rf11_2_citation_auditor.py tests/test_rf11_3_runtime_integration.py tests/test_rf11_4_legal_enumeration_benchmark.py tests/test_rf11_5_production_guard_decision.py -q
+
+py -3 -m traffic_eval.gates.rf11_0_legal_unit_index_gate --corpus data/laws/runtime/corpus/current/corpus_v1_chunks.jsonl --out-dir data/laws/runtime/legal_index/current --ci
+py -3 -m traffic_eval.gates.rf11_1_legal_evidence_pack_gate --ci
+py -3 -m traffic_eval.gates.rf11_2_citation_auditor_gate --ci
+py -3 -m traffic_eval.gates.rf11_3_runtime_integration_gate --ci
+py -3 -m traffic_eval.gates.rf11_4_legal_enumeration_benchmark_gate --ci
+py -3 -m traffic_eval.gates.rf11_5_production_guard_decision_gate --ci
+```
+
+Results:
+
+- RF11.0: `rf11_0_legal_unit_index_pass_with_warnings`
+- RF11.1: `rf11_1_legal_evidence_pack_pass`
+- RF11.2: `rf11_2_citation_auditor_pass`
+- RF11.3: `rf11_3_runtime_integration_pass`
+- RF11.4: `rf11_4_legal_enumeration_benchmark_pass`
+- RF11.5: `rf11_enable_for_legal_location_queries`
+- Tests: `23 passed`
+
+RF11.4 currently runs a deterministic smoke benchmark over the generated RF11.1/RF11.2 artifacts. This is sufficient for the RF11.5 limited-scope decision, but not sufficient to enable RF11 for all answer generation. The all-traffic decision still requires a larger official benchmark, as described above.
 
 ## Final Success Criteria
 
@@ -441,4 +468,3 @@ RF11 is successful only when:
 - enumeration completeness is at least `0.90`.
 - required fact coverage is at least `0.90`.
 - no regression versus RF10.3/RF10.4 answer quality is observed.
-
