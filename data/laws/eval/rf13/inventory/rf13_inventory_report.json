@@ -1,0 +1,17 @@
+{
+  "campaign": "RF13.0",
+  "checks": {
+    "auth_session_path": true,
+    "code_paths_present": true,
+    "encryption_key": false,
+    "logging_path": true,
+    "migration_check": true,
+    "rollback_flag": true,
+    "supabase_production_like_env": false
+  },
+  "decision": "rf13_inventory_pass_with_warnings",
+  "missing_requirements": [
+    "supabase_production_like_env",
+    "encryption_key"
+  ]
+}

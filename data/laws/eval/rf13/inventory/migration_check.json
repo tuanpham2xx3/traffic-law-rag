@@ -1,0 +1,22 @@
+{
+  "markers": {
+    "chat_idempotency": true,
+    "content_ciphertext": true,
+    "public.conversations": true,
+    "public.messages": true,
+    "sequence_number": true,
+    "tombstone_owned_conversation": true
+  },
+  "migration_dir_present": true,
+  "migration_files": [
+    "supabase\\migrations\\202606300001_be11_chat_history.sql",
+    "supabase\\migrations\\202606300002_be12a_product_analytics.sql",
+    "supabase\\migrations\\202606300003_be14_conversation_memory.sql",
+    "supabase\\migrations\\202606300004_be14b_memory_lifecycle.sql",
+    "supabase\\migrations\\202606300005_be14c_memory_trust_lifecycle.sql",
+    "supabase\\migrations\\202606300006_be15_clarification_gate.sql",
+    "supabase\\migrations\\202607020001_one_time_answer_feedback.sql",
+    "supabase\\migrations\\202607030001_fix_sequence_number_ambiguity.sql"
+  ],
+  "passed": true
+}

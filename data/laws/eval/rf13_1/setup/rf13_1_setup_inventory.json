@@ -1,0 +1,30 @@
+{
+  "campaign": "RF13.1",
+  "checks": {
+    "canary_assignment_available": true,
+    "flags_exist": true,
+    "helper_paths_present": true,
+    "kill_switch_available": true,
+    "observation_schema_available": true,
+    "redaction_scan_available": true,
+    "rf11_legal_location_only": true,
+    "rf12_2_completed": true,
+    "rf13_completed": true,
+    "rollback_route_available": true
+  },
+  "decision": "rf13_1_inventory_pass_with_warnings",
+  "evidence_mode": "prod_like_local_rehearsal",
+  "helper_paths": {
+    "traffic_rag\\runtime\\rf13_flags.py": true,
+    "traffic_rag\\runtime\\rf13_observation.py": true,
+    "traffic_rag\\runtime\\rf13_redaction.py": true,
+    "traffic_rag\\runtime\\rf13_rollback.py": true,
+    "traffic_rag\\runtime\\rf13_rollout.py": true
+  },
+  "missing_requirements": [
+    "supabase_live_env_not_present",
+    "chat_encryption_key_env_not_present"
+  ],
+  "rf12_2_decision": "rf12_2_all_flow_stability_pass_context_limited",
+  "rf13_decision": "rf13_ready_for_extended_canary"
+}

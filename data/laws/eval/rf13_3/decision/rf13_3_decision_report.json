@@ -1,0 +1,22 @@
+{
+  "all_traffic_rollout": false,
+  "campaign": "RF13.3",
+  "context_limited_caveat": true,
+  "decision": "rf13_3_ready_for_rollout_execution",
+  "hard_failures": [],
+  "inputs": {
+    "config": "rf13_3_rollout_config_ready",
+    "observation": "rf13_3_live_observation_not_started",
+    "owner": "rf13_3_owner_approval_pass",
+    "redaction": "rf13_3_redaction_ready",
+    "rollback": "rf13_3_rollback_verification_pass"
+  },
+  "limited_scope_only": true,
+  "live_metrics": null,
+  "production_enabled_by_codex": false,
+  "reasons": [
+    "owner_approved_config_prepared_live_execution_not_started"
+  ],
+  "rf11_all_traffic": false,
+  "rollout_started": false
+}

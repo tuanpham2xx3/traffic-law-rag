@@ -1,0 +1,22 @@
+{
+  "campaign": "RF13",
+  "events": [
+    {
+      "event": "pre_rollback_probe",
+      "pass": true,
+      "request_id": "rf13-rollback-probe",
+      "served_route": "bm25_safe_router",
+      "served_variant": "rf12_2_stable_control",
+      "timestamp": "2026-07-09T16:51:36.807814Z"
+    },
+    {
+      "event": "kill_switch_enabled",
+      "pass": true,
+      "request_id": "rf13-rollback-probe-kill",
+      "served_route": "bm25_safe_router",
+      "served_variant": "rollback",
+      "timestamp": "2026-07-09T16:51:36.807814Z"
+    }
+  ],
+  "rollback_route": "bm25_safe_router"
+}

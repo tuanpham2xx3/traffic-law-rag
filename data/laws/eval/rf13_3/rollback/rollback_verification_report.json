@@ -1,0 +1,33 @@
+{
+  "after": {
+    "canary_bucket": 4,
+    "candidate_assigned": false,
+    "control_assigned": true,
+    "reason": "kill_switch",
+    "request_id": "rf13-3-after",
+    "served_route": "bm25_safe_router",
+    "served_variant": "rollback",
+    "shadow_mode": false
+  },
+  "before": {
+    "canary_bucket": 4,
+    "candidate_assigned": true,
+    "control_assigned": false,
+    "reason": "canary_bucket_candidate",
+    "request_id": "rf13-3-before",
+    "served_route": "bm25_safe_router",
+    "served_variant": "rf13_candidate",
+    "shadow_mode": false
+  },
+  "campaign": "RF13.3",
+  "checks": {
+    "candidate_active_before": true,
+    "candidate_disabled": true,
+    "kill_switch_honored": true,
+    "limited_scope_rollout_disabled": true,
+    "rf11_no_fail_open": true,
+    "rollback_log_written": true,
+    "safe_route_active": true
+  },
+  "decision": "rf13_3_rollback_verification_pass"
+}
