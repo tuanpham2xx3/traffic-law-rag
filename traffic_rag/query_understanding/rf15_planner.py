@@ -38,6 +38,9 @@ def _vehicle_scenarios(situation: TrafficSituation) -> tuple[Scenario, ...]:
     variants = (("car", CAR_LABEL, 1), ("motorcycle", MOTORCYCLE_LABEL, 2))
     if situation.violation_type == "speeding":
         return tuple(Scenario(f"speeding_{kind}_{situation.speed_excess_kmh:g}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} vuot toc do {situation.speed_excess_kmh:g} km/h muc phat") for kind, label, order in variants)
+    if situation.violation_type == "alcohol":
+        unit = "mg/L khi tho" if situation.alcohol_unit == "breath_mg_l" else "mg/100mL mau"
+        return tuple(Scenario(f"alcohol_{kind}_{situation.alcohol_value:g}_{situation.alcohol_unit}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} nong do con {situation.alcohol_value:g} {unit} muc phat") for kind, label, order in variants)
     return tuple(Scenario(f"red_light_{kind}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} khong chap hanh hieu lenh den tin hieu giao thong vuot den do muc phat") for kind, label, order in variants)
 
 def plan_situation(query: str, *, max_scenarios: int = 2) -> SituationPlan:
@@ -51,11 +54,9 @@ def plan_situation(query: str, *, max_scenarios: int = 2) -> SituationPlan:
         return SituationPlan("ask_clarification", situation, ("vehicle_type_ambiguous",), clarification_question="Ban cho biet ro loai phuong tien cua ban?")
     if situation.violation_type == "alcohol" and situation.alcohol_value is not None and not situation.alcohol_unit:
         return SituationPlan("ask_clarification", situation, ("alcohol_unit_missing",), clarification_question="Ban dang noi mg/L khi tho hay mg/100mL mau?")
-    if situation.violation_type == "alcohol" and situation.vehicle_type is None:
-        return SituationPlan("ask_clarification", situation, ("vehicle_type_missing",), clarification_question="Ban dieu khien o to hay xe may?")
     if situation.violation_type == "speeding" and situation.speed_excess_kmh is None:
         return SituationPlan("ask_clarification", situation, ("speed_excess_missing",), clarification_question="Ban vuot qua toc do cho phep bao nhieu km/h?")
-    if situation.vehicle_type is None and situation.violation_type in {"speeding", "red_light"}:
+    if situation.vehicle_type is None and situation.violation_type in {"speeding", "red_light", "alcohol"}:
         if max_scenarios < 2: return SituationPlan("ask_clarification", situation, ("branch_budget_exceeded",), clarification_question="Ban dieu khien o to hay xe may?")
         return SituationPlan("branch_scenarios", situation, ("vehicle_type_branchable",), scenarios=_vehicle_scenarios(situation))
     return SituationPlan("proceed_with_caveat", situation, ("sufficient_slots",))

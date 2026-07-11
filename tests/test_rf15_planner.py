@@ -29,10 +29,10 @@ def test_electric_and_heavy_vehicle_terms_never_use_car_motorcycle_branch() -> N
         assert "vehicle_type_ambiguous" in plan.reason_codes
 
 
-def test_alcohol_with_proven_unit_still_requires_vehicle_type() -> None:
+def test_alcohol_with_proven_unit_branches_common_vehicle_types() -> None:
     plan = plan_situation("0.3 mg/l con bi phat sao")
-    assert plan.action == "ask_clarification"
-    assert "vehicle_type_missing" in plan.reason_codes
+    assert plan.action == "branch_scenarios"
+    assert [item.scenario_id for item in plan.scenarios] == ["alcohol_car_0.3_breath_mg_l", "alcohol_motorcycle_0.3_breath_mg_l"]
 
 
 def test_rf15_router_never_delegates_blocking_raw_query() -> None:
