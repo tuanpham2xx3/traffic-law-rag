@@ -59,7 +59,7 @@ def _issue_requires_vehicle(issue: object) -> bool:
     return True
 
 
-def parse_situation(query: str, *, query_date: str | None = None) -> ScenarioParseResult:
+def parse_situation(query: str, *, query_date: str | None = None, decompose: bool = True) -> ScenarioParseResult:
     original_query = str(query or "")
     location = parse_legal_location(original_query)
     ontology_matches = lookup_ontology(original_query)
@@ -83,6 +83,22 @@ def parse_situation(query: str, *, query_date: str | None = None) -> ScenarioPar
             confidence=CONFIDENCE_LOW if location.get("ambiguous") else CONFIDENCE_HIGH,
             needs_clarification=bool(location.get("ambiguous")),
             parser_warnings=("legal_citation_detected_bypass", str(location.get("reason") or "")),
+        )
+
+    # RF15 calls this parse-only phase before any decomposition/retrieval work.
+    # Keep the existing full parser as the backwards-compatible default.
+    if not decompose:
+        return ScenarioParseResult(
+            query_type=QUERY_VALIDITY if _validity_intent(original_query) else QUERY_NATURAL_SCENARIO,
+            query_date=query_date,
+            vehicle_type=vehicle_type,
+            actions=actions,
+            conditions=conditions,
+            exceptions=exceptions,
+            time_context=_time_context(original_query),
+            normalized_terms=ontology_matches,
+            confidence=CONFIDENCE_HIGH if actions else CONFIDENCE_LOW,
+            needs_clarification=False,
         )
 
     issues = decompose_query(original_query, vehicle_type=vehicle_type, normalized_terms=normalized_terms)

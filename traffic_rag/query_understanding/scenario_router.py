@@ -9,6 +9,8 @@ from traffic_rag.query_understanding.scenario_schema import (
     ScenarioRoutePlan,
 )
 from traffic_rag.query_understanding.situation_parser import parse_situation
+from traffic_rag.query_understanding.rf15_flags import RF15Flags
+from traffic_rag.query_understanding.rf15_planner import plan_situation
 
 
 VARIANT_SAFE_ROUTER = "bm25_safe_router"
@@ -31,7 +33,7 @@ def _sanitized_issues(parse_result) -> tuple[dict, ...]:
     return tuple(issues)
 
 
-def build_scenario_route(query: str, *, query_date: str | None = None) -> ScenarioRoutePlan:
+def build_scenario_route(query: str, *, query_date: str | None = None, rf15_flags: RF15Flags | None = None) -> ScenarioRoutePlan:
     location = parse_legal_location(query)
     if location.get("detected") and (
         bool(location.get("ambiguous")) or bool(location.get("validity_query")) or int(location.get("level") or 0) >= 2
@@ -42,6 +44,17 @@ def build_scenario_route(query: str, *, query_date: str | None = None) -> Scenar
             retrieval_queries=(query,),
             delegated_variant=VARIANT_LOCATION_LOCKED,
         )
+
+    flags = rf15_flags or RF15Flags.from_env()
+    if flags.enabled and not flags.kill_switch:
+        # Parse-only is deliberately before RF15; Query Decomposer is reached
+        # only after an approved plan continues below.
+        parse_situation(query, query_date=query_date, decompose=False)
+        rf15 = plan_situation(query, max_scenarios=flags.max_scenarios)
+        if rf15.action == "ask_clarification":
+            return ScenarioRoutePlan("rf15_ask_clarification", ",".join(rf15.reason_codes), retrieval_queries=(), delegated_variant=VARIANT_SAFE_ROUTER)
+        if rf15.action == "branch_scenarios":
+            return ScenarioRoutePlan("rf15_branch_scenarios", ",".join(rf15.reason_codes), retrieval_queries=tuple(s.retrieval_query for s in rf15.scenarios), delegated_variant=VARIANT_SAFE_ROUTER)
 
     parse_result = parse_situation(query, query_date=query_date)
     if parse_result.confidence == CONFIDENCE_LOW or parse_result.needs_clarification:

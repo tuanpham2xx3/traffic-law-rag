@@ -1,0 +1,42 @@
+from traffic_rag.query_understanding.rf15_flags import RF15Flags
+from traffic_rag.query_understanding.rf15_planner import plan_situation
+from traffic_rag.query_understanding.scenario_router import build_scenario_route
+
+
+def test_speeding_without_vehicle_branches_deterministically() -> None:
+    plan = plan_situation("vuot toc do 12 km/h phat sao")
+    assert plan.action == "branch_scenarios"
+    assert [item.scenario_id for item in plan.scenarios] == ["speeding_car_12", "speeding_motorcycle_12"]
+    assert all("12 km/h" in item.retrieval_query for item in plan.scenarios)
+
+
+def test_missing_speed_and_alcohol_unit_are_blocking() -> None:
+    assert plan_situation("vuot toc do bi phat sao").action == "ask_clarification"
+    assert plan_situation("0.3 con bi phat sao").action == "ask_clarification"
+
+
+def test_rf15_router_never_delegates_blocking_raw_query() -> None:
+    route = build_scenario_route("vuot toc do bi phat sao", rf15_flags=RF15Flags(enabled=True))
+    assert route.decision == "rf15_ask_clarification"
+    assert route.retrieval_queries == ()
+
+
+def test_rf15_kill_switch_preserves_existing_router() -> None:
+    route = build_scenario_route("vuot toc do bi phat sao", rf15_flags=RF15Flags(enabled=True, kill_switch=True))
+    assert route.decision == "fallback_safe_router"
+
+
+def test_historical_or_transition_question_fails_closed_without_validity_evidence() -> None:
+    assert plan_situation("vuot toc do truoc nam 2025 phat sao").action == "refuse_insufficient_source"
+
+
+def test_exact_legal_location_bypasses_rf15() -> None:
+    query = "diem b khoan 1 Dieu 32 Nghi dinh 168 quy dinh gi"
+    route = build_scenario_route(query, rf15_flags=RF15Flags(enabled=True))
+    assert route.decision == "bypass_legal_location"
+    assert route.retrieval_queries == (query,)
+
+
+def test_rf15_is_disabled_by_default(monkeypatch) -> None:
+    monkeypatch.delenv("TRAFFIC_RAG_RF15_ENABLED", raising=False)
+    assert RF15Flags.from_env().enabled is False

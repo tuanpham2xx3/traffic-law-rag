@@ -1013,6 +1013,22 @@ def _search_framework_scenario_candidate(
         rows, delegated_filters = _search_validity_location_locked(index, query, top_k=top_k, query_date=query_date)
         filters["delegated_filters"] = delegated_filters
         return rows, filters
+    if plan.decision == "rf15_ask_clarification":
+        filters["rf15"] = {"vague_query_blocked": True, "clarification_required": True}
+        return [], filters
+    if plan.decision == "rf15_branch_scenarios":
+        per_scenario_k = min(max(top_k, 10), max(candidate_k, top_k))
+        merged: dict[str, dict[str, Any]] = {}
+        branch_filters = []
+        for branch_number, retrieval_query in enumerate(plan.retrieval_queries, start=1):
+            rows, delegated = _search_safe_router(index, retrieval_query, top_k=per_scenario_k, force_singlehop=True)
+            branch_filters.append({"scenario": branch_number, "query_sha256": hashlib.sha256(retrieval_query.encode("utf-8")).hexdigest(), "ranked_count": len(rows)})
+            for row in rows:
+                key = str(row.get("chunk_id") or "")
+                if key:
+                    merged.setdefault(key, {**row, "rf15_scenarios": []})["rf15_scenarios"].append(branch_number)
+        filters["rf15"] = {"vague_query_blocked": True, "branch_count": len(plan.retrieval_queries), "branches": branch_filters}
+        return sorted(merged.values(), key=lambda row: -float(row.get("score") or 0))[:top_k], filters
     if plan.decision == "fallback_safe_router":
         rows, delegated_filters = _search_safe_router(index, query, top_k=top_k)
         filters["fallback"] = "bm25_safe_router_for_low_confidence_scenario"

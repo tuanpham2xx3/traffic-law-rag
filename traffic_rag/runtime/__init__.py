@@ -42,6 +42,9 @@ from traffic_rag.runtime.source_verification import (
 from traffic_rag.corpus_release import sha256_file
 from traffic_rag.config import ProductionConfig
 from traffic_rag.conversation.context_fingerprint import build_context_fingerprint_from_messages
+from traffic_rag.query_understanding.rf15_flags import RF15Flags
+from traffic_rag.query_understanding.rf15_planner import plan_situation
+from traffic_rag.query_understanding.rf15_audit import audit_branch_result
 
 
 RUNTIME_VERSION = "traffic-rag-production-runtime-v4"
@@ -234,6 +237,49 @@ class ProductionRuntime:
             return self._refusal(request_id, "runtime_not_ready")
         if not query.strip():
             return self._refusal(request_id, "bad_request")
+        rf15_flags = RF15Flags.from_env()
+        if rf15_flags.enabled and not rf15_flags.kill_switch:
+            rf15_plan = plan_situation(query, max_scenarios=rf15_flags.max_scenarios)
+            if rf15_plan.action == "ask_clarification":
+                # This is intentionally before cache, retrieval and provider calls.
+                return AnswerResult({
+                    "ok": True, "request_id": request_id, "status": "needs_clarification",
+                    "answer": rf15_plan.clarification_question or "Bạn vui lòng cung cấp thêm dữ kiện.",
+                    "citations": [], "retriever_variant": self.config.rollback_retriever,
+                    "source_verdict": "clarification_required",
+                    "safe_trace_id": sha256_text(f"{request_id}:rf15:{','.join(rf15_plan.reason_codes)}")[:24],
+                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "ask_clarification", "vague_query_blocked": True, "branch_count": 0}},
+                })
+            if rf15_plan.action == "refuse_insufficient_source":
+                return self._refusal(request_id, "source_verification_failed", subclass="rf15_validity_metadata_required", failure_stage="source_verification", route_decision={"rf15": "refuse_insufficient_source"})
+            if rf15_plan.action == "branch_scenarios":
+                # Re-enter only with canonical, scenario-specific questions.  Each
+                # branch consequently owns its retrieval, citations and verifier
+                # report; no evidence set is merged across scenarios.
+                branches: list[dict[str, Any]] = []
+                rendered: list[str] = ["Mình chưa rõ loại xe, nên tách theo từng trường hợp:"]
+                for scenario in rf15_plan.scenarios:
+                    branch = self.answer({"request_id": f"{request_id}:{scenario.scenario_id}", "query": scenario.retrieval_query, "context": context})
+                    if not branch.get("ok") or str(branch.get("source_verdict") or "") in {"", "not_required", "clarification_required"}:
+                        return self._refusal(request_id, "source_verification_failed", subclass="rf15_branch_verification_failed", failure_stage="source_verification", route_decision={"rf15": "branch_scenarios"})
+                    citations = [str(value) for value in branch.get("citations") or []]
+                    if not citations:
+                        return self._refusal(request_id, "source_verification_failed", subclass="rf15_branch_empty_citations", failure_stage="source_verification", route_decision={"rf15": "branch_scenarios"})
+                    rendered.extend((f"\n{scenario.canonical_order}. {scenario.label}", str(branch.get("answer") or "")))
+                    branches.append({"scenario_id": scenario.scenario_id, "label": scenario.label, "citations": citations, "source_verdict": branch.get("source_verdict"), "verifier_pass": True})
+                rendered.append("\nNếu bạn cho biết chính xác loại xe, mình có thể lọc còn một kết quả.")
+                grouped = AnswerResult({
+                    "ok": True, "request_id": request_id, "status": "completed", "answer": "\n".join(rendered),
+                    "citations": [citation for branch in branches for citation in branch["citations"]],
+                    "retriever_variant": "rf15_branch_executor", "source_verdict": "passed",
+                    "safe_trace_id": sha256_text(f"{request_id}:rf15:branches")[:24],
+                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "branch_scenarios", "vague_query_blocked": True, "branch_count": len(branches), "branches": branches}},
+                })
+                audit = audit_branch_result(grouped)
+                if not audit["passed"]:
+                    return self._refusal(request_id, "source_verification_failed", subclass="rf15_branch_isolation_failed", failure_stage="source_verification", route_decision={"rf15": "branch_scenarios"})
+                grouped["meta"]["rf15"]["isolation_audit"] = audit
+                return grouped
         assembled_context = assemble_recent_context(
             context or [],
             token_budget=DEFAULT_CONTEXT_TOKEN_BUDGET,

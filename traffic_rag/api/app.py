@@ -59,6 +59,8 @@ from traffic_rag.intake import (
     load_intent_catalog,
 )
 from traffic_rag.intake.policy_agent import IntakeAgent, build_intake_agent
+from traffic_rag.query_understanding.rf15_flags import RF15Flags
+from traffic_rag.query_understanding.rf15_planner import plan_situation
 from traffic_rag.repositories.analytics import (
     AnalyticsRepository,
     FeedbackAlreadySubmitted,
@@ -2255,11 +2257,19 @@ def create_app(
                         active_clarification_to_complete = active_record.clarification_id
                         state.clarification_counters["intake_state_resolved"] += 1
                     else:
-                        decision = evaluate_clarification(
-                            catalog=state.clarification_catalog,
-                            message=message,
-                            message_id=message_id,
-                            max_rounds=config.clarification_max_rounds,
+                        # RF15 may safely branch a reviewed scenario instead of
+                        # BE-15 asking for vehicle type.  Blocking RF15 cases
+                        # still use the existing durable BE-15 decision below.
+                        rf15 = plan_situation(message) if RF15Flags.from_env().enabled else None
+                        decision = (
+                            ClarificationDecision(type=ClarificationDecisionType.READY, reason_code="rf15_branch_approved")
+                            if rf15 is not None and rf15.action == "branch_scenarios"
+                            else evaluate_clarification(
+                                catalog=state.clarification_catalog,
+                                message=message,
+                                message_id=message_id,
+                                max_rounds=config.clarification_max_rounds,
+                            )
                         )
                         if decision.type == ClarificationDecisionType.NEEDS_CLARIFICATION:
                             new_clarification_id = str(uuid.uuid4())

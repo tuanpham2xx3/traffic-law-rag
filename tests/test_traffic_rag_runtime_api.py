@@ -130,6 +130,45 @@ def _runtime(tmp_path, provider, *, retriever=None, corpus_manifest=None):
     )
 
 
+def test_rf15_runtime_blocks_vague_speeding_before_retriever_and_provider(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[{"answer": "must not run", "citations": ["chunk-1"]}])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+    result = runtime.answer({"request_id": "rf15-clarify", "query": "vuot toc do bi phat sao"})
+    assert result["status"] == "needs_clarification"
+    assert result["meta"]["rf15"]["vague_query_blocked"] is True
+    assert retriever.retrieve_calls == 0
+
+
+def test_rf15_runtime_executes_isolated_vehicle_branches(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {"answer": "Verified car answer", "citations": ["chunk-1"]},
+            {"answer": "Verified motorcycle answer", "citations": ["chunk-1"]},
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+    result = runtime.answer({"request_id": "rf15-branch", "query": "vuot toc do 12 km/h phat sao"})
+    assert result["ok"] is True
+    assert result["meta"]["rf15"]["branch_count"] == 2
+    assert retriever.retrieve_calls == 2
+    assert len(result["meta"]["rf15"]["branches"]) == 2
+    assert all(branch["source_verdict"] == "passed" for branch in result["meta"]["rf15"]["branches"])
+
+
+def test_rf15_runtime_rejects_historical_question_without_validity_evidence(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    runtime = _runtime(tmp_path, MockGeminiProvider(responses=[]), retriever=retriever)
+    result = runtime.answer({"request_id": "rf15-date", "query": "vuot toc do truoc nam 2025 phat sao"})
+    assert result["ok"] is False
+    assert result["error"]["subclass"] == "rf15_validity_metadata_required"
+    assert retriever.retrieve_calls == 0
+
+
 def test_runtime_reveals_and_caches_only_verified_answers(tmp_path):
     provider = MockGeminiProvider(responses=[{"answer": "Verified answer", "citations": ["chunk-1"]}])
     runtime = _runtime(tmp_path, provider)
