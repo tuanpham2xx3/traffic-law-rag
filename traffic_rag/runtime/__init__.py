@@ -45,6 +45,9 @@ from traffic_rag.conversation.context_fingerprint import build_context_fingerpri
 from traffic_rag.query_understanding.rf15_flags import RF15Flags
 from traffic_rag.query_understanding.rf15_planner import plan_situation
 from traffic_rag.query_understanding.rf15_audit import audit_branch_result
+from traffic_rag.query_understanding.rf15_audit import audit_leaf_provenance
+from traffic_rag.query_understanding.rf15_multi_planner import build_legal_answer_plan
+from traffic_rag.query_understanding.rf15_schema import LeafProvenance
 
 
 RUNTIME_VERSION = "traffic-rag-production-runtime-v4"
@@ -228,10 +231,12 @@ class ProductionRuntime:
             request_id = str(payload.get("request_id") or request_id or uuid.uuid4())
             query = str(payload.get("query") or payload.get("message") or "")
             context = payload.get("context") if isinstance(payload.get("context"), list) else (context or [])
+            rf15_mi_leaf = bool(payload.get("_rf15_mi_leaf"))
         else:
             request_id = str(request_id or uuid.uuid4())
             query = str(payload or "")
             context = context or []
+            rf15_mi_leaf = False
         answer_started = time.perf_counter()
         if not self.ready:
             return self._refusal(request_id, "runtime_not_ready")
@@ -239,7 +244,30 @@ class ProductionRuntime:
             return self._refusal(request_id, "bad_request")
         rf15_flags = RF15Flags.from_env()
         if rf15_flags.enabled and not rf15_flags.kill_switch:
+            multi_plan = build_legal_answer_plan(query)
             rf15_plan = plan_situation(query, max_scenarios=rf15_flags.max_scenarios)
+            if rf15_plan.action == "refuse_insufficient_source":
+                return self._refusal(request_id, "source_verification_failed", subclass="rf15_validity_metadata_required", failure_stage="source_verification", route_decision={"rf15": "refuse_insufficient_source"})
+            if len(multi_plan.issues) > 1 and multi_plan.decision == "clarify":
+                return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification", "answer": "Bạn vui lòng cung cấp thêm loại phương tiện, vai trò hoặc bối cảnh đường đi phù hợp.", "citations": [], "retriever_variant": self.config.rollback_retriever, "source_verdict": "clarification_required", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi:clarify")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "clarify", "reason_codes": list(multi_plan.reason_codes)}}})
+            if not rf15_mi_leaf and multi_plan.decision == "branch_cases" and len(multi_plan.issues) > 1:
+                leaves: list[LeafProvenance] = []
+                rendered: list[str] = [f"Mình tách câu hỏi thành {len(multi_plan.issues)} hành vi."]
+                for case in multi_plan.cases:
+                    rendered.append(f"\n{case.label}")
+                    for issue in case.issues:
+                        leaf = self.answer({"request_id": f"{request_id}:{case.case_id}:{issue.issue_id}", "query": issue.retrieval_query, "context": context, "_rf15_mi_leaf": True})
+                        citations = tuple(str(item) for item in leaf.get("citations") or [])
+                        provenance = LeafProvenance(case.case_id, issue.issue_id, sha256_text(str(issue.retrieval_query or "")), str(leaf.get("safe_trace_id") or ""), citations, str(leaf.get("source_verdict") or ""), bool(leaf.get("ok")))
+                        leaves.append(provenance)
+                        if not leaf.get("ok"):
+                            rendered.append(f"- {issue.action}: Chưa đủ nguồn để kết luận riêng nội dung này.")
+                        else:
+                            rendered.append(f"- {issue.action}: {str(leaf.get('answer') or '')}")
+                audit = audit_leaf_provenance(tuple(leaves))
+                if not audit["passed"]:
+                    return self._refusal(request_id, "source_verification_failed", subclass="rf15_mi_leaf_provenance_failed", failure_stage="source_verification", route_decision={"rf15_mi": "branch_cases"})
+                return AnswerResult({"ok": True, "request_id": request_id, "status": "completed", "answer": "\n".join(rendered), "citations": [citation for leaf in leaves for citation in leaf.citation_ids], "retriever_variant": "rf15_mi_shared_axis", "source_verdict": "passed", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "branch_cases", "case_count": len(multi_plan.cases), "issue_count": len(multi_plan.issues), "leaf_provenance": [leaf.__dict__ for leaf in leaves], "leaf_audit": audit}}})
             if rf15_plan.action == "ask_clarification":
                 # This is intentionally before cache, retrieval and provider calls.
                 return AnswerResult({
@@ -250,9 +278,7 @@ class ProductionRuntime:
                     "safe_trace_id": sha256_text(f"{request_id}:rf15:{','.join(rf15_plan.reason_codes)}")[:24],
                     "meta": {"cache_hit": False, "rf15": {"plan_decision": "ask_clarification", "vague_query_blocked": True, "branch_count": 0}},
                 })
-            if rf15_plan.action == "refuse_insufficient_source":
-                return self._refusal(request_id, "source_verification_failed", subclass="rf15_validity_metadata_required", failure_stage="source_verification", route_decision={"rf15": "refuse_insufficient_source"})
-            if rf15_plan.action == "branch_scenarios":
+            elif rf15_plan.action == "branch_scenarios":
                 # Re-enter only with canonical, scenario-specific questions.  Each
                 # branch consequently owns its retrieval, citations and verifier
                 # report; no evidence set is merged across scenarios.

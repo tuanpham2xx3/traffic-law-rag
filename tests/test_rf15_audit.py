@@ -1,4 +1,6 @@
 from traffic_rag.query_understanding.rf15_audit import audit_branch_result
+from traffic_rag.query_understanding.rf15_audit import audit_leaf_provenance
+from traffic_rag.query_understanding.rf15_schema import LeafProvenance
 
 def test_branch_audit_rejects_missing_or_not_required_citation_state() -> None:
     report = audit_branch_result({"meta": {"rf15": {"plan_decision": "branch_scenarios", "branch_count": 1, "branches": [{"citations": [], "source_verdict": "not_required", "verifier_pass": False}]}}})
@@ -8,3 +10,10 @@ def test_branch_audit_rejects_missing_or_not_required_citation_state() -> None:
 def test_branch_audit_accepts_isolated_verified_branches() -> None:
     report = audit_branch_result({"meta": {"rf15": {"plan_decision": "branch_scenarios", "branch_count": 2, "branches": [{"citations": ["a"], "source_verdict": "passed", "verifier_pass": True}, {"citations": ["b"], "source_verdict": "passed", "verifier_pass": True}]}}})
     assert report["passed"] is True
+
+def test_leaf_audit_requires_per_issue_retrieval_provenance() -> None:
+    good = LeafProvenance("vehicle_car", "issue_1", "query-hash", "trace-1", ("citation-1",), "passed", True)
+    bad = LeafProvenance("vehicle_car", "issue_2", "", "", (), "not_required", False)
+    report = audit_leaf_provenance((good, bad))
+    assert report["passed"] is False
+    assert "leaf_missing_retrieval_provenance" in report["issues"]

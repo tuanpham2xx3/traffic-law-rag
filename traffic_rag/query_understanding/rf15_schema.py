@@ -44,3 +44,42 @@ class SituationPlan:
     scenarios: tuple[Scenario, ...] = ()
     clarification_question: str | None = None
     caveats: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class PlannedIssue:
+    """Policy decision and deterministic query for one decomposed legal issue."""
+    issue_id: str
+    action: str
+    family: str
+    mode: Literal["direct", "branch_common_vehicle", "clarify", "procedure_direct", "bypass", "refuse"]
+    retrieval_query: str | None
+    blocking_slots: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class AnswerCase:
+    case_id: str
+    label: str
+    vehicle_type: str
+    issues: tuple[PlannedIssue, ...]
+
+
+@dataclass(frozen=True)
+class LegalAnswerPlan:
+    decision: Literal["bypass", "direct", "branch_cases", "clarify", "refuse"]
+    issues: tuple[PlannedIssue, ...] = ()
+    cases: tuple[AnswerCase, ...] = ()
+    reason_codes: tuple[str, ...] = ()
+    plan_version: str = "rf15-mi-v1"
+
+
+@dataclass(frozen=True)
+class LeafProvenance:
+    case_id: str
+    issue_id: str
+    query_sha256: str
+    retrieval_trace_id: str
+    citation_ids: tuple[str, ...]
+    source_verdict: str
+    verifier_pass: bool

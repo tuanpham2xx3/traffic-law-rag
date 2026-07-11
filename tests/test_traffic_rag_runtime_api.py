@@ -159,6 +159,19 @@ def test_rf15_runtime_executes_isolated_vehicle_branches(tmp_path, monkeypatch):
     assert all(branch["source_verdict"] == "passed" for branch in result["meta"]["rf15"]["branches"])
 
 
+def test_rf15_multi_issue_runtime_uses_shared_vehicle_cases(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[{"answer": f"Verified {index}", "citations": ["chunk-1"]} for index in range(4)])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+    result = runtime.answer({"request_id": "rf15-mi", "query": "vuot den do va khong bat xi nhan bi phat sao"})
+    assert result["ok"] is True
+    assert result["meta"]["rf15_mi"]["case_count"] == 2
+    assert result["meta"]["rf15_mi"]["issue_count"] == 2
+    assert result["meta"]["rf15_mi"]["leaf_audit"]["passed"] is True
+    assert retriever.retrieve_calls == 4
+
+
 def test_rf15_runtime_rejects_historical_question_without_validity_evidence(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     retriever = StubRetriever()

@@ -138,7 +138,7 @@ def detect_actions(query: str) -> tuple[str, ...]:
         actions.append("chở quá số người quy định")
     if _two_passenger_exception(folded):
         actions.append("ngoai le cho toi da hai nguoi tren xe may")
-    if "qua toc do" in folded:
+    if "qua toc do" in folded or "vuot toc do" in folded or "vuot toc" in folded:
         actions.append("điều khiển xe chạy quá tốc độ quy định")
     if _no_driver_license(folded):
         actions.append("không có giấy phép lái xe")
@@ -259,7 +259,7 @@ def decompose_query(
             source_span="chở hai người",
         )
 
-    if "qua toc do" in folded:
+    if "qua toc do" in folded or "vuot toc do" in folded or "vuot toc" in folded:
         add_issue("điều khiển xe chạy quá tốc độ quy định", source_span="quá tốc độ")
 
     if _no_driver_license(folded):
