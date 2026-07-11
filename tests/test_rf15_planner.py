@@ -17,6 +17,12 @@ def test_red_light_without_vehicle_branches_into_labeled_vehicle_cases() -> None
     assert [item.label for item in plan.scenarios] == [CAR_LABEL, MOTORCYCLE_LABEL]
 
 
+def test_generic_vehicle_law_without_vehicle_branches_common_cases() -> None:
+    plan = plan_situation("khong bat xi nhan khi re bi phat sao")
+    assert plan.action == "branch_scenarios"
+    assert [item.scenario_id for item in plan.scenarios] == ["vehicle_law_car", "vehicle_law_motorcycle"]
+
+
 def test_missing_speed_and_alcohol_unit_are_blocking() -> None:
     assert plan_situation("vuot toc do bi phat sao").action == "ask_clarification"
     assert plan_situation("0.3 con bi phat sao").action == "ask_clarification"

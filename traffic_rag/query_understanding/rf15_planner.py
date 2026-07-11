@@ -6,6 +6,11 @@ from .rf15_schema import Scenario, SituationPlan, SlotValue, TrafficSituation
 
 CAR_LABEL = "\u0110\u1ed1i v\u1edbi \u00f4 t\u00f4"
 MOTORCYCLE_LABEL = "\u0110\u1ed1i v\u1edbi xe m\u00e1y"
+VEHICLE_LAW_TERMS = (
+    "xi nhan", "bao hieu", "nguoc chieu", "chuyen lan", "lan duong",
+    "mu bao hiem", "giay phep lai xe", "bang lai", "dang ky xe", "dang kiem",
+    "cho qua so nguoi", "di vao cao toc", "bien so",
+)
 
 def _number_after(text: str, markers: tuple[str, ...]) -> float | None:
     for marker in markers:
@@ -16,7 +21,7 @@ def _number_after(text: str, markers: tuple[str, ...]) -> float | None:
 
 def extract_situation(query: str) -> TrafficSituation:
     folded = strip_vietnamese_accents(query)
-    violation = "speeding" if any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "alcohol" if any(x in folded for x in ("nong do con", "ruou", "bia", "con bi phat")) else "red_light" if "den do" in folded else None
+    violation = "speeding" if any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "alcohol" if any(x in folded for x in ("nong do con", "ruou", "bia", "con bi phat")) else "red_light" if "den do" in folded else "vehicle_law" if any(x in folded for x in VEHICLE_LAW_TERMS) else None
     # Do not silently collapse e-bikes/e-motorbikes, buses or trucks into the
     # reviewed car/motorcycle branch axis; their legal treatment can differ.
     vehicle = "ambiguous" if any(x in folded for x in ("xe may dien", "xe dap dien", "xe dien", "xe tai", "xe khach", "xe buyt")) else "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else None
@@ -34,14 +39,16 @@ def extract_situation(query: str) -> TrafficSituation:
     slots = tuple(SlotValue(name, value) for name, value in (("vehicle_type", vehicle), ("speed_excess_kmh", excess), ("alcohol", alcohol), ("alcohol_unit", unit)) if value is not None)
     return TrafficSituation(violation, vehicle, excess, actual, limit, alcohol, unit, conflicting_slots=tuple(conflicts), slots=slots)
 
-def _vehicle_scenarios(situation: TrafficSituation) -> tuple[Scenario, ...]:
+def _vehicle_scenarios(situation: TrafficSituation, query: str) -> tuple[Scenario, ...]:
     variants = (("car", CAR_LABEL, 1), ("motorcycle", MOTORCYCLE_LABEL, 2))
     if situation.violation_type == "speeding":
         return tuple(Scenario(f"speeding_{kind}_{situation.speed_excess_kmh:g}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} vuot toc do {situation.speed_excess_kmh:g} km/h muc phat") for kind, label, order in variants)
     if situation.violation_type == "alcohol":
         unit = "mg/L khi tho" if situation.alcohol_unit == "breath_mg_l" else "mg/100mL mau"
         return tuple(Scenario(f"alcohol_{kind}_{situation.alcohol_value:g}_{situation.alcohol_unit}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} nong do con {situation.alcohol_value:g} {unit} muc phat") for kind, label, order in variants)
-    return tuple(Scenario(f"red_light_{kind}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} khong chap hanh hieu lenh den tin hieu giao thong vuot den do muc phat") for kind, label, order in variants)
+    if situation.violation_type == "red_light":
+        return tuple(Scenario(f"red_light_{kind}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} khong chap hanh hieu lenh den tin hieu giao thong vuot den do muc phat") for kind, label, order in variants)
+    return tuple(Scenario(f"vehicle_law_{kind}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} {query}") for kind, label, order in variants)
 
 def plan_situation(query: str, *, max_scenarios: int = 2) -> SituationPlan:
     situation = extract_situation(query)
@@ -56,7 +63,7 @@ def plan_situation(query: str, *, max_scenarios: int = 2) -> SituationPlan:
         return SituationPlan("ask_clarification", situation, ("alcohol_unit_missing",), clarification_question="Ban dang noi mg/L khi tho hay mg/100mL mau?")
     if situation.violation_type == "speeding" and situation.speed_excess_kmh is None:
         return SituationPlan("ask_clarification", situation, ("speed_excess_missing",), clarification_question="Ban vuot qua toc do cho phep bao nhieu km/h?")
-    if situation.vehicle_type is None and situation.violation_type in {"speeding", "red_light", "alcohol"}:
+    if situation.vehicle_type is None and situation.violation_type in {"speeding", "red_light", "alcohol", "vehicle_law"}:
         if max_scenarios < 2: return SituationPlan("ask_clarification", situation, ("branch_budget_exceeded",), clarification_question="Ban dieu khien o to hay xe may?")
-        return SituationPlan("branch_scenarios", situation, ("vehicle_type_branchable",), scenarios=_vehicle_scenarios(situation))
+        return SituationPlan("branch_scenarios", situation, ("vehicle_type_branchable",), scenarios=_vehicle_scenarios(situation, query))
     return SituationPlan("proceed_with_caveat", situation, ("sufficient_slots",))

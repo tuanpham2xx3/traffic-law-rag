@@ -2,7 +2,7 @@
 {"id":"speed-missing","query":"vuot toc do bi phat sao","action":"ask_clarification","branches":0}
 {"id":"speed-derived","query":"chay 72 km/h doan gioi han 60 km/h","action":"branch_scenarios","branches":2}
 {"id":"alcohol-unit","query":"0.3 con bi phat sao","action":"ask_clarification","branches":0}
-{"id":"non-rf15","query":"thu tuc dang ky xe nhu the nao","action":"proceed_with_caveat","branches":0}
+{"id":"registration-vehicle-unknown","query":"thu tuc dang ky xe nhu the nao","action":"branch_scenarios","branches":2}
 {"id":"red-light-vehicle-unknown","query":"vuot den do bi phat sao","action":"branch_scenarios","branches":2}
 {"id_template":"speed-{n}","query_template":"vuot toc do {n} km/h phat sao","values":[5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25],"action":"branch_scenarios","branches":2}
 {"id_template":"derived-{n}","query_template":"chay {n} km/h gioi han 50 km/h","values":[51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"action":"branch_scenarios","branches":2}
