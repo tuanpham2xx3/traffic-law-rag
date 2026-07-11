@@ -1,5 +1,5 @@
 from traffic_rag.query_understanding.rf15_flags import RF15Flags
-from traffic_rag.query_understanding.rf15_planner import plan_situation
+from traffic_rag.query_understanding.rf15_planner import CAR_LABEL, MOTORCYCLE_LABEL, plan_situation
 from traffic_rag.query_understanding.scenario_router import build_scenario_route
 
 
@@ -8,6 +8,13 @@ def test_speeding_without_vehicle_branches_deterministically() -> None:
     assert plan.action == "branch_scenarios"
     assert [item.scenario_id for item in plan.scenarios] == ["speeding_car_12", "speeding_motorcycle_12"]
     assert all("12 km/h" in item.retrieval_query for item in plan.scenarios)
+
+
+def test_red_light_without_vehicle_branches_into_labeled_vehicle_cases() -> None:
+    plan = plan_situation("vuot den do bi phat sao")
+    assert plan.action == "branch_scenarios"
+    assert [item.scenario_id for item in plan.scenarios] == ["red_light_car", "red_light_motorcycle"]
+    assert [item.label for item in plan.scenarios] == [CAR_LABEL, MOTORCYCLE_LABEL]
 
 
 def test_missing_speed_and_alcohol_unit_are_blocking() -> None:

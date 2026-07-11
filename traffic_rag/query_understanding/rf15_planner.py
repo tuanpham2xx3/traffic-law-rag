@@ -4,10 +4,14 @@ import re
 from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
 from .rf15_schema import Scenario, SituationPlan, SlotValue, TrafficSituation
 
+CAR_LABEL = "\u0110\u1ed1i v\u1edbi \u00f4 t\u00f4"
+MOTORCYCLE_LABEL = "\u0110\u1ed1i v\u1edbi xe m\u00e1y"
+
 def _number_after(text: str, markers: tuple[str, ...]) -> float | None:
     for marker in markers:
-        m = re.search(marker + r"\s*(\d+(?:[,.]\d+)?)", text)
-        if m: return float(m.group(1).replace(",", "."))
+        match = re.search(marker + r"\s*(\d+(?:[,.]\d+)?)", text)
+        if match:
+            return float(match.group(1).replace(",", "."))
     return None
 
 def extract_situation(query: str) -> TrafficSituation:
@@ -22,25 +26,30 @@ def extract_situation(query: str) -> TrafficSituation:
         derived = actual - limit
         if derived < 0: conflicts.append("negative_speed_excess")
         elif excess is None: excess = derived
-        elif abs(excess-derived) > .001: conflicts.append("speed_excess_conflict")
-    alcohol = (_number_after(folded, (r"(?:nong do con|con)",)) or (float(m.group(1).replace(",", ".")) if (m := re.search(r"(\d+(?:[,.]\d+)?)", folded)) else None)) if violation == "alcohol" else None
+        elif abs(excess - derived) > .001: conflicts.append("speed_excess_conflict")
+    alcohol = (_number_after(folded, (r"(?:nong do con|con)",)) or (float(match.group(1).replace(",", ".")) if (match := re.search(r"(\d+(?:[,.]\d+)?)", folded)) else None)) if violation == "alcohol" else None
     unit = "breath_mg_l" if "mg/l" in folded else "blood_mg_100ml" if "mg/100" in folded else None
-    slots = tuple(SlotValue(k, v) for k,v in (("vehicle_type",vehicle),("speed_excess_kmh",excess),("alcohol",alcohol),("alcohol_unit",unit)) if v is not None)
+    slots = tuple(SlotValue(name, value) for name, value in (("vehicle_type", vehicle), ("speed_excess_kmh", excess), ("alcohol", alcohol), ("alcohol_unit", unit)) if value is not None)
     return TrafficSituation(violation, vehicle, excess, actual, limit, alcohol, unit, conflicting_slots=tuple(conflicts), slots=slots)
 
+def _vehicle_scenarios(situation: TrafficSituation) -> tuple[Scenario, ...]:
+    variants = (("car", CAR_LABEL, 1), ("motorcycle", MOTORCYCLE_LABEL, 2))
+    if situation.violation_type == "speeding":
+        return tuple(Scenario(f"speeding_{kind}_{situation.speed_excess_kmh:g}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} vuot toc do {situation.speed_excess_kmh:g} km/h muc phat") for kind, label, order in variants)
+    return tuple(Scenario(f"red_light_{kind}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} khong chap hanh hieu lenh den tin hieu giao thong vuot den do muc phat") for kind, label, order in variants)
+
 def plan_situation(query: str, *, max_scenarios: int = 2) -> SituationPlan:
-    s = extract_situation(query)
+    situation = extract_situation(query)
     folded = strip_vietnamese_accents(query)
     if any(term in folded for term in ("truoc nam", "sau nam", "nam 20", "chuyen tiep", "thay the", "bai bo")):
-        return SituationPlan("refuse_insufficient_source", s, ("date_or_transition_requires_validity_evidence",))
-    if not s.violation_type: return SituationPlan("proceed_with_caveat", s, ("unsupported_intent",))
-    if s.conflicting_slots: return SituationPlan("ask_clarification", s, s.conflicting_slots, clarification_question="Bạn cho mình kiểm tra lại các thông số tốc độ bạn đã cung cấp?")
-    if s.violation_type == "alcohol" and s.alcohol_value is not None and not s.alcohol_unit:
-        return SituationPlan("ask_clarification", s, ("alcohol_unit_missing",), clarification_question="Bạn đang nói mg/L khí thở hay mg/100mL máu?")
-    if s.violation_type == "speeding" and s.speed_excess_kmh is None:
-        return SituationPlan("ask_clarification", s, ("speed_excess_missing",), clarification_question="Bạn vượt quá tốc độ cho phép bao nhiêu km/h?")
-    if s.vehicle_type is None and s.violation_type == "speeding":
-        if max_scenarios < 2: return SituationPlan("ask_clarification", s, ("branch_budget_exceeded",), clarification_question="Bạn điều khiển ô tô hay xe máy?")
-        scenarios = tuple(Scenario(f"speeding_{kind}_{s.speed_excess_kmh:g}", label, order, TrafficSituation(**{**s.__dict__, "vehicle_type": kind}), f"{label.lower()} vượt quá tốc độ {s.speed_excess_kmh:g} km/h mức phạt") for kind,label,order in (("car","Đối với ô tô",1),("motorcycle","Đối với xe máy",2)))
-        return SituationPlan("branch_scenarios", s, ("vehicle_type_branchable",), scenarios=scenarios)
-    return SituationPlan("proceed_with_caveat", s, ("sufficient_slots",))
+        return SituationPlan("refuse_insufficient_source", situation, ("date_or_transition_requires_validity_evidence",))
+    if not situation.violation_type: return SituationPlan("proceed_with_caveat", situation, ("unsupported_intent",))
+    if situation.conflicting_slots: return SituationPlan("ask_clarification", situation, situation.conflicting_slots, clarification_question="Ban vui long kiem tra lai thong so toc do.")
+    if situation.violation_type == "alcohol" and situation.alcohol_value is not None and not situation.alcohol_unit:
+        return SituationPlan("ask_clarification", situation, ("alcohol_unit_missing",), clarification_question="Ban dang noi mg/L khi tho hay mg/100mL mau?")
+    if situation.violation_type == "speeding" and situation.speed_excess_kmh is None:
+        return SituationPlan("ask_clarification", situation, ("speed_excess_missing",), clarification_question="Ban vuot qua toc do cho phep bao nhieu km/h?")
+    if situation.vehicle_type is None and situation.violation_type in {"speeding", "red_light"}:
+        if max_scenarios < 2: return SituationPlan("ask_clarification", situation, ("branch_budget_exceeded",), clarification_question="Ban dieu khien o to hay xe may?")
+        return SituationPlan("branch_scenarios", situation, ("vehicle_type_branchable",), scenarios=_vehicle_scenarios(situation))
+    return SituationPlan("proceed_with_caveat", situation, ("sufficient_slots",))
