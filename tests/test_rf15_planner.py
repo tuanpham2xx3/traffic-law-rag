@@ -22,6 +22,19 @@ def test_missing_speed_and_alcohol_unit_are_blocking() -> None:
     assert plan_situation("0.3 con bi phat sao").action == "ask_clarification"
 
 
+def test_electric_and_heavy_vehicle_terms_never_use_car_motorcycle_branch() -> None:
+    for query in ("xe may dien vuot den do phat sao", "xe tai vuot toc do 12 km/h phat sao"):
+        plan = plan_situation(query)
+        assert plan.action == "ask_clarification"
+        assert "vehicle_type_ambiguous" in plan.reason_codes
+
+
+def test_alcohol_with_proven_unit_still_requires_vehicle_type() -> None:
+    plan = plan_situation("0.3 mg/l con bi phat sao")
+    assert plan.action == "ask_clarification"
+    assert "vehicle_type_missing" in plan.reason_codes
+
+
 def test_rf15_router_never_delegates_blocking_raw_query() -> None:
     route = build_scenario_route("vuot toc do bi phat sao", rf15_flags=RF15Flags(enabled=True))
     assert route.decision == "rf15_ask_clarification"

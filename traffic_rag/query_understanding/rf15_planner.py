@@ -17,7 +17,9 @@ def _number_after(text: str, markers: tuple[str, ...]) -> float | None:
 def extract_situation(query: str) -> TrafficSituation:
     folded = strip_vietnamese_accents(query)
     violation = "speeding" if any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "alcohol" if any(x in folded for x in ("nong do con", "ruou", "bia", "con bi phat")) else "red_light" if "den do" in folded else None
-    vehicle = "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else None
+    # Do not silently collapse e-bikes/e-motorbikes, buses or trucks into the
+    # reviewed car/motorcycle branch axis; their legal treatment can differ.
+    vehicle = "ambiguous" if any(x in folded for x in ("xe may dien", "xe dap dien", "xe dien", "xe tai", "xe khach", "xe buyt")) else "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else None
     actual = _number_after(folded, (r"chay",)) if violation == "speeding" else None
     limit = _number_after(folded, (r"gioi han", r"toc do cho phep")) if violation == "speeding" else None
     excess = _number_after(folded, (r"vuot(?:\s+qua)?(?:\s+toc do)?", r"qua toc do")) if violation == "speeding" else None
@@ -45,8 +47,12 @@ def plan_situation(query: str, *, max_scenarios: int = 2) -> SituationPlan:
         return SituationPlan("refuse_insufficient_source", situation, ("date_or_transition_requires_validity_evidence",))
     if not situation.violation_type: return SituationPlan("proceed_with_caveat", situation, ("unsupported_intent",))
     if situation.conflicting_slots: return SituationPlan("ask_clarification", situation, situation.conflicting_slots, clarification_question="Ban vui long kiem tra lai thong so toc do.")
+    if situation.vehicle_type == "ambiguous":
+        return SituationPlan("ask_clarification", situation, ("vehicle_type_ambiguous",), clarification_question="Ban cho biet ro loai phuong tien cua ban?")
     if situation.violation_type == "alcohol" and situation.alcohol_value is not None and not situation.alcohol_unit:
         return SituationPlan("ask_clarification", situation, ("alcohol_unit_missing",), clarification_question="Ban dang noi mg/L khi tho hay mg/100mL mau?")
+    if situation.violation_type == "alcohol" and situation.vehicle_type is None:
+        return SituationPlan("ask_clarification", situation, ("vehicle_type_missing",), clarification_question="Ban dieu khien o to hay xe may?")
     if situation.violation_type == "speeding" and situation.speed_excess_kmh is None:
         return SituationPlan("ask_clarification", situation, ("speed_excess_missing",), clarification_question="Ban vuot qua toc do cho phep bao nhieu km/h?")
     if situation.vehicle_type is None and situation.violation_type in {"speeding", "red_light"}:
