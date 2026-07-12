@@ -80,6 +80,11 @@ def _two_passenger_exception(folded: str) -> bool:
     )
 
 
+def _over_passenger_limit(folded: str) -> bool:
+    """Detect explicit passenger counts above the motorcycle exception band."""
+    return re.search(r"\bcho\s+(?:xe\s+may\s+)?(?:tu\s+)?(?:[3-9]|ba|bon|nam|sau|bay|tam|chin)\b", folded) is not None or "cho qua so nguoi" in folded
+
+
 def _first_inspection_exemption(folded: str) -> bool:
     return "chua qua su dung" in folded and "kiem dinh" in folded and ("mien" in folded or "lan dau" in folded)
 
@@ -134,7 +139,7 @@ def detect_actions(query: str) -> tuple[str, ...]:
         actions.append("không bật tín hiệu báo rẽ")
     if "khong doi mu" in folded or "khong mu" in folded:
         actions.append("không đội mũ bảo hiểm")
-    if re.search(r"\bcho\s+(?:tu\s+)?(?:3|ba)\b", folded):
+    if _over_passenger_limit(folded):
         actions.append("chở quá số người quy định")
     if _two_passenger_exception(folded):
         actions.append("ngoai le cho toi da hai nguoi tren xe may")
@@ -250,8 +255,8 @@ def decompose_query(
     if _missing_turn_signal(folded):
         add_issue("không bật tín hiệu báo rẽ", source_span="không bật xi nhan")
 
-    if re.search(r"\bcho\s+(?:tu\s+)?(?:3|ba)\b", folded):
-        add_issue("chở quá số người quy định", source_span="chở 3")
+    if _over_passenger_limit(folded):
+        add_issue("chở quá số người quy định", source_span="chở quá số người")
 
     if _two_passenger_exception(folded):
         add_issue(

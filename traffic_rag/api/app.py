@@ -61,7 +61,7 @@ from traffic_rag.intake import (
 from traffic_rag.intake.policy_agent import IntakeAgent, build_intake_agent
 from traffic_rag.query_understanding.rf15_flags import RF15Flags
 from traffic_rag.query_understanding.rf15_planner import extract_situation, plan_situation
-from traffic_rag.query_understanding.rf15_slot_assistant import needs_slot_assist
+from traffic_rag.query_understanding.rf15_slot_assistant import needs_situation_assist
 from traffic_rag.repositories.analytics import (
     AnalyticsRepository,
     FeedbackAlreadySubmitted,
@@ -2274,7 +2274,7 @@ def create_app(
                             and rf15_flags.llm_slot_assistant_enabled
                             and not rf15_flags.llm_slot_assistant_shadow
                             and not rf15_flags.llm_slot_assistant_kill_switch
-                            and needs_slot_assist(extract_situation(message))
+                            and needs_situation_assist(message, extract_situation(message))
                         )
                         decision = (
                             ClarificationDecision(

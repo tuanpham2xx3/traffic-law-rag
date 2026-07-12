@@ -1,4 +1,4 @@
-from traffic_rag.query_understanding.query_decomposer import decompose_query
+from traffic_rag.query_understanding.query_decomposer import decompose_query, detect_actions
 
 
 def test_decomposer_splits_driver_passenger_helmet_and_red_light():
@@ -27,3 +27,15 @@ def test_decomposer_keeps_exception_scope_on_right_turn_issue_only():
     assert issues[0].exceptions == ("có biển cho phép rẽ phải",)
     assert issues[1].action == "không bật tín hiệu báo rẽ"
     assert issues[1].exceptions == ()
+
+
+def test_decomposer_splits_four_passengers_and_red_light() -> None:
+    issues = decompose_query(
+        "toi cho xe may 4 nguoi va vuot den do",
+        vehicle_type=("xe may",),
+    )
+
+    assert len(issues) == 2
+    assert issues[0].source_span
+    assert issues[1].source_span
+    assert len(detect_actions("toi cho xe may 4 nguoi va vuot den do")) == 2

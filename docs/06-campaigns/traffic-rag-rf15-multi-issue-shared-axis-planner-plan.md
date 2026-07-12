@@ -110,7 +110,7 @@ Family policy:
 | Family | Examples | First material slots | Default |
 |---|---|---|---|
 | `direct_penalty_common_vehicle` | red light, speed, signal, lane, wrong-way | vehicle | shared car/motorcycle branch |
-| `actor_first` | helmet, passenger, owner/driver, pedestrian | actor, age/relationship | clarify actor |
+| `actor_first` | helmet, passenger, owner/driver, pedestrian | actor, age/relationship | clarify actor; reviewed excess-passenger with an explicit actor uses the shared vehicle axis |
 | `subtype_first` | e-vehicle, truck/bus, special-use, inspection/emissions | vehicle subtype, age/use | clarify subtype |
 | `location_first` | stopping, overtaking, tunnel, highway, ferry | road/location/exception | clarify context |
 | `procedure_direct` | payment, lookup, registration, licence process | procedure state, actor, locality | direct guidance or bounded clarification |

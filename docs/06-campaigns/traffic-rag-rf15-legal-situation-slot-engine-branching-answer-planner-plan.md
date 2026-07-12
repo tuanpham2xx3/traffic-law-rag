@@ -276,6 +276,28 @@ This gives RF15 one bounded opportunity to resolve an explicitly stated slot;
 if it cannot, runtime returns the existing clarification-safe result without
 retrieval.
 
+### 6.4 Combined situation/action assistance â€” 2026-07-12
+
+The bounded call is now a **Situation Assistant**, not a slot-only extractor.
+One structured response may contain normalized slots and up to three candidate
+action types. Each action must be allow-listed and tied to a source span that
+occurs in the original user message. RF15 appends only accepted canonical
+action hints before issue decomposition; it never accepts a legal conclusion,
+penalty, citation, evidence profile or unstated fact from the model.
+
+The call is requested only when deterministic parsing leaves a material slot
+missing or a joined multi-action message appears incompletely decomposed. If
+the deterministic decomposer already accounts for at least two actions (for
+example, `chở xe máy 4 người và vượt đèn đỏ`), RF15 skips the call entirely.
+Recursive scenario and issue leaves always skip it. This gives one LLM call at
+most for RF15 understanding, rather than one per branch.
+
+The trace includes `candidate_action_types`, accepted/rejected-action reasons,
+hashed source spans and `action_fusion_decision`; no prompt or raw span is
+exposed. An explicit passenger actor remains a prerequisite, while the
+reviewed excess-passenger family uses the shared vehicle axis because its
+sanction depends on vehicle class.
+
 ## 7. Open decisions to resolve before implementation
 
 1. Canonical public contract: extend `ScenarioParseResult` directly or expose a

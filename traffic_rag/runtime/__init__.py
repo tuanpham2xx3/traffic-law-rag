@@ -53,8 +53,9 @@ from traffic_rag.query_understanding.rf15_multi_planner import build_legal_answe
 from traffic_rag.query_understanding.rf15_schema import LeafProvenance
 from traffic_rag.query_understanding.rf15_slot_assistant import (
     RF15SlotAssistant,
+    action_hints,
     fuse_slot_assist,
-    needs_slot_assist,
+    needs_situation_assist,
 )
 
 
@@ -257,6 +258,7 @@ class ProductionRuntime:
         if rf15_flags.enabled and not rf15_flags.kill_switch:
             rule_situation = extract_situation(query)
             effective_situation = rule_situation
+            accepted_action_hints: tuple[str, ...] = ()
             slot_trace: list[dict[str, Any]] = [{
                 "stage": "rule_parser", "status": "passed", "decision": "parse_only",
                 "reason_codes": ["rf15_rule_parser"],
@@ -271,7 +273,7 @@ class ProductionRuntime:
                 not rf15_skip_slot_assist
                 and rf15_flags.llm_slot_assistant_enabled
                 and not rf15_flags.llm_slot_assistant_kill_switch
-                and needs_slot_assist(rule_situation)
+                and needs_situation_assist(query, rule_situation)
             ):
                 slot_trace.append({"stage": "slot_assist_requested", "status": "passed", "decision": "invoke", "reason_codes": ["rule_parser_missing_or_ambiguous_slot"]})
                 slot_result = RF15SlotAssistant(self.gemini).assist(query=query, situation=rule_situation, request_id=request_id)
@@ -284,9 +286,13 @@ class ProductionRuntime:
                         slot_trace.append({"stage": "slot_fusion_decision", "status": "skipped", "decision": "shadow_not_applied", "reason_codes": ["rf15_llm_slots_shadow"]})
                     else:
                         effective_situation = fused_situation
-                        slot_trace.append({"stage": "slot_fusion_decision", "status": "passed", "decision": "applied", "reason_codes": [], "output": {"accepted_slots": fusion_trace["accepted_slots"], "rejected_slots": fusion_trace["rejected_slots"]}})
+                        accepted_action_hints = action_hints(list(fusion_trace["accepted_actions"]))
+                        slot_trace.append({"stage": "slot_fusion_decision", "status": "passed", "decision": "applied", "reason_codes": [], "output": {"accepted_slots": fusion_trace["accepted_slots"], "rejected_slots": fusion_trace["rejected_slots"], "accepted_actions": fusion_trace["accepted_actions"], "rejected_actions": fusion_trace["rejected_actions"]}})
             elif not rf15_skip_slot_assist:
                 slot_trace.append({"stage": "slot_assist_requested", "status": "skipped", "decision": "not_needed_or_disabled", "reason_codes": []})
+            if accepted_action_hints:
+                query = f"{query} {' '.join(accepted_action_hints)}"
+                slot_trace.append({"stage": "action_fusion_decision", "status": "passed", "decision": "append_accepted_action_hints", "reason_codes": ["llm_action_source_grounded"], "output": {"action_count": len(accepted_action_hints), "query_sha256": sha256_text(query)}})
             multi_plan = build_legal_answer_plan(query, assisted_vehicle_type=effective_situation.vehicle_type)
             rf15_plan = plan_situation(query, max_scenarios=rf15_flags.max_scenarios, situation_override=effective_situation)
             slot_trace.append({"stage": "situation_plan", "status": "passed", "decision": rf15_plan.action, "reason_codes": list(rf15_plan.reason_codes), "output": {"vehicle_type": effective_situation.vehicle_type, "scenario_count": len(rf15_plan.scenarios)}})

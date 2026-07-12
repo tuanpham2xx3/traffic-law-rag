@@ -166,7 +166,7 @@ def test_rf15_slot_assistant_applies_a_source_grounded_vehicle_before_retrieval(
     retriever = StubRetriever()
     provider = MockGeminiProvider(
         responses=[
-            {"slots": {"vehicle_type": {"value": "motorcycle", "source_span": "xe Vision", "confidence": 0.97}}, "missing_slots": [], "suggested_question": None},
+            {"slots": {"vehicle_type": {"value": "motorcycle", "source_span": "xe Vision", "confidence": 0.97}}, "candidate_actions": [], "missing_slots": [], "suggested_question": None},
             {"answer": "Verified motorcycle answer", "citations": ["chunk-1"]},
         ]
     )
@@ -189,7 +189,7 @@ def test_rf15_slot_assistant_shadow_does_not_change_branch_policy(tmp_path, monk
     retriever = StubRetriever()
     provider = MockGeminiProvider(
         responses=[
-            {"slots": {"vehicle_type": {"value": "motorcycle", "source_span": "xe Vision", "confidence": 0.97}}, "missing_slots": [], "suggested_question": None},
+            {"slots": {"vehicle_type": {"value": "motorcycle", "source_span": "xe Vision", "confidence": 0.97}}, "candidate_actions": [], "missing_slots": [], "suggested_question": None},
             {"answer": "Verified car answer", "citations": ["chunk-1"]},
             {"answer": "Verified motorcycle answer", "citations": ["chunk-1"]},
         ]
@@ -258,6 +258,60 @@ def test_rf15_multi_issue_runtime_uses_shared_vehicle_cases(tmp_path, monkeypatc
     assert result["meta"]["rf15_mi"]["issue_count"] == 2
     assert result["meta"]["rf15_mi"]["leaf_audit"]["passed"] is True
     assert retriever.retrieve_calls == 4
+
+
+def test_rf15_keeps_four_passengers_and_red_light_as_two_legal_issues(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[{"answer": f"Verified {index}", "citations": ["chunk-1"]} for index in range(2)])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-four-passengers", "query": "toi cho xe may 4 nguoi va vuot den do"})
+
+    assert result["ok"] is True
+    assert result["meta"]["rf15_mi"]["case_count"] == 1
+    assert result["meta"]["rf15_mi"]["issue_count"] == 2
+    assert retriever.retrieve_calls == 2
+
+
+def test_rf15_situation_assistant_adds_a_user_grounded_missing_action(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_SHADOW", "false")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {"slots": {}, "candidate_actions": [{"type": "over_passenger_limit", "source_span": "cong 3 ban", "confidence": 0.98}], "missing_slots": [], "suggested_question": None},
+            {"answer": "Verified 1", "citations": ["chunk-1"]},
+            {"answer": "Verified 2", "citations": ["chunk-1"]},
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-assist-missing-action", "query": "toi cong 3 ban tren xe may va vuot den do"})
+
+    assert result["ok"] is True
+    assert result["meta"]["rf15_mi"]["case_count"] == 1
+    assert result["meta"]["rf15_mi"]["issue_count"] == 2
+    trace = result["meta"]["rf15_mi"]["execution_trace"]
+    assert any(event["stage"] == "action_fusion_decision" for event in trace)
+    assert retriever.retrieve_calls == 2
+    assert len(provider.calls) == 3
+
+
+def test_rf15_does_not_call_situation_assistant_when_rules_cover_all_actions(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_SHADOW", "false")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[{"answer": f"Verified {index}", "citations": ["chunk-1"]} for index in range(2)])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-rules-cover-actions", "query": "toi cho xe may 4 nguoi va vuot den do"})
+
+    assert result["ok"] is True
+    assert result["meta"]["rf15_mi"]["issue_count"] == 2
+    assert len(provider.calls) == 2
 
 
 def test_rf15_multi_issue_runtime_keeps_only_verified_leaf_citations_in_partial_result(tmp_path, monkeypatch):

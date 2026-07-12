@@ -17,9 +17,15 @@ SUBTYPE_TERMS = ("xe dien", "xe tai", "xe khach", "xe buyt", "chuyen dung", "may
 
 def _family(action: str, query: str, *, has_actor: bool) -> tuple[str, str]:
     folded = action.casefold()
+    action_folded = strip_vietnamese_accents(action)
     query_folded = strip_vietnamese_accents(query)
     if any(term in query_folded for term in SUBTYPE_TERMS): return "subtype_first", "clarify"
-    if any(term in folded for term in ACTOR_FIRST_TERMS): return "actor_first", "direct" if has_actor else "clarify"
+    # Carrying passengers requires a liable actor but the applicable sanction
+    # also varies by vehicle class. It therefore shares the bounded vehicle
+    # axis with other traffic violations; other actor-first families retain
+    # their established direct treatment.
+    if any(term in folded for term in ACTOR_FIRST_TERMS):
+        return "actor_first", ("branch_common_vehicle" if "cho" in action_folded else "direct") if has_actor else "clarify"
     if any(term in folded for term in LOCATION_FIRST_TERMS): return "location_first", "clarify"
     if any(term in folded for term in PROCEDURE_TERMS): return "procedure_direct", "procedure_direct"
     if any(term in folded for term in DIRECT_PENALTY_TERMS): return "direct_penalty_common_vehicle", "branch_common_vehicle"
