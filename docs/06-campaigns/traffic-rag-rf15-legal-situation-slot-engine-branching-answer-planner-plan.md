@@ -270,6 +270,12 @@ and presence/count fields rather than raw user spans or prompts. Recursive
 scenario and multi-issue leaves explicitly skip the assistant, preventing
 fan-out provider calls.
 
+When active mode is enabled (not shadow), the API admits a slot-assist-eligible
+RF15 request to the normal queue before BE-15 creates a missing-slot record.
+This gives RF15 one bounded opportunity to resolve an explicitly stated slot;
+if it cannot, runtime returns the existing clarification-safe result without
+retrieval.
+
 ## 7. Open decisions to resolve before implementation
 
 1. Canonical public contract: extend `ScenarioParseResult` directly or expose a

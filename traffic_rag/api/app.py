@@ -60,7 +60,8 @@ from traffic_rag.intake import (
 )
 from traffic_rag.intake.policy_agent import IntakeAgent, build_intake_agent
 from traffic_rag.query_understanding.rf15_flags import RF15Flags
-from traffic_rag.query_understanding.rf15_planner import plan_situation
+from traffic_rag.query_understanding.rf15_planner import extract_situation, plan_situation
+from traffic_rag.query_understanding.rf15_slot_assistant import needs_slot_assist
 from traffic_rag.repositories.analytics import (
     AnalyticsRepository,
     FeedbackAlreadySubmitted,
@@ -1383,7 +1384,12 @@ def create_app(
     config = (config or load_production_config()).validate()
     store = store or SQLiteStore(config.sqlite_path)
     session_secret = session_secret or os.environ.get(config.session_signing_secret_env, "")
-    if config.is_production and turnstile is not None and turnstile.test_mode:
+    local_sandbox_turnstile = (
+        os.environ.get("TRAFFIC_RAG_SANDBOX_TURNSTILE_TEST_MODE") == "true"
+        and config.bind_host in {"127.0.0.1", "localhost"}
+        and config.public_host.endswith(".example.test")
+    )
+    if config.is_production and turnstile is not None and turnstile.test_mode and not local_sandbox_turnstile:
         raise AuthError("test Turnstile verifier is forbidden in production")
     if config.is_production and access is not None and access.test_secret:
         raise AuthError("test Access verifier is forbidden in production")
@@ -1524,6 +1530,7 @@ def create_app(
     @app.middleware("http")
     async def no_store_guard(request: Request, call_next):
         response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
         if request.url.path.startswith("/v1/") and request.url.path != "/v1/plans":
             response.headers["Cache-Control"] = "no-store"
         return response
@@ -2260,10 +2267,21 @@ def create_app(
                         # RF15 may safely branch a reviewed scenario instead of
                         # BE-15 asking for vehicle type.  Blocking RF15 cases
                         # still use the existing durable BE-15 decision below.
-                        rf15 = plan_situation(message) if RF15Flags.from_env().enabled else None
+                        rf15_flags = RF15Flags.from_env()
+                        rf15 = plan_situation(message) if rf15_flags.enabled else None
+                        rf15_slot_assist_queued = bool(
+                            rf15_flags.enabled
+                            and rf15_flags.llm_slot_assistant_enabled
+                            and not rf15_flags.llm_slot_assistant_shadow
+                            and not rf15_flags.llm_slot_assistant_kill_switch
+                            and needs_slot_assist(extract_situation(message))
+                        )
                         decision = (
-                            ClarificationDecision(type=ClarificationDecisionType.READY, reason_code="rf15_branch_approved")
-                            if rf15 is not None and rf15.action == "branch_scenarios"
+                            ClarificationDecision(
+                                type=ClarificationDecisionType.READY,
+                                reason_code="rf15_slot_assist_queued" if rf15_slot_assist_queued else "rf15_branch_approved",
+                            )
+                            if rf15_slot_assist_queued or (rf15 is not None and rf15.action == "branch_scenarios")
                             else evaluate_clarification(
                                 catalog=state.clarification_catalog,
                                 message=message,
