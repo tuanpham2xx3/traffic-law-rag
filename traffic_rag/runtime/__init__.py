@@ -43,7 +43,7 @@ from traffic_rag.corpus_release import sha256_file
 from traffic_rag.config import ProductionConfig
 from traffic_rag.conversation.context_fingerprint import build_context_fingerprint_from_messages
 from traffic_rag.query_understanding.rf15_flags import RF15Flags
-from traffic_rag.query_understanding.rf15_planner import plan_situation
+from traffic_rag.query_understanding.rf15_planner import extract_situation, plan_situation
 from traffic_rag.query_understanding.rf15_audit import (
     audit_branch_result,
     audit_leaf_provenance,
@@ -51,6 +51,11 @@ from traffic_rag.query_understanding.rf15_audit import (
 )
 from traffic_rag.query_understanding.rf15_multi_planner import build_legal_answer_plan
 from traffic_rag.query_understanding.rf15_schema import LeafProvenance
+from traffic_rag.query_understanding.rf15_slot_assistant import (
+    RF15SlotAssistant,
+    fuse_slot_assist,
+    needs_slot_assist,
+)
 
 
 RUNTIME_VERSION = "traffic-rag-production-runtime-v4"
@@ -235,24 +240,74 @@ class ProductionRuntime:
             query = str(payload.get("query") or payload.get("message") or "")
             context = payload.get("context") if isinstance(payload.get("context"), list) else (context or [])
             rf15_mi_leaf = bool(payload.get("_rf15_mi_leaf"))
+            rf15_skip_slot_assist = bool(payload.get("_rf15_skip_slot_assist"))
         else:
             request_id = str(request_id or uuid.uuid4())
             query = str(payload or "")
             context = context or []
             rf15_mi_leaf = False
+            rf15_skip_slot_assist = False
         answer_started = time.perf_counter()
+        rf15_execution_trace: list[dict[str, Any]] | None = None
         if not self.ready:
             return self._refusal(request_id, "runtime_not_ready")
         if not query.strip():
             return self._refusal(request_id, "bad_request")
         rf15_flags = RF15Flags.from_env()
         if rf15_flags.enabled and not rf15_flags.kill_switch:
-            multi_plan = build_legal_answer_plan(query)
-            rf15_plan = plan_situation(query, max_scenarios=rf15_flags.max_scenarios)
+            rule_situation = extract_situation(query)
+            effective_situation = rule_situation
+            slot_trace: list[dict[str, Any]] = [{
+                "stage": "rule_parser", "status": "passed", "decision": "parse_only",
+                "reason_codes": ["rf15_rule_parser"],
+                "output": {
+                    "violation_type": rule_situation.violation_type,
+                    "vehicle_type": rule_situation.vehicle_type,
+                    "speed_excess_present": rule_situation.speed_excess_kmh is not None,
+                    "alcohol_unit": rule_situation.alcohol_unit,
+                },
+            }]
+            if (
+                not rf15_skip_slot_assist
+                and rf15_flags.llm_slot_assistant_enabled
+                and not rf15_flags.llm_slot_assistant_kill_switch
+                and needs_slot_assist(rule_situation)
+            ):
+                slot_trace.append({"stage": "slot_assist_requested", "status": "passed", "decision": "invoke", "reason_codes": ["rule_parser_missing_or_ambiguous_slot"]})
+                slot_result = RF15SlotAssistant(self.gemini).assist(query=query, situation=rule_situation, request_id=request_id)
+                if slot_result is None:
+                    slot_trace.append({"stage": "slot_assist_candidate", "status": "failed", "decision": "fallback_to_rule_parser", "reason_codes": ["slot_assist_unavailable"]})
+                else:
+                    fused_situation, fusion_trace = fuse_slot_assist(query=query, situation=rule_situation, result=slot_result)
+                    slot_trace.append({"stage": "slot_assist_candidate", "status": "passed", "decision": "candidate_received", "reason_codes": [], "output": fusion_trace})
+                    if rf15_flags.llm_slot_assistant_shadow:
+                        slot_trace.append({"stage": "slot_fusion_decision", "status": "skipped", "decision": "shadow_not_applied", "reason_codes": ["rf15_llm_slots_shadow"]})
+                    else:
+                        effective_situation = fused_situation
+                        slot_trace.append({"stage": "slot_fusion_decision", "status": "passed", "decision": "applied", "reason_codes": [], "output": {"accepted_slots": fusion_trace["accepted_slots"], "rejected_slots": fusion_trace["rejected_slots"]}})
+            elif not rf15_skip_slot_assist:
+                slot_trace.append({"stage": "slot_assist_requested", "status": "skipped", "decision": "not_needed_or_disabled", "reason_codes": []})
+            multi_plan = build_legal_answer_plan(query, assisted_vehicle_type=effective_situation.vehicle_type)
+            rf15_plan = plan_situation(query, max_scenarios=rf15_flags.max_scenarios, situation_override=effective_situation)
+            slot_trace.append({"stage": "situation_plan", "status": "passed", "decision": rf15_plan.action, "reason_codes": list(rf15_plan.reason_codes), "output": {"vehicle_type": effective_situation.vehicle_type, "scenario_count": len(rf15_plan.scenarios)}})
+            if effective_situation.vehicle_type != rule_situation.vehicle_type and effective_situation.vehicle_type in {"car", "motorcycle"}:
+                vehicle_query_term = "o to" if effective_situation.vehicle_type == "car" else "xe may"
+                query = f"{vehicle_query_term} {query}"
+                slot_trace.append({"stage": "normalized_execution_query", "status": "passed", "decision": "prepend_accepted_vehicle", "reason_codes": ["llm_slot_source_grounded"], "output": {"query_sha256": sha256_text(query)}})
+            rf15_execution_trace = slot_trace
+
+            def with_slot_trace(result: AnswerResult, section: str = "rf15") -> AnswerResult:
+                meta = dict(result.get("meta") or {})
+                details = dict(meta.get(section) or {})
+                details["execution_trace"] = slot_trace
+                meta[section] = details
+                result["meta"] = meta
+                return result
+
             if rf15_plan.action == "refuse_insufficient_source":
-                return self._refusal(request_id, "source_verification_failed", subclass="rf15_validity_metadata_required", failure_stage="source_verification", route_decision={"rf15": "refuse_insufficient_source"})
+                return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_validity_metadata_required", failure_stage="source_verification", route_decision={"rf15": "refuse_insufficient_source"}))
             if len(multi_plan.issues) > 1 and multi_plan.decision == "clarify":
-                return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification", "answer": "Bạn vui lòng cung cấp thêm loại phương tiện, vai trò hoặc bối cảnh đường đi phù hợp.", "citations": [], "retriever_variant": self.config.rollback_retriever, "source_verdict": "clarification_required", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi:clarify")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "clarify", "reason_codes": list(multi_plan.reason_codes)}}})
+                return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification", "answer": "Bạn vui lòng cung cấp thêm loại phương tiện, vai trò hoặc bối cảnh đường đi phù hợp.", "citations": [], "retriever_variant": self.config.rollback_retriever, "source_verdict": "clarification_required", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi:clarify")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "clarify", "reason_codes": list(multi_plan.reason_codes), "execution_trace": slot_trace}}})
             if not rf15_mi_leaf and multi_plan.decision == "branch_cases" and len(multi_plan.issues) > 1:
                 leaves: list[LeafProvenance] = []
                 verified_leaves: list[LeafProvenance] = []
@@ -260,7 +315,7 @@ class ProductionRuntime:
                 for case in multi_plan.cases:
                     rendered.append(f"\n{case.label}")
                     for issue in case.issues:
-                        leaf = self.answer({"request_id": f"{request_id}:{case.case_id}:{issue.issue_id}", "query": issue.retrieval_query, "context": context, "_rf15_mi_leaf": True})
+                        leaf = self.answer({"request_id": f"{request_id}:{case.case_id}:{issue.issue_id}", "query": issue.retrieval_query, "context": context, "_rf15_mi_leaf": True, "_rf15_skip_slot_assist": True})
                         citations = tuple(str(item) for item in leaf.get("citations") or [])
                         verified = bool(leaf.get("ok")) and bool(citations) and str(leaf.get("source_verdict") or "") not in {"", "not_required", "clarification_required"}
                         retrieval_filters = dict((((leaf.get("meta") or {}).get("safe_retrieval_diagnostics") or {}).get("filters") or {}))
@@ -276,8 +331,8 @@ class ProductionRuntime:
                 partial = len(verified_leaves) != len(leaves)
                 audit = audit_leaf_provenance(tuple(leaves), allow_partial=partial)
                 if not audit["passed"]:
-                    return self._refusal(request_id, "source_verification_failed", subclass="rf15_mi_leaf_provenance_failed", failure_stage="source_verification", route_decision={"rf15_mi": "branch_cases"})
-                return AnswerResult({"ok": True, "request_id": request_id, "status": "completed", "answer": "\n".join(rendered), "citations": [citation for leaf in verified_leaves for citation in leaf.citation_ids], "retriever_variant": "rf15_mi_shared_axis", "source_verdict": "passed", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "branch_cases", "case_count": len(multi_plan.cases), "issue_count": len(multi_plan.issues), "partial": partial, "leaf_provenance": [leaf.__dict__ for leaf in leaves], "leaf_audit": audit}}})
+                    return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_mi_leaf_provenance_failed", failure_stage="source_verification", route_decision={"rf15_mi": "branch_cases"}), "rf15_mi")
+                return AnswerResult({"ok": True, "request_id": request_id, "status": "completed", "answer": "\n".join(rendered), "citations": [citation for leaf in verified_leaves for citation in leaf.citation_ids], "retriever_variant": "rf15_mi_shared_axis", "source_verdict": "passed", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "branch_cases", "case_count": len(multi_plan.cases), "issue_count": len(multi_plan.issues), "partial": partial, "leaf_provenance": [leaf.__dict__ for leaf in leaves], "leaf_audit": audit, "execution_trace": slot_trace}}})
             if rf15_plan.action == "ask_clarification":
                 # This is intentionally before cache, retrieval and provider calls.
                 return AnswerResult({
@@ -286,7 +341,7 @@ class ProductionRuntime:
                     "citations": [], "retriever_variant": self.config.rollback_retriever,
                     "source_verdict": "clarification_required",
                     "safe_trace_id": sha256_text(f"{request_id}:rf15:{','.join(rf15_plan.reason_codes)}")[:24],
-                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "ask_clarification", "vague_query_blocked": True, "branch_count": 0}},
+                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "ask_clarification", "vague_query_blocked": True, "branch_count": 0, "execution_trace": slot_trace}},
                 })
             elif rf15_plan.action == "branch_scenarios":
                 # Re-enter only with canonical, scenario-specific questions.  Each
@@ -296,7 +351,7 @@ class ProductionRuntime:
                 verified_branches: list[dict[str, Any]] = []
                 rendered: list[str] = ["Mình chưa rõ loại xe, nên tách theo từng trường hợp:"]
                 for scenario in rf15_plan.scenarios:
-                    branch = self.answer({"request_id": f"{request_id}:{scenario.scenario_id}", "query": scenario.retrieval_query, "context": context})
+                    branch = self.answer({"request_id": f"{request_id}:{scenario.scenario_id}", "query": scenario.retrieval_query, "context": context, "_rf15_skip_slot_assist": True})
                     citations = [str(value) for value in branch.get("citations") or []]
                     source_verdict = str(branch.get("source_verdict") or "")
                     failure_subclass: str | None = None
@@ -336,7 +391,7 @@ class ProductionRuntime:
                     branches.append(verified_branch)
                     verified_branches.append(verified_branch)
                 if not verified_branches:
-                    return self._refusal(request_id, "source_verification_failed", subclass="rf15_all_branches_unverified", failure_stage="source_verification", route_decision={"rf15": "branch_scenarios"})
+                    return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_all_branches_unverified", failure_stage="source_verification", route_decision={"rf15": "branch_scenarios"}))
                 rendered.append("\nNếu bạn cho biết chính xác loại xe, mình có thể lọc còn một kết quả.")
                 partial = len(verified_branches) != len(branches)
                 grouped = AnswerResult({
@@ -344,11 +399,11 @@ class ProductionRuntime:
                     "citations": [citation for branch in verified_branches for citation in branch["citations"]],
                     "retriever_variant": "rf15_branch_executor", "source_verdict": "passed",
                     "safe_trace_id": sha256_text(f"{request_id}:rf15:branches")[:24],
-                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "branch_scenarios", "vague_query_blocked": True, "branch_count": len(branches), "partial": partial, "verified_branch_count": len(verified_branches), "branches": branches}},
+                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "branch_scenarios", "vague_query_blocked": True, "branch_count": len(branches), "partial": partial, "verified_branch_count": len(verified_branches), "branches": branches, "execution_trace": slot_trace}},
                 })
                 audit = audit_branch_result(grouped)
                 if not audit["passed"]:
-                    return self._refusal(request_id, "source_verification_failed", subclass="rf15_branch_isolation_failed", failure_stage="source_verification", route_decision={"rf15": "branch_scenarios"})
+                    return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_branch_isolation_failed", failure_stage="source_verification", route_decision={"rf15": "branch_scenarios"}))
                 grouped["meta"]["rf15"]["isolation_audit"] = audit
                 return grouped
         assembled_context = assemble_recent_context(
@@ -391,6 +446,12 @@ class ProductionRuntime:
         cache_key = build_cache_key(cache_identity, namespace="answer")
 
         def finish(result: AnswerResult) -> AnswerResult:
+            if rf15_execution_trace is not None:
+                meta = dict(result.get("meta") or {})
+                rf15_meta = dict(meta.get("rf15") or {})
+                rf15_meta.setdefault("execution_trace", rf15_execution_trace)
+                meta["rf15"] = rf15_meta
+                result["meta"] = meta
             return self._finalize_live_canary_result(
                 result,
                 query=query,

@@ -247,6 +247,29 @@ unit are present. An unreviewed family or incomplete band does not inherit a
 nearby article: normal verification remains in force and RF15 clarifies or
 returns controlled unavailable output when evidence is insufficient.
 
+## 6.3 LLM slot assistant and glass-box trace — 2026-07-12
+
+RF15 now has an optional, disabled-by-default LLM slot assistant. It runs once
+on the original user message only when the rule parser has a missing or
+ambiguous RF15 slot. Its structured output is limited to vehicle, speed-excess
+and alcohol value/unit candidates. A candidate is accepted only when its source
+span occurs in the user message, its normalized value is allow-listed, and it
+does not conflict with the deterministic parser. It cannot emit legal advice,
+citations or legal-profile decisions.
+
+The flags are `TRAFFIC_RAG_RF15_LLM_SLOTS_ENABLED`,
+`TRAFFIC_RAG_RF15_LLM_SLOTS_SHADOW`, and
+`TRAFFIC_RAG_RF15_LLM_SLOTS_KILL_SWITCH`. Shadow mode records the candidate
+without changing RF15 policy. Provider failure, malformed JSON, timeout or
+quota exhaustion falls back to the pre-existing rule-only policy.
+
+`meta.rf15.execution_trace` records safe glass-box events for rule parsing,
+slot-assistant request/candidate, fusion acceptance or rejection, normalized
+execution query hash and the resulting situation plan. Trace contains hashes
+and presence/count fields rather than raw user spans or prompts. Recursive
+scenario and multi-issue leaves explicitly skip the assistant, preventing
+fan-out provider calls.
+
 ## 7. Open decisions to resolve before implementation
 
 1. Canonical public contract: extend `ScenarioParseResult` directly or expose a

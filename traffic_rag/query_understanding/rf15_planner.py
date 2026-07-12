@@ -88,8 +88,8 @@ def _vehicle_scenarios(situation: TrafficSituation, query: str) -> tuple[Scenari
         for kind, label, order in variants
     )
 
-def plan_situation(query: str, *, max_scenarios: int = 2) -> SituationPlan:
-    situation = extract_situation(query)
+def plan_situation(query: str, *, max_scenarios: int = 2, situation_override: TrafficSituation | None = None) -> SituationPlan:
+    situation = situation_override or extract_situation(query)
     folded = strip_vietnamese_accents(query)
     if any(term in folded for term in ("truoc nam", "sau nam", "nam 20", "chuyen tiep", "thay the", "bai bo")):
         return SituationPlan("refuse_insufficient_source", situation, ("date_or_transition_requires_validity_evidence",))

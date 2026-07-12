@@ -25,7 +25,7 @@ def _family(action: str, query: str, *, has_actor: bool) -> tuple[str, str]:
     if any(term in folded for term in DIRECT_PENALTY_TERMS): return "direct_penalty_common_vehicle", "branch_common_vehicle"
     return "direct_penalty_common_vehicle", "branch_common_vehicle"
 
-def build_legal_answer_plan(query: str, *, query_date: str | None = None) -> LegalAnswerPlan:
+def build_legal_answer_plan(query: str, *, query_date: str | None = None, assisted_vehicle_type: str | None = None) -> LegalAnswerPlan:
     parsed = parse_situation(query, query_date=query_date)
     if parsed.query_type in {QUERY_EXACT_CITATION, QUERY_VALIDITY}:
         return LegalAnswerPlan("bypass", reason_codes=("exact_or_validity_bypass",))
@@ -38,6 +38,11 @@ def build_legal_answer_plan(query: str, *, query_date: str | None = None) -> Leg
         return LegalAnswerPlan("clarify", reason_codes=("no_decomposed_issue",))
     modes = {issue.mode for issue in issues}
     if modes == {"branch_common_vehicle"}:
+        vehicle_cases = (
+            ((f"vehicle_{assisted_vehicle_type}", CAR_LABEL if assisted_vehicle_type == "car" else MOTORCYCLE_LABEL, assisted_vehicle_type),)
+            if assisted_vehicle_type in {"car", "motorcycle"}
+            else (("vehicle_car", CAR_LABEL, "car"), ("vehicle_motorcycle", MOTORCYCLE_LABEL, "motorcycle"))
+        )
         cases = tuple(
             AnswerCase(case_id, label, vehicle, tuple(
                 PlannedIssue(
@@ -47,7 +52,7 @@ def build_legal_answer_plan(query: str, *, query_date: str | None = None) -> Leg
                 )
                 for issue in issues
             ))
-            for case_id, label, vehicle in (("vehicle_car", CAR_LABEL, "car"), ("vehicle_motorcycle", MOTORCYCLE_LABEL, "motorcycle"))
+            for case_id, label, vehicle in vehicle_cases
         )
         return LegalAnswerPlan("branch_cases", issues=issues, cases=cases, reason_codes=("shared_vehicle_axis",))
     if "clarify" in modes:

@@ -159,6 +159,50 @@ def test_rf15_runtime_executes_isolated_vehicle_branches(tmp_path, monkeypatch):
     assert all(branch["source_verdict"] == "passed" for branch in result["meta"]["rf15"]["branches"])
 
 
+def test_rf15_slot_assistant_applies_a_source_grounded_vehicle_before_retrieval(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_SHADOW", "false")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {"slots": {"vehicle_type": {"value": "motorcycle", "source_span": "xe Vision", "confidence": 0.97}}, "missing_slots": [], "suggested_question": None},
+            {"answer": "Verified motorcycle answer", "citations": ["chunk-1"]},
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-slot-assist", "query": "xe Vision vuot den do bi phat sao"})
+
+    assert result["ok"] is True
+    trace = result["meta"]["rf15"]["execution_trace"]
+    assert any(event["stage"] == "slot_fusion_decision" and event["decision"] == "applied" for event in trace)
+    assert any(event["stage"] == "normalized_execution_query" for event in trace)
+    assert retriever.retrieve_calls == 1
+    assert len(provider.calls) == 2
+
+
+def test_rf15_slot_assistant_shadow_does_not_change_branch_policy(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_SHADOW", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {"slots": {"vehicle_type": {"value": "motorcycle", "source_span": "xe Vision", "confidence": 0.97}}, "missing_slots": [], "suggested_question": None},
+            {"answer": "Verified car answer", "citations": ["chunk-1"]},
+            {"answer": "Verified motorcycle answer", "citations": ["chunk-1"]},
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-slot-shadow", "query": "xe Vision vuot toc do 12 km/h phat sao"})
+
+    assert result["ok"] is True
+    assert result["meta"]["rf15"]["branch_count"] == 2
+    assert any(event["stage"] == "slot_fusion_decision" and event["decision"] == "shadow_not_applied" for event in result["meta"]["rf15"]["execution_trace"])
+
+
 def test_rf15_runtime_returns_verified_partial_result_when_one_branch_lacks_citations(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     retriever = StubRetriever()
