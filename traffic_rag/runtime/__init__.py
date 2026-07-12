@@ -181,6 +181,18 @@ class ProductionRuntime:
     def retriever(self) -> RetrieverLike:
         return self._retriever_for_variant(self.config.default_retriever)
 
+    @staticmethod
+    def _rf15_clarification_text(missing_slots: tuple[str, ...]) -> str:
+        labels = {
+            "speed_excess_kmh": "bạn vượt quá tốc độ giới hạn bao nhiêu km/h",
+            "actual_speed_kmh": "tốc độ thực tế của xe",
+            "speed_limit_kmh": "tốc độ tối đa tại đoạn đường đó",
+            "alcohol_value": "kết quả nồng độ cồn",
+            "alcohol_unit": "đơn vị đo nồng độ cồn",
+            "vehicle_type": "loại phương tiện",
+        }
+        return " và ".join(labels.get(slot, slot) for slot in missing_slots) or "dữ kiện pháp lý cần thiết"
+
     def _retriever_for_variant(self, variant: str) -> RetrieverLike:
         if variant in self._retrievers:
             return self._retrievers[variant]
@@ -244,6 +256,7 @@ class ProductionRuntime:
             rf15_mi_leaf = bool(payload.get("_rf15_mi_leaf"))
             rf15_skip_slot_assist = bool(payload.get("_rf15_skip_slot_assist"))
             rf15_leaf_contract = dict(payload.get("_rf15_leaf_contract") or {})
+            rf15_resume = dict(payload.get("_rf15_resume") or {})
         else:
             request_id = str(request_id or uuid.uuid4())
             query = str(payload or "")
@@ -251,6 +264,7 @@ class ProductionRuntime:
             rf15_mi_leaf = False
             rf15_skip_slot_assist = False
             rf15_leaf_contract = {}
+            rf15_resume = {}
         answer_started = time.perf_counter()
         rf15_execution_trace: list[dict[str, Any]] | None = None
         rf15_leaf_action_verdict = "not_evaluated"
@@ -318,13 +332,56 @@ class ProductionRuntime:
                 return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_validity_metadata_required", failure_stage="source_verification", route_decision={"rf15": "refuse_insufficient_source"}))
             if len(multi_plan.issues) > 1 and multi_plan.decision == "clarify":
                 return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification", "answer": "Bạn vui lòng cung cấp thêm loại phương tiện, vai trò hoặc bối cảnh đường đi phù hợp.", "citations": [], "retriever_variant": self.config.rollback_retriever, "source_verdict": "clarification_required", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi:clarify")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "clarify", "reason_codes": list(multi_plan.reason_codes), "execution_trace": slot_trace}}})
-            if not rf15_mi_leaf and multi_plan.decision == "branch_cases" and len(multi_plan.issues) > 1:
+            if not rf15_mi_leaf and multi_plan.decision == "branch_cases" and (len(multi_plan.issues) > 1 or rf15_resume):
                 leaves: list[LeafProvenance] = []
                 verified_leaves: list[LeafProvenance] = []
-                rendered: list[str] = [f"Mình tách câu hỏi thành {len(multi_plan.issues)} hành vi."]
+                clarification_leaves: list[dict[str, Any]] = []
+                unsupported_leaves: list[dict[str, Any]] = []
+                rendered: list[str] = ["Mình đang hoàn tất hành vi còn thiếu thông tin." if rf15_resume else f"Mình tách câu hỏi thành {len(multi_plan.issues)} hành vi."]
+                executed_case_count = 0
                 for case in multi_plan.cases:
+                    case_issues = tuple(
+                        issue for issue in case.issues
+                        if not rf15_resume or (
+                            case.case_id == str(rf15_resume.get("case_id") or "")
+                            and issue.issue_id == str(rf15_resume.get("issue_id") or "")
+                        )
+                    )
+                    if not case_issues:
+                        continue
+                    executed_case_count += 1
                     rendered.append(f"\n{case.label}")
-                    for issue in case.issues:
+                    for issue in case_issues:
+                        if issue.disposition != "answer":
+                            provenance = LeafProvenance(
+                                case.case_id,
+                                issue.issue_id,
+                                sha256_text(f"policy:{case.case_id}:{issue.issue_id}"),
+                                f"policy:{issue.disposition}",
+                                (),
+                                "clarification_required" if issue.disposition == "clarify" else "unsupported_scope",
+                                False,
+                                issue.evidence_profile_id,
+                                issue.action,
+                                "not_evaluated",
+                                issue.policy_reason_code,
+                                issue.disposition,
+                            )
+                            leaves.append(provenance)
+                            if issue.disposition == "clarify":
+                                clarification = {
+                                    "case_id": case.case_id,
+                                    "issue_id": issue.issue_id,
+                                    "clarification_key": issue.clarification_key,
+                                    "missing_slots": list(issue.blocking_slots),
+                                    "action": issue.action,
+                                }
+                                clarification_leaves.append(clarification)
+                                rendered.append(f"- {issue.action}: Cần bạn bổ sung {self._rf15_clarification_text(issue.blocking_slots)}.")
+                            elif issue.disposition == "unsupported_scope":
+                                unsupported_leaves.append({"case_id": case.case_id, "issue_id": issue.issue_id, "action": issue.action})
+                                rendered.append(f"- {issue.action}: Trường hợp này hiện chưa có phạm vi hồ sơ pháp lý đã rà soát để kết luận riêng.")
+                            continue
                         leaf = self.answer({
                             "request_id": f"{request_id}:{case.case_id}:{issue.issue_id}",
                             "query": issue.retrieval_query,
@@ -352,18 +409,19 @@ class ProductionRuntime:
                             and issue.evidence_profile_id == contract_profile_id
                             and action_evidence_verdict == "passed"
                         ) else (issue.evidence_profile_id if issue.evidence_profile_id == applied_profile_id else None)
-                        provenance = LeafProvenance(case.case_id, issue.issue_id, sha256_text(str(issue.retrieval_query or "")), str(leaf.get("safe_trace_id") or ""), citations, str(leaf.get("source_verdict") or ""), verified, enforced_profile_id, issue.action, action_evidence_verdict, failure_subclass)
+                        provenance = LeafProvenance(case.case_id, issue.issue_id, sha256_text(str(issue.retrieval_query or "")), str(leaf.get("safe_trace_id") or ""), citations, str(leaf.get("source_verdict") or ""), verified, enforced_profile_id, issue.action, action_evidence_verdict, failure_subclass, issue.disposition)
                         leaves.append(provenance)
                         if not verified:
                             rendered.append(f"- {issue.action}: Chưa đủ nguồn để kết luận riêng nội dung này.")
                         else:
                             verified_leaves.append(provenance)
                             rendered.append(f"- {issue.action}: {str(leaf.get('answer') or '')}")
-                partial = len(verified_leaves) != len(leaves)
+                executable_leaves = [leaf for leaf in leaves if leaf.disposition == "answer"]
+                partial = len(verified_leaves) != len(executable_leaves) or bool(clarification_leaves or unsupported_leaves)
                 audit = audit_leaf_provenance(tuple(leaves), allow_partial=partial)
                 if not audit["passed"]:
                     return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_mi_leaf_provenance_failed", failure_stage="source_verification", route_decision={"rf15_mi": "branch_cases"}), "rf15_mi")
-                return AnswerResult({"ok": True, "request_id": request_id, "status": "completed", "answer": "\n".join(rendered), "citations": [citation for leaf in verified_leaves for citation in leaf.citation_ids], "retriever_variant": "rf15_mi_shared_axis", "source_verdict": "passed", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "branch_cases", "case_count": len(multi_plan.cases), "issue_count": len(multi_plan.issues), "partial": partial, "leaf_provenance": [leaf.__dict__ for leaf in leaves], "leaf_audit": audit, "execution_trace": slot_trace}}})
+                return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification" if clarification_leaves else "completed", "answer": "\n".join(rendered), "citations": [citation for leaf in verified_leaves for citation in leaf.citation_ids], "retriever_variant": "rf15_mi_shared_axis", "source_verdict": "clarification_required" if clarification_leaves and not verified_leaves else "passed", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "branch_cases", "case_count": executed_case_count, "issue_count": len({leaf.issue_id for leaf in leaves}), "resumed_pending_leaf": bool(rf15_resume), "partial": partial, "pending_clarification": clarification_leaves[0] if clarification_leaves else None, "unsupported_leaves": unsupported_leaves, "leaf_provenance": [leaf.__dict__ for leaf in leaves], "leaf_audit": audit, "execution_trace": slot_trace}}})
             if rf15_plan.action == "ask_clarification":
                 # This is intentionally before cache, retrieval and provider calls.
                 return AnswerResult({

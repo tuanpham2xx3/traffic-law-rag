@@ -61,6 +61,13 @@ from traffic_rag.intake import (
 from traffic_rag.intake.policy_agent import IntakeAgent, build_intake_agent
 from traffic_rag.query_understanding.rf15_flags import RF15Flags
 from traffic_rag.query_understanding.rf15_planner import extract_situation, plan_situation
+from traffic_rag.query_understanding.rf15_multi_planner import build_legal_answer_plan
+from traffic_rag.query_understanding.rf15_continuation import (
+    RF15_PENDING_INTENT,
+    resolve_reply as resolve_rf15_reply,
+    resumed_query as rf15_resumed_query,
+    storage_slots as rf15_storage_slots,
+)
 from traffic_rag.query_understanding.rf15_slot_assistant import needs_situation_assist
 from traffic_rag.repositories.analytics import (
     AnalyticsRepository,
@@ -379,6 +386,33 @@ def _clarification_response_payload(
     }
 
 
+def _rf15_clarification_response_payload(
+    *, request_id: str, conversation_id: str, clarification_id: str, pending: dict[str, Any]
+) -> dict[str, Any]:
+    missing_slots = [str(slot) for slot in pending.get("missing_slots") or ()]
+    question = (
+        "Bạn đã vượt quá tốc độ giới hạn bao nhiêu km/h?"
+        if missing_slots == ["speed_excess_kmh"]
+        else "Bạn vui lòng bổ sung dữ kiện pháp lý còn thiếu."
+    )
+    return {
+        "request_id": request_id,
+        "conversation_id": conversation_id,
+        "status": "needs_clarification",
+        "clarification": {
+            "clarification_id": clarification_id,
+            "round": 1,
+            "intent": RF15_PENDING_INTENT,
+            "slot": missing_slots[0] if missing_slots else "",
+            "question": question,
+            "choices": [],
+            "catalog_version": "rf15-mi-v2",
+            "case_id": str(pending.get("case_id") or ""),
+            "issue_id": str(pending.get("issue_id") or ""),
+        },
+    }
+
+
 def _encrypt_clarification_slots(
     *,
     content_cipher: ContentCipher,
@@ -411,6 +445,8 @@ def _decrypt_clarification_slots(
 def _missing_slots_for_decision(
     *, catalog: IntentCatalog, intent: str | None, slots: dict[str, str]
 ) -> tuple[str, ...]:
+    if intent == RF15_PENDING_INTENT:
+        return tuple(slot for slot in str(slots.get("__rf15_missing_slots") or "").split(",") if slot)
     if not intent:
         return ()
     intent_config = catalog.intent(intent)
@@ -1216,6 +1252,7 @@ class ProductionState:
                                         list(item.payload.get("client_tags") or []),
                                     ),
                                     "context": item.payload.get("context") or [],
+                                    "_rf15_resume": item.payload.get("rf15_resume") or {},
                                 },
                             )
                         )
@@ -1265,14 +1302,66 @@ class ProductionState:
                         event_code="provider_breaker_open",
                         details={"reason": error_class},
                     )
-                if result.get("ok"):
+                user_id = item.payload.get("user_id")
+                conversation_id = item.payload.get("conversation_id")
+                rf15_pending = dict(((result.get("meta") or {}).get("rf15_mi") or {}).get("pending_clarification") or {})
+                if (
+                    result.get("ok")
+                    and rf15_pending
+                    and self.clarification_repository is not None
+                    and self.content_cipher is not None
+                    and user_id
+                    and conversation_id
+                    and item.payload.get("message_id")
+                ):
+                    try:
+                        clarification_id = str(uuid.uuid4())
+                        pending_record = await self.clarification_repository.create_pending(
+                            clarification_id=clarification_id,
+                            user_id=str(user_id),
+                            conversation_id=str(conversation_id),
+                            original_message_id=str(item.payload["message_id"]),
+                            intent=RF15_PENDING_INTENT,
+                            intent_catalog_version="rf15-mi-v2",
+                            collected_slots_ciphertext=_encrypt_clarification_slots(
+                                content_cipher=self.content_cipher,
+                                user_id=str(user_id),
+                                conversation_id=str(conversation_id),
+                                clarification_id=clarification_id,
+                                slots=rf15_storage_slots(
+                                    original_message=str(item.payload["message"]), pending=rf15_pending
+                                ),
+                            ),
+                            collected_slots_key_version=self.content_cipher.key_version,
+                            missing_slots=tuple(str(slot) for slot in rf15_pending.get("missing_slots") or ()),
+                            current_slot=str((rf15_pending.get("missing_slots") or [""])[0]),
+                            round_count=1,
+                            expires_in_seconds=self.config.clarification_ttl_seconds,
+                        )
+                        result = {
+                            **result,
+                            **_rf15_clarification_response_payload(
+                                request_id=item.request_id,
+                                conversation_id=str(conversation_id),
+                                clarification_id=pending_record.clarification_id,
+                                pending=rf15_pending,
+                            ),
+                        }
+                        self.clarification_counters["clarification_started"] += 1
+                    except Exception:
+                        self.store.record_safe_audit(
+                            event_code="rf15_pending_persist_degraded",
+                            actor_hash=sha256_text(str(user_id)),
+                            details={"request_id": item.request_id},
+                        )
+                if result.get("ok") and result.get("status") == "needs_clarification":
+                    target = "clarification_pending"
+                elif result.get("ok"):
                     target = "completed"
                 elif error_class in {"source_verification_failed", "bad_request", "out_of_scope"}:
                     target = "refused"
                 else:
                     target = "failed"
-                user_id = item.payload.get("user_id")
-                conversation_id = item.payload.get("conversation_id")
                 if self.chat_history is not None and self.content_cipher is not None:
                     answer = result.get("answer") if result.get("ok") else None
                     if user_id and conversation_id and isinstance(answer, str) and answer:
@@ -2041,6 +2130,7 @@ def create_app(
             ))
         conversation_id: str | None = None
         active_clarification_to_complete: str | None = None
+        rf15_resume: dict[str, str] = {}
         if principal is not None and state.chat_history is not None and state.content_cipher is not None:
             raw_conversation_id = payload.get("conversation_id")
             create_conversation = raw_conversation_id in (None, "")
@@ -2261,6 +2351,11 @@ def create_app(
                             )
                             return _with_issued_session_cookie(JSONResponse(payload_result, status_code=200))
                         message = decision.resolved_query or message
+                        if decision.intent == RF15_PENDING_INTENT:
+                            rf15_resume = {
+                                "case_id": str(decision.slots.get("__rf15_resume_case_id") or ""),
+                                "issue_id": str(decision.slots.get("__rf15_resume_issue_id") or ""),
+                            }
                         active_clarification_to_complete = active_record.clarification_id
                         state.clarification_counters["intake_state_resolved"] += 1
                     else:
@@ -2269,6 +2364,19 @@ def create_app(
                         # still use the existing durable BE-15 decision below.
                         rf15_flags = RF15Flags.from_env()
                         rf15 = plan_situation(message) if rf15_flags.enabled else None
+                        rf15_multi = (
+                            build_legal_answer_plan(
+                                message,
+                                assisted_vehicle_type=extract_situation(message).vehicle_type,
+                            )
+                            if rf15_flags.enabled
+                            else None
+                        )
+                        rf15_multi_requires_runtime_policy = bool(
+                            rf15_multi is not None
+                            and rf15_multi.decision == "branch_cases"
+                            and len(rf15_multi.issues) > 1
+                        )
                         rf15_slot_assist_queued = bool(
                             rf15_flags.enabled
                             and rf15_flags.llm_slot_assistant_enabled
@@ -2281,7 +2389,9 @@ def create_app(
                                 type=ClarificationDecisionType.READY,
                                 reason_code="rf15_slot_assist_queued" if rf15_slot_assist_queued else "rf15_branch_approved",
                             )
-                            if rf15_slot_assist_queued or (rf15 is not None and rf15.action == "branch_scenarios")
+                            if rf15_slot_assist_queued
+                            or rf15_multi_requires_runtime_policy
+                            or (rf15 is not None and rf15.action == "branch_scenarios")
                             else evaluate_clarification(
                                 catalog=state.clarification_catalog,
                                 message=message,
@@ -2616,6 +2726,8 @@ def create_app(
                         "client_tags": client_tags,
                         "user_id": principal.user_id if principal else None,
                         "conversation_id": conversation_id,
+                        "message_id": message_id if principal is not None else None,
+                        "rf15_resume": rf15_resume,
                     },
                     created_at=asyncio.get_event_loop().time(),
                     priority=queue_priority,

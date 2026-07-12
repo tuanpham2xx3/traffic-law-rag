@@ -39,3 +39,18 @@ def test_procedure_is_direct_not_common_vehicle_branch() -> None:
 
 def test_exact_location_bypasses_multi_issue_planner() -> None:
     assert build_legal_answer_plan("diem b khoan 1 Dieu 32 Nghi dinh 168 quy dinh gi").decision == "bypass"
+
+
+def test_car_helmet_leaf_is_omitted_by_reviewed_not_applicable_policy() -> None:
+    plan = build_legal_answer_plan("khong doi mu va vuot den do bi phat sao")
+    car = next(case for case in plan.cases if case.vehicle_type == "car")
+    assert [issue.profile_intent for issue in car.issues] == ["traffic_light_violation"]
+
+
+def test_speeding_without_excess_is_clarify_before_retrieval() -> None:
+    plan = build_legal_answer_plan("xe may vuot den do va chay qua toc do")
+    motorcycle = next(case for case in plan.cases if case.vehicle_type == "motorcycle")
+    speeding = next(issue for issue in motorcycle.issues if issue.profile_intent == "speeding")
+    assert speeding.disposition == "clarify"
+    assert speeding.blocking_slots == ("speed_excess_kmh",)
+    assert speeding.retrieval_query is None

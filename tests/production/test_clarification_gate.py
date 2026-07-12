@@ -12,6 +12,7 @@ from traffic_rag.config import API_HOST
 from traffic_rag.integrations.supabase import SupabaseRestClient
 from traffic_rag.intake import ORIGINAL_MESSAGE_SLOT, PendingClarification, evaluate_clarification, load_intent_catalog
 from traffic_rag.intake.clarification import ClarificationDecisionType
+from traffic_rag.query_understanding.rf15_continuation import RF15_PENDING_INTENT, storage_slots
 from traffic_rag.repositories.clarification import ClarificationRecord, ClarificationRepository
 from traffic_rag.security import ContentCipher
 
@@ -116,6 +117,35 @@ def test_pending_reply_merges_slot_and_builds_resolved_query() -> None:
     assert decision.type == ClarificationDecisionType.READY
     assert decision.slots["excess_speed_range"] == "from_10_to_20"
     assert "vehicle_type=motorcycle" in (decision.resolved_query or "")
+
+
+def test_rf15_pending_reply_produces_a_scoped_resume_contract() -> None:
+    catalog = load_intent_catalog()
+    pending = PendingClarification(
+        clarification_id=str(uuid.uuid4()),
+        intent=RF15_PENDING_INTENT,
+        current_slot="speed_excess_kmh",
+        round_count=1,
+        collected_slots=storage_slots(
+            original_message="toi lai xe may vuot den do va chay qua toc do",
+            pending={
+                "case_id": "vehicle_motorcycle",
+                "issue_id": "issue_2",
+                "clarification_key": "rf15.speeding.speed_excess_kmh",
+                "missing_slots": ["speed_excess_kmh"],
+            },
+        ),
+    )
+    decision = evaluate_clarification(
+        catalog=catalog,
+        message="toi vuot 25 km/h",
+        message_id=str(uuid.uuid4()),
+        pending=pending,
+    )
+    assert decision.type == ClarificationDecisionType.READY
+    assert decision.intent == RF15_PENDING_INTENT
+    assert decision.slots["__rf15_resume_case_id"] == "vehicle_motorcycle"
+    assert decision.slots["__rf15_resume_issue_id"] == "issue_2"
 
 
 @pytest.mark.asyncio

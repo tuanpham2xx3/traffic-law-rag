@@ -302,7 +302,12 @@ def test_rf15_multi_issue_runtime_uses_shared_vehicle_cases(tmp_path, monkeypatc
     assert result["meta"]["rf15_mi"]["case_count"] == 2
     assert result["meta"]["rf15_mi"]["issue_count"] == 2
     assert result["meta"]["rf15_mi"]["leaf_audit"]["passed"] is True
-    assert retriever.retrieve_calls == 4
+    # The car turn-signal leaf has no reviewed profile yet. It is surfaced as
+    # unsupported scope and must not consume retrieval/provider capacity.
+    assert retriever.retrieve_calls == 3
+    assert result["meta"]["rf15_mi"]["unsupported_leaves"] == [
+        {"case_id": "vehicle_car", "issue_id": "issue_2", "action": "không bật tín hiệu báo rẽ"}
+    ]
 
 
 def test_rf15_keeps_four_passengers_and_red_light_as_two_legal_issues(tmp_path, monkeypatch):
@@ -317,6 +322,46 @@ def test_rf15_keeps_four_passengers_and_red_light_as_two_legal_issues(tmp_path, 
     assert result["meta"]["rf15_mi"]["case_count"] == 1
     assert result["meta"]["rf15_mi"]["issue_count"] == 2
     assert retriever.retrieve_calls == 2
+
+
+def test_rf15_multi_issue_speeding_missing_band_returns_targeted_partial_clarification(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[{"answer": "Verified red-light answer", "citations": ["chunk-1"]}])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-speeding-clarify", "query": "toi lai xe may vuot den do va chay qua toc do"})
+
+    assert result["ok"] is True
+    assert result["status"] == "needs_clarification"
+    assert retriever.retrieve_calls == 1
+    pending = result["meta"]["rf15_mi"]["pending_clarification"]
+    assert pending["missing_slots"] == ["speed_excess_kmh"]
+    assert pending["case_id"] == "vehicle_motorcycle"
+    leaves = result["meta"]["rf15_mi"]["leaf_provenance"]
+    speeding = next(leaf for leaf in leaves if leaf["issue_id"] == "issue_2")
+    assert speeding["disposition"] == "clarify"
+    assert speeding["citation_ids"] == ()
+
+
+def test_rf15_resume_executes_only_the_pending_leaf(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[{"answer": "Verified speeding answer", "citations": ["chunk-1"]}])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({
+        "request_id": "rf15-speeding-resume",
+        "query": "toi lai xe may vuot den do va chay qua toc do 25 km/h",
+        "_rf15_resume": {"case_id": "vehicle_motorcycle", "issue_id": "issue_2"},
+    })
+
+    assert result["ok"] is True
+    assert result["status"] == "completed"
+    assert retriever.retrieve_calls == 1
+    meta = result["meta"]["rf15_mi"]
+    assert meta["resumed_pending_leaf"] is True
+    assert meta["issue_count"] == 1
 
 
 def test_rf15_situation_assistant_adds_a_user_grounded_missing_action(tmp_path, monkeypatch):
@@ -423,7 +468,7 @@ def test_rf15_multi_issue_runtime_keeps_only_verified_leaf_citations_in_partial_
     assert result["ok"] is True
     assert result["meta"]["rf15_mi"]["partial"] is True
     assert result["meta"]["rf15_mi"]["leaf_audit"]["passed"] is True
-    assert len(result["citations"]) == 3
+    assert len(result["citations"]) == 2
 
 
 def test_rf15_runtime_rejects_historical_question_without_validity_evidence(tmp_path, monkeypatch):

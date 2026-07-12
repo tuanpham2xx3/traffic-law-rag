@@ -1,9 +1,10 @@
 """Authoritative RF15-MI issue planner; no runtime execution in M0."""
 from __future__ import annotations
 
-from .rf15_planner import CAR_LABEL, MOTORCYCLE_LABEL
+from .rf15_planner import CAR_LABEL, MOTORCYCLE_LABEL, extract_situation
 from .rf15_schema import AnswerCase, LegalAnswerPlan, PlannedIssue
-from .legal_evidence_profiles import profile_intent_for_action, resolve_evidence_profile
+from .legal_evidence_profiles import profile_intent_for_action
+from .rf15_leaf_policy import resolve_leaf_policy
 from .scenario_schema import QUERY_EXACT_CITATION, QUERY_VALIDITY
 from .situation_parser import parse_situation
 from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
@@ -44,6 +45,10 @@ def _focused_leaf_query(*, label: str, issue: object) -> str:
 
 def build_legal_answer_plan(query: str, *, query_date: str | None = None, assisted_vehicle_type: str | None = None) -> LegalAnswerPlan:
     parsed = parse_situation(query, query_date=query_date)
+    # The deterministic RF15 parser is authoritative for an explicit vehicle
+    # in the raw request. The optional assistant may supply the same canonical
+    # slot when rules could not recognise a user-provided vehicle alias.
+    effective_vehicle_type = assisted_vehicle_type or extract_situation(query).vehicle_type
     if parsed.query_type in {QUERY_EXACT_CITATION, QUERY_VALIDITY}:
         return LegalAnswerPlan("bypass", reason_codes=("exact_or_validity_bypass",))
     if len(parsed.issues) > MAX_ISSUES:
@@ -70,32 +75,40 @@ def build_legal_answer_plan(query: str, *, query_date: str | None = None, assist
     # helmet/passenger pair falls through to one generic direct retrieval.
     if "branch_common_vehicle" in modes and modes <= {"branch_common_vehicle", "direct"}:
         vehicle_cases = (
-            ((f"vehicle_{assisted_vehicle_type}", CAR_LABEL if assisted_vehicle_type == "car" else MOTORCYCLE_LABEL, assisted_vehicle_type),)
-            if assisted_vehicle_type in {"car", "motorcycle"}
+            ((f"vehicle_{effective_vehicle_type}", CAR_LABEL if effective_vehicle_type == "car" else MOTORCYCLE_LABEL, effective_vehicle_type),)
+            if effective_vehicle_type in {"car", "motorcycle"}
             else (("vehicle_car", CAR_LABEL, "car"), ("vehicle_motorcycle", MOTORCYCLE_LABEL, "motorcycle"))
         )
 
         parsed_by_id = {issue.issue_id: issue for issue in parsed.issues}
+        root_situation = extract_situation(query)
 
         def case_issue(issue: PlannedIssue, *, label: str, vehicle: str) -> PlannedIssue:
             focused_query = _focused_leaf_query(label=label, issue=parsed_by_id[issue.issue_id])
-            profile = resolve_evidence_profile(issue.profile_intent, vehicle, focused_query)
+            if issue.profile_intent == "speeding" and root_situation.speed_excess_kmh is not None:
+                focused_query = f"{focused_query} vuot toc do {root_situation.speed_excess_kmh:g} km/h"
+            policy = resolve_leaf_policy(intent=issue.profile_intent, vehicle_type=vehicle, query=focused_query)
             return PlannedIssue(
                 issue.issue_id,
                 issue.action,
                 issue.family,
                 issue.mode,
-                focused_query,
+                focused_query if policy.disposition == "answer" else None,
+                blocking_slots=policy.missing_slots,
                 profile_intent=issue.profile_intent,
-                evidence_profile_id=profile.profile_id if profile else None,
+                evidence_profile_id=policy.evidence_profile_id,
+                disposition=policy.disposition,
+                clarification_key=policy.clarification_key,
+                policy_reason_code=policy.reason_code,
             )
 
         cases = tuple(
-            AnswerCase(case_id, label, vehicle, tuple(
-                case_issue(issue, label=label, vehicle=vehicle)
-                for issue in issues
-            ))
+            AnswerCase(case_id, label, vehicle, case_issues)
             for case_id, label, vehicle in vehicle_cases
+            if (case_issues := tuple(
+                planned for issue in issues
+                if (planned := case_issue(issue, label=label, vehicle=vehicle)).disposition != "not_applicable"
+            ))
         )
         return LegalAnswerPlan("branch_cases", issues=issues, cases=cases, reason_codes=("shared_vehicle_axis",))
     return LegalAnswerPlan("direct", issues=issues, reason_codes=("procedure_or_direct",))

@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 PlanAction = Literal["ask_clarification", "branch_scenarios", "proceed_with_caveat", "refuse_insufficient_source"]
+LeafDisposition = Literal["answer", "clarify", "not_applicable", "unsupported_scope"]
 
 @dataclass(frozen=True)
 class SlotValue:
@@ -58,6 +59,9 @@ class PlannedIssue:
     blocking_slots: tuple[str, ...] = ()
     evidence_profile_id: str | None = None
     profile_intent: str | None = None
+    disposition: LeafDisposition = "answer"
+    clarification_key: str | None = None
+    policy_reason_code: str | None = None
 
 
 @dataclass(frozen=True)
@@ -90,3 +94,4 @@ class LeafProvenance:
     required_action: str | None = None
     action_evidence_verdict: str | None = None
     failure_subclass: str | None = None
+    disposition: LeafDisposition = "answer"

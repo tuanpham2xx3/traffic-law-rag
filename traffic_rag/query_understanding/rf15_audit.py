@@ -55,6 +55,13 @@ def audit_leaf_provenance(leaves: tuple[LeafProvenance, ...], *, allow_partial: 
         key = (leaf.case_id, leaf.issue_id)
         if key in seen: issues.append("duplicate_case_issue_leaf")
         seen.add(key)
+        # Policy-only leaves intentionally never reach retrieval/provider.
+        # They remain in provenance for glass-box audit but are not evidence
+        # failures and cannot affect citation isolation.
+        if leaf.disposition != "answer":
+            if leaf.citation_ids:
+                issues.append("non_answer_leaf_retained_citations")
+            continue
         if not leaf.query_sha256 or not leaf.retrieval_trace_id:
             issues.append("leaf_missing_retrieval_provenance")
         if allow_partial and not leaf.verifier_pass:

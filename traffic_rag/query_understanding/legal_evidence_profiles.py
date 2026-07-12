@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import re
+from typing import Literal
 
 from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
 
@@ -22,6 +23,16 @@ class LegalEvidenceProfile:
     query_terms: tuple[str, ...] = ()
     minimum_speed_excess_kmh: float | None = None
     minimum_alcohol_value: float | None = None
+
+
+@dataclass(frozen=True)
+class ApplicabilityRule:
+    """A legally reviewed applicability decision for one RF15 axis pair."""
+    intent: str
+    vehicle_type: str
+    disposition: Literal["applicable", "not_applicable"]
+    reason_code: str
+    review_version: str = "rf15-applicability-v1"
 
 
 PROFILES: tuple[LegalEvidenceProfile, ...] = (
@@ -41,6 +52,37 @@ PROFILES: tuple[LegalEvidenceProfile, ...] = (
     LegalEvidenceProfile("stopping_car", "stopping_parking", "car", ("ND-168-2024::dieu_6::khoan_2::diem_d::0069",), ("vehicle_type",)),
     LegalEvidenceProfile("modification_car", "modification_declaration", "car", ("ND-168-2024::dieu_32::khoan_2::diem_b::0583",), ("vehicle_type",)),
 )
+
+# Deliberately explicit: absence of a row is unsupported scope, never a claim
+# that a legal action does not apply. The current role is the driver/operator;
+# passenger and specialist role variants need their own reviewed rows.
+APPLICABILITY_RULES: tuple[ApplicabilityRule, ...] = (
+    ApplicabilityRule("traffic_light_violation", "car", "applicable", "reviewed_driver_traffic_light"),
+    ApplicabilityRule("traffic_light_violation", "motorcycle", "applicable", "reviewed_driver_traffic_light"),
+    ApplicabilityRule("traffic_light_violation", "specialized", "applicable", "reviewed_driver_traffic_light"),
+    ApplicabilityRule("traffic_light_violation", "bicycle", "applicable", "reviewed_driver_traffic_light"),
+    ApplicabilityRule("helmet_violation", "car", "not_applicable", "reviewed_driver_car_helmet_outside_profile"),
+    ApplicabilityRule("helmet_violation", "motorcycle", "applicable", "reviewed_driver_motorcycle_helmet"),
+    ApplicabilityRule("over_passenger_limit", "motorcycle", "applicable", "reviewed_driver_motorcycle_passenger"),
+    ApplicabilityRule("speeding", "motorcycle", "applicable", "reviewed_motorcycle_speed_band"),
+    ApplicabilityRule("alcohol_violation", "car", "applicable", "reviewed_car_alcohol_band"),
+    ApplicabilityRule("no_driver_license", "car", "applicable", "reviewed_car_license"),
+    ApplicabilityRule("no_driver_license", "motorcycle", "applicable", "reviewed_motorcycle_license"),
+    ApplicabilityRule("missing_turn_signal_penalty", "motorcycle", "applicable", "reviewed_motorcycle_signal"),
+    ApplicabilityRule("enter_expressway", "motorcycle", "applicable", "reviewed_motorcycle_expressway"),
+    ApplicabilityRule("wrong_lane_change", "car", "applicable", "reviewed_car_lane_change"),
+    ApplicabilityRule("stopping_parking", "car", "applicable", "reviewed_car_stopping"),
+    ApplicabilityRule("modification_declaration", "car", "applicable", "reviewed_car_modification"),
+)
+
+
+def applicability_for(*, intent: str | None, vehicle_type: str | None) -> Literal["applicable", "not_applicable", "unsupported_scope"]:
+    rule = next((item for item in APPLICABILITY_RULES if item.intent == intent and item.vehicle_type == vehicle_type), None)
+    return rule.disposition if rule else "unsupported_scope"
+
+
+def profiles_for(*, intent: str | None, vehicle_type: str | None) -> tuple[LegalEvidenceProfile, ...]:
+    return tuple(profile for profile in PROFILES if profile.intent == intent and profile.vehicle_type == vehicle_type)
 
 
 def profile_intent_for_action(action: str) -> str | None:

@@ -7,6 +7,11 @@ from enum import StrEnum
 from typing import Any
 
 from traffic_rag.runtime.cache import canonical_json, sha256_text
+from traffic_rag.query_understanding.rf15_continuation import (
+    RF15_PENDING_INTENT,
+    resolve_reply as resolve_rf15_reply,
+    resumed_query as rf15_resumed_query,
+)
 
 from .intent_catalog import Choice, Intent, IntentCatalog, Slot
 
@@ -94,6 +99,32 @@ def evaluate_clarification(
         )
 
     if pending is not None and action != "new_question":
+        if pending.intent == RF15_PENDING_INTENT:
+            collected, resume = resolve_rf15_reply(stored_slots=pending.collected_slots, message=message)
+            if resume is None:
+                return ClarificationDecision(
+                    type=ClarificationDecisionType.NEEDS_CLARIFICATION,
+                    intent=RF15_PENDING_INTENT,
+                    missing_slot=pending.current_slot,
+                    question="Bạn đã vượt quá tốc độ giới hạn bao nhiêu km/h?",
+                    slots=collected,
+                    catalog_version="rf15-mi-v2",
+                    round_count=pending.round_count + 1,
+                    reason_code="rf15_pending_slot_unresolved",
+                )
+            return ClarificationDecision(
+                type=ClarificationDecisionType.READY,
+                intent=RF15_PENDING_INTENT,
+                resolved_query=rf15_resumed_query(collected),
+                slots={
+                    **collected,
+                    "__rf15_resume_case_id": str(resume["case_id"]),
+                    "__rf15_resume_issue_id": str(resume["issue_id"]),
+                },
+                catalog_version="rf15-mi-v2",
+                round_count=pending.round_count + 1,
+                reason_code="rf15_pending_leaf_ready",
+            )
         intent = catalog.intent(pending.intent)
         if intent is None:
             return ClarificationDecision(
