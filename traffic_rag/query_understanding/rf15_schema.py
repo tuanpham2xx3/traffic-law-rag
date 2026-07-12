@@ -89,3 +89,4 @@ class LeafProvenance:
     evidence_profile_id: str | None = None
     required_action: str | None = None
     action_evidence_verdict: str | None = None
+    failure_subclass: str | None = None

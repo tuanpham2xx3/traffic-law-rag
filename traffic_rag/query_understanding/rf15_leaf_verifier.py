@@ -1,16 +1,16 @@
 """Semantic safety checks for one RF15 multi-issue answer leaf."""
 from __future__ import annotations
 
+import re
+import unicodedata
 from typing import Any
-
-from traffic_rag.runtime.source_verification import normalize_text
 
 from .legal_evidence_profiles import profile_citation_issue
 
 
 ACTION_ANCHORS: dict[str, tuple[str, ...]] = {
     "traffic_light_violation": ("den do", "tin hieu giao thong", "khong chap hanh hieu lenh"),
-    "over_passenger_limit": ("cho qua so nguoi", "cho qua", "qua so nguoi"),
+    "over_passenger_limit": ("cho qua so nguoi", "cho qua", "qua so nguoi", "cho theo tu 03 nguoi", "tu 03 nguoi tro len"),
     "helmet_violation": ("mu bao hiem", "khong doi mu"),
     "missing_turn_signal_penalty": ("xi nhan", "tin hieu bao re", "bao hieu"),
     "no_driver_license": ("giay phep lai xe", "gplx", "bang lai"),
@@ -21,6 +21,12 @@ ACTION_ANCHORS: dict[str, tuple[str, ...]] = {
     "stopping_parking": ("dung", "do xe"),
     "modification_declaration": ("cai tao",),
 }
+
+
+def _normalize_text(value: str) -> str:
+    folded = unicodedata.normalize("NFD", str(value or "").casefold()).replace("đ", "d")
+    folded = "".join(char for char in folded if unicodedata.category(char) != "Mn")
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", folded).split())
 
 
 def verify_leaf_action_evidence(
@@ -35,7 +41,7 @@ def verify_leaf_action_evidence(
         return {"passed": True, "verdict": "not_required", "reason_code": "unreviewed_leaf_action"}
     if not profile_id:
         return {"passed": False, "verdict": "failed", "reason_code": "rf15_leaf_missing_evidence_profile"}
-    folded_answer = normalize_text(answer)
+    folded_answer = _normalize_text(answer)
     anchors = ACTION_ANCHORS.get(profile_intent, ())
     if anchors and not any(anchor in folded_answer for anchor in anchors):
         return {"passed": False, "verdict": "failed", "reason_code": "rf15_leaf_action_mismatch"}

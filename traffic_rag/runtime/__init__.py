@@ -346,12 +346,13 @@ class ProductionRuntime:
                         retrieval_filters = dict((((leaf.get("meta") or {}).get("safe_retrieval_diagnostics") or {}).get("filters") or {}))
                         applied_profile_id = str(retrieval_filters.get("evidence_profile_id") or "")
                         contract_profile_id = str(leaf_contract_result.get("evidence_profile_id") or "")
+                        failure_subclass = str(((leaf.get("error") or {}).get("subclass") or "")) or None
                         enforced_profile_id = issue.evidence_profile_id if (
                             issue.evidence_profile_id
                             and issue.evidence_profile_id == contract_profile_id
                             and action_evidence_verdict == "passed"
                         ) else (issue.evidence_profile_id if issue.evidence_profile_id == applied_profile_id else None)
-                        provenance = LeafProvenance(case.case_id, issue.issue_id, sha256_text(str(issue.retrieval_query or "")), str(leaf.get("safe_trace_id") or ""), citations, str(leaf.get("source_verdict") or ""), verified, enforced_profile_id, issue.action, action_evidence_verdict)
+                        provenance = LeafProvenance(case.case_id, issue.issue_id, sha256_text(str(issue.retrieval_query or "")), str(leaf.get("safe_trace_id") or ""), citations, str(leaf.get("source_verdict") or ""), verified, enforced_profile_id, issue.action, action_evidence_verdict, failure_subclass)
                         leaves.append(provenance)
                         if not verified:
                             rendered.append(f"- {issue.action}: Chưa đủ nguồn để kết luận riêng nội dung này.")
