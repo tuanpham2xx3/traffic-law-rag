@@ -1,0 +1,51 @@
+"""Semantic safety checks for one RF15 multi-issue answer leaf."""
+from __future__ import annotations
+
+from typing import Any
+
+from traffic_rag.runtime.source_verification import normalize_text
+
+from .legal_evidence_profiles import profile_citation_issue
+
+
+ACTION_ANCHORS: dict[str, tuple[str, ...]] = {
+    "traffic_light_violation": ("den do", "tin hieu giao thong", "khong chap hanh hieu lenh"),
+    "over_passenger_limit": ("cho qua so nguoi", "cho qua", "qua so nguoi"),
+    "helmet_violation": ("mu bao hiem", "khong doi mu"),
+    "missing_turn_signal_penalty": ("xi nhan", "tin hieu bao re", "bao hieu"),
+    "no_driver_license": ("giay phep lai xe", "gplx", "bang lai"),
+    "speeding": ("toc do", "vuot toc", "qua toc"),
+    "alcohol_violation": ("nong do con", "ruou", "bia"),
+    "enter_expressway": ("cao toc",),
+    "wrong_lane_change": ("chuyen lan",),
+    "stopping_parking": ("dung", "do xe"),
+    "modification_declaration": ("cai tao",),
+}
+
+
+def verify_leaf_action_evidence(
+    *,
+    profile_intent: str | None,
+    profile_id: str | None,
+    answer: str,
+    citations: tuple[str, ...],
+) -> dict[str, Any]:
+    """Require a reviewed leaf to discuss and cite its own action only."""
+    if not profile_intent:
+        return {"passed": True, "verdict": "not_required", "reason_code": "unreviewed_leaf_action"}
+    if not profile_id:
+        return {"passed": False, "verdict": "failed", "reason_code": "rf15_leaf_missing_evidence_profile"}
+    folded_answer = normalize_text(answer)
+    anchors = ACTION_ANCHORS.get(profile_intent, ())
+    if anchors and not any(anchor in folded_answer for anchor in anchors):
+        return {"passed": False, "verdict": "failed", "reason_code": "rf15_leaf_action_mismatch"}
+    conflicting_intents = [
+        intent for intent, signals in ACTION_ANCHORS.items()
+        if intent != profile_intent and any(signal in folded_answer for signal in signals)
+    ]
+    if conflicting_intents:
+        return {"passed": False, "verdict": "failed", "reason_code": "rf15_leaf_cross_action_answer"}
+    profile_issue = profile_citation_issue(profile_id, list(citations))
+    if profile_issue:
+        return {"passed": False, "verdict": "failed", "reason_code": "rf15_leaf_wrong_evidence_profile"}
+    return {"passed": True, "verdict": "passed", "reason_code": "action_and_profile_matched"}

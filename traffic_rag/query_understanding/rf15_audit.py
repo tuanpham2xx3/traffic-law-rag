@@ -65,6 +65,8 @@ def audit_leaf_provenance(leaves: tuple[LeafProvenance, ...], *, allow_partial: 
             issues.append("leaf_unverified")
         else:
             verified_leaf_count += 1
+        if leaf.required_action and leaf.action_evidence_verdict not in {"passed", "not_required"}:
+            issues.append("leaf_action_evidence_unverified")
         profile_issue = vehicle_family_evidence_issue(
             profile_id=leaf.evidence_profile_id,
             citations=list(leaf.citation_ids),

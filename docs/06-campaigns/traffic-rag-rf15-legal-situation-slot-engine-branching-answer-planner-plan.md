@@ -298,6 +298,23 @@ exposed. An explicit passenger actor remains a prerequisite, while the
 reviewed excess-passenger family uses the shared vehicle axis because its
 sanction depends on vehicle class.
 
+### 6.5 Semantic multi-issue leaf isolation â€” 2026-07-12
+
+RF15-MI leaves must not retrieve or answer from the original multi-action
+question. Each `PlannedIssue` now builds a focused query from its own vehicle,
+actor, canonical action, conditions and exceptions. A reviewed evidence profile
+is resolved from the leaf action itself, never inferred from text belonging to
+a sibling issue.
+
+Every recursive leaf receives an internal contract: case ID, issue ID,
+required action, profile intent and evidence profile ID. The answer prompt is
+restricted to that action. Before a leaf can be included, RF15 verifies that
+the answer contains the required action signal, contains no known sibling
+action signal, and cites the reviewed profile target. A failed leaf has no
+top-level citations; a surviving sibling may produce a controlled partial
+answer. `LeafProvenance` records the required action and
+`action_evidence_verdict`, and the provenance audit rejects missing verdicts.
+
 ## 7. Open decisions to resolve before implementation
 
 1. Canonical public contract: extend `ScenarioParseResult` directly or expose a

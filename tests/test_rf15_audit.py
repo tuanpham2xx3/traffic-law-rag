@@ -36,3 +36,10 @@ def test_leaf_audit_rejects_a_wrong_profile_citation() -> None:
     report = audit_leaf_provenance((leaf,))
     assert report["passed"] is False
     assert "branch_wrong_evidence_profile" in report["issues"]
+
+
+def test_leaf_audit_rejects_missing_action_evidence_verdict() -> None:
+    leaf = LeafProvenance("vehicle_motorcycle", "issue_2", "query-hash", "trace-1", ("ND-168-2024::dieu_7::khoan_3::diem_b::0145",), "passed", True, "over_passenger_motorcycle", "chở quá số người quy định", "failed")
+    report = audit_leaf_provenance((leaf,))
+    assert report["passed"] is False
+    assert "leaf_action_evidence_unverified" in report["issues"]

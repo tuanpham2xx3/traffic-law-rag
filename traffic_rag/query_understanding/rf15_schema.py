@@ -57,6 +57,7 @@ class PlannedIssue:
     retrieval_query: str | None
     blocking_slots: tuple[str, ...] = ()
     evidence_profile_id: str | None = None
+    profile_intent: str | None = None
 
 
 @dataclass(frozen=True)
@@ -86,3 +87,5 @@ class LeafProvenance:
     source_verdict: str
     verifier_pass: bool
     evidence_profile_id: str | None = None
+    required_action: str | None = None
+    action_evidence_verdict: str | None = None

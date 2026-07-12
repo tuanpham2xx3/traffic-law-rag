@@ -43,22 +43,28 @@ PROFILES: tuple[LegalEvidenceProfile, ...] = (
 )
 
 
-def infer_profile_intent(query: str) -> str | None:
-    folded = strip_vietnamese_accents(query)
+def profile_intent_for_action(action: str) -> str | None:
+    """Resolve a reviewed intent from one canonical issue action only.
+
+    This deliberately does not inspect the original multi-action question: a
+    red-light phrase in a sibling issue must never select the red-light profile
+    for an excess-passenger leaf.
+    """
+    folded = strip_vietnamese_accents(action)
     if any(term in folded for term in ("den do", "den tin hieu", "khong chap hanh hieu lenh")):
         return "traffic_light_violation"
-    if any(term in folded for term in ("khong co giay phep lai xe", "khong co gplx", "khong co bang lai")):
+    if "cho qua so nguoi" in folded:
+        return "over_passenger_limit"
+    if "mu bao hiem" in folded:
+        return "helmet_violation"
+    if any(term in folded for term in ("xi nhan", "bao re", "bao hieu khi chuyen huong")):
+        return "missing_turn_signal_penalty"
+    if any(term in folded for term in ("giay phep lai xe", "gplx", "bang lai")):
         return "no_driver_license"
     if any(term in folded for term in ("vuot toc do", "qua toc do")):
         return "speeding"
     if any(term in folded for term in ("nong do con", "ruou", "bia")):
         return "alcohol_violation"
-    if "mu bao hiem" in folded:
-        return "helmet_violation"
-    if any(term in folded for term in ("xi nhan", "bao re", "bao hieu khi chuyen huong")):
-        return "missing_turn_signal_penalty"
-    if any(term in folded for term in ("cho qua so nguoi", "cho qua")):
-        return "over_passenger_limit"
     if "cao toc" in folded:
         return "enter_expressway"
     if "chuyen lan" in folded:
@@ -68,6 +74,10 @@ def infer_profile_intent(query: str) -> str | None:
     if "cai tao" in folded:
         return "modification_declaration"
     return None
+
+
+def infer_profile_intent(query: str) -> str | None:
+    return profile_intent_for_action(query)
 
 
 def resolve_evidence_profile(intent: str | None, vehicle_type: str | None, query: str) -> LegalEvidenceProfile | None:

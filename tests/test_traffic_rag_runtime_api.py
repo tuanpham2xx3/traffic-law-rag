@@ -2,6 +2,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
 from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
 from traffic_rag.runtime.cache import sha256_text
 from traffic_rag.api import create_app
@@ -23,6 +24,7 @@ class StubRetriever:
                 "top_k": 1,
                 "candidate_k": 50,
                 "config_version": "stub-retriever-v1",
+                "enforce_rf15_leaf_contract": False,
             },
         )()
         self._chunks = [
@@ -105,6 +107,49 @@ class WrongTopicRedLightRetriever(StubRetriever):
             "retrieved_doc_ids": ["ND-168-2024"],
             "ranked_chunks": [{"rank": 1, "chunk_id": "overtaking-1", "doc_id": "ND-168-2024"}],
             "filters": {"intent": "traffic_light_violation"},
+            "error": None,
+            "fallback": None,
+        }
+
+
+class ProfiledLeafRetriever(StubRetriever):
+    """Test retriever that supplies the reviewed profile chunk per leaf action."""
+    def __init__(self):
+        super().__init__()
+        self.config.enforce_rf15_leaf_contract = True
+        self._chunks = [
+            {
+                "chunk_id": "ND-168-2024::dieu_7::khoan_7::diem_c::0164",
+                "doc_id": "ND-168-2024",
+                "title": "Red light motorcycle",
+                "text": "Xe mo to, xe gan may khong chap hanh hieu lenh cua den tin hieu giao thong bi xu phat.",
+                "validity": {"effective_date": "2025-01-01", "effective_date_verified": True, "status_hint": "in_force"},
+            },
+            {
+                "chunk_id": "ND-168-2024::dieu_7::khoan_3::diem_b::0145",
+                "doc_id": "ND-168-2024",
+                "title": "Excess passengers motorcycle",
+                "text": "Nguoi dieu khien xe mo to, xe gan may cho qua so nguoi quy dinh bi xu phat.",
+                "validity": {"effective_date": "2025-01-01", "effective_date_verified": True, "status_hint": "in_force"},
+            },
+        ]
+        self._chunks_by_id = {row["chunk_id"]: row for row in self._chunks}
+
+    def retrieve(self, query, *, request_id=None):
+        self.retrieve_calls += 1
+        chunk_id = "ND-168-2024::dieu_7::khoan_3::diem_b::0145" if "cho qua so nguoi" in strip_vietnamese_accents(query) else "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+        return {
+            "request_id": request_id,
+            "retriever_variant": self.config.variant,
+            "config_version": self.config.config_version,
+            "top_k": 1,
+            "candidate_k": None,
+            "latency_ms": 0.0,
+            "query_sha256": sha256_text(query),
+            "retrieved_chunk_ids": [chunk_id],
+            "retrieved_doc_ids": ["ND-168-2024"],
+            "ranked_chunks": [{"rank": 1, "chunk_id": chunk_id, "doc_id": "ND-168-2024"}],
+            "filters": {},
             "error": None,
             "fallback": None,
         }
@@ -312,6 +357,52 @@ def test_rf15_does_not_call_situation_assistant_when_rules_cover_all_actions(tmp
     assert result["ok"] is True
     assert result["meta"]["rf15_mi"]["issue_count"] == 2
     assert len(provider.calls) == 2
+
+
+def test_rf15_mi_fails_only_the_passenger_leaf_when_it_answers_red_light(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {"answer": "Hanh vi khong chap hanh hieu lenh den tin hieu giao thong (vuot den do) bi xu phat.", "citations": ["ND-168-2024::dieu_7::khoan_7::diem_c::0164"]},
+            {"answer": "Hanh vi vuot den do bi xu phat.", "citations": ["ND-168-2024::dieu_7::khoan_3::diem_b::0145"]},
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-leaf-action-mismatch", "query": "toi cho xe may 5 nguoi va vuot den do"})
+
+    assert result["ok"] is True
+    assert result["meta"]["rf15_mi"]["partial"] is True
+    leaves = result["meta"]["rf15_mi"]["leaf_provenance"]
+    passenger_leaf = next(leaf for leaf in leaves if leaf["issue_id"] == "issue_2")
+    assert passenger_leaf["verifier_pass"] is False
+    assert passenger_leaf["action_evidence_verdict"] == "failed"
+    assert result["citations"] == ["ND-168-2024::dieu_7::khoan_7::diem_c::0164"]
+
+
+def test_rf15_mi_keeps_two_action_specific_profiled_leaves(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {"answer": "Hanh vi khong chap hanh hieu lenh den tin hieu giao thong (vuot den do) bi xu phat.", "citations": ["ND-168-2024::dieu_7::khoan_7::diem_c::0164"]},
+            {"answer": "Hanh vi cho qua so nguoi quy dinh bi xu phat.", "citations": ["ND-168-2024::dieu_7::khoan_3::diem_b::0145"]},
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-leaf-action-isolated", "query": "toi cho xe may 5 nguoi va vuot den do"})
+
+    assert result["ok"] is True
+    assert result["meta"]["rf15_mi"]["partial"] is False
+    leaves = result["meta"]["rf15_mi"]["leaf_provenance"]
+    assert {leaf["action_evidence_verdict"] for leaf in leaves} == {"passed"}
+    assert {leaf["evidence_profile_id"] for leaf in leaves} == {"traffic_light_motorcycle", "over_passenger_motorcycle"}
+    assert result["citations"] == [
+        "ND-168-2024::dieu_7::khoan_7::diem_c::0164",
+        "ND-168-2024::dieu_7::khoan_3::diem_b::0145",
+    ]
 
 
 def test_rf15_multi_issue_runtime_keeps_only_verified_leaf_citations_in_partial_result(tmp_path, monkeypatch):
