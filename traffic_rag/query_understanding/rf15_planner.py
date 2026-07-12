@@ -47,7 +47,12 @@ def _vehicle_scenarios(situation: TrafficSituation, query: str) -> tuple[Scenari
         unit = "mg/L khi tho" if situation.alcohol_unit == "breath_mg_l" else "mg/100mL mau"
         return tuple(Scenario(f"alcohol_{kind}_{situation.alcohol_value:g}_{situation.alcohol_unit}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} nong do con {situation.alcohol_value:g} {unit} muc phat") for kind, label, order in variants)
     if situation.violation_type == "red_light":
-        return tuple(Scenario(f"red_light_{kind}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} khong chap hanh hieu lenh den tin hieu giao thong vuot den do muc phat") for kind, label, order in variants)
+        # Keep the vehicle token machine-readable.  A presentation label such as
+        # "Doi voi o to" is not a sufficiently strong retrieval contract for a
+        # vehicle-specific sanction: it can otherwise fall into the specialised
+        # vehicle article during ranking.
+        vehicle_query_name = {"car": "o to", "motorcycle": "xe may"}
+        return tuple(Scenario(f"red_light_{kind}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{vehicle_query_name[kind]} khong chap hanh hieu lenh den tin hieu giao thong vuot den do muc phat Nghi dinh 168 2024") for kind, label, order in variants)
     return tuple(Scenario(f"vehicle_law_{kind}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} {query}") for kind, label, order in variants)
 
 def plan_situation(query: str, *, max_scenarios: int = 2) -> SituationPlan:

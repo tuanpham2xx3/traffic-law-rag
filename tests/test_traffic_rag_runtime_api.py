@@ -159,6 +159,50 @@ def test_rf15_runtime_executes_isolated_vehicle_branches(tmp_path, monkeypatch):
     assert all(branch["source_verdict"] == "passed" for branch in result["meta"]["rf15"]["branches"])
 
 
+def test_rf15_runtime_returns_verified_partial_result_when_one_branch_lacks_citations(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {"answer": "Verified car answer", "citations": ["chunk-1"]},
+            {"answer": "Unverified motorcycle answer", "citations": []},
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-partial", "query": "vuot toc do 12 km/h phat sao"})
+
+    assert result["ok"] is True
+    assert result["source_verdict"] == "passed"
+    assert result["citations"] == ["chunk-1"]
+    assert result["meta"]["rf15"]["partial"] is True
+    assert result["meta"]["rf15"]["verified_branch_count"] == 1
+    assert result["meta"]["rf15"]["branches"][1]["failure_subclass"] == "rf15_branch_verification_failed"
+    assert result["meta"]["rf15"]["branches"][1]["citations"] == []
+
+
+def test_rf15_red_light_default_branches_keep_car_and_motorcycle_evidence_separate(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = RuntimeRetriever(
+        RuntimeRetrieverConfig(
+            variant=RETRIEVER_BM25_SAFE_ROUTER,
+            chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
+            top_k=5,
+        )
+    )
+    runtime = _runtime(tmp_path, MockGeminiProvider(responses=[]), retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-red-light-default", "query": "toi vua vuot den do"})
+
+    assert result["ok"] is True
+    assert result["meta"]["rf15"]["partial"] is False
+    assert result["citations"] == [
+        "ND-168-2024::dieu_6::khoan_9::diem_b::0112",
+        "ND-168-2024::dieu_7::khoan_7::diem_c::0164",
+    ]
+    assert [branch["scenario_id"] for branch in result["meta"]["rf15"]["branches"]] == ["red_light_car", "red_light_motorcycle"]
+
+
 def test_rf15_multi_issue_runtime_uses_shared_vehicle_cases(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     retriever = StubRetriever()
@@ -170,6 +214,27 @@ def test_rf15_multi_issue_runtime_uses_shared_vehicle_cases(tmp_path, monkeypatc
     assert result["meta"]["rf15_mi"]["issue_count"] == 2
     assert result["meta"]["rf15_mi"]["leaf_audit"]["passed"] is True
     assert retriever.retrieve_calls == 4
+
+
+def test_rf15_multi_issue_runtime_keeps_only_verified_leaf_citations_in_partial_result(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {"answer": "Verified 1", "citations": ["chunk-1"]},
+            {"answer": "Verified 2", "citations": ["chunk-1"]},
+            {"answer": "Unverified 3", "citations": []},
+            {"answer": "Verified 4", "citations": ["chunk-1"]},
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-mi-partial", "query": "vuot den do va khong bat xi nhan bi phat sao"})
+
+    assert result["ok"] is True
+    assert result["meta"]["rf15_mi"]["partial"] is True
+    assert result["meta"]["rf15_mi"]["leaf_audit"]["passed"] is True
+    assert len(result["citations"]) == 3
 
 
 def test_rf15_runtime_rejects_historical_question_without_validity_evidence(tmp_path, monkeypatch):

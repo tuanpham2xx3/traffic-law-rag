@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
@@ -77,16 +78,36 @@ def traffic_light_answer(
 
 
 def _has_signal_violation_text(text: str) -> bool:
-    folded = text.casefold()
-    return "đèn tín hiệu giao thông" in folded and "không chấp hành hiệu lệnh" in folded
+    # Official-source OCR occasionally inserts a quote or stray character between
+    # words (for example, "hiệu lệnh 'của").  The evidence remains the same legal
+    # sentence, so normalize separators before deciding whether the deterministic
+    # path is safe to use.
+    folded = _ascii_fold(text)
+    compact = re.sub(r"[^a-z0-9]+", " ", folded)
+    return "den tin hieu giao thong" in compact and "khong chap hanh hieu lenh" in compact
 
 
 def _extract_money_range(text: str) -> str | None:
     normalized = " ".join(text.split())
     match = MONEY_RANGE_RE.search(normalized)
     if not match:
-        return None
+        # Be tolerant of corpus OCR accents in "tiền" / "đồng" while still
+        # requiring the statute's explicit from/to numeric range.
+        folded = _ascii_fold(normalized)
+        match = re.search(
+            r"phat\s+\w+\s+tu\s+([0-9][0-9.\s]*)\D+?den\s+([0-9][0-9.\s]*)",
+            folded,
+            re.IGNORECASE,
+        )
+        if not match:
+            return None
+        return f"từ {match.group(1).strip()} đồng đến {match.group(2).strip()} đồng"
     return f"từ {match.group(1).strip()} đến {match.group(2).strip()}"
+
+
+def _ascii_fold(text: str) -> str:
+    folded = unicodedata.normalize("NFD", text.casefold()).replace("đ", "d")
+    return "".join(char for char in folded if not unicodedata.combining(char))
 
 
 def _article_label(chunk: dict[str, Any]) -> str:

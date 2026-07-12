@@ -44,8 +44,11 @@ from traffic_rag.config import ProductionConfig
 from traffic_rag.conversation.context_fingerprint import build_context_fingerprint_from_messages
 from traffic_rag.query_understanding.rf15_flags import RF15Flags
 from traffic_rag.query_understanding.rf15_planner import plan_situation
-from traffic_rag.query_understanding.rf15_audit import audit_branch_result
-from traffic_rag.query_understanding.rf15_audit import audit_leaf_provenance
+from traffic_rag.query_understanding.rf15_audit import (
+    audit_branch_result,
+    audit_leaf_provenance,
+    vehicle_family_evidence_issue,
+)
 from traffic_rag.query_understanding.rf15_multi_planner import build_legal_answer_plan
 from traffic_rag.query_understanding.rf15_schema import LeafProvenance
 
@@ -252,22 +255,26 @@ class ProductionRuntime:
                 return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification", "answer": "Bạn vui lòng cung cấp thêm loại phương tiện, vai trò hoặc bối cảnh đường đi phù hợp.", "citations": [], "retriever_variant": self.config.rollback_retriever, "source_verdict": "clarification_required", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi:clarify")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "clarify", "reason_codes": list(multi_plan.reason_codes)}}})
             if not rf15_mi_leaf and multi_plan.decision == "branch_cases" and len(multi_plan.issues) > 1:
                 leaves: list[LeafProvenance] = []
+                verified_leaves: list[LeafProvenance] = []
                 rendered: list[str] = [f"Mình tách câu hỏi thành {len(multi_plan.issues)} hành vi."]
                 for case in multi_plan.cases:
                     rendered.append(f"\n{case.label}")
                     for issue in case.issues:
                         leaf = self.answer({"request_id": f"{request_id}:{case.case_id}:{issue.issue_id}", "query": issue.retrieval_query, "context": context, "_rf15_mi_leaf": True})
                         citations = tuple(str(item) for item in leaf.get("citations") or [])
-                        provenance = LeafProvenance(case.case_id, issue.issue_id, sha256_text(str(issue.retrieval_query or "")), str(leaf.get("safe_trace_id") or ""), citations, str(leaf.get("source_verdict") or ""), bool(leaf.get("ok")))
+                        verified = bool(leaf.get("ok")) and bool(citations) and str(leaf.get("source_verdict") or "") not in {"", "not_required", "clarification_required"}
+                        provenance = LeafProvenance(case.case_id, issue.issue_id, sha256_text(str(issue.retrieval_query or "")), str(leaf.get("safe_trace_id") or ""), citations, str(leaf.get("source_verdict") or ""), verified)
                         leaves.append(provenance)
-                        if not leaf.get("ok"):
+                        if not verified:
                             rendered.append(f"- {issue.action}: Chưa đủ nguồn để kết luận riêng nội dung này.")
                         else:
+                            verified_leaves.append(provenance)
                             rendered.append(f"- {issue.action}: {str(leaf.get('answer') or '')}")
-                audit = audit_leaf_provenance(tuple(leaves))
+                partial = len(verified_leaves) != len(leaves)
+                audit = audit_leaf_provenance(tuple(leaves), allow_partial=partial)
                 if not audit["passed"]:
                     return self._refusal(request_id, "source_verification_failed", subclass="rf15_mi_leaf_provenance_failed", failure_stage="source_verification", route_decision={"rf15_mi": "branch_cases"})
-                return AnswerResult({"ok": True, "request_id": request_id, "status": "completed", "answer": "\n".join(rendered), "citations": [citation for leaf in leaves for citation in leaf.citation_ids], "retriever_variant": "rf15_mi_shared_axis", "source_verdict": "passed", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "branch_cases", "case_count": len(multi_plan.cases), "issue_count": len(multi_plan.issues), "leaf_provenance": [leaf.__dict__ for leaf in leaves], "leaf_audit": audit}}})
+                return AnswerResult({"ok": True, "request_id": request_id, "status": "completed", "answer": "\n".join(rendered), "citations": [citation for leaf in verified_leaves for citation in leaf.citation_ids], "retriever_variant": "rf15_mi_shared_axis", "source_verdict": "passed", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "branch_cases", "case_count": len(multi_plan.cases), "issue_count": len(multi_plan.issues), "partial": partial, "leaf_provenance": [leaf.__dict__ for leaf in leaves], "leaf_audit": audit}}})
             if rf15_plan.action == "ask_clarification":
                 # This is intentionally before cache, retrieval and provider calls.
                 return AnswerResult({
@@ -283,23 +290,57 @@ class ProductionRuntime:
                 # branch consequently owns its retrieval, citations and verifier
                 # report; no evidence set is merged across scenarios.
                 branches: list[dict[str, Any]] = []
+                verified_branches: list[dict[str, Any]] = []
                 rendered: list[str] = ["Mình chưa rõ loại xe, nên tách theo từng trường hợp:"]
                 for scenario in rf15_plan.scenarios:
                     branch = self.answer({"request_id": f"{request_id}:{scenario.scenario_id}", "query": scenario.retrieval_query, "context": context})
-                    if not branch.get("ok") or str(branch.get("source_verdict") or "") in {"", "not_required", "clarification_required"}:
-                        return self._refusal(request_id, "source_verification_failed", subclass="rf15_branch_verification_failed", failure_stage="source_verification", route_decision={"rf15": "branch_scenarios"})
                     citations = [str(value) for value in branch.get("citations") or []]
-                    if not citations:
-                        return self._refusal(request_id, "source_verification_failed", subclass="rf15_branch_empty_citations", failure_stage="source_verification", route_decision={"rf15": "branch_scenarios"})
+                    source_verdict = str(branch.get("source_verdict") or "")
+                    failure_subclass: str | None = None
+                    if not branch.get("ok") or source_verdict in {"", "not_required", "clarification_required"}:
+                        failure_subclass = "rf15_branch_verification_failed"
+                    elif not citations:
+                        failure_subclass = "rf15_branch_empty_citations"
+                    else:
+                        failure_subclass = vehicle_family_evidence_issue(
+                            scenario_id=scenario.scenario_id,
+                            citations=citations,
+                        )
+                    base_branch = {
+                        "scenario_id": scenario.scenario_id,
+                        "label": scenario.label,
+                        "canonical_query_sha256": sha256_text(scenario.retrieval_query),
+                        "safe_trace_id": str(branch.get("safe_trace_id") or ""),
+                        "retriever_variant": str(branch.get("retriever_variant") or ""),
+                        "source_verdict": source_verdict,
+                    }
+                    if failure_subclass:
+                        # Never expose a partially verified branch, nor let its
+                        # citations become evidence for another vehicle family.
+                        branches.append({
+                            **base_branch,
+                            "citations": [],
+                            "retrieved_citation_ids": citations,
+                            "verifier_pass": False,
+                            "included_in_answer": False,
+                            "failure_subclass": failure_subclass,
+                        })
+                        rendered.extend((f"\n{scenario.canonical_order}. {scenario.label}", "Chưa xác minh đủ nguồn pháp lý cho trường hợp này."))
+                        continue
                     rendered.extend((f"\n{scenario.canonical_order}. {scenario.label}", str(branch.get("answer") or "")))
-                    branches.append({"scenario_id": scenario.scenario_id, "label": scenario.label, "citations": citations, "source_verdict": branch.get("source_verdict"), "verifier_pass": True})
+                    verified_branch = {**base_branch, "citations": citations, "verifier_pass": True, "included_in_answer": True}
+                    branches.append(verified_branch)
+                    verified_branches.append(verified_branch)
+                if not verified_branches:
+                    return self._refusal(request_id, "source_verification_failed", subclass="rf15_all_branches_unverified", failure_stage="source_verification", route_decision={"rf15": "branch_scenarios"})
                 rendered.append("\nNếu bạn cho biết chính xác loại xe, mình có thể lọc còn một kết quả.")
+                partial = len(verified_branches) != len(branches)
                 grouped = AnswerResult({
                     "ok": True, "request_id": request_id, "status": "completed", "answer": "\n".join(rendered),
-                    "citations": [citation for branch in branches for citation in branch["citations"]],
+                    "citations": [citation for branch in verified_branches for citation in branch["citations"]],
                     "retriever_variant": "rf15_branch_executor", "source_verdict": "passed",
                     "safe_trace_id": sha256_text(f"{request_id}:rf15:branches")[:24],
-                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "branch_scenarios", "vague_query_blocked": True, "branch_count": len(branches), "branches": branches}},
+                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "branch_scenarios", "vague_query_blocked": True, "branch_count": len(branches), "partial": partial, "verified_branch_count": len(verified_branches), "branches": branches}},
                 })
                 audit = audit_branch_result(grouped)
                 if not audit["passed"]:
@@ -976,7 +1017,12 @@ def _query_requires_validity(query: str) -> bool:
 
 def _money_values(text: str) -> set[str]:
     values = set()
-    for match in re.finditer(r"(\d[\d\.\s]*)\s*(?:dong|đồng)", normalize_text(str(text or ""))):
+    # The released ND-168 corpus has one OCR spelling of "đồng" as "đàÌ;"
+    # (normalised to "dai") in the car red-light provision.  Treat that exact
+    # normalised artifact as the monetary unit for source verification; this
+    # keeps the verifier strict about the actual numeric values while allowing
+    # the deterministic grounded answer to use the legally correct unit label.
+    for match in re.finditer(r"(\d[\d\.\s]*)\s*(?:dong|dai)", normalize_text(str(text or ""))):
         digits = re.sub(r"\D", "", match.group(1))
         if digits:
             values.add(digits)

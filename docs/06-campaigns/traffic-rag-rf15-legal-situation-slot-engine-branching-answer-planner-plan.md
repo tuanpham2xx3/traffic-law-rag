@@ -199,6 +199,35 @@ Promotion requires: all legal branches audited with no `not_required` verdict,
 zero vague-query violations in gold/replay data, no exact-location regression,
 documented partial-branch behavior, and explicit owner approval for any canary.
 
+## 6.1 Implementation checkpoint — 2026-07-12
+
+Completed after production-trace review of the default “vượt đèn đỏ” path:
+
+1. Canonical red-light branch queries now contain the machine-readable vehicle
+   token (`o to` or `xe may`) and the statute reference; UI labels are no
+   longer used as retrieval constraints.
+2. Red-light evidence has a narrow vehicle-family guard: the car branch must
+   cite ND-168 Điều 6 and the motorcycle branch must cite Điều 7. A specialised
+   vehicle citation cannot be rendered as either default branch.
+3. A branch with failed verification is now represented as a controlled
+   unavailable section only when at least one other branch is fully verified.
+   It contributes no answer claim and no citation to the top-level result.
+   If every branch fails, the result remains fail-closed.
+4. The same isolated partial-result rule applies to RF15 multi-issue leaves.
+   Provenance remains mandatory for every attempted leaf; final citations are
+   the union of verified leaves only.
+5. The deterministic penalty path tolerates the documented OCR artifacts in
+   the released ND-168 car red-light chunk, while still checking the exact two
+   monetary values against that source.
+
+Validation checkpoint:
+
+- focused RF15/RF11/parser/decomposer suite: 68 passed;
+- RF15 missing-slot fixture gate: 81/81 passed;
+- RF15 multi-issue shared-axis fixture gate: 30/30 passed;
+- end-to-end default red-light regression asserts exactly Điều 6 for car and
+  Điều 7 for motorcycle.
+
 ## 7. Open decisions to resolve before implementation
 
 1. Canonical public contract: extend `ScenarioParseResult` directly or expose a
