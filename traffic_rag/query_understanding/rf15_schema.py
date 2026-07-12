@@ -35,6 +35,7 @@ class Scenario:
     canonical_order: int
     situation: TrafficSituation
     retrieval_query: str
+    evidence_profile_id: str | None = None
 
 @dataclass(frozen=True)
 class SituationPlan:
@@ -55,6 +56,7 @@ class PlannedIssue:
     mode: Literal["direct", "branch_common_vehicle", "clarify", "procedure_direct", "bypass", "refuse"]
     retrieval_query: str | None
     blocking_slots: tuple[str, ...] = ()
+    evidence_profile_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -83,3 +85,4 @@ class LeafProvenance:
     citation_ids: tuple[str, ...]
     source_verdict: str
     verifier_pass: bool
+    evidence_profile_id: str | None = None

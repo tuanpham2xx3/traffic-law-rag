@@ -1,0 +1,53 @@
+from traffic_rag.query_understanding.legal_evidence_profiles import (
+    PROFILES,
+    profile_citation_issue,
+    resolve_evidence_profile,
+)
+from traffic_rag.query_understanding.rf15_planner import plan_situation
+from traffic_rag.runtime.retriever import RETRIEVER_BM25_SAFE_ROUTER, RuntimeRetriever, RuntimeRetrieverConfig
+
+
+def test_reviewed_profiles_have_unique_ids_and_target_citations() -> None:
+    assert len({profile.profile_id for profile in PROFILES}) == len(PROFILES)
+    assert all(profile.target_chunk_ids for profile in PROFILES)
+
+
+def test_vehicle_profile_requires_the_correct_approved_target() -> None:
+    profile = resolve_evidence_profile("traffic_light_violation", "car", "o to vuot den do")
+    assert profile is not None
+    assert profile.profile_id == "traffic_light_car"
+    assert profile_citation_issue(profile.profile_id, ["ND-168-2024::dieu_8::khoan_7::diem_c::0218"])
+    assert profile_citation_issue(profile.profile_id, list(profile.target_chunk_ids)) is None
+
+
+def test_conditional_profiles_do_not_guess_missing_or_wrong_bands() -> None:
+    assert resolve_evidence_profile("speeding", "motorcycle", "xe may vuot toc do 20 km/h") is None
+    assert resolve_evidence_profile("speeding", "motorcycle", "xe may vuot toc do 21 km/h").profile_id == "speeding_motorcycle_over_20"
+    assert resolve_evidence_profile("alcohol_violation", "car", "o to nong do con 0.5 mg/100mL mau") is None
+    assert resolve_evidence_profile("alcohol_violation", "car", "o to nong do con 0.5 mg/L khi tho").profile_id == "alcohol_car_high"
+
+
+def test_rf15_attaches_profile_only_when_the_branch_is_reviewed() -> None:
+    red_light = plan_situation("vuot den do bi phat sao")
+    assert [scenario.evidence_profile_id for scenario in red_light.scenarios] == ["traffic_light_car", "traffic_light_motorcycle"]
+    speeding = plan_situation("vuot toc do 12 km/h phat sao")
+    assert all(scenario.evidence_profile_id is None for scenario in speeding.scenarios)
+
+
+def test_safe_retriever_exposes_profile_and_forces_its_target_chunk(tmp_path) -> None:
+    target = "ND-168-2024::dieu_7::khoan_3::diem_a::0144"
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks_path.write_text(
+        '\n'.join((
+            '{"chunk_id":"%s","doc_id":"ND-168-2024","title":"ND 168","text":"xe may khong bat xi nhan khi re"}' % target,
+            '{"chunk_id":"other","doc_id":"ND-168-2024","title":"ND 168","text":"noi dung khac"}',
+        )) + '\n',
+        encoding="utf-8",
+    )
+    retriever = RuntimeRetriever(RuntimeRetrieverConfig(variant=RETRIEVER_BM25_SAFE_ROUTER, chunks_path=chunks_path, top_k=2))
+
+    result = retriever.retrieve("xe may khong bat xi nhan khi re bi phat sao")
+
+    assert result["filters"]["evidence_profile_id"] == "turn_signal_motorcycle"
+    assert result["filters"]["target_chunk_ids"] == [target]
+    assert result["retrieved_chunk_ids"][0] == target

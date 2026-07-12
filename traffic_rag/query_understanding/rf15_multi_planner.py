@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from .rf15_planner import CAR_LABEL, MOTORCYCLE_LABEL
 from .rf15_schema import AnswerCase, LegalAnswerPlan, PlannedIssue
+from .legal_evidence_profiles import resolve_evidence_profile
 from .scenario_schema import QUERY_EXACT_CITATION, QUERY_VALIDITY
 from .situation_parser import parse_situation
 from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
@@ -39,7 +40,12 @@ def build_legal_answer_plan(query: str, *, query_date: str | None = None) -> Leg
     if modes == {"branch_common_vehicle"}:
         cases = tuple(
             AnswerCase(case_id, label, vehicle, tuple(
-                PlannedIssue(issue.issue_id, issue.action, issue.family, issue.mode, f"{label} {issue.retrieval_query}") for issue in issues
+                PlannedIssue(
+                    issue.issue_id, issue.action, issue.family, issue.mode,
+                    f"{label} {issue.retrieval_query}",
+                    evidence_profile_id=profile.profile_id if (profile := resolve_evidence_profile(None, vehicle, f"{label} {issue.retrieval_query}")) else None,
+                )
+                for issue in issues
             ))
             for case_id, label, vehicle in (("vehicle_car", CAR_LABEL, "car"), ("vehicle_motorcycle", MOTORCYCLE_LABEL, "motorcycle"))
         )

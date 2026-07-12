@@ -3,24 +3,12 @@ from __future__ import annotations
 from typing import Any
 
 from .rf15_schema import LeafProvenance
+from .legal_evidence_profiles import profile_citation_issue
 
 
-def vehicle_family_evidence_issue(*, scenario_id: str, citations: list[str]) -> str | None:
-    """Return an isolation failure when a red-light branch cites another vehicle family.
-
-    This is intentionally narrow: RF15 owns the car/motorcycle default only for
-    these canonical red-light scenarios, and ND-168-2024 has stable, separate
-    target provisions for them.  Other legal families still rely on the normal
-    evidence/source verifier rather than a guessed article mapping.
-    """
-    expected_prefixes = {
-        "red_light_car": "ND-168-2024::dieu_6::",
-        "red_light_motorcycle": "ND-168-2024::dieu_7::",
-    }
-    expected = expected_prefixes.get(scenario_id)
-    if expected and not any(citation.startswith(expected) for citation in citations):
-        return "branch_wrong_vehicle_family_evidence"
-    return None
+def vehicle_family_evidence_issue(*, profile_id: str | None, citations: list[str]) -> str | None:
+    """Validate a branch only when it has an approved evidence profile."""
+    return profile_citation_issue(profile_id, citations)
 
 def audit_branch_result(result: dict[str, Any]) -> dict[str, Any]:
     rf15 = dict((result.get("meta") or {}).get("rf15") or {})
@@ -50,7 +38,7 @@ def audit_branch_result(result: dict[str, Any]) -> dict[str, Any]:
             if not verified:
                 issues.append("branch_verifier_failed")
             family_issue = vehicle_family_evidence_issue(
-                scenario_id=str(branch.get("scenario_id") or ""),
+                profile_id=str(branch.get("evidence_profile_id") or "") or None,
                 citations=[str(value) for value in branch.get("citations") or []],
             )
             if family_issue:
@@ -77,6 +65,12 @@ def audit_leaf_provenance(leaves: tuple[LeafProvenance, ...], *, allow_partial: 
             issues.append("leaf_unverified")
         else:
             verified_leaf_count += 1
+        profile_issue = vehicle_family_evidence_issue(
+            profile_id=leaf.evidence_profile_id,
+            citations=list(leaf.citation_ids),
+        )
+        if profile_issue:
+            issues.append(profile_issue)
     if allow_partial and verified_leaf_count == 0:
         issues.append("partial_response_without_verified_leaf")
     return {"passed": not issues, "leaf_count": len(leaves), "verified_leaf_count": verified_leaf_count, "issues": sorted(set(issues)), "partial": allow_partial}

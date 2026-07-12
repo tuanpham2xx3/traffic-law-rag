@@ -13,9 +13,9 @@ def test_branch_audit_accepts_isolated_verified_branches() -> None:
 
 
 def test_branch_audit_rejects_red_light_citation_from_another_vehicle_family() -> None:
-    report = audit_branch_result({"meta": {"rf15": {"plan_decision": "branch_scenarios", "branch_count": 1, "branches": [{"scenario_id": "red_light_car", "citations": ["ND-168-2024::dieu_8::khoan_7::diem_c::0218"], "source_verdict": "passed", "verifier_pass": True}]}}})
+    report = audit_branch_result({"meta": {"rf15": {"plan_decision": "branch_scenarios", "branch_count": 1, "branches": [{"scenario_id": "red_light_car", "evidence_profile_id": "traffic_light_car", "citations": ["ND-168-2024::dieu_8::khoan_7::diem_c::0218"], "source_verdict": "passed", "verifier_pass": True}]}}})
     assert report["passed"] is False
-    assert "branch_wrong_vehicle_family_evidence" in report["issues"]
+    assert "branch_wrong_evidence_profile" in report["issues"]
 
 
 def test_branch_audit_allows_partial_only_when_verified_branch_is_isolated() -> None:
@@ -29,3 +29,10 @@ def test_leaf_audit_requires_per_issue_retrieval_provenance() -> None:
     report = audit_leaf_provenance((good, bad))
     assert report["passed"] is False
     assert "leaf_missing_retrieval_provenance" in report["issues"]
+
+
+def test_leaf_audit_rejects_a_wrong_profile_citation() -> None:
+    leaf = LeafProvenance("vehicle_car", "issue_1", "query-hash", "trace-1", ("ND-168-2024::dieu_8::khoan_7::diem_c::0218",), "passed", True, "traffic_light_car")
+    report = audit_leaf_provenance((leaf,))
+    assert report["passed"] is False
+    assert "branch_wrong_evidence_profile" in report["issues"]

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from traffic_rag.runtime.source_verification import normalize_text
+from traffic_rag.query_understanding.legal_evidence_profiles import PROFILES
 
 
 TRAFFIC_LIGHT_INTENT = "traffic_light_violation"
@@ -20,12 +21,10 @@ TRAFFIC_LIGHT_SIGNAL_TERMS = (
     "khong chap hanh hieu lenh cua den",
 )
 TRAFFIC_LIGHT_TARGET_CHUNK_IDS = frozenset(
-    {
-        "ND-168-2024::dieu_6::khoan_9::diem_b::0112",
-        "ND-168-2024::dieu_7::khoan_7::diem_c::0164",
-        "ND-168-2024::dieu_8::khoan_7::diem_c::0218",
-        "ND-168-2024::dieu_9::khoan_2::diem_dd::0248",
-    }
+    chunk_id
+    for profile in PROFILES
+    if profile.intent == TRAFFIC_LIGHT_INTENT
+    for chunk_id in profile.target_chunk_ids
 )
 
 

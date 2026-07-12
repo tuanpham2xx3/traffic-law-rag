@@ -9,13 +9,13 @@ from typing import Any
 
 from traffic_rag.runtime.evidence_gate import TRAFFIC_LIGHT_INTENT, TRAFFIC_LIGHT_TARGET_CHUNK_IDS
 from traffic_rag.runtime.retriever import infer_vehicle_type
+from traffic_rag.query_understanding.legal_evidence_profiles import PROFILES
 
 
 TRAFFIC_LIGHT_TARGET_BY_VEHICLE = {
-    "car": "ND-168-2024::dieu_6::khoan_9::diem_b::0112",
-    "motorcycle": "ND-168-2024::dieu_7::khoan_7::diem_c::0164",
-    "specialized": "ND-168-2024::dieu_8::khoan_7::diem_c::0218",
-    "bicycle": "ND-168-2024::dieu_9::khoan_2::diem_dd::0248",
+    str(profile.vehicle_type): profile.target_chunk_ids[0]
+    for profile in PROFILES
+    if profile.intent == TRAFFIC_LIGHT_INTENT and profile.vehicle_type and len(profile.target_chunk_ids) == 1
 }
 VEHICLE_LABELS = {
     "car": "ô tô",

@@ -228,6 +228,25 @@ Validation checkpoint:
 - end-to-end default red-light regression asserts exactly Điều 6 for car and
   Điều 7 for motorcycle.
 
+## 6.2 Evidence-profile registry — 2026-07-12
+
+The reviewed vehicle-dependent retrieval targets are now represented by one
+`LegalEvidenceProfile` registry. A profile declares its intent, vehicle class,
+required slots and permitted target citation IDs. It is the common source for
+retrieval target injection, deterministic traffic-light answers and RF15 branch
+or multi-issue leaf audits.
+
+Current reviewed coverage: traffic lights (car, motorcycle, specialised and
+bicycle), no driver licence (car/motorcycle), motorcycle speeding above 20
+km/h, high breath-alcohol car cases, helmet, turn signal, over-passenger and
+expressway motorcycle cases, plus car lane-change, stopping/parking and
+modification cases.
+
+Profiles with thresholds activate only after their required measurement and
+unit are present. An unreviewed family or incomplete band does not inherit a
+nearby article: normal verification remains in force and RF15 clarifies or
+returns controlled unavailable output when evidence is insufficient.
+
 ## 7. Open decisions to resolve before implementation
 
 1. Canonical public contract: extend `ScenarioParseResult` directly or expose a

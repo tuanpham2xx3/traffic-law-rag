@@ -263,7 +263,10 @@ class ProductionRuntime:
                         leaf = self.answer({"request_id": f"{request_id}:{case.case_id}:{issue.issue_id}", "query": issue.retrieval_query, "context": context, "_rf15_mi_leaf": True})
                         citations = tuple(str(item) for item in leaf.get("citations") or [])
                         verified = bool(leaf.get("ok")) and bool(citations) and str(leaf.get("source_verdict") or "") not in {"", "not_required", "clarification_required"}
-                        provenance = LeafProvenance(case.case_id, issue.issue_id, sha256_text(str(issue.retrieval_query or "")), str(leaf.get("safe_trace_id") or ""), citations, str(leaf.get("source_verdict") or ""), verified)
+                        retrieval_filters = dict((((leaf.get("meta") or {}).get("safe_retrieval_diagnostics") or {}).get("filters") or {}))
+                        applied_profile_id = str(retrieval_filters.get("evidence_profile_id") or "")
+                        enforced_profile_id = issue.evidence_profile_id if issue.evidence_profile_id == applied_profile_id else None
+                        provenance = LeafProvenance(case.case_id, issue.issue_id, sha256_text(str(issue.retrieval_query or "")), str(leaf.get("safe_trace_id") or ""), citations, str(leaf.get("source_verdict") or ""), verified, enforced_profile_id)
                         leaves.append(provenance)
                         if not verified:
                             rendered.append(f"- {issue.action}: Chưa đủ nguồn để kết luận riêng nội dung này.")
@@ -303,12 +306,13 @@ class ProductionRuntime:
                         failure_subclass = "rf15_branch_empty_citations"
                     else:
                         failure_subclass = vehicle_family_evidence_issue(
-                            scenario_id=scenario.scenario_id,
+                            profile_id=scenario.evidence_profile_id,
                             citations=citations,
                         )
                     base_branch = {
                         "scenario_id": scenario.scenario_id,
                         "label": scenario.label,
+                        "evidence_profile_id": scenario.evidence_profile_id,
                         "canonical_query_sha256": sha256_text(scenario.retrieval_query),
                         "safe_trace_id": str(branch.get("safe_trace_id") or ""),
                         "retriever_variant": str(branch.get("retriever_variant") or ""),

@@ -2,6 +2,7 @@
 from __future__ import annotations
 import re
 from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
+from .legal_evidence_profiles import resolve_evidence_profile
 from .rf15_schema import Scenario, SituationPlan, SlotValue, TrafficSituation
 
 CAR_LABEL = "\u0110\u1ed1i v\u1edbi \u00f4 t\u00f4"
@@ -42,18 +43,50 @@ def extract_situation(query: str) -> TrafficSituation:
 def _vehicle_scenarios(situation: TrafficSituation, query: str) -> tuple[Scenario, ...]:
     variants = (("car", CAR_LABEL, 1), ("motorcycle", MOTORCYCLE_LABEL, 2))
     if situation.violation_type == "speeding":
-        return tuple(Scenario(f"speeding_{kind}_{situation.speed_excess_kmh:g}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} vuot toc do {situation.speed_excess_kmh:g} km/h muc phat") for kind, label, order in variants)
+        return tuple(
+            Scenario(
+                f"speeding_{kind}_{situation.speed_excess_kmh:g}", label, order,
+                TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}),
+                f"{label.lower()} vuot toc do {situation.speed_excess_kmh:g} km/h muc phat",
+                profile.profile_id if (profile := resolve_evidence_profile("speeding", kind, f"{label.lower()} vuot toc do {situation.speed_excess_kmh:g} km/h muc phat")) else None,
+            )
+            for kind, label, order in variants
+        )
     if situation.violation_type == "alcohol":
         unit = "mg/L khi tho" if situation.alcohol_unit == "breath_mg_l" else "mg/100mL mau"
-        return tuple(Scenario(f"alcohol_{kind}_{situation.alcohol_value:g}_{situation.alcohol_unit}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} nong do con {situation.alcohol_value:g} {unit} muc phat") for kind, label, order in variants)
+        return tuple(
+            Scenario(
+                f"alcohol_{kind}_{situation.alcohol_value:g}_{situation.alcohol_unit}", label, order,
+                TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}),
+                f"{label.lower()} nong do con {situation.alcohol_value:g} {unit} muc phat",
+                profile.profile_id if (profile := resolve_evidence_profile("alcohol_violation", kind, f"{label.lower()} nong do con {situation.alcohol_value:g} {unit} muc phat")) else None,
+            )
+            for kind, label, order in variants
+        )
     if situation.violation_type == "red_light":
         # Keep the vehicle token machine-readable.  A presentation label such as
         # "Doi voi o to" is not a sufficiently strong retrieval contract for a
         # vehicle-specific sanction: it can otherwise fall into the specialised
         # vehicle article during ranking.
         vehicle_query_name = {"car": "o to", "motorcycle": "xe may"}
-        return tuple(Scenario(f"red_light_{kind}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{vehicle_query_name[kind]} khong chap hanh hieu lenh den tin hieu giao thong vuot den do muc phat Nghi dinh 168 2024") for kind, label, order in variants)
-    return tuple(Scenario(f"vehicle_law_{kind}", label, order, TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}), f"{label.lower()} {query}") for kind, label, order in variants)
+        return tuple(
+            Scenario(
+                f"red_light_{kind}", label, order,
+                TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}),
+                f"{vehicle_query_name[kind]} khong chap hanh hieu lenh den tin hieu giao thong vuot den do muc phat Nghi dinh 168 2024",
+                resolve_evidence_profile("traffic_light_violation", kind, f"{vehicle_query_name[kind]} khong chap hanh hieu lenh den tin hieu giao thong vuot den do muc phat Nghi dinh 168 2024").profile_id,
+            )
+            for kind, label, order in variants
+        )
+    return tuple(
+        Scenario(
+            f"vehicle_law_{kind}", label, order,
+            TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}),
+            f"{label.lower()} {query}",
+            profile.profile_id if (profile := resolve_evidence_profile(None, kind, f"{label.lower()} {query}")) else None,
+        )
+        for kind, label, order in variants
+    )
 
 def plan_situation(query: str, *, max_scenarios: int = 2) -> SituationPlan:
     situation = extract_situation(query)

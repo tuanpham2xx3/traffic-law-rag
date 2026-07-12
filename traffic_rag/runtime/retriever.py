@@ -20,6 +20,11 @@ from traffic_corpus.chunking.bm25 import (
 )
 from traffic_corpus.chunking.schema import doc_role_for
 from traffic_rag.query_understanding.scenario_router import build_scenario_route
+from traffic_rag.query_understanding.legal_evidence_profiles import (
+    infer_profile_intent,
+    resolve_evidence_profile,
+    target_chunk_ids_for,
+)
 
 
 RETRIEVER_BM25_SAFE_ROUTER = "bm25_safe_router"
@@ -63,25 +68,6 @@ TOPIC_HINTS = [
     ("procedures", ["thu tuc", "bao tri ket cau", "kiem tra bao duong", "sua chua dinh ky"]),
 ]
 
-TRAFFIC_LIGHT_TARGET_CHUNKS = {
-    "car": "ND-168-2024::dieu_6::khoan_9::diem_b::0112",
-    "motorcycle": "ND-168-2024::dieu_7::khoan_7::diem_c::0164",
-    "specialized": "ND-168-2024::dieu_8::khoan_7::diem_c::0218",
-    "bicycle": "ND-168-2024::dieu_9::khoan_2::diem_dd::0248",
-}
-NO_DRIVER_LICENSE_TARGET_CHUNKS = {
-    "car": "ND-168-2024::dieu_18::khoan_8::diem_b::0407",
-    "motorcycle": "ND-168-2024::dieu_18::khoan_5::diem_a::0395",
-}
-MOTORCYCLE_HELMET_TARGET_CHUNK = "ND-168-2024::dieu_7::khoan_2::diem_h::0142"
-MOTORCYCLE_OVER_PASSENGER_TARGET_CHUNK = "ND-168-2024::dieu_7::khoan_3::diem_b::0145"
-MOTORCYCLE_MISSING_TURN_SIGNAL_TARGET_CHUNK = "ND-168-2024::dieu_7::khoan_3::diem_a::0144"
-MOTORCYCLE_ENTER_EXPRESSWAY_TARGET_CHUNK = "ND-168-2024::dieu_7::khoan_7::diem_b::0163"
-CAR_WRONG_LANE_CHANGE_TARGET_CHUNK = "ND-168-2024::dieu_6::khoan_2::diem_a::0066"
-CAR_STOPPING_CARRIAGEWAY_TARGET_CHUNK = "ND-168-2024::dieu_6::khoan_2::diem_d::0069"
-CAR_MODIFICATION_DECLARATION_TARGET_CHUNK = "ND-168-2024::dieu_32::khoan_2::diem_b::0583"
-MOTORCYCLE_SPEED_OVER_20_TARGET_CHUNK = "ND-168-2024::dieu_7::khoan_8::diem_a::0167"
-CAR_ALCOHOL_HIGH_TARGET_CHUNK = "ND-168-2024::dieu_6::khoan_11::diem_a::0115"
 RED_LIGHT_RULE_TARGET_CHUNK = "LAW-TTATGTDB-2024::dieu_11::khoan_4::diem_c::0113"
 GPLX_POINTS_TEST_TARGET_CHUNK = "TT-65-2024-BCA::dieu_3::0008"
 GPLX_POINTS_CAR_RECOVERY_TARGET_CHUNK = "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030"
@@ -535,28 +521,7 @@ def _intent_target_chunk_ids(intent: str | None, vehicle_type: str | None, query
         targets.append(PEDESTRIAN_CROSSING_TARGET_CHUNK)
     if intent == "implementation_responsibility" and ("thong tu 65" in folded or "tt 65" in folded):
         targets.append(IMPLEMENTATION_RESPONSIBILITY_TT65_TARGET_CHUNK)
-    if intent == "no_driver_license":
-        target = NO_DRIVER_LICENSE_TARGET_CHUNKS.get(vehicle_type or "")
-        if target:
-            targets.append(target)
-    if intent == "speeding" and vehicle_type == "motorcycle" and "tren 20" in folded:
-        targets.append(MOTORCYCLE_SPEED_OVER_20_TARGET_CHUNK)
-    if intent == "alcohol_violation" and vehicle_type == "car" and ("0,4" in folded or "cao" in folded):
-        targets.append(CAR_ALCOHOL_HIGH_TARGET_CHUNK)
-    if intent == "helmet_violation" and vehicle_type == "motorcycle":
-        targets.append(MOTORCYCLE_HELMET_TARGET_CHUNK)
-    if intent == "missing_turn_signal_penalty" and vehicle_type == "motorcycle":
-        targets.append(MOTORCYCLE_MISSING_TURN_SIGNAL_TARGET_CHUNK)
-    if intent == "over_passenger_limit" and vehicle_type == "motorcycle":
-        targets.append(MOTORCYCLE_OVER_PASSENGER_TARGET_CHUNK)
-    if intent == "enter_expressway" and vehicle_type == "motorcycle":
-        targets.append(MOTORCYCLE_ENTER_EXPRESSWAY_TARGET_CHUNK)
-    if intent == "wrong_lane_change" and vehicle_type == "car":
-        targets.append(CAR_WRONG_LANE_CHANGE_TARGET_CHUNK)
-    if intent == "stopping_parking" and vehicle_type == "car":
-        targets.append(CAR_STOPPING_CARRIAGEWAY_TARGET_CHUNK)
-    if intent == "modification_declaration" and vehicle_type == "car":
-        targets.append(CAR_MODIFICATION_DECLARATION_TARGET_CHUNK)
+    targets.extend(target_chunk_ids_for(intent, vehicle_type, query))
     return list(dict.fromkeys(targets))
 
 
@@ -609,18 +574,11 @@ def expand_query(query: str, *, traffic_light: bool | None = None) -> str:
     vehicle_type = infer_vehicle_type(query)
     if traffic_light:
         extras.append(TRAFFIC_LIGHT_CANONICAL_PHRASE)
-        target = TRAFFIC_LIGHT_TARGET_CHUNKS.get(vehicle_type or "")
-        if target:
-            extras.append(target.replace("::", " "))
+    profile = resolve_evidence_profile(infer_profile_intent(query), vehicle_type, query)
+    if profile:
+        extras.extend(target.replace("::", " ") for target in profile.target_chunk_ids)
     if "khong co giay phep lai xe" in folded or "khong co gplx" in folded or "khong co bang lai" in folded:
         extras.append("khong co giay phep lai xe ND-168-2024 dieu 18")
-        target = NO_DRIVER_LICENSE_TARGET_CHUNKS.get(vehicle_type or "")
-        if target:
-            extras.append(target.replace("::", " "))
-    if "qua toc do" in folded and "tren 20" in folded and vehicle_type == "motorcycle":
-        extras.append(MOTORCYCLE_SPEED_OVER_20_TARGET_CHUNK.replace("::", " "))
-    if "nong do con" in folded and ("0,4" in folded or "cao" in folded) and vehicle_type == "car":
-        extras.append(CAR_ALCOHOL_HIGH_TARGET_CHUNK.replace("::", " "))
     return query if not extras else f"{query} {' '.join(extras)}"
 
 
@@ -638,24 +596,29 @@ def _search_safe_router(
     intent_override: str | None = None,
     vehicle_type_override: str | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    traffic_light = intent_override == "traffic_light_violation" if intent_override else infer_traffic_light_intent(query)
+    profile_intent = intent_override or infer_profile_intent(query)
+    traffic_light = profile_intent == "traffic_light_violation" if profile_intent else infer_traffic_light_intent(query)
     expanded_query = expand_query(query, traffic_light=traffic_light)
     if looks_multihop(query) and not force_singlehop:
         return search(index, expanded_query, top_k=top_k), {"router": "multihop_no_filter_expanded"}
     doc_id = infer_doc_id(query)
     topic = infer_topic(query)
     vehicle_type = vehicle_type_override or infer_vehicle_type(query)
-    if _sanction_intent(intent_override) and doc_id is None:
+    profile = resolve_evidence_profile(profile_intent, vehicle_type, query)
+    if (_sanction_intent(profile_intent) or profile) and doc_id is None:
         doc_id = "ND-168-2024"
-    if _sanction_intent(intent_override) and topic is None:
+    if (_sanction_intent(profile_intent) or profile) and topic is None:
         topic = "penalty_points"
     filters: dict[str, Any] = {"router": "singlehop_filter", "doc_id": doc_id, "topic": topic}
-    if traffic_light or intent_override:
-        filters["intent"] = intent_override or "traffic_light_violation"
+    if traffic_light or profile_intent:
+        filters["intent"] = profile_intent or "traffic_light_violation"
         filters["vehicle_type"] = vehicle_type
+    if profile:
+        filters["evidence_profile_id"] = profile.profile_id
+        filters["evidence_required_slots"] = list(profile.required_slots)
     if expanded_query != query:
         filters["query_expanded"] = True
-    target_chunk_ids = _intent_target_chunk_ids(intent_override, vehicle_type, query)
+    target_chunk_ids = _intent_target_chunk_ids(profile_intent, vehicle_type, query)
     if target_chunk_ids:
         filters["target_chunk_ids"] = target_chunk_ids
     search_top_k = max(top_k, 50) if traffic_light or target_chunk_ids else top_k
@@ -964,7 +927,8 @@ def _traffic_light_score(query: str, row: dict[str, Any]) -> float:
     if str(row.get("doc_id") or "") == "ND-168-2024":
         score += 5.0
     vehicle_type = infer_vehicle_type(query)
-    if vehicle_type and str(row.get("chunk_id") or "") == TRAFFIC_LIGHT_TARGET_CHUNKS.get(vehicle_type):
+    profile = resolve_evidence_profile("traffic_light_violation", vehicle_type, query)
+    if profile and str(row.get("chunk_id") or "") in set(profile.target_chunk_ids):
         score += 50.0
     if any(term in folded for term in TRAFFIC_LIGHT_NEGATIVE_TERMS) and not any(term in folded for term in TRAFFIC_LIGHT_SIGNAL_TERMS):
         score -= 20.0
