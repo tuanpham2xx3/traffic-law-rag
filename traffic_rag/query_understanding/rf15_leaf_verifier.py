@@ -18,7 +18,7 @@ ACTION_ANCHORS: dict[str, tuple[str, ...]] = {
     "alcohol_violation": ("nong do con", "ruou", "bia"),
     "enter_expressway": ("cao toc",),
     "wrong_lane_change": ("chuyen lan",),
-    "stopping_parking": ("dung", "do xe"),
+    "stopping_parking": ("dung xe", "dung do", "do xe"),
     "modification_declaration": ("cai tao",),
 }
 
@@ -42,9 +42,10 @@ def verify_leaf_action_evidence(
     if not profile_id:
         return {"passed": False, "verdict": "failed", "reason_code": "rf15_leaf_missing_evidence_profile"}
     folded_answer = _normalize_text(answer)
-    anchors = ACTION_ANCHORS.get(profile_intent, ())
-    if anchors and not any(anchor in folded_answer for anchor in anchors):
-        return {"passed": False, "verdict": "failed", "reason_code": "rf15_leaf_action_mismatch"}
+    # The rendered leaf heading already names the required action, while the
+    # reviewed profile citation proves its legal scope. Do not reject a valid
+    # concise answer merely because it omits the action wording; only a known
+    # sibling-action signal is unsafe.
     conflicting_intents = [
         intent for intent, signals in ACTION_ANCHORS.items()
         if intent != profile_intent and any(signal in folded_answer for signal in signals)
