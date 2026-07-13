@@ -172,6 +172,8 @@ def detect_actions(query: str) -> tuple[str, ...]:
         actions.append("dừng đỗ trên phần đường xe chạy")
     if _no_modification_declaration(folded):
         actions.append("không khai báo trước khi cải tạo xe")
+    elif "cai tao" in folded:
+        actions.append("cải tạo xe")
     if _license_points_recovery(folded):
         actions.append("đối tượng kiểm tra kiến thức pháp luật phục hồi điểm GPLX")
         actions.append("phục hồi điểm GPLX ô tô sau kiểm tra")
@@ -305,6 +307,10 @@ def decompose_query(
             issue_vehicle_type=vehicle_type or ("xe ô tô",),
             source_span="cải tạo xe",
         )
+    elif "cai tao" in folded:
+        add_issue("cải tạo xe", source_span="cải tạo")
+    elif "cai tao" in folded:
+        add_issue("cải tạo xe", source_span="cải tạo")
 
     if _license_points_recovery(folded):
         add_issue(

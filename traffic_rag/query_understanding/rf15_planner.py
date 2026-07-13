@@ -10,7 +10,7 @@ MOTORCYCLE_LABEL = "\u0110\u1ed1i v\u1edbi xe m\u00e1y"
 VEHICLE_LAW_TERMS = (
     "xi nhan", "bao hieu", "nguoc chieu", "chuyen lan", "lan duong",
     "mu bao hiem", "giay phep lai xe", "bang lai", "dang ky xe", "dang kiem",
-    "cho qua so nguoi", "di vao cao toc", "bien so",
+    "cho qua so nguoi", "di vao cao toc", "bien so", "cai tao",
 )
 UNREVIEWED_SUBTYPE_TERMS = (
     "xe may dien", "xe dap dien", "xe dien", "xe tai", "xe khach", "xe buyt", "may keo",
@@ -20,6 +20,13 @@ RED_LIGHT_TERMS = (
     "vuot tin hieu do", "tin hieu do", "di qua khi den tin hieu", "di qua khi tin hieu",
 )
 FOREIGN_JURISDICTION_TERMS = ("nuoc khac", "nuoc ngoai", "quoc gia khac", "tai my", "tai trung quoc")
+
+
+def _bare_legal_reference(text: str) -> bool:
+    """A clause/article without a document cannot be safely location-locked."""
+    has_location = re.search(r"\bdieu\s+\d+", text) is not None
+    has_document = any(term in text for term in ("nghi dinh", "thong tu", "luat ", "bo luat"))
+    return has_location and not has_document
 
 def _number_after(text: str, markers: tuple[str, ...]) -> float | None:
     for marker in markers:
@@ -106,12 +113,16 @@ def plan_situation(query: str, *, max_scenarios: int = 2, situation_override: Tr
     folded = strip_vietnamese_accents(query)
     if any(term in folded for term in FOREIGN_JURISDICTION_TERMS):
         return SituationPlan("unsupported_scope", situation, ("foreign_jurisdiction_unsupported",))
+    if _bare_legal_reference(folded):
+        return SituationPlan("ask_clarification", situation, ("legal_document_missing",), clarification_question="Bạn vui lòng cho biết tên hoặc số hiệu văn bản (ví dụ Nghị định/Thông tư) cần tra.")
     if any(term in folded for term in ("truoc nam", "sau nam", "nam 20", "chuyen tiep", "thay the", "bai bo", "tu nam nao", "tu khi nao", "ap dung tu")):
         return SituationPlan("refuse_insufficient_source", situation, ("date_or_transition_requires_validity_evidence",))
-    if not situation.violation_type: return SituationPlan("proceed_with_caveat", situation, ("unsupported_intent",))
-    if situation.conflicting_slots: return SituationPlan("ask_clarification", situation, situation.conflicting_slots, clarification_question="Ban vui long kiem tra lai thong so toc do.")
     if situation.vehicle_type == "unsupported":
         return SituationPlan("unsupported_scope", situation, ("unreviewed_vehicle_subtype",))
+    if not situation.violation_type: return SituationPlan("proceed_with_caveat", situation, ("unsupported_intent",))
+    if situation.conflicting_slots: return SituationPlan("ask_clarification", situation, situation.conflicting_slots, clarification_question="Ban vui long kiem tra lai thong so toc do.")
+    if situation.violation_type == "alcohol" and situation.alcohol_value is None:
+        return SituationPlan("ask_clarification", situation, ("alcohol_value_missing",), clarification_question="Bạn có thể cho biết nồng độ cồn đo được bao nhiêu và theo đơn vị nào không?")
     if situation.violation_type == "alcohol" and situation.alcohol_value is not None and not situation.alcohol_unit:
         return SituationPlan("ask_clarification", situation, ("alcohol_unit_missing",), clarification_question="Ban dang noi mg/L khi tho hay mg/100mL mau?")
     if situation.violation_type == "speeding" and situation.speed_excess_kmh is None:

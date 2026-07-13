@@ -85,3 +85,15 @@ def test_red_signal_and_written_passenger_count_are_detected() -> None:
         "không chấp hành hiệu lệnh đèn tín hiệu giao thông",
     }
     assert extract_situation(query).violation_type == "red_light"
+
+
+def test_bare_legal_reference_requires_document_clarification() -> None:
+    from traffic_rag.query_understanding.rf15_planner import plan_situation
+
+    assert plan_situation("Điều 7 khoản 3 điểm b ghi gì?").action == "ask_clarification"
+
+
+def test_alcohol_without_measurement_requires_clarification() -> None:
+    from traffic_rag.query_understanding.rf15_planner import plan_situation
+
+    assert plan_situation("Tôi uống rượu và đi xe máy.").action == "ask_clarification"

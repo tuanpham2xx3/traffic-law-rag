@@ -105,6 +105,8 @@ def profile_intent_for_action(action: str) -> str | None:
         return "no_driver_license"
     if any(term in folded for term in ("vuot toc do", "qua toc do")):
         return "speeding"
+    if "cai tao" in folded:
+        return "modification_declaration"
     if any(term in folded for term in ("nong do con", "ruou", "bia")):
         return "alcohol_violation"
     if "cao toc" in folded:

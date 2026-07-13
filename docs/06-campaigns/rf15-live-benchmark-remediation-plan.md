@@ -1,7 +1,7 @@
 # RF15 Live-Benchmark Remediation Plan
 
 Date: 2026-07-13  
-Status: `ready_for_implementation`  
+Status: `round_2_in_progress`  
 Scope: RF15 runtime and deterministic evaluation gates; Lab is observability and
 live-Gemini measurement only.
 
@@ -213,3 +213,29 @@ current sandbox baseline by more than 20% without an approved exception.
 - Do not let Lab locally override RF15 outcomes.
 - Do not use a live benchmark result as a release decision while its worktree
   is dirty or its corpus fingerprint differs from the reviewed artifact.
+
+## 7. Round-2 execution contract (2026-07-13)
+
+The first implementation raised the live score from 66/100 to 82/100.  The
+remaining 18 rows are reviewed before changing either code or gold data.
+
+| Failure family | Decision | Implementation / oracle action |
+|---|---|---|
+| `mi11` | valid partial result | expect `partial_clarify` because red-light is verified while speeding remains unresolved |
+| `ms07`, `ms10`, `ms11` | reviewed-scope boundary | expect `unsupported_scope`; do not invent a neighbouring speed/alcohol/subtype band |
+| `ms12` | missing material fact | ask for alcohol value and unit before any retrieval |
+| `ms13`, `ms14`, `ap03` | approved default vehicle policy | retain bounded default branching and expect answer |
+| `ap01`, `ap06`, `ap09` | reviewed non-applicability | omit the car-helmet leaf and answer the independently verified red-light leaf |
+| `us08`â€“`us10` | parser firewall defect | recognise modification/electric/bus scope before generic retrieval |
+| `bv02`, `bv03`, `bv09` | oracle mismatch | follow verified validity metadata, approved vehicle branching, and foreign-jurisdiction scope respectively |
+| `bv06` | exact-location safety defect | require document identifier for a bare article/clause reference; no generic retrieval |
+
+Round-2 gates:
+
+```text
+all 100 rows complete
+provider / quota failures = 0
+profile citation mismatch = 0
+unsupported subtype/action has zero retrieval and provider calls
+bare legal reference has zero retrieval and provider calls
+```
