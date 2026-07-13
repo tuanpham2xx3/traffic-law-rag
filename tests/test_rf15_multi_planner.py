@@ -54,3 +54,34 @@ def test_speeding_without_excess_is_clarify_before_retrieval() -> None:
     assert speeding.disposition == "clarify"
     assert speeding.blocking_slots == ("speed_excess_kmh",)
     assert speeding.retrieval_query is None
+
+
+def test_unreviewed_subtype_is_blocked_before_branching() -> None:
+    from traffic_rag.query_understanding.rf15_planner import plan_situation
+
+    plan = plan_situation("toi lai xe may keo vuot den do")
+    assert plan.action == "unsupported_scope"
+
+
+def test_validity_wording_blocks_penalty_branching() -> None:
+    from traffic_rag.query_understanding.rf15_planner import plan_situation
+
+    assert plan_situation("tu nam nao quy dinh vuot den do nay ap dung").action == "refuse_insufficient_source"
+
+
+def test_motorcycle_alias_never_matches_car_substring() -> None:
+    from traffic_rag.query_understanding.rf15_planner import extract_situation
+
+    assert extract_situation("toi chay mo to vuot den do").vehicle_type == "motorcycle"
+
+
+def test_red_signal_and_written_passenger_count_are_detected() -> None:
+    from traffic_rag.query_understanding.rf15_planner import extract_situation
+    from traffic_rag.query_understanding.query_decomposer import detect_actions
+
+    query = "Tôi chở xe máy năm người và vượt tín hiệu đỏ."
+    assert set(detect_actions(query)) == {
+        "chở quá số người quy định",
+        "không chấp hành hiệu lệnh đèn tín hiệu giao thông",
+    }
+    assert extract_situation(query).violation_type == "red_light"

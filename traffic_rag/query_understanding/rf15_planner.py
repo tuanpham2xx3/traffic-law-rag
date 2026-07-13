@@ -12,6 +12,14 @@ VEHICLE_LAW_TERMS = (
     "mu bao hiem", "giay phep lai xe", "bang lai", "dang ky xe", "dang kiem",
     "cho qua so nguoi", "di vao cao toc", "bien so",
 )
+UNREVIEWED_SUBTYPE_TERMS = (
+    "xe may dien", "xe dap dien", "xe dien", "xe tai", "xe khach", "xe buyt", "may keo",
+)
+RED_LIGHT_TERMS = (
+    "vuot den do", "den do", "den tin hieu do", "khong chap hanh hieu lenh den tin hieu",
+    "vuot tin hieu do", "tin hieu do", "di qua khi den tin hieu", "di qua khi tin hieu",
+)
+FOREIGN_JURISDICTION_TERMS = ("nuoc khac", "nuoc ngoai", "quoc gia khac", "tai my", "tai trung quoc")
 
 def _number_after(text: str, markers: tuple[str, ...]) -> float | None:
     for marker in markers:
@@ -20,12 +28,17 @@ def _number_after(text: str, markers: tuple[str, ...]) -> float | None:
             return float(match.group(1).replace(",", "."))
     return None
 
+
+def _over_passenger_limit(text: str) -> bool:
+    """Recognise numeric and written passenger counts without treating any count as a sanction."""
+    return re.search(r"\bcho\s+(?:xe\s+may\s+)?(?:tu\s+)?(?:[3-9]|ba|bon|nam|sau|bay|tam|chin)\b", text) is not None or "cho qua so nguoi" in text
+
 def extract_situation(query: str) -> TrafficSituation:
     folded = strip_vietnamese_accents(query)
-    violation = "speeding" if any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "alcohol" if any(x in folded for x in ("nong do con", "ruou", "bia", "con bi phat")) else "red_light" if "den do" in folded else "vehicle_law" if any(x in folded for x in VEHICLE_LAW_TERMS) else None
+    violation = "speeding" if any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "alcohol" if any(x in folded for x in ("nong do con", "ruou", "bia", "con bi phat")) else "red_light" if any(x in folded for x in RED_LIGHT_TERMS) else "vehicle_law" if (_over_passenger_limit(folded) or any(x in folded for x in VEHICLE_LAW_TERMS)) else None
     # Do not silently collapse e-bikes/e-motorbikes, buses or trucks into the
     # reviewed car/motorcycle branch axis; their legal treatment can differ.
-    vehicle = "ambiguous" if any(x in folded for x in ("xe may dien", "xe dap dien", "xe dien", "xe tai", "xe khach", "xe buyt")) else "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else None
+    vehicle = "unsupported" if any(x in folded for x in UNREVIEWED_SUBTYPE_TERMS) else "specialized" if "xe chuyen dung" in folded else "bicycle" if "xe dap" in folded else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else None
     actual = _number_after(folded, (r"chay",)) if violation == "speeding" else None
     limit = _number_after(folded, (r"gioi han", r"toc do cho phep")) if violation == "speeding" else None
     excess = _number_after(folded, (r"vuot(?:\s+qua)?(?:\s+toc do)?", r"qua toc do")) if violation == "speeding" else None
@@ -91,12 +104,14 @@ def _vehicle_scenarios(situation: TrafficSituation, query: str) -> tuple[Scenari
 def plan_situation(query: str, *, max_scenarios: int = 2, situation_override: TrafficSituation | None = None) -> SituationPlan:
     situation = situation_override or extract_situation(query)
     folded = strip_vietnamese_accents(query)
-    if any(term in folded for term in ("truoc nam", "sau nam", "nam 20", "chuyen tiep", "thay the", "bai bo")):
+    if any(term in folded for term in FOREIGN_JURISDICTION_TERMS):
+        return SituationPlan("unsupported_scope", situation, ("foreign_jurisdiction_unsupported",))
+    if any(term in folded for term in ("truoc nam", "sau nam", "nam 20", "chuyen tiep", "thay the", "bai bo", "tu nam nao", "tu khi nao", "ap dung tu")):
         return SituationPlan("refuse_insufficient_source", situation, ("date_or_transition_requires_validity_evidence",))
     if not situation.violation_type: return SituationPlan("proceed_with_caveat", situation, ("unsupported_intent",))
     if situation.conflicting_slots: return SituationPlan("ask_clarification", situation, situation.conflicting_slots, clarification_question="Ban vui long kiem tra lai thong so toc do.")
-    if situation.vehicle_type == "ambiguous":
-        return SituationPlan("ask_clarification", situation, ("vehicle_type_ambiguous",), clarification_question="Ban cho biet ro loai phuong tien cua ban?")
+    if situation.vehicle_type == "unsupported":
+        return SituationPlan("unsupported_scope", situation, ("unreviewed_vehicle_subtype",))
     if situation.violation_type == "alcohol" and situation.alcohol_value is not None and not situation.alcohol_unit:
         return SituationPlan("ask_clarification", situation, ("alcohol_unit_missing",), clarification_question="Ban dang noi mg/L khi tho hay mg/100mL mau?")
     if situation.violation_type == "speeding" and situation.speed_excess_kmh is None:

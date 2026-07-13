@@ -364,6 +364,33 @@ def test_rf15_resume_executes_only_the_pending_leaf(tmp_path, monkeypatch):
     assert meta["issue_count"] == 1
 
 
+def test_rf15_subtype_firewall_blocks_retrieval_and_provider(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-tractor", "query": "toi lai xe may keo vuot den do"})
+
+    assert result["ok"] is True
+    assert result["source_verdict"] == "unsupported_scope"
+    assert retriever.retrieve_calls == 0
+    assert provider.calls == []
+
+
+def test_rf15_single_bicycle_helmet_is_unsupported_before_retrieval(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-bicycle-helmet", "query": "toi lai xe dap khong doi mu bao hiem"})
+
+    assert result["ok"] is True
+    assert result["source_verdict"] == "unsupported_scope"
+    assert retriever.retrieve_calls == 0
+
+
 def test_rf15_situation_assistant_adds_a_user_grounded_missing_action(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_ENABLED", "true")

@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Literal
 
-PlanAction = Literal["ask_clarification", "branch_scenarios", "proceed_with_caveat", "refuse_insufficient_source"]
+PlanAction = Literal["ask_clarification", "branch_scenarios", "proceed_with_caveat", "refuse_insufficient_source", "unsupported_scope"]
 LeafDisposition = Literal["answer", "clarify", "not_applicable", "unsupported_scope"]
 
 @dataclass(frozen=True)

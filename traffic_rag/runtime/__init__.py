@@ -30,7 +30,12 @@ from traffic_rag.runtime.live_canary_capture import (
 )
 from traffic_rag.runtime.deterministic_penalties import traffic_light_answer
 from traffic_rag.runtime.langgraph_dispatcher_adapter import dispatch_langgraph_default
-from traffic_rag.runtime.retriever import RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE, RuntimeRetriever, RuntimeRetrieverConfig
+from traffic_rag.runtime.retriever import (
+    RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
+    RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE,
+    RuntimeRetriever,
+    RuntimeRetrieverConfig,
+)
 from traffic_rag.runtime.router import route_query
 from traffic_rag.runtime.source_verification import (
     VERIFIER_VERSION,
@@ -51,6 +56,8 @@ from traffic_rag.query_understanding.rf15_audit import (
 )
 from traffic_rag.query_understanding.rf15_multi_planner import build_legal_answer_plan
 from traffic_rag.query_understanding.rf15_schema import LeafProvenance
+from traffic_rag.query_understanding.legal_evidence_profiles import profile_intent_for_action
+from traffic_rag.query_understanding.rf15_leaf_policy import resolve_leaf_policy
 from traffic_rag.query_understanding.rf15_leaf_verifier import verify_leaf_action_evidence
 from traffic_rag.query_understanding.rf15_slot_assistant import (
     RF15SlotAssistant,
@@ -268,12 +275,15 @@ class ProductionRuntime:
         answer_started = time.perf_counter()
         rf15_execution_trace: list[dict[str, Any]] | None = None
         rf15_leaf_action_verdict = "not_evaluated"
+        rf15_enabled = False
+        rf15_exact_bypass = False
         if not self.ready:
             return self._refusal(request_id, "runtime_not_ready")
         if not query.strip():
             return self._refusal(request_id, "bad_request")
         rf15_flags = RF15Flags.from_env()
         if rf15_flags.enabled and not rf15_flags.kill_switch:
+            rf15_enabled = True
             rule_situation = extract_situation(query)
             effective_situation = rule_situation
             accepted_action_hints: tuple[str, ...] = ()
@@ -287,7 +297,9 @@ class ProductionRuntime:
                     "alcohol_unit": rule_situation.alcohol_unit,
                 },
             }]
-            if (
+            if rule_situation.vehicle_type == "unsupported":
+                slot_trace.append({"stage": "slot_assist_requested", "status": "skipped", "decision": "subtype_firewall", "reason_codes": ["unreviewed_vehicle_subtype"]})
+            elif (
                 not rf15_skip_slot_assist
                 and rf15_flags.llm_slot_assistant_enabled
                 and not rf15_flags.llm_slot_assistant_kill_switch
@@ -319,6 +331,9 @@ class ProductionRuntime:
                 query = f"{vehicle_query_term} {query}"
                 slot_trace.append({"stage": "normalized_execution_query", "status": "passed", "decision": "prepend_accepted_vehicle", "reason_codes": ["llm_slot_source_grounded"], "output": {"query_sha256": sha256_text(query)}})
             rf15_execution_trace = slot_trace
+            rf15_exact_bypass = multi_plan.decision == "bypass"
+            if rf15_exact_bypass:
+                slot_trace.append({"stage": "exact_location_bypass", "status": "passed", "decision": "location_locked_retrieval", "reason_codes": ["exact_legal_location"], "output": {}})
 
             def with_slot_trace(result: AnswerResult, section: str = "rf15") -> AnswerResult:
                 meta = dict(result.get("meta") or {})
@@ -330,6 +345,74 @@ class ProductionRuntime:
 
             if rf15_plan.action == "refuse_insufficient_source":
                 return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_validity_metadata_required", failure_stage="source_verification", route_decision={"rf15": "refuse_insufficient_source"}))
+            if rf15_plan.action == "unsupported_scope":
+                return with_slot_trace(AnswerResult({
+                    "ok": True,
+                    "request_id": request_id,
+                    "status": "completed",
+                    "answer": "Trường hợp này hiện chưa có phạm vi pháp lý đã được rà soát để kết luận riêng.",
+                    "citations": [],
+                    "retriever_variant": self.config.rollback_retriever,
+                    "source_verdict": "unsupported_scope",
+                    "safe_trace_id": sha256_text(f"{request_id}:rf15:unsupported_scope")[:24],
+                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "unsupported_scope", "vague_query_blocked": True, "branch_count": 0}},
+                }))
+            if (
+                not rf15_mi_leaf
+                and not rf15_skip_slot_assist
+                and rf15_plan.action != "ask_clarification"
+                and len(multi_plan.issues) == 1
+                and effective_situation.vehicle_type in {"car", "motorcycle", "bicycle", "specialized"}
+            ):
+                single_case = next((case for case in multi_plan.cases if case.vehicle_type == effective_situation.vehicle_type), None)
+                single_issue = single_case.issues[0] if single_case and len(single_case.issues) == 1 else multi_plan.issues[0]
+                single_policy = resolve_leaf_policy(
+                    intent=profile_intent_for_action(single_issue.action),
+                    vehicle_type=effective_situation.vehicle_type,
+                    query=query,
+                )
+                if single_policy.disposition == "clarify":
+                    return with_slot_trace(AnswerResult({
+                        "ok": True, "request_id": request_id, "status": "needs_clarification",
+                        "answer": self._rf15_clarification_text(single_policy.missing_slots),
+                        "citations": [], "retriever_variant": self.config.rollback_retriever,
+                        "source_verdict": "clarification_required",
+                        "safe_trace_id": sha256_text(f"{request_id}:rf15:single:clarify")[:24],
+                        "meta": {"cache_hit": False, "rf15": {"plan_decision": "single_leaf_clarify", "vague_query_blocked": True, "branch_count": 0, "disposition": "clarify", "missing_slots": list(single_policy.missing_slots)}},
+                    }))
+                if single_policy.disposition in {"not_applicable", "unsupported_scope"}:
+                    return with_slot_trace(AnswerResult({
+                        "ok": True, "request_id": request_id, "status": "completed",
+                        "answer": "Trường hợp này hiện chưa có phạm vi pháp lý đã được rà soát để kết luận riêng.",
+                        "citations": [], "retriever_variant": self.config.rollback_retriever,
+                        "source_verdict": "unsupported_scope",
+                        "safe_trace_id": sha256_text(f"{request_id}:rf15:single:{single_policy.disposition}")[:24],
+                        "meta": {"cache_hit": False, "rf15": {"plan_decision": "single_leaf_policy", "vague_query_blocked": True, "branch_count": 0, "disposition": single_policy.disposition, "reason_code": single_policy.reason_code}},
+                    }))
+                # A reviewed single issue needs the same focused evidence
+                # contract as a multi-issue leaf.  Otherwise the raw user
+                # wording can retrieve a generic traffic chunk and leave the
+                # provider without an admissible citation.
+                if single_policy.disposition == "answer" and single_issue.retrieval_query and single_issue.evidence_profile_id:
+                    slot_trace.append({"stage": "single_leaf_execution", "status": "passed", "decision": "focused_profile_query", "reason_codes": [], "output": {"evidence_profile_id": single_issue.evidence_profile_id, "query_sha256": sha256_text(single_issue.retrieval_query)}})
+                    leaf = self.answer({
+                        "request_id": f"{request_id}:single:{single_issue.issue_id}",
+                        "query": single_issue.retrieval_query,
+                        "context": context,
+                        "_rf15_mi_leaf": True,
+                        "_rf15_skip_slot_assist": True,
+                        "_rf15_leaf_contract": {
+                            "case_id": f"vehicle_{effective_situation.vehicle_type}",
+                            "issue_id": single_issue.issue_id,
+                            "required_action": single_issue.action,
+                            "profile_intent": single_issue.profile_intent,
+                            "evidence_profile_id": single_issue.evidence_profile_id,
+                        },
+                    })
+                    leaf_meta = dict(leaf.get("meta") or {})
+                    leaf_meta["rf15"] = {**dict(leaf_meta.get("rf15") or {}), "plan_decision": "single_leaf_focused", "evidence_profile_id": single_issue.evidence_profile_id}
+                    leaf["meta"] = leaf_meta
+                    return with_slot_trace(AnswerResult(leaf))
             if len(multi_plan.issues) > 1 and multi_plan.decision == "clarify":
                 return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification", "answer": "Bạn vui lòng cung cấp thêm loại phương tiện, vai trò hoặc bối cảnh đường đi phù hợp.", "citations": [], "retriever_variant": self.config.rollback_retriever, "source_verdict": "clarification_required", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi:clarify")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "clarify", "reason_codes": list(multi_plan.reason_codes), "execution_trace": slot_trace}}})
             if not rf15_mi_leaf and multi_plan.decision == "branch_cases" and (len(multi_plan.issues) > 1 or rf15_resume):
@@ -504,6 +587,13 @@ class ProductionRuntime:
         route_decision_obj = route_query(query, router_variant=self.config.router_variant)
         route_decision = route_decision_obj.to_dict()
         selected_retriever = str(route_decision_obj.selected_retriever_variant or self.config.rollback_retriever)
+        if rf15_enabled and rf15_exact_bypass:
+            selected_retriever = RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE
+            route_decision = {
+                **route_decision,
+                "selected_retriever_variant": selected_retriever,
+                "rf15_exact_location_bypass": True,
+            }
         if self.config.default_retriever == RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE:
             langgraph_decision = dispatch_langgraph_default(query)
             selected_retriever = langgraph_decision.selected_retriever_variant

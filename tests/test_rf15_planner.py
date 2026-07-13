@@ -31,8 +31,8 @@ def test_missing_speed_and_alcohol_unit_are_blocking() -> None:
 def test_electric_and_heavy_vehicle_terms_never_use_car_motorcycle_branch() -> None:
     for query in ("xe may dien vuot den do phat sao", "xe tai vuot toc do 12 km/h phat sao"):
         plan = plan_situation(query)
-        assert plan.action == "ask_clarification"
-        assert "vehicle_type_ambiguous" in plan.reason_codes
+        assert plan.action == "unsupported_scope"
+        assert "unreviewed_vehicle_subtype" in plan.reason_codes
 
 
 def test_alcohol_with_proven_unit_branches_common_vehicle_types() -> None:

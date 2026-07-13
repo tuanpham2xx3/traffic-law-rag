@@ -46,6 +46,17 @@ def _red_light_rule(folded: str) -> bool:
     return "den do" in folded and "cam di" in folded
 
 
+def _red_light_violation(folded: str) -> bool:
+    return (
+        "vuot den do" in folded
+        or "vuot tin hieu do" in folded
+        or ("den do" in folded and "khong chap hanh" in folded)
+        or ("tin hieu do" in folded and "khong chap hanh" in folded)
+        or "khong chap hanh hieu lenh den tin hieu" in folded
+        or (("di qua khi den tin hieu" in folded or "di qua khi tin hieu" in folded) and "do" in folded)
+    )
+
+
 def _expressway_vehicle_restriction(folded: str) -> bool:
     return "cao toc" in folded and ("co duoc" in folded or "bi cam" in folded or "loai xe nao" in folded)
 
@@ -111,7 +122,7 @@ def additive_retrieval_query(original_query: str, *parts: str) -> str:
 def detect_conditions(query: str) -> tuple[str, ...]:
     folded = strip_vietnamese_accents(query)
     conditions: list[str] = []
-    if "den do" in folded or "den tin hieu" in folded:
+    if "den do" in folded or "den tin hieu" in folded or "tin hieu do" in folded:
         conditions.append("đèn tín hiệu giao thông màu đỏ")
     return tuple(conditions)
 
@@ -131,7 +142,7 @@ def detect_actions(query: str) -> tuple[str, ...]:
         actions.append("tín hiệu đèn đỏ là cấm đi")
     if "re phai" in folded and "den do" in folded:
         actions.append("rẽ phải khi đèn đỏ")
-    elif "vuot den do" in folded or ("den do" in folded and "khong chap hanh" in folded):
+    elif _red_light_violation(folded):
         actions.append("không chấp hành hiệu lệnh đèn tín hiệu giao thông")
     if _turn_signal_rule(folded):
         actions.append("quy tac bao tin hieu khi chuyen huong")
@@ -239,7 +250,7 @@ def decompose_query(
             issue_exceptions=exceptions,
             source_span="rẽ phải khi đèn đỏ",
         )
-    elif "vuot den do" in folded or ("den do" in folded and "khong chap hanh" in folded):
+    elif _red_light_violation(folded):
         add_issue(
             "không chấp hành hiệu lệnh đèn tín hiệu giao thông",
             issue_conditions=conditions,
