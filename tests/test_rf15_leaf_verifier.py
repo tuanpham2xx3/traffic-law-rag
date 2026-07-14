@@ -1,21 +1,22 @@
 from traffic_rag.query_understanding.rf15_leaf_verifier import verify_leaf_action_evidence
 
 
-def test_excess_passenger_leaf_accepts_statutory_synonym_for_three_or_more_people() -> None:
+def test_wrong_lane_answer_may_quote_no_advance_signal_without_cross_action_rejection():
     verdict = verify_leaf_action_evidence(
-        profile_intent="over_passenger_limit",
-        profile_id="over_passenger_motorcycle",
-        answer="Chở theo từ 03 người trở lên trên xe máy bị xử phạt.",
-        citations=("ND-168-2024::dieu_7::khoan_3::diem_b::0145",),
+        profile_intent="wrong_lane_change",
+        profile_id="wrong_lane_car",
+        answer="Chuyển làn không đúng nơi cho phép, không có tín hiệu báo trước.",
+        citations=("ND-168-2024::dieu_6::khoan_2::diem_a::0066",),
     )
     assert verdict["passed"] is True
 
 
-def test_profiled_leaf_allows_concise_sanction_without_repeating_action() -> None:
+def test_wrong_lane_answer_with_turn_signal_phrase_remains_cross_action_rejected():
     verdict = verify_leaf_action_evidence(
-        profile_intent="over_passenger_limit",
-        profile_id="over_passenger_motorcycle",
-        answer="Mức phạt áp dụng là từ 600.000 đồng đến 800.000 đồng.",
-        citations=("ND-168-2024::dieu_7::khoan_3::diem_b::0145",),
+        profile_intent="wrong_lane_change",
+        profile_id="wrong_lane_car",
+        answer="Hành vi không bật xi nhan bị xử phạt.",
+        citations=("ND-168-2024::dieu_6::khoan_2::diem_a::0066",),
     )
-    assert verdict["passed"] is True
+    assert verdict["passed"] is False
+    assert verdict["reason_code"] == "rf15_leaf_cross_action_answer"

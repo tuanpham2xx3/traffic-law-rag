@@ -14,7 +14,7 @@ DIRECT_PENALTY_TERMS = ("đèn", "tốc độ", "tín hiệu", "ngược chiều
 ACTOR_FIRST_TERMS = ("mũ", "chở", "người ngồi sau")
 LOCATION_FIRST_TERMS = ("cao tốc", "dừng", "đỗ", "hầm", "vượt xe", "nhường")
 PROCEDURE_TERMS = ("đăng ký", "biển số", "giấy phép", "phục hồi điểm", "kiểm định", "cải tạo")
-SUBTYPE_TERMS = ("xe dien", "xe tai", "xe khach", "xe buyt", "chuyen dung", "may keo", "xe dap")
+SUBTYPE_TERMS = ("xe dien", "xe tai", "xe khach", "xe buyt", "may keo")
 
 def _family(action: str, query: str, *, has_actor: bool) -> tuple[str, str]:
     folded = action.casefold()
@@ -49,8 +49,10 @@ def build_legal_answer_plan(query: str, *, query_date: str | None = None, assist
     # in the raw request. The optional assistant may supply the same canonical
     # slot when rules could not recognise a user-provided vehicle alias.
     effective_vehicle_type = assisted_vehicle_type or extract_situation(query).vehicle_type
-    if parsed.query_type in {QUERY_EXACT_CITATION, QUERY_VALIDITY}:
+    if parsed.query_type == QUERY_EXACT_CITATION:
         return LegalAnswerPlan("bypass", reason_codes=("exact_or_validity_bypass",))
+    if parsed.query_type == QUERY_VALIDITY:
+        return LegalAnswerPlan("refuse", reason_codes=("validity_metadata_required",))
     if len(parsed.issues) > MAX_ISSUES:
         return LegalAnswerPlan("clarify", reason_codes=("issue_cap_exceeded",))
     issues = tuple(
@@ -75,8 +77,8 @@ def build_legal_answer_plan(query: str, *, query_date: str | None = None, assist
     # helmet/passenger pair falls through to one generic direct retrieval.
     if "branch_common_vehicle" in modes and modes <= {"branch_common_vehicle", "direct"}:
         vehicle_cases = (
-            ((f"vehicle_{effective_vehicle_type}", CAR_LABEL if effective_vehicle_type == "car" else MOTORCYCLE_LABEL, effective_vehicle_type),)
-            if effective_vehicle_type in {"car", "motorcycle"}
+            ((f"vehicle_{effective_vehicle_type}", {"car": CAR_LABEL, "motorcycle": MOTORCYCLE_LABEL, "bicycle": "Đối với xe đạp", "specialized": "Đối với xe chuyên dùng"}[effective_vehicle_type], effective_vehicle_type),)
+            if effective_vehicle_type in {"car", "motorcycle", "bicycle", "specialized"}
             else (("vehicle_car", CAR_LABEL, "car"), ("vehicle_motorcycle", MOTORCYCLE_LABEL, "motorcycle"))
         )
 

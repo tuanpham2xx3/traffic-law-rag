@@ -13,12 +13,17 @@ from traffic_rag.runtime.retriever import (
     RuntimeRetriever,
     RuntimeRetrieverConfig,
     config_from_env,
+    infer_vehicle_type,
 )
 
 
 def test_config_defaults_to_safe_router_when_flag_absent():
     config = config_from_env({})
     assert config.variant == DEFAULT_RETRIEVER_VARIANT == RETRIEVER_BM25_SAFE_ROUTER
+
+
+def test_infer_vehicle_type_accepts_short_specialized_vehicle_wording():
+    assert infer_vehicle_type("nguoi dieu khien xe chuyen dung vuot den do") == "specialized"
 
 
 def test_config_accepts_routed_intent_feature_flag():

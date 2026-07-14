@@ -56,8 +56,9 @@ from traffic_rag.query_understanding.rf15_audit import (
 )
 from traffic_rag.query_understanding.rf15_multi_planner import build_legal_answer_plan
 from traffic_rag.query_understanding.rf15_schema import LeafProvenance
-from traffic_rag.query_understanding.legal_evidence_profiles import profile_intent_for_action
+from traffic_rag.query_understanding.legal_evidence_profiles import profile_by_id, profile_intent_for_action
 from traffic_rag.query_understanding.rf15_leaf_policy import resolve_leaf_policy
+from traffic_rag.query_understanding.rf15_scope_policy import classify_legal_scope
 from traffic_rag.query_understanding.rf15_leaf_verifier import verify_leaf_action_evidence
 from traffic_rag.query_understanding.rf15_slot_assistant import (
     RF15SlotAssistant,
@@ -73,6 +74,28 @@ RUNTIME_SCHEMA_VERSION = "traffic-rag-runtime-answer-schema-v1"
 CONTEXT_POLICY_VERSION = "server_built_recent_messages_v1"
 MAX_PROMPT_CHUNKS = 10
 MAX_PROMPT_CHARS_PER_CHUNK = 1400
+
+
+def _rf15_required_slots_for_trace(*, plan: Any, multi_plan: Any) -> list[str]:
+    """Expose deterministic clarification slots in the glass-box trace only."""
+    slots = {
+        str(slot)
+        for issue in getattr(multi_plan, "issues", ())
+        for slot in getattr(issue, "blocking_slots", ())
+        if str(slot)
+    }
+    reason_codes = set(getattr(plan, "reason_codes", ()) or ())
+    if "speed_excess_missing" in reason_codes:
+        slots.add("speed_excess_kmh")
+    if "vehicle_type_missing" in reason_codes:
+        slots.add("vehicle_type")
+    if "alcohol_value_missing" in reason_codes:
+        slots.add("alcohol_value")
+    if "alcohol_unit_missing" in reason_codes:
+        slots.add("alcohol_unit")
+    if "legal_document_missing" in reason_codes:
+        slots.add("document_identifier")
+    return sorted(slots)
 TEMPORAL_QUERY_HINTS = (
     "hieu luc",
     "hiệu lực",
@@ -325,7 +348,7 @@ class ProductionRuntime:
                 slot_trace.append({"stage": "action_fusion_decision", "status": "passed", "decision": "append_accepted_action_hints", "reason_codes": ["llm_action_source_grounded"], "output": {"action_count": len(accepted_action_hints), "query_sha256": sha256_text(query)}})
             multi_plan = build_legal_answer_plan(query, assisted_vehicle_type=effective_situation.vehicle_type)
             rf15_plan = plan_situation(query, max_scenarios=rf15_flags.max_scenarios, situation_override=effective_situation)
-            slot_trace.append({"stage": "situation_plan", "status": "passed", "decision": rf15_plan.action, "reason_codes": list(rf15_plan.reason_codes), "output": {"vehicle_type": effective_situation.vehicle_type, "scenario_count": len(rf15_plan.scenarios)}})
+            slot_trace.append({"stage": "situation_plan", "status": "passed", "decision": rf15_plan.action, "reason_codes": list(rf15_plan.reason_codes), "output": {"vehicle_type": effective_situation.vehicle_type, "scenario_count": len(rf15_plan.scenarios), "required_slots": _rf15_required_slots_for_trace(plan=rf15_plan, multi_plan=multi_plan)}})
             if effective_situation.vehicle_type != rule_situation.vehicle_type and effective_situation.vehicle_type in {"car", "motorcycle"}:
                 vehicle_query_term = "o to" if effective_situation.vehicle_type == "car" else "xe may"
                 query = f"{vehicle_query_term} {query}"
@@ -342,6 +365,39 @@ class ProductionRuntime:
                 meta[section] = details
                 result["meta"] = meta
                 return result
+
+            scope_decision = classify_legal_scope(
+                query=query,
+                violation_type=effective_situation.violation_type,
+                issue_count=len(multi_plan.issues),
+                bypass=rf15_exact_bypass,
+                plan_action=rf15_plan.action,
+            )
+            slot_trace.append({
+                "stage": "scope_policy",
+                "status": "passed",
+                "decision": scope_decision.disposition or "continue",
+                "reason_codes": [scope_decision.reason_code],
+                "output": {"scope_classification": scope_decision.classification},
+            })
+            if scope_decision.disposition == "unsupported_scope":
+                return with_slot_trace(AnswerResult({
+                    "ok": True,
+                    "request_id": request_id,
+                    "status": "completed",
+                    "answer": "TrÆ°á»ng há»£p nÃ y hiá»‡n chÆ°a cÃ³ pháº¡m vi phÃ¡p lÃ½ Ä‘Ã£ Ä‘Æ°á»£c rÃ  soÃ¡t Ä‘á»ƒ káº¿t luáº­n riÃªng.",
+                    "citations": [],
+                    "retriever_variant": self.config.rollback_retriever,
+                    "source_verdict": "unsupported_scope",
+                    "safe_trace_id": sha256_text(f"{request_id}:rf15:{scope_decision.reason_code}")[:24],
+                    "meta": {"cache_hit": False, "rf15": {
+                        "plan_decision": "scope_firewall",
+                        "vague_query_blocked": True,
+                        "branch_count": 0,
+                        "scope_classification": scope_decision.classification,
+                        "reason_codes": [scope_decision.reason_code],
+                    }},
+                }))
 
             if rf15_plan.action == "refuse_insufficient_source":
                 return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_validity_metadata_required", failure_stage="source_verification", route_decision={"rf15": "refuse_insufficient_source"}))
@@ -371,6 +427,12 @@ class ProductionRuntime:
                     vehicle_type=effective_situation.vehicle_type,
                     query=query,
                 )
+                # Direct single-action plans do not create an AnswerCase, so
+                # their PlannedIssue deliberately has no profile ID.  The leaf
+                # policy remains authoritative: carry its reviewed profile
+                # into focused execution instead of falling through to generic
+                # retrieval merely because the planner mode was "direct".
+                single_profile_id = single_policy.evidence_profile_id
                 if single_policy.disposition == "clarify":
                     return with_slot_trace(AnswerResult({
                         "ok": True, "request_id": request_id, "status": "needs_clarification",
@@ -393,8 +455,8 @@ class ProductionRuntime:
                 # contract as a multi-issue leaf.  Otherwise the raw user
                 # wording can retrieve a generic traffic chunk and leave the
                 # provider without an admissible citation.
-                if single_policy.disposition == "answer" and single_issue.retrieval_query and single_issue.evidence_profile_id:
-                    slot_trace.append({"stage": "single_leaf_execution", "status": "passed", "decision": "focused_profile_query", "reason_codes": [], "output": {"evidence_profile_id": single_issue.evidence_profile_id, "query_sha256": sha256_text(single_issue.retrieval_query)}})
+                if single_policy.disposition == "answer" and single_issue.retrieval_query and single_profile_id:
+                    slot_trace.append({"stage": "single_leaf_execution", "status": "passed", "decision": "focused_profile_query", "reason_codes": [], "output": {"evidence_profile_id": single_profile_id, "query_sha256": sha256_text(single_issue.retrieval_query)}})
                     leaf = self.answer({
                         "request_id": f"{request_id}:single:{single_issue.issue_id}",
                         "query": single_issue.retrieval_query,
@@ -406,11 +468,62 @@ class ProductionRuntime:
                             "issue_id": single_issue.issue_id,
                             "required_action": single_issue.action,
                             "profile_intent": single_issue.profile_intent,
-                            "evidence_profile_id": single_issue.evidence_profile_id,
+                            "evidence_profile_id": single_profile_id,
                         },
                     })
+                    citations = tuple(str(item) for item in leaf.get("citations") or [])
+                    leaf_contract_result = dict(((leaf.get("meta") or {}).get("rf15_leaf") or {}))
+                    action_evidence_verdict = str(leaf_contract_result.get("action_evidence_verdict") or "not_evaluated")
+                    verified = bool(leaf.get("ok")) and bool(citations) and str(leaf.get("source_verdict") or "") not in {"", "not_required", "clarification_required"} and action_evidence_verdict in {"passed", "not_required"}
+                    retrieval_filters = dict((((leaf.get("meta") or {}).get("safe_retrieval_diagnostics") or {}).get("filters") or {}))
+                    applied_profile_id = str(retrieval_filters.get("evidence_profile_id") or "")
+                    contract_profile_id = str(leaf_contract_result.get("evidence_profile_id") or "")
+                    failure_subclass = str(((leaf.get("error") or {}).get("subclass") or "")) or None
+                    enforced_profile_id = single_profile_id if (
+                        single_profile_id
+                        and single_profile_id == contract_profile_id
+                        and action_evidence_verdict == "passed"
+                    ) else (single_profile_id if single_profile_id == applied_profile_id else None)
+                    provenance = LeafProvenance(
+                        f"vehicle_{effective_situation.vehicle_type}",
+                        single_issue.issue_id,
+                        sha256_text(str(single_issue.retrieval_query or "")),
+                        str(leaf.get("safe_trace_id") or ""),
+                        citations,
+                        str(leaf.get("source_verdict") or ""),
+                        verified,
+                        enforced_profile_id,
+                        single_issue.action,
+                        action_evidence_verdict,
+                        failure_subclass,
+                        single_issue.disposition,
+                    )
+                    audit = audit_leaf_provenance((provenance,))
+                    if not audit["passed"]:
+                        # Retain only safe counters for a rejected inner leaf.
+                        # The outer refusal must not conceal whether retrieval,
+                        # citation selection, or action verification failed.
+                        slot_trace.append({"stage": "single_leaf_provenance", "status": "failed", "decision": "reject_unverified_leaf", "reason_codes": list(audit.get("issues") or []), "output": {"evidence_profile_id": single_profile_id, "leaf_source_verdict": str(leaf.get("source_verdict") or ""), "leaf_citation_count": len(citations), "action_evidence_verdict": action_evidence_verdict, "failure_subclass": failure_subclass, "leaf_provider_attempts": ((leaf.get("meta") or {}).get("gemini") or {}).get("provider_attempts")}})
+                        return with_slot_trace(
+                            self._refusal(
+                                request_id,
+                                "source_verification_failed",
+                                subclass="rf15_single_leaf_provenance_failed",
+                                failure_stage="source_verification",
+                                route_decision={"rf15": "single_leaf_focused"},
+                            )
+                        )
                     leaf_meta = dict(leaf.get("meta") or {})
-                    leaf_meta["rf15"] = {**dict(leaf_meta.get("rf15") or {}), "plan_decision": "single_leaf_focused", "evidence_profile_id": single_issue.evidence_profile_id}
+                    leaf_meta["rf15"] = {
+                        **dict(leaf_meta.get("rf15") or {}),
+                        "plan_decision": "single_leaf_focused",
+                        "evidence_profile_id": single_profile_id,
+                        "case_count": 1,
+                        "issue_count": 1,
+                        "partial": False,
+                        "leaf_provenance": [provenance.__dict__],
+                        "leaf_audit": audit,
+                    }
                     leaf["meta"] = leaf_meta
                     return with_slot_trace(AnswerResult(leaf))
             if len(multi_plan.issues) > 1 and multi_plan.decision == "clarify":
@@ -683,6 +796,17 @@ class ProductionRuntime:
         retrieval = selected_runtime_retriever.retrieve(query, request_id=request_id)
         allowed_citations = tuple(str(item) for item in (retrieval.get("retrieved_chunk_ids") or [])[:10])
         evidence_chunks = self._context_chunks(retrieval, allowed_citations, retriever=selected_runtime_retriever)
+        # A reviewed RF15 leaf is a closed evidence contract.  Do not show the
+        # generator adjacent traffic chunks merely because they were ranked in
+        # the same BM25 search: it may answer a sibling offence and then fail
+        # the leaf-isolation verifier.  The profile target must already be in
+        # retrieval; otherwise the ordinary evidence gate fails closed.
+        if rf15_leaf_contract:
+            profile = profile_by_id(str(rf15_leaf_contract.get("evidence_profile_id") or "") or None)
+            if profile is not None:
+                target_ids = set(profile.target_chunk_ids)
+                allowed_citations = tuple(item for item in allowed_citations if item in target_ids)
+                evidence_chunks = [item for item in evidence_chunks if str(item.get("chunk_id") or "") in target_ids]
         evidence_gate = evaluate_evidence_gate(retrieval, evidence_chunks)
         if not evidence_gate.passed and needs_evidence_gate(retrieval):
             fallback_query = expanded_query_for_gate(query, retrieval)

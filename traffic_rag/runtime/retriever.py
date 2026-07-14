@@ -413,7 +413,11 @@ def infer_traffic_light_intent(query: str) -> bool:
 
 def infer_vehicle_type(query: str) -> str | None:
     folded = normalize(query)
-    if any(term in folded for term in ("xe may chuyen dung", "may chuyen dung")):
+    # RF15 uses the reviewed "specialized" axis for both the statutory
+    # "xe máy chuyên dùng" wording and the shorter user wording "xe chuyên
+    # dùng".  Treating the latter as unknown loses the profile target and can
+    # let a car/motorcycle traffic-light chunk outrank the reviewed source.
+    if any(term in folded for term in ("xe may chuyen dung", "may chuyen dung", "xe chuyen dung")):
         return "specialized"
     if any(term in folded for term in ("xe dap", "tho so")):
         return "bicycle"

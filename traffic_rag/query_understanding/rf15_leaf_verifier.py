@@ -12,7 +12,11 @@ ACTION_ANCHORS: dict[str, tuple[str, ...]] = {
     "traffic_light_violation": ("den do", "tin hieu giao thong", "khong chap hanh hieu lenh"),
     "over_passenger_limit": ("cho qua so nguoi", "cho qua", "qua so nguoi", "cho theo tu 03 nguoi", "tu 03 nguoi tro len"),
     "helmet_violation": ("mu bao hiem", "khong doi mu"),
-    "missing_turn_signal_penalty": ("xi nhan", "tin hieu bao re", "bao hieu"),
+    # "báo hiệu" alone occurs in the reviewed wrong-lane provision (for
+    # example, "không có tín hiệu báo trước").  It is not enough to prove a
+    # separate turn-signal offence and previously caused a valid wrong-lane
+    # leaf to reject itself as cross-action evidence.
+    "missing_turn_signal_penalty": ("xi nhan", "tin hieu bao re", "khong co tin hieu bao re"),
     "no_driver_license": ("giay phep lai xe", "gplx", "bang lai"),
     "speeding": ("toc do", "vuot toc", "qua toc"),
     "alcohol_violation": ("nong do con", "ruou", "bia"),

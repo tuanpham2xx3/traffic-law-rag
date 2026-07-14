@@ -22,6 +22,16 @@ RED_LIGHT_TERMS = (
 FOREIGN_JURISDICTION_TERMS = ("nuoc khac", "nuoc ngoai", "quoc gia khac", "tai my", "tai trung quoc")
 
 
+def _unreviewed_subtype(query: str, folded: str) -> bool:
+    """Recognise a vehicle subtype without confusing ``xe tại đường`` with truck."""
+    raw = query.casefold()
+    if any(term in raw for term in ("xe máy điện", "xe đạp điện", "xe điện", "xe tải", "xe khách", "xe buýt", "máy kéo")):
+        return True
+    if any(term in folded for term in ("xe may dien", "xe dap dien", "xe dien", "xe khach", "xe buyt", "may keo")):
+        return True
+    return re.search(r"\bxe\s+tai\s+(?=(?:vuot|cho|di|dang|bi|khong)\b)", folded) is not None
+
+
 def _bare_legal_reference(text: str) -> bool:
     """A clause/article without a document cannot be safely location-locked."""
     has_location = re.search(r"\bdieu\s+\d+", text) is not None
@@ -36,19 +46,28 @@ def _number_after(text: str, markers: tuple[str, ...]) -> float | None:
     return None
 
 
+def _speed_excess(text: str) -> float | None:
+    """Extract an explicitly stated excess, including ``vượt đúng 20 km/h``."""
+    match = re.search(r"\bvuot\s+(?:dung\s+)?(\d+(?:[,.]\d+)?)\s*km\s*/?\s*h\b", text)
+    if match:
+        return float(match.group(1).replace(",", "."))
+    return _number_after(text, (r"vuot(?:\s+qua)?(?:\s+toc do)?", r"qua toc do"))
+
+
 def _over_passenger_limit(text: str) -> bool:
     """Recognise numeric and written passenger counts without treating any count as a sanction."""
     return re.search(r"\bcho\s+(?:xe\s+may\s+)?(?:tu\s+)?(?:[3-9]|ba|bon|nam|sau|bay|tam|chin)\b", text) is not None or "cho qua so nguoi" in text
 
 def extract_situation(query: str) -> TrafficSituation:
     folded = strip_vietnamese_accents(query)
-    violation = "speeding" if any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "alcohol" if any(x in folded for x in ("nong do con", "ruou", "bia", "con bi phat")) else "red_light" if any(x in folded for x in RED_LIGHT_TERMS) else "vehicle_law" if (_over_passenger_limit(folded) or any(x in folded for x in VEHICLE_LAW_TERMS)) else None
+    stated_excess = _speed_excess(folded)
+    violation = "speeding" if stated_excess is not None or any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "alcohol" if any(x in folded for x in ("nong do con", "ruou", "bia", "con bi phat")) else "red_light" if any(x in folded for x in RED_LIGHT_TERMS) else "vehicle_law" if (_over_passenger_limit(folded) or any(x in folded for x in VEHICLE_LAW_TERMS)) else None
     # Do not silently collapse e-bikes/e-motorbikes, buses or trucks into the
     # reviewed car/motorcycle branch axis; their legal treatment can differ.
-    vehicle = "unsupported" if any(x in folded for x in UNREVIEWED_SUBTYPE_TERMS) else "specialized" if "xe chuyen dung" in folded else "bicycle" if "xe dap" in folded else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else None
+    vehicle = "unsupported" if _unreviewed_subtype(query, folded) else "specialized" if "xe chuyen dung" in folded else "bicycle" if "xe dap" in folded else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else None
     actual = _number_after(folded, (r"chay",)) if violation == "speeding" else None
     limit = _number_after(folded, (r"gioi han", r"toc do cho phep")) if violation == "speeding" else None
-    excess = _number_after(folded, (r"vuot(?:\s+qua)?(?:\s+toc do)?", r"qua toc do")) if violation == "speeding" else None
+    excess = stated_excess if violation == "speeding" else None
     conflicts: list[str] = []
     if actual is not None and limit is not None:
         derived = actual - limit
@@ -115,16 +134,26 @@ def plan_situation(query: str, *, max_scenarios: int = 2, situation_override: Tr
         return SituationPlan("unsupported_scope", situation, ("foreign_jurisdiction_unsupported",))
     if _bare_legal_reference(folded):
         return SituationPlan("ask_clarification", situation, ("legal_document_missing",), clarification_question="Bạn vui lòng cho biết tên hoặc số hiệu văn bản (ví dụ Nghị định/Thông tư) cần tra.")
-    if any(term in folded for term in ("truoc nam", "sau nam", "nam 20", "chuyen tiep", "thay the", "bai bo", "tu nam nao", "tu khi nao", "ap dung tu")):
+    if any(term in folded for term in ("truoc nam", "sau nam", "nam 20", "truoc day", "thoi diem truoc day", "chuyen tiep", "thay the", "bai bo", "tu nam nao", "tu khi nao", "ap dung tu")):
         return SituationPlan("refuse_insufficient_source", situation, ("date_or_transition_requires_validity_evidence",))
     if situation.vehicle_type == "unsupported":
         return SituationPlan("unsupported_scope", situation, ("unreviewed_vehicle_subtype",))
     if not situation.violation_type: return SituationPlan("proceed_with_caveat", situation, ("unsupported_intent",))
     if situation.conflicting_slots: return SituationPlan("ask_clarification", situation, situation.conflicting_slots, clarification_question="Ban vui long kiem tra lai thong so toc do.")
-    if situation.violation_type == "alcohol" and situation.alcohol_value is None:
-        return SituationPlan("ask_clarification", situation, ("alcohol_value_missing",), clarification_question="Bạn có thể cho biết nồng độ cồn đo được bao nhiêu và theo đơn vị nào không?")
-    if situation.violation_type == "alcohol" and situation.alcohol_value is not None and not situation.alcohol_unit:
-        return SituationPlan("ask_clarification", situation, ("alcohol_unit_missing",), clarification_question="Ban dang noi mg/L khi tho hay mg/100mL mau?")
+    if situation.violation_type == "alcohol" and (
+        situation.vehicle_type is None or situation.alcohol_value is None or not situation.alcohol_unit
+    ):
+        missing: list[str] = []
+        if situation.vehicle_type is None:
+            missing.append("vehicle_type_missing")
+        if situation.alcohol_value is None:
+            missing.append("alcohol_value_missing")
+        if not situation.alcohol_unit:
+            missing.append("alcohol_unit_missing")
+        return SituationPlan(
+            "ask_clarification", situation, tuple(missing),
+            clarification_question="Bạn điều khiển ô tô hay xe máy? Vui lòng cho biết nồng độ cồn đo được và đơn vị đo (mg/L khí thở hoặc mg/100mL máu).",
+        )
     if situation.violation_type == "speeding" and situation.speed_excess_kmh is None:
         return SituationPlan("ask_clarification", situation, ("speed_excess_missing",), clarification_question="Ban vuot qua toc do cho phep bao nhieu km/h?")
     if situation.vehicle_type is None and situation.violation_type in {"speeding", "red_light", "alcohol", "vehicle_law"}:

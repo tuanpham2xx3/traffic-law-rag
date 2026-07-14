@@ -10,6 +10,13 @@ def test_speeding_without_vehicle_branches_deterministically() -> None:
     assert all("12 km/h" in item.retrieval_query for item in plan.scenarios)
 
 
+def test_explicit_vuot_dung_kmh_is_a_speed_excess_not_generic_legal_text() -> None:
+    plan = plan_situation("Tôi đi xe máy vượt đúng 20 km/h thì xử lý thế nào?")
+    assert plan.action == "proceed_with_caveat"
+    assert plan.situation.vehicle_type == "motorcycle"
+    assert plan.situation.speed_excess_kmh == 20
+
+
 def test_red_light_without_vehicle_branches_into_labeled_vehicle_cases() -> None:
     plan = plan_situation("vuot den do bi phat sao")
     assert plan.action == "branch_scenarios"
@@ -35,10 +42,17 @@ def test_electric_and_heavy_vehicle_terms_never_use_car_motorcycle_branch() -> N
         assert "unreviewed_vehicle_subtype" in plan.reason_codes
 
 
-def test_alcohol_with_proven_unit_branches_common_vehicle_types() -> None:
+def test_lai_xe_tai_duong_does_not_false_positive_as_xe_tai() -> None:
+    plan = plan_situation("Tôi điều khiển ô tô mà không có giấy phép lái xe tại đường một chiều")
+    assert plan.situation.vehicle_type == "car"
+
+
+def test_alcohol_requires_vehicle_value_and_unit_in_one_clarification() -> None:
     plan = plan_situation("0.3 mg/l con bi phat sao")
-    assert plan.action == "branch_scenarios"
-    assert [item.scenario_id for item in plan.scenarios] == ["alcohol_car_0.3_breath_mg_l", "alcohol_motorcycle_0.3_breath_mg_l"]
+    assert plan.action == "ask_clarification"
+    assert set(plan.reason_codes) == {"vehicle_type_missing"}
+    plan = plan_situation("toi lai o to 0.3 mg/l con bi phat sao")
+    assert plan.action == "proceed_with_caveat"
 
 
 def test_rf15_router_never_delegates_blocking_raw_query() -> None:
