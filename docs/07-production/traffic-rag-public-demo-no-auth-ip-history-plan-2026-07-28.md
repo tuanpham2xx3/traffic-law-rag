@@ -6,9 +6,31 @@ Nhánh thực hiện: `demo/no-auth-ip-history`
 
 Điểm tách nhánh: `main@79da83d`
 
-Trạng thái: `ready_for_implementation`
+Trạng thái: `implementation_complete_external_activation_blocked`
 
-Phạm vi tài liệu: thiết kế và checklist triển khai; chưa thay đổi hành vi FE/BE
+Phạm vi tài liệu: thiết kế, implementation checklist và hồ sơ kích hoạt demo
+
+## 0. Cập nhật thực thi 2026-07-29
+
+Đã hoàn thành trong code và runtime cô lập:
+
+- M0–M6: branch/worktree riêng, config fail-closed, anonymous identity, SQLite
+  mã hóa, API không login, FE demo, quota/concurrency guard và WSL runbook.
+- Runtime WSL đã có venv Python 3.12, Supervisor, corpus release đã verify hash,
+  named Tunnel credential riêng và ba secret nội bộ độc lập.
+- Vercel project `traffic-rag-public-demo` đã được tạo và cấu hình các biến công
+  khai không nhạy cảm; chưa deploy production khi Turnstile chưa tồn tại.
+- Production backend regression: `338 passed`.
+- Frontend: lint sạch, `118 passed`, production build pass, route E2E `5 passed`,
+  demo E2E `2 passed`.
+- Graphify đã cập nhật: 13.507 node, 26.557 edge.
+
+Activation ngoài repository đang bị chặn có chủ đích bởi tám giá trị/account
+control chưa có: Gemini key riêng, Turnstile secret/site key, bốn thông số
+Cloudflare Access và Telegram bot/chat. Không public DNS, không deploy Vercel và
+không public ops trước khi các control này được cấu hình và smoke đầy đủ.
+
+Hồ sơ chi tiết: `traffic-rag-public-demo-release-record-2026-07-29.md`.
 
 ## 1. Kết luận triển khai
 
