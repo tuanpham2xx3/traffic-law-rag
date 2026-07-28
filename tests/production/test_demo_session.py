@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
+import time
 from urllib.parse import parse_qs
 
 import httpx
@@ -21,6 +22,7 @@ from traffic_rag.runtime.gemini import (
     GeminiRuntimeConfig,
     MockGeminiProvider,
 )
+from traffic_rag.security import ContentCipher
 from traffic_rag.storage.sqlite import SQLiteStore, StorageError
 
 
@@ -120,6 +122,7 @@ def _client(
         session_secret=SESSION_SECRET,
         demo_identity_secret=IDENTITY_SECRET,
         turnstile=turnstile or _turnstile(),
+        content_cipher=ContentCipher(key=b"k" * 32, key_version=1),
     )
     return (
         TestClient(
@@ -141,6 +144,33 @@ def _session(client: TestClient, *, token: str = "valid-token"):
         },
         json={"turnstile_token": token, "action": "chat_session"},
     )
+
+
+def _demo_headers(*, csrf: str | None = None, ip: str = "203.0.113.9") -> dict[str, str]:
+    headers = {
+        "host": API_HOST,
+        "origin": f"https://{PUBLIC_HOST}",
+        "cf-connecting-ip": ip,
+    }
+    if csrf is not None:
+        headers["x-csrf-token"] = csrf
+    return headers
+
+
+def _wait_completed(client: TestClient, request_id: str, *, ip: str = "203.0.113.9") -> dict:
+    deadline = time.time() + 3
+    result: dict = {}
+    while time.time() < deadline:
+        response = client.get(
+            f"/v1/requests/{request_id}",
+            headers={"host": API_HOST, "cf-connecting-ip": ip},
+        )
+        assert response.status_code == 200
+        result = response.json()
+        if result.get("status") in {"completed", "failed", "refused", "rejected"}:
+            return result
+        time.sleep(0.01)
+    raise AssertionError(f"request did not complete: {result}")
 
 
 def test_demo_session_binds_hashed_identity_and_omits_remoteip(tmp_path: Path) -> None:
@@ -237,3 +267,182 @@ def test_quota_storage_failure_fails_closed_before_siteverify(tmp_path: Path) ->
     assert response.status_code == 503
     assert response.headers["retry-after"] == "5"
     assert calls == []
+
+
+def test_demo_ask_and_encrypted_history_work_without_authorization(tmp_path: Path) -> None:
+    client, _store = _client(tmp_path)
+    with client:
+        session = _session(client)
+        csrf = session.json()["csrf_token"]
+        asked = client.post(
+            "/v1/ask",
+            headers=_demo_headers(csrf=csrf),
+            json={"idempotency_key": "demo-ask-1", "message": "xin chào"},
+        )
+        assert asked.status_code == 202
+        completed = _wait_completed(client, asked.json()["request_id"])
+        conversations = client.get(
+            "/v1/conversations",
+            headers={"host": API_HOST, "cf-connecting-ip": "203.0.113.9"},
+        )
+        messages = client.get(
+            f"/v1/conversations/{asked.json()['conversation_id']}/messages",
+            headers={"host": API_HOST, "cf-connecting-ip": "203.0.113.9"},
+        )
+
+    assert completed["status"] == "completed"
+    assert conversations.status_code == 200
+    assert conversations.json()["conversations"][0]["title"] == "xin chào"
+    assert messages.status_code == 200
+    message_rows = messages.json()["messages"]
+    assert [row["role"] for row in message_rows] == ["user", "assistant"]
+    assert message_rows[0]["content"] == "xin chào"
+    assert message_rows[1]["content"]
+    database_bytes = (tmp_path / "demo-history.sqlite3").read_bytes()
+    assert "xin chào".encode("utf-8") not in database_bytes
+    assert message_rows[1]["content"].encode("utf-8") not in database_bytes
+
+
+def test_demo_ask_requires_csrf_and_session_identity_binding(tmp_path: Path) -> None:
+    client, _store = _client(tmp_path)
+    with client:
+        session = _session(client)
+        csrf = session.json()["csrf_token"]
+        missing_csrf = client.post(
+            "/v1/ask",
+            headers=_demo_headers(),
+            json={"idempotency_key": "missing-csrf", "message": "hello"},
+        )
+        changed_ip = client.post(
+            "/v1/ask",
+            headers=_demo_headers(csrf=csrf, ip="198.51.100.7"),
+            json={"idempotency_key": "changed-ip", "message": "hello"},
+        )
+
+    assert missing_csrf.status_code == 403
+    assert changed_ip.status_code == 401
+
+
+def test_demo_owner_rate_limit_has_retry_after(tmp_path: Path) -> None:
+    config = _config(
+        tmp_path,
+        demo_owner_rpm=1,
+        demo_network_rpm=3,
+        per_project_rpm=10,
+        global_rpm=20,
+    )
+    client, _store = _client(tmp_path, config=config)
+    with client:
+        csrf = _session(client).json()["csrf_token"]
+        first = client.post(
+            "/v1/ask",
+            headers=_demo_headers(csrf=csrf),
+            json={"idempotency_key": "rate-1", "message": "first"},
+        )
+        second = client.post(
+            "/v1/ask",
+            headers=_demo_headers(csrf=csrf),
+            json={"idempotency_key": "rate-2", "message": "second"},
+        )
+
+    assert first.status_code == 202
+    assert second.status_code == 429
+    assert int(second.headers["retry-after"]) > 0
+
+
+def test_demo_clear_all_revokes_session_and_device_identity(tmp_path: Path) -> None:
+    client, store = _client(tmp_path)
+    with client:
+        csrf = _session(client).json()["csrf_token"]
+        asked = client.post(
+            "/v1/ask",
+            headers=_demo_headers(csrf=csrf),
+            json={"idempotency_key": "clear-1", "message": "private"},
+        )
+        assert asked.status_code == 202
+        _wait_completed(client, asked.json()["request_id"])
+        session_cookie = client.cookies.get("__Host-traffic_rag_session")
+        cleared = client.delete(
+            "/v1/conversations",
+            headers=_demo_headers(csrf=csrf),
+        )
+        listed = client.get(
+            "/v1/conversations",
+            headers={"host": API_HOST, "cf-connecting-ip": "203.0.113.9"},
+        )
+
+    assert cleared.status_code == 204
+    assert listed.status_code == 401
+    assert "__Host-traffic_rag_session" not in client.cookies
+    assert "__Host-traffic_rag_demo_device" not in client.cookies
+    session_hash = SessionSigner(SESSION_SECRET).verify(session_cookie)
+    assert store.get_session(session_hash)["revoked_at"] is not None
+
+
+def test_demo_history_mutation_requires_csrf_and_reads_are_limited(tmp_path: Path) -> None:
+    config = _config(
+        tmp_path,
+        demo_history_read_rpm=1,
+        demo_network_history_read_rpm=2,
+    )
+    client, _store = _client(tmp_path, config=config)
+    with client:
+        csrf = _session(client).json()["csrf_token"]
+        asked = client.post(
+            "/v1/ask",
+            headers=_demo_headers(csrf=csrf),
+            json={"idempotency_key": "history-guard", "message": "xin chào"},
+        )
+        assert asked.status_code == 202
+        first_list = client.get(
+            "/v1/conversations",
+            headers={"host": API_HOST, "cf-connecting-ip": "203.0.113.9"},
+        )
+        second_list = client.get(
+            "/v1/conversations",
+            headers={"host": API_HOST, "cf-connecting-ip": "203.0.113.9"},
+        )
+        missing_csrf = client.patch(
+            f"/v1/conversations/{asked.json()['conversation_id']}",
+            headers=_demo_headers(),
+            json={"title": "renamed"},
+        )
+
+    assert first_list.status_code == 200
+    assert second_list.status_code == 429
+    assert int(second_list.headers["retry-after"]) > 0
+    assert missing_csrf.status_code == 403
+
+
+def test_demo_sse_network_and_global_concurrency_fail_closed(tmp_path: Path) -> None:
+    config = _config(
+        tmp_path,
+        demo_network_sse_concurrency=1,
+        global_sse_concurrency=2,
+    )
+    client, store = _client(tmp_path, config=config)
+    with client:
+        csrf = _session(client).json()["csrf_token"]
+        asked = client.post(
+            "/v1/ask",
+            headers=_demo_headers(csrf=csrf),
+            json={"idempotency_key": "sse-guard", "message": "xin chào"},
+        )
+        assert asked.status_code == 202
+        session_cookie = client.cookies.get("__Host-traffic_rag_session")
+        session_hash = SessionSigner(SESSION_SECRET).verify(session_cookie)
+        abuse_key = str(store.get_session(session_hash)["abuse_key"])
+        client.app.state.production.sse_network_connections[abuse_key] = 1
+        network_limited = client.get(
+            f"/v1/requests/{asked.json()['request_id']}/events",
+            headers={"host": API_HOST, "cf-connecting-ip": "203.0.113.9"},
+        )
+        client.app.state.production.sse_network_connections.clear()
+        client.app.state.production.sse_global_connections = 2
+        global_limited = client.get(
+            f"/v1/requests/{asked.json()['request_id']}/events",
+            headers={"host": API_HOST, "cf-connecting-ip": "203.0.113.9"},
+        )
+
+    assert network_limited.status_code == 429
+    assert global_limited.status_code == 429

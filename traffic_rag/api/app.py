@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import hmac
 import json
 import os
 import sys
@@ -79,7 +80,8 @@ from traffic_rag.repositories.analytics import (
     FeedbackInput,
     InteractionUsage,
 )
-from traffic_rag.repositories.chat_history import ChatHistoryRepository, FirstMessage
+from traffic_rag.repositories.chat_history import ChatHistoryRepository, ChatHistoryStore, FirstMessage
+from traffic_rag.repositories.demo_chat_history import DemoChatHistoryRepository
 from traffic_rag.repositories.clarification import ClarificationRecord, ClarificationRepository
 from traffic_rag.runtime.conversation_memory import (
     COMPACTOR_VERSION,
@@ -543,7 +545,7 @@ def _memory_identity(runtime: ProductionRuntime | None) -> MemoryIdentity:
 
 async def _server_owned_recent_context(
     *,
-    chat_history: ChatHistoryRepository,
+    chat_history: ChatHistoryStore,
     memory_repository: ConversationMemoryRepository | None,
     content_cipher: ContentCipher,
     user_id: str,
@@ -638,7 +640,7 @@ async def _server_owned_recent_context(
 
 async def _compact_conversation_memory(
     *,
-    chat_history: ChatHistoryRepository,
+    chat_history: ChatHistoryStore,
     memory_repository: ConversationMemoryRepository,
     content_cipher: ContentCipher,
     config: ProductionConfig,
@@ -723,7 +725,7 @@ async def _rebuild_conversation_memory(
     *,
     job: MemoryRebuildJob,
     lease_owner: str,
-    chat_history: ChatHistoryRepository,
+    chat_history: ChatHistoryStore,
     memory_repository: ConversationMemoryRepository,
     content_cipher: ContentCipher,
     runtime: ProductionRuntime | None,
@@ -787,7 +789,7 @@ async def _rebuild_conversation_memory(
 
 async def _decrypted_history_rows(
     *,
-    chat_history: ChatHistoryRepository,
+    chat_history: ChatHistoryStore,
     content_cipher: ContentCipher,
     user_id: str,
     conversation_id: str,
@@ -837,7 +839,7 @@ class ProductionState:
         demo_identity: DemoIpIdentityResolver | None = None,
         alert_transport: AlertTransport | None = None,
         user_auth: SupabaseJWTVerifier | None = None,
-        chat_history: ChatHistoryRepository | None = None,
+        chat_history: ChatHistoryStore | None = None,
         clarification_repository: ClarificationRepository | None = None,
         memory_repository: ConversationMemoryRepository | None = None,
         analytics: AnalyticsRepository | None = None,
@@ -876,6 +878,8 @@ class ProductionState:
         self.memory_rebuild_lease_owner = f"memory-worker-{uuid.uuid4().hex[:16]}"
         self.api_usage_alert_monitor: UsageAlertMonitor | None = None
         self.sse_connections: dict[str, int] = {}
+        self.sse_network_connections: dict[str, int] = {}
+        self.sse_global_connections = 0
         self.overload_counters: dict[str, int] = {
             "allowed": 0,
             "queue_full": 0,
@@ -1467,7 +1471,7 @@ def create_app(
     session_secret: str | None = None,
     alert_transport: AlertTransport | None = None,
     user_auth: SupabaseJWTVerifier | None = None,
-    chat_history: ChatHistoryRepository | None = None,
+    chat_history: ChatHistoryStore | None = None,
     clarification_repository: ClarificationRepository | None = None,
     memory_repository: ConversationMemoryRepository | None = None,
     analytics: AnalyticsRepository | None = None,
@@ -1527,6 +1531,16 @@ def create_app(
             os.environ.get(config.chat_encryption_key_env, ""),
             key_version=config.chat_encryption_key_version,
         )
+    elif config.history_backend == HistoryBackend.SQLITE_DEMO:
+        content_cipher = content_cipher or ContentCipher.from_base64(
+            os.environ.get(config.chat_encryption_key_env, ""),
+            key_version=config.chat_encryption_key_version,
+        )
+        chat_history = chat_history or DemoChatHistoryRepository(
+            path=config.demo_history_path,
+            cipher=content_cipher,
+            ttl_seconds=config.demo_history_ttl_seconds,
+        )
     if config.is_demo:
         demo_identity = demo_identity or DemoIpIdentityResolver(
             secret=demo_identity_secret
@@ -1582,6 +1596,9 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         state.store.migrate()
+        if isinstance(state.chat_history, DemoChatHistoryRepository):
+            state.chat_history.migrate()
+            state.chat_history.purge_expired()
         await state.start_cleanup_loop()
         if state.runtime is None:
             state.runtime = create_runtime(config)
@@ -1681,6 +1698,34 @@ def create_app(
             raise _safe_http_error(401, "invalid session")
         return session
 
+    def _demo_principal_from_request(
+        request: Request,
+        *,
+        cookie_value: str | None,
+        session: dict[str, Any] | None = None,
+    ) -> tuple[SupabasePrincipal, dict[str, Any]]:
+        if not config.is_demo or state.demo_identity is None:
+            raise _safe_http_error(503, "demo identity unavailable", retry_after=5)
+        active_session = session or _session_from_cookie(cookie_value)
+        try:
+            identity = state.demo_identity.resolve(
+                peer_host=request.client.host if request.client else None,
+                cf_connecting_ip=request.headers.get("cf-connecting-ip"),
+                device_cookie=request.cookies.get(config.demo_device_cookie_name),
+            )
+        except DemoIdentityError:
+            raise _safe_http_error(403, "trusted client identity required")
+        stored_owner = str(active_session.get("owner_hash") or "")
+        stored_abuse = str(active_session.get("abuse_key") or "")
+        if (
+            not stored_owner
+            or not stored_abuse
+            or not hmac.compare_digest(stored_owner, identity.owner_hash)
+            or not hmac.compare_digest(stored_abuse, identity.abuse_key)
+        ):
+            raise _safe_http_error(401, "demo identity changed")
+        return SupabasePrincipal(user_id=identity.owner_hash, role="demo"), active_session
+
     def _state_change_session(
         *,
         origin: str | None,
@@ -1733,6 +1778,52 @@ def create_app(
     def _history_cutoff(entitlements: dict[str, Any]) -> datetime:
         days = _safe_int(entitlements.get("conversations_history_days"))
         return datetime.now(timezone.utc) - timedelta(days=max(0, days))
+
+    def _consume_demo_history_quota(
+        request: Request,
+        *,
+        principal: SupabasePrincipal,
+        mutation: bool,
+    ) -> None:
+        if not config.is_demo:
+            return
+        _verified, session = _demo_principal_from_request(
+            request,
+            cookie_value=request.cookies.get(config.session_cookie_name),
+        )
+        if not hmac.compare_digest(_verified.user_id, principal.user_id):
+            raise _safe_http_error(401, "demo identity changed")
+        suffix = "mutation" if mutation else "read"
+        owner_limit = (
+            config.demo_history_mutation_rpm
+            if mutation
+            else config.demo_history_read_rpm
+        )
+        network_limit = (
+            config.demo_network_history_mutation_rpm
+            if mutation
+            else config.demo_network_history_read_rpm
+        )
+        try:
+            quota = state.store.consume_quota_layers(
+                layers=(
+                    (f"demo:history:{suffix}:owner", principal.user_id, 60, owner_limit),
+                    (
+                        f"demo:history:{suffix}:network",
+                        str(session["abuse_key"]),
+                        60,
+                        network_limit,
+                    ),
+                )
+            )
+        except StorageError:
+            raise _safe_http_error(503, "history admission unavailable", retry_after=5)
+        if not quota.allowed:
+            raise _safe_http_error(
+                429,
+                "history rate limited",
+                retry_after=quota.retry_after_seconds,
+            )
 
     def _checkout_price_snapshot(
         *,
@@ -2102,29 +2193,43 @@ def create_app(
             return api_response
 
         if config.history_enabled:
-            if state.user_auth is None or state.chat_history is None or state.content_cipher is None:
+            if state.chat_history is None or state.content_cipher is None:
                 raise _safe_http_error(503, "history unavailable")
-            try:
-                principal = await state.user_auth.verify(authorization)
-            except AuthError:
-                raise _safe_http_error(401, "authentication required")
-            try:
-                require_exact_origin(config, origin)
-            except AuthError:
-                raise _safe_http_error(403, "forbidden")
-            try:
-                session = _session_from_cookie(session_cookie)
-            except HTTPException:
-                bundle = state.session_signer.issue(lifetime_seconds=config.session_lifetime_seconds)
-                state.store.create_session(
-                    session_hash=bundle.session_hash,
-                    csrf_hash=bundle.csrf_hash,
-                    expires_at=bundle.expires_at,
+            if config.is_demo:
+                session = _state_change_session(
+                    origin=origin,
+                    csrf_token=x_csrf_token,
+                    cookie_value=session_cookie,
                 )
-                issued_session_cookie = bundle.cookie_value
-                session = state.store.get_session(bundle.session_hash)
-                if not session:
-                    raise _safe_http_error(503, "session unavailable")
+                principal, session = _demo_principal_from_request(
+                    request,
+                    cookie_value=session_cookie,
+                    session=session,
+                )
+            else:
+                if state.user_auth is None:
+                    raise _safe_http_error(503, "history unavailable")
+                try:
+                    principal = await state.user_auth.verify(authorization)
+                except AuthError:
+                    raise _safe_http_error(401, "authentication required")
+                try:
+                    require_exact_origin(config, origin)
+                except AuthError:
+                    raise _safe_http_error(403, "forbidden")
+                try:
+                    session = _session_from_cookie(session_cookie)
+                except HTTPException:
+                    bundle = state.session_signer.issue(lifetime_seconds=config.session_lifetime_seconds)
+                    state.store.create_session(
+                        session_hash=bundle.session_hash,
+                        csrf_hash=bundle.csrf_hash,
+                        expires_at=bundle.expires_at,
+                    )
+                    issued_session_cookie = bundle.cookie_value
+                    session = state.store.get_session(bundle.session_hash)
+                    if not session:
+                        raise _safe_http_error(503, "session unavailable")
             if any(name in payload for name in ("user_id", "model_id", "task_role")):
                 raise _safe_http_error(422, "invalid ask")
         else:
@@ -2542,36 +2647,51 @@ def create_app(
                     flush=True,
                 )
                 raise _safe_http_error(503, "history unavailable", retry_after=5)
-        try:
-            account_plan = _resolved_account_plan_for_user(principal.user_id if principal else None)
-        except HTTPException as exc:
-            state.store.transition_request(
-                request_id=request_id,
-                from_statuses=("accepted",),
-                to_status="rejected",
-                result={
-                    "ok": False,
-                    "error": {"class": str(exc.detail or "entitlement_unavailable")},
-                },
-                error_class=str(exc.detail or "entitlement_unavailable"),
-            )
-            raise
+        if config.is_demo:
+            account_plan = {
+                "current_plan_code": "public_demo",
+                "entitlements": {"questions_per_day": config.global_daily_limit, "priority_queue": False},
+            }
+        else:
+            try:
+                account_plan = _resolved_account_plan_for_user(principal.user_id if principal else None)
+            except HTTPException as exc:
+                state.store.transition_request(
+                    request_id=request_id,
+                    from_statuses=("accepted",),
+                    to_status="rejected",
+                    result={
+                        "ok": False,
+                        "error": {"class": str(exc.detail or "entitlement_unavailable")},
+                    },
+                    error_class=str(exc.detail or "entitlement_unavailable"),
+                )
+                raise
         entitlements = account_plan["entitlements"]
         questions_per_day = int(entitlements["questions_per_day"])
         priority_queue = bool(entitlements["priority_queue"])
         plan_code = str(account_plan["current_plan_code"])
         user_quota_key = sha256_text(principal.user_id) if principal else session_hash
         project_key = f"project${sha256_text(config.model_id)[:16]}"
-        identity_daily_layers = (
-            (("user:questions_daily", user_quota_key, 86_400, questions_per_day),)
-            if principal is not None
-            else (
-                ("session:daily", session_hash, 86_400, config.session_daily_limit),
-                ("user:questions_daily", user_quota_key, 86_400, questions_per_day),
+        if config.is_demo:
+            quota_layers = (
+                ("global:rpm", "all", 60, config.global_rpm),
+                ("global:daily", "all", 86_400, config.global_daily_limit),
+                ("project:rpm", project_key, 60, config.per_project_rpm),
+                ("project:daily", project_key, 86_400, config.per_project_daily_limit),
+                ("demo:owner:rpm", str(session["owner_hash"]), 60, config.demo_owner_rpm),
+                ("demo:network:rpm", str(session["abuse_key"]), 60, config.demo_network_rpm),
             )
-        )
-        quota = state.store.consume_quota_layers(
-            layers=(
+        else:
+            identity_daily_layers = (
+                (("user:questions_daily", user_quota_key, 86_400, questions_per_day),)
+                if principal is not None
+                else (
+                    ("session:daily", session_hash, 86_400, config.session_daily_limit),
+                    ("user:questions_daily", user_quota_key, 86_400, questions_per_day),
+                )
+            )
+            quota_layers = (
                 ("global:rpm", "all", 60, config.global_rpm),
                 ("global:daily", "all", 86_400, config.global_daily_limit),
                 ("project:rpm", project_key, 60, config.per_project_rpm),
@@ -2579,7 +2699,17 @@ def create_app(
                 ("session:rpm", session_hash, 60, config.session_rpm),
                 *identity_daily_layers,
             )
-        )
+        try:
+            quota = state.store.consume_quota_layers(layers=quota_layers)
+        except StorageError:
+            state.store.transition_request(
+                request_id=request_id,
+                from_statuses=("accepted",),
+                to_status="rejected",
+                result={"ok": False, "error": {"class": "quota_unavailable"}},
+                error_class="quota_unavailable",
+            )
+            raise _safe_http_error(503, "quota unavailable", retry_after=5)
         if not quota.allowed:
             counter = {
                 "global:rpm": "rejected_global_rpm",
@@ -2589,6 +2719,8 @@ def create_app(
                 "session:rpm": "rejected_session_rpm",
                 "session:daily": "rejected_session_daily",
                 "user:questions_daily": "rejected_plan_daily",
+                "demo:owner:rpm": "rejected_demo_owner_rpm",
+                "demo:network:rpm": "rejected_demo_network_rpm",
                 "quota_capacity": "rejected_quota_capacity",
             }.get(quota.scope, "rejected_unknown")
             state.overload_counters[counter] = state.overload_counters.get(counter, 0) + 1
@@ -2896,8 +3028,10 @@ def create_app(
             csrf_token=x_csrf_token,
             cookie_value=session_cookie,
         )
+        if config.is_demo:
+            _demo_principal_from_request(request, cookie_value=session_cookie, session=session)
         payload = await request.json()
-        if config.history_enabled and state.analytics is not None:
+        if config.history_enabled and state.analytics is not None and not config.is_demo:
             if state.user_auth is None or state.content_cipher is None:
                 raise _safe_http_error(503, "feedback unavailable")
             try:
@@ -2998,6 +3132,8 @@ def create_app(
         _require_api(request)
         request_id = _canonical_request_id(request_id)
         session = _session_from_cookie(session_cookie)
+        if config.is_demo:
+            _demo_principal_from_request(request, cookie_value=session_cookie, session=session)
         status = state.store.get_request_status(request_id)
         if not status or status["session_hash"] != session["session_hash"]:
             raise _safe_http_error(404, "not found")
@@ -3012,6 +3148,8 @@ def create_app(
         _require_api(request)
         request_id = _canonical_request_id(request_id)
         session = _session_from_cookie(session_cookie)
+        if config.is_demo:
+            _demo_principal_from_request(request, cookie_value=session_cookie, session=session)
         status = state.store.get_request_status(request_id)
         if not status or status["session_hash"] != session["session_hash"]:
             raise _safe_http_error(404, "not found")
@@ -3019,6 +3157,15 @@ def create_app(
         active = state.sse_connections.get(session_hash, 0)
         if active >= config.sse_per_session:
             raise _safe_http_error(429, "too many streams", retry_after=1)
+        network_key = str(session.get("abuse_key") or "")
+        if config.is_demo:
+            network_active = state.sse_network_connections.get(network_key, 0)
+            if network_active >= config.demo_network_sse_concurrency:
+                raise _safe_http_error(429, "too many network streams", retry_after=1)
+            if state.sse_global_connections >= config.global_sse_concurrency:
+                raise _safe_http_error(429, "too many global streams", retry_after=1)
+            state.sse_network_connections[network_key] = network_active + 1
+            state.sse_global_connections += 1
         state.sse_connections[session_hash] = active + 1
         released = False
 
@@ -3032,6 +3179,13 @@ def create_app(
                 state.sse_connections[session_hash] = remaining
             else:
                 state.sse_connections.pop(session_hash, None)
+            if config.is_demo:
+                network_remaining = state.sse_network_connections.get(network_key, 1) - 1
+                if network_remaining > 0:
+                    state.sse_network_connections[network_key] = network_remaining
+                else:
+                    state.sse_network_connections.pop(network_key, None)
+                state.sse_global_connections = max(0, state.sse_global_connections - 1)
 
         async def events():
             deadline = asyncio.get_running_loop().time() + config.sse_max_seconds
@@ -3087,8 +3241,16 @@ def create_app(
             raise _safe_http_error(403, "forbidden")
 
     async def require_user_principal(
+        request: Request,
         authorization: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
     ) -> SupabasePrincipal:
+        if config.is_demo:
+            principal, _session = _demo_principal_from_request(
+                request,
+                cookie_value=session_cookie,
+            )
+            return principal
         if state.user_auth is None:
             raise _safe_http_error(503, "history unavailable")
         try:
@@ -3296,14 +3458,16 @@ def create_app(
         if state.chat_history is None:
             raise _safe_http_error(503, "history unavailable")
         try:
-            _account_plan, entitlements = _commercial_entitlements_for_user(principal.user_id)
-            cutoff = _history_cutoff(entitlements)
+            _consume_demo_history_quota(request, principal=principal, mutation=False)
             rows = await state.chat_history.list_conversations(user_id=principal.user_id)
-            rows = [
-                row
-                for row in rows
-                if _within_history_window(row, cutoff, "updated_at", "created_at")
-            ]
+            if not config.is_demo:
+                _account_plan, entitlements = _commercial_entitlements_for_user(principal.user_id)
+                cutoff = _history_cutoff(entitlements)
+                rows = [
+                    row
+                    for row in rows
+                    if _within_history_window(row, cutoff, "updated_at", "created_at")
+                ]
         except HTTPException:
             raise
         except Exception:
@@ -3320,24 +3484,28 @@ def create_app(
         if state.chat_history is None or state.content_cipher is None:
             raise _safe_http_error(503, "history unavailable")
         try:
-            _account_plan, entitlements = _commercial_entitlements_for_user(principal.user_id)
-            cutoff = _history_cutoff(entitlements)
+            _consume_demo_history_quota(request, principal=principal, mutation=False)
             conversation_id = _canonical_uuid(conversation_id)
             conversation = await state.chat_history.get_conversation(
                 user_id=principal.user_id,
                 conversation_id=conversation_id,
             )
-            if not conversation or not _within_history_window(conversation, cutoff, "updated_at", "created_at"):
+            if not conversation:
                 raise _safe_http_error(404, "not found")
             rows = await state.chat_history.list_messages(
                 user_id=principal.user_id,
                 conversation_id=conversation_id,
             )
-            rows = [
-                row
-                for row in rows
-                if _within_history_window(row, cutoff, "created_at")
-            ]
+            if not config.is_demo:
+                _account_plan, entitlements = _commercial_entitlements_for_user(principal.user_id)
+                cutoff = _history_cutoff(entitlements)
+                if not _within_history_window(conversation, cutoff, "updated_at", "created_at"):
+                    raise _safe_http_error(404, "not found")
+                rows = [
+                    row
+                    for row in rows
+                    if _within_history_window(row, cutoff, "created_at")
+                ]
             messages = []
             for row in rows:
                 aad = (
@@ -3397,9 +3565,20 @@ def create_app(
         conversation_id: str,
         principal: SupabasePrincipal = Depends(require_user_principal),
         origin: str | None = Header(default=None),
+        x_csrf_token: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
     ):
         _require_api(request)
-        _require_user_state_change_origin(origin=origin)
+        if config.is_demo:
+            session = _state_change_session(
+                origin=origin,
+                csrf_token=x_csrf_token,
+                cookie_value=session_cookie,
+            )
+            _demo_principal_from_request(request, cookie_value=session_cookie, session=session)
+            _consume_demo_history_quota(request, principal=principal, mutation=True)
+        else:
+            _require_user_state_change_origin(origin=origin)
         payload = await request.json()
         if not isinstance(payload, dict) or set(payload) != {"title"}:
             raise _safe_http_error(422, "invalid title")
@@ -3425,9 +3604,20 @@ def create_app(
         conversation_id: str,
         principal: SupabasePrincipal = Depends(require_user_principal),
         origin: str | None = Header(default=None),
+        x_csrf_token: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
     ) -> Response:
         _require_api(request)
-        _require_user_state_change_origin(origin=origin)
+        if config.is_demo:
+            session = _state_change_session(
+                origin=origin,
+                csrf_token=x_csrf_token,
+                cookie_value=session_cookie,
+            )
+            _demo_principal_from_request(request, cookie_value=session_cookie, session=session)
+            _consume_demo_history_quota(request, principal=principal, mutation=True)
+        else:
+            _require_user_state_change_origin(origin=origin)
         if state.chat_history is None:
             raise _safe_http_error(503, "history unavailable")
         try:
@@ -3442,6 +3632,36 @@ def create_app(
         if not deleted:
             raise _safe_http_error(404, "not found")
         return Response(status_code=204)
+
+    @app.delete("/v1/conversations", status_code=204)
+    async def clear_conversations_endpoint(
+        request: Request,
+        principal: SupabasePrincipal = Depends(require_user_principal),
+        origin: str | None = Header(default=None),
+        x_csrf_token: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
+    ) -> Response:
+        _require_api(request)
+        if not config.is_demo or not isinstance(state.chat_history, DemoChatHistoryRepository):
+            raise _safe_http_error(404, "not found")
+        session = _state_change_session(
+            origin=origin,
+            csrf_token=x_csrf_token,
+            cookie_value=session_cookie,
+        )
+        _demo_principal_from_request(request, cookie_value=session_cookie, session=session)
+        _consume_demo_history_quota(request, principal=principal, mutation=True)
+        try:
+            await state.chat_history.clear_conversations(user_id=principal.user_id)
+            state.store.revoke_session_and_cancel_requests(
+                session_hash=str(session["session_hash"]),
+            )
+        except StorageError:
+            raise _safe_http_error(503, "history unavailable", retry_after=5)
+        response = Response(status_code=204)
+        response.delete_cookie(config.session_cookie_name, path="/", secure=True, httponly=True)
+        response.delete_cookie(config.demo_device_cookie_name, path="/", secure=True, httponly=True)
+        return response
 
     @app.get("/")
     async def ops_dashboard(
@@ -3704,6 +3924,7 @@ def create_fastapi_app(
     commercial_catalog: CommercialCatalog | None = None,
     demo_identity: DemoIpIdentityResolver | None = None,
     demo_identity_secret: str | None = None,
+    content_cipher: ContentCipher | None = None,
 ) -> FastAPI:
     """Compatibility alias for :func:`create_app`.
 
@@ -3722,4 +3943,5 @@ def create_fastapi_app(
         commercial_catalog=commercial_catalog,
         demo_identity=demo_identity,
         demo_identity_secret=demo_identity_secret,
+        content_cipher=content_cipher,
     )
