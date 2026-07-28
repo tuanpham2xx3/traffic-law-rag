@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Protocol
 from uuid import UUID
 
 from traffic_rag.integrations.supabase import SupabaseRestClient
@@ -25,6 +25,55 @@ class FirstMessage:
     content_key_version: int
     title: str | None = None
     content_expires_at: str | None = None
+
+
+class ChatHistoryStore(Protocol):
+    async def list_conversations(
+        self, *, user_id: str | UUID, limit: int = 50, before: str | None = None
+    ) -> list[dict[str, Any]]: ...
+
+    async def get_conversation(
+        self, *, user_id: str | UUID, conversation_id: str | UUID
+    ) -> dict[str, Any] | None: ...
+
+    async def rename_conversation(
+        self, *, user_id: str | UUID, conversation_id: str | UUID, title: str
+    ) -> dict[str, Any] | None: ...
+
+    async def delete_conversation(
+        self, *, user_id: str | UUID, conversation_id: str | UUID
+    ) -> bool: ...
+
+    async def list_messages(
+        self, *, user_id: str | UUID, conversation_id: str | UUID, limit: int = 200
+    ) -> list[dict[str, Any]]: ...
+
+    async def begin_ask(
+        self,
+        *,
+        user_id: str | UUID,
+        conversation_id: str | UUID,
+        create_conversation: bool,
+        message: FirstMessage,
+    ) -> dict[str, Any]: ...
+
+    async def append_message(
+        self,
+        *,
+        user_id: str | UUID,
+        conversation_id: str | UUID,
+        message_id: str | UUID,
+        role: str,
+        content_ciphertext: str,
+        content_key_version: int,
+        status: str,
+        request_id: str | UUID | None = None,
+        model_id: str | None = None,
+        task_role: str | None = None,
+        source_verdict: str | None = None,
+        citation_ids: list[str] | None = None,
+        content_expires_at: str | None = None,
+    ) -> dict[str, Any]: ...
 
 
 class ChatHistoryRepository:
