@@ -19,7 +19,9 @@ power loss makes the demo unavailable until WSL and the tunnel recover.
 
 ## First setup
 
-1. Install Python 3, `venv`, Supervisor, and a pinned `cloudflared` binary.
+1. Install Python 3 and a pinned `cloudflared` binary. When `uv` is available,
+   bootstrap creates a user-owned virtual environment and installs Supervisor
+   without `sudo`; otherwise install the system `venv` package.
 2. Run `prepare-layout.sh` from the repository.
 3. Run `generate-local-secrets.sh`, then replace every remaining placeholder
    in `/home/tuan/traffic-rag-demo/secrets/demo.env`.

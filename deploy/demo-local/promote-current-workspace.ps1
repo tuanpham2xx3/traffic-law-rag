@@ -45,12 +45,17 @@ if [ -n "`$CURRENT" ] && [ -d "`$CURRENT" ]; then
   ln -sfn "`$CURRENT" "`$ROOT/app/previous"
 fi
 mv -Tf "`$ROOT/app/candidate" "`$ROOT/app/current"
-if ! supervisorctl -c "`$ROOT/supervisor/supervisord.conf" restart traffic-rag-demo-api ||
+if "`$ROOT/venv/bin/supervisorctl" -c "`$ROOT/supervisor/supervisord.conf" status >/dev/null 2>&1; then
+  SERVICE_ACTION="`$ROOT/venv/bin/supervisorctl -c `$ROOT/supervisor/supervisord.conf restart traffic-rag-demo-api"
+else
+  SERVICE_ACTION="`$ROOT/app/current/deploy/demo-local/start.sh"
+fi
+if ! bash -lc "`$SERVICE_ACTION" ||
    ! TRAFFIC_RAG_ROOT="`$ROOT" "`$ROOT/app/current/deploy/demo-local/smoke.sh"; then
   if [ -n "`$CURRENT" ] && [ -d "`$CURRENT" ]; then
     ln -sfn "`$CURRENT" "`$ROOT/app/rollback"
     mv -Tf "`$ROOT/app/rollback" "`$ROOT/app/current"
-    supervisorctl -c "`$ROOT/supervisor/supervisord.conf" restart traffic-rag-demo-api
+    "`$ROOT/venv/bin/supervisorctl" -c "`$ROOT/supervisor/supervisord.conf" restart traffic-rag-demo-api
     TRAFFIC_RAG_ROOT="`$ROOT" "`$ROOT/app/current/deploy/demo-local/smoke.sh"
   fi
   exit 1
