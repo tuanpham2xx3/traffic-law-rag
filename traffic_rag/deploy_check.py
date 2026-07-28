@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from traffic_rag.runtime.gemini import load_env_file
-from traffic_rag.config import SECRET_NAME_RE, load_production_config
+from traffic_rag.config import load_production_config
 from traffic_rag.security.content_encryption import ContentCipher
 
 
@@ -24,14 +24,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--env-file", type=Path, required=True)
     args = parser.parse_args(argv)
     env = load_env_file(args.env_file)
-    public_env = {
-        name: value
-        for name, value in env.items()
-        if not (name.startswith("TRAFFIC_RAG_") and SECRET_NAME_RE.search(name))
-    }
-    public_env.pop("TRAFFIC_RAG_ENV", None)
-    load_production_config(public_env)
-    required = (
+    app_mode = env.get("TRAFFIC_RAG_APP_MODE", "production").strip().casefold()
+    history_backend = env.get("TRAFFIC_RAG_HISTORY_BACKEND", "").strip().casefold()
+    if not history_backend:
+        history_backend = (
+            "supabase"
+            if env.get("TRAFFIC_RAG_HISTORY_ENABLED", "").casefold() in {"1", "true", "yes", "on"}
+            else "disabled"
+        )
+    required = [
         "GEMINI_API_KEYS",
         "TRAFFIC_RAG_SESSION_SECRET",
         "TRAFFIC_RAG_TURNSTILE_SECRET",
@@ -41,17 +42,25 @@ def main(argv: list[str] | None = None) -> int:
         "TRAFFIC_RAG_CF_ACCESS_JWKS_URL",
         "TELEGRAM_BOT_TOKEN",
         "TELEGRAM_ALERT_CHAT_ID",
-    )
-    missing = [name for name in required if _is_missing(env.get(name))]
-    if env.get("TRAFFIC_RAG_HISTORY_ENABLED", "").casefold() in {"1", "true", "yes", "on"}:
-        history_required = (
-            "TRAFFIC_RAG_SUPABASE_SERVICE_ROLE_KEY",
-            "TRAFFIC_RAG_CHAT_ENCRYPTION_KEY",
+    ]
+    if app_mode == "demo_ip":
+        required.extend(
+            (
+                "TRAFFIC_RAG_DEMO_IDENTITY_SECRET",
+                "TRAFFIC_RAG_CHAT_ENCRYPTION_KEY",
+            )
         )
-        missing.extend(name for name in history_required if _is_missing(env.get(name)))
+    elif history_backend == "supabase":
+        required.extend(
+            (
+                "TRAFFIC_RAG_SUPABASE_SERVICE_ROLE_KEY",
+                "TRAFFIC_RAG_CHAT_ENCRYPTION_KEY",
+            )
+        )
+    missing = [name for name in required if _is_missing(env.get(name))]
     if missing:
         raise SystemExit(f"missing required production values: {', '.join(missing)}")
-    if env.get("TRAFFIC_RAG_HISTORY_ENABLED", "").casefold() in {"1", "true", "yes", "on"}:
+    if history_backend != "disabled":
         try:
             ContentCipher.from_base64(
                 env["TRAFFIC_RAG_CHAT_ENCRYPTION_KEY"],

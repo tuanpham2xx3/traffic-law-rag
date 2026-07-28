@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 from dataclasses import dataclass
+from enum import Enum
 from pathlib import Path
 from typing import Mapping
 from urllib.parse import urlparse
@@ -21,6 +22,22 @@ SECRET_NAME_RE = re.compile(r"(SECRET|TOKEN|KEY|PASSWORD|CREDENTIAL)", re.IGNORE
 
 class ConfigError(ValueError):
     """Raised when production configuration is unsafe or incomplete."""
+
+
+class AppMode(str, Enum):
+    PRODUCTION = "production"
+    DEMO_IP = "demo_ip"
+
+
+class HistoryBackend(str, Enum):
+    DISABLED = "disabled"
+    SUPABASE = "supabase"
+    SQLITE_DEMO = "sqlite_demo"
+
+
+class DemoIdentityMode(str, Enum):
+    IP_PLUS_COOKIE = "ip_plus_cookie"
+    IP_ONLY = "ip_only"
 
 
 def _env(env: Mapping[str, str] | None) -> Mapping[str, str]:
@@ -77,6 +94,15 @@ def _csv(value: str | None, default: tuple[str, ...]) -> tuple[str, ...]:
     return result
 
 
+def _enum_value(name: str, value: str | None, enum_type: type[Enum], *, default: Enum) -> Enum:
+    raw = value.strip().casefold() if isinstance(value, str) else ""
+    try:
+        return enum_type(raw) if raw else default
+    except ValueError as exc:
+        allowed = ", ".join(str(item.value) for item in enum_type)
+        raise ConfigError(f"{name} must be one of: {allowed}") from exc
+
+
 def _validate_hostname(name: str, host: str) -> None:
     if host == "*":
         raise ConfigError("wildcard hosts are forbidden")
@@ -94,6 +120,9 @@ def _validate_no_secret_in_public_config(values: Mapping[str, str]) -> None:
 
 @dataclass(frozen=True)
 class ProductionConfig:
+    app_mode: AppMode = AppMode.PRODUCTION
+    history_backend: HistoryBackend = HistoryBackend.DISABLED
+    demo_identity_mode: DemoIdentityMode = DemoIdentityMode.IP_PLUS_COOKIE
     public_host: str = PUBLIC_HOST
     api_host: str = API_HOST
     ops_host: str = OPS_HOST
@@ -104,6 +133,7 @@ class ProductionConfig:
     app_root: Path = DEFAULT_ROOT
     corpus_dir: Path = DEFAULT_ROOT / "corpus" / "current"
     sqlite_path: Path = DEFAULT_ROOT / "state" / "runtime.sqlite3"
+    demo_history_path: Path = DEFAULT_ROOT / "state" / "demo-history.sqlite3"
     chunks_path: Path | None = None
     state_db_path: Path | None = None
     frontend_dist: Path = Path("frontend/dist")
@@ -111,6 +141,7 @@ class ProductionConfig:
     session_lifetime_seconds: int = 1800
     session_signing_secret_env: str = "TRAFFIC_RAG_SESSION_SECRET"
     turnstile_secret_env: str = "TRAFFIC_RAG_TURNSTILE_SECRET"
+    demo_identity_secret_env: str = "TRAFFIC_RAG_DEMO_IDENTITY_SECRET"
     access_audience_env: str = "TRAFFIC_RAG_CF_ACCESS_AUDIENCE"
     access_issuer_env: str = "TRAFFIC_RAG_CF_ACCESS_ISSUER"
     access_owner_email_env: str = "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL"
@@ -127,6 +158,15 @@ class ProductionConfig:
     global_rpm: int = 60
     session_rpm: int = 6
     session_daily_limit: int = 30
+    demo_owner_rpm: int = 12
+    demo_network_rpm: int = 30
+    demo_session_attempts_per_5m: int = 30
+    demo_history_read_rpm: int = 120
+    demo_history_mutation_rpm: int = 30
+    demo_network_history_read_rpm: int = 240
+    demo_network_history_mutation_rpm: int = 60
+    demo_network_sse_concurrency: int = 8
+    global_sse_concurrency: int = 40
     max_body_bytes: int = 32 * 1024
     max_context_messages: int = 6
     max_context_chars: int = 4000
@@ -178,6 +218,10 @@ class ProductionConfig:
     cleanup_interval_seconds: int = 300
     api_usage_alert_interval_seconds: int = 60
     history_enabled: bool = False
+    demo_history_ttl_seconds: int = 7 * 24 * 60 * 60
+    demo_device_cookie_name: str = "__Host-traffic_rag_demo_device"
+    demo_device_cookie_lifetime_seconds: int = 7 * 24 * 60 * 60
+    demo_ipv6_prefix_length: int = 64
     supabase_url: str = ""
     supabase_jwks_url: str = ""
     supabase_jwt_issuer: str = ""
@@ -222,6 +266,16 @@ class ProductionConfig:
     commercial_catalog_path: Path = Path("config/commercial/catalog.json")
 
     def __post_init__(self) -> None:
+        try:
+            object.__setattr__(self, "app_mode", AppMode(self.app_mode))
+            object.__setattr__(self, "history_backend", HistoryBackend(self.history_backend))
+            object.__setattr__(self, "demo_identity_mode", DemoIdentityMode(self.demo_identity_mode))
+        except ValueError as exc:
+            raise ConfigError("invalid app/history/identity mode") from exc
+        if self.history_enabled and self.history_backend == HistoryBackend.DISABLED:
+            object.__setattr__(self, "history_backend", HistoryBackend.SUPABASE)
+        if self.history_backend != HistoryBackend.DISABLED and not self.history_enabled:
+            object.__setattr__(self, "history_enabled", True)
         if self.state_db_path is not None:
             object.__setattr__(self, "sqlite_path", Path(self.state_db_path))
         if self.chunks_path is not None:
@@ -252,10 +306,6 @@ class ProductionConfig:
         return (self.allowed_origin,)
 
     @property
-    def allowed_cors_origins(self) -> tuple[str, ...]:
-        return (self.allowed_origin,)
-
-    @property
     def effective_sqlite_path(self) -> Path:
         return self.state_db_path or self.sqlite_path
 
@@ -266,6 +316,10 @@ class ProductionConfig:
     @property
     def is_production(self) -> bool:
         return not self.dry_run_auth
+
+    @property
+    def is_demo(self) -> bool:
+        return self.app_mode == AppMode.DEMO_IP
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> "ProductionConfig":
@@ -313,25 +367,55 @@ class ProductionConfig:
             raise ConfigError("live canary capture requires observation and router access log paths")
         if self.expose_docs or self.docs_enabled:
             raise ConfigError("public API docs must stay disabled in production")
-        if self.bind_host != "127.0.0.1" or self.bind_port != 8000:
-            raise ConfigError("origin must bind only to 127.0.0.1:8000")
+        if self.bind_host != "127.0.0.1":
+            raise ConfigError("origin must bind only to loopback")
+        expected_port = 8010 if self.is_demo else 8000
+        expected_supervisor = "supervisor_demo_entrypoint" if self.is_demo else "supervisor_daytona_entrypoint"
+        if self.bind_port != expected_port:
+            raise ConfigError(f"{self.app_mode.value} origin must bind to 127.0.0.1:{expected_port}")
         if self.uvicorn_workers != 1:
             raise ConfigError("uvicorn_workers must be 1 for singleton queue/quota state")
         if self.cloudflared_protocol != "http2":
             raise ConfigError("cloudflared_protocol must be http2")
         if self.deployment_runtime != "direct_python":
             raise ConfigError("deployment_runtime must be direct_python")
-        if self.process_supervisor != "supervisor_daytona_entrypoint":
-            raise ConfigError("process_supervisor must be supervisor_daytona_entrypoint")
+        if self.process_supervisor != expected_supervisor:
+            raise ConfigError(f"process_supervisor must be {expected_supervisor}")
         if self.global_daily_limit > 4000 or self.per_project_daily_limit > 400:
             raise ConfigError("Gemini daily limits exceed approved launch guardrails")
-        if self.per_project_rpm > 12:
+        if not self.is_demo and self.per_project_rpm > 12:
             raise ConfigError("per-project RPM exceeds approved launch guardrail")
         if self.is_production:
             parsed = urlparse(self.access_jwks_url)
             if parsed.scheme != "https" or not parsed.netloc or parsed.query or parsed.fragment:
                 raise ConfigError("Cloudflare Access JWKS URL must be an absolute HTTPS URL")
-        if self.history_enabled:
+        if self.is_demo:
+            if not self.is_production:
+                raise ConfigError("demo_ip must run with TRAFFIC_RAG_ENV=production")
+            if self.history_backend != HistoryBackend.SQLITE_DEMO:
+                raise ConfigError("demo_ip requires sqlite_demo history backend")
+            if self.demo_identity_mode != DemoIdentityMode.IP_PLUS_COOKIE:
+                raise ConfigError("public demo requires ip_plus_cookie identity")
+            if self.demo_history_path.resolve() == self.effective_sqlite_path.resolve():
+                raise ConfigError("demo history database must be separate from operational SQLite")
+            if self.demo_device_cookie_name != "__Host-traffic_rag_demo_device":
+                raise ConfigError("demo device cookie must use the locked __Host- prefix")
+            if self.demo_ipv6_prefix_length != 64:
+                raise ConfigError("demo IPv6 identity prefix must be /64")
+            if not (
+                self.demo_owner_rpm
+                < self.demo_network_rpm
+                < self.per_project_rpm
+                < self.global_rpm
+            ):
+                raise ConfigError("demo RPM hierarchy must be owner < network < project < global")
+            if self.memory_compaction_enabled or self.memory_context_enabled or self.memory_rebuild_enabled:
+                raise ConfigError("demo_ip must disable durable Supabase memory features")
+            if self.clarification_enabled:
+                raise ConfigError("demo_ip must disable Supabase clarification persistence")
+        elif self.history_backend == HistoryBackend.SQLITE_DEMO:
+            raise ConfigError("sqlite_demo history backend is only valid in demo_ip mode")
+        if self.history_backend == HistoryBackend.SUPABASE:
             for name, value in (
                 ("supabase_url", self.supabase_url),
                 ("supabase_jwks_url", self.supabase_jwks_url),
@@ -355,18 +439,57 @@ class ProductionConfig:
 
 def load_production_config(env: Mapping[str, str] | None = None) -> ProductionConfig:
     values = _env(env)
+    app_mode = _enum_value(
+        "TRAFFIC_RAG_APP_MODE",
+        values.get("TRAFFIC_RAG_APP_MODE"),
+        AppMode,
+        default=AppMode.PRODUCTION,
+    )
+    identity_mode = _enum_value(
+        "TRAFFIC_RAG_DEMO_IDENTITY_MODE",
+        values.get("TRAFFIC_RAG_DEMO_IDENTITY_MODE"),
+        DemoIdentityMode,
+        default=DemoIdentityMode.IP_PLUS_COOKIE,
+    )
+    legacy_history_present = bool(str(values.get("TRAFFIC_RAG_HISTORY_ENABLED", "")).strip())
+    legacy_history_enabled = _bool(
+        "TRAFFIC_RAG_HISTORY_ENABLED",
+        values.get("TRAFFIC_RAG_HISTORY_ENABLED"),
+        default=False,
+    )
+    raw_history_backend = str(values.get("TRAFFIC_RAG_HISTORY_BACKEND", "")).strip()
+    history_backend = _enum_value(
+        "TRAFFIC_RAG_HISTORY_BACKEND",
+        raw_history_backend,
+        HistoryBackend,
+        default=HistoryBackend.SUPABASE if legacy_history_enabled else HistoryBackend.DISABLED,
+    )
+    if legacy_history_present and legacy_history_enabled != (history_backend != HistoryBackend.DISABLED):
+        raise ConfigError("TRAFFIC_RAG_HISTORY_ENABLED conflicts with TRAFFIC_RAG_HISTORY_BACKEND")
     production_env = values.get("TRAFFIC_RAG_ENV", "").casefold() == "production"
+    if app_mode == AppMode.DEMO_IP and not production_env:
+        raise ConfigError("demo_ip requires TRAFFIC_RAG_ENV=production")
     if production_env:
-        for required in (
+        required_values = [
             "TRAFFIC_RAG_SESSION_SECRET",
             "TRAFFIC_RAG_TURNSTILE_SECRET",
             "TRAFFIC_RAG_CF_ACCESS_ISSUER",
             "TRAFFIC_RAG_CF_ACCESS_AUDIENCE",
             "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL",
             "TRAFFIC_RAG_CF_ACCESS_JWKS_URL",
-        ):
+        ]
+        if app_mode == AppMode.DEMO_IP:
+            required_values.extend(
+                (
+                    "TRAFFIC_RAG_DEMO_IDENTITY_SECRET",
+                    "TRAFFIC_RAG_CHAT_ENCRYPTION_KEY",
+                )
+            )
+        for required in required_values:
             if not values.get(required):
                 raise ConfigError(f"{required} is required in production")
+        if app_mode == AppMode.DEMO_IP and len(values["TRAFFIC_RAG_DEMO_IDENTITY_SECRET"].encode("utf-8")) < 32:
+            raise ConfigError("TRAFFIC_RAG_DEMO_IDENTITY_SECRET must be at least 32 bytes")
         issuer = urlparse(values["TRAFFIC_RAG_CF_ACCESS_ISSUER"])
         jwks = urlparse(values["TRAFFIC_RAG_CF_ACCESS_JWKS_URL"])
         try:
@@ -391,6 +514,9 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
 
     root = _path(values.get("TRAFFIC_RAG_ROOT"), DEFAULT_ROOT)
     config = ProductionConfig(
+        app_mode=app_mode,
+        history_backend=history_backend,
+        demo_identity_mode=identity_mode,
         public_host=values.get("TRAFFIC_RAG_PUBLIC_HOST", PUBLIC_HOST),
         api_host=values.get("TRAFFIC_RAG_API_HOST", API_HOST),
         ops_host=values.get("TRAFFIC_RAG_OPS_HOST", OPS_HOST),
@@ -401,6 +527,10 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         app_root=root,
         corpus_dir=_path(values.get("TRAFFIC_RAG_CORPUS_DIR"), root / "corpus" / "current"),
         sqlite_path=_path(values.get("TRAFFIC_RAG_SQLITE_PATH"), root / "state" / "runtime.sqlite3"),
+        demo_history_path=_path(
+            values.get("TRAFFIC_RAG_DEMO_HISTORY_PATH"),
+            root / "state" / "demo-history.sqlite3",
+        ),
         state_db_path=_path(values.get("TRAFFIC_RAG_STATE_DB_PATH"), root / "state" / "runtime.sqlite3")
         if values.get("TRAFFIC_RAG_STATE_DB_PATH")
         else None,
@@ -419,11 +549,22 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         gemini_concurrency=_int_between("TRAFFIC_RAG_GEMINI_CONCURRENCY", values.get("TRAFFIC_RAG_GEMINI_CONCURRENCY"), default=8, minimum=1, maximum=32),
         supported_corpus_schema_versions=_csv(values.get("TRAFFIC_RAG_SUPPORTED_CORPUS_SCHEMA_VERSIONS"), SUPPORTED_CORPUS_SCHEMA_VERSIONS),
         bind_host=values.get("TRAFFIC_RAG_BIND_HOST", "127.0.0.1"),
-        bind_port=_int_between("TRAFFIC_RAG_BIND_PORT", values.get("TRAFFIC_RAG_BIND_PORT"), default=8000, minimum=1, maximum=65535),
+        bind_port=_int_between(
+            "TRAFFIC_RAG_BIND_PORT",
+            values.get("TRAFFIC_RAG_BIND_PORT"),
+            default=8010 if app_mode == AppMode.DEMO_IP else 8000,
+            minimum=1,
+            maximum=65535,
+        ),
         uvicorn_workers=_int_between("TRAFFIC_RAG_UVICORN_WORKERS", values.get("TRAFFIC_RAG_UVICORN_WORKERS"), default=1, minimum=1, maximum=8),
         cloudflared_protocol=values.get("TRAFFIC_RAG_CLOUDFLARED_PROTOCOL", "http2"),
         deployment_runtime=values.get("TRAFFIC_RAG_DEPLOYMENT_RUNTIME", "direct_python"),
-        process_supervisor=values.get("TRAFFIC_RAG_PROCESS_SUPERVISOR", "supervisor_daytona_entrypoint"),
+        process_supervisor=values.get(
+            "TRAFFIC_RAG_PROCESS_SUPERVISOR",
+            "supervisor_demo_entrypoint"
+            if app_mode == AppMode.DEMO_IP
+            else "supervisor_daytona_entrypoint",
+        ),
         default_retriever=values.get("TRAFFIC_RAG_DEFAULT_RETRIEVER", "bm25_safe_router"),
         rollback_retriever=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
         rollback_retriever_variant=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
@@ -473,6 +614,90 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         ),
         docs_enabled=_bool("TRAFFIC_RAG_DOCS_ENABLED", values.get("TRAFFIC_RAG_DOCS_ENABLED"), default=False),
         dry_run_auth=not production_env,
+        global_rpm=_int_between(
+            "TRAFFIC_RAG_GLOBAL_RPM",
+            values.get("TRAFFIC_RAG_GLOBAL_RPM"),
+            default=60,
+            minimum=1,
+            maximum=10_000,
+        ),
+        session_rpm=_int_between(
+            "TRAFFIC_RAG_SESSION_RPM",
+            values.get("TRAFFIC_RAG_SESSION_RPM"),
+            default=6,
+            minimum=1,
+            maximum=1_000,
+        ),
+        session_daily_limit=_int_between(
+            "TRAFFIC_RAG_SESSION_DAILY_LIMIT",
+            values.get("TRAFFIC_RAG_SESSION_DAILY_LIMIT"),
+            default=30,
+            minimum=1,
+            maximum=100_000,
+        ),
+        demo_owner_rpm=_int_between(
+            "TRAFFIC_RAG_DEMO_OWNER_RPM",
+            values.get("TRAFFIC_RAG_DEMO_OWNER_RPM"),
+            default=12,
+            minimum=1,
+            maximum=1_000,
+        ),
+        demo_network_rpm=_int_between(
+            "TRAFFIC_RAG_DEMO_NETWORK_RPM",
+            values.get("TRAFFIC_RAG_DEMO_NETWORK_RPM"),
+            default=30,
+            minimum=1,
+            maximum=5_000,
+        ),
+        demo_session_attempts_per_5m=_int_between(
+            "TRAFFIC_RAG_DEMO_SESSION_ATTEMPTS_PER_5M",
+            values.get("TRAFFIC_RAG_DEMO_SESSION_ATTEMPTS_PER_5M"),
+            default=30,
+            minimum=1,
+            maximum=5_000,
+        ),
+        demo_history_read_rpm=_int_between(
+            "TRAFFIC_RAG_DEMO_HISTORY_READ_RPM",
+            values.get("TRAFFIC_RAG_DEMO_HISTORY_READ_RPM"),
+            default=120,
+            minimum=1,
+            maximum=10_000,
+        ),
+        demo_history_mutation_rpm=_int_between(
+            "TRAFFIC_RAG_DEMO_HISTORY_MUTATION_RPM",
+            values.get("TRAFFIC_RAG_DEMO_HISTORY_MUTATION_RPM"),
+            default=30,
+            minimum=1,
+            maximum=5_000,
+        ),
+        demo_network_history_read_rpm=_int_between(
+            "TRAFFIC_RAG_DEMO_NETWORK_HISTORY_READ_RPM",
+            values.get("TRAFFIC_RAG_DEMO_NETWORK_HISTORY_READ_RPM"),
+            default=240,
+            minimum=1,
+            maximum=20_000,
+        ),
+        demo_network_history_mutation_rpm=_int_between(
+            "TRAFFIC_RAG_DEMO_NETWORK_HISTORY_MUTATION_RPM",
+            values.get("TRAFFIC_RAG_DEMO_NETWORK_HISTORY_MUTATION_RPM"),
+            default=60,
+            minimum=1,
+            maximum=10_000,
+        ),
+        demo_network_sse_concurrency=_int_between(
+            "TRAFFIC_RAG_DEMO_NETWORK_SSE_CONCURRENCY",
+            values.get("TRAFFIC_RAG_DEMO_NETWORK_SSE_CONCURRENCY"),
+            default=8,
+            minimum=1,
+            maximum=1_000,
+        ),
+        global_sse_concurrency=_int_between(
+            "TRAFFIC_RAG_GLOBAL_SSE_CONCURRENCY",
+            values.get("TRAFFIC_RAG_GLOBAL_SSE_CONCURRENCY"),
+            default=40,
+            minimum=1,
+            maximum=10_000,
+        ),
         turnstile_verify_timeout_seconds=_int_between(
             "TRAFFIC_RAG_TURNSTILE_VERIFY_TIMEOUT_SECONDS",
             values.get("TRAFFIC_RAG_TURNSTILE_VERIFY_TIMEOUT_SECONDS"),
@@ -517,7 +742,13 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             maximum=15,
         ),
         global_daily_limit=_int_between("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT", values.get("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT"), default=4000, minimum=1, maximum=4000),
-        per_project_rpm=_int_between("TRAFFIC_RAG_PER_PROJECT_RPM", values.get("TRAFFIC_RAG_PER_PROJECT_RPM"), default=12, minimum=1, maximum=12),
+        per_project_rpm=_int_between(
+            "TRAFFIC_RAG_PER_PROJECT_RPM",
+            values.get("TRAFFIC_RAG_PER_PROJECT_RPM"),
+            default=45 if app_mode == AppMode.DEMO_IP else 12,
+            minimum=1,
+            maximum=60,
+        ),
         per_project_daily_limit=_int_between(
             "TRAFFIC_RAG_PER_PROJECT_DAILY_LIMIT",
             values.get("TRAFFIC_RAG_PER_PROJECT_DAILY_LIMIT"),
@@ -630,10 +861,31 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             minimum=10,
             maximum=3600,
         ),
-        history_enabled=_bool(
-            "TRAFFIC_RAG_HISTORY_ENABLED",
-            values.get("TRAFFIC_RAG_HISTORY_ENABLED"),
-            default=False,
+        history_enabled=history_backend != HistoryBackend.DISABLED,
+        demo_history_ttl_seconds=_int_between(
+            "TRAFFIC_RAG_DEMO_HISTORY_TTL_SECONDS",
+            values.get("TRAFFIC_RAG_DEMO_HISTORY_TTL_SECONDS"),
+            default=7 * 24 * 60 * 60,
+            minimum=3600,
+            maximum=30 * 24 * 60 * 60,
+        ),
+        demo_device_cookie_name=values.get(
+            "TRAFFIC_RAG_DEMO_DEVICE_COOKIE_NAME",
+            "__Host-traffic_rag_demo_device",
+        ),
+        demo_device_cookie_lifetime_seconds=_int_between(
+            "TRAFFIC_RAG_DEMO_DEVICE_COOKIE_LIFETIME_SECONDS",
+            values.get("TRAFFIC_RAG_DEMO_DEVICE_COOKIE_LIFETIME_SECONDS"),
+            default=7 * 24 * 60 * 60,
+            minimum=3600,
+            maximum=30 * 24 * 60 * 60,
+        ),
+        demo_ipv6_prefix_length=_int_between(
+            "TRAFFIC_RAG_DEMO_IPV6_PREFIX_LENGTH",
+            values.get("TRAFFIC_RAG_DEMO_IPV6_PREFIX_LENGTH"),
+            default=64,
+            minimum=48,
+            maximum=128,
         ),
         supabase_url=values.get("TRAFFIC_RAG_SUPABASE_URL", ""),
         supabase_jwks_url=values.get("TRAFFIC_RAG_SUPABASE_JWKS_URL", ""),
@@ -677,17 +929,17 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         memory_compaction_enabled=_bool(
             "TRAFFIC_RAG_MEMORY_COMPACTION_ENABLED",
             values.get("TRAFFIC_RAG_MEMORY_COMPACTION_ENABLED"),
-            default=True,
+            default=app_mode != AppMode.DEMO_IP,
         ),
         memory_context_enabled=_bool(
             "TRAFFIC_RAG_MEMORY_CONTEXT_ENABLED",
             values.get("TRAFFIC_RAG_MEMORY_CONTEXT_ENABLED"),
-            default=True,
+            default=app_mode != AppMode.DEMO_IP,
         ),
         memory_rebuild_enabled=_bool(
             "TRAFFIC_RAG_MEMORY_REBUILD_ENABLED",
             values.get("TRAFFIC_RAG_MEMORY_REBUILD_ENABLED"),
-            default=True,
+            default=app_mode != AppMode.DEMO_IP,
         ),
         memory_context_token_budget=_int_between(
             "TRAFFIC_RAG_MEMORY_CONTEXT_TOKEN_BUDGET",
@@ -755,7 +1007,7 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         clarification_enabled=_bool(
             "TRAFFIC_RAG_CLARIFICATION_ENABLED",
             values.get("TRAFFIC_RAG_CLARIFICATION_ENABLED"),
-            default=True,
+            default=app_mode != AppMode.DEMO_IP,
         ),
         clarification_catalog_path=Path(
             values.get("TRAFFIC_RAG_CLARIFICATION_CATALOG_PATH", "config/clarification_intents.yaml")
