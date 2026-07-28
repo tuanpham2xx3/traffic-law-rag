@@ -400,6 +400,12 @@ CREATE TABLE IF NOT EXISTS commercial_audit_log (
 CREATE INDEX IF NOT EXISTS idx_commercial_audit_target_created
   ON commercial_audit_log(target_type, target_id, created_at);
 """),
+    (11, """
+ALTER TABLE sessions ADD COLUMN owner_hash TEXT;
+ALTER TABLE sessions ADD COLUMN abuse_key TEXT;
+CREATE INDEX IF NOT EXISTS idx_sessions_owner_hash
+  ON sessions(owner_hash);
+"""),
 )
 
 
@@ -1152,14 +1158,31 @@ class SQLiteStore:
             )
         return event_id
 
-    def create_session(self, *, session_hash: str, csrf_hash: str, expires_at: float) -> None:
+    def create_session(
+        self,
+        *,
+        session_hash: str,
+        csrf_hash: str,
+        expires_at: float,
+        owner_hash: str | None = None,
+        abuse_key: str | None = None,
+    ) -> None:
         with self.connect() as conn:
             conn.execute(
                 """
-                INSERT INTO sessions(session_hash, csrf_hash, created_at, expires_at)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO sessions(
+                  session_hash, csrf_hash, created_at, expires_at, owner_hash, abuse_key
+                )
+                VALUES (?, ?, ?, ?, ?, ?)
                 """,
-                (session_hash, csrf_hash, time.time(), expires_at),
+                (
+                    session_hash,
+                    csrf_hash,
+                    time.time(),
+                    expires_at,
+                    owner_hash,
+                    abuse_key,
+                ),
             )
 
     def get_session(self, session_hash: str) -> dict[str, Any] | None:
@@ -1353,48 +1376,51 @@ class SQLiteStore:
         """Consume all quota layers atomically, or consume none on rejection."""
         current = int(time.time() if now is None else now)
         prepared: list[tuple[str, str, int, int, int]] = []
-        with self.connect() as conn:
-            conn.execute("BEGIN IMMEDIATE")
-            conn.execute(
-                "DELETE FROM quota_counters WHERE window_start < ?",
-                (current - 172_800,),
-            )
-            row_count = int(
-                conn.execute("SELECT COUNT(*) AS count FROM quota_counters").fetchone()["count"]
-            )
-            if row_count >= 100_000:
-                return LayeredQuotaDecision(
-                    allowed=False,
-                    scope="quota_capacity",
-                    retry_after_seconds=60,
+        try:
+            with self.connect() as conn:
+                conn.execute("BEGIN IMMEDIATE")
+                conn.execute(
+                    "DELETE FROM quota_counters WHERE window_start < ?",
+                    (current - 172_800,),
                 )
-            for scope, key, window_seconds, limit in layers:
-                window_start = current - current % window_seconds
-                row = conn.execute(
-                    """
-                    SELECT count FROM quota_counters
-                    WHERE scope = ? AND key = ? AND window_start = ?
-                    """,
-                    (scope, key, window_start),
-                ).fetchone()
-                count = int(row["count"]) if row else 0
-                if count >= limit:
+                row_count = int(
+                    conn.execute("SELECT COUNT(*) AS count FROM quota_counters").fetchone()["count"]
+                )
+                if row_count >= 100_000:
                     return LayeredQuotaDecision(
                         allowed=False,
-                        scope=scope,
-                        retry_after_seconds=max(1, window_start + window_seconds - current),
+                        scope="quota_capacity",
+                        retry_after_seconds=60,
                     )
-                prepared.append((scope, key, window_start, count + 1, window_seconds))
-            for scope, key, window_start, count, _ in prepared:
-                conn.execute(
-                    """
-                    INSERT INTO quota_counters(scope, key, window_start, count)
-                    VALUES (?, ?, ?, ?)
-                    ON CONFLICT(scope, key, window_start)
-                    DO UPDATE SET count = excluded.count
-                    """,
-                    (scope, key, window_start, count),
-                )
+                for scope, key, window_seconds, limit in layers:
+                    window_start = current - current % window_seconds
+                    row = conn.execute(
+                        """
+                        SELECT count FROM quota_counters
+                        WHERE scope = ? AND key = ? AND window_start = ?
+                        """,
+                        (scope, key, window_start),
+                    ).fetchone()
+                    count = int(row["count"]) if row else 0
+                    if count >= limit:
+                        return LayeredQuotaDecision(
+                            allowed=False,
+                            scope=scope,
+                            retry_after_seconds=max(1, window_start + window_seconds - current),
+                        )
+                    prepared.append((scope, key, window_start, count + 1, window_seconds))
+                for scope, key, window_start, count, _ in prepared:
+                    conn.execute(
+                        """
+                        INSERT INTO quota_counters(scope, key, window_start, count)
+                        VALUES (?, ?, ?, ?)
+                        ON CONFLICT(scope, key, window_start)
+                        DO UPDATE SET count = excluded.count
+                        """,
+                        (scope, key, window_start, count),
+                    )
+        except sqlite3.Error as exc:
+            raise StorageError("quota storage unavailable") from exc
         return LayeredQuotaDecision(allowed=True)
 
     def consume_provider_budget(self, *, limit: int, now: int | None = None) -> QuotaDecision:

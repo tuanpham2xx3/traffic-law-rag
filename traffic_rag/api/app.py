@@ -34,7 +34,11 @@ from traffic_rag.auth.security import (
     verify_csrf,
     trusted_cloudflare_client_ip,
 )
-from traffic_rag.config import ProductionConfig, load_production_config
+from traffic_rag.auth.demo_identity import (
+    DemoIdentityError,
+    DemoIpIdentityResolver,
+)
+from traffic_rag.config import HistoryBackend, ProductionConfig, load_production_config
 from traffic_rag.backup import BackupManifestError, backup_health_from_file, evaluate_backup_health
 from traffic_rag.commercial import (
     CommercialCatalog,
@@ -830,6 +834,7 @@ class ProductionState:
         session_signer: SessionSigner,
         turnstile: TurnstileVerifier,
         access: AccessVerifier,
+        demo_identity: DemoIpIdentityResolver | None = None,
         alert_transport: AlertTransport | None = None,
         user_auth: SupabaseJWTVerifier | None = None,
         chat_history: ChatHistoryRepository | None = None,
@@ -847,6 +852,7 @@ class ProductionState:
         self.session_signer = session_signer
         self.turnstile = turnstile
         self.access = access
+        self.demo_identity = demo_identity
         self.alert_transport = alert_transport
         self.user_auth = user_auth
         self.chat_history = chat_history
@@ -1469,6 +1475,8 @@ def create_app(
     clarification_catalog: IntentCatalog | None = None,
     commercial_catalog: CommercialCatalog | None = None,
     intake_agent: IntakeAgent | None = None,
+    demo_identity: DemoIpIdentityResolver | None = None,
+    demo_identity_secret: str | None = None,
 ) -> FastAPI:
     config = (config or load_production_config()).validate()
     store = store or SQLiteStore(config.sqlite_path)
@@ -1482,7 +1490,7 @@ def create_app(
         raise AuthError("test Turnstile verifier is forbidden in production")
     if config.is_production and access is not None and access.test_secret:
         raise AuthError("test Access verifier is forbidden in production")
-    if config.history_enabled:
+    if config.history_backend == HistoryBackend.SUPABASE:
         user_auth = user_auth or SupabaseJWTVerifier(
             issuer=config.supabase_jwt_issuer,
             audience=config.supabase_jwt_audience,
@@ -1519,6 +1527,13 @@ def create_app(
             os.environ.get(config.chat_encryption_key_env, ""),
             key_version=config.chat_encryption_key_version,
         )
+    if config.is_demo:
+        demo_identity = demo_identity or DemoIpIdentityResolver(
+            secret=demo_identity_secret
+            or os.environ.get(config.demo_identity_secret_env, ""),
+            mode=config.demo_identity_mode,
+            ipv6_prefix_length=config.demo_ipv6_prefix_length,
+        )
     if config.clarification_enabled and clarification_catalog is None:
         clarification_catalog = load_intent_catalog(config.clarification_catalog_path)
     if intake_agent is None and os.environ.get("TRAFFIC_RAG_GEMMA_INTAKE_ENABLED", "").casefold() in {
@@ -1551,6 +1566,7 @@ def create_app(
             clock_skew_seconds=config.auth_clock_skew_seconds,
             request_timeout_seconds=config.auth_request_timeout_seconds,
         ),
+        demo_identity=demo_identity,
         alert_transport=alert_transport,
         user_auth=user_auth,
         chat_history=chat_history,
@@ -1978,6 +1994,37 @@ def create_app(
             require_exact_origin(config, origin)
         except AuthError:
             raise _safe_http_error(403, "forbidden")
+        identity = None
+        if config.is_demo:
+            if state.demo_identity is None:
+                raise _safe_http_error(503, "demo identity unavailable", retry_after=5)
+            try:
+                identity = state.demo_identity.resolve(
+                    peer_host=request.client.host if request.client else None,
+                    cf_connecting_ip=request.headers.get("cf-connecting-ip"),
+                    device_cookie=request.cookies.get(config.demo_device_cookie_name),
+                )
+            except DemoIdentityError:
+                raise _safe_http_error(403, "trusted client identity required")
+            try:
+                session_attempt = state.store.consume_quota_layers(
+                    layers=(
+                        (
+                            "demo:session_attempt",
+                            identity.abuse_key,
+                            300,
+                            config.demo_session_attempts_per_5m,
+                        ),
+                    )
+                )
+            except StorageError:
+                raise _safe_http_error(503, "session admission unavailable", retry_after=5)
+            if not session_attempt.allowed:
+                raise _safe_http_error(
+                    429,
+                    "session rate limited",
+                    retry_after=session_attempt.retry_after_seconds,
+                )
         payload = await request.json()
         if payload.get("action") != "chat_session":
             raise _safe_http_error(400, "invalid action")
@@ -1986,7 +2033,9 @@ def create_app(
                 token=str(payload.get("turnstile_token") or ""),
                 expected_action="chat_session",
                 expected_hostname=config.public_host,
-                remote_ip=trusted_cloudflare_client_ip(
+                remote_ip=None
+                if config.is_demo
+                else trusted_cloudflare_client_ip(
                     peer_host=request.client.host if request.client else None,
                     header_value=request.headers.get("cf-connecting-ip"),
                 ),
@@ -1996,7 +2045,13 @@ def create_app(
         except AuthError:
             raise _safe_http_error(403, "turnstile rejected")
         bundle = state.session_signer.issue(lifetime_seconds=config.session_lifetime_seconds)
-        state.store.create_session(session_hash=bundle.session_hash, csrf_hash=bundle.csrf_hash, expires_at=bundle.expires_at)
+        state.store.create_session(
+            session_hash=bundle.session_hash,
+            csrf_hash=bundle.csrf_hash,
+            expires_at=bundle.expires_at,
+            owner_hash=identity.owner_hash if identity else None,
+            abuse_key=identity.abuse_key if identity else None,
+        )
         response.set_cookie(
             config.session_cookie_name,
             bundle.cookie_value,
@@ -2006,6 +2061,16 @@ def create_app(
             samesite="lax",
             path="/",
         )
+        if identity is not None:
+            response.set_cookie(
+                config.demo_device_cookie_name,
+                identity.device_cookie_value,
+                max_age=config.demo_device_cookie_lifetime_seconds,
+                secure=True,
+                httponly=True,
+                samesite="lax",
+                path="/",
+            )
         return {"csrf_token": bundle.csrf_token, "expires_at": bundle.expires_at}
 
     @app.post("/v1/ask")
@@ -3637,6 +3702,8 @@ def create_fastapi_app(
     session_secret: str | None = None,
     migrate: bool = True,
     commercial_catalog: CommercialCatalog | None = None,
+    demo_identity: DemoIpIdentityResolver | None = None,
+    demo_identity_secret: str | None = None,
 ) -> FastAPI:
     """Compatibility alias for :func:`create_app`.
 
@@ -3653,4 +3720,6 @@ def create_fastapi_app(
         access=access,
         session_secret=session_secret,
         commercial_catalog=commercial_catalog,
+        demo_identity=demo_identity,
+        demo_identity_secret=demo_identity_secret,
     )
