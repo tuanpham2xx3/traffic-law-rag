@@ -1,0 +1,48 @@
+{
+  "captured_at": null,
+  "account_plan": null,
+  "tunnel": {
+    "id": null,
+    "management": "local",
+    "credential_type": "tunnel-scoped-json",
+    "cloudflared_version": null,
+    "binary_sha256": null,
+    "config_path": "/home/tuan/traffic-rag-demo/cloudflared/config.yml"
+  },
+  "access": {
+    "application_id": null,
+    "audience": null,
+    "policy_id": null,
+    "owner_email": null,
+    "mfa_enforced": false,
+    "session_duration_hours": 8,
+    "bypass_policy_present": null,
+    "everyone_policy_present": null
+  },
+  "turnstile": {
+    "widget_id": null,
+    "mode": "managed",
+    "allowed_hostnames": [
+      "demo-hoidapgiaothong.pqt69.site"
+    ]
+  },
+  "waf": {
+    "managed_ruleset_id": null,
+    "managed_ruleset_version": null,
+    "override_ids": [],
+    "request_body_logging_disabled": null
+  },
+  "rate_rules": [],
+  "bot": {
+    "product": null,
+    "enabled": null,
+    "json_and_sse_compatibility_smoke": null
+  },
+  "dns": {
+    "frontend_points_directly_to_vercel": null,
+    "frontend_cloudflare_proxy_enabled": false,
+    "api_tunnel_route_id": null,
+    "ops_tunnel_route_id": null
+  },
+  "ready_for_public_ops": false
+}

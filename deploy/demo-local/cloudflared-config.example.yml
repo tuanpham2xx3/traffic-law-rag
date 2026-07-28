@@ -1,0 +1,10 @@
+tunnel: <demo-tunnel-uuid>
+credentials-file: /home/tuan/traffic-rag-demo/cloudflared/<demo-tunnel-uuid>.json
+protocol: http2
+
+ingress:
+  - hostname: demo-apihoidapgiaothong.pqt69.site
+    service: http://127.0.0.1:8010
+  - hostname: demo-opshoidapgiaothong.pqt69.site
+    service: http://127.0.0.1:8010
+  - service: http_status:404
