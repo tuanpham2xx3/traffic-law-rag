@@ -373,29 +373,17 @@ function App() {
   }, [authReady, authenticated, authRevision, planCatalog])
 
   useEffect(() => {
+    if (PUBLIC_DEMO) return
     if (!authReady) return
     let cancelled = false
-    if (PUBLIC_DEMO && session.status !== 'ready') {
-      if (conversations.length === 0) {
-        const first = createConversation()
-        setConversations([first])
-        setActiveId(first.id)
-      }
-      return () => {
-        cancelled = true
-      }
-    }
-    if (!PUBLIC_DEMO && !authenticated) {
+    if (!authenticated) {
       setConversations([])
       setActiveId('')
       return () => {
         cancelled = true
       }
     }
-    const historyReady = PUBLIC_DEMO
-      ? Promise.resolve(true)
-      : refreshAuthForServerRead()
-    void historyReady
+    void refreshAuthForServerRead()
       .then((ready) => (ready ? loadConversations() : []))
       .then((stored) => {
         if (cancelled) return
@@ -420,7 +408,41 @@ function App() {
     return () => {
       cancelled = true
     }
-  }, [authReady, authenticated, authRevision, conversations.length, session.status])
+  }, [authReady, authenticated, authRevision])
+
+  useEffect(() => {
+    if (!PUBLIC_DEMO || !authReady) return
+    let cancelled = false
+    if (session.status !== 'ready') {
+      const first = createConversation()
+      setConversations((current) => (current.length > 0 ? current : [first]))
+      setActiveId((current) => current || first.id)
+      return () => {
+        cancelled = true
+      }
+    }
+    void loadConversations()
+      .then((stored) => {
+        if (cancelled) return
+        if (stored.length > 0) {
+          setConversations(stored)
+          setActiveId(stored[0].id)
+          return
+        }
+        const first = createConversation()
+        setConversations([first])
+        setActiveId(first.id)
+      })
+      .catch((error) => {
+        if (cancelled) return
+        const recovery = userFacingErrorState(error)
+        setOperationError(`Chưa tải được lịch sử hội thoại: ${recovery.message}`)
+        if (recovery.requiresSessionRecovery) setSession({ status: 'missing', message: recovery.message })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [authReady, session.status])
 
   useEffect(() => {
     if (session.status !== 'ready' || session.mock) return
