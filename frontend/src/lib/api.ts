@@ -11,6 +11,7 @@ import type {
   SessionState,
 } from '../types'
 import { displayTextFromCitationId } from './citationDisplay'
+import { PUBLIC_DEMO } from './runtimeMode'
 
 const API_BASE = import.meta.env.VITE_TRAFFIC_RAG_API_BASE?.replace(/\/$/, '') ?? ''
 const OPS_BASE =
@@ -164,6 +165,10 @@ export function hasAuthenticatedUser(): boolean {
 function authenticatedHeaders(extra: Record<string, string> = {}): Record<string, string> {
   if (!supabaseAccessToken) throw new ApiRequestError(401, 'authentication_required', 'Authentication required')
   return { ...extra, authorization: `Bearer ${supabaseAccessToken}` }
+}
+
+function historyHeaders(extra: Record<string, string> = {}): Record<string, string> {
+  return PUBLIC_DEMO ? extra : authenticatedHeaders(extra)
 }
 
 const MOCK_PLAN_CATALOG: CommercialPlanCatalog = {
@@ -357,7 +362,7 @@ export async function renameConversation(conversationId: string, title: string, 
     `/v1/conversations/${encodeURIComponent(conversationId)}`,
     {
       method: 'PATCH',
-      headers: authenticatedHeaders({ 'content-type': 'application/json', 'x-csrf-token': csrfToken }),
+      headers: historyHeaders({ 'content-type': 'application/json', 'x-csrf-token': csrfToken }),
       body: JSON.stringify({ title }),
     },
   )
@@ -368,7 +373,15 @@ export async function deleteConversation(conversationId: string, csrfToken: stri
   if (MOCK_API) return
   await historyRequest<void>(`/v1/conversations/${encodeURIComponent(conversationId)}`, {
     method: 'DELETE',
-    headers: authenticatedHeaders({ 'x-csrf-token': csrfToken }),
+    headers: historyHeaders({ 'x-csrf-token': csrfToken }),
+  })
+}
+
+export async function clearConversations(csrfToken: string): Promise<void> {
+  if (MOCK_API) return
+  await historyRequest<void>('/v1/conversations', {
+    method: 'DELETE',
+    headers: historyHeaders({ 'x-csrf-token': csrfToken }),
   })
 }
 
@@ -606,7 +619,7 @@ export async function submitFeedback(input: {
   if (input.categories?.some((category) => !FEEDBACK_CATEGORY_ALLOWLIST.has(category))) {
     throw new ApiRequestError(400, 'invalid_feedback_category', 'Feedback category is not allowed')
   }
-  const headers: Record<string, string> = authenticatedHeaders({ 'content-type': 'application/json' })
+  const headers: Record<string, string> = historyHeaders({ 'content-type': 'application/json' })
   if (input.csrfToken) headers['x-csrf-token'] = input.csrfToken
   const response = await fetch(`${API_BASE}/v1/feedback`, {
     method: 'POST',
@@ -941,7 +954,7 @@ async function historyRequest<T>(path: string, init: RequestInit = {}): Promise<
     method: init.method ?? 'GET',
     credentials: 'include',
     ...init,
-    headers: init.headers ?? authenticatedHeaders({ accept: 'application/json' }),
+    headers: init.headers ?? historyHeaders({ accept: 'application/json' }),
   })
   if (!response.ok) throw await historyError(response)
   if (response.status === 204) return undefined as T

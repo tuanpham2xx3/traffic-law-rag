@@ -446,3 +446,26 @@ def test_demo_sse_network_and_global_concurrency_fail_closed(tmp_path: Path) -> 
 
     assert network_limited.status_code == 429
     assert global_limited.status_code == 429
+
+
+def test_demo_feedback_accepts_message_scope_without_login(tmp_path: Path) -> None:
+    client, _store = _client(tmp_path)
+    with client:
+        csrf = _session(client).json()["csrf_token"]
+        asked = client.post(
+            "/v1/ask",
+            headers=_demo_headers(csrf=csrf),
+            json={"idempotency_key": "feedback-demo", "message": "xin chào"},
+        )
+        completed = _wait_completed(client, asked.json()["request_id"])
+        feedback = client.post(
+            "/v1/feedback",
+            headers=_demo_headers(csrf=csrf),
+            json={
+                "message_id": completed["result"]["assistant_message_id"],
+                "rating": "like",
+                "categories": ["helpful"],
+            },
+        )
+
+    assert feedback.status_code == 204

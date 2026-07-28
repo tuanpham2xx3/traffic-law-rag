@@ -23,6 +23,7 @@ import {
   ask,
   createCheckout,
   createSession,
+  clearConversations,
   deleteConversation,
   loadAccountPlan,
   loadPlanCatalog,
@@ -62,6 +63,7 @@ import { EmptyState } from './components/EmptyState'
 import { MessageBubble } from './components/MessageBubble'
 import { SourcePanel } from './components/SourcePanel'
 import { chatPath, homePath, parsePublicRoute, sourcePath, type PublicRoute } from './lib/routes'
+import { PUBLIC_DEMO } from './lib/runtimeMode'
 import type {
   AnswerPayload,
   ChatMessage,
@@ -249,6 +251,13 @@ function App() {
 
   useEffect(() => {
     void createSession().then(setSession)
+    if (PUBLIC_DEMO) {
+      setSupabaseAccessToken(null)
+      setAuthenticated(false)
+      setAccount(null)
+      setAuthReady(true)
+      return
+    }
     if (DEV_AUTH_BYPASS) {
       setSupabaseAccessToken('dev-auth-bypass')
       setAuthenticated(true)
@@ -293,6 +302,7 @@ function App() {
   }
 
   useEffect(() => {
+    if (PUBLIC_DEMO) return
     let cancelled = false
     void loadPlanCatalog()
       .then((catalog) => {
@@ -309,6 +319,7 @@ function App() {
   }, [])
 
   useEffect(() => {
+    if (PUBLIC_DEMO) return
     if (!upgradeDialogOpen) return
     if (planCatalog.length > 0 && Date.now() - planCatalogLoadedAt < 300000) return
     let cancelled = false
@@ -328,6 +339,10 @@ function App() {
 
   useEffect(() => {
     if (!authReady) return
+    if (PUBLIC_DEMO) {
+      setAccountPlan(null)
+      return
+    }
     let cancelled = false
     if (!authenticated) {
       setAccountPlan(null)
@@ -360,14 +375,27 @@ function App() {
   useEffect(() => {
     if (!authReady) return
     let cancelled = false
-    if (!authenticated) {
+    if (PUBLIC_DEMO && session.status !== 'ready') {
+      if (conversations.length === 0) {
+        const first = createConversation()
+        setConversations([first])
+        setActiveId(first.id)
+      }
+      return () => {
+        cancelled = true
+      }
+    }
+    if (!PUBLIC_DEMO && !authenticated) {
       setConversations([])
       setActiveId('')
       return () => {
         cancelled = true
       }
     }
-    void refreshAuthForServerRead()
+    const historyReady = PUBLIC_DEMO
+      ? Promise.resolve(true)
+      : refreshAuthForServerRead()
+    void historyReady
       .then((ready) => (ready ? loadConversations() : []))
       .then((stored) => {
         if (cancelled) return
@@ -392,7 +420,7 @@ function App() {
     return () => {
       cancelled = true
     }
-  }, [authReady, authenticated, authRevision])
+  }, [authReady, authenticated, authRevision, conversations.length, session.status])
 
   useEffect(() => {
     if (session.status !== 'ready' || session.mock) return
@@ -445,6 +473,12 @@ function App() {
 
   useEffect(() => {
     if (!authReady) return
+    if (PUBLIC_DEMO) {
+      if (route.surface !== 'chat' && route.surface !== 'not_found') {
+        navigate(chatPath(), { replace: true })
+      }
+      return
+    }
     if (!authenticated && (route.surface === 'chat' || route.surface === 'history')) {
       setOperationError('')
       navigate(homePath(), { replace: true })
@@ -468,7 +502,7 @@ function App() {
     const routed = conversations.find((conversation) => conversation.id === route.conversationId)
     if (!routed) {
       setOperationError(
-        authenticated
+        authenticated || PUBLIC_DEMO
           ? 'Không tìm thấy hội thoại này trong lịch sử tài khoản.'
           : 'Đăng nhập bằng Google để vào chat và mở lịch sử hội thoại này.',
       )
@@ -476,7 +510,7 @@ function App() {
     }
     setOperationError('')
     if (activeId !== routed.id) setActiveId(routed.id)
-    if (!hasAuthenticatedUser() || routed.messages.length > 0 || isLocalConversationId(routed.id)) return
+    if ((!PUBLIC_DEMO && !hasAuthenticatedUser()) || routed.messages.length > 0 || isLocalConversationId(routed.id)) return
     void loadConversationMessages(routed.id)
       .then((messages) => {
         setConversations((current) =>
@@ -591,7 +625,7 @@ function App() {
       return
     }
     try {
-      if (hasAuthenticatedUser() && serverBacked && session.status === 'ready') {
+      if ((PUBLIC_DEMO || hasAuthenticatedUser()) && serverBacked && session.status === 'ready') {
         await deleteConversation(id, session.csrfToken)
       }
     } catch (error) {
@@ -623,7 +657,7 @@ function App() {
       return
     }
     try {
-      if (hasAuthenticatedUser() && serverBacked && session.status === 'ready') {
+      if ((PUBLIC_DEMO || hasAuthenticatedUser()) && serverBacked && session.status === 'ready') {
         await renameConversation(id, clean, session.csrfToken)
       }
       updateConversation(id, (conversation) => ({
@@ -641,7 +675,7 @@ function App() {
     setActiveId(id)
     navigate(isLocalConversationId(id) ? chatPath() : chatPath(id))
     const selected = conversations.find((item) => item.id === id)
-    if (!hasAuthenticatedUser() || !selected || selected.messages.length > 0 || isLocalConversationId(id)) return
+    if ((!PUBLIC_DEMO && !hasAuthenticatedUser()) || !selected || selected.messages.length > 0 || isLocalConversationId(id)) return
     const revision = authRevisionRef.current
     try {
       const messages = await loadConversationMessages(id)
@@ -655,6 +689,30 @@ function App() {
   function refreshSession() {
     setSession({ status: 'checking' })
     void createSession().then(setSession)
+  }
+
+  async function clearDemoHistory() {
+    if (!PUBLIC_DEMO || session.status !== 'ready') return
+    if (!window.confirm('Xóa toàn bộ lịch sử demo trên thiết bị và mạng hiện tại?')) return
+    setOperationError('')
+    try {
+      await clearConversations(session.csrfToken)
+      activeRequestCleanup.current?.()
+      activeRequestCleanup.current = null
+      requestInFlight.current = false
+      setIsSending(false)
+      const first = createConversation()
+      setConversations([first])
+      setActiveId(first.id)
+      setSearch('')
+      setSession({
+        status: 'missing',
+        message: 'Lịch sử đã được xóa. Xác minh lại để tạo danh tính demo mới.',
+      })
+      navigate(chatPath(), { replace: true })
+    } catch (error) {
+      setOperationError(`Chưa xóa được toàn bộ lịch sử: ${userFacingError(error)}`)
+    }
   }
 
   function selectCitation(citation: Citation) {
@@ -1011,14 +1069,14 @@ function App() {
     )
   }
 
-  const ready = authenticated || session.status === 'ready'
+  const ready = PUBLIC_DEMO ? session.status === 'ready' : authenticated || session.status === 'ready'
   const canSend = ready && composer.trim().length > 0 && !isSending
   const showChatRoute = route.surface === 'chat'
   const sourceAvailable = sourceCitations.length > 0
   const showSourcePanel = showChatRoute && sourceOpen && sourceAvailable
 
   if (!authReady) return <div className="session-band">Đang kiểm tra đăng nhập...</div>
-  if (route.surface === 'home' || route.surface === 'login') {
+  if (!PUBLIC_DEMO && (route.surface === 'home' || route.surface === 'login')) {
     return (
       <AuthSurface
         configured={authConfigured}
@@ -1072,12 +1130,14 @@ function App() {
             onDelete={removeChat}
             onRename={renameChat}
             authenticated={authenticated}
+            demoMode={PUBLIC_DEMO}
             account={account}
             authAvailable={authConfigured}
             authEntryVisible={true}
             onLogin={() => navigate(homePath())}
             onUpgrade={() => setUpgradeDialogOpen(true)}
             onLogout={() => void handleSignOut()}
+            onClearAll={() => void clearDemoHistory()}
           />
           <div
             className="sidebar-resizer"
@@ -1129,6 +1189,7 @@ function App() {
                 onDelete={removeChat}
                 onRename={renameChat}
                 authenticated={authenticated}
+                demoMode={PUBLIC_DEMO}
                 account={account}
                 authAvailable={authConfigured}
                 authEntryVisible={true}
@@ -1141,6 +1202,7 @@ function App() {
                   setUpgradeDialogOpen(true)
                 }}
                 onLogout={() => void handleSignOut()}
+                onClearAll={() => void clearDemoHistory()}
               />
             </Dialog.Content>
           </Dialog.Portal>
@@ -1193,6 +1255,13 @@ function App() {
           </div>
 
           {operationError ? <div className="operation-error" role="alert">{operationError}</div> : null}
+
+          {PUBLIC_DEMO ? (
+            <div className="demo-privacy-banner" role="note">
+              <strong>Demo công khai</strong>
+              <span>Không cần đăng nhập. Lịch sử được mã hóa, gắn với IP và cookie thiết bị, tự xóa sau 7 ngày.</span>
+            </div>
+          ) : null}
 
           {!authenticated ? (
             <section
@@ -1318,13 +1387,15 @@ function App() {
             </Dialog.Portal>
           </Dialog.Root>
 
-          <UpgradePlanDialog
-            open={upgradeDialogOpen}
-            onOpenChange={setUpgradeDialogOpen}
-            plans={planCatalog}
-            accountPlan={accountPlan}
-            session={session}
-          />
+          {!PUBLIC_DEMO ? (
+            <UpgradePlanDialog
+              open={upgradeDialogOpen}
+              onOpenChange={setUpgradeDialogOpen}
+              plans={planCatalog}
+              accountPlan={accountPlan}
+              session={session}
+            />
+          ) : null}
         </main>
       </div>
     </Tooltip.Provider>
@@ -1627,12 +1698,14 @@ function SidebarContent({
   onDelete,
   onRename,
   authenticated,
+  demoMode,
   account,
   authAvailable,
   authEntryVisible,
   onLogin,
   onUpgrade,
   onLogout,
+  onClearAll,
 }: {
   conversations: Conversation[]
   activeId: string
@@ -1645,14 +1718,16 @@ function SidebarContent({
   onDelete: (id: string) => void
   onRename: (id: string, title: string) => void
   authenticated: boolean
+  demoMode: boolean
   account: AccountSummary | null
   authAvailable: boolean
   authEntryVisible: boolean
   onLogin: () => void
   onUpgrade: () => void
   onLogout: () => void
+  onClearAll: () => void
 }) {
-  const showHistory = authenticated
+  const showHistory = authenticated || demoMode
   const [accountMenuOpen, setAccountMenuOpen] = useState(false)
   const accountMenuRef = useRef<HTMLDivElement | null>(null)
   const accountInfo = account ?? { name: 'GptPlus', plan: 'Plus', initials: 'GP' }
@@ -1682,7 +1757,7 @@ function SidebarContent({
           <SquarePen size={18} />
           Đoạn chat mới
         </button>
-        {authAvailable && !authenticated && authEntryVisible ? (
+        {authAvailable && !authenticated && !demoMode && authEntryVisible ? (
           <>
             <AuthHistoryPrompt />
             <button type="button" className="history-login-link" onClick={onLogin}>
@@ -1735,6 +1810,15 @@ function SidebarContent({
           )}
         </div>
       </div>
+      {demoMode ? (
+        <div className="demo-sidebar-actions">
+          <p>Lịch sử demo được lưu tối đa 7 ngày.</p>
+          <button type="button" className="clear-demo-history" onClick={onClearAll}>
+            <Trash2 size={16} />
+            Xóa toàn bộ lịch sử
+          </button>
+        </div>
+      ) : null}
       {authenticated ? (
         <div ref={accountMenuRef} className="account-menu" data-open={accountMenuOpen}>
           {accountMenuOpen ? (

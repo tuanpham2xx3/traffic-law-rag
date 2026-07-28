@@ -554,6 +554,51 @@ describe('authenticated conversation history', () => {
   })
 })
 
+describe('public demo conversation history', () => {
+  it('uses cookie credentials without bearer and protects mutations with csrf', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_APP_MODE', 'demo_ip')
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.resetModules()
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ conversations: [], next_cursor: null })))
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        conversation_id: 'conversation-1',
+        title: 'Tên mới',
+        created_at: 1,
+        updated_at: 2,
+      })))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const historyApi = await import('./api')
+    historyApi.setSupabaseAccessToken(null)
+    await historyApi.loadConversations()
+    await historyApi.renameConversation('conversation-1', 'Tên mới', 'csrf-demo')
+    await historyApi.clearConversations('csrf-demo')
+
+    expect(fetchMock.mock.calls[0]).toEqual([
+      'https://api.example.test/v1/conversations',
+      {
+        method: 'GET',
+        credentials: 'include',
+        headers: { accept: 'application/json' },
+      },
+    ])
+    expect(fetchMock.mock.calls[1][1].headers).toEqual({
+      'content-type': 'application/json',
+      'x-csrf-token': 'csrf-demo',
+    })
+    expect(fetchMock.mock.calls[2]).toEqual([
+      'https://api.example.test/v1/conversations',
+      {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: { 'x-csrf-token': 'csrf-demo' },
+      },
+    ])
+  })
+})
+
 describe('request status, errors, and feedback API', () => {
   it('fetches request status with credentials in real API mode', async () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')

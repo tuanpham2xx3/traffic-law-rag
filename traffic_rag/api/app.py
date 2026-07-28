@@ -3029,8 +3029,23 @@ def create_app(
             cookie_value=session_cookie,
         )
         if config.is_demo:
-            _demo_principal_from_request(request, cookie_value=session_cookie, session=session)
+            demo_principal, _session = _demo_principal_from_request(
+                request,
+                cookie_value=session_cookie,
+                session=session,
+            )
         payload = await request.json()
+        if config.is_demo:
+            _message_id, _request_id, rating, categories, _comment = _validate_product_feedback_payload(payload)
+            state.store.record_safe_audit(
+                event_code="feedback_recorded",
+                actor_hash=demo_principal.user_id,
+                details={
+                    "rating": rating,
+                    "category_count": len(categories),
+                },
+            )
+            return Response(status_code=204)
         if config.history_enabled and state.analytics is not None and not config.is_demo:
             if state.user_auth is None or state.content_cipher is None:
                 raise _safe_http_error(503, "feedback unavailable")
