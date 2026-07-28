@@ -21,8 +21,8 @@ power loss makes the demo unavailable until WSL and the tunnel recover.
 
 1. Install Python 3, `venv`, Supervisor, and a pinned `cloudflared` binary.
 2. Run `prepare-layout.sh` from the repository.
-3. Replace every placeholder in
-   `/home/tuan/traffic-rag-demo/secrets/demo.env`.
+3. Run `generate-local-secrets.sh`, then replace every remaining placeholder
+   in `/home/tuan/traffic-rag-demo/secrets/demo.env`.
 4. Copy a validated corpus release and point `corpus/current` at it.
 5. Create a dedicated locally managed Cloudflare named tunnel. Put only its
    tunnel-scoped credential JSON under the demo `cloudflared` directory.
@@ -35,6 +35,9 @@ power loss makes the demo unavailable until WSL and the tunnel recover.
 
 Never put `cert.pem`, an account API token, a remotely managed tunnel token, or
 any application secret in this repository or in Supervisor configuration.
+`generate-local-secrets.sh` only fills the three local placeholders for
+session signing, anonymous identity derivation, and chat encryption. It never
+prints generated values and leaves already configured values unchanged.
 
 ## Cloudflare defense layers
 
