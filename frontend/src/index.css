@@ -1516,6 +1516,92 @@ input:focus-visible,
   color: var(--muted);
 }
 
+.demo-entry-gate {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 18%, rgb(121 175 164 / 0.16), transparent 34%),
+    var(--bg);
+}
+
+.demo-entry-card {
+  width: min(480px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 42px 38px 34px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.demo-entry-mark {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  color: var(--accent-foreground);
+  background: var(--accent-strong);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.demo-entry-card h1 {
+  font-size: clamp(24px, 5vw, 32px);
+  letter-spacing: -0.025em;
+}
+
+.demo-entry-copy {
+  max-width: 390px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.demo-entry-security {
+  width: 100%;
+  display: grid;
+  justify-items: stretch;
+  gap: 14px;
+  margin-top: 6px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel-muted);
+}
+
+.demo-entry-security .security-status {
+  justify-content: center;
+}
+
+.demo-entry-security .turnstile-slot {
+  margin-inline: auto;
+}
+
+.demo-entry-footnote {
+  max-width: 390px;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .demo-entry-gate {
+    padding: 14px;
+  }
+
+  .demo-entry-card {
+    padding: 32px 18px 26px;
+    border-radius: 18px;
+  }
+}
+
 .eyebrow {
   margin: 0 0 3px;
   color: var(--accent-strong);

@@ -1098,6 +1098,18 @@ function App() {
   const showSourcePanel = showChatRoute && sourceOpen && sourceAvailable
 
   if (!authReady) return <div className="session-band">Đang kiểm tra đăng nhập...</div>
+  if (PUBLIC_DEMO && session.status !== 'ready') {
+    return (
+      <DemoEntryGate
+        session={session}
+        onRetry={refreshSession}
+        onToken={(token) => {
+          setSession({ status: 'checking' })
+          void createSession(token).then(setSession)
+        }}
+      />
+    )
+  }
   if (!PUBLIC_DEMO && (route.surface === 'home' || route.surface === 'login')) {
     return (
       <AuthSurface
@@ -1285,7 +1297,7 @@ function App() {
             </div>
           ) : null}
 
-          {!authenticated ? (
+          {!PUBLIC_DEMO && !authenticated ? (
             <section
               className="session-band"
               data-visible={session.status !== 'ready'}
@@ -1691,6 +1703,37 @@ function TurnstileChallenge({ session, onToken }: { session: SessionState; onTok
 
   if (session.status !== 'missing' || !TURNSTILE_SITE_KEY) return null
   return <div ref={ref} className="turnstile-slot" aria-label="Xác minh Turnstile" />
+}
+
+function DemoEntryGate({
+  session,
+  onRetry,
+  onToken,
+}: {
+  session: SessionState
+  onRetry: () => void
+  onToken: (token: string) => void
+}) {
+  return (
+    <main className="demo-entry-gate">
+      <section className="demo-entry-card" aria-labelledby="demo-entry-title">
+        <div className="demo-entry-mark" aria-hidden="true">GT</div>
+        <p className="eyebrow">Hỏi Đáp Giao Thông</p>
+        <h1 id="demo-entry-title">Xác minh trước khi truy cập</h1>
+        <p className="demo-entry-copy">
+          Cloudflare đang kiểm tra trình duyệt để bảo vệ bản demo khỏi lưu lượng tự động.
+          Không cần đăng nhập.
+        </p>
+        <div className="demo-entry-security" data-status={session.status} aria-live="polite">
+          <SessionStatus session={session} onRetry={onRetry} />
+          <TurnstileChallenge session={session} onToken={onToken} />
+        </div>
+        <p className="demo-entry-footnote">
+          Chỉ sau khi xác minh thành công, giao diện chat và lịch sử hội thoại mới được tải.
+        </p>
+      </section>
+    </main>
+  )
 }
 
 function turnstileApi(): TurnstileApi | undefined {
