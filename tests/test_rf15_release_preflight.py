@@ -49,6 +49,7 @@ def test_release_manifest_builder_pins_complete_reviewed_tuple():
         "canonical_lf_path_sha256_v1"
     )
     assert len(manifest["runtime_corpus"]["content_tree"]["files"]) == 4
+    assert len(manifest["release_tuple_sha256"]) == 64
 
 
 def test_corpus_content_tree_is_path_order_and_line_ending_stable(tmp_path):

@@ -13,6 +13,7 @@ from traffic_eval.rf15_coverage.execution_contract import (
     sha256_canonical_text_file,
     write_text_lf,
 )
+from traffic_eval.rf15_coverage.release_identity import rf15_release_tuple_sha256
 from traffic_rag.query_understanding.legal_evidence_profiles import APPLICABILITY_RULES, PROFILES
 from traffic_rag.runtime import PROMPT_VERSION, RUNTIME_VERSION
 from traffic_rag.runtime.gemini import DEFAULT_MODEL_ID
@@ -78,7 +79,7 @@ def build_manifest(
         raise ValueError("promotion manifest is not pinned to the canonical fixture")
     if promotion_payload.get("approved_count") != len(contract_rows):
         raise ValueError("promotion manifest approved count does not match contract")
-    return {
+    manifest = {
         "schema_version": "rf15-release-manifest-v3",
         "release_state": "preflight_only",
         "git_commit": git_commit or _git_head(root),
@@ -134,6 +135,8 @@ def build_manifest(
             "review_refs_required": True,
         },
     }
+    manifest["release_tuple_sha256"] = rf15_release_tuple_sha256(manifest)
+    return manifest
 
 
 def main(argv: list[str] | None = None) -> int:
