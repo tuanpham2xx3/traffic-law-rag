@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 from traffic_eval.rf15_coverage.execution_contract import (
+    build_canonical_text_tree,
     load_jsonl,
     sha256_canonical_text_file,
 )
@@ -23,7 +24,7 @@ def build_report(manifest_path: Path = DEFAULT_MANIFEST) -> dict[str, object]:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {"decision": "rf15_release_preflight_blocked", "errors": ["manifest_unreadable"]}
-    if manifest.get("schema_version") != "rf15-release-manifest-v2":
+    if manifest.get("schema_version") != "rf15-release-manifest-v3":
         errors.append("manifest_schema_invalid")
     if manifest.get("hash_mode") != "canonical_lf_sha256":
         errors.append("manifest_hash_mode_invalid")
@@ -72,6 +73,35 @@ def build_report(manifest_path: Path = DEFAULT_MANIFEST) -> dict[str, object]:
                     errors.append("runtime_corpus_release_mismatch")
                 if corpus_payload.get("fingerprint") != corpus.get("fingerprint"):
                     errors.append("runtime_corpus_fingerprint_mismatch")
+                content_tree = corpus.get("content_tree")
+                manifest_files = corpus_payload.get("files")
+                if (
+                    not isinstance(content_tree, dict)
+                    or not isinstance(manifest_files, list)
+                    or not manifest_files
+                    or any(
+                        not isinstance(item, dict)
+                        or not isinstance(item.get("path"), str)
+                        or not item["path"].strip()
+                        for item in manifest_files
+                    )
+                ):
+                    errors.append("runtime_corpus_content_tree_missing")
+                else:
+                    try:
+                        expected_paths = [
+                            item["path"]
+                            for item in manifest_files
+                        ]
+                        observed_tree = build_canonical_text_tree(
+                            corpus_path.parent,
+                            expected_paths,
+                        )
+                    except (OSError, TypeError, ValueError):
+                        errors.append("runtime_corpus_content_tree_invalid")
+                    else:
+                        if observed_tree != content_tree:
+                            errors.append("runtime_corpus_content_tree_mismatch")
     runtime = manifest.get("runtime")
     if not isinstance(runtime, dict) or not all(
         str(runtime.get(key) or "").strip()

@@ -1,7 +1,7 @@
 {
-  "schema_version": "rf15-release-manifest-v2",
+  "schema_version": "rf15-release-manifest-v3",
   "release_state": "preflight_only",
-  "git_commit": "a2e24d9cbfc61da563fa4b21c5e01c90ac9adc5d",
+  "git_commit": "29c0f0b",
   "hash_mode": "canonical_lf_sha256",
   "fixture": {
     "path": "data/laws/eval/rf15/fixtures/rf15_v2_corpus_300.candidates.jsonl",
@@ -29,6 +29,32 @@
     "manifest_sha256": "0cf69817a78897b8dc8994036056568b36b0489c0a85f6029213b3343d72db03",
     "release_id": "corpus-v1-validity-candidate-20260704-v8",
     "fingerprint": "8f54b275119790807577223272239413559965b5fac2040a9785e12d748a2a44",
+    "content_tree": {
+      "hash_mode": "canonical_lf_path_sha256_v1",
+      "sha256": "b0e05417a5ef8e7f818bc2a240fc07f4f8a83f511e682c22ec1220e88827fbf4",
+      "files": [
+        {
+          "path": "corpus_v1_bm25.json",
+          "sha256": "a0b29da7577c1f8845ebc87ecb5e7f5805d7268a1d0fe6de5c5513905f00533e",
+          "size_bytes": 14574670
+        },
+        {
+          "path": "corpus_v1_chunks.jsonl",
+          "sha256": "174da3757cd51bb46b29d18b151f6e88761ca07e52a25a3c7332d9276562028d",
+          "size_bytes": 16314751
+        },
+        {
+          "path": "corpus_v1_lookup.json",
+          "sha256": "1bcd483695793e8df21cdd08550113b4610c359857268b95ce39b7dd6442ea50",
+          "size_bytes": 4838244
+        },
+        {
+          "path": "corpus_v1_stats.json",
+          "sha256": "296dcc12bf9feca0fa83ebe8e0fca56a902b2319a81f930b6279a1f47c0222c5",
+          "size_bytes": 2333
+        }
+      ]
+    },
     "chunks_sha256": "174da3757cd51bb46b29d18b151f6e88761ca07e52a25a3c7332d9276562028d"
   },
   "runtime": {

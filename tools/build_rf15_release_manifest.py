@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from traffic_eval.rf15_coverage.execution_contract import (
+    build_canonical_text_tree,
     load_jsonl,
     sha256_canonical_text_file,
     write_text_lf,
@@ -54,6 +55,23 @@ def build_manifest(
     contract_rows = load_jsonl(contract)
     promotion_payload = json.loads(promotion.read_text(encoding="utf-8"))
     corpus_payload = json.loads(corpus_manifest.read_text(encoding="utf-8"))
+    corpus_files = corpus_payload.get("files")
+    if (
+        not isinstance(corpus_files, list)
+        or not corpus_files
+        or any(
+            not isinstance(item, dict)
+            or not isinstance(item.get("path"), str)
+            or not item["path"].strip()
+            for item in corpus_files
+        )
+    ):
+        raise ValueError("runtime corpus manifest has an invalid file inventory")
+    corpus_paths = [
+        item["path"]
+        for item in corpus_files
+    ]
+    corpus_tree = build_canonical_text_tree(corpus_manifest.parent, corpus_paths)
     fixture_sha = sha256_canonical_text_file(fixture)
     contract_sha = sha256_canonical_text_file(contract)
     if promotion_payload.get("fixture_sha256") != fixture_sha:
@@ -61,7 +79,7 @@ def build_manifest(
     if promotion_payload.get("approved_count") != len(contract_rows):
         raise ValueError("promotion manifest approved count does not match contract")
     return {
-        "schema_version": "rf15-release-manifest-v2",
+        "schema_version": "rf15-release-manifest-v3",
         "release_state": "preflight_only",
         "git_commit": git_commit or _git_head(root),
         "hash_mode": "canonical_lf_sha256",
@@ -91,6 +109,7 @@ def build_manifest(
             "manifest_sha256": sha256_canonical_text_file(corpus_manifest),
             "release_id": corpus_payload.get("corpus_version"),
             "fingerprint": corpus_payload.get("fingerprint"),
+            "content_tree": corpus_tree,
             "chunks_sha256": next(
                 (
                     item.get("sha256")

@@ -50,6 +50,65 @@ def sha256_canonical_text_file(path: Path) -> str:
     return hashlib.sha256(canonical_lf_bytes(path)).hexdigest()
 
 
+def build_canonical_text_tree(
+    root: Path,
+    relative_paths: list[str] | tuple[str, ...],
+) -> dict[str, Any]:
+    """Build a deterministic path-and-content identity for text artifacts.
+
+    The legacy corpus manifest contains hashes produced from a mixture of
+    CRLF and LF checkouts.  A release gate therefore cannot use those raw
+    hashes as a portable content assertion.  This tree pins the actual files
+    using normalized LF bytes and normalized relative paths, while rejecting
+    duplicates and paths that escape the declared root.
+    """
+    resolved_root = root.resolve()
+    normalized_paths: list[str] = []
+    for value in relative_paths:
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("canonical text tree paths must be nonempty strings")
+        normalized = Path(value.replace("\\", "/"))
+        if normalized.is_absolute() or ".." in normalized.parts:
+            raise ValueError(f"canonical text tree path escapes root: {value}")
+        posix = normalized.as_posix()
+        if posix in normalized_paths:
+            raise ValueError(f"canonical text tree contains duplicate path: {posix}")
+        normalized_paths.append(posix)
+
+    files: list[dict[str, Any]] = []
+    for relative in sorted(normalized_paths):
+        path = (resolved_root / Path(relative)).resolve()
+        try:
+            path.relative_to(resolved_root)
+        except ValueError as exc:
+            raise ValueError(f"canonical text tree path escapes root: {relative}") from exc
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        content = canonical_lf_bytes(path)
+        files.append(
+            {
+                "path": relative,
+                "sha256": hashlib.sha256(content).hexdigest(),
+                "size_bytes": len(content),
+            }
+        )
+
+    preimage = json.dumps(
+        {
+            "hash_mode": "canonical_lf_path_sha256_v1",
+            "files": files,
+        },
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return {
+        "hash_mode": "canonical_lf_path_sha256_v1",
+        "sha256": hashlib.sha256(preimage).hexdigest(),
+        "files": files,
+    }
+
+
 def write_text_lf(path: Path, value: str) -> None:
     """Write deterministic UTF-8/LF bytes on every supported platform."""
     path.write_bytes(value.replace("\r\n", "\n").replace("\r", "\n").encode("utf-8"))
