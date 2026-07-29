@@ -106,6 +106,24 @@ archives the exact Git commit, installs the artifact, runs preflight before the
 atomic symlink switch, restarts only the demo API, runs local and public smoke,
 and automatically restores the previous release on failure.
 
+RF15 rollout config is fingerprinted. Generate a secret-free fragment instead
+of editing its fingerprint manually:
+
+```powershell
+py -3 -m tools.ops.rf15_rollout_config `
+  --mode off `
+  --canary-percent 0 `
+  --kill-switch `
+  --config-version rf15-demo-off-v2 `
+  --rollout-step rf15:off
+```
+
+For any active mode, keep the assignment secret only in
+`/home/tuan/traffic-rag-demo/secrets/demo.env`. `shadow` adds no provider calls;
+`canary` and `serve` must not be enabled until
+`rf15_release_preflight` reports `canary_authorized=true` for the same release
+tuple and rollout-config fingerprint.
+
 For the first release, before the API DNS route exists, pass
 `-SkipPublicSmoke`. This skips only the public HTTP check; local live/ready
 checks still have to pass. Re-run `smoke.sh` without the flag immediately after
