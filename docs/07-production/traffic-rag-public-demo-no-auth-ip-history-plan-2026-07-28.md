@@ -20,10 +20,13 @@ Phạm vi tài liệu: thiết kế, implementation checklist và hồ sơ kích
   named Tunnel credential riêng và ba secret nội bộ độc lập.
 - Vercel project `traffic-rag-public-demo` đã deploy production tại
   `https://hoidapgiaothong.pqt69.site`.
+- FE DNS đã bật Cloudflare proxy trước Vercel. Khi chưa có technical session,
+  FE chỉ render màn Turnstile toàn trang; app shell, sidebar, history và composer
+  không tồn tại trong DOM.
 - Production backend regression: `338 passed`.
 - Frontend: lint sạch, `118 passed`, production build pass, route E2E `5 passed`,
   demo E2E `2 passed`.
-- Graphify đã cập nhật: 13.519 node, 26.566 edge.
+- Graphify đã cập nhật: 13.520 node, 26.567 edge, 1.096 community.
 
 Tám giá trị runtime đã được nhập từ lab mà không đưa secret vào Git. FE/API DNS
 đã public, preflight/local/public smoke, Supervisor restart và app rollback đều
@@ -185,7 +188,7 @@ triển khai hoàn chỉnh:
 
 | Lớp | Hiện có trong code/repo | Còn phải làm cho demo |
 | --- | --- | --- |
-| Turnstile FE | Widget explicit trong `frontend/src/App.tsx` | Chạy sớm khi vào `/chat`, UX không phụ thuộc login |
+| Turnstile FE | Full-page entry gate trong `frontend/src/App.tsx` | Không render workspace trước session hợp lệ |
 | Siteverify BE | Check token, action, hostname, tuổi token | Wire demo session và test replay/expiry |
 | Session/CSRF | Signed HttpOnly session + CSRF | Giữ nguyên trong no-login mode |
 | Origin/Host/body | Exact CORS/Origin, host zones, body cap | Thêm regression cho demo hostnames |
@@ -195,60 +198,65 @@ triển khai hoàn chỉnh:
 | Ops Access | Có verifier phía app | Tạo Access application/policy thật |
 | FE security headers | Chưa có profile demo đầy đủ | Thêm CSP và security headers ở Vercel |
 
-Vì vậy câu trả lời chính xác là: **đã có nền móng trong code, chưa deploy thành một
-lớp phòng thủ demo hoàn chỉnh**.
+Trạng thái hiện tại: lớp phòng thủ ở ứng dụng và Tunnel đã deploy; hostname FE
+đã qua Cloudflare. Managed Challenge trước FE HTML chưa có evidence/rule ID vì
+credential hiện tại không có quyền Rulesets.
 
 ### 4.2 Luồng kiểm tra bot khi mở FE
 
 ```mermaid
 sequenceDiagram
     participant B as Browser
+    participant CFE as Cloudflare FE Edge
     participant V as Vercel FE
     participant TS as Cloudflare Turnstile
-    participant E as Cloudflare API Edge
+    participant APIE as Cloudflare API Edge
     participant T as Cloudflare Tunnel
     participant A as FastAPI
 
-    B->>V: GET /chat
+    B->>CFE: GET /chat
+    CFE->>V: Proxy request hợp lệ
     V-->>B: Static SPA + security headers
     B->>TS: Managed Turnstile, action=chat_session
     TS-->>B: Token hoặc yêu cầu tương tác
-    B->>E: POST /v1/session + token
-    E->>E: DDoS/WAF/rate checks
-    E->>T: Forward request
+    B->>APIE: POST /v1/session + token
+    APIE->>APIE: DDoS/WAF/rate checks
+    APIE->>T: Forward request
     T->>A: 127.0.0.1:8010
     A->>TS: Siteverify server-side
     TS-->>A: success/action/hostname/challenge_ts
     A-->>B: Session cookie + CSRF + device cookie
-    B->>E: Load history / ask
+    B->>APIE: Load history / ask
 ```
 
 Hành vi cụ thể:
 
-1. Vercel vẫn có thể trả HTML/CSS/JS công khai. Đây là static shell, chưa có history
-   hoặc quyền gọi chat.
-2. Khi SPA khởi động, render Turnstile **Managed** sớm với:
+1. FE hostname đi qua Cloudflare trước Vercel. Nếu có hostname-scoped Managed
+   Challenge rule, Cloudflare challenge trước khi forward FE HTML.
+2. Sau khi SPA khởi động nhưng trước workspace, chỉ render một full-page Turnstile
+   gate. App shell, sidebar, history và composer không được render.
+3. Gate render Turnstile **Managed** với:
    - `action: "chat_session"`;
    - `execution: "render"`;
    - `appearance: "interaction-only"`;
    - hostname chỉ gồm custom demo FE domain.
    - pre-clearance/`cf_clearance`: tắt trong MVP (`no_clearance`).
-3. Phần lớn người dùng hợp lệ không thấy challenge; người có tín hiệu đáng ngờ mới
+4. Phần lớn người dùng hợp lệ không thấy challenge; người có tín hiệu đáng ngờ mới
    thấy checkbox/interaction.
-4. Composer, history và mọi API có chi phí vẫn disabled cho tới khi
+5. Workspace, composer, history và mọi API có chi phí không được mở cho tới khi
    `POST /v1/session` thành công.
-5. Backend bắt buộc gọi Siteverify và check:
+6. Backend bắt buộc gọi Siteverify và check:
    - `success=true`;
    - đúng `action`;
    - đúng exact hostname;
    - token tối đa 2048 ký tự;
    - challenge không quá 300 giây;
    - token chưa bị dùng/replay.
-6. Fail/timeout/wrong action/wrong hostname/replay: không phát session, CSRF hoặc
+7. Fail/timeout/wrong action/wrong hostname/replay: không phát session, CSRF hoặc
    device cookie; FE reset widget và cho phép thử lại.
-7. Sau mọi `/v1/session` failure, timeout hoặc mất kết nối, FE bỏ token cũ và reset
+8. Sau mọi `/v1/session` failure, timeout hoặc mất kết nối, FE bỏ token cũ và reset
    widget trước retry; không reuse token vì Siteverify token là single-use.
-8. Khi technical session hết hạn/revoke, FE khóa lại composer/history, xóa state CSRF
+9. Khi technical session hết hạn/revoke, FE tháo workspace, xóa state CSRF
    nhạy cảm và chạy Turnstile mới trước request protected tiếp theo.
 
 Turnstile là bot gate của ứng dụng. Cloudflare Tunnel **không tự thay Turnstile**;
@@ -399,31 +407,20 @@ Evidence bắt buộc:
 
 ### 4.5 Quyết định về FE Vercel và Cloudflare proxy
 
-MVP:
+Kiến trúc đã chọn:
 
-- FE custom domain trỏ trực tiếp tới Vercel.
-- DNS record của FE bắt buộc `DNS only`/không orange-cloud; CNAME/A target theo Vercel.
-  Public smoke: FE response có `x-vercel-id` nhưng không có `Cf-Ray`; API
-  response có `Cf-Ray`.
-- Turnstile được embed trong SPA và hoạt động độc lập với việc FE có đi qua Cloudflare
-  proxy hay không.
+- FE custom domain bật Cloudflare proxy trước Vercel.
+- Public smoke: FE response phải có cả `Cf-Ray` và `x-vercel-id`; API response
+  phải có `Cf-Ray`.
+- Turnstile nằm ở full-page entry gate trước workspace và vẫn phải được Siteverify
+  tại BE.
 - MVP chỉ dùng one-time Turnstile token + Siteverify, không phụ thuộc
   pre-clearance/`cf_clearance`.
 - API hostname đi qua Cloudflare và named Tunnel.
-- Không đặt Cloudflare reverse proxy chồng lên Vercel chỉ để chặn trước HTML.
-
-Lý do: stacked proxy làm tăng rủi ro SSL/domain verification, redirect loop, cache sai
-và làm Vercel thấy IP proxy thay vì client. Static FE không chứa secret; mục tiêu cần
-bảo vệ là session, history và ask có chi phí, và các phần đó đã bị khóa sau Turnstile.
-
-Nếu sau này bắt buộc challenge **trước khi trả bất kỳ FE HTML nào**, mở một decision
-record riêng để chọn một trong hai:
-
-- dùng firewall/bot protection native tại Vercel; hoặc
-- thử Cloudflare proxy trước Vercel với certificate, ACME path, redirect, cache,
-  client-IP và rollback smoke đầy đủ.
-
-Không đưa thử nghiệm stacked proxy vào MVP demo.
+- Managed Challenge trước FE HTML là lớp edge bổ sung, phải scope đúng
+  `http.host eq "hoidapgiaothong.pqt69.site"` và không áp dụng cho API JSON/SSE.
+- Nếu chưa có quyền Rulesets, full-page Turnstile gate vẫn fail closed trước UX;
+  release chưa được đánh dấu có edge challenge cho tới khi lưu được rule ID/evidence.
 
 ### 4.6 FE security headers
 
@@ -1528,8 +1525,10 @@ Exit gate: kill/restart API và Tunnel đều được Supervisor khôi phục.
 - [ ] Chạy controlled rate-rule smoke bằng provider stub hoặc endpoint không tốn
       provider budget.
 - [ ] Gắn custom demo domain.
-- [ ] FE DNS record là DNS-only tới Vercel; không orange-cloud/stacked proxy.
-- [ ] Xác minh SSL/DNS; FE có `x-vercel-id` và không `Cf-Ray`, API có `Cf-Ray`.
+- [x] FE DNS record bật Cloudflare proxy trước Vercel.
+- [x] Xác minh SSL/DNS; FE có `x-vercel-id` và `Cf-Ray`, API có `Cf-Ray`.
+- [ ] Tạo hostname-scoped Managed Challenge trước FE HTML và lưu rule ID; token
+      DNS hiện tại không có quyền Rulesets nên cần Dashboard hoặc token phù hợp.
 - [ ] Tắt hoặc ghi nhận rõ Vercel Analytics/Speed Insights/Log Drains; lưu retention và
       access owner.
 - [ ] Chỉ dùng Vercel preview cho UI/build, không dùng làm cookie acceptance gate.
@@ -1734,8 +1733,8 @@ Chỉ đánh dấu demo `ready` khi:
     RS256/JWKS/claim/host isolation tests pass.
 25. Tunnel dùng credential scoped, binary pinned/checksummed và ingress rule validation
     pass trước khi public.
-26. FE là Vercel-direct DNS-only (`x-vercel-id`, không `Cf-Ray`); API đi Cloudflare
-    (`Cf-Ray`) và không có stacked proxy.
+26. FE đi Cloudflare trước Vercel (`Cf-Ray` + `x-vercel-id`); API đi Cloudflare
+    Tunnel (`Cf-Ray`); không challenge JSON/SSE/CORS.
 27. Session expiry/revoke khóa protected UI; mọi session retry dùng Turnstile token
     mới và lifecycle E2E pass.
 
@@ -1787,7 +1786,7 @@ compatible; snapshot/checkpoint trước migration chỉ dùng cho disaster reco
 | Corpus release/fingerprint | |
 | Vercel deployment URL | |
 | FE custom domain | |
-| FE DNS target / proxy status | `DNS-only` |
+| FE DNS target / proxy status | `Cloudflare proxied CNAME -> Vercel` |
 | FE/API header identity smoke | |
 | Vercel analytics / log drain / retention / owner | |
 | API custom domain | |
@@ -1858,8 +1857,8 @@ Mỗi commit phải:
 18. Demo state/secret/tunnel/domain phải tách khỏi production thật.
 19. Tunnel không phải bot detector; Turnstile + Siteverify mới là bot gate trước
     technical session.
-20. Static FE có thể tải trước Turnstile; session/history/ask mới là protected assets
-    trong kiến trúc Vercel-direct.
+20. Full-page Turnstile gate được phép tải như static FE, nhưng workspace/history/
+    composer không được render trước session hợp lệ.
 21. Không bật WAF payload logging/Logpush hoặc lưu token/JWT/cookie/prompt để đổi lấy
     “evidence”.
 22. Không giả định Cloudflare plan có đủ rule; app limiter luôn là safety authority.

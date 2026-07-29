@@ -39,8 +39,9 @@
     "json_and_sse_compatibility_smoke": null
   },
   "dns": {
-    "frontend_points_directly_to_vercel": null,
-    "frontend_cloudflare_proxy_enabled": false,
+    "frontend_points_to_vercel_behind_cloudflare": true,
+    "frontend_cloudflare_proxy_enabled": true,
+    "frontend_managed_challenge_rule_id": null,
     "api_tunnel_route_id": null,
     "ops_tunnel_route_id": null
   },

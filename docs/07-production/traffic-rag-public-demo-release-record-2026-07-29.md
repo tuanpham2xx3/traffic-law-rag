@@ -32,20 +32,22 @@ secret, database hoặc credential nào được đưa vào Git.
 ## Vercel environment đã cấu hình
 
 - `VITE_TRAFFIC_RAG_APP_MODE=demo_ip`
-- `VITE_TRAFFIC_RAG_API_BASE=https://demo-apihoidapgiaothong.pqt69.site`
-- `VITE_TRAFFIC_RAG_PUBLIC_HOST=demo-hoidapgiaothong.pqt69.site`
-- `VITE_TRAFFIC_RAG_OPS_HOST=demo-opshoidapgiaothong.pqt69.site`
+- `VITE_TRAFFIC_RAG_API_BASE=https://apihoidapgiaothong.pqt69.site`
+- `VITE_TRAFFIC_RAG_PUBLIC_HOST=hoidapgiaothong.pqt69.site`
+- `VITE_TRAFFIC_RAG_OPS_HOST=opshoidapgiaothong.pqt69.site`
 - `VITE_TRAFFIC_RAG_MOCK=false`
 - `VITE_GA4_ENABLED=false`
 
-`VITE_TURNSTILE_SITE_KEY` đã set. Production deployment:
+`VITE_TURNSTILE_SITE_KEY` đã set. Production deployment hiện tại:
 
-- Deployment ID: `dpl_3bq5wjG2cnwzoAsTb82Ng1E39Vqq`
-- Custom domain: `https://demo-hoidapgiaothong.pqt69.site`
-- DNS: CNAME DNS-only tới Vercel, record ID
-  `6c410f37a981149e6c292d4b00067bf5`
-- API: `https://demo-apihoidapgiaothong.pqt69.site`
-- Activated backend release: `a23a13b633bd`
+- Deployment ID: `dpl_7DuhtAGDPU79rGEG9Nv8d4SrHzmo`
+- Custom domain: `https://hoidapgiaothong.pqt69.site`
+- FE DNS: CNAME tới Vercel, Cloudflare proxy bật, record ID
+  `a6ec3a576f7a2485f1bd9a56035aac00`
+- API: `https://apihoidapgiaothong.pqt69.site`
+- API DNS: CNAME proxied tới tunnel demo, record ID
+  `4fba0ed8d7c4d342b99415cb6471da99`
+- Activated backend release: `20260729-104906-e6b753a59521`
 
 ## Kết quả kiểm thử
 
@@ -58,9 +60,9 @@ secret, database hoặc credential nào được đưa vào Git.
 - Production route browser smoke: `5 passed`
 - Demo no-login browser smoke: `2 passed`
 - Live public headless-bot gate: `1 passed`
-- Correct Origin + empty Turnstile token: `400`, no cookie
+- Correct Origin + empty Turnstile token: `403`, no cookie
 - Evil Origin: `403`, no cookie
-- FE response: `x-vercel-id`, no `cf-ray`
+- FE response: `x-vercel-id` và `cf-ray`
 - API response: `cf-ray`
 - Supervisor API/Tunnel restart drill: pass
 - App rollback drill and re-promotion: pass
@@ -69,7 +71,7 @@ secret, database hoặc credential nào được đưa vào Git.
 - JSON parse: pass
 - Cloudflared ingress validate/rule-match: pass
 - Secret/privacy scan trên tracked changes: pass
-- Graphify update: 13.519 node, 26.566 edge, 1.083 community
+- Graphify update: 13.520 node, 26.567 edge, 1.096 community
 
 Full non-production historical suite suy ra sau targeted rerun là
 `957 passed, 9 failed`. Cả 8 lỗi RF15 multi-issue cũng tái hiện trên
@@ -100,6 +102,8 @@ Không tự động commit các fixture đó vào nhánh demo.
 - `2444000` deploy: Host-allowlisted smoke
 - `6783693` test: live public bot gate
 - `a23a13b` deploy: PID-safe restart drill
+- `fda099f` frontend: full-page Turnstile gate trước workspace
+- `e6b753a` deploy: dùng canonical FE/API domains
 
 ## Giá trị kích hoạt đã nạp từ lab
 
@@ -115,7 +119,8 @@ Preflight đã pass với:
 8. `TELEGRAM_ALERT_CHAT_ID`.
 
 Turnstile đang fail closed trên domain public: headless browser không tạo
-`/v1/session`, composer bị khóa và không có console/hostname error. Origin,
+`/v1/session`; app shell, composer, sidebar và history không được render; không
+có console/hostname error. Origin,
 session, CSRF, IP+cookie identity, application rate limits và provider budgets
 vẫn là lớp bảo vệ phía origin.
 
@@ -123,11 +128,21 @@ vẫn là lớp bảo vệ phía origin.
 
 1. Dùng trình duyệt người thật mở custom domain và hoàn tất Turnstile để smoke
    một lượt ask/citation/history.
-2. Xác minh Cloudflare Access owner-only + MFA bằng allow/deny smoke trước khi
+2. Tạo Cloudflare WAF Custom Rule chỉ cho
+   `http.host eq "hoidapgiaothong.pqt69.site"` với action Managed Challenge nếu
+   muốn challenge trước cả FE HTML. Token hiện tại trả `403` cho Rulesets và
+   không có browser session, nên chưa có rule ID/evidence.
+3. Xác minh Cloudflare Access owner-only + MFA bằng allow/deny smoke trước khi
    tạo ops DNS. Hiện ops không có public DNS.
-3. Kiểm tra Managed WAF/Security Events trong dashboard và điền evidence
+4. Kiểm tra Managed WAF/Security Events trong dashboard và điền evidence
    template; không bật payload logging.
-4. Đăng ký Windows startup task nếu muốn stack tự lên sau logon.
+5. Đăng ký Windows startup task nếu muốn stack tự lên sau logon.
+
+Rollback mapping được giữ lại: Vercel project cũ
+`traffic-rag-frontend`, tunnel cũ
+`a2218549-637a-4928-8109-4a532126272f`, FE CNAME cũ
+`d6105c68684399b7.vercel-dns-017.com`. Hai hostname tạm có tiền tố `demo-`
+đã được gỡ khỏi DNS/Vercel sau khi canonical-domain smoke pass.
 
 Không dùng Cloudflare interstitial challenge trên JSON/SSE/CORS. Turnstile là
 entry bot gate; Origin/CSRF/session/IP+cookie HMAC/rate/concurrency/provider

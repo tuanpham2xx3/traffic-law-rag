@@ -67,9 +67,15 @@ remain the authority. Store rule IDs, expressions, thresholds, actions,
 managed ruleset versions, Access IDs, and retention settings in a copy of
 `cloudflare-security-evidence.template.json`.
 
-The frontend DNS record should point directly to Vercel without a second
-Cloudflare proxy layer. Expected evidence is `x-vercel-id` and no `cf-ray` on
-the frontend, plus `cf-ray` on the tunneled API.
+The frontend DNS record is proxied through Cloudflare before Vercel. Expected
+evidence is both `cf-ray` and `x-vercel-id` on the frontend, plus `cf-ray` on
+the tunneled API. Keep Vercel caching dynamic at the Cloudflare layer until
+HTML, Turnstile, redirects, and rollback behavior have been reviewed.
+
+The application renders a dedicated full-page Turnstile gate before the chat
+workspace exists in the DOM. A Cloudflare Managed Challenge before FE HTML is
+an optional additional edge layer and requires a hostname-scoped WAF rule; it
+does not replace Turnstile Siteverify or the origin controls.
 
 ## Vercel demo project
 
