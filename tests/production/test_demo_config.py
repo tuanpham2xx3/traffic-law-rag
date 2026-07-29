@@ -10,9 +10,15 @@ from traffic_rag.config import (
     DemoIdentityMode,
     HistoryBackend,
     ProductionConfig,
+    RF15Mode,
     load_production_config,
+    seal_rf15_config_fingerprint,
 )
 from traffic_rag.deploy_check import main as deploy_check_main
+from traffic_rag.runtime.gemini import load_env_file
+
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _demo_env(tmp_path: Path) -> dict[str, str]:
@@ -37,6 +43,36 @@ def _demo_env(tmp_path: Path) -> dict[str, str]:
     }
 
 
+def _rf15_env(
+    env: dict[str, str],
+    *,
+    mode: RF15Mode | str,
+    percent: float,
+    kill_switch: bool = False,
+) -> dict[str, str]:
+    mode_value = mode.value if isinstance(mode, RF15Mode) else mode
+    version = "rf15-demo-test-v1"
+    step = f"rf15:{mode_value}"
+    env.update(
+        {
+            "TRAFFIC_RAG_RF15_MODE": mode_value,
+            "TRAFFIC_RAG_RF15_CANARY_PERCENT": str(percent),
+            "TRAFFIC_RAG_RF15_KILL_SWITCH": str(kill_switch).lower(),
+            "TRAFFIC_RAG_RF15_CONFIG_VERSION": version,
+            "TRAFFIC_RAG_RF15_ROLLOUT_STEP": step,
+            "TRAFFIC_RAG_RF15_CONFIG_FINGERPRINT": seal_rf15_config_fingerprint(
+                mode=mode_value,
+                canary_percent=percent,
+                kill_switch=kill_switch,
+                config_version=version,
+                rollout_step=step,
+            ),
+            "TRAFFIC_RAG_RF15_ASSIGNMENT_SECRET": "a" * 40,
+        }
+    )
+    return env
+
+
 def test_demo_profile_parses_with_isolated_defaults(tmp_path: Path) -> None:
     config = load_production_config(_demo_env(tmp_path))
 
@@ -59,12 +95,177 @@ def test_demo_profile_parses_with_isolated_defaults(tmp_path: Path) -> None:
     assert config.clarification_enabled is False
 
 
+def test_demo_profile_allows_sqlite_clarification_but_keeps_supabase_memory_disabled(
+    tmp_path: Path,
+) -> None:
+    env = _demo_env(tmp_path)
+    env["TRAFFIC_RAG_CLARIFICATION_ENABLED"] = "true"
+
+    config = load_production_config(env)
+
+    assert config.clarification_enabled is True
+    assert config.history_backend is HistoryBackend.SQLITE_DEMO
+    assert config.memory_compaction_enabled is False
+    assert config.memory_context_enabled is False
+    assert config.memory_rebuild_enabled is False
+
+
+@pytest.mark.parametrize(
+    ("mode", "percent"),
+    [
+        (RF15Mode.SHADOW, 0.0),
+        (RF15Mode.CANARY, 0.0),
+        (RF15Mode.CANARY, 5.0),
+        (RF15Mode.CANARY, 100.0),
+        (RF15Mode.SERVE, 100.0),
+    ],
+)
+def test_demo_profile_accepts_sealed_rf15_rollout_modes(
+    tmp_path: Path,
+    mode: RF15Mode,
+    percent: float,
+) -> None:
+    config = load_production_config(
+        _rf15_env(_demo_env(tmp_path), mode=mode, percent=percent)
+    )
+
+    assert config.rf15_mode is mode
+    assert config.rf15_canary_percent == percent
+    assert config.rf15_kill_switch is False
+    assert config.build_rf15_rollout_config().is_valid is True
+
+
+@pytest.mark.parametrize(
+    ("mode", "percent", "message"),
+    [
+        (RF15Mode.OFF, 1.0, "off/shadow"),
+        (RF15Mode.SHADOW, 1.0, "off/shadow"),
+        (RF15Mode.SERVE, 99.0, "serve mode"),
+    ],
+)
+def test_demo_profile_rejects_rf15_mode_percent_mismatch(
+    tmp_path: Path,
+    mode: RF15Mode,
+    percent: float,
+    message: str,
+) -> None:
+    env = _rf15_env(_demo_env(tmp_path), mode=mode, percent=percent)
+
+    with pytest.raises(ConfigError, match=message):
+        load_production_config(env)
+
+
+@pytest.mark.parametrize("percent", [-0.01, 100.01])
+def test_demo_profile_rejects_rf15_canary_outside_bounds(
+    tmp_path: Path,
+    percent: float,
+) -> None:
+    env = _rf15_env(_demo_env(tmp_path), mode=RF15Mode.CANARY, percent=percent)
+
+    with pytest.raises(ConfigError, match="TRAFFIC_RAG_RF15_CANARY_PERCENT"):
+        load_production_config(env)
+
+
+def test_demo_profile_rejects_torn_rf15_fingerprint(tmp_path: Path) -> None:
+    env = _rf15_env(_demo_env(tmp_path), mode=RF15Mode.CANARY, percent=5.0)
+    env["TRAFFIC_RAG_RF15_CANARY_PERCENT"] = "10"
+
+    with pytest.raises(ConfigError, match="fingerprint does not match"):
+        load_production_config(env)
+
+
+def test_demo_profile_requires_fingerprint_and_assignment_secret_only_when_rf15_active(
+    tmp_path: Path,
+) -> None:
+    off_config = load_production_config(_demo_env(tmp_path))
+    assert off_config.rf15_mode is RF15Mode.OFF
+
+    active = _rf15_env(_demo_env(tmp_path), mode=RF15Mode.SHADOW, percent=0.0)
+    active.pop("TRAFFIC_RAG_RF15_CONFIG_FINGERPRINT")
+    with pytest.raises(ConfigError, match="CONFIG_FINGERPRINT"):
+        load_production_config(active)
+
+    active = _rf15_env(_demo_env(tmp_path), mode=RF15Mode.SHADOW, percent=0.0)
+    active.pop("TRAFFIC_RAG_RF15_ASSIGNMENT_SECRET")
+    with pytest.raises(ConfigError, match="RF15_ASSIGNMENT_SECRET"):
+        load_production_config(active)
+
+
+def test_demo_profile_rejects_short_or_placeholder_rf15_assignment_secret(
+    tmp_path: Path,
+) -> None:
+    for secret in (
+        "short",
+        "<generate-at-least-32-random-bytes>",
+        "change_me_with_32_placeholder_bytes",
+    ):
+        env = _rf15_env(_demo_env(tmp_path), mode=RF15Mode.CANARY, percent=5.0)
+        env["TRAFFIC_RAG_RF15_ASSIGNMENT_SECRET"] = secret
+        with pytest.raises(ConfigError, match="non-placeholder"):
+            load_production_config(env)
+
+
+@pytest.mark.parametrize(
+    ("mode", "name", "value", "message"),
+    [
+        (
+            RF15Mode.SHADOW,
+            "TRAFFIC_RAG_RF15_SHADOW_DAILY_REQUEST_BUDGET",
+            "51",
+            "shadow budget",
+        ),
+        (
+            RF15Mode.CANARY,
+            "TRAFFIC_RAG_RF15_PROVIDER_DAILY_REQUEST_BUDGET",
+            "51",
+            "provider budget",
+        ),
+    ],
+)
+def test_demo_profile_rejects_active_rf15_budget_above_global_provider_budget(
+    tmp_path: Path,
+    mode: RF15Mode,
+    name: str,
+    value: str,
+    message: str,
+) -> None:
+    percent = 0.0 if mode is RF15Mode.SHADOW else 5.0
+    env = _rf15_env(_demo_env(tmp_path), mode=mode, percent=percent)
+    env["TRAFFIC_RAG_PROVIDER_DAILY_REQUEST_BUDGET"] = "50"
+    env[name] = value
+
+    with pytest.raises(ConfigError, match=message):
+        load_production_config(env)
+
+
+def test_demo_template_locks_rf15_off_and_sqlite_clarification_defaults() -> None:
+    env = load_env_file(ROOT / "config" / "env-templates" / "demo-local.env.template")
+
+    assert env["TRAFFIC_RAG_RF15_MODE"] == "off"
+    assert env["TRAFFIC_RAG_RF15_CANARY_PERCENT"] == "0"
+    assert env["TRAFFIC_RAG_RF15_KILL_SWITCH"] == "true"
+    assert env["TRAFFIC_RAG_RF15_SHADOW_DAILY_REQUEST_BUDGET"] == "50"
+    assert env["TRAFFIC_RAG_RF15_PROVIDER_DAILY_REQUEST_BUDGET"] == "400"
+    assert env["TRAFFIC_RAG_RF15_CANDIDATE_MAX_LEAVES"] == "4"
+    assert env["TRAFFIC_RAG_CLARIFICATION_ENABLED"] == "true"
+    assert env["TRAFFIC_RAG_MEMORY_CONTEXT_ENABLED"] == "false"
+    assert env["TRAFFIC_RAG_MEMORY_REBUILD_ENABLED"] == "false"
+    assert env["TRAFFIC_RAG_RF15_CONFIG_FINGERPRINT"] == seal_rf15_config_fingerprint(
+        mode=env["TRAFFIC_RAG_RF15_MODE"],
+        canary_percent=float(env["TRAFFIC_RAG_RF15_CANARY_PERCENT"]),
+        kill_switch=env["TRAFFIC_RAG_RF15_KILL_SWITCH"] == "true",
+        config_version=env["TRAFFIC_RAG_RF15_CONFIG_VERSION"],
+        rollout_step=env["TRAFFIC_RAG_RF15_ROLLOUT_STEP"],
+    )
+
+
 @pytest.mark.parametrize(
     ("name", "value"),
     [
         ("TRAFFIC_RAG_APP_MODE", "anonymous"),
         ("TRAFFIC_RAG_HISTORY_BACKEND", "sqlite"),
         ("TRAFFIC_RAG_DEMO_IDENTITY_MODE", "cookie"),
+        ("TRAFFIC_RAG_RF15_MODE", "enabled"),
     ],
 )
 def test_demo_profile_rejects_unknown_modes(tmp_path: Path, name: str, value: str) -> None:
@@ -162,3 +363,34 @@ def test_demo_deploy_check_does_not_require_supabase(tmp_path: Path) -> None:
     )
 
     assert deploy_check_main(["--env-file", str(env_file)]) == 0
+
+
+def test_demo_deploy_check_rejects_active_rf15_without_assignment_secret(
+    tmp_path: Path,
+) -> None:
+    env = _rf15_env(
+        _demo_env(tmp_path),
+        mode=RF15Mode.CANARY,
+        percent=5.0,
+    )
+    env.update(
+        {
+            "GEMINI_API_KEYS": "gemini-test-key",
+            "TELEGRAM_BOT_TOKEN": "123456:telegram-token",
+            "TELEGRAM_ALERT_CHAT_ID": "-1001234567890",
+        }
+    )
+    env_file = tmp_path / "demo-rf15.env"
+    env_file.write_text(
+        "\n".join(f"{key}={value}" for key, value in env.items()) + "\n",
+        encoding="utf-8",
+    )
+    assert deploy_check_main(["--env-file", str(env_file)]) == 0
+
+    env.pop("TRAFFIC_RAG_RF15_ASSIGNMENT_SECRET")
+    env_file.write_text(
+        "\n".join(f"{key}={value}" for key, value in env.items()) + "\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ConfigError, match="RF15_ASSIGNMENT_SECRET"):
+        deploy_check_main(["--env-file", str(env_file)])

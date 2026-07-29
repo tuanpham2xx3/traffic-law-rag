@@ -2,13 +2,20 @@
 
 from __future__ import annotations
 
+import hashlib
+import hmac
+import json
+import math
 import os
 import re
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
-from typing import Mapping
+from typing import TYPE_CHECKING, Mapping
 from urllib.parse import urlparse
+
+if TYPE_CHECKING:
+    from traffic_rag.runtime.rf15_rollout import RF15RolloutConfig
 
 
 PUBLIC_HOST = "hoidapgiaothong.pqt69.site"
@@ -18,6 +25,13 @@ DEFAULT_ALLOWED_ORIGIN = f"https://{PUBLIC_HOST}"
 DEFAULT_ROOT = Path("/home/daytona/traffic-rag")
 SUPPORTED_CORPUS_SCHEMA_VERSIONS = ("corpus-v1",)
 SECRET_NAME_RE = re.compile(r"(SECRET|TOKEN|KEY|PASSWORD|CREDENTIAL)", re.IGNORECASE)
+RF15_CONFIG_SCHEMA_VERSION = "rf15-rollout-config-v1"
+RF15_ASSIGNMENT_SECRET_ENV = "TRAFFIC_RAG_RF15_ASSIGNMENT_SECRET"
+RF15_DEFAULT_CONFIG_VERSION = "rf15-default-off"
+RF15_DEFAULT_ROLLOUT_STEP = "rf15:off"
+RF15_CONFIG_LABEL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$")
+RF15_FINGERPRINT_RE = re.compile(r"^[0-9a-f]{64}$")
+SECRET_PLACEHOLDER_MARKERS = ("<", ">", "CHANGE_ME", "REPLACE_ME", "TODO")
 
 
 class ConfigError(ValueError):
@@ -38,6 +52,50 @@ class HistoryBackend(str, Enum):
 class DemoIdentityMode(str, Enum):
     IP_PLUS_COOKIE = "ip_plus_cookie"
     IP_ONLY = "ip_only"
+
+
+class RF15Mode(str, Enum):
+    OFF = "off"
+    SHADOW = "shadow"
+    CANARY = "canary"
+    SERVE = "serve"
+
+
+def _rf15_percent_fingerprint_value(value: float) -> str:
+    return format(float(value), ".8f").rstrip("0").rstrip(".") or "0"
+
+
+def seal_rf15_config_fingerprint(
+    *,
+    mode: RF15Mode | str,
+    canary_percent: float,
+    kill_switch: bool,
+    config_version: str,
+    rollout_step: str,
+) -> str:
+    """Return the canonical RF15 rollout fingerprint shared with runtime."""
+
+    if isinstance(canary_percent, bool) or not isinstance(canary_percent, (int, float)):
+        raise ConfigError("RF15 canary percent must be a finite number")
+    if not math.isfinite(float(canary_percent)):
+        raise ConfigError("RF15 canary percent must be a finite number")
+    rendered_mode = mode.value if isinstance(mode, RF15Mode) else str(mode)
+    payload = {
+        "canary_percent": _rf15_percent_fingerprint_value(canary_percent),
+        "config_version": config_version,
+        "kill_switch": kill_switch,
+        "mode": rendered_mode,
+        "rollout_step": rollout_step,
+        "schema_version": RF15_CONFIG_SCHEMA_VERSION,
+    }
+    canonical = json.dumps(
+        payload,
+        ensure_ascii=True,
+        allow_nan=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
 
 
 def _env(env: Mapping[str, str] | None) -> Mapping[str, str]:
@@ -175,6 +233,16 @@ class ProductionConfig:
     router_variant: str = "rule_router"
     rollback_retriever: str = "bm25_safe_router"
     rollback_retriever_variant: str = "bm25_safe_router"
+    rf15_mode: RF15Mode = RF15Mode.OFF
+    rf15_canary_percent: float = 0.0
+    rf15_kill_switch: bool = True
+    rf15_config_version: str = RF15_DEFAULT_CONFIG_VERSION
+    rf15_rollout_step: str = RF15_DEFAULT_ROLLOUT_STEP
+    rf15_config_fingerprint: str = ""
+    rf15_assignment_secret_env: str = RF15_ASSIGNMENT_SECRET_ENV
+    rf15_shadow_daily_request_budget: int = 50
+    rf15_provider_daily_request_budget: int = 400
+    rf15_candidate_max_leaves: int = 4
     live_canary_enabled: bool = False
     live_canary_capture_enabled: bool = False
     live_canary_percent: float = 5.0
@@ -270,8 +338,21 @@ class ProductionConfig:
             object.__setattr__(self, "app_mode", AppMode(self.app_mode))
             object.__setattr__(self, "history_backend", HistoryBackend(self.history_backend))
             object.__setattr__(self, "demo_identity_mode", DemoIdentityMode(self.demo_identity_mode))
+            object.__setattr__(self, "rf15_mode", RF15Mode(self.rf15_mode))
         except ValueError as exc:
-            raise ConfigError("invalid app/history/identity mode") from exc
+            raise ConfigError("invalid app/history/identity/RF15 mode") from exc
+        if not str(self.rf15_config_fingerprint or "").strip() and self.rf15_mode == RF15Mode.OFF:
+            object.__setattr__(
+                self,
+                "rf15_config_fingerprint",
+                seal_rf15_config_fingerprint(
+                    mode=self.rf15_mode,
+                    canary_percent=self.rf15_canary_percent,
+                    kill_switch=self.rf15_kill_switch,
+                    config_version=self.rf15_config_version,
+                    rollout_step=self.rf15_rollout_step,
+                ),
+            )
         if self.history_enabled and self.history_backend == HistoryBackend.DISABLED:
             object.__setattr__(self, "history_backend", HistoryBackend.SUPABASE)
         if self.history_backend != HistoryBackend.DISABLED and not self.history_enabled:
@@ -314,6 +395,30 @@ class ProductionConfig:
         return self.default_retriever
 
     @property
+    def rf15_active(self) -> bool:
+        return self.rf15_mode != RF15Mode.OFF and not self.rf15_kill_switch
+
+    def build_rf15_rollout_config(self) -> "RF15RolloutConfig":
+        """Build the runtime contract from the already sealed startup config."""
+
+        from traffic_rag.runtime.rf15_rollout import RF15RolloutConfig
+
+        rollout = RF15RolloutConfig(
+            mode=self.rf15_mode.value,
+            canary_percent=self.rf15_canary_percent,
+            kill_switch=self.rf15_kill_switch,
+            config_version=self.rf15_config_version,
+            rollout_step=self.rf15_rollout_step,
+            config_fingerprint=self.rf15_config_fingerprint,
+        )
+        if not rollout.is_valid:
+            raise ConfigError(
+                "RF15 rollout config is invalid: "
+                + ", ".join(rollout.validation_errors)
+            )
+        return rollout
+
+    @property
     def is_production(self) -> bool:
         return not self.dry_run_auth
 
@@ -349,6 +454,69 @@ class ProductionConfig:
             raise ConfigError("production router_variant must be rule_router")
         if self.rollback_retriever != "bm25_safe_router" or self.rollback_retriever_variant != "bm25_safe_router":
             raise ConfigError("rollback retriever must remain bm25_safe_router")
+        if not isinstance(self.rf15_kill_switch, bool):
+            raise ConfigError("RF15 kill switch must be a boolean")
+        if (
+            isinstance(self.rf15_canary_percent, bool)
+            or not isinstance(self.rf15_canary_percent, (int, float))
+            or not math.isfinite(float(self.rf15_canary_percent))
+            or not 0.0 <= float(self.rf15_canary_percent) <= 100.0
+        ):
+            raise ConfigError("RF15 canary percent must be between 0 and 100")
+        if self.rf15_mode in {RF15Mode.OFF, RF15Mode.SHADOW} and float(self.rf15_canary_percent) != 0.0:
+            raise ConfigError("RF15 off/shadow mode requires canary percent 0")
+        if self.rf15_mode == RF15Mode.SERVE and float(self.rf15_canary_percent) != 100.0:
+            raise ConfigError("RF15 serve mode requires canary percent 100")
+        if (
+            not isinstance(self.rf15_config_version, str)
+            or not RF15_CONFIG_LABEL_RE.fullmatch(self.rf15_config_version)
+        ):
+            raise ConfigError("RF15 config version is invalid")
+        if (
+            not isinstance(self.rf15_rollout_step, str)
+            or not RF15_CONFIG_LABEL_RE.fullmatch(self.rf15_rollout_step)
+        ):
+            raise ConfigError("RF15 rollout step is invalid")
+        if self.rf15_assignment_secret_env != RF15_ASSIGNMENT_SECRET_ENV:
+            raise ConfigError(
+                f"RF15 assignment secret env must remain {RF15_ASSIGNMENT_SECRET_ENV}"
+            )
+        expected_rf15_fingerprint = seal_rf15_config_fingerprint(
+            mode=self.rf15_mode,
+            canary_percent=self.rf15_canary_percent,
+            kill_switch=self.rf15_kill_switch,
+            config_version=self.rf15_config_version,
+            rollout_step=self.rf15_rollout_step,
+        )
+        supplied_rf15_fingerprint = (
+            self.rf15_config_fingerprint.casefold()
+            if isinstance(self.rf15_config_fingerprint, str)
+            else ""
+        )
+        if not RF15_FINGERPRINT_RE.fullmatch(supplied_rf15_fingerprint):
+            raise ConfigError("RF15 config fingerprint must be a lowercase SHA-256 value")
+        if not hmac.compare_digest(
+            supplied_rf15_fingerprint,
+            expected_rf15_fingerprint,
+        ):
+            raise ConfigError("RF15 config fingerprint does not match the rollout config")
+        for name, value, minimum, maximum in (
+            ("rf15_shadow_daily_request_budget", self.rf15_shadow_daily_request_budget, 0, 400),
+            ("rf15_provider_daily_request_budget", self.rf15_provider_daily_request_budget, 0, 400),
+            ("rf15_candidate_max_leaves", self.rf15_candidate_max_leaves, 1, 4),
+        ):
+            if isinstance(value, bool) or not isinstance(value, int) or not minimum <= value <= maximum:
+                raise ConfigError(f"{name} must be between {minimum} and {maximum}")
+        if (
+            self.rf15_mode == RF15Mode.SHADOW
+            and self.rf15_shadow_daily_request_budget > self.provider_daily_request_budget
+        ):
+            raise ConfigError("RF15 shadow budget cannot exceed the provider request budget")
+        if (
+            self.rf15_mode in {RF15Mode.CANARY, RF15Mode.SERVE}
+            and self.rf15_provider_daily_request_budget > self.provider_daily_request_budget
+        ):
+            raise ConfigError("RF15 provider budget cannot exceed the provider request budget")
         if self.live_canary_candidate_retriever != "bm25_validity_location_locked_candidate":
             raise ConfigError("live canary candidate must remain bm25_validity_location_locked_candidate")
         if self.live_canary_control_retriever != "bm25_safe_router" or self.live_canary_rollback_retriever != "bm25_safe_router":
@@ -411,8 +579,6 @@ class ProductionConfig:
                 raise ConfigError("demo RPM hierarchy must be owner < network < project < global")
             if self.memory_compaction_enabled or self.memory_context_enabled or self.memory_rebuild_enabled:
                 raise ConfigError("demo_ip must disable durable Supabase memory features")
-            if self.clarification_enabled:
-                raise ConfigError("demo_ip must disable Supabase clarification persistence")
         elif self.history_backend == HistoryBackend.SQLITE_DEMO:
             raise ConfigError("sqlite_demo history backend is only valid in demo_ip mode")
         if self.history_backend == HistoryBackend.SUPABASE:
@@ -466,9 +632,52 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
     )
     if legacy_history_present and legacy_history_enabled != (history_backend != HistoryBackend.DISABLED):
         raise ConfigError("TRAFFIC_RAG_HISTORY_ENABLED conflicts with TRAFFIC_RAG_HISTORY_BACKEND")
+    rf15_mode = _enum_value(
+        "TRAFFIC_RAG_RF15_MODE",
+        values.get("TRAFFIC_RAG_RF15_MODE"),
+        RF15Mode,
+        default=RF15Mode.OFF,
+    )
+    rf15_canary_percent = _float_between(
+        "TRAFFIC_RAG_RF15_CANARY_PERCENT",
+        values.get("TRAFFIC_RAG_RF15_CANARY_PERCENT"),
+        default=0.0,
+        minimum=0.0,
+        maximum=100.0,
+    )
+    rf15_kill_switch = _bool(
+        "TRAFFIC_RAG_RF15_KILL_SWITCH",
+        values.get("TRAFFIC_RAG_RF15_KILL_SWITCH"),
+        default=True,
+    )
+    raw_rf15_config_version = str(values.get("TRAFFIC_RAG_RF15_CONFIG_VERSION", "")).strip()
+    raw_rf15_rollout_step = str(values.get("TRAFFIC_RAG_RF15_ROLLOUT_STEP", "")).strip()
+    rf15_config_version = raw_rf15_config_version or RF15_DEFAULT_CONFIG_VERSION
+    rf15_rollout_step = raw_rf15_rollout_step or RF15_DEFAULT_ROLLOUT_STEP
+    rf15_config_fingerprint = str(
+        values.get("TRAFFIC_RAG_RF15_CONFIG_FINGERPRINT", "")
+    ).strip().casefold()
+    if rf15_mode != RF15Mode.OFF:
+        for name, raw_value in (
+            ("TRAFFIC_RAG_RF15_CONFIG_VERSION", raw_rf15_config_version),
+            ("TRAFFIC_RAG_RF15_ROLLOUT_STEP", raw_rf15_rollout_step),
+            ("TRAFFIC_RAG_RF15_CONFIG_FINGERPRINT", rf15_config_fingerprint),
+        ):
+            if not raw_value:
+                raise ConfigError(f"{name} is required for active RF15 mode")
+    elif not rf15_config_fingerprint:
+        rf15_config_fingerprint = seal_rf15_config_fingerprint(
+            mode=rf15_mode,
+            canary_percent=rf15_canary_percent,
+            kill_switch=rf15_kill_switch,
+            config_version=rf15_config_version,
+            rollout_step=rf15_rollout_step,
+        )
     production_env = values.get("TRAFFIC_RAG_ENV", "").casefold() == "production"
     if app_mode == AppMode.DEMO_IP and not production_env:
         raise ConfigError("demo_ip requires TRAFFIC_RAG_ENV=production")
+    if rf15_mode != RF15Mode.OFF and not production_env:
+        raise ConfigError("active RF15 mode requires TRAFFIC_RAG_ENV=production")
     if production_env:
         required_values = [
             "TRAFFIC_RAG_SESSION_SECRET",
@@ -485,11 +694,26 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
                     "TRAFFIC_RAG_CHAT_ENCRYPTION_KEY",
                 )
             )
+        if rf15_mode != RF15Mode.OFF:
+            required_values.append(RF15_ASSIGNMENT_SECRET_ENV)
         for required in required_values:
             if not values.get(required):
                 raise ConfigError(f"{required} is required in production")
         if app_mode == AppMode.DEMO_IP and len(values["TRAFFIC_RAG_DEMO_IDENTITY_SECRET"].encode("utf-8")) < 32:
             raise ConfigError("TRAFFIC_RAG_DEMO_IDENTITY_SECRET must be at least 32 bytes")
+        if rf15_mode != RF15Mode.OFF:
+            assignment_secret = values[RF15_ASSIGNMENT_SECRET_ENV].strip()
+            folded_assignment_secret = assignment_secret.casefold()
+            if (
+                len(assignment_secret.encode("utf-8")) < 32
+                or any(
+                    marker.casefold() in folded_assignment_secret
+                    for marker in SECRET_PLACEHOLDER_MARKERS
+                )
+            ):
+                raise ConfigError(
+                    f"{RF15_ASSIGNMENT_SECRET_ENV} must contain at least 32 non-placeholder bytes"
+                )
         issuer = urlparse(values["TRAFFIC_RAG_CF_ACCESS_ISSUER"])
         jwks = urlparse(values["TRAFFIC_RAG_CF_ACCESS_JWKS_URL"])
         try:
@@ -568,6 +792,33 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         default_retriever=values.get("TRAFFIC_RAG_DEFAULT_RETRIEVER", "bm25_safe_router"),
         rollback_retriever=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
         rollback_retriever_variant=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
+        rf15_mode=rf15_mode,
+        rf15_canary_percent=rf15_canary_percent,
+        rf15_kill_switch=rf15_kill_switch,
+        rf15_config_version=rf15_config_version,
+        rf15_rollout_step=rf15_rollout_step,
+        rf15_config_fingerprint=rf15_config_fingerprint,
+        rf15_shadow_daily_request_budget=_int_between(
+            "TRAFFIC_RAG_RF15_SHADOW_DAILY_REQUEST_BUDGET",
+            values.get("TRAFFIC_RAG_RF15_SHADOW_DAILY_REQUEST_BUDGET"),
+            default=50,
+            minimum=0,
+            maximum=400,
+        ),
+        rf15_provider_daily_request_budget=_int_between(
+            "TRAFFIC_RAG_RF15_PROVIDER_DAILY_REQUEST_BUDGET",
+            values.get("TRAFFIC_RAG_RF15_PROVIDER_DAILY_REQUEST_BUDGET"),
+            default=400,
+            minimum=0,
+            maximum=400,
+        ),
+        rf15_candidate_max_leaves=_int_between(
+            "TRAFFIC_RAG_RF15_CANDIDATE_MAX_LEAVES",
+            values.get("TRAFFIC_RAG_RF15_CANDIDATE_MAX_LEAVES"),
+            default=4,
+            minimum=1,
+            maximum=4,
+        ),
         live_canary_enabled=_bool(
             "TRAFFIC_RAG_LIVE_CANARY_ENABLED",
             values.get("TRAFFIC_RAG_LIVE_CANARY_ENABLED"),

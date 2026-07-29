@@ -2,7 +2,14 @@ from pathlib import Path
 
 import pytest
 
-from traffic_rag.config import ConfigError, ProductionConfig, load_production_config
+from traffic_rag.config import (
+    ConfigError,
+    ProductionConfig,
+    RF15_ASSIGNMENT_SECRET_ENV,
+    RF15Mode,
+    load_production_config,
+    seal_rf15_config_fingerprint,
+)
 
 
 def test_production_config_defaults_are_locked() -> None:
@@ -25,6 +32,21 @@ def test_production_config_defaults_are_locked() -> None:
     assert config.global_daily_limit == 4000
     assert config.per_project_rpm == 12
     assert config.per_project_daily_limit == 400
+    assert config.rf15_mode is RF15Mode.OFF
+    assert config.rf15_canary_percent == 0.0
+    assert config.rf15_kill_switch is True
+    assert config.rf15_assignment_secret_env == RF15_ASSIGNMENT_SECRET_ENV
+    assert config.rf15_shadow_daily_request_budget == 50
+    assert config.rf15_provider_daily_request_budget == 400
+    assert config.rf15_candidate_max_leaves == 4
+    assert config.rf15_config_fingerprint == seal_rf15_config_fingerprint(
+        mode=config.rf15_mode,
+        canary_percent=config.rf15_canary_percent,
+        kill_switch=config.rf15_kill_switch,
+        config_version=config.rf15_config_version,
+        rollout_step=config.rf15_rollout_step,
+    )
+    assert config.build_rf15_rollout_config().is_valid is True
     assert config.memory_context_enabled is True
     assert config.memory_rebuild_enabled is True
     assert config.memory_conflict_max_attempts == 3
@@ -56,6 +78,9 @@ def test_production_config_defaults_are_locked() -> None:
         ("TRAFFIC_RAG_BACKUP_MAX_AGE_SECONDS", "3599"),
         ("TRAFFIC_RAG_RESTORE_DRILL_MAX_AGE_SECONDS", "86399"),
         ("TRAFFIC_RAG_BACKUP_RETENTION_DAILY", "0"),
+        ("TRAFFIC_RAG_RF15_SHADOW_DAILY_REQUEST_BUDGET", "401"),
+        ("TRAFFIC_RAG_RF15_PROVIDER_DAILY_REQUEST_BUDGET", "401"),
+        ("TRAFFIC_RAG_RF15_CANDIDATE_MAX_LEAVES", "5"),
     ],
 )
 def test_be14c_memory_config_rejects_values_outside_safe_bounds(name: str, value: str) -> None:
