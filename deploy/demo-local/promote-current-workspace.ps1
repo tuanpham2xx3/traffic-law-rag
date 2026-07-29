@@ -67,7 +67,7 @@ if ! bash -lc "`$SERVICE_ACTION" ||
 fi
 echo "promoted demo release: `$RELEASE"
 "@
-  & wsl.exe -d $Distro -- bash -lc $script
+  $script | & wsl.exe -d $Distro -- bash -s --
   if ($LASTEXITCODE -ne 0) {
     throw "WSL promotion failed with exit code $LASTEXITCODE."
   }
