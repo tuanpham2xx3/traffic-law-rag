@@ -61,10 +61,17 @@ from traffic_rag.query_understanding.rf15_audit import (
 )
 from traffic_rag.query_understanding.rf15_multi_planner import build_legal_answer_plan
 from traffic_rag.query_understanding.rf15_schema import LeafProvenance
-from traffic_rag.query_understanding.legal_evidence_profiles import profile_by_id, profile_intent_for_action
+from traffic_rag.query_understanding.legal_evidence_profiles import (
+    profile_by_id,
+    profile_for_exact_legal_location,
+    profile_intent_for_action,
+)
 from traffic_rag.query_understanding.rf15_leaf_policy import resolve_leaf_policy
 from traffic_rag.query_understanding.rf15_scope_policy import classify_legal_scope
-from traffic_rag.query_understanding.rf15_leaf_verifier import verify_leaf_action_evidence
+from traffic_rag.query_understanding.rf15_leaf_verifier import (
+    ACTION_ANCHORS,
+    verify_leaf_action_evidence,
+)
 from traffic_rag.query_understanding.rf15_slot_assistant import (
     RF15SlotAssistant,
     action_hints,
@@ -307,6 +314,7 @@ class ProductionRuntime:
         rf15_leaf_action_verdict = "not_evaluated"
         rf15_enabled = False
         rf15_exact_bypass = False
+        rf15_exact_profile = None
         rf15_query_assessment: RF15QueryAssessment | None = None
 
         def finalize_runtime_result(result: AnswerResult) -> AnswerResult:
@@ -367,9 +375,12 @@ class ProductionRuntime:
                 ),
                 provider_budget_reserved=True,
             )
+            # The API boundary owns the one immutable rollout decision. The
+            # runtime assessment is retained for safe telemetry and shadow
+            # comparison only; overriding a sealed candidate assignment here
+            # would create a split-brain request path.
             rf15_enabled = bool(
                 rf15_rollout_context.serve_candidate
-                and rf15_query_assessment.eligibility.candidate_eligible
                 and not rf15_rollout_context.kill_switch_active
             )
         elif rf15_flags.enabled and not rf15_flags.kill_switch:
@@ -424,7 +435,32 @@ class ProductionRuntime:
             rf15_execution_trace = slot_trace
             rf15_exact_bypass = multi_plan.decision == "bypass"
             if rf15_exact_bypass:
-                slot_trace.append({"stage": "exact_location_bypass", "status": "passed", "decision": "location_locked_retrieval", "reason_codes": ["exact_legal_location"], "output": {}})
+                rf15_exact_profile = profile_for_exact_legal_location(query)
+                if rf15_exact_profile is not None:
+                    action_anchors = ACTION_ANCHORS.get(
+                        rf15_exact_profile.intent,
+                        (rf15_exact_profile.intent,),
+                    )
+                    rf15_leaf_contract = {
+                        "case_id": "exact_location",
+                        "issue_id": "exact_location",
+                        "required_action": action_anchors[0],
+                        "profile_intent": rf15_exact_profile.intent,
+                        "evidence_profile_id": rf15_exact_profile.profile_id,
+                    }
+                slot_trace.append({
+                    "stage": "exact_location_bypass",
+                    "status": "passed",
+                    "decision": "location_locked_retrieval",
+                    "reason_codes": ["exact_legal_location"],
+                    "output": {
+                        "evidence_profile_id": (
+                            rf15_exact_profile.profile_id
+                            if rf15_exact_profile is not None
+                            else None
+                        ),
+                    },
+                })
 
             def with_slot_trace(result: AnswerResult, section: str = "rf15") -> AnswerResult:
                 meta = dict(result.get("meta") or {})
@@ -468,7 +504,7 @@ class ProductionRuntime:
                 }))
 
             if rf15_plan.action == "refuse_insufficient_source":
-                return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_validity_metadata_required", failure_stage="source_verification", route_decision={"rf15": "refuse_insufficient_source"}))
+                return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_validity_metadata_required", failure_stage="source_verification", route_decision={"rf15": "fail_closed"}))
             if rf15_plan.action == "unsupported_scope":
                 return with_slot_trace(AnswerResult({
                     "ok": True,
@@ -479,7 +515,7 @@ class ProductionRuntime:
                     "retriever_variant": self.config.rollback_retriever,
                     "source_verdict": "unsupported_scope",
                     "safe_trace_id": sha256_text(f"{request_id}:rf15:unsupported_scope")[:24],
-                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "unsupported_scope", "vague_query_blocked": True, "branch_count": 0}},
+                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "scope_firewall", "vague_query_blocked": True, "branch_count": 0, "disposition": "unsupported_scope", "reason_codes": list(rf15_plan.reason_codes)}},
                 }))
             if (
                 not rf15_mi_leaf
@@ -517,7 +553,7 @@ class ProductionRuntime:
                         "citations": [], "retriever_variant": self.config.rollback_retriever,
                         "source_verdict": "unsupported_scope",
                         "safe_trace_id": sha256_text(f"{request_id}:rf15:single:{single_policy.disposition}")[:24],
-                        "meta": {"cache_hit": False, "rf15": {"plan_decision": "single_leaf_policy", "vague_query_blocked": True, "branch_count": 0, "disposition": single_policy.disposition, "reason_code": single_policy.reason_code}},
+                        "meta": {"cache_hit": False, "rf15": {"plan_decision": "scope_firewall", "vague_query_blocked": True, "branch_count": 0, "disposition": single_policy.disposition, "reason_code": single_policy.reason_code}},
                     }))
                 # A reviewed single issue needs the same focused evidence
                 # contract as a multi-issue leaf.  Otherwise the raw user
@@ -921,6 +957,94 @@ class ProductionRuntime:
 
         def finish(result: AnswerResult) -> AnswerResult:
             result = finalize_runtime_result(result)
+            if rf15_exact_profile is not None:
+                meta = dict(result.get("meta") or {})
+                details = dict(meta.get("rf15") or {})
+                details.update(
+                    {
+                        "plan_decision": "single_leaf_focused",
+                        "case_count": 1,
+                        "issue_count": 1,
+                        "partial": False,
+                        "scope_classification": "protected_exact_location",
+                    }
+                )
+                if result.get("ok") is True:
+                    citations = tuple(
+                        str(item) for item in result.get("citations") or []
+                    )
+                    provenance = LeafProvenance(
+                        "exact_location",
+                        "exact_location",
+                        sha256_text(query),
+                        str(result.get("safe_trace_id") or ""),
+                        citations,
+                        str(result.get("source_verdict") or ""),
+                        bool(citations)
+                        and str(result.get("source_verdict") or "") == "passed"
+                        and rf15_leaf_action_verdict
+                        in {"passed", "not_required"},
+                        rf15_exact_profile.profile_id,
+                        str(rf15_leaf_contract.get("required_action") or ""),
+                        rf15_leaf_action_verdict,
+                        None,
+                        "answer",
+                    )
+                    audit = audit_leaf_provenance((provenance,))
+                    if not audit["passed"]:
+                        result = finalize_runtime_result(
+                            self._refusal(
+                                request_id,
+                                "source_verification_failed",
+                                subclass="rf15_exact_location_provenance_failed",
+                                failure_stage="source_verification",
+                                route_decision={
+                                    "rf15": "single_leaf_focused"
+                                },
+                                generation_meta=dict(meta.get("gemini") or {}),
+                                source_report=dict(
+                                    meta.get("source_verification") or {}
+                                ),
+                                retrieval=dict(
+                                    meta.get("safe_retrieval_diagnostics")
+                                    or {}
+                                ),
+                            )
+                        )
+                        meta = dict(result.get("meta") or {})
+                        details = dict(meta.get("rf15") or {})
+                        details.update(
+                            {
+                                "plan_decision": "single_leaf_focused",
+                                "case_count": 1,
+                                "issue_count": 1,
+                                "partial": False,
+                                "scope_classification": (
+                                    "protected_exact_location"
+                                ),
+                                "attempted_profile_ids": [
+                                    rf15_exact_profile.profile_id
+                                ],
+                            }
+                        )
+                    else:
+                        details.update(
+                            {
+                                "evidence_profile_id": (
+                                    rf15_exact_profile.profile_id
+                                ),
+                                "leaf_provenance": [
+                                    provenance.__dict__
+                                ],
+                                "leaf_audit": audit,
+                            }
+                        )
+                else:
+                    details["attempted_profile_ids"] = [
+                        rf15_exact_profile.profile_id
+                    ]
+                meta["rf15"] = details
+                result["meta"] = meta
             return self._finalize_live_canary_result(
                 result,
                 query=query,

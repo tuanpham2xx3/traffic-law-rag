@@ -11,7 +11,12 @@ from traffic_rag.config import ProductionConfig
 from traffic_rag.runtime import ProductionRuntime
 from traffic_rag.state import SQLiteStateStore
 from traffic_rag.storage.sqlite import SQLiteStore
-from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig, RETRIEVER_BM25_SAFE_ROUTER
+from traffic_rag.runtime.retriever import (
+    RETRIEVER_BM25_SAFE_ROUTER,
+    RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
+    RuntimeRetriever,
+    RuntimeRetrieverConfig,
+)
 from traffic_rag.runtime.rf15_rollout import (
     RF15CandidateEligibility,
     RF15Mode,
@@ -329,6 +334,79 @@ def test_rf15_serve_decision_enables_candidate_without_legacy_env(tmp_path, monk
     assert result["meta"]["rf15_rollout"]["effective_mode"] == "serve"
     assert result["meta"]["rf15_rollout"]["candidate_executed"] is True
     assert result["meta"]["rf15_rollout"]["control_executed"] is False
+
+
+def test_rf15_runtime_honors_sealed_candidate_for_policy_terminal(
+    tmp_path,
+    monkeypatch,
+):
+    monkeypatch.delenv("TRAFFIC_RAG_RF15_ENABLED", raising=False)
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer(
+        {
+            "request_id": "rf15-immutable-policy-terminal",
+            "query": (
+                "Tôi lái xe tải chở trẻ em hoặc hàng đặc biệt tại đường "
+                "một chiều, trong hành trình liên tỉnh."
+            ),
+            "_rf15_decision_context": _rf15_decision(RF15Mode.SERVE),
+        }
+    )
+
+    assert result["ok"] is True
+    assert result["source_verdict"] == "unsupported_scope"
+    assert result["meta"]["rf15"]["plan_decision"] == "scope_firewall"
+    assert result["meta"]["rf15_rollout"]["candidate_executed"] is True
+    assert retriever.retrieve_calls == 0
+    assert provider.calls == []
+
+
+def test_rf15_exact_location_emits_audited_profile_provenance(
+    tmp_path,
+    monkeypatch,
+):
+    monkeypatch.delenv("TRAFFIC_RAG_RF15_ENABLED", raising=False)
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {
+                "answer": (
+                    "Xe mô tô không chấp hành hiệu lệnh của đèn tín hiệu "
+                    "giao thông bị xử phạt."
+                ),
+                "citations": [MOTORCYCLE_RED_LIGHT_CHUNK_ID],
+            }
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+    runtime._retrievers[
+        RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE
+    ] = retriever
+
+    result = runtime.answer(
+        {
+            "request_id": "rf15-exact-location-profile",
+            "query": (
+                "Điều 7 khoản 7 điểm c Nghị định 168/2024 quy định gì?"
+            ),
+            "_rf15_decision_context": _rf15_decision(RF15Mode.SERVE),
+        }
+    )
+
+    assert result["ok"] is True
+    assert result["citations"] == [MOTORCYCLE_RED_LIGHT_CHUNK_ID]
+    assert result["meta"]["route_decision"][
+        "rf15_exact_location_bypass"
+    ] is True
+    rf15 = result["meta"]["rf15"]
+    assert rf15["plan_decision"] == "single_leaf_focused"
+    assert rf15["leaf_audit"]["passed"] is True
+    assert rf15["leaf_provenance"][0]["evidence_profile_id"] == (
+        "traffic_light_motorcycle"
+    )
 
 
 def test_rf15_shadow_keeps_control_and_records_safe_dry_run(tmp_path, monkeypatch):

@@ -10,7 +10,7 @@ from dataclasses import dataclass
 import re
 from typing import Literal
 
-from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
+from traffic_corpus.chunking.bm25 import parse_legal_location, strip_vietnamese_accents
 
 
 @dataclass(frozen=True)
@@ -146,6 +146,84 @@ def resolve_evidence_profile(intent: str | None, vehicle_type: str | None, query
 
 def profile_by_id(profile_id: str | None) -> LegalEvidenceProfile | None:
     return next((profile for profile in PROFILES if profile.profile_id == profile_id), None)
+
+
+def profile_for_exact_legal_location(query: str) -> LegalEvidenceProfile | None:
+    """Map one lockable legal citation to exactly one reviewed profile.
+
+    Location matching is structural and never infers an intent or vehicle from
+    the surrounding wording.  A full point-level lock is required: registry
+    uniqueness alone must not turn a broad article or clause question into a
+    narrower reviewed offence.
+    """
+    parsed = parse_legal_location(query)
+    location = parsed.get("parsed_location")
+    if (
+        parsed.get("lockable") is not True
+        or parsed.get("ambiguous") is True
+        or parsed.get("level") != 4
+        or not isinstance(location, dict)
+        or not location.get("doc_id")
+        or not location.get("article")
+    ):
+        return None
+
+    matches = tuple(
+        profile
+        for profile in PROFILES
+        if any(
+            _target_chunk_matches_location(target_chunk_id, location)
+            for target_chunk_id in profile.target_chunk_ids
+        )
+    )
+    return matches[0] if len(matches) == 1 else None
+
+
+def _target_chunk_matches_location(
+    target_chunk_id: str,
+    location: dict[str, object],
+) -> bool:
+    target = _target_chunk_location(target_chunk_id)
+    if target is None:
+        return False
+    return all(
+        location.get(field) is None
+        or target.get(field) == _canonical_location_part(
+            field,
+            location.get(field),
+        )
+        for field in ("doc_id", "article", "clause", "point")
+    )
+
+
+def _target_chunk_location(target_chunk_id: str) -> dict[str, str] | None:
+    parts = str(target_chunk_id).split("::")
+    if not parts or not parts[0]:
+        return None
+    location = {"doc_id": _canonical_location_part("doc_id", parts[0])}
+    prefixes = {
+        "dieu_": "article",
+        "khoan_": "clause",
+        "diem_": "point",
+    }
+    for part in parts[1:]:
+        for prefix, field in prefixes.items():
+            if part.startswith(prefix):
+                value = _canonical_location_part(field, part[len(prefix):])
+                if not value or field in location:
+                    return None
+                location[field] = value
+                break
+    return location if location.get("article") else None
+
+
+def _canonical_location_part(field: str, value: object) -> str:
+    rendered = str(value or "").strip().casefold()
+    if field in {"article", "clause"} and rendered.isdigit():
+        return str(int(rendered))
+    if field == "point":
+        return "d" if rendered in {"đ", "dd"} else rendered
+    return rendered
 
 
 def target_chunk_ids_for(intent: str | None, vehicle_type: str | None, query: str) -> tuple[str, ...]:
