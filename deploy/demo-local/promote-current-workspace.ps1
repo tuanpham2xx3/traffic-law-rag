@@ -25,10 +25,11 @@ $skipPublicSmokeValue = if ($SkipPublicSmoke) { "1" } else { "0" }
 $archive = Join-Path ([System.IO.Path]::GetTempPath()) "traffic-rag-demo-$ReleaseId.tar"
 try {
   git -C $repoRoot archive --format=tar --output=$archive HEAD
-  $wslArchive = (& wsl.exe -d $Distro -- wslpath -a $archive).Trim()
-  if (-not $wslArchive) {
+  $wslArchiveOutput = & wsl.exe -d $Distro -- wslpath -a -u -- $archive
+  if ($LASTEXITCODE -ne 0 -or -not $wslArchiveOutput) {
     throw "Could not resolve the archive path inside WSL."
   }
+  $wslArchive = $wslArchiveOutput.Trim()
 
   $script = @"
 set -euo pipefail
