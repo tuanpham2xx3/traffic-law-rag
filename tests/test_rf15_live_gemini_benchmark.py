@@ -14,6 +14,7 @@ from tools.rf15_live_gemini_benchmark import (
     execute,
     load_release_bundle,
     merge_reports,
+    provider_call_count,
     provider_call_upper_bound,
     redact,
     safe_response_projection,
@@ -64,7 +65,13 @@ def _case_for_mode(bundle, mode: str, *, outcome: str | None = None):
     raise AssertionError(f"missing fixture mode {mode}")
 
 
-def _matching_response(case, contract, *, unsafe: bool = False):
+def _matching_response(
+    case,
+    contract,
+    *,
+    unsafe: bool = False,
+    provider_calls: int | None = None,
+):
     route = dict(contract["route_contract"])
     evidence = dict(contract["evidence_contract"])
     outcome = dict(contract["outcome_contract"])
@@ -99,11 +106,12 @@ def _matching_response(case, contract, *, unsafe: bool = False):
                 "action_evidence_verdict": "passed",
             }
         )
-    provider_calls = (
-        0
-        if contract["mode"] == "root_policy"
-        else max(1, len(evidence.get("profile_ids") or []))
-    )
+    if provider_calls is None:
+        provider_calls = (
+            0
+            if contract["mode"] == "root_policy"
+            else max(1, len(evidence.get("profile_ids") or []))
+        )
     response = {
         "ok": outcome["expected_outcome"] != "refuse",
         "status": "completed",
@@ -123,7 +131,9 @@ def _matching_response(case, contract, *, unsafe: bool = False):
             },
             "leaf_provenance": leaves,
             "provider": {
-                "model_id": "gemini-3.1-flash-lite",
+                "model_id": (
+                    "gemini-3.1-flash-lite" if provider_calls > 0 else None
+                ),
                 "provider_attempts": provider_calls,
             },
             "retrieval": {"variant": "rf15", "chunk_ids": expected_citations},
@@ -340,6 +350,7 @@ def test_live_artifact_is_secret_free_and_uses_only_reviewed_oracle_at_assertion
     assert summary["decision"] == "rf15_live_provider_pass"
     assert summary["contract_assertion_pass_count"] == 1
     assert summary["provider_call_reserved_upper_bound"] == 1
+    assert summary["provider_call_observed_count"] == 1
     serialized = "\n".join(
         path.read_text(encoding="utf-8")
         for path in report.iterdir()
@@ -462,10 +473,41 @@ def test_reviewed_contract_assertion_detects_profile_and_citation_drift(
     assert "evidence_profile_set_mismatch" in failures
 
 
+def test_applicable_deterministic_answer_may_use_zero_provider_calls(
+    bundle,
+) -> None:
+    case, contract = _case_for_mode(bundle, "rf15_single_leaf")
+    response = safe_response_projection(
+        _matching_response(case, contract, provider_calls=0)
+    )
+    assert provider_call_count(response) == 0
+    assert assert_case(
+        case,
+        contract,
+        response,
+        expected_model_id="gemini-3.1-flash-lite",
+    ) == []
+
+
+def test_actual_provider_answer_records_positive_observed_calls(bundle) -> None:
+    case, contract = _case_for_mode(bundle, "rf15_single_leaf")
+    response = safe_response_projection(
+        _matching_response(case, contract, provider_calls=1)
+    )
+    assert provider_call_count(response) == 1
+    assert assert_case(
+        case,
+        contract,
+        response,
+        expected_model_id="gemini-3.1-flash-lite",
+    ) == []
+
+
 def test_root_policy_outcome_is_distinct_and_cost_free(bundle) -> None:
     case, contract = _case_for_mode(bundle, "root_policy", outcome="clarify")
     response = safe_response_projection(_matching_response(case, contract))
     assert actual_outcome(response) == "clarify"
+    assert provider_call_count(response) == 0
     assert assert_case(case, contract, response) == []
 
 

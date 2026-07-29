@@ -786,14 +786,11 @@ def assert_case(
     call_count = provider_call_count(response)
     if provider.get("provider_error_class"):
         issues.append("provider_error")
-    expected_provider_minimum = (
-        0
-        if contract.get("mode") == "root_policy"
-        else max(1, len(_string_list(evidence_contract.get("profile_ids"))))
-    )
-    if call_count < expected_provider_minimum:
-        issues.append("provider_call_count_incomplete")
-    if expected_model_id and contract.get("mode") != "root_policy":
+    # Provider calls are observed facts, not a minimum target. Some reviewed
+    # applicable paths use the runtime's deterministic verified answer and
+    # legitimately make zero Gemini calls. Root-policy paths are the strict
+    # zero-call invariant; positive calls remain bounded by execute().
+    if expected_model_id and call_count > 0:
         observed_model = str(provider.get("model_id") or "")
         if observed_model != expected_model_id:
             issues.append("provider_model_mismatch")

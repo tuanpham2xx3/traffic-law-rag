@@ -337,14 +337,24 @@ class GeminiRuntime:
         *,
         monotonic: Any = time.monotonic,
         provider_call_gate: Callable[[], None] | None = None,
+        key_aware_provider_call_gate: Callable[[str], None] | None = None,
         usage_tracker: UsageTracker | None = None,
     ) -> None:
+        if (
+            provider_call_gate is not None
+            and key_aware_provider_call_gate is not None
+        ):
+            raise ValueError(
+                "configure either provider_call_gate or "
+                "key_aware_provider_call_gate, not both"
+            )
         self.config = config or config_from_env()
         self._monotonic = monotonic
         self._pool_lock = threading.Lock()
         self._next_key_index = 0
         self._cooldown_until: dict[str, float] = {}
         self.provider_call_gate = provider_call_gate
+        self.key_aware_provider_call_gate = key_aware_provider_call_gate
         self.usage_tracker = usage_tracker
         if (
             self.usage_tracker is None
@@ -425,7 +435,9 @@ class GeminiRuntime:
                 attempts += 1
                 provider_call_started = False
                 try:
-                    if self.provider_call_gate is not None:
+                    if self.key_aware_provider_call_gate is not None:
+                        self.key_aware_provider_call_gate(api_key)
+                    elif self.provider_call_gate is not None:
                         self.provider_call_gate()
                     provider_call_started = True
                     response = self.provider.generate(
