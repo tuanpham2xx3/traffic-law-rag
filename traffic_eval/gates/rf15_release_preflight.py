@@ -22,6 +22,9 @@ from traffic_eval.rf15_coverage.release_identity import rf15_release_tuple_sha25
 from traffic_eval.gates.rf15_execution_contract_gate import build_report as execution_contract_report
 from traffic_eval.gates.rf15_profile_registry_gate import build_report as profile_registry_report
 from traffic_eval.gates.rf15_disposition_coverage_gate import build_report as disposition_report
+from traffic_eval.gates.rf15_runtime_contract_gate import (
+    build_report as runtime_contract_report,
+)
 from traffic_rag.corpus_release import sha256_file
 
 DEFAULT_MANIFEST = Path("data/laws/eval/rf15/fixtures/rf15_release_manifest.json")
@@ -259,6 +262,13 @@ def build_report(
         _FULL_GIT_COMMIT_RE.fullmatch(normalized_runtime_commit) is not None
         and not release_identity_errors
     )
+    runtime_contract_commit = None
+    if runtime_git_commit is not None:
+        runtime_contract_commit = (
+            normalized_runtime_commit
+            if _FULL_GIT_COMMIT_RE.fullmatch(normalized_runtime_commit)
+            else baseline
+        )
     subgates = {
         "execution_contract": execution_contract_report(
             fixture=Path(str(dict(manifest.get("fixture") or {}).get("path") or "")),
@@ -266,6 +276,10 @@ def build_report(
         ),
         "profile_registry": profile_registry_report(),
         "disposition_coverage": disposition_report(),
+        "runtime_contract": runtime_contract_report(
+            manifest_path,
+            candidate_runtime_commit=runtime_contract_commit,
+        ),
     }
     for name, report in subgates.items():
         if not str(report.get("decision") or "").endswith("_pass"):

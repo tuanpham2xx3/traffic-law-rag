@@ -79,6 +79,7 @@ SECRET_VALUE_PATTERN = re.compile(
     r"AIza[\w-]{20,}|(?:api[_ -]?key|authorization|bearer)\s*[:=]\s*\S+",
     flags=re.IGNORECASE,
 )
+_FULL_GIT_COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
 @dataclass(frozen=True)
@@ -181,12 +182,18 @@ def _verify_hash_entry(
 
 def load_release_bundle(
     manifest_path: Path = DEFAULT_RELEASE_MANIFEST,
+    *,
+    attested_runtime_commit: str | None = None,
 ) -> ReleaseBundle:
     """Validate and freeze the checked-in 300-case release tuple.
 
     All text hashes use canonical LF bytes.  The corpus identity uses the
     canonical path/content tree from the release manifest; path size, mtime and
     checkout-specific line endings are never used as release evidence.
+
+    ``attested_runtime_commit`` is reserved for a clean extracted deployment
+    archive whose caller already verified the source checkout.  Live benchmark
+    callers omit it and must prove Git ancestry and cleanliness locally.
     """
 
     try:
@@ -289,16 +296,26 @@ def load_release_bundle(
     baseline_commit = str(manifest.get("git_commit") or "")
     if not baseline_commit:
         raise ValueError("release manifest baseline Git commit is missing")
-    if subprocess.run(
-        ("git", "merge-base", "--is-ancestor", baseline_commit, "HEAD"),
-        cwd=ROOT,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        check=False,
-    ).returncode != 0:
-        raise ValueError("release manifest baseline commit is not an ancestor")
-
-    runtime = git_metadata()
+    if attested_runtime_commit is None:
+        if subprocess.run(
+            ("git", "merge-base", "--is-ancestor", baseline_commit, "HEAD"),
+            cwd=ROOT,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        ).returncode != 0:
+            raise ValueError(
+                "release manifest baseline commit is not an ancestor"
+            )
+        runtime = git_metadata()
+    else:
+        normalized_commit = str(attested_runtime_commit).strip().casefold()
+        if _FULL_GIT_COMMIT_RE.fullmatch(normalized_commit) is None:
+            raise ValueError("attested runtime commit must be a full Git SHA")
+        runtime = {
+            "commit": normalized_commit,
+            "dirty": False,
+        }
     release_tuple = {
         "schema_version": RELEASE_TUPLE_SCHEMA,
         "release_manifest_sha256": sha256_canonical_text_file(manifest_path),
