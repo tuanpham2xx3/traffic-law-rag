@@ -7,6 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from tools.rf15_benchmark_lab import (
+    _LAB_RF15_ENV,
     LOOPBACK_HOST,
     KeyAwarePerKeyRateGate,
     RF15BenchmarkLab,
@@ -567,11 +568,9 @@ def test_release_drift_blocks_before_key_file_is_read(
 
 
 def test_dedicated_process_overrides_ambient_legacy_flags(monkeypatch) -> None:
-    for name in (
-        "TRAFFIC_RAG_RF15_ENABLED",
-        "TRAFFIC_RAG_RF15_LLM_SLOTS_ENABLED",
-        "TRAFFIC_RAG_RF15_LLM_SLOTS_KILL_SWITCH",
-    ):
+    # Track every process-level mutation so pytest restores the ambient
+    # environment for later runtime compatibility tests.
+    for name in _LAB_RF15_ENV:
         monkeypatch.setenv(name, "unsafe-ambient-value")
 
     configure_dedicated_rf15_process()
@@ -610,6 +609,11 @@ def test_server_runner_is_hard_bound_to_ipv4_loopback(clean_bundle) -> None:
 def test_current_candidate_runtime_builds_with_mock_provider_only(
     clean_bundle, monkeypatch
 ) -> None:
+    # configure_dedicated_rf15_process() intentionally mutates os.environ for
+    # the standalone Lab process. Register all keys with monkeypatch first so
+    # this in-process integration test cannot poison subsequent tests.
+    for name in _LAB_RF15_ENV:
+        monkeypatch.setenv(name, "unsafe-ambient-value")
     configure_dedicated_rf15_process()
     provider = MockGeminiProvider(
         responses=[{"answer": "mock", "citations": []}]
