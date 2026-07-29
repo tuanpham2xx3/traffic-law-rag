@@ -100,6 +100,11 @@ archives the exact Git commit, installs the artifact, runs preflight before the
 atomic symlink switch, restarts only the demo API, runs local and public smoke,
 and automatically restores the previous release on failure.
 
+For the first release, before the API DNS route exists, pass
+`-SkipPublicSmoke`. This skips only the public HTTP check; local live/ready
+checks still have to pass. Re-run `smoke.sh` without the flag immediately after
+publishing DNS.
+
 Run `test-supervisor-restart.sh` for the API/tunnel recovery drill. Run
 `rollback-app.sh` for an explicit backend rollback. Vercel rollback remains a
 separate deployment promotion in the Vercel project.

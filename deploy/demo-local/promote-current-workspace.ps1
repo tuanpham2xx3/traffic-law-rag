@@ -1,7 +1,8 @@
 param(
   [string]$Distro = "Ubuntu",
   [string]$DemoRoot = "/home/tuan/traffic-rag-demo",
-  [string]$ReleaseId = ""
+  [string]$ReleaseId = "",
+  [switch]$SkipPublicSmoke
 )
 
 $ErrorActionPreference = "Stop"
@@ -19,6 +20,7 @@ if (-not $ReleaseId) {
 if ($ReleaseId -notmatch '^[A-Za-z0-9._-]+$') {
   throw "Invalid release ID."
 }
+$skipPublicSmokeValue = if ($SkipPublicSmoke) { "1" } else { "0" }
 
 $archive = Join-Path ([System.IO.Path]::GetTempPath()) "traffic-rag-demo-$ReleaseId.tar"
 try {
@@ -51,12 +53,12 @@ else
   SERVICE_ACTION="`$ROOT/app/current/deploy/demo-local/start.sh"
 fi
 if ! bash -lc "`$SERVICE_ACTION" ||
-   ! TRAFFIC_RAG_ROOT="`$ROOT" "`$ROOT/app/current/deploy/demo-local/smoke.sh"; then
+   ! TRAFFIC_RAG_SKIP_PUBLIC_SMOKE='$skipPublicSmokeValue' TRAFFIC_RAG_ROOT="`$ROOT" "`$ROOT/app/current/deploy/demo-local/smoke.sh"; then
   if [ -n "`$CURRENT" ] && [ -d "`$CURRENT" ]; then
     ln -sfn "`$CURRENT" "`$ROOT/app/rollback"
     mv -Tf "`$ROOT/app/rollback" "`$ROOT/app/current"
     "`$ROOT/venv/bin/supervisorctl" -c "`$ROOT/supervisor/supervisord.conf" restart traffic-rag-demo-api
-    TRAFFIC_RAG_ROOT="`$ROOT" "`$ROOT/app/current/deploy/demo-local/smoke.sh"
+    TRAFFIC_RAG_SKIP_PUBLIC_SMOKE='$skipPublicSmokeValue' TRAFFIC_RAG_ROOT="`$ROOT" "`$ROOT/app/current/deploy/demo-local/smoke.sh"
   fi
   exit 1
 fi
