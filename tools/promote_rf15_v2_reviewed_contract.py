@@ -20,7 +20,12 @@ OUT = ROOT / "data/laws/eval/rf15/fixtures/rf15_v2_corpus_300.contract.jsonl"
 AUDIT = ROOT / "data/laws/eval/rf15/fixtures/rf15_v2_corpus_300.contract.review-audit.jsonl"
 MANIFEST = ROOT / "data/laws/eval/rf15/fixtures/rf15_v2_corpus_300.contract.promotion-manifest.json"
 
-from traffic_eval.rf15_coverage.execution_contract import load_jsonl, sha256_file, validate_contract_rows
+from traffic_eval.rf15_coverage.execution_contract import (
+    load_jsonl,
+    sha256_canonical_text_file,
+    validate_contract_rows,
+    write_text_lf,
+)
 from traffic_rag.query_understanding.legal_evidence_profiles import profile_by_id
 
 
@@ -126,7 +131,7 @@ def promote_rows(
 
 
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
-    path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+    write_text_lf(path, "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -145,12 +150,14 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError("governed contract requires every fixture row to be validly approved")
     _write_jsonl(args.out, approved)
     _write_jsonl(args.audit, audit)
-    args.manifest.write_text(json.dumps({
-        "fixture_sha256": sha256_file(args.fixture), "draft_sha256": sha256_file(args.draft),
+    write_text_lf(args.manifest, json.dumps({
+        "hash_mode": "canonical_lf_sha256",
+        "fixture_sha256": sha256_canonical_text_file(args.fixture),
+        "draft_sha256": sha256_canonical_text_file(args.draft),
         "fixture_case_count": len(fixture_rows), "approved_count": len(approved),
         "audit_decisions": dict(Counter(row["decision"] for row in audit)),
         "errors": errors, "governed_complete": complete,
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    }, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"approved": len(approved), "audit": len(audit), "errors": errors, "governed_complete": complete}, ensure_ascii=False))
     return 0 if not errors else 1
 

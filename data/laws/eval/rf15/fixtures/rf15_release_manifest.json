@@ -1,14 +1,40 @@
 {
-  "schema_version": "rf15-release-manifest-v1",
+  "schema_version": "rf15-release-manifest-v2",
   "release_state": "preflight_only",
-  "git_commit": "adbdce711f634dec3d2aed422f7591a96ba96833",
+  "git_commit": "a2e24d9cbfc61da563fa4b21c5e01c90ac9adc5d",
+  "hash_mode": "canonical_lf_sha256",
   "fixture": {
     "path": "data/laws/eval/rf15/fixtures/rf15_v2_corpus_300.candidates.jsonl",
-    "sha256": "1fd46ac358ffb2448d57b076698249cbb1fa199687cf6da226344a72ff6f73a7"
+    "sha256": "e93eba21394a4132d6496e47a2c2dd32e6976d98d9a821efaa52116d5afa9fe8",
+    "case_count": 300
   },
   "contract": {
     "path": "data/laws/eval/rf15/fixtures/rf15_v2_corpus_300.contract.jsonl",
-    "sha256": "105a024e8d047c9ca2e10d1000140c9e0090766f3b9d05ee8e4bc9f23ecaa208"
+    "sha256": "284c2891e53f2215e08592ddeabf50a60a2ab92438e36b73290ac0ac55b2928d",
+    "case_count": 300
+  },
+  "promotion_manifest": {
+    "path": "data/laws/eval/rf15/fixtures/rf15_v2_corpus_300.contract.promotion-manifest.json",
+    "sha256": "fb2606e17f55bddc9d468b4475a7d31de138cca1d5b95fd84efce5ced6d39475",
+    "approved_count": 300
+  },
+  "profile_registry": {
+    "path": "traffic_rag/query_understanding/legal_evidence_profiles.py",
+    "sha256": "755a4f8adf9d65bc2755a248d67268cfd2e78f400d9d211ef99cd62aed2ac1cd",
+    "profile_count": 15,
+    "applicability_rule_count": 16
+  },
+  "runtime_corpus": {
+    "manifest_path": "data/laws/runtime/corpus/current/corpus-manifest.json",
+    "manifest_sha256": "0cf69817a78897b8dc8994036056568b36b0489c0a85f6029213b3343d72db03",
+    "release_id": "corpus-v1-validity-candidate-20260704-v8",
+    "fingerprint": "8f54b275119790807577223272239413559965b5fac2040a9785e12d748a2a44",
+    "chunks_sha256": "174da3757cd51bb46b29d18b151f6e88761ca07e52a25a3c7332d9276562028d"
+  },
+  "runtime": {
+    "runtime_version": "traffic-rag-production-runtime-v5",
+    "prompt_version": "traffic-rag-production-prompt-v3",
+    "default_model_id": "gemini-3.1-flash-lite"
   },
   "required_controls": {
     "rf11_legal_location_only": true,

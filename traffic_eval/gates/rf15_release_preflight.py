@@ -6,7 +6,10 @@ import json
 import subprocess
 from pathlib import Path
 
-from traffic_eval.rf15_coverage.execution_contract import sha256_file
+from traffic_eval.rf15_coverage.execution_contract import (
+    load_jsonl,
+    sha256_canonical_text_file,
+)
 from traffic_eval.gates.rf15_execution_contract_gate import build_report as execution_contract_report
 from traffic_eval.gates.rf15_profile_registry_gate import build_report as profile_registry_report
 from traffic_eval.gates.rf15_disposition_coverage_gate import build_report as disposition_report
@@ -20,8 +23,10 @@ def build_report(manifest_path: Path = DEFAULT_MANIFEST) -> dict[str, object]:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {"decision": "rf15_release_preflight_blocked", "errors": ["manifest_unreadable"]}
-    if manifest.get("schema_version") != "rf15-release-manifest-v1":
+    if manifest.get("schema_version") != "rf15-release-manifest-v2":
         errors.append("manifest_schema_invalid")
+    if manifest.get("hash_mode") != "canonical_lf_sha256":
+        errors.append("manifest_hash_mode_invalid")
     for name in ("fixture", "contract"):
         entry = manifest.get(name)
         if not isinstance(entry, dict):
@@ -30,8 +35,49 @@ def build_report(manifest_path: Path = DEFAULT_MANIFEST) -> dict[str, object]:
         path = Path(str(entry.get("path") or ""))
         if not path.is_file():
             errors.append(f"{name}_file_missing")
-        elif sha256_file(path) != entry.get("sha256"):
+        elif sha256_canonical_text_file(path) != entry.get("sha256"):
             errors.append(f"{name}_hash_mismatch")
+        else:
+            try:
+                if len(load_jsonl(path)) != entry.get("case_count"):
+                    errors.append(f"{name}_case_count_mismatch")
+            except (OSError, UnicodeDecodeError, ValueError, json.JSONDecodeError):
+                errors.append(f"{name}_content_invalid")
+    for name in ("promotion_manifest", "profile_registry"):
+        entry = manifest.get(name)
+        if not isinstance(entry, dict):
+            errors.append(f"{name}_missing")
+            continue
+        path = Path(str(entry.get("path") or ""))
+        if not path.is_file():
+            errors.append(f"{name}_file_missing")
+        elif sha256_canonical_text_file(path) != entry.get("sha256"):
+            errors.append(f"{name}_hash_mismatch")
+    corpus = manifest.get("runtime_corpus")
+    if not isinstance(corpus, dict):
+        errors.append("runtime_corpus_missing")
+    else:
+        corpus_path = Path(str(corpus.get("manifest_path") or ""))
+        if not corpus_path.is_file():
+            errors.append("runtime_corpus_manifest_missing")
+        elif sha256_canonical_text_file(corpus_path) != corpus.get("manifest_sha256"):
+            errors.append("runtime_corpus_manifest_hash_mismatch")
+        else:
+            try:
+                corpus_payload = json.loads(corpus_path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                errors.append("runtime_corpus_manifest_invalid")
+            else:
+                if corpus_payload.get("corpus_version") != corpus.get("release_id"):
+                    errors.append("runtime_corpus_release_mismatch")
+                if corpus_payload.get("fingerprint") != corpus.get("fingerprint"):
+                    errors.append("runtime_corpus_fingerprint_mismatch")
+    runtime = manifest.get("runtime")
+    if not isinstance(runtime, dict) or not all(
+        str(runtime.get(key) or "").strip()
+        for key in ("runtime_version", "prompt_version", "default_model_id")
+    ):
+        errors.append("runtime_identity_invalid")
     controls = manifest.get("required_controls")
     if not isinstance(controls, dict) or controls.get("rollback_retriever") != "bm25_safe_router":
         errors.append("rollback_control_invalid")

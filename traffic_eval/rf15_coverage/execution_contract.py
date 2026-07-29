@@ -35,6 +35,26 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def canonical_lf_bytes(path: Path) -> bytes:
+    """Return text artifact bytes with platform line endings normalized.
+
+    RF15 reviewed fixtures are text contracts.  Their release identity must
+    not change merely because Git or a review tool materialized CRLF on
+    Windows.  This deliberately does not trim whitespace or reserialize JSON:
+    every semantic byte except the line-ending representation remains pinned.
+    """
+    return path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
+def sha256_canonical_text_file(path: Path) -> str:
+    return hashlib.sha256(canonical_lf_bytes(path)).hexdigest()
+
+
+def write_text_lf(path: Path, value: str) -> None:
+    """Write deterministic UTF-8/LF bytes on every supported platform."""
+    path.write_bytes(value.replace("\r\n", "\n").replace("\r", "\n").encode("utf-8"))
+
+
 def load_jsonl(path: Path) -> tuple[dict[str, Any], ...]:
     rows: list[dict[str, Any]] = []
     ids: set[str] = set()

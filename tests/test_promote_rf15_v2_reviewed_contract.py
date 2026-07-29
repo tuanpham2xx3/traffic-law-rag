@@ -1,4 +1,4 @@
-from tools.promote_rf15_v2_reviewed_contract import promote_rows
+from tools.promote_rf15_v2_reviewed_contract import _write_jsonl, promote_rows
 
 
 def _fixture() -> dict:
@@ -45,3 +45,9 @@ def test_changed_candidate_basis_and_bad_citation_are_rejected() -> None:
     approved, audit, errors = promote_rows((_fixture(),), (_draft(citations=["other"]),))
     assert not approved and errors == ["case-1:approved_contract_invalid"]
     assert "contract_citation_outside_fixture_source_basis" in audit[0]["reason"]
+
+
+def test_writer_is_lf_stable_on_windows(tmp_path) -> None:
+    output = tmp_path / "rows.jsonl"
+    _write_jsonl(output, [{"id": "case-1"}, {"id": "case-2"}])
+    assert output.read_bytes() == b'{"id": "case-1"}\n{"id": "case-2"}\n'
