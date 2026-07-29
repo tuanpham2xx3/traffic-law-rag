@@ -472,12 +472,17 @@ def test_rf15_red_light_default_branches_keep_car_and_motorcycle_evidence_separa
     result = runtime.answer({"request_id": "rf15-red-light-default", "query": "toi vua vuot den do"})
 
     assert result["ok"] is True
-    assert result["meta"]["rf15"]["partial"] is False
+    assert result["meta"]["rf15_mi"]["decision"] == "branch_cases"
+    assert result["meta"]["rf15_mi"]["partial"] is False
+    assert result["meta"]["rf15_mi"]["leaf_audit"]["passed"] is True
     assert result["citations"] == [
         "ND-168-2024::dieu_6::khoan_9::diem_b::0112",
         "ND-168-2024::dieu_7::khoan_7::diem_c::0164",
     ]
-    assert [branch["scenario_id"] for branch in result["meta"]["rf15"]["branches"]] == ["red_light_car", "red_light_motorcycle"]
+    assert [
+        leaf["case_id"]
+        for leaf in result["meta"]["rf15_mi"]["leaf_provenance"]
+    ] == ["vehicle_car", "vehicle_motorcycle"]
 
 
 def test_rf15_multi_issue_runtime_uses_shared_vehicle_cases(tmp_path, monkeypatch):

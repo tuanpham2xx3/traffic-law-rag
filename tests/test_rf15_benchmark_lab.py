@@ -629,6 +629,35 @@ def test_current_candidate_runtime_builds_with_mock_provider_only(
     assert lab.benchmark_info()["configured"] is True
     assert lab.decision.serve_candidate is True
 
+    multi_leaf = next(
+        dict(row)
+        for row in clean_bundle.fixture_rows
+        if row.get("category") == "signal"
+        and clean_bundle.contracts_by_id[str(row["id"])]["mode"]
+        == "rf15_multi_leaf"
+    )
+    multi_leaf_contract = dict(
+        clean_bundle.contracts_by_id[str(multi_leaf["id"])]
+    )
+    multi_leaf_response = lab.answer_payload(
+        {"message": multi_leaf["query"], "context": []}
+    )
+    assert (
+        multi_leaf_response["benchmark"]["plan"]["decision"]
+        == "branch_cases"
+    )
+    assert (
+        assert_case(
+            multi_leaf,
+            multi_leaf_contract,
+            multi_leaf_response,
+            expected_model_id=clean_bundle.release_tuple["runtime"][
+                "default_model_id"
+            ],
+        )
+        == []
+    )
+
     applicable = next(
         dict(row)
         for row in clean_bundle.fixture_rows

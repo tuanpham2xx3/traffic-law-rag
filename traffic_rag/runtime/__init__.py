@@ -597,7 +597,22 @@ class ProductionRuntime:
                     return with_slot_trace(AnswerResult(leaf))
             if len(multi_plan.issues) > 1 and multi_plan.decision == "clarify":
                 return finalize_runtime_result(AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification", "answer": "Bạn vui lòng cung cấp thêm loại phương tiện, vai trò hoặc bối cảnh đường đi phù hợp.", "citations": [], "retriever_variant": self.config.rollback_retriever, "source_verdict": "clarification_required", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi:clarify")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "clarify", "reason_codes": list(multi_plan.reason_codes), "execution_trace": slot_trace}}}))
-            if not rf15_mi_leaf and multi_plan.decision == "branch_cases" and (len(multi_plan.issues) > 1 or rf15_resume):
+            if (
+                not rf15_mi_leaf
+                and multi_plan.decision == "branch_cases"
+                and (
+                    len(multi_plan.issues) > 1
+                    or (
+                        len(multi_plan.cases) > 1
+                        and all(
+                            issue.disposition == "answer"
+                            for case in multi_plan.cases
+                            for issue in case.issues
+                        )
+                    )
+                    or rf15_resume
+                )
+            ):
                 leaves: list[LeafProvenance] = []
                 verified_leaves: list[LeafProvenance] = []
                 clarification_leaves: list[dict[str, Any]] = []
