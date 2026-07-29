@@ -2,9 +2,11 @@ import hashlib
 import json
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
+from tools import rf15_live_gemini_benchmark as benchmark
 from tools.rf15_live_gemini_benchmark import (
     ARTIFACT_SCHEMA,
     DEFAULT_RELEASE_MANIFEST,
@@ -175,6 +177,77 @@ def test_release_manifest_hash_drift_fails_closed(tmp_path: Path) -> None:
     changed.write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(ValueError, match="fixture canonical hash drift"):
         load_release_bundle(changed)
+
+
+def test_attested_commit_cannot_override_git_checkout(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    actual = "a" * 40
+    monkeypatch.setattr(benchmark, "_has_git_metadata", lambda: True)
+    monkeypatch.setattr(
+        benchmark.subprocess,
+        "run",
+        lambda *_args, **_kwargs: SimpleNamespace(returncode=0),
+    )
+    monkeypatch.setattr(
+        benchmark,
+        "git_metadata",
+        lambda: {"commit": actual, "dirty": False},
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="attested runtime commit does not match Git HEAD",
+    ):
+        benchmark._runtime_identity(
+            baseline_commit="c" * 40,
+            attested_runtime_commit="b" * 40,
+        )
+
+
+def test_attested_source_checkout_must_be_clean(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    actual = "a" * 40
+    monkeypatch.setattr(benchmark, "_has_git_metadata", lambda: True)
+    monkeypatch.setattr(
+        benchmark.subprocess,
+        "run",
+        lambda *_args, **_kwargs: SimpleNamespace(returncode=0),
+    )
+    monkeypatch.setattr(
+        benchmark,
+        "git_metadata",
+        lambda: {"commit": actual, "dirty": True},
+    )
+
+    with pytest.raises(ValueError, match="source checkout must be clean"):
+        benchmark._runtime_identity(
+            baseline_commit="c" * 40,
+            attested_runtime_commit=actual,
+        )
+
+
+def test_extracted_release_requires_matching_commit_marker(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    commit = "a" * 40
+    monkeypatch.setattr(benchmark, "ROOT", tmp_path)
+    (tmp_path / ".release-git-commit").write_text(
+        commit + "\n",
+        encoding="ascii",
+    )
+
+    assert benchmark._runtime_identity(
+        baseline_commit="c" * 40,
+        attested_runtime_commit=commit,
+    ) == {"commit": commit, "dirty": False}
+    with pytest.raises(ValueError, match="commit marker mismatch"):
+        benchmark._runtime_identity(
+            baseline_commit="c" * 40,
+            attested_runtime_commit="b" * 40,
+        )
 
 
 def test_three_deterministic_shards_cover_300_once_in_fixture_order(bundle) -> None:

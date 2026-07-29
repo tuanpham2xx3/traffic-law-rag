@@ -1,5 +1,6 @@
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -38,6 +39,18 @@ def test_extracted_archive_accepts_full_candidate_without_git_metadata(
         "traffic_eval.gates.rf15_release_preflight.subprocess.run",
         git_must_not_run,
     )
+    monkeypatch.setattr(
+        "traffic_eval.gates.rf15_release_preflight.runtime_contract_report",
+        lambda _path, *, candidate_runtime_commit=None: {
+            "decision": "rf15_runtime_contract_pass",
+            "candidate_git_commit": (
+                candidate_runtime_commit or manifest["git_commit"]
+            ),
+            "manifest_release_tuple_sha256": (
+                manifest["release_tuple_sha256"]
+            ),
+        },
+    )
 
     exact = build_report(runtime_git_commit=manifest["git_commit"])
     descendant_candidate = build_report(runtime_git_commit="f" * 40)
@@ -51,6 +64,51 @@ def test_extracted_archive_accepts_full_candidate_without_git_metadata(
     assert invalid["release_identity_attested"] is False
     assert invalid["release_identity_errors"] == ["candidate_git_commit_invalid"]
     assert invalid["semantic_errors"] == []
+
+
+@pytest.mark.parametrize(
+    ("identity_override", "expected_error"),
+    (
+        (
+            {"candidate_git_commit": "f" * 40},
+            "subgate_identity_mismatch:runtime_contract_candidate",
+        ),
+        (
+            {"manifest_release_tuple_sha256": "f" * 64},
+            "subgate_identity_mismatch:runtime_contract_manifest",
+        ),
+    ),
+)
+def test_runtime_subgate_identity_must_match_preflight_candidate(
+    monkeypatch: pytest.MonkeyPatch,
+    identity_override: dict[str, str],
+    expected_error: str,
+) -> None:
+    manifest = json.loads(
+        Path(
+            "data/laws/eval/rf15/fixtures/rf15_release_manifest.json"
+        ).read_text(encoding="utf-8")
+    )
+    head = subprocess.check_output(
+        ("git", "rev-parse", "HEAD"),
+        text=True,
+        encoding="utf-8",
+    ).strip()
+    runtime_report = {
+        "decision": "rf15_runtime_contract_pass",
+        "candidate_git_commit": head,
+        "manifest_release_tuple_sha256": manifest["release_tuple_sha256"],
+        **identity_override,
+    }
+    monkeypatch.setattr(
+        "traffic_eval.gates.rf15_release_preflight.runtime_contract_report",
+        lambda *_args, **_kwargs: runtime_report,
+    )
+
+    report = build_report()
+
+    assert report["decision"] == "rf15_release_preflight_blocked"
+    assert expected_error in report["semantic_errors"]
 
 
 def test_release_manifest_hash_drift_blocks(tmp_path):

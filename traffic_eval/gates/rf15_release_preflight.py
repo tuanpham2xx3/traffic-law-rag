@@ -263,12 +263,12 @@ def build_report(
         and not release_identity_errors
     )
     runtime_contract_commit = None
-    if runtime_git_commit is not None:
-        runtime_contract_commit = (
-            normalized_runtime_commit
-            if _FULL_GIT_COMMIT_RE.fullmatch(normalized_runtime_commit)
-            else baseline
-        )
+    if runtime_git_commit is not None and release_identity_attested:
+        runtime_contract_commit = normalized_runtime_commit
+    runtime_contract = runtime_contract_report(
+        manifest_path,
+        candidate_runtime_commit=runtime_contract_commit,
+    )
     subgates = {
         "execution_contract": execution_contract_report(
             fixture=Path(str(dict(manifest.get("fixture") or {}).get("path") or "")),
@@ -276,14 +276,31 @@ def build_report(
         ),
         "profile_registry": profile_registry_report(),
         "disposition_coverage": disposition_report(),
-        "runtime_contract": runtime_contract_report(
-            manifest_path,
-            candidate_runtime_commit=runtime_contract_commit,
-        ),
+        "runtime_contract": runtime_contract,
     }
     for name, report in subgates.items():
         if not str(report.get("decision") or "").endswith("_pass"):
             errors.append(f"subgate_blocked:{name}")
+    if (
+        str(runtime_contract.get("decision") or "").endswith("_pass")
+        and release_identity_attested
+    ):
+        if not hmac.compare_digest(
+            str(runtime_contract.get("candidate_git_commit") or "").casefold(),
+            normalized_runtime_commit,
+        ):
+            errors.append(
+                "subgate_identity_mismatch:runtime_contract_candidate"
+            )
+        if not hmac.compare_digest(
+            str(
+                runtime_contract.get("manifest_release_tuple_sha256") or ""
+            ).casefold(),
+            computed_release_tuple,
+        ):
+            errors.append(
+                "subgate_identity_mismatch:runtime_contract_manifest"
+            )
     semantic_errors = list(errors)
     errors.extend(release_identity_errors)
     authorization = build_authorization_report(

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import hmac
 import json
 import math
 import re
@@ -44,6 +45,9 @@ from traffic_eval.rf15_coverage.execution_contract import (
     load_jsonl,
     sha256_canonical_text_file,
     validate_contract_rows,
+)
+from traffic_eval.rf15_coverage.release_identity import (
+    rf15_release_tuple_sha256,
 )
 from traffic_rag.query_understanding.legal_evidence_profiles import PROFILES
 from traffic_rag.query_understanding.rf15_multi_planner import build_legal_answer_plan
@@ -93,6 +97,7 @@ class ReleaseBundle:
     contracts_by_id: Mapping[str, dict[str, Any]]
     release_tuple: Mapping[str, Any]
     release_tuple_sha256: str
+    manifest_release_tuple_sha256: str
     runtime: Mapping[str, Any]
 
 
@@ -158,6 +163,72 @@ def git_metadata() -> dict[str, Any]:
         "commit": commit,
         "dirty": bool(status),
     }
+
+
+def _has_git_metadata() -> bool:
+    return (ROOT / ".git").exists()
+
+
+def _runtime_identity(
+    *,
+    baseline_commit: str,
+    attested_runtime_commit: str | None,
+) -> dict[str, Any]:
+    """Resolve candidate identity without allowing a source-checkout bypass."""
+
+    normalized_attestation = (
+        str(attested_runtime_commit).strip().casefold()
+        if attested_runtime_commit is not None
+        else None
+    )
+    if (
+        normalized_attestation is not None
+        and _FULL_GIT_COMMIT_RE.fullmatch(normalized_attestation) is None
+    ):
+        raise ValueError("attested runtime commit must be a full Git SHA")
+
+    if not _has_git_metadata():
+        if normalized_attestation is None:
+            raise ValueError(
+                "extracted release requires an attested runtime commit"
+            )
+        marker = ROOT / ".release-git-commit"
+        try:
+            marker_commit = marker.read_text(encoding="ascii").strip().casefold()
+        except (OSError, UnicodeDecodeError) as exc:
+            raise ValueError(
+                "extracted release commit marker is unavailable"
+            ) from exc
+        if (
+            _FULL_GIT_COMMIT_RE.fullmatch(marker_commit) is None
+            or not hmac.compare_digest(marker_commit, normalized_attestation)
+        ):
+            raise ValueError("extracted release commit marker mismatch")
+        return {
+            "commit": normalized_attestation,
+            "dirty": False,
+        }
+
+    if subprocess.run(
+        ("git", "merge-base", "--is-ancestor", baseline_commit, "HEAD"),
+        cwd=ROOT,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    ).returncode != 0:
+        raise ValueError("release manifest baseline commit is not an ancestor")
+    runtime = git_metadata()
+    if (
+        normalized_attestation is not None
+        and not hmac.compare_digest(
+            str(runtime["commit"]).casefold(),
+            normalized_attestation,
+        )
+    ):
+        raise ValueError("attested runtime commit does not match Git HEAD")
+    if normalized_attestation is not None and runtime.get("dirty") is not False:
+        raise ValueError("attested source checkout must be clean")
+    return runtime
 
 
 def _verify_hash_entry(
@@ -296,26 +367,13 @@ def load_release_bundle(
     baseline_commit = str(manifest.get("git_commit") or "")
     if not baseline_commit:
         raise ValueError("release manifest baseline Git commit is missing")
-    if attested_runtime_commit is None:
-        if subprocess.run(
-            ("git", "merge-base", "--is-ancestor", baseline_commit, "HEAD"),
-            cwd=ROOT,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=False,
-        ).returncode != 0:
-            raise ValueError(
-                "release manifest baseline commit is not an ancestor"
-            )
-        runtime = git_metadata()
-    else:
-        normalized_commit = str(attested_runtime_commit).strip().casefold()
-        if _FULL_GIT_COMMIT_RE.fullmatch(normalized_commit) is None:
-            raise ValueError("attested runtime commit must be a full Git SHA")
-        runtime = {
-            "commit": normalized_commit,
-            "dirty": False,
-        }
+    runtime = _runtime_identity(
+        baseline_commit=baseline_commit,
+        attested_runtime_commit=attested_runtime_commit,
+    )
+    manifest_tuple_sha256 = rf15_release_tuple_sha256(manifest)
+    if manifest_tuple_sha256 != manifest.get("release_tuple_sha256"):
+        raise ValueError("release manifest tuple hash drift")
     release_tuple = {
         "schema_version": RELEASE_TUPLE_SCHEMA,
         "release_manifest_sha256": sha256_canonical_text_file(manifest_path),
@@ -364,6 +422,7 @@ def load_release_bundle(
         },
         release_tuple=release_tuple,
         release_tuple_sha256=_payload_sha256(release_tuple),
+        manifest_release_tuple_sha256=manifest_tuple_sha256,
         runtime=runtime,
     )
 

@@ -14,10 +14,10 @@ import argparse
 import json
 import os
 import re
+import socket
 from contextlib import contextmanager
-from dataclasses import replace
 from pathlib import Path
-from typing import Any, Iterator, Mapping
+from typing import Any, Callable, Iterator, Mapping
 
 from tools.rf15_benchmark_lab import (
     _LAB_RF15_ENV,
@@ -36,6 +36,19 @@ GATE_DECISION_BLOCKED = "rf15_runtime_contract_blocked"
 _EVIDENCE_START = "Untrusted retrieved evidence JSON: "
 _EVIDENCE_END = ". Untrusted user question:"
 _SAFE_CASE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
+_ORIGINAL_SOCKET_TYPE = socket.socket
+
+
+class NetworkAccessDenied(RuntimeError):
+    """Stable error raised when an offline gate attempts network access."""
+
+
+class _OfflineSocket(_ORIGINAL_SOCKET_TYPE):
+    def connect(self, *_args: Any, **_kwargs: Any) -> None:
+        raise NetworkAccessDenied("network access is disabled")
+
+    def connect_ex(self, *_args: Any, **_kwargs: Any) -> int:
+        raise NetworkAccessDenied("network access is disabled")
 
 
 class DeterministicEvidenceProvider:
@@ -74,14 +87,16 @@ class DeterministicEvidenceProvider:
 
 
 def _evidence_rows(prompt: str) -> list[dict[str, Any]]:
-    start = str(prompt).rfind(_EVIDENCE_START)
-    end = str(prompt).rfind(_EVIDENCE_END)
-    if start < 0 or end <= start:
+    rendered_prompt = str(prompt)
+    start = rendered_prompt.find(_EVIDENCE_START)
+    if start < 0:
         return []
-    encoded = str(prompt)[start + len(_EVIDENCE_START):end]
+    encoded = rendered_prompt[start + len(_EVIDENCE_START):]
     try:
-        value = json.loads(encoded)
+        value, end = json.JSONDecoder().raw_decode(encoded)
     except (TypeError, ValueError, json.JSONDecodeError):
+        return []
+    if not encoded[end:].startswith(_EVIDENCE_END):
         return []
     if not isinstance(value, list):
         return []
@@ -106,6 +121,33 @@ def _dedicated_rf15_environment() -> Iterator[None]:
                 os.environ.pop(name, None)
             else:
                 os.environ[name] = value
+
+
+def _deny_network(*_args: Any, **_kwargs: Any) -> Any:
+    raise NetworkAccessDenied("network access is disabled")
+
+
+@contextmanager
+def _network_denied() -> Iterator[None]:
+    """Deny DNS and socket connection entry points for the whole gate."""
+
+    replacements: dict[str, Callable[..., Any] | type[socket.socket]] = {
+        "socket": _OfflineSocket,
+        "SocketType": _OfflineSocket,
+        "create_connection": _deny_network,
+        "getaddrinfo": _deny_network,
+        "gethostbyname": _deny_network,
+        "gethostbyname_ex": _deny_network,
+        "gethostbyaddr": _deny_network,
+    }
+    originals = {name: getattr(socket, name) for name in replacements}
+    try:
+        for name, value in replacements.items():
+            setattr(socket, name, value)
+        yield
+    finally:
+        for name, value in originals.items():
+            setattr(socket, name, value)
 
 
 def _safe_case_id(value: object) -> str:
@@ -138,14 +180,10 @@ def build_report(
             manifest_path,
             attested_runtime_commit=candidate_runtime_commit,
         )
-        clean_bundle = replace(
-            bundle,
-            runtime={**dict(bundle.runtime), "dirty": False},
-        )
         provider = DeterministicEvidenceProvider()
-        with _dedicated_rf15_environment():
+        with _dedicated_rf15_environment(), _network_denied():
             lab = build_runtime_lab(
-                bundle=clean_bundle,
+                bundle=bundle,
                 api_keys=("rf15-deterministic-offline-key",),
                 rpm_per_key=15,
                 provider=provider,
@@ -200,6 +238,10 @@ def build_report(
             "root_policy_count": root_policy_count,
             "deterministic_generation_call_count": provider.call_count,
             "external_provider_call_count": 0,
+            "candidate_git_commit": str(bundle.runtime["commit"]),
+            "manifest_release_tuple_sha256": (
+                bundle.manifest_release_tuple_sha256
+            ),
             "release_tuple_sha256": bundle.release_tuple_sha256,
         }
     except Exception as exc:
@@ -221,6 +263,8 @@ def build_report(
             "root_policy_count": 0,
             "deterministic_generation_call_count": 0,
             "external_provider_call_count": 0,
+            "candidate_git_commit": None,
+            "manifest_release_tuple_sha256": None,
             "release_tuple_sha256": None,
         }
 
