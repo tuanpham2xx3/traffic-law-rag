@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test e2e/route-smoke.spec.ts",
     "test:e2e:demo": "playwright test --config playwright.demo.config.ts",
+    "test:e2e:public-demo": "playwright test --config playwright.public-demo.config.ts",
     "test:e2e:auth": "playwright test e2e/auth-gate-smoke.spec.ts",
     "test:e2e:analytics": "playwright test e2e/analytics-smoke.spec.ts",
     "preview": "vite preview"
