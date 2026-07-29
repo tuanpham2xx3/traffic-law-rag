@@ -43,19 +43,21 @@ test ! -e "`$RELEASE"
 install -d -m 0750 "`$RELEASE"
 tar -xf "`$ARCHIVE" -C "`$RELEASE"
 TRAFFIC_RAG_ROOT="`$ROOT" "`$RELEASE/deploy/demo-local/bootstrap-runtime.sh" "`$RELEASE"
-CURRENT="`$(readlink -f "`$ROOT/app/current" 2>/dev/null || true)"
+CURRENT=""
+if [ -L "`$ROOT/app/current" ]; then
+  RESOLVED_CURRENT="`$(readlink -f "`$ROOT/app/current" 2>/dev/null || true)"
+  case "`$RESOLVED_CURRENT" in
+    "`$ROOT/app/releases/"*) CURRENT="`$RESOLVED_CURRENT" ;;
+  esac
+fi
 ln -sfn "`$RELEASE" "`$ROOT/app/candidate"
 TRAFFIC_RAG_ROOT="`$ROOT" "`$RELEASE/deploy/demo-local/preflight.sh" "`$RELEASE"
 if [ -n "`$CURRENT" ] && [ -d "`$CURRENT" ]; then
   ln -sfn "`$CURRENT" "`$ROOT/app/previous"
 fi
 mv -Tf "`$ROOT/app/candidate" "`$ROOT/app/current"
-if "`$ROOT/venv/bin/supervisorctl" -c "`$ROOT/supervisor/supervisord.conf" status >/dev/null 2>&1; then
-  SERVICE_ACTION="`$ROOT/venv/bin/supervisorctl -c `$ROOT/supervisor/supervisord.conf restart traffic-rag-demo-api"
-else
-  SERVICE_ACTION="`$ROOT/app/current/deploy/demo-local/start.sh"
-fi
-if ! bash -lc "`$SERVICE_ACTION" ||
+if ! TRAFFIC_RAG_ROOT="`$ROOT" "`$ROOT/app/current/deploy/demo-local/start.sh" ||
+   ! "`$ROOT/venv/bin/supervisorctl" -c "`$ROOT/supervisor/supervisord.conf" restart traffic-rag-demo-api ||
    ! TRAFFIC_RAG_SKIP_PUBLIC_SMOKE='$skipPublicSmokeValue' TRAFFIC_RAG_ROOT="`$ROOT" "`$ROOT/app/current/deploy/demo-local/smoke.sh"; then
   if [ -n "`$CURRENT" ] && [ -d "`$CURRENT" ]; then
     ln -sfn "`$CURRENT" "`$ROOT/app/rollback"
