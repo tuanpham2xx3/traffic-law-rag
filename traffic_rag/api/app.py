@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import hmac
 import json
 import os
@@ -11,6 +12,7 @@ import time
 import unicodedata
 import uuid
 from contextlib import asynccontextmanager, suppress
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
@@ -51,6 +53,17 @@ from traffic_rag.commercial import (
 )
 from traffic_rag.queue.service import AdmissionQueue, QueuedRequest, QueueFull
 from traffic_rag.runtime import ProductionRuntime, create_runtime, sha256_text
+from traffic_rag.runtime.rf15_rollout import (
+    RF15CandidateEligibility,
+    RF15DecisionContext,
+    RF15Mode as RF15RolloutMode,
+    RF15RolloutConfig,
+    decide_rf15_rollout,
+)
+from traffic_rag.runtime.rf15_rollout_integration import (
+    RF15QueryAssessment,
+    assess_rf15_query,
+)
 from traffic_rag.runtime.gemini import GeminiRuntimeError
 from traffic_rag.runtime.live_canary_capture import record_live_canary_router_access
 from traffic_rag.integrations.supabase import SupabaseError, SupabaseRestClient
@@ -197,6 +210,242 @@ PAYMENT_PROCEDURE_SIGNALS = (
     "nop tien phat",
     "dong tien phat",
 )
+RF15_INTERNAL_PAYLOAD_KEYS = frozenset(
+    {
+        "_rf15_decision_context",
+        "_rf15_resume",
+        "rf15_decision",
+        "rf15_rollout",
+    }
+)
+RF15_API_OWNER_HMAC_DOMAIN = b"traffic-rag:rf15:api-owner:v1\0"
+
+
+def _rf15_mode_value(config: RF15RolloutConfig) -> str:
+    mode = config.mode
+    return mode.value if isinstance(mode, RF15RolloutMode) else str(mode)
+
+
+def _rf15_assignment_owner_hmac(
+    *,
+    assignment_secret: str,
+    principal: SupabasePrincipal | None,
+    session: dict[str, Any],
+    session_hash: str,
+) -> str:
+    """Derive an RF15-only subject from a server-owned identity hash.
+
+    Demo traffic starts from the IP+device owner HMAC. Authenticated traffic
+    starts from a SHA-256 projection of the verified principal, and anonymous
+    legacy traffic falls back to the signed session hash. Raw identity, IP and
+    cookie material never enter the rollout decision or its safe metadata.
+    """
+
+    try:
+        secret = assignment_secret.encode("utf-8")
+    except (AttributeError, UnicodeEncodeError):
+        return ""
+    if not secret:
+        return ""
+
+    owner_hash = str(session.get("owner_hash") or "").strip().casefold()
+    if len(owner_hash) != 64 or any(char not in "0123456789abcdef" for char in owner_hash):
+        if principal is not None:
+            owner_hash = sha256_text(str(principal.user_id))
+        else:
+            owner_hash = sha256_text(session_hash)
+    return hmac.new(
+        secret,
+        RF15_API_OWNER_HMAC_DOMAIN + owner_hash.encode("ascii"),
+        hashlib.sha256,
+    ).hexdigest()
+
+
+def _rf15_provider_calls_forecast(assessment: RF15QueryAssessment) -> int:
+    """Return a conservative root-call forecast without inspecting user text."""
+
+    if assessment.answer_leaf_count == 0 and assessment.policy_leaf_count > 0:
+        return 0
+    return max(1, assessment.answer_leaf_count)
+
+
+def _rf15_provider_capacity_available(
+    *,
+    store: SQLiteStore,
+    config: ProductionConfig,
+    required_calls: int,
+) -> bool:
+    if required_calls <= 0:
+        return True
+    try:
+        global_status = store.provider_budget_status(
+            limit=config.provider_daily_request_budget
+        )
+        rf15_status = store.provider_budget_status(
+            limit=config.rf15_provider_daily_request_budget
+        )
+    except Exception:
+        return False
+    return (
+        global_status.allowed
+        and rf15_status.allowed
+        and global_status.count + required_calls <= global_status.limit
+        and rf15_status.count + required_calls <= rf15_status.limit
+    )
+
+
+def _build_rf15_decision_context(
+    *,
+    config: ProductionConfig,
+    store: SQLiteStore,
+    message: str,
+    principal: SupabasePrincipal | None,
+    session: dict[str, Any],
+    session_hash: str,
+) -> RF15DecisionContext:
+    """Create the request's only RF15 decision, failing closed on every seam."""
+
+    try:
+        rollout_config = config.build_rf15_rollout_config()
+    except Exception:
+        rollout_config = RF15RolloutConfig(
+            mode="invalid",
+            canary_percent=0.0,
+            kill_switch=False,
+            config_version="rf15-invalid-config",
+            rollout_step="rf15:invalid",
+            config_fingerprint="",
+        )
+    try:
+        preliminary = assess_rf15_query(
+            message,
+            max_candidate_leaves=config.rf15_candidate_max_leaves,
+            provider_budget_reserved=True,
+        )
+    except Exception:
+        preliminary = RF15QueryAssessment(
+            eligibility=RF15CandidateEligibility(
+                reviewed_scope=False,
+                planner_ready=False,
+                within_contract_bounds=False,
+            ),
+            multi_plan_decision="planner_error",
+            situation_plan_action="planner_error",
+            scope_classification="unknown",
+            scope_disposition=None,
+            scope_reason_code="planner_error",
+            issue_count=0,
+            case_count=0,
+            answer_leaf_count=0,
+            policy_leaf_count=0,
+            evidence_profile_count=0,
+        )
+
+    mode = _rf15_mode_value(rollout_config)
+    assignment_secret = ""
+    assignment_owner_hmac = ""
+    if mode != RF15RolloutMode.OFF.value and rollout_config.kill_switch is not True:
+        assignment_secret = os.environ.get(config.rf15_assignment_secret_env, "")
+        assignment_owner_hmac = _rf15_assignment_owner_hmac(
+            assignment_secret=assignment_secret,
+            principal=principal,
+            session=session,
+            session_hash=session_hash,
+        )
+
+    budget_reserved = True
+    assignment_secret_valid = False
+    try:
+        assignment_secret_valid = len(assignment_secret.encode("utf-8")) >= 32
+    except UnicodeEncodeError:
+        assignment_secret_valid = False
+
+    if (
+        mode == RF15RolloutMode.SHADOW.value
+        and rollout_config.kill_switch is not True
+        and preliminary.eligibility.candidate_eligible
+        and assignment_secret_valid
+        and assignment_owner_hmac
+    ):
+        try:
+            shadow_quota = store.consume_quota_layers(
+                layers=(
+                    (
+                        "rf15:shadow:daily",
+                        "global",
+                        86_400,
+                        config.rf15_shadow_daily_request_budget,
+                    ),
+                )
+            )
+            budget_reserved = shadow_quota.allowed
+        except Exception:
+            budget_reserved = False
+    elif mode in {
+        RF15RolloutMode.CANARY.value,
+        RF15RolloutMode.SERVE.value,
+    } and rollout_config.kill_switch is not True:
+        budget_reserved = _rf15_provider_capacity_available(
+            store=store,
+            config=config,
+            required_calls=_rf15_provider_calls_forecast(preliminary),
+        )
+
+    eligibility = replace(
+        preliminary.eligibility,
+        provider_budget_reserved=budget_reserved,
+    )
+    return decide_rf15_rollout(
+        config=rollout_config,
+        eligibility=eligibility,
+        owner_hmac=assignment_owner_hmac,
+        assignment_secret=assignment_secret,
+    )
+
+
+def _attach_rf15_rollout_metadata(
+    result: dict[str, Any],
+    decision: object,
+) -> dict[str, Any]:
+    """Backstop early runtime returns with the immutable safe decision fields."""
+
+    if not isinstance(decision, RF15DecisionContext):
+        return result
+    meta = dict(result.get("meta") or {})
+    if not isinstance(meta.get("rf15_rollout"), dict):
+        meta["rf15_rollout"] = decision.to_safe_dict()
+        return {**result, "meta": meta}
+    return result
+
+
+def _rf15_readiness_summary(config: ProductionConfig) -> dict[str, Any]:
+    """Expose only deployment-safe RF15 configuration identity."""
+
+    try:
+        rollout = config.build_rf15_rollout_config()
+        configured_mode = _rf15_mode_value(rollout)
+        valid = rollout.is_valid
+    except Exception:
+        configured_mode = str(getattr(config.rf15_mode, "value", "invalid"))
+        valid = False
+    effective_mode = (
+        configured_mode
+        if valid and config.rf15_kill_switch is not True
+        else RF15RolloutMode.OFF.value
+    )
+    fingerprint = str(config.rf15_config_fingerprint or "").casefold()
+    if len(fingerprint) != 64 or any(
+        char not in "0123456789abcdef" for char in fingerprint
+    ):
+        fingerprint = ""
+    return {
+        "configured_mode": configured_mode,
+        "effective_mode": effective_mode,
+        "kill_switch_active": config.rf15_kill_switch is True,
+        "config_version": str(config.rf15_config_version),
+        "rollout_step": str(config.rf15_rollout_step),
+        "config_fingerprint": fingerprint,
+    }
 
 
 def _safe_int(value: Any) -> int:
@@ -1264,6 +1513,9 @@ class ProductionState:
                                     ),
                                     "context": item.payload.get("context") or [],
                                     "_rf15_resume": item.payload.get("rf15_resume") or {},
+                                    "_rf15_decision_context": item.payload.get(
+                                        "rf15_decision"
+                                    ),
                                 },
                             )
                         )
@@ -1282,6 +1534,10 @@ class ProductionState:
                                 await asyncio.shield(call_task)
                             continue
                         result = call_task.result()
+                        result = _attach_rf15_rollout_metadata(
+                            result,
+                            item.payload.get("rf15_decision"),
+                        )
                         with suppress(Exception):
                             record_live_canary_router_access(self.config, result)
                         self.store.update_request_stage(
@@ -1999,6 +2255,7 @@ def create_app(
             "ok": bool(runtime_health.get("ready")),
             "warmed": bool(runtime_health.get("ready")),
             "runtime": runtime_health,
+            "rf15": _rf15_readiness_summary(config),
         }
 
     @app.get("/v1/citations/{citation_id}")
@@ -2188,6 +2445,8 @@ def create_app(
     ):
         _require_api(request)
         payload = await request.json()
+        if any(name in payload for name in RF15_INTERNAL_PAYLOAD_KEYS):
+            raise _safe_http_error(422, "invalid ask")
         principal: SupabasePrincipal | None = None
         session: dict[str, Any]
         issued_session_cookie: str | None = None
@@ -2314,6 +2573,7 @@ def create_app(
         conversation_id: str | None = None
         active_clarification_to_complete: str | None = None
         rf15_resume: dict[str, str] = {}
+        rf15_decision: RF15DecisionContext | None = None
         if principal is not None and state.chat_history is not None and state.content_cipher is not None:
             raw_conversation_id = payload.get("conversation_id")
             create_conversation = raw_conversation_id in (None, "")
@@ -2475,7 +2735,9 @@ def create_app(
                             )
                             return _with_issued_session_cookie(JSONResponse(result, status_code=200))
                         if decision.type == ClarificationDecisionType.READY:
-                            pending_breaker_open, pending_breaker_retry = state.store.provider_breaker_status()
+                            pending_breaker_open, pending_breaker_retry = (
+                                state.store.provider_breaker_status()
+                            )
                             if pending_breaker_open:
                                 state.overload_counters["provider_breaker_open"] += 1
                                 state.store.transition_request(
@@ -2553,14 +2815,36 @@ def create_app(
                         # RF15 may safely branch a reviewed scenario instead of
                         # BE-15 asking for vehicle type.  Blocking RF15 cases
                         # still use the existing durable BE-15 decision below.
+                        if str(
+                            getattr(config.rf15_mode, "value", config.rf15_mode)
+                        ) in {
+                            RF15RolloutMode.CANARY.value,
+                            RF15RolloutMode.SERVE.value,
+                        }:
+                            rf15_decision = _build_rf15_decision_context(
+                                config=config,
+                                store=state.store,
+                                message=message,
+                                principal=principal,
+                                session=session,
+                                session_hash=session_hash,
+                            )
+                        rf15_candidate_selected = bool(
+                            rf15_decision is not None
+                            and rf15_decision.serve_candidate
+                        )
                         rf15_flags = RF15Flags.from_env()
-                        rf15 = plan_situation(message) if rf15_flags.enabled else None
+                        rf15 = (
+                            plan_situation(message)
+                            if rf15_candidate_selected
+                            else None
+                        )
                         rf15_multi = (
                             build_legal_answer_plan(
                                 message,
                                 assisted_vehicle_type=extract_situation(message).vehicle_type,
                             )
-                            if rf15_flags.enabled
+                            if rf15_candidate_selected
                             else None
                         )
                         rf15_multi_requires_runtime_policy = bool(
@@ -2569,7 +2853,7 @@ def create_app(
                             and len(rf15_multi.issues) > 1
                         )
                         rf15_slot_assist_queued = bool(
-                            rf15_flags.enabled
+                            rf15_candidate_selected
                             and rf15_flags.llm_slot_assistant_enabled
                             and not rf15_flags.llm_slot_assistant_shadow
                             and not rf15_flags.llm_slot_assistant_kill_switch
@@ -2945,6 +3229,15 @@ def create_app(
                 },
                 status_code=202,
             ))
+        if rf15_decision is None:
+            rf15_decision = _build_rf15_decision_context(
+                config=config,
+                store=state.store,
+                message=message,
+                principal=principal,
+                session=session,
+                session_hash=session_hash,
+            )
         breaker_open, breaker_retry = state.store.provider_breaker_status()
         if breaker_open:
             state.overload_counters["provider_breaker_open"] += 1
@@ -2974,6 +3267,7 @@ def create_app(
                         "conversation_id": conversation_id,
                         "message_id": message_id if principal is not None else None,
                         "rf15_resume": rf15_resume,
+                        "rf15_decision": rf15_decision,
                     },
                     created_at=asyncio.get_event_loop().time(),
                     priority=queue_priority,

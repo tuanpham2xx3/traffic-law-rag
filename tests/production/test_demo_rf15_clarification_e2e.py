@@ -46,7 +46,18 @@ class PartialClarificationRuntime:
         self.ready = True
 
     def answer(self, payload: dict[str, Any]) -> dict[str, Any]:
-        captured = json.loads(json.dumps(payload))
+        captured = json.loads(
+            json.dumps(
+                {
+                    key: value
+                    for key, value in payload.items()
+                    if key != "_rf15_decision_context"
+                }
+            )
+        )
+        rollout = payload.get("_rf15_decision_context")
+        if rollout is not None:
+            captured["_rf15_decision_context"] = rollout.to_safe_dict()
         self.calls.append(captured)
         resume = dict(payload.get("_rf15_resume") or {})
         if resume:
