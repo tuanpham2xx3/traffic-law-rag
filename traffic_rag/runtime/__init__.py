@@ -308,10 +308,55 @@ class ProductionRuntime:
         rf15_enabled = False
         rf15_exact_bypass = False
         rf15_query_assessment: RF15QueryAssessment | None = None
+
+        def finalize_runtime_result(result: AnswerResult) -> AnswerResult:
+            """Attach request-scoped RF15 metadata before any runtime return."""
+
+            if isinstance(rf15_rollout_context, RF15DecisionContext):
+                meta = dict(result.get("meta") or {})
+                rollout_meta = {
+                    **rf15_rollout_context.to_safe_dict(),
+                    "candidate_executed": bool(
+                        rf15_rollout_context.candidate_assigned and rf15_enabled
+                    ),
+                    "control_executed": not rf15_enabled,
+                }
+                if (
+                    rf15_rollout_context.run_shadow
+                    and rf15_query_assessment is not None
+                ):
+                    rollout_meta["shadow_assessment"] = (
+                        rf15_query_assessment.to_safe_dict()
+                    )
+                    rollout_meta["shadow_compared"] = True
+                    rollout_meta["candidate_executed"] = False
+                meta["rf15_rollout"] = rollout_meta
+                result["meta"] = meta
+            if rf15_execution_trace is not None:
+                meta = dict(result.get("meta") or {})
+                rf15_meta = dict(meta.get("rf15") or {})
+                rf15_meta.setdefault("execution_trace", rf15_execution_trace)
+                meta["rf15"] = rf15_meta
+                result["meta"] = meta
+            if rf15_leaf_contract:
+                meta = dict(result.get("meta") or {})
+                meta["rf15_leaf"] = {
+                    "case_id": rf15_leaf_contract.get("case_id"),
+                    "issue_id": rf15_leaf_contract.get("issue_id"),
+                    "required_action": rf15_leaf_contract.get("required_action"),
+                    "profile_intent": rf15_leaf_contract.get("profile_intent"),
+                    "evidence_profile_id": rf15_leaf_contract.get("evidence_profile_id"),
+                    "action_evidence_verdict": rf15_leaf_action_verdict,
+                }
+                result["meta"] = meta
+            return result
+
         if not self.ready:
-            return self._refusal(request_id, "runtime_not_ready")
+            return finalize_runtime_result(
+                self._refusal(request_id, "runtime_not_ready")
+            )
         if not query.strip():
-            return self._refusal(request_id, "bad_request")
+            return finalize_runtime_result(self._refusal(request_id, "bad_request"))
         rf15_flags = RF15Flags.from_env()
         if isinstance(rf15_rollout_context, RF15DecisionContext):
             rf15_query_assessment = assess_rf15_query(
@@ -387,7 +432,7 @@ class ProductionRuntime:
                 details["execution_trace"] = slot_trace
                 meta[section] = details
                 result["meta"] = meta
-                return result
+                return finalize_runtime_result(result)
 
             scope_decision = classify_legal_scope(
                 query=query,
@@ -551,7 +596,7 @@ class ProductionRuntime:
                     leaf["meta"] = leaf_meta
                     return with_slot_trace(AnswerResult(leaf))
             if len(multi_plan.issues) > 1 and multi_plan.decision == "clarify":
-                return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification", "answer": "Bạn vui lòng cung cấp thêm loại phương tiện, vai trò hoặc bối cảnh đường đi phù hợp.", "citations": [], "retriever_variant": self.config.rollback_retriever, "source_verdict": "clarification_required", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi:clarify")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "clarify", "reason_codes": list(multi_plan.reason_codes), "execution_trace": slot_trace}}})
+                return finalize_runtime_result(AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification", "answer": "Bạn vui lòng cung cấp thêm loại phương tiện, vai trò hoặc bối cảnh đường đi phù hợp.", "citations": [], "retriever_variant": self.config.rollback_retriever, "source_verdict": "clarification_required", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi:clarify")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "clarify", "reason_codes": list(multi_plan.reason_codes), "execution_trace": slot_trace}}}))
             if not rf15_mi_leaf and multi_plan.decision == "branch_cases" and (len(multi_plan.issues) > 1 or rf15_resume):
                 leaves: list[LeafProvenance] = []
                 verified_leaves: list[LeafProvenance] = []
@@ -642,17 +687,17 @@ class ProductionRuntime:
                 audit = audit_leaf_provenance(tuple(leaves), allow_partial=partial)
                 if not audit["passed"]:
                     return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_mi_leaf_provenance_failed", failure_stage="source_verification", route_decision={"rf15_mi": "branch_cases"}), "rf15_mi")
-                return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification" if clarification_leaves else "completed", "answer": "\n".join(rendered), "citations": [citation for leaf in verified_leaves for citation in leaf.citation_ids], "retriever_variant": "rf15_mi_shared_axis", "source_verdict": "clarification_required" if clarification_leaves and not verified_leaves else "passed", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "branch_cases", "case_count": executed_case_count, "issue_count": len({leaf.issue_id for leaf in leaves}), "resumed_pending_leaf": bool(rf15_resume), "partial": partial, "pending_clarification": clarification_leaves[0] if clarification_leaves else None, "unsupported_leaves": unsupported_leaves, "leaf_provenance": [leaf.__dict__ for leaf in leaves], "leaf_audit": audit, "execution_trace": slot_trace}}})
+                return finalize_runtime_result(AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification" if clarification_leaves else "completed", "answer": "\n".join(rendered), "citations": [citation for leaf in verified_leaves for citation in leaf.citation_ids], "retriever_variant": "rf15_mi_shared_axis", "source_verdict": "clarification_required" if clarification_leaves and not verified_leaves else "passed", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "branch_cases", "case_count": executed_case_count, "issue_count": len({leaf.issue_id for leaf in leaves}), "resumed_pending_leaf": bool(rf15_resume), "partial": partial, "pending_clarification": clarification_leaves[0] if clarification_leaves else None, "unsupported_leaves": unsupported_leaves, "leaf_provenance": [leaf.__dict__ for leaf in leaves], "leaf_audit": audit, "execution_trace": slot_trace}}}))
             if rf15_plan.action == "ask_clarification":
                 # This is intentionally before cache, retrieval and provider calls.
-                return AnswerResult({
+                return finalize_runtime_result(AnswerResult({
                     "ok": True, "request_id": request_id, "status": "needs_clarification",
                     "answer": rf15_plan.clarification_question or "Bạn vui lòng cung cấp thêm dữ kiện.",
                     "citations": [], "retriever_variant": self.config.rollback_retriever,
                     "source_verdict": "clarification_required",
                     "safe_trace_id": sha256_text(f"{request_id}:rf15:{','.join(rf15_plan.reason_codes)}")[:24],
                     "meta": {"cache_hit": False, "rf15": {"plan_decision": "ask_clarification", "vague_query_blocked": True, "branch_count": 0, "execution_trace": slot_trace}},
-                })
+                }))
             elif rf15_plan.action == "branch_scenarios":
                 # Re-enter only with canonical, scenario-specific questions.  Each
                 # branch consequently owns its retrieval, citations and verifier
@@ -721,7 +766,7 @@ class ProductionRuntime:
                 if not audit["passed"]:
                     return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_branch_isolation_failed", failure_stage="source_verification", route_decision={"rf15": "branch_scenarios"}))
                 grouped["meta"]["rf15"]["isolation_audit"] = audit
-                return grouped
+                return finalize_runtime_result(grouped)
         assembled_context = assemble_recent_context(
             context or [],
             token_budget=DEFAULT_CONTEXT_TOKEN_BUDGET,
@@ -769,43 +814,7 @@ class ProductionRuntime:
         cache_key = build_cache_key(cache_identity, namespace="answer")
 
         def finish(result: AnswerResult) -> AnswerResult:
-            if isinstance(rf15_rollout_context, RF15DecisionContext):
-                meta = dict(result.get("meta") or {})
-                rollout_meta = {
-                    **rf15_rollout_context.to_safe_dict(),
-                    "candidate_executed": bool(
-                        rf15_rollout_context.candidate_assigned and rf15_enabled
-                    ),
-                    "control_executed": not rf15_enabled,
-                }
-                if (
-                    rf15_rollout_context.run_shadow
-                    and rf15_query_assessment is not None
-                ):
-                    rollout_meta["shadow_assessment"] = (
-                        rf15_query_assessment.to_safe_dict()
-                    )
-                    rollout_meta["shadow_compared"] = True
-                    rollout_meta["candidate_executed"] = False
-                meta["rf15_rollout"] = rollout_meta
-                result["meta"] = meta
-            if rf15_execution_trace is not None:
-                meta = dict(result.get("meta") or {})
-                rf15_meta = dict(meta.get("rf15") or {})
-                rf15_meta.setdefault("execution_trace", rf15_execution_trace)
-                meta["rf15"] = rf15_meta
-                result["meta"] = meta
-            if rf15_leaf_contract:
-                meta = dict(result.get("meta") or {})
-                meta["rf15_leaf"] = {
-                    "case_id": rf15_leaf_contract.get("case_id"),
-                    "issue_id": rf15_leaf_contract.get("issue_id"),
-                    "required_action": rf15_leaf_contract.get("required_action"),
-                    "profile_intent": rf15_leaf_contract.get("profile_intent"),
-                    "evidence_profile_id": rf15_leaf_contract.get("evidence_profile_id"),
-                    "action_evidence_verdict": rf15_leaf_action_verdict,
-                }
-                result["meta"] = meta
+            result = finalize_runtime_result(result)
             return self._finalize_live_canary_result(
                 result,
                 query=query,
