@@ -18,6 +18,7 @@ from tools.rf15_benchmark_lab import (
     load_startup_lab,
     parse_key_indices,
     run_server,
+    safe_benchmark_response,
 )
 from tools.rf15_live_gemini_benchmark import assert_case, load_release_bundle
 from traffic_rag.runtime.gemini import (
@@ -309,6 +310,145 @@ def test_applicable_deterministic_answer_reports_zero_observed_provider_calls(
     assert (
         response["benchmark"]["execution_envelope"]["provider_call_count"]
         == 0
+    )
+
+
+def test_single_leaf_timeout_projection_preserves_safe_route_and_attempt(
+) -> None:
+    secret_query = "raw user query must not leave Lab"
+    secret_prompt = "AIzaRawPromptMustNotLeaveLab123456789"
+    result = {
+        "ok": False,
+        "status": "failed",
+        "answer": "raw provider answer must not leave Lab",
+        "citations": [],
+        "source_verdict": "timeout",
+        "error": {"class": "timeout"},
+        "meta": {
+            "route_decision": {"rf15": "single_leaf_focused"},
+            "rf15": {
+                "plan_decision": "single_leaf_focused",
+                "case_count": 1,
+                "issue_count": 1,
+                "attempted_profile_ids": [
+                    "speeding_motorcycle_over_20"
+                ],
+                "inner_leaf_failure": {
+                    "error_class": "timeout",
+                    "failure_stage": "provider",
+                    "source_verdict": "timeout",
+                    "provider_attempts": 1,
+                    "evidence_profile_id": (
+                        "speeding_motorcycle_over_20"
+                    ),
+                },
+                "execution_trace": [
+                    {
+                        "stage": "rule_parser",
+                        "output": {"violation_type": "speeding"},
+                    },
+                    {
+                        "stage": "single_leaf_execution",
+                        "output": {
+                            "evidence_profile_id": (
+                                "speeding_motorcycle_over_20"
+                            ),
+                            "raw_query": secret_query,
+                        },
+                    },
+                    {
+                        "stage": "single_leaf_provenance",
+                        "output": {
+                            "evidence_profile_id": (
+                                "speeding_motorcycle_over_20"
+                            ),
+                            "leaf_source_verdict": "timeout",
+                            "leaf_provider_attempts": 1,
+                        },
+                    },
+                ],
+            },
+            "gemini": {
+                "provider_error_class": "timeout",
+                "provider_attempts": 1,
+                "latency_ms": 30_000,
+                "raw_prompt": secret_prompt,
+            },
+            "safe_retrieval_diagnostics": {
+                "retriever_variant": "bm25_safe_router",
+                "retrieved_chunk_ids": [
+                    "ND-168-2024::dieu_7::khoan_8::diem_a::0167"
+                ],
+                "raw_query": secret_query,
+            },
+        },
+    }
+
+    response = safe_benchmark_response(
+        result,
+        provider_call_count=1,
+        model_id="gemini-3.1-flash-lite",
+    )
+
+    envelope = response["benchmark"]["execution_envelope"]
+    assert envelope["rf15_route"] == "single_leaf_focused"
+    assert envelope["recognized_actions"] == ["speeding"]
+    assert envelope["profile_ids"] == []
+    assert envelope["attempted_profile_ids"] == [
+        "speeding_motorcycle_over_20"
+    ]
+    assert envelope["retrieval_call_count"] == 1
+    assert response["benchmark"]["provider"] == {
+        "model_id": "gemini-3.1-flash-lite",
+        "provider_attempts": 1,
+        "latency_ms": 30_000.0,
+        "provider_error_class": "timeout",
+    }
+    serialized = json.dumps(response)
+    assert secret_query not in serialized
+    assert secret_prompt not in serialized
+    assert "raw provider answer" not in serialized
+
+
+def test_source_verifier_failure_is_not_labeled_as_provider_error() -> None:
+    response = safe_benchmark_response(
+        {
+            "ok": False,
+            "status": "failed",
+            "answer": "",
+            "citations": [],
+            "source_verdict": "source_verification_failed",
+            "error": {
+                "class": "source_verification_failed",
+                "subclass": "source_required_fact_unsupported",
+            },
+            "meta": {
+                "route_decision": {"rf15": "single_leaf_focused"},
+                "rf15": {
+                    "execution_trace": [
+                        {
+                            "stage": "rule_parser",
+                            "output": {"violation_type": "speeding"},
+                        }
+                    ]
+                },
+                "gemini": {
+                    "provider_attempts": 1,
+                    "provider_error_class": None,
+                },
+            },
+        },
+        provider_call_count=1,
+        model_id="gemini-3.1-flash-lite",
+    )
+
+    assert (
+        response["benchmark"]["provider"]["provider_error_class"]
+        is None
+    )
+    assert (
+        response["benchmark"]["execution_envelope"]["rf15_route"]
+        == "single_leaf_focused"
     )
 
 

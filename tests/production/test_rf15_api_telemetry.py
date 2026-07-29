@@ -412,6 +412,40 @@ def test_shadow_assessment_and_nested_leaf_provider_calls_are_exact_scalars() ->
     assert candidate_observation["provider_call_count"] == 3
 
 
+def test_timeout_is_counted_as_provider_error_not_verifier_failure() -> None:
+    fingerprints = _fingerprints()
+    candidate = _decision(RuntimeRF15Mode.SERVE)
+
+    observation = build_rf15_observation(
+        decision=candidate,
+        result={
+            "ok": False,
+            "status": "failed",
+            "source_verdict": "timeout",
+            "error": {"class": "timeout"},
+            "meta": {
+                "rf15_rollout": {
+                    **candidate.to_safe_dict(),
+                    "candidate_executed": True,
+                    "control_executed": False,
+                },
+                "gemini": {
+                    "provider_attempts": 1,
+                    "provider_error_class": "timeout",
+                },
+            },
+        },
+        fingerprints=fingerprints,
+        latency_ms=30_000.0,
+        observed_at_ms=1_002,
+    )
+
+    assert observation["provider_call_count"] == 1
+    assert observation["provider_error_count"] == 1
+    assert observation["unexpected_verifier_failure"] is False
+    assert observation["disposition"] == "error"
+
+
 def test_api_records_one_event_persists_restart_and_ops_snapshot_is_protected(
     tmp_path: Path,
     monkeypatch,

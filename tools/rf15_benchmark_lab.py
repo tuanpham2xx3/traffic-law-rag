@@ -70,6 +70,18 @@ _INDEXED_KEY_NAME = re.compile(r"^GEMINI_API_KEY_(\d+)$")
 _SAFE_ID = re.compile(
     rf"^[A-Za-z0-9][A-Za-z0-9_.:/-]{{0,{MAX_SAFE_ID_CHARS - 1}}}$"
 )
+_PROVIDER_FAILURE_CLASSES = frozenset(
+    {
+        "all_keys_exhausted",
+        "local_usage_threshold",
+        "malformed_response",
+        "provider_budget_exhausted",
+        "provider_error",
+        "quota_exceeded",
+        "rate_limit",
+        "timeout",
+    }
+)
 _KEY_ENV_NAMES = frozenset(
     {"GEMINI_API_KEYS", "GEMINI_API_KEY", "GOOGLE_API_KEY"}
 )
@@ -370,6 +382,9 @@ def _trace_facts(details: Mapping[str, Any]) -> dict[str, Any]:
     required_slots: list[str] = []
     scope_classification = ""
     recognized_actions: list[str] = []
+    attempted_profile_ids: list[str] = []
+    inner_leaf_error_class = ""
+    inner_leaf_provider_attempts = 0
     trace_present = False
     events = details.get("execution_trace") or []
     if not isinstance(events, (list, tuple)):
@@ -392,10 +407,31 @@ def _trace_facts(details: Mapping[str, Any]) -> dict[str, Any]:
             action = _safe_id(output.get("violation_type"))
             if action:
                 recognized_actions.append(action)
+        elif stage == "single_leaf_execution":
+            profile_id = _safe_id(output.get("evidence_profile_id"))
+            if profile_id:
+                attempted_profile_ids.append(profile_id)
+        elif stage == "single_leaf_provenance":
+            profile_id = _safe_id(output.get("evidence_profile_id"))
+            if profile_id:
+                attempted_profile_ids.append(profile_id)
+            candidate_error = _safe_id(output.get("leaf_source_verdict"))
+            if candidate_error in _PROVIDER_FAILURE_CLASSES:
+                inner_leaf_error_class = candidate_error
+            attempts = _safe_nonnegative_int(
+                output.get("leaf_provider_attempts")
+            )
+            if attempts is not None:
+                inner_leaf_provider_attempts = attempts
     return {
         "required_slots": required_slots,
         "scope_classification": scope_classification,
         "recognized_actions": recognized_actions,
+        "attempted_profile_ids": list(
+            dict.fromkeys(attempted_profile_ids)
+        ),
+        "inner_leaf_error_class": inner_leaf_error_class,
+        "inner_leaf_provider_attempts": inner_leaf_provider_attempts,
         "trace_present": trace_present,
     }
 
@@ -416,6 +452,8 @@ def safe_benchmark_response(
     source = dict(meta.get("source_verification") or {})
     gemini = dict(meta.get("gemini") or {})
     error = dict(result.get("error") or {})
+    route_decision = dict(meta.get("route_decision") or {})
+    inner_leaf_failure = dict(details.get("inner_leaf_failure") or {})
     citations = _safe_strings(result.get("citations"))
     missing_slots = (
         _safe_strings(details.get("missing_slots"))
@@ -431,14 +469,33 @@ def safe_benchmark_response(
             if item.get("evidence_profile_id")
         }
     )
-    provider_error = _safe_id(
+    attempted_profile_ids = sorted(
+        {
+            *trace["attempted_profile_ids"],
+            *(
+                _safe_strings(details.get("attempted_profile_ids"))
+            ),
+        }
+    )
+    provider_error_candidate = _safe_id(
         gemini.get("provider_error_class")
-        or error.get("class")
+        or inner_leaf_failure.get("error_class")
+        or trace["inner_leaf_error_class"]
         or ""
     )
+    if provider_error_candidate not in _PROVIDER_FAILURE_CLASSES:
+        outer_error = _safe_id(error.get("class"))
+        provider_error_candidate = (
+            outer_error
+            if outer_error in _PROVIDER_FAILURE_CLASSES
+            else None
+        )
+    provider_error = provider_error_candidate
     plan_decision = (
         _safe_id(details.get("decision"))
         or _safe_id(details.get("plan_decision"))
+        or _safe_id(route_decision.get("rf15_mi"))
+        or _safe_id(route_decision.get("rf15"))
     )
     case_count = _safe_nonnegative_int(details.get("case_count"))
     if case_count is None:
@@ -504,6 +561,7 @@ def safe_benchmark_response(
                 "recognized_actions": trace["recognized_actions"],
                 "missing_slots": missing_slots,
                 "profile_ids": profile_ids,
+                "attempted_profile_ids": attempted_profile_ids,
                 "reason_codes": _safe_strings(details.get("reason_codes")),
                 "retrieval_call_count": int(
                     bool(retrieval.get("retrieved_chunk_ids"))

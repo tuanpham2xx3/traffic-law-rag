@@ -540,14 +540,92 @@ class ProductionRuntime:
                         },
                         "_rf15_decision_context": rf15_rollout_context,
                     })
+                    leaf_meta = dict(leaf.get("meta") or {})
                     citations = tuple(str(item) for item in leaf.get("citations") or [])
-                    leaf_contract_result = dict(((leaf.get("meta") or {}).get("rf15_leaf") or {}))
+                    leaf_contract_result = dict(leaf_meta.get("rf15_leaf") or {})
                     action_evidence_verdict = str(leaf_contract_result.get("action_evidence_verdict") or "not_evaluated")
                     verified = bool(leaf.get("ok")) and bool(citations) and str(leaf.get("source_verdict") or "") not in {"", "not_required", "clarification_required"} and action_evidence_verdict in {"passed", "not_required"}
-                    retrieval_filters = dict((((leaf.get("meta") or {}).get("safe_retrieval_diagnostics") or {}).get("filters") or {}))
+                    safe_leaf_retrieval = dict(leaf_meta.get("safe_retrieval_diagnostics") or {})
+                    retrieval_filters = dict((safe_leaf_retrieval.get("filters") or {}))
                     applied_profile_id = str(retrieval_filters.get("evidence_profile_id") or "")
                     contract_profile_id = str(leaf_contract_result.get("evidence_profile_id") or "")
-                    failure_subclass = str(((leaf.get("error") or {}).get("subclass") or "")) or None
+                    leaf_error = dict(leaf.get("error") or {})
+                    leaf_error_class = str(leaf_error.get("class") or "")[:64]
+                    failure_subclass = str(leaf_error.get("subclass") or "")[:64] or None
+                    leaf_generation_meta = dict(leaf_meta.get("gemini") or {})
+                    raw_provider_attempts = leaf_generation_meta.get("provider_attempts")
+                    leaf_provider_attempts = (
+                        max(0, int(raw_provider_attempts))
+                        if isinstance(raw_provider_attempts, int)
+                        and not isinstance(raw_provider_attempts, bool)
+                        else 0
+                    )
+                    leaf_failure_stage = str(leaf_meta.get("failure_stage") or "")
+                    if leaf_failure_stage not in {
+                        "intake",
+                        "provider",
+                        "provider_output",
+                        "retrieval",
+                        "runtime",
+                        "source_verification",
+                    }:
+                        leaf_failure_stage = _failure_stage_for_error(
+                            leaf_error_class
+                        )
+                    leaf_source_verdict = str(
+                        leaf.get("source_verdict") or ""
+                    )[:64]
+                    if not leaf.get("ok"):
+                        # Preserve the inner failure's safe classification.
+                        # Converting a provider timeout into a verifier failure
+                        # hides the actual SLO signal and makes the benchmark
+                        # report a generic route even though the reviewed leaf
+                        # was selected and executed.  The response still fails
+                        # closed and never copies the inner answer or prompt.
+                        slot_trace.append({
+                            "stage": "single_leaf_provenance",
+                            "status": "failed",
+                            "decision": "propagate_inner_leaf_failure",
+                            "reason_codes": [leaf_error_class or "runtime_safety_failed"],
+                            "output": {
+                                "evidence_profile_id": single_profile_id,
+                                "leaf_source_verdict": leaf_source_verdict,
+                                "leaf_citation_count": len(citations),
+                                "action_evidence_verdict": action_evidence_verdict,
+                                "failure_subclass": failure_subclass,
+                                "leaf_provider_attempts": leaf_provider_attempts,
+                            },
+                        })
+                        propagated = self._refusal(
+                            request_id,
+                            leaf_error_class or "runtime_safety_failed",
+                            subclass=failure_subclass,
+                            failure_stage=leaf_failure_stage,
+                            route_decision={"rf15": "single_leaf_focused"},
+                            generation_meta=leaf_generation_meta,
+                            source_report=dict(
+                                leaf_meta.get("source_verification") or {}
+                            ),
+                            retrieval=safe_leaf_retrieval,
+                        )
+                        propagated_meta = dict(propagated.get("meta") or {})
+                        propagated_meta["rf15"] = {
+                            "plan_decision": "single_leaf_focused",
+                            "case_count": 1,
+                            "issue_count": 1,
+                            "partial": False,
+                            "attempted_profile_ids": [single_profile_id],
+                            "inner_leaf_failure": {
+                                "error_class": leaf_error_class
+                                or "runtime_safety_failed",
+                                "failure_stage": leaf_failure_stage,
+                                "source_verdict": leaf_source_verdict,
+                                "provider_attempts": leaf_provider_attempts,
+                                "evidence_profile_id": single_profile_id,
+                            },
+                        }
+                        propagated["meta"] = propagated_meta
+                        return with_slot_trace(propagated)
                     enforced_profile_id = single_profile_id if (
                         single_profile_id
                         and single_profile_id == contract_profile_id
@@ -573,15 +651,28 @@ class ProductionRuntime:
                         # The outer refusal must not conceal whether retrieval,
                         # citation selection, or action verification failed.
                         slot_trace.append({"stage": "single_leaf_provenance", "status": "failed", "decision": "reject_unverified_leaf", "reason_codes": list(audit.get("issues") or []), "output": {"evidence_profile_id": single_profile_id, "leaf_source_verdict": str(leaf.get("source_verdict") or ""), "leaf_citation_count": len(citations), "action_evidence_verdict": action_evidence_verdict, "failure_subclass": failure_subclass, "leaf_provider_attempts": ((leaf.get("meta") or {}).get("gemini") or {}).get("provider_attempts")}})
-                        return with_slot_trace(
-                            self._refusal(
-                                request_id,
-                                "source_verification_failed",
-                                subclass="rf15_single_leaf_provenance_failed",
-                                failure_stage="source_verification",
-                                route_decision={"rf15": "single_leaf_focused"},
-                            )
+                        rejected = self._refusal(
+                            request_id,
+                            "source_verification_failed",
+                            subclass="rf15_single_leaf_provenance_failed",
+                            failure_stage="source_verification",
+                            route_decision={"rf15": "single_leaf_focused"},
+                            generation_meta=leaf_generation_meta,
+                            source_report=dict(
+                                leaf_meta.get("source_verification") or {}
+                            ),
+                            retrieval=safe_leaf_retrieval,
                         )
+                        rejected_meta = dict(rejected.get("meta") or {})
+                        rejected_meta["rf15"] = {
+                            "plan_decision": "single_leaf_focused",
+                            "case_count": 1,
+                            "issue_count": 1,
+                            "partial": False,
+                            "attempted_profile_ids": [single_profile_id],
+                        }
+                        rejected["meta"] = rejected_meta
+                        return with_slot_trace(rejected)
                     leaf_meta = dict(leaf.get("meta") or {})
                     leaf_meta["rf15"] = {
                         **dict(leaf_meta.get("rf15") or {}),
@@ -1708,7 +1799,15 @@ def _failure_stage_for_error(error_class: str) -> str:
         return "runtime"
     if error_class in {"bad_request", "out_of_scope"}:
         return "intake"
-    if error_class in {"rate_limit", "quota_exceeded", "all_keys_exhausted", "provider_error"}:
+    if error_class in {
+        "rate_limit",
+        "quota_exceeded",
+        "all_keys_exhausted",
+        "provider_error",
+        "timeout",
+        "malformed_response",
+        "local_usage_threshold",
+    }:
         return "provider"
     if error_class == "source_verification_failed":
         return "source_verification"
@@ -1740,9 +1839,42 @@ def _safe_source_report(report: dict[str, Any]) -> dict[str, Any]:
     issues = report.get("issues") if isinstance(report, dict) else []
     if not isinstance(issues, list):
         issues = []
+    existing_issue_codes = (
+        report.get("issue_codes") if isinstance(report, dict) else []
+    )
+    if not isinstance(existing_issue_codes, (list, tuple)):
+        existing_issue_codes = []
+    issue_codes = [
+        str(item.get("code"))[:64]
+        for item in issues
+        if isinstance(item, dict) and item.get("code")
+    ]
+    issue_codes.extend(
+        str(item)[:64]
+        for item in existing_issue_codes
+        if isinstance(item, str) and item
+    )
+    safe_metrics: dict[str, int] = {}
+    for key in (
+        "unsupported_claim_count",
+        "unverified_required_claim_count",
+        "citation_outside_context_count",
+        "forbidden_claim_count",
+    ):
+        value = metrics.get(key) if isinstance(metrics, dict) else None
+        if isinstance(value, int) and not isinstance(value, bool):
+            safe_metrics[key] = max(0, value)
     return {
-        "verdict": report.get("verdict") if isinstance(report, dict) else None,
-        "verifier_version": report.get("verifier_version") if isinstance(report, dict) else VERIFIER_VERSION,
-        "metrics": metrics if isinstance(metrics, dict) else {},
-        "issue_codes": [str(item.get("code")) for item in issues if isinstance(item, dict) and item.get("code")],
+        "verdict": (
+            str(report.get("verdict") or "")[:64]
+            if isinstance(report, dict)
+            else None
+        ),
+        "verifier_version": (
+            str(report.get("verifier_version") or VERIFIER_VERSION)[:128]
+            if isinstance(report, dict)
+            else VERIFIER_VERSION
+        ),
+        "metrics": safe_metrics,
+        "issue_codes": list(dict.fromkeys(issue_codes))[:64],
     }

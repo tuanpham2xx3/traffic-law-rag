@@ -550,6 +550,57 @@ def test_rf15_multi_issue_speeding_missing_band_returns_targeted_partial_clarifi
     assert speeding["citation_ids"] == ()
 
 
+def test_rf15_single_speeding_timeout_preserves_safe_inner_failure_metadata(
+    tmp_path,
+    monkeypatch,
+):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(errors=["timeout"])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer(
+        {
+            "request_id": "rf15-speeding-timeout",
+            "query": (
+                "Toi di xe may vuot qua toc do 25 km/h, "
+                "can ap dung quy dinh nao?"
+            ),
+        }
+    )
+
+    assert result["ok"] is False
+    assert result["answer"] == ""
+    assert result["citations"] == []
+    assert result["error"]["class"] == "timeout"
+    assert result["source_verdict"] == "timeout"
+    assert result["meta"]["failure_stage"] == "provider"
+    assert result["meta"]["route_decision"] == {
+        "rf15": "single_leaf_focused"
+    }
+    assert result["meta"]["gemini"]["provider_error_class"] == "timeout"
+    assert result["meta"]["gemini"]["provider_attempts"] == 1
+    assert result["meta"]["safe_retrieval_diagnostics"][
+        "retrieved_chunk_ids"
+    ] == [MOTORCYCLE_SPEEDING_OVER_20_CHUNK_ID]
+    assert result["meta"]["rf15"]["plan_decision"] == (
+        "single_leaf_focused"
+    )
+    assert result["meta"]["rf15"]["attempted_profile_ids"] == [
+        "speeding_motorcycle_over_20"
+    ]
+    assert result["meta"]["rf15"]["inner_leaf_failure"] == {
+        "error_class": "timeout",
+        "failure_stage": "provider",
+        "source_verdict": "timeout",
+        "provider_attempts": 1,
+        "evidence_profile_id": "speeding_motorcycle_over_20",
+    }
+    serialized = str(result)
+    assert "can ap dung quy dinh nao" not in serialized
+    assert provider.calls[0]["prompt"] not in serialized
+
+
 def test_rf15_resume_executes_only_the_pending_leaf(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     retriever = ProfiledLeafRetriever()

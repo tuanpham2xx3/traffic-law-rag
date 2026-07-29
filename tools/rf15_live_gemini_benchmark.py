@@ -521,6 +521,9 @@ def safe_response_projection(response: Mapping[str, Any]) -> dict[str, Any]:
                 ),
                 "missing_slots": _string_list(envelope.get("missing_slots")),
                 "profile_ids": _string_list(envelope.get("profile_ids")),
+                "attempted_profile_ids": _string_list(
+                    envelope.get("attempted_profile_ids")
+                ),
                 "reason_codes": _string_list(envelope.get("reason_codes")),
                 "retrieval_call_count": envelope.get("retrieval_call_count"),
                 "provider_call_count": envelope.get("provider_call_count"),

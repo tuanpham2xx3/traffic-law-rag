@@ -473,6 +473,28 @@ def test_reviewed_contract_assertion_detects_profile_and_citation_drift(
     assert "evidence_profile_set_mismatch" in failures
 
 
+def test_safe_projection_keeps_only_attempted_profile_ids(bundle) -> None:
+    case, contract = _case_for_mode(bundle, "rf15_single_leaf")
+    response = _matching_response(case, contract, unsafe=True)
+    response["benchmark"]["execution_envelope"][
+        "attempted_profile_ids"
+    ] = ["speeding_motorcycle_over_20"]
+    response["benchmark"]["execution_envelope"]["raw_query"] = case[
+        "query"
+    ]
+
+    projected = safe_response_projection(response)
+
+    assert projected["benchmark"]["execution_envelope"][
+        "attempted_profile_ids"
+    ] == ["speeding_motorcycle_over_20"]
+    assert (
+        "raw_query"
+        not in projected["benchmark"]["execution_envelope"]
+    )
+    assert case["query"] not in json.dumps(projected)
+
+
 def test_applicable_deterministic_answer_may_use_zero_provider_calls(
     bundle,
 ) -> None:

@@ -61,6 +61,7 @@ _PROVIDER_ERROR_CLASSES = frozenset(
         "provider_error",
         "quota_exceeded",
         "rate_limit",
+        "timeout",
     }
 )
 _VERIFIER_FAILURE_CLASSES = frozenset(

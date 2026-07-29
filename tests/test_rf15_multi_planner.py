@@ -56,6 +56,21 @@ def test_speeding_without_excess_is_clarify_before_retrieval() -> None:
     assert speeding.retrieval_query is None
 
 
+def test_speeding_excess_survives_focused_leaf_query() -> None:
+    plan = build_legal_answer_plan(
+        "Toi di xe may vuot qua toc do 25 km/h, can ap dung quy dinh nao?",
+        assisted_vehicle_type="motorcycle",
+    )
+
+    assert plan.decision == "branch_cases"
+    assert len(plan.cases) == 1
+    speeding = plan.cases[0].issues[0]
+    assert speeding.disposition == "answer"
+    assert speeding.evidence_profile_id == "speeding_motorcycle_over_20"
+    assert speeding.retrieval_query is not None
+    assert "vuot toc do 25 km/h" in speeding.retrieval_query
+
+
 def test_alcohol_measurement_survives_focused_leaf_query() -> None:
     plan = build_legal_answer_plan(
         "o to co nong do con 0,5 mg/l bi phat sao",
