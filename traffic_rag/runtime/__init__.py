@@ -37,6 +37,11 @@ from traffic_rag.runtime.retriever import (
     RuntimeRetrieverConfig,
 )
 from traffic_rag.runtime.router import route_query
+from traffic_rag.runtime.rf15_rollout import RF15DecisionContext
+from traffic_rag.runtime.rf15_rollout_integration import (
+    RF15QueryAssessment,
+    assess_rf15_query,
+)
 from traffic_rag.runtime.source_verification import (
     VERIFIER_VERSION,
     effective_date_verified,
@@ -287,6 +292,7 @@ class ProductionRuntime:
             rf15_skip_slot_assist = bool(payload.get("_rf15_skip_slot_assist"))
             rf15_leaf_contract = dict(payload.get("_rf15_leaf_contract") or {})
             rf15_resume = dict(payload.get("_rf15_resume") or {})
+            rf15_rollout_context = payload.get("_rf15_decision_context")
         else:
             request_id = str(request_id or uuid.uuid4())
             query = str(payload or "")
@@ -295,18 +301,35 @@ class ProductionRuntime:
             rf15_skip_slot_assist = False
             rf15_leaf_contract = {}
             rf15_resume = {}
+            rf15_rollout_context = None
         answer_started = time.perf_counter()
         rf15_execution_trace: list[dict[str, Any]] | None = None
         rf15_leaf_action_verdict = "not_evaluated"
         rf15_enabled = False
         rf15_exact_bypass = False
+        rf15_query_assessment: RF15QueryAssessment | None = None
         if not self.ready:
             return self._refusal(request_id, "runtime_not_ready")
         if not query.strip():
             return self._refusal(request_id, "bad_request")
         rf15_flags = RF15Flags.from_env()
-        if rf15_flags.enabled and not rf15_flags.kill_switch:
+        if isinstance(rf15_rollout_context, RF15DecisionContext):
+            rf15_query_assessment = assess_rf15_query(
+                query,
+                max_scenarios=rf15_flags.max_scenarios,
+                max_candidate_leaves=int(
+                    getattr(self.config, "rf15_candidate_max_leaves", 4)
+                ),
+                provider_budget_reserved=True,
+            )
+            rf15_enabled = bool(
+                rf15_rollout_context.serve_candidate
+                and rf15_query_assessment.eligibility.candidate_eligible
+                and not rf15_rollout_context.kill_switch_active
+            )
+        elif rf15_flags.enabled and not rf15_flags.kill_switch:
             rf15_enabled = True
+        if rf15_enabled:
             rule_situation = extract_situation(query)
             effective_situation = rule_situation
             accepted_action_hints: tuple[str, ...] = ()
@@ -470,6 +493,7 @@ class ProductionRuntime:
                             "profile_intent": single_issue.profile_intent,
                             "evidence_profile_id": single_profile_id,
                         },
+                        "_rf15_decision_context": rf15_rollout_context,
                     })
                     citations = tuple(str(item) for item in leaf.get("citations") or [])
                     leaf_contract_result = dict(((leaf.get("meta") or {}).get("rf15_leaf") or {}))
@@ -591,6 +615,7 @@ class ProductionRuntime:
                                 "profile_intent": issue.profile_intent,
                                 "evidence_profile_id": issue.evidence_profile_id,
                             },
+                            "_rf15_decision_context": rf15_rollout_context,
                         })
                         citations = tuple(str(item) for item in leaf.get("citations") or [])
                         leaf_contract_result = dict(((leaf.get("meta") or {}).get("rf15_leaf") or {}))
@@ -636,7 +661,13 @@ class ProductionRuntime:
                 verified_branches: list[dict[str, Any]] = []
                 rendered: list[str] = ["Mình chưa rõ loại xe, nên tách theo từng trường hợp:"]
                 for scenario in rf15_plan.scenarios:
-                    branch = self.answer({"request_id": f"{request_id}:{scenario.scenario_id}", "query": scenario.retrieval_query, "context": context, "_rf15_skip_slot_assist": True})
+                    branch = self.answer({
+                        "request_id": f"{request_id}:{scenario.scenario_id}",
+                        "query": scenario.retrieval_query,
+                        "context": context,
+                        "_rf15_skip_slot_assist": True,
+                        "_rf15_decision_context": rf15_rollout_context,
+                    })
                     citations = [str(value) for value in branch.get("citations") or []]
                     source_verdict = str(branch.get("source_verdict") or "")
                     failure_subclass: str | None = None
@@ -738,6 +769,26 @@ class ProductionRuntime:
         cache_key = build_cache_key(cache_identity, namespace="answer")
 
         def finish(result: AnswerResult) -> AnswerResult:
+            if isinstance(rf15_rollout_context, RF15DecisionContext):
+                meta = dict(result.get("meta") or {})
+                rollout_meta = {
+                    **rf15_rollout_context.to_safe_dict(),
+                    "candidate_executed": bool(
+                        rf15_rollout_context.candidate_assigned and rf15_enabled
+                    ),
+                    "control_executed": not rf15_enabled,
+                }
+                if (
+                    rf15_rollout_context.run_shadow
+                    and rf15_query_assessment is not None
+                ):
+                    rollout_meta["shadow_assessment"] = (
+                        rf15_query_assessment.to_safe_dict()
+                    )
+                    rollout_meta["shadow_compared"] = True
+                    rollout_meta["candidate_executed"] = False
+                meta["rf15_rollout"] = rollout_meta
+                result["meta"] = meta
             if rf15_execution_trace is not None:
                 meta = dict(result.get("meta") or {})
                 rf15_meta = dict(meta.get("rf15") or {})

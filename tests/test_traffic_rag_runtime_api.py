@@ -12,6 +12,12 @@ from traffic_rag.runtime import ProductionRuntime
 from traffic_rag.state import SQLiteStateStore
 from traffic_rag.storage.sqlite import SQLiteStore
 from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig, RETRIEVER_BM25_SAFE_ROUTER
+from traffic_rag.runtime.rf15_rollout import (
+    RF15CandidateEligibility,
+    RF15Mode,
+    RF15RolloutConfig,
+    decide_rf15_rollout,
+)
 
 
 CAR_RED_LIGHT_CHUNK_ID = "ND-168-2024::dieu_6::khoan_9::diem_b::0112"
@@ -252,6 +258,109 @@ def _runtime(tmp_path, provider, *, retriever=None, corpus_manifest=None):
         gemini=gemini,
         corpus_manifest=corpus_manifest,
     )
+
+
+def _rf15_decision(mode: RF15Mode):
+    config = RF15RolloutConfig.sealed(
+        mode=mode,
+        canary_percent=100.0 if mode == RF15Mode.SERVE else 0.0,
+        config_version="rf15-runtime-test",
+        rollout_step=f"rf15:{mode.value}",
+    )
+    return decide_rf15_rollout(
+        config=config,
+        eligibility=RF15CandidateEligibility(reviewed_scope=True),
+        owner_hmac=sha256_text("owner"),
+        assignment_secret="runtime-test-assignment-secret-32-bytes",
+    )
+
+
+def test_rf15_off_decision_overrides_legacy_enabled_env(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {
+                "answer": "Control red-light answer",
+                "citations": [MOTORCYCLE_RED_LIGHT_CHUNK_ID],
+            }
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer(
+        {
+            "request_id": "rf15-rollout-off",
+            "query": "xe máy vượt đèn đỏ bị phạt sao",
+            "_rf15_decision_context": _rf15_decision(RF15Mode.OFF),
+        }
+    )
+
+    assert result["ok"] is True
+    assert result["meta"]["rf15_rollout"]["effective_mode"] == "off"
+    assert result["meta"]["rf15_rollout"]["candidate_executed"] is False
+    assert result["meta"]["rf15_rollout"]["control_executed"] is True
+    assert "plan_decision" not in result["meta"].get("rf15", {})
+
+
+def test_rf15_serve_decision_enables_candidate_without_legacy_env(tmp_path, monkeypatch):
+    monkeypatch.delenv("TRAFFIC_RAG_RF15_ENABLED", raising=False)
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {
+                "answer": "Candidate motorcycle red-light answer",
+                "citations": [MOTORCYCLE_RED_LIGHT_CHUNK_ID],
+            }
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer(
+        {
+            "request_id": "rf15-rollout-serve",
+            "query": "xe máy vượt đèn đỏ bị phạt sao",
+            "_rf15_decision_context": _rf15_decision(RF15Mode.SERVE),
+        }
+    )
+
+    assert result["ok"] is True
+    assert result["meta"]["rf15"]["plan_decision"] == "single_leaf_focused"
+    assert result["meta"]["rf15_rollout"]["effective_mode"] == "serve"
+    assert result["meta"]["rf15_rollout"]["candidate_executed"] is True
+    assert result["meta"]["rf15_rollout"]["control_executed"] is False
+
+
+def test_rf15_shadow_keeps_control_and_records_safe_dry_run(tmp_path, monkeypatch):
+    monkeypatch.delenv("TRAFFIC_RAG_RF15_ENABLED", raising=False)
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {
+                "answer": "Control motorcycle red-light answer",
+                "citations": [MOTORCYCLE_RED_LIGHT_CHUNK_ID],
+            }
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer(
+        {
+            "request_id": "rf15-rollout-shadow",
+            "query": "xe máy vượt đèn đỏ bị phạt sao",
+            "_rf15_decision_context": _rf15_decision(RF15Mode.SHADOW),
+        }
+    )
+
+    rollout = result["meta"]["rf15_rollout"]
+    assert result["ok"] is True
+    assert rollout["effective_mode"] == "shadow"
+    assert rollout["response_path"] == "control"
+    assert rollout["shadow_compared"] is True
+    assert rollout["candidate_executed"] is False
+    assert rollout["control_executed"] is True
+    assert rollout["shadow_assessment"]["candidate_eligible"] is True
+    assert len(provider.calls) <= 1
 
 
 def test_rf15_runtime_blocks_vague_speeding_before_retriever_and_provider(tmp_path, monkeypatch):
