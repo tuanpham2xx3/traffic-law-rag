@@ -14,6 +14,13 @@ from traffic_rag.storage.sqlite import SQLiteStore
 from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig, RETRIEVER_BM25_SAFE_ROUTER
 
 
+CAR_RED_LIGHT_CHUNK_ID = "ND-168-2024::dieu_6::khoan_9::diem_b::0112"
+MOTORCYCLE_RED_LIGHT_CHUNK_ID = "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+MOTORCYCLE_TURN_SIGNAL_CHUNK_ID = "ND-168-2024::dieu_7::khoan_3::diem_a::0144"
+MOTORCYCLE_PASSENGER_CHUNK_ID = "ND-168-2024::dieu_7::khoan_3::diem_b::0145"
+MOTORCYCLE_SPEEDING_OVER_20_CHUNK_ID = "ND-168-2024::dieu_7::khoan_8::diem_a::0167"
+
+
 class StubRetriever:
     def __init__(self):
         self.config = type(
@@ -119,17 +126,38 @@ class ProfiledLeafRetriever(StubRetriever):
         self.config.enforce_rf15_leaf_contract = True
         self._chunks = [
             {
-                "chunk_id": "ND-168-2024::dieu_7::khoan_7::diem_c::0164",
+                "chunk_id": CAR_RED_LIGHT_CHUNK_ID,
+                "doc_id": "ND-168-2024",
+                "title": "Red light car",
+                "text": "Xe ô tô không chấp hành hiệu lệnh của đèn tín hiệu giao thông bị xử phạt.",
+                "validity": {"effective_date": "2025-01-01", "effective_date_verified": True, "status_hint": "in_force"},
+            },
+            {
+                "chunk_id": MOTORCYCLE_RED_LIGHT_CHUNK_ID,
                 "doc_id": "ND-168-2024",
                 "title": "Red light motorcycle",
                 "text": "Xe mo to, xe gan may khong chap hanh hieu lenh cua den tin hieu giao thong bi xu phat.",
                 "validity": {"effective_date": "2025-01-01", "effective_date_verified": True, "status_hint": "in_force"},
             },
             {
-                "chunk_id": "ND-168-2024::dieu_7::khoan_3::diem_b::0145",
+                "chunk_id": MOTORCYCLE_TURN_SIGNAL_CHUNK_ID,
+                "doc_id": "ND-168-2024",
+                "title": "Turn signal motorcycle",
+                "text": "Xe mo to chuyen huong khong co tin hieu bao re bi xu phat.",
+                "validity": {"effective_date": "2025-01-01", "effective_date_verified": True, "status_hint": "in_force"},
+            },
+            {
+                "chunk_id": MOTORCYCLE_PASSENGER_CHUNK_ID,
                 "doc_id": "ND-168-2024",
                 "title": "Excess passengers motorcycle",
                 "text": "Nguoi dieu khien xe mo to, xe gan may cho qua so nguoi quy dinh bi xu phat.",
+                "validity": {"effective_date": "2025-01-01", "effective_date_verified": True, "status_hint": "in_force"},
+            },
+            {
+                "chunk_id": MOTORCYCLE_SPEEDING_OVER_20_CHUNK_ID,
+                "doc_id": "ND-168-2024",
+                "title": "Speeding motorcycle over 20 km/h",
+                "text": "Xe mo to chay qua toc do quy dinh tren 20 km/h bi xu phat.",
                 "validity": {"effective_date": "2025-01-01", "effective_date_verified": True, "status_hint": "in_force"},
             },
         ]
@@ -137,7 +165,17 @@ class ProfiledLeafRetriever(StubRetriever):
 
     def retrieve(self, query, *, request_id=None):
         self.retrieve_calls += 1
-        chunk_id = "ND-168-2024::dieu_7::khoan_3::diem_b::0145" if "cho qua so nguoi" in strip_vietnamese_accents(query) else "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+        folded_query = strip_vietnamese_accents(query)
+        if "cho qua so nguoi" in folded_query:
+            chunk_id = MOTORCYCLE_PASSENGER_CHUNK_ID
+        elif "tin hieu bao re" in folded_query or "xi nhan" in folded_query:
+            chunk_id = MOTORCYCLE_TURN_SIGNAL_CHUNK_ID
+        elif "toc do" in folded_query:
+            chunk_id = MOTORCYCLE_SPEEDING_OVER_20_CHUNK_ID
+        elif "doi voi o to" in folded_query:
+            chunk_id = CAR_RED_LIGHT_CHUNK_ID
+        else:
+            chunk_id = MOTORCYCLE_RED_LIGHT_CHUNK_ID
         return {
             "request_id": request_id,
             "retriever_variant": self.config.variant,
@@ -150,6 +188,47 @@ class ProfiledLeafRetriever(StubRetriever):
             "retrieved_doc_ids": ["ND-168-2024"],
             "ranked_chunks": [{"rank": 1, "chunk_id": chunk_id, "doc_id": "ND-168-2024"}],
             "filters": {},
+            "error": None,
+            "fallback": None,
+        }
+
+
+class WrongProfileFallbackRetriever(ProfiledLeafRetriever):
+    """Broad fallback ranks both a wrong car profile and the motorcycle target."""
+    def __init__(self):
+        super().__init__()
+        wrong_topic = {
+            "chunk_id": "overtaking-1",
+            "doc_id": "ND-168-2024",
+            "title": "Overtaking",
+            "text": "Vượt xe nơi cấm vượt bị xử phạt theo quy định.",
+            "validity": {"effective_date": "2025-01-01", "effective_date_verified": True, "status_hint": "in_force"},
+        }
+        self._chunks.append(wrong_topic)
+        self._chunks_by_id[wrong_topic["chunk_id"]] = wrong_topic
+
+    def retrieve(self, query, *, request_id=None):
+        self.retrieve_calls += 1
+        chunk_ids = (
+            ["overtaking-1"]
+            if self.retrieve_calls == 1
+            else [CAR_RED_LIGHT_CHUNK_ID, MOTORCYCLE_RED_LIGHT_CHUNK_ID]
+        )
+        return {
+            "request_id": request_id,
+            "retriever_variant": self.config.variant,
+            "config_version": self.config.config_version,
+            "top_k": 1,
+            "candidate_k": None,
+            "latency_ms": 0.0,
+            "query_sha256": sha256_text(query),
+            "retrieved_chunk_ids": chunk_ids,
+            "retrieved_doc_ids": ["ND-168-2024"],
+            "ranked_chunks": [
+                {"rank": rank, "chunk_id": chunk_id, "doc_id": "ND-168-2024"}
+                for rank, chunk_id in enumerate(chunk_ids, start=1)
+            ],
+            "filters": {"intent": "traffic_light_violation"},
             "error": None,
             "fallback": None,
         }
@@ -208,11 +287,11 @@ def test_rf15_slot_assistant_applies_a_source_grounded_vehicle_before_retrieval(
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_ENABLED", "true")
     monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_SHADOW", "false")
-    retriever = StubRetriever()
+    retriever = ProfiledLeafRetriever()
     provider = MockGeminiProvider(
         responses=[
             {"slots": {"vehicle_type": {"value": "motorcycle", "source_span": "xe Vision", "confidence": 0.97}}, "candidate_actions": [], "missing_slots": [], "suggested_question": None},
-            {"answer": "Verified motorcycle answer", "citations": ["chunk-1"]},
+            {"answer": "Verified motorcycle answer", "citations": [MOTORCYCLE_RED_LIGHT_CHUNK_ID]},
         ]
     )
     runtime = _runtime(tmp_path, provider, retriever=retriever)
@@ -294,8 +373,14 @@ def test_rf15_red_light_default_branches_keep_car_and_motorcycle_evidence_separa
 
 def test_rf15_multi_issue_runtime_uses_shared_vehicle_cases(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
-    retriever = StubRetriever()
-    provider = MockGeminiProvider(responses=[{"answer": f"Verified {index}", "citations": ["chunk-1"]} for index in range(4)])
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {"answer": "Verified car red-light leaf", "citations": [CAR_RED_LIGHT_CHUNK_ID]},
+            {"answer": "Verified motorcycle red-light leaf", "citations": [MOTORCYCLE_RED_LIGHT_CHUNK_ID]},
+            {"answer": "Verified motorcycle turn-signal leaf", "citations": [MOTORCYCLE_TURN_SIGNAL_CHUNK_ID]},
+        ]
+    )
     runtime = _runtime(tmp_path, provider, retriever=retriever)
     result = runtime.answer({"request_id": "rf15-mi", "query": "vuot den do va khong bat xi nhan bi phat sao"})
     assert result["ok"] is True
@@ -312,8 +397,13 @@ def test_rf15_multi_issue_runtime_uses_shared_vehicle_cases(tmp_path, monkeypatc
 
 def test_rf15_keeps_four_passengers_and_red_light_as_two_legal_issues(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
-    retriever = StubRetriever()
-    provider = MockGeminiProvider(responses=[{"answer": f"Verified {index}", "citations": ["chunk-1"]} for index in range(2)])
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {"answer": "Verified motorcycle red-light leaf", "citations": [MOTORCYCLE_RED_LIGHT_CHUNK_ID]},
+            {"answer": "Verified motorcycle passenger leaf", "citations": [MOTORCYCLE_PASSENGER_CHUNK_ID]},
+        ]
+    )
     runtime = _runtime(tmp_path, provider, retriever=retriever)
 
     result = runtime.answer({"request_id": "rf15-four-passengers", "query": "toi cho xe may 4 nguoi va vuot den do"})
@@ -326,8 +416,10 @@ def test_rf15_keeps_four_passengers_and_red_light_as_two_legal_issues(tmp_path, 
 
 def test_rf15_multi_issue_speeding_missing_band_returns_targeted_partial_clarification(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
-    retriever = StubRetriever()
-    provider = MockGeminiProvider(responses=[{"answer": "Verified red-light answer", "citations": ["chunk-1"]}])
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(
+        responses=[{"answer": "Verified red-light answer", "citations": [MOTORCYCLE_RED_LIGHT_CHUNK_ID]}]
+    )
     runtime = _runtime(tmp_path, provider, retriever=retriever)
 
     result = runtime.answer({"request_id": "rf15-speeding-clarify", "query": "toi lai xe may vuot den do va chay qua toc do"})
@@ -346,8 +438,10 @@ def test_rf15_multi_issue_speeding_missing_band_returns_targeted_partial_clarifi
 
 def test_rf15_resume_executes_only_the_pending_leaf(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
-    retriever = StubRetriever()
-    provider = MockGeminiProvider(responses=[{"answer": "Verified speeding answer", "citations": ["chunk-1"]}])
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(
+        responses=[{"answer": "Verified speeding answer", "citations": [MOTORCYCLE_SPEEDING_OVER_20_CHUNK_ID]}]
+    )
     runtime = _runtime(tmp_path, provider, retriever=retriever)
 
     result = runtime.answer({
@@ -395,12 +489,12 @@ def test_rf15_situation_assistant_adds_a_user_grounded_missing_action(tmp_path, 
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_ENABLED", "true")
     monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_SHADOW", "false")
-    retriever = StubRetriever()
+    retriever = ProfiledLeafRetriever()
     provider = MockGeminiProvider(
         responses=[
             {"slots": {}, "candidate_actions": [{"type": "over_passenger_limit", "source_span": "cong 3 ban", "confidence": 0.98}], "missing_slots": [], "suggested_question": None},
-            {"answer": "Verified 1", "citations": ["chunk-1"]},
-            {"answer": "Verified 2", "citations": ["chunk-1"]},
+            {"answer": "Verified motorcycle red-light leaf", "citations": [MOTORCYCLE_RED_LIGHT_CHUNK_ID]},
+            {"answer": "Verified motorcycle passenger leaf", "citations": [MOTORCYCLE_PASSENGER_CHUNK_ID]},
         ]
     )
     runtime = _runtime(tmp_path, provider, retriever=retriever)
@@ -420,8 +514,13 @@ def test_rf15_does_not_call_situation_assistant_when_rules_cover_all_actions(tmp
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_ENABLED", "true")
     monkeypatch.setenv("TRAFFIC_RAG_RF15_LLM_SLOTS_SHADOW", "false")
-    retriever = StubRetriever()
-    provider = MockGeminiProvider(responses=[{"answer": f"Verified {index}", "citations": ["chunk-1"]} for index in range(2)])
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {"answer": "Verified motorcycle red-light leaf", "citations": [MOTORCYCLE_RED_LIGHT_CHUNK_ID]},
+            {"answer": "Verified motorcycle passenger leaf", "citations": [MOTORCYCLE_PASSENGER_CHUNK_ID]},
+        ]
+    )
     runtime = _runtime(tmp_path, provider, retriever=retriever)
 
     result = runtime.answer({"request_id": "rf15-rules-cover-actions", "query": "toi cho xe may 4 nguoi va vuot den do"})
@@ -479,13 +578,12 @@ def test_rf15_mi_keeps_two_action_specific_profiled_leaves(tmp_path, monkeypatch
 
 def test_rf15_multi_issue_runtime_keeps_only_verified_leaf_citations_in_partial_result(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
-    retriever = StubRetriever()
+    retriever = ProfiledLeafRetriever()
     provider = MockGeminiProvider(
         responses=[
-            {"answer": "Verified 1", "citations": ["chunk-1"]},
-            {"answer": "Verified 2", "citations": ["chunk-1"]},
+            {"answer": "Verified car red-light leaf", "citations": [CAR_RED_LIGHT_CHUNK_ID]},
+            {"answer": "Verified motorcycle red-light leaf", "citations": [MOTORCYCLE_RED_LIGHT_CHUNK_ID]},
             {"answer": "Unverified 3", "citations": []},
-            {"answer": "Verified 4", "citations": ["chunk-1"]},
         ]
     )
     runtime = _runtime(tmp_path, provider, retriever=retriever)
@@ -566,6 +664,31 @@ def test_runtime_evidence_gate_blocks_wrong_topic_red_light_context_before_provi
     assert result["meta"]["failure_stage"] == "retrieval"
     assert result["meta"]["evidence_gate"]["passed"] is False
     assert len(provider.calls) == 0
+
+
+def test_rf15_wrong_profile_fallback_never_enters_provider_prompt(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = WrongProfileFallbackRetriever()
+    provider = MockGeminiProvider(
+        responses=[
+            {
+                "answer": "Verified motorcycle red-light answer",
+                "citations": [MOTORCYCLE_RED_LIGHT_CHUNK_ID],
+            }
+        ]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer(
+        {"request_id": "rf15-wrong-profile-fallback", "query": "xe máy vượt đèn đỏ bị phạt sao"}
+    )
+
+    assert result["ok"] is True
+    assert retriever.retrieve_calls == 2
+    assert len(provider.calls) == 1
+    prompt = provider.calls[0]["prompt"]
+    assert MOTORCYCLE_RED_LIGHT_CHUNK_ID in prompt
+    assert CAR_RED_LIGHT_CHUNK_ID not in prompt
 
 
 def test_runtime_uses_deterministic_red_light_answer_before_empty_provider_citations(tmp_path):

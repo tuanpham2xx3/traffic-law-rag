@@ -796,17 +796,11 @@ class ProductionRuntime:
         retrieval = selected_runtime_retriever.retrieve(query, request_id=request_id)
         allowed_citations = tuple(str(item) for item in (retrieval.get("retrieved_chunk_ids") or [])[:10])
         evidence_chunks = self._context_chunks(retrieval, allowed_citations, retriever=selected_runtime_retriever)
-        # A reviewed RF15 leaf is a closed evidence contract.  Do not show the
-        # generator adjacent traffic chunks merely because they were ranked in
-        # the same BM25 search: it may answer a sibling offence and then fail
-        # the leaf-isolation verifier.  The profile target must already be in
-        # retrieval; otherwise the ordinary evidence gate fails closed.
-        if rf15_leaf_contract:
-            profile = profile_by_id(str(rf15_leaf_contract.get("evidence_profile_id") or "") or None)
-            if profile is not None:
-                target_ids = set(profile.target_chunk_ids)
-                allowed_citations = tuple(item for item in allowed_citations if item in target_ids)
-                evidence_chunks = [item for item in evidence_chunks if str(item.get("chunk_id") or "") in target_ids]
+        allowed_citations, evidence_chunks = _scope_evidence_to_rf15_profile(
+            rf15_leaf_contract=rf15_leaf_contract,
+            allowed_citations=allowed_citations,
+            evidence_chunks=evidence_chunks,
+        )
         evidence_gate = evaluate_evidence_gate(retrieval, evidence_chunks)
         if not evidence_gate.passed and needs_evidence_gate(retrieval):
             fallback_query = expanded_query_for_gate(query, retrieval)
@@ -817,6 +811,11 @@ class ProductionRuntime:
                     fallback_retrieval,
                     fallback_allowed,
                     retriever=selected_runtime_retriever,
+                )
+                fallback_allowed, fallback_chunks = _scope_evidence_to_rf15_profile(
+                    rf15_leaf_contract=rf15_leaf_contract,
+                    allowed_citations=fallback_allowed,
+                    evidence_chunks=fallback_chunks,
                 )
                 fallback_gate = evaluate_evidence_gate(fallback_retrieval, fallback_chunks)
                 if fallback_gate.passed:
@@ -1522,6 +1521,30 @@ def _safe_generation_meta(meta: dict[str, Any]) -> dict[str, Any]:
         "latency_ms_by_stage": meta.get("latency_ms_by_stage") or {},
         "usage": safe_usage,
     }
+
+
+def _scope_evidence_to_rf15_profile(
+    *,
+    rf15_leaf_contract: dict[str, Any],
+    allowed_citations: tuple[str, ...],
+    evidence_chunks: list[dict[str, Any]],
+) -> tuple[tuple[str, ...], list[dict[str, Any]]]:
+    """Apply a reviewed leaf's closed evidence profile to any retrieval pass.
+
+    Retrieval may rank adjacent offences or another vehicle family's provision.
+    Neither the initial pass nor an evidence-gate fallback may expose those
+    chunks to the provider merely because the broad topic gate accepts them.
+    """
+    if not rf15_leaf_contract:
+        return allowed_citations, evidence_chunks
+    profile = profile_by_id(str(rf15_leaf_contract.get("evidence_profile_id") or "") or None)
+    if profile is None:
+        return allowed_citations, evidence_chunks
+    target_ids = frozenset(profile.target_chunk_ids)
+    return (
+        tuple(citation for citation in allowed_citations if citation in target_ids),
+        [chunk for chunk in evidence_chunks if str(chunk.get("chunk_id") or "") in target_ids],
+    )
 
 
 def _safe_retrieval_diagnostics(retrieval: dict[str, Any]) -> dict[str, Any]:
