@@ -128,10 +128,22 @@ _FORBIDDEN_KEYS = frozenset(
 _SIGNAL_FINGERPRINT = "fingerprint_mismatch"
 _SIGNAL_SCHEMA = "schema_violation"
 _SIGNAL_REDACTION = "redaction_violation"
+REJECTION_SIGNAL_CODES = frozenset(
+    {
+        _SIGNAL_FINGERPRINT,
+        _SIGNAL_SCHEMA,
+        _SIGNAL_REDACTION,
+    }
+)
 
 
 class RF15TelemetryValidationError(ValueError):
     """A safe, content-free reason that an observation was rejected."""
+
+    def __init__(self, code: str, *, observed_at_ms: int = 0) -> None:
+        super().__init__(code)
+        self.code = code
+        self.observed_at_ms = observed_at_ms
 
 
 @dataclass(frozen=True)
@@ -393,9 +405,17 @@ class RF15RolloutTelemetry:
             self.snapshot(window_start_ms=window_start_ms, window_end_ms=window_end_ms)
         )
 
+    def record_rejection_signal(self, *, observed_at_ms: int, code: str) -> None:
+        """Replay one already-redacted rejection signal from durable storage."""
+
+        timestamp = _nonnegative_int(observed_at_ms)
+        if not isinstance(code, str) or code not in REJECTION_SIGNAL_CODES:
+            raise ValueError("unknown RF15 telemetry rejection signal")
+        self._rejected_signals.append((timestamp, code))
+
     def _reject(self, observed_at_ms: int, code: str) -> None:
-        self._rejected_signals.append((observed_at_ms, code))
-        raise RF15TelemetryValidationError(code)
+        self.record_rejection_signal(observed_at_ms=observed_at_ms, code=code)
+        raise RF15TelemetryValidationError(code, observed_at_ms=observed_at_ms)
 
     def _critical_alerts(
         self,
