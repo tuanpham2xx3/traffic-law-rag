@@ -6,7 +6,7 @@ Nhánh thực hiện: `demo/no-auth-ip-history`
 
 Điểm tách nhánh: `main@79da83d`
 
-Trạng thái: `implementation_complete_external_activation_blocked`
+Trạng thái: `public_demo_live_guarded`
 
 Phạm vi tài liệu: thiết kế, implementation checklist và hồ sơ kích hoạt demo
 
@@ -18,17 +18,17 @@ Phạm vi tài liệu: thiết kế, implementation checklist và hồ sơ kích
   mã hóa, API không login, FE demo, quota/concurrency guard và WSL runbook.
 - Runtime WSL đã có venv Python 3.12, Supervisor, corpus release đã verify hash,
   named Tunnel credential riêng và ba secret nội bộ độc lập.
-- Vercel project `traffic-rag-public-demo` đã được tạo và cấu hình các biến công
-  khai không nhạy cảm; chưa deploy production khi Turnstile chưa tồn tại.
+- Vercel project `traffic-rag-public-demo` đã deploy production tại
+  `https://demo-hoidapgiaothong.pqt69.site`.
 - Production backend regression: `338 passed`.
 - Frontend: lint sạch, `118 passed`, production build pass, route E2E `5 passed`,
   demo E2E `2 passed`.
-- Graphify đã cập nhật: 13.507 node, 26.557 edge.
+- Graphify đã cập nhật: 13.519 node, 26.566 edge.
 
-Activation ngoài repository đang bị chặn có chủ đích bởi tám giá trị/account
-control chưa có: Gemini key riêng, Turnstile secret/site key, bốn thông số
-Cloudflare Access và Telegram bot/chat. Không public DNS, không deploy Vercel và
-không public ops trước khi các control này được cấu hình và smoke đầy đủ.
+Tám giá trị runtime đã được nhập từ lab mà không đưa secret vào Git. FE/API DNS
+đã public, preflight/local/public smoke, Supervisor restart và app rollback đều
+pass. Headless browser bị giữ sau Turnstile và không nhận technical session.
+Ops DNS vẫn không public cho tới khi owner xác minh Access allow/deny + MFA.
 
 Hồ sơ chi tiết: `traffic-rag-public-demo-release-record-2026-07-29.md`.
 

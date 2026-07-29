@@ -1,6 +1,6 @@
 # Public demo release record — 2026-07-29
 
-Trạng thái: `CODE_READY_ACTIVATION_BLOCKED`
+Trạng thái: `PUBLIC_DEMO_LIVE_GUARDED`
 
 ## Phạm vi đã hoàn thành
 
@@ -38,7 +38,14 @@ secret, database hoặc credential nào được đưa vào Git.
 - `VITE_TRAFFIC_RAG_MOCK=false`
 - `VITE_GA4_ENABLED=false`
 
-Chưa set `VITE_TURNSTILE_SITE_KEY` và chưa deploy production.
+`VITE_TURNSTILE_SITE_KEY` đã set. Production deployment:
+
+- Deployment ID: `dpl_3bq5wjG2cnwzoAsTb82Ng1E39Vqq`
+- Custom domain: `https://demo-hoidapgiaothong.pqt69.site`
+- DNS: CNAME DNS-only tới Vercel, record ID
+  `6c410f37a981149e6c292d4b00067bf5`
+- API: `https://demo-apihoidapgiaothong.pqt69.site`
+- Activated backend release: `a23a13b633bd`
 
 ## Kết quả kiểm thử
 
@@ -50,12 +57,19 @@ Chưa set `VITE_TURNSTILE_SITE_KEY` và chưa deploy production.
 - Frontend production build: pass
 - Production route browser smoke: `5 passed`
 - Demo no-login browser smoke: `2 passed`
+- Live public headless-bot gate: `1 passed`
+- Correct Origin + empty Turnstile token: `400`, no cookie
+- Evil Origin: `403`, no cookie
+- FE response: `x-vercel-id`, no `cf-ray`
+- API response: `cf-ray`
+- Supervisor API/Tunnel restart drill: pass
+- App rollback drill and re-promotion: pass
 - PowerShell parser: pass
 - Bash syntax: pass
 - JSON parse: pass
 - Cloudflared ingress validate/rule-match: pass
 - Secret/privacy scan trên tracked changes: pass
-- Graphify update: 13.507 node, 26.557 edge, 1.088 community
+- Graphify update: 13.519 node, 26.566 edge, 1.083 community
 
 Full non-production historical suite suy ra sau targeted rerun là
 `957 passed, 9 failed`. Cả 8 lỗi RF15 multi-issue cũng tái hiện trên
@@ -81,10 +95,15 @@ Không tự động commit các fixture đó vào nhánh demo.
 - `88512c9` deploy: no-sudo WSL bootstrap
 - `120c088` test: deterministic production route smoke
 - `fc253c5` test: demo route smoke
+- `8ecd4a7` deploy: first-release local smoke
+- `09b2e8c`–`b091c3e` deploy: harden Windows/WSL promotion
+- `2444000` deploy: Host-allowlisted smoke
+- `6783693` test: live public bot gate
+- `a23a13b` deploy: PID-safe restart drill
 
-## Blocker kích hoạt bên ngoài
+## Giá trị kích hoạt đã nạp từ lab
 
-Preflight hiện thiếu đúng:
+Preflight đã pass với:
 
 1. `GEMINI_API_KEYS` — key/project riêng cho demo.
 2. `TRAFFIC_RAG_TURNSTILE_SECRET`.
@@ -95,24 +114,20 @@ Preflight hiện thiếu đúng:
 7. `TELEGRAM_BOT_TOKEN`.
 8. `TELEGRAM_ALERT_CHAT_ID`.
 
-Ngoài ra phải tạo Turnstile Managed widget cho đúng FE hostname, cấu hình
-Cloudflare Access owner-only + MFA cho ops, bật managed WAF theo hostname và
-điền evidence template. Phiên làm việc hiện không có browser dashboard hoặc
-Cloudflare API token nên không thể thực hiện thay chủ tài khoản.
+Turnstile đang fail closed trên domain public: headless browser không tạo
+`/v1/session`, composer bị khóa và không có console/hostname error. Origin,
+session, CSRF, IP+cookie identity, application rate limits và provider budgets
+vẫn là lớp bảo vệ phía origin.
 
-## Thứ tự kích hoạt còn lại
+## Việc vận hành còn lại
 
-1. Owner tạo Turnstile widget, Access app/policy và Telegram alert; điền 8 giá
-   trị vào `/home/tuan/traffic-rag-demo/secrets/demo.env`.
-2. Set `VITE_TURNSTILE_SITE_KEY` trong Vercel production.
-3. Chạy `preflight.sh`; yêu cầu pass.
-4. Promote commit đã push bằng `promote-current-workspace.ps1`.
-5. Start Supervisor; chạy local smoke và restart drill.
-6. Publish API DNS route; smoke API qua Cloudflare.
-7. Chỉ publish ops DNS sau Access deny/allow + MFA smoke.
-8. Deploy Vercel production, attach custom domain và chạy toàn bộ public E2E.
-9. Chạy rollback drill, điền Cloudflare evidence rồi mới đổi trạng thái release
-   thành `GO`.
+1. Dùng trình duyệt người thật mở custom domain và hoàn tất Turnstile để smoke
+   một lượt ask/citation/history.
+2. Xác minh Cloudflare Access owner-only + MFA bằng allow/deny smoke trước khi
+   tạo ops DNS. Hiện ops không có public DNS.
+3. Kiểm tra Managed WAF/Security Events trong dashboard và điền evidence
+   template; không bật payload logging.
+4. Đăng ký Windows startup task nếu muốn stack tự lên sau logon.
 
 Không dùng Cloudflare interstitial challenge trên JSON/SSE/CORS. Turnstile là
 entry bot gate; Origin/CSRF/session/IP+cookie HMAC/rate/concurrency/provider
