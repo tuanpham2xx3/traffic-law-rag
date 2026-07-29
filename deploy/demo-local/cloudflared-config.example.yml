@@ -3,8 +3,8 @@ credentials-file: /home/tuan/traffic-rag-demo/cloudflared/<demo-tunnel-uuid>.jso
 protocol: http2
 
 ingress:
-  - hostname: demo-apihoidapgiaothong.pqt69.site
+  - hostname: apihoidapgiaothong.pqt69.site
     service: http://127.0.0.1:8010
-  - hostname: demo-opshoidapgiaothong.pqt69.site
+  - hostname: opshoidapgiaothong.pqt69.site
     service: http://127.0.0.1:8010
   - service: http_status:404

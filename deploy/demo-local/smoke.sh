@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT="${TRAFFIC_RAG_ROOT:-/home/tuan/traffic-rag-demo}"
 LOCAL_API="${TRAFFIC_RAG_LOCAL_API:-http://127.0.0.1:8010}"
-PUBLIC_API="${TRAFFIC_RAG_PUBLIC_API:-https://demo-apihoidapgiaothong.pqt69.site}"
+PUBLIC_API="${TRAFFIC_RAG_PUBLIC_API:-https://apihoidapgiaothong.pqt69.site}"
 ENV_FILE="$ROOT/secrets/demo.env"
 
 test -f "$ENV_FILE"

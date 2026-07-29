@@ -32,9 +32,9 @@ grep -q "service: http_status:404" "$CF_CONFIG"
 
 "$CF_BIN" --config="$CF_CONFIG" tunnel ingress validate
 "$CF_BIN" --config="$CF_CONFIG" tunnel ingress rule \
-  https://demo-apihoidapgiaothong.pqt69.site/v1/session | grep -q "http://127.0.0.1:8010"
+  https://apihoidapgiaothong.pqt69.site/v1/session | grep -q "http://127.0.0.1:8010"
 "$CF_BIN" --config="$CF_CONFIG" tunnel ingress rule \
-  https://demo-opshoidapgiaothong.pqt69.site/ops/health | grep -q "http://127.0.0.1:8010"
+  https://opshoidapgiaothong.pqt69.site/ops/health | grep -q "http://127.0.0.1:8010"
 "$CF_BIN" --config="$CF_CONFIG" tunnel ingress rule \
   https://unknown.example.test/ | grep -q "http_status:404"
 

@@ -19,7 +19,7 @@ Phạm vi tài liệu: thiết kế, implementation checklist và hồ sơ kích
 - Runtime WSL đã có venv Python 3.12, Supervisor, corpus release đã verify hash,
   named Tunnel credential riêng và ba secret nội bộ độc lập.
 - Vercel project `traffic-rag-public-demo` đã deploy production tại
-  `https://demo-hoidapgiaothong.pqt69.site`.
+  `https://hoidapgiaothong.pqt69.site`.
 - Production backend regression: `338 passed`.
 - Frontend: lint sạch, `118 passed`, production build pass, route E2E `5 passed`,
   demo E2E `2 passed`.
@@ -165,9 +165,9 @@ Domain mặc định đề xuất:
 
 | Vai trò | Giá trị đề xuất |
 | --- | --- |
-| FE demo | `demo-hoidapgiaothong.pqt69.site` |
-| API demo | `demo-apihoidapgiaothong.pqt69.site` |
-| Ops demo | `demo-opshoidapgiaothong.pqt69.site` |
+| FE demo | `hoidapgiaothong.pqt69.site` |
+| API demo | `apihoidapgiaothong.pqt69.site` |
+| Ops demo | `opshoidapgiaothong.pqt69.site` |
 | BE origin | `127.0.0.1:8010` |
 | WSL root | `/home/tuan/traffic-rag-demo` |
 
@@ -435,7 +435,7 @@ Content-Security-Policy:
   script-src 'self' https://challenges.cloudflare.com;
   frame-src https://challenges.cloudflare.com;
   connect-src 'self' https://challenges.cloudflare.com
-    https://demo-apihoidapgiaothong.pqt69.site;
+    https://apihoidapgiaothong.pqt69.site;
   img-src 'self' data:;
   style-src 'self' 'unsafe-inline';
   object-src 'none';
@@ -1205,9 +1205,9 @@ credentials-file: /home/tuan/traffic-rag-demo/cloudflared/<demo-tunnel-uuid>.jso
 protocol: http2
 
 ingress:
-  - hostname: demo-apihoidapgiaothong.pqt69.site
+  - hostname: apihoidapgiaothong.pqt69.site
     service: http://127.0.0.1:8010
-  - hostname: demo-opshoidapgiaothong.pqt69.site
+  - hostname: opshoidapgiaothong.pqt69.site
     service: http://127.0.0.1:8010
   - service: http_status:404
 ```
@@ -1220,9 +1220,9 @@ ingress:
 cloudflared --config=/home/tuan/traffic-rag-demo/cloudflared/config.yml \
   tunnel ingress validate
 cloudflared --config=/home/tuan/traffic-rag-demo/cloudflared/config.yml \
-  tunnel ingress rule https://demo-apihoidapgiaothong.pqt69.site/v1/session
+  tunnel ingress rule https://apihoidapgiaothong.pqt69.site/v1/session
 cloudflared --config=/home/tuan/traffic-rag-demo/cloudflared/config.yml \
-  tunnel ingress rule https://demo-opshoidapgiaothong.pqt69.site/ops/health
+  tunnel ingress rule https://opshoidapgiaothong.pqt69.site/ops/health
 cloudflared --config=/home/tuan/traffic-rag-demo/cloudflared/config.yml \
   tunnel ingress rule https://unknown.example.test/
 ```
@@ -1275,10 +1275,10 @@ TRAFFIC_RAG_APP_MODE=demo_ip
 TRAFFIC_RAG_HISTORY_BACKEND=sqlite_demo
 TRAFFIC_RAG_DEMO_IDENTITY_MODE=ip_plus_cookie
 
-TRAFFIC_RAG_PUBLIC_HOST=demo-hoidapgiaothong.pqt69.site
-TRAFFIC_RAG_API_HOST=demo-apihoidapgiaothong.pqt69.site
-TRAFFIC_RAG_OPS_HOST=demo-opshoidapgiaothong.pqt69.site
-TRAFFIC_RAG_ALLOWED_ORIGIN=https://demo-hoidapgiaothong.pqt69.site
+TRAFFIC_RAG_PUBLIC_HOST=hoidapgiaothong.pqt69.site
+TRAFFIC_RAG_API_HOST=apihoidapgiaothong.pqt69.site
+TRAFFIC_RAG_OPS_HOST=opshoidapgiaothong.pqt69.site
+TRAFFIC_RAG_ALLOWED_ORIGIN=https://hoidapgiaothong.pqt69.site
 
 TRAFFIC_RAG_ROOT=/home/tuan/traffic-rag-demo
 TRAFFIC_RAG_CORPUS_DIR=/home/tuan/traffic-rag-demo/corpus/current
@@ -1340,9 +1340,9 @@ Frontend Vercel env:
 
 ```dotenv
 VITE_TRAFFIC_RAG_APP_MODE=demo_ip
-VITE_TRAFFIC_RAG_API_BASE=https://demo-apihoidapgiaothong.pqt69.site
-VITE_TRAFFIC_RAG_PUBLIC_HOST=demo-hoidapgiaothong.pqt69.site
-VITE_TRAFFIC_RAG_OPS_HOST=demo-opshoidapgiaothong.pqt69.site
+VITE_TRAFFIC_RAG_API_BASE=https://apihoidapgiaothong.pqt69.site
+VITE_TRAFFIC_RAG_PUBLIC_HOST=hoidapgiaothong.pqt69.site
+VITE_TRAFFIC_RAG_OPS_HOST=opshoidapgiaothong.pqt69.site
 VITE_TRAFFIC_RAG_MOCK=false
 VITE_TURNSTILE_SITE_KEY=<public-site-key>
 VITE_GA4_ENABLED=false

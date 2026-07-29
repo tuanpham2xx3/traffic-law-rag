@@ -6,7 +6,7 @@ existing `deploy/daytona` runtime.
 
 ## Fixed topology
 
-- Frontend: Vercel at `demo-hoidapgiaothong.pqt69.site`.
+- Frontend: Vercel at `hoidapgiaothong.pqt69.site`.
 - API: Cloudflare Tunnel to `127.0.0.1:8010`.
 - Ops: separate Cloudflare Access protected hostname.
 - Runtime root: `/home/tuan/traffic-rag-demo`.
@@ -78,9 +78,9 @@ Use a separate Vercel project with Root Directory `frontend`, build command
 
 ```dotenv
 VITE_TRAFFIC_RAG_APP_MODE=demo_ip
-VITE_TRAFFIC_RAG_API_BASE=https://demo-apihoidapgiaothong.pqt69.site
-VITE_TRAFFIC_RAG_PUBLIC_HOST=demo-hoidapgiaothong.pqt69.site
-VITE_TRAFFIC_RAG_OPS_HOST=demo-opshoidapgiaothong.pqt69.site
+VITE_TRAFFIC_RAG_API_BASE=https://apihoidapgiaothong.pqt69.site
+VITE_TRAFFIC_RAG_PUBLIC_HOST=hoidapgiaothong.pqt69.site
+VITE_TRAFFIC_RAG_OPS_HOST=opshoidapgiaothong.pqt69.site
 VITE_TRAFFIC_RAG_MOCK=false
 VITE_TURNSTILE_SITE_KEY=<public-site-key>
 VITE_GA4_ENABLED=false
