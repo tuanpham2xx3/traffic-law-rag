@@ -25,11 +25,13 @@ $skipPublicSmokeValue = if ($SkipPublicSmoke) { "1" } else { "0" }
 $archive = Join-Path ([System.IO.Path]::GetTempPath()) "traffic-rag-demo-$ReleaseId.tar"
 try {
   git -C $repoRoot archive --format=tar --output=$archive HEAD
-  $wslArchiveOutput = & wsl.exe -d $Distro -- wslpath -a -u -- $archive
-  if ($LASTEXITCODE -ne 0 -or -not $wslArchiveOutput) {
-    throw "Could not resolve the archive path inside WSL."
+  $archiveFullPath = [System.IO.Path]::GetFullPath($archive)
+  if ($archiveFullPath -notmatch '^([A-Za-z]):\\(.+)$') {
+    throw "Archive must be on a Windows drive mounted by WSL."
   }
-  $wslArchive = $wslArchiveOutput.Trim()
+  $drive = $matches[1].ToLowerInvariant()
+  $relativeArchive = $matches[2].Replace('\', '/')
+  $wslArchive = "/mnt/$drive/$relativeArchive"
 
   $script = @"
 set -euo pipefail
