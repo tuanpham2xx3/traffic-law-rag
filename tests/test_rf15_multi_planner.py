@@ -56,6 +56,21 @@ def test_speeding_without_excess_is_clarify_before_retrieval() -> None:
     assert speeding.retrieval_query is None
 
 
+def test_alcohol_measurement_survives_focused_leaf_query() -> None:
+    plan = build_legal_answer_plan(
+        "o to co nong do con 0,5 mg/l bi phat sao",
+        assisted_vehicle_type="car",
+    )
+
+    assert plan.decision == "branch_cases"
+    assert len(plan.cases) == 1
+    alcohol = plan.cases[0].issues[0]
+    assert alcohol.disposition == "answer"
+    assert alcohol.evidence_profile_id == "alcohol_car_high"
+    assert alcohol.retrieval_query is not None
+    assert "nong do con 0.5 mg/l" in alcohol.retrieval_query
+
+
 def test_unreviewed_subtype_is_blocked_before_branching() -> None:
     from traffic_rag.query_understanding.rf15_planner import plan_situation
 

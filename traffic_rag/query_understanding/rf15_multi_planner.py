@@ -89,6 +89,22 @@ def build_legal_answer_plan(query: str, *, query_date: str | None = None, assist
             focused_query = _focused_leaf_query(label=label, issue=parsed_by_id[issue.issue_id])
             if issue.profile_intent == "speeding" and root_situation.speed_excess_kmh is not None:
                 focused_query = f"{focused_query} vuot toc do {root_situation.speed_excess_kmh:g} km/h"
+            if (
+                issue.profile_intent == "alcohol_violation"
+                and root_situation.alcohol_value is not None
+                and root_situation.alcohol_unit is not None
+            ):
+                alcohol_unit = {
+                    "breath_mg_l": "mg/l",
+                    "blood_mg_100ml": "mg/100ml",
+                }.get(
+                    root_situation.alcohol_unit,
+                    root_situation.alcohol_unit,
+                )
+                focused_query = (
+                    f"{focused_query} nong do con "
+                    f"{root_situation.alcohol_value:g} {alcohol_unit}"
+                )
             policy = resolve_leaf_policy(intent=issue.profile_intent, vehicle_type=vehicle, query=focused_query)
             return PlannedIssue(
                 issue.issue_id,
