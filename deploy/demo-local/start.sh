@@ -9,7 +9,7 @@ SUPERVISORD="$ROOT/venv/bin/supervisord"
 test -f "$CONFIG"
 test -x "$SUPERVISORCTL"
 test -x "$SUPERVISORD"
-if "$SUPERVISORCTL" -c "$CONFIG" status >/dev/null 2>&1; then
+if [ -S "$ROOT/supervisor/supervisor.sock" ]; then
   "$SUPERVISORCTL" -c "$CONFIG" reread
   "$SUPERVISORCTL" -c "$CONFIG" update
 else
