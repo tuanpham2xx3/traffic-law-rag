@@ -21,8 +21,12 @@ The command reports `canary_authorized=true` only when:
   policy-terminal leaf;
 - the rollback drill reaches `bm25_safe_router` within 300 seconds and verifies
   the safe route, exact route and demo history;
-- distinct legal and release owners approve the exact release tuple, exact
-  rollout-config fingerprint and hashes of the two evidence artifacts;
+- all three artifacts bind the same full 40-character `candidate_git_commit`,
+  while the release tuple continues to bind the reviewed baseline, corpus,
+  runtime, prompt and model identities;
+- distinct legal and release owners approve that exact candidate commit,
+  release tuple, rollout-config fingerprint and hashes of the two evidence
+  artifacts;
 - the approval window is current and authorizes no more than the initial 1%
   canary.
 
@@ -30,6 +34,11 @@ Every artifact has an `artifact_sha256` computed from canonical JSON after
 removing that field. The helper
 `traffic_eval.gates.rf15_canary_authorization.canonical_artifact_sha256` computes
 it.
+
+Use the v2 schema identifiers: `rf15-holdout-decision-v2`,
+`rf15-rollback-drill-v2`, and `rf15-canary-approval-v2`. Engineering must copy
+the exact clean candidate commit into each artifact; a short hash, reviewed
+baseline hash, or a different descendant is rejected.
 
 Do not place raw queries, prompts, answers, IP addresses, cookies, tokens,
 provider payloads or API keys in these files. Unknown fields and unsafe field

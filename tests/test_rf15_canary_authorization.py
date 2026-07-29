@@ -15,6 +15,7 @@ from traffic_eval.gates.rf15_canary_authorization import (
 
 RELEASE_TUPLE = "1" * 64
 ROLLOUT_CONFIG = "2" * 64
+CANDIDATE_COMMIT = "a" * 40
 NOW = datetime(2026, 7, 30, tzinfo=timezone.utc)
 
 
@@ -33,8 +34,9 @@ def _valid_evidence(root: Path) -> tuple[dict, dict, dict]:
     holdout = _write(
         root / HOLDOUT_FILENAME,
         {
-            "schema_version": "rf15-holdout-decision-v1",
+            "schema_version": "rf15-holdout-decision-v2",
             "release_tuple_sha256": RELEASE_TUPLE,
+            "candidate_git_commit": CANDIDATE_COMMIT,
             "decision": "pass",
             "sealed_before_first_run": True,
             "official_run_count": 1,
@@ -51,8 +53,9 @@ def _valid_evidence(root: Path) -> tuple[dict, dict, dict]:
     rollback = _write(
         root / ROLLBACK_FILENAME,
         {
-            "schema_version": "rf15-rollback-drill-v1",
+            "schema_version": "rf15-rollback-drill-v2",
             "release_tuple_sha256": RELEASE_TUPLE,
+            "candidate_git_commit": CANDIDATE_COMMIT,
             "rollout_config_fingerprint": ROLLOUT_CONFIG,
             "decision": "pass",
             "rollback_target": "bm25_safe_router",
@@ -66,8 +69,9 @@ def _valid_evidence(root: Path) -> tuple[dict, dict, dict]:
     approval = _write(
         root / APPROVAL_FILENAME,
         {
-            "schema_version": "rf15-canary-approval-v1",
+            "schema_version": "rf15-canary-approval-v2",
             "release_tuple_sha256": RELEASE_TUPLE,
+            "candidate_git_commit": CANDIDATE_COMMIT,
             "rollout_config_fingerprint": ROLLOUT_CONFIG,
             "holdout_artifact_sha256": holdout["artifact_sha256"],
             "rollback_artifact_sha256": rollback["artifact_sha256"],
@@ -92,6 +96,7 @@ def _valid_evidence(root: Path) -> tuple[dict, dict, dict]:
 def test_missing_external_evidence_never_authorizes_canary(tmp_path: Path) -> None:
     report = build_authorization_report(
         release_tuple_sha256=RELEASE_TUPLE,
+        candidate_git_commit=CANDIDATE_COMMIT,
         evidence_dir=tmp_path,
         now=NOW,
     )
@@ -108,6 +113,7 @@ def test_exact_reviewed_evidence_tuple_authorizes_only_initial_one_percent(
 
     report = build_authorization_report(
         release_tuple_sha256=RELEASE_TUPLE,
+        candidate_git_commit=CANDIDATE_COMMIT,
         evidence_dir=tmp_path,
         now=NOW,
     )
@@ -117,6 +123,8 @@ def test_exact_reviewed_evidence_tuple_authorizes_only_initial_one_percent(
         "authorized": True,
         "blockers": [],
         "rollout_config_fingerprint": ROLLOUT_CONFIG,
+        "candidate_git_commit": CANDIDATE_COMMIT,
+        "max_canary_percent": 1.0,
     }
 
 
@@ -125,11 +133,13 @@ def test_tuple_drift_and_expired_approval_fail_closed(tmp_path: Path) -> None:
 
     mismatched = build_authorization_report(
         release_tuple_sha256="3" * 64,
+        candidate_git_commit=CANDIDATE_COMMIT,
         evidence_dir=tmp_path,
         now=NOW,
     )
     expired = build_authorization_report(
         release_tuple_sha256=RELEASE_TUPLE,
+        candidate_git_commit=CANDIDATE_COMMIT,
         evidence_dir=tmp_path,
         now=datetime(2026, 8, 6, tzinfo=timezone.utc),
     )
@@ -140,6 +150,25 @@ def test_tuple_drift_and_expired_approval_fail_closed(tmp_path: Path) -> None:
     assert "approval_release_tuple_mismatch" in mismatched["blockers"]
     assert expired["authorized"] is False
     assert "approval_window_invalid" in expired["blockers"]
+
+
+def test_candidate_commit_drift_fails_all_three_evidence_bindings(
+    tmp_path: Path,
+) -> None:
+    _valid_evidence(tmp_path)
+
+    report = build_authorization_report(
+        release_tuple_sha256=RELEASE_TUPLE,
+        candidate_git_commit="b" * 40,
+        evidence_dir=tmp_path,
+        now=NOW,
+    )
+
+    assert report["authorized"] is False
+    assert "holdout_candidate_git_commit_mismatch" in report["blockers"]
+    assert "rollback_candidate_git_commit_mismatch" in report["blockers"]
+    assert "approval_candidate_git_commit_mismatch" in report["blockers"]
+    assert report["max_canary_percent"] is None
 
 
 def test_tampering_or_same_owner_approval_fails_closed(tmp_path: Path) -> None:
@@ -153,6 +182,7 @@ def test_tampering_or_same_owner_approval_fails_closed(tmp_path: Path) -> None:
 
     report = build_authorization_report(
         release_tuple_sha256=RELEASE_TUPLE,
+        candidate_git_commit=CANDIDATE_COMMIT,
         evidence_dir=tmp_path,
         now=NOW,
     )
@@ -160,3 +190,4 @@ def test_tampering_or_same_owner_approval_fails_closed(tmp_path: Path) -> None:
     assert report["authorized"] is False
     assert f"{APPROVAL_FILENAME}:artifact_hash_invalid" in report["blockers"]
     assert "approval_owner_separation_invalid" in report["blockers"]
+    assert report["max_canary_percent"] is None

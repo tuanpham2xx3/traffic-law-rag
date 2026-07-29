@@ -15,11 +15,13 @@ ROLLBACK_FILENAME = "rf15-rollback-drill.json"
 APPROVAL_FILENAME = "rf15-canary-approval.json"
 
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+_GIT_COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
 _HOLDOUT_FIELDS = frozenset(
     {
         "schema_version",
         "artifact_sha256",
         "release_tuple_sha256",
+        "candidate_git_commit",
         "decision",
         "sealed_before_first_run",
         "official_run_count",
@@ -38,6 +40,7 @@ _ROLLBACK_FIELDS = frozenset(
         "schema_version",
         "artifact_sha256",
         "release_tuple_sha256",
+        "candidate_git_commit",
         "rollout_config_fingerprint",
         "decision",
         "rollback_target",
@@ -53,6 +56,7 @@ _APPROVAL_FIELDS = frozenset(
         "schema_version",
         "artifact_sha256",
         "release_tuple_sha256",
+        "candidate_git_commit",
         "rollout_config_fingerprint",
         "holdout_artifact_sha256",
         "rollback_artifact_sha256",
@@ -165,6 +169,7 @@ def _owner_valid(value: object) -> bool:
 def build_authorization_report(
     *,
     release_tuple_sha256: str,
+    candidate_git_commit: str | None = None,
     evidence_dir: Path = DEFAULT_EVIDENCE_DIR,
     now: datetime | None = None,
 ) -> dict[str, Any]:
@@ -176,7 +181,12 @@ def build_authorization_report(
             "authorized": False,
             "blockers": ["release_tuple_sha256_invalid"],
             "rollout_config_fingerprint": None,
+            "candidate_git_commit": None,
+            "max_canary_percent": None,
         }
+    normalized_candidate_commit = str(candidate_git_commit or "").strip().casefold()
+    if _GIT_COMMIT_RE.fullmatch(normalized_candidate_commit) is None:
+        blockers.append("candidate_git_commit_invalid")
     holdout, holdout_errors = _read_artifact(
         evidence_dir / HOLDOUT_FILENAME,
         _HOLDOUT_FIELDS,
@@ -194,10 +204,12 @@ def build_authorization_report(
     blockers.extend(approval_errors)
 
     if holdout is not None:
-        if holdout.get("schema_version") != "rf15-holdout-decision-v1":
+        if holdout.get("schema_version") != "rf15-holdout-decision-v2":
             blockers.append("holdout_schema_invalid")
         if holdout.get("release_tuple_sha256") != release_tuple_sha256:
             blockers.append("holdout_release_tuple_mismatch")
+        if holdout.get("candidate_git_commit") != normalized_candidate_commit:
+            blockers.append("holdout_candidate_git_commit_mismatch")
         if (
             holdout.get("decision") != "pass"
             or holdout.get("sealed_before_first_run") is not True
@@ -227,10 +239,12 @@ def build_authorization_report(
             rollout_fingerprint = fingerprint
         else:
             blockers.append("rollback_config_fingerprint_invalid")
-        if rollback.get("schema_version") != "rf15-rollback-drill-v1":
+        if rollback.get("schema_version") != "rf15-rollback-drill-v2":
             blockers.append("rollback_schema_invalid")
         if rollback.get("release_tuple_sha256") != release_tuple_sha256:
             blockers.append("rollback_release_tuple_mismatch")
+        if rollback.get("candidate_git_commit") != normalized_candidate_commit:
+            blockers.append("rollback_candidate_git_commit_mismatch")
         elapsed = rollback.get("elapsed_seconds")
         if (
             rollback.get("decision") != "pass"
@@ -246,11 +260,14 @@ def build_authorization_report(
         ):
             blockers.append("rollback_drill_not_passed")
 
+    approved_max_canary_percent: float | None = None
     if approval is not None:
-        if approval.get("schema_version") != "rf15-canary-approval-v1":
+        if approval.get("schema_version") != "rf15-canary-approval-v2":
             blockers.append("approval_schema_invalid")
         if approval.get("release_tuple_sha256") != release_tuple_sha256:
             blockers.append("approval_release_tuple_mismatch")
+        if approval.get("candidate_git_commit") != normalized_candidate_commit:
+            blockers.append("approval_candidate_git_commit_mismatch")
         if approval.get("rollout_config_fingerprint") != rollout_fingerprint:
             blockers.append("approval_config_fingerprint_mismatch")
         if (
@@ -270,6 +287,8 @@ def build_authorization_report(
             or not 0 < float(percent) <= 1.0
         ):
             blockers.append("approval_canary_percent_invalid")
+        else:
+            approved_max_canary_percent = float(percent)
         approved_at = _parse_timestamp(approval.get("approved_at"))
         expires_at = _parse_timestamp(approval.get("expires_at"))
         current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
@@ -298,4 +317,14 @@ def build_authorization_report(
         "authorized": not unique_blockers,
         "blockers": unique_blockers,
         "rollout_config_fingerprint": rollout_fingerprint,
+        "candidate_git_commit": (
+            normalized_candidate_commit
+            if _GIT_COMMIT_RE.fullmatch(normalized_candidate_commit)
+            else None
+        ),
+        # Never expose a usable traffic ceiling from an incomplete, expired,
+        # mismatched, or tampered approval tuple.
+        "max_canary_percent": (
+            approved_max_canary_percent if not unique_blockers else None
+        ),
     }

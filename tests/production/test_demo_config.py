@@ -385,7 +385,8 @@ def test_demo_deploy_check_rejects_active_rf15_without_assignment_secret(
         "\n".join(f"{key}={value}" for key, value in env.items()) + "\n",
         encoding="utf-8",
     )
-    assert deploy_check_main(["--env-file", str(env_file)]) == 0
+    with pytest.raises(SystemExit, match="RF15 active deployment blocked"):
+        deploy_check_main(["--env-file", str(env_file)])
 
     env.pop("TRAFFIC_RAG_RF15_ASSIGNMENT_SECRET")
     env_file.write_text(

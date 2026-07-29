@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import hmac
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -19,14 +22,104 @@ from traffic_eval.rf15_coverage.release_identity import rf15_release_tuple_sha25
 from traffic_eval.gates.rf15_execution_contract_gate import build_report as execution_contract_report
 from traffic_eval.gates.rf15_profile_registry_gate import build_report as profile_registry_report
 from traffic_eval.gates.rf15_disposition_coverage_gate import build_report as disposition_report
+from traffic_rag.corpus_release import sha256_file
 
 DEFAULT_MANIFEST = Path("data/laws/eval/rf15/fixtures/rf15_release_manifest.json")
+_FULL_GIT_COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def runtime_corpus_inventory_errors(
+    corpus_dir: Path,
+    manifest: object,
+) -> list[str]:
+    """Validate an external runtime release using its raw-byte manifest.
+
+    Do not apply this to the Git checkout: its text attributes normalize LF.
+    Source preflight uses the manifest's canonical-LF content tree instead.
+    """
+
+    if not isinstance(manifest, dict):
+        return ["runtime_corpus_manifest_invalid"]
+    records = manifest.get("files")
+    required = manifest.get("required_files")
+    if (
+        not isinstance(records, list)
+        or not records
+        or not isinstance(required, list)
+        or not required
+        or any(not isinstance(name, str) or not name for name in required)
+    ):
+        return ["runtime_corpus_file_inventory_invalid"]
+
+    errors: list[str] = []
+    normalized: list[tuple[str, str]] = []
+    observed_paths: set[str] = set()
+    resolved_root = corpus_dir.resolve()
+    for record in records:
+        if not isinstance(record, dict):
+            errors.append("runtime_corpus_file_inventory_invalid")
+            continue
+        name = record.get("path")
+        expected_sha = record.get("sha256")
+        expected_size = record.get("size_bytes")
+        if (
+            not isinstance(name, str)
+            or not name.strip()
+            or name in observed_paths
+            or not isinstance(expected_sha, str)
+            or _SHA256_RE.fullmatch(expected_sha) is None
+            or isinstance(expected_size, bool)
+            or not isinstance(expected_size, int)
+            or expected_size < 0
+        ):
+            errors.append("runtime_corpus_file_inventory_invalid")
+            continue
+        relative = Path(name.replace("\\", "/"))
+        if relative.is_absolute() or ".." in relative.parts:
+            errors.append("runtime_corpus_file_inventory_invalid")
+            continue
+        path = (resolved_root / relative).resolve()
+        try:
+            path.relative_to(resolved_root)
+        except ValueError:
+            errors.append("runtime_corpus_file_inventory_invalid")
+            continue
+        observed_paths.add(name)
+        normalized.append((name, expected_sha))
+        if not path.is_file():
+            errors.append("runtime_corpus_file_missing")
+            continue
+        if path.stat().st_size != expected_size:
+            errors.append("runtime_corpus_file_size_mismatch")
+        if sha256_file(path) != expected_sha:
+            errors.append("runtime_corpus_file_hash_mismatch")
+
+    if any(name not in observed_paths for name in required):
+        errors.append("runtime_corpus_required_inventory_invalid")
+    expected_fingerprint = manifest.get("fingerprint")
+    fingerprint_input = "\n".join(
+        f"{name}:{sha256}" for name, sha256 in sorted(normalized)
+    )
+    observed_fingerprint = hashlib.sha256(
+        fingerprint_input.encode("utf-8")
+    ).hexdigest()
+    if (
+        not isinstance(expected_fingerprint, str)
+        or not hmac.compare_digest(
+            expected_fingerprint.casefold(),
+            observed_fingerprint,
+        )
+    ):
+        errors.append("runtime_corpus_fingerprint_invalid")
+    return sorted(set(errors))
 
 
 def build_report(
     manifest_path: Path = DEFAULT_MANIFEST,
     *,
     evidence_dir: Path = DEFAULT_EVIDENCE_DIR,
+    runtime_git_commit: str | None = None,
 ) -> dict[str, object]:
     errors: list[str] = []
     try:
@@ -129,17 +222,43 @@ def build_report(
         errors.append("rollback_control_invalid")
     if not isinstance(controls, dict) or controls.get("rf11_legal_location_only") is not True:
         errors.append("rf11_scope_control_invalid")
-    # The manifest pins the reviewed RF15 runtime baseline.  The preflight
-    # gate itself may be committed later, so require the pinned commit to be
-    # an ancestor of HEAD rather than requiring an impossible self-reference.
+    # The checked-in manifest pins the reviewed RF15 baseline. In a source
+    # checkout, prove that baseline is an ancestor of the exact candidate HEAD.
+    # An extracted archive has no .git directory, so promotion supplies that
+    # already-checked candidate commit; external evidence binds it exactly.
     baseline = str(manifest.get("git_commit") or "")
-    if not baseline or subprocess.run(
-        ["git", "merge-base", "--is-ancestor", baseline, "HEAD"],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        check=False,
-    ).returncode != 0:
-        errors.append("git_commit_mismatch")
+    release_identity_errors: list[str] = []
+    normalized_runtime_commit = str(runtime_git_commit or "").strip().casefold()
+    baseline_ancestor_verified = False
+    if runtime_git_commit is not None:
+        if _FULL_GIT_COMMIT_RE.fullmatch(normalized_runtime_commit) is None:
+            release_identity_errors.append("candidate_git_commit_invalid")
+    else:
+        head_result = subprocess.run(
+            ["git", "rev-parse", "--verify", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        normalized_runtime_commit = head_result.stdout.strip().casefold()
+        if (
+            head_result.returncode != 0
+            or _FULL_GIT_COMMIT_RE.fullmatch(normalized_runtime_commit) is None
+        ):
+            release_identity_errors.append("candidate_git_commit_invalid")
+        elif not baseline or subprocess.run(
+            ["git", "merge-base", "--is-ancestor", baseline, normalized_runtime_commit],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        ).returncode != 0:
+            release_identity_errors.append("git_commit_mismatch")
+        else:
+            baseline_ancestor_verified = True
+    release_identity_attested = (
+        _FULL_GIT_COMMIT_RE.fullmatch(normalized_runtime_commit) is not None
+        and not release_identity_errors
+    )
     subgates = {
         "execution_contract": execution_contract_report(
             fixture=Path(str(dict(manifest.get("fixture") or {}).get("path") or "")),
@@ -151,16 +270,47 @@ def build_report(
     for name, report in subgates.items():
         if not str(report.get("decision") or "").endswith("_pass"):
             errors.append(f"subgate_blocked:{name}")
+    semantic_errors = list(errors)
+    errors.extend(release_identity_errors)
     authorization = build_authorization_report(
         release_tuple_sha256=computed_release_tuple,
+        candidate_git_commit=normalized_runtime_commit,
         evidence_dir=evidence_dir,
     )
     canary_authorized = not errors and authorization["authorized"] is True
+    sealed_runtime_identity = {
+        "corpus_manifest_sha256": (
+            corpus.get("manifest_sha256") if isinstance(corpus, dict) else None
+        ),
+        "corpus_fingerprint": (
+            corpus.get("fingerprint") if isinstance(corpus, dict) else None
+        ),
+        "corpus_release_id": (
+            corpus.get("release_id") if isinstance(corpus, dict) else None
+        ),
+        "runtime_version": (
+            runtime.get("runtime_version") if isinstance(runtime, dict) else None
+        ),
+        "prompt_version": (
+            runtime.get("prompt_version") if isinstance(runtime, dict) else None
+        ),
+        "default_model_id": (
+            runtime.get("default_model_id") if isinstance(runtime, dict) else None
+        ),
+    }
     return {
         "decision": "rf15_release_preflight_pass" if not errors else "rf15_release_preflight_blocked",
         "errors": errors,
+        "semantic_errors": semantic_errors,
+        "release_identity_errors": release_identity_errors,
+        "release_identity_attested": release_identity_attested,
+        "candidate_git_commit": (
+            normalized_runtime_commit if release_identity_attested else None
+        ),
+        "baseline_ancestor_verified": baseline_ancestor_verified,
         "subgates": subgates,
         "release_tuple_sha256": computed_release_tuple or None,
+        "sealed_runtime_identity": sealed_runtime_identity,
         "canary_authorized": canary_authorized,
         "authorization": authorization,
         "blocking_external_evidence": list(authorization["blockers"]),
@@ -171,8 +321,13 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     parser.add_argument("--evidence-dir", type=Path, default=DEFAULT_EVIDENCE_DIR)
+    parser.add_argument("--release-git-commit")
     args = parser.parse_args()
-    report = build_report(args.manifest, evidence_dir=args.evidence_dir)
+    report = build_report(
+        args.manifest,
+        evidence_dir=args.evidence_dir,
+        runtime_git_commit=args.release_git_commit,
+    )
     print(json.dumps(report, ensure_ascii=False, sort_keys=True))
     return 0 if not report["errors"] else 1
 
