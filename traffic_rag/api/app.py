@@ -83,6 +83,7 @@ from traffic_rag.repositories.analytics import (
 from traffic_rag.repositories.chat_history import ChatHistoryRepository, ChatHistoryStore, FirstMessage
 from traffic_rag.repositories.demo_chat_history import DemoChatHistoryRepository
 from traffic_rag.repositories.clarification import ClarificationRecord, ClarificationRepository
+from traffic_rag.repositories.demo_clarification import DemoClarificationRepository
 from traffic_rag.runtime.conversation_memory import (
     COMPACTOR_VERSION,
     MemoryEligibilityReason,
@@ -840,7 +841,7 @@ class ProductionState:
         alert_transport: AlertTransport | None = None,
         user_auth: SupabaseJWTVerifier | None = None,
         chat_history: ChatHistoryStore | None = None,
-        clarification_repository: ClarificationRepository | None = None,
+        clarification_repository: ClarificationRepository | DemoClarificationRepository | None = None,
         memory_repository: ConversationMemoryRepository | None = None,
         analytics: AnalyticsRepository | None = None,
         content_cipher: ContentCipher | None = None,
@@ -1472,7 +1473,7 @@ def create_app(
     alert_transport: AlertTransport | None = None,
     user_auth: SupabaseJWTVerifier | None = None,
     chat_history: ChatHistoryStore | None = None,
-    clarification_repository: ClarificationRepository | None = None,
+    clarification_repository: ClarificationRepository | DemoClarificationRepository | None = None,
     memory_repository: ConversationMemoryRepository | None = None,
     analytics: AnalyticsRepository | None = None,
     content_cipher: ContentCipher | None = None,
@@ -1541,6 +1542,13 @@ def create_app(
             cipher=content_cipher,
             ttl_seconds=config.demo_history_ttl_seconds,
         )
+        if config.clarification_enabled and clarification_repository is None:
+            clarification_repository = DemoClarificationRepository(
+                path=config.demo_history_path,
+                cipher=content_cipher,
+                ttl_seconds=config.clarification_ttl_seconds,
+                max_rounds=config.clarification_max_rounds,
+            )
     if config.is_demo:
         demo_identity = demo_identity or DemoIpIdentityResolver(
             secret=demo_identity_secret
@@ -1599,6 +1607,11 @@ def create_app(
         if isinstance(state.chat_history, DemoChatHistoryRepository):
             state.chat_history.migrate()
             state.chat_history.purge_expired()
+        if isinstance(state.clarification_repository, DemoClarificationRepository):
+            state.clarification_repository.migrate()
+            await state.clarification_repository.expire_pending(
+                max_age_seconds=config.clarification_ttl_seconds
+            )
         await state.start_cleanup_loop()
         if state.runtime is None:
             state.runtime = create_runtime(config)
@@ -2476,10 +2489,18 @@ def create_app(
                                     "provider unavailable",
                                     retry_after=pending_breaker_retry,
                                 )
-                        missing_slots = _missing_slots_for_decision(
-                            catalog=state.clarification_catalog,
-                            intent=decision.intent,
-                            slots=decision.slots,
+                        rf15_ready = (
+                            decision.type == ClarificationDecisionType.READY
+                            and decision.intent == RF15_PENDING_INTENT
+                        )
+                        missing_slots = (
+                            ()
+                            if rf15_ready
+                            else _missing_slots_for_decision(
+                                catalog=state.clarification_catalog,
+                                intent=decision.intent,
+                                slots=decision.slots,
+                            )
                         )
                         updated = await state.clarification_repository.update_pending(
                             user_id=principal.user_id,
@@ -2498,7 +2519,7 @@ def create_app(
                             ),
                             collected_slots_key_version=state.content_cipher.key_version,
                             missing_slots=missing_slots,
-                            current_slot=decision.missing_slot,
+                            current_slot=None if rf15_ready else decision.missing_slot,
                             round_count=decision.round_count,
                         )
                         state.clarification_counters["clarification_answered"] += 1
@@ -2620,6 +2641,34 @@ def create_app(
                 raise
             except ValueError:
                 raise _safe_http_error(404, "conversation not found")
+            except StorageError as exc:
+                if config.is_demo and str(exc) == "conversation not found":
+                    raise _safe_http_error(404, "conversation not found")
+                state.store.transition_request(
+                    request_id=request_id,
+                    from_statuses=("accepted",),
+                    to_status="failed",
+                    result={
+                        "ok": False,
+                        "error": {"class": "history_unavailable"},
+                    },
+                    error_class="history_unavailable",
+                )
+                print(
+                    json.dumps(
+                        {
+                            "event": "history_begin_ask_failed",
+                            "request_id": request_id,
+                            "exception": type(exc).__name__,
+                            "supabase_status": getattr(exc, "status_code", None),
+                            "supabase_code": getattr(exc, "error_code", None),
+                            "supabase_detail": getattr(exc, "detail", None),
+                        },
+                        ensure_ascii=False,
+                    ),
+                    file=sys.stderr,
+                )
+                raise _safe_http_error(503, "history unavailable", retry_after=5)
             except Exception as exc:
                 state.store.transition_request(
                     request_id=request_id,

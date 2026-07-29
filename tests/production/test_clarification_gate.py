@@ -148,6 +148,37 @@ def test_rf15_pending_reply_produces_a_scoped_resume_contract() -> None:
     assert decision.slots["__rf15_resume_issue_id"] == "issue_2"
 
 
+def test_rf15_pending_reply_cancels_safely_after_max_unresolved_rounds() -> None:
+    catalog = load_intent_catalog()
+    pending = PendingClarification(
+        clarification_id=str(uuid.uuid4()),
+        intent=RF15_PENDING_INTENT,
+        current_slot="speed_excess_kmh",
+        round_count=3,
+        collected_slots=storage_slots(
+            original_message="toi lai xe may vuot toc do",
+            pending={
+                "case_id": "vehicle_motorcycle",
+                "issue_id": "issue_2",
+                "clarification_key": "rf15.speeding.speed_excess_kmh",
+                "missing_slots": ["speed_excess_kmh"],
+            },
+        ),
+    )
+
+    decision = evaluate_clarification(
+        catalog=catalog,
+        message="toi khong ro",
+        message_id=str(uuid.uuid4()),
+        pending=pending,
+        max_rounds=3,
+    )
+
+    assert decision.type == ClarificationDecisionType.CANCELLED
+    assert decision.reason_code == "rf15_pending_max_rounds"
+    assert decision.round_count == 3
+
+
 @pytest.mark.asyncio
 async def test_clarification_repository_create_pending_uses_service_rpc_payload() -> None:
     user_id, conversation_id, message_id, clarification_id = (uuid.uuid4() for _ in range(4))
@@ -372,4 +403,3 @@ def test_api_red_light_reply_keeps_original_question_in_resolved_query(tmp_path)
     assert "V\u01b0\u1ee3t \u0111\u00e8n \u0111\u1ecf" in app.state.test_provider.calls[0]["prompt"]
     assert "vehicle_type=motorcycle" in app.state.test_provider.calls[0]["prompt"]
     assert repo.completed == [clarification_id]
-

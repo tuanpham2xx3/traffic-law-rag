@@ -173,6 +173,33 @@ def test_store_rejects_illegal_and_terminal_state_transitions(tmp_path):
     )
     assert store.get_request_status(request_id)["status"] == "completed"
 
+    clarification_request_id, created = store.claim_request_for_active_session(
+        session_hash="session",
+        idempotency_hash="clarification-idem",
+        request_id="clarification-request",
+    )
+    assert created
+    assert store.transition_request(
+        request_id=clarification_request_id,
+        from_statuses=("accepted",),
+        to_status="processing",
+    )
+    assert store.transition_request(
+        request_id=clarification_request_id,
+        from_statuses=("processing",),
+        to_status="clarification_pending",
+        result={"ok": True, "status": "needs_clarification"},
+    )
+    pending = store.get_request_status(clarification_request_id)
+    assert pending is not None
+    assert pending["status"] == "clarification_pending"
+    assert pending["result"]["status"] == "needs_clarification"
+    assert not store.transition_request(
+        request_id=clarification_request_id,
+        from_statuses=("clarification_pending",),
+        to_status="completed",
+    )
+
 
 def test_provider_daily_budget_is_atomic_and_survives_restart(tmp_path):
     path = tmp_path / "runtime.sqlite3"

@@ -101,7 +101,17 @@ def evaluate_clarification(
     if pending is not None and action != "new_question":
         if pending.intent == RF15_PENDING_INTENT:
             collected, resume = resolve_rf15_reply(stored_slots=pending.collected_slots, message=message)
+            next_round = min(pending.round_count + 1, max_rounds)
             if resume is None:
+                if pending.round_count >= max_rounds:
+                    return ClarificationDecision(
+                        type=ClarificationDecisionType.CANCELLED,
+                        intent=RF15_PENDING_INTENT,
+                        slots=collected,
+                        catalog_version="rf15-mi-v2",
+                        round_count=max_rounds,
+                        reason_code="rf15_pending_max_rounds",
+                    )
                 return ClarificationDecision(
                     type=ClarificationDecisionType.NEEDS_CLARIFICATION,
                     intent=RF15_PENDING_INTENT,
@@ -109,7 +119,7 @@ def evaluate_clarification(
                     question="Bạn đã vượt quá tốc độ giới hạn bao nhiêu km/h?",
                     slots=collected,
                     catalog_version="rf15-mi-v2",
-                    round_count=pending.round_count + 1,
+                    round_count=next_round,
                     reason_code="rf15_pending_slot_unresolved",
                 )
             return ClarificationDecision(
@@ -122,7 +132,7 @@ def evaluate_clarification(
                     "__rf15_resume_issue_id": str(resume["issue_id"]),
                 },
                 catalog_version="rf15-mi-v2",
-                round_count=pending.round_count + 1,
+                round_count=next_round,
                 reason_code="rf15_pending_leaf_ready",
             )
         if _looks_like_new_question(normalized):
