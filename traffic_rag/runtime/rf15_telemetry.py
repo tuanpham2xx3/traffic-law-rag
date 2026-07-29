@@ -585,9 +585,9 @@ def _validate_observation_invariants(row: _SafeObservation) -> None:
     ):
         raise ValueError("candidate control response requires fallback or rollback")
     if row.shadow_compared and not (
-        row.assignment == "shadow" and row.candidate_executed and row.control_served
+        row.assignment == "shadow" and row.control_served
     ):
-        raise ValueError("shadow comparison requires candidate execution and control response")
+        raise ValueError("shadow comparison requires a shadow control response")
     if (row.candidate_fallback or row.candidate_rollback) and row.assignment != "candidate":
         raise ValueError("candidate fallback and rollback require candidate assignment")
     if row.provider_error_count > row.provider_call_count:

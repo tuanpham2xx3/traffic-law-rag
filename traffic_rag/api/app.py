@@ -117,7 +117,14 @@ from traffic_rag.repositories.conversation_memory import (
     ConversationMemoryWrite,
     MemoryRebuildJob,
 )
+from traffic_rag.repositories.rf15_telemetry import RF15TelemetryRepository
 from traffic_rag.runtime.source_verification import VERIFIER_VERSION
+from traffic_rag.runtime.rf15_telemetry_integration import (
+    RELEASE_FINGERPRINT_SEMANTICS,
+    RF15TelemetrySetupError,
+    build_rf15_observation,
+    build_rf15_release_fingerprints,
+)
 from traffic_rag.security import ContentCipher
 from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore, StorageError
 from traffic_rag.monitoring import (
@@ -1097,6 +1104,7 @@ class ProductionState:
         clarification_catalog: IntentCatalog | None = None,
         commercial_catalog: CommercialCatalog | None = None,
         intake_agent: IntakeAgent | None = None,
+        rf15_telemetry: RF15TelemetryRepository | None = None,
     ) -> None:
         self.config = config
         self.store = store
@@ -1115,6 +1123,9 @@ class ProductionState:
         self.clarification_catalog = clarification_catalog
         self.commercial_catalog = commercial_catalog or load_commercial_catalog(config.commercial_catalog_path)
         self.intake_agent = intake_agent
+        self.rf15_telemetry = rf15_telemetry
+        self.rf15_telemetry_status = "pending"
+        self.rf15_telemetry_reason = ""
         self.citation_resolver = CitationResolver(
             config.corpus_dir,
             supported_versions=config.supported_corpus_schema_versions,
@@ -1174,6 +1185,100 @@ class ProductionState:
         }
         self.provider_budget_at_attempt = False
 
+    def initialize_rf15_telemetry(self) -> None:
+        """Bind and migrate aggregate telemetry after the runtime is warm."""
+
+        if self.runtime is None:
+            self._mark_rf15_telemetry_degraded(
+                stage="initialize",
+                reason="runtime_unavailable",
+            )
+            return
+        try:
+            fingerprints = build_rf15_release_fingerprints(
+                config=self.config,
+                runtime=self.runtime,
+            )
+            repository = self.rf15_telemetry
+            if repository is None:
+                repository = RF15TelemetryRepository(
+                    path=self.config.sqlite_path.parent
+                    / "rf15-telemetry.sqlite3",
+                    fingerprints=fingerprints,
+                )
+            elif repository.fingerprints != fingerprints:
+                raise RF15TelemetrySetupError(
+                    "telemetry_repository_fingerprint_mismatch"
+                )
+            repository.migrate()
+            repository.purge_expired()
+        except RF15TelemetrySetupError as exc:
+            self.rf15_telemetry = None
+            self._mark_rf15_telemetry_degraded(
+                stage="initialize",
+                reason=exc.code,
+            )
+            return
+        except Exception:
+            self.rf15_telemetry = None
+            self._mark_rf15_telemetry_degraded(
+                stage="initialize",
+                reason="telemetry_storage_unavailable",
+            )
+            return
+        self.rf15_telemetry = repository
+        self.rf15_telemetry_status = "ready"
+        self.rf15_telemetry_reason = ""
+
+    def record_rf15_telemetry(
+        self,
+        *,
+        decision: object,
+        result: object,
+        latency_ms: float,
+    ) -> None:
+        """Persist exactly one scalar observation for one RF15 runtime result."""
+
+        repository = self.rf15_telemetry
+        if (
+            repository is None
+            or not isinstance(decision, RF15DecisionContext)
+            or not isinstance(result, dict)
+        ):
+            return
+        try:
+            observation = build_rf15_observation(
+                decision=decision,
+                result=result,
+                fingerprints=repository.fingerprints,
+                latency_ms=latency_ms,
+                observed_at_ms=int(time.time() * 1000),
+            )
+            repository.record(observation)
+        except Exception:
+            self._mark_rf15_telemetry_degraded(
+                stage="record",
+                reason="observation_rejected",
+            )
+
+    def _mark_rf15_telemetry_degraded(
+        self,
+        *,
+        stage: str,
+        reason: str,
+    ) -> None:
+        self.rf15_telemetry_status = "degraded"
+        self.rf15_telemetry_reason = reason
+        with suppress(Exception):
+            self.store.record_safe_audit(
+                event_code="product_reporting_degraded",
+                details={
+                    "kind": "rf15_telemetry",
+                    "stage": stage,
+                    "reason": reason,
+                },
+            )
+
     def configure_provider_budget_gate(self) -> None:
         gemini = getattr(self.runtime, "gemini", None)
         if gemini is None or not hasattr(gemini, "provider_call_gate"):
@@ -1222,6 +1327,24 @@ class ProductionState:
             audit_ttl_seconds=self.config.audit_ttl_seconds,
             cache_ttl_seconds=self.config.cache_ttl_seconds,
         )
+        if (
+            self.rf15_telemetry is not None
+            and self.rf15_telemetry_status == "ready"
+        ):
+            try:
+                telemetry_deleted = self.rf15_telemetry.purge_expired()
+            except Exception:
+                self._mark_rf15_telemetry_degraded(
+                    stage="cleanup",
+                    reason="telemetry_storage_unavailable",
+                )
+            else:
+                deleted.update(
+                    {
+                        f"rf15_telemetry_{name}": count
+                        for name, count in telemetry_deleted.items()
+                    }
+                )
         self.store.checkpoint_wal()
         self.store.record_safe_audit(
             event_code="cleanup_completed",
@@ -1502,6 +1625,7 @@ class ProductionState:
                             from_statuses=("processing",),
                             stage="generating",
                         )
+                        runtime_started = time.perf_counter()
                         call_task = asyncio.create_task(
                             asyncio.to_thread(
                                 self.runtime.answer,
@@ -1537,6 +1661,14 @@ class ProductionState:
                         result = _attach_rf15_rollout_metadata(
                             result,
                             item.payload.get("rf15_decision"),
+                        )
+                        self.record_rf15_telemetry(
+                            decision=item.payload.get("rf15_decision"),
+                            result=result,
+                            latency_ms=(
+                                time.perf_counter() - runtime_started
+                            )
+                            * 1000.0,
                         )
                         with suppress(Exception):
                             record_live_canary_router_access(self.config, result)
@@ -1738,6 +1870,7 @@ def create_app(
     intake_agent: IntakeAgent | None = None,
     demo_identity: DemoIpIdentityResolver | None = None,
     demo_identity_secret: str | None = None,
+    rf15_telemetry: RF15TelemetryRepository | None = None,
 ) -> FastAPI:
     config = (config or load_production_config()).validate()
     store = store or SQLiteStore(config.sqlite_path)
@@ -1855,6 +1988,7 @@ def create_app(
         clarification_catalog=clarification_catalog,
         commercial_catalog=commercial_catalog,
         intake_agent=intake_agent,
+        rf15_telemetry=rf15_telemetry,
     )
 
     @asynccontextmanager
@@ -1873,6 +2007,7 @@ def create_app(
             state.runtime = create_runtime(config)
         if not state.runtime.ready:
             state.runtime.warm()
+        state.initialize_rf15_telemetry()
         state.configure_provider_budget_gate()
         await state.start_workers()
         await state.start_api_usage_alert_loop()
@@ -4076,6 +4211,44 @@ def create_app(
             "models": usage,
         }
 
+    @app.get("/ops/rf15-telemetry")
+    async def ops_rf15_telemetry(
+        response: Response,
+        window_seconds: int = 3_600,
+        principal: AccessPrincipal = Depends(require_ops_principal),
+    ):
+        repository = state.rf15_telemetry
+        if repository is None:
+            raise _safe_http_error(503, "RF15 telemetry unavailable")
+        if not 60 <= window_seconds <= 30 * 24 * 60 * 60:
+            raise _safe_http_error(400, "invalid telemetry window")
+        window_end_ms = int(time.time() * 1000) + 1
+        window_start_ms = max(
+            0,
+            window_end_ms - (window_seconds * 1000),
+        )
+        try:
+            snapshot = repository.snapshot(
+                window_start_ms=window_start_ms,
+                window_end_ms=window_end_ms,
+            )
+        except Exception:
+            state._mark_rf15_telemetry_degraded(
+                stage="snapshot",
+                reason="telemetry_storage_unavailable",
+            )
+            raise _safe_http_error(503, "RF15 telemetry unavailable")
+        response.headers["Cache-Control"] = "no-store"
+        return {
+            "ok": True,
+            "principal": {"role": principal.role},
+            "status": state.rf15_telemetry_status,
+            "release_fingerprint_semantics": (
+                RELEASE_FINGERPRINT_SEMANTICS
+            ),
+            "snapshot": snapshot,
+        }
+
     @app.get("/ops/commercial/entitlements/{user_id}")
     async def ops_commercial_entitlements(
         user_id: str,
@@ -4283,6 +4456,7 @@ def create_fastapi_app(
     demo_identity: DemoIpIdentityResolver | None = None,
     demo_identity_secret: str | None = None,
     content_cipher: ContentCipher | None = None,
+    rf15_telemetry: RF15TelemetryRepository | None = None,
 ) -> FastAPI:
     """Compatibility alias for :func:`create_app`.
 
@@ -4302,4 +4476,5 @@ def create_fastapi_app(
         demo_identity=demo_identity,
         demo_identity_secret=demo_identity_secret,
         content_cipher=content_cipher,
+        rf15_telemetry=rf15_telemetry,
     )
