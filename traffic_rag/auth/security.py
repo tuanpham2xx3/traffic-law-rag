@@ -6,13 +6,11 @@ import base64
 import asyncio
 import hashlib
 import hmac
-import ipaddress
 import json
 import secrets
 import time
 import uuid
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from typing import Any, Callable
 
 import httpx
@@ -23,10 +21,6 @@ from traffic_rag.config import ProductionConfig
 
 class AuthError(PermissionError):
     pass
-
-
-class AuthUnavailable(AuthError):
-    """Raised when an authentication provider cannot make a decision."""
 
 
 def hash_token(value: str) -> str:
@@ -107,137 +101,6 @@ def route_zone_for_host(config: ProductionConfig, host_header: str) -> str:
 def require_exact_origin(config: ProductionConfig, origin: str | None) -> None:
     if origin != config.allowed_origin:
         raise AuthError("invalid origin")
-
-
-class TurnstileVerifier:
-    SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
-
-    def __init__(
-        self,
-        *,
-        secret: str | None = None,
-        test_mode: bool = False,
-        transport: httpx.AsyncBaseTransport | None = None,
-        connect_timeout_seconds: float = 2.0,
-        total_timeout_seconds: float = 5.0,
-        max_age_seconds: int = 300,
-        clock_skew_seconds: int = 30,
-        now: Callable[[], float] = time.time,
-    ) -> None:
-        self.secret = secret or ""
-        self.test_mode = test_mode
-        self.transport = transport
-        self.total_timeout_seconds = total_timeout_seconds
-        self.timeout = httpx.Timeout(
-            total_timeout_seconds,
-            connect=min(connect_timeout_seconds, total_timeout_seconds),
-        )
-        self.max_age_seconds = max_age_seconds
-        self.clock_skew_seconds = clock_skew_seconds
-        self.now = now
-
-    async def verify(
-        self,
-        *,
-        token: str,
-        expected_action: str,
-        expected_hostname: str,
-        remote_ip: str | None = None,
-    ) -> None:
-        if self.test_mode:
-            if token != "test-pass":
-                raise AuthError("turnstile rejected")
-            return
-        if not self.secret:
-            raise AuthUnavailable("turnstile unavailable")
-        if not token or len(token) > 2048:
-            raise AuthError("turnstile rejected")
-
-        form = {
-            "secret": self.secret,
-            "response": token,
-            "idempotency_key": str(uuid.uuid4()),
-        }
-        if remote_ip:
-            form["remoteip"] = remote_ip
-
-        try:
-            async with asyncio.timeout(self.total_timeout_seconds):
-                await self._verify_live(
-                    form=form,
-                    expected_action=expected_action,
-                    expected_hostname=expected_hostname,
-                )
-        except TimeoutError as exc:
-            raise AuthUnavailable("turnstile unavailable") from exc
-
-    async def _verify_live(
-        self,
-        *,
-        form: dict[str, str],
-        expected_action: str,
-        expected_hostname: str,
-    ) -> None:
-        for attempt in range(2):
-            try:
-                async with httpx.AsyncClient(
-                    transport=self.transport,
-                    timeout=self.timeout,
-                    follow_redirects=False,
-                ) as client:
-                    response = await client.post(self.SITEVERIFY_URL, data=form)
-                if response.status_code == 429 or response.status_code >= 500:
-                    raise AuthUnavailable("turnstile unavailable")
-                if response.status_code >= 400:
-                    raise AuthError("turnstile rejected")
-                payload = response.json()
-            except AuthError as exc:
-                if isinstance(exc, AuthUnavailable) and attempt == 0:
-                    continue
-                raise
-            except (httpx.HTTPError, ValueError, json.JSONDecodeError) as exc:
-                if attempt == 0:
-                    continue
-                raise AuthUnavailable("turnstile unavailable") from exc
-
-            if not isinstance(payload, dict) or payload.get("success") is not True:
-                codes = payload.get("error-codes") if isinstance(payload, dict) else None
-                unavailable_codes = {"missing-input-secret", "invalid-input-secret", "internal-error"}
-                if isinstance(codes, list) and unavailable_codes.intersection(str(code) for code in codes):
-                    if attempt == 0:
-                        continue
-                    raise AuthUnavailable("turnstile unavailable")
-                raise AuthError("turnstile rejected")
-            if payload.get("action") != expected_action or payload.get("hostname") != expected_hostname:
-                raise AuthError("turnstile rejected")
-            self._validate_challenge_time(payload.get("challenge_ts"))
-            return
-
-        raise AuthUnavailable("turnstile unavailable")
-
-    def _validate_challenge_time(self, value: Any) -> None:
-        if not isinstance(value, str):
-            raise AuthError("turnstile rejected")
-        try:
-            challenge_at = datetime.fromisoformat(value.replace("Z", "+00:00"))
-            if challenge_at.tzinfo is None:
-                raise ValueError
-            timestamp = challenge_at.astimezone(timezone.utc).timestamp()
-        except (TypeError, ValueError, OverflowError) as exc:
-            raise AuthError("turnstile rejected") from exc
-        age = self.now() - timestamp
-        if age > self.max_age_seconds + self.clock_skew_seconds or age < -self.clock_skew_seconds:
-            raise AuthError("turnstile rejected")
-
-
-def trusted_cloudflare_client_ip(*, peer_host: str | None, header_value: str | None) -> str | None:
-    """Accept Cloudflare's client IP only across the loopback tunnel boundary."""
-    try:
-        if not peer_host or not ipaddress.ip_address(peer_host).is_loopback or not header_value:
-            return None
-        return str(ipaddress.ip_address(header_value.strip()))
-    except ValueError:
-        return None
 
 
 @dataclass(frozen=True)

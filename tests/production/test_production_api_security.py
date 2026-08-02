@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 
 from traffic_rag.runtime.gemini import GeminiRuntime, MockGeminiProvider, config_from_env
 from traffic_rag.api.app import create_app
-from traffic_rag.auth.security import AccessVerifier, TurnstileVerifier, make_test_access_assertion
+from traffic_rag.auth.security import AccessVerifier, make_test_access_assertion
 from traffic_rag.config import API_HOST, OPS_HOST, PUBLIC_HOST, ProductionConfig
 from traffic_rag.runtime import ProductionRuntime
 from traffic_rag.storage.sqlite import SQLiteStore
@@ -34,7 +34,6 @@ def _client(tmp_path: Path) -> TestClient:
         config=config,
         store=SQLiteStore(config.sqlite_path),
         runtime=runtime,
-        turnstile=TurnstileVerifier(test_mode=True),
         access=AccessVerifier(
             owner_email="owner@example.com",
             audience="aud",
@@ -57,7 +56,7 @@ def test_session_csrf_and_idempotent_chat_admission(tmp_path: Path) -> None:
         session_response = client.post(
             "/v1/session",
             headers={"host": API_HOST, "origin": f"https://{PUBLIC_HOST}"},
-            json={"turnstile_token": "test-pass", "action": "chat_session"},
+            json={"action": "chat_session"},
         )
         assert session_response.status_code == 200
         csrf = session_response.json()["csrf_token"]

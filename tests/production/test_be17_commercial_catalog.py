@@ -10,7 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from traffic_rag.api import create_app
-from traffic_rag.auth.security import SupabaseJWTVerifier, TurnstileVerifier
+from traffic_rag.auth.security import SupabaseJWTVerifier
 from traffic_rag.commercial import CommercialCatalogError, load_commercial_catalog
 from traffic_rag.config import API_HOST, PUBLIC_HOST, ProductionConfig
 from traffic_rag.queue.service import AdmissionQueue, QueuedRequest
@@ -139,7 +139,6 @@ def _client(tmp_path: Path, catalog_path: Path) -> TestClient:
         config=config,
         runtime=ReadyRuntime(),
         session_secret="x" * 40,
-        turnstile=TurnstileVerifier(test_mode=True),
         user_auth=SupabaseJWTVerifier(
             issuer="https://example.supabase.co/auth/v1",
             audience="authenticated",

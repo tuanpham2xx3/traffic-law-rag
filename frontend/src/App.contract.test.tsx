@@ -189,7 +189,7 @@ describe('App backend contract boundaries', () => {
     expect(googleButton.hasAttribute('disabled')).toBe(true)
 
     await user.click(googleButton)
-    expect(screen.getByText(/Xác minh Cloudflare Turnstile/)).toBeTruthy()
+    expect(screen.getByText(/Phiên bảo mật chưa sẵn sàng/)).toBeTruthy()
   })
 
   it('omits local thread IDs on the first ask, then uses the server conversation ID for follow-up asks', async () => {

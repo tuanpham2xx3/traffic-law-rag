@@ -23,7 +23,6 @@ const MOCK_API =
   EXPLICIT_MOCK_API ||
   (import.meta.env.MODE !== 'production' && import.meta.env.VITE_TRAFFIC_RAG_MOCK !== 'false' && !API_BASE)
 const PUBLIC_HOST = import.meta.env.VITE_TRAFFIC_RAG_PUBLIC_HOST ?? 'hoidapgiaothong.pqt69.site'
-const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
 
 const EVENT_TYPES: RequestStage[] = [
   'accepted',
@@ -396,7 +395,7 @@ export async function getApiUsage(): Promise<ApiUsageStatus[]> {
   return Array.isArray(payload.models) ? payload.models : []
 }
 
-export async function createSession(turnstileToken?: string): Promise<SessionState> {
+export async function createSession(): Promise<SessionState> {
   if (MOCK_API) {
     return {
       status: 'ready',
@@ -413,26 +412,12 @@ export async function createSession(turnstileToken?: string): Promise<SessionSta
     }
   }
 
-  if (!TURNSTILE_SITE_KEY) {
-    return {
-      status: 'missing',
-      message: 'Chưa cấu hình khóa Cloudflare Turnstile cho phiên bảo mật.',
-    }
-  }
-
-  if (!turnstileToken) {
-    return {
-      status: 'missing',
-      message: 'Cần xác minh Cloudflare Turnstile trước khi tạo phiên bảo mật.',
-    }
-  }
-
   try {
     const response = await fetch(`${API_BASE}/v1/session`, {
       method: 'POST',
       credentials: 'include',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ turnstile_token: turnstileToken, action: 'chat_session' }),
+      body: JSON.stringify({ action: 'chat_session' }),
     })
     if (!response.ok) {
       return { status: 'error', message: `Không tạo được phiên bảo mật (${response.status}).` }

@@ -110,13 +110,9 @@ class ProductionConfig:
     session_cookie_name: str = "__Host-traffic_rag_session"
     session_lifetime_seconds: int = 1800
     session_signing_secret_env: str = "TRAFFIC_RAG_SESSION_SECRET"
-    turnstile_secret_env: str = "TRAFFIC_RAG_TURNSTILE_SECRET"
     access_audience_env: str = "TRAFFIC_RAG_CF_ACCESS_AUDIENCE"
     access_issuer_env: str = "TRAFFIC_RAG_CF_ACCESS_ISSUER"
     access_owner_email_env: str = "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL"
-    turnstile_verify_timeout_seconds: int = 5
-    turnstile_connect_timeout_seconds: int = 2
-    turnstile_max_age_seconds: int = 300
     access_jwks_url: str = ""
     access_jwks_ttl_seconds: int = 300
     auth_clock_skew_seconds: int = 30
@@ -359,7 +355,6 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
     if production_env:
         for required in (
             "TRAFFIC_RAG_SESSION_SECRET",
-            "TRAFFIC_RAG_TURNSTILE_SECRET",
             "TRAFFIC_RAG_CF_ACCESS_ISSUER",
             "TRAFFIC_RAG_CF_ACCESS_AUDIENCE",
             "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL",
@@ -473,27 +468,6 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         ),
         docs_enabled=_bool("TRAFFIC_RAG_DOCS_ENABLED", values.get("TRAFFIC_RAG_DOCS_ENABLED"), default=False),
         dry_run_auth=not production_env,
-        turnstile_verify_timeout_seconds=_int_between(
-            "TRAFFIC_RAG_TURNSTILE_VERIFY_TIMEOUT_SECONDS",
-            values.get("TRAFFIC_RAG_TURNSTILE_VERIFY_TIMEOUT_SECONDS"),
-            default=5,
-            minimum=1,
-            maximum=15,
-        ),
-        turnstile_connect_timeout_seconds=_int_between(
-            "TRAFFIC_RAG_TURNSTILE_CONNECT_TIMEOUT_SECONDS",
-            values.get("TRAFFIC_RAG_TURNSTILE_CONNECT_TIMEOUT_SECONDS"),
-            default=2,
-            minimum=1,
-            maximum=10,
-        ),
-        turnstile_max_age_seconds=_int_between(
-            "TRAFFIC_RAG_TURNSTILE_MAX_AGE_SECONDS",
-            values.get("TRAFFIC_RAG_TURNSTILE_MAX_AGE_SECONDS"),
-            default=300,
-            minimum=60,
-            maximum=300,
-        ),
         access_jwks_url=values.get("TRAFFIC_RAG_CF_ACCESS_JWKS_URL", ""),
         access_jwks_ttl_seconds=_int_between(
             "TRAFFIC_RAG_CF_ACCESS_JWKS_TTL_SECONDS",

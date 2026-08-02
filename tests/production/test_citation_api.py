@@ -3,7 +3,6 @@ import json
 from fastapi.testclient import TestClient
 
 from traffic_rag.api import create_fastapi_app
-from traffic_rag.auth.security import TurnstileVerifier
 from traffic_rag.config import API_HOST, ProductionConfig
 from traffic_rag.corpus_release import build_manifest, write_manifest
 
@@ -71,7 +70,6 @@ def _client(corpus, tmp_path):
         config,
         runtime=_ReadyRuntime(),
         session_secret="test-session-secret-must-be-at-least-32-chars",
-        turnstile=TurnstileVerifier(test_mode=True),
     )
     return TestClient(app, base_url=f"https://{API_HOST}")
 

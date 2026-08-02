@@ -55,9 +55,6 @@ VITE_TRAFFIC_RAG_OPS_BASE=https://opshoidapgiaothong.pqt69.site
 VITE_TRAFFIC_RAG_MOCK=false
 VITE_DEV_AUTH_BYPASS=false
 
-# Public Turnstile site key only. Never put the backend secret here.
-VITE_TURNSTILE_SITE_KEY=0x4AAAAAADtvrwEsrWjHkbLx
-
 # Browser-safe Supabase values only.
 VITE_SUPABASE_URL=https://hypusejxouztyipzscvo.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=<supabase-publishable-key>
@@ -79,7 +76,6 @@ public env, browser bundles, screenshots, or issue comments:
 ```text
 GEMINI_API_KEYS
 TRAFFIC_RAG_SESSION_SECRET
-TRAFFIC_RAG_TURNSTILE_SECRET
 TRAFFIC_RAG_CF_ACCESS_*
 TELEGRAM_BOT_TOKEN
 TELEGRAM_ALERT_CHAT_ID
@@ -98,8 +94,8 @@ SSE/polling, feedback, citation, and commercial endpoints through the API base.
 
 Backend local runtime now has the real Gemini key pool loaded from
 `config/gemini.keys.env` into the WSL secret env. The key pool is not a frontend
-setting. The backend Turnstile secret is also loaded in the WSL secret env; FE
-uses only the public `VITE_TURNSTILE_SITE_KEY`.
+setting. The backend creates sessions after exact-origin validation and returns
+signed-session plus CSRF state; no browser challenge key is required.
 
 Supabase history is enabled in the backend runtime. Schema verification passed
 with `tools/ops/be_live_migration_verify.sql`, and unauthenticated
@@ -108,7 +104,7 @@ with `tools/ops/be_live_migration_verify.sql`, and unauthenticated
 
 Still needed before full browser/business-flow pass:
 
-- Run a browser Turnstile/session smoke from
+- Run a browser session smoke from
   `https://hoidapgiaothong.pqt69.site`.
 - Configure Supabase OAuth redirect URLs for the production frontend origin if
   authenticated history is tested:
@@ -144,8 +140,7 @@ Expected:
 - app badge/status shows the configured API host, not `Local mock`;
 - page is opened from `https://hoidapgiaothong.pqt69.site`, not direct
   localhost, when testing session/ask;
-- no Gemini, Turnstile secret, Supabase service-role, or DB URL appears in
+- no Gemini, Supabase service-role, or DB URL appears in
   browser devtools;
-- session creation requires a valid Turnstile token once real Turnstile is
-  enabled;
+- session creation returns signed-session and CSRF state after origin checks;
 - ask flow uses API credentials/cookies/CSRF, not direct provider keys.

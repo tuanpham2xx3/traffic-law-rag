@@ -256,7 +256,6 @@ describe('session and ask API', () => {
   it('creates a mock session without secrets in local mode', async () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', '')
     vi.stubEnv('VITE_TRAFFIC_RAG_MOCK', '')
-    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', '')
 
     const { createSession: createMockSession } = await import('./api')
     await expect(createMockSession()).resolves.toMatchObject({
@@ -269,37 +268,12 @@ describe('session and ask API', () => {
   it('lets explicit mock mode override a configured API base for local smoke tests', async () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
     vi.stubEnv('VITE_TRAFFIC_RAG_MOCK', 'true')
-    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', '')
 
     const { createSession: createMockSession } = await import('./api')
     await expect(createMockSession()).resolves.toMatchObject({
       status: 'ready',
       csrfToken: 'mock-csrf',
       mock: true,
-    })
-  })
-
-  it('requires Turnstile configuration in real API mode', async () => {
-    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
-    vi.stubEnv('VITE_TRAFFIC_RAG_MOCK', 'false')
-    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', '')
-
-    const { createSession: createRealSession } = await import('./api')
-    await expect(createRealSession()).resolves.toMatchObject({
-      status: 'missing',
-      message: expect.stringContaining('Cloudflare Turnstile'),
-    })
-  })
-
-  it('requires a Turnstile token before creating a real session', async () => {
-    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
-    vi.stubEnv('VITE_TRAFFIC_RAG_MOCK', 'false')
-    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'site-key')
-
-    const { createSession: createRealSession } = await import('./api')
-    await expect(createRealSession()).resolves.toMatchObject({
-      status: 'missing',
-      message: expect.stringContaining('Turnstile'),
     })
   })
 

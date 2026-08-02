@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from traffic_rag.auth.security import AccessVerifier, AuthError, TurnstileVerifier
+from traffic_rag.auth.security import AccessVerifier, AuthError
 from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
 from traffic_rag.api import create_fastapi_app
 from traffic_rag.config import API_HOST, OPS_HOST, PUBLIC_HOST, ProductionConfig
@@ -32,7 +32,6 @@ def _client(tmp_path):
         runtime=runtime,
         migrate=True,
         session_secret="test-session-secret-must-be-at-least-32-chars",
-        turnstile=TurnstileVerifier(test_mode=True),
     )
     return TestClient(app, base_url=f"https://{API_HOST}")
 
@@ -45,7 +44,7 @@ def test_api_health_and_session_chat_flow(tmp_path):
         session = client.post(
             "/v1/session",
             headers={"host": API_HOST, "origin": f"https://{PUBLIC_HOST}"},
-            json={"turnstile_token": "test-pass", "action": "chat_session"},
+            json={"action": "chat_session"},
         )
         assert session.status_code == 200
         csrf = session.json()["csrf_token"]
@@ -88,7 +87,6 @@ def test_factory_has_unique_routes_and_disables_legacy_chat_in_production(tmp_pa
         config,
         runtime=None,
         session_secret="test-session-secret-must-be-at-least-32-chars",
-        turnstile=TurnstileVerifier(secret="turnstile-test-secret"),
         access=AccessVerifier(owner_email="owner@example.com"),
     )
     route_pairs = [
@@ -111,7 +109,7 @@ def test_factory_rejects_missing_session_secret(tmp_path):
     )
 
     with pytest.raises(AuthError, match="session signing secret"):
-        create_fastapi_app(config, turnstile=TurnstileVerifier(secret="turnstile-test-secret"))
+        create_fastapi_app(config)
 
 
 def test_factory_rejects_test_auth_adapters_in_production(tmp_path):
@@ -121,17 +119,10 @@ def test_factory_rejects_test_auth_adapters_in_production(tmp_path):
         access_jwks_url="https://team.cloudflareaccess.com/cdn-cgi/access/certs",
     )
 
-    with pytest.raises(AuthError, match="test Turnstile"):
-        create_fastapi_app(
-            config,
-            session_secret="test-session-secret-must-be-at-least-32-chars",
-            turnstile=TurnstileVerifier(test_mode=True),
-        )
     with pytest.raises(AuthError, match="test Access"):
         create_fastapi_app(
             config,
             session_secret="test-session-secret-must-be-at-least-32-chars",
-            turnstile=TurnstileVerifier(secret="turnstile-test-secret"),
             access=AccessVerifier(
                 owner_email="owner@example.com",
                 audience="aud",

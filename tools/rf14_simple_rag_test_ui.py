@@ -32,7 +32,7 @@ class H(BaseHTTPRequestHandler):
    return self.send_json({'message':'Saved and restarted. You can chat now.'})
   q=f.get('q',[''])[0].strip()
   try:
-   s=httpx.Client(); h={'Host':API_HOST,'Origin':ORIGIN}; created=s.post(API+'/v1/session',headers=h,json={'turnstile_token':'test-pass','action':'chat_session'},timeout=10); created.raise_for_status(); csrf=created.json().get('csrf_token'); cookie=s.cookies.get('__Host-traffic_rag_session');
+   s=httpx.Client(); h={'Host':API_HOST,'Origin':ORIGIN}; created=s.post(API+'/v1/session',headers=h,json={'action':'chat_session'},timeout=10); created.raise_for_status(); csrf=created.json().get('csrf_token'); cookie=s.cookies.get('__Host-traffic_rag_session');
    if not csrf or not cookie: raise RuntimeError('sandbox_session_missing')
    a=s.post(API+'/v1/ask',headers={**h,'X-CSRF-Token':csrf,'Cookie':'__Host-traffic_rag_session='+cookie},json={'message':q,'idempotency_key':'manual-ui-'+str(time.time_ns())},timeout=20); a.raise_for_status(); rid=a.json().get('request_id')
    if not rid: raise RuntimeError('ask_request_not_accepted')

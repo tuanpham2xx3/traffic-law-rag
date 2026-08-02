@@ -10,7 +10,6 @@ def _production_env(**overrides):
         "TRAFFIC_RAG_API_HOSTS": "apihoidapgiaothong.pqt69.site",
         "TRAFFIC_RAG_OPS_HOSTS": "opshoidapgiaothong.pqt69.site",
         "TRAFFIC_RAG_SESSION_SECRET": "x" * 40,
-        "TRAFFIC_RAG_TURNSTILE_SECRET": "turnstile-secret",
         "TRAFFIC_RAG_CF_ACCESS_ISSUER": "https://team.cloudflareaccess.com",
         "TRAFFIC_RAG_CF_ACCESS_AUDIENCE": "audience",
         "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL": "owner@example.test",
@@ -31,9 +30,9 @@ def test_local_config_defaults_to_approved_router_and_rollback():
 
 def test_production_config_requires_secret_and_access_settings():
     env = _production_env()
-    env.pop("TRAFFIC_RAG_TURNSTILE_SECRET")
+    env.pop("TRAFFIC_RAG_SESSION_SECRET")
 
-    with pytest.raises(ConfigError, match="TRAFFIC_RAG_TURNSTILE_SECRET"):
+    with pytest.raises(ConfigError, match="TRAFFIC_RAG_SESSION_SECRET"):
         ProductionConfig.from_env(env)
 
 

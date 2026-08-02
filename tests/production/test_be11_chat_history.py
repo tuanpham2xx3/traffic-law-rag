@@ -9,7 +9,7 @@ import jwt
 from fastapi.testclient import TestClient
 
 from traffic_rag.api.app import create_app
-from traffic_rag.auth.security import AccessVerifier, SupabaseJWTVerifier, TurnstileVerifier
+from traffic_rag.auth.security import AccessVerifier, SupabaseJWTVerifier
 from traffic_rag.config import API_HOST, ProductionConfig
 from traffic_rag.repositories.chat_history import FirstMessage
 from traffic_rag.runtime import ProductionRuntime
@@ -289,7 +289,6 @@ def build_app(
         config=config,
         store=SQLiteStore(config.sqlite_path),
         runtime=runtime,
-        turnstile=TurnstileVerifier(test_mode=True),
         access=AccessVerifier(
             owner_email="owner@example.com",
             audience="aud",
@@ -317,7 +316,7 @@ def create_session(client: TestClient) -> str:
     response = client.post(
         "/v1/session",
         headers={"origin": "https://hoidapgiaothong.pqt69.site"},
-        json={"turnstile_token": "test-pass", "action": "chat_session"},
+        json={"action": "chat_session"},
     )
     assert response.status_code == 200
     return response.json()["csrf_token"]
@@ -368,7 +367,7 @@ def test_cross_device_history_and_cross_user_denial(tmp_path: Path) -> None:
     assert denied.status_code == 404
 
 
-def test_authenticated_user_can_delete_history_without_turnstile_session(tmp_path: Path) -> None:
+def test_authenticated_user_can_delete_history_without_challenge_session(tmp_path: Path) -> None:
     history = FakeHistory()
     app = build_app(tmp_path, history)
     with TestClient(app, base_url=f"https://{API_HOST}") as first:
@@ -430,7 +429,7 @@ def test_history_mode_rejects_client_supplied_context(tmp_path: Path) -> None:
     assert response.json()["detail"] == "client context disabled"
 
 
-def test_authenticated_ask_does_not_require_turnstile_session(tmp_path: Path) -> None:
+def test_authenticated_ask_does_not_require_challenge_session(tmp_path: Path) -> None:
     history = FakeHistory()
     app = build_app(tmp_path, history)
     with TestClient(app, base_url=f"https://{API_HOST}") as client:
@@ -440,7 +439,7 @@ def test_authenticated_ask_does_not_require_turnstile_session(tmp_path: Path) ->
                 "origin": "https://hoidapgiaothong.pqt69.site",
                 "authorization": f"Bearer {token(USER_A)}",
             },
-            json={"idempotency_key": "auth-no-turnstile", "message": "hello"},
+            json={"idempotency_key": "auth-no-challenge", "message": "hello"},
         )
         assert response.status_code == 202
         assert "__Host-traffic_rag_session" in response.headers.get("set-cookie", "")

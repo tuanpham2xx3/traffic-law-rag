@@ -51,7 +51,7 @@ describe('AuthSurface', () => {
     expect(screen.queryByText(/magic|anonymous|phone|password/i)).toBeNull()
   })
 
-  it('blocks Google login until Turnstile-backed session is ready', async () => {
+  it('blocks Google login until the security session is ready', async () => {
     const user = userEvent.setup()
     const onGoogleLogin = vi.fn().mockResolvedValue(undefined)
 
@@ -67,7 +67,7 @@ describe('AuthSurface', () => {
 
     const googleButton = screen.getByRole('button', { name: 'Đăng nhập với Google' })
     expect((googleButton as HTMLButtonElement).disabled).toBe(true)
-    expect(screen.getByRole('status').textContent).toContain('Cloudflare Turnstile')
+    expect(screen.getByRole('status').textContent).toContain('Phiên bảo mật chưa sẵn sàng')
 
     await user.click(googleButton)
 

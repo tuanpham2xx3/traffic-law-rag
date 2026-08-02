@@ -36,8 +36,6 @@ Needed for:
   - `opshoidapgiaothong.pqt69.site`
 - [ ] Cloudflare Tunnel configured for Daytona/live host.
 - [ ] `cloudflared` token/config available on live host.
-- [ ] Turnstile site key for frontend.
-- [ ] Turnstile secret key for backend.
 - [ ] Cloudflare Access app protecting ops host.
 - [ ] Access owner email.
 - [ ] Access issuer.
@@ -48,7 +46,7 @@ Needed for:
 Needed for:
 
 - Public/API/ops routing.
-- Turnstile `/v1/session`.
+- Signed-session and CSRF protection for `/v1/session`.
 - Protected `/ops/*`.
 - Phase 10 live deployment evidence.
 

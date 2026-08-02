@@ -2,7 +2,7 @@
 
 This intentionally writes dummy external-provider values. It is suitable for
 local process/config/corpus/SQLite health checks, not for real Gemini,
-Turnstile, Cloudflare Access, Telegram, R2, or Supabase verification.
+Cloudflare Access, Telegram, R2, or Supabase verification.
 """
 
 from __future__ import annotations
@@ -31,7 +31,6 @@ def main() -> int:
         "TRAFFIC_RAG_OPS_HOSTS": "local-opshoidapgiaothong.example.test",
         "GEMINI_API_KEYS": "local-l1-dummy-gemini-key-not-for-provider-calls",
         "TRAFFIC_RAG_SESSION_SECRET": os.urandom(32).hex(),
-        "TRAFFIC_RAG_TURNSTILE_SECRET": "local-l1-dummy-turnstile-secret",
         "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL": "owner@example.test",
         "TRAFFIC_RAG_CF_ACCESS_ISSUER": "https://local-team.cloudflareaccess.com",
         "TRAFFIC_RAG_CF_ACCESS_AUDIENCE": "local-l1-dummy-access-audience",

@@ -37,8 +37,6 @@ Use this checklist before handing frontend work back to backend/production.
 ## Session and Security
 
 - [ ] Mock mode works without secrets.
-- [ ] Real API mode does not send fake Turnstile tokens.
-- [ ] Turnstile uses action `chat_session`.
 - [ ] `/v1/session` uses credentials.
 - [ ] `/v1/ask` sends `X-CSRF-Token`.
 - [ ] Supabase auth gate uses only the Google OAuth primary action.

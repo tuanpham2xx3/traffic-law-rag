@@ -76,7 +76,7 @@ export function AuthSurface({
                 </button>
               ) : null}
               {!securityReady ? (
-                <p className="auth-note" role="status">Xác minh Cloudflare Turnstile trước khi bắt đầu chat hoặc đăng nhập Google.</p>
+                <p className="auth-note" role="status">Phiên bảo mật chưa sẵn sàng. Vui lòng thử lại sau ít giây.</p>
               ) : null}
               {!configured ? (
                 <p className="auth-note" role="alert">Chưa cấu hình đăng nhập. Thiếu cấu hình Supabase công khai; bạn vẫn có thể bắt đầu chat.</p>

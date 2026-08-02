@@ -24,7 +24,6 @@ Request:
 
 ```json
 {
-  "turnstile_token": "browser-token",
   "action": "chat_session"
 }
 ```
@@ -41,8 +40,7 @@ Response:
 Backend behavior:
 
 - Requires exact allowed `Origin`.
-- Validates Turnstile server-side.
-- Checks Turnstile hostname and action.
+- Creates a signed, host-only application session.
 - Sets a host-only, Secure, HttpOnly, SameSite=Lax session cookie.
 - Stores only session/token hashes.
 
@@ -52,7 +50,7 @@ Frontend requirements:
 - Keep the CSRF token in memory.
 - Send CSRF token as `X-CSRF-Token` on chat admission.
 - Recreate session on expiry or `401`.
-- Never expose Turnstile secret or session signing secret.
+- Never expose the session signing secret.
 
 `DELETE /v1/session`
 
@@ -255,7 +253,7 @@ status payloads, or fabricated message ids.
 
 - `400`: invalid message/payload, keep composer content and explain correction.
 - `401`: session missing/expired, recreate session.
-- `403`: Turnstile/CSRF/CORS rejected, show security/configuration message.
+- `403`: CSRF/CORS rejected, show security/configuration message.
 - `429`: rate limit or queue full, show retry guidance.
 - `503`: runtime/provider unavailable, fail closed with retry later message.
 - Network/SSE error: preserve conversation and allow retry.

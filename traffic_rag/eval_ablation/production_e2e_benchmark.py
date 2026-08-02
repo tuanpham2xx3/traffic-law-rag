@@ -15,7 +15,7 @@ import jwt
 from fastapi.testclient import TestClient
 
 from traffic_rag.api.app import create_app
-from traffic_rag.auth.security import AccessVerifier, SupabaseJWTVerifier, TurnstileVerifier
+from traffic_rag.auth.security import AccessVerifier, SupabaseJWTVerifier
 from traffic_rag.config import API_HOST, ProductionConfig
 from traffic_rag.repositories.chat_history import FirstMessage
 from traffic_rag.runtime import ProductionRuntime
@@ -293,7 +293,6 @@ def _build_app(tmp_root: Path, *, use_intake_agent: bool = False) -> tuple[Any, 
         config=config,
         store=BenchmarkStore(config.sqlite_path),
         runtime=runtime,
-        turnstile=TurnstileVerifier(test_mode=True),
         access=AccessVerifier(owner_email="owner@example.com", audience="aud", issuer="iss", test_secret="access-secret"),
         session_secret="x" * 40,
         user_auth=SupabaseJWTVerifier(

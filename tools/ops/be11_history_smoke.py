@@ -76,16 +76,10 @@ def _create_or_load_session(client: httpx.Client, api_base: str, env: dict[str, 
         client.cookies.set(cookie_name, cookie, domain=urlparse(api_base).hostname, path="/")
         return csrf, cookie
 
-    token = _env("TRAFFIC_RAG_BE11_TURNSTILE_TOKEN", env)
-    if not token:
-        raise SystemExit(
-            "missing TRAFFIC_RAG_BE11_SESSION_COOKIE/TRAFFIC_RAG_BE11_CSRF_TOKEN "
-            "or TRAFFIC_RAG_BE11_TURNSTILE_TOKEN"
-        )
     response = client.post(
         f"{api_base}/v1/session",
         headers={"host": _api_host(api_base, env), "origin": _env("TRAFFIC_RAG_ALLOWED_ORIGIN", env)},
-        json={"turnstile_token": token, "action": "chat_session"},
+        json={"action": "chat_session"},
     )
     _raise_safe("create session", response)
     body = _safe_json(response)

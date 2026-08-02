@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 import time
@@ -56,14 +55,14 @@ def _redact(value: str) -> str:
 
 
 def run_questions(
-    *, base_url: str, api_host: str, public_origin: str, questions: list[str], turnstile_token: str, timeout: float
+    *, base_url: str, api_host: str, public_origin: str, questions: list[str], timeout: float
 ) -> list[dict[str, Any]]:
     session = requests.Session()
     headers = {"Host": api_host, "Origin": public_origin}
     created = session.post(
         f"{base_url.rstrip('/')}/v1/session",
         headers=headers,
-        json={"turnstile_token": turnstile_token, "action": "chat_session"},
+        json={"action": "chat_session"},
         timeout=timeout,
     )
     created.raise_for_status()
@@ -99,7 +98,6 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--public-origin", required=True)
     parser.add_argument("--target", choices=("local", "staging", "sandbox"), required=True)
     parser.add_argument("--question", action="append", required=True)
-    parser.add_argument("--turnstile-token-env", default="RF14_6_TURNSTILE_TOKEN")
     parser.add_argument("--approval", type=Path, default=DEFAULT_APPROVAL)
     parser.add_argument("--fingerprint", type=Path, default=DEFAULT_FINGERPRINT)
     parser.add_argument("--timeout", type=float, default=45)
@@ -111,12 +109,8 @@ def main(argv: list[str] | None = None) -> int:
     if not allowed or not _safe_target(args.base_url, args.target):
         print(json.dumps({"decision": "blocked", "reason": reason if not allowed else "target host is not an approved local/staging hostname"}))
         return 2
-    token = os.environ.get(args.turnstile_token_env, "")
-    if not token:
-        print(json.dumps({"decision": "blocked", "reason": "turnstile token environment variable is missing"}))
-        return 2
     try:
-        results = run_questions(base_url=args.base_url, api_host=args.api_host, public_origin=args.public_origin, questions=args.question, turnstile_token=token, timeout=args.timeout)
+        results = run_questions(base_url=args.base_url, api_host=args.api_host, public_origin=args.public_origin, questions=args.question, timeout=args.timeout)
     except requests.RequestException as exc:
         print(json.dumps({"decision": "failed", "reason": type(exc).__name__}))
         return 1

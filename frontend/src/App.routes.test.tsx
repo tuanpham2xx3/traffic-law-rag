@@ -330,11 +330,11 @@ describe('App route integration', () => {
     expect(document.querySelector('input[type="password"]')).toBeNull()
   })
 
-  it('requires the Turnstile-backed session before starting Google login', async () => {
+  it('requires the security session before starting Google login', async () => {
     apiMocks.hasAuthenticatedUser.mockReturnValue(false)
     apiMocks.createSession.mockResolvedValue({
       status: 'missing',
-      message: 'Turnstile verification is required before creating a chat session.',
+      message: 'Phiên bảo mật chưa sẵn sàng.',
     })
     authMocks.currentAuthSession.mockResolvedValue(null)
     const user = userEvent.setup()
@@ -344,7 +344,7 @@ describe('App route integration', () => {
 
     const googleButton = await screen.findByRole('button', { name: 'Đăng nhập với Google' })
     expect((googleButton as HTMLButtonElement).disabled).toBe(true)
-    expect(screen.getByText(/Xác minh Cloudflare Turnstile/)).toBeTruthy()
+    expect(screen.getByText('Phiên bảo mật chưa sẵn sàng.')).toBeTruthy()
 
     await user.click(googleButton)
 

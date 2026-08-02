@@ -22,6 +22,7 @@ def _is_missing(value: str | None) -> bool:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--env-file", type=Path, required=True)
+    parser.add_argument("--release-git-commit")
     args = parser.parse_args(argv)
     env = load_env_file(args.env_file)
     public_env = {
@@ -34,7 +35,6 @@ def main(argv: list[str] | None = None) -> int:
     required = (
         "GEMINI_API_KEYS",
         "TRAFFIC_RAG_SESSION_SECRET",
-        "TRAFFIC_RAG_TURNSTILE_SECRET",
         "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL",
         "TRAFFIC_RAG_CF_ACCESS_ISSUER",
         "TRAFFIC_RAG_CF_ACCESS_AUDIENCE",

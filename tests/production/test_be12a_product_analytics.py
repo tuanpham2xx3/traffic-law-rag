@@ -16,7 +16,6 @@ from traffic_rag.api.app import create_app
 from traffic_rag.auth.security import (
     AccessVerifier,
     SupabaseJWTVerifier,
-    TurnstileVerifier,
     make_test_access_assertion,
 )
 from traffic_rag.config import API_HOST, OPS_HOST, ProductionConfig
@@ -193,7 +192,6 @@ def build_app(tmp_path: Path, *, analytics: FakeAnalytics):
         config=config,
         store=SQLiteStore(config.sqlite_path),
         runtime=runtime,
-        turnstile=TurnstileVerifier(test_mode=True),
         access=AccessVerifier(
             owner_email="owner@example.com",
             audience="aud",
@@ -217,7 +215,7 @@ def create_session(client: TestClient) -> str:
     response = client.post(
         "/v1/session",
         headers={"origin": ORIGIN},
-        json={"turnstile_token": "test-pass", "action": "chat_session"},
+        json={"action": "chat_session"},
     )
     assert response.status_code == 200
     return response.json()["csrf_token"]

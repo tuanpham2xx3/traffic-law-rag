@@ -66,13 +66,12 @@ TRAFFIC_RAG_SUPABASE_DB_URL='postgresql://...' \
 ```
 
 Then run the live history smoke using two different short-lived Supabase user
-JWTs. Provide either a real Turnstile token so the script can create a session,
-or an existing production session cookie plus CSRF token:
+JWTs. The script creates a normal application session, or can reuse an existing
+production session cookie plus CSRF token:
 
 ```bash
 TRAFFIC_RAG_BE11_USER_A_JWT='...' \
 TRAFFIC_RAG_BE11_USER_B_JWT='...' \
-TRAFFIC_RAG_BE11_TURNSTILE_TOKEN='...' \
 /home/daytona/traffic-rag/app/current/deploy/daytona/be11-history-smoke.sh
 ```
 
@@ -90,7 +89,6 @@ reused.
 ```bash
 TRAFFIC_RAG_BE12A_USER_A_JWT='...' \
 TRAFFIC_RAG_BE12A_USER_B_JWT='...' \
-TRAFFIC_RAG_BE12A_TURNSTILE_TOKEN='...' \
 TRAFFIC_RAG_BE12A_OPS_ACCESS_JWT='...' \
 /home/daytona/traffic-rag/app/current/deploy/daytona/be12a-product-smoke.sh
 ```

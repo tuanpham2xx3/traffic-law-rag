@@ -10,7 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from traffic_rag.api.app import create_app
-from traffic_rag.auth.security import AccessVerifier, SupabaseJWTVerifier, TurnstileVerifier, make_test_access_assertion
+from traffic_rag.auth.security import AccessVerifier, SupabaseJWTVerifier, make_test_access_assertion
 from traffic_rag.commercial import CommercialCatalogError, load_commercial_catalog
 from traffic_rag.commercial.promotion import normalize_coupon_code
 from traffic_rag.config import API_HOST, OPS_HOST, PUBLIC_HOST, ProductionConfig
@@ -184,7 +184,6 @@ def build_app(tmp_path: Path, *, catalog_path: Path | None = None) -> tuple[Test
         config=config,
         store=store,
         runtime=runtime,
-        turnstile=TurnstileVerifier(test_mode=True),
         access=AccessVerifier(owner_email="owner@example.com", audience="aud", issuer="iss", test_secret="access"),
         session_secret="x" * 40,
         user_auth=SupabaseJWTVerifier(
@@ -204,7 +203,7 @@ def create_session(client: TestClient) -> str:
     response = client.post(
         "/v1/session",
         headers={"origin": ORIGIN},
-        json={"turnstile_token": "test-pass", "action": "chat_session"},
+        json={"action": "chat_session"},
     )
     assert response.status_code == 200
     return response.json()["csrf_token"]

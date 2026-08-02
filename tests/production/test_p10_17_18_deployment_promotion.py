@@ -19,7 +19,6 @@ def _production_env_text() -> str:
         {
             "GEMINI_API_KEYS": "gemini-key-one,gemini-key-two",
             "TRAFFIC_RAG_SESSION_SECRET": "x" * 40,
-            "TRAFFIC_RAG_TURNSTILE_SECRET": "turnstile-secret",
             "TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL": "owner@example.test",
             "TRAFFIC_RAG_CF_ACCESS_ISSUER": "https://team.cloudflareaccess.com",
             "TRAFFIC_RAG_CF_ACCESS_AUDIENCE": "access-audience",
@@ -44,10 +43,8 @@ def test_daytona_production_env_template_uses_runtime_secret_names() -> None:
     assert env["TRAFFIC_RAG_HISTORY_ENABLED"] == "true"
     assert "TRAFFIC_RAG_SUPABASE_SERVICE_ROLE_KEY" in env
     assert "TRAFFIC_RAG_CHAT_ENCRYPTION_KEY" in env
-    assert "TRAFFIC_RAG_TURNSTILE_SECRET" in env
     assert "TRAFFIC_RAG_CF_ACCESS_ISSUER" in env
     assert "TRAFFIC_RAG_CF_ACCESS_AUDIENCE" in env
-    assert "TURNSTILE_SECRET" not in env
     assert "CLOUDFLARE_ACCESS_ISS" not in env
     assert env["TRAFFIC_RAG_CLOUDFLARED_PROTOCOL"] == "http2"
     assert env["TRAFFIC_RAG_DEPLOYMENT_RUNTIME"] == "direct_python"

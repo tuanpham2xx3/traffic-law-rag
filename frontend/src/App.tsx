@@ -73,8 +73,6 @@ import type {
   SessionState,
 } from './types'
 
-const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
-const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
 const DEV_AUTH_BYPASS =
   import.meta.env.MODE === 'development' && import.meta.env.VITE_DEV_AUTH_BYPASS === 'true'
 const TERMINAL_STAGES = new Set<RequestStage>(['completed', 'refused', 'failed', 'expired', 'cancelled', 'rejected'])
@@ -90,26 +88,6 @@ const QUICK_TAGS = [
   { value: 'speeding', label: 'Tốc độ' },
   { value: 'red_light', label: 'Đèn đỏ' },
 ] as const
-
-type TurnstileApi = {
-  render: (
-    element: HTMLElement,
-    options: {
-      sitekey: string
-      action: string
-      callback: (token: string) => void
-      language: string
-      size: 'flexible'
-    },
-  ) => string
-  remove?: (widgetId: string) => void
-}
-
-type TurnstileGlobal = Partial<TurnstileApi> & {
-  ready?: (callback: () => void) => void
-}
-
-let turnstileLoader: Promise<TurnstileApi> | null = null
 
 type AccountSummary = {
   name: string
@@ -1050,13 +1028,6 @@ function App() {
         securityControl={
           <div className="home-security" data-status={session.status} aria-live="polite">
             <SessionStatus session={session} onRetry={refreshSession} />
-            <TurnstileChallenge
-              session={session}
-              onToken={(token) => {
-                setSession({ status: 'checking' })
-                void createSession(token).then(setSession)
-              }}
-            />
           </div>
         }
         showBack={route.surface === 'login'}
@@ -1226,13 +1197,6 @@ function App() {
               aria-live="polite"
             >
               <SessionStatus session={session} onRetry={refreshSession} />
-              <TurnstileChallenge
-                session={session}
-                onToken={(token) => {
-                  setSession({ status: 'checking' })
-                  void createSession(token).then(setSession)
-                }}
-              />
             </section>
           ) : null}
 
@@ -1560,138 +1524,6 @@ function AuthHistoryPrompt() {
       </div>
     </section>
   )
-}
-
-function TurnstileChallenge({ session, onToken }: { session: SessionState; onToken: (token: string) => void }) {
-  const ref = useRef<HTMLDivElement | null>(null)
-  const rendered = useRef(false)
-  const widgetId = useRef<string | null>(null)
-  const onTokenRef = useRef(onToken)
-  onTokenRef.current = onToken
-
-  useEffect(() => {
-    if (session.status !== 'missing') {
-      rendered.current = false
-      return
-    }
-    if (!TURNSTILE_SITE_KEY || rendered.current || !ref.current) return
-
-    let disposed = false
-    void loadTurnstileApi()
-      .then((api) => {
-        if (disposed || !ref.current || rendered.current) return
-        const id = api.render(ref.current, {
-          sitekey: TURNSTILE_SITE_KEY,
-          action: 'chat_session',
-          language: 'vi',
-          size: 'flexible',
-          callback: (token) => onTokenRef.current(token),
-        })
-        widgetId.current = id
-        rendered.current = true
-      })
-      .catch(() => {
-        // Keep the session in the missing state so the user can retry after a
-        // transient Turnstile script/CSP failure.
-        rendered.current = false
-      })
-    return () => {
-      disposed = true
-      const id = widgetId.current
-      widgetId.current = null
-      rendered.current = false
-      if (!id) return
-      try {
-        turnstileApi()?.remove?.(id)
-      } catch {
-        // The script can discard the widget first during navigation.
-      }
-    }
-  }, [session.status])
-
-  if (session.status !== 'missing' || !TURNSTILE_SITE_KEY) return null
-  return <div ref={ref} className="turnstile-slot" aria-label="Xác minh Turnstile" />
-}
-
-function loadTurnstileApi(): Promise<TurnstileApi> {
-  const available = turnstileApi()
-  if (available) return Promise.resolve(available)
-  if (turnstileLoader) return turnstileLoader
-
-  turnstileLoader = new Promise<TurnstileApi>((resolve, reject) => {
-    let pollId: number | undefined
-    let timeoutId: number | undefined
-    let settled = false
-    let readySubscribed = false
-
-    const cleanup = () => {
-      if (pollId !== undefined) window.clearInterval(pollId)
-      if (timeoutId !== undefined) window.clearTimeout(timeoutId)
-    }
-    const finish = () => {
-      const api = turnstileApi()
-      if (!api || settled) return false
-      settled = true
-      cleanup()
-      resolve(api)
-      return true
-    }
-    const fail = () => {
-      if (settled) return
-      settled = true
-      cleanup()
-      reject(new Error('Turnstile API is unavailable'))
-    }
-    const check = () => {
-      if (finish()) return
-      const global = turnstileGlobal()
-      if (!readySubscribed && global?.ready) {
-        readySubscribed = true
-        global.ready(() => finish())
-      }
-    }
-
-    const existing = findTurnstileScript()
-    const script = existing ?? document.createElement('script')
-    if (!existing) {
-      script.src = TURNSTILE_SCRIPT_URL
-      script.async = true
-      script.defer = true
-      script.dataset.turnstile = 'true'
-      document.head.appendChild(script)
-    }
-    script.addEventListener('load', check, { once: true })
-    script.addEventListener('error', fail, { once: true })
-    pollId = window.setInterval(check, 50)
-    timeoutId = window.setTimeout(fail, 10000)
-    check()
-  }).catch((error) => {
-    turnstileLoader = null
-    throw error
-  })
-
-  return turnstileLoader
-}
-
-function findTurnstileScript(): HTMLScriptElement | undefined {
-  return Array.from(document.scripts).find((script) => {
-    try {
-      const url = new URL(script.src, document.baseURI)
-      return url.origin === 'https://challenges.cloudflare.com' && url.pathname === '/turnstile/v0/api.js'
-    } catch {
-      return false
-    }
-  })
-}
-
-function turnstileGlobal(): TurnstileGlobal | undefined {
-  return (window as unknown as { turnstile?: TurnstileGlobal }).turnstile
-}
-
-function turnstileApi(): TurnstileApi | undefined {
-  const api = turnstileGlobal()
-  if (typeof api?.render !== 'function') return undefined
-  return api as TurnstileApi
 }
 
 function hasSourceDetail(citation: Citation): boolean {

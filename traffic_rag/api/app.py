@@ -24,15 +24,12 @@ from traffic_rag.auth.security import (
     AccessVerifier,
     AccessPrincipal,
     AuthError,
-    AuthUnavailable,
     SessionSigner,
     SupabaseJWTVerifier,
     SupabasePrincipal,
-    TurnstileVerifier,
     require_exact_origin,
     route_zone_for_host,
     verify_csrf,
-    trusted_cloudflare_client_ip,
 )
 from traffic_rag.config import ProductionConfig, load_production_config
 from traffic_rag.backup import BackupManifestError, backup_health_from_file, evaluate_backup_health
@@ -828,7 +825,6 @@ class ProductionState:
         store: SQLiteStore,
         runtime: ProductionRuntime | None,
         session_signer: SessionSigner,
-        turnstile: TurnstileVerifier,
         access: AccessVerifier,
         alert_transport: AlertTransport | None = None,
         user_auth: SupabaseJWTVerifier | None = None,
@@ -845,7 +841,6 @@ class ProductionState:
         self.store = store
         self.runtime = runtime
         self.session_signer = session_signer
-        self.turnstile = turnstile
         self.access = access
         self.alert_transport = alert_transport
         self.user_auth = user_auth
@@ -1456,7 +1451,6 @@ def create_app(
     config: ProductionConfig | None = None,
     store: SQLiteStore | None = None,
     runtime: ProductionRuntime | None = None,
-    turnstile: TurnstileVerifier | None = None,
     access: AccessVerifier | None = None,
     session_secret: str | None = None,
     alert_transport: AlertTransport | None = None,
@@ -1473,13 +1467,6 @@ def create_app(
     config = (config or load_production_config()).validate()
     store = store or SQLiteStore(config.sqlite_path)
     session_secret = session_secret or os.environ.get(config.session_signing_secret_env, "")
-    local_sandbox_turnstile = (
-        os.environ.get("TRAFFIC_RAG_SANDBOX_TURNSTILE_TEST_MODE") == "true"
-        and config.bind_host in {"127.0.0.1", "localhost"}
-        and config.public_host.endswith(".example.test")
-    )
-    if config.is_production and turnstile is not None and turnstile.test_mode and not local_sandbox_turnstile:
-        raise AuthError("test Turnstile verifier is forbidden in production")
     if config.is_production and access is not None and access.test_secret:
         raise AuthError("test Access verifier is forbidden in production")
     if config.history_enabled:
@@ -1533,14 +1520,6 @@ def create_app(
         store=store,
         runtime=runtime,
         session_signer=SessionSigner(session_secret),
-        turnstile=turnstile
-        or TurnstileVerifier(
-            secret=os.environ.get(config.turnstile_secret_env, ""),
-            connect_timeout_seconds=config.turnstile_connect_timeout_seconds,
-            total_timeout_seconds=config.turnstile_verify_timeout_seconds,
-            max_age_seconds=config.turnstile_max_age_seconds,
-            clock_skew_seconds=config.auth_clock_skew_seconds,
-        ),
         access=access
         or AccessVerifier(
             owner_email=os.environ.get(config.access_owner_email_env, ""),
@@ -1981,20 +1960,6 @@ def create_app(
         payload = await request.json()
         if payload.get("action") != "chat_session":
             raise _safe_http_error(400, "invalid action")
-        try:
-            await state.turnstile.verify(
-                token=str(payload.get("turnstile_token") or ""),
-                expected_action="chat_session",
-                expected_hostname=config.public_host,
-                remote_ip=trusted_cloudflare_client_ip(
-                    peer_host=request.client.host if request.client else None,
-                    header_value=request.headers.get("cf-connecting-ip"),
-                ),
-            )
-        except AuthUnavailable:
-            raise _safe_http_error(503, "verification unavailable", retry_after=5)
-        except AuthError:
-            raise _safe_http_error(403, "turnstile rejected")
         bundle = state.session_signer.issue(lifetime_seconds=config.session_lifetime_seconds)
         state.store.create_session(session_hash=bundle.session_hash, csrf_hash=bundle.csrf_hash, expires_at=bundle.expires_at)
         response.set_cookie(
@@ -3632,7 +3597,6 @@ def create_fastapi_app(
     *,
     store: SQLiteStore | None = None,
     runtime: ProductionRuntime | None = None,
-    turnstile: TurnstileVerifier | None = None,
     access: AccessVerifier | None = None,
     session_secret: str | None = None,
     migrate: bool = True,
@@ -3649,7 +3613,6 @@ def create_fastapi_app(
         config=config,
         store=store,
         runtime=runtime,
-        turnstile=turnstile,
         access=access,
         session_secret=session_secret,
         commercial_catalog=commercial_catalog,

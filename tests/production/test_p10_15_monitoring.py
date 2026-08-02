@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from traffic_rag.runtime.gemini import GeminiRuntime, MockGeminiProvider, config_from_env
 from traffic_rag.api.app import create_app
-from traffic_rag.auth.security import AccessVerifier, TurnstileVerifier, make_test_access_assertion
+from traffic_rag.auth.security import AccessVerifier, make_test_access_assertion
 from traffic_rag.config import API_HOST, OPS_HOST, ProductionConfig
 from traffic_rag.monitoring import (
     AlertDispatcher,
@@ -58,7 +58,6 @@ def test_ops_metrics_are_access_protected_and_safe(tmp_path: Path) -> None:
         config=runtime.config,
         store=SQLiteStore(runtime.config.sqlite_path),
         runtime=runtime,
-        turnstile=TurnstileVerifier(test_mode=True),
         access=AccessVerifier(owner_email="owner@example.com", audience="aud", issuer="iss", test_secret="access-secret"),
         session_secret="x" * 40,
     )
@@ -83,7 +82,6 @@ def test_ops_api_usage_is_access_protected_and_secret_safe(tmp_path: Path) -> No
         config=runtime.config,
         store=SQLiteStore(runtime.config.sqlite_path),
         runtime=runtime,
-        turnstile=TurnstileVerifier(test_mode=True),
         access=AccessVerifier(
             owner_email="owner@example.com",
             audience="aud",
@@ -123,7 +121,6 @@ def test_api_usage_alert_loop_starts_with_app_and_dispatches(tmp_path: Path) -> 
         config=runtime.config,
         store=SQLiteStore(runtime.config.sqlite_path),
         runtime=runtime,
-        turnstile=TurnstileVerifier(test_mode=True),
         access=AccessVerifier(
             owner_email="owner@example.com",
             audience="aud",
@@ -155,7 +152,6 @@ def test_ops_root_serves_dashboard_only_with_access(tmp_path: Path) -> None:
         config=runtime.config,
         store=SQLiteStore(runtime.config.sqlite_path),
         runtime=runtime,
-        turnstile=TurnstileVerifier(test_mode=True),
         access=AccessVerifier(
             owner_email="owner@example.com",
             audience="aud",

@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 from traffic_rag.api import create_fastapi_app
-from traffic_rag.auth.security import AccessVerifier, TurnstileVerifier
+from traffic_rag.auth.security import AccessVerifier
 from traffic_rag.config import ProductionConfig
 
 
@@ -31,7 +31,6 @@ def build_schema(*, server_url: str = "http://127.0.0.1:8000") -> dict:
         config,
         runtime=None,
         session_secret="rf14-synthetic-session-secret-32-chars",
-        turnstile=TurnstileVerifier(secret="rf14-synthetic-turnstile-secret"),
         access=AccessVerifier(owner_email="owner@example.test"),
     )
     schema = app.openapi()

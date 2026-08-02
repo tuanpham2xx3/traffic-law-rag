@@ -6,7 +6,7 @@ from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
 from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
 from traffic_rag.runtime.cache import sha256_text
 from traffic_rag.api import create_app
-from traffic_rag.auth.security import AccessVerifier, TurnstileVerifier, make_test_access_assertion
+from traffic_rag.auth.security import AccessVerifier, make_test_access_assertion
 from traffic_rag.config import ProductionConfig
 from traffic_rag.runtime import ProductionRuntime
 from traffic_rag.state import SQLiteStateStore
@@ -931,7 +931,6 @@ def test_fastapi_host_guard_ops_guard_and_ready_health(tmp_path):
         config=runtime.config,
         store=SQLiteStore(runtime.config.sqlite_path),
         runtime=runtime,
-        turnstile=TurnstileVerifier(test_mode=True),
         access=AccessVerifier(owner_email="owner@example.com", audience="aud", issuer="iss", test_secret="access-secret"),
         session_secret="x" * 40,
     )
@@ -961,7 +960,6 @@ def test_fastapi_chat_endpoint_and_sse_send_verified_final_only(tmp_path):
         config=runtime.config,
         store=SQLiteStore(runtime.config.sqlite_path),
         runtime=runtime,
-        turnstile=TurnstileVerifier(test_mode=True),
         access=AccessVerifier(owner_email="owner@example.com", audience="aud", issuer="iss", test_secret="access-secret"),
         session_secret="x" * 40,
     )

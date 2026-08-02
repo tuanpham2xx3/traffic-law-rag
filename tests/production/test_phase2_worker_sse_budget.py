@@ -8,7 +8,6 @@ from typing import Any
 from fastapi.testclient import TestClient
 
 from traffic_rag.api import create_fastapi_app
-from traffic_rag.auth.security import TurnstileVerifier
 from traffic_rag.config import API_HOST, PUBLIC_HOST, ProductionConfig
 from traffic_rag.storage.sqlite import SQLiteStore
 from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
@@ -78,7 +77,6 @@ def _client(config: ProductionConfig, runtime: RecordingRuntime) -> TestClient:
             config,
             runtime=runtime,
             session_secret=SESSION_SECRET,
-            turnstile=TurnstileVerifier(test_mode=True),
         ),
         base_url=f"https://{API_HOST}",
     )
@@ -88,7 +86,7 @@ def _create_session(client: TestClient) -> str:
     response = client.post(
         "/v1/session",
         headers={"host": API_HOST, "origin": f"https://{PUBLIC_HOST}"},
-        json={"turnstile_token": "test-pass", "action": "chat_session"},
+        json={"action": "chat_session"},
     )
     assert response.status_code == 200
     return str(response.json()["csrf_token"])

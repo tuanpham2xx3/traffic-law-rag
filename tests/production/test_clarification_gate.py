@@ -287,7 +287,7 @@ def _csrf(app, client: TestClient) -> str:
             "host": app.state.production.config.api_host,
             "origin": app.state.production.config.allowed_origin,
         },
-        json={"turnstile_token": "test-pass", "action": "chat_session"},
+        json={"action": "chat_session"},
     )
     assert response.status_code == 200
     return response.json()["csrf_token"]

@@ -69,7 +69,7 @@ python deploy/local-production-like/make-l1-env.py
 ```
 
 This is useful for process/config/corpus/SQLite health checks. It does not
-prove Gemini, Turnstile, Cloudflare Access, Telegram, R2, or Supabase.
+prove Gemini, Cloudflare Access, Telegram, R2, or Supabase.
 
 ### 3. Start L1 origin rehearsal
 

@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from traffic_rag.api.app import create_app
-from traffic_rag.auth.security import AccessVerifier, TurnstileVerifier
+from traffic_rag.auth.security import AccessVerifier
 from traffic_rag.config import API_HOST, PUBLIC_HOST, ProductionConfig
 from traffic_rag.runtime import ProductionRuntime
 from traffic_rag.runtime.gemini import GeminiRuntime, MockGeminiProvider, config_from_env
@@ -44,7 +44,6 @@ def _app(tmp_path: Path):
         config=config,
         store=SQLiteStore(config.sqlite_path),
         runtime=runtime,
-        turnstile=TurnstileVerifier(test_mode=True),
         access=AccessVerifier(
             owner_email="owner@example.com",
             audience="aud",
@@ -59,7 +58,7 @@ def _new_session(client: TestClient) -> tuple[str, str]:
     response = client.post(
         "/v1/session",
         headers={"host": API_HOST, "origin": ORIGIN},
-        json={"turnstile_token": "test-pass", "action": "chat_session"},
+        json={"action": "chat_session"},
     )
     assert response.status_code == 200
     return response.cookies[COOKIE_NAME], response.json()["csrf_token"]
@@ -240,13 +239,13 @@ def test_sensitive_routes_set_no_store_on_success_and_errors(tmp_path: Path) -> 
         bad_session = client.post(
             "/v1/session",
             headers={"host": API_HOST, "origin": ORIGIN},
-            json={"turnstile_token": "test-pass", "action": "wrong"},
+            json={"action": "wrong"},
         )
         cookie, csrf = _new_session(client)
         session = client.post(
             "/v1/session",
             headers={"host": API_HOST, "origin": ORIGIN},
-            json={"turnstile_token": "test-pass", "action": "chat_session"},
+            json={"action": "chat_session"},
         )
         request_id = _ask(client, cookie, csrf, key="no-store")
         status = client.get(f"/v1/requests/{request_id}", headers=_headers(cookie))
