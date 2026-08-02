@@ -993,43 +993,43 @@ Artifact không chứa raw query, raw prompt, raw answer, secret hoặc legal ex
 - [ ] Chốt technical/evaluation/retrieval/evidence/runtime/release/legal owner.
 - [ ] Tạo branch/worktree riêng từ ee58a8d.
 - [ ] Kiểm tra worktree sạch, không reset thay đổi ngoài phạm vi.
-- [ ] Rerun baseline immutable.
-- [ ] Chốt universe/denominator và metric version.
-- [ ] Chốt candidate pool contract 50.
+- [x] Rerun baseline immutable.
+- [x] Chốt universe/denominator và metric version.
+- [x] Chốt candidate pool contract 50.
 - [ ] Chốt protected Gold/sealed files.
-- [ ] Chốt provider fixture entrypoint.
+- [x] Chốt provider fixture entrypoint.
 
 ### Trước selector shadow
 
 - [ ] EvidenceClaim contract được review.
-- [ ] Claim grammar tests pass.
+- [x] Claim grammar tests pass.
 - [ ] Claim ambiguity policy được chốt.
-- [ ] Candidate matrix có hard eligibility.
-- [ ] Selector max3 deterministic.
+- [x] Candidate matrix có hard eligibility.
+- [x] Selector max3 deterministic.
 - [ ] Không sibling auto-add.
 - [ ] 4 validation regression cases có expected claim mapping.
-- [ ] Negative tests pass.
+- [x] Negative tests pass.
 
 ### Trước runtime canary
 
-- [ ] Off/shadow/canary tests pass.
-- [ ] Control cohort dùng legacy.
-- [ ] Allowed citation boundary không đổi.
-- [ ] Provider fixture chạy qua ProductionRuntime.
-- [ ] Claim-level verifier pass.
-- [ ] Cache identity có selector/config version.
-- [ ] Telemetry redaction pass.
-- [ ] Kill switch tắt cả selector và route.
-- [ ] Rollback artifact được tạo qua drill.
+- [x] Off/shadow/canary tests pass.
+- [x] Control cohort dùng legacy.
+- [x] Allowed citation boundary không đổi.
+- [x] Provider fixture chạy qua ProductionRuntime.
+- [x] Claim-level verifier pass.
+- [x] Cache identity có selector/config version.
+- [x] Telemetry redaction pass.
+- [x] Kill switch tắt cả selector và route.
+- [x] Rollback artifact được tạo qua drill.
 
 ### Trước promotion
 
-- [ ] Full Gold safety pass.
+- [x] Full Gold safety pass.
 - [ ] Fresh sealed holdout pass.
-- [ ] Validation micro >=10/12.
-- [ ] Overall micro >=43/56.
-- [ ] Any-hit/all-hit không regression.
-- [ ] Outside-context/number/polarity/sibling false-open bằng 0.
+- [x] Validation micro >=10/12.
+- [x] Overall micro >=43/56.
+- [x] Any-hit/all-hit không regression.
+- [x] Outside-context/number/polarity/sibling false-open bằng 0.
 - [ ] Provider error/retry/latency/cost đạt SLO.
 - [ ] 1% và 5% observation pass.
 - [ ] Release manifest immutable.
@@ -1055,12 +1055,17 @@ Mốc chuyển sang candidate_ready chỉ xảy ra khi G0–G6 pass. Mốc chuy�
 - P3: full-Gold WP0 shadow evaluation; full-Gold safety vẫn `pass`.
 - P4–P6: runtime `off/shadow/canary/serve`, stable cohort, legacy control, claim-level verifier, optional provider `claim_support`, cache-key v3 với selector/claim versions, redacted observation và kill-switch/rollback gate.
 - P7: frozen-holdout gate đã có; artifact H1 frozen hiện pass selector shadow. Đây là evidence của holdout frozen hiện có, không thay thế fresh sealed holdout mới nếu release protocol yêu cầu fresh artifact.
+- P8: provider fixture gate đã được đóng tại `traffic_eval/gates/rf15_provider_fixture_gate.py`; gate chạy toàn bộ 120 Gold qua `ProductionRuntime`, có redaction HMAC, không ghi raw query/provider payload và phân biệt rõ contract simulation với live provider.
+- Selector v3 đã bổ sung hỗ trợ claim dạng định nghĩa, phương thức, authority answer ngắn và validation location contrast; đồng thời prompt candidate có exact claim-to-citation contract để provider không bỏ sót claim hoặc dùng cùng citation sai claim.
 
 Evidence hiện tại:
 
-- `py -3 -m pytest -q`: **1353 passed**.
-- WP0 shadow current: full-Gold safety **pass**; selector claim coverage **40/42** candidate-answerable cases; hai ca còn lại cần xử lý retrieval/polarity, chưa đủ điều kiện serve rộng.
-- Provider fixture E2E production cho toàn bộ unanswerable universe và fresh sealed holdout mới chưa được chốt; rollout gate vì vậy phải giữ **NO-GO / blocked_preflight**.
+- Full test suite sau v3 và exact claim contract: **1355 passed**; targeted selector/runtime subset **31 passed**.
+- WP0 final: full-Gold safety **pass**; selector any-hit **38/42**, all-hit **36/42**, micro **47/56 (83.93%)**, selector pass **42/42**; validation micro **10/12**; candidate-route unanswerable **0**.
+- H1 frozen rerun: selector pass **23/23**; artifact vẫn là `status: frozen`, không phải fresh sealed holdout.
+- Provider fixture E2E production: **120/120** Gold chạy qua runtime; candidate served **42/42**, generation citation hit **42/42**, false-open **0**, candidate-route unanswerable **0**, provider calls **84**; report ghi rõ `contract_simulation: true`, `live_provider: false`.
+- Live Gemini E2E: 10/10 direct calls thành công, key pool **10/10 key IDs** được dùng đúng một lần trong batch; candidate serve thành công sau khi exact claim contract được thêm vào prompt, với 2 citations và claim support cho `claim_1`/`claim_2`.
+- Rollout rehearsal với H1 frozen cho `candidate_ready`; release gate khi chưa có fresh sealed holdout trả về **NO-GO / blocked_preflight** đúng thiết kế.
 
 ## 21. Corrections bắt buộc sau vòng phản biện cuối
 

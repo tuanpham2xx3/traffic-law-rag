@@ -311,6 +311,7 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
             context_chunks,
             candidate_pool_chunks=pool_chunks or None,
             claim_plan=claim_plan,
+            preferred_chunk_ids=gate.admitted_chunk_ids,
         )
         admitted = list(gate.admitted_chunk_ids)
         result["gate_pass"] = gate.passed

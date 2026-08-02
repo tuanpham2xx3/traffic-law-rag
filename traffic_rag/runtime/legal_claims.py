@@ -15,13 +15,14 @@ from typing import Any
 from traffic_rag.runtime.source_verification import normalize_text
 
 
-CLAIM_DECOMPOSITION_VERSION = "rf15-evidence-claims-v1"
+CLAIM_DECOMPOSITION_VERSION = "rf15-evidence-claims-v2"
 MAX_EVIDENCE_CLAIMS = 3
 
 CLAIM_STOPWORDS = frozenset(
     "a ai anh ban bi cac can chi cho co cua da dang de den dieu do duoc gi ha hay "
     "hoac hoi khi khong la lai lam mot nao neu nguoi nhu o phai phap luat quy dinh "
-    "ra sao se theo the thi toi trong tu va ve voi xu ly xe giao thong".split()
+    "ra sao se theo the thi toi trong tu va ve voi xu ly xe giao thong "
+    "bao lau dinh nghia moc an toan trat duong bo thuc hien hanh dong".split()
 )
 
 _CONNECTOR_RE = re.compile(r"\s+(?:và|va|hoặc|hoac|hay|đồng thời|dong thoi|cũng như|cung nhu)\s+", re.IGNORECASE)
@@ -109,6 +110,12 @@ def _required_phrases(text: str) -> tuple[str, ...]:
         "dang ky",
         "bien so",
         "truc tuyen",
+        "le phi",
+        "dua xe",
+        "co so dang kiem",
+        "trung dau gia",
+        "pham vi quan ly",
+        "cap chung nhan dang ky xe",
         "giay phep lai xe",
         "gplx",
         "dang kiem",

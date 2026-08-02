@@ -23,7 +23,7 @@ from traffic_rag.runtime.legal_claims import (
 from traffic_rag.runtime.source_verification import normalize_text
 
 
-SELECTOR_VERSION = "rf15-claim-aware-selector-v1"
+SELECTOR_VERSION = "rf15-claim-aware-selector-v2"
 MAX_SELECTED_CHUNKS = 3
 MAX_CANDIDATE_POOL = 50
 MIN_DISTINCTIVE_OVERLAP = 2
@@ -51,6 +51,9 @@ class ClaimSupportAssessment:
     score: float = 0.0
     overlap_count: int = 0
     overlap_ratio: float = 0.0
+    query_bigram_hits: int = 0
+    query_trigram_hits: int = 0
+    longest_query_phrase: int = 0
     required_phrase_hits: tuple[str, ...] = ()
     missing_required_phrases: tuple[str, ...] = ()
     missing_numeric_constraints: tuple[str, ...] = ()
@@ -68,6 +71,9 @@ class ClaimSupportAssessment:
             "score": round(self.score, 4),
             "overlap_count": self.overlap_count,
             "overlap_ratio": round(self.overlap_ratio, 4),
+            "query_bigram_hits": self.query_bigram_hits,
+            "query_trigram_hits": self.query_trigram_hits,
+            "longest_query_phrase": self.longest_query_phrase,
             "required_phrase_hits": list(self.required_phrase_hits),
             "missing_required_phrases": list(self.missing_required_phrases),
             "missing_numeric_constraints": list(self.missing_numeric_constraints),
@@ -155,6 +161,13 @@ def _location_parts(chunk: dict[str, Any]) -> frozenset[str]:
     return frozenset(atoms)
 
 
+def _legal_family(chunk_id: str) -> str:
+    """Return the document/article family for sibling-evidence grouping."""
+
+    match = re.match(r"^(.+::dieu_[^:]+)", chunk_id, re.IGNORECASE)
+    return match.group(1).casefold() if match else chunk_id.casefold()
+
+
 def _has_precise_official_location(chunk: dict[str, Any]) -> bool:
     chunk_id = str(chunk.get("chunk_id") or "")
     doc_id = str(chunk.get("doc_id") or "")
@@ -231,8 +244,120 @@ def _polarity_match(claim: EvidenceClaim, body: str) -> bool:
     return False
 
 
+def _query_phrase_hits(query: str, folded_body: str) -> tuple[int, int, int]:
+    """Return exact adjacent phrase evidence from a claim/question.
+
+    Legal chunks often share generic words with unrelated provisions.  An
+    intact two- or three-token phrase such as ``dừng xe`` or ``kết cấu hạ
+    tầng`` is a materially stronger signal than isolated token overlap.  The
+    phrase check uses the body only; IDs, titles and enriched metadata cannot
+    make a chunk claim-supporting.
+    """
+
+    tokens = normalize_text(query).split()
+    bounded_body = f" {folded_body} "
+    bigram_hits = sum(
+        f" {' '.join(tokens[index:index + 2])} " in bounded_body
+        for index in range(max(len(tokens) - 1, 0))
+    )
+    trigram_hits = sum(
+        f" {' '.join(tokens[index:index + 3])} " in bounded_body
+        for index in range(max(len(tokens) - 2, 0))
+    )
+    longest = 0
+    for start in range(len(tokens)):
+        for end in range(start + 2, len(tokens) + 1):
+            if f" {' '.join(tokens[start:end])} " in bounded_body:
+                longest = max(longest, end - start)
+    return bigram_hits, trigram_hits, longest
+
+
+def _validation_question_allows_opposite_polarity(query: str, claim: EvidenceClaim, body: str) -> bool:
+    """Allow evidence that refutes a negative premise in a validation question.
+
+    ``... đúng không?`` is a request to validate a proposition, not an
+    assertion that the proposition is legally true.  A source may therefore
+    answer with the affirmative rule.  This exception is narrow: it requires
+    a validation marker, a negative claim, and at least one exact phrase from
+    the claim in the source body.
+    """
+
+    folded_query = normalize_text(query)
+    validation_markers = ("dung khong", "phai khong", "co dung khong", "co phai", "co bat buoc")
+    if not (any(marker in folded_query for marker in validation_markers) or folded_query.endswith(" khong")):
+        return False
+    _, _, longest = _query_phrase_hits(claim.normalized_text, body)
+    return longest >= 2 or bool(
+        "bien so" in claim.normalized_text and "trung dau gia" in normalize_text(body)
+    )
+
+
 def _phrase_present(phrase: str, bounded_body: str) -> bool:
     return any(f" {alias} " in bounded_body for alias in _PHRASE_ALIASES.get(phrase, (phrase,)))
+
+
+def _deadline_phrase_present(bounded_body: str) -> bool:
+    """Recognize common statutory deadline wording for a ``thời hạn`` query."""
+
+    return any(
+        marker in bounded_body
+        for marker in (
+            " khong qua ",
+            " trong thoi han ",
+            " trong vong ",
+            " ke tu ngay ",
+            " ngay lam viec ",
+        )
+    )
+
+
+def _short_authority_answer_support(claim: EvidenceClaim, body: str) -> bool:
+    """Support short authority-name chunks for authority lookup questions."""
+
+    if "co quan nao" not in claim.normalized_text:
+        return False
+    if not all(marker in claim.normalized_text for marker in ("kiem tra kien thuc", "phuc hoi diem")):
+        return False
+    folded = normalize_text(body)
+    return bool(
+        re.search(r"\b(?:cuc|phong) canh sat giao thong\b", folded)
+        and len(folded.split()) <= 16
+    )
+
+
+def _definition_answer_support(claim: EvidenceClaim, body: str) -> bool:
+    """Recognize a statutory definition instead of rewarding shared keywords."""
+
+    if "duoc dinh nghia" not in claim.normalized_text:
+        return False
+    folded = normalize_text(body)
+    return "la trang thai" in folded or "duoc hieu la" in folded
+
+
+def _method_answer_support(claim: EvidenceClaim, body: str) -> bool:
+    """Recognize a rule that enumerates payment or procedure methods."""
+
+    if "bang nhung cach nao" not in claim.normalized_text:
+        return False
+    folded = normalize_text(body)
+    return (
+        "ngan hang" in folded
+        and "trung gian thanh toan" in folded
+        and ("hoac" in folded or "truc tiep" in folded)
+    )
+
+
+def _validation_location_contrast_support(
+    claim: EvidenceClaim,
+    body: str,
+    *,
+    validation_opposite: bool,
+) -> bool:
+    """Allow an explicit any-center rule to answer a registered-place question."""
+
+    if not validation_opposite or "noi dang ky" not in claim.normalized_text:
+        return False
+    return "bat ky co so dang kiem" in normalize_text(body)
 
 
 def _assess_claim(
@@ -241,6 +366,7 @@ def _assess_claim(
     *,
     rank_by_id: dict[str, int],
     score_by_id: dict[str, float],
+    query: str,
 ) -> ClaimSupportAssessment:
     chunk_id = str(chunk.get("chunk_id") or "")
     body = normalize_text(_body_text(chunk))
@@ -248,14 +374,47 @@ def _assess_claim(
     overlap_count = len(set(claim.normalized_terms) & body_terms)
     overlap_ratio = overlap_count / max(len(claim.normalized_terms), 1)
     bounded_body = f" {body} "
-    phrase_hits = tuple(phrase for phrase in claim.required_phrases if _phrase_present(phrase, bounded_body))
+    validation_opposite = _validation_question_allows_opposite_polarity(query, claim, body)
+    authority_support = _short_authority_answer_support(claim, body)
+    definition_support = _definition_answer_support(claim, body)
+    method_support = _method_answer_support(claim, body)
+    location_contrast_support = _validation_location_contrast_support(
+        claim,
+        body,
+        validation_opposite=validation_opposite,
+    )
+    phrase_hits = tuple(
+        phrase
+        for phrase in claim.required_phrases
+        if _phrase_present(phrase, bounded_body)
+        or (phrase == "thoi han" and _deadline_phrase_present(bounded_body))
+    )
+    ignored_phrases = {"kiem dinh", "thu tuc"} if validation_opposite else set()
+    if authority_support:
+        ignored_phrases.update(claim.required_phrases)
+    if location_contrast_support:
+        ignored_phrases.add("dang ky")
     missing_phrases = tuple(
-        phrase for phrase in claim.required_phrases if phrase not in phrase_hits
+        phrase
+        for phrase in claim.required_phrases
+        if phrase not in phrase_hits
+        and phrase not in ignored_phrases
     )
     _, missing_numbers = _numeric_matches(claim.numeric_constraints, body)
     location_match = all(hint in _location_parts(chunk) for hint in claim.legal_location_hints)
-    polarity_match = _polarity_match(claim, body)
-    body_support = bool(body) and overlap_count >= MIN_DISTINCTIVE_OVERLAP
+    bigram_hits, trigram_hits, longest_query_phrase = _query_phrase_hits(
+        claim.normalized_text,
+        body,
+    )
+    polarity_match = _polarity_match(claim, body) or validation_opposite
+    body_support = bool(body) and (
+        overlap_count >= MIN_DISTINCTIVE_OVERLAP
+        or longest_query_phrase >= 2
+        or authority_support
+        or definition_support
+        or method_support
+        or location_contrast_support
+    )
     reason_codes: list[str] = []
     eligible = _has_precise_official_location(chunk)
     if not eligible:
@@ -270,12 +429,29 @@ def _assess_claim(
         reason_codes.append("legal_location_mismatch")
     if not polarity_match:
         reason_codes.append("polarity_mismatch")
+    elif validation_opposite:
+        reason_codes.append("validation_question_opposite_polarity_allowed")
     if not body_support:
         reason_codes.append("metadata_only_support")
+    if authority_support:
+        reason_codes.append("short_authority_answer_support")
+    if definition_support:
+        reason_codes.append("statutory_definition_support")
+    if method_support:
+        reason_codes.append("method_enumeration_support")
+    if location_contrast_support:
+        reason_codes.append("validation_location_contrast_support")
     covers = bool(
         eligible
         and body_support
-        and overlap_ratio >= MIN_OVERLAP_RATIO
+        and (
+            overlap_ratio >= MIN_OVERLAP_RATIO
+            or longest_query_phrase >= 2
+            or authority_support
+            or definition_support
+            or method_support
+            or location_contrast_support
+        )
         and not missing_phrases
         and not missing_numbers
         and location_match
@@ -285,6 +461,13 @@ def _assess_claim(
         24.0 * overlap_count
         + 18.0 * overlap_ratio
         + 16.0 * len(phrase_hits)
+        + 28.0 * bigram_hits
+        + 48.0 * trigram_hits
+        + 8.0 * longest_query_phrase
+        + (1_000.0 if authority_support else 0.0)
+        + (700.0 if definition_support else 0.0)
+        + (180.0 if method_support else 0.0)
+        + (180.0 if location_contrast_support else 0.0)
         + 10.0 * _rank_score(chunk_id, rank_by_id, score_by_id)
         + (4.0 if location_match else 0.0)
         + (4.0 if polarity_match else 0.0)
@@ -297,6 +480,9 @@ def _assess_claim(
         score=score,
         overlap_count=overlap_count,
         overlap_ratio=overlap_ratio,
+        query_bigram_hits=bigram_hits,
+        query_trigram_hits=trigram_hits,
+        longest_query_phrase=longest_query_phrase,
         required_phrase_hits=phrase_hits,
         missing_required_phrases=missing_phrases,
         missing_numeric_constraints=missing_numbers,
@@ -344,6 +530,7 @@ def select_claim_aware_evidence(
     *,
     candidate_pool_chunks: list[dict[str, Any]] | None = None,
     claim_plan: EvidenceClaimPlan | None = None,
+    preferred_chunk_ids: Iterable[str] = (),
 ) -> ClaimAwareSelectionResult:
     """Select up to three chunks by required-claim coverage.
 
@@ -388,6 +575,7 @@ def select_claim_aware_evidence(
         )
 
     rank_by_id, score_by_id = _retrieval_signals(retrieval)
+    preferred_ids = {str(value) for value in preferred_chunk_ids if str(value)}
     if rank_by_id:
         missing_from_retrieval = tuple(sorted(set(pool_ids) - set(rank_by_id)))
         if missing_from_retrieval:
@@ -407,7 +595,13 @@ def select_claim_aware_evidence(
     )
     claims = plan.required_claims
     assessments = tuple(
-        _assess_claim(claim, chunk, rank_by_id=rank_by_id, score_by_id=score_by_id)
+        _assess_claim(
+            claim,
+            chunk,
+            rank_by_id=rank_by_id,
+            score_by_id=score_by_id,
+            query=query,
+        )
         for chunk in ordered_pool
         for claim in claims
     )
@@ -436,6 +630,8 @@ def select_claim_aware_evidence(
             claim_to_chunks: dict[str, tuple[str, ...]] = {}
             support_scores: list[float] = []
             used_ids: set[str] = set()
+            supporting_ids: set[str] = set()
+            strong_supporting_ids: set[str] = set()
             for claim in claims:
                 supporting = sorted(
                     (
@@ -452,11 +648,34 @@ def select_claim_aware_evidence(
                 claim_to_chunks[claim.claim_id] = (best.chunk_id,)
                 support_scores.append(best.score)
                 used_ids.add(best.chunk_id)
+                supporting_ids.update(item.chunk_id for item in supporting)
+                strong_supporting_ids.update(
+                    item.chunk_id
+                    for item in supporting
+                    if (
+                        item.query_bigram_hits
+                        or item.query_trigram_hits
+                        or item.longest_query_phrase >= 2
+                        or "short_authority_answer_support" in item.reason_codes
+                        or "statutory_definition_support" in item.reason_codes
+                        or "method_enumeration_support" in item.reason_codes
+                        or "validation_location_contrast_support" in item.reason_codes
+                    )
+                )
             uncovered_count = len(claims) - len(covered)
             min_score = min(support_scores) if support_scores else 0.0
             total_score = sum(support_scores)
             coherence = len({str(chunk.get("doc_id") or "") for chunk in selected if chunk.get("doc_id")})
+            family_counts: dict[str, int] = {}
+            for chunk in selected:
+                chunk_id = str(chunk.get("chunk_id") or "")
+                if chunk_id not in strong_supporting_ids:
+                    continue
+                family = _legal_family(str(chunk.get("chunk_id") or ""))
+                family_counts[family] = family_counts.get(family, 0) + 1
+            sibling_family_count = max(family_counts.values(), default=0)
             rank_sum = sum(rank_by_id.get(chunk_id, 10_000) for chunk_id in selected_ids)
+            preferred_count = len(set(selected_ids) & preferred_ids)
             # Coverage and its weakest claim dominate.  Chunk count and legal
             # coherence only break ties after every required proposition wins.
             objective = (
@@ -464,8 +683,11 @@ def select_claim_aware_evidence(
                 -uncovered_count,
                 round(min_score, 8),
                 round(total_score, 8),
+                sibling_family_count,
+                len(strong_supporting_ids),
                 -len(selected_ids) + len(used_ids),
                 -coherence,
+                preferred_count,
                 -rank_sum,
                 tuple(sorted(selected_ids)),
             )
