@@ -92,6 +92,7 @@ def verify_claim_aware_answer(
         answer=answer,
         citations=citation_ids,
         admitted_chunks=admitted_chunks,
+        query=query,
     )
     issues.extend(legacy_report.get("issues") or [])
     # Stable de-duplication keeps telemetry deterministic when two checks find

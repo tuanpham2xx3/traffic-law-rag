@@ -249,11 +249,14 @@ class UrlLibGeminiProvider:
     def generate(self, *, prompt: str, model_id: str, api_key: str, timeout_seconds: float) -> dict[str, Any]:
         generation_config: dict[str, Any] = {
             "maxOutputTokens": self.max_output_tokens,
+            # The runtime contract is JSON-shaped for every model, not only
+            # Gemma.  Enforce that at the provider boundary so legal-candidate
+            # responses do not drift between JSON objects, prose, and markdown.
+            "responseMimeType": "application/json",
         }
         if model_id in GEMMA4_MODELS:
             generation_config.update(
                 {
-                    "responseMimeType": "application/json",
                     "thinkingConfig": {"thinkingLevel": "minimal"},
                 }
             )

@@ -55,6 +55,12 @@ NEGATED_ANSWER_PHRASES = (
     "khong duoc",
     "khong bi",
 )
+EXCEPTION_MARKERS = (
+    "tru truong hop",
+    "ngoai tru",
+    "tru khi",
+    "ngoai le",
+)
 
 
 @dataclass(frozen=True)
@@ -115,6 +121,30 @@ def _required_phrases(query: str) -> tuple[str, ...]:
     folded = normalize_text(query)
     bounded = f" {folded} "
     return tuple(phrase for phrase in ISSUE_PHRASES if f" {phrase} " in bounded)
+
+
+def _exception_context_supports_negation(*, query: str, evidence: str) -> bool:
+    """Allow a negated answer only when the cited text states its exception.
+
+    A source may state the general rule positively and encode the answer as an
+    exception, for example ``phai dua xe ... (tru truong hop dang ky xe truc
+    tuyen toan trinh)``.  The old lexical check treated the valid exception as
+    an unsupported negation.  Require query terms to occur in the exception
+    clause so an unrelated exception cannot authorize a broad negative claim.
+    """
+
+    query_terms = _query_terms(query)
+    if len(query_terms) < 2:
+        return False
+    for marker in EXCEPTION_MARKERS:
+        if marker not in evidence:
+            continue
+        exception_tail = evidence.split(marker, 1)[1]
+        exception_clause = re.split(r"[.;)]", exception_tail, maxsplit=1)[0]
+        exception_terms = set(exception_clause.split())
+        if len(query_terms & exception_terms) >= 2:
+            return True
+    return False
 
 
 def _query_phrase_hits(query: str, folded_chunk: str) -> tuple[int, int]:
@@ -261,6 +291,7 @@ def verify_legal_candidate_answer(
     answer: str,
     citations: Iterable[str],
     admitted_chunks: list[dict[str, Any]],
+    query: str = "",
 ) -> dict[str, Any]:
     """Conservatively verify a generated answer against admitted evidence."""
 
@@ -297,9 +328,14 @@ def verify_legal_candidate_answer(
     if unsupported_numbers:
         issues.append({"code": "legal_candidate_number_unsupported", "severity": "error", "message": "answer contains a number absent from cited evidence"})
 
+    exception_supports_negation = _exception_context_supports_negation(
+        query=normalize_text(query),
+        evidence=evidence,
+    )
     unsupported_negations = [
         phrase for phrase in NEGATED_ANSWER_PHRASES
         if phrase in answer_folded and phrase not in evidence
+        and not exception_supports_negation
     ]
     if unsupported_negations:
         issues.append({"code": "legal_candidate_polarity_unsupported", "severity": "error", "message": "answer introduces a negation absent from cited evidence"})

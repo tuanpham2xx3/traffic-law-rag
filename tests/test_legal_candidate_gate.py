@@ -81,6 +81,21 @@ def test_candidate_answer_accepts_source_grounded_condition() -> None:
     assert report["verdict"] == "passed"
 
 
+def test_candidate_answer_accepts_query_matched_exception_negation() -> None:
+    chunk = registration_chunk()
+    chunk["text"] = (
+        "Phai dua xe den co quan dang ky xe de kiem tra, "
+        "tru truong hop dang ky xe truc tuyen toan trinh."
+    )
+    report = verify_legal_candidate_answer(
+        query="Dang ky xe truc tuyen toan trinh co can dua xe den kiem tra khong?",
+        answer="Khong can dua xe den co quan dang ky xe de kiem tra.",
+        citations=[REGISTRATION_ID],
+        admitted_chunks=[chunk],
+    )
+    assert report["verdict"] == "passed"
+
+
 def test_issue_phrase_matching_uses_word_boundaries() -> None:
     phrases = _required_phrases(
         "Khi gặp sự cố kỹ thuật hoặc trường hợp bất khả kháng buộc phải dừng xe trong hầm đường bộ, người lái phải làm gì?"
