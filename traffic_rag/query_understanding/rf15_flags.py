@@ -16,11 +16,12 @@ class RF15Flags:
     llm_slot_assistant_shadow: bool = True
     llm_slot_assistant_kill_switch: bool = False
     legal_candidate_mode: str = "off"
+    legal_candidate_canary_percent: float = 0.0
     legal_candidate_kill_switch: bool = False
 
     @property
     def legal_candidate_enabled(self) -> bool:
-        return self.legal_candidate_mode in {"shadow", "serve"} and not self.legal_candidate_kill_switch
+        return self.legal_candidate_mode in {"shadow", "canary", "serve"} and not self.legal_candidate_kill_switch
 
     @classmethod
     def from_env(cls) -> "RF15Flags":
@@ -35,8 +36,14 @@ class RF15Flags:
             else os.getenv("TRAFFIC_RAG_RF15_MODE", "").strip().lower() == "serve"
         )
         candidate_mode = os.getenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", "off").strip().lower()
-        if candidate_mode not in {"off", "shadow", "serve"}:
+        if candidate_mode not in {"off", "shadow", "canary", "serve"}:
             candidate_mode = "off"
+        try:
+            canary_percent = float(os.getenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_CANARY_PERCENT", "0"))
+        except ValueError:
+            canary_percent = 0.0
+        if not 0.0 <= canary_percent <= 5.0:
+            canary_percent = 0.0
         return cls(
             enabled,
             _bool("TRAFFIC_RAG_RF15_SHADOW_MODE", True),
@@ -46,5 +53,6 @@ class RF15Flags:
             _bool("TRAFFIC_RAG_RF15_LLM_SLOTS_SHADOW", True),
             _bool("TRAFFIC_RAG_RF15_LLM_SLOTS_KILL_SWITCH", False),
             candidate_mode,
+            canary_percent,
             _bool("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_KILL_SWITCH", False),
         )

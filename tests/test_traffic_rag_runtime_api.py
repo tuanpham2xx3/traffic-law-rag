@@ -513,7 +513,7 @@ def test_rf15_legal_candidate_serve_answers_only_from_admitted_evidence(tmp_path
     assert result["citations"] == [LegalCandidateRetriever.CHUNK_ID]
     assert result["meta"]["route_decision"]["rf15_legal_candidate"] is True
     assert result["meta"]["evidence_gate"]["legal_candidate"]["passed"] is True
-    assert result["meta"]["source_verification"]["verifier_version"] == "rf15-legal-candidate-evidence-v1"
+    assert result["meta"]["source_verification"]["verifier_version"] == "rf15-claim-aware-verifier-v1"
     assert retriever.retrieve_calls == 1
     assert len(provider.calls) == 1
 

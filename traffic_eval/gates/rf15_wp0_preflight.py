@@ -29,6 +29,8 @@ from traffic_rag.runtime.legal_candidate_gate import (
     evaluate_legal_candidate_gate,
     verify_legal_candidate_answer,
 )
+from traffic_rag.runtime.legal_candidate_selector import select_claim_aware_evidence
+from traffic_rag.runtime.legal_claims import build_evidence_claim_plan
 from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig
 
 
@@ -45,7 +47,12 @@ MATRIX_FIELDS = (
     "canonical_locations", "corpus_hit", "retrieval_hit_at_10",
     "retrieval_hit_at_20", "retrieval_hit_at_50", "location_hit",
     "gate_pass", "gate_reason_code", "candidate_pool_ids", "admitted_ids",
-    "admission_hit_any", "admission_hit_all", "generation_citation_hit",
+    "admission_hit_any", "admission_hit_all", "admission_proxy_hit",
+    "generation_citation_hit",
+    "claim_plan_disposition", "claim_count", "selector_pass",
+    "selector_reason_code", "selector_admitted_ids", "selector_covered_claim_ids",
+    "selector_uncovered_claim_ids", "selector_admission_hit_any",
+    "selector_admission_hit_all", "selector_missing_claim_count",
     "final_verifier_pass",
     "prompt_ids", "primary_failure_bucket", "secondary_signals",
     "oracle_verifier_reason_codes", "generation_reason_codes", "final_verdict",
@@ -104,7 +111,15 @@ def _rank_map(retrieval: dict[str, Any]) -> dict[str, int]:
     }
 
 
-def _reason_bucket(*, corpus_hit: bool, hit10: bool, hit50: bool | str, gate_pass: bool) -> str:
+def _reason_bucket(
+    *,
+    corpus_hit: bool,
+    hit10: bool,
+    hit50: bool | str,
+    gate_pass: bool,
+    admission_any: bool = False,
+    admission_all: bool = False,
+) -> str:
     if not corpus_hit:
         return "corpus_missing"
     if hit50 is False:
@@ -113,6 +128,10 @@ def _reason_bucket(*, corpus_hit: bool, hit10: bool, hit50: bool | str, gate_pas
         return "rerank_miss"
     if not gate_pass:
         return "admission_filter_miss"
+    if not admission_any:
+        return "admission_selection_miss"
+    if not admission_all:
+        return "partial_admission_miss"
     return ""
 
 
@@ -225,6 +244,24 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
             "gate_reason_code": "not_candidate_route",
             "candidate_pool_ids": [],
             "admitted_ids": [],
+            "admission_hit_any": False,
+            "admission_hit_all": False,
+            "admission_proxy_hit": False,
+            # Kept as an explicitly unavailable compatibility column.  It is
+            # never populated from admission; generation requires a provider
+            # fixture and a real generated citation list.
+            "generation_citation_hit": None,
+            "final_verifier_pass": False,
+            "claim_plan_disposition": "not_candidate_route",
+            "claim_count": 0,
+            "selector_pass": False,
+            "selector_reason_code": "not_candidate_route",
+            "selector_admitted_ids": [],
+            "selector_covered_claim_ids": [],
+            "selector_uncovered_claim_ids": [],
+            "selector_admission_hit_any": False,
+            "selector_admission_hit_all": False,
+            "selector_missing_claim_count": 0,
             "prompt_ids": [],
             "primary_failure_bucket": "",
             "secondary_signals": [],
@@ -267,22 +304,44 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
             context_chunks,
             candidate_pool_chunks=pool_chunks or None,
         )
+        claim_plan = build_evidence_claim_plan(query)
+        selector = select_claim_aware_evidence(
+            query,
+            retrieval,
+            context_chunks,
+            candidate_pool_chunks=pool_chunks or None,
+            claim_plan=claim_plan,
+        )
         admitted = list(gate.admitted_chunk_ids)
         result["gate_pass"] = gate.passed
         result["gate_reason_code"] = gate.reason_code
         result["admitted_ids"] = admitted
         result["prompt_ids"] = admitted
+        expected_admitted = [value for value in expected if value in set(admitted)]
+        result["admission_hit_any"] = bool(expected_admitted)
+        result["admission_hit_all"] = bool(expected) and len(expected_admitted) == len(expected)
+        result["admission_proxy_hit"] = result["admission_hit_any"]
+        selector_admitted = list(selector.admitted_chunk_ids)
+        selector_expected_admitted = [value for value in expected if value in set(selector_admitted)]
+        result["claim_plan_disposition"] = claim_plan.disposition
+        result["claim_count"] = len(claim_plan.required_claims)
+        result["selector_pass"] = selector.passed
+        result["selector_reason_code"] = selector.reason_code
+        result["selector_admitted_ids"] = selector_admitted
+        result["selector_covered_claim_ids"] = list(selector.covered_claim_ids)
+        result["selector_uncovered_claim_ids"] = list(selector.uncovered_claim_ids)
+        result["selector_admission_hit_any"] = bool(selector_expected_admitted)
+        result["selector_admission_hit_all"] = bool(expected) and len(selector_expected_admitted) == len(expected)
+        result["selector_missing_claim_count"] = len(selector.uncovered_claim_ids)
         result["primary_failure_bucket"] = _reason_bucket(
             corpus_hit=result["corpus_hit"],
             hit10=result["retrieval_hit_at_10"],
             hit50=result["retrieval_hit_at_50"],
             gate_pass=gate.passed,
+            admission_any=result["admission_hit_any"],
+            admission_all=result["admission_hit_all"],
         )
         result["secondary_signals"] = list(getattr(gate, "secondary_signals", ()))
-        expected_admitted = [value for value in expected if value in set(admitted)]
-        result["admission_hit_any"] = bool(expected_admitted)
-        result["admission_hit_all"] = bool(expected) and len(expected_admitted) == len(expected)
-        result["generation_citation_hit"] = result["admission_hit_any"]
         if result["admission_hit_any"]:
             report = verify_legal_candidate_answer(
                 answer=str(case.get("expected_answer") or ""),
@@ -292,18 +351,26 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
             result["oracle_verifier_reason_codes"] = [item.get("code") for item in report.get("issues") or []]
             result["final_verifier_pass"] = report.get("verdict") == "passed"
             result["final_verdict"] = "oracle_verifier_pass" if result["final_verifier_pass"] else "oracle_verifier_reject"
+            if not result["final_verifier_pass"] and result["admission_hit_all"]:
+                result["primary_failure_bucket"] = "verifier_miss"
             counts["final_verifier_pass" if report.get("verdict") == "passed" else "final_verifier_reject"] += 1
         else:
             result["final_verifier_pass"] = False
             result["final_verdict"] = "admission_miss"
         counts["admission_hit_any" if result["admission_hit_any"] else "admission_miss"] += 1
         counts["admission_hit_all" if result["admission_hit_all"] else "admission_not_all"] += 1
+        counts["selector_admission_hit_any" if result["selector_admission_hit_any"] else "selector_admission_miss"] += 1
+        counts["selector_admission_hit_all" if result["selector_admission_hit_all"] else "selector_admission_not_all"] += 1
         rows.append(result)
 
     candidate_rows = [row for row in rows if row["scope_disposition"] == "evidence_candidate" and row["answerable"]]
     total_expected = sum(len(row["required_citation_ids"]) for row in candidate_rows)
     recovered_expected = sum(
         len(set(row["required_citation_ids"]) & set(row["admitted_ids"])) for row in candidate_rows
+    )
+    selector_recovered_expected = sum(
+        len(set(row["required_citation_ids"]) & set(row["selector_admitted_ids"]))
+        for row in candidate_rows
     )
     unsupported_scope = counts["unanswerable_reason_explicitly_unsupported_legal_domain"]
     bypass_or_generic = (
@@ -335,8 +402,17 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
         "location_hit": metric("location_hit", sum(bool(row["location_hit"]) for row in candidate_rows), len(candidate_rows)),
         "admission_hit_any": metric("admission_hit_any", sum(bool(row.get("admission_hit_any")) for row in candidate_rows), len(candidate_rows)),
         "admission_hit_all": metric("admission_hit_all", sum(bool(row.get("admission_hit_all")) for row in candidate_rows), len(candidate_rows)),
-        "generation_citation_hit": metric("generation_citation_hit", sum(bool(row.get("generation_citation_hit")) for row in candidate_rows), len(candidate_rows)),
+        "admission_proxy_hit": metric("admission_proxy_hit", sum(bool(row.get("admission_proxy_hit")) for row in candidate_rows), len(candidate_rows)),
+        "generation_citation_hit": metric(
+            "generation_citation_hit",
+            0,
+            0,
+            unavailable=len(candidate_rows),
+        ),
         "final_verifier_pass": metric("final_verifier_pass", sum(bool(row.get("final_verifier_pass")) for row in candidate_rows), len(candidate_rows)),
+        "selector_admission_hit_any": metric("selector_admission_hit_any", sum(bool(row.get("selector_admission_hit_any")) for row in candidate_rows), len(candidate_rows)),
+        "selector_admission_hit_all": metric("selector_admission_hit_all", sum(bool(row.get("selector_admission_hit_all")) for row in candidate_rows), len(candidate_rows)),
+        "selector_pass": metric("selector_pass", sum(bool(row.get("selector_pass")) for row in candidate_rows), len(candidate_rows)),
     }
     metrics = {
         "gold_total": len(rows),
@@ -352,6 +428,7 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
         "case_level_any_admission_rate": round(sum(bool(row.get("admission_hit_any")) for row in candidate_rows) / len(candidate_rows), 6) if candidate_rows else 0.0,
         "all_hit_cases": sum(bool(row.get("admission_hit_all")) for row in candidate_rows),
         "micro_citation_recall": round(recovered_expected / total_expected, 6) if total_expected else 0.0,
+        "selector_micro_citation_recall": round(selector_recovered_expected / total_expected, 6) if total_expected else 0.0,
         "final_verifier_pass": counts["final_verifier_pass"],
         "final_verifier_reject": counts["final_verifier_reject"],
         **metric_contract,
@@ -365,6 +442,10 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
             len(set(row["required_citation_ids"]) & set(row["admitted_ids"]))
             for row in split_rows
         )
+        split_selector_recovered = sum(
+            len(set(row["required_citation_ids"]) & set(row["selector_admitted_ids"]))
+            for row in split_rows
+        )
         split_metrics[split] = {
             "candidate_answerable": len(split_rows),
             "any_hit": sum(bool(row.get("admission_hit_any")) for row in split_rows),
@@ -372,6 +453,9 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
             "expected_citation_total": split_expected,
             "recovered_expected_citation_total": split_recovered,
             "micro_citation_recall": round(split_recovered / split_expected, 6) if split_expected else 0.0,
+            "selector_any_hit": sum(bool(row.get("selector_admission_hit_any")) for row in split_rows),
+            "selector_all_hit": sum(bool(row.get("selector_admission_hit_all")) for row in split_rows),
+            "selector_micro_citation_recall": round(split_selector_recovered / split_expected, 6) if split_expected else 0.0,
             "final_verifier_pass": sum(bool(row.get("final_verifier_pass")) for row in split_rows),
         }
     baseline = {
@@ -387,8 +471,12 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
             "location_hit": "all required canonical legal locations exist in the explicit corpus",
             "admission_hit_any": "at least one required citation is admitted",
             "admission_hit_all": "all required citations are admitted",
-            "generation_citation_hit": "oracle fixture proxy: generation input has an admitted required citation",
+            "admission_proxy_hit": "backward-compatible admission proxy; true means at least one required citation was admitted",
+            "generation_citation_hit": "unavailable until a provider fixture returns generated citations; never inferred from admission",
             "final_verifier_pass": "existing deterministic verifier passes the Gold answer against admitted citations",
+            "selector_admission_hit_any": "shadow selector admits at least one required citation; no provider answer is generated",
+            "selector_admission_hit_all": "shadow selector admits all required citations; no provider answer is generated",
+            "selector_pass": "shadow selector covers every extracted required claim",
         },
         "safety": {
             "full_gold_unanswerable_total": metrics["full_gold_unanswerable_total"],
@@ -425,6 +513,7 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
         f"- Unanswerable breakdown: `unsupported_scope` **{unsupported_scope}**; non-candidate bypass/generic **{bypass_or_generic}**; unknown **0**\n"
         f"- Any admission hit: **{metrics['case_level_any_admission_hit']}/{metrics['candidate_answerable']}** ({metrics['case_level_any_admission_rate']:.2%})\n"
         f"- All-hit: **{metrics['all_hit_cases']}/{metrics['candidate_answerable']}**; micro recall: **{metrics['micro_citation_recall']:.2%}**\n"
+        f"- Selector shadow any-hit: **{metrics['selector_admission_hit_any']['numerator']}/{metrics['selector_admission_hit_any']['denominator']}**; selector micro recall: **{metrics['selector_micro_citation_recall']:.2%}**\n"
         f"- Full-Gold safety status: **{baseline['safety']['status']}**\n\n"
         "Raw queries are excluded from the matrix; `query_hmac` is the only query correlation field.\n",
         encoding="utf-8",
@@ -500,7 +589,9 @@ def evaluate(*, root: Path = Path("."), gold_paths: Iterable[Path] = DEFAULT_GOL
             field: metric(field)
             for field in (
                 "corpus_hit", "retrieval_hit_at_10", "retrieval_hit_at_20", "retrieval_hit_at_50",
-                "location_hit", "admission_hit_any", "admission_hit_all", "generation_citation_hit",
+                "location_hit", "admission_hit_any", "admission_hit_all", "admission_proxy_hit",
+                "generation_citation_hit",
+                "selector_admission_hit_any", "selector_admission_hit_all", "selector_pass",
                 "final_verifier_pass",
             )
         },

@@ -298,7 +298,7 @@ class UrlLibGeminiProvider:
 def validate_structured_response(response: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(response, dict):
         raise GeminiRuntimeError("malformed_response")
-    if set(response) != {"answer", "citations"}:
+    if not set(response) <= {"answer", "citations", "claim_support"} or not {"answer", "citations"} <= set(response):
         raise GeminiRuntimeError("malformed_response")
     answer = response.get("answer")
     citations = response.get("citations", [])
@@ -306,7 +306,20 @@ def validate_structured_response(response: dict[str, Any]) -> dict[str, Any]:
         raise GeminiRuntimeError("malformed_response")
     if not isinstance(citations, list) or not all(isinstance(item, str) for item in citations):
         raise GeminiRuntimeError("malformed_response")
-    return {"answer": answer, "citations": citations}
+    parsed: dict[str, Any] = {"answer": answer, "citations": citations}
+    if "claim_support" in response:
+        claim_support = response.get("claim_support")
+        if not isinstance(claim_support, dict):
+            raise GeminiRuntimeError("malformed_response")
+        if not all(
+            isinstance(claim_id, str)
+            and isinstance(chunk_ids, list)
+            and all(isinstance(chunk_id, str) for chunk_id in chunk_ids)
+            for claim_id, chunk_ids in claim_support.items()
+        ):
+            raise GeminiRuntimeError("malformed_response")
+        parsed["claim_support"] = claim_support
+    return parsed
 
 
 def usage_projection(response: dict[str, Any] | None = None) -> dict[str, int]:

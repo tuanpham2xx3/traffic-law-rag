@@ -15,7 +15,7 @@ CHUNKS = Path("data/laws/runtime/corpus/current/corpus_v1_chunks.jsonl")
 METRICS = {
     "corpus_hit", "retrieval_hit_at_10", "retrieval_hit_at_20",
     "retrieval_hit_at_50", "location_hit", "admission_hit_any",
-    "admission_hit_all", "generation_citation_hit", "final_verifier_pass",
+    "admission_hit_all", "admission_proxy_hit", "final_verifier_pass",
 }
 
 
@@ -48,6 +48,13 @@ def test_full_gold_scope_safety_and_metric_contract(wp0) -> None:
     assert METRICS <= set(metrics)
     available = METRICS
     assert all(metrics[name]["denominator"] == 42 for name in available)
+    assert metrics["generation_citation_hit"] == {
+        "name": "generation_citation_hit",
+        "numerator": 0,
+        "denominator": 0,
+        "rate": None,
+        "unavailable": 42,
+    }
     assert metrics["retrieval_hit_at_20"]["unavailable"] == 0
     assert metrics["retrieval_hit_at_50"]["unavailable"] == 0
     assert baseline["split_metrics"]["validation"]["expected_citation_total"] == 12
@@ -76,7 +83,8 @@ def test_deterministic_and_no_raw_query(wp0, tmp_path: Path) -> None:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 120
     assert "question" not in rows[0]
-    assert "generation_citation_hit" in rows[0]
+    assert "admission_proxy_hit" in rows[0]
+    assert rows[0]["generation_citation_hit"] in {"", "None"}
     assert "final_verifier_pass" in rows[0]
     candidate_rows = [row for row in rows if row["scope_disposition"] == "evidence_candidate" and row["answerable"] == "True"]
     assert all(row["retrieval_hit_at_20"] in {"True", "False"} for row in candidate_rows)
