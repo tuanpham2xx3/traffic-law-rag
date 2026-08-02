@@ -1,9 +1,42 @@
 # RF15 Citation Recovery Improvement Plan
 
 Ngày lập: 2026-08-02  
-Trạng thái: `ready_for_implementation_after_preflight`  
+Trạng thái: `implementation_m1_complete_pending_provider_e2e_holdout_rollout`
 Phạm vi: RF15 legal-candidate route, retrieval, evidence admission, citation generation, verifier và controlled rollout.  
 Mục tiêu: nâng citation recovery hiện tại từ 54,76% lên tối thiểu 80% mà không làm suy giảm cơ chế fail-closed.
+
+## 0. Implementation checkpoint — 2026-08-02
+
+WP0, WP1, WP2, WP3 và phần admission cốt lõi của WP4 đã được triển khai trong canonical source tree. Kết quả này là implementation checkpoint, chưa phải Go cho provider E2E hoặc controlled rollout.
+
+Artifacts tái lập được tạo bởi:
+
+```text
+python -m traffic_eval.gates.rf15_wp0_preflight --out-dir .tmp/rf15-wp0-merged --chunks-path data/laws/chunks/corpus_v1_chunks.jsonl
+```
+
+Snapshot sau implementation:
+
+| Metric | Kết quả |
+|---|---:|
+| Candidate denominator | 42 |
+| Any-hit admission | 36/42 = 85,71% |
+| All-hit admission | 31/42 = 73,81% |
+| Micro citation recall | 41/56 = 73,21% |
+| Validation micro recall | 8/12 = 66,67% |
+| Retrieval hit@10 / hit@50 | 34/42 / 40/42 |
+| Final verifier pass | 34/42 = 80,95%; 34/36 trên recovered cases |
+| Full-Gold safety | pass; 120 cases, 15 unanswerable, 0 candidate-route unanswerable |
+
+Đã triển khai:
+
+1. WP0 preflight với metric contract, HMAC query correlation, manifest fingerprint, failure matrix và full-Gold safety audit.
+2. Runtime candidate pool bounded tối đa 50, tách khỏi top-10 prompt context; safe-router pool được merge có giới hạn với BM25 base fallback.
+3. Legal-aware admission dùng official source, precise legal location, content hash, BM25 score, overlap và exact query phrase reranking; issue phrase là tín hiệu mềm để không loại sai multi-clause evidence.
+4. RF11-style citation identity adapter chỉ dùng cho evaluation equivalence; provider vẫn fail-closed với exact canonical chunk ID.
+5. Tests mới cho candidate pool, phrase boundary, deep-pool recovery, adapter fail-closed và WP0 determinism/redaction.
+
+Chưa được đánh dấu hoàn tất: provider fixture/E2E chạy qua `ProductionRuntime`, generation citation binding/retry, sealed holdout độc lập, telemetry/kill-switch drill và controlled rollout WP5–WP8. Validation micro 66,67% cũng chưa đạt target cuối 80%; không được dùng any-hit để thay thế metric này.
 
 ## 1. Quyết định và baseline
 

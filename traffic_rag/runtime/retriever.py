@@ -1126,6 +1126,31 @@ def run_variant(
     raise ValueError(f"unsupported retriever variant: {variant!r}")
 
 
+def _merge_candidate_pool_rows(
+    primary_rows: list[dict[str, Any]],
+    fallback_rows: list[dict[str, Any]],
+    *,
+    limit: int,
+) -> list[dict[str, Any]]:
+    """Interleave bounded safe-router and unfiltered fallback candidates."""
+
+    merged: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for index in range(max(len(primary_rows), len(fallback_rows))):
+        for rows in (primary_rows, fallback_rows):
+            if index >= len(rows):
+                continue
+            row = rows[index]
+            chunk_id = str(row.get("chunk_id") or "")
+            if not chunk_id or chunk_id in seen:
+                continue
+            seen.add(chunk_id)
+            merged.append(dict(row))
+            if len(merged) >= limit:
+                return merged
+    return merged
+
+
 class RuntimeRetriever:
     def __init__(self, config: RuntimeRetrieverConfig | None = None) -> None:
         self.config = config or config_from_env()
@@ -1168,6 +1193,32 @@ class RuntimeRetriever:
             query_date=query_date or self.config.query_date,
         )
         search_latency_ms = (time.perf_counter() - search_started) * 1000
+        candidate_pool_k = min(max(self.config.top_k, self.config.candidate_k), 50)
+        pool_started = time.perf_counter()
+        candidate_pool_rows, candidate_pool_filters = run_variant(
+            variant=self.config.variant,
+            query=query,
+            index=index,
+            top_k=candidate_pool_k,
+            candidate_k=self.config.candidate_k,
+            query_date=query_date or self.config.query_date,
+        )
+        if self.config.variant == RETRIEVER_BM25_SAFE_ROUTER:
+            fallback_rows = search(index, query, top_k=candidate_pool_k)
+            candidate_pool_rows = _merge_candidate_pool_rows(
+                candidate_pool_rows,
+                fallback_rows,
+                limit=candidate_pool_k,
+            )
+            candidate_pool_filters = {
+                **candidate_pool_filters,
+                "candidate_pool_merge": {
+                    "strategy": "interleave_safe_router_bm25_base",
+                    "bounded_k": candidate_pool_k,
+                    "fallback": "bm25_base_unfiltered",
+                },
+            }
+        candidate_pool_latency_ms = (time.perf_counter() - pool_started) * 1000
         ranking_started = time.perf_counter()
         ranked_chunks = []
         for rank, row in enumerate(rows, start=1):
@@ -1195,6 +1246,21 @@ class RuntimeRetriever:
                     **scenario_metadata,
                 }
             )
+        candidate_pool = []
+        for pool_rank, row in enumerate(candidate_pool_rows[:candidate_pool_k], start=1):
+            chunk_id = str(row["chunk_id"])
+            chunk = self.chunks_by_id.get(chunk_id) or {}
+            candidate_pool.append(
+                {
+                    "rank": pool_rank,
+                    "pool_rank": pool_rank,
+                    "chunk_id": chunk_id,
+                    "doc_id": row.get("doc_id") or chunk.get("doc_id"),
+                    "score": row.get("score"),
+                    "bm25_rank": row.get("bm25_rank"),
+                    "title": chunk.get("title"),
+                }
+            )
         ranking_latency_ms = (time.perf_counter() - ranking_started) * 1000
         latency_ms = (time.perf_counter() - started) * 1000
         return {
@@ -1202,13 +1268,14 @@ class RuntimeRetriever:
             "retriever_variant": self.config.variant,
             "config_version": self.config.config_version,
             "top_k": self.config.top_k,
-            "candidate_k": self.config.candidate_k if self.config.variant == RETRIEVER_ROUTED_INTENT_RERANK else None,
+            "candidate_k": candidate_pool_k,
             "bm25_text_mode": self.config.bm25_text_mode,
             "latency_ms": latency_ms,
             "cold_start": cold_start,
             "stage_timings_ms": {
                 "index_load": index_latency_ms,
                 "search": search_latency_ms,
+                "candidate_pool": candidate_pool_latency_ms,
                 "ranked_chunks": ranking_latency_ms,
                 "total": latency_ms,
             },
@@ -1216,6 +1283,15 @@ class RuntimeRetriever:
             "retrieved_chunk_ids": [row["chunk_id"] for row in ranked_chunks],
             "retrieved_doc_ids": [row["doc_id"] for row in ranked_chunks],
             "ranked_chunks": ranked_chunks,
+            "candidate_pool_ids": [row["chunk_id"] for row in candidate_pool],
+            "candidate_pool": candidate_pool,
+            "candidate_pool_metadata": {
+                "requested_k": self.config.candidate_k,
+                "bounded_k": candidate_pool_k,
+                "returned_count": len(candidate_pool),
+                "deep_pool_exported": self.config.variant == RETRIEVER_BM25_SAFE_ROUTER,
+                "filters_applied": candidate_pool_filters,
+            },
             "filters": filters,
             "error": None,
             "fallback": None,

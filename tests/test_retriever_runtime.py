@@ -57,6 +57,38 @@ def test_config_rejects_unknown_retriever_variant():
         config_from_env({"RETRIEVER_VARIANT": "unsafe_new_thing"})
 
 
+def test_runtime_retriever_exports_bounded_candidate_pool_without_raw_query(tmp_path):
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks = [
+        {
+            "chunk_id": f"TT-79-2024-BCA::dieu_{index}::000{index}",
+            "doc_id": "TT-79-2024-BCA",
+            "article_path": {"article": f"Điều {index}"},
+            "text": f"Đăng ký xe nội dung {index}.",
+            "topics": ["vehicle_registration_plates"],
+        }
+        for index in range(1, 4)
+    ]
+    chunks_path.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in chunks) + "\n", encoding="utf-8")
+    retriever = RuntimeRetriever(
+        RuntimeRetrieverConfig(
+            variant=RETRIEVER_BM25_SAFE_ROUTER,
+            chunks_path=chunks_path,
+            top_k=1,
+            candidate_k=99,
+        )
+    )
+
+    query = "Đăng ký xe"
+    result = retriever.retrieve(query, request_id="candidate-pool")
+
+    metadata = result["candidate_pool_metadata"]
+    assert metadata["bounded_k"] == 50
+    assert metadata["returned_count"] == len(result["candidate_pool_ids"])
+    assert set(result["retrieved_chunk_ids"]).issubset(set(result["candidate_pool_ids"]))
+    assert query not in json.dumps(result, ensure_ascii=False)
+
+
 def test_validity_candidate_uses_text_only_normalized_rerank_and_query_date(tmp_path):
     chunks_path = tmp_path / "chunks.jsonl"
     chunks = [

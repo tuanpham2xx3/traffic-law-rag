@@ -866,6 +866,20 @@ class ProductionRuntime:
                 allowed_citations = tuple(item for item in allowed_citations if item in target_ids)
                 evidence_chunks = [item for item in evidence_chunks if str(item.get("chunk_id") or "") in target_ids]
         evidence_gate = evaluate_evidence_gate(retrieval, evidence_chunks)
+        candidate_pool_chunks: list[dict[str, Any]] = []
+        if rf15_legal_candidate is not None and not rf15_leaf_contract:
+            candidate_pool_ids = tuple(str(item) for item in (retrieval.get("candidate_pool_ids") or [])[:50])
+            candidate_pool_chunks = self._context_chunks(
+                retrieval,
+                candidate_pool_ids,
+                retriever=selected_runtime_retriever,
+            )
+            if not evidence_gate.passed and candidate_pool_chunks:
+                pool_evidence_gate = evaluate_evidence_gate(retrieval, candidate_pool_chunks)
+                if pool_evidence_gate.passed:
+                    evidence_gate = pool_evidence_gate
+                    allowed_citations = candidate_pool_ids
+                    evidence_chunks = candidate_pool_chunks
         if not evidence_gate.passed and needs_evidence_gate(retrieval):
             fallback_query = expanded_query_for_gate(query, retrieval)
             if fallback_query != query:
@@ -905,7 +919,19 @@ class ProductionRuntime:
 
         legal_candidate_gate: LegalCandidateGateResult | None = None
         if rf15_legal_candidate is not None:
-            legal_candidate_gate = evaluate_legal_candidate_gate(query, retrieval, evidence_chunks)
+            if not candidate_pool_chunks:
+                candidate_pool_ids = tuple(str(item) for item in (retrieval.get("candidate_pool_ids") or [])[:50])
+                candidate_pool_chunks = self._context_chunks(
+                    retrieval,
+                    candidate_pool_ids,
+                    retriever=selected_runtime_retriever,
+                )
+            legal_candidate_gate = evaluate_legal_candidate_gate(
+                query,
+                retrieval,
+                evidence_chunks,
+                candidate_pool_chunks=candidate_pool_chunks or None,
+            )
             candidate_gate_metadata = {
                 **evidence_gate.as_dict(),
                 "legal_candidate": legal_candidate_gate.as_dict(),
@@ -942,11 +968,9 @@ class ProductionRuntime:
                     evidence_gate=candidate_gate_metadata,
                 ))
             admitted = set(legal_candidate_gate.admitted_chunk_ids)
-            allowed_citations = tuple(item for item in allowed_citations if item in admitted)
-            evidence_chunks = [
-                item for item in evidence_chunks
-                if str(item.get("chunk_id") or "") in admitted
-            ]
+            allowed_citations = tuple(item for item in legal_candidate_gate.admitted_chunk_ids if item in admitted)
+            source_chunks = candidate_pool_chunks or evidence_chunks
+            evidence_chunks = [item for item in source_chunks if str(item.get("chunk_id") or "") in admitted]
 
         def evidence_gate_metadata() -> dict[str, Any]:
             metadata = evidence_gate.as_dict()

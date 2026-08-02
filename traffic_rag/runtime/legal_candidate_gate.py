@@ -66,6 +66,9 @@ class LegalCandidateGateResult:
     query_term_count: int = 0
     best_overlap_count: int = 0
     best_overlap_ratio: float = 0.0
+    primary_failure_bucket: str = ""
+    secondary_signals: tuple[str, ...] = ()
+    candidate_pool_ids: tuple[str, ...] = ()
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -77,6 +80,9 @@ class LegalCandidateGateResult:
             "query_term_count": self.query_term_count,
             "best_overlap_count": self.best_overlap_count,
             "best_overlap_ratio": round(self.best_overlap_ratio, 4),
+            "primary_failure_bucket": self.primary_failure_bucket,
+            "secondary_signals": list(self.secondary_signals),
+            "candidate_pool_ids": list(self.candidate_pool_ids),
         }
 
 
@@ -107,7 +113,24 @@ def _query_terms(query: str) -> set[str]:
 
 def _required_phrases(query: str) -> tuple[str, ...]:
     folded = normalize_text(query)
-    return tuple(phrase for phrase in ISSUE_PHRASES if phrase in folded)
+    bounded = f" {folded} "
+    return tuple(phrase for phrase in ISSUE_PHRASES if f" {phrase} " in bounded)
+
+
+def _query_phrase_hits(query: str, folded_chunk: str) -> tuple[int, int]:
+    """Count exact adjacent query phrases for deterministic legal reranking."""
+
+    query_tokens = normalize_text(query).split()
+    bounded_chunk = f" {folded_chunk} "
+    bigrams = sum(
+        f" {' '.join(query_tokens[index:index + 2])} " in bounded_chunk
+        for index in range(max(len(query_tokens) - 1, 0))
+    )
+    trigrams = sum(
+        f" {' '.join(query_tokens[index:index + 3])} " in bounded_chunk
+        for index in range(max(len(query_tokens) - 2, 0))
+    )
+    return bigrams, trigrams
 
 
 def _has_precise_official_location(chunk: dict[str, Any]) -> bool:
@@ -123,35 +146,46 @@ def evaluate_legal_candidate_gate(
     query: str,
     retrieval: dict[str, Any],
     context_chunks: list[dict[str, Any]],
+    *,
+    candidate_pool_chunks: list[dict[str, Any]] | None = None,
 ) -> LegalCandidateGateResult:
     """Admit only precise official chunks that materially match the query."""
 
     if retrieval.get("error"):
-        return LegalCandidateGateResult(False, "retrieval_error")
+        return LegalCandidateGateResult(False, "retrieval_error", primary_failure_bucket="candidate_pool_miss", secondary_signals=("retrieval_error",))
     terms = _query_terms(query)
     phrases = _required_phrases(query)
     if not terms:
-        return LegalCandidateGateResult(False, "query_has_no_distinctive_legal_terms")
+        return LegalCandidateGateResult(False, "query_has_no_distinctive_legal_terms", primary_failure_bucket="admission_filter_miss", secondary_signals=("no_distinctive_legal_terms",))
+
+    pool = candidate_pool_chunks if candidate_pool_chunks is not None else context_chunks
+    pool_ids = tuple(str(chunk.get("chunk_id") or "") for chunk in pool if isinstance(chunk, dict))
 
     rank_by_id = {
         str(row.get("chunk_id") or ""): int(row.get("rank") or 10_000)
-        for row in (retrieval.get("ranked_chunks") or [])
+        for row in (retrieval.get("candidate_pool") or retrieval.get("ranked_chunks") or [])
         if isinstance(row, dict)
     }
-    candidates: list[tuple[int, int, float, str]] = []
+    score_by_id = {
+        str(row.get("chunk_id") or ""): float(row.get("score") or 0.0)
+        for row in (retrieval.get("candidate_pool") or retrieval.get("ranked_chunks") or [])
+        if isinstance(row, dict)
+    }
+    max_retrieval_score = max(score_by_id.values(), default=0.0)
+    candidates: list[tuple[float, int, str]] = []
     best_overlap = 0
     best_ratio = 0.0
     saw_precise_source = False
     saw_phrase_mismatch = False
-    for chunk in context_chunks:
+    for chunk in pool:
         if not isinstance(chunk, dict) or not _has_precise_official_location(chunk):
             continue
         saw_precise_source = True
         chunk_id = str(chunk.get("chunk_id") or "")
         folded = normalize_text(_text(chunk))
-        if phrases and any(phrase not in folded for phrase in phrases):
+        phrase_hits = sum(f" {phrase} " in f" {folded} " for phrase in phrases)
+        if phrases and not phrase_hits:
             saw_phrase_mismatch = True
-            continue
         overlap = len(terms & set(folded.split()))
         ratio = overlap / max(len(terms), 1)
         best_overlap = max(best_overlap, overlap)
@@ -161,7 +195,26 @@ def evaluate_legal_candidate_gate(
         # procedure and licensing provisions.
         if overlap < 2 or ratio < 0.34:
             continue
-        candidates.append((rank_by_id.get(chunk_id, 10_000), -overlap, -ratio, chunk_id))
+        # The candidate pool is deliberately deeper than prompt context. Keep
+        # BM25 as the primary semantic signal, then add deterministic lexical
+        # evidence so a precise result at ranks 11-50 can recover before the
+        # three-chunk cap. Issue phrases are soft signals: requiring every
+        # phrase in one chunk incorrectly rejects multi-clause answers.
+        bigram_hits, trigram_hits = _query_phrase_hits(query, folded)
+        normalized_retrieval_score = (
+            score_by_id.get(chunk_id, 0.0) / max_retrieval_score
+            if max_retrieval_score > 0.0
+            else 0.0
+        )
+        ranking_score = (
+            (4.0 * normalized_retrieval_score)
+            + (24.0 * overlap)
+            + (12.0 * ratio)
+            + (24.0 * bigram_hits)
+            + (12.0 * trigram_hits)
+            + (4.0 if rank_by_id.get(chunk_id, 10_000) <= 10 else 0.0)
+        )
+        candidates.append((ranking_score, rank_by_id.get(chunk_id, 10_000), chunk_id))
 
     if not candidates:
         reason = (
@@ -174,14 +227,23 @@ def evaluate_legal_candidate_gate(
         return LegalCandidateGateResult(
             False,
             reason,
+            primary_failure_bucket="candidate_pool_miss" if not pool_ids else "admission_filter_miss",
+            secondary_signals=tuple(
+                signal for signal, present in (
+                    ("candidate_pool_empty", not pool_ids),
+                    ("required_issue_phrase_missing", saw_phrase_mismatch and bool(phrases)),
+                    ("insufficient_query_evidence_overlap", best_overlap < 2 or best_ratio < 0.34),
+                ) if present
+            ),
+            candidate_pool_ids=pool_ids,
             required_phrases=phrases,
             query_term_count=len(terms),
             best_overlap_count=best_overlap,
             best_overlap_ratio=best_ratio,
         )
 
-    candidates.sort()
-    admitted = tuple(item[3] for item in candidates[:MAX_ADMITTED_CHUNKS])
+    candidates.sort(key=lambda item: (-item[0], item[1], item[2]))
+    admitted = tuple(item[2] for item in candidates[:MAX_ADMITTED_CHUNKS])
     return LegalCandidateGateResult(
         True,
         "precise_official_query_evidence",
@@ -190,6 +252,7 @@ def evaluate_legal_candidate_gate(
         query_term_count=len(terms),
         best_overlap_count=best_overlap,
         best_overlap_ratio=best_ratio,
+        candidate_pool_ids=pool_ids,
     )
 
 

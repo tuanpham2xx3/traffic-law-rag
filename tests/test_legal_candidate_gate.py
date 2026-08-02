@@ -1,4 +1,5 @@
 from traffic_rag.runtime.legal_candidate_gate import (
+    _required_phrases,
     evaluate_legal_candidate_gate,
     verify_legal_candidate_answer,
 )
@@ -78,3 +79,49 @@ def test_candidate_answer_accepts_source_grounded_condition() -> None:
         admitted_chunks=[registration_chunk()],
     )
     assert report["verdict"] == "passed"
+
+
+def test_issue_phrase_matching_uses_word_boundaries() -> None:
+    phrases = _required_phrases(
+        "Khi gặp sự cố kỹ thuật hoặc trường hợp bất khả kháng buộc phải dừng xe trong hầm đường bộ, người lái phải làm gì?"
+    )
+
+    assert "hang b" not in phrases
+
+
+def test_candidate_pool_can_recover_precise_chunk_outside_prompt_context() -> None:
+    expected_id = "LAW-TTATGTDB-2024::dieu_26::khoan_2::0015"
+    distractors = [
+        {
+            "chunk_id": f"LAW-TTATGTDB-2024::dieu_{index}::khoan_1::000{index}",
+            "doc_id": "LAW-TTATGTDB-2024",
+            "content_hash": f"sha256:{index}",
+            "article_path": {"article": f"Điều {index}", "clause": "1"},
+            "text": "Quy tắc giao thông chung.",
+        }
+        for index in (10, 11, 12)
+    ]
+    expected = {
+        "chunk_id": expected_id,
+        "doc_id": "LAW-TTATGTDB-2024",
+        "content_hash": "sha256:expected",
+        "article_path": {"article": "Điều 26", "clause": "2"},
+        "text": "Gặp sự cố kỹ thuật hoặc bất khả kháng buộc phải dừng xe trong hầm đường bộ.",
+    }
+    chunks = [*distractors, expected]
+    retrieval = {
+        "ranked_chunks": [{"rank": index, "chunk_id": chunk["chunk_id"], "score": 1.0} for index, chunk in enumerate(chunks, 1)],
+        "candidate_pool": [{"rank": index, "chunk_id": chunk["chunk_id"], "score": 1.0} for index, chunk in enumerate(chunks, 1)],
+        "candidate_pool_ids": [chunk["chunk_id"] for chunk in chunks],
+        "error": None,
+    }
+
+    result = evaluate_legal_candidate_gate(
+        "Gặp sự cố kỹ thuật hoặc bất khả kháng buộc phải dừng xe trong hầm đường bộ phải làm gì?",
+        retrieval,
+        distractors,
+        candidate_pool_chunks=chunks,
+    )
+
+    assert result.passed is True
+    assert expected_id in result.admitted_chunk_ids
