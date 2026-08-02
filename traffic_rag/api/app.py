@@ -151,6 +151,8 @@ CLIENT_TAG_LABELS = {
 MAX_CLIENT_TAGS = 8
 MAX_CLIENT_TAG_LENGTH = 40
 SMALLTALK_GREETING_NORMALIZED = {
+    "hi",
+    "hello",
     "xin chao",
     "chao",
     "chao ban",

@@ -172,6 +172,36 @@ def test_store_rejects_illegal_and_terminal_state_transitions(tmp_path):
     assert store.get_request_status(request_id)["status"] == "completed"
 
 
+def test_store_allows_processing_to_clarification_pending_transition(tmp_path):
+    store = SQLiteStore(tmp_path / "runtime.sqlite3")
+    store.migrate()
+    store.create_session(session_hash="session", csrf_hash="csrf", expires_at=time.time() + 60)
+    request_id, created = store.claim_request_for_active_session(
+        session_hash="session",
+        idempotency_hash="idem",
+        request_id="request",
+    )
+    assert created
+    assert store.transition_request(
+        request_id=request_id,
+        from_statuses=("accepted",),
+        to_status="processing",
+    )
+    assert store.transition_request(
+        request_id=request_id,
+        from_statuses=("processing",),
+        to_status="clarification_pending",
+        result={
+            "ok": True,
+            "status": "needs_clarification",
+            "answer": "Bạn vui lòng bổ sung loại phương tiện.",
+        },
+    )
+    stored = store.get_request_status(request_id)
+    assert stored["status"] == "clarification_pending"
+    assert stored["stage"] == "needs_clarification"
+
+
 def test_provider_daily_budget_is_atomic_and_survives_restart(tmp_path):
     path = tmp_path / "runtime.sqlite3"
     first = SQLiteStore(path)

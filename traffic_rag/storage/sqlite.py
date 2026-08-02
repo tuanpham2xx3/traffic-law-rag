@@ -1469,7 +1469,7 @@ class SQLiteStore:
         allowed = {
             "accepted": {"processing", "completed", "cancelled", "expired", "rejected", "clarification_pending"},
             "clarification_pending": {"processing", "cancelled", "expired", "rejected"},
-            "processing": {"completed", "refused", "failed", "expired", "cancelled"},
+            "processing": {"completed", "refused", "failed", "expired", "cancelled", "clarification_pending"},
         }
         if not from_statuses or any(to_status not in allowed.get(status, set()) for status in from_statuses):
             return False
