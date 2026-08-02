@@ -177,10 +177,10 @@ begin
       and c.user_id = p_user_id and c.deleted_at is null
   ) then raise exception 'conversation not found'; end if;
   perform pg_advisory_xact_lock(hashtextextended(p_conversation_id::text, 0));
-  select coalesce(max(sequence_number), 0) + 1
+  select coalesce(max(m.sequence_number), 0) + 1
     into v_sequence_number
-    from public.messages
-   where conversation_id = p_conversation_id;
+    from public.messages m
+   where m.conversation_id = p_conversation_id;
   return query
     insert into public.messages(
       message_id, conversation_id, user_id, request_id, role, content_ciphertext,
@@ -252,10 +252,10 @@ begin
        and c.user_id = p_user_id and c.deleted_at is null;
     if not found then raise exception 'conversation not found'; end if;
     perform pg_advisory_xact_lock(hashtextextended(v_conversation_id::text, 0));
-    select coalesce(max(sequence_number), 0) + 1
+    select coalesce(max(m.sequence_number), 0) + 1
       into v_sequence_number
-      from public.messages
-     where conversation_id = v_conversation_id;
+      from public.messages m
+     where m.conversation_id = v_conversation_id;
   end if;
   insert into public.messages(
     message_id, conversation_id, user_id, request_id, role, content_ciphertext,

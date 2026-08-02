@@ -7,7 +7,7 @@ import jwt
 import pytest
 from cryptography.hazmat.primitives.asymmetric import rsa
 
-from traffic_rag.auth.security import AccessVerifier, AuthError
+from traffic_rag.auth.security import AccessVerifier, AuthError, SupabaseJWTVerifier
 
 
 OWNER = "owner@example.com"
@@ -69,6 +69,30 @@ def _verifier(transport, *, now=None, ttl=300) -> AccessVerifier:
     )
 
 
+def _supabase_claims(now: int, **overrides) -> dict:
+    claims = {
+        "sub": "00000000-0000-0000-0000-000000000001",
+        "aud": "authenticated",
+        "iss": "https://example.supabase.co/auth/v1",
+        "iat": now,
+        "exp": now + 300,
+        "role": "authenticated",
+    }
+    claims.update(overrides)
+    return claims
+
+
+def _supabase_verifier(transport, *, now=None) -> SupabaseJWTVerifier:
+    return SupabaseJWTVerifier(
+        issuer="https://example.supabase.co/auth/v1",
+        audience="authenticated",
+        jwks_url="https://example.supabase.co/auth/v1/.well-known/jwks.json",
+        clock_skew_seconds=0,
+        transport=transport,
+        now=now or time.time,
+    )
+
+
 def test_valid_rs256_assertion_returns_owner_principal():
     now = int(time.time())
     private_key, jwk = _key_pair("current")
@@ -78,6 +102,24 @@ def test_valid_rs256_assertion_returns_owner_principal():
 
     assert principal.email == OWNER
     assert principal.role == "owner"
+    assert len(calls) == 1
+
+
+def test_supabase_user_jwt_accepts_tokens_without_nbf():
+    now = int(time.time())
+    private_key, jwk = _key_pair("supabase")
+    transport, calls = _transport([{"keys": [jwk]}])
+    assertion = jwt.encode(
+        _supabase_claims(now),
+        private_key,
+        algorithm="RS256",
+        headers={"kid": "supabase"},
+    )
+
+    principal = asyncio.run(_supabase_verifier(transport).verify(f"Bearer {assertion}"))
+
+    assert principal.user_id == "00000000-0000-0000-0000-000000000001"
+    assert principal.role == "authenticated"
     assert len(calls) == 1
 
 

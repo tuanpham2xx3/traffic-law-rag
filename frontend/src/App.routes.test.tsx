@@ -383,7 +383,7 @@ describe('App route integration', () => {
     expect(screen.getByRole('textbox', { name: 'Nhập câu hỏi' })).toBeTruthy()
   })
 
-  it('does not remove server history locally while the security session is unavailable', async () => {
+  it('removes authenticated server history while the security session is unavailable', async () => {
     apiMocks.createSession.mockResolvedValue({
       status: 'missing',
       message: 'Can xac minh phien',
@@ -396,9 +396,8 @@ describe('App route integration', () => {
     expect(await screen.findByText('Loaded history')).toBeTruthy()
     await user.click(screen.getByRole('button', { name: 'Xóa hội thoại' }))
 
-    expect((await screen.findByRole('alert')).textContent).toMatch(/xác minh lại phiên/)
-    expect(screen.getByText('Loaded history')).toBeTruthy()
-    expect(apiMocks.deleteConversation).not.toHaveBeenCalled()
+    await waitFor(() => expect(apiMocks.deleteConversation).toHaveBeenCalledWith('conversation-1', undefined))
+    expect(screen.queryByText('Loaded history')).toBeNull()
   })
 
   it('leaves a deleted conversation route when the active server thread is removed', async () => {

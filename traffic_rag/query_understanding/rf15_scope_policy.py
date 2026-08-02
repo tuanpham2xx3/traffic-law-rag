@@ -21,6 +21,28 @@ LEGAL_CLAIM_TERMS = (
     "chuyen lan", "dung xe", "do xe", "cai tao", "bien so", "nop phat",
 )
 OUTSIDE_REVIEWED_RF15_TERMS = ("thu tuc", "dang ky", "bien so", "tham quyen", "lap bien ban", "tam giu")
+HARD_UNSUPPORTED_TERMS = (
+    "khong co bao hiem",
+    "bao hiem bat buoc",
+    "bao hiem trach nhiem",
+    "luat my",
+    "luat thai lan",
+    "luat lao",
+    "luat campuchia",
+    "nuoc ngoai",
+    "nguoi nuoc ngoai",
+    "so sanh voi nuoc",
+    # Live/personal state cannot be established from the static legal corpus.
+    "con bao nhieu suat",
+    "gan quan cua toi",
+    "tai xa toi trong thang nay",
+    "tung tram",
+    "khong ro thoi gian",
+    "con chinh xac bao nhieu diem",
+    "trang thai cho xu ly",
+    "ho so benh an cua toi",
+    "gap ai",
+)
 
 
 @dataclass(frozen=True)
@@ -42,12 +64,14 @@ def classify_legal_scope(*, query: str, violation_type: str | None, issue_count:
     if plan_action == "ask_clarification":
         return RF15ScopeDecision("reviewed_candidate", None, "planner_requires_clarification")
     folded = strip_vietnamese_accents(query)
+    if any(term in folded for term in HARD_UNSUPPORTED_TERMS):
+        return RF15ScopeDecision("hard_unsupported", "unsupported_scope", "explicitly_unsupported_legal_domain")
     if any(term in folded for term in OUTSIDE_REVIEWED_RF15_TERMS):
-        return RF15ScopeDecision("known_unreviewed", "unsupported_scope", "outside_reviewed_rf15_profile")
+        return RF15ScopeDecision("legal_candidate", "evidence_candidate", "outside_reviewed_profile_requires_evidence")
     if issue_count:
         return RF15ScopeDecision("reviewed_candidate", None, "recognized_rf15_action")
     if violation_type:
-        return RF15ScopeDecision("known_unreviewed", "unsupported_scope", "recognized_action_without_issue_contract")
+        return RF15ScopeDecision("legal_candidate", "evidence_candidate", "recognized_action_without_issue_contract")
     if any(term in folded for term in LEGAL_CLAIM_TERMS):
-        return RF15ScopeDecision("legal_likely_unknown", "unsupported_scope", "unrecognized_legal_intent")
+        return RF15ScopeDecision("legal_candidate", "evidence_candidate", "unrecognized_legal_intent_requires_evidence")
     return RF15ScopeDecision("non_legal", None, "generic_route_allowed")

@@ -2309,6 +2309,188 @@ The logs must be captured from live serving, not generated from replay fixtures:
 - `router_access_log.jsonl`: independent router/access evidence proving each request was actually routed and served.
 - `live_rollback_log.json`: rollback evidence from the same observation window.
 
+### Executable Capture Plan
+
+This plan is the operator checklist for producing the three Phase D inputs. It is intentionally split into a small plumbing smoke and a real live window. The smoke proves the capture hooks work; only the live window can satisfy Phase 20 evidence.
+
+Step 1 - prepare a fresh observation window:
+
+```powershell
+$window = "phaseD-20260707-001"
+New-Item -ItemType Directory -Force data/laws/eval/bm25_location_locked_live_canary_capture
+```
+
+If reusing the same output directory, move old `live_observation_log.jsonl`, `router_access_log.jsonl`, and `live_rollback_log.json` aside before starting the new window. Duplicate request ids or duplicate query hashes can invalidate the capture.
+
+Step 2 - set runtime env before starting or restarting the API process:
+
+```powershell
+$env:TRAFFIC_RAG_LIVE_CANARY_ENABLED="true"
+$env:TRAFFIC_RAG_LIVE_CANARY_CAPTURE_ENABLED="true"
+$env:TRAFFIC_RAG_LIVE_CANARY_PERCENT="5"
+$env:TRAFFIC_RAG_LIVE_CANARY_CANDIDATE_RETRIEVER="bm25_validity_location_locked_candidate"
+$env:TRAFFIC_RAG_LIVE_CANARY_CONTROL_RETRIEVER="bm25_safe_router"
+$env:TRAFFIC_RAG_LIVE_CANARY_ROLLBACK_RETRIEVER="bm25_safe_router"
+$env:TRAFFIC_RAG_LIVE_CANARY_OBSERVATION_WINDOW_ID=$window
+$env:TRAFFIC_RAG_LIVE_CANARY_OBSERVATION_LOG="data/laws/eval/bm25_location_locked_live_canary_capture/live_observation_log.jsonl"
+$env:TRAFFIC_RAG_LIVE_CANARY_ROUTER_ACCESS_LOG="data/laws/eval/bm25_location_locked_live_canary_capture/router_access_log.jsonl"
+$env:TRAFFIC_RAG_LIVE_CANARY_ROLLBACK_LOG="data/laws/eval/bm25_location_locked_live_canary_capture/live_rollback_log.json"
+$env:TRAFFIC_RAG_LIVE_CANARY_KILL_SWITCH="false"
+$env:TRAFFIC_RAG_LIVE_CANARY_CANDIDATE_DISABLED="false"
+$env:TRAFFIC_RAG_UVICORN_WORKERS="1"
+```
+
+These are the config names used by `traffic_rag/config.py`. `RAG_*` aliases are not part of the production config contract. If the API process is already running, restart it after setting the env values; changing the terminal env after startup does not reconfigure the process.
+
+Step 3 - start the API through the serving path:
+
+```powershell
+py -3 -m uvicorn traffic_rag.api.main:app --host 127.0.0.1 --port 8000
+```
+
+For evidence capture, use `/v1/session`, `/v1/ask`, and `/v1/requests/{request_id}`. Do not use `/api/chat`, direct `ProductionRuntime.answer()`, replay rows, or TestClient artifacts as live evidence because they can miss the independent router-access join.
+
+Step 4 - run a plumbing smoke before the live window:
+
+```powershell
+$apiHost = "apihoidapgiaothong.pqt69.site"
+$publicOrigin = "https://hoidapgiaothong.pqt69.site"
+
+$session = Invoke-RestMethod `
+  -Method Post `
+  -Uri "http://127.0.0.1:8000/v1/session" `
+  -Headers @{"Host"=$apiHost;"Origin"=$publicOrigin} `
+  -ContentType "application/json" `
+  -SessionVariable ragSession `
+  -Body '{"turnstile_token":"test-pass","action":"chat_session"}'
+
+$csrf = $session.csrf_token
+
+$ask = Invoke-RestMethod `
+  -Method Post `
+  -Uri "http://127.0.0.1:8000/v1/ask" `
+  -Headers @{"Host"=$apiHost;"Origin"=$publicOrigin;"X-CSRF-Token"=$csrf} `
+  -ContentType "application/json" `
+  -WebSession $ragSession `
+  -Body '{"message":"diem b khoan 1 Dieu 32 Nghi dinh 168 quy dinh gi?","context":[],"idempotency_key":"phaseD-smoke-001"}'
+
+$ask.request_id
+```
+
+Poll until the request reaches a terminal state:
+
+```powershell
+Invoke-RestMethod `
+  -Method Get `
+  -Uri "http://127.0.0.1:8000/v1/requests/$($ask.request_id)" `
+  -Headers @{"Host"=$apiHost} `
+  -WebSession $ragSession
+```
+
+The smoke must create at least the runtime/router files:
+
+```powershell
+Get-Item data/laws/eval/bm25_location_locked_live_canary_capture/live_observation_log.jsonl
+Get-Item data/laws/eval/bm25_location_locked_live_canary_capture/router_access_log.jsonl
+Get-Content data/laws/eval/bm25_location_locked_live_canary_capture/live_observation_log.jsonl -TotalCount 3
+Get-Content data/laws/eval/bm25_location_locked_live_canary_capture/router_access_log.jsonl -TotalCount 3
+```
+
+If no rows are written, stop and fix the runtime path before running the live window. Common causes are: API was not restarted after env changes, query fell outside canary scope, the request bypassed `ProductionRuntime.answer()`, live capture paths were not readable by the process, or the request did not complete.
+
+The `test-pass` token is for local dry-run/test verifier smoke only. The default `traffic_rag.api.main:app` entrypoint uses the configured Turnstile verifier, so `test-pass` works only when the local launcher explicitly injects `TurnstileVerifier(test_mode=True)` or an equivalent approved test verifier. A live or staging environment must use the real session creation path with a valid Turnstile token, or an explicitly approved equivalent, while still preserving `/v1/session` -> `/v1/ask` -> `/v1/requests/{request_id}` request provenance.
+
+Step 5 - capture the real 5 percent live window:
+
+Use only narrow-scope eligible queries:
+
+```text
+exact citation queries
+validity/effectivity queries
+legal citation queries with document/article/clause/point signals
+```
+
+Avoid smalltalk, onboarding, direct-intake/procedure questions, and duplicate raw query text. Since the assignment is 5 percent, a small number of requests can legitimately produce zero candidate-served rows. The default gate requires at least `100` candidate-served rows, `100` control-served rows, and `30` observation minutes. At 5 percent, expect roughly `2,000+` eligible requests to reach 100 candidate rows.
+
+Step 6 - capture rollback evidence from the same window:
+
+The rollback file is not emitted automatically by the request worker. The operator must run a rollback drill or live rollback capture that writes `live_rollback_log.json` with:
+
+```text
+schema_version=phase19-rollback-evidence-v1
+observation_window_id=<same window>
+config_fingerprint=27e0fb116397bfc8809372978c08d25d88d2b6e1ce170a79d3ff882c693f7b5c
+candidate_retriever=bm25_validity_location_locked_candidate
+rollback_retriever=bm25_safe_router
+events:
+  pre_rollback_candidate_probe
+  kill_switch
+  candidate_disabled
+```
+
+Each event must include a timestamp, rollback test id, matching config fingerprint, and route proof. The `kill_switch` and `candidate_disabled` events must prove `from_variant=bm25_validity_location_locked_candidate`, `to_variant=bm25_safe_router`, `served_retriever=bm25_safe_router`, `rollback_success=true`, `post_rollback_default=bm25_safe_router`, and `time_to_rollback_ms>=0`.
+
+Step 7 - validate the three files before running the gate:
+
+```powershell
+Get-Item data/laws/eval/bm25_location_locked_live_canary_capture/live_observation_log.jsonl
+Get-Item data/laws/eval/bm25_location_locked_live_canary_capture/router_access_log.jsonl
+Get-Item data/laws/eval/bm25_location_locked_live_canary_capture/live_rollback_log.json
+```
+
+No artifact may contain raw queries, raw answers, provider payloads, message bodies, secrets, trace dumps, or raw chunk ids. The router access log must join every observation row by `request_id`, `observation_window_id`, `served_variant`, `served_retriever`, `subject_sha256`, `config_fingerprint`, `bucket`, and `assignment_reason`.
+
+### Local Smoke Results
+
+Local smoke artifacts are debug/rehearsal evidence only. They prove the instrumentation path and schema behavior, but they are not Phase D live/staging evidence and must not be used for default promotion.
+
+Plumbing smoke:
+
+```text
+artifact_dir=data/laws/eval/bm25_location_locked_live_canary_capture/local_smoke/phaseD-local-smoke-20260707-001/
+evidence_origin=local_uvicorn_smoke_test_verifier
+observation_rows=7
+router_rows=7
+candidate_rows=0
+control_rows=7
+router_access_join_pass=True
+phase20_decision=phase20_live_canary_capture_waiting_for_live_logs
+phase_d_live_evidence=False
+```
+
+Candidate and rollback smoke:
+
+```text
+artifact_dir=data/laws/eval/bm25_location_locked_live_canary_capture/local_candidate_smoke/phaseD-local-candidate-smoke-20260707-001/
+evidence_origin=local_uvicorn_candidate_smoke_uuid_patch_test_verifier
+observation_rows=1
+router_rows=1
+candidate_rows=1
+control_rows=0
+served_retriever=bm25_validity_location_locked_candidate
+router_access_join_pass=True
+rollback_event_count=3
+phase18_live_rollback_pass=True
+router_access_log_redaction_pass=True
+phase20_decision=phase20_live_canary_capture_waiting_for_live_logs
+phase_d_live_evidence=False
+```
+
+The candidate smoke used a local-only launcher that forced a candidate-bucket UUID while still sending traffic through `/v1/session`, `/v1/ask`, the worker, `ProductionRuntime.answer()`, observation capture, and router-access capture. This is useful for instrumentation debugging, but it is deliberately not admissible as live canary evidence.
+
+Current status:
+
+```text
+Local plumbing smoke: PASS
+Runtime instrumentation path: PASS
+Router access join: PASS
+Candidate served local debug evidence: PASS
+Rollback schema local debug evidence: PASS
+Live/staging evidence: MISSING
+Phase D: WAITING_FOR_LIVE_LOGS
+Default promotion: NOT_ALLOWED
+```
+
 ### Canary Scope
 
 Enable the candidate only for the narrow approved scope:

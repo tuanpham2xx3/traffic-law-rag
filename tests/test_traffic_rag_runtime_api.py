@@ -132,12 +132,24 @@ class ProfiledLeafRetriever(StubRetriever):
                 "text": "Nguoi dieu khien xe mo to, xe gan may cho qua so nguoi quy dinh bi xu phat.",
                 "validity": {"effective_date": "2025-01-01", "effective_date_verified": True, "status_hint": "in_force"},
             },
+            {
+                "chunk_id": "ND-168-2024::dieu_7::khoan_2::diem_h::0142",
+                "doc_id": "ND-168-2024",
+                "title": "Helmet motorcycle",
+                "text": "Nguoi dieu khien xe mo to, xe gan may khong doi mu bao hiem bi xu phat.",
+                "validity": {"effective_date": "2025-01-01", "effective_date_verified": True, "status_hint": "in_force"},
+            },
         ]
         self._chunks_by_id = {row["chunk_id"]: row for row in self._chunks}
 
     def retrieve(self, query, *, request_id=None):
         self.retrieve_calls += 1
-        chunk_id = "ND-168-2024::dieu_7::khoan_3::diem_b::0145" if "cho qua so nguoi" in strip_vietnamese_accents(query) else "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+        folded = strip_vietnamese_accents(query)
+        chunk_id = (
+            "ND-168-2024::dieu_7::khoan_3::diem_b::0145" if "cho qua so nguoi" in folded
+            else "ND-168-2024::dieu_7::khoan_2::diem_h::0142" if "mu bao hiem" in folded
+            else "ND-168-2024::dieu_7::khoan_7::diem_c::0164"
+        )
         return {
             "request_id": request_id,
             "retriever_variant": self.config.variant,
@@ -149,6 +161,55 @@ class ProfiledLeafRetriever(StubRetriever):
             "retrieved_chunk_ids": [chunk_id],
             "retrieved_doc_ids": ["ND-168-2024"],
             "ranked_chunks": [{"rank": 1, "chunk_id": chunk_id, "doc_id": "ND-168-2024"}],
+            "filters": {},
+            "error": None,
+            "fallback": None,
+        }
+
+
+class LegalCandidateRetriever(StubRetriever):
+    CHUNK_ID = "TT-79-2024-BCA::dieu_14::khoan_1::diem_d::0096"
+
+    def __init__(self):
+        super().__init__()
+        self._chunks = [{
+            "chunk_id": self.CHUNK_ID,
+            "doc_id": "TT-79-2024-BCA",
+            "content_hash": "sha256:test-registration",
+            "article_path": {"article": "Điều 14", "clause": "1", "point": "d"},
+            "official_symbol": "79/2024/TT-BCA",
+            "title": "Đăng ký xe lần đầu trực tuyến",
+            "text": (
+                "Thực hiện đăng ký xe lần đầu bằng dịch vụ công trực tuyến toàn trình. "
+                "Trường hợp thông tin bản chà số máy, số khung không đúng với thông tin "
+                "đã kê khai thì chủ xe phải mang xe đến cơ quan đăng ký xe để kiểm tra."
+            ),
+            "validity": {
+                "effective_date": "2025-01-01",
+                "effective_date_verified": True,
+                "status_hint": "in_force",
+            },
+        }]
+        self._chunks_by_id = {self.CHUNK_ID: self._chunks[0]}
+
+    def retrieve(self, query, *, request_id=None):
+        self.retrieve_calls += 1
+        return {
+            "request_id": request_id,
+            "retriever_variant": self.config.variant,
+            "config_version": self.config.config_version,
+            "top_k": 1,
+            "candidate_k": None,
+            "latency_ms": 0.0,
+            "query_sha256": sha256_text(query),
+            "retrieved_chunk_ids": [self.CHUNK_ID],
+            "retrieved_doc_ids": ["TT-79-2024-BCA"],
+            "ranked_chunks": [{
+                "rank": 1,
+                "chunk_id": self.CHUNK_ID,
+                "doc_id": "TT-79-2024-BCA",
+                "score": 50.0,
+            }],
             "filters": {},
             "error": None,
             "fallback": None,
@@ -344,6 +405,22 @@ def test_rf15_multi_issue_speeding_missing_band_returns_targeted_partial_clarifi
     assert speeding["citation_ids"] == ()
 
 
+def test_rf15_single_turn_signal_without_vehicle_clarifies_before_retrieval(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-turn-signal-clarify", "query": "Khong bat xi nhan khi re thi bi phat khong?"})
+
+    assert result["ok"] is True
+    assert result["status"] == "needs_clarification"
+    assert result["source_verdict"] == "clarification_required"
+    assert result["meta"]["rf15_mi"]["missing_slots"] == ["vehicle_type"]
+    assert retriever.retrieve_calls == 0
+    assert provider.calls == []
+
+
 def test_rf15_resume_executes_only_the_pending_leaf(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     retriever = StubRetriever()
@@ -378,6 +455,88 @@ def test_rf15_subtype_firewall_blocks_retrieval_and_provider(tmp_path, monkeypat
     assert provider.calls == []
 
 
+def test_rf15_legal_candidate_defaults_off_and_blocks_before_generic_rag(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+    result = runtime.answer({
+        "request_id": "rf15-unrecognized-legal",
+        "query": "nguoi lai xe hoi khong cai day an toan bi xu phat ra sao",
+    })
+    assert result["source_verdict"] == "unsupported_scope"
+    assert result["meta"]["rf15"]["plan_decision"] == "scope_firewall"
+    assert result["meta"]["rf15"]["scope_classification"] == "legal_candidate"
+    assert retriever.retrieve_calls == 0
+    assert provider.calls == []
+
+
+def test_rf15_legal_candidate_shadow_runs_gate_without_provider(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", "shadow")
+    retriever = LegalCandidateRetriever()
+    provider = MockGeminiProvider(responses=[])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({
+        "request_id": "rf15-registration-shadow",
+        "query": "Dang ky xe truc tuyen lan dau co phai mang xe den kiem tra khong?",
+    })
+
+    assert result["source_verdict"] == "unsupported_scope"
+    assert result["meta"]["rf15"]["plan_decision"] == "legal_candidate_shadow"
+    assert result["meta"]["evidence_gate"]["legal_candidate"]["passed"] is True
+    assert retriever.retrieve_calls == 1
+    assert provider.calls == []
+
+
+def test_rf15_legal_candidate_serve_answers_only_from_admitted_evidence(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", "serve")
+    retriever = LegalCandidateRetriever()
+    provider = MockGeminiProvider(responses=[{
+        "answer": (
+            "Nếu thông tin bản chà số máy, số khung không đúng với thông tin đã kê khai "
+            "thì chủ xe phải mang xe đến cơ quan đăng ký xe để kiểm tra."
+        ),
+        "citations": [LegalCandidateRetriever.CHUNK_ID],
+    }])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({
+        "request_id": "rf15-registration-serve",
+        "query": "Dang ky xe truc tuyen lan dau co phai mang xe den kiem tra khong?",
+    })
+
+    assert result["ok"] is True
+    assert result["source_verdict"] == "passed"
+    assert result["citations"] == [LegalCandidateRetriever.CHUNK_ID]
+    assert result["meta"]["route_decision"]["rf15_legal_candidate"] is True
+    assert result["meta"]["evidence_gate"]["legal_candidate"]["passed"] is True
+    assert result["meta"]["source_verification"]["verifier_version"] == "rf15-legal-candidate-evidence-v1"
+    assert retriever.retrieve_calls == 1
+    assert len(provider.calls) == 1
+
+
+def test_rf15_legal_candidate_rejects_unlocated_evidence_before_provider(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", "serve")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({
+        "request_id": "rf15-registration-wrong-evidence",
+        "query": "Dang ky xe truc tuyen lan dau co phai mang xe den kiem tra khong?",
+    })
+
+    assert result["ok"] is False
+    assert result["error"]["subclass"] == "retrieval_no_relevant_evidence"
+    assert result["meta"]["evidence_gate"]["legal_candidate"]["passed"] is False
+    assert retriever.retrieve_calls == 1
+    assert provider.calls == []
+
+
 def test_rf15_single_bicycle_helmet_is_unsupported_before_retrieval(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     retriever = StubRetriever()
@@ -389,6 +548,46 @@ def test_rf15_single_bicycle_helmet_is_unsupported_before_retrieval(tmp_path, mo
     assert result["ok"] is True
     assert result["source_verdict"] == "unsupported_scope"
     assert retriever.retrieve_calls == 0
+
+
+def test_rf15_single_profiled_leaf_emits_audited_provenance(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(responses=[{
+        "answer": "Xe máy vượt đèn đỏ bị xử phạt.",
+        "citations": ["ND-168-2024::dieu_7::khoan_7::diem_c::0164"],
+    }])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-single-provenance", "query": "toi lai xe may vuot den do"})
+
+    assert result["ok"] is True
+    details = result["meta"]["rf15"]
+    assert details["plan_decision"] == "single_leaf_focused"
+    assert details["leaf_audit"]["passed"] is True
+    assert len(details["leaf_provenance"]) == 1
+    leaf = details["leaf_provenance"][0]
+    assert leaf["evidence_profile_id"] == "traffic_light_motorcycle"
+    assert leaf["citation_ids"] == ("ND-168-2024::dieu_7::khoan_7::diem_c::0164",)
+    assert leaf["action_evidence_verdict"] == "passed"
+
+
+def test_rf15_single_direct_issue_uses_policy_profile_before_generic_retrieval(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = ProfiledLeafRetriever()
+    provider = MockGeminiProvider(responses=[{
+        "answer": "Xe máy không đội mũ bảo hiểm bị xử phạt.",
+        "citations": ["ND-168-2024::dieu_7::khoan_2::diem_h::0142"],
+    }])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "rf15-single-direct-profile", "query": "toi lai xe may khong doi mu bao hiem"})
+
+    assert result["ok"] is True
+    leaf = result["meta"]["rf15"]["leaf_provenance"][0]
+    assert leaf["evidence_profile_id"] == "helmet_motorcycle"
+    assert leaf["citation_ids"] == ("ND-168-2024::dieu_7::khoan_2::diem_h::0142",)
+    assert retriever.retrieve_calls == 1
 
 
 def test_rf15_situation_assistant_adds_a_user_grounded_missing_action(tmp_path, monkeypatch):

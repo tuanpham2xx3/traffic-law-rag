@@ -5,9 +5,16 @@ from traffic_rag.runtime.gemini import (
     config_from_env,
     load_env_file,
     parse_key_pool,
+    parse_json_object_text,
     redacted_key_id,
     final_response_text,
 )
+
+
+def test_json_object_parser_accepts_gemma_markdown_fence():
+    assert parse_json_object_text('```json\n{"route":"smalltalk"}\n```') == {
+        "route": "smalltalk"
+    }
 
 
 def test_env_loader_and_key_pool_parser(tmp_path):
@@ -127,6 +134,27 @@ def test_rate_limit_rotates_keys_and_succeeds_with_mock_provider():
     assert result["ok"] is True
     assert result["answer"] == "second key answer"
     assert result["meta"]["key_rotation_count"] == 1
+
+
+def test_transient_rotation_respects_max_key_attempts():
+    provider = MockGeminiProvider(errors=["provider_error", "provider_error"])
+    runtime = GeminiRuntime(
+        GeminiRuntimeConfig(
+            provider="mock",
+            api_keys=("key-a", "key-b", "key-c"),
+            usage_tracking_enabled=False,
+        ),
+        provider=provider,
+    )
+    result = runtime.generate(
+        prompt="prompt",
+        query="query",
+        rotate_on_errors=frozenset({"provider_error"}),
+        max_key_attempts=2,
+    )
+    assert result["ok"] is False
+    assert result["meta"]["provider_attempts"] == 2
+    assert len(provider.calls) == 2
     assert result["meta"]["provider_attempts"] == 2
     assert len(provider.calls) == 2
 

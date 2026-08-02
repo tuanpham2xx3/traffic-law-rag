@@ -1,0 +1,104 @@
+schema_version: corpus-v1-validity-manifest
+chunk_rows: 4076
+unique_chunk_ids: 4076
+verified_chunks: 4075
+unverified_chunks: 1
+documents:
+  LAW-DUONGBO-2024:
+    effective_date: '2025-01-01'
+    effective_date_verified: true
+    status_hint: in_force
+    source_chunk_ids:
+    - LAW-DUONGBO-2024::dieu_85::khoan_1::0749
+    official_source_refs:
+    - https://vanban.chinhphu.vn/?docid=211193&pageid=27160
+    validity_note: Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng.
+  LAW-TTATGTDB-2024:
+    effective_date: '2025-01-01'
+    effective_date_verified: true
+    status_hint: in_force
+    source_chunk_ids:
+    - LAW-TTATGTDB-2024::dieu_88::khoan_1::0618
+    official_source_refs:
+    - https://vanban.chinhphu.vn/?docid=211194&pageid=27160
+    validity_note: Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng
+      từ 01/01/2026.
+  ND-165-2024:
+    effective_date: '2025-01-01'
+    effective_date_verified: true
+    status_hint: in_force_as_amended_corpus_incomplete
+    source_chunk_ids:
+    - ND-165-2024::dieu_68::khoan_1::0631
+    official_source_refs:
+    - https://vanban.chinhphu.vn/?docid=212168&pageid=27160
+    amended_by:
+    - doc_id: ND-241-2026
+      effective_date: '2026-07-01'
+      official_source_ref: https://vanban.chinhphu.vn/?docid=218631&pageid=27160
+    validity_note: Hiệu lực chung từ 01/01/2025; có quy định chuyển tiếp tại Điều
+      69.
+  TT-79-2024-BCA:
+    effective_date: '2025-01-01'
+    effective_date_verified: true
+    status_hint: in_force_as_amended_corpus_incomplete
+    source_chunk_ids:
+    - TT-79-2024-BCA::dieu_38::khoan_1::0314
+    official_source_refs:
+    - https://vanban.chinhphu.vn/?docid=211945&pageid=27160
+    amended_by:
+    - doc_id: TT-13-2025-BCA
+      effective_date: '2025-03-01'
+      validity_note: Amendment relationship confirmed by the official title of TT-51-2025-BCA.
+    - doc_id: TT-51-2025-BCA
+      effective_date: '2025-07-01'
+      official_source_ref: https://vanban.chinhphu.vn/?docid=214486&pageid=27160
+    repeals:
+    - doc_id: TT-24-2023-BCA
+      exception: Trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA.
+      source_chunk_id: TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315
+    validity_note: Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều
+      khoản chuyển tiếp tại Điều 39.
+  TT-65-2024-BCA:
+    effective_date: '2025-01-01'
+    effective_date_verified: true
+    status_hint: in_force_as_amended_corpus_incomplete
+    source_chunk_ids:
+    - TT-65-2024-BCA::dieu_10::0049
+    official_source_refs:
+    - https://vanban.chinhphu.vn/?docid=211778&pageid=27160
+    amended_by:
+    - doc_id: TT-105-2026-BCA
+      effective_date: '2026-07-01'
+      official_source_ref: https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160
+  TT-47-2024-BGTVT:
+    effective_date: '2025-01-01'
+    effective_date_verified: true
+    status_hint: in_force
+    source_chunk_ids:
+    - TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265
+    official_source_refs:
+    - https://vanban.chinhphu.vn/?docid=212078&pageid=27160
+    replaces:
+    - doc_id: TT-16-2021-BGTVT
+      effective_date: '2025-01-01'
+      source_chunk_id: TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0265
+  ND-168-2024:
+    effective_date: '2025-01-01'
+    effective_date_verified: true
+    status_hint: in_force
+    source_chunk_ids:
+    - ND-168-2024::dieu_53::khoan_1::0981
+    - ND-168-2024::dieu_53::khoan_2::0982
+    - ND-168-2024::dieu_54::khoan_1::0984
+    - ND-168-2024::dieu_54::khoan_2::0985
+    official_source_refs:
+    - https://vanban.chinhphu.vn/?docid=212167&pageid=27160
+    amended_by:
+    - doc_id: ND-238-2026
+      effective_date: '2026-08-15'
+      status_hint: future_effective
+      official_source_ref: https://vanban.chinhphu.vn/?classid=1&docid=218613&pageid=27160&typegroupid=4
+    validity_note: Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số
+      điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có
+      hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi
+      chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp.

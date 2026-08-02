@@ -15,14 +15,36 @@ class RF15Flags:
     llm_slot_assistant_enabled: bool = False
     llm_slot_assistant_shadow: bool = True
     llm_slot_assistant_kill_switch: bool = False
+    legal_candidate_mode: str = "off"
+    legal_candidate_kill_switch: bool = False
+
+    @property
+    def legal_candidate_enabled(self) -> bool:
+        return self.legal_candidate_mode in {"shadow", "serve"} and not self.legal_candidate_kill_switch
+
     @classmethod
     def from_env(cls) -> "RF15Flags":
+        # The deployment rollout config historically declared MODE=serve but
+        # omitted the legacy ENABLED switch.  Treat an omitted switch as
+        # enabled only for the explicit serve mode; an explicit false still
+        # wins so the kill/rollback path remains available.
+        enabled_value = os.getenv("TRAFFIC_RAG_RF15_ENABLED")
+        enabled = (
+            _bool("TRAFFIC_RAG_RF15_ENABLED", False)
+            if enabled_value is not None
+            else os.getenv("TRAFFIC_RAG_RF15_MODE", "").strip().lower() == "serve"
+        )
+        candidate_mode = os.getenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", "off").strip().lower()
+        if candidate_mode not in {"off", "shadow", "serve"}:
+            candidate_mode = "off"
         return cls(
-            _bool("TRAFFIC_RAG_RF15_ENABLED", False),
+            enabled,
             _bool("TRAFFIC_RAG_RF15_SHADOW_MODE", True),
             int(os.getenv("TRAFFIC_RAG_RF15_MAX_SCENARIOS", "2")),
             _bool("TRAFFIC_RAG_RF15_KILL_SWITCH", False),
             _bool("TRAFFIC_RAG_RF15_LLM_SLOTS_ENABLED", False),
             _bool("TRAFFIC_RAG_RF15_LLM_SLOTS_SHADOW", True),
             _bool("TRAFFIC_RAG_RF15_LLM_SLOTS_KILL_SWITCH", False),
+            candidate_mode,
+            _bool("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_KILL_SWITCH", False),
         )

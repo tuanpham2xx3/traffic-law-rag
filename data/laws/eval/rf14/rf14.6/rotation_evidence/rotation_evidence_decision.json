@@ -1,0 +1,19 @@
+{
+  "campaign": "RF14.6.A-B",
+  "decision": "rf14_6_rotation_incomplete",
+  "evidence_path": "data\\laws\\eval\\rf14\\rf14.6\\rotation_evidence\\credential_rotation_evidence.json",
+  "production_enabled_by_gate": false,
+  "reasons": [
+    "missing:supabase_service_role",
+    "missing:supabase_anon_or_publishable",
+    "missing:supabase_jwt_secret_if_used",
+    "missing:supabase_db_password",
+    "missing:gemini_google_api_key",
+    "missing:telegram_bot_token",
+    "missing:r2_access_key_id",
+    "missing:r2_secret_access_key",
+    "missing:jwt_secret",
+    "missing:encryption_key",
+    "missing:provider_api_keys"
+  ]
+}

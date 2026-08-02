@@ -348,27 +348,31 @@ export async function loadConversationMessages(conversationId: string): Promise<
   return (payload.messages ?? []).map(mapMessage)
 }
 
-export async function renameConversation(conversationId: string, title: string, csrfToken: string): Promise<Conversation> {
+export async function renameConversation(conversationId: string, title: string, csrfToken?: string): Promise<Conversation> {
   if (MOCK_API) {
     const now = Date.now()
     return { id: conversationId, title, createdAt: now, updatedAt: now, messages: [] }
   }
+  const headers = authenticatedHeaders({ 'content-type': 'application/json' })
+  if (csrfToken) headers['x-csrf-token'] = csrfToken
   const payload = await historyRequest<BackendConversation>(
     `/v1/conversations/${encodeURIComponent(conversationId)}`,
     {
       method: 'PATCH',
-      headers: authenticatedHeaders({ 'content-type': 'application/json', 'x-csrf-token': csrfToken }),
+      headers,
       body: JSON.stringify({ title }),
     },
   )
   return mapConversation(payload)
 }
 
-export async function deleteConversation(conversationId: string, csrfToken: string): Promise<void> {
+export async function deleteConversation(conversationId: string, csrfToken?: string): Promise<void> {
   if (MOCK_API) return
+  const headers = authenticatedHeaders()
+  if (csrfToken) headers['x-csrf-token'] = csrfToken
   await historyRequest<void>(`/v1/conversations/${encodeURIComponent(conversationId)}`, {
     method: 'DELETE',
-    headers: authenticatedHeaders({ 'x-csrf-token': csrfToken }),
+    headers,
   })
 }
 

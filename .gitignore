@@ -45,3 +45,24 @@ deploy/**/production.env
 
 # Local Playwright MCP logs and page snapshots
 **/.playwright-mcp/
+
+# Local Graphify knowledge graph artifacts
+graphify-out/
+
+# Local agent state, deployment caches, temporary benchmarks, test snapshots,
+# and nested Lab worktrees. These can contain credentials or embedded Git repos.
+.codex/
+.tmp/
+.schemathesis/
+.vercel/
+.wrangler/
+**/.wrangler/
+frontend/test-results/
+lab/
+
+# Large generated search inventories; keep the compact/capped summaries instead.
+data/laws/eval/rf11_setup_inventory/search_*.txt
+
+# Isolated RF14 scanner runtimes (installed locally, never committed)
+.rf14-tools/
+.rf14-*/

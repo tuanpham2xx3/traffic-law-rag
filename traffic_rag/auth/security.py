@@ -322,7 +322,7 @@ class SupabaseJWTVerifier:
                 audience=self.audience,
                 issuer=self.issuer,
                 leeway=self.clock_skew_seconds,
-                options={"require": ["exp", "nbf", "iat", "iss", "aud", "sub", "role"]},
+                options={"require": ["exp", "iat", "iss", "aud", "sub", "role"]},
             )
             if float(payload["iat"]) > self.now() + self.clock_skew_seconds:
                 raise AuthError("invalid user assertion")
@@ -392,7 +392,7 @@ class SupabaseJWTVerifier:
                 audience=self.audience,
                 issuer=self.issuer,
                 leeway=self.clock_skew_seconds,
-                options={"require": ["exp", "nbf", "iat", "iss", "aud", "sub", "role"]},
+                options={"require": ["exp", "iat", "iss", "aud", "sub", "role"]},
             )
             return payload
         except Exception as exc:

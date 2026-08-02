@@ -39,3 +39,9 @@ def test_decomposer_splits_four_passengers_and_red_light() -> None:
     assert issues[0].source_span
     assert issues[1].source_span
     assert len(detect_actions("toi cho xe may 4 nguoi va vuot den do")) == 2
+
+
+def test_decomposer_recognizes_reviewed_aliases_without_guessing_speed_band() -> None:
+    assert "điều khiển xe chạy quá tốc độ quy định" in detect_actions("xe may chay qua 20 km/h bi xu phat sao")
+    assert "điều khiển xe có nồng độ cồn" in detect_actions("toi lai o to do 0.40 mg/l khi tho thi sao")
+    assert "không có giấy phép lái xe" in detect_actions("chua co GPLX lai xe may bi phat sao")

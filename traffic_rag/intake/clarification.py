@@ -125,6 +125,16 @@ def evaluate_clarification(
                 round_count=pending.round_count + 1,
                 reason_code="rf15_pending_leaf_ready",
             )
+        if _looks_like_new_question(normalized):
+            candidate = classify_intent(catalog, normalized)
+            if candidate is None or candidate.name != pending.intent:
+                return evaluate_clarification(
+                    catalog=catalog,
+                    message=message,
+                    message_id=message_id,
+                    action="new_question",
+                    max_rounds=max_rounds,
+                )
         intent = catalog.intent(pending.intent)
         if intent is None:
             return ClarificationDecision(
@@ -195,6 +205,8 @@ def evaluate_clarification(
 def classify_intent(catalog: IntentCatalog, normalized_text: str) -> Intent | None:
     scores: list[tuple[int, Intent]] = []
     for intent in catalog.intents.values():
+        if not _has_intent_signal(intent.name, normalized_text):
+            continue
         score = 0
         for example in intent.examples:
             for token in set(normalize_text(example).split()):
@@ -215,6 +227,42 @@ def classify_intent(catalog: IntentCatalog, normalized_text: str) -> Intent | No
         return None
     scores.sort(key=lambda item: item[0], reverse=True)
     return scores[0][1] if scores[0][0] >= 2 else None
+
+
+def _has_intent_signal(intent_name: str, normalized_text: str) -> bool:
+    if intent_name == "speeding_penalty":
+        return any(
+            term in normalized_text
+            for term in (
+                "toc do",
+                "qua toc",
+                "vuot toc",
+                "vuot qua toc",
+                "km/h",
+                "kmh",
+            )
+        )
+    if intent_name == "alcohol_penalty":
+        return any(term in normalized_text for term in ("nong do con", "ruou", "bia", "mg/l"))
+    if intent_name == "license_violation":
+        return any(term in normalized_text for term in ("bang lai", "gplx", "giay phep lai"))
+    if intent_name == "traffic_light_violation":
+        return any(term in normalized_text for term in ("den do", "den tin hieu"))
+    return True
+
+
+def _looks_like_new_question(normalized_text: str) -> bool:
+    return any(
+        term in normalized_text
+        for term in (
+            "bi phat",
+            "xu phat",
+            "phat bao nhieu",
+            "the nao",
+            "quy dinh",
+            "co bi",
+        )
+    )
 
 
 def parse_slot(slot: Slot, text: str) -> str | None:

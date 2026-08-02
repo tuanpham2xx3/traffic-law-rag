@@ -339,6 +339,7 @@ def test_api_clarification_reply_admits_one_resolved_query(tmp_path) -> None:
     assert "from_10_to_20" in app.state.test_provider.calls[0]["prompt"]
     assert repo.completed == [clarification_id]
 
+
 def test_api_red_light_reply_keeps_original_question_in_resolved_query(tmp_path) -> None:
     repo = FakeClarificationRepository()
     app = build_app(tmp_path, FakeHistory(), clarification_repository=repo)
@@ -372,4 +373,3 @@ def test_api_red_light_reply_keeps_original_question_in_resolved_query(tmp_path)
     assert "V\u01b0\u1ee3t \u0111\u00e8n \u0111\u1ecf" in app.state.test_provider.calls[0]["prompt"]
     assert "vehicle_type=motorcycle" in app.state.test_provider.calls[0]["prompt"]
     assert repo.completed == [clarification_id]
-

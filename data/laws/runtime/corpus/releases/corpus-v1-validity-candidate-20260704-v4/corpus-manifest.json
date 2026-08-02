@@ -1,0 +1,37 @@
+{
+  "corpus_version": "corpus-v1-validity-candidate-20260704-v4",
+  "created_at": "2026-07-04T09:00:24Z",
+  "files": [
+    {
+      "path": "corpus_v1_bm25.json",
+      "sha256": "23f5e3695a4b325a29f03551969947b4a396cff751d21e36544bfe76cd219d1f",
+      "size_bytes": 12817964
+    },
+    {
+      "path": "corpus_v1_chunks.jsonl",
+      "sha256": "a35803f91e38307448c23918e261dea29cfc72952c1b249603f4b2f988503796",
+      "size_bytes": 13273276
+    },
+    {
+      "path": "corpus_v1_lookup.json",
+      "sha256": "14d26e5b319b8bafa71d50ff457093636d9c4f2faa4f1f867e8e3a315a4948e7",
+      "size_bytes": 4119264
+    },
+    {
+      "path": "corpus_v1_stats.json",
+      "sha256": "59ca019991eda4542ba53eb1105010220d784d54d42b816bc85017fa2042a2f3",
+      "size_bytes": 1515
+    }
+  ],
+  "fingerprint": "410d3c1384028ab9c899c4fa0af55fae489e214cc722e931f9cbcf99f43d612c",
+  "optional_files": [
+    "corpus_v1_stats.json"
+  ],
+  "required_files": [
+    "corpus_v1_chunks.jsonl",
+    "corpus_v1_bm25.json",
+    "corpus_v1_lookup.json"
+  ],
+  "schema_version": "corpus-v1",
+  "source_manifest": "corpus_v1_validity_manifest.yaml"
+}

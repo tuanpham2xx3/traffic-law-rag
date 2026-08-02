@@ -1,0 +1,17 @@
+{
+  "campaign": "RF14.4",
+  "decision": "incomplete",
+  "hard_failures": [],
+  "health_smoke": {
+    "iterations": 3,
+    "checks_passed": 3,
+    "http_error_rate": 0,
+    "p95_ms": 25.11
+  },
+  "remaining": [
+    "bounded /v1/ask concurrency test with synthetic sessions",
+    "long prompt and multi-turn context caps",
+    "queue overflow and provider breaker transition",
+    "provider cost ceiling verification"
+  ]
+}

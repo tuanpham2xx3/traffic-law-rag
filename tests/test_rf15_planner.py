@@ -80,3 +80,30 @@ def test_exact_legal_location_bypasses_rf15() -> None:
 def test_rf15_is_disabled_by_default(monkeypatch) -> None:
     monkeypatch.delenv("TRAFFIC_RAG_RF15_ENABLED", raising=False)
     assert RF15Flags.from_env().enabled is False
+
+
+def test_rf15_serve_mode_enables_runtime_when_legacy_switch_is_omitted(monkeypatch) -> None:
+    monkeypatch.delenv("TRAFFIC_RAG_RF15_ENABLED", raising=False)
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_MODE", "serve")
+    assert RF15Flags.from_env().enabled is True
+
+
+def test_rf15_explicit_disable_overrides_serve_mode(monkeypatch) -> None:
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "false")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_MODE", "serve")
+    assert RF15Flags.from_env().enabled is False
+
+
+def test_rf15_legal_candidate_is_default_off(monkeypatch) -> None:
+    monkeypatch.delenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", raising=False)
+    flags = RF15Flags.from_env()
+    assert flags.legal_candidate_mode == "off"
+    assert flags.legal_candidate_enabled is False
+
+
+def test_rf15_legal_candidate_serve_and_kill_switch(monkeypatch) -> None:
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", "serve")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_KILL_SWITCH", "true")
+    flags = RF15Flags.from_env()
+    assert flags.legal_candidate_mode == "serve"
+    assert flags.legal_candidate_enabled is False

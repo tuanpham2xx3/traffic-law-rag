@@ -1467,7 +1467,7 @@ class SQLiteStore:
         error_class: str = "",
     ) -> bool:
         allowed = {
-            "accepted": {"processing", "cancelled", "expired", "rejected", "clarification_pending"},
+            "accepted": {"processing", "completed", "cancelled", "expired", "rejected", "clarification_pending"},
             "clarification_pending": {"processing", "cancelled", "expired", "rejected"},
             "processing": {"completed", "refused", "failed", "expired", "cancelled"},
         }

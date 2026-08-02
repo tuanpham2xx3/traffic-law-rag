@@ -552,6 +552,24 @@ describe('authenticated conversation history', () => {
       body: JSON.stringify({ title: 'Ten moi' }),
     })
   })
+
+  it('deletes conversations with bearer credentials without requiring csrf', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const historyApi = await import('./api')
+    historyApi.setSupabaseAccessToken('jwt-value')
+    await historyApi.deleteConversation('conversation-1')
+    expect(fetchMock.mock.calls[0][0]).toMatch(/\/v1\/conversations\/conversation-1$/)
+    expect(fetchMock.mock.calls[0][1]).toEqual({
+      method: 'DELETE',
+      credentials: 'include',
+      headers: {
+        authorization: 'Bearer jwt-value',
+      },
+    })
+  })
 })
 
 describe('request status, errors, and feedback API', () => {

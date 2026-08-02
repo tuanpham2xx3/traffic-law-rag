@@ -1,0 +1,20 @@
+{
+  "campaign": "RF14.2",
+  "decision": "pass",
+  "hard_failures": [],
+  "authorized_target": "http://127.0.0.1:8000",
+  "results": {
+    "security_context_rf11_rollback_tests_passed": 24,
+    "schemathesis_operations_tested": 2,
+    "schemathesis_cases_passed": 16,
+    "zap_alerts_after_fix": 0,
+    "nuclei_allowlisted_findings": 0,
+    "restler_openapi_compile": "pass"
+  },
+  "limits": {
+    "schemathesis_workers": 1,
+    "schemathesis_rate_limit": "10/m",
+    "nuclei_concurrency": 1,
+    "nuclei_rate_limit": 2
+  }
+}

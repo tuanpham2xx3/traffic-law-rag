@@ -76,6 +76,21 @@ def build_legal_answer_plan(query: str, *, query_date: str | None = None, assist
     # compatible direct leaves in the same bounded vehicle case. Otherwise a
     # helmet/passenger pair falls through to one generic direct retrieval.
     if "branch_common_vehicle" in modes and modes <= {"branch_common_vehicle", "direct"}:
+        # A single turn-signal question has no safe vehicle-independent
+        # answer in the reviewed registry: only the motorcycle profile is
+        # approved.  Ask for the missing axis instead of silently selecting
+        # the motorcycle leaf.  Multi-issue questions retain the existing
+        # partial branch behavior so a verified red-light leaf is not lost.
+        if (
+            effective_vehicle_type is None
+            and len(issues) == 1
+            and issues[0].profile_intent == "missing_turn_signal_penalty"
+        ):
+            return LegalAnswerPlan(
+                "clarify",
+                issues=issues,
+                reason_codes=("vehicle_type_required_for_reviewed_profile",),
+            )
         vehicle_cases = (
             ((f"vehicle_{effective_vehicle_type}", {"car": CAR_LABEL, "motorcycle": MOTORCYCLE_LABEL, "bicycle": "Đối với xe đạp", "specialized": "Đối với xe chuyên dùng"}[effective_vehicle_type], effective_vehicle_type),)
             if effective_vehicle_type in {"car", "motorcycle", "bicycle", "specialized"}

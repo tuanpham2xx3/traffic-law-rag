@@ -1,0 +1,21 @@
+{
+  "campaign": "RF14.5",
+  "decision": "rf14_5_blocked_rotation_incomplete",
+  "evidence_paths": {
+    "cost_queue": "data\\laws\\eval\\rf14\\rf14.5\\cost_queue_abuse_report.json",
+    "inventory": "data\\laws\\eval\\rf14\\rf14.5\\rotation_inventory.json",
+    "live_sandbox": "data\\laws\\eval\\rf14\\rf14.5\\live_provider_sandbox_report.json",
+    "post_rotation": "data\\laws\\eval\\rf14\\rf14.5\\post_rotation_scan_report.json",
+    "rotation": "data\\laws\\eval\\rf14\\rf14.5\\credential_rotation_evidence.json"
+  },
+  "production_enabled_by_gate": false,
+  "reasons": [
+    "rotation_evidence_missing:supabase_service_role",
+    "rotation_evidence_missing:supabase_anon_or_jwt",
+    "rotation_evidence_missing:supabase_database_password",
+    "rotation_evidence_missing:gemini_google_api",
+    "rotation_evidence_missing:telegram_bot_token",
+    "rotation_evidence_missing:r2_aws_access",
+    "rotation_evidence_missing:application_jwt_encryption_provider"
+  ]
+}

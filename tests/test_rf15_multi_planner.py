@@ -56,6 +56,12 @@ def test_speeding_without_excess_is_clarify_before_retrieval() -> None:
     assert speeding.retrieval_query is None
 
 
+def test_single_turn_signal_question_requires_vehicle_type() -> None:
+    plan = build_legal_answer_plan("Khong bat xi nhan khi re thi bi phat khong?")
+    assert plan.decision == "clarify"
+    assert plan.reason_codes == ("vehicle_type_required_for_reviewed_profile",)
+
+
 def test_unreviewed_subtype_is_blocked_before_branching() -> None:
     from traffic_rag.query_understanding.rf15_planner import plan_situation
 

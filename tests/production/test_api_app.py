@@ -39,7 +39,9 @@ def _client(tmp_path):
 
 def test_api_health_and_session_chat_flow(tmp_path):
     with _client(tmp_path) as client:
-        assert client.get("/health/live", headers={"host": API_HOST}).json() == {"ok": True}
+        health = client.get("/health/live", headers={"host": API_HOST})
+        assert health.json() == {"ok": True}
+        assert health.headers["x-content-type-options"] == "nosniff"
         session = client.post(
             "/v1/session",
             headers={"host": API_HOST, "origin": f"https://{PUBLIC_HOST}"},

@@ -1,0 +1,25 @@
+{
+  "campaign": "RF15-legal-candidate-coverage",
+  "checks": {
+    "candidate_answerable_present": true,
+    "expected_citation_recall_minimum": true,
+    "expected_citation_recovery_minimum": true,
+    "gold_answer_verifier_pass_present": true,
+    "gold_case_count_120": true,
+    "unanswerable_candidate_zero": true
+  },
+  "decision": "rf15_legal_candidate_coverage_pass",
+  "failures": [],
+  "metrics": {
+    "candidate_answerable": 42,
+    "candidate_expected_citation_missed": 16,
+    "candidate_expected_citation_recall": 0.547619,
+    "candidate_expected_citation_recovered": 23,
+    "candidate_gold_answer_verifier_passed": 20,
+    "candidate_gold_answer_verifier_rejected": 3,
+    "candidate_pre_generation_admitted": 39,
+    "candidate_pre_generation_rejected": 3,
+    "candidate_total": 42,
+    "unanswerable_hard_blocked": 9
+  }
+}

@@ -74,6 +74,7 @@ import type {
 } from './types'
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
+const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
 const DEV_AUTH_BYPASS =
   import.meta.env.MODE === 'development' && import.meta.env.VITE_DEV_AUTH_BYPASS === 'true'
 const TERMINAL_STAGES = new Set<RequestStage>(['completed', 'refused', 'failed', 'expired', 'cancelled', 'rejected'])
@@ -103,6 +104,12 @@ type TurnstileApi = {
   ) => string
   remove: (widgetId: string) => void
 }
+
+type TurnstileGlobal = Partial<TurnstileApi> & {
+  ready?: (callback: () => void) => void
+}
+
+let turnstileLoader: Promise<TurnstileApi> | null = null
 
 type AccountSummary = {
   name: string
@@ -586,13 +593,9 @@ function App() {
   async function removeChat(id: string) {
     setOperationError('')
     const serverBacked = !isLocalConversationId(id)
-    if (serverBacked && session.status !== 'ready') {
-      setOperationError('Cần xác minh lại phiên bảo mật trước khi xóa hội thoại.')
-      return
-    }
     try {
-      if (hasAuthenticatedUser() && serverBacked && session.status === 'ready') {
-        await deleteConversation(id, session.csrfToken)
+      if (hasAuthenticatedUser() && serverBacked) {
+        await deleteConversation(id, session.status === 'ready' ? session.csrfToken : undefined)
       }
     } catch (error) {
       setOperationError(`Chưa xóa được hội thoại: ${userFacingError(error)}`)
@@ -618,13 +621,9 @@ function App() {
     if (!clean) return
     setOperationError('')
     const serverBacked = !isLocalConversationId(id)
-    if (serverBacked && session.status !== 'ready') {
-      setOperationError('Cần xác minh lại phiên bảo mật trước khi đổi tên hội thoại.')
-      return
-    }
     try {
-      if (hasAuthenticatedUser() && serverBacked && session.status === 'ready') {
-        await renameConversation(id, clean, session.csrfToken)
+      if (hasAuthenticatedUser() && serverBacked) {
+        await renameConversation(id, clean, session.status === 'ready' ? session.csrfToken : undefined)
       }
       updateConversation(id, (conversation) => ({
         ...conversation,
@@ -1551,37 +1550,26 @@ function TurnstileChallenge({ session, onToken }: { session: SessionState; onTok
       return
     }
     if (!TURNSTILE_SITE_KEY || rendered.current || !ref.current) return
-    const ensureScript = () =>
-      new Promise<void>((resolve, reject) => {
-        const existing = document.querySelector<HTMLScriptElement>('script[data-turnstile="true"]')
-        if (existing) {
-          existing.addEventListener('load', () => resolve(), { once: true })
-          if (turnstileApi()) resolve()
-          return
-        }
-        const script = document.createElement('script')
-        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
-        script.async = true
-        script.defer = true
-        script.dataset.turnstile = 'true'
-        script.onload = () => resolve()
-        script.onerror = () => reject(new Error('Turnstile script failed'))
-        document.head.appendChild(script)
-      })
 
     let disposed = false
-    void ensureScript().then(() => {
-      const api = turnstileApi()
-      if (disposed || !api || !ref.current || rendered.current) return
-      widgetId.current = api.render(ref.current, {
-        sitekey: TURNSTILE_SITE_KEY,
-        action: 'chat_session',
-        language: 'vi',
-        size: 'flexible',
-        callback: (token) => onTokenRef.current(token),
+    void loadTurnstileApi()
+      .then((api) => {
+        if (disposed || !ref.current || rendered.current) return
+        const id = api.render(ref.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          action: 'chat_session',
+          language: 'vi',
+          size: 'flexible',
+          callback: (token) => onTokenRef.current(token),
+        })
+        widgetId.current = id
+        rendered.current = true
       })
-      rendered.current = true
-    })
+      .catch(() => {
+        // Keep the session in the missing state so the user can retry after a
+        // transient Turnstile script/CSP failure.
+        rendered.current = false
+      })
     return () => {
       disposed = true
       const id = widgetId.current
@@ -1600,8 +1588,85 @@ function TurnstileChallenge({ session, onToken }: { session: SessionState; onTok
   return <div ref={ref} className="turnstile-slot" aria-label="Xác minh Turnstile" />
 }
 
+function loadTurnstileApi(): Promise<TurnstileApi> {
+  const available = turnstileApi()
+  if (available) return Promise.resolve(available)
+  if (turnstileLoader) return turnstileLoader
+
+  turnstileLoader = new Promise<TurnstileApi>((resolve, reject) => {
+    let pollId: number | undefined
+    let timeoutId: number | undefined
+    let settled = false
+    let readySubscribed = false
+
+    const cleanup = () => {
+      if (pollId !== undefined) window.clearInterval(pollId)
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId)
+    }
+    const finish = () => {
+      const api = turnstileApi()
+      if (!api || settled) return false
+      settled = true
+      cleanup()
+      resolve(api)
+      return true
+    }
+    const fail = () => {
+      if (settled) return
+      settled = true
+      cleanup()
+      reject(new Error('Turnstile API is unavailable'))
+    }
+    const check = () => {
+      if (finish()) return
+      const global = turnstileGlobal()
+      if (!readySubscribed && global?.ready) {
+        readySubscribed = true
+        global.ready(() => finish())
+      }
+    }
+
+    const existing = findTurnstileScript()
+    const script = existing ?? document.createElement('script')
+    if (!existing) {
+      script.src = TURNSTILE_SCRIPT_URL
+      script.async = true
+      script.defer = true
+      script.dataset.turnstile = 'true'
+      document.head.appendChild(script)
+    }
+    script.addEventListener('load', check, { once: true })
+    script.addEventListener('error', fail, { once: true })
+    pollId = window.setInterval(check, 50)
+    timeoutId = window.setTimeout(fail, 10000)
+    check()
+  }).catch((error) => {
+    turnstileLoader = null
+    throw error
+  })
+
+  return turnstileLoader
+}
+
+function findTurnstileScript(): HTMLScriptElement | undefined {
+  return Array.from(document.scripts).find((script) => {
+    try {
+      const url = new URL(script.src, document.baseURI)
+      return url.origin === 'https://challenges.cloudflare.com' && url.pathname === '/turnstile/v0/api.js'
+    } catch {
+      return false
+    }
+  })
+}
+
+function turnstileGlobal(): TurnstileGlobal | undefined {
+  return (window as unknown as { turnstile?: TurnstileGlobal }).turnstile
+}
+
 function turnstileApi(): TurnstileApi | undefined {
-  return (window as unknown as { turnstile?: TurnstileApi }).turnstile
+  const api = turnstileGlobal()
+  if (typeof api?.render !== 'function' || typeof api.remove !== 'function') return undefined
+  return api as TurnstileApi
 }
 
 function hasSourceDetail(citation: Citation): boolean {

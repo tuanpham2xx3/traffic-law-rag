@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import secrets
 import shutil
 import time
 import uuid
@@ -28,7 +29,7 @@ from .production_e2e_reporter import read_json, write_json, write_jsonl
 from .production_e2e_schema import E2ECase, RF11_ALLOWED_GROUPS, default_eval_cases, default_rf12_2_eval_cases
 
 
-JWT_SECRET = "rf12-1-test-user-jwt-secret-that-is-long-enough"
+JWT_SECRET = secrets.token_urlsafe(32)
 USER_ID = str(uuid.uuid4())
 CHUNK_ID = "chunk-1"
 

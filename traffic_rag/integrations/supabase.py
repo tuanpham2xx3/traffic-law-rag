@@ -21,10 +21,12 @@ class SupabaseError(RuntimeError):
         *,
         status_code: int | None = None,
         error_code: str | None = None,
+        error_detail: str | None = None,
     ) -> None:
         super().__init__(message)
         self.status_code = status_code
         self.error_code = error_code
+        self.error_detail = error_detail
 
 
 class SupabaseRestClient:
@@ -74,18 +76,25 @@ class SupabaseRestClient:
                 )
             if response.status_code >= 400:
                 error_code = None
+                error_detail = None
                 try:
                     payload = response.json()
                     if isinstance(payload, dict):
                         candidate = str(payload.get("code") or "")
                         if candidate.replace("_", "").isalnum() and len(candidate) <= 32:
                             error_code = candidate
+                        message = str(payload.get("message") or "")
+                        details = str(payload.get("details") or "")
+                        safe_detail = " ".join(part for part in (message, details) if part)
+                        if safe_detail:
+                            error_detail = safe_detail[:240]
                 except ValueError:
                     pass
                 raise SupabaseError(
                     f"Supabase operation failed ({response.status_code})",
                     status_code=response.status_code,
                     error_code=error_code,
+                    error_detail=error_detail,
                 )
             if response.status_code == 204 or not response.content:
                 return None

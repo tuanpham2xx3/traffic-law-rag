@@ -12,14 +12,34 @@ from traffic_rag.query_understanding.scenario_schema import LegalIssue
 def _no_driver_license(folded: str) -> bool:
     return (
         "khong co giay phep lai xe" in folded
+        or "chua co giay phep lai xe" in folded
         or "khong co gplx" in folded
+        or "chua co gplx" in folded
         or "khong co bang lai" in folded
+        or "chua co bang lai" in folded
         or "khong bang lai" in folded
     )
 
 
 def _alcohol_violation(folded: str) -> bool:
-    return "nong do con" in folded or "say ruou" in folded
+    return (
+        "nong do con" in folded
+        or "say ruou" in folded
+        or ("mg/l" in folded and any(term in folded for term in ("do ", "con", "ruou", "bia")))
+        or ("mg/100" in folded and any(term in folded for term in ("do ", "con", "ruou", "bia")))
+    )
+
+
+def _speeding_violation(folded: str) -> bool:
+    return (
+        "qua toc do" in folded
+        or "vuot toc do" in folded
+        or "vuot toc" in folded
+        or re.search(r"\bvuot\s+dung\s+\d+(?:[,.]\d+)?\s*km\s*/?\s*h\b", folded) is not None
+        # This wording proves a speed-related legal question but not that the
+        # stated number is the amount over the legal limit.
+        or re.search(r"\bchay\s+qua\s+\d+(?:[,.]\d+)?\s*km\s*/?\s*h\b", folded) is not None
+    )
 
 
 def _wrong_way(folded: str) -> bool:
@@ -154,7 +174,7 @@ def detect_actions(query: str) -> tuple[str, ...]:
         actions.append("chở quá số người quy định")
     if _two_passenger_exception(folded):
         actions.append("ngoai le cho toi da hai nguoi tren xe may")
-    if "qua toc do" in folded or "vuot toc do" in folded or "vuot toc" in folded:
+    if _speeding_violation(folded):
         actions.append("điều khiển xe chạy quá tốc độ quy định")
     if _no_driver_license(folded):
         actions.append("không có giấy phép lái xe")
@@ -277,7 +297,7 @@ def decompose_query(
             source_span="chở hai người",
         )
 
-    if "qua toc do" in folded or "vuot toc do" in folded or "vuot toc" in folded:
+    if _speeding_violation(folded):
         add_issue("điều khiển xe chạy quá tốc độ quy định", source_span="quá tốc độ")
 
     if _no_driver_license(folded):

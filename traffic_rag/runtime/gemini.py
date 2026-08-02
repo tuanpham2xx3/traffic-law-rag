@@ -61,6 +61,22 @@ def final_response_text(body: dict[str, Any]) -> str:
     return text
 
 
+def parse_json_object_text(text: str) -> dict[str, Any] | None:
+    candidate = str(text).strip()
+    if candidate.startswith("```"):
+        lines = candidate.splitlines()
+        if lines and lines[0].strip().casefold() in {"```", "```json"}:
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        candidate = "\n".join(lines).strip()
+    try:
+        parsed = json.loads(candidate)
+    except json.JSONDecodeError:
+        return None
+    return parsed if isinstance(parsed, dict) else None
+
+
 class GeminiProvider(Protocol):
     def generate(self, *, prompt: str, model_id: str, api_key: str, timeout_seconds: float) -> dict[str, Any]:
         ...
@@ -231,6 +247,16 @@ class UrlLibGeminiProvider:
         self.max_output_tokens = max(1, int(max_output_tokens))
 
     def generate(self, *, prompt: str, model_id: str, api_key: str, timeout_seconds: float) -> dict[str, Any]:
+        generation_config: dict[str, Any] = {
+            "maxOutputTokens": self.max_output_tokens,
+        }
+        if model_id in GEMMA4_MODELS:
+            generation_config.update(
+                {
+                    "responseMimeType": "application/json",
+                    "thinkingConfig": {"thinkingLevel": "minimal"},
+                }
+            )
         payload = {
             "contents": [
                 {
@@ -239,9 +265,7 @@ class UrlLibGeminiProvider:
                     ]
                 }
             ],
-            "generationConfig": {
-                "maxOutputTokens": self.max_output_tokens,
-            },
+            "generationConfig": generation_config,
         }
         request = urllib.request.Request(
             self.endpoint_template.format(model_id=model_id, api_key=api_key),
@@ -265,9 +289,8 @@ class UrlLibGeminiProvider:
             raise GeminiRuntimeError("provider_error") from exc
 
         text = final_response_text(body)
-        try:
-            parsed = json.loads(text)
-        except json.JSONDecodeError:
+        parsed = parse_json_object_text(text)
+        if parsed is None:
             parsed = {"answer": text, "citations": []}
         return GeminiProviderResponse(parsed, usage=body.get("usageMetadata"))
 
@@ -351,11 +374,19 @@ class GeminiRuntime:
         answer_generator_variant: str | None = None,
         cache_key_sha256: str | None = None,
         cache_hit: bool = False,
+        model_id: str | None = None,
+        task_role: str = "rag",
+        response_validator: Callable[[dict[str, Any]], dict[str, Any]] = validate_structured_response,
+        rotate_on_errors: frozenset[str] = frozenset(),
+        max_key_attempts: int | None = None,
     ) -> dict[str, Any]:
+        selected_model_id = str(model_id or self.config.model_id)
         request_id = request_id or str(uuid.uuid4())
         started = time.perf_counter()
         keys = self.config.api_keys or ("mock-key",)
         ordered_keys = self._available_keys(keys)
+        if max_key_attempts is not None:
+            ordered_keys = ordered_keys[: max(1, int(max_key_attempts))]
         attempts = 0
         key_rotation_count = 0
         last_error = "not_attempted"
@@ -372,6 +403,8 @@ class GeminiRuntime:
                 provider_error_class="all_keys_exhausted",
                 key_rotation_count=0,
                 attempts=0,
+                model_id=selected_model_id,
+                task_role=task_role,
             )
 
         for key_index, api_key in enumerate(ordered_keys):
@@ -382,7 +415,7 @@ class GeminiRuntime:
                 if self.usage_tracker is not None:
                     decision = self.usage_tracker.reserve(
                         project_id=project_id,
-                        model_id=self.config.model_id,
+                        model_id=selected_model_id,
                         estimated_input_tokens=estimated_input_tokens,
                     )
                     if not decision.allowed:
@@ -397,7 +430,7 @@ class GeminiRuntime:
                     provider_call_started = True
                     response = self.provider.generate(
                         prompt=prompt,
-                        model_id=self.config.model_id,
+                        model_id=selected_model_id,
                         api_key=api_key,
                         timeout_seconds=self.config.request_timeout_seconds,
                     )
@@ -406,12 +439,11 @@ class GeminiRuntime:
                         reservation_id=reservation_id,
                         estimated_input_tokens=estimated_input_tokens,
                     )
-                    parsed = validate_structured_response(response)
+                    parsed = response_validator(response)
                     self._mark_key_success(api_key, keys)
                     return {
                         "ok": True,
-                        "answer": parsed["answer"],
-                        "citations": parsed["citations"],
+                        **parsed,
                         "meta": self._metadata(
                             request_id=request_id,
                             query=query,
@@ -424,6 +456,8 @@ class GeminiRuntime:
                             key_rotation_count=key_rotation_count,
                             attempts=attempts,
                             usage=usage_projection(response),
+                            model_id=selected_model_id,
+                            task_role=task_role,
                         ),
                         "error": None,
                     }
@@ -438,7 +472,7 @@ class GeminiRuntime:
                         else:
                             self.usage_tracker.cancel(reservation_id)
                     last_error = exc.error_class
-                    if not self._should_rotate(exc.error_class):
+                    if not self._should_rotate(exc.error_class) and exc.error_class not in rotate_on_errors:
                         return self._fail_closed(
                             request_id=request_id,
                             query=query,
@@ -450,8 +484,11 @@ class GeminiRuntime:
                             provider_error_class=exc.error_class,
                             key_rotation_count=key_rotation_count,
                             attempts=attempts,
+                            model_id=selected_model_id,
+                            task_role=task_role,
                         )
-                    self._mark_key_cooldown(api_key, exc.error_class)
+                    if exc.error_class in RATE_LIMIT_ERRORS:
+                        self._mark_key_cooldown(api_key, exc.error_class)
                     break
             if key_index < len(ordered_keys) - 1:
                 key_rotation_count += 1
@@ -467,6 +504,8 @@ class GeminiRuntime:
             provider_error_class="all_keys_exhausted" if last_error in RATE_LIMIT_ERRORS else last_error,
             key_rotation_count=key_rotation_count,
             attempts=attempts,
+            model_id=selected_model_id,
+            task_role=task_role,
         )
 
     def _should_rotate(self, error_class: str) -> bool:
@@ -556,6 +595,8 @@ class GeminiRuntime:
         key_rotation_count: int,
         attempts: int,
         usage: dict[str, int] | None = None,
+        model_id: str | None = None,
+        task_role: str = "rag",
     ) -> dict[str, Any]:
         latency_ms = (time.perf_counter() - started) * 1000
         return {
@@ -563,7 +604,7 @@ class GeminiRuntime:
             "query_sha256": sha256_text(query),
             "retriever_variant": retriever_variant,
             "answer_generator_variant": answer_generator_variant,
-            "model_id": self.config.model_id,
+            "model_id": model_id or self.config.model_id,
             "config_version": self.config.config_version,
             "cache_key_sha256": cache_key_sha256,
             "cache_hit": cache_hit,
@@ -572,7 +613,7 @@ class GeminiRuntime:
             "provider_error_class": provider_error_class,
             "key_rotation_count": key_rotation_count,
             "provider_attempts": attempts,
-            "task_role": "rag",
+            "task_role": task_role,
             "usage": usage or usage_projection(),
         }
 
@@ -589,6 +630,8 @@ class GeminiRuntime:
         provider_error_class: str,
         key_rotation_count: int,
         attempts: int,
+        model_id: str | None = None,
+        task_role: str = "rag",
     ) -> dict[str, Any]:
         return {
             "ok": False,
@@ -606,6 +649,8 @@ class GeminiRuntime:
                 key_rotation_count=key_rotation_count,
                 attempts=attempts,
                 usage=usage_projection(),
+                model_id=model_id,
+                task_role=task_role,
             ),
             "error": {"class": provider_error_class, "message": "gemini runtime failed closed"},
         }
