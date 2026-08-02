@@ -1137,6 +1137,18 @@ input:focus-visible,
   color: currentColor;
 }
 
+.home-google-secondary {
+  display: block;
+  margin: 14px auto 0;
+  color: #065f46;
+  font-weight: 650;
+}
+
+.home-google-secondary:disabled {
+  color: rgb(6 95 70 / 0.46);
+  cursor: not-allowed;
+}
+
 .google-login-button {
   min-width: min(460px, 100%);
   min-height: 60px;

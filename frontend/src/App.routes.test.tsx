@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ChatMessage, Conversation, SessionState } from './types'
 
 const apiMocks = vi.hoisted(() => ({
+  ask: vi.fn(),
   createCheckout: vi.fn(),
   createSession: vi.fn(),
   deleteConversation: vi.fn(),
@@ -16,6 +17,7 @@ const apiMocks = vi.hoisted(() => ({
   resolveCitations: vi.fn(),
   setSupabaseAccessToken: vi.fn(),
   validatePromotion: vi.fn(),
+  subscribeToRequest: vi.fn(),
 }))
 
 const authMocks = vi.hoisted(() => ({
@@ -36,7 +38,7 @@ vi.mock('./lib/api', () => ({
   },
   answerTextFromPayload: vi.fn(),
   apiModeLabel: () => 'Local mock',
-  ask: vi.fn(),
+  ask: apiMocks.ask,
   createCheckout: apiMocks.createCheckout,
   createSession: apiMocks.createSession,
   deleteConversation: apiMocks.deleteConversation,
@@ -53,7 +55,7 @@ vi.mock('./lib/api', () => ({
   resolveCitations: apiMocks.resolveCitations,
   setSupabaseAccessToken: apiMocks.setSupabaseAccessToken,
   submitFeedback: vi.fn(),
-  subscribeToRequest: vi.fn(),
+  subscribeToRequest: apiMocks.subscribeToRequest,
   validatePromotion: apiMocks.validatePromotion,
   userFacingError: (error: unknown) => (error instanceof Error ? error.message : 'Yeu cau that bai'),
   userFacingErrorState: (error: unknown) => ({
@@ -122,6 +124,7 @@ beforeEach(() => {
     dispatchEvent: vi.fn(),
   }))
   apiMocks.createSession.mockResolvedValue(readySession)
+  apiMocks.ask.mockReset()
   apiMocks.deleteConversation.mockResolvedValue(undefined)
   apiMocks.hasAuthenticatedUser.mockReturnValue(true)
   apiMocks.loadAccountPlan.mockResolvedValue({
@@ -142,6 +145,7 @@ beforeEach(() => {
     }),
   )
   apiMocks.resolveCitations.mockResolvedValue([])
+  apiMocks.subscribeToRequest.mockReturnValue(vi.fn())
   authMocks.currentAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
   authMocks.refreshAuthSession.mockResolvedValue({ access_token: 'supabase-access-token' })
   authMocks.onAuthSessionChange.mockReturnValue(() => undefined)
@@ -155,6 +159,24 @@ afterEach(() => {
 })
 
 describe('App route integration', () => {
+  it('creates a local anonymous conversation when /chat is opened directly', async () => {
+    apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+    authMocks.currentAuthSession.mockResolvedValue(null)
+    apiMocks.ask.mockRejectedValue(new Error('test request'))
+    window.history.replaceState(null, '', '/chat')
+    const user = userEvent.setup()
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    const composer = await screen.findByRole('textbox', { name: 'Nhập câu hỏi' })
+    await user.type(composer, 'Câu hỏi thử nghiệm')
+    await user.click(screen.getByRole('button', { name: 'Gửi' }))
+
+    await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(1))
+    expect(window.location.pathname).toBe('/chat')
+  })
+
   it('loads an authenticated server-backed conversation from /chat/:conversationId', async () => {
     const messages: ChatMessage[] = [
       { id: 'user-message-1', role: 'user', content: 'Loaded question', createdAt: 3 },

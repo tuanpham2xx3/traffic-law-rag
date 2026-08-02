@@ -13,12 +13,12 @@ async function expectPublicHome(page: import('@playwright/test').Page) {
   await expect(page.locator('input[type="password"]')).toHaveCount(0)
 }
 
-test('direct /chat redirects unauthenticated users home', async ({ page }) => {
+test('direct /chat opens the anonymous chat surface without account auth', async ({ page }) => {
   await page.goto(url('/chat'))
 
-  await expectPublicHome(page)
-  await expect(page.getByRole('textbox')).toHaveCount(0)
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page.locator('.workspace')).toBeVisible()
+  await expect(page.getByRole('textbox')).toHaveCount(1)
+  await expect(page).toHaveURL(/\/chat$/)
 })
 
 test('root renders the home auth gate', async ({ page }) => {

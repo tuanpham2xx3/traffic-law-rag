@@ -10,3 +10,15 @@ Rules:
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+
+## Sub-agent delegation
+
+For every non-trivial task, always consider whether the work can be split into
+independent tracks and delegated to sub-agents before executing a long
+sequential workflow. Prefer delegation for parallel investigation, test
+triage, code review, documentation review, and independent implementation
+surfaces. Give each sub-agent a narrow scope, explicit files or questions, and
+a concrete deliverable; keep integration, conflict resolution, final testing,
+and user-facing conclusions in the main agent. If no callable sub-agent tool is
+available in the current session, state that constraint briefly and continue
+with the safest local parallelization available.

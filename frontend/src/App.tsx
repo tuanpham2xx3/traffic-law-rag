@@ -74,7 +74,7 @@ import type {
 } from './types'
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
-const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
+const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
 const DEV_AUTH_BYPASS =
   import.meta.env.MODE === 'development' && import.meta.env.VITE_DEV_AUTH_BYPASS === 'true'
 const TERMINAL_STAGES = new Set<RequestStage>(['completed', 'refused', 'failed', 'expired', 'cancelled', 'rejected'])
@@ -102,7 +102,7 @@ type TurnstileApi = {
       size: 'flexible'
     },
   ) => string
-  remove: (widgetId: string) => void
+  remove?: (widgetId: string) => void
 }
 
 type TurnstileGlobal = Partial<TurnstileApi> & {
@@ -203,6 +203,7 @@ function App() {
   const activeRequestCleanup = useRef<(() => void) | null>(null)
   const activeRequestTarget = useRef<{ conversationId: string; messageId: string } | null>(null)
   const authRevisionRef = useRef(0)
+  const authenticatedRef = useRef(false)
   const requestInFlight = useRef(false)
   const timelineRef = useRef<HTMLDivElement | null>(null)
   const sidebarResizeRef = useRef<{ pointerId: number; startX: number; startWidth: number } | null>(null)
@@ -258,6 +259,7 @@ function App() {
     void createSession().then(setSession)
     if (DEV_AUTH_BYPASS) {
       setSupabaseAccessToken('dev-auth-bypass')
+      authenticatedRef.current = true
       setAuthenticated(true)
       setAccount({ name: 'GptPlus', plan: 'Free', initials: 'GP' })
       authRevisionRef.current += 1
@@ -266,18 +268,23 @@ function App() {
       return
     }
     const applyAuth = (authSession: Awaited<ReturnType<typeof currentAuthSession>>) => {
+      const nextAuthenticated = Boolean(authSession)
+      const authWasLost = authenticatedRef.current && !nextAuthenticated
+      authenticatedRef.current = nextAuthenticated
       setSupabaseAccessToken(authSession?.access_token ?? null)
-      setAuthenticated(Boolean(authSession))
+      setAuthenticated(nextAuthenticated)
       setAccount(authSession ? accountFromSession(authSession) : null)
       authRevisionRef.current += 1
       setAuthRevision(authRevisionRef.current)
       setAuthReady(true)
+      if (authWasLost) navigate(homePath(), { replace: true })
     }
     void currentAuthSession().then(applyAuth).catch(() => applyAuth(null))
     return onAuthSessionChange(applyAuth)
   }, [])
 
   function clearAuthenticatedSession(): void {
+    authenticatedRef.current = false
     setSupabaseAccessToken(null)
     setAuthenticated(false)
     setAccount(null)
@@ -290,7 +297,9 @@ function App() {
     try {
       const authSession = await refreshAuthSession()
       setSupabaseAccessToken(authSession?.access_token ?? null)
-      setAuthenticated(Boolean(authSession))
+      const nextAuthenticated = Boolean(authSession)
+      authenticatedRef.current = nextAuthenticated
+      setAuthenticated(nextAuthenticated)
       setAccount(authSession ? accountFromSession(authSession) : null)
       return Boolean(authSession)
     } catch {
@@ -452,7 +461,11 @@ function App() {
 
   useEffect(() => {
     if (!authReady) return
-    if (!authenticated && (route.surface === 'chat' || route.surface === 'history')) {
+    const chatRouteKnown =
+      route.surface !== 'chat' ||
+      !route.conversationId ||
+      conversations.some((conversation) => conversation.id === route.conversationId)
+    if (!authenticated && (route.surface === 'history' || (route.surface === 'chat' && !chatRouteKnown))) {
       setOperationError('')
       navigate(homePath(), { replace: true })
       return
@@ -464,7 +477,14 @@ function App() {
     if (!DEV_AUTH_BYPASS && authenticated && (route.surface === 'home' || route.surface === 'login')) {
       navigate(chatPath(), { replace: true })
     }
-  }, [authReady, authenticated, route])
+  }, [authReady, authenticated, route, conversations])
+
+  useEffect(() => {
+    if (!authReady || authenticated || route.surface !== 'chat' || route.conversationId || conversations.length > 0) return
+    const first = createConversation()
+    setConversations([first])
+    setActiveId(first.id)
+  }, [authReady, authenticated, route, conversations.length])
 
   useEffect(() => {
     timelineRef.current?.scrollTo({ top: timelineRef.current.scrollHeight, behavior: 'smooth' })
@@ -802,10 +822,14 @@ function App() {
         updateAssistant(active.id, clarification.sourceMessageId, { clarificationHandled: false })
       }
       if (recovery.requiresSessionRecovery) {
-        setSession({
-          status: 'missing',
-          message: recovery.message,
-        })
+        if (authenticatedAsk) {
+          clearAuthenticatedSession()
+        } else {
+          setSession({
+            status: 'missing',
+            message: recovery.message,
+          })
+        }
       }
       requestInFlight.current = false
       activeRequestTarget.current = null
@@ -1036,6 +1060,7 @@ function App() {
           </div>
         }
         showBack={route.surface === 'login'}
+        onStartChat={newChat}
         onGoogleLogin={signInWithGoogle}
         onBackToHome={() => navigate(homePath())}
       />
@@ -1577,7 +1602,7 @@ function TurnstileChallenge({ session, onToken }: { session: SessionState; onTok
       rendered.current = false
       if (!id) return
       try {
-        turnstileApi()?.remove(id)
+        turnstileApi()?.remove?.(id)
       } catch {
         // The script can discard the widget first during navigation.
       }
@@ -1665,7 +1690,7 @@ function turnstileGlobal(): TurnstileGlobal | undefined {
 
 function turnstileApi(): TurnstileApi | undefined {
   const api = turnstileGlobal()
-  if (typeof api?.render !== 'function' || typeof api.remove !== 'function') return undefined
+  if (typeof api?.render !== 'function') return undefined
   return api as TurnstileApi
 }
 

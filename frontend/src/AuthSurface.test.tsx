@@ -8,6 +8,26 @@ afterEach(() => {
 })
 
 describe('AuthSurface', () => {
+  it('exposes a start-chat CTA when the security session is ready', async () => {
+    const user = userEvent.setup()
+    const onStartChat = vi.fn()
+
+    render(
+      <AuthSurface
+        configured={false}
+        authenticated={false}
+        securityReady={true}
+        onStartChat={onStartChat}
+        onGoogleLogin={vi.fn()}
+        onBackToHome={vi.fn()}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Bắt đầu chat' }))
+
+    expect(onStartChat).toHaveBeenCalledTimes(1)
+  })
+
   it('renders one Google login action and no credential fields', async () => {
     const user = userEvent.setup()
     const onGoogleLogin = vi.fn().mockResolvedValue(undefined)
@@ -80,7 +100,7 @@ describe('AuthSurface', () => {
       />,
     )
 
-    expect(screen.getByRole('link', { name: 'Đăng nhập với Google' }).getAttribute('href')).toBe('/chat')
+    expect(screen.getByRole('link', { name: 'Bắt đầu chat' }).getAttribute('href')).toBe('/chat')
     expect(screen.queryByText('Bạn đã đăng nhập.')).toBeNull()
     expect(screen.queryByText('Đăng nhập bằng Google để vào chat và lưu lịch sử hội thoại.')).toBeNull()
   })

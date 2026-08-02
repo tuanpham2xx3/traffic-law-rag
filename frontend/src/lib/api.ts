@@ -16,9 +16,12 @@ const API_BASE = import.meta.env.VITE_TRAFFIC_RAG_API_BASE?.replace(/\/$/, '') ?
 const OPS_BASE =
   import.meta.env.VITE_TRAFFIC_RAG_OPS_BASE?.replace(/\/$/, '') ||
   (import.meta.env.VITE_TRAFFIC_RAG_OPS_HOST ? `https://${import.meta.env.VITE_TRAFFIC_RAG_OPS_HOST}` : '')
+const EXPLICIT_MOCK_API = import.meta.env.VITE_TRAFFIC_RAG_MOCK === 'true'
+// Keep the no-config mock convenient for local Vitest/dev runs, but never let
+// a production build silently pretend that the backend is healthy.
 const MOCK_API =
-  import.meta.env.VITE_TRAFFIC_RAG_MOCK === 'true' ||
-  (import.meta.env.VITE_TRAFFIC_RAG_MOCK !== 'false' && !API_BASE)
+  EXPLICIT_MOCK_API ||
+  (import.meta.env.MODE !== 'production' && import.meta.env.VITE_TRAFFIC_RAG_MOCK !== 'false' && !API_BASE)
 const PUBLIC_HOST = import.meta.env.VITE_TRAFFIC_RAG_PUBLIC_HOST ?? 'hoidapgiaothong.pqt69.site'
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
 
@@ -400,6 +403,13 @@ export async function createSession(turnstileToken?: string): Promise<SessionSta
       csrfToken: 'mock-csrf',
       expiresAt: Date.now() / 1000 + 1800,
       mock: true,
+    }
+  }
+
+  if (!API_BASE) {
+    return {
+      status: 'error',
+      message: 'FE chưa được cấu hình địa chỉ máy chủ. Hãy kiểm tra VITE_TRAFFIC_RAG_API_BASE trên Vercel.',
     }
   }
 
