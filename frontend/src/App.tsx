@@ -390,14 +390,17 @@ function App() {
 
   useEffect(() => {
     if (session.status !== 'ready' || session.mock) return
+    let cancelled = false
     const delay = Math.max(0, session.expiresAt * 1000 - Date.now() - 30000)
     const timer = window.setTimeout(() => {
-      setSession({
-        status: 'missing',
-        message: 'Phiên bảo mật đã hết hạn. Xác minh lại trước khi đăng nhập hoặc gửi câu hỏi.',
+      void createSession().then((renewed) => {
+        if (!cancelled) setSession(renewed)
       })
     }, delay)
-    return () => window.clearTimeout(timer)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
   }, [session])
 
   useEffect(() => {
