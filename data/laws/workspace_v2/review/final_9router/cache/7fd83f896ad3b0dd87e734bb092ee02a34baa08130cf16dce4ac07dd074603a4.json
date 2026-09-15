@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 72,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "legal_marker",
+      "original": "1. Chấp thuận cho",
+      "suggestion": "I. Chấp thuận cho",
+      "left_context": "nút giao đấu nối tạm như sau\n",
+      "right_context": " [Cần điền thông tin] (5) thực hiện",
+      "confidence": 0.95,
+      "reason": "Sai định dạng chỉ mục La Mã (ở dưới có phần 'II. Chấp thuận thiết kế...'), số '1' bị nhận diện nhầm từ 'I'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5650,
+    "completion_tokens": 168,
+    "total_tokens": 5818,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2469
+    }
+  },
+  "cache_key": "7fd83f896ad3b0dd87e734bb092ee02a34baa08130cf16dce4ac07dd074603a4",
+  "cache_hit": false
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 44,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "legal_marker",
+      "original": "khoản Điều 16a",
+      "suggestion": "khoản ... Điều 16a",
+      "left_context": "theo ",
+      "right_context": " Thông tư",
+      "confidence": 0.7,
+      "reason": "Có thể thiếu dấu ba chấm hoặc khoảng trắng chờ điền số khoản trước Điều 16a.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "tin] /2025",
+      "suggestion": "tin]/2025",
+      "left_context": "thông ",
+      "right_context": "/TT-BCA):",
+      "confidence": 0.9,
+      "reason": "Thừa dấu cách trước dấu gạch chéo của năm ban hành văn bản.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "tin] 3. Kinh",
+      "suggestion": "tin]\n3. Kinh",
+      "left_context": "thông ",
+      "right_context": " phí, phương",
+      "confidence": 0.9,
+      "reason": "Mất dấu xuống dòng trước mục 3.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "tin] 4. Địa",
+      "suggestion": "tin]\n4. Địa",
+      "left_context": "thông ",
+      "right_context": " điểm tiến",
+      "confidence": 0.9,
+      "reason": "Mất dấu xuống dòng trước mục 4.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "tin] Ý KIẾN",
+      "suggestion": "tin]\nÝ KIẾN",
+      "left_context": "thông ",
+      "right_context": " CỦA CHỈ",
+      "confidence": 0.9,
+      "reason": "Mất dấu xuống dòng trước phần Ý KIẾN CỦA CHỈ HUY.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "tin] V. PHÊ",
+      "suggestion": "tin]\nV. PHÊ",
+      "left_context": "thông ",
+      "right_context": " DUYỆT CỦA",
+      "confidence": 0.9,
+      "reason": "Mất dấu xuống dòng trước phần V.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "tin] , ngày",
+      "suggestion": "tin], ngày",
+      "left_context": "thông ",
+      "right_context": " [Cần điền",
+      "confidence": 0.9,
+      "reason": "Thừa dấu cách trước dấu phẩy.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6004,
+    "completion_tokens": 646,
+    "total_tokens": 6650,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3392
+    }
+  },
+  "cache_key": "405c963bdf6d59c8fff52b47be333cc6ef05e97f512458fa291ed8061494a58f",
+  "cache_hit": false
+}

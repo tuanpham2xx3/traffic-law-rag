@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 33,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin] ..",
+      "suggestion": "................",
+      "left_context": "Số quản lý(1): ",
+      "right_context": "\n\nPHIẾU HỒ SƠ",
+      "confidence": 0.9,
+      "reason": "Văn bản gốc chứa dấu chấm (....) nhưng công cụ OCR/trích xuất nhận dạng thành field placeholder.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "PHIẾU HỒ SƠ PHƯƠNG TIỆN XE MÁY CHUYÊN DÙNG",
+      "suggestion": "PHIẾU LẬP HỒ SƠ PHƯƠNG TIỆN XE MÁY CHUYÊN DÙNG",
+      "left_context": "[Cần điền thông tin] ..\n\n",
+      "right_context": "\nTHÔNG TIN CHUNG",
+      "confidence": 0.9,
+      "reason": "Thiếu chữ 'LẬP' so với tên mẫu văn bản (Mẫu số 02. Phiếu lập hồ sơ...).",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Động cơ đốt trong\nĐộng cơ điện\n- Ký hiệu, loại động cơ\n- Ký hiệu, loại động cơ\n- Loại nhiên liệu\n- Công suất lớn nhất (kW)\n- Công suất lớn nhất/Tốc độ quay (kW/(rpm))\n- Loại ắc quy/điện áp-dung lượng (V-kWh)",
+      "suggestion": "Động cơ đốt trong\n- Ký hiệu, loại động cơ\n- Loại nhiên liệu\n- Công suất lớn nhất/Tốc độ quay (kW/(rpm))\nĐộng cơ điện\n- Ký hiệu, loại động cơ\n- Công suất lớn nhất (kW)\n- Loại ắc quy/điện áp-dung lượng (V-kWh)",
+      "left_context": "Kích thước bao (DxRxC) (mm)\n",
+      "right_context": "\n\n- Vận tốc di chuyển lớn nhất (km/h)",
+      "confidence": 0.95,
+      "reason": "Lỗi đọc bảng theo hàng ngang dẫn đến việc trộn lẫn nội dung của hai cột (Động cơ đốt trong và Động cơ điện).",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin] .ngày [Cần điền thông tin] tháng [Cần điền thông tin] .năm [Cần điền thông tin] ..",
+      "suggestion": "......, ngày ...... tháng ...... năm ......",
+      "left_context": "Người lập phiếu\n",
+      "right_context": "\nĐại diện cơ sở đăng kiểm",
+      "confidence": 0.9,
+      "reason": "Lỗi phần mềm trích xuất nhận diện dòng chấm (....) của biểu mẫu thành placeholder text.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7537,
+    "completion_tokens": 808,
+    "total_tokens": 8345,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4758
+    }
+  },
+  "cache_key": "b2ccdb3b578cbf308e0bf273e697fcd53ff17cd9191f484f8d5dbc12ed3e1589",
+  "cache_hit": false
+}

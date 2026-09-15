@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 89,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "khoản 4;\nkhoản 5;",
+      "suggestion": "khoản 4; khoản 5;",
+      "left_context": "khoản 3; ",
+      "right_context": " điểm a khoản 6;",
+      "confidence": 0.9,
+      "reason": "Dấu xuống dòng sai vị trí cắt ngang nội dung liệt kê",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "## ",
+      "suggestion": "",
+      "left_context": "Điều 40.\n",
+      "right_context": "Điều 42. Thẩm quyền xử phạt",
+      "confidence": 0.99,
+      "reason": "Ký tự rác nghi do định dạng sinh ra trong quá trình trích xuất",
+      "source_support": "none"
+    },
+    {
+      "type": "layout_loss",
+      "original": "hoặc\nđình chỉ",
+      "suggestion": "hoặc đình chỉ",
+      "left_context": "hành nghề có thời hạn ",
+      "right_context": " hoạt động có thời hạn;",
+      "confidence": 0.9,
+      "reason": "Dấu xuống dòng sai vị trí giữa câu",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6348,
+    "completion_tokens": 306,
+    "total_tokens": 6654,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3401
+    }
+  },
+  "cache_key": "658fea6570475653b558c307ee67e65038492cec07d9a9b3d2c68a2345beb9a2",
+  "cache_hit": false
+}

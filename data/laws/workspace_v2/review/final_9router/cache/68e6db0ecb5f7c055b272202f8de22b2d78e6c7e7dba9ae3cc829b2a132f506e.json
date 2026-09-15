@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 85,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "legal_marker",
+      "original": "điểm c",
+      "suggestion": "điểm e",
+      "left_context": "điểm đ, ",
+      "right_context": ", điểm g",
+      "confidence": 0.95,
+      "reason": "Thứ tự điểm hợp lý phải là đ, e, g. Ký tự 'c' do OCR nhầm từ 'e'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "legal_marker",
+      "original": "d)",
+      "suggestion": "đ)",
+      "left_context": "quy định;\n",
+      "right_context": " Thực hiện kiểm định",
+      "confidence": 0.95,
+      "reason": "Mục trước đó đã là điểm d, theo thứ tự bảng chữ cái tiếng Việt thì mục tiếp theo phải là điểm đ. OCR thường nhầm 'đ' thành 'd'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5928,
+    "completion_tokens": 236,
+    "total_tokens": 6164,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2928
+    }
+  },
+  "cache_key": "68e6db0ecb5f7c055b272202f8de22b2d78e6c7e7dba9ae3cc829b2a132f506e",
+  "cache_hit": false
+}

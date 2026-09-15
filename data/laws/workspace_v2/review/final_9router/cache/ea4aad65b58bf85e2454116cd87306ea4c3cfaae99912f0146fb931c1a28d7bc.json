@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 30,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "thi hành,\nỦy ban",
+      "suggestion": "thi hành, Ủy ban",
+      "left_context": "Nghị định này có hiệu lực ",
+      "right_context": " nhân dân cấp tỉnh",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai quy định giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Điều 47\nNghị định",
+      "suggestion": "Điều 47 Nghị định",
+      "left_context": "tại Điều 46 và ",
+      "right_context": " số 165/2024/NĐ-CP,",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai quy định giữa câu",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4994,
+    "completion_tokens": 285,
+    "total_tokens": 5279,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2004
+    }
+  },
+  "cache_key": "ea4aad65b58bf85e2454116cd87306ea4c3cfaae99912f0146fb931c1a28d7bc",
+  "cache_hit": false
+}

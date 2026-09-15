@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 3,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "legal_marker",
+      "original": "d) Buộc phá dỡ",
+      "suggestion": "đ) Buộc phá dỡ",
+      "left_context": "phạm hành chính;\n",
+      "right_context": " các vật che",
+      "confidence": 0.99,
+      "reason": "Thứ tự điểm trong văn bản pháp luật tiếng Việt là a, b, c, d, đ, e. OCR nhận diện sai 'đ' thành 'd'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4001,
+    "completion_tokens": 150,
+    "total_tokens": 4151,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1090
+    }
+  },
+  "cache_key": "e0cd8c9453b5b2d537d34abebb49af65506cca6f8f69bb33df204114dc414007",
+  "cache_hit": false
+}

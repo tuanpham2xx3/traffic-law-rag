@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-238-2026",
+  "page": 12,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "dữ\nliệu",
+      "suggestion": "dữ liệu",
+      "left_context": "vào Cơ sở ",
+      "right_context": " về xử lý",
+      "confidence": 0.9,
+      "reason": "Xuống dòng ngắt quãng từ ghép 'dữ liệu'",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5910,
+    "completion_tokens": 120,
+    "total_tokens": 6030,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2765
+    }
+  },
+  "cache_key": "d79667ee4d51dac7ae26cde5434933f0561d42724ec04e695ef306e401fc213c",
+  "cache_hit": false
+}

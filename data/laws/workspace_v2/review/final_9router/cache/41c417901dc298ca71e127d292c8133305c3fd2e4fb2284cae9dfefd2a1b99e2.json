@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 92,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "PHƯỜNG\nTHỊ TRẤN",
+      "suggestion": "PHƯỜNG, THỊ TRẤN",
+      "left_context": "TRƯỞNG CÔNG AN XÃ, ",
+      "right_context": "; TRƯỞNG ĐỒN CÔNG AN",
+      "confidence": 0.9,
+      "reason": "Thiếu dấu phẩy phân cách cấp hành chính và xuống dòng không hợp lý.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "58.89 mm",
+      "suggestion": "",
+      "left_context": "53,98 mm\n",
+      "right_context": "",
+      "confidence": 0.8,
+      "reason": "Kích thước chuẩn là 53.98 mm, con số 58.89 mm ở cuối trang nhiều khả năng là nhận diện sai lặp lại (hallucination) của OCR.",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6579,
+    "completion_tokens": 268,
+    "total_tokens": 6847,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3443
+    }
+  },
+  "cache_key": "41c417901dc298ca71e127d292c8133305c3fd2e4fb2284cae9dfefd2a1b99e2",
+  "cache_hit": false
+}

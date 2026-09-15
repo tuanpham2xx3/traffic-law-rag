@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 52,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## Điều",
+      "suggestion": "Điều",
+      "left_context": "nhận kết quả thi.\n",
+      "right_context": " 45. Trách nhiệm",
+      "confidence": 0.99,
+      "reason": "Ký tự '##' thừa ở đầu dòng, có thể là lỗi nhận diện hoặc rác định dạng.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4741,
+    "completion_tokens": 168,
+    "total_tokens": 4909,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1892
+    }
+  },
+  "cache_key": "4652324978ae3418a42f13f9233dd37fe4f9aad21582bbfe6808b897478959cc",
+  "cache_hit": false
+}

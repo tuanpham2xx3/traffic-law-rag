@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 84,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "legal_marker",
+      "original": "c)",
+      "suggestion": "e)",
+      "left_context": "theo quy định;\n",
+      "right_context": " Trung tâm sát hạch lái xe",
+      "confidence": 0.95,
+      "reason": "Thứ tự điểm sai logic (đ -> c -> g). Chữ 'e' bị nhận diện nhầm thành 'c' do hình dáng gần giống nhau.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5390,
+    "completion_tokens": 176,
+    "total_tokens": 5566,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2361
+    }
+  },
+  "cache_key": "87562876eae1ca218fb56b08bf2d8e92553a1486ff6efba7a3f4e6e8e6de581e",
+  "cache_hit": false
+}

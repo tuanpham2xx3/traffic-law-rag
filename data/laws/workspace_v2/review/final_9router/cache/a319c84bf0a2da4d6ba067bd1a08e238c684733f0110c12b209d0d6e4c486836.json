@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 38,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "CƠ SỞ ĐĂNG KIỂM (MÃ SỐ)\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nSố quản lý phương tiện\nĐộc lập – Tự do – Hạnh phúc",
+      "suggestion": "",
+      "left_context": "(ký và đóng dấu)\n",
+      "right_context": "",
+      "confidence": 0.99,
+      "reason": "Phần tiêu đề quốc hiệu và tên cơ sở bị đẩy xuống cuối trang do lỗi đọc layout.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Động cơ đốt trong\nĐộng cơ điện\n- Ký hiệu, loại động cơ\n- Ký hiệu, loại động cơ\n- Loại nhiên liệu\n- Công suất lớn nhất (kW)\n- Công suất lớn nhất/Tốc độ quay (kW/rpm)\n- Loại ắc quy/điện áp-dung lượng (V-kWh)",
+      "suggestion": "Động cơ đốt trong\n- Ký hiệu, loại động cơ\n- Loại nhiên liệu\n- Công suất lớn nhất/Tốc độ quay (kW/rpm)\nĐộng cơ điện\n- Ký hiệu, loại động cơ\n- Công suất lớn nhất (kW)\n- Loại ắc quy/điện áp-dung lượng (V-kWh)",
+      "left_context": "Kích thước bao (DxRxC) (mm)\n",
+      "right_context": "\nVận tốc di chuyển lớn nhất (km/h)",
+      "confidence": 0.98,
+      "reason": "Các thông số của 2 cột Động cơ đốt trong và Động cơ điện bị đọc xen kẽ theo hàng ngang làm mất nhóm thông tin.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6473,
+    "completion_tokens": 447,
+    "total_tokens": 6920,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3654
+    }
+  },
+  "cache_key": "a319c84bf0a2da4d6ba067bd1a08e238c684733f0110c12b209d0d6e4c486836",
+  "cache_hit": false
+}

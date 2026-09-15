@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 42,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] 1 Tên cơ quan cấp trên",
+      "suggestion": "[Cần điền thông tin]\n1 Tên cơ quan cấp trên",
+      "left_context": "dung tiến hành)\n",
+      "right_context": "\n2 Tên cơ quan lập kế hoạch",
+      "confidence": 0.8,
+      "reason": "Mất dấu xuống dòng giữa phần nội dung (hoặc dòng kẻ phân cách) và phần chú thích cuối trang.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6799,
+    "completion_tokens": 169,
+    "total_tokens": 6968,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3465
+    }
+  },
+  "cache_key": "f76f09ed1726b38c40a666b49dfaeb497d43dc3e96ad81b2f45b4766fbd45908",
+  "cache_hit": false
+}

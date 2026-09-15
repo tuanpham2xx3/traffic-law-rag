@@ -1,0 +1,83 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 37,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "",
+      "left_context": "năm (Number Plate) ",
+      "right_context": " (6) ",
+      "confidence": 0.99,
+      "reason": "Dấu hiệu ảo giác (hallucination) của mô hình nhận dạng, thường xuất hiện ở các ô trống biểu mẫu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "",
+      "left_context": " (6) ",
+      "right_context": "\nGiá trị đến",
+      "confidence": 0.99,
+      "reason": "Dấu hiệu ảo giác (hallucination) của mô hình nhận dạng tại vị trí khoảng trống điền thông tin.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "— ",
+      "suggestion": "(1) ",
+      "left_context": "Ký hiệu trong mẫu\n",
+      "right_context": "Ở TRUNG ƯƠNG - Ở ĐỊA PHƯƠNG",
+      "confidence": 0.7,
+      "reason": "Nhận diện sai số thứ tự danh mục (1) thành dấu gạch ngang.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "strange_character",
+      "original": "(2) ;",
+      "suggestion": "(2) ",
+      "left_context": "TÊN ĐỊA PHƯƠNG ",
+      "right_context": "Ministry of Public Security",
+      "confidence": 0.8,
+      "reason": "Nhận diện sai/dư dấu chấm phẩy giữa các cột văn bản song ngữ.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "strange_character",
+      "original": ") ;",
+      "suggestion": "(3) ",
+      "left_context": " Province/City\n",
+      "right_context": "CỤC CẢNH SÁT GIAO THÔNG",
+      "confidence": 0.7,
+      "reason": "Nhận dạng sai số thứ tự (3) của danh mục.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "strange_character",
+      "original": ") ",
+      "suggestion": "(5) ",
+      "left_context": "City/District/Town\n",
+      "right_context": "HUYỆN, THỊ XÃ",
+      "confidence": 0.7,
+      "reason": "Nhận dạng sai số thứ tự (5) của danh mục.",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7781,
+    "completion_tokens": 590,
+    "total_tokens": 8371,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4792
+    }
+  },
+  "cache_key": "7a8c4000ae289b49a5e4136a66e637cdca986de2fc01a598f849516d156287e3",
+  "cache_hit": false
+}

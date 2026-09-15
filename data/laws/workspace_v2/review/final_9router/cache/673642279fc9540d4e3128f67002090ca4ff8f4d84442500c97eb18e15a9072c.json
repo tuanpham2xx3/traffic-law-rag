@@ -1,0 +1,73 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 55,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "tin] . tháng",
+      "suggestion": "tin] tháng",
+      "left_context": "bắt đầu từ ngày [Cần điền thông ",
+      "right_context": " [Cần điền thông tin] năm",
+      "confidence": 0.8,
+      "reason": "Dư dấu chấm và khoảng trắng không hợp lý giữa các trường điền thông tin ngày tháng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "tin] . tháng",
+      "suggestion": "tin] tháng",
+      "left_context": "đến [Cần điền thông tin] ngày [Cần điền thông ",
+      "right_context": " [Cần điền thông tin]\nnăm",
+      "confidence": 0.8,
+      "reason": "Dư dấu chấm và khoảng trắng không hợp lý giữa các trường điền thông tin ngày tháng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "năm ..",
+      "suggestion": "năm",
+      "left_context": "tháng [Cần điền thông tin]\n",
+      "right_context": "\n[Cần điền thông tin] (1)",
+      "confidence": 0.8,
+      "reason": "Dấu chấm thừa ở cuối câu do lỗi nhận diện dòng chấm chờ điền.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "tin] ; Email",
+      "suggestion": "tin]; Email",
+      "left_context": "Số điện thoại: [Cần điền thông ",
+      "right_context": " [Cần điền thông tin]",
+      "confidence": 0.9,
+      "reason": "Dư khoảng trắng trước dấu chấm phẩy.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "mojibake",
+      "original": "VT,. \"1 [Cần",
+      "suggestion": "VT, [Cần",
+      "left_context": "- Lưu: ",
+      "right_context": " điền thông tin] (12).",
+      "confidence": 0.9,
+      "reason": "Ký tự rác '., \"1' sinh ra do lỗi nhận diện dấu câu hoặc chỗ trống (có thể là chú thích số 11) trong phần Nơi nhận.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7510,
+    "completion_tokens": 547,
+    "total_tokens": 8057,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4369
+    }
+  },
+  "cache_key": "673642279fc9540d4e3128f67002090ca4ff8f4d84442500c97eb18e15a9072c",
+  "cache_hit": false
+}

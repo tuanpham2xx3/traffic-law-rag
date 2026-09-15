@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 69,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "number_or_unit",
+      "original": "Km 80 +200",
+      "suggestion": "Km 80+200",
+      "left_context": "thành phố A vào ",
+      "right_context": " tuyến đường cao tốc",
+      "confidence": 0.85,
+      "reason": "Thừa khoảng trắng trong ký hiệu lý trình (thường do lỗi nhận dạng OCR ở dấu +)",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "thành phố”).",
+      "suggestion": "thành phố”.",
+      "left_context": "xã D thuộc ",
+      "right_context": "",
+      "confidence": 0.8,
+      "reason": "Dấu ngoặc đơn đóng không có dấu ngoặc đơn mở tương ứng trong câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "“bổ sung ”",
+      "suggestion": "“bổ sung”",
+      "left_context": "Ghi là ",
+      "right_context": " đối với trường hợp",
+      "confidence": 0.9,
+      "reason": "Thừa khoảng trắng trước dấu ngoặc kép đóng",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5554,
+    "completion_tokens": 305,
+    "total_tokens": 5859,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2852
+    }
+  },
+  "cache_key": "0cd89690c07404643234d8dfc18b5b6600018f00933db39c07960694f521ca54",
+  "cache_hit": false
+}

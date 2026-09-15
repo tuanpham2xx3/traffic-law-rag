@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 13,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## Điều 15",
+      "suggestion": "Điều 15",
+      "left_context": "lắp đặt công trình hạ tầng.\n",
+      "right_context": ". Xây dựng, lắp đặt công trình",
+      "confidence": 0.99,
+      "reason": "Dấu ## (markdown heading) bị lẫn vào nội dung văn bản.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Nghị định này;\nthông báo",
+      "suggestion": "Nghị định này; thông báo",
+      "left_context": "Điều 57 và Điều 58 của ",
+      "right_context": " cho cơ quan có chức năng",
+      "confidence": 0.85,
+      "reason": "Ngắt dòng bất thường sau dấu chấm phẩy giữa hai vế liên tiếp của cùng một điểm.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5691,
+    "completion_tokens": 242,
+    "total_tokens": 5933,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2732
+    }
+  },
+  "cache_key": "87a8e676530c0f734c54630b3c7abd0238a729f7f112c6558abdcf6ac51af299",
+  "cache_hit": false
+}

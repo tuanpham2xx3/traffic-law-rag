@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 73,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "và\nký hiệu",
+      "suggestion": "và ký hiệu",
+      "left_context": "hội nghị, thể thao ",
+      "right_context": " địa phương",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng không cần thiết giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "địa\nphương",
+      "suggestion": "địa phương",
+      "left_context": "và ký hiệu ",
+      "right_context": " đăng ký.",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai chia cắt từ ghép 'địa phương'",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "H14: Biển số ngắn H14: Biển số dài",
+      "suggestion": "H14: Biển số ngắn          H14: Biển số dài",
+      "left_context": "(hoặc chữ cái).\n",
+      "right_context": "\nVí dụ:",
+      "confidence": 0.8,
+      "reason": "Mất khoảng cách phân tách 2 chú thích hình ảnh cùng hàng",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "( Hình",
+      "suggestion": "(Hình",
+      "left_context": "trong nước. ",
+      "right_context": " vẽ H15)",
+      "confidence": 0.95,
+      "reason": "Thừa khoảng trắng sau dấu ngoặc mở",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5627,
+    "completion_tokens": 384,
+    "total_tokens": 6011,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2828
+    }
+  },
+  "cache_key": "86187547876bdbadacbbbfeee701c0b20605316bfd745feb431dce1f6527db76",
+  "cache_hit": false
+}

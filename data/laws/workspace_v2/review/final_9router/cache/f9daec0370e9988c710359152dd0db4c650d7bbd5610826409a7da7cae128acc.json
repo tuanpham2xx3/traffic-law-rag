@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 28,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "**ngày 26 tháng 12 năm 2024**",
+      "suggestion": "ngày 26 tháng 12 năm 2024",
+      "left_context": "Nghị định số 165/2024/NĐ-CP ",
+      "right_context": " của\nChính phủ",
+      "confidence": 0.99,
+      "reason": "Dấu sao (**) thừa, có thể do lỗi OCR hoặc dấu vết định dạng in đậm không hợp lệ.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "**ngày 12 tháng 6 năm 2025**",
+      "suggestion": "ngày 12 tháng 6 năm 2025",
+      "left_context": "Nghị định số 144/2025/NĐ-CP\n",
+      "right_context": " quy định về phân quyền, phân cấp",
+      "confidence": 0.99,
+      "reason": "Dấu sao (**) thừa, có thể do lỗi OCR hoặc dấu vết định dạng in đậm không hợp lệ.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5587,
+    "completion_tokens": 361,
+    "total_tokens": 5948,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2524
+    }
+  },
+  "cache_key": "f9daec0370e9988c710359152dd0db4c650d7bbd5610826409a7da7cae128acc",
+  "cache_hit": false
+}

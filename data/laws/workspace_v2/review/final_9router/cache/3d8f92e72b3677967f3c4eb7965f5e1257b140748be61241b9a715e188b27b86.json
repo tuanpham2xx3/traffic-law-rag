@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P2",
+  "page": 12,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "tổ chức\ncá nhân",
+      "suggestion": "tổ chức, \ncá nhân",
+      "left_context": "chuyển quyền sở hữu xe qua nhiều ",
+      "right_context": " mà chứng từ chuyển quyền sở",
+      "confidence": 0.8,
+      "reason": "Có thể bị thiếu dấu phẩy ngăn cách giữa 'tổ chức' và 'cá nhân' do ngắt dòng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Trưởng phòng; cấp xã",
+      "suggestion": "",
+      "left_context": "ở Tỉnh, TP ghi ",
+      "right_context": " ghi Trưởng Công an\nxã",
+      "confidence": 0.6,
+      "reason": "Nghi ngờ thiếu đoạn quy định ghi chức danh đối với 'cấp huyện' (Trưởng Công an cấp huyện) giữa cấp tỉnh và cấp xã.",
+      "source_support": "none"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5775,
+    "completion_tokens": 255,
+    "total_tokens": 6030,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3039
+    }
+  },
+  "cache_key": "3d8f92e72b3677967f3c4eb7965f5e1257b140748be61241b9a715e188b27b86",
+  "cache_hit": false
+}

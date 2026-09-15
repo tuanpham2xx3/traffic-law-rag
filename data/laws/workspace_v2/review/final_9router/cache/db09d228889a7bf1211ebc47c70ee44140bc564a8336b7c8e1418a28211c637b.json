@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 9,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "cổng trình",
+      "suggestion": "công trình",
+      "left_context": "trong phạm vi bảo vệ ",
+      "right_context": " đường sắt, phạm vi",
+      "confidence": 0.99,
+      "reason": "Sai chính tả do nhận diện OCR ('cổng trình' không có nghĩa, từ đúng là 'công trình đường sắt').",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5888,
+    "completion_tokens": 170,
+    "total_tokens": 6058,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2737
+    }
+  },
+  "cache_key": "db09d228889a7bf1211ebc47c70ee44140bc564a8336b7c8e1418a28211c637b",
+  "cache_hit": false
+}

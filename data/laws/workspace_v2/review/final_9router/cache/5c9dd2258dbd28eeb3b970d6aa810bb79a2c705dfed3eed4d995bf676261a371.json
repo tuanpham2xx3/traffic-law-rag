@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 91,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "( 5)..(date), ngày tháng năm",
+      "suggestion": "(5)..., ngày ... tháng ... năm ...",
+      "left_context": "Biển số đăng ký ",
+      "right_context": "\n(Number Plate)",
+      "confidence": 0.7,
+      "reason": "Lỗi trộn dòng và sai định dạng dấu chấm chờ, khoảng trắng ở phần ngày tháng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "number_or_unit",
+      "original": "kw",
+      "suggestion": "kW",
+      "left_context": "Công suất (Rated power): ",
+      "right_context": "\nSố máy (Engine No)",
+      "confidence": 0.9,
+      "reason": "Ký hiệu đơn vị Kilowatt chuẩn xác là 'kW'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "53.98 mm\n53.98",
+      "suggestion": "53.98 mm",
+      "left_context": "xe xanh).\n",
+      "right_context": "",
+      "confidence": 0.9,
+      "reason": "Lặp số đo kích thước ở cuối trang do nhiễu OCR.",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6018,
+    "completion_tokens": 403,
+    "total_tokens": 6421,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2935
+    }
+  },
+  "cache_key": "5c9dd2258dbd28eeb3b970d6aa810bb79a2c705dfed3eed4d995bf676261a371",
+  "cache_hit": false
+}

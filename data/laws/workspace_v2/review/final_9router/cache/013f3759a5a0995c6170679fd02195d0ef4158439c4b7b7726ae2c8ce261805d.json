@@ -1,0 +1,73 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 5,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "nghiêm\nđiều lệnh",
+      "suggestion": "nghiêm điều lệnh",
+      "left_context": "phải chấp hành ",
+      "right_context": " Công an nhân dân",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai quy định giữa cụm từ",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "## Điều 6",
+      "suggestion": "Điều 6",
+      "left_context": "",
+      "right_context": ". Trách nhiệm của",
+      "confidence": 0.95,
+      "reason": "Ký tự lạ '##' do lỗi chuyển đổi định dạng (markdown)",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "đối với\nxe nhập khẩu",
+      "suggestion": "đối với xe nhập khẩu",
+      "left_context": "nhập khẩu xe (",
+      "right_context": ") cho cơ quan",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai quy định giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "hoặc\nthông báo",
+      "suggestion": "hoặc thông báo",
+      "left_context": "xe nhập khẩu ",
+      "right_context": " miễn kiểm tra",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai quy định giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "hoặc\nthay đổi",
+      "suggestion": "hoặc thay đổi",
+      "left_context": "giới cải tạo ",
+      "right_context": " thông tin về",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai quy định giữa câu",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5862,
+    "completion_tokens": 577,
+    "total_tokens": 6439,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2755
+    }
+  },
+  "cache_key": "013f3759a5a0995c6170679fd02195d0ef4158439c4b7b7726ae2c8ce261805d",
+  "cache_hit": false
+}

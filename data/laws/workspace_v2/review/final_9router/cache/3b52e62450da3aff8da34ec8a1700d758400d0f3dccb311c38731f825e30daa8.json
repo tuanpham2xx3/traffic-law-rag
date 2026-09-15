@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 62,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "number_or_unit",
+      "original": "691 -695",
+      "suggestion": "691 - 695",
+      "left_context": "SINGAPOR ; ",
+      "right_context": "\n140. ; XRI",
+      "confidence": 0.9,
+      "reason": "Thiếu khoảng trắng sau dấu gạch ngang, không nhất quán với định dạng chung của các dòng khác.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "number_or_unit",
+      "original": "701 -705",
+      "suggestion": "701 - 705",
+      "left_context": "XÔ MA LI ; ",
+      "right_context": "\n142. ; XÊ",
+      "confidence": 0.9,
+      "reason": "Thiếu khoảng trắng sau dấu gạch ngang, không nhất quán với định dạng chung.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "number_or_unit",
+      "original": "761 -765",
+      "suggestion": "761 - 765",
+      "left_context": "Ả RẬP XÊ ÚT ; ",
+      "right_context": "\n155. ; LIBERIA",
+      "confidence": 0.9,
+      "reason": "Thiếu khoảng trắng sau dấu gạch ngang, không nhất quán với định dạng chung.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6020,
+    "completion_tokens": 358,
+    "total_tokens": 6378,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2967
+    }
+  },
+  "cache_key": "3b52e62450da3aff8da34ec8a1700d758400d0f3dccb311c38731f825e30daa8",
+  "cache_hit": false
+}

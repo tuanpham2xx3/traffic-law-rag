@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 58,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "legal_marker",
+      "original": "đ) Sử dụng xe ô tô",
+      "suggestion": "d) Sử dụng xe ô tô",
+      "left_context": "màu sơn theo quy định;\n",
+      "right_context": " kinh doanh vận tải chở trẻ em",
+      "confidence": 0.9,
+      "reason": "Thứ tự các điểm trong khoản là a, b, c, d; ký tự 'd' bị OCR nhận dạng nhầm thành 'đ'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6251,
+    "completion_tokens": 152,
+    "total_tokens": 6403,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3170
+    }
+  },
+  "cache_key": "102dc67d7aef45ab69a39b541c1450b1b0b85b0eec94975a79bfd84455fff4d6",
+  "cache_hit": false
+}

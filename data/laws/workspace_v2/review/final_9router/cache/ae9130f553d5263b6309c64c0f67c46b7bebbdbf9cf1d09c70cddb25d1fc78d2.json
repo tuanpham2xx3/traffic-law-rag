@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 7,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "## Điều 11.",
+      "suggestion": "Điều 11.",
+      "left_context": "hồ sơ phương tiện.\n",
+      "right_context": " Thực hiện kiểm tra, đánh giá",
+      "confidence": 0.98,
+      "reason": "Dấu '##' thừa trước số điều, có thể do lỗi chuyển đổi định dạng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Phụ lục\nIV",
+      "suggestion": "Phụ lục IV",
+      "left_context": "theo mẫu quy định tại ",
+      "right_context": " ban hành kèm theo Thông tư",
+      "confidence": 0.9,
+      "reason": "Xuống dòng bất hợp lý làm tách rời tên Phụ lục.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Cục Đăng kiểm\nViệt Nam",
+      "suggestion": "Cục Đăng kiểm Việt Nam",
+      "left_context": "trong cơ sở dữ liệu của ",
+      "right_context": " thì cơ sở đăng kiểm lập",
+      "confidence": 0.9,
+      "reason": "Xuống dòng bất hợp lý làm tách rời tên cơ quan.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5045,
+    "completion_tokens": 401,
+    "total_tokens": 5446,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1999
+    }
+  },
+  "cache_key": "ae9130f553d5263b6309c64c0f67c46b7bebbdbf9cf1d09c70cddb25d1fc78d2",
+  "cache_hit": false
+}

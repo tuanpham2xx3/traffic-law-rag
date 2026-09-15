@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 31,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "Việt\nNam",
+      "suggestion": "Việt Nam",
+      "left_context": "và làm việc tại ",
+      "right_context": " ghi theo thời",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng làm tách rời quốc hiệu 'Việt Nam'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5151,
+    "completion_tokens": 159,
+    "total_tokens": 5310,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2116
+    }
+  },
+  "cache_key": "f022daead61dbd8f1187e7230f5d0c3cca00e7d50fde3f36d8a9391a20c7efb9",
+  "cache_hit": false
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 47,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## Điều",
+      "suggestion": "Điều",
+      "left_context": "bảo trì đường bộ.\n",
+      "right_context": " 39. Cấp chứng chỉ thẩm tra",
+      "confidence": 0.9,
+      "reason": "Ký tự đánh dấu markdown rác xuất hiện trong văn bản thuần.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "kèm theo\nNghị định",
+      "suggestion": "kèm theo Nghị định",
+      "left_context": "Mẫu số 03 Phụ lục VIII ",
+      "right_context": " này và có thời hạn",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai quy định chia cắt cụm từ liên kết.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Phụ lục\nVIII",
+      "suggestion": "Phụ lục VIII",
+      "left_context": "quy định tại Mẫu số 04 ",
+      "right_context": " kèm theo Nghị định này;",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng tách rời từ 'Phụ lục' và số La Mã.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "cm),",
+      "suggestion": "cm,",
+      "left_context": "chứng chỉ (ảnh cỡ 4 cm x 6 ",
+      "right_context": " kiểu thẻ căn cước",
+      "confidence": 0.85,
+      "reason": "Thừa dấu ngoặc đóng ở giữa đoạn, dấu ngoặc đóng thực sự nằm ở cuối đoạn '(ảnh cỡ... 06 tháng)'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Cục\nĐường bộ",
+      "suggestion": "Cục Đường bộ",
+      "left_context": "tại cổng dịch vụ công đến ",
+      "right_context": " Việt Nam. Cục Đường bộ",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng giữa tên cơ quan nhà nước.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6208,
+    "completion_tokens": 636,
+    "total_tokens": 6844,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3245
+    }
+  },
+  "cache_key": "4ff35bd61128d22b0213817c1d926ebdb83bf904475a448ff7c806dfe6e6bbbd",
+  "cache_hit": false
+}

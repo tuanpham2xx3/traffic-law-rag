@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 59,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "doanh thu và\nchi phí",
+      "suggestion": "doanh thu và chi phí",
+      "left_context": "không bao gồm ",
+      "right_context": " đầu tư xây dựng",
+      "confidence": 0.95,
+      "reason": "Lỗi ngắt dòng giữa câu do nhận diện lề văn bản.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4714,
+    "completion_tokens": 133,
+    "total_tokens": 4847,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1733
+    }
+  },
+  "cache_key": "371a33b53b045ce6a52483fbf64985a64ad15a1b9dc9dc0926cab9be9bc15e9a",
+  "cache_hit": false
+}

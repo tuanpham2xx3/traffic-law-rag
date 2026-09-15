@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 40,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "Cục\nĐường",
+      "suggestion": "Cục Đường",
+      "left_context": "quy định trách nhiệm ",
+      "right_context": " bộ Việt Nam, các",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng không cần thiết giữa đoạn văn.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "phương\ncó",
+      "suggestion": "phương có",
+      "left_context": "trách nhiệm của địa ",
+      "right_context": " tuyến đường được điều",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng không cần thiết giữa đoạn văn.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4985,
+    "completion_tokens": 258,
+    "total_tokens": 5243,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2193
+    }
+  },
+  "cache_key": "7c5fc001bf23d7cd6b4f9ece35fdc20faf065097c16367ac23d6ca3a0ae34e6e",
+  "cache_hit": false
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 58,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "TÓC",
+      "suggestion": "TỐC",
+      "left_context": "TRÌNH ĐƯỜNG CAO ",
+      "right_context": "",
+      "confidence": 0.99,
+      "reason": "Sai chính tả do lỗi OCR (từ đúng là 'CAO TỐC')",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5541,
+    "completion_tokens": 159,
+    "total_tokens": 5700,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2584
+    }
+  },
+  "cache_key": "767cfab2d05ccafc3e705f26dbe3f982016b8b2819a937dac8bccceff7bff4ec",
+  "cache_hit": false
+}

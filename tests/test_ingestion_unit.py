@@ -181,6 +181,69 @@ def test_is_likely_real_table_rejects_paragraph_with_long_cells():
     assert reason == "fragmented_cells"
 
 
+def test_is_likely_real_table_rejects_sparse_sentence_pseudo_table():
+    # TT-13-2025-BCA p.19: decorative PDF rectangles make a flowing legal
+    # paragraph look like a 4-column table, with sentence cells and empty/tiny
+    # neighbours. It must be reclaimed as plain text.
+    rows = [
+        [
+            "",
+            "1. Sửa đổi, bổ sung điểm b khoản 1 Điều 18 như sau:",
+            "",
+            "",
+        ],
+        [
+            "",
+            "“",
+            "b)",
+            "Gửi thông báo yêu cầu chủ phương tiện, tổ chức, cá nhân có liên quan đến",
+        ],
+        [
+            "vi phạm hành chính đến trụ sở cơ quan Công an nơi phát hiện vi phạm hành chính",
+            "",
+            "",
+            "",
+        ],
+    ]
+    ok, reason = is_likely_real_table(rows)
+    assert ok is False
+    assert reason == "sparse_sentence_rows"
+
+
+def test_is_likely_real_table_rejects_two_column_split_prose():
+    # A wrapped paragraph can be returned as one populated cell per row, which
+    # looks like a 2-column table even though the PDF has no table structure.
+    rows = [
+        [None, "5a. Ở những đoạn giao chéo giữa đường dây dẫn điện trên không với đường"],
+        ["bộ,", None],
+    ]
+    ok, reason = is_likely_real_table(rows)
+    assert ok is False
+    assert reason == "sparse_sentence_rows"
+
+
+def test_is_likely_real_table_accepts_sparse_form_header():
+    # Real form tables can have a fully populated header followed by an empty
+    # entry row; short header words must not trigger boundary-fragment rejection.
+    rows = [
+        ["Thông số kỹ thuật(5)", "Giá trị", "Đơn vị"],
+        ["", "", ""],
+    ]
+    ok, reason = is_likely_real_table(rows)
+    assert ok is True
+    assert reason == ""
+
+
+def test_is_likely_real_table_accepts_filled_legal_table():
+    rows = [
+        ["1.1", "Phí sử dụng đường bộ thu qua đầu phương tiện đối với xe ô tô", "Chính phủ"],
+        ["1.1a", "Phí sử dụng đường bộ cao tốc đối với phương tiện lưu thông trên đường bộ cao tốc thuộc sở hữu toàn dân", "Chính phủ"],
+    ]
+    ok, reason = is_likely_real_table(rows)
+    assert ok is True
+    assert reason == ""
+
+
 def test_is_likely_real_table_accepts_normal():
     # Bang 3 shape: 2-col table of speed vs safe distance.
     rows = [

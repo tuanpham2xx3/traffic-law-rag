@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-105-2026-BCA",
+  "page": 1,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "BỘ CÔNG AN CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "suggestion": "BỘ CÔNG AN\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "left_context": "",
+      "right_context": "\nĐộc lập - Tự do - Hạnh phúc",
+      "confidence": 0.85,
+      "reason": "Lỗi ghép dòng phần cột tên cơ quan ban hành và quốc hiệu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Số: 105/2026/TT-BCA Hà Nội, ngày",
+      "suggestion": "Số: 105/2026/TT-BCA\nHà Nội, ngày",
+      "left_context": "Độc lập - Tự do - Hạnh phúc\n",
+      "right_context": " 26 tháng 6 năm 2026",
+      "confidence": 0.85,
+      "reason": "Lỗi ghép dòng do mất cột giữa phần số ký hiệu văn bản và địa danh, ngày tháng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "THÔNG TƯ Sửa đổi, bổ sung",
+      "suggestion": "THÔNG TƯ\nSửa đổi, bổ sung",
+      "left_context": "Hà Nội, ngày 26 tháng 6 năm 2026\n",
+      "right_context": " một số điều của Thông tư",
+      "confidence": 0.9,
+      "reason": "Tên loại văn bản (THÔNG TƯ) và trích yếu thường nằm ở hai dòng riêng biệt.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "## Điều 1.",
+      "suggestion": "Điều 1.",
+      "left_context": "để được phục hồi điểm giấy phép lái xe.\n",
+      "right_context": " Sửa đổi, bổ sung Điều 6",
+      "confidence": 0.99,
+      "reason": "Ký tự '##' thừa, là tàn dư của quá trình trích xuất định dạng markdown.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6830,
+    "completion_tokens": 546,
+    "total_tokens": 7376,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3786
+    }
+  },
+  "cache_key": "285b3ac8003e7a645b478d34a439a4f006ee662314d4eee04943044ca415d1e1",
+  "cache_hit": false
+}

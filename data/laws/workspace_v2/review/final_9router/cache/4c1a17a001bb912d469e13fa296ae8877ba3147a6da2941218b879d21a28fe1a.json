@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-DUONGBO-2024",
+  "page": 32,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## ",
+      "suggestion": "",
+      "left_context": "toàn khi thi công.\n",
+      "right_context": "Điều 33. Thi công xây dựng, sửa",
+      "confidence": 0.95,
+      "reason": "Ký tự '#' thừa xuất hiện trước từ 'Điều', không thuộc văn bản pháp luật chuẩn (có thể do lỗi nhận diện hoặc format markdown tự động).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5043,
+    "completion_tokens": 149,
+    "total_tokens": 5192,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2043
+    }
+  },
+  "cache_key": "4c1a17a001bb912d469e13fa296ae8877ba3147a6da2941218b879d21a28fe1a",
+  "cache_hit": false
+}

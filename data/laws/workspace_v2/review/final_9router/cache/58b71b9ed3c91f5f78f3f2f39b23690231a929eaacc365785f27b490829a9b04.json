@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 12,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "cập nhập",
+      "suggestion": "cập nhật",
+      "left_context": "cơ sở đăng kiểm thực hiện ",
+      "right_context": " dữ liệu xe thay đổi thông",
+      "confidence": 0.6,
+      "reason": "Có thể là lỗi OCR (nhầm 't' thành 'p') hoặc lỗi chính tả văn bản gốc. Các câu khác trong cùng trang đều dùng đúng từ 'cập nhật'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6222,
+    "completion_tokens": 152,
+    "total_tokens": 6374,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3180
+    }
+  },
+  "cache_key": "58b71b9ed3c91f5f78f3f2f39b23690231a929eaacc365785f27b490829a9b04",
+  "cache_hit": false
+}

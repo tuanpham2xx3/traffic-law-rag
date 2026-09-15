@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 45,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "ghỉ",
+      "suggestion": "ghi",
+      "left_context": "Tp trực thuộc Trung ương ",
+      "right_context": " Công an tỉnh, TP",
+      "confidence": 0.99,
+      "reason": "Lỗi OCR nhận dạng sai dấu (ghỉ -> ghi)",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5501,
+    "completion_tokens": 125,
+    "total_tokens": 5626,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2200
+    }
+  },
+  "cache_key": "b55fe808f93e9ace337457a75bc1bcda83ff7c67db27fbce0b1c3b93bff1825b",
+  "cache_hit": false
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 68,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] Căn cứ",
+      "suggestion": "[Cần điền thông tin]\nCăn cứ",
+      "left_context": "năm [Cần điền thông tin] tại: ",
+      "right_context": " Thông báo kết quả xác minh,",
+      "confidence": 0.95,
+      "reason": "Mất dấu xuống dòng trước 'Căn cứ', thường bắt đầu một đoạn mới trong thể thức văn bản",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "đường\nsắt",
+      "suggestion": "đường sắt",
+      "left_context": "giải quyết vụ tai nạn giao thông ",
+      "right_context": " số [Cần điền thông tin] /TB-KQĐTXM",
+      "confidence": 0.98,
+      "reason": "Ngắt dòng sai giữa từ ghép 'đường sắt'",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] Tư cách tham gia: [Cần điền thông tin] - Ông/bà",
+      "suggestion": "[Cần điền thông tin]\nTư cách tham gia: [Cần điền thông tin]\n- Ông/bà",
+      "left_context": "Số điện thoại: ",
+      "right_context": " [Cần điền thông tin] Nam/nữ:",
+      "confidence": 0.95,
+      "reason": "Mất dấu xuống dòng giữa các trường thông tin và đầu mục người liên quan mới, không đồng nhất với cấu trúc ở phần trên",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6633,
+    "completion_tokens": 489,
+    "total_tokens": 7122,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3440
+    }
+  },
+  "cache_key": "54601be1a8d99a735788bab0dfc35b2feb86fd0aa73e498a2467aa482e77a197",
+  "cache_hit": false
+}

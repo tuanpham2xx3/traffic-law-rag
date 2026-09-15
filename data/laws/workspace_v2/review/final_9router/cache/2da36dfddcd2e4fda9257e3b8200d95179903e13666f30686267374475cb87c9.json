@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 81,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "...",
+      "left_context": "Đơn vị\n",
+      "right_context": " (3) ",
+      "confidence": 0.8,
+      "reason": "Cụm từ này xuất hiện nhiều lần, có khả năng là placeholder của text field trong PDF form chứ không phải văn bản thực tế (thường là các dấu chấm).",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": ".",
+      "suggestion": "",
+      "left_context": "Số phôi: [Cần điền thông tin]\n",
+      "right_context": "\nGhi chú",
+      "confidence": 0.9,
+      "reason": "Dấu chấm đứng đơn độc trên một dòng, có thể do lỗi nhận diện dấu chấm lửng (dòng kẻ).",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "85,6 mm",
+      "suggestion": "",
+      "left_context": "1. Mặt trước\n",
+      "right_context": "\nBỘ CÔNG AN",
+      "confidence": 0.8,
+      "reason": "Đây là kích thước được ghi chú trên bản vẽ/mẫu biểu, bị tràn vào dòng văn bản do bóc tách chữ.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "layout_loss",
+      "original": "53,98 mm\n\nẢnh\n2 x 3 cm\n53,98 mm\nQR\nCODE",
+      "suggestion": "",
+      "left_context": "kết với hệ thống thông tin quản lý giấy phép lái xe.\n",
+      "right_context": "",
+      "confidence": 0.8,
+      "reason": "Các text ghi chú kích thước và nhãn của bản vẽ bị gom lại thành một khối ở cuối trang do cơ chế trích xuất nội dung.",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5121,
+    "completion_tokens": 473,
+    "total_tokens": 5594,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2010
+    }
+  },
+  "cache_key": "2da36dfddcd2e4fda9257e3b8200d95179903e13666f30686267374475cb87c9",
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 67,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "P, R, S\nT, U, V",
+      "suggestion": "P, R, S, T, U, V",
+      "left_context": "L, M, N, ",
+      "right_context": ", X, Y, Z",
+      "confidence": 0.95,
+      "reason": "Thiếu dấu phẩy và ngắt dòng sai giữa danh sách các chữ cái",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "number_or_unit",
+      "original": "5mm",
+      "suggestion": "5 mm",
+      "left_context": "của biển số ",
+      "right_context": ".",
+      "confidence": 0.9,
+      "reason": "Thiếu khoảng trắng giữa số và đơn vị đo",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Hình vẽ HS) 3.1.",
+      "suggestion": "Hình vẽ H5)\n3.1.",
+      "left_context": "nước ngoài (",
+      "right_context": " Cách bố trí",
+      "confidence": 0.9,
+      "reason": "Nhận diện nhầm số 5 thành chữ S trong ký hiệu hình vẽ và mất ngắt dòng trước tiểu mục 3.1",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "strange_character",
+      "original": "biển SỐ:",
+      "suggestion": "biển số:",
+      "left_context": "và số của ",
+      "right_context": " Biển số",
+      "confidence": 0.95,
+      "reason": "Chữ 'số' bị viết hoa sai quy chuẩn",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8358,
+    "completion_tokens": 405,
+    "total_tokens": 8763,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5495
+    }
+  },
+  "cache_key": "89b6b6645d3eaccde35bb84b4224b52ad71a4ce06bfe1f3ef47a37bcdf82134f",
+  "cache_hit": false
+}

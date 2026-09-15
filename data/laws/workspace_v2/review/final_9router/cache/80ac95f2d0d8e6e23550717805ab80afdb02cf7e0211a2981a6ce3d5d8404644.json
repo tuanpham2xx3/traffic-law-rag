@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 15,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "legal_marker",
+      "original": "Luật Xây dựng.\".",
+      "suggestion": "Luật Xây dựng.",
+      "left_context": "chữa cháy và cứu nạn, cứu hộ, ",
+      "right_context": "\n11. Đối với trường hợp sửa chữa",
+      "confidence": 0.8,
+      "reason": "Thừa dấu ngoặc kép đóng. Theo thể thức văn bản pháp luật, khi bổ sung nhiều khoản liên tiếp (khoản 10 và 11), toàn bộ phần bổ sung được đặt trong một cặp ngoặc kép chung, dấu đóng ngoặc kép chỉ nằm ở cuối khoản 11.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7416,
+    "completion_tokens": 191,
+    "total_tokens": 7607,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4427
+    }
+  },
+  "cache_key": "80ac95f2d0d8e6e23550717805ab80afdb02cf7e0211a2981a6ce3d5d8404644",
+  "cache_hit": false
+}

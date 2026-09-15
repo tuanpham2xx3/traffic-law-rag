@@ -1,0 +1,73 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 1,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "**ngày 26 tháng 6 năm 2026**",
+      "suggestion": "ngày 26 tháng 6 năm 2026",
+      "left_context": "Hà Nội, ",
+      "right_context": "\nNGHỊ ĐỊNH",
+      "confidence": 0.99,
+      "reason": "Dấu ** thừa do lỗi định dạng văn bản (markdown).",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "**ngày 26 tháng 12 năm 2024**",
+      "suggestion": "ngày 26 tháng 12 năm 2024",
+      "left_context": "165/2024/NĐ-CP\n",
+      "right_context": " của Chính phủ",
+      "confidence": 0.99,
+      "reason": "Dấu ** thừa do lỗi định dạng văn bản.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "Đầu thầu",
+      "suggestion": "Đấu thầu",
+      "left_context": "công tư và Luật ",
+      "right_context": " số 57/2024/QH15",
+      "confidence": 0.98,
+      "reason": "Lỗi nhận dạng dấu thanh, từ đúng trong tên luật là 'Đấu thầu'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "**ngày 26 tháng 12 năm 2024**",
+      "suggestion": "ngày 26 tháng 12 năm 2024",
+      "left_context": "165/2024/NĐ-CP ",
+      "right_context": " của Chính phủ",
+      "confidence": 0.99,
+      "reason": "Dấu ** thừa do lỗi định dạng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "chỉ tiết",
+      "suggestion": "chi tiết",
+      "left_context": "quy định ",
+      "right_context": ", hướng dẫn",
+      "confidence": 0.99,
+      "reason": "Lỗi nhận diện OCR sai dấu thanh, cụm từ đúng là 'chi tiết'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7049,
+    "completion_tokens": 672,
+    "total_tokens": 7721,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4021
+    }
+  },
+  "cache_key": "734e2b653c33089a4d1fc1b68808c96db893d752b7ac4c94988614ab789acbbd",
+  "cache_hit": false
+}

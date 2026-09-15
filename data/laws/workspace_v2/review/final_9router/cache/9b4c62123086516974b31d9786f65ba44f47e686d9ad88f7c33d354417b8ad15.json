@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-51-2025-BCA",
+  "page": 1,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "BỘ CÔNG AN CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "suggestion": "BỘ CÔNG AN\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "left_context": "",
+      "right_context": "\nĐộc lập - Tự do - Hạnh phúc",
+      "confidence": 0.95,
+      "reason": "Lỗi gộp cột (flatten) giữa tên cơ quan ban hành và quốc hiệu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Số: 51/2025/TT-BCA Hà Nội, ngày 30 tháng 6 năm 2025",
+      "suggestion": "Số: 51/2025/TT-BCA\nHà Nội, ngày 30 tháng 6 năm 2025",
+      "left_context": "Hạnh phúc\n",
+      "right_context": "\nTHÔNG TƯ",
+      "confidence": 0.95,
+      "reason": "Lỗi gộp cột (flatten) giữa số/ký hiệu văn bản và địa danh/ngày tháng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "đặc khu",
+      "suggestion": "thị trấn",
+      "left_context": "Công an xã, phường, ",
+      "right_context": " (sau đây gọi chung là",
+      "confidence": 0.99,
+      "reason": "Sai thuật ngữ hành chính cấp xã trong văn bản pháp luật. Cụm đúng là 'Công an xã, phường, thị trấn'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "rơmoóc, sơ mi rơmoóc",
+      "suggestion": "rơ moóc, sơ mi rơ moóc",
+      "left_context": "đăng ký xe ô tô, ",
+      "right_context": ", xe chở người bốn",
+      "confidence": 0.85,
+      "reason": "Lỗi dính chữ, thiếu khoảng trắng trong các từ 'rơ moóc', 'sơ mi rơ moóc'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 10006,
+    "completion_tokens": 545,
+    "total_tokens": 10551,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6810
+    }
+  },
+  "cache_key": "9b4c62123086516974b31d9786f65ba44f47e686d9ad88f7c33d354417b8ad15",
+  "cache_hit": false
+}

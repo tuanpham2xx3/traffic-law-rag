@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 66,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "sửa đối",
+      "suggestion": "sửa đổi",
+      "left_context": "Chính phủ ",
+      "right_context": ", bổ sung",
+      "confidence": 0.99,
+      "reason": "Lỗi chính tả (dấu sắc thành dấu ngã)",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "Nghị định sô",
+      "suggestion": "Nghị định số",
+      "left_context": "của ",
+      "right_context": " 165/2024/NĐ-CP",
+      "confidence": 0.99,
+      "reason": "Lỗi chính tả (mất dấu sắc)",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "chỉ tiết",
+      "suggestion": "chi tiết",
+      "left_context": "quy định ",
+      "right_context": ", hướng dẫn",
+      "confidence": 0.99,
+      "reason": "Lỗi chính tả ('chỉ tiết' thay vì 'chi tiết')",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4921,
+    "completion_tokens": 287,
+    "total_tokens": 5208,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1872
+    }
+  },
+  "cache_key": "d88ff94869ac4337c941d0ab29cfb2059466046fb311d67dce85697711bcfea4",
+  "cache_hit": false
+}

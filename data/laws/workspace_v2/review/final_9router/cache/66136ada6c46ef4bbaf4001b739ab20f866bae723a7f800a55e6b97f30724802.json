@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 69,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "number_or_unit",
+      "original": "29mm",
+      "suggestion": "29 mm",
+      "left_context": "chữ và số khác là ",
+      "right_context": "; nét chính",
+      "confidence": 0.95,
+      "reason": "Thiếu khoảng trắng giữa số và đơn vị đo (các vị trí khác trong văn bản đều có khoảng trắng).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4712,
+    "completion_tokens": 134,
+    "total_tokens": 4846,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1850
+    }
+  },
+  "cache_key": "66136ada6c46ef4bbaf4001b739ab20f866bae723a7f800a55e6b97f30724802",
+  "cache_hit": false
+}

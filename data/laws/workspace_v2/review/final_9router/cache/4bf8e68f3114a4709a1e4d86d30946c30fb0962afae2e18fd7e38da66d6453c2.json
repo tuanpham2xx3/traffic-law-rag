@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 41,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "SỐ HIỆU ĐƯỜNG TỈNH SỐ TỰ NHIÊN",
+      "suggestion": "SỐ HIỆU ĐƯỜNG TỈNH\nSỐ TỰ NHIÊN",
+      "left_context": "Phụ lục II\n",
+      "right_context": " (SAU CHỮ “ĐT.”) TRONG SỐ HIỆU",
+      "confidence": 0.9,
+      "reason": "Thiếu dấu xuống dòng giữa tiêu đề chính và tiêu đề phụ, gây dính chữ.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6125,
+    "completion_tokens": 176,
+    "total_tokens": 6301,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2883
+    }
+  },
+  "cache_key": "4bf8e68f3114a4709a1e4d86d30946c30fb0962afae2e18fd7e38da66d6453c2",
+  "cache_hit": false
+}

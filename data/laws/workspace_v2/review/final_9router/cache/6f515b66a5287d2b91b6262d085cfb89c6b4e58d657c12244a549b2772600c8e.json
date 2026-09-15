@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-65-2024-BCA",
+  "page": 7,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "\nBỘ TRƯỞNG\nĐại tướng Lương Tam Quang\nBỘ TRƯỞNG\nĐại tướng Lương Tam Quang",
+      "suggestion": "",
+      "left_context": "Đại tướng Lương Tam Quang",
+      "right_context": "",
+      "confidence": 0.99,
+      "reason": "Phần chức danh và họ tên người ký bị lặp lại nhiều lần do lỗi nhận diện bố cục (có thể do nhận diện nhầm từ chữ ký số/con dấu)",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4842,
+    "completion_tokens": 204,
+    "total_tokens": 5046,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1879
+    }
+  },
+  "cache_key": "6f515b66a5287d2b91b6262d085cfb89c6b4e58d657c12244a549b2772600c8e",
+  "cache_hit": false
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 6,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "cung cấp:\nthời điểm",
+      "suggestion": "cung cấp: thời điểm",
+      "left_context": "cá nhân, tổ chức ",
+      "right_context": " chấm dứt hành vi",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng giữa đoạn văn bản",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "trong\nNghị định",
+      "suggestion": "trong Nghị định",
+      "left_context": "dụng có thời hạn ",
+      "right_context": " này gồm:",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "tham gia\nCông ước",
+      "suggestion": "tham gia Công ước",
+      "left_context": "do các nước ",
+      "right_context": " của Liên hợp quốc",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng giữa câu",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7353,
+    "completion_tokens": 276,
+    "total_tokens": 7629,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4427
+    }
+  },
+  "cache_key": "d69955c21b94815a2428547ad6156e39cb8d68e66d3afc08be94d54d03d2332c",
+  "cache_hit": false
+}

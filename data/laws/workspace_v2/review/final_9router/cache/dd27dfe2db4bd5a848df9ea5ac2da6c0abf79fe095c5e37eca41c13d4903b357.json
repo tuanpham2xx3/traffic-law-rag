@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-238-2026",
+  "page": 4,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "legal_marker",
+      "original": "\"d) Điều khiển xe kinh doanh vận tải",
+      "suggestion": "\"đ) Điều khiển xe kinh doanh vận tải",
+      "left_context": "khoản 6 như sau:\n",
+      "right_context": " hành khách, xe vận tải nội bộ",
+      "confidence": 0.99,
+      "reason": "Văn bản đang nêu sửa đổi 'điểm đ', nhưng trích dẫn lại bắt đầu bằng 'd)'. Đây là lỗi OCR phổ biến nhầm 'đ' thành 'd'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Điều 21\nNghị định này\".",
+      "suggestion": "Điều 21 Nghị định này\".",
+      "left_context": "điểm d khoản 8 ",
+      "right_context": "",
+      "confidence": 0.95,
+      "reason": "Dấu xuống dòng chèn ngang làm đứt đoạn câu.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "layout_loss",
+      "original": "c) Điều khiển xe ô tô kinh doanh vận tải,",
+      "suggestion": "\"c) Điều khiển xe ô tô kinh doanh vận tải,",
+      "left_context": "khoản 5 như sau:\n",
+      "right_context": " xe ô tô đầu kéo, xe vận tải nội bộ",
+      "confidence": 0.95,
+      "reason": "Bị mất dấu ngoặc kép mở đầu phần trích dẫn nội dung luật (cuối đoạn có dấu ngoặc kép đóng).",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7990,
+    "completion_tokens": 467,
+    "total_tokens": 8457,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4922
+    }
+  },
+  "cache_key": "dd27dfe2db4bd5a848df9ea5ac2da6c0abf79fe095c5e37eca41c13d4903b357",
+  "cache_hit": false
+}

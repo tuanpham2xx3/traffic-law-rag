@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 60,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "TÓC",
+      "suggestion": "TỐC",
+      "left_context": "BẢO TRÌ CÔNG TRÌNH ĐƯỜNG CAO ",
+      "right_context": "\n## Điều 53",
+      "confidence": 0.99,
+      "reason": "Lỗi nhận dạng ký tự 'Ố' thành 'Ó' trong từ 'CAO TỐC'",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5261,
+    "completion_tokens": 141,
+    "total_tokens": 5402,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2279
+    }
+  },
+  "cache_key": "e8e13ff236c4f6f31eca7e0ec86d294588760f046a4588066d4b53c530f1f204",
+  "cache_hit": false
+}

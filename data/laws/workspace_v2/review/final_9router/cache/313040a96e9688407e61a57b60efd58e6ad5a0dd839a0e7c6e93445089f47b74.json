@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 89,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "định\nkỳ",
+      "suggestion": "định kỳ",
+      "left_context": "khí thải xe mô tô, xe gắn máy ",
+      "right_context": "\n\nChú thích",
+      "confidence": 0.8,
+      "reason": "Từ 'định kỳ' bị ngắt dòng ở tiêu đề.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "kiểm\nđịnh",
+      "suggestion": "kiểm định",
+      "left_context": "thể hiện số thứ tự xe mô tô, xe gắn máy được ",
+      "right_context": " khí thải trong năm tại cơ sở đăng kiểm",
+      "confidence": 0.8,
+      "reason": "Từ 'kiểm định' bị ngắt dòng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "number_or_unit",
+      "original": "cm3",
+      "suggestion": "cm³",
+      "left_context": "Thể tích làm việc: [Cần điền thông tin] ",
+      "right_context": "\nLoại động cơ:",
+      "confidence": 0.9,
+      "reason": "Ký hiệu đơn vị thể tích khối thường viết ở dạng chỉ số trên.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "] ,ngày",
+      "suggestion": "], ngày",
+      "left_context": "[Cần điền thông tin",
+      "right_context": " [Cần điền thông tin]",
+      "confidence": 0.9,
+      "reason": "Khoảng trắng sai vị trí trước dấu phẩy.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6562,
+    "completion_tokens": 404,
+    "total_tokens": 6966,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3454
+    }
+  },
+  "cache_key": "313040a96e9688407e61a57b60efd58e6ad5a0dd839a0e7c6e93445089f47b74",
+  "cache_hit": false
+}

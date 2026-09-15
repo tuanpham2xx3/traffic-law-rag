@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 10,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "number_or_unit",
+      "original": "35 KV",
+      "suggestion": "35 kV",
+      "left_context": "điện áp từ ",
+      "right_context": " trở xuống,",
+      "confidence": 0.9,
+      "reason": "Đơn vị đo điện áp chuẩn là 'kV' (kilovolt). Viết hoa 'K' thường là lỗi nhận diện OCR hoặc lỗi đánh máy phổ biến cần chuẩn hóa.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5276,
+    "completion_tokens": 179,
+    "total_tokens": 5455,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2324
+    }
+  },
+  "cache_key": "fa172726926733fe370903df4e605eae290cd6f9140199193c5a922d8a439f1c",
+  "cache_hit": false
+}

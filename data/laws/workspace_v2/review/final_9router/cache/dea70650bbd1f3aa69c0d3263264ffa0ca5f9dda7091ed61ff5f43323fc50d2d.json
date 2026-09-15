@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 66,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "quy\nđịnh",
+      "suggestion": "quy định",
+      "left_context": "hành vi vi phạm ",
+      "right_context": " tại điểm b",
+      "confidence": 0.99,
+      "reason": "Từ 'quy định' bị ngắt dòng không hợp lý",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "chuyên\ndùng",
+      "suggestion": "chuyên dùng",
+      "left_context": "thiết bị ",
+      "right_context": " để cứu hộ",
+      "confidence": 0.99,
+      "reason": "Từ 'chuyên dùng' bị ngắt dòng không hợp lý",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "trách\nnhiệm",
+      "suggestion": "trách nhiệm",
+      "left_context": "truy cứu ",
+      "right_context": " hình sự;",
+      "confidence": 0.99,
+      "reason": "Từ 'trách nhiệm' bị ngắt dòng không hợp lý",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4991,
+    "completion_tokens": 286,
+    "total_tokens": 5277,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2034
+    }
+  },
+  "cache_key": "dea70650bbd1f3aa69c0d3263264ffa0ca5f9dda7091ed61ff5f43323fc50d2d",
+  "cache_hit": false
+}

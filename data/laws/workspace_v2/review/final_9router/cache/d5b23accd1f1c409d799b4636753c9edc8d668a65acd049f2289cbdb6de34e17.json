@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 25,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## ",
+      "suggestion": "",
+      "left_context": "hiệu giao thông.\n",
+      "right_context": "Điều 24. Tổ chức",
+      "confidence": 0.9,
+      "reason": "Dấu ## xuất hiện không hợp lý trước Điều 24, có thể là rác OCR hoặc lỗi định dạng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "giao thông;\ntổ chức",
+      "suggestion": "giao thông; tổ chức",
+      "left_context": "các vị trí ùn tắc ",
+      "right_context": " đếm các loại ô",
+      "confidence": 0.8,
+      "reason": "Ngắt dòng sai giữa nội dung của cùng một điểm (điểm a khoản 1).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6186,
+    "completion_tokens": 285,
+    "total_tokens": 6471,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3157
+    }
+  },
+  "cache_key": "d5b23accd1f1c409d799b4636753c9edc8d668a65acd049f2289cbdb6de34e17",
+  "cache_hit": false
+}

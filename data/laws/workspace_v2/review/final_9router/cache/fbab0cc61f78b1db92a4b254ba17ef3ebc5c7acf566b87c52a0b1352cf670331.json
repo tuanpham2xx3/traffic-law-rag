@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-TTATGTDB-2024-P1",
+  "page": 5,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## ",
+      "suggestion": "",
+      "left_context": "máy, xe mô tô.\n",
+      "right_context": "Điều 6. Giáo dục",
+      "confidence": 0.95,
+      "reason": "Ký tự '##' thừa, thường là rác do công cụ trích xuất tự động thêm vào trước các tiêu đề.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "Lao động, Thương binh",
+      "suggestion": "Lao động - Thương binh",
+      "left_context": "Đào tạo, Bộ ",
+      "right_context": " và Xã hội",
+      "confidence": 0.85,
+      "reason": "Tên chuẩn xác của cơ quan là 'Bộ Lao động - Thương binh và Xã hội', dấu phẩy có thể do OCR nhận dạng sai dấu gạch ngang.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5368,
+    "completion_tokens": 305,
+    "total_tokens": 5673,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2443
+    }
+  },
+  "cache_key": "fbab0cc61f78b1db92a4b254ba17ef3ebc5c7acf566b87c52a0b1352cf670331",
+  "cache_hit": false
+}

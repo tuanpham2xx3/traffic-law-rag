@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 46,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "...",
+      "left_context": "Loại xe: ",
+      "right_context": " Biển số:",
+      "confidence": 0.99,
+      "reason": "Cụm từ '[Cần điền thông tin]' là placeholder do công cụ tự thêm vào, văn bản gốc định dạng bằng dấu chấm (...)",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Nơi nhận:\n..., ngày ... tháng ... năm ...\n...(5)...\n(Ký, ghi rõ họ tên, đóng dấu)",
+      "suggestion": "Nơi nhận:\n\n..., ngày ... tháng ... năm ...\n...(5)...\n(Ký, ghi rõ họ tên, đóng dấu)",
+      "left_context": "chịu trách nhiệm thi hành Quyết định này./.\n\n",
+      "right_context": "\n\nGhi chú:",
+      "confidence": 0.85,
+      "reason": "Định dạng chuẩn của Quyết định gồm 2 cột: 'Nơi nhận' ở góc trái và ngày tháng, chữ ký ở góc phải. OCR đã gom lại thành 1 cột dọc.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6211,
+    "completion_tokens": 317,
+    "total_tokens": 6528,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3168
+    }
+  },
+  "cache_key": "9751e345408f97e632548fdc80b4edcea4b0f444688076ea9cc167d7eed39fb1",
+  "cache_hit": false
+}

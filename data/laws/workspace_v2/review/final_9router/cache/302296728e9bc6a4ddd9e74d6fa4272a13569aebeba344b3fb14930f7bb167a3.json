@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-238-2026",
+  "page": 8,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "1. Chủ tịch Ủy ban nhân dân cấp xã có quyền:\na) Phạt cảnh cáo;\nb) Phạt tiền đến 37.500.000 đồng;",
+      "suggestion": "1. Chủ tịch Ủy ban nhân dân cấp huyện có quyền:\na) Phạt cảnh cáo;\nb) Phạt tiền đến 37.500.000 đồng;",
+      "left_context": "Điều 42. Thẩm quyền xử phạt của Chủ tịch Ủy ban nhân dân các cấp\n",
+      "right_context": "\nc) Tước quyền sử dụng giấy phép,",
+      "confidence": 0.9,
+      "reason": "Mức phạt 37.500.000 đồng (bằng 50% mức tối đa 75.000.000 đồng của cấp tỉnh ở khoản 2) và thẩm quyền tịch thu tang vật không giới hạn giá trị là thuộc về Chủ tịch UBND cấp huyện theo Luật Xử lý vi phạm hành chính. Từ 'cấp xã' ở đây là lỗi nhận diện sai từ 'cấp huyện' hoặc văn bản đã bị mất một đoạn lớn (nhảy từ thẩm quyền cấp xã sang nội dung của cấp huyện).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15703,
+    "completion_tokens": 356,
+    "total_tokens": 16059,
+    "completion_tokens_details": {
+      "reasoning_tokens": 12748
+    }
+  },
+  "cache_key": "302296728e9bc6a4ddd9e74d6fa4272a13569aebeba344b3fb14930f7bb167a3",
+  "cache_hit": false
+}

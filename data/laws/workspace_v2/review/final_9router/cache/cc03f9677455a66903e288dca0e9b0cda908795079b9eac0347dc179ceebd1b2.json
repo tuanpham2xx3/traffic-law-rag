@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 6,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "legal_marker",
+      "original": "các điểm b",
+      "suggestion": "điểm b",
+      "left_context": "quy định tại ",
+      "right_context": " khoản 4",
+      "confidence": 0.8,
+      "reason": "Chỉ có một điểm 'b' nhưng lại dùng từ 'các', có thể thừa chữ 'các' hoặc OCR nhận diện sót điểm khác (ví dụ: các điểm a, b).",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "khoản 2\nĐiều này",
+      "suggestion": "khoản 2 Điều này",
+      "left_context": "quy định tại ",
+      "right_context": " để quyết định",
+      "confidence": 0.9,
+      "reason": "Lỗi ngắt dòng vật lý chia cắt cụm từ chỉ dẫn pháp lý liền mạch.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "và\nnông thôn",
+      "suggestion": "và nông thôn",
+      "left_context": "quy hoạch đô thị ",
+      "right_context": ", quy hoạch khác",
+      "confidence": 0.9,
+      "reason": "Lỗi ngắt dòng vật lý giữa cụm từ liên kết liền mạch.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "cấp quản lý.",
+      "suggestion": "cấp quản lý.\"",
+      "left_context": "loại đường theo ",
+      "right_context": "",
+      "confidence": 0.8,
+      "reason": "Đoạn trích sửa đổi Điều 7 có dấu ngoặc kép mở ở đầu nhưng bị thiếu dấu ngoặc kép đóng ở cuối nội dung.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 11157,
+    "completion_tokens": 519,
+    "total_tokens": 11676,
+    "completion_tokens_details": {
+      "reasoning_tokens": 8209
+    }
+  },
+  "cache_key": "cc03f9677455a66903e288dca0e9b0cda908795079b9eac0347dc179ceebd1b2",
+  "cache_hit": false
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 79,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "legal_marker",
+      "original": "vận chuyển",
+      "suggestion": "đ) Vận chuyển",
+      "left_context": "khi xe hoạt động ban ngày;\n",
+      "right_context": " hàng hoá vượt phía trước,",
+      "confidence": 0.9,
+      "reason": "Thiếu ký hiệu điểm (khả năng cao là điểm đ) ở đầu dòng mới sau khi điểm d kết thúc bằng dấu chấm phẩy. Chữ 'vận' bị viết thường sai quy tắc đầu dòng luật.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "điều khiển\nphương tiện",
+      "suggestion": "điều khiển phương tiện",
+      "left_context": "đồng đối với người ",
+      "right_context": " giao thông cơ giới",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng thừa giữa câu làm chia cắt cụm từ 'điều khiển phương tiện'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "các\nđiều ước",
+      "suggestion": "các điều ước",
+      "left_context": "quy định tại ",
+      "right_context": " quốc tế mà Việt Nam",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng thừa giữa câu gây ngắt quãng cụm từ 'các điều ước quốc tế'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6197,
+    "completion_tokens": 428,
+    "total_tokens": 6625,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3295
+    }
+  },
+  "cache_key": "811915a93aa82ccd7786a0762bfbe6129617785fd18862514d54f3c625699201",
+  "cache_hit": false
+}

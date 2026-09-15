@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 55,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] Chúng tôi gồm",
+      "suggestion": "[Cần điền thông tin]\nChúng tôi gồm",
+      "left_context": "năm [Cần điền thông tin] tại(3) ",
+      "right_context": "\n- Ông/bà: [Cần điền thông tin]",
+      "confidence": 0.9,
+      "reason": "Thiếu ngắt dòng trước phần liệt kê thành phần",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] 1 Tên cơ quan cấp trên",
+      "suggestion": "[Cần điền thông tin]\n1 Tên cơ quan cấp trên",
+      "left_context": "Địa chỉ (thường trú, tạm trú hoặc nơi ở hiện tại): ",
+      "right_context": "\n2 Tên cơ quan lập biên bản",
+      "confidence": 0.95,
+      "reason": "Phần chú thích chân trang (footnote) bị nối liền vào dòng cuối của văn bản",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6130,
+    "completion_tokens": 285,
+    "total_tokens": 6415,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3167
+    }
+  },
+  "cache_key": "acfc58ce58215c35eb62e3e4a09e8bf90a02e44f29b1d66d0d67d11a842d71a6",
+  "cache_hit": false
+}

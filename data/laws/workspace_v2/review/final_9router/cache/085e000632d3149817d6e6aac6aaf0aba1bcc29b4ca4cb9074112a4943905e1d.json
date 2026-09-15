@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-DUONGBO-2024",
+  "page": 67,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "number_or_unit",
+      "original": "điểm I.1, tiểu mục I",
+      "suggestion": "điểm 1.1, tiểu mục 1",
+      "left_context": "bổ sung điểm 1.1a vào sau ",
+      "right_context": " thuộc phần V- Phí",
+      "confidence": 0.99,
+      "reason": "Nhầm ký tự số '1' thành chữ 'I' in hoa trong hệ thống đánh số tham chiếu.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "number_or_unit",
+      "original": "Mục I.1a",
+      "suggestion": "Mục 1.1a",
+      "left_context": "quy định: Chính phủ.\n",
+      "right_context": " — Phí sử dụng đường bộ",
+      "confidence": 0.99,
+      "reason": "Nhầm ký tự số '1' thành chữ 'I' in hoa trong hệ thống đánh số khoản mục.",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7775,
+    "completion_tokens": 267,
+    "total_tokens": 8042,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4768
+    }
+  },
+  "cache_key": "085e000632d3149817d6e6aac6aaf0aba1bcc29b4ca4cb9074112a4943905e1d",
+  "cache_hit": false
+}

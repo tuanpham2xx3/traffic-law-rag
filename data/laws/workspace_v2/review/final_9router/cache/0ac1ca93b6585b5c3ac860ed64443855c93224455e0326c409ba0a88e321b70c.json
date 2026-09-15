@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 23,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "giao thống",
+      "suggestion": "giao thông",
+      "left_context": "đèn tín hiệu ",
+      "right_context": "; nơi mở dải",
+      "confidence": 0.99,
+      "reason": "Lỗi dấu thanh, từ đúng là 'giao thông'",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "xếp đỡ",
+      "suggestion": "xếp dỡ",
+      "left_context": "đóng, mở cửa xe, ",
+      "right_context": " hàng hóa, kiểm",
+      "confidence": 0.99,
+      "reason": "Sai phụ âm đầu/dấu thanh, cụm từ đúng là 'xếp dỡ'",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "báo đảm",
+      "suggestion": "bảo đảm",
+      "left_context": "cửa xe mở không ",
+      "right_context": " an toàn;",
+      "confidence": 0.99,
+      "reason": "Lỗi dấu thanh, từ đúng là 'bảo đảm'",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "cống trình",
+      "suggestion": "công trình",
+      "left_context": "trong phạm vi bảo vệ ",
+      "right_context": " đường sắt, phạm",
+      "confidence": 0.99,
+      "reason": "Lỗi dấu thanh, từ đúng là 'công trình'",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5313,
+    "completion_tokens": 376,
+    "total_tokens": 5689,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2236
+    }
+  },
+  "cache_key": "0ac1ca93b6585b5c3ac860ed64443855c93224455e0326c409ba0a88e321b70c",
+  "cache_hit": false
+}

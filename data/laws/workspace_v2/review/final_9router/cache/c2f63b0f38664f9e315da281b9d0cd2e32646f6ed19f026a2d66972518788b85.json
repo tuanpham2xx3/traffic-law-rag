@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 37,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "(4\n(Ký, ghi rõ họ và tên\nvai trò)",
+      "suggestion": "(4)\n(Ký, ghi rõ họ và tên, vai trò)",
+      "left_context": "CÓ LIÊN QUAN\n",
+      "right_context": "\n\nNGƯỜI CÓ LIÊN QUAN",
+      "confidence": 0.95,
+      "reason": "Thiếu dấu ngoặc đóng ở chú thích (4) và bị rớt dòng làm mất dấu phẩy (so sánh với cột bên cạnh).",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "strange_character",
+      "original": "điểm..,",
+      "suggestion": "điểm ...,",
+      "left_context": "đầu theo quy định\ntại ",
+      "right_context": " khoản [Cần điền thông tin]",
+      "confidence": 0.85,
+      "reason": "Chỉ có 2 dấu chấm và dính liền với dấu phẩy, thông thường dấu chấm lửng là 3 chấm (...).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5345,
+    "completion_tokens": 287,
+    "total_tokens": 5632,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2685
+    }
+  },
+  "cache_key": "c2f63b0f38664f9e315da281b9d0cd2e32646f6ed19f026a2d66972518788b85",
+  "cache_hit": false
+}

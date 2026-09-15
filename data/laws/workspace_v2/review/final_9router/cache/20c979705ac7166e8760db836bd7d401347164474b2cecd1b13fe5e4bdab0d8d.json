@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 3,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "báo cáo\nBộ Xây dựng",
+      "suggestion": "báo cáo Bộ Xây dựng",
+      "left_context": "hằng năm, ",
+      "right_context": " tình hình",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai giữa câu, cần nối lại bằng khoảng trắng.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9757,
+    "completion_tokens": 163,
+    "total_tokens": 9920,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6811
+    }
+  },
+  "cache_key": "20c979705ac7166e8760db836bd7d401347164474b2cecd1b13fe5e4bdab0d8d",
+  "cache_hit": false
+}

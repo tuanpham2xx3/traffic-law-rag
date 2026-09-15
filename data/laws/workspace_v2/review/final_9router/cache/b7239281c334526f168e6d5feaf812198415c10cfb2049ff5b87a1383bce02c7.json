@@ -1,0 +1,123 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 1,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "BỘ CÔNG AN BỘ CÔNG AN",
+      "suggestion": "BỘ CÔNG AN",
+      "left_context": "PHÁP LUẬT\n",
+      "right_context": " CỘNG HÒA",
+      "confidence": 0.95,
+      "reason": "Lặp từ do lỗi gộp cột của phần mềm OCR.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Số: 13/2025/TT-BCA Hà Nội, **ngày 28 tháng 02 năm 2025**",
+      "suggestion": "Số: 13/2025/TT-BCA\nHà Nội, ngày 28 tháng 02 năm 2025",
+      "left_context": "Hạnh phúc\n",
+      "right_context": "\nTHÔNG TƯ",
+      "confidence": 0.95,
+      "reason": "Mất ngắt dòng giữa số hiệu và ngày tháng, đồng thời chứa ký tự markdown lạ không có trong văn bản gốc.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "THÔNG TƯ Sửa đổi,",
+      "suggestion": "THÔNG TƯ\nSửa đổi,",
+      "left_context": "năm 2025**\n",
+      "right_context": " bổ sung",
+      "confidence": 0.9,
+      "reason": "Tên loại văn bản và trích yếu thường được ngắt dòng trong thể thức văn bản pháp luật.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "**ngày 15 tháng 6 năm 2004**",
+      "suggestion": "ngày 15 tháng 6 năm 2004",
+      "left_context": "thủy nội địa ",
+      "right_context": "; Luật sửa",
+      "confidence": 1.0,
+      "reason": "Ký tự markdown sinh ra ngoài ý muốn.",
+      "source_support": "none"
+    },
+    {
+      "type": "strange_character",
+      "original": "**ngày 20 tháng 11 năm 2018**",
+      "suggestion": "ngày 20 tháng 11 năm 2018",
+      "left_context": "đến quy hoạch ",
+      "right_context": ";\nCăn cứ",
+      "confidence": 1.0,
+      "reason": "Ký tự markdown sinh ra ngoài ý muốn.",
+      "source_support": "none"
+    },
+    {
+      "type": "strange_character",
+      "original": "**ngày 16 tháng 6 năm 2017**",
+      "suggestion": "ngày 16 tháng 6 năm 2017",
+      "left_context": "Luật Đường sắt ",
+      "right_context": ";\nCăn cứ",
+      "confidence": 1.0,
+      "reason": "Ký tự markdown sinh ra ngoài ý muốn.",
+      "source_support": "none"
+    },
+    {
+      "type": "strange_character",
+      "original": "**ngày 27 tháng 6 năm 2024**",
+      "suggestion": "ngày 27 tháng 6 năm 2024",
+      "left_context": "thông đường bộ ",
+      "right_context": ";\nCăn cứ",
+      "confidence": 1.0,
+      "reason": "Ký tự markdown sinh ra ngoài ý muốn.",
+      "source_support": "none"
+    },
+    {
+      "type": "strange_character",
+      "original": "**ngày 18 tháng 2 năm 2025**",
+      "suggestion": "ngày 18 tháng 2 năm 2025",
+      "left_context": "số 02/2025/NĐ-CP ",
+      "right_context": " của Chính phủ",
+      "confidence": 1.0,
+      "reason": "Ký tự markdown sinh ra ngoài ý muốn.",
+      "source_support": "none"
+    },
+    {
+      "type": "strange_character",
+      "original": "## Điều 1.",
+      "suggestion": "Điều 1.",
+      "left_context": "thủy nội địa.\n",
+      "right_context": " Sửa đổi,",
+      "confidence": 1.0,
+      "reason": "Ký tự markdown (heading) sinh ra ngoài ý muốn.",
+      "source_support": "none"
+    },
+    {
+      "type": "strange_character",
+      "original": "**ngày 15 tháng 10 năm 2018**",
+      "suggestion": "ngày 15 tháng 10 năm 2018",
+      "left_context": "số 34/2018/TT-BCA\n",
+      "right_context": " của Bộ trưởng",
+      "confidence": 1.0,
+      "reason": "Ký tự markdown sinh ra ngoài ý muốn.",
+      "source_support": "none"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8721,
+    "completion_tokens": 1089,
+    "total_tokens": 9810,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5766
+    }
+  },
+  "cache_key": "b7239281c334526f168e6d5feaf812198415c10cfb2049ff5b87a1383bce02c7",
+  "cache_hit": false
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 10,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "công dịch vụ công",
+      "suggestion": "cổng dịch vụ công",
+      "left_context": "hóa đơn điện tử được hệ thống đăng ký, quản lý xe tiếp nhận từ ",
+      "right_context": " hoặc cơ sở dữ liệu",
+      "confidence": 0.95,
+      "reason": "Lỗi OCR nhận diện thiếu dấu hỏi ('cổng' thành 'công').",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "công dịch vụ công",
+      "suggestion": "cổng dịch vụ công",
+      "left_context": "trước bạ xe được hệ thống đăng ký, quản lý xe tiếp nhận từ ",
+      "right_context": " hoặc cơ sở dữ liệu",
+      "confidence": 0.95,
+      "reason": "Lỗi OCR nhận diện thiếu dấu hỏi ('cổng' thành 'công').",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6057,
+    "completion_tokens": 307,
+    "total_tokens": 6364,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3046
+    }
+  },
+  "cache_key": "2316943652f0d077dc7fce15525df96e4843d44c924250fd9877d7ab0cf1b479",
+  "cache_hit": false
+}

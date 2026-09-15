@@ -1,0 +1,83 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 68,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "của\nChính phủ",
+      "suggestion": "của Chính phủ",
+      "left_context": "ngày 26 tháng 12 năm 2024 ",
+      "right_context": " quy định chi tiết, hướng",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "nối [Cần điền thông tin]\n(3), kèm",
+      "suggestion": "nối [Cần điền thông tin] (3), kèm",
+      "left_context": "chấp thuận nút giao đấu ",
+      "right_context": " theo hồ sơ đề nghị",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "quan\ntrong",
+      "suggestion": "quan trong",
+      "left_context": "pháp luật khác có liên ",
+      "right_context": " quá trình lập, thẩm",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "Kính gửi:[Cần điền",
+      "suggestion": "Kính gửi: [Cần điền",
+      "left_context": "..(3) ",
+      "right_context": " thông tin] (5).",
+      "confidence": 0.9,
+      "reason": "Thiếu khoảng trắng sau dấu hai chấm",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "tin] , an toàn",
+      "suggestion": "tin], an toàn",
+      "left_context": "giao thông [Cần điền thông ",
+      "right_context": " thi công xây dựng",
+      "confidence": 0.9,
+      "reason": "Thừa khoảng trắng trước dấu phẩy",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Nơi nhận: QUYỀN HẠN, CHỨC VỤ NGƯỜI KÝ",
+      "suggestion": "Nơi nhận:\nQUYỀN HẠN, CHỨC VỤ NGƯỜI KÝ",
+      "left_context": "các yêu cầu khác (nếu cần).\n",
+      "right_context": "\n(Chữ ký, dấu)",
+      "confidence": 0.8,
+      "reason": "Lỗi gộp cột, phần Nơi nhận và chữ ký người ban hành ở hai cột khác nhau nhưng bị nối trên cùng một dòng",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8471,
+    "completion_tokens": 632,
+    "total_tokens": 9103,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5350
+    }
+  },
+  "cache_key": "fc7733ec2d1e7c7b7fe259eb90dd0323eaf945746db75fd8642fa8495f07991d",
+  "cache_hit": false
+}

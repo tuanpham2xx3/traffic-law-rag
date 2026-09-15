@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 93,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "SƠMI",
+      "suggestion": "SƠ MI",
+      "left_context": "CHỨNG NHẬN ĐĂNG KÝ RƠ MOÓC, ",
+      "right_context": " RƠ MOÓC\nArticulated Vehicle",
+      "confidence": 0.99,
+      "reason": "Thiếu khoảng trắng giữa các âm tiết.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Nhãn hiệu(Brand): Số loại(Model code)",
+      "suggestion": "Nhãn hiệu (Brand): Số loại (Model code)",
+      "left_context": "Địa chỉ (Address)\n\n",
+      "right_context": "\nLoại xe (Type): Màu sơn (Color)",
+      "confidence": 0.95,
+      "reason": "Thiếu khoảng trắng trước dấu ngoặc đơn.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "+Province/City",
+      "suggestion": "+ Province/City",
+      "left_context": "Police of + tên địa phương ",
+      "right_context": "\n(6)",
+      "confidence": 0.9,
+      "reason": "Thiếu khoảng trắng sau dấu cộng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "QR:Kích",
+      "suggestion": "QR: Kích",
+      "left_context": "có mã vạch ",
+      "right_context": "\nthước",
+      "confidence": 0.98,
+      "reason": "Thiếu khoảng trắng sau dấu hai chấm.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6199,
+    "completion_tokens": 406,
+    "total_tokens": 6605,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3131
+    }
+  },
+  "cache_key": "5ce62fe092f16733f10b298be95412d01eb72aed73922daf12c3b9d8d1a4c5b5",
+  "cache_hit": false
+}

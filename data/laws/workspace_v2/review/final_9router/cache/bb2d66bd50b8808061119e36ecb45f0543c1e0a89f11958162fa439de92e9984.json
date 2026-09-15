@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 70,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "Biển số đăng ký\nSố động cơ\nSố khung\nLoại phương tiện\nNhãn hiệu-số loại\n[Cần điền thông tin]\n…\n…\n…\n…",
+      "suggestion": "Biển số đăng ký: [Cần điền thông tin]\nSố động cơ: …\nSố khung: …\nLoại phương tiện: …\nNhãn hiệu-số loại: …",
+      "left_context": "2. Đặc điểm [Cần điền thông tin] (2)…. cải tạo\n",
+      "right_context": "\n3. Kiểm tra, đánh giá sự phù hợp của nội dung cải tạo với hồ sơ thiết kế",
+      "confidence": 0.9,
+      "reason": "Lỗi đảo cột: phần tiêu đề các trường thông tin (bên trái) và phần giá trị để điền (bên phải) bị đọc nối tiếp theo cột dọc thay vì ghép theo từng hàng ngang.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8289,
+    "completion_tokens": 313,
+    "total_tokens": 8602,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5272
+    }
+  },
+  "cache_key": "bb2d66bd50b8808061119e36ecb45f0543c1e0a89f11958162fa439de92e9984",
+  "cache_hit": false
+}

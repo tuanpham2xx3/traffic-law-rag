@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 14,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "number_or_unit",
+      "original": "Mẫu số 1",
+      "suggestion": "Mẫu số 01",
+      "left_context": "quy định tại ",
+      "right_context": " Phụ lục",
+      "confidence": 0.6,
+      "reason": "Có thể thiếu số 0 cho đồng bộ với 'Mẫu số 02' ở phần dưới.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "legal_marker",
+      "original": "khoản 6",
+      "suggestion": "khoản 6:",
+      "left_context": "bổ sung điểm d ",
+      "right_context": "\na) Sửa đổi",
+      "confidence": 0.8,
+      "reason": "Thường có dấu hai chấm ở cuối câu dẫn trước khi liệt kê các điểm sửa đổi.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8884,
+    "completion_tokens": 222,
+    "total_tokens": 9106,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5931
+    }
+  },
+  "cache_key": "221431c58f2d3609fb586fcd4af7fbc08f32aeeba22c042848f1c2270682a511",
+  "cache_hit": false
+}

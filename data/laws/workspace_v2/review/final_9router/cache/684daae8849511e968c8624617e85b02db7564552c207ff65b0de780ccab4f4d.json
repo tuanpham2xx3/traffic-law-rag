@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 35,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## Điều 40.",
+      "suggestion": "Điều 40.",
+      "left_context": "mức độ 2 trở lên.\n",
+      "right_context": " Trách nhiệm thi hành",
+      "confidence": 0.95,
+      "reason": "Ký tự markdown '##' thừa bị lẫn vào đầu tên Điều, không có trong văn bản gốc.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4937,
+    "completion_tokens": 139,
+    "total_tokens": 5076,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1833
+    }
+  },
+  "cache_key": "684daae8849511e968c8624617e85b02db7564552c207ff65b0de780ccab4f4d",
+  "cache_hit": false
+}

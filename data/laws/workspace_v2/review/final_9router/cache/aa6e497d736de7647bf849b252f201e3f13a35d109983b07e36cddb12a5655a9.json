@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-TTATGTDB-2024-P2",
+  "page": 13,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## ",
+      "suggestion": "",
+      "left_context": "tiết Điều này.\n",
+      "right_context": "Điều 39. Cấp, thu hồi",
+      "confidence": 0.9,
+      "reason": "Ký tự '##' xuất hiện bất thường ở đầu dòng (có thể là rác Markdown hoặc lỗi trích xuất).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5349,
+    "completion_tokens": 138,
+    "total_tokens": 5487,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2394
+    }
+  },
+  "cache_key": "aa6e497d736de7647bf849b252f201e3f13a35d109983b07e36cddb12a5655a9",
+  "cache_hit": false
+}

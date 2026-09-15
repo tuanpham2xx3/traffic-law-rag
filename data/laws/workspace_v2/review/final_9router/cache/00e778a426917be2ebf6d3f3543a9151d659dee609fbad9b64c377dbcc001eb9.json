@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 11,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "lội",
+      "suggestion": "lại",
+      "left_context": "",
+      "right_context": " và nộp hồ sơ",
+      "confidence": 0.8,
+      "reason": "Từ 'lội' không có nghĩa trong ngữ cảnh này, nhiều khả năng là lỗi OCR của từ 'lại' (nối tiếp từ trang trước, ví dụ: kê khai lại).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5222,
+    "completion_tokens": 147,
+    "total_tokens": 5369,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2115
+    }
+  },
+  "cache_key": "00e778a426917be2ebf6d3f3543a9151d659dee609fbad9b64c377dbcc001eb9",
+  "cache_hit": false
+}

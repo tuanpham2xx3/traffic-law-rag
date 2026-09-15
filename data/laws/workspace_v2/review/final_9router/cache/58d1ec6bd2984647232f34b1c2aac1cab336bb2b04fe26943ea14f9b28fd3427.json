@@ -1,0 +1,83 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 52,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "(l_",
+      "suggestion": "(1)",
+      "left_context": "Ghi chú\n",
+      "right_context": " Mã định danh:",
+      "confidence": 0.99,
+      "reason": "Lỗi OCR nhận diện sai số 1 và dấu đóng ngoặc",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "[Cần điền thông tin]Loại",
+      "suggestion": "[Cần điền thông tin] Loại",
+      "left_context": " (1) ",
+      "right_context": " giấy tờ",
+      "confidence": 0.99,
+      "reason": "Thiếu khoảng trắng sau dấu ngoặc",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "[Cần điền thông tin]Mã",
+      "suggestion": "[Cần điền thông tin] Mã",
+      "left_context": "Người làm thủ tục:",
+      "right_context": " định danh:",
+      "confidence": 0.99,
+      "reason": "Thiếu khoảng trắng sau dấu ngoặc",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "[Cần điền thông tin]SĐT",
+      "suggestion": "[Cần điền thông tin] SĐT",
+      "left_context": "Mã định danh:",
+      "right_context": "\nĐề nghị",
+      "confidence": 0.99,
+      "reason": "Thiếu khoảng trắng sau dấu ngoặc",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "ngồi,[Cần",
+      "suggestion": "ngồi, [Cần",
+      "left_context": "kg; số chỗ ",
+      "right_context": " điền thông tin], đứng",
+      "confidence": 0.95,
+      "reason": "Thiếu khoảng trắng sau dấu phẩy",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "chức:Ghi",
+      "suggestion": "chức: Ghi",
+      "left_context": "đối với tổ ",
+      "right_context": " mã định danh",
+      "confidence": 0.99,
+      "reason": "Thiếu khoảng trắng sau dấu hai chấm",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7151,
+    "completion_tokens": 548,
+    "total_tokens": 7699,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4166
+    }
+  },
+  "cache_key": "58d1ec6bd2984647232f34b1c2aac1cab336bb2b04fe26943ea14f9b28fd3427",
+  "cache_hit": false
+}

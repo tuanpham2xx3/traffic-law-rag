@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-DUONGBO-2024",
+  "page": 11,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## ",
+      "suggestion": "",
+      "left_context": "Chính phủ quy định chi tiết Điều này.\n",
+      "right_context": "Điều 15. Hành lang an toàn đường bộ",
+      "confidence": 0.95,
+      "reason": "Ký tự '## ' không thuộc nội dung văn bản pháp luật, có thể là rác sinh ra từ công cụ bóc tách.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5083,
+    "completion_tokens": 144,
+    "total_tokens": 5227,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2122
+    }
+  },
+  "cache_key": "8e72b0f48a01324344644e38488de5795d9c0a434c73a9ee06ef0680092963e6",
+  "cache_hit": false
+}

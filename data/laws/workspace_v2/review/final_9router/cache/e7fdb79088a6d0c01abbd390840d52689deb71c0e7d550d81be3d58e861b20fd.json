@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 76,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] (4) [Cần điền thông tin] (2) [Cần điền thông tin]",
+      "suggestion": "[Cần điền thông tin] (4)\n[Cần điền thông tin] (2) [Cần điền thông tin]",
+      "left_context": "Kính gửi: ",
+      "right_context": " chuyển kết quả",
+      "confidence": 0.9,
+      "reason": "Bị dính dòng giữa phần Kính gửi và phần đầu của nội dung văn bản (đại diện cơ quan chuyển kết quả).",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "tổ chức\ncá nhân",
+      "suggestion": "tổ chức,\ncá nhân",
+      "left_context": "chủ phương tiện, ",
+      "right_context": " có liên quan",
+      "confidence": 0.8,
+      "reason": "Thiếu dấu phẩy ở cụm từ 'tổ chức, cá nhân' khi ngắt dòng.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6564,
+    "completion_tokens": 292,
+    "total_tokens": 6856,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3500
+    }
+  },
+  "cache_key": "e7fdb79088a6d0c01abbd390840d52689deb71c0e7d550d81be3d58e861b20fd",
+  "cache_hit": false
+}

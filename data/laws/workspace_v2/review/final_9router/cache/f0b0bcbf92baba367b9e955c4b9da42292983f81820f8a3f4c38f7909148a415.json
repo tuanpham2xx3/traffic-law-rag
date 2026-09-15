@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 60,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "MALI",
+      "suggestion": "MA LI",
+      "left_context": "83. ; ",
+      "right_context": " ; 411 - 415",
+      "confidence": 0.7,
+      "reason": "Tên quốc gia thường được tách rời các âm tiết trong văn bản pháp luật Việt Nam.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "NIGIÊ",
+      "suggestion": "NI GIÊ",
+      "left_context": "93. ; ",
+      "right_context": " ; 461 - 465",
+      "confidence": 0.8,
+      "reason": "Thiếu khoảng trắng giữa các âm tiết, không đồng nhất với cách viết 'NI GIÊ RI A' ở dòng dưới.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "word_break",
+      "original": "NÊPAN",
+      "suggestion": "NÊ PAN",
+      "left_context": "96. ; ",
+      "right_context": " ; 476 - 480",
+      "confidence": 0.7,
+      "reason": "Tên quốc gia thường được tách rời các âm tiết trong văn bản pháp luật Việt Nam.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "481 -485",
+      "suggestion": "481 - 485",
+      "left_context": "NAM PHI ; ",
+      "right_context": "",
+      "confidence": 0.9,
+      "reason": "Thiếu khoảng trắng sau dấu gạch ngang, không đồng nhất với định dạng của các dòng trước đó.",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6014,
+    "completion_tokens": 422,
+    "total_tokens": 6436,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2986
+    }
+  },
+  "cache_key": "f0b0bcbf92baba367b9e955c4b9da42292983f81820f8a3f4c38f7909148a415",
+  "cache_hit": false
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 16,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "giấy phép lái",
+      "suggestion": "giấy phép lái xe",
+      "left_context": "Xử phạt, trừ điểm ",
+      "right_context": " của người điều khiển",
+      "confidence": 0.95,
+      "reason": "Thiếu chữ 'xe' trong cụm từ 'giấy phép lái xe'",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6412,
+    "completion_tokens": 128,
+    "total_tokens": 6540,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3398
+    }
+  },
+  "cache_key": "07c19c62fea63042c0f69dd4c216c540965135b16e0d20f2f3222fb943bdf025",
+  "cache_hit": false
+}

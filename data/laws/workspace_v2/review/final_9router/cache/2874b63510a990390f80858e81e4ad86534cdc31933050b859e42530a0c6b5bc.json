@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-DUONGBO-2024",
+  "page": 22,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "lắp, đặt",
+      "suggestion": "lắp đặt",
+      "left_context": "5. Nguyên tắc ",
+      "right_context": " cọc tiêu, tường bảo vệ",
+      "confidence": 0.95,
+      "reason": "Dấu phẩy thừa làm tách rời từ ghép 'lắp đặt', có thể do nhiễu (bụi) trên bản scan bị nhận diện nhầm.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5384,
+    "completion_tokens": 151,
+    "total_tokens": 5535,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2446
+    }
+  },
+  "cache_key": "2874b63510a990390f80858e81e4ad86534cdc31933050b859e42530a0c6b5bc",
+  "cache_hit": false
+}

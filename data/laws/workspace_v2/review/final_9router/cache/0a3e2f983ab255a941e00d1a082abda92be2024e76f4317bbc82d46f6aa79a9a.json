@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 18,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": ";;;;",
+      "suggestion": ";",
+      "left_context": "tối thiểu giữa hai xe”",
+      "right_context": "\nk) Điều khiển xe chạy",
+      "confidence": 0.99,
+      "reason": "Lặp dấu chấm phẩy do lỗi nhận dạng OCR",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4899,
+    "completion_tokens": 154,
+    "total_tokens": 5053,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1955
+    }
+  },
+  "cache_key": "0a3e2f983ab255a941e00d1a082abda92be2024e76f4317bbc82d46f6aa79a9a",
+  "cache_hit": false
+}

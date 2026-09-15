@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 60,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "tin] 2. Những",
+      "suggestion": "tin]\n2. Những",
+      "left_context": "Thiệt hại: [Cần điền thông ",
+      "right_context": " việc đã xác minh và kết quả",
+      "confidence": 0.9,
+      "reason": "Thiếu ngắt dòng trước mục đánh số 2",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "tin] 3. Nguyên",
+      "suggestion": "tin]\n3. Nguyên",
+      "left_context": "quả\n[Cần điền thông ",
+      "right_context": " nhân sơ bộ: [Cần điền thông tin]",
+      "confidence": 0.9,
+      "reason": "Thiếu ngắt dòng trước mục đánh số 3",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "tin] 4. Các",
+      "suggestion": "tin]\n4. Các",
+      "left_context": "Nguyên nhân sơ bộ: [Cần điền thông ",
+      "right_context": " hành vi vi phạm của các bên có",
+      "confidence": 0.9,
+      "reason": "Thiếu ngắt dòng trước mục đánh số 4",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "tin] 5. Đề",
+      "suggestion": "tin]\n5. Đề",
+      "left_context": "quan trong vụ TNGT: [Cần điền thông ",
+      "right_context": " xuất (4)\n\n[Cần điền thông tin]",
+      "confidence": 0.9,
+      "reason": "Thiếu ngắt dòng trước mục đánh số 5",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6254,
+    "completion_tokens": 440,
+    "total_tokens": 6694,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3605
+    }
+  },
+  "cache_key": "5e940823ffb87df3f768bd4b6c17b2f469be917190a697a375b326a21991657d",
+  "cache_hit": false
+}

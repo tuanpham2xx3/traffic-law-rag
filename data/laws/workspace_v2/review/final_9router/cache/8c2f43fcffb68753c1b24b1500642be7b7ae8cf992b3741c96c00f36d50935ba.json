@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 65,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "NGOÀI (Ban hành",
+      "suggestion": "NGOÀI\n(Ban hành",
+      "left_context": "TRONG NƯỚC VÀ NƯỚC ",
+      "right_context": " kèm theo Thông tư số",
+      "confidence": 0.9,
+      "reason": "Phần ghi chú '(Ban hành kèm theo...)' thường được đặt ở một dòng riêng trong văn bản pháp luật.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "H1: Biển số ngắn H1: Biển số dài",
+      "suggestion": "H1: Biển số ngắn\nH1: Biển số dài",
+      "left_context": "của Bộ trưởng Bộ Công an)\n",
+      "right_context": "\n1. Biển số xe ô tô",
+      "confidence": 0.8,
+      "reason": "Hai chú thích hình ảnh (hoặc cột) bị gộp chung vào một dòng do lỗi đọc layout.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "Thông tư số 79/2024/TT-BCA và",
+      "suggestion": "Thông tư số 79/2024/TT-BCA) và",
+      "left_context": "phụ lục 02 ban hành kèm theo ",
+      "right_context": " sê ri đăng ký được quy",
+      "confidence": 0.95,
+      "reason": "Thiếu dấu ngoặc đơn đóng ')' để kết thúc cụm mở ngoặc '(theo phụ lục 02...'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5472,
+    "completion_tokens": 410,
+    "total_tokens": 5882,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2618
+    }
+  },
+  "cache_key": "8c2f43fcffb68753c1b24b1500642be7b7ae8cf992b3741c96c00f36d50935ba",
+  "cache_hit": false
+}

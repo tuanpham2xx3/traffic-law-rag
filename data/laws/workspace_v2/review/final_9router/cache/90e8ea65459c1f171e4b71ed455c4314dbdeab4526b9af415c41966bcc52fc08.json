@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 39,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "1. Mặt trước 85.6 mm",
+      "suggestion": "1. Mặt trước\n85.6 mm",
+      "left_context": "RƠ MOÓC, SƠ MI RƠ MOÓC\n",
+      "right_context": "\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "confidence": 0.8,
+      "reason": "Thông số kích thước bị gộp vào dòng tiêu đề mặt trước.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "2. Mặt sau Số loại (Model code)",
+      "suggestion": "2. Mặt sau\nSố loại (Model code)",
+      "left_context": "53.98 mm\n",
+      "right_context": "\nLoại xe (Type): Màu sơn (Color)",
+      "confidence": 0.9,
+      "reason": "Tiêu đề mặt sau bị dính liền với trường thông tin Số loại do lỗi dàn trang.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin] (5) [Cần điền thông tin] , (date), ngày tháng năm (Number Plate) [Cần điền thông tin] (6) [Cần điền thông tin]",
+      "suggestion": "",
+      "left_context": "Biển số đăng ký ",
+      "right_context": "\nMinistry of Public Security",
+      "confidence": 0.6,
+      "reason": "Chứa các đoạn text placeholder (như [Cần điền thông tin]) hoặc bị xáo trộn trật tự chữ một cách bất thường, có thể do lỗi bóc tách biểu mẫu.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5850,
+    "completion_tokens": 430,
+    "total_tokens": 6280,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3020
+    }
+  },
+  "cache_key": "90e8ea65459c1f171e4b71ed455c4314dbdeab4526b9af415c41966bcc52fc08",
+  "cache_hit": false
+}

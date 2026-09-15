@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-DUONGBO-2024",
+  "page": 56,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "của\nLuật này",
+      "suggestion": "của Luật này",
+      "left_context": "định tại Điều 56 ",
+      "right_context": ", thực hiện đầy đủ",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai quy trí giữa các từ trong cùng một câu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "## Điều 62",
+      "suggestion": "Điều 62",
+      "left_context": "xe ô tô.\n",
+      "right_context": ". Quyền và nghĩa vụ",
+      "confidence": 0.8,
+      "reason": "Ký tự '## ' có thể là rác sinh ra từ quá trình chuyển đổi định dạng (markdown), không có trong văn bản pháp luật gốc.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6125,
+    "completion_tokens": 238,
+    "total_tokens": 6363,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3223
+    }
+  },
+  "cache_key": "dab8ec117ae40975f298b10bdef89b129d88c36f60edd6d3b1807f3ded4b1fec",
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 59,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "CA NA DA",
+      "suggestion": "CA NA ĐA",
+      "left_context": "32. ; ",
+      "right_context": " ; 156 - 160",
+      "confidence": 0.9,
+      "reason": "Tên quốc gia Canada trong tiếng Việt được phiên âm là 'CA NA ĐA', chữ 'D' có thể do OCR nhận diện thiếu nét gạch ngang của chữ 'Đ'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "166 -170",
+      "suggestion": "166 - 170",
+      "left_context": "CAM PU CHIA ; ",
+      "right_context": "\n35. ;",
+      "confidence": 0.9,
+      "reason": "Thiếu khoảng trắng sau dấu gạch ngang, không đồng nhất với định dạng của các dòng khác.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "word_break",
+      "original": "ÊTI Ô PIA",
+      "suggestion": "Ê TI Ô PIA",
+      "left_context": "45. ; ",
+      "right_context": " ; 221 - 225",
+      "confidence": 0.8,
+      "reason": "Tên quốc gia Ethiopia phiên âm tiếng Việt thường viết rời các âm tiết, 'ÊTI' bị dính chữ do lỗi OCR.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "771 -775",
+      "suggestion": "771 - 775",
+      "left_context": "296 - 300; ",
+      "right_context": "\n61. ;",
+      "confidence": 0.9,
+      "reason": "Thiếu khoảng trắng sau dấu gạch ngang, không đồng nhất với định dạng chung.",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5516,
+    "completion_tokens": 463,
+    "total_tokens": 5979,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2465
+    }
+  },
+  "cache_key": "cf245b9ec81b218d17d5af0ae1f44d0bb9beaeee534fc36ea05547b5d0a8eb20",
+  "cache_hit": false
+}

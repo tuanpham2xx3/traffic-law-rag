@@ -67,11 +67,20 @@ def is_likely_real_table(rows: list[list[Any]]) -> tuple[bool, str]:
     fragment_cells = 0
     sparse_space_cells = 0
     boundary_fragment_cells = 0
+    sentence_cells = 0
 
-    lower_letter_re = re.compile(r"^[a-z\u00e0-\u1ef9]")
+    def _starts_lower_letter(value: str) -> bool:
+        """Return true only for an actual lowercase alphabetic initial.
+
+        A broad Unicode range such as ``[\u00e0-\u1ef9]`` also contains
+        uppercase Vietnamese letters (notably ``Đ``), which made legitimate
+        table headers look like paragraph fragments.
+        """
+        first = value[:1]
+        return bool(first) and first.isalpha() and first.islower()
 
     def _is_short_lower_tok(tok: str) -> bool:
-        return bool(tok) and len(tok) <= 2 and bool(lower_letter_re.match(tok))
+        return bool(tok) and len(tok) <= 2 and _starts_lower_letter(tok)
 
     for r in rows:
         for c in r:
@@ -82,11 +91,13 @@ def is_likely_real_table(rows: list[list[Any]]) -> tuple[bool, str]:
                 continue
             if len(s) <= 2:
                 tiny_cells += 1
+            if len(s) >= 40 and len(s.split()) >= 6:
+                sentence_cells += 1
             # Lowercase-letter start of a cell is almost always a mid-sentence
             # continuation - pdfplumber split a paragraph at column gutters.
             # Real Vietnamese legal table cells start with uppercase, digit or
             # punctuation (proper nouns, sentence start, numeric value).
-            if lower_letter_re.match(s):
+            if _starts_lower_letter(s):
                 fragment_cells += 1
             # Boundary fragments: the first OR last whitespace-token is 1-2
             # lowercase letters. Catches paragraph-as-table where columns cut
@@ -112,6 +123,28 @@ def is_likely_real_table(rows: list[list[Any]]) -> tuple[bool, str]:
     sparse_ratio = sparse_space_cells / total_cells
     boundary_ratio = boundary_fragment_cells / non_empty
 
+    # A paragraph can be surrounded by decorative rectangles in an official
+    # PDF. pdfplumber then returns a 3-4 column pseudo-table where each row has
+    # only one long sentence cell and the remaining cells are empty/tiny. This
+    # is not a real table even when the fragment/lowercase heuristics do not
+    # fire (e.g. TT-13-2025-BCA page 19, point b khoản 1 Điều 18).
+    row_occupancy = [sum(bool(_cell_str(cell)) for cell in row) for row in rows]
+    mean_occupancy = sum(row_occupancy) / max(1, len(row_occupancy))
+    # The same false positive also appears as a 2-column split paragraph: one
+    # populated cell per row, with the next row continuing the sentence. Keep
+    # this conservative (high empty ratio + long prose + very short block) so
+    # ordinary key/value tables with populated cells are not discarded.
+    if (
+        ncols == 2
+        and empty_ratio >= 0.45
+        and mean_occupancy <= 1.0
+        and sentence_cells >= 1
+        and (sentence_cells >= 2 or len(rows) <= 3)
+    ):
+        return False, "sparse_sentence_rows"
+    if ncols >= 3 and empty_ratio >= 0.35 and sentence_cells >= 2 and mean_occupancy <= 2.5:
+        return False, "sparse_sentence_rows"
+
     # Wide table with too many empty cells: classic paragraph-as-table.
     if ncols > 6 and empty_ratio > 0.4:
         return False, "wide_sparse_table"
@@ -133,7 +166,19 @@ def is_likely_real_table(rows: list[list[Any]]) -> tuple[bool, str]:
 
     # Many cells start or end with a 1-2 char lowercase fragment - the
     # signature of paragraph text accidentally split at column gutters.
-    if boundary_ratio > 0.3 and len(rows) >= 2:
+    # Do not reject a genuine sparse table whose header row is fully populated
+    # (common blank-entry forms). In those tables short words such as "Đơn vị"
+    # or "Giá trị" can naturally end a cell; a paragraph split has either
+    # lowercase-starting fragments or a visibly sparse/non-header first row.
+    first_row = rows[0] if rows else []
+    first_row_values = [_cell_str(cell) for cell in first_row]
+    full_header = (
+        ncols >= 3
+        and len(first_row_values) == ncols
+        and all(first_row_values)
+        and max((len(value) for value in first_row_values), default=0) <= 60
+    )
+    if boundary_ratio > 0.3 and len(rows) >= 2 and not (full_header and fragment_ratio == 0):
         return False, "boundary_fragments"
 
     return True, ""

@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 48,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "Nghị định số về việc",
+      "suggestion": "Nghị định số ... về việc",
+      "left_context": "được sửa đổi, bổ sung tại ",
+      "right_context": " sửa đổi, bổ sung một số",
+      "confidence": 0.8,
+      "reason": "Thường có dấu chấm lửng (...) để điền số Nghị định trong các mẫu biểu, nhưng bị mất trong OCR.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": " [Cần điền thông tin]",
+      "suggestion": ".",
+      "left_context": "kết cấu chủ yếu, khung, móng",
+      "right_context": "\n(11) Tài liệu về phương",
+      "confidence": 0.95,
+      "reason": "Chuỗi '[Cần điền thông tin]' là ghi chú ngoại lai (placeholder text) không thuộc văn bản gốc, cần loại bỏ và thay bằng dấu chấm kết thúc câu.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4551,
+    "completion_tokens": 322,
+    "total_tokens": 4873,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1892
+    }
+  },
+  "cache_key": "3105ce6a1f0dd93cabe3300d59433029be7a9171d6064f5101ed804ab1a95a19",
+  "cache_hit": false
+}

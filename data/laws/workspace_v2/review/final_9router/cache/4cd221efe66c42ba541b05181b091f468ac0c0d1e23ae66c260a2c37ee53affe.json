@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 31,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "Nơi nhận:\nTM. CHÍNH PHỦ\nKT. THỦ TƯỚNG\nPHÓ THỦ TƯỚNG\nPhạm Gia Túc\n- Ban Bí thư Trung ương Đảng;",
+      "suggestion": "Nơi nhận:\n- Ban Bí thư Trung ương Đảng;",
+      "left_context": "tại Nghị định này.\n",
+      "right_context": "\n- Thủ tướng, các",
+      "confidence": 0.9,
+      "reason": "Phần chữ ký của Chính phủ nằm ở cột phải bị trộn lẫn vào phần Nơi nhận ở cột trái do lỗi đọc sai thứ tự cột của OCR.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "tiếp thực hiện",
+      "suggestion": "tiếp theo thực hiện",
+      "left_context": "triển khai các bước ",
+      "right_context": " theo quy\nđịnh",
+      "confidence": 0.6,
+      "reason": "Cụm từ thường gặp là 'các bước tiếp theo thực hiện', có thể OCR bỏ sót chữ 'theo'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "chính trị xã hội",
+      "suggestion": "chính trị - xã hội",
+      "left_context": "của các tổ chức ",
+      "right_context": ";\n- VPCP:",
+      "confidence": 0.8,
+      "reason": "Tên gọi chuẩn theo văn bản pháp luật thường có dấu gạch ngang: 'tổ chức chính trị - xã hội'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6086,
+    "completion_tokens": 397,
+    "total_tokens": 6483,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3438
+    }
+  },
+  "cache_key": "4cd221efe66c42ba541b05181b091f468ac0c0d1e23ae66c260a2c37ee53affe",
+  "cache_hit": false
+}

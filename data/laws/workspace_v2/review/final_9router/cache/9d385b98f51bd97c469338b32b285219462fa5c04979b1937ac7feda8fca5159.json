@@ -1,0 +1,73 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 66,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "Đơn vị công tác [Cần điền thông tin] Căn cứ kết quả",
+      "suggestion": "Đơn vị công tác [Cần điền thông tin]\nCăn cứ kết quả",
+      "left_context": ", chức vụ [Cần điền thông tin]\n",
+      "right_context": " điều tra, xác minh đối với",
+      "confidence": 0.9,
+      "reason": "Thiếu dấu xuống dòng phân tách giữa các đoạn.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] Thông báo kết quả",
+      "suggestion": "[Cần điền thông tin]\nThông báo kết quả",
+      "left_context": "năm tại(3) ",
+      "right_context": " điều tra, xác minh, giải quyết",
+      "confidence": 0.9,
+      "reason": "Thiếu dấu xuống dòng trước câu 'Thông báo kết quả...'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] 2. Hậu quả",
+      "suggestion": "[Cần điền thông tin]\n2. Hậu quả",
+      "left_context": "giao thông đường sắt\n",
+      "right_context": " thiệt hại: (về người, về tài",
+      "confidence": 0.9,
+      "reason": "Thiếu dấu xuống dòng trước mục 2.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] 1 Tên cơ quan",
+      "suggestion": "[Cần điền thông tin]\n1 Tên cơ quan",
+      "left_context": "tài sản)\n",
+      "right_context": " cấp trên\n2 Tên cơ quan thụ",
+      "confidence": 0.9,
+      "reason": "Thiếu dấu xuống dòng trước phần ghi chú dưới cùng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "thị xã\nTP",
+      "suggestion": "thị xã, TP",
+      "left_context": "huyện (quận, ",
+      "right_context": " thuộc tỉnh), tỉnh (TP trực thuộc",
+      "confidence": 0.8,
+      "reason": "Dấu xuống dòng chia cắt các mục trong ngoặc đơn, làm mất dấu phẩy phân cách.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6928,
+    "completion_tokens": 582,
+    "total_tokens": 7510,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4087
+    }
+  },
+  "cache_key": "9d385b98f51bd97c469338b32b285219462fa5c04979b1937ac7feda8fca5159",
+  "cache_hit": false
+}

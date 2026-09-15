@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 73,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## ",
+      "suggestion": "",
+      "left_context": "lĩnh vực đường bộ.\n",
+      "right_context": "Điều 69. Quy định chuyển tiếp",
+      "confidence": 0.99,
+      "reason": "Ký tự '# ' thừa ở đầu dòng (thường do lỗi định dạng hoặc artifact của quá trình trích xuất).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5928,
+    "completion_tokens": 139,
+    "total_tokens": 6067,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2813
+    }
+  },
+  "cache_key": "8ee6b70ab700e16079e4cf5e2ffe1661c9168940e0610081bbcf16767d798143",
+  "cache_hit": false
+}

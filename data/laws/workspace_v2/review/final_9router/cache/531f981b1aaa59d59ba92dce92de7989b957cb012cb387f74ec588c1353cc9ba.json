@@ -1,0 +1,83 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 49,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "điện từ hoặc mã số thuê); (3) Ghi",
+      "suggestion": "điện tử hoặc mã số thuế);\n(3) Ghi",
+      "left_context": "trường hợp chưa có mã định danh ",
+      "right_context": " số giấy tờ tùy thân của",
+      "confidence": 0.95,
+      "reason": "Sửa lỗi nhận diện sai ký tự (từ -> tử, thuê -> thuế) và thiếu dấu xuống dòng trước mục đánh số (3)",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "thủ tục (4) Trường hợp",
+      "suggestion": "thủ tục\n(4) Trường hợp",
+      "left_context": "trường hợp người được ủy quyền làm ",
+      "right_context": " xe có nhiều số máy thì",
+      "confidence": 0.95,
+      "reason": "Thiếu dấu xuống dòng trước mục đánh số (4)",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "pháp luật (6) Ghi rõ",
+      "suggestion": "pháp luật\n(6) Ghi rõ",
+      "left_context": "tịch thu theo quy định của ",
+      "right_context": " lý do đối với các trường",
+      "confidence": 0.95,
+      "reason": "Thiếu dấu xuống dòng trước mục đánh số (6)",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "và\ncam kết",
+      "suggestion": "và cam kết",
+      "left_context": "chứng từ chuyển quyền sở hữu xe (nếu có) ",
+      "right_context": " chịu trách nhiệm về nguồn gốc",
+      "confidence": 0.95,
+      "reason": "Dấu xuống dòng sai vị trí làm ngắt quãng câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Trưởng\nCông an",
+      "suggestion": "Trưởng Công an",
+      "left_context": "thị xã; cấp xã ghi ",
+      "right_context": " xã, phường, thị trấn",
+      "confidence": 0.95,
+      "reason": "Dấu xuống dòng sai vị trí làm chia cắt chức danh",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "thị trấn. .",
+      "suggestion": "thị trấn.",
+      "left_context": "Công an xã, phường, ",
+      "right_context": "",
+      "confidence": 0.99,
+      "reason": "Dư dấu chấm và khoảng trắng ở cuối câu",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8583,
+    "completion_tokens": 775,
+    "total_tokens": 9358,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5472
+    }
+  },
+  "cache_key": "531f981b1aaa59d59ba92dce92de7989b957cb012cb387f74ec588c1353cc9ba",
+  "cache_hit": false
+}

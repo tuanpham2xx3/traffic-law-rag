@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 80,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "lãnh thô",
+      "suggestion": "lãnh thổ",
+      "left_context": "lưu hành phương tiện trên ",
+      "right_context": " Việt Nam",
+      "confidence": 0.99,
+      "reason": "Lỗi OCR nhận diện thiếu dấu hỏi, từ đúng là 'lãnh thổ'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5447,
+    "completion_tokens": 128,
+    "total_tokens": 5575,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2480
+    }
+  },
+  "cache_key": "a5b1c948a87e55609a1f3c735dee497be78b94ba0d908d86dca7c8d20974a35d",
+  "cache_hit": false
+}

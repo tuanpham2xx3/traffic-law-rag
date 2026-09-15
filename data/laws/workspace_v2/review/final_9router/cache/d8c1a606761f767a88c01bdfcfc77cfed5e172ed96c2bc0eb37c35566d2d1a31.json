@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 101,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "legal_marker",
+      "original": "đ) Điểm p khoản 1",
+      "suggestion": "d) Điểm p khoản 1",
+      "left_context": "khoản 9 Điều 8;\n",
+      "right_context": "; điểm d khoản 3",
+      "confidence": 0.99,
+      "reason": "Sai thứ tự điểm trong văn bản pháp luật (c -> d -> đ). OCR nhận diện nhầm 'd' thành 'đ' dẫn đến có 2 điểm đ).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5764,
+    "completion_tokens": 160,
+    "total_tokens": 5924,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2773
+    }
+  },
+  "cache_key": "d8c1a606761f767a88c01bdfcfc77cfed5e172ed96c2bc0eb37c35566d2d1a31",
+  "cache_hit": false
+}

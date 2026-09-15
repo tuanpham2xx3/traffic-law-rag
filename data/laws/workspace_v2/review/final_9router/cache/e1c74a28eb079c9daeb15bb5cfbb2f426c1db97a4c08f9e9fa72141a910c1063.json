@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 13,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## Điều 17",
+      "suggestion": "Điều 17",
+      "left_context": "biển số xe.\n",
+      "right_context": ". Thủ tục đăng ký sang tên xe",
+      "confidence": 0.95,
+      "reason": "Ký tự '##' thường do công cụ OCR/Markdown tự động thêm vào trước các tiêu đề, không có trong văn bản gốc.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5605,
+    "completion_tokens": 150,
+    "total_tokens": 5755,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2592
+    }
+  },
+  "cache_key": "e1c74a28eb079c9daeb15bb5cfbb2f426c1db97a4c08f9e9fa72141a910c1063",
+  "cache_hit": false
+}

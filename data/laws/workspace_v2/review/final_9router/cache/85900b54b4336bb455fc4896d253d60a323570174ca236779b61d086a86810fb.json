@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 1,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "Hạnh phủc",
+      "suggestion": "Hạnh phúc",
+      "left_context": "Độc lập - Tự do - ",
+      "right_context": "\nSố: 168/2024/NĐ-CP",
+      "confidence": 0.99,
+      "reason": "Lỗi chính tả (dấu hỏi thay vì dấu sắc trong tiêu ngữ quốc gia)",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4591,
+    "completion_tokens": 141,
+    "total_tokens": 4732,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1647
+    }
+  },
+  "cache_key": "85900b54b4336bb455fc4896d253d60a323570174ca236779b61d086a86810fb",
+  "cache_hit": false
+}

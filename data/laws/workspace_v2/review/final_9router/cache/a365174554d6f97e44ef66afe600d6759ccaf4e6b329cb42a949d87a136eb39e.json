@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 49,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "Hồ sơ để nghị",
+      "suggestion": "Hồ sơ đề nghị",
+      "left_context": "2. ",
+      "right_context": " cấp lại chứng chỉ",
+      "confidence": 0.99,
+      "reason": "Sai dấu thanh chữ 'đề' (từ đúng là 'đề nghị')",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "Đơn để nghị",
+      "suggestion": "Đơn đề nghị",
+      "left_context": "a) ",
+      "right_context": " (bản chính)",
+      "confidence": 0.99,
+      "reason": "Sai dấu thanh chữ 'đề' (từ đúng là 'đề nghị')",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5104,
+    "completion_tokens": 213,
+    "total_tokens": 5317,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2121
+    }
+  },
+  "cache_key": "a365174554d6f97e44ef66afe600d6759ccaf4e6b329cb42a949d87a136eb39e",
+  "cache_hit": false
+}

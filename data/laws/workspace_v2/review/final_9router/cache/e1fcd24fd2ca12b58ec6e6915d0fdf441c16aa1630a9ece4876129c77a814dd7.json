@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-DUONGBO-2024",
+  "page": 48,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "# phần",
+      "suggestion": "phần",
+      "left_context": "là một thành\n",
+      "right_context": " của hệ thống",
+      "confidence": 0.99,
+      "reason": "Dấu '#' xuất hiện thừa ở đầu dòng (có thể do công cụ OCR nhận diện nhầm từ 'phần' thành tiêu đề), làm tách rời từ 'thành phần'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5412,
+    "completion_tokens": 179,
+    "total_tokens": 5591,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2488
+    }
+  },
+  "cache_key": "e1fcd24fd2ca12b58ec6e6915d0fdf441c16aa1630a9ece4876129c77a814dd7",
+  "cache_hit": false
+}

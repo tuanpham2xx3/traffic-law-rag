@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 58,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "-\nLoại\nphương\ntiện\n",
+      "suggestion": "- Loại phương tiện: ",
+      "left_context": "Ký hiệu thiết kế: [Cần điền thông tin]\n",
+      "right_context": "[Cần điền thông tin]",
+      "confidence": 0.95,
+      "reason": "Dòng chữ '- Loại phương tiện' bị ngắt xuống nhiều dòng không hợp lý do lỗi trích xuất layout.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[ ]GCN cải tạo",
+      "suggestion": "[ ] GCN cải tạo",
+      "left_context": "[ ] Tem kiểm định\n",
+      "right_context": "\n\nChủ xe:",
+      "confidence": 0.8,
+      "reason": "Thiếu khoảng trắng giữa dấu ngoặc vuông và chữ GCN.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[ ]GCN[ ]",
+      "suggestion": "[ ] GCN [ ]",
+      "left_context": "Mất (Tem ",
+      "right_context": ")\nHỏng",
+      "confidence": 0.8,
+      "reason": "Thiếu khoảng trắng giữa dấu ngoặc vuông và chữ GCN.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4672,
+    "completion_tokens": 412,
+    "total_tokens": 5084,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1772
+    }
+  },
+  "cache_key": "a8bc6c3395ae877ed7285a9e57a4c7bf95310227655496185a7e4d88b3a4bca7",
+  "cache_hit": false
+}

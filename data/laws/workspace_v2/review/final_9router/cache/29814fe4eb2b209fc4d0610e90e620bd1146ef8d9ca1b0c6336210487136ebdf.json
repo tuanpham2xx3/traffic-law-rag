@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 44,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "Km.. ..",
+      "suggestion": "Km...",
+      "left_context": "từ Km [Cần điền thông tin] đến ",
+      "right_context": " (bên phải, bên trái, hoặc trong",
+      "confidence": 0.8,
+      "reason": "Dấu chấm lửng bị tách và dư khoảng trắng",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "số /2026/NĐ-CP",
+      "suggestion": "số .../2026/NĐ-CP",
+      "left_context": "đổi, bổ sung tại Nghị định ",
+      "right_context": " về việc sửa đổi, bổ sung",
+      "confidence": 0.7,
+      "reason": "Có thể mất dấu chấm lửng tại vị trí chờ điền số văn bản",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5287,
+    "completion_tokens": 244,
+    "total_tokens": 5531,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2358
+    }
+  },
+  "cache_key": "29814fe4eb2b209fc4d0610e90e620bd1146ef8d9ca1b0c6336210487136ebdf",
+  "cache_hit": false
+}

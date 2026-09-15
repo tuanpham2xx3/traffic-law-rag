@@ -1,0 +1,35 @@
+{
+  "schema_version": "ocr-auto-adjudication-v1",
+  "generated_at": "2026-09-15T17:44:36.978163+00:00",
+  "model": "ag/gemini-3.1-pro-low",
+  "manual_decisions": {
+    "accepted": 67,
+    "rejected": 4
+  },
+  "pending_submitted_to_gemini": 494,
+  "gemini_decisions": {
+    "reject": 88,
+    "defer": 51,
+    "accept": 355
+  },
+  "application": {
+    "applied": 416,
+    "not_applied": 116
+  },
+  "usage": {
+    "prompt_tokens": 475072,
+    "completion_tokens": 34031,
+    "total_tokens": 509103
+  },
+  "source_modified": false,
+  "production_modified": false,
+  "candidate_documents": 21,
+  "residual_review_queue": 0,
+  "final_status": {
+    "applied": 416,
+    "kept_as_is_gemini_reject": 75,
+    "kept_as_is_gemini_defer": 41
+  },
+  "finalized": true,
+  "kept_as_is_review_queue": 116
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 11,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "1.\ncấu hạ tầng",
+      "suggestion": "1. cấu hạ tầng",
+      "left_context": "",
+      "right_context": " đường bộ, gia cường",
+      "confidence": 0.8,
+      "reason": "Ngắt dòng bất thường sau số thứ tự.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "khoản 3\nĐiều 32",
+      "suggestion": "khoản 3 Điều 32",
+      "left_context": "quy định tại ",
+      "right_context": " Luật Đường bộ,",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai giữa khoản và Điều trong trích dẫn văn bản quy phạm pháp luật.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7164,
+    "completion_tokens": 213,
+    "total_tokens": 7377,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4135
+    }
+  },
+  "cache_key": "085a377bf17b2675654e5fcb687bcf2b3621374fefd485aec0fa813bf2753994",
+  "cache_hit": false
+}

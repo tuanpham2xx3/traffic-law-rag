@@ -1,0 +1,83 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 42,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "PHÒNG CẢNH SÁT GIAO THÔNG; CÔNG AN\nCỤC CẢNH SÁT GIAO THÔNG ; HUYỆN, THỊ XÃ; THÀNH PHỐ + TÊN ĐỊA PHƯƠNG",
+      "suggestion": "CỤC CẢNH SÁT GIAO THÔNG\nPHÒNG CẢNH SÁT GIAO THÔNG; CÔNG AN HUYỆN, THỊ XÃ; THÀNH PHỐ + TÊN ĐỊA PHƯƠNG",
+      "left_context": "Province /City\n",
+      "right_context": "\nTraffic Police Division",
+      "confidence": 0.9,
+      "reason": "Lỗi trộn dòng do chia cột. 'Cục Cảnh sát giao thông' thuộc về cột trái, 'Phòng CSGT; Công an huyện...' thuộc về cột phải.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Mặt sau 85.6 mm",
+      "suggestion": "Mặt sau",
+      "left_context": "2. ",
+      "right_context": "\nTên chủ xe",
+      "confidence": 0.9,
+      "reason": "Chỉ số kích thước phôi (85.6 mm) bị nhận diện dính vào tiêu đề của biểu mẫu.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "layout_loss",
+      "original": "53.98 mm Số khung",
+      "suggestion": "Số khung",
+      "left_context": "Số máy (Engine No)\n",
+      "right_context": " (Chassis No)",
+      "confidence": 0.9,
+      "reason": "Chỉ số kích thước phôi (53.98 mm) bị nhận diện lẫn vào trường thông tin của biểu mẫu.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "word_break",
+      "original": "số khung. xe thông minh",
+      "suggestion": "số khung. Xe thông minh",
+      "left_context": "số máy, ",
+      "right_context": " cho phép",
+      "confidence": 0.9,
+      "reason": "Chữ cái đầu câu sau dấu chấm cần được viết hoa.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "Chứng nhận đăng ký xe rơ moóc, sơ mi rơ moóc",
+      "suggestion": "Chứng nhận đăng ký xe máy chuyên dùng",
+      "left_context": "HUYỆN, THỊ XÃ\n",
+      "right_context": " in trên phôi",
+      "confidence": 0.5,
+      "reason": "Văn bản đang quy định Mẫu ĐKX06 (Xe máy chuyên dùng) nhưng phần ghi chú lại đề cập tới 'xe rơ moóc' (thuộc Mẫu ĐKX05). Có thể lỗi copy-paste từ bản gốc hoặc lỗi nhận diện nhầm trang.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "layout_loss",
+      "original": "xe xanh).\nCity/District/ Town",
+      "suggestion": "xe xanh).",
+      "left_context": "(viết tắt là: ",
+      "right_context": "",
+      "confidence": 0.8,
+      "reason": "Cụm từ tiếng Anh 'City/District/ Town' thuộc phần chức danh người ký bị đứt đoạn và rơi xuống cuối trang.",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7715,
+    "completion_tokens": 940,
+    "total_tokens": 8655,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4713
+    }
+  },
+  "cache_key": "ff076a683cba829f2952d0dc84fc29124f643ab0fd1d6832ccb2cd08c2848213",
+  "cache_hit": false
+}

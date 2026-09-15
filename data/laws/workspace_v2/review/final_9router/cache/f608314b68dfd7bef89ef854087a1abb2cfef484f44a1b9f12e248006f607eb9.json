@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 72,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "## Điều 68",
+      "suggestion": "Điều 68",
+      "left_context": "tác công tư.”\n",
+      "right_context": ". Hiệu lực thi hành",
+      "confidence": 0.95,
+      "reason": "Ký tự '##' không thuộc văn bản pháp luật gốc, có thể là lỗi định dạng hoặc nhận dạng thừa.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6075,
+    "completion_tokens": 143,
+    "total_tokens": 6218,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2947
+    }
+  },
+  "cache_key": "f608314b68dfd7bef89ef854087a1abb2cfef484f44a1b9f12e248006f607eb9",
+  "cache_hit": false
+}

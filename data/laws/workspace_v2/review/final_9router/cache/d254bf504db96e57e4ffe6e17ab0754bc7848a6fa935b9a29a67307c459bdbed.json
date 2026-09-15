@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 53,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "phương tiện\nthực hiện",
+      "suggestion": "phương tiện thực hiện",
+      "left_context": "người điều khiển ",
+      "right_context": " hành vi",
+      "confidence": 0.99,
+      "reason": "Unintended line break in the middle of a sentence.",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5022,
+    "completion_tokens": 121,
+    "total_tokens": 5143,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1960
+    }
+  },
+  "cache_key": "d254bf504db96e57e4ffe6e17ab0754bc7848a6fa935b9a29a67307c459bdbed",
+  "cache_hit": false
+}

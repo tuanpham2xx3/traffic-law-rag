@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 56,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "đường bộ đường bộ",
+      "suggestion": "đường bộ",
+      "left_context": "vi bảo vệ kết cấu hạ tầng ",
+      "right_context": " [Cần điền thông tin]",
+      "confidence": 0.95,
+      "reason": "Lặp từ 'đường bộ' không cần thiết, lỗi thường gặp do phần mềm OCR lặp từ ở cuối hoặc đầu dòng.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4956,
+    "completion_tokens": 178,
+    "total_tokens": 5134,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1983
+    }
+  },
+  "cache_key": "b74f546ee0fdbb50557c17e361f90608ab9daca40898197f41dc28bda466532c",
+  "cache_hit": false
+}

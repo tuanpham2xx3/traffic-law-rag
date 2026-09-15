@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 84,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "TECHNICAL SAFETY.",
+      "suggestion": "TECHNICAL SAFETY",
+      "left_context": "OF MOTOR VEHICLE FOR COMPLIANCE WITH ",
+      "right_context": "\nAND ENVIRONMENTAL PROTECTION REQUIREMENTS",
+      "confidence": 0.9,
+      "reason": "Dấu chấm thừa ở cuối cụm từ tiếng Anh.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "(Không bao gồm người lái) (Permissible No of pers carried, not include driver: seating",
+      "suggestion": "",
+      "left_context": "[Cần điền thông tin] chỗ nằm\n",
+      "right_context": "\nLoại động cơ đốt trong (Engine type):",
+      "confidence": 0.9,
+      "reason": "Dòng bị cắt cụt, thiếu phần dịch tiếng Anh cho chỗ đứng và chỗ nằm.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "ngày [Cần điền thông tin] tháng [Cần điền thông tin] (Issued on: Day/Month/Year)",
+      "suggestion": "",
+      "left_context": "Số lượng lốp/cỡ lốp/trục (The number of tires/tire size/axle)\n",
+      "right_context": "\nCƠ SỞ ĐĂNG KIỂM",
+      "confidence": 0.8,
+      "reason": "Thiếu phần thông tin 'năm' trong chuỗi ngày tháng năm.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "hành trình /Equipped",
+      "suggestion": "hành trình (Equipped",
+      "left_context": "Có lắp thiết bị giám sát ",
+      "right_context": " with tachograph)",
+      "confidence": 0.9,
+      "reason": "Dấu ngoặc đơn bị nhận diện nhầm thành dấu gạch chéo.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7949,
+    "completion_tokens": 467,
+    "total_tokens": 8416,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3948
+    }
+  },
+  "cache_key": "d18116bd0619794152312b13efeae2774427a90a45060a6be4c91703850baadc",
+  "cache_hit": false
+}

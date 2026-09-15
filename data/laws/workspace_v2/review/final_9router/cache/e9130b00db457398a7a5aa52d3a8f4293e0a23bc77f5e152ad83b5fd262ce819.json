@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 8,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "Điều 17\nThông tư này",
+      "suggestion": "Điều 17 Thông tư này",
+      "left_context": "dán tem kiểm định theo quy định tại ",
+      "right_context": "; thực hiện việc gỡ cảnh báo",
+      "confidence": 0.95,
+      "reason": "Dấu xuống dòng không hợp lý làm tách cụm từ",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "tại\nPhụ lục I",
+      "suggestion": "tại Phụ lục I",
+      "left_context": "kết quả kiểm tra, đánh giá theo mẫu quy định ",
+      "right_context": " ban hành kèm theo Thông tư này",
+      "confidence": 0.95,
+      "reason": "Dấu xuống dòng không hợp lý làm tách cụm từ",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5503,
+    "completion_tokens": 240,
+    "total_tokens": 5743,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2435
+    }
+  },
+  "cache_key": "e9130b00db457398a7a5aa52d3a8f4293e0a23bc77f5e152ad83b5fd262ce819",
+  "cache_hit": false
+}

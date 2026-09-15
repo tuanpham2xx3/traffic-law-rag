@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 53,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] III. NHẬN ĐỊNH BAN ĐẦU VỀ VỤ TAI NẠN",
+      "suggestion": "[Cần điền thông tin]\nIII. NHẬN ĐỊNH BAN ĐẦU VỀ VỤ TAI NẠN",
+      "left_context": "3. Kết quả khám nghiệm (1)\n",
+      "right_context": "\n1. Đánh giá những dấu vết",
+      "confidence": 0.9,
+      "reason": "Mất dấu xuống dòng giữa phần điền thông tin và tiêu đề mục mới.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] 6 Nêu rõ kết quả",
+      "suggestion": "[Cần điền thông tin]\n6 Nêu rõ kết quả",
+      "left_context": "tại hiện trường (2)\n",
+      "right_context": " thu thập các dấu vết,",
+      "confidence": 0.9,
+      "reason": "Mất dấu xuống dòng giữa phần điền thông tin và chú thích số 6.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5410,
+    "completion_tokens": 307,
+    "total_tokens": 5717,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2800
+    }
+  },
+  "cache_key": "4961c4fc984615418d5a5a9734b57ee6b9e146a6ccab30bd8b7b83b3512a7f5f",
+  "cache_hit": false
+}

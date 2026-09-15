@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 53,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "—[Cần điền thông tin] 1",
+      "suggestion": "[Cần điền thông tin]",
+      "left_context": "Số khung: ",
+      "right_context": "\nKhối lượng hàng hóa:",
+      "confidence": 0.7,
+      "reason": "Dấu gạch ngang và số 1 có khả năng là nhiễu nhận dạng (số 1 có thể là chú thích (3) bị nhận dạng sai).",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "—. , ngày",
+      "suggestion": "..., ngày",
+      "left_context": "Nơi dán bản chà số máy\n",
+      "right_context": " [Cần điền thông tin] tháng",
+      "confidence": 0.9,
+      "reason": "Dòng chừa trống ghi địa danh, ngày tháng thường dùng dấu chấm lửng thay vì dấu gạch ngang và dấu phẩy ngắt quãng.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6350,
+    "completion_tokens": 266,
+    "total_tokens": 6616,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3307
+    }
+  },
+  "cache_key": "c636b39bd98a2c07cab1fdce07fce959695606e5aee611f1d48353424af23a4a",
+  "cache_hit": false
+}

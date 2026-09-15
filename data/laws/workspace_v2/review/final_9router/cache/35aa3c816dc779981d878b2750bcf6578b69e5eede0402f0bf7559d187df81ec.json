@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 42,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "đỗ",
+      "suggestion": "đổ",
+      "left_context": "xe thực hiện hành vi ",
+      "right_context": " trái phép rác, đất, cát,",
+      "confidence": 0.98,
+      "reason": "Sai dấu thanh: 'đổ rác' (vứt rác) bị nhận diện nhầm thành 'đỗ rác' (như đỗ xe), mâu thuẫn với ngữ cảnh và khoản 3 ở trên.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4730,
+    "completion_tokens": 194,
+    "total_tokens": 4924,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1631
+    }
+  },
+  "cache_key": "35aa3c816dc779981d878b2750bcf6578b69e5eede0402f0bf7559d187df81ec",
+  "cache_hit": false
+}

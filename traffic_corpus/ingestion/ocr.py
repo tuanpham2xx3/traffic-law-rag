@@ -30,6 +30,21 @@ class OcrResult:
     warnings: list[str]
 
 
+def ocr_image_to_text(image: object, *, timeout_seconds: int = 30) -> OcrResult:
+    """OCR an already-rendered image with the configured Tesseract languages."""
+
+    warnings: list[str] = []
+    lang, lang_warnings = _pick_tesseract_lang()
+    warnings.extend(lang_warnings)
+    try:
+        import pytesseract
+
+        text = pytesseract.image_to_string(image, lang=lang, timeout=timeout_seconds)
+    except Exception as exc:  # pragma: no cover - environment dependent
+        return OcrResult("", warnings + [f"ocr_image_error:{type(exc).__name__}"])
+    return OcrResult((text or "").strip(), warnings)
+
+
 def _pick_tesseract_lang() -> tuple[str, list[str]]:
     """Pick the best available tesseract language pack.
 

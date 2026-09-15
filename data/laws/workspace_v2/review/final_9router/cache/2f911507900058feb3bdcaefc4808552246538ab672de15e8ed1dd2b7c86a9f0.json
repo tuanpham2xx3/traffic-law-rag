@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 61,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "[Cần điền thông tin] ; Email",
+      "suggestion": "[Cần điền thông tin]; Email",
+      "left_context": "Số điện thoại: ",
+      "right_context": " [Cần điền thông tin]",
+      "confidence": 0.9,
+      "reason": "Thừa khoảng trắng trước dấu chấm phẩy.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Nơi nhận: QUYỀN HẠN, CHỨC VỤ NGƯỜI KÝ*\n- Như trên; (Chữ ký, dấu)\n\n- Lưu: VT, [Cần điền thông tin] (9) [Cần điền thông tin] (10).\nHọ và tên",
+      "suggestion": "",
+      "left_context": "nhận vào văn bản đề nghị).\n",
+      "right_context": "",
+      "confidence": 0.9,
+      "reason": "Lỗi gộp cột chữ ký và nơi nhận thành các dòng đơn, mất định dạng 2 cột chuẩn của thể thức văn bản.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6588,
+    "completion_tokens": 294,
+    "total_tokens": 6882,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3913
+    }
+  },
+  "cache_key": "2f911507900058feb3bdcaefc4808552246538ab672de15e8ed1dd2b7c86a9f0",
+  "cache_hit": false
+}

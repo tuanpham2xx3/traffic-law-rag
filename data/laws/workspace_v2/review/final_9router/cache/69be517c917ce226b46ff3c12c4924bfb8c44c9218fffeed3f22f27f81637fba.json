@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 81,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "Nơi nhận: CƠ SỞ THIẾT KẾ\n- Như trên; (ký tên, đóng dấu)\n- Lưu: (cơ sở thiết kế).",
+      "suggestion": "Nơi nhận:\n- Như trên;\n- Lưu: (cơ sở thiết kế).\n\nCƠ SỞ THIẾT KẾ\n(ký tên, đóng dấu)",
+      "left_context": "",
+      "right_context": "",
+      "confidence": 0.95,
+      "reason": "Lỗi gộp cột do OCR đọc theo dòng ngang (phần 'Nơi nhận' ở bên trái và phần 'Chữ ký' ở bên phải bị trộn lẫn)",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3831,
+    "completion_tokens": 244,
+    "total_tokens": 4075,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1438
+    }
+  },
+  "cache_key": "69be517c917ce226b46ff3c12c4924bfb8c44c9218fffeed3f22f27f81637fba",
+  "cache_hit": false
+}

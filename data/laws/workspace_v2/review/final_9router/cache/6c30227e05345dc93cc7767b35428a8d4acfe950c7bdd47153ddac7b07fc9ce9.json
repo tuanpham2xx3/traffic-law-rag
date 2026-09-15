@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 2,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "## Điều 3",
+      "suggestion": "Điều 3",
+      "left_context": "giấy phép lái xe.\n",
+      "right_context": ". Hình thức xử phạt",
+      "confidence": 0.99,
+      "reason": "Ký tự '#' thừa, thường do hệ thống OCR tự thêm vào đánh dấu tiêu đề dạng markdown.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4934,
+    "completion_tokens": 166,
+    "total_tokens": 5100,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2024
+    }
+  },
+  "cache_key": "6c30227e05345dc93cc7767b35428a8d4acfe950c7bdd47153ddac7b07fc9ce9",
+  "cache_hit": false
+}

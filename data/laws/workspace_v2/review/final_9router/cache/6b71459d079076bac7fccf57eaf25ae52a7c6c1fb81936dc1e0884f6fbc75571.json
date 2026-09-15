@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-DUONGBO-2024",
+  "page": 45,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## Điều 50.",
+      "suggestion": "Điều 50.",
+      "left_context": "Điều này.\n",
+      "right_context": " Phí sử dụng",
+      "confidence": 0.95,
+      "reason": "Ký tự markdown '## ' bị lẫn vào kết quả OCR.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "khoản 1\nĐiều 45",
+      "suggestion": "khoản 1 Điều 45",
+      "left_context": "quy định tại ",
+      "right_context": " và khoản 2",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng giữa chừng làm chia cắt cụm chỉ dẫn điều khoản.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5812,
+    "completion_tokens": 219,
+    "total_tokens": 6031,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2897
+    }
+  },
+  "cache_key": "6b71459d079076bac7fccf57eaf25ae52a7c6c1fb81936dc1e0884f6fbc75571",
+  "cache_hit": false
+}

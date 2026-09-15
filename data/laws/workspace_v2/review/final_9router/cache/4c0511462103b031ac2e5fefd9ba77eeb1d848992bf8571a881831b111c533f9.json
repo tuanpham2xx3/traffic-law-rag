@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 42,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "Ngày [Cần điền thông tin] tháng … năm 20 [Cần điền thông tin]",
+      "suggestion": "Ngày ... tháng ... năm 20...",
+      "left_context": "CƠ SỞ ĐĂNG KIỂM (MÃ SỐ)\n",
+      "right_context": "\nSố phiếu(1):",
+      "confidence": 0.99,
+      "reason": "PDF form field placeholders falsely extracted as text.",
+      "source_support": "none"
+    },
+    {
+      "type": "garbage_token",
+      "original": "Số phiếu(1): … [Cần điền thông tin]",
+      "suggestion": "Số phiếu(1): ...",
+      "left_context": "Ngày [Cần điền thông tin] tháng … năm 20 [Cần điền thông tin]\n",
+      "right_context": "\nBiển số đăng ký:",
+      "confidence": 0.99,
+      "reason": "PDF form field placeholders falsely extracted as text.",
+      "source_support": "none"
+    },
+    {
+      "type": "garbage_token",
+      "original": "Biển số đăng ký: [Cần điền thông tin]",
+      "suggestion": "Biển số đăng ký: ...",
+      "left_context": "Số phiếu(1): … [Cần điền thông tin]\n",
+      "right_context": "\nPHIẾU KIỂM SOÁT KIỂM ĐỊNH KHÍ THẢI",
+      "confidence": 0.99,
+      "reason": "PDF form field placeholders falsely extracted as text.",
+      "source_support": "none"
+    },
+    {
+      "type": "garbage_token",
+      "original": "Chủ xe [Cần điền thông tin] . Số điện thoại [Cần điền thông tin] .",
+      "suggestion": "Chủ xe ... Số điện thoại ...",
+      "left_context": "[ ]Ngoài cơ sở đăng kiểm\n",
+      "right_context": "\nDanh mục",
+      "confidence": 0.99,
+      "reason": "PDF form field placeholders falsely extracted as text.",
+      "source_support": "none"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7306,
+    "completion_tokens": 591,
+    "total_tokens": 7897,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4398
+    }
+  },
+  "cache_key": "4c0511462103b031ac2e5fefd9ba77eeb1d848992bf8571a881831b111c533f9",
+  "cache_hit": false
+}

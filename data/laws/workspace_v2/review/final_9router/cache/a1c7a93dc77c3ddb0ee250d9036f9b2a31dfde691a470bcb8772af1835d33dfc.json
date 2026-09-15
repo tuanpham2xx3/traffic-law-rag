@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 107,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": ";”;”;”;”;",
+      "suggestion": ";”;",
+      "left_context": "điểm a, điểm b, điểm c khoản 7 Điều 28",
+      "right_context": "\nc) Sửa đổi, bổ sung điểm g",
+      "confidence": 0.99,
+      "reason": "Lặp các ký tự dấu câu (nháy kép và chấm phẩy) không có ý nghĩa do lỗi OCR.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5285,
+    "completion_tokens": 153,
+    "total_tokens": 5438,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2283
+    }
+  },
+  "cache_key": "a1c7a93dc77c3ddb0ee250d9036f9b2a31dfde691a470bcb8772af1835d33dfc",
+  "cache_hit": false
+}

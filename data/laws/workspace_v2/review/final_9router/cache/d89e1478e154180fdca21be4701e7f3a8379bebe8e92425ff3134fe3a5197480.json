@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 52,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "đường [Cần điền thông tin] , theo",
+      "suggestion": "đường [Cần điền thông tin], theo",
+      "left_context": "đến Km [Cần điền thông tin] ",
+      "right_context": " hồ sơ thiết kế",
+      "confidence": 0.9,
+      "reason": "Dấu phẩy bị tách rời khỏi từ liền trước",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "yêu cầu\ndi chuyển",
+      "suggestion": "yêu cầu di chuyển",
+      "left_context": "người quản lý, sử dụng đường bộ ",
+      "right_context": " hoặc cải tạo.",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "từ ngày ../ [Cần điền thông tin]",
+      "suggestion": "từ ngày .../ [Cần điền thông tin]",
+      "left_context": "Giấy phép thi công này có thời hạn ",
+      "right_context": " /20 [Cần điền thông tin]",
+      "confidence": 0.8,
+      "reason": "Lỗi OCR dấu ba chấm (...) thành hai chấm (..)",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5335,
+    "completion_tokens": 333,
+    "total_tokens": 5668,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2288
+    }
+  },
+  "cache_key": "d89e1478e154180fdca21be4701e7f3a8379bebe8e92425ff3134fe3a5197480",
+  "cache_hit": false
+}

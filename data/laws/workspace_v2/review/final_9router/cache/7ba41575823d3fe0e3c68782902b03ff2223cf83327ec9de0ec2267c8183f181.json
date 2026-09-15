@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 27,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "sau đẩy:",
+      "suggestion": "sau đây:",
+      "left_context": "các hành vi vi phạm ",
+      "right_context": "\na) Không",
+      "confidence": 0.99,
+      "reason": "Sai dấu hỏi/ngã, cụm từ chuẩn trong văn bản pháp luật là 'sau đây'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4375,
+    "completion_tokens": 162,
+    "total_tokens": 4537,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1418
+    }
+  },
+  "cache_key": "7ba41575823d3fe0e3c68782902b03ff2223cf83327ec9de0ec2267c8183f181",
+  "cache_hit": false
+}

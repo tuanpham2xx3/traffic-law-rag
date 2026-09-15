@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-65-2024-BCA",
+  "page": 1,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "BỘ CÔNG AN CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "suggestion": "BỘ CÔNG AN\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "left_context": "",
+      "right_context": "\nĐộc lập - Tự do - Hạnh phúc",
+      "confidence": 0.9,
+      "reason": "Lỗi gộp cột tên cơ quan ban hành và quốc hiệu trên cùng một dòng",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Số: 65/2024/TT-BCA Hà Nội, ngày 12 tháng 11 năm 2024",
+      "suggestion": "Số: 65/2024/TT-BCA\nHà Nội, ngày 12 tháng 11 năm 2024",
+      "left_context": "Độc lập - Tự do - Hạnh phúc\n",
+      "right_context": "\nTHÔNG TƯ",
+      "confidence": 0.9,
+      "reason": "Lỗi gộp cột số/ký hiệu văn bản và địa danh/ngày tháng trên cùng một dòng",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "CỔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ\n",
+      "suggestion": "",
+      "left_context": "giao thông đường bộ để được phục hồi điểm giấy phép lái xe\n",
+      "right_context": "Căn cứ Luật Trật tự, an toàn giao thông đường bộ",
+      "confidence": 0.9,
+      "reason": "Dòng chữ watermark/footer bị nhận diện lẫn vào nội dung văn bản",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "# Chương I QUY ĐỊNH CHUNG",
+      "suggestion": "# Chương I\nQUY ĐỊNH CHUNG",
+      "left_context": "phục hồi điểm giấy phép lái xe.\n",
+      "right_context": "\n## Điều 1. Phạm vi điều chỉnh",
+      "confidence": 0.8,
+      "reason": "Tên chương bị gộp vào cùng dòng với số thứ tự chương (không nhất quán với Chương II)",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7441,
+    "completion_tokens": 569,
+    "total_tokens": 8010,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4564
+    }
+  },
+  "cache_key": "42e4f686457f2ea7feddc95ea1152bb4540af6fe3530d4397dbe4c584d01eb0e",
+  "cache_hit": false
+}

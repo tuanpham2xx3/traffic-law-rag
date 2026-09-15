@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-DUONGBO-2024",
+  "page": 6,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "khoản 4\nĐiều này.",
+      "suggestion": "khoản 4 Điều này.",
+      "left_context": "tại điểm c ",
+      "right_context": "\n4. Ủy ban",
+      "confidence": 0.9,
+      "reason": "Dấu xuống dòng ngắt giữa cụm từ chỉ dẫn điều khoản.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "## Điều 9.",
+      "suggestion": "Điều 9.",
+      "left_context": "Điều này.\n",
+      "right_context": " Phân loại",
+      "confidence": 0.9,
+      "reason": "Ký tự định dạng markdown '##' thừa trước số hiệu Điều.",
+      "source_support": "none"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5166,
+    "completion_tokens": 273,
+    "total_tokens": 5439,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2209
+    }
+  },
+  "cache_key": "d85ab27826ac8e584e0ef5b7fd228815e2d2aa534a448fc24aaa514af633e84d",
+  "cache_hit": false
+}

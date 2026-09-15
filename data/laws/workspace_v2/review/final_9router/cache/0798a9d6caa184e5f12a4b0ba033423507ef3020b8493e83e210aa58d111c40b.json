@@ -1,0 +1,83 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 57,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "vỉa hè phố",
+      "suggestion": "hè phố",
+      "left_context": "tạm thời lòng đường, ",
+      "right_context": " vào mục đích khác",
+      "confidence": 0.8,
+      "reason": "Cụm từ 'vỉa hè phố' bị ghép/sai từ, thường là 'vỉa hè' hoặc 'hè phố'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "..(3)",
+      "suggestion": "... (3)",
+      "left_context": "] (2) ",
+      "right_context": ", ngày",
+      "confidence": 0.9,
+      "reason": "Thiếu dấu chấm trong dấu ba chấm.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "**ngày 27 tháng 6 năm 2024**",
+      "suggestion": "ngày 27 tháng 6 năm 2024",
+      "left_context": "giao thông đường bộ ",
+      "right_context": "",
+      "confidence": 0.99,
+      "reason": "Ký tự '*' thừa do lỗi trích xuất",
+      "source_support": "none"
+    },
+    {
+      "type": "garbage_token",
+      "original": "**ngày 27 tháng 6 năm 2024**",
+      "suggestion": "ngày 27 tháng 6 năm 2024",
+      "left_context": "Luật Đường bộ ",
+      "right_context": "",
+      "confidence": 0.99,
+      "reason": "Ký tự '*' thừa do lỗi trích xuất",
+      "source_support": "none"
+    },
+    {
+      "type": "garbage_token",
+      "original": "**ngày 26 tháng 12 năm 2024**",
+      "suggestion": "ngày 26 tháng 12 năm 2024",
+      "left_context": "165/2024/NĐ-CP ",
+      "right_context": " của",
+      "confidence": 0.99,
+      "reason": "Ký tự '*' thừa do lỗi trích xuất",
+      "source_support": "none"
+    },
+    {
+      "type": "garbage_token",
+      "original": "tạm thời sử dụng\ntạm thời",
+      "suggestion": "sử dụng\ntạm thời",
+      "left_context": "cấp phép ",
+      "right_context": " lòng đường",
+      "confidence": 0.8,
+      "reason": "Lặp từ 'tạm thời'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7812,
+    "completion_tokens": 597,
+    "total_tokens": 8409,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4631
+    }
+  },
+  "cache_key": "0798a9d6caa184e5f12a4b0ba033423507ef3020b8493e83e210aa58d111c40b",
+  "cache_hit": false
+}

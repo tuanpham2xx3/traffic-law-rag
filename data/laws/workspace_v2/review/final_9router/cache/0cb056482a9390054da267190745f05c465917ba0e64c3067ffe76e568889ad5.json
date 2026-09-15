@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 29,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "BỘ TRƯỞNG Đại tướng Lương Tam Quang",
+      "suggestion": "BỘ TRƯỞNG\nĐại tướng Lương Tam Quang",
+      "left_context": "hướng dẫn./.\n",
+      "right_context": "",
+      "confidence": 0.9,
+      "reason": "Thiếu ngắt dòng giữa chức danh và tên người ký (thường có khoảng trống để ký và đóng dấu).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4024,
+    "completion_tokens": 153,
+    "total_tokens": 4177,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1414
+    }
+  },
+  "cache_key": "0cb056482a9390054da267190745f05c465917ba0e64c3067ffe76e568889ad5",
+  "cache_hit": false
+}

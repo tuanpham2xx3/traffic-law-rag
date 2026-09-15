@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 36,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "thời⁄#2",
+      "suggestion": "thời.",
+      "left_context": "có hướng dẫn kịp ",
+      "right_context": "\nNơi nhận:",
+      "confidence": 0.9,
+      "reason": "Ký tự rác ở cuối câu, thay thế bằng dấu chấm kết thúc câu.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4205,
+    "completion_tokens": 162,
+    "total_tokens": 4367,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1537
+    }
+  },
+  "cache_key": "f1a87a5fe2200d1162f6b1944efccc73ea9156bcc6240ad7a132301446aae6a3",
+  "cache_hit": false
+}

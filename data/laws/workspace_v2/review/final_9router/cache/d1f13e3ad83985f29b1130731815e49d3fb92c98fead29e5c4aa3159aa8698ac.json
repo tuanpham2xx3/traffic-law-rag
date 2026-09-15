@@ -1,0 +1,123 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 47,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "Địa chỉ:[Cần điền thông tin]Điện thoại:[Cần điền thông tin]--",
+      "suggestion": "Địa chỉ:[Cần điền thông tin] Điện thoại:[Cần điền thông tin]",
+      "left_context": "Tên chủ xe:[Cần điền thông tin]\n",
+      "right_context": "\nMã định danh:(2)[Cần điền thông tin]",
+      "confidence": 0.95,
+      "reason": "Thiếu khoảng trắng giữa các trường và dư ký tự '--'",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Mã định danh:(2)[Cần điền thông tin]",
+      "suggestion": "Mã định danh: (2) [Cần điền thông tin]",
+      "left_context": "Điện thoại:[Cần điền thông tin]--\n",
+      "right_context": " Loại giấy tờ: [Cần điền thông tin]",
+      "confidence": 0.9,
+      "reason": "Thiếu khoảng trắng",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Loại giấy tờ: [Cần điền thông tin]Cơ quan cấp [Cần điền thông tin]ngày cấp",
+      "suggestion": "Loại giấy tờ: [Cần điền thông tin] Cơ quan cấp [Cần điền thông tin] ngày cấp",
+      "left_context": "Mã định danh:(2)[Cần điền thông tin] ",
+      "right_context": " [Cần điền thông tin]/[Cần điền thông tin]/ [Cần điền thông tin]",
+      "confidence": 0.95,
+      "reason": "Thiếu khoảng trắng trước từ 'Cơ quan' và 'ngày cấp'",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "ngày cấp [Cần điền thông tin]/ [Cần điền thông tin] /..",
+      "suggestion": "ngày cấp [Cần điền thông tin]/[Cần điền thông tin]/...",
+      "left_context": "Cơ quan cấp:[Cần điền thông tin] ",
+      "right_context": "\nĐặc điểm xe như sau",
+      "confidence": 0.9,
+      "reason": "Lỗi nhận dạng ký tự dấu ba chấm và dư khoảng trắng",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Nhãn hiệu [Cần điền thông tin]Số loại",
+      "suggestion": "Nhãn hiệu [Cần điền thông tin] Số loại",
+      "left_context": "Đặc điểm xe như sau\n",
+      "right_context": " [Cần điền thông tin]\nLoại xe:",
+      "confidence": 0.95,
+      "reason": "Thiếu khoảng trắng trước từ 'Số loại'",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Loại xe: [Cần điền thông tin]Dung tích",
+      "suggestion": "Loại xe: [Cần điền thông tin] Dung tích",
+      "left_context": "Số loại [Cần điền thông tin]\n",
+      "right_context": " [Cần điền thông tin]\nSố máy(4):",
+      "confidence": 0.95,
+      "reason": "Thiếu khoảng trắng trước từ 'Dung tích'",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Số máy(4):",
+      "suggestion": "Số máy (4):",
+      "left_context": "[Cần điền thông tin]\n",
+      "right_context": " [Cần điền thông tin]\nSố khung",
+      "confidence": 0.9,
+      "reason": "Thiếu khoảng trắng",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "Số chỗ ngồi [Cần điền thông tin]- ; đứng:[Cần điền thông tin]",
+      "suggestion": "Số chỗ ngồi [Cần điền thông tin]; đứng:[Cần điền thông tin]",
+      "left_context": "Trọng tải:[Cần điền thông tin] kg ",
+      "right_context": " ; nằm:[Cần điền thông tin] ; Năm sản xuất:[Cần điền thông tin]",
+      "confidence": 0.9,
+      "reason": "Ký tự lạ '- ' thừa",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Khối lượng bản thân: [Cần điền thông tin]kg;",
+      "suggestion": "Khối lượng bản thân: [Cần điền thông tin] kg;",
+      "left_context": "Năm sản xuất:[Cần điền thông tin]\n",
+      "right_context": " Khối lượng toàn bộ: [Cần điền thông tin] kg;",
+      "confidence": 0.95,
+      "reason": "Thiếu khoảng trắng trước đơn vị 'kg'",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "Mã chứng từ LPTB:[Cần điền thông tin]--",
+      "suggestion": "Mã chứng từ LPTB:[Cần điền thông tin]",
+      "left_context": "Nguồn gốc (5) [Cần điền thông tin] ",
+      "right_context": "\nLý do: (6) [Cần điền thông tin]",
+      "confidence": 0.95,
+      "reason": "Dư ký tự '--'",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6712,
+    "completion_tokens": 1274,
+    "total_tokens": 7986,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3649
+    }
+  },
+  "cache_key": "d1f13e3ad83985f29b1130731815e49d3fb92c98fead29e5c4aa3159aa8698ac",
+  "cache_hit": false
+}

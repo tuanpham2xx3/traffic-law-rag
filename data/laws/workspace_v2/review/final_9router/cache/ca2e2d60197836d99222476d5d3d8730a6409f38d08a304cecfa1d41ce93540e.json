@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 76,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "Ð",
+      "suggestion": "Đ",
+      "left_context": "b) ",
+      "right_context": "u, bám vào thành xe;",
+      "confidence": 0.99,
+      "reason": "Sử dụng ký tự Eth (U+00D0) thay cho chữ Đ (U+0110) trong tiếng Việt.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4843,
+    "completion_tokens": 169,
+    "total_tokens": 5012,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1859
+    }
+  },
+  "cache_key": "ca2e2d60197836d99222476d5d3d8730a6409f38d08a304cecfa1d41ce93540e",
+  "cache_hit": false
+}

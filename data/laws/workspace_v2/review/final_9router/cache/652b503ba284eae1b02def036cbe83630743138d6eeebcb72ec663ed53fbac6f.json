@@ -1,0 +1,93 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 60,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "TÊN CƠ QUAN, TỔ CHỨC (1) CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "suggestion": "TÊN CƠ QUAN, TỔ CHỨC (1)\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "left_context": "chức giao thông đường cao tốc\n",
+      "right_context": "\nĐộc lập - Tự do - Hạnh phúc",
+      "confidence": 0.9,
+      "reason": "Lỗi gộp cột tiêu đề (Quốc hiệu và Tên cơ quan ban hành bị dính liền trên 1 dòng).",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "TỜ TRÌNH Về việc đề nghị",
+      "suggestion": "TỜ TRÌNH\nVề việc đề nghị",
+      "left_context": "năm [Cần điền thông tin]\n",
+      "right_context": " [Cần điền thông tin] (4)",
+      "confidence": 0.9,
+      "reason": "Lỗi gộp dòng, tiêu đề văn bản và trích yếu thường nằm ở 2 dòng riêng biệt.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "an\nninh",
+      "suggestion": "an ninh",
+      "left_context": "liên quan đến ",
+      "right_context": ", trật tự có",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai giữa cụm từ 'an ninh'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "của\nChính",
+      "suggestion": "của Chính",
+      "left_context": "12 năm 2024 ",
+      "right_context": " phủ quy định",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai giữa câu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "số\nđiều",
+      "suggestion": "số điều",
+      "left_context": "thi hành một ",
+      "right_context": " của Luật",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai giữa cụm từ 'một số điều'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "thông\nđường",
+      "suggestion": "thông đường",
+      "left_context": "chức giao ",
+      "right_context": " cao tốc",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai giữa câu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "ghi\nlý",
+      "suggestion": "ghi lý",
+      "left_context": "Sau đó ",
+      "right_context": " do trình",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai giữa câu.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8667,
+    "completion_tokens": 725,
+    "total_tokens": 9392,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5506
+    }
+  },
+  "cache_key": "652b503ba284eae1b02def036cbe83630743138d6eeebcb72ec663ed53fbac6f",
+  "cache_hit": false
+}

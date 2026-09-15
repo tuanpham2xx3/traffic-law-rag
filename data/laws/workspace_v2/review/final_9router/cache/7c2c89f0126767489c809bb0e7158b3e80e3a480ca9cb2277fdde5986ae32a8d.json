@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 21,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "về\nmột",
+      "suggestion": "về một",
+      "left_context": "dùng chân điều khiển xe; ngồi ",
+      "right_context": " bên điều khiển xe; nằm trên",
+      "confidence": 0.99,
+      "reason": "Dòng bị ngắt giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "9;\nkhoản",
+      "suggestion": "9; khoản",
+      "left_context": "điểm đ, điểm e, điểm g khoản ",
+      "right_context": " 11 Điều này bị tước quyền",
+      "confidence": 0.99,
+      "reason": "Dòng bị ngắt giữa câu",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5599,
+    "completion_tokens": 213,
+    "total_tokens": 5812,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2500
+    }
+  },
+  "cache_key": "7c2c89f0126767489c809bb0e7158b3e80e3a480ca9cb2277fdde5986ae32a8d",
+  "cache_hit": false
+}

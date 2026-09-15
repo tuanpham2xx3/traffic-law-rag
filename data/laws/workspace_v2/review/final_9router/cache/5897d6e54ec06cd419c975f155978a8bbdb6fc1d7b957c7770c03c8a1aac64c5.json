@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 50,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "cá nhân,số CMT",
+      "suggestion": "cá nhân, số CMT",
+      "left_context": "số CMND, số định danh ",
+      "right_context": " ngoại giao, số CMT công",
+      "confidence": 0.99,
+      "reason": "Thiếu khoảng trắng sau dấu phẩy",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "tổ chức:Ghi mã",
+      "suggestion": "tổ chức: Ghi mã",
+      "left_context": "đối tượng đăng ký xe, đối với ",
+      "right_context": " định danh điện tử của",
+      "confidence": 0.99,
+      "reason": "Thiếu khoảng trắng sau dấu hai chấm",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "mojibake",
+      "original": "thủ tục () Ghi lý do các trường hợp tu hội:",
+      "suggestion": "thủ tục (3) Ghi lý do các trường hợp thu hồi:",
+      "left_context": "kể cả trường hợp người được ủy quyền làm ",
+      "right_context": " trường hợp chuyển quyền sở",
+      "confidence": 0.95,
+      "reason": "Lỗi nhận dạng ký tự: thiếu số 3 trong ngoặc đơn, từ 'thu hồi' bị nhận diện nhầm thành 'tu hội'",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6553,
+    "completion_tokens": 354,
+    "total_tokens": 6907,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3143
+    }
+  },
+  "cache_key": "5897d6e54ec06cd419c975f155978a8bbdb6fc1d7b957c7770c03c8a1aac64c5",
+  "cache_hit": false
+}

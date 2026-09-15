@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 67,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] 4. Hành vi vi phạm hành chính",
+      "suggestion": "[Cần điền thông tin]\n4. Hành vi vi phạm hành chính",
+      "left_context": "3. Nguyên nhân của vụ tai nạn giao thông\n",
+      "right_context": " và hình thức xử phạt đối với",
+      "confidence": 0.9,
+      "reason": "Mất dấu xuống dòng trước mục 4",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] Nơi nhận",
+      "suggestion": "[Cần điền thông tin]\nNơi nhận",
+      "left_context": "trong vụ tai nạn giao thông đường sắt (4)\n",
+      "right_context": "\n- Thủ trưởng đơn vị",
+      "confidence": 0.9,
+      "reason": "Mất dấu xuống dòng trước phần Nơi nhận",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4335,
+    "completion_tokens": 319,
+    "total_tokens": 4654,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1770
+    }
+  },
+  "cache_key": "d53ac2963a0d8d1c988ef45cf28325d9351e66c92dea624151849a2a0bdbf399",
+  "cache_hit": false
+}

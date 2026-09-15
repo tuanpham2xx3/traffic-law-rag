@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-TTATGTDB-2024-P1",
+  "page": 10,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "trách nhiệm;\nkhi",
+      "suggestion": "trách nhiệm; khi",
+      "left_context": "để trốn tránh ",
+      "right_context": " có điều kiện",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng thừa giữa đoạn văn do lỗi wrap text.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "đường bộ;\nxâm phạm",
+      "suggestion": "đường bộ; xâm phạm",
+      "left_context": "giao thông ",
+      "right_context": " tính mạng,",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng thừa giữa đoạn văn do lỗi wrap text.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "bộ và\ncác",
+      "suggestion": "bộ và các",
+      "left_context": "chấp hành báo hiệu đường ",
+      "right_context": " quy tắc giao thông",
+      "confidence": 0.99,
+      "reason": "Ngắt dòng thừa giữa câu do lỗi wrap text.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6495,
+    "completion_tokens": 298,
+    "total_tokens": 6793,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3571
+    }
+  },
+  "cache_key": "0e49f90d97b460239f6f80ad9c4225603a39e5d0fb08bd0e458f2b062324ba43",
+  "cache_hit": false
+}

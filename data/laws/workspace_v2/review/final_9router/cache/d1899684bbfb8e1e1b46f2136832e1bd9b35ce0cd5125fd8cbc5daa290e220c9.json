@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 6,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "thừa kể",
+      "suggestion": "thừa kế",
+      "left_context": "tặng cho, để ",
+      "right_context": " xe (sau đây",
+      "confidence": 0.99,
+      "reason": "The correct legal term for inheritance is 'thừa kế'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "cổng dịch vụ cổng",
+      "suggestion": "cổng dịch vụ công",
+      "left_context": "khai báo trên ",
+      "right_context": " hoặc kê khai",
+      "confidence": 0.99,
+      "reason": "The correct term is 'cổng dịch vụ công' (public service portal).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4764,
+    "completion_tokens": 268,
+    "total_tokens": 5032,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1703
+    }
+  },
+  "cache_key": "d1899684bbfb8e1e1b46f2136832e1bd9b35ce0cd5125fd8cbc5daa290e220c9",
+  "cache_hit": false
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 29,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "mojibake",
+      "original": "ban theo",
+      "suggestion": "kèm theo",
+      "left_context": "và Mẫu số 05 Phụ lục III ",
+      "right_context": " Nghị định này;",
+      "confidence": 0.6,
+      "reason": "Có thể là lỗi nhận dạng OCR từ chữ 'kèm theo' hoặc sót chữ trong cụm 'ban hành kèm theo', vì các đoạn khác đều dùng 'kèm theo'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6138,
+    "completion_tokens": 153,
+    "total_tokens": 6291,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2985
+    }
+  },
+  "cache_key": "b33e194384686f4a73cd955d6acb139cad547c448ac4ad280e007b2dde52ef27",
+  "cache_hit": false
+}

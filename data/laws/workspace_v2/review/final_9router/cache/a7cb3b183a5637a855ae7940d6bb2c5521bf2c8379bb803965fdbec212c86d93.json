@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-TTATGTDB-2024-P2",
+  "page": 22,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## ",
+      "suggestion": "",
+      "left_context": "tại địa phương.\n",
+      "right_context": "Điều 48.",
+      "confidence": 0.99,
+      "reason": "Dấu markdown thừa không có trong văn bản pháp luật gốc.",
+      "source_support": "none"
+    },
+    {
+      "type": "strange_character",
+      "original": "để",
+      "suggestion": "dễ",
+      "left_context": "giao thông đường bộ ",
+      "right_context": " nhận biết.",
+      "confidence": 0.85,
+      "reason": "Có thể lỗi nhận dạng chữ 'dễ' thành 'để', cụm từ chuẩn thường là 'dễ nhận biết'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6119,
+    "completion_tokens": 211,
+    "total_tokens": 6330,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3265
+    }
+  },
+  "cache_key": "a7cb3b183a5637a855ae7940d6bb2c5521bf2c8379bb803965fdbec212c86d93",
+  "cache_hit": false
+}

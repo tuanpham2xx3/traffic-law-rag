@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 34,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "number_or_unit",
+      "original": "ngày 29 ngày 6 tháng 2024",
+      "suggestion": "ngày 29 tháng 6 năm 2024",
+      "left_context": "Thông tư số 28/2024/TT-BCA ",
+      "right_context": " sửa đổi, bổ sung",
+      "confidence": 0.99,
+      "reason": "Lỗi định dạng ngày tháng (sai từ 'ngày' và 'tháng' thay vì 'tháng' và 'năm')",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6193,
+    "completion_tokens": 171,
+    "total_tokens": 6364,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3028
+    }
+  },
+  "cache_key": "8fac507da3afb69bc88f0cf59a450fb1fe1f15fcf4aba6c5a906fc3c96967a09",
+  "cache_hit": false
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 5,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "và\nthông báo",
+      "suggestion": "và thông báo",
+      "left_context": "có dấu hiệu tội phạm) ",
+      "right_context": " cho cá nhân, tổ chức",
+      "confidence": 0.95,
+      "reason": "Dấu xuống dòng ngắt giữa câu không hợp lý.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "## Điều 4",
+      "suggestion": "Điều 4",
+      "left_context": "chức vi phạm biết.\n",
+      "right_context": ". Thời hiệu xử phạt",
+      "confidence": 0.98,
+      "reason": "Ký tự '##' thừa, thường là lỗi sinh định dạng markdown của phần mềm OCR.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6218,
+    "completion_tokens": 216,
+    "total_tokens": 6434,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3173
+    }
+  },
+  "cache_key": "376ec8bfa341533f6633109db71e2413fab4eb1e4e99345bdec0e247a89102db",
+  "cache_hit": false
+}

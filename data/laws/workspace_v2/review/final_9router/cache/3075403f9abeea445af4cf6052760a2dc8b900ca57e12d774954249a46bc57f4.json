@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 34,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "uncertain",
+  "issues": [
+    {
+      "type": "number_or_unit",
+      "original": "29060-012345",
+      "suggestion": "2906D-12345",
+      "left_context": "Ví dụ: 2904V-12345; ",
+      "right_context": "\n(2) Loại xe máy chuyên dùng:",
+      "confidence": 0.4,
+      "reason": "Mã trung tâm thường có chữ ở cuối (ví dụ 2906D). Hơn nữa, quy định ở Phần 3 là '05 ký tự bằng số', nhưng 012345 lại có 6 chữ số.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "ê tơ két",
+      "suggestion": "ê-ti-két",
+      "left_context": "chỉ có số VIN gắn trên tem hoặc ",
+      "right_context": " của xe thì chụp ảnh số",
+      "confidence": 0.7,
+      "reason": "Từ đúng theo ngữ cảnh thường là 'ê-ti-két' (étiquette/nhãn mác), có thể OCR nhận diện sai chữ 'i' thành 'ơ' và sót dấu gạch nối.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6663,
+    "completion_tokens": 324,
+    "total_tokens": 6987,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3589
+    }
+  },
+  "cache_key": "3075403f9abeea445af4cf6052760a2dc8b900ca57e12d774954249a46bc57f4",
+  "cache_hit": false
+}

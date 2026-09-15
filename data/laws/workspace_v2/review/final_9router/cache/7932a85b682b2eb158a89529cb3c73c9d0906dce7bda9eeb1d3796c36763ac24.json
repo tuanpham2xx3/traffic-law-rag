@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 29,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "****ngày 01 tháng 4 năm 2014****",
+      "suggestion": "ngày 01 tháng 4 năm 2014",
+      "left_context": "về đến cảng Việt Nam trước ",
+      "right_context": " thì được đăng ký sang tên",
+      "confidence": 0.99,
+      "reason": "Có ký tự lạ (dấu sao) thừa bao quanh cụm từ ngày tháng.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4972,
+    "completion_tokens": 157,
+    "total_tokens": 5129,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1866
+    }
+  },
+  "cache_key": "7932a85b682b2eb158a89529cb3c73c9d0906dce7bda9eeb1d3796c36763ac24",
+  "cache_hit": false
+}

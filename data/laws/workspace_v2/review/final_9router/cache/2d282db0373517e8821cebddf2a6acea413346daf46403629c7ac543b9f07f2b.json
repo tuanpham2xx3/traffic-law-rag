@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 49,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "SƠ ĐỒ HIỆN TRƯỜNG VỤ TAI",
+      "suggestion": "SƠ ĐỒ HIỆN TRƯỜNG VỤ TAI NẠN GIAO THÔNG (3)",
+      "left_context": "(2) [Cần điền thông tin]\n",
+      "right_context": "\nHồi [Cần điền thông tin] giờ",
+      "confidence": 0.8,
+      "reason": "Văn bản bị mất phần sau của tiêu đề, dựa vào ngữ cảnh và chú thích (3) ở cuối trang, tiêu đề đầy đủ có thể là 'SƠ ĐỒ HIỆN TRƯỜNG VỤ TAI NẠN GIAO THÔNG (3)'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "number_or_unit",
+      "original": "1 cm x 1cm",
+      "suggestion": "1 cm x 1 cm",
+      "left_context": "được quy định ",
+      "right_context": ".",
+      "confidence": 0.9,
+      "reason": "Đơn vị đo lường cần có khoảng trắng với chữ số (1cm -> 1 cm).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5064,
+    "completion_tokens": 370,
+    "total_tokens": 5434,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2428
+    }
+  },
+  "cache_key": "2d282db0373517e8821cebddf2a6acea413346daf46403629c7ac543b9f07f2b",
+  "cache_hit": false
+}

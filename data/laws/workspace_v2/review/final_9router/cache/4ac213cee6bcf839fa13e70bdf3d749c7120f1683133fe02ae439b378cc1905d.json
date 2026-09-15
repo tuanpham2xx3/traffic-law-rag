@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 31,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "mojibake",
+      "original": "29050",
+      "suggestion": "2905D",
+      "left_context": "Ví dụ: 2903V-123456; ",
+      "right_context": "-012345",
+      "confidence": 0.95,
+      "reason": "Mã trung tâm đăng kiểm thường có hậu tố là chữ cái V, S, hoặc D (ví dụ 2905D). Chữ D có thể bị nhận dạng nhầm thành số 0.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "mojibake",
+      "original": "mõ nhíp",
+      "suggestion": "mỏ nhíp",
+      "left_context": "khung xe bên phải - phía trước ",
+      "right_context": "\ntrước.",
+      "confidence": 0.99,
+      "reason": "Thuật ngữ kỹ thuật ô tô đúng là 'mỏ nhíp' (khung/giá đỡ nhíp), lỗi dấu ngã thay vì dấu hỏi.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "mojibake",
+      "original": "ê tơ két",
+      "suggestion": "ê ti két",
+      "left_context": "VIN gắn trên tem hoặc ",
+      "right_context": " của xe thì chụp ảnh",
+      "confidence": 0.8,
+      "reason": "Từ mượn tiếng Pháp 'étiquette' (nhãn) thường được phiên âm là 'ê ti két' hoặc 'ê-ti-két'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5777,
+    "completion_tokens": 385,
+    "total_tokens": 6162,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2865
+    }
+  },
+  "cache_key": "4ac213cee6bcf839fa13e70bdf3d749c7120f1683133fe02ae439b378cc1905d",
+  "cache_hit": false
+}

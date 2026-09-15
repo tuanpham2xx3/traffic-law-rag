@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 45,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "tại (3) [Cần điền thông tin] I. THÀNH PHẦN THAM GIA",
+      "suggestion": "tại (3) [Cần điền thông tin]\nI. THÀNH PHẦN THAM GIA",
+      "left_context": "năm [Cần điền thông tin] ",
+      "right_context": "\n1. Chúng tôi gồm",
+      "confidence": 0.95,
+      "reason": "Lỗi gộp dòng, mục I. THÀNH PHẦN THAM GIA cần nằm ở dòng mới",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4626,
+    "completion_tokens": 189,
+    "total_tokens": 4815,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1475
+    }
+  },
+  "cache_key": "02c8995ba96978cb0d9126577a0448d560f0220227085954fadee96464ed5a64",
+  "cache_hit": false
+}

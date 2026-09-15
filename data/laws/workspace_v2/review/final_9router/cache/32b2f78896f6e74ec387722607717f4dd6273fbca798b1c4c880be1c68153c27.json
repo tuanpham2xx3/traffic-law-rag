@@ -1,0 +1,83 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 39,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "...",
+      "left_context": "Ngày ",
+      "right_context": " tháng … năm 20",
+      "confidence": 0.99,
+      "reason": "Dấu tích của trường điền dữ liệu (form field artifact) trong PDF, thường là các dấu chấm trong bản gốc.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "...",
+      "left_context": "tháng … năm 20 ",
+      "right_context": "\nSố phiếu(1):",
+      "confidence": 0.99,
+      "reason": "Dấu tích của trường điền dữ liệu (form field artifact) trong PDF, thường là các dấu chấm trong bản gốc.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "...",
+      "left_context": "Số phiếu(1): … ",
+      "right_context": "\nBiển số đăng ký:",
+      "confidence": 0.99,
+      "reason": "Dấu tích của trường điền dữ liệu (form field artifact) trong PDF, thường là các dấu chấm trong bản gốc.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "...",
+      "left_context": "Biển số đăng ký: ",
+      "right_context": "\nPHIẾU KIỂM SOÁT",
+      "confidence": 0.99,
+      "reason": "Dấu tích của trường điền dữ liệu (form field artifact) trong PDF, thường là các dấu chấm trong bản gốc.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "...",
+      "left_context": "Chủ xe ",
+      "right_context": " . Số điện thoại",
+      "confidence": 0.99,
+      "reason": "Dấu tích của trường điền dữ liệu (form field artifact) trong PDF, thường là các dấu chấm trong bản gốc.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "...",
+      "left_context": "Số điện thoại ",
+      "right_context": " .\nDanh mục",
+      "confidence": 0.99,
+      "reason": "Dấu tích của trường điền dữ liệu (form field artifact) trong PDF, thường là các dấu chấm trong bản gốc.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6516,
+    "completion_tokens": 629,
+    "total_tokens": 7145,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3556
+    }
+  },
+  "cache_key": "32b2f78896f6e74ec387722607717f4dd6273fbca798b1c4c880be1c68153c27",
+  "cache_hit": false
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-238-2026",
+  "page": 5,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "Điều này;\nvận chuyển",
+      "suggestion": "Điều này; vận chuyển",
+      "left_context": "tại khoản 10 ",
+      "right_context": " hàng rời, vật liệu",
+      "confidence": 0.85,
+      "reason": "Ngắt dòng sai quy định giữa câu trong cùng một điểm.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "## ",
+      "suggestion": "",
+      "left_context": "thu tiền.\".\n\n",
+      "right_context": "Điều 9. Sửa đổi,",
+      "confidence": 0.99,
+      "reason": "Ký tự markdown ## là rác do quá trình OCR hoặc chuyển đổi sinh ra, không tồn tại trong bản gốc.",
+      "source_support": "none"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6600,
+    "completion_tokens": 219,
+    "total_tokens": 6819,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3638
+    }
+  },
+  "cache_key": "d78e983e2be6107beb1b8a3ba5e7cdd0eb3849183e0bf9d83ba3c7d4f354abe0",
+  "cache_hit": false
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 43,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "xây dựng, lắp đặt công trình hạ tầng\nxây dựng, lắp đặt công trình hạ tầng kỹ thuật",
+      "suggestion": "xây dựng, lắp đặt công trình hạ tầng\nkỹ thuật",
+      "left_context": "tuyên truyền chính trị; ",
+      "right_context": " sử dụng chung",
+      "confidence": 0.9,
+      "reason": "Lỗi lặp dòng và cụm từ khi nhận diện văn bản.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "TÊN CƠ QUAN, TỔ CHỨC CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc",
+      "suggestion": "TÊN CƠ QUAN, TỔ CHỨC\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc",
+      "left_context": "hạ tầng đường bộ\n",
+      "right_context": "\nSố: [Cần",
+      "confidence": 0.8,
+      "reason": "Lỗi gộp văn bản ở 2 cột tiêu đề vào cùng một dòng.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5945,
+    "completion_tokens": 328,
+    "total_tokens": 6273,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2942
+    }
+  },
+  "cache_key": "7884a738fd733e11ff24cffb91b554ad1f69129b78e84f8fc3939364e764978a",
+  "cache_hit": false
+}

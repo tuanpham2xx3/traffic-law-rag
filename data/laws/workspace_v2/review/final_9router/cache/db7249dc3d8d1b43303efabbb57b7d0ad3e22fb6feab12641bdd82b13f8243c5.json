@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 27,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "khoản 1\nĐiều 32",
+      "suggestion": "khoản 1 Điều 32",
+      "left_context": "quy định tại ",
+      "right_context": " Luật Đường bộ;",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng không cần thiết giữa khoản và điều",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "giao thông;\nchiều rộng",
+      "suggestion": "giao thông; chiều rộng",
+      "left_context": "để bảo đảm ",
+      "right_context": " mặt đường,",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai quy cách trong nội dung của cùng một điểm",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "đang khai thác sử dụng",
+      "suggestion": "đang khai thác:",
+      "left_context": "đường bộ ",
+      "right_context": "\na) Thực hiện",
+      "confidence": 0.85,
+      "reason": "Có thể do OCR nhận dạng sai dấu hai chấm thành chữ 'sử dụng', câu dẫn cần kết thúc bằng dấu hai chấm",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "của\nLuật Đường bộ",
+      "suggestion": "của Luật Đường bộ",
+      "left_context": "theo quy định ",
+      "right_context": ", quy định của",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng không cần thiết giữa các từ",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7954,
+    "completion_tokens": 399,
+    "total_tokens": 8353,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4939
+    }
+  },
+  "cache_key": "db7249dc3d8d1b43303efabbb57b7d0ad3e22fb6feab12641bdd82b13f8243c5",
+  "cache_hit": false
+}

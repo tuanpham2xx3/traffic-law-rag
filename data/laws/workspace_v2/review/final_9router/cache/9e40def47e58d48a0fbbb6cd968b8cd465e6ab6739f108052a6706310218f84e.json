@@ -1,0 +1,73 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 38,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "và\nkiến nghị",
+      "suggestion": "và kiến nghị",
+      "left_context": "tại Điều 27 của Nghị định này ",
+      "right_context": " đóng các điểm đấu nối",
+      "confidence": 0.9,
+      "reason": "Xuống dòng ngắt giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "công\nviệc",
+      "suggestion": "công việc",
+      "left_context": "chi phí thực hiện các ",
+      "right_context": " sau:",
+      "confidence": 0.9,
+      "reason": "Xuống dòng ngắt giữa từ ghép 'công việc'",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Điều 8\nLuật",
+      "suggestion": "Điều 8 Luật",
+      "left_context": "quy định tại khoản 3 ",
+      "right_context": " Đường bộ;",
+      "confidence": 0.9,
+      "reason": "Xuống dòng ngắt giữa cụm từ tham chiếu văn bản",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "Luật\nĐường bộ",
+      "suggestion": "Luật Đường bộ",
+      "left_context": "quy định tại khoản 4 Điều 8 ",
+      "right_context": " và quốc lộ",
+      "confidence": 0.9,
+      "reason": "Xuống dòng ngắt tên văn bản 'Luật Đường bộ'",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "khoản 1\nĐiều 6",
+      "suggestion": "khoản 1 Điều 6",
+      "left_context": "khoản 1 Điều 5 và ",
+      "right_context": " của Nghị định này",
+      "confidence": 0.9,
+      "reason": "Xuống dòng ngắt giữa cụm tham chiếu điều khoản",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6096,
+    "completion_tokens": 478,
+    "total_tokens": 6574,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3190
+    }
+  },
+  "cache_key": "9e40def47e58d48a0fbbb6cd968b8cd465e6ab6739f108052a6706310218f84e",
+  "cache_hit": false
+}

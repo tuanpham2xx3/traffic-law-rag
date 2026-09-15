@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 75,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "Nơi nhận: TM. CHÍNH PHỦ\nKT. THỦ TƯỚNG\nPHÓ THỦ TƯỚNG\nTrần Hồng Hà\n- Ban Bí thư Trung ương Đảng;",
+      "suggestion": "",
+      "left_context": "Nghị định này.\n",
+      "right_context": "\n- Thủ tướng, các Phó Thủ tướng Chính phủ;",
+      "confidence": 0.9,
+      "reason": "Lỗi trộn lẫn thứ tự đọc giữa cột 'Nơi nhận' (bên trái) và cụm chữ ký (bên phải).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5699,
+    "completion_tokens": 220,
+    "total_tokens": 5919,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3013
+    }
+  },
+  "cache_key": "532b64ce6c57ba5eec0c2c2865731533aecdd68c05525ac7d726e608ad4212e2",
+  "cache_hit": false
+}

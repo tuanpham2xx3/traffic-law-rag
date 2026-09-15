@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 20,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "người\ncó",
+      "suggestion": "người có",
+      "left_context": "Đối với trường hợp này, ",
+      "right_context": " thẩm quyền phê duyệt",
+      "confidence": 0.95,
+      "reason": "Xuống dòng sai quy định giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "này. \".",
+      "suggestion": "này.\".",
+      "left_context": "2 Điều 27 của Nghị định ",
+      "right_context": "\n2. Sửa đổi, bổ sung",
+      "confidence": 0.9,
+      "reason": "Khoảng trắng thừa giữa dấu chấm và dấu ngoặc kép",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "Thành\nphần",
+      "suggestion": "Thành phần",
+      "left_context": "quy định tại khoản 5 Điều này. ",
+      "right_context": " hồ sơ bao gồm:",
+      "confidence": 0.95,
+      "reason": "Xuống dòng làm tách rời cụm từ Thành phần",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6274,
+    "completion_tokens": 306,
+    "total_tokens": 6580,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3282
+    }
+  },
+  "cache_key": "714936b97094ab2d556351dd55d26b29c1cf1c3c0194a7e4f9bf3c6e1fcb10b2",
+  "cache_hit": false
+}

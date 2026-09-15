@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 50,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "mojibake",
+      "original": "vận chuyền",
+      "suggestion": "vận chuyển",
+      "left_context": "xe ô tô ",
+      "right_context": " hàng hóa",
+      "confidence": 0.99,
+      "reason": "Lỗi OCR dấu hỏi/ngã/huyền (chuyền -> chuyển)",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "mojibake",
+      "original": "chiều đài",
+      "suggestion": "chiều dài",
+      "left_context": "1,1 lần ",
+      "right_context": " toàn bộ",
+      "confidence": 0.99,
+      "reason": "Lỗi OCR nhận diện sai ký tự 'd' thành 'đ'",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5496,
+    "completion_tokens": 204,
+    "total_tokens": 5700,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2460
+    }
+  },
+  "cache_key": "dca147a2bcec76068d280f2ddd874ffc6bed7db617f1292682deda61d752578b",
+  "cache_hit": false
+}

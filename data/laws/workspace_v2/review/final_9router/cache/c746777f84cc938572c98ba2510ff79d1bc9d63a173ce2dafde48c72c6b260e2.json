@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 57,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "chuyển chở",
+      "suggestion": "chuyên chở",
+      "left_context": "(khối lượng hàng ",
+      "right_context": ") cho phép tham gia",
+      "confidence": 0.95,
+      "reason": "Thuật ngữ chuẩn là 'khối lượng hàng chuyên chở', OCR nhận diện nhầm dấu hỏi.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "legal_marker",
+      "original": "d) Sử dụng xe ô tô kinh doanh",
+      "suggestion": "đ) Sử dụng xe ô tô kinh doanh",
+      "left_context": "hàng hoá nguy hiểm;\n",
+      "right_context": " vận tải hành khách không",
+      "confidence": 0.99,
+      "reason": "Có hai điểm d) liên tiếp trong khoản 4, điểm thứ hai theo bảng chữ cái tiếng Việt phải là đ). OCR thường nhận diện nhầm 'đ' thành 'd'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "legal_marker",
+      "original": "d) Không cấp lệnh vận chuyển",
+      "suggestion": "đ) Không cấp lệnh vận chuyển",
+      "left_context": "",
+      "right_context": ", giấy vận tải cho",
+      "confidence": 0.6,
+      "reason": "Điểm liền sau là e), nên điểm này rất có thể là đ) bị OCR nhận diện nhầm thành d).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8010,
+    "completion_tokens": 434,
+    "total_tokens": 8444,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4924
+    }
+  },
+  "cache_key": "c746777f84cc938572c98ba2510ff79d1bc9d63a173ce2dafde48c72c6b260e2",
+  "cache_hit": false
+}

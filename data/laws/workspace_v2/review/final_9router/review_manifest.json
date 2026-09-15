@@ -1,0 +1,33 @@
+{
+  "auto_applied_corrections": 108,
+  "cache_hits": 718,
+  "errors": 0,
+  "input_root": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents",
+  "output_root": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\review\\final_9router",
+  "pages": 718,
+  "preflight": {
+    "actual_model": "gemini-3.1-pro-low",
+    "model": "ag/gemini-3.1-pro-low",
+    "models_total": 16,
+    "ok": true
+  },
+  "production_data_modified": false,
+  "review_queue": 536,
+  "reviewer": {
+    "api_key": "***",
+    "base_url": "http://127.0.0.1:20128/v1",
+    "cache_dir": "data\\laws\\workspace_v2\\review\\final_9router\\cache",
+    "max_retries": 3,
+    "model": "ag/gemini-3.1-pro-low",
+    "timeout_seconds": 180
+  },
+  "schema_version": "ocr-9router-final-review-v1",
+  "source_files": 21,
+  "started_at": "2026-09-09T19:12:47.535721+00:00",
+  "verdicts": {
+    "clean": 446,
+    "issues_found": 271,
+    "uncertain": 1
+  },
+  "workers": 32
+}

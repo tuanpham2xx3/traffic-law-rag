@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-TTATGTDB-2024-P2",
+  "page": 46,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "quyền và\ntrách nhiệm",
+      "suggestion": "quyền và trách nhiệm",
+      "left_context": "người thi hành công vụ; ",
+      "right_context": " của người vi phạm;",
+      "confidence": 0.9,
+      "reason": "Xuống dòng ngắt giữa cụm từ do lỗi trích xuất text.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4504,
+    "completion_tokens": 135,
+    "total_tokens": 4639,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1597
+    }
+  },
+  "cache_key": "137224070893380375605d99c8082a94db411f256fd12df4e518080439208237",
+  "cache_hit": false
+}

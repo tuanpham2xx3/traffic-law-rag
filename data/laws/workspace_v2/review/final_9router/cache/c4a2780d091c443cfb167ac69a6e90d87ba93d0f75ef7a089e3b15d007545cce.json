@@ -1,0 +1,83 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 33,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "P, S,\nT, U, V",
+      "suggestion": "P, S, T, U, V",
+      "left_context": "M, N, ",
+      "right_context": ", X, Y",
+      "confidence": 0.99,
+      "reason": "Xuống dòng giữa danh sách các chữ cái",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "M, N,\nP, S, T",
+      "suggestion": "M, N, P, S, T",
+      "left_context": "H, K, L, ",
+      "right_context": ", U, V",
+      "confidence": 0.99,
+      "reason": "Xuống dòng ngắt quãng danh sách chữ cái",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "H, K,\nL, M, N",
+      "suggestion": "H, K, L, M, N",
+      "left_context": "E, F, G, ",
+      "right_context": ", P, S",
+      "confidence": 0.99,
+      "reason": "Xuống dòng ngắt quãng danh sách chữ cái",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "trong nước,\nkhông thuộc",
+      "suggestion": "trong nước, không thuộc",
+      "left_context": "cá nhân ",
+      "right_context": " đối tượng",
+      "confidence": 0.99,
+      "reason": "Xuống dòng giữa câu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "đây: A,\nB, C, D",
+      "suggestion": "đây: A, B, C, D",
+      "left_context": "sau ",
+      "right_context": ", E, F",
+      "confidence": 0.99,
+      "reason": "Xuống dòng ngắt quãng danh sách chữ cái",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "được Cục\nXe - Máy",
+      "suggestion": "được Cục Xe - Máy",
+      "left_context": "quân đội ",
+      "right_context": ", Bộ Quốc phòng",
+      "confidence": 0.99,
+      "reason": "Xuống dòng tách cụm từ tên cơ quan",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8042,
+    "completion_tokens": 722,
+    "total_tokens": 8764,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4786
+    }
+  },
+  "cache_key": "c4a2780d091c443cfb167ac69a6e90d87ba93d0f75ef7a089e3b15d007545cce",
+  "cache_hit": false
+}

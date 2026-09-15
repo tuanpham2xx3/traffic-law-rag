@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 108,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "“o) Điều 31;”,",
+      "suggestion": "“o) Điều 31;”.",
+      "left_context": "Sửa đổi, bổ sung điểm o khoản 5 Điều 74 như sau:\n",
+      "right_context": "\n6. Sửa đổi, bổ sung một",
+      "confidence": 0.8,
+      "reason": "Dấu phẩy ở cuối câu kết thúc điểm đ thường là dấu chấm, có thể do OCR nhận dạng nhầm.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "phương tiện bị tạm giữ.”,",
+      "suggestion": "phương tiện bị tạm giữ.”.",
+      "left_context": "vận chuyển người, hàng hóa được chở trên ",
+      "right_context": "",
+      "confidence": 0.8,
+      "reason": "Dấu phẩy cuối câu kết thúc khoản 7 thường là dấu chấm, có thể do OCR nhận dạng nhầm.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6986,
+    "completion_tokens": 271,
+    "total_tokens": 7257,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3936
+    }
+  },
+  "cache_key": "fb3c2ebad8d3e3b7cbd78f2ef566a01dda10ae430f75e06a81dfd4d5d5c7661c",
+  "cache_hit": false
+}

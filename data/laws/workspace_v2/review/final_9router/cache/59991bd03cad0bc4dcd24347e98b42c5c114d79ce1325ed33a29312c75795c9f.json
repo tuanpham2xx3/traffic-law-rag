@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 23,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "định.\".",
+      "suggestion": "định.\"",
+      "left_context": "sử dụng đường bộ quyết ",
+      "right_context": "\nĐiều 19. Sửa đổi, bổ",
+      "confidence": 0.9,
+      "reason": "Dấu chấm thừa sau dấu ngoặc kép kết thúc đoạn trích dẫn.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4773,
+    "completion_tokens": 172,
+    "total_tokens": 4945,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1782
+    }
+  },
+  "cache_key": "59991bd03cad0bc4dcd24347e98b42c5c114d79ce1325ed33a29312c75795c9f",
+  "cache_hit": false
+}

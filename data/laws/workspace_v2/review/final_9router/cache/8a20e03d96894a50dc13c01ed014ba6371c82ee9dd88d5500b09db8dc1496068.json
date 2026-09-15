@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 83,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "legal_marker",
+      "original": "d)",
+      "suggestion": "đ)",
+      "left_context": "vượt quá số lượng quy định;\n",
+      "right_context": " Cơ sở đào tạo lái xe không có đủ hệ thống",
+      "confidence": 0.99,
+      "reason": "Sai thứ tự điểm trong khoản (điểm đ bị nhận diện nhầm thành điểm d).",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "legal_marker",
+      "original": "c)",
+      "suggestion": "e)",
+      "left_context": "mô hình học cụ;\n",
+      "right_context": " Cơ sở đào tạo lái xe không có đủ sân tập lái",
+      "confidence": 0.99,
+      "reason": "Sai thứ tự điểm trong khoản (điểm e bị nhận diện nhầm thành điểm c).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6060,
+    "completion_tokens": 230,
+    "total_tokens": 6290,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3158
+    }
+  },
+  "cache_key": "8a20e03d96894a50dc13c01ed014ba6371c82ee9dd88d5500b09db8dc1496068",
+  "cache_hit": false
+}

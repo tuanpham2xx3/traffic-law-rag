@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 16,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "number_or_unit",
+      "original": "3500 kg",
+      "suggestion": "3.500 kg",
+      "left_context": "khối lượng toàn bộ không lớn hơn ",
+      "right_context": " được tổ chức giao thông như đối với",
+      "confidence": 0.8,
+      "reason": "Thiếu dấu chấm phân cách hàng nghìn theo chuẩn thể thức văn bản pháp luật, có thể do OCR bỏ sót dấu chấm nhỏ.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "giao thông: xử lý",
+      "suggestion": "giao thông; xử lý",
+      "left_context": "yêu cầu khắc phục tồn tại về tổ chức ",
+      "right_context": " hoặc kiến nghị cấp có thẩm quyền",
+      "confidence": 0.85,
+      "reason": "Dấu hai chấm (:) rất dễ bị OCR nhầm từ dấu chấm phẩy (;). Trong ngữ cảnh liệt kê các hành động tiếp nối, dấu chấm phẩy là chuẩn xác.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9186,
+    "completion_tokens": 275,
+    "total_tokens": 9461,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6241
+    }
+  },
+  "cache_key": "40c9d4642b247f477cb446db2887b7aac2e8007b93ba3499e718f046f3108f9e",
+  "cache_hit": false
+}

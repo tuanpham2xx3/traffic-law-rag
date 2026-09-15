@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 58,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "071 -075",
+      "suggestion": "071 - 075",
+      "left_context": "BỒ ĐÀO NHA ; ",
+      "right_context": "\n16. ; BUN GA RI",
+      "confidence": 0.95,
+      "reason": "Thiếu dấu cách sau dấu gạch ngang, không đồng nhất với định dạng của các dòng khác trong cột ký hiệu.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4876,
+    "completion_tokens": 155,
+    "total_tokens": 5031,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1856
+    }
+  },
+  "cache_key": "f43a60f9479cedecb62d36e552a6a22470faba2cb7f68fc6c4d26ac60afbaa09",
+  "cache_hit": false
+}

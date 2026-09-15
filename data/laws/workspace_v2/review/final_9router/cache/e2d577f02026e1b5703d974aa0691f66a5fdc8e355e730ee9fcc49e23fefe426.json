@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 34,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "number_or_unit",
+      "original": "01/6/2026",
+      "suggestion": "01/7/2026",
+      "left_context": "Luật này. Trước ngày ",
+      "right_context": " thì ghi căn cứ",
+      "confidence": 0.7,
+      "reason": "Mốc thời gian trước và sau thường đồng nhất (01/7/2026). Ký tự '7' có thể bị nhận dạng nhầm thành '6'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "số /2026/NĐ-CP",
+      "suggestion": "số .../2026/NĐ-CP",
+      "left_context": "tại Điều 39 Nghị định ",
+      "right_context": " về việc sửa đổi",
+      "confidence": 0.6,
+      "reason": "Có thể thiếu dấu chấm lửng đại diện cho số văn bản chưa ban hành trong bản thảo/biểu mẫu.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5220,
+    "completion_tokens": 332,
+    "total_tokens": 5552,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2485
+    }
+  },
+  "cache_key": "e2d577f02026e1b5703d974aa0691f66a5fdc8e355e730ee9fcc49e23fefe426",
+  "cache_hit": false
+}

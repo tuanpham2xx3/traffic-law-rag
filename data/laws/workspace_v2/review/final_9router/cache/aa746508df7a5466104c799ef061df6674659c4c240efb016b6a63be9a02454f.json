@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 4,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "Người, có",
+      "suggestion": "Người có",
+      "left_context": "vi phạm hành chính.\n\n",
+      "right_context": " thẩm quyền ra quyết định",
+      "confidence": 0.99,
+      "reason": "Dấu phẩy thừa không hợp lý về mặt ngữ pháp trong cụm 'Người có thẩm quyền'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "thị hành",
+      "suggestion": "thi hành",
+      "left_context": "thẩm quyền ra quyết định ",
+      "right_context": " biện pháp khắc phục",
+      "confidence": 0.99,
+      "reason": "Sai chính tả, từ đúng trong ngữ cảnh văn bản pháp luật là 'thi hành'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "mojibake",
+      "original": "thầm quyển",
+      "suggestion": "thẩm quyền",
+      "left_context": "nội dung cho cơ quan, người có ",
+      "right_context": " đã cấp giấy phép",
+      "confidence": 0.99,
+      "reason": "Lỗi nhận diện sai dấu thanh (thầm quyển -> thẩm quyền).",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4819,
+    "completion_tokens": 390,
+    "total_tokens": 5209,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1876
+    }
+  },
+  "cache_key": "aa746508df7a5466104c799ef061df6674659c4c240efb016b6a63be9a02454f",
+  "cache_hit": false
+}

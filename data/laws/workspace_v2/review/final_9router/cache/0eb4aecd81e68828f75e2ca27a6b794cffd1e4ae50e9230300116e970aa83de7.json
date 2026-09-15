@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 51,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "khoản 1\nĐiều 64",
+      "suggestion": "khoản 1 Điều 64",
+      "left_context": "quá thời gian quy định tại ",
+      "right_context": " của Luật Trật tự, an toàn",
+      "confidence": 0.95,
+      "reason": "Dòng bị ngắt giữa cụm từ chỉ điều khoản.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "thiết\nbị",
+      "suggestion": "thiết bị",
+      "left_context": "hàng hoá không lắp ",
+      "right_context": " giám sát hành trình",
+      "confidence": 0.99,
+      "reason": "Từ ghép bị ngắt xuống dòng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "tác\ndụng",
+      "suggestion": "tác dụng",
+      "left_context": "nhưng không có ",
+      "right_context": " trong quá trình",
+      "confidence": 0.99,
+      "reason": "Từ ghép bị ngắt xuống dòng.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5490,
+    "completion_tokens": 376,
+    "total_tokens": 5866,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2445
+    }
+  },
+  "cache_key": "0eb4aecd81e68828f75e2ca27a6b794cffd1e4ae50e9230300116e970aa83de7",
+  "cache_hit": false
+}

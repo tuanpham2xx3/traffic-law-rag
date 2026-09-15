@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 29,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## Điều 11",
+      "suggestion": "Điều 11",
+      "left_context": "thông đang chạy.\n",
+      "right_context": ". Xử phạt người điều khiển",
+      "confidence": 0.99,
+      "reason": "Ký tự lạ '##' xuất hiện trước từ 'Điều', có thể do lỗi sinh artifacts trong quá trình trích xuất văn bản.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5313,
+    "completion_tokens": 147,
+    "total_tokens": 5460,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2395
+    }
+  },
+  "cache_key": "4bf15a1c29130aad89f25d52cf8c5a769811a5c770a732d029d765ee8030c597",
+  "cache_hit": false
+}

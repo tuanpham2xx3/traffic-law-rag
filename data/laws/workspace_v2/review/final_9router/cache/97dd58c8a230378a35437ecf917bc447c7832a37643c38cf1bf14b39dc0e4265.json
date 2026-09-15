@@ -1,0 +1,63 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 73,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "thi công\nnút giao",
+      "suggestion": "thi công nút giao",
+      "left_context": "trước khi sử dụng để ",
+      "right_context": " đấu nối tạm",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai quy định, tách rời cụm từ 'thi công nút giao'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "đường\nbộ,",
+      "suggestion": "đường bộ,",
+      "left_context": "các quy định của pháp luật về ",
+      "right_context": " pháp luật về trật tự, an toàn",
+      "confidence": 0.99,
+      "reason": "Ngắt dòng sai giữa từ ghép 'đường bộ'.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "đường bộ\n\nb) Sau khi",
+      "suggestion": "đường bộ\nb) Sau khi",
+      "left_context": "bảo vệ kết cấu hạ tầng ",
+      "right_context": " nhận mặt bằng thi công",
+      "confidence": 0.9,
+      "reason": "Dư thừa dòng trống giữa hai điểm a) và b).",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "word_break",
+      "original": "thi công\nmọi",
+      "suggestion": "thi công, mọi",
+      "left_context": "sẽ bị đình chỉ ",
+      "right_context": " trách nhiệm liên quan đến tai nạn",
+      "confidence": 0.7,
+      "reason": "Ngắt dòng giữa câu, có thể thiếu dấu phẩy phân cách các vế câu.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5492,
+    "completion_tokens": 521,
+    "total_tokens": 6013,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2429
+    }
+  },
+  "cache_key": "97dd58c8a230378a35437ecf917bc447c7832a37643c38cf1bf14b39dc0e4265",
+  "cache_hit": false
+}

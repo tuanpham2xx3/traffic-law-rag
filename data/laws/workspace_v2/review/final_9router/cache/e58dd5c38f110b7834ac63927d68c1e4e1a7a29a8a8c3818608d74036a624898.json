@@ -1,0 +1,93 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 49,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "của\nChính phủ",
+      "suggestion": "của Chính phủ",
+      "left_context": "ngày 26 tháng 12 năm 2024 ",
+      "right_context": " quy định chi tiết, hướng dẫn",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai giữa câu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "một số\nđiều của",
+      "suggestion": "một số điều của",
+      "left_context": "hướng dẫn thi hành ",
+      "right_context": " Luật Đường bộ và Điều 77",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai giữa câu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "của\nNghị định",
+      "suggestion": "của Nghị định",
+      "left_context": "khoản [Cần điền thông tin] Điều [Cần điền thông tin] ",
+      "right_context": " [Cần điền thông tin] (7),",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai giữa câu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "nội dung\nsau",
+      "suggestion": "nội dung sau",
+      "left_context": "[Cần điền thông tin] (8) với các ",
+      "right_context": "\n- Về vị trí xây dựng,",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai giữa câu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "[Cần điền thông tin] , đường",
+      "suggestion": "[Cần điền thông tin], đường",
+      "left_context": "trong đoạn hoặc tại điểm Km ",
+      "right_context": " [Cần điền thông tin] do cơ quan",
+      "confidence": 0.95,
+      "reason": "Dư khoảng trắng trước dấu phẩy.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "(12)[Cần điền thông tin]",
+      "suggestion": "(12) [Cần điền thông tin]",
+      "left_context": "ngày [Cần điền thông tin]\n",
+      "right_context": "\nNơi nhận:",
+      "confidence": 0.8,
+      "reason": "Thiếu khoảng trắng sau số thứ tự chú thích.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "V/V",
+      "suggestion": "V/v",
+      "left_context": "năm [Cần điền thông tin]\n",
+      "right_context": " [Cần điền thông tin]\nKính gửi",
+      "confidence": 0.8,
+      "reason": "Viết tắt của 'Về việc' thông thường là 'V/v'.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9325,
+    "completion_tokens": 706,
+    "total_tokens": 10031,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6044
+    }
+  },
+  "cache_key": "e58dd5c38f110b7834ac63927d68c1e4e1a7a29a8a8c3818608d74036a624898",
+  "cache_hit": false
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-65-2024-BCA",
+  "page": 8,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "[Cần điền thông tin] Giấy phép",
+      "suggestion": "[Cần điền thông tin]\nGiấy phép",
+      "left_context": "Nơi ở hiện tại [ ] ",
+      "right_context": " lái xe số [Cần điền thông tin]",
+      "confidence": 0.8,
+      "reason": "Mất ngắt dòng giữa trường thông tin địa chỉ và trường thông tin giấy phép lái xe trong biểu mẫu",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin] , ngày",
+      "suggestion": "[Cần điền thông tin], ngày",
+      "left_context": "trước pháp luật.\n",
+      "right_context": " [Cần điền thông tin] tháng",
+      "confidence": 0.9,
+      "reason": "Thừa khoảng trắng trước dấu phẩy ở phần ngày tháng năm",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5036,
+    "completion_tokens": 253,
+    "total_tokens": 5289,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2152
+    }
+  },
+  "cache_key": "c0874ce0914e887a785db9f689c3cecd4ba3201c43a27e2f0c2eb0f04a36d450",
+  "cache_hit": false
+}

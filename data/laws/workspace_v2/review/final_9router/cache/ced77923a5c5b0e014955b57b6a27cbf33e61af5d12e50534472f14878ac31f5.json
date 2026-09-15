@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 56,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "[Cần điền thông tin] ;",
+      "suggestion": "[Cần điền thông tin];",
+      "left_context": "năm ",
+      "right_context": " Quốc tịch",
+      "confidence": 0.99,
+      "reason": "Dư khoảng trắng trước dấu chấm phẩy.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "của3",
+      "suggestion": "của 3",
+      "left_context": "Với sự tham dự ",
+      "right_context": "\n1",
+      "confidence": 0.85,
+      "reason": "Số 3 (có thể là chỉ số chú thích) bị dính liền vào từ 'của'.",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6264,
+    "completion_tokens": 217,
+    "total_tokens": 6481,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3373
+    }
+  },
+  "cache_key": "ced77923a5c5b0e014955b57b6a27cbf33e61af5d12e50534472f14878ac31f5",
+  "cache_hit": false
+}

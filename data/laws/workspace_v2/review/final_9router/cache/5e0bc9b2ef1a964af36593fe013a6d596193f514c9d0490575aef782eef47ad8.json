@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 39,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "kèm theo hồ sơ bệnh án)",
+      "suggestion": "(kèm theo hồ sơ bệnh án)",
+      "left_context": "người bị thương, ",
+      "right_context": " để trưng cầu",
+      "confidence": 0.8,
+      "reason": "Thiếu dấu ngoặc mở trước cụm từ (hoặc thừa dấu ngoặc đóng) dẫn đến cú pháp không hợp lệ.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "bên bãi",
+      "suggestion": "bến bãi",
+      "left_context": "chỉ cụ thể ",
+      "right_context": " tạm giữ",
+      "confidence": 0.8,
+      "reason": "Khả năng cao là lỗi nhận dạng chữ 'bến' thành 'bên'. 'Bến bãi' phù hợp hơn trong ngữ cảnh kho bãi tạm giữ tang vật.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7738,
+    "completion_tokens": 251,
+    "total_tokens": 7989,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4626
+    }
+  },
+  "cache_key": "5e0bc9b2ef1a964af36593fe013a6d596193f514c9d0490575aef782eef47ad8",
+  "cache_hit": false
+}

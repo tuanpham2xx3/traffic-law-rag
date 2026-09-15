@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 99,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "Cục\nCảnh sát",
+      "suggestion": "Cục Cảnh sát",
+      "left_context": "điện tử của ",
+      "right_context": " giao thông",
+      "confidence": 0.95,
+      "reason": "Dấu xuống dòng thừa cắt ngang tên cơ quan.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "đã\nđiều khiển",
+      "suggestion": "đã điều khiển",
+      "left_context": "phải là người ",
+      "right_context": " phương tiện",
+      "confidence": 0.95,
+      "reason": "Dấu xuống dòng thừa ngắt quãng câu.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6503,
+    "completion_tokens": 266,
+    "total_tokens": 6769,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3447
+    }
+  },
+  "cache_key": "3fed89883d7e36aa60bf9dd0915137fe6c800b07d1695ab5ba6f235c19d7c4de",
+  "cache_hit": false
+}

@@ -9,6 +9,8 @@ from traffic_corpus.ingestion import mineru as mineru_mod
 from traffic_corpus.ingestion import ocr as ocr_mod
 from traffic_corpus.ingestion.quality import evaluate_text_layer_quality, is_text_layer_good, text_layer_route_reasons
 from traffic_corpus.ingestion.schema import ExtractBlock, ExtractedDocument
+from traffic_corpus.ingestion.render import document_to_markdown
+from traffic_corpus.ingestion.safe_ocr_fixer import apply_safe_ocr_fixes
 from traffic_corpus.ingestion.vietnamese_ocr_checker import find_ocr_issues
 
 
@@ -29,6 +31,15 @@ def _doc(text: str, *, method: str = "pdfplumber", page: int = 1) -> ExtractedDo
     return doc
 
 
+def test_safe_ocr_fixes_normalize_inverted_bang_point_i_markers():
+    fixed, audit = apply_safe_ocr_fixes("điểm h, điểm ¡ khoản 3\n¡) Không giảm tốc độ")
+    assert fixed == "điểm h, điểm i khoản 3\ni) Không giảm tốc độ"
+    assert {row.fix_id for row in audit} >= {
+        "point_i_inverted_bang",
+        "point_marker_i_inverted_bang",
+    }
+
+
 def test_quality_gate_accepts_clean_text_layer():
     text = "\u0110i\u1ec1u 1. Ph\u1ea1m vi \u0111i\u1ec1u ch\u1ec9nh\n" + ("N\u1ed9i dung h\u1ee3p l\u1ec7. " * 30)
     doc = _doc(text)
@@ -42,6 +53,21 @@ def test_quality_gate_rejects_empty_text_layer():
     reasons = text_layer_route_reasons(doc.quality)
     assert not is_text_layer_good(doc)
     assert "empty_text_layer" in reasons
+
+
+def test_page_renderer_keeps_marker_for_empty_page():
+    doc = ExtractedDocument(
+        source_file="dummy.pdf",
+        method="tesseract",
+        blocks=[
+            ExtractBlock(text="", page=1, method="tesseract"),
+            ExtractBlock(text="Nội dung", page=2, method="tesseract"),
+        ],
+    )
+    body = document_to_markdown(doc)
+    assert "<!-- tc_page: 1 method: tesseract -->" in body
+    assert "<!-- tc_page_empty -->" in body
+    assert "<!-- tc_page: 2 method: tesseract -->" in body
 
 
 def test_quality_gate_accepts_sparse_bad_markers_in_long_text():

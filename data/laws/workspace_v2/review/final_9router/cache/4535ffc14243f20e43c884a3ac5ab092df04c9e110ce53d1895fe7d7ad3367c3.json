@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 8,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "Là",
+      "suggestion": "",
+      "left_context": "",
+      "right_context": "\nc) Số hiệu đường tỉnh",
+      "confidence": 0.7,
+      "reason": "Từ 'Là' đứng đơn độc ở đầu trang, không tạo thành câu hoàn chỉnh và không có ngữ cảnh phù hợp, có thể là rác OCR hoặc hệ quả của việc mất chữ (layout_loss) từ trang trước.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8534,
+    "completion_tokens": 147,
+    "total_tokens": 8681,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5637
+    }
+  },
+  "cache_key": "4535ffc14243f20e43c884a3ac5ab092df04c9e110ce53d1895fe7d7ad3367c3",
+  "cache_hit": false
+}

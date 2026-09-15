@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-TTATGTDB-2024-P2",
+  "page": 36,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## ",
+      "suggestion": "",
+      "left_context": "Bộ Công an quy định.\n",
+      "right_context": "Điều 61. Sát hạch lái xe",
+      "confidence": 0.8,
+      "reason": "Ký tự '##' thừa trước từ Điều, có thể là rác từ quá trình chuyển đổi định dạng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "hoặc\ntại",
+      "suggestion": "hoặc tại",
+      "left_context": "trung tâm sát hạch lái xe ",
+      "right_context": " sân tập lái",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng giữa câu làm đứt đoạn ngữ nghĩa.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "đủ\nđiều",
+      "suggestion": "đủ điều",
+      "left_context": "Sát hạch viên phải có ",
+      "right_context": " kiện, tiêu chuẩn",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng giữa câu làm đứt đoạn ngữ nghĩa.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5733,
+    "completion_tokens": 388,
+    "total_tokens": 6121,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2735
+    }
+  },
+  "cache_key": "83e629a90689502e697e93b244adf394cdc76bf6cf07ac522737824e76eed19f",
+  "cache_hit": false
+}

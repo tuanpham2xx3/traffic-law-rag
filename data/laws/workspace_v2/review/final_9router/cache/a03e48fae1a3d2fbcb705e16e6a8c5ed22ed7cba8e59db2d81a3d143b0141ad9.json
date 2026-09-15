@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 84,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "tin] - Kết quả",
+      "suggestion": "tin]\n- Kết quả",
+      "left_context": "(7): [Cần điền thông ",
+      "right_context": " xử lý vi phạm",
+      "confidence": 0.9,
+      "reason": "Thiếu dấu xuống dòng giữa các mục.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "tin] - Kiến nghị",
+      "suggestion": "tin]\n- Kiến nghị",
+      "left_context": "(8): [Cần điền thông ",
+      "right_context": ", đề xuất",
+      "confidence": 0.9,
+      "reason": "Thiếu dấu xuống dòng giữa các mục.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "giao\nthông",
+      "suggestion": "giao thông",
+      "left_context": "đèn tín hiệu ",
+      "right_context": " đường bộ",
+      "confidence": 0.95,
+      "reason": "Từ 'giao thông' bị ngắt xuống dòng không hợp lý.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5640,
+    "completion_tokens": 376,
+    "total_tokens": 6016,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2699
+    }
+  },
+  "cache_key": "a03e48fae1a3d2fbcb705e16e6a8c5ed22ed7cba8e59db2d81a3d143b0141ad9",
+  "cache_hit": false
+}

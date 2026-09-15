@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 52,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "khám nghiệm\n[Cần điền thông tin] 4",
+      "suggestion": "",
+      "left_context": "thời gian tiến hành ",
+      "right_context": " Đánh giá",
+      "confidence": 0.6,
+      "reason": "Số thứ tự nhảy từ 2 sang 4, có khả năng bị mất dòng chứa mục 3.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "legal_marker",
+      "original": "4 Đánh giá",
+      "suggestion": "4. Đánh giá",
+      "left_context": "thông tin] ",
+      "right_context": " những yếu tố",
+      "confidence": 0.7,
+      "reason": "Thiếu dấu chấm sau số thứ tự (so sánh với '1.' và '2.').",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "legal_marker",
+      "original": "5 Những hoạt động",
+      "suggestion": "5. Những hoạt động",
+      "left_context": "quan…\n",
+      "right_context": " thu thập",
+      "confidence": 0.7,
+      "reason": "Thiếu dấu chấm sau số thứ tự đầu dòng.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5115,
+    "completion_tokens": 391,
+    "total_tokens": 5506,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2494
+    }
+  },
+  "cache_key": "71ba9a3b93babb3beeb37a064ff05a706e293a251c3eb36b0427c373f999c865",
+  "cache_hit": false
+}

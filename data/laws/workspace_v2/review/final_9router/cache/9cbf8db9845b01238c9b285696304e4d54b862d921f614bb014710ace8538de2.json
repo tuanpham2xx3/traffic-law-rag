@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 88,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": " ,ngày",
+      "suggestion": ", ngày",
+      "left_context": "n] / [Cần điền thông tin] / [Cần điền thông tin]",
+      "right_context": " [Cần điền thông tin] tháng [Cần điền thông tin]",
+      "confidence": 0.99,
+      "reason": "Lỗi khoảng trắng trước dấu phẩy.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4769,
+    "completion_tokens": 147,
+    "total_tokens": 4916,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1680
+    }
+  },
+  "cache_key": "9cbf8db9845b01238c9b285696304e4d54b862d921f614bb014710ace8538de2",
+  "cache_hit": false
+}

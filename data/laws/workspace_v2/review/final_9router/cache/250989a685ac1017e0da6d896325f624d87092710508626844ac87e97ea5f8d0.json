@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-168-2024",
+  "page": 52,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "cucucung",
+      "suggestion": "cung",
+      "left_context": "Vận chuyển hàng hóa, ",
+      "right_context": " ứng dịch vụ không",
+      "confidence": 0.99,
+      "reason": "Lỗi lặp ký tự (stuttering) thường gặp ở OCR.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "number_or_unit",
+      "original": "17.000.000",
+      "suggestion": "12.000.000",
+      "left_context": "Phạt tiền từ 8.000.000 đồng đến ",
+      "right_context": " đồng đối với một trong",
+      "confidence": 0.9,
+      "reason": "Mức phạt trong khung này theo quy định thường là đến 12.000.000. Số 2 rất hay bị OCR nhận diện nhầm thành số 7.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "có\nchằng buộc",
+      "suggestion": "có chằng buộc",
+      "left_context": "mà không chằng buộc hoặc ",
+      "right_context": " nhưng không bảo đảm",
+      "confidence": 0.95,
+      "reason": "Xuống dòng ngắt quãng câu không hợp lý.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6291,
+    "completion_tokens": 347,
+    "total_tokens": 6638,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3224
+    }
+  },
+  "cache_key": "250989a685ac1017e0da6d896325f624d87092710508626844ac87e97ea5f8d0",
+  "cache_hit": false
+}

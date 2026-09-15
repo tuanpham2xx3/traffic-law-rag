@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 48,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "mojibake",
+      "original": "năm",
+      "suggestion": "nằm",
+      "left_context": "đứng [Cần điền thông tin] ; ",
+      "right_context": " [Cần điền thông tin]\nGiá trị",
+      "confidence": 0.98,
+      "reason": "Ngữ cảnh là số chỗ ngồi, đứng, nằm (của xe), OCR nhận diện nhầm dấu huyền thành không dấu.",
+      "source_support": "nearby_text"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5013,
+    "completion_tokens": 183,
+    "total_tokens": 5196,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1899
+    }
+  },
+  "cache_key": "563129e3a41883520f2f820b6a7581d7b39786a80aa9cd4b9b65b83abe2a1a04",
+  "cache_hit": false
+}

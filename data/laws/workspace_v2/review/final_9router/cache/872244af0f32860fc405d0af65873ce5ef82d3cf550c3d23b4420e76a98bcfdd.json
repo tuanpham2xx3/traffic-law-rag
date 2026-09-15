@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-47-2024-BGTVT",
+  "page": 43,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber+native_text_layer",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "của người của lái xe",
+      "suggestion": "của người lái xe",
+      "left_context": "đến 08 chỗ (không kể chỗ ",
+      "right_context": ") không kinh doanh vận tải kiểm định",
+      "confidence": 0.9,
+      "reason": "Lặp từ 'của' vô nghĩa, có thể do lỗi trích xuất text từ PDF.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "của người của lái xe",
+      "suggestion": "của người lái xe",
+      "left_context": "đến 08 chỗ (không kể chỗ ",
+      "right_context": ") không kinh doanh vận tải —",
+      "confidence": 0.9,
+      "reason": "Lặp từ 'của' vô nghĩa, có thể do lỗi trích xuất text từ PDF.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "của người của lái xe",
+      "suggestion": "của người lái xe",
+      "left_context": "đến 08 chỗ (không kể chỗ ",
+      "right_context": ") có kinh doanh vận tải —",
+      "confidence": 0.9,
+      "reason": "Lặp từ 'của' vô nghĩa, có thể do lỗi trích xuất text từ PDF.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8097,
+    "completion_tokens": 352,
+    "total_tokens": 8449,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4705
+    }
+  },
+  "cache_key": "872244af0f32860fc405d0af65873ce5ef82d3cf550c3d23b4420e76a98bcfdd",
+  "cache_hit": false
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-13-2025-BCA-P1",
+  "page": 7,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "01/2021/\nTTLT-BCA-BQP-BTC-BNN&PTNT-VKSNDTC",
+      "suggestion": "01/2021/TTLT-BCA-BQP-BTC-BNN&PTNT-VKSNDTC",
+      "left_context": "Thông tư liên tịch số ",
+      "right_context": " ngày 29 tháng 11 năm 2021)",
+      "confidence": 0.99,
+      "reason": "Số hiệu văn bản pháp luật bị ngắt dòng sai quy cách.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5494,
+    "completion_tokens": 193,
+    "total_tokens": 5687,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2440
+    }
+  },
+  "cache_key": "7eb06aa1b13179637b1ddcb307cee380a41cfb07902bdf26dc220bd75a9bc098",
+  "cache_hit": false
+}

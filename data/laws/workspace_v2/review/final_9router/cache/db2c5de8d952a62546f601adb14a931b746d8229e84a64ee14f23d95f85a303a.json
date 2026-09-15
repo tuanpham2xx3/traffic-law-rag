@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-165-2024",
+  "page": 28,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "khoản 4\nĐiều này",
+      "suggestion": "khoản 4 Điều này",
+      "left_context": "tại khoản 2, khoản 3 và ",
+      "right_context": "; tạm đình chỉ, thu hồi",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng sai quy định giữa cụm từ chỉ dẫn điều khoản.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "khoản 2\nĐiều này",
+      "suggestion": "khoản 2 Điều này",
+      "left_context": "đề nghị cơ quan quy định tại ",
+      "right_context": " phê duyệt.",
+      "confidence": 0.9,
+      "reason": "Ngắt dòng không hợp lý làm chia cắt cụm từ chỉ dẫn pháp lý.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4763,
+    "completion_tokens": 231,
+    "total_tokens": 4994,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1811
+    }
+  },
+  "cache_key": "db2c5de8d952a62546f601adb14a931b746d8229e84a64ee14f23d95f85a303a",
+  "cache_hit": false
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 3,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "## ",
+      "suggestion": "",
+      "left_context": "phương tiện vi phạm.\n",
+      "right_context": "Điều 4. Cơ quan đăng ký xe",
+      "confidence": 0.95,
+      "reason": "Ký tự '## ' không có trong văn bản pháp luật, có thể do lỗi chuyển đổi định dạng.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5626,
+    "completion_tokens": 132,
+    "total_tokens": 5758,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2418
+    }
+  },
+  "cache_key": "f322014222be956aa23515486598d1d8723d27ab604069f8252aa7750295293b",
+  "cache_hit": false
+}

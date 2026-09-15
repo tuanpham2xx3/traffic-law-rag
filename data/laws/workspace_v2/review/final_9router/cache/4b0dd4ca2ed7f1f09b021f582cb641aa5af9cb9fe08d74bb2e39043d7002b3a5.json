@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-TTATGTDB-2024-P1",
+  "page": 7,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "## Điều 9",
+      "suggestion": "Điều 9",
+      "left_context": "giao thông đường bộ.\n",
+      "right_context": ". Các hành vi",
+      "confidence": 0.85,
+      "reason": "Ký tự '##' xuất hiện bất thường trước Điều luật, có thể là rác định dạng hoặc lỗi trích xuất.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5710,
+    "completion_tokens": 139,
+    "total_tokens": 5849,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2854
+    }
+  },
+  "cache_key": "4b0dd4ca2ed7f1f09b021f582cb641aa5af9cb9fe08d74bb2e39043d7002b3a5",
+  "cache_hit": false
+}

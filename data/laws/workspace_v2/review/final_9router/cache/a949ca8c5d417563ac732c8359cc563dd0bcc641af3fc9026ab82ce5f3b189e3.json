@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-65-2024-BCA",
+  "page": 5,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "word_break",
+      "original": "điện\nthoại",
+      "suggestion": "điện thoại",
+      "left_context": "địa chỉ email hoặc tin nhắn ",
+      "right_context": " ghi trong đơn đề nghị;",
+      "confidence": 0.99,
+      "reason": "Line break splits a compound word.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "đề\nnghị",
+      "suggestion": "đề nghị",
+      "left_context": "điện thoại ghi trong đơn ",
+      "right_context": " về thời gian, địa điểm kiểm",
+      "confidence": 0.99,
+      "reason": "Line break splits a compound word.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5172,
+    "completion_tokens": 269,
+    "total_tokens": 5441,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2137
+    }
+  },
+  "cache_key": "a949ca8c5d417563ac732c8359cc563dd0bcc641af3fc9026ab82ce5f3b189e3",
+  "cache_hit": false
+}

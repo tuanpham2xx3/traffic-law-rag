@@ -1,0 +1,53 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 74,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "Nơi nhận: QUYỀN HẠN, CHỨC VỤ NGƯỜI KÝ",
+      "suggestion": "Nơi nhận:\nQUYỀN HẠN, CHỨC VỤ NGƯỜI KÝ",
+      "left_context": "xây dựng và các yêu cầu khác (nếu cần).\n",
+      "right_context": "\n(Chữ ký, dấu)",
+      "confidence": 0.95,
+      "reason": "Phần 'Nơi nhận' và phần thông tin chức vụ người ký thường nằm ở 2 cột song song, nhưng bị OCR gộp trên cùng một dòng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "- Lưu: VT, [Cần điền thông tin] (9) [Cần điền thông tin] (10)",
+      "suggestion": "- Lưu: VT, [Cần điền thông tin] (9)\n\n[Cần điền thông tin] (10)",
+      "left_context": "(Chữ ký, dấu)\n",
+      "right_context": "\nHọ và tên",
+      "confidence": 0.9,
+      "reason": "Thành phần '(10)' nhiều khả năng thuộc về khoảng trống chữ ký ở cột bên phải, bị dồn vào cùng dòng của phần 'Nơi nhận' ở cột bên trái do lỗi đọc layout.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "[Cần điền thông tin] ,",
+      "suggestion": "[Cần điền thông tin],",
+      "left_context": "Yêu cầu về bảo đảm an toàn giao thông ",
+      "right_context": " an toàn thi công xây dựng và các yêu",
+      "confidence": 0.9,
+      "reason": "Dư khoảng trắng trước dấu phẩy.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5394,
+    "completion_tokens": 459,
+    "total_tokens": 5853,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2426
+    }
+  },
+  "cache_key": "b95bc7bf7ae3b8396d10573699b1887c354dee4a620f7356ccab312f4cb1a735",
+  "cache_hit": false
+}

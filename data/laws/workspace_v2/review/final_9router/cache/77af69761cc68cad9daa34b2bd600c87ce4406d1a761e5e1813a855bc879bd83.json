@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "LAW-TTATGTDB-2024-P1",
+  "page": 3,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "pdfplumber",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "layout_loss",
+      "original": "môi trường;\nphòng ngừa",
+      "suggestion": "môi trường; phòng ngừa",
+      "left_context": "quốc phòng, an ninh và bảo vệ ",
+      "right_context": " vi phạm pháp luật về trật tự",
+      "confidence": 0.95,
+      "reason": "Ngắt dòng sai (xuống dòng giữa câu) làm ngắt quãng nội dung của Khoản 2.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5102,
+    "completion_tokens": 185,
+    "total_tokens": 5287,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2201
+    }
+  },
+  "cache_key": "77af69761cc68cad9daa34b2bd600c87ce4406d1a761e5e1813a855bc879bd83",
+  "cache_hit": false
+}

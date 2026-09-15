@@ -1,0 +1,123 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 56,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "STT ; Tên",
+      "suggestion": "STT Tên",
+      "left_context": "Bộ Công an)\n",
+      "right_context": " cơ quan, đơn vị",
+      "confidence": 0.9,
+      "reason": "Dấu ';' là lỗi nhận diện đường kẻ dọc của bảng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "1 ; Văn",
+      "suggestion": "1 Văn",
+      "left_context": "cơ quan, đơn vị\n",
+      "right_context": " phòng và các",
+      "confidence": 0.9,
+      "reason": "Dấu ';' là lỗi nhận diện đường kẻ dọc của bảng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "2 ; Văn",
+      "suggestion": "2 Văn",
+      "left_context": "Trung ương Đảng\n",
+      "right_context": " phòng Chủ tịch",
+      "confidence": 0.9,
+      "reason": "Dấu ';' là lỗi nhận diện đường kẻ dọc của bảng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "3 ; Văn",
+      "suggestion": "3 Văn",
+      "left_context": "Chủ tịch nước\n",
+      "right_context": " phòng Quốc hội",
+      "confidence": 0.9,
+      "reason": "Dấu ';' là lỗi nhận diện đường kẻ dọc của bảng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "4 ; Văn",
+      "suggestion": "4 Văn",
+      "left_context": "phòng Quốc hội\n",
+      "right_context": " phòng các Bộ,",
+      "confidence": 0.9,
+      "reason": "Dấu ';' là lỗi nhận diện đường kẻ dọc của bảng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "5 ; Văn",
+      "suggestion": "5 Văn",
+      "left_context": "thuộc Chính phủ\n",
+      "right_context": " phòng cơ quan",
+      "confidence": 0.9,
+      "reason": "Dấu ';' là lỗi nhận diện đường kẻ dọc của bảng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "word_break",
+      "original": "chính trị- xã hội",
+      "suggestion": "chính trị - xã hội",
+      "left_context": "các tổ chức ",
+      "right_context": " (Mặt trận Tổ",
+      "confidence": 0.9,
+      "reason": "Thiếu khoảng trắng trước dấu gạch nối.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "6 ; Văn",
+      "suggestion": "6 Văn",
+      "left_context": "dân Việt Nam)\n",
+      "right_context": " phòng Viện Kiểm",
+      "confidence": 0.9,
+      "reason": "Dấu ';' là lỗi nhận diện đường kẻ dọc của bảng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "7 ; Văn",
+      "suggestion": "7 Văn",
+      "left_context": "nhân dân tối cao\n",
+      "right_context": " phòng Toà án",
+      "confidence": 0.9,
+      "reason": "Dấu ';' là lỗi nhận diện đường kẻ dọc của bảng.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "strange_character",
+      "original": "8 ; Văn",
+      "suggestion": "8 Văn",
+      "left_context": "nhân dân tối cao\n",
+      "right_context": " phòng Kiểm toán",
+      "confidence": 0.9,
+      "reason": "Dấu ';' là lỗi nhận diện đường kẻ dọc của bảng.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6574,
+    "completion_tokens": 862,
+    "total_tokens": 7436,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3965
+    }
+  },
+  "cache_key": "89a9ab5ba91556b7aef16b9febe50dce3ee0e5f4c10e6b8643c10439e2f0f4a9",
+  "cache_hit": false
+}

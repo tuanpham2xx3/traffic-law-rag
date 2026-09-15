@@ -1,0 +1,33 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "ND-241-2026",
+  "page": 4,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "strange_character",
+      "original": "giao thông.\"",
+      "suggestion": "giao thông.",
+      "left_context": "bảo đảm trật tự, an toàn ",
+      "right_context": "",
+      "confidence": 0.95,
+      "reason": "Dấu ngoặc kép thừa ở cuối văn bản có thể do lỗi nhận diện OCR hoặc vết bẩn.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5853,
+    "completion_tokens": 128,
+    "total_tokens": 5981,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2873
+    }
+  },
+  "cache_key": "19134839b3b64590c6ce98d7a5b9ff61ae5914376089a6cd5b3d1f664c00bc09",
+  "cache_hit": false
+}

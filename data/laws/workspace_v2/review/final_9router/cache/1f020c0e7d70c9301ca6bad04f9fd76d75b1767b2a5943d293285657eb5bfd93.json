@@ -1,0 +1,93 @@
+{
+  "schema_version": "ocr-gemini-review-v1",
+  "prompt_version": "traffic-ocr-review-v1",
+  "doc_id": "TT-79-2024-BCA",
+  "page": 38,
+  "requested_model": "ag/gemini-3.1-pro-low",
+  "actual_model": "gemini-3.1-pro-low",
+  "extract_method": "tesseract",
+  "review_mode": "text_only",
+  "verdict": "issues_found",
+  "issues": [
+    {
+      "type": "garbage_token",
+      "original": "Mặt trước: .",
+      "suggestion": "Mặt trước:",
+      "left_context": "CHỨNG NHẬN ĐĂNG KÝ XE Ô TÔ\n1. ",
+      "right_context": "\n85.6 mm",
+      "confidence": 0.8,
+      "reason": "Dấu chấm thừa ở cuối dòng, có thể do nhiễu ảnh.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "number_or_unit",
+      "original": "58.89 mm",
+      "suggestion": "53.98 mm",
+      "left_context": "Socialist Republic of Viet Nam ",
+      "right_context": "\nCHỨNG NHẬN ĐĂNG KÝ XE Ô TÔ",
+      "confidence": 0.95,
+      "reason": "Kích thước dọc chuẩn của thẻ là 53.98 mm, OCR nhận diện nhầm số.",
+      "source_support": "nearby_text"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "...",
+      "left_context": "Biển số đăng ký: ",
+      "right_context": " (6), ngày ",
+      "confidence": 0.9,
+      "reason": "OCR ảo giác tạo ra chuỗi placeholder thay cho các dấu chấm kẻ dòng trong mẫu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "...",
+      "left_context": "(6), ngày ",
+      "right_context": " tháng ",
+      "confidence": 0.9,
+      "reason": "OCR ảo giác tạo ra chuỗi placeholder thay cho các dấu chấm kẻ dòng trong mẫu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "...",
+      "left_context": " tháng ",
+      "right_context": " năm ",
+      "confidence": 0.9,
+      "reason": "OCR ảo giác tạo ra chuỗi placeholder thay cho các dấu chấm kẻ dòng trong mẫu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "garbage_token",
+      "original": "[Cần điền thông tin]",
+      "suggestion": "...",
+      "left_context": " năm ",
+      "right_context": " (7)",
+      "confidence": 0.9,
+      "reason": "OCR ảo giác tạo ra chuỗi placeholder thay cho các dấu chấm kẻ dòng trong mẫu.",
+      "source_support": "language_rule"
+    },
+    {
+      "type": "layout_loss",
+      "original": "PHÒNG CẢNH SÁT GIAO THÔNG; CÔNG AN THÀNH\n(3) ; CỤC CẢNH SÁT GIAO THÔNG PHỐ, HUYỆN, THỊ XÃ+ TÊN ĐỊA PHƯƠNG",
+      "suggestion": "(3) PHÒNG CẢNH SÁT GIAO THÔNG; CỤC CẢNH SÁT GIAO THÔNG\nCÔNG AN THÀNH PHỐ, HUYỆN, THỊ XÃ+ TÊN ĐỊA PHƯƠNG",
+      "left_context": "Ghi chú: Ký hiệu trong mẫu\n",
+      "right_context": "\nTraffic Police Division",
+      "confidence": 0.95,
+      "reason": "Văn bản gốc chia 2 cột, OCR đọc tràn ngang làm trộn lẫn nội dung của 2 cột.",
+      "source_support": "language_rule"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7258,
+    "completion_tokens": 977,
+    "total_tokens": 8235,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4282
+    }
+  },
+  "cache_key": "1f020c0e7d70c9301ca6bad04f9fd76d75b1767b2a5943d293285657eb5bfd93",
+  "cache_hit": false
+}
