@@ -22,11 +22,13 @@ def main() -> None:
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--observed", type=Path, action="append", required=True)
     parser.add_argument("--generation-run", type=Path, required=True)
+    parser.add_argument("--vector-cache", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     args = parser.parse_args()
     cases = yaml.safe_load(args.candidate.read_text(encoding="utf-8"))["cases"]
     result = freeze_holdout(cases=cases, validation=None, output_dir=args.out_dir,
                             inputs={"candidate": args.candidate, "corpus": args.corpus,
+                                    "vector_cache": args.vector_cache,
                                     "pdf_dir": args.pdf_dir, "audit_1": args.audit_1,
                                     "audit_2": args.audit_2, "decisions": args.decisions,
                                     "observed": args.observed, "generation_run": args.generation_run})

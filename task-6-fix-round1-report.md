@@ -1,0 +1,7 @@
+# Task 6 fix round 1 — incomplete
+
+Scoped tests: `python -m pytest tests/test_holdout_v2_official_run.py tests/test_holdout_v2_freeze.py -q` — 25 passed. No live holdout or 9Router call.
+
+Fixed offline controls: freeze now requires and hashes a vector-cache tree; the verifier rechecks it and added retrieval, answer, and official runner source hashes. Preflight hashes the actual configured corpus and vector paths. The decision scorer requires 60 unique retrieval and answer rows bound to frozen case IDs, computes the preregistered aggregate and six-group minimum, and rejects malformed/partial reports as `INVALID_PROTOCOL`. Reservation remains one-use; final JSON writes are staged, fsynced, and atomically replaced. A reservation without both final files is **not** authorization to retry. It requires operator root-cause review and a new holdout authorization.
+
+**Still blocked for official execution:** the shipped RF10 retrieval benchmark only implements its A/B/C/D variants, and RF10 answer benchmark hard-locks a different model/control variant. The E5 ablation module contains the preregistered retrieval variant and the 9Router script supports the answer model, but no reviewed, frozen-input-only adapter composes them into the complete 60-case evidence report, including independently assessed unsupported decisive claims. The CLI's external `module:function` hook remains unsafe as an official promotion path. Do not freeze or run the official holdout from this implementation. A new reviewed adapter and its hash registration are required before promotion.

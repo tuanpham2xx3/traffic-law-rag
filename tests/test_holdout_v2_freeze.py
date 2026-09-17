@@ -27,6 +27,9 @@ def valid_inputs(tmp_path):
     candidate.write_text(yaml.safe_dump({"cases": cases}), encoding="utf-8")
     corpus = tmp_path / "chunks.jsonl"
     corpus.write_text("".join(json.dumps(row) + "\n" for row in chunks), encoding="utf-8")
+    vector_cache = tmp_path / "vectors"
+    vector_cache.mkdir()
+    (vector_cache / "cache.bin").write_bytes(b"fixture vectors")
     pdf_dir = tmp_path / "pdfs"
     pdf_dir.mkdir()
     document = fitz.open()
@@ -49,7 +52,7 @@ def valid_inputs(tmp_path):
     generation.write_text(json.dumps({"model": "fixture", "seed": 1, "accepted": 60,
                                       "accepted_by_type": HOLDOUT_V2_QUOTAS,
                                       "rejected": [{"reason": "source_overlap"}]}), encoding="utf-8")
-    inputs = {"candidate": candidate, "corpus": corpus, "pdf_dir": pdf_dir,
+    inputs = {"candidate": candidate, "corpus": corpus, "vector_cache": vector_cache, "pdf_dir": pdf_dir,
               "audit_1": audit_paths[0], "audit_2": audit_paths[1], "decisions": decisions,
               "observed": [observed], "generation_run": generation}
     return cases, inputs
@@ -75,6 +78,13 @@ def test_current_corpus_change_invalidates_bundle(tmp_path, valid_inputs):
     cases, inputs = valid_inputs
     assert freeze_holdout(cases=cases, validation=None, output_dir=tmp_path, inputs=inputs)["frozen"]
     inputs["corpus"].write_text(inputs["corpus"].read_text() + "\n")
+    assert not verify_frozen_bundle(tmp_path)["passed"]
+
+
+def test_current_vector_change_invalidates_bundle(tmp_path, valid_inputs):
+    cases, inputs = valid_inputs
+    assert freeze_holdout(cases=cases, validation=None, output_dir=tmp_path, inputs=inputs)["frozen"]
+    (inputs["vector_cache"] / "cache.bin").write_bytes(b"tampered")
     assert not verify_frozen_bundle(tmp_path)["passed"]
 
 

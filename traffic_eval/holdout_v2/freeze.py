@@ -45,6 +45,21 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _tree_sha(path: Path) -> str:
+    if path.is_file():
+        return _sha(path)
+    if not path.is_dir():
+        raise ValueError("vector cache missing")
+    files = sorted(p for p in path.rglob("*") if p.is_file())
+    if not files:
+        raise ValueError("vector cache empty")
+    digest = hashlib.sha256()
+    for file in files:
+        digest.update(file.relative_to(path).as_posix().encode("utf-8"))
+        digest.update(bytes.fromhex(_sha(file)))
+    return digest.hexdigest()
+
+
 def _json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -103,7 +118,7 @@ def freeze_holdout(*, cases, validation, output_dir, inputs, protocol=None):
     try:
         if frozen.exists() or (root / "official-run").exists():
             raise ValueError("existing frozen bundle or official run")
-        required = ("candidate", "corpus", "pdf_dir", "audit_1", "audit_2", "decisions", "observed", "generation_run")
+        required = ("candidate", "corpus", "vector_cache", "pdf_dir", "audit_1", "audit_2", "decisions", "observed", "generation_run")
         if any(key not in inputs for key in required):
             raise ValueError("missing independent freeze inputs")
         paths = {key: Path(inputs[key]) for key in required if key != "observed"}
@@ -176,6 +191,13 @@ def freeze_holdout(*, cases, validation, output_dir, inputs, protocol=None):
             "review": "scripts/build_sealed_holdout_v2_review.py",
             "freeze": "traffic_eval/holdout_v2/freeze.py",
             "config": "traffic_rag/query_understanding/legal_evidence_profiles.py",
+            "retrieval_benchmark": "traffic_rag/eval_ablation/retrieval_benchmark.py",
+            "answer_benchmark": "traffic_rag/eval_ablation/answer_benchmark.py",
+            "retrieval_candidate": "traffic_eval/retrieval/phase4_targeted_rerank.py",
+            "e5_candidate": "traffic_eval/retrieval/embedding_vector_ablation.py",
+            "router_answer": "scripts/run_gold_scale_answer_9router.py",
+            "official_run": "traffic_eval/holdout_v2/official_run.py",
+            "official_cli": "scripts/run_sealed_holdout_v2.py",
         }.items()}
         root.mkdir(parents=True, exist_ok=True)
         staged = Path(tempfile.mkdtemp(prefix=".frozen-", dir=root))
@@ -194,6 +216,8 @@ def freeze_holdout(*, cases, validation, output_dir, inputs, protocol=None):
                         "audit_models": sorted({row["model_id"] for audit in (audit_1, audit_2) for row in audit.values()}),
                         "generation": generation,
                         "hashes": hashes, "corpus_sha256": _sha(paths["corpus"]),
+                        "vector_cache_sha256": _tree_sha(paths["vector_cache"]),
+                        "vector_cache_path": str(paths["vector_cache"].resolve()),
                         "source_hashes": {key: _sha(path) for key, path in paths.items() if path.is_file()},
                         "source_paths": {key: str(path.resolve()) for key, path in paths.items() if path.is_file()},
                         "observed_hashes": {str(path.resolve()): _sha(path) for path in observed},
@@ -241,6 +265,8 @@ def verify_frozen_bundle(output_dir, *, expected_manifest_sha256: str | None = N
         for path, digest in manifest["observed_hashes"].items():
             if _sha(Path(path)) != digest:
                 raise ValueError("observed source changed")
+        if _tree_sha(Path(manifest["vector_cache_path"])) != manifest["vector_cache_sha256"]:
+            raise ValueError("vector cache changed")
         repo = Path(__file__).resolve().parents[2]
         scripts = {
             "generator": "scripts/build_sealed_holdout_v2_candidate.py",
@@ -250,6 +276,13 @@ def verify_frozen_bundle(output_dir, *, expected_manifest_sha256: str | None = N
             "review": "scripts/build_sealed_holdout_v2_review.py",
             "freeze": "traffic_eval/holdout_v2/freeze.py",
             "config": "traffic_rag/query_understanding/legal_evidence_profiles.py",
+            "retrieval_benchmark": "traffic_rag/eval_ablation/retrieval_benchmark.py",
+            "answer_benchmark": "traffic_rag/eval_ablation/answer_benchmark.py",
+            "retrieval_candidate": "traffic_eval/retrieval/phase4_targeted_rerank.py",
+            "e5_candidate": "traffic_eval/retrieval/embedding_vector_ablation.py",
+            "router_answer": "scripts/run_gold_scale_answer_9router.py",
+            "official_run": "traffic_eval/holdout_v2/official_run.py",
+            "official_cli": "scripts/run_sealed_holdout_v2.py",
         }
         if set(manifest["script_hashes"]) != set(scripts):
             raise ValueError("script manifest incomplete")
