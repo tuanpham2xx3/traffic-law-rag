@@ -1,4 +1,6 @@
 import pytest
+import hashlib
+import json
 
 from scripts.audit_sealed_holdout_v2_9router import audit_cases, merge_audits
 
@@ -22,6 +24,9 @@ def test_passes_are_isolated_and_rows_traceable():
     assert first[0]["audit_pass"] == 1 and second[0]["audit_pass"] == 2
     assert first[0]["prompt_sha256"] != second[0]["prompt_sha256"]
     assert first[0]["usage"]["total_tokens"] == 3
+    assert first[0]["case_sha256"] == hashlib.sha256(json.dumps(
+        {"id": "x", "question": "q", "expected_citations": ["c"]},
+        ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
 def test_invalid_model_verdict_fails_closed():

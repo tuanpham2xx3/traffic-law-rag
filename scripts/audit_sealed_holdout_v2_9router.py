@@ -85,6 +85,7 @@ def audit_cases(cases: list[dict], chunks_by_id: dict[str, dict], *, model: str,
                 raise ValueError(f"invalid audit response for {case_id}, pass {audit_pass}")
             outputs[audit_pass - 1].append({"case_id": case_id, "audit_pass": audit_pass, "verdict": verdict,
                                             "reasons": reasons, "model_id": model,
+                                            "case_sha256": hashlib.sha256(json.dumps(case, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest(),
                                             "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
                                             "usage": result.get("usage") or {}})
     return outputs

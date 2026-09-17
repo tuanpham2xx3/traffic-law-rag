@@ -108,8 +108,19 @@ def freeze_holdout(*, cases, validation, output_dir, inputs, protocol=None):
             raise ValueError("missing independent freeze inputs")
         paths = {key: Path(inputs[key]) for key in required if key != "observed"}
         generation = _json(paths["generation_run"])
-        if not generation.get("model") or generation.get("seed") is None:
+        if not generation.get("model") or generation.get("seed") is None or generation.get("accepted") != 60 \
+                or generation.get("accepted_by_type") != HOLDOUT_V2_QUOTAS or not isinstance(generation.get("rejected"), list):
             raise ValueError("generation provenance incomplete")
+        rejection_counts = Counter()
+        for row in generation["rejected"]:
+            if not isinstance(row, dict):
+                raise ValueError("invalid generation rejection row")
+            reasons = row.get("reasons", row.get("reason"))
+            if isinstance(reasons, str):
+                reasons = [reasons]
+            if not isinstance(reasons, list) or not reasons or any(not isinstance(reason, str) or not reason for reason in reasons):
+                raise ValueError("invalid generation rejection reason")
+            rejection_counts.update(set(reasons))
         observed = [Path(value) for value in inputs["observed"]]
         if not observed or any(not path.is_file() for path in observed):
             raise ValueError("observed registry inputs missing")
@@ -171,7 +182,8 @@ def freeze_holdout(*, cases, validation, output_dir, inputs, protocol=None):
         try:
             (staged / "holdout.yaml").write_text(yaml.safe_dump({"cases": source_cases}, allow_unicode=True, sort_keys=True), encoding="utf-8")
             (staged / "protocol.json").write_text(json.dumps(DEFAULT_PROTOCOL, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
-            contamination = {"overlap_count": 0, "rejected_by_reason": {}, "checked_cases": 60}
+            contamination = {"overlap_count": 0, "rejected_by_reason": dict(sorted(rejection_counts.items())),
+                             "rejected_total": len(generation["rejected"]), "checked_cases": 60}
             (staged / "contamination-report.json").write_text(json.dumps(contamination, indent=2), encoding="utf-8")
             hashes = {name: _sha(staged / name) for name in ("holdout.yaml", "protocol.json", "contamination-report.json")}
             manifest = {"freeze_commit": commit, "frozen_at": datetime.now(timezone.utc).isoformat(),
@@ -183,7 +195,8 @@ def freeze_holdout(*, cases, validation, output_dir, inputs, protocol=None):
                         "generation": generation,
                         "hashes": hashes, "corpus_sha256": _sha(paths["corpus"]),
                         "source_hashes": {key: _sha(path) for key, path in paths.items() if path.is_file()},
-                        "observed_hashes": {_sha(path): path.name for path in observed},
+                        "source_paths": {key: str(path.resolve()) for key, path in paths.items() if path.is_file()},
+                        "observed_hashes": {str(path.resolve()): _sha(path) for path in observed},
                         "script_hashes": {name: _sha(path) for name, path in script_paths.items()}}
             (staged / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
             (staged / "manifest.sha256").write_text(_sha(staged / "manifest.json") + "\n", encoding="utf-8")
@@ -196,10 +209,13 @@ def freeze_holdout(*, cases, validation, output_dir, inputs, protocol=None):
         return {"frozen": False, "errors": [str(exc)]}
 
 
-def verify_frozen_bundle(output_dir):
+def verify_frozen_bundle(output_dir, *, expected_manifest_sha256: str | None = None):
+    """Check integrity against current files; operator must anchor manifest digest externally."""
     frozen = Path(output_dir) / "frozen"
     try:
         manifest = _json(frozen / "manifest.json")
+        if expected_manifest_sha256 is not None and _sha(frozen / "manifest.json") != expected_manifest_sha256:
+            raise ValueError("operator manifest anchor mismatch")
         if (frozen / "manifest.sha256").read_text(encoding="utf-8").strip() != _sha(frozen / "manifest.json"):
             raise ValueError("manifest checksum mismatch")
         if manifest.get("official_run_count") != 0:
@@ -209,6 +225,37 @@ def verify_frozen_bundle(output_dir):
                 raise ValueError(f"checksum mismatch: {name}")
         if set(manifest["hashes"]) != {"holdout.yaml", "protocol.json", "contamination-report.json"}:
             raise ValueError("incomplete checksums")
+        if _json(frozen / "protocol.json") != DEFAULT_PROTOCOL:
+            raise ValueError("protocol mismatch")
+        if manifest.get("case_count") != 60 or manifest.get("question_type_counts") != HOLDOUT_V2_QUOTAS:
+            raise ValueError("manifest quota mismatch")
+        source_paths = manifest["source_paths"]
+        source_hashes = manifest["source_hashes"]
+        if set(source_paths) != set(source_hashes) or not source_paths:
+            raise ValueError("source manifest incomplete")
+        for key, path in source_paths.items():
+            if _sha(Path(path)) != source_hashes[key]:
+                raise ValueError(f"source changed: {key}")
+        if source_hashes.get("corpus") != manifest.get("corpus_sha256"):
+            raise ValueError("corpus hash mismatch")
+        for path, digest in manifest["observed_hashes"].items():
+            if _sha(Path(path)) != digest:
+                raise ValueError("observed source changed")
+        repo = Path(__file__).resolve().parents[2]
+        scripts = {
+            "generator": "scripts/build_sealed_holdout_v2_candidate.py",
+            "validator": "traffic_eval/holdout_v2/validation.py",
+            "registry": "traffic_eval/holdout_v2/registry.py",
+            "audit": "scripts/audit_sealed_holdout_v2_9router.py",
+            "review": "scripts/build_sealed_holdout_v2_review.py",
+            "freeze": "traffic_eval/holdout_v2/freeze.py",
+            "config": "traffic_rag/query_understanding/legal_evidence_profiles.py",
+        }
+        if set(manifest["script_hashes"]) != set(scripts):
+            raise ValueError("script manifest incomplete")
+        for key, rel in scripts.items():
+            if _sha(repo / rel) != manifest["script_hashes"][key]:
+                raise ValueError(f"load-bearing code changed: {key}")
         return {"passed": True}
     except (ValueError, KeyError, OSError) as exc:
         return {"passed": False, "errors": [str(exc)]}
