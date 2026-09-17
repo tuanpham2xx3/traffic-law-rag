@@ -1,0 +1,31 @@
+{
+  "case_count": 210,
+  "chunk_count": 5088,
+  "chunks_sha256": "sha256:679adf88cc84cc2f1f23ef111f7f6a2dfe65c67749b0425285ffa2ef836bad64",
+  "corpus_modified": false,
+  "generated_at": "2026-09-16T20:16:43.212581+00:00",
+  "gold_modified": false,
+  "gold_sha256": {
+    "dev_provisional.yaml": "sha256:abc0f62479ad0f992e4429cbfd465de56aacf4111532924e67ef1d96bf4353cf",
+    "holdout_candidate_provisional.yaml": "sha256:e91e644cfbf0425368bb34d56090c9efd8da5f0f3faf220f4f46466a26d5a030"
+  },
+  "model": "ag/gemini-3.1-pro-low",
+  "schema_version": "gold-v2-gemini-audit-v1",
+  "severities": {
+    "critical": 2,
+    "high": 17,
+    "low": 2,
+    "medium": 4,
+    "none": 185
+  },
+  "usage": {
+    "completion_tokens": 216398,
+    "prompt_tokens": 734560,
+    "total_tokens": 950958
+  },
+  "verdicts": {
+    "insufficient_evidence": 3,
+    "needs_fix": 22,
+    "pass": 185
+  }
+}

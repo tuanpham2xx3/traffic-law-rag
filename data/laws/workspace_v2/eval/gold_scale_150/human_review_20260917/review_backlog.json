@@ -1,0 +1,137 @@
+{
+  "schema_version": "gold-pdf-review-backlog-v1",
+  "cases": [
+    {
+      "id": "synthetic_ce3125f4759c",
+      "verdict": "risk",
+      "question": "Hệ thống quản lý giao thông thông minh bao gồm các cấu thành nào theo quy định pháp luật?",
+      "note": "đồng ý với AI audit"
+    },
+    {
+      "id": "synthetic_3d9c09b6d888",
+      "verdict": "risk",
+      "question": "Theo Nghị định 165/2024/NĐ-CP, nếu cơ quan ký kết hợp đồng không thỏa thuận được với nhà đầu tư về việc mở rộng đường cao tốc thì cơ quan này phải xử lý thế nào?",
+      "note": "đông ý với AI audit: needs_fix · Câu hỏi hỏi chung về việc 'không thỏa thuận được về việc mở rộng đường cao tốc' nhưng pháp luật có nhiều mức xử lý tùy theo giai đoạn: nếu thỏa thuận không thành công theo Điều 46 thì chuyển sang Điều 47, không thành công theo Điều 47 thì chuyển sang Điều 48. Đáp án tự chọn trường hợp mặc định tại Điều 49 (chấm dứt hợp đồng, vốn chỉ áp dụng khi không thỏa thuận được theo khoản 2 hoặc khoản 3 Điều 48 Luật Đường bộ) là vi phạm nguyên tắc không tự chọn trường hợp mặc định khi câu hỏi thiếu dữ kiện, làm thay đổi hoàn toàn kết luận. Ngoài ra, đáp án cũng thiếu yêu cầu 'thực hiện theo quy định của Nghị định số 35/2021/NĐ-CP' được quy định tại Điều 49."
+    },
+    {
+      "id": "synthetic_01c1e48c4bfd",
+      "verdict": "risk",
+      "question": "Theo Luật Trật tự, an toàn giao thông đường bộ, người điều khiển phương tiện tham gia giao thông đường bộ phải quan sát, giảm tốc độ hoặc dừng lại để bảo đảm an toàn trong những trường hợp nào?",
+      "note": "đồng ý với AI audit: insufficient_evidence · Evidence được cung cấp chỉ chứa các điểm từ a đến h của khoản 3 Điều 12 (tương ứng với 8 trường hợp), bị thiếu các điểm từ i đến n. Do đó không đủ dữ kiện để đối chiếu 13 trường hợp nêu trong expected_answer và required_facts."
+    },
+    {
+      "id": "synthetic_b94941758f44",
+      "verdict": "risk",
+      "question": "Liệt kê tất cả các tình huống bắt buộc người điều khiển phương tiện tham gia giao thông phải quan sát, giảm tốc độ hoặc dừng lại để bảo đảm an toàn theo khoản 3 Điều 12 Luật Trật tự, an toàn giao thông đường bộ.",
+      "note": "AI audit: insufficient_evidence · Câu hỏi yêu cầu liệt kê 'tất cả' các tình huống theo khoản 3 Điều 12 (bao gồm từ điểm a đến điểm n), nhưng evidence được cung cấp chỉ chứa các điểm từ a đến h, thiếu hoàn toàn các điểm i, k, l, m, n. Do đó, evidence không đủ để trả lời trọn vẹn câu hỏi."
+    },
+    {
+      "id": "synthetic_53127abed11c",
+      "verdict": "risk",
+      "question": "Trong quá trình tham gia giao thông đường bộ, có những điều kiện hoặc tình huống cụ thể nào yêu cầu người điều khiển phương tiện phải giảm tốc độ, quan sát hoặc dừng lại theo quy định của Luật Trật tự, an toàn giao thông đường bộ?",
+      "note": "AI audit: insufficient_evidence · Câu hỏi và đáp án mong đợi yêu cầu liệt kê đủ 13 tình huống (tương ứng điểm a đến n khoản 3 Điều 12). Tuy nhiên evidence cung cấp chỉ có thông tin đến điểm h, thiếu mất các tình huống từ điểm i đến điểm n."
+    },
+    {
+      "id": "synthetic_7d44ec4f341f",
+      "verdict": "risk",
+      "question": "Theo Điều 8 Luật Trật tự, an toàn giao thông đường bộ, nguyên tắc thực hiện và các nội dung của hợp tác quốc tế về trật tự, an toàn giao thông đường bộ được quy định như thế nào?",
+      "note": "AI audit: needs_fix · Câu hỏi yêu cầu liệt kê các nội dung hợp tác quốc tế nhưng expected_answer và required_facts đã bỏ sót điểm đ (giải quyết tai nạn giao thông đường bộ) và điểm e (thực hiện nội dung hợp tác quốc tế khác) của khoản 2 Điều 8 được cung cấp trong evidence. Với câu hỏi yêu cầu liệt kê toàn bộ danh sách, đáp án bắt buộc phải bao phủ đầy đủ các điểm có trong văn bản được cung cấp."
+    },
+    {
+      "id": "synthetic_8b5d4f593413",
+      "verdict": "risk",
+      "question": "Tại văn bản có mã ND-241-2026, điểm c khoản 5 Điều 27 về trách nhiệm của Ủy ban nhân dân các cấp trong việc xây dựng đường gom, đường bên được sửa đổi, bổ sung như thế nào theo khoản 2 Điều 13?",
+      "note": "AI audit: needs_fix · Câu trả lời đã làm sai lệch điều kiện pháp lý của tuyến đường: văn bản gốc quy định tuyến đường 'có lưu lượng tham gia giao thông cao và không bảo đảm trật tự, an toàn giao thông' (đặc điểm đường), nhưng câu trả lời lại viết 'có lưu lượng tham gia giao thông cao nhằm bảo đảm trật tự an toàn giao thông' (mục đích). Hơn nữa, câu trả lời bị thiếu phần 'đáp ứng nhu cầu phát triển kinh tế - xã hội, bảo đảm quốc phòng, an ninh trên địa bàn' so với nội dung sửa đổi tại evidence.\n\nNguồn gốc · 2 citation"
+    },
+    {
+      "id": "synthetic_3ba0355321ad",
+      "verdict": "risk",
+      "question": "Theo Thông tư 13/2025/TT-BCA, Mẫu số 01/TNĐS sử dụng trong công tác giải quyết tai nạn giao thông đường sắt là tên gọi của loại sổ hay biên bản nào?",
+      "note": "AI audit: needs_fix · Expected_answer có đưa thêm cụm thông tin '(sửa đổi Điều 4 Thông tư 34/2018/TT-BCA)' vốn không hề xuất hiện trong bất kỳ chunk evidence nào được cung cấp. Vi phạm nguyên tắc chỉ sử dụng evidence."
+    },
+    {
+      "id": "synthetic_4b38d7838a77",
+      "verdict": "risk",
+      "question": "Theo Luật Trật tự, an toàn giao thông đường bộ, đối với vụ tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra, giải quyết bao gồm những hoạt động nào?",
+      "note": "AI audit: needs_fix · Nội dung expected_answer và required_facts trả lời đúng và đủ theo văn bản. Tuy nhiên, trường 'supported_by' của mỗi required_fact đang liệt kê toàn bộ 8 chunk (từ điểm a đến điểm h), trong khi mỗi fact chỉ thuộc về một chunk cụ thể (ví dụ: kiểm tra nồng độ cồn chỉ thuộc điểm a)."
+    },
+    {
+      "id": "synthetic_00a3715894c2",
+      "verdict": "risk",
+      "question": "Theo Luật Trật tự, an toàn giao thông đường bộ, xe quá khổ giới hạn, xe quá tải trọng, xe bánh xích được cấp giấy phép lưu hành xe trên đường bộ trong những trường hợp cụ thể nào?",
+      "note": "AI audit: needs_fix · Trường hợp 3 trong expected_answer và required_fact 3 thiếu điều kiện '(không kể chỗ của người lái xe)' khi nhắc đến 'xe ô tô chở người đến 08 chỗ', đây là chi tiết quan trọng làm thay đổi phạm vi xe được áp dụng theo điểm c khoản 3. Ngoài ra, trường 'supported_by' của mỗi required_fact đang liệt kê cả 3 chunk thay vì map 1-1 với chunk cụ thể tương ứng."
+    },
+    {
+      "id": "synthetic_78292ee1a091",
+      "verdict": "risk",
+      "question": "Theo Thông tư 47/2024/TT-BGTVT, việc kiểm tra, đánh giá hồ sơ thiết kế cải tạo xe cơ giới bởi cơ sở đăng kiểm được thực hiện như thế nào?",
+      "note": "AI audit: needs_fix · Câu trả lời và required_facts thiếu ngoại lệ quan trọng về thời hạn 05 ngày làm việc: '(trừ các trường hợp quy định khoản 5 Điều 20 Thông tư này)' theo như ghi nhận tại khoản 2 Điều 23."
+    },
+    {
+      "id": "synthetic_ab9c9a704f71",
+      "verdict": "risk",
+      "question": "Khoản 1 Điều 10 Nghị định 238/2026/NĐ-CP đã bổ sung khoản 3a quy định mức phạt tiền và hành vi vi phạm nào đối với người điều khiển xe ô tô cứu hộ giao thông đường bộ?",
+      "note": "AI audit: needs_fix · Câu trả lời dự kiến bị thiếu hành vi vi phạm tại điểm b của khoản 3a mới được bổ sung. Khoản 3a quy định phạt tiền đối với 'một trong các hành vi sau đây', gồm điểm a (vượt quá khối lượng) và điểm b (kéo theo xe không đúng đối tượng được cứu hộ). Câu trả lời hiện tại chỉ nêu điểm a."
+    },
+    {
+      "id": "synthetic_82b3705fb08a",
+      "verdict": "risk",
+      "question": "Căn cứ khoản 1 Điều 9 Nghị định 238/2026/NĐ-CP, các hành vi vi phạm nào liên quan đến thiết bị ghi nhận hình ảnh khoang chở khách trên xe ô tô kinh doanh vận tải đã được bổ sung tại điểm b và điểm l?",
+      "note": "AI audit: needs_fix · Câu hỏi và đáp án hiểu sai cấu trúc văn bản. Theo evidence (chunk 0029), điểm b khoản 1 Điều 9 quy định 'Bổ sung điểm k, điểm l vào sau điểm i...'. Do đó, cả điểm k và điểm l mới đều được bổ sung bởi cùng một điểm b của khoản 1 Điều 9. Câu hỏi tách ra 'bổ sung tại điểm b và điểm l' và đáp án ghi 'Tại điểm b (bổ sung điểm k)' và 'Tại điểm l (sửa đổi, bổ sung)' là sai cấu trúc pháp lý (nhầm lẫn điểm l được bổ sung với một điểm độc lập của khoản 1)."
+    },
+    {
+      "id": "synthetic_77f86ecaf968",
+      "verdict": "risk",
+      "question": "Người điều khiển xe tải chở hàng vượt trọng tải cho phép tham gia giao thông sẽ bị xử phạt như thế nào?",
+      "note": "AI audit: needs_fix · Câu trả lời kết luận sai khi cho rằng 'Gói tài liệu không cung cấp mức phạt nếu tỷ lệ vượt trọng tải nằm ngoài các khoảng này'. Trong khi đó, evidence cung cấp đầy đủ các mức phạt cho các tỷ lệ vượt trọng tải khác bao gồm: 30%-50% (phạt 3-5 triệu, chunk 0517), 50%-100% (phạt 5-7 triệu, chunk 0521), 100%-150% (phạt 7-8 triệu, chunk 0526) và trên 150% (phạt 8-12 triệu, chunk 0528). Việc bỏ sót các thông tin này làm sai lệch nghiêm trọng tính đầy đủ của câu trả lời."
+    },
+    {
+      "id": "synthetic_a9d0aeaba09b",
+      "verdict": "risk",
+      "question": "Vi phạm quy định trong quá trình dạy thực hành lái xe trên xe tập lái bị phạt bao nhiêu tiền?",
+      "note": "AI audit: needs_fix · Expected answer kết luận đúng là thiếu thông tin để trả lời, nhưng lại tự ý chọn lọc chỉ 3 hành vi vi phạm để làm ví dụ, bỏ qua rất nhiều hành vi khác có trong evidence (như học viên không đeo phù hiệu 0806, chạy sai tuyến 0808, chở người sai quy định 0807, quá số lượng học viên 0828). Bên cạnh đó, các required_facts đang gộp chung tất cả chunk_ids (0811, 0812, 0815) cho mọi fact là sai lệch về trích dẫn (ví dụ: lỗi của giáo viên không thể map với chunk 0812, 0815 của cơ sở đào tạo)."
+    },
+    {
+      "id": "synthetic_666e17ae9d31",
+      "verdict": "risk",
+      "question": "Cơ sở thực hiện cấp giấy chứng nhận cho xe cơ giới không đúng quy định, tiêu chuẩn kỹ thuật sẽ bị phạt bao nhiêu tiền?",
+      "note": "AI audit: needs_fix · Nội dung câu trả lời và expected_answer hoàn toàn chính xác so với evidence khi chỉ ra sự thiếu hụt dữ kiện về loại cơ sở. Tuy nhiên, mapping trong required_facts bị sai: Fact 1 (Cơ sở thử nghiệm) và Fact 2 (Cơ sở đăng kiểm) đều đang gộp chung cả hai chunk 0867 và 0872. Cần phải trích dẫn độc lập."
+    },
+    {
+      "id": "synthetic_ff8df6fb94d9",
+      "verdict": "risk",
+      "question": "Người điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn sẽ bị phạt bao nhiêu tiền?",
+      "note": "AI audit: needs_fix · Gold chứa 2 lỗi nghiêm trọng. Thứ nhất, Expected answer khẳng định 'Tài liệu không đề cập mức phạt nếu nồng độ cồn vượt quá ngưỡng 80mg...' là hoàn toàn sai, vì evidence có chunk 0265 (phạt 18-20 triệu) và 0297 (phạt 400-600k) cho ngưỡng này. Thứ hai, câu hỏi thiếu biến số bắt buộc là 'loại phương tiện' (ví dụ Điều 8 và Điều 9 có các mức phạt hoàn toàn khác nhau cho cùng một ngưỡng nồng độ cồn) nhưng answer không yêu cầu làm rõ điều này. Ngoài ra, supported_by bị gộp chung sai."
+    },
+    {
+      "id": "synthetic_3dbf47958787",
+      "verdict": "risk",
+      "question": "Theo Luật Đường bộ, khi phát hiện nguy cơ xảy ra sự cố công trình đường cao tốc, người quản lý, sử dụng đường cao tốc có trách nhiệm gì để bảo đảm an toàn cho người và phương tiện?",
+      "note": "AI audit: needs_fix · Câu hỏi yêu cầu nêu trách nhiệm của người quản lý, sử dụng đường cao tốc khi phát hiện nguy cơ xảy ra sự cố. Theo khoản 3 Điều 51, trách nhiệm này bao gồm toàn bộ các điểm a, b, c và d (dừng sử dụng đường cao tốc, thực hiện biện pháp an toàn, bảo vệ hiện trường, thông báo cho cơ quan chức năng). Đáp án hiện tại chỉ nêu điểm b là thiếu nghiêm trọng các trách nhiệm bắt buộc khác."
+    },
+    {
+      "id": "synthetic_100b057b9855",
+      "verdict": "risk",
+      "question": "Mức phạt đối với cá nhân là chủ xe ô tô có hành vi lắp đặt, sử dụng thiết bị âm thanh, ánh sáng trên xe gây mất trật tự, an toàn giao thông đường bộ là bao nhiêu?",
+      "note": "AI audit: needs_fix · Câu trả lời đã nêu đúng mức phạt tiền từ 4.000.000 đến 6.000.000 đồng đối với cá nhân. Tuy nhiên, theo điểm h khoản 19 Điều 32 (chunk 0734), hành vi này còn bị áp dụng biện pháp khắc phục hậu quả là buộc tháo dỡ thiết bị âm thanh, ánh sáng lắp đặt trên xe. Việc thiếu thông tin về biện pháp khắc phục hậu quả làm câu trả lời pháp lý chưa đầy đủ toàn diện."
+    },
+    {
+      "id": "synthetic_71bf010b4c99",
+      "verdict": "risk",
+      "question": "Theo Thông tư 65/2024/TT-BCA, nội dung kiểm tra lý thuyết kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được thực hiện theo quy định của cơ quan nào?",
+      "note": "AI audit: needs_fix · Đáp án (gold) đang sử dụng nội dung nguyên thủy của điểm a khoản 1 Điều 6 Thông tư 65/2024/TT-BCA quy định nội dung kiểm tra theo quy định của Bộ trưởng Bộ GTVT. Tuy nhiên, bằng chứng cung cấp văn bản TT-13-2025-BCA-P1 (Điều 6) đã sửa đổi trực tiếp điều khoản này, quy định nội dung kiểm tra lý thuyết được thực hiện theo bộ câu hỏi do Cục Cảnh sát giao thông xây dựng và ban hành. Việc dùng luật đã bị sửa đổi dẫn đến sai lệch bản chất pháp lý."
+    },
+    {
+      "id": "synthetic_7597e95258ad",
+      "verdict": "risk",
+      "question": "Hành vi người điều khiển xe kéo theo rơ moóc mà khối lượng toàn bộ của rơ moóc vượt khối lượng cho phép kéo theo được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe thì bị phạt bao nhiêu tiền?",
+      "note": "AI audit: needs_fix · Câu trả lời dự kiến khẳng định mức phạt được chia làm 2 trường hợp (trên 100% đến 150% và trên 150%) là sai. Theo các bằng chứng được cung cấp, hành vi này có tới 5 mức phạt tùy thuộc vào tỷ lệ vượt: 10%-30%, 30%-50%, 50%-100%, 100%-150% và trên 150%. Việc thiếu sót các trường hợp này làm thay đổi bản chất của câu trả lời."
+    },
+    {
+      "id": "synthetic_04a784163e61",
+      "verdict": "risk",
+      "question": "Người điều khiển xe sử dụng còi vào lúc 23 giờ đêm trong khu đông dân cư thì bị xử phạt như thế nào?",
+      "note": "AI audit: needs_fix · Câu hỏi thiếu thông tin về loại phương tiện (ô tô, xe máy...). Đáp án nhận diện được việc thiếu thông tin về 'xe ưu tiên' nhưng lại vi phạm nguyên tắc khi tự mặc định mức phạt là 400.000 - 600.000 đồng (theo Điều 6) nếu không phải xe ưu tiên. Evidence cho thấy cùng hành vi này ở Điều 7 có mức phạt khác (200.000 - 400.000 đồng). Câu hỏi mập mờ dữ kiện đối tượng thì không được tự chọn một trường hợp mặc định để đưa ra mức phạt."
+    }
+  ]
+}

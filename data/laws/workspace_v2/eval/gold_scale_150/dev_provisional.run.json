@@ -1,0 +1,27 @@
+{
+  "model": "ag/gemini-3.1-pro-low",
+  "seed": 20261001,
+  "target": {
+    "direct": 40,
+    "penalty_vehicle_specific": 35,
+    "exhaustive_list": 25,
+    "cross_reference": 20,
+    "amendment_effective": 15,
+    "insufficient_context": 15
+  },
+  "accepted_by_type": {
+    "direct": 40,
+    "penalty_vehicle_specific": 35,
+    "exhaustive_list": 25,
+    "cross_reference": 20,
+    "amendment_effective": 15,
+    "insufficient_context": 15
+  },
+  "accepted": 150,
+  "rejected": [],
+  "usage": {
+    "prompt_tokens": 3543,
+    "completion_tokens": 2344,
+    "total_tokens": 5887
+  }
+}

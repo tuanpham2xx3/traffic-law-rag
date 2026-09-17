@@ -1,0 +1,2169 @@
+schema_version: ai-audited-provisional-v1
+cases:
+- id: synthetic_0d04dcc88819
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 13/2025/TT-BCA, cụm từ 'Cơ quan Cảnh sát điều tra Công an
+    cấp huyện' tại điểm b khoản 7 Điều 6 của văn bản được sửa đổi được thay thế bằng
+    cụm từ nào?
+  answerable: true
+  domain: unknown
+  expected_answer: Theo Thông tư 13/2025/TT-BCA, cụm từ 'Cơ quan Cảnh sát điều tra
+    Công an cấp huyện' tại điểm b khoản 7 Điều 6 được thay thế bằng cụm từ 'Cơ quan
+    Cảnh sát điều tra Công an cấp tỉnh'.
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  required_facts:
+  - text: Thông tư 13/2025/TT-BCA quy định thay thế cụm từ 'Cơ quan Cảnh sát điều
+      tra Công an cấp huyện' bằng cụm từ 'Cơ quan Cảnh sát điều tra Công an cấp tỉnh'.
+    supported_by: &id001
+    - TT-13-2025-BCA-P1::dieu_10::khoan_4::diem_b::0138
+  - text: Vị trí thay thế bao gồm điểm b khoản 7 Điều 6.
+    supported_by: *id001
+  expected_citations: *id001
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-13-2025-BCA-P1
+    source_page: 22
+    primary_chunk_id: TT-13-2025-BCA-P1::dieu_10::khoan_5::diem_b::0141
+    source_group: TT-13-2025-BCA-P1|Điều 10|5
+    risk_note: Câu hỏi mang tính chất tra cứu văn bản sửa đổi, có thể người dùng không
+      biết rõ văn bản gốc là gì nhưng vẫn có thể tra cứu sự thay đổi câu chữ dựa trên
+      số hiệu Điều, khoản.
+- id: synthetic_b1859a461b9e
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 13/2025/TT-BCA, mẫu số 01 ban hành kèm theo Thông tư số
+    36/2023/TT-BCA được thay thế bằng mẫu số nào?
+  answerable: true
+  domain: unknown
+  expected_answer: Theo Thông tư 13/2025/TT-BCA, mẫu số 01 ban hành kèm theo Thông
+    tư số 36/2023/TT-BCA được thay thế bằng mẫu số 01/36 ban hành kèm theo Thông tư
+    này.
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  required_facts:
+  - text: Mẫu số 01 ban hành kèm theo Thông tư số 36/2023/TT-BCA được thay thế.
+    supported_by: &id002
+    - TT-13-2025-BCA-P1::dieu_3::khoan_7::0109
+  - text: Mẫu thay thế là mẫu số 01/36 ban hành kèm theo Thông tư 13/2025/TT-BCA.
+    supported_by: *id002
+  expected_citations: *id002
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-13-2025-BCA-P1
+    source_page: 18
+    primary_chunk_id: TT-13-2025-BCA-P1::dieu_4::0110
+    source_group: TT-13-2025-BCA-P1|Điều 4|
+    risk_note: Hỏi trực tiếp về việc thay đổi biểu mẫu giữa các Thông tư.
+- id: synthetic_b57a4710de07
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 13/2025/TT-BCA, khi xác minh ban đầu phát hiện vụ tai nạn
+    giao thông có dấu hiệu tội phạm, Phòng Cảnh sát giao thông phải bàn giao hồ sơ
+    cho cơ quan nào trong Quân đội nhân dân?
+  answerable: true
+  domain: unknown
+  expected_answer: Theo Thông tư 13/2025/TT-BCA, Phòng Cảnh sát giao thông phải bàn
+    giao toàn bộ hồ sơ, tài liệu, phương tiện có liên quan đến vụ tai nạn giao thông
+    cho Cơ quan điều tra hình sự trong Quân đội nhân dân có thẩm quyền để giải quyết.
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  required_facts:
+  - text: Khi tai nạn giao thông có dấu hiệu tội phạm, Phòng Cảnh sát giao thông phải
+      bàn giao hồ sơ, tài liệu, phương tiện.
+    supported_by: &id003
+    - TT-13-2025-BCA-P1::dieu_2::khoan_18::0091
+  - text: Cơ quan tiếp nhận là Cơ quan điều tra hình sự trong Quân đội nhân dân có
+      thẩm quyền.
+    supported_by: *id003
+  expected_citations: *id003
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-13-2025-BCA-P1
+    source_page: 16
+    primary_chunk_id: TT-13-2025-BCA-P1::dieu_2::khoan_18::0091
+    source_group: TT-13-2025-BCA-P1|Điều 2|18
+    risk_note: Quy định rõ ràng về thẩm quyền chuyển giao hồ sơ vụ án.
+- id: synthetic_e52bd0848263
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 13/2025/TT-BCA, trường hợp Giấy phép lái xe hết thời hạn
+    sử dụng dưới 03 tháng mà người xin đổi không có đơn trình bày lý do và xác nhận
+    của cơ quan, đơn vị công tác thì xử lý như thế nào?
+  answerable: true
+  domain: unknown
+  expected_answer: Theo Thông tư 13/2025/TT-BCA, nếu không có đơn trình bày lý do
+    và xác nhận của cơ quan, đơn vị công tác thì người đó phải sát hạch lại lý thuyết
+    đạt yêu cầu mới được đổi Giấy phép lái xe.
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  required_facts:
+  - text: Giấy phép lái xe hết thời hạn sử dụng dưới 03 tháng.
+    supported_by: &id004
+    - TT-13-2025-BCA-P1::dieu_7::khoan_5::0126
+  - text: Không có đơn trình bày lý do và xác nhận của cơ quan, đơn vị công tác.
+    supported_by: *id004
+  - text: Phải sát hạch lại lý thuyết đạt yêu cầu mới được đổi Giấy phép lái xe.
+    supported_by: *id004
+  expected_citations: *id004
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-13-2025-BCA-P1
+    source_page: 21
+    primary_chunk_id: TT-13-2025-BCA-P1::dieu_7::khoan_5::0126
+    source_group: TT-13-2025-BCA-P1|Điều 7|5
+    risk_note: Câu hỏi chỉ giới hạn trong quy định của chunk được trích xuất (khoản
+      5 Điều 7 sửa đổi Điều 36).
+- id: synthetic_4d9ca5ec5a0c
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 13/2025/TT-BCA, khi phát hiện vụ tai nạn giao thông có dấu
+    hiệu tội phạm theo quy định tại Điều 272 Bộ luật Hình sự năm 2015, cán bộ Phòng
+    Cảnh sát giao thông phải báo cáo, đề xuất với ai?
+  answerable: true
+  domain: unknown
+  expected_answer: Theo Thông tư 13/2025/TT-BCA, cán bộ Phòng Cảnh sát giao thông
+    phải báo cáo, đề xuất Trưởng phòng để chỉ đạo, điều tra giải quyết vụ tai nạn
+    giao thông.
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  required_facts:
+  - text: Vụ tai nạn giao thông có dấu hiệu tội phạm theo Điều 272 Bộ luật Hình sự.
+    supported_by: &id005
+    - TT-13-2025-BCA-P1::dieu_2::khoan_12::0082
+  - text: Cán bộ Phòng Cảnh sát giao thông phải báo cáo, đề xuất Trưởng phòng.
+    supported_by: *id005
+  - text: Mục đích báo cáo là để chỉ đạo, điều tra giải quyết vụ việc.
+    supported_by: *id005
+  expected_citations: *id005
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-13-2025-BCA-P1
+    source_page: 15
+    primary_chunk_id: TT-13-2025-BCA-P1::dieu_2::khoan_13::0083
+    source_group: TT-13-2025-BCA-P1|Điều 2|13
+    risk_note: Chỉ đề cập cụ thể đến chức danh Trưởng phòng theo quy định của điều
+      khoản.
+- id: synthetic_b62e1e6bee42
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 13/2025/TT-BCA, đối với cấp xã có số lượng xe vượt quá khả
+    năng đăng ký, ngoài Công an cấp xã đó trực tiếp đăng ký, cơ quan nào sẽ được giao
+    hỗ trợ tổ chức đăng ký xe theo cụm?
+  answerable: true
+  domain: unknown
+  expected_answer: Theo Thông tư 13/2025/TT-BCA, sẽ giao Công an cấp xã liền kề đã
+    được phân cấp đăng ký xe hỗ trợ tổ chức đăng ký xe theo cụm cho tổ chức, cá nhân
+    trong nước có trụ sở, nơi cư trú tại địa bàn.
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  required_facts:
+  - text: Cấp xã có số lượng xe vượt quá khả năng đăng ký.
+    supported_by: &id006
+    - TT-13-2025-BCA-P1::dieu_12::khoan_5::diem_a::0165
+  - text: Giao Công an cấp xã liền kề đã được phân cấp đăng ký xe hỗ trợ.
+    supported_by: *id006
+  - text: Hỗ trợ tổ chức đăng ký xe theo cụm tại địa bàn.
+    supported_by: *id006
+  expected_citations: *id006
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-13-2025-BCA-P1
+    source_page: 27
+    primary_chunk_id: TT-13-2025-BCA-P1::dieu_12::khoan_5::diem_a::0165
+    source_group: TT-13-2025-BCA-P1|Điều 12|5
+    risk_note: Hỏi về thủ tục hành chính hỗ trợ đăng ký xe tại địa bàn quá tải.
+- id: synthetic_9935feb216c0
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 13/2025/TT-BCA, khi tiếp nhận hồ sơ đăng ký xe lần đầu trực
+    tuyến toàn trình từ cổng dịch vụ công, cán bộ đăng ký xe có phải thực hiện việc
+    chà số máy, số khung của xe không?
+  answerable: true
+  domain: unknown
+  expected_answer: Theo Thông tư 13/2025/TT-BCA, khi tiếp nhận hồ sơ đăng ký xe lần
+    đầu trực tuyến toàn trình, cán bộ đăng ký xe không phải thực hiện việc kiểm tra
+    thực tế xe, chà số máy, số khung của xe, chụp ảnh xe theo quy định.
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  required_facts:
+  - text: Tiếp nhận hồ sơ đăng ký xe lần đầu trực tuyến toàn trình từ cổng dịch vụ
+      công, Ứng dụng định danh quốc gia.
+    supported_by: &id007
+    - TT-13-2025-BCA-P1::dieu_12::khoan_7::0170
+  - text: Cán bộ đăng ký xe không phải thực hiện chà số máy, số khung của xe.
+    supported_by: *id007
+  expected_citations: *id007
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-13-2025-BCA-P1
+    source_page: 27
+    primary_chunk_id: TT-13-2025-BCA-P1::dieu_12::khoan_5::diem_c::0167
+    source_group: TT-13-2025-BCA-P1|Điều 12|5
+    risk_note: Quy định ngoại lệ rõ ràng khi làm thủ tục trực tuyến toàn trình.
+- id: synthetic_3827c966fab2
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 13/2025/TT-BCA, cán bộ, chiến sĩ có Giấy phép lái xe trong
+    Công an nhân dân khi thôi làm nhiệm vụ an ninh thì giấy phép lái xe đang sử dụng
+    được xử lý như thế nào?
+  answerable: true
+  domain: unknown
+  expected_answer: Theo Thông tư 13/2025/TT-BCA, cán bộ, chiến sĩ khi thôi làm nhiệm
+    vụ an ninh thì được đổi Giấy phép lái xe đang sử dụng sang mẫu Giấy phép lái xe
+    ban hành kèm theo Thông tư của Bộ trưởng Bộ Công an quy định về sát hạch, cấp
+    Giấy phép lái xe; cấp, sử dụng Giấy phép lái xe quốc tế.
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  required_facts:
+  - text: Cán bộ, chiến sĩ có Giấy phép lái xe trong Công an nhân dân.
+    supported_by: &id008
+    - TT-13-2025-BCA-P1::dieu_7::khoan_6::0127
+  - text: Khi thôi làm nhiệm vụ an ninh.
+    supported_by: *id008
+  - text: Được đổi sang mẫu Giấy phép lái xe theo Thông tư quy định về sát hạch, cấp
+      Giấy phép lái xe của Bộ trưởng Bộ Công an.
+    supported_by: *id008
+  expected_citations: *id008
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-13-2025-BCA-P1
+    source_page: 21
+    primary_chunk_id: TT-13-2025-BCA-P1::dieu_7::khoan_6::0127
+    source_group: TT-13-2025-BCA-P1|Điều 7|6
+    risk_note: Hỏi về quyền lợi chuyển đổi GPLX khi thay đổi nhiệm vụ công tác.
+- id: synthetic_ba70ea286bd9
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Mức phạt tiền đối với cá nhân, tổ chức là chủ xe ô tô có hành vi lắp kính
+    chắn gió của xe không phải là loại kính an toàn được quy định là bao nhiêu?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Cá nhân, tổ chức là chủ xe ô tô, xe chở người bốn bánh có gắn động
+    cơ, xe chở hàng bốn bánh có gắn động cơ, xe máy chuyên dùng và các loại xe tương
+    tự xe ô tô thực hiện hành vi lắp kính chắn gió, kính cửa của xe không phải là
+    loại kính an toàn sẽ bị phạt tiền từ 300.000 đồng đến 400.000 đồng đối với cá
+    nhân, từ 600.000 đồng đến 800.000 đồng đối với tổ chức.
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Phạt tiền từ 300.000 đồng đến 400.000 đồng đối với cá nhân
+    supported_by: &id009
+    - ND-168-2024::dieu_32::khoan_2::diem_a::0651
+  - text: Phạt tiền từ 600.000 đồng đến 800.000 đồng đối với tổ chức
+    supported_by: *id009
+  expected_citations: *id009
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 64
+    primary_chunk_id: ND-168-2024::dieu_32::khoan_2::diem_a::0651
+    source_group: ND-168-2024|Điều 32|2
+    risk_note: Chỉ lấy thông tin từ phần văn bản liên quan đến chủ xe ô tô, không
+      khái quát hóa mức phạt chung.
+- id: synthetic_98fd2cf16f9b
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Người điều khiển xe ô tô chở khách có hành vi sử dụng thẻ nhận dạng lái
+    xe của lái xe khác để đăng nhập thông tin thì bị xử phạt như thế nào?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng đối với người điều
+    khiển xe ô tô chở khách không sử dụng thẻ nhận dạng lái xe để đăng nhập thông
+    tin theo quy định hoặc sử dụng thẻ nhận dạng lái xe của lái xe khác để đăng nhập
+    thông tin.
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng
+    supported_by: &id010
+    - ND-168-2024::dieu_20::khoan_5::diem_k::0490
+  expected_citations: *id010
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 47
+    primary_chunk_id: ND-168-2024::dieu_20::khoan_5::diem_k::0490
+    source_group: ND-168-2024|Điều 20|5
+    risk_note: Xác định rõ loại phương tiện là xe ô tô chở khách dựa trên evidence.
+- id: synthetic_ceadea9e6dfe
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Người điều khiển xe ô tô cứu hộ giao thông đường bộ không lắp thiết bị
+    giám sát hành trình thì bị xử phạt tiền và trừ điểm giấy phép lái xe như thế nào?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Hành vi điều khiển xe ô tô cứu hộ giao thông đường bộ không lắp
+    thiết bị giám sát hành trình (hoặc có lắp nhưng không có tác dụng, làm sai lệch
+    dữ liệu) bị phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng. Ngoài ra, người điều
+    khiển phương tiện còn bị trừ điểm giấy phép lái xe 02 điểm.
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng
+    supported_by: &id011
+    - ND-168-2024::dieu_29::khoan_3::0637
+    - ND-168-2024::dieu_29::khoan_4::0638
+  - text: Bị trừ điểm giấy phép lái xe 02 điểm
+    supported_by: *id011
+  expected_citations: *id011
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 62
+    primary_chunk_id: ND-168-2024::dieu_29::khoan_3::0637
+    source_group: ND-168-2024|Điều 29|3
+    risk_note: Cần nêu đầy đủ cả hình thức phạt tiền và hình thức phạt bổ sung là
+      trừ điểm giấy phép lái xe đối với xe cứu hộ giao thông.
+- id: synthetic_316688547924
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Cá nhân có hành vi không tuân thủ đúng quy trình, quy chuẩn kỹ thuật trong
+    kiểm định xe máy chuyên dùng thì bị phạt tiền bao nhiêu?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với cá nhân
+    có hành vi không tuân thủ đúng quy định tại các quy trình, quy chuẩn kỹ thuật
+    có liên quan trong chứng nhận, kiểm định xe cơ giới, xe máy chuyên dùng, phụ tùng
+    xe cơ giới.
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng
+    supported_by: &id012
+    - ND-168-2024::dieu_40::khoan_1::diem_a::0856
+  expected_citations: *id012
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 85
+    primary_chunk_id: ND-168-2024::dieu_40::khoan_1::diem_a::0856
+    source_group: ND-168-2024|Điều 40|1
+    risk_note: Đảm bảo đối tượng là 'cá nhân' và đối tượng kiểm định bao gồm 'xe máy
+      chuyên dùng'.
+- id: synthetic_daec24e04318
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: exhaustive_list
+  question: Theo Thông tư 47/2024/TT-BGTVT, cơ sở đăng kiểm thực hiện kiểm tra hồ
+    sơ đề nghị kiểm định theo những trình tự nào đối với trường hợp nhận hồ sơ trực
+    tiếp và nhận hồ sơ qua hệ thống trực tuyến?
+  answerable: true
+  domain: inspection_procedures
+  expected_answer: 'Cơ sở đăng kiểm kiểm tra hồ sơ theo các trình tự sau:
+
+    1. Trường hợp nhận hồ sơ trực tiếp không đầy đủ, cơ sở hướng dẫn chủ xe hoàn thiện
+    hồ sơ.
+
+    2. Trường hợp nhận hồ sơ trực tiếp mà xe thuộc diện từ chối kiểm định hoặc đã
+    được cấp miễn kiểm định lần đầu, cơ sở gửi thông báo từ chối trực tiếp cho chủ
+    xe.
+
+    3. Trường hợp nhận hồ sơ trực tiếp đầy đủ, xe không bị từ chối và chưa được miễn
+    kiểm định lần đầu, cơ sở lập phiếu kiểm soát kiểm định.
+
+    4. Trường hợp nhận hồ sơ qua hệ thống trực tuyến, cơ sở đăng kiểm thực hiện các
+    bước kiểm tra, hướng dẫn, thông báo hoặc lập phiếu tương tự như trường hợp nhận
+    trực tiếp nhưng thao tác trên hệ thống trực tuyến.'
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  required_facts:
+  - text: Trường hợp nhận hồ sơ trực tiếp không đầy đủ, cơ sở đăng kiểm hướng dẫn
+      chủ xe hoàn thiện hồ sơ.
+    supported_by: &id013
+    - TT-47-2024-BGTVT::dieu_6::khoan_2::diem_a::0036
+    - TT-47-2024-BGTVT::dieu_6::khoan_2::diem_b::0037
+  - text: Trường hợp nhận hồ sơ trực tiếp mà xe thuộc trường hợp bị từ chối kiểm định
+      hoặc đã được cấp miễn kiểm định lần đầu, cơ sở đăng kiểm thông báo gửi trực
+      tiếp cho chủ xe.
+    supported_by: *id013
+  - text: Trường hợp nhận hồ sơ trực tiếp đầy đủ, xe không bị từ chối kiểm định và
+      chưa được cấp miễn kiểm định lần đầu, cơ sở đăng kiểm lập phiếu kiểm soát kiểm
+      định.
+    supported_by: *id013
+  - text: Trường hợp nhận hồ sơ qua hệ thống trực tuyến, cơ sở đăng kiểm thực hiện
+      các bước tương tự như nhận trực tiếp trên hệ thống trực tuyến.
+    supported_by: *id013
+  expected_citations: *id013
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-47-2024-BGTVT
+    source_page: 4
+    primary_chunk_id: TT-47-2024-BGTVT::dieu_6::khoan_2::diem_a::0036
+    source_group: TT-47-2024-BGTVT|Điều 6|2
+    risk_note: Câu hỏi yêu cầu liệt kê đầy đủ quy trình xử lý cho cả 2 hình thức nộp
+      hồ sơ. Các điều kiện phụ như lý do từ chối không cần liệt kê chi tiết vì đã
+      nằm ngoài phạm vi cốt lõi của bước tiếp nhận.
+- id: synthetic_154a0c39fc48
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: exhaustive_list
+  question: Theo Luật Đường bộ 2024, các công trình phụ trợ gắn liền với đường bộ
+    bao gồm những loại công trình, thiết bị nào?
+  answerable: true
+  domain: road_infrastructure
+  expected_answer: 'Công trình phụ trợ gắn liền với đường bộ bao gồm:
+
+    1. Báo hiệu đường bộ (trừ hiệu lệnh của người điều khiển giao thông).
+
+    2. Công trình an toàn giao thông đường bộ.
+
+    3. Hệ thống thoát nước đường bộ.
+
+    4. Tường chắn, kè bảo vệ đường bộ.
+
+    5. Cọc mốc giải phóng mặt bằng.
+
+    6. Công trình, bộ phận công trình, thiết bị thuộc hệ thống giao thông thông minh,
+    thu thập dữ liệu, quan trắc và công trình phụ trợ khác.'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  required_facts:
+  - text: Báo hiệu đường bộ, trừ hiệu lệnh của người điều khiển giao thông.
+    supported_by: &id014
+    - LAW-DUONGBO-2024::dieu_22::khoan_1::diem_a::0211
+    - LAW-DUONGBO-2024::dieu_22::khoan_1::diem_b::0212
+    - LAW-DUONGBO-2024::dieu_22::khoan_1::diem_c::0213
+    - LAW-DUONGBO-2024::dieu_22::khoan_1::diem_d::0214
+    - LAW-DUONGBO-2024::dieu_22::khoan_1::diem_dd::0215
+    - LAW-DUONGBO-2024::dieu_22::khoan_1::diem_e::0216
+  - text: Công trình an toàn giao thông đường bộ.
+    supported_by: *id014
+  - text: Hệ thống thoát nước đường bộ.
+    supported_by: *id014
+  - text: Tường chắn, kè bảo vệ đường bộ.
+    supported_by: *id014
+  - text: Cọc mốc giải phóng mặt bằng.
+    supported_by: *id014
+  - text: Công trình, bộ phận công trình, thiết bị lắp đặt vào công trình thuộc hệ
+      thống quản lý giao thông thông minh, thu thập xử lý dữ liệu, quan trắc và công
+      trình phụ trợ khác.
+    supported_by: *id014
+  expected_citations: *id014
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: LAW-DUONGBO-2024
+    source_page: 20
+    primary_chunk_id: LAW-DUONGBO-2024::dieu_22::khoan_1::diem_e::0216
+    source_group: LAW-DUONGBO-2024|Điều 22|1
+    risk_note: Phải liệt kê đủ 6 điểm từ a đến e thuộc khoản 1 Điều 22.
+- id: synthetic_83f84be737c5
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: exhaustive_list
+  question: Theo Luật Đường bộ 2024, hoạt động sửa chữa định kỳ đối với kết cấu hạ
+    tầng đường bộ bao gồm những công việc nào?
+  answerable: true
+  domain: road_infrastructure
+  expected_answer: 'Sửa chữa định kỳ bao gồm:
+
+    1. Sửa chữa khiếm khuyết, hư hỏng công trình, hạng mục công trình, thay thế thiết
+    bị định kỳ về thời hạn hoặc tần suất khai thác theo tiêu chuẩn, quy chuẩn.
+
+    2. Bổ sung báo hiệu đường bộ, công trình an toàn giao thông và thiết bị khác để
+    bảo đảm giao thông an toàn, cải thiện tình trạng công trình.
+
+    3. Sửa chữa, nâng cấp kho chứa trang thiết bị, vật tư dự phòng; mua sắm bổ sung
+    vật tư phòng chống thiên tai và cứu nạn.
+
+    4. Sửa chữa, nâng cấp hệ thống giao thông thông minh, trung tâm điều hành, thiết
+    bị vận hành, bảo trì, hệ thống thu phí và công trình kiểm soát tải trọng.'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  required_facts:
+  - text: Sửa chữa khiếm khuyết, hư hỏng công trình, thay thế bộ phận, thiết bị lắp
+      đặt vào công trình được thực hiện định kỳ theo thời hạn hoặc tần suất khai thác.
+    supported_by: &id015
+    - LAW-DUONGBO-2024::dieu_35::khoan_4::diem_a::0376
+    - LAW-DUONGBO-2024::dieu_35::khoan_4::diem_b::0377
+    - LAW-DUONGBO-2024::dieu_35::khoan_4::diem_c::0378
+    - LAW-DUONGBO-2024::dieu_35::khoan_4::diem_d::0379
+  - text: Bổ sung báo hiệu đường bộ, công trình an toàn giao thông và thiết bị công
+      trình khác để bảo đảm giao thông an toàn và cải thiện tình trạng kỹ thuật.
+    supported_by: *id015
+  - text: Sửa chữa, nâng cấp kho chứa trang thiết bị, vật tư dự phòng và mua sắm bổ
+      sung vật tư phục vụ phòng chống thiên tai, cứu nạn.
+    supported_by: *id015
+  - text: Sửa chữa, nâng cấp hệ thống quản lý giao thông thông minh, trung tâm điều
+      hành, hệ thống thu phí, kiểm soát tải trọng và thiết bị quản lý vận hành đường
+      bộ.
+    supported_by: *id015
+  expected_citations: *id015
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: LAW-DUONGBO-2024
+    source_page: 35
+    primary_chunk_id: LAW-DUONGBO-2024::dieu_35::khoan_4::diem_d::0379
+    source_group: LAW-DUONGBO-2024|Điều 35|4
+    risk_note: Chỉ lấy khoản 4 (sửa chữa định kỳ), tránh nhầm lẫn sang khoản 5 (sửa
+      chữa đột xuất) mặc dù nằm cùng package.
+- id: synthetic_6c4078846d30
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: exhaustive_list
+  question: Theo Luật Đường bộ 2024, chiều rộng phần đất để bảo vệ, bảo trì đường
+    bộ ngoài đô thị được xác định dựa trên các nguyên tắc nào tương ứng với từng loại
+    địa hình, công trình?
+  answerable: true
+  domain: road_infrastructure
+  expected_answer: 'Nguyên tắc xác định chiều rộng phần đất để bảo vệ, bảo trì đường
+    bộ ngoài đô thị gồm:
+
+    1. Đối với đường bộ có nền đắp: Xác định từ chân ta luy nền đường ra bên ngoài.
+
+    2. Đối với đường bộ có nền đào: Xác định từ mép ngoài cùng của rãnh đỉnh ra bên
+    ngoài; nếu không có rãnh đỉnh thì từ mép trên cùng đỉnh mái ta luy dương nền đường.
+
+    3. Đối với cầu, cống, rãnh, hố thu: Xác định từ mép ngoài bộ phận kết cấu ngoài
+    cùng trở ra (với cầu cạn, cầu vượt thì từ mép ngoài móng các mố trụ, mép ngoài
+    kết cấu cầu).
+
+    4. Đối với các trường hợp khác: Nằm dọc phía ngoài lề đường, cách lề đường một
+    khoảng đủ xây rãnh thoát nước, nhưng không nhỏ hơn 01 mét.'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  required_facts:
+  - text: Đối với đường bộ có nền đắp, phần đất bảo vệ, bảo trì xác định từ chân ta
+      luy nền đường ra bên ngoài.
+    supported_by: &id016
+    - LAW-DUONGBO-2024::dieu_14::khoan_1::diem_a::0098
+    - LAW-DUONGBO-2024::dieu_14::khoan_1::diem_b::0099
+    - LAW-DUONGBO-2024::dieu_14::khoan_1::diem_c::0100
+    - LAW-DUONGBO-2024::dieu_14::khoan_1::diem_d::0101
+  - text: Đối với đường bộ có nền đào, xác định từ mép ngoài cùng của rãnh đỉnh ra
+      bên ngoài, hoặc từ mép trên cùng đỉnh mái ta luy dương nếu không có rãnh đỉnh.
+    supported_by: *id016
+  - text: Đối với cầu, cống, rãnh, hố thu và hạng mục công trình đường bộ, xác định
+      từ mép ngoài bộ phận kết cấu ngoài cùng trở ra.
+    supported_by: *id016
+  - text: Đối với cầu cạn, cầu vượt trên cao, xác định từ mép ngoài trở ra của móng
+      mố, trụ, mép ngoài kết cấu cầu.
+    supported_by: *id016
+  - text: Đối với trường hợp không thuộc nền đắp, nền đào, cầu cống, phần đất nằm
+      dọc phía ngoài lề đường, đủ xây rãnh thoát nước và không nhỏ hơn 01 mét.
+    supported_by: *id016
+  expected_citations: *id016
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: LAW-DUONGBO-2024
+    source_page: 9
+    primary_chunk_id: LAW-DUONGBO-2024::dieu_14::khoan_1::diem_b::0099
+    source_group: LAW-DUONGBO-2024|Điều 14|1
+    risk_note: Bao quát hết từ điểm a đến d khoản 1.
+- id: synthetic_ea9bc6f09832
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: exhaustive_list
+  question: Theo Luật Đường bộ 2024, chính sách phát triển kết cấu hạ tầng đường bộ
+    bao gồm những nội dung nào?
+  answerable: true
+  domain: road_infrastructure
+  expected_answer: 'Chính sách phát triển kết cấu hạ tầng đường bộ bao gồm:
+
+    1. Tập trung nguồn lực phát triển kết cấu hạ tầng hiện đại, thích ứng biến đổi
+    khí hậu, thân thiện môi trường; kết nối đồng bộ đường bộ và các phương thức vận
+    tải khác.
+
+    2. Xây dựng cơ chế huy động nguồn lực xã hội, đa dạng hình thức, phương thức đầu
+    tư, xây dựng, quản lý, vận hành, bảo trì.
+
+    3. Ưu tiên phát triển đường cao tốc, công trình trọng điểm kết nối vùng/đô thị/quốc
+    tế.
+
+    4. Ưu tiên hạ tầng tại vùng đồng bào dân tộc thiểu số, miền núi, hải đảo, biên
+    giới.
+
+    5. Ưu tiên hạ tầng dễ tiếp cận, an toàn cho đối tượng dễ tổn thương; hạ tầng tại
+    đô thị để giảm ùn tắc; tuyến đường tuần tra biên giới, ven biển phục vụ kinh tế
+    và quốc phòng, an ninh.'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  required_facts:
+  - text: Tập trung các nguồn lực phát triển kết cấu hạ tầng đường bộ hiện đại, thích
+      ứng biến đổi khí hậu, thân thiện môi trường, kết nối đồng bộ.
+    supported_by: &id017
+    - LAW-DUONGBO-2024::dieu_4::khoan_1::diem_a::0017
+    - LAW-DUONGBO-2024::dieu_4::khoan_1::diem_b::0018
+    - LAW-DUONGBO-2024::dieu_4::khoan_1::diem_c::0019
+  - text: Xây dựng cơ chế đẩy mạnh huy động nguồn lực xã hội, đa dạng hình thức đầu
+      tư, xây dựng, quản lý, vận hành, khai thác, bảo trì.
+    supported_by: *id017
+  - text: Ưu tiên phát triển đường cao tốc, các công trình trọng điểm kết nối vùng,
+      khu vực, đô thị, trung tâm trong nước và quốc tế.
+    supported_by: *id017
+  - text: Ưu tiên hạ tầng vùng đồng bào dân tộc thiểu số, miền núi, hải đảo, biên
+      giới và hạ tầng dễ tiếp cận, bảo đảm an toàn cho đối tượng dễ bị tổn thương.
+    supported_by: *id017
+  - text: Ưu tiên hạ tầng tại đô thị giảm ùn tắc và đường tuần tra biên giới, ven
+      biển phục vụ phát triển kinh tế, quốc phòng, an ninh.
+    supported_by: *id017
+  expected_citations: *id017
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: LAW-DUONGBO-2024
+    source_page: 2
+    primary_chunk_id: LAW-DUONGBO-2024::dieu_4::khoan_1::diem_c::0019
+    source_group: LAW-DUONGBO-2024|Điều 4|1
+    risk_note: Chỉ tập trung vào Khoản 1 về 'kết cấu hạ tầng', bỏ qua các khoản 2,
+      3 về vận tải và hoạt động khuyến khích khác.
+- id: synthetic_4336fd3e2ca3
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: exhaustive_list
+  question: Theo Luật Đường bộ 2024, chiều rộng hành lang an toàn đường bộ được xác
+    định dựa trên những nguyên tắc nào đối với từng loại đường và công trình cụ thể?
+  answerable: true
+  domain: road_infrastructure
+  expected_answer: 'Chiều rộng hành lang an toàn đường bộ được xác định theo các nguyên
+    tắc:
+
+    1. Đường ngoài đô thị: Từ mép ngoài phần đất bảo vệ, bảo trì theo quy mô, cấp
+    kỹ thuật của đường.
+
+    2. Đường đô thị: Từ mép ngoài phần đất bảo vệ, bảo trì đến chỉ giới đường đỏ nhưng
+    không lớn hơn chiều rộng hành lang đường ngoài đô thị cùng cấp.
+
+    3. Cầu, bến phà, cầu phao: Theo chiều dọc/ngang công trình phụ thuộc cấp sông,
+    quy mô; với cầu cạn, cầu vượt trên cao tính từ mép ngoài phần đất bảo vệ, bảo
+    trì cầu.
+
+    4. Hầm đường bộ: Từ mép ngoài phần đất bảo vệ công trình hầm ra xung quanh.
+
+    5. Đường có kè, tường chắn bảo vệ: Từ mép ngoài kè, tường chắn trở ra (nhưng không
+    vượt quá giới hạn chiều rộng quy định tại các trường hợp trên).
+
+    6. Đường thôn, ngõ, ngách, hẻm đô thị và đường không cho ô tô đi: Không bắt buộc
+    bố trí hành lang an toàn.'
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  required_facts:
+  - text: Đối với đường ngoài đô thị, hành lang an toàn xác định từ mép ngoài phần
+      đất bảo vệ, bảo trì đường bộ theo quy mô, cấp kỹ thuật của đường.
+    supported_by: &id018
+    - LAW-DUONGBO-2024::dieu_15::khoan_1::diem_a::0115
+    - LAW-DUONGBO-2024::dieu_15::khoan_1::diem_b::0116
+    - LAW-DUONGBO-2024::dieu_15::khoan_1::diem_c::0117
+    - LAW-DUONGBO-2024::dieu_15::khoan_1::diem_d::0118
+    - LAW-DUONGBO-2024::dieu_15::khoan_1::diem_dd::0119
+    - LAW-DUONGBO-2024::dieu_15::khoan_1::diem_e::0120
+  - text: Đối với đường đô thị, hành lang an toàn xác định từ mép ngoài phần đất bảo
+      vệ, bảo trì đến chỉ giới đường đỏ, không lớn hơn chiều rộng hành lang đường
+      ngoài đô thị cùng cấp.
+    supported_by: *id018
+  - text: Đối với cầu, bến phà, cầu phao, hành lang an toàn xác định theo chiều dọc,
+      ngang phụ thuộc cấp sông, quy mô (hoặc từ mép ngoài phần đất bảo vệ với cầu
+      cạn, cầu vượt).
+    supported_by: *id018
+  - text: Đối với hầm đường bộ, hành lang an toàn xác định từ mép ngoài phần đất bảo
+      vệ công trình hầm ra xung quanh.
+    supported_by: *id018
+  - text: Đối với đường có kè, tường chắn, hành lang an toàn xác định từ mép ngoài
+      kè, tường chắn trở ra nhưng không vượt quá chiều rộng hành lang quy định.
+    supported_by: *id018
+  - text: Đối với đường thôn, ngõ, ngách, kiệt, hẻm đô thị và đường không cho xe ô
+      tô di chuyển, không bắt buộc bố trí hành lang an toàn.
+    supported_by: *id018
+  expected_citations: *id018
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: LAW-DUONGBO-2024
+    source_page: 11
+    primary_chunk_id: LAW-DUONGBO-2024::dieu_15::khoan_1::diem_c::0117
+    source_group: LAW-DUONGBO-2024|Điều 15|1
+    risk_note: Phủ hết các điểm a, b, c, d, đ, e của Khoản 1 Điều 15.
+- id: synthetic_d12dd9d13dac
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: cross_reference
+  question: Theo khoản 3 Điều 10 Thông tư 79/2024/TT-BCA, để chứng minh tư cách chủ
+    xe khi đăng ký xe, chủ xe là tổ chức (bao gồm cả cơ quan ngoại giao, cơ quan lãnh
+    sự, tổ chức quốc tế, doanh nghiệp quân đội và các tổ chức khác) cần sử dụng và
+    xuất trình những giấy tờ, thủ tục gì?
+  answerable: true
+  domain: vehicle_registration_plates
+  expected_answer: 'Theo khoản 3 Điều 10 Thông tư 79/2024/TT-BCA, quy định về giấy
+    tờ đối với chủ xe là tổ chức như sau:
+
+    1. Đối với cơ quan đại diện ngoại giao, cơ quan lãnh sự và cơ quan đại diện của
+    tổ chức quốc tế tại Việt Nam: Cần Giấy giới thiệu của Cục Lễ tân Nhà nước, Bộ
+    Ngoại giao hoặc Sở Ngoại vụ.
+
+    2. Đối với các tổ chức khác:
+
+    - Sử dụng tài khoản định danh điện tử mức độ 2 để thực hiện trên cổng dịch vụ
+    công. Trường hợp chưa được cấp tài khoản này thì xuất trình thông báo mã số thuế
+    hoặc quyết định thành lập.
+
+    - Trường hợp xe hoạt động kinh doanh vận tải bằng ô tô: Phải có thêm bản sao giấy
+    phép kinh doanh vận tải bằng ô tô do Sở GTVT cấp kèm theo bản chính để đối chiếu.
+
+    - Trường hợp xe của tổ chức, cá nhân khác: Phải có hợp đồng thuê phương tiện,
+    hoặc hợp đồng hợp tác kinh doanh, hoặc hợp đồng dịch vụ.
+
+    - Trường hợp xe của doanh nghiệp quân đội: Phải có Giấy giới thiệu của Cục Xe
+    - Máy, Bộ Quốc phòng.'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  required_facts:
+  - text: Cơ quan đại diện ngoại giao, cơ quan lãnh sự, tổ chức quốc tế tại Việt Nam
+      nộp Giấy giới thiệu của Cục Lễ tân Nhà nước, Bộ Ngoại giao hoặc Sở Ngoại vụ.
+    supported_by: &id019
+    - TT-79-2024-BCA::dieu_10::khoan_3::diem_a::0079
+    - TT-79-2024-BCA::dieu_10::khoan_3::diem_b::0080
+  - text: Tổ chức khác sử dụng tài khoản định danh điện tử mức độ 2, nếu chưa có thì
+      xuất trình thông báo mã số thuế hoặc quyết định thành lập.
+    supported_by: *id019
+  - text: Xe hoạt động kinh doanh vận tải bằng ô tô phải có bản sao giấy phép kinh
+      doanh vận tải bằng ô tô do Sở GTVT cấp kèm bản chính để đối chiếu.
+    supported_by: *id019
+  - text: Xe của tổ chức, cá nhân khác phải có hợp đồng thuê phương tiện, hoặc hợp
+      đồng hợp tác kinh doanh, hoặc hợp đồng dịch vụ.
+    supported_by: *id019
+  - text: Xe của doanh nghiệp quân đội phải có Giấy giới thiệu của Cục Xe - Máy, Bộ
+      Quốc phòng.
+    supported_by: *id019
+  expected_citations: *id019
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-79-2024-BCA
+    source_page: 8
+    primary_chunk_id: TT-79-2024-BCA::dieu_10::khoan_3::diem_a::0079
+    source_group: TT-79-2024-BCA|Điều 10|3
+    risk_note: 'Bắt lỗi pilot 2 và 3: Phải bao quát được điểm a và sự dẫn chiếu ngoại
+      trừ đến điểm b khoản 3, nêu rõ tất cả các điều kiện chứng minh tư cách chủ xe.'
+- id: synthetic_1072a089129c
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: amendment_effective
+  question: Theo quy định tại Điều 3 Thông tư 105/2026/TT-BCA, nội dung khoản 4 Điều
+    8 được sửa đổi, bổ sung quy định cơ quan có thẩm quyền phải thông báo dự kiến
+    thời gian, địa điểm tổ chức kiểm tra vào thời gian nào và người đăng ký kiểm tra
+    sử dụng biểu mẫu nào?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Theo Điều 3 Thông tư 105/2026/TT-BCA (sửa đổi, bổ sung khoản 4
+    Điều 8), định kỳ trước ngày 25 của tháng, cơ quan có thẩm quyền kiểm tra phải
+    thông báo công khai trên Cổng thông tin điện tử thuộc phạm vi quản lý về dự kiến
+    thời gian, địa điểm tổ chức kiểm tra của tháng tiếp theo. Việc này nhằm mục đích
+    để người đăng ký kiểm tra lựa chọn và đăng ký ngày kiểm tra trong Mẫu số 01 Phụ
+    lục kèm theo Thông tư 105/2026/TT-BCA.
+  expected_doc_ids:
+  - TT-105-2026-BCA
+  required_facts:
+  - text: Định kỳ trước ngày 25 của tháng, cơ quan có thẩm quyền thông báo công khai
+      trên Cổng thông tin điện tử về dự kiến thời gian, địa điểm tổ chức kiểm tra
+      của tháng tiếp theo.
+    supported_by: &id020
+    - TT-105-2026-BCA::dieu_3::0020
+  - text: Người đăng ký kiểm tra lựa chọn và đăng ký ngày kiểm tra trong Mẫu số 01
+      Phụ lục kèm theo Thông tư 105/2026/TT-BCA.
+    supported_by: *id020
+  expected_citations: *id020
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-105-2026-BCA
+    source_page: 4
+    primary_chunk_id: TT-105-2026-BCA::dieu_3::0020
+    source_group: TT-105-2026-BCA|Điều 3|
+    risk_note: Cần nêu rõ Mẫu số 01 là của Thông tư 105/2026/TT-BCA để tránh nhầm
+      lẫn với biểu mẫu của thông tư cũ.
+- id: synthetic_0d5c9c2d1d68
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: amendment_effective
+  question: Theo Điều 4 Thông tư 105/2026/TT-BCA, nội dung tại khoản 2 Điều 4 của
+    Thông tư số 65/2024/TT-BCA bị sửa đổi bằng cách thay thế cụm từ nào, và được thay
+    bằng cụm từ gì?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Theo khoản 1 Điều 4 Thông tư 105/2026/TT-BCA, tại khoản 2 Điều
+    4 của Thông tư số 65/2024/TT-BCA, cụm từ “Phòng Cảnh sát giao thông Công an tỉnh,
+    thành phố trực thuộc trung ương” bị thay thế, và được thay thế bằng cụm từ “Phòng
+    Cảnh sát giao thông Công an tỉnh, thành phố”.
+  expected_doc_ids:
+  - TT-105-2026-BCA
+  required_facts:
+  - text: Thay thế cụm từ “Phòng Cảnh sát giao thông Công an tỉnh, thành phố trực
+      thuộc trung ương” bằng cụm từ “Phòng Cảnh sát giao thông Công an tỉnh, thành
+      phố” tại khoản 2 Điều 4 Thông tư số 65/2024/TT-BCA.
+    supported_by: &id021
+    - TT-105-2026-BCA::dieu_4::0021
+    - TT-105-2026-BCA::dieu_4::khoan_1::0022
+  expected_citations: *id021
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-105-2026-BCA
+    source_page: 4
+    primary_chunk_id: TT-105-2026-BCA::dieu_4::0021
+    source_group: TT-105-2026-BCA|Điều 4|
+    risk_note: Tránh dùng từ 'Nghị định này' hoặc 'Thông tư này', phải chỉ đích danh
+      Thông tư 105/2026/TT-BCA và Thông tư 65/2024/TT-BCA.
+- id: synthetic_7a885809d837
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: amendment_effective
+  question: Việc bãi bỏ Phụ lục và các Mẫu số 01, Mẫu số 02 của Thông tư số 65/2024/TT-BCA
+    dẫn đến hệ quả gì về mặt biểu mẫu được sử dụng theo quy định tại Thông tư 105/2026/TT-BCA?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Theo khoản 2 Điều 4 Thông tư 105/2026/TT-BCA, hệ quả của việc bãi
+    bỏ Phụ lục và Mẫu số 01, Mẫu số 02 (sử dụng trong kiểm tra kiến thức pháp luật
+    về trật tự, an toàn giao thông đường bộ để được phục hồi điểm giấy phép lái xe)
+    của Thông tư số 65/2024/TT-BCA là Bộ Công an đã ban hành kèm theo Thông tư 105/2026/TT-BCA
+    Phụ lục biểu mẫu (Mẫu số 01, Mẫu số 02) mới để sử dụng thay thế.
+  expected_doc_ids:
+  - TT-105-2026-BCA
+  required_facts:
+  - text: Bãi bỏ Phụ lục và Mẫu số 01, Mẫu số 02 trong Thông tư số 65/2024/TT-BCA.
+    supported_by: &id022
+    - TT-105-2026-BCA::dieu_4::0021
+    - TT-105-2026-BCA::dieu_4::khoan_2::0023
+  - text: Ban hành kèm theo Thông tư 105/2026/TT-BCA Phụ lục biểu mẫu mới (Mẫu số
+      01, Mẫu số 02) để sử dụng trong kiểm tra phục hồi điểm giấy phép lái xe.
+    supported_by: *id022
+  expected_citations: *id022
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-105-2026-BCA
+    source_page: 4
+    primary_chunk_id: TT-105-2026-BCA::dieu_4::khoan_2::0023
+    source_group: TT-105-2026-BCA|Điều 4|2
+    risk_note: Phải nêu rõ hệ quả là ban hành biểu mẫu mới kèm theo Thông tư 105/2026/TT-BCA.
+- id: synthetic_c1ad688de4d2
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: amendment_effective
+  question: Theo nội dung khoản 3 được sửa đổi, bổ sung tại điểm c khoản 2 Điều 12
+    Nghị định 241/2026/NĐ-CP, hồ sơ đề nghị phê duyệt phương án tổ chức giao thông
+    trước khi đưa đường cao tốc vào khai thác yêu cầu số lượng là bao nhiêu bộ?
+  answerable: true
+  domain: road_infrastructure
+  expected_answer: Theo nội dung khoản 3 được sửa đổi, bổ sung tại điểm c khoản 2
+    Điều 12 Nghị định 241/2026/NĐ-CP, số lượng hồ sơ đề nghị phê duyệt phương án tổ
+    chức giao thông trước khi đưa đường cao tốc vào khai thác, sử dụng hoặc phương
+    án tổ chức giao thông điều chỉnh trong thời gian khai thác đường cao tốc là 01
+    bộ.
+  expected_doc_ids:
+  - ND-241-2026
+  required_facts:
+  - text: Số lượng hồ sơ đề nghị phê duyệt phương án tổ chức giao thông trước khi
+      đưa đường cao tốc vào khai thác là 01 bộ.
+    supported_by: &id023
+    - ND-241-2026::dieu_12::khoan_2::diem_c::0115
+  expected_citations: *id023
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-241-2026
+    source_page: 17
+    primary_chunk_id: ND-241-2026::dieu_12::khoan_2::diem_c::0115
+    source_group: ND-241-2026|Điều 12|2
+    risk_note: Trả lời chính xác số lượng hồ sơ là 01 bộ theo điểm c khoản 2 Điều
+      12.
+- id: synthetic_c48093205aaf
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: amendment_effective
+  question: Việc bổ sung khoản 7 vào sau khoản 6 Điều 10 (thông qua khoản 2 Điều 5
+    Nghị định 241/2026/NĐ-CP) quy định hệ quả gì đối với cách xác định cấp kỹ thuật
+    để tính phần đất bảo vệ, bảo trì đối với đường bộ đang khai thác?
+  answerable: true
+  domain: road_infrastructure
+  expected_answer: Theo điểm a khoản 2 Điều 5 Nghị định 241/2026/NĐ-CP (bổ sung khoản
+    7 vào sau khoản 6 Điều 10), hệ quả được quy định là đối với đường bộ đang khai
+    thác, phần đất để bảo vệ, bảo trì đường bộ sẽ được xác định theo cấp kỹ thuật
+    hiện tại của đường bộ đó.
+  expected_doc_ids:
+  - ND-241-2026
+  required_facts:
+  - text: Đối với đường bộ đang khai thác, phần đất để bảo vệ, bảo trì đường bộ được
+      xác định theo cấp kỹ thuật hiện tại của đường bộ.
+    supported_by: &id024
+    - ND-241-2026::dieu_5::0054
+    - ND-241-2026::dieu_5::khoan_2::diem_a::0056
+  expected_citations: *id024
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-241-2026
+    source_page: 9
+    primary_chunk_id: ND-241-2026::dieu_5::khoan_2::diem_a::0056
+    source_group: ND-241-2026|Điều 5|2
+    risk_note: Chỉ lấy thông tin từ điểm a khoản 2 Điều 5, không lấy thông tin từ
+      các điểm khác nếu câu hỏi chỉ tập trung vào 'đường bộ đang khai thác'.
+- id: synthetic_f325a6857810
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: amendment_effective
+  question: Theo nội dung khoản 3 Điều 56 được sửa đổi, bổ sung tại Điều 22 Nghị định
+    241/2026/NĐ-CP, trong phương án nhà đầu tư PPP đầu tư xây dựng trạm dừng nghỉ,
+    nếu phương án tài chính dự án chưa tính toán chi phí và doanh thu thì chi phí
+    đầu tư xây dựng và giá trị nhận nhượng quyền được xử lý như thế nào?
+  answerable: true
+  domain: road_infrastructure
+  expected_answer: 'Theo điểm a khoản 3 Điều 56 được sửa đổi, bổ sung tại Điều 22
+    Nghị định 241/2026/NĐ-CP, nếu phương án tài chính dự án đối tác công tư chưa tính
+    toán chi phí, doanh thu trạm dừng nghỉ thì được xử lý như sau:
+
+    1. Chi phí đầu tư xây dựng không được tính vào phương án tài chính.
+
+    2. Giá trị nhận nhượng quyền kinh doanh trạm dừng nghỉ được tính bằng trung bình
+    giá trị nộp ngân sách nhà nước (theo quyết định phê duyệt kết quả đấu thầu) của
+    03 dự án tương tự với dự án đang xét theo tỷ lệ thời gian khai thác và quy mô
+    công trình. (Nếu không có dự án trên cùng địa bàn thì tham khảo dự án ở địa điểm
+    gần nhất theo xem xét của cơ quan ký hợp đồng).
+
+    3. Nhà đầu tư nộp giá trị nhận nhượng quyền theo hình thức nộp tiền một lần vào
+    ngân sách nhà nước hoặc điều chỉnh hợp đồng, giảm trừ thời gian thu phí.'
+  expected_doc_ids:
+  - ND-241-2026
+  required_facts:
+  - text: Chi phí đầu tư xây dựng không được tính vào phương án tài chính.
+    supported_by: &id025
+    - ND-241-2026::dieu_22::0172
+  - text: Giá trị nhận nhượng quyền được tính bằng trung bình giá trị nộp ngân sách
+      nhà nước của 03 dự án tương tự.
+    supported_by: *id025
+  - text: Nhà đầu tư nộp giá trị nhận nhượng quyền một lần vào ngân sách nhà nước
+      hoặc điều chỉnh hợp đồng giảm trừ thời gian thu phí.
+    supported_by: *id025
+  expected_citations: *id025
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-241-2026
+    source_page: 26
+    primary_chunk_id: ND-241-2026::dieu_22::0172
+    source_group: ND-241-2026|Điều 22|
+    risk_note: Phải trình bày đầy đủ các hệ quả xử lý chi phí và giá trị nhận nhượng
+      quyền khi phương án tài chính chưa tính toán, tuân thủ nguyên tắc không bỏ sót
+      điều kiện.
+- id: synthetic_acca2349d0c8
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: insufficient_context
+  question: Cá nhân là chủ xe ô tô thực hiện hành vi vi phạm quy định tại điểm đ khoản
+    8 Điều 32 Nghị định 168/2024/NĐ-CP trong trường hợp không có chứng nhận đăng ký
+    xe thì bị áp dụng hình thức xử phạt bổ sung như thế nào?
+  answerable: false
+  domain: penalty_points
+  expected_answer: 'Không thể trả lời chính xác vì thiếu thông tin về việc chủ xe
+    có chứng minh được nguồn gốc xuất xứ của phương tiện hay không. Theo điểm b khoản
+    18 Điều 32 Nghị định 168/2024/NĐ-CP:
+
+    - Nếu cá nhân là chủ xe vi phạm mà không chứng minh được nguồn gốc xuất xứ của
+    phương tiện (không có giấy tờ, chứng nhận nguồn gốc xe, chứng nhận quyền sở hữu
+    hợp pháp): Bị áp dụng hình thức xử phạt bổ sung là tịch thu phương tiện.
+
+    - Nếu cá nhân có thể chứng minh được nguồn gốc xuất xứ của phương tiện: Tài liệu
+    không quy định về hình thức xử phạt bổ sung tịch thu phương tiện cho trường hợp
+    này.'
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Cá nhân, tổ chức vi phạm điểm đ khoản 8 Điều 32 mà không có chứng nhận đăng
+      ký xe và không chứng minh được nguồn gốc xuất xứ của phương tiện thì bị tịch
+      thu phương tiện.
+    supported_by: &id026
+    - ND-168-2024::dieu_32::khoan_18::diem_b::0723
+  expected_citations: *id026
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 72
+    primary_chunk_id: ND-168-2024::dieu_32::khoan_18::diem_b::0723
+    source_group: ND-168-2024|Điều 32|18
+    risk_note: Việc tịch thu phương tiện phụ thuộc trực tiếp vào điều kiện có chứng
+      minh được nguồn gốc xuất xứ xe hay không, bỏ sót điều kiện này sẽ dẫn đến sai
+      lệch kết quả xử phạt.
+- id: synthetic_d147ab6b945a
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: insufficient_context
+  question: Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô có hành vi vi
+    phạm quy định về vận chuyển thực phẩm tươi sống thì bị phạt tiền bao nhiêu và
+    có bị trừ điểm giấy phép lái xe không?
+  answerable: false
+  domain: penalty_points
+  expected_answer: 'Không thể trả lời chính xác vì thiếu thông tin về hành vi vi phạm
+    cụ thể của người điều khiển xe. Theo Điều 24 Nghị định 168/2024/NĐ-CP, mức xử
+    phạt như sau:
+
+    - Nếu hành vi vi phạm là vận chuyển thực phẩm tươi sống không mang đủ giấy tờ
+    theo quy định (đối với loại thực phẩm bắt buộc có giấy tờ): Bị phạt tiền từ 1.000.000
+    đồng đến 2.000.000 đồng (khoản 1) và không bị trừ điểm giấy phép lái xe.
+
+    - Nếu hành vi vi phạm là vận chuyển thực phẩm tươi sống không chấp hành quy định
+    về an toàn thực phẩm, vệ sinh dịch tễ, phòng dịch và bảo đảm vệ sinh môi trường:
+    Bị phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng (khoản 2) và bị áp dụng trừ
+    điểm giấy phép lái xe 02 điểm (khoản 3).'
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Vi phạm không mang đủ giấy tờ khi vận chuyển thực phẩm tươi sống bị phạt
+      1-2 triệu đồng.
+    supported_by: &id027
+    - ND-168-2024::dieu_24::khoan_1::0565
+    - ND-168-2024::dieu_24::khoan_2::0566
+    - ND-168-2024::dieu_24::khoan_3::0567
+  - text: Vi phạm an toàn thực phẩm, vệ sinh dịch tễ khi vận chuyển bị phạt 3-5 triệu
+      đồng và trừ 2 điểm GPLX.
+    supported_by: *id027
+  expected_citations: *id027
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 55
+    primary_chunk_id: ND-168-2024::dieu_24::khoan_1::0565
+    source_group: ND-168-2024|Điều 24|1
+    risk_note: Lỗi vi phạm về vận chuyển thực phẩm tươi sống có hai mức độ hoàn toàn
+      khác nhau về số tiền phạt và hình phạt bổ sung (trừ điểm GPLX).
+- id: synthetic_8077ff9b9bc0
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: insufficient_context
+  question: Chủ xe ô tô giao phương tiện cho người đại diện điều khiển thực hiện hành
+    vi vi phạm quy định tại khoản 7 Điều 21 của Nghị định 168/2024/NĐ-CP thì bị phạt
+    tiền với mức bao nhiêu?
+  answerable: false
+  domain: penalty_points
+  expected_answer: 'Không thể trả lời chính xác vì thiếu thông tin chủ xe ô tô là
+    cá nhân hay tổ chức. Theo khoản 15 Điều 32 Nghị định 168/2024/NĐ-CP, mức phạt
+    được phân biệt như sau:
+
+    - Nếu chủ xe là cá nhân: Bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng.
+
+    - Nếu chủ xe là tổ chức: Bị phạt tiền từ 60.000.000 đồng đến 80.000.000 đồng.'
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Chủ xe ô tô là cá nhân giao xe vi phạm khoản 7 Điều 21 bị phạt 30-40 triệu
+      đồng.
+    supported_by: &id028
+    - ND-168-2024::dieu_32::khoan_15::0711
+  - text: Chủ xe ô tô là tổ chức giao xe vi phạm khoản 7 Điều 21 bị phạt 60-80 triệu
+      đồng.
+    supported_by: *id028
+  expected_citations: *id028
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 71
+    primary_chunk_id: ND-168-2024::dieu_32::khoan_15::0711
+    source_group: ND-168-2024|Điều 32|15
+    risk_note: Mức phạt tiền luôn gấp đôi đối với tổ chức so với cá nhân; nếu không
+      xác định rõ tư cách chủ thể sẽ đưa ra mức phạt sai lệch.
+- id: synthetic_0d7fe7002605
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: insufficient_context
+  question: Theo Nghị định 168/2024/NĐ-CP, một người có hành vi vi phạm quy định tại
+    khoản 2 Điều 33 (với mức phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng) thì có
+    bị áp dụng hình thức xử phạt bổ sung tịch thu tang vật không?
+  answerable: false
+  domain: penalty_points
+  expected_answer: 'Không thể trả lời chính xác vì thiếu thông tin về hành vi vi phạm
+    cụ thể tại điểm nào của khoản 2 Điều 33. Theo Nghị định 168/2024/NĐ-CP:
+
+    - Nếu hành vi vi phạm là mang hóa chất độc hại, chất dễ cháy, nổ, hàng nguy hiểm
+    hoặc hàng cấm lưu thông trên xe chở khách (điểm a khoản 2): Người vi phạm sẽ bị
+    phạt tiền và bị áp dụng hình phạt bổ sung là tịch thu hóa chất độc hại, chất dễ
+    cháy, nổ, hàng nguy hiểm, hàng cấm (theo khoản 4 Điều 33).
+
+    - Nếu hành vi vi phạm là đu, bám vào thành xe; đứng, ngồi, nằm trên mui xe, nóc
+    xe; tự ý mở cửa xe khi xe đang chạy (điểm b khoản 2): Người vi phạm chỉ bị phạt
+    tiền từ 1.000.000 đồng đến 2.000.000 đồng, không có quy định bị tịch thu tang
+    vật.'
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Vi phạm điểm a khoản 2 Điều 33 (mang hóa chất, chất dễ cháy nổ) bị phạt
+      tiền và tịch thu hóa chất, hàng hóa đó.
+    supported_by: &id029
+    - ND-168-2024::dieu_33::khoan_2::diem_a::0750
+    - ND-168-2024::dieu_33::khoan_2::diem_b::0751
+    - ND-168-2024::dieu_33::khoan_4::0753
+  - text: Vi phạm điểm b khoản 2 Điều 33 (đu bám thành xe, nằm trên nóc xe) bị phạt
+      tiền, không quy định tịch thu tang vật.
+    supported_by: *id029
+  expected_citations: *id029
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 76
+    primary_chunk_id: ND-168-2024::dieu_33::khoan_4::0753
+    source_group: ND-168-2024|Điều 33|4
+    risk_note: Chỉ có nhóm vi phạm liên quan đến hàng hóa nguy hiểm mới có hình phạt
+      bổ sung tịch thu tang vật. Việc hỏi chung chung khoản 2 sẽ gây nhầm lẫn.
+- id: synthetic_954c7e38ccd2
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: insufficient_context
+  question: Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe (không phải xe ưu tiên
+    đang đi làm nhiệm vụ) sử dụng còi, rú ga (nẹt pô) liên tục trong khu đông dân
+    cư thì bị phạt tiền bao nhiêu?
+  answerable: false
+  domain: penalty_points
+  expected_answer: 'Không thể trả lời chính xác vì thiếu thông tin về việc hành vi
+    vi phạm này có gây ra tai nạn giao thông hay không. Theo Điều 7 Nghị định 168/2024/NĐ-CP:
+
+    - Nếu hành vi sử dụng còi, rú ga (nẹt pô) liên tục trong khu đông dân cư không
+    gây tai nạn giao thông: Người điều khiển xe bị phạt tiền từ 8.000.000 đồng đến
+    10.000.000 đồng (theo điểm k khoản 9).
+
+    - Nếu hành vi vi phạm này dẫn đến gây tai nạn giao thông: Người điều khiển xe
+    bị phạt tiền từ 10.000.000 đồng đến 14.000.000 đồng (theo điểm b khoản 10).'
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Hành vi sử dụng còi, rú ga liên tục trong khu đông dân cư bị phạt từ 8-10
+      triệu đồng (nếu không gây tai nạn).
+    supported_by: &id030
+    - ND-168-2024::dieu_7::khoan_9::diem_k::0210
+    - ND-168-2024::dieu_7::khoan_10::diem_b::0212
+  - text: Nếu hành vi quy định tại điểm k khoản 9 (rú ga, nẹt pô liên tục) mà gây
+      tai nạn giao thông thì bị phạt từ 10-14 triệu đồng.
+    supported_by: *id030
+  expected_citations: *id030
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 21
+    primary_chunk_id: ND-168-2024::dieu_7::khoan_10::diem_b::0212
+    source_group: ND-168-2024|Điều 7|10
+    risk_note: Tình tiết gây tai nạn giao thông làm thay đổi khoản phạt và tăng mức
+      tiền phạt đáng kể, phải luôn xác nhận tình tiết này khi áp dụng khung hình phạt.
+- id: synthetic_8899ff93ff0d
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 65/2024/TT-BCA, người nước ngoài khi đến dự kiểm tra kiến
+    thức pháp luật về trật tự, an toàn giao thông đường bộ có thể sử dụng loại giấy
+    tờ nào để đối chiếu thông tin?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Theo khoản 5 Điều 7 Thông tư 65/2024/TT-BCA, đối với người nước
+    ngoài dự kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ,
+    sử dụng thẻ thường trú hoặc thẻ tạm trú để cơ quan có thẩm quyền kiểm tra đối
+    chiếu thông tin.
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  required_facts:
+  - text: Người nước ngoài sử dụng thẻ thường trú hoặc thẻ tạm trú để đối chiếu thông
+      tin.
+    supported_by: &id031
+    - TT-65-2024-BCA::dieu_7::khoan_5::0038
+  expected_citations: *id031
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-65-2024-BCA
+    source_page: 5
+    primary_chunk_id: TT-65-2024-BCA::dieu_7::khoan_5::0038
+    source_group: TT-65-2024-BCA|Điều 7|5
+    risk_note: Câu hỏi chỉ nhắm vào đối tượng là người nước ngoài để tránh yêu cầu
+      liệt kê toàn bộ các loại giấy tờ của mọi đối tượng.
+- id: synthetic_7deff2c07f5c
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 65/2024/TT-BCA, kinh phí tổ chức kiểm tra kiến thức pháp
+    luật về trật tự, an toàn giao thông đường bộ được bố trí từ những nguồn thu nào?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Theo Điều 9 Thông tư 65/2024/TT-BCA, kinh phí tổ chức kiểm tra
+    được bố trí từ khoản thu tiền xử phạt vi phạm hành chính về trật tự, an toàn giao
+    thông đường bộ và tiền đấu giá biển số xe sau khi nộp vào ngân sách nhà nước.
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  required_facts:
+  - text: Được bố trí từ khoản thu tiền xử phạt vi phạm hành chính về trật tự, an
+      toàn giao thông đường bộ.
+    supported_by: &id032
+    - TT-65-2024-BCA::dieu_9::0050
+  - text: Được bố trí từ tiền đấu giá biển số xe sau khi nộp vào ngân sách nhà nước.
+    supported_by: *id032
+  expected_citations: *id032
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-65-2024-BCA
+    source_page: 6
+    primary_chunk_id: TT-65-2024-BCA::dieu_9::0050
+    source_group: TT-65-2024-BCA|Điều 9|
+    risk_note: ''
+- id: synthetic_d63972a41b96
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 65/2024/TT-BCA, chủ thể nào có trách nhiệm tổ chức kiểm
+    tra lưu động kiến thức pháp luật về trật tự, an toàn giao thông đường bộ khi bảo
+    đảm đủ điều kiện quy định?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Theo điểm b khoản 2 Điều 11 Thông tư 65/2024/TT-BCA, Giám đốc Công
+    an tỉnh, thành phố trực thuộc trung ương có trách nhiệm tổ chức kiểm tra lưu động
+    kiến thức pháp luật về trật tự, an toàn giao thông đường bộ khi bảo đảm điều kiện
+    tổ chức kiểm tra.
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  required_facts:
+  - text: Giám đốc Công an tỉnh, thành phố trực thuộc trung ương có trách nhiệm tổ
+      chức kiểm tra lưu động.
+    supported_by: &id033
+    - TT-65-2024-BCA::dieu_11::khoan_2::diem_b::0058
+  expected_citations: *id033
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-65-2024-BCA
+    source_page: 7
+    primary_chunk_id: TT-65-2024-BCA::dieu_11::khoan_2::diem_b::0058
+    source_group: TT-65-2024-BCA|Điều 11|2
+    risk_note: Không hỏi về các 'điều kiện' cụ thể được dẫn chiếu tại Điều 5 vì Điều
+      5 không nằm trong package evidence.
+- id: synthetic_22ffc31487bc
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 65/2024/TT-BCA, trong trường hợp chưa được kết nối, chia
+    sẻ dữ liệu, kết quả kiểm tra kiến thức pháp luật về giao thông của người dự kiểm
+    tra phải được thông báo cho những cơ quan nào?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Theo khoản 7 Điều 8 Thông tư 65/2024/TT-BCA, kết quả kiểm tra phải
+    được thông báo cho cơ quan của người có thẩm quyền trừ điểm giấy phép lái xe và
+    cơ quan quản lý giấy phép lái xe khi chưa được kết nối, chia sẻ dữ liệu.
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  required_facts:
+  - text: Thông báo cho cơ quan của người có thẩm quyền trừ điểm giấy phép lái xe.
+    supported_by: &id034
+    - TT-65-2024-BCA::dieu_8::khoan_7::0048
+  - text: Thông báo cho cơ quan quản lý giấy phép lái xe.
+    supported_by: *id034
+  expected_citations: *id034
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-65-2024-BCA
+    source_page: 6
+    primary_chunk_id: TT-65-2024-BCA::dieu_8::khoan_7::0048
+    source_group: TT-65-2024-BCA|Điều 8|7
+    risk_note: ''
+- id: synthetic_13522220d3bf
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 65/2024/TT-BCA, cơ quan có thẩm quyền kiểm tra phải lưu
+    trữ dữ liệu hình ảnh camera giám sát phòng kiểm tra trong thời hạn ít nhất bao
+    lâu?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Theo khoản 8 Điều 8 Thông tư 65/2024/TT-BCA, cơ quan có thẩm quyền
+    kiểm tra phải lưu trữ dữ liệu hình ảnh camera giám sát phòng kiểm tra trong thời
+    hạn ít nhất 02 năm.
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  required_facts:
+  - text: Lưu trữ dữ liệu hình ảnh camera giám sát phòng kiểm tra trong thời hạn ít
+      nhất 02 năm.
+    supported_by: &id035
+    - TT-65-2024-BCA::dieu_8::khoan_8::0049
+  expected_citations: *id035
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-65-2024-BCA
+    source_page: 6
+    primary_chunk_id: TT-65-2024-BCA::dieu_8::khoan_8::0049
+    source_group: TT-65-2024-BCA|Điều 8|8
+    risk_note: ''
+- id: synthetic_dd215ede4254
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 65/2024/TT-BCA, Giám đốc Công an cấp tỉnh phải báo cáo kết
+    quả thực hiện kiểm tra kiến thức pháp luật về giao thông thuộc phạm vi quản lý
+    về Bộ Công an theo các khoảng thời gian nào?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Theo điểm a khoản 2 Điều 11 Thông tư 65/2024/TT-BCA, Giám đốc Công
+    an tỉnh, thành phố trực thuộc trung ương phải báo cáo định kỳ 06 tháng, 01 năm
+    hoặc đột xuất.
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  required_facts:
+  - text: Báo cáo định kỳ 06 tháng, 01 năm hoặc đột xuất.
+    supported_by: &id036
+    - TT-65-2024-BCA::dieu_11::khoan_2::diem_a::0057
+  expected_citations: *id036
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-65-2024-BCA
+    source_page: 7
+    primary_chunk_id: TT-65-2024-BCA::dieu_11::khoan_2::diem_a::0057
+    source_group: TT-65-2024-BCA|Điều 11|2
+    risk_note: ''
+- id: synthetic_91058e35722e
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 65/2024/TT-BCA, đối với kiểm tra lý thuyết kiến thức pháp
+    luật về giao thông đường bộ, người dự kiểm tra thực hiện bài kiểm tra bằng phương
+    pháp nào?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Theo điểm a khoản 2 Điều 6 Thông tư 65/2024/TT-BCA, đối với kiểm
+    tra lý thuyết kiến thức pháp luật, người dự kiểm tra thực hiện bài kiểm tra trắc
+    nghiệm trên máy tính theo phần mềm kiểm tra kiến thức pháp luật về trật tự, an
+    toàn giao thông đường bộ.
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  required_facts:
+  - text: Thực hiện bài kiểm tra trắc nghiệm trên máy tính theo phần mềm.
+    supported_by: &id037
+    - TT-65-2024-BCA::dieu_6::khoan_2::diem_a::0020
+  expected_citations: *id037
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-65-2024-BCA
+    source_page: 3
+    primary_chunk_id: TT-65-2024-BCA::dieu_6::khoan_2::diem_a::0020
+    source_group: TT-65-2024-BCA|Điều 6|2
+    risk_note: ''
+- id: synthetic_8755c95c5932
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: direct
+  question: Theo Thông tư 65/2024/TT-BCA, đối tượng nào được tham gia kiểm tra kiến
+    thức pháp luật về trật tự, an toàn giao thông đường bộ?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Theo Điều 3 Thông tư 65/2024/TT-BCA, người được tham gia kiểm tra
+    kiến thức pháp luật về trật tự, an toàn giao thông đường bộ là người có giấy phép
+    lái xe bị trừ hết điểm.
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  required_facts:
+  - text: Người có giấy phép lái xe bị trừ hết điểm.
+    supported_by: &id038
+    - TT-65-2024-BCA::dieu_3::0008
+  expected_citations: *id038
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-65-2024-BCA
+    source_page: 1
+    primary_chunk_id: TT-65-2024-BCA::dieu_3::0008
+    source_group: TT-65-2024-BCA|Điều 3|
+    risk_note: ''
+- id: synthetic_6d2d0a695055
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Tổ chức là chủ xe ô tô đưa phương tiện gắn biển số không do cơ quan có
+    thẩm quyền cấp tham gia giao thông thì bị phạt bao nhiêu tiền theo Nghị định 168/2024/NĐ-CP?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Phạt tiền từ 40.000.000 đồng đến 52.000.000 đồng đối với tổ chức
+    là chủ xe ô tô có hành vi đưa phương tiện gắn biển số không do cơ quan có thẩm
+    quyền cấp tham gia giao thông.
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Phạt tiền từ 40.000.000 đồng đến 52.000.000 đồng đối với tổ chức
+    supported_by: &id039
+    - ND-168-2024::dieu_32::khoan_13::diem_d::0700
+  expected_citations: *id039
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 69
+    primary_chunk_id: ND-168-2024::dieu_32::khoan_13::diem_c::0699
+    source_group: ND-168-2024|Điều 32|13
+    risk_note: Câu hỏi sử dụng điểm d thay vì điểm c (primary chunk) để tránh lỗi
+      dẫn chiếu thiếu thông tin (khoản 3 Điều 34 không có trong package), đồng thời
+      tách biệt rõ mức phạt của tổ chức.
+- id: synthetic_7e85d959e323
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Theo Nghị định 168/2024/NĐ-CP, tổ chức thực hiện hành vi xếp hàng hóa
+    lên xe ô tô vượt quá trọng tải cho phép tham gia giao thông được ghi trong giấy
+    chứng nhận kiểm định trên 50% đến 100% bị phạt mức tiền là bao nhiêu?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với tổ chức
+    thực hiện hành vi xếp hàng hóa lên xe ô tô vượt quá trọng tải cho phép tham gia
+    giao thông được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ
+    môi trường của xe trên 50% đến 100%.
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với tổ chức
+    supported_by: &id040
+    - ND-168-2024::dieu_26::khoan_3::0580
+  expected_citations: *id040
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 57
+    primary_chunk_id: ND-168-2024::dieu_26::khoan_3::0580
+    source_group: ND-168-2024|Điều 26|3
+    risk_note: Phân định rõ mức phạt dành cho tổ chức đối với loại phương tiện là
+      xe ô tô.
+- id: synthetic_50026c0073e0
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Cá nhân là chủ xe ô tô tự ý thay đổi tổng thành máy (động cơ) của xe không
+    đúng thiết kế của nhà sản xuất thì phải chịu mức phạt tiền như thế nào theo Nghị
+    định 168/2024/NĐ-CP?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Phạt tiền từ 65.000.000 đồng đến 75.000.000 đồng đối với cá nhân
+    là chủ xe ô tô thực hiện hành vi tự ý thay đổi tổng thành máy (động cơ) của xe
+    không đúng thiết kế của nhà sản xuất.
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Phạt tiền từ 65.000.000 đồng đến 75.000.000 đồng đối với cá nhân
+    supported_by: &id041
+    - ND-168-2024::dieu_32::khoan_16::diem_c::0714
+  expected_citations: *id041
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 71
+    primary_chunk_id: ND-168-2024::dieu_32::khoan_16::diem_a::0712
+    source_group: ND-168-2024|Điều 32|16
+    risk_note: Sử dụng điểm c để đặt câu hỏi vì điểm a chứa dẫn chiếu ngoài package.
+      Xác định rõ chủ thể là cá nhân và phương tiện là xe ô tô.
+- id: synthetic_effc5f33196c
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô có giấy phép lái
+    xe nhưng đã hết hạn sử dụng từ 01 năm trở lên thì bị phạt bao nhiêu tiền?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng đối với người
+    điều khiển xe ô tô có giấy phép lái xe nhưng đã hết hạn sử dụng từ 01 năm trở
+    lên.
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng
+    supported_by: &id042
+    - ND-168-2024::dieu_18::khoan_9::diem_a::0459
+  expected_citations: *id042
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 45
+    primary_chunk_id: ND-168-2024::dieu_18::khoan_9::diem_a::0459
+    source_group: ND-168-2024|Điều 18|9
+    risk_note: Chỉ định rõ đối tượng vi phạm là người điều khiển xe ô tô (thay vì
+      các loại xe chung chung khác).
+- id: synthetic_4481ccdf5d4b
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Người điều khiển xe đạp, xe đạp máy buông cả hai tay khi đang tham gia
+    giao thông thì bị phạt bao nhiêu tiền theo Nghị định 168/2024/NĐ-CP?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Phạt tiền từ 150.000 đồng đến 250.000 đồng đối với người điều khiển
+    xe đạp, xe đạp máy buông cả hai tay.
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Phạt tiền từ 150.000 đồng đến 250.000 đồng
+    supported_by: &id043
+    - ND-168-2024::dieu_9::khoan_2::diem_a::0287
+  expected_citations: *id043
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 28
+    primary_chunk_id: ND-168-2024::dieu_9::khoan_2::diem_a::0287
+    source_group: ND-168-2024|Điều 9|2
+    risk_note: Ghi rõ loại phương tiện vi phạm là xe đạp, xe đạp máy.
+- id: synthetic_779532c5e688
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Theo Nghị định 168/2024/NĐ-CP, tổ chức là chủ xe máy chuyên dùng tự ý
+    lắp đặt thêm cơ cấu nâng hạ thùng xe sẽ bị áp dụng mức phạt tiền như thế nào?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Phạt tiền từ 130.000.000 đồng đến 150.000.000 đồng đối với tổ chức
+    là chủ xe máy chuyên dùng tự ý lắp đặt thêm cơ cấu nâng hạ thùng xe.
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Phạt tiền từ 130.000.000 đồng đến 150.000.000 đồng đối với tổ chức
+    supported_by: &id044
+    - ND-168-2024::dieu_32::khoan_16::diem_c::0714
+  expected_citations: *id044
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 71
+    primary_chunk_id: ND-168-2024::dieu_32::khoan_16::diem_c::0714
+    source_group: ND-168-2024|Điều 32|16
+    risk_note: Xác định rõ chủ thể là tổ chức và loại phương tiện là xe máy chuyên
+      dùng để đưa ra mức phạt chính xác.
+- id: synthetic_2e94d61abfe1
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: exhaustive_list
+  question: Theo điểm c khoản 3 Điều 18 (được sửa đổi, bổ sung bởi khoản 2 Điều 8
+    Nghị định số 241/2026/NĐ-CP), trong thời hạn 05 ngày làm việc kể từ khi nhận đủ
+    hồ sơ, nếu đủ điều kiện thì cơ quan có thẩm quyền giải quyết thủ tục hành chính
+    sẽ ban hành những loại văn bản chấp thuận nào? Hãy liệt kê chi tiết.
+  answerable: true
+  domain: road_infrastructure
+  expected_answer: 'Trong thời hạn 05 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy
+    định, nếu đủ điều kiện, cơ quan có thẩm quyền giải quyết thủ tục hành chính tiến
+    hành thẩm định và ban hành các loại văn bản chấp thuận sau đây:
+
+    1. Văn bản chấp thuận vị trí, quy mô, kích thước, phương án tổ chức giao thông
+    biển quảng cáo, biển thông tin cổ động, tuyên truyền chính trị (theo Mẫu số 03
+    Phụ lục III kèm theo Nghị định số 241/2026/NĐ-CP).
+
+    2. Văn bản chấp thuận xây dựng, lắp đặt công trình hạ tầng, công trình hạ tầng
+    kỹ thuật sử dụng chung trong phạm vi bảo vệ kết cấu hạ tầng đường bộ đang khai
+    thác (theo Mẫu số 04 Phụ lục III kèm theo Nghị định số 241/2026/NĐ-CP).
+
+    3. Văn bản chấp thuận xây dựng, gia cường đồng thời với cấp giấy phép thi công
+    công trình trên đường bộ đang khai thác (theo Mẫu số 05 Phụ lục III kèm theo Nghị
+    định số 241/2026/NĐ-CP).
+
+    (Trường hợp không chấp thuận thì cơ quan có thẩm quyền phải có văn bản trả lời
+    và nêu rõ lý do).'
+  expected_doc_ids:
+  - ND-241-2026
+  required_facts:
+  - text: Ban hành văn bản chấp thuận vị trí, quy mô, kích thước, phương án tổ chức
+      giao thông biển quảng cáo, biển thông tin cổ động, tuyên truyền chính trị theo
+      Mẫu số 03 Phụ lục III.
+    supported_by: &id045
+    - ND-241-2026::dieu_8::khoan_2::diem_a::0076
+  - text: Ban hành văn bản chấp thuận xây dựng, lắp đặt công trình hạ tầng, công trình
+      hạ tầng kỹ thuật sử dụng chung trong phạm vi bảo vệ kết cấu hạ tầng đường bộ
+      đang khai thác theo Mẫu số 04 Phụ lục III.
+    supported_by: *id045
+  - text: Ban hành văn bản chấp thuận xây dựng, gia cường đồng thời với cấp giấy phép
+      thi công công trình trên đường bộ đang khai thác theo Mẫu số 05 Phụ lục III.
+    supported_by: *id045
+  - text: Trường hợp không chấp thuận thì phải có văn bản trả lời và nêu rõ lý do.
+    supported_by: *id045
+  expected_citations: *id045
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-241-2026
+    source_page: 11
+    primary_chunk_id: ND-241-2026::dieu_8::khoan_1::diem_a::0073
+    source_group: ND-241-2026|Điều 8|1
+    risk_note: Câu hỏi nhắm vào phần liệt kê các loại văn bản chấp thuận (không chứa
+      dẫn chiếu ẩn) thay vì hỏi về thẩm quyền của Cục Đường bộ ở điểm a khoản 2 (vốn
+      chứa nhiều dẫn chiếu tới Luật Đường bộ và các khoản khác không có trong package).
+- id: synthetic_d460d3890526
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: exhaustive_list
+  question: Theo điểm c khoản 3 Điều 30 (được sửa đổi, bổ sung bởi Điều 16 Nghị định
+    số 241/2026/NĐ-CP), hãy liệt kê các nội dung và đối tượng nhận bàn giao đối với
+    đoạn đường chính và phần đường nhánh tại khu vực nút giao đấu nối?
+  answerable: true
+  domain: road_infrastructure
+  expected_answer: 'Theo điểm c khoản 3 Điều 30 (được sửa đổi bởi Điều 16 Nghị định
+    số 241/2026/NĐ-CP), việc bàn giao tại khu vực nút giao đấu nối được thực hiện
+    như sau:
+
+    1. Đối với đoạn đường chính: Bàn giao đoạn đường chính trong khu vực nút giao
+    đấu nối và 01 bộ bản vẽ hoàn công nút giao đấu nối cho người quản lý, sử dụng
+    đường chính để phục vụ quản lý, vận hành, khai thác và bảo trì nút giao đấu nối.
+
+    2. Đối với phần đường nhánh: Bàn giao phần đường nhánh (bên ngoài phần đất để
+    bảo vệ, bảo trì đường chính) cho người quản lý, sử dụng đường nhánh và 01 bộ bản
+    vẽ hoàn công công trình nút giao đấu nối để phục vụ quản lý, vận hành, khai thác
+    và bảo trì đường nhánh.'
+  expected_doc_ids:
+  - ND-241-2026
+  required_facts:
+  - text: Bàn giao đoạn đường chính trong khu vực nút giao đấu nối và 01 bộ bản vẽ
+      hoàn công nút giao đấu nối cho người quản lý, sử dụng đường chính.
+    supported_by: &id046
+    - ND-241-2026::dieu_16::0139
+  - text: Việc bàn giao đoạn đường chính nhằm phục vụ quản lý, vận hành, khai thác
+      và bảo trì nút giao đấu nối.
+    supported_by: *id046
+  - text: Bàn giao phần đường nhánh (bên ngoài phần đất để bảo vệ, bảo trì đường chính)
+      và 01 bộ bản vẽ hoàn công công trình nút giao đấu nối cho người quản lý, sử
+      dụng đường nhánh.
+    supported_by: *id046
+  - text: Việc bàn giao phần đường nhánh nhằm phục vụ quản lý, vận hành, khai thác
+      và bảo trì đường nhánh.
+    supported_by: *id046
+  expected_citations: *id046
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-241-2026
+    source_page: 21
+    primary_chunk_id: ND-241-2026::dieu_17::khoan_1::diem_c::0141
+    source_group: ND-241-2026|Điều 17|1
+    risk_note: Sử dụng chunk về Điều 16 (0139) để đảm bảo an toàn tuyệt đối với quy
+      tắc số 3. Primary chunk của package (0141) chứa các dẫn chiếu chưa được làm
+      rõ trong package (khoản 4 Điều 8 Luật Đường bộ, khoản 1 Điều 4, 5, 6 Nghị định
+      này) nên không thể đặt câu hỏi mà không vi phạm quy tắc bỏ case khi thiếu dẫn
+      chiếu.
+- id: synthetic_0e8920e5bdd9
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: cross_reference
+  question: Theo Thông tư 47/2024/TT-BGTVT, trường hợp cơ sở đăng kiểm nhận hồ sơ
+    đề nghị kiểm định lần đầu qua hệ thống trực tuyến thì việc kiểm tra hồ sơ được
+    thực hiện theo nguyên tắc nào?
+  answerable: true
+  domain: inspection_procedures
+  expected_answer: 'Theo điểm b khoản 2 Điều 6 Thông tư 47/2024/TT-BGTVT, khi nhận
+    hồ sơ qua hệ thống trực tuyến, cơ sở đăng kiểm thực hiện kiểm tra hồ sơ trên hệ
+    thống trực tuyến theo quy định đối với trường hợp nhận hồ sơ trực tiếp (tại điểm
+    a khoản 2 Điều 6). Cụ thể: nếu hồ sơ không đầy đủ thì hướng dẫn chủ xe hoàn thiện;
+    nếu xe thuộc trường hợp bị từ chối kiểm định hoặc đã được cấp miễn kiểm định lần
+    đầu thì thông báo (theo mẫu Phụ lục I) gửi trực tiếp cho chủ xe; nếu hồ sơ đầy
+    đủ, xe không bị từ chối và chưa cấp miễn kiểm định lần đầu thì lập phiếu kiểm
+    soát kiểm định (theo mẫu Phụ lục IV).'
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  required_facts:
+  - text: Thực hiện kiểm tra trên hệ thống trực tuyến theo quy định đối với trường
+      hợp nhận hồ sơ trực tiếp tại điểm a khoản 2 Điều 6
+    supported_by: &id047
+    - TT-47-2024-BGTVT::dieu_6::khoan_2::diem_a::0036
+    - TT-47-2024-BGTVT::dieu_6::khoan_2::diem_b::0037
+  - text: 'Nếu hồ sơ không đầy đủ: hướng dẫn chủ xe hoàn thiện'
+    supported_by: *id047
+  - text: 'Nếu xe bị từ chối kiểm định hoặc đã được cấp miễn kiểm định lần đầu: thông
+      báo gửi trực tiếp cho chủ xe'
+    supported_by: *id047
+  - text: 'Nếu hồ sơ đầy đủ, xe không bị từ chối và chưa cấp miễn kiểm định lần đầu:
+      lập phiếu kiểm soát kiểm định'
+    supported_by: *id047
+  expected_citations: *id047
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-47-2024-BGTVT
+    source_page: 4
+    primary_chunk_id: TT-47-2024-BGTVT::dieu_6::khoan_4::0039
+    source_group: TT-47-2024-BGTVT|Điều 6|4
+    risk_note: Câu trả lời kết hợp cả dẫn chiếu từ điểm b (trực tuyến) trỏ về điểm
+      a (trực tiếp) để trả lời trọn vẹn quy trình kiểm tra hồ sơ.
+- id: synthetic_98d9d5ab76b4
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: cross_reference
+  question: Theo Thông tư 79/2024/TT-BCA, khi làm thủ tục chuyển quyền sở hữu xe kèm
+    theo biển số xe trúng đấu giá, chứng từ chuyển quyền sở hữu phải đáp ứng yêu cầu
+    gì và người chủ cũ có phải nộp lại biển số xe trúng đấu giá khi làm thủ tục thu
+    hồi không?
+  answerable: true
+  domain: vehicle_registration_plates
+  expected_answer: Theo điểm a và điểm b khoản 3 Điều 29 Thông tư 79/2024/TT-BCA,
+    chứng từ chuyển quyền sở hữu phải thể hiện rõ nội dung chuyển quyền sở hữu xe
+    kèm theo biển số trúng đấu giá. Khi chủ xe làm thủ tục thu hồi thì không phải
+    nộp lại biển số xe trúng đấu giá (để tổ chức, cá nhân nhận chuyển quyền sở hữu
+    được đăng ký, giữ nguyên biển số xe trúng đấu giá này).
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  required_facts:
+  - text: Chứng từ chuyển quyền sở hữu phải thể hiện rõ nội dung chuyển quyền sở hữu
+      xe kèm theo biển số trúng đấu giá
+    supported_by: &id048
+    - TT-79-2024-BCA::dieu_29::khoan_3::diem_a::0215
+    - TT-79-2024-BCA::dieu_29::khoan_3::diem_b::0216
+  - text: Chủ xe làm thủ tục thu hồi không phải nộp lại biển số xe trúng đấu giá
+    supported_by: *id048
+  expected_citations: *id048
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-79-2024-BCA
+    source_page: 22
+    primary_chunk_id: TT-79-2024-BCA::dieu_29::khoan_3::diem_a::0215
+    source_group: TT-79-2024-BCA|Điều 29|3
+    risk_note: Tránh các dẫn chiếu sang Điều 16, 17 bị thiếu, chỉ tập trung vào quy
+      định đặc thù về nội dung chứng từ và việc nộp lại biển số trúng đấu giá.
+- id: synthetic_2abdad53e1df
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: cross_reference
+  question: Theo Thông tư 47/2024/TT-BGTVT, đối với xe mô tô, xe gắn máy sản xuất
+    trên 05 năm, khi chủ xe nộp hồ sơ kiểm định khí thải qua hệ thống trực tuyến (theo
+    điểm b khoản 2 Điều 27) thì quy trình từ lúc tiếp nhận đến khi cấp chứng nhận
+    khi chủ xe đưa xe đến cơ sở đăng kiểm được dẫn chiếu thực hiện như thế nào?
+  answerable: true
+  domain: inspection_procedures
+  expected_answer: 'Theo điểm b khoản 2 Điều 27 Thông tư 47/2024/TT-BGTVT, khi nộp
+    hồ sơ qua hệ thống trực tuyến, cơ sở đăng kiểm sẽ xác nhận lịch hẹn và thông báo
+    thời gian. Khi chủ xe đưa xe đến, cơ sở đăng kiểm thực hiện theo dẫn chiếu tại
+    điểm a và phần chung của khoản 2, cụ thể trình tự như sau:
+
+    1. Chủ xe xuất trình giấy tờ về đăng ký xe (bản chính/bản sao có chứng thực/bản
+    sao điện tử chứng nhận đăng ký xe hoặc giấy hẹn).
+
+    2. Cơ sở tiếp nhận hồ sơ, tra cứu thông tin trên phần mềm và đối chiếu chứng nhận
+    đăng ký xe với xe thực tế.
+
+    3. Nếu thuộc trường hợp bị từ chối, lập thông báo gửi chủ xe; nếu không thuộc
+    trường hợp từ chối, lập phiếu kiểm soát kiểm định.
+
+    4. Thực hiện kiểm định khí thải ngay trong ngày nhận đủ hồ sơ. Nếu không đạt,
+    lập thông báo gửi chủ xe; nếu đạt, cấp giấy chứng nhận kiểm định khí thải theo
+    thời hạn hiệu lực.'
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  required_facts:
+  - text: 'Nộp hồ sơ trực tuyến: cơ sở đăng kiểm xác nhận lịch hẹn và thông báo thời
+      gian'
+    supported_by: &id049
+    - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226
+    - TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0227
+  - text: Khi đưa xe đến, cơ sở đăng kiểm thực hiện theo quy định tại điểm a khoản
+      2
+    supported_by: *id049
+  - text: Kiểm tra giấy tờ xuất trình và đối chiếu chứng nhận đăng ký xe với xe thực
+      tế
+    supported_by: *id049
+  - text: Trường hợp từ chối kiểm định thì lập thông báo, trường hợp hợp lệ thì lập
+      phiếu kiểm soát kiểm định
+    supported_by: *id049
+  - text: Kiểm định ngay trong ngày, nếu đạt thì cấp giấy chứng nhận kiểm định khí
+      thải, nếu không đạt thì lập thông báo
+    supported_by: *id049
+  expected_citations: *id049
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-47-2024-BGTVT
+    source_page: 23
+    primary_chunk_id: TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0227
+    source_group: TT-47-2024-BGTVT|Điều 27|2
+    risk_note: Yêu cầu bám sát dẫn chiếu 'thực hiện theo quy định tại điểm a khoản
+      này' kết hợp với nội dung chung của khoản 2 Điều 27.
+- id: synthetic_a024c326ea9e
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Người điều khiển xe ô tô kinh doanh vận tải chở trẻ em mầm non, học sinh
+    bị phạt tiền bao nhiêu và trừ mấy điểm giấy phép lái xe nếu xe không có biển báo
+    dấu hiệu nhận biết theo quy định?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Người điều khiển xe ô tô kinh doanh vận tải chở trẻ em mầm non,
+    học sinh (hoặc xe kết hợp hoạt động đưa đón trẻ em mầm non, học sinh) sẽ bị phạt
+    tiền từ 3.000.000 đồng đến 5.000.000 đồng và bị trừ 02 điểm giấy phép lái xe nếu
+    điều khiển xe không có biển báo dấu hiệu nhận biết là xe chở trẻ em mầm non, học
+    sinh theo quy định.
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Mức phạt tiền là từ 3.000.000 đồng đến 5.000.000 đồng.
+    supported_by: &id050
+    - ND-168-2024::dieu_27::khoan_3::diem_d::0626
+    - ND-168-2024::dieu_27::khoan_4::0627
+  - text: 'Hình thức phạt bổ sung: bị trừ điểm giấy phép lái xe 02 điểm.'
+    supported_by: *id050
+  - text: Đối tượng bị phạt là người điều khiển xe ô tô kinh doanh vận tải chở trẻ
+      em mầm non, học sinh hoặc kết hợp đưa đón trẻ em mầm non, học sinh.
+    supported_by: *id050
+  - text: 'Hành vi vi phạm: không có biển báo dấu hiệu nhận biết là xe chở trẻ em
+      mầm non, học sinh theo quy định.'
+    supported_by: *id050
+  expected_citations: *id050
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 61
+    primary_chunk_id: ND-168-2024::dieu_27::khoan_3::diem_d::0626
+    source_group: ND-168-2024|Điều 27|3
+    risk_note: Cần kết hợp với khoản 4 để trả lời đầy đủ yêu cầu về mức trừ điểm giấy
+      phép lái xe đối với hành vi quy định tại khoản 3.
+- id: synthetic_1bd665d1af6c
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Mức phạt tiền đối với người điều khiển xe ô tô cứu hộ giao thông đường
+    bộ có hành vi không lắp thiết bị ghi nhận hình ảnh người lái xe là bao nhiêu?
+  answerable: true
+  domain: penalty_points
+  expected_answer: Người điều khiển xe ô tô cứu hộ giao thông đường bộ sẽ bị phạt
+    tiền từ 1.000.000 đồng đến 2.000.000 đồng đối với hành vi không lắp thiết bị ghi
+    nhận hình ảnh người lái xe, hoặc có lắp nhưng không có tác dụng trong quá trình
+    xe tham gia giao thông theo quy định, hoặc làm sai lệch dữ liệu của thiết bị ghi
+    nhận hình ảnh người lái xe lắp trên xe.
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Mức phạt tiền là từ 1.000.000 đồng đến 2.000.000 đồng.
+    supported_by: &id051
+    - ND-168-2024::dieu_29::khoan_1::0635
+  - text: Đối tượng bị phạt là người điều khiển xe ô tô cứu hộ giao thông đường bộ.
+    supported_by: *id051
+  - text: 'Hành vi vi phạm: không lắp thiết bị ghi nhận hình ảnh người lái xe, hoặc
+      có lắp nhưng không có tác dụng, hoặc làm sai lệch dữ liệu của thiết bị.'
+    supported_by: *id051
+  expected_citations: *id051
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 62
+    primary_chunk_id: ND-168-2024::dieu_29::khoan_1::0635
+    source_group: ND-168-2024|Điều 29|1
+    risk_note: Đảm bảo đối tượng là 'xe ô tô cứu hộ giao thông đường bộ'. Hành vi
+      ở khoản 1 không bị trừ điểm theo khoản 4 (khoản 4 chỉ áp dụng cho khoản 3).
+- id: synthetic_358f17c1bbe8
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: cross_reference
+  question: Theo Thông tư số 79/2024/TT-BCA, hồ sơ đăng ký đối với xe có quyết định
+    bán để bảo đảm thi hành án hoặc thu hồi nợ yêu cầu những loại giấy tờ chứng minh
+    đặc thù nào từ cơ quan chức năng, tương ứng với trường hợp xe do cơ quan Thi hành
+    án bán, xe thế chấp do tổ chức tín dụng bán và xe bị cơ quan Hải quan cưỡng chế
+    kê biên?
+  answerable: true
+  domain: vehicle_registration_plates
+  expected_answer: 'Theo khoản 7 Điều 33 Thông tư số 79/2024/TT-BCA, ngoài các hồ
+    sơ cơ bản, các trường hợp này yêu cầu giấy tờ chứng minh đặc thù như sau:
+
+    1. Xe do cơ quan Thi hành án bán: Bản sao quyết định của Tòa án hoặc trích lục
+    bản án hoặc quyết định thi hành án của cơ quan Thi hành án dân sự có thẩm quyền,
+    giấy tờ thu tiền hoặc biên bản bàn giao tài sản.
+
+    2. Xe thế chấp do tổ chức tín dụng bán: Bản sao hợp đồng thế chấp hoặc hợp đồng
+    tín dụng hoặc hợp đồng bảo đảm đề nghị vay vốn kiêm hợp đồng tín dụng (do tổ chức
+    tín dụng ký sao); hóa đơn theo quy định của pháp luật.
+
+    3. Xe có quyết định cưỡng chế kê biên của Hải quan: Bản sao quyết định cưỡng chế
+    bằng biện pháp kê biên tài sản để bán đấu giá, biên bản bán đấu giá tài sản của
+    cơ quan có thẩm quyền; hóa đơn theo quy định pháp luật.'
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  required_facts:
+  - text: Xe do cơ quan Thi hành án bán yêu cầu bản sao quyết định của Toà án/trích
+      lục bản án/quyết định thi hành án và giấy tờ thu tiền/biên bản bàn giao tài
+      sản.
+    supported_by: &id052
+    - TT-79-2024-BCA::dieu_33::khoan_7::diem_b::0253
+    - TT-79-2024-BCA::dieu_33::khoan_7::diem_c::0254
+    - TT-79-2024-BCA::dieu_33::khoan_7::diem_d::0255
+  - text: Xe thế chấp do tổ chức tín dụng bán yêu cầu bản sao hợp đồng thế chấp/tín
+      dụng/bảo đảm đề nghị vay vốn kiêm hợp đồng tín dụng và hóa đơn.
+    supported_by: *id052
+  - text: Xe bị Hải quan cưỡng chế kê biên yêu cầu bản sao quyết định cưỡng chế kê
+      biên để bán đấu giá, biên bản bán đấu giá và hóa đơn.
+    supported_by: *id052
+  expected_citations: *id052
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-79-2024-BCA
+    source_page: 26
+    primary_chunk_id: TT-79-2024-BCA::dieu_33::khoan_7::diem_d::0255
+    source_group: TT-79-2024-BCA|Điều 33|7
+    risk_note: Câu hỏi đã được giới hạn cẩn thận vào 'giấy tờ chứng minh đặc thù từ
+      cơ quan chức năng' để loại trừ việc phải liệt kê Điều 8, Điều 10, Điều 16 (do
+      các điều này không có trong package), đảm bảo tính trọn vẹn của cross_reference
+      theo đúng dữ liệu cung cấp.
+- id: synthetic_f11a110a3170
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: penalty_vehicle_specific
+  question: Theo Nghị định 168/2024, cá nhân hoặc tổ chức là chủ xe ô tô có hành vi
+    đưa phương tiện không gắn biển số (đối với loại xe có quy định phải gắn biển số)
+    tham gia giao thông thì bị phạt bao nhiêu tiền?
+  answerable: true
+  domain: penalty_points
+  expected_answer: 'Theo điểm b khoản 12 Điều 32 Nghị định 168/2024, đối với hành
+    vi đưa phương tiện không gắn biển số (đối với loại xe có quy định phải gắn biển
+    số) tham gia giao thông, cá nhân, tổ chức là chủ xe ô tô, xe chở người bốn bánh
+    có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ, xe máy chuyên dùng và các
+    loại xe tương tự xe ô tô, phương tiện giao thông thông minh sẽ bị áp dụng mức
+    phạt như sau:
+
+    - Phạt tiền từ 16.000.000 đồng đến 18.000.000 đồng đối với cá nhân.
+
+    - Phạt tiền từ 32.000.000 đồng đến 36.000.000 đồng đối với tổ chức.'
+  expected_doc_ids:
+  - ND-168-2024
+  required_facts:
+  - text: Cá nhân, tổ chức là chủ xe ô tô, xe chở người/chở hàng bốn bánh có gắn động
+      cơ, xe máy chuyên dùng, xe tương tự ô tô, phương tiện giao thông thông minh
+      thực hiện hành vi vi phạm.
+    supported_by: &id053
+    - ND-168-2024::dieu_32::khoan_12::diem_b::0694
+  - text: Hành vi vi phạm là đưa phương tiện không gắn biển số (đối với loại xe có
+      quy định phải gắn biển số) tham gia giao thông.
+    supported_by: *id053
+  - text: Mức phạt tiền đối với cá nhân là từ 16.000.000 đồng đến 18.000.000 đồng.
+    supported_by: *id053
+  - text: Mức phạt tiền đối với tổ chức là từ 32.000.000 đồng đến 36.000.000 đồng.
+    supported_by: *id053
+  expected_citations: *id053
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: ND-168-2024
+    source_page: 69
+    primary_chunk_id: ND-168-2024::dieu_32::khoan_12::diem_b::0694
+    source_group: ND-168-2024|Điều 32|12
+    risk_note: Cần nêu rõ mức phạt áp dụng phân biệt giữa cá nhân và tổ chức, đồng
+      thời liệt kê các loại phương tiện/chủ thể áp dụng theo quy định tại khoản 12
+      Điều 32, không được chỉ nêu mức phạt chung chung.
+- id: synthetic_5705931473a4
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: cross_reference
+  question: Theo Thông tư 47/2024/TT-BGTVT, đối với xi téc chở khí hóa lỏng có áp
+    suất làm việc cao hơn 0,7 bar, chủ xe phải xuất trình Giấy chứng nhận kết quả
+    kiểm định còn hiệu lực theo các điều kiện được quy định tại văn bản nào?
+  answerable: true
+  domain: inspection_procedures
+  expected_answer: Theo điểm b khoản 2 Điều 7 Thông tư 47/2024/TT-BGTVT, phải xuất
+    trình Giấy chứng nhận kết quả kiểm định còn hiệu lực đối với xi téc chở khí hóa
+    lỏng có áp suất làm việc cao hơn 0,7 (bar) theo quy định tại Nghị định số 44/2016/NĐ-CP.
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  required_facts:
+  - text: Chủ xe phải xuất trình Giấy chứng nhận kết quả kiểm định còn hiệu lực.
+    supported_by: &id054
+    - TT-47-2024-BGTVT::dieu_7::khoan_2::diem_a::0045
+    - TT-47-2024-BGTVT::dieu_7::khoan_2::diem_b::0046
+  - text: Quy định này áp dụng cho xi téc chở khí hóa lỏng có áp suất làm việc cao
+      hơn 0,7 bar.
+    supported_by: *id054
+  - text: Các điều kiện đối với thiết bị này được thực hiện theo quy định tại Nghị
+      định số 44/2016/NĐ-CP.
+    supported_by: *id054
+  expected_citations: *id054
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-47-2024-BGTVT
+    source_page: 5
+    primary_chunk_id: TT-47-2024-BGTVT::dieu_7::khoan_2::diem_b::0046
+    source_group: TT-47-2024-BGTVT|Điều 7|2
+    risk_note: Nghị định 44/2016/NĐ-CP không nằm trong package nên câu hỏi chỉ yêu
+      cầu xác định tên văn bản được dẫn chiếu.
+- id: synthetic_608ae0a4e04b
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: exhaustive_list
+  question: Theo Thông tư 47/2024/TT-BGTVT, hãy liệt kê chi tiết quy trình, thủ tục
+    cấp lại đối với trường hợp giấy chứng nhận xe cơ giới cải tạo có thời hạn mà chủ
+    xe có nhu cầu cấp lại để thực hiện việc cấp đổi chứng nhận đăng ký xe?
+  answerable: true
+  domain: inspection_procedures
+  expected_answer: 'Theo khoản 5 Điều 24 Thông tư 47/2024/TT-BGTVT, trường hợp giấy
+    chứng nhận xe cơ giới cải tạo có thời hạn, chủ xe có nhu cầu cấp lại để thực hiện
+    việc cấp đổi chứng nhận đăng ký thì việc cấp lại được thực hiện theo các bước
+    sau:
+
+
+    1. Nộp hồ sơ: Chủ xe nộp 01 bộ hồ sơ đến bất kỳ cơ sở đăng kiểm trên phạm vi cả
+    nước. Hồ sơ bao gồm:
+
+    - Giấy tờ phải nộp: Đơn đề nghị theo mẫu quy định tại Phụ lục IX ban hành kèm
+    theo Thông tư 47/2024/TT-BGTVT; Giấy chứng nhận xe cơ giới cải tạo được cơ quan
+    có thẩm quyền cấp.
+
+    - Giấy tờ phải xuất trình: Giấy tờ về đăng ký xe quy định tại điểm a khoản 2 Điều
+    21 Thông tư 47/2024/TT-BGTVT hoặc bản chính chứng nhận thu hồi chứng nhận đăng
+    ký xe, biển số xe.
+
+
+    2. Cơ sở đăng kiểm kiểm tra và giải quyết:
+
+    - Cơ sở đăng kiểm tiến hành kiểm tra đối chiếu các thông số kỹ thuật của xe cơ
+    giới thực tế với giấy chứng nhận xe cơ giới cải tạo (hoặc đối chiếu với dữ liệu
+    lưu trữ trong phần mềm quản lý cải tạo xe nếu chủ xe không xuất trình được giấy
+    chứng nhận xe cơ giới cải tạo đã được cấp).
+
+    - Trường hợp phù hợp: Cấp lại giấy chứng nhận xe cơ giới cải tạo cho chủ xe.
+
+    - Trường hợp không phù hợp: Cơ sở đăng kiểm cấp thông báo kết quả kiểm tra, đánh
+    giá theo mẫu quy định tại Phụ lục I ban hành kèm theo Thông tư 47/2024/TT-BGTVT.
+    Để tiếp tục được cấp giấy chứng nhận cải tạo, chủ xe phải thực hiện theo quy định
+    tại Điều 20, Điều 21, Điều 23 Thông tư 47/2024/TT-BGTVT.'
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  required_facts:
+  - text: Chủ xe nộp 01 bộ hồ sơ đến bất kỳ cơ sở đăng kiểm nào trên phạm vi cả nước.
+    supported_by: &id055
+    - TT-47-2024-BGTVT::dieu_24::khoan_5::diem_a::0202
+    - TT-47-2024-BGTVT::dieu_24::khoan_5::diem_b::0203
+  - text: 'Giấy tờ phải nộp bao gồm: Đơn đề nghị theo mẫu tại Phụ lục IX ban hành
+      kèm theo Thông tư 47/2024/TT-BGTVT và giấy chứng nhận xe cơ giới cải tạo được
+      cơ quan có thẩm quyền cấp.'
+    supported_by: *id055
+  - text: 'Giấy tờ phải xuất trình bao gồm: Giấy tờ về đăng ký xe theo quy định tại
+      điểm a khoản 2 Điều 21 Thông tư 47/2024/TT-BGTVT hoặc bản chính chứng nhận thu
+      hồi chứng nhận đăng ký xe, biển số xe.'
+    supported_by: *id055
+  - text: Cơ sở đăng kiểm tiến hành kiểm tra đối chiếu các thông số kỹ thuật của xe
+      cơ giới thực tế với giấy chứng nhận xe cơ giới cải tạo.
+    supported_by: *id055
+  - text: Trường hợp chủ xe không xuất trình được giấy chứng nhận đã cấp, cơ sở đăng
+      kiểm đối chiếu với dữ liệu lưu trữ trong phần mềm quản lý cải tạo xe.
+    supported_by: *id055
+  - text: Trường hợp kiểm tra đối chiếu thấy phù hợp, cơ sở đăng kiểm cấp lại giấy
+      chứng nhận xe cơ giới cải tạo cho chủ xe.
+    supported_by: *id055
+  - text: Trường hợp kiểm tra đối chiếu không phù hợp, cơ sở đăng kiểm cấp thông báo
+      kết quả kiểm tra, đánh giá theo mẫu tại Phụ lục I ban hành kèm Thông tư 47/2024/TT-BGTVT.
+    supported_by: *id055
+  - text: Trong trường hợp không phù hợp, để tiếp tục được cấp giấy chứng nhận cải
+      tạo, chủ xe phải thực hiện theo quy định Điều 20, Điều 21, Điều 23 Thông tư
+      47/2024/TT-BGTVT.
+    supported_by: *id055
+  expected_citations: *id055
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-47-2024-BGTVT
+    source_page: 21
+    primary_chunk_id: TT-47-2024-BGTVT::dieu_24::khoan_5::diem_a::0202
+    source_group: TT-47-2024-BGTVT|Điều 24|5
+    risk_note: Câu trả lời yêu cầu liệt kê đầy đủ quy trình gồm hồ sơ (nộp và xuất
+      trình) cùng cách thức xử lý của cơ sở đăng kiểm. Các dẫn chiếu đến Điều 20,
+      21, 23 được giữ nguyên dạng số hiệu để đảm bảo tính nguyên bản của quy định
+      theo constraints số 3 và 4.
+- id: synthetic_1c7c42f1c242
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: cross_reference
+  question: Theo quy định, việc kiểm tra công tác điều tra, giải quyết tai nạn giao
+    thông đường thủy được thực hiện dựa trên các văn bản pháp luật nào? Trường hợp
+    phát hiện vụ tai nạn có dấu hiệu tội phạm thì Phòng Cảnh sát giao thông sử dụng
+    biểu mẫu và biên bản giao nhận hồ sơ theo quy định tại đâu?
+  answerable: true
+  domain: unknown
+  expected_answer: 'Việc kiểm tra công tác điều tra, xác minh, giải quyết tai nạn
+    giao thông đường thủy được thực hiện theo Thông tư 13/2025/TT-BCA và Thông tư
+    số 35/2024/TT-BCA ngày 02/8/2024 của Bộ trưởng Bộ Công an.
+
+
+    Trường hợp phát hiện vụ tai nạn giao thông đường thủy nội địa có dấu hiệu tội
+    phạm, Phòng Cảnh sát giao thông áp dụng các biểu mẫu như sau:
+
+    - Sử dụng biểu mẫu ban hành kèm theo Thông tư số 119/2021/TT-BCA để phục vụ quá
+    trình điều tra, xác minh, giải quyết.
+
+    - Lập biên bản giao, nhận hồ sơ vụ án theo Mẫu số 240 ban hành kèm theo Thông
+    tư số 119/2021/TT-BCA.'
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  required_facts:
+  - text: Việc kiểm tra công tác điều tra, giải quyết tai nạn giao thông đường thủy
+      được thực hiện theo Thông tư 13/2025/TT-BCA và Thông tư số 35/2024/TT-BCA.
+    supported_by: &id056
+    - TT-13-2025-BCA-P1::dieu_2::khoan_1::0086
+    - TT-13-2025-BCA-P1::dieu_2::khoan_16::0088
+    - TT-13-2025-BCA-P1::dieu_2::khoan_14::0084
+  - text: Nếu vụ tai nạn có dấu hiệu tội phạm, Phòng Cảnh sát giao thông sử dụng biểu
+      mẫu ban hành kèm theo Thông tư số 119/2021/TT-BCA.
+    supported_by: *id056
+  - text: Biên bản giao, nhận hồ sơ vụ án sử dụng Mẫu số 240 ban hành kèm theo Thông
+      tư số 119/2021/TT-BCA.
+    supported_by: *id056
+  expected_citations: *id056
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-13-2025-BCA-P1
+    source_page: 16
+    primary_chunk_id: TT-13-2025-BCA-P1::dieu_2::khoan_2::0087
+    source_group: TT-13-2025-BCA-P1|Điều 2|2
+    risk_note: Cố tình bỏ qua chunk 0087 chứa cụm 'khoản 4 Điều 6' bị thiếu trong
+      package để đảm bảo mọi chi tiết đều có evidence đối chiếu trực tiếp. Thay từ
+      'Thông tư này' bằng Thông tư 13/2025/TT-BCA để không mơ hồ theo quy định số
+      4.
+- id: synthetic_1c66c3d0abb9
+  split: holdout_candidate
+  status: provisional_ai_generated_holdout_candidate
+  question_type: cross_reference
+  question: Theo Thông tư 47/2024/TT-BGTVT, khi giấy chứng nhận và tem kiểm định xe
+    cơ giới bị sai thông tin, chủ xe cần chuẩn bị hồ sơ đề nghị cấp lại bao gồm những
+    gì, nộp bằng hình thức nào và trình tự thủ tục cấp lại được quy định ra sao?
+  answerable: true
+  domain: inspection_procedures
+  expected_answer: 'Theo Thông tư 47/2024/TT-BGTVT, quy định về hồ sơ và thủ tục cấp
+    lại giấy chứng nhận, tem kiểm định bị sai thông tin như sau:
+
+
+    1. Về hồ sơ đề nghị cấp lại (Căn cứ Điều 14, được dẫn chiếu từ Điều 15):
+
+    - Đơn đề nghị cấp lại giấy chứng nhận kiểm định, tem kiểm định theo mẫu quy định
+    tại Phụ lục IX ban hành kèm theo Thông tư này.
+
+    - Xuất trình giấy tờ về đăng ký xe theo quy định tại điểm a khoản 2 Điều 5 Thông
+    tư này.
+
+
+    2. Về cách thức và địa điểm nộp hồ sơ (Căn cứ Điều 15 và khoản 2 Điều 13):
+
+    - Chủ xe nộp 01 bộ hồ sơ trực tiếp tại cơ sở đăng kiểm hoặc qua hệ thống trực
+    tuyến.
+
+    - Việc cấp lại được thực hiện bởi cùng một cơ sở đăng kiểm đã cấp giấy chứng nhận,
+    tem kiểm định trước đó. (Trường hợp cơ sở đăng kiểm đó bị thu hồi giấy chứng nhận
+    đủ điều kiện hoạt động thì việc cấp lại được thực hiện bởi cơ sở đăng kiểm được
+    chỉ định nhận bàn giao hồ sơ).
+
+
+    3. Về trình tự, thủ tục giải quyết (Căn cứ khoản 1 Điều 13 và khoản 1 Điều 15):
+
+    - Chủ xe không phải mang xe đến cơ sở đăng kiểm để kiểm tra, đánh giá lại.
+
+    - Cơ sở đăng kiểm cấp lại giấy chứng nhận kiểm định, tem kiểm định trong ngày
+    kể từ khi nhận được hồ sơ.
+
+    - Đồng thời, cơ sở đăng kiểm sẽ thu lại giấy chứng nhận kiểm định, tem kiểm định
+    bị sai.'
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  required_facts:
+  - text: Chủ xe nộp 01 bộ hồ sơ theo quy định tại Điều 14 trực tiếp tại cơ sở đăng
+      kiểm hoặc qua hệ thống trực tuyến.
+    supported_by: &id057
+    - TT-47-2024-BGTVT::dieu_15::0089
+    - TT-47-2024-BGTVT::dieu_14::0088
+    - TT-47-2024-BGTVT::dieu_13::khoan_1::0086
+    - TT-47-2024-BGTVT::dieu_13::khoan_2::0087
+    - TT-47-2024-BGTVT::dieu_15::khoan_1::0090
+  - text: Hồ sơ gồm đơn đề nghị cấp lại theo mẫu tại Phụ lục IX và xuất trình giấy
+      tờ về đăng ký xe theo quy định tại điểm a khoản 2 Điều 5.
+    supported_by: *id057
+  - text: Chủ xe không phải mang xe đến cơ sở đăng kiểm để kiểm tra, đánh giá lại.
+    supported_by: *id057
+  - text: Việc cấp lại được thực hiện bởi cùng một cơ sở đăng kiểm đã cấp trước đó
+      (hoặc cơ sở nhận bàn giao hồ sơ nếu cơ sở cũ bị thu hồi giấy phép).
+    supported_by: *id057
+  - text: Cơ sở đăng kiểm cấp lại giấy chứng nhận và tem kiểm định trong ngày kể từ
+      khi nhận được hồ sơ.
+    supported_by: *id057
+  - text: Cơ sở đăng kiểm đồng thời thu lại giấy chứng nhận kiểm định, tem kiểm định
+      bị sai thông tin.
+    supported_by: *id057
+  expected_citations: *id057
+  source_provenance:
+    origin: gemini_9router_blueprint_pilot
+    doc_id: TT-47-2024-BGTVT
+    source_page: 11
+    primary_chunk_id: TT-47-2024-BGTVT::dieu_15::0089
+    source_group: TT-47-2024-BGTVT|Điều 15|
+    risk_note: Nội dung Điều 14 có dẫn chiếu đến điểm a khoản 2 Điều 5 (không có trong
+      package), tuy nhiên câu hỏi chỉ yêu cầu nêu 'hồ sơ bao gồm những gì', do đó
+      việc trả lời bằng cách trích dẫn nguyên văn sự dẫn chiếu này để chỉ đích danh
+      loại giấy tờ cần xuất trình là hoàn toàn đầy đủ và hợp lệ, không vi phạm quy
+      tắc thiếu evidence.

@@ -1,0 +1,32 @@
+{
+  "schema_version": "gold-ai-risk-backlog-v1",
+  "counts": {
+    "needs_fix": 3
+  },
+  "cases": [
+    {
+      "id": "synthetic_394dbc35fdf6",
+      "question_type": "penalty_vehicle_specific",
+      "verdict": "needs_fix",
+      "severity": "high",
+      "analysis": "Câu trả lời và trích dẫn hiện tại chỉ dựa trên văn bản gốc (Nghị định 168/2024). Trong evidence có cung cấp Nghị định 238/2026 sửa đổi trực tiếp điểm b khoản 3 Điều 21. Mặc dù mức phạt đối với 'xe ô tô đầu kéo' không thay đổi, hệ thống RAG cần phải trích dẫn văn bản sửa đổi bổ sung có hiệu lực mới nhất để đảm bảo tính chính xác về mặt pháp lý.",
+      "suggested_action": "Bổ sung 'ND-238-2026' vào expected_doc_ids. Bổ sung chunk 'ND-238-2026::dieu_8::khoan_2::0022' vào required_facts và expected_citations. Cập nhật expected_answer để phản ánh nội dung văn bản sửa đổi nếu cần."
+    },
+    {
+      "id": "synthetic_f1c29b7eb8c9",
+      "question_type": "exhaustive_list",
+      "verdict": "needs_fix",
+      "severity": "high",
+      "analysis": "Câu hỏi yêu cầu liệt kê các phương thức tính cước đối với xe taxi, nhưng expected_answer và required_facts bị thiếu phương thức 'Tiền cước theo thoả thuận với đơn vị kinh doanh vận tải' được quy định tại điểm c khoản 9 Điều 56 Luật Đường bộ 2024. Với câu hỏi yêu cầu liệt kê đầy đủ, việc thiếu trường hợp này làm sai lệch đáp án.",
+      "suggested_action": "Bổ sung phương thức 'Tiền cước theo thoả thuận với đơn vị kinh doanh vận tải' vào câu trả lời, required_facts và thêm chunk LAW-DUONGBO-2024::dieu_56::khoan_9::diem_c::0550 vào expected_citations."
+    },
+    {
+      "id": "synthetic_be0b256d8089",
+      "question_type": "insufficient_context",
+      "verdict": "needs_fix",
+      "severity": "high",
+      "analysis": "Câu trả lời dự kiến khẳng định 'Nếu là Trưởng Công an cấp xã: ... không quy định quyền phạt tiền hay tước giấy phép trong đoạn trích này' là sai thực tế. Căn cứ vào chunk ND-238-2026::dieu_14::khoan_4::diem_c::0075, Trưởng Công an cấp xã có quyền 'Tước quyền sử dụng giấy phép, chứng chỉ hành nghề có thời hạn...'. Do đó, expected_answer và required_facts đã bỏ sót thông tin và đưa ra kết luận sai lệch so với evidence.",
+      "suggested_action": "Sửa lại expected_answer và required_facts để ghi nhận rằng Trưởng Công an cấp xã có quyền tước quyền sử dụng giấy phép (theo điểm c khoản 4 Điều 14). Bổ sung chunk 0075 vào danh sách trích dẫn."
+    }
+  ]
+}
