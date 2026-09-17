@@ -19,7 +19,28 @@ PROMPTS = {
 }
 
 
+def case_citation_ids(case: dict) -> tuple[str, ...]:
+    ids = list(case.get("expected_citations") or []) + list(case.get("relevant_chunk_ids") or [])
+    for field in ("required_facts", "answer_units"):
+        for item in case.get(field) or []:
+            if isinstance(item, dict):
+                ids.extend(item.get("supported_by") or [])
+    return tuple(dict.fromkeys(str(cid) for cid in ids))
+
+
+def _unique_case_ids(cases: list[dict]) -> list[str]:
+    ids = [str(case.get("id") or "") for case in cases]
+    if not all(ids) or len(ids) != len(set(ids)):
+        raise ValueError("missing or duplicate case IDs")
+    return ids
+
+
 def merge_audits(case_ids, pass_1, pass_2):
+    case_ids = list(case_ids)
+    if not all(case_ids) or len(case_ids) != len(set(case_ids)):
+        raise ValueError("missing or duplicate case IDs")
+    if (set(pass_1) | set(pass_2)) - set(case_ids):
+        raise ValueError("stale audit case IDs")
     merged = {}
     for case_id in case_ids:
         one = pass_1.get(case_id) or {}
@@ -50,16 +71,17 @@ def router_request(*, prompt: str, payload: dict, model: str) -> dict:
 
 
 def audit_cases(cases: list[dict], chunks_by_id: dict[str, dict], *, model: str, requester: Callable = router_request):
+    _unique_case_ids(cases)
     outputs = ([], [])
     for audit_pass in (1, 2):
         prompt = PROMPTS[audit_pass]
         for case in cases:
             case_id = str(case["id"])
-            evidence = [chunks_by_id.get(str(cid), {"chunk_id": cid, "missing": True}) for cid in case.get("expected_citations") or []]
+            evidence = [chunks_by_id.get(cid, {"chunk_id": cid, "missing": True}) for cid in case_citation_ids(case)]
             result = requester(prompt=prompt, payload={"case": case, "evidence": evidence}, model=model)
             verdict = result.get("verdict")
             reasons = result.get("reasons")
-            if verdict not in {"pass", "risk", "fail"} or not isinstance(reasons, list):
+            if verdict not in {"pass", "risk", "fail"} or not isinstance(reasons, list) or any(not isinstance(reason, str) for reason in reasons):
                 raise ValueError(f"invalid audit response for {case_id}, pass {audit_pass}")
             outputs[audit_pass - 1].append({"case_id": case_id, "audit_pass": audit_pass, "verdict": verdict,
                                             "reasons": reasons, "model_id": model,

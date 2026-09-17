@@ -8,3 +8,11 @@
 - No real 9Router calls were made. `graphify update .` and `git diff --check` ran.
 
 Remaining integration concern: Task 5 must consume content-valid decisions and independently re-run contamination and structural validation on edited cases before freeze; self-reported markers alone are not proof.
+
+## Fix round 1
+
+- PDF hrefs now preserve valid local `file:///` URI syntax. Corpus split IDs such as `LAW-TTATGTDB-2024-P1` resolve to verified `__phan1.pdf` files; unmapped PDFs fail before HTML is written.
+- Audit and review now include deduplicated citations from expected, relevant, required-fact, and answer-unit fields.
+- Review CLI accepts the exact Task 8 `--audit-1`, `--audit-2`, `--out`, and `--seed` invocation. It checks candidate IDs, exact audit pass coverage, duplicate/stale rows, verdict/reason schema, and citation/PDF existence.
+- Decision validation checks form content only. Export marks edits as requiring revalidation; Task 5 must apply corrections, exclude rejects, and independently rerun contamination plus structural validation. No self-attested flags are accepted as proof.
+- RED: new tests initially failed collection on missing PDF resolver/row loader. GREEN: 32 focused and adjacent tests passed, including an end-to-end offline CLI fixture using a realistic split PDF. No real API calls.

@@ -27,3 +27,26 @@ def test_passes_are_isolated_and_rows_traceable():
 def test_invalid_model_verdict_fails_closed():
     with pytest.raises(ValueError):
         audit_cases([{"id": "x"}], {}, model="fixture", requester=lambda **_: {"verdict": "maybe"})
+
+
+def test_all_fact_level_evidence_is_sent_and_duplicate_ids_rejected():
+    seen = []
+    def requester(**kwargs):
+        seen.append(kwargs["payload"]["evidence"])
+        return {"verdict": "pass", "reasons": []}
+    case = {"id": "x", "expected_citations": ["a"], "relevant_chunk_ids": ["b"],
+            "required_facts": [{"text": "f", "supported_by": ["c"]}],
+            "answer_units": [{"text": "u", "supported_by": ["d"]}]}
+    audit_cases([case], {cid: {"chunk_id": cid} for cid in "abcd"}, model="fixture", requester=requester)
+    assert [row["chunk_id"] for row in seen[0]] == list("abcd")
+    with pytest.raises(ValueError, match="duplicate"):
+        audit_cases([case, case], {}, model="fixture", requester=requester)
+
+
+def test_reason_schema_and_merge_completeness():
+    with pytest.raises(ValueError, match="invalid audit"):
+        audit_cases([{"id": "x"}], {}, model="fixture", requester=lambda **_: {"verdict": "pass", "reasons": [7]})
+    with pytest.raises(ValueError, match="duplicate"):
+        merge_audits(["x", "x"], {}, {})
+    with pytest.raises(ValueError, match="stale"):
+        merge_audits(["x"], {"x": {"verdict": "pass"}, "stale": {}}, {})
