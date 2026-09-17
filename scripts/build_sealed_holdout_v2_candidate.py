@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 import yaml
@@ -17,6 +18,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from traffic_eval.holdout_v2.registry import build_registry, case_overlap_reasons, source_group, write_registry
 from traffic_eval.holdout_v2.validation import HOLDOUT_V2_QUOTAS
+from traffic_eval.gold_v2.core import normalize_text
 from traffic_rag.query_understanding.legal_evidence_profiles import PROFILES
 
 
@@ -24,20 +26,82 @@ def _default_runner(argv: list[str]) -> int:
     return subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "generate_gold_pilot_blueprint_9router.py"), *argv], check=False).returncode
 
 
+def _observed_datasets(observed: list[Path]) -> list[dict]:
+    required_counts = {"gold_scale_150": 150, "sealed_holdout_v1": 26}
+    categories = {key: False for key in required_counts}
+    datasets = []
+    for path in observed:
+        if not path.is_file():
+            raise ValueError(f"observed input missing: {path}")
+        payload = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        if not isinstance(payload, dict) or not isinstance(payload.get("cases"), list) or not payload["cases"]:
+            raise ValueError(f"observed input has no cases: {path}")
+        datasets.append(payload)
+        for category in categories:
+            if category in path.parts:
+                ids = [str(case.get("id") or "") for case in payload["cases"] if isinstance(case, dict)]
+                if (len(ids) < required_counts[category] or len(set(ids)) != len(ids) or not all(ids)
+                        or any(not str(case.get("question") or "").strip() for case in payload["cases"])):
+                    raise ValueError(f"observed {category} has incomplete or duplicate case coverage: {path}")
+                categories[category] = True
+    if not all(categories.values()):
+        raise ValueError(f"observed inputs must include Gold 150 and sealed holdout v1: {categories}")
+    return datasets
+
+
+def _check_candidate_structure(cases: list[dict], chunks_by_id: dict[str, dict]) -> None:
+    errors = []
+    ids = set()
+    questions = set()
+    for position, case in enumerate(cases):
+        case_id = str(case.get("id") or "")
+        citations = case.get("expected_citations") or []
+        facts = case.get("required_facts") or []
+        provenance = case.get("source_provenance") or {}
+        if not case_id or case_id in ids:
+            errors.append(f"{position}:id")
+        ids.add(case_id)
+        question = normalize_text(str(case.get("question") or ""))
+        if question and question in questions:
+            errors.append(f"{position}:duplicate_question")
+        questions.add(question)
+        if case.get("split") != "holdout_candidate" or case.get("status") != "provisional_ai_generated_holdout_candidate":
+            errors.append(f"{position}:split_status")
+        if not str(case.get("question") or "").strip() or not str(case.get("expected_answer") or "").strip():
+            errors.append(f"{position}:question_answer")
+        if not isinstance(citations, list) or not citations or any(str(cid) not in chunks_by_id for cid in citations):
+            errors.append(f"{position}:citations")
+        if not isinstance(facts, list) or not facts or any(
+            not isinstance(fact, dict) or not str(fact.get("text") or "").strip()
+            or not fact.get("supported_by") or not set(fact["supported_by"]) <= set(citations)
+            for fact in facts
+        ):
+            errors.append(f"{position}:facts")
+        pid = str(provenance.get("primary_chunk_id") or "")
+        if pid not in chunks_by_id or not provenance.get("source_page") or (
+            pid in chunks_by_id and provenance.get("source_group") != source_group(chunks_by_id[pid])
+        ):
+            errors.append(f"{position}:provenance")
+        if case.get("question_type") == "insufficient_context" and (
+            case.get("answerable") is not False or not case.get("clarification_fields")
+            or len(case.get("covered_scenarios") or []) < 2
+        ):
+            errors.append(f"{position}:insufficient_context")
+    if errors:
+        raise ValueError(f"candidate structural integrity failed: {errors}")
+
+
 def build_candidate(*, chunks: Path, observed: list[Path], out_dir: Path,
                     seed: int = 20260918, model: str = "ag/gemini-3.1-pro-low",
                     runner=_default_runner) -> None:
     rows = [json.loads(line) for line in chunks.read_text(encoding="utf-8").splitlines() if line.strip()]
     chunks_by_id = {str(row["chunk_id"]): row for row in rows}
-    datasets = [yaml.safe_load(path.read_text(encoding="utf-8")) or {} for path in observed]
+    datasets = _observed_datasets(observed)
     profile_targets = {str(cid) for profile in PROFILES for cid in profile.target_chunk_ids}
     registry = build_registry(datasets=datasets, chunks_by_id=chunks_by_id, profile_targets=profile_targets)
     out_dir.mkdir(parents=True, exist_ok=True)
     write_registry(out_dir / "contamination-registry.json", registry)
-    # The pilot CLI requires a Gold file even when registry exclusions are passed directly.
-    observed_file = observed[0] if observed else out_dir / "empty-observed.yaml"
-    if not observed:
-        observed_file.write_text("cases: []\n", encoding="utf-8")
+    observed_file = observed[0]
     provisional = out_dir / "provisional.yaml"
     all_rejected: list[dict] = []
     usage: Counter = Counter()
@@ -64,6 +128,14 @@ def build_candidate(*, chunks: Path, observed: list[Path], out_dir: Path,
         run_path = provisional.with_suffix(".run.json")
         run = json.loads(run_path.read_text(encoding="utf-8"))
         all_rejected.extend(run.get("rejected") or [])
+        rejected_ids = {str(row.get("primary_chunk_id")) for row in run.get("rejected") or []
+                        if row.get("primary_chunk_id")}
+        rejected_groups = {source_group(chunks_by_id[cid]) for cid in rejected_ids if cid in chunks_by_id}
+        if rejected_ids:
+            registry = replace(registry,
+                citation_ids=registry.citation_ids | rejected_ids,
+                source_groups=registry.source_groups | rejected_groups)
+            write_registry(out_dir / "contamination-registry.json", registry)
         usage.update({key: value for key, value in (run.get("usage") or {}).items() if isinstance(value, (int, float))})
         if counts == Counter(HOLDOUT_V2_QUOTAS):
             break
@@ -72,6 +144,7 @@ def build_candidate(*, chunks: Path, observed: list[Path], out_dir: Path,
         previous_count = len(cases)
     else:
         raise ValueError(f"candidate generation exhausted attempts at {dict(counts)}")
+    _check_candidate_structure(cases, chunks_by_id)
     overlap = {str(case.get("id")): reasons for case in cases
                if (reasons := case_overlap_reasons(case, registry, chunks_by_id))}
     if overlap:

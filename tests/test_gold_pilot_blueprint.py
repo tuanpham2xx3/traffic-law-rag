@@ -16,6 +16,14 @@ def test_generated_insufficient_case_preserves_review_fields():
     assert row["source_provenance"]["primary_chunk_id"] == "c"
 
 
+def test_dev_direct_case_keeps_optional_answerable_fallback():
+    row = build_case_record(
+        model_row={"question": "q", "expected_answer": "a", "required_facts": ["f"], "citation_chunk_ids": ["c"]},
+        category="direct", primary={"chunk_id": "c", "doc_id": "D", "page_start": 1, "topics": []}, split="dev",
+    )
+    assert row["answerable"] is False
+
+
 def base(category):
     return {"category": category, "question": "Người lái xe ô tô bị phạt thế nào?", "answerable": True,
             "expected_answer": "Có căn cứ.", "required_facts": ["a", "b", "c"], "citation_chunk_ids": ["a", "b"]}

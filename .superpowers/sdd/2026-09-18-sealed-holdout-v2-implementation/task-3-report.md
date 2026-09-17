@@ -7,3 +7,11 @@ The pilot generator now has a tested case-record helper that preserves `clarific
 Verification: 26 focused/regression tests passed; `git diff --check` passed; `graphify update .` completed. Tests used a fake runner and made no 9Router API calls. No real candidate generation or official run was attempted.
 
 Remaining consideration: live generation still depends on available unseen corpus sources and human/audit review; this task does not certify candidate quality or freeze a holdout.
+
+## Round 1 review fixes
+
+Added fail-closed observed-input checks: the CLI requires nonempty, uniquely identified Gold 150 (at least 150 cases) and sealed holdout v1 (at least 26 cases) artifacts before invoking the generator. Rejected primary IDs and resolved source groups are added to subsequent retry exclusions and the written contamination registry. The dev generator again treats an omitted `answerable` field as false. Before writing a success run record, the builder now checks provisional IDs, duplicate questions, split/status, question/answer, facts, corpus citations, provenance, and insufficient-context review fields; this is a pre-audit gate, not an audit or human-review substitute.
+
+RED: four targeted tests failed for the four review findings; additional tests exposed incomplete Gold 150 and duplicate-question gaps. GREEN: 32 focused/regression tests passed offline; `git diff --check` passed. No 9Router API calls or live candidate generation occurred.
+
+`graphify update .` completed after the code changes.

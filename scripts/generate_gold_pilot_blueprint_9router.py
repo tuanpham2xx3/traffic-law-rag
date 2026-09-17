@@ -73,7 +73,7 @@ def build_case_record(*, model_row: dict, category: str, primary: dict, split: s
         "status": "provisional_ai_generated" if split == "dev" else "provisional_ai_generated_holdout_candidate",
         "question_type": category,
         "question": str(model_row["question"]).strip(),
-        "answerable": bool(model_row["answerable"]),
+        "answerable": bool(model_row.get("answerable")),
         "domain": (primary.get("topics") or ["unknown"])[0],
         "expected_answer": str(model_row["expected_answer"]).strip(),
         "expected_doc_ids": [str(primary["doc_id"])],
