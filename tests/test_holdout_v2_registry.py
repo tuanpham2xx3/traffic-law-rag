@@ -84,11 +84,51 @@ def test_all_supported_evidence_fields_are_collected():
     assert registry.profile_targets == frozenset({"target"})
 
 
+def test_source_provenance_primary_chunk_is_contamination_evidence():
+    primary = _chunk("primary", article="Điều 9", clause="Khoản 2")
+    observed = _case(
+        "generated",
+        "Câu hỏi đã sinh",
+        source_provenance={"primary_chunk_id": "primary"},
+    )
+    candidate = _case("candidate", "Khác", expected_citations=["primary"])
+    registry = build_registry(
+        datasets=[{"cases": [observed]}], chunks_by_id={"primary": primary}, profile_targets=set()
+    )
+
+    assert case_overlap_reasons(candidate, registry, {"primary": primary}) == [
+        "citation_chunk_overlap",
+        "source_group_overlap",
+    ]
+
+
+def test_rejected_or_retry_artifact_primary_chunk_is_contamination_evidence():
+    primary = _chunk("rejected-primary", article="Điều 10", clause="Khoản 3")
+    artifact = {"primary_chunk_id": "rejected-primary", "reason": "retry"}
+    candidate = _case("candidate", "Khác", expected_citations=["rejected-primary"])
+    registry = build_registry(
+        datasets=[artifact],
+        chunks_by_id={"rejected-primary": primary},
+        profile_targets=set(),
+    )
+
+    assert case_overlap_reasons(candidate, registry, {"rejected-primary": primary}) == [
+        "citation_chunk_overlap",
+        "source_group_overlap",
+    ]
+
+
 def test_missing_citation_is_reported():
     case = _case("candidate", "Câu hỏi", expected_citations=["missing"])
     registry = build_registry(datasets=[], chunks_by_id={}, profile_targets=set())
 
     assert case_overlap_reasons(case, registry, {}) == ["citation_missing_from_corpus"]
+
+
+def test_token_jaccard_returns_zero_when_either_side_is_empty():
+    assert token_jaccard("", "") == 0.0
+    assert token_jaccard("some words", "") == 0.0
+    assert token_jaccard("", "some words") == 0.0
 
 
 def test_registry_json_is_deterministic_for_reordered_inputs(tmp_path):

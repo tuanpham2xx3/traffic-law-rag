@@ -61,6 +61,21 @@ def _iter_cases(datasets: Sequence[Mapping[str, Any]]):
             yield dataset
 
 
+def _primary_chunk_ids(value: Any):
+    """Yield primary IDs from generated cases and nested run artifacts."""
+    if isinstance(value, Mapping):
+        if value.get("primary_chunk_id") is not None:
+            yield from _string_set(value.get("primary_chunk_id"))
+        provenance = value.get("source_provenance")
+        if isinstance(provenance, Mapping):
+            yield from _string_set(provenance.get("primary_chunk_id"))
+        for child in value.values():
+            yield from _primary_chunk_ids(child)
+    elif isinstance(value, Sequence) and not isinstance(value, (str, bytes)):
+        for child in value:
+            yield from _primary_chunk_ids(child)
+
+
 def _chunk_lookup(chunks_by_id: Mapping[str, Mapping[str, Any]]) -> dict[str, Mapping[str, Any]]:
     return {str(chunk_id): chunk for chunk_id, chunk in chunks_by_id.items()}
 
@@ -84,7 +99,7 @@ def token_jaccard(left: str, right: str) -> float:
     left_tokens = set(normalize_text(str(left)).split())
     right_tokens = set(normalize_text(str(right)).split())
     union = left_tokens | right_tokens
-    return len(left_tokens & right_tokens) / len(union) if union else 1.0
+    return len(left_tokens & right_tokens) / len(union) if left_tokens and right_tokens else 0.0
 
 
 def build_registry(
@@ -105,6 +120,7 @@ def build_registry(
         if question:
             normalized_questions.add(question)
         citation_ids.update(_case_citations(case))
+    citation_ids.update(_primary_chunk_ids(datasets))
 
     chunks = _chunk_lookup(chunks_by_id)
     source_groups = {
