@@ -1,4 +1,19 @@
-from scripts.generate_gold_pilot_blueprint_9router import BLUEPRINT, source_group, too_similar, validate_case
+from scripts.generate_gold_pilot_blueprint_9router import BLUEPRINT, build_case_record, source_group, too_similar, validate_case
+
+
+def test_generated_insufficient_case_preserves_review_fields():
+    row = build_case_record(
+        model_row={"question": "q", "answerable": False, "expected_answer": "a",
+                   "required_facts": ["f"], "citation_chunk_ids": ["c"],
+                   "clarification_fields": ["vehicle"], "covered_scenarios": ["car", "bike"]},
+        category="insufficient_context",
+        primary={"chunk_id": "c", "doc_id": "D", "page_start": 1,
+                 "topics": ["penalty_points"], "article_path": {}},
+        split="holdout_candidate",
+    )
+    assert row["clarification_fields"] == ["vehicle"]
+    assert row["covered_scenarios"] == ["car", "bike"]
+    assert row["source_provenance"]["primary_chunk_id"] == "c"
 
 
 def base(category):

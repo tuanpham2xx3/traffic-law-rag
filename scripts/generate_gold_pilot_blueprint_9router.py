@@ -64,6 +64,29 @@ def source_group(row: dict) -> str:
     return "|".join((str(row.get("doc_id") or ""), str(path.get("article") or ""), str(path.get("clause") or "")))
 
 
+def build_case_record(*, model_row: dict, category: str, primary: dict, split: str) -> dict:
+    citations = list(dict.fromkeys(map(str, model_row["citation_chunk_ids"])))
+    pid = str(primary["chunk_id"])
+    return {
+        "id": "synthetic_" + hashlib.sha256((pid + str(model_row["question"])).encode()).hexdigest()[:12],
+        "split": split,
+        "status": "provisional_ai_generated" if split == "dev" else "provisional_ai_generated_holdout_candidate",
+        "question_type": category,
+        "question": str(model_row["question"]).strip(),
+        "answerable": bool(model_row["answerable"]),
+        "domain": (primary.get("topics") or ["unknown"])[0],
+        "expected_answer": str(model_row["expected_answer"]).strip(),
+        "expected_doc_ids": [str(primary["doc_id"])],
+        "required_facts": [{"text": str(f).strip(), "supported_by": citations} for f in model_row["required_facts"]],
+        "expected_citations": citations,
+        "clarification_fields": list(model_row.get("clarification_fields") or []),
+        "covered_scenarios": list(model_row.get("covered_scenarios") or []),
+        "source_provenance": {"origin": "gemini_9router_blueprint_pilot", "doc_id": primary["doc_id"],
+                              "source_page": primary["page_start"], "primary_chunk_id": pid,
+                              "source_group": source_group(primary), "risk_note": str(model_row.get("risk_note") or "")},
+    }
+
+
 def select_sources(chunks: list[dict], *, seed: int, quotas: dict[str, int],
                    excluded_ids: set[str], excluded_groups: set[str], excluded_docs: set[str] | None = None) -> dict[str, list[dict]]:
     rng = random.Random(seed)
@@ -161,7 +184,7 @@ def validate_case(row: dict, category: str, allowed_ids: set[str]) -> str | None
     return None
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chunks", type=Path, required=True)
     parser.add_argument("--existing-gold", type=Path, required=True)
@@ -180,13 +203,13 @@ def main() -> int:
     parser.add_argument("--split", choices=("dev", "holdout_candidate"), default="dev")
     parser.add_argument("--exclude-sources-from", type=Path, action="append", default=[])
     parser.add_argument("--exclude-primary-id", action="append", default=[])
+    parser.add_argument("--exclude-source-group", action="append", default=[])
     parser.add_argument("--exclude-case-id", action="append", default=[])
     parser.add_argument("--exclude-doc-id", action="append", default=[])
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     chunks = [json.loads(x) for x in args.chunks.read_text(encoding="utf-8").splitlines() if x.strip()]
     existing = yaml.safe_load(args.existing_gold.read_text(encoding="utf-8")) or {}
     seen_questions = {normalize_text(str(c.get("question") or "")) for c in existing.get("cases") or []}
-    api_key = active_router_key(args.router_db)
     accepted = []
     if args.append_from:
         accepted = list((yaml.safe_load(args.append_from.read_text(encoding="utf-8")) or {}).get("cases") or [])
@@ -204,9 +227,12 @@ def main() -> int:
         for case in accepted
         for chunk_id in case.get("expected_citations") or []
     }
+    excluded_ids.update(str((case.get("source_provenance") or {}).get("primary_chunk_id"))
+                        for case in accepted if (case.get("source_provenance") or {}).get("primary_chunk_id"))
     excluded_ids.update(str(value) for value in args.exclude_primary_id)
     chunks_by_id = {str(row["chunk_id"]): row for row in chunks}
     excluded_groups = {source_group(chunks_by_id[chunk_id]) for chunk_id in excluded_ids if chunk_id in chunks_by_id}
+    excluded_groups.update(args.exclude_source_group)
     for source_path in args.exclude_sources_from:
         source_cases = (yaml.safe_load(source_path.read_text(encoding="utf-8")) or {}).get("cases") or []
         excluded_ids.update(str(chunk_id) for case in source_cases for chunk_id in case.get("expected_citations") or [])
@@ -223,6 +249,7 @@ def main() -> int:
     quotas = {category: count for category, count in quotas.items() if count}
     selections = select_sources(chunks, seed=args.seed, quotas=quotas, excluded_ids=excluded_ids,
                                 excluded_groups=excluded_groups, excluded_docs=set(args.exclude_doc_id))
+    api_key = active_router_key(args.router_db)
     rejected, usage_total = [], Counter()
     packages_by_primary: dict[str, list[dict]] = {}
     for category, primaries in selections.items():
@@ -235,6 +262,9 @@ def main() -> int:
         allowed_by_primary = {}
         for primary in primaries:
             evidence = evidence_package(primary, chunks)
+            if args.split == "holdout_candidate":
+                evidence = [item for item in evidence if str(item["chunk_id"]) not in excluded_ids
+                            and source_group(item) not in excluded_groups]
             pid = str(primary["chunk_id"])
             packages_by_primary[pid] = evidence
             allowed_by_primary[pid] = {str(x["chunk_id"]) for x in evidence}
@@ -265,20 +295,7 @@ def main() -> int:
             ):
                 rejected.append({"category": category, "primary_chunk_id": pid, "reason": "holdout_citation_group_leakage"})
                 continue
-            accepted.append({
-                "id": "synthetic_" + hashlib.sha256((pid + str(row["question"])).encode()).hexdigest()[:12],
-                "split": args.split,
-                "status": "provisional_ai_generated" if args.split == "dev" else "provisional_ai_generated_holdout_candidate",
-                "question_type": category,
-                "question": str(row["question"]).strip(), "answerable": bool(row.get("answerable")),
-                "domain": (primary.get("topics") or ["unknown"])[0], "expected_answer": str(row["expected_answer"]).strip(),
-                "expected_doc_ids": [str(primary["doc_id"])],
-                "required_facts": [{"text": str(f).strip(), "supported_by": citations} for f in row["required_facts"]],
-                "expected_citations": citations,
-                "source_provenance": {"origin": "gemini_9router_blueprint_pilot", "doc_id": primary["doc_id"],
-                                      "source_page": primary["page_start"], "primary_chunk_id": pid,
-                                      "source_group": source_group(primary), "risk_note": str(row.get("risk_note") or "")},
-            })
+            accepted.append(build_case_record(model_row=row, category=category, primary=primary, split=args.split))
     counts = Counter(c["question_type"] for c in accepted)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(yaml.safe_dump({"schema_version": "provisional-synthetic-gold-v2", "blueprint": target, "cases": accepted}, allow_unicode=True, sort_keys=False), encoding="utf-8")

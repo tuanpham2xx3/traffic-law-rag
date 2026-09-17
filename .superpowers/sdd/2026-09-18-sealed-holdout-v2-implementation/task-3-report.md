@@ -1,0 +1,9 @@
+# Task 3: candidate generation CLI
+
+Implemented an isolated provisional candidate builder. It compiles observed-case contamination and runtime evidence-profile targets, excludes citation IDs and source groups before generation calls, invokes the existing pilot generator in holdout mode with doubled quotas, retries incomplete batches before freeze, and requires the exact 60-case distribution. The output includes `provisional.yaml`, `contamination-registry.json`, and `generation-run.json` with model, seed, attempts, usage, and rejected records.
+
+The pilot generator now has a tested case-record helper that preserves `clarification_fields` and `covered_scenarios` along with existing provenance. Its holdout evidence packages filter excluded IDs/groups before any model request. Existing dev mode remains the default.
+
+Verification: 26 focused/regression tests passed; `git diff --check` passed; `graphify update .` completed. Tests used a fake runner and made no 9Router API calls. No real candidate generation or official run was attempted.
+
+Remaining consideration: live generation still depends on available unseen corpus sources and human/audit review; this task does not certify candidate quality or freeze a holdout.
