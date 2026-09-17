@@ -32,6 +32,13 @@ DOC_HINTS = [
     ("LAW-DUONGBO-2024", ["luat duong bo", "35/2024"]),
 ]
 
+# The corpus keeps the long Traffic Order and Road Safety Law in two source
+# files. User queries retain its canonical legal identifier, so an exact
+# legal-location filter must expand that identifier to the physical source ids.
+DOC_ID_ALIASES = {
+    "LAW-TTATGTDB-2024": ("LAW-TTATGTDB-2024-P1", "LAW-TTATGTDB-2024-P2"),
+}
+
 QUERY_EXPANSIONS = [
     ("gplx", "giay phep lai xe"),
     ("phuc hoi diem", "kiem tra kien thuc phap luat phuc hoi diem giay phep lai xe"),
@@ -105,13 +112,18 @@ def _query_hints_cached(query: str) -> str:
     clause = _group(r"\b(?:khoan)\s+(\d+)\b", folded)
     point = _group(r"\b(?:diem)\s+(dd|[a-z])\b", folded)
     ambiguous_point = bool(point == "dd")
+    validity_query = any(term in folded for term in ["hieu luc", "ap dung tu", "bai bo", "het hieu luc"])
+    if "thay the" in folded and any(
+        term in folded for term in ("van ban", "nghi dinh", "thong tu", "luat", "quy dinh nay")
+    ):
+        validity_query = True
     hints = {
         "doc_id": doc_id,
         "article": article,
         "clause": clause,
         "point": "d" if point == "dd" else point,
         "ambiguous_point": ambiguous_point,
-        "validity_query": any(term in folded for term in ["hieu luc", "ap dung tu", "bai bo", "thay the", "het hieu luc"]),
+        "validity_query": validity_query,
     }
     return json.dumps(hints, ensure_ascii=False, sort_keys=True)
 
@@ -142,7 +154,15 @@ def parse_legal_location(query: str) -> dict[str, Any]:
             "validity_query": validity_query,
             "reason": "ambiguous_point_dd",
         }
-    detected = any(term in folded for term in LEGAL_CITATION_TERMS) or bool(
+    citation_signal = any(
+        (
+            term in folded
+            if term not in {"dieu", "khoan", "diem"}
+            else re.search(rf"\b{term}\s+(?:\d+|dd|[a-z])\b", folded) is not None
+        )
+        for term in LEGAL_CITATION_TERMS
+    )
+    detected = citation_signal or bool(
         parsed_location["doc_id"] or parsed_location["article"] or parsed_location["clause"] or parsed_location["point"]
     )
     has_specific_location = bool(parsed_location["article"] or parsed_location["clause"] or parsed_location["point"])
@@ -264,7 +284,7 @@ def _matches_location(
     clause: str | None = None,
     point: str | None = None,
 ) -> bool:
-    if doc_id and doc.get("doc_id") != doc_id:
+    if doc_id and doc.get("doc_id") not in _expanded_doc_ids(doc_id):
         return False
     if article and doc.get("article") != article:
         return False
@@ -273,6 +293,13 @@ def _matches_location(
     if point and doc.get("point") != point:
         return False
     return True
+
+
+def _expanded_doc_ids(doc_id: str | None) -> tuple[str, ...]:
+    """Return physical corpus document ids represented by a canonical id."""
+    if not doc_id:
+        return ()
+    return (doc_id, *DOC_ID_ALIASES.get(doc_id, ()))
 
 
 def _heading_text(chunk: dict[str, Any]) -> str:
@@ -397,9 +424,22 @@ def location_candidate_indexes(
     point: str | None = None,
 ) -> list[int]:
     docs = index.get("documents", [])
-    indexed = _location_index_lookup(index, doc_id=doc_id, article=article, clause=clause, point=point)
-    if indexed is not None:
-        return indexed
+    if doc_id:
+        indexed_candidates: list[int] = []
+        has_location_index = False
+        for physical_doc_id in _expanded_doc_ids(doc_id):
+            indexed = _location_index_lookup(
+                index,
+                doc_id=physical_doc_id,
+                article=article,
+                clause=clause,
+                point=point,
+            )
+            if indexed is not None:
+                has_location_index = True
+                indexed_candidates.extend(indexed)
+        if has_location_index:
+            return sorted(set(indexed_candidates))
     return [
         i
         for i, doc in enumerate(docs)
@@ -519,7 +559,7 @@ def search(
         if i >= len(documents) or i >= len(term_freqs):
             continue
         doc = documents[i]
-        if doc_id and doc.get("doc_id") != doc_id:
+        if doc_id and doc.get("doc_id") not in _expanded_doc_ids(doc_id):
             continue
         if topic and topic not in (doc.get("topics") or []):
             continue
@@ -551,7 +591,7 @@ def search(
 
 def rerank_boost(doc: dict[str, Any], hints: dict[str, Any]) -> float:
     boost = 0.0
-    if hints.get("doc_id") and doc.get("doc_id") == hints["doc_id"]:
+    if hints.get("doc_id") and doc.get("doc_id") in _expanded_doc_ids(hints["doc_id"]):
         boost += 8.0
     if hints.get("article") and doc.get("article") == hints["article"]:
         boost += 2.0

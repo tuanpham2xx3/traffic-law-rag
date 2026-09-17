@@ -1,3 +1,5 @@
+import pytest
+
 from traffic_eval.retrieval.ablation import expand_query, infer_doc_id, infer_topic, looks_multihop, rrf_merge, summarize_results
 
 
@@ -35,6 +37,28 @@ def test_rrf_merge_prefers_items_seen_in_multiple_rankings():
         top_k=3,
     )
     assert [row["chunk_id"] for row in merged] == ["b", "a", "c"]
+
+
+def test_rrf_merge_uses_fusion_score_not_source_score():
+    merged = rrf_merge(
+        [
+            [{"chunk_id": "a", "score": 1000.0}, {"chunk_id": "b", "score": 1.0}],
+            [{"chunk_id": "b", "score": 0.2}],
+        ],
+        top_k=2,
+    )
+    assert [row["chunk_id"] for row in merged] == ["b", "a"]
+    assert all(0 < row["score"] < 1 for row in merged)
+
+
+def test_rrf_merge_supports_explicit_positive_weights():
+    ranked = rrf_merge(
+        [[{"chunk_id": "bm25"}], [{"chunk_id": "dense"}]],
+        top_k=2, weights=[2.0, 1.0],
+    )
+    assert [row["chunk_id"] for row in ranked] == ["bm25", "dense"]
+    with pytest.raises(ValueError, match="RRF weights"):
+        rrf_merge([[{"chunk_id": "x"}]], top_k=1, weights=[0])
 
 
 def test_summarize_results_computes_multihop_chunk_recall():

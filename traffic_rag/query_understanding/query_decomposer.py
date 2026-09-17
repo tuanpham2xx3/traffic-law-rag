@@ -82,7 +82,8 @@ def _expressway_vehicle_restriction(folded: str) -> bool:
 
 
 def _license_points_recovery(folded: str) -> bool:
-    return ("tru het diem" in folded or "phuc hoi diem" in folded) and ("gplx" in folded or "giay phep lai xe" in folded)
+    exhausted = "tru het diem" in folded and "chua bi tru het diem" not in folded
+    return (exhausted or "phuc hoi diem" in folded) and ("gplx" in folded or "giay phep lai xe" in folded)
 
 
 def _ownership_transfer_revocation(folded: str) -> bool:
@@ -333,16 +334,29 @@ def decompose_query(
         add_issue("cải tạo xe", source_span="cải tạo")
 
     if _license_points_recovery(folded):
-        add_issue(
-            "đối tượng kiểm tra kiến thức pháp luật phục hồi điểm GPLX",
-            issue_vehicle_type=vehicle_type or ("xe ô tô",),
-            source_span="kiểm tra phục hồi điểm GPLX",
-        )
-        add_issue(
-            "phục hồi điểm GPLX ô tô sau kiểm tra",
-            issue_vehicle_type=vehicle_type or ("xe ô tô",),
-            source_span="phục hồi điểm GPLX ô tô",
-        )
+        if "co quan nao" in folded or "tham quyen" in folded:
+            add_issue(
+                "thẩm quyền kiểm tra kiến thức phục hồi điểm GPLX",
+                issue_vehicle_type=(),
+                source_span="cơ quan kiểm tra phục hồi điểm GPLX",
+            )
+        elif any(term in folded for term in ("ly thuyet", "mo phong", "kiem tra kien thuc", "dat yeu cau")):
+            add_issue(
+                "đối tượng kiểm tra kiến thức pháp luật phục hồi điểm GPLX",
+                issue_vehicle_type=vehicle_type or ("xe ô tô",),
+                source_span="kiểm tra phục hồi điểm GPLX",
+            )
+            add_issue(
+                "phục hồi điểm GPLX ô tô sau kiểm tra",
+                issue_vehicle_type=vehicle_type or ("xe ô tô",),
+                source_span="phục hồi điểm GPLX ô tô",
+            )
+        else:
+            add_issue(
+                "trình tự phục hồi điểm GPLX khi bị trừ hết điểm",
+                issue_vehicle_type=(),
+                source_span="phục hồi điểm GPLX",
+            )
 
     if _ownership_transfer_revocation(folded):
         add_issue(

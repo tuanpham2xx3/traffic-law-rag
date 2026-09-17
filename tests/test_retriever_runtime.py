@@ -217,12 +217,51 @@ def test_location_candidate_index_matches_scan_filtering():
     assert location_candidate_indexes(indexed, doc_id="ND-168-2024", article="32", clause="1") == [0, 2]
 
 
+def test_location_lock_expands_split_law_doc_id_alias():
+    chunks = [
+        {
+            "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_11::khoan_4::diem_c::0001",
+            "doc_id": "LAW-TTATGTDB-2024-P1",
+            "official_symbol": "36/2024/QH15",
+            "title": "Luat trat tu, an toan giao thong duong bo",
+            "article_path": {"article": "Dieu 11", "clause": "4", "point": "c"},
+            "heading_chain": ["Dieu 11"],
+            "text": "Noi dung diem c khoan 4 Dieu 11.",
+        }
+    ]
+    index = build_bm25_index(chunks, text_mode="text_only")
+
+    rows = search(
+        index,
+        "diem c khoan 4 Dieu 11 Luat Trat tu, an toan giao thong duong bo",
+        top_k=1,
+        doc_id="LAW-TTATGTDB-2024",
+        article="11",
+        clause="4",
+        point="c",
+    )
+
+    assert location_candidate_indexes(
+        index, doc_id="LAW-TTATGTDB-2024", article="11", clause="4", point="c"
+    ) == [0]
+    assert [row["chunk_id"] for row in rows] == [chunks[0]["chunk_id"]]
+
+
 def test_location_parser_does_not_treat_question_words_as_point_letters():
     parsed = parse_legal_location("diem nao khoan 1 Dieu 32 Nghi dinh 168 quy dinh gi")
 
     assert parsed["parsed_location"] == {"doc_id": "ND-168-2024", "article": "32", "clause": "1", "point": None}
     assert parsed["level"] == 3
     assert parsed["ambiguous"] is False
+
+
+def test_location_parser_does_not_treat_dieu_kien_or_device_replacement_as_legal_location():
+    parsed = parse_legal_location(
+        "Việc sửa chữa, thay thế thiết bị trong điều kiện nào không phải cấp giấy phép?"
+    )
+
+    assert parsed["detected"] is False
+    assert parsed["validity_query"] is False
 
 
 def test_query_hints_cache_returns_defensive_copy_without_query_date_leak():

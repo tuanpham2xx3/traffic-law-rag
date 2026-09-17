@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import statistics
 import sys
 import time
@@ -31,6 +32,7 @@ from traffic_eval.retrieval.ablation import (
 
 
 BM25_SAFE_ROUTER = Variant("bm25_safe_router", safe_router=True)
+BM25_FULL = Variant("bm25_baseline")
 DEFAULT_METHODS = ["tfidf_char", "lsa_char"]
 E5_METHOD = "e5_base"
 DEFAULT_E5_MODEL = "intfloat/multilingual-e5-base"
@@ -452,6 +454,82 @@ def vector_search_safe(
     return results, filters
 
 
+def preserve_structural_bm25_hit(
+    query: str,
+    bm25_rows: list[dict[str, Any]],
+    fused_rows: list[dict[str, Any]],
+    *,
+    top_k: int,
+    chunks_by_id: dict[str, dict[str, Any]],
+) -> tuple[list[dict[str, Any]], str | None]:
+    """Reserve one BM25 hit only for an explicit legal address or class phrase."""
+    folded = strip_vietnamese_accents(query).lower()
+    articles = re.findall(r"\bdieu\s+(\d+)\b", folded)
+    last_article = articles[-1] if articles else None
+    classes = re.findall(r"\bhang\s+([a-z][0-9]?)\b", folded)
+    class_phrase = f"hang {classes[-1]}" if classes else None
+    anchor = None
+    for row in bm25_rows[:top_k]:
+        chunk_id = str(row["chunk_id"])
+        chunk_text = strip_vietnamese_accents(
+            str((chunks_by_id.get(chunk_id) or {}).get("text") or "")
+        ).lower()
+        if last_article and str(row.get("article") or "") == last_article:
+            anchor = row
+            break
+        if class_phrase and re.search(
+            rf"(?:^|\n)\s*[a-z]\)\s*{re.escape(class_phrase)}\s+cap\b",
+            chunk_text,
+        ):
+            anchor = row
+            break
+    if anchor is None or any(row["chunk_id"] == anchor["chunk_id"] for row in fused_rows):
+        return fused_rows, None
+    return [*fused_rows[:top_k - 1], anchor], str(anchor["chunk_id"])
+
+
+def expand_definition_children(
+    query: str,
+    rows: list[dict[str, Any]],
+    *,
+    top_k: int,
+    chunks_by_id: dict[str, dict[str, Any]],
+) -> tuple[list[dict[str, Any]], str | None]:
+    folded = strip_vietnamese_accents(query).lower()
+    if not any(hint in folded for hint in ("khai niem", "liet ke", "bao gom", "cau thanh")):
+        return rows, None
+    parent = None
+    for row in rows:
+        chunk = chunks_by_id.get(str(row["chunk_id"])) or {}
+        path = chunk.get("article_path") or {}
+        if path.get("article") and path.get("clause") is None and path.get("point") is None:
+            parent = chunk
+            break
+    if parent is None:
+        return rows, None
+    parent_path = parent.get("article_path") or {}
+    siblings = []
+    for chunk in chunks_by_id.values():
+        path = chunk.get("article_path") or {}
+        if (chunk.get("doc_id") == parent.get("doc_id")
+                and path.get("article") == parent_path.get("article")
+                and path.get("clause") is not None
+                and path.get("point") is None):
+            siblings.append(chunk)
+    siblings.sort(key=lambda chunk: str(chunk["chunk_id"]))
+    seen = {str(row["chunk_id"]) for row in rows}
+    additions = [{"score": 0.0, "chunk_id": chunk["chunk_id"], "doc_id": chunk["doc_id"],
+                  "topics": chunk.get("topics") or [], "doc_role": chunk.get("doc_role"),
+                  "retriever": "structural_child"}
+                 for chunk in siblings if str(chunk["chunk_id"]) not in seen]
+    if not additions:
+        return rows, None
+    parent_index = next(i for i, row in enumerate(rows)
+                        if str(row["chunk_id"]) == str(parent["chunk_id"]))
+    expanded = [*rows[:parent_index + 1], *additions, *rows[parent_index + 1:]][:top_k]
+    return expanded, str(parent["chunk_id"])
+
+
 def run_vector_variant(
     *,
     variant_name: str,
@@ -459,16 +537,31 @@ def run_vector_variant(
     bm25_index: dict[str, Any],
     retriever: VectorRetriever | SentenceTransformerVectorRetriever | None,
     top_k: int,
+    chunks_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     query = case["query"]
     if variant_name == "bm25_safe_router":
         return search_variant(bm25_index, query, BM25_SAFE_ROUTER, top_k=top_k)
+    if variant_name == "bm25_full":
+        return search_variant(bm25_index, query, BM25_FULL, top_k=top_k)
     if retriever is None:
         raise ValueError(f"variant {variant_name} requires a vector retriever")
     if variant_name.startswith("hybrid_") and variant_name.endswith("_rrf"):
-        bm25_rows, bm25_filters = search_variant(bm25_index, query, BM25_SAFE_ROUTER, top_k=top_k * 2)
+        bm25_variant = BM25_FULL if "_full_" in variant_name else BM25_SAFE_ROUTER
+        bm25_rows, bm25_filters = search_variant(bm25_index, query, bm25_variant, top_k=top_k * 2)
         dense_rows = retriever.search(query, top_k=top_k * 2)
-        return rrf_merge([bm25_rows, dense_rows], top_k=top_k), {"bm25": bm25_filters, "dense": "full_corpus"}
+        bm25_weight = 2.0 if "_bm25_2x_rrf" in variant_name else 1.5 if "_bm25_1p5x_rrf" in variant_name else 1.0
+        fused = rrf_merge([bm25_rows, dense_rows], top_k=top_k, weights=[bm25_weight, 1.0])
+        filters = {"bm25": bm25_filters, "dense": "full_corpus", "bm25_weight": bm25_weight}
+        if "_structural_anchor" in variant_name:
+            fused, anchor = preserve_structural_bm25_hit(query, bm25_rows, fused, top_k=top_k,
+                                                           chunks_by_id=chunks_by_id or {})
+            filters["structural_anchor"] = anchor
+        if "_structural_children" in variant_name:
+            fused, parent = expand_definition_children(query, fused, top_k=top_k,
+                                                        chunks_by_id=chunks_by_id or {})
+            filters["structural_parent"] = parent
+        return fused, filters
     if variant_name.startswith("hybrid_") and variant_name.endswith("_safe_router"):
         bm25_rows, bm25_filters = search_variant(bm25_index, query, BM25_SAFE_ROUTER, top_k=top_k * 2)
         dense_rows, dense_filters = vector_search_safe(retriever, query, top_k=top_k * 2)
@@ -488,7 +581,7 @@ def run_vector_variant(
 
 
 def build_variants(methods: list[str]) -> list[tuple[str, str | None]]:
-    variants: list[tuple[str, str | None]] = [("bm25_safe_router", None)]
+    variants: list[tuple[str, str | None]] = [("bm25_safe_router", None), ("bm25_full", None)]
     for method in methods:
         variants.extend(
             [
@@ -496,6 +589,11 @@ def build_variants(methods: list[str]) -> list[tuple[str, str | None]]:
                 (f"dense_{method}_doc_topic_filter", method),
                 (f"dense_{method}_safe_router", method),
                 (f"hybrid_bm25_{method}_rrf", method),
+                (f"hybrid_bm25_full_{method}_rrf", method),
+                (f"hybrid_bm25_full_{method}_structural_anchor_rrf", method),
+                (f"hybrid_bm25_full_{method}_structural_anchor_structural_children_rrf", method),
+                (f"hybrid_bm25_{method}_bm25_1p5x_rrf", method),
+                (f"hybrid_bm25_{method}_bm25_2x_rrf", method),
                 (f"hybrid_bm25_{method}_safe_router", method),
             ]
         )
@@ -518,6 +616,7 @@ def run_ablation(
         raise ValueError(f"gold set contains missing chunk ids: {missing[:10]}")
 
     bm25_index = build_bm25_index(chunks)
+    chunks_by_id = {str(chunk["chunk_id"]): chunk for chunk in chunks}
     retrievers = {method: build_vector_retriever(method, chunks, e5_config=e5_config) for method in methods}
     variants = build_variants(methods)
 
@@ -532,6 +631,7 @@ def run_ablation(
                 bm25_index=bm25_index,
                 retriever=retriever,
                 top_k=top_k,
+                chunks_by_id=chunks_by_id,
             )
             elapsed_ms = (time.perf_counter() - started) * 1000
             result = evaluate_case(case, rows, top_k=top_k, elapsed_ms=elapsed_ms, filters=filters)
@@ -562,7 +662,18 @@ def run_ablation(
             -summary[name]["latency_ms_avg"],
         ),
     )
-    phase3_candidates = [name for name in summary if name != "bm25_safe_router"]
+    baseline_names = ("bm25_safe_router", "bm25_full")
+    best_baseline = max(
+        baseline_names,
+        key=lambda name: (
+            summary[name]["all_recall_at_10"],
+            summary[name]["mean_relevant_chunk_recall_at_10"],
+            summary[name]["mean_supporting_doc_recall_at_10"],
+            summary[name]["mrr_at_10"],
+            -summary[name]["latency_ms_avg"],
+        ),
+    )
+    phase3_candidates = [name for name in summary if name not in baseline_names]
     best_phase3_candidate = max(
         phase3_candidates,
         key=lambda name: (
@@ -573,10 +684,10 @@ def run_ablation(
             -summary[name]["latency_ms_avg"],
         ),
     )
-    baseline = summary["bm25_safe_router"]
+    baseline = summary[best_baseline]
     candidate = summary[best_phase3_candidate]
     gate = {
-        "baseline_variant": "bm25_safe_router",
+        "baseline_variant": best_baseline,
         "candidate_variant": best_phase3_candidate,
         "passes_all_recall_gate": candidate["all_recall_at_10"] > baseline["all_recall_at_10"],
         "passes_chunk_recall_gate": candidate["mean_relevant_chunk_recall_at_10"] > baseline["mean_relevant_chunk_recall_at_10"],

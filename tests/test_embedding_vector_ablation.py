@@ -4,8 +4,10 @@ from traffic_eval.retrieval.embedding_vector_ablation import (
     E5BuildConfig,
     build_variants,
     e5_cache_key,
+    expand_definition_children,
     format_e5_passage_text,
     format_e5_query_text,
+    preserve_structural_bm25_hit,
     run_vector_variant,
     searchable_vector_text,
     vector_search_safe,
@@ -48,6 +50,42 @@ def test_build_variants_adds_e5_methods():
     assert "dense_e5_base_safe_router" in names
     assert "hybrid_bm25_e5_base_rrf" in names
     assert "hybrid_bm25_e5_base_safe_router" in names
+
+
+def test_structural_anchor_reserves_explicit_article_from_bm25():
+    bm25 = [{"chunk_id": "c1", "article": "13"}, {"chunk_id": "c2", "article": "27"}]
+    fused = [{"chunk_id": "d1"}, {"chunk_id": "d2"}]
+    rows, anchor = preserve_structural_bm25_hit(
+        "Điều 27 được sửa theo Điều 13 thế nào?", bm25, fused, top_k=2,
+        chunks_by_id={},
+    )
+    assert anchor == "c1"
+    assert [row["chunk_id"] for row in rows] == ["d1", "c1"]
+
+
+def test_structural_anchor_uses_license_class_definition_not_incidental_mention():
+    bm25 = [{"chunk_id": "other"}, {"chunk_id": "definition"}]
+    fused = [{"chunk_id": "other"}, {"chunk_id": "dense"}]
+    rows, anchor = preserve_structural_bm25_hit(
+        "Giấy phép lái xe hạng B được cấp cho ai?", bm25, fused, top_k=2,
+        chunks_by_id={"other": {"text": "Người có hạng B được..."},
+                      "definition": {"text": "d) Hạng B cấp cho người lái xe ô tô..."}},
+    )
+    assert anchor == "definition"
+    assert [row["chunk_id"] for row in rows] == ["other", "definition"]
+
+
+def test_definition_query_expands_article_parent_to_clause_children():
+    rows, parent = expand_definition_children(
+        "Hãy liệt kê các thành phần của đường bộ", [{"chunk_id": "parent"}], top_k=3,
+        chunks_by_id={
+            "parent": {"chunk_id": "parent", "doc_id": "law", "article_path": {"article": "Điều 2", "clause": None, "point": None}},
+            "child2": {"chunk_id": "child2", "doc_id": "law", "article_path": {"article": "Điều 2", "clause": "2", "point": None}},
+            "child3": {"chunk_id": "child3", "doc_id": "law", "article_path": {"article": "Điều 2", "clause": "3", "point": None}},
+        },
+    )
+    assert parent == "parent"
+    assert [row["chunk_id"] for row in rows] == ["parent", "child2", "child3"]
 
 
 def test_e5_text_helpers_apply_required_prefixes():

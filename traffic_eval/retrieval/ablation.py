@@ -180,17 +180,22 @@ def expand_query(query: str) -> str:
     return " ".join([query, *additions])
 
 
-def rrf_merge(result_sets: list[list[dict[str, Any]]], *, top_k: int) -> list[dict[str, Any]]:
+def rrf_merge(result_sets: list[list[dict[str, Any]]], *, top_k: int,
+              weights: list[float] | None = None) -> list[dict[str, Any]]:
+    if weights is None:
+        weights = [1.0] * len(result_sets)
+    if len(weights) != len(result_sets) or any(weight <= 0 for weight in weights):
+        raise ValueError("RRF weights must be positive and match the result sets")
     scores: dict[str, float] = {}
     rows: dict[str, dict[str, Any]] = {}
-    for results in result_sets:
+    for results, weight in zip(result_sets, weights):
         for rank, row in enumerate(results, start=1):
             chunk_id = str(row["chunk_id"])
-            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1.0 / (60 + rank)
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + weight / (60 + rank)
             rows.setdefault(chunk_id, row)
     ranked = []
     for chunk_id, score in scores.items():
-        ranked.append({"score": score, **rows[chunk_id]})
+        ranked.append({**rows[chunk_id], "score": score})
     ranked.sort(key=lambda row: (-float(row["score"]), str(row["chunk_id"])))
     return ranked[:top_k]
 

@@ -44,10 +44,15 @@ PROFILES: tuple[LegalEvidenceProfile, ...] = (
     LegalEvidenceProfile("no_driver_license_motorcycle", "no_driver_license", "motorcycle", ("ND-168-2024::dieu_18::khoan_5::diem_a::0395",), ("vehicle_type",)),
     LegalEvidenceProfile("speeding_motorcycle_over_20", "speeding", "motorcycle", ("ND-168-2024::dieu_7::khoan_8::diem_a::0167",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=20.0),
     LegalEvidenceProfile("alcohol_car_high", "alcohol_violation", "car", ("ND-168-2024::dieu_6::khoan_11::diem_a::0115",), ("vehicle_type", "alcohol_value", "alcohol_unit"), query_terms=("mg/l",), minimum_alcohol_value=0.4),
+    # A user may describe the highest alcohol band qualitatively.  This profile
+    # only selects the evidence; answer generation must still state that an
+    # exact sanction depends on the measured value and unit when omitted.
+    LegalEvidenceProfile("alcohol_car_high_described", "alcohol_violation", "car", ("ND-168-2024::dieu_6::khoan_11::diem_a::0115",), ("vehicle_type", "alcohol_value", "alcohol_unit"), query_terms=("cao",)),
     LegalEvidenceProfile("helmet_motorcycle", "helmet_violation", "motorcycle", ("ND-168-2024::dieu_7::khoan_2::diem_h::0142",), ("vehicle_type",)),
     LegalEvidenceProfile("turn_signal_motorcycle", "missing_turn_signal_penalty", "motorcycle", ("ND-168-2024::dieu_7::khoan_3::diem_a::0144",), ("vehicle_type",)),
     LegalEvidenceProfile("over_passenger_motorcycle", "over_passenger_limit", "motorcycle", ("ND-168-2024::dieu_7::khoan_3::diem_b::0145",), ("vehicle_type",)),
     LegalEvidenceProfile("expressway_motorcycle", "enter_expressway", "motorcycle", ("ND-168-2024::dieu_7::khoan_7::diem_b::0163",), ("vehicle_type",)),
+    LegalEvidenceProfile("wrong_way_motorcycle", "wrong_way", "motorcycle", ("ND-168-2024::dieu_7::khoan_7::diem_a::0162",), ("vehicle_type",)),
     LegalEvidenceProfile("wrong_lane_car", "wrong_lane_change", "car", ("ND-168-2024::dieu_6::khoan_2::diem_a::0066",), ("vehicle_type",)),
     LegalEvidenceProfile("stopping_car", "stopping_parking", "car", ("ND-168-2024::dieu_6::khoan_2::diem_d::0069",), ("vehicle_type",)),
     LegalEvidenceProfile("modification_car", "modification_declaration", "car", ("ND-168-2024::dieu_32::khoan_2::diem_b::0583",), ("vehicle_type",)),
@@ -70,6 +75,7 @@ APPLICABILITY_RULES: tuple[ApplicabilityRule, ...] = (
     ApplicabilityRule("no_driver_license", "motorcycle", "applicable", "reviewed_motorcycle_license"),
     ApplicabilityRule("missing_turn_signal_penalty", "motorcycle", "applicable", "reviewed_motorcycle_signal"),
     ApplicabilityRule("enter_expressway", "motorcycle", "applicable", "reviewed_motorcycle_expressway"),
+    ApplicabilityRule("wrong_way", "motorcycle", "applicable", "reviewed_motorcycle_wrong_way"),
     ApplicabilityRule("wrong_lane_change", "car", "applicable", "reviewed_car_lane_change"),
     ApplicabilityRule("stopping_parking", "car", "applicable", "reviewed_car_stopping"),
     ApplicabilityRule("modification_declaration", "car", "applicable", "reviewed_car_modification"),
@@ -101,7 +107,17 @@ def profile_intent_for_action(action: str) -> str | None:
         return "helmet_violation"
     if any(term in folded for term in ("xi nhan", "bao re", "bao hieu khi chuyen huong")):
         return "missing_turn_signal_penalty"
-    if any(term in folded for term in ("giay phep lai xe", "gplx", "bang lai")):
+    if any(
+        term in folded
+        for term in (
+            "khong co giay phep lai xe",
+            "chua co giay phep lai xe",
+            "khong co gplx",
+            "chua co gplx",
+            "khong co bang lai",
+            "chua co bang lai",
+        )
+    ):
         return "no_driver_license"
     if any(term in folded for term in ("vuot toc do", "qua toc do")):
         return "speeding"
@@ -109,6 +125,8 @@ def profile_intent_for_action(action: str) -> str | None:
         return "modification_declaration"
     if any(term in folded for term in ("nong do con", "ruou", "bia")):
         return "alcohol_violation"
+    if "di nguoc chieu" in folded:
+        return "wrong_way"
     if "cao toc" in folded:
         return "enter_expressway"
     if "chuyen lan" in folded:

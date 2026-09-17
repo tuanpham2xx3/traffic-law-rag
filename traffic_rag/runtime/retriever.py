@@ -60,8 +60,8 @@ DOC_HINTS = [
 
 TOPIC_HINTS = [
     ("license_points_recovery", ["phuc hoi diem", "tru het diem", "kiem tra kien thuc", "gplx bi tru het diem"]),
-    ("vehicle_registration_plates", ["dang ky xe", "bien so", "thu hoi chung nhan dang ky", "chung nhan dang ky xe"]),
     ("inspection_procedures", ["kiem dinh", "dang kiem", "khi thai", "co so dang kiem"]),
+    ("vehicle_registration_plates", ["dang ky xe", "bien so", "thu hoi chung nhan dang ky", "chung nhan dang ky xe"]),
     ("road_infrastructure", ["ha tang duong bo", "cong trinh duong bo", "bao tri", "duong bo bao gom"]),
     ("penalty_points", ["muc phat", "phat tien", "xu phat", "nong do con", "qua toc do", "khong chap hanh", "khong co giay phep lai xe", "tuoc", "tru diem"]),
     ("rules_of_road", ["dung xe", "do xe", "ham duong bo", "xe uu tien", "quy tac giao thong"]),
@@ -111,6 +111,41 @@ EXPANSIONS = [
     ("bai bo", "bai bo thay the het hieu luc"),
     ("thay the", "thay the bai bo hieu luc"),
 ]
+
+
+def _conversational_query_additions(query: str) -> list[str]:
+    """Bridge common user wording to statutory wording without source IDs."""
+    folded = normalize(query)
+    additions: list[str] = []
+    if "thu hoi" in folded and any(term in folded for term in ("o dau", "lam gi tiep", "ke khai")):
+        additions.append("cong dich vu cong co quan dang ky xe nop ho so giay khai thu hoi")
+    if "xe uu tien" in folded and any(term in folded for term in ("gom", "loai nao", "day du")):
+        additions.append("chua chay quan su cong an cuu thuong ho de cuu nan xe tang")
+    if "chua bi tru het diem" in folded and "12 thang" in folded:
+        additions.append("phuc hoi du 12 diem giay phep lai xe")
+    if "nguon goc xe" in folded and any(term in folded for term in ("can cu", "quyen so huu", "nghia vu tai chinh")):
+        additions.append("chung nhan chung tu giay to ho so")
+    if any(term in folded for term in ("co phai doi ngay", "mat gia tri ngay", "het hieu luc ngay")):
+        additions.append("tiep tuc su dung chuyen tiep giu nguyen thoi han")
+    if "kiem dinh" in folded and "noi dang ky xe" in folded:
+        additions.append("bat ky pham vi ca nuoc moi co so dang kiem")
+    if "ket cau ha tang duong bo" in folded and any(term in folded for term in ("thanh phan", "co duoc tinh", "co thuoc")):
+        additions.append("bao gom gom thuoc")
+    if "co quan nao" in folded and "phuc hoi diem" in folded:
+        additions.append("canh sat giao thong cong an cuc phong co tham quyen")
+    if "ngoai le" in folded:
+        additions.append("tru truong hop khong phai mien")
+    if "tru het diem" in folded and any(term in folded for term in ("bao lau", "dieu kien", "cap nhat")):
+        additions.append("thang dat yeu cau ket qua he thong phuc hoi du 12 diem")
+    if "hoc lai tu dau" in folded and any(term in folded for term in ("sat hach", "dao tao lai xe")):
+        additions.append("tiep tuc sat hach duoc sat hach chuyen tiep")
+    if "dung cho nhung xe nao" in folded:
+        additions.append("dieu khien duoc phep dieu khien")
+    if any(term in folded for term in ("o to tu lai", "xe tu lai", "ben cho thue")):
+        additions.append("don vi kinh doanh cho thue nguoi thue nguoi lai xe con diem con hieu luc")
+    if any(term in folded for term in ("giay phep lai xe het han", "giay phep lai xe het thoi han", "giay phep lai xe bi thu hoi")):
+        additions.append("khong co hieu luc phai co giay phep lai xe con diem con hieu luc")
+    return additions
 
 VALIDITY_FALLBACK_DOC_IDS = (
     "LAW-TTATGTDB-2024",
@@ -438,6 +473,10 @@ def _intent_for_action(action: str) -> str | None:
         return "turn_signal_rule"
     if "tin hieu bao re" in folded or "xi nhan" in folded or "khong bao re" in folded:
         return "missing_turn_signal_penalty"
+    if "tham quyen" in folded and "phuc hoi diem" in folded:
+        return "gplx_points_authority"
+    if "trinh tu" in folded and "phuc hoi diem" in folded:
+        return "gplx_points_process"
     if "kiem tra kien thuc" in folded and ("gplx" in folded or "giay phep lai xe" in folded):
         return "gplx_points_test"
     if "phuc hoi diem" in folded and ("gplx" in folded or "giay phep lai xe" in folded):
@@ -549,6 +588,40 @@ def _target_chunk_rows(index: dict[str, Any], chunk_ids: list[str]) -> list[dict
     return rows
 
 
+def _resolve_target_chunk_ids(index: dict[str, Any], chunk_ids: list[str]) -> list[str]:
+    """Resolve reviewed evidence targets across a corpus chunk-id remap.
+
+    Evidence profiles deliberately identify a legal location (document, article,
+    clause and point).  The final numeric suffix is an ingestion artifact, so it
+    changes when a cleaned corpus is rebuilt.  Resolve a missing old id by its
+    stable legal-location path instead of silently dropping the profile.
+    """
+    documents = index.get("documents", [])
+    by_id = {str(row.get("chunk_id") or ""): row for row in documents}
+    resolved: list[str] = []
+    for target in chunk_ids:
+        if target in by_id:
+            resolved.append(target)
+            continue
+        parts = target.split("::")
+        if len(parts) < 3:
+            continue
+        target_doc_id, location_parts = parts[0], parts[1:-1]
+        matches = []
+        for row in documents:
+            chunk_id = str(row.get("chunk_id") or "")
+            row_parts = chunk_id.split("::")
+            row_doc_id = str(row.get("doc_id") or (row_parts[0] if row_parts else ""))
+            # A split statute retains the canonical id as a prefix, e.g.
+            # LAW-TTATGTDB-2024-P1/P2 after the corpus-v2 rebuild.
+            doc_matches = row_doc_id == target_doc_id or row_doc_id.startswith(f"{target_doc_id}-")
+            if doc_matches and all(part in row_parts for part in location_parts):
+                matches.append(chunk_id)
+        if len(matches) == 1:
+            resolved.append(matches[0])
+    return list(dict.fromkeys(resolved))
+
+
 def _boost_target_results(index: dict[str, Any], rows: list[dict[str, Any]], target_chunk_ids: list[str]) -> list[dict[str, Any]]:
     if not target_chunk_ids:
         return rows
@@ -574,6 +647,7 @@ def _boost_target_results(index: dict[str, Any], rows: list[dict[str, Any]], tar
 def expand_query(query: str, *, traffic_light: bool | None = None) -> str:
     folded = normalize(query)
     extras = [extra for hint, extra in EXPANSIONS if hint in folded]
+    extras.extend(_conversational_query_additions(query))
     traffic_light = infer_traffic_light_intent(query) if traffic_light is None else traffic_light
     vehicle_type = infer_vehicle_type(query)
     if traffic_light:
@@ -622,7 +696,10 @@ def _search_safe_router(
         filters["evidence_required_slots"] = list(profile.required_slots)
     if expanded_query != query:
         filters["query_expanded"] = True
-    target_chunk_ids = _intent_target_chunk_ids(profile_intent, vehicle_type, query)
+    reviewed_target_chunk_ids = _intent_target_chunk_ids(profile_intent, vehicle_type, query)
+    target_chunk_ids = _resolve_target_chunk_ids(index, reviewed_target_chunk_ids)
+    if reviewed_target_chunk_ids:
+        filters["reviewed_target_chunk_ids"] = reviewed_target_chunk_ids
     if target_chunk_ids:
         filters["target_chunk_ids"] = target_chunk_ids
     search_top_k = max(top_k, 50) if traffic_light or target_chunk_ids else top_k
@@ -635,6 +712,41 @@ def _search_safe_router(
     elif target_chunk_ids:
         results = _boost_target_results(index, results, target_chunk_ids)[:top_k]
     return results, filters
+
+
+def _search_low_confidence_control(
+    index: dict[str, Any],
+    query: str,
+    *,
+    top_k: int,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Use the established BM25-safe behavior when scenario parsing is weak.
+
+    A low-confidence parse must not invent a sanction intent from a generic
+    phrase such as "giấy phép lái xe".  Keep this fallback intentionally
+    profile-free so it cannot undercut the production control.
+    """
+    conversational_additions = _conversational_query_additions(query)
+    conversational_query = query if not conversational_additions else f"{query} {' '.join(conversational_additions)}"
+    enumeration_query = any(term in normalize(query) for term in ("bao gom", "gom nhung", "thanh phan", "co duoc tinh"))
+    if looks_multihop(query) and not enumeration_query:
+        return search(index, expand_query(conversational_query), top_k=top_k), {
+            "router": "multihop_no_filter_expanded",
+            "fallback_policy": "profile_free_control",
+        }
+    doc_id = infer_doc_id(query)
+    topic = infer_topic(query)
+    filters: dict[str, Any] = {
+        "router": "singlehop_filter",
+        "doc_id": doc_id,
+        "topic": topic,
+        "fallback_policy": "profile_free_control",
+    }
+    rows = search(index, conversational_query, top_k=top_k, doc_id=doc_id, topic=topic)
+    if not rows and (doc_id or topic):
+        filters["fallback"] = "full_corpus_empty_filter_result"
+        rows = search(index, conversational_query, top_k=top_k)
+    return rows, filters
 
 
 def _location_lock_filter_kwargs(parsed: dict[str, Any]) -> dict[str, str]:
@@ -760,6 +872,10 @@ def _transition_detail_query(query: str) -> bool:
             "hang nao",
             "loai xe",
             "xe nao",
+            "doi ngay",
+            "mat gia tri ngay",
+            "hoc lai tu dau",
+            "chuyen tiep",
         )
     )
 
@@ -774,10 +890,12 @@ def _search_unresolved_validity_focus(
     merged: list[dict[str, Any]] = []
     for doc_id in _validity_unresolved_doc_ids(query):
         if _transition_detail_query(query):
+            additions = _conversational_query_additions(query)
+            detail_query = query if not additions else f"{query} {' '.join(additions)}"
             merged.extend(
                 search(
                     index,
-                    query,
+                    detail_query,
                     top_k=top_k,
                     doc_id=doc_id,
                     query_strategy="normalized_rerank",
@@ -998,8 +1116,8 @@ def _search_framework_scenario_candidate(
         filters["rf15"] = {"vague_query_blocked": True, "branch_count": len(plan.retrieval_queries), "branches": branch_filters}
         return sorted(merged.values(), key=lambda row: -float(row.get("score") or 0))[:top_k], filters
     if plan.decision == "fallback_safe_router":
-        rows, delegated_filters = _search_safe_router(index, query, top_k=top_k)
-        filters["fallback"] = "bm25_safe_router_for_low_confidence_scenario"
+        rows, delegated_filters = _search_low_confidence_control(index, query, top_k=top_k)
+        filters["fallback"] = "profile_free_bm25_control_for_low_confidence_scenario"
         filters["delegated_filters"] = delegated_filters
         return rows, filters
 
@@ -1070,7 +1188,50 @@ def _search_framework_scenario_candidate(
         )
     )
     filters["scenario_issue_filters"] = issue_filters
-    return rows[:top_k], filters
+    # A global top-k can otherwise be monopolized by the first issue (for
+    # example, traffic-light chunks crowding out an alcohol branch). Preserve
+    # the best provenance-backed candidate from every parsed issue, then fill
+    # remaining slots by the fused score.
+    selected: list[dict[str, Any]] = []
+    selected_ids: set[str] = set()
+    for issue in issues:
+        issue_id = issue.issue_id
+        issue_payload = {
+            "issue_id": issue.issue_id,
+            "action": issue.action,
+            "vehicle_type": issue.vehicle_type,
+            "actor": issue.actor,
+            "conditions": issue.conditions,
+            "exceptions": issue.exceptions,
+        }
+        # Prefer a candidate that is both retrieved for this branch and whose
+        # legal text supports the branch action. This preserves BM25 recall from
+        # the original query while preventing the first issue's chunks from
+        # satisfying every multi-issue coverage slot.
+        candidate = next(
+            (
+                row
+                for row in rows
+                if issue_id in (row.get("scenario_issue_ids") or [])
+                and _chunk_supports_scenario_issue(row, issue_payload)
+            ),
+            None,
+        )
+        if candidate is None:
+            candidate = next((row for row in rows if issue_id in (row.get("scenario_issue_ids") or [])), None)
+        if candidate is not None:
+            chunk_id = str(candidate.get("chunk_id") or "")
+            if chunk_id and chunk_id not in selected_ids:
+                selected.append(candidate)
+                selected_ids.add(chunk_id)
+    for row in rows:
+        if len(selected) >= top_k:
+            break
+        chunk_id = str(row.get("chunk_id") or "")
+        if chunk_id and chunk_id not in selected_ids:
+            selected.append(row)
+            selected_ids.add(chunk_id)
+    return selected[:top_k], filters
 
 
 def run_variant(

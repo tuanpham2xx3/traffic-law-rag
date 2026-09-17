@@ -1,0 +1,1398 @@
+schema_version: gold-scale-retrieval-view-v1
+cases:
+- id: synthetic_9ab162f3481f
+  question: Chủ xe phải làm thủ tục đổi hoặc thu hồi chứng nhận đăng ký xe trong thời
+    hạn bao nhiêu ngày kể từ ngày hết thời hạn chứng nhận đăng ký xe?
+  category: direct
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_6::khoan_4::0046
+- id: synthetic_b585131be1f6
+  question: Bài kiểm tra lý thuyết kiến thức pháp luật đối với người có giấy phép
+    lái xe hạng C1 quy định thời gian làm bài bao lâu và đạt bao nhiêu điểm thì qua?
+  category: direct
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025
+- id: synthetic_0daf7826b406
+  question: Người đi bộ có hành vi không chấp hành hiệu lệnh của đèn tín hiệu giao
+    thông (không thuộc trường hợp đi vào đường cao tốc) thì bị phạt bao nhiêu tiền?
+  category: direct
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_10::khoan_1::diem_b::0304
+  - ND-168-2024::dieu_10::khoan_2::diem_a::0306
+- id: synthetic_484303379074
+  question: Mức phạt đối với người được chở trên xe mô tô có hành vi đứng trên yên
+    xe khi tham gia giao thông là bao nhiêu tiền?
+  category: direct
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_12::khoan_5::diem_a::0332
+- id: synthetic_52311d17ab2b
+  question: Thông tư 79/2024/TT-BCA bãi bỏ Điều khoản nào của Thông tư số 28/2024/TT-BCA?
+  category: direct
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336
+- id: synthetic_9fa0ea546867
+  question: Khi làm thủ tục đổi biển số xe từ nền màu trắng sang nền màu vàng, việc
+    cấp biển số định danh cho chủ xe được thực hiện như thế nào?
+  category: direct
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_20::khoan_2::0149
+- id: synthetic_1d5713abee14
+  question: Mức phạt đối với cá nhân khi có điều kiện mà cố ý không cứu giúp người
+    bị tai nạn giao thông đường bộ là bao nhiêu?
+  category: direct
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_12::khoan_6::diem_a::0334
+- id: synthetic_3126c6372de7
+  question: Mức phạt tiền và điểm trừ giấy phép lái xe đối với người điều khiển xe
+    ô tô cứu hộ giao thông đường bộ có hành vi kéo theo xe được cứu hộ vượt quá khối
+    lượng cho phép kéo theo ghi trong chứng nhận kiểm định là bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-238-2026
+  relevant_chunk_ids:
+  - ND-238-2026::dieu_10::khoan_1::diem_a::0034
+  - ND-238-2026::dieu_10::khoan_2::0036
+- id: synthetic_27d89c2dd98b
+  question: Người điều khiển xe ô tô không kinh doanh vận tải hành khách nhưng nhận
+    đặt chỗ để chở người trên xe thì bị phạt tiền bao nhiêu và có bị trừ điểm giấy
+    phép lái xe không?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-238-2026
+  relevant_chunk_ids:
+  - ND-238-2026::dieu_7::khoan_3::0018
+  - ND-238-2026::dieu_7::khoan_4::0019
+- id: synthetic_d56db3bd5bb0
+  question: Tổ chức là chủ xe ô tô đầu kéo có hành vi đưa xe không lắp thiết bị ghi
+    nhận hình ảnh người lái xe tham gia giao thông thì bị phạt tiền ở mức nào và phải
+    thực hiện biện pháp khắc phục hậu quả gì?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-238-2026
+  relevant_chunk_ids:
+  - ND-238-2026::dieu_11::khoan_1::diem_b::0039
+  - ND-238-2026::dieu_11::khoan_4::0042
+- id: synthetic_24074b11f910
+  question: Người điều khiển xe ô tô cứu hộ giao thông đường bộ kéo theo xe không
+    đúng đối tượng được cứu hộ theo quy định thì bị xử phạt tiền và trừ điểm giấy
+    phép lái xe như thế nào?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-238-2026
+  relevant_chunk_ids:
+  - ND-238-2026::dieu_10::khoan_1::diem_b::0035
+  - ND-238-2026::dieu_10::khoan_2::0036
+- id: synthetic_a3ec503b6ad7
+  question: Người điều khiển xe máy chuyên dùng có tốc độ thiết kế nhỏ hơn tốc độ
+    tối thiểu đi vào đường cao tốc bị phạt tiền bao nhiêu, và quy định này không áp
+    dụng với loại phương tiện, thiết bị nào?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_8::khoan_8::diem_b::0262
+- id: synthetic_ce3125f4759c
+  question: Hệ thống quản lý giao thông thông minh bao gồm các cấu thành nào theo
+    quy định pháp luật?
+  category: exhaustive_list
+  expected_doc_ids:
+  - ND-241-2026
+  relevant_chunk_ids:
+  - ND-241-2026::dieu_24::khoan_2::diem_a::0180
+  - ND-241-2026::dieu_24::khoan_2::diem_b::0181
+  - ND-241-2026::dieu_24::khoan_2::diem_c::0182
+  - ND-241-2026::dieu_24::khoan_2::diem_d::0183
+  - ND-241-2026::dieu_24::khoan_2::diem_dd::0184
+  - ND-241-2026::dieu_24::khoan_2::diem_e::0185
+  - ND-241-2026::dieu_24::khoan_2::diem_g::0186
+  - ND-241-2026::dieu_24::khoan_2::diem_h::0187
+  - ND-241-2026::dieu_24::khoan_2::diem_i::0188
+  - ND-241-2026::dieu_24::khoan_2::diem_k::0189
+  - ND-241-2026::dieu_24::khoan_2::diem_l::0190
+  - ND-241-2026::dieu_24::khoan_2::diem_m::0191
+- id: synthetic_c13761bbcf10
+  question: Theo Luật Đường bộ 2024, hãy liệt kê các thành phần của 'đường bộ' và
+    'công trình đường bộ'?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_2::khoan_2::0005
+  - LAW-DUONGBO-2024::dieu_2::khoan_3::0006
+- id: synthetic_7600a72e2047
+  question: Theo quy định thông tin phục vụ quản lý, khai thác đường cao tốc, loại
+    'thông tin thay đổi' bao gồm những thông tin nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_54::khoan_3::diem_a::0523
+  - LAW-DUONGBO-2024::dieu_54::khoan_3::diem_b::0524
+  - LAW-DUONGBO-2024::dieu_54::khoan_3::diem_c::0525
+  - LAW-DUONGBO-2024::dieu_54::khoan_3::diem_d::0526
+- id: synthetic_bb41b7983048
+  question: Chứng nhận đăng ký xe, biển số xe máy chuyên dùng và chứng nhận chất lượng
+    an toàn kỹ thuật, bảo vệ môi trường được cấp trước ngày Luật Trật tự, an toàn
+    giao thông đường bộ 2024 có hiệu lực thi hành thì giá trị sử dụng được quy định
+    như thế nào?
+  category: cross_reference
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P2
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P2::dieu_89::khoan_5::0649
+  - LAW-TTATGTDB-2024-P2::dieu_89::khoan_6::0650
+- id: synthetic_a5df9fdc0737
+  question: Căn cứ hồ sơ hoạt động điều tra, xác minh, cán bộ Cảnh sát giao thông
+    báo cáo lãnh đạo có thẩm quyền để giải quyết vụ tai nạn giao thông đường sắt theo
+    thủ tục hành chính thông qua những bước nào? Xử lý ra sao nếu một bên liên quan
+    vắng mặt?
+  category: cross_reference
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  relevant_chunk_ids:
+  - TT-13-2025-BCA-P1::dieu_5::khoan_10::0040
+  - TT-13-2025-BCA-P1::dieu_5::khoan_1::0041
+  - TT-13-2025-BCA-P1::dieu_5::khoan_2::0042
+- id: synthetic_d10e4d227a34
+  question: Chủ xe nộp hồ sơ đề nghị kiểm định định kỳ qua các hình thức nào và cần
+    nộp những giấy tờ gì đối với trường hợp có đề nghị kiểm định ngoài cơ sở đăng
+    kiểm và xe có thay đổi số khung, số động cơ?
+  category: cross_reference
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids:
+  - TT-47-2024-BGTVT::dieu_8::0047
+  - TT-47-2024-BGTVT::dieu_8::khoan_1::diem_a::0048
+  - TT-47-2024-BGTVT::dieu_8::khoan_1::diem_b::0049
+- id: synthetic_c273133163f9
+  question: Cá nhân khi phát hiện vụ tai nạn giao thông đường bộ và người điều khiển
+    phương tiện tham gia giao thông khác khi đi qua nơi xảy ra tai nạn có trách nhiệm
+    gì? Quy định về trách nhiệm của người đi qua nơi xảy ra tai nạn có ngoại lệ áp
+    dụng cho loại xe nào không?
+  category: cross_reference
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P2
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P2::dieu_81::khoan_1::0550
+  - LAW-TTATGTDB-2024-P2::dieu_80::khoan_4::0548
+- id: synthetic_57dba42e0049
+  question: Theo Thông tư 51/2025/TT-BCA, việc bãi bỏ cụm từ 'trực thuộc Trung ương'
+    và 'trực thuộc TW' được áp dụng đối với những quy định và biểu mẫu cụ thể nào
+    của Thông tư số 79/2024/TT-BCA?
+  category: amendment_effective
+  expected_doc_ids:
+  - TT-51-2025-BCA
+  relevant_chunk_ids:
+  - TT-51-2025-BCA::dieu_37::khoan_5::0011
+  - TT-51-2025-BCA::dieu_37::khoan_6::0012
+- id: synthetic_c08223f46153
+  question: Theo quy định tại Thông tư 105/2026/TT-BCA, những quy định nào liên quan
+    đến kiểm tra kiến thức pháp luật theo mô phỏng sẽ hết hiệu lực và hệ quả này bắt
+    đầu từ thời điểm nào?
+  category: amendment_effective
+  expected_doc_ids:
+  - TT-105-2026-BCA
+  relevant_chunk_ids:
+  - TT-105-2026-BCA::dieu_6::khoan_2::0026
+  - TT-105-2026-BCA::dieu_6::khoan_1::0025
+- id: synthetic_6b50fe684981
+  question: Nội dung sửa đổi, bổ sung tại khoản 8 và khoản 9 Điều 3 (theo Thông tư
+    51/2025/TT-BCA) quy định như thế nào về quyền lựa chọn cơ quan đăng ký xe của
+    người trúng đấu giá biển số xe và tổ chức, cá nhân trong nước?
+  category: amendment_effective
+  expected_doc_ids:
+  - TT-51-2025-BCA
+  relevant_chunk_ids:
+  - TT-51-2025-BCA::dieu_1::khoan_1::diem_a::0003
+  - TT-51-2025-BCA::dieu_1::khoan_1::diem_b::0004
+- id: synthetic_c9fcd45fa288
+  question: Mức phạt đối với người điều khiển xe ô tô cứu hộ giao thông đường bộ có
+    hành vi kéo theo xe không đúng đối tượng được cứu hộ theo quy định là như thế
+    nào?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-238-2026
+  relevant_chunk_ids:
+  - ND-238-2026::dieu_10::khoan_1::diem_b::0035
+  - ND-238-2026::dieu_10::khoan_2::0036
+- id: synthetic_90bae25946e9
+  question: Người điều khiển xe ô tô không kinh doanh vận tải hành khách nhưng nhận
+    đặt chỗ để chở người trên xe thì phải chịu mức phạt tiền và điểm trừ giấy phép
+    lái xe như thế nào?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-238-2026
+  relevant_chunk_ids:
+  - ND-238-2026::dieu_7::khoan_3::0018
+  - ND-238-2026::dieu_7::khoan_4::0019
+- id: synthetic_6725b679938a
+  question: Hãy trình bày chi tiết trình tự, thủ tục và thời hạn thực hiện việc cấp
+    lại giấy chứng nhận cải tạo xe đối với trường hợp giấy chứng nhận bị mất, hỏng
+    hoặc bị sai thông tin?
+  category: exhaustive_list
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids:
+  - TT-47-2024-BGTVT::dieu_24::khoan_4::diem_a::0200
+  - TT-47-2024-BGTVT::dieu_24::khoan_4::diem_b::0201
+- id: synthetic_bed957f39279
+  question: Cơ quan, tổ chức nào có trách nhiệm lập phương án tổ chức giao thông điều
+    chỉnh đối với đường cao tốc đã đưa vào khai thác theo Nghị định 165/2024/NĐ-CP?
+  category: direct
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_26::khoan_1::diem_b::0250
+- id: synthetic_c8465d2aa29b
+  question: Đối với dự án đường bộ cao tốc đầu tư công đã cân đối được nguồn vốn,
+    thời hạn chậm nhất để thực hiện đầu tư Trung tâm quản lý, điều hành giao thông
+    và công trình kiểm soát tải trọng xe là khi nào theo Nghị định 165/2024/NĐ-CP?
+  category: direct
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_55::khoan_3::diem_a::0568
+- id: synthetic_556ad0823e42
+  question: Hệ thống đèn tín hiệu giao thông đường bộ và camera trên tuyến giao thông
+    đô thị thuộc thành phần nào của hệ thống quản lý giao thông thông minh theo Nghị
+    định 165/2024/NĐ-CP?
+  category: direct
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_64::khoan_2::diem_c::0638
+- id: synthetic_168e54bfab91
+  question: Học viên nộp hồ sơ trực tiếp đăng ký học thẩm tra viên an toàn giao thông
+    đường bộ cần chuẩn bị ảnh thẻ với số lượng và kích cỡ như thế nào theo Nghị định
+    165/2024/NĐ-CP?
+  category: direct
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_44::khoan_2::diem_b::0455
+- id: synthetic_3d9c09b6d888
+  question: Theo Nghị định 165/2024/NĐ-CP, nếu cơ quan ký kết hợp đồng không thỏa
+    thuận được với nhà đầu tư về việc mở rộng, nâng cấp đường cao tốc theo quy định
+    tại khoản 2 hoặc khoản 3 Điều 48 Luật Đường bộ thì cơ quan này phải xử lý thế
+    nào?
+  category: direct
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_49::0529
+- id: synthetic_cf0235c9ac21
+  question: Khái niệm 'Trật tự, an toàn giao thông đường bộ' được định nghĩa như thế
+    nào trong Luật Trật tự, an toàn giao thông đường bộ 2024?
+  category: direct
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P1
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P1::dieu_2::khoan_1::0004
+- id: synthetic_e6f6fbd05a6a
+  question: Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe mô tô, xe gắn máy kinh
+    doanh vận tải bị phạt bao nhiêu tiền nếu không mang theo chứng nhận bảo hiểm bắt
+    buộc trách nhiệm dân sự của chủ xe cơ giới còn hiệu lực?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_18::khoan_2::diem_a::0438
+- id: synthetic_49950ae9066f
+  question: Theo Nghị định 168/2024/NĐ-CP, mức phạt tiền là bao nhiêu đối với người
+    điều khiển xe mô tô hai bánh có dung tích xi-lanh trên 125 cm³ có giấy phép lái
+    xe nhưng không phù hợp với loại xe đang điều khiển?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_18::khoan_7::diem_a::0452
+- id: synthetic_d19d5319a2fb
+  question: Mức phạt tiền đối với người từ đủ 16 tuổi đến dưới 18 tuổi điều khiển
+    xe mô tô có dung tích xi-lanh từ 50 cm³ trở lên hoặc có công suất động cơ điện
+    từ 04 kW trở lên theo Nghị định 168/2024/NĐ-CP là bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_18::khoan_4::diem_a::0445
+- id: synthetic_519b275fd6e1
+  question: Theo Nghị định 168/2024/NĐ-CP, hành vi điều khiển xe ô tô kinh doanh vận
+    tải chở trẻ em mầm non không có hoặc không đủ người quản lý trên mỗi xe ô tô theo
+    quy định tại khoản 3 Điều 46 Luật Trật tự, an toàn giao thông đường bộ bị xử phạt
+    bao nhiêu tiền?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_27::khoan_2::0622
+- id: synthetic_01c1e48c4bfd
+  question: Theo Luật Trật tự, an toàn giao thông đường bộ, người điều khiển phương
+    tiện tham gia giao thông đường bộ phải quan sát, giảm tốc độ hoặc dừng lại để
+    bảo đảm an toàn trong các trường hợp nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P1
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_a::0131
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_b::0132
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_c::0133
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_d::0134
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_dd::0135
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_e::0136
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_g::0137
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_h::0138
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_i::0139
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_k::0140
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_l::0141
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_m::0142
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_n::0143
+- id: synthetic_d274ef970923
+  question: Theo Luật Trật tự, an toàn giao thông đường bộ, hệ thống báo hiệu đường
+    bộ bao gồm những thành phần nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P1
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P1::dieu_11::khoan_1::0101
+- id: synthetic_7fc2e8e49df0
+  question: Theo Luật Trật tự, an toàn giao thông đường bộ, các quy định, chính sách
+    về phát triển phương tiện giao thông đường bộ tại khoản 6 Điều 4 bao gồm những
+    nội dung nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P1
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P1::dieu_4::khoan_6::0032
+- id: synthetic_b94941758f44
+  question: Liệt kê tất cả các tình huống bắt buộc người điều khiển phương tiện tham
+    gia giao thông đường bộ phải quan sát, giảm tốc độ hoặc dừng lại để bảo đảm an
+    toàn theo khoản 3 Điều 12 Luật Trật tự, an toàn giao thông đường bộ.
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P1
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_a::0131
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_b::0132
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_c::0133
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_d::0134
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_dd::0135
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_e::0136
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_g::0137
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_h::0138
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_i::0139
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_k::0140
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_l::0141
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_m::0142
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_n::0143
+- id: synthetic_53127abed11c
+  question: Trong quá trình tham gia giao thông đường bộ, có những điều kiện hoặc
+    tình huống cụ thể nào yêu cầu người điều khiển phương tiện phải giảm tốc độ, quan
+    sát hoặc dừng lại theo quy định của Luật Trật tự, an toàn giao thông đường bộ?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P1
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_a::0131
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_b::0132
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_c::0133
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_d::0134
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_dd::0135
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_e::0136
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_g::0137
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_h::0138
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_i::0139
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_k::0140
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_l::0141
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_m::0142
+  - LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_n::0143
+- id: synthetic_7e9fb2dcdb9a
+  question: Các hành vi được quy định từ khoản 23 đến khoản 28 Điều 9 Luật Trật tự,
+    an toàn giao thông đường bộ bao gồm những nội dung nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P1
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P1::dieu_9::khoan_23::0090
+  - LAW-TTATGTDB-2024-P1::dieu_9::khoan_24::0091
+  - LAW-TTATGTDB-2024-P1::dieu_9::khoan_25::0092
+  - LAW-TTATGTDB-2024-P1::dieu_9::khoan_26::0093
+  - LAW-TTATGTDB-2024-P1::dieu_9::khoan_27::0094
+  - LAW-TTATGTDB-2024-P1::dieu_9::khoan_28::0095
+- id: synthetic_7d44ec4f341f
+  question: Theo Điều 8 Luật Trật tự, an toàn giao thông đường bộ, nguyên tắc thực
+    hiện và các nội dung của hợp tác quốc tế về trật tự, an toàn giao thông đường
+    bộ được quy định như thế nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P1
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P1::dieu_8::khoan_1::0059
+  - LAW-TTATGTDB-2024-P1::dieu_8::khoan_2::diem_a::0060
+  - LAW-TTATGTDB-2024-P1::dieu_8::khoan_2::diem_b::0061
+  - LAW-TTATGTDB-2024-P1::dieu_8::khoan_2::diem_c::0062
+  - LAW-TTATGTDB-2024-P1::dieu_8::khoan_2::diem_d::0063
+  - LAW-TTATGTDB-2024-P1::dieu_8::khoan_2::diem_dd::0064
+  - LAW-TTATGTDB-2024-P1::dieu_8::khoan_2::diem_e::0065
+- id: synthetic_df63ea042b82
+  question: Theo Thông tư 79/2024/TT-BCA, thời hạn giải quyết đối với việc cấp, cấp
+    bản sao chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe được quy định cụ
+    thể như thế nào đối với từng trường hợp?
+  category: exhaustive_list
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_7::khoan_3::diem_a::0058
+  - TT-79-2024-BCA::dieu_7::khoan_3::diem_b::0059
+  - TT-79-2024-BCA::dieu_7::khoan_3::diem_c::0060
+  - TT-79-2024-BCA::dieu_7::khoan_3::diem_d::0061
+- id: synthetic_353185181d7d
+  question: Theo Thông tư 65/2024/TT-BCA, trong trường hợp máy tính tại phòng kiểm
+    tra chưa có kết nối mạng WAN đến máy chủ đặt tại Cục Cảnh sát giao thông, cơ quan
+    kiểm tra phải lưu trữ thông tin của người dự kiểm tra bằng cách nào?
+  category: cross_reference
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_5::khoan_1::diem_a::0013
+  - TT-65-2024-BCA::dieu_5::khoan_1::diem_c::0015
+- id: synthetic_bf1d7084caee
+  question: Theo Thông tư 65/2024/TT-BCA, khi người đăng ký nộp hồ sơ kiểm tra kiến
+    thức pháp luật về trật tự, an toàn giao thông đường bộ bằng hình thức trực tuyến,
+    họ phải kê khai và đính kèm những loại giấy tờ gì?
+  category: cross_reference
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_7::khoan_2::diem_b::0034
+  - TT-65-2024-BCA::dieu_7::khoan_1::diem_a::0031
+  - TT-65-2024-BCA::dieu_7::khoan_1::diem_b::0032
+- id: synthetic_c171dc80015e
+  question: Theo Thông tư 105/2026/TT-BCA, khi nộp hồ sơ trực tuyến để đăng ký kiểm
+    tra kiến thức pháp luật, người đăng ký phải kê khai thông tin và đính kèm những
+    loại giấy tờ cụ thể nào?
+  category: cross_reference
+  expected_doc_ids:
+  - TT-105-2026-BCA
+  relevant_chunk_ids:
+  - TT-105-2026-BCA::dieu_2::khoan_2::diem_b::0012
+  - TT-105-2026-BCA::dieu_2::khoan_1::diem_a::0009
+  - TT-105-2026-BCA::dieu_2::khoan_1::diem_b::0010
+- id: synthetic_a788d488fe37
+  question: Theo Thông tư 105/2026/TT-BCA, điều kiện về số điểm để người dự kiểm tra
+    được công nhận đạt yêu cầu và được phục hồi điểm giấy phép lái xe là gì?
+  category: cross_reference
+  expected_doc_ids:
+  - TT-105-2026-BCA
+  relevant_chunk_ids:
+  - TT-105-2026-BCA::dieu_1::khoan_4::0007
+  - TT-105-2026-BCA::dieu_1::khoan_3::diem_b::0006
+- id: synthetic_b0efebd9231b
+  question: Theo Thông tư 105/2026/TT-BCA, ngoại trừ các nội dung có hiệu lực từ ngày
+    01/7/2026, thì các quy định mới về nội dung, phương pháp, thời gian, đề kiểm tra,
+    kết quả kiểm tra kiến thức pháp luật (tại các khoản 1, 2, 3 Điều 6 được sửa đổi,
+    bổ sung) sẽ chính thức có hiệu lực từ thời điểm nào?
+  category: cross_reference
+  expected_doc_ids:
+  - TT-105-2026-BCA
+  relevant_chunk_ids:
+  - TT-105-2026-BCA::dieu_6::khoan_1::0025
+  - TT-105-2026-BCA::dieu_6::khoan_6::0031
+- id: synthetic_227d8ecfc560
+  question: Theo khoản 4 Điều 37 Thông tư số 51/2025/TT-BCA, Phụ lục số 02 ban hành
+    kèm theo Thông tư số 79/2024/TT-BCA quy định về cấp, thu hồi chứng nhận đăng ký
+    xe bị bãi bỏ hay được thay thế bằng phụ lục nào?
+  category: amendment_effective
+  expected_doc_ids:
+  - TT-51-2025-BCA
+  relevant_chunk_ids:
+  - TT-51-2025-BCA::dieu_37::khoan_4::0010
+- id: synthetic_35d59cbda37d
+  question: Điều 1 của Thông tư số 51/2025/TT-BCA quy định việc sửa đổi, bổ sung một
+    số điều của văn bản nào liên quan đến cấp, thu hồi chứng nhận đăng ký xe?
+  category: amendment_effective
+  expected_doc_ids:
+  - TT-51-2025-BCA
+  relevant_chunk_ids:
+  - TT-51-2025-BCA::dieu_1::0002
+- id: synthetic_ccd8c71f08eb
+  question: Theo Thông tư số 51/2025/TT-BCA, khoản 2 Điều 4 của Thông tư số 79/2024/TT-BCA
+    về các loại xe do Phòng Cảnh sát giao thông đăng ký được sửa đổi, bổ sung như
+    thế nào?
+  category: amendment_effective
+  expected_doc_ids:
+  - TT-51-2025-BCA
+  relevant_chunk_ids:
+  - TT-51-2025-BCA::dieu_1::0002
+  - TT-51-2025-BCA::dieu_1::khoan_2::diem_a::0005
+- id: synthetic_4a624123612f
+  question: Tại Điều 37 Thông tư số 51/2025/TT-BCA, văn bản nào được dẫn chiếu liên
+    quan đến nội dung điểm 2.1.2 Phụ lục số 04?
+  category: amendment_effective
+  expected_doc_ids:
+  - TT-51-2025-BCA
+  relevant_chunk_ids:
+  - TT-51-2025-BCA::dieu_37::0009
+- id: synthetic_c5a1a6f5a862
+  question: Theo điểm d khoản 1 Điều 4 của văn bản có mã tài liệu ND-241-2026, quy
+    định về cách cấu tạo số hiệu đường đô thị được sửa đổi, bổ sung như thế nào?
+  category: amendment_effective
+  expected_doc_ids:
+  - ND-241-2026
+  relevant_chunk_ids:
+  - ND-241-2026::dieu_4::khoan_1::diem_d::0047
+- id: synthetic_8b5d4f593413
+  question: Tại văn bản có mã ND-241-2026, điểm c khoản 5 Điều 27 về trách nhiệm của
+    Ủy ban nhân dân các cấp trong việc xây dựng đường gom, đường bên được sửa đổi,
+    bổ sung như thế nào theo khoản 2 Điều 13?
+  category: amendment_effective
+  expected_doc_ids:
+  - ND-241-2026
+  relevant_chunk_ids:
+  - ND-241-2026::dieu_13::0118
+  - ND-241-2026::dieu_13::khoan_2::diem_c::0120
+- id: synthetic_05868b956768
+  question: Theo Thông tư 13/2025/TT-BCA, số Giấy phép lái xe cấp cho cán bộ, chiến
+    sĩ trong Công an nhân dân bao gồm bao nhiêu chữ số tự nhiên?
+  category: direct
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  relevant_chunk_ids:
+  - TT-13-2025-BCA-P1::dieu_7::khoan_3::0124
+- id: synthetic_3ba0355321ad
+  question: Theo Thông tư 13/2025/TT-BCA, Mẫu số 01/TNĐS sử dụng trong công tác giải
+    quyết tai nạn giao thông đường sắt là tên gọi của loại sổ hay biên bản nào?
+  category: direct
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  relevant_chunk_ids:
+  - TT-13-2025-BCA-P1::dieu_1::khoan_1::diem_a::0004
+- id: synthetic_94b32a111734
+  question: Theo Thông tư 13/2025/TT-BCA, việc xử lý tang vật, phương tiện, giấy phép
+    của thuyền viên liên quan đến vụ tai nạn giao thông đường thủy nội địa được thực
+    hiện theo quy định của Luật nào?
+  category: direct
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  relevant_chunk_ids:
+  - TT-13-2025-BCA-P1::dieu_2::khoan_3::0078
+- id: synthetic_1662336069b7
+  question: Theo Thông tư 13/2025/TT-BCA, Giấy phép lái xe hạng CX do Bộ Quốc phòng
+    cấp được đổi sang Giấy phép lái xe trong Công an nhân dân tương ứng với hạng nào?
+  category: direct
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  relevant_chunk_ids:
+  - TT-13-2025-BCA-P1::dieu_7::khoan_4::0125
+- id: synthetic_a5e31deaec28
+  question: Theo Thông tư 13/2025/TT-BCA, sĩ quan Cảnh sát giao thông muốn trở thành
+    sát hạch viên phải có Giấy phép lái xe tương ứng với hạng xe sát hạch từ bao nhiêu
+    năm trở lên kể từ ngày cấp?
+  category: direct
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  relevant_chunk_ids:
+  - TT-13-2025-BCA-P1::dieu_7::khoan_1::0122
+- id: synthetic_e2a6b6d8dd91
+  question: Theo Thông tư 13/2025/TT-BCA, khi giải quyết vụ tai nạn giao thông đường
+    sắt, Cảnh sát giao thông thực hiện tạm giữ giấy tờ trên môi trường điện tử đối
+    với trường hợp nào?
+  category: direct
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  relevant_chunk_ids:
+  - TT-13-2025-BCA-P1::dieu_1::khoan_6::0028
+- id: synthetic_58862b00af84
+  question: Theo Thông tư 13/2025/TT-BCA, trong quá trình giải quyết vụ tai nạn giao
+    thông đường sắt, nếu có người bị thương đang điều trị mà chết thì cán bộ Phòng
+    Cảnh sát giao thông phải báo cáo để chuyển vụ việc cho cơ quan nào giải quyết?
+  category: direct
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  relevant_chunk_ids:
+  - TT-13-2025-BCA-P1::dieu_1::khoan_5::0027
+- id: synthetic_dcdbe04c33dc
+  question: Theo Thông tư 13/2025/TT-BCA, cơ quan nào có trách nhiệm thông báo cho
+    chủ xe và tiến hành thu hồi chứng nhận đăng ký xe đối với xe ô tô hết niên hạn
+    sử dụng dựa trên danh sách do cơ quan đăng ký xe cung cấp?
+  category: direct
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  relevant_chunk_ids:
+  - TT-13-2025-BCA-P1::dieu_12::khoan_8::0171
+- id: synthetic_a49f9892ec24
+  question: Người điều khiển xe ô tô sử dụng giấy phép lái xe không hợp lệ (số phôi
+    ghi ở mặt sau không trùng với số phôi được cấp mới nhất trong hệ thống) sẽ bị
+    áp dụng mức phạt tiền là bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_18::khoan_8::diem_c::0458
+- id: synthetic_3e16d4ecf2dc
+  question: Người điều khiển xe ô tô kinh doanh vận tải không mang theo giấy chứng
+    nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với loại xe có quy định
+    phải kiểm định thì bị phạt số tiền là bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_18::khoan_3::diem_c::0444
+- id: synthetic_751d2c2a4a47
+  question: Trừ các trường hợp ngoại lệ theo quy định tại Điều 9, người điều khiển
+    xe đạp có hành vi không chấp hành chỉ dẫn của biển báo hiệu bị phạt tiền với mức
+    bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_9::khoan_1::diem_c::0274
+  - ND-168-2024::dieu_9::0271
+- id: synthetic_e1f9d247019a
+  question: Theo khoản 7 Điều 61 Luật Trật tự, an toàn giao thông đường bộ, Bộ trưởng
+    Bộ Giao thông vận tải có thẩm quyền quy định những nội dung nào liên quan đến
+    sát hạch lái xe (trừ trường hợp đối với lực lượng quân đội, công an)?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P2
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P2::dieu_61::khoan_7::0395
+- id: synthetic_4b38d7838a77
+  question: Theo Luật Trật tự, an toàn giao thông đường bộ, đối với vụ tai nạn giao
+    thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra, giải quyết
+    bao gồm những hoạt động nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P2
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_a::0568
+  - LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_b::0569
+  - LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_c::0570
+  - LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_d::0571
+  - LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_dd::0572
+  - LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_e::0573
+  - LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_g::0574
+  - LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_h::0575
+- id: synthetic_00a3715894c2
+  question: Theo Luật Trật tự, an toàn giao thông đường bộ, xe quá khổ giới hạn, xe
+    quá tải trọng, xe bánh xích được cấp giấy phép lưu hành xe trên đường bộ trong
+    những trường hợp cụ thể nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P2
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P2::dieu_52::khoan_3::diem_a::0278
+  - LAW-TTATGTDB-2024-P2::dieu_52::khoan_3::diem_b::0279
+  - LAW-TTATGTDB-2024-P2::dieu_52::khoan_3::diem_c::0280
+- id: synthetic_190133c09f58
+  question: Theo Luật Trật tự, an toàn giao thông đường bộ, giấy phép lái xe hạng
+    D được cấp cho người lái các loại xe nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P2
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P2::dieu_57::khoan_1::diem_i::0334
+- id: synthetic_19b00d491cee
+  question: Theo Luật Trật tự, an toàn giao thông đường bộ, giấy phép lái xe hạng
+    B được cấp cho người điều khiển các loại phương tiện nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P2
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P2::dieu_57::khoan_1::diem_d::0329
+- id: synthetic_0d44624365d9
+  question: Theo Luật Trật tự, an toàn giao thông đường bộ, các trường hợp nào bắt
+    buộc phải thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P2
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P2::dieu_39::khoan_6::diem_a::0161
+  - LAW-TTATGTDB-2024-P2::dieu_39::khoan_6::diem_b::0162
+  - LAW-TTATGTDB-2024-P2::dieu_39::khoan_6::diem_c::0163
+  - LAW-TTATGTDB-2024-P2::dieu_39::khoan_6::diem_d::0164
+  - LAW-TTATGTDB-2024-P2::dieu_39::khoan_6::diem_dd::0165
+  - LAW-TTATGTDB-2024-P2::dieu_39::khoan_6::diem_e::0166
+- id: synthetic_4ea71e26090b
+  question: Theo Luật Trật tự, an toàn giao thông đường bộ, Cảnh sát giao thông có
+    những quyền hạn gì khi thực hiện tuần tra, kiểm soát?
+  category: exhaustive_list
+  expected_doc_ids:
+  - LAW-TTATGTDB-2024-P2
+  relevant_chunk_ids:
+  - LAW-TTATGTDB-2024-P2::dieu_65::khoan_5::diem_a::0438
+  - LAW-TTATGTDB-2024-P2::dieu_65::khoan_5::diem_b::0439
+  - LAW-TTATGTDB-2024-P2::dieu_65::khoan_5::diem_c::0440
+  - LAW-TTATGTDB-2024-P2::dieu_65::khoan_5::diem_d::0441
+  - LAW-TTATGTDB-2024-P2::dieu_65::khoan_5::diem_dd::0442
+- id: synthetic_7f2b8840a7be
+  question: Theo Nghị định 165/2024/NĐ-CP, việc tiếp nhận, kiểm tra hồ sơ và xử lý
+    thủ tục chấp thuận cơ sở kinh doanh đào tạo thẩm tra viên an toàn giao thông đường
+    bộ được Cục Đường bộ Việt Nam thực hiện theo trình tự và thời gian như thế nào?
+  category: cross_reference
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_37::khoan_3::diem_a::0401
+  - ND-165-2024::dieu_37::khoan_4::diem_a::0403
+  - ND-165-2024::dieu_37::khoan_4::diem_b::0404
+  - ND-165-2024::dieu_37::khoan_4::diem_c::0405
+- id: synthetic_25e7bf985dd7
+  question: Nghị định 165/2024/NĐ-CP đã sửa đổi, bổ sung quy định về nội dung chủ
+    yếu của quy hoạch kết cấu hạ tầng đường bộ, quy hoạch chi tiết nhóm cảng biển,
+    tuyến đường sắt và các quy hoạch giao thông khác tại Nghị định 56/2019/NĐ-CP như
+    thế nào?
+  category: cross_reference
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_67::0662
+  - ND-165-2024::dieu_67::khoan_1::0663
+  - ND-165-2024::dieu_1::0664
+- id: synthetic_5d80aa3379f6
+  question: Theo Nghị định 165/2024/NĐ-CP, việc thực hiện xây dựng, cải tạo các nút
+    giao đấu nối từ các tuyến đường bộ hiện hữu vào dự án xây dựng đường bộ mới được
+    quy định như thế nào?
+  category: cross_reference
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_27::khoan_4::diem_a::0268
+  - ND-165-2024::dieu_27::khoan_4::diem_b::0269
+  - ND-165-2024::dieu_27::khoan_4::diem_c::0270
+  - ND-165-2024::dieu_27::khoan_4::diem_d::0271
+- id: synthetic_03f5a551ea46
+  question: Theo Nghị định 165/2024/NĐ-CP, đối với các hoạt động như tập kết rác thải,
+    vật liệu xây dựng; tổ chức tang lễ; đám cưới và trông giữ phương tiện thì việc
+    sử dụng tạm thời lòng đường, vỉa hè được áp dụng và bị cấm trên những loại đường
+    nào?
+  category: cross_reference
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_21::khoan_1::diem_c::0181
+  - ND-165-2024::dieu_21::khoan_1::diem_d::0182
+  - ND-165-2024::dieu_21::khoan_1::diem_dd::0183
+  - ND-165-2024::dieu_21::khoan_1::diem_e::0184
+  - ND-165-2024::dieu_21::khoan_1::diem_g::0185
+  - ND-165-2024::dieu_21::khoan_1::diem_h::0186
+- id: synthetic_64979388ea61
+  question: Theo Nghị định 165/2024/NĐ-CP, trong trường hợp nào khoảng cách vị trí
+    nút giao đấu nối mới vào quốc lộ được phép giảm so với quy định chung (như không
+    nhỏ hơn 2000m đối với đường cấp I, cấp II) và điều kiện đi kèm là gì?
+  category: cross_reference
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_29::khoan_1::diem_a::0292
+  - ND-165-2024::dieu_29::khoan_1::diem_b::0293
+  - ND-165-2024::dieu_29::khoan_1::diem_c::0294
+  - ND-165-2024::dieu_29::khoan_1::diem_d::0295
+  - ND-165-2024::dieu_29::khoan_1::diem_dd::0296
+- id: synthetic_a29fd00f5fe2
+  question: Cơ quan có thẩm quyền thực hiện việc tiếp nhận, kiểm tra hồ sơ và xử lý
+    cấp phép sử dụng tạm thời lòng đường, vỉa hè vào mục đích khác như thế nào theo
+    Nghị định 165/2024/NĐ-CP?
+  category: cross_reference
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_21::khoan_6::diem_a::0196
+  - ND-165-2024::dieu_21::khoan_6::diem_b::0197
+  - ND-165-2024::dieu_21::khoan_6::diem_c::0198
+- id: synthetic_78292ee1a091
+  question: Theo Thông tư 47/2024/TT-BGTVT, việc kiểm tra, đánh giá hồ sơ thiết kế
+    cải tạo xe cơ giới bởi cơ sở đăng kiểm được thực hiện như thế nào?
+  category: cross_reference
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids:
+  - TT-47-2024-BGTVT::dieu_23::khoan_2::diem_a::0189
+  - TT-47-2024-BGTVT::dieu_23::khoan_2::diem_b::0190
+- id: synthetic_40c084925e1e
+  question: Theo Nghị định 165/2024/NĐ-CP, thời hạn lấy ý kiến cơ quan liên quan và
+    thời hạn ra quyết định chấp thuận hồ sơ đề nghị nút giao đấu nối vào đường bộ
+    được quy định ra sao?
+  category: cross_reference
+  expected_doc_ids:
+  - ND-165-2024
+  relevant_chunk_ids:
+  - ND-165-2024::dieu_28::khoan_5::diem_c::0286
+  - ND-165-2024::dieu_28::khoan_5::diem_d::0287
+- id: synthetic_7277ba18556d
+  question: Theo Nghị định 238/2026/NĐ-CP, hành vi điều khiển phương tiện giao thông
+    làm che lấp, thay đổi thông tin biển số xe hoặc sử dụng thiết bị làm giảm khả
+    năng nhận diện biển số xe được sửa đổi, bổ sung cụ thể ra sao tại Điều 3 và Điều
+    4?
+  category: amendment_effective
+  expected_doc_ids:
+  - ND-238-2026
+  relevant_chunk_ids:
+  - ND-238-2026::dieu_3::0007
+  - ND-238-2026::dieu_4::0008
+- id: synthetic_37d848543a43
+  question: Căn cứ Nghị định 238/2026/NĐ-CP, nội dung sửa đổi điểm i và bổ sung điểm
+    l tại khoản 1 Điều 1 (sửa đổi, bổ sung khoản 3 Điều 3 Nghị định số 168/2024/NĐ-CP)
+    buộc tổ chức, cá nhân vi phạm phải thực hiện những biện pháp khắc phục hậu quả
+    gì liên quan đến thiết bị trên phương tiện?
+  category: amendment_effective
+  expected_doc_ids:
+  - ND-238-2026
+  relevant_chunk_ids:
+  - ND-238-2026::dieu_1::khoan_1::0003
+  - ND-238-2026::section_or_paragraph::0001
+  - ND-238-2026::dieu_1::0002
+- id: synthetic_ab9c9a704f71
+  question: Khoản 1 Điều 10 Nghị định 238/2026/NĐ-CP đã bổ sung khoản 3a quy định
+    mức phạt tiền và những hành vi vi phạm nào đối với người điều khiển xe ô tô cứu
+    hộ giao thông đường bộ?
+  category: amendment_effective
+  expected_doc_ids:
+  - ND-238-2026
+  relevant_chunk_ids:
+  - ND-238-2026::dieu_10::0033
+  - ND-238-2026::dieu_10::khoan_1::diem_a::0034
+  - ND-238-2026::dieu_10::khoan_1::diem_b::0035
+- id: synthetic_046bf338ee07
+  question: Theo khoản 1 Điều 7 Nghị định 238/2026/NĐ-CP, việc sửa đổi, bổ sung tại
+    điểm c và điểm d đối với xe kinh doanh vận tải quy định như thế nào về các vi
+    phạm liên quan đến thiết bị ghi nhận hình ảnh trên xe ô tô?
+  category: amendment_effective
+  expected_doc_ids:
+  - ND-238-2026
+  relevant_chunk_ids:
+  - ND-238-2026::dieu_7::khoan_1::diem_c::0014
+  - ND-238-2026::dieu_7::khoan_1::diem_d::0016
+- id: synthetic_82b3705fb08a
+  question: Căn cứ điểm b khoản 1 Điều 9 Nghị định 238/2026/NĐ-CP (sửa đổi, bổ sung
+    Điều 26), các hành vi vi phạm nào liên quan đến thiết bị ghi nhận hình ảnh khoang
+    chở khách đã được bổ sung (tại điểm k và điểm l) vào khoản 7?
+  category: amendment_effective
+  expected_doc_ids:
+  - ND-238-2026
+  relevant_chunk_ids:
+  - ND-238-2026::dieu_9::0027
+  - ND-238-2026::dieu_9::khoan_1::diem_b::0029
+  - ND-238-2026::dieu_9::khoan_1::diem_l::0030
+- id: synthetic_0e37606e86c3
+  question: Theo Điều 7 Nghị định 238/2026/NĐ-CP, chế tài xử lý (bao gồm mức phạt
+    tiền và điểm trừ giấy phép lái xe) đối với người điều khiển xe ô tô không kinh
+    doanh vận tải hành khách nhưng chở người có thu tiền hoặc ký hợp đồng chở người
+    được bổ sung như thế nào?
+  category: amendment_effective
+  expected_doc_ids:
+  - ND-238-2026
+  relevant_chunk_ids:
+  - ND-238-2026::dieu_7::khoan_3::0018
+  - ND-238-2026::dieu_7::khoan_4::0019
+- id: synthetic_77f86ecaf968
+  question: Người điều khiển xe ô tô tải hoặc máy kéo (kể cả rơ moóc, sơ mi rơ moóc
+    được kéo theo) chở hàng vượt trọng tải cho phép tham gia giao thông sẽ bị xử phạt
+    theo các tỷ lệ vượt tải như thế nào?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_21::khoan_2::diem_a::0509
+  - ND-168-2024::dieu_21::khoan_5::diem_a::0517
+  - ND-168-2024::dieu_21::khoan_6::diem_a::0521
+  - ND-168-2024::dieu_21::khoan_7::diem_a::0526
+  - ND-168-2024::dieu_21::khoan_8::diem_a::0528
+- id: synthetic_ff8df6fb94d9
+  question: Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy chuyên dùng và
+    người điều khiển xe đạp, xe đạp máy hoặc xe thô sơ khác có nồng độ cồn bị phạt
+    bao nhiêu ở từng ngưỡng vi phạm?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_8::0223
+  - ND-168-2024::dieu_9::0271
+  - ND-168-2024::dieu_8::khoan_6::diem_c::0250
+  - ND-168-2024::dieu_8::khoan_7::diem_a::0257
+  - ND-168-2024::dieu_8::khoan_9::diem_a::0265
+  - ND-168-2024::dieu_9::khoan_1::diem_p::0286
+  - ND-168-2024::dieu_9::khoan_3::diem_d::0295
+  - ND-168-2024::dieu_9::khoan_4::diem_b::0297
+- id: synthetic_3dbf47958787
+  question: Theo Luật Đường bộ, khi phát hiện nguy cơ mất an toàn, nguy cơ xảy ra
+    sự cố công trình đường cao tốc ảnh hưởng đến an toàn cho người, phương tiện giao
+    thông, tài sản khác thì người quản lý, sử dụng đường cao tốc có các trách nhiệm
+    gì?
+  category: direct
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_51::khoan_3::diem_a::0498
+  - LAW-DUONGBO-2024::dieu_51::khoan_3::diem_b::0499
+  - LAW-DUONGBO-2024::dieu_51::khoan_3::diem_c::0500
+  - LAW-DUONGBO-2024::dieu_51::khoan_3::diem_d::0501
+- id: synthetic_ef501a05de01
+  question: Cơ sở hạ tầng và nhà làm việc của người quản lý đường cao tốc tại trung
+    tâm quản lý, điều hành giao thông tuyến đường cao tốc bao gồm những thành phần
+    hạ tầng và thiết bị công nghệ nào?
+  category: direct
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_53::khoan_2::diem_a::0516
+- id: synthetic_4501a31f3ea6
+  question: Hệ thống quản lý giao thông thông minh được thiết lập nhằm mục đích gì
+    trong việc quản lý và vận hành kết cấu hạ tầng đường bộ?
+  category: direct
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_40::khoan_2::0430
+- id: synthetic_0153748f9335
+  question: Theo luật định, tỷ lệ đất dành cho giao thông trên đất xây dựng đô thị
+    thông thường phải đạt mức tối thiểu và tối đa là bao nhiêu phần trăm?
+  category: direct
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_12::khoan_3::0089
+  - LAW-DUONGBO-2024::dieu_12::khoan_4::0090
+- id: synthetic_c3d6c3ea3474
+  question: Đối với công trình đường bộ có nhiều chủ sở hữu quản lý và khai thác chung,
+    trách nhiệm bảo trì phần công trình thuộc sở hữu chung được quy định như thế nào?
+  category: direct
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_37::khoan_7::0404
+- id: synthetic_f967bacb4d4b
+  question: Khi trồng và chăm sóc cây trong hành lang an toàn đường bộ, người dân
+    cần thực hiện biện pháp gì để phòng tránh rủi ro cây gãy, đổ gây nguy hiểm?
+  category: direct
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_16::khoan_4::diem_a::0136
+- id: synthetic_026c3be88e5b
+  question: Cơ quan nhà nước nào có thẩm quyền và trách nhiệm tổ chức thực hiện công
+    tác phòng, chống thiên tai và tìm kiếm cứu nạn đối với các tuyến đường bộ thuộc
+    phạm vi quản lý của mình?
+  category: direct
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_38::khoan_2::diem_a::0409
+- id: synthetic_4a828fd75d95
+  question: Cơ quan nào có thẩm quyền quy định chi tiết về điều kiện và thời điểm
+    thực hiện việc thu phí sử dụng đường cao tốc?
+  category: direct
+  expected_doc_ids:
+  - LAW-DUONGBO-2024
+  relevant_chunk_ids:
+  - LAW-DUONGBO-2024::dieu_50::khoan_3::0492
+- id: synthetic_100b057b9855
+  question: Mức phạt và biện pháp khắc phục hậu quả đối với cá nhân là chủ xe ô tô
+    có hành vi lắp đặt, sử dụng thiết bị âm thanh, ánh sáng trên xe gây mất trật tự,
+    an toàn giao thông đường bộ được quy định như thế nào?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_32::khoan_7::diem_k::0668
+  - ND-168-2024::dieu_32::khoan_19::diem_h::0734
+- id: synthetic_48e0d3179497
+  question: Mức phạt đối với tổ chức kinh doanh vận tải sử dụng xe ô tô kinh doanh
+    vận tải chở trẻ em mầm non, học sinh không có màu sơn theo quy định là bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_26::khoan_6::diem_c::0591
+- id: synthetic_6a114533f6f6
+  question: Người điều khiển xe ô tô kinh doanh vận tải chở học sinh mà có hành vi
+    làm sai lệch dữ liệu của thiết bị ghi nhận hình ảnh người lái xe lắp trên xe ô
+    tô thì bị áp dụng mức phạt tiền như thế nào?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_27::khoan_1::diem_c::0621
+  - ND-168-2024::dieu_27::0618
+- id: synthetic_92df7110325e
+  question: Mức phạt đối với người điều khiển xe mô tô ba bánh có hành vi lùi xe không
+    quan sát hai bên, phía sau xe hoặc không có tín hiệu lùi xe là bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_7::khoan_1::diem_c::0153
+- id: synthetic_77875538fc39
+  question: Người điều khiển xe có hành vi chở trẻ em dưới 10 tuổi và chiều cao dưới
+    1,35 mét trên xe ô tô ngồi cùng hàng ghế với người lái xe (đối với xe ô tô có
+    nhiều hơn một hàng ghế) bị phạt tiền bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_6::khoan_3::diem_m::0090
+- id: synthetic_b03a40c326f6
+  question: Theo Thông tư 79/2024/TT-BCA, việc quy định về trình tự, thủ tục cấp,
+    thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng (đăng ký
+    xe) bao gồm tất cả những trường hợp nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_1::khoan_1::0003
+  - TT-79-2024-BCA::dieu_1::khoan_2::0004
+- id: synthetic_91206e30039c
+  question: Theo Thông tư 47/2024/TT-BGTVT, hồ sơ đề nghị chứng nhận xe cơ giới cải
+    tạo bắt buộc phải có đầy đủ những loại ảnh chụp tại xưởng của cơ sở cải tạo nào
+    đối với trường hợp cải tạo toàn bộ buồng lái, thân xe, khoang chở khách của xe
+    chở người, hoặc cải tạo lắp mới thùng xe tải thành xe tải thùng kín (có hai mặt
+    của vách thùng xe được bọc kín), xe tải bảo ôn, xe tải đông lạnh?
+  category: exhaustive_list
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids:
+  - TT-47-2024-BGTVT::dieu_21::khoan_1::diem_c::0166
+- id: synthetic_a1c07f66989d
+  question: Theo Thông tư 47/2024/TT-BGTVT, liệt kê tất cả các trường hợp phương tiện
+    được thực hiện kiểm định ngoài cơ sở đăng kiểm?
+  category: exhaustive_list
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids:
+  - TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024
+- id: synthetic_e1c6dc60d362
+  question: Theo Thông tư 47/2024/TT-BGTVT, liệt kê tất cả những trường hợp cải tạo
+    xe cơ giới nào bắt buộc phải được thiết kế và thi công bởi nhà sản xuất xe hoặc
+    đại diện ủy quyền hợp pháp của nhà sản xuất, đồng thời nêu rõ các ngoại lệ nếu
+    có?
+  category: exhaustive_list
+  expected_doc_ids:
+  - TT-47-2024-BGTVT
+  relevant_chunk_ids:
+  - TT-47-2024-BGTVT::dieu_20::khoan_4::diem_a::0150
+  - TT-47-2024-BGTVT::dieu_20::khoan_4::diem_b::0151
+  - TT-47-2024-BGTVT::dieu_20::khoan_4::diem_c::0152
+  - TT-47-2024-BGTVT::dieu_20::khoan_4::diem_d::0153
+- id: synthetic_71bf010b4c99
+  question: Theo Thông tư 65/2024/TT-BCA (được sửa đổi, bổ sung bởi Thông tư 13/2025/TT-BCA),
+    nội dung kiểm tra lý thuyết kiến thức pháp luật về trật tự, an toàn giao thông
+    đường bộ được thực hiện theo bộ câu hỏi do cơ quan nào xây dựng và ban hành?
+  category: direct
+  expected_doc_ids:
+  - TT-13-2025-BCA-P1
+  relevant_chunk_ids:
+  - TT-13-2025-BCA-P1::dieu_6::0120
+- id: synthetic_88ffe804a41e
+  question: Theo Thông tư 65/2024/TT-BCA, cơ quan hay cá nhân nào có trách nhiệm tổ
+    chức nghiên cứu việc xây dựng, quản trị, duy trì và nâng cấp phần mềm kiểm tra
+    kiến thức pháp luật về giao thông đường bộ?
+  category: direct
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_11::khoan_1::diem_b::0054
+- id: synthetic_9dc4ba41a1b7
+  question: Theo Thông tư 65/2024/TT-BCA, sau khi nhận đủ hồ sơ hợp lệ, cơ quan có
+    thẩm quyền phải thông báo thời gian và địa điểm cho người đăng ký trước ngày kiểm
+    tra ít nhất là bao lâu?
+  category: direct
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_7::khoan_4::diem_a::0036
+- id: synthetic_87f2c73d4ecd
+  question: Theo Thông tư 65/2024/TT-BCA, trường hợp người có kết quả kiểm tra không
+    đạt yêu cầu đề nghị kiểm tra lại mà giấy khám sức khỏe còn giá trị sử dụng thì
+    phải nộp giấy tờ gì?
+  category: direct
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_7::khoan_3::0035
+- id: synthetic_c135408be2b9
+  question: Căn cứ Thông tư 65/2024/TT-BCA, nếu người có giấy phép lái xe ô tô đạt
+    yêu cầu phần kiểm tra lý thuyết nhưng không đạt phần kiểm tra mô phỏng thì kết
+    quả lý thuyết được bảo lưu trong bao lâu?
+  category: direct
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029
+- id: synthetic_c03a61ac4dca
+  question: Theo Thông tư 65/2024/TT-BCA, cán bộ được giao nhiệm vụ kiểm tra kiến
+    thức pháp luật về trật tự, an toàn giao thông đường bộ phải có những hạng giấy
+    phép lái xe nào?
+  category: direct
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_5::khoan_2::0016
+- id: synthetic_c48442d9b6ca
+  question: Căn cứ Thông tư 65/2024/TT-BCA, đối với người dự kiểm tra là người nước
+    ngoài không biết tiếng Việt thì ai là người có trách nhiệm thuê người phiên dịch?
+  category: direct
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_7::khoan_6::0039
+- id: synthetic_da6495c92c91
+  question: Theo Thông tư 65/2024/TT-BCA, trong quá trình thực hiện nếu có khó khăn,
+    vướng mắc thì tổ chức, cá nhân có liên quan báo cáo về cơ quan nào để được hướng
+    dẫn?
+  category: direct
+  expected_doc_ids:
+  - TT-65-2024-BCA
+  relevant_chunk_ids:
+  - TT-65-2024-BCA::dieu_11::khoan_3::0059
+- id: synthetic_1dd54b3aaaf8
+  question: Theo Nghị định 168/2024/NĐ-CP, người từ đủ 16 tuổi đến dưới 18 tuổi điều
+    khiển xe ô tô thì bị xử phạt với mức tiền như thế nào?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_18::khoan_6::0451
+- id: synthetic_5c32acb63299
+  question: Theo Nghị định 168/2024/NĐ-CP, cá nhân là chủ xe mô tô không làm thủ tục
+    thu hồi chứng nhận đăng ký xe theo quy định bị phạt bao nhiêu tiền?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_32::khoan_8::diem_d::0676
+- id: synthetic_c52fbf7c451a
+  question: Theo Nghị định 168/2024/NĐ-CP, mức phạt tiền đối với người điều khiển
+    xe ô tô đăng ký hoạt động trong Khu kinh tế cửa khẩu quốc tế mà không có tờ khai
+    phương tiện vận tải đường bộ tạm nhập, tái xuất là bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_38::0797
+  - ND-168-2024::dieu_38::khoan_2::diem_a::0800
+- id: synthetic_247eebfc1e7d
+  question: Theo Nghị định 241/2026, việc sử dụng tạm thời lòng đường, vỉa hè vào
+    mục đích khác (được quy định tại Điều 77 Luật Trật tự, an toàn giao thông đường
+    bộ) bao gồm tất cả những hoạt động, mục đích nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - ND-241-2026
+  relevant_chunk_ids:
+  - ND-241-2026::dieu_10::khoan_1::diem_a::0083
+  - ND-241-2026::dieu_10::khoan_1::diem_b::0084
+  - ND-241-2026::dieu_10::khoan_1::diem_c::0085
+  - ND-241-2026::dieu_10::khoan_1::diem_d::0086
+  - ND-241-2026::dieu_10::khoan_1::diem_dd::0087
+  - ND-241-2026::dieu_10::khoan_1::diem_e::0088
+  - ND-241-2026::dieu_10::khoan_1::diem_g::0089
+- id: synthetic_88ccd7372975
+  question: Theo Nghị định 241/2026, Bộ Xây dựng quyết định điều chỉnh quốc lộ thành
+    đường địa phương và ngược lại (đường địa phương, đường khác thành quốc lộ) đối
+    với tất cả những trường hợp nào?
+  category: exhaustive_list
+  expected_doc_ids:
+  - ND-241-2026
+  relevant_chunk_ids:
+  - ND-241-2026::dieu_3::khoan_1::diem_a::0034
+  - ND-241-2026::dieu_3::khoan_1::diem_b::0035
+- id: synthetic_30821311d517
+  question: Theo Thông tư 105/2026/TT-BCA, quy định về việc phục hồi điểm giấy phép
+    lái xe ô tô đối với người bị trừ hết điểm (tại khoản 5 Điều 6) được tiếp tục thực
+    hiện đến thời điểm nào?
+  category: cross_reference
+  expected_doc_ids:
+  - TT-105-2026-BCA
+  relevant_chunk_ids:
+  - TT-105-2026-BCA::dieu_6::khoan_3::diem_a::0027
+  - TT-105-2026-BCA::dieu_6::khoan_5::0030
+- id: synthetic_f72aaea747ac
+  question: Theo Thông tư 105/2026/TT-BCA, thời điểm có hiệu lực thi hành của văn
+    bản này được quy định như thế nào và có trường hợp ngoại lệ nào không?
+  category: cross_reference
+  expected_doc_ids:
+  - TT-105-2026-BCA
+  relevant_chunk_ids:
+  - TT-105-2026-BCA::dieu_6::khoan_1::0025
+  - TT-105-2026-BCA::dieu_6::khoan_6::0031
+- id: synthetic_04a784163e61
+  question: Lúc 23 giờ trong khu đông dân cư, người điều khiển ô tô và người điều
+    khiển xe mô tô sử dụng còi bị phạt bao nhiêu? Có ngoại lệ cho xe ưu tiên không?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_6::0068
+  - ND-168-2024::dieu_7::0150
+  - ND-168-2024::dieu_6::khoan_1::diem_dd::0073
+  - ND-168-2024::dieu_7::khoan_1::diem_i::0159
+- id: synthetic_ffe41e1c619b
+  question: Khi sang tên xe đã đăng ký của dự án viện trợ nước ngoài hết hạn và bàn
+    giao cho một cơ quan địa phương của Việt Nam, Quyết định xác lập quyền sở hữu
+    toàn dân đối với chiếc xe đó phải do ai ban hành?
+  category: direct
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_33::khoan_9::diem_a::0258
+- id: synthetic_bb4dabed6f56
+  question: Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe bị phạt bao nhiêu tiền
+    nếu không thực hiện biện pháp bảo đảm an toàn khi xe ô tô bị hư hỏng ngay tại
+    nơi đường bộ giao nhau cùng mức với đường sắt?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_6::khoan_4::diem_c::0096
+- id: synthetic_dff497ef50ab
+  question: Theo Nghị định 168/2024/NĐ-CP, cá nhân là chủ xe ô tô có hành vi thuê
+    hoặc mượn linh kiện của xe ô tô khi đi kiểm định sẽ bị xử phạt với số tiền là
+    bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_32::khoan_9::diem_a::0681
+- id: synthetic_c201418a5f4c
+  question: Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô kinh doanh vận
+    tải (không phải xe buýt nội tỉnh) bị phạt bao nhiêu tiền nếu không có dây đai
+    an toàn tại các vị trí ghế ngồi theo quy định?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_20::khoan_3::diem_h::0477
+- id: synthetic_4a58607a4d49
+  question: Tổ chức là chủ xe ô tô tải đưa xe có kích thước thùng xe không đúng với
+    thông số kỹ thuật được ghi trong giấy chứng nhận kiểm định tham gia giao thông
+    bị xử phạt bao nhiêu tiền theo Nghị định 168/2024/NĐ-CP?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_32::khoan_14::diem_h::0709
+- id: synthetic_b161a5698804
+  question: Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe tham gia giao thông
+    trên đường bộ không đội 'mũ bảo hiểm cho người đi mô tô, xe máy' bị xử phạt với
+    số tiền bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_7::khoan_2::diem_h::0168
+- id: synthetic_15d6d67a9635
+  question: Theo Thông tư 105/2026/TT-BCA, nội dung kiểm tra, thời gian, số điểm cần
+    đạt để được phục hồi điểm giấy phép lái xe được quy định như thế nào và người
+    không đạt yêu cầu thì bao lâu được đăng ký thi lại?
+  category: cross_reference
+  expected_doc_ids:
+  - TT-105-2026-BCA
+  relevant_chunk_ids:
+  - TT-105-2026-BCA::section_or_paragraph::0001
+  - TT-105-2026-BCA::dieu_1::khoan_1::0003
+  - TT-105-2026-BCA::dieu_1::khoan_3::diem_a::0005
+  - TT-105-2026-BCA::dieu_1::khoan_3::diem_b::0006
+  - TT-105-2026-BCA::dieu_1::khoan_4::0007
+- id: synthetic_4466473ad519
+  question: Trong quá trình triển khai thực hiện Thông tư 51/2025/BCA, nếu gặp khó
+    khăn hoặc vướng mắc thì Công an các đơn vị, địa phương phải báo cáo về cơ quan
+    nào?
+  category: direct
+  expected_doc_ids:
+  - TT-51-2025-BCA
+  relevant_chunk_ids:
+  - TT-51-2025-BCA::dieu_3::khoan_2::0018
+- id: synthetic_ec51ab5be3ab
+  question: Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô kinh doanh vận
+    tải hành khách có hành vi tháo bớt ghế không đúng với thông số kỹ thuật được ghi
+    trong giấy chứng nhận kiểm định thì bị phạt tiền bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_13::khoan_3::diem_d::0361
+- id: synthetic_4fe9ff7ca512
+  question: Theo Thông tư 79/2024/TT-BCA, điều kiện về số lượng đăng ký mới để Công
+    an cấp xã của các huyện, thị xã, thành phố thuộc tỉnh (trừ nơi Phòng Cảnh sát
+    giao thông, Công an cấp huyện đặt trụ sở) được phép đăng ký xe mô tô cho người
+    dân địa phương là gì?
+  category: direct
+  expected_doc_ids:
+  - TT-79-2024-BCA
+  relevant_chunk_ids:
+  - TT-79-2024-BCA::dieu_4::khoan_4::diem_b::0033
+- id: synthetic_512f7eb5d029
+  question: Đơn vị cung cấp dịch vụ liên quan đến ghi nhận hình ảnh người lái xe bị
+    phạt tiền với mức bao nhiêu khi có hành vi làm sai lệch thông tin, dữ liệu của
+    thiết bị ghi nhận hình ảnh người lái xe lắp trên xe ô tô?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_26::khoan_10::diem_b::0608
+- id: synthetic_5044fd8bc8db
+  question: Người điều khiển xe ô tô có tay lái bên phải tham gia giao thông mà không
+    đi theo đoàn, không có người hỗ trợ, hướng dẫn giao thông theo quy định thì bị
+    phạt tiền với mức nào?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_37::khoan_4::diem_b::0793
+- id: synthetic_b6dee4931ba5
+  question: Người điều khiển xe mô tô đăng ký hoạt động trong Khu kinh tế cửa khẩu
+    quốc tế mà không có tờ khai phương tiện vận tải đường bộ tạm nhập, tái xuất theo
+    quy định thì bị phạt tiền bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_38::0797
+  - ND-168-2024::dieu_38::khoan_1::diem_a::0798
+- id: synthetic_02211163bbd2
+  question: Tổ chức kinh doanh vận tải sử dụng xe ô tô kinh doanh vận tải hành khách
+    bằng xe buýt không có chỗ ưu tiên cho người khuyết tật theo quy định thì bị phạt
+    tiền với mức nào?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_26::khoan_2::diem_b::0575
+- id: synthetic_7e9eda17d663
+  question: Mức phạt tiền đối với tổ chức có hành vi xếp hàng hóa lên xe ô tô mà không
+    ký xác nhận việc xếp hàng hóa vào giấy vận tải theo quy định là bao nhiêu?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_26::khoan_1::diem_b::0573
+- id: synthetic_2bbcc2af016d
+  question: Người điều khiển xe ô tô chở hành khách chạy tuyến có cự ly lớn hơn 300
+    km bị phạt tiền ở mức nào nếu thực hiện hành vi chở quá số người quy định được
+    phép chở của phương tiện?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_20::khoan_4::0480
+- id: synthetic_02449ddb2842
+  question: Theo Nghị định 168/2024/NĐ-CP, mức phạt tiền đối với cá nhân, tổ chức
+    là chủ xe mô tô có hành vi tự ý thay đổi màu sơn của xe không đúng với chứng nhận
+    đăng ký xe được quy định như thế nào?
+  category: penalty_vehicle_specific
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_32::khoan_1::diem_a::0649
