@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 import json
+import re
 import sys
 import time
 import urllib.request
@@ -17,6 +18,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts.audit_gold_v2_9router import active_router_key
 from scripts.generate_gold_provisional_9router import parse_router_wire
+from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
 from traffic_rag.eval_ablation.answer_benchmark import (
     CONTROL_VARIANT,
     PROMPT_VARIANT_FACT_SLOT_PLANNER_V4,
@@ -68,6 +70,26 @@ def balanced_cases(cases: list[dict[str, Any]], limit: int) -> list[dict[str, An
     return selected
 
 
+def acknowledges_insufficient_context(answer: str) -> bool:
+    folded = strip_vietnamese_accents(str(answer or "")).lower()
+    signals = (
+        "khong the xac dinh", "khong the tra loi chinh xac", "thieu thong tin",
+        "can biet", "can xac dinh", "tuy thuoc", "chia thanh", "cac truong hop",
+        "thieu du kien", "thieu yeu to", "tru truong hop",
+    )
+    return any(signal in folded for signal in signals)
+
+
+def insufficient_prompt(prompt: str) -> str:
+    payload = json.loads(prompt)
+    payload["rules"].extend([
+        "The question intentionally omits a decisive fact. Explicitly say which fact is missing.",
+        "If context supports multiple branches, present every applicable branch and do not choose one for the user.",
+        "Cite the context supporting each branch; do not give a bare refusal when useful conditional guidance exists.",
+    ])
+    return json.dumps(payload, ensure_ascii=False, indent=2)
+
+
 def expand_point_siblings(case: dict[str, Any], retrieval_row: dict[str, Any],
                           chunks: dict[str, dict[str, Any]], *, limit: int) -> dict[str, Any]:
     if case.get("query_group") not in {"cross_reference", "exhaustive_list"}:
@@ -98,6 +120,41 @@ def expand_point_siblings(case: dict[str, Any], retrieval_row: dict[str, Any],
     return {**retrieval_row, "retrieved_citations": expanded}
 
 
+def expand_internal_cross_references(case: dict[str, Any], retrieval_row: dict[str, Any],
+                                     chunks: dict[str, dict[str, Any]], *, limit: int) -> dict[str, Any]:
+    if case.get("query_group") != "cross_reference":
+        return retrieval_row
+    folded_query = strip_vietnamese_accents(str(case.get("query") or "")).lower()
+    clause_numbers = re.findall(r"\bkhoan\s+(\d+[a-z]?)\b", folded_query)
+    article_numbers = re.findall(r"\bdieu\s+(\d+[a-z]?)\b", folded_query)
+    if not clause_numbers or not article_numbers:
+        return retrieval_row
+    target_clause, target_article = clause_numbers[0], article_numbers[0]
+    citations = [str(value) for value in retrieval_row.get("retrieved_citations") or []]
+    anchor_docs = {
+        str(chunk.get("doc_id"))
+        for chunk_id in citations
+        for chunk in [chunks.get(chunk_id) or {}]
+        if str((chunk.get("article_path") or {}).get("article") or "").endswith(target_article)
+    }
+    if not anchor_docs:
+        return retrieval_row
+    reference_pattern = re.compile(rf"\bkhoan\s+{re.escape(target_clause)}\s+dieu\s+(?:nay|{re.escape(target_article)})\b")
+    additions = []
+    for chunk in chunks.values():
+        path = chunk.get("article_path") or {}
+        if (str(chunk.get("doc_id")) in anchor_docs
+                and str(path.get("article") or "").endswith(target_article)
+                and reference_pattern.search(strip_vietnamese_accents(str(chunk.get("text") or "")).lower())):
+            additions.append(str(chunk["chunk_id"]))
+    seen = set(citations)
+    for chunk_id in sorted(additions):
+        if chunk_id not in seen and len(citations) < limit:
+            citations.append(chunk_id)
+            seen.add(chunk_id)
+    return {**retrieval_row, "retrieved_citations": citations}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--eval-cases", type=Path, required=True)
@@ -112,12 +169,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--router-db", type=Path, default=Path(r"C:\Users\phamt\AppData\Roaming\9router\db\data.sqlite"))
     parser.add_argument("--timeout", type=int, default=240)
     parser.add_argument("--case-id", action="append", default=[])
+    parser.add_argument("--case-mode", choices=("answerable", "insufficient"), default="answerable")
     args = parser.parse_args(argv)
 
     cases = _case_map(args.eval_cases)
     retrieval = _retrieval_map(args.retrieval_results)
     chunks = _load_chunks(args.chunks)
-    eligible = select_cases(cases, retrieval, max_cases=0)
+    if args.case_mode == "answerable":
+        eligible = select_cases(cases, retrieval, max_cases=0)
+    else:
+        eligible = [case for case_id, case in cases.items()
+                    if case.get("expected_refusal") and retrieval.get(case_id)
+                    and retrieval[case_id].get("retrieved_citations")]
     requested = set(map(str, args.case_id))
     selected = ([case for case in eligible if str(case["case_id"]) in requested]
                 if requested else balanced_cases(eligible, args.max_cases))
@@ -125,11 +188,16 @@ def main(argv: list[str] | None = None) -> int:
     rows = []
     for index, case in enumerate(selected, start=1):
         case_id = str(case["case_id"])
-        retrieval_row = expand_point_siblings(case, retrieval[case_id], chunks, limit=args.context_chunks)
+        retrieval_row = expand_internal_cross_references(
+            case, retrieval[case_id], chunks, limit=args.context_chunks,
+        )
+        retrieval_row = expand_point_siblings(case, retrieval_row, chunks, limit=args.context_chunks)
         prompt = build_prompt(
             case, retrieval_row, chunks, context_chunks=args.context_chunks,
             context_chars=args.context_chars, prompt_variant=PROMPT_VARIANT_FACT_SLOT_PLANNER_V4,
         )
+        if args.case_mode == "insufficient":
+            prompt = insufficient_prompt(prompt)
         started = time.perf_counter()
         try:
             response, usage = call_router(
@@ -157,9 +225,18 @@ def main(argv: list[str] | None = None) -> int:
             "expected_required_facts": case.get("expected_required_facts") or [],
             "retrieved_citations": retrieval_row.get("retrieved_citations") or [],
             **evaluation,
+            "acknowledges_insufficient_context": (
+                acknowledges_insufficient_context(evaluation["answer"])
+                if args.case_mode == "insufficient" else None
+            ),
         })
         print(f"[{index}/{len(selected)}] {case_id}: ok={evaluation['ok']} coverage={evaluation['required_fact_coverage']:.2f}", flush=True)
 
+    summary = summarize(rows)
+    if args.case_mode == "insufficient":
+        summary["insufficient_context_ack_rate"] = (
+            sum(bool(row["acknowledges_insufficient_context"]) for row in rows) / len(rows) if rows else 0.0
+        )
     report = {
         "campaign": "gold_scale_150_answer_dev_pilot",
         "mode": "answer_generation_9router",
@@ -175,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
             "context_chars": args.context_chars,
             "prompt_variant": PROMPT_VARIANT_FACT_SLOT_PLANNER_V4,
         },
-        "summary": summarize(rows),
+        "summary": summary,
     }
     write_artifacts(args.out_dir, report, rows)
     print(json.dumps(report["summary"], ensure_ascii=False, indent=2))

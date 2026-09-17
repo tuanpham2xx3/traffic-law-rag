@@ -4089,10 +4089,10 @@ cases:
 - id: synthetic_a9d0aeaba09b
   split: dev
   status: human_reviewed_pilot
-  question_type: insufficient_context
+  question_type: direct
   question: Giáo viên dạy thực hành lái xe không mang theo giấy phép xe tập lái bị
     phạt bao nhiêu tiền?
-  answerable: false
+  answerable: true
   domain: penalty_points
   expected_answer: Theo Điều 39 Nghị định 168/2024/NĐ-CP, giáo viên dạy thực hành
     không mang theo giấy phép xe tập lái hoặc mang theo giấy phép xe tập lái đã hết
@@ -4122,15 +4122,15 @@ cases:
     trọn vẹn ý của điều luật và map chính xác 1-to-1 với chunk ID hỗ trợ.
   review:
     verdict: approve
-    note: ''
+    note: '2026-09-17: sửa nhãn thành answerable/direct vì câu hỏi sau repair đã nêu rõ chủ thể và hành vi cụ thể.'
 - id: synthetic_666e17ae9d31
   split: dev
   status: human_reviewed_pilot
-  question_type: insufficient_context
+  question_type: direct
   question: Hành vi thực hiện chứng nhận, cấp giấy chứng nhận cho xe cơ giới không
     đúng quy định, tiêu chuẩn, quy chuẩn kỹ thuật sẽ bị phạt bao nhiêu tiền đối với
     cơ sở thử nghiệm, chứng nhận và cơ sở đăng kiểm?
-  answerable: false
+  answerable: true
   domain: penalty_points
   expected_answer: 'Theo quy định, mức phạt được áp dụng tùy thuộc vào loại cơ sở
     vi phạm như sau:
@@ -4176,7 +4176,7 @@ cases:
     của cơ sở đăng kiểm chỉ map với chunk 0872.'
   review:
     verdict: approve
-    note: ''
+    note: '2026-09-17: sửa nhãn thành answerable/direct vì câu hỏi sau repair đã nêu rõ cả hai loại cơ sở cần so sánh.'
 - id: synthetic_ff8df6fb94d9
   split: dev
   status: human_reviewed_pilot
@@ -4430,22 +4430,18 @@ cases:
     thông thường phải đạt mức tối thiểu và tối đa là bao nhiêu phần trăm?
   answerable: true
   domain: road_infrastructure
-  expected_answer: Theo khoản 3 và khoản 4 Điều 12 Luật Đường bộ, tỷ lệ đất dành cho
+  expected_answer: Theo khoản 3 Điều 12 Luật Đường bộ, tỷ lệ đất dành cho
     giao thông trên đất xây dựng đô thị đạt từ 11% đến 26%, phù hợp với tiêu chuẩn
     về trình độ phát triển cơ sở hạ tầng và kiến trúc cảnh quan khu vực nội thành,
-    nội thị của từng loại đô thị. Riêng đối với đô thị có yếu tố đặc thù, tỷ lệ này
-    tối thiểu đạt 50% mức tỷ lệ quy định đối với đô thị thông thường.
+    nội thị của từng loại đô thị.
   expected_doc_ids:
   - LAW-DUONGBO-2024
   required_facts:
   - text: Đạt từ 11% đến 26%
     supported_by: &id079
     - LAW-DUONGBO-2024::dieu_12::khoan_3::0089
-    - LAW-DUONGBO-2024::dieu_12::khoan_4::0090
   - text: Phù hợp với tiêu chuẩn về trình độ phát triển cơ sở hạ tầng và kiến trúc
       cảnh quan khu vực nội thành, nội thị của từng loại đô thị
-    supported_by: *id079
-  - text: Đô thị có yếu tố đặc thù thì tối thiểu đạt 50% tỷ lệ nói trên
     supported_by: *id079
   expected_citations: *id079
   source_provenance:
@@ -4454,11 +4450,11 @@ cases:
     source_page: 8
     primary_chunk_id: LAW-DUONGBO-2024::dieu_12::khoan_3::0089
     source_group: LAW-DUONGBO-2024|Điều 12|3
-    risk_note: Đã bao gồm ngoại lệ đối với 'Đô thị có yếu tố đặc thù' (khoản 4) để
-      đảm bảo không vi phạm lỗi thiếu dẫn chiếu/ngoại lệ.
+    risk_note: Câu hỏi giới hạn rõ ở đô thị thông thường; khoản 4 về đô thị có yếu
+      tố đặc thù nằm ngoài phạm vi câu hỏi và không được tính là fact bắt buộc.
   review:
     verdict: approve
-    note: ''
+    note: '2026-09-17: sửa scope mismatch; bỏ khoản 4/ngoại lệ đô thị đặc thù khỏi đáp án bắt buộc.'
 - id: synthetic_c3d6c3ea3474
   split: dev
   status: human_reviewed_pilot
@@ -5660,8 +5656,8 @@ cases:
   split: dev
   status: human_reviewed_pilot
   question_type: insufficient_context
-  question: Người điều khiển xe tham gia giao thông chở theo 02 người ở phía sau thì
-    bị xử phạt hành chính với số tiền là bao nhiêu?
+  question: Người điều khiển xe mô tô hoặc xe gắn máy tham gia giao thông chở theo
+    02 người ở phía sau thì bị xử phạt hành chính với số tiền là bao nhiêu?
   answerable: false
   domain: penalty_points
   expected_answer: Không thể trả lời chính xác mức phạt vì chưa rõ đối tượng được
@@ -5692,7 +5688,9 @@ cases:
       để tránh thông tin sai về việc bị phạt.
   review:
     verdict: approve
-    note: ''
+    note: '2026-09-18: bổ sung loại phương tiện xe mô tô/xe gắn máy vào câu hỏi để
+      phạm vi câu hỏi khớp Điều 7 và đáp án Gold; dữ kiện còn thiếu cần đánh giá
+      vẫn là đối tượng được chở có thuộc ngoại lệ hay không.'
 - id: synthetic_2fb3642e4b25
   split: dev
   status: human_reviewed_pilot

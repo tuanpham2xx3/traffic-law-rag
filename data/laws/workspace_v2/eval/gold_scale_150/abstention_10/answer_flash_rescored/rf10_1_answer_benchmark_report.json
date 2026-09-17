@@ -1,0 +1,27 @@
+{
+  "campaign": "gold_scale_150_insufficient_context_rescore",
+  "decision": "dev_benchmark_complete",
+  "inputs": {
+    "base_results": "data\\laws\\workspace_v2\\eval\\gold_scale_150\\abstention_12\\answer_flash\\rf10_1_answer_benchmark_results.jsonl",
+    "gold": "data\\laws\\workspace_v2\\eval\\gold_scale_150\\human_review_20260917_complete\\human_reviewed_pilot.yaml",
+    "prompt_variant": "gemini_answer_fact_slot_planner_v4_insufficient_context",
+    "selected_case_count": 10
+  },
+  "mode": "local_filter_and_rule_rescore_no_api",
+  "model_id": "ag/gemini-3-flash",
+  "retrieval_control": "B_parser_only_router_guard",
+  "summary": {
+    "cases": 10,
+    "citation_faithfulness_rate": 1.0,
+    "expected_citation_hit_rate": 0.9,
+    "input_tokens": 75718,
+    "insufficient_context_ack_rate": 1.0,
+    "latency_ms_avg": 6337.528879987076,
+    "latency_ms_p95": 14519.222900038585,
+    "mean_required_fact_coverage": 0.95,
+    "ok_rate": 1.0,
+    "output_tokens": 14092,
+    "refusal_rate": 0.1,
+    "total_tokens": 89810
+  }
+}

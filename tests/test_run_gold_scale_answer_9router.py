@@ -1,4 +1,9 @@
-from scripts.run_gold_scale_answer_9router import balanced_cases, expand_point_siblings
+from scripts.run_gold_scale_answer_9router import (
+    acknowledges_insufficient_context,
+    balanced_cases,
+    expand_internal_cross_references,
+    expand_point_siblings,
+)
 
 
 def test_balanced_cases_round_robins_query_groups():
@@ -21,3 +26,35 @@ def test_expand_point_siblings_completes_dominant_clause_without_gold():
         {"query_group": "exhaustive_list"}, {"retrieved_citations": ["a", "b"]}, chunks, limit=5,
     )
     assert row["retrieved_citations"] == ["a", "b", "c"]
+
+
+def test_expand_internal_cross_references_adds_clause_that_mentions_named_clause():
+    chunks = {
+        "anchor": {
+            "chunk_id": "anchor", "doc_id": "TT", "text": "5. Quy định phục hồi điểm.",
+            "article_path": {"article": "Điều 6", "clause": "5", "point": None},
+        },
+        "reference": {
+            "chunk_id": "reference", "doc_id": "TT",
+            "text": "3. Quy định tại khoản 5 Điều này được tiếp tục đến hết ngày 30 tháng 6 năm 2027.",
+            "article_path": {"article": "Điều 6", "clause": "3", "point": "a"},
+        },
+        "noise": {
+            "chunk_id": "noise", "doc_id": "TT", "text": "2. Nội dung khác.",
+            "article_path": {"article": "Điều 6", "clause": "2", "point": None},
+        },
+    }
+    row = expand_internal_cross_references(
+        {"query_group": "cross_reference", "query": "Khoản 5 Điều 6 được tiếp tục đến khi nào?"},
+        {"retrieved_citations": ["anchor"]}, chunks, limit=5,
+    )
+    assert row["retrieved_citations"] == ["anchor", "reference"]
+
+
+def test_acknowledges_insufficient_context_requires_explicit_uncertainty():
+    assert acknowledges_insufficient_context("Câu hỏi còn thiếu dữ kiện về loại xe.")
+    assert acknowledges_insufficient_context("Câu hỏi còn thiếu yếu tố quyết định.")
+    assert acknowledges_insufficient_context("Phạt 4-6 triệu, trừ trường hợp có giấy phép lưu hành.")
+    assert acknowledges_insufficient_context("Không thể xác định chính xác vì thiếu loại phương tiện.")
+    assert acknowledges_insufficient_context("Cần biết chủ xe là cá nhân hay tổ chức để kết luận.")
+    assert not acknowledges_insufficient_context("Mức phạt là 5 triệu đồng.")

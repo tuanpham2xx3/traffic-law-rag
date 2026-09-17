@@ -1,0 +1,96 @@
+schema_version: gold-scale-retrieval-view-v1
+cases:
+- id: synthetic_a05841046021
+  question: Chủ phương tiện giao phương tiện cho người làm công điều khiển thực hiện
+    hành vi vi phạm chở quá số người quy định theo khoản 2 Điều 20 Nghị định 168/2024
+    thì bị phạt bao nhiêu tiền trên mỗi người vượt quá?
+  category: insufficient_context
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_32::khoan_5::0657
+- id: synthetic_e8bb50f41abb
+  question: Mức phạt tiền đối với hành vi sử dụng phương tiện kinh doanh vận tải không
+    lắp thiết bị giám sát hành trình của xe (đối với xe có quy định phải lắp) là bao
+    nhiêu?
+  category: insufficient_context
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_26::khoan_7::diem_c::0595
+- id: synthetic_c269069f14aa
+  question: Hành vi lưu trữ hồ sơ, tài liệu, dữ liệu không đúng quy định bị xử phạt
+    như thế nào?
+  category: insufficient_context
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_40::khoan_2::diem_e::0864
+  - ND-168-2024::dieu_40::khoan_3::diem_e::0871
+- id: synthetic_0b5386afa7ab
+  question: Hành vi sử dụng xe ô tô kinh doanh vận tải để đưa đón học sinh tiểu học
+    nhưng xe không có dây đai an toàn phù hợp với lứa tuổi thì bị xử phạt bao nhiêu
+    tiền?
+  category: insufficient_context
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_26::khoan_4::diem_e::0586
+- id: synthetic_7597e95258ad
+  question: Người điều khiển xe kéo theo rơ moóc, sơ mi rơ moóc mà khối lượng toàn
+    bộ của rơ moóc, sơ mi rơ moóc vượt khối lượng cho phép kéo theo được ghi trong
+    giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe thì bị
+    phạt bao nhiêu tiền?
+  category: insufficient_context
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_21::khoan_2::diem_d::0512
+  - ND-168-2024::dieu_21::khoan_5::diem_d::0520
+  - ND-168-2024::dieu_21::khoan_6::diem_b::0522
+  - ND-168-2024::dieu_21::khoan_7::diem_b::0527
+  - ND-168-2024::dieu_21::khoan_8::diem_b::0529
+- id: synthetic_9064b70972f8
+  question: Người điều khiển xe có tổng trọng lượng của xe vượt quá tải trọng cho
+    phép của đường bộ 15% thì bị phạt tiền ở mức nào?
+  category: insufficient_context
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_34::khoan_2::0756
+- id: synthetic_984a4139c7e6
+  question: Người điều khiển xe mô tô hoặc xe gắn máy tham gia giao thông chở theo
+    02 người ở phía sau thì bị xử phạt hành chính với số tiền là bao nhiêu?
+  category: insufficient_context
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_7::khoan_2::diem_g::0167
+- id: synthetic_2fb3642e4b25
+  question: Người điều khiển xe mô tô hai bánh tham gia giao thông mà không có giấy
+    phép lái xe thì sẽ bị xử phạt hành chính bao nhiêu tiền?
+  category: insufficient_context
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_18::khoan_5::diem_a::0448
+  - ND-168-2024::dieu_18::khoan_7::diem_b::0453
+- id: synthetic_8a8473c6e5aa
+  question: Chức danh Trưởng Công an ở cơ sở địa phương (cấp xã hoặc cấp huyện) có
+    thẩm quyền tịch thu tang vật, phương tiện vi phạm hành chính có giá trị tối đa
+    là bao nhiêu?
+  category: insufficient_context
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_43::khoan_4::diem_d::0937
+  - ND-168-2024::dieu_43::khoan_3::diem_c::0932
+- id: synthetic_851a86cb8429
+  question: Chủ xe ô tô đưa phương tiện có giấy chứng nhận kiểm định an toàn kỹ thuật
+    và bảo vệ môi trường đã hết hiệu lực 02 tháng tham gia giao thông thì bị phạt
+    bao nhiêu tiền?
+  category: insufficient_context
+  expected_doc_ids:
+  - ND-168-2024
+  relevant_chunk_ids:
+  - ND-168-2024::dieu_32::khoan_11::diem_a::0688
