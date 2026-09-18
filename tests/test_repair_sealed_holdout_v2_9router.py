@@ -1,5 +1,6 @@
 import subprocess
 import sys
+import json
 from copy import deepcopy
 
 import pytest
@@ -78,3 +79,16 @@ def test_transaction_rolls_back_after_archive_failure(tmp_path, monkeypatch):
 def test_direct_cli_help():
     result = subprocess.run([sys.executable, "scripts/repair_sealed_holdout_v2_9router.py", "--help"], capture_output=True, text=True)
     assert result.returncode == 0 and "--audit-pass-1" in result.stdout
+
+
+def test_valid_but_mismatched_cache_is_quarantined_and_request_proceeds(tmp_path):
+    provenance = {"case_sha256": "case", "audit_sha256": "audit", "prompt_sha256": "prompt", "model": "m", "round": 1}
+    key = repair.canonical_hash({"kind": "repair", **provenance})
+    path = tmp_path / f"{key}.json"
+    path.write_text(json.dumps({"schema": repair.CACHE_SCHEMA, "provenance": {**provenance, "round": 99},
+                                "response": {"status": "stale"}, "response_sha256": repair.canonical_hash({"status": "stale"})}), encoding="utf-8")
+    calls = []
+    result = repair._request_cached(tmp_path, "repair", provenance, lambda **kwargs: calls.append(kwargs) or {"status": "fresh"},
+                                    prompt="p", payload={}, model="m")
+    assert result == {"status": "fresh"} and len(calls) == 1
+    assert path.exists() and list(tmp_path.glob(path.name + ".invalid*"))

@@ -22,6 +22,20 @@ class RepairResult: candidate: dict; report: dict
 def canonical_hash(value: Any) -> str:
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
+
+def _quarantine_cache(path: Path) -> None:
+    """Move any readable-but-invalid cache record out of the active namespace."""
+    target = path.with_suffix(path.suffix + ".invalid")
+    counter = 1
+    while target.exists():
+        target = path.with_suffix(path.suffix + f".invalid.{counter}")
+        counter += 1
+    try:
+        os.replace(path, target)
+    except OSError:
+        # A cache is disposable; a quarantine race must never block repair.
+        pass
+
 def _validate_candidate(payload: Mapping[str, Any]) -> list[dict]:
     if not isinstance(payload, Mapping) or not isinstance(payload.get("cases"), list): raise ValueError("candidate must contain cases")
     cases = payload["cases"]; ids = [str(c.get("id") or "") for c in cases]
@@ -97,9 +111,15 @@ def _cache_read(path: Path, provenance: Mapping[str, Any]) -> dict | None:
     if not path.is_file(): return None
     try: record=json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError):
-        path.replace(path.with_suffix(path.suffix+".invalid")); return None
-    if not isinstance(record, dict) or record.get("schema") != CACHE_SCHEMA or record.get("provenance") != provenance or not isinstance(record.get("response"), dict): return None
-    return record["response"]
+        _quarantine_cache(path); return None
+    response = record.get("response") if isinstance(record, dict) else None
+    valid = (isinstance(record, dict) and record.get("schema") == CACHE_SCHEMA
+             and record.get("provenance") == provenance and isinstance(response, dict)
+             and record.get("response_sha256") == canonical_hash(response))
+    if not valid:
+        _quarantine_cache(path)
+        return None
+    return response
 
 def _request_cached(cache_dir: Path | None, kind: str, provenance: dict, requester: Callable[..., dict], *, prompt: str, payload: dict, model: str) -> dict:
     path = cache_dir/f"{canonical_hash({'kind':kind, **provenance})}.json" if cache_dir else None
@@ -107,10 +127,13 @@ def _request_cached(cache_dir: Path | None, kind: str, provenance: dict, request
     if cached is not None: return cached
     response=requester(prompt=prompt,payload=payload,model=model)
     if not isinstance(response,dict): raise ValueError(f"{kind} response must be object")
-    if path: path.parent.mkdir(parents=True,exist_ok=True); atomic_write_json(path,{"schema":CACHE_SCHEMA,"provenance":provenance,"response":response})
+    if path:
+        path.parent.mkdir(parents=True,exist_ok=True)
+        atomic_write_json(path,{"schema":CACHE_SCHEMA,"provenance":provenance,"response":response,
+                                "response_sha256":canonical_hash(response)})
     return response
 
-def repair_candidate(payload: Mapping[str, Any], audits: Mapping[str, Mapping[str, Any]], chunks: Mapping[str, Mapping[str, Any]], *, router: Callable[..., dict], verifier: Callable[..., dict], model: str, cache_dir: Path | None=None) -> RepairResult:
+def repair_candidate(payload: Mapping[str, Any], audits: Mapping[str, Mapping[str, Any]], chunks: Mapping[str, Mapping[str, Any]], *, router: Callable[..., dict], verifier: Callable[..., dict], model: str, cache_dir: Path | None=None, round_number: int = 1) -> RepairResult:
     cases=_validate_candidate(payload); expected={str(c["id"]) for c in cases}
     if set(audits)!=expected: raise ValueError("missing or extra merged audits")
     candidate=deepcopy(payload); rows=[]; unresolved=[]
@@ -120,13 +143,13 @@ def repair_candidate(payload: Mapping[str, Any], audits: Mapping[str, Mapping[st
         evidence_ids=list(case_citation_ids(original)); missing=[x for x in evidence_ids if x not in chunks]
         if missing: raise ValueError(f"{cid}: missing evidence chunks")
         evidence={x:chunks[x] for x in evidence_ids}
-        provenance={"case_sha256":canonical_hash(original),"audit_sha256":canonical_hash(audit),"prompt_sha256":hashlib.sha256(REPAIR_PROMPT.encode()).hexdigest(),"model":model}
+        provenance={"case_sha256":canonical_hash(original),"audit_sha256":canonical_hash(audit),"prompt_sha256":hashlib.sha256(REPAIR_PROMPT.encode()).hexdigest(),"model":model,"round":round_number}
         response=_request_cached(cache_dir,"repair",provenance,router,prompt=REPAIR_PROMPT,payload={"case":original,"audit":audit,"evidence":list(evidence.values())},model=model)
         fixed=response.get("repair"); failure=None
         try:
             if not isinstance(fixed,Mapping): raise ValueError(str(response.get("status") or "unresolved"))
             validate_repair(original,fixed,evidence)
-            vp={"repaired_case_sha256":canonical_hash(fixed),"evidence_sha256":canonical_hash(evidence),"prompt_sha256":hashlib.sha256(VERIFY_PROMPT.encode()).hexdigest(),"model":model}
+            vp={"repaired_case_sha256":canonical_hash(fixed),"evidence_sha256":canonical_hash(evidence),"prompt_sha256":hashlib.sha256(VERIFY_PROMPT.encode()).hexdigest(),"model":model,"round":round_number}
             verification=_request_cached(cache_dir,"verification",vp,verifier,prompt=VERIFY_PROMPT,payload={"original_case":original,"repair":fixed,"evidence":list(evidence.values())},model=model)
             validate_verification(fixed,verification)
             updated=deepcopy(original)
@@ -172,7 +195,7 @@ def main(argv:list[str]|None=None)->int:
     if a.round<1: raise ValueError("--round must be positive")
     payload=yaml.safe_load(a.candidate.read_text(encoding="utf-8")); cases=_validate_candidate(payload); merged=json.loads(a.merged_risk.read_text(encoding="utf-8"))
     audits=validate_audit_coverage(cases,_read_jsonl(a.audit_pass_1),_read_jsonl(a.audit_pass_2),merged,model=a.model); chunks={str(x["chunk_id"]):x for x in _read_jsonl(a.chunks)}; requester=lambda **kw:router_request(retries=a.retries,**kw)
-    result=repair_candidate(payload,audits,chunks,router=requester,verifier=requester,model=a.model,cache_dir=a.cache_dir or a.out.parent/"repair-cache"); result.report["round"]=a.round
+    result=repair_candidate(payload,audits,chunks,router=requester,verifier=requester,model=a.model,cache_dir=a.cache_dir or a.out.parent/"repair-cache",round_number=a.round); result.report["round"]=a.round
     if result.report["unresolved"]: atomic_write_json(a.failure_diagnostics or a.out.parent/f"repair-round-{a.round}-failed.json",result.report); return 2
     result.report["archived"]=publish_transaction(candidate_path=a.out,candidate=result.candidate,report_path=a.out.with_suffix(".repair-report.json"),report=result.report,active_dir=a.out.parent,round_number=a.round); return 0
 if __name__=="__main__": raise SystemExit(main())
