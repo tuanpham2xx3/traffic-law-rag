@@ -99,8 +99,11 @@ def build_candidate(*, chunks: Path, observed: list[Path], out_dir: Path,
     datasets = _observed_datasets(observed)
     profile_targets = {str(cid) for profile in PROFILES for cid in profile.target_chunk_ids}
     registry = build_registry(datasets=datasets, chunks_by_id=chunks_by_id, profile_targets=profile_targets)
+    profile_groups = {source_group(chunks_by_id[cid]) for cid in registry.profile_targets if cid in chunks_by_id}
+    registry = replace(registry, source_groups=registry.source_groups | profile_groups)
     out_dir.mkdir(parents=True, exist_ok=True)
-    write_registry(out_dir / "contamination-registry.json", registry)
+    exclusions_path = out_dir / "contamination-registry.json"
+    write_registry(exclusions_path, registry)
     observed_file = observed[0]
     provisional = out_dir / "provisional.yaml"
     all_rejected: list[dict] = []
@@ -114,11 +117,7 @@ def build_candidate(*, chunks: Path, observed: list[Path], out_dir: Path,
             argv.extend(["--append-from", str(provisional)])
         for path in observed[1:]:
             argv.extend(["--exclude-sources-from", str(path)])
-        for cid in sorted(registry.citation_ids | registry.profile_targets):
-            argv.extend(["--exclude-primary-id", cid])
-        profile_groups = {source_group(chunks_by_id[cid]) for cid in registry.profile_targets if cid in chunks_by_id}
-        for group in sorted(registry.source_groups | profile_groups):
-            argv.extend(["--exclude-source-group", group])
+        argv.extend(["--exclusions-json", str(exclusions_path)])
         code = runner(argv)
         if code not in (0, 2):
             raise RuntimeError(f"generator failed with exit code {code}")

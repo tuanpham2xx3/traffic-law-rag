@@ -44,6 +44,15 @@ def write_result(out_dir, cases, *, rejected=None):
                                                           "rejected": rejected or []}), encoding="utf-8")
 
 
+def argv_exclusions(argv):
+    path = __import__("pathlib").Path(argv[argv.index("--exclusions-json") + 1])
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        "excluded_ids": payload.get("excluded_ids", []) + payload.get("citation_ids", []) + payload.get("profile_targets", []),
+        "excluded_groups": payload.get("excluded_groups", []) + payload.get("source_groups", []),
+    }
+
+
 def test_missing_required_observed_fails_before_runner(tmp_path):
     chunks, observed, _ = fixture_inputs(tmp_path)
     for paths in ([], observed[:1], observed[1:]):
@@ -66,7 +75,8 @@ def test_orchestrator_excludes_sources_and_requires_exact_quota(tmp_path):
 
     def fake_runner(argv):
         calls.append(argv)
-        assert "old" in argv and "D|1|1" in argv
+        exclusions = argv_exclusions(argv)
+        assert "old" in exclusions["excluded_ids"] and "D|1|1" in exclusions["excluded_groups"]
         write_result(tmp_path / "candidate", cases)
         return 0
 
@@ -85,7 +95,8 @@ def test_rejected_primary_and_group_excluded_on_retry(tmp_path):
         if len(calls) == 1:
             write_result(tmp_path / "candidate", cases[:-1], rejected=[{"primary_chunk_id": "rejected", "reason": "fixture"}])
             return 2
-        assert "rejected" in argv and "R|2|1" in argv
+        exclusions = argv_exclusions(argv)
+        assert "rejected" in exclusions["excluded_ids"] and "R|2|1" in exclusions["excluded_groups"]
         write_result(tmp_path / "candidate", cases)
         return 0
 
@@ -113,3 +124,33 @@ def test_malformed_sixty_rows_cannot_get_success_receipt(tmp_path, damage):
     with pytest.raises(ValueError, match="structural"):
         build_candidate(chunks=chunks, observed=observed, out_dir=tmp_path / "candidate", runner=fake_runner)
     assert not (tmp_path / "candidate" / "generation-run.json").exists()
+
+
+def test_thousands_of_exclusions_use_bounded_file_argument_and_preserve_retry_exclusions(tmp_path):
+    chunks, observed, cases = fixture_inputs(tmp_path)
+    extra = [{"chunk_id": f"blocked-{i}", "doc_id": f"B-{i}", "page_start": 1,
+              "article_path": {"article": "9", "clause": "1"}} for i in range(4000)]
+    with chunks.open("a", encoding="utf-8") as handle:
+        handle.write("".join(json.dumps(row) + "\n" for row in extra))
+    observed[0].write_text(yaml.safe_dump({"cases": [
+        {"id": f"gold-{i}", "question": f"seen {i}", "expected_citations": [f"blocked-{i}"]}
+        for i in range(4000)
+    ]}), encoding="utf-8")
+    calls = []
+
+    def fake_runner(argv):
+        calls.append(argv)
+        assert len(" ".join(argv)) < 2000
+        assert "--exclusions-json" in argv
+        exclusions = argv_exclusions(argv)
+        assert "blocked-3999" in exclusions["excluded_ids"]
+        if len(calls) == 1:
+            write_result(tmp_path / "candidate", cases[:-1], rejected=[{"primary_chunk_id": "rejected", "reason": "fixture"}])
+            return 2
+        assert "rejected" in exclusions["excluded_ids"]
+        assert "R|2|1" in exclusions["excluded_groups"]
+        write_result(tmp_path / "candidate", cases)
+        return 0
+
+    build_candidate(chunks=chunks, observed=observed, out_dir=tmp_path / "candidate", runner=fake_runner)
+    assert len(calls) == 2

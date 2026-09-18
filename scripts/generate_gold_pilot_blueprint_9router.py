@@ -64,6 +64,25 @@ def source_group(row: dict) -> str:
     return "|".join((str(row.get("doc_id") or ""), str(path.get("article") or ""), str(path.get("clause") or "")))
 
 
+def load_exclusions(path: Path | None, primary_ids: list[str], source_groups: list[str]) -> tuple[set[str], set[str]]:
+    """Merge bounded file-backed exclusions with legacy repeatable CLI flags."""
+    excluded_ids = {str(value) for value in primary_ids}
+    excluded_groups = {str(value) for value in source_groups}
+    if path is not None:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict):
+            raise ValueError("exclusions JSON must be an object")
+        for key in ("excluded_ids", "excluded_groups", "citation_ids", "profile_targets", "source_groups"):
+            if key in payload and not isinstance(payload[key], list):
+                raise ValueError(f"exclusions JSON {key} must be a list")
+        excluded_ids.update(str(value) for value in payload.get("excluded_ids", []))
+        excluded_ids.update(str(value) for value in payload.get("citation_ids", []))
+        excluded_ids.update(str(value) for value in payload.get("profile_targets", []))
+        excluded_groups.update(str(value) for value in payload.get("excluded_groups", []))
+        excluded_groups.update(str(value) for value in payload.get("source_groups", []))
+    return excluded_ids, excluded_groups
+
+
 def build_case_record(*, model_row: dict, category: str, primary: dict, split: str) -> dict:
     citations = list(dict.fromkeys(map(str, model_row["citation_chunk_ids"])))
     pid = str(primary["chunk_id"])
@@ -204,6 +223,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--exclude-sources-from", type=Path, action="append", default=[])
     parser.add_argument("--exclude-primary-id", action="append", default=[])
     parser.add_argument("--exclude-source-group", action="append", default=[])
+    parser.add_argument("--exclusions-json", type=Path)
     parser.add_argument("--exclude-case-id", action="append", default=[])
     parser.add_argument("--exclude-doc-id", action="append", default=[])
     args = parser.parse_args(argv)
@@ -229,10 +249,11 @@ def main(argv: list[str] | None = None) -> int:
     }
     excluded_ids.update(str((case.get("source_provenance") or {}).get("primary_chunk_id"))
                         for case in accepted if (case.get("source_provenance") or {}).get("primary_chunk_id"))
-    excluded_ids.update(str(value) for value in args.exclude_primary_id)
+    file_ids, file_groups = load_exclusions(args.exclusions_json, args.exclude_primary_id, args.exclude_source_group)
+    excluded_ids.update(file_ids)
     chunks_by_id = {str(row["chunk_id"]): row for row in chunks}
     excluded_groups = {source_group(chunks_by_id[chunk_id]) for chunk_id in excluded_ids if chunk_id in chunks_by_id}
-    excluded_groups.update(args.exclude_source_group)
+    excluded_groups.update(file_groups)
     for source_path in args.exclude_sources_from:
         source_cases = (yaml.safe_load(source_path.read_text(encoding="utf-8")) or {}).get("cases") or []
         excluded_ids.update(str(chunk_id) for case in source_cases for chunk_id in case.get("expected_citations") or [])

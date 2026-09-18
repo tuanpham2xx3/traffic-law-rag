@@ -1,4 +1,4 @@
-from scripts.generate_gold_pilot_blueprint_9router import BLUEPRINT, build_case_record, source_group, too_similar, validate_case
+from scripts.generate_gold_pilot_blueprint_9router import BLUEPRINT, build_case_record, load_exclusions, select_sources, source_group, too_similar, validate_case
 
 
 def test_generated_insufficient_case_preserves_review_fields():
@@ -73,6 +73,21 @@ def test_insufficient_requires_multiple_supported_scenarios():
 def test_near_duplicate_questions_are_rejected():
     seen = {"nguoi lai xe o to vuot den do bi phat bao nhieu"}
     assert too_similar("Người lái xe ô tô vượt đèn đỏ bị phạt bao nhiêu?", seen)
+
+
+def test_file_exclusions_merge_with_individual_flags_and_filter_sources(tmp_path):
+    path = tmp_path / "exclusions.json"
+    path.write_text('{"excluded_ids":["file-id"],"excluded_groups":["D|1|1"]}', encoding="utf-8")
+    ids, groups = load_exclusions(path, ["flag-id"], ["E|2|1"])
+    assert ids == {"file-id", "flag-id"}
+    assert groups == {"D|1|1", "E|2|1"}
+    chunks = [
+        {"chunk_id": "file-id", "doc_id": "A", "page_start": 1, "text": "x" * 300, "article_path": {"article": "1"}},
+        {"chunk_id": "group-id", "doc_id": "D", "page_start": 1, "text": "x" * 300, "article_path": {"article": "1", "clause": "1"}},
+        {"chunk_id": "fresh", "doc_id": "F", "page_start": 1, "text": "x" * 300, "article_path": {"article": "3"}},
+    ]
+    selected = select_sources(chunks, seed=1, quotas={"direct": 1}, excluded_ids=ids, excluded_groups=groups)
+    assert selected["direct"][0]["chunk_id"] == "fresh"
 
 
 def test_source_group_is_article_clause_level():
