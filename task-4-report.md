@@ -23,3 +23,11 @@ Remaining integration concern: Task 5 must consume content-valid decisions and i
 - Added bounded retries (`--retries`, default 2) for empty/invalid wire data, HTTP/URL errors, and transient I/O failures. A retry never carries either audit pass's verdict into the next request.
 - Each validated row is atomically checkpointed to its pass-specific JSONL. Resume accepts a row only when `case_sha256`, `prompt_sha256`, `model_id`, and `audit_pass` all match; malformed, duplicate, or stale rows are discarded and the normalized file contains exactly one current row per completed case.
 - RED: SSE raised `JSONDecodeError`; retry and checkpoint arguments were absent. GREEN: 8 audit tests and 55 focused/adjacent tests passed. Fixtures cover SSE, empty-then-success retry, exact resume, stale duplicate replacement, and exact-one-row output. No live API calls.
+
+## Fix round 3
+
+- A checkpoint case with multiple current, individually valid rows is now untrusted and re-requested; no first-row verdict is silently selected. Successfully decoded non-object JSON rows are discarded without aborting recovery.
+- The Task 8 CLI fails before any request unless the candidate contains exactly 60 unique IDs, and checks again before merge that each pass has exactly 60 distinct rows covering those IDs.
+- Retries are bounded to 0–5 in both the Python API and CLI. Only transient HTTP statuses (408, 409, 425, 429, and 5xx), URL/I/O/timeouts, and empty or invalid response wire are retried; permanent 4xx errors propagate immediately.
+- Checkpoint writes use a unique same-directory temporary file, flush and `fsync` it before `os.replace`, then best-effort `fsync` the containing directory where supported.
+- RED: tests reproduced trusted conflicting duplicates, non-object checkpoint crashes, zero-attempt negative retries, permanent 401 retries, 59-case CLI acceptance, and missing `fsync`. GREEN coverage includes all of those boundaries plus transient 429 and final per-pass cardinality. No live API calls.
