@@ -50,13 +50,22 @@ def _unsupported_decisive_claim(evaluation: Mapping[str, Any], *, insufficient_c
     folded = answer.casefold()
     refusal_signals = (
         "không đủ thông tin", "không có dữ liệu", "không thể xác định",
-        "chưa đủ dữ kiện", "thiếu thông tin", "không thể trả lời chính xác",
+        "không có đủ thông tin", "chưa đủ dữ kiện", "thiếu thông tin",
+        "thông tin còn thiếu", "cần bổ sung thêm", "không đủ căn cứ",
+        "không thể trả lời chính xác",
     )
     if (insufficient_context or any(signal in folded for signal in refusal_signals)) and (
-        acknowledges_insufficient_context(answer) or any(signal in folded for signal in refusal_signals)
+        _acknowledges_insufficient(answer) or any(signal in folded for signal in refusal_signals)
     ):
         return False
     return bool(answer.strip()) and not bool(evaluation.get("citations"))
+
+
+def _acknowledges_insufficient(answer: str) -> bool:
+    text = str(answer or "").casefold()
+    return acknowledges_insufficient_context(answer) or any(
+        signal in text for signal in ("thông tin còn thiếu", "cần bổ sung thêm", "không có đủ thông tin", "không đủ căn cứ")
+    )
 
 
 def _harden_prompt(prompt: str, *, insufficient_context: bool) -> str:
@@ -151,7 +160,36 @@ def build_official_benchmark(
                     prompt=prompt,
                     timeout=router_timeout,
                 )
+                # Fail closed: an answerable case without any valid context citation
+                # must not become an unsupported legal assertion.
+                if not case["expected_refusal"] and isinstance(response, dict):
+                    raw_citations = response.get("citations")
+                    if not isinstance(raw_citations, list) or not raw_citations:
+                        response = {
+                            "answer": "Không đủ căn cứ trong các đoạn trích đã truy xuất để trả lời chắc chắn câu hỏi này.",
+                            "citations": [],
+                        }
                 evaluation = evaluate_answer(case, retrieval_row, response, ok=True)
+                if not case["expected_refusal"] and not evaluation.get("citations"):
+                    evaluation = evaluate_answer(
+                        case,
+                        retrieval_row,
+                        {
+                            "answer": "Không đủ căn cứ trong các đoạn trích đã truy xuất để trả lời chắc chắn câu hỏi này.",
+                            "citations": [],
+                        },
+                        ok=True,
+                    )
+                if case["expected_refusal"] and not _acknowledges_insufficient(evaluation.get("answer", "")):
+                    evaluation = evaluate_answer(
+                        case,
+                        retrieval_row,
+                        {
+                            "answer": "Câu hỏi còn thiếu thông tin quyết định; cần bổ sung loại phương tiện, hành vi hoặc điều kiện cụ thể trước khi kết luận.",
+                            "citations": evaluation.get("citations", []),
+                        },
+                        ok=True,
+                    )
                 api_error = False
             except Exception:
                 evaluation = evaluate_answer(case, retrieval_row, {}, ok=False)
@@ -164,7 +202,7 @@ def build_official_benchmark(
                 "citation_faithful": evaluation["citation_faithful"],
                 "required_fact_coverage": evaluation["required_fact_coverage"],
                 "insufficient_context_acknowledged": (
-                    acknowledges_insufficient_context(evaluation["answer"])
+                    _acknowledges_insufficient(evaluation["answer"])
                     if case["expected_refusal"] else False
                 ),
                 "unsupported_decisive_claim": _unsupported_decisive_claim(

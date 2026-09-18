@@ -27,6 +27,11 @@ def test_refusal_without_citation_is_not_unsupported_claim() -> None:
     ) is False
 
 
+def test_hardened_prompt_contains_citation_guard() -> None:
+    prompt = official_adapter._harden_prompt('{"rules": []}', insufficient_context=False)
+    assert "MUST have at least one exact citation" in prompt
+
+
 def test_adapter_emits_one_bound_row_per_case(tmp_path: Path, monkeypatch) -> None:
     corpus = tmp_path / "chunks.jsonl"
     chunk = {"chunk_id": "DOC::1", "doc_id": "DOC", "text": "fact", "enriched_text": "fact"}

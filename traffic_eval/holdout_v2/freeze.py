@@ -197,6 +197,7 @@ def freeze_holdout(*, cases, validation, output_dir, inputs, protocol=None):
             "e5_candidate": "traffic_eval/retrieval/embedding_vector_ablation.py",
             "router_answer": "scripts/run_gold_scale_answer_9router.py",
             "official_run": "traffic_eval/holdout_v2/official_run.py",
+            "official_adapter": "traffic_eval/holdout_v2/official_adapter.py",
             "official_cli": "scripts/run_sealed_holdout_v2.py",
         }.items()}
         root.mkdir(parents=True, exist_ok=True)
@@ -282,6 +283,7 @@ def verify_frozen_bundle(output_dir, *, expected_manifest_sha256: str | None = N
             "e5_candidate": "traffic_eval/retrieval/embedding_vector_ablation.py",
             "router_answer": "scripts/run_gold_scale_answer_9router.py",
             "official_run": "traffic_eval/holdout_v2/official_run.py",
+            "official_adapter": "traffic_eval/holdout_v2/official_adapter.py",
             "official_cli": "scripts/run_sealed_holdout_v2.py",
         }
         if set(manifest["script_hashes"]) != set(scripts):
