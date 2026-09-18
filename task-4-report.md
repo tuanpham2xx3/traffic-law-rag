@@ -31,3 +31,9 @@ Remaining integration concern: Task 5 must consume content-valid decisions and i
 - Retries are bounded to 0–5 in both the Python API and CLI. Only transient HTTP statuses (408, 409, 425, 429, and 5xx), URL/I/O/timeouts, and empty or invalid response wire are retried; permanent 4xx errors propagate immediately.
 - Checkpoint writes use a unique same-directory temporary file, flush and `fsync` it before `os.replace`, then best-effort `fsync` the containing directory where supported.
 - RED: tests reproduced trusted conflicting duplicates, non-object checkpoint crashes, zero-attempt negative retries, permanent 401 retries, 59-case CLI acceptance, and missing `fsync`. GREEN coverage includes all of those boundaries plus transient 429 and final per-pass cardinality. No live API calls.
+
+## Fix round 4
+
+- Human sampling is now sized from the complete candidate (`ceil(total * 20%)`), then drawn deterministically from the both-pass pool. For 60 total cases and 41 both-pass cases, this produces 12 sampled both-pass IDs plus every flagged/disagreement ID.
+- The builder fails closed when the both-pass pool is smaller than the total-based sample requirement. Queue output remains sorted, deterministic for a seed, and duplicate-free.
+- RED: the live-shaped 60/41 fixture sampled only 9 cases and the undersized-pool fixture did not fail. GREEN: both boundaries and the offline review CLI fixture pass. No API calls or candidate edits.

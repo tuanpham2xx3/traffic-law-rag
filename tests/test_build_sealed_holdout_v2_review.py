@@ -11,7 +11,38 @@ def test_queue_unions_flagged_and_deterministic_sample():
     merged = {str(i): {"needs_human_review": i == 2, "pass_1_verdict": "pass", "pass_2_verdict": "risk" if i == 2 else "pass"} for i in range(20)}
     queue = build_review_queue(merged)
     assert "2" in queue and len(queue) >= 4
+    assert len(queue) == len(set(queue))
     assert queue == build_review_queue(dict(reversed(list(merged.items()))))
+
+
+def test_queue_samples_twelve_of_forty_one_both_pass_for_sixty_total():
+    merged = {
+        f"c{i}": {
+            "needs_human_review": i >= 41,
+            "pass_1_verdict": "pass",
+            "pass_2_verdict": "risk" if i >= 41 else "pass",
+        }
+        for i in range(60)
+    }
+    queue = set(build_review_queue(merged))
+    flagged = {f"c{i}" for i in range(41, 60)}
+    sample = queue - flagged
+    assert flagged <= queue
+    assert len(sample) == 12
+    assert sample <= {f"c{i}" for i in range(41)}
+
+
+def test_queue_fails_when_both_pass_pool_cannot_supply_total_based_sample():
+    merged = {
+        f"c{i}": {
+            "needs_human_review": i >= 11,
+            "pass_1_verdict": "pass",
+            "pass_2_verdict": "risk" if i >= 11 else "pass",
+        }
+        for i in range(60)
+    }
+    with pytest.raises(ValueError, match="both-pass pool"):
+        build_review_queue(merged)
 
 
 def test_html_has_evidence_and_decision_export():
@@ -71,7 +102,7 @@ def test_planned_cli_writes_realistic_offline_review(tmp_path, monkeypatch):
     paths = []
     for number in (1, 2):
         path = tmp_path / f"audit-pass-{number}.jsonl"
-        path.write_text(json.dumps({"case_id": "x", "audit_pass": number, "verdict": "risk", "reasons": ["check"]}) + "\n", encoding="utf-8")
+        path.write_text(json.dumps({"case_id": "x", "audit_pass": number, "verdict": "pass", "reasons": []}) + "\n", encoding="utf-8")
         paths.append(path)
     out = tmp_path / "review.html"
     monkeypatch.setattr(sys, "argv", ["review", "--candidate", str(candidate), "--audit-1", str(paths[0]), "--audit-2", str(paths[1]), "--chunks", str(chunks), "--pdf-dir", str(pdf_dir), "--out", str(out), "--seed", "20260918"])

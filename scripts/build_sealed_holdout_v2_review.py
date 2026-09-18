@@ -5,12 +5,13 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import math
+import random
 import re
 from pathlib import Path
 
 import yaml
 
-from traffic_eval.holdout_v2.validation import required_human_sample_ids
 from scripts.audit_sealed_holdout_v2_9router import case_citation_ids, merge_audits, _unique_case_ids
 
 
@@ -54,7 +55,13 @@ def build_review_queue(merged: dict, *, seed: int = 20260918) -> tuple[str, ...]
         raise ValueError("invalid merged audit schema")
     all_pass = [case_id for case_id, row in merged.items() if not row.get("needs_human_review")]
     flagged = {case_id for case_id, row in merged.items() if row.get("needs_human_review")}
-    return tuple(sorted(flagged | set(required_human_sample_ids(all_pass, seed=seed))))
+    sample_count = math.ceil(len(merged) * 0.20)
+    if len(all_pass) < sample_count:
+        raise ValueError(
+            f"both-pass pool has {len(all_pass)} cases; {sample_count} required for human sample"
+        )
+    sample = random.Random(seed).sample(sorted(all_pass), sample_count)
+    return tuple(sorted(flagged | set(sample)))
 
 
 def validate_decisions(decisions: list[dict], queue: list[str] | tuple[str, ...]) -> list[str]:
