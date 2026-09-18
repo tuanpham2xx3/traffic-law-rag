@@ -23,6 +23,12 @@ def canonical_hash(value: Any) -> str:
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+def audit_case_hash(case: Mapping[str, Any]) -> str:
+    """Hash format emitted by audit_sealed_holdout_v2_9router._case_sha256."""
+    encoded = json.dumps(case, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
 def _quarantine_cache(path: Path) -> None:
     """Move any readable-but-invalid cache record out of the active namespace."""
     target = path.with_suffix(path.suffix + ".invalid")
@@ -57,7 +63,7 @@ def validate_audit_coverage(cases: Sequence[Mapping[str, Any]], pass_1: Sequence
             cid = str(row.get("case_id") or "")
             if cid in result or cid not in expected: raise ValueError(f"audit pass {number} duplicate/stale ID")
             if (row.get("audit_pass") != number or row.get("model_id") != model or row.get("prompt_sha256") != prompt_hash
-                    or row.get("case_sha256") != canonical_hash(by_case[cid]) or row.get("verdict") not in {"pass","risk","fail"}
+                    or row.get("case_sha256") != audit_case_hash(by_case[cid]) or row.get("verdict") not in {"pass","risk","fail"}
                     or not isinstance(row.get("reasons"), list) or any(not isinstance(x, str) for x in row["reasons"])):
                 raise ValueError(f"audit pass {number} provenance/schema mismatch: {cid}")
             result[cid] = row

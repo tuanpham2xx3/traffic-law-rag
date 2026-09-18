@@ -28,7 +28,7 @@ def audits(payload, verdict="pass"):
     for number in (1, 2):
         prompt_hash = repair.hashlib.sha256(PROMPTS[number].encode()).hexdigest()
         rows.append([{"case_id": c["id"], "audit_pass": number, "model_id": "m", "prompt_sha256": prompt_hash,
-                      "case_sha256": repair.canonical_hash(c), "verdict": verdict, "reasons": []} for c in payload["cases"]])
+                      "case_sha256": repair.audit_case_hash(c), "verdict": verdict, "reasons": []} for c in payload["cases"]])
     merged = {c["id"]: {"case_id": c["id"], "pass_1_verdict": verdict, "pass_2_verdict": verdict,
                          "pass_1_reasons": [], "pass_2_reasons": []} for c in payload["cases"]}
     return rows[0], rows[1], merged
@@ -92,3 +92,14 @@ def test_valid_but_mismatched_cache_is_quarantined_and_request_proceeds(tmp_path
                                     prompt="p", payload={}, model="m")
     assert result == {"status": "fresh"} and len(calls) == 1
     assert path.exists() and list(tmp_path.glob(path.name + ".invalid*"))
+
+
+def test_real_audit_writer_case_hash_is_accepted():
+    import json
+    from pathlib import Path
+    import yaml
+    root = Path("data/laws/workspace_v2/eval/sealed_holdout_v2/candidate")
+    payload = yaml.safe_load((root / "provisional.yaml").read_text(encoding="utf-8"))
+    cases = {str(case["id"]): case for case in payload["cases"]}
+    row = json.loads((root / "audit-pass-1.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    assert row["case_sha256"] == repair.audit_case_hash(cases[row["case_id"]])
