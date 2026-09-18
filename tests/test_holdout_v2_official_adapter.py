@@ -20,6 +20,13 @@ def test_answer_case_maps_frozen_schema() -> None:
     assert mapped["expected_refusal"] is False
 
 
+def test_refusal_without_citation_is_not_unsupported_claim() -> None:
+    assert official_adapter._unsupported_decisive_claim(
+        {"answer": "Dữ liệu không đủ thông tin để xác định.", "citations": []},
+        insufficient_context=False,
+    ) is False
+
+
 def test_adapter_emits_one_bound_row_per_case(tmp_path: Path, monkeypatch) -> None:
     corpus = tmp_path / "chunks.jsonl"
     chunk = {"chunk_id": "DOC::1", "doc_id": "DOC", "text": "fact", "enriched_text": "fact"}

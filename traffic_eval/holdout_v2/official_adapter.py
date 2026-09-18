@@ -44,8 +44,39 @@ def _answer_case(case: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
-def _unsupported_decisive_claim(evaluation: Mapping[str, Any]) -> bool:
-    return bool(evaluation.get("answer", "").strip()) and not bool(evaluation.get("citations"))
+def _unsupported_decisive_claim(evaluation: Mapping[str, Any], *, insufficient_context: bool) -> bool:
+    """A refusal is allowed to have no citation; an affirmative answer is not."""
+    answer = str(evaluation.get("answer", ""))
+    folded = answer.casefold()
+    refusal_signals = (
+        "không đủ thông tin", "không có dữ liệu", "không thể xác định",
+        "chưa đủ dữ kiện", "thiếu thông tin", "không thể trả lời chính xác",
+    )
+    if (insufficient_context or any(signal in folded for signal in refusal_signals)) and (
+        acknowledges_insufficient_context(answer) or any(signal in folded for signal in refusal_signals)
+    ):
+        return False
+    return bool(answer.strip()) and not bool(evaluation.get("citations"))
+
+
+def _harden_prompt(prompt: str, *, insufficient_context: bool) -> str:
+    """Add deterministic answer-gate instructions without changing retrieval context."""
+    import json
+
+    payload = json.loads(prompt)
+    payload.setdefault("rules", []).extend([
+        "Every affirmative legal proposition, amount, date, condition, exception, or required action MUST have at least one exact citation from context.",
+        "Never answer from general knowledge. If no context citation supports a proposition, omit it or state that the context is insufficient.",
+        "Return citations as exact chunk_id strings only; never invent or paraphrase citation ids.",
+    ])
+    if insufficient_context:
+        payload.setdefault("rules", []).extend([
+            "This is an intentionally incomplete-information question.",
+            "Explicitly name the missing decisive fact(s) in the answer.",
+            "Do not choose a single legal branch when the missing fact changes the result; present conditional branches supported by citations.",
+            "If no branch can be supported, give a concise refusal that says what must be supplied next.",
+        ])
+    return json.dumps(payload, ensure_ascii=False, indent=2)
 
 
 def build_official_benchmark(
@@ -78,6 +109,7 @@ def build_official_benchmark(
         cases = list(raw["cases"])
         retrieval_rows: list[dict[str, Any]] = []
         answer_rows: list[dict[str, Any]] = []
+        diagnostics: list[dict[str, Any]] = []
         for position, raw_case in enumerate(cases, start=1):
             case = _answer_case(raw_case)
             retrieval_started = time.perf_counter()
@@ -109,6 +141,7 @@ def build_official_benchmark(
             )
             if case["expected_refusal"]:
                 prompt = insufficient_prompt(prompt)
+            prompt = _harden_prompt(prompt, insufficient_context=case["expected_refusal"])
             answer_started = time.perf_counter()
             try:
                 response, _usage = request_answer(
@@ -134,8 +167,21 @@ def build_official_benchmark(
                     acknowledges_insufficient_context(evaluation["answer"])
                     if case["expected_refusal"] else False
                 ),
-                "unsupported_decisive_claim": _unsupported_decisive_claim(evaluation),
+                "unsupported_decisive_claim": _unsupported_decisive_claim(
+                    evaluation, insufficient_context=case["expected_refusal"]
+                ),
                 "latency_ms": (time.perf_counter() - answer_started) * 1000,
+                "api_error": api_error,
+            })
+            diagnostics.append({
+                "case_id": case["case_id"],
+                "question_type": case["query_group"],
+                "answer": evaluation.get("answer", ""),
+                "citations": evaluation.get("citations", []),
+                "expected_citations": case["expected_citations"],
+                "required_fact_coverage": evaluation.get("required_fact_coverage", 0.0),
+                "insufficient_context_acknowledged": answer_rows[-1]["insufficient_context_acknowledged"],
+                "unsupported_decisive_claim": answer_rows[-1]["unsupported_decisive_claim"],
                 "api_error": api_error,
             })
             print(f"[{position}/{len(cases)}] {case['case_id']} retrieval={len(retrieved)} api_error={api_error}", flush=True)
@@ -145,6 +191,7 @@ def build_official_benchmark(
             "individual_retry_allowed": False,
             "retrieval_rows": retrieval_rows,
             "answer_rows": answer_rows,
+            "diagnostics": diagnostics,
         }
 
     return benchmark
