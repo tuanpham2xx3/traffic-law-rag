@@ -18,6 +18,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts.audit_gold_v2_9router import active_router_key
 from scripts.generate_gold_provisional_9router import call_router, normalize_text
+from traffic_eval.holdout_v2.registry import load_registry_exclusions
 
 
 BLUEPRINT = {
@@ -69,17 +70,9 @@ def load_exclusions(path: Path | None, primary_ids: list[str], source_groups: li
     excluded_ids = {str(value) for value in primary_ids}
     excluded_groups = {str(value) for value in source_groups}
     if path is not None:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(payload, dict):
-            raise ValueError("exclusions JSON must be an object")
-        for key in ("excluded_ids", "excluded_groups", "citation_ids", "profile_targets", "source_groups"):
-            if key in payload and not isinstance(payload[key], list):
-                raise ValueError(f"exclusions JSON {key} must be a list")
-        excluded_ids.update(str(value) for value in payload.get("excluded_ids", []))
-        excluded_ids.update(str(value) for value in payload.get("citation_ids", []))
-        excluded_ids.update(str(value) for value in payload.get("profile_targets", []))
-        excluded_groups.update(str(value) for value in payload.get("excluded_groups", []))
-        excluded_groups.update(str(value) for value in payload.get("source_groups", []))
+        file_ids, file_groups = load_registry_exclusions(path)
+        excluded_ids.update(file_ids)
+        excluded_groups.update(file_groups)
     return excluded_ids, excluded_groups
 
 

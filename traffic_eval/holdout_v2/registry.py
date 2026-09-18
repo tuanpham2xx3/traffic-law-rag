@@ -11,6 +11,15 @@ from typing import Any
 from traffic_eval.gold_v2.core import normalize_text
 
 
+REGISTRY_SCHEMA_VERSION = "holdout-v2-contamination-registry-v1"
+REGISTRY_LIST_FIELDS = (
+    "normalized_questions",
+    "citation_ids",
+    "source_groups",
+    "profile_targets",
+    "observed_case_ids",
+)
+
 @dataclass(frozen=True)
 class ContaminationRegistry:
     normalized_questions: frozenset[str]
@@ -177,6 +186,7 @@ def case_overlap_reasons(
 def write_registry(path: Path, registry: ContaminationRegistry) -> None:
     """Write a stable UTF-8 JSON representation suitable for hashing."""
     payload = {
+        "schema_version": REGISTRY_SCHEMA_VERSION,
         "normalized_questions": sorted(registry.normalized_questions),
         "citation_ids": sorted(registry.citation_ids),
         "source_groups": sorted(registry.source_groups),
@@ -189,3 +199,21 @@ def write_registry(path: Path, registry: ContaminationRegistry) -> None:
         encoding="utf-8",
         newline="\n",
     )
+
+
+def load_registry_exclusions(path: Path) -> tuple[set[str], set[str]]:
+    """Read a complete versioned registry and return its exclusion boundary."""
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, Mapping):
+        raise ValueError("exclusions JSON must be an object")
+    if payload.get("schema_version") != REGISTRY_SCHEMA_VERSION:
+        raise ValueError(f"exclusions JSON has incompatible schema_version: {payload.get('schema_version')!r}")
+    missing = [field for field in REGISTRY_LIST_FIELDS if field not in payload]
+    if missing:
+        raise ValueError(f"exclusions JSON missing required fields: {missing}")
+    invalid = [field for field in REGISTRY_LIST_FIELDS if not isinstance(payload[field], list)]
+    if invalid:
+        raise ValueError(f"exclusions JSON fields must be lists: {invalid}")
+    excluded_ids = {str(value) for field in ("citation_ids", "profile_targets") for value in payload[field]}
+    excluded_groups = {str(value) for value in payload["source_groups"]}
+    return excluded_ids, excluded_groups

@@ -3,6 +3,7 @@ import json
 from traffic_eval.holdout_v2.registry import (
     build_registry,
     case_overlap_reasons,
+    load_registry_exclusions,
     source_group,
     token_jaccard,
     write_registry,
@@ -161,6 +162,21 @@ def test_registry_json_is_deterministic_for_reordered_inputs(tmp_path):
         "normalized_questions",
         "observed_case_ids",
         "profile_targets",
+        "schema_version",
         "source_groups",
     ]
+    assert payload["schema_version"] == "holdout-v2-contamination-registry-v1"
     assert first_path.read_text(encoding="utf-8").endswith("\n")
+
+
+def test_written_registry_loads_as_generator_exclusions(tmp_path):
+    registry = build_registry(
+        datasets=[{"cases": [_case("old", "Old question", expected_citations=["citation"])]}],
+        chunks_by_id={"citation": _chunk("citation")},
+        profile_targets={"profile"},
+    )
+    path = tmp_path / "registry.json"
+    write_registry(path, registry)
+    ids, groups = load_registry_exclusions(path)
+    assert ids == {"citation", "profile"}
+    assert groups == {source_group(_chunk("citation"))}

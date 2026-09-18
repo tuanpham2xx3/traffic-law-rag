@@ -1,3 +1,8 @@
+import json
+
+import pytest
+
+import scripts.generate_gold_pilot_blueprint_9router as generator
 from scripts.generate_gold_pilot_blueprint_9router import BLUEPRINT, build_case_record, load_exclusions, select_sources, source_group, too_similar, validate_case
 
 
@@ -77,7 +82,9 @@ def test_near_duplicate_questions_are_rejected():
 
 def test_file_exclusions_merge_with_individual_flags_and_filter_sources(tmp_path):
     path = tmp_path / "exclusions.json"
-    path.write_text('{"excluded_ids":["file-id"],"excluded_groups":["D|1|1"]}', encoding="utf-8")
+    path.write_text(json.dumps({"schema_version": "holdout-v2-contamination-registry-v1",
+        "normalized_questions": [], "citation_ids": ["file-id"], "source_groups": ["D|1|1"],
+        "profile_targets": [], "observed_case_ids": []}), encoding="utf-8")
     ids, groups = load_exclusions(path, ["flag-id"], ["E|2|1"])
     assert ids == {"file-id", "flag-id"}
     assert groups == {"D|1|1", "E|2|1"}
@@ -88,6 +95,37 @@ def test_file_exclusions_merge_with_individual_flags_and_filter_sources(tmp_path
     ]
     selected = select_sources(chunks, seed=1, quotas={"direct": 1}, excluded_ids=ids, excluded_groups=groups)
     assert selected["direct"][0]["chunk_id"] == "fresh"
+
+
+@pytest.mark.parametrize("payload", [
+    {},
+    {"schema_version": "holdout-v2-contamination-registry-v1"},
+    {"schema_version": "holdout-v2-contamination-registry-v1", "normalized_questions": [],
+     "citation_ids": [], "source_groups": [], "profile_targets": []},
+    {"schema_version": "holdout-v2-contamination-registry-v1", "normalized_questions": [],
+     "citation_ids": {}, "source_groups": [], "profile_targets": [], "observed_case_ids": []},
+    {"schema_version": "holdout-v2-contamination-registry-v999", "normalized_questions": [],
+     "citation_ids": [], "source_groups": [], "profile_targets": [], "observed_case_ids": []},
+])
+def test_invalid_exclusions_schema_fails_before_router_lookup(tmp_path, monkeypatch, payload):
+    exclusions = tmp_path / "exclusions.json"
+    exclusions.write_text(json.dumps(payload), encoding="utf-8")
+    chunks = tmp_path / "chunks.jsonl"
+    chunks.write_text("", encoding="utf-8")
+    gold = tmp_path / "gold.yaml"
+    gold.write_text("cases: []\n", encoding="utf-8")
+    monkeypatch.setattr(generator, "active_router_key", lambda *_: pytest.fail("Router key lookup occurred"))
+    with pytest.raises(ValueError, match="exclusions JSON"):
+        generator.main(["--chunks", str(chunks), "--existing-gold", str(gold),
+                        "--out", str(tmp_path / "out.yaml"), "--exclusions-json", str(exclusions)])
+
+
+def test_complete_empty_exclusions_schema_is_valid(tmp_path):
+    path = tmp_path / "exclusions.json"
+    path.write_text(json.dumps({"schema_version": "holdout-v2-contamination-registry-v1",
+        "normalized_questions": [], "citation_ids": [], "source_groups": [],
+        "profile_targets": [], "observed_case_ids": []}), encoding="utf-8")
+    assert load_exclusions(path, [], []) == (set(), set())
 
 
 def test_source_group_is_article_clause_level():

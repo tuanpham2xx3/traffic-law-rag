@@ -19,3 +19,7 @@ RED: four targeted tests failed for the four review findings; additional tests e
 ## Round 2 Windows argv fix
 
 Live integration exposed `WinError 206` before the Router boundary because the builder expanded every contamination ID and source group into repeatable subprocess arguments. A RED regression with 4,000 observed exclusions reproduced the unbounded command contract. The builder now passes the existing `contamination-registry.json` through one `--exclusions-json` path; the generator merges that file with the existing `--exclude-primary-id` and `--exclude-source-group` flags, preserving backward compatibility and filtering semantics. The registry is rewritten after each attempt that adds rejected primary IDs and resolved source groups, so retry exclusions remain effective. Tests use a fake runner and make no Router calls.
+
+## Round 3 exclusions schema hardening
+
+The contamination registry now declares `schema_version: holdout-v2-contamination-registry-v1`. Its shared reader fails closed unless the version matches and all five registry collection fields are present as lists. RED tests showed that empty, partial, wrong-type, and unknown-version payloads previously passed the file boundary; GREEN tests prove each is rejected before Router key lookup, a complete schema with intentionally empty lists remains valid, and a registry emitted by `write_registry` loads with its citation/profile/source-group exclusions intact.
