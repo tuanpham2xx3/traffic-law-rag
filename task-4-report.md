@@ -16,3 +16,10 @@ Remaining integration concern: Task 5 must consume content-valid decisions and i
 - Review CLI accepts the exact Task 8 `--audit-1`, `--audit-2`, `--out`, and `--seed` invocation. It checks candidate IDs, exact audit pass coverage, duplicate/stale rows, verdict/reason schema, and citation/PDF existence.
 - Decision validation checks form content only. Export marks edits as requiring revalidation; Task 5 must apply corrections, exclude rejects, and independently rerun contamination plus structural validation. No self-attested flags are accepted as proof.
 - RED: new tests initially failed collection on missing PDF resolver/row loader. GREEN: 32 focused and adjacent tests passed, including an end-to-end offline CLI fixture using a realistic split PDF. No real API calls.
+
+## Fix round 2
+
+- Reused the generator's tested `parse_router_wire` path so the audit client accepts both OpenAI JSON and 9Router SSE responses, including streamed usage.
+- Added bounded retries (`--retries`, default 2) for empty/invalid wire data, HTTP/URL errors, and transient I/O failures. A retry never carries either audit pass's verdict into the next request.
+- Each validated row is atomically checkpointed to its pass-specific JSONL. Resume accepts a row only when `case_sha256`, `prompt_sha256`, `model_id`, and `audit_pass` all match; malformed, duplicate, or stale rows are discarded and the normalized file contains exactly one current row per completed case.
+- RED: SSE raised `JSONDecodeError`; retry and checkpoint arguments were absent. GREEN: 8 audit tests and 55 focused/adjacent tests passed. Fixtures cover SSE, empty-then-success retry, exact resume, stale duplicate replacement, and exact-one-row output. No live API calls.

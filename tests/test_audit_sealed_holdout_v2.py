@@ -1,8 +1,9 @@
 import pytest
 import hashlib
 import json
+from pathlib import Path
 
-from scripts.audit_sealed_holdout_v2_9router import audit_cases, merge_audits
+from scripts.audit_sealed_holdout_v2_9router import audit_cases, merge_audits, router_request
 
 
 def test_merge_preserves_disagreement_and_missing_verdict():
@@ -55,3 +56,46 @@ def test_reason_schema_and_merge_completeness():
         merge_audits(["x", "x"], {}, {})
     with pytest.raises(ValueError, match="stale"):
         merge_audits(["x"], {"x": {"verdict": "pass"}, "stale": {}}, {})
+
+
+class _Response:
+    def __init__(self, wire): self.wire = wire
+    def __enter__(self): return self
+    def __exit__(self, *_): return False
+    def read(self): return self.wire.encode("utf-8")
+
+
+def test_router_request_parses_sse_wire(monkeypatch):
+    wire = '\n'.join([
+        'data: {"choices":[{"delta":{"content":"{\\"verdict\\":\\"pass\\","}}]}',
+        'data: {"choices":[{"delta":{"content":"\\"reasons\\":[]}"}}],"usage":{"total_tokens":9}}',
+        'data: [DONE]',
+    ])
+    monkeypatch.setenv("NINE_ROUTER_API_KEY", "fixture")
+    monkeypatch.setattr("scripts.audit_sealed_holdout_v2_9router.urllib.request.urlopen", lambda *_args, **_kwargs: _Response(wire))
+    assert router_request(prompt="p", payload={}, model="fixture")["usage"]["total_tokens"] == 9
+
+
+def test_router_request_retries_empty_then_success(monkeypatch):
+    wires = iter(["", json.dumps({"choices": [{"message": {"content": '{"verdict":"pass","reasons":[]}'}}]})])
+    monkeypatch.setenv("NINE_ROUTER_API_KEY", "fixture")
+    monkeypatch.setattr("scripts.audit_sealed_holdout_v2_9router.urllib.request.urlopen", lambda *_args, **_kwargs: _Response(next(wires)))
+    assert router_request(prompt="p", payload={}, model="fixture", retries=1)["verdict"] == "pass"
+
+
+def test_checkpoint_resume_skips_exact_rows_and_replaces_stale(tmp_path):
+    paths = (tmp_path / "pass1.jsonl", tmp_path / "pass2.jsonl")
+    case = {"id": "x", "question": "current"}
+    calls = []
+    requester = lambda **kwargs: calls.append(kwargs["prompt"]) or {"verdict": "pass", "reasons": []}
+    audit_cases([case], {}, model="fixture", requester=requester, checkpoint_paths=paths)
+    assert len(calls) == 2
+    audit_cases([case], {}, model="fixture", requester=requester, checkpoint_paths=paths)
+    assert len(calls) == 2
+    stale = json.loads(paths[0].read_text(encoding="utf-8"))
+    stale["case_sha256"] = "stale"
+    paths[0].write_text(json.dumps(stale) + "\n" + json.dumps(stale) + "\n", encoding="utf-8")
+    audit_cases([case], {}, model="fixture", requester=requester, checkpoint_paths=paths)
+    assert len(calls) == 3
+    rows = [json.loads(line) for line in paths[0].read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == 1 and rows[0]["case_sha256"] != "stale"

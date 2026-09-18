@@ -6,11 +6,16 @@ import argparse
 import hashlib
 import json
 import os
+import time
+import urllib.error
 import urllib.request
+from functools import partial
 from pathlib import Path
 from typing import Any, Callable
 
 import yaml
+
+from scripts.generate_gold_provisional_9router import parse_router_wire
 
 
 PROMPTS = {
@@ -55,7 +60,7 @@ def merge_audits(case_ids, pass_1, pass_2):
     return merged
 
 
-def router_request(*, prompt: str, payload: dict, model: str) -> dict:
+def router_request(*, prompt: str, payload: dict, model: str, retries: int = 2) -> dict:
     key = os.environ.get("NINE_ROUTER_API_KEY")
     if not key:
         raise RuntimeError("Set NINE_ROUTER_API_KEY for a real audit; fixtures need no key")
@@ -63,20 +68,72 @@ def router_request(*, prompt: str, payload: dict, model: str) -> dict:
     body = {"model": model, "temperature": 0, "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": prompt}, {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]}
     request = urllib.request.Request(base.rstrip("/") + "/chat/completions", data=json.dumps(body, ensure_ascii=False).encode(), headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        raw = json.load(response)
-    result = json.loads(raw["choices"][0]["message"]["content"])
-    result["usage"] = raw.get("usage") or {}
-    return result
+    last_error: Exception | None = None
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                result, usage = parse_router_wire(response.read().decode("utf-8"))
+            result["usage"] = usage
+            return result
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError,
+                urllib.error.HTTPError, urllib.error.URLError, OSError) as error:
+            last_error = error
+            if attempt < retries:
+                time.sleep(min(2 ** attempt, 4))
+    raise RuntimeError(f"9Router audit failed after {retries + 1} attempts") from last_error
 
 
-def audit_cases(cases: list[dict], chunks_by_id: dict[str, dict], *, model: str, requester: Callable = router_request):
+def _case_sha256(case: dict) -> str:
+    return hashlib.sha256(json.dumps(case, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _atomic_write_rows(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+    temporary.replace(path)
+
+
+def _resume_rows(path: Path, cases: list[dict], *, audit_pass: int, model: str, prompt_sha256: str) -> dict[str, dict]:
+    expected = {str(case["id"]): _case_sha256(case) for case in cases}
+    valid: dict[str, dict] = {}
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            case_id = str(row.get("case_id") or "")
+            if (case_id in expected and case_id not in valid
+                    and row.get("audit_pass") == audit_pass
+                    and row.get("model_id") == model
+                    and row.get("prompt_sha256") == prompt_sha256
+                    and row.get("case_sha256") == expected[case_id]
+                    and row.get("verdict") in {"pass", "risk", "fail"}
+                    and isinstance(row.get("reasons"), list)
+                    and all(isinstance(reason, str) for reason in row["reasons"])):
+                valid[case_id] = row
+    return valid
+
+
+def audit_cases(cases: list[dict], chunks_by_id: dict[str, dict], *, model: str,
+                requester: Callable = router_request,
+                checkpoint_paths: tuple[Path, Path] | None = None):
     _unique_case_ids(cases)
     outputs = ([], [])
     for audit_pass in (1, 2):
         prompt = PROMPTS[audit_pass]
+        prompt_sha256 = hashlib.sha256(prompt.encode()).hexdigest()
+        checkpoint = checkpoint_paths[audit_pass - 1] if checkpoint_paths else None
+        resumed = _resume_rows(checkpoint, cases, audit_pass=audit_pass, model=model,
+                               prompt_sha256=prompt_sha256) if checkpoint else {}
+        if checkpoint:
+            _atomic_write_rows(checkpoint, [resumed[str(case["id"])] for case in cases if str(case["id"]) in resumed])
         for case in cases:
             case_id = str(case["id"])
+            if case_id in resumed:
+                outputs[audit_pass - 1].append(resumed[case_id])
+                continue
             evidence = [chunks_by_id.get(cid, {"chunk_id": cid, "missing": True}) for cid in case_citation_ids(case)]
             result = requester(prompt=prompt, payload={"case": case, "evidence": evidence}, model=model)
             verdict = result.get("verdict")
@@ -85,9 +142,11 @@ def audit_cases(cases: list[dict], chunks_by_id: dict[str, dict], *, model: str,
                 raise ValueError(f"invalid audit response for {case_id}, pass {audit_pass}")
             outputs[audit_pass - 1].append({"case_id": case_id, "audit_pass": audit_pass, "verdict": verdict,
                                             "reasons": reasons, "model_id": model,
-                                            "case_sha256": hashlib.sha256(json.dumps(case, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest(),
-                                            "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+                                            "case_sha256": _case_sha256(case),
+                                            "prompt_sha256": prompt_sha256,
                                             "usage": result.get("usage") or {}})
+            if checkpoint:
+                _atomic_write_rows(checkpoint, outputs[audit_pass - 1])
     return outputs
 
 
@@ -97,13 +156,15 @@ def main() -> None:
     parser.add_argument("--chunks", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--model", default="ag/gemini-3.1-pro-low")
+    parser.add_argument("--retries", type=int, default=2)
     args = parser.parse_args()
     cases = yaml.safe_load(args.candidate.read_text(encoding="utf-8"))["cases"]
     chunks = {str(row["chunk_id"]): row for line in args.chunks.read_text(encoding="utf-8").splitlines() if line.strip() for row in [json.loads(line)]}
-    one, two = audit_cases(cases, chunks, model=args.model)
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    for number, rows in ((1, one), (2, two)):
-        (args.out_dir / f"audit-pass-{number}.jsonl").write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+    paths = (args.out_dir / "audit-pass-1.jsonl", args.out_dir / "audit-pass-2.jsonl")
+    one, two = audit_cases(cases, chunks, model=args.model,
+                           requester=partial(router_request, retries=args.retries),
+                           checkpoint_paths=paths)
     merged = merge_audits([str(case["id"]) for case in cases], {row["case_id"]: row for row in one}, {row["case_id"]: row for row in two})
     (args.out_dir / "merged-risk.json").write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
 
