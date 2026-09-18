@@ -1,4 +1,5 @@
 import json
+import re
 
 from scripts.build_sealed_holdout_v2_review import build_review_queue, render_review_html, validate_decisions
 from scripts.build_sealed_holdout_v2_review import resolve_pdf_paths, load_review_inputs
@@ -94,6 +95,39 @@ def test_html_has_gold_style_filters_progress_persistence_and_safe_export():
     assert 'class="corrected"' in page and 'value="risk"' in page
     assert 'target="_blank" rel="noopener noreferrer"' in page
     assert "Pass 1" in page and "r1" in page and "Pass 2" in page and "r2" in page
+
+
+def test_storage_namespace_is_candidate_specific_and_ignores_old_generic_key():
+    chunks = {"c": {"text": "ocr", "doc_id": "D", "page_start": 1}}
+    audit = {"x": {"needs_human_review": True, "pass_1_verdict": "risk", "pass_2_verdict": "pass"}}
+    first = render_review_html(
+        [{"id": "x", "question": "first", "expected_citations": ["c"]}], chunks, audit, ["x"], {"D": "D.pdf"}
+    )
+    second = render_review_html(
+        [{"id": "x", "question": "changed", "expected_citations": ["c"]}], chunks, audit, ["x"], {"D": "D.pdf"}
+    )
+    key1 = re.search(r"storagePrefix='([^']+)'", first).group(1)
+    key2 = re.search(r"storagePrefix='([^']+)'", second).group(1)
+    assert key1 != key2
+    assert key1.startswith("sealed-holdout-v2-review:")
+    assert "storagePrefix+el.dataset.id" in first
+    assert "localStorage.getItem('sealed-holdout-v2-review:'+el.dataset.id)" not in first
+
+
+def test_progress_and_export_share_full_decision_validity_predicate():
+    case = {"id": "x", "question": "q", "expected_citations": ["c"]}
+    page = render_review_html(
+        [case], {"c": {"text": "ocr", "doc_id": "D", "page_start": 1}},
+        {"x": {"needs_human_review": True, "pass_1_verdict": "pass", "pass_2_verdict": "pass"}},
+        ["x"], {"D": "D.pdf"},
+    )
+    assert "function decisionValidity" in page
+    assert "!s.note.trim()" in page
+    assert "JSON.parse" in page
+    assert "Array.isArray(corrected)" in page and "Object.keys(corrected).length" in page
+    assert "decisionValidity(state(el)).valid" in page  # progress: blank note/invalid edit do not count
+    assert "const check=decisionValidity(s)" in page  # export uses identical predicate
+    assert "invalid/incomplete" in page
 
 
 def test_decisions_require_content_and_revalidation():
