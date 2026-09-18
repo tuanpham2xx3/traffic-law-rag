@@ -1,0 +1,137 @@
+{
+  "answerable_counts": {
+    "False": 6,
+    "True": 54
+  },
+  "audit_models": [
+    "ag/gemini-3.1-pro-low"
+  ],
+  "case_count": 60,
+  "corpus_sha256": "679adf88cc84cc2f1f23ef111f7f6a2dfe65c67749b0425285ffa2ef836bad64",
+  "freeze_commit": "85c42e2590d7824a642c39ad32e0a2351b8660e8",
+  "frozen_at": "2026-09-18T16:32:15.037391+00:00",
+  "generation": {
+    "accepted": 60,
+    "accepted_by_type": {
+      "amendment_effective": 6,
+      "cross_reference": 8,
+      "direct": 16,
+      "exhaustive_list": 10,
+      "insufficient_context": 6,
+      "penalty_vehicle_specific": 14
+    },
+    "attempts": 2,
+    "model": "ag/gemini-3.1-pro-low",
+    "observed_paths": [
+      "data\\laws\\workspace_v2\\eval\\gold_scale_150\\human_review_20260917_complete\\human_reviewed_pilot.yaml",
+      "data\\laws\\workspace_v2\\eval\\sealed_holdout_v1\\holdout.yaml"
+    ],
+    "rejected": [
+      {
+        "category": "cross_reference",
+        "primary_chunk_id": "TT-79-2024-BCA::dieu_33::khoan_6::0251",
+        "reason": "empty_or_invalid_citation"
+      },
+      {
+        "category": "cross_reference",
+        "primary_chunk_id": "TT-79-2024-BCA::dieu_39::khoan_7::0344",
+        "reason": "ambiguous_document_reference"
+      },
+      {
+        "category": "cross_reference",
+        "primary_chunk_id": "TT-79-2024-BCA::dieu_33::khoan_7::diem_b::0253",
+        "reason": "empty_or_invalid_citation"
+      },
+      {
+        "category": "cross_reference",
+        "primary_chunk_id": "TT-13-2025-BCA-P1::dieu_7::khoan_5::0126",
+        "reason": "cross_reference_missing_second_source"
+      },
+      {
+        "category": "cross_reference",
+        "primary_chunk_id": "TT-79-2024-BCA::dieu_14::khoan_2::diem_a::0105",
+        "reason": "cross_reference_missing_second_source"
+      },
+      {
+        "category": "amendment_effective",
+        "primary_chunk_id": "ND-238-2026::dieu_8::khoan_4::diem_dd::0025",
+        "reason": "empty_or_invalid_citation"
+      }
+    ],
+    "seed": 20260918,
+    "usage": {
+      "completion_tokens": 93641,
+      "prompt_tokens": 100308,
+      "total_tokens": 193949
+    }
+  },
+  "hashes": {
+    "contamination-report.json": "9641665346806554d9775a59471eacb20672b26b8ae53d1f40379bfc363d9372",
+    "holdout.yaml": "6152ef96caba3206436d6e0b5605aa6c46b79216eddeda501086434c794a81ab",
+    "protocol.json": "6fb8ba8c8a4dc31ccb2c6fd95770aba36d1b2b550274364df4b61407d275a1bc"
+  },
+  "human_review_count": 12,
+  "human_review_ids": [
+    "synthetic_1f443da7fcab",
+    "synthetic_301f8997d639",
+    "synthetic_597ec422eb3b",
+    "synthetic_59cc4743dc32",
+    "synthetic_6b5f71753f01",
+    "synthetic_86d7a944ac71",
+    "synthetic_a31ac292309a",
+    "synthetic_b2bc66bfcd28",
+    "synthetic_b8bef3f5d5c4",
+    "synthetic_c61a92dbd3de",
+    "synthetic_f2b235e74fba",
+    "synthetic_f40326e641c6"
+  ],
+  "observed_hashes": {
+    "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\eval\\gold_scale_150\\human_review_20260917_complete\\human_reviewed_pilot.yaml": "9c0df451aab97efb0125ccd79e188f6ad339cfe4de621e36035d9d2fa11109b2",
+    "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\eval\\sealed_holdout_v1\\holdout.yaml": "c3bc44f475224f77d3d26bf047f7e97e5973386c54fd7b545dde247e89435374"
+  },
+  "official_run_count": 0,
+  "question_type_counts": {
+    "amendment_effective": 6,
+    "cross_reference": 8,
+    "direct": 16,
+    "exhaustive_list": 10,
+    "insufficient_context": 6,
+    "penalty_vehicle_specific": 14
+  },
+  "script_hashes": {
+    "answer_benchmark": "afadee9522dbb62011bd997ce1b39acf01878ec0a1b582a1a6aba64de50bc9a6",
+    "audit": "93492824519dc63191881c389d6e743a20848f3eedd12dc5fa29024f174bfc78",
+    "config": "ddf897a129b5511273d8a955acb122319c7e112dfa9956507690becd6435fad1",
+    "e5_candidate": "e9daa0a2b13617a35ebf9a7a37a986b8023da4b813bce16a2780dc8c4500f2f6",
+    "freeze": "543da13b58e6b277efc7c6b0a9c290f5ea7afeefab73f93e52141040e0cb6855",
+    "generator": "67d287fdbdd7fb51262f8192e2e42b142d80025250be25c09a46a843561354fb",
+    "official_cli": "c7852e5aedbda20da2bd966c34dc55fd8b41172b00de9f0deeb7e9848f37f40b",
+    "official_run": "2196ecad56a86499aa429d1d044a10c60c70ed91855b2e47f6c45da5b37f7589",
+    "registry": "b646ff58e8ae537ffa9b9756a2085bb6b05ad5664ee2300fa33c253c19831d7a",
+    "retrieval_benchmark": "5ffb4652f3f069de99acef1728c99630861bb2b5e35b5d6b1a3208745ffa6773",
+    "retrieval_candidate": "94db68111cf8d2b74dfdfa89beacbcf5c1561175dc1edcf0bf8c0fb2b248fecd",
+    "review": "f090508b38f526cfa1d4ffa774f5720fae05934ea2297478f14c3064191be7ef",
+    "router_answer": "e9d78059b145f82573deb2a4a5405345ce72fb9cf40a70461106ff4ec21b90b2",
+    "validator": "eb8417a55845570797c86e03060c5992868881b5513838ee812f88c82405591a"
+  },
+  "source_hashes": {
+    "audit_1": "e4175b4f6b5439c6a1cc541d814142c3f852681ee42b8c7a99808fe6041c5927",
+    "audit_2": "75770773624b1b610156b6bf3aa24dcc16673e49e1318e4696fb88043b0127ca",
+    "candidate": "06ad0cdf6edfbb31e569ccbadb0fa9bef2dc03db036627c3cfc15e63fa532429",
+    "corpus": "679adf88cc84cc2f1f23ef111f7f6a2dfe65c67749b0425285ffa2ef836bad64",
+    "decisions": "8efc50fe2c794ae006d55c7e4679947485a11951796f8c012d2c58490b270b88",
+    "generation_run": "6491053b7c099727b874bd990daed3886d5d8497140a9d96d2fdb88f9538621d",
+    "vector_cache": "f242e00f11db254277806ec9d236121b482ba5e996a0dae26d60f3d99821479c"
+  },
+  "source_paths": {
+    "audit_1": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\eval\\sealed_holdout_v2\\round6-audit\\audit-pass-1.jsonl",
+    "audit_2": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\eval\\sealed_holdout_v2\\round6-audit\\audit-pass-2.jsonl",
+    "candidate": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\eval\\sealed_holdout_v2\\repair-round6.yaml",
+    "corpus": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\build\\gold_audit_20260916\\candidate\\corpus_v1_chunks.jsonl",
+    "decisions": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\eval\\sealed_holdout_v2\\round6-audit\\review-decisions.json",
+    "generation_run": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\eval\\sealed_holdout_v2\\candidate\\generation-run.json",
+    "vector_cache": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\vectors\\e5_base\\e5_base_781356946feee0f2.npz"
+  },
+  "vector_cache_path": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\vectors\\e5_base\\e5_base_781356946feee0f2.npz",
+  "vector_cache_sha256": "f242e00f11db254277806ec9d236121b482ba5e996a0dae26d60f3d99821479c"
+}

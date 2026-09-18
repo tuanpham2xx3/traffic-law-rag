@@ -1,0 +1,24 @@
+{
+  "answer_model": "ag/gemini-3-flash",
+  "candidate_variant": "hybrid_bm25_full_e5_base_structural_anchor_structural_children_rrf",
+  "context_chars": 1200,
+  "context_chunks": 18,
+  "individual_retry_allowed": false,
+  "infrastructure_failure": "Invalidate whole run above API error threshold; retry only after documented root cause.",
+  "retrieval_top_k": 10,
+  "temperature": 0,
+  "thresholds": {
+    "answer_latency_ms_p95": 20000.0,
+    "any_recall_at_10": 0.95,
+    "api_error_rate": 0.05,
+    "citation_faithfulness_rate": 0.98,
+    "expected_citation_hit_rate": 0.95,
+    "insufficient_context_ack_rate": 0.9,
+    "mean_relevant_chunk_recall_at_10": 0.85,
+    "mean_required_fact_coverage": 0.9,
+    "per_group_any_recall_at_10": 0.8,
+    "retrieval_latency_ms_p95": 500.0,
+    "supporting_doc_recall_at_10": 0.95,
+    "unsupported_decisive_claim_count": 0
+  }
+}
