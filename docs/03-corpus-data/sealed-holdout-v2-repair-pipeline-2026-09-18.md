@@ -52,3 +52,7 @@ case/audit hash, model, prompt, or round are moved to a `.invalid` quarantine
 file before a fresh request proceeds. Fresh records carry a response hash and
 the round in their provenance. This keeps stale cache data out of the active
 namespace while preserving the active candidate unchanged.
+
+The audit case-hash check now uses the exact serialization emitted by the audit
+writer (sorted keys with its default JSON separators). Compact canonical hashes
+remain reserved for repair/cache provenance, avoiding false stale-audit failures.
