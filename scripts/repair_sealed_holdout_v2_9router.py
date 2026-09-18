@@ -1,269 +1,178 @@
-"""Repair only audit-flagged sealed-holdout-v2 cases before freeze.
-
-The deterministic path fixes unambiguous fact-to-chunk citation over-assignment.
-All semantic edits are delegated to 9Router with the complete, closed evidence set.
-This command never freezes, tunes, or runs the holdout.
-"""
-
+"""Fail-closed, pre-freeze repair of sealed holdout v2 audit failures."""
 from __future__ import annotations
-
-import argparse
-import hashlib
-import json
-import os
-import re
-import shutil
-import tempfile
+import argparse, hashlib, json, os, shutil, sys, tempfile
 from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Mapping
-
+from typing import Any, Callable, Mapping, Sequence
 import yaml
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path: sys.path.insert(0, str(REPO_ROOT))
+from scripts.audit_sealed_holdout_v2_9router import PROMPTS, case_citation_ids, router_request
+from traffic_eval.holdout_v2.validation import HOLDOUT_V2_QUOTAS
 
-from scripts.audit_sealed_holdout_v2_9router import case_citation_ids, router_request
-
-
-EDITABLE_FIELDS = (
-    "question", "expected_answer", "answerable", "clarification_fields",
-    "covered_scenarios", "required_facts", "expected_citations",
-)
-DEFAULT_MODEL = "ag/gemini-3.1-pro-low"
-REPAIR_PROMPT = """Repair one sealed Vietnamese traffic-law holdout case using ONLY the supplied
-corpus evidence and BOTH audit passes' reasons. Do not use memory or the web. Preserve the case
-intent unless an audit identifies question scope, vehicle, subject, or procedure ambiguity.
-Return JSON with `repair` containing only: question, expected_answer, answerable,
-clarification_fields, covered_scenarios, required_facts, expected_citations; or return
-`status: unresolved`. Every required_fact must have 1-3 directly supporting chunk IDs and
-expected_citations must be exactly their minimal union. Never invent a chunk ID."""
-
+EDITABLE_FIELDS = ("question", "expected_answer", "answerable", "clarification_fields", "covered_scenarios", "required_facts", "expected_citations")
+DEFAULT_MODEL = "ag/gemini-3.1-pro-low"; CACHE_SCHEMA = "sealed-holdout-v2-repair-cache-v2"
+REPAIR_PROMPT = """Repair using only supplied evidence and both audit reasons; no web or memory. Return repair with exactly question, expected_answer, answerable, clarification_fields, covered_scenarios, required_facts, expected_citations, or status unresolved. Each fact cites 1-3 directly supporting supplied chunks; citations are the exact minimal union."""
+VERIFY_PROMPT = """Independently verify the repair using only supplied evidence. Check entailment including negation, legal scope, subject, vehicle, procedure, conditions, dates, exceptions, question/answer alignment, and each fact-citation pair. Return verdict pass|fail, scope_supported, answer_supported, facts [{fact_index,supported,citation_ids}], and reasons."""
 
 @dataclass
-class RepairResult:
-    candidate: dict
-    report: dict
-
+class RepairResult: candidate: dict; report: dict
 
 def canonical_hash(value: Any) -> str:
-    encoded = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    return hashlib.sha256(encoded).hexdigest()
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
+def _validate_candidate(payload: Mapping[str, Any]) -> list[dict]:
+    if not isinstance(payload, Mapping) or not isinstance(payload.get("cases"), list): raise ValueError("candidate must contain cases")
+    cases = payload["cases"]; ids = [str(c.get("id") or "") for c in cases]
+    if len(cases) != 60 or len(set(ids)) != 60 or not all(ids): raise ValueError("candidate requires exactly 60 unique IDs")
+    counts = {name: 0 for name in HOLDOUT_V2_QUOTAS}
+    for case in cases:
+        kind = str(case.get("question_type") or "")
+        if kind not in counts: raise ValueError(f"unexpected question_type: {kind}")
+        counts[kind] += 1
+    if counts != HOLDOUT_V2_QUOTAS: raise ValueError("candidate quotas do not match sealed holdout v2")
+    return cases
 
-def audit_hashes(audit_bundle: Mapping[str, Any]) -> dict[str, str]:
-    return {
-        "pass_1": canonical_hash({"verdict": audit_bundle.get("pass_1_verdict"),
-                                  "reasons": audit_bundle.get("pass_1_reasons") or []}),
-        "pass_2": canonical_hash({"verdict": audit_bundle.get("pass_2_verdict"),
-                                  "reasons": audit_bundle.get("pass_2_reasons") or []}),
-    }
+def validate_audit_coverage(cases: Sequence[Mapping[str, Any]], pass_1: Sequence[Mapping[str, Any]], pass_2: Sequence[Mapping[str, Any]], merged: Mapping[str, Any], *, model: str) -> dict[str, Mapping[str, Any]]:
+    ids = [str(c["id"]) for c in cases]; by_case = {str(c["id"]): c for c in cases}; expected = set(ids); indexed = []
+    for number, rows in ((1, pass_1), (2, pass_2)):
+        if not isinstance(rows, Sequence) or len(rows) != 60: raise ValueError(f"audit pass {number} requires exactly 60 rows")
+        result = {}; prompt_hash = hashlib.sha256(PROMPTS[number].encode()).hexdigest()
+        for row in rows:
+            cid = str(row.get("case_id") or "")
+            if cid in result or cid not in expected: raise ValueError(f"audit pass {number} duplicate/stale ID")
+            if (row.get("audit_pass") != number or row.get("model_id") != model or row.get("prompt_sha256") != prompt_hash
+                    or row.get("case_sha256") != canonical_hash(by_case[cid]) or row.get("verdict") not in {"pass","risk","fail"}
+                    or not isinstance(row.get("reasons"), list) or any(not isinstance(x, str) for x in row["reasons"])):
+                raise ValueError(f"audit pass {number} provenance/schema mismatch: {cid}")
+            result[cid] = row
+        if set(result) != expected: raise ValueError(f"audit pass {number} coverage mismatch")
+        indexed.append(result)
+    if not isinstance(merged, Mapping) or set(map(str, merged)) != expected: raise ValueError("merged audit coverage mismatch")
+    for cid in ids:
+        one, two, row = indexed[0][cid], indexed[1][cid], merged[cid]
+        if (row.get("case_id") != cid or row.get("pass_1_verdict") != one["verdict"] or row.get("pass_2_verdict") != two["verdict"]
+                or row.get("pass_1_reasons") != one["reasons"] or row.get("pass_2_reasons") != two["reasons"]): raise ValueError(f"merged audit mismatch: {cid}")
+    return dict(merged)
 
-
-def cache_key(case: Mapping[str, Any], audit_bundle: Mapping[str, Any], *, prompt: str, model: str) -> str:
-    return canonical_hash({"original_case_sha256": canonical_hash(case), "audit_hashes": audit_hashes(audit_bundle),
-                           "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(), "model": model})
-
-
-def _tokens(text: Any) -> set[str]:
-    return {token for token in re.findall(r"\w+", str(text).casefold(), re.UNICODE) if len(token) > 2}
-
-
-def deterministic_citation_repair(case: Mapping[str, Any], chunks: Mapping[str, Mapping[str, Any]]) -> dict | None:
-    """Return a citation-only repair when each fact has one uniquely strongest cited chunk."""
-    citations = [str(item) for item in case.get("expected_citations") or []]
-    if not citations or any(cid not in chunks for cid in citations):
-        return None
-    repaired = {field: deepcopy(case.get(field)) for field in EDITABLE_FIELDS}
-    changed = False
-    for fact in repaired.get("required_facts") or []:
-        old = [str(item) for item in fact.get("supported_by") or []]
-        fact_tokens = _tokens(fact.get("text"))
-        if not fact_tokens:
-            return None
-        scored = []
-        for cid in citations:
-            chunk_tokens = _tokens(chunks[cid].get("text"))
-            scored.append((len(fact_tokens & chunk_tokens) / len(fact_tokens), cid))
-        scored.sort(reverse=True)
-        if not scored or scored[0][0] < 0.5 or (len(scored) > 1 and scored[0][0] == scored[1][0]):
-            return None
-        chosen = [scored[0][1]]
-        fact["supported_by"] = chosen
-        changed |= old != chosen
-    union = list(dict.fromkeys(cid for fact in repaired.get("required_facts") or [] for cid in fact["supported_by"]))
-    changed |= union != citations
-    repaired["expected_citations"] = union
-    return repaired if changed else None
-
-
-def validate_repair(original: Mapping[str, Any], repair: Mapping[str, Any],
-                    chunks: Mapping[str, Mapping[str, Any]]) -> None:
-    if set(repair) != set(EDITABLE_FIELDS):
-        raise ValueError("repair must contain exactly the editable fields")
-    if not str(repair.get("question") or "").strip() or not str(repair.get("expected_answer") or "").strip():
-        raise ValueError("question and expected_answer are required")
-    if not isinstance(repair.get("answerable"), bool):
-        raise ValueError("answerable must be boolean")
-    facts = repair.get("required_facts")
-    citations = [str(item) for item in repair.get("expected_citations") or []]
-    if not isinstance(facts, list) or not facts or not citations or len(citations) != len(set(citations)):
-        raise ValueError("required_facts and unique expected_citations are required")
-    union: list[str] = []
+def validate_repair(original: Mapping[str, Any], repair: Mapping[str, Any], evidence: Mapping[str, Any]) -> None:
+    if set(repair) != set(EDITABLE_FIELDS): raise ValueError("repair must contain exactly editable fields")
+    if not str(repair["question"]).strip() or not str(repair["expected_answer"]).strip() or not isinstance(repair["answerable"], bool): raise ValueError("invalid question/answer schema")
+    facts, citations = repair["required_facts"], [str(x) for x in repair["expected_citations"]]
+    if not isinstance(facts, list) or not facts or not citations or len(citations) != len(set(citations)): raise ValueError("facts and unique citations required")
+    union = []
     for fact in facts:
-        sources = [str(item) for item in fact.get("supported_by") or []] if isinstance(fact, Mapping) else []
-        if not isinstance(fact, Mapping) or not str(fact.get("text") or "").strip() or not 1 <= len(sources) <= 3:
-            raise ValueError("each required fact needs text and 1-3 sources")
-        if any(cid not in chunks for cid in sources):
-            raise ValueError("fact source is outside corpus evidence")
-        if any(cid not in citations for cid in sources):
-            raise ValueError("fact source is outside expected_citations")
+        sources = [str(x) for x in fact.get("supported_by") or []] if isinstance(fact, Mapping) else []
+        if not isinstance(fact, Mapping) or not str(fact.get("text") or "").strip() or not 1 <= len(sources) <= 3: raise ValueError("invalid fact citation mapping")
+        if any(cid not in evidence for cid in sources): raise ValueError("citation outside supplied evidence")
         union.extend(sources)
-    if list(dict.fromkeys(union)) != citations:
-        raise ValueError("expected_citations must be the minimal ordered union of fact sources")
-    if original.get("question_type") == "insufficient_context":
-        if repair["answerable"] is not False or not repair.get("clarification_fields") or len(set(repair.get("covered_scenarios") or [])) < 2:
-            raise ValueError("invalid insufficient-context schema")
+    if list(dict.fromkeys(union)) != citations: raise ValueError("expected citations must equal minimal fact-source union")
+    if original.get("question_type") == "insufficient_context" and not (repair["answerable"] is False and repair["clarification_fields"] and len(set(repair["covered_scenarios"])) >= 2): raise ValueError("invalid insufficient-context schema")
 
-
-def _is_flagged(audit: Mapping[str, Any]) -> bool:
-    return audit.get("pass_1_verdict") != "pass" or audit.get("pass_2_verdict") != "pass"
-
-
-def repair_candidate(payload: Mapping[str, Any], audits: Mapping[str, Mapping[str, Any]],
-                     chunks: Mapping[str, Mapping[str, Any]], *, router: Callable[..., dict],
-                     model: str, prompt: str = REPAIR_PROMPT, cache_dir: Path | None = None,
-                     deterministic: bool = True) -> RepairResult:
-    candidate = deepcopy(payload)
-    rows = []
-    unresolved = []
-    usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
+def validate_verification(repair: Mapping[str, Any], verification: Mapping[str, Any]) -> None:
+    facts, rows = repair["required_facts"], verification.get("facts")
+    if (verification.get("verdict") != "pass" or verification.get("scope_supported") is not True or verification.get("answer_supported") is not True or not isinstance(rows, list) or len(rows) != len(facts)): raise ValueError("independent evidence verifier rejected repair")
     seen = set()
-    for index, original in enumerate(payload.get("cases") or []):
-        case_id = str(original.get("id") or "")
-        if not case_id or case_id in seen:
-            raise ValueError("candidate has missing or duplicate case IDs")
-        seen.add(case_id)
-        audit = audits.get(case_id)
-        if not audit or not _is_flagged(audit):
-            continue
-        evidence_ids = list(case_citation_ids(original))
-        evidence = {cid: chunks[cid] for cid in evidence_ids if cid in chunks}
-        fixed = deterministic_citation_repair(original, evidence) if deterministic else None
-        method = "deterministic_citation_remap" if fixed else "9router"
-        entry_usage: dict = {}
-        failure = None
-        if fixed is None:
-            key = cache_key(original, audit, prompt=prompt, model=model)
-            cache_path = cache_dir / f"{key}.json" if cache_dir else None
-            cached = None
-            if cache_path and cache_path.is_file():
-                candidate_cache = json.loads(cache_path.read_text(encoding="utf-8"))
-                if (candidate_cache.get("original_case_sha256") == canonical_hash(original)
-                        and candidate_cache.get("audit_hashes") == audit_hashes(audit)
-                        and candidate_cache.get("prompt_sha256") == hashlib.sha256(prompt.encode()).hexdigest()
-                        and candidate_cache.get("model") == model):
-                    cached = candidate_cache.get("response")
-            response = cached if cached is not None else router(
-                prompt=prompt, payload={"case": original, "audit": audit, "evidence": list(evidence.values())}, model=model)
-            if cache_path and cached is None:
-                cache_path.parent.mkdir(parents=True, exist_ok=True)
-                record = {"original_case_sha256": canonical_hash(original), "audit_hashes": audit_hashes(audit),
-                          "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(), "model": model, "response": response}
-                atomic_write_json(cache_path, record)
-            entry_usage = response.get("usage") or {}
-            fixed = response.get("repair")
-            if not isinstance(fixed, Mapping):
-                failure = str(response.get("status") or "unresolved")
-        if fixed is not None:
-            try:
-                validate_repair(original, fixed, evidence)
-                updated = deepcopy(original)
-                for field in EDITABLE_FIELDS:
-                    updated[field] = deepcopy(fixed[field])
-                # This equality check is the immutable metadata/provenance guard.
-                for key_name in set(original) - set(EDITABLE_FIELDS):
-                    if updated.get(key_name) != original.get(key_name):
-                        raise ValueError(f"immutable field changed: {key_name}")
-                candidate["cases"][index] = updated
-            except ValueError as error:
-                failure = str(error)
-        if failure:
-            unresolved.append(case_id)
-        for name in usage:
-            usage[name] += int(entry_usage.get(name) or 0)
-        rows.append({"case_id": case_id, "before_sha256": canonical_hash(original),
-                     "after_sha256": canonical_hash(candidate["cases"][index]), "method": method,
-                     "audit_reasons": {"pass_1": audit.get("pass_1_reasons") or [],
-                                       "pass_2": audit.get("pass_2_reasons") or []},
-                     "usage": entry_usage, "unresolved": failure})
-    return RepairResult(candidate, {"flagged_count": len(rows), "repaired_count": len(rows) - len(unresolved),
-                                    "unresolved": unresolved, "usage": usage, "cases": rows})
-
+    for row in rows:
+        index = row.get("fact_index")
+        if not isinstance(index, int) or index in seen or not 0 <= index < len(facts) or row.get("supported") is not True: raise ValueError("invalid verifier fact result")
+        if [str(x) for x in row.get("citation_ids") or []] != [str(x) for x in facts[index]["supported_by"]]: raise ValueError("verifier citation mapping mismatch")
+        seen.add(index)
 
 def _atomic_write(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = None
+    path.parent.mkdir(parents=True, exist_ok=True); temporary = None
     try:
-        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, prefix=path.name + ".",
-                                         suffix=".tmp", delete=False) as handle:
-            temporary = Path(handle.name)
-            handle.write(text); handle.flush(); os.fsync(handle.fileno())
-        os.replace(temporary, path); temporary = None
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, prefix=path.name+".", suffix=".tmp", delete=False) as handle:
+            temporary=Path(handle.name); handle.write(text); handle.flush(); os.fsync(handle.fileno())
+        os.replace(temporary, path); temporary=None
+        try: fd=os.open(path.parent, os.O_RDONLY); os.fsync(fd); os.close(fd)
+        except OSError: pass
     finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+        if temporary: temporary.unlink(missing_ok=True)
 
+def atomic_write_json(path: Path, value: Any) -> None: _atomic_write(path, json.dumps(value, ensure_ascii=False, indent=2)+"\n")
 
-def atomic_write_yaml(path: Path, value: Any) -> None:
-    _atomic_write(path, yaml.safe_dump(value, allow_unicode=True, sort_keys=False))
+def _cache_read(path: Path, provenance: Mapping[str, Any]) -> dict | None:
+    if not path.is_file(): return None
+    try: record=json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        path.replace(path.with_suffix(path.suffix+".invalid")); return None
+    if not isinstance(record, dict) or record.get("schema") != CACHE_SCHEMA or record.get("provenance") != provenance or not isinstance(record.get("response"), dict): return None
+    return record["response"]
 
+def _request_cached(cache_dir: Path | None, kind: str, provenance: dict, requester: Callable[..., dict], *, prompt: str, payload: dict, model: str) -> dict:
+    path = cache_dir/f"{canonical_hash({'kind':kind, **provenance})}.json" if cache_dir else None
+    cached = _cache_read(path, provenance) if path else None
+    if cached is not None: return cached
+    response=requester(prompt=prompt,payload=payload,model=model)
+    if not isinstance(response,dict): raise ValueError(f"{kind} response must be object")
+    if path: path.parent.mkdir(parents=True,exist_ok=True); atomic_write_json(path,{"schema":CACHE_SCHEMA,"provenance":provenance,"response":response})
+    return response
 
-def atomic_write_json(path: Path, value: Any) -> None:
-    _atomic_write(path, json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+def repair_candidate(payload: Mapping[str, Any], audits: Mapping[str, Mapping[str, Any]], chunks: Mapping[str, Mapping[str, Any]], *, router: Callable[..., dict], verifier: Callable[..., dict], model: str, cache_dir: Path | None=None) -> RepairResult:
+    cases=_validate_candidate(payload); expected={str(c["id"]) for c in cases}
+    if set(audits)!=expected: raise ValueError("missing or extra merged audits")
+    candidate=deepcopy(payload); rows=[]; unresolved=[]
+    for index, original in enumerate(cases):
+        cid=str(original["id"]); audit=audits[cid]
+        if audit["pass_1_verdict"]==audit["pass_2_verdict"]=="pass": continue
+        evidence_ids=list(case_citation_ids(original)); missing=[x for x in evidence_ids if x not in chunks]
+        if missing: raise ValueError(f"{cid}: missing evidence chunks")
+        evidence={x:chunks[x] for x in evidence_ids}
+        provenance={"case_sha256":canonical_hash(original),"audit_sha256":canonical_hash(audit),"prompt_sha256":hashlib.sha256(REPAIR_PROMPT.encode()).hexdigest(),"model":model}
+        response=_request_cached(cache_dir,"repair",provenance,router,prompt=REPAIR_PROMPT,payload={"case":original,"audit":audit,"evidence":list(evidence.values())},model=model)
+        fixed=response.get("repair"); failure=None
+        try:
+            if not isinstance(fixed,Mapping): raise ValueError(str(response.get("status") or "unresolved"))
+            validate_repair(original,fixed,evidence)
+            vp={"repaired_case_sha256":canonical_hash(fixed),"evidence_sha256":canonical_hash(evidence),"prompt_sha256":hashlib.sha256(VERIFY_PROMPT.encode()).hexdigest(),"model":model}
+            verification=_request_cached(cache_dir,"verification",vp,verifier,prompt=VERIFY_PROMPT,payload={"original_case":original,"repair":fixed,"evidence":list(evidence.values())},model=model)
+            validate_verification(fixed,verification)
+            updated=deepcopy(original)
+            for field in EDITABLE_FIELDS: updated[field]=deepcopy(fixed[field])
+            candidate["cases"][index]=updated
+        except ValueError as error: failure=str(error); unresolved.append(cid)
+        rows.append({"case_id":cid,"before_sha256":canonical_hash(original),"after_sha256":canonical_hash(candidate["cases"][index]),"method":"9router+independent_verifier","audit_reasons":{"pass_1":audit["pass_1_reasons"],"pass_2":audit["pass_2_reasons"]},"repair_usage":response.get("usage") or {},"unresolved":failure})
+    _validate_candidate(candidate)
+    if {k:v for k,v in candidate.items() if k!="cases"}!={k:v for k,v in payload.items() if k!="cases"}: raise ValueError("top-level metadata changed")
+    return RepairResult(candidate,{"flagged_count":len(rows),"repaired_count":len(rows)-len(unresolved),"unresolved":unresolved,"cases":rows,"next_command":"python scripts/audit_sealed_holdout_v2_9router.py --candidate <repaired.yaml> --chunks <chunks.jsonl> --out-dir <candidate-dir>"})
 
+def publish_transaction(*,candidate_path:Path,candidate:Mapping[str,Any],report_path:Path,report:Mapping[str,Any],active_dir:Path,round_number:int,inject:Callable[[str],None]|None=None)->list[str]:
+    inject=inject or (lambda _:None); archive=active_dir/"archive"/f"round-{round_number}"; names=("audit-pass-1.jsonl","audit-pass-2.jsonl","merged-risk.json","human-review.json","review.json")
+    if archive.exists(): raise FileExistsError("round archive already exists")
+    stage=Path(tempfile.mkdtemp(prefix=".repair-stage-",dir=active_dir)); backup=stage/"backup"; staged_archive=stage/"archive"; backup.mkdir(); staged_archive.mkdir()
+    try:
+        for path,label in ((candidate_path,"candidate"),(report_path,"report")):
+            if path.exists(): shutil.copy2(path,backup/label)
+        for name in names:
+            source=active_dir/name
+            if source.exists(): shutil.copy2(source,backup/name); shutil.copy2(source,staged_archive/name)
+        inject("before_commit"); atomic_write_json(report_path,report); inject("after_report")
+        _atomic_write(candidate_path,yaml.safe_dump(candidate,allow_unicode=True,sort_keys=False)); inject("after_candidate")
+        archive.parent.mkdir(parents=True,exist_ok=True); os.replace(staged_archive,archive); inject("after_archive")
+        for name in names: (active_dir/name).unlink(missing_ok=True)
+        return [name for name in names if (archive/name).exists()]
+    except Exception:
+        if archive.exists():
+            for item in archive.iterdir(): shutil.copy2(item,active_dir/item.name)
+            shutil.rmtree(archive)
+        for path,label in ((candidate_path,"candidate"),(report_path,"report")):
+            saved=backup/label
+            if saved.exists(): shutil.copy2(saved,path)
+            else: path.unlink(missing_ok=True)
+        raise
+    finally: shutil.rmtree(stage,ignore_errors=True)
 
-def archive_and_invalidate(out_dir: Path, round_number: int) -> list[str]:
-    archive = out_dir / "archive" / f"round-{round_number}"
-    names = ("audit-pass-1.jsonl", "audit-pass-2.jsonl", "merged-risk.json", "human-review.json", "review.json")
-    moved = []
-    for name in names:
-        source = out_dir / name
-        if source.exists():
-            archive.mkdir(parents=True, exist_ok=True)
-            target = archive / name
-            if target.exists():
-                raise FileExistsError(f"round archive already contains {name}")
-            shutil.move(str(source), str(target)); moved.append(name)
-    return moved
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--candidate", type=Path, required=True)
-    parser.add_argument("--merged-risk", type=Path, required=True)
-    parser.add_argument("--chunks", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--round", type=int, required=True)
-    parser.add_argument("--model", default=DEFAULT_MODEL)
-    parser.add_argument("--cache-dir", type=Path)
-    parser.add_argument("--retries", type=int, default=2)
-    args = parser.parse_args(argv)
-    if args.round < 1:
-        raise ValueError("--round must be positive")
-    payload = yaml.safe_load(args.candidate.read_text(encoding="utf-8"))
-    audits = json.loads(args.merged_risk.read_text(encoding="utf-8"))
-    chunks = {str(row["chunk_id"]): row for line in args.chunks.read_text(encoding="utf-8").splitlines()
-              if line.strip() for row in [json.loads(line)]}
-    result = repair_candidate(payload, audits, chunks,
-                              router=lambda **kwargs: router_request(retries=args.retries, **kwargs),
-                              model=args.model, cache_dir=args.cache_dir or args.out.parent / "repair-cache")
-    # No filesystem mutation before all candidate repairs have been validated.
-    result.report["round"] = args.round
-    result.report["archived"] = archive_and_invalidate(args.out.parent, args.round)
-    atomic_write_yaml(args.out, result.candidate)
-    atomic_write_json(args.out.with_suffix(".repair-report.json"), result.report)
-    print(json.dumps({key: result.report[key] for key in ("flagged_count", "repaired_count", "unresolved")}, ensure_ascii=False))
-    return 0 if not result.report["unresolved"] else 2
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+def _read_jsonl(path:Path)->list[dict]: return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+def main(argv:list[str]|None=None)->int:
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ("candidate","audit-pass-1","audit-pass-2","merged-risk","chunks","out"): p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument("--round",type=int,required=True); p.add_argument("--model",default=DEFAULT_MODEL); p.add_argument("--cache-dir",type=Path); p.add_argument("--failure-diagnostics",type=Path); p.add_argument("--retries",type=int,default=2); a=p.parse_args(argv)
+    if a.round<1: raise ValueError("--round must be positive")
+    payload=yaml.safe_load(a.candidate.read_text(encoding="utf-8")); cases=_validate_candidate(payload); merged=json.loads(a.merged_risk.read_text(encoding="utf-8"))
+    audits=validate_audit_coverage(cases,_read_jsonl(a.audit_pass_1),_read_jsonl(a.audit_pass_2),merged,model=a.model); chunks={str(x["chunk_id"]):x for x in _read_jsonl(a.chunks)}; requester=lambda **kw:router_request(retries=a.retries,**kw)
+    result=repair_candidate(payload,audits,chunks,router=requester,verifier=requester,model=a.model,cache_dir=a.cache_dir or a.out.parent/"repair-cache"); result.report["round"]=a.round
+    if result.report["unresolved"]: atomic_write_json(a.failure_diagnostics or a.out.parent/f"repair-round-{a.round}-failed.json",result.report); return 2
+    result.report["archived"]=publish_transaction(candidate_path=a.out,candidate=result.candidate,report_path=a.out.with_suffix(".repair-report.json"),report=result.report,active_dir=a.out.parent,round_number=a.round); return 0
+if __name__=="__main__": raise SystemExit(main())

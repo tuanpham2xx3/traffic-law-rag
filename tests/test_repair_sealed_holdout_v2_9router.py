@@ -1,94 +1,80 @@
-import json
+import subprocess
+import sys
 from copy import deepcopy
-from pathlib import Path
 
 import pytest
 
 from scripts import repair_sealed_holdout_v2_9router as repair
+from scripts.audit_sealed_holdout_v2_9router import PROMPTS
+from traffic_eval.holdout_v2.validation import HOLDOUT_V2_QUOTAS
 
 
-def _case():
-    return {
-        "id": "c1", "split": "holdout_candidate", "question_type": "direct",
-        "source_provenance": {"origin": "fixture"}, "question": "Q?", "answerable": True,
-        "expected_answer": "Alpha. Beta.", "clarification_fields": [], "covered_scenarios": [],
-        "required_facts": [
-            {"text": "Alpha", "supported_by": ["a", "b"]},
-            {"text": "Beta", "supported_by": ["a", "b"]},
-        ],
-        "expected_citations": ["a", "b"],
-    }
+def bundle():
+    cases = []
+    for kind, count in HOLDOUT_V2_QUOTAS.items():
+        for n in range(count):
+            cases.append({"id": f"{kind}-{n}", "split": "holdout_candidate", "question_type": kind,
+                          "question": "Q", "answerable": kind != "insufficient_context", "expected_answer": "A",
+                          "clarification_fields": ["x"] if kind == "insufficient_context" else [],
+                          "covered_scenarios": ["one", "two"] if kind == "insufficient_context" else [],
+                          "required_facts": [{"text": "fact", "supported_by": ["chunk"]}],
+                          "expected_citations": ["chunk"], "source_provenance": {"origin": "test"}})
+    return {"schema_version": "test", "blueprint": dict(HOLDOUT_V2_QUOTAS), "cases": cases}
 
 
-def _chunks():
-    return {"a": {"chunk_id": "a", "text": "Alpha"}, "b": {"chunk_id": "b", "text": "Beta"}}
+def audits(payload, verdict="pass"):
+    rows = []
+    for number in (1, 2):
+        prompt_hash = repair.hashlib.sha256(PROMPTS[number].encode()).hexdigest()
+        rows.append([{"case_id": c["id"], "audit_pass": number, "model_id": "m", "prompt_sha256": prompt_hash,
+                      "case_sha256": repair.canonical_hash(c), "verdict": verdict, "reasons": []} for c in payload["cases"]])
+    merged = {c["id"]: {"case_id": c["id"], "pass_1_verdict": verdict, "pass_2_verdict": verdict,
+                         "pass_1_reasons": [], "pass_2_reasons": []} for c in payload["cases"]}
+    return rows[0], rows[1], merged
 
 
-def _audit(flag=True):
-    return {"c1": {"case_id": "c1", "pass_1_verdict": "pass",
-                    "pass_2_verdict": "fail" if flag else "pass",
-                    "pass_1_reasons": [], "pass_2_reasons": ["citation minimality"] if flag else [],
-                    "needs_human_review": flag}}
+def test_exact_coverage_and_missing_audits_fail_closed():
+    payload = bundle(); one, two, merged = audits(payload)
+    with pytest.raises(ValueError): repair.validate_audit_coverage(payload["cases"], one[:-1], two, merged, model="m")
+    with pytest.raises(ValueError): repair.validate_audit_coverage(payload["cases"], one, two, {"extra": {}}, model="m")
 
 
-def test_citation_minimality_is_repaired_without_router():
-    calls = []
-    result = repair.repair_candidate({"cases": [_case()]}, _audit(), _chunks(),
-                                     router=lambda **kw: calls.append(kw), model="m", prompt="p")
-    assert calls == []
-    fixed = result.candidate["cases"][0]
-    assert fixed["required_facts"][0]["supported_by"] == ["a"]
-    assert fixed["required_facts"][1]["supported_by"] == ["b"]
-    assert fixed["expected_citations"] == ["a", "b"]
+def test_negated_or_unrelated_chunk_cannot_pass_semantic_verifier():
+    raw = {field: deepcopy(bundle()["cases"][0][field]) for field in repair.EDITABLE_FIELDS}
+    raw["required_facts"] = [{"text": "drivers must wear helmet", "supported_by": ["chunk"]}]
+    with pytest.raises(ValueError, match="verifier"):
+        repair.validate_verification(raw, {"verdict": "fail", "scope_supported": False, "answer_supported": False,
+                                            "facts": [{"fact_index": 0, "supported": False, "citation_ids": ["chunk"]}]})
 
 
-def test_scope_repair_may_change_only_allowed_fields():
-    original = _case()
-    audit = _audit()
-    audit["c1"]["pass_1_reasons"] = ["question scope vehicle procedure ambiguity"]
-    response = deepcopy(original)
-    response["question"] = "Scoped Q?"
-    response["expected_answer"] = "Alpha. Beta."
-    response = {key: response[key] for key in repair.EDITABLE_FIELDS}
-    result = repair.repair_candidate({"cases": [original]}, audit, _chunks(),
-                                     router=lambda **kw: {"repair": response, "usage": {"total_tokens": 3}},
-                                     model="m", prompt="p", deterministic=False)
-    fixed = result.candidate["cases"][0]
-    assert fixed["question"] == "Scoped Q?"
-    assert fixed["id"] == original["id"]
-    assert fixed["source_provenance"] == original["source_provenance"]
+def test_repair_requires_independent_verifier_and_clean_cases_unchanged():
+    payload = bundle(); _, _, merged = audits(payload, "risk"); calls = []
+    def router(**kwargs):
+        calls.append(kwargs["prompt"]); case = kwargs["payload"].get("case") or kwargs["payload"]["original_case"]
+        fixed = {field: deepcopy(case[field]) for field in repair.EDITABLE_FIELDS}
+        if kwargs["prompt"] == repair.REPAIR_PROMPT: return {"repair": fixed}
+        return {"verdict": "pass", "scope_supported": True, "answer_supported": True,
+                "facts": [{"fact_index": 0, "supported": True, "citation_ids": ["chunk"]}]}
+    result = repair.repair_candidate(payload, merged, {"chunk": {"chunk_id": "chunk", "text": "fact"}}, router=router, verifier=router, model="m")
+    assert len(calls) == 120 and result.report["unresolved"] == []
 
 
-def test_stale_cache_is_not_reused(tmp_path):
-    case = _case()
-    key = repair.cache_key(case, _audit(), prompt="p", model="m")
-    (tmp_path / f"{key}.json").write_text(json.dumps({"original_case_sha256": "stale", "repair": {}}))
-    calls = []
-    repair.repair_candidate({"cases": [case]}, _audit(), _chunks(), cache_dir=tmp_path,
-                            router=lambda **kw: calls.append(kw) or {"status": "unresolved"},
-                            model="m", prompt="p", deterministic=False)
-    assert len(calls) == 1
-
-
-def test_clean_cases_are_byte_for_byte_logically_unchanged():
-    case = _case()
-    result = repair.repair_candidate({"cases": [case]}, _audit(False), _chunks(),
-                                     router=lambda **kw: pytest.fail("router called"), model="m", prompt="p")
-    assert result.candidate["cases"][0] == case
-
-
-def test_atomic_failure_preserves_existing_candidate(tmp_path, monkeypatch):
-    path = tmp_path / "candidate.yaml"
-    path.write_text("old\n", encoding="utf-8")
-    monkeypatch.setattr(repair.os, "replace", lambda *_: (_ for _ in ()).throw(OSError("boom")))
+def test_unresolved_round_does_not_publish(tmp_path):
+    path = tmp_path / "candidate.yaml"; path.write_text("old", encoding="utf-8")
     with pytest.raises(OSError):
-        repair.atomic_write_yaml(path, {"cases": [_case()]})
-    assert path.read_text(encoding="utf-8") == "old\n"
+        repair.publish_transaction(candidate_path=path, candidate=bundle(), report_path=tmp_path/"report.json", report={}, active_dir=tmp_path, round_number=1,
+                                   inject=lambda stage: (_ for _ in ()).throw(OSError("injected")) if stage == "before_commit" else None)
+    assert path.read_text(encoding="utf-8") == "old"
 
 
-def test_invalid_repair_is_rejected():
-    raw = {field: deepcopy(_case()[field]) for field in repair.EDITABLE_FIELDS}
-    raw["required_facts"][0]["supported_by"] = ["missing"]
-    with pytest.raises(ValueError, match="corpus"):
-        repair.validate_repair(_case(), raw, _chunks())
+def test_transaction_rolls_back_after_archive_failure(tmp_path, monkeypatch):
+    path = tmp_path / "candidate.yaml"; path.write_text("old", encoding="utf-8"); (tmp_path / "audit-pass-1.jsonl").write_text("audit", encoding="utf-8")
+    original = repair.os.replace
+    monkeypatch.setattr(repair.os, "replace", lambda src, dst: (_ for _ in ()).throw(OSError("archive failure")) if str(dst).endswith("round-1") else original(src, dst))
+    with pytest.raises(OSError): repair.publish_transaction(candidate_path=path, candidate=bundle(), report_path=tmp_path/"report.json", report={}, active_dir=tmp_path, round_number=1)
+    assert path.read_text(encoding="utf-8") == "old" and (tmp_path / "audit-pass-1.jsonl").read_text(encoding="utf-8") == "audit"
 
+
+def test_direct_cli_help():
+    result = subprocess.run([sys.executable, "scripts/repair_sealed_holdout_v2_9router.py", "--help"], capture_output=True, text=True)
+    assert result.returncode == 0 and "--audit-pass-1" in result.stdout

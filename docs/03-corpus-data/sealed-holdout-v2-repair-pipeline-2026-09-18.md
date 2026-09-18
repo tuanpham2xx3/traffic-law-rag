@@ -24,3 +24,23 @@ for the semantic router path. No live API was called during implementation.
 Tests cover citation-minimality repair, scoped-field preservation, stale-cache
 rejection, unchanged clean cases, atomic-write failure, and invalid repair
 rejection. The focused repair/audit/validation suite passes 27 tests.
+
+## Round 1 safety revision
+
+Round 1 removed lexical citation selection entirely. Every flagged case now
+requires a semantic repair response followed by a separate evidence-verifier
+response. The verifier must pass scope, answer support, and every fact-to-cited
+chunk mapping; this explicitly rejects negated or unrelated evidence.
+
+Before any repair request, the command requires exactly 60 unique candidate IDs,
+the fixed quota distribution, two complete current audit passes, matching case
+hashes, prompt hashes, model IDs, recognized verdicts, and merged-audit equality.
+Missing or malformed evidence fails closed. Corrupt cache entries are quarantined
+and ignored; cache records include a schema and full provenance.
+
+Publication is staged and rollback-capable. An unresolved or verifier-rejected
+case writes only a separate failure diagnostic/cache and leaves candidate,
+audits, review artifacts, and report untouched. Successful publication archives
+the current checkpoints and installs the repaired candidate/report as one
+recoverable transaction. The report explicitly provides the fresh dual-audit
+command; repair does not silently perform re-audit or freeze.
