@@ -1,0 +1,55 @@
+{
+  "model": "ag/gemini-3.1-pro-low",
+  "seed": 20260918,
+  "attempts": 2,
+  "accepted": 60,
+  "accepted_by_type": {
+    "direct": 16,
+    "penalty_vehicle_specific": 14,
+    "exhaustive_list": 10,
+    "cross_reference": 8,
+    "amendment_effective": 6,
+    "insufficient_context": 6
+  },
+  "usage": {
+    "prompt_tokens": 100308,
+    "completion_tokens": 93641,
+    "total_tokens": 193949
+  },
+  "rejected": [
+    {
+      "category": "cross_reference",
+      "primary_chunk_id": "TT-79-2024-BCA::dieu_33::khoan_6::0251",
+      "reason": "empty_or_invalid_citation"
+    },
+    {
+      "category": "cross_reference",
+      "primary_chunk_id": "TT-79-2024-BCA::dieu_39::khoan_7::0344",
+      "reason": "ambiguous_document_reference"
+    },
+    {
+      "category": "cross_reference",
+      "primary_chunk_id": "TT-79-2024-BCA::dieu_33::khoan_7::diem_b::0253",
+      "reason": "empty_or_invalid_citation"
+    },
+    {
+      "category": "cross_reference",
+      "primary_chunk_id": "TT-13-2025-BCA-P1::dieu_7::khoan_5::0126",
+      "reason": "cross_reference_missing_second_source"
+    },
+    {
+      "category": "cross_reference",
+      "primary_chunk_id": "TT-79-2024-BCA::dieu_14::khoan_2::diem_a::0105",
+      "reason": "cross_reference_missing_second_source"
+    },
+    {
+      "category": "amendment_effective",
+      "primary_chunk_id": "ND-238-2026::dieu_8::khoan_4::diem_dd::0025",
+      "reason": "empty_or_invalid_citation"
+    }
+  ],
+  "observed_paths": [
+    "data\\laws\\workspace_v2\\eval\\gold_scale_150\\human_review_20260917_complete\\human_reviewed_pilot.yaml",
+    "data\\laws\\workspace_v2\\eval\\sealed_holdout_v1\\holdout.yaml"
+  ]
+}
