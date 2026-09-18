@@ -44,3 +44,11 @@ audits, review artifacts, and report untouched. Successful publication archives
 the current checkpoints and installs the repaired candidate/report as one
 recoverable transaction. The report explicitly provides the fresh dual-audit
 command; repair does not silently perform re-audit or freeze.
+
+## Round 2 cache hardening
+
+Valid JSON cache records with any mismatched schema, provenance, response hash,
+case/audit hash, model, prompt, or round are moved to a `.invalid` quarantine
+file before a fresh request proceeds. Fresh records carry a response hash and
+the round in their provenance. This keeps stale cache data out of the active
+namespace while preserving the active candidate unchanged.
