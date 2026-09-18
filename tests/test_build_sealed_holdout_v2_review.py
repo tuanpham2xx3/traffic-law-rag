@@ -51,11 +51,57 @@ def test_html_has_evidence_and_decision_export():
     assert all(word in html for word in ("approve", "edit", "reject", "case_id", "JSON"))
 
 
+def test_html_renders_all_cases_and_labels_required_review_sources():
+    cases = [
+        {"id": f"c{i}", "question": f"q{i}", "expected_answer": "a", "expected_citations": [f"e{i}"]}
+        for i in range(60)
+    ]
+    chunks = {
+        f"e{i}": {"text": "ocr", "doc_id": "D", "page_start": 1}
+        for i in range(60)
+    }
+    merged = {
+        f"c{i}": {
+            "needs_human_review": i < 19,
+            "pass_1_verdict": "risk" if i < 19 else "pass",
+            "pass_1_reasons": ["reason"],
+            "pass_2_verdict": "pass",
+            "pass_2_reasons": [],
+        }
+        for i in range(60)
+    }
+    queue = [f"c{i}" for i in range(31)]
+    page = render_review_html(cases, chunks, merged, queue, {"D": "file:///D.pdf"})
+    assert page.count('<article class="case') == 60
+    assert page.count('data-review-kind="flagged"') == 19
+    assert page.count('data-review-kind="sample"') == 12
+    assert page.count('data-required="true"') == 31
+    assert page.count("Audit-flagged · required") == 19
+    assert page.count("Deterministic sample · required") == 12
+
+
+def test_html_has_gold_style_filters_progress_persistence_and_safe_export():
+    case = {"id": "x", "question": "q", "expected_answer": "a", "expected_citations": ["c"]}
+    page = render_review_html(
+        [case], {"c": {"text": "ocr", "doc_id": "D", "page_start": 2}},
+        {"x": {"needs_human_review": True, "pass_1_verdict": "risk", "pass_1_reasons": ["r1"],
+               "pass_2_verdict": "fail", "pass_2_reasons": ["r2"]}}, ["x"], {"D": "file:///D.pdf"},
+    )
+    assert 'class="top"' in page and 'id="count"' in page
+    assert all(f'value="{name}"' in page for name in ("all", "pending", "flagged", "sample", "risk", "reject"))
+    assert "localStorage" in page and "sealed-holdout-v2-review:" in page
+    assert "requiredIds" in page and "Required reviews are incomplete" in page
+    assert 'class="corrected"' in page and 'value="risk"' in page
+    assert 'target="_blank" rel="noopener noreferrer"' in page
+    assert "Pass 1" in page and "r1" in page and "Pass 2" in page and "r2" in page
+
+
 def test_decisions_require_content_and_revalidation():
     assert validate_decisions([{"case_id": "x", "verdict": "approve", "note": "Checked"}], ["x"]) == []
     assert not validate_decisions([{"case_id": "x", "verdict": "edit", "note": "fixed", "corrected_fields": {"expected_answer": "new"}}], ["x"])
     assert validate_decisions([{"case_id": "x", "verdict": "reject", "note": ""}], ["x"])
     assert not validate_decisions([{"case_id": "x", "verdict": "edit", "note": "fixed", "corrected_fields": {"expected_answer": "new"}, "revalidated": {"contamination": True, "structural": True}}], ["x"])
+    assert not validate_decisions([{"case_id": "x", "verdict": "risk", "note": "needs counsel"}], ["x"])
 
 
 def test_realistic_split_pdf_file_uri_and_fact_citations(tmp_path):
