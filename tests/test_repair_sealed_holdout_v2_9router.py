@@ -48,6 +48,12 @@ def test_negated_or_unrelated_chunk_cannot_pass_semantic_verifier():
                                             "facts": [{"fact_index": 0, "supported": False, "citation_ids": ["chunk"]}]})
 
 
+def test_verifier_accepts_equivalent_positive_pass_boolean():
+    raw = {field: deepcopy(bundle()["cases"][0][field]) for field in repair.EDITABLE_FIELDS}
+    repair.validate_verification(raw, {"pass": True, "scope_supported": True, "answer_supported": True,
+                                       "facts": [{"fact_index": 0, "supported": True, "citation_ids": ["chunk"]}]})
+
+
 def test_repair_requires_independent_verifier_and_clean_cases_unchanged():
     payload = bundle(); _, _, merged = audits(payload, "risk"); calls = []
     def router(**kwargs):
@@ -58,6 +64,47 @@ def test_repair_requires_independent_verifier_and_clean_cases_unchanged():
                 "facts": [{"fact_index": 0, "supported": True, "citation_ids": ["chunk"]}]}
     result = repair.repair_candidate(payload, merged, {"chunk": {"chunk_id": "chunk", "text": "fact"}}, router=router, verifier=router, model="m")
     assert len(calls) == 120 and result.report["unresolved"] == []
+
+
+def test_repair_accepts_direct_field_response_from_the_repair_prompt():
+    payload = bundle()
+    payload["cases"][0]["question"] = "cần sửa"
+    _, _, merged = audits(payload)
+    merged[payload["cases"][0]["id"]].update({
+        "pass_1_verdict": "risk", "pass_2_verdict": "risk",
+        "pass_1_reasons": ["scope"], "pass_2_reasons": ["scope"],
+    })
+
+    def router(**kwargs):
+        case = kwargs["payload"].get("case") or kwargs["payload"]["original_case"]
+        fixed = {field: deepcopy(case[field]) for field in repair.EDITABLE_FIELDS}
+        fixed["question"] = "đã sửa"
+        if kwargs["prompt"] == repair.REPAIR_PROMPT:
+            fixed["usage"] = {"total_tokens": 1}
+            return fixed
+        return {"verdict": "pass", "scope_supported": True, "answer_supported": True,
+                "facts": [{"fact_index": 0, "supported": True, "citation_ids": ["chunk"]}]}
+
+    result = repair.repair_candidate(
+        payload, merged, {"chunk": {"chunk_id": "chunk", "text": "fact"}},
+        router=router, verifier=router, model="m",
+    )
+
+    assert result.report["unresolved"] == []
+    assert result.candidate["cases"][0]["question"] == "đã sửa"
+
+
+def test_direct_repair_normalizes_transport_metadata_and_citation_union():
+    fixed = {field: deepcopy(bundle()["cases"][0][field]) for field in repair.EDITABLE_FIELDS}
+    fixed["required_facts"] = [
+        {"text": "one", "supported_by": ["chunk-a", "chunk-b"]},
+        {"text": "two", "supported_by": ["chunk-b", "chunk-c"]},
+    ]
+    fixed["expected_citations"] = ["wrong"]
+    fixed["usage"] = {"total_tokens": 1}
+    result = repair.normalize_direct_repair(fixed)
+    assert set(result) == set(repair.EDITABLE_FIELDS)
+    assert result["expected_citations"] == ["chunk-a", "chunk-b", "chunk-c"]
 
 
 def test_unresolved_round_does_not_publish(tmp_path):

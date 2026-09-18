@@ -17,6 +17,7 @@ from typing import Any, Callable
 import yaml
 
 from scripts.generate_gold_provisional_9router import parse_router_wire
+from scripts.audit_gold_v2_9router import active_router_key
 
 
 PROMPTS = {
@@ -63,10 +64,10 @@ def merge_audits(case_ids, pass_1, pass_2):
     return merged
 
 
-def router_request(*, prompt: str, payload: dict, model: str, retries: int = 2) -> dict:
+def router_request(*, prompt: str, payload: dict, model: str, retries: int = 2, key: str | None = None) -> dict:
     if not isinstance(retries, int) or not 0 <= retries <= MAX_RETRIES:
         raise ValueError(f"retries must be between 0 and {MAX_RETRIES}")
-    key = os.environ.get("NINE_ROUTER_API_KEY")
+    key = key or os.environ.get("NINE_ROUTER_API_KEY")
     if not key:
         raise RuntimeError("Set NINE_ROUTER_API_KEY for a real audit; fixtures need no key")
     base = os.environ.get("NINE_ROUTER_BASE_URL", "http://127.0.0.1:20128/v1")
@@ -190,6 +191,8 @@ def audit_cases(cases: list[dict], chunks_by_id: dict[str, dict], *, model: str,
                                             "usage": result.get("usage") or {}})
             if checkpoint:
                 _atomic_write_rows(checkpoint, outputs[audit_pass - 1])
+        if checkpoint:
+            _atomic_write_rows(checkpoint, outputs[audit_pass - 1])
     return outputs
 
 
@@ -200,6 +203,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--model", default="ag/gemini-3.1-pro-low")
     parser.add_argument("--retries", type=int, choices=range(MAX_RETRIES + 1), default=2)
+    parser.add_argument("--router-db", type=Path, default=Path(r"C:\Users\phamt\AppData\Roaming\9router\db\data.sqlite"))
     args = parser.parse_args(argv)
     payload = yaml.safe_load(args.candidate.read_text(encoding="utf-8"))
     if not isinstance(payload, dict) or not isinstance(payload.get("cases"), list):
@@ -211,8 +215,9 @@ def main(argv: list[str] | None = None) -> None:
     chunks = {str(row["chunk_id"]): row for line in args.chunks.read_text(encoding="utf-8").splitlines() if line.strip() for row in [json.loads(line)]}
     args.out_dir.mkdir(parents=True, exist_ok=True)
     paths = (args.out_dir / "audit-pass-1.jsonl", args.out_dir / "audit-pass-2.jsonl")
+    key = active_router_key(args.router_db)
     one, two = audit_cases(cases, chunks, model=args.model,
-                           requester=partial(router_request, retries=args.retries),
+                           requester=partial(router_request, retries=args.retries, key=key),
                            checkpoint_paths=paths)
     case_ids = _require_official_rows(cases, one, two)
     merged = merge_audits(case_ids, {row["case_id"]: row for row in one}, {row["case_id"]: row for row in two})

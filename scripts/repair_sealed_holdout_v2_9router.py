@@ -9,6 +9,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path: sys.path.insert(0, str(REPO_ROOT))
 from scripts.audit_sealed_holdout_v2_9router import PROMPTS, case_citation_ids, router_request
+from scripts.audit_gold_v2_9router import active_router_key
 from traffic_eval.holdout_v2.validation import HOLDOUT_V2_QUOTAS
 
 EDITABLE_FIELDS = ("question", "expected_answer", "answerable", "clarification_fields", "covered_scenarios", "required_facts", "expected_citations")
@@ -27,6 +28,20 @@ def audit_case_hash(case: Mapping[str, Any]) -> str:
     """Hash format emitted by audit_sealed_holdout_v2_9router._case_sha256."""
     encoded = json.dumps(case, ensure_ascii=False, sort_keys=True).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
+
+
+def normalize_direct_repair(response: Mapping[str, Any]) -> Mapping[str, Any]:
+    """Remove transport metadata and derive the required citation union."""
+    if not set(EDITABLE_FIELDS).issubset(response):
+        return response
+    fixed = {field: deepcopy(response[field]) for field in EDITABLE_FIELDS}
+    facts = fixed.get("required_facts")
+    if isinstance(facts, list):
+        fixed["expected_citations"] = list(dict.fromkeys(
+            str(cid) for fact in facts if isinstance(fact, Mapping)
+            for cid in (fact.get("supported_by") or [])
+        ))
+    return fixed
 
 
 def _quarantine_cache(path: Path) -> None:
@@ -92,7 +107,10 @@ def validate_repair(original: Mapping[str, Any], repair: Mapping[str, Any], evid
 
 def validate_verification(repair: Mapping[str, Any], verification: Mapping[str, Any]) -> None:
     facts, rows = repair["required_facts"], verification.get("facts")
-    if (verification.get("verdict") != "pass" or verification.get("scope_supported") is not True or verification.get("answer_supported") is not True or not isinstance(rows, list) or len(rows) != len(facts)): raise ValueError("independent evidence verifier rejected repair")
+    verdict = verification.get("verdict")
+    if verdict is None and verification.get("pass") is True:
+        verdict = "pass"
+    if (verdict != "pass" or verification.get("scope_supported") is not True or verification.get("answer_supported") is not True or not isinstance(rows, list) or len(rows) != len(facts)): raise ValueError("independent evidence verifier rejected repair")
     seen = set()
     for row in rows:
         index = row.get("fact_index")
@@ -151,7 +169,15 @@ def repair_candidate(payload: Mapping[str, Any], audits: Mapping[str, Mapping[st
         evidence={x:chunks[x] for x in evidence_ids}
         provenance={"case_sha256":canonical_hash(original),"audit_sha256":canonical_hash(audit),"prompt_sha256":hashlib.sha256(REPAIR_PROMPT.encode()).hexdigest(),"model":model,"round":round_number}
         response=_request_cached(cache_dir,"repair",provenance,router,prompt=REPAIR_PROMPT,payload={"case":original,"audit":audit,"evidence":list(evidence.values())},model=model)
-        fixed=response.get("repair"); failure=None
+        # The repair prompt asks the model to return the editable fields directly.
+        # Accept the legacy {"repair": {...}} envelope too, but never infer fields.
+        if isinstance(response.get("repair"), Mapping):
+            fixed = response["repair"]
+        elif isinstance(response, Mapping):
+            fixed = normalize_direct_repair(response)
+        else:
+            fixed = response
+        failure=None
         try:
             if not isinstance(fixed,Mapping): raise ValueError(str(response.get("status") or "unresolved"))
             validate_repair(original,fixed,evidence)
@@ -194,13 +220,21 @@ def publish_transaction(*,candidate_path:Path,candidate:Mapping[str,Any],report_
     finally: shutil.rmtree(stage,ignore_errors=True)
 
 def _read_jsonl(path:Path)->list[dict]: return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+def resolve_router_key(router_db: Path) -> str:
+    """Read the active 9Router key from the local DB without exposing it."""
+    key = active_router_key(router_db)
+    if not key:
+        raise RuntimeError("active 9Router key is empty")
+    return key
+
 def main(argv:list[str]|None=None)->int:
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("candidate","audit-pass-1","audit-pass-2","merged-risk","chunks","out"): p.add_argument("--"+name,type=Path,required=True)
-    p.add_argument("--round",type=int,required=True); p.add_argument("--model",default=DEFAULT_MODEL); p.add_argument("--cache-dir",type=Path); p.add_argument("--failure-diagnostics",type=Path); p.add_argument("--retries",type=int,default=2); a=p.parse_args(argv)
+    p.add_argument("--round",type=int,required=True); p.add_argument("--model",default=DEFAULT_MODEL); p.add_argument("--router-db",type=Path,default=Path(r"C:\Users\phamt\AppData\Roaming\9router\db\data.sqlite")); p.add_argument("--cache-dir",type=Path); p.add_argument("--failure-diagnostics",type=Path); p.add_argument("--retries",type=int,default=2); a=p.parse_args(argv)
     if a.round<1: raise ValueError("--round must be positive")
     payload=yaml.safe_load(a.candidate.read_text(encoding="utf-8")); cases=_validate_candidate(payload); merged=json.loads(a.merged_risk.read_text(encoding="utf-8"))
-    audits=validate_audit_coverage(cases,_read_jsonl(a.audit_pass_1),_read_jsonl(a.audit_pass_2),merged,model=a.model); chunks={str(x["chunk_id"]):x for x in _read_jsonl(a.chunks)}; requester=lambda **kw:router_request(retries=a.retries,**kw)
+    audits=validate_audit_coverage(cases,_read_jsonl(a.audit_pass_1),_read_jsonl(a.audit_pass_2),merged,model=a.model); chunks={str(x["chunk_id"]):x for x in _read_jsonl(a.chunks)}; key=resolve_router_key(a.router_db); requester=lambda **kw:router_request(retries=a.retries,key=key,**kw)
     result=repair_candidate(payload,audits,chunks,router=requester,verifier=requester,model=a.model,cache_dir=a.cache_dir or a.out.parent/"repair-cache",round_number=a.round); result.report["round"]=a.round
     if result.report["unresolved"]: atomic_write_json(a.failure_diagnostics or a.out.parent/f"repair-round-{a.round}-failed.json",result.report); return 2
     result.report["archived"]=publish_transaction(candidate_path=a.out,candidate=result.candidate,report_path=a.out.with_suffix(".repair-report.json"),report=result.report,active_dir=a.out.parent,round_number=a.round); return 0
