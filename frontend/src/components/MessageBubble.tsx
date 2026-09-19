@@ -68,7 +68,7 @@ export function MessageBubble({
   const feedbackSubmitted = message.feedbackState === 'liked' || message.feedbackState === 'disliked'
   const feedbackBusy = message.feedbackState === 'sending' || message.feedbackState === 'detail_sending'
   const feedbackDisabled =
-    message.stage !== 'completed' || !message.backendMessageId || feedbackSubmitted || feedbackBusy || Boolean(message.feedbackDetailOpen)
+    message.stage !== 'completed' || (!message.backendMessageId && !message.requestId) || feedbackSubmitted || feedbackBusy || Boolean(message.feedbackDetailOpen)
 
   return (
     <article className="message" data-role={message.role}>

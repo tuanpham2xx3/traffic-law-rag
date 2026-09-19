@@ -177,6 +177,37 @@ describe('App route integration', () => {
     expect(window.location.pathname).toBe('/chat')
   })
 
+  it('hides a failed guest session instead of exposing a manual retry action', async () => {
+    apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+    authMocks.currentAuthSession.mockResolvedValue(null)
+    apiMocks.createSession.mockResolvedValue({ status: 'error', message: 'server unavailable' })
+    window.history.replaceState(null, '', '/chat')
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    await waitFor(() => expect(apiMocks.createSession).toHaveBeenCalled())
+    await act(async () => Promise.resolve())
+    expect(screen.queryByText('server unavailable')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Xác minh lại phiên' })).toBeNull()
+  })
+
+  it('reconnects a failed guest session in the background', async () => {
+    apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+    authMocks.currentAuthSession.mockResolvedValue(null)
+    apiMocks.createSession
+      .mockResolvedValueOnce({ status: 'error', message: 'server unavailable' })
+      .mockResolvedValueOnce(readySession)
+    window.history.replaceState(null, '', '/chat')
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    await waitFor(() => expect(apiMocks.createSession).toHaveBeenCalledTimes(2), { timeout: 2500 })
+    const composer = screen.getByRole('textbox') as HTMLTextAreaElement
+    await waitFor(() => expect(composer.disabled).toBe(false))
+  })
+
   it('loads an authenticated server-backed conversation from /chat/:conversationId', async () => {
     const messages: ChatMessage[] = [
       { id: 'user-message-1', role: 'user', content: 'Loaded question', createdAt: 3 },
@@ -344,7 +375,8 @@ describe('App route integration', () => {
 
     const googleButton = await screen.findByRole('button', { name: 'Đăng nhập với Google' })
     expect((googleButton as HTMLButtonElement).disabled).toBe(true)
-    expect(screen.getByText('Phiên bảo mật chưa sẵn sàng.')).toBeTruthy()
+    expect(screen.queryByText('Phiên bảo mật chưa sẵn sàng.')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Xác minh lại phiên' })).toBeNull()
 
     await user.click(googleButton)
 

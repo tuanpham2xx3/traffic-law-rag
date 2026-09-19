@@ -595,27 +595,34 @@ export function subscribeToRequest(
 
 export async function submitFeedback(input: {
   messageId?: string
+  requestId?: string
   csrfToken?: string
   rating: FeedbackRating
   categories?: FeedbackCategory[]
   comment?: string
 }): Promise<void> {
   if (MOCK_API) return
-  if (!input.messageId) throw new ApiRequestError(400, 'feedback_unavailable', 'Feedback requires a backend message id')
+  const authenticated = hasAuthenticatedUser()
+  if (authenticated ? !input.messageId : !input.requestId) {
+    throw new ApiRequestError(400, 'feedback_unavailable', 'Feedback requires an owned backend identifier')
+  }
   if (input.categories?.some((category) => !FEEDBACK_CATEGORY_ALLOWLIST.has(category))) {
     throw new ApiRequestError(400, 'invalid_feedback_category', 'Feedback category is not allowed')
   }
-  const headers: Record<string, string> = authenticatedHeaders({ 'content-type': 'application/json' })
+  const headers: Record<string, string> = {
+    'content-type': 'application/json',
+    ...(authenticated ? authenticatedHeaders() : {}),
+  }
   if (input.csrfToken) headers['x-csrf-token'] = input.csrfToken
   const response = await fetch(`${API_BASE}/v1/feedback`, {
     method: 'POST',
     credentials: 'include',
     headers,
     body: JSON.stringify({
-      message_id: input.messageId,
+      ...(authenticated ? { message_id: input.messageId } : { request_id: input.requestId }),
       rating: input.rating,
       categories: input.categories,
-      comment: input.comment,
+      ...(authenticated && input.comment ? { comment: input.comment } : {}),
     }),
   })
   if (!response.ok) {
@@ -843,14 +850,20 @@ function normalizeProgressPayload(payload: AnswerPayload): AnswerPayload {
 function isClarificationPayload(payload: Pick<AnswerPayload, 'status' | 'stage' | 'clarification'>): boolean {
   return Boolean(
     payload.clarification &&
-      (payload.status === 'clarification_pending' ||
-        payload.status === 'needs_clarification' ||
-        payload.stage === 'needs_clarification'),
+      isClarificationState(payload),
+  )
+}
+
+function isClarificationState(payload: Pick<AnswerPayload, 'status' | 'stage'>): boolean {
+  return (
+    payload.status === 'clarification_pending' ||
+    payload.status === 'needs_clarification' ||
+    payload.stage === 'needs_clarification'
   )
 }
 
 function isCompletePayload(payload: AnswerPayload): boolean {
-  return TERMINAL_STATUSES.has(payload.status ?? '') || isClarificationPayload(payload)
+  return TERMINAL_STATUSES.has(payload.status ?? '') || isClarificationState(payload)
 }
 
 function resolveApiUrl(pathOrUrl: string): string {
