@@ -1,0 +1,7 @@
+tunnel: 6a0ec25a-994c-4a59-a6f0-7c06ad4c6edb
+credentials-file: /etc/cloudflared/6a0ec25a-994c-4a59-a6f0-7c06ad4c6edb.json
+
+ingress:
+  - hostname: apipl.tuanpq.com
+    service: http://127.0.0.1:8000
+  - service: http_status:404
