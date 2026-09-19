@@ -14,6 +14,7 @@ Browser
   -> Cloudflare Tunnel (HTTP/2)
   -> FastAPI/Uvicorn 127.0.0.1:8000 trên VPS
        -> BM25 index + chunks + lookup đọc local
+       -> 14 PDF nguồn đọc local, serve read-only qua route allowlist
        -> Gemini API qua HTTPS
        -> SQLite WAL cho session/quota/cache an toàn
 ```
@@ -52,7 +53,8 @@ Lý do: các phần này làm tăng RAM/disk/latency nhưng không cần cho dem
 | Cloudflare DNS/Tunnel | bắt buộc | FE/API hostname, TLS, WAF |
 | Gemini API | bắt buộc | key pool server-side, không đưa vào FE |
 | Vercel | bắt buộc nếu giữ FE hiện tại | chỉ nhận `VITE_*` public vars |
-| R2/object storage PDF | nên có | mở PDF nguồn đúng trang |
+| PDF local trên VPS | chốt dùng | 14 file, 55.28 MB, route read-only |
+| R2/object storage PDF | chưa cần cho demo | chỉ dùng làm backup/CDN về sau |
 | Turnstile | nên bật trước public | session guest chống abuse |
 | Supabase history | tạm hoãn cho guest demo | bật sau khi auth/history cần |
 | Telegram alert | tùy chọn giai đoạn đầu | chỉ alert outbound |
@@ -81,11 +83,17 @@ không coi swap là RAM phục vụ tải.
 | OS/package/venv | 5–8 GB |
 | app hiện tại + rollback | 1–2 GB |
 | corpus runtime + legal index | dưới 500 MB |
+| 14 PDF nguồn đã duyệt | 55.28 MB |
 | SQLite + log rotation + temp | dưới 2 GB |
 | dự phòng nâng cấp/rollback | trên 25 GB |
 
-Giữ tối đa một release hiện tại và một release rollback. Raw PDF, OCR cache,
-eval artifacts và E5 vectors không được chép lên VPS.
+Giữ tối đa một release hiện tại và một release rollback. Chỉ chép 14 PDF nguồn
+đã duyệt của corpus v2; không chép toàn bộ 125 PDF raw, OCR cache, eval
+artifacts hoặc E5 vectors lên VPS.
+
+Số đo hiện tại: 14 PDF corpus v2 = 55.28 MiB; file lớn nhất
+`ND-165-2024.pdf` = 33.46 MiB. Toàn bộ thư mục raw cũ có 125 PDF = 478.14 MiB,
+vẫn vừa disk nhưng không cần thiết và làm tăng rủi ro trỏ nhầm nguồn.
 
 ## 4. Chuẩn bị release trên máy local
 
@@ -118,6 +126,8 @@ Thư mục chuẩn:
   app/current -> releases/<git-sha>/
   corpus/releases/<corpus-version>/
   corpus/current -> releases/<corpus-version>/
+  sources/pdfs/<doc-id>.pdf
+  sources/pdf-manifest.json
   state/runtime.sqlite3
   secrets/production.env       # chmod 600
   supervisor/
@@ -135,6 +145,8 @@ Các bước:
 4. Upload app release và corpus release vào thư mục tạm.
 5. Chạy checksum, schema/provenance validation và warm-up retrieval.
 6. Chỉ sau khi pass mới đổi symlink `app/current` và `corpus/current` atomically.
+7. Copy 14 PDF từ `data/laws/workspace_v2/sources/` vào `sources/pdfs/`, đổi
+   quyền read-only và kiểm tra SHA-256 theo `pdf-manifest.json`.
 
 Có thể tái sử dụng template trong `deploy/daytona/`, nhưng đổi mọi đường dẫn
 `/home/daytona/traffic-rag` thành `/opt/traffic-rag` và dùng `traffic_rag.api.main`
@@ -189,8 +201,19 @@ Tunnel bắt buộc dùng `http2`, không dùng QUIC/UDP. Ingress phải có cat
 404 cuối cùng. WAF/rate limit đặt trước API; health endpoint chỉ dùng cho
 monitoring, không làm lộ ops data.
 
-PDF nguồn nên đặt trên R2/custom public domain hoặc static origin riêng. API
-chỉ trả `source_pdf_url` + `source_page`; không tải PDF từ R2 trong mỗi câu hỏi.
+PDF nguồn được lưu trực tiếp ở `/opt/traffic-rag/sources/pdfs/`. Backend cần
+route read-only theo allowlist `doc_id -> filename`; không nhận đường dẫn tùy ý
+từ browser và không lộ đường dẫn local. Citation API trả URL public và trang:
+
+```text
+source_url=https://apihoidapgiaothong.pqt69.site/sources/pdfs/ND-165-2024.pdf
+page_start=43
+```
+
+FE mở `${source_url}#page=${page_start}` trong tab mới. Cloudflare được phép
+cache PDF; manifest/checksum vẫn là nguồn xác thực. Đây là hạng mục cần triển
+khai vì citation model hiện có `page_start/page_end` nhưng FE chưa có nút mở
+PDF và backend chưa expose static PDF route.
 
 ## 8. FE Vercel
 
@@ -238,7 +261,7 @@ Chạy tối thiểu:
 2. 5 câu thiếu context: hệ thống hỏi/khước từ có kiểm soát, không bịa.
 3. 20 request tuần tự và burst 5 request.
 4. Refresh browser guest: session tự reconnect, không hiện thông báo treo.
-5. Click citation: đúng văn bản, đúng PDF, đúng trang.
+5. Click citation: đúng văn bản, đúng PDF, đúng trang; URL không chứa local path.
 6. Reload/stop-start Supervisor: API và tunnel tự hồi phục.
 
 ### Gate E — rollback
@@ -267,7 +290,9 @@ Chạy tối thiểu:
 - [ ] Tunnel token/credentials và protocol HTTP/2.
 - [ ] Gemini key pool, quota và ngân sách.
 - [ ] Turnstile site/secret key.
-- [ ] Nơi host PDF và URL mở đúng trang.
+- [x] Host 14 PDF đã duyệt trực tiếp trên VPS (55.28 MB).
+- [ ] Backend static PDF route + allowlist + checksum manifest.
+- [ ] FE nút mở PDF với `#page=<page_start>`.
 - [ ] Quyết định bật/tắt Supabase history cho demo.
 - [ ] Telegram alert hoặc uptime monitor (có thể để phase 2).
 - [ ] Corpus runtime bundle v2 có lookup + manifest + checksum.
