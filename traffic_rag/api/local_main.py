@@ -18,6 +18,7 @@ def _local_public_environment() -> dict[str, str]:
         name: value
         for name, value in os.environ.items()
         if not (name.startswith("TRAFFIC_RAG_") and SECRET_NAME_RE.search(name))
+        and name != "GEMINI_API_KEYS"
     }
 
 
