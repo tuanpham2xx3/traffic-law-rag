@@ -22,7 +22,7 @@ const EXPLICIT_MOCK_API = import.meta.env.VITE_TRAFFIC_RAG_MOCK === 'true'
 const MOCK_API =
   EXPLICIT_MOCK_API ||
   (import.meta.env.MODE !== 'production' && import.meta.env.VITE_TRAFFIC_RAG_MOCK !== 'false' && !API_BASE)
-const PUBLIC_HOST = import.meta.env.VITE_TRAFFIC_RAG_PUBLIC_HOST ?? 'hoidapgiaothong.pqt69.site'
+const PUBLIC_HOST = import.meta.env.VITE_TRAFFIC_RAG_PUBLIC_HOST ?? 'pl.tuanpq.com'
 
 const EVENT_TYPES: RequestStage[] = [
   'accepted',

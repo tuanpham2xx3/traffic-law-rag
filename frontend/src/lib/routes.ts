@@ -5,7 +5,7 @@ export type PublicRoute =
   | { surface: 'history' }
   | { surface: 'not_found'; path: string }
 
-export const DEFAULT_OPS_HOST = 'opshoidapgiaothong.pqt69.site'
+export const DEFAULT_OPS_HOST = 'apipl.tuanpq.com'
 
 export function parsePublicRoute(pathname: string): PublicRoute {
   const normalized = normalizePath(pathname)
