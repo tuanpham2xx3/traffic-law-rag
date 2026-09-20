@@ -29,7 +29,7 @@ The identical quality outcome across three runs indicates stable model behavior 
 
 ## Daily usage
 
-The persistent ledger recorded exactly 30 calls for each redacted key, confirming round-robin distribution. Each key retained 420 calls of the 450-call safe budget for the current provider day.
+The persistent benchmark ledger recorded exactly 30 calls for each redacted key, confirming round-robin distribution. The ledger therefore leaves 420 benchmark calls per key inside the 450-call safe budget. A few direct preflight probes made before the ledger run must still be treated as additional provider usage, so the ledger is not presented as Google's authoritative remaining-quota value.
 
 ## Remaining failures
 
