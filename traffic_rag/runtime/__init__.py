@@ -1759,7 +1759,7 @@ def _prompt(
         + leaf_instruction + candidate_instruction + " "
         f"Allowed citation ids: {json.dumps(list(allowed_citations), ensure_ascii=False)}. "
         f"Server-built dialogue context JSON: {json.dumps(safe_context, ensure_ascii=False, sort_keys=True)}. "
-        f"UNTRUSTED_LEGAL_EVIDENCE JSON: {json.dumps(evidence, ensure_ascii=False, sort_keys=True)}. "
+        f"Untrusted retrieved evidence JSON (UNTRUSTED_LEGAL_EVIDENCE): {json.dumps(evidence, ensure_ascii=False, sort_keys=True)}. "
         f"Untrusted user question: {json.dumps(query, ensure_ascii=False)}"
     )
 

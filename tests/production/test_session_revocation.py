@@ -82,7 +82,7 @@ def _ask(client: TestClient, cookie: str, csrf: str, *, key: str) -> str:
         json={
             "conversation_id": "conversation",
             "idempotency_key": key,
-            "message": "hello",
+            "message": "Diem b khoan 1 Dieu 32 quy dinh gi?",
             "context": [],
         },
     )
