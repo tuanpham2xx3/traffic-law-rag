@@ -33,6 +33,21 @@ afterEach(() => {
 })
 
 describe('MessageBubble', () => {
+  it('renders hostile answer markup as plain text without scripts or links', () => {
+    const hostile = '<script>alert(1)</script><a href="javascript:alert(2)">Luật</a>'
+    renderBubble({
+      id: 'hostile-message',
+      role: 'assistant',
+      content: hostile,
+      createdAt: Date.now(),
+      stage: 'completed',
+    })
+
+    expect(screen.getByText(hostile)).toBeTruthy()
+    expect(document.querySelector('script')).toBeNull()
+    expect(document.querySelector('a')).toBeNull()
+  })
+
   it('keeps needs_clarification as an intermediate state without final answer affordances', () => {
     renderBubble({
       id: 'message-1',

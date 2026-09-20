@@ -4,12 +4,30 @@ import {
   mergeCitationDetails,
   normalizeCitations,
   resolveCitations,
+  validatePublicApiBase,
 } from './api'
 
 afterEach(() => {
   vi.unstubAllEnvs()
   vi.restoreAllMocks()
   vi.resetModules()
+})
+
+describe('validatePublicApiBase', () => {
+  it.each([
+    'http://apipl.tuanpq.com',
+    'https://user:password@apipl.tuanpq.com',
+    'https://localhost:8000',
+    'https://127.0.0.1:8000',
+    'https://192.168.1.20',
+    'https://10.0.0.8',
+  ])('rejects unsafe production API base %s', (value) => {
+    expect(() => validatePublicApiBase(value, 'production')).toThrow(/production API base/i)
+  })
+
+  it('accepts the configured public HTTPS backend', () => {
+    expect(validatePublicApiBase('https://apipl.tuanpq.com/', 'production')).toBe('https://apipl.tuanpq.com')
+  })
 })
 
 describe('normalizeCitations', () => {

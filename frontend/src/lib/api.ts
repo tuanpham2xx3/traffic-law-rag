@@ -12,7 +12,40 @@ import type {
 } from '../types'
 import { displayTextFromCitationId } from './citationDisplay'
 
-const API_BASE = import.meta.env.VITE_TRAFFIC_RAG_API_BASE?.replace(/\/$/, '') ?? ''
+export function validatePublicApiBase(rawValue: string | undefined, mode: string): string {
+  const value = (rawValue ?? '').trim().replace(/\/$/, '')
+  if (!value) {
+    if (mode === 'production') throw new Error('Production API base is required')
+    return ''
+  }
+
+  let parsed: URL
+  try {
+    parsed = new URL(value)
+  } catch {
+    throw new Error('Production API base must be a valid URL')
+  }
+  if (parsed.username || parsed.password) {
+    throw new Error('Production API base must not contain credentials')
+  }
+  if (mode === 'production') {
+    const host = parsed.hostname.toLowerCase()
+    const privateHost =
+      host === 'localhost' ||
+      host === '::1' ||
+      host.endsWith('.local') ||
+      /^127\./.test(host) ||
+      /^10\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^172\.(?:1[6-9]|2\d|3[01])\./.test(host)
+    if (parsed.protocol !== 'https:' || privateHost) {
+      throw new Error('Production API base must use public HTTPS')
+    }
+  }
+  return value
+}
+
+const API_BASE = validatePublicApiBase(import.meta.env.VITE_TRAFFIC_RAG_API_BASE, import.meta.env.MODE)
 const OPS_BASE =
   import.meta.env.VITE_TRAFFIC_RAG_OPS_BASE?.replace(/\/$/, '') ||
   (import.meta.env.VITE_TRAFFIC_RAG_OPS_HOST ? `https://${import.meta.env.VITE_TRAFFIC_RAG_OPS_HOST}` : '')
