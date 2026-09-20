@@ -1,0 +1,721 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import {
+  answerTextFromPayload,
+  mergeCitationDetails,
+  normalizeCitations,
+  resolveCitations,
+  validatePublicApiBase,
+} from './api'
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+  vi.restoreAllMocks()
+  vi.resetModules()
+})
+
+describe('validatePublicApiBase', () => {
+  it.each([
+    'http://apipl.tuanpq.com',
+    'https://user:password@apipl.tuanpq.com',
+    'https://localhost:8000',
+    'https://127.0.0.1:8000',
+    'https://192.168.1.20',
+    'https://10.0.0.8',
+  ])('rejects unsafe production API base %s', (value) => {
+    expect(() => validatePublicApiBase(value, 'production')).toThrow(/production API base/i)
+  })
+
+  it('accepts the configured public HTTPS backend', () => {
+    expect(validatePublicApiBase('https://apipl.tuanpq.com/', 'production')).toBe('https://apipl.tuanpq.com')
+  })
+})
+
+describe('normalizeCitations', () => {
+  it('maps string citations into inspectable source records', () => {
+    const citations = normalizeCitations({
+      citations: ['chunk-1'],
+      source_verdict: 'passed',
+    })
+
+    expect(citations[0]).toMatchObject({
+      id: 'chunk-1',
+      provision: 'chunk-1',
+      verifierStatus: 'passed',
+    })
+  })
+
+  it('formats structured legal citation IDs for display without changing the raw id', () => {
+    const citations = normalizeCitations({
+      citations: ['ND-168-2024::dieu_12::khoan_5::diem_a::0287'],
+      source_verdict: 'passed',
+    })
+
+    expect(citations[0]).toMatchObject({
+      id: 'ND-168-2024::dieu_12::khoan_5::diem_a::0287',
+      title: 'Nghị định 168/2024/NĐ-CP',
+      provision: 'Điều 12, khoản 5, điểm a',
+    })
+  })
+
+  it('maps snake_case citation metadata from backend payloads', () => {
+    const citations = normalizeCitations({
+      citations: [
+        {
+          id: 'chunk-2',
+          title: 'Van ban mau',
+          provision: 'Dieu 6',
+          effective_date: '2025-01-01',
+          effective_date_verified: true,
+          verifier_status: 'passed',
+        } as never,
+      ],
+    })
+
+    expect(citations[0]).toMatchObject({
+      effectiveDate: '2025-01-01',
+      effectiveDateVerified: true,
+      verifierStatus: 'passed',
+    })
+  })
+
+  it('merges resolved citation details without changing citation order', () => {
+    const merged = mergeCitationDetails(
+      [{ id: 'chunk-1', provision: 'chunk-1' }, { id: 'chunk-2', provision: 'chunk-2' }],
+      [{ id: 'chunk-2', title: 'Van ban 2', fullText: 'Nguyen van 2' }],
+    )
+
+    expect(merged.map((citation) => citation.id)).toEqual(['chunk-1', 'chunk-2'])
+    expect(merged[0]).toMatchObject({ provision: 'chunk-1', sourceUnavailable: true })
+    expect(merged[1]).toMatchObject({ title: 'Van ban 2', fullText: 'Nguyen van 2' })
+  })
+
+  it('marks unresolved citations unavailable by exact ID only', () => {
+    const merged = mergeCitationDetails(
+      [{ id: 'chunk-1', provision: 'chunk-1' }, { id: 'chunk-10', provision: 'chunk-10' }],
+      [{ id: 'chunk-10', title: 'Dung ID', fullText: 'Noi dung dung ID' }, { id: '', title: 'Bo qua' }],
+    )
+
+    expect(merged).toMatchObject([
+      { id: 'chunk-1', sourceUnavailable: true },
+      { id: 'chunk-10', title: 'Dung ID', sourceUnavailable: false },
+    ])
+  })
+})
+
+describe('resolveCitations', () => {
+  it('sends only citation IDs and maps backend detail fields', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      citations: [{
+        id: 'LAW-TEST::dieu_6::0001',
+        doc_id: 'LAW-TEST',
+        title: 'Luật kiểm thử',
+        official_symbol: '01/2026/QH-TEST',
+        provision: 'Điều 6 khoản 5 điểm d',
+        text: 'Nội dung điều khoản.',
+        content_hash: 'sha256:testhash',
+        corpus_version: 'corpus-test',
+        verifier_status: 'passed',
+        effective_date_verified: true,
+      }],
+      missing: [],
+    })))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await expect(resolveCitations(['LAW-TEST::dieu_6::0001'])).resolves.toMatchObject([
+      {
+        id: 'LAW-TEST::dieu_6::0001',
+        docId: 'LAW-TEST',
+        officialSymbol: '01/2026/QH-TEST',
+        text: 'Nội dung điều khoản.',
+        contentHash: 'sha256:testhash',
+        corpusVersion: 'corpus-test',
+        verifierStatus: 'passed',
+        effectiveDateVerified: true,
+      },
+    ])
+
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('/v1/citations/resolve'), {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ citation_ids: ['LAW-TEST::dieu_6::0001'] }),
+    })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(Object.keys(body)).toEqual(['citation_ids'])
+    expect(body).not.toHaveProperty('answer')
+    expect(body).not.toHaveProperty('message')
+    expect(body).not.toHaveProperty('question')
+  })
+})
+
+describe('demo guest history APIs', () => {
+  it('loads history with the per-tab identifier and no bearer token', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ conversations: [] })))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { loadConversations } = await import('./api')
+    await loadConversations('tab-demo')
+
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/conversations', {
+      method: 'GET',
+      credentials: 'include',
+      headers: { accept: 'application/json', 'x-tab-id': 'tab-demo' },
+    })
+  })
+})
+
+describe('answerTextFromPayload', () => {
+  it('uses a controlled refused fallback when no answer is present', () => {
+    expect(answerTextFromPayload({ status: 'refused' })).toContain('từ chối trả lời')
+  })
+
+  it('uses a controlled failed fallback when no answer is present', () => {
+    expect(answerTextFromPayload({ status: 'failed', ok: false })).toContain('không thể trả lời an toàn')
+  })
+})
+
+describe('session and ask API', () => {
+  it('creates a mock session without secrets in local mode', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', '')
+    vi.stubEnv('VITE_TRAFFIC_RAG_MOCK', '')
+
+    const { createSession: createMockSession } = await import('./api')
+    await expect(createMockSession()).resolves.toMatchObject({
+      status: 'ready',
+      csrfToken: 'mock-csrf',
+      mock: true,
+    })
+  })
+
+  it('lets explicit mock mode override a configured API base for local smoke tests', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubEnv('VITE_TRAFFIC_RAG_MOCK', 'true')
+
+    const { createSession: createMockSession } = await import('./api')
+    await expect(createMockSession()).resolves.toMatchObject({
+      status: 'ready',
+      csrfToken: 'mock-csrf',
+      mock: true,
+    })
+  })
+
+  it('sends ask requests with credentials, csrf, idempotency, and no client-built context', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({
+        request_id: 'req-1',
+        event_url: '/v1/requests/req-1/events',
+        conversation_id: 'conversation-1',
+      }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { ask } = await import('./api')
+    await expect(
+      ask(
+        { status: 'ready', csrfToken: 'csrf-1', expiresAt: 9999999999, mock: false },
+        {
+          conversationId: 'thread-1',
+          idempotencyKey: 'msg-1',
+          message: 'question',
+        },
+      ),
+    ).resolves.toEqual({
+      requestId: 'req-1',
+      eventUrl: '/v1/requests/req-1/events',
+      conversationId: 'conversation-1',
+    })
+
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/ask', {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'content-type': 'application/json',
+        'x-csrf-token': 'csrf-1',
+      },
+      body: JSON.stringify({
+        conversation_id: 'thread-1',
+        idempotency_key: 'msg-1',
+        message: 'question',
+      }),
+    })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(Object.keys(body).sort()).toEqual(['conversation_id', 'idempotency_key', 'message'])
+    expect(body).not.toHaveProperty('context')
+    expect(body).not.toHaveProperty('messages')
+    expect(body).not.toHaveProperty('model_id')
+    expect(body).not.toHaveProperty('task_role')
+    expect(body).not.toHaveProperty('user_id')
+    expect(body).not.toHaveProperty('memory')
+    expect(body).not.toHaveProperty('slot')
+  })
+
+  it('omits conversation_id when the caller has no server conversation id yet', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({
+        request_id: 'req-new-chat',
+        event_url: '/v1/requests/req-new-chat/events',
+        conversation_id: 'conversation-1',
+      }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { ask } = await import('./api')
+    await ask(
+      { status: 'ready', csrfToken: 'csrf-1', expiresAt: 9999999999, mock: false },
+      {
+        idempotencyKey: 'msg-new-chat',
+        message: 'first question',
+      },
+    )
+
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body).toEqual({
+      idempotency_key: 'msg-new-chat',
+      message: 'first question',
+    })
+    expect(body).not.toHaveProperty('conversation_id')
+  })
+
+  it('forwards opaque demo tab and conversation identifiers', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ request_id: 'req-demo', event_url: '/events', conversation_id: 'conversation-demo' }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const { ask } = await import('./api')
+
+    await ask(
+      { status: 'ready', csrfToken: 'csrf-1', expiresAt: 9999999999, mock: false },
+      {
+        conversationId: 'conversation-demo',
+        tabId: 'tab-demo',
+        idempotencyKey: 'msg-demo',
+        message: 'question',
+      },
+    )
+
+    const init = fetchMock.mock.calls[0][1]
+    expect(init.headers).toMatchObject({ 'x-tab-id': 'tab-demo' })
+    expect(JSON.parse(init.body)).toMatchObject({
+      conversation_id: 'conversation-demo',
+      tab_id: 'tab-demo',
+    })
+  })
+
+  it('does not send browser-built context because the backend owns conversation memory', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ request_id: 'req-followup', event_url: '/events', conversation_id: 'local' }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const { ask } = await import('./api')
+
+    await ask(
+      { status: 'ready', csrfToken: 'csrf-1', expiresAt: 9999999999, mock: false },
+      {
+        idempotencyKey: 'msg-followup',
+        message: 'Vậy áp dụng cho xe gì?',
+        context: [
+          { role: 'user', content: 'Điểm c khoản 7 Điều 7 quy định gì?' },
+          { role: 'assistant', content: 'Câu trả lời', source_verdict: 'passed', citation_ids: ['chunk-1'] },
+        ],
+      },
+    )
+
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body).not.toHaveProperty('context')
+  })
+
+  it('sends selected client tags as untrusted ask metadata', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({
+        request_id: 'req-tags',
+        event_url: '/v1/requests/req-tags/events',
+        conversation_id: 'conversation-1',
+      }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { ask } = await import('./api')
+    await ask(
+      { status: 'ready', csrfToken: 'csrf-1', expiresAt: 9999999999, mock: false },
+      {
+        idempotencyKey: 'msg-tags',
+        message: 'nộp phạt ở đâu?',
+        clientTags: ['motorbike', 'driver_points'],
+      },
+    )
+
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body.client_tags).toEqual(['motorbike', 'driver_points'])
+  })
+
+  it.each([
+    ['answer', { clarification_id: 'clarify-1', clarification_action: 'answer' }],
+    ['cancel', { clarification_id: 'clarify-1', clarification_action: 'cancel' }],
+    ['new_question', { clarification_id: 'clarify-1', clarification_action: 'new_question' }],
+  ] as const)('sends exact clarification %s ask payload', async (action, expectedClarificationFields) => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({
+        request_id: 'req-clarify',
+        event_url: '/v1/requests/req-clarify/events',
+        conversation_id: 'conversation-1',
+      }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { ask } = await import('./api')
+    await ask(
+      { status: 'ready', csrfToken: 'csrf-1', expiresAt: 9999999999, mock: false },
+      {
+        conversationId: 'conversation-1',
+        idempotencyKey: `msg-${action}`,
+        message: action === 'new_question' ? 'new question' : 'clarifying reply',
+        clarificationId: 'clarify-1',
+        clarificationAction: action,
+      },
+    )
+
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(Object.keys(body).sort()).toEqual([
+      'clarification_action',
+      'clarification_id',
+      'conversation_id',
+      'idempotency_key',
+      'message',
+    ])
+    expect(body).toEqual({
+      conversation_id: 'conversation-1',
+      idempotency_key: `msg-${action}`,
+      message: action === 'new_question' ? 'new question' : 'clarifying reply',
+      ...expectedClarificationFields,
+    })
+  })
+})
+
+describe('ops API usage', () => {
+  it('loads protected usage rows without sending provider credentials', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubEnv('VITE_TRAFFIC_RAG_OPS_BASE', 'https://ops.example.test')
+    vi.resetModules()
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({
+        models: [{
+          project_id: 'project-a',
+          model_id: 'gemini-3.1-flash-lite',
+          limits: { rpm: 12, rpd: 450, tpm: 225000 },
+          usage: {
+            rpm: 4,
+            rpd: 120,
+            input_tpm: 1200,
+            daily_input_tokens: 40000,
+            daily_output_tokens: 8000,
+            daily_thought_tokens: 3000,
+            daily_total_tokens: 51000,
+          },
+          utilization: { rpm: 0.3333, rpd: 0.2667, tpm: 0.0053 },
+          alert_level: 'normal',
+          minute_reset_at: 1,
+          daily_reset_at: 2,
+        }],
+      }), { status: 200 }),
+    )
+
+    const { getApiUsage } = await import('./api')
+    await expect(getApiUsage()).resolves.toHaveLength(1)
+    expect(fetchMock).toHaveBeenCalledWith('https://ops.example.test/ops/api-usage', {
+      method: 'GET',
+      credentials: 'include',
+      headers: { accept: 'application/json' },
+    })
+  })
+})
+
+describe('request status, errors, and feedback API', () => {
+  it('fetches request status with credentials in real API mode', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ status: 'completed', answer: 'done' }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { getRequestStatus } = await import('./api')
+    const payload = await getRequestStatus('request 1')
+
+    expect(payload).toMatchObject({ status: 'completed', answer: 'done' })
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/requests/request%201', {
+      method: 'GET',
+      credentials: 'include',
+    })
+  })
+
+  it('polls until a terminal request status', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve({ status: 'completed', answer: 'done' }),
+      }),
+    )
+
+    const { pollRequestStatus } = await import('./api')
+    const stages: string[] = []
+    const payload = await pollRequestStatus('request-2', { onStage: (stage) => stages.push(stage) })
+
+    expect(payload.answer).toBe('done')
+    expect(stages).toEqual(['completed'])
+  })
+
+  it('uses backend stage for polling progress and unwraps terminal result payloads', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({ status: 'processing', stage: 'generating' }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({
+          request_id: 'request-stage',
+          status: 'completed',
+          stage: 'completed',
+          result: { ok: true, answer: 'done from result', citations: ['LAW-1'] },
+        }),
+      })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { pollRequestStatus } = await import('./api')
+    const stages: string[] = []
+    const payload = await pollRequestStatus('request-stage', { onStage: (stage) => stages.push(stage) })
+
+    expect(payload.answer).toBe('done from result')
+    expect(payload.citations).toEqual(['LAW-1'])
+    expect(stages).toEqual(['generating', 'completed'])
+  })
+
+  it('polls until a needs_clarification user-action payload', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve({
+          status: 'clarification_pending',
+          stage: 'needs_clarification',
+          request_id: 'request-clarify',
+          clarification: {
+            clarification_id: 'clarify-1',
+            question: 'Ban dang hoi ve loai xe nao?',
+            choices: [{ value: 'motorcycle', label: 'Xe may' }],
+          },
+        }),
+      }),
+    )
+
+    const { pollRequestStatus } = await import('./api')
+    const stages: string[] = []
+    const payload = await pollRequestStatus('request-clarify', { onStage: (stage) => stages.push(stage) })
+
+    expect(payload.status).toBe('clarification_pending')
+    expect(payload.clarification?.clarification_id).toBe('clarify-1')
+    expect(stages).toEqual(['needs_clarification'])
+  })
+
+  it.each(['refused', 'failed', 'expired', 'cancelled', 'rejected'])('polls until terminal %s status', async (status) => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve({ status }),
+      }),
+    )
+
+    const { pollRequestStatus } = await import('./api')
+    const payload = await pollRequestStatus(`request-${status}`)
+
+    expect(payload.status).toBe(status)
+  })
+
+  it('subscribes to the BE-16 status SSE event and completes from payload status', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const listeners = new Map<string, (event: MessageEvent) => void>()
+    const close = vi.fn()
+    const EventSourceMock = vi.fn(function EventSourceMock(this: {
+      addEventListener: (type: string, listener: (event: MessageEvent) => void) => void
+      close: () => void
+      onerror: null
+    }) {
+      this.addEventListener = vi.fn((type: string, listener: (event: MessageEvent) => void) => {
+        listeners.set(type, listener)
+      })
+      this.close = close
+      this.onerror = null
+    })
+    vi.stubGlobal('EventSource', EventSourceMock)
+
+    const { subscribeToRequest } = await import('./api')
+    const stages: string[] = []
+    const completed: unknown[] = []
+    subscribeToRequest('/v1/requests/request-sse/events', {
+      onStage: (stage) => stages.push(stage),
+      onCompleted: (payload) => completed.push(payload),
+      onError: (message) => {
+        throw new Error(message)
+      },
+    })
+
+    expect(EventSourceMock).toHaveBeenCalledWith('https://api.example.test/v1/requests/request-sse/events', {
+      withCredentials: true,
+    })
+    expect([...listeners.keys()]).toEqual(['status'])
+
+    listeners.get('status')?.(new MessageEvent('status', {
+      data: JSON.stringify({
+        request_id: 'request-sse',
+        status: 'completed',
+        stage: 'completed',
+        result: { ok: true, answer: 'done over sse' },
+      }),
+    }))
+
+    expect(stages).toEqual(['completed'])
+    expect(completed).toMatchObject([{ status: 'completed', answer: 'done over sse' }])
+    expect(close).toHaveBeenCalled()
+  })
+
+  it('sends guest request-scoped feedback without account identifiers', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { submitFeedback } = await import('./api')
+    await submitFeedback({
+      requestId: 'request-1',
+      csrfToken: 'csrf-1',
+      rating: 'like',
+      categories: ['helpful'],
+    })
+
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/feedback', {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'content-type': 'application/json',
+        'x-csrf-token': 'csrf-1',
+      },
+      body: JSON.stringify({
+        request_id: 'request-1',
+        rating: 'like',
+        categories: ['helpful'],
+      }),
+    })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(Object.keys(body).sort()).toEqual(['categories', 'rating', 'request_id'])
+    expect(body).not.toHaveProperty('conversation_id')
+    expect(body).not.toHaveProperty('message_id')
+    expect(body).not.toHaveProperty('user_id')
+    expect(body).not.toHaveProperty('model_id')
+    expect(body).not.toHaveProperty('task_role')
+  })
+
+  it('resolves citation detail through the backend only', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      citations: [{
+        id: 'chunk-1',
+        doc_id: 'LAW-1',
+        title: 'Van ban 1',
+        official_symbol: '01/2026/QH',
+        provision: 'Dieu 6 khoan 5 diem d',
+        text: 'Nguyen van diem d',
+        content_hash: 'sha256:test',
+        corpus_version: 'corpus-v1-test',
+      }],
+      missing: [],
+    })))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { resolveCitations } = await import('./api')
+    await expect(resolveCitations(['chunk-1', 'chunk-1'])).resolves.toMatchObject([
+      {
+        id: 'chunk-1',
+        docId: 'LAW-1',
+        officialSymbol: '01/2026/QH',
+        fullText: 'Nguyen van diem d',
+      },
+    ])
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/citations/resolve', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ citation_ids: ['chunk-1'] }),
+    })
+    expect(Object.keys(JSON.parse(fetchMock.mock.calls[0][1].body))).toEqual(['citation_ids'])
+  })
+
+  it('surfaces feedback failures without returning a successful acknowledgement', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 503 }))
+
+    const { submitFeedback } = await import('./api')
+
+    await expect(submitFeedback({ requestId: 'request-1', rating: 'dislike' })).rejects.toMatchObject({
+      status: 503,
+      kind: 'runtime_unavailable',
+    })
+  })
+
+  it.each([
+    [400, 'Nội dung chưa thể gửi', true, false],
+    [422, 'Nội dung chưa thể gửi', true, false],
+    [401, 'được khôi phục', true, true],
+    [403, 'được khôi phục', true, true],
+    [429, 'tiếp nhận nhiều câu hỏi', true, false],
+    [503, 'tạm thời chưa thể trả lời an toàn', true, false],
+  ])('maps HTTP %i into a product recovery state', async (status, expected, preserveComposer, requiresSessionRecovery) => {
+    const { ApiRequestError, userFacingErrorState } = await import('./api')
+    const recovery = userFacingErrorState(new ApiRequestError(status, 'kind', `${status}`))
+
+    expect(recovery.message).toContain(expected)
+    expect(recovery.preserveComposer).toBe(preserveComposer)
+    expect(recovery.requiresSessionRecovery).toBe(requiresSessionRecovery)
+    expect(recovery.message).not.toMatch(/CSRF|CORS|provider|fail closed/i)
+  })
+
+  it('maps disabled backend history to a history-specific recovery message', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ detail: 'history unavailable' }), { status: 503 }),
+    ))
+
+    const historyApi = await import('./api')
+
+    await expect(historyApi.loadConversations('tab-1')).rejects.toMatchObject({
+      status: 503,
+      kind: 'history_unavailable',
+    })
+
+    try {
+      await historyApi.loadConversations('tab-1')
+    } catch (error) {
+      expect(historyApi.userFacingError(error)).toContain('Lịch sử hội thoại chưa được bật')
+    }
+  })
+})

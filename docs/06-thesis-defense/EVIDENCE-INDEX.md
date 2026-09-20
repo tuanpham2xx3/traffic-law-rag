@@ -16,6 +16,7 @@
 | Answer/citation pilot | `data/laws/workspace_v2/eval/gold_scale_150/answer_dev_138/README.md` |
 | Pilot Flash 10 câu | `data/laws/workspace_v2/eval/gold_scale_150/answer_dev_138/pilot_balanced_10_flash/rf10_1_answer_benchmark_report.json` |
 | Ràng buộc VPS demo | `docs/05-phase-plans/vps-2c-2gb-40gb-demo-constraints.md` |
+| Biên bản deploy FE/BE public demo và thông số nghiệm thu | `docs/07-production/public-demo-deployment-verification-2026-09-21.md` |
 | Script tạo retrieval Gold view | `scripts/build_gold_scale_retrieval_view.py` |
 | Script tạo answer benchmark input | `scripts/prepare_gold_scale_answer_inputs.py` |
 | Script pilot qua 9Router | `scripts/run_gold_scale_answer_9router.py` |

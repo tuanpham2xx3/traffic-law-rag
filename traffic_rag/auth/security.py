@@ -6,12 +6,14 @@ import base64
 import asyncio
 import hashlib
 import hmac
+import ipaddress
 import json
+import re
 import secrets
 import time
 import uuid
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any, Callable, Mapping
 
 import httpx
 import jwt
@@ -21,6 +23,91 @@ from traffic_rag.config import ProductionConfig
 
 class AuthError(PermissionError):
     pass
+
+
+DEVICE_TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]{43}$")
+
+
+@dataclass(frozen=True)
+class DemoIdentity:
+    """Pseudonymous demo owner derived without retaining a raw client IP."""
+
+    owner_hash: str
+    network_hash: str
+    device_token: str
+    device_token_issued: bool
+
+
+class DemoIdentityResolver:
+    """Resolve a demo identity while trusting proxy headers only on loopback."""
+
+    def __init__(self, secret: str) -> None:
+        if len(secret) < 32:
+            raise AuthError("demo identity secret must be at least 32 characters")
+        self._secret = secret.encode("utf-8")
+
+    @staticmethod
+    def new_device_token() -> str:
+        token = secrets.token_urlsafe(32)
+        if not DEVICE_TOKEN_RE.fullmatch(token):  # defensive: token_urlsafe(32) is 43 chars
+            raise AuthError("failed to generate device token")
+        return token
+
+    @staticmethod
+    def validate_device_token(token: str) -> str:
+        if not DEVICE_TOKEN_RE.fullmatch(token or ""):
+            raise AuthError("invalid demo device token")
+        return token
+
+    @staticmethod
+    def _header(headers: Mapping[str, str], name: str) -> str | None:
+        wanted = name.casefold()
+        for key, value in headers.items():
+            if str(key).casefold() == wanted:
+                return str(value).strip()
+        return None
+
+    @staticmethod
+    def _network(value: str) -> str:
+        try:
+            address = ipaddress.ip_address(value.strip())
+        except ValueError as exc:
+            raise AuthError("invalid client IP address") from exc
+        if isinstance(address, ipaddress.IPv4Address):
+            return str(address)
+        return str(ipaddress.ip_network(f"{address}/64", strict=False))
+
+    def _digest(self, label: str, value: str) -> str:
+        return hmac.new(
+            self._secret,
+            f"traffic-rag-demo:{label}\0{value}".encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()
+
+    def resolve(
+        self,
+        *,
+        peer_host: str,
+        headers: Mapping[str, str],
+        device_token: str | None,
+    ) -> DemoIdentity:
+        try:
+            peer = ipaddress.ip_address(peer_host.strip())
+        except ValueError as exc:
+            raise AuthError("invalid peer IP address") from exc
+        forwarded = self._header(headers, "CF-Connecting-IP")
+        client_ip = forwarded if peer.is_loopback and forwarded else str(peer)
+        network = self._network(client_ip)
+        issued = device_token is None or device_token == ""
+        token = self.new_device_token() if issued else self.validate_device_token(device_token)
+        network_hash = self._digest("network", network)
+        owner_hash = self._digest("owner", f"{token}\0{network}")
+        return DemoIdentity(
+            owner_hash=owner_hash,
+            network_hash=network_hash,
+            device_token=token,
+            device_token_issued=issued,
+        )
 
 
 def hash_token(value: str) -> str:
