@@ -24,7 +24,7 @@ from traffic_rag.runtime.cache import sha256_text
 
 
 DEFAULT_ENV_PATH = Path("config/gemini.keys.env")
-DEFAULT_MODEL_ID = "gemini-3.1-flash-lite"
+DEFAULT_MODEL_ID = "gemini-3.5-flash-lite"
 CONFIG_VERSION = "phase7-gemini-runtime-v1"
 RATE_LIMIT_ERRORS = {"rate_limit", "quota_exceeded"}
 GEMMA4_MODELS = {"gemma-4-26b-a4b-it", "gemma-4-31b-it"}
@@ -34,7 +34,7 @@ def default_usage_limits(model_id: str) -> tuple[int, int, int | None]:
     """Return safe 90%-RPD profiles; RPM remains capped at 12."""
     if model_id in GEMMA4_MODELS:
         return 12, 1350, None
-    if model_id == "gemini-3.1-flash-lite":
+    if model_id in {"gemini-3.1-flash-lite", "gemini-3.5-flash-lite"}:
         return 12, 450, 225_000
     return 12, 400, 200_000
 
@@ -168,7 +168,7 @@ def config_from_env(
 ) -> GeminiRuntimeConfig:
     values = dict(load_env_file(env_path))
     values.update(env if env is not None else os.environ)
-    api_keys = parse_key_pool(values.get("GEMINI_API_KEYS"))
+    api_keys = parse_key_pool(values.get("GEMINI_API_KEYS") or values.get("GEMINI_API_KEY"))
     model_id = values.get("GEMINI_PRIMARY_MODEL", DEFAULT_MODEL_ID)
     default_rpm, default_daily, default_tpm = default_usage_limits(model_id)
     profiles_path = Path(

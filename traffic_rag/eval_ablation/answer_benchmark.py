@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 import json
 import re
 import statistics
@@ -334,6 +335,7 @@ def run_benchmark(
     prompt_variant: str = PROMPT_VARIANT_V1,
     resume_results_path: Path | None = None,
     runtime: GeminiRuntime | None = None,
+    model_id: str = MODEL_LOCK,
 ) -> dict[str, Any]:
     if prompt_variant not in PROMPT_VARIANTS:
         raise ValueError(f"unsupported prompt_variant={prompt_variant!r}")
@@ -342,8 +344,10 @@ def run_benchmark(
     chunks = _load_chunks(chunks_path)
     selected = select_cases(cases, retrieval, max_cases=max_cases)
     config = config_from_env({}, env_path=gemini_env) if runtime is None else runtime.config
-    if config.model_id != MODEL_LOCK:
-        raise ValueError(f"RF10.1 requires {MODEL_LOCK}, got {config.model_id}")
+    if runtime is None and config.model_id != model_id:
+        config = replace(config, model_id=model_id)
+    elif runtime is not None and config.model_id != model_id:
+        raise ValueError(f"runtime model mismatch: expected {model_id}, got {config.model_id}")
     gemini = runtime or GeminiRuntime(config)
     usage_before = gemini.usage_status()
     rows_by_case: dict[str, dict[str, Any]] = {}
@@ -386,7 +390,7 @@ def run_benchmark(
             request_id=f"rf10-1-{index:04d}",
             retriever_variant=CONTROL_VARIANT,
             answer_generator_variant=prompt_variant,
-            model_id=MODEL_LOCK,
+            model_id=model_id,
             task_role="rf10_1_answer_benchmark",
             response_validator=validate_structured_response,
         )
@@ -398,7 +402,7 @@ def run_benchmark(
                 "query_group": case.get("query_group"),
                 "query": sanitize_query(case.get("query")),
                 "retrieval_variant": CONTROL_VARIANT,
-                "model_id": MODEL_LOCK,
+                "model_id": model_id,
                 "prompt_sha256": prompt_sha256,
                 "latency_ms": elapsed_ms,
                 "gemini_meta": response.get("meta"),
@@ -417,7 +421,7 @@ def run_benchmark(
         "mode": "answer_generation",
         "decision": "rf10_1_answer_benchmark_complete",
         "retrieval_control": CONTROL_VARIANT,
-        "model_id": MODEL_LOCK,
+        "model_id": model_id,
         "git": {"head": _git("rev-parse", "HEAD"), "status_short": _git("status", "--short").splitlines()},
         "inputs": {
             "eval_cases_path": str(eval_cases_path),
@@ -517,6 +521,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--context-chars", type=int, default=900)
     parser.add_argument("--prompt-variant", choices=sorted(PROMPT_VARIANTS), default=PROMPT_VARIANT_V1)
     parser.add_argument("--resume-results", type=Path, default=None)
+    parser.add_argument("--model-id", default=MODEL_LOCK)
     return parser
 
 
@@ -535,6 +540,7 @@ def main(argv: list[str] | None = None) -> int:
         context_chars=args.context_chars,
         prompt_variant=args.prompt_variant,
         resume_results_path=args.resume_results,
+        model_id=args.model_id,
     )
     print(
         json.dumps(
