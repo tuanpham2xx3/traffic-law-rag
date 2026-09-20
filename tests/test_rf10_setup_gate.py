@@ -30,6 +30,8 @@ def test_setup_gate_reports_missing_paths(tmp_path: Path) -> None:
 
 
 def test_setup_gate_writes_phase_artifacts(tmp_path: Path) -> None:
+    gemini_env = tmp_path / "gemini.keys.env"
+    gemini_env.write_text(f"GEMINI_PRIMARY_MODEL={schemas.MODEL_LOCK}\n", encoding="utf-8")
     args = argparse.Namespace(
         clean_checkpoint=schemas.DEFAULT_CLEAN_CHECKPOINT,
         corpus_chunks=schemas.DEFAULT_CORPUS_CHUNKS,
@@ -40,7 +42,7 @@ def test_setup_gate_writes_phase_artifacts(tmp_path: Path) -> None:
         location_metadata=schemas.DEFAULT_LOCATION_METADATA,
         eval_source=list(schemas.DEFAULT_EVAL_SOURCES),
         graphiti_evidence=list(schemas.DEFAULT_GRAPHITI_EVIDENCE),
-        gemini_env=Path("config/gemini.keys.env"),
+        gemini_env=gemini_env,
         retrieval_only_approved=True,
     )
     report = build_inventory(args)

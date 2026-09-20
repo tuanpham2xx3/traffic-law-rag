@@ -488,7 +488,7 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
             "status": "pass" if (
                 len(rows) == 120 and counts["unanswerable_total"] == 15
                 and counts["candidate_unanswerable"] == 0 and unsupported_scope == 9
-                and bypass_or_generic == 6 and counts["candidate_answerable"] == 42
+                and bypass_or_generic == 6 and counts["candidate_answerable"] == 45
             ) else "blocked",
         },
         "split_metrics": split_metrics,

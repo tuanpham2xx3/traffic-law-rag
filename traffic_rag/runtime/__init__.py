@@ -814,6 +814,13 @@ class ProductionRuntime:
                 "legal_candidate_selector_served": legal_candidate_selector_served,
             }
         selected_retriever = str(route_decision_obj.selected_retriever_variant or self.config.rollback_retriever)
+        if route_decision_obj.rationale_code == "no_specific_router_signal":
+            selected_retriever = self.config.default_retriever
+            route_decision = {
+                **route_decision,
+                "selected_retriever_variant": selected_retriever,
+                "configured_default_applied": True,
+            }
         if rf15_enabled and rf15_exact_bypass:
             selected_retriever = RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE
             route_decision = {

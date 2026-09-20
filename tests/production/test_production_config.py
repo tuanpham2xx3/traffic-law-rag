@@ -118,6 +118,13 @@ def test_production_config_rejects_non_bm25_default() -> None:
         ProductionConfig(default_retriever="routed_intent_rerank").validate()
 
 
+def test_production_config_accepts_full_bm25_with_safe_rollback() -> None:
+    config = ProductionConfig(default_retriever="bm25_baseline").validate()
+
+    assert config.default_retriever == "bm25_baseline"
+    assert config.rollback_retriever == "bm25_safe_router"
+
+
 @pytest.mark.parametrize(
     "kwargs",
     [

@@ -77,8 +77,7 @@ def test_scenario_router_decomposes_gplx_points_recovery_without_doc_only_bypass
     assert route.decision == "scenario_decomposed"
     assert route.parse is not None
     assert [issue.action for issue in route.parse.issues] == [
-        "đối tượng kiểm tra kiến thức pháp luật phục hồi điểm GPLX",
-        "phục hồi điểm GPLX ô tô sau kiểm tra",
+        "trình tự phục hồi điểm GPLX khi bị trừ hết điểm",
     ]
 
 

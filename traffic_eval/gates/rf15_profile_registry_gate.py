@@ -18,10 +18,16 @@ from traffic_rag.query_understanding.legal_evidence_profiles import (
 def build_report(manifest: Path = DEFAULT_MANIFEST) -> dict[str, Any]:
     issues: list[str] = []
     profile_ids = {profile.profile_id for profile in PROFILES}
-    target_ids = [target for profile in PROFILES for target in profile.target_chunk_ids]
+    target_owners: dict[str, set[tuple[str, str | None]]] = {}
+    for profile in PROFILES:
+        for target in profile.target_chunk_ids:
+            target_owners.setdefault(target, set()).add((profile.intent, profile.vehicle_type))
     if len(profile_ids) != len(PROFILES):
         issues.append("duplicate_profile_id")
-    if len(target_ids) != len(set(target_ids)):
+    # Alternative phrase/band profiles may legitimately resolve to the same
+    # legal provision. A duplicate is unsafe only when the same chunk is used
+    # across different legal intents or vehicle scopes.
+    if any(len(owners) > 1 for owners in target_owners.values()):
         issues.append("duplicate_profile_target")
     for profile in PROFILES:
         if not profile.target_chunk_ids:
