@@ -168,3 +168,29 @@ $env:E2E_BASE_URL='https://pl.tuanpq.com/'
 npx playwright test e2e/streaming-reveal.spec.ts e2e/deployed-integration.spec.ts e2e/deployed-context.spec.ts --workers=1
 ```
 
+## Cập nhật khắc phục sau nghiệm thu
+
+Các hạng mục ngoài câu hỏi phí đăng kiểm đã được xử lý ở commit `9065aca`:
+
+- Full repository: **1.610/1.610 test pass**.
+- RF10 setup test không còn phụ thuộc model đang đặt trong `.env` cá nhân.
+- RF15 được đồng bộ từ 42 lên 45 candidate answerable; metric denominator và split validation được re-freeze theo dữ liệu hiện tại.
+- Profile registry cho phép hai cách diễn đạt cùng intent/vehicle trỏ đến cùng một điều khoản, nhưng vẫn chặn việc dùng chung evidence giữa intent hoặc loại xe khác nhau.
+- Hash fixture/contract trong RF15 release manifest đã được cập nhật; release preflight pass.
+- Parser GPLX được chốt là một issue “trình tự phục hồi điểm GPLX khi bị trừ hết điểm”, thay vì ép tách giả tạo thành hai issue.
+- Public benchmark hỗ trợ `--skip-case inspection_fee` và pace mặc định 10,5 giây.
+
+### Thử nghiệm retriever trên VPS 2-2
+
+Phương án nhẹ `BM25 full cho câu thông thường + safe-router cho hiệu lực/so sánh` tăng Gold 138:
+
+- any-hit@10: 88,41% → 89,86%;
+- all-hit@10: 68,12% → 69,57%;
+- mean chunk recall@10: 78,81% → 80,26%;
+- MRR@10: 0,7632 → 0,7617.
+
+Nó không tăng tải model embedding và khi warm dùng khoảng 152 MB RSS cho API. Tuy nhiên canary production làm câu “xe máy vượt đèn đỏ” bị source verifier từ chối. Candidate vì vậy **bị reject và rollback ngay**; production đã trở lại release `verified-stream-20260921-r6`, `bm25_safe_router`, health ready. Không dùng số offline tốt hơn để thay thế kết quả production.
+
+Kết luận sau khắc phục: test/gate nội bộ đã xanh hoàn toàn; retriever production vẫn giữ bản ổn định. Cải tiến retrieval tiếp theo phải sửa regression ở source-verification/deterministic route rồi mới canary lại.
+
+Sau rollback, smoke test production xác nhận luồng trả lời thật và streaming pass. Test hội thoại nhiều lượt ban đầu fail giả do assertion của Playwright nhận một cụm “ô tô” trong câu trả lời lượt đầu khi stream chưa kết thúc; test đã được sửa để đợi nút gửi sẵn sàng và đợi số assistant message tăng. Chạy lại: **1/1 context test pass (7,1 giây)**, gồm gửi lượt hai và khôi phục đủ hai lượt sau reload.
