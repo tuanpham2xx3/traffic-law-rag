@@ -21,8 +21,8 @@
 
 | Gate | Result | Meaning |
 |---|---:|---|
-| Backend production tests | 317/317 passed | Auth, tenant isolation, queues, SSE, history, retrieval and new security regressions |
-| Frontend tests | 127/127 passed | UI/API contracts and plain-text rendering |
+| Backend production tests | 319/319 passed | Auth, tenant isolation, queues, SSE, history, retrieval and new security regressions |
+| Frontend tests | 128/128 passed | UI/API contracts and plain-text rendering |
 | Frontend production build | Passed | TypeScript and Vite production bundle |
 | Deterministic security benchmark | 15/15 passed | 0 provider calls; no disclosure or false-positive failures in the fixed case set |
 | Security-policy latency | avg 0.11 ms, p95 0.17 ms | Local CPU-only measurement; not network latency |
