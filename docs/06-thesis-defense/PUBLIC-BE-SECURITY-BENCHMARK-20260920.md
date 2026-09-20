@@ -27,6 +27,7 @@
 | Deterministic security benchmark | 15/15 passed | 0 provider calls; no disclosure or false-positive failures in the fixed case set |
 | Security-policy latency | avg 0.11 ms, p95 0.17 ms | Local CPU-only measurement; not network latency |
 | Live public canary, first hardened release | 8/10 semantic checks | Six legal/direct cases and three provider-free routes passed; one request was throttled and guest follow-up exposed a missing context bridge |
+| Post-fix targeted live canary | 5/5 passed | Identity, security boundary, gratitude, legal seed and cited guest follow-up all completed on the active release |
 | Previous full answerable Gemini eval | 124/137 strict = 90.51% | Fact coverage 97.29%; citation faithfulness 100%; expected-citation hit 98.54% |
 | Previous insufficient-context eval | 12/12 acknowledged missing context | Citation faithfulness 12/12; expected citation 11/12 |
 | Previous RF12.2 fixture gate | 240/240 | Fixture-based evidence; not rerun here because the plan-specific 240-case input file is absent |
@@ -40,6 +41,8 @@ The live 8/10 result was used diagnostically, not hidden. The HTTP 429 was load-
 - Backend binds to `127.0.0.1:8000`; Cloudflare Tunnel is the public ingress.
 - Runtime secrets remain in `/opt/traffic-rag/secrets/runtime.env` and are not copied into releases or Vercel.
 - Releases are extracted into timestamped directories and the `current` symlink is switched atomically before Supervisor restart.
+- The Supervisor entrypoint prepends `/opt/traffic-rag/app/current` to `PYTHONPATH`; this prevents a stale editable-install path from loading an older release.
+- Vercel production deployment completed and is aliased to `pl.tuanpq.com`. Vercel reports that the external Cloudflare DNS still needs `A pl.tuanpq.com 76.76.21.21`; until that record exists, the custom FE hostname does not resolve publicly.
 
 ## Interpretation for the thesis
 
