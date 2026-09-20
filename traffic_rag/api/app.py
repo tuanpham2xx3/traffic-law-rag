@@ -95,7 +95,12 @@ from traffic_rag.repositories.conversation_memory import (
     MemoryRebuildJob,
 )
 from traffic_rag.runtime.source_verification import VERIFIER_VERSION
-from traffic_rag.security import ContentCipher, evaluate_public_chat_policy
+from traffic_rag.security import (
+    ContentCipher,
+    evaluate_public_chat_policy,
+    inspect_public_answer,
+    safe_disclosure_response,
+)
 from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore, StorageError
 from traffic_rag.monitoring import (
     AlertDispatcher,
@@ -366,6 +371,24 @@ def _direct_intake_result(
             },
         },
         "error": None,
+    }
+
+
+def _guard_public_result(result: dict[str, Any]) -> dict[str, Any]:
+    answer = result.get("answer")
+    if not isinstance(answer, str) or not answer:
+        return result
+    verdict = inspect_public_answer(answer)
+    if verdict.safe:
+        return result
+    meta = dict(result.get("meta") or {})
+    meta["security_filter"] = {"reason_codes": list(verdict.reason_codes)}
+    return {
+        **result,
+        "answer": safe_disclosure_response(),
+        "citations": [],
+        "source_verdict": "security_filtered",
+        "meta": meta,
     }
 
 
@@ -1304,7 +1327,7 @@ class ProductionState:
                             with suppress(Exception):
                                 await asyncio.shield(call_task)
                             continue
-                        result = call_task.result()
+                        result = _guard_public_result(call_task.result())
                         with suppress(Exception):
                             record_live_canary_router_access(self.config, result)
                         self.store.update_request_stage(
@@ -2625,6 +2648,8 @@ def create_app(
                 intake_provider=direct_provider,
                 gemini_meta=direct_gemini_meta,
             )
+            result = _guard_public_result(result)
+            direct_answer = str(result["answer"])
             if principal is not None and conversation_id and state.chat_history is not None and state.content_cipher is not None:
                 message_id = str(uuid.uuid4())
                 aad = f"{principal.user_id}:{conversation_id}:{message_id}:assistant"
