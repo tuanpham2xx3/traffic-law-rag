@@ -572,9 +572,11 @@ describe('request status, errors, and feedback API', () => {
 
     const { subscribeToRequest } = await import('./api')
     const stages: string[] = []
+    const deltas: string[] = []
     const completed: unknown[] = []
     subscribeToRequest('/v1/requests/request-sse/events', {
       onStage: (stage) => stages.push(stage),
+      onDelta: (text) => deltas.push(text),
       onCompleted: (payload) => completed.push(payload),
       onError: (message) => {
         throw new Error(message)
@@ -584,7 +586,17 @@ describe('request status, errors, and feedback API', () => {
     expect(EventSourceMock).toHaveBeenCalledWith('https://api.example.test/v1/requests/request-sse/events', {
       withCredentials: true,
     })
-    expect([...listeners.keys()]).toEqual(['status'])
+    expect([...listeners.keys()]).toEqual(['answer_delta', 'status'])
+
+    listeners.get('answer_delta')?.(new MessageEvent('answer_delta', {
+      data: JSON.stringify({ request_id: 'request-sse', seq: 1, text: 'done ' }),
+    }))
+    listeners.get('answer_delta')?.(new MessageEvent('answer_delta', {
+      data: JSON.stringify({ request_id: 'request-sse', seq: 1, text: 'duplicate' }),
+    }))
+    listeners.get('answer_delta')?.(new MessageEvent('answer_delta', {
+      data: JSON.stringify({ request_id: 'request-sse', seq: 2, text: 'over sse' }),
+    }))
 
     listeners.get('status')?.(new MessageEvent('status', {
       data: JSON.stringify({
@@ -596,6 +608,7 @@ describe('request status, errors, and feedback API', () => {
     }))
 
     expect(stages).toEqual(['completed'])
+    expect(deltas).toEqual(['done ', 'over sse'])
     expect(completed).toMatchObject([{ status: 'completed', answer: 'done over sse' }])
     expect(close).toHaveBeenCalled()
   })

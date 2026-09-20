@@ -73,7 +73,7 @@ export function MessageBubble({
     message.stage !== 'completed' || (!message.backendMessageId && !message.requestId) || feedbackSubmitted || feedbackBusy || Boolean(message.feedbackDetailOpen)
 
   return (
-    <article className="message" data-role={message.role}>
+    <article className="message" data-role={message.role} data-server-streamed={message.serverStreamed || undefined}>
       <div className="message-body">
         {assistant && message.stage && message.stage !== 'completed' ? <ProgressStrip stage={message.stage} /> : null}
         {message.content ? (
@@ -203,7 +203,7 @@ function useVerifiedAnswerReveal(message: ChatMessage): { text: string; revealin
     previous.current = { id: message.id, stage: message.stage }
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-    if (!justCompleted || !message.content || reducedMotion) {
+    if (!justCompleted || !message.content || reducedMotion || message.serverStreamed) {
       setText(message.content)
       setRevealing(false)
       return
@@ -239,7 +239,7 @@ function useVerifiedAnswerReveal(message: ChatMessage): { text: string; revealin
       cancelled = true
       window.clearTimeout(timer)
     }
-  }, [message.content, message.id, message.stage])
+  }, [message.content, message.id, message.serverStreamed, message.stage])
 
   return { text, revealing }
 }

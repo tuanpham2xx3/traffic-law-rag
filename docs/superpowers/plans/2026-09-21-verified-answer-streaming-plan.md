@@ -9,8 +9,10 @@ Phạm vi: `frontend-v2` + API/RAG runtime, triển khai trên VPS 2 vCPU / 2 GB
 - Production deployment: `dpl_EAxfuARhWFFygcyesNVoZ7eMFQzD`, alias `https://pl.tuanpq.com`.
 - FE hiển thị các stage backend ngay khi xử lý, sau đó reveal câu trả lời đã xác minh theo cụm từ tiếng Việt.
 - Nội dung lịch sử và người dùng bật reduced motion được hiển thị ngay; citation/action chỉ xuất hiện sau khi reveal xong.
-- Pha B và C chưa bật: raw token Gemini vẫn không được phát ra ngoài trước bước kiểm chứng.
-- Nghiệm thu: FE `94/94`, BE `58/58`, production reveal E2E pass `8.1s`, context/reload E2E pass `7.8s`.
+- Pha B: **Done**. Gemini dùng `streamGenerateContent`, buffer nội bộ và ghi first-chunk/chunk-count metrics; thought parts không đi vào structured response.
+- Pha C-safe: **Done**. Backend phát `answer_delta` có sequence chỉ sau khi toàn bộ kết quả đạt `source_verdict=passed`; raw token vẫn không được phát trước bước kiểm chứng.
+- Pha C theo claim trước khi hoàn tất toàn bộ câu trả lời: chưa bật vì runtime hiện dùng một JSON answer contract; cần một benchmark/gate riêng trước khi thay đổi contract pháp lý.
+- Nghiệm thu hiện tại: FE `95/95`, BE/runtime `87/87`, production verified-stream E2E pass, context tuần tự pass `6.7s`.
 
 ## 1. Mục tiêu
 
@@ -63,6 +65,8 @@ Trạng thái: **Done**.
 
 ### Pha B — Provider streaming nội bộ
 
+Trạng thái: **Done**.
+
 - Thêm interface streaming vào Gemini provider bằng `streamGenerateContent`.
 - Parser chịu được chunk JSON/SSE bị chia giữa ký tự UTF-8 hoặc giữa các frame.
 - Buffer nội bộ tối đa 32–64 KB/request; không ghi SQLite theo token.
@@ -70,6 +74,8 @@ Trạng thái: **Done**.
 - Khi provider stream lỗi, tự động fallback một lần sang unary `generateContent`; tuân thủ rotation/retry budget hiện có.
 
 ### Pha C — Phát câu/claim đã kiểm chứng
+
+Trạng thái: **Done ở chế độ fail-closed sau full verification**; incremental claim verification trước khi hoàn tất toàn bộ answer vẫn giữ feature boundary và chưa promotion.
 
 - Chia đầu ra thành câu/claim hoàn chỉnh ở backend, không dùng token rời làm đơn vị kiểm chứng.
 - Mỗi claim phải đi qua kiểm tra grounding/citation và policy trước khi tạo `answer_delta`.

@@ -89,6 +89,7 @@ class GeminiRuntimeConfig:
     api_keys: tuple[str, ...] = ()
     request_timeout_seconds: float = 30.0
     max_output_tokens: int = 8192
+    provider_streaming_enabled: bool = False
     max_retries_per_key: int = 1
     rotate_on_rate_limit: bool = True
     rotate_on_quota_exceeded: bool = True
@@ -189,6 +190,7 @@ def config_from_env(
         api_keys=api_keys,
         request_timeout_seconds=float(values.get("GEMINI_REQUEST_TIMEOUT_SECONDS", "30")),
         max_output_tokens=int(values.get("GEMINI_MAX_OUTPUT_TOKENS", "8192")),
+        provider_streaming_enabled=parse_bool(values.get("GEMINI_PROVIDER_STREAMING_ENABLED"), default=False),
         max_retries_per_key=int(values.get("GEMINI_MAX_RETRIES_PER_KEY", "1")),
         rotate_on_rate_limit=parse_bool(values.get("GEMINI_ROTATE_ON_RATE_LIMIT"), default=True),
         rotate_on_quota_exceeded=parse_bool(values.get("GEMINI_ROTATE_ON_QUOTA_EXCEEDED"), default=True),
@@ -235,16 +237,25 @@ class MockGeminiProvider:
 class GeminiProviderResponse(dict[str, Any]):
     """Structured answer carrying non-serialized provider usage metadata."""
 
-    def __init__(self, value: dict[str, Any], *, usage: dict[str, Any] | None = None) -> None:
+    def __init__(
+        self,
+        value: dict[str, Any],
+        *,
+        usage: dict[str, Any] | None = None,
+        stream_metrics: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(value)
         self.usage = dict(usage or {})
+        self.stream_metrics = dict(stream_metrics or {})
 
 
 class UrlLibGeminiProvider:
     endpoint_template = "https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
+    stream_endpoint_template = "https://generativelanguage.googleapis.com/v1beta/models/{model_id}:streamGenerateContent?alt=sse&key={api_key}"
 
-    def __init__(self, *, max_output_tokens: int = 8192) -> None:
+    def __init__(self, *, max_output_tokens: int = 8192, streaming_enabled: bool = False) -> None:
         self.max_output_tokens = max(1, int(max_output_tokens))
+        self.streaming_enabled = bool(streaming_enabled)
 
     def generate(self, *, prompt: str, model_id: str, api_key: str, timeout_seconds: float) -> dict[str, Any]:
         generation_config: dict[str, Any] = {
@@ -270,14 +281,17 @@ class UrlLibGeminiProvider:
             ],
             "generationConfig": generation_config,
         }
+        endpoint = self.stream_endpoint_template if self.streaming_enabled else self.endpoint_template
         request = urllib.request.Request(
-            self.endpoint_template.format(model_id=model_id, api_key=api_key),
+            endpoint.format(model_id=model_id, api_key=api_key),
             data=json.dumps(payload).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
         )
         try:
             with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
+                if self.streaming_enabled:
+                    return self._read_stream(response)
                 body = json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             error_class = "provider_error"
@@ -296,6 +310,51 @@ class UrlLibGeminiProvider:
         if parsed is None:
             parsed = {"answer": text, "citations": []}
         return GeminiProviderResponse(parsed, usage=body.get("usageMetadata"))
+
+    @staticmethod
+    def _read_stream(response: Any) -> GeminiProviderResponse:
+        started = time.perf_counter()
+        first_chunk_ms: float | None = None
+        text_parts: list[str] = []
+        usage: dict[str, Any] = {}
+        chunk_count = 0
+        for raw_line in response:
+            line = raw_line.decode("utf-8").strip()
+            if not line.startswith("data:"):
+                continue
+            try:
+                body = json.loads(line.removeprefix("data:").strip())
+            except json.JSONDecodeError as exc:
+                raise GeminiRuntimeError("malformed_response") from exc
+            chunk_count += 1
+            if first_chunk_ms is None:
+                first_chunk_ms = (time.perf_counter() - started) * 1000
+            usage_metadata = body.get("usageMetadata")
+            if isinstance(usage_metadata, dict):
+                usage = usage_metadata
+            candidates = body.get("candidates") or []
+            parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
+            text_parts.extend(
+                part.get("text", "")
+                for part in parts
+                if isinstance(part, dict) and not part.get("thought") and isinstance(part.get("text"), str)
+            )
+        text = "".join(text_parts).strip()
+        if not text:
+            raise GeminiRuntimeError("malformed_response")
+        parsed = parse_json_object_text(text)
+        if parsed is None:
+            parsed = {"answer": text, "citations": []}
+        return GeminiProviderResponse(
+            parsed,
+            usage=usage,
+            stream_metrics={
+                "enabled": True,
+                "chunk_count": chunk_count,
+                "first_chunk_ms": round(first_chunk_ms or 0.0, 3),
+                "duration_ms": round((time.perf_counter() - started) * 1000, 3),
+            },
+        )
 
 
 def validate_structured_response(response: dict[str, Any]) -> dict[str, Any]:
@@ -376,7 +435,10 @@ class GeminiRuntime:
         if provider is not None:
             self.provider = provider
         elif self.config.provider == "google_gemini":
-            self.provider = UrlLibGeminiProvider(max_output_tokens=self.config.max_output_tokens)
+            self.provider = UrlLibGeminiProvider(
+                max_output_tokens=self.config.max_output_tokens,
+                streaming_enabled=self.config.provider_streaming_enabled,
+            )
         else:
             self.provider = MockGeminiProvider()
 
@@ -472,6 +534,7 @@ class GeminiRuntime:
                             key_rotation_count=key_rotation_count,
                             attempts=attempts,
                             usage=usage_projection(response),
+                            stream_metrics=getattr(response, "stream_metrics", None),
                             model_id=selected_model_id,
                             task_role=task_role,
                         ),
@@ -611,6 +674,7 @@ class GeminiRuntime:
         key_rotation_count: int,
         attempts: int,
         usage: dict[str, int] | None = None,
+        stream_metrics: dict[str, Any] | None = None,
         model_id: str | None = None,
         task_role: str = "rag",
     ) -> dict[str, Any]:
@@ -631,6 +695,7 @@ class GeminiRuntime:
             "provider_attempts": attempts,
             "task_role": task_role,
             "usage": usage or usage_projection(),
+            "provider_stream": dict(stream_metrics or {"enabled": False}),
         }
 
     def _fail_closed(

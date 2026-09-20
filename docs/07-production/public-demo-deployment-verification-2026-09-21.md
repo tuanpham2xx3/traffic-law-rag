@@ -201,3 +201,16 @@ Kết quả cuối:
 - Production reveal E2E: pass trong `8.1s`.
 - Production context + restore E2E: pass trong `7.8s`.
 - Production integration + reload E2E: pass trong `5.5s`.
+
+## 12. Provider stream và verified SSE delta
+
+- BE release: `verified-stream-20260921-r6`.
+- Rollback BE: `demo-guest-20260921-0240-r5`.
+- FE deployment: `dpl_DbGiUV9niP6xxZuwPzUcPt7R9biF`.
+- Gemini `streamGenerateContent` được buffer trong backend; metrics gồm first chunk, duration và chunk count.
+- Thought parts bị loại tại provider boundary. Structured JSON chỉ được chuyển sang runtime verifier sau khi stream hoàn tất.
+- SSE chỉ phát `answer_delta` khi request `completed`, `ok=true` và `source_verdict=passed`.
+- Delta có `seq` tăng đơn điệu; FE loại delta trùng khi reconnect và dùng event `completed` làm bản chuẩn cuối.
+- Test trực tiếp production ghi nhận `3` delta liên tiếp (`seq=1..3`) rồi mới tới terminal completed event.
+- FE unit `95/95`, backend/runtime regression `87/87`; streaming E2E và integration/reload pass.
+- Context E2E chạy song song từng gặp một provider refusal fail-closed; chạy lại tuần tự pass `6.7s`. Đây là biến động provider, không phải lỗi mất context hoặc giao thức stream.

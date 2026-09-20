@@ -575,6 +575,7 @@ function App() {
       try {
         cleanup = subscribeToRequest(accepted.eventUrl, {
           onStage: (stage) => updateAssistant(resolvedConversationId, assistantMessage.id, { stage }),
+          onDelta: (text) => appendVerifiedDelta(resolvedConversationId, assistantMessage.id, text),
           onCompleted: (payload) => completeAssistant(resolvedConversationId, assistantMessage.id, payload),
           onError: startPolling,
         })
@@ -624,6 +625,18 @@ function App() {
       ...conversation,
       updatedAt: Date.now(),
       messages: conversation.messages.map((message) => (message.id === id ? { ...message, ...patch } : message)),
+    }))
+  }
+
+  function appendVerifiedDelta(conversationId: string, id: string, delta: string) {
+    updateConversation(conversationId, (conversation) => ({
+      ...conversation,
+      updatedAt: Date.now(),
+      messages: conversation.messages.map((message) =>
+        message.id === id
+          ? { ...message, content: `${message.content}${delta}`, serverStreamed: true, stage: 'verifying_answer' }
+          : message,
+      ),
     }))
   }
 

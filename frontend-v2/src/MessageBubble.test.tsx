@@ -83,6 +83,38 @@ describe('MessageBubble', () => {
     expect(document.querySelector('.answer-revealing')).toBeNull()
   })
 
+  it('does not replay a server-streamed verified answer on completion', () => {
+    const base: ChatMessage = {
+      id: 'server-stream-message',
+      role: 'assistant',
+      content: 'Phần đầu ',
+      createdAt: Date.now(),
+      stage: 'verifying_answer',
+      serverStreamed: true,
+    }
+    const props = {
+      message: base,
+      onCitation: vi.fn(),
+      onCopy: vi.fn(),
+      onRetry: vi.fn(),
+      onFeedback: vi.fn(),
+      onFeedbackDetail: vi.fn(),
+      onSubmitFeedbackDetail: vi.fn(),
+      onClarification: vi.fn(),
+      clarificationDisabled: false,
+    }
+    const view = render(<Tooltip.Provider><MessageBubble {...props} /></Tooltip.Provider>)
+
+    view.rerender(
+      <Tooltip.Provider>
+        <MessageBubble {...props} message={{ ...base, content: 'Phần đầu phần cuối.', stage: 'completed' }} />
+      </Tooltip.Provider>,
+    )
+
+    expect(screen.getByText('Phần đầu phần cuối.')).toBeTruthy()
+    expect(document.querySelector('.answer-revealing')).toBeNull()
+  })
+
   it('renders hostile answer markup as plain text without scripts or links', () => {
     const hostile = '<script>alert(1)</script><a href="javascript:alert(2)">Luật</a>'
     renderBubble({

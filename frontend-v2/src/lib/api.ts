@@ -328,6 +328,7 @@ export function subscribeToRequest(
   eventUrl: string,
   handlers: {
     onStage: (stage: RequestStage) => void
+    onDelta?: (text: string, sequence: number) => void
     onCompleted: (payload: AnswerPayload) => void
     onError: (message: string) => void
   },
@@ -357,6 +358,18 @@ export function subscribeToRequest(
   }
 
   const events = new EventSource(resolveApiUrl(eventUrl), { withCredentials: true })
+  let lastDeltaSequence = 0
+  events.addEventListener('answer_delta', (event) => {
+    try {
+      const payload = JSON.parse((event as MessageEvent).data || '{}') as { text?: unknown; seq?: unknown }
+      const sequence = Number(payload.seq)
+      if (typeof payload.text !== 'string' || !Number.isSafeInteger(sequence) || sequence <= lastDeltaSequence) return
+      lastDeltaSequence = sequence
+      handlers.onDelta?.(payload.text, sequence)
+    } catch {
+      // The authoritative completed event still follows a malformed optional delta.
+    }
+  })
   events.addEventListener('status', (event) => {
     try {
       const payload = normalizeProgressPayload(JSON.parse((event as MessageEvent).data || '{}') as AnswerPayload)

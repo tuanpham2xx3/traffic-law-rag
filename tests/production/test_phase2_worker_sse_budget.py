@@ -136,6 +136,17 @@ def _sse_status_payloads(body: bytes) -> list[dict[str, Any]]:
     return payloads
 
 
+def _sse_delta_payloads(body: bytes) -> list[dict[str, Any]]:
+    payloads: list[dict[str, Any]] = []
+    for event in body.decode("utf-8").split("\n\n"):
+        if "event: answer_delta" not in event:
+            continue
+        data_lines = [line.removeprefix("data: ") for line in event.splitlines() if line.startswith("data: ")]
+        if data_lines:
+            payloads.append(json.loads("\n".join(data_lines)))
+    return payloads
+
+
 def test_store_rejects_illegal_and_terminal_state_transitions(tmp_path):
     store = SQLiteStore(tmp_path / "runtime.sqlite3")
     store.migrate()
@@ -414,3 +425,50 @@ def test_sse_emits_status_snapshot_and_terminal_result(tmp_path):
     assert payloads[-1]["stage"] == "completed"
     assert payloads[-1]["result"]["ok"] is True
     assert "What is the rule?" not in body.decode("utf-8")
+
+
+def test_sse_streams_only_the_fully_verified_answer_before_completed(tmp_path):
+    answer = "Đây là câu thứ nhất đã xác minh. Đây là câu thứ hai cũng đã xác minh."
+    runtime = RecordingRuntime(
+        result={"ok": True, "answer": answer, "citations": ["LAW-1"], "source_verdict": "passed"},
+    )
+    with _client(
+        _config(
+            tmp_path,
+            sse_max_seconds=2,
+            verified_answer_chunk_chars=24,
+            verified_answer_chunk_interval_seconds=0,
+        ),
+        runtime,
+    ) as client:
+        csrf = _create_session(client)
+        request_id = _ask(client, csrf, key="verified-delta")
+        with client.stream(
+            "GET",
+            f"/v1/requests/{request_id}/events",
+            headers={"host": API_HOST},
+        ) as response:
+            body = b"".join(response.iter_bytes())
+
+    deltas = _sse_delta_payloads(body)
+    assert "".join(item["text"] for item in deltas) == answer
+    assert [item["seq"] for item in deltas] == list(range(1, len(deltas) + 1))
+    decoded = body.decode("utf-8")
+    assert decoded.index("event: answer_delta") < decoded.rindex("event: status")
+
+
+def test_sse_never_streams_unverified_or_refused_answer_text(tmp_path):
+    runtime = RecordingRuntime(
+        result={"ok": True, "answer": "Do not stream this.", "citations": [], "source_verdict": "not_required"},
+    )
+    with _client(_config(tmp_path, sse_max_seconds=2), runtime) as client:
+        csrf = _create_session(client)
+        request_id = _ask(client, csrf, key="unverified-no-delta")
+        with client.stream(
+            "GET",
+            f"/v1/requests/{request_id}/events",
+            headers={"host": API_HOST},
+        ) as response:
+            body = b"".join(response.iter_bytes())
+
+    assert _sse_delta_payloads(body) == []

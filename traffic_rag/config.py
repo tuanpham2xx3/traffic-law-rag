@@ -165,6 +165,9 @@ class ProductionConfig:
     sse_poll_interval: float = 0.5
     sse_event_max_bytes: int = 65_536
     sse_per_session: int = 2
+    verified_answer_streaming_enabled: bool = True
+    verified_answer_chunk_chars: int = 96
+    verified_answer_chunk_interval_seconds: float = 0.025
     provider_daily_request_budget: int = 400
     request_result_ttl_seconds: int = 3600
     idempotency_ttl_seconds: int = 3600
@@ -581,6 +584,25 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             default=2,
             minimum=1,
             maximum=10,
+        ),
+        verified_answer_streaming_enabled=_bool(
+            "TRAFFIC_RAG_VERIFIED_ANSWER_STREAMING_ENABLED",
+            values.get("TRAFFIC_RAG_VERIFIED_ANSWER_STREAMING_ENABLED"),
+            default=True,
+        ),
+        verified_answer_chunk_chars=_int_between(
+            "TRAFFIC_RAG_VERIFIED_ANSWER_CHUNK_CHARS",
+            values.get("TRAFFIC_RAG_VERIFIED_ANSWER_CHUNK_CHARS"),
+            default=96,
+            minimum=24,
+            maximum=512,
+        ),
+        verified_answer_chunk_interval_seconds=_float_between(
+            "TRAFFIC_RAG_VERIFIED_ANSWER_CHUNK_INTERVAL_SECONDS",
+            values.get("TRAFFIC_RAG_VERIFIED_ANSWER_CHUNK_INTERVAL_SECONDS"),
+            default=0.025,
+            minimum=0.0,
+            maximum=0.25,
         ),
         provider_daily_request_budget=_int_between(
             "TRAFFIC_RAG_PROVIDER_DAILY_REQUEST_BUDGET",

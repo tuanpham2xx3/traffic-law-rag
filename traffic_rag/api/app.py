@@ -590,6 +590,28 @@ def _request_snapshot(status: dict[str, Any], *, include_result: bool = True) ->
     return payload
 
 
+def _verified_answer_chunks(result: dict[str, Any], *, target_chars: int) -> list[str]:
+    """Split only a fully verified public answer without changing its bytes."""
+    if not result.get("ok") or str(result.get("source_verdict") or "") != "passed":
+        return []
+    answer = result.get("answer")
+    if not isinstance(answer, str) or not answer:
+        return []
+    words = answer.split(" ")
+    chunks: list[str] = []
+    current = ""
+    for index, word in enumerate(words):
+        piece = word if index == 0 else f" {word}"
+        current += piece
+        sentence_end = current.rstrip().endswith((".", "!", "?", ";", ":"))
+        if len(current) >= max(24, target_chars) or sentence_end:
+            chunks.append(current)
+            current = ""
+    if current:
+        chunks.append(current)
+    return chunks
+
+
 def _memory_identity(runtime: ProductionRuntime | None) -> MemoryIdentity:
     fingerprint = str(getattr(runtime, "corpus_fingerprint", "") or "")
     return MemoryIdentity(
@@ -3195,6 +3217,28 @@ def create_app(
                         body = _request_snapshot(current, include_result=False)
                         if current_status in terminal:
                             body["result"] = current.get("result") or {}
+                            result = body["result"]
+                            chunks = (
+                                _verified_answer_chunks(
+                                    result,
+                                    target_chars=config.verified_answer_chunk_chars,
+                                )
+                                if config.verified_answer_streaming_enabled and current_status == "completed"
+                                else []
+                            )
+                            for sequence, chunk in enumerate(chunks, start=1):
+                                delta = json.dumps(
+                                    {"request_id": request_id, "seq": sequence, "text": chunk},
+                                    ensure_ascii=False,
+                                    sort_keys=True,
+                                )
+                                delta_encoded = f"event: answer_delta\ndata: {delta}\n\n".encode("utf-8")
+                                if len(delta_encoded) > config.sse_event_max_bytes:
+                                    yield 'event: transport_error\ndata: {"error":"event_too_large"}\n\n'
+                                    return
+                                yield delta_encoded.decode("utf-8")
+                                if config.verified_answer_chunk_interval_seconds > 0:
+                                    await asyncio.sleep(config.verified_answer_chunk_interval_seconds)
                         data = json.dumps(body, ensure_ascii=False, sort_keys=True)
                         encoded = f"event: status\ndata: {data}\n\n".encode("utf-8")
                         if len(encoded) > config.sse_event_max_bytes:

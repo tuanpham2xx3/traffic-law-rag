@@ -102,6 +102,7 @@ export type ChatMessage = {
   feedbackDetailOpen?: boolean
   feedbackCategories?: FeedbackCategory[]
   feedbackComment?: string
+  serverStreamed?: boolean
 }
 
 export type Conversation = {

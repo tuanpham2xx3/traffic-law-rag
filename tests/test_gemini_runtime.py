@@ -2,6 +2,7 @@ from traffic_rag.runtime.gemini import (
     GeminiRuntime,
     GeminiRuntimeConfig,
     MockGeminiProvider,
+    UrlLibGeminiProvider,
     config_from_env,
     load_env_file,
     parse_key_pool,
@@ -89,6 +90,33 @@ def test_final_response_text_excludes_gemma_thought_parts():
     }
 
     assert final_response_text(body) == '{"answer":"ok","citations":[]}'
+
+
+def test_url_provider_buffers_sse_and_exposes_only_structured_final(monkeypatch):
+    class FakeResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def __iter__(self):
+            chunks = [
+                {"candidates": [{"content": {"parts": [{"thought": True, "text": "secret reasoning"}, {"text": '{"answer":"Đã '} ]}}]},
+                {"candidates": [{"content": {"parts": [{"text": 'xác minh","citations":["LAW-1"]}'}]}}], "usageMetadata": {"totalTokenCount": 12}},
+            ]
+            return iter([f"data: {__import__('json').dumps(chunk, ensure_ascii=False)}\n".encode("utf-8") for chunk in chunks])
+
+    monkeypatch.setattr("traffic_rag.runtime.gemini.urllib.request.urlopen", lambda *_args, **_kwargs: FakeResponse())
+    provider = UrlLibGeminiProvider(streaming_enabled=True)
+
+    response = provider.generate(prompt="prompt", model_id="gemini-test", api_key="secret", timeout_seconds=3)
+
+    assert response == {"answer": "Đã xác minh", "citations": ["LAW-1"]}
+    assert response.usage["totalTokenCount"] == 12
+    assert response.stream_metrics["enabled"] is True
+    assert response.stream_metrics["chunk_count"] == 2
+    assert "secret reasoning" not in str(response)
 
 
 def test_mock_runtime_returns_structured_response_without_raw_query_or_key():
