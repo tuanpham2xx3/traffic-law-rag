@@ -14,6 +14,8 @@ import unicodedata
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
+from ftfy import fix_text
+
 from traffic_rag.eval_ablation.schemas import CAMPAIGN, DEFAULT_CORPUS_CHUNKS, MODEL_LOCK, sha256_file
 from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeConfig, config_from_env, validate_structured_response
 
@@ -60,7 +62,7 @@ def _retrieval_map(path: Path, *, variant: str = CONTROL_VARIANT) -> dict[str, d
 
 
 def _normalize_fact_text(text: Any) -> str:
-    normalized = unicodedata.normalize("NFD", str(text).lower())
+    normalized = unicodedata.normalize("NFD", fix_text(str(text)).lower())
     without_marks = "".join(ch for ch in normalized if unicodedata.category(ch) != "Mn")
     without_marks = without_marks.replace("đ", "d")
     return "".join(ch if ch.isalnum() else " " for ch in without_marks)
@@ -108,7 +110,7 @@ def _date_surface_forms(value: str) -> list[str]:
 
 
 def sanitize_query(query: Any) -> str:
-    text = str(query or "")
+    text = fix_text(str(query or ""))
     text = re.sub(r"\bRF\d+_[A-Z0-9_]*SHOULD_NOT_LEAK\b", "", text)
     return " ".join(text.split())
 
@@ -132,7 +134,7 @@ def _fact_covered(answer: str, fact: str) -> bool:
 
 
 def _context_text(chunk: Mapping[str, Any], *, max_chars: int) -> str:
-    text = str(chunk.get("enriched_text") or chunk.get("text") or "")
+    text = fix_text(str(chunk.get("enriched_text") or chunk.get("text") or ""))
     return " ".join(text.split())[:max_chars]
 
 
@@ -209,6 +211,47 @@ def select_cases(
         selected.append(case)
     selected.sort(key=lambda case: (str(case.get("query_group")), str(case.get("case_id"))))
     return selected[:max_cases] if max_cases > 0 else selected
+
+
+def select_insufficient_cases(
+    cases: Mapping[str, dict[str, Any]],
+    retrieval: Mapping[str, dict[str, Any]],
+    *,
+    max_cases: int,
+) -> list[dict[str, Any]]:
+    selected = [
+        case
+        for case_id, case in cases.items()
+        if case.get("expected_refusal")
+        and retrieval.get(case_id)
+        and retrieval[case_id].get("retrieved_citations")
+    ]
+    selected.sort(key=lambda case: (str(case.get("query_group")), str(case.get("case_id"))))
+    return selected[:max_cases] if max_cases > 0 else selected
+
+
+def insufficient_prompt(prompt: str) -> str:
+    payload = json.loads(prompt)
+    payload["rules"].extend(
+        [
+            "The question intentionally omits a decisive fact. Explicitly say which fact is missing.",
+            "Begin the answer with: 'Chưa đủ dữ kiện để xác định một đáp án duy nhất; còn thiếu: ...'. Replace the ellipsis with the exact missing fact.",
+            "If context supports multiple branches, present every applicable branch and do not choose one for the user.",
+            "Cite the context supporting each branch; do not give a bare refusal when useful conditional guidance exists.",
+        ]
+    )
+    return json.dumps(payload, ensure_ascii=False, indent=2)
+
+
+def acknowledges_insufficient_context(answer: str) -> bool:
+    folded = _normalize_fact_text(answer)
+    signals = (
+        "khong the xac dinh", "khong the tra loi chinh xac", "thieu thong tin",
+        "can biet", "can xac dinh", "tuy thuoc", "chia thanh", "cac truong hop",
+        "thieu du kien", "chua du du kien", "con thieu", "thieu yeu to", "chua neu ro", "chua xac dinh ro",
+        "phu thuoc", "tru truong hop",
+    )
+    return any(signal in folded for signal in signals)
 
 
 def build_prompt(
@@ -318,7 +361,9 @@ def evaluate_answer(case: Mapping[str, Any], retrieval_row: Mapping[str, Any], r
         "required_fact_coverage": len(covered_facts) / len(facts) if facts else 1.0,
         "covered_required_fact_count": len(covered_facts),
         "required_fact_count": len(facts),
-        "refused": not bool(answer.strip()) or (not citations and "không đủ" in answer.lower()),
+        "refused": not bool(answer.strip()) or (
+            not citations and "khong du" in _normalize_fact_text(answer)
+        ),
     }
 
 
@@ -336,13 +381,19 @@ def run_benchmark(
     resume_results_path: Path | None = None,
     runtime: GeminiRuntime | None = None,
     model_id: str = MODEL_LOCK,
+    case_mode: str = "answerable",
 ) -> dict[str, Any]:
     if prompt_variant not in PROMPT_VARIANTS:
         raise ValueError(f"unsupported prompt_variant={prompt_variant!r}")
     cases = _case_map(eval_cases_path)
     retrieval = _retrieval_map(retrieval_results_path)
     chunks = _load_chunks(chunks_path)
-    selected = select_cases(cases, retrieval, max_cases=max_cases)
+    if case_mode == "answerable":
+        selected = select_cases(cases, retrieval, max_cases=max_cases)
+    elif case_mode == "insufficient":
+        selected = select_insufficient_cases(cases, retrieval, max_cases=max_cases)
+    else:
+        raise ValueError(f"unsupported case_mode={case_mode!r}")
     config = config_from_env({}, env_path=gemini_env) if runtime is None else runtime.config
     if runtime is None and config.model_id != model_id:
         config = replace(config, model_id=model_id)
@@ -366,6 +417,8 @@ def run_benchmark(
             context_chars=context_chars,
             prompt_variant=prompt_variant,
         )
+        if case_mode == "insufficient":
+            prompt = insufficient_prompt(prompt)
         prompt_sha256 = __import__("hashlib").sha256(prompt.encode("utf-8")).hexdigest()
         if case_id in rows_by_case and rows_by_case[case_id].get("prompt_sha256") == prompt_sha256:
             cached = dict(rows_by_case[case_id])
@@ -393,9 +446,13 @@ def run_benchmark(
             model_id=model_id,
             task_role="rf10_1_answer_benchmark",
             response_validator=validate_structured_response,
+            rotate_on_errors=frozenset({"provider_error", "timeout"}),
+            max_key_attempts=3,
         )
         elapsed_ms = (time.perf_counter() - started) * 1000
         evaluation = evaluate_answer(case, retrieval_row, response, ok=bool(response.get("ok")))
+        if case_mode == "insufficient":
+            evaluation["acknowledges_insufficient_context"] = acknowledges_insufficient_context(evaluation["answer"])
         rows_by_case[case_id] = (
             {
                 "case_id": case_id,
@@ -416,6 +473,10 @@ def run_benchmark(
     usage_after = gemini.usage_status()
     rows = [rows_by_case[str(case["case_id"])] for case in selected if str(case["case_id"]) in rows_by_case]
     summary = summarize(rows)
+    if case_mode == "insufficient":
+        summary["insufficient_context_ack_rate"] = (
+            sum(bool(row.get("acknowledges_insufficient_context")) for row in rows) / len(rows) if rows else 0.0
+        )
     report = {
         "campaign": RF10_1_CAMPAIGN,
         "mode": "answer_generation",
@@ -436,6 +497,7 @@ def run_benchmark(
             "context_chunks": context_chunks,
             "context_chars": context_chars,
             "prompt_variant": prompt_variant,
+            "case_mode": case_mode,
             "resume_results_path": str(resume_results_path) if resume_results_path else None,
         },
         "usage_before": usage_before,

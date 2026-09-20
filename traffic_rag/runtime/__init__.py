@@ -1183,6 +1183,11 @@ class ProductionRuntime:
             retriever_variant=selected_retriever,
             answer_generator_variant=RUNTIME_VERSION,
             cache_key_sha256=cache_key,
+            # One attempt per key, then fail over across the pool only for
+            # transient transport/provider failures. Logical response and
+            # citation failures must not burn quota on blind regeneration.
+            rotate_on_errors=frozenset({"provider_error", "timeout"}),
+            max_key_attempts=3,
         )
         generation_meta = dict(generation.get("meta") or {})
         if not generation.get("ok"):

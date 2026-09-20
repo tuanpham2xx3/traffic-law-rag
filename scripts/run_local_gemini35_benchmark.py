@@ -47,6 +47,7 @@ def main() -> int:
         default=Path("data/laws/workspace_v2/eval/gemini35_flash_lite_local"),
     )
     parser.add_argument("--max-cases", type=int, default=30)
+    parser.add_argument("--case-mode", choices=("answerable", "insufficient"), default="answerable")
     args = parser.parse_args()
 
     config = config_from_env({}, env_path=args.env)
@@ -73,6 +74,7 @@ def main() -> int:
         prompt_variant=PROMPT_VARIANT_FACT_SLOT_PLANNER_V4,
         runtime=runtime,
         model_id=MODEL_ID,
+        case_mode=args.case_mode,
     )
     print(json.dumps(report["summary"], ensure_ascii=False, sort_keys=True))
     return 0
