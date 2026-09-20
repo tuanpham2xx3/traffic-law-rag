@@ -86,6 +86,13 @@ def test_citation_resolver_rejects_path_like_ids(tmp_path):
         resolver.resolve("../secret")
 
 
+def test_citation_id_allows_parenthesized_table_occurrence_suffixes():
+    from traffic_rag.runtime.citations import validate_citation_id
+
+    value = "table::TT-13-2025-BCA-P2::p2::t1::(1)"
+    assert validate_citation_id(value) == value
+
+
 def test_citation_resolver_only_serves_allowlisted_pdf_for_known_document(tmp_path):
     corpus = _write_release(tmp_path / "corpus")
     pdfs = tmp_path / "pdfs"

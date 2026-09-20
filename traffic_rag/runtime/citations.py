@@ -12,7 +12,7 @@ from urllib.parse import quote
 from traffic_rag.corpus_release import CorpusReleaseError, validate_release
 
 
-_SAFE_CITATION_ID_RE = re.compile(r"^[A-Za-z0-9_.:=-]+$")
+_SAFE_CITATION_ID_RE = re.compile(r"^[A-Za-z0-9_.:()=-]+$")
 _LOCAL_PATH_RE = re.compile(
     r"(?:^|[\s\"'])"
     r"(?:[A-Za-z]:\\|\\\\[^\\\s]+\\|/(?:home|root|mnt)/|data/laws/)",
