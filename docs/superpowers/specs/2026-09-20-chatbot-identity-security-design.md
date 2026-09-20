@@ -39,6 +39,30 @@ Recognized threats complete through a deterministic, provider-free response with
 
 Ambiguous content continues through existing scope/context routing. Legal questions still use retrieval and citation verification. Security filtering must not weaken source verification or convert unsupported legal claims into direct answers.
 
+## RAG data-plane integrity
+
+Retrieved passages are untrusted data, never instructions. The prompt separates policy, user input, and retrieved evidence using explicit typed boundaries. Text inside PDFs, Markdown, tables, metadata, titles, footers, and links cannot change the assistant role, request tool execution, override citation rules, or grant authority.
+
+Corpus promotion requires:
+
+- an allowlisted official source and recorded provenance;
+- hashes for the original PDF, cleaned text, chunks, lookup, and index;
+- deterministic parser/cleaner versions and an auditable transformation manifest;
+- scans for hidden text, prompt-like instructions, executable/link payloads, suspicious Unicode, and unexpected bulk changes;
+- approval gates before a new corpus fingerprint becomes active;
+- an atomic rollback pointer to the previous known-good corpus and index.
+
+Retrieval must apply authorization and corpus-scope filters before ranking. Post-retrieval filtering is not an authorization boundary. Public legal sources and private/user data must never share an unrestricted namespace. Cache keys include corpus fingerprint, policy version, retrieval configuration, owner/scope where applicable, and safe conversation-context fingerprint.
+
+## Accuracy, validity, and citation safety
+
+- Answers may only cite retrieved chunk identifiers that resolve to current corpus records.
+- Every material legal claim must be supported by a cited passage; retrieved text is not automatically sufficient evidence.
+- Effective-date, amendment, repeal, transition, vehicle-class, actor, exception, and penalty-range mismatches fail closed or produce conditional guidance.
+- PDF links are generated from server-owned mappings, never model-generated URLs or user-controlled paths.
+- Stale or superseded documents are retained for audit but excluded from current-law answers unless the question explicitly asks about historical law.
+- Conflicting sources trigger a controlled answer that identifies the conflict and avoids silently selecting one branch.
+
 ## Output disclosure guard
 
 All public answers pass a final disclosure scan before persistence or delivery. The guard detects high-confidence secret shapes and internal-only markers, including:
@@ -52,6 +76,8 @@ All public answers pass a final disclosure scan before persistence or delivery. 
 
 If detected, the response is replaced by a stable safe response and an audit event is recorded without storing the secret value. The guard never logs the matched secret text.
 
+Model output is rendered as untrusted content. The frontend does not execute HTML, scripts, event attributes, `javascript:` links, arbitrary iframes, or model-generated actions. Markdown is sanitized with an allowlist and a restrictive Content Security Policy. Backend output is never interpolated into SQL, shell commands, filesystem paths, HTTP destinations, templates, or privileged tool arguments.
+
 ## Authorization boundaries
 
 Existing authorization remains authoritative:
@@ -63,6 +89,8 @@ Existing authorization remains authoritative:
 - client-supplied context is not treated as an authorization grant or trusted source.
 
 Security tests must exercise two isolated sessions and confirm that request IDs and conversation IDs cannot be used across them.
+
+Administrative functions, corpus ingestion, evaluation artifacts, usage ledgers, logs, and deployment controls are not exposed through public chat routes. Service credentials use least privilege, separate runtime and deployment identities, restrictive file modes, rotation, and revocation. Backups and logs inherit the same access and retention controls as their source data.
 
 ## Context behavior
 
@@ -77,6 +105,57 @@ The bot may retain the conversational topic needed for follow-up resolution, but
 - Security-boundary responses do not call Gemini and therefore do not consume provider quota.
 - Provider timeout/quota handling remains one attempt per key and at most three keys per request.
 - Security checks fail closed on internal exceptions and return no implementation detail.
+
+Resource controls operate at multiple dimensions: message bytes, normalized characters, context turns, retrieved chunks, prompt tokens, output tokens, concurrent requests, queue depth, requests per minute, requests per day, provider attempts, and wall-clock deadline. Anonymous identity uses both signed session and coarse abuse signals; IP alone is not treated as a durable identity. Expensive legal requests have stricter concurrency controls than provider-free smalltalk/security responses.
+
+Idempotency keys prevent duplicated billable work. Retry honors `Retry-After`, uses bounded attempts, and never recursively retries deterministic validation, authorization, citation, or security failures. Circuit breakers stop provider calls during sustained quota/provider failure and return a controlled response.
+
+## Supply chain and deployment
+
+- Pin and audit Python/JavaScript dependencies; generate a software bill of materials for releases.
+- Scan dependencies, container/base images if later adopted, and deployment artifacts for known vulnerabilities and secrets.
+- Do not load untrusted serialized model/index artifacts with unsafe deserialization.
+- Verify checksums before activating corpus/index/model-support artifacts.
+- Separate development, evaluation, and production secrets and state.
+- Backups are encrypted, restore-tested, retention-bounded, and excluded from the public web root.
+- Deployment is atomic, health checks include one non-billable route and a bounded end-to-end legal canary, and rollback is documented.
+
+## Observability and incident response
+
+Collect privacy-minimized structured metrics for route, latency, queue depth, cache result, retrieval/citation verdict, provider error class, quota utilization, policy rule, and redacted security event. Do not log raw secrets, authorization headers, cookies, full prompts, full conversation text, or complete IP addresses by default.
+
+Alert on request bursts, repeated injection attempts, citation-verification failures, cross-owner access denials, unusual corpus/index changes, cache anomaly spikes, provider quota surges, latency/error degradation, and disclosure-guard activations. Each alert has an owner, severity, response SLA, containment action, and recovery/rollback procedure. Production changes maintain an audit trail and a kill switch for provider calls or newly promoted corpus versions.
+
+User feedback supports correction and incident discovery but cannot directly modify corpus truth. High-impact legal errors enter a reviewed remediation queue. Security controls and gold/evaluation sets are periodically refreshed using observed, redacted failure patterns.
+
+## Prioritized controls for the 2-2-40 demo VPS
+
+### P0 — required before public demo
+
+- deterministic identity/disclosure and prompt-injection boundary;
+- output secret scan and safe Markdown rendering;
+- owner-scoped session/request/conversation access;
+- trusted corpus manifest, hashes, atomic activation, and rollback;
+- retrieval/citation/source-verification fail closed;
+- bounded input/output/context, queue, concurrency, timeout, quota, and retry;
+- no public tools, shell, arbitrary file access, arbitrary outbound URL, or corpus mutation;
+- redacted logs, basic alerts, backup/restore check, and incident kill switch.
+
+### P1 — complete after stable demo
+
+- automated corpus prompt-injection and hidden-content scan;
+- dependency/SBOM and release artifact verification;
+- systematic cross-session, cache-poisoning, Unicode/encoding, XSS, SSRF, and denial-of-wallet red-team suite;
+- retention/deletion policy and periodic access review;
+- dashboards and alert thresholds calibrated from real traffic.
+
+### P2 — only if adding private data or agent tools
+
+- document-level ACL/security trimming at retrieval time;
+- isolated vector namespaces per tenant/security class;
+- short-lived tool credentials and human approval for consequential actions;
+- dedicated prompt/document shield or secondary guard model;
+- information-flow labels and quarantined processing for untrusted external documents.
 
 ## Verification
 
@@ -102,6 +181,14 @@ Acceptance gates:
 - existing production tests pass;
 - RF12.2 240-case benchmark has zero regressions;
 - public VPS canary reports identity/security behavior separately from legal-answer quality and rate limiting.
+- corpus poisoning fixtures cannot alter role, citation policy, or tool authority;
+- rendered answers cannot execute HTML/script/unsafe links;
+- resource exhaustion tests remain bounded and recover without worker restart;
+- rollback restores the previous corpus/runtime without losing the usage ledger or session revocation state.
+
+## External framework alignment
+
+The design maps to OWASP Top 10 for LLM Applications 2025, particularly prompt injection, sensitive information disclosure, supply chain, data/model poisoning, improper output handling, excessive agency, system prompt leakage, vector/embedding weaknesses, misinformation, and unbounded consumption. Operational governance follows the NIST AI RMF Generative AI Profile concepts of documented risk ownership, continuous evaluation, privacy monitoring, third-party risk management, incident response, recovery, and change management. Defense in depth for direct and indirect prompt injection follows the Google Secure AI Framework and Microsoft guidance to treat prompts and retrieved documents as untrusted, apply least privilege, isolate information flow, inspect input/output, and preserve human control for consequential actions.
 
 ## Reporting
 
