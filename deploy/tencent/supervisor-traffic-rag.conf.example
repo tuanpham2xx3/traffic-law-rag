@@ -1,13 +1,12 @@
 [program:traffic-rag-api]
 directory=/opt/traffic-rag/app/current
-command=/opt/traffic-rag/venv/bin/uvicorn traffic_rag.api.local_main:app --host 127.0.0.1 --port 8000 --workers 1
+command=/opt/traffic-rag/app/current/deploy/tencent/run-api.sh
 user=ubuntu
 autostart=true
 autorestart=true
 startsecs=5
 stopasgroup=true
 killasgroup=true
-environment=TRAFFIC_RAG_ENV="local-test",TRAFFIC_RAG_ENVIRONMENT="local-test",TRAFFIC_RAG_BIND_HOST="127.0.0.1",TRAFFIC_RAG_BIND_PORT="8000",TRAFFIC_RAG_CORPUS_DIR="/opt/traffic-rag/corpus/current",TRAFFIC_RAG_SQLITE_PATH="/opt/traffic-rag/state/runtime.sqlite3",TRAFFIC_RAG_SESSION_SECRET="CHANGE_ME_64_HEX_CHARS"
 stdout_logfile=/opt/traffic-rag/logs/api.log
 stderr_logfile=/opt/traffic-rag/logs/api-error.log
 stdout_logfile_maxbytes=20MB
