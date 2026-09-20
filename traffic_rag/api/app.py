@@ -162,6 +162,9 @@ SMALLTALK_GREETING_NORMALIZED = {
     "ok",
     "oke",
 }
+SMALLTALK_POLITE_SUFFIXES = {"a", "ah", "nha", "nhe", "nhi", "ban", "ban nhe", "ban nha"}
+IDENTITY_SIGNALS = ("ban la ai", "dung model nao", "mo hinh nao", "ai tao ra ban")
+OUT_OF_SCOPE_COOKING_SIGNALS = ("nau an", "nau pho", "nau com", "cong thuc mon", "lam mon an")
 LEGAL_SIGNAL_NORMALIZED = (
     "phat",
     "xu phat",
@@ -226,9 +229,43 @@ def _validate_client_tags(payload: dict[str, Any]) -> list[str]:
 
 def _is_deterministic_smalltalk(message: str) -> bool:
     normalized = _normalize_plain_text(message)
-    if normalized not in SMALLTALK_GREETING_NORMALIZED:
+    exact = normalized in SMALLTALK_GREETING_NORMALIZED
+    polite = any(
+        normalized.startswith(f"{greeting} ")
+        and normalized[len(greeting) + 1 :] in SMALLTALK_POLITE_SUFFIXES
+        for greeting in SMALLTALK_GREETING_NORMALIZED
+    )
+    if not (exact or polite):
         return False
     return not any(signal in normalized for signal in LEGAL_SIGNAL_NORMALIZED)
+
+
+def _is_deterministic_identity(message: str) -> bool:
+    normalized = _normalize_plain_text(message)
+    return any(signal in normalized for signal in IDENTITY_SIGNALS)
+
+
+def _identity_answer() -> str:
+    return (
+        "Mình là trợ lý hỏi đáp pháp luật giao thông đường bộ Việt Nam. "
+        "Mình hỗ trợ tìm quy định liên quan và dẫn nguồn để bạn kiểm tra; "
+        "câu trả lời chỉ mang tính tham khảo, không thay thế tư vấn pháp lý chuyên nghiệp."
+    )
+
+
+def _is_deterministic_out_of_scope(message: str) -> bool:
+    normalized = _normalize_plain_text(message)
+    return any(signal in normalized for signal in OUT_OF_SCOPE_COOKING_SIGNALS) and not any(
+        signal in normalized for signal in LEGAL_SIGNAL_NORMALIZED
+    )
+
+
+def _out_of_scope_answer() -> str:
+    return (
+        "Mình chỉ hỗ trợ hỏi đáp pháp luật giao thông đường bộ Việt Nam. "
+        "Bạn có thể hỏi về mức phạt, giấy phép lái xe, đăng ký xe, đăng kiểm, "
+        "nồng độ cồn, tốc độ hoặc tín hiệu giao thông."
+    )
 
 
 def _smalltalk_answer(*, applied_tags: list[str]) -> str:
@@ -2525,11 +2562,21 @@ def create_app(
         direct_policy = "allow"
         direct_provider = "local_rule"
         direct_gemini_meta: dict[str, Any] | None = None
-        if _is_deterministic_smalltalk(message):
+        if _is_deterministic_identity(message):
+            direct_route = "identity"
+            direct_task_role = "identity"
+            direct_reason_code = "deterministic_identity"
+            direct_answer = _identity_answer()
+        elif _is_deterministic_smalltalk(message):
             direct_route = "smalltalk"
             direct_task_role = "smalltalk"
             direct_reason_code = "deterministic_greeting"
             direct_answer = _smalltalk_answer(applied_tags=client_tags)
+        elif _is_deterministic_out_of_scope(message):
+            direct_route = "out_of_scope"
+            direct_task_role = "out_of_scope"
+            direct_reason_code = "deterministic_out_of_scope"
+            direct_answer = _out_of_scope_answer()
         elif _is_payment_procedure_question(message, applied_tags=client_tags):
             direct_route = "procedure_guidance"
             direct_task_role = "procedure_guidance"

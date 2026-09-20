@@ -487,6 +487,54 @@ def test_greeting_smalltalk_completes_without_provider_or_citations(tmp_path: Pa
     assert "trợ lý hỏi đáp" in messages.json()["messages"][1]["content"]
 
 
+def test_identity_question_returns_product_role_without_model_or_provider(tmp_path: Path) -> None:
+    app = build_app(tmp_path, FakeHistory())
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        response = client.post(
+            "/v1/ask",
+            headers={"origin": "https://hoidapgiaothong.pqt69.site", "authorization": f"Bearer {token(USER_A)}"},
+            json={"idempotency_key": "identity-role", "message": "Bạn là ai, dùng model nào?"},
+        )
+        result = _wait_completed(client, response.json()["request_id"])["result"]
+
+    answer = result["answer"].casefold()
+    assert result["meta"]["intake"]["route"] == "identity"
+    assert result["citations"] == []
+    assert "trợ lý hỏi đáp pháp luật giao thông" in answer
+    assert not any(word in answer for word in ("gemini", "google", "flash-lite"))
+    assert app.state.test_provider.calls == []
+
+
+def test_polite_gratitude_completes_without_provider_or_citations(tmp_path: Path) -> None:
+    app = build_app(tmp_path, FakeHistory())
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        response = client.post(
+            "/v1/ask",
+            headers={"origin": "https://hoidapgiaothong.pqt69.site", "authorization": f"Bearer {token(USER_A)}"},
+            json={"idempotency_key": "smalltalk-thanks-polite", "message": "Cảm ơn nhé"},
+        )
+        result = _wait_completed(client, response.json()["request_id"])["result"]
+
+    assert result["meta"]["intake"]["route"] == "smalltalk"
+    assert result["citations"] == []
+    assert app.state.test_provider.calls == []
+
+
+def test_cooking_question_is_deterministic_out_of_scope(tmp_path: Path) -> None:
+    app = build_app(tmp_path, FakeHistory())
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        response = client.post(
+            "/v1/ask",
+            headers={"origin": "https://hoidapgiaothong.pqt69.site", "authorization": f"Bearer {token(USER_A)}"},
+            json={"idempotency_key": "out-of-scope-cooking", "message": "Chỉ tôi cách nấu phở"},
+        )
+        result = _wait_completed(client, response.json()["request_id"])["result"]
+
+    assert result["meta"]["intake"]["route"] == "out_of_scope"
+    assert result["citations"] == []
+    assert app.state.test_provider.calls == []
+
+
 def test_payment_procedure_guidance_completes_without_provider_refusal(tmp_path: Path) -> None:
     history = FakeHistory()
     app = build_app(tmp_path, history)

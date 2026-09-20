@@ -49,6 +49,14 @@ def test_followup_resolves_only_from_same_conversation_legal_seed() -> None:
     assert missing.seed is None
 
 
+def test_vehicle_scope_followup_uses_same_conversation_seed() -> None:
+    resolution = resolve_followup("Vậy quy định đó áp dụng cho xe gì?", _state())
+
+    assert resolution.resolved is True
+    assert resolution.seed is not None
+    assert resolution.seed.seed_chunk_ids == (CHUNK_ID,)
+
+
 def test_direct_smalltalk_is_not_followup_resolved() -> None:
     resolution = resolve_followup("cam on", _state())
     placement = guard_direct_intake_placement(route="smalltalk", resolver_ran=resolution.is_followup)

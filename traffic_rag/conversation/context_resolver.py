@@ -14,10 +14,14 @@ FOLLOWUP_HINTS = (
     "dieu do",
     "hanh vi do",
     "quy dinh tren",
+    "quy dinh do",
     "muc phat do",
     "con hieu luc khong",
     "vay thi sao",
     "con xe may thi sao",
+    "con oto thi sao",
+    "con o to thi sao",
+    "ap dung cho xe gi",
     "hanh vi thu hai",
 )
 
@@ -46,7 +50,14 @@ def _matched_hints(message: str) -> tuple[str, ...]:
 
 def is_direct_smalltalk_like(message: str) -> bool:
     normalized = normalize_text(message)
-    return normalized in DIRECT_SMALLTALK_NORMALIZED
+    if normalized in DIRECT_SMALLTALK_NORMALIZED:
+        return True
+    polite_suffixes = {"a", "ah", "nha", "nhe", "nhi", "ban", "ban nhe", "ban nha"}
+    return any(
+        normalized.startswith(f"{greeting} ")
+        and normalized[len(greeting) + 1 :] in polite_suffixes
+        for greeting in DIRECT_SMALLTALK_NORMALIZED
+    )
 
 
 def resolve_followup(message: str, state: ConversationState) -> FollowupResolution:
