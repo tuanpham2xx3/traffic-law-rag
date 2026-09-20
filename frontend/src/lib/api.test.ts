@@ -376,6 +376,34 @@ describe('session and ask API', () => {
     expect(body).not.toHaveProperty('conversation_id')
   })
 
+  it('forwards bounded guest context for browser-local follow-up questions', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ request_id: 'req-followup', event_url: '/events', conversation_id: 'local' }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const { ask } = await import('./api')
+
+    await ask(
+      { status: 'ready', csrfToken: 'csrf-1', expiresAt: 9999999999, mock: false },
+      {
+        idempotencyKey: 'msg-followup',
+        message: 'Vậy áp dụng cho xe gì?',
+        context: [
+          { role: 'user', content: 'Điểm c khoản 7 Điều 7 quy định gì?' },
+          { role: 'assistant', content: 'Câu trả lời', source_verdict: 'passed', citation_ids: ['chunk-1'] },
+        ],
+      },
+    )
+
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body.context).toEqual([
+      { role: 'user', content: 'Điểm c khoản 7 Điều 7 quy định gì?' },
+      { role: 'assistant', content: 'Câu trả lời', source_verdict: 'passed', citation_ids: ['chunk-1'] },
+    ])
+  })
+
   it('sends selected client tags as untrusted ask metadata', async () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
     const fetchMock = vi.fn().mockResolvedValue({

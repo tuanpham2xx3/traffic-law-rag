@@ -494,6 +494,7 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }> | 
   if (request.clientTags?.length) body.client_tags = request.clientTags
   if (request.clarificationId) body.clarification_id = request.clarificationId
   if (request.clarificationAction) body.clarification_action = request.clarificationAction
+  if (request.context?.length) body.context = request.context.slice(-6)
 
   const response = await fetch(`${API_BASE}/v1/ask`, {
     method: 'POST',

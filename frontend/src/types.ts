@@ -97,6 +97,7 @@ export type ChatMessage = {
   clarificationHandled?: boolean
   traceId?: string
   errorClass?: string
+  sourceVerdict?: string
   feedbackState?: FeedbackState
   feedbackDetailOpen?: boolean
   feedbackCategories?: FeedbackCategory[]
@@ -124,6 +125,12 @@ export type AskRequest = {
   clientTags?: string[]
   clarificationId?: string
   clarificationAction?: ClarificationAction
+  context?: Array<{
+    role: 'user' | 'assistant'
+    content: string
+    source_verdict?: string
+    citation_ids?: string[]
+  }>
 }
 
 export type AskAccepted = {

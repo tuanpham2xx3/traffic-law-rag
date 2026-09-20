@@ -765,6 +765,15 @@ function App() {
         clientTags: selectedTags,
         clarificationId: clarification?.id,
         clarificationAction: clarification?.action,
+        context: authenticatedAsk
+          ? undefined
+          : active.messages.slice(-6).map((item) => ({
+              role: item.role,
+              content: item.content,
+              ...(item.role === 'assistant' && item.sourceVerdict
+                ? { source_verdict: item.sourceVerdict, citation_ids: (item.citations ?? []).map((citation) => citation.id) }
+                : {}),
+            })),
       })
       trackQuestionSubmitted()
       const resolvedConversationId = accepted.conversationId
@@ -907,6 +916,7 @@ function App() {
       backendMessageId: payload.assistant_message_id ?? payload.message_id,
       traceId: payload.safe_trace_id ?? payload.request_id,
       errorClass: payload.error?.class,
+      sourceVerdict: payload.source_verdict,
       stage: finalStage,
     })
     trackAnswerCompleted({

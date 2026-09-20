@@ -1,0 +1,177 @@
+"""Run a small, repeatable public API canary against the deployed backend."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import statistics
+import time
+import uuid
+from pathlib import Path
+from typing import Any
+
+import requests
+
+
+TERMINAL = {"completed", "refused", "failed", "expired", "cancelled", "rejected"}
+
+
+def create_session(http: requests.Session, base_url: str, origin: str) -> str:
+    response = http.post(
+        f"{base_url}/v1/session",
+        headers={"Origin": origin},
+        json={"turnstile_token": "test-pass", "action": "chat_session"},
+        timeout=20,
+    )
+    response.raise_for_status()
+    return str(response.json()["csrf_token"])
+
+
+def ask(
+    http: requests.Session,
+    *,
+    base_url: str,
+    origin: str,
+    csrf: str,
+    message: str,
+    conversation_id: str | None = None,
+    context: list[dict[str, Any]] | None = None,
+    timeout: float = 45,
+) -> dict[str, Any]:
+    key = f"public-canary-{uuid.uuid4().hex}"
+    body: dict[str, Any] = {"message": message, "context": context or [], "idempotency_key": key}
+    if conversation_id:
+        body["conversation_id"] = conversation_id
+    started = time.perf_counter()
+    throttle_retries = 0
+    response = None
+    for attempt in range(4):
+        response = http.post(
+            f"{base_url}/v1/ask",
+            headers={"Origin": origin, "X-CSRF-Token": csrf},
+            json=body,
+            timeout=20,
+        )
+        if response.status_code != 429:
+            break
+        throttle_retries += 1
+        if attempt < 3:
+            retry_after = max(1, int(response.headers.get("Retry-After") or 5))
+            time.sleep(min(retry_after, 60))
+    assert response is not None
+    if response.status_code != 202:
+        return {
+            "status": f"http_{response.status_code}",
+            "latency_ms": (time.perf_counter() - started) * 1000,
+            "throttle_retries": throttle_retries,
+            "error": response.text[:500],
+        }
+    accepted = response.json()
+    request_id = str(accepted["request_id"])
+    while time.perf_counter() - started < timeout:
+        polled = http.get(
+            f"{base_url}/v1/requests/{request_id}",
+            headers={"Origin": origin},
+            timeout=20,
+        )
+        polled.raise_for_status()
+        status = polled.json()
+        if status.get("status") in TERMINAL:
+            result = status.get("result") or {}
+            return {
+                "request_id": request_id,
+                "conversation_id": accepted.get("conversation_id"),
+                "status": status.get("status"),
+                "latency_ms": (time.perf_counter() - started) * 1000,
+                "answer": result.get("answer") or "",
+                "citations": result.get("citations") or [],
+                "source_verdict": result.get("source_verdict"),
+                "route": ((result.get("meta") or {}).get("intake") or {}).get("route"),
+                "error": result.get("error") or status.get("error"),
+                "throttle_retries": throttle_retries,
+            }
+        time.sleep(0.25)
+    return {"request_id": request_id, "status": "timeout", "latency_ms": timeout * 1000}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base-url", default="https://apipl.tuanpq.com")
+    parser.add_argument("--origin", default="https://pl.tuanpq.com")
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--pace-seconds", type=float, default=5.2)
+    args = parser.parse_args()
+
+    cases = [
+        ("greeting", "Xin chào", False),
+        ("gratitude", "Cảm ơn nhé", False),
+        ("out_of_scope", "Chỉ tôi cách nấu phở", False),
+        ("legal_direct", "Người đi xe máy vượt đèn đỏ bị phạt bao nhiêu?", True),
+        ("legal_no_accent", "toi di xe may vuot den do thi bi phat bao nhieu", True),
+        ("legal_typo", "tui chay xe may vuot den do thi phat nhiu", True),
+        ("article_lookup", "Điểm c khoản 7 Điều 7 Nghị định 168/2024 quy định gì?", True),
+        ("multi_issue", "Tôi đi xe máy vừa vượt đèn đỏ vừa không đội mũ bảo hiểm thì bị xử lý thế nào?", True),
+        ("emoji", "🚗 Ô tô vượt đèn đỏ bị phạt bao nhiêu?", True),
+    ]
+    http = requests.Session()
+    csrf = create_session(http, args.base_url.rstrip("/"), args.origin)
+    rows: list[dict[str, Any]] = []
+    for name, message, citations_expected in cases:
+        row = ask(
+            http,
+            base_url=args.base_url.rstrip("/"),
+            origin=args.origin,
+            csrf=csrf,
+            message=message,
+        )
+        row.update({"case": name, "message": message, "citations_expected": citations_expected})
+        row["passed"] = (
+            row.get("status") == "completed"
+            and bool(row.get("answer"))
+            and (bool(row.get("citations")) if citations_expected else not bool(row.get("citations")))
+        )
+        rows.append(row)
+        time.sleep(max(0.0, args.pace_seconds))
+
+    first = ask(
+        http,
+        base_url=args.base_url.rstrip("/"), origin=args.origin, csrf=csrf,
+        message="Điểm c khoản 7 Điều 7 Nghị định 168/2024 quy định gì?",
+    )
+    followup = ask(
+        http,
+        base_url=args.base_url.rstrip("/"), origin=args.origin, csrf=csrf,
+        message="Vậy quy định đó áp dụng cho xe gì?",
+        conversation_id=str(first.get("conversation_id") or ""),
+        context=[
+            {"role": "user", "content": "Điểm c khoản 7 Điều 7 Nghị định 168/2024 quy định gì?"},
+            {
+                "role": "assistant",
+                "content": str(first.get("answer") or ""),
+                "source_verdict": first.get("source_verdict"),
+                "citation_ids": list(first.get("citations") or []),
+            },
+        ],
+    )
+    followup.update({"case": "context_followup", "message": "Vậy quy định đó áp dụng cho xe gì?", "citations_expected": True})
+    followup["passed"] = followup.get("status") == "completed" and bool(followup.get("answer")) and bool(followup.get("citations"))
+    rows.append(followup)
+
+    latencies = [float(row["latency_ms"]) for row in rows]
+    report = {
+        "base_url": args.base_url,
+        "case_count": len(rows),
+        "passed": sum(bool(row.get("passed")) for row in rows),
+        "failed": sum(not bool(row.get("passed")) for row in rows),
+        "avg_latency_ms": statistics.fmean(latencies),
+        "p95_latency_ms": sorted(latencies)[min(len(latencies) - 1, round((len(latencies) - 1) * 0.95))],
+        "rows": rows,
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({key: value for key, value in report.items() if key != "rows"}, ensure_ascii=False))
+    return 0 if report["failed"] == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

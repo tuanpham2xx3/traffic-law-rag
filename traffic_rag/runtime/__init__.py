@@ -93,6 +93,30 @@ MAX_PROMPT_CHUNKS = 10
 MAX_PROMPT_CHARS_PER_CHUNK = 1400
 
 
+def _contextualized_retrieval_query(query: str, context: list[dict[str, Any]]) -> str:
+    """Expand only a verified legal follow-up with its immediately preceding question."""
+
+    folded = normalize_text(query)
+    hints = ("quy dinh do", "khoan do", "dieu do", "ap dung cho xe gi", "con xe may", "con o to", "vay thi sao")
+    if not any(hint in folded for hint in hints) or len(context) < 2:
+        return query
+    assistant = context[-1] if isinstance(context[-1], dict) else {}
+    previous = context[-2] if isinstance(context[-2], dict) else {}
+    citations = assistant.get("citation_ids") or assistant.get("citations") or []
+    if (
+        assistant.get("role") != "assistant"
+        or str(assistant.get("source_verdict") or "") != "passed"
+        or not isinstance(citations, list)
+        or not citations
+        or previous.get("role") != "user"
+    ):
+        return query
+    previous_question = str(previous.get("content") or "").strip()[:1200]
+    if not previous_question:
+        return query
+    return f"{previous_question}\nCâu hỏi tiếp theo: {query}"
+
+
 def _legal_candidate_canary_assigned(*, request_id: str, query: str, percent: float) -> bool:
     """Assign a stable, redacted cohort without persisting the raw query."""
     if percent <= 0.0:
@@ -769,13 +793,14 @@ class ProductionRuntime:
                     return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_branch_isolation_failed", failure_stage="source_verification", route_decision={"rf15": "branch_scenarios"}))
                 grouped["meta"]["rf15"]["isolation_audit"] = audit
                 return grouped
+        retrieval_query = _contextualized_retrieval_query(query, context or [])
         assembled_context = assemble_recent_context(
             context or [],
             token_budget=DEFAULT_CONTEXT_TOKEN_BUDGET,
             message_limit=self.config.max_context_messages,
         )
         context = list(assembled_context.messages)
-        route_decision_obj = route_query(query, router_variant=self.config.router_variant)
+        route_decision_obj = route_query(retrieval_query, router_variant=self.config.router_variant)
         route_decision = route_decision_obj.to_dict()
         if rf15_legal_candidate is not None:
             route_decision = {
@@ -797,7 +822,7 @@ class ProductionRuntime:
                 "rf15_exact_location_bypass": True,
             }
         if self.config.default_retriever == RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE:
-            langgraph_decision = dispatch_langgraph_default(query)
+            langgraph_decision = dispatch_langgraph_default(retrieval_query)
             selected_retriever = langgraph_decision.selected_retriever_variant
             route_decision = {
                 **route_decision,
@@ -908,7 +933,7 @@ class ProductionRuntime:
             cached["retriever_variant"] = selected_retriever
             return finish(AnswerResult(cached))
 
-        retrieval = selected_runtime_retriever.retrieve(query, request_id=request_id)
+        retrieval = selected_runtime_retriever.retrieve(retrieval_query, request_id=request_id)
         allowed_citations = tuple(str(item) for item in (retrieval.get("retrieved_chunk_ids") or [])[:10])
         evidence_chunks = self._context_chunks(retrieval, allowed_citations, retriever=selected_runtime_retriever)
         enforce_leaf_contract = bool(rf15_leaf_contract) and bool(
