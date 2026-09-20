@@ -104,6 +104,16 @@ function SourceDetail({ citation }: { citation: Citation }) {
       {citation.sourceUnavailable ? (
         <p>Chưa tải được chi tiết nguồn. Bạn có thể thử mở lại sau.</p>
       ) : null}
+      {citation.sourceUrl ? (
+        <a
+          className="source-pdf-link"
+          href={citation.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Mở văn bản gốc{citation.pageStart ? ` tại trang ${citation.pageStart}` : ''}
+        </a>
+      ) : null}
       {citation.fullText ?? citation.text ?? citation.excerpt ? (
         <pre className="source-full-text">{citation.fullText ?? citation.text ?? citation.excerpt}</pre>
       ) : null}

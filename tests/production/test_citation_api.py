@@ -64,8 +64,13 @@ def _write_corpus(tmp_path, *, corrupt_manifest: bool = False, first_text: str |
     return corpus
 
 
-def _client(corpus, tmp_path):
-    config = ProductionConfig(corpus_dir=corpus, sqlite_path=tmp_path / "runtime.sqlite3", dry_run_auth=True)
+def _client(corpus, tmp_path, *, source_pdf_dir=None):
+    config = ProductionConfig(
+        corpus_dir=corpus,
+        source_pdf_dir=source_pdf_dir or tmp_path / "missing-pdfs",
+        sqlite_path=tmp_path / "runtime.sqlite3",
+        dry_run_auth=True,
+    )
     app = create_fastapi_app(
         config,
         runtime=_ReadyRuntime(),
@@ -109,6 +114,36 @@ def test_batch_citation_resolution_preserves_order_and_lists_missing(tmp_path):
     payload = response.json()
     assert [item["id"] for item in payload["citations"]] == [ids[0], ids[2]]
     assert payload["missing"] == [ids[1]]
+
+
+def test_source_pdf_endpoint_serves_known_document_inline(tmp_path):
+    corpus = _write_corpus(tmp_path)
+    pdfs = tmp_path / "pdfs"
+    pdfs.mkdir()
+    content = b"%PDF-1.4\nfixture"
+    (pdfs / "LAW-TTATGTDB-2024.pdf").write_bytes(content)
+    with _client(corpus, tmp_path, source_pdf_dir=pdfs) as client:
+        response = client.get(
+            "/v1/documents/LAW-TTATGTDB-2024/pdf",
+            headers={"host": API_HOST},
+        )
+
+    assert response.status_code == 200
+    assert response.content == content
+    assert response.headers["content-type"] == "application/pdf"
+    assert response.headers["content-disposition"].startswith("inline;")
+
+
+def test_source_pdf_endpoint_does_not_serve_unknown_or_traversal_paths(tmp_path):
+    corpus = _write_corpus(tmp_path)
+    pdfs = tmp_path / "pdfs"
+    pdfs.mkdir()
+    with _client(corpus, tmp_path, source_pdf_dir=pdfs) as client:
+        unknown = client.get("/v1/documents/UNKNOWN/pdf", headers={"host": API_HOST})
+        traversal = client.get("/v1/documents/%2E%2E%5Csecret/pdf", headers={"host": API_HOST})
+
+    assert unknown.status_code == 404
+    assert traversal.status_code in {400, 404}
 
 
 def test_citation_api_rejects_malformed_ids(tmp_path):

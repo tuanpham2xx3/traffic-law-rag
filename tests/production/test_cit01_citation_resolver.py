@@ -53,6 +53,7 @@ def test_citation_resolver_returns_safe_public_detail(tmp_path):
     assert payload["effective_date_verified"] is True
     assert payload["page_start"] == 12
     assert payload["page_end"] == 13
+    assert payload["source_url"] == "/v1/documents/LAW-TEST-2026/pdf#page=12"
     assert payload["text"] == "Điểm d khoản 5 Điều 6 quy định nội dung kiểm thử."
     assert payload["corpus_version"] == "corpus-test-20260701"
     serialized = json.dumps(payload, ensure_ascii=False)
@@ -83,6 +84,20 @@ def test_citation_resolver_rejects_path_like_ids(tmp_path):
 
     with pytest.raises(MalformedCitationId):
         resolver.resolve("../secret")
+
+
+def test_citation_resolver_only_serves_allowlisted_pdf_for_known_document(tmp_path):
+    corpus = _write_release(tmp_path / "corpus")
+    pdfs = tmp_path / "pdfs"
+    pdfs.mkdir()
+    expected = pdfs / "LAW-TEST-2026.pdf"
+    expected.write_bytes(b"%PDF-1.4\nfixture")
+    resolver = CitationResolver(corpus, source_pdf_dir=pdfs)
+
+    assert resolver.source_pdf_path("LAW-TEST-2026") == expected.resolve()
+    assert resolver.source_pdf_path("UNKNOWN") is None
+    with pytest.raises(MalformedCitationId):
+        resolver.source_pdf_path("../secret")
 
 
 def test_citation_resolver_does_not_infer_date_verification(tmp_path):

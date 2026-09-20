@@ -945,6 +945,7 @@ class ProductionState:
         self.citation_resolver = CitationResolver(
             config.corpus_dir,
             supported_versions=config.supported_corpus_schema_versions,
+            source_pdf_dir=config.source_pdf_dir,
         )
         self.queue = AdmissionQueue(capacity=config.queue_capacity, max_wait_seconds=config.max_queue_wait_seconds)
         self.provider_semaphore = asyncio.Semaphore(config.gemini_concurrency)
@@ -2053,6 +2054,25 @@ def create_app(
             "missing": missing,
             "corpus_version": state.citation_resolver.corpus_version,
         }
+
+    @app.get("/v1/documents/{doc_id}/pdf")
+    async def source_pdf_endpoint(request: Request, doc_id: str) -> Response:
+        _require_api(request)
+        try:
+            pdf_path = state.citation_resolver.source_pdf_path(doc_id)
+        except MalformedCitationId:
+            raise _safe_http_error(400, "invalid document id")
+        except CitationResolutionError:
+            raise _safe_http_error(503, "citation corpus unavailable", retry_after=30)
+        if pdf_path is None:
+            raise _safe_http_error(404, "source PDF not found")
+        return FileResponse(
+            pdf_path,
+            media_type="application/pdf",
+            filename=pdf_path.name,
+            content_disposition_type="inline",
+            headers={"Cache-Control": "public, max-age=86400, immutable"},
+        )
 
     @app.get("/v1/plans")
     async def plan_catalog_endpoint(request: Request, response: Response) -> dict[str, Any]:

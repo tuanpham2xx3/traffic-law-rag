@@ -116,6 +116,9 @@ describe('resolveCitations', () => {
         corpus_version: 'corpus-test',
         verifier_status: 'passed',
         effective_date_verified: true,
+        page_start: 12,
+        page_end: 13,
+        source_url: '/v1/documents/LAW-TEST/pdf#page=12',
       }],
       missing: [],
     })))
@@ -129,7 +132,10 @@ describe('resolveCitations', () => {
         text: 'Nội dung điều khoản.',
         contentHash: 'sha256:testhash',
         corpusVersion: 'corpus-test',
-        verifierStatus: 'passed',
+      verifierStatus: 'passed',
+      pageStart: 12,
+      pageEnd: 13,
+      sourceUrl: '/v1/documents/LAW-TEST/pdf#page=12',
         effectiveDateVerified: true,
       },
     ])

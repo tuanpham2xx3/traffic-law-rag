@@ -24,6 +24,8 @@ describe('SourcePanel', () => {
         fullText: 'Nguyen van quy dinh public ve trat tu an toan giao thong.',
         contentHash: 'sha256:abcdef1234567890',
         corpusVersion: 'corpus-v1-local-20260628',
+        pageStart: 12,
+        sourceUrl: 'https://apipl.tuanpq.com/v1/documents/LAW-TTATGTDB-2024/pdf#page=12',
       },
     ]
 
@@ -38,6 +40,9 @@ describe('SourcePanel', () => {
     expect(screen.getAllByText('Chương II')).toHaveLength(1)
     expect(screen.queryByText('Điều 6. Quy định chi tiết')).toBeNull()
     expect(screen.getByText('Nguyen van quy dinh public ve trat tu an toan giao thong.')).toBeTruthy()
+    const pdfLink = screen.getByRole('link', { name: 'Mở văn bản gốc tại trang 12' })
+    expect(pdfLink.getAttribute('href')).toBe('https://apipl.tuanpq.com/v1/documents/LAW-TTATGTDB-2024/pdf#page=12')
+    expect(pdfLink.getAttribute('target')).toBe('_blank')
     expect(document.body.textContent).not.toContain('corpus-v1-local-20260628')
     expect(document.body.textContent).not.toContain('sha256:')
     await waitFor(() => expect(document.activeElement?.className).not.toContain('source-detail'))

@@ -30,6 +30,9 @@ export type Citation = {
   headingChain?: string[]
   text?: string
   fullText?: string
+  pageStart?: number
+  pageEnd?: number
+  sourceUrl?: string
   contentHash?: string
   corpusVersion?: string
   corpusFingerprint?: string

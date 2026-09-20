@@ -105,6 +105,7 @@ class ProductionConfig:
     allowed_origin: str = DEFAULT_ALLOWED_ORIGIN
     app_root: Path = DEFAULT_ROOT
     corpus_dir: Path = DEFAULT_ROOT / "corpus" / "current"
+    source_pdf_dir: Path = DEFAULT_ROOT / "source-pdfs"
     sqlite_path: Path = DEFAULT_ROOT / "state" / "runtime.sqlite3"
     chunks_path: Path | None = None
     state_db_path: Path | None = None
@@ -446,6 +447,7 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         allowed_origin=values.get("TRAFFIC_RAG_ALLOWED_ORIGIN", DEFAULT_ALLOWED_ORIGIN),
         app_root=root,
         corpus_dir=_path(values.get("TRAFFIC_RAG_CORPUS_DIR"), root / "corpus" / "current"),
+        source_pdf_dir=_path(values.get("TRAFFIC_RAG_SOURCE_PDF_DIR"), root / "source-pdfs"),
         sqlite_path=_path(values.get("TRAFFIC_RAG_SQLITE_PATH"), root / "state" / "runtime.sqlite3"),
         state_db_path=_path(values.get("TRAFFIC_RAG_STATE_DB_PATH"), root / "state" / "runtime.sqlite3")
         if values.get("TRAFFIC_RAG_STATE_DB_PATH")

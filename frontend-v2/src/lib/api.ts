@@ -482,6 +482,9 @@ export function normalizeCitations(payload: AnswerPayload): Citation[] {
       headingChain: item.headingChain ?? field<string[]>(item, 'heading_chain'),
       text: item.text,
       fullText: item.fullText ?? field<string>(item, 'full_text') ?? item.text,
+      pageStart: item.pageStart ?? field<number>(item, 'page_start'),
+      pageEnd: item.pageEnd ?? field<number>(item, 'page_end'),
+      sourceUrl: normalizeSourceUrl(item.sourceUrl ?? field<string>(item, 'source_url')),
       contentHash: item.contentHash ?? field<string>(item, 'content_hash'),
       corpusVersion: item.corpusVersion ?? field<string>(item, 'corpus_version'),
       corpusFingerprint: item.corpusFingerprint ?? field<string>(item, 'corpus_fingerprint'),
@@ -681,6 +684,17 @@ function stringArrayField(item: Record<string, unknown>, key: string): string[] 
   return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : undefined
 }
 
+function numberField(item: Record<string, unknown>, key: string): number | undefined {
+  const value = item[key]
+  return typeof value === 'number' && Number.isFinite(value) ? value : undefined
+}
+
+function normalizeSourceUrl(value?: string): string | undefined {
+  if (!value) return undefined
+  if (!value.startsWith('/v1/documents/') || !value.includes('/pdf')) return undefined
+  return resolveApiUrl(value)
+}
+
 function articlePathField(item: Record<string, unknown>, key: string): Record<string, string | null> | undefined {
   const value = item[key]
   if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
@@ -707,6 +721,9 @@ function mapCitationDetail(item: Record<string, unknown>): Citation {
     headingChain: stringArrayField(item, 'heading_chain'),
     text: stringField(item, 'text'),
     fullText: stringField(item, 'full_text') ?? stringField(item, 'text'),
+    pageStart: numberField(item, 'page_start'),
+    pageEnd: numberField(item, 'page_end'),
+    sourceUrl: normalizeSourceUrl(stringField(item, 'source_url')),
     contentHash: stringField(item, 'content_hash'),
     corpusVersion: stringField(item, 'corpus_version'),
     corpusFingerprint: stringField(item, 'corpus_fingerprint'),

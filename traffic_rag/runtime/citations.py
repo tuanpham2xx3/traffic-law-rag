@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
+from urllib.parse import quote
 
 from traffic_rag.corpus_release import CorpusReleaseError, validate_release
 
@@ -43,6 +44,7 @@ class CitationDetail:
     text: str
     page_start: int | None
     page_end: int | None
+    source_url: str
     effective_date: str | None
     effective_date_verified: bool
     content_hash: str
@@ -62,6 +64,7 @@ class CitationDetail:
             "text": self.text,
             "page_start": self.page_start,
             "page_end": self.page_end,
+            "source_url": self.source_url,
             "effective_date": self.effective_date,
             "effective_date_verified": self.effective_date_verified,
             "content_hash": self.content_hash,
@@ -75,9 +78,16 @@ class CitationDetail:
 class CitationResolver:
     """Resolve citation IDs against a validated local corpus release."""
 
-    def __init__(self, corpus_dir: Path, *, supported_versions: tuple[str, ...] = ("corpus-v1",)) -> None:
+    def __init__(
+        self,
+        corpus_dir: Path,
+        *,
+        supported_versions: tuple[str, ...] = ("corpus-v1",),
+        source_pdf_dir: Path | None = None,
+    ) -> None:
         self.corpus_dir = Path(corpus_dir)
         self.supported_versions = supported_versions
+        self.source_pdf_dir = Path(source_pdf_dir) if source_pdf_dir is not None else None
         self._loaded = False
         self._manifest: dict[str, Any] = {}
         self._by_id: dict[str, CitationDetail] = {}
@@ -103,6 +113,19 @@ class CitationResolver:
             else:
                 details.append(detail)
         return details, missing
+
+    def source_pdf_path(self, doc_id: str) -> Path | None:
+        """Return an allow-listed PDF for a document present in the validated corpus."""
+        self._ensure_loaded()
+        clean = validate_document_id(doc_id)
+        if clean not in {detail.doc_id for detail in self._by_id.values()} or self.source_pdf_dir is None:
+            return None
+        filename = _source_pdf_filename(clean)
+        root = self.source_pdf_dir.resolve()
+        candidate = (root / filename).resolve()
+        if candidate.parent != root or not candidate.is_file():
+            return None
+        return candidate
 
     def _ensure_loaded(self) -> None:
         if self._loaded:
@@ -188,6 +211,10 @@ def _detail_from_chunk(
         text=text,
         page_start=_optional_int(chunk.get("page_start")),
         page_end=_optional_int(chunk.get("page_end")),
+        source_url=_source_url(
+            _safe_text(chunk.get("doc_id") or ""),
+            _optional_int(chunk.get("page_start")),
+        ),
         effective_date=_optional_text(effective_date),
         effective_date_verified=effective_date_verified,
         content_hash=_safe_text(chunk.get("content_hash") or ""),
@@ -210,6 +237,26 @@ def _contains_local_path(value: Any) -> bool:
     if isinstance(value, (list, tuple)):
         return any(_contains_local_path(item) for item in value)
     return False
+
+
+def validate_document_id(value: str) -> str:
+    clean = validate_citation_id(value)
+    if ":" in clean or "=" in clean:
+        raise MalformedCitationId("document id contains unsupported characters")
+    return clean
+
+
+def _source_pdf_filename(doc_id: str) -> str:
+    match = re.fullmatch(r"(.+)-P([12])", doc_id, re.IGNORECASE)
+    if match:
+        return f"{match.group(1)}__phan{match.group(2)}.pdf"
+    return f"{doc_id}.pdf"
+
+
+def _source_url(doc_id: str, page: int | None) -> str:
+    clean = validate_document_id(doc_id)
+    fragment = f"#page={page}" if page is not None and page > 0 else ""
+    return f"/v1/documents/{quote(clean, safe='')}/pdf{fragment}"
 
 
 def _safe_dict(value: Any) -> dict[str, Any]:

@@ -1624,6 +1624,21 @@ h3 {
   line-height: 1.55;
 }
 
+.source-pdf-link {
+  width: fit-content;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.source-pdf-link:hover {
+  text-decoration: underline;
+}
+
 .source-breadcrumb {
   font-size: 13px;
 }
