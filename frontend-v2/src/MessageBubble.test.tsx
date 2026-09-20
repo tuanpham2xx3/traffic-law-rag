@@ -1,5 +1,5 @@
 import * as Tooltip from '@radix-ui/react-tooltip'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { MessageBubble } from './components/MessageBubble'
@@ -33,6 +33,56 @@ afterEach(() => {
 })
 
 describe('MessageBubble', () => {
+  it('reveals a newly verified answer gradually, then exposes citations', async () => {
+    vi.useFakeTimers()
+    window.matchMedia = vi.fn().mockReturnValue({ matches: false }) as typeof window.matchMedia
+    const base: ChatMessage = {
+      id: 'stream-message',
+      role: 'assistant',
+      content: '',
+      createdAt: Date.now(),
+      stage: 'verifying_answer',
+      citations: [{ id: 'LAW-1::chunk-1', provision: 'Điều 1' }],
+    }
+    const props = {
+      message: base,
+      onCitation: vi.fn(),
+      onCopy: vi.fn(),
+      onRetry: vi.fn(),
+      onFeedback: vi.fn(),
+      onFeedbackDetail: vi.fn(),
+      onSubmitFeedbackDetail: vi.fn(),
+      onClarification: vi.fn(),
+      clarificationDisabled: false,
+    }
+    const view = render(<Tooltip.Provider><MessageBubble {...props} /></Tooltip.Provider>)
+    const answer = 'Đây là câu trả lời đã được kiểm tra từ nguồn pháp luật hiện hành.'
+
+    view.rerender(<Tooltip.Provider><MessageBubble {...props} message={{ ...base, content: answer, stage: 'completed' }} /></Tooltip.Provider>)
+    await act(async () => { await vi.advanceTimersByTimeAsync(1) })
+
+    expect(document.querySelector('.answer-revealing')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /Mở nguồn 1/ })).toBeNull()
+
+    await act(async () => { await vi.runAllTimersAsync() })
+    expect(screen.getByText(answer)).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Mở nguồn 1/ })).toBeTruthy()
+    vi.useRealTimers()
+  })
+
+  it('shows historical completed answers immediately without replaying the reveal', () => {
+    renderBubble({
+      id: 'history-message',
+      role: 'assistant',
+      content: 'Nội dung lịch sử.',
+      createdAt: Date.now(),
+      stage: 'completed',
+    })
+
+    expect(screen.getByText('Nội dung lịch sử.')).toBeTruthy()
+    expect(document.querySelector('.answer-revealing')).toBeNull()
+  })
+
   it('renders hostile answer markup as plain text without scripts or links', () => {
     const hostile = '<script>alert(1)</script><a href="javascript:alert(2)">Luật</a>'
     renderBubble({

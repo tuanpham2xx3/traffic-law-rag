@@ -183,3 +183,21 @@ npx playwright test e2e/route-smoke.spec.ts `
 
 Các số liệu trong tài liệu này là snapshot ngày 2026-09-21. Khi dùng trong luận văn,
 cần kèm commit/release ID, corpus fingerprint, model ID và thời điểm chạy benchmark.
+
+## 11. Nghiệm thu verified answer reveal
+
+- Vercel project Root Directory đã được sửa từ `frontend` sang `frontend-v2`; lỗi deploy nhầm FE đăng nhập cũ đã được phát hiện và thay thế ngay.
+- Production deployment: `dpl_EAxfuARhWFFygcyesNVoZ7eMFQzD`.
+- Domain: `https://pl.tuanpq.com`.
+- FE phát trạng thái xử lý từ SSE hiện có, chỉ reveal nội dung sau khi backend trả kết quả đã xác minh.
+- Bộ tách từ dùng `Intl.Segmenter('vi')`, có fallback, tăng tốc khi backlog dài và tôn trọng `prefers-reduced-motion`.
+- Không ghi lịch sử theo từng token, không tăng tải SQLite, không phát raw token hoặc chain-of-thought.
+
+Kết quả cuối:
+
+- Vitest: `94/94` pass.
+- Backend regression: `58/58` pass.
+- TypeScript build và oxlint: pass.
+- Production reveal E2E: pass trong `8.1s`.
+- Production context + restore E2E: pass trong `7.8s`.
+- Production integration + reload E2E: pass trong `5.5s`.

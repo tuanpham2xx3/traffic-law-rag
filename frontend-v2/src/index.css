@@ -1246,6 +1246,31 @@ h3 {
   line-height: 1.62;
 }
 
+.answer-revealing {
+  min-height: 1.62em;
+}
+
+.answer-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  border-radius: 2px;
+  background: var(--accent-strong);
+  vertical-align: -0.14em;
+  animation: answer-caret-blink 800ms steps(1, end) infinite;
+}
+
+.message-actions[data-revealing="true"] {
+  visibility: hidden;
+}
+
+@keyframes answer-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 .message-actions {
   opacity: 0.32;
   transition: opacity 150ms ease;

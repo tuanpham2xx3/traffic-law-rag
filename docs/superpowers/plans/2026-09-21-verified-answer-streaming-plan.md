@@ -3,6 +3,15 @@
 Ngày lập: 2026-09-21
 Phạm vi: `frontend-v2` + API/RAG runtime, triển khai trên VPS 2 vCPU / 2 GB RAM / 40 GB và Vercel.
 
+## Trạng thái thực hiện
+
+- Pha A: **hoàn thành và đã deploy production** ngày 2026-09-21.
+- Production deployment: `dpl_EAxfuARhWFFygcyesNVoZ7eMFQzD`, alias `https://pl.tuanpq.com`.
+- FE hiển thị các stage backend ngay khi xử lý, sau đó reveal câu trả lời đã xác minh theo cụm từ tiếng Việt.
+- Nội dung lịch sử và người dùng bật reduced motion được hiển thị ngay; citation/action chỉ xuất hiện sau khi reveal xong.
+- Pha B và C chưa bật: raw token Gemini vẫn không được phát ra ngoài trước bước kiểm chứng.
+- Nghiệm thu: FE `94/94`, BE `58/58`, production reveal E2E pass `8.1s`, context/reload E2E pass `7.8s`.
+
 ## 1. Mục tiêu
 
 - Người dùng thấy phản hồi trạng thái gần như ngay sau khi gửi câu hỏi, thay vì chờ khoảng 6 giây trong im lặng.
@@ -42,6 +51,8 @@ Mỗi event có `seq` tăng đơn điệu để FE bỏ bản trùng khi reconne
 ## 4. Các pha triển khai
 
 ### Pha A — UX an toàn, hiệu quả nhanh
+
+Trạng thái: **Done**.
 
 - Chuẩn hóa state machine tiến độ ở backend và FE.
 - FE hiển thị trạng thái suy nghĩ thực tế, không giả tên công đoạn đã hoàn tất.

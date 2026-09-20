@@ -11,6 +11,7 @@ import type {
   RequestStage,
 } from '../types'
 import { citationDisplay } from '../lib/citationDisplay'
+import { buildRevealChunks, revealDelayMs } from '../lib/smoothReveal'
 
 const STAGE_LABELS: Record<RequestStage, string> = {
   idle: 'Sẵn sàng',
@@ -60,6 +61,7 @@ export function MessageBubble({
 }) {
   const assistant = message.role === 'assistant'
   const finalAnswer = assistant && message.stage === 'completed'
+  const reveal = useVerifiedAnswerReveal(message)
   const clarification =
     assistant && message.stage === 'needs_clarification' && !message.clarificationHandled ? message.clarification : null
   const selectedCategories = message.feedbackCategories ?? []
@@ -74,11 +76,21 @@ export function MessageBubble({
     <article className="message" data-role={message.role}>
       <div className="message-body">
         {assistant && message.stage && message.stage !== 'completed' ? <ProgressStrip stage={message.stage} /> : null}
-        {message.content ? <p>{message.content}</p> : assistant ? <SkeletonAnswer /> : null}
+        {message.content ? (
+          <p className={reveal.revealing ? 'answer-revealing' : undefined} aria-busy={reveal.revealing}>
+            <span aria-hidden={reveal.revealing || undefined}>{reveal.text}</span>
+            {reveal.revealing ? (
+              <>
+                <i className="answer-caret" aria-hidden="true" />
+                <span className="sr-only">Đang hiển thị câu trả lời đã xác minh.</span>
+              </>
+            ) : null}
+          </p>
+        ) : assistant ? <SkeletonAnswer /> : null}
         {clarification ? (
           <ClarificationPrompt prompt={clarification} onSubmit={onClarification} disabled={clarificationDisabled} />
         ) : null}
-        {finalAnswer && message.citations && message.citations.length > 0 ? (
+        {finalAnswer && !reveal.revealing && message.citations && message.citations.length > 0 ? (
           <div className="citation-row">
             {message.citations.map((citation, index) => {
               const display = citationDisplay(citation)
@@ -98,7 +110,7 @@ export function MessageBubble({
           </div>
         ) : null}
       </div>
-      <div className="message-actions" aria-label="Hành động tin nhắn">
+      <div className="message-actions" aria-label="Hành động tin nhắn" data-revealing={reveal.revealing || undefined}>
         <IconButton label="Sao chép" onClick={onCopy}>
           <Copy size={15} />
         </IconButton>
@@ -177,6 +189,59 @@ export function MessageBubble({
       ) : null}
     </article>
   )
+}
+
+function useVerifiedAnswerReveal(message: ChatMessage): { text: string; revealing: boolean } {
+  const initialCompleted = message.stage === 'completed'
+  const [text, setText] = useState(initialCompleted ? message.content : '')
+  const [revealing, setRevealing] = useState(false)
+  const previous = useRef({ id: message.id, stage: message.stage })
+
+  useEffect(() => {
+    const sameMessage = previous.current.id === message.id
+    const justCompleted = sameMessage && previous.current.stage !== 'completed' && message.stage === 'completed'
+    previous.current = { id: message.id, stage: message.stage }
+
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+    if (!justCompleted || !message.content || reducedMotion) {
+      setText(message.content)
+      setRevealing(false)
+      return
+    }
+
+    const chunks = buildRevealChunks(message.content)
+    if (chunks.length <= 1) {
+      setText(message.content)
+      setRevealing(false)
+      return
+    }
+
+    let cancelled = false
+    let index = 0
+    let timer = 0
+    setText('')
+    setRevealing(true)
+
+    const appendNext = () => {
+      if (cancelled) return
+      const chunk = chunks[index]
+      setText((current) => current + chunk)
+      index += 1
+      if (index >= chunks.length) {
+        setRevealing(false)
+        return
+      }
+      timer = window.setTimeout(appendNext, revealDelayMs(chunk, chunks.length - index))
+    }
+    timer = window.setTimeout(appendNext, 0)
+
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [message.content, message.id, message.stage])
+
+  return { text, revealing }
 }
 
 function ClarificationPrompt({
