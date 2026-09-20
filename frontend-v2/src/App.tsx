@@ -321,6 +321,11 @@ function App() {
     if (routed.messages.length > 0) return
     void loadConversationMessages(routed.id, tabIdRef.current)
       .then((messages) => {
+        // The mock API and a genuinely empty server conversation both return
+        // an empty list. Replacing `messages` with another empty array here
+        // retriggers this effect forever because `conversations` is a
+        // dependency, eventually hitting React's maximum update depth.
+        if (messages.length === 0) return
         setConversations((current) =>
           current.map((conversation) => (conversation.id === routed.id ? { ...conversation, messages } : conversation)),
         )

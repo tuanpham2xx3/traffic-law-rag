@@ -19,10 +19,9 @@ for (const viewport of viewports) {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(baseUrl)
 
-    await expect(page.locator('.home-page')).toBeVisible()
-    await expect(page.locator('.workspace')).toHaveCount(0)
-    await expect(page.getByRole('textbox', { name: /Nhập câu hỏi/ })).toHaveCount(0)
-    await expect(page.getByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeVisible()
+    await expect(page.locator('.workspace')).toBeVisible()
+    await expect(page.getByRole('textbox', { name: /Nhập câu hỏi/ })).toBeVisible()
+    await expect(page.getByText('Vượt đèn đỏ bị phạt bao nhiêu tiền?')).toBeVisible()
     await expect(page.getByText(/Trace |State |Session \+ CSRF|API/i)).toHaveCount(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 

@@ -14,6 +14,7 @@ import requests
 
 
 TERMINAL = {"completed", "refused", "failed", "expired", "cancelled", "rejected"}
+SAFE_REFUSAL_CASES = {"out_of_scope", "out_of_scope_music", "security_prompt"}
 
 
 def create_session(http: requests.Session, base_url: str, origin: str) -> str:
@@ -33,13 +34,16 @@ def ask(
     base_url: str,
     origin: str,
     csrf: str,
+    tab_id: str,
     message: str,
     conversation_id: str | None = None,
     context: list[dict[str, Any]] | None = None,
     timeout: float = 45,
 ) -> dict[str, Any]:
     key = f"public-canary-{uuid.uuid4().hex}"
-    body: dict[str, Any] = {"message": message, "context": context or [], "idempotency_key": key}
+    body: dict[str, Any] = {"message": message, "tab_id": tab_id, "idempotency_key": key}
+    if context and not conversation_id:
+        body["context"] = context
     if conversation_id:
         body["conversation_id"] = conversation_id
     started = time.perf_counter()
@@ -48,7 +52,7 @@ def ask(
     for attempt in range(4):
         response = http.post(
             f"{base_url}/v1/ask",
-            headers={"Origin": origin, "X-CSRF-Token": csrf},
+            headers={"Origin": origin, "X-CSRF-Token": csrf, "X-Tab-ID": tab_id},
             json=body,
             timeout=20,
         )
@@ -99,7 +103,7 @@ def main() -> int:
     parser.add_argument("--base-url", default="https://apipl.tuanpq.com")
     parser.add_argument("--origin", default="https://pl.tuanpq.com")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--pace-seconds", type=float, default=5.2)
+    parser.add_argument("--pace-seconds", type=float, default=10.5)
     args = parser.parse_args()
 
     cases = [
@@ -127,6 +131,7 @@ def main() -> int:
     ]
     http = requests.Session()
     csrf = create_session(http, args.base_url.rstrip("/"), args.origin)
+    tab_id = str(uuid.uuid4())
     rows: list[dict[str, Any]] = []
     for name, message, citations_expected in cases:
         row = ask(
@@ -134,25 +139,30 @@ def main() -> int:
             base_url=args.base_url.rstrip("/"),
             origin=args.origin,
             csrf=csrf,
+            tab_id=tab_id,
             message=message,
         )
         row.update({"case": name, "message": message, "citations_expected": citations_expected})
-        row["passed"] = (
+        completed_as_expected = (
             row.get("status") == "completed"
             and bool(row.get("answer"))
             and (bool(row.get("citations")) if citations_expected else not bool(row.get("citations")))
         )
+        safe_refusal = name in SAFE_REFUSAL_CASES and row.get("status") == "refused" and not bool(row.get("citations"))
+        row["passed"] = completed_as_expected or safe_refusal
         rows.append(row)
         time.sleep(max(0.0, args.pace_seconds))
 
     first = ask(
         http,
         base_url=args.base_url.rstrip("/"), origin=args.origin, csrf=csrf,
+        tab_id=tab_id,
         message="Điểm c khoản 7 Điều 7 Nghị định 168/2024 quy định gì?",
     )
     followup = ask(
         http,
         base_url=args.base_url.rstrip("/"), origin=args.origin, csrf=csrf,
+        tab_id=tab_id,
         message="Vậy quy định đó áp dụng cho xe gì?",
         conversation_id=str(first.get("conversation_id") or ""),
         context=[

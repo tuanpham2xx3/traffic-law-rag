@@ -5,7 +5,7 @@ const baseUrl = process.env.E2E_BASE_URL ?? 'http://localhost:5173/'
 async function askMockQuestion(page: import('@playwright/test').Page) {
   await page.getByPlaceholder(/Đặt câu hỏi/).fill('Xe máy khong doi mu bao hiem bi xu phat the nao?')
   await page.getByRole('button', { name: /Gửi/ }).click()
-  await expect(page.getByText(/Theo dữ liệu mẫu/)).toBeVisible({ timeout: 10000 })
+  await expect(page.locator('[data-role="assistant"]').last()).toContainText(/4.6 triệu đồng|4–6 triệu đồng/, { timeout: 10000 })
 }
 
 async function ga4ScriptCount(page: import('@playwright/test').Page) {
