@@ -95,7 +95,7 @@ from traffic_rag.repositories.conversation_memory import (
     MemoryRebuildJob,
 )
 from traffic_rag.runtime.source_verification import VERIFIER_VERSION
-from traffic_rag.security import ContentCipher
+from traffic_rag.security import ContentCipher, evaluate_public_chat_policy
 from traffic_rag.storage.sqlite import SessionInactive, SQLiteStore, StorageError
 from traffic_rag.monitoring import (
     AlertDispatcher,
@@ -2073,6 +2073,7 @@ def create_app(
                 cookie_value=session_cookie,
             )
         message = str(payload.get("message") or payload.get("query") or "")
+        security_decision = evaluate_public_chat_policy(message)
         client_tags = _validate_client_tags(payload)
         raw_context = payload.get("context") or []
         if not message.strip():
@@ -2223,6 +2224,7 @@ def create_app(
                     config.clarification_enabled
                     and state.clarification_catalog is not None
                     and state.clarification_repository is not None
+                    and security_decision is None
                 ):
                     clarification_action = str(payload.get("clarification_action") or "").casefold()
                     clarification_id = str(payload.get("clarification_id") or "")
@@ -2562,7 +2564,12 @@ def create_app(
         direct_policy = "allow"
         direct_provider = "local_rule"
         direct_gemini_meta: dict[str, Any] | None = None
-        if _is_deterministic_identity(message):
+        if security_decision is not None:
+            direct_route = security_decision.route
+            direct_task_role = "security"
+            direct_reason_code = security_decision.reason_code
+            direct_answer = security_decision.safe_reply
+        elif _is_deterministic_identity(message):
             direct_route = "identity"
             direct_task_role = "identity"
             direct_reason_code = "deterministic_identity"
