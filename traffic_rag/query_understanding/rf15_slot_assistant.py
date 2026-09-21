@@ -24,6 +24,7 @@ ACTION_TYPES = frozenset({
     "red_light", "over_passenger_limit", "missing_turn_signal", "helmet_violation",
     "speeding", "alcohol_violation", "no_driver_license", "wrong_way",
     "enter_expressway", "wrong_lane_change", "stopping_parking", "modification_declaration",
+    "one_wheel_vehicle_operation", "recognized_but_unmapped",
 })
 ACTION_HINTS = {
     "red_light": "vuot den do",
@@ -38,6 +39,7 @@ ACTION_HINTS = {
     "wrong_lane_change": "chuyen lan",
     "stopping_parking": "dung do tren phan duong xe chay",
     "modification_declaration": "cai tao xe",
+    "one_wheel_vehicle_operation": "dieu khien xe chay bang mot banh",
 }
 MAX_SLOTS = 4
 MAX_ACTIONS = 3
@@ -136,7 +138,8 @@ def _prompt(*, query: str, situation: TrafficSituation) -> str:
         "by source_span copied from the user message. Do not provide legal advice, citations, penalties, or law names. "
         "Allowed vehicle_type values: car, motorcycle, specialized, bicycle. "
         "Allowed alcohol_unit values: breath_mg_l, blood_mg_100ml. "
-        "Allowed action types: red_light, over_passenger_limit, missing_turn_signal, helmet_violation, speeding, alcohol_violation, no_driver_license, wrong_way, enter_expressway, wrong_lane_change, stopping_parking, modification_declaration. "
+        "Allowed action types: red_light, over_passenger_limit, missing_turn_signal, helmet_violation, speeding, alcohol_violation, no_driver_license, wrong_way, enter_expressway, wrong_lane_change, stopping_parking, modification_declaration, one_wheel_vehicle_operation, recognized_but_unmapped. "
+        "Use recognized_but_unmapped when the message clearly describes a traffic-law behavior but no more specific allowed action type fits. "
         "speed_excess_kmh and alcohol_value must be numbers. If a value is absent, omit that slot and list it in missing_slots.\n"
         'Schema: {"slots":{"vehicle_type":{"value":"motorcycle","source_span":"...","confidence":0.0}},"candidate_actions":[{"type":"over_passenger_limit","source_span":"...","confidence":0.0}],"missing_slots":["..."],"suggested_question":null}\n'
         f"Rule parser state: {json.dumps({'violation_type': situation.violation_type, 'vehicle_type': situation.vehicle_type, 'speed_excess_kmh': situation.speed_excess_kmh, 'alcohol_value': situation.alcohol_value, 'alcohol_unit': situation.alcohol_unit}, ensure_ascii=False)}\n"
