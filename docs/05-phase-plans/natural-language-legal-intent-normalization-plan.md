@@ -178,6 +178,83 @@ end-to-end pass rate
 5. Chạy shadow benchmark với Gemini.
 6. Chỉ sau khi đạt ngưỡng mới bật canary production.
 
+## 8. Kiến trúc hybrid đã phản biện
+
+Không gọi Gemini hai tầng cho mọi request. Router quyết định đường đi:
+
+```text
+Query
+  → deterministic parser
+      ├─ confidence cao + intent reviewed → RAG trực tiếp
+      ├─ confidence vừa/thấp → Gemini intent layer
+      └─ ngoài phạm vi rõ → safe response
+  → normalized intent + evidence retrieval
+  → Gemini legal answer layer
+  → source verifier
+```
+
+### Quy tắc gọi Gemini tầng intent
+
+Chỉ gọi khi có ít nhất một điều kiện:
+
+- câu đời thường/tiếng lóng chưa có alias deterministic;
+- parser nhận diện domain nhưng chưa có `violation_type`;
+- nhiều hành vi trong một câu;
+- thiếu cấu trúc hoặc có đại từ/bối cảnh hội thoại;
+- confidence parser dưới ngưỡng canary.
+
+Không gọi khi câu đã khớp intent reviewed và đủ slot. Điều này giảm latency, quota và lỗi lan truyền.
+
+### Hợp đồng tầng intent
+
+Tầng intent chỉ trả JSON, không trả câu trả lời pháp luật:
+
+```json
+{
+  "scope": {"domain": "traffic_law", "confidence": 0.0},
+  "intent": {"canonical": "", "confidence": 0.0, "status": "reviewed|unmapped|uncertain"},
+  "facts": {},
+  "missing_slots": [],
+  "alternatives": [],
+  "corpus_coverage": "expected|unknown|missing"
+}
+```
+
+Backend chỉ chấp nhận `canonical` nếu nằm trong registry hoặc chuyển sang `recognized_but_unmapped`; không cho model tự tạo citation.
+
+### Ma trận thử nghiệm hybrid
+
+| Nhóm | Ví dụ | Đường kỳ vọng |
+|---|---|---|
+| Rõ/rule-first | “xe máy vượt đèn đỏ phạt bao nhiêu” | parser → RAG |
+| Tiếng lóng | “bốc đầu xe máy phạt mấy” | parser/intent → RAG |
+| Nhiều hành vi | “bốc đầu rồi vượt đèn đỏ” | intent → decompose → RAG từng issue |
+| Thiếu dữ kiện | “say rồi lái xe có sao không” | intent → trả các nhóm chung |
+| Ngoài phạm vi | “thời tiết hôm nay” | scope safe response |
+| Có vẻ pháp lý nhưng chưa map | “độ pô có bị phạt không” | recognized_but_unmapped nếu thiếu source |
+
+### Chỉ số nghiệm thu thử nghiệm
+
+- Intent exact/acceptable match ≥ 90% trên holdout tự nhiên.
+- Scope precision ≥ 95%.
+- Không hỏi lại slot đã xuất hiện rõ trong câu ≥ 98%.
+- Citation precision = 100% trên các câu được trả mức phạt.
+- Rule-first latency p95 thấp hơn đường Gemini ít nhất 30%.
+- Gemini intent fallback không làm tăng unsupported/refusal rate quá 2 điểm phần trăm.
+
+### Kết quả cần lưu
+
+Mỗi run phải lưu JSON/Markdown gồm:
+
+- query gốc;
+- parser output;
+- có gọi Gemini hay không;
+- normalized intent và confidence;
+- retrieved chunk IDs;
+- source verdict;
+- latency/token theo tầng;
+- lỗi phân loại và quyết định sửa registry.
+
 ## Tài liệu tham khảo
 
 - LegalBench — benchmark 162 tác vụ suy luận pháp lý: <https://papers.neurips.cc/paper_files/paper/2023/hash/89e44582fd28ddfea1ea4dcb0ebbf4b0-Abstract-Datasets_and_Benchmarks.html>
