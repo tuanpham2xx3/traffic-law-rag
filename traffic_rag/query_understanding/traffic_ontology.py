@@ -85,6 +85,18 @@ def legal_terms_for_query(query: str) -> tuple[str, ...]:
 
 
 def vehicle_types_for_query(query: str) -> tuple[str, ...]:
+    # Keep the public parser contract canonical even when older ontology rows
+    # contain legacy UTF-8 mojibake labels.  This fast path also covers common
+    # colloquial forms such as "bốc đầu xe máy" before ontology lookup.
+    folded = strip_vietnamese_accents(query)
+    if any(term in folded for term in ("xe may", "mo to", "moto", "boc dau", "mot banh", "lang lach", "danh vong")):
+        return ("motorcycle",)
+    if any(term in folded for term in ("o to", "oto", "xe hoi", "xe con")):
+        return ("car",)
+    if "xe dap" in folded:
+        return ("bicycle",)
+    if "xe chuyen dung" in folded:
+        return ("specialized",)
     terms: list[str] = []
     for match in lookup_ontology(query):
         legal_terms = set(match.legal_terms)
