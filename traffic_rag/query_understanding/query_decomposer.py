@@ -25,6 +25,8 @@ def _alcohol_violation(folded: str) -> bool:
     return (
         "nong do con" in folded
         or "say ruou" in folded
+        or "ruou" in folded
+        or "bia" in folded
         or ("mg/l" in folded and any(term in folded for term in ("do ", "con", "ruou", "bia")))
         or ("mg/100" in folded and any(term in folded for term in ("do ", "con", "ruou", "bia")))
     )
@@ -233,11 +235,12 @@ def decompose_query(
         issue_conditions: tuple[str, ...] = (),
         issue_exceptions: tuple[str, ...] = (),
         issue_vehicle_type: tuple[str, ...] | None = None,
+        extra_query_terms: tuple[str, ...] = (),
         source_span: str = "",
     ) -> None:
         issue_id = f"issue_{len(issues) + 1}"
         effective_vehicle_type = issue_vehicle_type if issue_vehicle_type is not None else vehicle_type
-        query_parts = [*effective_vehicle_type, action, *issue_conditions, *issue_exceptions, *normalized_terms]
+        query_parts = [*effective_vehicle_type, action, *issue_conditions, *issue_exceptions, *normalized_terms, *extra_query_terms]
         issues.append(
             LegalIssue(
                 issue_id=issue_id,
@@ -308,7 +311,13 @@ def decompose_query(
         add_issue("mất giấy phép lái xe", source_span="mất bằng")
 
     if _alcohol_violation(folded):
-        add_issue("điều khiển xe có nồng độ cồn", source_span="nồng độ cồn")
+        # Preserve free-form user wording while adding canonical legal terms
+        # so BM25 can reach the reviewed alcohol penalty provisions.
+        add_issue(
+            "điều khiển xe có nồng độ cồn",
+            extra_query_terms=("nồng độ cồn", "mức phạt", "Nghị định 168/2024"),
+            source_span="nồng độ cồn",
+        )
 
     if _wrong_way(folded):
         add_issue("đi ngược chiều", source_span="đi ngược chiều")

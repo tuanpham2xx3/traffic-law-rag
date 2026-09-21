@@ -45,3 +45,10 @@ def test_decomposer_recognizes_reviewed_aliases_without_guessing_speed_band() ->
     assert "điều khiển xe chạy quá tốc độ quy định" in detect_actions("xe may chay qua 20 km/h bi xu phat sao")
     assert "điều khiển xe có nồng độ cồn" in detect_actions("toi lai o to do 0.40 mg/l khi tho thi sao")
     assert "không có giấy phép lái xe" in detect_actions("chua co GPLX lai xe may bi phat sao")
+def test_free_form_alcohol_wording_seeds_canonical_legal_retrieval_terms() -> None:
+    from traffic_rag.query_understanding.situation_parser import parse_situation
+
+    for query in ("say ruou phat nhu nao", "uống bia rồi lái xe bị phạt sao?", "tôi uống rượu và lái xe"):
+        issue = parse_situation(query).issues[0]
+        assert "nồng độ cồn" in issue.retrieval_query
+        assert "Nghị định 168/2024" in issue.retrieval_query
