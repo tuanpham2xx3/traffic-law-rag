@@ -312,7 +312,18 @@ def _procedure_payment_answer(*, applied_tags: list[str]) -> str:
 
 
 def _client_tag_label(tag: str) -> str:
-    return CLIENT_TAG_LABELS.get(tag, tag)
+    # Keep the public context labels UTF-8 even when loading an older module
+    # that still contains double-decoded legacy literals.
+    labels = {
+        "motorbike": "xe máy", "car": "ô tô", "truck": "xe tải",
+        "driver_points": "điểm giấy phép lái xe", "fine": "mức phạt",
+        "payment": "nộp phạt", "vehicle_docs": "giấy tờ xe",
+        "inspection": "đăng kiểm", "alcohol": "nồng độ cồn",
+        "speeding": "tốc độ", "red_light": "đèn đỏ",
+        "helmet": "mũ bảo hiểm", "license": "giấy phép lái xe",
+        "registration": "đăng ký xe",
+    }
+    return labels.get(tag, tag)
 
 
 def _message_with_client_tags(message: str, tags: list[str]) -> str:
