@@ -2,15 +2,15 @@
   "schema_version": "natural-policy-benchmark-v1",
   "case_count": 80,
   "action_counts": {
-    "ask_clarification": 17,
+    "proceed_with_caveat": 55,
     "branch_scenarios": 19,
-    "proceed_with_caveat": 43,
+    "ask_clarification": 5,
     "refuse_insufficient_source": 1
   },
   "category_action_counts": {
     "context": {
-      "ask_clarification": 5,
-      "proceed_with_caveat": 5
+      "proceed_with_caveat": 9,
+      "ask_clarification": 1
     },
     "exact": {
       "proceed_with_caveat": 10
@@ -20,27 +20,27 @@
       "refuse_insufficient_source": 1
     },
     "general": {
-      "ask_clarification": 3,
+      "proceed_with_caveat": 3,
       "branch_scenarios": 6,
-      "proceed_with_caveat": 1
+      "ask_clarification": 1
     },
     "missing": {
-      "ask_clarification": 4,
-      "proceed_with_caveat": 1,
+      "proceed_with_caveat": 4,
+      "ask_clarification": 1,
       "branch_scenarios": 5
     },
     "natural_variants": {
-      "proceed_with_caveat": 6,
-      "ask_clarification": 2,
-      "branch_scenarios": 2
+      "proceed_with_caveat": 7,
+      "branch_scenarios": 2,
+      "ask_clarification": 1
     },
     "out_of_scope": {
       "proceed_with_caveat": 10
     },
     "typo": {
-      "ask_clarification": 3,
+      "proceed_with_caveat": 3,
       "branch_scenarios": 6,
-      "proceed_with_caveat": 1
+      "ask_clarification": 1
     }
   },
   "results": [
@@ -48,11 +48,9 @@
       "id": "natural_general_01",
       "category": "general",
       "question": "Lái xe khi say rượu phạt như nào?",
-      "action": "ask_clarification",
+      "action": "proceed_with_caveat",
       "reason_codes": [
-        "vehicle_type_missing",
-        "alcohol_value_missing",
-        "alcohol_unit_missing"
+        "alcohol_details_missing_general_answer"
       ],
       "scenario_count": 0
     },
@@ -60,11 +58,9 @@
       "id": "natural_general_02",
       "category": "general",
       "question": "Uống bia rồi lái xe bị phạt sao?",
-      "action": "ask_clarification",
+      "action": "proceed_with_caveat",
       "reason_codes": [
-        "vehicle_type_missing",
-        "alcohol_value_missing",
-        "alcohol_unit_missing"
+        "alcohol_details_missing_general_answer"
       ],
       "scenario_count": 0
     },
@@ -152,11 +148,9 @@
       "id": "natural_missing_01",
       "category": "missing",
       "question": "Tôi uống rượu và lái xe.",
-      "action": "ask_clarification",
+      "action": "proceed_with_caveat",
       "reason_codes": [
-        "vehicle_type_missing",
-        "alcohol_value_missing",
-        "alcohol_unit_missing"
+        "alcohol_details_missing_general_answer"
       ],
       "scenario_count": 0
     },
@@ -164,11 +158,9 @@
       "id": "natural_missing_02",
       "category": "missing",
       "question": "Tôi có nồng độ cồn thì phạt sao?",
-      "action": "ask_clarification",
+      "action": "proceed_with_caveat",
       "reason_codes": [
-        "vehicle_type_missing",
-        "alcohol_value_missing",
-        "alcohol_unit_missing"
+        "alcohol_details_missing_general_answer"
       ],
       "scenario_count": 0
     },
@@ -176,11 +168,9 @@
       "id": "natural_missing_03",
       "category": "missing",
       "question": "Lái xe sau khi uống bia bị phạt bao nhiêu?",
-      "action": "ask_clarification",
+      "action": "proceed_with_caveat",
       "reason_codes": [
-        "vehicle_type_missing",
-        "alcohol_value_missing",
-        "alcohol_unit_missing"
+        "alcohol_details_missing_general_answer"
       ],
       "scenario_count": 0
     },
@@ -358,11 +348,9 @@
       "id": "natural_typo_01",
       "category": "typo",
       "question": "lai xe khi say ruou phat nhu nao",
-      "action": "ask_clarification",
+      "action": "proceed_with_caveat",
       "reason_codes": [
-        "vehicle_type_missing",
-        "alcohol_value_missing",
-        "alcohol_unit_missing"
+        "alcohol_details_missing_general_answer"
       ],
       "scenario_count": 0
     },
@@ -370,11 +358,9 @@
       "id": "natural_typo_02",
       "category": "typo",
       "question": "uong bia lai xe bi phat sao",
-      "action": "ask_clarification",
+      "action": "proceed_with_caveat",
       "reason_codes": [
-        "vehicle_type_missing",
-        "alcohol_value_missing",
-        "alcohol_unit_missing"
+        "alcohol_details_missing_general_answer"
       ],
       "scenario_count": 0
     },
@@ -462,10 +448,9 @@
       "id": "natural_context_01",
       "category": "context",
       "question": "Tôi đi xe máy. Vậy uống bia rồi lái xe bị phạt sao?",
-      "action": "ask_clarification",
+      "action": "proceed_with_caveat",
       "reason_codes": [
-        "alcohol_value_missing",
-        "alcohol_unit_missing"
+        "alcohol_details_missing_general_answer"
       ],
       "scenario_count": 0
     },
@@ -473,10 +458,9 @@
       "id": "natural_context_02",
       "category": "context",
       "question": "Tôi hỏi trường hợp ô tô: nồng độ cồn phạt thế nào?",
-      "action": "ask_clarification",
+      "action": "proceed_with_caveat",
       "reason_codes": [
-        "alcohol_value_missing",
-        "alcohol_unit_missing"
+        "alcohol_details_missing_general_answer"
       ],
       "scenario_count": 0
     },
@@ -534,10 +518,9 @@
       "id": "natural_context_08",
       "category": "context",
       "question": "Cho tôi biết thêm về đơn vị đo nồng độ cồn.",
-      "action": "ask_clarification",
+      "action": "proceed_with_caveat",
       "reason_codes": [
-        "alcohol_value_missing",
-        "alcohol_unit_missing"
+        "alcohol_details_missing_general_answer"
       ],
       "scenario_count": 0
     },
@@ -555,11 +538,9 @@
       "id": "natural_context_10",
       "category": "context",
       "question": "Tóm tắt các trường hợp lái xe sau khi uống rượu.",
-      "action": "ask_clarification",
+      "action": "proceed_with_caveat",
       "reason_codes": [
-        "vehicle_type_missing",
-        "alcohol_value_missing",
-        "alcohol_unit_missing"
+        "alcohol_details_missing_general_answer"
       ],
       "scenario_count": 0
     },
@@ -777,11 +758,9 @@
       "id": "natural_natural_variants_02",
       "category": "natural_variants",
       "question": "uống vài lon bia lái xe bị gì",
-      "action": "ask_clarification",
+      "action": "proceed_with_caveat",
       "reason_codes": [
-        "vehicle_type_missing",
-        "alcohol_value_missing",
-        "alcohol_unit_missing"
+        "alcohol_details_missing_general_answer"
       ],
       "scenario_count": 0
     },
