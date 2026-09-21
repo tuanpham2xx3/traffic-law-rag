@@ -665,6 +665,11 @@ class ProductionRuntime:
                         "decision": "clarify",
                         "reason_codes": list(multi_plan.reason_codes),
                         "missing_slots": list(missing_slots),
+                        "pending_clarification": {
+                            "missing_slots": list(missing_slots),
+                            "case_id": "rf15_general",
+                            "issue_id": "rf15_missing_slots",
+                        },
                         "execution_trace": slot_trace,
                     }},
                 }), "rf15_mi")

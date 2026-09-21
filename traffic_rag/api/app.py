@@ -465,6 +465,8 @@ def _rf15_clarification_response_payload(
     question = (
         "Bạn đã vượt quá tốc độ giới hạn bao nhiêu km/h?"
         if missing_slots == ["speed_excess_kmh"]
+        else "Bạn đang hỏi về loại phương tiện nào (xe máy, ô tô hoặc phương tiện khác)?"
+        if missing_slots == ["vehicle_type"]
         else "Bạn vui lòng bổ sung dữ kiện pháp lý còn thiếu."
     )
     return {
@@ -1454,6 +1456,28 @@ class ProductionState:
                             actor_hash=sha256_text(str(user_id)),
                             details={"request_id": item.request_id},
                         )
+                # The clarification contract is also required when persistence
+                # is unavailable (or this is a stateless/demo request). Without
+                # it the FE receives status=needs_clarification but has no
+                # question to render and falls back to a misleading error.
+                if (
+                    result.get("ok")
+                    and result.get("status") == "needs_clarification"
+                    and not result.get("clarification")
+                ):
+                    pending_inline = rf15_pending or dict(
+                        ((result.get("meta") or {}).get("rf15_mi") or {}).get("pending_clarification") or {}
+                    )
+                    if pending_inline:
+                        result = {
+                            **result,
+                            **_rf15_clarification_response_payload(
+                                request_id=item.request_id,
+                                conversation_id=str(conversation_id or ""),
+                                clarification_id=str(uuid.uuid4()),
+                                pending=pending_inline,
+                            ),
+                        }
                 if result.get("ok") and result.get("status") == "needs_clarification":
                     target = "clarification_pending"
                 elif result.get("ok"):
