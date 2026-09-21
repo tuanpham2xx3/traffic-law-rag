@@ -93,6 +93,24 @@ MAX_PROMPT_CHUNKS = 10
 MAX_PROMPT_CHARS_PER_CHUNK = 1400
 
 
+def _repair_mojibake_value(value: Any) -> Any:
+    """Repair legacy double-decoded UTF-8 recursively at the API boundary."""
+    if isinstance(value, str):
+        if not any(mark in value for mark in ("Ã", "Ä", "Æ", "Ð", "á»", "Â", "TrÆ", "TrÃ")):
+            return value
+        try:
+            return value.encode("latin1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return value
+    if isinstance(value, list):
+        return [_repair_mojibake_value(item) for item in value]
+    if isinstance(value, tuple):
+        return tuple(_repair_mojibake_value(item) for item in value)
+    if isinstance(value, dict):
+        return {key: _repair_mojibake_value(item) for key, item in value.items()}
+    return value
+
+
 def _contextualized_retrieval_query(query: str, context: list[dict[str, Any]]) -> str:
     """Expand only a verified legal follow-up with its immediately preceding question."""
 
@@ -881,6 +899,9 @@ class ProductionRuntime:
         cache_key = build_cache_key(cache_identity, namespace="answer")
 
         def finish(result: AnswerResult) -> AnswerResult:
+            # Normalize every public response field, including clarification
+            # text, suggested questions, stream metadata and citation labels.
+            result = AnswerResult(_repair_mojibake_value(dict(result)))
             if rf15_legal_candidate is not None:
                 meta = dict(result.get("meta") or {})
                 selector_meta = dict(meta.get("evidence_gate") or {}).get("legal_candidate_selector") or {}
