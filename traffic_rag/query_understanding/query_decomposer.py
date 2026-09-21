@@ -313,8 +313,8 @@ def decompose_query(
 
     if _one_wheel_operation(folded):
         add_issue(
-            "điều khiển xe chạy bằng một bánh",
-            extra_query_terms=("chạy bằng một bánh", "Nghị định 168/2024"),
+            "dieu khien xe chay bang mot banh",
+            extra_query_terms=("chay bang mot banh", "Nghi dinh 168/2024"),
             source_span="bốc đầu/chạy một bánh",
         )
 
