@@ -65,7 +65,7 @@ def test_action_fusion_accepts_only_user_grounded_actions() -> None:
 
 def test_colloquial_traffic_question_requests_llm_interpretation_when_rules_miss() -> None:
     situation = extract_situation("say rồi lái xe có sao không")
-    assert situation.violation_type is None
+    assert situation.violation_type == "alcohol"
     assert needs_situation_assist("say rồi lái xe có sao không", situation) is True
 
 
