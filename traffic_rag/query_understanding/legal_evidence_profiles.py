@@ -56,8 +56,8 @@ PROFILES: tuple[LegalEvidenceProfile, ...] = (
     LegalEvidenceProfile("wrong_lane_car", "wrong_lane_change", "car", ("ND-168-2024::dieu_6::khoan_2::diem_a::0066",), ("vehicle_type",)),
     LegalEvidenceProfile("stopping_car", "stopping_parking", "car", ("ND-168-2024::dieu_6::khoan_2::diem_d::0069",), ("vehicle_type",)),
     LegalEvidenceProfile("modification_car", "modification_declaration", "car", ("ND-168-2024::dieu_32::khoan_2::diem_b::0583",), ("vehicle_type",)),
-    LegalEvidenceProfile("one_wheel_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_10::diem_b::0180",), ("vehicle_type",), query_terms=("mot banh", "boc dau")),
-    LegalEvidenceProfile("weaving_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_9::diem_a::0169",), ("vehicle_type",), query_terms=("lang lach", "danh vong")),
+    LegalEvidenceProfile("one_wheel_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_10::diem_b::0180",), ("vehicle_type",)),
+    LegalEvidenceProfile("weaving_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_9::diem_a::0169",), ("vehicle_type",)),
 )
 
 # Deliberately explicit: absence of a row is unsupported scope, never a claim
