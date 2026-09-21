@@ -457,6 +457,7 @@ class GeminiRuntime:
         response_validator: Callable[[dict[str, Any]], dict[str, Any]] = validate_structured_response,
         rotate_on_errors: frozenset[str] = frozenset(),
         max_key_attempts: int | None = None,
+        timeout_seconds: float | None = None,
     ) -> dict[str, Any]:
         selected_model_id = str(model_id or self.config.model_id)
         request_id = request_id or str(uuid.uuid4())
@@ -510,7 +511,7 @@ class GeminiRuntime:
                         prompt=prompt,
                         model_id=selected_model_id,
                         api_key=api_key,
-                        timeout_seconds=self.config.request_timeout_seconds,
+                        timeout_seconds=float(timeout_seconds if timeout_seconds is not None else self.config.request_timeout_seconds),
                     )
                     self._record_provider_usage(
                         response=response,

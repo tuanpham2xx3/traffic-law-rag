@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import hashlib
+import os
 from dataclasses import dataclass
 from typing import Any
 
@@ -159,8 +160,13 @@ class SlotAssistResult:
 class RF15SlotAssistant:
     def __init__(self, runtime: Any) -> None:
         self.runtime = runtime
+        self._cache: dict[str, SlotAssistResult] = {}
 
     def assist(self, *, query: str, situation: TrafficSituation, request_id: str) -> SlotAssistResult | None:
+        cache_key = strip_vietnamese_accents(query).strip()
+        cached = self._cache.get(cache_key)
+        if cached is not None:
+            return cached
         response = self.runtime.generate(
             prompt=_prompt(query=query, situation=situation),
             query=query,
@@ -169,16 +175,21 @@ class RF15SlotAssistant:
             response_validator=validate_slot_assist_response,
             rotate_on_errors=frozenset({"provider_error", "timeout", "malformed_response"}),
             max_key_attempts=1,
+            timeout_seconds=float(os.environ.get("TRAFFIC_RAG_INTENT_TIMEOUT_SECONDS", "10")),
         )
         if not response.get("ok"):
             return None
-        return SlotAssistResult(
+        result = SlotAssistResult(
             candidate_slots=dict(response["slots"]),
             candidate_actions=tuple(response["candidate_actions"]),
             missing_slots=tuple(response["missing_slots"]),
             suggested_question=response["suggested_question"],
             meta=dict(response.get("meta") or {}),
         )
+        if len(self._cache) >= 256:
+            self._cache.pop(next(iter(self._cache)))
+        self._cache[cache_key] = result
+        return result
 
 
 def fuse_slot_assist(*, query: str, situation: TrafficSituation, result: SlotAssistResult) -> tuple[TrafficSituation, dict[str, Any]]:
