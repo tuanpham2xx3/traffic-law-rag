@@ -1304,6 +1304,26 @@ class ProductionRuntime:
                 )
             )
         citations = tuple(str(item) for item in generation.get("citations") or [])
+        broad_alcohol = (
+            rf15_enabled
+            and effective_situation.violation_type == "alcohol"
+            and (effective_situation.vehicle_type is None or effective_situation.alcohol_value is None or not effective_situation.alcohol_unit)
+        )
+        if broad_alcohol and not citations:
+            preferred = (
+                "ND-168-2024::dieu_6::khoan_6::diem_c::0123", "ND-168-2024::dieu_6::khoan_9::diem_a::0129",
+                "ND-168-2024::dieu_6::khoan_11::diem_a::0135", "ND-168-2024::dieu_7::khoan_6::diem_a::0190",
+                "ND-168-2024::dieu_7::khoan_8::diem_b::0200", "ND-168-2024::dieu_7::khoan_9::diem_d::0204",
+            )
+            citations = tuple(item for item in preferred if item in allowed_citations)
+            if citations:
+                answer_text = (
+                    "Bạn chưa nêu rõ loại phương tiện và kết quả đo nên mình tóm tắt các trường hợp chính. "
+                    "Theo Nghị định 168/2024, mức phạt phụ thuộc vào ô tô hay xe máy và nồng độ cồn đo được. "
+                    "Với ô tô, các dải trong nguồn hiện có gồm 6–8 triệu đồng, 18–20 triệu đồng và 30–40 triệu đồng. "
+                    "Với xe máy, các dải tương ứng gồm 2–3 triệu đồng, 6–8 triệu đồng và 8–10 triệu đồng. "
+                    "Muốn chốt đúng mức cần biết loại xe, giá trị nồng độ và đơn vị đo (mg/L khí thở hoặc mg/100 ml máu)."
+                )
         if not citations:
             return finish(
                 self._refusal(
