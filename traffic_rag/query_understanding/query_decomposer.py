@@ -185,7 +185,7 @@ def detect_actions(query: str) -> tuple[str, ...]:
     if _over_passenger_limit(folded):
         actions.append("chở quá số người quy định")
     if _one_wheel_operation(folded):
-        actions.append("điều khiển xe chạy bằng một bánh")
+        actions.append("dieu khien xe chay bang mot banh")
     if _two_passenger_exception(folded):
         actions.append("ngoai le cho toi da hai nguoi tren xe may")
     if _speeding_violation(folded):
@@ -268,7 +268,7 @@ def decompose_query(
             )
         )
     if _weaving_swerve(folded):
-        add_issue("điều khiển xe lạng lách, đánh võng", extra_query_terms=("lạng lách", "đánh võng", "Nghị định 168/2024"), source_span="lạng lách/đánh võng")
+        add_issue("dieu khien xe lang lach, danh vong", extra_query_terms=("lang lach", "danh vong", "Nghi dinh 168/2024"), source_span="lang lach/danh vong")
 
     if _red_light_rule(folded):
         add_issue(
