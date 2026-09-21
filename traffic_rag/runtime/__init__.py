@@ -411,6 +411,15 @@ class ProductionRuntime:
                 slot_trace.append({"stage": "exact_location_bypass", "status": "passed", "decision": "location_locked_retrieval", "reason_codes": ["exact_legal_location"], "output": {}})
 
             def with_slot_trace(result: AnswerResult, section: str = "rf15") -> AnswerResult:
+                # A few legacy fallback literals were double-decoded before
+                # reaching this runtime. Repair display text at the boundary
+                # so the public API never emits mojibake to the FE.
+                answer_text = result.get("answer")
+                if isinstance(answer_text, str) and any(mark in answer_text for mark in ("Ã", "Ä", "Æ", "á»", "Â")):
+                    try:
+                        result["answer"] = answer_text.encode("latin1").decode("utf-8")
+                    except (UnicodeEncodeError, UnicodeDecodeError):
+                        pass
                 meta = dict(result.get("meta") or {})
                 details = dict(meta.get(section) or {})
                 details["execution_trace"] = slot_trace
