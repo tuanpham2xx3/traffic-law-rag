@@ -29,11 +29,20 @@ def _source_pdf(candidate: Path, raw_root: Path) -> Path | None:
     if not match:
         return None
     value = match.group(1).strip().strip('"')
-    marker = "C:/PROJECT/GP/data/laws/raw/"
-    if value.startswith(marker):
-        value = value[len(marker) :]
     source = Path(value)
-    return source if source.is_absolute() else raw_root / source
+    if source.is_absolute() and source.exists():
+        return source
+
+    # Old OCR frontmatter may retain an absolute path from the machine where
+    # it was extracted. Recover only the portable suffix below data/laws/raw;
+    # never make this workspace depend on that former checkout.
+    normalized = value.replace("\\", "/")
+    marker = "/data/laws/raw/"
+    if marker in normalized:
+        source = Path(normalized.split(marker, 1)[1])
+    elif source.is_absolute():
+        source = Path(source.name)
+    return raw_root / source
 
 
 def _metrics(rows: list[list[Any]]) -> dict[str, object]:

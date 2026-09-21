@@ -20,6 +20,19 @@ def test_vehicle_profile_requires_the_correct_approved_target() -> None:
     assert profile_citation_issue(profile.profile_id, list(profile.target_chunk_ids)) is None
 
 
+def test_profile_accepts_same_legal_location_after_corpus_rebuild() -> None:
+    profile = resolve_evidence_profile("over_passenger_limit", "motorcycle", "xe may cho qua so nguoi")
+    assert profile is not None
+    assert profile_citation_issue(
+        profile.profile_id,
+        ["ND-168-2024::dieu_7::khoan_3::diem_b::0172"],
+    ) is None
+    assert profile_citation_issue(
+        profile.profile_id,
+        ["ND-168-2024::dieu_7::khoan_3::diem_a::0171"],
+    ) == "branch_wrong_evidence_profile"
+
+
 def test_conditional_profiles_do_not_guess_missing_or_wrong_bands() -> None:
     assert resolve_evidence_profile("speeding", "motorcycle", "xe may vuot toc do 20 km/h") is None
     assert resolve_evidence_profile("speeding", "motorcycle", "xe may vuot toc do 21 km/h").profile_id == "speeding_motorcycle_over_20"

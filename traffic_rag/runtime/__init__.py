@@ -954,7 +954,15 @@ class ProductionRuntime:
         if rf15_leaf_contract and enforce_leaf_contract:
             profile = profile_by_id(str(rf15_leaf_contract.get("evidence_profile_id") or "") or None)
             if profile is not None:
-                target_ids = set(profile.target_chunk_ids)
+                # Chunk suffixes are build-local identifiers. The retriever
+                # resolves reviewed legal locations to the active corpus, so
+                # enforce the leaf contract against those resolved IDs rather
+                # than stale IDs recorded by an earlier corpus build.
+                resolved_targets = tuple(
+                    str(item)
+                    for item in ((retrieval.get("filters") or {}).get("target_chunk_ids") or ())
+                )
+                target_ids = set(resolved_targets or profile.target_chunk_ids)
                 allowed_citations = tuple(item for item in allowed_citations if item in target_ids)
                 evidence_chunks = [item for item in evidence_chunks if str(item.get("chunk_id") or "") in target_ids]
         evidence_gate = evaluate_evidence_gate(retrieval, evidence_chunks)

@@ -175,6 +175,10 @@ def profile_citation_issue(profile_id: str | None, citations: list[str]) -> str 
     profile = profile_by_id(profile_id)
     if profile is None:
         return None
-    if not any(citation in set(profile.target_chunk_ids) for citation in citations):
+    # The final numeric suffix is assigned by a particular corpus build.  The
+    # legal hierarchy before it (document/article/clause/point) is stable and
+    # is the reviewed identity that must match across corpus rebuilds.
+    target_locations = {value.rsplit("::", 1)[0] for value in profile.target_chunk_ids}
+    if not any(citation.rsplit("::", 1)[0] in target_locations for citation in citations):
         return "branch_wrong_evidence_profile"
     return None

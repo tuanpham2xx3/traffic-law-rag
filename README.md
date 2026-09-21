@@ -2,7 +2,7 @@
 
 ## Ingestion (PDF to Markdown, checklist section 2)
 
-From the repository root (`c:\PROJECT\GP`):
+From this repository's root (for example `C:\PROJECT\GP-corpus-clean-v2`):
 
 ```bash
 py -3 -m pip install -e ".[dev]"
