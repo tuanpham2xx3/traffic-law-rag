@@ -139,6 +139,13 @@ def plan_situation(query: str, *, max_scenarios: int = 2, situation_override: Tr
     if situation.vehicle_type == "unsupported":
         return SituationPlan("unsupported_scope", situation, ("unreviewed_vehicle_subtype",))
     if not situation.violation_type: return SituationPlan("proceed_with_caveat", situation, ("unsupported_intent",))
+    if situation.violation_type == "alcohol" and (
+        situation.vehicle_type is None or situation.alcohol_value is None or not situation.alcohol_unit
+    ):
+        # Broad questions should receive reviewed penalty bands first. Missing
+        # measurement details limit precision but must not cause a hard refusal;
+        # a follow-up can select the exact vehicle/value/unit profile.
+        return SituationPlan("proceed_with_caveat", situation, ("alcohol_details_missing_general_answer",))
     if situation.conflicting_slots: return SituationPlan("ask_clarification", situation, situation.conflicting_slots, clarification_question="Ban vui long kiem tra lai thong so toc do.")
     if situation.violation_type == "alcohol" and (
         situation.vehicle_type is None or situation.alcohol_value is None or not situation.alcohol_unit

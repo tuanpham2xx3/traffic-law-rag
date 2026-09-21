@@ -102,4 +102,4 @@ def test_bare_legal_reference_requires_document_clarification() -> None:
 def test_alcohol_without_measurement_requires_clarification() -> None:
     from traffic_rag.query_understanding.rf15_planner import plan_situation
 
-    assert plan_situation("Tôi uống rượu và đi xe máy.").action == "ask_clarification"
+    assert plan_situation("Tôi uống rượu và đi xe máy.").action == "proceed_with_caveat"

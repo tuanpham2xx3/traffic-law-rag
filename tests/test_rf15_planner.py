@@ -32,7 +32,7 @@ def test_generic_vehicle_law_without_vehicle_branches_common_cases() -> None:
 
 def test_missing_speed_and_alcohol_unit_are_blocking() -> None:
     assert plan_situation("vuot toc do bi phat sao").action == "ask_clarification"
-    assert plan_situation("0.3 con bi phat sao").action == "ask_clarification"
+    assert plan_situation("0.3 con bi phat sao").action == "proceed_with_caveat"
 
 
 def test_electric_and_heavy_vehicle_terms_never_use_car_motorcycle_branch() -> None:
@@ -49,7 +49,7 @@ def test_lai_xe_tai_duong_does_not_false_positive_as_xe_tai() -> None:
 
 def test_alcohol_requires_vehicle_value_and_unit_in_one_clarification() -> None:
     plan = plan_situation("0.3 mg/l con bi phat sao")
-    assert plan.action == "ask_clarification"
+    assert plan.action == "proceed_with_caveat"
     assert set(plan.reason_codes) == {"vehicle_type_missing"}
     plan = plan_situation("toi lai o to 0.3 mg/l con bi phat sao")
     assert plan.action == "proceed_with_caveat"
