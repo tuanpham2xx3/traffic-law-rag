@@ -415,7 +415,9 @@ class ProductionRuntime:
                 # reaching this runtime. Repair display text at the boundary
                 # so the public API never emits mojibake to the FE.
                 answer_text = result.get("answer")
-                if isinstance(answer_text, str) and any(mark in answer_text for mark in ("Ã", "Ä", "Æ", "á»", "Â")):
+                # Older fallback literals can start with `TrÆ°` instead of
+                # the usual `Ã`; include both families in the repair guard.
+                if isinstance(answer_text, str) and any(mark in answer_text for mark in ("Ã", "Ä", "Æ", "Ð", "á»", "Â", "TrÆ", "TrÃ")):
                     try:
                         result["answer"] = answer_text.encode("latin1").decode("utf-8")
                     except (UnicodeEncodeError, UnicodeDecodeError):
