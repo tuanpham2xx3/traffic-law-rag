@@ -262,3 +262,47 @@ Mỗi run phải lưu JSON/Markdown gồm:
 - LexGLUE — benchmark legal language understanding: <https://aclanthology.org/2022.acl-long.297/>
 - JEC-QA — legal-domain question answering: <https://ojs.aaai.org/index.php/AAAI/article/view/6519>
 - LARIN — tách quyết định khi nào truy hồi, truy hồi gì và dùng evidence thế nào: <https://www.mdpi.com/2079-9292/15/14/2996>
+
+## 9. Hướng cải thiện sau benchmark 63 câu
+
+### Ưu tiên 1 — Cascade/rule-first
+
+Không gọi Gemini cho query đã khớp intent reviewed. Chỉ gọi fallback khi parser không đủ tin cậy, có tiếng lóng hoặc nhiều hành vi. Đây là mô hình cascade; các nghiên cứu query routing cho RAG cho thấy score-threshold routing có thể giữ chất lượng trong khi giảm latency/cost ([Query Routing for RAG](https://arxiv.org/abs/2505.23052), [Cascadia](https://proceedings.iclr.cc/paper_files/paper/2026/hash/b76105b94a8c1286c860ad885ec588f0-Abstract-Conference.html)).
+
+### Ưu tiên 2 — Giảm thinking cho tầng intent
+
+Tầng intent là classification/extraction, không phải reasoning pháp lý. Gemini documentation xác nhận thinking mặc định có thể làm tăng mạnh latency và token; nên dùng thinking thấp/tắt cho tầng này, trong khi giữ mức cao hơn cho tầng answer khi cần ([Gemini troubleshooting](https://ai.google.dev/gemini-api/docs/troubleshooting), [Thinking guide](https://ai.google.dev/gemini-api/docs/generate-content/thinking?authuser=09)). Outlier 155 giây trong benchmark là tín hiệu phải đặt hard timeout và ngân sách suy luận riêng.
+
+### Ưu tiên 3 — Schema-constrained output
+
+JSON mode chỉ giúp tạo JSON, không bảo đảm đúng schema. Structured/constrained decoding dùng JSON Schema/grammar để giới hạn token hợp lệ và giảm malformed output; schema nên nhỏ, cố định và được cache ([Structured Outputs](https://openai.com/index/introducing-structured-outputs-in-the-api/), [JSONSchemaBench](https://openreview.net/pdf/87f0994dff5f854cb02110866e3c61a8e14c80f2.pdf)). Với provider không hỗ trợ strict schema, giữ validator hiện tại nhưng thêm repair một lần và fallback deterministic.
+
+### Ưu tiên 4 — Query rewriting có ràng buộc
+
+Không cho Gemini tự phát minh intent. Cho phép nó sinh `normalized_behavior` và alias truy hồi, sau đó giới hạn bằng registry/chunk evidence. Các hệ thống legal RAG như LR2/LARIN dùng query rewriting để đưa câu hỏi đời thường vào legal query space, nhưng vẫn tách bước truy hồi và kiểm chứng ([LR2](https://journals.sagepub.com/doi/epdf/10.3233/FAIA251614), [LARIN](https://www.mdpi.com/2079-9292/15/14/2996)).
+
+### Ưu tiên 5 — Tách metric lỗi
+
+Không gộp semantic error, schema error, retrieval error và citation error. Báo cáo phải có:
+
+```text
+scope/intent accuracy
+schema-valid rate
+registry-mapping precision
+retrieval recall@k
+citation precision
+clarification correctness
+p50/p95/p99 latency
+token/request
+```
+
+### Lộ trình thực tế cho VPS 2-2-40
+
+1. Rule-first + cache intent (đã triển khai).
+2. Hard timeout intent 8–10 giây, tối đa một attempt (đã triển khai một phần).
+3. Chọn model Flash Lite/thinking thấp cho intent; model mạnh hơn chỉ dùng answer khó.
+4. Warm-up schema/prompt khi process khởi động.
+5. Cache theo folded query + conversation context hash.
+6. Chỉ promote intent có semantic accuracy ≥95%, schema-valid ≥99%, citation precision 100% và p95 <10 giây.
+
+Không nên dùng model lớn để suy luận toàn bộ case. Model lớn chỉ nên xử lý những query mà deterministic parser và registry không giải quyết được.
