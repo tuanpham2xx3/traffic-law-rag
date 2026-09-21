@@ -128,6 +128,13 @@ def approx_token_count(value: str) -> int:
 
 def sanitize_dialogue_text(value: str, *, max_chars: int = MAX_MESSAGE_CHARS) -> str:
     text = " ".join(str(value or "").replace("\x00", "").split())
+    # Normalize legacy UTF-8 decoded as Windows-1252/Latin-1 before history
+    # is reused as context. This fixes old rows without mutating the database.
+    if any(mark in text for mark in ("Ã", "Ä", "Æ", "Ð", "á»", "Â", "TrÆ", "TrÃ")):
+        try:
+            text = text.encode("latin1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            pass
     for pattern in SECRET_PATTERNS:
         text = pattern.sub("[redacted]", text)
     return text[: max(0, max_chars)]
