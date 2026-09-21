@@ -538,7 +538,6 @@ function App() {
         tabId: tabIdRef.current,
         idempotencyKey: userMessage.id,
         message,
-        clientTags: selectedTags,
         clarificationId: clarification?.id,
         clarificationAction: clarification?.action,
       })

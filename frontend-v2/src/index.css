@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -20,7 +21,7 @@
   --shadow: 0 18px 60px rgb(25 45 35 / 0.12);
   --button-shadow: 0 8px 18px rgb(99 154 143 / 0.14);
   --radius: 10px;
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Be Vietnam Pro", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -1040,6 +1041,7 @@ h3 {
 }
 
 .quick-tags {
+  display: none !important;
   width: min(100%, 820px);
   margin: 0 auto 10px;
   display: flex;
