@@ -50,7 +50,7 @@ def test_lai_xe_tai_duong_does_not_false_positive_as_xe_tai() -> None:
 def test_alcohol_requires_vehicle_value_and_unit_in_one_clarification() -> None:
     plan = plan_situation("0.3 mg/l con bi phat sao")
     assert plan.action == "proceed_with_caveat"
-    assert set(plan.reason_codes) == {"vehicle_type_missing"}
+    assert set(plan.reason_codes) == {"alcohol_details_missing_general_answer"}
     plan = plan_situation("toi lai o to 0.3 mg/l con bi phat sao")
     assert plan.action == "proceed_with_caveat"
 
