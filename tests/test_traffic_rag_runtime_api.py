@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
@@ -12,6 +13,22 @@ from traffic_rag.runtime import ProductionRuntime
 from traffic_rag.state import SQLiteStateStore
 from traffic_rag.storage.sqlite import SQLiteStore
 from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig, RETRIEVER_BM25_SAFE_ROUTER
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RF15_ENV_KEYS = (
+    "TRAFFIC_RAG_RF15_ENABLED",
+    "TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE",
+    "TRAFFIC_RAG_RF15_LLM_SLOTS_ENABLED",
+    "TRAFFIC_RAG_RF15_LLM_SLOTS_SHADOW",
+)
+
+
+@pytest.fixture(autouse=True)
+def isolate_rf15_environment(monkeypatch):
+    """Prevent RF15 flags from leaking between tests or from the shell."""
+    for key in RF15_ENV_KEYS:
+        monkeypatch.delenv(key, raising=False)
 
 
 class StubRetriever:
@@ -336,7 +353,7 @@ def test_rf15_red_light_default_branches_keep_car_and_motorcycle_evidence_separa
     retriever = RuntimeRetriever(
         RuntimeRetrieverConfig(
             variant=RETRIEVER_BM25_SAFE_ROUTER,
-            chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
+            chunks_path=PROJECT_ROOT / "data/laws/chunks/corpus_v1_chunks.jsonl",
             top_k=5,
         )
     )
@@ -772,7 +789,7 @@ def test_runtime_uses_deterministic_red_light_answer_before_empty_provider_citat
     retriever = RuntimeRetriever(
         RuntimeRetrieverConfig(
             variant=RETRIEVER_BM25_SAFE_ROUTER,
-            chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
+            chunks_path=PROJECT_ROOT / "data/laws/chunks/corpus_v1_chunks.jsonl",
             top_k=5,
         )
     )
