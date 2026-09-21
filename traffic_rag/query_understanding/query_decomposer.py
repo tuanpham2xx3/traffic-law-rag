@@ -240,7 +240,10 @@ def decompose_query(
     ) -> None:
         issue_id = f"issue_{len(issues) + 1}"
         effective_vehicle_type = issue_vehicle_type if issue_vehicle_type is not None else vehicle_type
-        query_parts = [*effective_vehicle_type, action, *issue_conditions, *issue_exceptions, *normalized_terms, *extra_query_terms]
+        # Add a small legal anchor to colloquial penalty questions. The user
+        # wording remains intact; these terms only improve lexical recall.
+        legal_anchor = ("mức phạt", "Nghị định 168/2024") if source_span else ()
+        query_parts = [*effective_vehicle_type, action, *issue_conditions, *issue_exceptions, *normalized_terms, *extra_query_terms, *legal_anchor]
         issues.append(
             LegalIssue(
                 issue_id=issue_id,
