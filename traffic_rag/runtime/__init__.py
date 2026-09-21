@@ -493,7 +493,18 @@ class ProductionRuntime:
             if (
                 rf15_legal_candidate is None
                 and not rf15_mi_leaf
-                and not rf15_skip_slot_assist
+                and (
+                    not rf15_skip_slot_assist
+                    or bool(
+                        multi_plan.issues
+                        and effective_situation.vehicle_type in {"car", "motorcycle", "bicycle", "specialized"}
+                        and resolve_leaf_policy(
+                            intent=profile_intent_for_action(multi_plan.issues[0].action),
+                            vehicle_type=effective_situation.vehicle_type,
+                            query=query,
+                        ).evidence_profile_id
+                    )
+                )
                 and rf15_plan.action != "ask_clarification"
                 and len(multi_plan.issues) == 1
                 and effective_situation.vehicle_type in {"car", "motorcycle", "bicycle", "specialized"}
