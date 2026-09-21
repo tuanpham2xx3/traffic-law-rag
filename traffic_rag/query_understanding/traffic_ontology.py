@@ -89,7 +89,7 @@ def vehicle_types_for_query(query: str) -> tuple[str, ...]:
     # contain legacy UTF-8 mojibake labels.  This fast path also covers common
     # colloquial forms such as "bốc đầu xe máy" before ontology lookup.
     folded = strip_vietnamese_accents(query)
-    if any(term in folded for term in ("xe may", "mo to", "moto", "boc dau", "mot banh", "lang lach", "danh vong")):
+    if any(term in folded for term in ("boc dau", "mot banh", "lang lach", "danh vong")):
         return ("motorcycle",)
     if any(term in folded for term in ("o to", "oto", "xe hoi", "xe con")):
         return ("car",)
