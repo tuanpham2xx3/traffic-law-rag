@@ -1,0 +1,676 @@
+{
+  "schema_version": "llm-intent-recovery-v1",
+  "model": "ag/gemini-3.8-flash-high",
+  "case_count": 20,
+  "passed": 20,
+  "results": [
+    {
+      "id": 1,
+      "question": "say rồi lái xe có sao không",
+      "expected": "alcohol_violation",
+      "predicted": [
+        "alcohol_violation"
+      ],
+      "pass": true,
+      "latency_ms": 39518.2,
+      "usage": {
+        "prompt_tokens": 2313,
+        "completion_tokens": 1195,
+        "total_tokens": 3508,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1113
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "alcohol_violation",
+            "source_span": "say rồi lái xe",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type",
+          "alcohol_value",
+          "alcohol_unit"
+        ],
+        "suggested_question": "Bạn điều khiển loại phương tiện nào (ô tô, xe máy,...) và nồng độ cồn đo được là bao nhiêu?"
+      },
+      "error": null
+    },
+    {
+      "id": 2,
+      "question": "uống vài lon chạy về có bị gì không",
+      "expected": "alcohol_violation",
+      "predicted": [
+        "alcohol_violation"
+      ],
+      "pass": true,
+      "latency_ms": 4563.1,
+      "usage": {
+        "prompt_tokens": 2316,
+        "completion_tokens": 1048,
+        "total_tokens": 3364,
+        "completion_tokens_details": {
+          "reasoning_tokens": 964
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "alcohol_violation",
+            "source_span": "uống vài lon chạy về",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type",
+          "alcohol_value",
+          "alcohol_unit"
+        ],
+        "suggested_question": "Bạn điều khiển loại phương tiện nào (xe máy, ô tô,...) và nồng độ cồn đo được là bao nhiêu?"
+      },
+      "error": null
+    },
+    {
+      "id": 3,
+      "question": "có tí men trong người mà chạy xe thì sao",
+      "expected": "alcohol_violation",
+      "predicted": [
+        "alcohol_violation"
+      ],
+      "pass": true,
+      "latency_ms": 5376.7,
+      "usage": {
+        "prompt_tokens": 2316,
+        "completion_tokens": 1214,
+        "total_tokens": 3530,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1126
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "alcohol_violation",
+            "source_span": "có tí men trong người mà chạy xe",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type",
+          "alcohol_value",
+          "alcohol_unit"
+        ],
+        "suggested_question": "Bạn đang điều khiển phương tiện gì (ô tô, xe máy, xe đạp...) và nồng độ cồn đo được là bao nhiêu?"
+      },
+      "error": null
+    },
+    {
+      "id": 4,
+      "question": "tôi chở đông người quá có bị phạt không",
+      "expected": "over_passenger_limit",
+      "predicted": [
+        "over_passenger_limit"
+      ],
+      "pass": true,
+      "latency_ms": 4736.5,
+      "usage": {
+        "prompt_tokens": 2316,
+        "completion_tokens": 620,
+        "total_tokens": 2936,
+        "completion_tokens_details": {
+          "reasoning_tokens": 547
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "over_passenger_limit",
+            "source_span": "chở đông người quá",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": "Bạn đang điều khiển loại phương tiện nào (xe máy, ô tô,...) và chở vượt quá bao nhiêu người?"
+      },
+      "error": null
+    },
+    {
+      "id": 5,
+      "question": "cong ba đứa bạn trên xe có sao không",
+      "expected": "over_passenger_limit",
+      "predicted": [
+        "over_passenger_limit"
+      ],
+      "pass": true,
+      "latency_ms": 5683.9,
+      "usage": {
+        "prompt_tokens": 2315,
+        "completion_tokens": 1202,
+        "total_tokens": 3517,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1132
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "over_passenger_limit",
+            "source_span": "cong ba đứa bạn",
+            "confidence": 0.9
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": "Bạn đang điều khiển loại phương tiện nào (ví dụ: xe máy, xe đạp điện hay ô tô)?"
+      },
+      "error": null
+    },
+    {
+      "id": 6,
+      "question": "rẽ mà quên bật đèn báo thì bị gì",
+      "expected": "missing_turn_signal",
+      "predicted": [
+        "missing_turn_signal"
+      ],
+      "pass": true,
+      "latency_ms": 3940.0,
+      "usage": {
+        "prompt_tokens": 2316,
+        "completion_tokens": 806,
+        "total_tokens": 3122,
+        "completion_tokens_details": {
+          "reasoning_tokens": 759
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "missing_turn_signal",
+            "source_span": "rẽ mà quên bật đèn báo",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": "Bạn đang điều khiển loại phương tiện nào (ô tô, xe máy hay phương tiện khác)?"
+      },
+      "error": null
+    },
+    {
+      "id": 7,
+      "question": "đổi hướng không báo trước có bị phạt không",
+      "expected": "missing_turn_signal",
+      "predicted": [
+        "missing_turn_signal"
+      ],
+      "pass": true,
+      "latency_ms": 9836.5,
+      "usage": {
+        "prompt_tokens": 2316,
+        "completion_tokens": 869,
+        "total_tokens": 3185,
+        "completion_tokens_details": {
+          "reasoning_tokens": 800
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "missing_turn_signal",
+            "source_span": "đổi hướng không báo trước",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": "Bạn đang điều khiển loại phương tiện nào (ví dụ: xe máy, ô tô)?"
+      },
+      "error": null
+    },
+    {
+      "id": 8,
+      "question": "đèn đang đỏ mà tôi đi luôn thì sao",
+      "expected": "red_light",
+      "predicted": [
+        "red_light"
+      ],
+      "pass": true,
+      "latency_ms": 6577.5,
+      "usage": {
+        "prompt_tokens": 2316,
+        "completion_tokens": 790,
+        "total_tokens": 3106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 718
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "red_light",
+            "source_span": "đèn đang đỏ mà tôi đi luôn",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": "Bạn đang điều khiển phương tiện gì (ô tô, xe máy, xe đạp hay phương tiện khác)?"
+      },
+      "error": null
+    },
+    {
+      "id": 9,
+      "question": "chạy nhanh hơn biển báo thì phạt sao",
+      "expected": "speeding",
+      "predicted": [
+        "speeding"
+      ],
+      "pass": true,
+      "latency_ms": 4959.0,
+      "usage": {
+        "prompt_tokens": 2315,
+        "completion_tokens": 894,
+        "total_tokens": 3209,
+        "completion_tokens_details": {
+          "reasoning_tokens": 822
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "speeding",
+            "source_span": "chạy nhanh hơn biển báo",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type",
+          "speed_excess_kmh"
+        ],
+        "suggested_question": "Bạn điều khiển loại phương tiện nào và chạy quá tốc độ bao nhiêu km/h?"
+      },
+      "error": null
+    },
+    {
+      "id": 10,
+      "question": "phóng hơi quá tốc độ có bị giữ bằng không",
+      "expected": "speeding",
+      "predicted": [
+        "speeding"
+      ],
+      "pass": true,
+      "latency_ms": 5351.0,
+      "usage": {
+        "prompt_tokens": 2319,
+        "completion_tokens": 1193,
+        "total_tokens": 3512,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1120
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "speeding",
+            "source_span": "phóng hơi quá tốc độ",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type",
+          "speed_excess_kmh"
+        ],
+        "suggested_question": "Bạn đang đi phương tiện gì và chạy quá tốc độ quy định bao nhiêu km/h?"
+      },
+      "error": null
+    },
+    {
+      "id": 11,
+      "question": "chưa thi bằng mà chạy xe có sao không",
+      "expected": "no_driver_license",
+      "predicted": [
+        "no_driver_license"
+      ],
+      "pass": true,
+      "latency_ms": 5333.4,
+      "usage": {
+        "prompt_tokens": 2316,
+        "completion_tokens": 1152,
+        "total_tokens": 3468,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1106
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "no_driver_license",
+            "source_span": "chưa thi bằng mà chạy xe",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": "Bạn đang điều khiển loại phương tiện nào (ví dụ: xe máy, ô tô)?"
+      },
+      "error": null
+    },
+    {
+      "id": 12,
+      "question": "không có giấy phép mà vẫn lái thì phạt gì",
+      "expected": "no_driver_license",
+      "predicted": [
+        "no_driver_license"
+      ],
+      "pass": true,
+      "latency_ms": 5727.0,
+      "usage": {
+        "prompt_tokens": 2316,
+        "completion_tokens": 1022,
+        "total_tokens": 3338,
+        "completion_tokens_details": {
+          "reasoning_tokens": 954
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "no_driver_license",
+            "source_span": "không có giấy phép mà vẫn lái",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": "Bạn đang điều khiển loại phương tiện nào (ô tô, xe máy,...)?"
+      },
+      "error": null
+    },
+    {
+      "id": 13,
+      "question": "đi lộn chiều đường có bị phạt không",
+      "expected": "wrong_way",
+      "predicted": [
+        "wrong_way"
+      ],
+      "pass": true,
+      "latency_ms": 5310.4,
+      "usage": {
+        "prompt_tokens": 2315,
+        "completion_tokens": 783,
+        "total_tokens": 3098,
+        "completion_tokens_details": {
+          "reasoning_tokens": 715
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "wrong_way",
+            "source_span": "đi lộn chiều đường",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": "Bạn đang điều khiển phương tiện gì (ô tô, xe máy, xe đạp hay loại khác)?"
+      },
+      "error": null
+    },
+    {
+      "id": 14,
+      "question": "chạy ngược dòng xe bị xử lý sao",
+      "expected": "wrong_way",
+      "predicted": [
+        "wrong_way"
+      ],
+      "pass": true,
+      "latency_ms": 3506.5,
+      "usage": {
+        "prompt_tokens": 2315,
+        "completion_tokens": 733,
+        "total_tokens": 3048,
+        "completion_tokens_details": {
+          "reasoning_tokens": 663
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "wrong_way",
+            "source_span": "chạy ngược dòng xe",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": "Bạn đang điều khiển loại phương tiện nào (ô tô, xe máy, xe đạp hay xe chuyên dùng)?"
+      },
+      "error": null
+    },
+    {
+      "id": 15,
+      "question": "xe máy chạy vào cao tốc thì sao",
+      "expected": "enter_expressway",
+      "predicted": [
+        "enter_expressway"
+      ],
+      "pass": true,
+      "latency_ms": 5044.4,
+      "usage": {
+        "prompt_tokens": 2316,
+        "completion_tokens": 1044,
+        "total_tokens": 3360,
+        "completion_tokens_details": {
+          "reasoning_tokens": 978
+        }
+      },
+      "response": {
+        "slots": {
+          "vehicle_type": {
+            "value": "motorcycle",
+            "source_span": "xe máy",
+            "confidence": 1.0
+          }
+        },
+        "candidate_actions": [
+          {
+            "type": "enter_expressway",
+            "source_span": "chạy vào cao tốc",
+            "confidence": 1.0
+          }
+        ],
+        "missing_slots": [],
+        "suggested_question": null
+      },
+      "error": null
+    },
+    {
+      "id": 16,
+      "question": "tạt sang làn khác không đúng chỗ có bị phạt không",
+      "expected": "wrong_lane_change",
+      "predicted": [
+        "wrong_lane_change"
+      ],
+      "pass": true,
+      "latency_ms": 3294.2,
+      "usage": {
+        "prompt_tokens": 2318,
+        "completion_tokens": 677,
+        "total_tokens": 2995,
+        "completion_tokens_details": {
+          "reasoning_tokens": 626
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "wrong_lane_change",
+            "source_span": "tạt sang làn khác không đúng chỗ",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": "Bạn đang điều khiển loại phương tiện nào (ô tô, xe máy, xe chuyên dùng hay xe đạp)?"
+      },
+      "error": null
+    },
+    {
+      "id": 17,
+      "question": "đậu xe ngay phần đường đang chạy có sao không",
+      "expected": "stopping_parking",
+      "predicted": [
+        "stopping_parking"
+      ],
+      "pass": true,
+      "latency_ms": 5523.4,
+      "usage": {
+        "prompt_tokens": 2317,
+        "completion_tokens": 1077,
+        "total_tokens": 3394,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1004
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "stopping_parking",
+            "source_span": "đậu xe ngay phần đường đang chạy",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": "Bạn đang điều khiển loại phương tiện nào (ô tô, xe máy, xe chuyên dùng hay xe đạp)?"
+      },
+      "error": null
+    },
+    {
+      "id": 18,
+      "question": "độ xe xong chưa khai báo thì sao",
+      "expected": "modification_declaration",
+      "predicted": [
+        "modification_declaration"
+      ],
+      "pass": true,
+      "latency_ms": 4319.9,
+      "usage": {
+        "prompt_tokens": 2315,
+        "completion_tokens": 992,
+        "total_tokens": 3307,
+        "completion_tokens_details": {
+          "reasoning_tokens": 918
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [
+          {
+            "type": "modification_declaration",
+            "source_span": "độ xe xong chưa khai báo",
+            "confidence": 0.95
+          }
+        ],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": "Bạn đang thực hiện thay đổi, độ đối với loại phương tiện nào (ô tô, xe máy hay loại khác)?"
+      },
+      "error": null
+    },
+    {
+      "id": 19,
+      "question": "đi xe máy không đội nón bị phạt không",
+      "expected": "helmet_violation",
+      "predicted": [
+        "helmet_violation"
+      ],
+      "pass": true,
+      "latency_ms": 4617.4,
+      "usage": {
+        "prompt_tokens": 2318,
+        "completion_tokens": 942,
+        "total_tokens": 3260,
+        "completion_tokens_details": {
+          "reasoning_tokens": 877
+        }
+      },
+      "response": {
+        "slots": {
+          "vehicle_type": {
+            "value": "motorcycle",
+            "source_span": "xe máy",
+            "confidence": 1.0
+          }
+        },
+        "candidate_actions": [
+          {
+            "type": "helmet_violation",
+            "source_span": "không đội nón",
+            "confidence": 1.0
+          }
+        ],
+        "missing_slots": [],
+        "suggested_question": null
+      },
+      "error": null
+    },
+    {
+      "id": 20,
+      "question": "nấu phở như thế nào",
+      "expected": null,
+      "predicted": [],
+      "pass": true,
+      "latency_ms": 4776.1,
+      "usage": {
+        "prompt_tokens": 2313,
+        "completion_tokens": 989,
+        "total_tokens": 3302,
+        "completion_tokens_details": {
+          "reasoning_tokens": 964
+        }
+      },
+      "response": {
+        "slots": {},
+        "candidate_actions": [],
+        "missing_slots": [
+          "vehicle_type"
+        ],
+        "suggested_question": null
+      },
+      "error": null
+    }
+  ]
+}
