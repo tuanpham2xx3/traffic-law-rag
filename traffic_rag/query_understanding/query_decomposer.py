@@ -117,7 +117,11 @@ def _two_passenger_exception(folded: str) -> bool:
 
 def _over_passenger_limit(folded: str) -> bool:
     """Detect explicit passenger counts above the motorcycle exception band."""
-    return re.search(r"\bcho\s+(?:xe\s+may\s+)?(?:tu\s+)?(?:[3-9]|ba|bon|nam|sau|bay|tam|chin)\b", folded) is not None or "cho qua so nguoi" in folded
+    return re.search(r"\bcho\s+(?:xe\s+may\s+)?(?:tu\s+)?(?:[3-9]|ba|bon|nam|sau|bay|tam|chin)\b", folded) is not None or "cho qua so nguoi" in folded or any(term in folded for term in ("kep ba", "kep bon"))
+
+
+def _one_wheel_operation(folded: str) -> bool:
+    return any(term in folded for term in ("boc dau", "chay mot banh", "chay bang mot banh", "di mot banh", "di xe bang mot banh"))
 
 
 def _first_inspection_exemption(folded: str) -> bool:
@@ -176,6 +180,8 @@ def detect_actions(query: str) -> tuple[str, ...]:
         actions.append("không đội mũ bảo hiểm")
     if _over_passenger_limit(folded):
         actions.append("chở quá số người quy định")
+    if _one_wheel_operation(folded):
+        actions.append("điều khiển xe chạy bằng một bánh")
     if _two_passenger_exception(folded):
         actions.append("ngoai le cho toi da hai nguoi tren xe may")
     if _speeding_violation(folded):
@@ -298,6 +304,13 @@ def decompose_query(
 
     if _over_passenger_limit(folded):
         add_issue("chở quá số người quy định", source_span="chở quá số người")
+
+    if _one_wheel_operation(folded):
+        add_issue(
+            "điều khiển xe chạy bằng một bánh",
+            extra_query_terms=("chạy bằng một bánh", "Nghị định 168/2024"),
+            source_span="bốc đầu/chạy một bánh",
+        )
 
     if _two_passenger_exception(folded):
         add_issue(

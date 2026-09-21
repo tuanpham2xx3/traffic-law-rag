@@ -105,7 +105,7 @@ def profile_intent_for_action(action: str) -> str | None:
         return "traffic_light_violation"
     if "cho qua so nguoi" in folded:
         return "over_passenger_limit"
-    if any(term in folded for term in ("boc dau", "chay mot banh", "di mot banh")):
+    if any(term in folded for term in ("boc dau", "chay mot banh", "chay bang mot banh", "di mot banh", "di xe bang mot banh")):
         return "vehicle_law"
     if "mu bao hiem" in folded:
         return "helmet_violation"
