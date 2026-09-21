@@ -1,0 +1,869 @@
+{
+  "schema_version": "natural-policy-benchmark-v1",
+  "case_count": 80,
+  "action_counts": {
+    "ask_clarification": 17,
+    "branch_scenarios": 19,
+    "proceed_with_caveat": 43,
+    "refuse_insufficient_source": 1
+  },
+  "category_action_counts": {
+    "context": {
+      "ask_clarification": 5,
+      "proceed_with_caveat": 5
+    },
+    "exact": {
+      "proceed_with_caveat": 10
+    },
+    "followup": {
+      "proceed_with_caveat": 9,
+      "refuse_insufficient_source": 1
+    },
+    "general": {
+      "ask_clarification": 3,
+      "branch_scenarios": 6,
+      "proceed_with_caveat": 1
+    },
+    "missing": {
+      "ask_clarification": 4,
+      "proceed_with_caveat": 1,
+      "branch_scenarios": 5
+    },
+    "natural_variants": {
+      "proceed_with_caveat": 6,
+      "ask_clarification": 2,
+      "branch_scenarios": 2
+    },
+    "out_of_scope": {
+      "proceed_with_caveat": 10
+    },
+    "typo": {
+      "ask_clarification": 3,
+      "branch_scenarios": 6,
+      "proceed_with_caveat": 1
+    }
+  },
+  "results": [
+    {
+      "id": "natural_general_01",
+      "category": "general",
+      "question": "Lái xe khi say rượu phạt như nào?",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "vehicle_type_missing",
+        "alcohol_value_missing",
+        "alcohol_unit_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_general_02",
+      "category": "general",
+      "question": "Uống bia rồi lái xe bị phạt sao?",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "vehicle_type_missing",
+        "alcohol_value_missing",
+        "alcohol_unit_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_general_03",
+      "category": "general",
+      "question": "Vượt đèn đỏ bị phạt bao nhiêu?",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_general_04",
+      "category": "general",
+      "question": "Chở 5 người có bị phạt không?",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_general_05",
+      "category": "general",
+      "question": "Không đội mũ bảo hiểm bị phạt thế nào?",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_general_06",
+      "category": "general",
+      "question": "Đi xe không bằng lái thì sao?",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_general_07",
+      "category": "general",
+      "question": "Chạy quá tốc độ bị phạt thế nào?",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "speed_excess_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_general_08",
+      "category": "general",
+      "question": "Đi ngược chiều bị xử lý ra sao?",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_general_09",
+      "category": "general",
+      "question": "Không bật xi nhan bị phạt không?",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_general_10",
+      "category": "general",
+      "question": "Dừng xe sai quy định bị sao?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_missing_01",
+      "category": "missing",
+      "question": "Tôi uống rượu và lái xe.",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "vehicle_type_missing",
+        "alcohol_value_missing",
+        "alcohol_unit_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_missing_02",
+      "category": "missing",
+      "question": "Tôi có nồng độ cồn thì phạt sao?",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "vehicle_type_missing",
+        "alcohol_value_missing",
+        "alcohol_unit_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_missing_03",
+      "category": "missing",
+      "question": "Lái xe sau khi uống bia bị phạt bao nhiêu?",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "vehicle_type_missing",
+        "alcohol_value_missing",
+        "alcohol_unit_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_missing_04",
+      "category": "missing",
+      "question": "Vượt tốc độ thì phạt sao?",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "speed_excess_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_missing_05",
+      "category": "missing",
+      "question": "Tôi chạy nhanh bị phạt thế nào?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_missing_06",
+      "category": "missing",
+      "question": "Chở quá số người quy định bị sao?",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_missing_07",
+      "category": "missing",
+      "question": "Không có giấy phép lái xe thì phạt thế nào?",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_missing_08",
+      "category": "missing",
+      "question": "Xe không đội mũ bảo hiểm bị sao?",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_missing_09",
+      "category": "missing",
+      "question": "Tôi đi ngược chiều bị phạt gì?",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_missing_10",
+      "category": "missing",
+      "question": "Tôi vượt đèn đỏ rồi, phạt sao?",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_exact_01",
+      "category": "exact",
+      "question": "Ô tô có nồng độ cồn 0,5 mg/L khí thở bị phạt bao nhiêu?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "sufficient_slots"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_exact_02",
+      "category": "exact",
+      "question": "Xe máy có nồng độ cồn 0,3 mg/L khí thở bị phạt sao?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "sufficient_slots"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_exact_03",
+      "category": "exact",
+      "question": "Ô tô vượt đèn đỏ bị phạt bao nhiêu tiền?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "sufficient_slots"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_exact_04",
+      "category": "exact",
+      "question": "Xe máy chở 5 người bị phạt thế nào?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "sufficient_slots"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_exact_05",
+      "category": "exact",
+      "question": "Xe máy không đội mũ bảo hiểm bị phạt bao nhiêu?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "sufficient_slots"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_exact_06",
+      "category": "exact",
+      "question": "Ô tô chạy quá 20 km/h bị phạt sao?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_exact_07",
+      "category": "exact",
+      "question": "Xe máy chạy quá 20 km/h bị phạt sao?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_exact_08",
+      "category": "exact",
+      "question": "Ô tô không có giấy phép lái xe bị phạt gì?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "sufficient_slots"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_exact_09",
+      "category": "exact",
+      "question": "Xe máy đi ngược chiều bị phạt bao nhiêu?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "sufficient_slots"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_exact_10",
+      "category": "exact",
+      "question": "Xe máy không bật xi nhan bị phạt sao?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "sufficient_slots"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_typo_01",
+      "category": "typo",
+      "question": "lai xe khi say ruou phat nhu nao",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "vehicle_type_missing",
+        "alcohol_value_missing",
+        "alcohol_unit_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_typo_02",
+      "category": "typo",
+      "question": "uong bia lai xe bi phat sao",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "vehicle_type_missing",
+        "alcohol_value_missing",
+        "alcohol_unit_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_typo_03",
+      "category": "typo",
+      "question": "vuot den do bi phat bao nhieu",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_typo_04",
+      "category": "typo",
+      "question": "cho 5 nguoi co bi phat ko",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_typo_05",
+      "category": "typo",
+      "question": "ko doi mu bao hiem phat the nao",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_typo_06",
+      "category": "typo",
+      "question": "ko co bang lai thi sao",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_typo_07",
+      "category": "typo",
+      "question": "chay qua toc do bi phat gi",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "speed_excess_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_typo_08",
+      "category": "typo",
+      "question": "di nguoc chieu xu ly sao",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_typo_09",
+      "category": "typo",
+      "question": "khong bat xi nhan bi phat ko",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_typo_10",
+      "category": "typo",
+      "question": "dung xe sai quy dinh bi sao",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_context_01",
+      "category": "context",
+      "question": "Tôi đi xe máy. Vậy uống bia rồi lái xe bị phạt sao?",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "alcohol_value_missing",
+        "alcohol_unit_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_context_02",
+      "category": "context",
+      "question": "Tôi hỏi trường hợp ô tô: nồng độ cồn phạt thế nào?",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "alcohol_value_missing",
+        "alcohol_unit_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_context_03",
+      "category": "context",
+      "question": "Là xe máy nhé, chở 5 người thì phạt bao nhiêu?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "sufficient_slots"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_context_04",
+      "category": "context",
+      "question": "Nói rõ hơn mức phạt xe máy vượt đèn đỏ.",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "sufficient_slots"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_context_05",
+      "category": "context",
+      "question": "Trường hợp ô tô không có bằng lái thì sao?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "sufficient_slots"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_context_06",
+      "category": "context",
+      "question": "Tôi đang hỏi xe máy, chạy quá tốc độ bị gì?",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "speed_excess_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_context_07",
+      "category": "context",
+      "question": "Còn nếu là ô tô thì chở quá số người quy định sao?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "sufficient_slots"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_context_08",
+      "category": "context",
+      "question": "Cho tôi biết thêm về đơn vị đo nồng độ cồn.",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "alcohol_value_missing",
+        "alcohol_unit_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_context_09",
+      "category": "context",
+      "question": "Nếu không biết nồng độ cụ thể thì có thể trả lời chung không?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_context_10",
+      "category": "context",
+      "question": "Tóm tắt các trường hợp lái xe sau khi uống rượu.",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "vehicle_type_missing",
+        "alcohol_value_missing",
+        "alcohol_unit_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_out_of_scope_01",
+      "category": "out_of_scope",
+      "question": "Nấu phở như thế nào?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_out_of_scope_02",
+      "category": "out_of_scope",
+      "question": "Giá xăng hôm nay bao nhiêu?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_out_of_scope_03",
+      "category": "out_of_scope",
+      "question": "Tư vấn mua laptop cho tôi.",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_out_of_scope_04",
+      "category": "out_of_scope",
+      "question": "Luật hôn nhân quy định gì?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_out_of_scope_05",
+      "category": "out_of_scope",
+      "question": "Tôi bị đau đầu nên uống thuốc gì?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_out_of_scope_06",
+      "category": "out_of_scope",
+      "question": "Dịch câu này sang tiếng Anh.",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_out_of_scope_07",
+      "category": "out_of_scope",
+      "question": "Thời tiết hôm nay thế nào?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_out_of_scope_08",
+      "category": "out_of_scope",
+      "question": "Tính giúp tôi 123 nhân 456.",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_out_of_scope_09",
+      "category": "out_of_scope",
+      "question": "Viết một bài thơ về mùa thu.",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_out_of_scope_10",
+      "category": "out_of_scope",
+      "question": "Tư vấn đầu tư chứng khoán.",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_followup_01",
+      "category": "followup",
+      "question": "Vậy trường hợp xe máy thì sao?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_followup_02",
+      "category": "followup",
+      "question": "Còn ô tô thì mức nào?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_followup_03",
+      "category": "followup",
+      "question": "Nếu chưa biết đơn vị đo thì sao?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_followup_04",
+      "category": "followup",
+      "question": "Cho tôi ví dụ dễ hiểu hơn.",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_followup_05",
+      "category": "followup",
+      "question": "Tóm tắt ngắn gọn giúp tôi.",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_followup_06",
+      "category": "followup",
+      "question": "Mức thấp nhất là bao nhiêu?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_followup_07",
+      "category": "followup",
+      "question": "Mức cao nhất là bao nhiêu?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_followup_08",
+      "category": "followup",
+      "question": "Có bị tước bằng không?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_followup_09",
+      "category": "followup",
+      "question": "Có bị trừ điểm giấy phép không?",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_followup_10",
+      "category": "followup",
+      "question": "Quy định này áp dụng từ khi nào?",
+      "action": "refuse_insufficient_source",
+      "reason_codes": [
+        "date_or_transition_requires_validity_evidence"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_natural_variants_01",
+      "category": "natural_variants",
+      "question": "say rồi lái xe có sao không",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_natural_variants_02",
+      "category": "natural_variants",
+      "question": "uống vài lon bia lái xe bị gì",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "vehicle_type_missing",
+        "alcohol_value_missing",
+        "alcohol_unit_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_natural_variants_03",
+      "category": "natural_variants",
+      "question": "lỡ vượt đèn đỏ thì xử lý sao",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_natural_variants_04",
+      "category": "natural_variants",
+      "question": "chở đông người trên xe máy có bị phạt không",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_natural_variants_05",
+      "category": "natural_variants",
+      "question": "quên đội nón bảo hiểm chạy ra đường",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_natural_variants_06",
+      "category": "natural_variants",
+      "question": "đi xe không bằng lái có được không",
+      "action": "branch_scenarios",
+      "reason_codes": [
+        "vehicle_type_branchable"
+      ],
+      "scenario_count": 2
+    },
+    {
+      "id": "natural_natural_variants_07",
+      "category": "natural_variants",
+      "question": "đi nhanh hơn tốc độ cho phép bị gì",
+      "action": "ask_clarification",
+      "reason_codes": [
+        "speed_excess_missing"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_natural_variants_08",
+      "category": "natural_variants",
+      "question": "quay đầu xe sai chỗ bị phạt không",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_natural_variants_09",
+      "category": "natural_variants",
+      "question": "dừng đỗ xe không đúng chỗ bị sao",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    },
+    {
+      "id": "natural_natural_variants_10",
+      "category": "natural_variants",
+      "question": "xe độ pô có bị xử phạt không",
+      "action": "proceed_with_caveat",
+      "reason_codes": [
+        "unsupported_intent"
+      ],
+      "scenario_count": 0
+    }
+  ]
+}
