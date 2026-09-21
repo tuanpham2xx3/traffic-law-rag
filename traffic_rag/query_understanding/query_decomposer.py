@@ -124,6 +124,10 @@ def _one_wheel_operation(folded: str) -> bool:
     return any(term in folded for term in ("boc dau", "chay mot banh", "chay bang mot banh", "di mot banh", "di xe bang mot banh"))
 
 
+def _weaving_swerve(folded: str) -> bool:
+    return "lang lach" in folded or "danh vong" in folded
+
+
 def _first_inspection_exemption(folded: str) -> bool:
     return "chua qua su dung" in folded and "kiem dinh" in folded and ("mien" in folded or "lan dau" in folded)
 
@@ -263,6 +267,8 @@ def decompose_query(
                 source_span=source_span or action,
             )
         )
+    if _weaving_swerve(folded):
+        add_issue("điều khiển xe lạng lách, đánh võng", extra_query_terms=("lạng lách", "đánh võng", "Nghị định 168/2024"), source_span="lạng lách/đánh võng")
 
     if _red_light_rule(folded):
         add_issue(

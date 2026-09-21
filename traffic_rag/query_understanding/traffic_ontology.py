@@ -42,6 +42,7 @@ ONTOLOGY: tuple[OntologyEntry, ...] = (
     OntologyEntry(("không mũ", "khong mu"), "không đội mũ bảo hiểm", ("không đội mũ bảo hiểm",)),
     OntologyEntry(("camera khoang khách", "camera khoang khach"), "thiết bị ghi nhận hình ảnh người lái xe", ("thiết bị ghi nhận hình ảnh người lái xe", "camera")),
     OntologyEntry(("bốc đầu", "boc dau", "chạy một bánh", "chay mot banh", "đi một bánh", "di mot banh"), "điều khiển xe chạy bằng một bánh", ("điều khiển xe chạy bằng một bánh", "chạy bằng một bánh")),
+    OntologyEntry(("lạng lách", "lang lach", "đánh võng", "danh vong"), "điều khiển xe lạng lách, đánh võng", ("lạng lách", "đánh võng")),
 )
 
 

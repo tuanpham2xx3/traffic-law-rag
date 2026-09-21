@@ -61,7 +61,7 @@ def _over_passenger_limit(text: str) -> bool:
 def extract_situation(query: str) -> TrafficSituation:
     folded = strip_vietnamese_accents(query)
     stated_excess = _speed_excess(folded)
-    violation = "speeding" if stated_excess is not None or any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "alcohol" if any(x in folded for x in ("nong do con", "say", "ruou", "bia", "con bi phat")) else "red_light" if any(x in folded for x in RED_LIGHT_TERMS) else "vehicle_law" if (_over_passenger_limit(folded) or any(x in folded for x in VEHICLE_LAW_TERMS) or any(x in folded for x in ("boc dau", "chay mot banh", "di mot banh", "kep ba", "kep bon"))) else None
+    violation = "speeding" if stated_excess is not None or any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "alcohol" if any(x in folded for x in ("nong do con", "say", "ruou", "bia", "con bi phat")) else "red_light" if any(x in folded for x in RED_LIGHT_TERMS) else "vehicle_law" if (_over_passenger_limit(folded) or any(x in folded for x in VEHICLE_LAW_TERMS) or any(x in folded for x in ("boc dau", "chay mot banh", "di mot banh", "kep ba", "kep bon", "lang lach", "danh vong"))) else None
     # Do not silently collapse e-bikes/e-motorbikes, buses or trucks into the
     # reviewed car/motorcycle branch axis; their legal treatment can differ.
     vehicle = "unsupported" if _unreviewed_subtype(query, folded) else "specialized" if "xe chuyen dung" in folded else "bicycle" if "xe dap" in folded else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else None

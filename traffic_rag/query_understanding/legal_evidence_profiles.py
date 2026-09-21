@@ -57,6 +57,7 @@ PROFILES: tuple[LegalEvidenceProfile, ...] = (
     LegalEvidenceProfile("stopping_car", "stopping_parking", "car", ("ND-168-2024::dieu_6::khoan_2::diem_d::0069",), ("vehicle_type",)),
     LegalEvidenceProfile("modification_car", "modification_declaration", "car", ("ND-168-2024::dieu_32::khoan_2::diem_b::0583",), ("vehicle_type",)),
     LegalEvidenceProfile("one_wheel_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_10::diem_b::0180",), ("vehicle_type",), query_terms=("mot banh", "boc dau")),
+    LegalEvidenceProfile("weaving_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_9::diem_a::0169",), ("vehicle_type",), query_terms=("lang lach", "danh vong")),
 )
 
 # Deliberately explicit: absence of a row is unsupported scope, never a claim
@@ -81,6 +82,7 @@ APPLICABILITY_RULES: tuple[ApplicabilityRule, ...] = (
     ApplicabilityRule("stopping_parking", "car", "applicable", "reviewed_car_stopping"),
     ApplicabilityRule("modification_declaration", "car", "applicable", "reviewed_car_modification"),
     ApplicabilityRule("vehicle_law", "motorcycle", "applicable", "reviewed_motorcycle_one_wheel"),
+    ApplicabilityRule("vehicle_law", "motorcycle", "applicable", "reviewed_motorcycle_weaving"),
 )
 
 
@@ -105,7 +107,7 @@ def profile_intent_for_action(action: str) -> str | None:
         return "traffic_light_violation"
     if "cho qua so nguoi" in folded:
         return "over_passenger_limit"
-    if any(term in folded for term in ("boc dau", "mot banh", "chay bang mot banh", "di mot banh", "di xe bang mot banh")):
+    if any(term in folded for term in ("boc dau", "mot banh", "chay bang mot banh", "di mot banh", "di xe bang mot banh", "lang lach", "danh vong")):
         return "vehicle_law"
     if "mu bao hiem" in folded:
         return "helmet_violation"
