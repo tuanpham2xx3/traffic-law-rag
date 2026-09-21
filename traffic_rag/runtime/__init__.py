@@ -842,7 +842,7 @@ class ProductionRuntime:
             and effective_situation.violation_type == "alcohol"
             and (effective_situation.vehicle_type is None or effective_situation.alcohol_value is None or not effective_situation.alcohol_unit)
         ):
-            retrieval_query = f"{retrieval_query} ô tô xe máy nồng độ cồn mức phạt 50 mg/100 ml máu 0,25 mg/l khí thở 80 mg/100 ml máu 0,4 mg/l khí thở Nghị định 168/2024"
+            retrieval_query = f"{retrieval_query} phương tiện nồng độ cồn mức phạt Điều 6 khoản 11 điểm a điểm b 50 mg/100 ml máu 0,25 mg/l khí thở 80 mg/100 ml máu 0,4 mg/l khí thở Nghị định 168/2024"
         assembled_context = assemble_recent_context(
             context or [],
             token_budget=DEFAULT_CONTEXT_TOKEN_BUDGET,
