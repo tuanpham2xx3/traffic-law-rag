@@ -41,6 +41,11 @@ ACTION_HINTS = {
 }
 MAX_SLOTS = 4
 MAX_ACTIONS = 3
+NATURAL_TRAFFIC_SIGNALS = (
+    "xe", "lai", "chay", "say", "ruou", "bia", "cho", "cong", "den", "xi nhan",
+    "toc do", "bang lai", "giay phep", "nguoc chieu", "cao toc", "chuyen lan",
+    "dung", "do", "quay dau", "mu bao hiem", "dang kiem", "bien so", "phat",
+)
 
 
 def _raise_malformed() -> None:
@@ -108,6 +113,12 @@ def needs_situation_assist(query: str, situation: TrafficSituation) -> bool:
     if needs_slot_assist(situation):
         return True
     folded = f" {strip_vietnamese_accents(query)} "
+    # Let the model interpret colloquial or misspelled traffic-law questions
+    # that the deterministic parser could not classify. The model still has
+    # to return a bounded action and a verbatim source span before fusion can
+    # affect retrieval, so this broadens recall without granting legal authority.
+    if situation.violation_type is None:
+        return any(signal in folded for signal in NATURAL_TRAFFIC_SIGNALS)
     has_joiner = any(marker in folded for marker in (" va ", " roi ", " dong thoi ", ";"))
     action_signal_count = sum(
         1 for signal in ("cho ", "cong ", "doi mu", "xi nhan", "toc do", "nong do con", "bang lai", "nguoc chieu", "cao toc", "chuyen lan", "dung do")

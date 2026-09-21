@@ -1,5 +1,5 @@
 from traffic_rag.query_understanding.rf15_planner import extract_situation
-from traffic_rag.query_understanding.rf15_slot_assistant import SlotAssistResult, fuse_slot_assist, needs_slot_assist, validate_slot_assist_response
+from traffic_rag.query_understanding.rf15_slot_assistant import SlotAssistResult, fuse_slot_assist, needs_situation_assist, needs_slot_assist, validate_slot_assist_response
 
 
 def test_slot_assistant_response_requires_bounded_structured_slots() -> None:
@@ -61,3 +61,15 @@ def test_action_fusion_accepts_only_user_grounded_actions() -> None:
         ),
     )
     assert trace["accepted_actions"] == ["over_passenger_limit"]
+
+
+def test_colloquial_traffic_question_requests_llm_interpretation_when_rules_miss() -> None:
+    situation = extract_situation("say rồi lái xe có sao không")
+    assert situation.violation_type is None
+    assert needs_situation_assist("say rồi lái xe có sao không", situation) is True
+
+
+def test_unrelated_conversation_does_not_request_legal_interpretation() -> None:
+    situation = extract_situation("hãy viết một bài thơ mùa thu")
+    assert situation.violation_type is None
+    assert needs_situation_assist("hãy viết một bài thơ mùa thu", situation) is False
