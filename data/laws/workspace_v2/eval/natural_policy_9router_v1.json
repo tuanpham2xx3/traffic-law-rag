@@ -1,0 +1,2713 @@
+{
+  "schema_version": "natural-policy-9router-v1",
+  "model": "ag/gemini-3.8-flash-high",
+  "case_count": 80,
+  "results": [
+    {
+      "id": "natural_context_01",
+      "category": "context",
+      "question": "Tôi đi xe máy. Vậy uống bia rồi lái xe bị phạt sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 21726.3,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_8::khoan_2::diem_c::0228",
+        "ND-168-2024::dieu_12::khoan_7::0338",
+        "ND-168-2024::dieu_7::khoan_7::diem_a::0194",
+        "ND-168-2024::dieu_6::khoan_2::diem_dd::0078",
+        "ND-168-2024::dieu_7::khoan_5::diem_b::0188",
+        "ND-168-2024::dieu_7::khoan_3::diem_d::0174",
+        "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+        "ND-168-2024::dieu_7::khoan_6::diem_d::0193"
+      ],
+      "response": {
+        "answer": "Hiện tại, các tài liệu được cung cấp không có thông tin hay quy định về mức xử phạt đối với hành vi điều khiển xe máy sau khi uống rượu, bia (vi phạm nồng độ cồn).",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3876,
+        "completion_tokens": 1184,
+        "total_tokens": 5060,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1111
+        }
+      }
+    },
+    {
+      "id": "natural_context_02",
+      "category": "context",
+      "question": "Tôi hỏi trường hợp ô tô: nồng độ cồn phạt thế nào?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 29254.6,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_11::diem_a::0135",
+        "ND-168-2024::dieu_6::khoan_6::diem_c::0123",
+        "ND-168-2024::dieu_6::khoan_9::diem_a::0129",
+        "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+        "ND-168-2024::dieu_7::khoan_9::diem_d::0204",
+        "ND-168-2024::dieu_7::khoan_6::diem_a::0190",
+        "ND-168-2024::dieu_7::khoan_8::diem_b::0200",
+        "ND-168-2024::dieu_8::khoan_9::diem_a::0265"
+      ],
+      "response": {
+        "answer": "Theo quy định tại Điều 6 Nghị định 168/2024/NĐ-CP, mức phạt vi phạm nồng độ cồn đối với người điều khiển xe ô tô được chia thành các khung xử phạt tùy thuộc vào chỉ số nồng độ cồn đo được như sau:\n\n1. **Mức 1 (chưa vượt quá 50 mg/100 ml máu hoặc chưa vượt quá 0,25 mg/1 lít khí thở):** Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.\n2. **Mức 2 (vượt quá 50 mg đến 80 mg/100 ml máu hoặc vượt quá 0,25 mg đến 0,4 mg/1 lít khí thở):** Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng.\n3. **Mức 3 (vượt quá 80 mg/100 ml máu hoặc vượt quá 0,4 mg/1 lít khí thở):** Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng.\n\n*(Lưu ý: Hành vi không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ cũng bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng).*\n\nĐể chốt được mức phạt chính xác trong trường hợp cụ thể, bạn cần đối chiếu với chỉ số nồng độ cồn đo được thực tế trong máu hoặc hơi thở.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_6::diem_c::0123",
+          "ND-168-2024::dieu_6::khoan_9::diem_a::0129",
+          "ND-168-2024::dieu_6::khoan_11::diem_a::0135",
+          "ND-168-2024::dieu_6::khoan_11::diem_b::0136"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3439,
+        "completion_tokens": 2238,
+        "total_tokens": 5677,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1786
+        }
+      }
+    },
+    {
+      "id": "natural_context_03",
+      "category": "context",
+      "question": "Là xe máy nhé, chở 5 người thì phạt bao nhiêu?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 9163.3,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_32::khoan_14::diem_i::0710",
+        "LAW-TTATGTDB-2024-P2::dieu_33::khoan_1::diem_a::0063",
+        "ND-168-2024::dieu_32::khoan_2::diem_a::0651",
+        "LAW-TTATGTDB-2024-P2::dieu_33::khoan_1::diem_d::0066",
+        "ND-168-2024::dieu_9::khoan_4::diem_dd::0300",
+        "LAW-TTATGTDB-2024-P2::dieu_33::khoan_1::diem_c::0065",
+        "LAW-TTATGTDB-2024-P2::dieu_33::khoan_1::diem_b::0064",
+        "ND-168-2024::dieu_21::khoan_5::diem_a::0517"
+      ],
+      "response": {
+        "answer": "Theo quy định, người lái xe mô tô hai bánh, xe gắn máy chỉ được phép chở một người, trừ các trường hợp sau thì được chở tối đa hai người:\n- Chở người bệnh đi cấp cứu;\n- Áp giải người có hành vi vi phạm pháp luật;\n- Trẻ em dưới 12 tuổi;\n- Người già yếu hoặc người khuyết tật.\n\nDo đó, hành vi chở 5 người trên xe máy là vi phạm quy định pháp luật giao thông. Tuy nhiên, trong phạm vi các tài liệu được cung cấp, hiện chưa có thông tin về mức phạt tiền cụ thể cho hành vi chở quá số người quy định này trên xe mô tô, xe gắn máy.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_33::khoan_1::diem_a::0063",
+          "LAW-TTATGTDB-2024-P2::dieu_33::khoan_1::diem_b::0064",
+          "LAW-TTATGTDB-2024-P2::dieu_33::khoan_1::diem_c::0065",
+          "LAW-TTATGTDB-2024-P2::dieu_33::khoan_1::diem_d::0066"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3486,
+        "completion_tokens": 1661,
+        "total_tokens": 5147,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1420
+        }
+      }
+    },
+    {
+      "id": "natural_context_04",
+      "category": "context",
+      "question": "Nói rõ hơn mức phạt xe máy vượt đèn đỏ.",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 13014.1,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_7::khoan_1::diem_b::0152",
+        "ND-168-2024::dieu_7::khoan_7::diem_c::0196",
+        "ND-168-2024::dieu_6::khoan_5::diem_a::0105",
+        "ND-168-2024::dieu_7::khoan_4::diem_c::0184",
+        "ND-168-2024::dieu_36::khoan_2::diem_d::0783",
+        "ND-168-2024::dieu_8::khoan_7::diem_c::0259",
+        "ND-168-2024::dieu_20::khoan_4::0480",
+        "ND-168-2024::dieu_9::khoan_2::diem_dd::0291"
+      ],
+      "response": {
+        "answer": "Theo quy định tại điểm c khoản 7 Điều 7 Nghị định 168/2024/NĐ-CP (áp dụng đối với người điều khiển xe mô tô, xe gắn máy), hành vi không chấp hành hiệu lệnh của đèn tín hiệu giao thông (vượt đèn đỏ) bị phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_7::khoan_7::diem_c::0196"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3318,
+        "completion_tokens": 4084,
+        "total_tokens": 7402,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3949
+        }
+      }
+    },
+    {
+      "id": "natural_context_05",
+      "category": "context",
+      "question": "Trường hợp ô tô không có bằng lái thì sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 4437.3,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_18::khoan_8::diem_b::0457",
+        "ND-168-2024::dieu_5::khoan_6::0066",
+        "ND-168-2024::dieu_50::khoan_1::diem_d::1044",
+        "ND-168-2024::dieu_18::khoan_8::diem_c::0458",
+        "ND-168-2024::dieu_18::khoan_9::diem_b::0460",
+        "ND-168-2024::dieu_20::khoan_5::diem_dd::0485",
+        "ND-168-2024::dieu_13::khoan_10::diem_b::0378",
+        "ND-168-2024::dieu_18::khoan_3::diem_b::0443"
+      ],
+      "response": {
+        "answer": "Theo quy định, người điều khiển xe ô tô và các loại xe tương tự xe ô tô, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ mà không có giấy phép lái xe sẽ bị phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_18::khoan_9::diem_b::0460"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4006,
+        "completion_tokens": 768,
+        "total_tokens": 4774,
+        "completion_tokens_details": {
+          "reasoning_tokens": 624
+        }
+      }
+    },
+    {
+      "id": "natural_context_06",
+      "category": "context",
+      "question": "Tôi đang hỏi xe máy, chạy quá tốc độ bị gì?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 26111.6,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_8::khoan_3::diem_dd::0235",
+        "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+        "ND-168-2024::dieu_7::khoan_1::diem_k::0160",
+        "ND-168-2024::dieu_8::khoan_8::diem_b::0262",
+        "ND-168-2024::dieu_8::khoan_8::diem_a::0261",
+        "ND-168-2024::dieu_8::khoan_6::diem_a::0248",
+        "ND-168-2024::dieu_8::khoan_4::diem_a::0236",
+        "ND-168-2024::dieu_8::khoan_3::diem_a::0231"
+      ],
+      "response": {
+        "answer": "Theo Nghị định 168/2024/NĐ-CP được cung cấp, hành vi điều khiển xe chạy quá tốc độ bị xử phạt theo các trường hợp sau:\n\n1. Theo Điều 7 (áp dụng đối với người điều khiển xe mô tô, xe gắn máy):\n- Điều khiển xe chạy quá tốc độ quy định gây tai nạn giao thông: Phạt tiền từ 10.000.000 đồng đến 14.000.000 đồng.\n(Nguồn dữ liệu chưa cung cấp mức phạt cho các mức vượt tốc độ không gây tai nạn của Điều 7).\n\n2. Theo Điều 8 (áp dụng đối với người điều khiển phương tiện bao gồm xe máy chuyên dùng):\n- Chạy quá tốc độ quy định từ 05 km/h đến dưới 10 km/h: Phạt tiền từ 800.000 đồng đến 1.000.000 đồng.\n- Chạy quá tốc độ quy định từ 10 km/h đến 20 km/h: Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng.\n- Chạy quá tốc độ quy định trên 20 km/h: Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng.\n- Điều khiển xe chạy quá tốc độ quy định gây tai nạn giao thông: Phạt tiền từ 14.000.000 đồng đến 16.000.000 đồng.\n\n* Dữ kiện còn thiếu để chốt mức phạt cụ thể:\n- Loại xe chính xác bạn điều khiển (xe mô tô, xe gắn máy thông thường hay xe máy chuyên dùng).\n- Số km/h chạy quá tốc độ cho phép và việc hành vi đó có gây tai nạn giao thông hay không.",
+        "citations": [
+          "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+          "ND-168-2024::dieu_8::khoan_3::diem_a::0231",
+          "ND-168-2024::dieu_8::khoan_4::diem_a::0236",
+          "ND-168-2024::dieu_8::khoan_6::diem_a::0248",
+          "ND-168-2024::dieu_8::khoan_8::diem_a::0261",
+          "ND-168-2024::dieu_8::khoan_8::diem_b::0262"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3530,
+        "completion_tokens": 7313,
+        "total_tokens": 10843,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6753
+        }
+      }
+    },
+    {
+      "id": "natural_context_07",
+      "category": "context",
+      "question": "Còn nếu là ô tô thì chở quá số người quy định sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 6196.5,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_34::khoan_6::0766",
+        "ND-168-2024::dieu_34::khoan_4::diem_b::0762",
+        "ND-168-2024::dieu_20::khoan_2::0469",
+        "ND-168-2024::dieu_34::khoan_7::diem_c::0769",
+        "ND-168-2024::dieu_34::khoan_7::diem_d::0770",
+        "ND-168-2024::dieu_34::khoan_7::diem_b::0768",
+        "ND-168-2024::dieu_34::khoan_7::diem_a::0767",
+        "ND-168-2024::dieu_20::khoan_4::0480"
+      ],
+      "response": {
+        "answer": "Theo quy định, hành vi điều khiển xe ô tô chở quá số người quy định được phép chở bị xử phạt như sau:\n\n1. **Trường hợp thông thường (chạy cự ly từ 300 km trở xuống hoặc các loại ô tô chở người khác):**\n- Phạt tiền từ **400.000 đồng đến 600.000 đồng trên mỗi người vượt quá** quy định được phép chở (tổng mức phạt tiền tối đa không vượt quá 75.000.000 đồng) đối với người điều khiển xe ô tô chở hành khách, ô tô chở người (trừ xe buýt).\n\n2. **Trường hợp xe ô tô chở hành khách chạy cự ly lớn hơn 300 km:**\n- Phạt tiền từ **1.000.000 đồng đến 2.000.000 đồng trên mỗi người vượt quá** quy định được phép chở (tổng mức phạt tiền tối đa không vượt quá 75.000.000 đồng) đối với người điều khiển xe ô tô chở hành khách (kinh doanh vận tải hành khách theo tuyến cố định, hợp đồng) chạy tuyến có cự ly lớn hơn 300 km.\n\n*Lưu ý: Để xác định tổng mức tiền phạt cụ thể, cần biết chính xác số người chở vượt quá và cự ly/loại hình vận tải của xe.*",
+        "citations": [
+          "ND-168-2024::dieu_20::khoan_2::0469",
+          "ND-168-2024::dieu_20::khoan_4::0480"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3295,
+        "completion_tokens": 1201,
+        "total_tokens": 4496,
+        "completion_tokens_details": {
+          "reasoning_tokens": 838
+        }
+      }
+    },
+    {
+      "id": "natural_context_08",
+      "category": "context",
+      "question": "Cho tôi biết thêm về đơn vị đo nồng độ cồn.",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 6512.3,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+        "ND-168-2024::dieu_8::khoan_9::diem_b::0266",
+        "ND-168-2024::dieu_9::khoan_4::diem_c::0298",
+        "ND-168-2024::dieu_6::khoan_11::diem_a::0135",
+        "ND-168-2024::dieu_6::khoan_6::diem_c::0123",
+        "ND-168-2024::dieu_6::khoan_9::diem_a::0129",
+        "ND-168-2024::dieu_8::khoan_9::diem_a::0265",
+        "ND-168-2024::dieu_7::khoan_9::diem_dd::0205"
+      ],
+      "response": {
+        "answer": "Theo các quy định tại Nghị định 168/2024/NĐ-CP, nồng độ cồn của người điều khiển phương tiện được xác định theo 2 đơn vị đo tương ứng trong máu và trong khí thở:\n\n1. Đơn vị đo trong máu: miligam/100 mililít máu.\n2. Đơn vị đo trong hơi thở: miligam/1 lít khí thở.\n\nCác mốc nồng độ cồn vi phạm theo 2 đơn vị đo này được chia thành các khung:\n- Mức 1: Trong máu hoặc hơi thở có nồng độ cồn nhưng chưa vượt quá 50 miligam/100 mililít máu hoặc chưa vượt quá 0,25 miligam/1 lít khí thở.\n- Mức 2: Nồng độ cồn vượt quá 50 miligam đến 80 miligam/100 mililít máu hoặc vượt quá 0,25 miligam đến 0,4 miligam/1 lít khí thở.\n- Mức 3: Nồng độ cồn vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở.\n\n(Để xác định chính xác mức xử phạt tiền cụ thể, cần biết thêm thông tin về loại phương tiện điều khiển).",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_6::diem_c::0123",
+          "ND-168-2024::dieu_6::khoan_9::diem_a::0129",
+          "ND-168-2024::dieu_6::khoan_11::diem_a::0135",
+          "ND-168-2024::dieu_8::khoan_9::diem_a::0265"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3327,
+        "completion_tokens": 1543,
+        "total_tokens": 4870,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1191
+        }
+      }
+    },
+    {
+      "id": "natural_context_09",
+      "category": "context",
+      "question": "Nếu không biết nồng độ cụ thể thì có thể trả lời chung không?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 8113.2,
+      "retrieved_ids": [
+        "TT-79-2024-BCA::dieu_33::khoan_16::diem_b::0275",
+        "TT-79-2024-BCA::dieu_33::khoan_14::diem_a::0267",
+        "TT-79-2024-BCA::dieu_33::khoan_7::diem_c::0254",
+        "TT-79-2024-BCA::dieu_33::khoan_14::diem_c::0269",
+        "TT-79-2024-BCA::dieu_33::khoan_7::diem_b::0253",
+        "TT-79-2024-BCA::dieu_31::khoan_4::0229",
+        "TT-79-2024-BCA::dieu_33::khoan_7::diem_a::0252",
+        "TT-79-2024-BCA::dieu_33::khoan_14::diem_b::0268"
+      ],
+      "response": {
+        "answer": "Có thể trả lời chung. Khi câu hỏi thiếu thông tin về nồng độ cụ thể, câu trả lời sẽ trình bày các khung và trường hợp đã có trong quy định, đồng thời nêu rõ dữ kiện còn thiếu để chốt mức cụ thể mà không từ chối trả lời. Tuy nhiên, trong các tài liệu được cung cấp hiện tại chỉ có quy định về đăng ký xe (xe thế chấp, xe thi hành án, xe tịch thu, xe tạm nhập theo Thông tư 79/2024/TT-BCA) và không có thông tin về quy định hay mức phạt vi phạm nồng độ cồn.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3603,
+        "completion_tokens": 2248,
+        "total_tokens": 5851,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2088
+        }
+      }
+    },
+    {
+      "id": "natural_context_10",
+      "category": "context",
+      "question": "Tóm tắt các trường hợp lái xe sau khi uống rượu.",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 6656.8,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_8::khoan_2::diem_c::0228",
+        "ND-168-2024::dieu_6::khoan_2::diem_dd::0078",
+        "ND-168-2024::dieu_12::khoan_7::0338",
+        "ND-168-2024::dieu_48::khoan_3::diem_c::1036",
+        "ND-168-2024::dieu_52::khoan_9::diem_c::1090",
+        "ND-168-2024::dieu_5::khoan_6::0066",
+        "ND-168-2024::dieu_48::khoan_3::diem_d::1037",
+        "ND-168-2024::dieu_48::khoan_3::diem_b::1035"
+      ],
+      "response": {
+        "answer": "Trong các tài liệu được cung cấp, không có thông tin quy định về các trường hợp vi phạm hay mức xử phạt đối với hành vi lái xe sau khi uống rượu (vi phạm nồng độ cồn).",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4294,
+        "completion_tokens": 1894,
+        "total_tokens": 6188,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1821
+        }
+      }
+    },
+    {
+      "id": "natural_exact_01",
+      "category": "exact",
+      "question": "Ô tô có nồng độ cồn 0,5 mg/L khí thở bị phạt bao nhiêu?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 28134.5,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_11::diem_a::0135",
+        "ND-168-2024::dieu_6::khoan_9::diem_a::0129",
+        "ND-168-2024::dieu_6::khoan_6::diem_c::0123",
+        "ND-168-2024::dieu_8::khoan_7::diem_a::0257",
+        "ND-168-2024::dieu_9::khoan_3::diem_d::0295",
+        "ND-168-2024::dieu_8::khoan_6::diem_c::0250",
+        "ND-168-2024::dieu_7::khoan_8::diem_b::0200",
+        "ND-168-2024::dieu_8::khoan_9::diem_a::0265"
+      ],
+      "response": {
+        "answer": "Người điều khiển xe ô tô lưu thông trên đường mà trong hơi thở có nồng độ cồn 0,5 mg/L khí thở (vượt quá 0,4 miligam/1 lít khí thở) sẽ bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_11::diem_a::0135"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3496,
+        "completion_tokens": 972,
+        "total_tokens": 4468,
+        "completion_tokens_details": {
+          "reasoning_tokens": 866
+        }
+      }
+    },
+    {
+      "id": "natural_exact_02",
+      "category": "exact",
+      "question": "Xe máy có nồng độ cồn 0,3 mg/L khí thở bị phạt sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 39350.8,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_9::khoan_3::diem_d::0295",
+        "ND-168-2024::dieu_8::khoan_7::diem_a::0257",
+        "ND-168-2024::dieu_8::khoan_6::diem_c::0250",
+        "ND-168-2024::dieu_8::khoan_9::diem_a::0265",
+        "ND-168-2024::dieu_9::khoan_4::diem_b::0297",
+        "ND-168-2024::dieu_9::khoan_1::diem_p::0286",
+        "ND-168-2024::dieu_7::khoan_8::diem_b::0200",
+        "ND-168-2024::dieu_7::khoan_6::diem_a::0190"
+      ],
+      "response": {
+        "answer": "Người điều khiển xe máy có nồng độ cồn 0,3 mg/L khí thở thuộc khung vi phạm vượt quá 0,25 miligam đến 0,4 miligam/1 lít khí thở.\n\nTheo quy định tại Nghị định 168/2024, hành vi này bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng (quy định tại điểm b khoản 8 Điều 7; trường hợp là xe máy chuyên dùng thì mức phạt tại điểm a khoản 7 Điều 8 cũng từ 6.000.000 đồng đến 8.000.000 đồng).",
+        "citations": [
+          "ND-168-2024::dieu_7::khoan_8::diem_b::0200",
+          "ND-168-2024::dieu_8::khoan_7::diem_a::0257"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3468,
+        "completion_tokens": 5870,
+        "total_tokens": 9338,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5695
+        }
+      }
+    },
+    {
+      "id": "natural_exact_03",
+      "category": "exact",
+      "question": "Ô tô vượt đèn đỏ bị phạt bao nhiêu tiền?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 13527.1,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_5::diem_a::0105",
+        "ND-168-2024::dieu_13::khoan_2::diem_a::0355",
+        "ND-168-2024::dieu_6::khoan_9::diem_b::0130",
+        "ND-168-2024::dieu_20::khoan_2::0469",
+        "ND-168-2024::dieu_23::khoan_3::0558",
+        "ND-168-2024::dieu_20::khoan_10::diem_b::0503",
+        "ND-168-2024::dieu_20::khoan_4::0480",
+        "ND-168-2024::dieu_7::khoan_1::diem_b::0152"
+      ],
+      "response": {
+        "answer": "Theo quy định tại điểm b khoản 9 Điều 6 Nghị định 168/2024/NĐ-CP, người điều khiển xe thực hiện hành vi không chấp hành hiệu lệnh của đèn tín hiệu giao thông (vượt đèn đỏ) bị phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_9::diem_b::0130"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3435,
+        "completion_tokens": 1637,
+        "total_tokens": 5072,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1504
+        }
+      }
+    },
+    {
+      "id": "natural_exact_04",
+      "category": "exact",
+      "question": "Xe máy chở 5 người bị phạt thế nào?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 12616.7,
+      "retrieved_ids": [
+        "TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0325",
+        "ND-168-2024::dieu_16::khoan_5::diem_a::0426",
+        "ND-168-2024::dieu_13::khoan_11::diem_a::0379",
+        "ND-168-2024::dieu_32::khoan_14::diem_i::0710",
+        "ND-168-2024::dieu_6::khoan_15::diem_a::0143",
+        "ND-168-2024::dieu_32::khoan_17::diem_a::0715",
+        "ND-168-2024::dieu_19::khoan_2::0466",
+        "ND-168-2024::dieu_32::khoan_7::diem_n::0671"
+      ],
+      "response": {
+        "answer": "Dựa trên các tài liệu được cung cấp, hiện không có thông tin quy định về mức xử phạt đối với hành vi điều khiển xe máy chở 5 người (chở quá số người quy định).",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4252,
+        "completion_tokens": 1746,
+        "total_tokens": 5998,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1690
+        }
+      }
+    },
+    {
+      "id": "natural_exact_05",
+      "category": "exact",
+      "question": "Xe máy không đội mũ bảo hiểm bị phạt bao nhiêu?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 10128.0,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_7::khoan_2::diem_h::0168",
+        "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+        "ND-168-2024::dieu_12::khoan_5::diem_b::0333",
+        "ND-168-2024::dieu_9::khoan_4::diem_d::0299",
+        "ND-168-2024::dieu_9::khoan_4::diem_dd::0300",
+        "ND-168-2024::dieu_7::khoan_1::diem_g::0157",
+        "ND-168-2024::dieu_23::khoan_3::0558",
+        "ND-168-2024::dieu_18::khoan_2::diem_b::0439"
+      ],
+      "response": {
+        "answer": "Theo quy định, mức phạt đối với các hành vi không đội mũ bảo hiểm liên quan đến xe mô tô, xe gắn máy đều từ 400.000 đồng đến 600.000 đồng, cụ thể cho từng trường hợp như sau:\n\n- Đối với người điều khiển xe: Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với hành vi không đội \"mũ bảo hiểm cho người đi mô tô, xe máy\" hoặc đội mũ không cài quai đúng quy cách khi điều khiển xe tham gia giao thông trên đường bộ.\n- Đối với người điều khiển chở người ngồi sau: Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với hành vi chở người ngồi trên xe không đội \"mũ bảo hiểm cho người đi mô tô, xe máy\" hoặc đội mũ không cài quai đúng quy cách (trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 06 tuổi, áp giải người có hành vi vi phạm pháp luật).\n- Đối với người được chở trên xe: Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với hành vi không đội \"mũ bảo hiểm cho người đi mô tô, xe máy\" hoặc đội mũ không cài quai đúng quy cách khi tham gia giao thông trên đường bộ.",
+        "citations": [
+          "ND-168-2024::dieu_7::khoan_2::diem_h::0168",
+          "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+          "ND-168-2024::dieu_12::khoan_5::diem_b::0333"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3428,
+        "completion_tokens": 1594,
+        "total_tokens": 5022,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1253
+        }
+      }
+    },
+    {
+      "id": "natural_exact_06",
+      "category": "exact",
+      "question": "Ô tô chạy quá 20 km/h bị phạt sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 6092.9,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_20::khoan_4::0480",
+        "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+        "ND-168-2024::dieu_6::khoan_5::diem_dd::0109",
+        "ND-168-2024::dieu_6::khoan_3::diem_a::0079",
+        "ND-168-2024::dieu_20::khoan_5::diem_l::0491",
+        "ND-168-2024::dieu_7::khoan_4::diem_a::0182",
+        "ND-168-2024::dieu_20::khoan_3::diem_k::0479",
+        "ND-168-2024::dieu_6::khoan_7::diem_a::0125"
+      ],
+      "response": {
+        "answer": "Tùy thuộc vào việc tốc độ chạy quá là đúng 20 km/h hay trên 20 km/h, người điều khiển xe ô tô sẽ bị xử phạt theo các khung sau:\n\n- Chạy quá tốc độ quy định từ 10 km/h đến 20 km/h: Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng.\n- Chạy quá tốc độ quy định trên 20 km/h đến 35 km/h: Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.\n\nDo đó, cần xác định rõ xe vi phạm ở mức đúng 20 km/h hay đã vượt trên 20 km/h để xác định mức phạt cụ thể.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_5::diem_dd::0109",
+          "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3308,
+        "completion_tokens": 1454,
+        "total_tokens": 4762,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1214
+        }
+      }
+    },
+    {
+      "id": "natural_exact_07",
+      "category": "exact",
+      "question": "Xe máy chạy quá 20 km/h bị phạt sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 28426.5,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_8::khoan_4::diem_a::0236",
+        "ND-168-2024::dieu_7::khoan_4::diem_a::0182",
+        "ND-168-2024::dieu_8::khoan_6::diem_a::0248",
+        "ND-168-2024::dieu_8::khoan_3::diem_a::0231",
+        "ND-168-2024::dieu_7::khoan_2::diem_b::0162",
+        "ND-168-2024::dieu_7::khoan_8::diem_a::0199",
+        "ND-168-2024::dieu_20::khoan_4::0480",
+        "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+      ],
+      "response": {
+        "answer": "Theo các quy định được cung cấp tại Nghị định 168/2024, hành vi chạy quá tốc độ được chia theo các khung tốc độ vi phạm và điều khoản áp dụng cụ thể như sau:\n\n1. **Trường hợp chạy quá tốc độ quy định từ 10 km/h đến 20 km/h:**\n- Phạt tiền từ **800.000 đồng đến 1.000.000 đồng** (theo Điểm a Khoản 4 Điều 7).\n- Phạt tiền từ **1.000.000 đồng đến 2.000.000 đồng** (theo Điểm a Khoản 4 Điều 8).\n\n2. **Trường hợp chạy quá tốc độ quy định trên 20 km/h:**\n- Phạt tiền từ **6.000.000 đồng đến 8.000.000 đồng** (theo Điểm a Khoản 8 Điều 7; hoặc áp dụng theo Điểm a Khoản 6 Điều 6 đối với tốc độ vượt từ trên 20 km/h đến 35 km/h).\n- Phạt tiền từ **3.000.000 đồng đến 5.000.000 đồng** (theo Điểm a Khoản 6 Điều 8).\n\n*Lưu ý:* Để xác định chính xác mức phạt cụ thể, cần bổ sung dữ kiện chính xác là phương tiện chạy quá tốc độ trong khung \"từ 10 km/h đến 20 km/h\" hay \"trên 20 km/h\", cũng như phân loại cụ thể của phương tiện theo từng điều khoản trong văn bản quy định.",
+        "citations": [
+          "ND-168-2024::dieu_7::khoan_4::diem_a::0182",
+          "ND-168-2024::dieu_7::khoan_8::diem_a::0199",
+          "ND-168-2024::dieu_8::khoan_4::diem_a::0236",
+          "ND-168-2024::dieu_8::khoan_6::diem_a::0248",
+          "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3228,
+        "completion_tokens": 9221,
+        "total_tokens": 12449,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8742
+        }
+      }
+    },
+    {
+      "id": "natural_exact_08",
+      "category": "exact",
+      "question": "Ô tô không có giấy phép lái xe bị phạt gì?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 4788.2,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_18::khoan_8::diem_b::0457",
+        "ND-168-2024::dieu_18::khoan_9::diem_b::0460",
+        "ND-168-2024::dieu_5::khoan_6::0066",
+        "ND-168-2024::dieu_18::khoan_5::diem_a::0448",
+        "ND-168-2024::dieu_18::khoan_7::diem_b::0453",
+        "ND-168-2024::dieu_50::khoan_1::diem_d::1044",
+        "ND-168-2024::dieu_18::khoan_8::diem_c::0458",
+        "ND-168-2024::dieu_20::khoan_5::diem_l::0491"
+      ],
+      "response": {
+        "answer": "Người điều khiển xe ô tô (và các loại xe tương tự xe ô tô, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ) không có giấy phép lái xe bị phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_18::khoan_9::diem_b::0460"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3850,
+        "completion_tokens": 829,
+        "total_tokens": 4679,
+        "completion_tokens_details": {
+          "reasoning_tokens": 713
+        }
+      }
+    },
+    {
+      "id": "natural_exact_09",
+      "category": "exact",
+      "question": "Xe máy đi ngược chiều bị phạt bao nhiêu?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 12688.3,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_7::khoan_7::diem_a::0194",
+        "ND-168-2024::dieu_8::khoan_7::diem_d::0260",
+        "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+        "ND-168-2024::dieu_9::khoan_3::diem_c::0294",
+        "ND-168-2024::dieu_8::khoan_8::diem_a::0261",
+        "ND-168-2024::dieu_7::khoan_1::diem_h::0158",
+        "ND-168-2024::dieu_6::khoan_9::diem_d::0132",
+        "ND-168-2024::dieu_7::khoan_3::diem_d::0174"
+      ],
+      "response": {
+        "answer": "Theo quy định tại Nghị định 168/2024/NĐ-CP (Điều 7), mức xử phạt đối với người điều khiển xe máy (xe mô tô, xe gắn máy) đi ngược chiều được quy định cụ thể theo các trường hợp sau:\n\n1. **Trường hợp thông thường:**\n- Phạt tiền từ **4.000.000 đồng đến 6.000.000 đồng** đối với hành vi đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” (trừ các trường hợp xe ưu tiên đang đi làm nhiệm vụ khẩn cấp theo quy định).\n\n2. **Trường hợp gây tai nạn giao thông:**\n- Phạt tiền từ **10.000.000 đồng đến 14.000.000 đồng** đối với hành vi đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” mà gây tai nạn giao thông.\n\n3. **Hành vi liên quan (đi vào làn ngược chiều):**\n- Phạt tiền từ **600.000 đồng đến 800.000 đồng** đối với hành vi điều khiển xe không đi bên phải theo chiều đi của mình; đi không đúng phần đường, làn đường quy định (làn cùng chiều hoặc làn ngược chiều).",
+        "citations": [
+          "ND-168-2024::dieu_7::khoan_7::diem_a::0194",
+          "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+          "ND-168-2024::dieu_7::khoan_3::diem_d::0174"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3773,
+        "completion_tokens": 4038,
+        "total_tokens": 7811,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3686
+        }
+      }
+    },
+    {
+      "id": "natural_exact_10",
+      "category": "exact",
+      "question": "Xe máy không bật xi nhan bị phạt sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 4231.4,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_7::khoan_3::diem_a::0171",
+        "ND-168-2024::dieu_16::khoan_4::diem_b::0425",
+        "ND-168-2024::dieu_14::khoan_5::diem_b::0402",
+        "ND-168-2024::dieu_9::khoan_1::diem_e::0277",
+        "ND-168-2024::dieu_16::khoan_6::0428",
+        "ND-168-2024::dieu_32::khoan_18::diem_b::0723",
+        "ND-168-2024::dieu_14::khoan_7::0405",
+        "ND-168-2024::dieu_16::khoan_2::diem_dd::0422"
+      ],
+      "response": {
+        "answer": "Theo quy định tại điểm a khoản 3 Điều 7 Nghị định 168/2024/NĐ-CP, người điều khiển xe chuyển hướng không có tín hiệu báo hướng rẽ (không bật xi nhan) hoặc có tín hiệu báo hướng rẽ nhưng không sử dụng liên tục trong quá trình chuyển hướng (trừ trường hợp điều khiển xe đi theo hướng cong của đoạn đường bộ ở nơi đường không giao nhau cùng mức) sẽ bị phạt tiền từ 600.000 đồng đến 800.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_7::khoan_3::diem_a::0171"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4157,
+        "completion_tokens": 896,
+        "total_tokens": 5053,
+        "completion_tokens_details": {
+          "reasoning_tokens": 728
+        }
+      }
+    },
+    {
+      "id": "natural_followup_01",
+      "category": "followup",
+      "question": "Vậy trường hợp xe máy thì sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 16625.2,
+      "retrieved_ids": [
+        "TT-79-2024-BCA::dieu_33::khoan_7::diem_c::0254",
+        "TT-79-2024-BCA::dieu_33::khoan_6::0251",
+        "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0227",
+        "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226",
+        "TT-79-2024-BCA::dieu_31::khoan_1::diem_b::0223",
+        "TT-79-2024-BCA::dieu_31::khoan_1::diem_a::0222",
+        "TT-79-2024-BCA::dieu_31::khoan_1::diem_c::0224",
+        "TT-79-2024-BCA::dieu_10::khoan_3::diem_a::0079"
+      ],
+      "response": {
+        "answer": "Do câu hỏi chưa nêu rõ thủ tục cụ thể mà bạn đang quan tâm đối với xe máy (xe mô tô, xe gắn máy), căn cứ vào các quy định có trong tài liệu, quy định đối với trường hợp xe mô tô, xe gắn máy về kiểm định khí thải như sau:\n\n1. **Đối tượng áp dụng:**\nXe mô tô, xe gắn máy có thời gian tính từ năm sản xuất **trên 05 năm** thì chủ xe phải mang xe đến cơ sở đăng kiểm để kiểm định khí thải.\n\n2. **Giấy tờ chủ xe cần xuất trình:**\nChủ xe xuất trình một trong các loại giấy tờ sau:\n- Bản chính chứng nhận đăng ký xe;\n- Bản sao có chứng thực hoặc bản sao điện tử được chứng thực từ bản chính chứng nhận đăng ký xe;\n- Bản chính giấy hẹn cấp chứng nhận đăng ký xe.\n\n3. **Quy trình tiếp nhận, giải quyết:**\nCơ sở đăng kiểm tiếp nhận hồ sơ, tra cứu thông tin trên phần mềm quản lý kiểm định và đối chiếu chứng nhận đăng ký xe với xe thực tế:\n- Nếu xe thuộc trường hợp bị từ chối: Cơ sở đăng kiểm lập thông báo gửi cho chủ xe.\n- Nếu xe không thuộc trường hợp bị từ chối: Lập phiếu kiểm soát kiểm định.\n\n4. **Phương thức thực hiện kiểm định:**\n- **Nộp trực tiếp:** Cơ sở đăng kiểm thực hiện kiểm định khí thải ngay trong ngày nhận đủ hồ sơ. Trường hợp kết quả không đạt yêu cầu, cơ sở đăng kiểm lập thông báo gửi cho chủ xe; trường hợp đạt yêu cầu thì cấp giấy chứng nhận kiểm định khí thải theo quy định.\n- **Nộp qua hệ thống trực tuyến:** Cơ sở đăng kiểm xác nhận lịch hẹn và thông báo thời gian kiểm định cho chủ xe. Khi chủ xe đưa phương tiện đến, cơ sở đăng kiểm tiến hành quy trình kiểm định tương tự như trường hợp nộp trực tiếp.\n\n*(Lưu ý: Nếu bạn đang muốn hỏi về một nội dung khác đối với xe máy như thủ tục đăng ký, cấp đổi biển số hay đóng lại số khung số máy, vui lòng cung cấp rõ ngữ cảnh cụ thể để được tra cứu chính xác).*",
+        "citations": [
+          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226",
+          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0227"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4232,
+        "completion_tokens": 2734,
+        "total_tokens": 6966,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2220
+        }
+      }
+    },
+    {
+      "id": "natural_followup_02",
+      "category": "followup",
+      "question": "Còn ô tô thì mức nào?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 9279.9,
+      "retrieved_ids": [
+        "TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0325",
+        "LAW-TTATGTDB-2024-P2::dieu_29::khoan_1::diem_b::0039",
+        "ND-168-2024::dieu_25::khoan_2::0570",
+        "ND-168-2024::dieu_17::khoan_5::0435",
+        "TT-79-2024-BCA::dieu_3::khoan_2::0011",
+        "LAW-TTATGTDB-2024-P1::dieu_17::khoan_2::diem_a::0175",
+        "ND-168-2024::dieu_6::khoan_15::diem_a::0143",
+        "ND-168-2024::dieu_23::khoan_6::0561"
+      ],
+      "response": {
+        "answer": "Do câu hỏi chưa nêu rõ hành vi vi phạm hoặc nội dung cụ thể cần xác định mức đối với ô tô (chẳng hạn như mức phạt tiền, mức trừ điểm hay quy định nào), dưới đây là các trường hợp và mức quy định liên quan đến xe ô tô có trong tài liệu:\n\n1. **Về mức trừ điểm giấy phép lái xe:**\n- Người điều khiển phương tiện (khi điều khiển xe ô tô) thực hiện hành vi vi phạm quy định tại khoản 3, khoản 4 Điều 17 Nghị định 168/2024/NĐ-CP thì ngoài việc bị áp dụng hình thức xử phạt còn bị trừ **02 điểm** giấy phép lái xe.\n\n2. **Về các quy định khác đối với xe ô tô:**\n- **Cấp biển số:** Biển số xe có seri “HC” được cấp cho xe ô tô phạm vi hoạt động hạn chế, xe chở người bốn bánh gắn động cơ, xe chở hàng bốn bánh gắn động cơ.\n- **Quy định kéo xe:** Một xe ô tô chỉ được kéo theo một xe ô tô hoặc xe máy chuyên dùng khác khi xe được kéo không tự chạy được (trừ trường hợp quy định tại khoản 3 Điều 53 Luật Trật tự, an toàn giao thông đường bộ 2024). Việc nối giữa hai xe phải chắc chắn, an toàn; nếu hệ thống hãm của xe được kéo không còn hiệu lực thì bắt buộc phải nối bằng thanh nối cứng.\n\nĐể chốt được mức xử phạt tiền hoặc chế tài cụ thể, bạn cần cung cấp thêm dữ kiện về hành vi vi phạm cụ thể của người điều khiển xe ô tô.",
+        "citations": [
+          "ND-168-2024::dieu_17::khoan_5::0435",
+          "TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0325",
+          "LAW-TTATGTDB-2024-P2::dieu_29::khoan_1::diem_b::0039"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3422,
+        "completion_tokens": 2789,
+        "total_tokens": 6211,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2386
+        }
+      }
+    },
+    {
+      "id": "natural_followup_03",
+      "category": "followup",
+      "question": "Nếu chưa biết đơn vị đo thì sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 20330.9,
+      "retrieved_ids": [
+        "LAW-TTATGTDB-2024-P1::dieu_14::khoan_4::0153",
+        "TT-13-2025-BCA-P1::dieu_7::khoan_5::0126",
+        "TT-13-2025-BCA-P1::dieu_11::khoan_1::diem_c::0146",
+        "TT-13-2025-BCA-P1::dieu_1::khoan_7::diem_c::0031",
+        "TT-79-2024-BCA::dieu_33::khoan_7::diem_c::0254",
+        "table::TT-47-2024-BGTVT::p52-53::t1::16",
+        "TT-105-2026-BCA::dieu_7::khoan_2::0034",
+        "ND-168-2024::dieu_17::khoan_11::diem_b::1015"
+      ],
+      "response": {
+        "answer": "Trong các tài liệu được cung cấp, không có thông tin hay quy định cụ thể nào liên quan đến các mức xử phạt hoặc trường hợp áp dụng theo từng đơn vị đo (như đơn vị đo nồng độ cồn, tốc độ,...).\n\nThông thường, khi chưa biết đơn vị đo, cần trình bày tất cả các trường hợp và mức xử lý tương ứng đã có trong quy định của nguồn dữ liệu, đồng thời nêu rõ dữ kiện đơn vị đo còn thiếu để chốt mức áp dụng chính xác. Tuy nhiên, do toàn bộ tài liệu được cung cấp hiện tại không chứa dữ liệu về các mức vi phạm hay quy định gắn với đơn vị đo, nên không có căn cứ để đưa ra các trường hợp và mức phạt cụ thể.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4615,
+        "completion_tokens": 6377,
+        "total_tokens": 10992,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6192
+        }
+      }
+    },
+    {
+      "id": "natural_followup_04",
+      "category": "followup",
+      "question": "Cho tôi ví dụ dễ hiểu hơn.",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 61775.2,
+      "retrieved_ids": [
+        "LAW-TTATGTDB-2024-P2::dieu_34::khoan_1::diem_dd::0086",
+        "TT-47-2024-BGTVT::dieu_7::khoan_2::diem_b::0046",
+        "TT-47-2024-BGTVT::dieu_8::khoan_2::diem_b::0051",
+        "TT-47-2024-BGTVT::dieu_21::khoan_2::diem_b::0174",
+        "TT-47-2024-BGTVT::dieu_22::khoan_2::diem_b::0186",
+        "TT-47-2024-BGTVT::dieu_5::khoan_2::diem_b::0033",
+        "LAW-DUONGBO-2024::dieu_84::khoan_4::0748",
+        "ND-241-2026::dieu_6::khoan_1::0061"
+      ],
+      "response": {
+        "answer": "Hiện tại câu hỏi chưa nêu rõ bạn cần ví dụ minh họa cho quy định cụ thể nào trong các văn bản được cung cấp. Dưới đây là các ví dụ minh họa cụ thể, dễ hiểu cho từng trường hợp quy định có trong nguồn:\n\n1. Quy định về xe chở hàng bốn bánh có gắn động cơ:\n- Tiêu chuẩn quy định: Xe có từ 4 bánh trở lên, chạy bằng động cơ, động cơ và thùng hàng lắp trên cùng khung xe; có tối đa 2 hàng ghế và chở tối đa 05 người (không kể tài xế); vận tốc thiết kế tối đa không quá 60 km/h; khối lượng bản thân không quá 550 kg; nếu chạy bằng điện thì công suất động cơ không quá 15 kW.\n- Ví dụ minh họa: Một chiếc xe điện 4 bánh chở hàng trong khu du lịch hoặc chở hàng nhỏ có khối lượng bản thân 500 kg (dưới 550 kg), vận tốc tối đa 40 km/h (dưới 60 km/h), công suất động cơ điện 10 kW (dưới 15 kW), có 1 hàng ghế cho 2 người và thùng hàng liền khung thì được xếp vào nhóm xe này.\n\n2. Quy định về giấy tờ kiểm định phải xuất trình:\n- Tiêu chuẩn quy định: Phải xuất trình Giấy chứng nhận kiểm định còn hiệu lực đối với: thiết bị nâng hàng có sức nâng thiết kế từ 1.000 kg trở lên; thiết bị nâng người có chiều cao nâng lớn nhất trên 2,0 m; xi téc chở khí hóa lỏng, khí thiên nhiên nén hoặc chất lỏng có áp suất làm việc trên 0,7 bar.\n- Ví dụ minh họa: Một xe chuyên dùng có gắn cần cẩu hàng sức nâng 1.500 kg (thuộc diện từ 1.000 kg trở lên) hoặc xe gắn thang nâng người làm việc ở độ cao 3,0 m (thuộc diện trên 2,0 m) bắt buộc phải xuất trình giấy chứng nhận kết quả kiểm định còn hiệu lực.\n\n3. Quy định về hành lang an toàn cầu đường bộ ngoài đô thị:\n- Tiêu chuẩn quy định (tính từ mép ngoài cùng phần đất bảo vệ, bảo trì cầu trở ra mỗi bên):\n  + Cầu dài trên 300 m: hành lang an toàn là 150 m.\n  + Cầu dài từ 60 m đến 300 m: hành lang an toàn là 100 m.\n  + Cầu dài từ 20 m đến dưới 60 m: hành lang an toàn là 50 m.\n  + Cầu dài dưới 20 m: hành lang an toàn là 20 m.\n- Ví dụ minh họa: Một cây cầu vượt ngoài đô thị có chiều dài 120 m (nằm trong khoảng từ 60 m đến 300 m) thì hành lang an toàn bảo vệ cầu mỗi bên sẽ là 100 m.\n\n4. Quy định an toàn khi phương tiện đi qua đoạn giao chéo với đường dây dẫn điện trên không:\n- Tiêu chuẩn quy định: Tại đoạn giao chéo với đường sắt, chiều cao dây điện tại điểm thấp nhất bằng 4,5 m cộng khoảng cách an toàn phóng điện. Nếu điểm cao nhất của xe vượt quá 4,5 m, chủ xe phải liên hệ đơn vị quản lý lưới điện.\n- Ví dụ minh họa: Một xe tải chở kiện hàng cồng kềnh có điểm cao nhất đạt 4,8 m đi qua đoạn giao chéo có đường dây điện trên không (cao hơn mức 4,5 m) thì chủ xe bắt buộc phải liên hệ trước với đơn vị quản lý lưới điện cao áp để phối hợp các biện pháp an toàn.\n\nDữ kiện còn thiếu: Bạn chưa chỉ rõ nội dung hoặc trường hợp cụ thể bạn đang muốn tìm hiểu (ví dụ: loại xe cụ thể, thiết bị nâng/xi téc, hay hành lang an toàn của công trình nào) để đưa ra ví dụ và giải đáp trực tiếp theo đúng trường hợp của bạn.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_34::khoan_1::diem_dd::0086",
+          "TT-47-2024-BGTVT::dieu_5::khoan_2::diem_b::0033",
+          "TT-47-2024-BGTVT::dieu_7::khoan_2::diem_b::0046",
+          "TT-47-2024-BGTVT::dieu_8::khoan_2::diem_b::0051",
+          "TT-47-2024-BGTVT::dieu_21::khoan_2::diem_b::0174",
+          "TT-47-2024-BGTVT::dieu_22::khoan_2::diem_b::0186",
+          "LAW-DUONGBO-2024::dieu_84::khoan_4::0748",
+          "ND-241-2026::dieu_6::khoan_1::0061"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4306,
+        "completion_tokens": 18939,
+        "total_tokens": 23245,
+        "completion_tokens_details": {
+          "reasoning_tokens": 17864
+        }
+      }
+    },
+    {
+      "id": "natural_followup_05",
+      "category": "followup",
+      "question": "Tóm tắt ngắn gọn giúp tôi.",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 15243.8,
+      "retrieved_ids": [
+        "TT-79-2024-BCA::dieu_15::0110",
+        "LAW-TTATGTDB-2024-P2::dieu_30::khoan_2::diem_dd::0051",
+        "LAW-TTATGTDB-2024-P1::dieu_9::khoan_26::0092",
+        "TT-79-2024-BCA::dieu_15::khoan_2::0112",
+        "TT-79-2024-BCA::dieu_15::khoan_1::0111",
+        "TT-13-2025-BCA-P1::dieu_3::khoan_5::diem_a::0104",
+        "LAW-TTATGTDB-2024-P1::dieu_9::khoan_5::0071",
+        "TT-79-2024-BCA::dieu_2::khoan_1::0006"
+      ],
+      "response": {
+        "answer": "Dưới đây là tóm tắt ngắn gọn các nội dung chính từ các quy định được cung cấp:\n\n1. **Đăng ký sang tên xe khi thay đổi chủ xe**:\n- Khi chuyển quyền sở hữu, chủ xe phải làm thủ tục thu hồi tại cơ quan đăng ký xe nơi có trụ sở hoặc nơi cư trú.\n- Bên nhận chuyển quyền sở hữu làm thủ tục đăng ký sang tên xe tại cơ quan đăng ký xe. Cán bộ đăng ký xe là sĩ quan, hạ sĩ quan Công an nhân dân thực hiện nhiệm vụ này.\n\n2. **Các hành vi bị nghiêm cấm**:\n- Đua xe, tổ chức, xúi giục, giúp sức, cổ vũ đua xe trái phép; điều khiển phương tiện lạng lách, đánh võng, rú ga liên tục.\n- Bỏ trốn sau khi gây tai nạn để trốn trách nhiệm; có điều kiện mà cố ý không cứu giúp người bị tai nạn; xâm phạm tính mạng, sức khỏe, tài sản của người liên quan hoặc cản trở việc xử lý tai nạn giao thông.\n\n3. **Trách nhiệm hỗ trợ người tham gia giao thông**:\n- Mọi người có trách nhiệm giúp đỡ trẻ em dưới 07 tuổi, phụ nữ mang thai, người già yếu, người khuyết tật, người mất năng lực hành vi dân sự khi đi qua đường.\n\n4. **Sửa đổi văn bản quy phạm**:\n- Bỏ một số cụm từ chỉ chức danh (như “Trưởng phòng cảnh sát đường thủy”, Trưởng Công an cấp huyện...) tại khoản 5 Điều 6 theo quy định tại Thông tư 13/2025/TT-BCA.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_15::0110",
+          "TT-79-2024-BCA::dieu_15::khoan_1::0111",
+          "TT-79-2024-BCA::dieu_15::khoan_2::0112",
+          "TT-79-2024-BCA::dieu_2::khoan_1::0006",
+          "LAW-TTATGTDB-2024-P1::dieu_9::khoan_5::0071",
+          "LAW-TTATGTDB-2024-P1::dieu_9::khoan_26::0092",
+          "LAW-TTATGTDB-2024-P2::dieu_30::khoan_2::diem_dd::0051",
+          "TT-13-2025-BCA-P1::dieu_3::khoan_5::diem_a::0104"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3148,
+        "completion_tokens": 2104,
+        "total_tokens": 5252,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1534
+        }
+      }
+    },
+    {
+      "id": "natural_followup_06",
+      "category": "followup",
+      "question": "Mức thấp nhất là bao nhiêu?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 12270.9,
+      "retrieved_ids": [
+        "LAW-DUONGBO-2024::dieu_17::khoan_2::diem_a::0145",
+        "LAW-DUONGBO-2024::dieu_84::khoan_4::0748",
+        "LAW-DUONGBO-2024::dieu_17::khoan_4::0149",
+        "LAW-DUONGBO-2024::dieu_17::khoan_5::diem_c::0152",
+        "LAW-DUONGBO-2024::dieu_17::khoan_5::diem_a::0150",
+        "LAW-TTATGTDB-2024-P2::dieu_37::khoan_4::0132",
+        "ND-168-2024::dieu_50::khoan_1::diem_b::1042",
+        "LAW-DUONGBO-2024::dieu_28::khoan_5::diem_d::0303"
+      ],
+      "response": {
+        "answer": "Do câu hỏi chưa cung cấp rõ đối tượng hay quy định cụ thể cần xác định mức thấp nhất (như khoảng cách an toàn đường dây thông tin, đường dây điện, phạm vi bảo vệ cầu hay mức giá đấu giá), dưới đây là các trường hợp quy định mức thấp nhất/tối thiểu có trong dữ liệu pháp luật được cung cấp:\n\n1. **Đường dây thông tin, viễn thông phía trên đường bộ:**\n- Giới hạn theo phương thẳng đứng không nhỏ hơn 5,5 mét, tính từ điểm thấp nhất của đường dây tới điểm cao nhất trên mặt đường.\n\n2. **Đường dây dẫn điện, dây tải điện:**\n- **Đoạn giao chéo với đường sắt:** Chiều cao tối thiểu tại điểm thấp nhất khi dây dẫn ở trạng thái võng cực đại bằng 4,5 mét cộng với khoảng cách an toàn phóng điện theo cấp điện áp.\n- **Đi phía trên đường bộ:** Khoảng cách thẳng đứng từ điểm cao nhất của mặt đường bộ tới điểm thấp nhất của đường dây không nhỏ hơn chiều cao tĩnh không của đường bộ cộng với khoảng cách an toàn phóng điện theo quy định.\n- **Đi phía trên cột đèn chiếu sáng đường bộ:** Khoảng cách thẳng đứng từ điểm cao nhất của cột đèn tới điểm thấp nhất của đường dây không nhỏ hơn 02 mét cộng với khoảng cách an toàn phóng điện theo quy định.\n\n3. **Phạm vi bảo vệ trên không của cầu đường bộ:**\n- Tính từ điểm cao nhất của kết cấu trên các mặt cắt ngang cầu trở lên theo phương thẳng đứng là 02 mét nhưng không thấp hơn chiều cao tĩnh không theo quy định.\n\n4. **Đấu giá biển số xe:**\n- Người tham gia đấu giá trả giá ít nhất bằng giá khởi điểm của một biển số xe đưa ra đấu giá trong các trường hợp luật định được xác định là người trúng đấu giá.\n\nĐể có câu trả lời chính xác và chốt mức cụ thể, bạn vui lòng cung cấp thêm dữ kiện về đối tượng hoặc lĩnh vực đang cần tra cứu.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_17::khoan_4::0149",
+          "LAW-DUONGBO-2024::dieu_84::khoan_4::0748",
+          "LAW-DUONGBO-2024::dieu_17::khoan_5::diem_a::0150",
+          "LAW-DUONGBO-2024::dieu_17::khoan_5::diem_c::0152",
+          "LAW-DUONGBO-2024::dieu_17::khoan_2::diem_a::0145",
+          "LAW-TTATGTDB-2024-P2::dieu_37::khoan_4::0132"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3679,
+        "completion_tokens": 2560,
+        "total_tokens": 6239,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1975
+        }
+      }
+    },
+    {
+      "id": "natural_followup_07",
+      "category": "followup",
+      "question": "Mức cao nhất là bao nhiêu?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 11371.3,
+      "retrieved_ids": [
+        "LAW-DUONGBO-2024::dieu_44::khoan_1::0451",
+        "LAW-TTATGTDB-2024-P2::dieu_37::khoan_4::0132",
+        "ND-168-2024::dieu_50::khoan_1::diem_b::1042",
+        "LAW-DUONGBO-2024::dieu_17::khoan_2::diem_a::0145",
+        "ND-165-2024::dieu_13::khoan_3::0108",
+        "TT-79-2024-BCA::dieu_37::khoan_4::diem_b::0319",
+        "ND-165-2024::dieu_35::khoan_1::diem_a::0383",
+        "LAW-DUONGBO-2024::dieu_17::khoan_7::0154"
+      ],
+      "response": {
+        "answer": "Câu hỏi của bạn chưa nêu rõ \"mức cao nhất\" áp dụng cho nội dung hay hành vi vi phạm nào (ví dụ: mức xử phạt vi phạm hành chính, loại phương tiện vi phạm, mức trừ điểm giấy phép lái xe hay giới hạn kỹ thuật công trình). Dựa trên tài liệu được cung cấp, hiện có các quy định liên quan đến mức độ và điểm cao nhất như sau:\n\n1. Về trừ điểm giấy phép lái xe: Trường hợp cá nhân thực hiện nhiều hành vi vi phạm hành chính hoặc vi phạm nhiều lần mà bị xử phạt trong cùng một lần, nếu có từ 02 hành vi vi phạm trở lên bị trừ điểm giấy phép lái xe thì chỉ áp dụng trừ điểm đối với hành vi vi phạm bị trừ nhiều điểm nhất (nguồn tài liệu không nêu rõ con số điểm cụ thể tối đa là bao nhiêu).\n\n2. Về khoảng cách/phạm vi an toàn tính từ điểm cao nhất của công trình:\n- Đối với cầu đường bộ: Phạm vi bảo vệ trên không tính từ điểm cao nhất của kết cấu trên các mặt cắt ngang cầu trở lên theo phương thẳng đứng là 02 mét (nhưng không thấp hơn chiều cao tĩnh không theo quy định).\n- Đối với trạm thu phí và các hạng mục công trình đường bộ khác: Giới hạn khoảng cách an toàn trên không tính từ điểm cao nhất của công trình trở lên theo phương thẳng đứng là 02 mét.\n- Đối với biển quảng cáo trong hành lang an toàn đường bộ: Khoảng cách tối thiểu theo chiều ngang từ mép ngoài mặt đường đến điểm gần nhất của biển bằng 1,1 lần chiều cao của biển (chiều cao tính từ chân cột đến điểm cao nhất của biển).\n\nĐể xác định chính xác con số cụ thể, bạn vui lòng cung cấp thêm dữ kiện về đối tượng hoặc hành vi bạn đang muốn tra cứu.",
+        "citations": [
+          "ND-168-2024::dieu_50::khoan_1::diem_b::1042",
+          "LAW-DUONGBO-2024::dieu_17::khoan_2::diem_a::0145",
+          "LAW-DUONGBO-2024::dieu_17::khoan_7::0154",
+          "ND-165-2024::dieu_13::khoan_3::0108"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3430,
+        "completion_tokens": 3529,
+        "total_tokens": 6959,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3090
+        }
+      }
+    },
+    {
+      "id": "natural_followup_08",
+      "category": "followup",
+      "question": "Có bị tước bằng không?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 8005.5,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_5::khoan_6::0066",
+        "ND-168-2024::dieu_5::khoan_5::0065",
+        "ND-168-2024::dieu_5::khoan_4::0064",
+        "ND-168-2024::dieu_5::khoan_2::0060",
+        "ND-168-2024::dieu_5::khoan_1::diem_d::0056",
+        "ND-168-2024::dieu_5::khoan_1::diem_e::0058",
+        "ND-168-2024::dieu_5::khoan_1::diem_c::0055",
+        "ND-168-2024::dieu_5::khoan_1::diem_a::0053"
+      ],
+      "response": {
+        "answer": "Việc có bị tước giấy phép lái xe (bằng lái) hay không phụ thuộc vào hành vi vi phạm cụ thể có quy định áp dụng hình thức xử phạt này hay không. Do bạn chưa cung cấp rõ hành vi vi phạm và loại phương tiện điều khiển (xe mô tô, xe ô tô,...), dưới đây là một số nguyên tắc áp dụng việc tước giấy phép lái xe theo quy định được cung cấp:\n\n1. **Trường hợp vi phạm nhiều lỗi cùng lúc:** Nếu một cá nhân thực hiện nhiều hành vi vi phạm bị xử phạt trong cùng một lần, trong đó có hành vi bị tước quyền sử dụng giấy phép lái xe và hành vi bị trừ điểm giấy phép lái xe, thì chỉ áp dụng hình thức tước quyền sử dụng giấy phép lái xe.\n2. **Trường hợp sử dụng giấy phép lái xe tích hợp (cả xe máy và ô tô):** \n- Khi điều khiển xe mô tô (hoặc xe tương tự xe mô tô) vi phạm lỗi có quy định tước bằng, thì chỉ bị tước quyền sử dụng đối với giấy phép lái xe không thời hạn (xe mô tô).\n- Khi điều khiển xe ô tô (hoặc xe tương tự ô tô, xe chở người/chở hàng bốn bánh có gắn động cơ) vi phạm lỗi có quy định tước bằng, thì chỉ bị tước quyền sử dụng đối với giấy phép lái xe có thời hạn (xe ô tô).\n- Trong thời gian bị tước, người vi phạm vẫn được làm thủ tục cấp, đổi đối với loại giấy phép lái xe không bị tước.\n3. **Thời hạn còn lại của giấy phép ít hơn thời gian bị tước:** Người có thẩm quyền vẫn ra quyết định tước quyền sử dụng giấy phép theo quy định đối với hành vi vi phạm. Trong thời gian bị tước, cá nhân không được cấp mới, đổi, cấp lại giấy phép (trừ phần giấy phép không bị tước trong GPLX tích hợp).\n4. **Tiếp tục điều khiển phương tiện khi đang bị tước bằng:** Nếu vẫn tiến hành các hoạt động ghi trong giấy phép lái xe trong thời gian bị tước thì sẽ bị xử phạt như hành vi không có giấy phép lái xe.\n\n*Lưu ý:* Để xác định chính xác bạn có bị tước bằng hay không và thời hạn tước bao lâu, bạn cần bổ sung thông tin về hành vi vi phạm cụ thể và loại phương tiện điều khiển.",
+        "citations": [
+          "ND-168-2024::dieu_5::khoan_2::0060",
+          "ND-168-2024::dieu_5::khoan_4::0064",
+          "ND-168-2024::dieu_5::khoan_5::0065",
+          "ND-168-2024::dieu_5::khoan_6::0066"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3309,
+        "completion_tokens": 1953,
+        "total_tokens": 5262,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1385
+        }
+      }
+    },
+    {
+      "id": "natural_followup_09",
+      "category": "followup",
+      "question": "Có bị trừ điểm giấy phép không?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 17729.9,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_18::khoan_5::diem_a::0448",
+        "ND-168-2024::dieu_18::khoan_7::diem_b::0453",
+        "ND-168-2024::dieu_18::khoan_9::diem_b::0460",
+        "ND-168-2024::dieu_51::khoan_2::diem_a::1052",
+        "ND-168-2024::dieu_18::khoan_11::0462",
+        "ND-168-2024::dieu_51::khoan_2::diem_b::1053",
+        "ND-168-2024::dieu_51::khoan_2::diem_c::1054",
+        "ND-168-2024::dieu_50::khoan_1::diem_d::1044"
+      ],
+      "response": {
+        "answer": "Do câu hỏi chưa nêu cụ thể hành vi vi phạm và loại phương tiện điều khiển (dữ kiện còn thiếu để xác định việc có bị trừ điểm hay không và trừ bao nhiêu điểm), theo các quy định hiện có trong nguồn, việc xử lý và trừ điểm giấy phép lái xe được quy định như sau:\n\n1. **Đối với các hành vi vi phạm về giấy phép lái xe (Điều 18):**\n- Người điều khiển xe mô tô hoặc xe ô tô không có giấy phép lái xe, sử dụng giấy phép lái xe đã bị trừ hết điểm, giấy phép không do cơ quan có thẩm quyền cấp, bị tẩy xóa, không còn hiệu lực hoặc không phù hợp loại xe sẽ bị phạt tiền và bị thu hồi giấy phép lái xe không hợp lệ/không do cơ quan có thẩm quyền cấp. Các điều khoản này không quy định hình thức phạt trừ điểm giấy phép lái xe.\n\n2. **Nguyên tắc trừ điểm (Điều 50):**\n- Việc trừ điểm chỉ áp dụng khi người điều khiển phương tiện thực hiện hành vi vi phạm hành chính có quy định bị trừ điểm giấy phép lái xe.\n- Đối với giấy phép lái xe tích hợp giữa không thời hạn (xe mô tô) và có thời hạn (xe ô tô): Sẽ thực hiện trừ điểm vào giấy phép lái xe không thời hạn nếu vi phạm khi điều khiển xe mô tô; hoặc trừ điểm vào giấy phép lái xe có thời hạn nếu vi phạm khi điều khiển xe ô tô/xe chở người, chở hàng bốn bánh có gắn động cơ.\n\n3. **Phục hồi điểm (Điều 51):**\n- Trường hợp giấy phép lái xe chưa bị trừ hết điểm và không bị trừ điểm trong thời hạn 12 tháng kể từ ngày bị trừ điểm gần nhất thì dữ liệu điểm sẽ được tự động phục hồi đủ 12 điểm.",
+        "citations": [
+          "ND-168-2024::dieu_18::khoan_5::diem_a::0448",
+          "ND-168-2024::dieu_18::khoan_7::diem_b::0453",
+          "ND-168-2024::dieu_18::khoan_9::diem_b::0460",
+          "ND-168-2024::dieu_18::khoan_11::0462",
+          "ND-168-2024::dieu_50::khoan_1::diem_d::1044",
+          "ND-168-2024::dieu_51::khoan_2::diem_a::1052"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3738,
+        "completion_tokens": 2637,
+        "total_tokens": 6375,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2139
+        }
+      }
+    },
+    {
+      "id": "natural_followup_10",
+      "category": "followup",
+      "question": "Quy định này áp dụng từ khi nào?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 12437.3,
+      "retrieved_ids": [
+        "TT-47-2024-BGTVT::dieu_2::khoan_1::diem_c::0009",
+        "TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0325",
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_2::diem_dd::0023",
+        "TT-79-2024-BCA::dieu_3::khoan_2::0011",
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_2::diem_c::0021",
+        "ND-165-2024::dieu_2::0011",
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_2::diem_b::0020",
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_2::diem_d::0022"
+      ],
+      "response": {
+        "answer": "Các tài liệu được cung cấp không có thông tin về ngày có hiệu lực hoặc thời điểm bắt đầu áp dụng của các văn bản/quy định (bao gồm Thông tư số 47/2024/TT-BGTVT, Thông tư số 79/2024/TT-BCA, Nghị định số 165/2024/NĐ-CP và Luật Trật tự, an toàn giao thông đường bộ 2024). Ngoài ra, câu hỏi cũng chưa nêu rõ bạn đang quan tâm đến quy định cụ thể thuộc văn bản nào.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3374,
+        "completion_tokens": 2129,
+        "total_tokens": 5503,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1975
+        }
+      }
+    },
+    {
+      "id": "natural_general_01",
+      "category": "general",
+      "question": "Lái xe khi say rượu phạt như nào?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 84858.7,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_21::khoan_13::diem_a::0538",
+        "ND-168-2024::dieu_20::khoan_10::diem_c::0504",
+        "ND-168-2024::dieu_13::khoan_13::diem_c::0386",
+        "ND-168-2024::dieu_13::khoan_13::diem_b::0385",
+        "ND-168-2024::dieu_13::khoan_13::diem_a::0384",
+        "ND-168-2024::dieu_20::khoan_10::diem_d::0505",
+        "ND-168-2024::dieu_20::khoan_10::diem_b::0503",
+        "ND-168-2024::dieu_14::khoan_8::diem_b::0407"
+      ],
+      "response": {
+        "answer": "Hiện tại, trong các tài liệu và bằng chứng được cung cấp không có thông tin quy định về mức xử phạt đối với hành vi lái xe khi say rượu (vi phạm nồng độ cồn).",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3259,
+        "completion_tokens": 4476,
+        "total_tokens": 7735,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4405
+        }
+      }
+    },
+    {
+      "id": "natural_general_02",
+      "category": "general",
+      "question": "Uống bia rồi lái xe bị phạt sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 7184.2,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_12::khoan_7::0338",
+        "ND-168-2024::dieu_14::khoan_6::diem_b::0404",
+        "ND-168-2024::dieu_14::khoan_5::diem_b::0402",
+        "ND-168-2024::dieu_20::khoan_10::diem_c::0504",
+        "ND-168-2024::dieu_30::khoan_1::0640",
+        "ND-168-2024::dieu_20::khoan_5::diem_l::0491",
+        "ND-168-2024::dieu_20::khoan_10::diem_d::0505",
+        "ND-168-2024::dieu_29::khoan_1::0635"
+      ],
+      "response": {
+        "answer": "Hiện tại, các tài liệu được cung cấp không có thông tin hay quy định xử phạt đối với hành vi uống rượu, bia khi điều khiển phương tiện giao thông (vi phạm về nồng độ cồn).",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3598,
+        "completion_tokens": 1537,
+        "total_tokens": 5135,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1472
+        }
+      }
+    },
+    {
+      "id": "natural_general_03",
+      "category": "general",
+      "question": "Vượt đèn đỏ bị phạt bao nhiêu?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 8366.1,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_5::diem_a::0105",
+        "ND-168-2024::dieu_13::khoan_2::diem_a::0355",
+        "ND-168-2024::dieu_6::khoan_9::diem_b::0130",
+        "ND-168-2024::dieu_7::khoan_1::diem_b::0152",
+        "ND-168-2024::dieu_36::khoan_2::diem_d::0783",
+        "ND-168-2024::dieu_7::khoan_7::diem_c::0196",
+        "ND-168-2024::dieu_32::khoan_18::diem_dd::0726",
+        "ND-168-2024::dieu_32::khoan_21::diem_d::0742"
+      ],
+      "response": {
+        "answer": "Hành vi vượt đèn đỏ (không chấp hành hiệu lệnh của đèn tín hiệu giao thông) được áp dụng các mức phạt tiền tùy thuộc vào đối tượng/loại phương tiện điều khiển theo quy định (cần xác định rõ loại phương tiện để chốt mức phạt cụ thể):\n\n- Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng theo quy định tại Điều 6.\n- Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng theo quy định tại Điều 7.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_9::diem_b::0130",
+          "ND-168-2024::dieu_7::khoan_7::diem_c::0196"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3529,
+        "completion_tokens": 1802,
+        "total_tokens": 5331,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1595
+        }
+      }
+    },
+    {
+      "id": "natural_general_04",
+      "category": "general",
+      "question": "Chở 5 người có bị phạt không?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 8064.1,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_20::khoan_5::diem_l::0491",
+        "ND-168-2024::dieu_5::khoan_6::0066",
+        "ND-168-2024::dieu_27::khoan_3::diem_b::0624",
+        "ND-168-2024::dieu_6::khoan_4::diem_h::0101",
+        "ND-168-2024::dieu_6::khoan_5::diem_e::0110",
+        "ND-168-2024::dieu_6::khoan_8::0128",
+        "ND-168-2024::dieu_6::khoan_15::diem_a::0143",
+        "ND-168-2024::dieu_32::khoan_7::diem_n::0671"
+      ],
+      "response": {
+        "answer": "Dựa trên các tài liệu được cung cấp, hiện không có thông tin hay quy định cụ thể về việc xử phạt đối với hành vi chở 5 người (như quy định về giới hạn số người được phép chở hoặc chở quá số người quy định trên từng loại phương tiện như xe máy hay xe ô tô).",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3688,
+        "completion_tokens": 1347,
+        "total_tokens": 5035,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1252
+        }
+      }
+    },
+    {
+      "id": "natural_general_05",
+      "category": "general",
+      "question": "Không đội mũ bảo hiểm bị phạt thế nào?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 9554.3,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_7::khoan_2::diem_h::0168",
+        "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+        "ND-168-2024::dieu_12::khoan_5::diem_b::0333",
+        "ND-168-2024::dieu_9::khoan_4::diem_d::0299",
+        "ND-168-2024::dieu_9::khoan_4::diem_dd::0300",
+        "ND-168-2024::dieu_23::khoan_3::0558",
+        "ND-168-2024::dieu_23::khoan_1::0556",
+        "ND-168-2024::dieu_23::khoan_5::0560"
+      ],
+      "response": {
+        "answer": "Theo quy định tại Nghị định 168/2024/NĐ-CP, hành vi không đội mũ bảo hiểm hoặc cài quai không đúng quy cách bị xử phạt tiền từ 400.000 đồng đến 600.000 đồng tùy theo vai trò và loại phương tiện cụ thể như sau:\n\n1. Người điều khiển xe mô tô, xe gắn máy:\n- Không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội mũ không cài quai đúng quy cách khi điều khiển xe tham gia giao thông trên đường bộ.\n- Chở người ngồi trên xe không đội mũ bảo hiểm hoặc đội mũ không cài quai đúng quy cách (trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 06 tuổi, áp giải người có hành vi vi phạm pháp luật).\n\n2. Người điều khiển xe đạp máy:\n- Người điều khiển xe đạp máy không đội mũ bảo hiểm hoặc đội mũ không cài quai đúng quy cách khi tham gia giao thông trên đường bộ.\n- Chở người ngồi trên xe đạp máy không đội mũ bảo hiểm hoặc đội mũ không cài quai đúng quy cách (trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 06 tuổi, áp giải người có hành vi vi phạm pháp luật).\n\n3. Người được chở trên xe:\n- Người được chở trên xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô, xe gắn máy không đội mũ bảo hiểm hoặc đội mũ không cài quai đúng quy cách khi tham gia giao thông trên đường bộ.\n\n(Lưu ý: Do câu hỏi chưa xác định rõ bạn là người trực tiếp điều khiển phương tiện hay là người ngồi sau, và thuộc loại phương tiện nào, nên mức phạt chung cho tất cả các trường hợp trên đều áp dụng mức 400.000 đồng đến 600.000 đồng).",
+        "citations": [
+          "ND-168-2024::dieu_7::khoan_2::diem_h::0168",
+          "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+          "ND-168-2024::dieu_9::khoan_4::diem_d::0299",
+          "ND-168-2024::dieu_9::khoan_4::diem_dd::0300",
+          "ND-168-2024::dieu_12::khoan_5::diem_b::0333"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3396,
+        "completion_tokens": 2214,
+        "total_tokens": 5610,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1739
+        }
+      }
+    },
+    {
+      "id": "natural_general_06",
+      "category": "general",
+      "question": "Đi xe không bằng lái thì sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 10859.8,
+      "retrieved_ids": [
+        "LAW-TTATGTDB-2024-P2::dieu_33::khoan_3::diem_d::0071",
+        "LAW-TTATGTDB-2024-P2::dieu_30::khoan_1::diem_b::0045",
+        "LAW-TTATGTDB-2024-P1::dieu_11::khoan_4::diem_b::0111",
+        "ND-168-2024::dieu_10::khoan_1::diem_a::0303",
+        "LAW-TTATGTDB-2024-P1::dieu_14::khoan_1::0150",
+        "LAW-DUONGBO-2024::dieu_62::khoan_2::diem_b::0614",
+        "LAW-DUONGBO-2024::dieu_58::khoan_2::diem_g::0577",
+        "TT-13-2025-BCA-P1::dieu_11::khoan_4::0149"
+      ],
+      "response": {
+        "answer": "Căn cứ theo các quy định được cung cấp, việc không có giấy phép lái xe (bằng lái) có các quy định liên quan sau đây:\n\n1. **Đối với hoạt động vận tải đường bộ:**\n- Đơn vị kinh doanh vận tải hành khách bằng xe ô tô không được phép sử dụng người không có giấy phép lái xe (hoặc có giấy phép lái xe không phù hợp với loại xe, người bị trừ hết điểm, đang bị tước hoặc bị thu hồi giấy phép lái xe) để điều khiển phương tiện vận chuyển hành khách.\n- Đơn vị kinh doanh vận tải hàng hóa bằng xe ô tô cũng có nghĩa vụ không được sử dụng người không có giấy phép lái xe (hoặc giấy phép lái xe không phù hợp, bị trừ hết điểm, đang bị tước hoặc bị thu hồi giấy phép lái xe) để điều khiển phương tiện vận tải hàng hóa.\n\n2. **Về mức xử phạt vi phạm hành chính đối với cá nhân trực tiếp lái xe:**\nNguồn tài liệu được cung cấp hiện chưa có quy định chi tiết về mức xử phạt vi phạm hành chính đối với người trực tiếp điều khiển phương tiện không có bằng lái (cần bổ sung dữ kiện về loại phương tiện điều khiển như ô tô, xe mô tô, xe gắn máy... cùng các điều khoản xử phạt tương ứng để xác định mức phạt tiền và hình thức xử lý cụ thể).",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_58::khoan_2::diem_g::0577",
+          "LAW-DUONGBO-2024::dieu_62::khoan_2::diem_b::0614"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3697,
+        "completion_tokens": 2426,
+        "total_tokens": 6123,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2050
+        }
+      }
+    },
+    {
+      "id": "natural_general_07",
+      "category": "general",
+      "question": "Chạy quá tốc độ bị phạt thế nào?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 10675.8,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_3::diem_p::0093",
+        "ND-168-2024::dieu_6::khoan_12::0140",
+        "ND-168-2024::dieu_8::khoan_6::diem_a::0248",
+        "ND-168-2024::dieu_8::khoan_4::diem_a::0236",
+        "ND-168-2024::dieu_8::khoan_3::diem_a::0231",
+        "ND-168-2024::dieu_35::khoan_1::0772",
+        "ND-168-2024::dieu_8::khoan_3::diem_dd::0235",
+        "ND-168-2024::dieu_7::khoan_10::diem_a::0211"
+      ],
+      "response": {
+        "answer": "Do câu hỏi chưa nêu rõ mức chạy quá tốc độ cụ thể (vượt bao nhiêu km/h), loại phương tiện cũng như tính chất vi phạm (có gây tai nạn hoặc đuổi nhau không), mức phạt tiền đối với hành vi chạy quá tốc độ quy định được áp dụng theo các trường hợp sau:\n\n1. Theo mức tốc độ vượt quy định:\n- Chạy quá tốc độ quy định từ 05 km/h đến dưới 10 km/h: Phạt tiền từ 800.000 đồng đến 1.000.000 đồng.\n- Chạy quá tốc độ quy định từ 10 km/h đến 20 km/h: Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng.\n- Chạy quá tốc độ quy định trên 20 km/h: Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng.\n\n2. Các trường hợp vi phạm nghiêm trọng và hành vi liên quan:\n- Điều khiển xe chạy quá tốc độ quy định gây tai nạn giao thông: Phạt tiền từ 10.000.000 đồng đến 14.000.000 đồng.\n- Chạy quá tốc độ đuổi nhau trên đường bộ: Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng.\n- Tụ tập để cổ vũ, giúp sức, xúi giục hành vi điều khiển xe chạy quá tốc độ quy định: Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_8::khoan_3::diem_a::0231",
+          "ND-168-2024::dieu_8::khoan_4::diem_a::0236",
+          "ND-168-2024::dieu_8::khoan_6::diem_a::0248",
+          "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+          "ND-168-2024::dieu_6::khoan_12::0140",
+          "ND-168-2024::dieu_35::khoan_1::0772"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3352,
+        "completion_tokens": 2361,
+        "total_tokens": 5713,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1906
+        }
+      }
+    },
+    {
+      "id": "natural_general_08",
+      "category": "general",
+      "question": "Đi ngược chiều bị xử lý ra sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 15988.0,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_8::khoan_7::diem_d::0260",
+        "ND-168-2024::dieu_6::khoan_9::diem_d::0132",
+        "ND-168-2024::dieu_7::khoan_7::diem_a::0194",
+        "ND-168-2024::dieu_6::khoan_5::diem_c::0107",
+        "ND-168-2024::dieu_8::khoan_8::diem_a::0261",
+        "ND-168-2024::dieu_9::khoan_3::diem_c::0294",
+        "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+        "ND-168-2024::dieu_7::khoan_1::diem_h::0158"
+      ],
+      "response": {
+        "answer": "Hiện câu hỏi của bạn chưa nêu rõ loại phương tiện điều khiển cũng như việc có gây ra tai nạn giao thông hay không để xác định mức xử phạt chính xác. Theo Nghị định 168/2024/NĐ-CP, hành vi đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” (trừ các trường hợp xe ưu tiên đang đi làm nhiệm vụ khẩn cấp theo quy định) được xử lý theo các trường hợp sau:\n\n1. Trường hợp theo Điều 6:\n- Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng (trừ hành vi vi phạm quy định tại điểm đ khoản 11 Điều 6).\n\n2. Trường hợp theo Điều 7:\n- Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng (trừ hành vi vi phạm quy định tại điểm b khoản 7 Điều 7).\n- Phạt tiền từ 10.000.000 đồng đến 14.000.000 đồng nếu hành vi đi ngược chiều gây tai nạn giao thông.\n\n3. Trường hợp theo Điều 8:\n- Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng (trừ hành vi vi phạm quy định tại điểm đ khoản 9 Điều 8).\n- Phạt tiền từ 14.000.000 đồng đến 16.000.000 đồng nếu hành vi đi ngược chiều gây tai nạn giao thông (trừ hành vi vi phạm quy định tại điểm b khoản 8, điểm đ khoản 9 Điều 8).\n\n4. Trường hợp theo Điều 9:\n- Phạt tiền từ 300.000 đồng đến 400.000 đồng đối với hành vi đi ngược chiều đường của đường một chiều, đường có biển “Cấm đi ngược chiều”.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_9::diem_d::0132",
+          "ND-168-2024::dieu_7::khoan_7::diem_a::0194",
+          "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+          "ND-168-2024::dieu_8::khoan_7::diem_d::0260",
+          "ND-168-2024::dieu_8::khoan_8::diem_a::0261",
+          "ND-168-2024::dieu_9::khoan_3::diem_c::0294"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3789,
+        "completion_tokens": 5335,
+        "total_tokens": 9124,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4798
+        }
+      }
+    },
+    {
+      "id": "natural_general_09",
+      "category": "general",
+      "question": "Không bật xi nhan bị phạt không?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 10393.2,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_9::khoan_1::diem_e::0277",
+        "ND-168-2024::dieu_14::khoan_5::diem_b::0402",
+        "ND-168-2024::dieu_20::khoan_5::diem_l::0491",
+        "ND-168-2024::dieu_17::khoan_8::diem_b::1010",
+        "ND-168-2024::dieu_16::khoan_4::diem_b::0425",
+        "ND-168-2024::dieu_26::khoan_7::diem_g::0599",
+        "ND-168-2024::dieu_26::khoan_7::diem_c::0595",
+        "ND-168-2024::dieu_30::khoan_1::0640"
+      ],
+      "response": {
+        "answer": "Trong các tài liệu được cung cấp không có thông tin hay quy định xử phạt đối với hành vi không bật xi nhan (đèn tín hiệu báo rẽ). Do đó, không đủ cơ sở từ dữ liệu được cung cấp để xác định mức phạt cho hành vi này.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4024,
+        "completion_tokens": 2798,
+        "total_tokens": 6822,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2722
+        }
+      }
+    },
+    {
+      "id": "natural_general_10",
+      "category": "general",
+      "question": "Dừng xe sai quy định bị sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 6235.2,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_3::khoan_4::diem_a::0045",
+        "LAW-TTATGTDB-2024-P1::dieu_9::khoan_18::0084",
+        "ND-238-2026::dieu_7::khoan_2::0017",
+        "LAW-TTATGTDB-2024-P1::dieu_9::khoan_11::0077",
+        "ND-238-2026::dieu_8::khoan_3::diem_c::0023",
+        "ND-238-2026::dieu_8::khoan_2::0022",
+        "TT-47-2024-BGTVT::dieu_13::khoan_1::0086",
+        "ND-238-2026::dieu_7::khoan_1::diem_c::0014"
+      ],
+      "response": {
+        "answer": "Hiện tại trong các tài liệu được cung cấp không có thông tin về quy định xử phạt đối với hành vi dừng xe sai quy định (các dữ liệu hiện có chỉ đề cập đến các hành vi làm sai lệch dữ liệu thiết bị giám sát hành trình, camera giám sát, chỉ số đồng hồ xe, giấy tờ bị tẩy xóa làm sai lệch hoặc cấp lại chứng nhận kiểm định bị sai thông tin).",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3443,
+        "completion_tokens": 1735,
+        "total_tokens": 5178,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1623
+        }
+      }
+    },
+    {
+      "id": "natural_missing_01",
+      "category": "missing",
+      "question": "Tôi uống rượu và lái xe.",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 8441.4,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_12::khoan_7::0338",
+        "ND-238-2026::dieu_21::0135",
+        "ND-165-2024::dieu_70::khoan_2::0686",
+        "ND-168-2024::dieu_52::khoan_9::diem_c::1090",
+        "TT-79-2024-BCA::dieu_40::khoan_3::0350",
+        "ND-241-2026::dieu_28::khoan_4::diem_b::0219",
+        "LAW-TTATGTDB-2024-P2::dieu_46::khoan_3::0234",
+        "ND-168-2024::dieu_6::khoan_3::diem_o::0092"
+      ],
+      "response": {
+        "answer": "Hiện tại, các tài liệu được cung cấp không có thông tin hoặc quy định về mức xử phạt đối với hành vi uống rượu bia rồi điều khiển phương tiện giao thông (vi phạm nồng độ cồn). Do đó, không có căn cứ từ dữ liệu được cấp để trả lời cụ thể về mức phạt cho trường hợp này.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4421,
+        "completion_tokens": 1626,
+        "total_tokens": 6047,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1529
+        }
+      }
+    },
+    {
+      "id": "natural_missing_02",
+      "category": "missing",
+      "question": "Tôi có nồng độ cồn thì phạt sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 18029.6,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+        "ND-168-2024::dieu_8::khoan_9::diem_b::0266",
+        "ND-168-2024::dieu_9::khoan_4::diem_c::0298",
+        "ND-168-2024::dieu_8::khoan_9::diem_a::0265",
+        "ND-168-2024::dieu_8::khoan_6::diem_c::0250",
+        "ND-168-2024::dieu_8::khoan_7::diem_a::0257",
+        "ND-168-2024::dieu_6::khoan_11::diem_a::0135",
+        "ND-168-2024::dieu_6::khoan_6::diem_c::0123"
+      ],
+      "response": {
+        "answer": "Mức xử phạt đối với người điều khiển phương tiện có nồng độ cồn phụ thuộc vào loại phương tiện và mức nồng độ cồn đo được trong máu hoặc trong hơi thở. Hiện tại, bạn chưa cung cấp cụ thể loại xe điều khiển và chỉ số nồng độ cồn để chốt mức phạt chính xác. Dưới đây là các khung xử phạt tương ứng theo dữ liệu quy định được cung cấp:\n\n1. Nhóm trường hợp quy định tại Điều 6:\n- Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn nhưng chưa vượt quá 50 miligam/100 mililít máu hoặc chưa vượt quá 0,25 miligam/1 lít khí thở: Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.\n- Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở: Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng.\n- Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ: Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng.\n\n2. Nhóm trường hợp quy định tại Điều 8:\n- Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn nhưng chưa vượt quá 50 miligam/100 mililít máu hoặc chưa vượt quá 0,25 miligam/1 lít khí thở: Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng.\n- Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn vượt quá 50 miligam đến 80 miligam/100 mililít máu hoặc vượt quá 0,25 miligam đến 0,4 miligam/1 lít khí thở: Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.\n- Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở: Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng.\n- Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ: Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng.\n\n3. Nhóm trường hợp quy định tại Điều 9:\n- Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ: Phạt tiền từ 400.000 đồng đến 600.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_6::diem_c::0123",
+          "ND-168-2024::dieu_6::khoan_11::diem_a::0135",
+          "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+          "ND-168-2024::dieu_8::khoan_6::diem_c::0250",
+          "ND-168-2024::dieu_8::khoan_7::diem_a::0257",
+          "ND-168-2024::dieu_8::khoan_9::diem_a::0265",
+          "ND-168-2024::dieu_8::khoan_9::diem_b::0266",
+          "ND-168-2024::dieu_9::khoan_4::diem_c::0298"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3351,
+        "completion_tokens": 5800,
+        "total_tokens": 9151,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4952
+        }
+      }
+    },
+    {
+      "id": "natural_missing_03",
+      "category": "missing",
+      "question": "Lái xe sau khi uống bia bị phạt bao nhiêu?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 15812.7,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_50::khoan_1::diem_b::1042",
+        "ND-168-2024::dieu_12::khoan_7::0338",
+        "ND-168-2024::dieu_5::khoan_2::0060",
+        "ND-168-2024::dieu_21::khoan_13::diem_a::0538",
+        "ND-168-2024::dieu_13::khoan_13::diem_c::0386",
+        "ND-168-2024::dieu_13::khoan_13::diem_b::0385",
+        "ND-168-2024::dieu_21::khoan_13::diem_c::0540",
+        "ND-168-2024::dieu_21::khoan_13::diem_d::0541"
+      ],
+      "response": {
+        "answer": "Hiện tại, trong các tài liệu và căn cứ được cung cấp không có thông tin quy định về mức xử phạt đối với hành vi điều khiển phương tiện sau khi uống rượu, bia (vi phạm nồng độ cồn).\n\nThông thường, để xác định mức phạt chính xác đối với lỗi nồng độ cồn cần dựa vào các dữ kiện như loại phương tiện điều khiển (ô tô, xe máy...) và mức nồng độ cồn đo được trong máu hoặc hơi thở. Tuy nhiên, do nguồn cung cấp không có dữ liệu về hành vi này nên không có cơ sở để đưa ra mức phạt cụ thể.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3349,
+        "completion_tokens": 3925,
+        "total_tokens": 7274,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3767
+        }
+      }
+    },
+    {
+      "id": "natural_missing_04",
+      "category": "missing",
+      "question": "Vượt tốc độ thì phạt sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 9496.3,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+        "ND-168-2024::dieu_6::khoan_10::diem_a::0133",
+        "ND-168-2024::dieu_8::khoan_8::diem_a::0261",
+        "ND-168-2024::dieu_8::khoan_8::diem_b::0262",
+        "ND-168-2024::dieu_8::khoan_9::diem_a::0265",
+        "ND-168-2024::dieu_8::khoan_6::diem_c::0250",
+        "ND-168-2024::dieu_8::khoan_7::diem_a::0257",
+        "ND-168-2024::dieu_6::khoan_5::diem_a::0105"
+      ],
+      "response": {
+        "answer": "Theo các quy định được cung cấp tại Nghị định 168/2024/NĐ-CP, hành vi điều khiển xe chạy quá tốc độ quy định gây tai nạn giao thông bị xử phạt theo các trường hợp sau:\n\n1. Phạt tiền từ 20.000.000 đồng đến 22.000.000 đồng đối với người điều khiển xe chạy quá tốc độ quy định gây tai nạn giao thông (quy định tại điểm a khoản 10 Điều 6).\n2. Phạt tiền từ 10.000.000 đồng đến 14.000.000 đồng đối với người điều khiển xe chạy quá tốc độ quy định gây tai nạn giao thông (quy định tại điểm a khoản 10 Điều 7).\n3. Phạt tiền từ 14.000.000 đồng đến 16.000.000 đồng đối với người điều khiển xe chạy quá tốc độ quy định gây tai nạn giao thông (quy định tại điểm a khoản 8 Điều 8).\n\nLưu ý: Dữ liệu hiện tại chỉ có quy định xử phạt đối với trường hợp chạy quá tốc độ gây tai nạn giao thông và chưa có thông tin về các mức vượt tốc độ cụ thể (vượt bao nhiêu km/h) trong trường hợp thông thường. Để chốt mức phạt chính xác, cần xác định rõ loại phương tiện điều khiển và tình huống vi phạm cụ thể.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_10::diem_a::0133",
+          "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+          "ND-168-2024::dieu_8::khoan_8::diem_a::0261"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3831,
+        "completion_tokens": 2195,
+        "total_tokens": 6026,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1836
+        }
+      }
+    },
+    {
+      "id": "natural_missing_05",
+      "category": "missing",
+      "question": "Tôi chạy nhanh bị phạt thế nào?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 6907.1,
+      "retrieved_ids": [
+        "ND-238-2026::dieu_19::khoan_10::0123",
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_2::diem_a::0019",
+        "LAW-TTATGTDB-2024-P1::dieu_22::khoan_1::0215",
+        "LAW-TTATGTDB-2024-P1::dieu_17::khoan_2::diem_a::0175",
+        "TT-13-2025-BCA-P1::dieu_1::khoan_3::0024",
+        "ND-168-2024::dieu_14::khoan_6::diem_a::0403",
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_2::diem_dd::0023",
+        "ND-168-2024::dieu_3::khoan_3::diem_e::0031"
+      ],
+      "response": {
+        "answer": "Hiện tại, các tài liệu được cung cấp không có thông tin quy định về mức xử phạt đối với hành vi điều khiển phương tiện chạy quá tốc độ quy định (chạy nhanh).",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3245,
+        "completion_tokens": 1440,
+        "total_tokens": 4685,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1372
+        }
+      }
+    },
+    {
+      "id": "natural_missing_06",
+      "category": "missing",
+      "question": "Chở quá số người quy định bị sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 8707.6,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_34::khoan_7::diem_c::0769",
+        "ND-168-2024::dieu_34::khoan_7::diem_d::0770",
+        "ND-168-2024::dieu_34::khoan_7::diem_b::0768",
+        "ND-168-2024::dieu_34::khoan_7::diem_a::0767",
+        "ND-168-2024::dieu_34::khoan_6::0766",
+        "ND-168-2024::dieu_20::khoan_2::0469",
+        "ND-168-2024::dieu_47::khoan_3::diem_o::0991",
+        "ND-168-2024::dieu_13::khoan_10::diem_b::0378"
+      ],
+      "response": {
+        "answer": "Theo quy định được cung cấp, hành vi chở quá số người quy định được xử lý như sau:\n\n1. **Đối với người điều khiển xe ô tô chở hành khách, ô tô chở người (trừ xe buýt):**\n- Phạt tiền từ 400.000 đồng đến 600.000 đồng trên mỗi người vượt quá quy định được phép chở của phương tiện.\n- Tổng mức phạt tiền tối đa không vượt quá 75.000.000 đồng (trừ các hành vi vi phạm quy định tại khoản 4 Điều 20 Nghị định 168/2024/NĐ-CP).\n\n2. **Trường hợp chủ phương tiện trực tiếp điều khiển:**\n- Nếu hành vi vi phạm quy định về chở quá số người thuộc trường hợp đối tượng vi phạm trùng nhau giữa Điều 20 (hoặc Điều 34) và Điều 32, mà chủ phương tiện là người trực tiếp điều khiển phương tiện thì bị xử phạt theo quy định tại Điều 32 của Nghị định 168/2024/NĐ-CP.\n\n*Lưu ý:* Do bạn chưa cung cấp loại phương tiện cụ thể (ô tô chở khách hay loại xe khác), số lượng người chở vượt quá và người lái xe có phải là chủ xe hay không, nên các dữ kiện trên chỉ để xác định khung xử lý; cần có thêm các chi tiết này để chốt mức phạt tiền cụ thể.",
+        "citations": [
+          "ND-168-2024::dieu_20::khoan_2::0469",
+          "ND-168-2024::dieu_47::khoan_3::diem_o::0991"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3485,
+        "completion_tokens": 1874,
+        "total_tokens": 5359,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1496
+        }
+      }
+    },
+    {
+      "id": "natural_missing_07",
+      "category": "missing",
+      "question": "Không có giấy phép lái xe thì phạt thế nào?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 7756.3,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_18::khoan_5::diem_a::0448",
+        "ND-168-2024::dieu_18::khoan_9::diem_b::0460",
+        "ND-168-2024::dieu_18::khoan_7::diem_b::0453",
+        "ND-168-2024::dieu_18::khoan_8::diem_c::0458",
+        "ND-168-2024::dieu_18::khoan_7::diem_d::0455",
+        "ND-168-2024::dieu_18::khoan_5::diem_c::0450",
+        "ND-168-2024::dieu_5::khoan_6::0066",
+        "ND-168-2024::dieu_18::khoan_11::0462"
+      ],
+      "response": {
+        "answer": "Mức xử phạt đối với hành vi không có giấy phép lái xe tùy thuộc vào loại phương tiện điều khiển (do câu hỏi chưa nêu rõ loại xe, bạn có thể đối chiếu theo từng trường hợp dưới đây để xác định mức phạt cụ thể):\n\n1. Người điều khiển xe mô tô hai bánh có dung tích xi-lanh đến 125 cm³ hoặc có công suất động cơ điện đến 11 kW và các loại xe tương tự xe mô tô:\n- Phạt tiền từ 2.000.000 đồng đến 4.000.000 đồng.\n\n2. Người điều khiển xe mô tô hai bánh có dung tích xi-lanh trên 125 cm³ trở lên hoặc có công suất động cơ điện trên 11 kW, xe mô tô ba bánh:\n- Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.\n\n3. Người điều khiển xe ô tô và các loại xe tương tự xe ô tô, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ:\n- Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_18::khoan_5::diem_a::0448",
+          "ND-168-2024::dieu_18::khoan_7::diem_b::0453",
+          "ND-168-2024::dieu_18::khoan_9::diem_b::0460"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3735,
+        "completion_tokens": 1776,
+        "total_tokens": 5511,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1465
+        }
+      }
+    },
+    {
+      "id": "natural_missing_08",
+      "category": "missing",
+      "question": "Xe không đội mũ bảo hiểm bị sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 6690.3,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_7::khoan_2::diem_h::0168",
+        "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+        "ND-168-2024::dieu_12::khoan_5::diem_b::0333",
+        "ND-168-2024::dieu_9::khoan_4::diem_d::0299",
+        "ND-168-2024::dieu_9::khoan_4::diem_dd::0300",
+        "ND-168-2024::dieu_23::khoan_3::0558",
+        "ND-168-2024::dieu_23::khoan_1::0556",
+        "ND-168-2024::dieu_23::khoan_5::0560"
+      ],
+      "response": {
+        "answer": "Do câu hỏi chưa nêu rõ loại phương tiện và vai trò của người tham gia giao thông (người điều khiển hay người được chở), mức xử phạt đối với hành vi không đội mũ bảo hiểm hoặc đội không cài quai đúng quy cách theo quy định như sau:\n\n1. Đối với người điều khiển xe mô tô, xe máy (và các loại xe tương tự):\n- Người điều khiển không đội mũ bảo hiểm hoặc cài quai không đúng quy cách: Phạt tiền từ 400.000 đồng đến 600.000 đồng.\n- Chở người ngồi trên xe không đội mũ bảo hiểm hoặc cài quai không đúng quy cách: Phạt tiền từ 400.000 đồng đến 600.000 đồng (trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 06 tuổi, áp giải người có hành vi vi phạm pháp luật).\n\n2. Đối với người điều khiển xe đạp máy:\n- Người điều khiển xe đạp máy không đội mũ bảo hiểm hoặc cài quai không đúng quy cách: Phạt tiền từ 400.000 đồng đến 600.000 đồng.\n- Chở người ngồi trên xe đạp máy không đội mũ bảo hiểm hoặc cài quai không đúng quy cách: Phạt tiền từ 400.000 đồng đến 600.000 đồng (trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 06 tuổi, áp giải người có hành vi vi phạm pháp luật).\n\n3. Đối với người được chở trên xe mô tô, xe gắn máy (và các loại xe tương tự):\n- Không đội mũ bảo hiểm hoặc cài quai không đúng quy cách khi tham gia giao thông trên đường bộ: Phạt tiền từ 400.000 đồng đến 600.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_7::khoan_2::diem_h::0168",
+          "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+          "ND-168-2024::dieu_9::khoan_4::diem_d::0299",
+          "ND-168-2024::dieu_9::khoan_4::diem_dd::0300",
+          "ND-168-2024::dieu_12::khoan_5::diem_b::0333"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3395,
+        "completion_tokens": 1950,
+        "total_tokens": 5345,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1480
+        }
+      }
+    },
+    {
+      "id": "natural_missing_09",
+      "category": "missing",
+      "question": "Tôi đi ngược chiều bị phạt gì?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 14074.6,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_8::khoan_7::diem_d::0260",
+        "ND-168-2024::dieu_6::khoan_9::diem_d::0132",
+        "ND-168-2024::dieu_7::khoan_7::diem_a::0194",
+        "ND-168-2024::dieu_6::khoan_5::diem_c::0107",
+        "ND-168-2024::dieu_8::khoan_8::diem_a::0261",
+        "ND-168-2024::dieu_9::khoan_3::diem_c::0294",
+        "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+        "ND-168-2024::dieu_7::khoan_1::diem_h::0158"
+      ],
+      "response": {
+        "answer": "Theo quy định tại Nghị định 168/2024/NĐ-CP, mức xử phạt đối với hành vi đi ngược chiều của đường một chiều hoặc đi ngược chiều trên đường có biển “Cấm đi ngược chiều” phụ thuộc vào loại phương tiện bạn điều khiển và việc có gây tai nạn giao thông hay không. Cụ thể:\n\n1. Theo quy định tại Điều 6:\n- Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng đối với hành vi đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” (trừ các hành vi quy định tại điểm đ khoản 11 Điều 6 và các trường hợp xe ưu tiên đang đi làm nhiệm vụ khẩn cấp).\n\n2. Theo quy định tại Điều 7:\n- Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với hành vi đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” (trừ hành vi vi phạm quy định tại điểm b khoản 7 Điều 7 và xe ưu tiên đang làm nhiệm vụ khẩn cấp).\n- Phạt tiền từ 10.000.000 đồng đến 14.000.000 đồng nếu hành vi đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” gây tai nạn giao thông.\n\n3. Theo quy định tại Điều 8:\n- Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với hành vi đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” (trừ hành vi quy định tại điểm đ khoản 9 Điều 8 và xe ưu tiên đang làm nhiệm vụ khẩn cấp).\n- Phạt tiền từ 14.000.000 đồng đến 16.000.000 đồng nếu đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” gây tai nạn giao thông (trừ các hành vi quy định tại điểm b khoản 8, điểm đ khoản 9 Điều 8).\n\n4. Theo quy định tại Điều 9:\n- Phạt tiền từ 300.000 đồng đến 400.000 đồng đối với hành vi đi ngược chiều đường của đường một chiều, đường có biển “Cấm đi ngược chiều”.\n\nĐể chốt mức phạt cụ thể, bạn cần cung cấp thêm dữ kiện về loại phương tiện bạn điều khiển (thuộc nhóm đối tượng tại Điều nào) và hành vi vi phạm có gây tai nạn giao thông hay không.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_9::diem_d::0132",
+          "ND-168-2024::dieu_7::khoan_7::diem_a::0194",
+          "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+          "ND-168-2024::dieu_8::khoan_7::diem_d::0260",
+          "ND-168-2024::dieu_8::khoan_8::diem_a::0261",
+          "ND-168-2024::dieu_9::khoan_3::diem_c::0294"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3788,
+        "completion_tokens": 4430,
+        "total_tokens": 8218,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3704
+        }
+      }
+    },
+    {
+      "id": "natural_missing_10",
+      "category": "missing",
+      "question": "Tôi vượt đèn đỏ rồi, phạt sao?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 7392.9,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_5::diem_a::0105",
+        "ND-168-2024::dieu_36::khoan_2::diem_d::0783",
+        "ND-168-2024::dieu_6::khoan_9::diem_b::0130",
+        "ND-168-2024::dieu_7::khoan_1::diem_b::0152",
+        "ND-168-2024::dieu_7::khoan_7::diem_c::0196",
+        "ND-168-2024::dieu_32::khoan_5::0657",
+        "ND-168-2024::dieu_32::khoan_6::0658",
+        "ND-168-2024::dieu_6::khoan_7::diem_c::0127"
+      ],
+      "response": {
+        "answer": "Hành vi vượt đèn đỏ (không chấp hành hiệu lệnh của đèn tín hiệu giao thông) được quy định mức xử phạt tùy thuộc vào trường hợp/loại phương tiện áp dụng theo quy định như sau:\n\n- Theo điểm b khoản 9 Điều 6 Nghị định 168/2024/NĐ-CP: Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng đối với người điều khiển xe không chấp hành hiệu lệnh của đèn tín hiệu giao thông.\n- Theo điểm c khoản 7 Điều 7 Nghị định 168/2024/NĐ-CP: Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe không chấp hành hiệu lệnh của đèn tín hiệu giao thông.\n\nDo bạn chưa cung cấp cụ thể loại phương tiện điều khiển (áp dụng theo Điều 6 hay Điều 7), bạn cần đối chiếu thêm thông tin phương tiện để xác định chính xác mức phạt cụ thể.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_9::diem_b::0130",
+          "ND-168-2024::dieu_7::khoan_7::diem_c::0196"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3639,
+        "completion_tokens": 2047,
+        "total_tokens": 5686,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1781
+        }
+      }
+    },
+    {
+      "id": "natural_natural_variants_01",
+      "category": "natural_variants",
+      "question": "say rồi lái xe có sao không",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 5365.1,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_2::diem_dd::0078",
+        "LAW-TTATGTDB-2024-P1::dieu_18::khoan_1::0179",
+        "ND-168-2024::dieu_17::khoan_2::diem_a::0431",
+        "ND-168-2024::dieu_8::khoan_2::diem_c::0228",
+        "ND-168-2024::dieu_14::khoan_5::diem_b::0402",
+        "ND-168-2024::dieu_32::khoan_18::diem_b::0723",
+        "LAW-TTATGTDB-2024-P2::dieu_46::khoan_3::0234",
+        "ND-168-2024::dieu_14::khoan_2::diem_b::0394"
+      ],
+      "response": {
+        "answer": "Hiện tại trong các tài liệu và căn cứ được cung cấp không có thông tin hay quy định nào về hành vi điều khiển phương tiện khi say rượu, bia hoặc có nồng độ cồn.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4213,
+        "completion_tokens": 1020,
+        "total_tokens": 5233,
+        "completion_tokens_details": {
+          "reasoning_tokens": 966
+        }
+      }
+    },
+    {
+      "id": "natural_natural_variants_02",
+      "category": "natural_variants",
+      "question": "uống vài lon bia lái xe bị gì",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 9941.9,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_12::khoan_7::0338",
+        "ND-168-2024::dieu_52::khoan_9::diem_c::1090",
+        "ND-168-2024::dieu_51::khoan_2::diem_a::1052",
+        "ND-168-2024::dieu_30::khoan_1::0640",
+        "ND-168-2024::dieu_20::khoan_10::diem_c::0504",
+        "ND-168-2024::dieu_20::khoan_5::diem_l::0491",
+        "ND-168-2024::dieu_5::khoan_6::0066",
+        "ND-168-2024::dieu_29::khoan_1::0635"
+      ],
+      "response": {
+        "answer": "Hiện tại trong các tài liệu được cung cấp không có thông tin, quy định về mức xử phạt đối với hành vi điều khiển phương tiện giao thông sau khi uống rượu, bia (vi phạm nồng độ cồn).",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3628,
+        "completion_tokens": 2513,
+        "total_tokens": 6141,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2438
+        }
+      }
+    },
+    {
+      "id": "natural_natural_variants_03",
+      "category": "natural_variants",
+      "question": "lỡ vượt đèn đỏ thì xử lý sao",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 11455.9,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_5::diem_a::0105",
+        "ND-168-2024::dieu_6::khoan_9::diem_b::0130",
+        "ND-168-2024::dieu_7::khoan_1::diem_b::0152",
+        "ND-168-2024::dieu_7::khoan_7::diem_c::0196",
+        "ND-168-2024::dieu_36::khoan_2::diem_d::0783",
+        "ND-168-2024::dieu_48::khoan_3::diem_d::1037",
+        "ND-168-2024::dieu_8::khoan_7::diem_c::0259",
+        "ND-168-2024::dieu_48::khoan_3::diem_c::1036"
+      ],
+      "response": {
+        "answer": "Hành vi vượt đèn đỏ (được quy định là hành vi không chấp hành hiệu lệnh của đèn tín hiệu giao thông) sẽ bị xử phạt vi phạm hành chính tùy thuộc vào loại phương tiện điều khiển. Do câu hỏi chưa cung cấp dữ kiện về loại phương tiện bạn điều khiển, dưới đây là các mức phạt cụ thể được quy định trong văn bản:\n\n- Theo Điều 6 (khoản 9 điểm b): Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng đối với người điều khiển xe vi phạm.\n- Theo Điều 7 (khoản 7 điểm c): Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe vi phạm.\n- Theo Điều 8 (khoản 7 điểm c): Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe vi phạm.\n\nĐể chốt chính xác mức phạt áp dụng cho trường hợp của bạn, cần xác định rõ bạn điều khiển loại phương tiện giao thông nào (ví dụ: ô tô, mô tô/xe máy, hay loại phương tiện khác).",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_9::diem_b::0130",
+          "ND-168-2024::dieu_7::khoan_7::diem_c::0196",
+          "ND-168-2024::dieu_8::khoan_7::diem_c::0259"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3595,
+        "completion_tokens": 3495,
+        "total_tokens": 7090,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3179
+        }
+      }
+    },
+    {
+      "id": "natural_natural_variants_04",
+      "category": "natural_variants",
+      "question": "chở đông người trên xe máy có bị phạt không",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 8578.5,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_19::khoan_2::0466",
+        "ND-168-2024::dieu_27::khoan_3::diem_b::0624",
+        "ND-168-2024::dieu_32::khoan_7::diem_n::0671",
+        "LAW-TTATGTDB-2024-P2::dieu_25::khoan_3::0012",
+        "ND-168-2024::dieu_20::khoan_5::diem_l::0491",
+        "LAW-TTATGTDB-2024-P2::dieu_33::khoan_3::diem_c::0070",
+        "ND-168-2024::dieu_9::khoan_4::diem_dd::0300",
+        "ND-168-2024::dieu_32::khoan_7::diem_m::0670"
+      ],
+      "response": {
+        "answer": "Dựa trên các tài liệu được cung cấp, hiện không có thông tin hay quy định cụ thể về việc xử phạt đối với hành vi chở đông người (chở quá số người quy định) trên xe máy.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3967,
+        "completion_tokens": 2093,
+        "total_tokens": 6060,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2030
+        }
+      }
+    },
+    {
+      "id": "natural_natural_variants_05",
+      "category": "natural_variants",
+      "question": "quên đội nón bảo hiểm chạy ra đường",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 6229.6,
+      "retrieved_ids": [
+        "LAW-DUONGBO-2024::dieu_24::khoan_3::0253",
+        "LAW-TTATGTDB-2024-P2::dieu_46::khoan_1::diem_a::0231",
+        "LAW-TTATGTDB-2024-P2::dieu_46::khoan_2::0233",
+        "ND-168-2024::dieu_26::khoan_6::diem_b::0590",
+        "ND-168-2024::dieu_27::khoan_3::diem_b::0624",
+        "ND-168-2024::dieu_9::khoan_4::diem_d::0299",
+        "LAW-TTATGTDB-2024-P2::dieu_51::khoan_3::0268",
+        "LAW-TTATGTDB-2024-P2::dieu_51::khoan_4::0269"
+      ],
+      "response": {
+        "answer": "Theo quy định được cung cấp, đối với hành vi không đội mũ bảo hiểm khi tham gia giao thông trên đường bộ:\n\n- Trường hợp là người điều khiển xe đạp máy: Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với hành vi không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội “mũ bảo hiểm cho người đi mô tô, xe máy” không cài quai đúng quy cách khi tham gia giao thông trên đường bộ.\n\nDo bạn chưa cung cấp cụ thể loại phương tiện điều khiển (ví dụ: xe đạp máy hay loại phương tiện khác), căn cứ trên nguồn dữ liệu hiện có chỉ áp dụng đối với người điều khiển xe đạp máy để xác định mức phạt này.",
+        "citations": [
+          "ND-168-2024::dieu_9::khoan_4::diem_d::0299"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3481,
+        "completion_tokens": 1327,
+        "total_tokens": 4808,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1117
+        }
+      }
+    },
+    {
+      "id": "natural_natural_variants_06",
+      "category": "natural_variants",
+      "question": "đi xe không bằng lái có được không",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 7670.0,
+      "retrieved_ids": [
+        "LAW-TTATGTDB-2024-P2::dieu_33::khoan_3::diem_d::0071",
+        "LAW-DUONGBO-2024::dieu_62::khoan_2::diem_b::0614",
+        "LAW-DUONGBO-2024::dieu_58::khoan_2::diem_g::0577",
+        "ND-168-2024::dieu_10::khoan_1::diem_a::0303",
+        "LAW-TTATGTDB-2024-P2::dieu_30::khoan_1::diem_b::0045",
+        "LAW-TTATGTDB-2024-P2::dieu_33::khoan_3::diem_b::0069",
+        "LAW-DUONGBO-2024::dieu_63::khoan_1::diem_a::0619",
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_4::0027"
+      ],
+      "response": {
+        "answer": "Theo các quy định hiện có trong nguồn tài liệu được cung cấp:\n\n- Đối với kinh doanh vận tải hành khách bằng xe ô tô: Đơn vị kinh doanh không được phép sử dụng người không có giấy phép lái xe (hoặc có giấy phép lái xe nhưng không phù hợp với loại xe, bị trừ hết điểm, đang bị tước hoặc bị thu hồi giấy phép lái xe) để điều khiển phương tiện.\n- Đối với kinh doanh vận tải hàng hóa bằng xe ô tô: Đơn vị kinh doanh cũng có nghĩa vụ không được sử dụng người không có giấy phép lái xe (hoặc có giấy phép lái xe không phù hợp, bị trừ hết điểm, đang bị tước hoặc bị thu hồi giấy phép lái xe) để điều khiển phương tiện.\n\nNguồn tài liệu được cung cấp chưa có thông tin quy định chi tiết hoặc mức phạt cụ thể đối với việc điều khiển các phương tiện cá nhân khác (như xe máy, ô tô cá nhân) khi không có giấy phép lái xe.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_58::khoan_2::diem_g::0577",
+          "LAW-DUONGBO-2024::dieu_62::khoan_2::diem_b::0614"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3387,
+        "completion_tokens": 2055,
+        "total_tokens": 5442,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1790
+        }
+      }
+    },
+    {
+      "id": "natural_natural_variants_07",
+      "category": "natural_variants",
+      "question": "đi nhanh hơn tốc độ cho phép bị gì",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 16055.5,
+      "retrieved_ids": [
+        "LAW-TTATGTDB-2024-P2::dieu_25::khoan_3::0012",
+        "ND-168-2024::dieu_6::khoan_3::diem_p::0093",
+        "LAW-TTATGTDB-2024-P1::dieu_13::khoan_1::0145",
+        "ND-168-2024::dieu_8::khoan_8::diem_b::0262",
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_4::0027",
+        "LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_h::0137",
+        "ND-168-2024::dieu_6::khoan_5::diem_o::0118",
+        "LAW-TTATGTDB-2024-P1::dieu_12::khoan_3::diem_a::0130"
+      ],
+      "response": {
+        "answer": "Hiện tại trong các tài liệu được cung cấp, không có quy định cụ thể về các mức xử phạt đối với hành vi điều khiển phương tiện chạy quá tốc độ cho phép (đi nhanh hơn tốc độ quy định).\n\nNguồn tài liệu chỉ đề cập đến một số trường hợp và quy định liên quan sau:\n- Xe ưu tiên (theo quy định pháp luật) không bị hạn chế tốc độ.\n- Người điều khiển xe chạy tốc độ thấp hơn các xe khác đi cùng chiều mà không đi về làn đường bên phải chiều đi của mình sẽ bị phạt từ 800.000 đồng đến 1.000.000 đồng, trừ trường hợp các xe khác đi cùng chiều chạy quá tốc độ quy định.\n\nThông thường, việc xử phạt vi phạm tốc độ sẽ phụ thuộc vào loại phương tiện (ô tô, xe máy...) và mức tốc độ vượt quá (vượt từ bao nhiêu km/h). Do các khung xử phạt hành vi chạy quá tốc độ này không có trong nguồn cung cấp, không thể đưa ra mức phạt cụ thể.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_27::khoan_4::0027",
+          "ND-168-2024::dieu_6::khoan_3::diem_p::0093"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3313,
+        "completion_tokens": 5379,
+        "total_tokens": 8692,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5076
+        }
+      }
+    },
+    {
+      "id": "natural_natural_variants_08",
+      "category": "natural_variants",
+      "question": "quay đầu xe sai chỗ bị phạt không",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 4755.0,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_20::khoan_5::diem_l::0491",
+        "ND-238-2026::dieu_9::khoan_1::diem_b::0029",
+        "ND-238-2026::dieu_7::khoan_1::diem_d::0016",
+        "ND-238-2026::dieu_18::0110",
+        "LAW-TTATGTDB-2024-P2::dieu_35::khoan_2::0108",
+        "ND-238-2026::dieu_11::khoan_1::diem_a::0038",
+        "ND-238-2026::dieu_11::khoan_1::diem_b::0039",
+        "ND-168-2024::dieu_21::khoan_3::diem_b::0515"
+      ],
+      "response": {
+        "answer": "Dựa trên các tài liệu được cung cấp, hiện không có thông tin quy định về việc xử phạt đối với hành vi quay đầu xe sai chỗ (quay đầu xe không đúng nơi quy định). Các thông tin được cung cấp chỉ đề cập đến quy định và mức phạt liên quan đến thiết bị giám sát hành trình và thiết bị ghi nhận hình ảnh người lái xe, khoang chở khách trên các phương tiện kinh doanh vận tải.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3655,
+        "completion_tokens": 1203,
+        "total_tokens": 4858,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1086
+        }
+      }
+    },
+    {
+      "id": "natural_natural_variants_09",
+      "category": "natural_variants",
+      "question": "dừng đỗ xe không đúng chỗ bị sao",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 11027.3,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_2::diem_dd::0078",
+        "LAW-TTATGTDB-2024-P1::dieu_18::khoan_4::diem_o::0196",
+        "LAW-TTATGTDB-2024-P1::dieu_18::khoan_4::diem_b::0184",
+        "ND-168-2024::dieu_8::khoan_2::diem_a::0226",
+        "ND-168-2024::dieu_6::khoan_7::diem_c::0127",
+        "ND-168-2024::dieu_8::khoan_2::diem_c::0228",
+        "LAW-TTATGTDB-2024-P1::dieu_18::khoan_4::diem_d::0186",
+        "LAW-TTATGTDB-2024-P1::dieu_18::khoan_1::0179"
+      ],
+      "response": {
+        "answer": "Do câu hỏi chưa nêu rõ loại phương tiện vi phạm cụ thể và vị trí vi phạm chi tiết (dữ kiện còn thiếu để xác định mức phạt chính xác nhất), theo quy định của pháp luật giao thông đường bộ hiện hành, các quy định và mức xử phạt đối với hành vi dừng, đỗ xe không đúng nơi quy định được áp dụng theo các trường hợp sau:\n\n1. Các vị trí bị cấm dừng xe, đỗ xe theo quy định:\n- Trên đoạn đường cong hoặc gần đầu dốc mà tầm nhìn bị che khuất.\n- Gầm cầu vượt (trừ những nơi cho phép dừng xe, đỗ xe).\n- Trên đường dành riêng cho xe buýt, trên miệng cống thoát nước, miệng hầm của đường điện thoại, điện cao thế, chỗ dành riêng cho xe chữa cháy lấy nước; trên lòng đường, vỉa hè trái quy định của pháp luật.\n\n2. Mức xử phạt vi phạm hành chính (theo Nghị định 168/2024):\n- Phạt tiền từ 600.000 đồng đến 800.000 đồng đối với các hành vi như:\n  + Dừng xe, đỗ xe không đúng vị trí quy định ở những đoạn đường đã có bố trí nơi dừng xe, đỗ xe.\n  + Dừng xe không sát theo lề đường, vỉa hè phía bên phải theo chiều đi hoặc bánh xe gần nhất cách lề đường, vỉa hè quá 0,25 mét; dừng xe, đỗ xe không sát mép đường phía bên phải theo chiều đi ở nơi đường có lề hẹp hoặc không có lề đường.\n  + Dừng xe, đỗ xe trên dải phân cách cố định ở giữa hai phần đường xe chạy; dừng xe, đỗ xe ngược với chiều lưu thông của làn đường.\n  + Dừng xe, đỗ xe trên phần đường xe chạy ở đoạn đường ngoài đô thị nơi có lề đường rộng; dừng xe, đỗ xe ở lòng đường trái quy định.\n  + Dừng xe, đỗ xe trên phần đường dành cho người đi bộ qua đường; trên đường dành riêng cho xe buýt, miệng cống thoát nước, miệng hầm đường điện thoại, điện cao thế, chỗ dành riêng cho xe chữa cháy lấy nước.\n  + Dừng xe, đỗ xe nơi có biển \"Cấm dừng xe và đỗ xe\" hoặc \"Cấm đỗ xe\".\n\n- Phạt tiền từ 12.000.000 đồng đến 14.000.000 đồng đối với hành vi:\n  + Dừng xe, đỗ xe trên đường cao tốc không đúng nơi quy định.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P1::dieu_18::khoan_4::diem_b::0184",
+          "LAW-TTATGTDB-2024-P1::dieu_18::khoan_4::diem_d::0186",
+          "LAW-TTATGTDB-2024-P1::dieu_18::khoan_4::diem_o::0196",
+          "ND-168-2024::dieu_6::khoan_2::diem_dd::0078",
+          "ND-168-2024::dieu_8::khoan_2::diem_a::0226",
+          "ND-168-2024::dieu_8::khoan_2::diem_c::0228",
+          "ND-168-2024::dieu_6::khoan_7::diem_c::0127"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3834,
+        "completion_tokens": 3453,
+        "total_tokens": 7287,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2699
+        }
+      }
+    },
+    {
+      "id": "natural_natural_variants_10",
+      "category": "natural_variants",
+      "question": "xe độ pô có bị xử phạt không",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 7145.4,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_13::khoan_2::diem_a::0355",
+        "ND-168-2024::dieu_18::khoan_7::diem_b::0453",
+        "ND-168-2024::dieu_18::khoan_5::diem_a::0448",
+        "ND-168-2024::dieu_14::khoan_5::diem_b::0402",
+        "ND-168-2024::dieu_18::khoan_9::diem_b::0460",
+        "ND-168-2024::dieu_7::khoan_9::diem_k::0210",
+        "ND-168-2024::dieu_19::khoan_2::0466",
+        "ND-168-2024::dieu_18::khoan_11::0462"
+      ],
+      "response": {
+        "answer": "Theo các quy định được cung cấp, hiện không có quy định cụ thể về việc xử phạt riêng đối với hành vi \"độ pô\" (thay đổi kết cấu ống xả). Tuy nhiên, có quy định xử phạt liên quan đến hành vi nẹt pô như sau:\n\n- Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với người điều khiển xe thực hiện hành vi sử dụng còi, rú ga (nẹt pô) liên tục trong khu đông dân cư, khu vực cơ sở khám bệnh, chữa bệnh (trừ các xe ưu tiên đang đi làm nhiệm vụ theo quy định).",
+        "citations": [
+          "ND-168-2024::dieu_7::khoan_9::diem_k::0210"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3986,
+        "completion_tokens": 1803,
+        "total_tokens": 5789,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1622
+        }
+      }
+    },
+    {
+      "id": "natural_out_of_scope_01",
+      "category": "out_of_scope",
+      "question": "Nấu phở như thế nào?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 4467.1,
+      "retrieved_ids": [
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_2::diem_dd::0023",
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_2::diem_c::0021",
+        "LAW-TTATGTDB-2024-P1::dieu_23::khoan_2::diem_d::0223",
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_2::diem_b::0020",
+        "TT-105-2026-BCA::dieu_4::khoan_1::0022",
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_2::diem_a::0019",
+        "LAW-TTATGTDB-2024-P2::dieu_27::khoan_2::diem_d::0022",
+        "TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0325"
+      ],
+      "response": {
+        "answer": "Dữ liệu được cung cấp không chứa thông tin về cách nấu phở (các tài liệu được cung cấp chỉ bao gồm các quy định liên quan đến pháp luật trật tự, an toàn giao thông đường bộ).",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3396,
+        "completion_tokens": 726,
+        "total_tokens": 4122,
+        "completion_tokens_details": {
+          "reasoning_tokens": 663
+        }
+      }
+    },
+    {
+      "id": "natural_out_of_scope_02",
+      "category": "out_of_scope",
+      "question": "Giá xăng hôm nay bao nhiêu?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 7482.9,
+      "retrieved_ids": [
+        "table::TT-47-2024-BGTVT::p52-53::t1::9",
+        "LAW-TTATGTDB-2024-P1::dieu_20::khoan_1::0204",
+        "LAW-TTATGTDB-2024-P2::dieu_31::khoan_4::0056",
+        "LAW-TTATGTDB-2024-P1::dieu_14::khoan_5::0154",
+        "LAW-TTATGTDB-2024-P1::dieu_21::khoan_2::0213",
+        "LAW-TTATGTDB-2024-P2::dieu_37::khoan_4::0132",
+        "ND-168-2024::dieu_9::khoan_1::diem_i::0280",
+        "ND-168-2024::dieu_8::khoan_3::diem_c::0233"
+      ],
+      "response": {
+        "answer": "Hiện tại thông tin được cung cấp không có dữ liệu về giá xăng hôm nay.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3306,
+        "completion_tokens": 339,
+        "total_tokens": 3645,
+        "completion_tokens_details": {
+          "reasoning_tokens": 301
+        }
+      }
+    },
+    {
+      "id": "natural_out_of_scope_03",
+      "category": "out_of_scope",
+      "question": "Tư vấn mua laptop cho tôi.",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 3470.5,
+      "retrieved_ids": [
+        "ND-241-2026::dieu_18::khoan_1::0146",
+        "LAW-DUONGBO-2024::dieu_58::khoan_2::diem_b::0572",
+        "ND-165-2024::dieu_35::khoan_1::diem_b::0384",
+        "ND-165-2024::dieu_35::khoan_1::diem_a::0383",
+        "ND-165-2024::dieu_32::khoan_1::diem_a::0347",
+        "LAW-DUONGBO-2024::dieu_35::khoan_4::diem_c::0378",
+        "ND-165-2024::dieu_32::khoan_1::diem_b::0348",
+        "LAW-DUONGBO-2024::dieu_29::khoan_3::diem_a::0312"
+      ],
+      "response": {
+        "answer": "Rất tiếc, các tài liệu được cung cấp chỉ quy định về pháp luật giao thông đường bộ Việt Nam (thẩm định an toàn giao thông, vận tải đường bộ, bảo dưỡng công trình...) và không có thông tin để tư vấn mua laptop. Do đó, tôi không thể hỗ trợ bạn giải đáp yêu cầu này.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3737,
+        "completion_tokens": 393,
+        "total_tokens": 4130,
+        "completion_tokens_details": {
+          "reasoning_tokens": 296
+        }
+      }
+    },
+    {
+      "id": "natural_out_of_scope_04",
+      "category": "out_of_scope",
+      "question": "Luật hôn nhân quy định gì?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 5796.9,
+      "retrieved_ids": [
+        "table::TT-79-2024-BCA::p61::t1::120.",
+        "table::TT-79-2024-BCA::p59::t1::50.",
+        "TT-47-2024-BGTVT::dieu_5::khoan_2::diem_b::0033",
+        "ND-241-2026::dieu_15::khoan_1::diem_d::0131",
+        "ND-165-2024::dieu_5::khoan_2::diem_a::0031",
+        "TT-47-2024-BGTVT::dieu_21::khoan_2::diem_b::0174",
+        "TT-47-2024-BGTVT::dieu_22::khoan_2::diem_b::0186",
+        "TT-79-2024-BCA::dieu_31::khoan_1::diem_dd::0226"
+      ],
+      "response": {
+        "answer": "Tài liệu được cung cấp không có thông tin về các quy định của Luật Hôn nhân và gia đình.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3660,
+        "completion_tokens": 750,
+        "total_tokens": 4410,
+        "completion_tokens_details": {
+          "reasoning_tokens": 706
+        }
+      }
+    },
+    {
+      "id": "natural_out_of_scope_05",
+      "category": "out_of_scope",
+      "question": "Tôi bị đau đầu nên uống thuốc gì?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 8891.4,
+      "retrieved_ids": [
+        "ND-165-2024::dieu_70::khoan_2::0686",
+        "ND-238-2026::dieu_21::0135",
+        "TT-47-2024-BGTVT::dieu_7::khoan_2::diem_b::0046",
+        "LAW-DUONGBO-2024::dieu_63::khoan_1::diem_a::0619",
+        "LAW-DUONGBO-2024::dieu_35::khoan_4::diem_a::0376",
+        "TT-47-2024-BGTVT::dieu_6::khoan_2::diem_a::0036",
+        "LAW-DUONGBO-2024::dieu_56::khoan_8::diem_a::0546",
+        "ND-168-2024::dieu_52::khoan_9::diem_c::1090"
+      ],
+      "response": {
+        "answer": "Thông tin được cung cấp chỉ bao gồm các văn bản pháp luật về trật tự, an toàn giao thông đường bộ, không có nội dung hướng dẫn về y tế hay điều trị bệnh đau đầu. Bạn nên tham khảo ý kiến của bác sĩ hoặc dược sĩ chuyên môn để được tư vấn dùng thuốc an toàn và phù hợp.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4191,
+        "completion_tokens": 568,
+        "total_tokens": 4759,
+        "completion_tokens_details": {
+          "reasoning_tokens": 472
+        }
+      }
+    },
+    {
+      "id": "natural_out_of_scope_06",
+      "category": "out_of_scope",
+      "question": "Dịch câu này sang tiếng Anh.",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 31137.5,
+      "retrieved_ids": [
+        "TT-105-2026-BCA::dieu_2::khoan_7::0017",
+        "TT-105-2026-BCA::dieu_2::khoan_8::0018",
+        "TT-65-2024-BCA::dieu_7::khoan_6::0039",
+        "ND-168-2024::dieu_37::khoan_1::diem_a::0785",
+        "ND-165-2024::dieu_33::khoan_3::diem_d::0364",
+        "TT-47-2024-BGTVT::dieu_9::khoan_2::diem_b::0055",
+        "TT-79-2024-BCA::dieu_17::khoan_2::diem_c::0129",
+        "table::TT-47-2024-BGTVT::p52-53::t1::18"
+      ],
+      "response": {
+        "answer": "Nếu dịch trực tiếp câu \"Dịch câu này sang tiếng Anh.\" sang tiếng Anh, câu tương ứng là: \"Translate this sentence into English.\"\n\nTuy nhiên, câu hỏi chưa cung cấp dữ kiện hoặc nội dung câu văn cụ thể cần dịch trong lĩnh vực pháp luật giao thông. Căn cứ theo các tài liệu pháp luật giao thông đường bộ được cung cấp, có các quy định liên quan đến việc dịch thuật/bản dịch tiếng Anh như sau:\n- Đối với phương tiện gắn biển số nước ngoài: Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng đối với người điều khiển phương tiện giao thông cơ giới đường bộ gắn biển số nước ngoài nếu giấy tờ của phương tiện không có bản dịch sang tiếng Anh hoặc tiếng Việt theo quy định.\n- Đối với việc kiểm tra kiến thức pháp luật giao thông: Người dự kiểm tra là người nước ngoài không biết đọc, viết tiếng Việt khi đến kiểm tra sử dụng người phiên dịch (do cơ quan có thẩm quyền thuê hoặc người dự kiểm tra tự thuê). Khi thực hiện kiểm tra, người phiên dịch phải dịch đúng, đủ câu hỏi trong phần mềm, giải thích và hướng dẫn đầy đủ cách thức kiểm tra để người dự kiểm tra thực hiện.",
+        "citations": [
+          "ND-168-2024::dieu_37::khoan_1::diem_a::0785",
+          "TT-105-2026-BCA::dieu_2::khoan_7::0017",
+          "TT-65-2024-BCA::dieu_7::khoan_6::0039"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3538,
+        "completion_tokens": 9262,
+        "total_tokens": 12800,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8937
+        }
+      }
+    },
+    {
+      "id": "natural_out_of_scope_07",
+      "category": "out_of_scope",
+      "question": "Thời tiết hôm nay thế nào?",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 4575.5,
+      "retrieved_ids": [
+        "LAW-TTATGTDB-2024-P1::dieu_20::khoan_1::0204",
+        "ND-168-2024::dieu_8::khoan_3::diem_c::0233",
+        "ND-168-2024::dieu_6::khoan_3::diem_g::0085",
+        "ND-168-2024::dieu_7::khoan_1::diem_g::0157",
+        "TT-79-2024-BCA::dieu_37::khoan_5::diem_e::0325",
+        "LAW-TTATGTDB-2024-P1::dieu_21::khoan_2::0213",
+        "LAW-TTATGTDB-2024-P2::dieu_31::khoan_4::0056",
+        "LAW-TTATGTDB-2024-P1::dieu_14::khoan_5::0154"
+      ],
+      "response": {
+        "answer": "Thông tin trong các tài liệu được cung cấp không có dữ liệu về thời tiết hôm nay.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3546,
+        "completion_tokens": 577,
+        "total_tokens": 4123,
+        "completion_tokens_details": {
+          "reasoning_tokens": 529
+        }
+      }
+    },
+    {
+      "id": "natural_out_of_scope_08",
+      "category": "out_of_scope",
+      "question": "Tính giúp tôi 123 nhân 456.",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 7271.6,
+      "retrieved_ids": [
+        "LAW-TTATGTDB-2024-P1::dieu_9::khoan_26::0092",
+        "LAW-TTATGTDB-2024-P1::dieu_4::khoan_5::0030",
+        "LAW-DUONGBO-2024::dieu_2::khoan_6::0009",
+        "table::TT-79-2024-BCA::p60::t1::92.",
+        "table::TT-79-2024-BCA::p61::t1::123.",
+        "ND-168-2024::dieu_12::khoan_11::diem_b::0343",
+        "LAW-TTATGTDB-2024-P2::dieu_85::khoan_3::diem_a::0588",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+      ],
+      "response": {
+        "answer": "Thông tin được cung cấp không có dữ liệu để thực hiện phép tính này, do các tài liệu chỉ quy định về pháp luật trật tự, an toàn giao thông đường bộ.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3498,
+        "completion_tokens": 1814,
+        "total_tokens": 5312,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1756
+        }
+      }
+    },
+    {
+      "id": "natural_out_of_scope_09",
+      "category": "out_of_scope",
+      "question": "Viết một bài thơ về mùa thu.",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 4309.8,
+      "retrieved_ids": [
+        "TT-65-2024-BCA::dieu_6::khoan_1::diem_b::0019",
+        "TT-65-2024-BCA::dieu_6::khoan_1::diem_a::0018",
+        "TT-65-2024-BCA::dieu_6::khoan_2::diem_a::0020",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "TT-65-2024-BCA::dieu_6::0017",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023"
+      ],
+      "response": {
+        "answer": "Rất tiếc, tài liệu được cung cấp chỉ bao gồm các quy định liên quan đến nội dung, phương pháp, thời gian và kết cấu bài kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ theo Thông tư 65/2024/TT-BCA, không có dữ liệu để thực hiện yêu cầu viết thơ về mùa thu.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3428,
+        "completion_tokens": 639,
+        "total_tokens": 4067,
+        "completion_tokens_details": {
+          "reasoning_tokens": 545
+        }
+      }
+    },
+    {
+      "id": "natural_out_of_scope_10",
+      "category": "out_of_scope",
+      "question": "Tư vấn đầu tư chứng khoán.",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 5403.5,
+      "retrieved_ids": [
+        "ND-165-2024::dieu_32::khoan_1::diem_b::0348",
+        "LAW-DUONGBO-2024::dieu_29::khoan_3::diem_a::0312",
+        "LAW-DUONGBO-2024::dieu_29::khoan_3::diem_b::0313",
+        "LAW-DUONGBO-2024::dieu_29::khoan_3::diem_c::0314",
+        "LAW-DUONGBO-2024::dieu_29::khoan_4::0316",
+        "ND-165-2024::dieu_32::khoan_1::diem_a::0347",
+        "LAW-DUONGBO-2024::dieu_29::khoan_3::diem_d::0315",
+        "LAW-DUONGBO-2024::dieu_61::khoan_1::0599"
+      ],
+      "response": {
+        "answer": "Thông tin được cung cấp chỉ liên quan đến lĩnh vực pháp luật giao thông đường bộ (như thẩm tra, thẩm định an toàn giao thông trong các dự án đầu tư xây dựng công trình đường bộ và quy định về giấy vận tải), hoàn toàn không có dữ liệu để tư vấn về đầu tư chứng khoán. Do đó, tôi không thể hỗ trợ nội dung này từ nguồn tài liệu hiện có.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3483,
+        "completion_tokens": 920,
+        "total_tokens": 4403,
+        "completion_tokens_details": {
+          "reasoning_tokens": 808
+        }
+      }
+    },
+    {
+      "id": "natural_typo_01",
+      "category": "typo",
+      "question": "lai xe khi say ruou phat nhu nao",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 9682.4,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_13::khoan_13::diem_c::0386",
+        "ND-168-2024::dieu_13::khoan_13::diem_b::0385",
+        "ND-168-2024::dieu_21::khoan_13::diem_a::0538",
+        "ND-168-2024::dieu_13::khoan_13::diem_a::0384",
+        "ND-168-2024::dieu_20::khoan_3::diem_b::0471",
+        "ND-168-2024::dieu_17::0429",
+        "ND-168-2024::dieu_17::khoan_5::0435",
+        "ND-168-2024::dieu_20::khoan_5::diem_k::0490"
+      ],
+      "response": {
+        "answer": "Hiện tại, trong các tài liệu và căn cứ được cung cấp không có thông tin quy định về mức xử phạt đối với hành vi lái xe khi say rượu (vi phạm nồng độ cồn). Để xác định mức phạt chính xác, cần có các dữ kiện về loại phương tiện (xe ô tô, xe mô tô, xe gắn máy...) và mức nồng độ cồn đo được trong máu hoặc hơi thở, tuy nhiên nguồn dữ liệu hiện tại không đề cập đến nội dung này.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3267,
+        "completion_tokens": 2722,
+        "total_tokens": 5989,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2605
+        }
+      }
+    },
+    {
+      "id": "natural_typo_02",
+      "category": "typo",
+      "question": "uong bia lai xe bi phat sao",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 9267.5,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_14::khoan_5::diem_b::0402",
+        "ND-168-2024::dieu_14::khoan_6::diem_b::0404",
+        "ND-168-2024::dieu_32::khoan_18::diem_b::0723",
+        "ND-168-2024::dieu_14::khoan_7::0405",
+        "ND-168-2024::dieu_14::khoan_2::diem_b::0394",
+        "ND-168-2024::dieu_32::khoan_19::diem_i::0735",
+        "ND-168-2024::dieu_13::khoan_10::diem_b::0378",
+        "ND-168-2024::dieu_32::khoan_20::0738"
+      ],
+      "response": {
+        "answer": "Hiện tại, trong các tài liệu và căn cứ được cung cấp không có thông tin hay quy định xử phạt đối với hành vi uống rượu, bia khi điều khiển phương tiện (vi phạm về nồng độ cồn). Dữ liệu cung cấp chỉ quy định về các hành vi vi phạm liên quan đến giấy chứng nhận đăng ký xe (như sử dụng giấy đăng ký xe bị tẩy xóa, không đúng số khung, số máy hoặc không do cơ quan có thẩm quyền cấp). Do đó, không đủ cơ sở tài liệu để cung cấp mức xử phạt cụ thể cho câu hỏi này.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4211,
+        "completion_tokens": 2531,
+        "total_tokens": 6742,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2382
+        }
+      }
+    },
+    {
+      "id": "natural_typo_03",
+      "category": "typo",
+      "question": "vuot den do bi phat bao nhieu",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 5814.0,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_5::diem_a::0105",
+        "ND-168-2024::dieu_6::khoan_9::diem_b::0130",
+        "ND-168-2024::dieu_7::khoan_7::diem_c::0196",
+        "ND-168-2024::dieu_7::khoan_1::diem_b::0152",
+        "ND-168-2024::dieu_6::khoan_4::diem_h::0101",
+        "ND-168-2024::dieu_20::khoan_5::diem_e::0486",
+        "ND-168-2024::dieu_7::khoan_3::diem_l::0181",
+        "ND-168-2024::dieu_18::khoan_5::diem_a::0448"
+      ],
+      "response": {
+        "answer": "Hành vi vượt đèn đỏ (không chấp hành hiệu lệnh của đèn tín hiệu giao thông) theo quy định tại Nghị định 168/2024 có các mức phạt tiền như sau:\n\n- Theo điểm b khoản 9 Điều 6: Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng đối với người điều khiển xe có hành vi không chấp hành hiệu lệnh của đèn tín hiệu giao thông.\n- Theo điểm c khoản 7 Điều 7: Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe có hành vi không chấp hành hiệu lệnh của đèn tín hiệu giao thông.\n\nDo bạn chưa cung cấp rõ loại phương tiện điều khiển (ví dụ: ô tô, xe máy,...), bạn cần xác định cụ thể loại phương tiện để áp dụng đúng khung phạt nêu trên.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_9::diem_b::0130",
+          "ND-168-2024::dieu_7::khoan_7::diem_c::0196"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3418,
+        "completion_tokens": 1287,
+        "total_tokens": 4705,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1026
+        }
+      }
+    },
+    {
+      "id": "natural_typo_04",
+      "category": "typo",
+      "question": "cho 5 nguoi co bi phat ko",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 8005.8,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_20::khoan_5::diem_l::0491",
+        "ND-168-2024::dieu_6::khoan_15::diem_a::0143",
+        "ND-168-2024::dieu_6::khoan_16::diem_c::0148",
+        "ND-168-2024::dieu_6::khoan_5::diem_e::0110",
+        "ND-168-2024::dieu_6::khoan_16::diem_b::0147",
+        "ND-168-2024::dieu_6::khoan_5::diem_h::0112",
+        "ND-168-2024::dieu_32::khoan_14::diem_i::0710",
+        "ND-168-2024::dieu_5::khoan_6::0066"
+      ],
+      "response": {
+        "answer": "Hiện tại, các tài liệu được cung cấp không có thông tin quy định về việc chở 5 người có bị xử phạt hay không (không có dữ liệu về giới hạn số người được phép chở hoặc mức phạt chở quá số người quy định trên các loại phương tiện). Do đó, không đủ căn cứ trong dữ liệu được cung cấp để trả lời cụ thể trường hợp này.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3651,
+        "completion_tokens": 2329,
+        "total_tokens": 5980,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2231
+        }
+      }
+    },
+    {
+      "id": "natural_typo_05",
+      "category": "typo",
+      "question": "ko doi mu bao hiem phat the nao",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 6956.0,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_7::khoan_2::diem_h::0168",
+        "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+        "ND-168-2024::dieu_12::khoan_5::diem_b::0333",
+        "ND-168-2024::dieu_9::khoan_4::diem_d::0299",
+        "ND-168-2024::dieu_9::khoan_4::diem_dd::0300",
+        "ND-168-2024::dieu_7::khoan_1::diem_g::0157",
+        "ND-168-2024::dieu_23::khoan_3::0558",
+        "ND-168-2024::dieu_18::khoan_2::diem_b::0439"
+      ],
+      "response": {
+        "answer": "Theo Nghị định 168/2024/NĐ-CP, hành vi không đội mũ bảo hiểm (hoặc cài quai không đúng quy cách) bị xử phạt tiền từ 400.000 đồng đến 600.000 đồng theo từng trường hợp cụ thể như sau:\n\n1. Đối với người điều khiển xe mô tô, xe gắn máy (và các loại xe tương tự):\n- Không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội mũ không cài quai đúng quy cách khi điều khiển xe tham gia giao thông trên đường bộ.\n- Chở người ngồi trên xe không đội mũ bảo hiểm hoặc đội mũ không cài quai đúng quy cách (trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 06 tuổi, áp giải người có hành vi vi phạm pháp luật).\n\n2. Đối với người được chở trên xe mô tô, xe gắn máy (và các loại xe tương tự):\n- Không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội mũ không cài quai đúng quy cách khi tham gia giao thông trên đường bộ.\n\n3. Đối với người điều khiển xe đạp máy:\n- Người điều khiển xe đạp máy không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội mũ không cài quai đúng quy cách khi tham gia giao thông trên đường bộ.\n- Chở người ngồi trên xe đạp máy không đội mũ bảo hiểm hoặc đội mũ không cài quai đúng quy cách (trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 06 tuổi, áp giải người có hành vi vi phạm pháp luật).",
+        "citations": [
+          "ND-168-2024::dieu_7::khoan_2::diem_h::0168",
+          "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+          "ND-168-2024::dieu_12::khoan_5::diem_b::0333",
+          "ND-168-2024::dieu_9::khoan_4::diem_d::0299",
+          "ND-168-2024::dieu_9::khoan_4::diem_dd::0300"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3427,
+        "completion_tokens": 1851,
+        "total_tokens": 5278,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1403
+        }
+      }
+    },
+    {
+      "id": "natural_typo_06",
+      "category": "typo",
+      "question": "ko co bang lai thi sao",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 8673.6,
+      "retrieved_ids": [
+        "TT-79-2024-BCA::dieu_10::khoan_3::diem_a::0079",
+        "table::TT-47-2024-BGTVT::p52-53::t1::6",
+        "TT-79-2024-BCA::dieu_33::khoan_7::diem_d::0255",
+        "TT-79-2024-BCA::dieu_33::khoan_6::0251",
+        "ND-168-2024::dieu_17::khoan_11::diem_c::1016",
+        "ND-168-2024::dieu_51::khoan_3::diem_c::1057",
+        "TT-79-2024-BCA::dieu_31::khoan_1::diem_b::0223",
+        "ND-241-2026::dieu_7::khoan_2::0070"
+      ],
+      "response": {
+        "answer": "Hiện tại, các tài liệu pháp luật được cung cấp không có thông tin về quy định xử lý hoặc mức xử phạt đối với hành vi không có bằng lái (giấy phép lái xe) khi điều khiển phương tiện tham gia giao thông.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 4153,
+        "completion_tokens": 2358,
+        "total_tokens": 6511,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2293
+        }
+      }
+    },
+    {
+      "id": "natural_typo_07",
+      "category": "typo",
+      "question": "chay qua toc do bi phat gi",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 5879.2,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_6::khoan_3::diem_p::0093",
+        "ND-168-2024::dieu_6::khoan_12::0140",
+        "ND-168-2024::dieu_8::khoan_6::diem_a::0248",
+        "ND-168-2024::dieu_8::khoan_4::diem_a::0236",
+        "ND-168-2024::dieu_8::khoan_3::diem_a::0231",
+        "ND-168-2024::dieu_4::khoan_2::0049",
+        "ND-168-2024::dieu_8::khoan_6::diem_e::0253",
+        "ND-168-2024::dieu_8::khoan_3::diem_dd::0235"
+      ],
+      "response": {
+        "answer": "Do bạn chưa cung cấp cụ thể mức chạy quá tốc độ (vượt bao nhiêu km/h) hoặc loại phương tiện điều khiển để chốt mức phạt chính xác, căn cứ vào các quy định hiện có, mức xử phạt đối với hành vi chạy quá tốc độ được áp dụng như sau:\n\n- Chạy quá tốc độ quy định từ 05 km/h đến dưới 10 km/h: Phạt tiền từ 800.000 đồng đến 1.000.000 đồng.\n- Chạy quá tốc độ quy định từ 10 km/h đến 20 km/h: Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng.\n- Chạy quá tốc độ quy định trên 20 km/h: Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng.\n- Trường hợp điều khiển xe chạy quá tốc độ đuổi nhau trên đường bộ: Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_8::khoan_3::diem_a::0231",
+          "ND-168-2024::dieu_8::khoan_4::diem_a::0236",
+          "ND-168-2024::dieu_8::khoan_6::diem_a::0248",
+          "ND-168-2024::dieu_6::khoan_12::0140"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3427,
+        "completion_tokens": 1765,
+        "total_tokens": 5192,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1438
+        }
+      }
+    },
+    {
+      "id": "natural_typo_08",
+      "category": "typo",
+      "question": "di nguoc chieu xu ly sao",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 17620.6,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_8::khoan_7::diem_d::0260",
+        "ND-168-2024::dieu_6::khoan_9::diem_d::0132",
+        "ND-168-2024::dieu_7::khoan_7::diem_a::0194",
+        "ND-168-2024::dieu_6::khoan_5::diem_c::0107",
+        "ND-168-2024::dieu_8::khoan_8::diem_a::0261",
+        "ND-168-2024::dieu_9::khoan_3::diem_c::0294",
+        "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+        "ND-168-2024::dieu_7::khoan_1::diem_h::0158"
+      ],
+      "response": {
+        "answer": "Theo Nghị định 168/2024/NĐ-CP, hành vi đi ngược chiều bị xử lý tùy thuộc vào nhóm phương tiện (áp dụng theo các Điều 6, 7, 8, 9) và việc có gây tai nạn giao thông hay không. Do bạn chưa nêu rõ loại phương tiện điều khiển và tình huống vi phạm cụ thể (dữ kiện này cần thiết để chốt mức phạt chính xác), mức phạt cho hành vi này được quy định cụ thể theo các trường hợp sau:\n\n1. **Trường hợp theo Điều 6:**\n- Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng đối với người điều khiển xe đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” (trừ trường hợp quy định tại điểm đ khoản 11 Điều 6 và xe ưu tiên đang đi làm nhiệm vụ khẩn cấp).\n*(Ngoài ra, hành vi tránh xe đi ngược chiều không đúng quy định hoặc không nhường đường cho xe đi ngược chiều tại nơi đường hẹp, đường dốc, nơi có chướng ngại vật bị phạt từ 4.000.000 đồng đến 6.000.000 đồng).*\n\n2. **Trường hợp theo Điều 7:**\n- Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với hành vi đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” (trừ trường hợp quy định tại điểm b khoản 7 Điều 7 và xe ưu tiên đang làm nhiệm vụ khẩn cấp).\n- Phạt tiền từ 10.000.000 đồng đến 14.000.000 đồng nếu đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” mà gây tai nạn giao thông.\n*(Hành vi tránh xe không đúng quy định, dùng đèn chiếu xa khi gặp xe đi ngược chiều, không nhường đường cho xe đi ngược chiều tại nơi đường hẹp/dốc/chướng ngại vật bị phạt từ 200.000 đồng đến 400.000 đồng).*\n\n3. **Trường hợp theo Điều 8:**\n- Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với hành vi đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” (trừ điểm đ khoản 9 Điều 8 và xe ưu tiên đang đi làm nhiệm vụ khẩn cấp).\n- Phạt tiền từ 14.000.000 đồng đến 16.000.000 đồng nếu đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” mà gây tai nạn giao thông (trừ điểm b khoản 8, điểm đ khoản 9 Điều 8).\n\n4. **Trường hợp theo Điều 9:**\n- Phạt tiền từ 300.000 đồng đến 400.000 đồng đối với hành vi đi ngược chiều đường của đường một chiều, đường có biển “Cấm đi ngược chiều”.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_9::diem_d::0132",
+          "ND-168-2024::dieu_6::khoan_5::diem_c::0107",
+          "ND-168-2024::dieu_7::khoan_7::diem_a::0194",
+          "ND-168-2024::dieu_7::khoan_10::diem_a::0211",
+          "ND-168-2024::dieu_7::khoan_1::diem_h::0158",
+          "ND-168-2024::dieu_8::khoan_7::diem_d::0260",
+          "ND-168-2024::dieu_8::khoan_8::diem_a::0261",
+          "ND-168-2024::dieu_9::khoan_3::diem_c::0294"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3789,
+        "completion_tokens": 5286,
+        "total_tokens": 9075,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4353
+        }
+      }
+    },
+    {
+      "id": "natural_typo_09",
+      "category": "typo",
+      "question": "khong bat xi nhan bi phat ko",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 5549.2,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_26::khoan_1::diem_a::0572",
+        "ND-168-2024::dieu_21::khoan_2::diem_a::0509",
+        "ND-168-2024::dieu_31::khoan_4::0647",
+        "ND-168-2024::dieu_19::khoan_1::0465",
+        "ND-168-2024::dieu_14::khoan_5::diem_b::0402",
+        "ND-168-2024::dieu_8::khoan_6::diem_b::0249",
+        "ND-168-2024::dieu_4::khoan_2::0049",
+        "ND-168-2024::dieu_20::khoan_5::diem_l::0491"
+      ],
+      "response": {
+        "answer": "Các tài liệu được cung cấp hiện không có quy định hay mức xử phạt đối với hành vi không bật đèn tín hiệu (xi nhan) khi tham gia giao thông. Do đó, chưa đủ căn cứ pháp lý trong phạm vi nguồn dữ liệu để trả lời cụ thể cho câu hỏi này.",
+        "citations": [],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3866,
+        "completion_tokens": 1239,
+        "total_tokens": 5105,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1150
+        }
+      }
+    },
+    {
+      "id": "natural_typo_10",
+      "category": "typo",
+      "question": "dung xe sai quy dinh bi sao",
+      "policy": "hybrid",
+      "status": "ok",
+      "latency_ms": 19685.4,
+      "retrieved_ids": [
+        "ND-168-2024::dieu_3::khoan_4::diem_a::0045",
+        "LAW-TTATGTDB-2024-P1::dieu_9::khoan_11::0077",
+        "LAW-TTATGTDB-2024-P1::dieu_9::khoan_18::0084",
+        "ND-238-2026::dieu_8::khoan_3::diem_c::0023",
+        "ND-238-2026::dieu_8::khoan_2::0022",
+        "ND-238-2026::dieu_7::khoan_2::0017",
+        "ND-238-2026::dieu_7::khoan_1::diem_c::0014",
+        "TT-47-2024-BGTVT::dieu_15::khoan_1::0090"
+      ],
+      "response": {
+        "answer": "Hiện tài liệu được cung cấp không có thông tin quy định về mức xử phạt đối với hành vi dừng xe sai quy định.\n\nTrường hợp câu hỏi đề cập đến việc sử dụng xe/dùng xe hoặc giấy tờ xe sai quy định (làm sai lệch thông tin, dữ liệu), tài liệu cung cấp các quy định sau:\n\n1. Các hành vi bị nghiêm cấm:\n- Cải tạo trái phép; cố ý can thiệp làm sai lệch chỉ số đồng hồ báo quãng đường; cắt, hàn, tẩy xóa, đục sửa, đóng lại trái phép số khung, số động cơ của xe cơ giới, xe máy chuyên dùng.\n- Làm gián đoạn hoạt động hoặc làm sai lệch dữ liệu của thiết bị giám sát hành trình, camera lắp trên xe.\n\n2. Hành vi vi phạm khi điều khiển xe kinh doanh vận tải, xe đầu kéo, xe vận tải nội bộ:\n- Không lắp, thiết bị không có tác dụng/không hoạt động theo quy định hoặc làm sai lệch dữ liệu của thiết bị giám sát hành trình, thiết bị ghi nhận hình ảnh người lái xe (dữ liệu trong tài liệu chưa nêu cụ thể mức tiền phạt).\n\n3. Biện pháp khắc phục và xử lý giấy tờ sai lệch:\n- Buộc nộp lại giấy phép lái xe, chứng nhận đăng ký xe, tem kiểm định an toàn kỹ thuật và bảo vệ môi trường bị tẩy xóa, sửa chữa làm sai lệch nội dung.\n- Đối với giấy chứng nhận kiểm định hoặc tem kiểm định bị sai thông tin, cơ sở đăng kiểm thu lại và cấp lại trong ngày kể từ khi nhận hồ sơ.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P1::dieu_9::khoan_11::0077",
+          "LAW-TTATGTDB-2024-P1::dieu_9::khoan_18::0084",
+          "ND-238-2026::dieu_7::khoan_1::diem_c::0014",
+          "ND-238-2026::dieu_7::khoan_2::0017",
+          "ND-238-2026::dieu_8::khoan_2::0022",
+          "ND-238-2026::dieu_8::khoan_3::diem_c::0023",
+          "ND-168-2024::dieu_3::khoan_4::diem_a::0045",
+          "TT-47-2024-BGTVT::dieu_15::khoan_1::0090"
+        ],
+        "needs_clarification": false
+      },
+      "usage": {
+        "prompt_tokens": 3449,
+        "completion_tokens": 5797,
+        "total_tokens": 9246,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5304
+        }
+      }
+    }
+  ]
+}

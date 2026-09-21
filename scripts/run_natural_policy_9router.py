@@ -30,16 +30,22 @@ def ask(url: str, key: str, model: str, question: str, evidence: list[dict]) -> 
         return parse_router_wire(resp.read().decode())
 
 def main() -> int:
-    p=argparse.ArgumentParser(); p.add_argument("--router-db",type=Path,default=Path(r"C:\Users\phamt\AppData\Roaming\9router\db\data.sqlite")); p.add_argument("--base-url",default="http://127.0.0.1:20128/v1"); p.add_argument("--model",default="ag/gemini-3.1-flash-lite"); p.add_argument("--chunks",type=Path,default=Path("data/laws/workspace_v2/build/candidate/corpus_v1_chunks.jsonl")); p.add_argument("--workers",type=int,default=4); p.add_argument("--out",type=Path,default=Path("data/laws/workspace_v2/eval/natural_policy_9router_v1.json")); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument("--router-db",type=Path,default=Path(r"C:\Users\phamt\AppData\Roaming\9router\db\data.sqlite")); p.add_argument("--base-url",default="http://127.0.0.1:20128/v1"); p.add_argument("--model",default="ag/gemini-3.8-flash-high"); p.add_argument("--chunks",type=Path,default=Path("data/laws/workspace_v2/build/candidate/corpus_v1_chunks.jsonl")); p.add_argument("--workers",type=int,default=4); p.add_argument("--out",type=Path,default=Path("data/laws/workspace_v2/eval/natural_policy_9router_v1.json")); a=p.parse_args()
     key=active_key(a.router_db); retriever=RuntimeRetriever(RuntimeRetrieverConfig(variant=RETRIEVER_BM25_SAFE_ROUTER,chunks_path=a.chunks,top_k=8)); rows=_cases(); index=retriever.chunks_by_id
     def one(row):
         start=time.perf_counter(); ret=retriever.retrieve(row["question"]); ids=list(ret.get("retrieved_chunk_ids") or [])[:8]; evidence=[{"chunk_id":i,"doc_id":index.get(i,{}).get("doc_id"),"text":index.get(i,{}).get("text")} for i in ids if i in index];
         try: raw,usage=ask(a.base_url,key,a.model,row["question"],evidence); status="ok"
         except Exception as exc: raw={"answer":"","citations":[],"error":str(exc)}; usage={}; status="error"
         return {**row,"policy":"hybrid","status":status,"latency_ms":round((time.perf_counter()-start)*1000,1),"retrieved_ids":ids,"response":raw,"usage":usage}
-    results=[]
+    # Exercise the real provider once before starting the worker pool. This
+    # prevents an unavailable gateway/model from producing 80 useless errors.
+    first = one(rows[0])
+    if first["status"] != "ok":
+        raise RuntimeError(f"9Router preflight failed: {first['response'].get('error', 'unknown error')}")
+    results=[first]
+    print(f"1/{len(rows)} (preflight ok)", flush=True)
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
-        futures=[ex.submit(one,row) for row in rows]
+        futures=[ex.submit(one,row) for row in rows[1:]]
         for f in as_completed(futures): results.append(f.result()); print(f"{len(results)}/{len(rows)}",flush=True)
     results.sort(key=lambda x:x["id"]); a.out.parent.mkdir(parents=True,exist_ok=True); a.out.write_text(json.dumps({"schema_version":"natural-policy-9router-v1","model":a.model,"case_count":len(results),"results":results},ensure_ascii=False,indent=2)+"\n",encoding="utf-8"); print(json.dumps({"case_count":len(results),"errors":sum(r["status"]!='ok' for r in results),"total_tokens":sum(int((r.get('usage') or {}).get('total_tokens') or 0) for r in results)},ensure_ascii=False)); return 0
 if __name__=="__main__": raise SystemExit(main())
