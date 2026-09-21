@@ -25,6 +25,7 @@ def _alcohol_violation(folded: str) -> bool:
     return (
         "nong do con" in folded
         or "say ruou" in folded
+        or "say" in folded
         or "ruou" in folded
         or "bia" in folded
         or ("mg/l" in folded and any(term in folded for term in ("do ", "con", "ruou", "bia")))
