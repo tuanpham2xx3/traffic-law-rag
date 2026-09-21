@@ -253,9 +253,10 @@ class UrlLibGeminiProvider:
     endpoint_template = "https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
     stream_endpoint_template = "https://generativelanguage.googleapis.com/v1beta/models/{model_id}:streamGenerateContent?alt=sse&key={api_key}"
 
-    def __init__(self, *, max_output_tokens: int = 8192, streaming_enabled: bool = False) -> None:
+    def __init__(self, *, max_output_tokens: int = 8192, streaming_enabled: bool = False, thinking_level: str | None = None) -> None:
         self.max_output_tokens = max(1, int(max_output_tokens))
         self.streaming_enabled = bool(streaming_enabled)
+        self.thinking_level = thinking_level or os.environ.get("GEMINI_THINKING_LEVEL")
 
     def generate(self, *, prompt: str, model_id: str, api_key: str, timeout_seconds: float) -> dict[str, Any]:
         generation_config: dict[str, Any] = {
@@ -271,6 +272,8 @@ class UrlLibGeminiProvider:
                     "thinkingConfig": {"thinkingLevel": "minimal"},
                 }
             )
+        elif self.thinking_level and self.thinking_level.lower() in {"minimal", "low", "medium", "high"}:
+            generation_config["thinkingConfig"] = {"thinkingLevel": self.thinking_level.lower()}
         payload = {
             "contents": [
                 {
@@ -438,6 +441,7 @@ class GeminiRuntime:
             self.provider = UrlLibGeminiProvider(
                 max_output_tokens=self.config.max_output_tokens,
                 streaming_enabled=self.config.provider_streaming_enabled,
+                thinking_level=os.environ.get("GEMINI_THINKING_LEVEL"),
             )
         else:
             self.provider = MockGeminiProvider()
