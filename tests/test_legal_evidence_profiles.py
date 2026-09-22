@@ -51,7 +51,7 @@ def test_rf15_attaches_profile_only_when_the_branch_is_reviewed() -> None:
     red_light = plan_situation("vuot den do bi phat sao")
     assert [scenario.evidence_profile_id for scenario in red_light.scenarios] == ["traffic_light_car", "traffic_light_motorcycle"]
     speeding = plan_situation("vuot toc do 12 km/h phat sao")
-    assert all(scenario.evidence_profile_id is None for scenario in speeding.scenarios)
+    assert [scenario.evidence_profile_id for scenario in speeding.scenarios] == ["speeding_car_10_20", None]
 
 
 def test_safe_retriever_exposes_profile_and_forces_its_target_chunk(tmp_path) -> None:
