@@ -129,7 +129,7 @@ def main() -> int:
     parser.add_argument("--base-url", default="https://apipl.tuanpq.com")
     parser.add_argument("--origin", default="https://pl.tuanpq.com")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--pace-seconds", type=float, default=10.5)
+    parser.add_argument("--pace-seconds", type=float, default=15.0)
     parser.add_argument("--skip-case", action="append", default=[])
     args = parser.parse_args()
 
