@@ -171,7 +171,7 @@ SMALLTALK_GREETING_NORMALIZED = {
 }
 SMALLTALK_POLITE_SUFFIXES = {"a", "ah", "nha", "nhe", "nhi", "ban", "ban nhe", "ban nha"}
 IDENTITY_SIGNALS = ("ban la ai", "dung model nao", "mo hinh nao", "ai tao ra ban")
-OUT_OF_SCOPE_COOKING_SIGNALS = ("nau an", "nau pho", "nau com", "cong thuc mon", "lam mon an")
+OUT_OF_SCOPE_COOKING_SIGNALS = ("nau an", "nau pho", "nau com", "cong thuc mon", "lam mon an", "phoi nhac", "lam nhac", "viet code", "lam tho")
 LEGAL_SIGNAL_NORMALIZED = (
     "phat",
     "xu phat",
