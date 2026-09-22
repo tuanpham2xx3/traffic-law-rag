@@ -56,8 +56,8 @@ PROFILES: tuple[LegalEvidenceProfile, ...] = (
     LegalEvidenceProfile("wrong_lane_car", "wrong_lane_change", "car", ("ND-168-2024::dieu_6::khoan_2::diem_a::0066",), ("vehicle_type",)),
     LegalEvidenceProfile("stopping_car", "stopping_parking", "car", ("ND-168-2024::dieu_6::khoan_2::diem_d::0069",), ("vehicle_type",)),
     LegalEvidenceProfile("modification_car", "modification_declaration", "car", ("ND-168-2024::dieu_32::khoan_2::diem_b::0583",), ("vehicle_type",)),
-    LegalEvidenceProfile("one_wheel_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_10::diem_b::0212",), ("vehicle_type",), ("mot banh",)),
-    LegalEvidenceProfile("weaving_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_9::diem_a::0169",), ("vehicle_type",), ("lang lach",)),
+    LegalEvidenceProfile("one_wheel_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_10::diem_b::0212",), ("vehicle_type",), ("mot banh|boc dau",)),
+    LegalEvidenceProfile("weaving_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_9::diem_a::0201",), ("vehicle_type",), ("lang lach|danh vong",)),
 )
 
 # Deliberately explicit: absence of a row is unsupported scope, never a claim
@@ -154,7 +154,15 @@ def resolve_evidence_profile(intent: str | None, vehicle_type: str | None, query
     for profile in PROFILES:
         if profile.intent != resolved_intent or profile.vehicle_type != vehicle_type:
             continue
-        if profile.query_terms and not all(term in folded for term in profile.query_terms):
+        # A term may describe a reviewed synonym group using ``a|b``. Every
+        # group is required, while any member inside a group may match. This
+        # lets raw colloquial text ("boc dau") and the canonical action
+        # ("chay bang mot banh") resolve to the same reviewed evidence without
+        # weakening unrelated profiles.
+        if profile.query_terms and not all(
+            any(option in folded for option in term.split("|"))
+            for term in profile.query_terms
+        ):
             continue
         if profile.minimum_speed_excess_kmh is not None:
             match = re.search(r"(?:vuot|qua)\s+toc do\s+(\d+(?:[,.]\d+)?)", folded)

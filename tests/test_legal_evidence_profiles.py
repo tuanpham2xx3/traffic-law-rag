@@ -40,6 +40,13 @@ def test_conditional_profiles_do_not_guess_missing_or_wrong_bands() -> None:
     assert resolve_evidence_profile("alcohol_violation", "car", "o to nong do con 0.5 mg/L khi tho").profile_id == "alcohol_car_high"
 
 
+def test_colloquial_vehicle_actions_resolve_only_their_reviewed_profiles() -> None:
+    assert resolve_evidence_profile("vehicle_law", "motorcycle", "boc dau xe may phat may").profile_id == "one_wheel_motorcycle"
+    assert resolve_evidence_profile("vehicle_law", "motorcycle", "dieu khien xe chay bang mot banh").profile_id == "one_wheel_motorcycle"
+    assert resolve_evidence_profile("vehicle_law", "motorcycle", "lang lach xe may phat sao").profile_id == "weaving_motorcycle"
+    assert resolve_evidence_profile("vehicle_law", "motorcycle", "danh vong tren duong").profile_id == "weaving_motorcycle"
+
+
 def test_rf15_attaches_profile_only_when_the_branch_is_reviewed() -> None:
     red_light = plan_situation("vuot den do bi phat sao")
     assert [scenario.evidence_profile_id for scenario in red_light.scenarios] == ["traffic_light_car", "traffic_light_motorcycle"]
