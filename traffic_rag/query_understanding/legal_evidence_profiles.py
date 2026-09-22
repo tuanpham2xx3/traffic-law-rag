@@ -43,7 +43,7 @@ PROFILES: tuple[LegalEvidenceProfile, ...] = (
     LegalEvidenceProfile("no_driver_license_car", "no_driver_license", "car", ("ND-168-2024::dieu_18::khoan_8::diem_b::0407",), ("vehicle_type",)),
     LegalEvidenceProfile("no_driver_license_motorcycle", "no_driver_license", "motorcycle", ("ND-168-2024::dieu_18::khoan_5::diem_a::0395",), ("vehicle_type",)),
     LegalEvidenceProfile("speeding_motorcycle_over_20", "speeding", "motorcycle", ("ND-168-2024::dieu_7::khoan_8::diem_a::0167",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=20.0),
-    LegalEvidenceProfile("speeding_car_10_20", "speeding", "car", ("ND-168-2024::dieu_6::khoan_5::diem_d::0108",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=10.0),
+    LegalEvidenceProfile("speeding_car_10_20", "speeding", "car", ("ND-168-2024::dieu_6::khoan_5::diem_dd::0109",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=10.0),
     LegalEvidenceProfile("alcohol_car_high", "alcohol_violation", "car", ("ND-168-2024::dieu_6::khoan_11::diem_a::0115",), ("vehicle_type", "alcohol_value", "alcohol_unit"), query_terms=("mg/l",), minimum_alcohol_value=0.4),
     # A user may describe the highest alcohol band qualitatively.  This profile
     # only selects the evidence; answer generation must still state that an
