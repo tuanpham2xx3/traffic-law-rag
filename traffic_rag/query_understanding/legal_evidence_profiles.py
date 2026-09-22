@@ -56,7 +56,7 @@ PROFILES: tuple[LegalEvidenceProfile, ...] = (
     LegalEvidenceProfile("wrong_lane_car", "wrong_lane_change", "car", ("ND-168-2024::dieu_6::khoan_2::diem_a::0066",), ("vehicle_type",)),
     LegalEvidenceProfile("stopping_car", "stopping_parking", "car", ("ND-168-2024::dieu_6::khoan_2::diem_d::0069",), ("vehicle_type",)),
     LegalEvidenceProfile("modification_car", "modification_declaration", "car", ("ND-168-2024::dieu_32::khoan_2::diem_b::0583",), ("vehicle_type",)),
-    LegalEvidenceProfile("one_wheel_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_10::diem_b::0212",), ("vehicle_type",), ("mot banh|boc dau",)),
+    LegalEvidenceProfile("one_wheel_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_11::diem_b::0214",), ("vehicle_type",), ("mot banh|boc dau",)),
     LegalEvidenceProfile("weaving_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_9::diem_a::0201",), ("vehicle_type",), ("lang lach|danh vong",)),
 )
 
