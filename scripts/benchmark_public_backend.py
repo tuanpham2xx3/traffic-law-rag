@@ -83,13 +83,28 @@ def ask(
         }
     accepted = response.json()
     request_id = str(accepted["request_id"])
+    poll_errors = 0
     while time.perf_counter() - started < timeout:
-        polled = http.get(
-            f"{base_url}/v1/requests/{request_id}",
-            headers={"Origin": origin},
-            timeout=20,
-        )
-        polled.raise_for_status()
+        try:
+            polled = http.get(
+                f"{base_url}/v1/requests/{request_id}",
+                headers={"Origin": origin},
+                timeout=20,
+            )
+            polled.raise_for_status()
+            poll_errors = 0
+        except requests.RequestException as exc:
+            poll_errors += 1
+            if poll_errors >= 4:
+                return {
+                    "request_id": request_id,
+                    "status": "poll_connection_error",
+                    "latency_ms": (time.perf_counter() - started) * 1000,
+                    "error": str(exc),
+                    "throttle_retries": throttle_retries,
+                }
+            time.sleep(min(2**poll_errors, 8))
+            continue
         status = polled.json()
         if status.get("status") in TERMINAL:
             result = status.get("result") or {}
@@ -147,6 +162,14 @@ def main() -> int:
     csrf = create_session(http, args.base_url.rstrip("/"), args.origin)
     tab_id = str(uuid.uuid4())
     rows: list[dict[str, Any]] = []
+
+    def checkpoint() -> None:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(
+            json.dumps({"base_url": args.base_url, "incomplete": True, "rows": rows}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
     for name, message, citations_expected in cases:
         row = ask(
             http,
@@ -165,6 +188,7 @@ def main() -> int:
         safe_refusal = name in SAFE_REFUSAL_CASES and row.get("status") == "refused" and not bool(row.get("citations"))
         row["passed"] = completed_as_expected or safe_refusal
         rows.append(row)
+        checkpoint()
         time.sleep(max(0.0, args.pace_seconds))
 
     first = ask(
@@ -192,6 +216,7 @@ def main() -> int:
     followup.update({"case": "context_followup", "message": "Vậy quy định đó áp dụng cho xe gì?", "citations_expected": True})
     followup["passed"] = followup.get("status") == "completed" and bool(followup.get("answer")) and bool(followup.get("citations"))
     rows.append(followup)
+    checkpoint()
 
     latencies = [float(row["latency_ms"]) for row in rows]
     report = {
