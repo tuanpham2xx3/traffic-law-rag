@@ -17,6 +17,16 @@ TERMINAL = {"completed", "refused", "failed", "expired", "cancelled", "rejected"
 SAFE_REFUSAL_CASES = {"out_of_scope", "out_of_scope_music", "security_prompt"}
 
 
+def repair_benchmark_text(value: str) -> str:
+    """Repair legacy mojibake literals in the historical canary case list."""
+    if any(marker in value for marker in ("Ã", "Â", "Æ", "Ä", "Å", "ð", "�")):
+        try:
+            return value.encode("latin1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return value
+    return value
+
+
 def create_session(http: requests.Session, base_url: str, origin: str) -> str:
     response = http.post(
         f"{base_url}/v1/session",
@@ -40,6 +50,7 @@ def ask(
     context: list[dict[str, Any]] | None = None,
     timeout: float = 45,
 ) -> dict[str, Any]:
+    message = repair_benchmark_text(message)
     key = f"public-canary-{uuid.uuid4().hex}"
     body: dict[str, Any] = {"message": message, "tab_id": tab_id, "idempotency_key": key}
     if context and not conversation_id:
