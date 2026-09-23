@@ -9,6 +9,7 @@ from traffic_rag.runtime.retriever import (
     RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
     RETRIEVER_BM25_SAFE_ROUTER,
     RETRIEVER_BM25_TEXT_NORMALIZED,
+    RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL,
     RETRIEVER_ROUTED_INTENT_RERANK,
     ROLLBACK_RETRIEVER_VARIANT,
     RuntimeRetriever,
@@ -21,6 +22,38 @@ from traffic_rag.runtime.retriever import (
 def test_config_defaults_to_safe_router_when_flag_absent():
     config = config_from_env({})
     assert config.variant == DEFAULT_RETRIEVER_VARIANT == RETRIEVER_BM25_SAFE_ROUTER
+
+
+def test_config_accepts_structural_candidate_without_changing_default():
+    config = config_from_env({"RETRIEVER_VARIANT": RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL})
+
+    assert config.variant == RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL
+    assert DEFAULT_RETRIEVER_VARIANT == RETRIEVER_BM25_SAFE_ROUTER
+
+
+def test_structural_candidate_uses_text_only_index_and_reports_completion(tmp_path):
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks = [
+        {"chunk_id": "D::dieu_3::khoan_4::diem_a::1", "doc_id": "D", "text": "a) Nộp trực tuyến.",
+         "article_path": {"article": "Điều 3", "clause": "4", "point": "a"}},
+        {"chunk_id": "D::dieu_3::khoan_4::diem_b::2", "doc_id": "D", "text": "b) Nộp trực tiếp.",
+         "article_path": {"article": "Điều 3", "clause": "4", "point": "b"}},
+        {"chunk_id": "D::dieu_3::khoan_4::diem_c::3", "doc_id": "D", "text": "c) Nộp qua bưu chính.",
+         "article_path": {"article": "Điều 3", "clause": "4", "point": "c"}},
+    ]
+    chunks_path.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in chunks) + "\n", encoding="utf-8")
+    retriever = RuntimeRetriever(RuntimeRetrieverConfig(
+        variant=RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL,
+        chunks_path=chunks_path,
+        top_k=2,
+        bm25_text_mode="enriched_text_lite",
+    ))
+
+    result = retriever.retrieve("Hồ sơ gồm những hình thức nộp nào?", request_id="structural")
+
+    assert result["bm25_text_mode"] == "text_only"
+    assert result["filters"]["router"] == RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL
+    assert result["filters"]["structural_completion"]["applied"] is True
 
 
 def test_text_normalized_variant_forces_text_only_index_and_keeps_safe_rollback(tmp_path):

@@ -25,12 +25,15 @@ from traffic_rag.query_understanding.legal_evidence_profiles import (
     resolve_evidence_profile,
     target_chunk_ids_for,
 )
+from traffic_rag.runtime.pre_langgraph_retriever import complete_structural_evidence, search_document_locked
 
 
 RETRIEVER_BM25_SAFE_ROUTER = "bm25_safe_router"
 RETRIEVER_ROUTED_INTENT_RERANK = "routed_intent_rerank"
 RETRIEVER_BM25_BASELINE = "bm25_baseline"
 RETRIEVER_BM25_TEXT_NORMALIZED = "bm25_text_normalized"
+RETRIEVER_BM25_TEXT_NORMALIZED_LOCATION_LOCKED = "bm25_text_normalized_location_locked"
+RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL = "bm25_location_locked_structural_completion"
 RETRIEVER_BM25_VALIDITY_CANDIDATE = "bm25_validity_candidate"
 RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE = "bm25_validity_location_locked_candidate"
 RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE = "framework_scenario_candidate"
@@ -42,6 +45,8 @@ ALLOWED_RETRIEVER_VARIANTS = {
     RETRIEVER_ROUTED_INTENT_RERANK,
     RETRIEVER_BM25_BASELINE,
     RETRIEVER_BM25_TEXT_NORMALIZED,
+    RETRIEVER_BM25_TEXT_NORMALIZED_LOCATION_LOCKED,
+    RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL,
     RETRIEVER_BM25_VALIDITY_CANDIDATE,
     RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
     RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
@@ -1253,6 +1258,13 @@ def run_variant(
             "query_strategy": "normalized_rerank",
             "text_mode": "text_only",
         }
+    if variant == RETRIEVER_BM25_TEXT_NORMALIZED_LOCATION_LOCKED:
+        return search_document_locked(index, query, top_k=top_k, query_date=query_date)
+    if variant == RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL:
+        rows, filters = search_document_locked(index, query, top_k=top_k, query_date=query_date)
+        rows, completion = complete_structural_evidence(index, query, rows, top_k=top_k)
+        return rows, {**filters, "router": RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL,
+                      "structural_completion": completion}
     if variant == RETRIEVER_BM25_VALIDITY_CANDIDATE:
         return search(index, query, top_k=top_k, query_strategy="normalized_rerank", query_date=query_date), {
             "router": "bm25_validity_candidate",
@@ -1344,7 +1356,11 @@ class RuntimeRetriever:
         if self._index is None:
             text_mode = (
                 "text_only"
-                if self.config.variant == RETRIEVER_BM25_TEXT_NORMALIZED
+                if self.config.variant in {
+                    RETRIEVER_BM25_TEXT_NORMALIZED,
+                    RETRIEVER_BM25_TEXT_NORMALIZED_LOCATION_LOCKED,
+                    RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL,
+                }
                 else self.config.bm25_text_mode
             )
             self._index = build_bm25_index(self.chunks, text_mode=text_mode)
@@ -1445,7 +1461,11 @@ class RuntimeRetriever:
             "candidate_k": candidate_pool_k,
             "bm25_text_mode": (
                 "text_only"
-                if self.config.variant == RETRIEVER_BM25_TEXT_NORMALIZED
+                if self.config.variant in {
+                    RETRIEVER_BM25_TEXT_NORMALIZED,
+                    RETRIEVER_BM25_TEXT_NORMALIZED_LOCATION_LOCKED,
+                    RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL,
+                }
                 else self.config.bm25_text_mode
             ),
             "latency_ms": latency_ms,
