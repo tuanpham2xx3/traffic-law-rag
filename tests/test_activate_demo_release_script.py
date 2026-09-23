@@ -32,3 +32,4 @@ def test_activation_does_not_hide_supervisor_start_failures() -> None:
     assert source.count("supervisorctl stop traffic-rag-api") == 2
     assert source.count("supervisorctl start traffic-rag-api") == 2
     assert "supervisorctl start traffic-rag-api >/dev/null || true" not in source
+    assert 'test -x "$new/deploy/tencent/run-api.sh"' in source

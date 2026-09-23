@@ -30,6 +30,7 @@ rollback() {
 trap 'rollback' ERR
 
 test -d "$new"
+test -x "$new/deploy/tencent/run-api.sh"
 test -d "$new_corpus"
 test -f "$env_backup"
 test -f "$release_env"
