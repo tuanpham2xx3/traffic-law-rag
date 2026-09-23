@@ -74,8 +74,26 @@ def _alpha_ratio(text: str) -> float:
     return sum(char.isupper() for char in letters) / len(letters)
 
 
+def _plain_heading_line(text: str) -> str:
+    """Remove presentation-only Markdown around an OCR heading.
+
+    Gemini/page cleanup may preserve headings as ``**Phụ lục II**``.  The
+    appendix detector operates on semantic text, so those wrappers must not
+    change the detected boundary.  Only edge markers are removed; meaningful
+    punctuation inside the heading is preserved.
+    """
+
+    line = _clean(text)
+    previous = None
+    while line != previous:
+        previous = line
+        line = re.sub(r"^(?:#{1,6}\s+|>{1,3}\s+)", "", line).strip()
+        line = re.sub(r"^(?:\*\*|__)(.*?)(?:\*\*|__)$", r"\1", line).strip()
+    return line
+
+
 def _is_appendix_heading(lines: list[str], index: int) -> tuple[str, str] | None:
-    line = _clean(lines[index])
+    line = _plain_heading_line(lines[index])
     match = APPENDIX_RE.match(line)
     if not match:
         return None
@@ -98,7 +116,7 @@ def _is_appendix_heading(lines: list[str], index: int) -> tuple[str, str] | None
 
 
 def _form_heading(lines: list[str], index: int) -> dict[str, Any] | None:
-    line = _clean(lines[index])
+    line = _plain_heading_line(lines[index])
     # Lowercase "mẫu ..." is usually a prose reference inside an amendment,
     # not the start of a printed form.  Real headings in this corpus use
     # "Mẫu", "MẪU", or "MAU" at the beginning of a line.

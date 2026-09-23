@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import sqlite3
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict
@@ -148,13 +150,35 @@ def _bundle(reviewed_root: Path, output: Path) -> None:
     output.write_text("\n".join(chunks), encoding="utf-8")
 
 
-def run(*, input_root: Path, out_root: Path, workers: int, model: str | None) -> dict[str, Any]:
+def _active_router_key() -> str:
+    configured = os.getenv("OCR_REVIEW_API_KEY", "").strip()
+    if configured:
+        return configured
+    database = Path(os.path.expandvars(r"%APPDATA%\9router\db\data.sqlite"))
+    if not database.is_file():
+        return ""
+    with sqlite3.connect(database) as connection:
+        row = connection.execute(
+            "SELECT key FROM apiKeys WHERE isActive = 1 ORDER BY createdAt DESC LIMIT 1"
+        ).fetchone()
+    return str(row[0]) if row else ""
+
+
+def run(*, input_root: Path, out_root: Path, workers: int, model: str | None, base_url: str | None = None) -> dict[str, Any]:
     source_files = _documents(input_root)
     items = [item for path in source_files for item in _pages(path)]
     if not items:
         raise ValueError(f"no page-marked Markdown documents under {input_root}")
 
-    config = ReviewerConfig.from_env()
+    env_config = ReviewerConfig.from_env()
+    config = ReviewerConfig(
+        base_url=(base_url or env_config.base_url).rstrip("/"),
+        api_key=env_config.api_key or _active_router_key(),
+        model=env_config.model,
+        timeout_seconds=env_config.timeout_seconds,
+        max_retries=env_config.max_retries,
+        cache_dir=out_root / "cache",
+    )
     if model:
         config = ReviewerConfig(
             base_url=config.base_url,
@@ -258,6 +282,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out-root", type=Path, default=Path("data/laws/workspace_v2/review/final_9router"))
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--model", default=None)
+    parser.add_argument("--base-url", default="http://127.0.0.1:20129/v1")
     args = parser.parse_args(argv)
     try:
         summary = run(
@@ -265,6 +290,7 @@ def main(argv: list[str] | None = None) -> int:
             out_root=args.out_root,
             workers=args.workers,
             model=args.model,
+            base_url=args.base_url,
         )
     except OcrReviewError as exc:
         print(f"9Router review failed: {exc}", file=sys.stderr)

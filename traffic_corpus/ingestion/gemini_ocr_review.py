@@ -6,6 +6,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -285,7 +286,13 @@ class NineRouterOcrReviewer:
 
 
 def _model_matches(requested: str, actual: str) -> bool:
-    return bool(actual) and requested.rsplit("/", 1)[-1].lower() == actual.rsplit("/", 1)[-1].lower()
+    def canonical(value: str) -> str:
+        name = value.rsplit("/", 1)[-1].lower()
+        # 9Router uses the suffix to select the reasoning profile but reports
+        # the underlying Gemini model name in the OpenAI-compatible response.
+        return re.sub(r"-(?:low|medium|high)$", "", name)
+
+    return bool(actual) and canonical(requested) == canonical(actual)
 
 
 def _parse_json_content(content: str) -> dict[str, Any]:

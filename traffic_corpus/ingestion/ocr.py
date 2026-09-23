@@ -136,7 +136,9 @@ def ocr_pdf_to_text(
     finally:
         doc.close()
 
-    merged = "\n\n".join(out_parts).strip()
+    # Keep a lossless page boundary. Splitting OCR output on blank lines later
+    # treats every paragraph as a PDF page (e.g. 40-page PDFs became 600 pages).
+    merged = "\f".join(out_parts).strip()
     if not merged:
         warnings.append("ocr_empty")
     return OcrResult(merged, warnings)
@@ -153,7 +155,7 @@ def extract_with_tesseract(
     result = ocr_pdf_to_text(pdf_path, dpi=dpi, timeout_seconds=timeout_seconds, max_pages=max_pages)
     blocks: list[ExtractBlock] = []
     if result.text.strip():
-        for index, page_text in enumerate(result.text.split("\n\n"), start=1):
+        for index, page_text in enumerate(result.text.split("\f"), start=1):
             if page_text.strip():
                 blocks.append(
                     ExtractBlock(

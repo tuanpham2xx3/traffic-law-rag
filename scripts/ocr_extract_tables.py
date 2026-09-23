@@ -5,12 +5,15 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
+import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from traffic_corpus.ingestion.gemini_ocr_review import (
     NineRouterOcrReviewer,
     OcrReviewError,
+    ReviewerConfig,
     _json_request,
     _model_matches,
     _parse_json_content,
@@ -34,6 +37,20 @@ Rules:
 """
 
 
+def _active_router_key() -> str:
+    configured = os.getenv("OCR_REVIEW_API_KEY", "").strip()
+    if configured:
+        return configured
+    database = Path(os.path.expandvars(r"%APPDATA%\9router\db\data.sqlite"))
+    if not database.is_file():
+        return ""
+    with sqlite3.connect(database) as connection:
+        row = connection.execute(
+            "SELECT key FROM apiKeys WHERE isActive = 1 ORDER BY createdAt DESC LIMIT 1"
+        ).fetchone()
+    return str(row[0]) if row else ""
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pdf", type=Path, required=True)
@@ -42,9 +59,17 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--dpi", type=int, default=220)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--base-url", default=os.getenv("OCR_REVIEW_BASE_URL", "http://127.0.0.1:20129/v1"))
+    parser.add_argument("--model", default=os.getenv("OCR_REVIEW_MODEL", "ag/gemini-3.1-pro-low"))
     args = parser.parse_args()
     pages = [int(value) for value in args.pages.split(",") if value.strip()]
-    reviewer = NineRouterOcrReviewer()
+    reviewer = NineRouterOcrReviewer(
+        ReviewerConfig(
+            base_url=args.base_url.rstrip("/"),
+            api_key=_active_router_key(),
+            model=args.model,
+        )
+    )
 
     def extract(page: int) -> dict[str, object]:
         image = base64.b64encode(_page_png(args.pdf, page, dpi=args.dpi)).decode("ascii")

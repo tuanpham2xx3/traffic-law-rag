@@ -92,6 +92,7 @@ def audit_candidate(path: Path, *, expected_pages: int | None = None) -> dict[st
         "missing_markers": sorted(expected - set(marker_sequence)),
         "deterministic_issue_count": len(issues),
         "deterministic_issue_types": dict(Counter(str(issue["type"]) for issue in issues)),
+        "deterministic_issue_examples": issues[:20],
         "unicode_control_count": len(controls),
         "unicode_controls": controls[:20],
         "suspicious_pattern_hits": {

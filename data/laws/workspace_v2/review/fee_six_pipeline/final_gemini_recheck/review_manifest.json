@@ -1,0 +1,32 @@
+{
+  "auto_applied_corrections": 9,
+  "cache_hits": 0,
+  "errors": 0,
+  "input_root": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\review\\fee_six_pipeline\\documents",
+  "output_root": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\review\\fee_six_pipeline\\final_gemini_recheck",
+  "pages": 71,
+  "preflight": {
+    "actual_model": "gemini-3.1-pro-low",
+    "model": "ag/gemini-3.1-pro-low",
+    "models_total": 20,
+    "ok": true
+  },
+  "production_data_modified": false,
+  "review_queue": 14,
+  "reviewer": {
+    "api_key": "***",
+    "base_url": "http://127.0.0.1:20129/v1",
+    "cache_dir": "data\\laws\\workspace_v2\\review\\fee_six_pipeline\\final_gemini_recheck\\cache",
+    "max_retries": 3,
+    "model": "ag/gemini-3.1-pro-low",
+    "timeout_seconds": 180
+  },
+  "schema_version": "ocr-9router-final-review-v1",
+  "source_files": 7,
+  "started_at": "2026-09-23T05:33:08.552408+00:00",
+  "verdicts": {
+    "clean": 62,
+    "issues_found": 9
+  },
+  "workers": 4
+}
