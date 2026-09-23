@@ -87,6 +87,7 @@ class GeminiRuntimeConfig:
     provider: str = "mock"
     model_id: str = DEFAULT_MODEL_ID
     api_keys: tuple[str, ...] = ()
+    antigravity_base_url: str = "http://127.0.0.1:8877/v1"
     request_timeout_seconds: float = 30.0
     max_output_tokens: int = 8192
     provider_streaming_enabled: bool = False
@@ -188,6 +189,7 @@ def config_from_env(
         provider=values.get("GEMINI_PROVIDER", "mock"),
         model_id=model_id,
         api_keys=api_keys,
+        antigravity_base_url=values.get("GEMINI_ANTIGRAVITY_BASE_URL", "http://127.0.0.1:8877/v1"),
         request_timeout_seconds=float(values.get("GEMINI_REQUEST_TIMEOUT_SECONDS", "30")),
         max_output_tokens=int(values.get("GEMINI_MAX_OUTPUT_TOKENS", "8192")),
         provider_streaming_enabled=parse_bool(values.get("GEMINI_PROVIDER_STREAMING_ENABLED"), default=False),
@@ -360,6 +362,57 @@ class UrlLibGeminiProvider:
         )
 
 
+class AntigravityProvider:
+    """OpenAI-compatible adapter for the local rotating Antigravity account pool."""
+
+    def __init__(self, *, base_url: str, max_output_tokens: int = 8192) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.max_output_tokens = max(1, int(max_output_tokens))
+
+    def generate(self, *, prompt: str, model_id: str, api_key: str, timeout_seconds: float) -> dict[str, Any]:
+        payload = {
+            "model": model_id,
+            "temperature": 0,
+            "max_tokens": self.max_output_tokens,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": "Chỉ trả về một JSON object hợp lệ đúng schema được yêu cầu."},
+                {"role": "user", "content": prompt},
+            ],
+        }
+        request = urllib.request.Request(
+            f"{self.base_url}/chat/completions",
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key or 'local-antigravity'}",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
+                body = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            error_class = "rate_limit" if exc.code == 429 else "quota_exceeded" if exc.code in {401, 403} else "provider_error"
+            raise GeminiRuntimeError(error_class) from exc
+        except TimeoutError as exc:
+            raise GeminiRuntimeError("timeout") from exc
+        except (OSError, ValueError) as exc:
+            raise GeminiRuntimeError("provider_error") from exc
+
+        choices = body.get("choices") or []
+        content = ((choices[0].get("message") or {}).get("content") or "") if choices else ""
+        parsed = parse_json_object_text(content)
+        if parsed is None:
+            parsed = {"answer": str(content), "citations": []}
+        usage = body.get("usage") or {}
+        return GeminiProviderResponse(parsed, usage={
+            "promptTokenCount": usage.get("prompt_tokens", 0),
+            "candidatesTokenCount": usage.get("completion_tokens", 0),
+            "totalTokenCount": usage.get("total_tokens", 0),
+        })
+
+
 def validate_structured_response(response: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(response, dict):
         raise GeminiRuntimeError("malformed_response")
@@ -442,6 +495,11 @@ class GeminiRuntime:
                 max_output_tokens=self.config.max_output_tokens,
                 streaming_enabled=self.config.provider_streaming_enabled,
                 thinking_level=os.environ.get("GEMINI_THINKING_LEVEL"),
+            )
+        elif self.config.provider == "antigravity":
+            self.provider = AntigravityProvider(
+                base_url=self.config.antigravity_base_url,
+                max_output_tokens=self.config.max_output_tokens,
             )
         else:
             self.provider = MockGeminiProvider()

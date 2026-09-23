@@ -1,4 +1,5 @@
 from traffic_rag.runtime.gemini import (
+    AntigravityProvider,
     GeminiRuntime,
     GeminiRuntimeConfig,
     MockGeminiProvider,
@@ -10,6 +11,48 @@ from traffic_rag.runtime.gemini import (
     redacted_key_id,
     final_response_text,
 )
+
+
+def test_antigravity_provider_parses_openai_compatible_json(monkeypatch):
+    class FakeResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def read(self):
+            return __import__("json").dumps({
+                "choices": [{"message": {"content": '{"answer":"ok","citations":["LAW-1"]}'}}],
+                "usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18},
+            }).encode()
+
+    requests = []
+    monkeypatch.setattr(
+        "traffic_rag.runtime.gemini.urllib.request.urlopen",
+        lambda request, **_kwargs: requests.append(request) or FakeResponse(),
+    )
+    provider = AntigravityProvider(base_url="http://127.0.0.1:8877/v1", max_output_tokens=2048)
+
+    response = provider.generate(prompt="prompt", model_id="gemini-3.8-flash-high", api_key="", timeout_seconds=10)
+
+    assert response == {"answer": "ok", "citations": ["LAW-1"]}
+    assert response.usage == {"promptTokenCount": 11, "candidatesTokenCount": 7, "totalTokenCount": 18}
+    assert requests[0].full_url == "http://127.0.0.1:8877/v1/chat/completions"
+
+
+def test_antigravity_env_uses_no_google_api_key_pool():
+    config = config_from_env({
+        "GEMINI_PROVIDER": "antigravity",
+        "GEMINI_PRIMARY_MODEL": "gemini-3.8-flash-high",
+        "GEMINI_ANTIGRAVITY_BASE_URL": "http://127.0.0.1:8877/v1",
+        "GEMINI_API_KEYS": "",
+    })
+
+    assert config.provider == "antigravity"
+    assert config.api_keys == ()
+    assert config.antigravity_base_url == "http://127.0.0.1:8877/v1"
+    assert isinstance(GeminiRuntime(config).provider, AntigravityProvider)
 
 
 def test_json_object_parser_accepts_gemma_markdown_fence():
