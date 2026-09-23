@@ -9,7 +9,7 @@ from traffic_rag.runtime.cache import sha256_text
 from traffic_rag.api import create_app
 from traffic_rag.auth.security import AccessVerifier, make_test_access_assertion
 from traffic_rag.config import ProductionConfig
-from traffic_rag.runtime import ProductionRuntime
+from traffic_rag.runtime import ProductionRuntime, _repair_mojibake_value
 from traffic_rag.state import SQLiteStateStore
 from traffic_rag.storage.sqlite import SQLiteStore
 from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig, RETRIEVER_BM25_SAFE_ROUTER
@@ -262,6 +262,28 @@ def test_rf15_runtime_blocks_vague_speeding_before_retriever_and_provider(tmp_pa
     assert result["status"] == "needs_clarification"
     assert result["meta"]["rf15"]["vague_query_blocked"] is True
     assert retriever.retrieve_calls == 0
+
+
+def test_rf15_broad_motorcycle_alcohol_query_reaches_retrieval(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(
+        responses=[{"answer": "Có các mức phạt theo nồng độ cồn.", "citations": ["chunk-1"]}]
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer(
+        {"request_id": "rf15-broad-alcohol", "query": "Lái xe máy sau khi uống rượu bị phạt như nào?"}
+    )
+
+    assert retriever.retrieve_calls == 1
+    assert result["source_verdict"] != "unsupported_scope"
+
+
+def test_mojibake_repair_handles_legacy_text_encoded_more_than_once():
+    broken = "TrÃ†Â°Ã¡Â»Âng hÃ¡Â»Â£p nÃƒÂ y"
+
+    assert _repair_mojibake_value(broken) == "Trường hợp này"
 
 
 def test_rf15_runtime_executes_isolated_vehicle_branches(tmp_path, monkeypatch):

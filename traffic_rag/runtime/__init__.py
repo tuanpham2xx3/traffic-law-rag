@@ -11,6 +11,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Protocol
 
+from ftfy import fix_text
+
 from traffic_rag.runtime.gemini import GeminiRuntime
 from traffic_rag.runtime.cache import CacheIdentity, build_cache_key, safe_metadata
 from traffic_rag.runtime.conversation_memory import (
@@ -96,12 +98,8 @@ MAX_PROMPT_CHARS_PER_CHUNK = 1400
 def _repair_mojibake_value(value: Any) -> Any:
     """Repair legacy double-decoded UTF-8 recursively at the API boundary."""
     if isinstance(value, str):
-        if not any(mark in value for mark in ("Ã", "Ä", "Æ", "Ð", "á»", "Â", "TrÆ", "TrÃ")):
-            return value
-        try:
-            return value.encode("latin1").decode("utf-8")
-        except (UnicodeEncodeError, UnicodeDecodeError):
-            return value
+        return fix_text(value)
+
     if isinstance(value, list):
         return [_repair_mojibake_value(item) for item in value]
     if isinstance(value, tuple):
@@ -368,6 +366,7 @@ class ProductionRuntime:
         rf15_enabled = False
         rf15_exact_bypass = False
         rf15_legal_candidate: Any | None = None
+        rf15_broad_alcohol = False
         legal_candidate_canary_assigned = False
         legal_candidate_selector_served = False
         if not self.ready:
@@ -418,6 +417,14 @@ class ProductionRuntime:
                 slot_trace.append({"stage": "action_fusion_decision", "status": "passed", "decision": "append_accepted_action_hints", "reason_codes": ["llm_action_source_grounded"], "output": {"action_count": len(accepted_action_hints), "query_sha256": sha256_text(query)}})
             multi_plan = build_legal_answer_plan(query, assisted_vehicle_type=effective_situation.vehicle_type)
             rf15_plan = plan_situation(query, max_scenarios=rf15_flags.max_scenarios, situation_override=effective_situation)
+            rf15_broad_alcohol = (
+                effective_situation.violation_type == "alcohol"
+                and (
+                    effective_situation.vehicle_type is None
+                    or effective_situation.alcohol_value is None
+                    or not effective_situation.alcohol_unit
+                )
+            )
             slot_trace.append({"stage": "situation_plan", "status": "passed", "decision": rf15_plan.action, "reason_codes": list(rf15_plan.reason_codes), "output": {"vehicle_type": effective_situation.vehicle_type, "scenario_count": len(rf15_plan.scenarios), "required_slots": _rf15_required_slots_for_trace(plan=rf15_plan, multi_plan=multi_plan)}})
             if effective_situation.vehicle_type != rule_situation.vehicle_type and effective_situation.vehicle_type in {"car", "motorcycle"}:
                 vehicle_query_term = "o to" if effective_situation.vehicle_type == "car" else "xe may"
@@ -522,6 +529,7 @@ class ProductionRuntime:
             if (
                 rf15_legal_candidate is None
                 and not rf15_mi_leaf
+                and not rf15_broad_alcohol
                 and (
                     not rf15_skip_slot_assist
                     or bool(
@@ -844,8 +852,7 @@ class ProductionRuntime:
         # cannot produce a citation-backed general answer.
         if (
             rf15_enabled
-            and effective_situation.violation_type == "alcohol"
-            and (effective_situation.vehicle_type is None or effective_situation.alcohol_value is None or not effective_situation.alcohol_unit)
+            and rf15_broad_alcohol
         ):
             retrieval_query = f"{retrieval_query} phương tiện nồng độ cồn mức phạt Điều 6 khoản 11 điểm a điểm b 50 mg/100 ml máu 0,25 mg/l khí thở 80 mg/100 ml máu 0,4 mg/l khí thở Nghị định 168/2024"
         assembled_context = assemble_recent_context(
