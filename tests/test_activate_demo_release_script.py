@@ -23,3 +23,12 @@ def test_activation_switches_and_rolls_back_corpus_atomically() -> None:
     assert 'old_corpus="$(readlink -f "$root/corpus/current")"' in source
     assert 'ln -sfn "$old_corpus" "$root/corpus/current"' in source
     assert 'ln -sfn "$new_corpus" "$root/corpus/current"' in source
+
+
+def test_activation_does_not_hide_supervisor_start_failures() -> None:
+    source = SCRIPT.read_text(encoding="utf-8")
+
+    assert "supervisorctl restart traffic-rag-api" not in source
+    assert source.count("supervisorctl stop traffic-rag-api") == 2
+    assert source.count("supervisorctl start traffic-rag-api") == 2
+    assert "supervisorctl start traffic-rag-api >/dev/null || true" not in source

@@ -24,7 +24,8 @@ rollback() {
     cp "$env_backup" "$root/secrets/runtime.env"
     chmod 600 "$root/secrets/runtime.env"
   fi
-  sudo -n supervisorctl restart traffic-rag-api >/dev/null || true
+  sudo -n supervisorctl stop traffic-rag-api >/dev/null || true
+  sudo -n supervisorctl start traffic-rag-api >/dev/null
 }
 trap 'rollback' ERR
 
@@ -37,8 +38,9 @@ cp "$release_env" "$root/secrets/runtime.env"
 chmod 600 "$root/secrets/runtime.env"
 ln -sfn "$new" "$root/app/current"
 ln -sfn "$new_corpus" "$root/corpus/current"
-sudo -n supervisorctl restart traffic-rag-api >/dev/null || true
-printf 'supervisor restart requested\n'
+sudo -n supervisorctl stop traffic-rag-api >/dev/null || true
+sudo -n supervisorctl start traffic-rag-api >/dev/null
+printf 'supervisor stop/start completed\n'
 
 ready=false
 for attempt in $(seq 1 120); do
