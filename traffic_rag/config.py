@@ -322,8 +322,11 @@ class ProductionConfig:
             raise ConfigError("production router_variant must be rule_router")
         if self.rollback_retriever != "bm25_safe_router" or self.rollback_retriever_variant != "bm25_safe_router":
             raise ConfigError("rollback retriever must remain bm25_safe_router")
-        if self.live_canary_candidate_retriever != "bm25_validity_location_locked_candidate":
-            raise ConfigError("live canary candidate must remain bm25_validity_location_locked_candidate")
+        if self.live_canary_candidate_retriever not in {
+            "bm25_validity_location_locked_candidate",
+            "bm25_location_locked_structural_completion",
+        }:
+            raise ConfigError("live canary candidate must be an approved location-locked BM25 candidate")
         if self.live_canary_control_retriever != "bm25_safe_router" or self.live_canary_rollback_retriever != "bm25_safe_router":
             raise ConfigError("live canary control and rollback retrievers must remain bm25_safe_router")
         if not 0.0 < float(self.live_canary_percent) <= 5.0:

@@ -13,9 +13,16 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from traffic_rag.runtime.retriever import (
+    RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL,
     RETRIEVER_BM25_SAFE_ROUTER,
     RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
 )
+
+
+APPROVED_LIVE_CANARY_CANDIDATES = {
+    RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
+    RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL,
+}
 
 
 PHASE19_LIVE_SCHEMA_VERSION = "phase19-live-canary-observation-v1"
@@ -93,8 +100,8 @@ class LocationLockedLiveCanaryConfig:
     config_version: str = RUNTIME_CANARY_CONFIG_VERSION
 
     def __post_init__(self) -> None:
-        if self.candidate_retriever != RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE:
-            raise ValueError("candidate_retriever must be bm25_validity_location_locked_candidate")
+        if self.candidate_retriever not in APPROVED_LIVE_CANARY_CANDIDATES:
+            raise ValueError("candidate_retriever must be an approved location-locked BM25 candidate")
         if self.control_retriever != RETRIEVER_BM25_SAFE_ROUTER:
             raise ValueError("control_retriever must be bm25_safe_router")
         if self.rollback_retriever != RETRIEVER_BM25_SAFE_ROUTER:
