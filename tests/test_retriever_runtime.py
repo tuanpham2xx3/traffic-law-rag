@@ -8,6 +8,7 @@ from traffic_rag.runtime.retriever import (
     RETRIEVER_BM25_VALIDITY_CANDIDATE,
     RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
     RETRIEVER_BM25_SAFE_ROUTER,
+    RETRIEVER_BM25_TEXT_NORMALIZED,
     RETRIEVER_ROUTED_INTENT_RERANK,
     ROLLBACK_RETRIEVER_VARIANT,
     RuntimeRetriever,
@@ -20,6 +21,37 @@ from traffic_rag.runtime.retriever import (
 def test_config_defaults_to_safe_router_when_flag_absent():
     config = config_from_env({})
     assert config.variant == DEFAULT_RETRIEVER_VARIANT == RETRIEVER_BM25_SAFE_ROUTER
+
+
+def test_text_normalized_variant_forces_text_only_index_and_keeps_safe_rollback(tmp_path):
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks = [
+        {
+            "chunk_id": "fee-rule",
+            "doc_id": "TT-55-2022-BTC",
+            "text": "Muc phi kiem dinh xe co gioi duong bo.",
+            "enriched_text_lite": "noise metadata unrelated",
+        }
+    ]
+    chunks_path.write_text(
+        "\n".join(json.dumps(row, ensure_ascii=False) for row in chunks) + "\n",
+        encoding="utf-8",
+    )
+    retriever = RuntimeRetriever(
+        RuntimeRetrieverConfig(
+            variant=RETRIEVER_BM25_TEXT_NORMALIZED,
+            chunks_path=chunks_path,
+            top_k=1,
+            bm25_text_mode="enriched_text_lite",
+        )
+    )
+
+    result = retriever.retrieve("phi dang kiem xe", request_id="text-normalized")
+
+    assert result["retrieved_chunk_ids"] == ["fee-rule"]
+    assert result["bm25_text_mode"] == "text_only"
+    assert result["filters"]["query_strategy"] == "normalized_rerank"
+    assert ROLLBACK_RETRIEVER_VARIANT == RETRIEVER_BM25_SAFE_ROUTER
 
 
 def test_infer_vehicle_type_accepts_short_specialized_vehicle_wording():

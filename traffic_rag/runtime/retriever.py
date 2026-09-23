@@ -30,6 +30,7 @@ from traffic_rag.query_understanding.legal_evidence_profiles import (
 RETRIEVER_BM25_SAFE_ROUTER = "bm25_safe_router"
 RETRIEVER_ROUTED_INTENT_RERANK = "routed_intent_rerank"
 RETRIEVER_BM25_BASELINE = "bm25_baseline"
+RETRIEVER_BM25_TEXT_NORMALIZED = "bm25_text_normalized"
 RETRIEVER_BM25_VALIDITY_CANDIDATE = "bm25_validity_candidate"
 RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE = "bm25_validity_location_locked_candidate"
 RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE = "framework_scenario_candidate"
@@ -40,12 +41,13 @@ ALLOWED_RETRIEVER_VARIANTS = {
     RETRIEVER_BM25_SAFE_ROUTER,
     RETRIEVER_ROUTED_INTENT_RERANK,
     RETRIEVER_BM25_BASELINE,
+    RETRIEVER_BM25_TEXT_NORMALIZED,
     RETRIEVER_BM25_VALIDITY_CANDIDATE,
     RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
     RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
     RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE,
 }
-CONFIG_VERSION = "r2-runtime-adapter-v2"
+CONFIG_VERSION = "r2-runtime-adapter-v3-text-normalized"
 
 
 DOC_HINTS = [
@@ -1245,6 +1247,12 @@ def run_variant(
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     if variant == RETRIEVER_BM25_BASELINE:
         return search(index, query, top_k=top_k), {"doc_id": None, "topic": None}
+    if variant == RETRIEVER_BM25_TEXT_NORMALIZED:
+        return search(index, query, top_k=top_k, query_strategy="normalized_rerank"), {
+            "router": RETRIEVER_BM25_TEXT_NORMALIZED,
+            "query_strategy": "normalized_rerank",
+            "text_mode": "text_only",
+        }
     if variant == RETRIEVER_BM25_VALIDITY_CANDIDATE:
         return search(index, query, top_k=top_k, query_strategy="normalized_rerank", query_date=query_date), {
             "router": "bm25_validity_candidate",
@@ -1334,7 +1342,12 @@ class RuntimeRetriever:
     @property
     def index(self) -> dict[str, Any]:
         if self._index is None:
-            self._index = build_bm25_index(self.chunks, text_mode=self.config.bm25_text_mode)
+            text_mode = (
+                "text_only"
+                if self.config.variant == RETRIEVER_BM25_TEXT_NORMALIZED
+                else self.config.bm25_text_mode
+            )
+            self._index = build_bm25_index(self.chunks, text_mode=text_mode)
         return self._index
 
     def retrieve(self, query: str, *, request_id: str | None = None, query_date: str | None = None) -> dict[str, Any]:
@@ -1430,7 +1443,11 @@ class RuntimeRetriever:
             "config_version": self.config.config_version,
             "top_k": self.config.top_k,
             "candidate_k": candidate_pool_k,
-            "bm25_text_mode": self.config.bm25_text_mode,
+            "bm25_text_mode": (
+                "text_only"
+                if self.config.variant == RETRIEVER_BM25_TEXT_NORMALIZED
+                else self.config.bm25_text_mode
+            ),
             "latency_ms": latency_ms,
             "cold_start": cold_start,
             "stage_timings_ms": {
