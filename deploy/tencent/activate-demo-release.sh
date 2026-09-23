@@ -34,6 +34,7 @@ test -x "$new/deploy/tencent/run-api.sh"
 test -d "$new_corpus"
 test -f "$env_backup"
 test -f "$release_env"
+PYTHONPATH="$new" "$root/venv/bin/python" -c 'import ftfy; import traffic_rag.api.local_main'
 printf 'switching %s -> %s\n' "$old" "$new"
 cp "$release_env" "$root/secrets/runtime.env"
 chmod 600 "$root/secrets/runtime.env"
