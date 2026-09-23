@@ -22,6 +22,7 @@ sys.path.insert(0, repo_root_text)
 
 from embedding.embed_index import main as build_embedding_index
 from traffic_corpus.chunking.__main__ import main as build_base_chunks
+from traffic_corpus.chunking.lookup import build_lookup
 from traffic_corpus.chunking.table_fact_chunks import build_review_index
 
 
@@ -102,6 +103,31 @@ def build_candidate(*, workspace: Path, repo_root: Path, documents_root: Path | 
         out_dir=candidate_dir,
     )
     candidate_chunks = candidate_dir / "corpus_v1_chunks.jsonl"
+    candidate_rows = [
+        json.loads(line)
+        for line in candidate_chunks.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    candidate_lookup = candidate_dir / "corpus_v1_lookup.json"
+    candidate_lookup.write_text(
+        json.dumps(build_lookup(candidate_rows), ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    candidate_stats = candidate_dir / "corpus_v1_stats.json"
+    candidate_stats.write_text(
+        json.dumps(
+            {
+                "chunks": len(candidate_rows),
+                "base_chunks": table_report["base_chunks"],
+                "table_fact_chunks": table_report["table_fact_chunks"],
+            },
+            ensure_ascii=False,
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
 
     manifest = {
         "schema_version": "clean-corpus-candidate-v2",
@@ -116,6 +142,8 @@ def build_candidate(*, workspace: Path, repo_root: Path, documents_root: Path | 
         "table_fact_chunks": table_report["table_fact_chunks"],
         "total_chunks": table_report["total_chunks"],
         "candidate_chunks": candidate_chunks.as_posix(),
+        "candidate_lookup": candidate_lookup.as_posix(),
+        "candidate_stats": candidate_stats.as_posix(),
         "output_root": build_root.as_posix(),
         "candidate_chunks_sha256": _sha256(candidate_chunks),
         "embedding_input_field": "enriched_text when present, otherwise text",
