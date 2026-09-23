@@ -99,7 +99,11 @@ nano /opt/traffic-rag/secrets/runtime.env
 Thêm secret thật, không ghi vào Git:
 
 ```env
-GEMINI_API_KEYS=KEY_1,KEY_2
+GEMINI_PROVIDER=antigravity
+GEMINI_PRIMARY_MODEL=gemini-3.8-flash-high
+GEMINI_ANTIGRAVITY_BASE_URL=http://127.0.0.1:8877/v1
+# Không cấu hình GEMINI_API_KEY/GEMINI_API_KEYS; account pool và xoay quota
+# do Antigravity proxy nội bộ quản lý.
 TRAFFIC_RAG_SESSION_SECRET=<chuoi-ngau-nhien-dai>
 ```
 
