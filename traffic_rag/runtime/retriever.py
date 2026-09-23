@@ -37,6 +37,7 @@ RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL = "bm25_location_locked_structural_com
 RETRIEVER_BM25_VALIDITY_CANDIDATE = "bm25_validity_candidate"
 RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE = "bm25_validity_location_locked_candidate"
 RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE = "framework_scenario_candidate"
+RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE = "structural_framework_rrf_candidate"
 RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE = "langgraph_scenario_candidate"
 DEFAULT_RETRIEVER_VARIANT = RETRIEVER_BM25_SAFE_ROUTER
 ROLLBACK_RETRIEVER_VARIANT = RETRIEVER_BM25_SAFE_ROUTER
@@ -50,6 +51,7 @@ ALLOWED_RETRIEVER_VARIANTS = {
     RETRIEVER_BM25_VALIDITY_CANDIDATE,
     RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE,
     RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
+    RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE,
     RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE,
 }
 CONFIG_VERSION = "r2-runtime-adapter-v3-text-normalized"
@@ -1241,6 +1243,44 @@ def _search_framework_scenario_candidate(
     return selected[:top_k], filters
 
 
+def _reciprocal_rank_fuse_rows(
+    primary_rows: list[dict[str, Any]],
+    secondary_rows: list[dict[str, Any]],
+    *,
+    top_k: int,
+    rrf_k: int = 60,
+) -> list[dict[str, Any]]:
+    """Fuse two rankings without allowing either retriever to dominate by score scale."""
+    scores: dict[str, float] = {}
+    rows_by_id: dict[str, dict[str, Any]] = {}
+    first_seen: dict[str, tuple[int, int]] = {}
+    sources: dict[str, list[str]] = {}
+    for source_index, (source_name, rows) in enumerate(
+        (("structural", primary_rows), ("framework", secondary_rows))
+    ):
+        for rank, row in enumerate(rows, start=1):
+            chunk_id = str(row.get("chunk_id") or "")
+            if not chunk_id:
+                continue
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1.0 / (rrf_k + rank)
+            rows_by_id.setdefault(chunk_id, dict(row))
+            first_seen.setdefault(chunk_id, (source_index, rank))
+            sources.setdefault(chunk_id, []).append(source_name)
+    ranked_ids = sorted(
+        scores,
+        key=lambda chunk_id: (-scores[chunk_id], first_seen[chunk_id], chunk_id),
+    )[:top_k]
+    return [
+        {
+            **rows_by_id[chunk_id],
+            "score": scores[chunk_id],
+            "source_rank": first_seen[chunk_id][1],
+            "source_variant": "+".join(sources[chunk_id]),
+        }
+        for chunk_id in ranked_ids
+    ]
+
+
 def run_variant(
     *,
     variant: str,
@@ -1275,6 +1315,34 @@ def run_variant(
         return _search_validity_location_locked(index, query, top_k=top_k, query_date=query_date)
     if variant == RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE:
         return _search_framework_scenario_candidate(index, query, top_k=top_k, candidate_k=candidate_k, query_date=query_date)
+    if variant == RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE:
+        structural_rows, structural_filters = search_document_locked(
+            index, query, top_k=top_k, query_date=query_date
+        )
+        structural_rows, completion = complete_structural_evidence(
+            index, query, structural_rows, top_k=top_k
+        )
+        framework_rows, framework_filters = _search_framework_scenario_candidate(
+            index,
+            query,
+            top_k=top_k,
+            candidate_k=candidate_k,
+            query_date=query_date,
+        )
+        rows = _reciprocal_rank_fuse_rows(
+            structural_rows,
+            framework_rows,
+            top_k=top_k,
+        )
+        return rows, {
+            "router": RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE,
+            "fusion": {"strategy": "rrf", "rrf_k": 60, "weights": [1.0, 1.0]},
+            "structural": {
+                "filters": structural_filters,
+                "structural_completion": completion,
+            },
+            "framework": framework_filters,
+        }
     if variant == RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE:
         rows, filters = _search_framework_scenario_candidate(index, query, top_k=top_k, candidate_k=candidate_k, query_date=query_date)
         filters = {
@@ -1360,6 +1428,7 @@ class RuntimeRetriever:
                     RETRIEVER_BM25_TEXT_NORMALIZED,
                     RETRIEVER_BM25_TEXT_NORMALIZED_LOCATION_LOCKED,
                     RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL,
+                    RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE,
                 }
                 else self.config.bm25_text_mode
             )
@@ -1385,14 +1454,33 @@ class RuntimeRetriever:
         search_latency_ms = (time.perf_counter() - search_started) * 1000
         candidate_pool_k = min(max(self.config.top_k, self.config.candidate_k), 50)
         pool_started = time.perf_counter()
+        candidate_pool_variant = self.config.variant
+        if self.config.variant == RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE:
+            # The fused top-k already paid for both rankers. Build the wider
+            # evidence pool from the structural route and retain fused rows at
+            # the front instead of running both rankers a second time at k=50.
+            candidate_pool_variant = RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL
         candidate_pool_rows, candidate_pool_filters = run_variant(
-            variant=self.config.variant,
+            variant=candidate_pool_variant,
             query=query,
             index=index,
             top_k=candidate_pool_k,
             candidate_k=self.config.candidate_k,
             query_date=query_date or self.config.query_date,
         )
+        if self.config.variant == RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE:
+            candidate_pool_rows = _merge_candidate_pool_rows(
+                rows,
+                candidate_pool_rows,
+                limit=candidate_pool_k,
+            )
+            candidate_pool_filters = {
+                **candidate_pool_filters,
+                "candidate_pool_merge": {
+                    "strategy": "fused_top_k_then_structural_pool",
+                    "bounded_k": candidate_pool_k,
+                },
+            }
         if self.config.variant == RETRIEVER_BM25_SAFE_ROUTER:
             fallback_rows = search(index, query, top_k=candidate_pool_k)
             candidate_pool_rows = _merge_candidate_pool_rows(
@@ -1465,6 +1553,7 @@ class RuntimeRetriever:
                     RETRIEVER_BM25_TEXT_NORMALIZED,
                     RETRIEVER_BM25_TEXT_NORMALIZED_LOCATION_LOCKED,
                     RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL,
+                    RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE,
                 }
                 else self.config.bm25_text_mode
             ),
