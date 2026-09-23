@@ -33,5 +33,7 @@ def test_activation_does_not_hide_supervisor_start_failures() -> None:
     assert source.count("supervisorctl start traffic-rag-api") == 2
     assert "supervisorctl start traffic-rag-api >/dev/null || true" not in source
     assert 'test -x "$new/deploy/tencent/run-api.sh"' in source
+    assert 'cd "$new"' in source
+    assert 'source "$release_env"' in source
     assert 'PYTHONPATH="$new" "$root/venv/bin/python" -c' in source
     assert "import ftfy; import traffic_rag.api.local_main" in source
