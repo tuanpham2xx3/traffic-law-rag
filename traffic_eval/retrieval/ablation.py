@@ -26,6 +26,12 @@ DEFAULT_GOLD_PATHS = [
 ]
 
 DOC_HINTS = [
+    ("08-VBHN-BTC-2023", ["van ban hop nhat 08", "08/vbhn-btc", "08-vbhn-btc"]),
+    ("ND-166-2024", ["nghi dinh 166", "nd 166", "nd-166", "166/2024/nd", "166/2024"]),
+    ("TT-11-2024-BGTVT", ["thong tu 11", "tt 11", "tt-11", "11/2024/tt"]),
+    ("TT-238-2016-TT-BTC", ["thong tu 238", "tt 238", "tt-238", "238/2016/tt"]),
+    ("TT-40-2025-BXD", ["thong tu 40", "tt 40", "tt-40", "40/2025/tt"]),
+    ("TT-55-2022-TT-BTC", ["thong tu 55", "tt 55", "tt-55", "55/2022/tt"]),
     ("ND-168-2024", ["nghi dinh 168", "nd 168", "nd-168", "168/2024/nd", "168/2024"]),
     ("ND-165-2024", ["nghi dinh 165", "nd 165", "nd-165", "165/2024/nd", "165/2024"]),
     ("TT-79-2024-BCA", ["thong tu 79", "tt 79", "tt-79", "79/2024/tt", "79/2024"]),

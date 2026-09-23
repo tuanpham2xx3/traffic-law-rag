@@ -1,0 +1,290 @@
+schema_version: fee-table-retrieval-smoke-v1
+evaluation_scope: indexability smoke only; synthetic queries are derived from verified
+  facts
+cases:
+- id: fee_table_smoke_001
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Xe ô tô tải có
+    khối lượng hàng chuyên chở cho phép tham gia giao thông trên 20 tấn, xe ô tô đầu
+    kéo có khối lượng kéo theo cho phép tham gia giao thông trên 20 tấn và các loại
+    xe ô tô chuyên dùng là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p5::vision-table::row-001
+  expected_fact_text: 'TT: 1; Loại xe cơ giới: Xe ô tô tải có khối lượng hàng chuyên
+    chở cho phép tham gia giao thông trên 20 tấn, xe ô tô đầu kéo có khối lượng kéo
+    theo cho phép tham gia giao thông trên 20 tấn và các loại xe ô tô chuyên dùng;
+    Mức giá: 570.'
+- id: fee_table_smoke_002
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Xe ô tô tải có
+    khối lượng hàng chuyên chở cho phép tham gia giao thông đến 2 tấn là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p5::vision-table::row-004
+  expected_fact_text: 'TT: 4; Loại xe cơ giới: Xe ô tô tải có khối lượng hàng chuyên
+    chở cho phép tham gia giao thông đến 2 tấn; Mức giá: 290.'
+- id: fee_table_smoke_003
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Rơ moóc, sơ mi
+    rơ moóc là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p5::vision-table::row-006
+  expected_fact_text: 'TT: 6; Loại xe cơ giới: Rơ moóc, sơ mi rơ moóc; Mức giá: 190.'
+- id: fee_table_smoke_004
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Xe ô tô chở người
+    từ 10 ghế đến 24 ghế (kể cả lái xe) là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p5::vision-table::row-009
+  expected_fact_text: 'TT: 9; Loại xe cơ giới: Xe ô tô chở người từ 10 ghế đến 24
+    ghế (kể cả lái xe); Mức giá: 290.'
+- id: fee_table_smoke_005
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Máy ủi công suất
+    đến 100 mã lực là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p6::vision-table::row-002
+  expected_fact_text: 'Máy làm đất và vật liệu. TT: 1; Loại Thiết bị kiểm định: Máy
+    ủi công suất đến 100 mã lực; Mức giá - Lần đầu: 350; Mức giá - Định kỳ: 280.'
+- id: fee_table_smoke_006
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Máy san công suất
+    đến 130 mã lực là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p6::vision-table::row-005
+  expected_fact_text: 'Máy làm đất và vật liệu. TT: 4; Loại Thiết bị kiểm định: Máy
+    san công suất đến 130 mã lực; Mức giá - Lần đầu: 460; Mức giá - Định kỳ: 375.'
+- id: fee_table_smoke_007
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Máy cạp thể tích
+    thùng chứa đến 24m³ là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p6::vision-table::row-007
+  expected_fact_text: 'Máy làm đất và vật liệu. TT: 6; Loại Thiết bị kiểm định: Máy
+    cạp thể tích thùng chứa đến 24m³; Mức giá - Lần đầu: 510; Mức giá - Định kỳ: 420.'
+- id: fee_table_smoke_008
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Máy xúc, đào, xúc
+    đào thể tích gầu trên 1m³ (*) là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p7::vision-table::row-002
+  expected_fact_text: 'TT: 9; Loại Thiết bị kiểm định: Máy xúc, đào, xúc đào thể tích
+    gầu trên 1m³ (*); Mức giá Lần đầu: 680; Mức giá Định kỳ: 540.'
+- id: fee_table_smoke_009
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Máy đóng cọc; máy
+    đóng, nhổ cọc hộ lan đường bộ là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p7::vision-table::row-006
+  expected_fact_text: 'Xe, máy thiết bị gia cố nền móng, mặt đường. TT: 3; Loại Thiết
+    bị kiểm định: Máy đóng cọc; máy đóng, nhổ cọc hộ lan đường bộ; Mức giá Lần đầu:
+    570; Mức giá Định kỳ: 460.'
+- id: fee_table_smoke_010
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Máy ép cọc bấc
+    thấm là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p7::vision-table::row-009
+  expected_fact_text: 'Xe, máy thiết bị gia cố nền móng, mặt đường. TT: 6; Loại Thiết
+    bị kiểm định: Máy ép cọc bấc thấm; Mức giá Lần đầu: 540; Mức giá Định kỳ: 430.'
+- id: fee_table_smoke_011
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Xe lu bánh thép
+    trên 5 tấn là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p7::vision-table::row-011
+  expected_fact_text: 'Xe, máy thiết bị gia cố nền móng, mặt đường. TT: 8; Loại Thiết
+    bị kiểm định: Xe lu bánh thép trên 5 tấn; Mức giá Lần đầu: 400; Mức giá Định kỳ:
+    320.'
+- id: fee_table_smoke_012
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Máy rải bê tông
+    các loại công suất đến 90 mã lực (67kW) là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p7::vision-table::row-014
+  expected_fact_text: 'Xe, máy thiết bị gia cố nền móng, mặt đường. TT: 11; Loại Thiết
+    bị kiểm định: Máy rải bê tông các loại công suất đến 90 mã lực (67kW); Mức giá
+    Lần đầu: 460; Mức giá Định kỳ: 370.'
+- id: fee_table_smoke_013
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Máy bơm bê tông;
+    xe bơm bê tông, phun bê tông là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p7::vision-table::row-018
+  expected_fact_text: 'Xe, máy và thiết bị sản xuất bê tông và vật liệu cho bê tông.
+    TT: 1; Loại Thiết bị kiểm định: Máy bơm bê tông; xe bơm bê tông, phun bê tông;
+    Mức giá Lần đầu: 350; Mức giá Định kỳ: 280.'
+- id: fee_table_smoke_014
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Xe địa hình, xe
+    chở hàng, xe phục vụ giải khát trong sân golf, xe lu cỏ trong sân golf, xe phun,
+    tưới dùng trong sân golf, xe phun, tưới chất lỏng, xe san cát trong sân golf,
+    khu giải trí là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p7::vision-table::row-022
+  expected_fact_text: 'Các loại xe máy chuyên dùng phục vụ trong sân golf, khu giải
+    trí. Loại Thiết bị kiểm định: Xe địa hình, xe chở hàng, xe phục vụ giải khát trong
+    sân golf, xe lu cỏ trong sân golf, xe phun, tưới dùng trong sân golf, xe phun,
+    tưới chất lỏng, xe san cát trong sân golf, khu giải trí; Mức giá Lần đầu: 290;
+    Mức giá Định kỳ: 190.'
+- id: fee_table_smoke_015
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Xe sơn kẻ đường,
+    xe quét đường, nhà xưởng; xe chuyên dùng trộn rác, khai thác gỗ, chở vật liệu
+    các loại là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p8::vision-table::row-003
+  expected_fact_text: 'Các loại xe máy chuyên dùng khác. TT: 2; Loại Thiết bị kiểm
+    định: Xe sơn kẻ đường, xe quét đường, nhà xưởng; xe chuyên dùng trộn rác, khai
+    thác gỗ, chở vật liệu các loại; Mức giá Lần đầu: 570; Mức giá Định kỳ: 460.'
+- id: fee_table_smoke_016
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Dưới 1 tấn là bao
+    nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p8::vision-table::row-007
+  expected_fact_text: 'Các loại thiết bị nâng: cần trục, xe nâng, cần cẩu có sức nâng
+    (**). TT: 1; Loại Thiết bị kiểm định: Dưới 1 tấn; Mức giá Lần đầu: 710; Mức giá
+    Định kỳ: 710.'
+- id: fee_table_smoke_017
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Trên 5 tấn đến
+    7,5 tấn là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p8::vision-table::row-010
+  expected_fact_text: 'Các loại thiết bị nâng: cần trục, xe nâng, cần cẩu có sức nâng
+    (**). TT: 4; Loại Thiết bị kiểm định: Trên 5 tấn đến 7,5 tấn; Mức giá Lần đầu:
+    1.410; Mức giá Định kỳ: 1.410.'
+- id: fee_table_smoke_018
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Trên 15 tấn đến
+    20 tấn là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p8::vision-table::row-013
+  expected_fact_text: 'Các loại thiết bị nâng: cần trục, xe nâng, cần cẩu có sức nâng
+    (**). TT: 7; Loại Thiết bị kiểm định: Trên 15 tấn đến 20 tấn; Mức giá Lần đầu:
+    2.810; Mức giá Định kỳ: 2.810.'
+- id: fee_table_smoke_019
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Trên 30 tấn đến
+    50 tấn là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p8::vision-table::row-015
+  expected_fact_text: 'Các loại thiết bị nâng: cần trục, xe nâng, cần cẩu có sức nâng
+    (**). TT: 9; Loại Thiết bị kiểm định: Trên 30 tấn đến 50 tấn; Mức giá Lần đầu:
+    3.790; Mức giá Định kỳ: 3.790.'
+- id: fee_table_smoke_020
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Trên 100 tấn là
+    bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p8::vision-table::row-018
+  expected_fact_text: 'Các loại thiết bị nâng: cần trục, xe nâng, cần cẩu có sức nâng
+    (**). TT: 12; Loại Thiết bị kiểm định: Trên 100 tấn; Mức giá Lần đầu: 5.610; Mức
+    giá Định kỳ: 5.610.'
+- id: fee_table_smoke_021
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Trên 1,0 m³ đến
+    2,5 m³ là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p8::vision-table::row-022
+  expected_fact_text: 'Các loại xi téc, bình nhiên liệu CNG, LPG (***). TT: 3; Loại
+    Thiết bị kiểm định: Trên 1,0 m³ đến 2,5 m³; Mức giá Lần đầu: 580; Mức giá Định
+    kỳ: 220.'
+- id: fee_table_smoke_022
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Trên 10m³ là bao
+    nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p8::vision-table::row-025
+  expected_fact_text: 'Các loại xi téc, bình nhiên liệu CNG, LPG (***). TT: 6; Loại
+    Thiết bị kiểm định: Trên 10m³; Mức giá Lần đầu: 710; Mức giá Định kỳ: 420.'
+- id: fee_table_smoke_023
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Soát xét hồ sơ
+    cho phép thi công cải tạo lần tiếp theo đối với xe cơ giới, xe máy chuyên dùng
+    là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p9::vision-table::row-002
+  expected_fact_text: 'TT: 2; Nội dung thẩm định thiết kế: Soát xét hồ sơ cho phép
+    thi công cải tạo lần tiếp theo đối với xe cơ giới, xe máy chuyên dùng; Mức giá:
+    150.'
+- id: fee_table_smoke_024
+  question: Theo biểu phí kiểm định hiện hành, mức áp dụng đối với Đánh giá, hiệu
+    chuẩn thiết bị kiểm tra xe cơ giới là bao nhiêu?
+  category: inspection_fee_table
+  difficulty: smoke
+  expected_doc_ids:
+  - 08-VBHN-BTC-2023
+  relevant_chunk_ids:
+  - table::08-VBHN-BTC-2023::p10::vision-table::row-003
+  expected_fact_text: 'TT: 1; Nội dung nghiệm thu cải tạo / Nội dung công việc: Đánh
+    giá, hiệu chuẩn thiết bị kiểm tra xe cơ giới; Mức giá: 450.'

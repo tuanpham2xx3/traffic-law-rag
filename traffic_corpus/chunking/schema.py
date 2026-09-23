@@ -130,6 +130,36 @@ CATALOG: dict[str, dict[str, list[str] | str]] = {
         "topics": ["vehicle_registration_plates"],
         "implements_laws": ["LAW-TTATGTDB-2024"],
     },
+    "08-VBHN-BTC-2023": {
+        "doc_role": "consolidated_fee_schedule",
+        "topics": ["inspection_procedures"],
+        "implements_laws": ["LAW-TTATGTDB-2024", "LAW-DUONGBO-2024"],
+    },
+    "ND-166-2024": {
+        "doc_role": "implementing_decree",
+        "topics": ["inspection_procedures", "procedures"],
+        "implements_laws": ["LAW-TTATGTDB-2024", "LAW-DUONGBO-2024"],
+    },
+    "TT-11-2024-BGTVT": {
+        "doc_role": "fee_circular",
+        "topics": ["inspection_procedures"],
+        "implements_laws": ["LAW-TTATGTDB-2024", "LAW-DUONGBO-2024"],
+    },
+    "TT-238-2016-TT-BTC": {
+        "doc_role": "fee_circular",
+        "topics": ["inspection_procedures"],
+        "implements_laws": ["LAW-TTATGTDB-2024", "LAW-DUONGBO-2024"],
+    },
+    "TT-40-2025-BXD": {
+        "doc_role": "fee_circular",
+        "topics": ["inspection_procedures"],
+        "implements_laws": ["LAW-TTATGTDB-2024", "LAW-DUONGBO-2024"],
+    },
+    "TT-55-2022-TT-BTC": {
+        "doc_role": "amending_circular",
+        "topics": ["inspection_procedures"],
+        "implements_laws": ["LAW-TTATGTDB-2024", "LAW-DUONGBO-2024"],
+    },
 }
 
 

@@ -128,3 +128,13 @@ def test_build_review_index_appends_facts_without_overwriting_base(tmp_path: Pat
     assert report["base_chunks"] == 1
     assert report["table_fact_chunks"] == 1
     assert (out / "corpus_v1_bm25.json").exists()
+
+
+def test_fee_table_fact_inherits_inspection_topic_and_role():
+    fact = _fact()
+    fact["doc_id"] = "08-VBHN-BTC-2023"
+
+    chunk = fact_to_chunk(fact)
+
+    assert chunk["topics"] == ["inspection_procedures"]
+    assert chunk["doc_role"] == "consolidated_fee_schedule"
