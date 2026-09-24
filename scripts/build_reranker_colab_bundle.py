@@ -152,7 +152,8 @@ OUTPUT.mkdir(parents=True, exist_ok=True)
 print("Bundle:", BUNDLE)
 print("Output:", OUTPUT)
 '''
-    install = '''!pip -q install "sentence-transformers>=5.1,<6" "datasets>=3,<5" "transformers>=4.48,<5" "accelerate>=1,<2" "optimum[onnxruntime]>=1.24,<3" scikit-learn
+    install = '''%pip -q install "protobuf>=5.29.1,<6" "sentence-transformers>=5.1,<6" "datasets>=3,<5" "transformers>=4.48,<5" "accelerate>=1,<2" "optimum[onnxruntime]>=1.24,<3" scikit-learn
+print("Training dependencies installed. Warnings about unused preinstalled Colab apps (for example gradio/diffusers) can be ignored.")
 '''
     train = f'''import json, hashlib, subprocess, sys, time
 from pathlib import Path

@@ -76,6 +76,7 @@ def test_notebook_is_one_click_and_persists_outputs_to_drive():
     assert "benchmark_results.json" in source
     assert "onnx" in source.lower()
     assert '"optimum-cli", "export", "onnx"' in source
+    assert '"protobuf>=5.29.1,<6"' in source
 
 
 def test_merge_rankings_keeps_order_and_deduplicates_fallbacks():
