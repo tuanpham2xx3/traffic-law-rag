@@ -77,9 +77,11 @@ def test_notebook_is_one_click_and_persists_outputs_to_drive():
     assert "benchmark_results.json" in source
     assert "onnx" in source.lower()
     assert '"optimum-cli", "export", "onnx"' in source
+    assert '"--library-name", "transformers"' in source
     assert '"protobuf>=5.29.1,<6"' in source
     assert '"sympy==1.13.3"' in source
     assert "import sympy.printing" in source
+    assert "%pip -q uninstall -y diffusers" in source
 
 
 def test_environment_check_notebook_covers_the_training_stack():

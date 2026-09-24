@@ -24,7 +24,8 @@ from traffic_rag.runtime.retriever import (
 
 BASELINE_VARIANT = "bm25_location_locked_structural_completion"
 BASE_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
-COLAB_INSTALL_SOURCE = '''%pip -q install "protobuf>=5.29.1,<6" "sympy==1.13.3" "sentence-transformers>=5.1,<6" "datasets>=3,<5" "transformers>=4.48,<5" "accelerate>=1,<2" "optimum[onnxruntime]>=1.24,<3" scikit-learn
+COLAB_INSTALL_SOURCE = '''%pip -q uninstall -y diffusers
+%pip -q install "protobuf>=5.29.1,<6" "sympy==1.13.3" "sentence-transformers>=5.1,<6" "datasets>=3,<5" "transformers>=4.48,<5" "accelerate>=1,<2" "optimum[onnxruntime]>=1.24,<3" scikit-learn
 '''
 
 
@@ -247,7 +248,7 @@ print(json.dumps(results, ensure_ascii=False, indent=2))
 '''
     export = '''import glob
 ONNX_DIR = OUTPUT / "onnx"
-subprocess.run(["optimum-cli", "export", "onnx", "--model", str(MODEL_DIR), "--task", "text-classification", str(ONNX_DIR)], check=True)
+subprocess.run(["optimum-cli", "export", "onnx", "--model", str(MODEL_DIR), "--task", "text-classification", "--library-name", "transformers", str(ONNX_DIR)], check=True)
 from onnxruntime.quantization import QuantType, quantize_dynamic
 onnx_files = list(ONNX_DIR.glob("*.onnx"))
 assert onnx_files, "Không tìm thấy ONNX sau export"
