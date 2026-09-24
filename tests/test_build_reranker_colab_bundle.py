@@ -109,6 +109,20 @@ def test_environment_check_notebook_covers_the_training_stack():
     assert "COLAB ENVIRONMENT: FAIL" in source
 
 
+def test_generated_notebook_python_cells_compile():
+    for notebook in (
+        build_notebook("TRAIN_COLAB/traffic-rag-reranker-v1"),
+        build_environment_check_notebook("TRAIN_COLAB/traffic-rag-reranker-v1"),
+    ):
+        for index, cell in enumerate(notebook["cells"]):
+            if cell.get("cell_type") != "code":
+                continue
+            source = "".join(cell.get("source", []))
+            if source.lstrip().startswith(("%", "!")):
+                continue
+            compile(source, f"cell-{index}", "exec")
+
+
 def test_merge_rankings_keeps_order_and_deduplicates_fallbacks():
     assert merge_rankings(["positive"], ["positive", "n1"], ["n1", "n2"]) == [
         "positive",

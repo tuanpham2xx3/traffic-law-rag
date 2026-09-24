@@ -154,8 +154,7 @@ OUTPUT.mkdir(parents=True, exist_ok=True)
 print("Bundle:", BUNDLE)
 print("Output:", OUTPUT)
 '''
-    install = COLAB_INSTALL_SOURCE + '''
-import sympy
+    smoke = '''import sympy
 import sympy.printing
 import torch
 print("Environment:", {"torch": torch.__version__, "sympy": sympy.__version__})
@@ -264,7 +263,7 @@ print("Hãy tải thư mục output hoặc dùng rclone để kéo về local.")
         "metadata": {"accelerator": "GPU", "kernelspec": {"name": "python3", "display_name": "Python 3"}, "colab": {"gpuType": "T4"}},
         "cells": [
             {"cell_type": "markdown", "metadata": {}, "source": ["# Traffic RAG reranker training\n", "Chọn T4 GPU rồi bấm **Run all**. Không sửa cell.\n"]},
-            code(setup), code(install), code(train), code(evaluate), code(export),
+            code(setup), code(COLAB_INSTALL_SOURCE), code(smoke), code(train), code(evaluate), code(export),
         ],
     }
 
@@ -361,11 +360,11 @@ report = {
 }
 report_path = ROOT / "environment_report.json"
 report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-print("\nReport:", report_path)
+print("\\nReport:", report_path)
 if report["status"] == "PASS":
-    print("\nCOLAB ENVIRONMENT: PASS - safe to run train_reranker.ipynb")
+    print("\\nCOLAB ENVIRONMENT: PASS - safe to run train_reranker.ipynb")
 else:
-    print("\nCOLAB ENVIRONMENT: FAIL")
+    print("\\nCOLAB ENVIRONMENT: FAIL")
     failed = [item for item in checks if not item["passed"]]
     raise RuntimeError("Preflight failed: " + "; ".join(f'{item["name"]}: {item["detail"]}' for item in failed))
 '''
