@@ -26,6 +26,7 @@ from traffic_rag.query_understanding.legal_evidence_profiles import (
     target_chunk_ids_for,
 )
 from traffic_rag.runtime.pre_langgraph_retriever import complete_structural_evidence, search_document_locked
+from traffic_rag.runtime.onnx_reranker import OnnxCrossEncoderReranker, RerankerLike, rerank_with_fallback
 
 
 RETRIEVER_BM25_SAFE_ROUTER = "bm25_safe_router"
@@ -172,6 +173,12 @@ class RuntimeRetrieverConfig:
     bm25_text_mode: str = "enriched_text_lite"
     query_date: str | None = None
     config_version: str = CONFIG_VERSION
+    reranker_enabled: bool = False
+    reranker_model_path: Path = Path("models/legal-reranker-int8/model-int8.onnx")
+    reranker_candidate_k: int = 20
+    reranker_batch_size: int = 4
+    reranker_max_latency_ms: float = 5000.0
+    reranker_threads: int = 2
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -201,6 +208,12 @@ def config_from_env(env: dict[str, str] | None = None) -> RuntimeRetrieverConfig
         variant=variant,
         bm25_text_mode=values.get("RETRIEVER_BM25_TEXT_MODE", "enriched_text_lite"),
         query_date=values.get("RETRIEVER_QUERY_DATE") or None,
+        reranker_enabled=values.get("TRAFFIC_RAG_RERANKER_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"},
+        reranker_model_path=Path(values.get("TRAFFIC_RAG_RERANKER_MODEL_PATH", "models/legal-reranker-int8/model-int8.onnx")),
+        reranker_candidate_k=max(1, int(values.get("TRAFFIC_RAG_RERANKER_CANDIDATE_K", "20"))),
+        reranker_batch_size=max(1, int(values.get("TRAFFIC_RAG_RERANKER_BATCH_SIZE", "4"))),
+        reranker_max_latency_ms=max(1.0, float(values.get("TRAFFIC_RAG_RERANKER_MAX_LATENCY_MS", "5000"))),
+        reranker_threads=max(1, int(values.get("TRAFFIC_RAG_RERANKER_THREADS", "2"))),
     )
 
 
@@ -1401,11 +1414,24 @@ def _merge_candidate_pool_rows(
 
 
 class RuntimeRetriever:
-    def __init__(self, config: RuntimeRetrieverConfig | None = None) -> None:
+    def __init__(self, config: RuntimeRetrieverConfig | None = None, *, reranker: RerankerLike | None = None) -> None:
         self.config = config or config_from_env()
         self._chunks: list[dict[str, Any]] | None = None
         self._chunks_by_id: dict[str, dict[str, Any]] | None = None
         self._index: dict[str, Any] | None = None
+        self._reranker = reranker
+
+    @property
+    def reranker(self) -> RerankerLike | None:
+        if not self.config.reranker_enabled:
+            return None
+        if self._reranker is None:
+            self._reranker = OnnxCrossEncoderReranker(
+                self.config.reranker_model_path,
+                batch_size=self.config.reranker_batch_size,
+                intra_op_threads=self.config.reranker_threads,
+            )
+        return self._reranker
 
     @property
     def chunks(self) -> list[dict[str, Any]]:
@@ -1452,7 +1478,8 @@ class RuntimeRetriever:
             query_date=query_date or self.config.query_date,
         )
         search_latency_ms = (time.perf_counter() - search_started) * 1000
-        candidate_pool_k = min(max(self.config.top_k, self.config.candidate_k), 50)
+        configured_pool_k = max(self.config.candidate_k, self.config.reranker_candidate_k if self.config.reranker_enabled else 0)
+        candidate_pool_k = min(max(self.config.top_k, configured_pool_k), 50)
         pool_started = time.perf_counter()
         candidate_pool_variant = self.config.variant
         if self.config.variant == RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE:
@@ -1497,6 +1524,23 @@ class RuntimeRetriever:
                 },
             }
         candidate_pool_latency_ms = (time.perf_counter() - pool_started) * 1000
+        reranker_metadata = {"enabled": self.config.reranker_enabled, "applied": False, "fallback": None, "latency_ms": 0.0}
+        if self.config.reranker_enabled:
+            try:
+                active_reranker = self.reranker
+            except Exception as exc:
+                active_reranker = None
+                reranker_metadata.update({"fallback": type(exc).__name__})
+            if active_reranker is not None:
+                rows, measured = rerank_with_fallback(
+                    query=query,
+                    rows=candidate_pool_rows[: self.config.reranker_candidate_k],
+                    chunks_by_id=self.chunks_by_id,
+                    reranker=active_reranker,
+                    top_k=self.config.top_k,
+                    max_latency_ms=self.config.reranker_max_latency_ms,
+                )
+                reranker_metadata.update(measured)
         ranking_started = time.perf_counter()
         ranked_chunks = []
         for rank, row in enumerate(rows, start=1):
@@ -1580,6 +1624,7 @@ class RuntimeRetriever:
                 "filters_applied": candidate_pool_filters,
             },
             "filters": filters,
+            "reranker": reranker_metadata,
             "error": None,
             "fallback": None,
         }

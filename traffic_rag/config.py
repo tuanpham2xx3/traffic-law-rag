@@ -134,6 +134,12 @@ class ProductionConfig:
     router_variant: str = "rule_router"
     rollback_retriever: str = "bm25_safe_router"
     rollback_retriever_variant: str = "bm25_safe_router"
+    reranker_enabled: bool = False
+    reranker_model_path: Path = DEFAULT_ROOT / "models" / "legal-reranker-int8" / "model-int8.onnx"
+    reranker_candidate_k: int = 20
+    reranker_batch_size: int = 4
+    reranker_max_latency_ms: float = 5000.0
+    reranker_threads: int = 2
     live_canary_enabled: bool = False
     live_canary_capture_enabled: bool = False
     live_canary_percent: float = 5.0
@@ -478,6 +484,43 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         default_retriever=values.get("TRAFFIC_RAG_DEFAULT_RETRIEVER", "bm25_safe_router"),
         rollback_retriever=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
         rollback_retriever_variant=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
+        reranker_enabled=_bool(
+            "TRAFFIC_RAG_RERANKER_ENABLED",
+            values.get("TRAFFIC_RAG_RERANKER_ENABLED"),
+            default=False,
+        ),
+        reranker_model_path=_path(
+            values.get("TRAFFIC_RAG_RERANKER_MODEL_PATH"),
+            root / "models" / "legal-reranker-int8" / "model-int8.onnx",
+        ),
+        reranker_candidate_k=_int_between(
+            "TRAFFIC_RAG_RERANKER_CANDIDATE_K",
+            values.get("TRAFFIC_RAG_RERANKER_CANDIDATE_K"),
+            default=20,
+            minimum=5,
+            maximum=50,
+        ),
+        reranker_batch_size=_int_between(
+            "TRAFFIC_RAG_RERANKER_BATCH_SIZE",
+            values.get("TRAFFIC_RAG_RERANKER_BATCH_SIZE"),
+            default=4,
+            minimum=1,
+            maximum=16,
+        ),
+        reranker_max_latency_ms=_float_between(
+            "TRAFFIC_RAG_RERANKER_MAX_LATENCY_MS",
+            values.get("TRAFFIC_RAG_RERANKER_MAX_LATENCY_MS"),
+            default=5000.0,
+            minimum=100.0,
+            maximum=10000.0,
+        ),
+        reranker_threads=_int_between(
+            "TRAFFIC_RAG_RERANKER_THREADS",
+            values.get("TRAFFIC_RAG_RERANKER_THREADS"),
+            default=2,
+            minimum=1,
+            maximum=4,
+        ),
         live_canary_enabled=_bool(
             "TRAFFIC_RAG_LIVE_CANARY_ENABLED",
             values.get("TRAFFIC_RAG_LIVE_CANARY_ENABLED"),

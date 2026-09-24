@@ -295,6 +295,12 @@ class ProductionRuntime:
             RuntimeRetrieverConfig(
                 variant=variant,
                 chunks_path=self.config.chunks_path,
+                reranker_enabled=self.config.reranker_enabled,
+                reranker_model_path=self.config.reranker_model_path,
+                reranker_candidate_k=self.config.reranker_candidate_k,
+                reranker_batch_size=self.config.reranker_batch_size,
+                reranker_max_latency_ms=self.config.reranker_max_latency_ms,
+                reranker_threads=self.config.reranker_threads,
             )
         )
         self._retrievers[variant] = retriever

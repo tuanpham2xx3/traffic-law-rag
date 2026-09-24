@@ -156,3 +156,24 @@ def test_production_config_accepts_tmp_paths(tmp_path: Path) -> None:
 
     assert config.sqlite_path == tmp_path / "state" / "runtime.sqlite3"
     assert config.corpus_dir == tmp_path / "corpus" / "current"
+
+
+def test_production_config_parses_cpu_reranker_settings(tmp_path: Path) -> None:
+    model_path = tmp_path / "model-int8.onnx"
+    config = load_production_config(
+        {
+            "TRAFFIC_RAG_RERANKER_ENABLED": "true",
+            "TRAFFIC_RAG_RERANKER_MODEL_PATH": str(model_path),
+            "TRAFFIC_RAG_RERANKER_CANDIDATE_K": "20",
+            "TRAFFIC_RAG_RERANKER_BATCH_SIZE": "4",
+            "TRAFFIC_RAG_RERANKER_MAX_LATENCY_MS": "2500",
+            "TRAFFIC_RAG_RERANKER_THREADS": "2",
+        }
+    )
+
+    assert config.reranker_enabled is True
+    assert config.reranker_model_path == model_path
+    assert config.reranker_candidate_k == 20
+    assert config.reranker_batch_size == 4
+    assert config.reranker_max_latency_ms == 2500
+    assert config.reranker_threads == 2

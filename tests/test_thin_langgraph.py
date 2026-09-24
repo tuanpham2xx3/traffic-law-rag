@@ -22,7 +22,7 @@ def _runtime(tmp_path: Path) -> ThinLangGraphRuntime:
 def test_thin_langgraph_routes_natural_scenario_to_rrf(tmp_path):
     result = _runtime(tmp_path).invoke("Tôi đi xe máy vượt đèn đỏ thì bị phạt thế nào?")
     assert result["underlying_retriever"] == RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE
-    assert result["trace"] == ["classify", "retrieve", "finalize"]
+    assert result["trace"] == ["classify", "retrieve", "rerank", "finalize"]
     assert result["model_calls"] == 0
 
 
@@ -42,3 +42,70 @@ def test_thin_langgraph_keeps_unparsed_legal_query_on_structural_bm25(tmp_path):
     result = _runtime(tmp_path).invoke("Phí đăng kiểm được quy định thế nào?")
     assert result["underlying_retriever"] == RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE
     assert result["fallback_used"] is False
+
+
+def test_thin_langgraph_runs_reranker_as_explicit_node(tmp_path, monkeypatch):
+    chunks = tmp_path / "chunks.jsonl"
+    chunks.write_text(
+        '{"chunk_id":"a","doc_id":"law","text":"first"}\n'
+        '{"chunk_id":"b","doc_id":"law","text":"second"}\n',
+        encoding="utf-8",
+    )
+
+    def fake_run_variant(**kwargs):
+        return [
+            {"chunk_id": "a", "doc_id": "law", "score": 2.0},
+            {"chunk_id": "b", "doc_id": "law", "score": 1.0},
+        ], {}
+
+    class ReverseReranker:
+        def rerank(self, query, rows, chunks_by_id, *, top_k):
+            return list(reversed(rows))[:top_k]
+
+    monkeypatch.setattr("traffic_rag.orchestration.thin_langgraph.run_variant", fake_run_variant)
+    runtime = ThinLangGraphRuntime(
+        chunks,
+        top_k=1,
+        candidate_k=2,
+        reranker_enabled=True,
+        reranker=ReverseReranker(),
+    )
+
+    result = runtime.invoke("question")
+
+    assert result["trace"] == ["classify", "retrieve", "rerank", "finalize"]
+    assert [row["chunk_id"] for row in result["ranked_rows"]] == ["b"]
+    assert result["reranker"]["applied"] is True
+
+
+def test_thin_langgraph_preserves_retrieval_order_when_reranker_fails(tmp_path, monkeypatch):
+    chunks = tmp_path / "chunks.jsonl"
+    chunks.write_text(
+        '{"chunk_id":"a","doc_id":"law","text":"first"}\n'
+        '{"chunk_id":"b","doc_id":"law","text":"second"}\n',
+        encoding="utf-8",
+    )
+
+    def fake_run_variant(**kwargs):
+        return [
+            {"chunk_id": "a", "doc_id": "law", "score": 2.0},
+            {"chunk_id": "b", "doc_id": "law", "score": 1.0},
+        ], {}
+
+    class BrokenReranker:
+        def rerank(self, query, rows, chunks_by_id, *, top_k):
+            raise RuntimeError("private model detail")
+
+    monkeypatch.setattr("traffic_rag.orchestration.thin_langgraph.run_variant", fake_run_variant)
+    result = ThinLangGraphRuntime(
+        chunks,
+        top_k=1,
+        candidate_k=2,
+        reranker_enabled=True,
+        reranker=BrokenReranker(),
+    ).invoke("question")
+
+    assert [row["chunk_id"] for row in result["ranked_rows"]] == ["a"]
+    assert result["reranker"]["applied"] is False
+    assert result["reranker"]["fallback"] == "RuntimeError"
+    assert "private model detail" not in str(result["reranker"])
