@@ -1,0 +1,86 @@
+import json
+from pathlib import Path
+
+from scripts.build_reranker_colab_bundle import (
+    build_examples,
+    build_notebook,
+    merge_rankings,
+    split_grouped_cases,
+    validate_no_leakage,
+)
+
+
+def test_grouped_split_keeps_shared_positive_chunks_together():
+    cases = [
+        {"id": "a", "relevant_chunk_ids": ["same"]},
+        {"id": "b", "relevant_chunk_ids": ["same"]},
+        {"id": "c", "relevant_chunk_ids": ["other"]},
+        {"id": "d", "relevant_chunk_ids": ["third"]},
+    ]
+    splits = split_grouped_cases(cases, seed=20260924)
+    owner = {
+        case["id"]: split
+        for split, rows in splits.items()
+        for case in rows
+    }
+    assert owner["a"] == owner["b"]
+    validate_no_leakage(splits)
+
+
+def test_build_examples_excludes_gold_chunks_from_hard_negatives():
+    chunks = {
+        "p": {"chunk_id": "p", "doc_id": "law", "text": "positive"},
+        "n1": {"chunk_id": "n1", "doc_id": "law", "text": "negative one"},
+        "n2": {"chunk_id": "n2", "doc_id": "law", "text": "negative two"},
+    }
+    cases = [
+        {
+            "id": "case-1",
+            "query": "question",
+            "relevant_chunk_ids": ["p"],
+            "expected_doc_ids": ["law"],
+        }
+    ]
+    rankings = {"case-1": ["p", "n1", "n2"]}
+    rows = build_examples(cases, rankings, chunks, max_negatives=2)
+    assert len(rows) == 1
+    assert rows[0]["positive"]["chunk_id"] == "p"
+    assert [row["chunk_id"] for row in rows[0]["hard_negatives"]] == ["n1", "n2"]
+
+
+def test_bundle_rows_are_json_serializable():
+    chunks = {
+        "p": {"chunk_id": "p", "doc_id": "law", "text": "đúng"},
+        "n": {"chunk_id": "n", "doc_id": "law", "text": "sai"},
+    }
+    rows = build_examples(
+        [{"id": "x", "query": "hỏi", "relevant_chunk_ids": ["p"]}],
+        {"x": ["n"]},
+        chunks,
+        max_negatives=1,
+    )
+    assert json.loads(json.dumps(rows, ensure_ascii=False))[0]["query"] == "hỏi"
+
+
+def test_notebook_is_one_click_and_persists_outputs_to_drive():
+    notebook = build_notebook("TRAIN_COLAB/traffic-rag-reranker-v1")
+    source = "\n".join(
+        line
+        for cell in notebook["cells"]
+        for line in cell.get("source", [])
+    )
+    assert "drive.mount" in source
+    assert "MyDrive/TRAIN_COLAB/traffic-rag-reranker-v1" in source
+    assert "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1" in source
+    assert "CrossEncoderTrainer" in source
+    assert "benchmark_results.json" in source
+    assert "onnx" in source.lower()
+    assert '"optimum-cli", "export", "onnx"' in source
+
+
+def test_merge_rankings_keeps_order_and_deduplicates_fallbacks():
+    assert merge_rankings(["positive"], ["positive", "n1"], ["n1", "n2"]) == [
+        "positive",
+        "n1",
+        "n2",
+    ]
