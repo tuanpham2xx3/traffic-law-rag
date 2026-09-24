@@ -43,6 +43,10 @@ Training hard negatives increased from 584 (8 per training case) to 876 (12 per 
 
 The old test split must be treated as development after this candidate selection. Final acceptance requires a fresh sealed evaluation set.
 
+## v2 training result
+
+Colab v2 training completed successfully. The trainer reported validation MRR `0.8333` and test MRR `0.9375`, with test all-recall `1.0`. After downloading the exported ONNX INT8 artifact and rerunning the hybrid candidate benchmark locally on the same 16 development cases, the runtime measured MRR `0.8385`, Hit@1 `0.7500`, Hit@5 `0.9375`, all-recall `1.0`, p50 `889 ms`, and p95 `1,551 ms`. The difference from the Colab score is expected because the local check evaluates the full runtime candidate list and ONNX export rather than the notebook's compact candidate examples.
+
 ## Evidence artifacts
 
 - `data/laws/workspace_v2/eval/hybrid_onnx_reranker_20260924/benchmark.json`
