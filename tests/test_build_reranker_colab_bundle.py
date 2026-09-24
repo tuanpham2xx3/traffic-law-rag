@@ -5,6 +5,7 @@ from scripts.build_reranker_colab_bundle import (
     build_examples,
     build_environment_check_notebook,
     build_notebook,
+    load_external_rankings,
     merge_rankings,
     split_grouped_cases,
     validate_no_leakage,
@@ -47,6 +48,24 @@ def test_build_examples_excludes_gold_chunks_from_hard_negatives():
     assert len(rows) == 1
     assert rows[0]["positive"]["chunk_id"] == "p"
     assert [row["chunk_id"] for row in rows[0]["hard_negatives"]] == ["n1", "n2"]
+
+
+def test_load_external_rankings_reads_selected_variant(tmp_path):
+    path = tmp_path / "benchmark.json"
+    path.write_text(
+        json.dumps(
+            {
+                "details": {
+                    "hybrid": [
+                        {"id": "case-1", "candidate_chunk_ids": ["a", "b"]},
+                    ]
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert load_external_rankings(path, "hybrid") == {"case-1": ["a", "b"]}
 
 
 def test_bundle_rows_are_json_serializable():

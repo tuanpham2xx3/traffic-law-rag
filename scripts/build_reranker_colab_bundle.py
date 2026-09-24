@@ -40,6 +40,24 @@ def merge_rankings(*rankings: list[str]) -> list[str]:
     return merged
 
 
+def load_external_rankings(path: Path, variant: str) -> dict[str, list[str]]:
+    """Load label-free candidate rankings emitted by a retrieval benchmark."""
+    report = json.loads(path.read_text(encoding="utf-8"))
+    details = (report.get("details") or {}).get(variant)
+    if not isinstance(details, list) or not details:
+        raise ValueError(f"ranking variant not found: {variant}")
+    rankings: dict[str, list[str]] = {}
+    for row in details:
+        case_id = str(row.get("id") or "")
+        candidate_ids = [str(value) for value in row.get("candidate_chunk_ids", [])]
+        if not case_id or not candidate_ids:
+            raise ValueError(f"invalid external ranking row for variant {variant}")
+        if case_id in rankings:
+            raise ValueError(f"duplicate external ranking case: {case_id}")
+        rankings[case_id] = candidate_ids
+    return rankings
+
+
 def _group_key(case: dict[str, Any]) -> str:
     relevant = sorted(str(value) for value in case.get("relevant_chunk_ids", []))
     return "|".join(relevant) or f"case:{case['id']}"
@@ -397,6 +415,9 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--drive-folder-name", default="traffic-rag-reranker-v1")
     parser.add_argument("--max-negatives", type=int, default=8)
+    parser.add_argument("--ranking-report", type=Path)
+    parser.add_argument("--ranking-variant", default="structural_bm25_e5")
+    parser.add_argument("--bundle-version", default="traffic-rag-reranker-v1")
     args = parser.parse_args()
 
     source = json.loads(args.report.read_text(encoding="utf-8"))
@@ -409,6 +430,11 @@ def main() -> None:
     validate_no_leakage(splits)
 
     retriever = RuntimeRetriever(RuntimeRetrieverConfig(variant=RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE, chunks_path=args.chunks, top_k=10, candidate_k=50))
+    external_rankings = (
+        load_external_rankings(args.ranking_report, args.ranking_variant)
+        if args.ranking_report
+        else {}
+    )
     rankings = {}
     for case in cases:
         route_rankings = []
@@ -425,7 +451,8 @@ def main() -> None:
                 candidate_k=50,
             )
             route_rankings.append([str(row["chunk_id"]) for row in rows])
-        rankings[str(case["id"])] = merge_rankings(*route_rankings)
+        case_id = str(case["id"])
+        rankings[case_id] = merge_rankings(external_rankings.get(case_id, []), *route_rankings)
 
     out = args.out_dir
     if out.exists():
@@ -452,7 +479,7 @@ def main() -> None:
     tracked = ["train.jsonl", "validation.jsonl", "test.jsonl", "chunks.jsonl"]
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
     manifest = {
-        "version": "traffic-rag-reranker-v1",
+        "version": args.bundle_version,
         "git_commit": commit,
         "base_model": BASE_MODEL,
         "source_corpus": str(args.chunks),
@@ -460,6 +487,8 @@ def main() -> None:
         "split_policy": "group_by_relevant_chunk_signature_70_15_15",
         "case_counts": {name: len(rows) for name, rows in split_examples.items()},
         "max_hard_negatives": args.max_negatives,
+        "external_ranking_report": str(args.ranking_report) if args.ranking_report else None,
+        "external_ranking_variant": args.ranking_variant if args.ranking_report else None,
         "sha256": {name: _sha256(bundle / name) for name in tracked},
     }
     (bundle / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
