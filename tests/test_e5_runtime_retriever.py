@@ -2,6 +2,8 @@ import json
 
 import numpy as np
 
+from traffic_rag.config import ProductionConfig
+from traffic_rag.runtime import ProductionRuntime
 from traffic_rag.runtime.e5_retriever import RuntimeE5Retriever
 
 
@@ -52,3 +54,32 @@ def test_e5_runtime_rejects_mismatched_chunk_order(tmp_path):
         assert "chunk order" in str(exc)
     else:
         raise AssertionError("mismatched cache must be rejected")
+
+
+def test_production_warm_preloads_dense_and_reranker_models():
+    class Dense:
+        calls = 0
+
+        def search(self, query, *, top_k):
+            assert query
+            assert top_k == 1
+            self.calls += 1
+            return []
+
+    class Retriever:
+        config = type("Config", (), {"variant": "bm25_safe_router"})()
+        chunks = []
+        index = {}
+        e5_retriever = Dense()
+        reranker = object()
+
+    retriever = Retriever()
+    runtime = ProductionRuntime(
+        ProductionConfig(hybrid_e5_enabled=True, reranker_enabled=True),
+        retriever=retriever,
+    )
+
+    health = runtime.warm()
+
+    assert retriever.e5_retriever.calls == 1
+    assert health["ready"] is True

@@ -325,6 +325,12 @@ class ProductionRuntime:
         retriever = self.retriever
         getattr(retriever, "chunks", None)
         getattr(retriever, "index", None)
+        if self.config.hybrid_e5_enabled:
+            dense = getattr(retriever, "e5_retriever", None)
+            if dense is not None:
+                dense.search("giao thông đường bộ", top_k=1)
+        if self.config.reranker_enabled:
+            getattr(retriever, "reranker", None)
         if self.retrieval_build_count == 0:
             self.retrieval_build_count = 1
         self.ready = True
