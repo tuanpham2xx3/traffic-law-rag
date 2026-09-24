@@ -140,6 +140,12 @@ class ProductionConfig:
     reranker_batch_size: int = 4
     reranker_max_latency_ms: float = 5000.0
     reranker_threads: int = 2
+    hybrid_e5_enabled: bool = False
+    e5_embeddings_path: Path = DEFAULT_ROOT / "vectors" / "e5_base.npz"
+    e5_metadata_path: Path = DEFAULT_ROOT / "vectors" / "e5_base.json"
+    e5_model_name: str = "intfloat/multilingual-e5-base"
+    e5_model_cache_dir: Path = DEFAULT_ROOT / "models" / "e5-cache"
+    e5_local_files_only: bool = False
     live_canary_enabled: bool = False
     live_canary_capture_enabled: bool = False
     live_canary_percent: float = 5.0
@@ -520,6 +526,20 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             default=2,
             minimum=1,
             maximum=4,
+        ),
+        hybrid_e5_enabled=_bool(
+            "TRAFFIC_RAG_HYBRID_E5_ENABLED",
+            values.get("TRAFFIC_RAG_HYBRID_E5_ENABLED"),
+            default=False,
+        ),
+        e5_embeddings_path=_path(values.get("TRAFFIC_RAG_E5_EMBEDDINGS_PATH"), root / "vectors" / "e5_base.npz"),
+        e5_metadata_path=_path(values.get("TRAFFIC_RAG_E5_METADATA_PATH"), root / "vectors" / "e5_base.json"),
+        e5_model_name=values.get("TRAFFIC_RAG_E5_MODEL_NAME", "intfloat/multilingual-e5-base"),
+        e5_model_cache_dir=_path(values.get("TRAFFIC_RAG_E5_MODEL_CACHE_DIR"), root / "models" / "e5-cache"),
+        e5_local_files_only=_bool(
+            "TRAFFIC_RAG_E5_LOCAL_FILES_ONLY",
+            values.get("TRAFFIC_RAG_E5_LOCAL_FILES_ONLY"),
+            default=False,
         ),
         live_canary_enabled=_bool(
             "TRAFFIC_RAG_LIVE_CANARY_ENABLED",

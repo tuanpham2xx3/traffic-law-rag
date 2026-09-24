@@ -177,3 +177,21 @@ def test_production_config_parses_cpu_reranker_settings(tmp_path: Path) -> None:
     assert config.reranker_batch_size == 4
     assert config.reranker_max_latency_ms == 2500
     assert config.reranker_threads == 2
+
+
+def test_production_config_parses_hybrid_e5_settings(tmp_path: Path) -> None:
+    config = load_production_config(
+        {
+            "TRAFFIC_RAG_HYBRID_E5_ENABLED": "true",
+            "TRAFFIC_RAG_E5_EMBEDDINGS_PATH": str(tmp_path / "vectors.npz"),
+            "TRAFFIC_RAG_E5_METADATA_PATH": str(tmp_path / "vectors.json"),
+            "TRAFFIC_RAG_E5_MODEL_CACHE_DIR": str(tmp_path / "model-cache"),
+            "TRAFFIC_RAG_E5_LOCAL_FILES_ONLY": "true",
+        }
+    )
+
+    assert config.hybrid_e5_enabled is True
+    assert config.e5_embeddings_path == tmp_path / "vectors.npz"
+    assert config.e5_metadata_path == tmp_path / "vectors.json"
+    assert config.e5_model_cache_dir == tmp_path / "model-cache"
+    assert config.e5_local_files_only is True

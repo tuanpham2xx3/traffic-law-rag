@@ -47,6 +47,9 @@ research = [
     "sentence-transformers>=3.0,<4.0",
     "transformers>=4.41,<4.45",
 ]
+hybrid = [
+    "sentence-transformers>=3.4,<6",
+]
 
 [project.scripts]
 laws-ingest = "traffic_corpus.ingestion.cli:main"

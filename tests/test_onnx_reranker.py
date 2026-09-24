@@ -140,3 +140,49 @@ def test_runtime_retriever_applies_injected_reranker_to_candidate_pool(tmp_path,
 
     assert result["retrieved_chunk_ids"] == ["c", "b"]
     assert result["reranker"]["applied"] is True
+
+
+def test_runtime_retriever_fuses_e5_candidates_before_reranking(tmp_path, monkeypatch):
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks_path.write_text(
+        '\n'.join(
+            [
+                '{"chunk_id":"a","doc_id":"law","text":"first"}',
+                '{"chunk_id":"b","doc_id":"law","text":"second"}',
+                '{"chunk_id":"dense","doc_id":"law","text":"dense"}',
+            ]
+        ) + '\n',
+        encoding="utf-8",
+    )
+
+    def fake_run_variant(**kwargs):
+        return [
+            {"chunk_id": "a", "doc_id": "law", "score": 2.0},
+            {"chunk_id": "b", "doc_id": "law", "score": 1.0},
+        ][: kwargs["top_k"]], {}
+
+    class FakeE5:
+        def search(self, query, *, top_k):
+            return [{"chunk_id": "dense", "doc_id": "law", "score": 0.9, "retriever": "e5_base"}]
+
+    class DenseFirstReranker:
+        def rerank(self, query, rows, chunks_by_id, *, top_k):
+            return sorted(rows, key=lambda row: row["chunk_id"] != "dense")[:top_k]
+
+    monkeypatch.setattr("traffic_rag.runtime.retriever.run_variant", fake_run_variant)
+    retriever = RuntimeRetriever(
+        RuntimeRetrieverConfig(
+            chunks_path=chunks_path,
+            top_k=2,
+            candidate_k=3,
+            reranker_enabled=True,
+            hybrid_e5_enabled=True,
+        ),
+        reranker=DenseFirstReranker(),
+        e5_retriever=FakeE5(),
+    )
+
+    result = retriever.retrieve("question")
+
+    assert result["retrieved_chunk_ids"][0] == "dense"
+    assert result["hybrid_e5"] == {"enabled": True, "applied": True, "fallback": None}

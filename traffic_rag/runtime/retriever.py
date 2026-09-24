@@ -27,6 +27,7 @@ from traffic_rag.query_understanding.legal_evidence_profiles import (
 )
 from traffic_rag.runtime.pre_langgraph_retriever import complete_structural_evidence, search_document_locked
 from traffic_rag.runtime.onnx_reranker import OnnxCrossEncoderReranker, RerankerLike, rerank_with_fallback
+from traffic_rag.runtime.e5_retriever import E5RetrieverLike, RuntimeE5Retriever
 
 
 RETRIEVER_BM25_SAFE_ROUTER = "bm25_safe_router"
@@ -179,6 +180,12 @@ class RuntimeRetrieverConfig:
     reranker_batch_size: int = 4
     reranker_max_latency_ms: float = 5000.0
     reranker_threads: int = 2
+    hybrid_e5_enabled: bool = False
+    e5_embeddings_path: Path = Path("data/laws/workspace_v2/vectors/e5_base/e5_base_781356946feee0f2.npz")
+    e5_metadata_path: Path = Path("data/laws/workspace_v2/vectors/e5_base/e5_base_781356946feee0f2.json")
+    e5_model_name: str = "intfloat/multilingual-e5-base"
+    e5_model_cache_dir: Path = Path("models/e5-cache")
+    e5_local_files_only: bool = False
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -214,6 +221,12 @@ def config_from_env(env: dict[str, str] | None = None) -> RuntimeRetrieverConfig
         reranker_batch_size=max(1, int(values.get("TRAFFIC_RAG_RERANKER_BATCH_SIZE", "4"))),
         reranker_max_latency_ms=max(1.0, float(values.get("TRAFFIC_RAG_RERANKER_MAX_LATENCY_MS", "5000"))),
         reranker_threads=max(1, int(values.get("TRAFFIC_RAG_RERANKER_THREADS", "2"))),
+        hybrid_e5_enabled=values.get("TRAFFIC_RAG_HYBRID_E5_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"},
+        e5_embeddings_path=Path(values.get("TRAFFIC_RAG_E5_EMBEDDINGS_PATH", "data/laws/workspace_v2/vectors/e5_base/e5_base_781356946feee0f2.npz")),
+        e5_metadata_path=Path(values.get("TRAFFIC_RAG_E5_METADATA_PATH", "data/laws/workspace_v2/vectors/e5_base/e5_base_781356946feee0f2.json")),
+        e5_model_name=values.get("TRAFFIC_RAG_E5_MODEL_NAME", "intfloat/multilingual-e5-base"),
+        e5_model_cache_dir=Path(values.get("TRAFFIC_RAG_E5_MODEL_CACHE_DIR", "models/e5-cache")),
+        e5_local_files_only=values.get("TRAFFIC_RAG_E5_LOCAL_FILES_ONLY", "false").strip().lower() in {"1", "true", "yes", "on"},
     )
 
 
@@ -1413,13 +1426,64 @@ def _merge_candidate_pool_rows(
     return merged
 
 
+def _weighted_rrf_rows(
+    rankings: list[list[dict[str, Any]]],
+    *,
+    top_k: int,
+    weights: list[float] | None = None,
+    rrf_k: int = 60,
+) -> list[dict[str, Any]]:
+    weights = weights or [1.0] * len(rankings)
+    if len(weights) != len(rankings):
+        raise ValueError("RRF weights must match rankings")
+    scores: dict[str, float] = {}
+    rows: dict[str, dict[str, Any]] = {}
+    first_seen: dict[str, tuple[int, int]] = {}
+    sources: dict[str, list[str]] = {}
+    for source_index, (ranking, weight) in enumerate(zip(rankings, weights, strict=True)):
+        for rank, row in enumerate(ranking, start=1):
+            chunk_id = str(row.get("chunk_id") or "")
+            if not chunk_id:
+                continue
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + float(weight) / (rrf_k + rank)
+            rows.setdefault(chunk_id, dict(row))
+            first_seen.setdefault(chunk_id, (source_index, rank))
+            sources.setdefault(chunk_id, []).append(str(row.get("retriever") or source_index))
+    ordered = sorted(scores, key=lambda chunk_id: (-scores[chunk_id], first_seen[chunk_id], chunk_id))[:top_k]
+    return [
+        {
+            **rows[chunk_id],
+            "score": scores[chunk_id],
+            "source_rank": first_seen[chunk_id][1],
+            "source_variant": "+".join(sources[chunk_id]),
+        }
+        for chunk_id in ordered
+    ]
+
+
 class RuntimeRetriever:
-    def __init__(self, config: RuntimeRetrieverConfig | None = None, *, reranker: RerankerLike | None = None) -> None:
+    def __init__(self, config: RuntimeRetrieverConfig | None = None, *, reranker: RerankerLike | None = None, e5_retriever: E5RetrieverLike | None = None) -> None:
         self.config = config or config_from_env()
         self._chunks: list[dict[str, Any]] | None = None
         self._chunks_by_id: dict[str, dict[str, Any]] | None = None
         self._index: dict[str, Any] | None = None
         self._reranker = reranker
+        self._e5_retriever = e5_retriever
+
+    @property
+    def e5_retriever(self) -> E5RetrieverLike | None:
+        if not self.config.hybrid_e5_enabled:
+            return None
+        if self._e5_retriever is None:
+            self._e5_retriever = RuntimeE5Retriever(
+                chunks=self.chunks,
+                embeddings_path=self.config.e5_embeddings_path,
+                metadata_path=self.config.e5_metadata_path,
+                model_name=self.config.e5_model_name,
+                model_cache_dir=self.config.e5_model_cache_dir,
+                local_files_only=self.config.e5_local_files_only,
+            )
+        return self._e5_retriever
 
     @property
     def reranker(self) -> RerankerLike | None:
@@ -1523,6 +1587,34 @@ class RuntimeRetriever:
                     "fallback": "bm25_base_unfiltered",
                 },
             }
+        hybrid_metadata = {"enabled": self.config.hybrid_e5_enabled, "applied": False, "fallback": None}
+        if self.config.hybrid_e5_enabled:
+            try:
+                dense = self.e5_retriever
+                structural_rows, _ = run_variant(
+                    variant=RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE,
+                    query=query,
+                    index=index,
+                    top_k=candidate_pool_k,
+                    candidate_k=max(self.config.candidate_k, candidate_pool_k),
+                    query_date=query_date or self.config.query_date,
+                )
+                bm25_rows, _ = run_variant(
+                    variant=RETRIEVER_BM25_SAFE_ROUTER,
+                    query=query,
+                    index=index,
+                    top_k=candidate_pool_k,
+                    candidate_k=max(self.config.candidate_k, candidate_pool_k),
+                    query_date=query_date or self.config.query_date,
+                )
+                dense_rows = dense.search(query, top_k=candidate_pool_k) if dense is not None else []
+                candidate_pool_rows = _weighted_rrf_rows(
+                    [structural_rows, bm25_rows, dense_rows],
+                    top_k=candidate_pool_k,
+                )
+                hybrid_metadata["applied"] = True
+            except Exception as exc:
+                hybrid_metadata["fallback"] = type(exc).__name__
         candidate_pool_latency_ms = (time.perf_counter() - pool_started) * 1000
         reranker_metadata = {"enabled": self.config.reranker_enabled, "applied": False, "fallback": None, "latency_ms": 0.0}
         if self.config.reranker_enabled:
@@ -1625,6 +1717,7 @@ class RuntimeRetriever:
             },
             "filters": filters,
             "reranker": reranker_metadata,
+            "hybrid_e5": hybrid_metadata,
             "error": None,
             "fallback": None,
         }

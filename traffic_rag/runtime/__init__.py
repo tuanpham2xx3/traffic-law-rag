@@ -301,6 +301,12 @@ class ProductionRuntime:
                 reranker_batch_size=self.config.reranker_batch_size,
                 reranker_max_latency_ms=self.config.reranker_max_latency_ms,
                 reranker_threads=self.config.reranker_threads,
+                hybrid_e5_enabled=self.config.hybrid_e5_enabled,
+                e5_embeddings_path=self.config.e5_embeddings_path,
+                e5_metadata_path=self.config.e5_metadata_path,
+                e5_model_name=self.config.e5_model_name,
+                e5_model_cache_dir=self.config.e5_model_cache_dir,
+                e5_local_files_only=self.config.e5_local_files_only,
             )
         )
         self._retrievers[variant] = retriever
