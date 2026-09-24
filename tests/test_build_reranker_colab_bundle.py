@@ -3,6 +3,7 @@ from pathlib import Path
 
 from scripts.build_reranker_colab_bundle import (
     build_examples,
+    build_environment_check_notebook,
     build_notebook,
     merge_rankings,
     split_grouped_cases,
@@ -77,6 +78,35 @@ def test_notebook_is_one_click_and_persists_outputs_to_drive():
     assert "onnx" in source.lower()
     assert '"optimum-cli", "export", "onnx"' in source
     assert '"protobuf>=5.29.1,<6"' in source
+    assert '"sympy==1.13.3"' in source
+    assert "import sympy.printing" in source
+
+
+def test_environment_check_notebook_covers_the_training_stack():
+    notebook = build_environment_check_notebook("TRAIN_COLAB/traffic-rag-reranker-v1")
+    source = "\n".join(
+        line
+        for cell in notebook["cells"]
+        for line in cell.get("source", [])
+    )
+    for expected in (
+        "sentence_transformers",
+        "transformers",
+        "datasets",
+        "accelerate",
+        "onnxruntime",
+        "sklearn",
+        "google.protobuf",
+        "sympy.printing",
+        "CrossEncoderTrainer",
+        "optimum-cli",
+        "torch.cuda.is_available",
+        "environment_report.json",
+        "manifest.json",
+    ):
+        assert expected in source
+    assert "COLAB ENVIRONMENT: PASS" in source
+    assert "COLAB ENVIRONMENT: FAIL" in source
 
 
 def test_merge_rankings_keeps_order_and_deduplicates_fallbacks():

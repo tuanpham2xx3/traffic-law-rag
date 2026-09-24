@@ -24,6 +24,8 @@ from traffic_rag.runtime.retriever import (
 
 BASELINE_VARIANT = "bm25_location_locked_structural_completion"
 BASE_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+COLAB_INSTALL_SOURCE = '''%pip -q install "protobuf>=5.29.1,<6" "sympy==1.13.3" "sentence-transformers>=5.1,<6" "datasets>=3,<5" "transformers>=4.48,<5" "accelerate>=1,<2" "optimum[onnxruntime]>=1.24,<3" scikit-learn
+'''
 
 
 def merge_rankings(*rankings: list[str]) -> list[str]:
@@ -152,7 +154,12 @@ OUTPUT.mkdir(parents=True, exist_ok=True)
 print("Bundle:", BUNDLE)
 print("Output:", OUTPUT)
 '''
-    install = '''%pip -q install "protobuf>=5.29.1,<6" "sentence-transformers>=5.1,<6" "datasets>=3,<5" "transformers>=4.48,<5" "accelerate>=1,<2" "optimum[onnxruntime]>=1.24,<3" scikit-learn
+    install = COLAB_INSTALL_SOURCE + '''
+import sympy
+import sympy.printing
+import torch
+print("Environment:", {"torch": torch.__version__, "sympy": sympy.__version__})
+assert hasattr(sympy, "printing"), "SymPy installation is incompatible with PyTorch"
 print("Training dependencies installed. Warnings about unused preinstalled Colab apps (for example gradio/diffusers) can be ignored.")
 '''
     train = f'''import json, hashlib, subprocess, sys, time
@@ -262,6 +269,119 @@ print("Hãy tải thư mục output hoặc dùng rclone để kéo về local.")
     }
 
 
+def build_environment_check_notebook(drive_folder_name: str) -> dict[str, Any]:
+    def code(source: str) -> dict[str, Any]:
+        return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": source.splitlines(True)}
+
+    setup = f'''from google.colab import drive
+drive.mount("/content/drive")
+
+from pathlib import Path
+ROOT = Path("/content/drive/MyDrive/{drive_folder_name}")
+BUNDLE = ROOT / "bundle"
+print("Checking:", ROOT)
+'''
+    check = '''import importlib
+import importlib.metadata as metadata
+import json
+import shutil
+import sys
+import traceback
+from pathlib import Path
+from packaging.specifiers import SpecifierSet
+
+checks = []
+
+def record(name, passed, detail):
+    checks.append({"name": name, "passed": bool(passed), "detail": str(detail)})
+    print(("PASS" if passed else "FAIL"), "-", name, "-", detail)
+
+def check_import(label, module_name):
+    try:
+        module = importlib.import_module(module_name)
+        record(label, True, getattr(module, "__version__", "import OK"))
+        return module
+    except Exception as exc:
+        record(label, False, f"{type(exc).__name__}: {exc}")
+        return None
+
+def check_version(distribution, requirement):
+    try:
+        version = metadata.version(distribution)
+        record(f"version:{distribution}", version in SpecifierSet(requirement), f"{version} expected {requirement}")
+    except Exception as exc:
+        record(f"version:{distribution}", False, f"{type(exc).__name__}: {exc}")
+
+record("python", (3, 10) <= sys.version_info[:2] < (3, 14), sys.version.split()[0])
+for distribution, requirement in {
+    "protobuf": ">=5.29.1,<6",
+    "sympy": "==1.13.3",
+    "sentence-transformers": ">=5.1,<6",
+    "datasets": ">=3,<5",
+    "transformers": ">=4.48,<5",
+    "accelerate": ">=1,<2",
+    "optimum": ">=1.24,<3",
+}.items():
+    check_version(distribution, requirement)
+
+sympy = check_import("import:sympy", "sympy")
+check_import("import:sympy.printing", "sympy.printing")
+torch = check_import("import:torch", "torch")
+check_import("import:transformers", "transformers")
+check_import("import:sentence_transformers", "sentence_transformers")
+check_import("import:datasets", "datasets")
+check_import("import:accelerate", "accelerate")
+onnxruntime = check_import("import:onnxruntime", "onnxruntime")
+check_import("import:sklearn", "sklearn")
+check_import("import:google.protobuf", "google.protobuf")
+
+if torch is not None:
+    cuda_ok = torch.cuda.is_available()
+    gpu = torch.cuda.get_device_name(0) if cuda_ok else "No CUDA GPU"
+    record("cuda", cuda_ok, gpu)
+    if cuda_ok:
+        props = torch.cuda.get_device_properties(0)
+        record("gpu_memory", props.total_memory >= 12 * 1024**3, f"{props.total_memory / 1024**3:.1f} GiB")
+
+try:
+    from sentence_transformers.cross_encoder import CrossEncoder, CrossEncoderTrainer, CrossEncoderTrainingArguments
+    from sentence_transformers.cross_encoder.losses import BinaryCrossEntropyLoss
+    record("cross_encoder_training_api", True, "CrossEncoderTrainer + BinaryCrossEntropyLoss")
+except Exception as exc:
+    record("cross_encoder_training_api", False, f"{type(exc).__name__}: {exc}")
+
+record("optimum-cli", shutil.which("optimum-cli") is not None, shutil.which("optimum-cli") or "not found")
+record("bundle_directory", BUNDLE.is_dir(), BUNDLE)
+manifest_path = BUNDLE / "manifest.json"
+record("manifest.json", manifest_path.is_file(), manifest_path)
+
+report = {
+    "status": "PASS" if all(item["passed"] for item in checks) else "FAIL",
+    "checks": checks,
+}
+report_path = ROOT / "environment_report.json"
+report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+print("\nReport:", report_path)
+if report["status"] == "PASS":
+    print("\nCOLAB ENVIRONMENT: PASS - safe to run train_reranker.ipynb")
+else:
+    print("\nCOLAB ENVIRONMENT: FAIL")
+    failed = [item for item in checks if not item["passed"]]
+    raise RuntimeError("Preflight failed: " + "; ".join(f'{item["name"]}: {item["detail"]}' for item in failed))
+'''
+    return {
+        "nbformat": 4,
+        "nbformat_minor": 5,
+        "metadata": {"accelerator": "GPU", "kernelspec": {"name": "python3", "display_name": "Python 3"}, "colab": {"gpuType": "T4"}},
+        "cells": [
+            {"cell_type": "markdown", "metadata": {}, "source": ["# Colab environment check\n", "Chọn T4 GPU rồi bấm **Run all**. Notebook này chỉ kiểm tra môi trường, không huấn luyện.\n"]},
+            code(setup),
+            code(COLAB_INSTALL_SOURCE),
+            code(check),
+        ],
+    }
+
+
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
     path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
 
@@ -326,7 +446,9 @@ def main() -> None:
 
     notebook = build_notebook(args.drive_folder_name)
     (out / "train_reranker.ipynb").write_text(json.dumps(notebook, ensure_ascii=False, indent=2), encoding="utf-8")
-    (out / "README.md").write_text("# Colab reranker bundle\n\nOpen `train_reranker.ipynb`, select T4 GPU, then Run all. Outputs are written to Drive `output/`.\n", encoding="utf-8")
+    environment_check = build_environment_check_notebook(args.drive_folder_name)
+    (out / "check_colab_environment.ipynb").write_text(json.dumps(environment_check, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / "README.md").write_text("# Colab reranker bundle\n\nFirst run `check_colab_environment.ipynb`. If it reports PASS, open `train_reranker.ipynb`, select T4 GPU, then Run all. Outputs are written to Drive `output/`.\n", encoding="utf-8")
     tracked = ["train.jsonl", "validation.jsonl", "test.jsonl", "chunks.jsonl"]
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
     manifest = {
