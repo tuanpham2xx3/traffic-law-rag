@@ -322,7 +322,11 @@ def verify_legal_candidate_answer(
     if answer_terms and overlap_ratio < 0.45:
         issues.append({"code": "legal_candidate_answer_low_support", "severity": "error", "message": "answer wording is insufficiently supported by cited evidence"})
 
-    answer_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)*\b", answer_folded))
+    # Markdown/list ordinals are presentation structure, not legal numeric
+    # claims. Without removing them an exhaustive answer numbered 1..7 is
+    # rejected even when every substantive fact is copied from the sources.
+    numeric_claim_text = normalize_text(re.sub(r"(?m)^\s*\d+[.)]\s+", "", answer))
+    answer_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)*\b", numeric_claim_text))
     evidence_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)*\b", evidence))
     unsupported_numbers = sorted(answer_numbers - evidence_numbers)
     if unsupported_numbers:

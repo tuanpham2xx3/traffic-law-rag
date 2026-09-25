@@ -81,6 +81,17 @@ def test_candidate_answer_accepts_source_grounded_condition() -> None:
     assert report["verdict"] == "passed"
 
 
+def test_candidate_answer_ignores_markdown_list_ordinals_as_legal_numbers() -> None:
+    chunk = registration_chunk()
+    chunk["text"] = "Ho so gom giay khai dang ky xe va chung nhan nguon goc xe."
+    report = verify_legal_candidate_answer(
+        answer="1. Giay khai dang ky xe.\n2. Chung nhan nguon goc xe.",
+        citations=[REGISTRATION_ID],
+        admitted_chunks=[chunk],
+    )
+    assert report["verdict"] == "passed"
+
+
 def test_candidate_answer_accepts_query_matched_exception_negation() -> None:
     chunk = registration_chunk()
     chunk["text"] = (
