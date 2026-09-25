@@ -96,7 +96,7 @@ from traffic_rag.query_understanding.rf15_slot_assistant import (
 )
 
 
-RUNTIME_VERSION = "traffic-rag-production-runtime-v6"
+RUNTIME_VERSION = "traffic-rag-production-runtime-v7"
 PROMPT_VERSION = "traffic-rag-production-prompt-v4-untrusted-evidence"
 RUNTIME_SCHEMA_VERSION = "traffic-rag-runtime-answer-schema-v1"
 CONTEXT_POLICY_VERSION = "server_built_recent_messages_v1"
