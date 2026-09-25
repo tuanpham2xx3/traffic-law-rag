@@ -144,6 +144,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="https://apipl.tuanpq.com")
     parser.add_argument("--origin", default="https://pl.tuanpq.com")
+    parser.add_argument(
+        "--host-header",
+        default="",
+        help="Override the HTTP Host header, useful when benchmarking through an SSH tunnel.",
+    )
+    parser.add_argument(
+        "--insecure-loopback-cookie",
+        action="store_true",
+        help="Allow Secure session cookies over an explicit local HTTP tunnel only.",
+    )
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--pace-seconds", type=float, default=15.0)
     parser.add_argument(
@@ -180,8 +190,23 @@ def main() -> int:
     ]
     skipped = set(map(str, args.skip_case))
     cases = [case for case in cases if case[0] not in skipped]
-    http = requests.Session()
-    csrf = create_session(http, args.base_url.rstrip("/"), args.origin)
+    def new_http_session() -> requests.Session:
+        session = requests.Session()
+        if args.host_header:
+            session.headers.update({"Host": args.host_header})
+        return session
+
+    def create_benchmark_session(session: requests.Session) -> str:
+        csrf_token = create_session(session, args.base_url.rstrip("/"), args.origin)
+        if args.insecure_loopback_cookie:
+            if not args.base_url.startswith(("http://127.0.0.1", "http://localhost")) or not args.host_header:
+                raise ValueError("--insecure-loopback-cookie requires localhost HTTP and --host-header")
+            for cookie in session.cookies:
+                cookie.secure = False
+        return csrf_token
+
+    http = new_http_session()
+    csrf = create_benchmark_session(http)
     tab_id = str(uuid.uuid4())
     rows: list[dict[str, Any]] = []
 
@@ -194,8 +219,8 @@ def main() -> int:
 
     for case_index, (name, message, citations_expected) in enumerate(cases):
         if case_index and args.session_batch_size > 0 and case_index % args.session_batch_size == 0:
-            http = requests.Session()
-            csrf = create_session(http, args.base_url.rstrip("/"), args.origin)
+            http = new_http_session()
+            csrf = create_benchmark_session(http)
             tab_id = str(uuid.uuid4())
         row = ask(
             http,
