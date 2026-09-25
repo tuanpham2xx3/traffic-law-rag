@@ -1566,6 +1566,86 @@ class ProductionRuntime:
                     citations=citations,
                     admitted_chunks=evidence_chunks,
                 )
+            # A provider may answer a multi-claim question correctly while
+            # citing only the first supported claim.  Give ordinary top-level
+            # legal-candidate answers one bounded repair pass, then run both
+            # verifiers again.  This is deliberately fail-closed: the repair
+            # cannot introduce a citation outside the admitted evidence and a
+            # failed repair never replaces the original verifier report.
+            if (
+                candidate_source_report["verdict"] != "passed"
+                and legal_candidate_selector_served
+                and legal_candidate_claim_plan is not None
+                and allowed_citations
+                and not rf15_leaf_contract
+                and not rf15_skip_slot_assist
+                and not generation_meta.get("citation_repair_attempted")
+            ):
+                repair = self.gemini.generate(
+                    prompt=_citation_repair_prompt(
+                        query=query,
+                        answer=answer_text,
+                        allowed_citations=allowed_citations,
+                        evidence_chunks=evidence_chunks,
+                        context=context,
+                        rf15_leaf_contract=rf15_leaf_contract,
+                        legal_candidate=True,
+                        legal_candidate_claim_contract=legal_candidate_claim_contract,
+                    ),
+                    query=query,
+                    request_id=f"{request_id}:claim-citation-repair",
+                    retriever_variant=selected_retriever,
+                    answer_generator_variant=RUNTIME_VERSION,
+                    cache_key_sha256=cache_key,
+                    task_role="claim_citation_repair",
+                    rotate_on_errors=frozenset({"provider_error", "timeout"}),
+                    max_key_attempts=1,
+                )
+                repair_meta = dict(repair.get("meta") or {})
+                repaired_answer = str(repair.get("answer") or "") if repair.get("ok") else ""
+                repaired_citations = tuple(str(item) for item in repair.get("citations") or []) if repair.get("ok") else ()
+                repaired_allowed = bool(repaired_citations) and all(
+                    item in set(allowed_citations) for item in repaired_citations
+                )
+                repair_source_report = None
+                repair_candidate_report = None
+                if repaired_answer and repaired_allowed and not _answer_violates_runtime_safety(repaired_answer):
+                    repair_source_report = self._verify_answer(
+                        query=query,
+                        answer=repaired_answer,
+                        citations=repaired_citations,
+                        retrieval=retrieval,
+                        retriever=selected_runtime_retriever,
+                    )
+                    if repair_source_report["verdict"] == "passed":
+                        repair_candidate_report = verify_claim_aware_answer(
+                            query=query,
+                            answer=repaired_answer,
+                            citations=repaired_citations,
+                            admitted_chunks=evidence_chunks,
+                            claim_plan=legal_candidate_claim_plan,
+                            claim_support=repair.get("claim_support"),
+                        )
+                repair_succeeded = bool(
+                    repair_source_report
+                    and repair_source_report["verdict"] == "passed"
+                    and repair_candidate_report
+                    and repair_candidate_report["verdict"] == "passed"
+                )
+                generation_meta = {
+                    **generation_meta,
+                    "citation_repair_attempted": True,
+                    "citation_repair_succeeded": repair_succeeded,
+                    "citation_repair_provider_attempts": repair_meta.get("provider_attempts"),
+                    "citation_repair_latency_ms": repair_meta.get("latency_ms"),
+                    "citation_repair_kind": "claim_completeness",
+                }
+                if repair_succeeded:
+                    generation = repair
+                    answer_text = repaired_answer
+                    citations = repaired_citations
+                    source_report = repair_source_report
+                    candidate_source_report = repair_candidate_report
             if candidate_source_report["verdict"] != "passed":
                 return finish(self._refusal(
                     request_id,
@@ -2054,7 +2134,7 @@ def _citation_repair_prompt(
         legal_candidate_claim_contract=legal_candidate_claim_contract,
     )
     return (
-        "SYSTEM: CITATION_REPAIR. The previous draft omitted citation ids. "
+        "SYSTEM: CITATION_REPAIR. The previous draft omitted citations or did not cite every required claim. "
         "Regenerate the answer from the supplied legal evidence and return strict JSON. "
         "Do not merely copy the draft: every legal claim must be supported by one or more ids "
         "from Allowed citation ids. If no supplied evidence supports the answer, return a brief "
@@ -2158,6 +2238,7 @@ def _safe_generation_meta(meta: dict[str, Any]) -> dict[str, Any]:
         "citation_repair_succeeded": bool(meta.get("citation_repair_succeeded")),
         "citation_repair_provider_attempts": meta.get("citation_repair_provider_attempts"),
         "citation_repair_latency_ms": meta.get("citation_repair_latency_ms"),
+        "citation_repair_kind": meta.get("citation_repair_kind"),
         "deterministic": _safe_filters(meta.get("deterministic")),
         "task_role": meta.get("task_role") or "rag",
         "cache_hit": bool(meta.get("cache_hit")),

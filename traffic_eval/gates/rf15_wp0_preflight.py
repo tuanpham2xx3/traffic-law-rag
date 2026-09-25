@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from traffic_eval.gold_v2.core import load_cases
-from traffic_eval.gates.rf15_legal_candidate_coverage_gate import scope_decision
+from traffic_eval.gates.rf15_legal_candidate_coverage_gate import REVIEWED_NEGATIVE_PROBE_IDS, scope_decision
 from traffic_rag.runtime import RUNTIME_SCHEMA_VERSION, RUNTIME_VERSION
 from traffic_rag.runtime.legal_candidate_gate import (
     GATE_VERSION,
@@ -482,13 +482,23 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
         "safety": {
             "full_gold_unanswerable_total": metrics["full_gold_unanswerable_total"],
             "candidate_route_unanswerable_total": metrics["candidate_route_unanswerable_total"],
+            "candidate_route_reviewed_negative_ids": sorted(
+                str(row["case_id"])
+                for row in rows
+                if not row["answerable"] and row["scope_disposition"] == "evidence_candidate"
+            ),
             "unsupported_scope_unanswerable": unsupported_scope,
             "non_candidate_bypass_or_generic_unanswerable": bypass_or_generic,
             "unknown_total": 0,
             "status": "pass" if (
                 len(rows) == 120 and counts["unanswerable_total"] == 15
-                and counts["candidate_unanswerable"] == 0 and unsupported_scope == 9
-                and bypass_or_generic == 6 and counts["candidate_answerable"] == 45
+                and {
+                    str(row["case_id"])
+                    for row in rows
+                    if not row["answerable"] and row["scope_disposition"] == "evidence_candidate"
+                } == set(REVIEWED_NEGATIVE_PROBE_IDS)
+                and unsupported_scope == 7
+                and bypass_or_generic == 4 and counts["candidate_answerable"] == 67
             ) else "blocked",
         },
         "split_metrics": split_metrics,

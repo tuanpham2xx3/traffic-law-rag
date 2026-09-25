@@ -19,7 +19,10 @@ RED_LIGHT_TERMS = (
     "vuot den do", "den do", "den tin hieu do", "khong chap hanh hieu lenh den tin hieu",
     "vuot tin hieu do", "tin hieu do", "di qua khi den tin hieu", "di qua khi tin hieu",
 )
-FOREIGN_JURISDICTION_TERMS = ("nuoc khac", "nuoc ngoai", "quoc gia khac", "tai my", "tai trung quoc")
+FOREIGN_JURISDICTION_TERMS = (
+    "luat my", "luat thai lan", "luat lao", "luat campuchia",
+    "tai my", "tai trung quoc", "tai thai lan", "tai lao", "tai campuchia",
+)
 
 
 def _unreviewed_subtype(query: str, folded: str) -> bool:
@@ -66,7 +69,7 @@ def extract_situation(query: str) -> TrafficSituation:
     violation = "speeding" if not design_speed_expressway and (stated_excess is not None or any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han"))) else "alcohol" if any(x in folded for x in ("nong do con", "say", "ruou", "bia", "con bi phat")) else "red_light" if any(x in folded for x in RED_LIGHT_TERMS) else "vehicle_law" if (design_speed_expressway or _over_passenger_limit(folded) or any(x in folded for x in VEHICLE_LAW_TERMS) or any(x in folded for x in ("boc dau", "chay mot banh", "di mot banh", "kep ba", "kep bon", "lang lach", "danh vong"))) else None
     # Do not silently collapse e-bikes/e-motorbikes, buses or trucks into the
     # reviewed car/motorcycle branch axis; their legal treatment can differ.
-    vehicle = "unsupported" if _unreviewed_subtype(query, folded) else "specialized" if any(term in folded for term in ("xe chuyen dung", "xe may chuyen dung")) else "bicycle" if "xe dap" in folded else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else None
+    vehicle = "unsupported" if _unreviewed_subtype(query, folded) else "specialized" if any(term in folded for term in ("xe chuyen dung", "xe may chuyen dung")) else "bicycle" if "xe dap" in folded else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else "car" if re.search(r"\b(?:o\s+to|oto|xe\s+hoi|xe\s+con)\b", folded) else None
     actual = _number_after(folded, (r"chay",)) if violation == "speeding" else None
     limit = _number_after(folded, (r"gioi han", r"toc do cho phep")) if violation == "speeding" else None
     excess = stated_excess if violation == "speeding" else None

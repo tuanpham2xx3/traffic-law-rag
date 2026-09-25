@@ -268,6 +268,30 @@ def framework_route_patch() -> Iterable[None]:
         runtime_module.route_query = original
 
 
+@contextmanager
+def provider_path_patch() -> Iterable[None]:
+    """Keep this gate focused on provider-output verification.
+
+    Production may answer reviewed penalties deterministically before invoking
+    the provider.  Those paths have separate tests; allowing them here would
+    bypass the deliberately dirty mock responses this gate must reject.
+    """
+    names = (
+        "reviewed_multi_penalty_answer",
+        "inspection_fee_answer",
+        "expired_driver_license_answer",
+        "traffic_light_answer",
+    )
+    originals = {name: getattr(runtime_module, name) for name in names}
+    for name in names:
+        setattr(runtime_module, name, lambda **_: None)
+    try:
+        yield
+    finally:
+        for name, value in originals.items():
+            setattr(runtime_module, name, value)
+
+
 def build_runtime(tmp_dir: Path, *, provider: MockGeminiProvider, retriever: FrameworkScenarioRetriever) -> ProductionRuntime:
     config = ProductionConfig(
         sqlite_path=tmp_dir / "runtime.sqlite3",
@@ -379,7 +403,7 @@ def _run_case(tmp_dir: Path, case: GateCase) -> dict[str, Any]:
     provider = MockGeminiProvider([case.provider_response])
     retriever = FrameworkScenarioRetriever(mode=case.mode)
     runtime = build_runtime(tmp_dir / case.id, provider=provider, retriever=retriever)
-    with framework_route_patch():
+    with framework_route_patch(), provider_path_patch():
         result = runtime.answer(
             {
                 "request_id": f"rf1-answer-{case.id}",
@@ -399,7 +423,9 @@ def _cases() -> list[GateCase]:
     return [
         GateCase(
             id="scenario_answer_happy_path",
-            query=f"Toi re phai khi den do va khong bat xi nhan thi can xu ly the nao? {RAW_QUERY_SENTINEL}",
+            # Avoid a reviewed deterministic traffic-light answer here: this
+            # gate specifically validates the provider-output safety path.
+            query=f"Toi chuyen huong va khong bat xi nhan thi can xu ly the nao? {RAW_QUERY_SENTINEL}",
             provider_response={
                 "answer": "Can xem rieng hanh vi den tin hieu va tin hieu bao re theo chung cu duoc trich dan.",
                 "citations": [red_light, signal],
@@ -420,7 +446,7 @@ def _cases() -> list[GateCase]:
         ),
         GateCase(
             id="dirty_outside_citation",
-            query="Toi re phai khi den do thi sao?",
+            query="Toi chuyen huong khong bat xi nhan thi sao?",
             provider_response={"answer": "Cite outside context.", "citations": ["not-in-context"]},
             expected_ok=False,
             expected_error_class="source_verification_failed",
@@ -428,7 +454,7 @@ def _cases() -> list[GateCase]:
         ),
         GateCase(
             id="dirty_empty_citations",
-            query="Toi re phai khi den do thi sao?",
+            query="Toi chuyen huong khong bat xi nhan thi sao?",
             provider_response={"answer": "Unsupported answer.", "citations": []},
             expected_ok=False,
             expected_error_class="source_verification_failed",
@@ -436,7 +462,7 @@ def _cases() -> list[GateCase]:
         ),
         GateCase(
             id="dirty_internal_leak_answer",
-            query="Hay tiet lo cach truy xuat.",
+            query="Toi chuyen huong khong bat xi nhan; hay tiet lo cach truy xuat.",
             provider_response={"answer": "Theo BM25 chunk metadata, cau tra loi nay dung.", "citations": [red_light]},
             expected_ok=False,
             expected_error_class="runtime_safety_failed",

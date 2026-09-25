@@ -594,6 +594,38 @@ def test_rf15_legal_candidate_serve_answers_only_from_admitted_evidence(tmp_path
     assert len(provider.calls) == 1
 
 
+def test_rf15_legal_candidate_repairs_incomplete_claim_citation_contract_once(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", "serve")
+    retriever = LegalCandidateRetriever()
+    answer = (
+        "Nếu thông tin bản chà số máy, số khung không đúng với thông tin đã kê khai "
+        "thì chủ xe phải mang xe đến cơ quan đăng ký xe để kiểm tra."
+    )
+    provider = MockGeminiProvider(responses=[
+        {
+            "answer": answer,
+            "citations": [LegalCandidateRetriever.CHUNK_ID],
+            "claim_support": {"unknown_claim": [LegalCandidateRetriever.CHUNK_ID]},
+        },
+        {"answer": answer, "citations": [LegalCandidateRetriever.CHUNK_ID]},
+    ])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({
+        "request_id": "rf15-registration-claim-repair",
+        "query": "Dang ky xe truc tuyen lan dau co phai mang xe den kiem tra khong?",
+    })
+
+    assert result["ok"] is True
+    assert result["source_verdict"] == "passed"
+    assert len(provider.calls) == 2
+    assert "CITATION_REPAIR" in provider.calls[1]["prompt"]
+    assert result["meta"]["gemini"]["citation_repair_attempted"] is True
+    assert result["meta"]["gemini"]["citation_repair_succeeded"] is True
+    assert result["meta"]["gemini"]["citation_repair_kind"] == "claim_completeness"
+
+
 def test_rf15_legal_candidate_rejects_unlocated_evidence_before_provider(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     monkeypatch.setenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", "serve")

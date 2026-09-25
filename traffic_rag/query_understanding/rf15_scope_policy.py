@@ -22,18 +22,15 @@ LEGAL_CLAIM_TERMS = (
     "chuyen lan", "dung xe", "do xe", "cai tao", "bien so", "nop phat",
     "ket cau ha tang duong bo", "hanh lang an toan duong bo", "quan ly giao thong",
 )
-OUTSIDE_REVIEWED_RF15_TERMS = ("thu tuc", "dang ky", "bien so", "tham quyen", "lap bien ban", "tam giu")
+OUTSIDE_REVIEWED_RF15_TERMS = (
+    "thu tuc", "dang ky", "bien so", "tham quyen", "lap bien ban", "tam giu",
+    "nguoi di bo",
+)
 HARD_UNSUPPORTED_TERMS = (
-    "khong co bao hiem",
-    "bao hiem bat buoc",
-    "bao hiem trach nhiem",
     "luat my",
     "luat thai lan",
     "luat lao",
     "luat campuchia",
-    "nuoc ngoai",
-    "nguoi nuoc ngoai",
-    "so sanh voi nuoc",
     # Live/personal state cannot be established from the static legal corpus.
     "con bao nhieu suat",
     "gan quan cua toi",
@@ -82,7 +79,7 @@ def classify_legal_scope(
         return RF15ScopeDecision("legal_candidate", "evidence_candidate", "named_legal_lookup_requires_evidence")
     if bypass:
         return RF15ScopeDecision("reviewed", None, "exact_or_validity_bypass")
-    if violation_type is None and named_document:
+    if named_document:
         return RF15ScopeDecision("legal_candidate", "evidence_candidate", "named_legal_document_requires_evidence")
     if plan_action == "ask_clarification":
         return RF15ScopeDecision("reviewed_candidate", None, "planner_requires_clarification")

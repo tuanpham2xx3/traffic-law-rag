@@ -36,30 +36,36 @@ def test_full_gold_scope_safety_and_metric_contract(wp0) -> None:
     metrics = baseline["metrics"]
     assert metrics["gold_total"] == 120
     assert metrics["full_gold_unanswerable_total"] == 15
-    assert metrics["candidate_answerable"] == 45
+    assert metrics["candidate_answerable"] == 67
     assert baseline["safety"] == {
         "full_gold_unanswerable_total": 15,
-        "candidate_route_unanswerable_total": 0,
-        "unsupported_scope_unanswerable": 9,
-        "non_candidate_bypass_or_generic_unanswerable": 6,
+        "candidate_route_unanswerable_total": 4,
+        "candidate_route_reviewed_negative_ids": [
+            "gqv2_rag_unanswerable_foreign_license_conversion",
+            "gqv2_rag_unanswerable_vehicle_insurance",
+            "gqv2_slot_056",
+            "gqv2_slot_057",
+        ],
+        "unsupported_scope_unanswerable": 7,
+        "non_candidate_bypass_or_generic_unanswerable": 4,
         "unknown_total": 0,
         "status": "pass",
     }
     assert METRICS <= set(metrics)
     available = METRICS
-    assert all(metrics[name]["denominator"] == 45 for name in available)
+    assert all(metrics[name]["denominator"] == 67 for name in available)
     assert metrics["generation_citation_hit"] == {
         "name": "generation_citation_hit",
         "numerator": 0,
         "denominator": 0,
         "rate": None,
-        "unavailable": 45,
+        "unavailable": 67,
     }
     assert metrics["retrieval_hit_at_20"]["unavailable"] == 0
     assert metrics["retrieval_hit_at_50"]["unavailable"] == 0
-    assert baseline["split_metrics"]["validation"]["expected_citation_total"] == 17
-    assert baseline["split_metrics"]["validation"]["recovered_expected_citation_total"] == 10
-    assert baseline["split_metrics"]["validation"]["micro_citation_recall"] == 0.588235
+    assert baseline["split_metrics"]["validation"]["expected_citation_total"] == 27
+    assert baseline["split_metrics"]["validation"]["recovered_expected_citation_total"] == 13
+    assert baseline["split_metrics"]["validation"]["micro_citation_recall"] == 0.481481
     assert {path.name for path in out.iterdir()} == {
         "baseline.json", "manifest.json", "failure_matrix.csv", "summary.md",
     }

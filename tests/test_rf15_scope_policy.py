@@ -61,9 +61,21 @@ def test_recognized_action_without_issue_contract_is_not_generic_fallback() -> N
     assert decision.disposition == "evidence_candidate"
 
 
-def test_explicitly_unsupported_insurance_stays_hard_blocked() -> None:
+def test_vietnamese_compulsory_insurance_uses_evidence_candidate() -> None:
     decision = classify_legal_scope(
         query="xe may khong co bao hiem bi phat the nao",
+        violation_type=None,
+        issue_count=0,
+        bypass=False,
+        plan_action="proceed_with_caveat",
+    )
+    assert decision.classification == "legal_candidate"
+    assert decision.disposition == "evidence_candidate"
+
+
+def test_explicit_foreign_law_stays_hard_blocked() -> None:
+    decision = classify_legal_scope(
+        query="luat my quy dinh bao hiem xe may the nao",
         violation_type=None,
         issue_count=0,
         bypass=False,
