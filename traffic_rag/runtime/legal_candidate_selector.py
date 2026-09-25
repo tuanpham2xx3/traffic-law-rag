@@ -524,6 +524,16 @@ def _retrieval_signals(retrieval: dict[str, Any]) -> tuple[dict[str, int], dict[
         rank_by_id[chunk_id] = int(row.get("rank") or index)
         score_by_id[chunk_id] = float(row.get("score") or 0.0)
 
+    # Production retrievers may expose the bounded expansion as an ordered
+    # list of IDs instead of duplicating full rows. Those IDs are still part
+    # of the retrieval result and must satisfy the selector provenance check.
+    # Preserve explicit ranked scores and append only previously unseen IDs.
+    for chunk_id in retrieval.get("candidate_pool_ids") or ():
+        normalized_id = str(chunk_id or "")
+        if normalized_id and normalized_id not in rank_by_id:
+            rank_by_id[normalized_id] = len(rank_by_id) + 1
+            score_by_id[normalized_id] = 0.0
+
     return rank_by_id, score_by_id
 
 

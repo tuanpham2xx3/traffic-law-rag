@@ -1,6 +1,18 @@
 from traffic_rag.runtime.legal_candidate_selector import select_claim_aware_evidence
 
 
+def test_candidate_pool_ids_are_valid_retrieval_provenance() -> None:
+    from traffic_rag.runtime.legal_candidate_selector import _retrieval_signals
+
+    ranks, scores = _retrieval_signals({
+        "ranked_chunks": [{"chunk_id": "top", "rank": 1, "score": 2.0}],
+        "candidate_pool_ids": ["top", "expanded"],
+    })
+
+    assert ranks == {"top": 1, "expanded": 2}
+    assert scores == {"top": 2.0, "expanded": 0.0}
+
+
 def test_document_locked_pool_prefers_explicitly_named_document() -> None:
     from traffic_rag.runtime.legal_candidate_selector import _document_locked_pool
 
