@@ -181,7 +181,7 @@ class ProductionConfig:
     verified_answer_streaming_enabled: bool = True
     verified_answer_chunk_chars: int = 96
     verified_answer_chunk_interval_seconds: float = 0.025
-    provider_daily_request_budget: int = 400
+    provider_daily_request_budget: int = 10_000
     request_result_ttl_seconds: int = 3600
     idempotency_ttl_seconds: int = 3600
     session_retention_seconds: int = 86_400
@@ -675,9 +675,9 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         provider_daily_request_budget=_int_between(
             "TRAFFIC_RAG_PROVIDER_DAILY_REQUEST_BUDGET",
             values.get("TRAFFIC_RAG_PROVIDER_DAILY_REQUEST_BUDGET"),
-            default=400,
+            default=10_000,
             minimum=1,
-            maximum=4000,
+            maximum=10_000,
         ),
         request_result_ttl_seconds=_int_between(
             "TRAFFIC_RAG_REQUEST_RESULT_TTL_SECONDS",

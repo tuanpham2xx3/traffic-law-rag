@@ -25,6 +25,7 @@ def test_production_config_defaults_are_locked() -> None:
     assert config.global_daily_limit == 4000
     assert config.per_project_rpm == 12
     assert config.per_project_daily_limit == 400
+    assert config.provider_daily_request_budget == 10_000
     assert config.memory_context_enabled is True
     assert config.memory_rebuild_enabled is True
     assert config.memory_conflict_max_attempts == 3
