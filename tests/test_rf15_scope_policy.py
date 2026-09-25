@@ -150,3 +150,20 @@ def test_road_infrastructure_questions_are_evidence_candidates() -> None:
             plan_action="proceed_with_caveat",
         )
         assert decision.disposition == "evidence_candidate"
+
+
+def test_unprofiled_specialized_and_passenger_transport_topics_use_evidence_candidate() -> None:
+    for query in (
+        "xe may chuyen dung co toc do thiet ke thap di vao cao toc bi phat bao nhieu",
+        "xe o to cho hanh khach tren 300 km cho qua so nguoi bi phat bao nhieu",
+        "xe may kinh doanh van tai khong mang bao hiem bat buoc bi phat bao nhieu",
+    ):
+        decision = classify_legal_scope(
+            query=query,
+            violation_type="vehicle_law",
+            issue_count=1,
+            bypass=False,
+            plan_action="proceed_with_caveat",
+        )
+        assert decision.classification == "legal_candidate"
+        assert decision.disposition == "evidence_candidate"

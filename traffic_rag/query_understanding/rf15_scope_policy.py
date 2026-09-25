@@ -24,7 +24,7 @@ LEGAL_CLAIM_TERMS = (
 )
 OUTSIDE_REVIEWED_RF15_TERMS = (
     "thu tuc", "dang ky", "bien so", "tham quyen", "lap bien ban", "tam giu",
-    "nguoi di bo",
+    "nguoi di bo", "xe may chuyen dung", "cho hanh khach", "kinh doanh van tai",
 )
 HARD_UNSUPPORTED_TERMS = (
     "luat my",
