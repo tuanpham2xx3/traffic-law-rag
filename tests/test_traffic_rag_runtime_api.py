@@ -12,6 +12,7 @@ from traffic_rag.config import ProductionConfig
 from traffic_rag.runtime import (
     ProductionRuntime,
     _bypass_rf15_scenario_orchestration,
+    _query_requires_validity,
     _repair_mojibake_value,
 )
 from traffic_rag.state import SQLiteStateStore
@@ -53,6 +54,13 @@ def test_rf15_bypasses_verified_legal_followup() -> None:
         },
     ]
     assert _bypass_rf15_scenario_orchestration("Vậy quy định đó áp dụng cho xe gì?", context) is True
+
+
+def test_credential_effectiveness_is_not_document_validity() -> None:
+    assert _query_requires_validity("Van ban nay con hieu luc khong?") is True
+    assert _query_requires_validity(
+        "khong mang theo chung nhan bao hiem bat buoc con hieu luc bi phat bao nhieu"
+    ) is False
 
 
 class StubRetriever:

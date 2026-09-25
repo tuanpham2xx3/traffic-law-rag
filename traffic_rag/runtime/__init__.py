@@ -1111,7 +1111,7 @@ class ProductionRuntime:
                 retrieval,
                 candidate_pool_ids,
                 retriever=selected_runtime_retriever,
-            )
+            )[:50]
             if not evidence_gate.passed and candidate_pool_chunks:
                 pool_evidence_gate = evaluate_evidence_gate(retrieval, candidate_pool_chunks)
                 if pool_evidence_gate.passed:
@@ -1165,7 +1165,7 @@ class ProductionRuntime:
                     retrieval,
                     candidate_pool_ids,
                     retriever=selected_runtime_retriever,
-                )
+                )[:50]
             legal_candidate_gate = evaluate_legal_candidate_gate(
                 query,
                 retrieval,
@@ -2167,6 +2167,19 @@ def _safe_validity(value: Any) -> dict[str, Any]:
 
 def _query_requires_validity(query: str) -> bool:
     normalized = normalize_text(str(query or ""))
+    # "Con hieu luc" can qualify a credential carried by the driver rather
+    # than the temporal validity of the cited legal instrument.
+    credential_validity = any(
+        phrase in normalized
+        for phrase in (
+            "chung nhan bao hiem",
+            "giay chung nhan",
+            "giay bien nhan",
+            "giay phep lai xe",
+        )
+    ) and "hieu luc" in normalized
+    if credential_validity:
+        return False
     return any(hint in normalized for hint in TEMPORAL_QUERY_HINTS)
 
 
