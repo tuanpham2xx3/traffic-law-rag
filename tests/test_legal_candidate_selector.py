@@ -1,6 +1,262 @@
 from traffic_rag.runtime.legal_candidate_selector import select_claim_aware_evidence
 
 
+def test_document_locked_pool_prefers_explicitly_named_document() -> None:
+    from traffic_rag.runtime.legal_candidate_selector import _document_locked_pool
+
+    pool = [
+        {"doc_id": "ND-168-2024", "chunk_id": "ND-168-2024::dieu_7::0001"},
+        {"doc_id": "ND-238-2026", "chunk_id": "ND-238-2026::dieu_7::0002"},
+    ]
+    locked, doc_id = _document_locked_pool("Theo Nghị định 238/2026/NĐ-CP quy định thế nào?", pool)
+    assert doc_id == "ND-238-2026"
+    assert [row["doc_id"] for row in locked] == ["ND-238-2026"]
+
+
+def test_document_locked_pool_falls_back_when_named_document_is_not_retrieved() -> None:
+    from traffic_rag.runtime.legal_candidate_selector import _document_locked_pool
+
+    pool = [{"doc_id": "ND-168-2024", "chunk_id": "ND-168-2024::dieu_7::0001"}]
+    locked, doc_id = _document_locked_pool("Theo Thông tư 105/2026/TT-BCA quy định thế nào?", pool)
+    assert doc_id is None
+    assert locked == pool
+
+
+def test_document_locked_pool_does_not_lock_cross_document_amendment_query() -> None:
+    from traffic_rag.runtime.legal_candidate_selector import _document_locked_pool
+
+    pool = [
+        {"doc_id": "TT-65-2024-BCA", "chunk_id": "TT-65-2024-BCA::dieu_6::0001"},
+        {"doc_id": "TT-13-2025-BCA-P1", "chunk_id": "TT-13-2025-BCA-P1::dieu_6::0002"},
+    ]
+    locked, doc_id = _document_locked_pool(
+        "Thong tu 65/2024/TT-BCA duoc sua doi boi Thong tu 13/2025/TT-BCA", pool,
+    )
+    assert doc_id is None
+    assert locked == pool
+
+
+def test_location_locked_pool_prefers_explicit_article_and_clause() -> None:
+    from traffic_rag.runtime.legal_candidate_selector import _location_locked_pool
+
+    pool = [
+        {"doc_id": "TT-79-2024-BCA", "chunk_id": "TT-79-2024-BCA::dieu_20::khoan_2::0001", "article_path": {"article": "Điều 20", "clause": "2"}},
+        {"doc_id": "TT-79-2024-BCA", "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_2::0002", "article_path": {"article": "Điều 6", "clause": "2"}},
+    ]
+    locked, location = _location_locked_pool(
+        "Theo Thông tư 79/2024/TT-BCA, khoản 2 Điều 20 quy định thế nào?", pool,
+    )
+    assert location == "TT-79-2024-BCA:clause"
+    assert [row["chunk_id"] for row in locked] == [pool[0]["chunk_id"]]
+
+
+def test_location_locked_pool_does_not_lock_penalty_reference() -> None:
+    from traffic_rag.runtime.legal_candidate_selector import _location_locked_pool
+
+    pool = [
+        {"doc_id": "ND-168-2024", "chunk_id": "ND-168-2024::dieu_20::khoan_2::0001", "article_path": {"article": "Điều 20", "clause": "2"}},
+        {"doc_id": "ND-168-2024", "chunk_id": "ND-168-2024::dieu_32::khoan_5::0002", "article_path": {"article": "Điều 32", "clause": "5"}},
+    ]
+    locked, location = _location_locked_pool(
+        "Theo khoản 2 Điều 20 Nghị định 168/2024, chủ xe bị phạt bao nhiêu?", pool,
+    )
+    assert location is None
+    assert locked == pool
+
+
+def test_location_locked_pool_does_not_lock_amendment_reference() -> None:
+    from traffic_rag.runtime.legal_candidate_selector import _location_locked_pool
+
+    pool = [
+        {"doc_id": "TT-51-2025-BCA", "chunk_id": "TT-51-2025-BCA::dieu_1::0001", "article_path": {"article": "Điều 1"}},
+        {"doc_id": "TT-79-2024-BCA", "chunk_id": "TT-79-2024-BCA::dieu_4::khoan_2::0002", "article_path": {"article": "Điều 4", "clause": "2"}},
+    ]
+    locked, location = _location_locked_pool(
+        "Thông tư 51/2025 sửa đổi khoản 2 Điều 4 Thông tư 79/2024 thế nào?", pool,
+    )
+    assert location is None
+    assert locked == pool
+
+
+def test_location_locked_pool_does_not_lock_cross_reference_location() -> None:
+    from traffic_rag.runtime.legal_candidate_selector import _location_locked_pool
+
+    pool = [
+        {"doc_id": "ND-165-2024", "chunk_id": "ND-165-2024::dieu_48::khoan_2::0001", "article_path": {"article": "Điều 48", "clause": "2"}},
+        {"doc_id": "ND-165-2024", "chunk_id": "ND-165-2024::dieu_49::0002", "article_path": {"article": "Điều 49"}},
+    ]
+    locked, location = _location_locked_pool(
+        "Theo Nghị định 165, xử lý thế nào theo quy định tại khoản 2 Điều 48?", pool,
+    )
+    assert location is None
+    assert locked == pool
+
+
+def test_amendment_bundle_uses_replacement_text_and_point_siblings() -> None:
+    chunks = [
+        _chunk("TT-51-2025-BCA::dieu_1::khoan_2::diem_a::0001", "Sửa đổi điểm a về loại xe thứ nhất.", article="Điều 1", clause="2", rank=4),
+        _chunk("TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0002", "Điểm b về loại xe thứ hai.", article="Điều 1", clause="2", rank=5),
+        _chunk("TT-79-2024-BCA::dieu_4::khoan_2::0003", "Nội dung cũ của khoản 2 Điều 4.", article="Điều 4", clause="2", rank=1),
+    ]
+    retrieval = _retrieval(chunks)
+    retrieval["retrieved_chunk_ids"] = [chunks[0]["chunk_id"], chunks[2]["chunk_id"], chunks[1]["chunk_id"]]
+    result = select_claim_aware_evidence(
+        "Theo Thông tư 51/2025/TT-BCA, khoản 2 Điều 4 Thông tư 79/2024 được sửa đổi, bổ sung như thế nào?",
+        retrieval,
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.reason_code == "amendment_replacement_bundle_satisfied"
+    assert result.admitted_chunk_ids == (chunks[0]["chunk_id"], chunks[1]["chunk_id"])
+
+
+def test_exhaustive_bundle_uses_exact_licence_class_not_prefix() -> None:
+    chunks = [
+        _chunk("LAW-TTATGTDB-2024-P2::dieu_57::khoan_1::diem_p::0001", "Giấy phép lái xe hạng DE cấp cho người lái các loại xe hạng D kéo rơ moóc.", article="Điều 57", clause="1", rank=1),
+        _chunk("LAW-TTATGTDB-2024-P2::dieu_57::khoan_1::diem_i::0002", "Giấy phép lái xe hạng D được cấp cho người lái các loại xe ô tô chở người trên 29 chỗ.", article="Điều 57", clause="1", rank=2),
+    ]
+    result = select_claim_aware_evidence(
+        "Giấy phép lái xe hạng D được cấp cho người lái các loại xe nào?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.reason_code == "exhaustive_sibling_bundle_satisfied"
+    assert result.admitted_chunk_ids == (chunks[1]["chunk_id"],)
+
+
+def test_exhaustive_bundle_expands_points_in_same_clause_only() -> None:
+    chunks = [
+        _chunk(f"LAW-TTATGTDB-2024-P2::dieu_39::khoan_6::diem_{point}::{index:04d}", f"{point}) Trường hợp phải thu hồi chứng nhận đăng ký xe, biển số xe thứ {index}.", article="Điều 39", clause="6", rank=index)
+        for index, point in enumerate(("a", "b", "c", "d", "dd", "e"), start=1)
+    ]
+    chunks.append(_chunk("LAW-TTATGTDB-2024-P2::dieu_39::khoan_2::diem_a::0099", "Trường hợp đăng ký khác.", article="Điều 39", clause="2", rank=7))
+    result = select_claim_aware_evidence(
+        "Liệt kê tất cả các trường hợp phải thu hồi đăng ký xe",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.reason_code == "exhaustive_sibling_bundle_satisfied"
+    assert len(result.admitted_chunk_ids) == 6
+    assert all("::khoan_6::" in chunk_id for chunk_id in result.admitted_chunk_ids)
+
+
+def test_exhaustive_bundle_understands_components_wording_and_definition_anchor() -> None:
+    chunks = [
+        _chunk(
+            "ND-165-2024::dieu_64::khoan_2::diem_a::0001",
+            "a) Hệ thống quản lý tài sản kết cấu hạ tầng đường bộ.",
+            article="Điều 64",
+            clause="2",
+            rank=1,
+        ),
+        _chunk(
+            "ND-241-2026::dieu_24::khoan_2::diem_a::0002",
+            "2. Hệ thống quản lý giao thông thông minh bao gồm các cấu thành sau: a) Hệ thống điều hành giao thông.",
+            article="Điều 24",
+            clause="2",
+            rank=2,
+        ),
+        _chunk(
+            "ND-241-2026::dieu_24::khoan_2::diem_b::0003",
+            "2. Hệ thống quản lý giao thông thông minh bao gồm các cấu thành sau: b) Hệ thống thanh toán điện tử.",
+            article="Điều 24",
+            clause="2",
+            rank=3,
+        ),
+    ]
+    chunks[0]["doc_role"] = "implementing_decree"
+    chunks[1]["doc_role"] = "amending_decree"
+    chunks[2]["doc_role"] = "amending_decree"
+    result = select_claim_aware_evidence(
+        "Hệ thống quản lý giao thông thông minh bao gồm các cấu thành nào?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.reason_code == "exhaustive_sibling_bundle_satisfied"
+    assert result.admitted_chunk_ids == (chunks[1]["chunk_id"], chunks[2]["chunk_id"])
+
+
+def test_exhaustive_bundle_keeps_explicit_clause_range_in_order() -> None:
+    chunks = [
+        _chunk(
+            f"LAW-TTATGTDB-2024-P1::dieu_9::khoan_{clause}::{clause:04d}",
+            f"{clause}. Các hành vi bị nghiêm cấm bao gồm nội dung số {clause}.",
+            article="Điều 9",
+            clause=str(clause),
+            rank=30 - clause,
+        )
+        for clause in range(23, 29)
+    ]
+    result = select_claim_aware_evidence(
+        "Các hành vi từ khoản 23 đến khoản 28 Điều 9 Luật Trật tự, an toàn giao thông đường bộ bao gồm những nội dung nào?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.reason_code == "exhaustive_sibling_bundle_satisfied"
+    assert result.admitted_chunk_ids == tuple(chunk["chunk_id"] for chunk in chunks)
+
+
+def test_penalty_bundle_prefers_owner_over_driver() -> None:
+    chunks = [
+        _chunk("ND-168-2024::dieu_13::khoan_6::diem_b::0001", "Phạt người điều khiển xe có kiểm định hết hiệu lực từ 01 tháng trở lên.", article="Điều 13", clause="6", rank=1),
+        _chunk("ND-168-2024::dieu_32::khoan_11::diem_a::0002", "Phạt chủ xe ô tô đưa xe có kiểm định hết hiệu lực từ 01 tháng trở lên tham gia giao thông.", article="Điều 32", clause="11", rank=2),
+    ]
+    result = select_claim_aware_evidence(
+        "Chủ xe ô tô đưa xe có kiểm định hết hiệu lực 02 tháng thì bị phạt bao nhiêu?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.reason_code == "penalty_constraints_satisfied"
+    assert result.admitted_chunk_ids == (chunks[1]["chunk_id"],)
+
+
+def test_penalty_bundle_prefers_exact_referenced_offence() -> None:
+    chunks = [
+        _chunk("ND-168-2024::dieu_32::khoan_6::0001", "Phạt chủ phương tiện khi người làm công vi phạm khoản 4 Điều 20.", article="Điều 32", clause="6", rank=1),
+        _chunk("ND-168-2024::dieu_32::khoan_5::0002", "Phạt chủ phương tiện khi người làm công vi phạm khoản 2 Điều 20.", article="Điều 32", clause="5", rank=2),
+    ]
+    result = select_claim_aware_evidence(
+        "Chủ phương tiện giao xe cho người làm công vi phạm khoản 2 Điều 20 thì bị phạt bao nhiêu?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.admitted_chunk_ids == (chunks[1]["chunk_id"],)
+
+
+def test_penalty_bundle_keeps_specific_vehicle_type() -> None:
+    chunks = [
+        _chunk("ND-168-2024::dieu_6::khoan_4::diem_e::0001", "Phạt người điều khiển xe ô tô lùi xe không quan sát.", article="Điều 6", clause="4", rank=1),
+        _chunk("ND-168-2024::dieu_7::khoan_1::diem_c::0002", "Phạt người điều khiển xe mô tô ba bánh lùi xe không quan sát hai bên phía sau.", article="Điều 7", clause="1", rank=2),
+    ]
+    result = select_claim_aware_evidence(
+        "Người điều khiển xe mô tô ba bánh lùi xe không quan sát bị phạt bao nhiêu?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.admitted_chunk_ids == (chunks[1]["chunk_id"],)
+
+
+def test_penalty_bundle_prefers_explicit_action_over_shared_actor_heading() -> None:
+    chunks = [
+        _chunk("ND-168-2024::dieu_12::khoan_5::diem_a::0001", "Phạt người được chở trên xe mô tô có hành vi đứng trên yên hoặc ngồi trên tay lái.", article="Điều 12", clause="5", rank=1),
+        _chunk("ND-168-2024::dieu_12::khoan_5::diem_b::0002", "Phạt người được chở trên xe mô tô không đội mũ bảo hiểm.", article="Điều 12", clause="5", rank=2),
+    ]
+    result = select_claim_aware_evidence(
+        "Mức phạt đối với người được chở trên xe mô tô có hành vi đứng trên yên xe là bao nhiêu?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.admitted_chunk_ids == (chunks[0]["chunk_id"],)
+
+
 FIRST_ID = "TT-79-2024-BCA::dieu_14::khoan_1::0001"
 SECOND_ID = "TT-79-2024-BCA::dieu_15::khoan_2::0002"
 
@@ -8,7 +264,7 @@ SECOND_ID = "TT-79-2024-BCA::dieu_15::khoan_2::0002"
 def _chunk(chunk_id: str, text: str, *, article: str = "Điều 14", clause: str = "1", rank: int = 1) -> dict:
     return {
         "chunk_id": chunk_id,
-        "doc_id": "TT-79-2024-BCA",
+        "doc_id": chunk_id.split("::", 1)[0],
         "content_hash": f"sha256:{chunk_id[-4:]}",
         "article_path": {"article": article, "clause": clause},
         "text": text,
@@ -200,3 +456,47 @@ def test_selector_is_deterministic_when_candidate_pool_order_changes() -> None:
     second = select_claim_aware_evidence(query, _retrieval(chunks), chunks, candidate_pool_chunks=list(reversed(chunks)))
 
     assert first.as_dict() == second.as_dict()
+
+
+def test_selector_keeps_complete_vehicle_registration_dossier_article() -> None:
+    chunks = [
+        _chunk("TT-79-2024-BCA::dieu_8::0059", "Điều 8. Hồ sơ cấp mới chứng nhận đăng ký xe, biển số xe gồm các giấy tờ sau", article="Điều 8", rank=1),
+        _chunk("TT-79-2024-BCA::dieu_8::khoan_1::0060", "Giấy khai đăng ký xe. Giấy tờ của chủ xe.", article="Điều 8", rank=2),
+        _chunk("TT-79-2024-BCA::dieu_8::khoan_3::0061", "Chứng nhận nguồn gốc xe.", article="Điều 8", rank=3),
+        _chunk("TT-79-2024-BCA::dieu_8::khoan_4::0062", "Chứng nhận quyền sở hữu hợp pháp.", article="Điều 8", rank=4),
+        _chunk("TT-79-2024-BCA::dieu_8::khoan_5::0063", "Chứng từ hoàn thành nghĩa vụ tài chính.", article="Điều 8", rank=5),
+        _chunk("TT-79-2024-BCA::dieu_14::khoan_2::0999", "Đăng ký xe mới qua dịch vụ công.", article="Điều 14", rank=6),
+    ]
+
+    result = select_claim_aware_evidence(
+        "Đăng ký xe mới cần những hồ sơ gì?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+
+    assert result.passed is True
+    assert result.reason_code == "reviewed_article_bundle_satisfied"
+    assert result.admitted_chunk_ids == tuple(chunk["chunk_id"] for chunk in chunks[:5])
+    assert result.claim_support["claim_1"] == result.admitted_chunk_ids
+
+
+def test_selector_keeps_complete_periodic_inspection_dossier_article() -> None:
+    chunks = [
+        _chunk("TT-47-2024-BGTVT::dieu_8::0048", "Điều 8. Hồ sơ đề nghị kiểm định định kỳ gồm giấy tờ phải nộp và xuất trình", article="Điều 8", rank=1),
+        _chunk("TT-47-2024-BGTVT::dieu_8::khoan_1::diem_a::0049", "Giấy tờ phải nộp: văn bản đề nghị kiểm định ngoài cơ sở đăng kiểm nếu có đề nghị.", article="Điều 8", rank=2),
+        _chunk("TT-47-2024-BGTVT::dieu_8::khoan_1::diem_b::0050", "Bản chà số khung, số động cơ đối với xe có thay đổi.", article="Điều 8", rank=3),
+        _chunk("TT-47-2024-BGTVT::dieu_8::khoan_2::diem_a::0051", "Giấy tờ phải xuất trình: giấy tờ về đăng ký xe.", article="Điều 8", rank=4),
+    ]
+
+    result = select_claim_aware_evidence(
+        "Ô tô đi đăng kiểm cần chuẩn bị giấy tờ gì?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+
+    assert result.passed is True
+    assert result.reason_code == "reviewed_article_bundle_satisfied"
+    assert result.admitted_chunk_ids == tuple(chunk["chunk_id"] for chunk in chunks)
+    assert result.claim_support["claim_1"] == result.admitted_chunk_ids

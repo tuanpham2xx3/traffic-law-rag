@@ -1,0 +1,29 @@
+{
+  "campaign": "gold_scale_150_answer_dev_pilot",
+  "decision": "dev_pilot_complete",
+  "inputs": {
+    "chunks_path": "data\\laws\\runtime\\corpus\\releases\\corpus-v2-20260923-final\\corpus_v1_chunks.jsonl",
+    "context_chars": 1200,
+    "context_chunks": 10,
+    "eval_cases_path": "data\\laws\\workspace_v2\\eval\\gold_scale_150\\answer_dev_138\\inputs_scope_corrected\\eval_cases_normalized.json",
+    "prompt_variant": "gemini_answer_fact_slot_planner_v4",
+    "retrieval_results_path": "reports\\benchmark\\gold150_generation_lowcases_inputs_v5_2026-09-25.jsonl",
+    "selected_case_count": 3
+  },
+  "mode": "answer_generation_9router",
+  "model_id": "ag/gemini-3.8-flash-high",
+  "retrieval_control": "B_parser_only_router_guard",
+  "summary": {
+    "cases": 3,
+    "citation_faithfulness_rate": 1.0,
+    "expected_citation_hit_rate": 1.0,
+    "input_tokens": 15780,
+    "latency_ms_avg": 9107.905833331946,
+    "latency_ms_p95": 12406.314399995608,
+    "mean_required_fact_coverage": 0.8333333333333334,
+    "ok_rate": 1.0,
+    "output_tokens": 6495,
+    "refusal_rate": 0.0,
+    "total_tokens": 22275
+  }
+}

@@ -113,6 +113,85 @@ def test_config_accepts_location_locked_candidate_without_default_promotion():
     config = config_from_env({"RETRIEVER_VARIANT": RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE})
 
     assert config.variant == RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE
+
+
+def test_named_document_conjunction_keeps_document_lock():
+    from traffic_rag.runtime.retriever import _search_safe_router
+
+    chunks = [
+        {"chunk_id": "LAW-DUONGBO-2024::dieu_2::khoan_2::0001", "doc_id": "LAW-DUONGBO-2024", "text": "Đường bộ bao gồm đường, cầu đường bộ.", "topics": ["road_infrastructure"]},
+        {"chunk_id": "OTHER::dieu_2::0002", "doc_id": "OTHER", "text": "Đường bộ và công trình đường bộ.", "topics": ["road_infrastructure"]},
+    ]
+    index = build_bm25_index(chunks)
+    rows, filters = _search_safe_router(
+        index,
+        "Theo Luật Đường bộ, đường bộ và công trình đường bộ bao gồm gì?",
+        top_k=10,
+    )
+    assert filters["doc_id"] == "LAW-DUONGBO-2024"
+    assert rows
+    assert all(row["doc_id"] == "LAW-DUONGBO-2024" for row in rows)
+
+
+def test_two_passenger_wording_gets_motorcycle_statutory_expansion():
+    from traffic_rag.runtime.retriever import expand_query
+
+    expanded = expand_query("Xe chở theo 02 người phía sau bị phạt thế nào?")
+    assert "xe mo to xe gan may" in expanded
+    assert "tru truong hop" in expanded
+
+
+def test_definition_anchor_finds_quoted_terms_inside_named_document():
+    from traffic_rag.runtime.retriever import _definition_anchor_rows
+
+    chunks = [
+        {"chunk_id": "LAW-DUONGBO-2024::dieu_2::khoan_2::1", "doc_id": "LAW-DUONGBO-2024", "text": "Đường bộ bao gồm đường và cầu."},
+        {"chunk_id": "OTHER::dieu_2::1", "doc_id": "OTHER", "text": "Đường bộ bao gồm nội dung khác."},
+    ]
+    rows = _definition_anchor_rows("Theo Luật Đường bộ, 'đường bộ' bao gồm gì?", chunks)
+    assert [row["chunk_id"] for row in rows] == [chunks[0]["chunk_id"]]
+
+
+def test_definition_anchor_prioritizes_numbered_direct_definition():
+    from traffic_rag.runtime.retriever import _definition_anchor_rows
+
+    chunks = [
+        {
+            "chunk_id": "LAW-DUONGBO-2024::noise",
+            "doc_id": "LAW-DUONGBO-2024",
+            "text": "Công trình kết cấu hạ tầng đường bộ bao gồm nhiều hạng mục.",
+        },
+        {
+            "chunk_id": "LAW-DUONGBO-2024::dieu_2::khoan_2",
+            "doc_id": "LAW-DUONGBO-2024",
+            "text": "2. Đường bộ bao gồm đường, cầu đường bộ và các công trình phụ trợ.",
+        },
+    ]
+    rows = _definition_anchor_rows("Theo Luật Đường bộ, 'đường bộ' bao gồm gì?", chunks)
+    assert rows[0]["chunk_id"] == "LAW-DUONGBO-2024::dieu_2::khoan_2"
+
+
+def test_explicit_clause_range_keeps_requested_article_and_document_only():
+    from traffic_rag.runtime.retriever import _explicit_clause_range_rows
+
+    rows = [
+        {"chunk_id": "LAW-TTATGTDB-2024-P1::dieu_9::khoan_24::1", "doc_id": "LAW-TTATGTDB-2024-P1"},
+        {"chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_24::2", "doc_id": "LAW-TTATGTDB-2024-P1"},
+        {"chunk_id": "ND-241-2026::dieu_9::khoan_25::3", "doc_id": "ND-241-2026"},
+        {"chunk_id": "LAW-TTATGTDB-2024-P1::dieu_9::khoan_23::4", "doc_id": "LAW-TTATGTDB-2024-P1"},
+    ]
+    matched = _explicit_clause_range_rows(
+        "Từ khoản 23 đến khoản 28 Điều 9 Luật Trật tự, an toàn giao thông đường bộ",
+        rows,
+        limit=10,
+    )
+    assert [row["chunk_id"] for row in matched] == [rows[3]["chunk_id"], rows[0]["chunk_id"]]
+
+
+def test_infer_doc_id_normalizes_punctuation_inside_law_title():
+    from traffic_rag.runtime.retriever import infer_doc_id
+
+    assert infer_doc_id("Trong Luật Trật tự, an toàn giao thông đường bộ 2024") == "LAW-TTATGTDB-2024"
     assert DEFAULT_RETRIEVER_VARIANT == RETRIEVER_BM25_SAFE_ROUTER
     assert ROLLBACK_RETRIEVER_VARIANT == RETRIEVER_BM25_SAFE_ROUTER
 
@@ -542,3 +621,29 @@ def test_overtaking_query_is_not_rerouted_to_traffic_signal():
 
     assert result["filters"].get("intent") != "traffic_light_violation"
     assert "ND-168-2024::dieu_7::khoan_7::diem_c::0164" not in result["retrieved_chunk_ids"][:3]
+
+
+def test_penalty_consequence_neighbor_recovers_adjacent_licence_points() -> None:
+    from traffic_rag.runtime.retriever import _penalty_consequence_neighbor_rows
+
+    offence = {
+        "chunk_id": "ND-X::dieu_10::khoan_1::diem_b::0035",
+        "doc_id": "ND-X",
+        "text": "Phạt tiền đối với hành vi kéo xe không đúng đối tượng.",
+    }
+    consequence = {
+        "chunk_id": "ND-X::dieu_10::khoan_2::0036",
+        "doc_id": "ND-X",
+        "text": "Ngoài phạt tiền, hành vi tại khoản 1 bị trừ điểm giấy phép lái xe 02 điểm.",
+    }
+    unrelated = {
+        "chunk_id": "ND-X::dieu_11::khoan_1::0037",
+        "doc_id": "ND-X",
+        "text": "Nội dung khác.",
+    }
+    rows = _penalty_consequence_neighbor_rows(
+        "Mức phạt tiền đối với hành vi kéo xe là bao nhiêu?",
+        [{"chunk_id": offence["chunk_id"], "doc_id": "ND-X", "score": 9.0}],
+        [offence, consequence, unrelated],
+    )
+    assert [row["chunk_id"] for row in rows] == [consequence["chunk_id"]]

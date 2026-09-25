@@ -36,7 +36,8 @@ def _bare_legal_reference(text: str) -> bool:
     """A clause/article without a document cannot be safely location-locked."""
     has_location = re.search(r"\bdieu\s+\d+", text) is not None
     has_document = any(term in text for term in ("nghi dinh", "thong tu", "luat ", "bo luat"))
-    return has_location and not has_document
+    has_substantive_action = any(term in text for term in ("bi phat", "muc phat", "xu phat", "vi pham", "khong chap hanh"))
+    return has_location and not has_document and not has_substantive_action
 
 def _number_after(text: str, markers: tuple[str, ...]) -> float | None:
     for marker in markers:
@@ -61,10 +62,11 @@ def _over_passenger_limit(text: str) -> bool:
 def extract_situation(query: str) -> TrafficSituation:
     folded = strip_vietnamese_accents(query)
     stated_excess = _speed_excess(folded)
-    violation = "speeding" if stated_excess is not None or any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "alcohol" if any(x in folded for x in ("nong do con", "say", "ruou", "bia", "con bi phat")) else "red_light" if any(x in folded for x in RED_LIGHT_TERMS) else "vehicle_law" if (_over_passenger_limit(folded) or any(x in folded for x in VEHICLE_LAW_TERMS) or any(x in folded for x in ("boc dau", "chay mot banh", "di mot banh", "kep ba", "kep bon", "lang lach", "danh vong"))) else None
+    design_speed_expressway = "cao toc" in folded and any(term in folded for term in ("toc do thiet ke", "toc do toi thieu"))
+    violation = "speeding" if not design_speed_expressway and (stated_excess is not None or any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han"))) else "alcohol" if any(x in folded for x in ("nong do con", "say", "ruou", "bia", "con bi phat")) else "red_light" if any(x in folded for x in RED_LIGHT_TERMS) else "vehicle_law" if (design_speed_expressway or _over_passenger_limit(folded) or any(x in folded for x in VEHICLE_LAW_TERMS) or any(x in folded for x in ("boc dau", "chay mot banh", "di mot banh", "kep ba", "kep bon", "lang lach", "danh vong"))) else None
     # Do not silently collapse e-bikes/e-motorbikes, buses or trucks into the
     # reviewed car/motorcycle branch axis; their legal treatment can differ.
-    vehicle = "unsupported" if _unreviewed_subtype(query, folded) else "specialized" if "xe chuyen dung" in folded else "bicycle" if "xe dap" in folded else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else None
+    vehicle = "unsupported" if _unreviewed_subtype(query, folded) else "specialized" if any(term in folded for term in ("xe chuyen dung", "xe may chuyen dung")) else "bicycle" if "xe dap" in folded else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else None
     actual = _number_after(folded, (r"chay",)) if violation == "speeding" else None
     limit = _number_after(folded, (r"gioi han", r"toc do cho phep")) if violation == "speeding" else None
     excess = stated_excess if violation == "speeding" else None

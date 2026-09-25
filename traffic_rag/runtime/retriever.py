@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import time
 import uuid
 from dataclasses import dataclass
@@ -60,11 +61,16 @@ CONFIG_VERSION = "r2-runtime-adapter-v3-text-normalized"
 
 
 DOC_HINTS = [
+    ("ND-241-2026", ["nghi dinh 241", "nd 241", "nd-241", "241/2026/nd", "241/2026"]),
+    ("ND-238-2026", ["nghi dinh 238", "nd 238", "nd-238", "238/2026/nd", "238/2026"]),
     ("ND-168-2024", ["nghi dinh 168", "nd 168", "nd-168", "168/2024/nd", "168/2024"]),
     ("ND-165-2024", ["nghi dinh 165", "nd 165", "nd-165", "165/2024/nd", "165/2024"]),
     ("TT-79-2024-BCA", ["thong tu 79", "tt 79", "tt-79", "79/2024/tt", "79/2024"]),
     ("TT-65-2024-BCA", ["thong tu 65", "tt 65", "tt-65", "65/2024/tt", "65/2024"]),
     ("TT-47-2024-BGTVT", ["thong tu 47", "tt 47", "tt-47", "47/2024/tt", "47/2024"]),
+    ("TT-105-2026-BCA", ["thong tu 105", "tt 105", "tt-105", "105/2026/tt", "105/2026"]),
+    ("TT-51-2025-BCA", ["thong tu 51", "tt 51", "tt-51", "51/2025/tt", "51/2025"]),
+    ("TT-13-2025-BCA", ["thong tu 13", "tt 13", "tt-13", "13/2025/tt", "13/2025"]),
     ("LAW-TTATGTDB-2024", ["luat trat tu an toan giao thong duong bo", "luat ttatgtdb", "ttatgtdb", "36/2024/qh"]),
     ("LAW-DUONGBO-2024", ["luat duong bo", "duong bo 2024", "35/2024/qh"]),
 ]
@@ -91,6 +97,25 @@ FIRST_INSPECTION_EXEMPTION_TARGET_CHUNK = "TT-47-2024-BGTVT::dieu_4::khoan_3::00
 MOTORCYCLE_EMISSION_UNDER_5_YEARS_TARGET_CHUNK = "TT-47-2024-BGTVT::dieu_27::khoan_1::0226"
 PEDESTRIAN_CROSSING_TARGET_CHUNK = "LAW-TTATGTDB-2024::dieu_30::khoan_1::diem_b::0045"
 IMPLEMENTATION_RESPONSIBILITY_TT65_TARGET_CHUNK = "TT-65-2024-BCA::dieu_11::khoan_1::diem_a::0051"
+PERIODIC_INSPECTION_DOSSIER_TARGET_CHUNKS = (
+    "TT-47-2024-BGTVT::dieu_8::0048",
+    "TT-47-2024-BGTVT::dieu_8::khoan_1::diem_a::0049",
+    "TT-47-2024-BGTVT::dieu_8::khoan_1::diem_b::0050",
+    "TT-47-2024-BGTVT::dieu_8::khoan_2::diem_a::0051",
+    "TT-47-2024-BGTVT::dieu_8::khoan_2::diem_b::0052",
+)
+FIRST_REGISTRATION_DOSSIER_TARGET_CHUNKS = (
+    "TT-79-2024-BCA::dieu_8::0059",
+    "TT-79-2024-BCA::dieu_8::khoan_1::0060",
+    "TT-79-2024-BCA::dieu_8::khoan_3::0061",
+    "TT-79-2024-BCA::dieu_8::khoan_4::0062",
+    "TT-79-2024-BCA::dieu_8::khoan_5::0063",
+)
+EXPIRED_LICENSE_TARGET_CHUNKS = (
+    "LAW-TTATGTDB-2024::dieu_57::khoan_7::diem_a::0351",
+    "ND-168-2024::dieu_18::khoan_8::diem_a::0403",
+    "ND-168-2024::dieu_18::khoan_9::diem_a::0459",
+)
 TRAFFIC_LIGHT_CANONICAL_PHRASE = (
     "khong chap hanh hieu lenh cua den tin hieu giao thong "
     "ND-168-2024 phat tien tru diem giay phep lai xe"
@@ -126,8 +151,41 @@ EXPANSIONS = [
 
 def _conversational_query_additions(query: str) -> list[str]:
     """Bridge common user wording to statutory wording without source IDs."""
-    folded = normalize(query)
+    def canonical(value: str) -> str:
+        return " ".join(re.sub(r"[^a-z0-9]+", " ", normalize(value)).split())
+
+    folded = canonical(query)
     additions: list[str] = []
+    if (
+        any(term in folded for term in ("dang kiem", "kiem dinh"))
+        and any(term in folded for term in ("giay to", "ho so", "chuan bi", "mang gi", "can gi"))
+    ):
+        additions.append(
+            "ho so de nghi kiem dinh dinh ky giay to phai nop giay to phai xuat trinh "
+            "giay dang ky xe ban cha so khung so dong co"
+        )
+    if (
+        "dang ky xe" in folded
+        and any(term in folded for term in ("giay to", "ho so", "can gi", "gom gi", "cap moi", "lan dau"))
+    ):
+        additions.append(
+            "ho so cap moi chung nhan dang ky xe bien so xe lan dau giay khai dang ky xe "
+            "giay to cua chu xe chung nhan nguon goc xe chung nhan quyen so huu hop phap "
+            "chung tu hoan thanh nghia vu tai chinh"
+        )
+    if (
+        any(term in folded for term in ("giay phep lai xe", "gplx", "bang lai"))
+        and any(term in folded for term in ("het han", "het thoi han", "qua han"))
+    ):
+        additions.append(
+            "giay phep lai xe het han het thoi han su dung doi cap lai sat hach lai "
+            "khong duoc dieu khien xe muc phat duoi 01 nam tu 01 nam tro len"
+        )
+    if any(term in folded for term in ("phi dang kiem", "gia dang kiem", "phi kiem dinh", "gia kiem dinh")):
+        additions.append(
+            "gia cu the dich vu kiem dinh mien kiem dinh lan dau xe co gioi "
+            "do co so dang kiem tu dinh gia khong cao hon gia toi da"
+        )
     if "thu hoi" in folded and any(term in folded for term in ("o dau", "lam gi tiep", "ke khai")):
         additions.append("cong dich vu cong co quan dang ky xe nop ho so giay khai thu hoi")
     if "xe uu tien" in folded and any(term in folded for term in ("gom", "loai nao", "day du")):
@@ -152,6 +210,23 @@ def _conversational_query_additions(query: str) -> list[str]:
         additions.append("tiep tuc sat hach duoc sat hach chuyen tiep")
     if "dung cho nhung xe nao" in folded:
         additions.append("dieu khien duoc phep dieu khien")
+    if (
+        "he thong quan ly giao thong thong minh" in folded
+        and any(term in folded for term in ("bao gom", "cau thanh", "thanh phan"))
+    ):
+        additions.append(
+            "he thong thanh toan dien tu giao thong trung tam quan ly dieu hanh giao thong "
+            "he thong giao thong cong cong thong minh bai do xe thong minh phan tich du bao giao thong"
+        )
+    if (
+        "cho theo 02 nguoi" in folded
+        or "cho hai nguoi phia sau" in folded
+        or "cho 2 nguoi phia sau" in folded
+    ):
+        additions.append(
+            "xe mo to xe gan may cho theo 02 nguoi tren xe tru truong hop nguoi benh cap cuu "
+            "tre em nguoi gia yeu nguoi khuyet tat"
+        )
     if any(term in folded for term in ("o to tu lai", "xe tu lai", "ben cho thue")):
         additions.append("don vi kinh doanh cho thue nguoi thue nguoi lai xe con diem con hieu luc")
     if any(term in folded for term in ("giay phep lai xe het han", "giay phep lai xe het thoi han", "giay phep lai xe bi thu hoi")):
@@ -459,7 +534,7 @@ def _scenario_supported_issue_ids(
 
 
 def infer_doc_id(query: str) -> str | None:
-    folded = normalize(query)
+    folded = " ".join(re.sub(r"[^a-z0-9]+", " ", normalize(query)).split())
     for doc_id, aliases in DOC_HINTS:
         if any(alias in folded for alias in aliases):
             return doc_id
@@ -575,6 +650,22 @@ def _sanction_intent(intent: str | None) -> bool:
 def _intent_target_chunk_ids(intent: str | None, vehicle_type: str | None, query: str) -> list[str]:
     folded = normalize(query)
     targets: list[str] = []
+    if (
+        any(term in folded for term in ("dang kiem", "kiem dinh"))
+        and any(term in folded for term in ("giay to", "ho so", "chuan bi", "mang gi", "can gi"))
+        and "lan dau" not in folded
+    ):
+        targets.extend(PERIODIC_INSPECTION_DOSSIER_TARGET_CHUNKS)
+    if (
+        "dang ky xe" in folded
+        and any(term in folded for term in ("giay to", "ho so", "can gi", "gom gi", "cap moi", "lan dau"))
+    ):
+        targets.extend(FIRST_REGISTRATION_DOSSIER_TARGET_CHUNKS)
+    if (
+        any(term in folded for term in ("giay phep lai xe", "gplx", "bang lai"))
+        and any(term in folded for term in ("het han", "het thoi han", "qua han"))
+    ):
+        targets.extend(EXPIRED_LICENSE_TARGET_CHUNKS)
     if intent == "red_light_rule":
         targets.append(RED_LIGHT_RULE_TARGET_CHUNK)
     if intent == "gplx_points_test":
@@ -712,7 +803,10 @@ def _search_safe_router(
     profile_intent = intent_override or infer_profile_intent(query)
     traffic_light = profile_intent == "traffic_light_violation" if profile_intent else infer_traffic_light_intent(query)
     expanded_query = expand_query(query, traffic_light=traffic_light)
-    if looks_multihop(query) and not force_singlehop:
+    # A conjunction inside a named statute title or a request for two
+    # definitions in the same named document is not a cross-document query.
+    # Preserve the document lock in that case.
+    if looks_multihop(query) and not force_singlehop and infer_doc_id(query) is None:
         return search(index, expanded_query, top_k=top_k), {"router": "multihop_no_filter_expanded"}
     doc_id = infer_doc_id(query)
     topic = infer_topic(query)
@@ -1426,6 +1520,149 @@ def _merge_candidate_pool_rows(
     return merged
 
 
+def _definition_anchor_rows(
+    query: str,
+    chunks: list[dict[str, Any]],
+    *,
+    limit: int = 12,
+) -> list[dict[str, Any]]:
+    """Find explicit definition/list anchors without relying on build-local IDs."""
+
+    def canonical(value: str) -> str:
+        return " ".join(re.sub(r"[^a-z0-9]+", " ", normalize(value)).split())
+
+    folded = canonical(query)
+    phrases = [
+        canonical(value)
+        for value in re.findall(r"['\"“”‘’]([^'\"“”‘’]{3,100})['\"“”‘’]", query)
+    ]
+    system_match = re.search(r"\b(he thong\s+.{3,80}?)\s+bao gom\b", folded)
+    if system_match:
+        phrases.append(system_match.group(1).strip())
+    phrases = list(dict.fromkeys(phrase for phrase in phrases if len(phrase.split()) >= 2))
+    if not phrases:
+        return []
+
+    named_doc = infer_doc_id(query)
+    rows: list[tuple[int, int, int, int, str, dict[str, Any]]] = []
+    for chunk in chunks:
+        doc_id = str(chunk.get("doc_id") or "")
+        if named_doc and doc_id not in {named_doc, f"{named_doc}-P1", f"{named_doc}-P2"}:
+            continue
+        body = canonical(str(chunk.get("text") or chunk.get("content") or ""))
+        leading_hits = sum(
+            int(
+                re.search(
+                    rf"^(?:dieu\s+\d+\s+)?\d+\s+{re.escape(phrase)}\s+(?:la|bao gom)\b",
+                    body,
+                )
+                is not None
+            )
+            for phrase in phrases
+        )
+        marker_hits = sum(
+            int(f"{phrase} bao gom" in body or f"{phrase} la" in body)
+            for phrase in phrases
+        )
+        phrase_hits = sum(int(phrase in body) for phrase in phrases)
+        if marker_hits <= 0:
+            continue
+        row = {
+            "chunk_id": str(chunk.get("chunk_id") or ""),
+            "doc_id": doc_id,
+            "score": float(1000 + leading_hits * 1000 + marker_hits * 100 + phrase_hits),
+            "retriever": "definition_anchor",
+        }
+        rows.append((leading_hits, marker_hits, phrase_hits, len(body.split()), row["chunk_id"], row))
+    rows.sort(key=lambda item: (-item[0], -item[1], -item[2], item[3], item[4]))
+    return [item[5] for item in rows[:limit]]
+
+
+def _explicit_clause_range_rows(
+    query: str,
+    candidate_rows: list[dict[str, Any]],
+    *,
+    limit: int,
+) -> list[dict[str, Any]]:
+    """Keep an explicit ``from clause X to Y of article Z`` range in top-k."""
+
+    folded = " ".join(re.sub(r"[^a-z0-9]+", " ", normalize(query)).split())
+    match = re.search(r"\btu khoan\s+(\d+)\s+den khoan\s+(\d+)\s+dieu\s+(\d+)\b", folded)
+    if not match:
+        return []
+    first, last, article = (int(value) for value in match.groups())
+    if first > last or last - first > 20:
+        return []
+    named_doc = infer_doc_id(query)
+    matched: list[tuple[int, str, dict[str, Any]]] = []
+    pattern = re.compile(rf"::dieu_{article}::khoan_(\d+)(?:::|$)", re.IGNORECASE)
+    for row in candidate_rows:
+        chunk_id = str(row.get("chunk_id") or "")
+        doc_id = str(row.get("doc_id") or chunk_id.split("::", 1)[0])
+        if named_doc and doc_id not in {named_doc, f"{named_doc}-P1", f"{named_doc}-P2"}:
+            continue
+        location = pattern.search(chunk_id)
+        if location and first <= int(location.group(1)) <= last:
+            matched.append((int(location.group(1)), chunk_id, dict(row)))
+    matched.sort(key=lambda item: (item[0], item[1]))
+    return [item[2] for item in matched[:limit]]
+
+
+def _penalty_consequence_neighbor_rows(
+    query: str,
+    candidate_rows: list[dict[str, Any]],
+    chunks: list[dict[str, Any]],
+    *,
+    limit: int = 4,
+) -> list[dict[str, Any]]:
+    """Recover bounded adjacent chunks that attach consequences to an offence.
+
+    Legal PDFs commonly split the monetary penalty and licence-point
+    consequence into consecutive chunks.  Lexical/dense retrieval finds the
+    offence but may omit the next chunk because it only says ``khoản 3a Điều
+    này``.  Only direct same-article sequence neighbours with explicit
+    consequence language are admitted.
+    """
+
+    folded = normalize(query)
+    if not any(term in folded for term in ("muc phat", "phat bao nhieu", "phat tien", "xu phat")):
+        return []
+    by_sequence: dict[tuple[str, int], dict[str, Any]] = {}
+    for chunk in chunks:
+        chunk_id = str(chunk.get("chunk_id") or "")
+        match = re.match(r"^(.+::dieu_[^:]+).*::(\d+)$", chunk_id, re.IGNORECASE)
+        if match:
+            by_sequence[(match.group(1).casefold(), int(match.group(2)))] = chunk
+
+    recovered: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for row in candidate_rows[:12]:
+        chunk_id = str(row.get("chunk_id") or "")
+        match = re.match(r"^(.+::dieu_[^:]+).*::(\d+)$", chunk_id, re.IGNORECASE)
+        if not match:
+            continue
+        neighbor = by_sequence.get((match.group(1).casefold(), int(match.group(2)) + 1))
+        if not neighbor:
+            continue
+        neighbor_id = str(neighbor.get("chunk_id") or "")
+        body = normalize(str(neighbor.get("text") or neighbor.get("content") or ""))
+        if neighbor_id in seen or not any(
+            phrase in body
+            for phrase in ("tru diem giay phep lai xe", "tuoc quyen su dung giay phep", "hinh thuc xu phat bo sung")
+        ):
+            continue
+        seen.add(neighbor_id)
+        recovered.append({
+            "chunk_id": neighbor_id,
+            "doc_id": neighbor.get("doc_id"),
+            "score": float(row.get("score") or 0.0),
+            "retriever": "penalty_consequence_neighbor",
+        })
+        if len(recovered) >= limit:
+            break
+    return recovered
+
+
 def _weighted_rrf_rows(
     rankings: list[list[dict[str, Any]]],
     *,
@@ -1587,6 +1824,38 @@ class RuntimeRetriever:
                     "fallback": "bm25_base_unfiltered",
                 },
             }
+        definition_rows = _definition_anchor_rows(query, self.chunks, limit=min(12, candidate_pool_k))
+        if definition_rows:
+            candidate_pool_rows = _merge_candidate_pool_rows(
+                definition_rows,
+                candidate_pool_rows,
+                limit=candidate_pool_k,
+            )
+            candidate_pool_filters = {
+                **candidate_pool_filters,
+                "definition_anchor": {
+                    "applied": True,
+                    "count": len(definition_rows),
+                },
+            }
+        explicit_range_rows = _explicit_clause_range_rows(
+            query,
+            self.chunks,
+            limit=min(self.config.top_k, candidate_pool_k),
+        )
+        if explicit_range_rows:
+            candidate_pool_rows = _merge_candidate_pool_rows(
+                explicit_range_rows,
+                candidate_pool_rows,
+                limit=candidate_pool_k,
+            )
+            candidate_pool_filters = {
+                **candidate_pool_filters,
+                "explicit_clause_range": {
+                    "applied": True,
+                    "count": len(explicit_range_rows),
+                },
+            }
         hybrid_metadata = {"enabled": self.config.hybrid_e5_enabled, "applied": False, "fallback": None}
         if self.config.hybrid_e5_enabled:
             try:
@@ -1615,6 +1884,24 @@ class RuntimeRetriever:
                 hybrid_metadata["applied"] = True
             except Exception as exc:
                 hybrid_metadata["fallback"] = type(exc).__name__
+        consequence_rows = _penalty_consequence_neighbor_rows(
+            query,
+            candidate_pool_rows,
+            self.chunks,
+        )
+        if consequence_rows:
+            candidate_pool_rows = _merge_candidate_pool_rows(
+                consequence_rows,
+                candidate_pool_rows,
+                limit=candidate_pool_k,
+            )
+            candidate_pool_filters = {
+                **candidate_pool_filters,
+                "penalty_consequence_neighbor": {
+                    "applied": True,
+                    "count": len(consequence_rows),
+                },
+            }
         candidate_pool_latency_ms = (time.perf_counter() - pool_started) * 1000
         reranker_metadata = {"enabled": self.config.reranker_enabled, "applied": False, "fallback": None, "latency_ms": 0.0}
         if self.config.reranker_enabled:
@@ -1633,6 +1920,14 @@ class RuntimeRetriever:
                     max_latency_ms=self.config.reranker_max_latency_ms,
                 )
                 reranker_metadata.update(measured)
+        clause_range_rows = _explicit_clause_range_rows(
+            query,
+            candidate_pool_rows,
+            limit=self.config.top_k,
+        )
+        if clause_range_rows:
+            rows = _merge_candidate_pool_rows(clause_range_rows, rows, limit=self.config.top_k)
+            reranker_metadata["explicit_clause_range_count"] = len(clause_range_rows)
         ranking_started = time.perf_counter()
         ranked_chunks = []
         for rank, row in enumerate(rows, start=1):

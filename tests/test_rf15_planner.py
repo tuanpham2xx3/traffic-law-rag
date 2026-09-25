@@ -1,5 +1,5 @@
 from traffic_rag.query_understanding.rf15_flags import RF15Flags
-from traffic_rag.query_understanding.rf15_planner import CAR_LABEL, MOTORCYCLE_LABEL, plan_situation
+from traffic_rag.query_understanding.rf15_planner import CAR_LABEL, MOTORCYCLE_LABEL, extract_situation, plan_situation
 from traffic_rag.query_understanding.scenario_router import build_scenario_route
 
 
@@ -68,6 +68,22 @@ def test_rf15_kill_switch_preserves_existing_router() -> None:
 
 def test_historical_or_transition_question_fails_closed_without_validity_evidence() -> None:
     assert plan_situation("vuot toc do truoc nam 2025 phat sao").action == "refuse_insufficient_source"
+
+
+def test_specialized_vehicle_is_not_collapsed_to_motorcycle() -> None:
+    situation = extract_situation("xe máy chuyên dùng đi vào đường cao tốc")
+    assert situation.vehicle_type == "specialized"
+
+
+def test_expressway_design_speed_is_not_parsed_as_speeding_measurement() -> None:
+    plan = plan_situation("xe máy chuyên dùng có tốc độ thiết kế nhỏ hơn tốc độ tối thiểu đi vào đường cao tốc")
+    assert plan.situation.violation_type == "vehicle_law"
+    assert "speed_excess_missing" not in plan.reason_codes
+
+
+def test_substantive_penalty_question_with_bare_article_does_not_require_document_name() -> None:
+    plan = plan_situation("Theo Điều 9, người đi xe đạp không chấp hành biển báo bị phạt bao nhiêu?")
+    assert "legal_document_missing" not in plan.reason_codes
 
 
 def test_exact_legal_location_bypasses_rf15() -> None:

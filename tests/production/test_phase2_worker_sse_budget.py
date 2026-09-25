@@ -55,6 +55,24 @@ class RecordingRuntime:
                 self.active -= 1
 
 
+class FirstCallSlowRuntime(RecordingRuntime):
+    """Simulate one wedged provider call followed by a healthy request."""
+
+    def answer(self, payload: dict[str, Any]) -> dict[str, Any]:
+        with self._lock:
+            self.calls += 1
+            call_number = self.calls
+            self.active += 1
+            self.max_active = max(self.max_active, self.active)
+        try:
+            if call_number == 1:
+                time.sleep(0.5)
+            return self.result
+        finally:
+            with self._lock:
+                self.active -= 1
+
+
 def _config(tmp_path, **overrides: Any) -> ProductionConfig:
     values = {
         "sqlite_path": tmp_path / "runtime.sqlite3",
@@ -321,6 +339,23 @@ def test_worker_maps_provider_failure_and_timeout_to_terminal_states(tmp_path):
         timed_out = _wait_for_terminal(client, timeout_id)
     assert timed_out["status"] in {"failed", "expired"}
     assert timed_out["stage"] in {"failed", "expired"}
+
+
+def test_timed_out_runtime_call_does_not_block_the_next_queue_item(tmp_path):
+    runtime = FirstCallSlowRuntime()
+    with _client(
+        _config(tmp_path / "timeout-recovery", request_timeout_seconds=0.05, gemini_concurrency=1),
+        runtime,
+    ) as client:
+        csrf = _create_session(client)
+        first_id = _ask(client, csrf, key="slow-first")
+        first = _wait_for_terminal(client, first_id, timeout=0.3)
+        second_id = _ask(client, csrf, key="healthy-second")
+        second = _wait_for_terminal(client, second_id, timeout=0.3)
+
+    assert first["status"] == "expired"
+    assert second["status"] == "completed"
+    assert runtime.calls == 2
 
 
 def test_session_revocation_cancels_worker_result(tmp_path):

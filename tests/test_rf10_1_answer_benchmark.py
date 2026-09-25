@@ -7,6 +7,7 @@ from traffic_rag.eval_ablation.answer_benchmark import (
     PROMPT_VARIANT_FACT_SLOT_PLANNER_V4,
     _fact_covered,
     build_prompt,
+    evaluate_answer,
     run_benchmark,
 )
 from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeConfig, MockGeminiProvider
@@ -99,6 +100,16 @@ def test_fact_coverage_normalizes_vietnamese_and_structured_dates() -> None:
         "Mức phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với xe máy vượt đèn đỏ.",
         "Nguoi dieu khien xe may khong chap hanh hieu lenh cua den tin hieu giao thong bi phat tien tu 4.000.000 den 6.000.000 dong.",
     )
+
+
+def test_expected_citation_hit_uses_canonical_location_not_sequence_suffix() -> None:
+    result = evaluate_answer(
+        {"expected_citations": ["LAW-X-P1::dieu_9::khoan_23::0090"]},
+        {"retrieved_citations": ["LAW-X-P1::dieu_9::khoan_23::0089"]},
+        {"answer": "Nội dung.", "citations": ["LAW-X-P1::dieu_9::khoan_23::0089"]},
+        ok=True,
+    )
+    assert result["expected_citation_hit"] is True
     assert _fact_covered(
         "Luật Đường bộ 2024 có hiệu lực từ ngày 01 tháng 01 năm 2025.",
         '{"effective_date": "2025-01-01", "effective_date_verified": true, "status_hint": "in_force"}',

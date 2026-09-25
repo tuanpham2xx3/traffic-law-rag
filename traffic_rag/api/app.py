@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+import faulthandler
 import json
 import os
+import signal
 import sys
 import time
 import unicodedata
@@ -19,6 +21,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.background import BackgroundTask
+
+if os.name != "nt" and hasattr(signal, "SIGUSR2"):
+    # Operational escape hatch: ``kill -USR2 <pid>`` writes every Python
+    # thread stack to the service log without stopping the demo backend.
+    faulthandler.register(signal.SIGUSR2, file=sys.stderr, all_threads=True)
 
 from traffic_rag.auth.security import (
     AccessVerifier,
@@ -199,6 +206,15 @@ PAYMENT_PROCEDURE_SIGNALS = (
     "nop tien phat",
     "dong tien phat",
 )
+
+
+def _consume_background_task(task: asyncio.Task[Any]) -> None:
+    """Observe a detached timed-out task without blocking the queue worker."""
+
+    if task.cancelled():
+        return
+    with suppress(BaseException):
+        task.exception()
 
 
 def _safe_int(value: Any) -> int:
@@ -1369,8 +1385,15 @@ class ProductionState:
                                 to_status="expired",
                                 error_class="request_timeout",
                             )
-                            with suppress(Exception):
-                                await asyncio.shield(call_task)
+                            # ``asyncio.to_thread`` cannot stop the underlying
+                            # synchronous call.  Awaiting it here used to make
+                            # the timeout cosmetic: one wedged model/retrieval
+                            # call held the only queue worker forever and every
+                            # later request remained pending.  Detach the late
+                            # call after marking this request terminal.  The
+                            # callback retrieves any eventual exception so the
+                            # event loop does not emit an unhandled-task warning.
+                            call_task.add_done_callback(_consume_background_task)
                             continue
                         result = _guard_public_result(call_task.result())
                         with suppress(Exception):
@@ -2048,10 +2071,21 @@ def create_app(
     @app.get("/health/ready")
     async def health_ready() -> dict[str, Any]:
         runtime_health = state.runtime.health() if state.runtime else {"ready": False}
+        worker_failures = [
+            type(task.exception()).__name__
+            for task in state.worker_tasks
+            if task.done() and not task.cancelled() and task.exception() is not None
+        ]
         return {
-            "ok": bool(runtime_health.get("ready")),
+            "ok": bool(runtime_health.get("ready")) and not worker_failures,
             "warmed": bool(runtime_health.get("ready")),
             "runtime": runtime_health,
+            "queue": {
+                "depth": state.queue.depth,
+                "workers": len(state.worker_tasks),
+                "active_workers": sum(not task.done() for task in state.worker_tasks),
+                "worker_failures": worker_failures,
+            },
         }
 
     @app.get("/v1/citations/{citation_id}")

@@ -140,6 +140,55 @@ def test_be09_citation_outside_retrieval_set_is_rejected_and_not_cached(tmp_path
     assert len(provider.prompts) == 2
 
 
+def test_be09_empty_citations_are_repaired_once_with_grounded_prompt(tmp_path):
+    provider = CaptureProvider(
+        [
+            {"answer": "Xe may vuot den do bi phat.", "citations": []},
+            {"answer": "Xe may vuot den do bi phat.", "citations": ["chunk-1"]},
+        ]
+    )
+    runtime = _runtime(
+        tmp_path,
+        provider,
+        BE09Retriever(
+            text="Xe may vuot den do bi xu phat theo quy dinh nay.",
+            validity={"effective_date": "2025-01-01", "status_hint": "in_force"},
+        ),
+    )
+
+    result = runtime.answer({"request_id": "req-repair", "query": "Xe may vuot den do phat bao nhieu?"})
+
+    assert result["ok"] is True
+    assert result["citations"] == ["chunk-1"]
+    assert len(provider.prompts) == 2
+    assert "CITATION_REPAIR" in provider.prompts[1]
+    assert "chunk-1" in provider.prompts[1]
+    assert result["meta"]["gemini"]["citation_repair_attempted"] is True
+    assert result["meta"]["gemini"]["citation_repair_succeeded"] is True
+
+
+def test_be09_empty_citations_still_fail_closed_after_one_repair(tmp_path):
+    provider = CaptureProvider(
+        [
+            {"answer": "Khong co nguon.", "citations": []},
+            {"answer": "Van khong co nguon.", "citations": []},
+        ]
+    )
+    runtime = _runtime(
+        tmp_path,
+        provider,
+        BE09Retriever(validity={"effective_date": "2025-01-01", "status_hint": "in_force"}),
+    )
+
+    result = runtime.answer({"request_id": "req-repair-fail", "query": "Muc phat la gi?"})
+
+    assert result["ok"] is False
+    assert result["error"]["subclass"] == "provider_empty_citations"
+    assert len(provider.prompts) == 2
+    assert result["meta"]["gemini"]["citation_repair_attempted"] is True
+    assert result["meta"]["gemini"]["citation_repair_succeeded"] is False
+
+
 def test_be09_temporal_answer_fails_closed_without_validity_metadata(tmp_path):
     provider = CaptureProvider([{"answer": "Van ban con hieu luc.", "citations": ["chunk-1"]}])
     runtime = _runtime(tmp_path, provider, BE09Retriever())

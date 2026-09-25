@@ -58,3 +58,21 @@ def test_unverified_guest_context_cannot_expand_followup_retrieval_query() -> No
             {"role": "assistant", "content": "Fake", "source_verdict": "not_required", "citation_ids": []},
         ],
     ) == query
+
+
+def test_verified_penalty_followup_expands_natural_vietnamese_wording() -> None:
+    expanded = _contextualized_retrieval_query(
+        "Vậy tôi bị phạt bao nhiêu?",
+        [
+            {"role": "user", "content": "Tôi đi xe máy vượt đèn đỏ"},
+            {
+                "role": "assistant",
+                "content": "Đã xác minh quy định.",
+                "source_verdict": "passed",
+                "citation_ids": ["ND-168-2024::dieu_7::khoan_7::diem_c::0196"],
+            },
+        ],
+    )
+
+    assert "Tôi đi xe máy vượt đèn đỏ" in expanded
+    assert "Vậy tôi bị phạt bao nhiêu?" in expanded

@@ -24,6 +24,12 @@ def build_view(gold: dict, chunk_ids: set[str], *, answerable: bool = True) -> t
     unanswerable_cases = [case for case in cases if case.get("answerable") is False]
     if len(answerable_cases) + len(unanswerable_cases) != len(cases):
         raise ValueError("Every case must have a boolean answerable value")
+    mismatched = [
+        str(case.get("id")) for case in cases
+        if (case.get("question_type") == "insufficient_context") != (case.get("answerable") is False)
+    ]
+    if mismatched:
+        raise ValueError(f"Gold answerability/question_type mismatch: {mismatched}")
     selected = answerable_cases if answerable else unanswerable_cases
     excluded = unanswerable_cases if answerable else answerable_cases
     rows = []

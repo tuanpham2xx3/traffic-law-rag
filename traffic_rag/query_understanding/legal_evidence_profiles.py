@@ -36,27 +36,27 @@ class ApplicabilityRule:
 
 
 PROFILES: tuple[LegalEvidenceProfile, ...] = (
-    LegalEvidenceProfile("traffic_light_car", "traffic_light_violation", "car", ("ND-168-2024::dieu_6::khoan_9::diem_b::0112",), ("vehicle_type",)),
-    LegalEvidenceProfile("traffic_light_motorcycle", "traffic_light_violation", "motorcycle", ("ND-168-2024::dieu_7::khoan_7::diem_c::0164",), ("vehicle_type",)),
-    LegalEvidenceProfile("traffic_light_specialized", "traffic_light_violation", "specialized", ("ND-168-2024::dieu_8::khoan_7::diem_c::0218",), ("vehicle_type",)),
-    LegalEvidenceProfile("traffic_light_bicycle", "traffic_light_violation", "bicycle", ("ND-168-2024::dieu_9::khoan_2::diem_dd::0248",), ("vehicle_type",)),
-    LegalEvidenceProfile("no_driver_license_car", "no_driver_license", "car", ("ND-168-2024::dieu_18::khoan_8::diem_b::0407",), ("vehicle_type",)),
-    LegalEvidenceProfile("no_driver_license_motorcycle", "no_driver_license", "motorcycle", ("ND-168-2024::dieu_18::khoan_5::diem_a::0395",), ("vehicle_type",)),
-    LegalEvidenceProfile("speeding_motorcycle_over_20", "speeding", "motorcycle", ("ND-168-2024::dieu_7::khoan_8::diem_a::0167",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=20.0),
+    LegalEvidenceProfile("traffic_light_car", "traffic_light_violation", "car", ("ND-168-2024::dieu_6::khoan_9::diem_b::0130",), ("vehicle_type",)),
+    LegalEvidenceProfile("traffic_light_motorcycle", "traffic_light_violation", "motorcycle", ("ND-168-2024::dieu_7::khoan_7::diem_c::0196",), ("vehicle_type",)),
+    LegalEvidenceProfile("traffic_light_specialized", "traffic_light_violation", "specialized", ("ND-168-2024::dieu_8::khoan_7::diem_c::0259",), ("vehicle_type",)),
+    LegalEvidenceProfile("traffic_light_bicycle", "traffic_light_violation", "bicycle", ("ND-168-2024::dieu_9::khoan_2::diem_dd::0291",), ("vehicle_type",)),
+    LegalEvidenceProfile("no_driver_license_car", "no_driver_license", "car", ("ND-168-2024::dieu_18::khoan_8::diem_b::0457",), ("vehicle_type",)),
+    LegalEvidenceProfile("no_driver_license_motorcycle", "no_driver_license", "motorcycle", ("ND-168-2024::dieu_18::khoan_5::diem_a::0448",), ("vehicle_type",)),
+    LegalEvidenceProfile("speeding_motorcycle_over_20", "speeding", "motorcycle", ("ND-168-2024::dieu_7::khoan_8::diem_a::0199",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=20.0),
     LegalEvidenceProfile("speeding_car_10_20", "speeding", "car", ("ND-168-2024::dieu_6::khoan_5::diem_dd::0109",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=10.0),
-    LegalEvidenceProfile("alcohol_car_high", "alcohol_violation", "car", ("ND-168-2024::dieu_6::khoan_11::diem_a::0115",), ("vehicle_type", "alcohol_value", "alcohol_unit"), query_terms=("mg/l",), minimum_alcohol_value=0.4),
+    LegalEvidenceProfile("alcohol_car_high", "alcohol_violation", "car", ("ND-168-2024::dieu_6::khoan_11::diem_a::0135",), ("vehicle_type", "alcohol_value", "alcohol_unit"), query_terms=("mg/l",), minimum_alcohol_value=0.4),
     # A user may describe the highest alcohol band qualitatively.  This profile
     # only selects the evidence; answer generation must still state that an
     # exact sanction depends on the measured value and unit when omitted.
-    LegalEvidenceProfile("alcohol_car_high_described", "alcohol_violation", "car", ("ND-168-2024::dieu_6::khoan_11::diem_a::0115",), ("vehicle_type", "alcohol_value", "alcohol_unit"), query_terms=("cao",)),
-    LegalEvidenceProfile("helmet_motorcycle", "helmet_violation", "motorcycle", ("ND-168-2024::dieu_7::khoan_2::diem_h::0142",), ("vehicle_type",)),
-    LegalEvidenceProfile("turn_signal_motorcycle", "missing_turn_signal_penalty", "motorcycle", ("ND-168-2024::dieu_7::khoan_3::diem_a::0144",), ("vehicle_type",)),
-    LegalEvidenceProfile("over_passenger_motorcycle", "over_passenger_limit", "motorcycle", ("ND-168-2024::dieu_7::khoan_3::diem_b::0145",), ("vehicle_type",)),
-    LegalEvidenceProfile("expressway_motorcycle", "enter_expressway", "motorcycle", ("ND-168-2024::dieu_7::khoan_7::diem_b::0163",), ("vehicle_type",)),
-    LegalEvidenceProfile("wrong_way_motorcycle", "wrong_way", "motorcycle", ("ND-168-2024::dieu_7::khoan_7::diem_a::0162",), ("vehicle_type",)),
-    LegalEvidenceProfile("wrong_lane_car", "wrong_lane_change", "car", ("ND-168-2024::dieu_6::khoan_2::diem_a::0066",), ("vehicle_type",)),
-    LegalEvidenceProfile("stopping_car", "stopping_parking", "car", ("ND-168-2024::dieu_6::khoan_2::diem_d::0069",), ("vehicle_type",)),
-    LegalEvidenceProfile("modification_car", "modification_declaration", "car", ("ND-168-2024::dieu_32::khoan_2::diem_b::0583",), ("vehicle_type",)),
+    LegalEvidenceProfile("alcohol_car_high_described", "alcohol_violation", "car", ("ND-168-2024::dieu_6::khoan_11::diem_a::0135",), ("vehicle_type", "alcohol_value", "alcohol_unit"), query_terms=("cao",)),
+    LegalEvidenceProfile("helmet_motorcycle", "helmet_violation", "motorcycle", ("ND-168-2024::dieu_7::khoan_2::diem_h::0168",), ("vehicle_type",)),
+    LegalEvidenceProfile("turn_signal_motorcycle", "missing_turn_signal_penalty", "motorcycle", ("ND-168-2024::dieu_7::khoan_3::diem_a::0171",), ("vehicle_type",)),
+    LegalEvidenceProfile("over_passenger_motorcycle", "over_passenger_limit", "motorcycle", ("ND-168-2024::dieu_7::khoan_3::diem_b::0172",), ("vehicle_type",)),
+    LegalEvidenceProfile("expressway_motorcycle", "enter_expressway", "motorcycle", ("ND-168-2024::dieu_7::khoan_7::diem_b::0195",), ("vehicle_type",)),
+    LegalEvidenceProfile("wrong_way_motorcycle", "wrong_way", "motorcycle", ("ND-168-2024::dieu_7::khoan_7::diem_a::0194",), ("vehicle_type",)),
+    LegalEvidenceProfile("wrong_lane_car", "wrong_lane_change", "car", ("ND-168-2024::dieu_6::khoan_2::diem_a::0074",), ("vehicle_type",)),
+    LegalEvidenceProfile("stopping_car", "stopping_parking", "car", ("ND-168-2024::dieu_6::khoan_2::diem_d::0077",), ("vehicle_type",)),
+    LegalEvidenceProfile("modification_car", "modification_declaration", "car", ("ND-168-2024::dieu_32::khoan_2::diem_b::0652",), ("vehicle_type",)),
     LegalEvidenceProfile("one_wheel_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_11::diem_b::0214",), ("vehicle_type",), ("mot banh|boc dau",)),
     LegalEvidenceProfile("weaving_motorcycle", "vehicle_law", "motorcycle", ("ND-168-2024::dieu_7::khoan_9::diem_a::0201",), ("vehicle_type",), ("lang lach|danh vong",)),
 )
@@ -182,6 +182,24 @@ def profile_by_id(profile_id: str | None) -> LegalEvidenceProfile | None:
     return next((profile for profile in PROFILES if profile.profile_id == profile_id), None)
 
 
+def matching_profile_citations(profile_id: str | None, citations: tuple[str, ...] | list[str]) -> tuple[str, ...]:
+    """Return active-build ids that match a reviewed legal location.
+
+    The trailing sequence is regenerated with each corpus build, so evidence
+    contracts compare document/article/clause/point and preserve the concrete
+    id emitted by the active release.
+    """
+    profile = profile_by_id(profile_id)
+    if profile is None:
+        return ()
+    target_locations = {value.rsplit("::", 1)[0] for value in profile.target_chunk_ids}
+    return tuple(
+        citation
+        for citation in citations
+        if citation.rsplit("::", 1)[0] in target_locations
+    )
+
+
 def target_chunk_ids_for(intent: str | None, vehicle_type: str | None, query: str) -> tuple[str, ...]:
     profile = resolve_evidence_profile(intent, vehicle_type, query)
     return profile.target_chunk_ids if profile else ()
@@ -194,7 +212,6 @@ def profile_citation_issue(profile_id: str | None, citations: list[str]) -> str 
     # The final numeric suffix is assigned by a particular corpus build.  The
     # legal hierarchy before it (document/article/clause/point) is stable and
     # is the reviewed identity that must match across corpus rebuilds.
-    target_locations = {value.rsplit("::", 1)[0] for value in profile.target_chunk_ids}
-    if not any(citation.rsplit("::", 1)[0] in target_locations for citation in citations):
+    if not matching_profile_citations(profile_id, citations):
         return "branch_wrong_evidence_profile"
     return None

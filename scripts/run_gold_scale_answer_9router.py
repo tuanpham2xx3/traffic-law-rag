@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+import hashlib
 import json
 import re
 import sys
@@ -25,8 +26,10 @@ from traffic_rag.eval_ablation.answer_benchmark import (
     _case_map,
     _load_chunks,
     _retrieval_map,
+    acknowledges_insufficient_context,
     build_prompt,
     evaluate_answer,
+    insufficient_prompt,
     select_cases,
     summarize,
     write_artifacts,
@@ -57,6 +60,8 @@ def balanced_cases(cases: list[dict[str, Any]], limit: int) -> list[dict[str, An
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for case in cases:
         groups[str(case.get("query_group") or "unknown")].append(case)
+    if limit <= 0:
+        limit = len(cases)
     selected: list[dict[str, Any]] = []
     names = sorted(groups)
     while len(selected) < limit and names:
@@ -70,24 +75,22 @@ def balanced_cases(cases: list[dict[str, Any]], limit: int) -> list[dict[str, An
     return selected
 
 
-def acknowledges_insufficient_context(answer: str) -> bool:
-    folded = strip_vietnamese_accents(str(answer or "")).lower()
-    signals = (
-        "khong the xac dinh", "khong the tra loi chinh xac", "thieu thong tin",
-        "can biet", "can xac dinh", "tuy thuoc", "chia thanh", "cac truong hop",
-        "thieu du kien", "thieu yeu to", "tru truong hop",
-    )
-    return any(signal in folded for signal in signals)
-
-
-def insufficient_prompt(prompt: str) -> str:
-    payload = json.loads(prompt)
-    payload["rules"].extend([
-        "The question intentionally omits a decisive fact. Explicitly say which fact is missing.",
-        "If context supports multiple branches, present every applicable branch and do not choose one for the user.",
-        "Cite the context supporting each branch; do not give a bare refusal when useful conditional guidance exists.",
-    ])
-    return json.dumps(payload, ensure_ascii=False, indent=2)
+def verify_input_manifest(eval_cases: Path) -> None:
+    """Fail closed when generated benchmark inputs no longer match their Gold source."""
+    manifest_path = eval_cases.parent / "input_manifest.json"
+    if not manifest_path.exists():
+        return
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    source_path = Path(str(manifest.get("source_gold_path") or ""))
+    expected_hash = str(manifest.get("source_gold_sha256") or "")
+    if not source_path.is_file() or not expected_hash:
+        raise ValueError(f"Invalid benchmark input manifest: {manifest_path}")
+    actual_hash = hashlib.sha256(source_path.read_bytes()).hexdigest()
+    if actual_hash != expected_hash:
+        raise ValueError(
+            f"Stale benchmark inputs: {eval_cases} was generated from an older Gold source; "
+            "run prepare_gold_scale_answer_inputs.py again"
+        )
 
 
 def expand_point_siblings(case: dict[str, Any], retrieval_row: dict[str, Any],
@@ -168,10 +171,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model", default="ag/gemini-3.1-pro-low")
     parser.add_argument("--router-db", type=Path, default=Path(r"C:\Users\phamt\AppData\Roaming\9router\db\data.sqlite"))
     parser.add_argument("--timeout", type=int, default=240)
+    parser.add_argument("--max-attempts", type=int, default=2)
     parser.add_argument("--case-id", action="append", default=[])
     parser.add_argument("--case-mode", choices=("answerable", "insufficient"), default="answerable")
     args = parser.parse_args(argv)
 
+    verify_input_manifest(args.eval_cases)
     cases = _case_map(args.eval_cases)
     retrieval = _retrieval_map(args.retrieval_results)
     chunks = _load_chunks(args.chunks)
@@ -199,15 +204,22 @@ def main(argv: list[str] | None = None) -> int:
         if args.case_mode == "insufficient":
             prompt = insufficient_prompt(prompt)
         started = time.perf_counter()
-        try:
-            response, usage = call_router(
-                url=args.base_url, key=key, model=args.model, prompt=prompt, timeout=args.timeout,
-            )
-            evaluation = evaluate_answer(case, retrieval_row, response, ok=True)
-            error = None
-        except Exception as exc:  # retain failed cases in benchmark output
-            usage, error = {}, f"{type(exc).__name__}: {exc}"
-            evaluation = evaluate_answer(case, retrieval_row, {}, ok=False)
+        usage: dict[str, Any] = {}
+        error = None
+        evaluation = evaluate_answer(case, retrieval_row, {}, ok=False)
+        attempts = 0
+        for attempts in range(1, max(1, args.max_attempts) + 1):
+            try:
+                response, usage = call_router(
+                    url=args.base_url, key=key, model=args.model, prompt=prompt, timeout=args.timeout,
+                )
+                evaluation = evaluate_answer(case, retrieval_row, response, ok=True)
+                error = None
+                break
+            except Exception as exc:  # retain the final failed attempt in benchmark output
+                error = f"{type(exc).__name__}: {exc}"
+                if attempts < max(1, args.max_attempts):
+                    time.sleep(min(2**attempts, 4))
         rows.append({
             "case_id": case_id,
             "query_group": case.get("query_group"),
@@ -221,6 +233,7 @@ def main(argv: list[str] | None = None) -> int:
                 "total_tokens": int(usage.get("total_tokens") or 0),
             }},
             "error": error,
+            "attempts": attempts,
             "expected_citations": case.get("expected_citations") or [],
             "expected_required_facts": case.get("expected_required_facts") or [],
             "retrieved_citations": retrieval_row.get("retrieved_citations") or [],

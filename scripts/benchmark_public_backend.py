@@ -13,8 +13,17 @@ from typing import Any
 import requests
 
 
-TERMINAL = {"completed", "refused", "failed", "expired", "cancelled", "rejected"}
+TERMINAL = {
+    "completed",
+    "clarification_pending",
+    "refused",
+    "failed",
+    "expired",
+    "cancelled",
+    "rejected",
+}
 SAFE_REFUSAL_CASES = {"out_of_scope", "out_of_scope_music", "security_prompt"}
+MAX_TRANSIENT_RETRY_AFTER_SECONDS = 60
 
 
 def repair_benchmark_text(value: str) -> str:
@@ -59,6 +68,7 @@ def ask(
         body["conversation_id"] = conversation_id
     started = time.perf_counter()
     throttle_retries = 0
+    retry_after_seconds: int | None = None
     response = None
     for attempt in range(4):
         response = http.post(
@@ -70,15 +80,21 @@ def ask(
         if response.status_code != 429:
             break
         throttle_retries += 1
+        retry_after_seconds = max(1, int(response.headers.get("Retry-After") or 5))
+        # A long Retry-After is a quota/window limit, not a transient burst.
+        # Retrying it inside a canary only stalls every case for minutes and
+        # cannot improve the result.  Preserve the diagnostic and fail fast.
+        if retry_after_seconds > MAX_TRANSIENT_RETRY_AFTER_SECONDS:
+            break
         if attempt < 3:
-            retry_after = max(1, int(response.headers.get("Retry-After") or 5))
-            time.sleep(min(retry_after, 60))
+            time.sleep(retry_after_seconds)
     assert response is not None
     if response.status_code != 202:
         return {
             "status": f"http_{response.status_code}",
             "latency_ms": (time.perf_counter() - started) * 1000,
             "throttle_retries": throttle_retries,
+            "retry_after_seconds": retry_after_seconds,
             "error": response.text[:500],
         }
     accepted = response.json()
@@ -130,6 +146,12 @@ def main() -> int:
     parser.add_argument("--origin", default="https://pl.tuanpq.com")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--pace-seconds", type=float, default=15.0)
+    parser.add_argument(
+        "--session-batch-size",
+        type=int,
+        default=5,
+        help="Rotate the guest session after this many cases to respect per-session RPM limits.",
+    )
     parser.add_argument("--skip-case", action="append", default=[])
     args = parser.parse_args()
 
@@ -170,7 +192,11 @@ def main() -> int:
             encoding="utf-8",
         )
 
-    for name, message, citations_expected in cases:
+    for case_index, (name, message, citations_expected) in enumerate(cases):
+        if case_index and args.session_batch_size > 0 and case_index % args.session_batch_size == 0:
+            http = requests.Session()
+            csrf = create_session(http, args.base_url.rstrip("/"), args.origin)
+            tab_id = str(uuid.uuid4())
         row = ask(
             http,
             base_url=args.base_url.rstrip("/"),

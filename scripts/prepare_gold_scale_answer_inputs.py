@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -13,20 +14,34 @@ import yaml
 DEFAULT_VARIANT = "hybrid_bm25_full_e5_base_structural_anchor_structural_children_rrf"
 
 
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def build_inputs(gold: dict[str, Any], report: dict[str, Any], *, variant: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     cases = []
     for source in gold.get("cases") or []:
+        case_id = str(source["id"])
+        answerable = source.get("answerable")
+        if not isinstance(answerable, bool):
+            raise ValueError(f"Gold case must have boolean answerable: {case_id}")
+        is_insufficient = source.get("question_type") == "insufficient_context"
+        if is_insufficient != (answerable is False):
+            raise ValueError(
+                f"Gold answerability/question_type mismatch: {case_id} "
+                f"(question_type={source.get('question_type')!r}, answerable={answerable!r})"
+            )
         facts = [str(item.get("text") or "").strip() for item in source.get("required_facts") or []]
         facts = [fact for fact in facts if fact]
         cases.append(
             {
-                "case_id": str(source["id"]),
+                "case_id": case_id,
                 "query": str(source.get("question") or ""),
                 "query_group": str(source.get("question_type") or source.get("domain") or "reviewed_gold"),
                 "expected_answer": str(source.get("expected_answer") or ""),
                 "expected_citations": [str(item) for item in source.get("expected_citations") or []],
                 "expected_required_facts": facts,
-                "expected_refusal": not bool(source.get("answerable", True)),
+                "expected_refusal": not answerable,
             }
         )
 
@@ -63,6 +78,23 @@ def main(argv: list[str] | None = None) -> int:
     )
     (args.out_dir / "retrieval_results.jsonl").write_text(
         "\n".join(json.dumps(row, ensure_ascii=False, sort_keys=True) for row in retrieval) + ("\n" if retrieval else ""),
+        encoding="utf-8",
+    )
+    (args.out_dir / "input_manifest.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "gold-scale-answer-inputs-v1",
+                "source_gold_path": str(args.gold.resolve()),
+                "source_gold_sha256": sha256(args.gold),
+                "retrieval_report_path": str(args.retrieval_report.resolve()),
+                "retrieval_report_sha256": sha256(args.retrieval_report),
+                "variant": args.variant,
+                "cases": len(cases),
+                "retrieval_rows": len(retrieval),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ) + "\n",
         encoding="utf-8",
     )
     print(json.dumps({"cases": len(cases), "retrieval_rows": len(retrieval), "variant": args.variant}, ensure_ascii=False))

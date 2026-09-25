@@ -9,7 +9,7 @@ def test_builds_only_answerable_reviewed_cases():
          "question": "q", "question_type": "direct", "expected_citations": ["x"],
          "required_facts": [{"text": "f", "supported_by": ["x"]}]},
         {"id": "b", "status": "human_reviewed_pilot", "answerable": False,
-         "question": "q2", "expected_citations": ["y"]},
+         "question": "q2", "question_type": "insufficient_context", "expected_citations": ["y"]},
     ]}
     view, manifest = build_view(gold, {"x", "y"})
     assert len(view["cases"]) == 1
@@ -45,3 +45,13 @@ def test_fails_on_missing_chunk_or_unreviewed_case():
         build_view({"cases": [case]}, set())
     with pytest.raises(ValueError, match="fully human-reviewed"):
         build_view({"cases": [{**case, "status": "provisional"}]}, {"x"})
+
+
+def test_fails_on_answerability_question_type_mismatch():
+    case = {
+        "id": "bad", "status": "human_reviewed_pilot", "answerable": True,
+        "question": "q", "question_type": "insufficient_context",
+        "expected_citations": ["x"],
+    }
+    with pytest.raises(ValueError, match="answerability/question_type mismatch"):
+        build_view({"cases": [case]}, {"x"})

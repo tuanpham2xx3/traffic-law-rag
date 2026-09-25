@@ -9,7 +9,11 @@ from traffic_rag.runtime.cache import sha256_text
 from traffic_rag.api import create_app
 from traffic_rag.auth.security import AccessVerifier, make_test_access_assertion
 from traffic_rag.config import ProductionConfig
-from traffic_rag.runtime import ProductionRuntime, _repair_mojibake_value
+from traffic_rag.runtime import (
+    ProductionRuntime,
+    _bypass_rf15_scenario_orchestration,
+    _repair_mojibake_value,
+)
 from traffic_rag.state import SQLiteStateStore
 from traffic_rag.storage.sqlite import SQLiteStore
 from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig, RETRIEVER_BM25_SAFE_ROUTER
@@ -29,6 +33,26 @@ def isolate_rf15_environment(monkeypatch):
     """Prevent RF15 flags from leaking between tests or from the shell."""
     for key in RF15_ENV_KEYS:
         monkeypatch.delenv(key, raising=False)
+
+
+def test_rf15_bypasses_general_inspection_fee_lookup() -> None:
+    assert _bypass_rf15_scenario_orchestration(
+        "Phí đăng kiểm xe ô tô hiện nay bao nhiêu?",
+        [],
+    ) is True
+
+
+def test_rf15_bypasses_verified_legal_followup() -> None:
+    context = [
+        {"role": "user", "content": "Điểm c khoản 7 Điều 7 Nghị định 168/2024 quy định gì?"},
+        {
+            "role": "assistant",
+            "content": "Nội dung đã xác minh.",
+            "source_verdict": "passed",
+            "citation_ids": ["ND-168-2024::dieu_7::khoan_7::diem_c::0196"],
+        },
+    ]
+    assert _bypass_rf15_scenario_orchestration("Vậy quy định đó áp dụng cho xe gì?", context) is True
 
 
 class StubRetriever:
@@ -351,9 +375,21 @@ def test_rf15_slot_assistant_shadow_does_not_change_branch_policy(tmp_path, monk
 def test_rf15_runtime_returns_verified_partial_result_when_one_branch_lacks_citations(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     retriever = StubRetriever()
+    reviewed_id = "ND-168-2024::dieu_6::khoan_5::diem_dd::0109"
+    retriever._chunks[0]["chunk_id"] = reviewed_id
+    retriever._chunks_by_id = {reviewed_id: retriever._chunks[0]}
+    original_retrieve = retriever.retrieve
+
+    def retrieve_reviewed(query, *, request_id=None):
+        result = original_retrieve(query, request_id=request_id)
+        result["retrieved_chunk_ids"] = [reviewed_id]
+        result["ranked_chunks"][0]["chunk_id"] = reviewed_id
+        return result
+
+    retriever.retrieve = retrieve_reviewed
     provider = MockGeminiProvider(
         responses=[
-            {"answer": "Verified car answer", "citations": ["chunk-1"]},
+            {"answer": "Verified car answer", "citations": [reviewed_id]},
             {"answer": "Unverified motorcycle answer", "citations": []},
         ]
     )
@@ -363,7 +399,7 @@ def test_rf15_runtime_returns_verified_partial_result_when_one_branch_lacks_cita
 
     assert result["ok"] is True
     assert result["source_verdict"] == "passed"
-    assert result["citations"] == ["chunk-1"]
+    assert result["citations"] == [reviewed_id]
     assert result["meta"]["rf15"]["partial"] is True
     assert result["meta"]["rf15"]["verified_branch_count"] == 1
     assert result["meta"]["rf15"]["branches"][1]["failure_subclass"] == "rf15_branch_verification_failed"
@@ -490,6 +526,7 @@ def test_rf15_subtype_firewall_blocks_retrieval_and_provider(tmp_path, monkeypat
 
     assert result["ok"] is True
     assert result["source_verdict"] == "unsupported_scope"
+    assert result["answer"] == "Trường hợp này hiện chưa có phạm vi pháp lý đã được rà soát để kết luận riêng."
     assert retriever.retrieve_calls == 0
     assert provider.calls == []
 

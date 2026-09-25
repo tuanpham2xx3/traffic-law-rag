@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import threading
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -46,15 +47,20 @@ class RuntimeE5Retriever:
         self.model = model
         self.chunks = chunks
         self.query_prefix = str(metadata.get("query_prefix") or "query: ")
+        self._search_lock = threading.Lock()
 
     def search(self, query: str, *, top_k: int) -> list[dict[str, Any]]:
-        encoded = self.model.encode(
-            [f"{self.query_prefix}{query}"],
-            batch_size=1,
-            normalize_embeddings=True,
-            convert_to_numpy=True,
-            show_progress_bar=False,
-        )
+        # SentenceTransformer/torch CPU inference is shared by all retriever
+        # variants.  Serialize the tiny query encode so concurrent API workers
+        # cannot race inside the same model session.
+        with self._search_lock:
+            encoded = self.model.encode(
+                [f"{self.query_prefix}{query}"],
+                batch_size=1,
+                normalize_embeddings=True,
+                convert_to_numpy=True,
+                show_progress_bar=False,
+            )
         vector = np.asarray(encoded, dtype=np.float32).reshape(-1)
         scores = self.matrix @ vector
         order = np.argsort(-scores)[:top_k]

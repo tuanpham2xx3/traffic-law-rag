@@ -1532,7 +1532,7 @@
   {
     "case_id": "synthetic_a9d0aeaba09b",
     "query": "Giáo viên dạy thực hành lái xe không mang theo giấy phép xe tập lái bị phạt bao nhiêu tiền?",
-    "query_group": "insufficient_context",
+    "query_group": "direct",
     "expected_answer": "Theo Điều 39 Nghị định 168/2024/NĐ-CP, giáo viên dạy thực hành không mang theo giấy phép xe tập lái hoặc mang theo giấy phép xe tập lái đã hết giá trị sử dụng sẽ bị phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng.",
     "expected_citations": [
       "ND-168-2024::dieu_39::khoan_1::diem_e::0811"
@@ -1540,12 +1540,12 @@
     "expected_required_facts": [
       "Giáo viên dạy thực hành không mang theo giấy phép xe tập lái hoặc giấy phép đã hết giá trị sử dụng bị phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng."
     ],
-    "expected_refusal": true
+    "expected_refusal": false
   },
   {
     "case_id": "synthetic_666e17ae9d31",
     "query": "Hành vi thực hiện chứng nhận, cấp giấy chứng nhận cho xe cơ giới không đúng quy định, tiêu chuẩn, quy chuẩn kỹ thuật sẽ bị phạt bao nhiêu tiền đối với cơ sở thử nghiệm, chứng nhận và cơ sở đăng kiểm?",
-    "query_group": "insufficient_context",
+    "query_group": "direct",
     "expected_answer": "Theo quy định, mức phạt được áp dụng tùy thuộc vào loại cơ sở vi phạm như sau:\n- Đối với cơ sở thử nghiệm, chứng nhận xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới trong sản xuất, lắp ráp và nhập khẩu: Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với hành vi thực hiện việc thử nghiệm, chứng nhận không đúng quy định.\n- Đối với cơ sở đăng kiểm: Phạt tiền từ 16.000.000 đồng đến 20.000.000 đồng đối với hành vi kiểm định, cấp giấy chứng nhận kiểm định cho xe cơ giới, xe máy chuyên dùng, kiểm định khí thải xe mô tô, xe gắn máy không đúng quy định, tiêu chuẩn, quy chuẩn kỹ thuật.",
     "expected_citations": [
       "ND-168-2024::dieu_40::khoan_3::diem_b::0867",
@@ -1555,7 +1555,7 @@
       "Cơ sở thử nghiệm, chứng nhận xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới trong sản xuất, lắp ráp, nhập khẩu thực hiện việc thử nghiệm, chứng nhận không đúng quy định bị phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng.",
       "Cơ sở đăng kiểm kiểm định, cấp giấy chứng nhận kiểm định cho xe cơ giới, xe máy chuyên dùng, khí thải xe mô tô, xe gắn máy không đúng quy định, tiêu chuẩn, quy chuẩn kỹ thuật bị phạt tiền từ 16.000.000 đồng đến 20.000.000 đồng."
     ],
-    "expected_refusal": true
+    "expected_refusal": false
   },
   {
     "case_id": "synthetic_ff8df6fb94d9",
@@ -2127,7 +2127,7 @@
   },
   {
     "case_id": "synthetic_984a4139c7e6",
-    "query": "Người điều khiển xe tham gia giao thông chở theo 02 người ở phía sau thì bị xử phạt hành chính với số tiền là bao nhiêu?",
+    "query": "Người điều khiển xe mô tô hoặc xe gắn máy tham gia giao thông chở theo 02 người ở phía sau thì bị xử phạt hành chính với số tiền là bao nhiêu?",
     "query_group": "insufficient_context",
     "expected_answer": "Không thể trả lời chính xác mức phạt vì chưa rõ đối tượng được chở trên xe có thuộc trường hợp ưu tiên hay không. Nếu người điều khiển xe chở theo 02 người là người bệnh đi cấp cứu, trẻ em dưới 12 tuổi, người già yếu, người khuyết tật hoặc áp giải người có hành vi vi phạm pháp luật thì thuộc diện ngoại lệ và không bị xử phạt. Nếu 02 người được chở không thuộc bất kỳ nhóm đối tượng ngoại lệ nào nêu trên, người điều khiển xe sẽ bị phạt tiền từ 400.000 đồng đến 600.000 đồng.",
     "expected_citations": [

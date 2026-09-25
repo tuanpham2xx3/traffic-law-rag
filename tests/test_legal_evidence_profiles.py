@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 from traffic_rag.query_understanding.legal_evidence_profiles import (
     PROFILES,
     profile_citation_issue,
@@ -10,6 +13,22 @@ from traffic_rag.runtime.retriever import RETRIEVER_BM25_SAFE_ROUTER, RuntimeRet
 def test_reviewed_profiles_have_unique_ids_and_target_citations() -> None:
     assert len({profile.profile_id for profile in PROFILES}) == len(PROFILES)
     assert all(profile.target_chunk_ids for profile in PROFILES)
+
+
+def test_reviewed_profile_targets_exist_in_current_corpus_release() -> None:
+    chunks_path = Path("data/laws/runtime/corpus/releases/corpus-v2-20260923-final/corpus_v1_chunks.jsonl")
+    available = {
+        json.loads(line)["chunk_id"]
+        for line in chunks_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    }
+    missing = {
+        target
+        for profile in PROFILES
+        for target in profile.target_chunk_ids
+        if target not in available
+    }
+    assert missing == set()
 
 
 def test_vehicle_profile_requires_the_correct_approved_target() -> None:
@@ -55,7 +74,7 @@ def test_rf15_attaches_profile_only_when_the_branch_is_reviewed() -> None:
 
 
 def test_safe_retriever_exposes_profile_and_forces_its_target_chunk(tmp_path) -> None:
-    target = "ND-168-2024::dieu_7::khoan_3::diem_a::0144"
+    target = "ND-168-2024::dieu_7::khoan_3::diem_a::0171"
     chunks_path = tmp_path / "chunks.jsonl"
     chunks_path.write_text(
         '\n'.join((

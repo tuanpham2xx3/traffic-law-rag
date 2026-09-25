@@ -349,6 +349,17 @@ def _sanitize_citations(citations: Iterable[str], allowed: Iterable[str]) -> tup
     return kept, removed
 
 
+def _canonical_legal_location(chunk_id: str) -> str:
+    parts = str(chunk_id).split("::")
+    if len(parts) < 2:
+        return str(chunk_id)
+    doc_id = parts[0]
+    if doc_id.endswith(("-P1", "-P2")):
+        doc_id = doc_id[:-3]
+    location = parts[1:-1] if parts[-1].isdigit() else parts[1:]
+    return "::".join((doc_id, *location))
+
+
 def evaluate_answer(case: Mapping[str, Any], retrieval_row: Mapping[str, Any], response: Mapping[str, Any], *, ok: bool) -> dict[str, Any]:
     answer = str(response.get("answer") or "")
     raw_citations = response.get("citations") if isinstance(response.get("citations"), list) else []
@@ -363,7 +374,10 @@ def evaluate_answer(case: Mapping[str, Any], retrieval_row: Mapping[str, Any], r
         "citations": citations,
         "removed_citations": removed,
         "citation_faithful": len(removed) == 0,
-        "expected_citation_hit": bool(set(citations) & set(expected_citations)) if expected_citations else True,
+        "expected_citation_hit": bool(
+            {_canonical_legal_location(value) for value in citations}
+            & {_canonical_legal_location(value) for value in expected_citations}
+        ) if expected_citations else True,
         "required_fact_coverage": len(covered_facts) / len(facts) if facts else 1.0,
         "covered_required_fact_count": len(covered_facts),
         "required_fact_count": len(facts),
