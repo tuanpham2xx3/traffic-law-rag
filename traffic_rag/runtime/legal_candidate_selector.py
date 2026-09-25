@@ -528,7 +528,13 @@ def _retrieval_signals(retrieval: dict[str, Any]) -> tuple[dict[str, int], dict[
     # list of IDs instead of duplicating full rows. Those IDs are still part
     # of the retrieval result and must satisfy the selector provenance check.
     # Preserve explicit ranked scores and append only previously unseen IDs.
-    for chunk_id in retrieval.get("candidate_pool_ids") or ():
+    for item in retrieval.get("candidate_pool_ids") or ():
+        normalized_id = str(item.get("chunk_id") or "") if isinstance(item, dict) else str(item or "")
+        if normalized_id and normalized_id not in rank_by_id:
+            rank_by_id[normalized_id] = len(rank_by_id) + 1
+            score_by_id[normalized_id] = 0.0
+
+    for chunk_id in retrieval.get("retrieved_chunk_ids") or ():
         normalized_id = str(chunk_id or "")
         if normalized_id and normalized_id not in rank_by_id:
             rank_by_id[normalized_id] = len(rank_by_id) + 1

@@ -6,7 +6,7 @@ def test_candidate_pool_ids_are_valid_retrieval_provenance() -> None:
 
     ranks, scores = _retrieval_signals({
         "ranked_chunks": [{"chunk_id": "top", "rank": 1, "score": 2.0}],
-        "candidate_pool_ids": ["top", "expanded"],
+        "candidate_pool_ids": ["top", {"chunk_id": "expanded"}],
     })
 
     assert ranks == {"top": 1, "expanded": 2}
