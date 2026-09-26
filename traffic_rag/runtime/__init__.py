@@ -12,6 +12,7 @@ from types import SimpleNamespace
 from typing import Any, Protocol
 
 from ftfy import fix_text
+from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
 
 from traffic_rag.runtime.gemini import GeminiRuntime
 from traffic_rag.runtime.cache import CacheIdentity, build_cache_key, safe_metadata
@@ -2212,14 +2213,14 @@ def _deterministic_phrase_removal_answer(
     evidence_chunks: list[dict[str, Any]],
 ) -> tuple[str, tuple[str, ...]] | None:
     """Render exhaustive phrase-removal provisions directly from admitted law text."""
-    folded_query = normalize_text(query)
+    folded_query = strip_vietnamese_accents(query)
     if not all(marker in folded_query for marker in ("bo cum tu", "ap dung")):
         return None
     provisions: list[tuple[str, str]] = []
     for chunk in evidence_chunks:
         chunk_id = str(chunk.get("chunk_id") or "")
         text = " ".join(str(chunk.get("text") or "").split())
-        if chunk_id and "bo cum tu" in normalize_text(text):
+        if chunk_id and "bo cum tu" in strip_vietnamese_accents(text):
             provisions.append((chunk_id, text))
     if not provisions:
         return None
@@ -2237,23 +2238,23 @@ def _deterministic_authority_comparison_answer(
     evidence_chunks: list[dict[str, Any]],
 ) -> tuple[str, tuple[str, ...]] | None:
     """Render a two-level confiscation-authority comparison from exact provisions."""
-    folded_query = normalize_text(query)
+    folded_query = strip_vietnamese_accents(query)
     if not all(marker in folded_query for marker in ("cap xa", "cap huyen", "tich thu")):
         return None
     matches: list[tuple[str, str]] = []
     for chunk in evidence_chunks:
         chunk_id = str(chunk.get("chunk_id") or "")
         text = " ".join(str(chunk.get("text") or "").split())
-        folded_text = normalize_text(text)
+        folded_text = strip_vietnamese_accents(text)
         if chunk_id and "tich thu tang vat" in folded_text and any(
             level in folded_text for level in ("cap xa", "cap huyen")
         ):
             matches.append((chunk_id, text))
     if len(matches) < 2:
         return None
-    if not any("cap xa" in normalize_text(text) for _, text in matches):
+    if not any("cap xa" in strip_vietnamese_accents(text) for _, text in matches):
         return None
-    if not any("cap huyen" in normalize_text(text) for _, text in matches):
+    if not any("cap huyen" in strip_vietnamese_accents(text) for _, text in matches):
         return None
     matches.sort(key=lambda item: item[0])
     lines = ["Tháº©m quyá»n tá»‹ch thu theo tá»«ng cáº¥p Ä‘Æ°á»£c quy Ä‘á»‹nh nhÆ° sau:"]
