@@ -376,9 +376,11 @@ def test_authority_comparison_excludes_procedural_same_role_noise() -> None:
         "Truong Cong an cap huyen co quyen tich thu tang vat, phuong tien co gia tri khong vuot qua 30.000.000 dong.",
     )
     chunks = [noise, district, commune]
+    retrieval = _retrieval(chunks)
+    retrieval["retrieved_chunk_ids"] = [chunk["chunk_id"] for chunk in chunks]
     result = select_claim_aware_evidence(
         "Truong Cong an cap xa hoac cap huyen duoc tich thu tang vat toi da bao nhieu?",
-        _retrieval(chunks),
+        retrieval,
         chunks,
     )
     assert result.passed is True
