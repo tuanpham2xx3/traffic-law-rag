@@ -1422,6 +1422,9 @@ class ProductionRuntime:
                     "Với xe máy, các dải tương ứng gồm 2–3 triệu đồng, 6–8 triệu đồng và 8–10 triệu đồng. "
                     "Muốn chốt đúng mức cần biết loại xe, giá trị nồng độ và đơn vị đo (mg/L khí thở hoặc mg/100 ml máu)."
                 )
+        citations, citation_aliases = _canonicalize_citation_ordinals(citations, allowed_citations)
+        if citation_aliases:
+            generation_meta = {**generation_meta, "citation_ordinal_aliases": citation_aliases}
         # RF15 branch/leaf orchestration already has its own partial-answer
         # semantics. Repairing an individual leaf here could consume the next
         # branch's provider response and cross-contaminate evidence. Apply the
@@ -2144,6 +2147,35 @@ def _citation_repair_prompt(
     )
 
 
+def _canonicalize_citation_ordinals(
+    citations: tuple[str, ...],
+    allowed_citations: tuple[str, ...],
+) -> tuple[tuple[str, ...], dict[str, str]]:
+    """Resolve a stale numeric chunk suffix only for one exact legal location."""
+    allowed = set(allowed_citations)
+    by_location: dict[str, list[str]] = {}
+    for chunk_id in allowed_citations:
+        if "::" not in chunk_id:
+            continue
+        location, ordinal = chunk_id.rsplit("::", 1)
+        if ordinal.isdigit():
+            by_location.setdefault(location, []).append(chunk_id)
+
+    normalized: list[str] = []
+    aliases: dict[str, str] = {}
+    for citation in citations:
+        replacement = citation
+        if citation not in allowed and "::" in citation:
+            location, ordinal = citation.rsplit("::", 1)
+            candidates = by_location.get(location, []) if ordinal.isdigit() else []
+            if len(candidates) == 1:
+                replacement = candidates[0]
+                aliases[citation] = replacement
+        if replacement not in normalized:
+            normalized.append(replacement)
+    return tuple(normalized), aliases
+
+
 def _safe_validity(value: Any) -> dict[str, Any]:
     if not isinstance(value, dict):
         return {}
@@ -2252,6 +2284,7 @@ def _safe_generation_meta(meta: dict[str, Any]) -> dict[str, Any]:
         "citation_repair_provider_attempts": meta.get("citation_repair_provider_attempts"),
         "citation_repair_latency_ms": meta.get("citation_repair_latency_ms"),
         "citation_repair_kind": meta.get("citation_repair_kind"),
+        "citation_ordinal_aliases": dict(meta.get("citation_ordinal_aliases") or {}),
         "deterministic": _safe_filters(meta.get("deterministic")),
         "task_role": meta.get("task_role") or "rag",
         "cache_hit": bool(meta.get("cache_hit")),

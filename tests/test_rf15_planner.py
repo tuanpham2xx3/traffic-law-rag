@@ -30,6 +30,14 @@ def test_generic_vehicle_law_without_vehicle_branches_common_cases() -> None:
     assert [item.scenario_id for item in plan.scenarios] == ["vehicle_law_car", "vehicle_law_motorcycle"]
 
 
+def test_owner_liability_question_does_not_branch_by_vehicle_family() -> None:
+    plan = plan_situation(
+        "Chá»§ phÆ°Æ¡ng tiá»‡n giao phÆ°Æ¡ng tiá»‡n cho ngÆ°á»i lÃ m cÃ´ng chá»Ÿ quÃ¡ sá»‘ ngÆ°á»i thÃ¬ pháº¡t bao nhiÃªu?"
+    )
+    assert plan.action == "proceed_with_caveat"
+    assert plan.situation.violation_type is None
+
+
 def test_missing_speed_and_alcohol_unit_are_blocking() -> None:
     assert plan_situation("vuot toc do bi phat sao").action == "ask_clarification"
     assert plan_situation("0.3 con bi phat sao").action == "proceed_with_caveat"

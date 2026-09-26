@@ -25,6 +25,7 @@ DOC_HINTS = [
     ("ND-238-2026", ["nghi dinh 238", "nd 238", "238/2026"]),
     ("ND-241-2026", ["nghi dinh 241", "nd 241", "241/2026"]),
     ("TT-47-2024-BGTVT", ["thong tu 47", "tt 47", "47/2024"]),
+    ("TT-51-2025-BCA", ["thong tu so 51", "thong tu 51", "tt 51", "51/2025"]),
     ("TT-65-2024-BCA", ["thong tu 65", "tt 65", "65/2024"]),
     ("TT-79-2024-BCA", ["thong tu 79", "tt 79", "79/2024"]),
     ("TT-105-2026-BCA", ["thong tu 105", "tt 105", "105/2026"]),
@@ -103,11 +104,21 @@ def query_hints(query: str) -> dict[str, Any]:
 def _query_hints_cached(query: str) -> str:
     folded = strip_vietnamese_accents(query)
     alias_folded = _alias_text(query)
-    doc_id = None
+    # Prefer the first instrument explicitly written by the user, rather than
+    # the static DOC_HINTS order.  Amendment questions commonly name both the
+    # amending instrument and the older target instrument; static ordering can
+    # otherwise lock retrieval to the wrong document.
+    document_matches: list[tuple[int, str]] = []
     for candidate, aliases in DOC_HINTS:
-        if any(alias in folded or alias in alias_folded for alias in aliases):
-            doc_id = candidate
-            break
+        positions = [
+            pos
+            for alias in aliases
+            for pos in (folded.find(alias), alias_folded.find(alias))
+            if pos >= 0
+        ]
+        if positions:
+            document_matches.append((min(positions), candidate))
+    doc_id = min(document_matches)[1] if document_matches else None
     article = _group(r"\b(?:dieu)\s+(\d+)\b", folded)
     clause = _group(r"\b(?:khoan)\s+(\d+)\b", folded)
     point = _group(r"\b(?:diem)\s+(dd|[a-z])\b", folded)

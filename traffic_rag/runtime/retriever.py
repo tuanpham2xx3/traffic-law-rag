@@ -69,7 +69,7 @@ DOC_HINTS = [
     ("TT-65-2024-BCA", ["thong tu 65", "tt 65", "tt-65", "65/2024/tt", "65/2024"]),
     ("TT-47-2024-BGTVT", ["thong tu 47", "tt 47", "tt-47", "47/2024/tt", "47/2024"]),
     ("TT-105-2026-BCA", ["thong tu 105", "tt 105", "tt-105", "105/2026/tt", "105/2026"]),
-    ("TT-51-2025-BCA", ["thong tu 51", "tt 51", "tt-51", "51/2025/tt", "51/2025"]),
+    ("TT-51-2025-BCA", ["thong tu so 51", "thong tu 51", "tt 51", "tt-51", "51/2025/tt", "51/2025"]),
     ("TT-13-2025-BCA", ["thong tu 13", "tt 13", "tt-13", "13/2025/tt", "13/2025"]),
     ("LAW-TTATGTDB-2024", ["luat trat tu an toan giao thong duong bo", "luat ttatgtdb", "ttatgtdb", "36/2024/qh"]),
     ("LAW-DUONGBO-2024", ["luat duong bo", "duong bo 2024", "35/2024/qh"]),
@@ -535,10 +535,12 @@ def _scenario_supported_issue_ids(
 
 def infer_doc_id(query: str) -> str | None:
     folded = " ".join(re.sub(r"[^a-z0-9]+", " ", normalize(query)).split())
+    matches: list[tuple[int, str]] = []
     for doc_id, aliases in DOC_HINTS:
-        if any(alias in folded for alias in aliases):
-            return doc_id
-    return None
+        positions = [folded.find(alias) for alias in aliases if folded.find(alias) >= 0]
+        if positions:
+            matches.append((min(positions), doc_id))
+    return min(matches)[1] if matches else None
 
 
 def infer_topic(query: str) -> str | None:
@@ -1086,7 +1088,26 @@ def _search_validity_location_locked(
             filters["fallback"] = "bm25_safe_router_for_unresolved_location"
             filters["fallback_filters"] = safe_filters
         return rows, filters
-    hard_lock_allowed = bool(parsed.get("lockable")) and not (parsed.get("validity_query") and int(parsed.get("level") or 0) < 4)
+    folded_query = strip_vietnamese_accents(query)
+    # A cited location can describe the condition/background rather than the
+    # location containing the answer (for example: "if no agreement under
+    # Article 48, what happens next?").  Amendment/replacement questions also
+    # name the old provision while asking for the new text.  Keep those queries
+    # in the broader safe retrieval path instead of hard-locking the reference.
+    reference_only_location = any(
+        marker in folded_query
+        for marker in (
+            "sua doi", "bo sung", "bai bo", "thay the",
+            "theo quy dinh tai", "khong thoa thuan duoc",
+        )
+    )
+    hard_lock_allowed = (
+        bool(parsed.get("lockable"))
+        and not reference_only_location
+        and not (parsed.get("validity_query") and int(parsed.get("level") or 0) < 4)
+    )
+    if reference_only_location and parsed.get("lockable"):
+        location_lock["fallback_reason"] = "referenced_or_amended_location_not_answer_location"
     if hard_lock_allowed:
         lock_filters = _location_lock_filter_kwargs(parsed)
         candidate_count = _location_candidate_count(index, lock_filters)
@@ -1132,11 +1153,12 @@ def _search_validity_location_locked(
             filters["fallback_filters"] = safe_filters
             return rows, filters
     elif parsed.get("detected"):
-        location_lock["fallback_reason"] = (
-            "validity_query_uses_unlocked_rerank"
-            if parsed.get("validity_query") and int(parsed.get("level") or 0) < 4
-            else str(parsed.get("reason") or "not_lockable")
-        )
+        if not location_lock.get("fallback_reason"):
+            location_lock["fallback_reason"] = (
+                "validity_query_uses_unlocked_rerank"
+                if parsed.get("validity_query") and int(parsed.get("level") or 0) < 4
+                else str(parsed.get("reason") or "not_lockable")
+            )
         if int(parsed.get("level") or 0) == 0 and parsed.get("validity_query"):
             rows = _search_unresolved_validity_focus(index, query, top_k=top_k, query_date=query_date)
             filters["fallback"] = "validity_intent_unresolved_location"

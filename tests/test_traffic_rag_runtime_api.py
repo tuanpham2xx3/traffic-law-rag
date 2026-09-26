@@ -857,6 +857,35 @@ def test_runtime_rejects_answer_with_citation_outside_context(tmp_path):
     assert result["meta"]["gemini"]["provider_attempts"] == 1
 
 
+def test_runtime_maps_stale_chunk_ordinal_at_same_legal_location(tmp_path):
+    provider = MockGeminiProvider(responses=[{
+        "answer": "Giá»›i háº¡n tá»‹ch thu theo Ä‘iá»u khoáº£n tÆ°Æ¡ng á»©ng.",
+        "citations": ["ND-168-2024::dieu_43::khoan_4::diem_d::0937"],
+    }])
+    class OrdinalRetriever(StubRetriever):
+        def retrieve(self, query, *, request_id=None):
+            result = super().retrieve(query, request_id=request_id)
+            result["retrieved_chunk_ids"] = [current_id]
+            result["retrieved_doc_ids"] = ["ND-168-2024"]
+            result["ranked_chunks"] = [{"rank": 1, "chunk_id": current_id, "doc_id": "ND-168-2024"}]
+            return result
+
+    current_id = "ND-168-2024::dieu_43::khoan_4::diem_d::0936"
+    retriever = OrdinalRetriever()
+    retriever._chunks[0]["chunk_id"] = current_id
+    retriever._chunks[0]["doc_id"] = "ND-168-2024"
+    retriever._chunks_by_id = {current_id: retriever._chunks[0]}
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": "req-stale-ordinal", "query": "Tháº©m quyá»n tá»‹ch thu lÃ  bao nhiÃªu?"})
+
+    assert result["ok"] is True
+    assert result["citations"] == ["ND-168-2024::dieu_43::khoan_4::diem_d::0936"]
+    assert result["meta"]["gemini"]["citation_ordinal_aliases"] == {
+        "ND-168-2024::dieu_43::khoan_4::diem_d::0937": "ND-168-2024::dieu_43::khoan_4::diem_d::0936"
+    }
+
+
 def test_runtime_rejects_empty_provider_citations_with_subclass(tmp_path):
     provider = MockGeminiProvider(responses=[{"answer": "Unsupported answer", "citations": []}])
     runtime = _runtime(tmp_path, provider)

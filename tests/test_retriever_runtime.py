@@ -115,6 +115,31 @@ def test_config_accepts_location_locked_candidate_without_default_promotion():
     assert config.variant == RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE
 
 
+def test_query_hints_prefers_first_named_amending_instrument() -> None:
+    hints = query_hints(
+        "Theo ThÃ´ng tÆ° 51/2025/TT-BCA, khoáº£n 2 Äiá»u 4 cá»§a ThÃ´ng tÆ° 79/2024/TT-BCA Ä‘Æ°á»£c sá»­a Ä‘á»•i tháº¿ nÃ o?"
+    )
+    assert hints["doc_id"] == "TT-51-2025-BCA"
+
+
+def test_referenced_location_does_not_hard_lock_answer_to_that_article() -> None:
+    chunks = [
+        {"chunk_id": "ND-165-2024::dieu_48::1", "doc_id": "ND-165-2024", "article": "48", "text": "KhÃ´ng thá»a thuáº­n Ä‘Æ°á»£c."},
+        {"chunk_id": "ND-165-2024::dieu_49::2", "doc_id": "ND-165-2024", "article": "49", "text": "CÆ¡ quan cÃ³ tháº©m quyá»n tá»• chá»©c lá»±a chá»n nhÃ  Ä‘áº§u tÆ°."},
+    ]
+    index = build_bm25_index(chunks)
+    from traffic_rag.runtime.retriever import _search_validity_location_locked
+    rows, filters = _search_validity_location_locked(
+        index,
+        "Theo Nghi dinh 165, neu khong thoa thuan duoc theo quy dinh tai Dieu 48 thi phai xu ly the nao?",
+        top_k=5,
+        query_date=None,
+    )
+    assert filters["location_lock"]["applied"] is False
+    assert filters["location_lock"]["fallback_reason"] == "referenced_or_amended_location_not_answer_location"
+    assert {row["chunk_id"] for row in rows} >= {"ND-165-2024::dieu_48::1"}
+
+
 def test_named_document_conjunction_keeps_document_lock():
     from traffic_rag.runtime.retriever import _search_safe_router
 
