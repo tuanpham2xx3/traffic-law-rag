@@ -2219,7 +2219,7 @@ def _deterministic_phrase_removal_answer(
     provisions: list[tuple[str, str]] = []
     for chunk in evidence_chunks:
         chunk_id = str(chunk.get("chunk_id") or "")
-        text = " ".join(str(chunk.get("text") or "").split())
+        text = " ".join(str(chunk.get("text") or chunk.get("content") or chunk.get("excerpt") or "").split())
         if chunk_id and "bo cum tu" in strip_vietnamese_accents(text):
             provisions.append((chunk_id, text))
     if not provisions:
@@ -2244,7 +2244,7 @@ def _deterministic_authority_comparison_answer(
     matches: list[tuple[str, str]] = []
     for chunk in evidence_chunks:
         chunk_id = str(chunk.get("chunk_id") or "")
-        text = " ".join(str(chunk.get("text") or "").split())
+        text = " ".join(str(chunk.get("text") or chunk.get("content") or chunk.get("excerpt") or "").split())
         folded_text = strip_vietnamese_accents(text)
         if chunk_id and "tich thu tang vat" in folded_text and any(
             level in folded_text for level in ("cap xa", "cap huyen")

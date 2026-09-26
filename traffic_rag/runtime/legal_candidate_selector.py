@@ -1577,6 +1577,12 @@ def select_claim_aware_evidence(
                 rank = {chunk_id: index for index, chunk_id in enumerate(reranked_ids)}
                 complete_pairs.sort(key=lambda ids: (min(rank.get(item, 10_000) for item in ids), tuple(ids)))
                 selected_ids = tuple(complete_pairs[0][:MAX_SELECTED_CHUNKS])
+                # Keep the server-owned claim contract consistent with the
+                # authority-pair override. Otherwise the prompt can still ask
+                # the provider to cite a discarded cross-document candidate.
+                claim_to_chunks = {
+                    claim.claim_id: selected_ids for claim in claims
+                }
     return ClaimAwareSelectionResult(
         passed,
         "claim_aware_coverage_satisfied" if passed else "claim_coverage_missing",

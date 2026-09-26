@@ -383,6 +383,7 @@ def test_authority_comparison_excludes_procedural_same_role_noise() -> None:
     )
     assert result.passed is True
     assert set(result.admitted_chunk_ids) == {district["chunk_id"], commune["chunk_id"]}
+    assert set(result.claim_support["claim_1"]) == {district["chunk_id"], commune["chunk_id"]}
 
 
 def test_selector_covers_independent_claims_with_different_chunks() -> None:
