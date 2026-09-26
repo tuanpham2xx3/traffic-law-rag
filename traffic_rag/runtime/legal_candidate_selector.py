@@ -1537,8 +1537,11 @@ def select_claim_aware_evidence(
         authority_ids = tuple(
             chunk_id
             for chunk_id in reranked_precise
-            if "truong cong an cap " in normalize_text(
-                _body_text(next(chunk for chunk in eligible_pool if str(chunk.get("chunk_id") or "") == chunk_id))
+            if all(
+                marker in normalize_text(
+                    _body_text(next(chunk for chunk in eligible_pool if str(chunk.get("chunk_id") or "") == chunk_id))
+                )
+                for marker in ("truong cong an cap ", "tich thu tang vat")
             )
         )
         if authority_ids:

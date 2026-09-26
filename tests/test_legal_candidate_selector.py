@@ -346,6 +346,29 @@ def _retrieval(chunks: list[dict]) -> dict:
     }
 
 
+def test_authority_comparison_excludes_procedural_same_role_noise() -> None:
+    noise = _chunk(
+        "TT-13-2025-BCA-P1::dieu_11::khoan_1::diem_c::0146",
+        "Chuyen ket qua vi pham thuoc tham quyen cua Truong Cong an cap xa.",
+    )
+    commune = _chunk(
+        "ND-168-2024::dieu_43::khoan_3::diem_c::0931",
+        "Truong Cong an cap xa co quyen tich thu tang vat, phuong tien co gia tri khong vuot qua 5.000.000 dong.",
+    )
+    district = _chunk(
+        "ND-168-2024::dieu_43::khoan_4::diem_d::0936",
+        "Truong Cong an cap huyen co quyen tich thu tang vat, phuong tien co gia tri khong vuot qua 30.000.000 dong.",
+    )
+    chunks = [noise, district, commune]
+    result = select_claim_aware_evidence(
+        "Truong Cong an cap xa hoac cap huyen duoc tich thu tang vat toi da bao nhieu?",
+        _retrieval(chunks),
+        chunks,
+    )
+    assert result.passed is True
+    assert set(result.admitted_chunk_ids) == {district["chunk_id"], commune["chunk_id"]}
+
+
 def test_selector_covers_independent_claims_with_different_chunks() -> None:
     chunks = [
         _chunk(FIRST_ID, "Quy định đăng ký xe trực tuyến lần đầu được thực hiện trên dịch vụ công."),
