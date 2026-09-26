@@ -1422,6 +1422,13 @@ class ProductionRuntime:
                     "Với xe máy, các dải tương ứng gồm 2–3 triệu đồng, 6–8 triệu đồng và 8–10 triệu đồng. "
                     "Muốn chốt đúng mức cần biết loại xe, giá trị nồng độ và đơn vị đo (mg/L khí thở hoặc mg/100 ml máu)."
                 )
+        phrase_removal = _deterministic_phrase_removal_answer(query, evidence_chunks)
+        if phrase_removal is not None:
+            answer_text, citations = phrase_removal
+            generation_meta = {
+                **generation_meta,
+                "deterministic": {"kind": "phrase_removal_enumeration"},
+            }
         citations, citation_aliases = _canonicalize_citation_ordinals(citations, allowed_citations)
         if citation_aliases:
             generation_meta = {**generation_meta, "citation_ordinal_aliases": citation_aliases}
@@ -2191,6 +2198,31 @@ def _canonicalize_citation_ordinals(
         if replacement not in normalized:
             normalized.append(replacement)
     return tuple(normalized), aliases
+
+
+def _deterministic_phrase_removal_answer(
+    query: str,
+    evidence_chunks: list[dict[str, Any]],
+) -> tuple[str, tuple[str, ...]] | None:
+    """Render exhaustive phrase-removal provisions directly from admitted law text."""
+    folded_query = normalize_text(query)
+    if not all(marker in folded_query for marker in ("bo cum tu", "ap dung")):
+        return None
+    provisions: list[tuple[str, str]] = []
+    for chunk in evidence_chunks:
+        chunk_id = str(chunk.get("chunk_id") or "")
+        text = " ".join(str(chunk.get("text") or "").split())
+        if chunk_id and "bo cum tu" in normalize_text(text):
+            provisions.append((chunk_id, text))
+    if not provisions:
+        return None
+    # Preserve source order and quote only the operative provision. This avoids
+    # model omissions on exhaustive amendment lists while remaining fully
+    # extractive and citation-bounded.
+    provisions.sort(key=lambda item: item[0])
+    lines = ["CÃ¡c quy Ä‘á»‹nh vÃ  biá»ƒu máº«u bá»‹ bá» cá»¥m tá»« gá»“m:"]
+    lines.extend(f"- {text}" for _, text in provisions)
+    return "\n".join(lines), tuple(chunk_id for chunk_id, _ in provisions)
 
 
 def _safe_validity(value: Any) -> dict[str, Any]:

@@ -12,9 +12,27 @@ from traffic_rag.config import ProductionConfig
 from traffic_rag.runtime import (
     ProductionRuntime,
     _bypass_rf15_scenario_orchestration,
+    _deterministic_phrase_removal_answer,
     _query_requires_validity,
     _repair_mojibake_value,
 )
+
+
+def test_phrase_removal_enumeration_is_extractive_and_complete() -> None:
+    chunks = [
+        {"chunk_id": "TT-51::khoan_5", "text": "5. Bo cum tu truc thuoc Trung uong tai khoan 2 Dieu 40."},
+        {"chunk_id": "TT-51::khoan_6", "text": "6. Bo cum tu truc thuoc TW tai cac mau DKX07/79, DKX08/79, DKX09/79."},
+        {"chunk_id": "noise", "text": "Quy dinh khac."},
+    ]
+    result = _deterministic_phrase_removal_answer(
+        "Viec bo cum tu nay ap dung doi voi quy dinh va bieu mau nao?",
+        chunks,
+    )
+    assert result is not None
+    answer, citations = result
+    assert "Dieu 40" in answer
+    assert "DKX07/79" in answer
+    assert citations == ("TT-51::khoan_5", "TT-51::khoan_6")
 from traffic_rag.state import SQLiteStateStore
 from traffic_rag.storage.sqlite import SQLiteStore
 from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig, RETRIEVER_BM25_SAFE_ROUTER
