@@ -22,9 +22,9 @@ def test_production_config_defaults_are_locked() -> None:
     assert config.deployment_runtime == "direct_python"
     assert config.process_supervisor == "supervisor_daytona_entrypoint"
     assert config.rollback_retriever == "bm25_safe_router"
-    assert config.global_daily_limit == 4000
+    assert config.global_daily_limit == 10_000
     assert config.per_project_rpm == 12
-    assert config.per_project_daily_limit == 400
+    assert config.per_project_daily_limit == 10_000
     assert config.provider_daily_request_budget == 10_000
     assert config.memory_context_enabled is True
     assert config.memory_rebuild_enabled is True
@@ -136,9 +136,9 @@ def test_production_config_accepts_full_bm25_with_safe_rollback() -> None:
         {"deployment_runtime": "docker"},
         {"process_supervisor": "systemd"},
         {"rollback_retriever": "routed_intent_rerank"},
-        {"global_daily_limit": 4001},
+        {"global_daily_limit": 10_001},
         {"per_project_rpm": 13},
-        {"per_project_daily_limit": 401},
+        {"per_project_daily_limit": 10_001},
     ],
 )
 def test_production_config_rejects_deployment_drift(kwargs) -> None:

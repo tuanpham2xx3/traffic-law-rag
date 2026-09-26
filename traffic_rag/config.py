@@ -170,9 +170,9 @@ class ProductionConfig:
     cloudflared_protocol: str = "http2"
     deployment_runtime: str = "direct_python"
     process_supervisor: str = "supervisor_daytona_entrypoint"
-    global_daily_limit: int = 4000
+    global_daily_limit: int = 10_000
     per_project_rpm: int = 12
-    per_project_daily_limit: int = 400
+    per_project_daily_limit: int = 10_000
     request_timeout_seconds: float = 45.0
     sse_max_seconds: float = 60.0
     sse_poll_interval: float = 0.5
@@ -365,7 +365,7 @@ class ProductionConfig:
             raise ConfigError("deployment_runtime must be direct_python")
         if self.process_supervisor != "supervisor_daytona_entrypoint":
             raise ConfigError("process_supervisor must be supervisor_daytona_entrypoint")
-        if self.global_daily_limit > 4000 or self.per_project_daily_limit > 400:
+        if self.global_daily_limit > 10_000 or self.per_project_daily_limit > 10_000:
             raise ConfigError("Gemini daily limits exceed approved launch guardrails")
         if self.per_project_rpm > 12:
             raise ConfigError("per-project RPM exceeds approved launch guardrail")
@@ -609,14 +609,14 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             minimum=1,
             maximum=15,
         ),
-        global_daily_limit=_int_between("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT", values.get("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT"), default=4000, minimum=1, maximum=4000),
+        global_daily_limit=_int_between("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT", values.get("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT"), default=10_000, minimum=1, maximum=10_000),
         per_project_rpm=_int_between("TRAFFIC_RAG_PER_PROJECT_RPM", values.get("TRAFFIC_RAG_PER_PROJECT_RPM"), default=12, minimum=1, maximum=12),
         per_project_daily_limit=_int_between(
             "TRAFFIC_RAG_PER_PROJECT_DAILY_LIMIT",
             values.get("TRAFFIC_RAG_PER_PROJECT_DAILY_LIMIT"),
-            default=400,
+            default=10_000,
             minimum=1,
-            maximum=400,
+            maximum=10_000,
         ),
         request_timeout_seconds=_float_between(
             "TRAFFIC_RAG_REQUEST_TIMEOUT_SECONDS",
