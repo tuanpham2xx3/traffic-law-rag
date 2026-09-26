@@ -13,6 +13,7 @@ from traffic_rag.runtime import (
     ProductionRuntime,
     _bypass_rf15_scenario_orchestration,
     _deterministic_phrase_removal_answer,
+    _deterministic_authority_comparison_answer,
     _query_requires_validity,
     _repair_mojibake_value,
 )
@@ -33,6 +34,21 @@ def test_phrase_removal_enumeration_is_extractive_and_complete() -> None:
     assert "Dieu 40" in answer
     assert "DKX07/79" in answer
     assert citations == ("TT-51::khoan_5", "TT-51::khoan_6")
+
+
+def test_authority_comparison_is_extractive_and_complete() -> None:
+    chunks = [
+        {"chunk_id": "ND-168::cap_huyen", "text": "Truong Cong an cap huyen co quyen tich thu tang vat toi da 30.000.000 dong."},
+        {"chunk_id": "ND-168::cap_xa", "text": "Truong Cong an cap xa co quyen tich thu tang vat toi da 5.000.000 dong."},
+    ]
+    result = _deterministic_authority_comparison_answer(
+        "Cap xa hoac cap huyen co tham quyen tich thu toi da bao nhieu?",
+        chunks,
+    )
+    assert result is not None
+    answer, citations = result
+    assert "30.000.000" in answer and "5.000.000" in answer
+    assert citations == ("ND-168::cap_huyen", "ND-168::cap_xa")
 from traffic_rag.state import SQLiteStateStore
 from traffic_rag.storage.sqlite import SQLiteStore
 from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig, RETRIEVER_BM25_SAFE_ROUTER

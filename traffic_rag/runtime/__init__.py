@@ -1429,6 +1429,13 @@ class ProductionRuntime:
                 **generation_meta,
                 "deterministic": {"kind": "phrase_removal_enumeration"},
             }
+        authority_comparison = _deterministic_authority_comparison_answer(query, evidence_chunks)
+        if authority_comparison is not None:
+            answer_text, citations = authority_comparison
+            generation_meta = {
+                **generation_meta,
+                "deterministic": {"kind": "authority_level_comparison"},
+            }
         citations, citation_aliases = _canonicalize_citation_ordinals(citations, allowed_citations)
         if citation_aliases:
             generation_meta = {**generation_meta, "citation_ordinal_aliases": citation_aliases}
@@ -2223,6 +2230,35 @@ def _deterministic_phrase_removal_answer(
     lines = ["CÃ¡c quy Ä‘á»‹nh vÃ  biá»ƒu máº«u bá»‹ bá» cá»¥m tá»« gá»“m:"]
     lines.extend(f"- {text}" for _, text in provisions)
     return "\n".join(lines), tuple(chunk_id for chunk_id, _ in provisions)
+
+
+def _deterministic_authority_comparison_answer(
+    query: str,
+    evidence_chunks: list[dict[str, Any]],
+) -> tuple[str, tuple[str, ...]] | None:
+    """Render a two-level confiscation-authority comparison from exact provisions."""
+    folded_query = normalize_text(query)
+    if not all(marker in folded_query for marker in ("cap xa", "cap huyen", "tich thu")):
+        return None
+    matches: list[tuple[str, str]] = []
+    for chunk in evidence_chunks:
+        chunk_id = str(chunk.get("chunk_id") or "")
+        text = " ".join(str(chunk.get("text") or "").split())
+        folded_text = normalize_text(text)
+        if chunk_id and "tich thu tang vat" in folded_text and any(
+            level in folded_text for level in ("cap xa", "cap huyen")
+        ):
+            matches.append((chunk_id, text))
+    if len(matches) < 2:
+        return None
+    if not any("cap xa" in normalize_text(text) for _, text in matches):
+        return None
+    if not any("cap huyen" in normalize_text(text) for _, text in matches):
+        return None
+    matches.sort(key=lambda item: item[0])
+    lines = ["Tháº©m quyá»n tá»‹ch thu theo tá»«ng cáº¥p Ä‘Æ°á»£c quy Ä‘á»‹nh nhÆ° sau:"]
+    lines.extend(f"- {text}" for _, text in matches)
+    return "\n".join(lines), tuple(chunk_id for chunk_id, _ in matches)
 
 
 def _safe_validity(value: Any) -> dict[str, Any]:
