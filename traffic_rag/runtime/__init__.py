@@ -1429,7 +1429,8 @@ class ProductionRuntime:
         # semantics. Repairing an individual leaf here could consume the next
         # branch's provider response and cross-contaminate evidence. Apply the
         # single retry only to ordinary top-level generation.
-        if not citations and allowed_citations and not rf15_leaf_contract and not rf15_skip_slot_assist:
+        citation_repair_needed = not citations or any(item not in set(allowed_citations) for item in citations)
+        if citation_repair_needed and allowed_citations and not rf15_leaf_contract and not rf15_skip_slot_assist:
             repair = self.gemini.generate(
                 prompt=_citation_repair_prompt(
                     query=query,
@@ -1462,7 +1463,15 @@ class ProductionRuntime:
             if repaired_citations:
                 generation = repair
                 answer_text = str(repair.get("answer") or answer_text)
-                citations = repaired_citations
+                citations, repair_aliases = _canonicalize_citation_ordinals(repaired_citations, allowed_citations)
+                if repair_aliases:
+                    generation_meta = {
+                        **generation_meta,
+                        "citation_ordinal_aliases": {
+                            **dict(generation_meta.get("citation_ordinal_aliases") or {}),
+                            **repair_aliases,
+                        },
+                    }
                 if _answer_violates_runtime_safety(answer_text):
                     return finish(
                         self._refusal(
@@ -1473,6 +1482,14 @@ class ProductionRuntime:
                             retrieval=retrieval,
                         )
                     )
+        if not citations and answer_text.strip() and len(allowed_citations) == 1:
+            location_lock = ((retrieval.get("filters") or {}).get("location_lock") or {})
+            if location_lock.get("applied") and location_lock.get("short_circuit"):
+                citations = allowed_citations
+                generation_meta = {
+                    **generation_meta,
+                    "deterministic_single_location_citation": True,
+                }
         if not citations:
             return finish(
                 self._refusal(

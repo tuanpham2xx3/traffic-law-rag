@@ -362,11 +362,17 @@ def verify_legal_candidate_answer(
     equivalent_negation_support = {
         "khong duoc": ("khong su dung", "khong cho phep", "cam "),
     }
+    replacement_contrast_support = (
+        "khong bi bai bo" in answer_folded
+        and "thay the" in answer_folded
+        and "thay the" in evidence
+    )
     unsupported_negations = [
         phrase for phrase in NEGATED_ANSWER_PHRASES
         if phrase in answer_folded
         and phrase not in evidence
         and not any(marker in evidence for marker in equivalent_negation_support.get(phrase, ()))
+        and not (phrase == "khong bi" and replacement_contrast_support)
         and not exception_supports_negation
     ]
     if unsupported_negations:

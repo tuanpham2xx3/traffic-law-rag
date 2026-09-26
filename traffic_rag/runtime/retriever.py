@@ -1101,6 +1101,10 @@ def _search_validity_location_locked(
             "theo quy dinh tai", "khong thoa thuan duoc",
         )
     )
+    if "chu phuong tien" in folded_query and any(
+        marker in folded_query for marker in ("nguoi lam cong", "giao phuong tien", "thuc hien hanh vi")
+    ):
+        reference_only_location = True
     hard_lock_allowed = (
         bool(parsed.get("lockable"))
         and not reference_only_location

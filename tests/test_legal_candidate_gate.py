@@ -187,3 +187,14 @@ def test_candidate_pool_can_recover_precise_chunk_outside_prompt_context() -> No
 
     assert result.passed is True
     assert expected_id in result.admitted_chunk_ids
+def test_replacement_contrast_does_not_treat_not_repealed_as_unsupported_negation() -> None:
+    from traffic_rag.runtime.legal_candidate_gate import verify_legal_candidate_answer
+
+    chunk_id = "TT-51-2025-BCA::dieu_37::khoan_4::0010"
+    result = verify_legal_candidate_answer(
+        answer="Phá»¥ lá»¥c nÃ y khÃ´ng bá»‹ bÃ£i bá» mÃ  Ä‘Æ°á»£c thay tháº¿ báº±ng Phá»¥ lá»¥c sá»‘ 02 kÃ¨m theo ThÃ´ng tÆ° nÃ y.",
+        citations=[chunk_id],
+        admitted_chunks=[{"chunk_id": chunk_id, "text": "Thay tháº¿ Phá»¥ lá»¥c sá»‘ 02 báº±ng Phá»¥ lá»¥c sá»‘ 02 ban hÃ nh kÃ¨m theo ThÃ´ng tÆ° nÃ y."}],
+        query="Phá»¥ lá»¥c bá»‹ bÃ£i bá» hay Ä‘Æ°á»£c thay tháº¿?",
+    )
+    assert result["verdict"] == "passed"

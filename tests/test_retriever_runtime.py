@@ -140,6 +140,23 @@ def test_referenced_location_does_not_hard_lock_answer_to_that_article() -> None
     assert {row["chunk_id"] for row in rows} >= {"ND-165-2024::dieu_48::1"}
 
 
+def test_owner_liability_reference_does_not_lock_underlying_offence_clause() -> None:
+    chunks = [
+        {"chunk_id": "ND-168-2024::dieu_20::khoan_2::1", "doc_id": "ND-168-2024", "article": "20", "clause": "2", "text": "Hanh vi cho qua so nguoi."},
+        {"chunk_id": "ND-168-2024::dieu_32::khoan_5::2", "doc_id": "ND-168-2024", "article": "32", "clause": "5", "text": "Chu phuong tien giao phuong tien cho nguoi lam cong bi phat tren moi nguoi vuot qua."},
+    ]
+    index = build_bm25_index(chunks)
+    from traffic_rag.runtime.retriever import _search_validity_location_locked
+    rows, filters = _search_validity_location_locked(
+        index,
+        "Chu phuong tien giao phuong tien cho nguoi lam cong vi pham khoan 2 Dieu 20 Nghi dinh 168 thi phat bao nhieu?",
+        top_k=5,
+        query_date=None,
+    )
+    assert filters["location_lock"]["applied"] is False
+    assert "ND-168-2024::dieu_32::khoan_5::2" in {row["chunk_id"] for row in rows}
+
+
 def test_named_document_conjunction_keeps_document_lock():
     from traffic_rag.runtime.retriever import _search_safe_router
 
