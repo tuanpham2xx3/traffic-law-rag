@@ -269,6 +269,35 @@ def test_penalty_bundle_prefers_explicit_action_over_shared_actor_heading() -> N
     assert result.admitted_chunk_ids == (chunks[0]["chunk_id"],)
 
 
+def test_penalty_bundle_keeps_both_vehicle_classes_for_horn_at_night() -> None:
+    chunks = [
+        _chunk("ND-168-2024::dieu_5::khoan_6::0001", "Nguoi dieu khien xe o to hoac xe mo to bi tuoc giay phep.", article="Dieu 5", clause="6", rank=1),
+        _chunk("ND-168-2024::dieu_6::khoan_1::diem_dd::0002", "Phat xe o to su dung coi trong thoi gian tu 22 gio den 05 gio trong khu dong dan cu, tru xe uu tien.", article="Dieu 6", clause="1", rank=2),
+        _chunk("ND-168-2024::dieu_7::khoan_1::diem_i::0003", "Phat xe mo to su dung coi trong thoi gian tu 22 gio den 05 gio trong khu dong dan cu, tru xe uu tien.", article="Dieu 7", clause="1", rank=3),
+    ]
+    result = select_claim_aware_evidence(
+        "Luc 23 gio trong khu dong dan cu, nguoi dieu khien xe o to va xe mo to su dung coi bi phat bao nhieu, co ngoai le xe uu tien khong?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.admitted_chunk_ids == (chunks[1]["chunk_id"], chunks[2]["chunk_id"])
+
+
+def test_reviewed_bundle_prefers_photo_requirement_for_auditor_course() -> None:
+    chunks = [
+        _chunk("ND-165-2024::dieu_44::khoan_2::diem_a::0001", "Don dang ky hoc tham tra vien theo mau.", article="Dieu 44", clause="2", rank=1),
+        _chunk("ND-165-2024::dieu_44::khoan_2::diem_b::0002", "Hai anh mau co 04 cm x 06 cm.", article="Dieu 44", clause="2", rank=2),
+    ]
+    result = select_claim_aware_evidence(
+        "Hoc vien nop truc tiep can anh the so luong va kich co nao theo Nghi dinh 165 2024?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.admitted_chunk_ids == (chunks[1]["chunk_id"],)
+
+
 FIRST_ID = "TT-79-2024-BCA::dieu_14::khoan_1::0001"
 SECOND_ID = "TT-79-2024-BCA::dieu_15::khoan_2::0002"
 

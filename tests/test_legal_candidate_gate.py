@@ -92,6 +92,30 @@ def test_candidate_answer_ignores_markdown_list_ordinals_as_legal_numbers() -> N
     assert report["verdict"] == "passed"
 
 
+def test_candidate_answer_normalizes_leading_zero_dimensions() -> None:
+    chunk = registration_chunk()
+    chunk["text"] = "Ho so can 02 anh mau co 04 cm x 06 cm."
+    report = verify_legal_candidate_answer(
+        query="Can chuan bi anh the kich co nao?",
+        answer="Can 2 anh mau kich co 4 x 6 cm.",
+        citations=[REGISTRATION_ID],
+        admitted_chunks=[chunk],
+    )
+    assert report["verdict"] == "passed"
+
+
+def test_candidate_answer_accepts_echoed_query_number_when_source_has_range() -> None:
+    chunk = registration_chunk()
+    chunk["text"] = "Vuot qua tai trong tren 10 phan tram den 20 phan tram thi bi xu phat."
+    report = verify_legal_candidate_answer(
+        query="Xe vuot tai 15 phan tram bi phat the nao?",
+        answer="Muc 15 phan tram thuoc khoang tren 10 den 20 phan tram.",
+        citations=[REGISTRATION_ID],
+        admitted_chunks=[chunk],
+    )
+    assert report["verdict"] == "passed"
+
+
 def test_candidate_answer_accepts_query_matched_exception_negation() -> None:
     chunk = registration_chunk()
     chunk["text"] = (

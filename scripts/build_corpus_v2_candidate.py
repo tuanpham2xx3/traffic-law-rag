@@ -21,12 +21,15 @@ sys.path = [entry for entry in sys.path if entry != repo_root_text]
 sys.path.insert(0, repo_root_text)
 
 from embedding.embed_index import main as build_embedding_index
+from traffic_corpus.chunking.bm25 import build_bm25_index, write_bm25
 from traffic_corpus.chunking.__main__ import main as build_base_chunks
 from traffic_corpus.chunking.lookup import build_lookup
 from traffic_corpus.chunking.table_fact_chunks import build_review_index
+from traffic_corpus.validity import apply_validity_metadata, load_validity_metadata, validate_validity_references
 
 
 DEFAULT_WORKSPACE = Path("data/laws/workspace_v2")
+DEFAULT_RUNTIME_VALIDITY = Path("data/laws/metadata/validity_overrides.runtime_v2.candidate.yaml")
 
 
 def _sha256(path: Path) -> str:
@@ -74,7 +77,14 @@ def _validate_workspace(workspace: Path, documents_root: Path | None = None) -> 
     }
 
 
-def build_candidate(*, workspace: Path, repo_root: Path, documents_root: Path | None = None, output_root: Path | None = None) -> dict[str, Any]:
+def build_candidate(
+    *,
+    workspace: Path,
+    repo_root: Path,
+    documents_root: Path | None = None,
+    output_root: Path | None = None,
+    validity_metadata_path: Path = DEFAULT_RUNTIME_VALIDITY,
+) -> dict[str, Any]:
     documents_root = documents_root or (workspace / "documents")
     inputs = _validate_workspace(workspace, documents_root)
     build_root = output_root or (workspace / "build")
@@ -108,6 +118,13 @@ def build_candidate(*, workspace: Path, repo_root: Path, documents_root: Path | 
         for line in candidate_chunks.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
+    validity_metadata = load_validity_metadata(validity_metadata_path)
+    validate_validity_references(validity_metadata, candidate_rows)
+    candidate_rows = apply_validity_metadata(candidate_rows, validity_metadata)
+    with candidate_chunks.open("w", encoding="utf-8", newline="\n") as handle:
+        for row in candidate_rows:
+            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    write_bm25(candidate_dir / "corpus_v1_bm25.json", build_bm25_index(candidate_rows))
     candidate_lookup = candidate_dir / "corpus_v1_lookup.json"
     candidate_lookup.write_text(
         json.dumps(build_lookup(candidate_rows), ensure_ascii=False, indent=2, sort_keys=True) + "\n",
@@ -147,6 +164,8 @@ def build_candidate(*, workspace: Path, repo_root: Path, documents_root: Path | 
         "output_root": build_root.as_posix(),
         "candidate_chunks_sha256": _sha256(candidate_chunks),
         "embedding_input_field": "enriched_text when present, otherwise text",
+        "validity_metadata": validity_metadata_path.as_posix(),
+        "validity_verified_chunks": sum(row.get("effective_date_verified") is True for row in candidate_rows),
     }
     manifest_path = build_root / "candidate_manifest.json"
     manifest_path.write_text(
@@ -162,6 +181,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--documents-root", type=Path, default=None, help="Use an alternate reviewed documents/ root.")
     parser.add_argument("--out-root", type=Path, default=None, help="Isolated output directory for this candidate.")
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
+    parser.add_argument("--validity-metadata", type=Path, default=DEFAULT_RUNTIME_VALIDITY)
     parser.add_argument("--embed", action="store_true", help="Also build the local multilingual-E5 cache.")
     parser.add_argument("--device", choices=("cpu", "cuda"), default=None)
     parser.add_argument("--local-files-only", action="store_true")
@@ -172,6 +192,7 @@ def main(argv: list[str] | None = None) -> int:
         repo_root=args.repo_root,
         documents_root=args.documents_root,
         output_root=args.out_root,
+        validity_metadata_path=args.validity_metadata,
     )
     if args.embed:
         embed_args = [

@@ -655,6 +655,17 @@ def _reviewed_article_bundle(query: str, pool: list[dict[str, Any]]) -> tuple[di
     folded = normalize_text(query)
     prefixes: tuple[str, ...] = ()
     if (
+        any(term in folded for term in ("nd 165 2024", "nghi dinh 165 2024"))
+        and any(term in folded for term in ("anh the", "kich co", "so luong"))
+    ):
+        matched = [
+            chunk
+            for chunk in pool
+            if str(chunk.get("chunk_id") or "").startswith("ND-165-2024::dieu_44::khoan_2::diem_b::")
+            and _has_precise_official_location(chunk)
+        ]
+        return tuple(matched[:1])
+    if (
         any(term in folded for term in ("dang kiem", "kiem dinh"))
         and any(term in folded for term in ("giay to", "ho so", "chuan bi", "mang gi", "can gi"))
         and not any(term in folded for term in ("ho so thiet ke", "thiet ke cai tao"))
@@ -1006,6 +1017,32 @@ def _penalty_evidence_bundle(
 
     eligible = [chunk for chunk in pool if _has_precise_official_location(chunk)]
 
+    # A single question may explicitly compare the car and motorcycle fine
+    # for the same horn-at-night offence.  Vehicle filtering must not collapse
+    # that into one class or select the generic licence-sanction provision.
+    if (
+        "su dung coi" in folded
+        and "o to" in folded
+        and "xe mo to" in folded
+        and any(term in folded for term in ("gio", "khu dong dan cu"))
+    ):
+        horn_chunks = [
+            chunk
+            for chunk in eligible
+            if re.search(r"::dieu_(?:6|7)::", str(chunk.get("chunk_id") or ""), re.IGNORECASE)
+            and "su dung coi trong thoi gian" in normalize_text(_body_text(chunk))
+            and "xe uu tien" in normalize_text(_body_text(chunk))
+        ]
+        horn_chunks.sort(
+            key=lambda chunk: (
+                0 if "::dieu_6::" in str(chunk.get("chunk_id") or "").casefold() else 1,
+                rerank_by_id.get(str(chunk.get("chunk_id") or ""), 10_000),
+                str(chunk.get("chunk_id") or ""),
+            )
+        )
+        if horn_chunks:
+            return tuple(horn_chunks[:2])
+
     if "tung nguong" in folded and "nong do con" in folded:
         threshold_chunks = [
             chunk for chunk in eligible
@@ -1213,6 +1250,26 @@ def select_claim_aware_evidence(
     reviewed_bundle = _reviewed_article_bundle(query, selection_pool)
     if reviewed_bundle:
         bundle_ids = tuple(str(chunk.get("chunk_id") or "") for chunk in reviewed_bundle)
+        folded_query = normalize_text(query)
+        exact_photo_requirement = (
+            len(bundle_ids) == 1
+            and bundle_ids[0].startswith("ND-165-2024::dieu_44::khoan_2::diem_b::")
+            and any(term in folded_query for term in ("anh the", "kich co", "so luong"))
+        )
+        if exact_photo_requirement:
+            return ClaimAwareSelectionResult(
+                True,
+                "reviewed_article_bundle_satisfied",
+                admitted_chunk_ids=bundle_ids,
+                covered_claim_ids=tuple(claim.claim_id for claim in claims),
+                uncovered_claim_ids=(),
+                claim_to_chunk_ids=tuple((claim.claim_id, bundle_ids) for claim in claims),
+                candidate_pool_ids=pool_ids,
+                assessments=assessments,
+                best_overlap_count=best_overlap_count,
+                best_overlap_ratio=best_overlap_ratio,
+                secondary_signals=("reviewed_photo_requirement",),
+            )
         claim_to_chunks: list[tuple[str, tuple[str, ...]]] = []
         uncovered: list[str] = []
         for claim in claims:

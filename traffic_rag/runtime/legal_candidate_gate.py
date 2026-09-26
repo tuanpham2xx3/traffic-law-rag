@@ -147,6 +147,26 @@ def _exception_context_supports_negation(*, query: str, evidence: str) -> bool:
     return False
 
 
+def _semantic_numbers(text: str) -> set[str]:
+    """Return canonical numeric tokens while ignoring presentation ordinals.
+
+    User wording and legal text routinely differ only by leading zeroes
+    (``02``/``2``), decimal punctuation, or Markdown numbering.  Treat those
+    as the same value; the verifier remains fail-closed for genuinely new
+    values.
+    """
+
+    value = re.sub(r"(?m)^\s*(?:[-*+]\s*)?\d+[.)]\s+", "", str(text or ""))
+    value = normalize_text(value)
+    numbers: set[str] = set()
+    for raw in re.findall(r"\b\d+(?:[.,]\d+)*\b", value):
+        parts = re.split(r"[.,]", raw)
+        canonical_parts = [str(int(part)) for part in parts if part != ""]
+        if canonical_parts:
+            numbers.add(".".join(canonical_parts))
+    return numbers
+
+
 def _query_phrase_hits(query: str, folded_chunk: str) -> tuple[int, int]:
     """Count exact adjacent query phrases for deterministic legal reranking."""
 
@@ -325,10 +345,13 @@ def verify_legal_candidate_answer(
     # Markdown/list ordinals are presentation structure, not legal numeric
     # claims. Without removing them an exhaustive answer numbered 1..7 is
     # rejected even when every substantive fact is copied from the sources.
-    numeric_claim_text = normalize_text(re.sub(r"(?m)^\s*\d+[.)]\s+", "", answer))
-    answer_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)*\b", numeric_claim_text))
-    evidence_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)*\b", evidence))
-    unsupported_numbers = sorted(answer_numbers - evidence_numbers)
+    answer_numbers = _semantic_numbers(answer)
+    # A number supplied by the user (for example 15%, 02 months, or 23:00)
+    # may be repeated in the answer while the source expresses the governing
+    # bracket/range instead of that exact point.  It is not a model-invented
+    # fact, so admit it alongside numbers present in cited evidence.
+    supported_numbers = _semantic_numbers(evidence) | _semantic_numbers(query)
+    unsupported_numbers = sorted(answer_numbers - supported_numbers)
     if unsupported_numbers:
         issues.append({"code": "legal_candidate_number_unsupported", "severity": "error", "message": "answer contains a number absent from cited evidence"})
 
