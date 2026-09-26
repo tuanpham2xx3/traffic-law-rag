@@ -656,6 +656,27 @@ def _reviewed_article_bundle(query: str, pool: list[dict[str, Any]]) -> tuple[di
     prefixes: tuple[str, ...] = ()
     if (
         any(term in folded for term in ("nd 165 2024", "nghi dinh 165 2024"))
+        and "long duong" in folded
+        and "via he" in folded
+        and any(term in folded for term in ("rac thai", "dam cuoi", "tang le", "trong giu phuong tien"))
+    ):
+        expected_points = ("diem_c", "diem_d", "diem_dd", "diem_e", "diem_g", "diem_h")
+        by_point = {
+            point: next(
+                (
+                    chunk for chunk in pool
+                    if f"ND-165-2024::dieu_21::khoan_1::{point}::" in str(chunk.get("chunk_id") or "")
+                    and _has_precise_official_location(chunk)
+                ),
+                None,
+            )
+            for point in expected_points
+        }
+        matched = tuple(by_point[point] for point in expected_points if by_point[point] is not None)
+        if matched:
+            return matched
+    if (
+        any(term in folded for term in ("nd 165 2024", "nghi dinh 165 2024"))
         and any(term in folded for term in ("anh the", "kich co", "so luong"))
     ):
         matched = [
@@ -1256,7 +1277,13 @@ def select_claim_aware_evidence(
             and bundle_ids[0].startswith("ND-165-2024::dieu_44::khoan_2::diem_b::")
             and any(term in folded_query for term in ("anh the", "kich co", "so luong"))
         )
-        if exact_photo_requirement:
+        exact_temporary_road_use = (
+            len(bundle_ids) >= 2
+            and all(chunk_id.startswith("ND-165-2024::dieu_21::khoan_1::") for chunk_id in bundle_ids)
+            and "long duong" in folded_query
+            and "via he" in folded_query
+        )
+        if exact_photo_requirement or exact_temporary_road_use:
             return ClaimAwareSelectionResult(
                 True,
                 "reviewed_article_bundle_satisfied",
@@ -1268,7 +1295,7 @@ def select_claim_aware_evidence(
                 assessments=assessments,
                 best_overlap_count=best_overlap_count,
                 best_overlap_ratio=best_overlap_ratio,
-                secondary_signals=("reviewed_photo_requirement",),
+                secondary_signals=(("reviewed_photo_requirement" if exact_photo_requirement else "reviewed_temporary_road_use"),),
             )
         claim_to_chunks: list[tuple[str, tuple[str, ...]]] = []
         uncovered: list[str] = []

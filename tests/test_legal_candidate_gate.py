@@ -131,6 +131,18 @@ def test_candidate_answer_accepts_query_matched_exception_negation() -> None:
     assert report["verdict"] == "passed"
 
 
+def test_candidate_answer_accepts_equivalent_source_prohibition_wording() -> None:
+    chunk = registration_chunk()
+    chunk["text"] = "Khong su dung long duong, via he duong cao toc cho muc dich nay."
+    report = verify_legal_candidate_answer(
+        query="Co duoc dung long duong cao toc khong?",
+        answer="Khong duoc dung long duong cao toc cho muc dich nay.",
+        citations=[REGISTRATION_ID],
+        admitted_chunks=[chunk],
+    )
+    assert report["verdict"] == "passed"
+
+
 def test_issue_phrase_matching_uses_word_boundaries() -> None:
     phrases = _required_phrases(
         "Khi gặp sự cố kỹ thuật hoặc trường hợp bất khả kháng buộc phải dừng xe trong hầm đường bộ, người lái phải làm gì?"

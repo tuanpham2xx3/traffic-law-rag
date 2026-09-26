@@ -298,6 +298,29 @@ def test_reviewed_bundle_prefers_photo_requirement_for_auditor_course() -> None:
     assert result.admitted_chunk_ids == (chunks[1]["chunk_id"],)
 
 
+def test_reviewed_bundle_keeps_temporary_road_use_rules_and_prohibition() -> None:
+    points = ("c", "d", "dd", "e", "g", "h")
+    texts = (
+        "Tap ket rac thai va vat lieu xay dung.",
+        "To chuc tang le.",
+        "To chuc dam cuoi.",
+        "Trong giu phuong tien.",
+        "Duoc dung long duong huyen, xa, thon va do thi tru duong pho chinh.",
+        "Khong duoc dung long duong, via he duong cao toc va quoc lo.",
+    )
+    chunks = [
+        _chunk(f"ND-165-2024::dieu_21::khoan_1::diem_{point}::{index:04d}", text, article="Dieu 21", clause="1", rank=index)
+        for index, (point, text) in enumerate(zip(points, texts), start=1)
+    ]
+    result = select_claim_aware_evidence(
+        "Theo Nghi dinh 165 2024, tap ket rac thai, tang le, dam cuoi va trong giu phuong tien duoc dung tam long duong, via he nao va bi cam tren duong nao?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.admitted_chunk_ids == tuple(chunk["chunk_id"] for chunk in chunks)
+
+
 FIRST_ID = "TT-79-2024-BCA::dieu_14::khoan_1::0001"
 SECOND_ID = "TT-79-2024-BCA::dieu_15::khoan_2::0002"
 
