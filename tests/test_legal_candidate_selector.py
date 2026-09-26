@@ -122,6 +122,22 @@ def test_amendment_bundle_uses_replacement_text_and_point_siblings() -> None:
     assert result.admitted_chunk_ids == (chunks[0]["chunk_id"], chunks[1]["chunk_id"])
 
 
+def test_amendment_bundle_collects_all_phrase_removal_provisions() -> None:
+    from traffic_rag.runtime.legal_candidate_selector import _amendment_evidence_bundle
+
+    chunks = [
+        {"chunk_id": "TT-51-2025-BCA::dieu_3::0016", "doc_id": "TT-51-2025-BCA", "text": "Dieu khoan thi hanh.", "content_hash": "sha256:a", "article_path": {"article": "Dieu 3"}},
+        {"chunk_id": "TT-51-2025-BCA::dieu_37::khoan_5::0011", "doc_id": "TT-51-2025-BCA", "text": "Bo cum tu truc thuoc Trung uong tai khoan 2 Dieu 40.", "content_hash": "sha256:b", "article_path": {"article": "Dieu 37", "clause": "5"}},
+        {"chunk_id": "TT-51-2025-BCA::dieu_37::khoan_6::0012", "doc_id": "TT-51-2025-BCA", "text": "Bo cum tu truc thuoc TW tai cac mau DKX07/79, DKX08/79, DKX09/79.", "content_hash": "sha256:c", "article_path": {"article": "Dieu 37", "clause": "6"}},
+    ]
+    result = _amendment_evidence_bundle(
+        "Theo Thong tu 51 2025, viec bai bo cum tu truc thuoc Trung uong ap dung o dau?",
+        chunks,
+        tuple(chunk["chunk_id"] for chunk in chunks),
+    )
+    assert [chunk["chunk_id"] for chunk in result] == [chunks[1]["chunk_id"], chunks[2]["chunk_id"]]
+
+
 def test_exhaustive_bundle_uses_exact_licence_class_not_prefix() -> None:
     chunks = [
         _chunk("LAW-TTATGTDB-2024-P2::dieu_57::khoan_1::diem_p::0001", "Giấy phép lái xe hạng DE cấp cho người lái các loại xe hạng D kéo rơ moóc.", article="Điều 57", clause="1", rank=1),

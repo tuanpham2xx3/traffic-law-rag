@@ -938,6 +938,22 @@ def _amendment_evidence_bundle(
     amending_doc = min(following)[1] if following else min(positions)[1]
     by_id = {str(chunk.get("chunk_id") or ""): chunk for chunk in pool}
 
+    # Questions asking where a phrase is removed are exhaustive by nature.
+    # Select every operative "Bá» cá»¥m tá»«" provision in the named amending
+    # instrument instead of letting generic set-cover drift to nearby
+    # effective-date clauses.
+    if "cum tu" in folded and any(term in folded for term in ("bo cum tu", "bai bo cum tu")):
+        removals = [
+            chunk for chunk in pool
+            if str(chunk.get("doc_id") or "").removesuffix("-P1").removesuffix("-P2") == amending_doc
+            and "bo cum tu" in normalize_text(_body_text(chunk))
+            and _has_precise_official_location(chunk)
+        ]
+        order = {chunk_id: index for index, chunk_id in enumerate(reranked_ids)}
+        removals.sort(key=lambda chunk: (order.get(str(chunk.get("chunk_id") or ""), 10_000), str(chunk.get("chunk_id") or "")))
+        if removals:
+            return tuple(removals[:MAX_EXHAUSTIVE_BUNDLE_CHUNKS])
+
     parsed = parse_legal_location(query)
     location = parsed.get("parsed_location") or {}
     parsed_doc = str(location.get("doc_id") or "").removesuffix("-P1").removesuffix("-P2")
@@ -1545,7 +1561,22 @@ def select_claim_aware_evidence(
             )
         )
         if authority_ids:
-            selected_ids = authority_ids[:MAX_SELECTED_CHUNKS]
+            chunks_by_id = {
+                str(chunk.get("chunk_id") or ""): chunk for chunk in eligible_pool
+            }
+            by_doc: dict[str, list[str]] = {}
+            for chunk_id in authority_ids:
+                doc_id = str(chunks_by_id[chunk_id].get("doc_id") or "")
+                by_doc.setdefault(doc_id, []).append(chunk_id)
+            complete_pairs = [
+                ids for ids in by_doc.values()
+                if any("cap xa" in normalize_text(_body_text(chunks_by_id[item])) for item in ids)
+                and any("cap huyen" in normalize_text(_body_text(chunks_by_id[item])) for item in ids)
+            ]
+            if complete_pairs:
+                rank = {chunk_id: index for index, chunk_id in enumerate(reranked_ids)}
+                complete_pairs.sort(key=lambda ids: (min(rank.get(item, 10_000) for item in ids), tuple(ids)))
+                selected_ids = tuple(complete_pairs[0][:MAX_SELECTED_CHUNKS])
     return ClaimAwareSelectionResult(
         passed,
         "claim_aware_coverage_satisfied" if passed else "claim_coverage_missing",
