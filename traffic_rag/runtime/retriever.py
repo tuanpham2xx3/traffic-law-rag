@@ -2067,6 +2067,26 @@ class RuntimeRetriever:
                     max_latency_ms=self.config.reranker_max_latency_ms,
                 )
                 reranker_metadata.update(measured)
+        # Run the bounded recovery once more from the final top-k.  The first
+        # pass protects recall before reranking; this pass uses the reranker's
+        # actual best article anchor so duplicate article fragments cannot
+        # pull recovery toward an older sequence.
+        reranked_siblings = _article_sibling_recovery_rows(
+            query,
+            rows,
+            self.chunks,
+            limit=min(12, candidate_pool_k),
+        )
+        if reranked_siblings:
+            candidate_pool_rows = _merge_candidate_pool_rows(
+                reranked_siblings,
+                candidate_pool_rows,
+                limit=candidate_pool_k,
+            )
+            candidate_pool_filters["post_rerank_sibling_recovery"] = {
+                "applied": True,
+                "count": len(reranked_siblings),
+            }
         clause_range_rows = _explicit_clause_range_rows(
             query,
             candidate_pool_rows,
