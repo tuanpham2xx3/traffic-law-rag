@@ -730,6 +730,23 @@ def test_penalty_consequence_neighbor_recovers_adjacent_licence_points() -> None
     assert [row["chunk_id"] for row in rows] == [consequence["chunk_id"]]
 
 
+def test_penalty_consequence_neighbor_scans_bounded_gap_for_remedy() -> None:
+    from traffic_rag.runtime.retriever import _penalty_consequence_neighbor_rows
+
+    chunks = [
+        {"chunk_id": "ND-X::dieu_11::khoan_1::diem_b::0039", "doc_id": "ND-X", "text": "Phat tien hanh vi thieu thiet bi."},
+        {"chunk_id": "ND-X::dieu_11::khoan_2::0040", "doc_id": "ND-X", "text": "Noi dung khac."},
+        {"chunk_id": "ND-X::dieu_11::khoan_3::0041", "doc_id": "ND-X", "text": "Noi dung khac."},
+        {"chunk_id": "ND-X::dieu_11::khoan_4::0042", "doc_id": "ND-X", "text": "Bien phap khac phuc hau qua: buoc lap dat thiet bi theo quy dinh."},
+    ]
+    rows = _penalty_consequence_neighbor_rows(
+        "Muc phat va bien phap khac phuc hau qua la gi?",
+        [{"chunk_id": chunks[0]["chunk_id"], "doc_id": "ND-X", "score": 9.0}],
+        chunks,
+    )
+    assert [row["chunk_id"] for row in rows] == [chunks[3]["chunk_id"]]
+
+
 def test_article_sibling_recovery_adds_missing_heading_for_enumeration() -> None:
     from traffic_rag.runtime.retriever import _article_sibling_recovery_rows
 
@@ -747,6 +764,19 @@ def test_article_sibling_recovery_adds_missing_heading_for_enumeration() -> None
     )
 
     assert [row["chunk_id"] for row in recovered] == ["ND-168-2024::dieu_9::0271"]
+
+
+def test_article_heading_recovery_adds_parent_for_precise_child() -> None:
+    from traffic_rag.runtime.retriever import _article_heading_recovery_rows
+
+    child = {"chunk_id": "ND-168-2024::dieu_7::khoan_1::diem_i::0159", "doc_id": "ND-168-2024", "score": 8.0}
+    heading = {"chunk_id": "ND-168-2024::dieu_7::0149", "doc_id": "ND-168-2024", "text": "Dieu 7. Xu phat xe mo to."}
+    recovered = _article_heading_recovery_rows(
+        "Theo Nghi dinh 168/2024, xe mo to bi phat the nao?",
+        [child],
+        [heading, child],
+    )
+    assert [row["chunk_id"] for row in recovered] == [heading["chunk_id"]]
 
 
 def test_load_jsonl_repairs_null_document_role(tmp_path) -> None:

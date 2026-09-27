@@ -57,7 +57,7 @@ ALLOWED_RETRIEVER_VARIANTS = {
     RETRIEVER_STRUCTURAL_FRAMEWORK_RRF_CANDIDATE,
     RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE,
 }
-CONFIG_VERSION = "r2-runtime-adapter-v3-text-normalized"
+CONFIG_VERSION = "r2-runtime-adapter-v4-structural-recovery"
 
 
 DOC_HINTS = [
@@ -1582,7 +1582,19 @@ def _article_sibling_recovery_rows(
     cannot introduce an unrelated document.
     """
     folded = normalize(query)
-    if not any(term in folded for term in ("liet ke", "nhung buoc", "cac truong hop", "tru cac truong hop", "bao gom")):
+    if not any(term in folded for term in (
+        "liet ke",
+        "nhung buoc",
+        "cac truong hop",
+        "tung truong hop",
+        "tru cac truong hop",
+        "bao gom",
+        "nhung hanh vi",
+        "tung nguong",
+        "cac noi dung",
+        "nhung quyen han",
+        "cac trach nhiem",
+    )):
         return []
     prefixes: list[str] = []
     named_doc = infer_doc_id(query)
@@ -1635,6 +1647,61 @@ def _article_sibling_recovery_rows(
         }))
     recovered_candidates.sort(key=lambda item: item[:4])
     return [item[4] for item in recovered_candidates[:limit]]
+
+
+def _article_heading_recovery_rows(
+    query: str,
+    candidate_rows: list[dict[str, Any]],
+    chunks: list[dict[str, Any]],
+    *,
+    limit: int = 2,
+) -> list[dict[str, Any]]:
+    """Attach bounded article headings for precise child provisions.
+
+    A heading carries the legal subject and actor scope while its child chunk
+    carries the operative rule. BM25 commonly returns only the child because
+    the short heading has little lexical weight. Recover headings solely for
+    article families already present near the front of the candidate pool.
+    """
+
+    named_doc = infer_doc_id(query)
+    prefixes: list[str] = []
+    anchor_score: dict[str, float] = {}
+    for row in candidate_rows[:20]:
+        chunk_id = str(row.get("chunk_id") or "")
+        row_doc = str(row.get("doc_id") or chunk_id.split("::", 1)[0])
+        canonical_doc = row_doc.removesuffix("-P1").removesuffix("-P2")
+        if named_doc and canonical_doc != named_doc:
+            continue
+        match = re.match(r"^(.+::dieu_[^:]+)(?:::|$)", chunk_id, re.IGNORECASE)
+        if match is None:
+            continue
+        prefix = match.group(1).casefold()
+        if prefix not in prefixes:
+            prefixes.append(prefix)
+            anchor_score[prefix] = float(row.get("score") or 0.0)
+        if len(prefixes) >= limit:
+            break
+    if not prefixes:
+        return []
+
+    existing = {str(row.get("chunk_id") or "") for row in candidate_rows}
+    headings: dict[str, dict[str, Any]] = {}
+    for chunk in chunks:
+        chunk_id = str(chunk.get("chunk_id") or "")
+        match = re.match(r"^(.+::dieu_[^:]+)::\d+$", chunk_id, re.IGNORECASE)
+        if match is None:
+            continue
+        prefix = match.group(1).casefold()
+        if prefix not in prefixes or chunk_id in existing:
+            continue
+        headings[prefix] = {
+            "chunk_id": chunk_id,
+            "doc_id": chunk.get("doc_id"),
+            "score": anchor_score.get(prefix, 0.0),
+            "retriever": "article_heading_recovery",
+        }
+    return [headings[prefix] for prefix in prefixes if prefix in headings][:limit]
 
 
 def _definition_anchor_rows(
@@ -1821,28 +1888,36 @@ def _penalty_consequence_neighbor_rows(
 
     recovered: list[dict[str, Any]] = []
     seen: set[str] = set()
+    wants_remedy = "khac phuc hau qua" in folded
     for row in candidate_rows[:12]:
         chunk_id = str(row.get("chunk_id") or "")
         match = re.match(r"^(.+::dieu_[^:]+).*::(\d+)$", chunk_id, re.IGNORECASE)
         if not match:
             continue
-        neighbor = by_sequence.get((match.group(1).casefold(), int(match.group(2)) + 1))
-        if not neighbor:
-            continue
-        neighbor_id = str(neighbor.get("chunk_id") or "")
-        body = normalize(str(neighbor.get("text") or neighbor.get("content") or ""))
-        if neighbor_id in seen or not any(
-            phrase in body
-            for phrase in ("tru diem giay phep lai xe", "tuoc quyen su dung giay phep", "hinh thuc xu phat bo sung")
-        ):
-            continue
-        seen.add(neighbor_id)
-        recovered.append({
-            "chunk_id": neighbor_id,
-            "doc_id": neighbor.get("doc_id"),
-            "score": float(row.get("score") or 0.0),
-            "retriever": "penalty_consequence_neighbor",
-        })
+        for offset in range(1, 5):
+            neighbor = by_sequence.get((match.group(1).casefold(), int(match.group(2)) + offset))
+            if not neighbor:
+                continue
+            neighbor_id = str(neighbor.get("chunk_id") or "")
+            body = normalize(str(neighbor.get("text") or neighbor.get("content") or ""))
+            consequence_hit = any(
+                phrase in body
+                for phrase in ("tru diem giay phep lai xe", "tuoc quyen su dung giay phep", "hinh thuc xu phat bo sung")
+            )
+            remedy_hit = wants_remedy and "buoc" in body and any(
+                phrase in body for phrase in ("khac phuc hau qua", "lap dat", "thao do", "khoi phuc")
+            )
+            if neighbor_id in seen or not (consequence_hit or remedy_hit):
+                continue
+            seen.add(neighbor_id)
+            recovered.append({
+                "chunk_id": neighbor_id,
+                "doc_id": neighbor.get("doc_id"),
+                "score": float(row.get("score") or 0.0),
+                "retriever": "penalty_consequence_neighbor",
+            })
+            if len(recovered) >= limit:
+                break
         if len(recovered) >= limit:
             break
     return recovered
@@ -2164,6 +2239,24 @@ class RuntimeRetriever:
                 "article_sibling_recovery": {
                     "applied": True,
                     "count": len(sibling_rows),
+                },
+            }
+        heading_rows = _article_heading_recovery_rows(
+            query,
+            candidate_pool_rows,
+            self.chunks,
+        )
+        if heading_rows:
+            candidate_pool_rows = _merge_candidate_pool_rows(
+                heading_rows,
+                candidate_pool_rows,
+                limit=candidate_pool_k,
+            )
+            candidate_pool_filters = {
+                **candidate_pool_filters,
+                "article_heading_recovery": {
+                    "applied": True,
+                    "count": len(heading_rows),
                 },
             }
         candidate_pool_latency_ms = (time.perf_counter() - pool_started) * 1000
