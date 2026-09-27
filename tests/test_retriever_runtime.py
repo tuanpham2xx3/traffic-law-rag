@@ -779,3 +779,25 @@ def test_reviewed_core_enumeration_returns_current_intelligent_traffic_component
     )
 
     assert [row["chunk_id"] for row in rows] == [chunks[1]["chunk_id"], chunks[2]["chunk_id"]]
+
+
+def test_reviewed_core_enumeration_returns_online_tt65_application_bundle() -> None:
+    from traffic_rag.runtime.retriever import _reviewed_core_enumeration_rows
+
+    chunks = [
+        {"chunk_id": "TT-65-2024-BCA::dieu_7::khoan_1::diem_a::0001", "doc_id": "TT-65-2024-BCA"},
+        {"chunk_id": "TT-65-2024-BCA::dieu_7::khoan_1::diem_b::0002", "doc_id": "TT-65-2024-BCA"},
+        {"chunk_id": "TT-65-2024-BCA::dieu_7::khoan_2::diem_b::0003", "doc_id": "TT-65-2024-BCA"},
+        {"chunk_id": "TT-105-2026-BCA::dieu_2::khoan_2::diem_b::0004", "doc_id": "TT-105-2026-BCA"},
+    ]
+
+    rows = _reviewed_core_enumeration_rows(
+        "Theo Thông tư 65, hồ sơ trực tuyến để kiểm tra kiến thức gồm những gì?",
+        chunks,
+    )
+
+    assert {row["chunk_id"] for row in rows} == {
+        chunks[0]["chunk_id"],
+        chunks[1]["chunk_id"],
+        chunks[2]["chunk_id"],
+    }

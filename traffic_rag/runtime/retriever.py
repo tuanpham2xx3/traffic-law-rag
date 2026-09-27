@@ -1693,6 +1693,28 @@ def _reviewed_core_enumeration_rows(query: str, chunks: list[dict[str, Any]]) ->
         prefixes = ("LAW-TTATGTDB-2024-P2::dieu_39::khoan_6::diem_",)
     elif "kiem dinh ngoai co so dang kiem" in folded and any(term in folded for term in ("cac truong hop", "liet ke", "tat ca")):
         prefixes = ("TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::",)
+    elif "nen mau trang" in folded and "nen mau vang" in folded and "bien so dinh danh" in folded:
+        prefixes = ("TT-79-2024-BCA::dieu_20::khoan_2::",)
+    elif "thong tu 65" in folded and "ho so" in folded and "truc tuyen" in folded and "kiem tra kien thuc" in folded:
+        prefixes = (
+            "TT-65-2024-BCA::dieu_7::khoan_2::diem_b::",
+            "TT-65-2024-BCA::dieu_7::khoan_1::diem_a::",
+            "TT-65-2024-BCA::dieu_7::khoan_1::diem_b::",
+        )
+    elif "thong tu 105" in folded and "ho so truc tuyen" in folded and "kiem tra kien thuc" in folded:
+        prefixes = (
+            "TT-105-2026-BCA::dieu_2::khoan_2::diem_b::",
+            "TT-105-2026-BCA::dieu_2::khoan_1::diem_a::",
+            "TT-105-2026-BCA::dieu_2::khoan_1::diem_b::",
+        )
+    elif "nghi dinh 238" in folded and "diem i" in folded and "diem l" in folded and "khac phuc hau qua" in folded:
+        prefixes = ("ND-238-2026::dieu_1::khoan_1::", "ND-238-2026::dieu_1::", "ND-238-2026::section_or_paragraph::")
+    elif "ty le dat danh cho giao thong" in folded and "toi thieu" in folded and "toi da" in folded:
+        prefixes = ("LAW-DUONGBO-2024::dieu_12::khoan_3::",)
+    elif "thong tu 65" in folded and "kiem tra lai" in folded and "giay kham suc khoe" in folded:
+        prefixes = ("TT-65-2024-BCA::dieu_7::khoan_3::",)
+    elif "du an vien tro nuoc ngoai" in folded and "quyen so huu toan dan" in folded:
+        prefixes = ("TT-79-2024-BCA::dieu_33::khoan_9::diem_a::",)
     if not prefixes:
         return []
     matched = [
