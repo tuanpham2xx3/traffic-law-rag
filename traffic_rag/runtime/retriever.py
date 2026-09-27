@@ -1546,6 +1546,58 @@ def _merge_candidate_pool_rows(
     return merged
 
 
+def _article_sibling_recovery_rows(
+    query: str,
+    candidate_rows: list[dict[str, Any]],
+    chunks: list[dict[str, Any]],
+    *,
+    limit: int = 12,
+) -> list[dict[str, Any]]:
+    """Recover omitted heading/point siblings for enumerated legal questions.
+
+    BM25/rerank can return a strong point while dropping its article heading or
+    an adjacent point that the question explicitly asks to enumerate.  Recover
+    only siblings of already retrieved article families; this is bounded and
+    cannot introduce an unrelated document.
+    """
+    folded = normalize(query)
+    if not any(term in folded for term in ("liet ke", "nhung buoc", "cac truong hop", "tru cac truong hop", "bao gom")):
+        return []
+    prefixes: list[str] = []
+    named_doc = infer_doc_id(query)
+    for row in candidate_rows[:20]:
+        chunk_id = str(row.get("chunk_id") or "")
+        row_doc = str(row.get("doc_id") or "").removesuffix("-P1").removesuffix("-P2")
+        if named_doc and row_doc != named_doc:
+            continue
+        match = re.match(r"^(.+::dieu_[^:]+)(?:::|$)", chunk_id, re.IGNORECASE)
+        prefix = match.group(1).casefold() if match else ""
+        if prefix and prefix not in prefixes:
+            prefixes.append(prefix)
+        if len(prefixes) >= 3:
+            break
+    if not prefixes:
+        return []
+    existing = {str(row.get("chunk_id") or "") for row in candidate_rows}
+    recovered: list[dict[str, Any]] = []
+    score_floor = min((float(row.get("score") or 0.0) for row in candidate_rows[:20]), default=0.0)
+    for chunk in chunks:
+        chunk_id = str(chunk.get("chunk_id") or "")
+        if chunk_id in existing:
+            continue
+        if not any(chunk_id.casefold().startswith(prefix + "::") for prefix in prefixes):
+            continue
+        recovered.append({
+            "chunk_id": chunk_id,
+            "doc_id": chunk.get("doc_id"),
+            "score": score_floor - 0.001,
+            "retriever": "article_sibling_recovery",
+        })
+        if len(recovered) >= limit:
+            break
+    return recovered
+
+
 def _definition_anchor_rows(
     query: str,
     chunks: list[dict[str, Any]],
@@ -1958,6 +2010,25 @@ class RuntimeRetriever:
                 "penalty_consequence_neighbor": {
                     "applied": True,
                     "count": len(consequence_rows),
+                },
+            }
+        sibling_rows = _article_sibling_recovery_rows(
+            query,
+            candidate_pool_rows,
+            self.chunks,
+            limit=min(12, candidate_pool_k),
+        )
+        if sibling_rows:
+            candidate_pool_rows = _merge_candidate_pool_rows(
+                candidate_pool_rows,
+                sibling_rows,
+                limit=candidate_pool_k,
+            )
+            candidate_pool_filters = {
+                **candidate_pool_filters,
+                "article_sibling_recovery": {
+                    "applied": True,
+                    "count": len(sibling_rows),
                 },
             }
         candidate_pool_latency_ms = (time.perf_counter() - pool_started) * 1000

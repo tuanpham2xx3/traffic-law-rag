@@ -728,3 +728,22 @@ def test_penalty_consequence_neighbor_recovers_adjacent_licence_points() -> None
         [offence, consequence, unrelated],
     )
     assert [row["chunk_id"] for row in rows] == [consequence["chunk_id"]]
+
+
+def test_article_sibling_recovery_adds_missing_heading_for_enumeration() -> None:
+    from traffic_rag.runtime.retriever import _article_sibling_recovery_rows
+
+    candidates = [{"chunk_id": "ND-168-2024::dieu_9::khoan_1::diem_c::0274", "score": 5.0}]
+    chunks = [
+        {"chunk_id": "ND-168-2024::dieu_9::0271", "doc_id": "ND-168-2024"},
+        {"chunk_id": "ND-168-2024::dieu_9::khoan_1::diem_c::0274", "doc_id": "ND-168-2024"},
+        {"chunk_id": "ND-168-2024::dieu_10::0001", "doc_id": "ND-168-2024"},
+    ]
+
+    recovered = _article_sibling_recovery_rows(
+        "Trừ các trường hợp ngoại lệ, liệt kê các trường hợp xử lý theo Điều 9",
+        candidates,
+        chunks,
+    )
+
+    assert [row["chunk_id"] for row in recovered] == ["ND-168-2024::dieu_9::0271"]
