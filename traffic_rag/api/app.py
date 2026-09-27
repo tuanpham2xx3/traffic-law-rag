@@ -2677,6 +2677,11 @@ def create_app(
                             and rf15_multi.decision == "branch_cases"
                             and len(rf15_multi.issues) > 1
                         )
+                        rf15_soft_conversation_fallback = bool(
+                            rf15_multi is not None
+                            and rf15_multi.decision == "direct"
+                            and "soft_intent_fallback" in rf15_multi.reason_codes
+                        )
                         rf15_slot_assist_queued = bool(
                             rf15_flags.enabled
                             and rf15_flags.llm_slot_assistant_enabled
@@ -2691,6 +2696,7 @@ def create_app(
                             )
                             if rf15_slot_assist_queued
                             or rf15_multi_requires_runtime_policy
+                            or rf15_soft_conversation_fallback
                             or (rf15 is not None and rf15.action == "branch_scenarios")
                             else evaluate_clarification(
                                 catalog=state.clarification_catalog,
