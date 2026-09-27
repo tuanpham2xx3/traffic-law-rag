@@ -8,7 +8,10 @@ from collections import Counter
 from pathlib import Path
 from typing import Iterable
 
-from scripts.analyze_gold_retrieval_funnel import canonical_location
+try:
+    from scripts.analyze_gold_retrieval_funnel import canonical_location
+except ModuleNotFoundError:  # Direct script execution from the repository root.
+    from analyze_gold_retrieval_funnel import canonical_location
 
 
 def ancestors(location: str) -> list[str]:

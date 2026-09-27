@@ -235,6 +235,22 @@ def test_exhaustive_bundle_expands_points_in_same_clause_only() -> None:
     assert all("::khoan_6::" in chunk_id for chunk_id in result.admitted_chunk_ids)
 
 
+def test_exhaustive_bundle_expands_article_when_question_asks_all_contents() -> None:
+    chunks = [
+        _chunk("LAW-X::dieu_8::0001", "Dieu 8. Nguyen tac va noi dung hop tac quoc te.", article="Dieu 8", rank=1),
+        _chunk("LAW-X::dieu_8::khoan_1::0002", "1. Nguyen tac thuc hien hop tac quoc te.", article="Dieu 8", clause="1", rank=2),
+        _chunk("LAW-X::dieu_8::khoan_2::diem_a::0003", "a) Trao doi thong tin.", article="Dieu 8", clause="2", rank=3),
+    ]
+    result = select_claim_aware_evidence(
+        "Theo Dieu 8, nguyen tac va cac noi dung hop tac quoc te duoc quy dinh nhu the nao?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.reason_code == "exhaustive_sibling_bundle_satisfied"
+    assert result.admitted_chunk_ids == tuple(chunk["chunk_id"] for chunk in chunks)
+
+
 def test_exhaustive_bundle_understands_components_wording_and_definition_anchor() -> None:
     chunks = [
         _chunk(

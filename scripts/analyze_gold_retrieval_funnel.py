@@ -42,6 +42,13 @@ def location_hits(expected: Iterable[str], observed: Iterable[str]) -> set[str]:
     return expected_locations & observed_locations
 
 
+def all_locations_hit(expected: Iterable[str], observed: Iterable[str]) -> bool:
+    """Return whether every distinct expected legal location was observed."""
+    expected_locations = {canonical_location(value) for value in expected if value}
+    observed_locations = {canonical_location(value) for value in observed if value}
+    return bool(expected_locations) and expected_locations <= observed_locations
+
+
 def classify_failure(
     *,
     expected: Iterable[str],
@@ -97,11 +104,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     retriever = RuntimeRetriever(RuntimeRetrieverConfig(
         variant=args.variant,
         chunks_path=args.chunks,
-        top_k=10,
-        candidate_k=50,
+        top_k=args.top_k,
+        candidate_k=args.candidate_k,
         reranker_enabled=not args.no_reranker,
         reranker_model_path=args.reranker_model,
-        reranker_candidate_k=20,
+        reranker_candidate_k=args.reranker_candidate_k,
         reranker_threads=args.reranker_threads,
         hybrid_e5_enabled=args.hybrid_e5,
         e5_embeddings_path=args.e5_embeddings,
@@ -116,9 +123,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         case_id = str(case["case_id"])
         expected = [str(value) for value in case.get("expected_citations") or []]
         retrieval = retriever.retrieve(str(case["query"]))
-        candidate_ids = [str(value) for value in retrieval.get("candidate_pool_ids") or []][:50]
-        reranker_input_ids = candidate_ids[:20]
-        ranked_ids = [str(value) for value in retrieval.get("retrieved_chunk_ids") or []][:10]
+        candidate_ids = [str(value) for value in retrieval.get("candidate_pool_ids") or []][: args.candidate_k]
+        reranker_input_ids = candidate_ids[: args.reranker_candidate_k]
+        ranked_ids = [str(value) for value in retrieval.get("retrieved_chunk_ids") or []][: args.top_k]
         context_chunks = [retriever.chunks_by_id[value] for value in ranked_ids if value in retriever.chunks_by_id]
         pool_chunks = [retriever.chunks_by_id[value] for value in candidate_ids if value in retriever.chunks_by_id]
         gate = evaluate_legal_candidate_gate(
@@ -153,6 +160,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "reranked_10_hit": bool(location_hits(expected, ranked_ids)),
             "selector_hit": bool(location_hits(expected, selected_ids)),
             "citation_hit": None if cited_ids is None else bool(location_hits(expected, cited_ids)),
+            "candidate_50_all_hit": all_locations_hit(expected, candidate_ids),
+            "reranker_input_20_all_hit": all_locations_hit(expected, reranker_input_ids),
+            "reranked_10_all_hit": all_locations_hit(expected, ranked_ids),
+            "selector_all_hit": all_locations_hit(expected, selected_ids),
+            "citation_all_hit": None if cited_ids is None else all_locations_hit(expected, cited_ids),
             "candidate_ids": candidate_ids,
             "reranker_input_ids": reranker_input_ids,
             "ranked_ids": ranked_ids,
@@ -175,6 +187,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "fixture": str(args.fixture),
         "chunks": str(args.chunks),
         "answer_report": str(args.answer_report) if args.answer_report else None,
+        "retrieval_depths": {
+            "candidate_k": args.candidate_k,
+            "reranker_candidate_k": args.reranker_candidate_k,
+            "top_k": args.top_k,
+        },
         "case_count": len(rows),
         "referenced_case_count": len(referenced),
         "stage_rates": {
@@ -183,6 +200,13 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "reranked_10_recall": rate("reranked_10_hit"),
             "selector_recall": rate("selector_hit"),
             "citation_recall": None if args.answer_report is None else rate("citation_hit"),
+        },
+        "stage_all_rates": {
+            "candidate_50_all_recall": rate("candidate_50_all_hit"),
+            "reranker_input_20_all_recall": rate("reranker_input_20_all_hit"),
+            "reranked_10_all_recall": rate("reranked_10_all_hit"),
+            "selector_all_recall": rate("selector_all_hit"),
+            "citation_all_recall": None if args.answer_report is None else rate("citation_all_hit"),
         },
         "failure_counts": dict(sorted(counts.items())),
         "rows": rows,
@@ -203,13 +227,16 @@ def main() -> int:
     parser.add_argument("--variant", default="bm25_safe_router")
     parser.add_argument("--reranker-model", type=Path, default=Path("models/legal-reranker-int8/model-int8.onnx"))
     parser.add_argument("--reranker-threads", type=int, default=2)
+    parser.add_argument("--candidate-k", type=int, default=50)
+    parser.add_argument("--reranker-candidate-k", type=int, default=20)
+    parser.add_argument("--top-k", type=int, default=10)
     parser.add_argument("--no-reranker", action="store_true")
     parser.add_argument("--hybrid-e5", action="store_true")
     parser.add_argument("--e5-embeddings", type=Path, default=Path("data/laws/workspace_v2/vectors/e5_base/e5_base_781356946feee0f2.npz"))
     parser.add_argument("--e5-metadata", type=Path, default=Path("data/laws/workspace_v2/vectors/e5_base/e5_base_781356946feee0f2.json"))
     args = parser.parse_args()
     report = run(args)
-    print(json.dumps({key: report[key] for key in ("case_count", "referenced_case_count", "stage_rates", "failure_counts")}, ensure_ascii=False, indent=2))
+    print(json.dumps({key: report[key] for key in ("case_count", "referenced_case_count", "stage_rates", "stage_all_rates", "failure_counts")}, ensure_ascii=False, indent=2))
     return 0
 
 

@@ -1,4 +1,4 @@
-from scripts.analyze_gold_retrieval_funnel import canonical_location, classify_failure, location_hits
+from scripts.analyze_gold_retrieval_funnel import all_locations_hit, canonical_location, classify_failure, location_hits
 
 
 def test_canonical_location_ignores_split_suffix_and_build_chunk_number():
@@ -11,6 +11,15 @@ def test_location_hits_accepts_equivalent_build_chunk_ids():
         ["TT-79-2024-BCA::dieu_6::khoan_4::0046"],
         ["TT-79-2024-BCA::dieu_6::khoan_4::9012"],
     ) == {"TT-79-2024-BCA::dieu_6::khoan_4"}
+
+
+def test_all_locations_hit_requires_every_distinct_expected_location():
+    expected = ["LAW-X::dieu_1::khoan_1::0001", "LAW-X::dieu_1::khoan_2::0002"]
+    assert not all_locations_hit(expected, ["LAW-X::dieu_1::khoan_1::9001"])
+    assert all_locations_hit(
+        expected,
+        ["LAW-X::dieu_1::khoan_1::9001", "LAW-X::dieu_1::khoan_2::9002"],
+    )
 
 
 def test_classify_failure_reports_first_failed_stage():

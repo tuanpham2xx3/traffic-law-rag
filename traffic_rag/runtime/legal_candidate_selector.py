@@ -825,7 +825,13 @@ def _exhaustive_sibling_bundle(
         for term in (
             "liet ke",
             "tat ca",
+            "bao gom tat ca",
             "bao gom nhung",
+            "cac noi dung",
+            "nhung quyen han gi",
+            "cac quyen han gi",
+            "nhung trach nhiem gi",
+            "cac trach nhiem gi",
             "nhung thanh phan nao",
             "cac cau thanh nao",
             "cac truong hop nao",
@@ -975,7 +981,13 @@ def _exhaustive_sibling_bundle(
         for term in (
             "liet ke",
             "tat ca",
+            "bao gom tat ca",
             "bao gom nhung",
+            "cac noi dung",
+            "nhung quyen han gi",
+            "cac quyen han gi",
+            "nhung trach nhiem gi",
+            "cac trach nhiem gi",
             "nhung thanh phan nao",
             "cac truong hop nao",
             "cac cau thanh nao",
@@ -984,8 +996,34 @@ def _exhaustive_sibling_bundle(
         )
     )
     point_match = re.match(r"^(.+::khoan_[^:]+)::diem_[^:]+::", anchor_id, re.IGNORECASE)
-    if not wants_siblings or point_match is None:
+    if not wants_siblings:
         return (anchor,)
+
+    # Broad enumeration questions can span an article heading, its clauses,
+    # and their points. When the best anchor is not itself a point, keep the
+    # bounded article family already present in the candidate pool rather
+    # than collapsing the answer to one lexically strongest chunk.
+    article_wide = "cac noi dung" in folded
+    if point_match is None or article_wide:
+        article_match = re.match(r"^(.+::dieu_[^:]+)(?:::|$)", anchor_id, re.IGNORECASE)
+        if article_match is None:
+            return (anchor,)
+        article_prefix = article_match.group(1).casefold()
+        article_chunks = [
+            chunk
+            for chunk in eligible
+            if (
+                str(chunk.get("chunk_id") or "").casefold() == article_prefix
+                or str(chunk.get("chunk_id") or "").casefold().startswith(article_prefix + "::")
+            )
+        ]
+        article_chunks.sort(
+            key=lambda chunk: (
+                rank_by_id.get(str(chunk.get("chunk_id") or ""), 10_000),
+                str(chunk.get("chunk_id") or ""),
+            )
+        )
+        return tuple(article_chunks[:MAX_EXHAUSTIVE_BUNDLE_CHUNKS]) or (anchor,)
 
     parent = point_match.group(1).casefold()
     siblings = [
