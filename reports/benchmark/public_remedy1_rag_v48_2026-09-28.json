@@ -1,0 +1,54 @@
+{
+  "base_url": "https://apipl.tuanpq.com",
+  "fixture": "data\\laws\\workspace_v2\\eval\\gold_scale_150\\answer_dev_138\\inputs_scope_corrected\\eval_cases_normalized.json",
+  "case_count": 1,
+  "completed_count": 1,
+  "incomplete": false,
+  "response_success": 1,
+  "outcome_pass": 1,
+  "citation_any_hit": 1,
+  "citation_all_hit": 1,
+  "covered_required_fact_count": 1,
+  "required_fact_count": 3,
+  "required_fact_coverage": 0.3333333333333333,
+  "answer_case_count": 1,
+  "strict_refusal_case_count": 0,
+  "rate_limit_retries": 0,
+  "avg_latency_ms": 8859.072299994295,
+  "p50_latency_ms": 8859.072299994295,
+  "p95_latency_ms": 8859.072299994295,
+  "rows": [
+    {
+      "case_id": "synthetic_d56db3bd5bb0",
+      "query_group": "penalty_vehicle_specific",
+      "query": "Tổ chức là chủ xe ô tô đầu kéo có hành vi đưa xe không lắp thiết bị ghi nhận hình ảnh người lái xe tham gia giao thông thì bị phạt tiền ở mức nào và phải thực hiện biện pháp khắc phục hậu quả gì?",
+      "expected_refusal": false,
+      "expected_citations": [
+        "ND-238-2026::dieu_11::khoan_1::diem_b::0039",
+        "ND-238-2026::dieu_11::khoan_4::0042"
+      ],
+      "request_id": "7a7ab9f5-d3c8-4f7d-9b2c-e82da54c96ae",
+      "conversation_id": "26541313-fbc4-4368-b711-4ba307d2d263",
+      "status": "completed",
+      "latency_ms": 8859.072299994295,
+      "answer": "Tổ chức là chủ xe ô tô đầu kéo có hành vi đưa xe không lắp thiết bị ghi nhận hình ảnh người lái xe tham gia giao thông sẽ bị xử lý như sau:\n\n- Mức phạt tiền: Bị phạt tiền từ 10.000.000 đồng đến 12.000.000 đồng.\n- Biện pháp khắc phục hậu quả: Buộc lắp đặt dụng cụ, thiết bị chuyên dùng để cứu hộ, hỗ trợ cứu hộ, thiết bị giám sát hành trình, thiết bị ghi nhận hình ảnh người lái xe trên xe theo đúng quy định.",
+      "citations": [
+        "ND-238-2026::dieu_11::khoan_1::diem_b::0039",
+        "ND-238-2026::dieu_11::khoan_4::0042",
+        "ND-238-2026::dieu_11::khoan_5::0043"
+      ],
+      "source_verdict": "passed",
+      "route": null,
+      "error": null,
+      "throttle_retries": 0,
+      "evaluation_mode": "answer",
+      "response_success": true,
+      "outcome_pass": true,
+      "citation_any_hit": true,
+      "citation_all_hit": true,
+      "required_fact_coverage": 0.3333333333333333,
+      "covered_required_fact_count": 1,
+      "required_fact_count": 3
+    }
+  ]
+}

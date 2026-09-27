@@ -35,4 +35,6 @@ Selector tăng sáu ca gồm bốn ca natural-enumeration của v46 và hai ca s
 - Artifact chính: `gold150_structural_candidate_v47_final_2026-09-28.json`.
 - Public v47 structural: hai ca mới đạt citation-all; ca hỏi biện pháp khắc phục vẫn thiếu chunk remedy.
 - Selector v6 đã bổ sung remedy cùng Điều khi người dùng hỏi rõ “biện pháp khắc phục hậu quả”; 84 test liên quan pass và 3 ca remedy không regression.
-- Cần deploy selector v6 và kiểm tra lại ca remedy qua API.
+- Release VPS hiện hành: `rag-v48-remedy-c3c24bc`.
+- Public remedy trên v48: outcome 1/1, citation-all 1/1, không rate-limit retry.
+- Câu trả lời v48 đủ cả ba facts về mức phạt, chủ thể và biện pháp buộc lắp thiết bị. Lexical scorer chỉ ghi 1/3 vì không nhận ra hai cách diễn đạt tương đương; đây là false-negative của metric.
