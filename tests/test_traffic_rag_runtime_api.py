@@ -395,6 +395,34 @@ def test_ordinary_legal_question_uses_claim_selector_before_generation(tmp_path)
     assert len(provider.calls) == 2
 
 
+def test_ordinary_question_keeps_precise_admission_when_selector_coverage_is_partial(tmp_path, monkeypatch):
+    from traffic_rag.runtime.legal_candidate_selector import ClaimAwareSelectionResult
+
+    retriever = OrdinaryLegalQuestionRetriever()
+    monkeypatch.setattr(
+        "traffic_rag.runtime.select_claim_aware_evidence",
+        lambda *args, **kwargs: ClaimAwareSelectionResult(
+            False,
+            "claim_coverage_missing",
+            admitted_chunk_ids=(retriever.CORRECT_ID,),
+            uncovered_claim_ids=("claim_2",),
+        ),
+    )
+    provider = MockGeminiProvider(responses=[
+        {"answer": "Sai điều khoản.", "citations": [retriever.DISTRACTOR_ID]},
+        {"answer": "Nội dung được chứng cứ hỗ trợ.", "citations": [retriever.CORRECT_ID]},
+    ])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({
+        "request_id": "ordinary-partial-selector",
+        "query": "Quy định áp dụng như thế nào?",
+    })
+
+    assert result["status"] == "completed"
+    assert result["citations"] == [retriever.CORRECT_ID]
+
+
 def test_rf15_runtime_blocks_vague_speeding_before_retriever_and_provider(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     retriever = StubRetriever()

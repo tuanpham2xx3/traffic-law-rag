@@ -11,6 +11,7 @@ from traffic_rag.runtime.retriever import (
     RETRIEVER_BM25_SAFE_ROUTER,
     RETRIEVER_BM25_TEXT_NORMALIZED,
     RETRIEVER_BM25_LOCATION_LOCKED_STRUCTURAL,
+    RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE,
     RETRIEVER_ROUTED_INTENT_RERANK,
     ROLLBACK_RETRIEVER_VARIANT,
     RuntimeRetriever,
@@ -202,6 +203,23 @@ def test_railway_accident_resolution_query_recovers_amending_provision_top10():
     )
 
     assert "TT-13-2025-BCA-P1::dieu_5::khoan_10::0040" in result["retrieved_chunk_ids"]
+
+
+def test_langgraph_candidate_pool_keeps_strong_full_corpus_match_when_topic_is_wrong():
+    chunks = PROJECT_ROOT / "data/laws/runtime/corpus/releases/corpus-v2-20260926-validity-v10/corpus_v1_chunks.jsonl"
+    retriever = RuntimeRetriever(RuntimeRetrieverConfig(
+        variant=RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE,
+        chunks_path=chunks,
+        top_k=10,
+        candidate_k=50,
+        reranker_enabled=False,
+    ))
+
+    result = retriever.retrieve(
+        "Căn cứ hồ sơ hoạt động điều tra, xác minh, cán bộ Cảnh sát giao thông báo cáo lãnh đạo có thẩm quyền để giải quyết vụ tai nạn giao thông đường sắt theo thủ tục hành chính thông qua những bước nào? Xử lý ra sao nếu một bên liên quan vắng mặt?"
+    )
+
+    assert "TT-13-2025-BCA-P1::dieu_5::khoan_10::0040" in result["candidate_pool_ids"]
 
 
 def test_definition_anchor_finds_quoted_terms_inside_named_document():

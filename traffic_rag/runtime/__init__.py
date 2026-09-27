@@ -1195,7 +1195,13 @@ class ProductionRuntime:
                 },
             }
             if rf15_legal_candidate is None:
-                if legal_candidate_selection.passed:
+                # A partial selector result can still identify the only
+                # precise official provision for an ordinary question.  Keep
+                # that bounded admission and let generation answer only what
+                # it supports; falling back to the noisy top-k lets the model
+                # cite a sibling offence merely because another claim was not
+                # fully covered.
+                if legal_candidate_selection.admitted_chunk_ids:
                     selected_ids = legal_candidate_selection.admitted_chunk_ids
                     admitted = set(selected_ids)
                     allowed_citations = tuple(item for item in selected_ids if item in admitted)
