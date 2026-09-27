@@ -24,7 +24,7 @@ from traffic_rag.runtime.source_verification import normalize_text
 from traffic_corpus.chunking.bm25 import parse_legal_location
 
 
-SELECTOR_VERSION = "rf15-claim-aware-selector-v5-natural-enumeration"
+SELECTOR_VERSION = "rf15-claim-aware-selector-v6-penalty-remedy"
 MAX_SELECTED_CHUNKS = 3
 MAX_REVIEWED_BUNDLE_CHUNKS = 6
 MAX_EXHAUSTIVE_BUNDLE_CHUNKS = 16
@@ -1350,7 +1350,22 @@ def _penalty_evidence_bundle(
     supplements.sort(key=lambda chunk: rerank_by_id.get(str(chunk.get("chunk_id") or ""), 10_000))
     if supplements and supplements[0] not in bundle:
         bundle.append(supplements[0])
-    return tuple(bundle[:2])
+
+    if "khac phuc hau qua" in folded:
+        remedies = [
+            chunk for chunk in pool
+            if str(chunk.get("chunk_id") or "").casefold().startswith(family + "::")
+            and "buoc" in normalize_text(_body_text(chunk))
+            and any(
+                phrase in normalize_text(_body_text(chunk))
+                for phrase in ("khac phuc hau qua", "lap dat", "thao do", "khoi phuc")
+            )
+            and _has_precise_official_location(chunk)
+        ]
+        remedies.sort(key=lambda chunk: rerank_by_id.get(str(chunk.get("chunk_id") or ""), 10_000))
+        if remedies and remedies[0] not in bundle:
+            bundle.append(remedies[0])
+    return tuple(bundle[:3])
 
 
 def select_claim_aware_evidence(

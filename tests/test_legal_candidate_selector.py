@@ -324,6 +324,33 @@ def test_penalty_bundle_prefers_owner_over_driver() -> None:
     assert result.admitted_chunk_ids == (chunks[1]["chunk_id"],)
 
 
+def test_penalty_bundle_keeps_requested_remedy_from_same_article() -> None:
+    chunks = [
+        _chunk(
+            "ND-238-2026::dieu_11::khoan_1::diem_b::0039",
+            "Phat tu 10.000.000 dong den 12.000.000 dong doi voi to chuc la chu xe o to dau ke khong lap thiet bi ghi nhan hinh anh nguoi lai xe.",
+            article="Dieu 11",
+            clause="1",
+            rank=1,
+        ),
+        _chunk(
+            "ND-238-2026::dieu_11::khoan_4::0042",
+            "Bien phap khac phuc hau qua: buoc lap dat thiet bi ghi nhan hinh anh nguoi lai xe tren xe theo dung quy dinh.",
+            article="Dieu 11",
+            clause="4",
+            rank=12,
+        ),
+    ]
+    result = select_claim_aware_evidence(
+        "To chuc la chu xe o to dau ke bi phat bao nhieu va phai thuc hien bien phap khac phuc hau qua gi?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.reason_code == "penalty_constraints_satisfied"
+    assert result.admitted_chunk_ids == (chunks[0]["chunk_id"], chunks[1]["chunk_id"])
+
+
 def test_penalty_bundle_keeps_named_article_heading_for_exception_scope() -> None:
     chunks = [
         _chunk("ND-168-2024::dieu_9::0271", "Điều 9. Xử phạt người điều khiển xe đạp.", article="Điều 9", rank=2),

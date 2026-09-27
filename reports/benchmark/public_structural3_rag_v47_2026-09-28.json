@@ -1,0 +1,118 @@
+{
+  "base_url": "https://apipl.tuanpq.com",
+  "fixture": "data\\laws\\workspace_v2\\eval\\gold_scale_150\\answer_dev_138\\inputs_scope_corrected\\eval_cases_normalized.json",
+  "case_count": 3,
+  "completed_count": 3,
+  "incomplete": false,
+  "response_success": 3,
+  "outcome_pass": 3,
+  "citation_any_hit": 3,
+  "citation_all_hit": 2,
+  "covered_required_fact_count": 5,
+  "required_fact_count": 9,
+  "required_fact_coverage": 0.5555555555555556,
+  "answer_case_count": 3,
+  "strict_refusal_case_count": 0,
+  "rate_limit_retries": 0,
+  "avg_latency_ms": 7089.379733336197,
+  "p50_latency_ms": 6369.111000007251,
+  "p95_latency_ms": 8879.941199993482,
+  "rows": [
+    {
+      "case_id": "synthetic_3126c6372de7",
+      "query_group": "penalty_vehicle_specific",
+      "query": "Mức phạt tiền và điểm trừ giấy phép lái xe đối với người điều khiển xe ô tô cứu hộ giao thông đường bộ có hành vi kéo theo xe được cứu hộ vượt quá khối lượng cho phép kéo theo ghi trong chứng nhận kiểm định là bao nhiêu?",
+      "expected_refusal": false,
+      "expected_citations": [
+        "ND-238-2026::dieu_10::khoan_1::diem_a::0034",
+        "ND-238-2026::dieu_10::khoan_2::0036"
+      ],
+      "request_id": "44abf0e2-8013-439d-b4ab-22af7167da63",
+      "conversation_id": "71fdcecc-a247-4374-828c-51766592cfbd",
+      "status": "completed",
+      "latency_ms": 8879.941199993482,
+      "answer": "Người điều khiển xe ô tô cứu hộ giao thông đường bộ thực hiện hành vi kéo theo xe được cứu hộ vượt quá khối lượng cho phép kéo theo của xe cứu hộ ghi trong chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe bị phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng. Ngoài ra, người điều khiển phương tiện thực hiện hành vi này còn bị trừ 02 điểm giấy phép lái xe.",
+      "citations": [
+        "ND-238-2026::dieu_10::khoan_1::diem_a::0034",
+        "ND-238-2026::dieu_10::khoan_2::0036"
+      ],
+      "source_verdict": "passed",
+      "route": null,
+      "error": null,
+      "throttle_retries": 0,
+      "evaluation_mode": "answer",
+      "response_success": true,
+      "outcome_pass": true,
+      "citation_any_hit": true,
+      "citation_all_hit": true,
+      "required_fact_coverage": 0.6666666666666666,
+      "covered_required_fact_count": 2,
+      "required_fact_count": 3
+    },
+    {
+      "case_id": "synthetic_d56db3bd5bb0",
+      "query_group": "penalty_vehicle_specific",
+      "query": "Tổ chức là chủ xe ô tô đầu kéo có hành vi đưa xe không lắp thiết bị ghi nhận hình ảnh người lái xe tham gia giao thông thì bị phạt tiền ở mức nào và phải thực hiện biện pháp khắc phục hậu quả gì?",
+      "expected_refusal": false,
+      "expected_citations": [
+        "ND-238-2026::dieu_11::khoan_1::diem_b::0039",
+        "ND-238-2026::dieu_11::khoan_4::0042"
+      ],
+      "request_id": "71dc543d-c90d-48ba-8150-3116c89d0ce5",
+      "conversation_id": "80465ada-e7ce-49a5-872c-2cb51a47bcdd",
+      "status": "completed",
+      "latency_ms": 6369.111000007251,
+      "answer": "Căn cứ theo quy định được cung cấp:\n\n1. Mức phạt tiền: Tổ chức là chủ xe ô tô đầu kéo có hành vi đưa xe không lắp thiết bị ghi nhận hình ảnh người lái xe tham gia giao thông bị phạt tiền từ 10.000.000 đồng đến 12.000.000 đồng.\n\n2. Biện pháp khắc phục hậu quả: Trong phạm vi tài liệu căn cứ được cung cấp, không có quy định về việc áp dụng biện pháp khắc phục hậu quả đối với hành vi vi phạm này.",
+      "citations": [
+        "ND-238-2026::dieu_11::khoan_1::diem_b::0039",
+        "ND-238-2026::dieu_11::khoan_5::0043"
+      ],
+      "source_verdict": "passed",
+      "route": null,
+      "error": null,
+      "throttle_retries": 0,
+      "evaluation_mode": "answer",
+      "response_success": true,
+      "outcome_pass": true,
+      "citation_any_hit": true,
+      "citation_all_hit": false,
+      "required_fact_coverage": 0.3333333333333333,
+      "covered_required_fact_count": 1,
+      "required_fact_count": 3
+    },
+    {
+      "case_id": "synthetic_ab9c9a704f71",
+      "query_group": "amendment_effective",
+      "query": "Khoản 1 Điều 10 Nghị định 238/2026/NĐ-CP đã bổ sung khoản 3a quy định mức phạt tiền và những hành vi vi phạm nào đối với người điều khiển xe ô tô cứu hộ giao thông đường bộ?",
+      "expected_refusal": false,
+      "expected_citations": [
+        "ND-238-2026::dieu_10::0033",
+        "ND-238-2026::dieu_10::khoan_1::diem_a::0034",
+        "ND-238-2026::dieu_10::khoan_1::diem_b::0035"
+      ],
+      "request_id": "1356ff12-9027-4d92-a3f5-7fcbd80fa375",
+      "conversation_id": "ad309670-3fbe-4b62-9b7c-7e7b7868fb8a",
+      "status": "completed",
+      "latency_ms": 6019.087000007858,
+      "answer": "Theo Khoản 1 Điều 10 Nghị định 238/2026/NĐ-CP (bổ sung khoản 3a), mức phạt tiền và các hành vi vi phạm được quy định như sau:\n\n- Mức phạt tiền: Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng.\n- Các hành vi vi phạm áp dụng bao gồm:\n  + Điều khiển xe ô tô cứu hộ giao thông đường bộ chở xe được cứu hộ mà vượt quá khối lượng cho phép chuyên chở của xe cứu hộ; kéo theo xe được cứu hộ mà vượt quá khối lượng cho phép kéo theo của xe cứu hộ được ghi trong chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe.\n  + Điều khiển xe ô tô cứu hộ giao thông đường bộ kéo theo xe không đúng đối tượng được cứu hộ theo quy định tại khoản 1 Điều 54 Luật Trật tự, an toàn giao thông đường bộ.",
+      "citations": [
+        "ND-238-2026::dieu_10::khoan_1::diem_a::0034",
+        "ND-238-2026::dieu_10::khoan_1::diem_b::0035",
+        "ND-238-2026::dieu_10::khoan_2::0036",
+        "ND-238-2026::dieu_10::0033"
+      ],
+      "source_verdict": "passed",
+      "route": null,
+      "error": null,
+      "throttle_retries": 0,
+      "evaluation_mode": "answer",
+      "response_success": true,
+      "outcome_pass": true,
+      "citation_any_hit": true,
+      "citation_all_hit": true,
+      "required_fact_coverage": 0.6666666666666666,
+      "covered_required_fact_count": 2,
+      "required_fact_count": 3
+    }
+  ]
+}
