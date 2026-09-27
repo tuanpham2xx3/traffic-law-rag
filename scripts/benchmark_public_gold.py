@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 import time
+import unicodedata
 import uuid
 from pathlib import Path
 from typing import Any
@@ -34,20 +36,40 @@ def score_result(case: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]
     expected = [str(item) for item in case.get("expected_citations") or []]
     actual_locations = {_location(item) for item in citations}
     expected_locations = {_location(item) for item in expected}
+    response_success = status == "completed" and bool(result.get("answer")) and bool(citations)
+    facts = [str(item) for item in case.get("expected_required_facts") or []]
+    covered_facts = [fact for fact in facts if _fact_covered(str(result.get("answer") or ""), fact)]
     if mode == "strict_refusal":
         outcome_pass = status in {"refused", "clarification_pending"} and not citations
         citation_any_hit = True
         citation_all_hit = True
     else:
-        outcome_pass = status == "completed" and bool(result.get("answer")) and bool(citations)
         citation_any_hit = bool(actual_locations & expected_locations)
         citation_all_hit = bool(expected_locations) and expected_locations <= actual_locations
+        outcome_pass = response_success and (citation_any_hit if expected_locations else True)
     return {
         "evaluation_mode": mode,
+        "response_success": response_success,
         "outcome_pass": outcome_pass,
         "citation_any_hit": citation_any_hit,
         "citation_all_hit": citation_all_hit,
+        "required_fact_coverage": len(covered_facts) / len(facts) if facts else 1.0,
+        "covered_required_fact_count": len(covered_facts),
+        "required_fact_count": len(facts),
     }
+
+
+def _fact_tokens(value: str) -> set[str]:
+    decomposed = unicodedata.normalize("NFD", str(value).lower())
+    folded = "".join(char for char in decomposed if unicodedata.category(char) != "Mn").replace("đ", "d")
+    return {token for token in re.findall(r"[a-z0-9]+", folded) if len(token) >= 2 or token.isdigit()}
+
+
+def _fact_covered(answer: str, fact: str) -> bool:
+    fact_tokens = _fact_tokens(fact)
+    if not fact_tokens:
+        return True
+    return len(fact_tokens & _fact_tokens(answer)) / len(fact_tokens) >= 0.90
 
 
 def _location(chunk_id: str) -> str:
@@ -67,6 +89,21 @@ def _percentile(values: list[float], q: float) -> float:
     ordered = sorted(values)
     index = min(len(ordered) - 1, max(0, round((len(ordered) - 1) * q)))
     return ordered[index]
+
+
+def summarize_scores(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    answer_rows = [row for row in rows if row.get("evaluation_mode") != "strict_refusal"]
+    covered = sum(int(row.get("covered_required_fact_count") or 0) for row in answer_rows)
+    required = sum(int(row.get("required_fact_count") or 0) for row in answer_rows)
+    return {
+        "response_success": sum(bool(row.get("response_success")) for row in answer_rows),
+        "outcome_pass": sum(bool(row.get("outcome_pass")) for row in rows),
+        "citation_any_hit": sum(bool(row.get("citation_any_hit")) for row in answer_rows),
+        "citation_all_hit": sum(bool(row.get("citation_all_hit")) for row in answer_rows),
+        "covered_required_fact_count": covered,
+        "required_fact_count": required,
+        "required_fact_coverage": covered / required if required else 1.0,
+    }
 
 
 def main() -> int:
@@ -102,15 +139,14 @@ def main() -> int:
 
     def checkpoint(incomplete: bool) -> None:
         latencies = [float(row["latency_ms"]) for row in rows if row.get("latency_ms") is not None]
+        score_summary = summarize_scores(rows)
         payload = {
             "base_url": args.base_url,
             "fixture": str(args.fixture),
             "case_count": len(cases),
             "completed_count": len(rows),
             "incomplete": incomplete,
-            "outcome_pass": sum(bool(row.get("outcome_pass")) for row in rows),
-            "citation_any_hit": sum(bool(row.get("citation_any_hit")) for row in rows if row.get("evaluation_mode") != "strict_refusal"),
-            "citation_all_hit": sum(bool(row.get("citation_all_hit")) for row in rows if row.get("evaluation_mode") != "strict_refusal"),
+            **score_summary,
             "answer_case_count": sum(row.get("evaluation_mode") != "strict_refusal" for row in rows),
             "strict_refusal_case_count": sum(row.get("evaluation_mode") == "strict_refusal" for row in rows),
             "rate_limit_retries": sum(int(row.get("throttle_retries") or 0) for row in rows),

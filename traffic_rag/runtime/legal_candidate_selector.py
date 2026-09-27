@@ -954,6 +954,42 @@ def _amendment_evidence_bundle(
         if removals:
             return tuple(removals[:MAX_EXHAUSTIVE_BUNDLE_CHUNKS])
 
+    # In an amendment question, a cited ``khoan X Dieu Y`` normally names
+    # the provision being replaced, not the physical article of the amending
+    # instrument.  Prefer replacement chunks whose operative text repeats
+    # that old location before considering a location lock on the new file.
+    referenced_locations: set[tuple[str, str]] = set()
+    for clause_group, article in re.findall(
+        r"((?:khoan\s+\d+\s*(?:(?:,|va)\s*)?)+)dieu\s+(\d+)",
+        folded,
+    ):
+        referenced_locations.update(
+            (clause, article)
+            for clause in re.findall(r"khoan\s+(\d+)", clause_group)
+        )
+    if referenced_locations:
+        replacements = []
+        for chunk in pool:
+            if str(chunk.get("doc_id") or "").removesuffix("-P1").removesuffix("-P2") != amending_doc:
+                continue
+            body = normalize_text(_body_text(chunk))
+            if not any(
+                f"khoan {clause}" in body and f"dieu {article}" in body
+                for clause, article in referenced_locations
+            ):
+                continue
+            if any(term in body for term in ("sua doi", "bo sung", "bai bo", "thay the")):
+                replacements.append(chunk)
+        order = {chunk_id: index for index, chunk_id in enumerate(reranked_ids)}
+        replacements.sort(
+            key=lambda chunk: (
+                order.get(str(chunk.get("chunk_id") or ""), 10_000),
+                str(chunk.get("chunk_id") or ""),
+            )
+        )
+        if replacements:
+            return tuple(replacements[:MAX_EXHAUSTIVE_BUNDLE_CHUNKS])
+
     parsed = parse_legal_location(query)
     location = parsed.get("parsed_location") or {}
     parsed_doc = str(location.get("doc_id") or "").removesuffix("-P1").removesuffix("-P2")

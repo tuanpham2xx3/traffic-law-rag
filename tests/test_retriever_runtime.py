@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -17,6 +18,9 @@ from traffic_rag.runtime.retriever import (
     config_from_env,
     infer_vehicle_type,
 )
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_config_defaults_to_safe_router_when_flag_absent():
@@ -181,6 +185,23 @@ def test_two_passenger_wording_gets_motorcycle_statutory_expansion():
     expanded = expand_query("Xe chở theo 02 người phía sau bị phạt thế nào?")
     assert "xe mo to xe gan may" in expanded
     assert "tru truong hop" in expanded
+
+
+def test_railway_accident_resolution_query_recovers_amending_provision_top10():
+    chunks = PROJECT_ROOT / "data/laws/runtime/corpus/releases/corpus-v2-20260926-validity-v10/corpus_v1_chunks.jsonl"
+    retriever = RuntimeRetriever(RuntimeRetrieverConfig(
+        variant=RETRIEVER_BM25_SAFE_ROUTER,
+        chunks_path=chunks,
+        top_k=10,
+        candidate_k=50,
+        reranker_enabled=False,
+    ))
+
+    result = retriever.retrieve(
+        "Căn cứ hồ sơ hoạt động điều tra, xác minh, cán bộ Cảnh sát giao thông báo cáo lãnh đạo có thẩm quyền để giải quyết vụ tai nạn giao thông đường sắt theo thủ tục hành chính thông qua những bước nào? Xử lý ra sao nếu một bên liên quan vắng mặt?"
+    )
+
+    assert "TT-13-2025-BCA-P1::dieu_5::khoan_10::0040" in result["retrieved_chunk_ids"]
 
 
 def test_definition_anchor_finds_quoted_terms_inside_named_document():

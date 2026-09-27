@@ -1850,6 +1850,23 @@ class RuntimeRetriever:
                     "fallback": "bm25_base_unfiltered",
                 },
             }
+            # Topic inference is intentionally heuristic.  Treat it as a soft
+            # preference: retain the routed result first, but allow a strong
+            # full-corpus lexical match into the served top-k.  Otherwise a
+            # false topic such as ``procedures`` can hide the exact amended
+            # provision even when base BM25 ranks it first.
+            rows = _merge_candidate_pool_rows(
+                rows,
+                fallback_rows,
+                limit=self.config.top_k,
+            )
+            filters = {
+                **filters,
+                "soft_filter_fallback": {
+                    "applied": True,
+                    "strategy": "interleave_routed_bm25_base",
+                },
+            }
         definition_rows = _definition_anchor_rows(query, self.chunks, limit=min(12, candidate_pool_k))
         if definition_rows:
             candidate_pool_rows = _merge_candidate_pool_rows(

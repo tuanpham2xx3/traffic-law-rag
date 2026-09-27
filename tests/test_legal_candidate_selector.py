@@ -138,6 +138,45 @@ def test_amendment_bundle_collects_all_phrase_removal_provisions() -> None:
     assert [chunk["chunk_id"] for chunk in result] == [chunks[1]["chunk_id"], chunks[2]["chunk_id"]]
 
 
+def test_amendment_bundle_matches_referenced_old_location_inside_replacement_text() -> None:
+    from traffic_rag.runtime.legal_candidate_selector import _amendment_evidence_bundle
+
+    chunks = [
+        {
+            "chunk_id": "TT-51-2025-BCA::dieu_1::khoan_1::diem_a::0003",
+            "doc_id": "TT-51-2025-BCA",
+            "text": "Sua doi, bo sung khoan 8 Dieu 3 ve nguoi trung dau gia bien so xe.",
+            "content_hash": "sha256:a",
+            "article_path": {"article": "Dieu 1", "clause": "1", "point": "a"},
+        },
+        {
+            "chunk_id": "TT-51-2025-BCA::dieu_1::khoan_1::diem_b::0004",
+            "doc_id": "TT-51-2025-BCA",
+            "text": "Sua doi, bo sung khoan 9 Dieu 3 ve to chuc, ca nhan trong nuoc.",
+            "content_hash": "sha256:b",
+            "article_path": {"article": "Dieu 1", "clause": "1", "point": "b"},
+        },
+        {
+            "chunk_id": "TT-51-2025-BCA::dieu_3::0016",
+            "doc_id": "TT-51-2025-BCA",
+            "text": "Dieu 3. Dieu khoan thi hanh.",
+            "content_hash": "sha256:c",
+            "article_path": {"article": "Dieu 3"},
+        },
+    ]
+
+    result = _amendment_evidence_bundle(
+        "Thong tu 51/2025/TT-BCA sua doi khoan 8 va khoan 9 Dieu 3 nhu the nao?",
+        chunks,
+        tuple(chunk["chunk_id"] for chunk in chunks),
+    )
+
+    assert [chunk["chunk_id"] for chunk in result] == [
+        chunks[0]["chunk_id"],
+        chunks[1]["chunk_id"],
+    ]
+
+
 def test_exhaustive_bundle_uses_exact_licence_class_not_prefix() -> None:
     chunks = [
         _chunk("LAW-TTATGTDB-2024-P2::dieu_57::khoan_1::diem_p::0001", "Giấy phép lái xe hạng DE cấp cho người lái các loại xe hạng D kéo rơ moóc.", article="Điều 57", clause="1", rank=1),

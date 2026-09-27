@@ -1,5 +1,5 @@
 from scripts.analyze_public_gold import classify_row, compare_reports, enrich_report
-from scripts.benchmark_public_gold import evaluation_mode, score_result
+from scripts.benchmark_public_gold import evaluation_mode, score_result, summarize_scores
 
 
 def row(**overrides):
@@ -56,6 +56,81 @@ def test_legacy_refusal_with_reviewed_answer_is_conditional_answer():
     }
     assert evaluation_mode(case) == "conditional_answer"
     assert score_result(case, row())["outcome_pass"] is True
+
+
+def test_answer_with_wrong_legal_location_is_not_a_grounded_outcome_pass():
+    case = {
+        "expected_refusal": False,
+        "expected_citations": ["TT-79-2024-BCA::dieu_20::khoan_2::0149"],
+        "expected_required_facts": ["Cấp biển số định danh mới nếu chưa có"],
+    }
+    result = score_result(
+        case,
+        row(
+            answer="Chủ xe làm thủ tục đổi biển số.",
+            citations=["TT-79-2024-BCA::dieu_6::khoan_4::0046"],
+        ),
+    )
+
+    assert result["response_success"] is True
+    assert result["citation_any_hit"] is False
+    assert result["outcome_pass"] is False
+
+
+def test_grounded_answer_reports_required_fact_coverage():
+    case = {
+        "expected_refusal": False,
+        "expected_citations": ["TT-79-2024-BCA::dieu_20::khoan_2::0149"],
+        "expected_required_facts": [
+            "Cấp biển số định danh mới nếu chưa có",
+            "Cấp lại biển số định danh nếu đã có",
+        ],
+    }
+    result = score_result(
+        case,
+        row(
+            answer="Nếu chưa có biển số định danh thì cấp biển số định danh mới.",
+            citations=["TT-79-2024-BCA::dieu_20::khoan_2::0149"],
+        ),
+    )
+
+    assert result["outcome_pass"] is True
+    assert result["covered_required_fact_count"] == 1
+    assert result["required_fact_count"] == 2
+    assert result["required_fact_coverage"] == 0.5
+
+
+def test_summary_separates_transport_success_from_grounding_and_fact_coverage():
+    summary = summarize_scores([
+        {
+            "evaluation_mode": "answer",
+            "response_success": True,
+            "outcome_pass": True,
+            "citation_any_hit": True,
+            "citation_all_hit": True,
+            "covered_required_fact_count": 2,
+            "required_fact_count": 2,
+        },
+        {
+            "evaluation_mode": "answer",
+            "response_success": True,
+            "outcome_pass": False,
+            "citation_any_hit": False,
+            "citation_all_hit": False,
+            "covered_required_fact_count": 1,
+            "required_fact_count": 2,
+        },
+    ])
+
+    assert summary == {
+        "response_success": 2,
+        "outcome_pass": 1,
+        "citation_any_hit": 1,
+        "citation_all_hit": 1,
+        "covered_required_fact_count": 3,
+        "required_fact_count": 4,
+        "required_fact_coverage": 0.75,
+    }
 
 
 def test_classifies_partial_and_wrong_citations():

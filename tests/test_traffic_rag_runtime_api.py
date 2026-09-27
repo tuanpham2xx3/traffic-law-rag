@@ -291,8 +291,60 @@ class LegalCandidateRetriever(StubRetriever):
                 "rank": 1,
                 "chunk_id": self.CHUNK_ID,
                 "doc_id": "TT-79-2024-BCA",
+                "content_hash": "sha256:white-yellow",
                 "score": 50.0,
             }],
+            "filters": {},
+            "error": None,
+            "fallback": None,
+        }
+
+
+class OrdinaryLegalQuestionRetriever(StubRetriever):
+    CORRECT_ID = "TT-79-2024-BCA::dieu_20::khoan_2::0149"
+    DISTRACTOR_ID = "TT-79-2024-BCA::dieu_6::khoan_4::0046"
+
+    def __init__(self):
+        super().__init__()
+        self._chunks = [
+            {
+                "chunk_id": self.CORRECT_ID,
+                "doc_id": "TT-79-2024-BCA",
+                "content_hash": "sha256:registration-change",
+                "title": "Đổi biển số nền trắng sang nền vàng",
+                "article_path": {"article": "Điều 20", "clause": "2"},
+                "text": "Đổi biển số xe từ nền màu trắng sang nền màu vàng thì cấp biển số định danh mới nếu chưa có hoặc cấp lại biển số định danh nếu đã có.",
+                "validity": {"effective_date": "2025-01-01", "effective_date_verified": True, "status_hint": "in_force"},
+            },
+            {
+                "chunk_id": self.DISTRACTOR_ID,
+                "doc_id": "TT-79-2024-BCA",
+                "title": "Đổi chứng nhận đăng ký xe",
+                "article_path": {"article": "Điều 6", "clause": "4"},
+                "text": "Chủ xe làm thủ tục đổi chứng nhận đăng ký xe khi thay đổi thông tin của chủ xe.",
+                "validity": {"effective_date": "2025-01-01", "effective_date_verified": True, "status_hint": "in_force"},
+            },
+        ]
+        self._chunks_by_id = {row["chunk_id"]: row for row in self._chunks}
+
+    def retrieve(self, query, *, request_id=None):
+        self.retrieve_calls += 1
+        ids = [self.CORRECT_ID, self.DISTRACTOR_ID]
+        return {
+            "request_id": request_id,
+            "retriever_variant": self.config.variant,
+            "config_version": self.config.config_version,
+            "top_k": 2,
+            "candidate_k": 50,
+            "latency_ms": 0.0,
+            "query_sha256": sha256_text(query),
+            "retrieved_chunk_ids": ids,
+            "candidate_pool_ids": ids,
+            "retrieved_doc_ids": ["TT-79-2024-BCA"],
+            "ranked_chunks": [
+                {"rank": index, "chunk_id": chunk_id, "doc_id": "TT-79-2024-BCA", "score": 10.0 - index}
+                for index, chunk_id in enumerate(ids, start=1)
+            ],
             "filters": {},
             "error": None,
             "fallback": None,
@@ -317,6 +369,30 @@ def _runtime(tmp_path, provider, *, retriever=None, corpus_manifest=None):
         gemini=gemini,
         corpus_manifest=corpus_manifest,
     )
+
+
+def test_ordinary_legal_question_uses_claim_selector_before_generation(tmp_path):
+    retriever = OrdinaryLegalQuestionRetriever()
+    provider = MockGeminiProvider(responses=[
+        {
+            "answer": "Chủ xe làm thủ tục đổi chứng nhận đăng ký xe khi thay đổi thông tin.",
+            "citations": [retriever.DISTRACTOR_ID],
+        },
+        {
+            "answer": "Đổi biển số nền trắng sang nền vàng thì cấp mới nếu chưa có hoặc cấp lại biển số định danh nếu đã có.",
+            "citations": [retriever.CORRECT_ID],
+        },
+    ])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({
+        "request_id": "ordinary-claim-selector",
+        "query": "Đổi biển số xe từ nền màu trắng sang nền màu vàng thì cấp biển số định danh như thế nào?",
+    })
+
+    assert result["status"] == "completed"
+    assert result["citations"] == [retriever.CORRECT_ID]
+    assert len(provider.calls) == 2
 
 
 def test_rf15_runtime_blocks_vague_speeding_before_retriever_and_provider(tmp_path, monkeypatch):

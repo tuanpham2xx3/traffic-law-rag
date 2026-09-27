@@ -1106,7 +1106,7 @@ class ProductionRuntime:
                 evidence_chunks = [item for item in evidence_chunks if str(item.get("chunk_id") or "") in target_ids]
         evidence_gate = evaluate_evidence_gate(retrieval, evidence_chunks)
         candidate_pool_chunks: list[dict[str, Any]] = []
-        if rf15_legal_candidate is not None and not rf15_leaf_contract:
+        if not rf15_leaf_contract and not rf15_mi_leaf and not rf15_skip_slot_assist:
             candidate_pool_ids = tuple(str(item) for item in (retrieval.get("candidate_pool_ids") or [])[:50])
             candidate_pool_chunks = self._context_chunks(
                 retrieval,
@@ -1159,7 +1159,7 @@ class ProductionRuntime:
         legal_candidate_gate: LegalCandidateGateResult | None = None
         legal_candidate_claim_plan: EvidenceClaimPlan | None = None
         legal_candidate_selection: ClaimAwareSelectionResult | None = None
-        if rf15_legal_candidate is not None:
+        if not rf15_leaf_contract and not rf15_mi_leaf and not rf15_skip_slot_assist:
             if not candidate_pool_chunks:
                 candidate_pool_ids = tuple(str(item) for item in (retrieval.get("candidate_pool_ids") or [])[:50])
                 candidate_pool_chunks = self._context_chunks(
@@ -1194,7 +1194,17 @@ class ProductionRuntime:
                     "query_sha256": sha256_text(query),
                 },
             }
-            if rf15_flags.legal_candidate_mode == "shadow":
+            if rf15_legal_candidate is None:
+                if legal_candidate_selection.passed:
+                    selected_ids = legal_candidate_selection.admitted_chunk_ids
+                    admitted = set(selected_ids)
+                    allowed_citations = tuple(item for item in selected_ids if item in admitted)
+                    source_chunks = candidate_pool_chunks or evidence_chunks
+                    evidence_chunks = [
+                        item for item in source_chunks
+                        if str(item.get("chunk_id") or "") in admitted
+                    ]
+            elif rf15_flags.legal_candidate_mode == "shadow":
                 return finish(AnswerResult({
                     "ok": True,
                     "request_id": request_id,
@@ -1215,7 +1225,7 @@ class ProductionRuntime:
                         },
                     },
                 }))
-            if legal_candidate_selector_served and not legal_candidate_selection.passed:
+            if rf15_legal_candidate is not None and legal_candidate_selector_served and not legal_candidate_selection.passed:
                 return finish(self._refusal(
                     request_id,
                     "source_verification_failed",
@@ -1229,7 +1239,7 @@ class ProductionRuntime:
                     retrieval=retrieval,
                     evidence_gate=candidate_gate_metadata,
                 ))
-            if not legal_candidate_selector_served and not legal_candidate_gate.passed:
+            if rf15_legal_candidate is not None and not legal_candidate_selector_served and not legal_candidate_gate.passed:
                 return finish(self._refusal(
                     request_id,
                     "source_verification_failed",
@@ -1239,15 +1249,16 @@ class ProductionRuntime:
                     retrieval=retrieval,
                     evidence_gate=candidate_gate_metadata,
                 ))
-            selected_ids = (
-                legal_candidate_selection.admitted_chunk_ids
-                if legal_candidate_selector_served and legal_candidate_selection is not None
-                else legal_candidate_gate.admitted_chunk_ids
-            )
-            admitted = set(selected_ids)
-            allowed_citations = tuple(item for item in selected_ids if item in admitted)
-            source_chunks = candidate_pool_chunks or evidence_chunks
-            evidence_chunks = [item for item in source_chunks if str(item.get("chunk_id") or "") in admitted]
+            if rf15_legal_candidate is not None:
+                selected_ids = (
+                    legal_candidate_selection.admitted_chunk_ids
+                    if legal_candidate_selector_served and legal_candidate_selection is not None
+                    else legal_candidate_gate.admitted_chunk_ids
+                )
+                admitted = set(selected_ids)
+                allowed_citations = tuple(item for item in selected_ids if item in admitted)
+                source_chunks = candidate_pool_chunks or evidence_chunks
+                evidence_chunks = [item for item in source_chunks if str(item.get("chunk_id") or "") in admitted]
 
         def evidence_gate_metadata() -> dict[str, Any]:
             metadata = evidence_gate.as_dict()
