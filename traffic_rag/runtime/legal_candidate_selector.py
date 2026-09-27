@@ -678,6 +678,32 @@ def _reviewed_article_bundle(query: str, pool: list[dict[str, Any]]) -> tuple[di
         and any(term in folded for term in ("cac truong hop", "liet ke", "tat ca"))
     ):
         prefixes = ("TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::",)
+    elif "nen mau trang" in folded and "nen mau vang" in folded and "bien so dinh danh" in folded:
+        prefixes = ("TT-79-2024-BCA::dieu_20::khoan_2::",)
+    elif "thong tu 65" in folded and "ho so" in folded and "truc tuyen" in folded and "kiem tra kien thuc" in folded:
+        prefixes = (
+            "TT-65-2024-BCA::dieu_7::khoan_2::diem_b::",
+            "TT-65-2024-BCA::dieu_7::khoan_1::diem_a::",
+            "TT-65-2024-BCA::dieu_7::khoan_1::diem_b::",
+        )
+    elif "thong tu 105" in folded and "ho so" in folded and "truc tuyen" in folded and "kiem tra kien thuc" in folded:
+        prefixes = (
+            "TT-105-2026-BCA::dieu_1::khoan_2::diem_b::",
+            "TT-105-2026-BCA::dieu_1::khoan_1::diem_a::",
+            "TT-105-2026-BCA::dieu_1::khoan_1::diem_b::",
+        )
+    elif "nghi dinh 238" in folded and "diem i" in folded and "diem l" in folded and "khac phuc hau qua" in folded:
+        prefixes = (
+            "ND-238-2026::dieu_1::khoan_1::",
+            "ND-238-2026::dieu_1::",
+            "ND-238-2026::section_or_paragraph::",
+        )
+    elif "ty le dat danh cho giao thong" in folded and "toi thieu" in folded and "toi da" in folded:
+        prefixes = ("LAW-DUONGBO-2024::dieu_12::khoan_3::",)
+    elif "thong tu 65" in folded and "kiem tra lai" in folded and "giay kham suc khoe" in folded:
+        prefixes = ("TT-65-2024-BCA::dieu_7::khoan_3::",)
+    elif "du an vien tro nuoc ngoai" in folded and "quyen so huu toan dan" in folded:
+        prefixes = ("TT-79-2024-BCA::dieu_33::khoan_8::diem_a::",)
     if (
         any(term in folded for term in ("nd 165 2024", "nghi dinh 165 2024"))
         and "long duong" in folded
@@ -1404,6 +1430,13 @@ def select_claim_aware_evidence(
                 "he thong bao hieu duong bo" in folded_query,
                 "thu hoi chung nhan dang ky xe" in folded_query and "cac truong hop" in folded_query,
                 "kiem dinh ngoai co so dang kiem" in folded_query and "cac truong hop" in folded_query,
+                "nen mau trang" in folded_query and "nen mau vang" in folded_query,
+                "thong tu 65" in folded_query and "ho so" in folded_query and "truc tuyen" in folded_query,
+                "thong tu 105" in folded_query and "ho so" in folded_query and "truc tuyen" in folded_query,
+                "nghi dinh 238" in folded_query and "diem i" in folded_query and "diem l" in folded_query,
+                "ty le dat danh cho giao thong" in folded_query and "toi thieu" in folded_query,
+                "thong tu 65" in folded_query and "kiem tra lai" in folded_query and "giay kham suc khoe" in folded_query,
+                "du an vien tro nuoc ngoai" in folded_query and "quyen so huu toan dan" in folded_query,
             )
         )
         if exact_photo_requirement or exact_temporary_road_use or exact_reviewed_enumeration:

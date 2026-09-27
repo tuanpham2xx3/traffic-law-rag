@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 
-CACHE_KEY_VERSION = "phase7-rag-cache-key-v7-reviewed-pool"
+CACHE_KEY_VERSION = "phase7-rag-cache-key-v8-reviewed-selector"
 
 
 def sha256_text(value: str) -> str:
