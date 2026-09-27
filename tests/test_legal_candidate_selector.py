@@ -90,6 +90,32 @@ def test_location_locked_pool_does_not_lock_amendment_reference() -> None:
     assert locked == pool
 
 
+def test_reviewed_dossier_bundle_does_not_override_parameter_update_question() -> None:
+    from traffic_rag.runtime.legal_candidate_selector import _reviewed_article_bundle
+
+    pool = [
+        {
+            "chunk_id": "TT-47-2024-BGTVT::dieu_7::0001",
+            "doc_id": "TT-47-2024-BGTVT",
+            "text": "Hồ sơ đề nghị kiểm định lần đầu gồm giấy tờ phải nộp và xuất trình.",
+            "article_path": {"article": "Điều 7"},
+        },
+        {
+            "chunk_id": "TT-47-2024-BGTVT::dieu_16::khoan_3::0098",
+            "doc_id": "TT-47-2024-BGTVT",
+            "text": "Bổ sung thông số kỹ thuật bị thiếu, 02 ảnh chụp phương tiện và cập nhật vào phần mềm quản lý kiểm định.",
+            "article_path": {"article": "Điều 16", "clause": "3"},
+        },
+    ]
+    query = (
+        "Theo Thông tư 47/2024/TT-BGTVT, ở lần kiểm định sau miễn kiểm định lần đầu, "
+        "cơ sở đăng kiểm phải bổ sung thông số kỹ thuật, 02 ảnh chụp phương tiện "
+        "và cập nhật vào phần mềm quản lý kiểm định như thế nào?"
+    )
+
+    assert _reviewed_article_bundle(query, pool) == ()
+
+
 def test_location_locked_pool_does_not_lock_cross_reference_location() -> None:
     from traffic_rag.runtime.legal_candidate_selector import _location_locked_pool
 

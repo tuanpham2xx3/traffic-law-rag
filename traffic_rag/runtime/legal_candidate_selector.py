@@ -689,6 +689,21 @@ def _reviewed_article_bundle(query: str, pool: list[dict[str, Any]]) -> tuple[di
     if (
         any(term in folded for term in ("dang kiem", "kiem dinh"))
         and any(term in folded for term in ("giay to", "ho so", "chuan bi", "mang gi", "can gi"))
+        # These are update-after-exemption questions, whose authority is
+        # Article 16 rather than the initial-inspection dossier in Article 7.
+        # Do not let the generic "hồ sơ + kiểm định" shortcut override a
+        # precise technical-parameter/photo/software request.
+        and not any(
+            term in folded
+            for term in (
+                "thong so ky thuat",
+                "thong so bi thieu",
+                "bo sung thong so",
+                "anh chup phuong tien",
+                "cap nhat vao phan mem",
+                "lan kiem dinh sau mien",
+            )
+        )
         and not any(term in folded for term in ("ho so thiet ke", "thiet ke cai tao"))
     ):
         article = "dieu_7" if any(term in folded for term in ("lan dau", "mien kiem dinh lan dau")) else "dieu_8"
