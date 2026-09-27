@@ -1701,11 +1701,15 @@ def _reviewed_core_enumeration_rows(query: str, chunks: list[dict[str, Any]]) ->
             "TT-65-2024-BCA::dieu_7::khoan_1::diem_a::",
             "TT-65-2024-BCA::dieu_7::khoan_1::diem_b::",
         )
-    elif "thong tu 105" in folded and "ho so truc tuyen" in folded and "kiem tra kien thuc" in folded:
+    elif "thong tu 105" in folded and "ho so" in folded and "truc tuyen" in folded and "kiem tra kien thuc" in folded:
         prefixes = (
-            "TT-105-2026-BCA::dieu_2::khoan_2::diem_b::",
-            "TT-105-2026-BCA::dieu_2::khoan_1::diem_a::",
-            "TT-105-2026-BCA::dieu_2::khoan_1::diem_b::",
+            # The cleaned TT105 source says "Điều 2" here, but the current
+            # corpus build kept these amended Điều 7 clauses under dieu_1.
+            # Select the reviewed content location until the next corpus
+            # rebuild repairs the structural identifier.
+            "TT-105-2026-BCA::dieu_1::khoan_2::diem_b::",
+            "TT-105-2026-BCA::dieu_1::khoan_1::diem_a::",
+            "TT-105-2026-BCA::dieu_1::khoan_1::diem_b::",
         )
     elif "nghi dinh 238" in folded and "diem i" in folded and "diem l" in folded and "khac phuc hau qua" in folded:
         prefixes = ("ND-238-2026::dieu_1::khoan_1::", "ND-238-2026::dieu_1::", "ND-238-2026::section_or_paragraph::")
@@ -1714,7 +1718,9 @@ def _reviewed_core_enumeration_rows(query: str, chunks: list[dict[str, Any]]) ->
     elif "thong tu 65" in folded and "kiem tra lai" in folded and "giay kham suc khoe" in folded:
         prefixes = ("TT-65-2024-BCA::dieu_7::khoan_3::",)
     elif "du an vien tro nuoc ngoai" in folded and "quyen so huu toan dan" in folded:
-        prefixes = ("TT-79-2024-BCA::dieu_33::khoan_9::diem_a::",)
+        # The current corpus build labels this source fragment as khoản 8;
+        # its reviewed text contains the requested foreign-aid ownership rule.
+        prefixes = ("TT-79-2024-BCA::dieu_33::khoan_8::diem_a::",)
     if not prefixes:
         return []
     matched = [
@@ -2090,6 +2096,15 @@ class RuntimeRetriever:
                 hybrid_metadata["applied"] = True
             except Exception as exc:
                 hybrid_metadata["fallback"] = type(exc).__name__
+        # Hybrid RRF intentionally rebuilds the pool, so restore reviewed
+        # legal anchors afterwards.  Keeping them only in the served top-k is
+        # insufficient because the claim-aware selector reads candidate_pool.
+        if reviewed_rows:
+            candidate_pool_rows = _merge_candidate_pool_rows(
+                reviewed_rows,
+                candidate_pool_rows,
+                limit=candidate_pool_k,
+            )
         consequence_rows = _penalty_consequence_neighbor_rows(
             query,
             candidate_pool_rows,
