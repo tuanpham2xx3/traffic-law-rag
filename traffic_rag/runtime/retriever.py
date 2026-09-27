@@ -1594,6 +1594,7 @@ def _article_sibling_recovery_rows(
         "cac noi dung",
         "nhung quyen han",
         "cac trach nhiem",
+        "trach nhiem gi",
     )):
         return []
     prefixes: list[str] = []
@@ -1654,7 +1655,7 @@ def _article_heading_recovery_rows(
     candidate_rows: list[dict[str, Any]],
     chunks: list[dict[str, Any]],
     *,
-    limit: int = 2,
+    limit: int = 4,
 ) -> list[dict[str, Any]]:
     """Attach bounded article headings for precise child provisions.
 
@@ -1667,7 +1668,19 @@ def _article_heading_recovery_rows(
     named_doc = infer_doc_id(query)
     prefixes: list[str] = []
     anchor_score: dict[str, float] = {}
-    for row in candidate_rows[:20]:
+    folded_query = normalize(query)
+    vehicle_categories = {
+        "car": "xe o to" in folded_query or "o to" in folded_query,
+        "motorcycle": "xe mo to" in folded_query or "mo to" in folded_query,
+        "specialized": "xe may chuyen dung" in folded_query,
+        "bicycle": "xe dap" in folded_query or "xe tho so" in folded_query,
+    }
+    wide_heading = sum(vehicle_categories.values()) >= 2
+    # Inspect the complete bounded pool only for multi-vehicle questions. For
+    # ordinary questions retain the original front-of-pool locality so an
+    # unrelated late article cannot displace the lexical anchor.
+    source_rows = candidate_rows if wide_heading else candidate_rows[:20]
+    for row in source_rows:
         chunk_id = str(row.get("chunk_id") or "")
         row_doc = str(row.get("doc_id") or chunk_id.split("::", 1)[0])
         canonical_doc = row_doc.removesuffix("-P1").removesuffix("-P2")
@@ -1680,7 +1693,7 @@ def _article_heading_recovery_rows(
         if prefix not in prefixes:
             prefixes.append(prefix)
             anchor_score[prefix] = float(row.get("score") or 0.0)
-        if len(prefixes) >= limit:
+        if not wide_heading and len(prefixes) >= limit:
             break
     if not prefixes:
         return []
@@ -1701,7 +1714,244 @@ def _article_heading_recovery_rows(
             "score": anchor_score.get(prefix, 0.0),
             "retriever": "article_heading_recovery",
         }
-    return [headings[prefix] for prefix in prefixes if prefix in headings][:limit]
+    query_terms = set(folded_query.split())
+    vehicle_phrases = tuple(
+        phrase for phrase in (
+            "xe o to",
+            "o to",
+            "xe mo to",
+            "mo to",
+            "xe may chuyen dung",
+            "xe dap",
+            "xe tho so",
+        )
+        if phrase in folded_query
+    )
+    selected_limit = limit if len(vehicle_phrases) >= 2 else min(limit, 2)
+
+    child_counts = {
+        prefix: sum(
+            1
+            for row in candidate_rows
+            if str(row.get("chunk_id") or "").casefold().startswith(prefix + "::")
+        )
+        for prefix in prefixes
+    }
+
+    def heading_priority(prefix: str) -> tuple[int, int, int, float, int]:
+        heading = headings.get(prefix) or {}
+        chunk_id = str(heading.get("chunk_id") or "")
+        chunk = next((item for item in chunks if str(item.get("chunk_id") or "") == chunk_id), {})
+        heading_terms = set(normalize(str(chunk.get("text") or chunk.get("content") or "")).split())
+        # Prefer an article heading whose actor/vehicle vocabulary occurs in
+        # the question, then retain the strongest retrieved article family.
+        folded_heading = normalize(str(chunk.get("text") or chunk.get("content") or ""))
+        vehicle_hits = sum(int(phrase in folded_heading) for phrase in vehicle_phrases)
+        overlap = len(query_terms & heading_terms)
+        first_seen = prefixes.index(prefix)
+        return (child_counts.get(prefix, 0), vehicle_hits, overlap, anchor_score.get(prefix, 0.0), -first_seen)
+
+    ranked_prefixes = (
+        [prefix for prefix in prefixes if prefix in headings]
+        if not wide_heading
+        else sorted(
+            (prefix for prefix in prefixes if prefix in headings),
+            key=heading_priority,
+            reverse=True,
+        )
+    )
+    return [headings[prefix] for prefix in ranked_prefixes[:selected_limit]]
+
+
+def _balance_multi_vehicle_article_rows(
+    query: str,
+    rows: list[dict[str, Any]],
+    chunks: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Interleave article families for questions naming multiple vehicles."""
+
+    folded = normalize(query)
+    vehicle_count = sum(
+        int(phrase in folded)
+        for phrase in ("xe o to", "xe mo to", "xe may chuyen dung", "xe dap", "xe tho so")
+    )
+    if vehicle_count < 2:
+        return rows
+    groups: dict[str, list[dict[str, Any]]] = {}
+    order: list[str] = []
+    for row in rows:
+        chunk_id = str(row.get("chunk_id") or "")
+        match = re.match(r"^(.+::dieu_[^:]+)(?:::|$)", chunk_id, re.IGNORECASE)
+        key = match.group(1).casefold() if match else f"__{len(order)}"
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(row)
+    # Interleave only the leading article families; unrelated singleton
+    # articles remain available after the balanced legal families.
+    families = [key for key in order if len(groups[key]) >= 2]
+    if len(families) < 2:
+        return rows
+    text_by_id = {
+        str(chunk.get("chunk_id") or ""): normalize(str(chunk.get("text") or chunk.get("content") or ""))
+        for chunk in chunks
+    }
+    query_terms = set(folded.split())
+    relevant_families: list[str] = []
+    for key in families:
+        family_text = " ".join(text_by_id.get(str(row.get("chunk_id") or ""), "") for row in groups[key])
+        if any(phrase in family_text for phrase in ("xe o to", "xe mo to", "xe may chuyen dung", "xe dap", "xe tho so")):
+            relevant_families.append(key)
+    if len(relevant_families) >= 2:
+        families = relevant_families
+    for key in families:
+        groups[key].sort(
+            key=lambda row: (
+                int("nong do con" in text_by_id.get(str(row.get("chunk_id") or ""), "")),
+                len(query_terms & set(text_by_id.get(str(row.get("chunk_id") or ""), "").split())),
+            ),
+            reverse=True,
+        )
+    balanced: list[dict[str, Any]] = []
+    for index in range(max(len(groups[key]) for key in families)):
+        for key in families:
+            if index < len(groups[key]):
+                balanced.append(groups[key][index])
+    used = {id(row) for row in balanced}
+    balanced.extend(row for row in rows if id(row) not in used)
+    return balanced
+
+
+def _multi_vehicle_penalty_anchor_rows(
+    query: str,
+    chunks: list[dict[str, Any]],
+    *,
+    limit_per_family: int = 4,
+) -> list[dict[str, Any]]:
+    """Keep threshold rows for each named vehicle family in the pool front."""
+
+    folded = normalize(query)
+    if "nong do con" not in folded:
+        return []
+    requested = [phrase for phrase in ("xe may chuyen dung", "xe dap", "xe tho so", "xe o to", "xe mo to") if phrase in folded]
+    if len(requested) < 2:
+        return []
+    headings: dict[str, str] = {}
+    for chunk in chunks:
+        chunk_id = str(chunk.get("chunk_id") or "")
+        match = re.match(r"^(.+::dieu_[^:]+)::\d+$", chunk_id, re.IGNORECASE)
+        if match:
+            heading = normalize(str(chunk.get("text") or chunk.get("content") or ""))
+            headings[match.group(1).casefold()] = heading
+    wanted_prefixes = [
+        prefix for prefix, heading in headings.items()
+        if any(phrase in heading for phrase in requested)
+    ]
+    selected: list[dict[str, Any]] = []
+    for prefix in wanted_prefixes:
+        family = [
+            chunk for chunk in chunks
+            if str(chunk.get("chunk_id") or "").casefold().startswith(prefix + "::")
+            and "nong do con" in normalize(str(chunk.get("text") or chunk.get("content") or ""))
+        ]
+        threshold_rows: list[dict[str, Any]] = []
+        threshold_seen: set[str] = set()
+        for chunk in family:
+            text = normalize(str(chunk.get("text") or chunk.get("content") or ""))
+            if "chua vuot qua 50" in text:
+                bucket = "low"
+            elif "vuot qua 50" in text and "80" in text:
+                bucket = "mid"
+            elif "vuot qua 80" in text:
+                bucket = "high"
+            else:
+                continue
+            if bucket in threshold_seen:
+                continue
+            threshold_seen.add(bucket)
+            threshold_rows.append(chunk)
+        for chunk in (threshold_rows or family[:limit_per_family])[:limit_per_family]:
+            selected.append({
+                "chunk_id": str(chunk.get("chunk_id") or ""),
+                "doc_id": chunk.get("doc_id"),
+                "score": 1_500_000.0,
+                "retriever": "multi_vehicle_penalty_anchor",
+            })
+    return selected
+
+
+def _exact_phrase_anchor_rows(
+    query: str,
+    chunks: list[dict[str, Any]],
+    *,
+    limit: int = 4,
+) -> list[dict[str, Any]]:
+    """Recover chunks sharing several exact long phrases with the question."""
+
+    tokens = normalize(query).split()
+    folded_query = " ".join(tokens)
+    if len(tokens) < 8 or not any(
+        phrase in folded_query
+        for phrase in ("phat hien vu tai nan", "di qua noi xay ra vu tai nan", "nguoi bi thuong")
+    ):
+        return []
+    grams = {" ".join(tokens[index:index + 6]) for index in range(len(tokens) - 5)}
+    named_doc = infer_doc_id(query)
+    matches: list[tuple[int, int, str, dict[str, Any]]] = []
+    for chunk in chunks:
+        doc_id = str(chunk.get("doc_id") or "")
+        if named_doc and doc_id.removesuffix("-P1").removesuffix("-P2") != named_doc:
+            continue
+        body = normalize(str(chunk.get("text") or chunk.get("content") or ""))
+        hits = sum(int(gram in body) for gram in grams)
+        if hits < 2:
+            continue
+        chunk_id = str(chunk.get("chunk_id") or "")
+        matches.append((hits, -len(body.split()), chunk_id, {
+            "chunk_id": chunk_id,
+            "doc_id": doc_id,
+            "score": 2_000_000.0 + hits,
+            "retriever": "exact_phrase_anchor",
+        }))
+    matches.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    return [item[3] for item in matches[:limit]]
+
+
+def _amendment_continuation_rows(
+    query: str,
+    candidate_rows: list[dict[str, Any]],
+    chunks: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Attach the next fragment when an amendment quotation is split."""
+
+    folded = normalize(query)
+    if "sua doi" not in folded and "bo sung" not in folded:
+        return []
+    chunks_by_id = {str(chunk.get("chunk_id") or ""): chunk for chunk in chunks}
+    by_doc_sequence: dict[tuple[str, int], dict[str, Any]] = {}
+    for chunk in chunks:
+        chunk_id = str(chunk.get("chunk_id") or "")
+        match = re.search(r"::(\d+)$", chunk_id)
+        if match:
+            doc_id = str(chunk.get("doc_id") or chunk_id.split("::", 1)[0])
+            by_doc_sequence[(doc_id, int(match.group(1)))] = chunk
+    for row in candidate_rows[:10]:
+        chunk_id = str(row.get("chunk_id") or "")
+        match = re.search(r"::(\d+)$", chunk_id)
+        chunk = chunks_by_id.get(chunk_id) or {}
+        text = str(chunk.get("text") or chunk.get("content") or "").strip()
+        if match is None or not text or text[-1] in ".!?;:…”\"'":
+            continue
+        doc_id = str(chunk.get("doc_id") or row.get("doc_id") or chunk_id.split("::", 1)[0])
+        following = by_doc_sequence.get((doc_id, int(match.group(1)) + 1))
+        if following:
+            return [{
+                "chunk_id": str(following.get("chunk_id") or ""),
+                "doc_id": following.get("doc_id"),
+                "score": float(row.get("score") or 0.0) - 0.0005,
+                "retriever": "amendment_continuation_recovery",
+            }]
+    return []
 
 
 def _definition_anchor_rows(
@@ -2240,6 +2490,17 @@ class RuntimeRetriever:
                     "applied": True,
                     "count": len(sibling_rows),
                 },
+            }
+        phrase_rows = _exact_phrase_anchor_rows(query, self.chunks)
+        if phrase_rows:
+            candidate_pool_rows = _merge_candidate_pool_rows(
+                phrase_rows,
+                candidate_pool_rows,
+                limit=candidate_pool_k,
+            )
+            candidate_pool_filters["exact_phrase_anchor"] = {
+                "applied": True,
+                "count": len(phrase_rows),
             }
         heading_rows = _article_heading_recovery_rows(
             query,
