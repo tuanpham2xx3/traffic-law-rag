@@ -747,3 +747,18 @@ def test_article_sibling_recovery_adds_missing_heading_for_enumeration() -> None
     )
 
     assert [row["chunk_id"] for row in recovered] == ["ND-168-2024::dieu_9::0271"]
+
+
+def test_load_jsonl_repairs_null_document_role(tmp_path) -> None:
+    import json
+    from traffic_rag.runtime.retriever import load_jsonl
+
+    fixture = tmp_path / "chunks.jsonl"
+    fixture.write_text(
+        json.dumps({"chunk_id": "ND-241-2026::dieu_24::0001", "doc_id": "ND-241-2026", "doc_role": None}) + "\n",
+        encoding="utf-8",
+    )
+
+    rows = load_jsonl(fixture)
+
+    assert rows[0]["doc_role"] == "amending_decree"

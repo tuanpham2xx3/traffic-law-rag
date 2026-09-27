@@ -269,7 +269,11 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
         for line in handle:
             if line.strip():
                 row = json.loads(line)
-                row.setdefault("doc_role", doc_role_for(row["doc_id"]))
+                # Released corpus rows may serialize an unknown role as null.
+                # ``setdefault`` preserves that null and silently disables
+                # amendment/current-law preferences in the selector.
+                if not row.get("doc_role"):
+                    row["doc_role"] = doc_role_for(row["doc_id"])
                 rows.append(row)
     return rows
 
