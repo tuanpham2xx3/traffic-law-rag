@@ -1472,6 +1472,29 @@ def select_claim_aware_evidence(
     )
     if penalty_bundle:
         bundle_ids = tuple(str(chunk.get("chunk_id") or "") for chunk in penalty_bundle)
+        # When the question expressly invokes exceptions in a named article,
+        # retain that article's heading chunk as part of the evidence
+        # contract.  The offence point supplies the amount; the article anchor
+        # supplies the scope for the referenced exceptions.
+        folded_query = normalize_text(query)
+        exception_article = re.search(r"tru cac truong hop.+?dieu\s+(\d+)", folded_query)
+        if exception_article and penalty_bundle:
+            article = exception_article.group(1)
+            doc_id = str(penalty_bundle[0].get("doc_id") or "")
+            heading = next(
+                (
+                    chunk for chunk in selection_pool
+                    if str(chunk.get("doc_id") or "") == doc_id
+                    and re.match(
+                        rf"^{re.escape(doc_id)}::dieu_{article}::\d+$",
+                        str(chunk.get("chunk_id") or ""),
+                        re.IGNORECASE,
+                    )
+                ),
+                None,
+            )
+            if heading is not None:
+                bundle_ids = tuple(dict.fromkeys((*bundle_ids, str(heading.get("chunk_id") or ""))))
         return ClaimAwareSelectionResult(
             True,
             "penalty_constraints_satisfied",

@@ -308,6 +308,21 @@ def test_penalty_bundle_prefers_owner_over_driver() -> None:
     assert result.admitted_chunk_ids == (chunks[1]["chunk_id"],)
 
 
+def test_penalty_bundle_keeps_named_article_heading_for_exception_scope() -> None:
+    chunks = [
+        _chunk("ND-168-2024::dieu_9::0271", "Điều 9. Xử phạt người điều khiển xe đạp.", article="Điều 9", rank=2),
+        _chunk("ND-168-2024::dieu_9::khoan_1::diem_c::0274", "Phạt từ 100.000 đồng đến 200.000 đồng đối với người điều khiển xe đạp không chấp hành chỉ dẫn biển báo hiệu.", article="Điều 9", clause="1", rank=1),
+    ]
+    result = select_claim_aware_evidence(
+        "Trừ các trường hợp ngoại lệ theo quy định tại Điều 9, người điều khiển xe đạp không chấp hành chỉ dẫn biển báo hiệu bị phạt bao nhiêu?",
+        _retrieval(chunks),
+        chunks,
+        candidate_pool_chunks=chunks,
+    )
+    assert result.reason_code == "penalty_constraints_satisfied"
+    assert result.admitted_chunk_ids == (chunks[1]["chunk_id"], chunks[0]["chunk_id"])
+
+
 def test_penalty_bundle_prefers_exact_referenced_offence() -> None:
     chunks = [
         _chunk("ND-168-2024::dieu_32::khoan_6::0001", "Phạt chủ phương tiện khi người làm công vi phạm khoản 4 Điều 20.", article="Điều 32", clause="6", rank=1),
