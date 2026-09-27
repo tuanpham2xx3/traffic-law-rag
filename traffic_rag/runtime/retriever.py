@@ -1579,23 +1579,31 @@ def _article_sibling_recovery_rows(
     if not prefixes:
         return []
     existing = {str(row.get("chunk_id") or "") for row in candidate_rows}
-    recovered: list[dict[str, Any]] = []
+    recovered_candidates: list[tuple[int, int, int, str, dict[str, Any]]] = []
     score_floor = min((float(row.get("score") or 0.0) for row in candidate_rows[:20]), default=0.0)
+    anchor_sequences = [
+        int(match.group(1))
+        for row in candidate_rows[:20]
+        if (match := re.search(r"::(\d+)$", str(row.get("chunk_id") or "")))
+    ]
     for chunk in chunks:
         chunk_id = str(chunk.get("chunk_id") or "")
         if chunk_id in existing:
             continue
         if not any(chunk_id.casefold().startswith(prefix + "::") for prefix in prefixes):
             continue
-        recovered.append({
+        sequence_match = re.search(r"::(\d+)$", chunk_id)
+        sequence = int(sequence_match.group(1)) if sequence_match else 1_000_000
+        is_heading = int(re.match(r"^.+::dieu_[^:]+::\d+$", chunk_id, re.IGNORECASE) is None)
+        distance = min((abs(sequence - anchor) for anchor in anchor_sequences), default=1_000_000)
+        recovered_candidates.append((is_heading, distance, sequence, chunk_id, {
             "chunk_id": chunk_id,
             "doc_id": chunk.get("doc_id"),
             "score": score_floor - 0.001,
             "retriever": "article_sibling_recovery",
-        })
-        if len(recovered) >= limit:
-            break
-    return recovered
+        }))
+    recovered_candidates.sort(key=lambda item: item[:4])
+    return [item[4] for item in recovered_candidates[:limit]]
 
 
 def _definition_anchor_rows(
