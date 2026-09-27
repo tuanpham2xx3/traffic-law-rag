@@ -182,6 +182,50 @@ Mẫu trả lời ưu tiên:
 - Benchmark truy vấn theo ngày hiệu lực.
 - Fine-tune hoặc distill model chỉ xem xét sau khi policy và benchmark ổn định.
 
+## 13. Kết luận nghiên cứu và thứ tự ưu tiên đã xác nhận
+
+Rà soát thêm các công trình về legal RAG, multi-hop retrieval, reranking và
+abstention xác nhận rằng hướng hiện tại là phù hợp, nhưng cần đánh giá tách
+retriever, reranker, selector và generator. Các benchmark legal RAG gần đây
+đều nhấn mạnh rằng văn bản pháp luật có cấu trúc điều/khoản và citation ở cấp
+điều khoản; chunking theo cấu trúc và giữ nguyên câu hoàn chỉnh quan trọng hơn
+việc chỉ tăng kích thước embedding. MultiHop-RAG cũng cho thấy truy hồi đơn
+không đủ cho câu hỏi cần nhiều mảnh evidence.
+
+Vì vậy, thứ tự triển khai được chốt như sau:
+
+1. **Conversation policy / false refusal**: mở đầu vào tự nhiên, trả lời một
+   phần và hỏi làm rõ có mục tiêu; không hạ evidence gate.
+2. **Reranker Top-10**: bảo toàn các nhánh đa ý, đa phương tiện và các điều
+   khoản liên quan; không tối ưu candidate recall bằng cách làm giảm ranking.
+3. **Citation coverage và claim verification**: mọi ý pháp lý phải truy được
+   về chunk; citation không tồn tại trong context bị loại hoặc chuyển thành
+   thiếu căn cứ.
+4. **Multi-hop / amendment relation**: truy hồi điều khoản chính, điều khoản
+   sửa đổi/bãi bỏ và quan hệ tham chiếu theo provenance.
+5. **Cache và latency**: chỉ gọi Gemini ở tầng hiểu hội thoại/generation khi
+   cần; cache retrieval và câu trả lời đã xác minh.
+6. **Validity timeline**: sau khi policy và benchmark ổn định mới điền ngày
+   hiệu lực, hết hạn, chuyển tiếp, bãi bỏ và kiểm thử theo mốc thời gian.
+
+Không nên fine-tune trước khi hoàn thành các bước trên. Nghiên cứu legal RAG
+cho thấy lỗi thường đến từ evidence retrieval và cấu trúc văn bản, không chỉ
+do năng lực suy luận của model.
+
+Tham khảo bổ sung:
+
+- *Legal-DC / LegRAG* (2026), benchmark legal RAG có citation cấp điều khoản:
+  https://arxiv.org/abs/2603.11772
+- *LawRAG* (2026), chunking theo tiêu đề/điều/khoản và reranking cho văn bản
+  pháp luật: https://doi.org/10.1108/DTA-03-2025-0195
+- *MultiHop-RAG* (2024), benchmark truy hồi nhiều mảnh evidence:
+  https://arxiv.org/abs/2401.15391
+- *A Reasoning-Focused Legal Retrieval Benchmark* (2025):
+  https://law.stanford.edu/wp-content/uploads/2025/03/3709025.3712219.pdf
+- *Answering the Unanswerable Is to Err Knowingly* (AAAI, 2025), về lỗi
+  trả lời khi evidence không đủ và calibration của abstention:
+  https://ojs.aaai.org/index.php/AAAI/article/view/40496
+
 ## Tài liệu tham khảo
 
 - Mass, Cohen, Yehudai, Konopnicki. *Conversational Search with Mixed-Initiative – Asking Good Clarification Questions backed-up by Passage Retrieval* (ACL 2022): https://aclanthology.org/2022.dialdoc-1.7/
