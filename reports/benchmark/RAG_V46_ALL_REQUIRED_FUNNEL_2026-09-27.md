@@ -48,4 +48,10 @@ Một ca ngoài nhãn exhaustive-list nhưng có câu hỏi “các trách nhi�
 
 - Unit selector và công cụ funnel: pass.
 - Suite runtime liên quan: 109 pass, 1 lỗi RF15 đèn đỏ tồn tại từ trước, không thuộc thay đổi này.
-- Cần benchmark API công khai sau deploy để xác nhận generator xuất đủ citation.
+- Release VPS: `rag-v46-natural-enumeration-108cfa6`.
+- API mục tiêu sau deploy: outcome 4/4, citation-any 4/4, citation-all 4/4.
+- Regression 5 câu exhaustive-list vốn đã pass: outcome và citation-all đều 5/5.
+- Required-fact lexical score của 4 câu mục tiêu là 22/23. Fact còn lại dùng cách diễn đạt tương đương “không điều chỉnh” thay cho “ngoại trừ”; kiểm tra nội dung thủ công là 23/23, không phải thiếu ý.
+- Không có rate-limit retry trong cả hai lượt public benchmark.
+
+Theo bằng chứng ghép từ full v43, citation40 v45 và 4 ca mới v46, citation-all dự phóng là 120/150 (80%). Đây chưa phải một full-run đơn lẻ trên v46 và phải được ghi nhãn là số kết hợp.
