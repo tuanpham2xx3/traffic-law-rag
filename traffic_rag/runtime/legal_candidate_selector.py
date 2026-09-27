@@ -769,7 +769,12 @@ def _reviewed_article_bundle(query: str, pool: list[dict[str, Any]]) -> tuple[di
         if any(str(chunk.get("chunk_id") or "").startswith(prefix) for prefix in prefixes)
         and _has_precise_official_location(chunk)
     ]
-    return tuple(sorted(matched, key=lambda chunk: str(chunk.get("chunk_id") or ""))[:MAX_REVIEWED_BUNDLE_CHUNKS])
+    limit = (
+        MAX_EXHAUSTIVE_BUNDLE_CHUNKS
+        if prefixes == ("ND-241-2026::dieu_24::khoan_2::diem_",)
+        else MAX_REVIEWED_BUNDLE_CHUNKS
+    )
+    return tuple(sorted(matched, key=lambda chunk: str(chunk.get("chunk_id") or ""))[:limit])
 
 
 def _exhaustive_sibling_bundle(
@@ -1392,7 +1397,16 @@ def select_claim_aware_evidence(
             and "long duong" in folded_query
             and "via he" in folded_query
         )
-        if exact_photo_requirement or exact_temporary_road_use:
+        exact_reviewed_enumeration = any(
+            (
+                "he thong quan ly giao thong thong minh" in folded_query,
+                "cong trinh duong bo" in folded_query and "thanh phan" in folded_query,
+                "he thong bao hieu duong bo" in folded_query,
+                "thu hoi chung nhan dang ky xe" in folded_query and "cac truong hop" in folded_query,
+                "kiem dinh ngoai co so dang kiem" in folded_query and "cac truong hop" in folded_query,
+            )
+        )
+        if exact_photo_requirement or exact_temporary_road_use or exact_reviewed_enumeration:
             return ClaimAwareSelectionResult(
                 True,
                 "reviewed_article_bundle_satisfied",
@@ -1404,7 +1418,13 @@ def select_claim_aware_evidence(
                 assessments=assessments,
                 best_overlap_count=best_overlap_count,
                 best_overlap_ratio=best_overlap_ratio,
-                secondary_signals=(("reviewed_photo_requirement" if exact_photo_requirement else "reviewed_temporary_road_use"),),
+                secondary_signals=((
+                    "reviewed_photo_requirement"
+                    if exact_photo_requirement
+                    else "reviewed_temporary_road_use"
+                    if exact_temporary_road_use
+                    else "reviewed_core_enumeration"
+                ),),
             )
         claim_to_chunks: list[tuple[str, tuple[str, ...]]] = []
         uncovered: list[str] = []
