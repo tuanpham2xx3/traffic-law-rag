@@ -1113,6 +1113,15 @@ def _penalty_evidence_bundle(
         by_id.setdefault(assessment.chunk_id, []).append(assessment)
 
     eligible = [chunk for chunk in pool if _has_precise_official_location(chunk)]
+    explicit_article = re.search(r"(?:tai|theo)\s+dieu\s+(\d+)\b", folded)
+    if explicit_article:
+        article = explicit_article.group(1)
+        article_matched = [
+            chunk for chunk in eligible
+            if re.search(rf"::dieu_{article}(?:::|$)", str(chunk.get("chunk_id") or ""), re.IGNORECASE)
+        ]
+        if article_matched:
+            eligible = article_matched
 
     # A single question may explicitly compare the car and motorcycle fine
     # for the same horn-at-night offence.  Vehicle filtering must not collapse
@@ -1149,7 +1158,7 @@ def _penalty_evidence_bundle(
         threshold_chunks.sort(key=lambda chunk: str(chunk.get("chunk_id") or ""))
         if threshold_chunks:
             return tuple(threshold_chunks[:MAX_EXHAUSTIVE_BUNDLE_CHUNKS])
-    if actor_terms:
+    if actor_terms and not explicit_article:
         actor_matched = [
             chunk for chunk in eligible
             if any(term in normalize_text(_body_text(chunk)) for term in actor_terms)
@@ -1169,7 +1178,7 @@ def _penalty_evidence_bundle(
         ),
         None,
     )
-    if vehicle_term:
+    if vehicle_term and not explicit_article:
         vehicle_matched = [
             chunk for chunk in eligible
             if vehicle_term in normalize_text(_body_text(chunk))
