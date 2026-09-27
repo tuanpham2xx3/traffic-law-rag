@@ -68,7 +68,16 @@ def build_legal_answer_plan(query: str, *, query_date: str | None = None, assist
     if not issues and any(term in strip_vietnamese_accents(query) for term in ("thu tuc", "dang ky", "bien so", "nop phat", "tra cuu")):
         return LegalAnswerPlan("direct", issues=(PlannedIssue("procedure_1", "procedure", "procedure_direct", "procedure_direct", query),), reason_codes=("procedure_direct",))
     if not issues:
-        return LegalAnswerPlan("clarify", reason_codes=("no_decomposed_issue",))
+        # Conversational fallback: an unrecognised natural-language query is
+        # not automatically a refusal. Let the broad safe retriever inspect
+        # it, then let the evidence gate decide whether a partial answer or a
+        # clarification is appropriate. This prevents the parser from
+        # breaking the conversation on colloquial inputs such as "boc dau".
+        return LegalAnswerPlan(
+            "direct",
+            issues=(PlannedIssue("conversation_fallback", "unclassified", "conversation_fallback", "direct", query),),
+            reason_codes=("soft_intent_fallback",),
+        )
     modes = {issue.mode for issue in issues}
     if "clarify" in modes:
         return LegalAnswerPlan("clarify", issues=issues, reason_codes=("actor_or_location_blocking_slot",))
