@@ -846,6 +846,15 @@ def _exhaustive_sibling_bundle(
             class_hit(chunk),
             quoted_definition_hit,
             current_amendment,
+            # A reranker rank is only a tie-breaker here.  For broad
+            # enumeration questions it can promote a semantically adjacent
+            # procedure chunk (for example an ND-165 dossier clause) over the
+            # chunk that contains the query's distinctive legal phrase.  The
+            # latter is safer evidence, so exact query phrase/trigram overlap
+            # must win before retrieval order.
+            max((row.query_trigram_hits for row in rows), default=0),
+            max((row.longest_query_phrase for row in rows), default=0),
+            max((row.query_bigram_hits for row in rows), default=0),
             -rerank_by_id.get(chunk_id, 10_000),
             covered,
             score,
