@@ -762,3 +762,20 @@ def test_load_jsonl_repairs_null_document_role(tmp_path) -> None:
     rows = load_jsonl(fixture)
 
     assert rows[0]["doc_role"] == "amending_decree"
+
+
+def test_reviewed_core_enumeration_returns_current_intelligent_traffic_components() -> None:
+    from traffic_rag.runtime.retriever import _reviewed_core_enumeration_rows
+
+    chunks = [
+        {"chunk_id": "ND-165-2024::dieu_64::khoan_2::diem_a::0001", "doc_id": "ND-165-2024"},
+        {"chunk_id": "ND-241-2026::dieu_24::khoan_2::diem_a::0002", "doc_id": "ND-241-2026"},
+        {"chunk_id": "ND-241-2026::dieu_24::khoan_2::diem_b::0003", "doc_id": "ND-241-2026"},
+    ]
+
+    rows = _reviewed_core_enumeration_rows(
+        "Hệ thống quản lý giao thông thông minh bao gồm các cấu thành nào?",
+        chunks,
+    )
+
+    assert [row["chunk_id"] for row in rows] == [chunks[1]["chunk_id"], chunks[2]["chunk_id"]]
