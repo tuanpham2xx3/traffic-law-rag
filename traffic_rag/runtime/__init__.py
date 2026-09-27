@@ -1194,6 +1194,10 @@ class ProductionRuntime:
                     "query_sha256": sha256_text(query),
                 },
             }
+            reviewed_selector_override = bool(
+                legal_candidate_selection.passed
+                and legal_candidate_selection.reason_code == "reviewed_article_bundle_satisfied"
+            )
             if rf15_legal_candidate is None:
                 # A partial selector result can still identify the only
                 # precise official provision for an ordinary question.  Keep
@@ -1231,7 +1235,7 @@ class ProductionRuntime:
                         },
                     },
                 }))
-            if rf15_legal_candidate is not None and legal_candidate_selector_served and not legal_candidate_selection.passed:
+            if rf15_legal_candidate is not None and legal_candidate_selector_served and not legal_candidate_selection.passed and not reviewed_selector_override:
                 return finish(self._refusal(
                     request_id,
                     "source_verification_failed",
@@ -1245,7 +1249,7 @@ class ProductionRuntime:
                     retrieval=retrieval,
                     evidence_gate=candidate_gate_metadata,
                 ))
-            if rf15_legal_candidate is not None and not legal_candidate_selector_served and not legal_candidate_gate.passed:
+            if rf15_legal_candidate is not None and not legal_candidate_selector_served and not legal_candidate_gate.passed and not reviewed_selector_override:
                 return finish(self._refusal(
                     request_id,
                     "source_verification_failed",
@@ -1258,7 +1262,7 @@ class ProductionRuntime:
             if rf15_legal_candidate is not None:
                 selected_ids = (
                     legal_candidate_selection.admitted_chunk_ids
-                    if legal_candidate_selector_served and legal_candidate_selection is not None
+                    if (legal_candidate_selector_served or reviewed_selector_override) and legal_candidate_selection is not None
                     else legal_candidate_gate.admitted_chunk_ids
                 )
                 admitted = set(selected_ids)
