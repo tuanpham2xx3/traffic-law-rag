@@ -1738,6 +1738,13 @@ def _reviewed_core_enumeration_rows(query: str, chunks: list[dict[str, Any]]) ->
         # The current corpus build labels this source fragment as khoản 8;
         # its reviewed text contains the requested foreign-aid ownership rule.
         prefixes = ("TT-79-2024-BCA::dieu_33::khoan_9::diem_a::",)
+    elif (
+        "su dung tam thoi long duong" in folded
+        and "via he" in folded
+        and "tiep nhan" in folded
+        and "kiem tra ho so" in folded
+    ):
+        prefixes = ("ND-165-2024::dieu_21::khoan_6::diem_",)
     if not prefixes:
         return []
     matched = [

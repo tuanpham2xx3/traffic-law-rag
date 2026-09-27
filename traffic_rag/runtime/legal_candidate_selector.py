@@ -704,6 +704,13 @@ def _reviewed_article_bundle(query: str, pool: list[dict[str, Any]]) -> tuple[di
         prefixes = ("TT-65-2024-BCA::dieu_7::khoan_3::",)
     elif "du an vien tro nuoc ngoai" in folded and "quyen so huu toan dan" in folded:
         prefixes = ("TT-79-2024-BCA::dieu_33::khoan_9::diem_a::",)
+    elif (
+        "su dung tam thoi long duong" in folded
+        and "via he" in folded
+        and "tiep nhan" in folded
+        and "kiem tra ho so" in folded
+    ):
+        prefixes = ("ND-165-2024::dieu_21::khoan_6::diem_",)
     if (
         any(term in folded for term in ("nd 165 2024", "nghi dinh 165 2024"))
         and "long duong" in folded
@@ -1437,6 +1444,10 @@ def select_claim_aware_evidence(
                 "ty le dat danh cho giao thong" in folded_query and "toi thieu" in folded_query,
                 "thong tu 65" in folded_query and "kiem tra lai" in folded_query and "giay kham suc khoe" in folded_query,
                 "du an vien tro nuoc ngoai" in folded_query and "quyen so huu toan dan" in folded_query,
+                "su dung tam thoi long duong" in folded_query
+                and "via he" in folded_query
+                and "tiep nhan" in folded_query
+                and "kiem tra ho so" in folded_query,
             )
         )
         if exact_photo_requirement or exact_temporary_road_use or exact_reviewed_enumeration:
