@@ -1437,6 +1437,8 @@ class ProductionRuntime:
                 "reviewed_article_bundle_satisfied",
                 "exhaustive_sibling_bundle_satisfied",
                 "penalty_constraints_satisfied",
+                "claim_aware_coverage_satisfied",
+                "amendment_replacement_bundle_satisfied",
             }
         ):
             citations = tuple(dict.fromkeys((*citations, *allowed_citations)))
