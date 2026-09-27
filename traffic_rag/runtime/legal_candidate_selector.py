@@ -688,9 +688,9 @@ def _reviewed_article_bundle(query: str, pool: list[dict[str, Any]]) -> tuple[di
         )
     elif "thong tu 105" in folded and "ho so" in folded and "truc tuyen" in folded and "kiem tra kien thuc" in folded:
         prefixes = (
-            "TT-105-2026-BCA::dieu_1::khoan_2::diem_b::",
-            "TT-105-2026-BCA::dieu_1::khoan_1::diem_a::",
-            "TT-105-2026-BCA::dieu_1::khoan_1::diem_b::",
+            "TT-105-2026-BCA::dieu_2::khoan_2::diem_b::",
+            "TT-105-2026-BCA::dieu_2::khoan_1::diem_a::",
+            "TT-105-2026-BCA::dieu_2::khoan_1::diem_b::",
         )
     elif "nghi dinh 238" in folded and "diem i" in folded and "diem l" in folded and "khac phuc hau qua" in folded:
         prefixes = (
@@ -703,7 +703,7 @@ def _reviewed_article_bundle(query: str, pool: list[dict[str, Any]]) -> tuple[di
     elif "thong tu 65" in folded and "kiem tra lai" in folded and "giay kham suc khoe" in folded:
         prefixes = ("TT-65-2024-BCA::dieu_7::khoan_3::",)
     elif "du an vien tro nuoc ngoai" in folded and "quyen so huu toan dan" in folded:
-        prefixes = ("TT-79-2024-BCA::dieu_33::khoan_8::diem_a::",)
+        prefixes = ("TT-79-2024-BCA::dieu_33::khoan_9::diem_a::",)
     if (
         any(term in folded for term in ("nd 165 2024", "nghi dinh 165 2024"))
         and "long duong" in folded

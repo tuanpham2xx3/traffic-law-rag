@@ -764,6 +764,24 @@ def test_load_jsonl_repairs_null_document_role(tmp_path) -> None:
     assert rows[0]["doc_role"] == "amending_decree"
 
 
+def test_load_jsonl_adds_reviewed_structural_aliases(tmp_path) -> None:
+    import json
+    from traffic_rag.runtime.retriever import load_jsonl
+
+    fixture = tmp_path / "chunks.jsonl"
+    original_id = "TT-79-2024-BCA::dieu_33::khoan_8::diem_a::0245"
+    canonical_id = "TT-79-2024-BCA::dieu_33::khoan_9::diem_a::0258"
+    fixture.write_text(
+        json.dumps({"chunk_id": original_id, "doc_id": "TT-79-2024-BCA", "text": "reviewed"}) + "\n",
+        encoding="utf-8",
+    )
+
+    rows = load_jsonl(fixture)
+
+    assert [row["chunk_id"] for row in rows] == [original_id, canonical_id]
+    assert rows[1]["structural_alias_of"] == original_id
+
+
 def test_reviewed_core_enumeration_returns_current_intelligent_traffic_components() -> None:
     from traffic_rag.runtime.retriever import _reviewed_core_enumeration_rows
 

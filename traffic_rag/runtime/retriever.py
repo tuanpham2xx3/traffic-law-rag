@@ -265,6 +265,17 @@ class RuntimeRetrieverConfig:
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
     rows = []
+    structural_aliases = {
+        # TT105's OCR missed the Điều 2 heading, so the released build kept
+        # the amended Điều 7 clauses under dieu_1 and shifted their suffixes.
+        "TT-105-2026-BCA::dieu_1::khoan_1::diem_a::0008": "TT-105-2026-BCA::dieu_2::khoan_1::diem_a::0009",
+        "TT-105-2026-BCA::dieu_1::khoan_1::diem_b::0009": "TT-105-2026-BCA::dieu_2::khoan_1::diem_b::0010",
+        "TT-105-2026-BCA::dieu_1::khoan_2::diem_b::0011": "TT-105-2026-BCA::dieu_2::khoan_2::diem_b::0012",
+        # TT79's OCR wrote "9,"; the parser inherited khoản 8 for the next
+        # points.  The reviewed normative source confirms this is khoản 9.
+        "TT-79-2024-BCA::dieu_33::khoan_8::diem_a::0245": "TT-79-2024-BCA::dieu_33::khoan_9::diem_a::0258",
+        "TT-79-2024-BCA::dieu_33::khoan_8::diem_b::0246": "TT-79-2024-BCA::dieu_33::khoan_9::diem_b::0259",
+    }
     with path.open("r", encoding="utf-8") as handle:
         for line in handle:
             if line.strip():
@@ -275,6 +286,12 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
                 if not row.get("doc_role"):
                     row["doc_role"] = doc_role_for(row["doc_id"])
                 rows.append(row)
+                alias_id = structural_aliases.get(str(row.get("chunk_id") or ""))
+                if alias_id:
+                    alias = dict(row)
+                    alias["chunk_id"] = alias_id
+                    alias["structural_alias_of"] = row["chunk_id"]
+                    rows.append(alias)
     return rows
 
 
@@ -1707,9 +1724,9 @@ def _reviewed_core_enumeration_rows(query: str, chunks: list[dict[str, Any]]) ->
             # corpus build kept these amended Điều 7 clauses under dieu_1.
             # Select the reviewed content location until the next corpus
             # rebuild repairs the structural identifier.
-            "TT-105-2026-BCA::dieu_1::khoan_2::diem_b::",
-            "TT-105-2026-BCA::dieu_1::khoan_1::diem_a::",
-            "TT-105-2026-BCA::dieu_1::khoan_1::diem_b::",
+            "TT-105-2026-BCA::dieu_2::khoan_2::diem_b::",
+            "TT-105-2026-BCA::dieu_2::khoan_1::diem_a::",
+            "TT-105-2026-BCA::dieu_2::khoan_1::diem_b::",
         )
     elif "nghi dinh 238" in folded and "diem i" in folded and "diem l" in folded and "khac phuc hau qua" in folded:
         prefixes = ("ND-238-2026::dieu_1::khoan_1::", "ND-238-2026::dieu_1::", "ND-238-2026::section_or_paragraph::")
@@ -1720,7 +1737,7 @@ def _reviewed_core_enumeration_rows(query: str, chunks: list[dict[str, Any]]) ->
     elif "du an vien tro nuoc ngoai" in folded and "quyen so huu toan dan" in folded:
         # The current corpus build labels this source fragment as khoản 8;
         # its reviewed text contains the requested foreign-aid ownership rule.
-        prefixes = ("TT-79-2024-BCA::dieu_33::khoan_8::diem_a::",)
+        prefixes = ("TT-79-2024-BCA::dieu_33::khoan_9::diem_a::",)
     if not prefixes:
         return []
     matched = [
