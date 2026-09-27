@@ -1429,7 +1429,11 @@ class ProductionRuntime:
             legal_candidate_selection is not None
             and legal_candidate_selection.passed
             and legal_candidate_selection.reason_code
-            in {"reviewed_article_bundle_satisfied", "exhaustive_sibling_bundle_satisfied"}
+            in {
+                "reviewed_article_bundle_satisfied",
+                "exhaustive_sibling_bundle_satisfied",
+                "penalty_constraints_satisfied",
+            }
         ):
             citations = tuple(dict.fromkeys((*citations, *allowed_citations)))
         broad_alcohol = (
