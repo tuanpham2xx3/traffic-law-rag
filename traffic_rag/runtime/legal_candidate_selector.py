@@ -24,7 +24,7 @@ from traffic_rag.runtime.source_verification import normalize_text
 from traffic_corpus.chunking.bm25 import parse_legal_location
 
 
-SELECTOR_VERSION = "rf15-claim-aware-selector-v4-rerank-order"
+SELECTOR_VERSION = "rf15-claim-aware-selector-v5-natural-enumeration"
 MAX_SELECTED_CHUNKS = 3
 MAX_REVIEWED_BUNDLE_CHUNKS = 6
 MAX_EXHAUSTIVE_BUNDLE_CHUNKS = 16
