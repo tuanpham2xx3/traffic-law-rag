@@ -1420,6 +1420,18 @@ class ProductionRuntime:
                 )
             )
         citations = tuple(str(item) for item in generation.get("citations") or [])
+        # For a selector-approved reviewed/exhaustive bundle, the bundle is
+        # the closed evidence contract.  Gemini may cite only the first item
+        # it used and omit a sibling that is still required by the question;
+        # retain the model's citations but add the admitted bundle IDs so the
+        # response remains fully traceable without exposing unrelated chunks.
+        if (
+            legal_candidate_selection is not None
+            and legal_candidate_selection.passed
+            and legal_candidate_selection.reason_code
+            in {"reviewed_article_bundle_satisfied", "exhaustive_sibling_bundle_satisfied"}
+        ):
+            citations = tuple(dict.fromkeys((*citations, *allowed_citations)))
         broad_alcohol = (
             rf15_enabled
             and effective_situation.violation_type == "alcohol"
