@@ -2020,8 +2020,8 @@ class RuntimeRetriever:
         )
         if sibling_rows:
             candidate_pool_rows = _merge_candidate_pool_rows(
-                candidate_pool_rows,
                 sibling_rows,
+                candidate_pool_rows,
                 limit=candidate_pool_k,
             )
             candidate_pool_filters = {
