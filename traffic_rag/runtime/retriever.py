@@ -1581,11 +1581,16 @@ def _article_sibling_recovery_rows(
     existing = {str(row.get("chunk_id") or "") for row in candidate_rows}
     recovered_candidates: list[tuple[int, int, int, str, dict[str, Any]]] = []
     score_floor = min((float(row.get("score") or 0.0) for row in candidate_rows[:20]), default=0.0)
-    anchor_sequences = [
-        int(match.group(1))
-        for row in candidate_rows[:20]
-        if (match := re.search(r"::(\d+)$", str(row.get("chunk_id") or "")))
-    ]
+    # The first retrieved member of each article is the lexical anchor.  Using
+    # every retrieved sequence as an anchor made already-noisy distant points
+    # crowd out the missing point directly after the best match.
+    anchor_sequences_by_prefix: dict[str, int] = {}
+    for row in candidate_rows[:20]:
+        chunk_id = str(row.get("chunk_id") or "")
+        sequence_match = re.search(r"::(\d+)$", chunk_id)
+        for prefix in prefixes:
+            if prefix not in anchor_sequences_by_prefix and chunk_id.casefold().startswith(prefix + "::") and sequence_match:
+                anchor_sequences_by_prefix[prefix] = int(sequence_match.group(1))
     for chunk in chunks:
         chunk_id = str(chunk.get("chunk_id") or "")
         if chunk_id in existing:
@@ -1595,7 +1600,9 @@ def _article_sibling_recovery_rows(
         sequence_match = re.search(r"::(\d+)$", chunk_id)
         sequence = int(sequence_match.group(1)) if sequence_match else 1_000_000
         is_heading = int(re.match(r"^.+::dieu_[^:]+::\d+$", chunk_id, re.IGNORECASE) is None)
-        distance = min((abs(sequence - anchor) for anchor in anchor_sequences), default=1_000_000)
+        matching_prefix = next((prefix for prefix in prefixes if chunk_id.casefold().startswith(prefix + "::")), "")
+        anchor = anchor_sequences_by_prefix.get(matching_prefix)
+        distance = abs(sequence - anchor) if anchor is not None else 1_000_000
         recovered_candidates.append((is_heading, distance, sequence, chunk_id, {
             "chunk_id": chunk_id,
             "doc_id": chunk.get("doc_id"),
