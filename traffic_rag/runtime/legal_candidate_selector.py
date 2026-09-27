@@ -654,6 +654,30 @@ def _reviewed_article_bundle(query: str, pool: list[dict[str, Any]]) -> tuple[di
 
     folded = normalize_text(query)
     prefixes: tuple[str, ...] = ()
+    if "he thong quan ly giao thong thong minh" in folded and any(term in folded for term in ("cau thanh", "bao gom")):
+        prefixes = ("ND-241-2026::dieu_24::khoan_2::diem_",)
+    elif (
+        "luat duong bo" in folded
+        and "thanh phan" in folded
+        and "duong bo" in folded
+        and "cong trinh duong bo" in folded
+    ):
+        prefixes = (
+            "LAW-DUONGBO-2024::dieu_2::khoan_2::",
+            "LAW-DUONGBO-2024::dieu_2::khoan_3::",
+        )
+    elif "he thong bao hieu duong bo" in folded and any(term in folded for term in ("thanh phan", "bao gom")):
+        prefixes = ("LAW-TTATGTDB-2024-P1::dieu_11::khoan_1::",)
+    elif (
+        "thu hoi chung nhan dang ky xe" in folded
+        and any(term in folded for term in ("cac truong hop", "bat buoc"))
+    ):
+        prefixes = ("LAW-TTATGTDB-2024-P2::dieu_39::khoan_6::diem_",)
+    elif (
+        "kiem dinh ngoai co so dang kiem" in folded
+        and any(term in folded for term in ("cac truong hop", "liet ke", "tat ca"))
+    ):
+        prefixes = ("TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::",)
     if (
         any(term in folded for term in ("nd 165 2024", "nghi dinh 165 2024"))
         and "long duong" in folded

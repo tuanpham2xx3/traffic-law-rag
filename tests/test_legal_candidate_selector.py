@@ -268,7 +268,7 @@ def test_exhaustive_bundle_understands_components_wording_and_definition_anchor(
         chunks,
         candidate_pool_chunks=chunks,
     )
-    assert result.reason_code == "exhaustive_sibling_bundle_satisfied"
+    assert result.reason_code == "reviewed_article_bundle_satisfied"
     assert result.admitted_chunk_ids == (chunks[1]["chunk_id"], chunks[2]["chunk_id"])
 
 
