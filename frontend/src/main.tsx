@@ -3,7 +3,8 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import OpsUsageDashboard from './OpsUsageDashboard.tsx'
-import { DEFAULT_OPS_HOST, isOpsSurface } from './lib/routes.ts'
+import { CitationPdfViewer } from './components/CitationPdfViewer.tsx'
+import { citationIdFromViewerUrl, DEFAULT_OPS_HOST, isOpsSurface } from './lib/routes.ts'
 
 const OPS_HOST = import.meta.env.VITE_TRAFFIC_RAG_OPS_HOST ?? DEFAULT_OPS_HOST
 const renderOpsSurface = isOpsSurface({
@@ -11,9 +12,12 @@ const renderOpsSurface = isOpsSurface({
   pathname: window.location.pathname,
   opsHost: OPS_HOST,
 })
+const viewerCitationId = citationIdFromViewerUrl(window.location)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {renderOpsSurface ? <OpsUsageDashboard /> : <App />}
+    {renderOpsSurface ? <OpsUsageDashboard /> : window.location.pathname === '/viewer'
+      ? <CitationPdfViewer citationId={viewerCitationId} />
+      : <App />}
   </StrictMode>,
 )

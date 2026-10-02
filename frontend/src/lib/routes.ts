@@ -53,6 +53,16 @@ export function sourcePath(conversationId: string, citationId: string): string {
   return `${chatPath(conversationId)}/sources/${encodeSegment(citationId)}`
 }
 
+export function citationViewerPath(citationId: string): string {
+  return `/viewer?citation=${encodeURIComponent(citationId)}`
+}
+
+export function citationIdFromViewerUrl(location: Pick<Location, 'pathname' | 'search'>): string | null {
+  if (normalizePath(location.pathname) !== '/viewer') return null
+  const citationId = new URLSearchParams(location.search).get('citation')?.trim()
+  return citationId || null
+}
+
 export function isOpsSurface(input: { hostname: string; pathname: string; opsHost: string }): boolean {
   return input.hostname === input.opsHost || (isLocalPreviewHost(input.hostname) && isOpsPreviewPath(input.pathname))
 }

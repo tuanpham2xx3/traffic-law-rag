@@ -1,4 +1,5 @@
 import { citationDisplay, formatLegalDate } from '../lib/citationDisplay'
+import { citationViewerPath } from '../lib/routes'
 import type { Citation } from '../types'
 
 export function SourcePanel({
@@ -79,7 +80,9 @@ function SourceDetail({ citation }: { citation: Citation }) {
   const effectiveDate =
     citation.effectiveDateVerified === true ? formatLegalDate(citation.effectiveDate) : null
   const breadcrumb = citationBreadcrumb(citation)
-  const sourceHref = citation.pdfPageUrl ?? citation.sourceUrl
+  const sourceHref = citation.pdfUrl || citation.pdfPageUrl || citation.sourceUrl
+    ? citationViewerPath(citation.id)
+    : undefined
 
   return (
     <div className="source-detail" aria-label={`Chi tiết nguồn: ${display.compact}`}>

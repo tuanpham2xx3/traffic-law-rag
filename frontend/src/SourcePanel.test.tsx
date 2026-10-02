@@ -8,6 +8,20 @@ afterEach(() => {
 })
 
 describe('SourcePanel', () => {
+  it('opens a stable first-party viewer route in a new tab when a PDF exists', () => {
+    const citation: Citation = {
+      id: 'TT-79-2024-BCA::dieu_6::khoan_3::0045',
+      title: 'Thông tư 79/2024/TT-BCA',
+      provision: 'Điều 6 khoản 3',
+      pdfUrl: 'https://pdf.tuanpq.com/laws/example.pdf',
+      pageStart: 5,
+    }
+    render(<SourcePanel citations={[citation]} selected={citation} onSelect={vi.fn()} />)
+    const link = screen.getByRole('link')
+    expect(link.getAttribute('href')).toBe('/viewer?citation=TT-79-2024-BCA%3A%3Adieu_6%3A%3Akhoan_3%3A%3A0045')
+    expect(link.getAttribute('target')).toBe('_blank')
+  })
+
   it('renders resolved public legal text and provision metadata as text', async () => {
     const citations: Citation[] = [
       {

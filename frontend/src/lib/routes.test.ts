@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   chatPath,
+  citationIdFromViewerUrl,
+  citationViewerPath,
   DEFAULT_OPS_HOST,
   isOpsSurface,
   parsePublicRoute,
@@ -9,6 +11,13 @@ import {
 } from './routes'
 
 describe('parsePublicRoute', () => {
+  it('builds and reads a stable citation viewer URL', () => {
+    const id = 'TT-79-2024-BCA::dieu_6::khoan_3::0045'
+    const url = new URL(citationViewerPath(id), 'https://pl.tuanpq.com')
+    expect(url.pathname).toBe('/viewer')
+    expect(citationIdFromViewerUrl(url)).toBe(id)
+  })
+
   it.each([
     ['/', { surface: 'home' }],
     ['/chat', { surface: 'chat' }],
