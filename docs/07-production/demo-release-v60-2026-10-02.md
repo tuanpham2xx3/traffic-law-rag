@@ -13,6 +13,11 @@ Gold v60 đạt 15/15 terminal, fact recall 1.0, citation recall 1.0,
 citation precision 1.0, refusal 3/3, P50 3.729 giây, P95 9.158 giây và
 không có hard failure.
 
+Sau khi bổ sung URL PDF R2 theo trang, Gold v61 tiếp tục đạt 15/15 terminal,
+fact recall 1.0, citation recall/precision 1.0, refusal 3/3, P50 4.689 giây,
+P95 10.896 giây và không có hard failure. Runtime production hiện là
+`/home/daytona/traffic-rag/app/releases/rag-v60-pdf-citation`.
+
 Kiểm thử local đạt 126/126 FE, lint/build thành công và 1.556/1.556 BE.
 
 ## Phạm vi release
@@ -27,6 +32,10 @@ Snapshot này được lấy trực tiếp từ runtime live sau hotfix. Đây l
 promote/rollback. `rag-v60-gold-pass.zip` là overlay tạo từ source local để kiểm
 tra tính tái lập; không promote overlay đó vì candidate cho thấy local retriever
 v2 chưa chứa toàn bộ tối ưu `v3-text-normalized` đang chạy trên live.
+
+Hotfix PDF tái lập nằm tại `reports/releases/rag-v60-pdf-citation-hotfix.zip`,
+SHA-256 `d21f73a504320eac055a31bad646fdade2ddbfa862c9feb01e95450a80d9c2d2`.
+Nó chỉ thay `traffic_rag/runtime/citations.py` trên canonical snapshot.
 
 Runtime overlay chỉ chứa `traffic_rag/`. Corpus, PDF, secret và state không nằm
 trong archive ứng dụng:

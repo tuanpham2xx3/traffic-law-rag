@@ -1,0 +1,25 @@
+{
+  "schema_version": "traffic-rag-runtime-hotfix-v1",
+  "release_id": "rag-v60-pdf-citation",
+  "base_release": "rag-v60-live-runtime",
+  "changed_files": [
+    "traffic_rag/runtime/citations.py"
+  ],
+  "archive_size": 4005,
+  "archive_sha256": "d21f73a504320eac055a31bad646fdade2ddbfa862c9feb01e95450a80d9c2d2",
+  "production_release_path": "/home/daytona/traffic-rag/app/releases/rag-v60-pdf-citation",
+  "verification": {
+    "health_ready": 200,
+    "retriever_config_version": "r2-runtime-adapter-v3-text-normalized",
+    "pdf_content_type": "application/pdf",
+    "pdf_range_status": 206,
+    "citation_page_url_verified": true,
+    "gold_artifact": "data/laws/eval/live_playwright_gold/20261002-gold-v61-pdf-final",
+    "gold_terminal": "15/15",
+    "required_fact_recall": 1.0,
+    "citation_recall": 1.0,
+    "citation_precision": 1.0,
+    "refusal_correct": "3/3",
+    "hard_failure_count": 0
+  }
+}
