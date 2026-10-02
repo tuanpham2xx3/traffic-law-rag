@@ -4,8 +4,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .rf15_planner import extract_situation
-
 RF15_PENDING_INTENT = "rf15_leaf_v1"
 RF15_PENDING_PREFIX = "__rf15_"
 
@@ -26,10 +24,10 @@ def resolve_reply(*, stored_slots: dict[str, str], message: str) -> tuple[dict[s
     missing = tuple(value for value in stored_slots.get(f"{RF15_PENDING_PREFIX}missing_slots", "").split(",") if value)
     values = dict(stored_slots)
     if missing == ("speed_excess_kmh",):
-        speed = extract_situation(message).speed_excess_kmh
-        if speed is None:
-            match = re.search(r"(?<!\d)(\d+(?:[,.]\d+)?)\s*(?:km\s*/?\s*h|kmh)\b", message.casefold())
-            speed = float(match.group(1).replace(",", ".")) if match else None
+        # This is a typed continuation slot, not a fresh legal query. Parse
+        # only the requested scalar instead of invoking the legacy parser.
+        match = re.search(r"(?<!\d)(\d+(?:[,.]\d+)?)\s*(?:km\s*/?\s*h|kmh)\b", message.casefold())
+        speed = float(match.group(1).replace(",", ".")) if match else None
         if speed is None:
             return values, None
         values[f"{RF15_PENDING_PREFIX}speed_excess_kmh"] = f"{speed:g}"

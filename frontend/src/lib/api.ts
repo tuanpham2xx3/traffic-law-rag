@@ -153,6 +153,39 @@ export type CheckoutResult = {
 }
 
 let supabaseAccessToken: string | null = null
+const TAB_ID_STORAGE_KEY = 'traffic-rag-tab-id'
+
+function createUuid(): string {
+  if (typeof globalThis.crypto?.randomUUID === 'function') return globalThis.crypto.randomUUID()
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (character) => {
+    const random = Math.floor(Math.random() * 16)
+    const value = character === 'x' ? random : (random & 0x3) | 0x8
+    return value.toString(16)
+  })
+}
+
+/** A stable, non-secret UUID scoped to the current browser tab. */
+function tabId(): string {
+  try {
+    const existing = globalThis.sessionStorage?.getItem(TAB_ID_STORAGE_KEY)
+    if (existing && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(existing)) {
+      return existing
+    }
+    const created = createUuid()
+    globalThis.sessionStorage?.setItem(TAB_ID_STORAGE_KEY, created)
+    return created
+  } catch {
+    return createUuid()
+  }
+}
+
+function demoIdentityHeaders(extra: Record<string, string> = {}): Record<string, string> {
+  return {
+    ...extra,
+    'x-tab-id': tabId(),
+    ...(supabaseAccessToken ? { authorization: `Bearer ${supabaseAccessToken}` } : {}),
+  }
+}
 
 /** Keep the active token in memory; auth PKCE state is tab-scoped session storage. */
 export function setSupabaseAccessToken(token: string | null): void {
@@ -355,7 +388,7 @@ export async function renameConversation(conversationId: string, title: string, 
     const now = Date.now()
     return { id: conversationId, title, createdAt: now, updatedAt: now, messages: [] }
   }
-  const headers = authenticatedHeaders({ 'content-type': 'application/json' })
+  const headers = demoIdentityHeaders({ 'content-type': 'application/json' })
   if (csrfToken) headers['x-csrf-token'] = csrfToken
   const payload = await historyRequest<BackendConversation>(
     `/v1/conversations/${encodeURIComponent(conversationId)}`,
@@ -370,7 +403,7 @@ export async function renameConversation(conversationId: string, title: string, 
 
 export async function deleteConversation(conversationId: string, csrfToken?: string): Promise<void> {
   if (MOCK_API) return
-  const headers = authenticatedHeaders()
+  const headers = demoIdentityHeaders()
   if (csrfToken) headers['x-csrf-token'] = csrfToken
   await historyRequest<void>(`/v1/conversations/${encodeURIComponent(conversationId)}`, {
     method: 'DELETE',
@@ -467,6 +500,7 @@ export async function ask(session: Extract<SessionState, { status: 'ready' }> | 
     credentials: 'include',
     headers: {
       'content-type': 'application/json',
+      'x-tab-id': tabId(),
       ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
       ...(supabaseAccessToken ? { authorization: `Bearer ${supabaseAccessToken}` } : {}),
     },
@@ -595,27 +629,34 @@ export function subscribeToRequest(
 
 export async function submitFeedback(input: {
   messageId?: string
+  requestId?: string
   csrfToken?: string
   rating: FeedbackRating
   categories?: FeedbackCategory[]
   comment?: string
 }): Promise<void> {
   if (MOCK_API) return
-  if (!input.messageId) throw new ApiRequestError(400, 'feedback_unavailable', 'Feedback requires a backend message id')
+  const authenticated = hasAuthenticatedUser()
+  if (authenticated ? !input.messageId : !input.requestId) {
+    throw new ApiRequestError(400, 'feedback_unavailable', 'Feedback requires an owned backend identifier')
+  }
   if (input.categories?.some((category) => !FEEDBACK_CATEGORY_ALLOWLIST.has(category))) {
     throw new ApiRequestError(400, 'invalid_feedback_category', 'Feedback category is not allowed')
   }
-  const headers: Record<string, string> = authenticatedHeaders({ 'content-type': 'application/json' })
+  const headers: Record<string, string> = {
+    'content-type': 'application/json',
+    ...(authenticated ? authenticatedHeaders() : {}),
+  }
   if (input.csrfToken) headers['x-csrf-token'] = input.csrfToken
   const response = await fetch(`${API_BASE}/v1/feedback`, {
     method: 'POST',
     credentials: 'include',
     headers,
     body: JSON.stringify({
-      message_id: input.messageId,
+      ...(authenticated ? { message_id: input.messageId } : { request_id: input.requestId }),
       rating: input.rating,
       categories: input.categories,
-      comment: input.comment,
+      ...(authenticated && input.comment ? { comment: input.comment } : {}),
     }),
   })
   if (!response.ok) {
@@ -843,14 +884,20 @@ function normalizeProgressPayload(payload: AnswerPayload): AnswerPayload {
 function isClarificationPayload(payload: Pick<AnswerPayload, 'status' | 'stage' | 'clarification'>): boolean {
   return Boolean(
     payload.clarification &&
-      (payload.status === 'clarification_pending' ||
-        payload.status === 'needs_clarification' ||
-        payload.stage === 'needs_clarification'),
+      isClarificationState(payload),
+  )
+}
+
+function isClarificationState(payload: Pick<AnswerPayload, 'status' | 'stage'>): boolean {
+  return (
+    payload.status === 'clarification_pending' ||
+    payload.status === 'needs_clarification' ||
+    payload.stage === 'needs_clarification'
   )
 }
 
 function isCompletePayload(payload: AnswerPayload): boolean {
-  return TERMINAL_STATUSES.has(payload.status ?? '') || isClarificationPayload(payload)
+  return TERMINAL_STATUSES.has(payload.status ?? '') || isClarificationState(payload)
 }
 
 function resolveApiUrl(pathOrUrl: string): string {
@@ -913,6 +960,11 @@ function mapCitationDetail(item: Record<string, unknown>): Citation {
     corpusVersion: stringField(item, 'corpus_version'),
     corpusFingerprint: stringField(item, 'corpus_fingerprint'),
     sourceUnavailable: item.source_unavailable === true,
+    pageStart: typeof item.page_start === 'number' ? item.page_start : undefined,
+    pageEnd: typeof item.page_end === 'number' ? item.page_end : undefined,
+    pdfUrl: stringField(item, 'pdf_url'),
+    pdfPageUrl: stringField(item, 'pdf_page_url'),
+    sourceUrl: stringField(item, 'source_url'),
   }
 }
 
@@ -936,11 +988,12 @@ type BackendMessage = {
 }
 
 async function historyRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const suppliedHeaders = Object.fromEntries(new Headers(init.headers).entries())
   const response = await fetch(`${API_BASE}${path}`, {
     method: init.method ?? 'GET',
     credentials: 'include',
     ...init,
-    headers: init.headers ?? authenticatedHeaders({ accept: 'application/json' }),
+    headers: demoIdentityHeaders({ accept: 'application/json', ...suppliedHeaders }),
   })
   if (!response.ok) throw await historyError(response)
   if (response.status === 204) return undefined as T

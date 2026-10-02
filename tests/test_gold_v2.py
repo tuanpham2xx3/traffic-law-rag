@@ -135,6 +135,13 @@ def test_forbidden_claim_match_respects_negation_scope_and_units():
         "Khong can tai khoan dinh danh dien tu muc do 2.",
         "- Chu xe dung tai khoan dinh danh dien tu muc do 2.",
     )["triggered"]
+
+
+def test_forbidden_claim_match_respects_overtaking_signal_polarity():
+    forbidden = "Xe trước bật tín hiệu rẽ trái để cho xe sau vượt."
+    correct = "Nếu không đủ an toàn, xe trước bật tín hiệu rẽ trái để báo chưa được vượt."
+
+    assert not forbidden_claim_match(forbidden, correct)["triggered"]
     assert forbidden_claim_match(
         "Khong can tai khoan dinh danh dien tu muc do 2.",
         "- Khong can tai khoan dinh danh dien tu muc do 2.",
@@ -159,6 +166,40 @@ def test_forbidden_claim_match_respects_negation_scope_and_units():
         "Vẫn trừ điểm giấy phép đang bị tước quyền sử dụng.",
         "- Không trừ điểm khi giấy phép đang trong thời hạn bị tước quyền sử dụng.",
     )["triggered"]
+    assert not forbidden_claim_match(
+        "A1 va D1 co cung thoi gian, so cau va nguong diem.",
+        "A1 va D1 co su khac biet: A1 19 phut, trong khi D1 26 phut.",
+    )["triggered"]
+    assert not forbidden_claim_match(
+        "Khoan 3 Dieu 10 da co hieu luc vao 01/06/2025.",
+        "Tai ngay 01/06/2025, chua the vien dan khoan 3 Dieu 10 nhu mot quy dinh da co hieu luc.",
+    )["triggered"]
+    assert not forbidden_claim_match(
+        "Khoan 3 Dieu 10 da co hieu luc vao 01/06/2025.",
+        "Tai ngay 01/06/2025, khoan 3 Dieu 10 chua phat sinh hieu luc.",
+    )["triggered"]
+    assert not forbidden_claim_match(
+        "Moi thu tuc dang ky xe truc tuyen deu khong phai dua xe den kiem tra.",
+        "Khi cong dan Viet Nam cap moi dang ky truc tuyen toan trinh thi khong phai dua xe den kiem tra.",
+    )["triggered"]
+
+
+def test_fact_recall_treats_full_million_amounts_as_million_wording():
+    case = {
+        "id": "money-equivalence",
+        "answerable": True,
+        "required_facts": [{"text": "Nguong thap bi phat 6-8 trieu dong; nguong cao bi phat 30-40 trieu dong."}],
+        "forbidden_claims": [],
+        "expected_citations": [],
+    }
+
+    result = evaluate_answer(
+        case,
+        "Muc phat cho hanh vi o nguong dau la tu 6.000.000 dong den 8.000.000 dong; "
+        "trong khi muc phat o nguong cao la tu 30.000.000 dong den 40.000.000 dong.",
+    )
+
+    assert result["facts"][0]["passed"] is True
 
 
 def test_answer_eval_reports_missing_responses(tmp_path):

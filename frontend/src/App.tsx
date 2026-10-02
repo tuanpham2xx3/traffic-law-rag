@@ -76,6 +76,8 @@ import type {
 const DEV_AUTH_BYPASS =
   import.meta.env.MODE === 'development' && import.meta.env.VITE_DEV_AUTH_BYPASS === 'true'
 const TERMINAL_STAGES = new Set<RequestStage>(['completed', 'refused', 'failed', 'expired', 'cancelled', 'rejected'])
+const SESSION_RETRY_INITIAL_MS = 1000
+const SESSION_RETRY_MAX_MS = 10000
 const QUICK_TAGS = [
   { value: 'driver_points', label: 'Điểm lái xe' },
   { value: 'motorbike', label: 'Xe máy' },
@@ -173,6 +175,7 @@ function App() {
   const [planCatalogLoadedAt, setPlanCatalogLoadedAt] = useState(0)
   const [accountPlan, setAccountPlan] = useState<AccountPlan | null>(null)
   const [isSending, setIsSending] = useState(false)
+  const [historyReady, setHistoryReady] = useState(false)
   const [composer, setComposer] = useState('')
   const [renamingId, setRenamingId] = useState<string | null>(null)
   const [operationError, setOperationError] = useState('')
@@ -353,16 +356,14 @@ function App() {
 
   useEffect(() => {
     if (!authReady) return
+    if (route.surface !== 'chat') return
     let cancelled = false
-    if (!authenticated) {
-      setConversations([])
-      setActiveId('')
-      return () => {
-        cancelled = true
-      }
-    }
-    void refreshAuthForServerRead()
-      .then((ready) => (ready ? loadConversations() : []))
+    if (!authenticated && session.status !== 'ready') return
+    setHistoryReady(false)
+    const historyLoad = authenticated
+      ? refreshAuthForServerRead().then((ready) => (ready ? loadConversations() : []))
+      : loadConversations()
+    void historyLoad
       .then((stored) => {
         if (cancelled) return
         if (stored.length > 0) {
@@ -383,10 +384,13 @@ function App() {
         setOperationError(`Chưa tải được lịch sử hội thoại: ${recovery.message}`)
         if (recovery.requiresSessionRecovery) setSession({ status: 'missing', message: recovery.message })
       })
+      .finally(() => {
+        if (!cancelled) setHistoryReady(true)
+      })
     return () => {
       cancelled = true
     }
-  }, [authReady, authenticated, authRevision])
+  }, [authReady, authenticated, authRevision, route.surface, session.status])
 
   useEffect(() => {
     if (session.status !== 'ready' || session.mock) return
@@ -402,6 +406,46 @@ function App() {
       window.clearTimeout(timer)
     }
   }, [session])
+
+  useEffect(() => {
+    if (session.status === 'checking' || session.status === 'ready') return
+    let cancelled = false
+    let inFlight = false
+    let attempt = 0
+    let retryTimer: number | undefined
+
+    const reconnect = async () => {
+      if (cancelled || inFlight) return
+      inFlight = true
+      const renewed = await createSession()
+      inFlight = false
+      if (cancelled) return
+      setSession(renewed)
+      if (renewed.status !== 'ready') {
+        attempt += 1
+        scheduleReconnect()
+      }
+    }
+    const scheduleReconnect = () => {
+      window.clearTimeout(retryTimer)
+      const delay = Math.min(SESSION_RETRY_MAX_MS, SESSION_RETRY_INITIAL_MS * 2 ** attempt)
+      retryTimer = window.setTimeout(() => void reconnect(), delay)
+    }
+    const reconnectNow = () => {
+      window.clearTimeout(retryTimer)
+      void reconnect()
+    }
+
+    scheduleReconnect()
+    window.addEventListener('online', reconnectNow)
+    window.addEventListener('focus', reconnectNow)
+    return () => {
+      cancelled = true
+      window.clearTimeout(retryTimer)
+      window.removeEventListener('online', reconnectNow)
+      window.removeEventListener('focus', reconnectNow)
+    }
+  }, [session.status])
 
   useEffect(() => {
     try {
@@ -442,16 +486,7 @@ function App() {
 
   useEffect(() => {
     if (!authReady) return
-    const chatRouteKnown =
-      route.surface !== 'chat' ||
-      !route.conversationId ||
-      conversations.some((conversation) => conversation.id === route.conversationId)
-    if (!authenticated && (route.surface === 'history' || (route.surface === 'chat' && !chatRouteKnown))) {
-      setOperationError('')
-      navigate(homePath(), { replace: true })
-      return
-    }
-    if (authenticated && route.surface === 'history') {
+    if (route.surface === 'history') {
       navigate(chatPath(), { replace: true })
       return
     }
@@ -459,13 +494,6 @@ function App() {
       navigate(chatPath(), { replace: true })
     }
   }, [authReady, authenticated, route, conversations])
-
-  useEffect(() => {
-    if (!authReady || authenticated || route.surface !== 'chat' || route.conversationId || conversations.length > 0) return
-    const first = createConversation()
-    setConversations([first])
-    setActiveId(first.id)
-  }, [authReady, authenticated, route, conversations.length])
 
   useEffect(() => {
     timelineRef.current?.scrollTo({ top: timelineRef.current.scrollHeight, behavior: 'smooth' })
@@ -484,7 +512,7 @@ function App() {
     }
     setOperationError('')
     if (activeId !== routed.id) setActiveId(routed.id)
-    if (!hasAuthenticatedUser() || routed.messages.length > 0 || isLocalConversationId(routed.id)) return
+    if (routed.messages.length > 0 || isLocalConversationId(routed.id)) return
     void loadConversationMessages(routed.id)
       .then((messages) => {
         setConversations((current) =>
@@ -650,11 +678,6 @@ function App() {
     } catch (error) {
       setOperationError(`Chưa tải được lịch sử hội thoại: ${userFacingError(error)}`)
     }
-  }
-
-  function refreshSession() {
-    setSession({ status: 'checking' })
-    void createSession().then(setSession)
   }
 
   function selectCitation(citation: Citation) {
@@ -923,7 +946,7 @@ function App() {
     ) {
       return
     }
-    if (message.stage !== 'completed' || !message.backendMessageId) {
+    if (message.stage !== 'completed' || (!message.backendMessageId && !message.requestId)) {
       updateAssistant(active.id, message.id, { feedbackState: 'failed', errorClass: 'feedback unavailable' })
       return
     }
@@ -940,6 +963,7 @@ function App() {
     try {
       await submitFeedback({
         messageId: message.backendMessageId,
+        requestId: message.requestId,
         csrfToken: session.status === 'ready' ? session.csrfToken : undefined,
         rating: 'like',
         categories: ['helpful'],
@@ -959,7 +983,7 @@ function App() {
   }
 
   async function submitFeedbackDetail(message: ChatMessage) {
-    if (!active || !message.backendMessageId) return
+    if (!active || (!message.backendMessageId && !message.requestId)) return
     const categories = message.feedbackCategories ?? []
     const comment = message.feedbackComment?.trim()
     if (categories.length === 0 && !comment) return
@@ -967,6 +991,7 @@ function App() {
     try {
       await submitFeedback({
         messageId: message.backendMessageId,
+        requestId: message.requestId,
         csrfToken: session.status === 'ready' ? session.csrfToken : undefined,
         rating: 'dislike',
         categories,
@@ -1016,7 +1041,7 @@ function App() {
   }
 
   const ready = authenticated || session.status === 'ready'
-  const canSend = ready && composer.trim().length > 0 && !isSending
+  const canSend = ready && historyReady && composer.trim().length > 0 && !isSending
   const showChatRoute = route.surface === 'chat'
   const sourceAvailable = sourceCitations.length > 0
   const showSourcePanel = showChatRoute && sourceOpen && sourceAvailable
@@ -1030,7 +1055,7 @@ function App() {
         securityReady={session.status === 'ready' && !isSessionExpired(session)}
         securityControl={
           <div className="home-security" data-status={session.status} aria-live="polite">
-            <SessionStatus session={session} onRetry={refreshSession} />
+            <SessionStatus session={session} />
           </div>
         }
         showBack={route.surface === 'login'}
@@ -1192,14 +1217,14 @@ function App() {
 
           {operationError ? <div className="operation-error" role="alert">{operationError}</div> : null}
 
-          {!authenticated ? (
+          {!authenticated && session.status === 'checking' ? (
             <section
               className="session-band"
-              data-visible={session.status !== 'ready'}
+              data-visible="true"
               data-status={session.status}
               aria-live="polite"
             >
-              <SessionStatus session={session} onRetry={refreshSession} />
+              <SessionStatus session={session} />
             </section>
           ) : null}
 
@@ -1517,18 +1542,6 @@ function RouteFallback({ path, onBackToChat }: { path: string; onBackToChat: () 
   )
 }
 
-function AuthHistoryPrompt() {
-  return (
-    <section className="history-auth-prompt" aria-labelledby="history-auth-title">
-      <div>
-        <p className="eyebrow">Lịch sử tài khoản</p>
-        <h2 id="history-auth-title">Đăng nhập để mở lịch sử</h2>
-        <p>Đăng nhập để vào chat và tải lịch sử theo tài khoản trên máy chủ.</p>
-      </div>
-    </section>
-  )
-}
-
 function hasSourceDetail(citation: Citation): boolean {
   return Boolean(
     citation.fullText ||
@@ -1577,7 +1590,7 @@ function SidebarContent({
   onUpgrade: () => void
   onLogout: () => void
 }) {
-  const showHistory = authenticated
+  const showHistory = true
   const [accountMenuOpen, setAccountMenuOpen] = useState(false)
   const accountMenuRef = useRef<HTMLDivElement | null>(null)
   const accountInfo = account ?? { name: 'GptPlus', plan: 'Plus', initials: 'GP' }
@@ -1608,12 +1621,9 @@ function SidebarContent({
           Đoạn chat mới
         </button>
         {authAvailable && !authenticated && authEntryVisible ? (
-          <>
-            <AuthHistoryPrompt />
-            <button type="button" className="history-login-link" onClick={onLogin}>
-              Đăng nhập bằng Google
-            </button>
-          </>
+          <button type="button" className="history-login-link" onClick={onLogin}>
+            Đăng nhập để đồng bộ lịch sử
+          </button>
         ) : null}
         {showHistory ? (
           <label className="search-box">
@@ -1652,12 +1662,7 @@ function SidebarContent({
                 <Trash2 size={15} />
               </button>
             </div>
-          )) : (
-            <div className="ephemeral-history-note" aria-label="Chat bị khóa">
-              <strong>Chat đang khóa</strong>
-              <span>Đăng nhập bằng Google để bắt đầu hỏi đáp.</span>
-            </div>
-          )}
+          )) : null}
         </div>
       </div>
       {authenticated ? (
@@ -1736,7 +1741,7 @@ function AccountAvatar({ account }: { account: AccountSummary }) {
   )
 }
 
-function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: () => void }) {
+function SessionStatus({ session }: { session: SessionState }) {
   if (session.status === 'checking') {
     return (
       <div className="security-status" data-state="checking">
@@ -1752,24 +1757,7 @@ function SessionStatus({ session, onRetry }: { session: SessionState; onRetry: (
       </div>
     )
   }
-  if (session.status === 'error') {
-    return (
-      <div className="security-status" data-state="error">
-        <span className="security-status-message">{session.message}</span>
-        <button type="button" className="inline-action security-retry" onClick={onRetry}>
-          Xác minh lại phiên
-        </button>
-      </div>
-    )
-  }
-  return (
-    <div className="security-status" data-state="missing">
-      <span className="security-status-message">{session.message}</span>
-      <button type="button" className="inline-action security-retry" onClick={onRetry}>
-        Xác minh lại phiên
-      </button>
-    </div>
-  )
+  return null
 }
 
 export default App

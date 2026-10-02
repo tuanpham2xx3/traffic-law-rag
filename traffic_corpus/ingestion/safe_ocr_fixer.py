@@ -44,6 +44,7 @@ _LITERAL_FIXES: list[tuple[str, str, str]] = [
 ]
 
 _PHRASE_FIXES: list[tuple[str, re.Pattern[str], str]] = [
+    ("point_i_inverted_bang", re.compile(r"\bđiểm\s+¡(?:\s+¡)?(?=\s|[,;.])", re.I), "điểm i"),
     ("giay_khai_wrong_tone", re.compile(r"\bgiây\s+khai\b", re.I), "giấy khai"),
     ("giay_to_wrong_tone", re.compile(r"\bgiây\s+tờ\b", re.I), "giấy tờ"),
     ("giay_phep_wrong_tone", re.compile(r"\bgiây\s+phép\b", re.I), "giấy phép"),
@@ -52,6 +53,7 @@ _PHRASE_FIXES: list[tuple[str, re.Pattern[str], str]] = [
 ]
 
 _LINE_FIXES: list[tuple[str, re.Pattern[str], str]] = [
+    ("point_marker_i_inverted_bang", re.compile(r"^(\s*)¡\)\s+", re.M), r"\1i) "),
     ("point_marker_A_to_a", re.compile(r"^(\s*)A\)\s+", re.M), r"\1a) "),
     ("point_marker_leading_comma_to_plain", re.compile(r"^(\s*),([a-zđ])\)\s+", re.M), r"\1\2) "),
     ("point_marker_dot_to_paren", re.compile(r"^(\s*)([a-zđ])\.\s+", re.M), r"\1\2) "),

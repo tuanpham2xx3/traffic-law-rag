@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -49,6 +50,8 @@ class CitationDetail:
     corpus_version: str
     corpus_fingerprint: str
     verifier_status: str = "passed"
+    pdf_url: str | None = None
+    pdf_page_url: str | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -68,6 +71,8 @@ class CitationDetail:
             "corpus_version": self.corpus_version,
             "corpus_fingerprint": self.corpus_fingerprint,
             "verifier_status": self.verifier_status,
+            "pdf_url": self.pdf_url,
+            "pdf_page_url": self.pdf_page_url,
             "verified": True,
         }
 
@@ -177,6 +182,9 @@ def _detail_from_chunk(
         effective_date_verified = chunk.get("effective_date_verified") is True
     else:
         effective_date_verified = validity.get("effective_date_verified") is True
+    page_start = _optional_int(chunk.get("page_start"))
+    pdf_url = _pdf_url_for_chunk(chunk)
+    pdf_page_url = f"{pdf_url}#page={page_start}" if pdf_url and page_start else pdf_url
     detail = CitationDetail(
         id=citation_id,
         doc_id=_safe_text(chunk.get("doc_id") or ""),
@@ -186,17 +194,55 @@ def _detail_from_chunk(
         article_path=article_path,
         heading_chain=heading_chain,
         text=text,
-        page_start=_optional_int(chunk.get("page_start")),
+        page_start=page_start,
         page_end=_optional_int(chunk.get("page_end")),
         effective_date=_optional_text(effective_date),
         effective_date_verified=effective_date_verified,
         content_hash=_safe_text(chunk.get("content_hash") or ""),
         corpus_version=corpus_version,
         corpus_fingerprint=corpus_fingerprint,
+        pdf_url=pdf_url,
+        pdf_page_url=pdf_page_url,
     )
     if _contains_local_path(detail.as_dict()):
         raise CitationResolutionError(f"unsafe citation payload for {citation_id}")
     return detail
+
+
+_PDF_KEYS = {
+    "LAW-DUONGBO-2024": "LAW-DUONGBO-2024_bundle/LAW-DUONGBO-2024.pdf",
+    "LAW-TTATGTDB-2024": "LAW-TTATGTDB-2024_bundle/LAW-TTATGTDB-2024__phan1.pdf",
+    "ND-166-2024": "LAW-TTATGTDB-2024_bundle/ND-166-2024.pdf",
+    "ND-168-2024": "LAW-TTATGTDB-2024_bundle/ND-168-2024.pdf",
+    "TT-45-2024-BGTVT": "LAW-TTATGTDB-2024_bundle/TT-45-2024-BGTVT.pdf",
+    "TT-46-2024-BGTVT": "LAW-TTATGTDB-2024_bundle/TT-46-2024-BGTVT.pdf",
+    "TT-47-2024-BGTVT": "LAW-TTATGTDB-2024_bundle/TT-47-2024-BGTVT.pdf",
+    "TT-50-2024-BGTVT": "LAW-TTATGTDB-2024_bundle/TT-50-2024-BGTVT.pdf",
+    "TT-52-2024-BGTVT": "LAW-TTATGTDB-2024_bundle/TT-52-2024-BGTVT.pdf",
+    "TT-65-2024-BCA": "LAW-TTATGTDB-2024_bundle/TT-65-2024-BCA.pdf",
+    "TT-79-2024-BCA": "LAW-TTATGTDB-2024_bundle/TT-79-2024-BCA.pdf",
+    "ND-165-2024": "ND-165-2024/ND-165-2024.pdf",
+    "ND-238-2026": "ND-238-2026/ND-238-2026.pdf",
+    "ND-241-2026": "amendments/ND-241-2026.pdf",
+    "TT-105-2026-BCA": "amendments/TT-105-2026-BCA.pdf",
+    "TT-13-2025-BCA": "amendments/TT-13-2025-BCA__phan1.pdf",
+    "TT-51-2025-BCA": "amendments/TT-51-2025-BCA.pdf",
+}
+
+
+def _pdf_url_for_chunk(chunk: dict[str, Any]) -> str | None:
+    base = os.getenv("TRAFFIC_RAG_PDF_BASE_URL", "").strip().rstrip("/")
+    if not base:
+        return None
+    explicit = chunk.get("pdf_url")
+    if isinstance(explicit, str) and explicit.startswith(("https://", "http://")):
+        return explicit
+    doc_id = _safe_text(chunk.get("doc_id") or "")
+    key = _PDF_KEYS.get(doc_id)
+    source_md = _safe_text(chunk.get("source_md") or "")
+    if doc_id == "LAW-TTATGTDB-2024" and "phan2" in source_md.casefold():
+        key = "LAW-TTATGTDB-2024_bundle/LAW-TTATGTDB-2024__phan2.pdf"
+    return f"{base}/{key}" if key else None
 
 
 def _contains_local_path(value: Any) -> bool:

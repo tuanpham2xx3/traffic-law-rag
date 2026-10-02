@@ -525,24 +525,34 @@ cases:
       parser_warnings_contains: [ambiguous_ontology:mất bằng]
 
   - id: ambiguous_ontology_wrong_way
-    group: ambiguous_ontology
+    group: single_action_scenario
     query: "Tôi đi xe máy đi ngược chiều thì bị phạt không?"
+    contract_note: "Known vehicle makes the legacy wrong-way penalty route actionable; legal subtype ambiguity remains a V2 concern."
     expected:
       query_type: natural_scenario_lookup
-      confidence: low
+      confidence: high
       vehicle_type: [xe mô tô, xe gắn máy]
-      needs_clarification: true
-      parser_warnings_contains: [ambiguous_ontology:đi ngược chiều]
+      actions: [đi ngược chiều]
+      issue_actions: [đi ngược chiều]
+      legal_issues_count: 1
+      issue_count: 1
+      retrieval_query_count: 1
+      needs_clarification: false
 
   - id: ambiguous_ontology_wrong_way_no_diacritics
-    group: ambiguous_ontology
+    group: no_diacritics_or_typos
     query: "Toi di xe may di nguoc chieu thi bi phat khong?"
+    contract_note: "No-diacritics form must be semantically equivalent to the reviewed Unicode form."
     expected:
       query_type: natural_scenario_lookup
-      confidence: low
+      confidence: high
       vehicle_type: [xe mô tô, xe gắn máy]
-      needs_clarification: true
-      parser_warnings_contains: [ambiguous_ontology:đi ngược chiều]
+      actions: [đi ngược chiều]
+      issue_actions: [đi ngược chiều]
+      legal_issues_count: 1
+      issue_count: 1
+      retrieval_query_count: 1
+      needs_clarification: false
 
   - id: out_of_scope_noise
     group: out_of_scope_or_refusal

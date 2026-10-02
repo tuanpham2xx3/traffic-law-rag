@@ -11,6 +11,8 @@ import re
 from typing import Literal
 
 from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
+from .rf15_schema import TrafficSituation
+from .parser_v2.schema import Intent
 
 
 @dataclass(frozen=True)
@@ -22,6 +24,7 @@ class LegalEvidenceProfile:
     required_slots: tuple[str, ...] = ()
     query_terms: tuple[str, ...] = ()
     minimum_speed_excess_kmh: float | None = None
+    maximum_speed_excess_kmh: float | None = None
     minimum_alcohol_value: float | None = None
 
 
@@ -42,6 +45,7 @@ PROFILES: tuple[LegalEvidenceProfile, ...] = (
     LegalEvidenceProfile("traffic_light_bicycle", "traffic_light_violation", "bicycle", ("ND-168-2024::dieu_9::khoan_2::diem_dd::0248",), ("vehicle_type",)),
     LegalEvidenceProfile("no_driver_license_car", "no_driver_license", "car", ("ND-168-2024::dieu_18::khoan_8::diem_b::0407",), ("vehicle_type",)),
     LegalEvidenceProfile("no_driver_license_motorcycle", "no_driver_license", "motorcycle", ("ND-168-2024::dieu_18::khoan_5::diem_a::0395",), ("vehicle_type",)),
+    LegalEvidenceProfile("speeding_car_over_20_to_35", "speeding", "car", ("ND-168-2024::dieu_6::khoan_6::diem_a::0103",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=20.0, maximum_speed_excess_kmh=35.0),
     LegalEvidenceProfile("speeding_motorcycle_over_20", "speeding", "motorcycle", ("ND-168-2024::dieu_7::khoan_8::diem_a::0167",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=20.0),
     LegalEvidenceProfile("alcohol_car_high", "alcohol_violation", "car", ("ND-168-2024::dieu_6::khoan_11::diem_a::0115",), ("vehicle_type", "alcohol_value", "alcohol_unit"), query_terms=("mg/l",), minimum_alcohol_value=0.4),
     LegalEvidenceProfile("helmet_motorcycle", "helmet_violation", "motorcycle", ("ND-168-2024::dieu_7::khoan_2::diem_h::0142",), ("vehicle_type",)),
@@ -65,6 +69,7 @@ APPLICABILITY_RULES: tuple[ApplicabilityRule, ...] = (
     ApplicabilityRule("helmet_violation", "motorcycle", "applicable", "reviewed_driver_motorcycle_helmet"),
     ApplicabilityRule("over_passenger_limit", "motorcycle", "applicable", "reviewed_driver_motorcycle_passenger"),
     ApplicabilityRule("speeding", "motorcycle", "applicable", "reviewed_motorcycle_speed_band"),
+    ApplicabilityRule("speeding", "car", "applicable", "reviewed_car_speed_band"),
     ApplicabilityRule("alcohol_violation", "car", "applicable", "reviewed_car_alcohol_band"),
     ApplicabilityRule("no_driver_license", "car", "applicable", "reviewed_car_license"),
     ApplicabilityRule("no_driver_license", "motorcycle", "applicable", "reviewed_motorcycle_license"),
@@ -120,11 +125,73 @@ def profile_intent_for_action(action: str) -> str | None:
     return None
 
 
+V2_PROFILE_INTENTS: dict[Intent, str | None] = {
+    Intent.SPEEDING: "speeding",
+    Intent.ALCOHOL: "alcohol_violation",
+    Intent.RED_LIGHT: "traffic_light_violation",
+    Intent.HELMET: "helmet_violation",
+    Intent.PASSENGER_LIMIT: "over_passenger_limit",
+    Intent.DRIVER_LICENSE: "no_driver_license",
+    Intent.TURN_SIGNAL: "missing_turn_signal_penalty",
+    Intent.EXPRESSWAY: "enter_expressway",
+    Intent.WRONG_WAY: None,
+    Intent.VEHICLE_INSPECTION: None,
+    Intent.EMISSIONS_INSPECTION: None,
+    Intent.PRIORITY_VEHICLES: None,
+    Intent.PEDESTRIAN: None,
+    Intent.OWNERSHIP_TRANSFER: None,
+    Intent.LEGAL_RULE: None,
+    Intent.UNKNOWN: None,
+}
+
+
+def profile_intent_for_v2_intent(intent: Intent) -> str | None:
+    """Map a typed parser intent without reverse-inferencing display text."""
+    return V2_PROFILE_INTENTS[intent]
+
+
 def infer_profile_intent(query: str) -> str | None:
     return profile_intent_for_action(query)
 
 
-def resolve_evidence_profile(intent: str | None, vehicle_type: str | None, query: str) -> LegalEvidenceProfile | None:
+def _speed_profile_matches(profile: LegalEvidenceProfile, situation: TrafficSituation) -> bool:
+    scalar = situation.speed_excess_kmh
+    lower = situation.speed_excess_lower_kmh
+    upper = situation.speed_excess_upper_kmh
+    if profile.minimum_speed_excess_kmh is not None:
+        minimum = profile.minimum_speed_excess_kmh
+        minimum_ok = (
+            scalar is not None and scalar > minimum
+        ) or (
+            lower is not None and (
+                lower > minimum
+                or (lower == minimum and situation.speed_excess_lower_inclusive is False)
+            )
+        )
+        if not minimum_ok:
+            return False
+    if profile.maximum_speed_excess_kmh is not None:
+        maximum = profile.maximum_speed_excess_kmh
+        maximum_ok = (
+            scalar is not None and scalar <= maximum
+        ) or (
+            upper is not None and (
+                upper < maximum
+                or (upper == maximum and situation.speed_excess_upper_inclusive is not False)
+            )
+        )
+        if not maximum_ok:
+            return False
+    return True
+
+
+def resolve_evidence_profile(
+    intent: str | None,
+    vehicle_type: str | None,
+    query: str,
+    *,
+    situation: TrafficSituation | None = None,
+) -> LegalEvidenceProfile | None:
     resolved_intent = intent or infer_profile_intent(query)
     folded = strip_vietnamese_accents(query)
     for profile in PROFILES:
@@ -133,9 +200,13 @@ def resolve_evidence_profile(intent: str | None, vehicle_type: str | None, query
         if profile.query_terms and not all(term in folded for term in profile.query_terms):
             continue
         if profile.minimum_speed_excess_kmh is not None:
-            match = re.search(r"(?:vuot|qua)\s+toc do\s+(\d+(?:[,.]\d+)?)", folded)
-            if not match or float(match.group(1).replace(",", ".")) <= profile.minimum_speed_excess_kmh:
-                continue
+            if situation is not None:
+                if not _speed_profile_matches(profile, situation):
+                    continue
+            else:
+                match = re.search(r"(?:vuot|qua)\s+toc do\s+(\d+(?:[,.]\d+)?)", folded)
+                if not match or float(match.group(1).replace(",", ".")) <= profile.minimum_speed_excess_kmh:
+                    continue
         if profile.minimum_alcohol_value is not None:
             match = re.search(r"(?:nong do con|con)\s*(\d+(?:[,.]\d+)?)", folded)
             if not match or float(match.group(1).replace(",", ".")) <= profile.minimum_alcohol_value:
@@ -148,8 +219,8 @@ def profile_by_id(profile_id: str | None) -> LegalEvidenceProfile | None:
     return next((profile for profile in PROFILES if profile.profile_id == profile_id), None)
 
 
-def target_chunk_ids_for(intent: str | None, vehicle_type: str | None, query: str) -> tuple[str, ...]:
-    profile = resolve_evidence_profile(intent, vehicle_type, query)
+def target_chunk_ids_for(intent: str | None, vehicle_type: str | None, query: str, *, situation: TrafficSituation | None = None) -> tuple[str, ...]:
+    profile = resolve_evidence_profile(intent, vehicle_type, query, situation=situation)
     return profile.target_chunk_ids if profile else ()
 
 

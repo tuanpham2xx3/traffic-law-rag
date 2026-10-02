@@ -48,10 +48,19 @@ def _number_after(text: str, markers: tuple[str, ...]) -> float | None:
 
 def _speed_excess(text: str) -> float | None:
     """Extract an explicitly stated excess, including ``vượt đúng 20 km/h``."""
+    band = re.search(
+        r"(?:qua\s+toc\s+do(?:\s+quy\s+dinh)?|vuot\s+toc\s+do(?:\s+quy\s+dinh)?|toc\s+do\s+quy\s+dinh)\s+"
+        r"(?:tren|tu)?\s*(\d+(?:[,.]\d+)?)\s*km\s*/?\s*h\s+(?:den|toi)",
+        text,
+    )
+    if band:
+        # A legal band phrased "trên X đến Y" belongs to the band immediately
+        # above X.  A tiny deterministic offset preserves the strict boundary.
+        return float(band.group(1).replace(",", ".")) + 0.001
     match = re.search(r"\bvuot\s+(?:dung\s+)?(\d+(?:[,.]\d+)?)\s*km\s*/?\s*h\b", text)
     if match:
         return float(match.group(1).replace(",", "."))
-    return _number_after(text, (r"vuot(?:\s+qua)?(?:\s+toc do)?", r"qua toc do"))
+    return _number_after(text, (r"vuot(?:\s+qua)?\s+toc do", r"qua toc do"))
 
 
 def _over_passenger_limit(text: str) -> bool:
@@ -61,7 +70,10 @@ def _over_passenger_limit(text: str) -> bool:
 def extract_situation(query: str) -> TrafficSituation:
     folded = strip_vietnamese_accents(query)
     stated_excess = _speed_excess(folded)
-    violation = "speeding" if stated_excess is not None or any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "alcohol" if any(x in folded for x in ("nong do con", "ruou", "bia", "con bi phat")) else "red_light" if any(x in folded for x in RED_LIGHT_TERMS) else "vehicle_law" if (_over_passenger_limit(folded) or any(x in folded for x in VEHICLE_LAW_TERMS)) else None
+    # Alcohol comparisons may mention numeric thresholds and the word
+    # "vượt"; classify the legal domain before speed extraction so 50/80
+    # mg/100 ml is never mistaken for a speed violation.
+    violation = "alcohol" if any(x in folded for x in ("nong do con", "ruou", "bia", "con bi phat")) else "speeding" if stated_excess is not None or any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "red_light" if any(x in folded for x in RED_LIGHT_TERMS) else "vehicle_law" if (_over_passenger_limit(folded) or any(x in folded for x in VEHICLE_LAW_TERMS)) else None
     # Do not silently collapse e-bikes/e-motorbikes, buses or trucks into the
     # reviewed car/motorcycle branch axis; their legal treatment can differ.
     vehicle = "unsupported" if _unreviewed_subtype(query, folded) else "specialized" if "xe chuyen dung" in folded else "bicycle" if "xe dap" in folded else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else None
@@ -82,12 +94,22 @@ def extract_situation(query: str) -> TrafficSituation:
 def _vehicle_scenarios(situation: TrafficSituation, query: str) -> tuple[Scenario, ...]:
     variants = (("car", CAR_LABEL, 1), ("motorcycle", MOTORCYCLE_LABEL, 2))
     if situation.violation_type == "speeding":
+        if situation.speed_excess_kmh is not None:
+            speed_key = f"{situation.speed_excess_kmh:g}"
+            speed_query = f"vuot toc do {speed_key} km/h"
+        else:
+            lower = situation.speed_excess_lower_kmh
+            upper = situation.speed_excess_upper_kmh
+            speed_key = f"range_{lower:g}_{upper:g}" if lower is not None and upper is not None else "range"
+            lower_word = "tu" if situation.speed_excess_lower_inclusive else "tren"
+            upper_word = "den" if situation.speed_excess_upper_inclusive else "duoi"
+            speed_query = f"vuot toc do {lower_word} {lower:g} {upper_word} {upper:g} km/h"
         return tuple(
             Scenario(
-                f"speeding_{kind}_{situation.speed_excess_kmh:g}", label, order,
+                f"speeding_{kind}_{speed_key}", label, order,
                 TrafficSituation(**{**situation.__dict__, "vehicle_type": kind}),
-                f"{label.lower()} vuot toc do {situation.speed_excess_kmh:g} km/h muc phat",
-                profile.profile_id if (profile := resolve_evidence_profile("speeding", kind, f"{label.lower()} vuot toc do {situation.speed_excess_kmh:g} km/h muc phat")) else None,
+                f"{label.lower()} {speed_query} muc phat",
+                profile.profile_id if (profile := resolve_evidence_profile("speeding", kind, f"{label.lower()} {speed_query} muc phat", situation=situation)) else None,
             )
             for kind, label, order in variants
         )
@@ -140,6 +162,11 @@ def plan_situation(query: str, *, max_scenarios: int = 2, situation_override: Tr
         return SituationPlan("unsupported_scope", situation, ("unreviewed_vehicle_subtype",))
     if not situation.violation_type: return SituationPlan("proceed_with_caveat", situation, ("unsupported_intent",))
     if situation.conflicting_slots: return SituationPlan("ask_clarification", situation, situation.conflicting_slots, clarification_question="Ban vui long kiem tra lai thong so toc do.")
+    if situation.violation_type == "alcohol" and situation.vehicle_type is not None and situation.alcohol_unit and situation.alcohol_value is None:
+        # A comparative/general alcohol question may mention legal thresholds
+        # without stating the measured value. Let the evidence-backed answer
+        # generator explain the bands instead of forcing an unnecessary retry.
+        return SituationPlan("proceed_with_caveat", situation, ("alcohol_threshold_comparison",))
     if situation.violation_type == "alcohol" and (
         situation.vehicle_type is None or situation.alcohol_value is None or not situation.alcohol_unit
     ):
@@ -154,7 +181,9 @@ def plan_situation(query: str, *, max_scenarios: int = 2, situation_override: Tr
             "ask_clarification", situation, tuple(missing),
             clarification_question="Bạn điều khiển ô tô hay xe máy? Vui lòng cho biết nồng độ cồn đo được và đơn vị đo (mg/L khí thở hoặc mg/100mL máu).",
         )
-    if situation.violation_type == "speeding" and situation.speed_excess_kmh is None:
+    if situation.violation_type == "speeding" and situation.speed_excess_kmh is None and (
+        situation.speed_excess_lower_kmh is None or situation.speed_excess_upper_kmh is None
+    ):
         return SituationPlan("ask_clarification", situation, ("speed_excess_missing",), clarification_question="Ban vuot qua toc do cho phep bao nhieu km/h?")
     if situation.vehicle_type is None and situation.violation_type in {"speeding", "red_light", "alcohol", "vehicle_law"}:
         if max_scenarios < 2: return SituationPlan("ask_clarification", situation, ("branch_budget_exceeded",), clarification_question="Ban dieu khien o to hay xe may?")

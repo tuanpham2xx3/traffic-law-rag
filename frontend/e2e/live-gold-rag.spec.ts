@@ -72,6 +72,7 @@ test.describe('live Gold RAG through deployed FE', () => {
         await page.waitForTimeout(1_500)
 
         let askResponse: Response | null = null
+        let askTimeoutRetries = 0
         for (let attempt = 1; attempt <= askRetryLimit; attempt += 1) {
           const askPromise = page.waitForResponse(
             response => response.url() === `${apiOrigin}/v1/ask` && response.request().method() === 'POST',
@@ -79,7 +80,18 @@ test.describe('live Gold RAG through deployed FE', () => {
           )
           await composer.fill(goldCase.question)
           await composer.press('Enter')
-          askResponse = await askPromise
+          try {
+            askResponse = await askPromise
+          } catch (error) {
+            if (attempt >= askRetryLimit || !(error instanceof Error) || error.name !== 'TimeoutError') throw error
+            askTimeoutRetries += 1
+            await page.waitForTimeout(Math.max(caseDelayMs, attempt * 5_000))
+            await page.waitForFunction(() => {
+              const node = document.querySelector('#composer')
+              return node instanceof HTMLTextAreaElement && !node.disabled
+            }, undefined, { timeout: 25_000 })
+            continue
+          }
           if (askResponse.status() !== 429 && askResponse.status() !== 503) break
           const retryAfter = Number(askResponse.headers()['retry-after'] ?? 0)
           const backoffMs = Math.max(caseDelayMs, retryAfter > 0 ? retryAfter * 1000 : attempt * 5000)
@@ -90,6 +102,7 @@ test.describe('live Gold RAG through deployed FE', () => {
           }, undefined, { timeout: 25_000 })
         }
         if (!askResponse) throw new Error('ask did not produce a response')
+        row.askTimeoutRetries = askTimeoutRetries
         row.acceptedStatus = askResponse.status()
         row.initialResponseMs = Date.now() - startedAt
         const accepted = await askResponse.json().catch(() => ({}))

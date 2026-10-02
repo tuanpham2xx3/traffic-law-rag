@@ -9,8 +9,11 @@ from typing import Any
 from traffic_rag.runtime.gemini import GeminiRuntime, GeminiRuntimeError, config_from_env
 
 
-PRIMARY_MODEL = "gemma-4-31b-it"
-FALLBACK_MODEL = "gemma-4-26b-a4b-it"
+# The deployed Antigravity-compatible gateway exposes the Gemini Flash
+# aliases used by the RAG runtime.  The old Gemma aliases are unavailable on
+# that provider and made the optional intake layer silently fail closed.
+PRIMARY_MODEL = "gemini-3.7-flash-medium"
+FALLBACK_MODEL = "gemini-3.1-flash-lite"
 INTAKE_TIMEOUT_SECONDS = 40.0
 INTAKE_MAX_OUTPUT_TOKENS = 512
 INTAKE_MAX_KEY_ATTEMPTS = 2

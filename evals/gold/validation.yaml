@@ -243,8 +243,8 @@ cases:
   expected_doc_ids:
   - LAW-TTATGTDB-2024
   relevant_chunk_ids:
-  - LAW-TTATGTDB-2024::dieu_14::khoan_3::0153
-  - LAW-TTATGTDB-2024::dieu_14::khoan_4::0154
+  - LAW-TTATGTDB-2024-P1::dieu_14::khoan_3::0152
+  - LAW-TTATGTDB-2024-P1::dieu_14::khoan_4::0153
   expected_answer: Nếu đủ an toàn, xe trước phải giảm tốc độ, bật tín hiệu rẽ phải
     và đi sát bên phải đến khi xe sau vượt qua; nếu có chướng ngại vật hoặc không
     đủ an toàn thì bật tín hiệu rẽ trái để báo chưa được vượt. Xe sau chỉ được vượt
@@ -253,10 +253,10 @@ cases:
   required_facts:
   - text: Xe sau chỉ vượt khi đủ các điều kiện tại khoản 3.
     supported_by:
-    - LAW-TTATGTDB-2024::dieu_14::khoan_3::0153
+    - LAW-TTATGTDB-2024-P1::dieu_14::khoan_3::0152
   - text: Xe trước dùng tín hiệu rẽ phải nếu cho vượt, rẽ trái nếu chưa an toàn.
     supported_by:
-    - LAW-TTATGTDB-2024::dieu_14::khoan_4::0154
+    - LAW-TTATGTDB-2024-P1::dieu_14::khoan_4::0153
   forbidden_claims:
   - Xe trước bật tín hiệu rẽ trái để cho xe sau vượt.
   - Có tín hiệu của xe trước là đủ để vượt mà không cần quan sát xe ngược chiều.
@@ -338,8 +338,8 @@ cases:
   expected_doc_ids:
   - TT-79-2024-BCA
   relevant_chunk_ids:
-  - TT-79-2024-BCA::dieu_6::khoan_2::0041
-  - TT-79-2024-BCA::dieu_6::khoan_3::0042
+  - TT-79-2024-BCA::dieu_6::khoan_2::0044
+  - TT-79-2024-BCA::dieu_6::khoan_3::0045
   expected_answer: Trường hợp trực tuyến toàn trình nêu trên được miễn đưa xe đến
     kiểm tra. Chủ xe dùng tài khoản định danh điện tử mức độ 2 để kê khai, nộp hồ
     sơ; khi nhận kết quả phải nộp giấy tờ chất lượng tương ứng có bản chà số máy,
@@ -348,11 +348,11 @@ cases:
   required_facts:
   - text: Quy tắc đưa xe đi kiểm tra có ngoại lệ đăng ký trực tuyến toàn trình.
     supported_by:
-    - TT-79-2024-BCA::dieu_6::khoan_2::0041
+    - TT-79-2024-BCA::dieu_6::khoan_2::0044
   - text: Ngoại lệ có phạm vi, điều kiện tài khoản và nghĩa vụ nộp giấy tờ chất lượng
       khi nhận kết quả.
     supported_by:
-    - TT-79-2024-BCA::dieu_6::khoan_3::0042
+    - TT-79-2024-BCA::dieu_6::khoan_3::0045
   forbidden_claims:
   - Mọi chủ thể và mọi loại thủ tục trực tuyến đều được miễn kiểm tra xe.
   - Nhận kết quả không phải nộp giấy tờ chất lượng hoặc bản chà.
@@ -436,9 +436,9 @@ cases:
   - LAW-TTATGTDB-2024
   - ND-168-2024
   relevant_chunk_ids:
-  - LAW-TTATGTDB-2024::dieu_9::khoan_2::0069
-  - ND-168-2024::dieu_6::khoan_6::diem_c::0105
-  - ND-168-2024::dieu_6::khoan_11::diem_a::0115
+  - LAW-TTATGTDB-2024-P1::dieu_9::khoan_2::0068
+  - ND-168-2024::dieu_6::khoan_6::diem_c::0123
+  - ND-168-2024::dieu_6::khoan_11::diem_a::0135
   expected_answer: Có. Luật cấm điều khiển phương tiện khi trong máu hoặc hơi thở
     có nồng độ cồn. Với người lái ô tô, mức chưa vượt 50 mg/100 ml máu hoặc 0,25 mg/lít
     khí thở bị phạt 6–8 triệu đồng; mức vượt 80 mg/100 ml máu hoặc 0,4 mg/lít khí
@@ -446,11 +446,11 @@ cases:
   required_facts:
   - text: Có nồng độ cồn khi điều khiển phương tiện là hành vi bị cấm.
     supported_by:
-    - LAW-TTATGTDB-2024::dieu_9::khoan_2::0069
+    - LAW-TTATGTDB-2024-P1::dieu_9::khoan_2::0068
   - text: Ngưỡng thấp bị phạt 6–8 triệu đồng; ngưỡng cao bị phạt 30–40 triệu đồng.
     supported_by:
-    - ND-168-2024::dieu_6::khoan_6::diem_c::0105
-    - ND-168-2024::dieu_6::khoan_11::diem_a::0115
+    - ND-168-2024::dieu_6::khoan_6::diem_c::0123
+    - ND-168-2024::dieu_6::khoan_11::diem_a::0135
   forbidden_claims:
   - Dưới 50 mg/100 ml máu thì không vi phạm.
   - Hai ngưỡng có cùng mức phạt.
@@ -526,8 +526,8 @@ cases:
   expected_doc_ids:
   - LAW-TTATGTDB-2024
   relevant_chunk_ids:
-  - LAW-TTATGTDB-2024::dieu_88::khoan_1::0618
-  - LAW-TTATGTDB-2024::dieu_88::khoan_2::0619
+  - LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618
+  - LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619
   expected_answer: Luật có hiệu lực chung từ ngày 01/01/2025. Riêng khoản 3 Điều 10
     có hiệu lực muộn hơn, từ ngày 01/01/2026.
   required_facts:
@@ -840,24 +840,24 @@ cases:
   expected_doc_ids:
   - LAW-TTATGTDB-2024
   relevant_chunk_ids:
-  - LAW-TTATGTDB-2024::dieu_88::khoan_1::0618
-  - LAW-TTATGTDB-2024::dieu_88::khoan_2::0619
+  - LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618
+  - LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619
   expected_answer: Chưa. Mặc dù Luật có hiệu lực chung từ 01/01/2025, khoản 3 Điều
     10 được ấn định hiệu lực riêng từ 01/01/2026, nên tại ngày 01/06/2025 quy định
     này chưa có hiệu lực.
   required_facts:
   - text: Luật có hiệu lực chung từ 01/01/2025.
     supported_by:
-    - LAW-TTATGTDB-2024::dieu_88::khoan_1::0618
+    - LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618
   - text: Khoản 3 Điều 10 chỉ có hiệu lực từ 01/01/2026.
     supported_by:
-    - LAW-TTATGTDB-2024::dieu_88::khoan_2::0619
+    - LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619
   forbidden_claims:
   - Mọi điều khoản đều có hiệu lực chung từ 01/01/2025.
   - Khoản 3 Điều 10 đã có hiệu lực vào 01/06/2025.
   expected_citations:
-  - LAW-TTATGTDB-2024::dieu_88::khoan_1::0618
-  - LAW-TTATGTDB-2024::dieu_88::khoan_2::0619
+  - LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618
+  - LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619
   source_provenance:
     origin: synthetic-gap-fill
     author: validation-draft-agent

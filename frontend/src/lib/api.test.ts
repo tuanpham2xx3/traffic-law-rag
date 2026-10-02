@@ -5,6 +5,7 @@ import {
   normalizeCitations,
   resolveCitations,
 } from './api'
+import type { AnswerPayload } from '../types'
 
 afterEach(() => {
   vi.unstubAllEnvs()
@@ -173,7 +174,11 @@ describe('commercial APIs', () => {
     expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/account/plan', {
       method: 'GET',
       credentials: 'include',
-      headers: { accept: 'application/json', authorization: 'Bearer jwt-value' },
+      headers: {
+        accept: 'application/json',
+        authorization: 'Bearer jwt-value',
+        'x-tab-id': expect.stringMatching(/^[0-9a-f-]{36}$/),
+      },
     })
   })
 
@@ -311,6 +316,7 @@ describe('session and ask API', () => {
       headers: {
         'content-type': 'application/json',
         'x-csrf-token': 'csrf-1',
+        'x-tab-id': expect.stringMatching(/^[0-9a-f-]{36}$/),
       },
       body: JSON.stringify({
         conversation_id: 'thread-1',
@@ -489,16 +495,31 @@ describe('authenticated conversation history', () => {
     expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/conversations', {
       method: 'GET',
       credentials: 'include',
-      headers: { accept: 'application/json', authorization: 'Bearer jwt-value' },
+      headers: {
+        accept: 'application/json',
+        authorization: 'Bearer jwt-value',
+        'x-tab-id': expect.stringMatching(/^[0-9a-f-]{36}$/),
+      },
     })
   })
 
-  it('requires authentication before history access', async () => {
+  it('lets the backend select guest or authenticated history from the request', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      conversations: [],
+      next_cursor: null,
+    })))
+    vi.stubGlobal('fetch', fetchMock)
     const historyApi = await import('./api')
     historyApi.setSupabaseAccessToken(null)
-    await expect(historyApi.loadConversations()).rejects.toMatchObject({
-      status: 401,
-      kind: 'authentication_required',
+    await expect(historyApi.loadConversations()).resolves.toEqual([])
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/conversations', {
+      method: 'GET',
+      credentials: 'include',
+      headers: {
+        accept: 'application/json',
+        'x-tab-id': expect.stringMatching(/^[0-9a-f-]{36}$/),
+      },
     })
   })
 
@@ -519,9 +540,11 @@ describe('authenticated conversation history', () => {
       method: 'PATCH',
       credentials: 'include',
       headers: {
+        accept: 'application/json',
         authorization: 'Bearer jwt-value',
         'content-type': 'application/json',
         'x-csrf-token': 'csrf-value',
+        'x-tab-id': expect.stringMatching(/^[0-9a-f-]{36}$/),
       },
       body: JSON.stringify({ title: 'Ten moi' }),
     })
@@ -540,7 +563,9 @@ describe('authenticated conversation history', () => {
       method: 'DELETE',
       credentials: 'include',
       headers: {
+        accept: 'application/json',
         authorization: 'Bearer jwt-value',
+        'x-tab-id': expect.stringMatching(/^[0-9a-f-]{36}$/),
       },
     })
   })
@@ -638,6 +663,31 @@ describe('request status, errors, and feedback API', () => {
     expect(stages).toEqual(['needs_clarification'])
   })
 
+  it('stops polling on a malformed clarification status so the UI can fail safely', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({
+          status: 'clarification_pending',
+          stage: 'needs_clarification',
+          request_id: 'request-malformed-clarify',
+          answer: 'Ban vui long bo sung loai phuong tien.',
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({ status: 'completed', answer: 'should not be polled' }),
+      })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { pollRequestStatus } = await import('./api')
+    const payload = await pollRequestStatus('request-malformed-clarify')
+
+    expect(payload.status).toBe('clarification_pending')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
   it.each(['refused', 'failed', 'expired', 'cancelled', 'rejected'])('polls until terminal %s status', async (status) => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
     vi.stubGlobal(
@@ -701,6 +751,47 @@ describe('request status, errors, and feedback API', () => {
     expect(close).toHaveBeenCalled()
   })
 
+  it('completes SSE on a malformed clarification status so the UI can fail safely', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const listeners = new Map<string, (event: MessageEvent) => void>()
+    const close = vi.fn()
+    const EventSourceMock = vi.fn(function EventSourceMock(this: {
+      addEventListener: (type: string, listener: (event: MessageEvent) => void) => void
+      close: () => void
+      onerror: null
+    }) {
+      this.addEventListener = vi.fn((type: string, listener: (event: MessageEvent) => void) => {
+        listeners.set(type, listener)
+      })
+      this.close = close
+      this.onerror = null
+    })
+    vi.stubGlobal('EventSource', EventSourceMock)
+
+    const { subscribeToRequest } = await import('./api')
+    const completed: AnswerPayload[] = []
+    subscribeToRequest('/v1/requests/request-malformed-sse/events', {
+      onStage: vi.fn(),
+      onCompleted: (payload) => completed.push(payload),
+      onError: (message) => {
+        throw new Error(message)
+      },
+    })
+
+    listeners.get('status')?.(new MessageEvent('status', {
+      data: JSON.stringify({
+        request_id: 'request-malformed-sse',
+        status: 'clarification_pending',
+        stage: 'needs_clarification',
+        answer: 'Ban vui long bo sung loai phuong tien.',
+      }),
+    }))
+
+    expect(completed).toHaveLength(1)
+    expect(completed[0].status).toBe('clarification_pending')
+    expect(close).toHaveBeenCalledTimes(1)
+  })
+
   it('sends authenticated message-scoped feedback without forbidden identifiers', async () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
     const fetchMock = vi.fn().mockResolvedValue({ ok: true })
@@ -737,6 +828,36 @@ describe('request status, errors, and feedback API', () => {
     expect(body).not.toHaveProperty('user_id')
     expect(body).not.toHaveProperty('model_id')
     expect(body).not.toHaveProperty('task_role')
+  })
+
+  it('sends guest feedback once using the session-owned request id', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { setSupabaseAccessToken, submitFeedback } = await import('./api')
+    setSupabaseAccessToken(null)
+    await submitFeedback({
+      requestId: '8999a1ea-88ab-46a5-abc9-795000000001',
+      csrfToken: 'csrf-guest',
+      rating: 'like',
+      categories: ['helpful'],
+    })
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/feedback', expect.objectContaining({
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'content-type': 'application/json',
+        'x-csrf-token': 'csrf-guest',
+      },
+      body: JSON.stringify({
+        request_id: '8999a1ea-88ab-46a5-abc9-795000000001',
+        rating: 'like',
+        categories: ['helpful'],
+      }),
+    }))
   })
 
   it('resolves citation detail through the backend only', async () => {

@@ -6,7 +6,7 @@ import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Mapping
+from typing import Literal, Mapping
 from urllib.parse import urlparse
 
 
@@ -94,6 +94,8 @@ def _validate_no_secret_in_public_config(values: Mapping[str, str]) -> None:
 
 @dataclass(frozen=True)
 class ProductionConfig:
+    app_mode: Literal["production", "demo_ip"] = "production"
+    history_backend: Literal["disabled", "supabase", "sqlite_demo"] = "disabled"
     public_host: str = PUBLIC_HOST
     api_host: str = API_HOST
     ops_host: str = OPS_HOST
@@ -174,6 +176,11 @@ class ProductionConfig:
     cleanup_interval_seconds: int = 300
     api_usage_alert_interval_seconds: int = 60
     history_enabled: bool = False
+    demo_history_path: Path = DEFAULT_ROOT / "state" / "demo-history.sqlite3"
+    demo_history_ttl_seconds: int = 7 * 24 * 60 * 60
+    demo_device_cookie_name: str = "__Host-traffic_rag_device"
+    demo_device_cookie_max_age_seconds: int = 7 * 24 * 60 * 60
+    demo_identity_secret_env: str = "TRAFFIC_RAG_DEMO_IDENTITY_SECRET"
     supabase_url: str = ""
     supabase_jwks_url: str = ""
     supabase_jwt_issuer: str = ""
@@ -218,6 +225,11 @@ class ProductionConfig:
     commercial_catalog_path: Path = Path("config/commercial/catalog.json")
 
     def __post_init__(self) -> None:
+        # Backward compatibility: history_enabled=True historically meant Supabase.
+        if self.history_enabled and self.history_backend == "disabled":
+            object.__setattr__(self, "history_backend", "supabase")
+        elif not self.history_enabled and self.history_backend != "disabled":
+            object.__setattr__(self, "history_enabled", True)
         if self.state_db_path is not None:
             object.__setattr__(self, "sqlite_path", Path(self.state_db_path))
         if self.chunks_path is not None:
@@ -268,6 +280,21 @@ class ProductionConfig:
         return load_production_config(env)
 
     def validate(self) -> "ProductionConfig":
+        if self.app_mode not in {"production", "demo_ip"}:
+            raise ConfigError("app_mode must be production or demo_ip")
+        if self.history_backend not in {"disabled", "supabase", "sqlite_demo"}:
+            raise ConfigError("history_backend must be disabled, supabase, or sqlite_demo")
+        if self.history_enabled != (self.history_backend != "disabled"):
+            raise ConfigError("history_enabled and history_backend disagree")
+        if self.app_mode == "production" and self.history_backend == "sqlite_demo":
+            raise ConfigError("sqlite_demo history is only allowed in demo_ip mode")
+        if self.app_mode == "demo_ip" and self.history_backend == "supabase":
+            raise ConfigError("Supabase/JWT history cannot be mixed with demo_ip mode")
+        if self.app_mode == "demo_ip":
+            if self.demo_device_cookie_name != "__Host-traffic_rag_device":
+                raise ConfigError("demo device cookie must use the locked __Host- name")
+            if self.demo_history_ttl_seconds != self.demo_device_cookie_max_age_seconds:
+                raise ConfigError("demo history and device cookie TTLs must match")
         for name, hosts in (
             ("public_host", self.public_hostnames),
             ("api_host", self.api_hostnames),
@@ -327,7 +354,7 @@ class ProductionConfig:
             parsed = urlparse(self.access_jwks_url)
             if parsed.scheme != "https" or not parsed.netloc or parsed.query or parsed.fragment:
                 raise ConfigError("Cloudflare Access JWKS URL must be an absolute HTTPS URL")
-        if self.history_enabled:
+        if self.history_backend == "supabase":
             for name, value in (
                 ("supabase_url", self.supabase_url),
                 ("supabase_jwks_url", self.supabase_jwks_url),
@@ -351,7 +378,28 @@ class ProductionConfig:
 
 def load_production_config(env: Mapping[str, str] | None = None) -> ProductionConfig:
     values = _env(env)
-    production_env = values.get("TRAFFIC_RAG_ENV", "").casefold() == "production"
+    deployment_production = values.get("TRAFFIC_RAG_ENV", "").casefold() == "production"
+    app_mode = values.get("TRAFFIC_RAG_APP_MODE", "production").strip().casefold()
+    if app_mode not in {"production", "demo_ip"}:
+        raise ConfigError("TRAFFIC_RAG_APP_MODE must be production or demo_ip")
+    legacy_history = _bool(
+        "TRAFFIC_RAG_HISTORY_ENABLED",
+        values.get("TRAFFIC_RAG_HISTORY_ENABLED"),
+        default=False,
+    )
+    raw_history_backend = values.get("TRAFFIC_RAG_HISTORY_BACKEND", "").strip().casefold()
+    history_backend = raw_history_backend or ("supabase" if legacy_history else "disabled")
+    if history_backend not in {"disabled", "supabase", "sqlite_demo"}:
+        raise ConfigError("TRAFFIC_RAG_HISTORY_BACKEND must be disabled, supabase, or sqlite_demo")
+    if (
+        raw_history_backend
+        and "TRAFFIC_RAG_HISTORY_ENABLED" in values
+        and legacy_history != (history_backend != "disabled")
+    ):
+        raise ConfigError("TRAFFIC_RAG_HISTORY_ENABLED conflicts with TRAFFIC_RAG_HISTORY_BACKEND")
+    if app_mode == "demo_ip" and len(values.get("TRAFFIC_RAG_DEMO_IDENTITY_SECRET", "")) < 32:
+        raise ConfigError("TRAFFIC_RAG_DEMO_IDENTITY_SECRET must be at least 32 characters in demo_ip mode")
+    production_env = deployment_production and app_mode == "production"
     if production_env:
         for required in (
             "TRAFFIC_RAG_SESSION_SECRET",
@@ -381,11 +429,13 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             invalid_access_urls = True
         if invalid_access_urls:
             raise ConfigError("Cloudflare Access JWKS URL must match the HTTPS issuer origin and certs path")
-    else:
+    elif app_mode != "demo_ip":
         _validate_no_secret_in_public_config(values)
 
     root = _path(values.get("TRAFFIC_RAG_ROOT"), DEFAULT_ROOT)
     config = ProductionConfig(
+        app_mode=app_mode,
+        history_backend=history_backend,
         public_host=values.get("TRAFFIC_RAG_PUBLIC_HOST", PUBLIC_HOST),
         api_host=values.get("TRAFFIC_RAG_API_HOST", API_HOST),
         ops_host=values.get("TRAFFIC_RAG_OPS_HOST", OPS_HOST),
@@ -604,10 +654,28 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             minimum=10,
             maximum=3600,
         ),
-        history_enabled=_bool(
-            "TRAFFIC_RAG_HISTORY_ENABLED",
-            values.get("TRAFFIC_RAG_HISTORY_ENABLED"),
-            default=False,
+        history_enabled=history_backend != "disabled",
+        demo_history_path=_path(
+            values.get("TRAFFIC_RAG_DEMO_HISTORY_PATH"),
+            root / "state" / "demo-history.sqlite3",
+        ),
+        demo_history_ttl_seconds=_int_between(
+            "TRAFFIC_RAG_DEMO_HISTORY_TTL_SECONDS",
+            values.get("TRAFFIC_RAG_DEMO_HISTORY_TTL_SECONDS"),
+            default=7 * 24 * 60 * 60,
+            minimum=60,
+            maximum=31 * 86_400,
+        ),
+        demo_device_cookie_name=values.get(
+            "TRAFFIC_RAG_DEMO_DEVICE_COOKIE_NAME",
+            "__Host-traffic_rag_device",
+        ),
+        demo_device_cookie_max_age_seconds=_int_between(
+            "TRAFFIC_RAG_DEMO_DEVICE_COOKIE_MAX_AGE_SECONDS",
+            values.get("TRAFFIC_RAG_DEMO_DEVICE_COOKIE_MAX_AGE_SECONDS"),
+            default=7 * 24 * 60 * 60,
+            minimum=60,
+            maximum=31 * 86_400,
         ),
         supabase_url=values.get("TRAFFIC_RAG_SUPABASE_URL", ""),
         supabase_jwks_url=values.get("TRAFFIC_RAG_SUPABASE_JWKS_URL", ""),

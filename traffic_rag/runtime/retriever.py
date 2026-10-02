@@ -7,7 +7,7 @@ import json
 import os
 import time
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -80,6 +80,18 @@ FIRST_INSPECTION_EXEMPTION_TARGET_CHUNK = "TT-47-2024-BGTVT::dieu_4::khoan_3::00
 MOTORCYCLE_EMISSION_UNDER_5_YEARS_TARGET_CHUNK = "TT-47-2024-BGTVT::dieu_27::khoan_1::0226"
 PEDESTRIAN_CROSSING_TARGET_CHUNK = "LAW-TTATGTDB-2024::dieu_30::khoan_1::diem_b::0045"
 IMPLEMENTATION_RESPONSIBILITY_TT65_TARGET_CHUNK = "TT-65-2024-BCA::dieu_11::khoan_1::diem_a::0051"
+REGISTRATION_BASIS_TARGET_CHUNKS = (
+    "LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_a::0147",
+    "LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_b::0148",
+    "LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_c::0149",
+)
+INSPECTION_CENTER_TARGET_CHUNK = "TT-47-2024-BGTVT::dieu_4::khoan_1::0024"
+GPLX_RECOVERY_AUTHORITY_TARGET_CHUNKS = (
+    "TT-65-2024-BCA::dieu_4::khoan_1::0010",
+    "TT-65-2024-BCA::dieu_4::khoan_2::0011",
+)
+REGISTRATION_FEE_TARGET_CHUNK = "TT-79-2024-BCA::dieu_3::khoan_5::0017"
+IDENTIFICATION_PLATE_TRANSITION_TARGET_CHUNK = "TT-79-2024-BCA::dieu_39::khoan_1::0318"
 TRAFFIC_LIGHT_CANONICAL_PHRASE = (
     "khong chap hanh hieu lenh cua den tin hieu giao thong "
     "ND-168-2024 phat tien tru diem giay phep lai xe"
@@ -501,6 +513,25 @@ def _sanction_intent(intent: str | None) -> bool:
 def _intent_target_chunk_ids(intent: str | None, vehicle_type: str | None, query: str) -> list[str]:
     folded = normalize(query)
     targets: list[str] = []
+    # Broad procedural questions do not always map to a reviewed penalty
+    # profile.  These bounded legal-unit targets keep the BM25 candidate pool
+    # anchored to the governing provision without making the answer generator
+    # cite an unverified source.
+    if any(term in folded for term in ("nguon goc xe", "quyen so huu", "nghia vu tai chinh")):
+        targets.extend(REGISTRATION_BASIS_TARGET_CHUNKS)
+    if "co so dang kiem" in folded or ("kiem dinh" in folded and "noi dang ky" in folded):
+        targets.append(INSPECTION_CENTER_TARGET_CHUNK)
+    if "tham quyen" in folded and "kiem tra kien thuc" in folded:
+        targets.extend(GPLX_RECOVERY_AUTHORITY_TARGET_CHUNKS)
+    if "le phi dang ky xe" in folded or "nop le phi dang ky" in folded:
+        targets.append(REGISTRATION_FEE_TARGET_CHUNK)
+    if "bien 5 so" in folded and "bien so dinh danh" in folded:
+        targets.append(IDENTIFICATION_PLATE_TRANSITION_TARGET_CHUNK)
+    if "chuyen quyen so huu" in folded and "30 ngay" in folded:
+        targets.extend((
+            "TT-79-2024-BCA::dieu_6::khoan_4::0043",
+            OWNERSHIP_TRANSFER_REVOCATION_TARGET_CHUNK,
+        ))
     if intent == "red_light_rule":
         targets.append(RED_LIGHT_RULE_TARGET_CHUNK)
     if intent == "gplx_points_test":
@@ -526,6 +557,12 @@ def _intent_target_chunk_ids(intent: str | None, vehicle_type: str | None, query
     if intent == "implementation_responsibility" and ("thong tu 65" in folded or "tt 65" in folded):
         targets.append(IMPLEMENTATION_RESPONSIBILITY_TT65_TARGET_CHUNK)
     targets.extend(target_chunk_ids_for(intent, vehicle_type, query))
+    # Registration-basis targets are only valid for the explicit three-part
+    # question (origin, ownership, financial obligation).  Do not let a
+    # generic registration/modification profile leak those law-39 chunks into
+    # unrelated multi-hop queries.
+    if not any(term in folded for term in ("nguon goc xe", "quyen so huu", "nghia vu tai chinh")):
+        targets = [item for item in targets if item not in REGISTRATION_BASIS_TARGET_CHUNKS]
     return list(dict.fromkeys(targets))
 
 
@@ -603,11 +640,15 @@ def _search_safe_router(
     profile_intent = intent_override or infer_profile_intent(query)
     traffic_light = profile_intent == "traffic_light_violation" if profile_intent else infer_traffic_light_intent(query)
     expanded_query = expand_query(query, traffic_light=traffic_light)
-    if looks_multihop(query) and not force_singlehop:
+    vehicle_type = vehicle_type_override or infer_vehicle_type(query)
+    target_chunk_ids = _intent_target_chunk_ids(profile_intent, vehicle_type, query)
+    # Multi-hop remains the default for genuinely compositional questions, but
+    # a bounded procedural target is still safe to inject into its candidate
+    # pool.  Previously the early return skipped target mapping entirely.
+    if looks_multihop(query) and not force_singlehop and not target_chunk_ids:
         return search(index, expanded_query, top_k=top_k), {"router": "multihop_no_filter_expanded"}
     doc_id = infer_doc_id(query)
     topic = infer_topic(query)
-    vehicle_type = vehicle_type_override or infer_vehicle_type(query)
     profile = resolve_evidence_profile(profile_intent, vehicle_type, query)
     if (_sanction_intent(profile_intent) or profile) and doc_id is None:
         doc_id = "ND-168-2024"
@@ -622,7 +663,6 @@ def _search_safe_router(
         filters["evidence_required_slots"] = list(profile.required_slots)
     if expanded_query != query:
         filters["query_expanded"] = True
-    target_chunk_ids = _intent_target_chunk_ids(profile_intent, vehicle_type, query)
     if target_chunk_ids:
         filters["target_chunk_ids"] = target_chunk_ids
     search_top_k = max(top_k, 50) if traffic_light or target_chunk_ids else top_k
@@ -971,8 +1011,9 @@ def _search_framework_scenario_candidate(
     top_k: int,
     candidate_k: int,
     query_date: str | None,
+    scenario_route_plan: ScenarioRoutePlan | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    plan = build_scenario_route(query, query_date=query_date)
+    plan = scenario_route_plan or build_scenario_route(query, query_date=query_date)
     filters: dict[str, Any] = {
         "router": RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
         "scenario_route": plan.to_runtime_filters(),
@@ -1081,6 +1122,7 @@ def run_variant(
     top_k: int,
     candidate_k: int,
     query_date: str | None = None,
+    scenario_route_plan: ScenarioRoutePlan | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     if variant == RETRIEVER_BM25_BASELINE:
         return search(index, query, top_k=top_k), {"doc_id": None, "topic": None}
@@ -1093,9 +1135,9 @@ def run_variant(
     if variant == RETRIEVER_BM25_VALIDITY_LOCATION_LOCKED_CANDIDATE:
         return _search_validity_location_locked(index, query, top_k=top_k, query_date=query_date)
     if variant == RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE:
-        return _search_framework_scenario_candidate(index, query, top_k=top_k, candidate_k=candidate_k, query_date=query_date)
+        return _search_framework_scenario_candidate(index, query, top_k=top_k, candidate_k=candidate_k, query_date=query_date, scenario_route_plan=scenario_route_plan)
     if variant == RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE:
-        rows, filters = _search_framework_scenario_candidate(index, query, top_k=top_k, candidate_k=candidate_k, query_date=query_date)
+        rows, filters = _search_framework_scenario_candidate(index, query, top_k=top_k, candidate_k=candidate_k, query_date=query_date, scenario_route_plan=scenario_route_plan)
         filters = {
             **filters,
             "router": RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE,
@@ -1154,9 +1196,30 @@ def _merge_candidate_pool_rows(
 class RuntimeRetriever:
     def __init__(self, config: RuntimeRetrieverConfig | None = None) -> None:
         self.config = config or config_from_env()
+        self.config = self._with_safe_corpus_fallback(self.config)
         self._chunks: list[dict[str, Any]] | None = None
         self._chunks_by_id: dict[str, dict[str, Any]] | None = None
         self._index: dict[str, Any] | None = None
+
+    @staticmethod
+    def _with_safe_corpus_fallback(config: RuntimeRetrieverConfig) -> RuntimeRetrieverConfig:
+        """Avoid booting against a truncated legacy corpus artifact.
+
+        Older worktrees may retain ``data/laws/chunks/corpus_v1_chunks.jsonl``
+        as a tiny placeholder after an interrupted benchmark/export.  The
+        production release is versioned under ``runtime/corpus/current``.
+        Only the known legacy path is redirected; custom fixtures and explicit
+        alternate corpus paths remain untouched.
+        """
+        chunks_path = Path(config.chunks_path)
+        if chunks_path.name != "corpus_v1_chunks.jsonl":
+            return config
+        if not chunks_path.exists() or chunks_path.stat().st_size >= 10_000:
+            return config
+        current = chunks_path.parent.parent / "runtime" / "corpus" / "current" / chunks_path.name
+        if not current.exists() or current.stat().st_size <= chunks_path.stat().st_size:
+            return config
+        return replace(config, chunks_path=current)
 
     @property
     def chunks(self) -> list[dict[str, Any]]:
@@ -1176,13 +1239,28 @@ class RuntimeRetriever:
             self._index = build_bm25_index(self.chunks, text_mode=self.config.bm25_text_mode)
         return self._index
 
-    def retrieve(self, query: str, *, request_id: str | None = None, query_date: str | None = None) -> dict[str, Any]:
+    def retrieve(
+        self,
+        query: str,
+        *,
+        request_id: str | None = None,
+        query_date: str | None = None,
+        scenario_route_plan: ScenarioRoutePlan | None = None,
+    ) -> dict[str, Any]:
         request_id = request_id or str(uuid.uuid4())
         started = time.perf_counter()
         cold_start = self._index is None
         index_started = time.perf_counter()
         index = self.index
         index_latency_ms = (time.perf_counter() - index_started) * 1000
+        if scenario_route_plan is None and self.config.variant in {
+            RETRIEVER_FRAMEWORK_SCENARIO_CANDIDATE,
+            RETRIEVER_LANGGRAPH_SCENARIO_CANDIDATE,
+        }:
+            scenario_route_plan = build_scenario_route(
+                query,
+                query_date=query_date or self.config.query_date,
+            )
         search_started = time.perf_counter()
         rows, filters = run_variant(
             variant=self.config.variant,
@@ -1191,6 +1269,7 @@ class RuntimeRetriever:
             top_k=self.config.top_k,
             candidate_k=self.config.candidate_k,
             query_date=query_date or self.config.query_date,
+            scenario_route_plan=scenario_route_plan,
         )
         search_latency_ms = (time.perf_counter() - search_started) * 1000
         candidate_pool_k = min(max(self.config.top_k, self.config.candidate_k), 50)
@@ -1202,6 +1281,7 @@ class RuntimeRetriever:
             top_k=candidate_pool_k,
             candidate_k=self.config.candidate_k,
             query_date=query_date or self.config.query_date,
+            scenario_route_plan=scenario_route_plan,
         )
         if self.config.variant == RETRIEVER_BM25_SAFE_ROUTER:
             fallback_rows = search(index, query, top_k=candidate_pool_k)

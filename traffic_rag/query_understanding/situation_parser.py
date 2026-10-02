@@ -64,6 +64,15 @@ def parse_situation(query: str, *, query_date: str | None = None, decompose: boo
     location = parse_legal_location(original_query)
     ontology_matches = lookup_ontology(original_query)
     vehicle_type = vehicle_types_for_query(original_query)
+    # Keep RF15 intake tolerant of common natural-language vehicle aliases.
+    # Older ontology bundles may not contain the bare ``xe máy`` surface form;
+    # do not turn an explicit vehicle mention into a missing-slot clarification.
+    if not vehicle_type:
+        folded_vehicle = strip_vietnamese_accents(original_query)
+        if any(term in folded_vehicle for term in ("xe may", "mo to", "moto")):
+            vehicle_type = ("xe mô tô", "xe gắn máy")
+        elif any(term in folded_vehicle for term in ("o to", "oto", "xe hoi", "xe con")):
+            vehicle_type = ("xe ô tô",)
     normalized_terms = legal_terms_for_query(original_query)
     conditions = detect_conditions(original_query)
     exceptions = detect_exceptions(original_query)
@@ -107,7 +116,10 @@ def parse_situation(query: str, *, query_date: str | None = None, decompose: boo
     missing_fields: list[str] = []
     warnings: list[str] = []
 
-    if not vehicle_type and issues and any(_issue_requires_vehicle(issue) and not issue.vehicle_type for issue in issues):
+    priority_definition = "uu tien" in strip_vietnamese_accents(original_query) and any(
+        term in strip_vietnamese_accents(original_query) for term in ("gom", "loai nao", "bao gom")
+    )
+    if not vehicle_type and not priority_definition and issues and any(_issue_requires_vehicle(issue) and not issue.vehicle_type for issue in issues):
         missing_fields.append("vehicle_type")
     if not issues:
         missing_fields.append("actions")

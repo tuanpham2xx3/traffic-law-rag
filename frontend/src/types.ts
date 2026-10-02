@@ -34,6 +34,11 @@ export type Citation = {
   corpusVersion?: string
   corpusFingerprint?: string
   sourceUnavailable?: boolean
+  pageStart?: number | null
+  pageEnd?: number | null
+  pdfUrl?: string
+  pdfPageUrl?: string
+  sourceUrl?: string
 }
 
 export type FeedbackRating = 'like' | 'dislike'

@@ -161,16 +161,16 @@ describe('App backend contract boundaries', () => {
     expect(screen.queryByText(/magic|phone|anonymous/i)).toBeNull()
   })
 
-  it('redirects source deep links home when the user is not authenticated', async () => {
+  it('keeps guest source deep links inside the chat workspace', async () => {
     const App = (await import('./App')).default
     apiMocks.createSession.mockResolvedValue(readySession)
 
     window.history.replaceState(null, '', '/chat/conversation-1/sources/LAW-1%3A%3Achunk-1')
     render(<App />)
 
-    await waitFor(() => expect(window.location.pathname).toBe('/'))
-    expect((await screen.findAllByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).length).toBeGreaterThan(0)
-    expect(screen.queryByLabelText('Nhập câu hỏi')).toBeNull()
+    await waitFor(() => expect(apiMocks.loadConversations).toHaveBeenCalledTimes(1))
+    expect(window.location.pathname).toBe('/chat/conversation-1/sources/LAW-1%3A%3Achunk-1')
+    expect(screen.getByLabelText('Nhập câu hỏi')).toBeTruthy()
   })
 
   it('does not enable Google login when the initial ready session is already expired', async () => {

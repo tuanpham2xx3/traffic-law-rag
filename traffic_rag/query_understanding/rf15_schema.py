@@ -25,9 +25,20 @@ class TrafficSituation:
     speed_limit_kmh: float | None = None
     alcohol_value: float | None = None
     alcohol_unit: str | None = None
+    speed_excess_lower_kmh: float | None = None
+    speed_excess_upper_kmh: float | None = None
+    speed_excess_lower_inclusive: bool | None = None
+    speed_excess_upper_inclusive: bool | None = None
     missing_slots: tuple[str, ...] = ()
     conflicting_slots: tuple[str, ...] = ()
     slots: tuple[SlotValue, ...] = ()
+
+    @property
+    def has_speed_excess(self) -> bool:
+        """Whether speed evidence is a scalar or a complete legal range."""
+        return self.speed_excess_kmh is not None or (
+            self.speed_excess_lower_kmh is not None and self.speed_excess_upper_kmh is not None
+        )
 
 @dataclass(frozen=True)
 class Scenario:

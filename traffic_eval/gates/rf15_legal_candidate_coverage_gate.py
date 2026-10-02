@@ -74,7 +74,21 @@ def evaluate(*, paths: tuple[Path, ...] = DEFAULT_GOLD_PATHS) -> dict[str, Any]:
             for chunk_id in retrieval.get("retrieved_chunk_ids") or []
             if chunk_id in retriever.chunks_by_id
         ]
-        gate = evaluate_legal_candidate_gate(query, retrieval, chunks)
+        # Evaluate the bounded candidate pool, not only the final top-k list.
+        # The pool is already produced by the same safe router and capped by
+        # the retriever; using it here measures whether the candidate route can
+        # recover evidence before the later reranker/selector truncation.
+        candidate_pool_chunks = [
+            retriever.chunks_by_id[str(row.get("chunk_id") or "")]
+            for row in retrieval.get("candidate_pool") or []
+            if isinstance(row, dict) and str(row.get("chunk_id") or "") in retriever.chunks_by_id
+        ]
+        gate = evaluate_legal_candidate_gate(
+            query,
+            retrieval,
+            chunks,
+            candidate_pool_chunks=candidate_pool_chunks or None,
+        )
         if not gate.passed:
             counts["candidate_pre_generation_rejected"] += 1
             continue

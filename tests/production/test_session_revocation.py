@@ -82,7 +82,9 @@ def _ask(client: TestClient, cookie: str, csrf: str, *, key: str) -> str:
         json={
             "conversation_id": "conversation",
             "idempotency_key": key,
-            "message": "hello",
+            # Greeting requests complete synchronously without entering the
+            # queue.  A legal query is required to verify queued cancellation.
+            "message": "Quy định đăng ký xe như thế nào?",
             "context": [],
         },
     )

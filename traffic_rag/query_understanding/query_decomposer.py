@@ -126,6 +126,16 @@ def _motorcycle_emission_under_5_years(folded: str) -> bool:
     )
 
 
+def _motorcycle_emission_over_5_years(folded: str) -> bool:
+    return ("xe may" in folded or "mo to" in folded or "gan may" in folded) and "khi thai" in folded and (
+        "tren 5 nam" in folded or "tren 05 nam" in folded or "qua 5 nam" in folded or "tu 5 nam" in folded
+    )
+
+
+def _priority_vehicle_list(folded: str) -> bool:
+    return "xe uu tien" in folded and any(term in folded for term in ("gom", "loai nao", "danh sach", "nhung xe"))
+
+
 def _pedestrian_crossing_rule(folded: str) -> bool:
     return "nguoi di bo" in folded and ("qua duong" in folded or "sang duong" in folded)
 
@@ -207,6 +217,10 @@ def detect_actions(query: str) -> tuple[str, ...]:
         actions.append("mien kiem dinh lan dau cho xe chua qua su dung")
     if _motorcycle_emission_under_5_years(folded):
         actions.append("kiem dinh khi thai xe may duoi 5 nam")
+    if _motorcycle_emission_over_5_years(folded):
+        actions.append("kiem dinh khi thai xe may tren 5 nam")
+    if _priority_vehicle_list(folded):
+        actions.append("danh sach xe uu tien")
     if _pedestrian_crossing_rule(folded):
         actions.append("quy tac nguoi di bo qua duong")
     if _implementation_responsibility(folded):
@@ -376,6 +390,21 @@ def decompose_query(
             "kiem dinh khi thai xe may duoi 5 nam",
             actor=("chu xe",),
             source_span="kiểm định khí thải",
+        )
+
+    if _motorcycle_emission_over_5_years(folded):
+        add_issue(
+            "kiem dinh khi thai xe may tren 5 nam",
+            actor=("chu xe",),
+            source_span="kiểm định khí thải xe máy trên 5 năm",
+        )
+
+    if _priority_vehicle_list(folded):
+        add_issue(
+            "danh sach xe uu tien",
+            actor=("nguoi tham gia giao thong",),
+            issue_vehicle_type=(),
+            source_span="xe ưu tiên gồm những loại nào",
         )
 
     if _pedestrian_crossing_rule(folded):

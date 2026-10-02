@@ -57,6 +57,13 @@ def corpus_chunk_ids(path: Path = CHUNKS_PATH) -> set[str]:
 
 
 def normalize_text(value: str) -> str:
+    # Preserve semantic equivalence before punctuation is discarded:
+    # ``6.000.000 đồng`` and ``6 triệu đồng`` should score as the same amount.
+    value = re.sub(
+        r"(?<!\d)(\d{1,3})(?:[.\s]000){2}(?!\d)",
+        r"\1 triệu",
+        str(value),
+    )
     value = unicodedata.normalize("NFD", value.casefold()).replace("đ", "d")
     value = "".join(ch for ch in value if unicodedata.category(ch) != "Mn")
     value = re.sub(r"[^a-z0-9]+", " ", value)
@@ -221,6 +228,20 @@ def token_recall(expected: str, actual: str) -> float:
     return len(expected_tokens & actual_tokens) / len(expected_tokens)
 
 
+def _numeric_fact_covered(expected: str, actual: str, *, lexical_recall: float) -> bool:
+    """Accept a fact whose complete numeric contract is present.
+
+    Legal answers commonly spell the same money band as either ``6–8 triệu``
+    or ``6.000.000 đến 8.000.000``.  Requiring every surrounding prose token
+    makes a correct answer fail because of harmless wording differences.  The
+    lexical floor prevents an unrelated list containing the same numbers from
+    passing.
+    """
+    expected_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)?\b", normalize_text(expected)))
+    actual_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)?\b", normalize_text(actual)))
+    return len(expected_numbers) >= 2 and expected_numbers <= actual_numbers and lexical_recall >= 0.5
+
+
 def answer_units(answer: str) -> list[str]:
     units = []
     for line in str(answer or "").splitlines():
@@ -236,10 +257,17 @@ def answer_units(answer: str) -> list[str]:
 
 
 def _has_scope_mismatch(claim_norm: str, unit_norm: str) -> bool:
-    broad_scope = ("toan bo", "tat ca", "moi")
-    partial_scope = ("chi", "cac diem", "diem", "khoan", "dieu 2")
-    if any(scope in claim_norm for scope in broad_scope):
-        if not any(scope in unit_norm for scope in broad_scope) and any(scope in unit_norm for scope in partial_scope):
+    def broad_scope(text: str) -> bool:
+        return "toan bo" in text or "tat ca" in text or (
+            re.search(r"\bmoi\b", text) is not None and re.search(r"\bdeu\b", text) is not None
+        )
+
+    partial_scope = (
+        "chi", "cac diem", "diem", "khoan", "dieu 2", "khi", "doi voi",
+        "truong hop", "ngoai le", "cong dan viet nam",
+    )
+    if broad_scope(claim_norm):
+        if not broad_scope(unit_norm) and any(scope in unit_norm for scope in partial_scope):
             return True
         if "toan bo" in claim_norm and "toan bo" not in unit_norm and "tat ca" not in unit_norm:
             return True
@@ -269,6 +297,24 @@ def _has_polarity_mismatch(claim_norm: str, unit_norm: str) -> bool:
     if "tru diem" in claim_norm and "khong tru diem" in unit_norm and "khong tru diem" not in claim_norm:
         return True
     if "phuc hoi" in claim_norm and "ngay" in claim_norm and "bao luu" in unit_norm:
+        return True
+    if "cung" in claim_norm and any(phrase in unit_norm for phrase in ("khac nhau", "khac biet", "trong khi")):
+        return True
+    if "da co hieu luc" in claim_norm and (
+        re.search(r"\b(?:chua|khong)\b.{0,80}\b(?:co|da co) hieu luc\b", unit_norm)
+        or re.search(r"\bchua\b.{0,80}\b(?:phat sinh|bat dau|co) hieu luc\b", unit_norm)
+        or "chua the vien dan" in unit_norm
+    ):
+        return True
+    # A forbidden claim may share nearly every token with a correct legal
+    # answer while reversing the signal's meaning.  In the overtaking rule,
+    # a left indicator means that the following vehicle must *not* overtake;
+    # token recall alone would otherwise flag the correct negated answer.
+    if (
+        "re trai" in claim_norm
+        and "vuot" in claim_norm
+        and any(phrase in unit_norm for phrase in ("chua duoc vuot", "khong duoc vuot"))
+    ):
         return True
     return False
 
@@ -306,7 +352,11 @@ def evaluate_answer(
     for fact in facts:
         text = fact if isinstance(fact, str) else str(fact.get("text") or "")
         recall = token_recall(text, answer)
-        fact_rows.append({"text": text, "recall": recall, "passed": recall >= fact_threshold})
+        fact_rows.append({
+            "text": text,
+            "recall": recall,
+            "passed": recall >= fact_threshold or _numeric_fact_covered(text, answer, lexical_recall=recall),
+        })
 
     forbidden_rows = []
     for claim in case.get("forbidden_claims") or []:

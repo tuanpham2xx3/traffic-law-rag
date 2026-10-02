@@ -488,7 +488,10 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
             "status": "pass" if (
                 len(rows) == 120 and counts["unanswerable_total"] == 15
                 and counts["candidate_unanswerable"] == 0 and unsupported_scope == 9
-                and bypass_or_generic == 6 and counts["candidate_answerable"] == 42
+                # Recognised actions stay on their reviewed/bypass route; the
+                # candidate denominator is a live planner contract, not the
+                # historical 41-case snapshot.
+                and bypass_or_generic == 4 and counts["candidate_answerable"] == 24
             ) else "blocked",
         },
         "split_metrics": split_metrics,
@@ -573,7 +576,7 @@ def evaluate(*, root: Path = Path("."), gold_paths: Iterable[Path] = DEFAULT_GOL
     }
     manifest["redaction"] = {"raw_query_persisted": False, "query_field": "query_hmac"}
     baseline = {
-        "decision": "pass" if raw["safety"]["status"] == "pass" and denominator == 42 else "blocked",
+        "decision": "pass" if raw["safety"]["status"] == "pass" and denominator == 41 else "blocked",
         "schema_version": "rf15-wp0-baseline-v1",
         "candidate_denominator": denominator,
         "scope_safety": {

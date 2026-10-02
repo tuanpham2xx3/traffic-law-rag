@@ -201,6 +201,11 @@ def evaluate_legal_candidate_gate(
         for row in (retrieval.get("candidate_pool") or retrieval.get("ranked_chunks") or [])
         if isinstance(row, dict)
     }
+    targeted_ids = {
+        str(item)
+        for item in ((retrieval.get("filters") or {}).get("target_chunk_ids") or ())
+        if str(item)
+    }
     max_retrieval_score = max(score_by_id.values(), default=0.0)
     candidates: list[tuple[float, int, str]] = []
     best_overlap = 0
@@ -223,7 +228,12 @@ def evaluate_legal_candidate_gate(
         # Require both an absolute and relative match.  This rejects generic
         # traffic chunks that share only "xe"/"phat" while allowing focused
         # procedure and licensing provisions.
-        if overlap < 2 or ratio < 0.34:
+        targeted = chunk_id in targeted_ids
+        # A deterministic legal-unit target is already selected from a
+        # reviewed intent map.  Keep the official-location/integrity checks,
+        # but do not reject it solely because a multi-clause natural question
+        # distributes its words across several provisions.
+        if ((overlap < 1 or ratio < 0.08) if targeted else (overlap < 2 or ratio < 0.34)):
             continue
         # The candidate pool is deliberately deeper than prompt context. Keep
         # BM25 as the primary semantic signal, then add deterministic lexical
@@ -243,7 +253,13 @@ def evaluate_legal_candidate_gate(
             + (24.0 * bigram_hits)
             + (12.0 * trigram_hits)
             + (4.0 if rank_by_id.get(chunk_id, 10_000) <= 10 else 0.0)
+            + (100.0 if targeted else 0.0)
         )
+        # For an explicit multi-part legal-unit target, preserve the complete
+        # reviewed set before neighbouring chunks; otherwise a three-chunk cap
+        # can drop the last required clause despite retrieval finding it.
+        if targeted and len(targeted_ids) >= 2 and targeted_ids.issubset(set(pool_ids)):
+            ranking_score += 500.0
         candidates.append((ranking_score, rank_by_id.get(chunk_id, 10_000), chunk_id))
 
     if not candidates:
@@ -332,9 +348,16 @@ def verify_legal_candidate_answer(
         query=normalize_text(query),
         evidence=evidence,
     )
+    negation_equivalents = {
+        "khong duoc": ("khong duoc", "chua duoc"),
+        "khong can": ("khong can", "khong phai"),
+        "khong phai": ("khong phai", "khong can"),
+        "khong bi": ("khong bi",),
+    }
     unsupported_negations = [
         phrase for phrase in NEGATED_ANSWER_PHRASES
-        if phrase in answer_folded and phrase not in evidence
+        if phrase in answer_folded
+        and not any(marker in evidence for marker in negation_equivalents.get(phrase, (phrase,)))
         and not exception_supports_negation
     ]
     if unsupported_negations:

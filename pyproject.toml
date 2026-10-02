@@ -14,6 +14,13 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+ocr-v2 = [
+    "beautifulsoup4>=4.12",
+    "numpy>=1.26",
+    "paddleocr>=3.3,<4",
+    "paddlepaddle>=3.2,<4",
+    "requests>=2.31",
+]
 mineru = [
     "mineru>=3.4,<4.0",
     "shapely>=2.0",
@@ -40,6 +47,8 @@ research = [
 [project.scripts]
 laws-ingest = "traffic_corpus.ingestion.cli:main"
 laws-chunk = "traffic_corpus.chunking.__main__:main"
+laws-ocr-v2 = "traffic_corpus.ingestion.ocr_v2:main"
+laws-ocr-score = "traffic_corpus.ingestion.ocr_gold_score:main"
 
 [build-system]
 requires = ["setuptools>=61"]

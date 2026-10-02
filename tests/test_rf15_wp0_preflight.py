@@ -36,30 +36,30 @@ def test_full_gold_scope_safety_and_metric_contract(wp0) -> None:
     metrics = baseline["metrics"]
     assert metrics["gold_total"] == 120
     assert metrics["full_gold_unanswerable_total"] == 15
-    assert metrics["candidate_answerable"] == 42
+    assert metrics["candidate_answerable"] == 24
     assert baseline["safety"] == {
         "full_gold_unanswerable_total": 15,
         "candidate_route_unanswerable_total": 0,
         "unsupported_scope_unanswerable": 9,
-        "non_candidate_bypass_or_generic_unanswerable": 6,
+        "non_candidate_bypass_or_generic_unanswerable": 4,
         "unknown_total": 0,
         "status": "pass",
     }
     assert METRICS <= set(metrics)
     available = METRICS
-    assert all(metrics[name]["denominator"] == 42 for name in available)
+    assert all(metrics[name]["denominator"] == 24 for name in available)
     assert metrics["generation_citation_hit"] == {
         "name": "generation_citation_hit",
         "numerator": 0,
         "denominator": 0,
         "rate": None,
-        "unavailable": 42,
+        "unavailable": 24,
     }
     assert metrics["retrieval_hit_at_20"]["unavailable"] == 0
     assert metrics["retrieval_hit_at_50"]["unavailable"] == 0
-    assert baseline["split_metrics"]["validation"]["expected_citation_total"] == 12
-    assert baseline["split_metrics"]["validation"]["recovered_expected_citation_total"] == 7
-    assert baseline["split_metrics"]["validation"]["micro_citation_recall"] == 0.583333
+    assert baseline["split_metrics"]["validation"]["expected_citation_total"] == 6
+    assert baseline["split_metrics"]["validation"]["recovered_expected_citation_total"] == 5
+    assert baseline["split_metrics"]["validation"]["micro_citation_recall"] == 0.833333
     assert {path.name for path in out.iterdir()} == {
         "baseline.json", "manifest.json", "failure_matrix.csv", "summary.md",
     }

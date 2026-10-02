@@ -268,6 +268,60 @@ def test_worker_consumes_accepted_request_and_records_success(tmp_path):
     assert runtime.calls == 1
 
 
+def test_worker_completes_with_fallback_when_clarification_payload_is_missing(tmp_path):
+    runtime = RecordingRuntime(
+        result={
+            "ok": True,
+            "status": "needs_clarification",
+            "answer": "Bạn vui lòng bổ sung loại phương tiện.",
+            "citations": [],
+            "source_verdict": "clarification_required",
+        }
+    )
+    with _client(_config(tmp_path, clarification_enabled=False), runtime) as client:
+        csrf = _create_session(client)
+        request_id = _ask(client, csrf, key="missing-clarification-payload")
+        status = _wait_for_terminal(client, request_id)
+
+    assert status["status"] == "completed"
+    assert status["stage"] == "completed"
+    assert status["result"]["status"] == "completed"
+    assert status["result"]["answer"] == "Bạn vui lòng bổ sung loại phương tiện."
+    assert status["result"]["meta"]["clarification_fallback"] is True
+
+
+def test_worker_preserves_actionable_runtime_clarification(tmp_path):
+    runtime = RecordingRuntime(
+        result={
+            "ok": True,
+            "status": "needs_clarification",
+            "answer": "Bạn vượt quá tốc độ bao nhiêu km/h?",
+            "clarification": {
+                "clarification_id": "3dc24924-b8dd-4b16-bdf1-21bd74559153",
+                "question": "Bạn vượt quá tốc độ bao nhiêu km/h?",
+                "slot": "speed_excess_kmh",
+                "choices": [],
+            },
+            "citations": [],
+            "source_verdict": "clarification_required",
+        }
+    )
+    with _client(_config(tmp_path, clarification_enabled=False), runtime) as client:
+        csrf = _create_session(client)
+        request_id = _ask(client, csrf, key="usable-clarification-payload")
+        deadline = time.monotonic() + 3
+        status = {}
+        while time.monotonic() < deadline:
+            status = client.get(f"/v1/requests/{request_id}", headers={"host": API_HOST}).json()
+            if status.get("status") == "clarification_pending":
+                break
+            time.sleep(0.01)
+
+    assert status["status"] == "clarification_pending"
+    assert status["stage"] == "needs_clarification"
+    assert status["result"]["clarification"]["slot"] == "speed_excess_kmh"
+
+
 def test_polling_exposes_progress_stage_and_safe_queue_snapshot(tmp_path):
     runtime = RecordingRuntime(delay_seconds=0.2)
     with _client(_config(tmp_path), runtime) as client:

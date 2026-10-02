@@ -103,3 +103,21 @@ def test_alcohol_without_measurement_requires_clarification() -> None:
     from traffic_rag.query_understanding.rf15_planner import plan_situation
 
     assert plan_situation("Tôi uống rượu và đi xe máy.").action == "ask_clarification"
+
+
+def test_gold_reference_and_comparison_queries_do_not_request_vehicle_clarification() -> None:
+    queries = (
+        "Theo Nghị định 168, ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt bao nhiêu?",
+        "Ô tô có nồng độ cồn chưa vượt 50 mg/100 ml máu khác ngưỡng vượt 80 mg/100 ml máu thế nào?",
+        "Xe mô tô có thời gian từ năm sản xuất trên 05 năm kiểm định khí thải ở đâu?",
+        "Theo Luật Trật tự an toàn giao thông đường bộ, xe ưu tiên gồm đầy đủ những loại nào?",
+    )
+    plans = [build_legal_answer_plan(query) for query in queries]
+    assert plans[0].decision == "branch_cases"
+    assert plans[0].cases[0].issues[0].evidence_profile_id == "speeding_car_over_20_to_35"
+    assert all(plan.decision == "direct" for plan in plans[1:])
+    assert plans[1].issues[0].family == "comparison_direct"
+    assert plans[1].issues[0].mode == "direct"
+    assert plans[2].issues[0].mode == "procedure_direct"
+    assert plans[3].issues[0].family == "reference_direct"
+    assert plans[3].issues[0].mode == "direct"

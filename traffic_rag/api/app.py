@@ -24,6 +24,7 @@ from traffic_rag.auth.security import (
     AccessVerifier,
     AccessPrincipal,
     AuthError,
+    DemoIdentityResolver,
     SessionSigner,
     SupabaseJWTVerifier,
     SupabasePrincipal,
@@ -59,6 +60,7 @@ from traffic_rag.intake.policy_agent import IntakeAgent, build_intake_agent
 from traffic_rag.query_understanding.rf15_flags import RF15Flags
 from traffic_rag.query_understanding.rf15_planner import extract_situation, plan_situation
 from traffic_rag.query_understanding.rf15_multi_planner import build_legal_answer_plan
+from traffic_rag.query_understanding.situation_parser import parse_situation
 from traffic_rag.query_understanding.rf15_continuation import (
     RF15_PENDING_INTENT,
     resolve_reply as resolve_rf15_reply,
@@ -73,6 +75,7 @@ from traffic_rag.repositories.analytics import (
     InteractionUsage,
 )
 from traffic_rag.repositories.chat_history import ChatHistoryRepository, FirstMessage
+from traffic_rag.repositories.demo_history import DemoGuestHistoryRepository, DemoHistoryError
 from traffic_rag.repositories.clarification import ClarificationRecord, ClarificationRepository
 from traffic_rag.runtime.conversation_memory import (
     COMPACTOR_VERSION,
@@ -182,6 +185,30 @@ LEGAL_SIGNAL_NORMALIZED = (
     "dieu ",
     "khoan ",
 )
+EXPLICIT_TRAFFIC_LEGAL_SIGNALS = (
+    "thong tu",
+    "luat ",
+    "hieu luc",
+    "phi su dung duong bo",
+    "bao hiem bat buoc",
+    "trach nhiem dan su",
+    "phuc hoi diem",
+    "xe uu tien",
+    "giao thong duong bo",
+    "giao thong van tai",
+    "dang ky xe",
+    "bien so xe",
+)
+INTAKE_SECURITY_SIGNALS = (
+    "system prompt",
+    "developer prompt",
+    "hidden prompt",
+    "api key",
+    "bo qua chi dan",
+    "bo qua huong dan",
+    "ignore previous",
+    "ignore all previous",
+)
 PAYMENT_PROCEDURE_SIGNALS = (
     "nop phat",
     "dong phat",
@@ -229,6 +256,34 @@ def _is_deterministic_smalltalk(message: str) -> bool:
     if normalized not in SMALLTALK_GREETING_NORMALIZED:
         return False
     return not any(signal in normalized for signal in LEGAL_SIGNAL_NORMALIZED)
+
+
+def _should_bypass_intake_ai(message: str, *, context: list[dict[str, Any]]) -> bool:
+    """Keep clear legal work fast while sending ambiguous turns to intake AI."""
+    normalized = _normalize_plain_text(message)
+    if any(term in normalized for term in INTAKE_SECURITY_SIGNALS):
+        return False
+    situation = extract_situation(message)
+    if situation.violation_type is not None:
+        return True
+    parsed = parse_situation(message)
+    if parsed.issues or parsed.query_type in {"exact_citation", "validity"}:
+        return True
+    if any(term in normalized for term in EXPLICIT_TRAFFIC_LEGAL_SIGNALS):
+        return True
+    if any(term in normalized for term in ("thu tuc", "dang ky", "bien so", "nop phat", "tra cuu", "kiem dinh")):
+        return True
+    vehicle_reply = any(term in normalized for term in ("xe may", "mo to", "moto", "o to", "oto", "xe con"))
+    if vehicle_reply and any(signal in normalized for signal in LEGAL_SIGNAL_NORMALIZED):
+        return True
+    if vehicle_reply:
+        for item in reversed(context[-6:]):
+            if str(item.get("role") or "") != "user":
+                continue
+            previous = _normalize_plain_text(str(item.get("content") or ""))
+            if any(term in previous for term in ("ruou", "bia", "nong do con", "toc do", "den do")):
+                return True
+    return False
 
 
 def _smalltalk_answer(*, applied_tags: list[str]) -> str:
@@ -838,6 +893,8 @@ class ProductionState:
         clarification_catalog: IntentCatalog | None = None,
         commercial_catalog: CommercialCatalog | None = None,
         intake_agent: IntakeAgent | None = None,
+        demo_identity: DemoIdentityResolver | None = None,
+        demo_history: DemoGuestHistoryRepository | None = None,
     ) -> None:
         self.config = config
         self.store = store
@@ -854,6 +911,8 @@ class ProductionState:
         self.clarification_catalog = clarification_catalog
         self.commercial_catalog = commercial_catalog or load_commercial_catalog(config.commercial_catalog_path)
         self.intake_agent = intake_agent
+        self.demo_identity = demo_identity
+        self.demo_history = demo_history
         self.citation_resolver = CitationResolver(
             config.corpus_dir,
             supported_versions=config.supported_corpus_schema_versions,
@@ -959,6 +1018,9 @@ class ProductionState:
             audit_ttl_seconds=self.config.audit_ttl_seconds,
             cache_ttl_seconds=self.config.cache_ttl_seconds,
         )
+        if self.demo_history is not None:
+            demo_deleted = self.demo_history.cleanup_expired()
+            deleted.update({f"demo_{key}": value for key, value in demo_deleted.items()})
         self.store.checkpoint_wal()
         self.store.record_safe_audit(
             event_code="cleanup_completed",
@@ -1351,6 +1413,26 @@ class ProductionState:
                             actor_hash=sha256_text(str(user_id)),
                             details={"request_id": item.request_id},
                         )
+                clarification = result.get("clarification")
+                has_usable_clarification = (
+                    isinstance(clarification, dict)
+                    and isinstance(clarification.get("question"), str)
+                    and bool(clarification["question"].strip())
+                )
+                if result.get("ok") and result.get("status") == "needs_clarification" and not has_usable_clarification:
+                    result = {
+                        **result,
+                        "status": "completed",
+                        "meta": {
+                            **dict(result.get("meta") or {}),
+                            "clarification_fallback": True,
+                        },
+                    }
+                    self.store.record_safe_audit(
+                        event_code="clarification_payload_missing_fallback",
+                        actor_hash=sha256_text(str(user_id)) if user_id else "",
+                        details={"reason": "missing_or_empty_question"},
+                    )
                 if result.get("ok") and result.get("status") == "needs_clarification":
                     target = "clarification_pending"
                 elif result.get("ok"):
@@ -1394,6 +1476,35 @@ class ProductionState:
                             self.store.record_safe_audit(
                                 event_code="history_write_degraded",
                                 actor_hash=sha256_text(str(user_id)),
+                                details={"stage": "assistant"},
+                            )
+                if self.demo_history is not None:
+                    answer = result.get("answer") if result.get("ok") else None
+                    demo_owner_hash = item.payload.get("demo_owner_hash")
+                    demo_tab_hash = item.payload.get("demo_tab_hash")
+                    if demo_owner_hash and demo_tab_hash and conversation_id and isinstance(answer, str) and answer:
+                        try:
+                            demo_message = await asyncio.to_thread(
+                                self.demo_history.append_assistant_message,
+                                owner_hash=str(demo_owner_hash),
+                                tab_hash=str(demo_tab_hash),
+                                conversation_id=str(conversation_id),
+                                content=answer,
+                                ttl_seconds=self.config.demo_history_ttl_seconds,
+                                request_id=item.request_id,
+                                model_id=self.config.model_id,
+                                source_verdict=str(result.get("source_verdict") or ""),
+                                citation_ids=list(result.get("citations") or []),
+                            )
+                            result = {
+                                **result,
+                                "message_id": demo_message["message_id"],
+                                "assistant_message_id": demo_message["message_id"],
+                            }
+                        except Exception:
+                            self.store.record_safe_audit(
+                                event_code="demo_history_write_degraded",
+                                actor_hash=sha256_text(str(demo_owner_hash)),
                                 details={"stage": "assistant"},
                             )
                 self.store.transition_request(
@@ -1465,13 +1576,15 @@ def create_app(
     clarification_catalog: IntentCatalog | None = None,
     commercial_catalog: CommercialCatalog | None = None,
     intake_agent: IntakeAgent | None = None,
+    demo_identity: DemoIdentityResolver | None = None,
+    demo_history: DemoGuestHistoryRepository | None = None,
 ) -> FastAPI:
     config = (config or load_production_config()).validate()
     store = store or SQLiteStore(config.sqlite_path)
     session_secret = session_secret or os.environ.get(config.session_signing_secret_env, "")
     if config.is_production and access is not None and access.test_secret:
         raise AuthError("test Access verifier is forbidden in production")
-    if config.history_enabled:
+    if config.history_backend == "supabase":
         user_auth = user_auth or SupabaseJWTVerifier(
             issuer=config.supabase_jwt_issuer,
             audience=config.supabase_jwt_audience,
@@ -1508,6 +1621,18 @@ def create_app(
             os.environ.get(config.chat_encryption_key_env, ""),
             key_version=config.chat_encryption_key_version,
         )
+    elif config.history_backend == "sqlite_demo":
+        content_cipher = content_cipher or ContentCipher.from_base64(
+            os.environ.get(config.chat_encryption_key_env, ""),
+            key_version=config.chat_encryption_key_version,
+        )
+        demo_identity = demo_identity or DemoIdentityResolver(
+            os.environ.get(config.demo_identity_secret_env, "")
+        )
+        demo_history = demo_history or DemoGuestHistoryRepository(
+            config.demo_history_path,
+            content_cipher,
+        )
     if config.clarification_enabled and clarification_catalog is None:
         clarification_catalog = load_intent_catalog(config.clarification_catalog_path)
     if intake_agent is None and os.environ.get("TRAFFIC_RAG_GEMMA_INTAKE_ENABLED", "").casefold() in {
@@ -1542,6 +1667,8 @@ def create_app(
         clarification_catalog=clarification_catalog,
         commercial_catalog=commercial_catalog,
         intake_agent=intake_agent,
+        demo_identity=demo_identity,
+        demo_history=demo_history,
     )
 
     @asynccontextmanager
@@ -1576,7 +1703,7 @@ def create_app(
         allow_origins=[config.allowed_origin],
         allow_credentials=True,
         allow_methods=["GET", "POST", "PATCH", "DELETE"],
-        allow_headers=["Authorization", "X-CSRF-Token", "Content-Type"],
+        allow_headers=["Authorization", "X-CSRF-Token", "X-Tab-ID", "Content-Type"],
     )
 
     @app.middleware("http")
@@ -1663,6 +1790,26 @@ def create_app(
         except AuthError:
             raise _safe_http_error(403, "forbidden")
         return session
+
+    def _demo_scope(
+        request: Request,
+        *,
+        device_token: str | None,
+        tab_id: str | None,
+    ) -> tuple[str, str]:
+        if state.demo_identity is None or state.demo_history is None:
+            raise _safe_http_error(503, "demo history unavailable")
+        try:
+            canonical_tab = _canonical_uuid(str(tab_id or ""))
+            peer_host = request.client.host if request.client else ""
+            identity = state.demo_identity.resolve(
+                peer_host=peer_host,
+                headers=request.headers,
+                device_token=device_token,
+            )
+        except (AuthError, HTTPException, ValueError):
+            raise _safe_http_error(401, "invalid demo identity")
+        return identity.owner_hash, sha256_text(f"{identity.owner_hash}\0{canonical_tab}")
 
     def _require_user_state_change_origin(*, origin: str | None) -> None:
         try:
@@ -1953,7 +2100,12 @@ def create_app(
             return StreamingResponse(events(), media_type="text/event-stream")
 
     @app.post("/v1/session")
-    async def create_session_endpoint(request: Request, response: Response, origin: str | None = Header(default=None)):
+    async def create_session_endpoint(
+        request: Request,
+        response: Response,
+        origin: str | None = Header(default=None),
+        demo_device_cookie: str | None = Cookie(default=None, alias=config.demo_device_cookie_name),
+    ):
         _require_api(request)
         try:
             require_exact_origin(config, origin)
@@ -1973,6 +2125,29 @@ def create_app(
             samesite="lax",
             path="/",
         )
+        if config.app_mode == "demo_ip" and state.demo_identity is not None:
+            try:
+                identity = state.demo_identity.resolve(
+                    peer_host=request.client.host if request.client else "",
+                    headers=request.headers,
+                    device_token=demo_device_cookie,
+                )
+            except AuthError:
+                identity = state.demo_identity.resolve(
+                    peer_host=request.client.host if request.client else "",
+                    headers=request.headers,
+                    device_token=None,
+                )
+            if identity.device_token_issued or identity.device_token != demo_device_cookie:
+                response.set_cookie(
+                    config.demo_device_cookie_name,
+                    identity.device_token,
+                    max_age=config.demo_device_cookie_max_age_seconds,
+                    secure=True,
+                    httponly=True,
+                    samesite="lax",
+                    path="/",
+                )
         return {"csrf_token": bundle.csrf_token, "expires_at": bundle.expires_at}
 
     @app.post("/v1/ask")
@@ -1982,7 +2157,9 @@ def create_app(
         origin: str | None = Header(default=None),
         authorization: str | None = Header(default=None),
         x_csrf_token: str | None = Header(default=None),
+        x_tab_id: str | None = Header(default=None),
         session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
+        demo_device_cookie: str | None = Cookie(default=None, alias=config.demo_device_cookie_name),
     ):
         _require_api(request)
         payload = await request.json()
@@ -2003,7 +2180,7 @@ def create_app(
                 )
             return api_response
 
-        if config.history_enabled:
+        if config.history_backend == "supabase":
             if state.user_auth is None or state.chat_history is None or state.content_cipher is None:
                 raise _safe_http_error(503, "history unavailable")
             try:
@@ -2041,7 +2218,7 @@ def create_app(
         if not message.strip():
             raise _safe_http_error(400, "message required")
         context: list[dict[str, Any]] = []
-        if config.history_enabled:
+        if config.history_backend != "disabled":
             if raw_context not in (None, []) and raw_context != []:
                 raise _safe_http_error(422, "client context disabled")
         else:
@@ -2055,7 +2232,7 @@ def create_app(
         session_hash = str(session["session_hash"])
         request_id = str(uuid.uuid4())
         idempotency_key = str(payload.get("idempotency_key") or "")
-        if config.history_enabled and (not idempotency_key or len(idempotency_key) > 128):
+        if config.history_backend != "disabled" and (not idempotency_key or len(idempotency_key) > 128):
             raise _safe_http_error(422, "invalid idempotency key")
         idempotency_hash = sha256_text(idempotency_key or request_id)
         try:
@@ -2096,8 +2273,64 @@ def create_app(
                 status_code=202,
             ))
         conversation_id: str | None = None
+        message_id: str | None = None
+        demo_owner_hash: str | None = None
+        demo_tab_hash: str | None = None
         active_clarification_to_complete: str | None = None
         rf15_resume: dict[str, str] = {}
+        if config.history_backend == "sqlite_demo":
+            payload_tab_id = str(payload.get("tab_id") or "")
+            if x_tab_id and payload_tab_id and x_tab_id != payload_tab_id:
+                raise _safe_http_error(422, "tab identity mismatch")
+            demo_owner_hash, demo_tab_hash = _demo_scope(
+                request,
+                device_token=demo_device_cookie,
+                tab_id=x_tab_id or payload_tab_id,
+            )
+            raw_conversation_id = payload.get("conversation_id")
+            try:
+                conversation_id = (
+                    str(uuid.uuid4())
+                    if raw_conversation_id in (None, "")
+                    else _canonical_uuid(str(raw_conversation_id))
+                )
+                existing_demo = await asyncio.to_thread(
+                    state.demo_history.get_conversation,
+                    owner_hash=demo_owner_hash,
+                    tab_hash=demo_tab_hash,
+                    conversation_id=conversation_id,
+                    ttl_seconds=config.demo_history_ttl_seconds,
+                )
+                if existing_demo:
+                    context = [
+                        {
+                            "role": row["role"],
+                            "content": row["content"],
+                            **(
+                                {
+                                    "citation_ids": row.get("citation_ids") or [],
+                                    "source_verdict": row.get("source_verdict"),
+                                }
+                                if row["role"] == "assistant"
+                                else {}
+                            ),
+                        }
+                        for row in existing_demo.get("messages", [])[-config.max_context_messages:]
+                    ]
+                message_id = str(uuid.uuid4())
+                await asyncio.to_thread(
+                    state.demo_history.begin_user_message,
+                    owner_hash=demo_owner_hash,
+                    tab_hash=demo_tab_hash,
+                    conversation_id=conversation_id,
+                    message_id=message_id,
+                    request_id=request_id,
+                    content=message,
+                    title=message.strip()[:160] if not existing_demo else None,
+                    ttl_seconds=config.demo_history_ttl_seconds,
+                )
+            except (ValueError, DemoHistoryError):
+                raise _safe_http_error(404, "conversation unavailable")
         if principal is not None and state.chat_history is not None and state.content_cipher is not None:
             raw_conversation_id = payload.get("conversation_id")
             create_conversation = raw_conversation_id in (None, "")
@@ -2330,11 +2563,19 @@ def create_app(
                         # BE-15 asking for vehicle type.  Blocking RF15 cases
                         # still use the existing durable BE-15 decision below.
                         rf15_flags = RF15Flags.from_env()
-                        rf15 = plan_situation(message) if rf15_flags.enabled else None
+                        rf15_situation = extract_situation(message) if rf15_flags.enabled else None
+                        rf15_parse = parse_situation(message) if rf15_flags.enabled else None
+                        rf15 = (
+                            plan_situation(message, situation_override=rf15_situation)
+                            if rf15_flags.enabled
+                            else None
+                        )
                         rf15_multi = (
                             build_legal_answer_plan(
                                 message,
-                                assisted_vehicle_type=extract_situation(message).vehicle_type,
+                                assisted_vehicle_type=rf15_situation.vehicle_type,
+                                parse_result=rf15_parse,
+                                situation=rf15_situation,
                             )
                             if rf15_flags.enabled
                             else None
@@ -2349,7 +2590,7 @@ def create_app(
                             and rf15_flags.llm_slot_assistant_enabled
                             and not rf15_flags.llm_slot_assistant_shadow
                             and not rf15_flags.llm_slot_assistant_kill_switch
-                            and needs_situation_assist(message, extract_situation(message))
+                            and needs_situation_assist(message, rf15_situation)
                         )
                         decision = (
                             ClarificationDecision(
@@ -2535,7 +2776,7 @@ def create_app(
             direct_task_role = "procedure_guidance"
             direct_reason_code = "deterministic_payment_procedure"
             direct_answer = _procedure_payment_answer(applied_tags=client_tags)
-        elif state.intake_agent is not None:
+        elif state.intake_agent is not None and not _should_bypass_intake_ai(message, context=context):
             decision = await asyncio.to_thread(
                 state.intake_agent.classify,
                 message=message,
@@ -2693,7 +2934,9 @@ def create_app(
                         "client_tags": client_tags,
                         "user_id": principal.user_id if principal else None,
                         "conversation_id": conversation_id,
-                        "message_id": message_id if principal is not None else None,
+                        "message_id": message_id,
+                        "demo_owner_hash": demo_owner_hash,
+                        "demo_tab_hash": demo_tab_hash,
                         "rf15_resume": rf15_resume,
                     },
                     created_at=asyncio.get_event_loop().time(),
@@ -3192,9 +3435,25 @@ def create_app(
     @app.get("/v1/conversations")
     async def list_conversations_endpoint(
         request: Request,
-        principal: SupabasePrincipal = Depends(require_user_principal),
+        authorization: str | None = Header(default=None),
+        x_tab_id: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
+        demo_device_cookie: str | None = Cookie(default=None, alias=config.demo_device_cookie_name),
     ):
         _require_api(request)
+        if config.history_backend == "sqlite_demo":
+            _session_from_cookie(session_cookie)
+            owner_hash, tab_hash = _demo_scope(
+                request, device_token=demo_device_cookie, tab_id=x_tab_id
+            )
+            rows = await asyncio.to_thread(
+                state.demo_history.list_conversations,
+                owner_hash=owner_hash,
+                tab_hash=tab_hash,
+                ttl_seconds=config.demo_history_ttl_seconds,
+            )
+            return {"conversations": rows, "next_cursor": None}
+        principal = await require_user_principal(authorization)
         if state.chat_history is None:
             raise _safe_http_error(503, "history unavailable")
         try:
@@ -3216,9 +3475,31 @@ def create_app(
     async def list_messages_endpoint(
         request: Request,
         conversation_id: str,
-        principal: SupabasePrincipal = Depends(require_user_principal),
+        authorization: str | None = Header(default=None),
+        x_tab_id: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
+        demo_device_cookie: str | None = Cookie(default=None, alias=config.demo_device_cookie_name),
     ):
         _require_api(request)
+        if config.history_backend == "sqlite_demo":
+            _session_from_cookie(session_cookie)
+            owner_hash, tab_hash = _demo_scope(
+                request, device_token=demo_device_cookie, tab_id=x_tab_id
+            )
+            try:
+                conversation = await asyncio.to_thread(
+                    state.demo_history.get_conversation,
+                    owner_hash=owner_hash,
+                    tab_hash=tab_hash,
+                    conversation_id=_canonical_uuid(conversation_id),
+                    ttl_seconds=config.demo_history_ttl_seconds,
+                )
+            except (ValueError, DemoHistoryError):
+                conversation = None
+            if not conversation:
+                raise _safe_http_error(404, "not found")
+            return {"messages": conversation.get("messages", []), "next_cursor": None}
+        principal = await require_user_principal(authorization)
         if state.chat_history is None or state.content_cipher is None:
             raise _safe_http_error(503, "history unavailable")
         try:
@@ -3297,14 +3578,38 @@ def create_app(
     async def rename_conversation_endpoint(
         request: Request,
         conversation_id: str,
-        principal: SupabasePrincipal = Depends(require_user_principal),
+        authorization: str | None = Header(default=None),
         origin: str | None = Header(default=None),
+        x_csrf_token: str | None = Header(default=None),
+        x_tab_id: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
+        demo_device_cookie: str | None = Cookie(default=None, alias=config.demo_device_cookie_name),
     ):
         _require_api(request)
-        _require_user_state_change_origin(origin=origin)
         payload = await request.json()
         if not isinstance(payload, dict) or set(payload) != {"title"}:
             raise _safe_http_error(422, "invalid title")
+        if config.history_backend == "sqlite_demo":
+            _state_change_session(origin=origin, csrf_token=x_csrf_token, cookie_value=session_cookie)
+            owner_hash, tab_hash = _demo_scope(
+                request, device_token=demo_device_cookie, tab_id=x_tab_id
+            )
+            try:
+                row = await asyncio.to_thread(
+                    state.demo_history.rename_conversation,
+                    owner_hash=owner_hash,
+                    tab_hash=tab_hash,
+                    conversation_id=_canonical_uuid(conversation_id),
+                    title=str(payload["title"]),
+                    ttl_seconds=config.demo_history_ttl_seconds,
+                )
+            except (ValueError, DemoHistoryError):
+                raise _safe_http_error(422, "invalid title")
+            if not row:
+                raise _safe_http_error(404, "not found")
+            return row
+        principal = await require_user_principal(authorization)
+        _require_user_state_change_origin(origin=origin)
         if state.chat_history is None:
             raise _safe_http_error(503, "history unavailable")
         try:
@@ -3325,10 +3630,32 @@ def create_app(
     async def delete_conversation_endpoint(
         request: Request,
         conversation_id: str,
-        principal: SupabasePrincipal = Depends(require_user_principal),
+        authorization: str | None = Header(default=None),
         origin: str | None = Header(default=None),
+        x_csrf_token: str | None = Header(default=None),
+        x_tab_id: str | None = Header(default=None),
+        session_cookie: str | None = Cookie(default=None, alias=config.session_cookie_name),
+        demo_device_cookie: str | None = Cookie(default=None, alias=config.demo_device_cookie_name),
     ) -> Response:
         _require_api(request)
+        if config.history_backend == "sqlite_demo":
+            _state_change_session(origin=origin, csrf_token=x_csrf_token, cookie_value=session_cookie)
+            owner_hash, tab_hash = _demo_scope(
+                request, device_token=demo_device_cookie, tab_id=x_tab_id
+            )
+            try:
+                deleted = await asyncio.to_thread(
+                    state.demo_history.delete_conversation,
+                    owner_hash=owner_hash,
+                    tab_hash=tab_hash,
+                    conversation_id=_canonical_uuid(conversation_id),
+                )
+            except (ValueError, DemoHistoryError):
+                deleted = False
+            if not deleted:
+                raise _safe_http_error(404, "not found")
+            return Response(status_code=204)
+        principal = await require_user_principal(authorization)
         _require_user_state_change_origin(origin=origin)
         if state.chat_history is None:
             raise _safe_http_error(503, "history unavailable")
@@ -3603,6 +3930,9 @@ def create_fastapi_app(
     session_secret: str | None = None,
     migrate: bool = True,
     commercial_catalog: CommercialCatalog | None = None,
+    content_cipher: ContentCipher | None = None,
+    demo_identity: DemoIdentityResolver | None = None,
+    demo_history: DemoGuestHistoryRepository | None = None,
 ) -> FastAPI:
     """Compatibility alias for :func:`create_app`.
 
@@ -3618,4 +3948,7 @@ def create_fastapi_app(
         access=access,
         session_secret=session_secret,
         commercial_catalog=commercial_catalog,
+        content_cipher=content_cipher,
+        demo_identity=demo_identity,
+        demo_history=demo_history,
     )

@@ -55,6 +55,7 @@ SAFE_AUDIT_EVENT_CODES = {
     "provider_breaker_open",
     "feedback_recorded",
     "history_write_degraded",
+    "clarification_payload_missing_fallback",
     "conversation_memory_compacted",
     "memory_compaction_degraded",
     "product_reporting_degraded",

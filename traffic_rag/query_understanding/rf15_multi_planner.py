@@ -1,11 +1,14 @@
 """Authoritative RF15-MI issue planner; no runtime execution in M0."""
 from __future__ import annotations
 
+import re
+
 from .rf15_planner import CAR_LABEL, MOTORCYCLE_LABEL, extract_situation
-from .rf15_schema import AnswerCase, LegalAnswerPlan, PlannedIssue
-from .legal_evidence_profiles import profile_intent_for_action
+from .rf15_schema import AnswerCase, LegalAnswerPlan, PlannedIssue, TrafficSituation
+from .legal_evidence_profiles import profile_intent_for_action, profile_intent_for_v2_intent
+from .parser_v2.schema import ParseResultV2
 from .rf15_leaf_policy import resolve_leaf_policy
-from .scenario_schema import QUERY_EXACT_CITATION, QUERY_VALIDITY
+from .scenario_schema import QUERY_EXACT_CITATION, QUERY_VALIDITY, ScenarioParseResult
 from .situation_parser import parse_situation
 from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
 
@@ -13,13 +16,20 @@ MAX_ISSUES = 3
 DIRECT_PENALTY_TERMS = ("đèn", "tốc độ", "tín hiệu", "ngược chiều", "chuyển làn")
 ACTOR_FIRST_TERMS = ("mũ", "chở", "người ngồi sau")
 LOCATION_FIRST_TERMS = ("cao tốc", "dừng", "đỗ", "hầm", "vượt xe", "nhường")
-PROCEDURE_TERMS = ("đăng ký", "biển số", "giấy phép", "phục hồi điểm", "kiểm định", "cải tạo")
+PROCEDURE_TERMS = ("đăng ký", "biển số", "giấy phép", "phục hồi điểm", "kiểm định", "cải tạo", "kiem dinh")
 SUBTYPE_TERMS = ("xe dien", "xe tai", "xe khach", "xe buyt", "may keo")
 
-def _family(action: str, query: str, *, has_actor: bool) -> tuple[str, str]:
+def _family(action: str, query: str, *, has_actor: bool, profile_intent: str | None = None, quantity_count: int = 0) -> tuple[str, str]:
     folded = action.casefold()
     action_folded = strip_vietnamese_accents(action)
     query_folded = strip_vietnamese_accents(query)
+    if "danh sach xe uu tien" in action_folded:
+        return "reference_direct", "direct"
+    if profile_intent == "alcohol_violation" and (
+        quantity_count >= 2
+        or (quantity_count < 0 and len(re.findall(r"\d+(?:[,.]\d+)?", query_folded)) >= 2)
+    ):
+        return "comparison_direct", "direct"
     if any(term in query_folded for term in SUBTYPE_TERMS): return "subtype_first", "clarify"
     # Carrying passengers requires a liable actor but the applicable sanction
     # also varies by vehicle class. It therefore shares the bounded vehicle
@@ -43,32 +53,71 @@ def _focused_leaf_query(*, label: str, issue: object) -> str:
     parts = (label, *vehicle_type, *actor, action, *conditions, *exceptions, "muc phat Nghi dinh 168 2024")
     return " ".join(dict.fromkeys(part.strip() for part in parts if isinstance(part, str) and part.strip()))
 
-def build_legal_answer_plan(query: str, *, query_date: str | None = None, assisted_vehicle_type: str | None = None) -> LegalAnswerPlan:
-    parsed = parse_situation(query, query_date=query_date)
+def build_legal_answer_plan(
+    query: str,
+    *,
+    query_date: str | None = None,
+    assisted_vehicle_type: str | None = None,
+    parse_result: ScenarioParseResult | None = None,
+    situation: TrafficSituation | None = None,
+    v2_result: ParseResultV2 | None = None,
+) -> LegalAnswerPlan:
+    """Build a plan from supplied request-scoped parses when available.
+
+    The optional objects are the single-parse plumbing contract.  Legacy
+    callers remain compatible, while runtime callers can guarantee that no
+    planner reparses the same raw query.
+    """
+    parsed = parse_result or parse_situation(query, query_date=query_date)
     # The deterministic RF15 parser is authoritative for an explicit vehicle
     # in the raw request. The optional assistant may supply the same canonical
     # slot when rules could not recognise a user-provided vehicle alias.
-    effective_vehicle_type = assisted_vehicle_type or extract_situation(query).vehicle_type
+    root_situation = situation or extract_situation(query)
+    effective_vehicle_type = assisted_vehicle_type or root_situation.vehicle_type
     if parsed.query_type == QUERY_EXACT_CITATION:
         return LegalAnswerPlan("bypass", reason_codes=("exact_or_validity_bypass",))
     if parsed.query_type == QUERY_VALIDITY:
         return LegalAnswerPlan("refuse", reason_codes=("validity_metadata_required",))
     if len(parsed.issues) > MAX_ISSUES:
         return LegalAnswerPlan("clarify", reason_codes=("issue_cap_exceeded",))
-    issues = tuple(
-        PlannedIssue(
+    v2_by_id = {issue.issue_id: issue for issue in v2_result.issues} if v2_result is not None else {}
+    issues_list = []
+    for issue in parsed.issues:
+        typed_issue = v2_by_id.get(issue.issue_id)
+        profile_intent = (
+            profile_intent_for_v2_intent(typed_issue.intent)
+            if typed_issue is not None
+            else profile_intent_for_action(issue.action)
+        )
+        issues_list.append(PlannedIssue(
             issue.issue_id,
             issue.action,
-            *_family(issue.action, query, has_actor=bool(issue.actor)),
+            *_family(
+                issue.action,
+                query,
+                has_actor=bool(issue.actor),
+                profile_intent=profile_intent,
+                quantity_count=len(typed_issue.quantities) if typed_issue is not None else -1,
+            ),
             issue.retrieval_query,
-            profile_intent=profile_intent_for_action(issue.action),
-        )
-        for issue in parsed.issues
-    )
+            profile_intent=profile_intent,
+        ))
+    issues = tuple(issues_list)
     if not issues and any(term in strip_vietnamese_accents(query) for term in ("thu tuc", "dang ky", "bien so", "nop phat", "tra cuu")):
         return LegalAnswerPlan("direct", issues=(PlannedIssue("procedure_1", "procedure", "procedure_direct", "procedure_direct", query),), reason_codes=("procedure_direct",))
     if not issues:
-        return LegalAnswerPlan("clarify", reason_codes=("no_decomposed_issue",))
+        # Natural-language traffic questions are often terse, colloquial, or
+        # omit a slot that is not required for a useful first answer (for
+        # example: "boc dau phat may", "cho 5 nguoi", or a greeting followed
+        # by a legal topic).  Do not interrupt the conversation with an empty
+        # clarification payload.  The scope firewall still rejects explicit
+        # unsupported domains; this branch only opts into the normal evidence
+        # route so the assistant can answer generally and invite details.
+        return LegalAnswerPlan(
+            "direct",
+            issues=(PlannedIssue("conversation_fallback", "unclassified", "conversation_fallback", "direct", query),),
+            reason_codes=("soft_intent_fallback",),
+        )
     modes = {issue.mode for issue in issues}
     if "clarify" in modes:
         return LegalAnswerPlan("clarify", issues=issues, reason_codes=("actor_or_location_blocking_slot",))
@@ -98,13 +147,28 @@ def build_legal_answer_plan(query: str, *, query_date: str | None = None, assist
         )
 
         parsed_by_id = {issue.issue_id: issue for issue in parsed.issues}
-        root_situation = extract_situation(query)
-
         def case_issue(issue: PlannedIssue, *, label: str, vehicle: str) -> PlannedIssue:
             focused_query = _focused_leaf_query(label=label, issue=parsed_by_id[issue.issue_id])
             if issue.profile_intent == "speeding" and root_situation.speed_excess_kmh is not None:
                 focused_query = f"{focused_query} vuot toc do {root_situation.speed_excess_kmh:g} km/h"
-            policy = resolve_leaf_policy(intent=issue.profile_intent, vehicle_type=vehicle, query=focused_query)
+            elif (
+                issue.profile_intent == "speeding"
+                and root_situation.speed_excess_lower_kmh is not None
+                and root_situation.speed_excess_upper_kmh is not None
+            ):
+                lower_word = "tu" if root_situation.speed_excess_lower_inclusive else "tren"
+                upper_word = "den" if root_situation.speed_excess_upper_inclusive else "duoi"
+                focused_query = (
+                    f"{focused_query} vuot toc do {lower_word} "
+                    f"{root_situation.speed_excess_lower_kmh:g} {upper_word} "
+                    f"{root_situation.speed_excess_upper_kmh:g} km/h"
+                )
+            policy = resolve_leaf_policy(
+                intent=issue.profile_intent,
+                vehicle_type=vehicle,
+                query=focused_query,
+                situation=root_situation,
+            )
             return PlannedIssue(
                 issue.issue_id,
                 issue.action,

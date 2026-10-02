@@ -25,6 +25,11 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    // Full-suite jsdom workers contend while importing/rendering App; the two
+    // route integration cases complete in ~2.7s alone but can exceed Vitest's
+    // 5s default under parallel load. Keep a bounded ceiling without changing
+    // production timing behaviour.
+    testTimeout: 10_000,
     env: {
       VITE_TRAFFIC_RAG_MOCK: 'false',
       VITE_DEV_AUTH_BYPASS: 'false',

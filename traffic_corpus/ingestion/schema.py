@@ -6,7 +6,14 @@ from dataclasses import dataclass, field
 from typing import Any, Literal
 
 
-ExtractMethod = Literal["pdfplumber", "mineru", "tesseract"]
+ExtractMethod = Literal[
+    "pdfplumber",
+    "mineru",
+    "tesseract",
+    "paddleocr",
+    "ppstructure",
+    "page_auto",
+]
 
 
 @dataclass
@@ -28,4 +35,3 @@ class ExtractedDocument:
     raw_path: str | None = None
     warnings: list[str] = field(default_factory=list)
     quality: dict[str, Any] = field(default_factory=dict)
-

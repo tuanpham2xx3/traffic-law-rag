@@ -2295,6 +2295,23 @@ h3 {
   line-height: 1.6;
 }
 
+.source-open-pdf {
+  display: inline-flex;
+  margin: 0.75rem 0 0.9rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.55rem;
+  background: var(--accent, #0f766e);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.source-open-pdf:hover,
+.source-open-pdf:focus-visible {
+  filter: brightness(0.92);
+  text-decoration: underline;
+}
+
 .drawer-overlay {
   position: fixed;
   inset: 0;

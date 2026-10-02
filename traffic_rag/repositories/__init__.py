@@ -9,6 +9,7 @@ from .conversation_memory import (
     ConversationMemoryWrite,
     MemoryRebuildJob,
 )
+from .demo_history import DemoGuestHistoryRepository, DemoHistoryError
 
 __all__ = [
     "AnalyticsRepository",
@@ -19,6 +20,8 @@ __all__ = [
     "ConversationMemoryRepository",
     "ConversationMemoryConflict",
     "ConversationMemoryWrite",
+    "DemoGuestHistoryRepository",
+    "DemoHistoryError",
     "FeedbackInput",
     "FirstMessage",
     "InteractionUsage",

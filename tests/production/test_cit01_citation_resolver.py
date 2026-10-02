@@ -40,7 +40,8 @@ def _write_release(path: Path) -> Path:
     return path
 
 
-def test_citation_resolver_returns_safe_public_detail(tmp_path):
+def test_citation_resolver_returns_safe_public_detail(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_PDF_BASE_URL", "https://pdf.example.test/laws/pdfs")
     resolver = CitationResolver(_write_release(tmp_path / "corpus"))
 
     detail = resolver.resolve("LAW-TEST-2026::dieu_6::0001")
@@ -53,6 +54,8 @@ def test_citation_resolver_returns_safe_public_detail(tmp_path):
     assert payload["effective_date_verified"] is True
     assert payload["page_start"] == 12
     assert payload["page_end"] == 13
+    assert payload["pdf_url"] is None
+    assert payload["pdf_page_url"] is None
     assert payload["text"] == "Điểm d khoản 5 Điều 6 quy định nội dung kiểm thử."
     assert payload["corpus_version"] == "corpus-test-20260701"
     serialized = json.dumps(payload, ensure_ascii=False)

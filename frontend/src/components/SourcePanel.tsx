@@ -79,6 +79,7 @@ function SourceDetail({ citation }: { citation: Citation }) {
   const effectiveDate =
     citation.effectiveDateVerified === true ? formatLegalDate(citation.effectiveDate) : null
   const breadcrumb = citationBreadcrumb(citation)
+  const sourceHref = citation.pdfPageUrl ?? citation.sourceUrl
 
   return (
     <div className="source-detail" aria-label={`Chi tiết nguồn: ${display.compact}`}>
@@ -100,6 +101,16 @@ function SourceDetail({ citation }: { citation: Citation }) {
             {breadcrumb.map((heading) => <li key={heading}>{heading}</li>)}
           </ol>
         </details>
+      ) : null}
+      {sourceHref ? (
+        <a
+          className="source-open-pdf"
+          href={sourceHref}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Mở PDF tại trang {citation.pageStart ?? citation.pageEnd ?? 'nguồn'}
+        </a>
       ) : null}
       {citation.sourceUnavailable ? (
         <p>Chưa tải được chi tiết nguồn. Bạn có thể thử mở lại sau.</p>

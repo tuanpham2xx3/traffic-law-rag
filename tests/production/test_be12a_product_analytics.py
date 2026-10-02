@@ -229,7 +229,9 @@ def ask_and_wait(client: TestClient, csrf: str) -> tuple[str, str]:
             "x-csrf-token": csrf,
             "authorization": f"Bearer {token(USER_A)}",
         },
-        json={"idempotency_key": "be12a", "message": "hello"},
+        # Use a legal query so this exercises provider usage accounting rather
+        # than the deterministic zero-token greeting shortcut.
+        json={"idempotency_key": "be12a", "message": "Quy định đăng ký xe như thế nào?"},
     )
     assert asked.status_code == 202
     request_id = asked.json()["request_id"]

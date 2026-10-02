@@ -159,9 +159,34 @@ afterEach(() => {
 })
 
 describe('App route integration', () => {
+  it('loads guest history and messages for a direct /chat/:conversationId route', async () => {
+    apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+    authMocks.currentAuthSession.mockResolvedValue(null)
+    apiMocks.loadConversationMessages.mockResolvedValue([
+      {
+        id: 'guest-message-1',
+        role: 'user',
+        content: 'Câu há»i guest đã lưu',
+        createdAt: 3,
+        stage: 'completed',
+      },
+    ])
+    window.history.replaceState(null, '', '/chat/conversation-1')
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    expect(await screen.findByText('Loaded history')).toBeTruthy()
+    await waitFor(() => expect(apiMocks.loadConversations).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(apiMocks.loadConversationMessages).toHaveBeenCalledWith('conversation-1'))
+    expect(await screen.findByText('Câu há»i guest đã lưu')).toBeTruthy()
+    expect(window.location.pathname).toBe('/chat/conversation-1')
+  })
+
   it('creates a local anonymous conversation when /chat is opened directly', async () => {
     apiMocks.hasAuthenticatedUser.mockReturnValue(false)
     authMocks.currentAuthSession.mockResolvedValue(null)
+    apiMocks.loadConversations.mockResolvedValue([])
     apiMocks.ask.mockRejectedValue(new Error('test request'))
     window.history.replaceState(null, '', '/chat')
     const user = userEvent.setup()
@@ -175,6 +200,43 @@ describe('App route integration', () => {
 
     await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(1))
     expect(window.location.pathname).toBe('/chat')
+  })
+
+  it('does not expose guest session failures or a manual verification action', async () => {
+    apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+    authMocks.currentAuthSession.mockResolvedValue(null)
+    apiMocks.createSession.mockResolvedValue({
+      status: 'error',
+      message: 'Không kết nối được máy chủ. Kiểm tra kết nối hoặc thử lại sau.',
+    })
+    window.history.replaceState(null, '', '/chat')
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    await waitFor(() => expect(apiMocks.createSession).toHaveBeenCalled())
+    await act(async () => Promise.resolve())
+    expect(screen.queryByText('Không kết nối được máy chủ. Kiểm tra kết nối hoặc thử lại sau.')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Xác minh lại phiên' })).toBeNull()
+  })
+
+  it('reconnects a failed guest session in the background and unlocks chat', async () => {
+    apiMocks.hasAuthenticatedUser.mockReturnValue(false)
+    authMocks.currentAuthSession.mockResolvedValue(null)
+    apiMocks.createSession
+      .mockResolvedValueOnce({
+        status: 'error',
+        message: 'Không kết nối được máy chủ. Kiểm tra kết nối hoặc thử lại sau.',
+      })
+      .mockResolvedValueOnce(readySession)
+    window.history.replaceState(null, '', '/chat')
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    await waitFor(() => expect(apiMocks.createSession).toHaveBeenCalledTimes(2), { timeout: 2500 })
+    const composer = screen.getByRole('textbox', { name: 'Nhập câu hỏi' }) as HTMLTextAreaElement
+    await waitFor(() => expect(composer.disabled).toBe(false))
   })
 
   it('loads an authenticated server-backed conversation from /chat/:conversationId', async () => {
@@ -277,7 +339,7 @@ describe('App route integration', () => {
     expect(screen.getAllByRole('button', { name: 'Đăng nhập với Google' })).toHaveLength(1)
   })
 
-  it('redirects unauthenticated direct conversation routes home without loading history', async () => {
+  it('keeps unauthenticated direct conversation routes available from guest history', async () => {
     apiMocks.hasAuthenticatedUser.mockReturnValue(false)
     authMocks.currentAuthSession.mockResolvedValue(null)
 
@@ -285,14 +347,13 @@ describe('App route integration', () => {
     const App = (await import('./App')).default
     render(<App />)
 
-    await waitFor(() => expect(window.location.pathname).toBe('/'))
-    expect(await screen.findByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeTruthy()
-    expect(screen.queryByRole('textbox', { name: /Nhập câu hỏi/ })).toBeNull()
-    expect(apiMocks.loadConversations).not.toHaveBeenCalled()
-    expect(apiMocks.loadConversationMessages).not.toHaveBeenCalled()
+    expect(await screen.findByText('Loaded history')).toBeTruthy()
+    await waitFor(() => expect(apiMocks.loadConversations).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(apiMocks.loadConversationMessages).toHaveBeenCalledWith('conversation-1'))
+    expect(window.location.pathname).toBe('/chat/conversation-1')
   })
 
-  it('redirects unauthenticated /history home without loading account history', async () => {
+  it('redirects unauthenticated /history to chat and loads guest history', async () => {
     apiMocks.hasAuthenticatedUser.mockReturnValue(false)
     authMocks.currentAuthSession.mockResolvedValue(null)
     window.history.replaceState(null, '', '/history')
@@ -300,9 +361,9 @@ describe('App route integration', () => {
 
     render(<App />)
 
-    await waitFor(() => expect(window.location.pathname).toBe('/'))
-    expect(await screen.findByText('Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu?')).toBeTruthy()
-    expect(apiMocks.loadConversations).not.toHaveBeenCalled()
+    await waitFor(() => expect(window.location.pathname).toBe('/chat'))
+    expect(await screen.findByText('Loaded history')).toBeTruthy()
+    expect(apiMocks.loadConversations).toHaveBeenCalledTimes(1)
   })
 
   it('loads account history on /history for an authenticated user', async () => {
@@ -344,7 +405,8 @@ describe('App route integration', () => {
 
     const googleButton = await screen.findByRole('button', { name: 'Đăng nhập với Google' })
     expect((googleButton as HTMLButtonElement).disabled).toBe(true)
-    expect(screen.getByText('Phiên bảo mật chưa sẵn sàng.')).toBeTruthy()
+    expect(screen.queryByText('Phiên bảo mật chưa sẵn sàng.')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Xác minh lại phiên' })).toBeNull()
 
     await user.click(googleButton)
 

@@ -1,5 +1,7 @@
 from pathlib import Path
+import uuid
 
+import pytest
 from fastapi.testclient import TestClient
 
 from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
@@ -243,8 +245,91 @@ def test_rf15_runtime_blocks_vague_speeding_before_retriever_and_provider(tmp_pa
     runtime = _runtime(tmp_path, provider, retriever=retriever)
     result = runtime.answer({"request_id": "rf15-clarify", "query": "vuot toc do bi phat sao"})
     assert result["status"] == "needs_clarification"
+    assert result["clarification"]["question"]
     assert result["meta"]["rf15"]["vague_query_blocked"] is True
     assert retriever.retrieve_calls == 0
+
+
+def test_parser_v2_shadow_is_redacted_and_does_not_change_v1_decision(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_PARSER_V2_MODE", "shadow")
+    query = "vuot toc do bi phat sao"
+    retriever = StubRetriever()
+    runtime = _runtime(tmp_path, MockGeminiProvider(responses=[]), retriever=retriever)
+
+    result = runtime.answer({"request_id": "parser-v2-shadow", "query": query})
+
+    assert result["status"] == "needs_clarification"
+    assert retriever.retrieve_calls == 0
+    event = next(item for item in result["meta"]["rf15"]["execution_trace"] if item["stage"] == "parser_v2_shadow")
+    assert event["decision"] == "shadow_not_applied"
+    assert event["output"]["query_sha256"]
+    assert query not in repr(event)
+
+
+def test_rf15_top_level_request_runs_legacy_scenario_parser_once(tmp_path, monkeypatch):
+    import traffic_rag.runtime as runtime_module
+
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    original = runtime_module.parse_situation
+    calls = 0
+
+    def counted(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(runtime_module, "parse_situation", counted)
+    runtime = _runtime(tmp_path, MockGeminiProvider(responses=[]), retriever=StubRetriever())
+
+    result = runtime.answer({"request_id": "single-parse-runtime", "query": "vuot toc do bi phat sao"})
+
+    assert result["status"] == "needs_clarification"
+    assert calls == 1
+
+
+def test_parser_v2_serve_is_selected_for_lossless_request(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_PARSER_V2_MODE", "serve")
+    runtime = _runtime(tmp_path, MockGeminiProvider(responses=[]), retriever=StubRetriever())
+
+    result = runtime.answer({"request_id": "parser-v2-serve", "query": "vuot toc do bi phat sao"})
+
+    assert result["status"] == "needs_clarification"
+    event = next(item for item in result["meta"]["rf15"]["execution_trace"] if item["stage"] == "parser_v2_shadow")
+    assert event["decision"] == "parser_v2_selected"
+    assert event["output"]["selected_parser"] == "v2"
+
+
+def test_parser_v2_non_committed_scenario_never_reaches_retrieval(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_PARSER_V2_MODE", "serve")
+    retriever = StubRetriever()
+    runtime = _runtime(tmp_path, MockGeminiProvider(responses=[]), retriever=retriever)
+
+    result = runtime.answer({"request_id": "parser-v2-denied", "query": "toi khong vuot den do"})
+
+    assert result["ok"] is False
+    assert result["error"]["subclass"] == "non_committed_scenario"
+    assert retriever.retrieve_calls == 0
+
+
+@pytest.mark.parametrize("query", [
+    "Ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt bao nhiêu?",
+    "Xe mô tô có thời gian từ năm sản xuất trên 05 năm kiểm định khí thải ở đâu?",
+    "Ô tô có nồng độ cồn chưa vượt 50 mg/100 ml máu khác ngưỡng vượt 80 mg/100 ml máu thế nào?",
+])
+def test_rf15_reviewed_direct_gold_queries_reach_retrieval(tmp_path, monkeypatch, query):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[{"answer": "Verified answer", "citations": ["chunk-1"]}])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({"request_id": str(uuid.uuid4()), "query": query})
+
+    assert result["ok"] is True
+    assert result["status"] == "completed"
+    assert retriever.retrieve_calls == 1
 
 
 def test_rf15_runtime_executes_isolated_vehicle_branches(tmp_path, monkeypatch):
@@ -395,6 +480,7 @@ def test_rf15_multi_issue_speeding_missing_band_returns_targeted_partial_clarifi
 
     assert result["ok"] is True
     assert result["status"] == "needs_clarification"
+    assert result["clarification"]["slot"] == "speed_excess_kmh"
     assert retriever.retrieve_calls == 1
     pending = result["meta"]["rf15_mi"]["pending_clarification"]
     assert pending["missing_slots"] == ["speed_excess_kmh"]
@@ -415,6 +501,7 @@ def test_rf15_single_turn_signal_without_vehicle_clarifies_before_retrieval(tmp_
 
     assert result["ok"] is True
     assert result["status"] == "needs_clarification"
+    assert result["clarification"]["slot"] == "vehicle_type"
     assert result["source_verdict"] == "clarification_required"
     assert result["meta"]["rf15_mi"]["missing_slots"] == ["vehicle_type"]
     assert retriever.retrieve_calls == 0
@@ -449,7 +536,8 @@ def test_rf15_subtype_firewall_blocks_retrieval_and_provider(tmp_path, monkeypat
 
     result = runtime.answer({"request_id": "rf15-tractor", "query": "toi lai xe may keo vuot den do"})
 
-    assert result["ok"] is True
+    assert result["ok"] is False
+    assert result["status"] == "refused"
     assert result["source_verdict"] == "unsupported_scope"
     assert retriever.retrieve_calls == 0
     assert provider.calls == []
@@ -465,8 +553,9 @@ def test_rf15_legal_candidate_defaults_off_and_blocks_before_generic_rag(tmp_pat
         "query": "nguoi lai xe hoi khong cai day an toan bi xu phat ra sao",
     })
     assert result["source_verdict"] == "unsupported_scope"
-    assert result["meta"]["rf15"]["plan_decision"] == "scope_firewall"
-    assert result["meta"]["rf15"]["scope_classification"] == "legal_candidate"
+    assert result["status"] == "refused"
+    assert result["meta"]["route_decision"]["rf15"] == "scope_firewall"
+    assert result["meta"]["route_decision"]["scope_classification"] == "legal_candidate"
     assert retriever.retrieve_calls == 0
     assert provider.calls == []
 
@@ -545,7 +634,8 @@ def test_rf15_single_bicycle_helmet_is_unsupported_before_retrieval(tmp_path, mo
 
     result = runtime.answer({"request_id": "rf15-bicycle-helmet", "query": "toi lai xe dap khong doi mu bao hiem"})
 
-    assert result["ok"] is True
+    assert result["ok"] is False
+    assert result["status"] == "refused"
     assert result["source_verdict"] == "unsupported_scope"
     assert retriever.retrieve_calls == 0
 

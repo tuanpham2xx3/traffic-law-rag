@@ -1,5 +1,5 @@
 from traffic_rag.query_understanding.rf15_flags import RF15Flags
-from traffic_rag.query_understanding.rf15_planner import CAR_LABEL, MOTORCYCLE_LABEL, plan_situation
+from traffic_rag.query_understanding.rf15_planner import CAR_LABEL, MOTORCYCLE_LABEL, extract_situation, plan_situation
 from traffic_rag.query_understanding.scenario_router import build_scenario_route
 
 
@@ -107,3 +107,35 @@ def test_rf15_legal_candidate_serve_and_kill_switch(monkeypatch) -> None:
     flags = RF15Flags.from_env()
     assert flags.legal_candidate_mode == "serve"
     assert flags.legal_candidate_enabled is False
+
+
+def test_speed_band_wording_extracts_strict_lower_bound() -> None:
+    query = "Người điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt bao nhiêu?"
+    plan = plan_situation(query)
+    assert plan.action == "proceed_with_caveat"
+    assert plan.situation.vehicle_type == "car"
+    assert 20 < plan.situation.speed_excess_kmh < 21
+
+
+def test_speed_band_is_a_complete_slot_for_leaf_policy() -> None:
+    from traffic_rag.query_understanding.rf15_leaf_policy import _first_missing_material_slots
+    from traffic_rag.query_understanding.rf15_schema import TrafficSituation
+
+    situation = TrafficSituation(
+        violation_type="speeding",
+        vehicle_type="car",
+        speed_excess_lower_kmh=20,
+        speed_excess_upper_kmh=35,
+        speed_excess_lower_inclusive=False,
+        speed_excess_upper_inclusive=True,
+    )
+    assert situation.has_speed_excess is True
+    assert _first_missing_material_slots((type("P", (), {"minimum_speed_excess_kmh": 20, "maximum_speed_excess_kmh": 35})(),), "", situation=situation) == ()
+
+
+def test_alcohol_threshold_comparison_is_not_misclassified_as_speeding() -> None:
+    situation = extract_situation(
+        "Ô tô có nồng độ cồn chưa vượt 50 mg/100 ml máu khác ngưỡng vượt 80 mg/100 ml máu thế nào?"
+    )
+    assert situation.violation_type == "alcohol"
+    assert situation.speed_excess_kmh is None

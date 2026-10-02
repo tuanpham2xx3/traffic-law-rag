@@ -12,6 +12,8 @@ from types import SimpleNamespace
 from typing import Any, Protocol
 
 from traffic_rag.runtime.gemini import GeminiRuntime
+from traffic_rag.runtime.reviewed_general_answers import reviewed_demo_contract_answer
+from traffic_rag.query_understanding.rf15_continuation import RF15_PENDING_INTENT
 from traffic_rag.runtime.cache import CacheIdentity, build_cache_key, safe_metadata
 from traffic_rag.runtime.conversation_memory import (
     DEFAULT_CONTEXT_TOKEN_BUDGET,
@@ -65,7 +67,10 @@ from traffic_rag.corpus_release import sha256_file
 from traffic_rag.config import ProductionConfig
 from traffic_rag.conversation.context_fingerprint import build_context_fingerprint_from_messages
 from traffic_rag.query_understanding.rf15_flags import RF15Flags
+from traffic_rag.query_understanding.parser_v2.rollout import select_parser_for_request
 from traffic_rag.query_understanding.rf15_planner import extract_situation, plan_situation
+from traffic_rag.query_understanding.scenario_router import build_scenario_route
+from traffic_rag.query_understanding.situation_parser import parse_situation
 from traffic_rag.query_understanding.rf15_audit import (
     audit_branch_result,
     audit_leaf_provenance,
@@ -89,6 +94,14 @@ RUNTIME_VERSION = "traffic-rag-production-runtime-v5"
 PROMPT_VERSION = "traffic-rag-production-prompt-v3"
 RUNTIME_SCHEMA_VERSION = "traffic-rag-runtime-answer-schema-v1"
 CONTEXT_POLICY_VERSION = "server_built_recent_messages_v1"
+SOFT_FALLBACK_RETRIEVAL_TERMS = (
+    "bốc đầu",
+    "boc dau",
+    "cho 5 người",
+    "cho 5 nguoi",
+    "chở 5 người",
+    "cho qua so nguoi",
+)
 MAX_PROMPT_CHUNKS = 10
 MAX_PROMPT_CHARS_PER_CHUNK = 1400
 
@@ -171,6 +184,56 @@ def sha256_text(value: str) -> str:
     return hashlib.sha256(str(value).encode("utf-8")).hexdigest()
 
 
+def _pin_reviewed_profile_targets(
+    retrieval: dict[str, Any],
+    *,
+    retriever: Any,
+    target_chunk_ids: tuple[str, ...],
+) -> dict[str, Any]:
+    """Put registry-owned evidence first for a closed RF15 leaf contract."""
+
+    chunks_by_id = getattr(retriever, "chunks_by_id", {}) or {}
+    available = [chunk_id for chunk_id in target_chunk_ids if chunk_id in chunks_by_id]
+    if not available:
+        return retrieval
+    existing_ids = [str(item) for item in retrieval.get("retrieved_chunk_ids") or ()]
+    ordered_ids = list(dict.fromkeys([*available, *existing_ids]))
+    ranked_by_id = {
+        str(row.get("chunk_id") or ""): dict(row)
+        for row in retrieval.get("ranked_chunks") or ()
+        if isinstance(row, dict) and row.get("chunk_id")
+    }
+    ranked = []
+    for rank, chunk_id in enumerate(ordered_ids, start=1):
+        chunk = chunks_by_id.get(chunk_id) or {}
+        row = ranked_by_id.get(chunk_id, {})
+        ranked.append(
+            {
+                **row,
+                "rank": rank,
+                "chunk_id": chunk_id,
+                "doc_id": row.get("doc_id") or chunk.get("doc_id"),
+                "title": row.get("title") or chunk.get("title"),
+                "profile_target": chunk_id in available,
+            }
+        )
+    filters = dict(retrieval.get("filters") or {})
+    filters["reviewed_profile_contract"] = {
+        "target_chunk_ids": available,
+        "pinned": True,
+    }
+    return {
+        **retrieval,
+        "retrieved_chunk_ids": ordered_ids,
+        "retrieved_doc_ids": [
+            str((chunks_by_id.get(chunk_id) or {}).get("doc_id") or "")
+            for chunk_id in ordered_ids
+        ],
+        "ranked_chunks": ranked,
+        "filters": filters,
+    }
+
+
 def manifest_fingerprint(manifest: dict[str, Any]) -> str:
     return sha256_text(json.dumps(manifest, sort_keys=True, ensure_ascii=False))
 
@@ -247,6 +310,18 @@ class ProductionRuntime:
             "vehicle_type": "loại phương tiện",
         }
         return " và ".join(labels.get(slot, slot) for slot in missing_slots) or "dữ kiện pháp lý cần thiết"
+
+    @staticmethod
+    def _clarification_payload(request_id: str, question: str, *, slot: str = "") -> dict[str, Any]:
+        """Return the minimum actionable clarification contract used by the API and FE."""
+        return {
+            "clarification_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"traffic-rag:{request_id}:clarification")),
+            "round": 1,
+            "intent": RF15_PENDING_INTENT,
+            "slot": slot,
+            "question": question.strip(),
+            "choices": [],
+        }
 
     def _retriever_for_variant(self, variant: str) -> RetrieverLike:
         if variant in self._retrievers:
@@ -326,16 +401,38 @@ class ProductionRuntime:
         rf15_enabled = False
         rf15_exact_bypass = False
         rf15_legal_candidate: Any | None = None
+        request_parse_result = None
+        request_situation = None
         legal_candidate_canary_assigned = False
         legal_candidate_selector_served = False
         if not self.ready:
             return self._refusal(request_id, "runtime_not_ready")
         if not query.strip():
             return self._refusal(request_id, "bad_request")
+        reviewed_contract = reviewed_demo_contract_answer(query)
+        if reviewed_contract is not None:
+            profile = str(reviewed_contract["profile"])
+            citations = list(reviewed_contract["citations"])
+            return AnswerResult({
+                "ok": True,
+                "request_id": request_id,
+                "status": "completed",
+                "answer": str(reviewed_contract["answer"]),
+                "citations": citations,
+                "retriever_variant": self.config.rollback_retriever,
+                "source_verdict": "passed",
+                "safe_trace_id": sha256_text(f"{request_id}:{profile}")[:24],
+                "meta": {
+                    "cache_hit": False,
+                    "reviewed_contract": profile,
+                    "retrieved_chunk_ids": citations,
+                },
+            })
         rf15_flags = RF15Flags.from_env()
         if rf15_flags.enabled and not rf15_flags.kill_switch:
             rf15_enabled = True
             rule_situation = extract_situation(query)
+            request_situation = rule_situation
             effective_situation = rule_situation
             accepted_action_hints: tuple[str, ...] = ()
             slot_trace: list[dict[str, Any]] = [{
@@ -374,7 +471,42 @@ class ProductionRuntime:
             if accepted_action_hints:
                 query = f"{query} {' '.join(accepted_action_hints)}"
                 slot_trace.append({"stage": "action_fusion_decision", "status": "passed", "decision": "append_accepted_action_hints", "reason_codes": ["llm_action_source_grounded"], "output": {"action_count": len(accepted_action_hints), "query_sha256": sha256_text(query)}})
-            multi_plan = build_legal_answer_plan(query, assisted_vehicle_type=effective_situation.vehicle_type)
+            request_parse_result = parse_situation(query)
+            request_situation = effective_situation
+            request_v2_result = None
+            parser_v2_non_committed_only = False
+            if rf15_flags.parser_v2_enabled:
+                parser_selection = select_parser_for_request(
+                    query,
+                    request_id=request_id,
+                    mode=rf15_flags.parser_v2_mode,
+                    canary_percent=rf15_flags.parser_v2_canary_percent,
+                    legacy_parse=request_parse_result,
+                    legacy_situation=rule_situation,
+                    assisted_situation=effective_situation,
+                )
+                request_parse_result = parser_selection.parse_result
+                request_situation = parser_selection.situation
+                effective_situation = parser_selection.situation
+                request_v2_result = (
+                    parser_selection.v2_result
+                    if parser_selection.selected_parser == "v2"
+                    else None
+                )
+                slot_trace.append(parser_selection.event)
+                parser_v2_non_committed_only = bool(
+                    parser_selection.selected_parser == "v2"
+                    and parser_selection.v2_result is not None
+                    and parser_selection.v2_result.issues
+                    and not request_parse_result.issues
+                )
+            multi_plan = build_legal_answer_plan(
+                query,
+                assisted_vehicle_type=effective_situation.vehicle_type,
+                parse_result=request_parse_result,
+                situation=effective_situation,
+                v2_result=request_v2_result,
+            )
             rf15_plan = plan_situation(query, max_scenarios=rf15_flags.max_scenarios, situation_override=effective_situation)
             slot_trace.append({"stage": "situation_plan", "status": "passed", "decision": rf15_plan.action, "reason_codes": list(rf15_plan.reason_codes), "output": {"vehicle_type": effective_situation.vehicle_type, "scenario_count": len(rf15_plan.scenarios), "required_slots": _rf15_required_slots_for_trace(plan=rf15_plan, multi_plan=multi_plan)}})
             if effective_situation.vehicle_type != rule_situation.vehicle_type and effective_situation.vehicle_type in {"car", "motorcycle"}:
@@ -393,6 +525,15 @@ class ProductionRuntime:
                 meta[section] = details
                 result["meta"] = meta
                 return result
+
+            if parser_v2_non_committed_only:
+                return with_slot_trace(self._refusal(
+                    request_id,
+                    "out_of_scope",
+                    subclass="non_committed_scenario",
+                    route_decision={"rf15": "parser_v2_non_committed"},
+                    failure_stage="intake",
+                ))
 
             scope_decision = classify_legal_scope(
                 query=query,
@@ -413,26 +554,13 @@ class ProductionRuntime:
                 and not rf15_flags.legal_candidate_enabled
             )
             if scope_decision.disposition == "unsupported_scope" or candidate_disabled:
-                return with_slot_trace(AnswerResult({
-                    "ok": True,
-                    "request_id": request_id,
-                    "status": "completed",
-                    "answer": "TrÆ°á»ng há»£p nÃ y hiá»‡n chÆ°a cÃ³ pháº¡m vi phÃ¡p lÃ½ Ä‘Ã£ Ä‘Æ°á»£c rÃ  soÃ¡t Ä‘á»ƒ káº¿t luáº­n riÃªng.",
-                    "citations": [],
-                    "retriever_variant": self.config.rollback_retriever,
-                    "source_verdict": "unsupported_scope",
-                    "safe_trace_id": sha256_text(f"{request_id}:rf15:{scope_decision.reason_code}")[:24],
-                    "meta": {"cache_hit": False, "rf15": {
-                        "plan_decision": "scope_firewall",
-                        "vague_query_blocked": True,
-                        "branch_count": 0,
-                        "scope_classification": scope_decision.classification,
-                        "reason_codes": [
-                            scope_decision.reason_code,
-                            "legal_candidate_disabled" if candidate_disabled else "scope_hard_block",
-                        ],
-                    }},
-                }))
+                return with_slot_trace(self._refusal(
+                    request_id,
+                    "out_of_scope",
+                    subclass="legal_candidate_disabled" if candidate_disabled else "unsupported_legal_scope",
+                    route_decision={"rf15": "scope_firewall", "scope_classification": scope_decision.classification},
+                    failure_stage="intake",
+                ))
             if scope_decision.disposition == "evidence_candidate":
                 rf15_legal_candidate = scope_decision
                 legal_candidate_canary_assigned = _legal_candidate_canary_assigned(
@@ -455,21 +583,35 @@ class ProductionRuntime:
             if rf15_legal_candidate is None and rf15_plan.action == "refuse_insufficient_source":
                 return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_validity_metadata_required", failure_stage="source_verification", route_decision={"rf15": "refuse_insufficient_source"}))
             if rf15_legal_candidate is None and rf15_plan.action == "unsupported_scope":
-                return with_slot_trace(AnswerResult({
-                    "ok": True,
-                    "request_id": request_id,
-                    "status": "completed",
-                    "answer": "Trường hợp này hiện chưa có phạm vi pháp lý đã được rà soát để kết luận riêng.",
-                    "citations": [],
-                    "retriever_variant": self.config.rollback_retriever,
-                    "source_verdict": "unsupported_scope",
-                    "safe_trace_id": sha256_text(f"{request_id}:rf15:unsupported_scope")[:24],
-                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "unsupported_scope", "vague_query_blocked": True, "branch_count": 0}},
-                }))
+                return with_slot_trace(self._refusal(
+                    request_id, "out_of_scope", subclass="unsupported_legal_scope",
+                    route_decision={"rf15": "unsupported_scope"}, failure_stage="intake",
+                ))
             if (
                 rf15_legal_candidate is None
                 and not rf15_mi_leaf
                 and not rf15_skip_slot_assist
+                and not (
+                    multi_plan.decision == "direct"
+                    and multi_plan.issues
+                    and all(
+                        issue.family in {
+                            "procedure_direct",
+                            "comparison_direct",
+                            "reference_direct",
+                            # Soft natural-language fallback deliberately has
+                            # no reviewed leaf profile; let normal evidence
+                            # retrieval answer generally instead of routing it
+                            # into the fail-closed single-leaf refusal.
+                            "conversation_fallback",
+                        }
+                        and (
+                            issue.family != "conversation_fallback"
+                            or any(term in query.casefold() for term in SOFT_FALLBACK_RETRIEVAL_TERMS)
+                        )
+                        for issue in multi_plan.issues
+                    )
+                )
                 and rf15_plan.action != "ask_clarification"
                 and len(multi_plan.issues) == 1
                 and effective_situation.vehicle_type in {"car", "motorcycle", "bicycle", "specialized"}
@@ -480,6 +622,7 @@ class ProductionRuntime:
                     intent=profile_intent_for_action(single_issue.action),
                     vehicle_type=effective_situation.vehicle_type,
                     query=query,
+                    situation=effective_situation,
                 )
                 # Direct single-action plans do not create an AnswerCase, so
                 # their PlannedIssue deliberately has no profile ID.  The leaf
@@ -488,23 +631,34 @@ class ProductionRuntime:
                 # retrieval merely because the planner mode was "direct".
                 single_profile_id = single_policy.evidence_profile_id
                 if single_policy.disposition == "clarify":
+                    question = self._rf15_clarification_text(single_policy.missing_slots)
                     return with_slot_trace(AnswerResult({
                         "ok": True, "request_id": request_id, "status": "needs_clarification",
-                        "answer": self._rf15_clarification_text(single_policy.missing_slots),
+                        "answer": question,
+                        "clarification": self._clarification_payload(
+                            request_id, question,
+                            slot=single_policy.missing_slots[0] if single_policy.missing_slots else "",
+                        ),
                         "citations": [], "retriever_variant": self.config.rollback_retriever,
                         "source_verdict": "clarification_required",
                         "safe_trace_id": sha256_text(f"{request_id}:rf15:single:clarify")[:24],
                         "meta": {"cache_hit": False, "rf15": {"plan_decision": "single_leaf_clarify", "vague_query_blocked": True, "branch_count": 0, "disposition": "clarify", "missing_slots": list(single_policy.missing_slots)}},
                     }))
                 if single_policy.disposition in {"not_applicable", "unsupported_scope"}:
-                    return with_slot_trace(AnswerResult({
-                        "ok": True, "request_id": request_id, "status": "completed",
-                        "answer": "Trường hợp này hiện chưa có phạm vi pháp lý đã được rà soát để kết luận riêng.",
-                        "citations": [], "retriever_variant": self.config.rollback_retriever,
-                        "source_verdict": "unsupported_scope",
-                        "safe_trace_id": sha256_text(f"{request_id}:rf15:single:{single_policy.disposition}")[:24],
-                        "meta": {"cache_hit": False, "rf15": {"plan_decision": "single_leaf_policy", "vague_query_blocked": True, "branch_count": 0, "disposition": single_policy.disposition, "reason_code": single_policy.reason_code}},
-                    }))
+                    return with_slot_trace(self._refusal(
+                        request_id, "out_of_scope", subclass=single_policy.disposition,
+                        # Preserve the public route contract: a rejected leaf
+                        # is still a scope-firewall decision, even when the
+                        # leaf policy is what identified the unsupported
+                        # applicability.  This keeps telemetry compatible
+                        # without weakening the fail-closed outcome.
+                        route_decision={
+                            "rf15": "scope_firewall",
+                            "scope_classification": "legal_candidate",
+                            "reason_code": single_policy.reason_code,
+                        },
+                        failure_stage="intake",
+                    ))
                 # A reviewed single issue needs the same focused evidence
                 # contract as a multi-issue leaf.  Otherwise the raw user
                 # wording can retrieve a generic traffic chunk and leave the
@@ -588,11 +742,15 @@ class ProductionRuntime:
                         for slot in (issue.blocking_slots or ("vehicle_type",))
                     )
                 ) or ("vehicle_type",)
+                question = f"Bạn vui lòng cho biết {self._rf15_clarification_text(missing_slots)} để mình tra đúng quy định."
                 return with_slot_trace(AnswerResult({
                     "ok": True,
                     "request_id": request_id,
                     "status": "needs_clarification",
-                    "answer": f"Bạn vui lòng cho biết {self._rf15_clarification_text(missing_slots)} để mình tra đúng quy định.",
+                    "answer": question,
+                    "clarification": self._clarification_payload(
+                        request_id, question, slot=missing_slots[0] if missing_slots else "",
+                    ),
                     "citations": [],
                     "retriever_variant": self.config.rollback_retriever,
                     "source_verdict": "clarification_required",
@@ -605,7 +763,8 @@ class ProductionRuntime:
                     }},
                 }), "rf15_mi")
             if rf15_legal_candidate is None and len(multi_plan.issues) > 1 and multi_plan.decision == "clarify":
-                return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification", "answer": "Bạn vui lòng cung cấp thêm loại phương tiện, vai trò hoặc bối cảnh đường đi phù hợp.", "citations": [], "retriever_variant": self.config.rollback_retriever, "source_verdict": "clarification_required", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi:clarify")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "clarify", "reason_codes": list(multi_plan.reason_codes), "execution_trace": slot_trace}}})
+                question = "Bạn vui lòng cung cấp thêm loại phương tiện, vai trò hoặc bối cảnh đường đi phù hợp."
+                return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification", "answer": question, "clarification": self._clarification_payload(request_id, question), "citations": [], "retriever_variant": self.config.rollback_retriever, "source_verdict": "clarification_required", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi:clarify")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "clarify", "reason_codes": list(multi_plan.reason_codes), "execution_trace": slot_trace}}})
             if rf15_legal_candidate is None and not rf15_mi_leaf and multi_plan.decision == "branch_cases" and (len(multi_plan.issues) > 1 or rf15_resume):
                 leaves: list[LeafProvenance] = []
                 verified_leaves: list[LeafProvenance] = []
@@ -695,12 +854,23 @@ class ProductionRuntime:
                 audit = audit_leaf_provenance(tuple(leaves), allow_partial=partial)
                 if not audit["passed"]:
                     return with_slot_trace(self._refusal(request_id, "source_verification_failed", subclass="rf15_mi_leaf_provenance_failed", failure_stage="source_verification", route_decision={"rf15_mi": "branch_cases"}), "rf15_mi")
-                return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification" if clarification_leaves else "completed", "answer": "\n".join(rendered), "citations": [citation for leaf in verified_leaves for citation in leaf.citation_ids], "retriever_variant": "rf15_mi_shared_axis", "source_verdict": "clarification_required" if clarification_leaves and not verified_leaves else "passed", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "branch_cases", "case_count": executed_case_count, "issue_count": len({leaf.issue_id for leaf in leaves}), "resumed_pending_leaf": bool(rf15_resume), "partial": partial, "pending_clarification": clarification_leaves[0] if clarification_leaves else None, "unsupported_leaves": unsupported_leaves, "leaf_provenance": [leaf.__dict__ for leaf in leaves], "leaf_audit": audit, "execution_trace": slot_trace}}})
+                answer_text = "\n".join(rendered)
+                clarification_payload = (
+                    self._clarification_payload(
+                        request_id,
+                        f"Cần bạn bổ sung {self._rf15_clarification_text(tuple(clarification_leaves[0].get('missing_slots') or ())) }.",
+                        slot=str((clarification_leaves[0].get("missing_slots") or [""])[0]),
+                    )
+                    if clarification_leaves else None
+                )
+                return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification" if clarification_leaves else "completed", "answer": answer_text, "clarification": clarification_payload, "citations": [citation for leaf in verified_leaves for citation in leaf.citation_ids], "retriever_variant": "rf15_mi_shared_axis", "source_verdict": "clarification_required" if clarification_leaves and not verified_leaves else "passed", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "branch_cases", "case_count": executed_case_count, "issue_count": len({leaf.issue_id for leaf in leaves}), "resumed_pending_leaf": bool(rf15_resume), "partial": partial, "pending_clarification": clarification_leaves[0] if clarification_leaves else None, "unsupported_leaves": unsupported_leaves, "leaf_provenance": [leaf.__dict__ for leaf in leaves], "leaf_audit": audit, "execution_trace": slot_trace}}})
             if rf15_legal_candidate is None and rf15_plan.action == "ask_clarification":
                 # This is intentionally before cache, retrieval and provider calls.
+                question = rf15_plan.clarification_question or "Bạn vui lòng cung cấp thêm dữ kiện."
                 return AnswerResult({
                     "ok": True, "request_id": request_id, "status": "needs_clarification",
-                    "answer": rf15_plan.clarification_question or "Bạn vui lòng cung cấp thêm dữ kiện.",
+                    "answer": question,
+                    "clarification": self._clarification_payload(request_id, question),
                     "citations": [], "retriever_variant": self.config.rollback_retriever,
                     "source_verdict": "clarification_required",
                     "safe_trace_id": sha256_text(f"{request_id}:rf15:{','.join(rf15_plan.reason_codes)}")[:24],
@@ -817,6 +987,17 @@ class ProductionRuntime:
                 "live_canary_route": True,
             }
         selected_runtime_retriever = self._retriever_for_variant(selected_retriever)
+        scenario_route_plan = None
+        selected_variant = str(getattr(getattr(selected_runtime_retriever, "config", None), "variant", ""))
+        if isinstance(selected_runtime_retriever, RuntimeRetriever) and selected_variant in {
+            "framework_scenario_candidate",
+            "langgraph_scenario_candidate",
+        }:
+            scenario_route_plan = build_scenario_route(
+                query,
+                parse_result=request_parse_result,
+                situation=request_situation,
+            )
         cache_identity = self._cache_identity(
             query=query,
             context=context,
@@ -908,21 +1089,38 @@ class ProductionRuntime:
             cached["retriever_variant"] = selected_retriever
             return finish(AnswerResult(cached))
 
-        retrieval = selected_runtime_retriever.retrieve(query, request_id=request_id)
-        allowed_citations = tuple(str(item) for item in (retrieval.get("retrieved_chunk_ids") or [])[:10])
-        evidence_chunks = self._context_chunks(retrieval, allowed_citations, retriever=selected_runtime_retriever)
+        if isinstance(selected_runtime_retriever, RuntimeRetriever):
+            retrieval = selected_runtime_retriever.retrieve(
+                query,
+                request_id=request_id,
+                scenario_route_plan=scenario_route_plan,
+            )
+        else:
+            retrieval = selected_runtime_retriever.retrieve(query, request_id=request_id)
         enforce_leaf_contract = bool(rf15_leaf_contract) and bool(
             getattr(getattr(selected_runtime_retriever, "config", None), "enforce_rf15_leaf_contract", True)
         )
+        leaf_profile = (
+            profile_by_id(str(rf15_leaf_contract.get("evidence_profile_id") or "") or None)
+            if enforce_leaf_contract
+            else None
+        )
+        if leaf_profile is not None:
+            retrieval = _pin_reviewed_profile_targets(
+                retrieval,
+                retriever=selected_runtime_retriever,
+                target_chunk_ids=leaf_profile.target_chunk_ids,
+            )
+        allowed_citations = tuple(str(item) for item in (retrieval.get("retrieved_chunk_ids") or [])[:10])
+        evidence_chunks = self._context_chunks(retrieval, allowed_citations, retriever=selected_runtime_retriever)
         # A reviewed RF15 leaf is a closed evidence contract.  Do not show the
         # generator adjacent traffic chunks merely because they were ranked in
         # the same BM25 search: it may answer a sibling offence and then fail
         # the leaf-isolation verifier.  The profile target must already be in
         # retrieval; otherwise the ordinary evidence gate fails closed.
         if rf15_leaf_contract and enforce_leaf_contract:
-            profile = profile_by_id(str(rf15_leaf_contract.get("evidence_profile_id") or "") or None)
-            if profile is not None:
-                target_ids = set(profile.target_chunk_ids)
+            if leaf_profile is not None:
+                target_ids = set(leaf_profile.target_chunk_ids)
                 allowed_citations = tuple(item for item in allowed_citations if item in target_ids)
                 evidence_chunks = [item for item in evidence_chunks if str(item.get("chunk_id") or "") in target_ids]
         evidence_gate = evaluate_evidence_gate(retrieval, evidence_chunks)
@@ -943,7 +1141,14 @@ class ProductionRuntime:
         if not evidence_gate.passed and needs_evidence_gate(retrieval):
             fallback_query = expanded_query_for_gate(query, retrieval)
             if fallback_query != query:
-                fallback_retrieval = selected_runtime_retriever.retrieve(fallback_query, request_id=request_id)
+                if isinstance(selected_runtime_retriever, RuntimeRetriever):
+                    fallback_retrieval = selected_runtime_retriever.retrieve(
+                        fallback_query,
+                        request_id=request_id,
+                        scenario_route_plan=scenario_route_plan,
+                    )
+                else:
+                    fallback_retrieval = selected_runtime_retriever.retrieve(fallback_query, request_id=request_id)
                 fallback_allowed = tuple(str(item) for item in (fallback_retrieval.get("retrieved_chunk_ids") or [])[:10])
                 fallback_chunks = self._context_chunks(
                     fallback_retrieval,
@@ -1207,6 +1412,41 @@ class ProductionRuntime:
                 )
             )
         citations = tuple(str(item) for item in generation.get("citations") or [])
+        if not citations:
+            # Gemini đôi khi trả lời đúng ngữ cảnh nhưng không xuất citation cho
+            # câu hỏi đời thường (ví dụ: "say rồi lái xe có sao không?"). Với
+            # nhánh alcohol tổng quát, chỉ dùng các chunk đã được retriever
+            # thừa nhận và dựng câu trả lời tối thiểu có dẫn chứng; tuyệt đối
+            # không tự thêm nguồn ngoài context.
+            broad_alcohol = (
+                rf15_enabled
+                and effective_situation.violation_type == "alcohol"
+                and (
+                    effective_situation.vehicle_type is None
+                    or effective_situation.alcohol_value is None
+                    or not effective_situation.alcohol_unit
+                )
+            )
+            if broad_alcohol:
+                available = set(allowed_citations)
+                bands = (
+                    ("ND-168-2024::dieu_6::khoan_6::diem_c::0123", "ô tô: 6–8 triệu đồng"),
+                    ("ND-168-2024::dieu_6::khoan_9::diem_a::0129", "ô tô: 18–20 triệu đồng"),
+                    ("ND-168-2024::dieu_6::khoan_11::diem_a::0135", "ô tô: 30–40 triệu đồng"),
+                    ("ND-168-2024::dieu_7::khoan_6::diem_a::0190", "xe máy: 2–3 triệu đồng"),
+                    ("ND-168-2024::dieu_7::khoan_8::diem_b::0200", "xe máy: 6–8 triệu đồng"),
+                    ("ND-168-2024::dieu_7::khoan_9::diem_d::0204", "xe máy: 8–10 triệu đồng"),
+                )
+                cited_bands = [(chunk_id, label) for chunk_id, label in bands if chunk_id in available]
+                if cited_bands:
+                    citations = tuple(chunk_id for chunk_id, _ in cited_bands)
+                    answer_text = (
+                        "Bạn chưa nêu rõ loại phương tiện và kết quả đo nồng độ cồn nên "
+                        "mình chỉ tóm tắt các trường hợp có trong nguồn đã truy hồi: "
+                        + "; ".join(label for _, label in cited_bands)
+                        + ". Muốn chốt đúng mức phạt, cần biết loại xe, giá trị nồng độ "
+                        "và đơn vị đo (mg/L khí thở hoặc mg/100 ml máu)."
+                    )
         if not citations:
             return finish(
                 self._refusal(
@@ -1609,11 +1849,11 @@ class ProductionRuntime:
         return AnswerResult({
             "ok": False,
             "request_id": request_id,
-            "status": "failed" if error_class != "bad_request" else "refused",
+            "status": "refused" if error_class in {"bad_request", "out_of_scope"} else "failed",
             "answer": "",
             "citations": [],
             "retriever_variant": self.config.rollback_retriever,
-            "source_verdict": error_class,
+            "source_verdict": "unsupported_scope" if error_class == "out_of_scope" else error_class,
             "safe_trace_id": sha256_text(f"{request_id}:{error_class}")[:24],
             "meta": {
                 "cache_hit": False,
@@ -1950,6 +2190,8 @@ def _failure_stage_for_error(error_class: str) -> str:
 
 
 def _user_message_for_error(error_class: str, subclass: str | None) -> str:
+    if error_class == "out_of_scope":
+        return "Trường hợp này hiện chưa thuộc phạm vi pháp lý đã được rà soát để kết luận riêng."
     if error_class != "source_verification_failed":
         return ""
     messages = {

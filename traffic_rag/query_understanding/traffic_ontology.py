@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
@@ -44,7 +45,13 @@ ONTOLOGY: tuple[OntologyEntry, ...] = (
 
 
 def _contains_surface(query_folded: str, surface: str) -> bool:
-    return strip_vietnamese_accents(surface) in query_folded
+    # Vehicle aliases such as ``o to`` must be matched as complete terms.
+    # Plain substring matching made ``mo to`` (motorcycle) also match ``o to``
+    # (car), contaminating retrieval queries with the wrong vehicle family.
+    folded_surface = strip_vietnamese_accents(surface).strip()
+    if not folded_surface:
+        return False
+    return re.search(rf"(?<![a-z0-9]){re.escape(folded_surface)}(?![a-z0-9])", query_folded) is not None
 
 
 def lookup_ontology(query: str) -> tuple[OntologyMatch, ...]:
