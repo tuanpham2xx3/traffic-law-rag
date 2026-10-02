@@ -1094,7 +1094,7 @@ input:focus-visible,
   width: 100%;
 }
 
-.home-login-button {
+.home-start-button {
   --beam-angle: 0deg;
   width: fit-content;
   min-width: 202px;
@@ -1114,7 +1114,7 @@ input:focus-visible,
     inset 0 1px 0 rgb(255 255 255 / 0.85);
 }
 
-.home-login-button:hover {
+.home-start-button:hover {
   color: var(--accent-strong);
   background:
     linear-gradient(#ffffff, #ffffff) padding-box,
@@ -1133,7 +1133,7 @@ input:focus-visible,
   animation: border-beam 1.8s linear infinite;
 }
 
-.home-login-button svg {
+.home-start-button svg {
   color: currentColor;
 }
 
@@ -1199,7 +1199,7 @@ input:focus-visible,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-login-button:hover {
+  .home-start-button:hover {
     animation: none;
   }
 }
@@ -2943,7 +2943,7 @@ h3 {
     line-height: 1.55;
   }
 
-  .home-login-button {
+  .home-start-button {
     width: 100%;
   }
 

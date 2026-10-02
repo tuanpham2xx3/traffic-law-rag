@@ -1,27 +1,14 @@
-import { useState } from 'react'
 import { ArrowRight, CalendarDays, FileCheck2, History, ShieldCheck } from 'lucide-react'
 
 export function AuthSurface({
-  configured,
-  authenticated,
   securityReady,
   securityControl,
-  showBack = false,
   onStartChat,
-  onGoogleLogin,
-  onBackToHome,
 }: {
-  configured: boolean
-  authenticated: boolean
   securityReady: boolean
   securityControl?: React.ReactNode
-  showBack?: boolean
   onStartChat?: () => void
-  onGoogleLogin: () => Promise<void>
-  onBackToHome: () => void
 }) {
-  const [status, setStatus] = useState('')
-  const googleDisabled = !securityReady
   const startDisabled = !securityReady || !onStartChat
 
   return (
@@ -47,60 +34,26 @@ export function AuthSurface({
           <p className="home-lede">
             Tra cứu mức phạt, quy định và căn cứ pháp lý từ văn bản chính thức qua hội thoại AI.
           </p>
-          {!authenticated ? (
-            <>
-              {securityControl}
-              <div className="home-cta-row">
-                <button
-                  type="button"
-                  className="send-button home-login-button home-start-button"
-                  disabled={startDisabled}
-                  onClick={() => onStartChat?.()}
-                >
-                  <ArrowRight size={22} aria-hidden="true" />
-                  Bắt đầu chat
-                </button>
-              </div>
-              {configured ? (
-                <button
-                  type="button"
-                  className="inline-action home-google-secondary"
-                  disabled={googleDisabled}
-                  onClick={() => {
-                    if (googleDisabled) return
-                    setStatus('Đang chuyển đến Google...')
-                    void onGoogleLogin().catch(() => setStatus('Không thể bắt đầu đăng nhập Google.'))
-                  }}
-                >
-                  <span aria-label="Đăng nhập với Google">Đăng nhập với Google để lưu lịch sử</span>
-                </button>
-              ) : null}
-              {!securityReady ? (
-                <p className="auth-note" role="status">Phiên bảo mật chưa sẵn sàng. Vui lòng thử lại sau ít giây.</p>
-              ) : null}
-              {!configured ? (
-                <p className="auth-note" role="alert">Chưa cấu hình đăng nhập. Thiếu cấu hình Supabase công khai; bạn vẫn có thể bắt đầu chat.</p>
-              ) : null}
-            </>
-          ) : (
-            <div className="home-cta-row">
-              <a className="send-button home-login-button google-login-button" href="/chat">
-                <ArrowRight size={22} aria-hidden="true" />
-                Bắt đầu chat
-              </a>
-            </div>
-          )}
+          {securityControl}
+          <div className="home-cta-row">
+            <button
+              type="button"
+              className="send-button home-start-button"
+              disabled={startDisabled}
+              onClick={() => onStartChat?.()}
+            >
+              <ArrowRight size={22} aria-hidden="true" />
+              Bắt đầu chat
+            </button>
+          </div>
+          {!securityReady ? (
+            <p className="auth-note" role="status">Đang chuẩn bị phiên chat. Vui lòng đợi ít giây.</p>
+          ) : null}
           <div className="home-trust-list" aria-label="Nguyên tắc trả lời">
             <span data-trust="source"><FileCheck2 size={18} /> Dẫn nguồn văn bản chính thức</span>
             <span data-trust="security"><ShieldCheck size={18} /> Bảo mật cuộc trò chuyện</span>
             <span data-trust="history"><History size={18} /> Lưu lịch sử hỏi đáp</span>
           </div>
-          {status ? <p className="auth-note" aria-live="polite">{status}</p> : null}
-          {showBack ? (
-            <button type="button" className="inline-action home-back" onClick={onBackToHome}>
-              Về trang chủ
-            </button>
-          ) : null}
         </section>
 
         <section id="home-demo-preview" className="home-demo" aria-label="Ví dụ hỏi đáp có nguồn">

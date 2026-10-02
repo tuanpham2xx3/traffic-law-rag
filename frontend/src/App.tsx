@@ -4,46 +4,31 @@ import * as Dialog from '@radix-ui/react-dialog'
 import * as Tooltip from '@radix-ui/react-tooltip'
 import {
   Check,
-  ChevronRight,
   Edit3,
-  LogOut,
   PanelLeftClose,
   PanelLeftOpen,
   SquarePen,
   PanelRightOpen,
   Search,
-  Settings,
-  Sparkles,
   Trash2,
   X,
 } from 'lucide-react'
 import {
-  ApiRequestError,
   answerTextFromPayload,
   ask,
-  createCheckout,
   createSession,
-  deleteConversation,
-  loadAccountPlan,
-  loadPlanCatalog,
-  hasAuthenticatedUser,
   isSessionExpired,
   loadConversationMessages,
   loadConversations,
   mergeCitationDetails,
   normalizeCitations,
   pollRequestStatus,
-  renameConversation,
   resolveCitations,
-  setSupabaseAccessToken,
   submitFeedback,
   subscribeToRequest,
-  validatePromotion,
   userFacingError,
   userFacingErrorState,
 } from './lib/api'
-import type { AccountPlan, CommercialPlan, PromotionValidationResult } from './lib/api'
-import { authConfigured, currentAuthSession, onAuthSessionChange, refreshAuthSession, signInWithGoogle, signOut } from './lib/auth'
 import {
   analyticsAvailable,
   getAnalyticsConsent,
@@ -61,7 +46,7 @@ import { Composer } from './components/Composer'
 import { EmptyState } from './components/EmptyState'
 import { MessageBubble } from './components/MessageBubble'
 import { SourcePanel } from './components/SourcePanel'
-import { chatPath, homePath, parsePublicRoute, sourcePath, type PublicRoute } from './lib/routes'
+import { chatPath, parsePublicRoute, sourcePath, type PublicRoute } from './lib/routes'
 import type {
   AnswerPayload,
   ChatMessage,
@@ -73,8 +58,6 @@ import type {
   SessionState,
 } from './types'
 
-const DEV_AUTH_BYPASS =
-  import.meta.env.MODE === 'development' && import.meta.env.VITE_DEV_AUTH_BYPASS === 'true'
 const TERMINAL_STAGES = new Set<RequestStage>(['completed', 'refused', 'failed', 'expired', 'cancelled', 'rejected'])
 const SESSION_RETRY_INITIAL_MS = 1000
 const SESSION_RETRY_MAX_MS = 10000
@@ -91,13 +74,6 @@ const QUICK_TAGS = [
   { value: 'red_light', label: 'Đèn đỏ' },
 ] as const
 
-type AccountSummary = {
-  name: string
-  plan: string
-  initials: string
-  avatarUrl?: string
-}
-
 function createConversation(): Conversation {
   const now = Date.now()
   return {
@@ -109,54 +85,8 @@ function createConversation(): Conversation {
   }
 }
 
-function accountFromSession(authSession: NonNullable<Awaited<ReturnType<typeof currentAuthSession>>>): AccountSummary {
-  const user = authSession.user as typeof authSession.user | undefined
-  const metadata = (user?.user_metadata ?? {}) as Record<string, unknown>
-  const rawName =
-    typeof metadata.full_name === 'string' ? metadata.full_name :
-    typeof metadata.name === 'string' ? metadata.name :
-    typeof user?.email === 'string' ? user.email.split('@')[0] :
-    'GptPlus'
-  const name = rawName.trim() || 'GptPlus'
-  const avatarUrl =
-    typeof metadata.avatar_url === 'string' ? metadata.avatar_url :
-    typeof metadata.picture === 'string' ? metadata.picture :
-    undefined
-  const initials = name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase() || 'GP'
-
-  return {
-    name,
-    plan: 'Free',
-    initials,
-    avatarUrl,
-  }
-}
-
-function planDisplayName(planCode: string | undefined, plans: CommercialPlan[]): string {
-  if (!planCode) return 'Free'
-  const plan = plans.find((item) => item.code === planCode)
-  return plan?.display_name ?? planCode.charAt(0).toUpperCase() + planCode.slice(1)
-}
-
-function includedPlanFeatures(plan: CommercialPlan): string[] {
-  const featureItems = plan.feature_items
-    ?.filter((item) => item.included)
-    .sort((left, right) => left.sort_order - right.sort_order)
-    .map((item) => item.label)
-  return featureItems?.length ? featureItems : plan.features
-}
-
 function App() {
   const [route, setRoute] = useState<PublicRoute>(() => parsePublicRoute(window.location.pathname))
-  const [authReady, setAuthReady] = useState(false)
-  const [authenticated, setAuthenticated] = useState(false)
-  const [account, setAccount] = useState<AccountSummary | null>(null)
-  const [authRevision, setAuthRevision] = useState(0)
   const [session, setSession] = useState<SessionState>({ status: 'checking' })
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [activeId, setActiveId] = useState<string>('')
@@ -170,10 +100,6 @@ function App() {
   const [sourcePanelWidth, setSourcePanelWidth] = useState(358)
   const [sourcePanelResizing, setSourcePanelResizing] = useState(false)
   const [sourceDrawerOpen, setSourceDrawerOpen] = useState(false)
-  const [upgradeDialogOpen, setUpgradeDialogOpen] = useState(false)
-  const [planCatalog, setPlanCatalog] = useState<CommercialPlan[]>([])
-  const [planCatalogLoadedAt, setPlanCatalogLoadedAt] = useState(0)
-  const [accountPlan, setAccountPlan] = useState<AccountPlan | null>(null)
   const [isSending, setIsSending] = useState(false)
   const [historyReady, setHistoryReady] = useState(false)
   const [composer, setComposer] = useState('')
@@ -183,8 +109,6 @@ function App() {
   const [analyticsConsent, setAnalyticsConsentState] = useState(() => getAnalyticsConsent())
   const activeRequestCleanup = useRef<(() => void) | null>(null)
   const activeRequestTarget = useRef<{ conversationId: string; messageId: string } | null>(null)
-  const authRevisionRef = useRef(0)
-  const authenticatedRef = useRef(false)
   const requestInFlight = useRef(false)
   const timelineRef = useRef<HTMLDivElement | null>(null)
   const sidebarResizeRef = useRef<{ pointerId: number; startX: number; startWidth: number } | null>(null)
@@ -238,132 +162,14 @@ function App() {
 
   useEffect(() => {
     void createSession().then(setSession)
-    if (DEV_AUTH_BYPASS) {
-      setSupabaseAccessToken('dev-auth-bypass')
-      authenticatedRef.current = true
-      setAuthenticated(true)
-      setAccount({ name: 'GptPlus', plan: 'Free', initials: 'GP' })
-      authRevisionRef.current += 1
-      setAuthRevision(authRevisionRef.current)
-      setAuthReady(true)
-      return
-    }
-    const applyAuth = (authSession: Awaited<ReturnType<typeof currentAuthSession>>) => {
-      const nextAuthenticated = Boolean(authSession)
-      const authWasLost = authenticatedRef.current && !nextAuthenticated
-      authenticatedRef.current = nextAuthenticated
-      setSupabaseAccessToken(authSession?.access_token ?? null)
-      setAuthenticated(nextAuthenticated)
-      setAccount(authSession ? accountFromSession(authSession) : null)
-      authRevisionRef.current += 1
-      setAuthRevision(authRevisionRef.current)
-      setAuthReady(true)
-      if (authWasLost) navigate(homePath(), { replace: true })
-    }
-    void currentAuthSession().then(applyAuth).catch(() => applyAuth(null))
-    return onAuthSessionChange(applyAuth)
-  }, [])
-
-  function clearAuthenticatedSession(): void {
-    authenticatedRef.current = false
-    setSupabaseAccessToken(null)
-    setAuthenticated(false)
-    setAccount(null)
-    setAccountPlan(null)
-    setConversations([])
-    setActiveId('')
-  }
-
-  async function refreshAuthForServerRead(): Promise<boolean> {
-    try {
-      const authSession = await refreshAuthSession()
-      setSupabaseAccessToken(authSession?.access_token ?? null)
-      const nextAuthenticated = Boolean(authSession)
-      authenticatedRef.current = nextAuthenticated
-      setAuthenticated(nextAuthenticated)
-      setAccount(authSession ? accountFromSession(authSession) : null)
-      return Boolean(authSession)
-    } catch {
-      clearAuthenticatedSession()
-      return false
-    }
-  }
-
-  useEffect(() => {
-    let cancelled = false
-    void loadPlanCatalog()
-      .then((catalog) => {
-        if (cancelled) return
-        setPlanCatalog([...catalog.plans].sort((left, right) => left.sort_order - right.sort_order))
-        setPlanCatalogLoadedAt(Date.now())
-      })
-      .catch(() => {
-        if (!cancelled) setPlanCatalog([])
-      })
-    return () => {
-      cancelled = true
-    }
   }, [])
 
   useEffect(() => {
-    if (!upgradeDialogOpen) return
-    if (planCatalog.length > 0 && Date.now() - planCatalogLoadedAt < 300000) return
-    let cancelled = false
-    void loadPlanCatalog()
-      .then((catalog) => {
-        if (cancelled) return
-        setPlanCatalog([...catalog.plans].sort((left, right) => left.sort_order - right.sort_order))
-        setPlanCatalogLoadedAt(Date.now())
-      })
-      .catch(() => {
-        if (!cancelled) setPlanCatalog([])
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [upgradeDialogOpen, planCatalog.length, planCatalogLoadedAt])
-
-  useEffect(() => {
-    if (!authReady) return
-    let cancelled = false
-    if (!authenticated) {
-      setAccountPlan(null)
-      return () => {
-        cancelled = true
-      }
-    }
-    void refreshAuthForServerRead()
-      .then((ready) => (ready ? loadAccountPlan() : null))
-      .then((plan) => {
-        if (cancelled || !plan) return
-        setAccountPlan(plan)
-        setAccount((current) =>
-          current ? { ...current, plan: planDisplayName(plan.current_plan_code, planCatalog) } : current,
-        )
-      })
-      .catch((error) => {
-        if (cancelled) return
-        if (error instanceof ApiRequestError && error.kind === 'authentication_required') {
-          clearAuthenticatedSession()
-        }
-        const recovery = userFacingErrorState(error)
-        if (recovery.requiresSessionRecovery) setSession({ status: 'missing', message: recovery.message })
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [authReady, authenticated, authRevision, planCatalog])
-
-  useEffect(() => {
-    if (!authReady) return
     if (route.surface !== 'chat') return
     let cancelled = false
-    if (!authenticated && session.status !== 'ready') return
+    if (session.status !== 'ready') return
     setHistoryReady(false)
-    const historyLoad = authenticated
-      ? refreshAuthForServerRead().then((ready) => (ready ? loadConversations() : []))
-      : loadConversations()
-    void historyLoad
+    void loadConversations()
       .then((stored) => {
         if (cancelled) return
         if (stored.length > 0) {
@@ -377,9 +183,6 @@ function App() {
       })
       .catch((error) => {
         if (cancelled) return
-        if (error instanceof ApiRequestError && error.kind === 'authentication_required') {
-          clearAuthenticatedSession()
-        }
         const recovery = userFacingErrorState(error)
         setOperationError(`Chưa tải được lịch sử hội thoại: ${recovery.message}`)
         if (recovery.requiresSessionRecovery) setSession({ status: 'missing', message: recovery.message })
@@ -390,7 +193,7 @@ function App() {
     return () => {
       cancelled = true
     }
-  }, [authReady, authenticated, authRevision, route.surface, session.status])
+  }, [route.surface, session.status])
 
   useEffect(() => {
     if (session.status !== 'ready' || session.mock) return
@@ -485,17 +288,6 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (!authReady) return
-    if (route.surface === 'history') {
-      navigate(chatPath(), { replace: true })
-      return
-    }
-    if (!DEV_AUTH_BYPASS && authenticated && (route.surface === 'home' || route.surface === 'login')) {
-      navigate(chatPath(), { replace: true })
-    }
-  }, [authReady, authenticated, route, conversations])
-
-  useEffect(() => {
     timelineRef.current?.scrollTo({ top: timelineRef.current.scrollHeight, behavior: 'smooth' })
   }, [active?.messages.length, latestAssistant?.content, latestAssistant?.stage])
 
@@ -503,11 +295,7 @@ function App() {
     if (route.surface !== 'chat' || !route.conversationId || conversations.length === 0) return
     const routed = conversations.find((conversation) => conversation.id === route.conversationId)
     if (!routed) {
-      setOperationError(
-        authenticated
-          ? 'Không tìm thấy hội thoại này trong lịch sử tài khoản.'
-          : 'Đăng nhập bằng Google để vào chat và mở lịch sử hội thoại này.',
-      )
+      setOperationError('Không tìm thấy hội thoại này trong lịch sử của trình duyệt hiện tại.')
       return
     }
     setOperationError('')
@@ -522,7 +310,7 @@ function App() {
       .catch((error) => {
         setOperationError(`Chưa tải được lịch sử hội thoại: ${userFacingError(error)}`)
       })
-  }, [route, conversations, activeId, authenticated])
+  }, [route, conversations, activeId])
 
   useEffect(() => {
     if (route.surface !== 'chat' || !route.citationId) return
@@ -594,42 +382,8 @@ function App() {
     trackChatStarted()
   }
 
-  async function handleSignOut() {
-    setOperationError('')
-    try {
-      await signOut()
-    } catch (error) {
-      setOperationError(`Chưa đăng xuất được: ${userFacingError(error)}`)
-      return
-    }
-    activeRequestCleanup.current?.()
-    activeRequestCleanup.current = null
-    activeRequestTarget.current = null
-    requestInFlight.current = false
-    setIsSending(false)
-    setSupabaseAccessToken(null)
-    setAuthenticated(false)
-    setAccount(null)
-    setConversations([])
-    setActiveId('')
-    setSearch('')
-    setSelectedCitation(null)
-    setRenamingId(null)
-    setSidebarOpen(false)
-    navigate(homePath(), { replace: true })
-  }
-
   async function removeChat(id: string) {
     setOperationError('')
-    const serverBacked = !isLocalConversationId(id)
-    try {
-      if (hasAuthenticatedUser() && serverBacked) {
-        await deleteConversation(id, session.status === 'ready' ? session.csrfToken : undefined)
-      }
-    } catch (error) {
-      setOperationError(`Chưa xóa được hội thoại: ${userFacingError(error)}`)
-      return
-    }
     const remaining = conversations.filter((item) => item.id !== id)
     if (remaining.length === 0) {
       const next = createConversation()
@@ -649,11 +403,7 @@ function App() {
     const clean = title.replace(/\s+/g, ' ').trim()
     if (!clean) return
     setOperationError('')
-    const serverBacked = !isLocalConversationId(id)
     try {
-      if (hasAuthenticatedUser() && serverBacked) {
-        await renameConversation(id, clean, session.status === 'ready' ? session.csrfToken : undefined)
-      }
       updateConversation(id, (conversation) => ({
         ...conversation,
         title: clean.length > 64 ? `${clean.slice(0, 61).trim()}...` : clean,
@@ -668,16 +418,6 @@ function App() {
   async function selectConversation(id: string) {
     setActiveId(id)
     navigate(isLocalConversationId(id) ? chatPath() : chatPath(id))
-    const selected = conversations.find((item) => item.id === id)
-    if (!hasAuthenticatedUser() || !selected || selected.messages.length > 0 || isLocalConversationId(id)) return
-    const revision = authRevisionRef.current
-    try {
-      const messages = await loadConversationMessages(id)
-      if (revision !== authRevisionRef.current) return
-      updateConversation(id, (conversation) => ({ ...conversation, messages }))
-    } catch (error) {
-      setOperationError(`Chưa tải được lịch sử hội thoại: ${userFacingError(error)}`)
-    }
   }
 
   function selectCitation(citation: Citation) {
@@ -693,10 +433,9 @@ function App() {
     clarification?: { id: string; action: ClarificationAction; sourceMessageId?: string },
   ) {
     const message = text.trim()
-    const authenticatedAsk = hasAuthenticatedUser()
-    const readySession = !authenticatedAsk && session.status === 'ready' ? session : undefined
-    if (!message || !active || (!authenticatedAsk && !readySession) || requestInFlight.current) return
-    if (!authenticatedAsk && readySession && isSessionExpired(readySession)) {
+    const readySession = session.status === 'ready' ? session : undefined
+    if (!message || !active || !readySession || requestInFlight.current) return
+    if (isSessionExpired(readySession)) {
       setComposer(message)
       setSession({
         status: 'missing',
@@ -826,14 +565,10 @@ function App() {
         updateAssistant(active.id, clarification.sourceMessageId, { clarificationHandled: false })
       }
       if (recovery.requiresSessionRecovery) {
-        if (authenticatedAsk) {
-          clearAuthenticatedSession()
-        } else {
-          setSession({
-            status: 'missing',
-            message: recovery.message,
-          })
-        }
+        setSession({
+          status: 'missing',
+          message: recovery.message,
+        })
       }
       requestInFlight.current = false
       activeRequestTarget.current = null
@@ -1040,28 +775,22 @@ function App() {
     )
   }
 
-  const ready = authenticated || session.status === 'ready'
+  const ready = session.status === 'ready'
   const canSend = ready && historyReady && composer.trim().length > 0 && !isSending
   const showChatRoute = route.surface === 'chat'
   const sourceAvailable = sourceCitations.length > 0
   const showSourcePanel = showChatRoute && sourceOpen && sourceAvailable
 
-  if (!authReady) return <div className="session-band">Đang kiểm tra đăng nhập...</div>
-  if (route.surface === 'home' || route.surface === 'login') {
+  if (route.surface === 'home') {
     return (
       <AuthSurface
-        configured={authConfigured}
-        authenticated={authenticated}
         securityReady={session.status === 'ready' && !isSessionExpired(session)}
         securityControl={
           <div className="home-security" data-status={session.status} aria-live="polite">
             <SessionStatus session={session} />
           </div>
         }
-        showBack={route.surface === 'login'}
         onStartChat={newChat}
-        onGoogleLogin={signInWithGoogle}
-        onBackToHome={() => navigate(homePath())}
       />
     )
   }
@@ -1094,13 +823,6 @@ function App() {
             onSelect={(id) => void selectConversation(id)}
             onDelete={removeChat}
             onRename={renameChat}
-            authenticated={authenticated}
-            account={account}
-            authAvailable={authConfigured}
-            authEntryVisible={true}
-            onLogin={() => navigate(homePath())}
-            onUpgrade={() => setUpgradeDialogOpen(true)}
-            onLogout={() => void handleSignOut()}
           />
           <div
             className="sidebar-resizer"
@@ -1151,19 +873,6 @@ function App() {
                 }}
                 onDelete={removeChat}
                 onRename={renameChat}
-                authenticated={authenticated}
-                account={account}
-                authAvailable={authConfigured}
-                authEntryVisible={true}
-                onLogin={() => {
-                  navigate(homePath())
-                  setSidebarOpen(false)
-                }}
-                onUpgrade={() => {
-                  setSidebarOpen(false)
-                  setUpgradeDialogOpen(true)
-                }}
-                onLogout={() => void handleSignOut()}
               />
             </Dialog.Content>
           </Dialog.Portal>
@@ -1217,7 +926,7 @@ function App() {
 
           {operationError ? <div className="operation-error" role="alert">{operationError}</div> : null}
 
-          {!authenticated && session.status === 'checking' ? (
+          {session.status === 'checking' ? (
             <section
               className="session-band"
               data-visible="true"
@@ -1334,173 +1043,9 @@ function App() {
             </Dialog.Portal>
           </Dialog.Root>
 
-          <UpgradePlanDialog
-            open={upgradeDialogOpen}
-            onOpenChange={setUpgradeDialogOpen}
-            plans={planCatalog}
-            accountPlan={accountPlan}
-            session={session}
-          />
         </main>
       </div>
     </Tooltip.Provider>
-  )
-}
-
-function UpgradePlanDialog({
-  open,
-  onOpenChange,
-  plans,
-  accountPlan,
-  session,
-}: {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  plans: CommercialPlan[]
-  accountPlan: AccountPlan | null
-  session: SessionState
-}) {
-  const currentPlanCode = accountPlan?.current_plan_code ?? 'free'
-  const [couponCode, setCouponCode] = useState('')
-  const [promotionResult, setPromotionResult] = useState<PromotionValidationResult | null>(null)
-  const [pendingPlanCode, setPendingPlanCode] = useState<string | null>(null)
-  const [checkoutNotice, setCheckoutNotice] = useState('')
-  const [checkoutError, setCheckoutError] = useState('')
-  const sortedPlans = useMemo(
-    () => [...plans].sort((left, right) => left.sort_order - right.sort_order),
-    [plans],
-  )
-
-  useEffect(() => {
-    if (!open) {
-      setPromotionResult(null)
-      setPendingPlanCode(null)
-      setCheckoutNotice('')
-      setCheckoutError('')
-    }
-  }, [open])
-
-  async function startCheckout(plan: CommercialPlan) {
-    if (session.status !== 'ready') {
-      setCheckoutError('Phiên bảo mật chưa sẵn sàng. Vui lòng thử lại sau ít giây.')
-      return
-    }
-    setPendingPlanCode(plan.code)
-    setCheckoutNotice('')
-    setCheckoutError('')
-    setPromotionResult(null)
-    try {
-      let promotionId: string | undefined
-      const normalizedCoupon = couponCode.trim()
-      if (normalizedCoupon) {
-        const promotion = await validatePromotion(
-          normalizedCoupon,
-          plan.code,
-          plan.price.billing_interval,
-          session.csrfToken,
-        )
-        setPromotionResult(promotion)
-        if (!promotion.valid) {
-          setCheckoutError(`Mã ưu đãi không hợp lệ: ${promotion.reason ?? 'không áp dụng được'}.`)
-          return
-        }
-        promotionId = promotion.promotion_id
-      }
-      const checkout = await createCheckout(
-        plan.code,
-        plan.price.billing_interval,
-        session.csrfToken,
-        promotionId,
-        makeId('checkout'),
-      )
-      setCheckoutNotice(checkout.message || 'Yêu cầu nâng cấp đã được ghi nhận.')
-    } catch (error) {
-      setCheckoutError(userFacingError(error))
-    } finally {
-      setPendingPlanCode(null)
-    }
-  }
-
-  return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="drawer-overlay upgrade-overlay" />
-        <Dialog.Content className="upgrade-dialog" aria-describedby="upgrade-dialog-description">
-          <div className="upgrade-dialog-header">
-            <div>
-              <Dialog.Title className="upgrade-dialog-title">Nâng cấp gói</Dialog.Title>
-              <Dialog.Description id="upgrade-dialog-description" className="upgrade-dialog-description">
-                Chọn gói phù hợp với nhu cầu hỏi đáp và lưu lịch sử của bạn.
-              </Dialog.Description>
-            </div>
-            <Dialog.Close className="upgrade-dialog-close" aria-label="Đóng">
-              <X size={18} />
-            </Dialog.Close>
-          </div>
-
-          <label className="coupon-field">
-            <span>Mã ưu đãi</span>
-            <input
-              value={couponCode}
-              onChange={(event) => setCouponCode(event.currentTarget.value)}
-              placeholder="Nhập mã nếu có"
-              autoComplete="off"
-            />
-          </label>
-          {promotionResult?.valid ? (
-            <p className="checkout-status" data-tone="success">
-              {promotionResult.display_label ?? 'Mã ưu đãi hợp lệ'}
-              {promotionResult.price_after?.display ? ` - còn ${promotionResult.price_after.display}` : ''}
-            </p>
-          ) : null}
-          {checkoutNotice ? <p className="checkout-status" data-tone="success">{checkoutNotice}</p> : null}
-          {checkoutError ? <p className="checkout-status" data-tone="error">{checkoutError}</p> : null}
-
-          <div className="plan-grid">
-            {sortedPlans.length === 0 ? (
-              <p className="checkout-status">Đang tải danh sách gói...</p>
-            ) : null}
-            {sortedPlans.map((plan) => {
-              const current = plan.code === currentPlanCode
-              const pending = pendingPlanCode === plan.code
-              const badge = current ? 'Gói hiện tại' : plan.badge_label
-              return (
-              <article key={plan.code} className="plan-card" data-featured={!current}>
-                <div className="plan-card-top">
-                  <div>
-                    <span className="plan-name">{plan.display_name}</span>
-                    <span className="plan-price">
-                      <strong>{plan.price.display}</strong>
-                      <small>{plan.price.display_suffix}</small>
-                    </span>
-                  </div>
-                  {badge ? <span className="plan-badge">{badge}</span> : null}
-                </div>
-                <p>{plan.description}</p>
-                <button
-                  type="button"
-                  className="plan-action"
-                  disabled={current || pending || session.status !== 'ready'}
-                  onClick={() => void startCheckout(plan)}
-                >
-                  {current ? 'Gói hiện tại' : pending ? 'Đang xử lý...' : `Nâng cấp lên ${plan.display_name}`}
-                </button>
-                <span className="plan-feature-title">{plan.feature_title}</span>
-                <ul>
-                  {includedPlanFeatures(plan).map((feature) => (
-                    <li key={feature}>
-                      <Check size={16} />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-              )
-            })}
-          </div>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
   )
 }
 
@@ -1564,13 +1109,6 @@ function SidebarContent({
   onSelect,
   onDelete,
   onRename,
-  authenticated,
-  account,
-  authAvailable,
-  authEntryVisible,
-  onLogin,
-  onUpgrade,
-  onLogout,
 }: {
   conversations: Conversation[]
   activeId: string
@@ -1582,30 +1120,8 @@ function SidebarContent({
   onSelect: (id: string) => void
   onDelete: (id: string) => void
   onRename: (id: string, title: string) => void
-  authenticated: boolean
-  account: AccountSummary | null
-  authAvailable: boolean
-  authEntryVisible: boolean
-  onLogin: () => void
-  onUpgrade: () => void
-  onLogout: () => void
 }) {
   const showHistory = true
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false)
-  const accountMenuRef = useRef<HTMLDivElement | null>(null)
-  const accountInfo = account ?? { name: 'GptPlus', plan: 'Plus', initials: 'GP' }
-
-  useEffect(() => {
-    if (!accountMenuOpen) return
-    function closeOnOutsidePointer(event: PointerEvent) {
-      const target = event.target
-      if (!(target instanceof Node)) return
-      if (accountMenuRef.current?.contains(target)) return
-      setAccountMenuOpen(false)
-    }
-    document.addEventListener('pointerdown', closeOnOutsidePointer, true)
-    return () => document.removeEventListener('pointerdown', closeOnOutsidePointer, true)
-  }, [accountMenuOpen])
 
   return (
     <div className="sidebar-inner">
@@ -1620,11 +1136,6 @@ function SidebarContent({
           <SquarePen size={18} />
           Đoạn chat mới
         </button>
-        {authAvailable && !authenticated && authEntryVisible ? (
-          <button type="button" className="history-login-link" onClick={onLogin}>
-            Đăng nhập để đồng bộ lịch sử
-          </button>
-        ) : null}
         {showHistory ? (
           <label className="search-box">
             <Search size={16} />
@@ -1665,79 +1176,7 @@ function SidebarContent({
           )) : null}
         </div>
       </div>
-      {authenticated ? (
-        <div ref={accountMenuRef} className="account-menu" data-open={accountMenuOpen}>
-          {accountMenuOpen ? (
-            <div className="account-popover" role="menu" aria-label="Tài khoản">
-              <button type="button" className="account-menu-profile" role="menuitem" aria-disabled="true">
-                <AccountAvatar account={accountInfo} />
-                <span className="account-copy">
-                  <strong>{accountInfo.name}</strong>
-                  <small>{accountInfo.plan}</small>
-                </span>
-                <ChevronRight size={18} />
-              </button>
-              <div className="account-menu-separator" />
-              <button
-                type="button"
-                className="account-menu-item"
-                role="menuitem"
-                onClick={() => {
-                  setAccountMenuOpen(false)
-                  onUpgrade()
-                }}
-              >
-                <Sparkles size={18} />
-                <span>Nâng cấp gói</span>
-              </button>
-              <button
-                type="button"
-                className="account-menu-item"
-                role="menuitem"
-                aria-disabled="true"
-              >
-                <Settings size={18} />
-                <span>Cài đặt</span>
-              </button>
-              <div className="account-menu-separator" />
-              <button
-                type="button"
-                className="account-menu-item"
-                role="menuitem"
-                onClick={() => {
-                  setAccountMenuOpen(false)
-                  onLogout()
-                }}
-              >
-                <LogOut size={18} />
-                <span>Đăng xuất</span>
-              </button>
-            </div>
-          ) : null}
-          <button
-            type="button"
-            className="account-trigger"
-            aria-haspopup="menu"
-            aria-expanded={accountMenuOpen}
-            onClick={() => setAccountMenuOpen((open) => !open)}
-          >
-            <AccountAvatar account={accountInfo} />
-            <span className="account-copy">
-              <strong>{accountInfo.name}</strong>
-              <small>{accountInfo.plan}</small>
-            </span>
-          </button>
-        </div>
-      ) : null}
     </div>
-  )
-}
-
-function AccountAvatar({ account }: { account: AccountSummary }) {
-  return (
-    <span className="account-avatar">
-      {account.avatarUrl ? <img src={account.avatarUrl} alt="" referrerPolicy="no-referrer" /> : account.initials}
-    </span>
   )
 }
 

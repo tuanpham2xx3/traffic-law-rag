@@ -1,8 +1,6 @@
 export type PublicRoute =
   | { surface: 'home' }
   | { surface: 'chat'; conversationId?: string; citationId?: string }
-  | { surface: 'login' }
-  | { surface: 'history' }
   | { surface: 'not_found'; path: string }
 
 export const DEFAULT_OPS_HOST = 'opshoidapgiaothong.pqt69.site'
@@ -21,9 +19,6 @@ export function parsePublicRoute(pathname: string): PublicRoute {
 
   if (segments.length === 0) return { surface: 'home' }
   if (segments.length === 1 && segments[0] === 'chat') return { surface: 'chat' }
-  if (segments.length === 1 && segments[0] === 'login') return { surface: 'login' }
-  if (segments.length === 1 && segments[0] === 'history') return { surface: 'history' }
-
   if (segments[0] === 'chat' && segments.length === 2 && segments[1]) {
     return { surface: 'chat', conversationId: segments[1] }
   }

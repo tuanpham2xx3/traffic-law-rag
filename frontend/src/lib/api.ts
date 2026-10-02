@@ -764,7 +764,7 @@ export function userFacingErrorState(error: unknown): UserFacingError {
   if (error instanceof ApiRequestError) {
     if (error.kind === 'authentication_required') {
       return {
-        message: 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để tải lịch sử hội thoại.',
+        message: 'Phiên chat đã hết hạn. Hệ thống đang kết nối lại, vui lòng thử lại sau ít giây.',
         preserveComposer: true,
         requiresSessionRecovery: false,
       }

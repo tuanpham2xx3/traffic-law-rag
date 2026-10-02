@@ -24,10 +24,6 @@ describe('parsePublicRoute', () => {
     ['/chat/', { surface: 'chat' }],
     ['/chat?utm=ignored#top', { surface: 'chat' }],
     ['https://example.test/chat?utm=ignored#top', { surface: 'chat' }],
-    ['/login', { surface: 'login' }],
-    ['/login/', { surface: 'login' }],
-    ['/history', { surface: 'history' }],
-    ['/history/', { surface: 'history' }],
   ] as const)('parses %s', (path, expected) => {
     expect(parsePublicRoute(path)).toEqual(expected)
   })
@@ -55,6 +51,8 @@ describe('parsePublicRoute', () => {
       '/chat/conversation-1/sources/LAW-1%2Fchunk-1',
       '/chat/%E0%A4%A',
       '/ops/usage',
+      '/login',
+      '/history',
     ]) {
       expect(parsePublicRoute(path)).toEqual({
         surface: 'not_found',
