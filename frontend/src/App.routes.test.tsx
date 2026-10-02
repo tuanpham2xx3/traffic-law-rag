@@ -1,4 +1,5 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Conversation, SessionState } from './types'
 
@@ -14,6 +15,7 @@ const apiMocks = vi.hoisted(() => ({
   loadPlanCatalog: vi.fn(),
   mergeCitationDetails: vi.fn(),
   resolveCitations: vi.fn(),
+  renameConversation: vi.fn(),
   setSupabaseAccessToken: vi.fn(),
   validatePromotion: vi.fn(),
   subscribeToRequest: vi.fn(),
@@ -42,7 +44,7 @@ vi.mock('./lib/api', () => ({
   mergeCitationDetails: apiMocks.mergeCitationDetails,
   normalizeCitations: vi.fn(),
   pollRequestStatus: vi.fn(),
-  renameConversation: vi.fn(),
+  renameConversation: apiMocks.renameConversation,
   resolveCitations: apiMocks.resolveCitations,
   setSupabaseAccessToken: apiMocks.setSupabaseAccessToken,
   submitFeedback: vi.fn(),
@@ -98,6 +100,7 @@ beforeEach(() => {
   apiMocks.createSession.mockResolvedValue(readySession)
   apiMocks.ask.mockReset()
   apiMocks.deleteConversation.mockResolvedValue(undefined)
+  apiMocks.renameConversation.mockResolvedValue(serverConversation)
   apiMocks.hasAuthenticatedUser.mockReturnValue(true)
   apiMocks.loadAccountPlan.mockResolvedValue({
     current_plan_code: 'free',
@@ -169,5 +172,23 @@ describe('App guest-only routes', () => {
     await waitFor(() => expect(apiMocks.loadConversations).toHaveBeenCalledTimes(1))
     expect(screen.getByLabelText('Nhập câu hỏi')).toBeTruthy()
     expect(window.location.pathname).toContain('/chat/conversation-1/sources/')
+  })
+
+  it('persists guest rename and delete through the server history API', async () => {
+    window.history.replaceState(null, '', '/chat/conversation-1')
+    const user = userEvent.setup()
+    const App = (await import('./App')).default
+
+    render(<App />)
+
+    expect(await screen.findByText('Loaded history')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Đổi tên hội thoại' }))
+    const rename = screen.getByRole('textbox', { name: /Đổi tên hội thoại/ })
+    await user.clear(rename)
+    await user.type(rename, 'Tên guest mới{Enter}')
+    await waitFor(() => expect(apiMocks.renameConversation).toHaveBeenCalledWith('conversation-1', 'Tên guest mới', 'csrf-test'))
+
+    await user.click(screen.getByRole('button', { name: 'Xóa hội thoại' }))
+    await waitFor(() => expect(apiMocks.deleteConversation).toHaveBeenCalledWith('conversation-1', 'csrf-test'))
   })
 })

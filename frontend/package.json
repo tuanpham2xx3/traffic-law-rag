@@ -10,7 +10,6 @@
     "test": "vitest run",
     "test:e2e": "playwright test e2e/route-smoke.spec.ts",
     "test:e2e:citations:live": "playwright test e2e/live-citation-viewer.spec.ts --reporter=line",
-    "test:e2e:auth": "playwright test e2e/auth-gate-smoke.spec.ts",
     "test:e2e:analytics": "playwright test e2e/analytics-smoke.spec.ts",
     "pentest:live": "node scripts/live-pentest.mjs",
     "pentest:gold:live": "node scripts/run-live-suite.mjs gold",

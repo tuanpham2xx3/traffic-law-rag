@@ -17,6 +17,7 @@ import {
   answerTextFromPayload,
   ask,
   createSession,
+  deleteConversation,
   isSessionExpired,
   loadConversationMessages,
   loadConversations,
@@ -24,6 +25,7 @@ import {
   normalizeCitations,
   pollRequestStatus,
   resolveCitations,
+  renameConversation,
   submitFeedback,
   subscribeToRequest,
   userFacingError,
@@ -384,6 +386,14 @@ function App() {
 
   async function removeChat(id: string) {
     setOperationError('')
+    try {
+      if (!isLocalConversationId(id)) {
+        await deleteConversation(id, session.status === 'ready' ? session.csrfToken : undefined)
+      }
+    } catch (error) {
+      setOperationError(`Chưa xóa được hội thoại: ${userFacingError(error)}`)
+      return
+    }
     const remaining = conversations.filter((item) => item.id !== id)
     if (remaining.length === 0) {
       const next = createConversation()
@@ -404,6 +414,9 @@ function App() {
     if (!clean) return
     setOperationError('')
     try {
+      if (!isLocalConversationId(id)) {
+        await renameConversation(id, clean, session.status === 'ready' ? session.csrfToken : undefined)
+      }
       updateConversation(id, (conversation) => ({
         ...conversation,
         title: clean.length > 64 ? `${clean.slice(0, 61).trim()}...` : clean,
