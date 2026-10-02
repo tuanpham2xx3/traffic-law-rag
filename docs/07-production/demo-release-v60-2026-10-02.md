@@ -17,6 +17,17 @@ Kiểm thử local đạt 126/126 FE, lint/build thành công và 1.556/1.556 BE
 
 ## Phạm vi release
 
+Canonical snapshot dùng để rollback/tái tạo đúng runtime đã chạy Gold là:
+
+- `reports/releases/rag-v60-live-runtime.zip`
+- SHA-256: `05cc297015fe031d2082585113cb02c6ad195ecdb7ca248ef7dbc923925f97f5`
+- manifest: `reports/releases/rag-v60-live-runtime.manifest.json`
+
+Snapshot này được lấy trực tiếp từ runtime live sau hotfix. Đây là bản được phép
+promote/rollback. `rag-v60-gold-pass.zip` là overlay tạo từ source local để kiểm
+tra tính tái lập; không promote overlay đó vì candidate cho thấy local retriever
+v2 chưa chứa toàn bộ tối ưu `v3-text-normalized` đang chạy trên live.
+
 Runtime overlay chỉ chứa `traffic_rag/`. Corpus, PDF, secret và state không nằm
 trong archive ứng dụng:
 

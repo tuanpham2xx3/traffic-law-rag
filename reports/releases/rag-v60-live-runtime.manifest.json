@@ -1,0 +1,27 @@
+{
+  "schema_version": "traffic-rag-live-runtime-snapshot-v1",
+  "release_id": "rag-v60-live-runtime",
+  "source_release": "/home/daytona/traffic-rag/app/releases/rag-v56-speed-range",
+  "gold_artifact": "data/laws/eval/live_playwright_gold/20261002-gold-v60-final",
+  "file_count": 168,
+  "archive_size": 478187,
+  "archive_sha256": "05cc297015fe031d2082585113cb02c6ad195ecdb7ca248ef7dbc923925f97f5",
+  "excluded": [
+    "__pycache__",
+    "*.pyc",
+    "*.pyo",
+    "secrets",
+    "state",
+    "logs",
+    "corpus",
+    "source-pdfs"
+  ],
+  "verification": {
+    "gold_terminal": "15/15",
+    "required_fact_recall": 1.0,
+    "citation_recall": 1.0,
+    "citation_precision": 1.0,
+    "refusal_correct": "3/3",
+    "hard_failure_count": 0
+  }
+}
