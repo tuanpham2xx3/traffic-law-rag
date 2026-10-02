@@ -1,0 +1,21 @@
+{
+  "schema_version": "traffic-rag-runtime-hotfix-v1",
+  "release_id": "rag-v62-conversation-intake",
+  "base_release": "rag-v60-pdf-citation",
+  "changed_files": [
+    "traffic_rag/api/app.py"
+  ],
+  "archive_size": 32393,
+  "archive_sha256": "aeb4c1a64368cf2ebfc94cb63b168f3109e1db9b6ff83ab96d713c4314804553",
+  "production_release_path": "/home/daytona/traffic-rag/app/releases/rag-v62-conversation-intake",
+  "verification": {
+    "health_ready": 200,
+    "local_test_suite": "1563 passed; 1 unrelated Phase 9 wall-clock latency gate failed at 5.23s > 5.00s",
+    "focused_intake_suite": "7/7",
+    "legal_answer_with_citation": true,
+    "conversation_permission_variants": "6/6",
+    "conversation_permission_route": "onboarding",
+    "provider_bypassed": true,
+    "regression_reason_code": "deterministic_conversation_permission"
+  }
+}

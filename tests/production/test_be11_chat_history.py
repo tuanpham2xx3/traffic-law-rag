@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import time
 import uuid
+from hashlib import sha256
 from datetime import datetime, timezone
 from pathlib import Path
 
 import jwt
+import pytest
 from fastapi.testclient import TestClient
 
 from traffic_rag.api.app import create_app
@@ -485,6 +487,41 @@ def test_greeting_smalltalk_completes_without_provider_or_citations(tmp_path: Pa
     assert messages.status_code == 200
     assert [row["role"] for row in messages.json()["messages"]] == ["user", "assistant"]
     assert "trợ lý hỏi đáp" in messages.json()["messages"][1]["content"]
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "hỏi thêm được ko",
+        "mình hỏi tiếp nhé",
+        "có thể hỏi thêm không?",
+        "hỏi nữa được không",
+        "cho mình hỏi thêm nhé",
+        "hỏi thêm dc k",
+    ],
+)
+def test_conversation_permission_completes_without_rag_or_citations(tmp_path: Path, message: str) -> None:
+    history = FakeHistory()
+    app = build_app(tmp_path, history)
+    with TestClient(app, base_url=f"https://{API_HOST}") as client:
+        response = client.post(
+            "/v1/ask",
+            headers={
+                "origin": "https://hoidapgiaothong.pqt69.site",
+                "authorization": f"Bearer {token(USER_A)}",
+            },
+            json={"idempotency_key": f"continue-{sha256(message.encode()).hexdigest()[:12]}", "message": message},
+        )
+        assert response.status_code == 202
+        status = _wait_completed(client, response.json()["request_id"])
+
+    assert status["status"] == "completed"
+    result = status["result"]
+    assert result["citations"] == []
+    assert result["source_verdict"] == "not_required"
+    assert result["meta"]["intake"]["route"] == "onboarding"
+    assert "cứ hỏi tiếp" in result["answer"].casefold()
+    assert app.state.test_provider.calls == []
 
 
 def test_payment_procedure_guidance_completes_without_provider_refusal(tmp_path: Path) -> None:

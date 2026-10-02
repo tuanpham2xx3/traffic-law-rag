@@ -165,6 +165,15 @@ SMALLTALK_GREETING_NORMALIZED = {
     "ok",
     "oke",
 }
+CONVERSATION_PERMISSION_NORMALIZED = {
+    "hoi them duoc ko",
+    "hoi them duoc khong",
+    "co the hoi them khong",
+    "minh hoi tiep nhe",
+    "toi hoi tiep nhe",
+    "hoi tiep duoc ko",
+    "hoi tiep duoc khong",
+}
 LEGAL_SIGNAL_NORMALIZED = (
     "phat",
     "xu phat",
@@ -256,6 +265,21 @@ def _is_deterministic_smalltalk(message: str) -> bool:
     if normalized not in SMALLTALK_GREETING_NORMALIZED:
         return False
     return not any(signal in normalized for signal in LEGAL_SIGNAL_NORMALIZED)
+
+
+def _is_conversation_permission(message: str) -> bool:
+    normalized = _normalize_plain_text(message)
+    normalized = " ".join("".join(ch if ch.isalnum() else " " for ch in normalized).split())
+    if normalized in CONVERSATION_PERMISSION_NORMALIZED:
+        return True
+    continuation = any(phrase in normalized for phrase in ("hoi them", "hoi tiep", "hoi nua"))
+    permission = any(phrase in normalized for phrase in ("duoc ko", "duoc khong", "dc k", "co the", "nhe"))
+    legal_question = any(signal in normalized for signal in LEGAL_SIGNAL_NORMALIZED)
+    return continuation and permission and not legal_question
+
+
+def _conversation_permission_answer() -> str:
+    return "Được, bạn cứ hỏi tiếp nhé. Mình sẽ dựa vào nội dung cuộc trò chuyện hiện tại để trả lời."
 
 
 def _should_bypass_intake_ai(message: str, *, context: list[dict[str, Any]]) -> bool:
@@ -2771,6 +2795,11 @@ def create_app(
             direct_task_role = "smalltalk"
             direct_reason_code = "deterministic_greeting"
             direct_answer = _smalltalk_answer(applied_tags=client_tags)
+        elif _is_conversation_permission(message):
+            direct_route = "onboarding"
+            direct_task_role = "smalltalk"
+            direct_reason_code = "deterministic_conversation_permission"
+            direct_answer = _conversation_permission_answer()
         elif _is_payment_procedure_question(message, applied_tags=client_tags):
             direct_route = "procedure_guidance"
             direct_task_role = "procedure_guidance"
