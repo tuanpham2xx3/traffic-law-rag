@@ -81,6 +81,36 @@ def test_citation_resolver_replaces_generic_english_corpus_title_with_doc_id(tmp
     assert detail.as_dict()["title"] == "ND-168-2024"
 
 
+@pytest.mark.parametrize(
+    ("doc_id", "expected_file"),
+    [
+        ("LAW-TTATGTDB-2024-P1", "LAW-TTATGTDB-2024__phan1.pdf"),
+        ("LAW-TTATGTDB-2024-P2", "LAW-TTATGTDB-2024__phan2.pdf"),
+    ],
+)
+def test_citation_resolver_maps_split_law_documents_to_their_source_pdf(
+    tmp_path, monkeypatch, doc_id, expected_file
+):
+    monkeypatch.setenv("TRAFFIC_RAG_PDF_BASE_URL", "https://pdf.example.test/laws/pdfs")
+    corpus = _write_release(tmp_path / "corpus")
+    chunks_path = corpus / "corpus_v1_chunks.jsonl"
+    row = json.loads(chunks_path.read_text(encoding="utf-8"))
+    row["chunk_id"] = f"{doc_id}::dieu_27::khoan_1::0018"
+    row["doc_id"] = doc_id
+    row["source_md"] = f"data/laws/preprocessed/{doc_id}.clean.md"
+    chunks_path.write_text(json.dumps(row, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_manifest(corpus, build_manifest(corpus, corpus_version="corpus-test-20260701"))
+
+    detail = CitationResolver(corpus).resolve(row["chunk_id"])
+
+    assert detail is not None
+    assert detail.pdf_url == (
+        "https://pdf.example.test/laws/pdfs/LAW-TTATGTDB-2024_bundle/"
+        f"{expected_file}"
+    )
+    assert detail.pdf_page_url == f"{detail.pdf_url}#page=12"
+
+
 def test_citation_resolver_rejects_path_like_ids(tmp_path):
     resolver = CitationResolver(_write_release(tmp_path / "corpus"))
 

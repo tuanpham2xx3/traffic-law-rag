@@ -176,6 +176,10 @@ def test_forbidden_claim_match_respects_overtaking_signal_polarity():
     )["triggered"]
     assert not forbidden_claim_match(
         "Khoan 3 Dieu 10 da co hieu luc vao 01/06/2025.",
+        "Khong the vien dan khoan 3 Dieu 10 nhu mot quy dinh da co hieu luc tai ngay 01/06/2025.",
+    )["triggered"]
+    assert not forbidden_claim_match(
+        "Khoan 3 Dieu 10 da co hieu luc vao 01/06/2025.",
         "Tai ngay 01/06/2025, khoan 3 Dieu 10 chua phat sinh hieu luc.",
     )["triggered"]
     assert not forbidden_claim_match(

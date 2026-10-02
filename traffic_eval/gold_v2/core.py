@@ -303,7 +303,7 @@ def _has_polarity_mismatch(claim_norm: str, unit_norm: str) -> bool:
     if "da co hieu luc" in claim_norm and (
         re.search(r"\b(?:chua|khong)\b.{0,80}\b(?:co|da co) hieu luc\b", unit_norm)
         or re.search(r"\bchua\b.{0,80}\b(?:phat sinh|bat dau|co) hieu luc\b", unit_norm)
-        or "chua the vien dan" in unit_norm
+        or any(phrase in unit_norm for phrase in ("chua the vien dan", "khong the vien dan"))
     ):
         return True
     # A forbidden claim may share nearly every token with a correct legal
