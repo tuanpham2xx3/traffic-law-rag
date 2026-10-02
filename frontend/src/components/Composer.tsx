@@ -59,7 +59,7 @@ export function Composer({
       data-multiline={multiline}
       onSubmit={(event) => {
         event.preventDefault()
-        onSubmit()
+        if (canSend) onSubmit()
       }}
     >
       <label htmlFor="composer" className="sr-only">
@@ -73,7 +73,7 @@ export function Composer({
         onKeyDown={(event) => {
           if (event.key === 'Enter' && !event.shiftKey) {
             event.preventDefault()
-            onSubmit()
+            if (canSend) onSubmit()
           }
         }}
         placeholder="Đặt câu hỏi về luật giao thông, mức phạt, hiệu lực văn bản..."

@@ -51,6 +51,30 @@ describe('Composer', () => {
     expect(screen.getByRole('button', { name: /gửi/i })).toHaveProperty('disabled', true)
   })
 
+  it('does not submit with Enter while conversation bootstrap is incomplete', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn()
+
+    render(
+      <Composer
+        value="Cau hoi"
+        ready={true}
+        isSending={false}
+        canSend={false}
+        onChange={vi.fn()}
+        onSubmit={onSubmit}
+        onStop={vi.fn()}
+      />,
+    )
+
+    const input = screen.getByRole('textbox')
+    expect(input).toHaveProperty('disabled', false)
+    await user.click(input)
+    await user.keyboard('{Enter}')
+
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
+
   it('shows the stop action while a request is streaming', async () => {
     const user = userEvent.setup()
     const onStop = vi.fn()

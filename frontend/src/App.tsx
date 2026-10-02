@@ -1280,7 +1280,7 @@ function App() {
                   </div>
                   <Composer
                     value={composer}
-                    ready={ready}
+                    ready={ready && historyReady}
                     isSending={isSending}
                     canSend={canSend}
                     onChange={setComposer}

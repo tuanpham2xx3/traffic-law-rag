@@ -229,8 +229,9 @@ describe('App backend contract boundaries', () => {
 
     const { container } = render(<App />)
 
-    await screen.findByLabelText('Nhập câu hỏi')
-    await userEvent.type(screen.getByLabelText('Nhập câu hỏi'), 'Cau hoi dau tien')
+    const firstComposer = await screen.findByLabelText('Nhập câu hỏi')
+    await waitFor(() => expect(firstComposer).toHaveProperty('disabled', false))
+    await userEvent.type(firstComposer, 'Cau hoi dau tien')
     await userEvent.click(screen.getByRole('button', { name: /Gửi/ }))
 
     await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(1))
@@ -269,6 +270,7 @@ describe('App backend contract boundaries', () => {
     render(<App />)
 
     const composer = await screen.findByLabelText('Nhập câu hỏi')
+    await waitFor(() => expect(composer).toHaveProperty('disabled', false))
     await userEvent.type(composer, 'Cau hoi can gui lai')
     await userEvent.click(screen.getByRole('button', { name: /Gửi/ }))
 
@@ -306,6 +308,7 @@ describe('App backend contract boundaries', () => {
     render(<App />)
 
     const composer = await screen.findByLabelText('Nhập câu hỏi')
+    await waitFor(() => expect(composer).toHaveProperty('disabled', false))
     await userEvent.type(composer, 'Kiem tra fallback')
     await userEvent.click(screen.getByRole('button', { name: /Gửi/ }))
 
@@ -339,6 +342,7 @@ describe('App backend contract boundaries', () => {
     render(<App />)
 
     const composer = await screen.findByLabelText('Nhập câu hỏi')
+    await waitFor(() => expect(composer).toHaveProperty('disabled', false))
     await userEvent.type(composer, 'Cau hoi dang cho')
     await userEvent.click(screen.getByRole('button', { name: /Gửi/ }))
     await screen.findByRole('button', { name: /Dừng/ })
