@@ -5,6 +5,12 @@ never establish semantic equivalence. Native dimensions and provenance survive.
 Handling input is {checks: [{intent_id, status, draft_quote, bindings,
 limitation_code, reason_provenance}]}; cited_sources maps actual cited IDs to
 source body text. Reason provenance quotes native user origins, not law.
+Before consuming handling, callers MUST bind the independent ledger to the
+actual question and role-bearing context with compare_native_ledgers or an
+equivalent trusted stage query/hash check. Handling only revalidates the
+ledger's embedded inputs: internal consistency is not authentication or
+semantic correctness. Callers MUST supply only actual cited source IDs and
+their validated native bodies; this function cannot establish citation origin.
 """
 from copy import deepcopy
 from traffic_rag.runtime import answer_completeness as completeness
@@ -30,7 +36,11 @@ def _shadow():
             'semantic_votes_advisory': True, 'formal_proof': False}
 
 def compare_native_ledgers(obligations, independent_intents, question, turns):
-    """Validate both original sealed schemas, then group exact origin anchors."""
+    """Validate native consistency against caller inputs, then group anchors.
+
+    Caller-supplied question/turns must be the actual trusted stage inputs.
+    Recomputed ledger hashes establish consistency, not authenticity or truth.
+    """
     independent = audit._ledger(independent_intents)
     if independent['raw_question'] != question or independent['context'] != turns:
         _fail('intent_query_drift')
@@ -72,7 +82,14 @@ def compare_native_ledgers(obligations, independent_intents, question, turns):
         'extraction_completeness_verified': False})
 
 def validate_intent_handling(payload, independent_intents, draft, cited_sources):
-    """Validate spans/provenance; status judgments cannot accept an answer."""
+    """Validate spans against embedded ledger inputs and caller source bodies.
+
+    Mandatory precondition: bind this ledger to the actual question/context
+    using compare_native_ledgers or an equivalent trusted stage query/hash
+    check. Supply only independently validated actual cited source bodies.
+    Internal ledger consistency and span checks do not authenticate inputs or
+    establish semantic correctness; status judgments cannot accept an answer.
+    """
     ledger = audit._ledger(independent_intents)
     if not isinstance(draft, str) or not draft.strip() or len(draft) > 16000:
         _fail('intent_handling_draft')

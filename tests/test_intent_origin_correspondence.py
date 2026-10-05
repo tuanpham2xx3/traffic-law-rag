@@ -112,3 +112,27 @@ def test_native_semantic_dimensions_and_context_are_not_normalized():
     assert result['independent_intents']['intents'][0]['interpretations'] == row['interpretations']
     result['independent_intents']['intents'][0]['unknowns'].clear()
     assert independent['intents'][0]['unknowns']
+
+@pytest.mark.parametrize('foreign_question,foreign_turns', [
+    ('Describe bicycle.', []),
+    (QUESTION, [{'id': 'foreign_t1', 'role': 'user', 'text': 'Foreign context.'}]),
+])
+def test_foreign_self_consistent_ledger_requires_external_query_context_binding(
+        foreign_question, foreign_turns):
+    from traffic_rag.runtime.intent_origin_correspondence import (
+        compare_native_ledgers, validate_intent_handling)
+    primary, _ = ledgers()
+    foreign = validate_intents({'intents': [intent('i1', 'bicycle')]},
+                               foreign_question, foreign_turns)
+    # The handling-only API lacks actual question/context. Its validation of
+    # internally consistent embedded inputs must never be treated as binding.
+    result = validate_intent_handling({'checks': [handling()]}, foreign,
+                                     'Bicycle answer.', {'s1': 'Bicycle source.'})
+    assert result['independent_intents'] == foreign
+    assert result['semantic_votes_advisory'] is True
+    assert result['shadow_only'] is True
+    assert result['may_override_guard'] is False
+    assert result['formal_proof'] is False
+    assert not {'accepted', 'complete_advisory', 'all_requests_answered'} & result.keys()
+    with pytest.raises(CoverageContractError, match='intent_query_drift'):
+        compare_native_ledgers(primary, foreign, QUESTION, [])
