@@ -1,0 +1,13 @@
+# Frozen current-parent legacy reference
+
+Implemented only the eight inventory-allowlisted public runtime modules, a bounded adapter, a public-source SHA manifest, and synthetic tests. Every source SHA matched the inventory before copy. Original modules were not modified. Vendored bodies differ only in local dependency import prefixes; the pin test reverses that transformation and reproduces all eight source SHA values without accessing or importing parent runtime code.
+
+The adapter executes claim-aware verification, numeric roles v2, then contradiction guard v1. Its boolean is the final native verdict == passed. It explicitly labels current-parent-legacy-reference, historicalParity false, shadowOnly true, and noOverride true. No historical 69/90 parity claim is made. No semantic support flags are accepted. Full JSON chunk dictionaries are preserved and hashed; query, unchanged answer/citations draft, citations, and complete source pack have canonical JSON SHA256 identities. Empty citation sets produce the actual native rejection. Malformed, oversized, duplicate and outside-pack identities fail before evaluation.
+
+Focused validation: Python 3.12.10, `py -3.12 -m unittest discover -s tests -p test_frozen_legacy_v2.py -v`: 5 tests passed. Tests cover an invented positive official-format source, an unsupported numeric claim, exact-condition negation, direct three-function chain equality, deterministic repeat execution, unchanged inputs, full-field hashes, strict identities, eight source/destination pins, and absence of parent runtime import. No actual cases, labels, Gold, heldout, provider configuration, environment secrets, or live systems were read.
+
+TDD process limitation: the adapter preceded its focused tests; no pre-implementation RED was captured. This is recorded rather than invented. Initial neutral exploration returned native rejected because the invented chunk ID lacked the public selector's precise official-location schema; a schema-correct invented LAW-SYNTH::dieu_1 probe then passed. No source semantics were changed to obtain a pass.
+
+Focused self-review corrected handling of dictionary-valued article_path source identities and ensured their malformed JSON failures become ValueError. `git diff --check` passed. Graph maintenance was attempted via `graphify update .`; the graphify executable is unavailable in this shell. The coordinator can perform the graph milestone using its available interpreter. No full suite was run for this narrow step.
+
+A0 must receive original citations unchanged. Any A1 candidate citation delta is a separate explicit draft-input change logged by the coordinator; this adapter never rewrites citations or claims historical identity.
