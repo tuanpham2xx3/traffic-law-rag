@@ -251,7 +251,34 @@ def select_groups_v2(partition, assessments, dependencies, structural):
     legacy = {k: deepcopy(v) for k, v in assessments.items() if k not in ('independent_intents', 'origin_correspondence')}
     legacy['version'] = 'calibrated-assessments-shadow-v1'
     legacy['result_sha256'] = _hash({k: v for k, v in legacy.items() if k != 'result_sha256'})
-    return select_groups(partition, legacy, dependencies, structural)
+    selected = select_groups(partition, legacy, dependencies, structural)
+    checks = {c['id']: c for c in assessments['legacy']['checks']}
+    graph = {g['segment_id']: g for g in dependencies['groups']}
+    natives = {s['chunk_id']: s['native_source'] for s in structural['sources']}
+    citations, visited = [], set()
+
+    def retain(sid, trail):
+        if sid in trail or sid not in graph or checks[sid]['status'] != 'supported' or graph[sid]['status'] != 'closed':
+            _fail()
+        if sid in visited:
+            return
+        visited.add(sid)
+        for binding in checks[sid]['bindings'] + graph[sid]['bindings']:
+            cid, quote = binding['chunk_id'], binding['source_quote']
+            if cid not in natives or not quote or quote not in natives[cid]['text']:
+                _fail()
+            if cid not in citations:
+                citations.append(cid)
+        for dep in graph[sid]['depends_on']:
+            if graph.get(dep, {}).get('scope') != graph[sid]['scope']:
+                _fail()
+            retain(dep, trail | {sid})
+
+    for sid in selected['selected_segment_ids']:
+        retain(sid, set())
+    selected['citations'] = citations
+    selected['result_sha256'] = _hash({k: v for k, v in selected.items() if k != 'result_sha256'})
+    return selected
 
 
 def render_shadow_v2(groups, draft, coverage):
