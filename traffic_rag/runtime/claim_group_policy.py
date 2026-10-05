@@ -3,9 +3,11 @@ from copy import deepcopy
 import json
 
 from traffic_rag.runtime import proposition_review as proposition
+from traffic_rag.runtime import answer_completeness as coverage_contract
+from traffic_rag.runtime.query_intent_audit import intent_prompt
 from traffic_rag.runtime.evidence_role_pack import build_role_pack
 from traffic_rag.runtime.semantic_coverage import CoverageContractError
-from tools.eval.calibrated_assessments import validate_dependencies
+from tools.eval.calibrated_assessments import validate_dependencies, validate_stage_result
 
 JsonObject = dict[str, object]
 VERSION = 'claim-group-policy-shadow-v1'
@@ -66,6 +68,59 @@ def _partition(partition, draft):
     except (KeyError, TypeError):
         _fail()
     if checked != partition or not 1 <= len(draft) <= 16000:
+        _fail()
+
+
+def _final_inputs(inputs, proposal):
+    """Validate native input fields; a recomputed envelope hash is insufficient."""
+    intent_prompt(inputs['question'], inputs['context'])
+    trusted = [{'id': t['id'], 'text': t['text']} for t in inputs['context'] if t['role'] == 'user']
+    if inputs['trusted_context'] != trusted:
+        _fail()
+    if inputs['query_sha256'] != _hash({'question': inputs['question'], 'context': inputs['context']}) or inputs['sources_sha256'] != _hash(inputs['chunks']) or inputs['draft_sha256'] != proposition.digest(inputs['draft']):
+        _fail()
+    if not isinstance(inputs['chunks'], list) or len(inputs['chunks']) > 20:
+        _fail()
+    sources = proposition.inputs(inputs['draft'], inputs['actual_citations'], inputs['chunks'])
+    proposition.evidence_context(inputs['chunks'], sources)
+    if any(cid not in sources for cid in inputs['actual_citations']):
+        _fail()
+    ledger = inputs['obligations']
+    if ledger is not None and coverage_contract.validate_obligations({'obligations': ledger['obligations']}, inputs['question'], trusted) != ledger:
+        _fail()
+    if inputs['unknown_inputs'] != (['obligations'] if ledger is None else []) or inputs['structural_status'] not in ('pass', 'unknown'):
+        _fail()
+    if inputs['partition'] is not None and inputs['partition'] != proposal['groups']['partition']:
+        _fail()
+    if not isinstance(inputs['case_id'], str) or not inputs['case_id'].strip() or len(inputs['case_id']) > 240 or not isinstance(inputs['prompt'], str) or not inputs['prompt'].strip():
+        _fail()
+    discrepancies = inputs['discrepancies']
+    if not isinstance(discrepancies, list) or len(discrepancies) > 32:
+        _fail()
+    for index, row in enumerate(discrepancies, 1):
+        _keys(row, ('id', 'reason', 'primary_ids', 'independent_ids'))
+        if row['id'] != f'd{index}' or row['reason'] not in ('independent_only', 'primary_only', 'unequal_decomposition', 'ambiguous_decomposition', 'interpretation_difference'):
+            _fail()
+        for key in ('primary_ids', 'independent_ids'):
+            ids = row[key]
+            if not isinstance(ids, list) or len(ids) > 16 or len(set(ids)) != len(ids) or any(cid not in {f'i{i}' for i in range(1, 17)} for cid in ids):
+                _fail()
+
+
+def _raw_checks(rows, coverage=False):
+    fields = ('obligation_id', 'status', 'draft_quote', 'reason') if coverage else ('id', 'status', 'reason')
+    return [{**{k: row[k] for k in fields}, 'bindings': [{k: b[k] for k in ('chunk_id', 'source_quote')} for b in row['bindings']]} for row in rows]
+
+
+def _revalidate_final(result, inputs):
+    payload = {
+        'partition': {'segments': [{k: s[k] for k in ('quote', 'kind', 'subject', 'action', 'conditions', 'quantities')} for s in result['partition']['segments']]},
+        'proposition_review': {'checks': _raw_checks(result['legacy']['checks'])},
+        'dependencies': {'groups': result['dependencies']['groups']},
+        'coverage_review': None if result['coverage'] is None else {'checks': _raw_checks(result['coverage']['checks'], coverage=True)},
+        'raw_query_review': result['raw_query_review'],
+    }
+    if validate_stage_result('assembled_review', payload, inputs) != result:
         _fail()
 
 
@@ -151,6 +206,8 @@ def finalize_shadow(proposal: JsonObject, final_review: JsonObject) -> JsonObjec
         r = _assessment(final_review['assessment'], 'assembled_review')
         if r['input_sha256'] != inputs['input_sha256'] or any(r[k] != proposal[k] or r[k] != inputs[k] for k in ('query_sha256', 'sources_sha256', 'draft_sha256')):
             _fail()
+        _final_inputs(inputs, proposal)
+        _revalidate_final(r, inputs)
         _partition(r['partition'], proposal['draft'])
         reviewed = True
         graph = {g['segment_id']: g for g in r['dependencies']['groups']}

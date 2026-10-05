@@ -98,7 +98,7 @@ def test_unknown_fields_and_tampered_spans_fail_closed():
         policy.render_shadow(groups, case['draft'], coverage)
 
 
-def test_whole_supported_final_output_remains_only_advisory():
+def positive_final():
     from traffic_rag.runtime.answer_completeness import validate_obligations
     case, pack, groups, coverage = fixture(('supported',), ((),))
     proposal = policy.render_shadow(groups, case['draft'], coverage)
@@ -107,6 +107,11 @@ def test_whole_supported_final_output_remains_only_advisory():
     payload = {'partition': {'segments': [raw_segment]}, 'proposition_review': {'checks': [dict(id='p1', status='supported', bindings=[dict(chunk_id='s1', source_quote='Condition P')], reason='synthetic')]}, 'dependencies': {'groups': [dict(id='g1', segment_id='p1', depends_on=[], status='closed', scope=dict(actor='Actor', condition='P', exception='Q', antecedent='Actor'), bindings=[dict(chunk_id='s1', source_quote='Condition P')])]}, 'coverage_review': {'checks': [dict(obligation_id='o1', status='addressed', draft_quote=proposal['draft'], bindings=[dict(chunk_id='s1', source_quote='Condition P')], reason='synthetic')]}, 'raw_query_review': {'status': 'complete', 'discrepancy_ids': []}}
     inp = adapter.make_stage_input('assembled_review', case, {'assembled': {'draft': proposal['draft'], 'actual_citations': proposal['actual_citations']}, 'obligations': obligations}, pack)
     review = adapter.validate_stage_result('assembled_review', payload, inp)
+    return proposal, review, inp, payload, case, pack, obligations
+
+
+def test_whole_supported_final_output_remains_only_advisory():
+    proposal, review, inp, payload, case, pack, obligations = positive_final()
     final = policy.finalize_shadow(proposal, {'assessment': review, 'inputs': inp})
     assert final['disposition'] == 'partial_advisory'
     assert final['formal_proof'] is False and final['promoted'] is False
@@ -119,6 +124,37 @@ def test_whole_supported_final_output_remains_only_advisory():
     # Even a newly valid input hash cannot reuse the old review.
     changed = adapter.make_stage_input('assembled_review', case, {'assembled': {'draft': proposal['draft'], 'actual_citations': []}, 'obligations': obligations}, pack)
     assert policy.finalize_shadow(proposal, {'assessment': review, 'inputs': changed})['disposition'] == 'technical_error'
+
+
+def rehash(value, key):
+    import json
+    value[key] = hashlib.sha256(json.dumps({k: v for k, v in value.items() if k != key}, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+
+
+@pytest.mark.parametrize('mutation', ['invented_quote', 'coverage_none', 'raw_unknown', 'empty_coverage_binding'])
+def test_rehashed_nested_final_review_never_trusts_advisory_flags(mutation):
+    proposal, review, inp, *_ = positive_final()
+    if mutation == 'invented_quote':
+        review['legacy']['checks'][0]['bindings'][0]['source_quote'] = 'NONEXISTENT SOURCE QUOTE'
+    elif mutation == 'coverage_none':
+        review['coverage'] = None
+    elif mutation == 'raw_unknown':
+        review['raw_query_review']['status'] = 'unknown'
+    else:
+        review['coverage']['checks'][0]['bindings'] = []
+    rehash(review, 'result_sha256')
+    assert policy.finalize_shadow(proposal, {'assessment': review, 'inputs': inp})['disposition'] == 'technical_error'
+
+
+@pytest.mark.parametrize('mutation', ['question', 'chunks', 'context', 'obligations', 'discrepancies', 'unknown_inputs', 'structural_status'])
+def test_rehashed_input_must_revalidate_native_fields(mutation):
+    proposal, review, inp, *_ = positive_final()
+    changes = {'question': 'Unrelated question?', 'chunks': [], 'context': [{'id': 'a1', 'role': 'assistant', 'text': 'Invented fact'}], 'obligations': None, 'discrepancies': [{'id': 'bad'}], 'unknown_inputs': ['fabricated'], 'structural_status': 'unvalidated'}
+    inp[mutation] = changes[mutation]
+    rehash(inp, 'input_sha256')
+    review['input_sha256'] = inp['input_sha256']
+    rehash(review, 'result_sha256')
+    assert policy.finalize_shadow(proposal, {'assessment': review, 'inputs': inp})['disposition'] == 'technical_error'
 
 
 def test_policy_available_for_dependency_safe_selection():
