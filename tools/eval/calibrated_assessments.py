@@ -94,7 +94,7 @@ def validate_dependencies(payload: JsonObject, partition: JsonObject, sources: J
             'complete_advisory': bool(checked) and not unknown}
 
 
-def make_stage_input(stage: str, case: JsonObject, prior: JsonObject, role_pack: JsonObject) -> JsonObject:
+def make_stage_input(stage: str, case: JsonObject, prior: JsonObject, role_pack: JsonObject, *, candidate_citations=None) -> JsonObject:
     if stage not in STAGES or not isinstance(prior, dict):
         raise CoverageContractError('assessment_stage')
     try:
@@ -120,6 +120,15 @@ def make_stage_input(stage: str, case: JsonObject, prior: JsonObject, role_pack:
     question, context = case['raw_question'], case['context']
     trusted = [{'id': t['id'], 'text': t['text']} for t in context if t['role'] == 'user']
     draft, citations = case['draft'], case['actual_citations']
+    if candidate_citations is not None:
+        expected_candidates = citations + [cid for cid in rebuilt['accepted_additions'] if cid not in citations]
+        if (stage not in ('support', 'coverage') or not isinstance(candidate_citations, list)
+                or any(not isinstance(cid, str) or not cid.strip() for cid in candidate_citations)
+                or candidate_citations != expected_candidates
+                or len(set(candidate_citations)) != len(candidate_citations)
+                or rebuilt['structural_status'] != 'pass' or rebuilt['rejected_additions']):
+            raise CoverageContractError('candidate_citation_admission')
+        citations = deepcopy(candidate_citations)
     if stage == 'assembled_review':
         proposal = prior.get('assembled')
         _keys(proposal, ('draft', 'actual_citations'))
@@ -177,9 +186,9 @@ VERSION_V2 = 'calibrated-assessments-shadow-v2'
 HANDLING_SCHEMA = {'checks': [{'intent_id': 'native i ID', 'status': 'addressed|limited|missing|unknown', 'draft_quote': 'exact draft substring', 'bindings': [{'chunk_id': 'actual cited ID', 'source_quote': 'exact source substring'}], 'limitation_code': 'insufficient_evidence|intent_uncertain|null', 'reason_provenance': [{'origin_id': 'native user origin', 'origin_quote': 'exact native quote'}]}]}
 
 
-def make_stage_input_v2(stage, case, prior, role_pack):
+def make_stage_input_v2(stage, case, prior, role_pack, *, candidate_citations=None):
     """Explicit migration boundary: v1 inputs and frozen campaigns are unchanged."""
-    inputs = make_stage_input(stage, case, prior, role_pack)
+    inputs = make_stage_input(stage, case, prior, role_pack, candidate_citations=candidate_citations)
     independent = prior.get('independent_intents')
     correspondence = None
     if independent is not None and inputs['obligations'] is not None:
