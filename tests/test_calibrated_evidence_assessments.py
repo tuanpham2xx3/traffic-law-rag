@@ -99,3 +99,15 @@ def test_legacy_unsupported_normalizes_without_rewriting_legacy():
     result = m.validate_stage_result('support', {'proposition_review': {'checks': [{'id': 'p1', 'status': 'unsupported', 'bindings': [], 'reason': 'missing condition'}]}, 'dependencies': {'groups': []}}, inp)
     assert result['legacy']['checks'][0]['status'] == 'unsupported'
     assert result['normalized_checks'][0]['status'] == 'insufficient'
+
+
+@pytest.mark.parametrize('field', ['actor', 'condition', 'exception', 'antecedent'])
+@pytest.mark.parametrize('blank', ['', ' ', '\t\n'])
+def test_blank_dependency_scope_remains_unknown(field, blank):
+    m, case, _, partition = partitioned()
+    scope = dict(actor='Actor', condition='condition P', exception='none', antecedent='Actor')
+    scope[field] = blank
+    result = m.validate_dependencies({'groups': [{'id': 'g1', 'segment_id': 'p1', 'depends_on': [], 'status': 'closed', 'scope': scope, 'bindings': [{'chunk_id': 's1', 'source_quote': 'Actor'}]}]}, partition, {'s1': case['original_sources'][0]['text']})
+    assert result['groups'][0]['status'] == 'unknown'
+    assert result['unknown_segment_ids'] == ['p1']
+    assert result['complete_advisory'] is False

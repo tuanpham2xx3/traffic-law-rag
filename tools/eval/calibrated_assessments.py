@@ -82,7 +82,9 @@ def validate_dependencies(payload: JsonObject, partition: JsonObject, sources: J
             if not isinstance(b['chunk_id'], str) or b['chunk_id'] not in sources or not isinstance(b['source_quote'], str) or not b['source_quote'] or b['source_quote'] not in sources[b['chunk_id']]:
                 raise CoverageContractError('dependency_binding')
         normalized = deepcopy(row)
-        if row['status'] == 'closed' and (not bindings or any(v is None for v in row['scope'].values())):
+        normalized['scope'] = {k: None if v is None or not v.strip() else v
+                               for k, v in row['scope'].items()}
+        if row['status'] == 'closed' and (not bindings or any(v is None for v in normalized['scope'].values())):
             normalized['status'] = 'unknown'
         checked.append(normalized)
     unknown = sorted(ids - seen | {r['segment_id'] for r in checked if r['status'] != 'closed'})
