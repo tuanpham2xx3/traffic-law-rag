@@ -26,4 +26,4 @@ Date: 2026-10-05
 
 ## Next gate
 
-Authenticate 9Router, rerun `tools/eval/review_gold_candidates_v2.py`, run `tools/eval/freeze_candidate_calibration_v2.py`, then validate both splits with `load_revision`. Until those steps pass, do not call the candidate set gold or enable provider dispatch.
+See `e2e-audit-2026-10-05.md` for the current authoritative audit. Candidate review/freeze is complete; real campaign packaging, trusted budget dispatch and independent alignment are not. The candidate file is not a protocol-valid v2 revision and cannot be passed directly to `load_revision`. Keep dispatch closed and do not claim live benchmark completion.
