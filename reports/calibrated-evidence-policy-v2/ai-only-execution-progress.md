@@ -70,6 +70,14 @@ inputs constructed across 72 cases without provider calls or reservations.
 Prompt character lengths: min=1181, median=1618.5, max=2355. These are not token
 measurements and do not certify paired/final-stage worst-case budgets.
 
-Next bounded step: a single ledger-backed bootstrap canary, with worker pin
-comparison and immutable terminal outcome. It must never authorize general
-dispatch from one successful or inconsistently-accounted response.
+Final stable regression after the DTO adapter: **2351 passed, 6 subtests passed
+in 391.95s**. The adapter is opt-in and fail-closed: it canonicalizes only the
+verified successful worker shape (`response` object, `error_class: null`) in a
+deep copy; unknown fields, failure rows, lists, and default-off behavior remain
+rejected. The two prior real canary attempts remain immutable transport failures
+and were not retried or relabeled.
+
+The next provider benchmark is not claimed here: it requires a new bounded
+ledger-backed canary using the corrected worker DTO, then the 24/48 campaign.
+No new provider call was made after the two recorded failures in this bounded
+repair task.
