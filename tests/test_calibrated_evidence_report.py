@@ -290,6 +290,44 @@ def test_all_labeled_intents_include_negative_unknown_and_failed_cases():
     assert result['arms']['A3']['intent_covered'] == 15
 
 
+@pytest.mark.parametrize('status',['failed','pending','unavailable','not_run'])
+@pytest.mark.parametrize('kind',['adjudicated','silver'])
+def test_unrun_assertions_remain_in_confusion_and_full_denominator(status,kind):
+    cases, labels, arms, frozen = paired()
+    labels['0']['provenance']['adjudication_kind'] = kind
+    arms['0']['A3'] = dict(status=status,rendered=None)
+    result = module()._evaluate_cases(cases,labels,arms,frozen)
+    summary = result['arms']['A3']
+    assert summary['confusion']['unresolved'] == 1
+    assert summary['unresolved'] == 1
+    assert summary['assertion_total'] == 48
+    assert sum(summary['confusion'].values()) == 48
+    provenance = result['provenance'][kind]['arms']['A3']
+    assert provenance['confusion']['unresolved'] == 1
+    assert provenance['assertion_total'] == (48 if kind == 'adjudicated' else 1)
+    assert sum(provenance['confusion'].values()) == provenance['assertion_total']
+    assert result['provenance']['silver']['arms']['A3']['assertion_total'] + result['provenance']['adjudicated']['arms']['A3']['assertion_total'] == 48
+    assert summary['scored_labeled_cases'] == 47
+    assert summary['wrong_accept_case_wilson_95']['total'] == 47
+    assert not result['acceptance']['passed']
+
+
+def test_unrun_multi_assertion_case_counts_assertions_not_cases():
+    cases, labels, arms, frozen = paired()
+    labels['0']['assertions'] = [dict(start=0,end=7,text='Neutral',status='supported',source_spans=[]),
+                               dict(start=7,end=9,text=' 0',status='supported',source_spans=[])]
+    arms['0']['A3'] = dict(status='not_run',rendered=None)
+    result = module()._evaluate_cases(cases,labels,arms,frozen)
+    summary = result['arms']['A3']
+    assert summary['confusion']['unresolved'] == 2
+    assert summary['unresolved'] == 2
+    assert summary['assertion_total'] == 49
+    assert sum(summary['confusion'].values()) == 49
+    provenance = result['provenance']['adjudicated']['arms']['A3']
+    assert provenance['assertion_total'] == 49
+    assert provenance['confusion']['unresolved'] == 2
+
+
 def test_cli_writes_four_report_artifacts_without_dispatch(tmp_path,monkeypatch,capsys):
     m = module(); result = m._evaluate_cases(*paired())
     result.update(usage=dict(reserved=432,completed=432,pending=0,external_measurements='unavailable'),

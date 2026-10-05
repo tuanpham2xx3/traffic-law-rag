@@ -147,12 +147,12 @@ def _evaluate_cases(cases, labels, paired, frozen):
             provenance[gold['provenance']['adjudication_kind']]['cases'] += 1
     for arm in ARMS:
         summary = dict(cases=len(cases), available=0, failed=0, pending=0, unavailable=0, not_run=0,
-                       missing_labels=0, scored_labeled_cases=0, wrong_accept=0, wrong_accept_cases=0, useful_supported=0,
+                       missing_labels=0, assertion_total=0, scored_labeled_cases=0, wrong_accept=0, wrong_accept_cases=0, useful_supported=0,
                        unresolved=0, positive_accepted=0, positive_total=0, unknown_handled=0,
                        unknown_total=0, intent_covered=0, intent_total=0, positive_intent_covered=0,
                        positive_intent_total=0, confusion=dict(true_accept=0,false_accept=0,true_reject=0,false_reject=0,unresolved=0),
                        citation_metrics=dict(semantic=dict(labeled_cases=0,supported=0,total=0),historical_exact_id=dict(matched=0,expected=0,cited=0)))
-        per_kind = {kind: dict(cases=0,scored_labeled_cases=0,wrong_accept=0,wrong_accept_cases=0,
+        per_kind = {kind: dict(cases=0,assertion_total=0,scored_labeled_cases=0,wrong_accept=0,wrong_accept_cases=0,
                               useful_supported=0,unresolved=0,intent_covered=0,intent_total=0,
                               confusion=dict(true_accept=0,false_accept=0,true_reject=0,false_reject=0,unresolved=0)) for kind in provenance}
         for case in cases:
@@ -165,6 +165,9 @@ def _evaluate_cases(cases, labels, paired, frozen):
             if gold is None:
                 summary['missing_labels'] += 1; continue
             stratum = _stratum(gold); kind = gold['provenance']['adjudication_kind']; per_kind[kind]['cases'] += 1
+            assertion_count = len(gold['assertions'])
+            summary['assertion_total'] += assertion_count
+            per_kind[kind]['assertion_total'] += assertion_count
             per_kind[kind]['intent_total'] += len(gold['requested_intents'])
             score = score_assertions(row['rendered'], gold) if status == 'ok' else None
             if stratum == 'supported':
@@ -174,8 +177,11 @@ def _evaluate_cases(cases, labels, paired, frozen):
                 summary['unknown_total'] += 1
             summary['intent_total'] += len(gold['requested_intents'])
             if score is None:
-                summary['unresolved'] += len(gold['assertions'])
-                per_kind[kind]['unresolved'] += len(gold['assertions']); continue
+                summary['unresolved'] += assertion_count
+                summary['confusion']['unresolved'] += assertion_count
+                per_kind[kind]['unresolved'] += assertion_count
+                per_kind[kind]['confusion']['unresolved'] += assertion_count
+                continue
             summary['scored_labeled_cases'] += 1
             for name in ('wrong_accept','useful_supported','unresolved'):
                 summary[name] += score[name]
