@@ -159,3 +159,116 @@ def test_rehashed_input_must_revalidate_native_fields(mutation):
 
 def test_policy_available_for_dependency_safe_selection():
     assert importlib.util.find_spec('traffic_rag.runtime.claim_group_policy') is not None, 'Task5 policy must exist'
+
+
+def v2_partial(primary_gap=False, original_missing=False):
+    from traffic_rag.runtime.answer_completeness import validate_obligations
+    from traffic_rag.runtime.query_intent_audit import validate_intents
+    from traffic_rag.runtime.intent_origin_correspondence import LIMITATIONS
+    case, pack, _, _ = fixture(('supported',), ((),))
+    case['raw_question'] = 'Compare bicycle and scooter.'
+    limitation = LIMITATIONS['insufficient_evidence']
+    if not original_missing:
+        case['draft'] += policy.SEPARATOR + limitation
+    primary = validate_obligations({'obligations': [dict(id='o1', kind='legal', request='bicycle', origin_id='question', origin_quote='bicycle')]}, case['raw_question'], [])
+    if primary_gap:
+        primary = validate_obligations({'obligations': primary['obligations'] + [dict(id='o2', kind='legal', request='scooter', origin_id='question', origin_quote='scooter')]}, case['raw_question'], [])
+    def intent(iid, quote):
+        return dict(id=iid, request=quote, origin_id='raw_question', origin_quote=quote, interpretations={k: dict(value=None, basis='unknown', origin_id=None, origin_quote=None) for k in ('actor', 'action', 'class', 'purpose', 'target')}, user_facts=[], assistant_references=[], unknowns=['unspecified'], corrections=[])
+    independent = validate_intents({'intents': [intent('i1', 'bicycle'), intent('i2', 'scooter')]}, case['raw_question'], [])
+    segment = dict(quote='Condition P applies. ', kind='factual', subject='Actor', action='act', conditions='P except Q', quantities=[])
+    nonlegal = dict(quote=policy.SEPARATOR + limitation, kind='nonlegal', subject='', action='', conditions='', quantities=[])
+    partition = validate_partition({'segments': [segment] + ([] if original_missing else [nonlegal])}, case['draft'])
+    bindings = [dict(chunk_id='s1', source_quote='Condition P')]
+    dependency = dict(id='g1', segment_id='p1', depends_on=[], status='closed', scope=dict(actor='Actor', condition='P', exception='Q', antecedent='Actor'), bindings=bindings)
+    review_checks = [dict(id='p1', status='supported', bindings=bindings, reason='synthetic'), dict(id='p2', status='nonlegal', bindings=[], reason='fixed limitation')]
+    prior = dict(partition=partition, obligations=primary, independent_intents=independent)
+    support = adapter.validate_stage_result_v2('support', dict(proposition_review=dict(checks=review_checks[:1] if original_missing else review_checks), dependencies=dict(groups=[dependency])), adapter.make_stage_input_v2('support', case, prior, pack))
+    groups = policy.select_groups_v2(partition, support, support['dependencies'], pack)
+    handled = dict(intent_id='i1', status='addressed', draft_quote=segment['quote'], bindings=bindings, limitation_code=None, reason_provenance=[])
+    limited = dict(intent_id='i2', status='limited', draft_quote=limitation, bindings=[], limitation_code='insufficient_evidence', reason_provenance=[dict(origin_id='raw_question', origin_quote='scooter')])
+    primary_handled = {k: v for k, v in handled.items() if k != 'intent_id'} | dict(obligation_id='o1')
+    payload = dict(coverage_review=dict(checks=[dict(obligation_id='o1', status='addressed', draft_quote=segment['quote'], bindings=bindings, reason='synthetic')]), raw_query_review=dict(status='complete', discrepancy_ids=['d1', 'd2']), intent_handling=dict(checks=[handled, limited]), primary_handling=dict(checks=[primary_handled]))
+    if primary_gap:
+        payload['coverage_review']['checks'].append(dict(obligation_id='o2', status='missing', draft_quote='', bindings=[], reason='missing scooter evidence'))
+        payload['primary_handling']['checks'].append(dict(obligation_id='o2', status='limited', draft_quote=limitation, bindings=[], limitation_code='insufficient_evidence', reason_provenance=[dict(origin_id='question', origin_quote='scooter')]))
+    coverage_payload = deepcopy(payload)
+    if original_missing:
+        coverage_payload['intent_handling']['checks'][1].update(status='missing', draft_quote='', limitation_code=None, reason_provenance=[])
+    cov = adapter.validate_stage_result_v2('coverage', coverage_payload, adapter.make_stage_input_v2('coverage', case, prior, pack))
+    proposal = policy.render_shadow_v2(groups, case['draft'], cov)
+    prior['assembled'] = dict(draft=proposal['draft'], actual_citations=proposal['actual_citations'])
+    inp = adapter.make_stage_input_v2('assembled_review', case, prior, pack)
+    if primary_gap:
+        review_checks.append(dict(id='p3', status='nonlegal', bindings=[], reason='fixed original limitation'))
+    payload.update(partition=dict(segments=[segment, nonlegal] + ([nonlegal] if primary_gap else [])), proposition_review=dict(checks=review_checks), dependencies=dict(groups=[dependency]))
+    final = adapter.validate_stage_result_v2('assembled_review', payload, inp)
+    return proposal, final, inp, payload
+
+
+def test_v2_supported_partial_preserves_disputed_omission():
+    proposal, review, inp, _ = v2_partial()
+    assert review['origin_correspondence']['independent_only_ids'] == ['i2']
+    assert review['complete_advisory'] is False
+    final = policy.finalize_shadow_v2(proposal, dict(assessment=review, inputs=inp))
+    assert final['disposition'] == 'partial_advisory'
+    assert final['all_rendered_claims_supported'] is True
+    assert final['all_requests_answered'] is False
+    assert final['end_session'] is False and final['promoted'] is False
+    assert proposal['selected_spans'][0]['start'] == 0
+
+
+def test_v2_native_primary_gap_can_be_limited_without_complete_fact_coverage():
+    proposal, review, inp, _ = v2_partial(primary_gap=True)
+    assert review['coverage']['complete_advisory'] is False
+    assert review['coverage']['unresolved_obligation_ids'] == ['o2']
+    assert policy.finalize_shadow_v2(proposal, dict(assessment=review, inputs=inp))['disposition'] == 'partial_advisory'
+
+
+def test_v2_original_omission_proposes_fixed_limitation_then_requires_final_review():
+    proposal, review, inp, payload = v2_partial(original_missing=True)
+    assert proposal['coverage_record']['intent_handling']['checks'][1]['status'] == 'missing'
+    assert proposal['coverage_record']['origin_correspondence']['independent_only_ids'] == ['i2']
+    assert proposal['proposed_limitations'][0]['request_id'] == 'i2'
+    assert proposal['proposed_limitations'][0]['original_status'] == 'missing'
+    assert policy.finalize_shadow_v2(proposal, dict(assessment=review, inputs=inp))['disposition'] == 'partial_advisory'
+    payload['intent_handling']['checks'][1].update(status='missing', draft_quote='', limitation_code=None, reason_provenance=[])
+    review = adapter.validate_stage_result_v2('assembled_review', payload, inp)
+    assert policy.finalize_shadow_v2(proposal, dict(assessment=review, inputs=inp))['disposition'] != 'partial_advisory'
+
+
+def test_v2_nonlegal_vote_cannot_hide_claims_in_limitation_span():
+    proposal, review, inp, payload = v2_partial()
+    payload['partition']['segments'][1]['quote'] = proposal['draft']
+    payload['partition']['segments'] = [payload['partition']['segments'][1]]
+    payload['proposition_review']['checks'] = [dict(id='p1', status='nonlegal', bindings=[], reason='claim hidden')]
+    payload['dependencies']['groups'] = []
+    # Handling still has real source/draft anchors, but the full claim is hidden.
+    review = adapter.validate_stage_result_v2('assembled_review', payload, inp)
+    assert policy.finalize_shadow_v2(proposal, dict(assessment=review, inputs=inp))['disposition'] == 'technical_error'
+
+
+@pytest.mark.parametrize('mutation', ['missing', 'invented', 'unknown_claim', 'altered_review', 'missing_limitation'])
+def test_v2_unhandled_or_tampered_output_fails_closed(mutation):
+    proposal, review, inp, payload = v2_partial()
+    if mutation in ('missing', 'invented'):
+        row = payload['intent_handling']['checks'][1]
+        if mutation == 'missing':
+            row.update(status='missing', draft_quote='', limitation_code=None, reason_provenance=[])
+        else:
+            row['intent_id'] = 'i3'
+        if mutation == 'invented':
+            with pytest.raises(CoverageContractError):
+                adapter.validate_stage_result_v2('assembled_review', payload, inp)
+            return
+        review = adapter.validate_stage_result_v2('assembled_review', payload, inp)
+    elif mutation == 'unknown_claim':
+        payload['proposition_review']['checks'][0].update(status='unmapped', bindings=[])
+        review = adapter.validate_stage_result_v2('assembled_review', payload, inp)
+    elif mutation == 'altered_review':
+        review['intent_handling']['checks'][1]['reason_provenance'][0]['origin_quote'] = 'invented'
+        rehash(review, 'result_sha256')
+    else:
+        proposal['limitations'] = []
+        rehash(proposal, 'result_sha256')
+    assert policy.finalize_shadow_v2(proposal, dict(assessment=review, inputs=inp))['disposition'] != 'partial_advisory'

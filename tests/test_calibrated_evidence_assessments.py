@@ -75,6 +75,30 @@ def test_assessment_adapter_available():
     assert importlib.util.find_spec('tools.eval.calibrated_assessments') is not None, 'six-stage assessment adapter required'
 
 
+def test_v2_native_intents_survive_coverage_and_final():
+    from traffic_rag.runtime.answer_completeness import validate_obligations
+    from traffic_rag.runtime.query_intent_audit import validate_intents
+    from traffic_rag.runtime.semantic_coverage import CoverageContractError
+    m = adapter(); case, pack, _ = fixture()
+    case['raw_question'] = 'Compare bicycle and scooter.'
+    primary = validate_obligations({'obligations': [dict(id='o1', kind='legal', request='bicycle', origin_id='question', origin_quote='bicycle')]}, case['raw_question'], [])
+    def native(iid, quote):
+        return dict(id=iid, request=quote, origin_id='raw_question', origin_quote=quote,
+                    interpretations={k: dict(value=None, basis='unknown', origin_id=None, origin_quote=None) for k in ('actor', 'action', 'class', 'purpose', 'target')},
+                    user_facts=[], assistant_references=[], unknowns=['unspecified'], corrections=[])
+    independent = validate_intents({'intents': [native('i1', 'bicycle'), native('i2', 'scooter')]}, case['raw_question'], [])
+    prior = dict(obligations=primary, independent_intents=independent, assembled=dict(draft=case['draft'], actual_citations=['s1']))
+    for stage in ('coverage', 'assembled_review'):
+        inp = m.make_stage_input_v2(stage, case, prior, pack)
+        assert inp['independent_intents'] == independent
+        assert inp['origin_correspondence']['independent_only_ids'] == ['i2']
+        assert 'scooter' in inp['prompt'] and 'native_schema_semantics_unverified' in inp['prompt']
+    foreign = validate_intents({'intents': [native('i1', 'bicycle')]}, 'Foreign bicycle?', [])
+    prior['independent_intents'] = foreign
+    with pytest.raises(CoverageContractError):
+        m.make_stage_input_v2('coverage', case, prior, pack)
+
+
 def test_final_review_binds_whole_assembled_text_and_exact_citations():
     m, case, pack, _ = partitioned()
     inp = m.make_stage_input('assembled_review', case, {'assembled': {'draft': 'Condition P applies.', 'actual_citations': ['s1']}}, pack)

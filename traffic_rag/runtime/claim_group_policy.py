@@ -8,6 +8,8 @@ from traffic_rag.runtime.query_intent_audit import intent_prompt
 from traffic_rag.runtime.evidence_role_pack import build_role_pack
 from traffic_rag.runtime.semantic_coverage import CoverageContractError
 from tools.eval.calibrated_assessments import validate_dependencies, validate_stage_result
+from tools.eval.calibrated_assessments import validate_stage_result_v2, VERSION_V2 as ASSESSMENT_V2
+from traffic_rag.runtime.intent_origin_correspondence import LIMITATIONS
 
 JsonObject = dict[str, object]
 VERSION = 'claim-group-policy-shadow-v1'
@@ -226,3 +228,133 @@ def finalize_shadow(proposal: JsonObject, final_review: JsonObject) -> JsonObjec
     except (CoverageContractError, KeyError, TypeError, ValueError):
         pass
     return _seal({'proposal': proposal, 'disposition': disposition, 'whole_output_reviewed': reviewed, 'end_session': False, 'promoted': False, 'requires_final_review': not reviewed, 'formal_proof': False})
+
+
+VERSION_V2 = 'claim-group-policy-shadow-v2'
+
+
+def _seal_v2(value):
+    value.update(version=VERSION_V2, shadow_only=True, may_override_guard=False)
+    value['result_sha256'] = _hash(value)
+    return deepcopy(value)
+
+
+def _check_v2(value):
+    if not isinstance(value, dict) or value.get('version') != VERSION_V2 or value.get('shadow_only') is not True or value.get('may_override_guard') is not False or value.get('result_sha256') != _hash({k: v for k, v in value.items() if k != 'result_sha256'}):
+        _fail()
+
+
+def select_groups_v2(partition, assessments, dependencies, structural):
+    # Span selection retains the existing dependency closure and native offsets.
+    if assessments.get('version') != ASSESSMENT_V2 or assessments.get('result_sha256') != _hash({k: v for k, v in assessments.items() if k != 'result_sha256'}):
+        _fail()
+    legacy = {k: deepcopy(v) for k, v in assessments.items() if k not in ('independent_intents', 'origin_correspondence')}
+    legacy['version'] = 'calibrated-assessments-shadow-v1'
+    legacy['result_sha256'] = _hash({k: v for k, v in legacy.items() if k != 'result_sha256'})
+    return select_groups(partition, legacy, dependencies, structural)
+
+
+def render_shadow_v2(groups, draft, coverage):
+    """Append fixed limitations only; selection never rewrites source spans."""
+    _sealed(groups, _GROUP_KEYS)
+    _partition(groups['partition'], draft)
+    if coverage.get('version') != ASSESSMENT_V2 or coverage.get('stage') != 'coverage' or coverage.get('result_sha256') != _hash({k: v for k, v in coverage.items() if k != 'result_sha256'}):
+        _fail()
+    if any(coverage[k] != groups[k] for k in ('query_sha256', 'sources_sha256', 'draft_sha256')):
+        _fail()
+    spans = [deepcopy(s) for s in groups['partition']['segments'] if s['id'] in groups['selected_segment_ids']]
+    limitations = []
+    proposed_limitations = []
+    for scope, handling, identity in (('independent', coverage['intent_handling'], 'intent_id'), ('primary', coverage['primary_handling'], 'obligation_id')):
+        for row in handling['checks']:
+            if row['status'] in ('limited', 'missing'):
+                code = row['limitation_code'] if row['status'] == 'limited' else 'insufficient_evidence'
+                provenance = deepcopy(row['reason_provenance'])
+                if row['status'] == 'missing':
+                    native_rows = coverage['independent_intents']['intents'] if scope == 'independent' else coverage['origin_correspondence']['obligations']['obligations']
+                    native = next(r for r in native_rows if r['id'] == row[identity])
+                    provenance = [{k: native[k] for k in ('origin_id', 'origin_quote')}]
+                    proposed_limitations.append(dict(scope=scope, request_id=row[identity], original_status='missing', proposed_code=code, reason_provenance=deepcopy(provenance), semantic_votes_advisory=True))
+                if code not in LIMITATIONS or (row['status'] == 'limited' and row['draft_quote'] != LIMITATIONS[code]):
+                    _fail()
+                limitations.append(dict(scope=scope, request_id=row[identity], limitation_code=code, quote=LIMITATIONS[code], reason_provenance=provenance))
+    assembled = SEPARATOR.join(s['quote'] for s in spans) if spans else REFUSAL
+    for item in limitations:
+        assembled += SEPARATOR
+        item['start'] = len(assembled)
+        assembled += item['quote']
+        item['end'] = len(assembled)
+    return _seal_v2(dict(groups=groups, draft=assembled, actual_citations=groups['citations'], selected_spans=spans, limitations=limitations, proposed_limitations=proposed_limitations, coverage_record=deepcopy(coverage), gaps=deepcopy(groups['excluded']), assumptions=[], disposition='partial_pending_review' if spans else 'unresolved', end_session=False, requires_final_review=True, promoted=False, query_sha256=groups['query_sha256'], sources_sha256=groups['sources_sha256'], original_draft_sha256=groups['draft_sha256'], draft_sha256=proposition.digest(assembled), coverage_sha256=coverage['result_sha256'], obligations=deepcopy(coverage['origin_correspondence']['obligations']), independent_intents=deepcopy(coverage['independent_intents']), origin_correspondence=deepcopy(coverage['origin_correspondence'])))
+
+
+def finalize_shadow_v2(proposal, final_review):
+    """Every rendered claim is reviewed; incomplete facts may have fixed gaps."""
+    disposition, reviewed, supported, answered = 'technical_error', False, False, False
+    try:
+        _check_v2(proposal)
+        _keys(proposal, _PROPOSAL_KEYS | {'version', 'shadow_only', 'may_override_guard', 'result_sha256', 'limitations', 'proposed_limitations', 'coverage_record', 'obligations', 'independent_intents', 'origin_correspondence'})
+        _sealed(proposal['groups'], _GROUP_KEYS)
+        original_draft = ''.join(s['quote'] for s in proposal['groups']['partition']['segments'])
+        _partition(proposal['groups']['partition'], original_draft)
+        if render_shadow_v2(proposal['groups'], original_draft, proposal['coverage_record']) != proposal:
+            _fail()
+        if proposal['original_draft_sha256'] != proposition.digest(original_draft):
+            _fail()
+        spans = [s for s in proposal['groups']['partition']['segments'] if s['id'] in proposal['groups']['selected_segment_ids']]
+        if proposal['groups']['selected_segment_ids'] != [s['id'] for s in spans]:
+            _fail()
+        expected = SEPARATOR.join(s['quote'] for s in spans) if spans else REFUSAL
+        for item in proposal['limitations']:
+            _keys(item, ('scope', 'request_id', 'limitation_code', 'quote', 'reason_provenance', 'start', 'end'))
+            expected += SEPARATOR
+            if item['quote'] != LIMITATIONS[item['limitation_code']] or item['start'] != len(expected):
+                _fail()
+            expected += item['quote']
+            if item['end'] != len(expected):
+                _fail()
+        if proposal['draft'] != expected or proposal['selected_spans'] != spans or proposal['actual_citations'] != proposal['groups']['citations'] or proposal['draft_sha256'] != proposition.digest(expected) or proposal['assumptions'] != [] or proposal['end_session'] is not False or proposal['promoted'] is not False or proposal['requires_final_review'] is not True:
+            _fail()
+        _keys(final_review, ('assessment', 'inputs'))
+        r, inputs = final_review['assessment'], final_review['inputs']
+        if inputs['draft'] != expected or inputs['actual_citations'] != proposal['actual_citations'] or any(inputs[k] != proposal[k] for k in ('obligations', 'independent_intents', 'origin_correspondence', 'query_sha256', 'sources_sha256', 'draft_sha256')):
+            _fail()
+        # Native primary fields, sources, role context and structural status.
+        native_inputs = deepcopy(inputs)
+        native_inputs['discrepancies'] = []
+        native_inputs['unknown_inputs'] = []
+        _final_inputs(native_inputs, proposal)
+        payload = {'partition': {'segments': [{k: s[k] for k in ('quote', 'kind', 'subject', 'action', 'conditions', 'quantities')} for s in r['partition']['segments']]}, 'proposition_review': {'checks': _raw_checks(r['legacy']['checks'])}, 'dependencies': {'groups': r['dependencies']['groups']}, 'coverage_review': {'checks': _raw_checks(r['coverage']['checks'], coverage=True)}, 'raw_query_review': r['raw_query_review'], 'intent_handling': {'checks': [{**c, 'bindings': [{k: b[k] for k in ('chunk_id', 'source_quote')} for b in c['bindings']]} for c in r['intent_handling']['checks']]}, 'primary_handling': r['primary_handling']}
+        if validate_stage_result_v2('assembled_review', payload, inputs) != r:
+            _fail()
+        # Bind each rendered limitation occurrence to final per-request handling.
+        for item in proposal['limitations']:
+            key, rows = ('intent_id', r['intent_handling']['checks']) if item['scope'] == 'independent' else ('obligation_id', r['primary_handling']['checks'])
+            matching = [c for c in rows if c[key] == item['request_id']]
+            if len(matching) != 1 or matching[0]['status'] != 'limited' or any(matching[0][k] != item[k] for k in ('limitation_code', 'reason_provenance')):
+                _fail()
+            containing = [s for s in r['partition']['segments'] if s['start'] <= item['start'] and s['end'] >= item['end']]
+            if len(containing) != 1 or containing[0]['kind'] != 'nonlegal':
+                _fail()
+        limited = {(scope, c[key]) for scope, rows, key in (('independent', r['intent_handling']['checks'], 'intent_id'), ('primary', r['primary_handling']['checks'], 'obligation_id')) for c in rows if c['status'] == 'limited'}
+        if limited != {(i['scope'], i['request_id']) for i in proposal['limitations']}:
+            _fail()
+        segment_checks = {c['id']: c for c in r['legacy']['checks']}
+        for segment in r['partition']['segments']:
+            if segment_checks[segment['id']]['status'] == 'nonlegal' and segment['quote'].strip() and segment['quote'].strip() not in LIMITATIONS.values():
+                _fail()
+        for row in r['intent_handling']['checks'] + r['primary_handling']['checks']:
+            if row['status'] == 'addressed':
+                supported_spans = [s for s in r['partition']['segments'] if row['draft_quote'] in s['quote'] and segment_checks[s['id']]['status'] == 'supported']
+                if not supported_spans or not any(all(any(b['chunk_id'] == rb['chunk_id'] and b['source_quote'] == rb['source_quote'] for rb in segment_checks[s['id']]['bindings']) for b in row['bindings']) for s in supported_spans):
+                    _fail()
+        reviewed = True
+        graph = {g['segment_id']: g for g in r['dependencies']['groups']}
+        def closed(sid, trail):
+            node = graph.get(sid)
+            return sid not in trail and node is not None and node['status'] == 'closed' and all(isinstance(v, str) and v.strip() for v in node['scope'].values()) and all(graph.get(dep, {}).get('scope') == node['scope'] and closed(dep, trail | {sid}) for dep in node['depends_on'])
+        supported = inputs['structural_status'] == 'pass' and r['legacy']['supported_advisory'] is True and all(c['status'] in ('supported', 'nonlegal') and (c['status'] != 'supported' or closed(c['id'], set())) for c in r['legacy']['checks'])
+        answered = r['all_requests_answered']
+        disposition = 'partial_advisory' if spans and supported and r['all_requests_handled'] and not r['unknown_inputs'] else 'unresolved'
+    except (CoverageContractError, KeyError, TypeError, ValueError):
+        pass
+    return _seal_v2(dict(proposal=proposal, disposition=disposition, whole_output_reviewed=reviewed, all_rendered_claims_supported=supported, all_requests_answered=answered, end_session=False, promoted=False, requires_final_review=not reviewed, formal_proof=False, semantic_votes_advisory=True))

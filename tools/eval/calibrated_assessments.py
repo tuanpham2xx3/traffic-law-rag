@@ -8,6 +8,7 @@ from traffic_rag.runtime import query_intent_audit as audit
 from traffic_rag.runtime.evidence_role_pack import build_role_pack
 from traffic_rag.runtime.semantic_coverage import CoverageContractError
 from tools.eval.calibrated_evidence_protocol import validate_case
+from traffic_rag.runtime.intent_origin_correspondence import compare_native_ledgers, validate_intent_handling, LIMITATIONS
 
 JsonObject = dict[str, object]
 VERSION = 'calibrated-assessments-shadow-v1'
@@ -169,6 +170,109 @@ def make_stage_input(stage: str, case: JsonObject, prior: JsonObject, role_pack:
             prompt += '\nFinal response keys: partition, proposition_review, dependencies, coverage_review, raw_query_review. dependencies schema: ' + _json(dependency_schema)
     result = {'version': VERSION, 'shadow_only': True, 'may_override_guard': False, 'stage': stage, 'case_id': case['id'], 'question': question, 'context': context, 'trusted_context': trusted, 'draft': draft, 'actual_citations': citations, 'chunks': chunks, 'partition': partition, 'obligations': ledger, 'discrepancies': discrepancies, 'unknown_inputs': unknown, 'structural_status': rebuilt['structural_status'], 'query_sha256': _hash({'question': question, 'context': context}), 'draft_sha256': proposition.digest(draft), 'sources_sha256': _hash(chunks), 'prompt': prompt}
     result['input_sha256'] = _hash(result)
+    return deepcopy(result)
+
+
+VERSION_V2 = 'calibrated-assessments-shadow-v2'
+HANDLING_SCHEMA = {'checks': [{'intent_id': 'native i ID', 'status': 'addressed|limited|missing|unknown', 'draft_quote': 'exact draft substring', 'bindings': [{'chunk_id': 'actual cited ID', 'source_quote': 'exact source substring'}], 'limitation_code': 'insufficient_evidence|intent_uncertain|null', 'reason_provenance': [{'origin_id': 'native user origin', 'origin_quote': 'exact native quote'}]}]}
+
+
+def make_stage_input_v2(stage, case, prior, role_pack):
+    """Explicit migration boundary: v1 inputs and frozen campaigns are unchanged."""
+    inputs = make_stage_input(stage, case, prior, role_pack)
+    independent = prior.get('independent_intents')
+    correspondence = None
+    if independent is not None and inputs['obligations'] is not None:
+        correspondence = compare_native_ledgers(inputs['obligations'], independent, inputs['question'], inputs['context'])
+    elif independent is not None:
+        if audit.validate_intents({'intents': independent['intents']}, inputs['question'], inputs['context']) != independent:
+            raise CoverageContractError('intent_query_drift')
+    inputs.update(version=VERSION_V2, independent_intents=deepcopy(independent), origin_correspondence=correspondence)
+    inputs['discrepancies'] = [] if correspondence is None else correspondence['discrepancies']
+    if stage in ('coverage', 'assembled_review'):
+        inputs['unknown_inputs'] = [name for name, value in (('obligations', inputs['obligations']), ('independent_intents', independent)) if value is None]
+        inputs['prompt'] += '\nV2: preserve BOTH native ledgers and all disputes; positive votes never erase omissions. Return intent_handling with exactly one native independent check, and primary_handling with exactly one native obligation check (obligation_id replaces intent_id). Limited checks render ONLY the fixed nonlegal limitation and native user origin provenance; intent_uncertain requires native unknowns (independent only). No invented user or legal facts. Fixed limitations may be reviewed as nonlegal. ' + _json({'independent_intents': independent, 'origin_correspondence': correspondence, 'discrepancies': inputs['discrepancies'], 'intent_handling_schema': HANDLING_SCHEMA, 'limitations': LIMITATIONS})
+    inputs['input_sha256'] = _hash({k: v for k, v in inputs.items() if k != 'input_sha256'})
+    return inputs
+
+
+def _primary_handling(payload, ledger, draft, sources):
+    """Validate native obligations directly; never synthesize an intent ledger."""
+    _keys(payload, ('checks',))
+    rows = payload['checks']
+    if not isinstance(rows, list) or len(rows) != len(ledger['obligations']):
+        raise CoverageContractError('primary_handling_incomplete')
+    native = {o['id']: o for o in ledger['obligations']}
+    seen = set()
+    for row in rows:
+        _keys(row, ('obligation_id', 'status', 'draft_quote', 'bindings', 'limitation_code', 'reason_provenance'))
+        oid = row['obligation_id']
+        if not isinstance(oid, str) or oid not in native or oid in seen:
+            raise CoverageContractError('primary_handling_identity')
+        seen.add(oid)
+        status, quote = row['status'], row['draft_quote']
+        if status == 'addressed':
+            if not isinstance(quote, str) or not quote.strip() or quote not in draft or not row['bindings'] or row['limitation_code'] is not None or row['reason_provenance']:
+                raise CoverageContractError('primary_handling_addressed')
+        elif status == 'limited':
+            if row['limitation_code'] != 'insufficient_evidence' or quote != LIMITATIONS['insufficient_evidence'] or quote not in draft or row['bindings'] or row['reason_provenance'] != [{k: native[oid][k] for k in ('origin_id', 'origin_quote')}]:
+                raise CoverageContractError('primary_handling_limitation')
+        elif status in ('missing', 'unknown'):
+            if quote != '' or row['bindings'] or row['limitation_code'] is not None or row['reason_provenance']:
+                raise CoverageContractError('primary_handling_unresolved')
+        else:
+            raise CoverageContractError('primary_handling_status')
+        if not isinstance(row['bindings'], list) or len(row['bindings']) > 8:
+            raise CoverageContractError('primary_handling_bindings')
+        seen_bindings = set()
+        for binding in row['bindings']:
+            _keys(binding, ('chunk_id', 'source_quote'))
+            cid, sq = binding['chunk_id'], binding['source_quote']
+            if not isinstance(cid, str) or cid not in sources or not isinstance(sq, str) or not sq.strip() or sq not in sources[cid] or (cid, sq) in seen_bindings:
+                raise CoverageContractError('primary_handling_binding')
+            seen_bindings.add((cid, sq))
+    return deepcopy(payload)
+
+
+def validate_stage_result_v2(stage, payload, inputs):
+    extra = {'independent_intents', 'origin_correspondence'}
+    if not isinstance(inputs, dict) or not extra <= set(inputs) or inputs['version'] != VERSION_V2 or inputs['input_sha256'] != _hash({k: v for k, v in inputs.items() if k != 'input_sha256'}):
+        raise CoverageContractError('assessment_input_drift')
+    independent, ledger = inputs['independent_intents'], inputs['obligations']
+    correspondence = None
+    if independent is not None and ledger is not None:
+        correspondence = compare_native_ledgers(ledger, independent, inputs['question'], inputs['context'])
+    elif independent is not None and audit.validate_intents({'intents': independent['intents']}, inputs['question'], inputs['context']) != independent:
+        raise CoverageContractError('intent_query_drift')
+    if correspondence != inputs['origin_correspondence'] or inputs['discrepancies'] != ([] if correspondence is None else correspondence['discrepancies']):
+        raise CoverageContractError('origin_correspondence_drift')
+    legacy_inputs = {k: deepcopy(v) for k, v in inputs.items() if k not in extra}
+    legacy_inputs['version'] = VERSION
+    legacy_inputs['input_sha256'] = _hash({k: v for k, v in legacy_inputs.items() if k != 'input_sha256'})
+    legacy_payload = deepcopy(payload)
+    if stage in ('coverage', 'assembled_review'):
+        for key in ('intent_handling', 'primary_handling'):
+            if key not in legacy_payload:
+                raise CoverageContractError('intent_handling_missing')
+            legacy_payload.pop(key)
+    result = validate_stage_result(stage, legacy_payload, legacy_inputs)
+    result.update(version=VERSION_V2, input_sha256=inputs['input_sha256'], independent_intents=deepcopy(independent), origin_correspondence=correspondence)
+    if stage in ('coverage', 'assembled_review'):
+        sources = proposition.inputs(inputs['draft'], inputs['actual_citations'], inputs['chunks'])
+        cited = {cid: sources[cid] for cid in inputs['actual_citations']}
+        if ledger is None or independent is None:
+            raise CoverageContractError('missing_native_ledgers')
+        result['intent_handling'] = validate_intent_handling(payload['intent_handling'], independent, inputs['draft'], cited)
+        result['primary_handling'] = _primary_handling(payload['primary_handling'], ledger, inputs['draft'], cited)
+        primary_coverage = {c['obligation_id']: c for c in result['coverage']['checks']}
+        for row in result['primary_handling']['checks']:
+            reviewed = primary_coverage[row['obligation_id']]
+            if row['status'] == 'addressed' and (reviewed['status'] != 'addressed' or reviewed['draft_quote'] != row['draft_quote'] or [{k: b[k] for k in ('chunk_id', 'source_quote')} for b in reviewed['bindings']] != row['bindings']):
+                raise CoverageContractError('primary_handling_coverage_conflict')
+        checks = result['intent_handling']['checks'] + result['primary_handling']['checks']
+        result['all_requests_answered'] = all(c['status'] == 'addressed' for c in checks) and result['coverage']['complete_advisory'] and result['raw_query_review']['status'] == 'complete'
+        result['all_requests_handled'] = all(c['status'] in ('addressed', 'limited') for c in checks) and result['raw_query_review']['status'] == 'complete' and inputs['structural_status'] == 'pass'
+    result['result_sha256'] = _hash({k: v for k, v in result.items() if k != 'result_sha256'})
     return deepcopy(result)
 
 
