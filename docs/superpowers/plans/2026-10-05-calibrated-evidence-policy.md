@@ -1,5 +1,7 @@
 # Calibrated Evidence Policy Implementation Plan
 
+> Final execution notice, 2026-10-05: component implementation/review completed through Task7A; final regression 2085 passed. The campaign stopped at integration preflight with zero provider calls. Task6B/7B live-model trial was not run; efficacy and independent acceptance are not established. The original checklist/status below is the historical approved plan. See `../../06-campaigns/calibrated-evidence-policy-pilot-2026-10-05.md` and `2026-10-05-calibrated-evidence-integration-v2.md` for the recorded stop and next design.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Thử nghiệm offline/shadow xem raw-query omission audit, evidence-role bindings và selective partial policy có tăng câu trả lời hữu ích mà không duyệt sai.
