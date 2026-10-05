@@ -38,6 +38,20 @@ def _locator(value: object, code: str) -> dict[str, object]:
     return {key: value.get(key) for key in ('article', 'clause', 'point', 'appendix', 'table')}
 
 
+def _native_locator(value: object) -> dict[str, object]:
+    """Validate native hierarchy metadata, then project only relation role fields.
+
+    Chapter and section remain in the untouched native source and its digest;
+    accepting them here does not expand the curated relation locator schema.
+    """
+    if (not isinstance(value, dict)
+            or not set(value) <= _LOCATOR_FIELDS | {'chapter', 'section'}
+            or any(item is not None and not isinstance(item, str) for item in value.values())):
+        _fail('source_identity_or_body')
+    return _locator({key: item for key, item in value.items() if key in _LOCATOR_FIELDS},
+                    'source_identity_or_body')
+
+
 def _source_record(source: object) -> dict[str, object] | None:
     if not isinstance(source, dict):
         return None
@@ -47,7 +61,7 @@ def _source_record(source: object) -> dict[str, object] | None:
     symbol = source.get('official_symbol')
     headings = source.get('heading_chain')
     try:
-        locator = _locator(source.get('article_path'), 'source_identity_or_body')
+        locator = _native_locator(source.get('article_path'))
     except CoverageContractError:
         return None
     if (not all(isinstance(value, str) and value.strip()
