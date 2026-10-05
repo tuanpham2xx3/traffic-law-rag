@@ -20,10 +20,10 @@ Date: 2026-10-05
 
 ## Explicit blockers
 
-1. The 24-case candidate set is now frozen for review. It still requires independent human/expert adjudication before any formal claim.
-2. The archived v1 campaign can be copied immutably, but v2 validation rejects it because its `original_sources` payload uses a legacy text/schema representation that does not byte-match the current corpus. It remains an archive/reference, not a valid v2 revision.
-3. Independent human/expert adjudication and a true held-out run are still required for any formal claim.
+1. Independent human/expert adjudication is still required for formal claims, but user has approved AI-only exploratory evaluation; it is not a blocker for that explicitly limited experiment.
+2. Source schema/binding defects are repaired. The new `ai-only-native-v2` child loads both archived splits (24/48), preserving frozen artifact bytes and campaign ledger identity. The earlier `v1-import` remains unchanged.
+3. Real provider campaign remains unexecuted: trusted dispatch accounting/canary and historical untracked attempt provenance are unresolved. Same-model AI review is not independent gold.
 
 ## Next gate
 
-See `e2e-audit-2026-10-05.md` for the current authoritative audit. Candidate review/freeze is complete; real campaign packaging, trusted budget dispatch and independent alignment are not. The candidate file is not a protocol-valid v2 revision and cannot be passed directly to `load_revision`. Keep dispatch closed and do not claim live benchmark completion.
+See `ai-only-execution-progress.md` for the latest implementation progress and `e2e-audit-2026-10-05.md` for the earlier audit. Archived balanced cases now load in a new AI-only child; the separate new Q/A candidate file still is not a balanced evidence-policy campaign. Finish trusted bounded dispatch before claiming provider benchmark completion.

@@ -27,6 +27,7 @@ DEPENDENCIES = {s: (() if s in INITIAL else INITIAL if s in ('support','coverage
 CODE_ROOT = Path(__file__).resolve().parents[2]
 CODE_FILES = ('tools/__init__.py', 'traffic_rag/__init__.py', 'traffic_rag/runtime/__init__.py',
  'tools/eval/calibrated_evidence_trial_v2.py', 'tools/eval/calibrated_evidence_protocol.py',
+ 'tools/eval/calibrated_source_projection_v2.py',
  'tools/eval/calibrated_assessments.py', 'tools/eval/paired_evidence_assessments.py',
  'traffic_rag/runtime/claim_group_policy.py', 'traffic_rag/runtime/evidence_augmentation.py',
  'traffic_rag/runtime/evidence_role_pack.py', 'traffic_rag/runtime/query_intent_audit.py',
@@ -231,18 +232,29 @@ def load_revision(root: Path, revision_id: str, split: str) -> dict:
     if len(cases)!=(24 if split=='calibration' else 48) or len({c['id'] for c in cases})!=len(cases) or any(c['split']!=split for c in cases) or _hash(sorted(cases,key=lambda c:c['id']))!=frozen['hashes'][hash_key]: _fail('cases')
     sidecars=_parse(raw['sidecars/'+split+'.json'])
     _keys(sidecars,[c['id'] for c in cases])
-    corpus={}
+    # The returned corpus map is the authenticated required subset, not the
+    # whole inventory. Unselected raw rows still undergo identity/hash checks.
+    corpus={};seen=set();needed={s['chunk_id'] for c in cases for s in c['original_sources']}
+    for sidecar in sidecars.values():
+        additions=sidecar.get('addition_ids') if isinstance(sidecar,dict) else None
+        if not isinstance(additions,list) or any(not isinstance(cid,str) or not cid.strip() for cid in additions): _fail('source_projection')
+        needed.update(additions)
+    from tools.eval.calibrated_source_projection_v2 import project_native_source
     for line in raw['source/corpus.jsonl'].decode('utf-8').splitlines():
         if not line.strip(): continue
-        native=_parse(line);cid=native['chunk_id']
-        if cid in corpus: _fail('corpus_identity')
-        if 'source_pages' not in native:
-            start,end=native.get('page_start'),native.get('page_end')
-            if type(start) is not int or type(end) is not int or not 1<=start<=end or end-start>10000: _fail('source_locator')
-            native={k:v for k,v in native.items() if k not in ('page_start','page_end')}
-            native.update(source_pages=list(range(start,end+1)),source_pdf=None,sha256=hashlib.sha256(native['text'].encode()).hexdigest())
-        if native.get('sha256')!=hashlib.sha256(native['text'].encode()).hexdigest(): _fail('source_hash')
+        source=_parse(line)
+        if not isinstance(source,dict) or not isinstance(source.get('chunk_id'),str) or not source['chunk_id'].strip(): _fail('corpus_identity')
+        cid=source['chunk_id']
+        if cid in seen: _fail('corpus_identity')
+        seen.add(cid)
+        if not isinstance(source.get('text'),str): _fail('source_hash')
+        digest=hashlib.sha256(source['text'].encode('utf-8')).hexdigest()
+        if 'sha256' in source and source['sha256']!=digest: _fail('source_hash')
+        if cid not in needed: continue
+        try: native=project_native_source(source)
+        except ValueError: _fail('source_projection')
         corpus[cid]=native
+    if needed-set(corpus): _fail('source_missing')
     augmentations={c['id']:validate_augmentation_sidecar(sidecars[c['id']],case_id=c['id'],original_sources=c['original_sources'],corpus_by_id=corpus,corpus_sha256=identity['corpus_sha256']) for c in cases}
     return dict(identity=identity,manifest=manifest,cases=cases,raw_sidecars=sidecars,augmentations=augmentations,corpus_by_id=corpus,corpus_sha256=identity['corpus_sha256'],split=split)
 

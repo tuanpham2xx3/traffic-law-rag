@@ -59,3 +59,17 @@ false. Frozen corpus/case/protocol bytes remain unchanged. Bound source subsets:
 16 calibration chunk IDs, 29 evaluation chunk IDs (controls share source chunks).
 
 No provider evaluation attempts were dispatched in this implementation turn.
+
+Task 3 scoped review: clean. Stable full working-tree regression: **2320 passed,
+6 subtests passed in 364.78s**. Original-source comparisons and child artifact
+byte/hash audit all passed. Unrelated pre-existing trial/fixture changes remain
+unstaged; this is not a clean production release snapshot.
+
+Pure initial-stage preflight: all 216 obligations/independent-intent/partition
+inputs constructed across 72 cases without provider calls or reservations.
+Prompt character lengths: min=1181, median=1618.5, max=2355. These are not token
+measurements and do not certify paired/final-stage worst-case budgets.
+
+Next bounded step: a single ledger-backed bootstrap canary, with worker pin
+comparison and immutable terminal outcome. It must never authorize general
+dispatch from one successful or inconsistently-accounted response.
