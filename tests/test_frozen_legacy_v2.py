@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import subprocess
 import unittest
 
 from tools.eval.frozen_legacy_v2 import evaluate_legacy_reference
@@ -86,7 +87,18 @@ class FrozenLegacyTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(body).hexdigest(), entry['vendored_sha256'])
             original = body.replace(b'from .', b'from traffic_rag.runtime.')
             self.assertEqual(hashlib.sha256(original).hexdigest(), entry['source_sha256'])
-        self.assertNotIn('traffic_rag.runtime', sys.modules)
+        # Other suite modules may already have imported the production runtime.
+        # Measure this package's import closure in a fresh isolated interpreter.
+        repo = Path(__file__).resolve().parents[1]
+        probe = subprocess.run(
+            [sys.executable, '-I', '-c',
+             "import sys; sys.path.insert(0, sys.argv[1]); "
+             "import tools.eval.frozen_legacy_v2; "
+             "assert not any(n == 'traffic_rag.runtime' or "
+             "n.startswith('traffic_rag.runtime.') for n in sys.modules)",
+             str(repo)], cwd=repo, capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(probe.returncode, 0, probe.stderr)
 
 
 if __name__ == '__main__':
