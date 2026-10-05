@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import importlib.util
+import json
 
 import pytest
 
@@ -25,7 +26,7 @@ def case_and_label(index=0, split="calibration", status="supported"):
         "raw_question": f"Neutral question {split} {index}?",
         "context": [{"id": "t1", "role": "user", "text": "Neutral prior user context."}],
         "draft": draft, "actual_citations": ["s1"],
-        "original_sources": [{"chunk_id": "s1", "doc_id": "doc1", "official_symbol": "NEUTRAL-1",
+        "original_sources": [{"chunk_id": "s1", "doc_id": f"{split}-doc-{index}", "official_symbol": "NEUTRAL-1",
                               "text": text, "heading_chain": ["Neutral heading"],
                               "article_path": {"article": None}, "source_pages": [1],
                               "source_pdf": None, "sha256": digest(text)}],
@@ -114,6 +115,46 @@ def test_dynamic_article_path_cannot_hide_gold_metadata(protocol):
     case, _ = case_and_label()
     case["original_sources"][0]["article_path"]["gold_answer"] = "secret"
     with pytest.raises(ValueError, match="label or gold"):
+        protocol.validate_case(case)
+
+
+def test_individually_valid_source_metadata_cannot_exceed_serialized_case_budget(protocol):
+    case, _ = case_and_label()
+    source = case["original_sources"][0]
+    case["original_sources"] = [
+        dict(source, chunk_id=f"s{i}", heading_chain=["h" * 1000] * 32,
+             article_path={f"path{j}": "p" * 1000 for j in range(32)})
+        for i in range(1, 21)
+    ]
+    assert len(json.dumps(case, ensure_ascii=False, separators=(",", ":"))) > 1280000
+    with pytest.raises(ValueError, match="total character bound"):
+        protocol.validate_case(case)
+
+
+def test_canonical_serialized_case_accepts_exact_budget_and_rejects_one_more(protocol):
+    case, _ = case_and_label()
+    source = case["original_sources"][0]
+    case["original_sources"] = [dict(source, chunk_id=f"s{i}", heading_chain=[])
+                                for i in range(1, 21)]
+    # Independent JSON encoding measures transmitted overhead, including escapes
+    # and non-ASCII. No production size/hash helper constructs the expectation.
+    case["raw_question"] = 'Neutral "question" about café?'
+    for item in case["original_sources"]:
+        for _ in range(32):
+            item["heading_chain"].append("é")
+            remaining = 100000 - len(json.dumps(case, ensure_ascii=False, separators=(",", ":")))
+            item["heading_chain"][-1] += "é" * min(remaining, 999)
+            if len(json.dumps(case, ensure_ascii=False, separators=(",", ":"))) == 100000:
+                break
+        else:
+            continue
+        break
+    assert len(json.dumps(case, ensure_ascii=False, separators=(",", ":"))) == 100000
+    assert protocol.validate_case(case)["original_sources"] == case["original_sources"]
+    # Add to a field with ample headroom, isolating the aggregate cap.
+    case["raw_question"] += "!"
+    assert len(json.dumps(case, ensure_ascii=False, separators=(",", ":"))) == 100001
+    with pytest.raises(ValueError, match="total character bound"):
         protocol.validate_case(case)
 
 
@@ -244,3 +285,14 @@ def test_cross_split_groups_remain_scoreable_but_never_independent(protocol, fie
     assert result["actual_counts"]["heldout"] == 48
     assert result["eligible_for_independent_pilot"] is False
     assert result["overlap"][f"cross_split_{field}_pairs"] == [["calibration-0", "heldout-0"]]
+
+
+def test_cross_split_document_overlap_blocks_independence_even_with_different_source_bodies(protocol):
+    calibration, heldout, labels = campaign()
+    heldout[0]["original_sources"][0]["doc_id"] = "calibration-doc-0"
+    result = protocol.freeze_protocol(calibration, heldout, labels, PIN)
+    assert result["actual_counts"] == {"calibration": 24, "heldout": 48, "labels": 72}
+    assert result["overlap"]["cross_split_source_pairs"] == []
+    assert result["eligible_for_independent_pilot"] is False
+    assert result["overlap"]["cross_split_document_pairs"] == [["calibration-0", "heldout-0"]]
+    assert result["overlap"]["cross_split_document_ids"] == ["calibration-doc-0"]

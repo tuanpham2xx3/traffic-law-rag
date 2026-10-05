@@ -5,6 +5,8 @@ actual_citations/original_sources. Context is [{id, role, text}], with role
 user or assistant_reference. Sources preserve native corpus keys chunk_id,
 doc_id, official_symbol, text, heading_chain, article_path, source_pages,
 source_pdf, plus UTF-8 text sha256. No source/context labels are allowed.
+The aggregate bound is canonical compact JSON length, including all metadata,
+keys, punctuation and escaped characters, with ensure_ascii=False.
 
 Labels contain id/assertions/requested_intents/allowed_limited_outcome/
 provenance. Assertions use exact draft start/end/text/status/source_spans;
@@ -112,8 +114,8 @@ def validate_case(case: JsonObject) -> JsonObject:
     for key in ("id", "family", "template_group"):
         _identifier(case[key], f"case.{key}")
     _enum(case["split"], ("calibration", "heldout"), "case.split")
-    question = _text(case["raw_question"], "case.raw_question", 8000)
-    draft = _text(case["draft"], "case.draft", 16000)
+    _text(case["raw_question"], "case.raw_question", 8000)
+    _text(case["draft"], "case.draft", 16000)
     context = _list(case["context"], "case.context", 12)
     turn_ids, context_characters = [], 0
     for turn in context:
@@ -125,7 +127,7 @@ def validate_case(case: JsonObject) -> JsonObject:
     if "raw_question" in turn_ids or context_characters > 24000:
         raise ValueError("context: reserved turn id or total character bound")
     sources = _list(case["original_sources"], "case.original_sources", 20)
-    source_ids, source_characters = [], 0
+    source_ids = []
     for source in sources:
         _object(source, {"chunk_id", "doc_id", "official_symbol", "text", "heading_chain",
                          "article_path", "source_pages", "source_pdf", "sha256"}, "source")
@@ -133,7 +135,6 @@ def validate_case(case: JsonObject) -> JsonObject:
         _identifier(source["doc_id"], "source.doc_id")
         _text(source["official_symbol"], "source.official_symbol", 1000)
         text = _text(source["text"], "source.text", 20000)
-        source_characters += len(text)
         _verify_sha(source["sha256"], text, "source.sha256")
         for heading in _list(source["heading_chain"], "source.heading_chain", 32):
             _text(heading, "source.heading", 1000)
@@ -161,7 +162,7 @@ def validate_case(case: JsonObject) -> JsonObject:
         if citation not in source_ids:
             raise ValueError("citation: unknown chunk id")
     _unique(citations, "citations")
-    if len(question) + len(draft) + context_characters + source_characters > 100000:
+    if len(_canonical_json(case)) > LIMITS["max_characters"]:
         raise ValueError("case: total character bound exceeded")
     return deepcopy(case)
 
@@ -237,8 +238,12 @@ def validate_label(label: JsonObject, case: JsonObject) -> JsonObject:
     return result
 
 
+def _canonical_json(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
 def _canonical_sha(value: Any) -> str:
-    return _sha(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False))
+    return _sha(_canonical_json(value))
 
 
 def freeze_protocol(calibration: list[JsonObject], heldout: list[JsonObject],
@@ -247,6 +252,8 @@ def freeze_protocol(calibration: list[JsonObject], heldout: list[JsonObject],
 
 Complete labels must meet 8/16 per-stratum quotas. Overlap and silver rows
 remain scoreable and explicitly ineligible for the independent pilot.
+Cross-split document identity overlap blocks eligibility even when source
+body text differs; both affected case pairs and shared doc IDs are reported.
 No heldout payloads or labels are returned in the protocol manifest.
 """
     if not isinstance(calibration, list) or not isinstance(heldout, list) or len(calibration) != 24 or len(heldout) != 48:
@@ -284,19 +291,25 @@ No heldout payloads or labels are returned in the protocol manifest.
     if not missing and strata != quotas:
         raise ValueError("freeze requires three balanced strata (8 calibration / 16 heldout each)")
     overlap = {"development_case_ids": sorted(development_overlap)}
-    for field in ("family", "template_group", "question", "draft", "source"):
+    document_ids = set()
+    for field in ("family", "template_group", "question", "draft", "source", "document"):
         pairs = []
         for left in calibration:
             for right in heldout:
-                if field == "source":
-                    matched = bool({s["sha256"] for s in left["original_sources"]} &
-                                   {s["sha256"] for s in right["original_sources"]})
+                if field in ("source", "document"):
+                    source_key = "sha256" if field == "source" else "doc_id"
+                    shared = ({s[source_key] for s in left["original_sources"]} &
+                              {s[source_key] for s in right["original_sources"]})
+                    matched = bool(shared)
+                    if field == "document":
+                        document_ids.update(shared)
                 else:
                     key = "raw_question" if field == "question" else field
                     matched = left[key] == right[key]
                 if matched:
                     pairs.append([left["id"], right["id"]])
         overlap[f"cross_split_{field}_pairs"] = sorted(pairs)
+    overlap["cross_split_document_ids"] = sorted(document_ids)
     result = {
         "protocol_version": "calibrated-evidence-policy-v1",
         "corpus_component": "candidate5613", "corpus_sha256": corpus_sha256,
