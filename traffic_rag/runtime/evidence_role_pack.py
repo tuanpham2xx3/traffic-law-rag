@@ -69,10 +69,21 @@ def _source_record(source: object) -> dict[str, object] | None:
         'body_sha256': hashlib.sha256(body.encode('utf-8')).hexdigest(),
         'heading_sha256': _sha(headings),
         'source_sha256': _sha(source),
+        'native_source': deepcopy(source),
         'structural_provenance_verified': True,
         'semantic_entailment_verified': False,
         'current_validity_verified': False,
     }
+
+
+def _verified_source(value: object) -> dict[str, object] | None:
+    if not isinstance(value, dict) or 'source_quote' not in value:
+        return _source_record(value)
+    recomputed = _source_record(value.get('native_source'))
+    if recomputed is None or any(value.get(key) != expected
+                                 for key, expected in recomputed.items()):
+        return None
+    return recomputed
 
 
 def _unknown(relation: dict[str, object], reason: str,
@@ -136,10 +147,8 @@ def validate_relation(relation: dict[str, object],
         return _unknown(normalized, 'unresolved_governing_source')
     if target_value is None:
         return _unknown(normalized, 'unresolved_target', unresolved_target=target_id)
-    governing = (governing_value if isinstance(governing_value, dict)
-                 and 'source_quote' in governing_value else _source_record(governing_value))
-    target_source = (target_value if isinstance(target_value, dict)
-                     and 'source_quote' in target_value else _source_record(target_value))
+    governing = _verified_source(governing_value)
+    target_source = _verified_source(target_value)
     if (governing is None or governing.get('source_id') != governing_id
             or target_source is None or target_source.get('source_id') != target_id):
         return _unknown(normalized, 'source_identity_mismatch')
@@ -203,6 +212,22 @@ def build_role_pack(original: list[dict[str, object]],
         record['role'] = 'original'
         records.append(record)
 
+    # Only the original frontier confers reachability: accepted additions never
+    # become a new frontier, even when every edge declares hop=1.
+    original_frontier = frozenset(seen)
+    reachable: set[str] = set()
+    for relation in relations:
+        # Validate schema independently of whether its endpoints are admitted.
+        validate_relation(relation, {})
+        if relation['direction'] != 'governing_to_target' or relation['hop'] > 1:
+            continue
+        governing_id = relation['governing_source']
+        target_id = relation['target']['source_id']
+        if governing_id in original_frontier:
+            reachable.add(target_id)
+        if target_id in original_frontier:
+            reachable.add(governing_id)
+
     accepted: list[str] = []
     rejected: list[dict[str, str]] = []
     for index, source in enumerate(additions):
@@ -219,6 +244,9 @@ def build_role_pack(original: list[dict[str, object]],
         record = _source_record(source)
         if record is None:
             rejected.append({'source_id': source_id, 'reason': 'source_identity_or_body'})
+            continue
+        if source_id not in reachable:
+            rejected.append({'source_id': source_id, 'reason': 'addition_not_one_hop'})
             continue
         if body_chars + len(record['source_quote']) > 100_000:
             rejected.append({'source_id': source_id, 'reason': 'source_character_budget'})

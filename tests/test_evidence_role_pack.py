@@ -90,7 +90,12 @@ def test_20_original_chunks_are_not_evicted():
 
 def test_more_than_four_additions_or_one_hop_rejected():
     additions = [source(f'added-{i}', article=f'Điều {i}') for i in range(5)]
-    result = pack(additions=additions, relations=[])
+    edges = []
+    for i in range(5):
+        edge = relation(target_source=f'added-{i}', target_article=f'Điều {i}')
+        edge['relation_id'] = f'rel-{i}'
+        edges.append(edge)
+    result = pack(additions=additions, relations=edges)
     assert len(result['accepted_additions']) == 4
     assert result['rejected_additions'] == [{'source_id': 'added-4', 'reason': 'addition_budget'}]
 
@@ -98,6 +103,52 @@ def test_more_than_four_additions_or_one_hop_rejected():
     result = pack(additions=[source('far', article='Điều 2')], relations=[far])
     assert result['relations'][0]['structural_status'] == 'unknown'
     assert result['relations'][0]['reason'] == 'relation_hop_budget'
+    assert result['accepted_additions'] == []
+
+
+def test_addition_chain_and_unrelated_sources_are_not_one_hop_from_originals():
+    first = relation(target_source='added-a', target_article='Điều 2')
+    second = relation(target_source='added-b', target_article='Điều 2')
+    second.update(relation_id='rel-2', governing_source='added-a',
+                  governing_locator={'article': 'Điều 2'})
+    second['operative']['source_id'] = 'added-a'
+    result = pack(additions=[source(name, article='Điều 2')
+                             for name in ('added-a', 'added-b', 'unrelated')],
+                  relations=[first, second])
+    assert result['accepted_additions'] == ['added-a']
+    assert [item['source_id'] for item in result['rejected_additions']] == ['added-b', 'unrelated']
+    assert result['structural_status'] == 'unknown'
+    assert result['missing_context']
+
+
+@pytest.mark.parametrize('mutation', ['missing_identity', 'body_hash', 'heading_hash',
+                                     'source_hash', 'quote', 'locator', 'native_body',
+                                     'native_headings', 'native_identity', 'span'])
+def test_validate_relation_rechecks_public_source_envelopes(mutation):
+    records = pack()['sources']
+    mapping = {record['source_id']: deepcopy(record) for record in records}
+    governing = mapping['governing']
+    if mutation == 'missing_identity':
+        for key in ('doc_id', 'official_symbol', 'native_source'):
+            governing.pop(key, None)
+    elif mutation.endswith('_hash'):
+        governing[{'body_hash': 'body_sha256', 'heading_hash': 'heading_sha256',
+                   'source_hash': 'source_sha256'}[mutation]] = '0' * 64
+    elif mutation == 'quote':
+        governing['source_quote'] += ' altered'
+    elif mutation == 'native_body':
+        governing['native_source'].pop('text')
+    elif mutation == 'native_headings':
+        governing['native_source']['heading_chain'] = []
+    elif mutation == 'native_identity':
+        governing['native_source'].pop('doc_id')
+    elif mutation == 'span':
+        governing['source_end'] += 1
+    else:
+        governing['source_locator']['article'] = 'Điều 99'
+    checked = validate_relation(relation(), mapping)
+    assert checked['structural_status'] == 'unknown'
+    assert not checked['identity_verified']
 
 
 def test_title_or_symbol_alone_cannot_create_scope():
