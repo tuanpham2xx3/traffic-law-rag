@@ -350,3 +350,15 @@ def test_pending_prepare_and_snapshot_do_not_seal_terminal_record(campaign_v2):
     for stage in m.STAGES:
         job=m.prepare_stage(campaign_v2,'r1',stage,'calibration')['jobs'][0];m.ingest_stage(campaign_v2,'r1',stage,[worker(job)])
     assert m.read_case_record(campaign_v2,'r1','calibration-0')['arms']['A3']['status']=='ok'
+
+
+@pytest.mark.parametrize('initializer',['tools/__init__.py','traffic_rag/__init__.py','traffic_rag/runtime/__init__.py'])
+@pytest.mark.parametrize('mutation',['missing','wrong_sha'])
+def test_executable_package_initializers_are_required_pins(campaign_v2,initializer,mutation):
+    m=module()
+    assert initializer in m.required_code_files(), 'executed package initializer is outside authenticated code closure'
+    p=campaign_v2/'revisions/r1/manifest.json';manifest=json.loads(p.read_text())
+    if mutation=='missing':manifest['code_sha256'].pop(initializer)
+    else:manifest['code_sha256'][initializer]='0'*64
+    manifest['manifest_sha256']=m._manifest_hash(manifest);p.write_text(json.dumps(manifest))
+    with pytest.raises(CoverageContractError):m.load_revision(campaign_v2,'r1','calibration')

@@ -25,7 +25,8 @@ STAGES = ('obligations', 'independent_intents', 'partition', 'support', 'coverag
 INITIAL = STAGES[:3]
 DEPENDENCIES = {s: (() if s in INITIAL else INITIAL if s in ('support','coverage') else STAGES[:5]) for s in STAGES}
 CODE_ROOT = Path(__file__).resolve().parents[2]
-CODE_FILES = ('tools/eval/calibrated_evidence_trial_v2.py', 'tools/eval/calibrated_evidence_protocol.py',
+CODE_FILES = ('tools/__init__.py', 'traffic_rag/__init__.py', 'traffic_rag/runtime/__init__.py',
+ 'tools/eval/calibrated_evidence_trial_v2.py', 'tools/eval/calibrated_evidence_protocol.py',
  'tools/eval/calibrated_assessments.py', 'tools/eval/paired_evidence_assessments.py',
  'traffic_rag/runtime/claim_group_policy.py', 'traffic_rag/runtime/evidence_augmentation.py',
  'traffic_rag/runtime/evidence_role_pack.py', 'traffic_rag/runtime/query_intent_audit.py',
