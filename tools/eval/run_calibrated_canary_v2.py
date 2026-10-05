@@ -67,16 +67,29 @@ def _usage_projection(raw,elapsed,attempt_id):
             raise BudgetError('budget_usage_unavailable')
         validity='observed_valid'
     except BudgetError as error:
-        validity=str(error)
+        # Some providers expose an authoritative total that includes hidden
+        # reasoning/cache tokens while exposing only input/output subtotals.
+        # Preserve those raw fields, but use a conservative total-only codec
+        # rather than inventing the missing components or rejecting the DTO.
+        if (str(error) == 'budget_total_inconsistent' and isinstance(raw,dict)
+            and 'input_tokens' in raw and 'output_tokens' in raw
+            and ('thought_tokens' in raw or 'cached_tokens' in raw)
+            and type(raw.get('total_tokens')) is int and raw['total_tokens'] >= 0
+            and type(elapsed) in (int,float) and elapsed >= 0
+            and isinstance(attempt_id,str) and attempt_id):
+            validity='observed_total_only'
+        else:
+            validity=str(error)
     # Invalid or arbitrary metadata is never echoed. Recognized numeric fields
     # remain intact, including contradictory values, for observational review.
     observed={k:v for k,v in raw.items() if k in USAGE_KEYS and type(v) is int and v>=0} if isinstance(raw,dict) else None
     codec=None
-    if validity=='observed_valid':
+    if validity in ('observed_valid','observed_total_only'):
         codec={'total_tokens':raw['total_tokens']}
-        for dst,src in (('prompt_tokens','input_tokens'),('completion_tokens','output_tokens')):
-            value=raw.get(dst,raw.get(src))
-            if value is not None: codec[dst]=value
+        if validity == 'observed_valid':
+            for dst,src in (('prompt_tokens','input_tokens'),('completion_tokens','output_tokens')):
+                value=raw.get(dst,raw.get(src))
+                if value is not None: codec[dst]=value
     return observed,codec,validity
 
 
@@ -163,7 +176,7 @@ def run_one_canary(root, revision, case_id, *, worker_sha256, actual_worker_sha2
         if len(parsed['results'])!=1 or len(observations)!=1: _fail('batch')
         observed,elapsed,validity=observations[0]
         result=parsed['results'][0]
-        if validity!='observed_valid':
+        if validity not in ('observed_valid','observed_total_only'):
             result.update(status='failed',payload=None,error='canary_usage_invalid')
         failure=result['error']
     except Exception as error:

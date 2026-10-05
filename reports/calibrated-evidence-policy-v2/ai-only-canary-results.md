@@ -45,3 +45,14 @@ Malformed outer worker envelopes may contain recognizable usage which is not
 retained when envelope authentication fails. Report it unavailable rather than
 attributing unauthenticated counts. This diagnostic limitation is deferred; it
 does not authorize calls or hide the failed attempt.
+
+## Third real attempt (DTO and accounting fix)
+
+- Revision: `ai-only-native-v2`; case: `c03`.
+- Attempt ID: `41e7e009ad50f1d6fc3a7d320473bb3787821f2635ea71db2fcbb70c31b04d65`.
+- Result: `ok`; the worker object response was canonicalized in an adapter copy.
+- Raw usage retained: input 268, output 201, total 837, elapsed 3230 ms.
+- The provider total includes tokens not exposed as input/output subtotals. The
+  codec records `observed_total_only`; it does not invent missing components.
+- The result remains shadow-only and cannot authorize dispatch. Canary tests:
+  **32 passed** after this accounting rule.

@@ -215,6 +215,15 @@ def test_zero_usage_projection_is_unavailable_not_free_usage(campaign_v2):
     assert result['usage_validity']=='budget_usage_unavailable'
 
 
+def test_provider_total_with_hidden_reasoning_is_total_only_not_rejected(campaign_v2):
+    scope(campaign_v2)
+    usage=dict(input_tokens=260,output_tokens=221,thought_tokens=0,cached_tokens=0,total_tokens=1465)
+    result=call(campaign_v2,callback(campaign_v2,usage=usage))
+    assert result['status']=='ok'
+    assert result['usage']==usage
+    assert result['usage_validity']=='observed_total_only'
+
+
 @pytest.mark.parametrize('allow,status', [(False,'failed'),(True,'ok')])
 def test_exact_object_success_response_requires_separate_opt_in(campaign_v2,allow,status):
     scope(campaign_v2)

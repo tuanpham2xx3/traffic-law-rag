@@ -81,3 +81,10 @@ The next provider benchmark is not claimed here: it requires a new bounded
 ledger-backed canary using the corrected worker DTO, then the 24/48 campaign.
 No new provider call was made after the two recorded failures in this bounded
 repair task.
+
+Follow-up bounded canary after the DTO/accounting fix used a fresh case (`c03`)
+and succeeded. The worker returned an object response and a provider total
+that exceeded exposed input/output subtotals; raw usage was preserved and the
+codec safely downgraded to `observed_total_only` rather than fabricating hidden
+tokens. Canary tests are **32 passed**. This smoke remains shadow-only; the
+24/48 legal-quality campaign has not been run yet.
