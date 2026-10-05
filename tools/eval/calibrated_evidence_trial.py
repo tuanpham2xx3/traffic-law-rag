@@ -109,7 +109,8 @@ class AttemptLedger:
             raise
         return _envelope(job_id=job_id, input_sha256=input_hash, phase=phase, new_reservation=created)
 
-    def record(self, job_id: str, outcome: JsonObject, *, decision: JsonObject | None = None) -> None:
+    def record(self, job_id: str, outcome: JsonObject, *, decision: JsonObject | None = None) -> JsonObject:
+        """Atomically return the immutable winner, including its stored decision."""
         _keys(outcome, ('status', 'assessment', 'failure'))
         if outcome['status'] not in ('ok', 'failed'):
             raise CoverageContractError('trial_outcome')
@@ -125,14 +126,19 @@ class AttemptLedger:
             row = self.db.execute('SELECT outcome FROM attempts WHERE job_id=?', (job_id,)).fetchone()
             if row is None:
                 raise CoverageContractError('trial_unreserved')
-            if row[0] is None:
+            inserted = row[0] is None
+            if inserted:
                 self.db.execute('UPDATE attempts SET outcome=? WHERE job_id=? AND outcome IS NULL', (encoded, job_id))
                 if decision is not None:
                     self.db.execute('INSERT INTO final_decisions VALUES (?,?)', (job_id, _json(decision)))
+            winning_outcome = encoded if inserted else row[0]
+            winning_decision = self.db.execute('SELECT decision FROM final_decisions WHERE job_id=?', (job_id,)).fetchone()
             self.db.execute('COMMIT')
         except BaseException:
             self.db.execute('ROLLBACK')
             raise
+        return _envelope(job_id=job_id, inserted=inserted, outcome=json.loads(winning_outcome),
+                         decision=None if winning_decision is None else json.loads(winning_decision[0]))
 
     def lookup(self, job_id):
         row = self.db.execute('SELECT input_hash,phase,outcome FROM attempts WHERE job_id=?', (job_id,)).fetchone()
@@ -320,10 +326,10 @@ def ingest_stage(root: Path, stage: str, results: list[JsonObject], *, split: st
             if blocked or inputs['input_sha256'] != result['input_sha256']:
                 raise CoverageContractError('trial_result_drift')
             if row['outcome'] is not None:
+                recorded = ledger.record(result['job_id'], row['outcome'])
                 duplicates += 1
-                saved = ledger.db.execute('SELECT decision FROM final_decisions WHERE job_id=?', (result['job_id'],)).fetchone()
-                if saved is not None:
-                    final.append(dict(job_id=result['job_id'], decision=json.loads(saved[0])))
+                if recorded['decision'] is not None:
+                    final.append(dict(job_id=result['job_id'], decision=recorded['decision']))
                 continue
             actual_inputs, actual_proposal = ledger.job(result['job_id'])
             if actual_inputs != inputs or actual_proposal != proposal:
@@ -338,11 +344,13 @@ def ingest_stage(root: Path, stage: str, results: list[JsonObject], *, split: st
                     outcome = dict(status='ok', assessment=assessment, failure=None)
                     if stage == 'assembled_review':
                         decision = finalize_shadow(actual_proposal, {'assessment': assessment, 'inputs': actual_inputs})
-                        final.append(dict(job_id=result['job_id'], decision=decision))
                 except (CoverageContractError, ValueError, TypeError, KeyError):
                     outcome['failure'] = 'invalid_assessment'
-            ledger.record(result['job_id'], outcome, decision=decision)
-            accepted += 1
+            recorded = ledger.record(result['job_id'], outcome, decision=decision)
+            accepted += int(recorded['inserted'])
+            duplicates += int(not recorded['inserted'])
+            if recorded['decision'] is not None:
+                final.append(dict(job_id=result['job_id'], decision=recorded['decision']))
         return _envelope(mode=mode, accepted=accepted, duplicates=duplicates, final=final, ledger=ledger.summary())
     finally:
         ledger.close()

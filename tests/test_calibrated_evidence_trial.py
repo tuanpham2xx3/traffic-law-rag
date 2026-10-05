@@ -3,6 +3,7 @@ import importlib.util
 import hashlib
 import json
 from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier, Event, local
 
 import pytest
 from traffic_rag.runtime.semantic_coverage import CoverageContractError
@@ -255,3 +256,54 @@ def test_source_membership_matches_all_native_fields(campaign, field):
 
 def test_trial_coordinator_available():
     assert importlib.util.find_spec('tools.eval.calibrated_evidence_trial') is not None, 'durable bounded coordinator required'
+
+
+@pytest.mark.parametrize('winner_status', ['failed', 'ok'])
+def test_concurrent_final_ingest_reports_only_persisted_winner(campaign, monkeypatch, winner_status):
+    m = module()
+    for stage in m.STAGES[:-1]:
+        jobs = m.prepare_stage(campaign, stage, 'calibration')['jobs']
+        m.ingest_stage(campaign, stage, [worker(job) for job in jobs])
+    job = m.prepare_stage(campaign, 'assembled_review', 'calibration')['jobs'][0]
+    winner = worker(job)
+    if winner_status == 'failed':
+        winner.update(status='failed', payload=None, error='SECRET_TIMEOUT')
+    loser = worker(job)
+    loser['payload']['raw_query_review']['status'] = 'unknown'
+    barrier, committed, role = Barrier(2), Event(), local()
+    original = m.AttemptLedger.record
+
+    def racing_record(self, job_id, outcome, **kwargs):
+        barrier.wait(timeout=10)
+        if role.value == 'loser':
+            assert committed.wait(timeout=10)
+        try:
+            return original(self, job_id, outcome, **kwargs)
+        finally:
+            if role.value == 'winner':
+                committed.set()
+
+    monkeypatch.setattr(m.AttemptLedger, 'record', racing_record)
+
+    def ingest(which, response):
+        role.value = which
+        return m.ingest_stage(campaign, 'assembled_review', [response])
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(ingest, 'winner', winner)
+        second = pool.submit(ingest, 'loser', loser)
+        first, second = first.result(timeout=30), second.result(timeout=30)
+    assert first['accepted'] == 1 and first['duplicates'] == 0
+    assert second['accepted'] == 0 and second['duplicates'] == 1
+    assert second['final'] == first['final']
+    ledger = m.AttemptLedger(campaign/'attempts.sqlite3')
+    try:
+        assert ledger.lookup(job['job_id'])['outcome']['status'] == winner_status
+        saved = ledger.db.execute('SELECT decision FROM final_decisions WHERE job_id=?', (job['job_id'],)).fetchone()
+        if winner_status == 'failed':
+            assert first['final'] == [] and saved is None
+        else:
+            assert first['final'][0]['decision']['disposition'] == 'partial_advisory'
+            assert first['final'][0]['decision'] == json.loads(saved[0])
+    finally:
+        ledger.close()
