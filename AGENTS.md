@@ -22,3 +22,22 @@ a concrete deliverable; keep integration, conflict resolution, final testing,
 and user-facing conclusions in the main agent. If no callable sub-agent tool is
 available in the current session, state that constraint briefly and continue
 with the safest local parallelization available.
+
+## End-to-end execution rule
+
+When the user says `làm đi`, `tiếp tục`, `làm theo plan`, or equivalent, the
+agent must continue autonomously through the current approved plan and its
+next checkpoint. Do not ask for confirmation on choices already fixed by the
+plan. Record each checkpoint's command, artifact, metric, and gate result,
+then proceed to the next unfinished step.
+
+The agent may stop only for missing authority or secret, destructive or
+security-sensitive action, provider/quota budget exhaustion, a critical safety
+failure, or an actual plan contradiction requiring a new decision. A routine
+test failure is not a reason to stop: diagnose it, add a regression test, fix
+it, rerun the relevant suite, and continue.
+
+The agent must not claim `done` from a smoke test or partial result. It must
+finish at the plan's explicit PASS/STOP_NOT_MET condition, commit completed
+work, and provide one final Vietnamese report with completed steps, exact
+artifacts, metrics, remaining blockers, and the next locked action.
