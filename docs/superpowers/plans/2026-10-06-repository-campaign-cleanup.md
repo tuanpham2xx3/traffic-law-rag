@@ -78,15 +78,21 @@
 
 ### Task 4: Establish one fresh active campaign
 
+**Correction after ledger audit:** Do not create v6 automatically. The four
+existing ledgers contain 316 dispatch claims; fresh IDs do not reset the original
+shared budget. Use v5 as diagnostic evidence only until accounting and explicit
+budget authority are resolved. See `reports/cleanup-2026-10-06/README.md`.
+
 **Files:**
 - Use: `tools/eval/create_fresh_campaign_v2.py`
 - Create: `data/laws/eval/calibrated-evidence-policy-v6-fresh/` (generated, not committed as source code)
 - Create: `reports/cleanup-2026-10-06/active-campaign.json`
 
-- [ ] Create exactly one fresh campaign with new ID and empty ledger.
-- [ ] Validate all revisions, hashes, cap=500, planned=432, shadow-only flags.
-- [ ] Run offline preflight for all six stages; no provider calls.
-- [ ] Record active campaign path and archive all previous campaigns.
+- [x] Supersede fresh-campaign creation: retain v5 as diagnostic-only, dispatch disabled.
+- [x] Record active campaign path; copy and verify v2/v3/v4 without deleting originals.
+- [ ] Reconcile shared historical budget and audit batch usage enforcement before any new dispatch.
+
+The v6 path above is an obsolete design proposal, not an execution instruction.
 
 ### Task 5: Execute calibration, then heldout, with bounded batches
 
@@ -119,3 +125,14 @@
 - All raw provider outputs used for scoring are retained and hashed.
 - Full tests pass and release manifest is reproducible.
 - Final report explicitly states any incomplete stage or closed gate.
+
+## Execution status (2026-10-06)
+
+- Task 1: inventory manifest exists; dedicated deterministic generator/test remains unimplemented. Do not claim the original TDD checklist passed.
+- Task 2: copy-only archive completed, 69 files verified; two archive tests pass. Tests were added with implementation, not RED-first.
+- Task 3: dependency authentication tests pass (19); approved-worker pin and usage/output-cap enforcement remain open.
+- Task 4: superseded by the diagnostic-only boundary above; no new campaign or budget reset.
+- Task 5: blocked pending budget reconciliation and dispatch safety. No provider calls in this cleanup.
+- Task 6: acceptance report records closed gates; full regression result recorded on completion. No production release or acceptance tag is authorized by offline tests alone.
+
+This is partial plan completion with explicit remaining gates, not a completed live benchmark.
