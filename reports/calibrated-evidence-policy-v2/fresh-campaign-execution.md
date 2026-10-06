@@ -22,3 +22,15 @@ The batch wrapper must persist the downloaded worker result bytes before parsing
 and record a terminal transport outcome if parsing fails. A new campaign or
 explicitly approved retry budget is required; the consumed attempts must stay in
 the denominator. Production was not changed.
+
+## v5 rerun after wrapper repair
+
+Fresh campaign `calibrated-evidence-policy-v5-fresh` was created with a new
+ledger. The three initial stages completed for calibration and heldout:
+
+- 216 initial jobs reserved and completed.
+- 14 attempts were technical/validation failures and remain in the denominator.
+- Calibration support admitted 18 jobs, but authentication failed before provider
+  dispatch; those rows were terminalized as `external_failure`.
+- Remaining support/coverage/assembled stages are blocked by those prerequisite
+  failures. No quality metric is computed from this partial shadow run.
