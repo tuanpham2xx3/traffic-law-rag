@@ -8,6 +8,7 @@ for the selected calibration case. Claims and failures remain durable.
 """
 from copy import deepcopy
 import hashlib
+import math
 from pathlib import Path
 import re
 
@@ -59,10 +60,10 @@ def _job(loaded,case,ledger):
 def _usage_projection(raw,elapsed,attempt_id):
     """Preserve raw names; project only relevant counts for the existing codec."""
     try:
-        _usage(dict(usage=raw,elapsed_ms=elapsed,attempt_id=attempt_id))
         for left,right in (('prompt_tokens','input_tokens'),('completion_tokens','output_tokens')):
-            if left in raw and right in raw and raw[left]!=raw[right]:
+            if isinstance(raw,dict) and left in raw and right in raw and raw[left]!=raw[right]:
                 raise BudgetError('budget_usage_alias_conflict')
+        _usage(dict(usage=raw,elapsed_ms=elapsed,attempt_id=attempt_id))
         if raw['total_tokens']==0:
             raise BudgetError('budget_usage_unavailable')
         validity='observed_valid'
@@ -75,7 +76,8 @@ def _usage_projection(raw,elapsed,attempt_id):
             and 'input_tokens' in raw and 'output_tokens' in raw
             and ('thought_tokens' in raw or 'cached_tokens' in raw)
             and type(raw.get('total_tokens')) is int and raw['total_tokens'] >= 0
-            and type(elapsed) in (int,float) and elapsed >= 0
+            and raw['total_tokens'] > raw['input_tokens'] + raw['output_tokens']
+            and type(elapsed) in (int,float) and math.isfinite(elapsed) and elapsed >= 0
             and isinstance(attempt_id,str) and attempt_id):
             validity='observed_total_only'
         else:
@@ -166,7 +168,7 @@ def run_one_canary(root, revision, case_id, *, worker_sha256, actual_worker_sha2
         observations=[]
         for row in codec_batch['results']:
             metadata,codec_usage,usage_validity=_usage_projection(row['usage'],row['elapsed_ms'],row['id'])
-            if usage_validity=='observed_valid':
+            if usage_validity in ('observed_valid','observed_total_only'):
                 output=row['usage'].get('completion_tokens',row['usage'].get('output_tokens'))
                 if output is not None and output>expected['max_output_tokens']:
                     usage_validity='budget_output_cap'

@@ -224,6 +224,17 @@ def test_provider_total_with_hidden_reasoning_is_total_only_not_rejected(campaig
     assert result['usage_validity']=='observed_total_only'
 
 
+@pytest.mark.parametrize('usage', [
+    dict(input_tokens=10,output_tokens=3073,thought_tokens=0,total_tokens=4000),
+    dict(input_tokens=10,output_tokens=20,thought_tokens=0,total_tokens=1),
+    dict(input_tokens=10,prompt_tokens=11,output_tokens=20,thought_tokens=0,total_tokens=100),
+])
+def test_total_only_never_bypasses_output_cap_or_contradictory_counts(campaign_v2,usage):
+    scope(campaign_v2)
+    result=call(campaign_v2,callback(campaign_v2,usage=usage))
+    assert result['status']=='failed'
+
+
 @pytest.mark.parametrize('allow,status', [(False,'failed'),(True,'ok')])
 def test_exact_object_success_response_requires_separate_opt_in(campaign_v2,allow,status):
     scope(campaign_v2)

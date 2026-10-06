@@ -46,7 +46,7 @@ retained when envelope authentication fails. Report it unavailable rather than
 attributing unauthenticated counts. This diagnostic limitation is deferred; it
 does not authorize calls or hide the failed attempt.
 
-## Third real attempt (DTO and accounting fix)
+## Fourth recorded real attempt (DTO and accounting smoke)
 
 - Revision: `ai-only-native-v2`; case: `c03`.
 - Attempt ID: `41e7e009ad50f1d6fc3a7d320473bb3787821f2635ea71db2fcbb70c31b04d65`.
@@ -56,3 +56,21 @@ does not authorize calls or hide the failed attempt.
   codec records `observed_total_only`; it does not invent missing components.
 - The result remains shadow-only and cannot authorize dispatch. Canary tests:
   **32 passed** after this accounting rule.
+
+Correction: the earlier `c02` call is the third recorded attempt, ID
+`1cee9b7115f6023d3e7dbd4e731a9481b5ec511144dcf5b6cccfd09a7e1d85dd`.
+It failed `canary_usage_invalid`, raw input 260/output 221/total 1465,
+elapsed 5205.902 ms. It remains in the ledger and was not relabeled.
+
+Later audit found total-only fallback could bypass output caps, alias conflicts,
+and a total smaller than input+output. Three regression tests reproduced these
+failures before repair. Alias checking now precedes fallback, fallback requires
+a positive total above the known subtotal and finite elapsed, and output caps
+apply to both modes. Focused suite: **67 passed**. Scoped review: no remaining
+Important finding. Hidden-token explanation is unverified; this is observational
+partial accounting, not proof of provider semantics or campaign authority.
+
+Full 432-call campaign remains undispatched. Ledger-visible attempts are four,
+but earlier generation/review calls are untracked, so compliance with the shared
+500-attempt cap cannot be established. A reconciled historical count or explicit
+new accounting boundary is required; no cap reset/increase was performed.
