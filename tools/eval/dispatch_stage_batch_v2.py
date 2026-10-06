@@ -9,7 +9,7 @@ from tools.deploy.daytona_fs import _client
 SANDBOX='75d25fe0-ca13-4bcc-aa82-d00ab69ea1f7'
 WORKER='/home/daytona/traffic-rag/incoming/semantic_shadow_worker.py'
 
-def dispatch(root, revision, split, stage):
+def dispatch(root, revision, split, stage, artifact_dir=None):
     loaded=trial.load_revision(root,revision,split); ledger=trial._ledger(root,loaded); jobs=[]; s=None; rj=ro=None
     try:
         for case in loaded['cases']:
@@ -32,12 +32,32 @@ def dispatch(root, revision, split, stage):
         ledger.claim_dispatch([j['attempt_id'] for j in jobs])
         tag='calibrated-batch-'+secrets.token_hex(8); rj=f'/home/daytona/traffic-rag/incoming/{tag}-jobs.json'; ro=f'/home/daytona/traffic-rag/incoming/{tag}-results.json'; s.fs.upload_file(wire,rj)
         cmd=("bash -c 'set -e; set -a; source /home/daytona/traffic-rag/secrets/runtime-antigravity.env; set +a; export PYTHONDONTWRITEBYTECODE=1; export PYTHONPATH=/home/daytona/traffic-rag/app/current; exec /home/daytona/traffic-rag/venv/bin/python -B /home/daytona/traffic-rag/incoming/semantic_shadow_worker.py --jobs "+rj+" --output "+ro+"'")
-        result=s.process.exec(cmd,timeout=300); batch=transport.strict_json(s.fs.download_file(ro));
+        result=s.process.exec(cmd,timeout=300)
+        raw=s.fs.download_file(ro)
+        if artifact_dir is None: artifact_dir=root/'batch-artifacts'
+        artifact_dir=Path(artifact_dir); artifact_dir.mkdir(parents=True,exist_ok=True)
+        artifact=(artifact_dir/f'{split}-{stage}-{tag}-results.json').resolve()
+        artifact.write_bytes(raw)
+        batch=transport.strict_json(raw)
         adapted=_compatible_worker_copy(batch,allow_legacy_success_error_class=False,allow_legacy_object_response=True)
         for row in adapted['results']:
             _,usage,validity=_usage_projection(row['usage'],row['elapsed_ms'],row['id']); row['usage']=usage
         parsed=transport.parse_results(trial._json(adapted),manifest,authenticate_job=auth); trial.ingest_stage(root,revision,stage,parsed['results'],split=split)
         return {'status':'ingested','jobs':len(jobs),'rows':len(parsed['results']),'ok':sum(r['status']=='ok' for r in parsed['results']),'exit_code':getattr(result,'exit_code',0)}
+    except Exception:
+        # Once dispatch is claimed, every unresolved row must become terminal.
+        # The raw artifact above is retained when available; no retry occurs.
+        pending=[]
+        for job in jobs:
+            row=ledger.lookup(revision,job['job_id'])
+            if row and row['outcome'] is None:
+                pending.append(dict(version=trial.VERSION,revision_id=revision,
+                    attempt_id=row['attempt_id'],job_id=job['job_id'],stage=stage,
+                    input_sha256=row['input_sha256'],assessment_version=trial.VERSION_V2,
+                    status='failed',payload=None,error='external_failure'))
+        if pending:
+            trial.ingest_stage(root,revision,stage,pending,split=split)
+        raise
     finally:
         if s:
             for path in (rj,ro):
