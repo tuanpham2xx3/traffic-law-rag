@@ -1,6 +1,7 @@
 """Offline batch authentication with real coordinator dependency replay."""
 from copy import deepcopy
 import json
+import hashlib
 
 import pytest
 
@@ -100,7 +101,7 @@ def test_preclaim_authentication_failure_leaves_pending_reservation(campaign_v2,
     monkeypatch.setattr(dispatch,'_client',lambda:Client())
     def fail_auth(*_): raise transport.TransportError('transport_authentication')
     monkeypatch.setattr(dispatch,'authenticate_reserved_job',fail_auth)
-    with pytest.raises(transport.TransportError):dispatch.dispatch(campaign_v2,'r1','calibration','support')
+    with pytest.raises(transport.TransportError):dispatch.dispatch(campaign_v2,'r1','calibration','support',approved_worker_sha256=hashlib.sha256(b'worker source').hexdigest())
     ledger=trial.RevisionAttemptLedger(campaign_v2/'attempts-v2.sqlite3')
     try:
         assert ledger.lookup('r1',job['job_id'])['outcome'] is None
@@ -121,9 +122,71 @@ def test_postclaim_execution_failure_is_terminal_without_retry(campaign_v2,monke
     class Client:
         def get(self,_): return Sandbox()
     monkeypatch.setattr(dispatch,'_client',lambda:Client())
-    with pytest.raises(RuntimeError):dispatch.dispatch(campaign_v2,'r1','calibration','support')
+    with pytest.raises(RuntimeError):dispatch.dispatch(campaign_v2,'r1','calibration','support',approved_worker_sha256=hashlib.sha256(b'worker source').hexdigest())
     ledger=trial.RevisionAttemptLedger(campaign_v2/'attempts-v2.sqlite3')
     try:
         assert ledger.lookup('r1',job['job_id'])['outcome']['status']=='failed'
         assert ledger.db.execute('SELECT count(*) FROM dispatch_claims').fetchone()[0]==1
     finally:ledger.close()
+
+
+@pytest.mark.parametrize('pin',[None,'bad','a'*64])
+def test_worker_requires_independent_matching_pin(pin):
+    from tools.eval.dispatch_stage_batch_v2 import verify_worker_pin
+    with pytest.raises(transport.TransportError):verify_worker_pin(b'worker source',pin)
+
+
+def test_valid_worker_pin():
+    from tools.eval.dispatch_stage_batch_v2 import verify_worker_pin
+    pin=hashlib.sha256(b'worker source').hexdigest()
+    assert verify_worker_pin(b'worker source',pin)==pin
+
+
+@pytest.mark.parametrize('usage', [None,{}, {'total_tokens':0},
+    {'prompt_tokens':1,'completion_tokens':2,'total_tokens':4},
+    {'total_tokens':3}, {'prompt_tokens':1,'completion_tokens':True,'total_tokens':2},
+    {'prompt_tokens':1,'completion_tokens':11,'total_tokens':12}])
+def test_invalid_or_over_cap_usage_rejected(usage):
+    from tools.eval.dispatch_stage_batch_v2 import project_batch_usage
+    with pytest.raises(transport.TransportError):
+        project_batch_usage(dict(id='attempt',elapsed_ms=1,usage=usage),10)
+
+
+def test_valid_usage_preserved():
+    from tools.eval.dispatch_stage_batch_v2 import project_batch_usage
+    usage=dict(prompt_tokens=1,completion_tokens=2,total_tokens=3)
+    assert project_batch_usage(dict(id='attempt',elapsed_ms=1,usage=usage),10)==usage
+
+
+@pytest.mark.parametrize('persistence_failure',[False,True])
+def test_raw_evidence_retained_before_parse_or_on_fsync_failure(campaign_v2,monkeypatch,persistence_failure):
+    from tools.eval import dispatch_stage_batch_v2 as dispatch
+    job=configured_support(campaign_v2); deleted=[]; commands=[]
+    class Files:
+        def download_file(self,path):
+            return b'not-json raw evidence' if path.endswith('-results.json') else b'worker source'
+        def upload_file(self,*_): pass
+        def delete_file(self,path): deleted.append(path)
+    class Process:
+        def exec(self,cmd,**kwargs):
+            commands.append(cmd)
+            return type('Result',(),{'exit_code':0})()
+    class Sandbox: fs=Files();process=Process()
+    class Client:
+        def get(self,_): return Sandbox()
+    monkeypatch.setattr(dispatch,'_client',lambda:Client())
+    if persistence_failure:
+        def fail_fsync(_): raise OSError('disk failure')
+        monkeypatch.setattr(dispatch.os,'fsync',fail_fsync)
+    with pytest.raises(Exception):
+        dispatch.dispatch(campaign_v2,'r1','calibration','support',
+            approved_worker_sha256=hashlib.sha256(b'worker source').hexdigest())
+    assert 'sha256sum -c' in commands[0]
+    assert 'semantic_shadow_worker.py --jobs' not in commands[0]
+    assert any(campaign_v2.glob('batch-artifacts/*-results.json'))
+    assert any(path.endswith('-results.json') for path in deleted) is (not persistence_failure)
+    ledger=trial.RevisionAttemptLedger(campaign_v2/'attempts-v2.sqlite3')
+    try:
+        assert ledger.lookup('r1',job['job_id'])['outcome']['status']=='failed'
+        assert ledger.db.execute('SELECT count(*) FROM dispatch_claims').fetchone()[0]==1
+    finally: ledger.close()

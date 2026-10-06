@@ -128,9 +128,9 @@ The v6 path above is an obsolete design proposal, not an execution instruction.
 
 ## Execution status (2026-10-06)
 
-- Task 1: inventory manifest exists; dedicated deterministic generator/test remains unimplemented. Do not claim the original TDD checklist passed.
+- Task 1: deterministic generator implemented with 12 passing boundary tests; generated workspace-manifest-v2.json without overwriting the original snapshot. Original RED-first sequence was not performed.
 - Task 2: copy-only archive completed, 69 files verified; two archive tests pass. Tests were added with implementation, not RED-first.
-- Task 3: dependency authentication tests pass (19); approved-worker pin and usage/output-cap enforcement remain open.
+- Task 3: dependency authentication, independent worker pin, valid usage/output-cap rejection and persistence-before-parse implemented. Crash/revision-drift recovery remains open; no live dispatch authorization.
 - Task 4: superseded by the diagnostic-only boundary above; no new campaign or budget reset.
 - Task 5: blocked pending budget reconciliation and dispatch safety. No provider calls in this cleanup.
 - Task 6: acceptance report records closed gates; full regression result recorded on completion. No production release or acceptance tag is authorized by offline tests alone.
