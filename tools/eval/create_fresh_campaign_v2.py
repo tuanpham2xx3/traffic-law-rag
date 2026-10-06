@@ -24,6 +24,8 @@ def create(source: Path, target: Path, campaign_id: str):
         manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
         manifest['campaign_id'] = campaign_id
         manifest['campaign_identity_sha256'] = identity_hash
+        # The fresh boundary does not inherit the parent ledger lineage.
+        manifest['parent_revision_id'] = None
         manifest['manifest_sha256'] = trial._manifest_hash(manifest)
         manifest_path.write_text(trial._json(manifest) + '\n', encoding='utf-8')
     db_path = target / 'attempts-v2.sqlite3'
