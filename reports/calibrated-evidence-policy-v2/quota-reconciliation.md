@@ -16,6 +16,17 @@ auditable provider quota because earlier Gemini generation/review calls happened
 outside this ledger. Their count and token usage are not recoverable from the
 bound artifacts. A successful smoke canary does not repair that missing history.
 
+## Artifact evidence outside the ledger
+
+The repository contains a 24-case AI-generated candidate set and a 48-row
+secondary AI draft set. These prove that provider-backed work happened, but
+they do not contain provider request IDs, per-call retry counts, key identity,
+or authoritative quota snapshots. They therefore cannot be converted into an
+exact attempt total. The older verification snapshot explicitly records
+`external_measurements: unavailable` and `actual_provider_attempts: 0` for its
+own campaign boundary; it must not be retroactively mixed with the newer four
+ledger attempts.
+
 ## Decision
 
 Do not dispatch the 432-call campaign from this ledger. Doing so would make the
