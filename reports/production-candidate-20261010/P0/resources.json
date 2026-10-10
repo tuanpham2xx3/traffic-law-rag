@@ -1,0 +1,19 @@
+{
+  "config_projection": {
+    "TRAFFIC_RAG_RERANKER_ENABLED": "true",
+    "TRAFFIC_RAG_RERANKER_MODEL_PATH": "/home/daytona/traffic-rag/models/legal-reranker-v2-int8/model-int8.onnx",
+    "TRAFFIC_RAG_RERANKER_THREADS": "4",
+    "GEMINI_PROVIDER": "antigravity"
+  },
+  "cgroup": {
+    "cpu.max": "400000 100000",
+    "memory.max": "8589934592",
+    "memory.current": "2305425408"
+  },
+  "read_only": true,
+  "allocated_sdk": {
+    "cpu": 4,
+    "memory": 8,
+    "disk": 10
+  }
+}

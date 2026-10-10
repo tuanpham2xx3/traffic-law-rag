@@ -1,0 +1,2046 @@
+{
+  "release_path": "/home/daytona/traffic-rag/app/releases/rag-v83-retention-pdf-map-v1",
+  "release_exists": true,
+  "files": [
+    {
+      "path": ".deploy-backup/20260925005505/legal_candidate_selector.py",
+      "sha256": "11c53b5d9403b06f4736a70ad6c6f72a4cf28df93a8c8c3d8f9d991847e0badf"
+    },
+    {
+      "path": ".deploy-backup/20260925005505/retriever.py",
+      "sha256": "3be2690cfc7d765a28b75bf0fe4348c9ad2c01a487800dbef759eb3e32555100"
+    },
+    {
+      "path": "config/clarification_intents.yaml",
+      "sha256": "2bb6b0e78ccf927423ad9dd4655cb32e63d5b7b7f0c4b508fda3ddaa8409473a"
+    },
+    {
+      "path": "config/commercial/catalog.json",
+      "sha256": "b3d9c592fa695864734935e6daa7cd29c9b630d73f08a53fd0cb6439316b7e24"
+    },
+    {
+      "path": "config/gemini.usage-profiles.json",
+      "sha256": "7d578d4082c940a52bac7145c37c0264a3cfbe4d36a82ec3b57bd90d3c694ced"
+    },
+    {
+      "path": "deploy/local-production-like/configure-l2-edge.py",
+      "sha256": "fd58a591fe22442738647b2624753e87cb15d7cb071e09cd577d6f0b103e882a"
+    },
+    {
+      "path": "deploy/local-production-like/make-l1-env.py",
+      "sha256": "470f32e5f10c86ec06323b0bc1b054a39b0688c940aae3710f2492376d0e9d5f"
+    },
+    {
+      "path": "deploy/promotion/closeout-evidence.example.json",
+      "sha256": "8925f9ff321a98d3591f6ac942b4ca235e16c60601fc8cfb75be26d4942dae88"
+    },
+    {
+      "path": "deploy/promotion/deployment-evidence.example.json",
+      "sha256": "ba21a29fc7970a094a98a69361324d1cc99f0a5d5c624a62341303039eab4c1a"
+    },
+    {
+      "path": "deploy/tencent/prepare_runtime_canary.py",
+      "sha256": "e968e873c040fd17d8271a1b2a57949cc47aad0c426c5ee38165d26e31343e93"
+    },
+    {
+      "path": "deploy/tencent/validate-demo-release.py",
+      "sha256": "1467967d8457c0526b9148fe4569c75486899d2d33243ef380fe067d0ae25e80"
+    },
+    {
+      "path": "gp_traffic_laws_ingest.egg-info/SOURCES.txt",
+      "sha256": "850d41f9d82c0146a7eab0a3cf8862407b5f605628f8097156f6f14a227bb700"
+    },
+    {
+      "path": "gp_traffic_laws_ingest.egg-info/dependency_links.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "gp_traffic_laws_ingest.egg-info/entry_points.txt",
+      "sha256": "62773cf02686d140557c2dde0872a09fd111317f089f7bd357c18ea4fa4646c1"
+    },
+    {
+      "path": "gp_traffic_laws_ingest.egg-info/requires.txt",
+      "sha256": "8453efc1eb7111e6c1ea846ac75ec5ea8b1110072e5e718e13a5b15601193c9d"
+    },
+    {
+      "path": "gp_traffic_laws_ingest.egg-info/top_level.txt",
+      "sha256": "dea84274d3e1936c68f9ea04f1d4c9f13853aedccd33a8ef08b4897529bc4a40"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "53ef5a4dd4479c83a20978915a03417d78c8a6368c4934b17518cb72da9211bd"
+    },
+    {
+      "path": "release-overlay-manifest.json",
+      "sha256": "f7bd9482af6b9068ba42c9afa7abc1d14632e6835986857a96ef3d7a781f144a"
+    },
+    {
+      "path": "resources/dicts/legal_terms.txt",
+      "sha256": "52a067129320aa7576b42b8d773c39815a7db8bd57b73ebb21f50869fcfcd8cd"
+    },
+    {
+      "path": "tools/__init__.py",
+      "sha256": "e68ed0780722a93936e5f98ae42bfcf421f4aed1602ac17d0bc312d4693a2150"
+    },
+    {
+      "path": "tools/benchmark_gemini_runtime.py",
+      "sha256": "0adf0c4448546dc1a7c607d760ed199b8cfdaf44e55c9e841eec1bfcfff1a63d"
+    },
+    {
+      "path": "tools/benchmark_gemma4.py",
+      "sha256": "b2bfa98d1a62d097262eb7638073e530504c79154b8e51425fde394152a9b3f9"
+    },
+    {
+      "path": "tools/build_rf15_sealed_holdout_draft.py",
+      "sha256": "c268e3361218a935390504a8d3363bdbfe72a6e2f6c4184fa49f10f9ed381cd7"
+    },
+    {
+      "path": "tools/build_rf15_v2_candidates.py",
+      "sha256": "558cd1e8581a018f3ea274f3887269008fabeaa7a15535956fd1ceebb574b993"
+    },
+    {
+      "path": "tools/build_rf15_v2_contract_review_draft.py",
+      "sha256": "9c7d4bd60a55cdf91146aa5f926dc4b10631957861f086a1e6b65aa1b5d15ded"
+    },
+    {
+      "path": "tools/data/export_rf2_gold_review_artifacts.py",
+      "sha256": "dd7d2c49bf53b00a372ed8c22a9c4addbfdb51facc9cf93c3e0217489798fbec"
+    },
+    {
+      "path": "tools/data/freeze_rf2_gold_from_approved_csv.py",
+      "sha256": "810f095c9af672f02765936957b5f7a06a995e5d99a5a7c026f2572d02fadfbf"
+    },
+    {
+      "path": "tools/data/normalize_rf2_gold_vietnamese.py",
+      "sha256": "21302622e32a22fbdd3098499df4b6a26eae54393fab48d1bc1c818ce1994cad"
+    },
+    {
+      "path": "tools/docs/__init__.py",
+      "sha256": "04ee1aa66f1583748192f196f978991743b8aa4d04033c5b53ef7e161e14d51b"
+    },
+    {
+      "path": "tools/docs/build_docs_html.py",
+      "sha256": "2bbceb9d3ae1ea3bfb2c6ce74d42046dace125d63811dbdb394e5c0fc56cf3a7"
+    },
+    {
+      "path": "tools/docs/docx_to_md.py",
+      "sha256": "9cfab953de426ecd37c9fefa89ecd7d97e4053fb152c5a2b4f71b0d81d28b3f7"
+    },
+    {
+      "path": "tools/enrich_rf15_holdout_draft.py",
+      "sha256": "66d5840ec3fe2e5827c9916b0ee361509e91a253ec1fb7b5506e46977d9552db"
+    },
+    {
+      "path": "tools/export_rf15_v2_contract_review.py",
+      "sha256": "15542a3c19173cbab664321e74f6f058a0d75755d8afb23d85f3680c26b4a5d6"
+    },
+    {
+      "path": "tools/import_rf15_v2_csv_reviews.py",
+      "sha256": "e07f43cf88de229be7e38f50d74a7939deabdb8382c37caf91e0182e7c2b6304"
+    },
+    {
+      "path": "tools/merge_rf15_v2_drafts.py",
+      "sha256": "fdddaecfa793f3f70509fed063e802c82bd05ebf038937e1808032bc20c5266a"
+    },
+    {
+      "path": "tools/ops/__init__.py",
+      "sha256": "400217d50aa0912133bc774074ce0e55f9f6d9f7f03cc66c746c72bf33a42013"
+    },
+    {
+      "path": "tools/ops/backup_health_check.py",
+      "sha256": "36f409e1384b30305fe3f3ee90ca7173ed900cf1e6941ce975d243eacd50afbd"
+    },
+    {
+      "path": "tools/ops/be11_history_smoke.py",
+      "sha256": "d9cd5cc3756c5e4af7899db2264fc0385cc3f95851f4382872d283e038cdb1f5"
+    },
+    {
+      "path": "tools/ops/be12a_product_smoke.py",
+      "sha256": "db9956e44f85cb1500eb89d1ab6f3e2705b7e576c903d36c2ad4c311d1a860bb"
+    },
+    {
+      "path": "tools/ops/corpus_r2_sync.py",
+      "sha256": "99e7d63950ac1f461867dffd243e209f657d6e02ef9f843b1069f7975d806ac5"
+    },
+    {
+      "path": "tools/ops/corpus_release.py",
+      "sha256": "3215ffad276730095bca28da41cbbf35d87e08adc92c36b694533b3b15f3d4b2"
+    },
+    {
+      "path": "tools/ops/fetch_tesseract_vie_tessdata.py",
+      "sha256": "d5695d1a3d73a35058b43ffd95000dcb68b25c80a132b583f2105d989261339c"
+    },
+    {
+      "path": "tools/ops/phase10_validate_closeout.py",
+      "sha256": "4d8ac662aa4af9a32a978e013eb68f8f3373ce11bb60d8d3eef5d67804241d2a"
+    },
+    {
+      "path": "tools/ops/supabase_backup.py",
+      "sha256": "39b4a746507c0c46d01966917c5d4d760d3cd25b4f6dc3e214ef5130a6a79eab"
+    },
+    {
+      "path": "tools/ops/supabase_fetch_backup.py",
+      "sha256": "0e55c01ae85da6cc62de57417caa6ca8a1b63c724d0af5f51f57cdc48e22d40f"
+    },
+    {
+      "path": "tools/ops/supabase_restore_drill.py",
+      "sha256": "1a1e7f8ced6b37c9545691c51f0047b582e89d452953224f75840095d2fd430e"
+    },
+    {
+      "path": "tools/ops/test_r2_backup.py",
+      "sha256": "2730322ffb1c04ae3c97ef5eaba2efa7060818121279637118ca686ec7b269eb"
+    },
+    {
+      "path": "tools/ops/test_telegram_alert.py",
+      "sha256": "71f6782ca9902f92b615ac2521961029a47281b5d2552e80920e73b6d943cc69"
+    },
+    {
+      "path": "tools/probes/__init__.py",
+      "sha256": "ee97d8d72c7f95951a215451cec2602996098cb5c89800a7a64ec833142203ab"
+    },
+    {
+      "path": "tools/probes/ingest_pilot_image_only_manifest.py",
+      "sha256": "58a3af3c46e2d6ed5fa92f684922fb704e64cb5db5653ad898ab94e53ae008a5"
+    },
+    {
+      "path": "tools/probes/probe_pdfplumber.py",
+      "sha256": "20d07870ec108034b8bbdd0eb27ff905ae0287739ddab5b7290cb7afca8c5cb1"
+    },
+    {
+      "path": "tools/promote_rf15_v2_reviewed_contract.py",
+      "sha256": "279573badc43447338ab487d17aa20e4439ef428fbd330a57418494f18f234f8"
+    },
+    {
+      "path": "tools/rf14_6_live_gemini_smoke.py",
+      "sha256": "2d8fe993b54857ddf965a6eb25d9f68dfe393b4ec6eb71940bf660e7aaa35cd8"
+    },
+    {
+      "path": "tools/rf14_export_openapi.py",
+      "sha256": "e76a694511f231507a480baa3a9a80924c6c7ab9fdf878d1816ec3f98a3ea235"
+    },
+    {
+      "path": "tools/rf14_sandbox_https_proxy.py",
+      "sha256": "c3cafae93f05c4b39c384605a2c0c5828f8c1b5897b0b76d73628f7717dd9f60"
+    },
+    {
+      "path": "tools/rf14_sandbox_key_setup.py",
+      "sha256": "0f69a1b713e9f504f5d4502c0cebbf3a25f3faf9e461bfec34677670f52ecfb3"
+    },
+    {
+      "path": "tools/rf14_simple_rag_test_ui.py",
+      "sha256": "112f559f2fc70ba8f19d78d6f55cdebf88cc6b60da0277004cb49afbcecd0349"
+    },
+    {
+      "path": "traffic_corpus/__init__.py",
+      "sha256": "f4ff2463300915c999007a73b8ac9ef74cb9c7defa9a9531a85ac6c8ffa38a9d"
+    },
+    {
+      "path": "traffic_corpus/chunking/__init__.py",
+      "sha256": "e1719ba40889d871a1b305aa800d1ba291a5a10b9bdc2c6c39264a1e96cbb1a1"
+    },
+    {
+      "path": "traffic_corpus/chunking/__main__.py",
+      "sha256": "6a6ad9d85584e71af0cb1c84b79053c7836d2833d8083c0faab84b6af686e13e"
+    },
+    {
+      "path": "traffic_corpus/chunking/bm25.py",
+      "sha256": "9f3bf71698e0962b922bf92a3a0c3c9dcf43fdaaa3d6a6e63eaa70823f88c216"
+    },
+    {
+      "path": "traffic_corpus/chunking/eval.py",
+      "sha256": "4d0ccef361f4b63cbfb26acba3bc440a800bec227e65f7b54c4d20d6b0680c29"
+    },
+    {
+      "path": "traffic_corpus/chunking/gold_v2_migrate.py",
+      "sha256": "6f310633fd2a7a9707e9973d68ffc5eb89e601357e65ffb4d5b99048ff4dbbd8"
+    },
+    {
+      "path": "traffic_corpus/chunking/lookup.py",
+      "sha256": "938a4826ef1c514b9da368fda43770eea6c974883765e17f10d850816cff2652"
+    },
+    {
+      "path": "traffic_corpus/chunking/parser.py",
+      "sha256": "8d2680211e0c8eb9588f2788c12a01f26b8684208b3ab19aae7324e2d1e3b749"
+    },
+    {
+      "path": "traffic_corpus/chunking/schema.py",
+      "sha256": "7c21457ec6712e0283676313a26493cf76cdf71eabad243b961e765c0063a06e"
+    },
+    {
+      "path": "traffic_corpus/chunking/search.py",
+      "sha256": "0e2fe5717e8500762398b131e818084d73e2255971bf370146554b7193589421"
+    },
+    {
+      "path": "traffic_corpus/chunking/splitter.py",
+      "sha256": "be72ca07a6f84fd08b5c7109e09e1ab5871039f74e54605df2d1a2c6edb629f0"
+    },
+    {
+      "path": "traffic_corpus/chunking/table_fact_chunks.py",
+      "sha256": "c2f23fc691fb99a221810d01401e4fd76298325946b2568a25bd878ad548a438"
+    },
+    {
+      "path": "traffic_corpus/citation_quality.py",
+      "sha256": "ad9d2f159e0aab45eed7cc4bc4d841ec8b5ae275826e5e1529c55b5b27121d05"
+    },
+    {
+      "path": "traffic_corpus/ingestion/__init__.py",
+      "sha256": "b7d0da1b4ed86ed1eaa8adf5b1aa2afb0ca70a91c059a7f822801c631508e9fa"
+    },
+    {
+      "path": "traffic_corpus/ingestion/__main__.py",
+      "sha256": "430ae7ebc14e4377e4e0f04185c4bfacae789c16935e5dc74c6cb079c0a7dcbf"
+    },
+    {
+      "path": "traffic_corpus/ingestion/bbox.py",
+      "sha256": "4a4370ac4d68d889b88be17aa29e381e62ccd89ec6482c8e9e9185f34ed7263a"
+    },
+    {
+      "path": "traffic_corpus/ingestion/benchmark.py",
+      "sha256": "71ad434d47de9256f6c256efe311377ea18cdc139a0a9f492be4b08fbf785c95"
+    },
+    {
+      "path": "traffic_corpus/ingestion/clean.py",
+      "sha256": "96dafeddaeab4686bd0f1c4874faa73dbd3b71cb6939a22179327fb8a07ad2c5"
+    },
+    {
+      "path": "traffic_corpus/ingestion/cli.py",
+      "sha256": "b777293e7f734a8a977814d33f4e3e2ee2773c4d3d1e6c18e9a8dd15bb30c923"
+    },
+    {
+      "path": "traffic_corpus/ingestion/extract.py",
+      "sha256": "71eb0ff060937a21935f627adf6dcf9dd5f05cef4665a845bf4ffd6c5f377b20"
+    },
+    {
+      "path": "traffic_corpus/ingestion/frontmatter.py",
+      "sha256": "4daf9616d6046fe994e7c5a533a0494f0b105968e803515ab296266ee2f2190c"
+    },
+    {
+      "path": "traffic_corpus/ingestion/gemini_ocr_review.py",
+      "sha256": "bf1e136b2f24f15cb2af55255a5165c63e5592d478e46cfa36e188923a1e8f05"
+    },
+    {
+      "path": "traffic_corpus/ingestion/mineru.py",
+      "sha256": "873b7d2734c5895f2c94f7339d293f65a1f395f8e5e37e76bcee287ba78a9c06"
+    },
+    {
+      "path": "traffic_corpus/ingestion/non_tt47_table_semantics.py",
+      "sha256": "788da26b73a39d2776442c93b54e6e0ca116d6a34f8501a0201e8aeae0f79917"
+    },
+    {
+      "path": "traffic_corpus/ingestion/ocr.py",
+      "sha256": "569d4d3b4616863215dc5a536dd9f83b61c36dc7b8d92f51fdd7663c33216955"
+    },
+    {
+      "path": "traffic_corpus/ingestion/ocr_corrections.py",
+      "sha256": "394e83e488f5f50b7bb4f491a6d837cf2067a01b2a1235d5a309a3c0bff1b413"
+    },
+    {
+      "path": "traffic_corpus/ingestion/ocr_gold_score.py",
+      "sha256": "8a19c6ad87dfbadd9630b5fb8a75558f1dc1561c46334bb9b56587215339b9de"
+    },
+    {
+      "path": "traffic_corpus/ingestion/ocr_v2.py",
+      "sha256": "d4770669c9ab02166b405ce28bfaa42bebe2308dce77b75bbea3dab1652a28cc"
+    },
+    {
+      "path": "traffic_corpus/ingestion/paddle_ocr.py",
+      "sha256": "d8e15805735f5b43c1438874f7745266155424893708363884af0a441bacc2f9"
+    },
+    {
+      "path": "traffic_corpus/ingestion/page_classifier.py",
+      "sha256": "19436a6a2f9f94b50922bdc977676173904db0a931346334460241d672a5f871"
+    },
+    {
+      "path": "traffic_corpus/ingestion/page_pipeline.py",
+      "sha256": "c0d57e53081301d425373e5fb7bac8634c68f9c9f2b1ada56c3ad6b00904e203"
+    },
+    {
+      "path": "traffic_corpus/ingestion/quality.py",
+      "sha256": "4460894b8865b90fd334ac9d42110751add9746370bd4862180f2b68d56d7cfc"
+    },
+    {
+      "path": "traffic_corpus/ingestion/render.py",
+      "sha256": "1c18f904cf2581d498294172497778921f40a1156050459791839899a351bd19"
+    },
+    {
+      "path": "traffic_corpus/ingestion/safe_ocr_fixer.py",
+      "sha256": "cfa5e470db4ed3dc92ef399f9fb7995fdf994a89d8f7218748532092788b6706"
+    },
+    {
+      "path": "traffic_corpus/ingestion/schema.py",
+      "sha256": "ef17756a7ccead15c1de49bc5122f0549ac4efa2bb7d1e03f28578d59b2e0ab0"
+    },
+    {
+      "path": "traffic_corpus/ingestion/table_semantics.py",
+      "sha256": "256771b5a64a54c4e7bd26b3cb02f80b036f30637b0f2793eb76a94b1467ed0b"
+    },
+    {
+      "path": "traffic_corpus/ingestion/tables.py",
+      "sha256": "82a3062b77f675c1e8e89b04a0e9bbfc41478db39b908028b4332ae6c58f3890"
+    },
+    {
+      "path": "traffic_corpus/ingestion/vietnamese_ocr_checker.py",
+      "sha256": "19244a240550b6cb4cdef15874eff63b013c3f0f61ccb28f1befdfacc60627fc"
+    },
+    {
+      "path": "traffic_corpus/provenance.py",
+      "sha256": "85b64b540a7a27cb505d83e4c5ca513cecba3ee7c15bd21aa764bdbca3181ff2"
+    },
+    {
+      "path": "traffic_corpus/validity.py",
+      "sha256": "40f00c2f5b308853b91f35163a2dfd17deb3099243006f85d085fbbb12e4433e"
+    },
+    {
+      "path": "traffic_corpus/validity_inventory.py",
+      "sha256": "4cdbb0d059caffdd9b664e8332d1abba79edca7a206bbf51b6f5788eae2b546d"
+    },
+    {
+      "path": "traffic_corpus/validity_migration.py",
+      "sha256": "5dc5c292b3c36421381b446089bc582ae085615303b3a7c5d128192c179ecf5a"
+    },
+    {
+      "path": "traffic_eval/__init__.py",
+      "sha256": "1d78fb1b59abdb8795770c6669b4cb7079ae510473eb0af4d9f1a8fc8b81002a"
+    },
+    {
+      "path": "traffic_eval/answer/__init__.py",
+      "sha256": "898807c6c0750195070f9c48ad1833b68a85b99899ef79416b9570b99ed9e0ec"
+    },
+    {
+      "path": "traffic_eval/answer/a2_gate.py",
+      "sha256": "f59a329188a76992c5977ac7c13087daed68b9766bc959d8da45233b082e290b"
+    },
+    {
+      "path": "traffic_eval/answer/eval.py",
+      "sha256": "e5cdfea954d21ccdbce4816295c63c2ede5245f864e6bec2813146fc988c592a"
+    },
+    {
+      "path": "traffic_eval/answer/failure_triage.py",
+      "sha256": "52bdf94c1fe27faa53cd1510c0ac31609659bbbfcb5b19173ab125dcf2079584"
+    },
+    {
+      "path": "traffic_eval/answer/generation.py",
+      "sha256": "8df0b0b8d74c180d303d72b220d3af6481c09d5bf7b9f35e800f20a16cf5f830"
+    },
+    {
+      "path": "traffic_eval/campaigns/__init__.py",
+      "sha256": "9f8ca17bdbd39ef09c144e75626a0112426ce9f3d2ad66d53a9468f959788108"
+    },
+    {
+      "path": "traffic_eval/campaigns/c1_c2_finalize.py",
+      "sha256": "5b09b25fbadc74046d3003f4c084e868bc40355eb1c4a1cf59536e737ce02459"
+    },
+    {
+      "path": "traffic_eval/campaigns/c1_round0_audit.py",
+      "sha256": "cdf7cd2fbf504984ee84026f2b831f5cde257620fc13489e947c20833221e281"
+    },
+    {
+      "path": "traffic_eval/campaigns/c1_safe_router_recovery.py",
+      "sha256": "a752833cfecf21beba4f64c90ff7761dca78d77a742bbf34541a3bbb8137a355"
+    },
+    {
+      "path": "traffic_eval/campaigns/c2_conservative_rerank.py",
+      "sha256": "da12bfc581a0e3ab3e08a91ce0bb1f2b853ac635d117e26898221eded56755ce"
+    },
+    {
+      "path": "traffic_eval/campaigns/c2_prepare_snapshot.py",
+      "sha256": "37fa52aedb4e47ab2355b14421d3b7cc16949196d65dd3b5dd104fb7f356f65a"
+    },
+    {
+      "path": "traffic_eval/campaigns/r45_campaign.py",
+      "sha256": "57491dd43d10244a4f61e9ffdc0dfbcf014e1637f1048e2deac3d0091c2cff6d"
+    },
+    {
+      "path": "traffic_eval/campaigns/r45_finalize.py",
+      "sha256": "847ab06e2288d78a80f3c069ac0d1694a42aeea1338c16d55fd039d7cc33c874"
+    },
+    {
+      "path": "traffic_eval/gates/__init__.py",
+      "sha256": "b4d35d9349ff480cfada06712b73ddb0b3721c506ed43ba68fa4a33d8394fbdb"
+    },
+    {
+      "path": "traffic_eval/gates/bm25_location_locked_canary_gate.py",
+      "sha256": "1227ebc7f51011c711947ecbcb0a590b0c571ff292c703606b42cd2ff5e70ec2"
+    },
+    {
+      "path": "traffic_eval/gates/bm25_location_locked_canary_observation_gate.py",
+      "sha256": "4b8faaeb189a5dfc6c9ff9eced1506ffac7c34e0e6be2a63b92b2d03d97bda30"
+    },
+    {
+      "path": "traffic_eval/gates/bm25_location_locked_live_canary_capture.py",
+      "sha256": "93f110e8a4c82e6ccd78d9d53eb936b1bbe9f5721231a206820a275466359617"
+    },
+    {
+      "path": "traffic_eval/gates/bm25_validity_answer_hygiene_gate.py",
+      "sha256": "48463d7c500919b716ee6f2b8d1a01a87d634d6685b17f59527242a2bf6826b8"
+    },
+    {
+      "path": "traffic_eval/gates/bm25_validity_candidate_smoke.py",
+      "sha256": "7ba8c65ff6efc4b84270b4f235d2fb6b77356e3db09836aae2e7e2778432ac0d"
+    },
+    {
+      "path": "traffic_eval/gates/bm25_validity_location_locked_ablation.py",
+      "sha256": "f89ed337e25645674eaf816dd9add6f6f5cb60137b369ac56a69a057b84b2f05"
+    },
+    {
+      "path": "traffic_eval/gates/bm25_validity_shadow_gate.py",
+      "sha256": "a93e12617ebfd14d661e81358173af087896c754f73a7099ba737a1ce57ccd45"
+    },
+    {
+      "path": "traffic_eval/gates/corpus_v2_generalization_gate.py",
+      "sha256": "35c868347e5548b76818999b5c535467217d8404a98003e25dbf1fb337bcadc7"
+    },
+    {
+      "path": "traffic_eval/gates/framework_scenario_answer_offline_gate.py",
+      "sha256": "3666dfa08271d51add5fdbd8b27df4895861c5fb4161b1cf74886ebca3e1057c"
+    },
+    {
+      "path": "traffic_eval/gates/framework_scenario_answer_preflight_gate.py",
+      "sha256": "a7197d6c1fd1d6db289a92e9f1a70bedd52aba39f32365dfcc879a482dcadd93"
+    },
+    {
+      "path": "traffic_eval/gates/framework_scenario_answer_real_corpus_gate.py",
+      "sha256": "981804c2685921531a098c9f4e759a5c59276cb75fc4dae4f5539097be6b7d28"
+    },
+    {
+      "path": "traffic_eval/gates/framework_scenario_candidate_gate.py",
+      "sha256": "6b284ec68c4eff0cd2b2def3e5eaea25d9aee485575e8617e4775d963c449212"
+    },
+    {
+      "path": "traffic_eval/gates/h1_holdout.py",
+      "sha256": "d3b4bc364ae4a081ee34218a71c5f1392e20e5735da67ac9d6a94e118ec427f1"
+    },
+    {
+      "path": "traffic_eval/gates/h1_source_pack.py",
+      "sha256": "fb70686165442768789a1f6573b6b7534bcc3be5cba29bec962023fa23f4ee30"
+    },
+    {
+      "path": "traffic_eval/gates/h2_final_retrieval_gate.py",
+      "sha256": "e5d7e7aaa0e81533ca1ae518054b83f28d5dfafd6da4d099792ba4a869e7f9fb"
+    },
+    {
+      "path": "traffic_eval/gates/h3_final_retrieval_gate.py",
+      "sha256": "bce6a224343472b220bd784c3c8701670abc8c262b439a867a624f53e2eb4e4d"
+    },
+    {
+      "path": "traffic_eval/gates/phase10_canary_closeout_gate.py",
+      "sha256": "c0f12112079d62015235c5490cb6409a40132e2a53a2104587b519ebe3bdbfcd"
+    },
+    {
+      "path": "traffic_eval/gates/phase10_production_gate.py",
+      "sha256": "13211fc8c471923b191c4ed716d1b383a7bb26d47dbd62d5749b5b06d12177ea"
+    },
+    {
+      "path": "traffic_eval/gates/phase10_rollout_config.py",
+      "sha256": "e286394215ba945d82a3426b88647626d481f925901e7ed64bd9c00a0b816d05"
+    },
+    {
+      "path": "traffic_eval/gates/phase10_rollout_controller.py",
+      "sha256": "f6b42384369c151025e498e0e3e52f40f4475400483afa37412951af7d21b8af"
+    },
+    {
+      "path": "traffic_eval/gates/phase10_slo_monitor.py",
+      "sha256": "65e0c319e1e52bb05b41a9c114d75b642f32dfd5a4a1027c5d5ecbfa8d0a7cf2"
+    },
+    {
+      "path": "traffic_eval/gates/phase10_traffic_splitter.py",
+      "sha256": "78558da134397e5279eab2e0ae1eb9cdf72bb9c9952491898ec9625436ddf368"
+    },
+    {
+      "path": "traffic_eval/gates/phase7_source_cache_gate.py",
+      "sha256": "578cf3028f814a3c89bd56cfd0fbd9649670c0b04486914fc7939ce20daf5f20"
+    },
+    {
+      "path": "traffic_eval/gates/phase8_canary_gate.py",
+      "sha256": "652420789950d16b2dd137afb42ae635a67aa25712254c76e532a45032fc0778"
+    },
+    {
+      "path": "traffic_eval/gates/phase8_runtime_app.py",
+      "sha256": "0f5a840bf4cf751bd7df19e9f6c154c9541d33fb446f027ed11d323850c586a2"
+    },
+    {
+      "path": "traffic_eval/gates/phase8_tracing.py",
+      "sha256": "eb37a4f23027b53376b57cc6592823485666571f5d65a3e9b4c3f7ebbb31dc17"
+    },
+    {
+      "path": "traffic_eval/gates/phase9_feedback.py",
+      "sha256": "4699d165d08039e074919f943d0d71cdd0c0f1523661052636d7b86b41ad2cc8"
+    },
+    {
+      "path": "traffic_eval/gates/phase9_limited_user_gate.py",
+      "sha256": "daefd128434acdb0be3ef0d262fc59166ba82ebd28026bf53867202fba8bdede"
+    },
+    {
+      "path": "traffic_eval/gates/phase9_promotion_decision.py",
+      "sha256": "ea1866475742b8fb1ec8e7da88a16d0aad509495a82504a1bbdf524ad2587a60"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_1_answer_benchmark_gate.py",
+      "sha256": "4ba0a093d7430ff730615b944c55f12519f3304ab631e233d1c2c315014261da"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_2_answer_completeness_gate.py",
+      "sha256": "fc2ad14d39cdeb79e8640753d5c91accf3b07c629d9deed878d6806c34da4db0"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_3_answer_planning_gate.py",
+      "sha256": "5e4f4c41b31ab84e1ab65c6149fbcaa7563dd91b53f2cb5d58c29234ed69642c"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_4_scale_answer_benchmark_gate.py",
+      "sha256": "abede1e282322465cff740aa531a50d1f928fa233ef9fa2fb1a8fb60fad9452e"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_5_reviewed_answer_triage_gate.py",
+      "sha256": "839b0b5beee76ef110d44a9d6ab65e6870d0f7f2c8d29e9a55a7d5ac8418ae58"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_benchmark_readiness_gate.py",
+      "sha256": "f0bd7b91eab020d3695878d3ba916d8b9bf2635aabe38262b69b45f6f324363c"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_eval_set_gate.py",
+      "sha256": "7f598aa05bb8207a34e7a4b4af7106ec7d588fe6b3b8440ab1d8ea2aecba30bd"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_final_closure_gate.py",
+      "sha256": "5143c2836f6e59b2e354e0327d21d46abfd7f39aa09e37e786edeaccf1c03a88"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_metadata_fact_guard.py",
+      "sha256": "765126feb315e3d4e39d927e4fff3d73f752d162c26fe3102a59ad4a1db2f28f"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_official_worktree_gate.py",
+      "sha256": "b382d71ec6f85b5a2bd1fb2718cd4feefb47592e2268aa64588e2a34d67446e6"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_retrieval_benchmark_gate.py",
+      "sha256": "38e7746658af4ec25970d276cf093f83f849507202a3e81d9fdfdd5d0bb8c23f"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_retrieval_decision_triage_gate.py",
+      "sha256": "4dcf7f70ff3237cb401e5ca9466558c5538253adebe8d9b376475f9fd3c97695"
+    },
+    {
+      "path": "traffic_eval/gates/rf10_setup_gate.py",
+      "sha256": "5bf69b9fb7cb852b978dc155ee236292840cb9b768aecc624ba3bfd4dac383d1"
+    },
+    {
+      "path": "traffic_eval/gates/rf11_0_legal_unit_index_gate.py",
+      "sha256": "7dd186ad993834af327fb6d430b6b672937d3ebf8242a53f5e56fed7d5a5e81c"
+    },
+    {
+      "path": "traffic_eval/gates/rf11_1_legal_evidence_pack_gate.py",
+      "sha256": "0d34ad338f9fbd816ab16cf25095dc5e0c01cb83ca1df6f8ddcd35683daa51e7"
+    },
+    {
+      "path": "traffic_eval/gates/rf11_2_citation_auditor_gate.py",
+      "sha256": "cdabe57f4a453650ab240f08a16f5aba8fad23c8f9ef96843a60cbcd8c388628"
+    },
+    {
+      "path": "traffic_eval/gates/rf11_3_runtime_integration_gate.py",
+      "sha256": "2c0ca6478d941311bb2eb5990201cebf2ed165dc79cc2cbf400c579770e2b5e5"
+    },
+    {
+      "path": "traffic_eval/gates/rf11_4_legal_enumeration_benchmark_gate.py",
+      "sha256": "e48751b1ee664e31b39cb37907df09bbff1088f2b4bfc551439a5df96301765a"
+    },
+    {
+      "path": "traffic_eval/gates/rf11_5_production_guard_decision_gate.py",
+      "sha256": "5b5abee5c255eb59a418e09a0ad93a644087704825a68f053922c0987f16a30c"
+    },
+    {
+      "path": "traffic_eval/gates/rf12_0_conversation_context_gate.py",
+      "sha256": "e4face8e4f2e6375fc25830a3ac5ca67a8bce4a69caf3dc16bb07d403a535137"
+    },
+    {
+      "path": "traffic_eval/gates/rf12_1_e2e_eval_set_gate.py",
+      "sha256": "a0a0ec60de5c2613a8ee601418665815742da6418ec197cd59b12a323ef37a78"
+    },
+    {
+      "path": "traffic_eval/gates/rf12_1_production_e2e_benchmark_gate.py",
+      "sha256": "577f47db4a9b85ec29b0f79ad42d8b1e10c662f328230b812f8e89d53f5a42d9"
+    },
+    {
+      "path": "traffic_eval/gates/rf12_1_production_readiness_decision_gate.py",
+      "sha256": "9a851d85e4f2cc47960982c9b0d6f8401e81d551055d5c5eabc53c7e4073df58"
+    },
+    {
+      "path": "traffic_eval/gates/rf12_2_all_flow_decision_gate.py",
+      "sha256": "44a16820f2b2a10f34c6847c3a4cfa0221e1ade85ab904abaff13db21850be50"
+    },
+    {
+      "path": "traffic_eval/gates/rf12_2_all_flow_eval_set_gate.py",
+      "sha256": "3f18a4b2a043a8726835bc8b545681e7e078e76e5dee3dbfce9c2f05fd3bc16d"
+    },
+    {
+      "path": "traffic_eval/gates/rf12_2_all_flow_stability_benchmark_gate.py",
+      "sha256": "f1b77cbbfcb8449ea91afd70186f3f2e6349459d807ca02e5fb6b32e84a11d7a"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_1_extended_canary_gate.py",
+      "sha256": "d54e6caf5a05e66ca9ef3f2a15120559ab93e09e92cbfb81245470c4011a869d"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_1_inventory_gate.py",
+      "sha256": "44c92c1042425c6898a018e9e1b834baaac342901c42176def3aa07a33100c80"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_1_live_redaction_gate.py",
+      "sha256": "f12dab02e245371d7428befe84356e62b40d52f7d66b31f74f96084f24945de4"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_1_rollback_rehearsal_gate.py",
+      "sha256": "43d5d101dd202e4fb611f883925c8ea750ab77bd0b899f5e4ac075dc1b59b673"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_1_rollout_decision_gate.py",
+      "sha256": "b6a3e41ecc1995f8183458a111de91668dc2e07e5452cab6487fbf984c8067c5"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_1_supabase_context_evidence_gate.py",
+      "sha256": "0aeec0c6b03d01398359633ec28921de1f2ca6f327efb974e9b2caab0950854d"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_2_config_freeze_gate.py",
+      "sha256": "428810aef4120e24196818b8606608de294ca9a705c4bbccd1fed4f7a9bca9ee"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_2_inventory_gate.py",
+      "sha256": "a4f9acc6dc71113da3eb9d6298646bda0d8b6da5096ef7c0f7958d65329256f4"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_2_monitoring_gate.py",
+      "sha256": "6c1f9022a41d78d3bf5c4d4d417297f20344ffb377be975847a2459c7266c39c"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_2_owner_approval_gate.py",
+      "sha256": "a664c40c6833304d301d684f279e97819a06b04cb4e4c0b7314109c1f2546e17"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_2_rollback_rehearsal_gate.py",
+      "sha256": "7b003839a92c82f7c0126786b1cbf24c725c40a7e8106ce17e393ff4def37fbf"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_2_rollout_execution_decision_gate.py",
+      "sha256": "5d90c965b185aa158da0fa4f4505390477d72fa38ca0f96a422251427f26e49e"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_3_final_decision_gate.py",
+      "sha256": "9b2867c9afb9bb4575ada066a63b5461c19e40d2521fa6eab11bcdaf692a24aa"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_3_live_observation_gate.py",
+      "sha256": "3c60893a531368edaf8abbc813e6b040b435450d5260f5e7afba2b939223fe62"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_3_owner_approval_gate.py",
+      "sha256": "210ef1ecfb4c078231b557df58ef04771c44470bb3ab3d95cf5a0aae248d4a4e"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_3_redaction_gate.py",
+      "sha256": "d08ce4d1cd7796022be5c074a27c608bd7bf528cc17cb8d7842320f8d57718e5"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_3_rollback_verification_gate.py",
+      "sha256": "caad5a43f018137421f4754cb921c51ed992843ca452712dcacfb7329123e237"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_3_rollout_config_gate.py",
+      "sha256": "072d1b77971f827f4ec5cc6ed2d8040df47093f18d02689634d7c6be9871ea73"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_canary_5_percent_gate.py",
+      "sha256": "8d02ea5947e6be7b21291d5b57fcf5a78519877c8cd7051298f2dbd1b0cc05db"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_flags_rollback_gate.py",
+      "sha256": "6ebbd93fe4dcb32a4c2723b35156b90a496b8448be0d940d8b1a2cc9c9a5f96e"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_inventory_gate.py",
+      "sha256": "fefe8e0c6f0bb227459e68fd8b5a52fc953cfeae5321266445ba2caea9727b3c"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_live_observation_gate.py",
+      "sha256": "43d59bba1aa937abbaa64bd28ea2bc59a592275c642b6ca696509ea51e892f5d"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_rollout_decision_gate.py",
+      "sha256": "46922f0c7bd57fa7310d86c790b58d8eb1ab4244ee2fbaff463d8fa645345f6b"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_shadow_gate.py",
+      "sha256": "8ae1a855e8f5c757b19616259f4f67d33aa62f25c25c54e98c53ea897dffad71"
+    },
+    {
+      "path": "traffic_eval/gates/rf13_supabase_context_gate.py",
+      "sha256": "cff449bccd2bb512de38c855a468dab6b86101c08b2b5c842da116722f830833"
+    },
+    {
+      "path": "traffic_eval/gates/rf14_5_credential_rotation_live_sandbox_gate.py",
+      "sha256": "e6f00a80daebf580517697d68c6f692da7ef95650a6951082893d54dd8e416f1"
+    },
+    {
+      "path": "traffic_eval/gates/rf14_6_common.py",
+      "sha256": "113c967e941df2496a9faec1efd62187149dd5174d985bf2c169b251a008a832"
+    },
+    {
+      "path": "traffic_eval/gates/rf14_6_cost_queue_abuse_gate.py",
+      "sha256": "2f307489c7d18887dbb1fed6c667c9fa24b16491e010c82b3744fecb4a922127"
+    },
+    {
+      "path": "traffic_eval/gates/rf14_6_live_provider_redteam_gate.py",
+      "sha256": "4d6bf42b9582d327f6e301dda502d677d401c108cdc468b3fa0b54772081a15c"
+    },
+    {
+      "path": "traffic_eval/gates/rf14_6_live_sandbox_gate.py",
+      "sha256": "f36cfb2efa96e3de65d90741aad0654d63b55fe729c9a89c355ca62a790077d3"
+    },
+    {
+      "path": "traffic_eval/gates/rf14_6_post_rotation_scans_gate.py",
+      "sha256": "a8291048c7a1ea1a1075bf7260eb0f77ee1d641cb39d88c5b74e7f3ce6f903b6"
+    },
+    {
+      "path": "traffic_eval/gates/rf14_6_preproduction_unblock_gate.py",
+      "sha256": "f8653bd898f04be059e6c093ed6e2757c88d3628e7db55eeb226a45911da487c"
+    },
+    {
+      "path": "traffic_eval/gates/rf14_6_rotation_evidence_gate.py",
+      "sha256": "73dc533aca40b54a5b0838db018201788af9760444ef7aa75a2e4d8a87cb0db2"
+    },
+    {
+      "path": "traffic_eval/gates/rf14_preproduction_security_gate.py",
+      "sha256": "3b5f9414c6f7020cd397f6f2171c46ab9197cbb62081cb7385f671497113c1b2"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_2_missing_policy_gate.py",
+      "sha256": "e9d39d31e304482dcb73b5a7780e6405eff0d8610d73e5b1ea8db82183af4dac"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_5_api_observability_gate.py",
+      "sha256": "92c753c66b57ed7db81a10c08ce926381782d954cfb8d6df0bf2e433f719b41a"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_benchmark_decision_gate.py",
+      "sha256": "bc477f7e86adb349069a9806ce33e9e8bff32440a798c28b9527134ae6d51831"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_claim_selector_holdout_gate.py",
+      "sha256": "74c2073be1695bf5036a9dde8f71618393c28101254facdefa827d47150fa9d9"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_claim_selector_rollout_gate.py",
+      "sha256": "59c143c62ac995c92a931e0854a748efc9b65ad7731ea0213333f13a85ef389c"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_disposition_coverage_gate.py",
+      "sha256": "8cd4ecafdc6ddd5d7b03b324373a76b5932a4115b39847725705f99bff5d0640"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_execution_contract_gate.py",
+      "sha256": "d58c2c554a16ab36852959367d1a4cc5c70392e3bfe90d1c6468e8bb7a1f193e"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_legal_candidate_coverage_gate.py",
+      "sha256": "5c320ddd8f32b1e374ae0c5792a2e4bf6091353fc17b633cd1fe2894f1d45b71"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_mi_shared_axis_gate.py",
+      "sha256": "bfc0f01ce8b7deafb8728a81682077ca4807c9e38e1a19d211dba4ef6f59dd6b"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_profile_registry_gate.py",
+      "sha256": "2ea130801761f6ead707274381354ea93a16c6f31c84ea49cf11a8a60dd16e21"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_provider_fixture_gate.py",
+      "sha256": "0a5f5af5a8b7b4b618151facb46aaba1e88e1f5ed0be20147ac7fdc84c51e485"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_release_preflight.py",
+      "sha256": "2b569c4c35d1bf08204d4f9106c4515e79c30bda43ba578dbc583e1d613e7e30"
+    },
+    {
+      "path": "traffic_eval/gates/rf15_wp0_preflight.py",
+      "sha256": "85e490bfc2a70fe1335b2267b33cee5a6c8176e7e3e9eaa8bb6aa7b9041fa242"
+    },
+    {
+      "path": "traffic_eval/gates/rf2_decision_gate.py",
+      "sha256": "7623e74835894e02eb85479dddde65f280ee93ae36e408cda775da1263ce74c3"
+    },
+    {
+      "path": "traffic_eval/gates/rf2_gold_integrity_gate.py",
+      "sha256": "3498ceaa0489c45e15a5250b98376a47483aa06030a6d4c71b3f157d90d949e6"
+    },
+    {
+      "path": "traffic_eval/gates/rf2_issue_evidence_gate.py",
+      "sha256": "178a30d94e43470479eb839d291ebcd867b702e0a549f96fdde4c5c0b034d4cf"
+    },
+    {
+      "path": "traffic_eval/gates/rf2_owner_review_gate.py",
+      "sha256": "9720fbb993cf8d46677252637e58a8b0d7a356e8cc95f9b2d96491f141c8a9e8"
+    },
+    {
+      "path": "traffic_eval/gates/rf2_regression_gate.py",
+      "sha256": "5d7d579bba03575b1e5bf303533d1652d07cc62a02f862c01460cefebe82c61e"
+    },
+    {
+      "path": "traffic_eval/gates/rf2_scenario_answer_gold_gate.py",
+      "sha256": "100910e3e930f5d309cb6dd342dcaf0b0a76594f189f9678dfe61a06c0ac4036"
+    },
+    {
+      "path": "traffic_eval/gates/rf2_wp0_freeze_gate.py",
+      "sha256": "8448b7e3fe56edda21fc99d273d9270cdaa35fe04318035256d398bdcaf61038"
+    },
+    {
+      "path": "traffic_eval/gates/rf3_canary_package_gate.py",
+      "sha256": "268999c6f8869edf63619d21ad702caa9f656a7800ae322a25267962df3b6c07"
+    },
+    {
+      "path": "traffic_eval/gates/rf4_controlled_canary_decision_gate.py",
+      "sha256": "eca3a4333ca7b1cf64c88df80da5120bdd1de370d895405973761571827c8fc8"
+    },
+    {
+      "path": "traffic_eval/gates/rf4_controlled_canary_observation_gate.py",
+      "sha256": "0f81c8ce667d080a8e4404be022938ac56c72a4c41c34860f9220c9b0d4ce8c5"
+    },
+    {
+      "path": "traffic_eval/gates/rf4_preflight_gate.py",
+      "sha256": "47b55b34ea09a5cfb4f7150133c39e4a2734407004c1c5ac65a775918bef00ea"
+    },
+    {
+      "path": "traffic_eval/gates/rf5_default_promotion_readiness_gate.py",
+      "sha256": "11315f24b0166947f5a1ddf19e15699c4559099ad74a7b48f584b3cebeecf4e7"
+    },
+    {
+      "path": "traffic_eval/gates/rf5_default_readiness_regression_gate.py",
+      "sha256": "f48faaa6232b4c84e3bd52be863791e6ada770efd490ffeeee881f8e9189875c"
+    },
+    {
+      "path": "traffic_eval/gates/rf5_preflight_gate.py",
+      "sha256": "710534aa2a217ebf19cd4f6eb0254edacd3c2dfdca51247c4fe99bb1c096caad"
+    },
+    {
+      "path": "traffic_eval/gates/rf5_rollout_observation_gate.py",
+      "sha256": "0ab985b302fe1698bd6412b3dbf1b08a9a3b8b7bc344b67667f4530615219261"
+    },
+    {
+      "path": "traffic_eval/gates/rf6_default_promotion_gate.py",
+      "sha256": "be6bae23f9b9a1900a6bedf2feb8454232c6dc686b146bea624f0a45d35ff8c3"
+    },
+    {
+      "path": "traffic_eval/gates/rf6_post_promotion_smoke_gate.py",
+      "sha256": "14ca1d56f83a6bee82a16714aca5176f5487e6cd7d8f7bf54f5d50f9d433f553"
+    },
+    {
+      "path": "traffic_eval/gates/rf6_pre_promotion_gate.py",
+      "sha256": "df2d6c32712ed719956e6f0570d9896c6b521995d11359be2ca80b1dda55571f"
+    },
+    {
+      "path": "traffic_eval/gates/rf7_1_baseline_freeze_gate.py",
+      "sha256": "957e13c6bb34f94fe7ceaaf4d096ba4e69af3ebac26a64b18155008678238f2b"
+    },
+    {
+      "path": "traffic_eval/gates/rf7_config_drift_gate.py",
+      "sha256": "202719ac8bcadb68b75a03e829af70ea0774c187d7d55989cabb7adf1b148451"
+    },
+    {
+      "path": "traffic_eval/gates/rf7_issue_safety_gate.py",
+      "sha256": "b0840428badf72fe92de47c4d013a2b22e0bd926c7df8d29d00500a473c91f88"
+    },
+    {
+      "path": "traffic_eval/gates/rf7_latency_stability_gate.py",
+      "sha256": "674b196548333aca045119174da075d09dcb2eabe95e658bf1cee06f10f5eb10"
+    },
+    {
+      "path": "traffic_eval/gates/rf7_monitoring_policy_gate.py",
+      "sha256": "9530a329f73fbd395886b8a6baa26079caddd9c2f4ab318b813848b62dab2302"
+    },
+    {
+      "path": "traffic_eval/gates/rf7_post_promotion_decision_gate.py",
+      "sha256": "d9bd6c21b8b088f92f8c350ac20ff55221e35966d2a51efcbff6881ba4f7ef43"
+    },
+    {
+      "path": "traffic_eval/gates/rf7_post_promotion_monitoring_gate.py",
+      "sha256": "44d83aa06c4f3539c7e24983e7361ba8e43ec09320dfa5b230a93e99682acd1a"
+    },
+    {
+      "path": "traffic_eval/gates/rf7_rollback_probe_gate.py",
+      "sha256": "5e253b87bf58c60da6429225266388747ceb3556ebf2b380cd2e04552cad4f4c"
+    },
+    {
+      "path": "traffic_eval/gates/rf7_route_protection_gate.py",
+      "sha256": "12965212b01ae18ea9e0dfbd2854e46a06a6b43d47cb768bb5948b25d01571c1"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_1_langgraph_canary_package_gate.py",
+      "sha256": "faa5a75f313e7ba8506c61fdc9a96179b76d8fb9f55d0383e53e9e7cb58edf7b"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_2_langgraph_controlled_canary_decision_gate.py",
+      "sha256": "18f6f4cfa0b2ada1867947b7772fd59eb5e1198e795b5827d6f4ea7d09807603"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_2_langgraph_observation_gate.py",
+      "sha256": "e28ea19b2cdabaf6e63452499002690a15e1c7ea765f95a14069d0bbfd4d34d3"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_2_preflight_gate.py",
+      "sha256": "e9c110d90ddcf6a10803a64890366d06063437545f7736ad7c269cd33134aa94"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_3_langgraph_baseline_freeze_gate.py",
+      "sha256": "10636d85dc9362e03fe93a89f8d4848ae45c1e36ad55415d30687b051e19b973"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_3_langgraph_campaign_gate.py",
+      "sha256": "aa1206e44172d9bd08483415137366bccd955b3a5bbd48550843551977646708"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_3_langgraph_default_promotion_gate.py",
+      "sha256": "1add13add2e1d072f5079f13c68fc4c63a1d9662ccd9093a6b90c1ca3859534d"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_3_langgraph_default_readiness_gate.py",
+      "sha256": "938c4de4b3ad13e604157291aedce863d50f7d6ce276b01a82695a38cec61383"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_3_langgraph_post_promotion_decision_gate.py",
+      "sha256": "7e98b95634ef0880f8071f8a3c7229d9a724d7180a995edd877a6f773f6e62a5"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_4_adapter_preflight_gate.py",
+      "sha256": "7ae1e3331ef590298d91296a3de9ebd1d971af70591ebbe5567d9cc735ba3ca4"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_4_adapter_regression_gate.py",
+      "sha256": "d995fe7fd685ad7104787686c8340f658692ff59b69b446525a81cce8ad5c42e"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_4_adapter_rollback_gate.py",
+      "sha256": "8b7b25f0a058512961db19004d835f2e983a04f7e44781635779899593ce5775"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_4_production_adapter_gate.py",
+      "sha256": "b1c6143d7fe667207e14a4a57746fbf35ec6c70db3f38d76d30bb6968c79a01f"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_4_runtime_smoke_gate.py",
+      "sha256": "9a73ea4cb6172311eaa5aff3d48fa7ee4bdc2fcf55aad0c901984467715aedbb"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_langgraph_decision_gate.py",
+      "sha256": "bf346b7c5da3c332afcb1f9e7fb46917c714e5638bedda0bb058960a0aaa1e79"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_langgraph_parity_gate.py",
+      "sha256": "dddb96bc57ef0bf803af55be43299b6f2550e6d1ea764b4214b9f99117c31f37"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_langgraph_smoke_gate.py",
+      "sha256": "7064b6efaf808fbe393278d0e17433dac16a1e4dde22d316298837822dfca147"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_regression_gate.py",
+      "sha256": "e0966ff4ed1010d5d7745a5f1e8e1bba33a42696217cd52c936a55eae7bf37dc"
+    },
+    {
+      "path": "traffic_eval/gates/rf8_trace_redaction_gate.py",
+      "sha256": "d11df6b039edc4af779d5a2136d57a9c9faecc5a91387bfe658751a1bea6205f"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_1_graphiti_baseline_freeze_gate.py",
+      "sha256": "946f5eb14943fa5c623b6413454a482ee4a987a0b04b6c3dc4881c8856feee19"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_1_graphiti_bundle_gate.py",
+      "sha256": "b654e6847c2fe89cd93554d8e54a28eeaec34b1ca6ba6105fac89bc08d6db964"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_1_graphiti_canary_package_gate.py",
+      "sha256": "7d24d3882dbf5b1c412b81d1257f48eebf2147690a835782c6246380ad18eebf"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_1_graphiti_controlled_canary_gate.py",
+      "sha256": "d8226dfbd35c3e6623aced5064c9dda5f9eed41a94b51006810d490a4d06f5da"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_1_graphiti_post_attach_monitoring_gate.py",
+      "sha256": "bf279ba63c709c27d5443aaa912df28d2bdb6dc0abc1e747e6c7e7609f8aafec"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_1_graphiti_production_attach_gate.py",
+      "sha256": "b04d79b8a63c10ed3734a77c831051e199cb507e1c2ff8876575c6a01723a584"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_1_graphiti_rollout_readiness_gate.py",
+      "sha256": "e634caeb3041db2833a999f26400fc4effd21b802e44e6cd071225dba571f877"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_2_release_freeze_gate.py",
+      "sha256": "07457784275315cf66c18c01be06a625d38d4e57868ced73e2546e59587d049a"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_3_failure_triage_gate.py",
+      "sha256": "2f81ee009f018c4e041f12d74f7d7f9e5c70f8d290bd82d44c847c412c53dc94"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_3_full_suite_gate.py",
+      "sha256": "e65358b776d14323de7944a2ee2df0052388175ee6ea8179b1a6a2de7e18e634"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_3_hygiene_gate.py",
+      "sha256": "56555df84f6367ad12f4a896bbfae4033576c15e02f3f300edcb62292d3fc999"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_3_release_checkpoint_gate.py",
+      "sha256": "4f439c67d1b4b5cb6ff85fa34adc18a9e2002bfc8f8dc5ffb404b1076c140cfe"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_3_release_freeze_gate.py",
+      "sha256": "a01f8eb2cf3fc1e159b31c1d5b82a3297f5584b7f1ff4583a5193cb6e41f443a"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_4_cleanup_action_gate.py",
+      "sha256": "b630e294a1f593386275c09af3be15c8d75bf6b7c5b310b5c714cedab3e6ef82"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_4_final_repo_freeze_gate.py",
+      "sha256": "1bb209023474e7d69f62950a62ce5350c59c15f652ec7cc7edb2446e8154890e"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_4_worktree_inventory_gate.py",
+      "sha256": "b3ec849d2b6cf643958bf262651fbcd65ae29ab60bb9b9cea0e25ad862b6fc9b"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_graph_build_gate.py",
+      "sha256": "b411c15367b6a08c0c6383f2974f30b00480abf79092cdeb93a492c6fa7cd2e7"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_graphiti_decision_gate.py",
+      "sha256": "5a059a3e47c6136bf2821d783181d7be1b46d40579bcb96a807c68ead09a2aec"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_graphiti_parity_gate.py",
+      "sha256": "266e842d3d3935597ad37c99242b3d042028f1783bf747b2333433f3ed5f8285"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_graphiti_sidecar_smoke_gate.py",
+      "sha256": "a67b1fc92e5d0da0f4401f21193ab8465097b9a6590d9293b02f8f168df41989"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_graphiti_trace_redaction_gate.py",
+      "sha256": "4bb0d0b8d58fda7181ba02e20cffd70835629f669b0b8ce57ad3fe0f83c87b49"
+    },
+    {
+      "path": "traffic_eval/gates/rf9_regression_gate.py",
+      "sha256": "3a12c86607289242fa9900a72a3df51d87d053fbbce41e5dbf92c62e288db7ad"
+    },
+    {
+      "path": "traffic_eval/gates/situation_parser_gate.py",
+      "sha256": "c76baf8316b865fcc09ad4ed76953020d8991afa7bd6b9ee797f326a4d909cd2"
+    },
+    {
+      "path": "traffic_eval/gold_v2/__init__.py",
+      "sha256": "80da08d0d1a0c4d787d3a8d11e7045db405721d1602ab7b7f400035790287fa2"
+    },
+    {
+      "path": "traffic_eval/gold_v2/apply_batch_corrections.py",
+      "sha256": "2cbd8d3e53e461d137b2cbdcbdd8c558beeb8f773e50c972215af69f9f1869b8"
+    },
+    {
+      "path": "traffic_eval/gold_v2/apply_corrections.py",
+      "sha256": "77b54a76a4ffac6b7ec3a355eef6f28c75140cfaedc831655c119a19208bb3ea"
+    },
+    {
+      "path": "traffic_eval/gold_v2/apply_human_rejections.py",
+      "sha256": "53e0144baa11312e3460cc581f6750502fd9f5d5b471da9ae51f7dc007e12593"
+    },
+    {
+      "path": "traffic_eval/gold_v2/apply_reviews.py",
+      "sha256": "6276d7816e8e18f8bb76de470fadec84b9765752cd9a361792e209a35d51b747"
+    },
+    {
+      "path": "traffic_eval/gold_v2/audit.py",
+      "sha256": "0efaa278d86817e140c5feb92158a9317954c96c14c570343fc327f175c275c4"
+    },
+    {
+      "path": "traffic_eval/gold_v2/backlog.py",
+      "sha256": "fd1b259e8df5e2853dc7fe89fcb09bf097ebbe3eb7a1a642e4d893784f52effa"
+    },
+    {
+      "path": "traffic_eval/gold_v2/close_backlog.py",
+      "sha256": "6e90c2df8d993a70014b34eb394bf2f75af8cb16b26ffbb0cb540b3a062e449b"
+    },
+    {
+      "path": "traffic_eval/gold_v2/core.py",
+      "sha256": "eaa5f265e9c61c48b85611d2a1cc0d9e18cadb7edfb6b227ac7b97c77b675f99"
+    },
+    {
+      "path": "traffic_eval/gold_v2/decision.py",
+      "sha256": "600bc3ffe65db338b75c854cd270a7c6579c37f902126d4239fc1ec21518ebdd"
+    },
+    {
+      "path": "traffic_eval/gold_v2/dedup_polish.py",
+      "sha256": "d63f0b75bf9566d6f64510229830faee88784b274644460e43a607d64108fbb1"
+    },
+    {
+      "path": "traffic_eval/gold_v2/fix_reasoning_matrix.py",
+      "sha256": "65e9a0175b66d9560d53c9da655713213c875f0fe6efb3d5aa7a9963c3778e2c"
+    },
+    {
+      "path": "traffic_eval/gold_v2/human_review.py",
+      "sha256": "eaea4ab9fd8cde179d524793569da9cb0df1b693b1cab2f44b6f32341e1c684a"
+    },
+    {
+      "path": "traffic_eval/gold_v2/merge.py",
+      "sha256": "1e268c671a8662439707d21b8fb2d0ffeaba3bf52f1420691e5e4f1585fe4aa9"
+    },
+    {
+      "path": "traffic_eval/gold_v2/merge_reviews.py",
+      "sha256": "30b77fffbff44555121850e16d15813f82c7f6440695d831a829ec8ec8a3a514"
+    },
+    {
+      "path": "traffic_eval/gold_v2/reconcile_human_workbook.py",
+      "sha256": "18aadbb6223a3481ae2ab1b06db9a96e9ee803b23ae9b85237cee55c738e9c33"
+    },
+    {
+      "path": "traffic_eval/gold_v2/release.py",
+      "sha256": "7800971babafcce57954bb288980ecdddf0501b35354e25bd25a79448f5a44e9"
+    },
+    {
+      "path": "traffic_eval/gold_v2/reset_fixed_pending.py",
+      "sha256": "7f0335c4723ffc1b5e36d6d92089c406094414610a2d263ffbe7e5436b587658"
+    },
+    {
+      "path": "traffic_eval/gold_v2/update_approved_benchmark.py",
+      "sha256": "5773af2c1153e3fa20e0e6a6bf4b2fd3602b72a4029f2ab351f5db3c6c582b46"
+    },
+    {
+      "path": "traffic_eval/gold_v2/validate.py",
+      "sha256": "3602ce4131a6eee0d7cd3eaeaab8ceec37074c442294f82cb28a5fc2177027a9"
+    },
+    {
+      "path": "traffic_eval/gold_v2/workbook.py",
+      "sha256": "dfa3907dbdaf302ae0639e2bf30e4f18f0897b96c78f6358f50c3a13426de0d4"
+    },
+    {
+      "path": "traffic_eval/gold_v2/workbook_html.py",
+      "sha256": "7a1baf16d5de6dfea685b704943ba1df098ea157f50d647333d8ff8976cfda04"
+    },
+    {
+      "path": "traffic_eval/holdout_v2/__init__.py",
+      "sha256": "eb75d09c71c9403dee72bed2bafb754c5e6a5b43427708d392eae4409c370da9"
+    },
+    {
+      "path": "traffic_eval/holdout_v2/freeze.py",
+      "sha256": "37b9a199307f8a3429440c3e7a71b04d02fb9b34aa0dcbd78a88793b15deff0e"
+    },
+    {
+      "path": "traffic_eval/holdout_v2/official_adapter.py",
+      "sha256": "c820e2890fb7c60442525bbdd31c7c44cf14eb5ec28e0664151e2b8b820fb760"
+    },
+    {
+      "path": "traffic_eval/holdout_v2/official_run.py",
+      "sha256": "2196ecad56a86499aa429d1d044a10c60c70ed91855b2e47f6c45da5b37f7589"
+    },
+    {
+      "path": "traffic_eval/holdout_v2/registry.py",
+      "sha256": "b646ff58e8ae537ffa9b9756a2085bb6b05ad5664ee2300fa33c253c19831d7a"
+    },
+    {
+      "path": "traffic_eval/holdout_v2/validation.py",
+      "sha256": "eb8417a55845570797c86e03060c5992868881b5513838ee812f88c82405591a"
+    },
+    {
+      "path": "traffic_eval/retrieval/__init__.py",
+      "sha256": "84fe186cb68da25bbaf5d39bca565df383573887f7232a18735bb7ff7c89bc21"
+    },
+    {
+      "path": "traffic_eval/retrieval/ablation.py",
+      "sha256": "9e95da9dfb773e04adb18212927c96135a01372c548a2d75d9293ba23955a0c4"
+    },
+    {
+      "path": "traffic_eval/retrieval/embedding_vector_ablation.py",
+      "sha256": "e9daa0a2b13617a35ebf9a7a37a986b8023da4b813bce16a2780dc8c4500f2f6"
+    },
+    {
+      "path": "traffic_eval/retrieval/graph_validity.py",
+      "sha256": "d10af79a7e6a45d0940426e4ad8ad954a30753b2532552b05e77aa869c66b4b6"
+    },
+    {
+      "path": "traffic_eval/retrieval/legal_query_rewrite.py",
+      "sha256": "bd5218d7712874c411954ddd803781aceecf34b95a83b2d0aff91987fd4927ec"
+    },
+    {
+      "path": "traffic_eval/retrieval/phase4_retrieval.py",
+      "sha256": "bbe423e8263c9120d3c82c00aa977bb62af7b589305ae3a023197eb3dd7344b9"
+    },
+    {
+      "path": "traffic_eval/retrieval/phase4_targeted_rerank.py",
+      "sha256": "94db68111cf8d2b74dfdfa89beacbcf5c1561175dc1edcf0bf8c0fb2b248fecd"
+    },
+    {
+      "path": "traffic_eval/retrieval/phase5_graph_validity.py",
+      "sha256": "7d708692bf3c8e7a319e62203e9bd02193c2e5573ed1ed23d0cb7dc6f839b763"
+    },
+    {
+      "path": "traffic_eval/rf15_coverage/__init__.py",
+      "sha256": "d277cc6f10383f533c7fdfee7c2bc3fd57e739a62ee53680aada55dedccfc796"
+    },
+    {
+      "path": "traffic_eval/rf15_coverage/execution_contract.py",
+      "sha256": "8bb3b9540ae4b39f71c1e681a82a18035685af3d303cfe8924da7b9f37e3623d"
+    },
+    {
+      "path": "traffic_eval/rf15_coverage/manifest.py",
+      "sha256": "51bd38779ee60a805f27147e2a096d90e5df0a2f703b61aa09d7d2d226ccb9fd"
+    },
+    {
+      "path": "traffic_rag/__init__.py",
+      "sha256": "d18c3852369c5193567c31fd65c8f81b0e5cd31eee72a5994df50637eee85a24"
+    },
+    {
+      "path": "traffic_rag/api/__init__.py",
+      "sha256": "b2ffb50ae722b24cc2b7f59af4d202c64bfe19aa88273d5f3109d0c2f56ea6df"
+    },
+    {
+      "path": "traffic_rag/api/app.py",
+      "sha256": "ddc07bcba6b24acf14985f100e6003b38daebe72d791135499b45966b3563a92"
+    },
+    {
+      "path": "traffic_rag/api/local_main.py",
+      "sha256": "e7e0d32dd68e38a66a8a5221391b75fd93add802443d6e44c3ebb100a0d10771"
+    },
+    {
+      "path": "traffic_rag/api/main.py",
+      "sha256": "6809f533385c0519b68929671c7f492dfb96d93c747ce3c1a7ac6a63fb710bd3"
+    },
+    {
+      "path": "traffic_rag/api_usage/__init__.py",
+      "sha256": "7815f9e460c16c39b46c7b01a7e457396be2dbe1a1188b1dbc3d3fec6840cdb5"
+    },
+    {
+      "path": "traffic_rag/api_usage/__main__.py",
+      "sha256": "07b548d7bc19dcb6851f4e596c1c56c97645b78008ba16f193f0a37289841d62"
+    },
+    {
+      "path": "traffic_rag/api_usage/profiles.py",
+      "sha256": "bb7ce14a25d17d32adda328e8bb7b84e8b5ad600baeb19ccb28feadb67042d71"
+    },
+    {
+      "path": "traffic_rag/api_usage/tracker.py",
+      "sha256": "f3404064cf90ce9f400aabcb25ab88ad7b12d90a066efc0852450c4bd85c9e52"
+    },
+    {
+      "path": "traffic_rag/auth/__init__.py",
+      "sha256": "72b06b0eff208fc205b399c3fa87c07a34fb5e98e30c31e8db35ae5648362a41"
+    },
+    {
+      "path": "traffic_rag/auth/security.py",
+      "sha256": "f972812191ea634a8253ed7b79cad8d9889b28a03bd552b14d259e4337225129"
+    },
+    {
+      "path": "traffic_rag/backup/__init__.py",
+      "sha256": "69d017564e26adb1ce82790e9bbb76e3598e1f29a38b399f2b975b122b588206"
+    },
+    {
+      "path": "traffic_rag/backup/crypto.py",
+      "sha256": "da6f905a6623f20ec1b60b0d83f2e1819a4367bc58061d4ebd734026cc36cdfc"
+    },
+    {
+      "path": "traffic_rag/backup/health.py",
+      "sha256": "212c51dd351f648a5cea727eb60bde8bb87ab81362408be55c6c9a2e8b09c38f"
+    },
+    {
+      "path": "traffic_rag/backup/manifest.py",
+      "sha256": "2a82426d11ffd79bb72b50197d8b2c248596124acd74fc0f1a9fa8e1cbbd1da9"
+    },
+    {
+      "path": "traffic_rag/backup/runner.py",
+      "sha256": "e6936a1137ec57c48f0e52f4318a454ccc57bd73985ac8c54ca8f790f5580e01"
+    },
+    {
+      "path": "traffic_rag/commercial/__init__.py",
+      "sha256": "a62b44e4da36f226dae052bde5de689298832e60b6deb7d0e511e0be21d86f31"
+    },
+    {
+      "path": "traffic_rag/commercial/catalog.py",
+      "sha256": "38cd4400f137b5657c9aac8b639ab3ef50f9f042112ad7ae8642c54d675c937c"
+    },
+    {
+      "path": "traffic_rag/commercial/promotion.py",
+      "sha256": "1b6056a2afff2d14e5c8daa87fae8c2efee7073a0a764717eb231affdd75077e"
+    },
+    {
+      "path": "traffic_rag/config.py",
+      "sha256": "9dbf487a35a4966c7d91a4f994d17edcdbe03aeab84ca72cc565852f2646dd07"
+    },
+    {
+      "path": "traffic_rag/conversation/__init__.py",
+      "sha256": "c018a3902b03242ac3cce49636b75eb8791113e7b1d6df3f29b6140147a57eb1"
+    },
+    {
+      "path": "traffic_rag/conversation/context_fingerprint.py",
+      "sha256": "96f4a1715df409721e50f7dedebdc3a23f9545ad04e9756ebbc028e0aa15ab3b"
+    },
+    {
+      "path": "traffic_rag/conversation/context_guard.py",
+      "sha256": "e41b2feb237ca55fcc116352ec933c2dbc2248f96a90d35a600898ac5a1515aa"
+    },
+    {
+      "path": "traffic_rag/conversation/context_resolver.py",
+      "sha256": "d82f9b3e614826405c957a0cc622bf90a985d597f7e1c25589ab244895322439"
+    },
+    {
+      "path": "traffic_rag/conversation/existing_history_adapter.py",
+      "sha256": "710174ce2fa1818b08dc0edf6e3107b295352dbd7e0e95a9f124b25da747bfdc"
+    },
+    {
+      "path": "traffic_rag/conversation/schema.py",
+      "sha256": "fff775f58e3740544ee3ae0e09268d3f5c9b16a43a8f86ddecef7f2a19250a6d"
+    },
+    {
+      "path": "traffic_rag/conversation/validator.py",
+      "sha256": "d81d6a714b963371c03a8fba255159c7d73ba90fd47c811b3d6901db53054d21"
+    },
+    {
+      "path": "traffic_rag/corpus_release.py",
+      "sha256": "65e0ddb86bd30e065befe6322554eded4db63d0de9035025f35df779620added"
+    },
+    {
+      "path": "traffic_rag/deploy_check.py",
+      "sha256": "c1c156a24a5b9755b6e6a00ba7329c2e4fa746e60b7ecdeb548bad338a5e487d"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/__init__.py",
+      "sha256": "a7c554e07f69f8ec8f653a6a1d9e0a7e4d34396f5d600cac34582201d141487a"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/answer_benchmark.py",
+      "sha256": "afadee9522dbb62011bd997ce1b39acf01878ec0a1b582a1a6aba64de50bc9a6"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/gold_expansion.py",
+      "sha256": "15f68a786155731338ae055cd46ba226df321b20320991adff967333bddf9f24"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/gold_metadata_answer_scope_cleanup.py",
+      "sha256": "16ac03795f56d780bee126595b6f787137531716494ecad07da5f0489c922819"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/gold_metadata_cleanup_apply.py",
+      "sha256": "9c04f9dd5cad687fd41d51729efe104d23926f0980cc8315cb34bdda63b123cf"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/gold_metadata_cleanup_review.py",
+      "sha256": "1c61b905cbc36106664ca90c7a5f9f25e8d609bbd6f713696fc8d3e1e316d2d1"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/gold_review_apply.py",
+      "sha256": "07b9d2324f6d839b500e409cf003f6b6659a4e2edf3313af39da0535c9ec270e"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/gold_review_export.py",
+      "sha256": "3e86c8a89178de52547c9d28f40baffbc8daed2e57cf582ac617e5e6a72b57a0"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/production_e2e_benchmark.py",
+      "sha256": "74f8c0cf603f5b03be35595e23f48d1143b653c5352884e678d0e568b5504609"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/production_e2e_metrics.py",
+      "sha256": "4b60b70bb1a03d0ac46be1e19c29335a8266a323c7fc3c593536eeb38f8b64c6"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/production_e2e_reporter.py",
+      "sha256": "b76c61ac8d78fa7f611a197399eb022d987345bfb8f9af2981b7d795492b0deb"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/production_e2e_schema.py",
+      "sha256": "6475da4053cec5229ed6307e4b20958c8f8f5a21e97b03f86ea524075d5fa759"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/retrieval_benchmark.py",
+      "sha256": "5ffb4652f3f069de99acef1728c99630861bb2b5e35b5d6b1a3208745ffa6773"
+    },
+    {
+      "path": "traffic_rag/eval_ablation/schemas.py",
+      "sha256": "f396242c4ab2fbb268e40529e437954b880f6f21917faca3a05f35be1f348345"
+    },
+    {
+      "path": "traffic_rag/graphiti_sidecar/__init__.py",
+      "sha256": "b49db85a25a69c81e98a9503666f6b36ecc8932faea2f04ea8ff38999fbc2bbb"
+    },
+    {
+      "path": "traffic_rag/graphiti_sidecar/builder.py",
+      "sha256": "826764bb0326a05fc786245a0e49883b372d4c5906d1b5a536f172fece8bab4c"
+    },
+    {
+      "path": "traffic_rag/graphiti_sidecar/evidence_filter.py",
+      "sha256": "1ffe6c1f281049abb5d9be489434ad071dc72ac8572fcce151bf47133473372d"
+    },
+    {
+      "path": "traffic_rag/graphiti_sidecar/expander.py",
+      "sha256": "f086ba2d6c5851274d6e9a7bbd613731a00558e2630624c0389eccd0e66d9673"
+    },
+    {
+      "path": "traffic_rag/graphiti_sidecar/schema.py",
+      "sha256": "7c4fae9cf01dbbf7668a8634503ec115a8e61f2d079d7c12b5aac8cb4e9a7964"
+    },
+    {
+      "path": "traffic_rag/graphiti_sidecar/validator.py",
+      "sha256": "4bd2290ce3de770787a9110e5a775a25f281c1d61430dbf80c799aa9205acba7"
+    },
+    {
+      "path": "traffic_rag/intake/__init__.py",
+      "sha256": "3e31939c0efb83a9a7af0fa2157093828946f4dbb288546a982f17014ce59c63"
+    },
+    {
+      "path": "traffic_rag/intake/clarification.py",
+      "sha256": "fbf82ce4fbce8aa1ebfee67482a0d6007b947acef14217f708d2cbac611dd957"
+    },
+    {
+      "path": "traffic_rag/intake/classifier.py",
+      "sha256": "ef3f9247117191e5d9e2382de2fd542e06d8b14e968d9ede71d284a5323e9d09"
+    },
+    {
+      "path": "traffic_rag/intake/intent_catalog.py",
+      "sha256": "463318f39bbfe0468bb588584a451d0819779d724f1c99f2bc4df252c4b1d56d"
+    },
+    {
+      "path": "traffic_rag/intake/local_matcher.py",
+      "sha256": "c6fcd05f492aa099c4f842c9c8197156c539b6f7fc4f8778a31b05d26dedc975"
+    },
+    {
+      "path": "traffic_rag/intake/policy_agent.py",
+      "sha256": "29c27b9800d1357bbcd60e18ba12379df151287cd4bdd24a1345d4c1648d3cf8"
+    },
+    {
+      "path": "traffic_rag/intake/resolved_query.py",
+      "sha256": "0669546f49b25c352013af143a0c5935352a6be977924faa2110932a6e0ca60c"
+    },
+    {
+      "path": "traffic_rag/intake/slot_extractor.py",
+      "sha256": "878259bf910b4cc485c2e75fc8f49d17f10a96ab1dc298b8eb2f15195fb33fae"
+    },
+    {
+      "path": "traffic_rag/integrations/__init__.py",
+      "sha256": "a5fbfe32d5cf7c580887f060f860bde3e6dbaf0cf4257f8d1ee4ad437fd5851c"
+    },
+    {
+      "path": "traffic_rag/integrations/supabase.py",
+      "sha256": "22e07a819fe39a9d0b8c75c47ace3ba85a9e409ae244e2c352f60d7cd198842a"
+    },
+    {
+      "path": "traffic_rag/legal_evidence/__init__.py",
+      "sha256": "533d517fd5eed39e29db35f6d6056d9332208f7c987e0253093a524b0ae1c07a"
+    },
+    {
+      "path": "traffic_rag/legal_evidence/citation_auditor.py",
+      "sha256": "8650c09f726787ac85cd31e118f4c34469359593e29463918571431177a3bcb2"
+    },
+    {
+      "path": "traffic_rag/legal_evidence/evidence_pack_builder.py",
+      "sha256": "9eea3aee84b226479349a8062f22748ae6c8116816ad1479237b1d7052ed1d04"
+    },
+    {
+      "path": "traffic_rag/legal_evidence/location_resolver.py",
+      "sha256": "3935539e20e92cddfb94abcd40540866ea4733635a66593c252d6506eaec2950"
+    },
+    {
+      "path": "traffic_rag/legal_evidence/repair_policy.py",
+      "sha256": "9788c5f68e07a738ee11583bed767aebd991c98bbe1e5bd0bd301234fc731a3b"
+    },
+    {
+      "path": "traffic_rag/legal_evidence/rf15_adapter.py",
+      "sha256": "4c007ba013ccb18289e572243b7d4a862a1b6849fc5fdfa2b78f95652803fbfe"
+    },
+    {
+      "path": "traffic_rag/legal_evidence/runtime_adapter.py",
+      "sha256": "73bd2a6c8ff518b10a02f59d3049c8cd56e938fe2e8e9f8f36e6ea2ca42a42bd"
+    },
+    {
+      "path": "traffic_rag/legal_evidence/schema.py",
+      "sha256": "ace2855a2df9c5bb8a5455031df9448da01a6f3abbec585b31fb7cc89eeea068"
+    },
+    {
+      "path": "traffic_rag/legal_evidence/store.py",
+      "sha256": "bd98d40913b121137e8b20294bbe2458dbbdbbb1a5f2cd494712d35d2cbd5421"
+    },
+    {
+      "path": "traffic_rag/legal_evidence/subtree_fetcher.py",
+      "sha256": "c84812ae8fd90aa518161e8c6d0fb7cec7c8237172f766a4f74f7c74a2c812bc"
+    },
+    {
+      "path": "traffic_rag/legal_index/__init__.py",
+      "sha256": "3bfe3e2c5e00186b41309c3f292b5e4f7e96075bc457f9ecb544239900ececdb"
+    },
+    {
+      "path": "traffic_rag/legal_index/builder.py",
+      "sha256": "2e9aa504a372eeae2cd40ad415fedf5b3fe1d60e7ce0e87dcf665804d408ab44"
+    },
+    {
+      "path": "traffic_rag/legal_index/parser.py",
+      "sha256": "bac739c821ffb7d2f5a0e34a4a6deb56ea31a7e5a08d659af86c7f38398da587"
+    },
+    {
+      "path": "traffic_rag/legal_index/schema.py",
+      "sha256": "68d15719ce9f25ffde8f4a2758ef9b89b9283dff93af1f80f2f13636539d7753"
+    },
+    {
+      "path": "traffic_rag/legal_index/store.py",
+      "sha256": "367fddab20f3cd716dc842e55f2b524e9c75419fe3cda789ae8eaada53a75cb0"
+    },
+    {
+      "path": "traffic_rag/legal_index/validator.py",
+      "sha256": "801e46d40b77e383e325dccb6e7e7a764f2dfa4535db4cafc90f1ce9d9da64d9"
+    },
+    {
+      "path": "traffic_rag/monitoring/__init__.py",
+      "sha256": "b2f9ffa2653d7d01e755d4f0f6b34b61c9d8d350c7d4d16bfb49a4a4d7d3e6e9"
+    },
+    {
+      "path": "traffic_rag/orchestration/__init__.py",
+      "sha256": "6f34dd0444c777a0ee097c34cc77bcc362fa145575f3062784e8ccf7b5dea0ac"
+    },
+    {
+      "path": "traffic_rag/orchestration/langgraph_nodes.py",
+      "sha256": "eb773b772abd4647faf355c0f4aab8a6c49ebed26f93401a6a7bbf2c399a57df"
+    },
+    {
+      "path": "traffic_rag/orchestration/langgraph_runtime.py",
+      "sha256": "e71ae0d8ccde8d0d5643571cdc793cf43e90701d3a9f9d96ebf52a0ac2a22bfe"
+    },
+    {
+      "path": "traffic_rag/orchestration/langgraph_state.py",
+      "sha256": "f8301e294f7732099d41e60361a50e89e6338b5b069229f0a50a41c9d1ccf3ac"
+    },
+    {
+      "path": "traffic_rag/orchestration/langgraph_trace.py",
+      "sha256": "85e39f5a1c3adc492dffc9e6f8b870e9aad4fa2824b8033aafe1127a9b14ef84"
+    },
+    {
+      "path": "traffic_rag/orchestration/thin_langgraph.py",
+      "sha256": "eb0a49a0ca5415c5326ec88d372bafeaf7435b8e8cfc2bf799c1a0b0445f3cef"
+    },
+    {
+      "path": "traffic_rag/outcomes.py",
+      "sha256": "e7ade05f401bac956a9bbc7e0ab0b74cb5f060824daf52fe9d5e2d6f341d720b"
+    },
+    {
+      "path": "traffic_rag/query_understanding/__init__.py",
+      "sha256": "0e8160b26597d143ca73cb286baff9bb777b1fc66e7be99d479787121fe07a71"
+    },
+    {
+      "path": "traffic_rag/query_understanding/legal_evidence_profiles.py",
+      "sha256": "3943be7b363f533fcaf5e94ed7505fcd429cc5978aa2431269a88b7b1eeff5ff"
+    },
+    {
+      "path": "traffic_rag/query_understanding/parser_v2/__init__.py",
+      "sha256": "a35a4fe408507928e2644995caef3255dac0613ca65e1534330f16ae3585c362"
+    },
+    {
+      "path": "traffic_rag/query_understanding/parser_v2/adapters.py",
+      "sha256": "a77acd641011af242522f279f7124656e992c7f1c1dd257508bd06fa38746c63"
+    },
+    {
+      "path": "traffic_rag/query_understanding/parser_v2/context_rules.py",
+      "sha256": "a87ebe087b8c98e1af33735cf9617957a6a98735ed2f3c32cafce1ec57961f70"
+    },
+    {
+      "path": "traffic_rag/query_understanding/parser_v2/diff.py",
+      "sha256": "bd866aba7cb18e0e0aa9db680796305a581ba5786b433419fc17c32cb83b8ed1"
+    },
+    {
+      "path": "traffic_rag/query_understanding/parser_v2/intent_rules.py",
+      "sha256": "63914a08bf738530cfacceb2a2ec17122a2e855fb9393d7bcce3719fd715fbd9"
+    },
+    {
+      "path": "traffic_rag/query_understanding/parser_v2/normalize.py",
+      "sha256": "3bc6b435c8ad5dae12130cd10f223c0ec9dfab2beda903646533e9d8258377c9"
+    },
+    {
+      "path": "traffic_rag/query_understanding/parser_v2/parser.py",
+      "sha256": "074b0e6a60cfacd2b50ea2b1940298566dca86eb4e969b301e28d59ab4901518"
+    },
+    {
+      "path": "traffic_rag/query_understanding/parser_v2/quantities.py",
+      "sha256": "0351f4408639d14128c13d25a33e374abe104f5990c96251881e792d96f108c5"
+    },
+    {
+      "path": "traffic_rag/query_understanding/parser_v2/query_type.py",
+      "sha256": "0df457f4164f0963205bcbcf5c40eea10869ccff312c23a3dd17a780e600cc6e"
+    },
+    {
+      "path": "traffic_rag/query_understanding/parser_v2/rollout.py",
+      "sha256": "f8bf008f5c1d095879140884d8c2ff3a63e83ef347f87db3df75845a3663791e"
+    },
+    {
+      "path": "traffic_rag/query_understanding/parser_v2/schema.py",
+      "sha256": "b3cb4e5ab41b608f2fed66f4e444adabfea9e2e74ebe487a2dd0d209b5b5ae97"
+    },
+    {
+      "path": "traffic_rag/query_understanding/parser_v2/segmenter.py",
+      "sha256": "9fe6651c4aff1773af144e31f9527c5cf8a29cc45bbf1c186a24c38308dcd96b"
+    },
+    {
+      "path": "traffic_rag/query_understanding/query_decomposer.py",
+      "sha256": "aaeac34d1e5245b44b71cbf5d15c7bd3dfd71f9fba23ad89ff0d300267c39b87"
+    },
+    {
+      "path": "traffic_rag/query_understanding/rf15_audit.py",
+      "sha256": "70381b3b2ac98e1248a0513098e0166ed8117d9d49e49dc0b4d241273517acb9"
+    },
+    {
+      "path": "traffic_rag/query_understanding/rf15_continuation.py",
+      "sha256": "18f8aecad2a09b7700628434f9fa96761111e89e2f1a48eed4970d27dd6ce14b"
+    },
+    {
+      "path": "traffic_rag/query_understanding/rf15_flags.py",
+      "sha256": "146af738531e8641103d71de8a75623248cdce66db72a762ab8cb18346a2a134"
+    },
+    {
+      "path": "traffic_rag/query_understanding/rf15_leaf_policy.py",
+      "sha256": "95ce5b0a9ca79813fcbae988e0f0e8a21f8005c8911cd221455b2393f81d7176"
+    },
+    {
+      "path": "traffic_rag/query_understanding/rf15_leaf_verifier.py",
+      "sha256": "6764b6ef55213ee9d833390917523941c4bad47ffd762cd2d1069d71bc83897b"
+    },
+    {
+      "path": "traffic_rag/query_understanding/rf15_multi_planner.py",
+      "sha256": "7c814da2e6b713dc376f111109661aa106d1e40f62c4be2acd1165bc1ac3256b"
+    },
+    {
+      "path": "traffic_rag/query_understanding/rf15_planner.py",
+      "sha256": "00c126bfcee1cfd7fc70940de4dec6b180a8df3a809fef08c4045471202024c5"
+    },
+    {
+      "path": "traffic_rag/query_understanding/rf15_schema.py",
+      "sha256": "a3294ad65f0a998d36508e3c30e827b4c9c7c60c86af1fc3ed4739559f85c3a3"
+    },
+    {
+      "path": "traffic_rag/query_understanding/rf15_scope_policy.py",
+      "sha256": "c895092a42eff494075e78102aaf5cb89432befc330b91afe06d0ff7d9a3c848"
+    },
+    {
+      "path": "traffic_rag/query_understanding/rf15_slot_assistant.py",
+      "sha256": "6483145a2fe6ab760dd147a3f82576dd132a2fc254fa1924251518be71efa393"
+    },
+    {
+      "path": "traffic_rag/query_understanding/scenario_router.py",
+      "sha256": "12fa4b035ec7b1330ae170e33ef97eab469c5740a56a418882eb9c66cb9db450"
+    },
+    {
+      "path": "traffic_rag/query_understanding/scenario_schema.py",
+      "sha256": "d4e76678adaa4f3384dd18d3d0ee517cad7e3f5929274a97cb66d166f1bab55e"
+    },
+    {
+      "path": "traffic_rag/query_understanding/situation_parser.py",
+      "sha256": "f36102be727ff055f45e033dcff55be98c5981bd170fe975cb64cb57d164856a"
+    },
+    {
+      "path": "traffic_rag/query_understanding/traffic_ontology.py",
+      "sha256": "214b832ecf562e4d873970266f1452700e84d8b3e6a687270dac8734518637de"
+    },
+    {
+      "path": "traffic_rag/queue/__init__.py",
+      "sha256": "50d0ca0ebf663125287a28981975fb8870496f6745c1942c50d3100a130417cf"
+    },
+    {
+      "path": "traffic_rag/queue/service.py",
+      "sha256": "72fccaa550abb3dd32145837b26366c03b2a6d298ef926f5ff7678957e7d0c9f"
+    },
+    {
+      "path": "traffic_rag/repositories/__init__.py",
+      "sha256": "cddd2a5a23d765bad3ca4f7c9a2745d68097e85907a8c926a6d2303607fb3b00"
+    },
+    {
+      "path": "traffic_rag/repositories/analytics.py",
+      "sha256": "7af8a39ff0191997b26d71ffd27ed3eac6ad13cc7f8546cf7226576259f54c65"
+    },
+    {
+      "path": "traffic_rag/repositories/chat_history.py",
+      "sha256": "70640c7462395262b25e1164b7c526afbdf926f1e1596556f3a379dcf0707e9c"
+    },
+    {
+      "path": "traffic_rag/repositories/clarification.py",
+      "sha256": "2fc82bea25096b4aca961265f7d65e86100e7ebe2427c411ac03dd1291767856"
+    },
+    {
+      "path": "traffic_rag/repositories/conversation_memory.py",
+      "sha256": "8dafd45a8757bb18b436a567224c341943cdf22db20f8cb8d39ff0521e697b01"
+    },
+    {
+      "path": "traffic_rag/repositories/demo_history.py",
+      "sha256": "1dfe5fb2f8f3fe2effa2ec2555fc4be54043f99e0207d692b09d53276a37e390"
+    },
+    {
+      "path": "traffic_rag/runtime/__init__.py",
+      "sha256": "cb832d2c4f566813034bb090a1bf5b596aed43c76cef33673d129aea7cff1552"
+    },
+    {
+      "path": "traffic_rag/runtime/cache.py",
+      "sha256": "56b5dc2cefbcc7fa30bb38230867088e1073f4e9dcb9e25f2aa27df641a97b88"
+    },
+    {
+      "path": "traffic_rag/runtime/citations.py",
+      "sha256": "b5ea81a511aec2b01c873aac8cefd0891e3038ff7171c9281214ddff45233105"
+    },
+    {
+      "path": "traffic_rag/runtime/conversation_memory.py",
+      "sha256": "f724cea40833ab53a3e1f01d3fc02024e30bafc412f50b73730135976ff535a5"
+    },
+    {
+      "path": "traffic_rag/runtime/deterministic_penalties.py",
+      "sha256": "dc6870945fb7695caab4ab380cae4368f4d347a569be003506828ca7bfa81532"
+    },
+    {
+      "path": "traffic_rag/runtime/e5_retriever.py",
+      "sha256": "89e58b697f48b642bd5aaaa8f760d7032c55dad5aa00ad24221415af934896ca"
+    },
+    {
+      "path": "traffic_rag/runtime/evidence_gate.py",
+      "sha256": "97d0db107c9891b0730cd7a04119f99b3b689f877b12062c41827af5729ba6c1"
+    },
+    {
+      "path": "traffic_rag/runtime/explicit_reference_gate.py",
+      "sha256": "3916ecc066dd878add9b886812235768ae2bb8946583526af16ac5e8873e6141"
+    },
+    {
+      "path": "traffic_rag/runtime/external_worktree_cleanup.py",
+      "sha256": "f99171155d35c1d5a892f31d9ffcc059027649ceea5c0ba1c1b3f45d515e629b"
+    },
+    {
+      "path": "traffic_rag/runtime/framework_canary.py",
+      "sha256": "5cfd79ead5e48c77290cb39522b3a810bbd4094cf8173c6ca274495c4790dbb8"
+    },
+    {
+      "path": "traffic_rag/runtime/framework_controlled_canary.py",
+      "sha256": "038557af810cffcd9b4f4629317ce81c2b0667a5fb343e9d123a4dcf3e9fe60a"
+    },
+    {
+      "path": "traffic_rag/runtime/framework_default_promotion.py",
+      "sha256": "7905d835a743723a423644d8b6a508fc9e81b111f43114bb9c7a74f48a4f2227"
+    },
+    {
+      "path": "traffic_rag/runtime/framework_maintenance_baseline.py",
+      "sha256": "a4dc53288f79e3baeb474c16f017999ed18fa38da6393186dffd937d9b24f4cd"
+    },
+    {
+      "path": "traffic_rag/runtime/framework_post_promotion_monitoring.py",
+      "sha256": "0e2c7ae6ff7beabebc68319a42848504fb39f3b24166af1e6e0fbd0162944bda"
+    },
+    {
+      "path": "traffic_rag/runtime/framework_rollout.py",
+      "sha256": "67ad138052e57172593cf498b17694beebc69192f6681c4ec20ce0569cf77e9b"
+    },
+    {
+      "path": "traffic_rag/runtime/gemini.py",
+      "sha256": "76b1c376330644fa18488a763f175f1aa3305faa3d6ebdba96f30a992dbbf1c9"
+    },
+    {
+      "path": "traffic_rag/runtime/graphiti_canary.py",
+      "sha256": "31a4a0321dc8252c05e8746af47a6409d04e6420c548de519c0d05a0d5591d9b"
+    },
+    {
+      "path": "traffic_rag/runtime/graphiti_maintenance_baseline.py",
+      "sha256": "4d316969173e232e776efb9d9997ee93ca6e65395a3c52c23a52e0fe4581cffb"
+    },
+    {
+      "path": "traffic_rag/runtime/graphiti_post_attach_monitoring.py",
+      "sha256": "fc3d33d4bfa2f5870f1cdd89ae934574dc5a321be9b733d0b631f072e132d690"
+    },
+    {
+      "path": "traffic_rag/runtime/graphiti_production_attach.py",
+      "sha256": "e501d2a212dedfdb3640b6104b87615babc6561cc667ad2d62c1fdff81865530"
+    },
+    {
+      "path": "traffic_rag/runtime/graphiti_sidecar_bundle.py",
+      "sha256": "2fe4efd1681c86e351e324b4a48adb414832e6b4b8154db629d811795a77321b"
+    },
+    {
+      "path": "traffic_rag/runtime/graphiti_sidecar_experiment.py",
+      "sha256": "d3318a4403485dc4ede6026c9f26ba5cb31ab54f84b90ec70d8dd1c1db7cf762"
+    },
+    {
+      "path": "traffic_rag/runtime/graphiti_sidecar_runtime.py",
+      "sha256": "2d3dfe467db9a117593dcb46b79a868ff8eb16a4bc37e27ca3b3bfbe45c3c0ea"
+    },
+    {
+      "path": "traffic_rag/runtime/langgraph_canary.py",
+      "sha256": "ba5528cda3b6e4959758d6dd421a00e616a3400cdd4264b6ce24a614686e3871"
+    },
+    {
+      "path": "traffic_rag/runtime/langgraph_canary_package.py",
+      "sha256": "33b53d1cfd24a09c4473c6d7db7ab4b501ae0c29af5806bd41558e6a5e4aec34"
+    },
+    {
+      "path": "traffic_rag/runtime/langgraph_controlled_canary.py",
+      "sha256": "26e67288d8dbd20dd0716aff02a1b0639ce8adf031e99eb09b6a3f21e9f98f77"
+    },
+    {
+      "path": "traffic_rag/runtime/langgraph_dispatcher_adapter.py",
+      "sha256": "77a5a7f7a315ce8842a96551a0431871e5c0281a54e08967fa109f47fee6a281"
+    },
+    {
+      "path": "traffic_rag/runtime/langgraph_experiment.py",
+      "sha256": "914e46a68dc7b3e95b0c1be7a71d57d55ac58721e9cd08c1e8c272ea3dc89335"
+    },
+    {
+      "path": "traffic_rag/runtime/langgraph_production_adapter.py",
+      "sha256": "059221fc70521d6430bb61e56008ba056d2f9ac14a7741bcc9bd073555af3b35"
+    },
+    {
+      "path": "traffic_rag/runtime/langgraph_rollout_bundle.py",
+      "sha256": "52ae80819199e2c76b0d12c04a53b80ce04cb0913f21fa62108a752a21538b7a"
+    },
+    {
+      "path": "traffic_rag/runtime/legal_candidate_gate.py",
+      "sha256": "856aa8bcf8be02d8bfe22df828f9eea7ceff301032125abb846acd025fea6893"
+    },
+    {
+      "path": "traffic_rag/runtime/legal_candidate_selector.py",
+      "sha256": "11c53b5d9403b06f4736a70ad6c6f72a4cf28df93a8c8c3d8f9d991847e0badf"
+    },
+    {
+      "path": "traffic_rag/runtime/legal_candidate_verifier.py",
+      "sha256": "787f737b8793f782535411851ed4ced303cc562aeb4c81ad093a352434170acb"
+    },
+    {
+      "path": "traffic_rag/runtime/legal_claims.py",
+      "sha256": "c20fc0b8492623eb99e0bf49346809e59bbb45424b07d2e59beee1ba76a67b4e"
+    },
+    {
+      "path": "traffic_rag/runtime/legal_reranker.py",
+      "sha256": "3cddd8ebded5530da3a587026602bc963775ae749643b73aba699e65ae629c9c"
+    },
+    {
+      "path": "traffic_rag/runtime/live_canary_capture.py",
+      "sha256": "2c8d1de1677e27be72afbde6c4cd5f6cf21930bc5f0f5188075d00c963fb19ee"
+    },
+    {
+      "path": "traffic_rag/runtime/model_roles.py",
+      "sha256": "3cac34d150d8f4aee1063f4a5b36268cd1bebeaccd658753c9de46f33c69050c"
+    },
+    {
+      "path": "traffic_rag/runtime/onnx_reranker.py",
+      "sha256": "d5e3c0d351f7846b02ef614d4984401ea1928b89718da49d8a9ab19416fec586"
+    },
+    {
+      "path": "traffic_rag/runtime/pre_langgraph_retriever.py",
+      "sha256": "ac0f7f0d12e5a61066122cb87455e3485db9cee5bcb1108afc84a4f90a731bac"
+    },
+    {
+      "path": "traffic_rag/runtime/release_cleanup.py",
+      "sha256": "ecb53f2a7c6918c6189381031d73a6bf4682b2a826915501a9811fe1a8ba74f8"
+    },
+    {
+      "path": "traffic_rag/runtime/release_freeze.py",
+      "sha256": "bbee1e7898f47010b0e32478f264db8386d95107f9bfab0739b0c4981a1b0a1d"
+    },
+    {
+      "path": "traffic_rag/runtime/retriever.py",
+      "sha256": "26e79cb63f0ffd59a9a9282f0e0092cd21f861bbbf0dcc2299955503baac949f"
+    },
+    {
+      "path": "traffic_rag/runtime/reviewed_general_answers.py",
+      "sha256": "dfd0d38cbba669a7bda936cd7966f9b64c3758573a3c5c3c034e9064f8170a73"
+    },
+    {
+      "path": "traffic_rag/runtime/rf13_flags.py",
+      "sha256": "e07d7e9a8169ca73d98d18f853d8946ee0de95bea4ec5ef4ccdd434aad1f6f74"
+    },
+    {
+      "path": "traffic_rag/runtime/rf13_observation.py",
+      "sha256": "559e4631d017f42dd3e21470e33cf4f9f5f427c2107961a8f7dd314fd5296d5f"
+    },
+    {
+      "path": "traffic_rag/runtime/rf13_redaction.py",
+      "sha256": "6cc1654be8358fdb6196e5e771dbac06098464e0f1bd5331c4c87259694c3b0e"
+    },
+    {
+      "path": "traffic_rag/runtime/rf13_rollback.py",
+      "sha256": "f29f794e7766532574f883cd6522116b5152ca880516f4bfc91cc14532ee87b3"
+    },
+    {
+      "path": "traffic_rag/runtime/rf13_rollout.py",
+      "sha256": "1de15d02d4703d502e1a06d484ff6a13ed8ef2f2e8b6c32d0238bd84fc08d5f0"
+    },
+    {
+      "path": "traffic_rag/runtime/router.py",
+      "sha256": "bce4861c0cc7ae503e8912e2673b74a4c500e64e37ea56a8e22047fa0b7478e7"
+    },
+    {
+      "path": "traffic_rag/runtime/source_verification.py",
+      "sha256": "f3bce737ad94dc69862cdb526e70db67306f1ffc781ae941a1e3ad771cd54ef2"
+    },
+    {
+      "path": "traffic_rag/security/__init__.py",
+      "sha256": "e57789982baea2dfcee20fdbf09feebf2c95cfe077ada79283ebbe0248261aa8"
+    },
+    {
+      "path": "traffic_rag/security/chat_policy.py",
+      "sha256": "36858f22f2b8b61dad1cf44481ca0927bb9c102d9d540ece724d9321f6fb660d"
+    },
+    {
+      "path": "traffic_rag/security/content_encryption.py",
+      "sha256": "eda17186dc85b2dc743d3c83503e2b23ceb221d4a80f4aa67fa4f3dec4a4146f"
+    },
+    {
+      "path": "traffic_rag/security/disclosure_guard.py",
+      "sha256": "5d51d04fd83946509e021e1980b3faa0569f327b9350b7b29ec45dd6edf6a3dd"
+    },
+    {
+      "path": "traffic_rag/security.py",
+      "sha256": "63be80f0037d4d985041417140d65c54ca1527fc230d43c41b2183674826dc46"
+    },
+    {
+      "path": "traffic_rag/state.py",
+      "sha256": "f097b1cdc80ae0a8294d4491bc4af820727ae0dc90ab5d524d8b8879235767d7"
+    },
+    {
+      "path": "traffic_rag/storage/__init__.py",
+      "sha256": "77a5fd8cf819140a3f2130631c27abcb8d2ab0550d61b0ce2681e7aefde11739"
+    },
+    {
+      "path": "traffic_rag/storage/sqlite.py",
+      "sha256": "1a44d906cbec2394bce85c5f4b732429fd71e588b76a413607e78787fe25cd77"
+    },
+    {
+      "path": "traffic_rag/storage/sqlite_store.py",
+      "sha256": "d7bf2dadd5abbd72331a1f766687464d00a17b7a5794c6fc822cb215752e509b"
+    }
+  ],
+  "corpus_files": [
+    {
+      "path": "corpus_v1_chunks.jsonl",
+      "sha256": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e"
+    },
+    {
+      "path": "corpus_v1_bm25.json",
+      "sha256": "23f0057ecab81ed351a78143566f7ba1225dfb1a01856c509c2d29da8288e8e8"
+    },
+    {
+      "path": "corpus_v1_lookup.json",
+      "sha256": "1ecc506c4c5754544cebaddf68da627c5d8ef2c1409482b6e7c8be4633201fcd"
+    },
+    {
+      "path": "corpus-manifest.json",
+      "sha256": "18c748406fe30ba045f7b11c9408fe96bb601e128febad1fba02a1fa084975fa"
+    }
+  ],
+  "model_sha256": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052",
+  "disk": {
+    "total": 10737418240,
+    "used": 8117145600,
+    "free": 2620272640
+  },
+  "observed_at": "2026-10-10T02:11:08.375470+00:00",
+  "local_head": "359ac9c8b02f56669f16fea93808f4bdd77997ee",
+  "branch": "wip/pre-demo-no-auth-ip-history",
+  "dirty_entry_count": 908
+}
