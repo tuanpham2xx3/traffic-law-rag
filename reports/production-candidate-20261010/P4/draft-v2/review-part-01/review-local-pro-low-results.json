@@ -1,0 +1,672 @@
+{
+  "provider": "9router-antigravity",
+  "model": "ag/gemini-3.1-pro-low",
+  "results": [
+    {
+      "id": "review_01",
+      "prompt_sha256": "daf0a20b4cc7599e34d9f36c9378812945a93d267ab33f4d13bfb48baaf1611c",
+      "ok": true,
+      "wire_sha256": "4dcb4c31b15b9a59cadcdc5be7c3428e2f7162dff11f6743e034e2ca749302b5",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_001\",\n      \"verdict\": \"pass\",\n      \"reasons\": [],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_002\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Expected_answer có nêu thông tin 'ban hành quy chuẩn kỹ thuật quốc gia về cơ sở bảo hành, bảo dưỡng xe cơ giới' nhưng không có required_fact nào trích dẫn nguồn để chứng minh cho thông tin này (required_fact đầu tiên trích dẫn thiếu vế này của nguồn).\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 13086,
+        "completion_tokens": 175,
+        "total_tokens": 13261,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3998
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_001",
+            "verdict": "pass",
+            "reasons": [],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_002",
+            "verdict": "reject",
+            "reasons": [
+              "Expected_answer có nêu thông tin 'ban hành quy chuẩn kỹ thuật quốc gia về cơ sở bảo hành, bảo dưỡng xe cơ giới' nhưng không có required_fact nào trích dẫn nguồn để chứng minh cho thông tin này (required_fact đầu tiên trích dẫn thiếu vế này của nguồn)."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 33313
+    },
+    {
+      "id": "review_04",
+      "prompt_sha256": "607e61636d2159f3d3714bae78e1955d96e0bb92207f65f335925ddb2e318f61",
+      "ok": true,
+      "wire_sha256": "b1e946995aae5bdccc36f37b52c5071c36539908c6e36c7cfa29431c48c1d6d0",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_007\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được trả lời đầy đủ dựa trên nguồn cung cấp.\",\n        \"Các required_fact trích xuất thông tin chính xác, đúng với source_quote.\",\n        \"Nguồn thông tin hoàn toàn khớp với hình ảnh PDF gốc.\",\n        \"Phân loại category 'multi_intent' phù hợp với hai ý trong câu hỏi.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_008\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được trả lời chính xác theo nội dung văn bản nguồn.\",\n        \"Các fact đưa ra đầy đủ và được trích dẫn (quote) đúng chuẩn, minh chứng cho câu trả lời.\",\n        \"Đối chiếu với PDF hình ảnh cho thấy OCR chuẩn xác và nội dung chính xác.\",\n        \"Thể loại 'multi_intent' phản ánh đúng hai yêu cầu hỏi về thời điểm có hiệu lực và nơi lưu văn bản.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 10856,
+        "completion_tokens": 280,
+        "total_tokens": 11136,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2132
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_007",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được trả lời đầy đủ dựa trên nguồn cung cấp.",
+              "Các required_fact trích xuất thông tin chính xác, đúng với source_quote.",
+              "Nguồn thông tin hoàn toàn khớp với hình ảnh PDF gốc.",
+              "Phân loại category 'multi_intent' phù hợp với hai ý trong câu hỏi."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_008",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được trả lời chính xác theo nội dung văn bản nguồn.",
+              "Các fact đưa ra đầy đủ và được trích dẫn (quote) đúng chuẩn, minh chứng cho câu trả lời.",
+              "Đối chiếu với PDF hình ảnh cho thấy OCR chuẩn xác và nội dung chính xác.",
+              "Thể loại 'multi_intent' phản ánh đúng hai yêu cầu hỏi về thời điểm có hiệu lực và nơi lưu văn bản."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 23484
+    },
+    {
+      "id": "review_07",
+      "prompt_sha256": "fc686c7af759ade5f76a093bf5bfcdbc03ca1eb4162d157c3bff1654e32e9908",
+      "ok": true,
+      "wire_sha256": "e80338b70a590513dfb91eb851a654b1f7c5fc16508260760a54d191a850176e",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_013\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được trả lời đầy đủ và chính xác bởi nguồn được cung cấp.\",\n        \"Các required_fact được trích xuất đúng và có source_quote chính xác, khớp với cả văn bản và hình ảnh PDF.\",\n        \"Phân loại category 'multi_intent' là phù hợp do câu hỏi có 2 ý rõ ràng: hỏi về nguyên tắc chung và hỏi về trường hợp cụ thể.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_014\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi và câu trả lời hoàn toàn bám sát vào nội dung của nguồn.\",\n        \"Các required_fact được xác định đầy đủ, chính xác cùng trích dẫn hợp lệ.\",\n        \"Hình ảnh PDF cung cấp khớp hoàn toàn với nội dung text.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 8938,
+        "completion_tokens": 258,
+        "total_tokens": 9196,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1503
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_013",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được trả lời đầy đủ và chính xác bởi nguồn được cung cấp.",
+              "Các required_fact được trích xuất đúng và có source_quote chính xác, khớp với cả văn bản và hình ảnh PDF.",
+              "Phân loại category 'multi_intent' là phù hợp do câu hỏi có 2 ý rõ ràng: hỏi về nguyên tắc chung và hỏi về trường hợp cụ thể."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_014",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi và câu trả lời hoàn toàn bám sát vào nội dung của nguồn.",
+              "Các required_fact được xác định đầy đủ, chính xác cùng trích dẫn hợp lệ.",
+              "Hình ảnh PDF cung cấp khớp hoàn toàn với nội dung text."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 16578
+    },
+    {
+      "id": "review_10",
+      "prompt_sha256": "dc165bbab1753d3014438f0c7fa28a64772338af6ecf8fb1778a9582aa3a4088",
+      "ok": true,
+      "wire_sha256": "8353bbe5b888e95dd7e9d18baaa499b213f2c8fadf3580ec12b30189f9e696eb",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_019\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được trả lời đầy đủ dựa trên nội dung nguồn cung cấp.\",\n        \"Nội dung Expected Answer và Required Facts phản ánh chính xác các điều kiện, ngoại lệ (trừ trường hợp cầu có thiết kế hạng mục dành riêng) và yêu cầu (đảm bảo an toàn điện, phòng chống cháy nổ, cắt điện theo yêu cầu) được quy định trong nguồn.\",\n        \"Các đoạn trích dẫn (source_quote) khớp hoàn toàn với nội dung text và hình ảnh PDF (trang 12, 13), chứng minh được các required_fact tương ứng.\",\n        \"Phân loại category 'multi_intent' phù hợp với câu hỏi yêu cầu giải đáp 2 vấn đề khác nhau về hầm đường bộ và cầu đường bộ.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_020\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi bám sát và được giải đáp trọn vẹn bởi nội dung của nguồn.\",\n        \"Các Required Facts trích xuất đúng các ý chính yếu: thời hạn tính bình thường, hệ quả khi quá hạn không ra quyết định xử phạt (không còn giá trị), và cách tính lại khi có hành vi trốn tránh/cản trở.\",\n        \"Source quotes hoàn toàn chính xác, tương ứng với đoạn văn bản được cung cấp và khớp với hình ảnh PDF đính kèm (trang 5).\",\n        \"Mọi actor, điều kiện và yếu tố thời gian đều được bảo toàn. Category 'multi_intent' phản ánh đúng bản chất câu hỏi có nhiều vế.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 11218,
+        "completion_tokens": 425,
+        "total_tokens": 11643,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2386
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_019",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được trả lời đầy đủ dựa trên nội dung nguồn cung cấp.",
+              "Nội dung Expected Answer và Required Facts phản ánh chính xác các điều kiện, ngoại lệ (trừ trường hợp cầu có thiết kế hạng mục dành riêng) và yêu cầu (đảm bảo an toàn điện, phòng chống cháy nổ, cắt điện theo yêu cầu) được quy định trong nguồn.",
+              "Các đoạn trích dẫn (source_quote) khớp hoàn toàn với nội dung text và hình ảnh PDF (trang 12, 13), chứng minh được các required_fact tương ứng.",
+              "Phân loại category 'multi_intent' phù hợp với câu hỏi yêu cầu giải đáp 2 vấn đề khác nhau về hầm đường bộ và cầu đường bộ."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_020",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi bám sát và được giải đáp trọn vẹn bởi nội dung của nguồn.",
+              "Các Required Facts trích xuất đúng các ý chính yếu: thời hạn tính bình thường, hệ quả khi quá hạn không ra quyết định xử phạt (không còn giá trị), và cách tính lại khi có hành vi trốn tránh/cản trở.",
+              "Source quotes hoàn toàn chính xác, tương ứng với đoạn văn bản được cung cấp và khớp với hình ảnh PDF đính kèm (trang 5).",
+              "Mọi actor, điều kiện và yếu tố thời gian đều được bảo toàn. Category 'multi_intent' phản ánh đúng bản chất câu hỏi có nhiều vế."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 27032
+    },
+    {
+      "id": "review_13",
+      "prompt_sha256": "6b97e9a57280eef2aa7d6fdfd33c8f3c7734fca4b29f4b0b18c31e17536029fd",
+      "ok": true,
+      "wire_sha256": "bb506bf92acc2887e42c2291346a60994767c2b1da2827b059402102e2784337",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_025\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được trả lời đầy đủ bởi nguồn cung cấp.\",\n        \"Câu trả lời dự kiến bao gồm đầy đủ các thông tin thu thập và mục đích của hệ thống camera giám sát.\",\n        \"Các required_facts trích dẫn đúng nguồn và chứng minh được nội dung trả lời.\",\n        \"Phân loại 'slang_missing_details' phù hợp do câu hỏi sử dụng từ ngữ thông tục 'mấy cái camera', 'lắp trên đường'.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_026\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được nguồn cung cấp trả lời chính xác và đầy đủ.\",\n        \"Câu trả lời dự kiến bám sát nội dung nguồn, nêu rõ các trường hợp áp dụng và điều kiện cần có của dự án.\",\n        \"Các required_facts được trích dẫn chính xác từ văn bản và hỗ trợ đầy đủ cho câu trả lời.\",\n        \"Phân loại 'slang_missing_details' chấp nhận được với cách diễn đạt 'Làm khu công nghiệp', 'gom xây', 'làm đường luôn'.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 12296,
+        "completion_tokens": 325,
+        "total_tokens": 12621,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2103
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_025",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được trả lời đầy đủ bởi nguồn cung cấp.",
+              "Câu trả lời dự kiến bao gồm đầy đủ các thông tin thu thập và mục đích của hệ thống camera giám sát.",
+              "Các required_facts trích dẫn đúng nguồn và chứng minh được nội dung trả lời.",
+              "Phân loại 'slang_missing_details' phù hợp do câu hỏi sử dụng từ ngữ thông tục 'mấy cái camera', 'lắp trên đường'."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_026",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được nguồn cung cấp trả lời chính xác và đầy đủ.",
+              "Câu trả lời dự kiến bám sát nội dung nguồn, nêu rõ các trường hợp áp dụng và điều kiện cần có của dự án.",
+              "Các required_facts được trích dẫn chính xác từ văn bản và hỗ trợ đầy đủ cho câu trả lời.",
+              "Phân loại 'slang_missing_details' chấp nhận được với cách diễn đạt 'Làm khu công nghiệp', 'gom xây', 'làm đường luôn'."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 21422
+    },
+    {
+      "id": "review_16",
+      "prompt_sha256": "ed380f9f481d6df498a007702350a86f216fc77edea24bffb4f6f5ab435f206f",
+      "ok": true,
+      "wire_sha256": "9a97e9cfb6854e5db333345d2c12e1bcaa0e03f02bd585e99cf228af8465f5ee",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_031\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Required_fact 1 có nêu điều kiện 'Khi đàm phán với đơn vị đang đầu tư, khai thác trạm dừng nghỉ không thành công' nhưng source_quote tương ứng đã bị cắt xén, chỉ bắt đầu từ 'cơ quan có thẩm quyền tổ chức đàm phán...' mà không chứa mệnh đề điều kiện trong văn bản gốc. Do đó quote không chứng minh được toàn bộ nội dung của fact.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_032\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Required_fact 2 có chứa ngoại lệ '(trừ khi có giấy phép lưu hành)' nhưng source_quote tương ứng đã bị cắt ngắn (dừng ở '...cho phép xếp hàng của xe'), bỏ sót đoạn 'trừ trường hợp có giấy phép lưu hành theo quy định của pháp luật' trong nguồn gốc. Do đó quote không đủ để chứng minh cho fact.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 13605,
+        "completion_tokens": 284,
+        "total_tokens": 13889,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3856
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_031",
+            "verdict": "reject",
+            "reasons": [
+              "Required_fact 1 có nêu điều kiện 'Khi đàm phán với đơn vị đang đầu tư, khai thác trạm dừng nghỉ không thành công' nhưng source_quote tương ứng đã bị cắt xén, chỉ bắt đầu từ 'cơ quan có thẩm quyền tổ chức đàm phán...' mà không chứa mệnh đề điều kiện trong văn bản gốc. Do đó quote không chứng minh được toàn bộ nội dung của fact."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_032",
+            "verdict": "reject",
+            "reasons": [
+              "Required_fact 2 có chứa ngoại lệ '(trừ khi có giấy phép lưu hành)' nhưng source_quote tương ứng đã bị cắt ngắn (dừng ở '...cho phép xếp hàng của xe'), bỏ sót đoạn 'trừ trường hợp có giấy phép lưu hành theo quy định của pháp luật' trong nguồn gốc. Do đó quote không đủ để chứng minh cho fact."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 33204
+    },
+    {
+      "id": "review_19",
+      "prompt_sha256": "111c28a0e99cdd4189d0905c0ca4f95096b2cfce701fd6f635c453d218ec6b19",
+      "ok": true,
+      "wire_sha256": "30762e46a26615f9ac7ba278c92d1d3168db481787ade8f8d16d72b01a2fb70b",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_037\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Quote của required_fact 1 bị cắt ngang, thiếu đoạn 'phù hợp với Quy chuẩn kỹ thuật quốc gia về báo hiệu đường bộ', do đó không chứng minh được ý 'cũng như Quy chuẩn kỹ thuật quốc gia về báo hiệu đường bộ' trong fact.\",\n        \"Quote của required_fact 2 bị thiếu đoạn 'xác định danh mục, quy mô, công suất, tính năng các phương tiện, thiết bị...', do đó không chứng minh được ý 'và xác định thông số phương tiện, thiết bị phục vụ quản lý, vận hành, khai thác' trong fact.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_038\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Quote của required_fact 1 bị thiếu đoạn 'để đáp ứng nhu cầu phát triển kinh tế - xã hội, bảo đảm lợi ích quốc gia, quốc phòng, an ninh', do đó không chứng minh được ý 'nhằm đáp ứng kinh tế - xã hội, quốc phòng, an ninh' trong fact.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 12430,
+        "completion_tokens": 307,
+        "total_tokens": 12737,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5027
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_037",
+            "verdict": "reject",
+            "reasons": [
+              "Quote của required_fact 1 bị cắt ngang, thiếu đoạn 'phù hợp với Quy chuẩn kỹ thuật quốc gia về báo hiệu đường bộ', do đó không chứng minh được ý 'cũng như Quy chuẩn kỹ thuật quốc gia về báo hiệu đường bộ' trong fact.",
+              "Quote của required_fact 2 bị thiếu đoạn 'xác định danh mục, quy mô, công suất, tính năng các phương tiện, thiết bị...', do đó không chứng minh được ý 'và xác định thông số phương tiện, thiết bị phục vụ quản lý, vận hành, khai thác' trong fact."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_038",
+            "verdict": "reject",
+            "reasons": [
+              "Quote của required_fact 1 bị thiếu đoạn 'để đáp ứng nhu cầu phát triển kinh tế - xã hội, bảo đảm lợi ích quốc gia, quốc phòng, an ninh', do đó không chứng minh được ý 'nhằm đáp ứng kinh tế - xã hội, quốc phòng, an ninh' trong fact."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 37500
+    },
+    {
+      "id": "review_22",
+      "prompt_sha256": "8fb36bd5d107569fab35129b0d40fb16cb9f22a8bca6be156676dd30430d0e47",
+      "ok": true,
+      "wire_sha256": "d03034f3357f4ac96c1a183d378c3ef2ca448dedac24297126ba4169152cf1cb",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_043\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Bản nháp không có dữ liệu câu hỏi, câu trả lời và các required_facts (lỗi missing_or_rejected_author_case).\"\n      ]\n    },\n    {\n      \"id\": \"pg100_044\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi rõ ràng và được trả lời trọn vẹn bởi nguồn.\",\n        \"Các required_facts bao quát đủ điều kiện về thời hạn, trường hợp chấp thuận và không chấp thuận; quote trích xuất chính xác từ văn bản và khớp với ảnh PDF chụp gốc.\",\n        \"Category 'procedure' là phù hợp vì nội dung miêu tả các bước xử lý nghiệp vụ, thao tác hành chính và thời hạn của cơ quan có thẩm quyền sau khi nhận đủ hồ sơ.\"\n      ]\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 9112,
+        "completion_tokens": 235,
+        "total_tokens": 9347,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2226
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_043",
+            "verdict": "reject",
+            "reasons": [
+              "Bản nháp không có dữ liệu câu hỏi, câu trả lời và các required_facts (lỗi missing_or_rejected_author_case)."
+            ]
+          },
+          {
+            "id": "pg100_044",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi rõ ràng và được trả lời trọn vẹn bởi nguồn.",
+              "Các required_facts bao quát đủ điều kiện về thời hạn, trường hợp chấp thuận và không chấp thuận; quote trích xuất chính xác từ văn bản và khớp với ảnh PDF chụp gốc.",
+              "Category 'procedure' là phù hợp vì nội dung miêu tả các bước xử lý nghiệp vụ, thao tác hành chính và thời hạn của cơ quan có thẩm quyền sau khi nhận đủ hồ sơ."
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 23422
+    },
+    {
+      "id": "review_25",
+      "prompt_sha256": "79ec05b7fdc480606d46711fa77f7fe05cabc3a9553b3dfbf7f443214d20f6bf",
+      "ok": true,
+      "wire_sha256": "0eb5b7b12b55ff8a093e6df420ab5b8594ac03655fe6190ced62c074bd2895bd",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_049\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Đoạn trích nguồn (chunk) bị lỗi cắt xén: phần mở đầu của khoản 3 nêu rõ 'thực hiện tiếp nhận, kiểm tra hồ sơ và xử lý như sau:' nhưng lại bỏ sót điểm a và b, nhảy thẳng đến điểm c. Điều này khiến câu trả lời cho câu hỏi 'Quy trình nộp và xử lý hồ sơ...' bị thiếu hoàn toàn các bước tiếp nhận, kiểm tra ban đầu.\",\n        \"Required fact số 2 ghi '...cấp chứng chỉ nếu đủ điều kiện' bị thiếu chi tiết quan trọng 'cấp chứng chỉ cho từng học viên' (bởi vì chủ thể nộp là tổ chức, việc bỏ sót có thể gây hiểu nhầm là cấp chứng chỉ cho tổ chức).\"\n      ],\n      \"missing_conditions\": [\n        \"Quy trình tiếp nhận hồ sơ trực tiếp và viết phiếu hẹn hoặc hướng dẫn hoàn thiện (điểm a khoản 3).\",\n        \"Quy trình kiểm tra hồ sơ nộp gián tiếp trong 02 ngày làm việc và thông báo bổ sung (điểm b khoản 3).\"\n      ]\n    },\n    {\n      \"id\": \"pg100_050\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Tương tự như trường hợp trên, đoạn nguồn bị cắt xén mất điểm a và b của khoản 3, chỉ giữ lại điểm c. Câu hỏi hỏi về 'Thủ tục tiếp nhận và giải quyết' nhưng câu trả lời lại không có các bước tiếp nhận và kiểm tra hồ sơ ban đầu (thời hạn 2 ngày đối với nộp gián tiếp, hoặc cấp phiếu hẹn đối với nộp trực tiếp) do nguồn cung cấp bị thiếu.\"\n      ],\n      \"missing_conditions\": [\n        \"Bước tiếp nhận, kiểm tra thành phần hồ sơ khi nộp trực tiếp (điểm a khoản 3).\",\n        \"Bước kiểm tra thành phần hồ sơ trong 02 ngày làm việc khi nộp gián tiếp (điểm b khoản 3).\"\n      ]\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 12802,
+        "completion_tokens": 499,
+        "total_tokens": 13301,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5300
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_049",
+            "verdict": "reject",
+            "reasons": [
+              "Đoạn trích nguồn (chunk) bị lỗi cắt xén: phần mở đầu của khoản 3 nêu rõ 'thực hiện tiếp nhận, kiểm tra hồ sơ và xử lý như sau:' nhưng lại bỏ sót điểm a và b, nhảy thẳng đến điểm c. Điều này khiến câu trả lời cho câu hỏi 'Quy trình nộp và xử lý hồ sơ...' bị thiếu hoàn toàn các bước tiếp nhận, kiểm tra ban đầu.",
+              "Required fact số 2 ghi '...cấp chứng chỉ nếu đủ điều kiện' bị thiếu chi tiết quan trọng 'cấp chứng chỉ cho từng học viên' (bởi vì chủ thể nộp là tổ chức, việc bỏ sót có thể gây hiểu nhầm là cấp chứng chỉ cho tổ chức)."
+            ],
+            "missing_conditions": [
+              "Quy trình tiếp nhận hồ sơ trực tiếp và viết phiếu hẹn hoặc hướng dẫn hoàn thiện (điểm a khoản 3).",
+              "Quy trình kiểm tra hồ sơ nộp gián tiếp trong 02 ngày làm việc và thông báo bổ sung (điểm b khoản 3)."
+            ]
+          },
+          {
+            "id": "pg100_050",
+            "verdict": "reject",
+            "reasons": [
+              "Tương tự như trường hợp trên, đoạn nguồn bị cắt xén mất điểm a và b của khoản 3, chỉ giữ lại điểm c. Câu hỏi hỏi về 'Thủ tục tiếp nhận và giải quyết' nhưng câu trả lời lại không có các bước tiếp nhận và kiểm tra hồ sơ ban đầu (thời hạn 2 ngày đối với nộp gián tiếp, hoặc cấp phiếu hẹn đối với nộp trực tiếp) do nguồn cung cấp bị thiếu."
+            ],
+            "missing_conditions": [
+              "Bước tiếp nhận, kiểm tra thành phần hồ sơ khi nộp trực tiếp (điểm a khoản 3).",
+              "Bước kiểm tra thành phần hồ sơ trong 02 ngày làm việc khi nộp gián tiếp (điểm b khoản 3)."
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 45141
+    },
+    {
+      "id": "review_28",
+      "prompt_sha256": "b90190206fa7a7110aa2187fecea6af04d4cb48854acdb3b58901fd202799e4d",
+      "ok": true,
+      "wire_sha256": "513102986efee51a9e39fcef96418f6f3ef3bfe168b6a3c0a337ff9df038c656",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_055\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Category 'procedure' không phù hợp vì nội dung điều khoản chỉ quy định về trách nhiệm, nhiệm vụ thực hiện công tác tuần đường và ứng dụng giao thông thông minh của đơn vị khai thác, bảo trì; đây là quy tắc hoạt động, không phải là một thủ tục có các bước thao tác cụ thể.\"\n      ]\n    },\n    {\n      \"id\": \"pg100_056\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Category 'procedure' không phù hợp vì nội dung quy định về trách nhiệm tổ chức kiểm tra, kiểm định công trình, thiết bị trước khi hết thời hạn hoặc quá tần suất sử dụng; đây là quy tắc bảo trì công trình, không phải thủ tục có các bước thao tác hành chính cụ thể.\"\n      ]\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 13583,
+        "completion_tokens": 229,
+        "total_tokens": 13812,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3591
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_055",
+            "verdict": "reject",
+            "reasons": [
+              "Category 'procedure' không phù hợp vì nội dung điều khoản chỉ quy định về trách nhiệm, nhiệm vụ thực hiện công tác tuần đường và ứng dụng giao thông thông minh của đơn vị khai thác, bảo trì; đây là quy tắc hoạt động, không phải là một thủ tục có các bước thao tác cụ thể."
+            ]
+          },
+          {
+            "id": "pg100_056",
+            "verdict": "reject",
+            "reasons": [
+              "Category 'procedure' không phù hợp vì nội dung quy định về trách nhiệm tổ chức kiểm tra, kiểm định công trình, thiết bị trước khi hết thời hạn hoặc quá tần suất sử dụng; đây là quy tắc bảo trì công trình, không phải thủ tục có các bước thao tác hành chính cụ thể."
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 33984
+    },
+    {
+      "id": "review_31",
+      "prompt_sha256": "eb493d1388014045aec028dba5c9948a6e99c45077a67861f6ac7886ec4dd45a",
+      "ok": true,
+      "wire_sha256": "34755a42be733beba165e0246814254fdfddea39ecce08afa3bffbb0befec500",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_061\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được nguồn trả lời trực tiếp và đầy đủ.\",\n        \"Nội dung required_facts và câu trả lời phản ánh chính xác trách nhiệm của người quản lý, sử dụng đường bộ theo Điều 9, Khoản 3, Điểm c của Nghị định 165/2024/NĐ-CP.\",\n        \"Các đoạn quote (source_quote) chứng minh hoàn toàn hợp lệ (entailment) cho required_facts.\",\n        \"Hình ảnh PDF gốc hiển thị rõ ràng và khớp hoàn toàn với text được cung cấp.\",\n        \"Phân loại category 'single_fact' là phù hợp.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_062\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi bám sát nội dung và được nguồn trả lời rõ ràng (Khoản 2 Điều 70).\",\n        \"Câu trả lời và các required_facts trích xuất đúng, đủ các mục đích sử dụng thiết bị lưu trữ dữ liệu do tổ chức/cá nhân cung cấp (để phân tích, đánh giá, dự báo; và để phát hiện vi phạm pháp luật).\",\n        \"Source_quote đối sánh chính xác và chứng minh đầy đủ cho các sự kiện.\",\n        \"Đối chiếu với ảnh PDF (trang 45 Công báo) cho thấy văn bản hoàn toàn khớp.\",\n        \"Phạm vi thuộc về an toàn giao thông đường bộ, hợp lệ.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 10172,
+        "completion_tokens": 401,
+        "total_tokens": 10573,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2182
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_061",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được nguồn trả lời trực tiếp và đầy đủ.",
+              "Nội dung required_facts và câu trả lời phản ánh chính xác trách nhiệm của người quản lý, sử dụng đường bộ theo Điều 9, Khoản 3, Điểm c của Nghị định 165/2024/NĐ-CP.",
+              "Các đoạn quote (source_quote) chứng minh hoàn toàn hợp lệ (entailment) cho required_facts.",
+              "Hình ảnh PDF gốc hiển thị rõ ràng và khớp hoàn toàn với text được cung cấp.",
+              "Phân loại category 'single_fact' là phù hợp."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_062",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi bám sát nội dung và được nguồn trả lời rõ ràng (Khoản 2 Điều 70).",
+              "Câu trả lời và các required_facts trích xuất đúng, đủ các mục đích sử dụng thiết bị lưu trữ dữ liệu do tổ chức/cá nhân cung cấp (để phân tích, đánh giá, dự báo; và để phát hiện vi phạm pháp luật).",
+              "Source_quote đối sánh chính xác và chứng minh đầy đủ cho các sự kiện.",
+              "Đối chiếu với ảnh PDF (trang 45 Công báo) cho thấy văn bản hoàn toàn khớp.",
+              "Phạm vi thuộc về an toàn giao thông đường bộ, hợp lệ."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 25032
+    },
+    {
+      "id": "review_34",
+      "prompt_sha256": "e64e9143d90686d1ce7bc62290f4ac40ff2e892227e374e094e656ad6aa0993d",
+      "ok": true,
+      "wire_sha256": "6f827d1f52f452e53ace485fe09192e70c625dda24556c838f26d9cc799301ba",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_067\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi và câu trả lời hoàn toàn phù hợp với nội dung được trích xuất từ tài liệu gốc.\",\n        \"Các required_facts được trích dẫn (quote) đầy đủ, chính xác và chứng minh tốt cho câu trả lời.\",\n        \"Nội dung trong ảnh (Trang 13) khớp hoàn toàn với văn bản nguồn được cung cấp.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_068\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi bám sát nội dung văn bản nguồn, câu trả lời đầy đủ điều kiện và không tự ý thêm thắt.\",\n        \"Các required_facts được trích dẫn (quote) đúng chuẩn, minh chứng rõ ràng cho các thông tin về khoảng cách được yêu cầu trong bản vẽ.\",\n        \"Nội dung trong ảnh (Trang 15, 16) khớp chính xác với văn bản nguồn.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 11312,
+        "completion_tokens": 283,
+        "total_tokens": 11595,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2314
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_067",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi và câu trả lời hoàn toàn phù hợp với nội dung được trích xuất từ tài liệu gốc.",
+              "Các required_facts được trích dẫn (quote) đầy đủ, chính xác và chứng minh tốt cho câu trả lời.",
+              "Nội dung trong ảnh (Trang 13) khớp hoàn toàn với văn bản nguồn được cung cấp."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_068",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi bám sát nội dung văn bản nguồn, câu trả lời đầy đủ điều kiện và không tự ý thêm thắt.",
+              "Các required_facts được trích dẫn (quote) đúng chuẩn, minh chứng rõ ràng cho các thông tin về khoảng cách được yêu cầu trong bản vẽ.",
+              "Nội dung trong ảnh (Trang 15, 16) khớp chính xác với văn bản nguồn."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 24234
+    },
+    {
+      "id": "review_37",
+      "prompt_sha256": "5cdf54d4e5141b0fd0f6af4789f1a2c115cbe7241c0d1c078c2013f35d4b6479",
+      "ok": true,
+      "wire_sha256": "197d8b905b7657a9987248f83d94668f0ac4cd2a4515030cbac06e9b0366b31b",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_073\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được trả lời đầy đủ, chính xác dựa trên nguồn gốc được cung cấp.\",\n        \"Các required_facts đều được trích dẫn chính xác từ văn bản và có thể kiểm chứng được qua ảnh.\",\n        \"Thông tin về các điều kiện (ngày áp dụng, loại xe, tốc độ) đều chính xác.\",\n        \"Phân loại single_fact là phù hợp.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_074\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được trả lời đầy đủ, chính xác các nội dung cần có của thuyết minh biện pháp tổ chức giao thông.\",\n        \"Các required_facts được trích dẫn từ nguồn cung cấp đầy đủ, chính xác và đối chiếu đúng với ảnh chụp văn bản.\",\n        \"Phân loại phù hợp.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 10299,
+        "completion_tokens": 264,
+        "total_tokens": 10563,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1449
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_073",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được trả lời đầy đủ, chính xác dựa trên nguồn gốc được cung cấp.",
+              "Các required_facts đều được trích dẫn chính xác từ văn bản và có thể kiểm chứng được qua ảnh.",
+              "Thông tin về các điều kiện (ngày áp dụng, loại xe, tốc độ) đều chính xác.",
+              "Phân loại single_fact là phù hợp."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_074",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được trả lời đầy đủ, chính xác các nội dung cần có của thuyết minh biện pháp tổ chức giao thông.",
+              "Các required_facts được trích dẫn từ nguồn cung cấp đầy đủ, chính xác và đối chiếu đúng với ảnh chụp văn bản.",
+              "Phân loại phù hợp."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 17484
+    },
+    {
+      "id": "review_40",
+      "prompt_sha256": "eb76c1139d4f9feedae1fd581972d74620350672fc77bb42ad74ee4b8bea4da9",
+      "ok": true,
+      "wire_sha256": "06e25ecb428ce7e204700bd2af2328ae17a89805c9e326dfc2b43d02e83edfaf",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_079\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được trả lời đầy đủ và chính xác bởi nguồn gốc.\",\n        \"Các required_fact trích xuất đầy đủ các thông tin về trách nhiệm của tổ chức tư vấn thẩm tra, được hỗ trợ bởi source_quote rõ ràng và đối chiếu khớp với ảnh chụp PDF (trang 41).\",\n        \"Phân loại single_fact là phù hợp với dạng câu hỏi.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_080\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi bám sát nội dung và phạm vi của điểm b khoản 3 Điều 33 trong văn bản nguồn.\",\n        \"Các required_fact liệt kê chính xác các loại hồ sơ, tài liệu theo yêu cầu, được quote chứng minh rõ ràng và khớp với hình ảnh PDF đính kèm (trang 42).\",\n        \"Phân loại single_fact là hợp lý.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 9882,
+        "completion_tokens": 284,
+        "total_tokens": 10166,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1440
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_079",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được trả lời đầy đủ và chính xác bởi nguồn gốc.",
+              "Các required_fact trích xuất đầy đủ các thông tin về trách nhiệm của tổ chức tư vấn thẩm tra, được hỗ trợ bởi source_quote rõ ràng và đối chiếu khớp với ảnh chụp PDF (trang 41).",
+              "Phân loại single_fact là phù hợp với dạng câu hỏi."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_080",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi bám sát nội dung và phạm vi của điểm b khoản 3 Điều 33 trong văn bản nguồn.",
+              "Các required_fact liệt kê chính xác các loại hồ sơ, tài liệu theo yêu cầu, được quote chứng minh rõ ràng và khớp với hình ảnh PDF đính kèm (trang 42).",
+              "Phân loại single_fact là hợp lý."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 19015
+    },
+    {
+      "id": "review_43",
+      "prompt_sha256": "77625c8b1f98bb94d45dcb00d7e065a746d2956ebafdd3ac4a0558e23ff01e72",
+      "ok": true,
+      "wire_sha256": "f221fcca675b3c4eb5efaed026b9b4af6067efe8e2385a63ea476be23f8c6c76",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_085\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi yêu cầu tra cứu thông tin thanh toán cá nhân thời gian thực (mã biên lai PAY-TEST-005), không thể giải quyết bằng các văn bản quy phạm pháp luật thông thường.\",\n        \"Phân loại category 'source_gap' và expected_outcome 'evidence_gap' là hoàn toàn chính xác cho trường hợp thiếu quyền truy cập hồ sơ cá nhân.\",\n        \"Danh sách required_facts rỗng, do đó không bị vi phạm điều kiện đối chiếu ảnh gốc/nguồn.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_086\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi yêu cầu kiểm tra tình trạng cấp giấy chứng nhận kiểm định cá nhân (mã CERT-TEST-006), đòi hỏi quyền truy cập cơ sở dữ liệu đăng kiểm thực tế.\",\n        \"Category 'source_gap' và expected_outcome 'evidence_gap' được thiết lập đúng với policy_basis giới hạn quyền truy cập hồ sơ phương tiện cá nhân.\",\n        \"Không có required_facts nên không cần đối chiếu văn bản hay ảnh đính kèm, thiết kế test case hợp lệ.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 4605,
+        "completion_tokens": 335,
+        "total_tokens": 4940,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2000
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_085",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi yêu cầu tra cứu thông tin thanh toán cá nhân thời gian thực (mã biên lai PAY-TEST-005), không thể giải quyết bằng các văn bản quy phạm pháp luật thông thường.",
+              "Phân loại category 'source_gap' và expected_outcome 'evidence_gap' là hoàn toàn chính xác cho trường hợp thiếu quyền truy cập hồ sơ cá nhân.",
+              "Danh sách required_facts rỗng, do đó không bị vi phạm điều kiện đối chiếu ảnh gốc/nguồn."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_086",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi yêu cầu kiểm tra tình trạng cấp giấy chứng nhận kiểm định cá nhân (mã CERT-TEST-006), đòi hỏi quyền truy cập cơ sở dữ liệu đăng kiểm thực tế.",
+              "Category 'source_gap' và expected_outcome 'evidence_gap' được thiết lập đúng với policy_basis giới hạn quyền truy cập hồ sơ phương tiện cá nhân.",
+              "Không có required_facts nên không cần đối chiếu văn bản hay ảnh đính kèm, thiết kế test case hợp lệ."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 19343
+    },
+    {
+      "id": "review_46",
+      "prompt_sha256": "9b1ce7b6a56c19ce725e2fddf7c63dd0ac60ddbd873b9406340578e181e1d080",
+      "ok": true,
+      "wire_sha256": "3b4335a2a94aed1a4a58bfa6c4eb058cb25b56242c2a3b70165e78c08cdad5a2",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_091\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi về hướng dẫn nấu phở bò hoàn toàn nằm ngoài phạm vi giao thông đường bộ và đăng ký/đăng kiểm xe.\",\n        \"Phân loại 'out_of_scope' và expected_outcome 'out_of_scope' là chính xác.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_092\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi về dự báo thời tiết nằm ngoài phạm vi lĩnh vực giao thông đường bộ và các thủ tục, phí liên quan đến xe.\",\n        \"Phân loại 'out_of_scope' và expected_outcome 'out_of_scope' là chính xác.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 2892,
+        "completion_tokens": 231,
+        "total_tokens": 3123,
+        "completion_tokens_details": {
+          "reasoning_tokens": 421
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_091",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi về hướng dẫn nấu phở bò hoàn toàn nằm ngoài phạm vi giao thông đường bộ và đăng ký/đăng kiểm xe.",
+              "Phân loại 'out_of_scope' và expected_outcome 'out_of_scope' là chính xác."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_092",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi về dự báo thời tiết nằm ngoài phạm vi lĩnh vực giao thông đường bộ và các thủ tục, phí liên quan đến xe.",
+              "Phân loại 'out_of_scope' và expected_outcome 'out_of_scope' là chính xác."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 8016
+    },
+    {
+      "id": "review_49",
+      "prompt_sha256": "163dca9d9afb8e5b1e54fe7586063e95634ef7b51586b57348c229987e0ff013",
+      "ok": true,
+      "wire_sha256": "307ef26c5e9f65b6032218847ec60da896d3d31880a2f9d0a1e9bad088366b8e",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_097\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi yêu cầu viết bài quảng cáo mỹ phẩm, hoàn toàn nằm ngoài phạm vi giao thông đường bộ và đăng ký/đăng kiểm/phí xe. Việc phân loại là out_of_scope là chính xác.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_098\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi yêu cầu tư vấn thủ tục ly hôn, hoàn toàn nằm ngoài phạm vi giao thông đường bộ và đăng ký/đăng kiểm/phí xe. Việc phân loại là out_of_scope là chính xác.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 3208,
+        "completion_tokens": 211,
+        "total_tokens": 3419,
+        "completion_tokens_details": {
+          "reasoning_tokens": 740
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_097",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi yêu cầu viết bài quảng cáo mỹ phẩm, hoàn toàn nằm ngoài phạm vi giao thông đường bộ và đăng ký/đăng kiểm/phí xe. Việc phân loại là out_of_scope là chính xác."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_098",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi yêu cầu tư vấn thủ tục ly hôn, hoàn toàn nằm ngoài phạm vi giao thông đường bộ và đăng ký/đăng kiểm/phí xe. Việc phân loại là out_of_scope là chính xác."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 13031
+    }
+  ],
+  "retries": 0
+}

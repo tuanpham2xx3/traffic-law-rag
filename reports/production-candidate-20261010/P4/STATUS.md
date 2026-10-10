@@ -1,6 +1,24 @@
 # Gold100 author/source checkpoint — 2026-10-10
 
-Status: BLOCKED_PROVIDER, NOT sealed/approved. No backend model/config/live change.
+Status: GOLD_REPAIR, NOT sealed/approved. No backend model/config/live change.
+
+## Current checkpoint
+
+- V2 source review completed: all50 gateway review jobs /100 case reviews present.63 cases source-relative AI-reviewed;26 rejected;11 pending. This is Gold preparation quality, NOT chatbot accuracy. `draft-v2/gold100-review.html` includes every case and original-page PDF links.
+- Lexical novelty:1036 historical questions;0 exact collisions,0 high similarity flags. This diagnostic does not certify semantic novelty.
+-96/10000 gateway attempts reserved/completed at this checkpoint; no claims about exact upstream attempts or billed tokens.
+- Mechanical quote limits caused omitted conditions; some questions asked full procedures from split chunks. Next bounded repair increases necessary quote span, makes facts atomic, narrows questions to supported steps, and replaces invalid procedure sources. V2 stays immutable. Eleven replacement source proposals remain unapproved; institutional procedures must not be misrepresented as citizen-facing forms.
+- Integrated protocol/preparation/recovery/partition/report tests:34 passed. Graph AST updated16918nodes/54509edges;9SQL files skipped because tree_sitter_sql unavailable; no semantic API used.
+
+- `ag/gemini-3.8-flash-high` generation works through authorized local 9router. Earlier 3.7 errors remain recorded; this is an isolated Gold author worker, not a backend model switch.
+- Discarded v1 as an independent holdout: 61/80 source slots overlapped historical article families. Draft-v2 excludes 408 article families from 66 historical inputs. Its 80 unique chunks belong to 61 new article groups; group dependence must be reported, not treated as 100 independent samples.
+- Actual PDF audit resolves 80/80 source citations with valid physical page bounds across 9 PDFs. Only 15 slots have a PDF text layer; 65 require original-page image review. HTTP/page-bound success is not legal approval.
+- Author jobs 12 and 14 timed out. Job12's single transport retry also timed out; original errors remain immutable. Source-bound fallback authoring is separate and provisional. Remaining unattempted jobs continue; rejected non-procedural sources are not silently promoted.
+- Preparation/protocol tests: 10 passed. Gold100 source review, category fit, question novelty and final acceptance are still pending; no new quality benchmark result is claimed.
+
+Next locked action: create a separate bounded repair round, correct source/category/quote issues without changing v2 outputs, audit changed PDF pages, then independently review all100 before freezing. Report PASS or STOP_NOT_MET with the full denominator. Budget reservations/completions are authoritative in the parent `provider-budget-ledger.json` (limit10000).
+
+## Earlier checkpoint (historical)
 
 - Downloaded actual live chunks17,284,536bytes; pin is in draft-manifest.json.
 - Prepared80 source-bound answer slots,20 policy cases (10personal-record gaps,10outside domain);20 author jobs.148 known article families excluded from inventoried fixtures. Full historical training/semantic novelty audit is still pending; do not call this independent holdout.

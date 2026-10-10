@@ -1,6 +1,6 @@
 # Chọn candidate và nghiệm thu Traffic Legal RAG
 
-Ngày: 10/10/2026. Trạng thái: BLOCKED_PROVIDER ở Gold100 authoring. User đã tăng budget10000, chưa chấp nhận release.
+Ngày: 10/10/2026. Trạng thái: P4_GOLD_REPAIR sau review đầy đủ bản nháp v2. User đã tăng budget10000, chưa chấp nhận release.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -128,7 +128,7 @@ Không hỏi lại sau mỗi checkpoint. Không mở thử nghiệm thứ ba, th
 | P1 | TODO | Chưa chạy | Chưa đo | Matched baseline |
 | P2 | TODO | Chưa chạy | Chưa đo | Claim evidence mapping |
 | P3 | TODO | Chưa chạy | Chưa đo | Guard/context |
-| P4 | PREPARATION_BLOCKED_PROVIDER | `py -m tools.eval.prepare_production_gold100`; `P4/STATUS.md` |100source/policy slots,0authored/approved;23gatewayattempts failed; chưa benchmark | Restore working provider canary rồi resume drafting; source/PDF/novelty review trước seal |
+| P4 | GOLD_REPAIR | `py -m tools.eval.assemble_production_gold100`; `py -m tools.eval.partition_gold100_reviews`; `py -m tools.eval.report_production_gold100_review`; `P4/draft-v2/gold100-review-report.json` |100slots/100reviews,63source-relative AI pass/26reject/11pending;80PDF bounds valid;96/10000gateway attempts; chưa seal/benchmark | Bản repair mới giữ nguyên v2, sửa quote/điều kiện/phạm vi câu hỏi và nguồn procedure rồi review lại trước freeze |
 | P5 | TODO | Chưa chạy | Chưa đo | Staging/load/security/PDF |
 | P6 | TODO | Chưa chạy | Chưa đo | Canary/manifest/handoff |
 | Validity | DEFERRED_FOR_LIMITED_DEMO | Chưa chạy | Bắt buộc choPRODUCTION_PASS | Temporal provenance gate |
