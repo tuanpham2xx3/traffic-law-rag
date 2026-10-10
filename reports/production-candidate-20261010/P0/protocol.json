@@ -1,6 +1,7 @@
 {
-  "status": "BLOCKED_PLAN_CONTRADICTION",
-  "provider_attempt_limit": 600,
+  "status": "GOLD_REVIEW_PENDING",
+  "provider_attempt_limit": 10000,
+  "budget_authorization": "User approved10000 campaign attempts on2026-10-10. Not provider quota or BE rate limit.",
   "provider_attempts_used": 0,
   "generation_dispatched": false,
   "live_mutations": 0,
@@ -17,7 +18,7 @@
   "notes": [
     "570 is a request count, not provider attempts; canary and journeys may require more turns.",
     "No cached intent may replace fresh dialogue/context coverage without provenance and separate reporting.",
-    "Cannot simultaneously require full fresh multi-stage flow and fit 600 attempts without revising allocation or total budget.",
+    "Initial600 contradiction resolved by explicit user authorization; original snapshot retained in commit12df71a.",
     "Original promotion retrieval gates restored: Recall20 >= 0.99 and all-hit10 >= 0.90.",
     "Independent sealed100 has not been reviewed or frozen; AI advisory votes are not owner/legal approval."
   ],

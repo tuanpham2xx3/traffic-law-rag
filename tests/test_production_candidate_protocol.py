@@ -11,7 +11,7 @@ def test_no_calls_before_budget_resolution():
     data = protocol()
     assert data['provider_attempts_used'] == 0
     assert not data['generation_dispatched']
-    assert data['status'] == 'BLOCKED_PLAN_CONTRADICTION'
+    assert data['status'] == 'GOLD_REVIEW_PENDING'
 
 def test_budget_counts_attempts_not_requests():
     data = protocol()
@@ -19,7 +19,8 @@ def test_budget_counts_attempts_not_requests():
     total = sum(rows[key] for key in ('P1_two_arms_90','P3_dialogue_turns','P4_two_arms_100','P5_load_requests','P6_journeys_minimum_requests','P6_canary_requests_maximum'))
     assert total == rows['maximum_planned_requests_total']
     assert total * 2 == rows['two_attempts_per_request_without_reviews_or_retries']
-    assert total * 2 > data['provider_attempt_limit']
+    assert total * 2 <= data['provider_attempt_limit']
+    assert data['provider_attempt_limit'] == 10000
 
 def test_no_automatic_promotion_or_retries_to_pass():
     data = protocol()

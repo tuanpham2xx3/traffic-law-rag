@@ -1,6 +1,6 @@
 # Chọn candidate và nghiệm thu Traffic Legal RAG
 
-Ngày: 10/10/2026. Trạng thái: P0 thực thi; BLOCKED_PLAN_CONTRADICTION trước provider dispatch. Chưa chấp nhận release.
+Ngày: 10/10/2026. Trạng thái: P0 thực thi; GOLD_REVIEW_PENDING. User đã tăng budget10000, chưa chấp nhận release.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -106,10 +106,10 @@ Có thể đạt DEMO_LIMITED_PASS khiP0–P6 đạt và phạm vi demo được
 
 ## 7. Budget và retry
 
-- Trần600 provider attempts cho cả vòng, tính generation/intent/review/retry. Pin sổ usage bền vững ởP0; chiếm budget phải được ghi trước dispatch. Giữ budget dự phòng; không xoay acc để vượt trần nội bộ.
+- Trần10000 provider attempts cho cả vòng theo user duyệt10/10/2026, tính generation/intent/review/retry. Đây là budget thử nghiệm nội bộ, không phải quota provider hoặc BE rate limiter. Pin sổ usage bền vững ởP0; chiếm budget phải được ghi trước dispatch. Giữ budget dự phòng; không xoay acc để vượt trần nội bộ.
 - Không gọi provider cho bước replay/deterministic nếu không cần. Giữ job/prompt/result hashes; reuse chỉ khi identity khớp, báo rõ cached/fresh.
 - Retry tối đa1 cho transport timeout/429/5xx có backoff+Retry-After; auth403 account quarantine, không thử lặp vô hạn. Semantic fail không retry đến đẹp. Schema failure giữ failure, có thể recovery cơ học riêng nhưng không ghi đè first result.
-- Nếu baseline+candidate/holdout/intake/review không đủ600, giảm call overhead bằng replay hoặc bounded batching trước freeze; không cắt denominator sau thấy lỗi. Cạn budget → STOP_BUDGET, không DONE quality.
+- Nếu baseline+candidate/holdout/intake/review không đủ10000, giảm call overhead bằng replay hoặc bounded batching trước freeze; không cắt denominator sau thấy lỗi. Cạn budget → STOP_BUDGET, không DONE quality.
 
 ## 8. Điều kiện END
 
@@ -124,7 +124,7 @@ Không hỏi lại sau mỗi checkpoint. Không mở thử nghiệm thứ ba, th
 
 | Bước | Trạng thái | Command/artifact | Metric/gate | Tiếp theo |
 | --- | --- | --- | --- | --- |
-| P0 | BLOCKED_PLAN_CONTRADICTION | `py -m tools.eval.production_candidate_preflight`; `py -m tools.eval.final_resource_observation --output reports/production-candidate-20261010/P0/resources.json`; `py -m tools.eval.final_hotfix_verify --output reports/production-candidate-20261010/P0/rollback-lineage.json` | live/ready200;4CPU/8GiB/10GiB,2.62GB disk free; release retention/PDF-map;0provider calls; budget fresh flow incompatible600 | Chốt lại budget allocation và independent review authority trước dispatch |
+| P0 | GOLD_REVIEW_PENDING | `py -m tools.eval.production_candidate_preflight`; `py -m tools.eval.final_resource_observation --output reports/production-candidate-20261010/P0/resources.json`; `py -m tools.eval.final_hotfix_verify --output reports/production-candidate-20261010/P0/rollback-lineage.json` | live/ready200;4CPU/8GiB/10GiB,2.62GB disk free; release retention/PDF-map;0provider calls; user approved10000 | Audit và freeze Gold100, hoàn tất protocol trước dispatch |
 | P1 | TODO | Chưa chạy | Chưa đo | Matched baseline |
 | P2 | TODO | Chưa chạy | Chưa đo | Claim evidence mapping |
 | P3 | TODO | Chưa chạy | Chưa đo | Guard/context |
@@ -142,3 +142,4 @@ Không hỏi lại sau mỗi checkpoint. Không mở thử nghiệm thứ ba, th
 - Gate99% được khôi phục trước output mới. Gold100 độc lập chưa có owner/independent approval; corrected90 vẫn là development. Cần giải quyết hai ràng buộc này trước khi tuyên bố end-to-end nghiệm thu.
 - Audit fixture: chưa xác minh được bộ24miss có hash; nguồn mới nhất là scenario11failures và BM25safe8failures trong `reports/final-acceptance-next-v1/retrieval-integrated-result.json`. Không cộng hai số khi có overlap, không gọi là24case. P2 phải freeze danh sách diagnostic thực tế trước sửa.
 - Regression protocol: `py -m pytest tests/test_production_candidate_protocol.py -q` →4passed. Đây là test tính nhất quán/budget của plan, không phải chất lượng chatbot.
+- User duyệt tăng budget10000 và giao reviewGold100. `reports/production-candidate-20261010/GOLD100_REVIEW.md`: bộRF15draft100 không đủP4,62answer/6partial/10clarify/10refuse/12unsupported,100citation oracle chưa hoàn tất, nguồn trùng regression. Giữ development-only, không auto-seal. Budget blocker đã giải quyết; phải xây bộP4 mới có nguồn/PDF/fact oracle.
