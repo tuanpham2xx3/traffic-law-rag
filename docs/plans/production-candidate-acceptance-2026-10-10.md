@@ -1,6 +1,6 @@
 # Chọn candidate và nghiệm thu Traffic Legal RAG
 
-Ngày: 10/10/2026. Trạng thái: P0 thực thi; GOLD_REVIEW_PENDING. User đã tăng budget10000, chưa chấp nhận release.
+Ngày: 10/10/2026. Trạng thái: BLOCKED_PROVIDER ở Gold100 authoring. User đã tăng budget10000, chưa chấp nhận release.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -128,7 +128,7 @@ Không hỏi lại sau mỗi checkpoint. Không mở thử nghiệm thứ ba, th
 | P1 | TODO | Chưa chạy | Chưa đo | Matched baseline |
 | P2 | TODO | Chưa chạy | Chưa đo | Claim evidence mapping |
 | P3 | TODO | Chưa chạy | Chưa đo | Guard/context |
-| P4 | TODO | Chưa chạy | Chưa đo | Independent holdout |
+| P4 | PREPARATION_BLOCKED_PROVIDER | `py -m tools.eval.prepare_production_gold100`; `P4/STATUS.md` |100source/policy slots,0authored/approved;23gatewayattempts failed; chưa benchmark | Restore working provider canary rồi resume drafting; source/PDF/novelty review trước seal |
 | P5 | TODO | Chưa chạy | Chưa đo | Staging/load/security/PDF |
 | P6 | TODO | Chưa chạy | Chưa đo | Canary/manifest/handoff |
 | Validity | DEFERRED_FOR_LIMITED_DEMO | Chưa chạy | Bắt buộc choPRODUCTION_PASS | Temporal provenance gate |
@@ -143,3 +143,4 @@ Không hỏi lại sau mỗi checkpoint. Không mở thử nghiệm thứ ba, th
 - Audit fixture: chưa xác minh được bộ24miss có hash; nguồn mới nhất là scenario11failures và BM25safe8failures trong `reports/final-acceptance-next-v1/retrieval-integrated-result.json`. Không cộng hai số khi có overlap, không gọi là24case. P2 phải freeze danh sách diagnostic thực tế trước sửa.
 - Regression protocol: `py -m pytest tests/test_production_candidate_protocol.py -q` →4passed. Đây là test tính nhất quán/budget của plan, không phải chất lượng chatbot.
 - User duyệt tăng budget10000 và giao reviewGold100. `reports/production-candidate-20261010/GOLD100_REVIEW.md`: bộRF15draft100 không đủP4,62answer/6partial/10clarify/10refuse/12unsupported,100citation oracle chưa hoàn tất, nguồn trùng regression. Giữ development-only, không auto-seal. Budget blocker đã giải quyết; phải xây bộP4 mới có nguồn/PDF/fact oracle.
+- `P4/STATUS.md`: preparation mới100slots,20authorjobs pin nguồn live,148articlefamily exclusions; full novelty/PDFreview chưa xong.23gatewayattempts failed, local503/upstream404. Không có100đáp án được duyệt, không thay live/provider backend.

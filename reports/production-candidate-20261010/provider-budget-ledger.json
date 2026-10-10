@@ -1,0 +1,38 @@
+{
+  "limit": 10000,
+  "reserved_attempts": 23,
+  "completed_attempts_confirmed": 23,
+  "jobs": [
+    {
+      "stage": "Gold100 draft authoring",
+      "ids": "author_01..author_20",
+      "attempt_limit": 20,
+      "reserved_before_dispatch": true,
+      "retry_limit": 0,
+      "status": "failed_provider20_of20",
+      "result": "P4/author-results.json"
+    },
+    {
+      "stage": "Gold100 local author",
+      "id": "author_01",
+      "status": "failed",
+      "attempt_limit": 1,
+      "reserved_before_dispatch": true
+    },
+    {
+      "stage": "Gold100 local author",
+      "id": "author_01",
+      "status": "failed",
+      "attempt_limit": 1,
+      "reserved_before_dispatch": true
+    },
+    {
+      "stage": "Gold100 local author",
+      "id": "author_01",
+      "status": "failed",
+      "attempt_limit": 1,
+      "reserved_before_dispatch": true
+    }
+  ],
+  "live_mutations": 0
+}
