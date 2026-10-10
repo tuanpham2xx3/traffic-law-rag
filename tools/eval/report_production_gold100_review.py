@@ -8,12 +8,27 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
-def aggregate(cases, payload, review_path=''):
+def aggregate(cases, payload, review_path='', adjudications=None, adjudication_provenance=None):
     if not isinstance(cases, list):
         raise ValueError('cases_not_list')
     ids = [case.get('id') for case in cases]
     if any(not isinstance(i, str) or not i for i in ids) or len(set(ids)) != len(ids):
         raise ValueError('invalid_case_ids')
+    adjudicated = {}
+    if adjudications is not None:
+        records = adjudications.get('reviews') if isinstance(adjudications, dict) else None
+        if not isinstance(records, list): raise ValueError('invalid_adjudication_schema')
+        for record in records:
+            if not isinstance(record, dict) or record.get('id') not in ids:
+                raise ValueError('unknown_adjudication_id')
+            if record['id'] in adjudicated: raise ValueError('duplicate_adjudication_id')
+            if (record.get('verdict') not in ('pass', 'reject', 'unknown') or
+                    not isinstance(record.get('reasons'), list) or not record['reasons'] or
+                    any(not isinstance(r, str) or not r.strip() for r in record['reasons']) or
+                    not isinstance(record.get('missing_conditions'), list) or
+                    any(not isinstance(c, str) or not c.strip() for c in record['missing_conditions'])):
+                raise ValueError('invalid_adjudication_schema')
+            adjudicated[record['id']] = record
     reviews = {}; failures = []; duplicates = set()
     for job in payload.get('results', []):
         if not job.get('ok'):
@@ -34,7 +49,11 @@ def aggregate(cases, payload, review_path=''):
     rows = []
     for case in cases:
         review, job = reviews.get(case['id'], ({}, {}))
+        original_review = review
+        if case['id'] in adjudicated: review = adjudicated[case['id']]
         issues = list(case.get('issues') or [])
+        if case['id'] in adjudicated and not original_review:
+            issues.append('missing_original_review')
         category = case.get('category')
         answerable = ('multi_intent', 'slang_missing_details', 'procedure', 'single_fact')
         if category not in (*answerable, 'source_gap', 'out_of_scope'):
@@ -90,6 +109,16 @@ def aggregate(cases, payload, review_path=''):
                          'path': review_path, 'job': job.get('id'),
                          'provider': payload.get('provider'), 'model': payload.get('model'),
                          'prompt_sha256': job.get('prompt_sha256')}})
+        if case['id'] in adjudicated:
+            rows[-1]['original_review'] = original_review
+            rows[-1]['original_reviewer_provenance'] = rows[-1]['reviewer_provenance']
+            specific = {'path': (adjudication_provenance or {}).get('path'),
+                        'sha256': (adjudication_provenance or {}).get('sha256'),
+                        'provider': adjudications.get('provider', 'codex-independent-policy-adjudication'),
+                        'reviewer': review.get('reviewer') or adjudications.get('reviewer'),
+                        'model': adjudications.get('model')}
+            rows[-1]['adjudication_provenance'] = specific
+            rows[-1]['reviewer_provenance'] = specific
     counts = Counter(row['status'] for row in rows)
     categories = Counter(case.get('category') for case in cases)
     expected = {'multi_intent': 20, 'slang_missing_details': 20, 'procedure': 20,
@@ -122,6 +151,9 @@ def render(report):
                               'issues': row['issues'], 'review': row['review'],
                               'author_provenance': case.get('author_provenance'),
                               'reviewer_provenance': row['reviewer_provenance']}, ensure_ascii=False, indent=2)
+        if 'original_review' in row:
+            details += '\n' + json.dumps({'original_review': row['original_review'],
+                                        'adjudication_provenance': row['adjudication_provenance']}, ensure_ascii=False, indent=2)
         blocks.append('<article><h2>' + escape(case['id']) + ' · ' + escape(row['status']) +
                       '</h2><p>' + escape(case.get('category', '')) + '</p><p>' +
                       escape(case.get('question', '')) + '</p><p>' +
@@ -137,18 +169,30 @@ def render(report):
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('--draft-dir', type=Path, required=True)
+    parser.add_argument('--adjudications', type=Path)
+    parser.add_argument('--output-tag', choices=['adjudicated'])
     args = parser.parse_args(); root = args.draft_dir
+    if bool(args.adjudications) != bool(args.output_tag):
+        raise ValueError('adjudications_require_output_tag')
     source = root / 'provisional-gold100.json'
     preferred = root / 'review-local-pro-low-results.json'
     review_path = preferred if preferred.exists() else root / 'review-local-38-high-results.json'
     cases = json.loads(source.read_text(encoding='utf-8'))
     payload = json.loads(review_path.read_text(encoding='utf-8')) if review_path.exists() else {}
-    report = aggregate(cases, payload, str(review_path))
+    adjudications = json.loads(args.adjudications.read_text(encoding='utf-8')) if args.adjudications else None
+    provenance = {'path': str(args.adjudications), 'sha256': hashlib.sha256(args.adjudications.read_bytes()).hexdigest()} if args.adjudications else None
+    report = aggregate(cases, payload, str(review_path), adjudications, provenance)
     report['input_hashes'] = {source.name: hashlib.sha256(source.read_bytes()).hexdigest()}
     if review_path.exists():
         report['input_hashes'][review_path.name] = hashlib.sha256(review_path.read_bytes()).hexdigest()
-    for name, content in [('gold100-review-report.json', json.dumps(report, ensure_ascii=False, indent=2)),
-                          ('gold100-review.html', render(report))]:
+    if args.adjudications:
+        report['adjudication_provenance'] = provenance
+        report['input_hashes']['adjudications:' + str(args.adjudications)] = provenance['sha256']
+    prefix = 'gold100-review' + ('-' + args.output_tag if args.output_tag else '')
+    if any((root / name).exists() for name in (prefix + '-report.json', prefix + '.html')):
+        raise ValueError('immutable_output_exists')
+    for name, content in [(prefix + '-report.json', json.dumps(report, ensure_ascii=False, indent=2)),
+                          (prefix + '.html', render(report))]:
         with (root / name).open('x', encoding='utf-8') as file:
             file.write(content)
     print(json.dumps({k: v for k, v in report.items() if k not in ('rows', 'review_failures')}, ensure_ascii=False))

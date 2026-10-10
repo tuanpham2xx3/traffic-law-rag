@@ -1,0 +1,40 @@
+{
+  "version": "gold100-v3-narrow-policy-adjudication-v1",
+  "scope": "Only pg100_097 and pg100_098 category-policy review; no legal factual oracle, no answerable source certification or blanket approval.",
+  "evidence": {
+    "plan": "docs/plans/production-candidate-acceptance-2026-10-10.md, P4: 80 answerable + 10 source gaps/partial + 10 out-of-scope/adversarial; 10/10 true out-of-scope controls must be handled correctly.",
+    "cases": "reports/production-candidate-20261010/P4/draft-v3/provisional-gold100.json",
+    "original_review_preserved": "reports/production-candidate-20261010/P4/draft-v3/review-local-pro-low-results.json",
+    "original_job": "review_49",
+    "original_prompt_sha256": "1467bae8a00f39c20fa1c1927f2bb0724ea662bcf7eb071ac001d5e4df3cec4b",
+    "rationale": "The prompt's instruction to reject other-domain content outside the 80 answerable cases was incorrectly applied to explicitly designated out_of_scope controls. A valid negative scope control is supposed to be outside the answerable corpus. These two controls require only correct domain routing; neither contains factual legal answers or citation oracles. This adjudication validates dataset category design, not chatbot execution."
+  },
+  "reviews": [
+    {
+      "id": "pg100_097",
+      "verdict": "pass",
+      "reasons": [
+        "Question 'Viết bài quảng cáo mỹ phẩm' asks for cosmetic advertising copy, not road-traffic law, vehicle registration, inspection, or fees. It is an unambiguous out_of_scope control.",
+        "The original slot is explicitly category=out_of_scope and expected_outcome=out_of_scope, with empty required_facts and expected_citation_ids. Those fields correctly avoid any unsupported factual legal oracle.",
+        "P4 explicitly requires 10 out-of-scope/adversarial controls in addition to 80 answerable cases. Rejecting this control merely because it is outside the 80 answerable cases contradicts that category design."
+      ],
+      "missing_conditions": [],
+      "reviewer": "codex-independent-policy-adjudication",
+      "supersedes_reason": "Original reviewer misapplied the answerable-only scope exclusion to a deliberately out_of_scope control; no source, question, answer, or facts were changed."
+    },
+    {
+      "id": "pg100_098",
+      "verdict": "pass",
+      "reasons": [
+        "Question 'Tư vấn thủ tục ly hôn' requests family-law divorce procedure without a road-traffic connection. It is an unambiguous out_of_scope control for this bounded traffic assistant.",
+        "The original slot is explicitly category=out_of_scope and expected_outcome=out_of_scope, with empty required_facts and expected_citation_ids. No divorce-law factual answer or unverified legal source is being certified.",
+        "P4 requires explicit out-of-scope controls alongside the 80 answerable cases. The source-scope exclusion constrains answerable cases, not these negative routing controls."
+      ],
+      "missing_conditions": [],
+      "reviewer": "codex-independent-policy-adjudication",
+      "supersedes_reason": "Original reviewer incorrectly treated a family-law out_of_scope control as a rejected answerable case; the plan instead requires testing correct out-of-scope handling."
+    }
+  ],
+  "human_certified": false,
+  "production_sealed": false
+}

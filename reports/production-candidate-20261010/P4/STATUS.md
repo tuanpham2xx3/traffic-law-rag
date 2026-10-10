@@ -1,8 +1,18 @@
 # Gold100 author/source checkpoint — 2026-10-10
 
-Status: GOLD_REPAIR, NOT sealed/approved. No backend model/config/live change.
+Status: STOP_NOT_MET_GOLD_PREPARATION. Bounded repair and second full review completed; NOT sealed/approved. No backend model/config/live change.
 
 ## Current checkpoint
+
+- Final v3:100/100case reviews present;91 source-relative AI-reviewed,7pending,2rejected. Raw reviewer result was89/7/4; two erroneous out-of-scope-control rejections were independently adjudicated with explicit provenance while retaining original reviews. See `draft-v3/gold100-review-adjudicated-report.json` and `draft-v3/gold100-review-adjudicated.html`. Answerable preparation71/80; policy controls20/20. These are not chatbot accuracy metrics.
+- Remaining9IDs:041,042,043,045,046,047,055,056 (procedure/source fit or missing oracle);072 (source quote omits the consequence of the24-month condition). These are Gold design/oracle failures, not demonstrated BE answer failures.
+- V3 physical PDF bounds80/80,9PDFs; lexical diagnostics1036historical questions,0exact collision/0high-similarity flags.80source chunks span54article groups; do not claim100 independent samples or semantic novelty certification.
+- Provider accounting closed166reserved/166confirmed gateway attempts of10000. Both v3 author timeouts preserved; source-bound fallback authoring is separately attributed and still independently reviewed. No workers remain running.
+- Official P4 benchmark NOT_RUN, no Gold freeze and no release. The bounded preparation endpoint was reached without meeting100valid-case gate. Do not silently promote91cases into Gold100, change denominator, lower thresholds or start a third repair round.
+- Next locked action: review the procedure-slice/source-split design before another campaign; current unseen-family pool cannot honestly fill the promised slice with the proposed sources. Preserve the accepted cases, corpus and live runtime. This is a dataset-design decision, not a reason to fine-tune or rewrite the chatbot.
+- Final workflow regression suite58/58pass; compile checks pass. Paired source-review comparison is `source-review-comparison-final.json`; it explicitly forbids interpreting changed questions/sources as a matched RAG improvement.
+
+## First complete review checkpoint
 
 - V2 source review completed: all50 gateway review jobs /100 case reviews present.63 cases source-relative AI-reviewed;26 rejected;11 pending. This is Gold preparation quality, NOT chatbot accuracy. `draft-v2/gold100-review.html` includes every case and original-page PDF links.
 - Lexical novelty:1036 historical questions;0 exact collisions,0 high similarity flags. This diagnostic does not certify semantic novelty.
@@ -16,7 +26,7 @@ Status: GOLD_REPAIR, NOT sealed/approved. No backend model/config/live change.
 - Author jobs 12 and 14 timed out. Job12's single transport retry also timed out; original errors remain immutable. Source-bound fallback authoring is separate and provisional. Remaining unattempted jobs continue; rejected non-procedural sources are not silently promoted.
 - Preparation/protocol tests: 10 passed. Gold100 source review, category fit, question novelty and final acceptance are still pending; no new quality benchmark result is claimed.
 
-Next locked action: create a separate bounded repair round, correct source/category/quote issues without changing v2 outputs, audit changed PDF pages, then independently review all100 before freezing. Report PASS or STOP_NOT_MET with the full denominator. Budget reservations/completions are authoritative in the parent `provider-budget-ledger.json` (limit10000).
+Historical next action (completed): one separate repair round with changed-page audit and second full independent review. Budget reservations/completions are authoritative in the parent `provider-budget-ledger.json` (limit10000).
 
 ## Earlier checkpoint (historical)
 

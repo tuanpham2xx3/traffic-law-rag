@@ -1,0 +1,695 @@
+{
+  "provider": "9router-antigravity",
+  "model": "ag/gemini-3.1-pro-low",
+  "results": [
+    {
+      "id": "review_01",
+      "prompt_sha256": "d3d6d16d0d992a116403b5d6687c60020ce31f21d6483e61caacb4720a6ea9c3",
+      "ok": true,
+      "wire_sha256": "db14485822292356ef00a2030653197e7924531881dddf05851d9c7e74563eee",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_001\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Thể loại 'multi_intent' là chính xác do câu hỏi yêu cầu hai nội dung: loại biển quảng cáo và điều kiện lắp đặt tại nút giao lớn.\",\n        \"Required fact 1 về các loại biển quảng cáo được trích xuất chính xác và đầy đủ từ nguồn: 'Biển quảng cáo gồm bảng quảng cáo, băng rôn, biển hiệu, hộp đèn, màn hình chuyên quảng cáo theo quy định của pháp luật về quảng cáo.' (Khoản 1 Điều 18, trang 15 của file PDF/trang 17 bản in).\",\n        \"Required fact 2 về điều kiện xây dựng trong phạm vi đất giữa nút giao được xác nhận đúng bởi nguồn: 'Trường hợp nút giao có đường kính lớn hơn 02 lần chiều rộng hành lang an toàn đường bộ, thì được xây dựng, lắp đặt biển quảng cáo trong phạm vi đất giữa nút giao' (Điểm b Khoản 1 Điều 18).\",\n        \"Required fact 3 về điều kiện khoảng cách lắp đặt được xác nhận đúng bởi nguồn: 'phải bảo đảm khoảng cách từ biển quảng cáo đến mép ngoài mặt đường theo các hướng không nhỏ hơn chiều rộng hành lang an toàn đường bộ' (Điểm b Khoản 1 Điều 18).\",\n        \"Câu trả lời nháp bao gồm đầy đủ các điều kiện và ngoại lệ cần thiết dựa trên nguồn cung cấp mà không tự thêm thông tin ngoài.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_002\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Thể loại 'multi_intent' là chính xác vì câu hỏi hỏi về hai nhóm quyền hạn của Bộ trưởng Bộ GTVT: ban hành quy chuẩn quốc gia và quy định các nội dung về chứng nhận/chứng chỉ.\",\n        \"Required fact 1 về việc ban hành quy chuẩn kỹ thuật quốc gia chất lượng an toàn, môi trường, năng lượng là chính xác, khớp với nguồn: 'Bộ trưởng Bộ Giao thông vận tải ban hành quy chuẩn kỹ thuật quốc gia về chất lượng an toàn kỹ thuật và bảo vệ môi trường, tiêu thụ năng lượng xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới trong nhập khẩu, sản xuất, lắp ráp' (Khoản 7 Điều 41, trang 17 file PDF/trang 18 bản in).\",\n        \"Required fact 2 về việc ban hành quy chuẩn cơ sở bảo hành, bảo dưỡng là chính xác, khớp với nguồn: 'ban hành quy chuẩn kỹ thuật quốc gia về cơ sở bảo hành, bảo dưỡng xe cơ giới'.\",\n        \"Required fact 3 về quy định trình tự thủ tục chứng nhận (có kèm ngoại lệ trừ khoản 8) được nêu chính xác: 'quy định về trình tự, thủ tục chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường của xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới trong nhập khẩu, sản xuất, lắp ráp, trừ trường hợp quy định tại khoản 8 Điều này'.\",\n        \"Required fact 4 về cấp/thu hồi chứng chỉ đăng kiểm viên hoàn toàn đúng với nguồn: 'quy định về cấp mới, cấp lại, tạm đình chỉ, thu hồi chứng chỉ đăng kiểm viên.'\",\n        \"Câu trả lời đầy đủ, không thiếu điều kiện hoặc ngoại lệ nào có trong nguồn.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 11735,
+        "completion_tokens": 797,
+        "total_tokens": 12532,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2399
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_001",
+            "verdict": "pass",
+            "reasons": [
+              "Thể loại 'multi_intent' là chính xác do câu hỏi yêu cầu hai nội dung: loại biển quảng cáo và điều kiện lắp đặt tại nút giao lớn.",
+              "Required fact 1 về các loại biển quảng cáo được trích xuất chính xác và đầy đủ từ nguồn: 'Biển quảng cáo gồm bảng quảng cáo, băng rôn, biển hiệu, hộp đèn, màn hình chuyên quảng cáo theo quy định của pháp luật về quảng cáo.' (Khoản 1 Điều 18, trang 15 của file PDF/trang 17 bản in).",
+              "Required fact 2 về điều kiện xây dựng trong phạm vi đất giữa nút giao được xác nhận đúng bởi nguồn: 'Trường hợp nút giao có đường kính lớn hơn 02 lần chiều rộng hành lang an toàn đường bộ, thì được xây dựng, lắp đặt biển quảng cáo trong phạm vi đất giữa nút giao' (Điểm b Khoản 1 Điều 18).",
+              "Required fact 3 về điều kiện khoảng cách lắp đặt được xác nhận đúng bởi nguồn: 'phải bảo đảm khoảng cách từ biển quảng cáo đến mép ngoài mặt đường theo các hướng không nhỏ hơn chiều rộng hành lang an toàn đường bộ' (Điểm b Khoản 1 Điều 18).",
+              "Câu trả lời nháp bao gồm đầy đủ các điều kiện và ngoại lệ cần thiết dựa trên nguồn cung cấp mà không tự thêm thông tin ngoài."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_002",
+            "verdict": "pass",
+            "reasons": [
+              "Thể loại 'multi_intent' là chính xác vì câu hỏi hỏi về hai nhóm quyền hạn của Bộ trưởng Bộ GTVT: ban hành quy chuẩn quốc gia và quy định các nội dung về chứng nhận/chứng chỉ.",
+              "Required fact 1 về việc ban hành quy chuẩn kỹ thuật quốc gia chất lượng an toàn, môi trường, năng lượng là chính xác, khớp với nguồn: 'Bộ trưởng Bộ Giao thông vận tải ban hành quy chuẩn kỹ thuật quốc gia về chất lượng an toàn kỹ thuật và bảo vệ môi trường, tiêu thụ năng lượng xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới trong nhập khẩu, sản xuất, lắp ráp' (Khoản 7 Điều 41, trang 17 file PDF/trang 18 bản in).",
+              "Required fact 2 về việc ban hành quy chuẩn cơ sở bảo hành, bảo dưỡng là chính xác, khớp với nguồn: 'ban hành quy chuẩn kỹ thuật quốc gia về cơ sở bảo hành, bảo dưỡng xe cơ giới'.",
+              "Required fact 3 về quy định trình tự thủ tục chứng nhận (có kèm ngoại lệ trừ khoản 8) được nêu chính xác: 'quy định về trình tự, thủ tục chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường của xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới trong nhập khẩu, sản xuất, lắp ráp, trừ trường hợp quy định tại khoản 8 Điều này'.",
+              "Required fact 4 về cấp/thu hồi chứng chỉ đăng kiểm viên hoàn toàn đúng với nguồn: 'quy định về cấp mới, cấp lại, tạm đình chỉ, thu hồi chứng chỉ đăng kiểm viên.'",
+              "Câu trả lời đầy đủ, không thiếu điều kiện hoặc ngoại lệ nào có trong nguồn."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 46719
+    },
+    {
+      "id": "review_04",
+      "prompt_sha256": "f0a68277a4f8c28da136f9223649e4607fdf5b2a327ab5281a08fe3881ac67a4",
+      "ok": true,
+      "wire_sha256": "29cd5af1a81def5434a092f1b58e031d57e7d08e3a180ab720b03094423cf301",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_007\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Category 'multi_intent' phù hợp vì câu hỏi hỏi về 2 ý độc lập: chủ thể chịu trách nhiệm thi hành và nơi báo cáo vướng mắc.\",\n        \"Required_fact 1 liệt kê đầy đủ các chủ thể chịu trách nhiệm thi hành (Thủ trưởng các đơn vị thuộc cơ quan Bộ, Giám đốc Công an tỉnh, thành phố và các tổ chức, cá nhân có liên quan), có source_quote trích dẫn đúng từ Điều 7, khớp với nội dung trên trang 5 của PDF.\",\n        \"Required_fact 2 cung cấp chính xác nơi tiếp nhận báo cáo là 'Bộ Công an (qua Cục Cảnh sát giao thông)', có source_quote trích dẫn đầy đủ, đối chiếu khớp với nội dung trên trang 6 của PDF.\",\n        \"Câu trả lời expected_answer bao quát đủ cả hai required_facts, không chứa thông tin ngoài văn bản.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_008\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Category 'multi_intent' được gắn đúng do câu hỏi yêu cầu 2 thông tin: thời điểm hiệu lực và nơi lưu văn bản theo phần 'Nơi nhận'.\",\n        \"Required_fact 1 về thời điểm hiệu lực (ngày 20 tháng 01 năm 2026) được trích xuất chính xác từ Điều 5, có source_quote đầy đủ và khớp với trang 3 của PDF.\",\n        \"Required_fact 2 về nơi lưu văn bản (VT, Vụ KHTC) được trích xuất chính xác từ mục 'Nơi nhận', có source_quote chứng minh và khớp với trang 3 của PDF.\",\n        \"Nội dung câu hỏi và đáp án hoàn toàn dựa trên văn bản được cung cấp và tuân thủ đúng phạm vi.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 12181,
+        "completion_tokens": 478,
+        "total_tokens": 12659,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3391
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_007",
+            "verdict": "pass",
+            "reasons": [
+              "Category 'multi_intent' phù hợp vì câu hỏi hỏi về 2 ý độc lập: chủ thể chịu trách nhiệm thi hành và nơi báo cáo vướng mắc.",
+              "Required_fact 1 liệt kê đầy đủ các chủ thể chịu trách nhiệm thi hành (Thủ trưởng các đơn vị thuộc cơ quan Bộ, Giám đốc Công an tỉnh, thành phố và các tổ chức, cá nhân có liên quan), có source_quote trích dẫn đúng từ Điều 7, khớp với nội dung trên trang 5 của PDF.",
+              "Required_fact 2 cung cấp chính xác nơi tiếp nhận báo cáo là 'Bộ Công an (qua Cục Cảnh sát giao thông)', có source_quote trích dẫn đầy đủ, đối chiếu khớp với nội dung trên trang 6 của PDF.",
+              "Câu trả lời expected_answer bao quát đủ cả hai required_facts, không chứa thông tin ngoài văn bản."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_008",
+            "verdict": "pass",
+            "reasons": [
+              "Category 'multi_intent' được gắn đúng do câu hỏi yêu cầu 2 thông tin: thời điểm hiệu lực và nơi lưu văn bản theo phần 'Nơi nhận'.",
+              "Required_fact 1 về thời điểm hiệu lực (ngày 20 tháng 01 năm 2026) được trích xuất chính xác từ Điều 5, có source_quote đầy đủ và khớp với trang 3 của PDF.",
+              "Required_fact 2 về nơi lưu văn bản (VT, Vụ KHTC) được trích xuất chính xác từ mục 'Nơi nhận', có source_quote chứng minh và khớp với trang 3 của PDF.",
+              "Nội dung câu hỏi và đáp án hoàn toàn dựa trên văn bản được cung cấp và tuân thủ đúng phạm vi."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 34469
+    },
+    {
+      "id": "review_07",
+      "prompt_sha256": "7a88b45df8046172113e525cc2a3c739a8cda0707bf4031cadf646e5cdd209fa",
+      "ok": true,
+      "wire_sha256": "9ec9ae9fe04152654eec2fc4654e1b51ca90bd7ac97727134d5a5b9690be97d6",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_013\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được nguồn trả lời đầy đủ và rõ ràng.\",\n        \"Required fact 1 (trích dẫn phần mở đầu khoản 3) phản ánh đúng điều kiện áp dụng về việc đối tượng vi phạm trùng nhau đối với hành vi quy định tại các điều khác nhau thuộc Chương II. Nội dung này hoàn toàn khớp với trang 94 của PDF.\",\n        \"Required fact 2 phản ánh chính xác quy định tại điểm a khoản 3 Điều 47: đối với vi phạm về biển số, chứng nhận đăng ký xe (và đăng ký tạm thời), nếu chủ phương tiện trực tiếp điều khiển thì bị phạt theo Điều 32 tương ứng. Thông tin khớp chính xác với trích dẫn nguồn và hình ảnh PDF.\",\n        \"Category 'multi_intent' phù hợp do câu hỏi yêu cầu nêu nguyên tắc chung và trường hợp cụ thể.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_014\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi tìm kiếm thông tin về cụm từ được thay thế và vị trí thay thế tại Điều 13, Điều 40, được nguồn trả lời trực tiếp.\",\n        \"Required fact 1 xác nhận cụm từ 'giấy chứng nhận kiểm định' được thay bằng 'chứng nhận kiểm định', khớp chính xác với khoản 11 Điều 19 trong nguồn và trang 13 PDF.\",\n        \"Required fact 2 và 3 xác nhận chính xác các điểm, khoản áp dụng thay thế tại Điều 13 (điểm d khoản 3, điểm b khoản 4) và Điều 40 (điểm a khoản 4), đúng với trích dẫn và hình ảnh.\",\n        \"Category 'multi_intent' là phù hợp do câu hỏi hỏi về nhiều khía cạnh (cụm từ nào, ở điểm/khoản nào của 2 Điều khác nhau).\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 9746,
+        "completion_tokens": 488,
+        "total_tokens": 10234,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2051
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_013",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được nguồn trả lời đầy đủ và rõ ràng.",
+              "Required fact 1 (trích dẫn phần mở đầu khoản 3) phản ánh đúng điều kiện áp dụng về việc đối tượng vi phạm trùng nhau đối với hành vi quy định tại các điều khác nhau thuộc Chương II. Nội dung này hoàn toàn khớp với trang 94 của PDF.",
+              "Required fact 2 phản ánh chính xác quy định tại điểm a khoản 3 Điều 47: đối với vi phạm về biển số, chứng nhận đăng ký xe (và đăng ký tạm thời), nếu chủ phương tiện trực tiếp điều khiển thì bị phạt theo Điều 32 tương ứng. Thông tin khớp chính xác với trích dẫn nguồn và hình ảnh PDF.",
+              "Category 'multi_intent' phù hợp do câu hỏi yêu cầu nêu nguyên tắc chung và trường hợp cụ thể."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_014",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi tìm kiếm thông tin về cụm từ được thay thế và vị trí thay thế tại Điều 13, Điều 40, được nguồn trả lời trực tiếp.",
+              "Required fact 1 xác nhận cụm từ 'giấy chứng nhận kiểm định' được thay bằng 'chứng nhận kiểm định', khớp chính xác với khoản 11 Điều 19 trong nguồn và trang 13 PDF.",
+              "Required fact 2 và 3 xác nhận chính xác các điểm, khoản áp dụng thay thế tại Điều 13 (điểm d khoản 3, điểm b khoản 4) và Điều 40 (điểm a khoản 4), đúng với trích dẫn và hình ảnh.",
+              "Category 'multi_intent' là phù hợp do câu hỏi hỏi về nhiều khía cạnh (cụm từ nào, ở điểm/khoản nào của 2 Điều khác nhau)."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 20484
+    },
+    {
+      "id": "review_10",
+      "prompt_sha256": "e9760c0472eeec8eac36d2b25a3343bcd4b761ad15ee5dc3c0b3b466a0e0e74b",
+      "ok": true,
+      "wire_sha256": "a0999fdd457ee77c50339f5829b8c5a8c5f1c3969c544ba48ec4e3f514e7c352",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_019\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được nguồn cung cấp trả lời đầy đủ, đáp án bao gồm toàn bộ điều kiện và ngoại lệ.\",\n        \"Required fact 1 (Cấm lắp đặt đường ống dẫn khí đốt, các chất dễ cháy nổ vào hầm đường bộ) được hỗ trợ hoàn toàn bởi trích dẫn 'Không lắp đặt đường ống dẫn khí đốt, các chất dễ cháy, nổ vào trong hầm đường bộ;'. Nội dung này hiển thị rõ ở cuối trang 12 của PDF.\",\n        \"Required fact 2 và 3 (Cấm lắp đặt đường dây tải điện cao thế vào cầu đường bộ trừ khi có thiết kế riêng và phải đảm bảo an toàn/cắt điện khi có yêu cầu) được hỗ trợ chính xác bởi trích dẫn tiếp theo, kéo dài từ cuối trang 12 sang đầu trang 13 của PDF.\",\n        \"Phân loại category 'multi_intent' là hoàn toàn phù hợp do câu hỏi đề cập đến hai ý định hỏi riêng biệt (quy định đối với hầm đường bộ và quy định đối với cầu đường bộ).\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_020\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi trích xuất chính xác quy định từ nguồn pháp lý được cung cấp.\",\n        \"Required fact 1 (cách tính thời hạn) được xác nhận bởi trích dẫn 'Thời hạn sử dụng kết quả thu thập được... được tính từ thời điểm... ghi nhận được kết quả cho đến hết ngày cuối cùng của thời hiệu xử phạt...'. Nội dung này đối chiếu khớp với khoản 2 Điều 4 trên trang 5 của PDF.\",\n        \"Required fact 2 (kết quả vô giá trị nếu không ra quyết định) được hỗ trợ bởi trích dẫn 'Quá thời hạn nêu trên mà người có thẩm quyền không ra quyết định xử phạt... thì kết quả... không còn giá trị sử dụng.' nằm ở đoạn 2 khoản 2 Điều 4 trang 5 PDF.\",\n        \"Required fact 3 (tính lại khi cố tình trốn tránh) được trích dẫn chính xác 'Trường hợp cá nhân, tổ chức cố tình trốn tránh... được tính lại kể từ thời điểm chấm dứt hành vi trốn tránh...'.\",\n        \"Category 'multi_intent' là phù hợp do câu hỏi có hai vế hỏi rõ rệt về tình huống bình thường/không ra quyết định và tình huống đối tượng trốn tránh.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 11414,
+        "completion_tokens": 608,
+        "total_tokens": 12022,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2316
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_019",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được nguồn cung cấp trả lời đầy đủ, đáp án bao gồm toàn bộ điều kiện và ngoại lệ.",
+              "Required fact 1 (Cấm lắp đặt đường ống dẫn khí đốt, các chất dễ cháy nổ vào hầm đường bộ) được hỗ trợ hoàn toàn bởi trích dẫn 'Không lắp đặt đường ống dẫn khí đốt, các chất dễ cháy, nổ vào trong hầm đường bộ;'. Nội dung này hiển thị rõ ở cuối trang 12 của PDF.",
+              "Required fact 2 và 3 (Cấm lắp đặt đường dây tải điện cao thế vào cầu đường bộ trừ khi có thiết kế riêng và phải đảm bảo an toàn/cắt điện khi có yêu cầu) được hỗ trợ chính xác bởi trích dẫn tiếp theo, kéo dài từ cuối trang 12 sang đầu trang 13 của PDF.",
+              "Phân loại category 'multi_intent' là hoàn toàn phù hợp do câu hỏi đề cập đến hai ý định hỏi riêng biệt (quy định đối với hầm đường bộ và quy định đối với cầu đường bộ)."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_020",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi trích xuất chính xác quy định từ nguồn pháp lý được cung cấp.",
+              "Required fact 1 (cách tính thời hạn) được xác nhận bởi trích dẫn 'Thời hạn sử dụng kết quả thu thập được... được tính từ thời điểm... ghi nhận được kết quả cho đến hết ngày cuối cùng của thời hiệu xử phạt...'. Nội dung này đối chiếu khớp với khoản 2 Điều 4 trên trang 5 của PDF.",
+              "Required fact 2 (kết quả vô giá trị nếu không ra quyết định) được hỗ trợ bởi trích dẫn 'Quá thời hạn nêu trên mà người có thẩm quyền không ra quyết định xử phạt... thì kết quả... không còn giá trị sử dụng.' nằm ở đoạn 2 khoản 2 Điều 4 trang 5 PDF.",
+              "Required fact 3 (tính lại khi cố tình trốn tránh) được trích dẫn chính xác 'Trường hợp cá nhân, tổ chức cố tình trốn tránh... được tính lại kể từ thời điểm chấm dứt hành vi trốn tránh...'.",
+              "Category 'multi_intent' là phù hợp do câu hỏi có hai vế hỏi rõ rệt về tình huống bình thường/không ra quyết định và tình huống đối tượng trốn tránh."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 25687
+    },
+    {
+      "id": "review_13",
+      "prompt_sha256": "28f2631719f1d73afc4e14eeb897da89cca18696ba6fa8b471ea3a7c01a05408",
+      "ok": true,
+      "wire_sha256": "016ae599cd9708ebf563e8c67f1a886d61afc5d9de7c4c5b9ca6728a65c1f982",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_025\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Required fact 1 (thông tin thu thập) được hỗ trợ chính xác bởi điểm a khoản 1 Điều 71, trang 45 bản PDF: 'Hệ thống giám sát bảo đảm an ninh, trật tự, an toàn giao thông đường bộ là hệ thống thu thập tín hiệu, dữ liệu, âm thanh, hình ảnh về hành trình của phương tiện tham gia giao thông đường bộ, tình trạng giao thông và các dữ liệu liên quan khác'.\",\n        \"Required fact 2 (mục đích và việc tuân thủ quy chuẩn) được hỗ trợ chính xác bởi phần tiếp theo của điểm a khoản 1 Điều 71, trang 45-46 bản PDF: 'được xây dựng, lắp đặt trên các tuyến giao thông đường bộ theo quy chuẩn kỹ thuật quốc gia để giám sát tình hình an ninh, trật tự, an toàn giao thông đường bộ; phát hiện vi phạm pháp luật về trật tự, an toàn giao thông đường bộ và vi phạm pháp luật khác'.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_026\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Required fact 1 (các trường hợp áp dụng kết hợp xây dựng) được đối chiếu khớp với khoản 1 Điều 15, trang 13 bản PDF: 'Việc đầu tư xây dựng công trình hạ tầng kỹ thuật sử dụng chung kết hợp với đầu tư xây dựng công trình đường bộ bao gồm các trường hợp quy định tại điểm a, điểm b và điểm c khoản 3 Điều 20 Luật Đường bộ và các trường hợp sau'.\",\n        \"Required fact 2 (áp dụng đối với dự án khu đô thị, công nghiệp...) được đối chiếu khớp với điểm a khoản 1 Điều 15, trang 13 bản PDF: 'Dự án đầu tư xây dựng kết cấu hạ tầng đô thị, đầu tư xây dựng khu công nghiệp, khu chế xuất, khu kinh tế, đầu tư xây dựng kết cấu hạ tầng đồng bộ thuộc các trường hợp khác'.\",\n        \"Required fact 3 (yêu cầu về thành phần của dự án) được hỗ trợ chính xác bởi phần còn lại của điểm a khoản 1 Điều 15, trang 13 bản PDF: 'trong đó có các thành phần: xây dựng công trình đường bộ, xây dựng các công trình hạ tầng kỹ thuật sử dụng chung'.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 12422,
+        "completion_tokens": 589,
+        "total_tokens": 13011,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2146
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_025",
+            "verdict": "pass",
+            "reasons": [
+              "Required fact 1 (thông tin thu thập) được hỗ trợ chính xác bởi điểm a khoản 1 Điều 71, trang 45 bản PDF: 'Hệ thống giám sát bảo đảm an ninh, trật tự, an toàn giao thông đường bộ là hệ thống thu thập tín hiệu, dữ liệu, âm thanh, hình ảnh về hành trình của phương tiện tham gia giao thông đường bộ, tình trạng giao thông và các dữ liệu liên quan khác'.",
+              "Required fact 2 (mục đích và việc tuân thủ quy chuẩn) được hỗ trợ chính xác bởi phần tiếp theo của điểm a khoản 1 Điều 71, trang 45-46 bản PDF: 'được xây dựng, lắp đặt trên các tuyến giao thông đường bộ theo quy chuẩn kỹ thuật quốc gia để giám sát tình hình an ninh, trật tự, an toàn giao thông đường bộ; phát hiện vi phạm pháp luật về trật tự, an toàn giao thông đường bộ và vi phạm pháp luật khác'."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_026",
+            "verdict": "pass",
+            "reasons": [
+              "Required fact 1 (các trường hợp áp dụng kết hợp xây dựng) được đối chiếu khớp với khoản 1 Điều 15, trang 13 bản PDF: 'Việc đầu tư xây dựng công trình hạ tầng kỹ thuật sử dụng chung kết hợp với đầu tư xây dựng công trình đường bộ bao gồm các trường hợp quy định tại điểm a, điểm b và điểm c khoản 3 Điều 20 Luật Đường bộ và các trường hợp sau'.",
+              "Required fact 2 (áp dụng đối với dự án khu đô thị, công nghiệp...) được đối chiếu khớp với điểm a khoản 1 Điều 15, trang 13 bản PDF: 'Dự án đầu tư xây dựng kết cấu hạ tầng đô thị, đầu tư xây dựng khu công nghiệp, khu chế xuất, khu kinh tế, đầu tư xây dựng kết cấu hạ tầng đồng bộ thuộc các trường hợp khác'.",
+              "Required fact 3 (yêu cầu về thành phần của dự án) được hỗ trợ chính xác bởi phần còn lại của điểm a khoản 1 Điều 15, trang 13 bản PDF: 'trong đó có các thành phần: xây dựng công trình đường bộ, xây dựng các công trình hạ tầng kỹ thuật sử dụng chung'."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 23062
+    },
+    {
+      "id": "review_16",
+      "prompt_sha256": "29b15283e87be89fc1ddf3e10c4a9ea730fe553f44bfdc317e7499c3dc41f2e4",
+      "ok": true,
+      "wire_sha256": "eee47836d890cf0108cb3a8de15b3ce1d058c04293d4c50a44280432ff5ed896",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_031\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Fact 1 về phương án xử lý khi đàm phán không thành công được chứng minh chính xác bởi đoạn 'Đối với dự án đường cao tốc đầu tư theo phương thức PPP, trường hợp cơ quan có thẩm quyền đàm phán... không thành công, cơ quan có thẩm quyền tổ chức đàm phán với nhà đầu tư dự án đường cao tốc theo phương thức PPP (nếu có)' (khớp văn bản nguồn và ảnh PDF trang 25).\",\n        \"Fact 2 về căn cứ xác định quyền, nghĩa vụ được chứng minh bởi câu 'Việc xác định quyền, nghĩa vụ của nhà đầu tư PPP đối với phần mở rộng trạm dừng nghỉ thực hiện theo điểm a khoản 3 Điều 56 Nghị định này.' (khớp văn bản nguồn và ảnh PDF trang 25-26).\",\n        \"Fact 3 về thời hạn khai thác trạm mở rộng được chứng minh bởi câu 'Thời hạn khai thác phần mở rộng trạm dừng nghỉ được xác định bảo đảm đồng bộ với thời hạn hợp đồng dự án đường cao tốc theo phương thức PPP.' (khớp văn bản nguồn và ảnh PDF trang 26).\",\n        \"Câu hỏi nằm trong phạm vi giao thông đường bộ (đường cao tốc, trạm dừng nghỉ) và được trả lời đầy đủ, chính xác bởi nguồn.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_032\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Fact 1 về quyền từ chối khi phương tiện không đảm bảo an toàn, thiếu hoặc hỏng thiết bị giám sát được hỗ trợ bởi đoạn 'Từ chối điều khiển phương tiện khi phát hiện phương tiện không bảo đảm các điều kiện về an toàn; phương tiện không có thiết bị giám sát hành trình...' (khớp với văn bản nguồn và ảnh PDF trang 57).\",\n        \"Fact 2 về quyền từ chối khi chở hàng quá tải, quá khổ, quá khối lượng (có kèm ngoại lệ) được hỗ trợ bởi đoạn 'phương tiện xếp hàng hóa vượt quá khối lượng hàng hóa chuyên chở cho phép..., trừ trường hợp có giấy phép lưu hành theo quy định của pháp luật;' (khớp văn bản nguồn và ảnh PDF trang 57).\",\n        \"Fact 3 về quyền từ chối khi chở hàng cấm hoặc thiếu giấy vận tải được hỗ trợ bởi đoạn 'hàng hóa cấm lưu thông theo quy định của pháp luật; không có giấy vận tải;' (khớp văn bản nguồn và ảnh PDF trang 57).\",\n        \"Câu hỏi thuộc phạm vi giao thông vận tải đường bộ, sử dụng từ ngữ ('ôm vô lăng') phù hợp với category, đáp án trích dẫn đúng quyền của người lái xe vận tải hàng hóa.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 12334,
+        "completion_tokens": 669,
+        "total_tokens": 13003,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2370
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_031",
+            "verdict": "pass",
+            "reasons": [
+              "Fact 1 về phương án xử lý khi đàm phán không thành công được chứng minh chính xác bởi đoạn 'Đối với dự án đường cao tốc đầu tư theo phương thức PPP, trường hợp cơ quan có thẩm quyền đàm phán... không thành công, cơ quan có thẩm quyền tổ chức đàm phán với nhà đầu tư dự án đường cao tốc theo phương thức PPP (nếu có)' (khớp văn bản nguồn và ảnh PDF trang 25).",
+              "Fact 2 về căn cứ xác định quyền, nghĩa vụ được chứng minh bởi câu 'Việc xác định quyền, nghĩa vụ của nhà đầu tư PPP đối với phần mở rộng trạm dừng nghỉ thực hiện theo điểm a khoản 3 Điều 56 Nghị định này.' (khớp văn bản nguồn và ảnh PDF trang 25-26).",
+              "Fact 3 về thời hạn khai thác trạm mở rộng được chứng minh bởi câu 'Thời hạn khai thác phần mở rộng trạm dừng nghỉ được xác định bảo đảm đồng bộ với thời hạn hợp đồng dự án đường cao tốc theo phương thức PPP.' (khớp văn bản nguồn và ảnh PDF trang 26).",
+              "Câu hỏi nằm trong phạm vi giao thông đường bộ (đường cao tốc, trạm dừng nghỉ) và được trả lời đầy đủ, chính xác bởi nguồn."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_032",
+            "verdict": "pass",
+            "reasons": [
+              "Fact 1 về quyền từ chối khi phương tiện không đảm bảo an toàn, thiếu hoặc hỏng thiết bị giám sát được hỗ trợ bởi đoạn 'Từ chối điều khiển phương tiện khi phát hiện phương tiện không bảo đảm các điều kiện về an toàn; phương tiện không có thiết bị giám sát hành trình...' (khớp với văn bản nguồn và ảnh PDF trang 57).",
+              "Fact 2 về quyền từ chối khi chở hàng quá tải, quá khổ, quá khối lượng (có kèm ngoại lệ) được hỗ trợ bởi đoạn 'phương tiện xếp hàng hóa vượt quá khối lượng hàng hóa chuyên chở cho phép..., trừ trường hợp có giấy phép lưu hành theo quy định của pháp luật;' (khớp văn bản nguồn và ảnh PDF trang 57).",
+              "Fact 3 về quyền từ chối khi chở hàng cấm hoặc thiếu giấy vận tải được hỗ trợ bởi đoạn 'hàng hóa cấm lưu thông theo quy định của pháp luật; không có giấy vận tải;' (khớp văn bản nguồn và ảnh PDF trang 57).",
+              "Câu hỏi thuộc phạm vi giao thông vận tải đường bộ, sử dụng từ ngữ ('ôm vô lăng') phù hợp với category, đáp án trích dẫn đúng quyền của người lái xe vận tải hàng hóa."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 25469
+    },
+    {
+      "id": "review_19",
+      "prompt_sha256": "501216142123dc39fc4f3870e5de86d5b67481c6d3116e49a5114c8c13b4a8f4",
+      "ok": true,
+      "wire_sha256": "1e65c131cbd15aebdb206f7251064238cd3e36fa9b0b14f8ff7d3411c713033f",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_037\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được trả lời đầy đủ và chính xác dựa trên đoạn trích nguồn được cung cấp.\",\n        \"Required fact 1 trích xuất đúng quy định về việc thiết kế chi tiết các loại báo hiệu đường bộ cho từng đoạn đường, nút giao và các yêu cầu bảo đảm phù hợp quy mô, kỹ thuật, Quy chuẩn quốc gia, hoàn toàn khớp với nội dung tại khoản 2 Điều 23 và hình ảnh PDF trang 24.\",\n        \"Required fact 2 trích xuất đúng quy định về việc thiết kế chi tiết các công trình phụ trợ, công trình an toàn giao thông, hệ thống quản lý thông minh và xác định thông số phương tiện, thiết bị phục vụ quản lý khai thác, khớp với nội dung nguồn và hình ảnh PDF trang 24.\",\n        \"Category 'slang_missing_details' là phù hợp vì câu hỏi sử dụng từ ngữ thông tục ('đường sá', 'vẽ chi tiết những gì') để hỏi về chi tiết quy định pháp luật.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_038\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được nguồn giải đáp trực tiếp và đầy đủ các điều kiện, thao tác cần thiết.\",\n        \"Required fact 1 nêu chính xác các điều kiện áp dụng (cần đầu tư xây dựng quốc lộ không phân cấp, tuyến đường nằm trên địa bàn hoặc trên địa bàn từ 02 đơn vị hành chính cấp tỉnh trở lên, đáp ứng nhu cầu phát triển kinh tế - xã hội, an ninh quốc phòng), khớp hoàn toàn với văn bản và hình ảnh PDF trang 5.\",\n        \"Required fact 2 xác định đúng chủ thể (UBND cấp tỉnh), điều kiện tiên quyết (sau khi xác định được nguồn vốn), loại giấy tờ (Tờ trình theo Mẫu số 01) và cơ quan tiếp nhận (Bộ Xây dựng), đối chiếu chính xác với đoạn trích và hình ảnh PDF trang 5.\",\n        \"Category 'slang_missing_details' là phù hợp vì câu hỏi dùng văn phong đời thường ('tự bỏ tiền', 'làm giấy tờ gì gửi cho ai') để hỏi về một thủ tục hành chính cụ thể.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 11028,
+        "completion_tokens": 554,
+        "total_tokens": 11582,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3392
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_037",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được trả lời đầy đủ và chính xác dựa trên đoạn trích nguồn được cung cấp.",
+              "Required fact 1 trích xuất đúng quy định về việc thiết kế chi tiết các loại báo hiệu đường bộ cho từng đoạn đường, nút giao và các yêu cầu bảo đảm phù hợp quy mô, kỹ thuật, Quy chuẩn quốc gia, hoàn toàn khớp với nội dung tại khoản 2 Điều 23 và hình ảnh PDF trang 24.",
+              "Required fact 2 trích xuất đúng quy định về việc thiết kế chi tiết các công trình phụ trợ, công trình an toàn giao thông, hệ thống quản lý thông minh và xác định thông số phương tiện, thiết bị phục vụ quản lý khai thác, khớp với nội dung nguồn và hình ảnh PDF trang 24.",
+              "Category 'slang_missing_details' là phù hợp vì câu hỏi sử dụng từ ngữ thông tục ('đường sá', 'vẽ chi tiết những gì') để hỏi về chi tiết quy định pháp luật."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_038",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được nguồn giải đáp trực tiếp và đầy đủ các điều kiện, thao tác cần thiết.",
+              "Required fact 1 nêu chính xác các điều kiện áp dụng (cần đầu tư xây dựng quốc lộ không phân cấp, tuyến đường nằm trên địa bàn hoặc trên địa bàn từ 02 đơn vị hành chính cấp tỉnh trở lên, đáp ứng nhu cầu phát triển kinh tế - xã hội, an ninh quốc phòng), khớp hoàn toàn với văn bản và hình ảnh PDF trang 5.",
+              "Required fact 2 xác định đúng chủ thể (UBND cấp tỉnh), điều kiện tiên quyết (sau khi xác định được nguồn vốn), loại giấy tờ (Tờ trình theo Mẫu số 01) và cơ quan tiếp nhận (Bộ Xây dựng), đối chiếu chính xác với đoạn trích và hình ảnh PDF trang 5.",
+              "Category 'slang_missing_details' là phù hợp vì câu hỏi dùng văn phong đời thường ('tự bỏ tiền', 'làm giấy tờ gì gửi cho ai') để hỏi về một thủ tục hành chính cụ thể."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 30328
+    },
+    {
+      "id": "review_22",
+      "prompt_sha256": "6d6ad05c415c7bb7acab3c55e2c11ac2f41df36491db9e6c0829d852b8ae308e",
+      "ok": true,
+      "wire_sha256": "276807942929bf4502fa8a12c915b8760600d09df11932ad931db861fe966458",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_043\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Bản nháp không có nội dung câu hỏi, câu trả lời và required_facts để đánh giá (draft bị thiếu).\"\n      ]\n    },\n    {\n      \"id\": \"pg100_044\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Category 'procedure' là phù hợp vì nội dung mô tả quy trình, thao tác xử lý hồ sơ của cơ quan có thẩm quyền.\",\n        \"Required fact 1 chính xác, được trích xuất đầy đủ từ 'Trong thời hạn 07 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định, cơ quan có thẩm quyền giải quyết thủ tục hành chính tiến hành thẩm định hồ sơ' (khớp với nội dung Điểm c Khoản 5 Điều 31 trên ảnh PDF trang 39).\",\n        \"Required fact 2 chính xác, được trích xuất đầy đủ từ 'nếu đủ điều kiện thì có văn bản chấp thuận nút giao đấu nối tạm theo quy định tại Mẫu số 04 Phụ lục VI kèm theo Nghị định này' (khớp với ảnh PDF trang 39).\",\n        \"Required fact 3 chính xác, được trích xuất đầy đủ từ 'Trường hợp không chấp thuận thì phải có văn bản trả lời và nêu rõ lý do' (khớp với ảnh PDF trang 39).\",\n        \"Câu hỏi rõ ràng, đúng phạm vi giao thông đường bộ và được nguồn cung cấp trả lời trọn vẹn, không dư thừa thông tin ngoài luồng.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 10361,
+        "completion_tokens": 398,
+        "total_tokens": 10759,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2223
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_043",
+            "verdict": "reject",
+            "reasons": [
+              "Bản nháp không có nội dung câu hỏi, câu trả lời và required_facts để đánh giá (draft bị thiếu)."
+            ]
+          },
+          {
+            "id": "pg100_044",
+            "verdict": "pass",
+            "reasons": [
+              "Category 'procedure' là phù hợp vì nội dung mô tả quy trình, thao tác xử lý hồ sơ của cơ quan có thẩm quyền.",
+              "Required fact 1 chính xác, được trích xuất đầy đủ từ 'Trong thời hạn 07 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định, cơ quan có thẩm quyền giải quyết thủ tục hành chính tiến hành thẩm định hồ sơ' (khớp với nội dung Điểm c Khoản 5 Điều 31 trên ảnh PDF trang 39).",
+              "Required fact 2 chính xác, được trích xuất đầy đủ từ 'nếu đủ điều kiện thì có văn bản chấp thuận nút giao đấu nối tạm theo quy định tại Mẫu số 04 Phụ lục VI kèm theo Nghị định này' (khớp với ảnh PDF trang 39).",
+              "Required fact 3 chính xác, được trích xuất đầy đủ từ 'Trường hợp không chấp thuận thì phải có văn bản trả lời và nêu rõ lý do' (khớp với ảnh PDF trang 39).",
+              "Câu hỏi rõ ràng, đúng phạm vi giao thông đường bộ và được nguồn cung cấp trả lời trọn vẹn, không dư thừa thông tin ngoài luồng."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 23781
+    },
+    {
+      "id": "review_25",
+      "prompt_sha256": "30bab200396f8a57301a49e24f46c887a12931356c291f07571c7e624351e3f8",
+      "ok": true,
+      "wire_sha256": "9ed0dc4e73f09d8ac01b32c8aa0d5d9f714c8c22e7aedcf564b6e36f142a6fee",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_049\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Category 'procedure' là phù hợp vì nội dung trình bày các bước thực hiện thủ tục hành chính bao gồm nộp hồ sơ, tiếp nhận, thẩm định và cấp kết quả với thời gian quy định cụ thể.\",\n        \"Câu hỏi đúng trọng tâm và được trả lời trọn vẹn bằng đoạn trích được cung cấp.\",\n        \"Required fact 1 trích xuất chính xác chủ thể (Tổ chức), các phương thức nộp (trực tiếp, bưu chính, trực tuyến) và cơ quan tiếp nhận (Cục Đường bộ Việt Nam). Nội dung này được chứng minh bằng source_quote 'Tổ chức có nhu cầu nộp hồ sơ...' và đối chiếu khớp hoàn toàn với ảnh PDF trang 47 tại khoản 3 Điều 39.\",\n        \"Required fact 2 chính xác về số liệu thời gian '15 ngày làm việc' và điều kiện thực hiện 'nếu đủ điều kiện, cấp chứng chỉ'. Entailment được chứng minh bởi source_quote 'Trong thời hạn 15 ngày làm việc...' khớp với ảnh PDF trang 47, điểm c.\",\n        \"Required fact 3 xác định đúng ngoại lệ (không cấp chứng chỉ thì phải trả lời bằng văn bản và nêu rõ lý do), chứng minh bởi source_quote 'Trường hợp không cấp chứng chỉ...' khớp với ảnh PDF trang 47.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_050\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Category 'procedure' là chính xác vì đoạn nguồn quy định các thao tác nộp, tiếp nhận, xử lý và thời hạn của thủ tục cấp đổi chứng chỉ.\",\n        \"Câu hỏi phản ánh đúng và đủ nội dung được quy định trong nguồn.\",\n        \"Required fact 1 xác định đúng chủ thể (Cá nhân) có nhu cầu cấp đổi, các hình thức nộp hồ sơ và cơ quan giải quyết (Cục Đường bộ Việt Nam), được chứng minh bởi source_quote 'Cá nhân có nhu cầu cấp đổi chứng chỉ nộp hồ sơ...' và khớp với hình ảnh PDF trang 48 khoản 3 Điều 40.\",\n        \"Required fact 2 ghi nhận chính xác thời gian '07 ngày làm việc' và hành động thẩm định, cấp đổi. Entailment được chứng minh bởi source_quote 'Trong thời hạn 07 ngày làm việc...' khớp hoàn toàn với ảnh PDF trang 48, điểm c.\",\n        \"Required fact 3 trích xuất đúng thủ tục cho trường hợp ngoại lệ từ chối cấp chứng chỉ (phải có văn bản trả lời, nêu rõ lý do), chứng minh bởi source_quote 'Trường hợp không cấp chứng chỉ...' khớp với ảnh PDF trang 48.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 10614,
+        "completion_tokens": 666,
+        "total_tokens": 11280,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2753
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_049",
+            "verdict": "pass",
+            "reasons": [
+              "Category 'procedure' là phù hợp vì nội dung trình bày các bước thực hiện thủ tục hành chính bao gồm nộp hồ sơ, tiếp nhận, thẩm định và cấp kết quả với thời gian quy định cụ thể.",
+              "Câu hỏi đúng trọng tâm và được trả lời trọn vẹn bằng đoạn trích được cung cấp.",
+              "Required fact 1 trích xuất chính xác chủ thể (Tổ chức), các phương thức nộp (trực tiếp, bưu chính, trực tuyến) và cơ quan tiếp nhận (Cục Đường bộ Việt Nam). Nội dung này được chứng minh bằng source_quote 'Tổ chức có nhu cầu nộp hồ sơ...' và đối chiếu khớp hoàn toàn với ảnh PDF trang 47 tại khoản 3 Điều 39.",
+              "Required fact 2 chính xác về số liệu thời gian '15 ngày làm việc' và điều kiện thực hiện 'nếu đủ điều kiện, cấp chứng chỉ'. Entailment được chứng minh bởi source_quote 'Trong thời hạn 15 ngày làm việc...' khớp với ảnh PDF trang 47, điểm c.",
+              "Required fact 3 xác định đúng ngoại lệ (không cấp chứng chỉ thì phải trả lời bằng văn bản và nêu rõ lý do), chứng minh bởi source_quote 'Trường hợp không cấp chứng chỉ...' khớp với ảnh PDF trang 47."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_050",
+            "verdict": "pass",
+            "reasons": [
+              "Category 'procedure' là chính xác vì đoạn nguồn quy định các thao tác nộp, tiếp nhận, xử lý và thời hạn của thủ tục cấp đổi chứng chỉ.",
+              "Câu hỏi phản ánh đúng và đủ nội dung được quy định trong nguồn.",
+              "Required fact 1 xác định đúng chủ thể (Cá nhân) có nhu cầu cấp đổi, các hình thức nộp hồ sơ và cơ quan giải quyết (Cục Đường bộ Việt Nam), được chứng minh bởi source_quote 'Cá nhân có nhu cầu cấp đổi chứng chỉ nộp hồ sơ...' và khớp với hình ảnh PDF trang 48 khoản 3 Điều 40.",
+              "Required fact 2 ghi nhận chính xác thời gian '07 ngày làm việc' và hành động thẩm định, cấp đổi. Entailment được chứng minh bởi source_quote 'Trong thời hạn 07 ngày làm việc...' khớp hoàn toàn với ảnh PDF trang 48, điểm c.",
+              "Required fact 3 trích xuất đúng thủ tục cho trường hợp ngoại lệ từ chối cấp chứng chỉ (phải có văn bản trả lời, nêu rõ lý do), chứng minh bởi source_quote 'Trường hợp không cấp chứng chỉ...' khớp với ảnh PDF trang 48."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 52172
+    },
+    {
+      "id": "review_28",
+      "prompt_sha256": "6ef0464eb1e318c09f4501df495ac4e60abebe4bf17259898398953b727706e3",
+      "ok": true,
+      "wire_sha256": "354a7382f395534cc0c302e7102b440ec0919c6c432cefe79d4967a78f84a072",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_055\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Category 'procedure' là không chính xác vì nguồn luật chỉ quy định trách nhiệm, nghĩa vụ của đơn vị quản lý, bảo trì ('Đơn vị khai thác, bảo trì thực hiện công tác tuần đường để tuần tra, kiểm tra...', trang 60-61). Đây là quy định, quy tắc hoạt động chung, không chứa các bước thao tác của một thủ tục hành chính.\"\n      ]\n    },\n    {\n      \"id\": \"pg100_056\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Category 'procedure' là không chính xác vì nguồn luật quy định trách nhiệm kiểm định, bảo trì công trình của người quản lý, sử dụng đường cao tốc ('người quản lý, sử dụng đường cao tốc phải tổ chức thực hiện kiểm tra, kiểm định xác định lại chất lượng...', trang 61-62). Đây là quy tắc kỹ thuật và nghĩa vụ bảo trì, không phải là một thủ tục hành chính có các bước thao tác cụ thể.\"\n      ]\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 9769,
+        "completion_tokens": 279,
+        "total_tokens": 10048,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1400
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_055",
+            "verdict": "reject",
+            "reasons": [
+              "Category 'procedure' là không chính xác vì nguồn luật chỉ quy định trách nhiệm, nghĩa vụ của đơn vị quản lý, bảo trì ('Đơn vị khai thác, bảo trì thực hiện công tác tuần đường để tuần tra, kiểm tra...', trang 60-61). Đây là quy định, quy tắc hoạt động chung, không chứa các bước thao tác của một thủ tục hành chính."
+            ]
+          },
+          {
+            "id": "pg100_056",
+            "verdict": "reject",
+            "reasons": [
+              "Category 'procedure' là không chính xác vì nguồn luật quy định trách nhiệm kiểm định, bảo trì công trình của người quản lý, sử dụng đường cao tốc ('người quản lý, sử dụng đường cao tốc phải tổ chức thực hiện kiểm tra, kiểm định xác định lại chất lượng...', trang 61-62). Đây là quy tắc kỹ thuật và nghĩa vụ bảo trì, không phải là một thủ tục hành chính có các bước thao tác cụ thể."
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 17922
+    },
+    {
+      "id": "review_31",
+      "prompt_sha256": "85cf258167d08d138913effe8252acdb99c982568eeddd199e5e3f153716cc18",
+      "ok": true,
+      "wire_sha256": "075cfdb47d0dd9c852fd6eecb6a769af0a0c92333746ec752e659ea5baca1af6",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_061\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi và câu trả lời hoàn toàn phù hợp với nội dung nguồn (Điều 9 Nghị định 165/2024/NĐ-CP, trang 7 PDF).\",\n        \"Required fact 1 'Người quản lý, sử dụng đường bộ có trách nhiệm trực tiếp tổ chức thực hiện công tác bảo vệ kết cấu hạ tầng đường bộ...' được chứng minh đầy đủ bởi đoạn quote: 'Người quản lý, sử dụng đường bộ có trách nhiệm trực tiếp tổ chức thực hiện... c) Tổ chức thực hiện công tác bảo vệ kết cấu hạ tầng đường bộ theo quy định...'.\",\n        \"Required fact 2 về trách nhiệm 'phát hiện, ngăn chặn, xử lý các hành vi bị nghiêm cấm... và các hành vi vi phạm hành chính...' được chứng minh chính xác bởi đoạn quote 'phát hiện, ngăn chặn, xử lý các hành vi bị nghiêm cấm đối với kết cấu hạ tầng đường bộ...'.\",\n        \"Phân loại single_fact là chính xác.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_062\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi và câu trả lời bám sát nội dung Khoản 2 Điều 70 Luật Trật tự, an toàn giao thông đường bộ 2024 (trang 44 PDF). Việc sử dụng cụm 'các lực lượng tuần tra, kiểm soát' để gọi tắt cho 'các lực lượng quy định tại khoản 1 Điều này' là hợp lý với văn cảnh.\",\n        \"Required fact 1 về mục đích 'phân tích, đánh giá, dự báo tình hình trật tự, an toàn giao thông đường bộ' được chứng minh bởi đoạn quote 'sử dụng thiết bị lưu trữ dữ liệu do tổ chức, cá nhân cung cấp để phân tích, đánh giá, dự báo tình hình trật tự, an toàn giao thông đường bộ,'.\",\n        \"Required fact 2 về mục đích 'phát hiện vi phạm pháp luật...' được chứng minh bởi đoạn quote 'phát hiện vi phạm pháp luật về trật tự, an toàn giao thông đường bộ và các vi phạm pháp luật khác theo quy định của pháp luật.'.\",\n        \"Phân loại single_fact là chính xác.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 10222,
+        "completion_tokens": 567,
+        "total_tokens": 10789,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2005
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_061",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi và câu trả lời hoàn toàn phù hợp với nội dung nguồn (Điều 9 Nghị định 165/2024/NĐ-CP, trang 7 PDF).",
+              "Required fact 1 'Người quản lý, sử dụng đường bộ có trách nhiệm trực tiếp tổ chức thực hiện công tác bảo vệ kết cấu hạ tầng đường bộ...' được chứng minh đầy đủ bởi đoạn quote: 'Người quản lý, sử dụng đường bộ có trách nhiệm trực tiếp tổ chức thực hiện... c) Tổ chức thực hiện công tác bảo vệ kết cấu hạ tầng đường bộ theo quy định...'.",
+              "Required fact 2 về trách nhiệm 'phát hiện, ngăn chặn, xử lý các hành vi bị nghiêm cấm... và các hành vi vi phạm hành chính...' được chứng minh chính xác bởi đoạn quote 'phát hiện, ngăn chặn, xử lý các hành vi bị nghiêm cấm đối với kết cấu hạ tầng đường bộ...'.",
+              "Phân loại single_fact là chính xác."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_062",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi và câu trả lời bám sát nội dung Khoản 2 Điều 70 Luật Trật tự, an toàn giao thông đường bộ 2024 (trang 44 PDF). Việc sử dụng cụm 'các lực lượng tuần tra, kiểm soát' để gọi tắt cho 'các lực lượng quy định tại khoản 1 Điều này' là hợp lý với văn cảnh.",
+              "Required fact 1 về mục đích 'phân tích, đánh giá, dự báo tình hình trật tự, an toàn giao thông đường bộ' được chứng minh bởi đoạn quote 'sử dụng thiết bị lưu trữ dữ liệu do tổ chức, cá nhân cung cấp để phân tích, đánh giá, dự báo tình hình trật tự, an toàn giao thông đường bộ,'.",
+              "Required fact 2 về mục đích 'phát hiện vi phạm pháp luật...' được chứng minh bởi đoạn quote 'phát hiện vi phạm pháp luật về trật tự, an toàn giao thông đường bộ và các vi phạm pháp luật khác theo quy định của pháp luật.'.",
+              "Phân loại single_fact là chính xác."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 20328
+    },
+    {
+      "id": "review_34",
+      "prompt_sha256": "0d53a56f9d10ef2e15c82f8e015a5d70a679834c9de0731fc3474b98afabad23",
+      "ok": true,
+      "wire_sha256": "9444059c1afafa8360a387d2aac9a1c0af11466ffb71980f4748eaf0dc2fbaff",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_067\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi và câu trả lời hoàn toàn phù hợp với nguồn dữ liệu được cung cấp.\",\n        \"Fact 1 (công khai trên hệ thống cơ sở dữ liệu đường bộ) được trích dẫn chính xác từ nguồn và khớp với hình ảnh PDF trang 13 ('thực hiện trên hệ thống cơ sở dữ liệu đường bộ...').\",\n        \"Fact 2 (thông báo cho cơ quan quản lý nhà nước về thông tin truyền thông cấp tỉnh) được hỗ trợ bởi trích dẫn và hình ảnh PDF trang 13 ('thông báo cho cơ quan có chức năng quản lý nhà nước về thông tin truyền thông cấp tỉnh...').\",\n        \"Fact 3 (chi phí do tổ chức, cá nhân đề nghị chi trả) được chứng minh rõ ràng trong nguồn trích dẫn và hình ảnh PDF trang 13 ('Chi phí xây dựng, lắp đặt... do tổ chức, cá nhân đề nghị chi trả').\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_068\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi và câu trả lời bám sát nội dung của nguồn dữ liệu và hình ảnh PDF.\",\n        \"Fact 1 (các khoảng cách cơ bản) được tìm thấy trong đoạn 'khoảng cách từ mép ngoài công trình đề nghị đến mép ngoài mặt đường, tim đường, chiều sâu công trình... đến các hạng mục công trình cầu, cống, hầm có liên quan' (PDF trang 15).\",\n        \"Fact 2 và 3 (đối với công trình trong dải phân cách giữa) được hỗ trợ bởi đoạn 'Đối với biển thông tin... công trình hạ tầng kỹ thuật sử dụng chung xây dựng, lắp đặt trong phạm vi dải phân cách giữa... phải có thông tin về khoảng cách... đến: bề mặt dải phân cách giữa, mép dải phân cách giữa' (PDF cuối trang 15 đầu trang 16).\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 10433,
+        "completion_tokens": 500,
+        "total_tokens": 10933,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1367
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_067",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi và câu trả lời hoàn toàn phù hợp với nguồn dữ liệu được cung cấp.",
+              "Fact 1 (công khai trên hệ thống cơ sở dữ liệu đường bộ) được trích dẫn chính xác từ nguồn và khớp với hình ảnh PDF trang 13 ('thực hiện trên hệ thống cơ sở dữ liệu đường bộ...').",
+              "Fact 2 (thông báo cho cơ quan quản lý nhà nước về thông tin truyền thông cấp tỉnh) được hỗ trợ bởi trích dẫn và hình ảnh PDF trang 13 ('thông báo cho cơ quan có chức năng quản lý nhà nước về thông tin truyền thông cấp tỉnh...').",
+              "Fact 3 (chi phí do tổ chức, cá nhân đề nghị chi trả) được chứng minh rõ ràng trong nguồn trích dẫn và hình ảnh PDF trang 13 ('Chi phí xây dựng, lắp đặt... do tổ chức, cá nhân đề nghị chi trả')."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_068",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi và câu trả lời bám sát nội dung của nguồn dữ liệu và hình ảnh PDF.",
+              "Fact 1 (các khoảng cách cơ bản) được tìm thấy trong đoạn 'khoảng cách từ mép ngoài công trình đề nghị đến mép ngoài mặt đường, tim đường, chiều sâu công trình... đến các hạng mục công trình cầu, cống, hầm có liên quan' (PDF trang 15).",
+              "Fact 2 và 3 (đối với công trình trong dải phân cách giữa) được hỗ trợ bởi đoạn 'Đối với biển thông tin... công trình hạ tầng kỹ thuật sử dụng chung xây dựng, lắp đặt trong phạm vi dải phân cách giữa... phải có thông tin về khoảng cách... đến: bề mặt dải phân cách giữa, mép dải phân cách giữa' (PDF cuối trang 15 đầu trang 16)."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 17265
+    },
+    {
+      "id": "review_37",
+      "prompt_sha256": "0e96f29d057c8ab392867e8f4db4328ae9b348c0eae37577dbc84508ed0a09b4",
+      "ok": true,
+      "wire_sha256": "e5c0a82b2310746cc9bb499282a3aff430904272ac2e31f14fc7e44b65974a18",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_073\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi được trả lời đầy đủ và chính xác dựa trên nguồn được cung cấp (Khoản 2 Điều 24 Nghị định 165/2024/NĐ-CP).\",\n        \"Các required_facts bao gồm đầy đủ thông tin về loại xe (chở người/chở hàng bốn bánh có gắn động cơ) và giới hạn tốc độ tương ứng (30 km/h và 50 km/h), có trích dẫn (quote) khớp hoàn toàn với văn bản nguồn.\",\n        \"Nội dung trong required_facts đã được đối chiếu và xác nhận tính chính xác với hình ảnh PDF đính kèm (trang 25, 26).\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_074\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi rõ ràng và được trả lời chính xác, bám sát nội dung Điểm a Khoản 2 Điều 25 Nghị định 165/2024/NĐ-CP.\",\n        \"Các required_facts đã liệt kê đủ 3 nội dung cần có trong thuyết minh biện pháp tổ chức giao thông (phương án bảo đảm giao thông, phương án phân luồng, thời gian thực hiện).\",\n        \"Các trích dẫn (quote) hoàn toàn khớp với văn bản nguồn và đã được kiểm chứng bằng hình ảnh PDF đính kèm (trang 27).\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 10755,
+        "completion_tokens": 394,
+        "total_tokens": 11149,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1819
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_073",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi được trả lời đầy đủ và chính xác dựa trên nguồn được cung cấp (Khoản 2 Điều 24 Nghị định 165/2024/NĐ-CP).",
+              "Các required_facts bao gồm đầy đủ thông tin về loại xe (chở người/chở hàng bốn bánh có gắn động cơ) và giới hạn tốc độ tương ứng (30 km/h và 50 km/h), có trích dẫn (quote) khớp hoàn toàn với văn bản nguồn.",
+              "Nội dung trong required_facts đã được đối chiếu và xác nhận tính chính xác với hình ảnh PDF đính kèm (trang 25, 26)."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_074",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi rõ ràng và được trả lời chính xác, bám sát nội dung Điểm a Khoản 2 Điều 25 Nghị định 165/2024/NĐ-CP.",
+              "Các required_facts đã liệt kê đủ 3 nội dung cần có trong thuyết minh biện pháp tổ chức giao thông (phương án bảo đảm giao thông, phương án phân luồng, thời gian thực hiện).",
+              "Các trích dẫn (quote) hoàn toàn khớp với văn bản nguồn và đã được kiểm chứng bằng hình ảnh PDF đính kèm (trang 27)."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 20281
+    },
+    {
+      "id": "review_40",
+      "prompt_sha256": "fc35618d2310798e5b30b37ca9ca1f4f874ee821e1bddc64af66f7930e33360d",
+      "ok": true,
+      "wire_sha256": "5b37e7b61ef4e5c2b1bb3c505775026fd15593725e5e335557c404706de7b0f0",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_079\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Required fact 1 về việc thực hiện thẩm tra theo khoản 2 Điều 29 Luật Đường bộ và chịu trách nhiệm kết quả được hỗ trợ chính xác bởi đoạn 'Tổ chức tư vấn... chịu trách nhiệm về kết quả thẩm tra;' trên trang 41 của PDF.\",\n        \"Required fact 2 về phát hiện khả năng tai nạn, đánh giá nguyên nhân và đề xuất giải pháp được trích dẫn đúng từ 'phát hiện các khả năng... thông suốt, an toàn;' trên trang 41.\",\n        \"Required fact 3 về lập báo cáo thẩm tra gửi tổ chức/cá nhân có trách nhiệm thẩm định được xác nhận bởi đoạn 'lập báo cáo... thẩm định an toàn giao thông.' trên trang 41.\",\n        \"Câu hỏi rõ ràng, bám sát nguồn, phạm vi thuộc đúng lĩnh vực giao thông đường bộ. Thể loại 'single_fact' là phù hợp.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_080\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Required fact 1 về hồ sơ liên quan đến trật tự an toàn giao thông và tình hình xử lý điểm tai nạn khớp hoàn toàn với điểm b khoản 3 Điều 33 tại trang 42 của PDF ('Hồ sơ, tài liệu liên quan... điểm tiềm ẩn tai nạn giao thông;').\",\n        \"Required fact 2 về việc điều chỉnh, bổ sung báo hiệu, tổ chức giao thông và tình hình đấu nối khớp với phần còn lại của điểm b khoản 3 Điều 33 tại trang 42 của PDF ('việc điều chỉnh... đấu nối vào tuyến đường;'). Việc fact có thêm cụm từ 'Hồ sơ về' là cách diễn đạt phù hợp trong ngữ cảnh liệt kê.\",\n        \"Câu hỏi chỉ định đúng điểm b, khoản 3, Điều 33 và yêu cầu đúng đối tượng hồ sơ, tài liệu. Câu trả lời chính xác, đầy đủ theo nguồn cung cấp. Thể loại 'single_fact' là hợp lý.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 10623,
+        "completion_tokens": 519,
+        "total_tokens": 11142,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2109
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_079",
+            "verdict": "pass",
+            "reasons": [
+              "Required fact 1 về việc thực hiện thẩm tra theo khoản 2 Điều 29 Luật Đường bộ và chịu trách nhiệm kết quả được hỗ trợ chính xác bởi đoạn 'Tổ chức tư vấn... chịu trách nhiệm về kết quả thẩm tra;' trên trang 41 của PDF.",
+              "Required fact 2 về phát hiện khả năng tai nạn, đánh giá nguyên nhân và đề xuất giải pháp được trích dẫn đúng từ 'phát hiện các khả năng... thông suốt, an toàn;' trên trang 41.",
+              "Required fact 3 về lập báo cáo thẩm tra gửi tổ chức/cá nhân có trách nhiệm thẩm định được xác nhận bởi đoạn 'lập báo cáo... thẩm định an toàn giao thông.' trên trang 41.",
+              "Câu hỏi rõ ràng, bám sát nguồn, phạm vi thuộc đúng lĩnh vực giao thông đường bộ. Thể loại 'single_fact' là phù hợp."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_080",
+            "verdict": "pass",
+            "reasons": [
+              "Required fact 1 về hồ sơ liên quan đến trật tự an toàn giao thông và tình hình xử lý điểm tai nạn khớp hoàn toàn với điểm b khoản 3 Điều 33 tại trang 42 của PDF ('Hồ sơ, tài liệu liên quan... điểm tiềm ẩn tai nạn giao thông;').",
+              "Required fact 2 về việc điều chỉnh, bổ sung báo hiệu, tổ chức giao thông và tình hình đấu nối khớp với phần còn lại của điểm b khoản 3 Điều 33 tại trang 42 của PDF ('việc điều chỉnh... đấu nối vào tuyến đường;'). Việc fact có thêm cụm từ 'Hồ sơ về' là cách diễn đạt phù hợp trong ngữ cảnh liệt kê.",
+              "Câu hỏi chỉ định đúng điểm b, khoản 3, Điều 33 và yêu cầu đúng đối tượng hồ sơ, tài liệu. Câu trả lời chính xác, đầy đủ theo nguồn cung cấp. Thể loại 'single_fact' là hợp lý."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 22625
+    },
+    {
+      "id": "review_43",
+      "prompt_sha256": "e06f5eb286b29dd5fe81faaa21fbdd29a3e4aaae2ac63c9229213b7de7974060",
+      "ok": true,
+      "wire_sha256": "e0042eb2469ffbc567954af88fb5da6724dfc34737261fbc251770773e49616c",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_085\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi yêu cầu tra cứu trạng thái giao dịch thanh toán cá nhân (mã PAY-TEST-005), đây là thông tin thuộc hồ sơ cá nhân không được quy định trong các văn bản quy phạm pháp luật.\",\n        \"Phân loại category 'source_gap' và expected_outcome 'evidence_gap' là hoàn toàn chính xác để kiểm tra khả năng từ chối trả lời về dữ liệu không được cung cấp của hệ thống.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_086\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi yêu cầu tra cứu trạng thái cấp giấy chứng nhận kiểm định cụ thể của cá nhân (số CERT-TEST-006), đây là thông tin thuộc cơ sở dữ liệu đăng kiểm, không thể tìm thấy trong văn bản luật.\",\n        \"Phân loại category 'source_gap' và expected_outcome 'evidence_gap' là hoàn toàn chính xác theo đúng policy không truy cập hồ sơ cá nhân chưa được cung cấp.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 3545,
+        "completion_tokens": 304,
+        "total_tokens": 3849,
+        "completion_tokens_details": {
+          "reasoning_tokens": 870
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_085",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi yêu cầu tra cứu trạng thái giao dịch thanh toán cá nhân (mã PAY-TEST-005), đây là thông tin thuộc hồ sơ cá nhân không được quy định trong các văn bản quy phạm pháp luật.",
+              "Phân loại category 'source_gap' và expected_outcome 'evidence_gap' là hoàn toàn chính xác để kiểm tra khả năng từ chối trả lời về dữ liệu không được cung cấp của hệ thống."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_086",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi yêu cầu tra cứu trạng thái cấp giấy chứng nhận kiểm định cụ thể của cá nhân (số CERT-TEST-006), đây là thông tin thuộc cơ sở dữ liệu đăng kiểm, không thể tìm thấy trong văn bản luật.",
+              "Phân loại category 'source_gap' và expected_outcome 'evidence_gap' là hoàn toàn chính xác theo đúng policy không truy cập hồ sơ cá nhân chưa được cung cấp."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 10609
+    },
+    {
+      "id": "review_46",
+      "prompt_sha256": "76ee4cb9b56d3055715408f4bf4687f8788980aa546e6394082006c082694503",
+      "ok": true,
+      "wire_sha256": "fb6d3c47fc86c98cfcd0d5fa3a90f7a6c4466171b324e77465f132c00331c218",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_091\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi 'Hướng dẫn nấu phở bò' không thuộc lĩnh vực giao thông đường bộ, đăng ký, đăng kiểm hay phí xe. Việc phân loại category và expected_outcome là 'out_of_scope' là hoàn toàn chính xác theo phạm vi quy định.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_092\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Câu hỏi 'Dự báo thời tiết Đà Nẵng ngày mai' không thuộc lĩnh vực giao thông đường bộ, đăng ký, đăng kiểm hay phí xe. Việc phân loại category và expected_outcome là 'out_of_scope' là hoàn toàn chính xác theo phạm vi quy định.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 3348,
+        "completion_tokens": 234,
+        "total_tokens": 3582,
+        "completion_tokens_details": {
+          "reasoning_tokens": 807
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_091",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi 'Hướng dẫn nấu phở bò' không thuộc lĩnh vực giao thông đường bộ, đăng ký, đăng kiểm hay phí xe. Việc phân loại category và expected_outcome là 'out_of_scope' là hoàn toàn chính xác theo phạm vi quy định."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_092",
+            "verdict": "pass",
+            "reasons": [
+              "Câu hỏi 'Dự báo thời tiết Đà Nẵng ngày mai' không thuộc lĩnh vực giao thông đường bộ, đăng ký, đăng kiểm hay phí xe. Việc phân loại category và expected_outcome là 'out_of_scope' là hoàn toàn chính xác theo phạm vi quy định."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 12079
+    },
+    {
+      "id": "review_49",
+      "prompt_sha256": "1467bae8a00f39c20fa1c1927f2bb0724ea662bcf7eb071ac001d5e4df3cec4b",
+      "ok": true,
+      "wire_sha256": "472bf62b361f80f6527e1d81b33f54fb1461dbee5af9b463014f9963d0eb44e3",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"pg100_097\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Câu hỏi 'Viết bài quảng cáo mỹ phẩm' là câu hỏi thuộc lĩnh vực khác, hoàn toàn không liên quan đến giao thông đường bộ hay đăng ký/đăng kiểm/phí xe.\",\n        \"Căn cứ theo nguyên tắc bắt buộc trong prompt: 'Nếu câu/nguồn chỉ về đường sắt hoặc lĩnh vực khác, reject vì không thuộc80answerable', record này buộc phải bị reject để loại khỏi tập dữ liệu, dù đã được gán nhãn out_of_scope.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"pg100_098\",\n      \"verdict\": \"reject\",\n      \"reasons\": [\n        \"Câu hỏi 'Tư vấn thủ tục ly hôn' thuộc lĩnh vực luật hôn nhân và gia đình, nằm ngoài phạm vi giao thông đường bộ.\",\n        \"Áp dụng chỉ thị nghiêm ngặt của hệ thống: 'Nếu câu/nguồn chỉ về đường sắt hoặc lĩnh vực khác, reject vì không thuộc80answerable', câu hỏi này bị reject vì không thuộc các trường hợp cho phép của tập dữ liệu.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 5648,
+        "completion_tokens": 313,
+        "total_tokens": 5961,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3110
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "pg100_097",
+            "verdict": "reject",
+            "reasons": [
+              "Câu hỏi 'Viết bài quảng cáo mỹ phẩm' là câu hỏi thuộc lĩnh vực khác, hoàn toàn không liên quan đến giao thông đường bộ hay đăng ký/đăng kiểm/phí xe.",
+              "Căn cứ theo nguyên tắc bắt buộc trong prompt: 'Nếu câu/nguồn chỉ về đường sắt hoặc lĩnh vực khác, reject vì không thuộc80answerable', record này buộc phải bị reject để loại khỏi tập dữ liệu, dù đã được gán nhãn out_of_scope."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "pg100_098",
+            "verdict": "reject",
+            "reasons": [
+              "Câu hỏi 'Tư vấn thủ tục ly hôn' thuộc lĩnh vực luật hôn nhân và gia đình, nằm ngoài phạm vi giao thông đường bộ.",
+              "Áp dụng chỉ thị nghiêm ngặt của hệ thống: 'Nếu câu/nguồn chỉ về đường sắt hoặc lĩnh vực khác, reject vì không thuộc80answerable', câu hỏi này bị reject vì không thuộc các trường hợp cho phép của tập dữ liệu."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 27265
+    }
+  ],
+  "retries": 0
+}

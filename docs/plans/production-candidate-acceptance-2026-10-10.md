@@ -1,6 +1,6 @@
 # Chọn candidate và nghiệm thu Traffic Legal RAG
 
-Ngày: 10/10/2026. Trạng thái: P4_GOLD_REPAIR sau review đầy đủ bản nháp v2. User đã tăng budget10000, chưa chấp nhận release.
+Ngày: 10/10/2026. Trạng thái: STOP_NOT_MET_GOLD_PREPARATION sau một vòng repair và hai lượt review đầy đủ. User đã tăng budget10000, chưa chấp nhận release.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -74,6 +74,7 @@ Chỉ pause khi thiếu quyền/secret thật sự sau khi kiểm tra cấu hìn
 
 ### P4 — Holdout chất lượng độc lập
 
+- Gold preparation có điểm ngừng riêng: review đầy đủ v2, một vòng repair nguồn/oracle v3, rồi review đầy đủ lần hai. Nếu vẫn còn nguồn/category/điều kiện chưa hợp lệ, ghi `STOP_NOT_MET_GOLD_PREPARATION`, giữ development-only và không chạy benchmark chính thức để tạo chỉ số giả. Bàn giao phải phân biệt lỗi Gold với lỗi chatbot; không tự mở vòng repair thứ ba hoặc hạ tiêu chí duyệt. Quy tắc này khóa trước khi nhận toàn bộ output v3.
 - Đóng băng100 câu mới, nhóm theo source/provision family để hạn chế trùng train/tuning:80 answerable (20 đa ý,20 thiếu dữ kiện/slang,20 procedure,20 single-fact),10 source gaps/partial,10 ngoài phạm vi/adversarial. Temporal có mặt trong procedure và controls, ghi slice riêng.
 - AI có thể soạn nhưng không tự chứng nhận Gold. Review độc lập nguồn/PDF/đủ điều kiện và nhãn trước freeze; nếu chưa đủ review độc lập, chỉ gọi là development, không passP4.
 - Một lần chính thức cho baseline và candidate. Giữ first response; bootstrap paired95% CI cho metric delta. CI không rõ → kết luận chưa đủ bằng chứng, không khẳng định superiority.
@@ -128,7 +129,7 @@ Không hỏi lại sau mỗi checkpoint. Không mở thử nghiệm thứ ba, th
 | P1 | TODO | Chưa chạy | Chưa đo | Matched baseline |
 | P2 | TODO | Chưa chạy | Chưa đo | Claim evidence mapping |
 | P3 | TODO | Chưa chạy | Chưa đo | Guard/context |
-| P4 | GOLD_REPAIR | `py -m tools.eval.assemble_production_gold100`; `py -m tools.eval.partition_gold100_reviews`; `py -m tools.eval.report_production_gold100_review`; `P4/draft-v2/gold100-review-report.json` |100slots/100reviews,63source-relative AI pass/26reject/11pending;80PDF bounds valid;96/10000gateway attempts; chưa seal/benchmark | Bản repair mới giữ nguyên v2, sửa quote/điều kiện/phạm vi câu hỏi và nguồn procedure rồi review lại trước freeze |
+| P4 preparation | STOP_NOT_MET_GOLD_PREPARATION | `py -m tools.eval.assemble_production_gold100`; `py -m tools.eval.partition_gold100_reviews`; `py -m tools.eval.report_production_gold100_review --adjudications ... --output-tag adjudicated`; `P4/draft-v3/gold100-review-adjudicated-report.json` |100slots/100reviews;91source-relative AI pass/7pending/2reject;80PDF bounds valid;166/10000gateway attempts; chưa seal/benchmark | Đạt điểm ngừng bounded repair; audit lại thiết kế slice procedure/source split trước campaign mới, không mở vòng thứ ba hoặc hạ gate |
 | P5 | TODO | Chưa chạy | Chưa đo | Staging/load/security/PDF |
 | P6 | TODO | Chưa chạy | Chưa đo | Canary/manifest/handoff |
 | Validity | DEFERRED_FOR_LIMITED_DEMO | Chưa chạy | Bắt buộc choPRODUCTION_PASS | Temporal provenance gate |

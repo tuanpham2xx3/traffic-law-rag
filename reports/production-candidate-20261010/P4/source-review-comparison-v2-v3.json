@@ -1,0 +1,1150 @@
+{
+  "version": "gold100-source-review-comparison-v1",
+  "expected_denominator": 100,
+  "before_cases": 100,
+  "after_cases": 100,
+  "union_cases": 100,
+  "before_status_counts": {
+    "pending": 11,
+    "rejected": 26,
+    "AI-reviewed source-relative": 63
+  },
+  "after_status_counts": {
+    "AI-reviewed source-relative": 89,
+    "pending": 7,
+    "rejected": 4
+  },
+  "transitions": {
+    "pending -> AI-reviewed source-relative": 8,
+    "rejected -> AI-reviewed source-relative": 21,
+    "AI-reviewed source-relative -> AI-reviewed source-relative": 60,
+    "rejected -> pending": 4,
+    "pending -> pending": 3,
+    "rejected -> rejected": 1,
+    "AI-reviewed source-relative -> rejected": 3
+  },
+  "changed_counts": {
+    "expected_answer": 46,
+    "required_facts": 52,
+    "question": 19,
+    "source_chunk": 11
+  },
+  "before_source_groups": {
+    "LAW-DUONGBO-2024::dieu_18": 1,
+    "LAW-TTATGTDB-2024::dieu_41": 1,
+    "ND-165-2024::dieu_10": 2,
+    "ND-168-2024::dieu_3": 1,
+    "ND-238-2026::dieu_12": 1,
+    "ND-241-2026::dieu_14": 1,
+    "TT-105-2026-BCA::dieu_7": 1,
+    "TT-40-2025-BXD::dieu_5": 1,
+    "TT-79-2024-BCA::dieu_22": 1,
+    "LAW-DUONGBO-2024::dieu_20": 1,
+    "LAW-TTATGTDB-2024::dieu_46": 1,
+    "ND-165-2024::dieu_11": 2,
+    "ND-168-2024::dieu_47": 1,
+    "ND-238-2026::dieu_19": 1,
+    "ND-241-2026::dieu_18": 1,
+    "TT-79-2024-BCA::dieu_31": 1,
+    "LAW-DUONGBO-2024::dieu_29": 1,
+    "LAW-TTATGTDB-2024::dieu_70": 2,
+    "ND-165-2024::dieu_14": 1,
+    "ND-168-2024::dieu_4": 1,
+    "ND-238-2026::dieu_21": 1,
+    "ND-241-2026::dieu_19": 1,
+    "TT-79-2024-BCA::dieu_40": 1,
+    "LAW-DUONGBO-2024::dieu_30": 1,
+    "LAW-TTATGTDB-2024::dieu_71": 3,
+    "ND-165-2024::dieu_15": 2,
+    "ND-241-2026::dieu_1": 1,
+    "LAW-DUONGBO-2024::dieu_34": 1,
+    "LAW-TTATGTDB-2024::dieu_75": 1,
+    "ND-165-2024::dieu_16": 1,
+    "ND-241-2026::dieu_21": 1,
+    "LAW-DUONGBO-2024::dieu_63": 1,
+    "ND-165-2024::dieu_17": 3,
+    "ND-241-2026::dieu_23": 1,
+    "ND-165-2024::dieu_18": 4,
+    "ND-241-2026::dieu_25": 1,
+    "ND-165-2024::dieu_23": 1,
+    "ND-241-2026::dieu_2": 1,
+    "ND-165-2024::dieu_24": 2,
+    "ND-241-2026::dieu_6": 1,
+    "ND-165-2024::dieu_25": 2,
+    "ND-241-2026::dieu_7": 1,
+    "ND-165-2024::dieu_30": 3,
+    "ND-165-2024::dieu_31": 1,
+    "ND-165-2024::dieu_32": 4,
+    "ND-165-2024::dieu_33": 2,
+    "ND-165-2024::dieu_34": 1,
+    "ND-165-2024::dieu_35": 1,
+    "ND-165-2024::dieu_39": 1,
+    "ND-165-2024::dieu_40": 1,
+    "ND-165-2024::dieu_41": 1,
+    "ND-165-2024::dieu_43": 1,
+    "ND-165-2024::dieu_46": 1,
+    "ND-165-2024::dieu_52": 1,
+    "ND-165-2024::dieu_53": 1,
+    "ND-165-2024::dieu_54": 1,
+    "ND-165-2024::dieu_66": 1,
+    "ND-165-2024::dieu_69": 1,
+    "ND-165-2024::dieu_70": 1,
+    "ND-165-2024::dieu_7": 1,
+    "ND-165-2024::dieu_9": 1,
+    "policy_control": 20
+  },
+  "after_source_groups": {
+    "LAW-DUONGBO-2024::dieu_18": 1,
+    "LAW-TTATGTDB-2024::dieu_41": 1,
+    "ND-165-2024::dieu_10": 2,
+    "ND-168-2024::dieu_3": 2,
+    "ND-238-2026::dieu_12": 1,
+    "ND-241-2026::dieu_14": 3,
+    "TT-105-2026-BCA::dieu_7": 1,
+    "TT-40-2025-BXD::dieu_5": 1,
+    "TT-79-2024-BCA::dieu_22": 1,
+    "LAW-DUONGBO-2024::dieu_20": 1,
+    "LAW-TTATGTDB-2024::dieu_46": 1,
+    "ND-165-2024::dieu_11": 2,
+    "ND-168-2024::dieu_47": 1,
+    "ND-238-2026::dieu_19": 1,
+    "ND-241-2026::dieu_18": 1,
+    "TT-79-2024-BCA::dieu_31": 1,
+    "LAW-DUONGBO-2024::dieu_29": 1,
+    "LAW-TTATGTDB-2024::dieu_70": 2,
+    "ND-165-2024::dieu_14": 1,
+    "ND-168-2024::dieu_4": 1,
+    "ND-238-2026::dieu_21": 1,
+    "ND-241-2026::dieu_19": 1,
+    "TT-79-2024-BCA::dieu_40": 1,
+    "LAW-DUONGBO-2024::dieu_30": 1,
+    "LAW-TTATGTDB-2024::dieu_71": 3,
+    "ND-165-2024::dieu_15": 2,
+    "ND-241-2026::dieu_1": 3,
+    "LAW-DUONGBO-2024::dieu_34": 1,
+    "LAW-TTATGTDB-2024::dieu_75": 1,
+    "ND-165-2024::dieu_16": 1,
+    "ND-241-2026::dieu_21": 2,
+    "LAW-DUONGBO-2024::dieu_63": 1,
+    "ND-165-2024::dieu_17": 3,
+    "ND-241-2026::dieu_23": 1,
+    "ND-165-2024::dieu_18": 4,
+    "ND-241-2026::dieu_25": 1,
+    "ND-165-2024::dieu_23": 1,
+    "ND-241-2026::dieu_2": 1,
+    "ND-165-2024::dieu_24": 2,
+    "ND-241-2026::dieu_6": 1,
+    "ND-165-2024::dieu_34": 3,
+    "ND-165-2024::dieu_46": 1,
+    "ND-165-2024::dieu_31": 1,
+    "ND-165-2024::dieu_32": 4,
+    "ND-165-2024::dieu_54": 2,
+    "ND-165-2024::dieu_69": 2,
+    "ND-165-2024::dieu_39": 1,
+    "ND-165-2024::dieu_40": 1,
+    "ND-165-2024::dieu_41": 1,
+    "ND-165-2024::dieu_53": 1,
+    "ND-165-2024::dieu_9": 1,
+    "ND-165-2024::dieu_25": 1,
+    "ND-165-2024::dieu_30": 2,
+    "ND-165-2024::dieu_33": 1,
+    "policy_control": 20
+  },
+  "rows": [
+    {
+      "id": "pg100_001",
+      "before_status": "pending",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "LAW-DUONGBO-2024::dieu_18::khoan_1::diem_b::0159",
+      "after_chunk": "LAW-DUONGBO-2024::dieu_18::khoan_1::diem_b::0159"
+    },
+    {
+      "id": "pg100_002",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "LAW-TTATGTDB-2024-P2::dieu_41::khoan_7::0187",
+      "after_chunk": "LAW-TTATGTDB-2024-P2::dieu_41::khoan_7::0187"
+    },
+    {
+      "id": "pg100_003",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer"
+      ],
+      "before_chunk": "ND-165-2024::dieu_10::khoan_1::diem_a::0073",
+      "after_chunk": "ND-165-2024::dieu_10::khoan_1::diem_a::0073"
+    },
+    {
+      "id": "pg100_004",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-168-2024::dieu_3::khoan_4::diem_a::0045",
+      "after_chunk": "ND-168-2024::dieu_3::khoan_4::diem_a::0045"
+    },
+    {
+      "id": "pg100_005",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-238-2026::dieu_12::khoan_3::diem_a::0047",
+      "after_chunk": "ND-238-2026::dieu_12::khoan_3::diem_a::0047"
+    },
+    {
+      "id": "pg100_006",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-241-2026::dieu_14::khoan_1::diem_a::0123",
+      "after_chunk": "ND-241-2026::dieu_14::khoan_1::diem_a::0123"
+    },
+    {
+      "id": "pg100_007",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "TT-105-2026-BCA::dieu_7::khoan_2::0034",
+      "after_chunk": "TT-105-2026-BCA::dieu_7::khoan_2::0034"
+    },
+    {
+      "id": "pg100_008",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "TT-40-2025-BXD::dieu_5::0021",
+      "after_chunk": "TT-40-2025-BXD::dieu_5::0021"
+    },
+    {
+      "id": "pg100_009",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "TT-79-2024-BCA::dieu_22::khoan_3::diem_a::0162",
+      "after_chunk": "TT-79-2024-BCA::dieu_22::khoan_3::diem_a::0162"
+    },
+    {
+      "id": "pg100_010",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "LAW-DUONGBO-2024::dieu_20::khoan_4::diem_c::0197",
+      "after_chunk": "LAW-DUONGBO-2024::dieu_20::khoan_4::diem_c::0197"
+    },
+    {
+      "id": "pg100_011",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "LAW-TTATGTDB-2024-P2::dieu_46::khoan_3::0234",
+      "after_chunk": "LAW-TTATGTDB-2024-P2::dieu_46::khoan_3::0234"
+    },
+    {
+      "id": "pg100_012",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-165-2024::dieu_11::khoan_2::diem_a::0091",
+      "after_chunk": "ND-165-2024::dieu_11::khoan_2::diem_a::0091"
+    },
+    {
+      "id": "pg100_013",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "required_facts"
+      ],
+      "before_chunk": "ND-168-2024::dieu_47::khoan_3::diem_a::0979",
+      "after_chunk": "ND-168-2024::dieu_47::khoan_3::diem_a::0979"
+    },
+    {
+      "id": "pg100_014",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-238-2026::dieu_19::khoan_11::0124",
+      "after_chunk": "ND-238-2026::dieu_19::khoan_11::0124"
+    },
+    {
+      "id": "pg100_015",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "required_facts"
+      ],
+      "before_chunk": "ND-241-2026::dieu_18::khoan_1::0146",
+      "after_chunk": "ND-241-2026::dieu_18::khoan_1::0146"
+    },
+    {
+      "id": "pg100_016",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "required_facts"
+      ],
+      "before_chunk": "TT-79-2024-BCA::dieu_31::khoan_2::0227",
+      "after_chunk": "TT-79-2024-BCA::dieu_31::khoan_2::0227"
+    },
+    {
+      "id": "pg100_017",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "LAW-DUONGBO-2024::dieu_29::khoan_2::0311",
+      "after_chunk": "LAW-DUONGBO-2024::dieu_29::khoan_2::0311"
+    },
+    {
+      "id": "pg100_018",
+      "before_status": "pending",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "LAW-TTATGTDB-2024-P2::dieu_70::khoan_1::0472",
+      "after_chunk": "LAW-TTATGTDB-2024-P2::dieu_70::khoan_1::0472"
+    },
+    {
+      "id": "pg100_019",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_14::khoan_2::0113",
+      "after_chunk": "ND-165-2024::dieu_14::khoan_2::0113"
+    },
+    {
+      "id": "pg100_020",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-168-2024::dieu_4::khoan_2::0049",
+      "after_chunk": "ND-168-2024::dieu_4::khoan_2::0049"
+    },
+    {
+      "id": "pg100_021",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-238-2026::dieu_21::0135",
+      "after_chunk": "ND-238-2026::dieu_21::0135"
+    },
+    {
+      "id": "pg100_022",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "required_facts"
+      ],
+      "before_chunk": "ND-241-2026::dieu_19::0148",
+      "after_chunk": "ND-241-2026::dieu_19::0148"
+    },
+    {
+      "id": "pg100_023",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "TT-79-2024-BCA::dieu_40::khoan_3::0350",
+      "after_chunk": "TT-79-2024-BCA::dieu_40::khoan_3::0350"
+    },
+    {
+      "id": "pg100_024",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "LAW-DUONGBO-2024::dieu_30::khoan_4::diem_a::0328",
+      "after_chunk": "LAW-DUONGBO-2024::dieu_30::khoan_4::diem_a::0328"
+    },
+    {
+      "id": "pg100_025",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer"
+      ],
+      "before_chunk": "LAW-TTATGTDB-2024-P2::dieu_71::khoan_1::diem_a::0476",
+      "after_chunk": "LAW-TTATGTDB-2024-P2::dieu_71::khoan_1::diem_a::0476"
+    },
+    {
+      "id": "pg100_026",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_15::khoan_1::diem_a::0117",
+      "after_chunk": "ND-165-2024::dieu_15::khoan_1::diem_a::0117"
+    },
+    {
+      "id": "pg100_027",
+      "before_status": "pending",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-241-2026::dieu_1::khoan_3::diem_a::0007",
+      "after_chunk": "ND-241-2026::dieu_1::khoan_3::diem_a::0007"
+    },
+    {
+      "id": "pg100_028",
+      "before_status": "pending",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "LAW-DUONGBO-2024::dieu_34::khoan_2::diem_d::0362",
+      "after_chunk": "LAW-DUONGBO-2024::dieu_34::khoan_2::diem_d::0362"
+    },
+    {
+      "id": "pg100_029",
+      "before_status": "pending",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "required_facts"
+      ],
+      "before_chunk": "LAW-TTATGTDB-2024-P2::dieu_75::khoan_2::0502",
+      "after_chunk": "LAW-TTATGTDB-2024-P2::dieu_75::khoan_2::0502"
+    },
+    {
+      "id": "pg100_030",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_16::khoan_1::diem_b::0124",
+      "after_chunk": "ND-165-2024::dieu_16::khoan_1::diem_b::0124"
+    },
+    {
+      "id": "pg100_031",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-241-2026::dieu_21::khoan_3::0168",
+      "after_chunk": "ND-241-2026::dieu_21::khoan_3::0168"
+    },
+    {
+      "id": "pg100_032",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "LAW-DUONGBO-2024::dieu_63::khoan_1::diem_a::0619",
+      "after_chunk": "LAW-DUONGBO-2024::dieu_63::khoan_1::diem_a::0619"
+    },
+    {
+      "id": "pg100_033",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_17::khoan_1::diem_b::0138",
+      "after_chunk": "ND-165-2024::dieu_17::khoan_1::diem_b::0138"
+    },
+    {
+      "id": "pg100_034",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "required_facts"
+      ],
+      "before_chunk": "ND-241-2026::dieu_23::khoan_1::0173",
+      "after_chunk": "ND-241-2026::dieu_23::khoan_1::0173"
+    },
+    {
+      "id": "pg100_035",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_18::khoan_1::0145",
+      "after_chunk": "ND-165-2024::dieu_18::khoan_1::0145"
+    },
+    {
+      "id": "pg100_036",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-241-2026::dieu_25::0192",
+      "after_chunk": "ND-241-2026::dieu_25::0192"
+    },
+    {
+      "id": "pg100_037",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_23::khoan_2::0217",
+      "after_chunk": "ND-165-2024::dieu_23::khoan_2::0217"
+    },
+    {
+      "id": "pg100_038",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-241-2026::dieu_2::khoan_1::0021",
+      "after_chunk": "ND-241-2026::dieu_2::khoan_1::0021"
+    },
+    {
+      "id": "pg100_039",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_24::khoan_1::diem_a::0225",
+      "after_chunk": "ND-165-2024::dieu_24::khoan_1::diem_a::0225"
+    },
+    {
+      "id": "pg100_040",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-241-2026::dieu_6::khoan_1::0061",
+      "after_chunk": "ND-241-2026::dieu_6::khoan_1::0061"
+    },
+    {
+      "id": "pg100_041",
+      "before_status": "rejected",
+      "after_status": "pending",
+      "changed_fields": [
+        "source_chunk"
+      ],
+      "before_chunk": "ND-165-2024::dieu_25::khoan_1::diem_b::0239",
+      "after_chunk": "ND-165-2024::dieu_34::khoan_3::diem_a::0380"
+    },
+    {
+      "id": "pg100_042",
+      "before_status": "rejected",
+      "after_status": "pending",
+      "changed_fields": [
+        "source_chunk"
+      ],
+      "before_chunk": "ND-241-2026::dieu_7::0079",
+      "after_chunk": "ND-165-2024::dieu_34::khoan_3::diem_b::0381"
+    },
+    {
+      "id": "pg100_043",
+      "before_status": "pending",
+      "after_status": "pending",
+      "changed_fields": [
+        "source_chunk"
+      ],
+      "before_chunk": "ND-165-2024::dieu_30::khoan_2::diem_a::0312",
+      "after_chunk": "ND-165-2024::dieu_46::khoan_1::diem_d::0491"
+    },
+    {
+      "id": "pg100_044",
+      "before_status": "pending",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer"
+      ],
+      "before_chunk": "ND-165-2024::dieu_31::khoan_5::diem_c::0345",
+      "after_chunk": "ND-165-2024::dieu_31::khoan_5::diem_c::0345"
+    },
+    {
+      "id": "pg100_045",
+      "before_status": "rejected",
+      "after_status": "pending",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_32::khoan_1::diem_a::0347",
+      "after_chunk": "ND-165-2024::dieu_32::khoan_1::diem_a::0347"
+    },
+    {
+      "id": "pg100_046",
+      "before_status": "rejected",
+      "after_status": "pending",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts",
+        "source_chunk"
+      ],
+      "before_chunk": "ND-165-2024::dieu_33::khoan_3::diem_a::0361",
+      "after_chunk": "ND-165-2024::dieu_54::khoan_2::diem_b::0563"
+    },
+    {
+      "id": "pg100_047",
+      "before_status": "rejected",
+      "after_status": "rejected",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_34::khoan_1::diem_b::0367",
+      "after_chunk": "ND-165-2024::dieu_34::khoan_1::diem_b::0367"
+    },
+    {
+      "id": "pg100_048",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts",
+        "source_chunk"
+      ],
+      "before_chunk": "ND-165-2024::dieu_35::khoan_1::diem_a::0383",
+      "after_chunk": "ND-165-2024::dieu_69::khoan_5::diem_c::0681"
+    },
+    {
+      "id": "pg100_049",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_39::khoan_3::diem_c::0419",
+      "after_chunk": "ND-165-2024::dieu_39::khoan_3::diem_c::0419"
+    },
+    {
+      "id": "pg100_050",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_40::khoan_3::diem_c::0427",
+      "after_chunk": "ND-165-2024::dieu_40::khoan_3::diem_c::0427"
+    },
+    {
+      "id": "pg100_051",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_41::khoan_3::diem_c::0435",
+      "after_chunk": "ND-165-2024::dieu_41::khoan_3::diem_c::0435"
+    },
+    {
+      "id": "pg100_052",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts",
+        "source_chunk"
+      ],
+      "before_chunk": "ND-165-2024::dieu_43::khoan_1::diem_a::0448",
+      "after_chunk": "ND-168-2024::dieu_3::khoan_4::diem_b::0046"
+    },
+    {
+      "id": "pg100_053",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts",
+        "source_chunk"
+      ],
+      "before_chunk": "ND-165-2024::dieu_46::0487",
+      "after_chunk": "ND-241-2026::dieu_1::khoan_8::diem_a::0018"
+    },
+    {
+      "id": "pg100_054",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts",
+        "source_chunk"
+      ],
+      "before_chunk": "ND-165-2024::dieu_52::khoan_1::diem_c::0549",
+      "after_chunk": "ND-241-2026::dieu_1::khoan_8::diem_b::0019"
+    },
+    {
+      "id": "pg100_055",
+      "before_status": "pending",
+      "after_status": "pending",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_53::khoan_1::0552",
+      "after_chunk": "ND-165-2024::dieu_53::khoan_1::0552"
+    },
+    {
+      "id": "pg100_056",
+      "before_status": "pending",
+      "after_status": "pending",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_54::khoan_2::diem_a::0562",
+      "after_chunk": "ND-165-2024::dieu_54::khoan_2::diem_a::0562"
+    },
+    {
+      "id": "pg100_057",
+      "before_status": "pending",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts",
+        "source_chunk"
+      ],
+      "before_chunk": "ND-165-2024::dieu_66::khoan_1::0660",
+      "after_chunk": "ND-241-2026::dieu_14::khoan_1::diem_b::0124"
+    },
+    {
+      "id": "pg100_058",
+      "before_status": "pending",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_69::khoan_5::diem_a::0679",
+      "after_chunk": "ND-165-2024::dieu_69::khoan_5::diem_a::0679"
+    },
+    {
+      "id": "pg100_059",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts",
+        "source_chunk"
+      ],
+      "before_chunk": "ND-165-2024::dieu_70::khoan_2::0686",
+      "after_chunk": "ND-241-2026::dieu_14::khoan_2::diem_a::0125"
+    },
+    {
+      "id": "pg100_060",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "question",
+        "expected_answer",
+        "required_facts",
+        "source_chunk"
+      ],
+      "before_chunk": "ND-165-2024::dieu_7::khoan_1::diem_a::0043",
+      "after_chunk": "ND-241-2026::dieu_21::khoan_4::0169"
+    },
+    {
+      "id": "pg100_061",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_9::khoan_3::diem_c::0070",
+      "after_chunk": "ND-165-2024::dieu_9::khoan_3::diem_c::0070"
+    },
+    {
+      "id": "pg100_062",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "LAW-TTATGTDB-2024-P2::dieu_70::khoan_2::0473",
+      "after_chunk": "LAW-TTATGTDB-2024-P2::dieu_70::khoan_2::0473"
+    },
+    {
+      "id": "pg100_063",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "LAW-TTATGTDB-2024-P2::dieu_71::khoan_2::0479",
+      "after_chunk": "LAW-TTATGTDB-2024-P2::dieu_71::khoan_2::0479"
+    },
+    {
+      "id": "pg100_064",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "LAW-TTATGTDB-2024-P2::dieu_71::khoan_4::0481",
+      "after_chunk": "LAW-TTATGTDB-2024-P2::dieu_71::khoan_4::0481"
+    },
+    {
+      "id": "pg100_065",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-165-2024::dieu_10::khoan_1::diem_d::0076",
+      "after_chunk": "ND-165-2024::dieu_10::khoan_1::diem_d::0076"
+    },
+    {
+      "id": "pg100_066",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-165-2024::dieu_11::khoan_2::diem_b::0092",
+      "after_chunk": "ND-165-2024::dieu_11::khoan_2::diem_b::0092"
+    },
+    {
+      "id": "pg100_067",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-165-2024::dieu_15::khoan_2::diem_b::0120",
+      "after_chunk": "ND-165-2024::dieu_15::khoan_2::diem_b::0120"
+    },
+    {
+      "id": "pg100_068",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-165-2024::dieu_17::khoan_1::diem_c::0139",
+      "after_chunk": "ND-165-2024::dieu_17::khoan_1::diem_c::0139"
+    },
+    {
+      "id": "pg100_069",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_17::khoan_2::0143",
+      "after_chunk": "ND-165-2024::dieu_17::khoan_2::0143"
+    },
+    {
+      "id": "pg100_070",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_18::khoan_2::diem_a::0146",
+      "after_chunk": "ND-165-2024::dieu_18::khoan_2::diem_a::0146"
+    },
+    {
+      "id": "pg100_071",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-165-2024::dieu_18::khoan_3::diem_c::0152",
+      "after_chunk": "ND-165-2024::dieu_18::khoan_3::diem_c::0152"
+    },
+    {
+      "id": "pg100_072",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "rejected",
+      "changed_fields": [],
+      "before_chunk": "ND-165-2024::dieu_18::khoan_4::0153",
+      "after_chunk": "ND-165-2024::dieu_18::khoan_4::0153"
+    },
+    {
+      "id": "pg100_073",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-165-2024::dieu_24::khoan_2::0228",
+      "after_chunk": "ND-165-2024::dieu_24::khoan_2::0228"
+    },
+    {
+      "id": "pg100_074",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_25::khoan_2::diem_a::0240",
+      "after_chunk": "ND-165-2024::dieu_25::khoan_2::diem_a::0240"
+    },
+    {
+      "id": "pg100_075",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_30::khoan_2::diem_d::0315",
+      "after_chunk": "ND-165-2024::dieu_30::khoan_2::diem_d::0315"
+    },
+    {
+      "id": "pg100_076",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_30::khoan_3::diem_c::0319",
+      "after_chunk": "ND-165-2024::dieu_30::khoan_3::diem_c::0319"
+    },
+    {
+      "id": "pg100_077",
+      "before_status": "rejected",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [
+        "expected_answer",
+        "required_facts"
+      ],
+      "before_chunk": "ND-165-2024::dieu_32::khoan_1::diem_b::0348",
+      "after_chunk": "ND-165-2024::dieu_32::khoan_1::diem_b::0348"
+    },
+    {
+      "id": "pg100_078",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-165-2024::dieu_32::khoan_3::0351",
+      "after_chunk": "ND-165-2024::dieu_32::khoan_3::0351"
+    },
+    {
+      "id": "pg100_079",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-165-2024::dieu_32::khoan_4::0352",
+      "after_chunk": "ND-165-2024::dieu_32::khoan_4::0352"
+    },
+    {
+      "id": "pg100_080",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": "ND-165-2024::dieu_33::khoan_3::diem_b::0362",
+      "after_chunk": "ND-165-2024::dieu_33::khoan_3::diem_b::0362"
+    },
+    {
+      "id": "pg100_081",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_082",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_083",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_084",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_085",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_086",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_087",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_088",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_089",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_090",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_091",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_092",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_093",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_094",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_095",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_096",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_097",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "rejected",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_098",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "rejected",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_099",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    },
+    {
+      "id": "pg100_100",
+      "before_status": "AI-reviewed source-relative",
+      "after_status": "AI-reviewed source-relative",
+      "changed_fields": [],
+      "before_chunk": null,
+      "after_chunk": null
+    }
+  ],
+  "errors": [],
+  "matched_rag_experiment": false,
+  "be_accuracy_measured": false,
+  "confidence_intervals": null,
+  "interpretation": "Gold source-review preparation only. Changed questions/sources/facts prohibit matched RAG improvement or BE accuracy claims; no paired CI is computed.",
+  "input_hashes": {
+    "reports\\production-candidate-20261010\\P4\\draft-v2\\gold100-review-report.json": "39a09e86edb02051b818187fea7351bf7690e438fbcedcc585e043b101f62cd8",
+    "reports\\production-candidate-20261010\\P4\\draft-v3\\gold100-review-report.json": "08c82ee84aeffd408a9d640fac83fd75320c25e3b83b37c69cd8b28a0ead9811"
+  }
+}

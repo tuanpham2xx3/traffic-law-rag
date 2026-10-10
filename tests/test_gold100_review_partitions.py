@@ -66,3 +66,19 @@ def test_changed_partition_prompt_rejected(tmp_path):
     path.write_text(json.dumps(jobs), encoding='utf-8')
     with pytest.raises(ValueError, match='changed_partition_jobs'):
         merge_results(tmp_path, '3.8-flash-high')
+
+
+def test_author_partition_merge_preserves_failed_job(tmp_path):
+    jobs = [{'id': f'author_{i:02}', 'prompt': f'Pinned author source {i}'} for i in range(20)]
+    (tmp_path/'author-jobs.json').write_text(json.dumps(jobs), encoding='utf-8')
+    assert create_partitions(tmp_path, 'author') == [7, 7, 6]
+    for index in range(3):
+        assigned=load(tmp_path/f'author-part-{index+1:02}/author-jobs.json')
+        rows=[record(job, ok=job['id']!=jobs[0]['id']) for job in assigned]
+        path=tmp_path/f'author-part-{index+1:02}/author-local-38-high-results.json'
+        path.write_text(json.dumps({'model':'ag/gemini-3.8-flash-high','results':rows}), encoding='utf-8')
+    result=merge_results(tmp_path, '3.8-flash-high', 'author')
+    assert result['observed_results']==20 and result['missing_ids']==[]
+    assert result['results'][0]['error_class']=='TimeoutError'
+    assert result['results'][0]['prompt_sha256']==digest(jobs[0])
+    assert (tmp_path/'author-local-38-high-results.json').exists()
