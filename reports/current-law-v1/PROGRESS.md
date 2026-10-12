@@ -69,10 +69,13 @@ Baseline commit: `cb8fc6c` (plan), implementation baseline `662041f`.
 - Generated a hash-bound review page plan for 9 remaining PDF sources: 58
   rendered pages under `pdf-review-next/`. OCR is navigation-only and cannot
   admit a legal event.
-- Review ledger records 5 source-relative reviewed documents (Law118, NĐ89,
-  TT79, TT51, TT37), 4 operative fee PDFs still pending visual review, and 2
-  non-operative materials excluded from event admission (the VBHN container
-  and a 2026 consultation response).
+- Review ledger now records 9 source-relative reviewed documents (Law118, NĐ89,
+  TT79, TT51, TT37, TT238, TT11, TT40 and TT59), plus 2 non-operative
+  materials excluded from event admission (the VBHN container and a 2026
+  consultation response).
+- Four fee source observations were visually adjudicated with exact physical
+  pages, quotes and source hashes. Artifact:
+  `pdf-review-next/fee-pdf-adjudication.json`.
 - Artifact: `pdf-review-next/source-review-ledger.json`; page selection:
   `pdf-review-next/review-page-plan.json`; navigation extraction:
   `pdf-review-next/navigation-text.json`.
