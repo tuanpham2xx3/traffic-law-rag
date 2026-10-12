@@ -32,4 +32,23 @@ Baseline commit: `cb8fc6c` (plan), implementation baseline `662041f`.
 3. Resolve new VBPL public navigation/history or use issuer + Công báo as approved alternatives. Resolve TT40 maximum-price dependency and upstream price-law scope.
 4. Only after reviewed G2/G3 closure create current-law Gold60; retain fail-closed source-relative adapter meanwhile.
 
+## G1 checkpoint update — 2026-10-13
+
+- Merged `snapshots-core/source-snapshots-manifest.json` and
+  `snapshots-research/source-snapshots-manifest.json` with raw-byte/hash
+  verification. Artifact: `snapshots-merged-20261013-025525/source-snapshots-manifest.json`.
+- Rendered merged review matrix:
+  `snapshots-merged-20261013-025525/coverage-matrix.html`.
+- Merge result: 61 sources, 18 canonical identities, 0 transport errors.
+- Content assessment: 11 PDF byte payloads unreviewed; 50 HTML payloads
+  unverified; 21 are the known SPA/loading placeholder. The merged artifact
+  therefore remains `STOP_NOT_MET_SOURCE_COVERAGE`.
+- CLI merge output was fixed to emit an ASCII-safe summary on Windows instead
+  of serializing the full Vietnamese manifest to CP1252. The rerun exited 0.
+- Summary artifact: `snapshots-merged-20261013-025525/g1-merge-summary.json`.
+
+G1 is not promoted by this checkpoint. Next work is source-content and
+relation review for the newly discovered instruments and the TT238–TT55–TT40
+fee chain; no runtime current-law event is admitted from this merge alone.
+
 Live BE/FE, corpus pins and temporal runtime are unchanged. G4–G7 are NOT_RUN, not passed.

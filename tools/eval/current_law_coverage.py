@@ -314,7 +314,15 @@ def main(argv=None) -> int:
         with args.output.open("x", encoding="utf-8") as stream:
             stream.write(render_html(inventory, json.loads(args.snapshots.read_text(encoding="utf-8"))))
         result = {"output": str(args.output), "gate": "STOP_NOT_MET_SOURCE_COVERAGE"}
-    print(json.dumps(result if args.command != "snapshot" else {"source_count": len(result["sources"]), "errors": sum(bool(s["error"]) for s in result["sources"]), "gate": result["gate"]}, ensure_ascii=False))
+    if args.command == "snapshot":
+        report = {"source_count": len(result["sources"]), "errors": sum(bool(s["error"]) for s in result["sources"]), "gate": result["gate"]}
+    elif args.command == "merge-manifests":
+        report = {"source_count": len(result["sources"]), "input_manifests": len(result["input_manifests"]), "gate": result["gate"]}
+    elif args.command == "render":
+        report = result
+    else:
+        report = result
+    print(json.dumps(report, ensure_ascii=True))
     return 0
 
 
