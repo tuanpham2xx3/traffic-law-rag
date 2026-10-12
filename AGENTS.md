@@ -41,3 +41,26 @@ The agent must not claim `done` from a smoke test or partial result. It must
 finish at the plan's explicit PASS/STOP_NOT_MET condition, commit completed
 work, and provide one final Vietnamese report with completed steps, exact
 artifacts, metrics, remaining blockers, and the next locked action.
+
+## Điều kiện được ngừng làm việc
+
+Agent chỉ được tự ngừng một luồng công việc khi đã thỏa một trong hai điều
+kiện sau:
+
+1. **Hoàn thành:** tất cả checkpoint bắt buộc của plan đã đạt PASS, artifact
+   đã được tạo và kiểm tra, test/metric đã được ghi nhận, thay đổi đã commit
+   (nếu có), và không còn hạng mục bắt buộc nào trong plan.
+2. **Dừng có kiểm soát:** đạt điều kiện `STOP_NOT_MET` được plan định nghĩa,
+   hoặc gặp blocker thật sự gồm thiếu quyền/secret, hết quota/provider, rủi ro
+   phá hủy hoặc bảo mật cần người dùng quyết định, lỗi an toàn nghiêm trọng,
+   hay mâu thuẫn kế hoạch không thể tự giải quyết. Khi đó phải ghi rõ lệnh,
+   artifact, bằng chứng blocker và hành động tiếp theo bị khóa.
+
+Không được ngừng chỉ vì một smoke test pass, một phần việc hoàn tất, gặp lỗi
+test thông thường, cần hỏi lại lựa chọn đã được plan chốt, hoặc vì luồng dài.
+Lỗi thông thường phải được chẩn đoán, sửa, thêm regression test nếu cần, chạy
+lại và tiếp tục đến checkpoint kế tiếp.
+
+Nếu người dùng nói `làm đi`, `tiếp tục`, `làm theo plan`, hoặc tương đương,
+phải tiếp tục cho đến khi đạt một trong hai điều kiện trên; không được tự ý
+ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết định đã khóa.
