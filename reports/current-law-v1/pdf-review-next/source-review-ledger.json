@@ -1,0 +1,68 @@
+{
+  "schema": "current-law-pdf-review-ledger-v1",
+  "cutoff": "2026-10-13",
+  "ocr_role": "navigation_only_not_legal_evidence",
+  "source_review": [
+    {
+      "source_id": "law118-original",
+      "status": "PASS_SOURCE_RELATIVE",
+      "evidence": "codex-adjudication.json: law118-general-and-exception-start; physical p28; coverage_complete=false"
+    },
+    {
+      "source_id": "nd89-original",
+      "status": "PASS_SOURCE_RELATIVE",
+      "evidence": "codex-adjudication.json: nd89-terminal-and-transition; physical p14; coverage_complete=false"
+    },
+    {
+      "source_id": "registration-37-pdf",
+      "status": "PASS_SOURCE_RELATIVE",
+      "evidence": "research-registration.md; signed PDF pp1-3; exact Article 1/2 and Article 7 start recorded; coverage_complete=false"
+    },
+    {
+      "source_id": "registration-51-pdf",
+      "status": "PASS_SOURCE_RELATIVE",
+      "evidence": "research-registration.md; signed PDF pp1-3; exact TT79 amendment scope and Article 3 start recorded; coverage_complete=false"
+    },
+    {
+      "source_id": "registration-79-pdf",
+      "status": "PASS_SOURCE_RELATIVE",
+      "evidence": "research-registration.md; signed PDF pp34-36; transition and repeal scope recorded; coverage_complete=false"
+    },
+    {
+      "source_id": "fee-238-vr-pdf",
+      "status": "PENDING_MANUAL_REVIEW",
+      "reason": "operative fee source; OCR pages rendered; no event admitted"
+    },
+    {
+      "source_id": "fee-11-government-pdf",
+      "status": "PENDING_MANUAL_REVIEW",
+      "reason": "operative inspection-fee source; OCR navigation suggests commencement text on p3; visual quote/page review required"
+    },
+    {
+      "source_id": "fee-40-government-pdf",
+      "status": "PENDING_MANUAL_REVIEW",
+      "reason": "operative fee-policy source; OCR navigation indicates Article 27 commencement; visual quote/page review required"
+    },
+    {
+      "source_id": "fee-59-government-pdf",
+      "status": "PENDING_MANUAL_REVIEW",
+      "reason": "operative fee source candidate; visual scope and dependency review required"
+    },
+    {
+      "source_id": "fee-vbhn08-2023-gazette-pdf",
+      "status": "EXCLUDED_NON_OPERATIVE",
+      "reason": "gazette/consolidation container; can support discovery/publication, not standalone event without operative text binding"
+    },
+    {
+      "source_id": "fee-2026-consultation-response",
+      "status": "EXCLUDED_NON_NORMATIVE",
+      "reason": "draft consultation response; not a promulgated normative instrument"
+    }
+  ],
+  "gate": "G1_PARTIAL_SOURCE_REVIEW_ONLY",
+  "next_required": [
+    "manual visual review of four operative fee PDFs",
+    "bind TT238-TT55-TT40 and upstream dependencies to exact provisions",
+    "complete incoming/outgoing closure for all 18 corpus identities"
+  ]
+}

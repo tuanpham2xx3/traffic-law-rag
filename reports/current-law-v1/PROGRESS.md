@@ -64,6 +64,21 @@ Baseline commit: `cb8fc6c` (plan), implementation baseline `662041f`.
   `STOP_NOT_MET_SOURCE_COVERAGE` because source content and provision-level
   relation review are still incomplete.
 
+### G1 PDF review checkpoint — 2026-10-13
+
+- Generated a hash-bound review page plan for 9 remaining PDF sources: 58
+  rendered pages under `pdf-review-next/`. OCR is navigation-only and cannot
+  admit a legal event.
+- Review ledger records 5 source-relative reviewed documents (Law118, NĐ89,
+  TT79, TT51, TT37), 4 operative fee PDFs still pending visual review, and 2
+  non-operative materials excluded from event admission (the VBHN container
+  and a 2026 consultation response).
+- Artifact: `pdf-review-next/source-review-ledger.json`; page selection:
+  `pdf-review-next/review-page-plan.json`; navigation extraction:
+  `pdf-review-next/navigation-text.json`.
+- Gate remains `G1_PARTIAL_SOURCE_REVIEW_ONLY`; no current-law event has been
+  admitted from OCR-only text.
+
 G1 is not promoted by this checkpoint. Next work is source-content and
 relation review for the newly discovered instruments and the TT238–TT55–TT40
 fee chain; no runtime current-law event is admitted from this merge alone.
