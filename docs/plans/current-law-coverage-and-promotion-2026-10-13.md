@@ -56,7 +56,7 @@ Output:
 PASS từng document khi xác định được canonical identity, nguồn chính thức và toàn bộ candidate relations đến cutoff. Mỗi identity phải tìm cả outgoing clause trong chính văn bản và incoming later instrument theo exact symbol/title trên Lịch sử/VB liên quan.  
 REVIEW khi nguồn mâu thuẫn, trang không truy cập được hoặc chỉ có nguồn thứ cấp.  
 UNKNOWN khi chưa chứng minh chain đóng; document đó không được phép trả active.  
-Nếu dưới 20/20 identities đủ inventory, chuyển G2 cho phần đã đủ nhưng promotion toàn corpus vẫn STOP.
+Nếu dưới 18/18 legal identities (20/20 corpus IDs) đủ inventory, chuyển G2 cho phần đã đủ nhưng promotion toàn corpus vẫn STOP.
 
 ### G2 — Chuẩn hóa event graph và review PDF/HTML
 

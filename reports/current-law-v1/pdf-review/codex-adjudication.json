@@ -1,0 +1,42 @@
+{
+  "schema": "source-review-adjudication-v1",
+  "cutoff": "2026-10-13",
+  "reviewer": "Codex visual comparison against original signed PDF page images",
+  "results": [
+    {
+      "id": "nd89-terminal-and-transition",
+      "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/89-ndcp.signed.pdf",
+      "physical_page": 14,
+      "source_snapshot_sha256": "53e01ff24058a9685d6981e872fbef96e21c2e64cf3946f02f0867432a417015",
+      "verdict": "pass_source_relative",
+      "accepted_observations": [
+        {"source_provision":"Äiá»u 25 khoáº£n 1","target_document":"89/2026/NÄ-CP","event_kind":"transition","date":"2028-12-31","conditions":"CÆ¡ sá»Ÿ Ä‘Äƒng kiá»ƒm Ä‘Æ°á»£c cáº¥p giáº¥y chá»©ng nháº­n trÆ°á»›c 01/01/2025 nhÆ°ng chÆ°a Ä‘Ã¡p á»©ng khoáº£n 1 Äiá»u 5 tiáº¿p tá»¥c hoáº¡t Ä‘á»™ng Ä‘áº¿n háº¿t 31/12/2028."},
+        {"source_provision":"Äiá»u 25 khoáº£n 2","event_kind":"transition","date":"2029-01-01","conditions":"CÆ¡ sá»Ÿ Ä‘Ã£ Ä‘Æ°á»£c cáº¥p giáº¥y chá»©ng nháº­n nhÆ°ng chÆ°a Ä‘Æ°á»£c Ä‘Ã¡nh giÃ¡ sá»± phÃ¹ há»£p pháº£i Ä‘Æ°á»£c Ä‘Ã¡nh giÃ¡ trÆ°á»›c 01/01/2029."},
+        {"source_provision":"Äiá»u 25 khoáº£n 3","event_kind":"transition","conditions":"PhÆ°Æ¡ng tiá»‡n Ä‘Ã£ Ä‘Æ°á»£c xÃ¡c Ä‘á»‹nh niÃªn háº¡n trÆ°á»›c 01/01/2025 tiáº¿p tá»¥c Ã¡p dá»¥ng niÃªn háº¡n Ä‘Ã£ xÃ¡c Ä‘á»‹nh."},
+        {"source_provision":"Äiá»u 25 khoáº£n 4","target_document":"166/2024/NÄ-CP","event_kind":"transition_application","conditions":"Há»“ sÆ¡ Ä‘á» nghá»‹ cáº¥p giáº¥y chá»©ng nháº­n Ä‘Ã£ ná»™p trÆ°á»›c ngÃ y Nghá»‹ Ä‘á»‹nh 89 cÃ³ hiá»‡u lá»±c thá»±c hiá»‡n theo Nghá»‹ Ä‘á»‹nh 166."},
+        {"source_provision":"Äiá»u 26 khoáº£n 1","target_document":"89/2026/NÄ-CP","event_kind":"start","date":"2026-07-01"},
+        {"source_provision":"Äiá»u 26 khoáº£n 2","target_document":"166/2024/NÄ-CP","event_kind":"repeal","date":"2026-07-01","conditions":"Háº¿t hiá»‡u lá»±c ká»ƒ tá»« ngÃ y Nghá»‹ Ä‘á»‹nh 89 cÃ³ hiá»‡u lá»±c; ngoáº¡i lá»‡ há»“ sÆ¡ trÆ°á»›c Ä‘Ã³ Ä‘Æ°á»£c ghi táº¡i Äiá»u 25 khoáº£n 4."},
+        {"source_provision":"Äiá»u 26 khoáº£n 3","target_provision":"khoáº£n 2 Äiá»u 13","event_kind":"partial_repeal","date":"2027-01-01"}
+      ],
+      "reason": "áº¢nh p14 hiá»ƒn thá»‹ rÃµ Äiá»u 25-26; khÃ´ng cháº¥p nháº­n cÃ¡c ngÃ y/má»¥c tiÃªu do model tá»± thÃªm náº¿u khÃ´ng cÃ³ trÃªn trang.",
+      "coverage_complete": false,
+      "current_law_certified": false
+    },
+    {
+      "id": "law118-general-and-exception-start",
+      "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/luatso118.2025.pdf",
+      "physical_page": 28,
+      "source_snapshot_sha256": "a9798bfab6120963834d26559ab8614003ca3012de1d1846305495e8bb4300b6",
+      "verdict": "pass_source_relative",
+      "accepted_observations": [
+        {"source_provision":"Äiá»u 11 khoáº£n 1","target_document":"118/2025/QH15","event_kind":"start","date":"2026-07-01","conditions":"Trá»« quy Ä‘á»‹nh táº¡i khoáº£n 2 Äiá»u 11."},
+        {"source_provision":"Äiá»u 11 khoáº£n 2","target_document":"118/2025/QH15","target_provision":"Ä‘iá»ƒm a khoáº£n 20 Äiá»u 7","event_kind":"start","date":"2026-01-01"}
+      ],
+      "reason": "áº¢nh p28 hiá»ƒn thá»‹ Äiá»u 11; khÃ´ng lan ngÃ y ngoáº¡i lá»‡ sang cÃ¡c Ä‘iá»u khoáº£n sá»­a Ä‘á»•i khÃ¡c.",
+      "coverage_complete": false,
+      "current_law_certified": false
+    }
+  ],
+  "gate": "G1_PARTIAL_SOURCE_REVIEW_ONLY",
+  "next_required": ["complete incoming/outgoing history per 18 identities", "review exact target provisions", "resolve upstream fee instrument"]
+}

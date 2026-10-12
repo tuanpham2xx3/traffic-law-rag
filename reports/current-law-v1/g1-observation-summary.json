@@ -1,0 +1,23 @@
+{
+  "schema":"current-law-g1-observations-v1",
+  "cutoff":"2026-10-13",
+  "inventory":{"canonical_legal_identities":18,"physical_corpus_ids":20},
+  "snapshot_manifests":[
+    {"path":"snapshots-core/source-snapshots-manifest.json","sources":15,"transport_errors":0,"pdf_bytes":9,"content_assessment":"manifest predates assessor; preserved raw bytes; re-run snapshot for assessed rows"},
+    {"path":"snapshots-research/source-snapshots-manifest.json","sources":46,"transport_errors":0,"pdf_bytes":9,"content_unverified":37}
+  ],
+  "source_content_rule":"HTTP 200 and a hash are transport facts; SPA/loading placeholders and HTML returned for PDF/history URLs are not document evidence.",
+  "reviewed_source_relative": [
+    {"source_id":"nd89-original","document":"89/2026/NĐ-CP","physical_page":14,"sha256":"53e01ff24058a9685d6981e872fbef96e21c2e64cf3946f02f0867432a417015","adjudication":"pass_source_relative"},
+    {"source_id":"law118-original","document":"118/2025/QH15","physical_page":28,"sha256":"a9798bfab6120963834d26559ab8614003ca3012de1d1846305495e8bb4300b6","adjudication":"pass_source_relative"}
+  ],
+  "material_findings":[
+    "NĐ89 Điều26 khoản2 ends NĐ166 from 01/07/2026, with a transition rule for pre-effective applications in Điều25 khoản4.",
+    "Luật118 Điều11 sets 01/07/2026 generally and 01/01/2026 only for điểm a khoản20 Điều7.",
+    "TT37/2026 is a later incoming partial amendment to TT79; TT76/2025 repeals only TT13 Điều3. These are not in the pinned corpus.",
+    "Fee chain still depends on an unresolved maximum-price instrument and Law140/2025/ND128/2026 scope."
+  ],
+  "gate":"STOP_NOT_MET_SOURCE_COVERAGE",
+  "current_law_certified":false,
+  "next_gate":"G2 event graph only for independently source-bound, provision-scoped observations; no full-corpus promotion."
+}

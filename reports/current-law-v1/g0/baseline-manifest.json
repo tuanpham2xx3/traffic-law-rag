@@ -1,0 +1,71 @@
+{
+  "schema": "current-law-baseline-v1",
+  "created_at": "2026-10-12T18:45:42.304531+00:00",
+  "cutoff": "2026-10-13",
+  "source_corpus_sha256": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e",
+  "candidate_sha256": "9fa3d2bd35cbbda75d71ebc8924a4666d044469b4d54eeeb822d0ac3a88663d3",
+  "rebuilt_candidate_sha256": "9fa3d2bd35cbbda75d71ebc8924a4666d044469b4d54eeeb822d0ac3a88663d3",
+  "rebuild_byte_identical": true,
+  "chunk_count": 5612,
+  "canonical_identity_count": 18,
+  "physical_doc_count": 20,
+  "artifact_pins": [
+    {
+      "role": "candidate",
+      "path": "reports/validity-current-v1/candidate-reviewed-v1/candidate-corpus.jsonl",
+      "sha256": "9fa3d2bd35cbbda75d71ebc8924a4666d044469b4d54eeeb822d0ac3a88663d3",
+      "verified_sha256": "9fa3d2bd35cbbda75d71ebc8924a4666d044469b4d54eeeb822d0ac3a88663d3"
+    },
+    {
+      "role": "gold",
+      "path": "reports/validity-current-v1/temporal-gold-v2/provisional-temporal-gold.json",
+      "sha256": "a3f8134f08292bceff44bc5b9f3677839169c303925eca8fe8df90a3fe21e14e",
+      "verified_sha256": "a3f8134f08292bceff44bc5b9f3677839169c303925eca8fe8df90a3fe21e14e"
+    },
+    {
+      "role": "benchmark_source_provided",
+      "path": "reports/validity-current-v1/final-acceptance/source_provided.json",
+      "sha256": "6fd6ba493e0b397a537882f885214cf9f51761d2c1cedfd87985daa9257bfb5f",
+      "verified_sha256": "6fd6ba493e0b397a537882f885214cf9f51761d2c1cedfd87985daa9257bfb5f"
+    },
+    {
+      "role": "benchmark_query_only",
+      "path": "reports/validity-current-v1/final-acceptance/query_only.json",
+      "sha256": "2a2d47de61f441ab6e45960cfcd79957e5c43bb885e43c82c78ab421ee9c4328",
+      "verified_sha256": "2a2d47de61f441ab6e45960cfcd79957e5c43bb885e43c82c78ab421ee9c4328"
+    },
+    {
+      "role": "runtime_code",
+      "path": "traffic_rag/runtime/temporal_validity.py",
+      "sha256": "df9deb2740ddbc39cdf2bc41774585132cc0458640986db17de8f85ef83e58cf",
+      "verified_sha256": "df9deb2740ddbc39cdf2bc41774585132cc0458640986db17de8f85ef83e58cf"
+    },
+    {
+      "role": "runtime_code",
+      "path": "traffic_rag/runtime/temporal_answer_service.py",
+      "sha256": "82e1698c8de5e81471e8bebc28cf2a70e01bf2a70e0c71f33975f2673c464f9d",
+      "verified_sha256": "82e1698c8de5e81471e8bebc28cf2a70e01bf2a70e0c71f33975f2673c464f9d"
+    },
+    {
+      "role": "runtime_code",
+      "path": "traffic_rag/runtime/temporal_context.py",
+      "sha256": "ba7b4203034df2357b73fd30d1cd98112f40f1d8786e973a72c9390a23a9f9b2",
+      "verified_sha256": "ba7b4203034df2357b73fd30d1cd98112f40f1d8786e973a72c9390a23a9f9b2"
+    },
+    {
+      "role": "runtime_code",
+      "path": "traffic_rag/runtime/temporal_runtime_adapter.py",
+      "sha256": "2d41eff344fb59c72be4d993b7c38fe0273b2930ec9619750ccd9b746efc928f",
+      "verified_sha256": "2d41eff344fb59c72be4d993b7c38fe0273b2930ec9619750ccd9b746efc928f"
+    },
+    {
+      "role": "review_report",
+      "path": "reports/validity-current-v1/verification.json",
+      "sha256": "60bcf1942aee4d24f310588e01de8dea4698c895f4c13b2631c441b01e581ab0",
+      "verified_sha256": "60bcf1942aee4d24f310588e01de8dea4698c895f4c13b2631c441b01e581ab0"
+    }
+  ],
+  "gate": "PASS_G0_ARTIFACT_REPRODUCIBILITY",
+  "focused_test_gate": "NOT_RUN_BY_THIS_TOOL",
+  "current_law_certified": false
+}
