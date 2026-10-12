@@ -1,0 +1,223 @@
+{
+  "version": "temporal-source-pdf-review-v1",
+  "corpus_sha256": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e",
+  "gate": "PASS_SOURCE_DATES",
+  "source_count": 8,
+  "approved_source_ids": [
+    "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+    "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+    "ND-166-2024::dieu_28::khoan_1::0214",
+    "TT-11-2024-BGTVT::dieu_5::khoan_1::0017",
+    "TT-13-2025-BCA-P1::dieu_14::khoan_1::0180",
+    "TT-238-2016-TT-BTC::dieu_4::khoan_1::0011",
+    "TT-40-2025-BXD::dieu_5::0021",
+    "TT-55-2022-TT-BTC::dieu_3::khoan_1::0006"
+  ],
+  "current_validity_certified": false,
+  "human_certified": false,
+  "reviewer_model": "ag/gemini-3.1-pro-low",
+  "provider_results_sha256": "c7cb04c29ed51319b2b1c0f62cbcfa2460cbfcc1fc3ea0f1673fe1cec9b85347",
+  "missing_jobs": [],
+  "job_errors": [],
+  "rows": [
+    {
+      "id": "date_source01",
+      "source_chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+      "source_text_sha256": "be1436e2e51111e39e80c0b28b0ee6cf7b1a17ba67baa5e83798f387ea4d2fd2",
+      "review": {
+        "id": "date_source01",
+        "verdict": "pass",
+        "reasons": [
+          "The text of Điều 88 khoản 1 matches the original PDF page 59 (Công báo Số 979 + 980) exactly.",
+          "The commencement date of 2025-01-01 is explicitly established as the general commencement date for the law (with the exception noted in khoản 2)."
+        ],
+        "missing_conditions": [],
+        "source_text_sha256": "be1436e2e51111e39e80c0b28b0ee6cf7b1a17ba67baa5e83798f387ea4d2fd2",
+        "dates": [
+          {
+            "date": "2025-01-01",
+            "role": "general_start",
+            "target": "LAW-TTATGTDB-2024"
+          }
+        ]
+      },
+      "approved": true,
+      "issues": []
+    },
+    {
+      "id": "date_source02",
+      "source_chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+      "source_text_sha256": "7bd3945455112ef09c79eab330c46657dfd138ad545793b9ebe2ba3b499c2a08",
+      "review": {
+        "id": "date_source02",
+        "verdict": "pass",
+        "reasons": [
+          "The text of Điều 88 khoản 2 matches the original PDF page 59 (Công báo Số 979 + 980) exactly.",
+          "The provision-specific commencement date of 2026-01-01 for Khoản 3 Điều 10 is clearly stated and verified against the PDF."
+        ],
+        "missing_conditions": [],
+        "source_text_sha256": "7bd3945455112ef09c79eab330c46657dfd138ad545793b9ebe2ba3b499c2a08",
+        "dates": [
+          {
+            "date": "2026-01-01",
+            "role": "provision_start",
+            "target": "LAW-TTATGTDB-2024-P1::dieu_10::khoan_3"
+          }
+        ]
+      },
+      "approved": true,
+      "issues": []
+    },
+    {
+      "id": "date_source03",
+      "source_chunk_id": "ND-166-2024::dieu_28::khoan_1::0214",
+      "source_text_sha256": "14de25901f5397e4fa8b011a485668fb66ad45086c9cd4eac876f9e9cf4cd3cc",
+      "review": {
+        "id": "date_source03",
+        "verdict": "pass",
+        "reasons": [
+          "The text of Điều 28 khoản 1 matches the original PDF page 19 exactly.",
+          "General commencement date is 2025-01-01 for the entire Decree ND-166-2024.",
+          "Specific exception commencement date is 2026-01-01 for điểm đ khoản 1 Điều 16."
+        ],
+        "missing_conditions": [],
+        "source_text_sha256": "14de25901f5397e4fa8b011a485668fb66ad45086c9cd4eac876f9e9cf4cd3cc",
+        "dates": [
+          {
+            "date": "2025-01-01",
+            "role": "general_start",
+            "target": "ND-166-2024"
+          },
+          {
+            "date": "2026-01-01",
+            "role": "provision_start",
+            "target": "ND-166-2024::dieu_16::khoan_1::diem_dd"
+          }
+        ]
+      },
+      "approved": true,
+      "issues": []
+    },
+    {
+      "id": "date_source04",
+      "source_chunk_id": "TT-11-2024-BGTVT::dieu_5::khoan_1::0017",
+      "source_text_sha256": "a14c70896e82ebd00f1c434fe0bae70bd5e229c5cb556ba5ad2eff8971eb017f",
+      "review": {
+        "id": "date_source04",
+        "verdict": "pass",
+        "reasons": [
+          "The text of Điều 5 khoản 1 matches the original PDF page 3 exactly.",
+          "General commencement date is 2024-06-15 for circular TT-11-2024-BGTVT without exceptions."
+        ],
+        "missing_conditions": [],
+        "source_text_sha256": "a14c70896e82ebd00f1c434fe0bae70bd5e229c5cb556ba5ad2eff8971eb017f",
+        "dates": [
+          {
+            "date": "2024-06-15",
+            "role": "general_start",
+            "target": "TT-11-2024-BGTVT"
+          }
+        ]
+      },
+      "approved": true,
+      "issues": []
+    },
+    {
+      "id": "date_source05",
+      "source_chunk_id": "TT-13-2025-BCA-P1::dieu_14::khoan_1::0180",
+      "source_text_sha256": "7d20757cce4aaeec4cac41fc8835afea252f2caab257bb8503a64c6b2259dd71",
+      "review": {
+        "id": "date_source05",
+        "verdict": "pass",
+        "reasons": [
+          "The PDF clearly states at Điều 14 Khoản 1: 'Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 3 năm 2025.'",
+          "The commencement date 2025-03-01 applies generally to the document (general_start) with target TT-13-2025-BCA.",
+          "The source text matches the extracted text and image without any exception clauses."
+        ],
+        "missing_conditions": [],
+        "source_text_sha256": "7d20757cce4aaeec4cac41fc8835afea252f2caab257bb8503a64c6b2259dd71",
+        "dates": [
+          {
+            "date": "2025-03-01",
+            "role": "general_start",
+            "target": "TT-13-2025-BCA"
+          }
+        ]
+      },
+      "approved": true,
+      "issues": []
+    },
+    {
+      "id": "date_source06",
+      "source_chunk_id": "TT-238-2016-TT-BTC::dieu_4::khoan_1::0011",
+      "source_text_sha256": "2038cd8f39da2c359a5ca6c756f26a5c260c2eb532af73c6673fb0a48e1ca4ad",
+      "review": {
+        "id": "date_source06",
+        "verdict": "pass",
+        "reasons": [
+          "The PDF clearly states at Điều 4 Khoản 1: 'Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017...'",
+          "The commencement date 2017-01-01 applies generally to the circular (general_start) with target TT-238-2016-TT-BTC.",
+          "The source text matches the PDF content, confirms replacement of earlier circulars, and contains no deferred commencement exceptions."
+        ],
+        "missing_conditions": [],
+        "source_text_sha256": "2038cd8f39da2c359a5ca6c756f26a5c260c2eb532af73c6673fb0a48e1ca4ad",
+        "dates": [
+          {
+            "date": "2017-01-01",
+            "role": "general_start",
+            "target": "TT-238-2016-TT-BTC"
+          }
+        ]
+      },
+      "approved": true,
+      "issues": []
+    },
+    {
+      "id": "date_source07",
+      "source_chunk_id": "TT-40-2025-BXD::dieu_5::0021",
+      "source_text_sha256": "78ca4805d30e53890662d936aa9fcb4ba94c8078dc3ace39834d4df637d46f3b",
+      "review": {
+        "id": "date_source07",
+        "verdict": "pass",
+        "reasons": [
+          "Điều 5 của Thông tư quy định hiệu lực thi hành kể từ ngày 20 tháng 01 năm 2026, hoàn toàn khớp với văn bản và hình ảnh PDF gốc."
+        ],
+        "missing_conditions": [],
+        "source_text_sha256": "78ca4805d30e53890662d936aa9fcb4ba94c8078dc3ace39834d4df637d46f3b",
+        "dates": [
+          {
+            "date": "2026-01-20",
+            "role": "general_start",
+            "target": "TT-40-2025-BXD"
+          }
+        ]
+      },
+      "approved": true,
+      "issues": []
+    },
+    {
+      "id": "date_source08",
+      "source_chunk_id": "TT-55-2022-TT-BTC::dieu_3::khoan_1::0006",
+      "source_text_sha256": "fde8cbcae61903d3c88354da2e2023afa7a1b52ddc7118c4697287ddb9954127",
+      "review": {
+        "id": "date_source08",
+        "verdict": "pass",
+        "reasons": [
+          "Khoản 1 Điều 3 quy định Thông tư này có hiệu lực thi hành kể từ ngày 08 tháng 10 năm 2022, hoàn toàn khớp với văn bản và hình ảnh PDF gốc."
+        ],
+        "missing_conditions": [],
+        "source_text_sha256": "fde8cbcae61903d3c88354da2e2023afa7a1b52ddc7118c4697287ddb9954127",
+        "dates": [
+          {
+            "date": "2022-10-08",
+            "role": "general_start",
+            "target": "TT-55-2022-TT-BTC"
+          }
+        ]
+      },
+      "approved": true,
+      "issues": []
+    }
+  ],
+  "provider_results_file_sha256": "d0060a37e944ddca34fa7af277cf43281b4510c302b352f42a1a7d8fe2de83e6"
+}

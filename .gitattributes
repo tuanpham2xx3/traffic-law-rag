@@ -19,3 +19,7 @@
 *.pdf binary
 *.woff binary
 *.woff2 binary
+
+# Reviewed temporal artifacts are pinned by exact byte SHA256; preserve CRLF/LF.
+reports/validity-current-v1/**/*.json -text whitespace=cr-at-eol
+reports/validity-current-v1/*.json -text whitespace=cr-at-eol

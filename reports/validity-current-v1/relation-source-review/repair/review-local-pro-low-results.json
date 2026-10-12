@@ -1,0 +1,95 @@
+{
+  "provider": "9router-antigravity",
+  "model": "ag/gemini-3.1-pro-low",
+  "results": [
+    {
+      "id": "relation_review_01",
+      "prompt_sha256": "dc512b67bfba0e555490f43fc98abf30503e71220ae094cd3054e16ef6db83ec",
+      "ok": true,
+      "wire_sha256": "f5dcba44ca29c8475f5129cecc3795f4d0e53c30384f5612c3e79e281944d80b",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"relation_source01\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"The text of khoản 1 Điều 27 on page 18 of Decree 166/2024/NĐ-CP strictly matches the source chunk and expected relation, establishing a transitional rule allowing motor vehicle inspection facilities licensed prior to the effective date that do not yet meet khoản 1 Điều 5 to continue operating until December 31, 2028.\"\n      ],\n      \"missing_conditions\": [],\n      \"source_text_sha256\": \"c6408286a91dd2b31e764f3a8744575155845488bcd9671fb84e5f2a6f8380d5\",\n      \"relations\": [\n        {\n          \"kind\": \"transition\",\n          \"source_doc\": \"ND-166-2024\",\n          \"target_doc\": \"ND-166-2024\",\n          \"target_provision\": \"ND-166-2024::dieu_5::khoan_1\",\n          \"conditions\": [\n            \"Cơ sở đăng kiểm xe cơ giới được cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới trước ngày Nghị định này có hiệu lực\",\n            \"chưa đáp ứng được điều kiện quy định tại khoản 1 Điều 5 của Nghị định này\"\n          ],\n          \"transition_until\": \"2028-12-31\",\n          \"effective_date_from_source\": null,\n          \"quote\": \"1. Cơ sở đăng kiểm xe cơ giới được cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới trước ngày Nghị định này có hiệu lực nhưng chưa đáp ứng được điều kiện quy định tại khoản 1 Điều 5 của Nghị định này thì được tiếp tục hoạt động đến hết ngày 31 tháng 12 năm 2028.\"\n        }\n      ]\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 4906,
+        "completion_tokens": 491,
+        "total_tokens": 5397,
+        "completion_tokens_details": {
+          "reasoning_tokens": 490
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "relation_source01",
+            "verdict": "pass",
+            "reasons": [
+              "The text of khoản 1 Điều 27 on page 18 of Decree 166/2024/NĐ-CP strictly matches the source chunk and expected relation, establishing a transitional rule allowing motor vehicle inspection facilities licensed prior to the effective date that do not yet meet khoản 1 Điều 5 to continue operating until December 31, 2028."
+            ],
+            "missing_conditions": [],
+            "source_text_sha256": "c6408286a91dd2b31e764f3a8744575155845488bcd9671fb84e5f2a6f8380d5",
+            "relations": [
+              {
+                "kind": "transition",
+                "source_doc": "ND-166-2024",
+                "target_doc": "ND-166-2024",
+                "target_provision": "ND-166-2024::dieu_5::khoan_1",
+                "conditions": [
+                  "Cơ sở đăng kiểm xe cơ giới được cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới trước ngày Nghị định này có hiệu lực",
+                  "chưa đáp ứng được điều kiện quy định tại khoản 1 Điều 5 của Nghị định này"
+                ],
+                "transition_until": "2028-12-31",
+                "effective_date_from_source": null,
+                "quote": "1. Cơ sở đăng kiểm xe cơ giới được cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới trước ngày Nghị định này có hiệu lực nhưng chưa đáp ứng được điều kiện quy định tại khoản 1 Điều 5 của Nghị định này thì được tiếp tục hoạt động đến hết ngày 31 tháng 12 năm 2028."
+              }
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 9625
+    },
+    {
+      "id": "relation_review_04",
+      "prompt_sha256": "f9b66f2bc31b048c0d2517d262b9f6eab7729442682857eda2d81d8c2e8aa1ef",
+      "ok": true,
+      "wire_sha256": "f393cba77691d4e7acd0ce4ded98985720f24e685bdc8ef1a54eff61cf7e8570",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"relation_source04\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Nội dung sửa đổi, bổ sung khoản 4 Điều 4 Thông tư số 79/2024/TT-BCA tại điểm b khoản 2 Điều 1 Thông tư số 51/2025/TT-BCA đối chiếu khớp chính xác với bản gốc PDF tại trang 1 và trang 2.\",\n        \"Điều kiện loại trừ 'trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này' và trích dẫn văn bản hoàn toàn trung thực với tài liệu PDF gốc.\"\n      ],\n      \"missing_conditions\": [],\n      \"source_text_sha256\": \"6ab166cb69a41930c0ad822e6b11df9db11deacf9e3eb712e39324779c693339\",\n      \"relations\": [\n        {\n          \"kind\": \"amend\",\n          \"source_doc\": \"TT-51-2025-BCA\",\n          \"target_doc\": \"TT-79-2024-BCA\",\n          \"target_provision\": \"TT-79-2024-BCA::dieu_4::khoan_4\",\n          \"conditions\": [\n            \"trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này\"\n          ],\n          \"transition_until\": null,\n          \"effective_date_from_source\": null,\n          \"quote\": \"2. Sửa đổi, bổ sung một số khoản của Điều 4 như sau:\\n\\nb) Sửa đổi, bổ sung khoản 4 Điều 4 như sau:\\n“4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”; \"\n        }\n      ]\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 7449,
+        "completion_tokens": 512,
+        "total_tokens": 7961,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1453
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "relation_source04",
+            "verdict": "pass",
+            "reasons": [
+              "Nội dung sửa đổi, bổ sung khoản 4 Điều 4 Thông tư số 79/2024/TT-BCA tại điểm b khoản 2 Điều 1 Thông tư số 51/2025/TT-BCA đối chiếu khớp chính xác với bản gốc PDF tại trang 1 và trang 2.",
+              "Điều kiện loại trừ 'trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này' và trích dẫn văn bản hoàn toàn trung thực với tài liệu PDF gốc."
+            ],
+            "missing_conditions": [],
+            "source_text_sha256": "6ab166cb69a41930c0ad822e6b11df9db11deacf9e3eb712e39324779c693339",
+            "relations": [
+              {
+                "kind": "amend",
+                "source_doc": "TT-51-2025-BCA",
+                "target_doc": "TT-79-2024-BCA",
+                "target_provision": "TT-79-2024-BCA::dieu_4::khoan_4",
+                "conditions": [
+                  "trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này"
+                ],
+                "transition_until": null,
+                "effective_date_from_source": null,
+                "quote": "2. Sửa đổi, bổ sung một số khoản của Điều 4 như sau:\n\nb) Sửa đổi, bổ sung khoản 4 Điều 4 như sau:\n“4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”; "
+              }
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 16438
+    }
+  ],
+  "retries": 0
+}
