@@ -47,6 +47,23 @@ Baseline commit: `cb8fc6c` (plan), implementation baseline `662041f`.
   of serializing the full Vietnamese manifest to CP1252. The rerun exited 0.
 - Summary artifact: `snapshots-merged-20261013-025525/g1-merge-summary.json`.
 
+### G1 mapping correction
+
+- The first merge exposed an identity-boundary error: Law 118/2025/QH15 and
+  NĐ 89/2026/NĐ-CP had been labeled as the older corpus identities Law
+  36/2024/QH15 and NĐ 166/2024/NĐ-CP. This was corrected at the source-entry
+  boundary. They are now independent candidate identities with explicit
+  targets to the older instruments.
+- Re-collected corrected core sources (15 entries) and merged them with the
+  research snapshot. Corrected artifacts:
+  `snapshots-merged-corrected-20261013-025811/source-snapshots-manifest.json`,
+  `snapshots-merged-corrected-20261013-025811/coverage-matrix.html`, and
+  `snapshots-merged-corrected-20261013-025811/g1-corrected-merge-summary.json`.
+- Corrected merge: 61 sources, 0 transport errors, 18 inventory identities
+  plus 10 explicit candidate identities. Gate remains
+  `STOP_NOT_MET_SOURCE_COVERAGE` because source content and provision-level
+  relation review are still incomplete.
+
 G1 is not promoted by this checkpoint. Next work is source-content and
 relation review for the newly discovered instruments and the TT238–TT55–TT40
 fee chain; no runtime current-law event is admitted from this merge alone.
