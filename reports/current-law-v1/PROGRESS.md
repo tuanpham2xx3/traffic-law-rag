@@ -82,6 +82,23 @@ Baseline commit: `cb8fc6c` (plan), implementation baseline `662041f`.
 - Gate remains `G1_PARTIAL_SOURCE_REVIEW_ONLY`; no current-law event has been
   admitted from OCR-only text.
 
+## G2 checkpoint — partial event graph
+
+- Built `event-graph-partial-v1.json` from 10 source-bound observations with
+  official URL, SHA-256, physical page and quote: Law118 (2), NĐ89 (4), TT238
+  (1), TT11 (1), TT40 (1), TT59 (1).
+- Added deterministic validator
+  `tools/eval/validate_current_law_event_graph.py` and regression tests;
+  combined focused suite is **36 passed**.
+- Validator rejects missing quote/page/hash, duplicate event IDs, invalid
+  review status, and any attempt to assert `coverage_complete` or
+  `current_law_certified` during G2.
+- Four unresolved relation groups remain in the graph: TT238–TT55–VBHN chain,
+  TT40 maximum-price/upstream dependency, incoming/outgoing history for all
+  18 identities, and TT79/TT51/TT37 provision-level closure.
+- Gate: `G2_PARTIAL_EVENT_GRAPH`; promotion remains
+  `STOP_NOT_MET_SOURCE_COVERAGE`.
+
 G1 is not promoted by this checkpoint. Next work is source-content and
 relation review for the newly discovered instruments and the TT238–TT55–TT40
 fee chain; no runtime current-law event is admitted from this merge alone.
