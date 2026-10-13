@@ -4,6 +4,11 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- G3 readiness ledger `closure-readiness.json`:18/18 identities have snapshots, **0 closed**, no admission/allowlist. This is a readiness artifact, not an execution STOP or coverage certificate.
+- Latest focused checks:55 passed in2.33s. `current_law_closure_ledger` rejects snapshot presence/model flags as legal closure.
+- Independent Law118 full-source review rejected four targets in prior Article8(8) navigation ledger; exact corrected scopes retained in `road-law-additional-incoming-independent-review.json`. Original rejected ledger remains for audit.
+- ND238 full mapping records51 source clauses/96 target references; detected signed-source d/đ reference inconsistency at Article19(6), currently checking Gazette/correction sources. No silent legal correction/admission.
+
 - Subsequent ND238/ND241 independent operative review: 12 additional events, total **61**, admission remains 0. Main inspected physical pages12-14 and29-31.
 - Delayed ND168 device sanction target corrected from Article20(5)(đ) to Article20(5)(l), verified against ND238 physical12; added regression test.
 - Latest focused suite after operative binding: **54 passed in 2.26s**. Quote audit:27 exact /34 text unavailable /0 mismatch. Multi-page quotes now require contiguous ordered physical pages.
