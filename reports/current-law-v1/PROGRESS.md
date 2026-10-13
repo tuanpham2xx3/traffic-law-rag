@@ -98,6 +98,13 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
   is `valid=true`, 2 chunks, source hash matching, `admitted=false`; focused
   validator tests are **2/2 PASS**. This closes packaging integrity only; the
   separate G3 mapping audit still requires reviewer acceptance before any pin.
+- Independent supplemental review is now `PASS_WITH_SCOPE_NOTE`: both chunks
+  match page35/PDF hash and remain non-admitted. Article31 is complete for its
+  witness; Article32 is intentionally only a prefix ending at the Điều47
+  reference. Candidate mapping was generated with 2 mappings and
+  `pinned_corpus_integration=false`; focused mapping/validator tests are **3/3
+  PASS**. Mojibake in package title metadata remains a pre-integration cleanup,
+  not a legal-text acceptance.
 - Event validator rerun: 222 observations, valid=true, errors=[], admission=0.
   Runtime and pinned corpus are unchanged. Continue source reviews and bound
   experiment verification, then reassess scoped G3; G4-G7 remain NOT_RUN.
