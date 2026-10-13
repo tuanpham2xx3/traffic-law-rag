@@ -88,6 +88,12 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
   (PDF/hash/page35/chunk IDs), complete the five proof gaps above, and run the
   eight production-adapter boundary tests. No corpus pin or runtime was changed
   by this checkpoint.
+- Created a deterministic supplemental witness builder and package for TT30
+  physical page35. It produced **2 source-relative chunks** (Article31/32),
+  each bound to PDF SHA-256 `e27ee19d...9027a`, page35 and content hashes.
+  Focused tests: **55 passed in 2.50s**. The package explicitly has zero pinned
+  corpus IDs, `admitted=false`, and `gold_ready=false`; it is preparation only,
+  not a corpus/runtime mutation.
 - Event validator rerun: 222 observations, valid=true, errors=[], admission=0.
   Runtime and pinned corpus are unchanged. Continue source reviews and bound
   experiment verification, then reassess scoped G3; G4-G7 remain NOT_RUN.
