@@ -1,0 +1,70 @@
+{
+  "schema": "tt30-catalogue-gap-resolution-v1",
+  "cutoff": "2026-10-13",
+  "input": "reports/current-law-v1/tt30-dated-catalogue-enumeration.json",
+  "current_law_admitted": false,
+  "coverage_certificate": null,
+  "resolved_identities": [
+    {
+      "symbol": "53/2026/TT-BXD",
+      "status": "OFFICIAL_GAZETTE_IDENTITY_RESOLVED_ALREADY_SCANNED",
+      "issued": "2026-06-30",
+      "effective": "2026-08-15",
+      "title": "Quy định danh mục và thời hạn định kỳ chuyển đổi vị trí công tác trong cơ quan, tổ chức, đơn vị thuộc Bộ Xây dựng và thuộc phạm vi quản lý ngành, lĩnh vực xây dựng tại chính quyền địa phương",
+      "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-53-2026-tt-bxd-470034.htm",
+      "archive": "reports/current-law-v1/relation-sources/tt30-catalogue/body-470034.pdf",
+      "sha256": "756548cae9b31f461c03aa96ca95055935ef6a09696d0e42638ea3748932500b",
+      "pages": 13,
+      "text_layer_pages": 13,
+      "exact_tt30_symbol_mentions": [],
+      "interpretation": "Issuer catalogue omission is not a missing PDF: this source was already covered by the Gazette enumeration. Topic is staff position rotation, not a direct TT30 amendment. No universal negative legal finding inferred."
+    },
+    {
+      "symbol": "65/2026/TT-BXD",
+      "status": "OFFICIAL_GAZETTE_IDENTITY_RESOLVED_ALREADY_SCANNED",
+      "issued": "2026-08-14",
+      "effective": "2026-10-01",
+      "title": "Ban hành Định mức kinh tế - kỹ thuật khảo sát đo sâu trong lĩnh vực hàng hải sử dụng nguồn vốn ngân sách Nhà nước",
+      "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-65-2026-tt-bxd-470344.htm",
+      "archive": "reports/current-law-v1/relation-sources/tt30-catalogue/body-470344.pdf",
+      "sha256": "f352c4de7b870f41381c5ea7f2fac51837df77e03415b58284ab583356830066",
+      "pages": 78,
+      "text_layer_pages": 78,
+      "exact_tt30_symbol_mentions": [],
+      "interpretation": "Already covered by Gazette body scan; maritime bathymetric survey cost norms, not a direct TT30 amendment. No universal negative legal finding inferred."
+    }
+  ],
+  "unresolved_identities": [
+    {
+      "symbol": "74/2026/TT-BXD",
+      "status": "UNKNOWN_NOT_PROVEN_UNISSUED",
+      "queries": ["\"74/2026/TT-BXD\"", "\"74/2026/TT-BXD\" site:moc.gov.vn", "\"74/2026/TT-BXD\" site:congbao.chinhphu.vn"],
+      "result": "No exact official identity found by these searches. Search silence does not establish nonexistence.",
+      "near_match_not_substitute": {
+        "symbol": "74/2026/VBHN-TT-BXD",
+        "issued": "2026-09-15",
+        "topic": "Hợp nhất Thông tư quy định về tốc độ và khoảng cách an toàn của xe cơ giới, xe máy chuyên dùng tham gia giao thông trên đường bộ",
+        "official_url": "https://moc.gov.vn/pl/pages/vanban.aspx",
+        "reason": "Different document type and identifier; must not silently substitute for 74/2026/TT-BXD."
+      }
+    }
+  ],
+  "title_risk_triage": {
+    "method": "Case-insensitive modification/repeal/replacement/correction title filter over all 143 bounded Gazette rows; this is triage, not semantic body closure.",
+    "candidates": [
+      {"id": "470773", "scope": "VBHN123 maritime SOLAS security", "direct_tt30_title_risk": "LOW_TOPIC_DISTINCT"},
+      {"id": "470414", "scope": "Decision1538 correcting TT36 construction cost management", "direct_tt30_title_risk": "LOW_EXPLICIT_OTHER_TARGET"},
+      {"id": "470031", "scope": "TT42 multi-circular amendments to occupational safety inspection of construction machinery", "direct_tt30_title_risk": "BODY_SCOPE_REVIEW_REQUIRED", "reason": "Inspection terminology overlaps but construction machinery safety inspection is not automatically road vehicle inspection; read operative target list before exclusion."},
+      {"id": "469946", "scope": "VBHN56 planning-related decree consolidation", "direct_tt30_title_risk": "INDIRECT_DEPENDENCY_REVIEW_REQUIRED"},
+      {"id": "469809", "scope": "Decision931 correcting TT27 public asset authority", "direct_tt30_title_risk": "LOW_EXPLICIT_OTHER_TARGET"},
+      {"id": "469851", "scope": "TT31 QCVN04 apartment building amendment", "direct_tt30_title_risk": "LOW_TOPIC_DISTINCT"}
+    ],
+    "limitation": "No modification keywords in a title does not rule out unnamed repeal in commencement clauses or broader dependency changes. Gazette body scan covers circulars, not every decision/consolidation row; the two identified non-circular correction decisions are explicitly about other targets but still require documented scope checks for certificate closure."
+  },
+  "gate": "PARTIAL_GAP_RESOLUTION_NO_CERTIFICATE",
+  "remaining_proof": [
+    "Resolve or obtain authoritative register disposition for exact 74/2026/TT-BXD without assuming numeric continuity.",
+    "Review operative target lists and commencement/transition clauses of TT42 and other scope-risk documents, not only exact-symbol search.",
+    "Independent reviewer must assess the bounded coverage claim, publication lag and generic unnamed changes before any narrowly scoped TT30 certificate."
+  ]
+}

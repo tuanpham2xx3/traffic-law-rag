@@ -1,0 +1,72 @@
+{
+  "schema": "tt30_catalogue_independent_assessment_v1",
+  "reviewed_on": "2026-10-13",
+  "reviewer": "independent_worker_tt30_independent_resume",
+  "input": "reports/current-law-v1/tt30-dated-catalogue-enumeration.json",
+  "input_sha256": "0c119c149459fda63a9774df5485ce846c713d5c890e9687f6dd7e96733ec6c6",
+  "input_mutability_note": "Assessment binds this exact snapshot; later gap-worker additions require reassessment, not silent reuse.",
+  "bounded_enumeration_gate": "PASS",
+  "current_applicability_closure_gate": "NOT_MET",
+  "verified": {
+    "gazette_pages": 18,
+    "catalogue_rows": 180,
+    "in_range_unique_record_ids": 143,
+    "in_range_issued_min": "2026-06-15",
+    "in_range_issued_max": "2026-10-03",
+    "gazette_body_downloads": 61,
+    "issuer_extra_body_downloads": 9,
+    "issuer_catalogue_pages": 7,
+    "archive_sha256_checks": 95,
+    "missing_archives": 0,
+    "hash_mismatches": 0,
+    "unscanned_in_range_rows": 82,
+    "unscanned_non_consolidated_rows": 0,
+    "date_boundary": "Page15 reaches June15; pages16/17/18 begin June5/May15/March31. This corroborates the returned catalogue window, not an authoritative universal publication-completeness attestation.",
+    "number_gap_53_65": "Both positively identified in Gazette and included in downloaded bodies470034 and470344.",
+    "number_gap_74": "Exact circular identity unlocated in this snapshot. A missing sequence number is not proof that a document exists or that it does not exist.",
+    "scan_denominator": "70 downloaded PDF files, not70 distinct legal instruments; Gazette splits repeat TT63, TT51 and TT38 identities."
+  },
+  "permissible_conclusions": [
+    "The returned BXD Gazette catalogue was boundedly enumerated and reconciled with all seven observed issuer pagination pages.",
+    "No later exact TT30 symbol mention was reported among the downloaded bodies; the sole reported positive is the original TT30.",
+    "The Article31 source rule may be explained as a source-relative conditional rule: qualifying inspection certificates/stamps issued before2026-07-01 continue until their own printed expiry.",
+    "This does not certify an individual certificate's authenticity, suspension status, revocation status or validity without issue/expiry facts."
+  ],
+  "remaining_proof": [
+    {
+      "id": "GENERIC_OPERATIVE_SCOPE",
+      "requirement": "Review operative amendment/repeal/correction/transition clauses of plausible later instruments, rather than infer irrelevance solely from absence of the exact symbol. Retain an exclusion ledger tied to source/page/quote.",
+      "bounded_action": "Screen the70 downloaded bodies by title, subject and operative clause; inspect positive generic repeals concerning inspection certificates, not unrelated maritime/building documents indiscriminately."
+    },
+    {
+      "id": "SCAN_ONLY_TT73",
+      "requirement": "TT73 has text on only1 of5 pages and an additional appendix link. The snapshot asserts full visual body review but has no separately hash-bound reviewer evidence in this assessment.",
+      "bounded_action": "Bind independent visual review or exclude at current cutoff by source-reviewed commencement and exception clauses. Issuer metadata says2026-12-01; verify no earlier exception before relying on that exclusion."
+    },
+    {
+      "id": "HIGHER_LEVEL_INCOMING",
+      "requirement": "BXD catalogue coverage alone does not enumerate incoming laws, decrees or superior-authority suspension/repeal affecting this narrow transition. Reconcile exact TT30 history with official related sources and relevant inspection-sector instruments through cutoff.",
+      "bounded_action": "Reuse existing reviewed government/legislative chain and perform a dated subject-specific candidate search; document reasoned exclusions. A universal publisher attestation is not required."
+    },
+    {
+      "id": "CONSOLIDATED_DISCOVERY",
+      "requirement": "82 unscanned rows are consolidated texts, not independent operative events. Relevant inspection-sector consolidations can still expose predecessor amendment footnotes.",
+      "bounded_action": "Inspect or explicitly scope-exclude records470576 (68/2026/VBHN-TT-BXD) and470365 (66/2026/VBHN-TT-BXD). Their titles concern inspection-centre operating certificates, which must not be conflated with vehicle inspection certificates/stamps under Article31. No requirement to body-scan all82 unrelated consolidations."
+    },
+    {
+      "id": "CONDITIONAL_RUNTIME_GATE",
+      "requirement": "Implement and pass the eight locked predicate/boundary/follow-up tests before any runtime admission.",
+      "bounded_action": "Use the requirements already recorded in tt30-minimal-transition-closure-review.json; retain source-relative answers for missing issue/expiry facts."
+    }
+  ],
+  "not_blockers": [
+    "Resolved Python TLS failures; native certificate-verified downloads succeeded.",
+    "An unlocated sequence number by itself does not mandate an impossible proof of nonexistence.",
+    "No absolute publication-completeness attestation is demanded; a reproducible bounded search with independently reviewed candidate/exclusion chain is the appropriate evidentiary standard."
+  ],
+  "coverage_complete": false,
+  "coverage_certificate": null,
+  "current_law_admitted": false,
+  "runtime_changed": false,
+  "next_locked_action": "Finish bounded candidate/exclusion reviews and scan-only evidence, reconcile higher-level incoming candidates, then reassess Article31 scoped closure before certificate construction. Keep whole-document closure separate."
+}

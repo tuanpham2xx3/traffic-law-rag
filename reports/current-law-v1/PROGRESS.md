@@ -4,6 +4,48 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+### Resumed TT30 bounded-coverage checkpoint
+
+- Resumed the interrupted worker tasks; the previous worker usage-limit message
+  is historical, not a blocker for this execution.
+- `tt30-dated-catalogue-enumeration.json`: 18 Gazette catalogue pages,
+  180 returned rows / 143 unique dated-window rows; 61 Gazette PDF files plus
+  9 issuer PDF files. These are file counts, not 70 distinct legal instruments.
+- `tt30-catalogue-independent-assessment.json`: bounded enumeration PASS,
+  95 archived SHA-256 checks match; Article31 current-law closure NOT_MET.
+  No impossible universal publication-completeness attestation is required.
+- `tt30-catalogue-gap-resolution.json`: TT53 and TT65 are positively identified
+  in Gazette and already downloaded. Unlocated TT74 is not proof of an issued
+  missing document and is not by itself a reason to halt all work.
+- `tt30-generic-scope-review.json`: four related documents / 23 physical-page
+  extracts; construction equipment and planning are distinct scopes, and centre
+  operating certificates must not be confused with individual vehicle papers.
+  TT45 and ND89 dependencies are being reviewed against originals.
+- `tt73-independent-visual-review.json`: all five supplied PDF pages visually
+  reviewed; Article10 commencement 2026-12-01 is after cutoff. The referenced
+  forms are not in this attachment; no review of absent forms is claimed.
+- Offline Article31 predicate experiment implemented with strict calendar-date
+  boundaries and no individual-validity/current-law assurance. Focused combined
+  command `.venv/Scripts/python.exe -m pytest tests/test_tt30_transition_predicate.py
+  tests/test_current_law_closure_ledger.py tests/test_temporal_validity.py -q`
+  passed 56 tests in 0.89s, including 21 new predicate tests.
+- Full-suite attempt in `.venv` failed collection because that interpreter lacks
+  pypdf and daytona (`full-regression-tt30-predicate.log`). The previously used
+  system Python has both dependencies; full rerun completed **4097 passed,
+  5 subtests passed in 295.07s** (`full-regression-tt30-system.log`). This run
+  includes the 21 new predicate tests, not later ND89 exclusion additions.
+  Do not count the collection failure as PASS.
+- Original TT45 operative pages 1-19 reviewed; Article52 quality/manufacture
+  certificate transition is a different document kind from TT30 Article31.
+  No review of every form on pages20-271 is claimed.
+- Higher-level review identified a substantive condition: ND89 Article13(4)-(5)
+  can invalidate inspection certificates before their printed expiry. The
+  experimental date predicate is not sufficient to verify individual validity;
+  explicit adverse-condition tests and a source-bound runner are being added.
+- Event validator rerun: 222 observations, valid=true, errors=[], admission=0.
+  Runtime and pinned corpus are unchanged. Continue source reviews and bound
+  experiment verification, then reassess scoped G3; G4-G7 remain NOT_RUN.
+
 -Full postTT65overlay regression4076passed/5subtests in280.10s (`full-regression-span-overlay.log`); sourcefocused72pass. No current-lawruntimepromotion.
 -TT30datedGazettecatalogue18pages/143in-rangerecords navigationcompletefortimewindow; fulltextandissuercoverage stillinprogress. Cataloguecountnotcertificate. Readonlysourcecheckscontinue, no executionSTOP.
 
