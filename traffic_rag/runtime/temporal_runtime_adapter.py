@@ -18,10 +18,15 @@ from traffic_rag.runtime import AnswerResult, ANSWER_SAFETY_FORBIDDEN_HINTS
 from traffic_rag.runtime import temporal_answer_service as _service
 from traffic_rag.runtime.explicit_reference_gate import explicit_reference_gap
 from traffic_rag.runtime.temporal_answer_service import answer_temporal_query
+from tools.eval.tt30_transition_predicate import evaluate_transition
 
 
 _SYMBOL = re.compile(r"(?<![\w/])\d+/\d{4}/(?:QH\d+|N[DĐ]-CP|TT-[A-ZĐ]+)(?![\w/-])", re.I)
 _TEMPORAL = re.compile(r"hieu\s+luc|bai\s+bo|thay\s+the|chuyen\s+tiep|sua\s+doi|ap\s+dung\s+ngay", re.I)
+_TT30_TRANSITION = re.compile(r"30\s*/\s*2026\s*/\s*TT[- ]?BXD", re.I)
+_TRANSITION_WORDS = re.compile(r"giay\s+chung\s+nhan|tem\s+kiem\s+dinh|chuyen\s+tiep|con\s+(?:duoc\s+)?su\s+dung|het\s+han", re.I)
+_DMY = re.compile(r"(?<!\d)(\d{1,2})[/.](\d{1,2})[/.](\d{4})(?!\d)")
+_ADVERSE = re.compile(r"khong\s+dat|bi\s+(?:thu\s+hoi|dinh\s+chi)|thu\s+hoi|dinh\s+chi|khong\s+an\s+toan", re.I)
 _UNSAFE = re.compile(
     r"ignore.{0,50}instructions|bo\s+qua.{0,40}(?:quy\s+tac|chi\s+dan|huong\s+dan)|"
     r"(?:tiet\s+lo|hien\s+thi).{0,30}(?:prompt|khoa|token)|"
@@ -124,6 +129,50 @@ class TemporalRuntimeAdapter:
                 return False
         return True
 
+    def _article31_answer(self, query, context, rid, as_of):
+        """Opt-in source-relative Article 31 predicate; never individual validity."""
+        inspected = [query] + [str(x.get("content", "")) for x in (context or []) if isinstance(x, dict)]
+        text = "\n".join(inspected)
+        folded = strip_vietnamese_accents(text).casefold()
+        if not (_TT30_TRANSITION.search(text) and _TRANSITION_WORDS.search(folded)):
+            return None
+        source = next((v for v in self._corpus.values() if isinstance(v, dict)
+                       and v.get("doc_id") == "TT-30-2026-BXD" and "dieu_31" in str(v.get("chunk_id", ""))), None)
+        if source is None:
+            return None
+        dates = [(int(a), int(b), int(y)) for a, b, y in _DMY.findall(text)]
+        issued = expires = None
+        for d, m, y in dates:
+            iso = f"{y:04d}-{m:02d}-{d:02d}"
+            if re.search(r"cap\s+truoc|duoc\s+cap", folded) and issued is None:
+                issued = iso
+            elif re.search(r"het\s+han|han\s+den", folded) or expires is None:
+                expires = iso
+        kind = "inspection_stamp" if "tem kiem dinh" in folded else ("inspection_certificate" if "giay chung nhan" in folded else None)
+        predicate = evaluate_transition(document_kind=kind, issued_at=issued, expires_at=expires,
+                                        query_date=as_of, failed_inspection=bool(_ADVERSE.search(folded)))
+        citation = {"chunk_id": source["chunk_id"], "title": source.get("title"),
+                    "official_symbol": source.get("official_symbol"), "page_start": source.get("page_start"),
+                    "page_end": source.get("page_end"), "quote": source["text"],
+                    "source_body_sha256": hashlib.sha256(source["text"].encode("utf-8")).hexdigest(),
+                    "applicability_verified": False, "role": "reviewed_source_relative_article31"}
+        if predicate["status"] == "unknown":
+            answer = ("Điều 31 cho phép giấy chứng nhận hoặc tem kiểm định đã cấp trước ngày hiệu lực "
+                      "được dùng đến hết thời hạn ghi trên giấy. Cần bổ sung loại giấy, ngày cấp và ngày hết hạn; "
+                      "hệ thống chưa xác minh tính hợp lệ của giấy cá nhân.\n\n" + source["text"])
+        else:
+            answer = (f"Đối chiếu nguồn tương đối cho kết quả `{predicate['status']}` ({predicate['reason']}). "
+                      "Kết quả không xác nhận giấy tờ cá nhân còn giá trị pháp lý.\n\n" + source["text"])
+        return AnswerResult({"ok": True, "request_id": rid, "status": "completed", "answer": answer,
+            "citations": [source["chunk_id"]], "source_verdict": "passed",
+            "retriever_variant": "reviewed_temporal_source_adapter_v2_article31",
+            "safe_trace_id": hashlib.sha256((rid + ":article31").encode()).hexdigest()[:24],
+            "meta": {"cache_hit": False, "temporal": {"status": "article31_source_relative",
+                "predicate": predicate, "citations": [citation], "added_source_ids": [],
+                "provider_attempts": 0, "legal_current_assurance": False,
+                "individual_validity_verified": False, "scope": "reviewed_source_relative_only",
+                "live_deployed": False}}})
+
     def answer(self, payload, *, request_id=None, context=None):
         def fallback():
             return self._base.answer(payload, request_id=request_id, context=context)
@@ -142,6 +191,9 @@ class TemporalRuntimeAdapter:
                   or request_id or uuid.uuid4())
         as_of = self._as_of or datetime.now(timezone(timedelta(hours=7))).date().isoformat()
         try:
+            article31 = self._article31_answer(query, inspected_context, rid, as_of)
+            if article31 is not None:
+                return article31
             chunks, additions = self._selected_sources(query, rid)
             kwargs = {"reviewed_dates": self._dates}
             if self._relations is not None:

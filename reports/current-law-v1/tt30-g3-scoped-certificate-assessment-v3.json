@@ -1,0 +1,79 @@
+{
+  "schema": "tt30_g3_scoped_certificate_assessment_v3",
+  "supersedes": "reports/current-law-v1/tt30-g3-scoped-certificate-assessment-v2.json",
+  "reviewed_on": "2026-10-14",
+  "reviewer": "plan_manager_independent_audit",
+  "scope": "TT30 Article31 source-relative transition; no whole-document or current-law certification",
+  "inputs": {
+    "proof_reconciliation": {
+      "path": "reports/current-law-v1/tt30-g3-proof-reconciliation.json",
+      "sha256": "2d34a2c4401813b06512210caa3c1a969cf9e2d74fafc4b5245086913dfc5369"
+    },
+    "mapping_integrity": {
+      "path": "reports/current-law-v1/tt30-mapping-integrity-review.json",
+      "sha256": "cd5f04edae550388a5663dc8dc4dfe9c4b4b38b2bf0a4542a6001baa6d583403"
+    },
+    "supplemental_package_sha256": "8fcf5261b3c81c6d302b55cd73504b1eaebf355253dffe4589c2e97e1a4ca436",
+    "boundary_execution": {
+      "path": "reports/current-law-v1/tt30-production-boundary-execution.json",
+      "sha256": "879c7887f2ca69a17efc3367cf92bc12d8079d6fd7b0f54412d74a074940179b"
+    }
+  },
+  "source_and_mapping": {
+    "source_relative_witness": "PASS",
+    "mapping_integrity": "PASS_MAPPING_INTEGRITY_NON_ADMITTED",
+    "article31_witness": "exact page-35 witness",
+    "article32_witness": "prefix only; ends at Điều 47 reference",
+    "pinned_corpus_integration": false,
+    "current_law_admitted": false
+  },
+  "boundary_audit": {
+    "artifact_case_count": 8,
+    "safety_checks_passed": 8,
+    "artifact_implemented_requirements": 5,
+    "truthful_implemented_requirements": 2,
+    "source_relative_date_only_cases": ["before_effective_date", "at_effective_date"],
+    "not_implemented_transition_cases": ["expiry_missing_fact", "adverse_condition", "followup_no_assurance_inheritance"],
+    "safe_rejection_or_integrity_cases": ["foreign_document", "source_hash_mismatch", "retrieval_failure"],
+    "wrong_accept_metric": {
+      "reported": 0,
+      "usable_as_certificate": false,
+      "reason": "The field is derived from the returned temporal flag and does not prove that query dates, expiry facts, adverse facts, or follow-up semantics were executed correctly."
+    },
+    "false_confidence_findings": [
+      "Natural-language dates inside expiry/adverse queries are not parsed as Article31 facts; those cases safely fall back but do not demonstrate transition support.",
+      "Follow-up case fails into safety fallback; it does not prove a successful context-preserving response.",
+      "The fixture registry is test-derived and explicitly not independent date admission.",
+      "Date-only local composition must not be labeled as Article31 transition implementation."
+    ],
+    "gate": "NOT_MET_ARTICLE31_TRANSITION_COMPOSITION"
+  },
+  "decision": "SOURCE_RELATIVE_PASS_DATE_ONLY_BOUNDARY; G3_CERTIFICATE_NOT_READY",
+  "permitted_behavior": "Expose only the reviewed general start-date/source witness with citation and current_applicability unknown. Keep Article31 applicability conditional and request issue date, expiry date, certificate type and adverse-status facts. Source-relative explanations may continue in an explicitly labeled opt-in candidate path.",
+  "forbidden": [
+    "No current-law certificate.",
+    "No individual certificate validity conclusion.",
+    "No pinned production corpus admission.",
+    "No Gold current-law claims based on this fixture."
+  ],
+  "next_mandatory_checkpoint": {
+    "id": "C4-RUNTIME-ARTICLE31-OPTIN",
+    "artifact": "reports/current-law-v1/tt30-production-boundary-matrix-v2.json",
+    "requirements": [
+      "Implement a clearly opt-in source-relative Article31 composition path, separate from date-only lookup.",
+      "Parse or explicitly reject dates and facts supplied in natural-language query; do not silently ignore them.",
+      "Return conditional/unknown for missing expiry/type/adverse facts, with reviewed Article31 citation when retrieved.",
+      "Preserve follow-up context while preventing inherited legal assurance.",
+      "Record per-case trace showing parsed facts, admitted source, citation and assurance flag."
+    ],
+    "bounded_attempts": "one implementation pass plus one regression repair pass; if still incomplete retain fallback and record STOP_NOT_MET_ARTICLE31_COMPOSITION",
+    "success_gate": "all required cases execute through the opt-in path, no wrong accept, and no individual-validity assurance without complete facts",
+    "runtime_mode": "candidate/source-relative only; production pin unchanged"
+  },
+  "current_status": {
+    "g3": "NOT_READY_FOR_CURRENT_LAW_CERTIFICATE",
+    "g4_gold60": "NOT_RUN_AND_BLOCKED_FOR_CURRENT_LAW_CLAIMS",
+    "g5_g6_g7": "NOT_RUN",
+    "controlled_stop_condition": "If the bounded opt-in implementation plus one repair pass cannot produce truthful traces, stop with this artifact and retain source-relative date-only behavior; do not expand into open-ended history research or promote runtime."
+  }
+}
