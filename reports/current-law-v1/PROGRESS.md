@@ -4,6 +4,9 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- ND241112 pertargetoperations independentlyaccepted/hashpinned then bound:graph222 source-relativeobservations,validatorvalid/errors0/admission0. Literalfragment guard testedRED→GREEN.
+- Exacttargetmapping178matches/23absent/58unstructured; addedprovisions missing oldcorpus and externaltargetscopes stay unresolved, nofuzzyfallback. Quoteaudit27exact/195bodytextunavailable/0mismatch; G3closed0, no certificate orallowlist.
+
 -14registrationevents bound after hash-pinned mainreview:graph110observations,validatorvalid/errors0,noadmission. Exacttargetmapping103matches/5newabsent/58unstructured.
 - Quoteaudit three apparentmismatches traced to signature-only textlayer148characters on TT51scanp1. Regression RED→GREEN distinguishes signatureannotation from legalbody; audit27exact/83bodytextunavailable/0mismatch, not automaticlegalpass.
 
