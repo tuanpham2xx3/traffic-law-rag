@@ -94,6 +94,10 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
   Focused tests: **55 passed in 2.50s**. The package explicitly has zero pinned
   corpus IDs, `admitted=false`, and `gold_ready=false`; it is preparation only,
   not a corpus/runtime mutation.
+- Added an independent package validator. Actual committed package validation
+  is `valid=true`, 2 chunks, source hash matching, `admitted=false`; focused
+  validator tests are **2/2 PASS**. This closes packaging integrity only; the
+  separate G3 mapping audit still requires reviewer acceptance before any pin.
 - Event validator rerun: 222 observations, valid=true, errors=[], admission=0.
   Runtime and pinned corpus are unchanged. Continue source reviews and bound
   experiment verification, then reassess scoped G3; G4-G7 remain NOT_RUN.
