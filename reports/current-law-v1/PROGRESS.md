@@ -4,6 +4,9 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- Full binding suite completed `full-regression-final-bindings.log`:4072passed/5subtests in323.27s; newest metadata migration separatelyfocused69passed. No productionlatencythreshold widened.
+- Normalization independentreview84rows:82accept/2reject. Exactdefects old/replacementformidentity and conditionaltransitionflattening; repairtargeted, rawrejectretained, no premature integration.
+
 -23absenttargets triaged:21newinsertions,2ND165metadataerrors. SourcePDFphysical18-20 independentlyviewed main; wrappedcrossreference resetArticle20to5 incorrectly. Separate exact-preimage metadata candidate generated2changes/bodychanges0; oldcorpuspin/IDs preserved, no promotion. Manifest records lineagepolicy; migrationtestRED→GREEN.
 -Focused69passed in3.85s. Candidate migration is notcurrent-law certification; amended text and dates remain eventgraphsourceevidence.
 -Unstructurednormalizationreview corrects denominator:58 lookupunstructuredrows excludesformswith emptytarget_provisions;84graph events lack structurednormative targetlists. Normalizationdraft handlesall84, independentreviewpending.

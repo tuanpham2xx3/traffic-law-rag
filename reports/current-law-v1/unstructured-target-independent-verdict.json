@@ -1,0 +1,648 @@
+{
+  "schema": "unstructured_target_independent_verdict_v1",
+  "reviewed_on": "2026-10-13",
+  "input": "reports/current-law-v1/unstructured-target-normalization-review.json",
+  "method": "Readall84eventnormalizedscopesandreviewedsourcequotes; compareactualtargetrefsversussourceclauselocators, startdateexceptions, formold/newidentities andconditionaltransitionpredicates. No graphor runtimemutation.",
+  "records": [
+    {
+      "event_id": "tt76-repeal-tt13-art3",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law118-start-general",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law118-start-exception",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd89-start",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd89-repeal-nd166",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd89-transition-nd166-dossiers",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd89-repeal-sticker-rule",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt238-start-and-replace",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt11-start",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt40-start",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt59-start",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt55-amend-tt238-candidate",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt79-start",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt79-repeal-tt24",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt79-repeal-tt28-art2",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt79-transition-tt24-art31",
+      "verdict": "REJECT_NORMALIZATION",
+      "defects": [
+        "CONDITIONAL_TRANSITION_CLASSIFIED_AS_FLAT_NORMATIVE_REFS"
+      ],
+      "correction": {
+        "normalized_scope": "conditional_subject_group_with_normative_refs",
+        "retained_ref": {
+          "article": "31"
+        },
+        "predicate": "Multi-ownertransfercaseswhosewithdrawalprocedurecompletedbeforeTT79effective_date",
+        "detail": "conditions_preserved contains correctpredicate but normalized_scope normative_refs alone is unsafe if downstreamtreatedasunconditionalactive.Article31isreferencedretainedrule,notgeneralreactivation."
+      },
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt79-transition-old-series",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt79-transition-specialized-plates",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt51-amend-tt79",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt51-start",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt37-amend-tt79",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt37-start",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law35-general-start",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law35-early-start",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law35-repeal-law23-conditional",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law35-existing-investment-transition",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law35-existing-expressway-transition",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt30-observation-1",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt30-observation-2",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt30-observation-3",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt30-observation-4",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt30-observation-5",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt105-art6-2-end-simulation",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt105-art6-3-old-theory-transition",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt105-art6-4-pending-registrations",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt105-art6-5-restoration-theory-only",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt105-new-art6-1-3-deferred-start",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-238-2026-operative-1",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-238-2026-operative-2",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-238-2026-operative-3",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-238-2026-operative-4",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-238-2026-operative-5",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-241-2026-operative-1",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-241-2026-operative-2",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-241-2026-operative-3",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-241-2026-operative-4",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-241-2026-operative-5",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-241-2026-operative-6",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-2026-art28-4-transition",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-1",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-2",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-3",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-4",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-5",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-6",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-7",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-8",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-9",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-11",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-12",
+      "verdict": "REJECT_NORMALIZATION",
+      "defects": [
+        "OLD_TARGET_FORMS_REPLACED_WITH_NEW_SOURCE_FORM_IDENTITIES"
+      ],
+      "correction": {
+        "target_forms": [
+          "ĐKX01",
+          "ĐKX02",
+          "ĐKX03",
+          "ĐKX05",
+          "ĐKX06",
+          "ĐKX07",
+          "ĐKX08",
+          "ĐKX09",
+          "ĐKX10"
+        ],
+        "replacement_forms": [
+          "ĐKX01/79",
+          "ĐKX02/79",
+          "ĐKX03/79",
+          "ĐKX05/79",
+          "ĐKX06/79",
+          "ĐKX07/79",
+          "ĐKX08/79",
+          "ĐKX09/79",
+          "ĐKX10/79"
+        ],
+        "replacement_document": "TT-13-2025-BCA",
+        "detail": "Quote expressly distinguishes formsattachedTT79 fromreplacementformsattachedsourceTT13. Do notuse/79namesasoldtargetidentities."
+      },
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "registration-full-article1-3--tt51-2",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "registration-full-article1-4--tt51-1",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "registration-full-article1-6--tt51-1",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "registration-full-article1-6--tt51-2",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "registration-full-article1-6--tt51-3",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T24",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T25",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T26",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T27",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T28",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T29",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T30",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T31",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T32",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T33",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T34",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T35",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T36",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T37",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T38",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T39",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T40",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T41",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T42",
+      "verdict": "ACCEPT_SCOPED_NORMALIZATION_CANDIDATE",
+      "defects": [],
+      "correction": null,
+      "current_law_admitted": false
+    }
+  ],
+  "accept_count": 82,
+  "reject_count": 2,
+  "specific_accepts": [
+    "Law118generalstartsourceArt11(2)notmistakenfortargetexclusion;separateearlytarget7(20)(a).",
+    "Law35generalstart85(2)separateearly42(2)(a,b),43,50,84(1).",
+    "TT105endSimulationtarget65Art6(4)and6(5)(b)areexplicitlyquotedrealTT65targets; distinguishfromsourceTT105Art6(4)/(5)transitionlocators.",
+    "TT105pendingregistrationsandrestorationretainconditional_subject_group;automobilepoints-exhaustedconditionretained.",
+    "ND238delayedtarget20(5)(l),notđ;ND241transitionArt46/47refsretainedwithconditionalscope.",
+    "ND24117formtemplatesremainseparatefromnormativeprovisions;IIandX→VIIunclassifiedscopepreserved."
+  ],
+  "unresolved": [
+    "Scopeacceptisnotcurrent-lawadmissionorclosure. Fullpredicateexecutionandeditionbindingstillrequired."
+  ],
+  "current_law_admitted": false,
+  "coverage_complete": false,
+  "gate": "REJECT_TWO_SCOPE_NORMALIZATIONS_REPAIR_REQUIRED"
+}
