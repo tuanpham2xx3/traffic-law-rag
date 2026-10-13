@@ -4,6 +4,9 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+-Full postTT65overlay regression4076passed/5subtests in280.10s (`full-regression-span-overlay.log`); sourcefocused72pass. No current-lawruntimepromotion.
+-TT30datedGazettecatalogue18pages/143in-rangerecords navigationcompletefortimewindow; fulltextandissuercoverage stillinprogress. Cataloguecountnotcertificate. Readonlysourcecheckscontinue, no executionSTOP.
+
 -TT30minimaltransitionreview source/date/predicatebound;9queries not claimedcompletehistory. Nextlockedaction datedissuer/GazetteenumerationJun15–cutoff, recordallpagination/candidates/accessalternatives. Continueexecution; no fabricatedSTOP orcertificatefromsilence.
 
 -Full postnormalization suite4074passed/5subtests in292.55s (`full-regression-scope-normalized.log`). LaterTT65overlay separatelyTDDverified2/2; fullcountnotinflated.
