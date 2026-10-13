@@ -482,3 +482,10 @@ Live BE/FE, corpus pins and temporal runtime are unchanged. G4–G7 are NOT_RUN,
 - Candidate acceptance artifact: `tt30-candidate-release-acceptance.json`.
 - C6: **CANDIDATE_LOCAL_PASS_REVIEW_ONLY**. No production corpus mutation,
   live deployment or whole-current-law claim is made.
+
+### Checkpoint C7 — source-relative smoke
+
+- Ran `run_tt30_transition_experiment.py` against the reviewed TT30 source
+  witness: **21/21 predicate cases passed**, gate `SOURCE_RELATIVE_PREDICATE_PASS`.
+- Frontend scope label, candidate release manifest and smoke artifact now agree:
+  this is a limited source-relative demo candidate, not a current-law release.

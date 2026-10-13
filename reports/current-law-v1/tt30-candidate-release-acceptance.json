@@ -10,14 +10,15 @@
     "boundary_execution": "8/8 truthful requirements, wrong_accept=0",
     "package_validator": "valid=true",
     "mapping_integrity": "valid=true"
-    ,"frontend_scope_label": "52 tests passed; npm run build passed"
+    ,"frontend_scope_label": "52 tests passed; npm run build passed",
+    "source_relative_smoke": "21/21 predicate cases passed"
   },
-  "release_decision": "CANDIDATE_LOCAL_PASS_SCOPE_LABELED_REVIEW_ONLY",
+  "release_decision": "CANDIDATE_LOCAL_PASS_SCOPE_LABELED_SMOKE_VERIFIED",
   "current_law_admitted": false,
   "pinned_corpus_integration": false,
   "live_deployed": false,
   "allowed_scope": "TT30 Article31 source-relative opt-in with citation and conditional facts",
   "blocked_scope": "whole-document current-law certification, Gold current-law promotion and live canary",
   "rollback": "Retain existing pinned release; candidate has no production mutation.",
-  "next_locked_action": "Run a separate Gold source-relative smoke set; do not call this production current-law acceptance."
+  "next_locked_action": "Candidate is ready for limited demo review; whole-current-law Gold and production promotion remain blocked by history coverage."
 }

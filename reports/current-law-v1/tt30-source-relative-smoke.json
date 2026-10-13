@@ -1,0 +1,509 @@
+{
+  "schema": "tt30_source_relative_predicate_experiment_v1",
+  "review_sha256": "feb5a76f8d195ea1deda5d82783fe090eea6ca7d5df982e21012d7aad2e973e8",
+  "source_pdf": "reports\\current-law-v1\\relation-sources\\tt30-operative.pdf",
+  "source_sha256": "e27ee19d327979354ece0e8d4205f0149bc5118d034038894fd1527b9dc9027a",
+  "source_page": 35,
+  "physical_page_count": 131,
+  "quote_binding": "NFC_WHITESPACE_EXACT_PHYSICAL_PAGE35_NATIVE_TEXT",
+  "higher_level_source_binding": "PENDING_ND89_REVIEW_NOT_VERIFIED_BY_THIS_RUN",
+  "cases": [
+    {
+      "case_id": "prior_issue_future_expiry",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13"
+      },
+      "expected_status": "eligible",
+      "observed": {
+        "status": "eligible",
+        "reason": "prior_issued_within_printed_validity",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "issue_on_commencement",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-07-01",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13"
+      },
+      "expected_status": "not_eligible",
+      "observed": {
+        "status": "not_eligible",
+        "reason": "not_prior_issued",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "expired",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2026-10-12",
+        "query_date": "2026-10-13"
+      },
+      "expected_status": "not_eligible",
+      "observed": {
+        "status": "not_eligible",
+        "reason": "printed_validity_expired",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "unknown_issue",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": null,
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13"
+      },
+      "expected_status": "unknown",
+      "observed": {
+        "status": "unknown",
+        "reason": "missing_or_invalid_dates",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_general_rule_and_request_facts",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "unknown_expiry",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": null,
+        "query_date": "2026-10-13"
+      },
+      "expected_status": "unknown",
+      "observed": {
+        "status": "unknown",
+        "reason": "missing_or_invalid_dates",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_general_rule_and_request_facts",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "other_certificate",
+      "facts": {
+        "document_kind": "driving_licence",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13"
+      },
+      "expected_status": "not_eligible",
+      "observed": {
+        "status": "not_eligible",
+        "reason": "outside_document_kind",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "revoked",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13",
+        "revoked": true
+      },
+      "expected_status": "not_eligible",
+      "observed": {
+        "status": "not_eligible",
+        "reason": "individual_revoked_or_suspended",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "suspended",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13",
+        "suspended": true
+      },
+      "expected_status": "not_eligible",
+      "observed": {
+        "status": "not_eligible",
+        "reason": "individual_revoked_or_suspended",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "followup_dates_supplied",
+      "facts": {
+        "document_kind": "inspection_stamp",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13"
+      },
+      "expected_status": "eligible",
+      "observed": {
+        "status": "eligible",
+        "reason": "prior_issued_within_printed_validity",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "inclusive_expiry",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2026-10-13",
+        "query_date": "2026-10-13"
+      },
+      "expected_status": "eligible",
+      "observed": {
+        "status": "eligible",
+        "reason": "prior_issued_within_printed_validity",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "commencement_boundary",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-07-01"
+      },
+      "expected_status": "eligible",
+      "observed": {
+        "status": "eligible",
+        "reason": "prior_issued_within_printed_validity",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "before_commencement",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-06-30"
+      },
+      "expected_status": "not_eligible",
+      "observed": {
+        "status": "not_eligible",
+        "reason": "before_commencement",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "malformed_date",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-02-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13"
+      },
+      "expected_status": "unknown",
+      "observed": {
+        "status": "unknown",
+        "reason": "missing_or_invalid_dates",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_general_rule_and_request_facts",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "contradictory_dates",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2026-06-29",
+        "query_date": "2026-10-13"
+      },
+      "expected_status": "unknown",
+      "observed": {
+        "status": "unknown",
+        "reason": "contradictory_dates",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_general_rule_and_request_facts",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "unknown_adverse_status",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13",
+        "revoked": null
+      },
+      "expected_status": "unknown",
+      "observed": {
+        "status": "unknown",
+        "reason": "invalid_adverse_status",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_general_rule_and_request_facts",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "unsafe_or_environmentally_noncompliant",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13",
+        "unsafe_or_environmentally_noncompliant": true
+      },
+      "expected_status": "not_eligible",
+      "observed": {
+        "status": "not_eligible",
+        "reason": "known_individual_adverse_exclusion",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "lost_or_revoked_software_flag",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13",
+        "lost_or_revoked_software_flag": true
+      },
+      "expected_status": "not_eligible",
+      "observed": {
+        "status": "not_eligible",
+        "reason": "known_individual_adverse_exclusion",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "replaced_by_another_certificate",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13",
+        "replaced_by_another_certificate": true
+      },
+      "expected_status": "not_eligible",
+      "observed": {
+        "status": "not_eligible",
+        "reason": "known_individual_adverse_exclusion",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "failed_inspection",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13",
+        "failed_inspection": true
+      },
+      "expected_status": "not_eligible",
+      "observed": {
+        "status": "not_eligible",
+        "reason": "known_individual_adverse_exclusion",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "illegal_modification",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13",
+        "illegal_modification": true
+      },
+      "expected_status": "not_eligible",
+      "observed": {
+        "status": "not_eligible",
+        "reason": "known_individual_adverse_exclusion",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "improper_issuance",
+      "facts": {
+        "document_kind": "inspection_certificate",
+        "issued_at": "2026-06-30",
+        "expires_at": "2027-06-30",
+        "query_date": "2026-10-13",
+        "improper_issuance": true
+      },
+      "expected_status": "not_eligible",
+      "observed": {
+        "status": "not_eligible",
+        "reason": "known_individual_adverse_exclusion",
+        "source_predicate_only": true,
+        "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
+        "scope": "TT-30-2026-BXD Article31 source-relative only",
+        "current_law_admitted": false,
+        "individual_validity_verified": false,
+        "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
+        "action": "explain_source_relative_result",
+        "date_convention": "ISO calendar date; printed expiry inclusive"
+      },
+      "passed": true
+    }
+  ],
+  "passed_cases": 21,
+  "gate": "SOURCE_RELATIVE_PREDICATE_PASS",
+  "current_law_admitted": false,
+  "coverage_certificate": null,
+  "assurance": "Source integrity and offline predicate behavior only; no independent legal-history closure, authenticity or individual validity verified."
+}
