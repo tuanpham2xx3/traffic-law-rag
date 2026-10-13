@@ -4,6 +4,8 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+-G3 `coverage-checkpoint-matrix.json`18identityrows evidencepinned,0certificates; scopedsourceissues separatedfromfeasibleunfinished. Three proposedminimalallowlistcases stillclosedfalse with exactmissingproof. PrioritizingTT30issuedcertificateexpiry limitedclosure evidence next, notclaimingdemoPASS prematurely.
+
 -Fresh temporalruntime regression151passed in12.54s; oldruntime/corpuspins unchanged. Full post-normalization suite running durablelog.
 -Expanded54misses triage:26external targets,25newinsertions,3metadata gaps. ND165two fixedonlyincandidate; TT65Article6(4) mergedinto3(e) needs span-awarerepair, not relabelwholemixedchunk. Source/repairdesign nextlockedaction.
 
