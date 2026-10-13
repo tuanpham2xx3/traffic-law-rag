@@ -114,4 +114,17 @@ G1 is not promoted by this checkpoint. Next work is source-content and
 relation review for the newly discovered instruments and the TT238–TT55–TT40
 fee chain; no runtime current-law event is admitted from this merge alone.
 
+## G2 relation update - TT79 registration chain
+
+- Added two source-relative transition events from physical page 35 of the
+  signed TT79 PDF: Article 39(6) keeps old series/forms through 2025-12-31;
+  Article 39(7) keeps transport-sector specialized certificates/plates through
+  2026-12-31.
+- The event graph now has **21 events**. Validator result: `valid=true`,
+  `errors=[]`, `admitted_event_count=0`, gate
+  `STOP_NOT_MET_SOURCE_COVERAGE`.
+- Focused regression after this update: **39 passed in 1.26 seconds**.
+- These are source-relative observations only; they do not close TT79 incoming
+  history, TT13/TT76 repeal scope, or the fee-law dependency chain.
+
 Live BE/FE, corpus pins and temporal runtime are unchanged. G4–G7 are NOT_RUN, not passed.
