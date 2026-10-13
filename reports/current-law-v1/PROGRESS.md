@@ -414,3 +414,15 @@ Live BE/FE, corpus pins and temporal runtime are unchanged. G4–G7 are NOT_RUN,
 - Focused regression after the mapping change: **27 passed in 3.00 seconds**.
 - C2.1 PASS. G3 remains `NOT_READY_FOR_PINNED_CORPUS` because source closure and
   production boundary evidence are still separate gates.
+
+### Checkpoint C2 — proof reconciliation
+
+- Created `tt30-g3-proof-reconciliation.json` from the five G3 proof items and
+  their actual reports.
+- TT73 is satisfied source-relatively; generic/omnibus and higher-level evidence
+  are finite partial reviews; TT74 remains a bounded search gap; production
+  boundary mapping remains open for C4.
+- Decision: **C2_PARTIAL_BOUNDED_SCOPE**. No universal current-law conclusion,
+  corpus admission or Gold run is authorized by this checkpoint.
+- Next locked action: one finite official alternative lookup for TT74, then the
+  eight-requirement production boundary matrix.
