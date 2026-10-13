@@ -25,4 +25,3 @@ def test_multitarget_overlay_has_no_unmentioned_articles():
     assert all(not label.startswith(('Article16', 'Article23', 'Article24', 'Article39')) for label in events[0]['target_provisions'])
     assert events[1]['evidence_role'] == 'form_replacement_instruction'
     assert not events[1]['form_payload_reviewed']
-

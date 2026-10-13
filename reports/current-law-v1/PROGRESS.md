@@ -4,6 +4,13 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- Full suite without concurrent graphify: **4069 passed,5 subtests passed in269.70s** (`full-regression-isolated.log`). Original one latencyfailure retained; isolatedrerun proves green execution, not productionloadcapacity.
+- Main independently checked14 registration structuredquotes/targets against TT51physical1-3 andTT37physical1/3; exactsourceanomalies preserved, noadmission. ND241112-operation independentaudit running.
+
+- Latest full run had **1 failure/4067 pass/5 subtests**: `test_phase9_limited_user_gate_mock_writes_safe_artifacts`; sole failed gate was wall-clockP95=5561.2645ms versus5000ms, all safety/qualitychecks true. Preserve `full-regression-latest.log`; do not advertise this run as green.
+- Systematic debugging: isolated same test passed1/1 in28.37s; no runtime/performance code changed. Resource contention from concurrent graphify is a hypothesis, not yet a proven sole cause. Started full suite without concurrent graphify, durable `full-regression-isolated.log`; keep productionlatencythreshold unchanged.
+- GitNexus query tools unavailable in this session; used graphify query and actual source/caller inspection as fallback. No index rebuild or unrelated modifications.
+
 - TT13 clauses10/12 structured overlay main visually checkedphysical28:14 normative targets +9 separate form pairs, no unmentionedArticle16/23/24/39 guesses. Tests RED missinghelper → GREEN2/2. Rebuild preserved96events; exactmapping94matched/5newabsent/58unstructured. Sourcequote and current-law admission unchanged.
 - Law112 source evidence now recorded as annex-mediated planning dependency, not manufactured directRoadLawreplacement or sourceconflict. ExactArticle84(2)/oldPlanningAnnexIIrow23 transition crosscheck in progress.
 
