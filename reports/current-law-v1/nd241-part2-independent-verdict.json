@@ -1,0 +1,129 @@
+{
+  "schema": "current_law_independent_quote_verdict_v1",
+  "reviewed_on": "2026-10-13",
+  "reviewer": "codex-worker-nd241-full-mapping",
+  "independent_of_part2_author": true,
+  "input_artifact": "reports/current-law-v1/nd241-full-quote-review-part2.json",
+  "input_artifact_sha256": "2121f69375afb80084ededa4f546f091fcb2ce705ed9c6159d929a3024a87762",
+  "source_pdf": "reports/current-law-v1/snapshots-missing-identities/raw/nd241-original.bin",
+  "source_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+  "method": "Read all operative bodies Articles9–16 against individual rendered signed PDF pages12–21 at1.6x; compare full body, punctuation, clause/point targets and physical page range. Normalize whitespace only; no normative inference.",
+  "accept_exact_count": 6,
+  "reject_exact_count": 2,
+  "substantive_accept_count": 8,
+  "records": [
+    {
+      "source_article": 9,
+      "physical_pages": [
+        12
+      ],
+      "verdict": "ACCEPT_EXACT_QUOTE",
+      "defects": [],
+      "substantive_body_verdict": "ACCEPT",
+      "scope_targets_verdict": "ACCEPT",
+      "current_law_admitted": false
+    },
+    {
+      "source_article": 10,
+      "physical_pages": [
+        13,
+        14,
+        15
+      ],
+      "verdict": "REJECT_EXACT_QUOTE",
+      "defects": [
+        {
+          "page": 13,
+          "kind": "missing_source_punctuation",
+          "found": "khoản 1 Điều này.\" 3.",
+          "expected": "khoản 1 Điều này.\". 3.",
+          "detail": "External full stop after sourceArticle10(2) replacement clause1a is visible on signed page13 but absent from quote. No substantive wording difference found."
+        }
+      ],
+      "substantive_body_verdict": "ACCEPT",
+      "scope_targets_verdict": "ACCEPT",
+      "current_law_admitted": false
+    },
+    {
+      "source_article": 11,
+      "physical_pages": [
+        15,
+        16
+      ],
+      "verdict": "ACCEPT_EXACT_QUOTE",
+      "defects": [],
+      "substantive_body_verdict": "ACCEPT",
+      "scope_targets_verdict": "ACCEPT",
+      "current_law_admitted": false
+    },
+    {
+      "source_article": 12,
+      "physical_pages": [
+        16,
+        17
+      ],
+      "verdict": "ACCEPT_EXACT_QUOTE",
+      "defects": [],
+      "substantive_body_verdict": "ACCEPT",
+      "scope_targets_verdict": "ACCEPT",
+      "current_law_admitted": false
+    },
+    {
+      "source_article": 13,
+      "physical_pages": [
+        17,
+        18
+      ],
+      "verdict": "ACCEPT_EXACT_QUOTE",
+      "defects": [],
+      "substantive_body_verdict": "ACCEPT",
+      "scope_targets_verdict": "ACCEPT",
+      "current_law_admitted": false
+    },
+    {
+      "source_article": 14,
+      "physical_pages": [
+        19
+      ],
+      "verdict": "REJECT_EXACT_QUOTE",
+      "defects": [
+        {
+          "page": 19,
+          "kind": "missing_source_punctuation",
+          "found": "và nêu rõ lý do;\" b)",
+          "expected": "và nêu rõ lý do;\". b)",
+          "detail": "External full stop after sourceArticle14(2)(a) replacement pointd is visible on signed page19 but absent from quote. No substantive wording difference found."
+        }
+      ],
+      "substantive_body_verdict": "ACCEPT",
+      "scope_targets_verdict": "ACCEPT",
+      "current_law_admitted": false
+    },
+    {
+      "source_article": 15,
+      "physical_pages": [
+        19,
+        20,
+        21
+      ],
+      "verdict": "ACCEPT_EXACT_QUOTE",
+      "defects": [],
+      "substantive_body_verdict": "ACCEPT",
+      "scope_targets_verdict": "ACCEPT",
+      "current_law_admitted": false
+    },
+    {
+      "source_article": 16,
+      "physical_pages": [
+        21
+      ],
+      "verdict": "ACCEPT_EXACT_QUOTE",
+      "defects": [],
+      "substantive_body_verdict": "ACCEPT",
+      "scope_targets_verdict": "ACCEPT",
+      "current_law_admitted": false
+    }
+  ],
+  "current_law_admitted": false,
+  "next_action": "Apply two source-visible punctuation corrections then independently recheck only changed quote segments; no graph admission before closure."
+}

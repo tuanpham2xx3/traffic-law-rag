@@ -1,0 +1,144 @@
+{
+  "schema": "nd241_part1_independent_verdict_v1",
+  "reviewed_on": "2026-10-13",
+  "reviewer": "tt76_independent (not part1 author)",
+  "reviewed_artifact": "reports/current-law-v1/nd241-full-quote-review-part1.json",
+  "reviewed_artifact_sha256": "4d3fc7004bf833275c886ddb2aadcfa8710debf058c16d193357a297e9a131a3",
+  "source_pdf": "reports/current-law-v1/snapshots-missing-identities/raw/nd241-original.bin",
+  "source_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+  "visual_pages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "method": "Read every full operative body Articles1–8 from original signed scan individually rendered at1.3scale; compare complete part1source_quote including cross-page continuation, references, numbers, negatives, punctuation. Enlarged crops confirm source Article2 lacks closing quotation mark, Article7 pointđ, Article8technical-infrastructure continuation. Straight-vs-curly quote and whitespace normalization accepted only.",
+  "verdict": "ACCEPT_SOURCE_RELATIVE_QUOTE_FIDELITY",
+  "current_law_admitted": false,
+  "event_admitted": false,
+  "records": [
+    {
+      "source_article": 1,
+      "physical_pages": [
+        2,
+        3,
+        4
+      ],
+      "verdict": "ACCEPT",
+      "full_body_reviewed": true,
+      "scope_targets_match_source": true,
+      "defects": []
+    },
+    {
+      "source_article": 2,
+      "physical_pages": [
+        5,
+        6
+      ],
+      "verdict": "ACCEPT",
+      "full_body_reviewed": true,
+      "scope_targets_match_source": true,
+      "defects": []
+    },
+    {
+      "source_article": 3,
+      "physical_pages": [
+        6,
+        7
+      ],
+      "verdict": "ACCEPT",
+      "full_body_reviewed": true,
+      "scope_targets_match_source": true,
+      "defects": []
+    },
+    {
+      "source_article": 4,
+      "physical_pages": [
+        7,
+        8
+      ],
+      "verdict": "ACCEPT",
+      "full_body_reviewed": true,
+      "scope_targets_match_source": true,
+      "defects": []
+    },
+    {
+      "source_article": 5,
+      "physical_pages": [
+        8,
+        9
+      ],
+      "verdict": "ACCEPT",
+      "full_body_reviewed": true,
+      "scope_targets_match_source": true,
+      "defects": []
+    },
+    {
+      "source_article": 6,
+      "physical_pages": [
+        9,
+        10
+      ],
+      "verdict": "ACCEPT",
+      "full_body_reviewed": true,
+      "scope_targets_match_source": true,
+      "defects": []
+    },
+    {
+      "source_article": 7,
+      "physical_pages": [
+        10,
+        11
+      ],
+      "verdict": "ACCEPT",
+      "full_body_reviewed": true,
+      "scope_targets_match_source": true,
+      "defects": []
+    },
+    {
+      "source_article": 8,
+      "physical_pages": [
+        11,
+        12
+      ],
+      "verdict": "ACCEPT",
+      "full_body_reviewed": true,
+      "scope_targets_match_source": true,
+      "defects": []
+    }
+  ],
+  "source_anomalies": [
+    {
+      "source_article": 2,
+      "physical_page": 6,
+      "fragment": "Nghị định này.",
+      "finding": "Signed source ends replacement body without a closing quotation mark; reviewed quote correctly preserves this source anomaly. Do not invent missing punctuation."
+    },
+    {
+      "source_article": 7,
+      "physical_page": 10,
+      "fragment": "tại các điểm b, c, và điểm đ khoản này",
+      "finding": "Source has comma before 'và', retained; pointđ is visually confirmed, not d."
+    },
+    {
+      "source_article": 2,
+      "physical_page": 6,
+      "fragment": "tại các điểm b khoản 4 Điều 4",
+      "finding": "Source uses plural 'các điểm' before single b; retained verbatim, not editorially corrected."
+    }
+  ],
+  "unresolved": [
+    "This independent verdict covers quote/target fidelity only; it does not close incoming histories, transitional applicability, or current-law admission.",
+    "Actual appendix/form payload not reviewed by part1 quote audit."
+  ],
+  "gate": "G2_INDEPENDENT_FULL_BODY_QUOTES_ONLY",
+  "accept_count": 8,
+  "reject_count": 0
+}

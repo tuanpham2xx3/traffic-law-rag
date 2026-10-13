@@ -1,0 +1,25 @@
+{
+  "schema": "current_law_independent_repair_verdict_v1",
+  "reviewed_on": "2026-10-13",
+  "reviewer": "codex-worker-nd241-full-mapping",
+  "prior_verdict": "reports/current-law-v1/nd241-part2-independent-verdict.json",
+  "repaired_artifact_sha256": "1d665050b138d12391453a1b3732dd96504382139e88e6333b66154f7cf802a9",
+  "source_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+  "method": "Changed segments independently matched previously read original signed PDF pages13 and19; required correction strings asserted against repaired artifact. Previous six unchanged exact-body accepts remain scoped to prior hash plus repair-only changes.",
+  "checks": [
+    {
+      "source_article": 10,
+      "page": 13,
+      "verified_segment": "khoản 1 Điều này.\". 3.",
+      "verdict": "ACCEPT_REPAIRED_EXACT_SEGMENT"
+    },
+    {
+      "source_article": 14,
+      "page": 19,
+      "verified_segment": "và nêu rõ lý do;\". b)",
+      "verdict": "ACCEPT_REPAIRED_EXACT_SEGMENT"
+    }
+  ],
+  "final_exact_accept_count": 8,
+  "current_law_admitted": false
+}

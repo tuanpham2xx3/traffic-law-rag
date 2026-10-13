@@ -4,6 +4,10 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- ND241 full quote review all25 operative articles completed in three batches. Independent8/8 part1,8/8 part2 after two punctuation repairs,9/9 main part3; original part2 rejects retained. Actual form payload32-77 not claimed reviewed.
+- Added hash-bound review importer; rejected/missing verdict and changed reviewed artifact cannot bind. Tests RED missing module then GREEN; source-relative observations remain non-executable until structured event/coverage closure.
+- Latest full regression before this importer:4063 passed,5 subtests passed in290.06s. This count does not claim verification of subsequently added importer.
+
 - Law118 Article7 imported as24 source-relative events:23 groups with group20 split into20(a)/20(b). Early amendment date2026-01-01 is kept separate from embedded Article10(3)2026-07-01; camera roadmap remains conditional2028/2029.
 - TDD importer RED missing module → GREEN1/1; source-focused59 passed in2.97s. Graph96 events, validator valid=true/errors=[], admission0; quote audit27 exact/69 unavailable/0 mismatch. G3 closure still0/18, no allowlist issued.
 
