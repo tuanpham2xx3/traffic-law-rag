@@ -4,6 +4,9 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+-84scope normalization reviewed82unchanged+2repaired, hashboundoverlayapplied; preservesconditionalgroups andold→replacementforms. Graph222eventsvalid/errors0/admission0. TestsREDmissingmodule→GREEN; focused70passin3.85s.
+-Afterrefexpansionlookup212matched/54absent/32unstructuredlabels. Countscompareexpandedtargetrows,notfixedquestiondenominator; cannotinterpretgrowthasnewcorpuserrors. Previous23missestriage remainshistoricalcheckpoint; expandedmissesretriage required.
+
 - Full binding suite completed `full-regression-final-bindings.log`:4072passed/5subtests in323.27s; newest metadata migration separatelyfocused69passed. No productionlatencythreshold widened.
 - Normalization independentreview84rows:82accept/2reject. Exactdefects old/replacementformidentity and conditionaltransitionflattening; repairtargeted, rawrejectretained, no premature integration.
 
