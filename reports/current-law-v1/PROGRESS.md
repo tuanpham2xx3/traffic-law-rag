@@ -4,6 +4,9 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- Law118 Article7 imported as24 source-relative events:23 groups with group20 split into20(a)/20(b). Early amendment date2026-01-01 is kept separate from embedded Article10(3)2026-07-01; camera roadmap remains conditional2028/2029.
+- TDD importer RED missing module → GREEN1/1; source-focused59 passed in2.97s. Graph96 events, validator valid=true/errors=[], admission0; quote audit27 exact/69 unavailable/0 mismatch. G3 closure still0/18, no allowlist issued.
+
 - Durable full regression log completed: `py -m pytest -q > reports/current-law-v1/full-regression-latest.log 2>&1` → **4059 passed,5 subtests passed in298.11s**. Later added ND243 scope test separately verified; full-suite count is tied to that run, not inflated.
 - ND243 Article79 full quote visually checked physical80; bound only new ND165 Article51(3b), not whole-document replacement. Graph72 source-relative events; validator valid=true/errors=[], admission0.
 - Law118 Article7 source review artifact has23 groups; main inspected physical16-22/28. Mixed nested date group20 requires split event representation before import; no blanket early child-restraint date inferred.
