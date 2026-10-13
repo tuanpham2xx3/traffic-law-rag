@@ -46,6 +46,11 @@ def test_scan_only_page_cannot_pass_text_audit(monkeypatch):
     assert row['admitted'] is False
 
 
+def test_signature_only_text_layer_is_not_legal_body(monkeypatch):
+    text = 'Người ký: CỔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ Email: thongtinchinhphu@chinhphu.vn Cơ quan: VĂN PHÒNG CHÍNH PHỦ Thời gian ký: 09.07.2025 08:44:47+07:00'
+    assert check(monkeypatch, text, 'Tổ chức cá nhân đăng ký xe')['status'] == 'TEXT_LAYER_UNAVAILABLE'
+
+
 def test_text_match_never_admits_legal_event(monkeypatch):
     row = check(monkeypatch, 'x' * 101 + 'matching quote', 'matching quote')
     assert row['status'] == 'EXACT_TEXT_MATCH'

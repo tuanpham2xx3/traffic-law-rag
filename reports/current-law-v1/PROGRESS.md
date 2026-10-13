@@ -4,6 +4,9 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+-14registrationevents bound after hash-pinned mainreview:graph110observations,validatorvalid/errors0,noadmission. Exacttargetmapping103matches/5newabsent/58unstructured.
+- Quoteaudit three apparentmismatches traced to signature-only textlayer148characters on TT51scanp1. Regression RED→GREEN distinguishes signatureannotation from legalbody; audit27exact/83bodytextunavailable/0mismatch, not automaticlegalpass.
+
 - Full suite without concurrent graphify: **4069 passed,5 subtests passed in269.70s** (`full-regression-isolated.log`). Original one latencyfailure retained; isolatedrerun proves green execution, not productionloadcapacity.
 - Main independently checked14 registration structuredquotes/targets against TT51physical1-3 andTT37physical1/3; exactsourceanomalies preserved, noadmission. ND241112-operation independentaudit running.
 

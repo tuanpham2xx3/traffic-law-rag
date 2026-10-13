@@ -12,6 +12,11 @@ def normalize(text):
     return re.sub(r'\s+', ' ', text).strip()
 
 
+def body_text(text):
+    # Some scanned originals expose only the digital-signature annotation.
+    return re.sub(r'Người ký:.*?Thời gian ký:\s*\d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}:\d{2}\s*[+-]\d{2}:\d{2}', '', text, flags=re.S).strip()
+
+
 def audit(graph, sources):
     rows = []
     for event in graph['events']:
@@ -33,7 +38,7 @@ def audit(graph, sources):
                     row['status'] = 'PAGE_OUT_OF_RANGE'
                 else:
                     row['source_pages'] = numbers
-                    text = normalize(' '.join(pdf[number - 1].get_text() for number in numbers))
+                    text = normalize(' '.join(body_text(pdf[number - 1].get_text()) for number in numbers))
                     quote = normalize(event['source_quote'])
                     row['text_layer_characters'] = len(text)
                     row['status'] = ('TEXT_LAYER_UNAVAILABLE' if len(text) < 100 else
