@@ -51,6 +51,8 @@ def validate(graph: dict) -> dict:
             errors.append(f"{prefix} invalid source_snapshot_sha256")
         if event.get("coverage_complete") is True:
             errors.append(f"{prefix} event cannot assert coverage_complete")
+        if 'CÔNG BÁO/' in event.get('source_quote', ''):
+            errors.append(f"{prefix} source_quote contains page furniture")
         for field in ("source_quote", "source_doc", "target_doc", "target_provision", "conditions"):
             value = event.get(field, "")
             if isinstance(value, str) and ("\ufffd" in value or re.search(r"\w\?\w|\?\?", value) or "Ã" in value or "Â" in value):

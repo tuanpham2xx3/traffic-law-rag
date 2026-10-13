@@ -44,3 +44,9 @@ def test_pending_event_is_not_admitted():
 def test_invalid_date_and_nonofficial_url_are_rejected():
     result = validate({"events": [event(effective_from="2026-99-01", source_url="https://example.com/pdf")], "gate": "G2_PARTIAL_EVENT_GRAPH"})
     assert not result["valid"]
+
+
+def test_gazette_header_contamination_is_rejected():
+    result = validate({'events': [event(source_quote='Điều khoản hợp lệ. CÔNG BÁO/Số 475 + 476/Ngày 15-3-2025')], 'gate': 'G2_PARTIAL_EVENT_GRAPH'})
+    assert not result['valid']
+    assert any('page furniture' in error for error in result['errors'])

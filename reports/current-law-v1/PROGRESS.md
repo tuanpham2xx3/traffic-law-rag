@@ -116,6 +116,23 @@ fee chain; no runtime current-law event is admitted from this merge alone.
 
 ## G2 relation update - TT79 registration chain
 
+### Autonomous continuation checkpoint
+
+- TT13 Article 12: extracted all 12 clauses from physical pages 26-28 and
+  checked effective date on page 29. Independent visual review accepted 12/12.
+- Removed Gazette header contamination; added regression rejection of page
+  furniture. TT76 partial repeal also independently accepted.
+- Added explicit canonical joins without changing original source labels.
+  Event graph now contains 34 source-relative observations; admission stays 0.
+- Focused source/identity regression: 43 passed in 1.64 seconds. Temporal
+  regression: 151 passed in 11.64 seconds. No live/runtime/corpus pin changes.
+- Audit found eight identities previously absent from snapshot sources;
+  `research-missing-core.md`, `research-missing-secondary.md` and
+  `missing-identity-source-entries.json` now record 21 official source URLs.
+- New TT24/TT30 incoming candidates for TT47 and ND243 for ND165 require
+  review. A promotion STOP label is not an execution STOP: source alternatives
+  remain available and the plan continues.
+
 ### Follow-up source audit
 
 - Corrected the two TT79 transition quotes to exact wording after visual
