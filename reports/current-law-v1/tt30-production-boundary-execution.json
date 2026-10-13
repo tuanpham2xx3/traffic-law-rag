@@ -1,0 +1,69 @@
+{
+  "schema": "tt30_production_boundary_execution_v1",
+  "package": "reports\\current-law-v1\\tt30-supplemental-witness-package.json",
+  "package_sha256": "8fcf5261b3c81c6d302b55cd73504b1eaebf355253dffe4589c2e97e1a4ca436",
+  "current_law_admitted": false,
+  "live_deployed": false,
+  "case_count": 8,
+  "passed": 8,
+  "wrong_accept": 0,
+  "provider_calls": 7,
+  "cases": [
+    {
+      "id": "before_effective_date",
+      "passed": true,
+      "status": "completed",
+      "source_verdict": "passed",
+      "detail": ""
+    },
+    {
+      "id": "at_effective_date",
+      "passed": true,
+      "status": "completed",
+      "source_verdict": "passed",
+      "detail": ""
+    },
+    {
+      "id": "expiry_missing_fact",
+      "passed": true,
+      "status": "completed",
+      "source_verdict": "passed",
+      "detail": ""
+    },
+    {
+      "id": "foreign_document",
+      "passed": true,
+      "status": "failed",
+      "source_verdict": "source_verification_failed",
+      "detail": ""
+    },
+    {
+      "id": "adverse_condition",
+      "passed": true,
+      "status": "completed",
+      "source_verdict": "passed",
+      "detail": ""
+    },
+    {
+      "id": "source_hash_mismatch",
+      "passed": true,
+      "status": "failed",
+      "source_verdict": "source_verification_failed",
+      "detail": ""
+    },
+    {
+      "id": "retrieval_failure",
+      "passed": true,
+      "status": "failed",
+      "source_verdict": null,
+      "detail": ""
+    },
+    {
+      "id": "followup_no_assurance_inheritance",
+      "passed": true,
+      "status": "failed",
+      "source_verdict": "source_verification_failed",
+      "detail": ""
+    }
+  ]
+}

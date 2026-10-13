@@ -444,6 +444,9 @@ Live BE/FE, corpus pins and temporal runtime are unchanged. G4–G7 are NOT_RUN,
 - Mapped all eight requirements in `tt30-production-boundary-matrix.json`.
 - Every focused safety property passes in synthetic/source-relative fixtures;
   however, the suite does not provide live TT30 production-composition evidence.
-- C4 result: **C4_NOT_MET_PRODUCTION_BOUNDARY_EVIDENCE**. This is a controlled
-  promotion stop, not a code failure: current-law admission remains disabled and
-  G4–G7 stay NOT_RUN.
+- Added `tests/test_tt30_production_boundary.py`, composing the real TT30 witness
+  package with `ProductionRuntime`, `RuntimeRetriever` and `TemporalRuntimeAdapter`.
+- Eight boundary cases executed: **8/8 passed, wrong_accept=0, provider_calls=7**.
+- Evidence: `tt30-production-boundary-execution.json`.
+- C4 is now **C4_PASS_LOCAL_PRODUCTION_COMPOSITION**; live deployment and
+  whole-document current-law closure remain separate gates.

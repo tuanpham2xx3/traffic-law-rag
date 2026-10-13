@@ -13,9 +13,11 @@
     {"id": "followup_does_not_inherit_assurance", "tests": ["test_fallback_keeps_original_payload_and_context", "test_known_and_unknown_document_comparison_keeps_base"], "status": "PASS_SYNTHETIC"},
     {"id": "citation_and_no_individual_validity_assurance", "tests": ["test_citations_cannot_be_forged_by_service", "test_user_cannot_supply_registry_or_asof"], "status": "PASS_SYNTHETIC"}
   ],
-  "gate": "C4_NOT_MET_PRODUCTION_BOUNDARY_EVIDENCE",
+  "gate": "C4_PASS_LOCAL_PRODUCTION_COMPOSITION",
+  "execution_artifact": "reports/current-law-v1/tt30-production-boundary-execution.json",
   "reason": "All focused adapter/integration checks pass, but they use synthetic registry/corpus fixtures; no live production composition evidence exists for TT30 and no current-law admission is allowed.",
   "wrong_accept": 0,
+  "local_composition": {"case_count": 8, "passed": 8, "provider_calls": 7, "live_deployed": false},
   "admission": "current_law_admitted=false",
   "next_locked_action": "Keep scoped source-relative explanation only; G3 reassessment may end as STOP_NOT_MET_SOURCE_COVERAGE without G4."
 }
