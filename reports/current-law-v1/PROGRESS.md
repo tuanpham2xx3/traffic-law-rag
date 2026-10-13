@@ -81,6 +81,13 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
   and production-adapter boundary tests. It forbids runtime admission and
   current-law certification; this is the correct controlled branch, not a test
   failure.
+- Mapping audit `tt30-g3-mapping-readiness.json` is **NOT_READY**: the pinned
+  corpus has 4,076 chunks across 7 source documents and **zero TT30 chunks**;
+  the event graph has five TT30 source observations but no retrievable corpus
+  witness/citation IDs. Before G4, bind a supplemental TT30 source package
+  (PDF/hash/page35/chunk IDs), complete the five proof gaps above, and run the
+  eight production-adapter boundary tests. No corpus pin or runtime was changed
+  by this checkpoint.
 - Event validator rerun: 222 observations, valid=true, errors=[], admission=0.
   Runtime and pinned corpus are unchanged. Continue source reviews and bound
   experiment verification, then reassess scoped G3; G4-G7 remain NOT_RUN.
