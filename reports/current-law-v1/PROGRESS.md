@@ -116,6 +116,18 @@ fee chain; no runtime current-law event is admitted from this merge alone.
 
 ## G2 relation update - TT79 registration chain
 
+### Follow-up source audit
+
+- Corrected the two TT79 transition quotes to exact wording after visual
+  reinspection of physical page 35; the original paraphrases remain in Git history.
+- Downloaded TT76 operative Gazette PDF (44 physical pages), SHA-256
+  `c11309ed281098f64c1d7a4a685fa20e8bc7131aaec82f4131fd06753e0c1835`.
+- Physical page 34 (printed Gazette page 35) names only TT13 Article 3 in
+  Article 28(2)(b). Added a pending-independent-review event; no whole-TT13
+  repeal and no effect on Article 12 is inferred. VBPL web access returned 403;
+  Gazette download succeeded through local curl despite web-fetch 502.
+- Independent review and TT13 Article 12 source binding remain required.
+
 - Added two source-relative transition events from physical page 35 of the
   signed TT79 PDF: Article 39(6) keeps old series/forms through 2025-12-31;
   Article 39(7) keeps transport-sector specialized certificates/plates through
