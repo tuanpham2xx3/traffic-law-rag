@@ -4,6 +4,10 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- Exact corpus target lookup added and tested RED missing module → GREEN2/2:80 target metadata matches,5 new provisions absent from pinned corpus,59 unstructured targets. No fuzzy neighbor/form fallback or admission. Matching existing target does not supply amended content.
+- Five absent targets:ND16551(3b);Law36Article9(18a),60(9),61(8),88(2a). These are new inserted provisions, not inferred OCR failures.
+- ND184 all66 scan pages navigated and28 top-level targets reviewed by worker; no directND168 section identified,Article27 targetsND151. Original commencement2025 overrides erroneous Gazette2015 metadata; authority effects remain separate unresolved dependency.
+
 - Inspection chain independent source report `inspection-chain-source-review.json`:17 full amendment observations (TT71Articles40-54,TT24Articles8-9); main visually inspected TT71physical15-20/23 and TT24physical6/7/15. Relevant June1 procedural deadlines differ from previous edition; later TT30July1 repeal remains separate.
 - Full scan/operative review source work continues forND184 andLaw112; no provider capacity failure treated as completion. Current-law certification remains gated by incoming chain completeness and corpus target mapping, not by code test counts.
 
