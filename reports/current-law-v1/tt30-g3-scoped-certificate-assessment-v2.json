@@ -1,0 +1,25 @@
+{
+  "schema": "tt30_g3_scoped_certificate_assessment_v2",
+  "reviewed_on": "2026-10-14",
+  "scope": "TT30 Article31 transition only",
+  "inputs": {
+    "proof_reconciliation": "reports/current-law-v1/tt30-g3-proof-reconciliation.json",
+    "mapping_integrity": "reports/current-law-v1/tt30-mapping-integrity-review.json",
+    "coverage_dossier": "reports/current-law-v1/tt30-scoped-coverage-dossier.json",
+    "boundary_execution": "reports/current-law-v1/tt30-production-boundary-execution.json"
+  },
+  "checks": {
+    "source_relative_witness": "PASS",
+    "mapping_integrity": "PASS",
+    "bounded_identity_lookup": "PASS_WITH_OPEN_EXACT_SYMBOL_GAP",
+    "local_production_composition": "PASS_8_OF_8",
+    "wrong_accept": 0,
+    "live_deployment": "NOT_RUN",
+    "whole_document_current_law_closure": "NOT_PROVEN"
+  },
+  "decision": "SOURCE_RELATIVE_SCOPED_PASS_NO_CURRENT_LAW_CERTIFICATE",
+  "permitted_behavior": "Explain the reviewed Article31 transition with exact source/page citation; keep applicability conditional on supplied facts and retain unknown outside reviewed scope.",
+  "forbidden_promotion": "Do not admit TT30 to pinned production corpus or claim the whole document is currently effective.",
+  "g4_status": "NOT_RUN",
+  "next_locked_action": "Create a candidate scoped release manifest only if UI/runtime labels source-relative scope; otherwise keep current release unchanged. Gold60 remains blocked for current-law claims."
+}

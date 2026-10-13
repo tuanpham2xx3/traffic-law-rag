@@ -450,3 +450,14 @@ Live BE/FE, corpus pins and temporal runtime are unchanged. G4–G7 are NOT_RUN,
 - Evidence: `tt30-production-boundary-execution.json`.
 - C4 is now **C4_PASS_LOCAL_PRODUCTION_COMPOSITION**; live deployment and
   whole-document current-law closure remain separate gates.
+
+### Checkpoint C5 — G3 reassessment
+
+- Created `tt30-g3-scoped-certificate-assessment-v2.json`.
+- Source-relative witness, mapping integrity and local production composition all
+  pass; exact TT74 identity remains an explicitly bounded unknown and whole-TT30
+  current-law closure is not proven.
+- Decision: **SOURCE_RELATIVE_SCOPED_PASS_NO_CURRENT_LAW_CERTIFICATE**.
+- G4 current-law Gold remains blocked. The next permitted work is a candidate
+  scoped release manifest with UI/runtime scope labeling, without changing the
+  pinned production corpus.
