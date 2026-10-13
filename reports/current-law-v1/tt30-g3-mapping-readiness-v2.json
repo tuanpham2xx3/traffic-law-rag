@@ -1,0 +1,23 @@
+{
+  "schema": "tt30_g3_mapping_readiness_v2",
+  "reviewed_on": "2026-10-13",
+  "previous_gate": "NOT_READY",
+  "pinned_corpus_chunks": 4076,
+  "pinned_corpus_tt30_chunks": 0,
+  "supplemental_package": "reports/current-law-v1/tt30-supplemental-witness-package.json",
+  "supplemental_package_sha256": "8fcf5261b3c81c6d302b55cd73504b1eaebf355253dffe4589c2e97e1a4ca436",
+  "independent_review": "reports/current-law-v1/tt30-supplemental-independent-review.json",
+  "candidate_mapping": "reports/current-law-v1/tt30-candidate-mapping.json",
+  "candidate_mapping_sha256": "68dabb2eff1dbdc849d0ca1c37de12760af06931bae05ce1776053bcdc512705",
+  "mapping_review": {
+    "status": "PASS_WITH_SCOPE_NOTE",
+    "mapped_witnesses": 2,
+    "article31": "exact source-relative witness",
+    "article32": "prefix witness only; ends at Điều47 reference and is not complete Điều32(2)(b)"
+  },
+  "gate": "NOT_READY_FOR_PINNED_CORPUS",
+  "reason": "Independent mapping is valid, but no corpus pin/release migration has been approved; current-law admission remains disabled.",
+  "runtime_changed": false,
+  "current_law_admitted": false,
+  "next_locked_action": "Normalize title metadata, recompute mapping hash, run release review, then decide whether to add supplemental witnesses to candidate corpus without changing production pin."
+}

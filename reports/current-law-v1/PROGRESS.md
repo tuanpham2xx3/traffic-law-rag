@@ -105,6 +105,11 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
   `pinned_corpus_integration=false`; focused mapping/validator tests are **3/3
   PASS**. Mojibake in package title metadata remains a pre-integration cleanup,
   not a legal-text acceptance.
+- Mapping readiness v2 records the result: **2 witnesses mapped with independent
+  PASS_WITH_SCOPE_NOTE**, but still `NOT_READY_FOR_PINNED_CORPUS`. Article31 is
+  exact; Article32 remains a prefix witness and cannot be used as a complete
+  clause. Temporal adapter boundary/integration tests: **22 passed**. Production
+  corpus pin and runtime remain unchanged.
 - Event validator rerun: 222 observations, valid=true, errors=[], admission=0.
   Runtime and pinned corpus are unchanged. Continue source reviews and bound
   experiment verification, then reassess scoped G3; G4-G7 remain NOT_RUN.
