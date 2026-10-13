@@ -14,6 +14,22 @@ PDF = ROOT / 'data/laws/raw/amendments/TT-13-2025-BCA__phan1.pdf'
 GRAPH = ROOT / 'reports/current-law-v1/event-graph-partial-v1.json'
 
 
+def apply_multitarget_review(events, review):
+    for event in events:
+        if event['event_id'] == 'tt13-art12-clause-10':
+            targets = []
+            for row in review['clause10']['normative_targets']:
+                label = f"Article{row['article']}({row['clause']})"
+                if row['point'] is not None:
+                    label += f"({row['point']})"
+                targets.append(label)
+            event.update(target_provisions=targets, target_scope=review['clause10']['normative_targets'])
+        if event['event_id'] == 'tt13-art12-clause-12':
+            event.update(target_forms=review['clause12']['form_targets'],
+                         evidence_role='form_replacement_instruction', form_payload_reviewed=False)
+    return events
+
+
 def main():
     document = fitz.open(PDF)
     pages = [(page + 1, document[page].get_text()) for page in range(25, 28)]
@@ -48,6 +64,10 @@ def main():
             independent_review='tt76_independent: visually checked physical pages 26-29; exact quotes and targets accepted',
             conditions='Effective date is Article 14(1), physical page 29. Later amendments require separate chain closure.',
         ))
+    review = json.loads((ROOT / 'reports/current-law-v1/tt13-registration-multitarget-review.json').read_text(encoding='utf-8'))
+    if review['source_sha256'] != digest:
+        raise ValueError('Multitarget source hash differs')
+    apply_multitarget_review(events, review)
     ids = {event['event_id'] for event in events}
     graph['events'] = [event for event in graph['events'] if event['event_id'] not in ids] + events
     GRAPH.write_text(json.dumps(graph, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

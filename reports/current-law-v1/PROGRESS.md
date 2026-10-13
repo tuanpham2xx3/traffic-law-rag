@@ -4,6 +4,9 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- TT13 clauses10/12 structured overlay main visually checkedphysical28:14 normative targets +9 separate form pairs, no unmentionedArticle16/23/24/39 guesses. Tests RED missinghelper → GREEN2/2. Rebuild preserved96events; exactmapping94matched/5newabsent/58unstructured. Sourcequote and current-law admission unchanged.
+- Law112 source evidence now recorded as annex-mediated planning dependency, not manufactured directRoadLawreplacement or sourceconflict. ExactArticle84(2)/oldPlanningAnnexIIrow23 transition crosscheck in progress.
+
 - Exact corpus target lookup added and tested RED missing module → GREEN2/2:80 target metadata matches,5 new provisions absent from pinned corpus,59 unstructured targets. No fuzzy neighbor/form fallback or admission. Matching existing target does not supply amended content.
 - Five absent targets:ND16551(3b);Law36Article9(18a),60(9),61(8),88(2a). These are new inserted provisions, not inferred OCR failures.
 - ND184 all66 scan pages navigated and28 top-level targets reviewed by worker; no directND168 section identified,Article27 targetsND151. Original commencement2025 overrides erroneous Gazette2015 metadata; authority effects remain separate unresolved dependency.
