@@ -21,7 +21,7 @@
     "physical_page": 35
   },
   "scope": {
-    "article31": "reviewed_source_witness; runtime transition behavior pending meaningful boundary checks",
+    "article31": "reviewed_source_witness; local Article31 source-relative opt-in path passed boundary checks",
     "article32": "page35_prefix; not the complete Article32(2)(b)",
     "date_only_adapter": "local tested; source-relative only"
   },
@@ -29,5 +29,5 @@
   "pinned_corpus_integration": false,
   "certificate": null,
   "rollback": "No production mutation; discard candidate by retaining the current pinned release.",
-  "next_gate": "Correct C4 boundary evidence, then independent C5 reassessment. C6 promotion is not open."
+  "next_gate": "Independent review of Article31 opt-in and candidate UI scope label; pinned production promotion remains closed."
 }

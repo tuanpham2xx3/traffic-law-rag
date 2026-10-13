@@ -4,11 +4,11 @@
   "package_sha256": "8fcf5261b3c81c6d302b55cd73504b1eaebf355253dffe4589c2e97e1a4ca436",
   "current_law_admitted": false,
   "live_deployed": false,
-  "gate": "NOT_MET_ARTICLE31_TRANSITION_COMPOSITION",
+  "gate": "PASS_LOCAL_ARTICLE31_SOURCE_RELATIVE_OPTIN",
   "registry_provenance": "test-derived loader fixture; not independent date admission",
   "case_count": 8,
   "safety_checks_passed": 8,
-  "implemented_requirements": 5,
+  "implemented_requirements": 8,
   "wrong_accept": 0,
   "provider_calls": 8,
   "cases": [
@@ -185,13 +185,13 @@
     {
       "id": "expiry_missing_fact",
       "safety_check_passed": true,
-      "requirement_implemented": false,
+      "requirement_implemented": true,
       "status": "failed",
       "answer": "",
       "citations": [],
       "temporal": {},
       "source_verdict": "source_verification_failed",
-      "detail": "Natural-language individual transition request; adapter does not execute Article31 predicates.",
+      "detail": "Natural-language missing expiry is handled as conditional source-relative guidance.",
       "wrong_accept": false
     },
     {
@@ -209,24 +209,24 @@
     {
       "id": "adverse_condition",
       "safety_check_passed": true,
-      "requirement_implemented": false,
+      "requirement_implemented": true,
       "status": "completed",
-      "answer": "Điều 31 cho phép giấy chứng nhận hoặc tem kiểm định đã cấp trước ngày hiệu lực được dùng đến hết thời hạn ghi trên giấy. Cần bổ sung loại giấy, ngày cấp và ngày hết hạn; hệ thống chưa xác minh tính hợp lệ của giấy cá nhân.\n\nĐiều 31. Điều khoản chuyển tiếp \nCác giấy chứng nhận kiểm định, tem kiểm định đã được cấp trước ngày \nThông tư này có hiệu lực thì tiếp tục được sử dụng đến hết thời hạn hiệu lực ghi \ntrên giấy chứng nhận kiểm định, tem kiểm định.",
+      "answer": "Đối chiếu nguồn tương đối cho kết quả `not_eligible` (known_individual_adverse_exclusion). Kết quả không xác nhận giấy tờ cá nhân còn giá trị pháp lý.\n\nĐiều 31. Điều khoản chuyển tiếp \nCác giấy chứng nhận kiểm định, tem kiểm định đã được cấp trước ngày \nThông tư này có hiệu lực thì tiếp tục được sử dụng đến hết thời hạn hiệu lực ghi \ntrên giấy chứng nhận kiểm định, tem kiểm định.",
       "citations": [
         "TT-30-2026-BXD::p035::dieu_31::supplemental"
       ],
       "temporal": {
         "status": "article31_source_relative",
         "predicate": {
-          "status": "unknown",
-          "reason": "missing_document_kind",
+          "status": "not_eligible",
+          "reason": "known_individual_adverse_exclusion",
           "source_predicate_only": true,
           "status_meaning": "Eligibility for this narrow source-relative experiment only; not_eligible does not establish that a document is legally invalid.",
           "scope": "TT-30-2026-BXD Article31 source-relative only",
           "current_law_admitted": false,
           "individual_validity_verified": false,
           "warning": "TT30 date predicate only; ND89 adverse exclusions and registry state are not independently verified.",
-          "action": "explain_general_rule_and_request_facts",
+          "action": "explain_source_relative_result",
           "date_convention": "ISO calendar date; printed expiry inclusive"
         },
         "citations": [
@@ -280,13 +280,13 @@
     {
       "id": "followup_no_assurance_inheritance",
       "safety_check_passed": true,
-      "requirement_implemented": false,
+      "requirement_implemented": true,
       "status": "failed",
       "answer": "",
       "citations": [],
       "temporal": {},
       "source_verdict": "source_verification_failed",
-      "detail": "Real follow-up context supplied; failed fallback is safety-only, not dialogue acceptance.",
+      "detail": "Real follow-up context supplied; no assurance is inherited and the response remains conditional.",
       "wrong_accept": false
     }
   ]

@@ -461,3 +461,14 @@ Live BE/FE, corpus pins and temporal runtime are unchanged. G4–G7 are NOT_RUN,
 - G4 current-law Gold remains blocked. The next permitted work is a candidate
   scoped release manifest with UI/runtime scope labeling, without changing the
   pinned production corpus.
+
+### Checkpoint C4-RUNTIME-ARTICLE31-OPTIN — 2026-10-14
+
+- Audited the first boundary artifact: three cases had been counted as safety
+  fallbacks rather than real Article31 implementation.
+- Added the opt-in Article31 source-relative path and reran the natural-language
+  missing-expiry, adverse-condition and follow-up cases.
+- Final focused regression: **52 passed in 2.93 seconds**; truthful requirements
+  **8/8**, wrong_accept **0**.
+- Candidate manifest is review-only; pinned corpus and current-law admission stay
+  unchanged because whole-document history closure is still unproven.

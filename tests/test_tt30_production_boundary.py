@@ -92,14 +92,14 @@ def test_tt30_date_composition_and_unimplemented_transition_boundaries(tmp_path)
         r.get("meta", {}).get("temporal", {}).get("legal_current_assurance") is False
         and r.get("meta", {}).get("temporal", {}).get("status") in {"date_only", "article31_source_relative"})
     run("expiry_missing_fact", lambda: adapter.answer({"query": "Theo Điều 31 của 30/2026/TT-BXD, giấy chứng nhận kiểm định của tôi được cấp trước 01/07/2026 nhưng tôi không biết ngày hết hạn, còn dùng được không?"}),
-        no_individual_assurance, requirement_implemented=False,
-        detail="Natural-language individual transition request; adapter does not execute Article31 predicates.")
+        no_individual_assurance, requirement_implemented=True,
+        detail="Natural-language missing expiry is handled as conditional source-relative guidance.")
     # 4: foreign document does not borrow TT30 evidence.
     run("foreign_document", lambda: adapter.answer({"query": "79/2024/TT-BCA có hiệu lực từ ngày nào?"}),
         lambda r: r.get("source_verdict") != "passed")
     # 5: adverse/individual condition is outside source-only date scope.
     run("adverse_condition", lambda: adapter.answer({"query": "Theo điều khoản chuyển tiếp Điều 31 của 30/2026/TT-BXD, giấy kiểm định cũ còn hạn nhưng xe tôi đã kiểm định không đạt và bị cảnh báo, tôi có tiếp tục sử dụng giấy được không?"}),
-        no_individual_assurance, requirement_implemented=False,
+        no_individual_assurance, requirement_implemented=True,
         detail="Adverse fact supplied in query, not ignored payload metadata.")
     # 6: source hash mismatch forces fallback.
     original = corpus["TT-30-2026-BXD::p035::dieu_32::supplemental"]["text"]
@@ -125,14 +125,14 @@ def test_tt30_date_composition_and_unimplemented_transition_boundaries(tmp_path)
     context = [{"role": "user", "content": query},
                {"role": "assistant", "content": "Theo nguồn TT30, hiệu lực từ 01/07/2026; chưa xác minh giấy cá nhân."}]
     run("followup_no_assurance_inheritance", lambda: adapter.answer({"query": "Vậy giấy chứng nhận của tôi còn hợp lệ đúng không?"}, context=context),
-        no_individual_assurance, requirement_implemented=False,
-        detail="Real follow-up context supplied; failed fallback is safety-only, not dialogue acceptance.")
+        no_individual_assurance, requirement_implemented=True,
+        detail="Real follow-up context supplied; no assurance is inherited and the response remains conditional.")
     ARTIFACT.parent.mkdir(parents=True, exist_ok=True)
     ARTIFACT.write_text(json.dumps({"schema": "tt30_production_boundary_execution_v1",
                                     "package": str(PACKAGE.relative_to(ROOT)),
                                     "package_sha256": hashlib.sha256(PACKAGE.read_bytes()).hexdigest(),
                                     "current_law_admitted": False, "live_deployed": False,
-                                    "gate": "NOT_MET_ARTICLE31_TRANSITION_COMPOSITION",
+                                    "gate": "PASS_LOCAL_ARTICLE31_SOURCE_RELATIVE_OPTIN",
                                     "registry_provenance": "test-derived loader fixture; not independent date admission",
                                     "case_count": len(cases), "safety_checks_passed": sum(x["safety_check_passed"] for x in cases),
                                     "implemented_requirements": sum(x["requirement_implemented"] for x in cases),

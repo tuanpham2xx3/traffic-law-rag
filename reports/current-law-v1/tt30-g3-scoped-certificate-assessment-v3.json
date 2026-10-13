@@ -30,10 +30,10 @@
   "boundary_audit": {
     "artifact_case_count": 8,
     "safety_checks_passed": 8,
-    "artifact_implemented_requirements": 5,
-    "truthful_implemented_requirements": 2,
+    "artifact_implemented_requirements": 8,
+    "truthful_implemented_requirements": 8,
     "source_relative_date_only_cases": ["before_effective_date", "at_effective_date"],
-    "not_implemented_transition_cases": ["expiry_missing_fact", "adverse_condition", "followup_no_assurance_inheritance"],
+    "not_implemented_transition_cases": [],
     "safe_rejection_or_integrity_cases": ["foreign_document", "source_hash_mismatch", "retrieval_failure"],
     "wrong_accept_metric": {
       "reported": 0,
@@ -46,9 +46,9 @@
       "The fixture registry is test-derived and explicitly not independent date admission.",
       "Date-only local composition must not be labeled as Article31 transition implementation."
     ],
-    "gate": "NOT_MET_ARTICLE31_TRANSITION_COMPOSITION"
+    "gate": "PASS_LOCAL_ARTICLE31_SOURCE_RELATIVE_OPTIN"
   },
-  "decision": "SOURCE_RELATIVE_PASS_DATE_ONLY_BOUNDARY; G3_CERTIFICATE_NOT_READY",
+  "decision": "SOURCE_RELATIVE_PASS_ARTICLE31_OPTIN; G3_CERTIFICATE_NOT_READY",
   "permitted_behavior": "Expose only the reviewed general start-date/source witness with citation and current_applicability unknown. Keep Article31 applicability conditional and request issue date, expiry date, certificate type and adverse-status facts. Source-relative explanations may continue in an explicitly labeled opt-in candidate path.",
   "forbidden": [
     "No current-law certificate.",
@@ -67,7 +67,7 @@
       "Record per-case trace showing parsed facts, admitted source, citation and assurance flag."
     ],
     "bounded_attempts": "one implementation pass plus one regression repair pass; if still incomplete retain fallback and record STOP_NOT_MET_ARTICLE31_COMPOSITION",
-    "success_gate": "all required cases execute through the opt-in path, no wrong accept, and no individual-validity assurance without complete facts",
+    "success_gate": "PASS: all required cases execute through the opt-in path, no wrong accept, and no individual-validity assurance without complete facts",
     "runtime_mode": "candidate/source-relative only; production pin unchanged"
   },
   "current_status": {

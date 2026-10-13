@@ -148,7 +148,7 @@ class TemporalRuntimeAdapter:
                 issued = iso
             elif re.search(r"het\s+han|han\s+den", folded) or expires is None:
                 expires = iso
-        kind = "inspection_stamp" if "tem kiem dinh" in folded else ("inspection_certificate" if "giay chung nhan" in folded else None)
+        kind = "inspection_stamp" if "tem kiem dinh" in folded else ("inspection_certificate" if re.search(r"giay(?: chung nhan)? kiem dinh", folded) else None)
         predicate = evaluate_transition(document_kind=kind, issued_at=issued, expires_at=expires,
                                         query_date=as_of, failed_inspection=bool(_ADVERSE.search(folded)))
         citation = {"chunk_id": source["chunk_id"], "title": source.get("title"),
