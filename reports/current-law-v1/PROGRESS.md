@@ -68,6 +68,12 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
   can invalidate inspection certificates before their printed expiry. The
   experimental date predicate is not sufficient to verify individual validity;
   explicit adverse-condition tests and a source-bound runner are being added.
+- `tt30-higher-level-finite-exclusions.json` (SHA-256
+  `968d3b760455ceca5057599f79e9e587b28965b18ae2ffb88b88ce927be71a68`) and
+  `tt30-higher-level-independent-verdict.json` record the finite 12-document
+  exclusion review. Its PASS is limited to the reviewed critical scope; TT74
+  and whole-corpus closure remain unresolved. No current-law certificate is
+  authorized.
 - Event validator rerun: 222 observations, valid=true, errors=[], admission=0.
   Runtime and pinned corpus are unchanged. Continue source reviews and bound
   experiment verification, then reassess scoped G3; G4-G7 remain NOT_RUN.
