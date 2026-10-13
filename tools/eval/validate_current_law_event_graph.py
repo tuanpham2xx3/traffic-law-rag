@@ -3,7 +3,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
+from datetime import date
 from pathlib import Path
+
+from tools.eval.current_law_coverage import validate_url
 
 
 REQUIRED = {
@@ -23,6 +27,9 @@ def validate(graph: dict) -> dict:
     seen: set[str] = set()
     for index, event in enumerate(events):
         prefix = f"events[{index}]"
+        if not isinstance(event, dict):
+            errors.append(f"{prefix} must be an object")
+            continue
         missing = sorted(REQUIRED - set(event))
         errors.extend(f"{prefix} missing {key}" for key in missing)
         event_id = event.get("event_id")
@@ -44,11 +51,27 @@ def validate(graph: dict) -> dict:
             errors.append(f"{prefix} invalid source_snapshot_sha256")
         if event.get("coverage_complete") is True:
             errors.append(f"{prefix} event cannot assert coverage_complete")
+        for field in ("source_quote", "source_doc", "target_doc", "target_provision", "conditions"):
+            value = event.get(field, "")
+            if isinstance(value, str) and ("\ufffd" in value or re.search(r"\w\?\w|\?\?", value) or "Ã" in value or "Â" in value):
+                errors.append(f"{prefix} corrupt encoding in {field}")
+        for field in ("effective_from", "coverage_cutoff"):
+            try:
+                date.fromisoformat(event[field])
+            except (KeyError, TypeError, ValueError):
+                errors.append(f"{prefix} invalid {field}")
+        try:
+            validate_url(event.get("source_url", ""))
+        except (ValueError, TypeError):
+            errors.append(f"{prefix} invalid official source_url")
     if graph.get("current_law_certified") is True:
         errors.append("graph cannot certify current law at G2")
     if graph.get("gate") not in {"G2_PARTIAL_EVENT_GRAPH", "STOP_NOT_MET_SOURCE_COVERAGE"}:
         errors.append("invalid graph gate")
-    return {"valid": not errors, "event_count": len(events), "errors": errors}
+    return {"valid": not errors, "event_count": len(events), "errors": errors,
+            "admitted_event_count": 0,
+            "gate": "STOP_NOT_MET_SOURCE_COVERAGE",
+            "admission_note": "Schema validation never admits events; independent source review and G3 closure are required."}
 
 
 def main() -> int:

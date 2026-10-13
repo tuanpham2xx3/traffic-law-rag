@@ -29,3 +29,18 @@ def test_reviewed_event_requires_quote_and_page():
 def test_graph_cannot_certify_current_law_or_coverage():
     result = validate({"events": [event(coverage_complete=True)], "gate": "G2_PARTIAL_EVENT_GRAPH", "current_law_certified": True})
     assert result["valid"] is False
+
+
+def test_corrupt_quote_is_rejected():
+    result = validate({"events": [event(source_quote="Lu?t n?y c? hi?u l?c thi h?nh t? ng?y 01/01/2026.")], "gate": "G2_PARTIAL_EVENT_GRAPH"})
+    assert not result["valid"]
+
+
+def test_pending_event_is_not_admitted():
+    result = validate({"events": [event(review_status="pending_independent_review")], "gate": "G2_PARTIAL_EVENT_GRAPH"})
+    assert result["admitted_event_count"] == 0
+
+
+def test_invalid_date_and_nonofficial_url_are_rejected():
+    result = validate({"events": [event(effective_from="2026-99-01", source_url="https://example.com/pdf")], "gate": "G2_PARTIAL_EVENT_GRAPH"})
+    assert not result["valid"]

@@ -99,6 +99,17 @@ Baseline commit: `cb8fc6c` (plan), implementation baseline `662041f`.
 - Gate: `G2_PARTIAL_EVENT_GRAPH`; promotion remains
   `STOP_NOT_MET_SOURCE_COVERAGE`.
 
+## G2 relation update - TT55 chain
+
+- Followed the official Gazette download stream to the operative TT55 PDF.
+- Hash-bound PDF: `relation-sources/tt55-operative.pdf`, SHA-256
+  `53e2fcf5c466ab98d4507ef4d3e5f300516d61a0ecddc5726cf98a74ab9ed11c`.
+- Visual review of physical page 2 confirms Article 1 modifies TT238 Article 3,
+  Article 2 replaces the TT238 fee table, and Article 3(1) starts TT55 on
+  2022-10-08.
+- The event graph now contains this reviewed TT55 -> TT238 relation; later
+  post-2022 relations remain unresolved.
+
 G1 is not promoted by this checkpoint. Next work is source-content and
 relation review for the newly discovered instruments and the TT238–TT55–TT40
 fee chain; no runtime current-law event is admitted from this merge alone.
