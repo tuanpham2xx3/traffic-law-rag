@@ -4,6 +4,11 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- Latest entire suite after hash-bound ND241 review importer: **4066 passed,5 subtests passed in298.11s**; focused62 passed in3.40s. Runtime still unchanged.
+- Incoming history checks uncovered prior Law112 amendment, ND140/144 related changes and demonstrably incomplete ND165 history table (omits already knownND243/ND241). No false certificate issued from history silence.
+- Registration readiness has11 full scope quotes for TT51/TT37; eight TT51 groups and TT37 secondroadchange still need binding. `registration-chain-readiness.json` records exact unresolved targets rather than claiming graph completeness.
+- Inspection TT24 original downloaded21pages/hash1b1e8a...89a7, main visually reviewed6/7/15, sourceArticle8/9 targetsTT47Article11(6)(b)/24(4), June1 start; deferredJuly1 chaptersVII/VIII do not include chapterIII. Independent full quotes/TT71 historical chain in progress.
+
 - ND241 full quote review all25 operative articles completed in three batches. Independent8/8 part1,8/8 part2 after two punctuation repairs,9/9 main part3; original part2 rejects retained. Actual form payload32-77 not claimed reviewed.
 - Added hash-bound review importer; rejected/missing verdict and changed reviewed artifact cannot bind. Tests RED missing module then GREEN; source-relative observations remain non-executable until structured event/coverage closure.
 - Latest full regression before this importer:4063 passed,5 subtests passed in290.06s. This count does not claim verification of subsequently added importer.
