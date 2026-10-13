@@ -1,0 +1,109 @@
+{
+  "schema": "tt30_g3_mapping_readiness_v1",
+  "reviewed_on": "2026-10-13",
+  "cutoff": "2026-10-13",
+  "scope": "TT-30-2026-BXD Article 31 transition predicate; mapping readiness only",
+  "purpose": "Determine whether the source-relative Article 31 transition can be evaluated from the pinned retrieval corpus. This artifact does not change runtime, corpus, or current-law admission.",
+  "inputs": {
+    "corpus_manifest": {
+      "path": "data/laws/corpus_v1_manifest.yaml",
+      "sha256": "6e96274c4d984da8d529e0c8ab00941ac93dfda9de3c12533da8dec167f40fda",
+      "manifest_entry_count": 14
+    },
+    "chunk_jsonl": {
+      "path": "data/laws/chunks/corpus_v1_chunks.jsonl",
+      "sha256": "27df439013abb60497f98e4e0ff50113800ebcc85427f1814cde33ace7ba9342",
+      "chunk_count": 4076,
+      "unique_doc_count": 7,
+      "doc_ids": [
+        "LAW-DUONGBO-2024",
+        "LAW-TTATGTDB-2024",
+        "ND-165-2024",
+        "ND-168-2024",
+        "TT-47-2024-BGTVT",
+        "TT-65-2024-BCA",
+        "TT-79-2024-BCA"
+      ]
+    },
+    "chunk_stats": {
+      "path": "data/laws/chunks/corpus_v1_stats.json",
+      "sha256": "59ca019991eda4542ba53eb1105010220d784d54d42b816bc85017fa2042a2f3",
+      "chunks": 4076,
+      "files": 8
+    },
+    "target_mapping": {
+      "path": "reports/current-law-v1/target-corpus-mapping.json",
+      "sha256": "385794e12c66731dd34d930692c18b4bfad47d8a37f9ee2bb532e77b5f7d641e",
+      "rows": 298,
+      "counts": {
+        "MATCHED_METADATA": 212,
+        "NOT_IN_PINNED_CORPUS": 54,
+        "UNSTRUCTURED_TARGET": 32
+      },
+      "coverage_complete": false
+    },
+    "event_graph": {
+      "path": "reports/current-law-v1/event-graph-partial-v1.json",
+      "sha256": "180cdd21278b8a7fa35cd5a5564515d9c93727704192ec333395e44b63b306c8",
+      "tt30_event_count": 5,
+      "tt30_unresolved_relation_count": 0,
+      "current_law_certified": false
+    },
+    "source_review": {
+      "minimal_review": "reports/current-law-v1/tt30-minimal-transition-closure-review.json",
+      "minimal_review_sha256": "feb5a76f8d195ea1deda5d82783fe090eea6ca7d5df982e21012d7aad2e973e8",
+      "catalogue_assessment": "reports/current-law-v1/tt30-catalogue-independent-assessment.json",
+      "catalogue_assessment_sha256": "42c3fbf161a7f0cc1010371747344c6b733d0ad36f5182c014509f983a3c1309",
+      "catalogue_gate": "PASS",
+      "applicability_closure_gate": "NOT_MET"
+    }
+  },
+  "mapping_findings": {
+    "tt30_source_in_pinned_corpus": false,
+    "tt30_chunk_count": 0,
+    "tt30_target_mapping_rows": 0,
+    "tt47_mapping_rows": "present only as historical target metadata; does not supply Article 31 source text or incoming-history closure",
+    "article31_evidence_location": "source-bound event graph and hashed relation-source PDF, not retrieval chunks",
+    "predicate_can_be_evaluated_from_current_corpus": false,
+    "reason": "The pinned corpus contains seven documents and no TT-30-2026-BXD chunks. Source Article 31 is therefore not retrievable by the normal candidate/citation path; the event graph preserves the reviewed source quote but is not a runtime evidence admission."
+  },
+  "readiness_decision": {
+    "g3_mapping_readiness": "NOT_READY",
+    "permitted": [
+      "Keep Article 31 as a source-relative research predicate in the event graph.",
+      "Use the reviewed quote to design deterministic boundary tests outside runtime admission.",
+      "Prepare a supplemental source/evidence index or explicitly defer TT30 until a corpus release includes its verified chunks and PDF identity."
+    ],
+    "forbidden": [
+      "Do not add TT30 to the pinned corpus by metadata-only mapping.",
+      "Do not issue a current-law certificate from source presence or search silence.",
+      "Do not claim a user-specific certificate/stamp remains valid without issue and printed-expiry facts."
+    ]
+  },
+  "required_before_g4": [
+    {
+      "id": "TT30_CORPUS_BINDING",
+      "requirement": "Add a separately reviewed TT30 source package (PDF identity/hash, text-layer or OCR provenance, physical page 35 quote, chunk IDs and citation target) to a new corpus candidate; do not mutate the pinned v1 corpus silently."
+    },
+    {
+      "id": "TT30_SUPPLEMENTAL_INDEX",
+      "requirement": "Bind Article 31 predicate fields (document kind, issued-before date, printed expiry, query date, unknown-data response) to evidence IDs that the runtime resolver can cite."
+    },
+    {
+      "id": "TT30_HISTORY_CLOSURE",
+      "requirement": "Resolve remaining generic-scope and higher-level incoming-history reviews from the independent assessment; catalogue enumeration PASS alone is insufficient."
+    },
+    {
+      "id": "TT30_RUNTIME_TESTS",
+      "requirement": "Pass the eight locked boundary/follow-up tests before admitting the predicate to runtime or Gold."
+    }
+  ],
+  "g4_transition": {
+    "allowed_now": false,
+    "reason": "G3 mapping readiness and Article 31 applicability closure are not met; Gold current-law cases would otherwise exercise an evidence path absent from the pinned corpus.",
+    "next_locked_action": "Create and independently review the TT30 supplemental corpus/index package, then rerun target mapping and the eight predicate tests before Gold promotion."
+  },
+  "runtime_changed": false,
+  "corpus_changed": false,
+  "certificate_issued": false
+}
