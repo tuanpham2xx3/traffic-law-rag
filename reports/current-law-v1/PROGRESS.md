@@ -4,6 +4,9 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+-Full postnormalization suite4074passed/5subtests in292.55s (`full-regression-scope-normalized.log`). LaterTT65overlay separatelyTDDverified2/2; fullcountnotinflated.
+-TT65 mixedchunk sourcephysical3/4 main independentlyviewed; exactspanoverlaycandidate2spans/bodychanges0/sourceheadingretainedasprovenance. Initial realfixturefailedbecause reviewedchildincludedrestoredheadingnotoriginalbytes; addedREDregression, correctedoverlayconservesoriginalbytes. No basecorpus/index/runtimepromotion.
+
 -G3 `coverage-checkpoint-matrix.json`18identityrows evidencepinned,0certificates; scopedsourceissues separatedfromfeasibleunfinished. Three proposedminimalallowlistcases stillclosedfalse with exactmissingproof. PrioritizingTT30issuedcertificateexpiry limitedclosure evidence next, notclaimingdemoPASS prematurely.
 
 -Fresh temporalruntime regression151passed in12.54s; oldruntime/corpuspins unchanged. Full post-normalization suite running durablelog.
