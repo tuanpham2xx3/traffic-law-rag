@@ -4,6 +4,10 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+-23absenttargets triaged:21newinsertions,2ND165metadataerrors. SourcePDFphysical18-20 independentlyviewed main; wrappedcrossreference resetArticle20to5 incorrectly. Separate exact-preimage metadata candidate generated2changes/bodychanges0; oldcorpuspin/IDs preserved, no promotion. Manifest records lineagepolicy; migrationtestRED→GREEN.
+-Focused69passed in3.85s. Candidate migration is notcurrent-law certification; amended text and dates remain eventgraphsourceevidence.
+-Unstructurednormalizationreview corrects denominator:58 lookupunstructuredrows excludesformswith emptytarget_provisions;84graph events lack structurednormative targetlists. Normalizationdraft handlesall84, independentreviewpending.
+
 - ND241112 pertargetoperations independentlyaccepted/hashpinned then bound:graph222 source-relativeobservations,validatorvalid/errors0/admission0. Literalfragment guard testedRED→GREEN.
 - Exacttargetmapping178matches/23absent/58unstructured; addedprovisions missing oldcorpus and externaltargetscopes stay unresolved, nofuzzyfallback. Quoteaudit27exact/195bodytextunavailable/0mismatch; G3closed0, no certificate orallowlist.
 

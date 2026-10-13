@@ -1,0 +1,2148 @@
+{
+  "schema": "current_law_unstructured_target_normalization_review_v1",
+  "reviewed_on": "2026-10-13",
+  "input_graph_sha256": "d7ef506f376fe58407f4b3f6afca76623d3686153f1cfe93f74d3c241801b0ba",
+  "input_event_count": 222,
+  "input_missing_target_provisions_count": 84,
+  "requested_expected_count": 58,
+  "count_reconciliation": "Actual current222eventgraph contains84events without target_provisions:60nonJSONlabels plus24JSONform/annexlabels. Do not silentlyskip26extraevents to fit58expectation.",
+  "records": [
+    {
+      "event_id": "tt76-repeal-tt13-art3",
+      "original_target_label": "Article 3",
+      "target_canonical_id": "TT-13-2025-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "3",
+          "clause": null,
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "b) Điều 3 Thông tư số 13/2025/TT-BCA ngày 28 tháng 02 năm 2025 của Bộ trưởng Bộ Công an sửa đổi, bổ sung một số điều của các thông tư quy định về nghiệp vụ công tác bảo đảm trật tự, an toàn giao thông đường bộ, đường sắt và đường thủy nội địa (sau đây viết gọn là Thông tư số 13/2025/TT-BCA).",
+      "source_quote_sha256": "9f4e14b42ee891057df215021973e23d71997ffe966d60d334f1d0b87d2fd741",
+      "source_page": 34,
+      "source_pdf_sha256": "c11309ed281098f64c1d7a4a685fa20e8bc7131aaec82f4131fd06753e0c1835",
+      "conditions_preserved": "Article 28(2) heading states repeal; Article 28(1), physical page 33, sets 10 October 2025. Only Article 3 is targeted, not TT13 as a whole.",
+      "effective_from_preserved": "2025-10-10",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law118-start-general",
+      "original_target_label": "all except clause 2 Article 11",
+      "target_canonical_id": "LAW-118-2025",
+      "normalized_scope": "whole_document_with_separate_start_exceptions",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026, trừ quy định tại khoản 2 Điều này.",
+      "source_quote_sha256": "34f077599b2c0187b27c37fef22f3b4173e1aa72b75e34f89f137beba7d752ae",
+      "source_page": 28,
+      "source_pdf_sha256": "a9798bfab6120963834d26559ab8614003ca3012de1d1846305495e8bb4300b6",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [
+        "Exceptionlocator in targetlabel is SOURCEcommencementclause, not excludedtargetprovision itself. Use separate reviewedearlystart eventrefs."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law118-start-exception",
+      "original_target_label": "điểm a khoản 20 Điều 7",
+      "target_canonical_id": "LAW-118-2025",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "7",
+          "clause": "20",
+          "point": "a"
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "Quy định tại điểm a khoản 20 Điều 7 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.",
+      "source_quote_sha256": "4f4cfcb0b63bb3cdb39121933da3ecf48549141848d6a05355d5cd47ab3c2b70",
+      "source_page": 28,
+      "source_pdf_sha256": "a9798bfab6120963834d26559ab8614003ca3012de1d1846305495e8bb4300b6",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-01-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd89-start",
+      "original_target_label": "all",
+      "target_canonical_id": "ND-89-2026",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 7 năm 2026.",
+      "source_quote_sha256": "b7169efb75f2e254ee0d896a4cc9cfa922fe80f468a1e4a2f455ec789696dda8",
+      "source_page": 14,
+      "source_pdf_sha256": "53e01ff24058a9685d6981e872fbef96e21c2e64cf3946f02f0867432a417015",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd89-repeal-nd166",
+      "original_target_label": "all",
+      "target_canonical_id": "ND-166-2024",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Nghị định số 166/2024/NĐ-CP ngày 26 tháng 12 năm 2024 của Chính phủ quy định về điều kiện kinh doanh dịch vụ kiểm định xe cơ giới; tổ chức, hoạt động của cơ sở đăng kiểm; niên hạn sử dụng của xe cơ giới hết hiệu lực thi hành kể từ ngày Nghị định này có hiệu lực thi hành.",
+      "source_quote_sha256": "323838942e54d9adcccc6539035c983ebf520151d7c79dd1f8d082f7e1abcb76",
+      "source_page": 14,
+      "source_pdf_sha256": "53e01ff24058a9685d6981e872fbef96e21c2e64cf3946f02f0867432a417015",
+      "conditions_preserved": "Điều 25 khoản 4 bảo lưu hồ sơ đã nộp trước ngày Nghị định 89 có hiệu lực.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd89-transition-nd166-dossiers",
+      "original_target_label": "hồ sơ đề nghị cấp giấy chứng nhận đã nộp trước ngày có hiệu lực",
+      "target_canonical_id": "ND-166-2024",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Hồ sơ đề nghị cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định đã nộp trước ngày Nghị định này có hiệu lực thì thực hiện theo quy định của Nghị định số 166/2024/NĐ-CP ngày 26 tháng 12 năm 2024 của Chính phủ quy định về điều kiện kinh doanh dịch vụ kiểm định xe cơ giới; tổ chức, hoạt động của cơ sở đăng kiểm; niên hạn sử dụng của xe cơ giới.",
+      "source_quote_sha256": "ef73f51fc876976502f161e55fcf8dfcd7fdd9fc8b6c4001ad86cebfd358bf22",
+      "source_page": 14,
+      "source_pdf_sha256": "53e01ff24058a9685d6981e872fbef96e21c2e64cf3946f02f0867432a417015",
+      "conditions_preserved": "Chỉ áp dụng cho hồ sơ đã nộp trước ngày Nghị định 89 có hiệu lực.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd89-repeal-sticker-rule",
+      "original_target_label": "khoản 2 Điều 13",
+      "target_canonical_id": "ND-89-2026",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "13",
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "Quy định về việc dán tem kiểm định quy định tại khoản 2 Điều 13 Nghị định này hết hiệu lực kể từ ngày 01 tháng 01 năm 2027.",
+      "source_quote_sha256": "3da26af0d7786255dde7cbfc2640d38fabc514fcf1bc64d65b705b81a1dbeb9e",
+      "source_page": 14,
+      "source_pdf_sha256": "53e01ff24058a9685d6981e872fbef96e21c2e64cf3946f02f0867432a417015",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2027-01-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt238-start-and-replace",
+      "original_target_label": "all",
+      "target_canonical_id": "TT-238-2016-TT-BTC",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017",
+      "source_quote_sha256": "b917a0cfdb714586b0c31f0029a228a505ea5d53b3470464e5a20d29644469f3",
+      "source_page": 2,
+      "source_pdf_sha256": "07c34aa876d35f1d9f3c285216961f068a9af0c45dbc60bc2707d6506564ce35",
+      "conditions_preserved": "Thay thế các văn bản được nêu trong Điều 4 khoản 1.",
+      "effective_from_preserved": "2017-01-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt11-start",
+      "original_target_label": "all",
+      "target_canonical_id": "TT-11-2024-BGTVT",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.",
+      "source_quote_sha256": "f12cf583724bff843bd413093de8d730bbb84691c4a3c60d5b56ec33ec09f18b",
+      "source_page": 3,
+      "source_pdf_sha256": "7bddd5fb75e57e73beaaebcf7aebbc3b01d701167f6e8ce2afd37f6cb862f0d5",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2024-06-15",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt40-start",
+      "original_target_label": "all",
+      "target_canonical_id": "TT-40-2025-BXD",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Thông tư này có hiệu lực thi hành kể từ ngày 20 tháng 01 năm 2026.",
+      "source_quote_sha256": "2d86b1f365d4bba2637381a8ced44856b00e180341f9103be52a63527a83c373",
+      "source_page": 3,
+      "source_pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-01-20",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt59-start",
+      "original_target_label": "all",
+      "target_canonical_id": "TT-59-2025-BXD",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Thông tư này có hiệu lực thi hành kể từ ngày 29 tháng 12 năm 2025.",
+      "source_quote_sha256": "8ad8a1c15879649389133ec510a4f511c0623eeeebd41f37fbd823a0fae3811d",
+      "source_page": 11,
+      "source_pdf_sha256": "41515341cf1511dd0b949600b21101c62e015ad7cf38cf340b38b1096b9ada0e",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-12-29",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt55-amend-tt238-candidate",
+      "original_target_label": "Biểu giá attached to TT238, replaced by TT55 Article 2",
+      "target_canonical_id": "TT-238-2016-TT-BTC",
+      "normalized_scope": "normative_annex_scope_payload_unknown",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "kind": "price_schedule",
+          "appendix": null,
+          "payload_reviewed": false
+        }
+      ],
+      "source_quote": "Biểu giá dịch vụ kèm theo Thông tư số 238/2016/TT-BTC ngày 11 tháng 11 năm 2016 của Bộ Tài chính được thay thế bằng Biểu giá dịch vụ ban hành kèm theo Thông tư này.",
+      "source_quote_sha256": "ca9c079f56c7a52d009ee30a0f4b1d37021f23e2b40f1512e38b9e38e0f8a7b7",
+      "source_page": 2,
+      "source_pdf_sha256": "53e2fcf5c466ab98d4507ef4d3e5f300516d61a0ecddc5726cf98a74ab9ed11c",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2022-10-08",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt79-start",
+      "original_target_label": "all",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025.",
+      "source_quote_sha256": "0e15ae1e94bcca509887ee51edea9fac0bbd321b2a3e0e79c67adc5cdcca1938",
+      "source_page": 34,
+      "source_pdf_sha256": "3d7126e1b44e6f983e2352cabdebe513511b7d267cc4e125cad9afc8c5ee3e30",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-01-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt79-repeal-tt24",
+      "original_target_label": "all except the case preserved by Article 39(7)",
+      "target_canonical_id": "TT-24-2023-TT-BCA",
+      "normalized_scope": "whole_document_repeal_with_conditional_preservation",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "a) Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới, trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư này;",
+      "source_quote_sha256": "f50a56ecbdcae3b2ef09f1af6c61cce6f2880b595ff7192311af32d8567f4e99",
+      "source_page": 34,
+      "source_pdf_sha256": "3d7126e1b44e6f983e2352cabdebe513511b7d267cc4e125cad9afc8c5ee3e30",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-01-01",
+      "notes": [
+        "Preserve fullconditionalexception; do not labelunconditionalwhole-documentrepeal."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt79-repeal-tt28-art2",
+      "original_target_label": "Article 2",
+      "target_canonical_id": "TT-28-2024-TT-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "2",
+          "clause": null,
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "b) Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 ngày 6 tháng 2024 sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA ngày 01 tháng 8 năm 2023 của Bộ trưởng Bộ Công an quy định nhiệm vụ, quyền hạn, hình thức, nội dung và quy trình tuần tra, kiểm soát, xử lý vi phạm hành chính về giao thông đường bộ của Cảnh sát giao thông; Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới.",
+      "source_quote_sha256": "e16e46f8382860e58ad182e31acb95d79467587f06b8432749f832e7c8c4ec48",
+      "source_page": 34,
+      "source_pdf_sha256": "3d7126e1b44e6f983e2352cabdebe513511b7d267cc4e125cad9afc8c5ee3e30",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-01-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt79-transition-tt24-art31",
+      "original_target_label": "Article 31",
+      "target_canonical_id": "TT-24-2023-TT-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "31",
+          "clause": null,
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "8. Đối với trường hợp giải quyết đăng ký xe chuyển quyền sở hữu qua nhiều người đã làm thủ tục thu hồi trước ngày Thông tư này có hiệu lực thi hành thì cơ quan đăng ký sang tên xe tiếp tục giải quyết theo quy định tại Điều 31 Thông tư 24/2023/TT-BCA.",
+      "source_quote_sha256": "07a911006e4a45fc4d1dd47172375abaead4c31614fffb0a1575b0c0fabe8e1e",
+      "source_page": 35,
+      "source_pdf_sha256": "3d7126e1b44e6f983e2352cabdebe513511b7d267cc4e125cad9afc8c5ee3e30",
+      "conditions_preserved": "Multi-owner transfer cases whose withdrawal was completed before TT79 effective date.",
+      "effective_from_preserved": "2025-01-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt79-transition-old-series",
+      "original_target_label": "Article 39(6)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Biển số xe có các seri không quy định tại Thông tư này và mẫu chứng nhận đăng ký xe đã được sản xuất trước ngày Thông tư này có hiệu lực thi hành thì được tiếp tục sử dụng đến ngày 31 tháng 12 năm 2025.",
+      "source_quote_sha256": "0f0fb30da80c30714cbc36d30189977169f9549d08bf718af35377716a17d683",
+      "source_page": 35,
+      "source_pdf_sha256": "3d7126e1b44e6f983e2352cabdebe513511b7d267cc4e125cad9afc8c5ee3e30",
+      "conditions_preserved": "Existing series and forms may continue to be used through 31 December 2025.",
+      "effective_from_preserved": "2025-01-01",
+      "notes": [
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt79-transition-specialized-plates",
+      "original_target_label": "Article 39(7)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Giấy chứng nhận đăng ký xe máy chuyên dùng, biển số xe máy chuyên dùng được ngành Giao thông vận tải cấp trước ngày 01 tháng 01 năm 2025 thì tiếp tục được sử dụng đến hết ngày 31 tháng 12 năm 2026; từ ngày 01 tháng 01 năm 2027 phải sử dụng chứng nhận đăng ký xe, biển số xe theo quy định tại Thông tư này.",
+      "source_quote_sha256": "67eeb3834bd300bac8300739ed98aa858691f6d06a3cff3d31da855cba9bb115",
+      "source_page": 35,
+      "source_pdf_sha256": "3d7126e1b44e6f983e2352cabdebe513511b7d267cc4e125cad9afc8c5ee3e30",
+      "conditions_preserved": "Specialized vehicle registration certificates and plates issued by the transport sector before 1 January 2025 remain usable through 31 December 2026.",
+      "effective_from_preserved": "2025-01-01",
+      "notes": [
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt51-amend-tt79",
+      "original_target_label": "Appendix 02 only; other TT51 changes remain separately unresolved",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "normative_annex_scope_payload_unknown",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "kind": "appendix_replacement",
+          "appendix": "02",
+          "payload_reviewed": false
+        }
+      ],
+      "source_quote": "4. Thay thế Phụ lục số 02 ban hành kèm theo Thông tư số 79/2024/TT-BCA ngày 15 tháng 11 năm 2024 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng đã được sửa đổi, bổ sung tại Thông tư số 13/2025/TT-BCA ngày 28 tháng 02 năm 2025 của Bộ trưởng Bộ Công an bằng Phụ lục số 02 ban hành kèm theo Thông tư này.",
+      "source_quote_sha256": "109d1d6ed360e4b910d53aa1e511a55bee77fe6cf74498c982c2672c262f4762",
+      "source_page": 2,
+      "source_pdf_sha256": "aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt51-start",
+      "original_target_label": "all",
+      "target_canonical_id": "TT-51-2025-BCA",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Thông tư này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2025.",
+      "source_quote_sha256": "4f1d6ffc8e3071811d10e0dddfd60d3b8cfae67a711165969f04c467c7574ba6",
+      "source_page": 3,
+      "source_pdf_sha256": "aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt37-amend-tt79",
+      "original_target_label": "Article 3(6)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "3",
+          "clause": "6",
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "Điều 1. Sửa đổi, bổ sung khoản 6 Điều 3",
+      "source_quote_sha256": "adaf540664fd3e117c3101a2271ff7a2f4557871992bda737e821be546569912",
+      "source_page": 1,
+      "source_pdf_sha256": "16346e5ff280b0eda4d4bbee723560310b36917ee9a9fd74aee53c6f8f33265b",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-06-08",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt37-start",
+      "original_target_label": "all",
+      "target_canonical_id": "TT-37-2026-BCA",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Thông tư này có hiệu lực thi hành kể từ ngày 08 tháng 6 năm 2026.",
+      "source_quote_sha256": "3b581f43ad795b2b75c4e1b688b96f5cb9828103398bb1064d5fa37c595ee186",
+      "source_page": 3,
+      "source_pdf_sha256": "16346e5ff280b0eda4d4bbee723560310b36917ee9a9fd74aee53c6f8f33265b",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-06-08",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law35-general-start",
+      "original_target_label": "all except Article85(2)",
+      "target_canonical_id": "LAW-DUONGBO-2024",
+      "normalized_scope": "whole_document_with_separate_start_exceptions",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "1. Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025, trừ trường hợp quy định tại khoản 2 Điều này.",
+      "source_quote_sha256": "be1436e2e51111e39e80c0b28b0ee6cf7b1a17ba67baa5e83798f387ea4d2fd2",
+      "source_page": 69,
+      "source_pdf_sha256": "debf33ad3b4781c04c143b3b684aaace3e4ecc24110d87ca551ab1cd0221c9fc",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-01-01",
+      "notes": [
+        "Exceptionlocator in targetlabel is SOURCEcommencementclause, not excludedtargetprovision itself. Use separate reviewedearlystart eventrefs."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law35-early-start",
+      "original_target_label": "Article42(2)(a),(b), Article43, Article50, Article84(1)",
+      "target_canonical_id": "LAW-DUONGBO-2024",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "42",
+          "clause": "2",
+          "point": "a"
+        },
+        {
+          "article": "42",
+          "clause": "2",
+          "point": "b"
+        },
+        {
+          "article": "43",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "50",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "84",
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "2. Điểm a và điểm b khoản 2 Điều 42, Điều 43, Điều 50, khoản 1 Điều 84 của Luật này có hiệu lực thi hành từ ngày 01 tháng 10 năm 2024.",
+      "source_quote_sha256": "863e52b54d633d1872155b9514667cabd206ec136ccb01c65af303467601918e",
+      "source_page": 69,
+      "source_pdf_sha256": "debf33ad3b4781c04c143b3b684aaace3e4ecc24110d87ca551ab1cd0221c9fc",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2024-10-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law35-repeal-law23-conditional",
+      "original_target_label": "all except cases in Article86 of LAW-DUONGBO-2024",
+      "target_canonical_id": "LAW-23-2008",
+      "normalized_scope": "whole_document_repeal_with_conditional_preservation",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "3. Luật Giao thông đường bộ số 23/2008/QH12 đã được sửa đổi, bổ sung một số điều theo Luật số 35/2018/QH14 và Luật số 44/2019/QH14 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành, trừ trường hợp quy định tại Điều 86 của Luật này.",
+      "source_quote_sha256": "5e4ab7e72bd73ddab93a2ee2ec77c2f0a15964aa3ce0bc87bfc4651749598092",
+      "source_page": 69,
+      "source_pdf_sha256": "debf33ad3b4781c04c143b3b684aaace3e4ecc24110d87ca551ab1cd0221c9fc",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-01-01",
+      "notes": [
+        "Preserve fullconditionalexception; do not labelunconditionalwhole-documentrepeal."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law35-existing-investment-transition",
+      "original_target_label": "Article86(1)",
+      "target_canonical_id": "LAW-DUONGBO-2024",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "1. Đối với dự án đường cao tốc đã được quyết định chủ trương đầu tư trước ngày Luật này có hiệu lực thi hành mà chưa đáp ứng đầy đủ các yêu cầu tại Luật này thì được tiếp tục đầu tư theo quyết định chủ trương đầu tư được cấp có thẩm quyền phê duyệt.",
+      "source_quote_sha256": "0c6c329215ac1577d7cf0fb2e6e3539f57700beb80a263b1cd08c1b8e49cbac3",
+      "source_page": 69,
+      "source_pdf_sha256": "debf33ad3b4781c04c143b3b684aaace3e4ecc24110d87ca551ab1cd0221c9fc",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-01-01",
+      "notes": [
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "law35-existing-expressway-transition",
+      "original_target_label": "Article86(2)",
+      "target_canonical_id": "LAW-DUONGBO-2024",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "2. Đối với đường cao tốc đưa vào khai thác trước ngày Luật này có hiệu lực thi hành mà chưa đáp ứng quy định tại khoản 1 Điều 45, khoản 2 Điều 47 của Luật này và các tuyến đường cao tốc quy định tại khoản 1 Điều này thì lộ trình đầu tư xây dựng đáp ứng quy định của Luật này thực hiện theo quy định của Chính phủ./.",
+      "source_quote_sha256": "c30e40f13084ea3567bf1a1aa91b32520c347cc65da5db0b2f7806bbff8c42fb",
+      "source_page": 69,
+      "source_pdf_sha256": "debf33ad3b4781c04c143b3b684aaace3e4ecc24110d87ca551ab1cd0221c9fc",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-01-01",
+      "notes": [
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt30-observation-1",
+      "original_target_label": "Điều 32 khoản 1",
+      "target_canonical_id": "TT-30-2026-BXD",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 7 năm 2026.",
+      "source_quote_sha256": "5af48fbd7ab89768b020c62de80c9c5660c0b96f15f0ee889d19fb90a8585871",
+      "source_page": 35,
+      "source_pdf_sha256": "e27ee19d327979354ece0e8d4205f0149bc5118d034038894fd1527b9dc9027a",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt30-observation-2",
+      "original_target_label": "all regulations of TT47",
+      "target_canonical_id": "TT-47-2024-BGTVT",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "2. Thông tư này bãi bỏ các quy định tại: a) Thông tư số 47/2024/TT-BGTVT của Bộ trưởng Bộ Giao thông vận tải quy định trình tự, thủ tục kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng; trình tự, thủ tục chứng nhận an toàn kỹ thuật và bảo vệ môi trường đối với xe cơ giới cải tạo, xe máy chuyên dùng cải tạo; trình tự, thủ tục kiểm định khí thải xe mô tô, xe gắn máy.",
+      "source_quote_sha256": "18a7326c3641fea5c9382b90b3de749a8e66cf4aa134aa4aca804cb03c583bc0",
+      "source_page": 35,
+      "source_pdf_sha256": "e27ee19d327979354ece0e8d4205f0149bc5118d034038894fd1527b9dc9027a",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt30-observation-3",
+      "original_target_label": "Điều 31",
+      "target_canonical_id": "TT-30-2026-BXD",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Các giấy chứng nhận kiểm định, tem kiểm định đã được cấp trước ngày Thông tư này có hiệu lực thì tiếp tục được sử dụng đến hết thời hạn hiệu lực ghi trên giấy chứng nhận kiểm định, tem kiểm định.",
+      "source_quote_sha256": "bed71ff237e7ad9660c2ef5a166e25c6269872ae59a64aa3e4477b76bc458ef6",
+      "source_page": 35,
+      "source_pdf_sha256": "e27ee19d327979354ece0e8d4205f0149bc5118d034038894fd1527b9dc9027a",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt30-observation-4",
+      "original_target_label": "Articles 40 through 54 inclusive",
+      "target_canonical_id": "71/2025/TT-BXD",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "40",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "41",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "42",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "43",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "44",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "45",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "46",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "47",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "48",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "49",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "50",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "51",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "52",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "53",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "54",
+          "clause": null,
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "b) Điều 40, Điều 41, Điều 42, Điều 43, Điều 44, Điều 45, Điều 46, Điều 47, Điều 48, Điều 49, Điều 50, Điều 51, Điều 52, Điều 53 và Điều 54 Thông tư số 71/2025/TT-BXD của Bộ trưởng Bộ Xây dựng sửa đổi, bổ sung một số điều của các Thông tư để cắt giảm, đơn giản hóa thủ tục hành chính trong lĩnh vực đăng kiểm, hàng không dân dụng và thanh tra thuộc phạm vi quản lý của Bộ Xây dựng.",
+      "source_quote_sha256": "fe5c0e871f8ed352452c052917436488247beb20a260d54ad58073382ff6009a",
+      "source_page": 35,
+      "source_pdf_sha256": "e27ee19d327979354ece0e8d4205f0149bc5118d034038894fd1527b9dc9027a",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt30-observation-5",
+      "original_target_label": "Articles 8 and 9 only",
+      "target_canonical_id": "24/2026/TT-BXD",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "8",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "9",
+          "clause": null,
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "c) Điều 8 và Điều 9 Thông tư số 24/2026/TT-BXD của Bộ trưởng Bộ Xây dựng sửa đổi, bổ sung một số điều của các Thông tư để phân cấp, cắt giảm, đơn giản hóa thủ tục hành chính trong lĩnh vực đăng kiểm và lĩnh vực xây dựng thuộc phạm vi quản lý của Bộ Xây dựng.",
+      "source_quote_sha256": "38874c20a4b4d6b6c276f53a4b1934a92426cc22b57262e0cced566d00f34c6d",
+      "source_page": 35,
+      "source_pdf_sha256": "e27ee19d327979354ece0e8d4205f0149bc5118d034038894fd1527b9dc9027a",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt105-art6-2-end-simulation",
+      "original_target_label": "['TT13 Article6 replacement TT65 Article6(1)(b)', 'TT65 Article6(2)(b)', 'TT65 Article6(4)', 'TT65 Article6(5)(b)']",
+      "target_canonical_id": "TT-65-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "6",
+          "clause": "1",
+          "point": "b"
+        },
+        {
+          "article": "6",
+          "clause": "2",
+          "point": "b"
+        },
+        {
+          "article": "6",
+          "clause": "4",
+          "point": null
+        },
+        {
+          "article": "6",
+          "clause": "5",
+          "point": "b"
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "2. Kiểm tra kiến thức pháp luật theo mô phỏng quy định tại điểm b khoản 1 Điều 6, được sửa đổi, bổ sung tại Điều 6 Thông tư số 13/2025/TT-BCA ngày 28 tháng 02 năm 2025 của Bộ trưởng Bộ Công an sửa đổi, bổ sung một số điều của các thông tư quy định về nghiệp vụ công tác bảo đảm trật tự, an toàn giao thông đường bộ, đường sắt và đường thủy nội địa (sau đây viết gọn là Thông tư số 13/2025/TT-BCA) và điểm b khoản 2, khoản 4, điểm b khoản 5 Điều 6 Thông tư số 65/2024/TT-BCA hết hiệu lực kể từ ngày Thông tư này có hiệu lực thi hành.",
+      "source_quote_sha256": "1d55943eeff659bbd3108ae5fb18855b31f723ec177b778e0fa7b31bd9dd3bcb",
+      "source_page": 5,
+      "source_pdf_sha256": "d22c0dcb1c215caa02ed9694fcd0e3876a22e1c6d3d8474dda68a4a4a56b20a8",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [
+        "Distinguish TT65 prior edition as modified byTT13 versus newTT105replacement edition. SourceArt6(4)/(5) are transitionclause locators, not TT65targetArticle6(4)/(5)."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt105-art6-3-old-theory-transition",
+      "original_target_label": "['TT13 Article6 replacement TT65 Article6(1)(a)', 'TT65 Article6(2)(a)', 'TT65 Article6(3)', 'TT65 Article6(5)(a)']",
+      "target_canonical_id": "TT-65-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "6",
+          "clause": "1",
+          "point": "a"
+        },
+        {
+          "article": "6",
+          "clause": "2",
+          "point": "a"
+        },
+        {
+          "article": "6",
+          "clause": "3",
+          "point": null
+        },
+        {
+          "article": "6",
+          "clause": "5",
+          "point": "a"
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "3. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu quy định tại các điểm, khoản sau đây của Điều 6 Thông tư số 65/2024/TT-BCA, Điều 6 Thông tư số 13/2025/TT-BCA và quy định tại khoản 5 Điều này được tiếp tục thực hiện đến hết ngày 30 tháng 6 năm 2027; cụ thể: a) Điểm a khoản 1 Điều 6, được sửa đổi, bổ sung tại Điều 6 Thông tư số 13/2025/TT-BCA; b) Điểm a khoản 2; khoản 3; điểm a khoản 5 Điều 6 Thông tư số 65/2024/TT-BCA.",
+      "source_quote_sha256": "562336a4be543f86da509f148aff1d04ab63629589f7bf8ebcddbc1f93c3bcd8",
+      "source_page": 5,
+      "source_pdf_sha256": "d22c0dcb1c215caa02ed9694fcd0e3876a22e1c6d3d8474dda68a4a4a56b20a8",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [
+        "Distinguish TT65 prior edition as modified byTT13 versus newTT105replacement edition. SourceArt6(4)/(5) are transitionclause locators, not TT65targetArticle6(4)/(5)."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt105-art6-4-pending-registrations",
+      "original_target_label": "Article 6(4)",
+      "target_canonical_id": "TT-65-2024-BCA",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "4. Trường hợp đã đăng ký kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ theo quy định tại Thông tư số 65/2024/TT-BCA mà sau ngày Thông tư này có hiệu lực mới tổ chức kiểm tra thì thực hiện theo quy định tại Thông tư này.",
+      "source_quote_sha256": "0817abebadfcea60f238d577117be5236063ee279a81fb3737e52474cfcf806e",
+      "source_page": 5,
+      "source_pdf_sha256": "d22c0dcb1c215caa02ed9694fcd0e3876a22e1c6d3d8474dda68a4a4a56b20a8",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [
+        "Distinguish TT65 prior edition as modified byTT13 versus newTT105replacement edition. SourceArt6(4)/(5) are transitionclause locators, not TT65targetArticle6(4)/(5).",
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt105-art6-5-restoration-theory-only",
+      "original_target_label": "Article 6(5)",
+      "target_canonical_id": "TT-65-2024-BCA",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "5. Kể từ ngày Thông tư này có hiệu lực thi hành, người có giấy phép lái xe ô tô bị trừ hết điểm được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu quy định tại các điểm c, d, đ và điểm e khoản 3 Điều 6 Thông tư số 65/2024/TT-BCA.",
+      "source_quote_sha256": "cdae37f963b526c3042c54eb968800a45c495d78e72ec98645a6ae871aa09cf9",
+      "source_page": 5,
+      "source_pdf_sha256": "d22c0dcb1c215caa02ed9694fcd0e3876a22e1c6d3d8474dda68a4a4a56b20a8",
+      "conditions_preserved": "Only a person with an automobile driving licence whose points are exhausted; do not extend to all licence categories.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [
+        "Distinguish TT65 prior edition as modified byTT13 versus newTT105replacement edition. SourceArt6(4)/(5) are transitionclause locators, not TT65targetArticle6(4)/(5).",
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt105-new-art6-1-3-deferred-start",
+      "original_target_label": "Article 6(1), Article 6(2), Article 6(3), TT105 replacement edition only",
+      "target_canonical_id": "TT-65-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "6",
+          "clause": "1",
+          "point": null
+        },
+        {
+          "article": "6",
+          "clause": "2",
+          "point": null
+        },
+        {
+          "article": "6",
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "6. Nội dung, phương pháp, thời gian, đề kiểm tra, kết quả kiểm tra kiến thức pháp luật quy định tại các khoản 1, 2 và khoản 3 Điều 6, được sửa đổi, bổ sung tại Điều 1 Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 7 năm 2027.",
+      "source_quote_sha256": "5c89a75b2a7dd38340da9397f6925b61c355273c70e6e63f52f7634c76fbce6d",
+      "source_page": 5,
+      "source_pdf_sha256": "d22c0dcb1c215caa02ed9694fcd0e3876a22e1c6d3d8474dda68a4a4a56b20a8",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2027-07-01",
+      "notes": [
+        "Distinguish TT65 prior edition as modified byTT13 versus newTT105replacement edition. SourceArt6(4)/(5) are transitionclause locators, not TT65targetArticle6(4)/(5)."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-238-2026-operative-1",
+      "original_target_label": "Document commencement; delayed provision exceptions remain separately scoped",
+      "target_canonical_id": "ND-238-2026",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Nghị định này có hiệu lực thi hành từ ngày 15 tháng 8 năm 2026.",
+      "source_quote_sha256": "f8f1d97574e448c33bdf90dc0387639162f38d47eca61440f027b2d762dea6fd",
+      "source_page": 13,
+      "source_pdf_sha256": "f132e2e941d4b0d704b9790b65dc451c8642062624030cfc24f7c8186f5d7d21",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-08-15",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-238-2026-operative-2",
+      "original_target_label": "ND168 Article20(5)(l), Article21(3)(b), Article32(9a)(b)",
+      "target_canonical_id": "ND-168-2024",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "20",
+          "clause": "5",
+          "point": "l"
+        },
+        {
+          "article": "21",
+          "clause": "3",
+          "point": "b"
+        },
+        {
+          "article": "32",
+          "clause": "9a",
+          "point": "b"
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "Quy định xử phạt vi phạm hành chính liên quan đến thiết bị ghi nhận hình ảnh người lái xe đối với xe ô tô kinh doanh vận tải hành khách dưới 08 chỗ (không kể chỗ của người lái xe), xe ô tô kinh doanh vận tải hàng hóa (trừ xe ô tô đầu kéo), xe vận tải nội bộ tại điểm l khoản 5 Điều 20, điểm b khoản 3 Điều 21, điểm b khoản 9a Điều 32 của Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2028.",
+      "source_quote_sha256": "378d3ab01978fea56fbe9efbb35ef2406752ee277add662a3797bc0d50cb635d",
+      "source_page": 12,
+      "source_pdf_sha256": "f132e2e941d4b0d704b9790b65dc451c8642062624030cfc24f7c8186f5d7d21",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2028-01-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-238-2026-operative-3",
+      "original_target_label": "ND168 Article20(5)(n), Article26(7)(k),(l)",
+      "target_canonical_id": "ND-168-2024",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "20",
+          "clause": "5",
+          "point": "n"
+        },
+        {
+          "article": "26",
+          "clause": "7",
+          "point": "k"
+        },
+        {
+          "article": "26",
+          "clause": "7",
+          "point": "l"
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "Quy định xử phạt vi phạm hành chính liên quan đến thiết bị ghi nhận hình ảnh khoang chở khách tại điểm n khoản 5 Điều 20; điểm k, điểm l khoản 7 Điều 26 của Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2029 và theo quy định của pháp luật về thiết bị ghi nhận hình ảnh khoang chở khách trên phương tiện giao thông đường bộ.",
+      "source_quote_sha256": "239bf4a84727d8a39418c30b96b48bcb88f1bdd75f81c797b7600f62a8f7fecd",
+      "source_page": 12,
+      "source_pdf_sha256": "f132e2e941d4b0d704b9790b65dc451c8642062624030cfc24f7c8186f5d7d21",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2029-01-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-238-2026-operative-4",
+      "original_target_label": "Conditional prior cases; see full quote",
+      "target_canonical_id": "ND-168-2024",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Trường hợp hành vi vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ xảy ra và kết thúc trước ngày Nghị định này có hiệu lực thi hành sau đó mới bị phát hiện hoặc đang xem xét giải quyết thì áp dụng nghị định đang có hiệu lực tại thời điểm thực hiện hành vi vi phạm để xử phạt.",
+      "source_quote_sha256": "e19819bc5591e17b1fe872d3cb1faf37b70efff9afd358bf0158ff946ecdd9c6",
+      "source_page": 14,
+      "source_pdf_sha256": "f132e2e941d4b0d704b9790b65dc451c8642062624030cfc24f7c8186f5d7d21",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-08-15",
+      "notes": [
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-238-2026-operative-5",
+      "original_target_label": "ND168 Article32(17)(d),(đ),(e),(g)",
+      "target_canonical_id": "ND-168-2024",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "32",
+          "clause": "17",
+          "point": "d"
+        },
+        {
+          "article": "32",
+          "clause": "17",
+          "point": "đ"
+        },
+        {
+          "article": "32",
+          "clause": "17",
+          "point": "e"
+        },
+        {
+          "article": "32",
+          "clause": "17",
+          "point": "g"
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "Bãi bỏ điểm d, điểm đ, điểm e, điểm g khoản 17 Điều 32.",
+      "source_quote_sha256": "346bffd5161c8f885cee3ec274ce5eba4fe2b09abc6bc565cb1188859f26d7e6",
+      "source_page": 13,
+      "source_pdf_sha256": "f132e2e941d4b0d704b9790b65dc451c8642062624030cfc24f7c8186f5d7d21",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-08-15",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-241-2026-operative-1",
+      "original_target_label": "Document commencement; delayed provision exceptions remain separately scoped",
+      "target_canonical_id": "ND-241-2026",
+      "normalized_scope": "whole_document",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Nghị định này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026.",
+      "source_quote_sha256": "b59cc7eca92437617a7b57996485531cc44c313263ce8084ef67efa27ff15a16",
+      "source_page": 29,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-241-2026-operative-2",
+      "original_target_label": "Article23 clauses2,3,4,5,6,7",
+      "target_canonical_id": "140/2025/NĐ-CP",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "23",
+          "clause": "2",
+          "point": null
+        },
+        {
+          "article": "23",
+          "clause": "3",
+          "point": null
+        },
+        {
+          "article": "23",
+          "clause": "4",
+          "point": null
+        },
+        {
+          "article": "23",
+          "clause": "5",
+          "point": null
+        },
+        {
+          "article": "23",
+          "clause": "6",
+          "point": null
+        },
+        {
+          "article": "23",
+          "clause": "7",
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "Bãi bỏ các khoản 2, khoản 3, khoản 4, khoản 5, khoản 6, khoản 7 Điều 23 của Nghị định số 140/2025/NĐ-CP.",
+      "source_quote_sha256": "65abbe6d942b4e2bd2d7f5d498c6e765fabb11575e6dada0b94968dec8330d55",
+      "source_page": 29,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-241-2026-operative-3",
+      "original_target_label": "ND165 Article17(1)(d)",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "17",
+          "clause": "1",
+          "point": "d"
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "Bãi bỏ điểm d khoản 1 Điều 17 Nghị định số 165/2024/NĐ-CP",
+      "source_quote_sha256": "a127468d7e05718a21c0c75d2dedafef3caedb64cb491291cb680367a5ccff4e",
+      "source_page": 29,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-241-2026-operative-4",
+      "original_target_label": "Conditional prior cases; see full quote",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Các cơ quan có thẩm quyền đã tiếp nhận hồ sơ đề nghị giải quyết thủ tục hành chính trước ngày Nghị định này có hiệu lực thi hành thì tiếp tục thực hiện theo quy định của Nghị định số 165/2024/NĐ-CP, Nghị định số 140/2025/NĐ-CP, Nghị định số 144/2025/NĐ-CP. Đối với trường hợp tiếp nhận hồ sơ đề nghị giải quyết thủ tục hành chính kể từ ngày Nghị định này có hiệu lực thi hành thì thực hiện theo quy định của Nghị định này.",
+      "source_quote_sha256": "471693b835b310ebab16f13005dca53df7afb895f3da212dae794173f047e5ca",
+      "source_page": 30,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-241-2026-operative-5",
+      "original_target_label": "Conditional prior cases; see full quote",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Đối với quốc lộ, đường cao tốc thuộc quy hoạch mạng lưới đường bộ đã được cấp có thẩm quyền giao Ủy ban nhân dân cấp tỉnh đầu tư, xây dựng, quản lý, vận hành, khai thác, bảo trì trước ngày Nghị định này có hiệu lực thi hành, Ủy ban nhân dân cấp tỉnh tiếp tục thực hiện theo văn bản giao.",
+      "source_quote_sha256": "cbdae0e0f91acad01efac99b1d0d866b1340812eaeb0afa13c4b3ce9d7214041",
+      "source_page": 30,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd-241-2026-operative-6",
+      "original_target_label": "Conditional prior cases; see full quote",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [],
+      "special_targets": [],
+      "source_quote": "Đối với các dự án đầu tư xây dựng kết cấu hạ tầng đường bộ, sửa chữa kết cấu hạ tầng đường bộ đã được cấp có thẩm quyền giao chuẩn bị dự án, quyết định chủ trương đầu tư, phê duyệt dự án trước ngày Nghị định này có hiệu lực thi hành, thì tiếp tục thực hiện dự án theo quyết định, văn bản giao.",
+      "source_quote_sha256": "ba22e7f011f5ce9464571ddde0bdfb04d3b13bfe603970eda25a68a197fd8f42",
+      "source_page": 30,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-2026-art28-4-transition",
+      "original_target_label": "Article46, Article47; existing expansion/upgrade projects agreed with existing investor",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "conditional_subject_group",
+      "normative_refs": [
+        {
+          "article": "46",
+          "clause": null,
+          "point": null
+        },
+        {
+          "article": "47",
+          "clause": null,
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "4. Đối với dự án mở rộng, nâng cấp đường cao tốc đã thỏa thuận giữa cơ quan ký kết hợp đồng với nhà đầu tư hiện hữu quy định tại Điều 46 và Điều 47 Nghị định số 165/2024/NĐ-CP, được thực hiện như sau: a) Trường hợp đã phê duyệt, phê duyệt điều chỉnh dự án trước ngày Nghị định này có hiệu lực thi hành thì thực hiện theo quyết định đã phê duyệt, việc triển khai các bước tiếp thực hiện theo quy định tại Nghị định này; b) Trước ngày Nghị định này có hiệu lực thi hành nhưng chưa phê duyệt dự án, chưa phê duyệt điều chỉnh dự án, trình tự, thủ tục và nội dung phê duyệt, phê duyệt điều chỉnh dự án và việc triển khai các bước tiếp thực hiện theo quy định tại Nghị định này.",
+      "source_quote_sha256": "ee4b23198c764449d4e4ec875420a386d8ef076df84d9f1d00c9f86e12c4c4fe",
+      "source_page": 30,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2026-07-01",
+      "notes": [
+        "Full sourcequote is structuredpredicate evidence; numericreferencesto source transitionclauses are not automatically targetmutations."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-1",
+      "original_target_label": "Article 3(8)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "3",
+          "clause": "8",
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "1. Sửa đổi, bổ sung khoản 8 Điều 3 như sau: “8. Tổ chức, cá nhân trúng đấu giá biển số xe ô tô, xe mô tô, xe gắn máy được lựa chọn đăng ký, cấp biển số xe trúng đấu giá tại Phòng Cảnh sát giao thông nơi tổ chức, cá nhân có trụ sở, cư trú hoặc tại Phòng Cảnh sát giao thông quản lý biển số xe trúng đấu giá đó.”.",
+      "source_quote_sha256": "20d89dea21e1ee81e36f4daedd41b20c3fee15da6568dedc2154aa9058ea0ea3",
+      "source_page": 26,
+      "source_pdf_sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+      "conditions_preserved": "Effective date is Article 14(1), physical page 29. Later amendments require separate chain closure.",
+      "effective_from_preserved": "2025-03-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-2",
+      "original_target_label": "Article 3(9)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "3",
+          "clause": "9",
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "2. Sửa đổi, bổ sung khoản 9 Điều 3 như sau: “9. Tổ chức, cá nhân có trụ sở, cư trú tại huyện nơi không có đơn vị hành chính cấp xã được lựa chọn đăng ký xe tại Phòng Cảnh sát giao thông hoặc Đồn Công an được giao nhiệm vụ đăng ký xe.”.",
+      "source_quote_sha256": "0aa99f83f73c9337b5edf285f363de04705cde8aebea58430c155f6dd10181fd",
+      "source_page": 26,
+      "source_pdf_sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+      "conditions_preserved": "Effective date is Article 14(1), physical page 29. Later amendments require separate chain closure.",
+      "effective_from_preserved": "2025-03-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-3",
+      "original_target_label": "Article 4(2)(b)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "4",
+          "clause": "2",
+          "point": "b"
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "3. Sửa đổi, bổ sung điểm b khoản 2 Điều 4 như sau: “b) Xe ô tô, xe mô tô, xe gắn máy đăng ký gắn biển số xe trúng đấu giá;”.",
+      "source_quote_sha256": "3ae47be440617a6e2e9e81fe41bdad15fc53614ad031dd10ae90501929704836",
+      "source_page": 26,
+      "source_pdf_sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+      "conditions_preserved": "Effective date is Article 14(1), physical page 29. Later amendments require separate chain closure.",
+      "effective_from_preserved": "2025-03-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-4",
+      "original_target_label": "Article 4(4)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "4",
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "4. Sửa đổi, bổ sung khoản 4 Điều 4 như sau: “4. Công an xã, phường, thị trấn, Đồn Công an ở huyện nơi không có đơn vị hành chính cấp xã (sau đây gọi chung là Công an cấp xã) thực hiện đăng ký xe như sau: a) Công an cấp xã đã được phân cấp đăng ký xe mô tô trước ngày Thông tư này có hiệu lực thực hiện đăng ký các loại xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú tại địa phương (trừ các loại xe quy định tại khoản 1, khoản 2 Điều này); b) Công an cấp xã nơi trước đây Công an cấp huyện đặt trụ sở hoặc tổ chức đăng ký xe thực hiện đăng ký các loại xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú tại địa phương đó và tại các xã, phường, thị trấn thuộc quận, huyện, thị xã, thành phố đó chưa được phân cấp đăng ký xe (trừ các loại xe quy định tại khoản 1, khoản 2 Điều này).”.",
+      "source_quote_sha256": "7b6961eed112b260ccf5709c911bacbe9d7d853de34951997082c05f87b5c9f5",
+      "source_page": 26,
+      "source_pdf_sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+      "conditions_preserved": "Effective date is Article 14(1), physical page 29. Later amendments require separate chain closure.",
+      "effective_from_preserved": "2025-03-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-5",
+      "original_target_label": "Article 4(5)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "4",
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "5. Sửa đổi, bổ sung khoản 5 Điều 4 như sau: “5. Đối với cấp xã có địa bàn đặc thù, căn cứ tình hình thực tế số lượng xe đăng ký, tính chất địa bàn, khoảng cách địa lý, Giám đốc Công an tỉnh, thành phố trực thuộc Trung ương (sau đây viết gọn là Công an cấp tỉnh) thống nhất với Cục trưởng Cục Cảnh sát giao thông quyết định tổ chức đăng ký xe như sau: a) Đối với cấp xã có số lượng xe vượt quá khả năng đăng ký thì ngoài Công an cấp xã đó trực tiếp đăng ký xe, giao Công an cấp xã liền kề đã được phân cấp đăng ký xe hỗ trợ tổ chức đăng ký xe theo cụm cho tổ chức, cá nhân trong nước có trụ sở, nơi cư trú tại địa bàn; b) Đối với huyện nơi không có đơn vị hành chính cấp xã, giao Đồn Công an hoặc Phòng Cảnh sát giao thông thực hiện đăng ký xe; c) Đối với Công an cấp xã quy định tại điểm b khoản 4 Điều này mà chưa đáp ứng được điều kiện tổ chức đăng ký xe thì giao Công an cấp xã khác thuộc địa bàn huyện thực hiện đăng ký xe; d) Tiếp tục thực hiện phân cấp đăng ký xe cho Công an cấp xã chưa được phân cấp, thời gian hoàn thành trước ngày 30 tháng 6 năm 2026.”.",
+      "source_quote_sha256": "8f674bdf857e3768c9451acfb747b5fe5d6596e52fe46d2f499256eed28050e3",
+      "source_page": 27,
+      "source_pdf_sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+      "conditions_preserved": "Effective date is Article 14(1), physical page 29. Later amendments require separate chain closure.",
+      "effective_from_preserved": "2025-03-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-6",
+      "original_target_label": "Article 11(3)(b)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "11",
+          "clause": "3",
+          "point": "b"
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "6. Sửa đổi, bổ sung điểm b khoản 3 Điều 11 như sau: “b) Hóa đơn bán tài sản công hoặc hóa đơn bán tài sản nhà nước hoặc hóa đơn bán tài sản tịch thu hoặc biên bản bàn giao, tiếp nhận tài sản (trong trường hợp xử lý theo hình thức điều chuyển) theo quy định của pháp luật.”.",
+      "source_quote_sha256": "31030fe95f84b61f0ff8220ef9079ce9c40b8330bf444b5012148ceaca35210c",
+      "source_page": 27,
+      "source_pdf_sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+      "conditions_preserved": "Effective date is Article 14(1), physical page 29. Later amendments require separate chain closure.",
+      "effective_from_preserved": "2025-03-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-7",
+      "original_target_label": "Article 14(1)(c)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "14",
+          "clause": "1",
+          "point": "c"
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "7. Sửa đổi, bổ sung điểm c khoản 1 Điều 14 như sau: “c) Cán bộ đăng ký xe thực hiện tiếp nhận hồ sơ đăng ký xe lần đầu trực tuyến toàn trình từ cổng dịch vụ công, Ứng dụng định danh quốc gia chuyển về hệ thống đăng ký, quản lý xe để kiểm tra, hiệu chỉnh dữ liệu đăng ký xe (không phải thực hiện việc kiểm tra thực tế xe, chà số máy, số khung của xe, chụp ảnh xe theo quy định); in giấy khai đăng ký xe, chứng nhận đăng ký xe; trình lãnh đạo cấp có thẩm quyền duyệt, ký hồ sơ xe, chứng nhận đăng ký xe và các giấy tờ liên quan; đóng dấu hồ sơ xe. Trả chứng nhận đăng ký xe, biển số xe (dán tem nhận diện vào biển số xe trúng đấu giá hoặc tem biển số xe sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường theo quy định) cho chủ xe qua dịch vụ bưu chính hoặc trực tiếp tại cơ quan đăng ký xe;”.",
+      "source_quote_sha256": "ed8d6ffafe138248faf2d09067894fb30e6d09d058c3265f1ddc3a11b53352f7",
+      "source_page": 27,
+      "source_pdf_sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+      "conditions_preserved": "Effective date is Article 14(1), physical page 29. Later amendments require separate chain closure.",
+      "effective_from_preserved": "2025-03-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-8",
+      "original_target_label": "Article 27(2)(b)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "27",
+          "clause": "2",
+          "point": "b"
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "8. Sửa đổi, bổ sung điểm b khoản 2 Điều 27 như sau: “b) Căn cứ danh sách xe ô tô hết niên hạn sử dụng, xe thải bỏ, xe không được phép lưu hành theo quy định của pháp luật do cơ quan đăng ký xe cung cấp, Công an cấp xã thông báo chủ xe hoặc người đang sử dụng xe có trụ sở, nơi cư trú trên địa bàn, tiến hành thu hồi chứng nhận đăng ký xe, biển số xe và cấp chứng nhận thu hồi (bản giấy hoặc bản điện tử). Trường hợp Công an cấp xã chưa được phân cấp đăng ký xe thì tiến hành thu hồi và bàn giao chứng nhận đăng ký xe, biển số xe cho đơn vị Công an đã được phân cấp đăng ký xe theo cụm quản lý để thực hiện thu hồi trên hệ thống đăng ký, quản lý xe theo quy định;”.",
+      "source_quote_sha256": "cce967722eb8f8813b54b0668e1acb04c0568cd266ee137bf9d8f8b7708d3edb",
+      "source_page": 28,
+      "source_pdf_sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+      "conditions_preserved": "Effective date is Article 14(1), physical page 29. Later amendments require separate chain closure.",
+      "effective_from_preserved": "2025-03-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-9",
+      "original_target_label": "Article 34(3)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "34",
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "9. Sửa đổi, bổ sung khoản 3 Điều 34 như sau: “3. Biểu mẫu quy định tại các điểm a, b, c, đ, e, q và r khoản 2 Điều này được in bảo an tại Cục Công nghiệp an ninh. Cục Cảnh sát giao thông có trách nhiệm đặt in theo đề nghị của Công an các đơn vị, địa phương. Căn cứ nhu cầu thực tế của Công an cấp xã và của đơn vị, Phòng Cảnh sát giao thông có văn bản gửi Cục Cảnh sát giao thông, đồng gửi đơn vị sản xuất biểu mẫu để đặt in biểu mẫu và thanh quyết toán theo quy định.”.",
+      "source_quote_sha256": "f3aab4fd67ec4b7f400d2568b06fb9fcecc12c6b7b132d0573838c929ac9fd84",
+      "source_page": 28,
+      "source_pdf_sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+      "conditions_preserved": "Effective date is Article 14(1), physical page 29. Later amendments require separate chain closure.",
+      "effective_from_preserved": "2025-03-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-11",
+      "original_target_label": "Article 4(3)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "normative_refs",
+      "normative_refs": [
+        {
+          "article": "4",
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "special_targets": [],
+      "source_quote": "11. Bãi bỏ khoản 3 Điều 4.",
+      "source_quote_sha256": "3c3340e694caa2111f27658969e71ce36d26497984d70101b7793684facd9ff8",
+      "source_page": 28,
+      "source_pdf_sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+      "conditions_preserved": "Effective date is Article 14(1), physical page 29. Later amendments require separate chain closure.",
+      "effective_from_preserved": "2025-03-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "tt13-art12-clause-12",
+      "original_target_label": "nine registration forms listed in Article 12(12)",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "form_templates",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "kind": "form_template",
+          "form": "ĐKX01/79",
+          "payload_reviewed": false
+        },
+        {
+          "kind": "form_template",
+          "form": "ĐKX02/79",
+          "payload_reviewed": false
+        },
+        {
+          "kind": "form_template",
+          "form": "ĐKX03/79",
+          "payload_reviewed": false
+        },
+        {
+          "kind": "form_template",
+          "form": "ĐKX05/79",
+          "payload_reviewed": false
+        },
+        {
+          "kind": "form_template",
+          "form": "ĐKX06/79",
+          "payload_reviewed": false
+        },
+        {
+          "kind": "form_template",
+          "form": "ĐKX07/79",
+          "payload_reviewed": false
+        },
+        {
+          "kind": "form_template",
+          "form": "ĐKX08/79",
+          "payload_reviewed": false
+        },
+        {
+          "kind": "form_template",
+          "form": "ĐKX09/79",
+          "payload_reviewed": false
+        },
+        {
+          "kind": "form_template",
+          "form": "ĐKX10/79",
+          "payload_reviewed": false
+        }
+      ],
+      "source_quote": "12. Thay thế các mẫu số ĐKX01, ĐKX02, ĐKX03, ĐKX05, ĐKX06, ĐKX07, ĐKX08, ĐKX09 và ĐKX10 ban hành kèm theo Thông tư số 79/2024/TT-BCA bằng các mẫu số ĐKX01/79, ĐKX02/79, ĐKX03/79, ĐKX05/79, ĐKX06/79, ĐKX07/79, ĐKX08/79, ĐKX09/79 và ĐKX10/79 ban hành kèm theo Thông tư này.",
+      "source_quote_sha256": "92e18cfeca9031dc92bdb3efc6c8aa43b5f1281cf2517d232772874934f59b5a",
+      "source_page": 28,
+      "source_pdf_sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+      "conditions_preserved": "Effective date is Article 14(1), physical page 29. Later amendments require separate chain closure.",
+      "effective_from_preserved": "2025-03-01",
+      "notes": [
+        "Formnames taken from full sourcequote; payload not reviewed."
+      ],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "registration-full-article1-3--tt51-2",
+      "original_target_label": "{\"appendix\": \"04\", \"section\": \"2.1.2\", \"kind\": \"appendix_provision\", \"payload_reviewed\": false}",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "appendix_provision",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "appendix": "04",
+          "section": "2.1.2",
+          "kind": "appendix_provision",
+          "payload_reviewed": false
+        }
+      ],
+      "source_quote": "3. Thay thế cụm từ “Ủy ban nhân dân các cấp và các cơ quan chuyên môn thuộc Ủy ban nhân dân cấp tỉnh, cấp huyện” bằng cụm từ “Ủy ban nhân dân và các cơ quan chuyên môn thuộc Ủy ban nhân dân các cấp” tại điểm a khoản 5 Điều 37, điểm 2.1.2 Phụ lục số 04 ban hành kèm theo Thông tư số 79/2024/TT-BCA ngày 15 tháng 11 năm 2024 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng đã được sửa đổi, bổ sung tại Thông tư số 13/2025/TT-BCA ngày 28 tháng 02 năm 2025 của Bộ trưởng Bộ Công an.",
+      "source_quote_sha256": "630a8e98da0eea5944bd858102ebf01a975049ec1ad175094d834e15346bb646",
+      "source_page": 2,
+      "source_pdf_sha256": "aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "registration-full-article1-4--tt51-1",
+      "original_target_label": "{\"appendix\": \"02\", \"kind\": \"appendix_replacement\", \"payload_reviewed\": false}",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "appendix_replacement",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "appendix": "02",
+          "kind": "appendix_replacement",
+          "payload_reviewed": false
+        }
+      ],
+      "source_quote": "4. Thay thế Phụ lục số 02 ban hành kèm theo Thông tư số 79/2024/TT-BCA ngày 15 tháng 11 năm 2024 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng đã được sửa đổi, bổ sung tại Thông tư số 13/2025/TT-BCA ngày 28 tháng 02 năm 2025 của Bộ trưởng Bộ Công an bằng Phụ lục số 02 ban hành kèm theo Thông tư này.",
+      "source_quote_sha256": "109d1d6ed360e4b910d53aa1e511a55bee77fe6cf74498c982c2672c262f4762",
+      "source_page": 2,
+      "source_pdf_sha256": "aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "registration-full-article1-6--tt51-1",
+      "original_target_label": "{\"form\": \"ĐKX07/79\", \"kind\": \"form_template\", \"payload_reviewed\": false}",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "form": "ĐKX07/79",
+          "kind": "form_template",
+          "payload_reviewed": false
+        }
+      ],
+      "source_quote": "6. Bỏ cụm từ “trực thuộc TW”, “trực thuộc Trung ương” tại các mẫu ĐKX07/79, ĐKX08/79, ĐKX09/79 ban hành kèm theo Thông tư số 79/2024/TT-BCA ngày 15 tháng 11 năm 2024 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng đã được sửa đổi, bổ sung tại Thông tư số 13/2025/TT-BCA ngày 28 tháng 02 năm 2025 của Bộ trưởng Bộ Công an.",
+      "source_quote_sha256": "43bb8da453177a59e0ee81f936fd3cd2736d9174452298258079cf1fdecc349c",
+      "source_page": 2,
+      "source_pdf_sha256": "aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "registration-full-article1-6--tt51-2",
+      "original_target_label": "{\"form\": \"ĐKX08/79\", \"kind\": \"form_template\", \"payload_reviewed\": false}",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "form": "ĐKX08/79",
+          "kind": "form_template",
+          "payload_reviewed": false
+        }
+      ],
+      "source_quote": "6. Bỏ cụm từ “trực thuộc TW”, “trực thuộc Trung ương” tại các mẫu ĐKX07/79, ĐKX08/79, ĐKX09/79 ban hành kèm theo Thông tư số 79/2024/TT-BCA ngày 15 tháng 11 năm 2024 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng đã được sửa đổi, bổ sung tại Thông tư số 13/2025/TT-BCA ngày 28 tháng 02 năm 2025 của Bộ trưởng Bộ Công an.",
+      "source_quote_sha256": "43bb8da453177a59e0ee81f936fd3cd2736d9174452298258079cf1fdecc349c",
+      "source_page": 2,
+      "source_pdf_sha256": "aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "registration-full-article1-6--tt51-3",
+      "original_target_label": "{\"form\": \"ĐKX09/79\", \"kind\": \"form_template\", \"payload_reviewed\": false}",
+      "target_canonical_id": "TT-79-2024-BCA",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "form": "ĐKX09/79",
+          "kind": "form_template",
+          "payload_reviewed": false
+        }
+      ],
+      "source_quote": "6. Bỏ cụm từ “trực thuộc TW”, “trực thuộc Trung ương” tại các mẫu ĐKX07/79, ĐKX08/79, ĐKX09/79 ban hành kèm theo Thông tư số 79/2024/TT-BCA ngày 15 tháng 11 năm 2024 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng đã được sửa đổi, bổ sung tại Thông tư số 13/2025/TT-BCA ngày 28 tháng 02 năm 2025 của Bộ trưởng Bộ Công an.",
+      "source_quote_sha256": "43bb8da453177a59e0ee81f936fd3cd2736d9174452298258079cf1fdecc349c",
+      "source_page": 2,
+      "source_pdf_sha256": "aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3",
+      "conditions_preserved": null,
+      "effective_from_preserved": "2025-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T24",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"I\", \"form\": \"01\", \"replacement_appendix\": \"I\", \"replacement_form\": \"01\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "I",
+          "form": "01",
+          "replacement_appendix": "I",
+          "replacement_form": "01",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "a) Thay thế Mẫu số 01, Mẫu số 02 Phụ lục I kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01, Mẫu số 02 Phụ lục I kèm theo Nghị định này; bổ sung Mẫu số 03, Mẫu số 04 vào Phụ lục I kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 03, Mẫu số 04 Phụ lục I kèm theo Nghị định này;",
+      "source_quote_sha256": "a3bdbcbe73048ec2ea0a29342a057ea21d5fbac1bb08d5ed813e7dd84a1ac49d",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T25",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"I\", \"form\": \"02\", \"replacement_appendix\": \"I\", \"replacement_form\": \"02\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "I",
+          "form": "02",
+          "replacement_appendix": "I",
+          "replacement_form": "02",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "a) Thay thế Mẫu số 01, Mẫu số 02 Phụ lục I kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01, Mẫu số 02 Phụ lục I kèm theo Nghị định này; bổ sung Mẫu số 03, Mẫu số 04 vào Phụ lục I kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 03, Mẫu số 04 Phụ lục I kèm theo Nghị định này;",
+      "source_quote_sha256": "a3bdbcbe73048ec2ea0a29342a057ea21d5fbac1bb08d5ed813e7dd84a1ac49d",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T26",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"III\", \"form\": \"01\", \"replacement_appendix\": \"III\", \"replacement_form\": \"01\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "III",
+          "form": "01",
+          "replacement_appendix": "III",
+          "replacement_form": "01",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "c) Thay thế Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05 Phụ lục III kèm theo Nghị định số 165/2024/NĐ-CP bằng các Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05 Phụ lục III ban theo Nghị định này;",
+      "source_quote_sha256": "d13baa090e6df7b36a4be893a45ec504672df7d6df6129dbe8fb8b102cfc7d41",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T27",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"III\", \"form\": \"02\", \"replacement_appendix\": \"III\", \"replacement_form\": \"02\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "III",
+          "form": "02",
+          "replacement_appendix": "III",
+          "replacement_form": "02",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "c) Thay thế Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05 Phụ lục III kèm theo Nghị định số 165/2024/NĐ-CP bằng các Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05 Phụ lục III ban theo Nghị định này;",
+      "source_quote_sha256": "d13baa090e6df7b36a4be893a45ec504672df7d6df6129dbe8fb8b102cfc7d41",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T28",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"III\", \"form\": \"03\", \"replacement_appendix\": \"III\", \"replacement_form\": \"03\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "III",
+          "form": "03",
+          "replacement_appendix": "III",
+          "replacement_form": "03",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "c) Thay thế Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05 Phụ lục III kèm theo Nghị định số 165/2024/NĐ-CP bằng các Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05 Phụ lục III ban theo Nghị định này;",
+      "source_quote_sha256": "d13baa090e6df7b36a4be893a45ec504672df7d6df6129dbe8fb8b102cfc7d41",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T29",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"III\", \"form\": \"04\", \"replacement_appendix\": \"III\", \"replacement_form\": \"04\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "III",
+          "form": "04",
+          "replacement_appendix": "III",
+          "replacement_form": "04",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "c) Thay thế Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05 Phụ lục III kèm theo Nghị định số 165/2024/NĐ-CP bằng các Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05 Phụ lục III ban theo Nghị định này;",
+      "source_quote_sha256": "d13baa090e6df7b36a4be893a45ec504672df7d6df6129dbe8fb8b102cfc7d41",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T30",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"III\", \"form\": \"05\", \"replacement_appendix\": \"III\", \"replacement_form\": \"05\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "III",
+          "form": "05",
+          "replacement_appendix": "III",
+          "replacement_form": "05",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "c) Thay thế Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05 Phụ lục III kèm theo Nghị định số 165/2024/NĐ-CP bằng các Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05 Phụ lục III ban theo Nghị định này;",
+      "source_quote_sha256": "d13baa090e6df7b36a4be893a45ec504672df7d6df6129dbe8fb8b102cfc7d41",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T31",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"IV\", \"form\": \"01\", \"replacement_appendix\": \"IV\", \"replacement_form\": \"01\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "IV",
+          "form": "01",
+          "replacement_appendix": "IV",
+          "replacement_form": "01",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "d) Thay thế các Mẫu số 01 và Mẫu số 02 Phụ lục IV kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01 và Mẫu số 02 Phụ lục IV kèm theo Nghị định này;",
+      "source_quote_sha256": "f2815496d8b6d11b5415307c779b39ec1585f076931b12feeb008294a9731cb1",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T32",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"IV\", \"form\": \"02\", \"replacement_appendix\": \"IV\", \"replacement_form\": \"02\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "IV",
+          "form": "02",
+          "replacement_appendix": "IV",
+          "replacement_form": "02",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "d) Thay thế các Mẫu số 01 và Mẫu số 02 Phụ lục IV kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01 và Mẫu số 02 Phụ lục IV kèm theo Nghị định này;",
+      "source_quote_sha256": "f2815496d8b6d11b5415307c779b39ec1585f076931b12feeb008294a9731cb1",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T33",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"V\", \"form\": \"01\", \"replacement_appendix\": \"V\", \"replacement_form\": \"01\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "V",
+          "form": "01",
+          "replacement_appendix": "V",
+          "replacement_form": "01",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "đ) Thay thế các Mẫu số 01 và Mẫu số 02 Phụ lục V kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01 và Mẫu số 02 Phụ lục V kèm theo Nghị định này;",
+      "source_quote_sha256": "1470f491337f0bf02bc2a7ceaa232d3043536278f4627405d8a6ad6cc45de729",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T34",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"V\", \"form\": \"02\", \"replacement_appendix\": \"V\", \"replacement_form\": \"02\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "V",
+          "form": "02",
+          "replacement_appendix": "V",
+          "replacement_form": "02",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "đ) Thay thế các Mẫu số 01 và Mẫu số 02 Phụ lục V kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01 và Mẫu số 02 Phụ lục V kèm theo Nghị định này;",
+      "source_quote_sha256": "1470f491337f0bf02bc2a7ceaa232d3043536278f4627405d8a6ad6cc45de729",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T35",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"VI\", \"form\": \"01\", \"replacement_appendix\": \"VI\", \"replacement_form\": \"01\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "VI",
+          "form": "01",
+          "replacement_appendix": "VI",
+          "replacement_form": "01",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "e) Thay thế các Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 Phụ lục VI kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01, Mẫu số 02, Mẫu số 03 và Mẫu số 04 Phụ lục VI kèm theo Nghị định này;",
+      "source_quote_sha256": "4d06adc511da7a92fa2fec4ed70c90a6ee30139bdfa3cc7b082e0f3f95f31b44",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T36",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"VI\", \"form\": \"02\", \"replacement_appendix\": \"VI\", \"replacement_form\": \"02\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "VI",
+          "form": "02",
+          "replacement_appendix": "VI",
+          "replacement_form": "02",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "e) Thay thế các Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 Phụ lục VI kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01, Mẫu số 02, Mẫu số 03 và Mẫu số 04 Phụ lục VI kèm theo Nghị định này;",
+      "source_quote_sha256": "4d06adc511da7a92fa2fec4ed70c90a6ee30139bdfa3cc7b082e0f3f95f31b44",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T37",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"VI\", \"form\": \"03\", \"replacement_appendix\": \"VI\", \"replacement_form\": \"03\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "VI",
+          "form": "03",
+          "replacement_appendix": "VI",
+          "replacement_form": "03",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "e) Thay thế các Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 Phụ lục VI kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01, Mẫu số 02, Mẫu số 03 và Mẫu số 04 Phụ lục VI kèm theo Nghị định này;",
+      "source_quote_sha256": "4d06adc511da7a92fa2fec4ed70c90a6ee30139bdfa3cc7b082e0f3f95f31b44",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T38",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"VI\", \"form\": \"04\", \"replacement_appendix\": \"VI\", \"replacement_form\": \"04\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "VI",
+          "form": "04",
+          "replacement_appendix": "VI",
+          "replacement_form": "04",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "e) Thay thế các Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 Phụ lục VI kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01, Mẫu số 02, Mẫu số 03 và Mẫu số 04 Phụ lục VI kèm theo Nghị định này;",
+      "source_quote_sha256": "4d06adc511da7a92fa2fec4ed70c90a6ee30139bdfa3cc7b082e0f3f95f31b44",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T39",
+      "original_target_label": "{\"operation\": \"add\", \"document\": \"ND-165-2024\", \"appendix\": \"I\", \"form\": \"03\", \"replacement_appendix\": \"I\", \"replacement_form\": \"03\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "add",
+          "document": "ND-165-2024",
+          "appendix": "I",
+          "form": "03",
+          "replacement_appendix": "I",
+          "replacement_form": "03",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "a) Thay thế Mẫu số 01, Mẫu số 02 Phụ lục I kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01, Mẫu số 02 Phụ lục I kèm theo Nghị định này; bổ sung Mẫu số 03, Mẫu số 04 vào Phụ lục I kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 03, Mẫu số 04 Phụ lục I kèm theo Nghị định này;",
+      "source_quote_sha256": "a3bdbcbe73048ec2ea0a29342a057ea21d5fbac1bb08d5ed813e7dd84a1ac49d",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T40",
+      "original_target_label": "{\"operation\": \"add\", \"document\": \"ND-165-2024\", \"appendix\": \"I\", \"form\": \"04\", \"replacement_appendix\": \"I\", \"replacement_form\": \"04\", \"kind\": \"form_template\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "form_template",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "add",
+          "document": "ND-165-2024",
+          "appendix": "I",
+          "form": "04",
+          "replacement_appendix": "I",
+          "replacement_form": "04",
+          "kind": "form_template"
+        }
+      ],
+      "source_quote": "a) Thay thế Mẫu số 01, Mẫu số 02 Phụ lục I kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01, Mẫu số 02 Phụ lục I kèm theo Nghị định này; bổ sung Mẫu số 03, Mẫu số 04 vào Phụ lục I kèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 03, Mẫu số 04 Phụ lục I kèm theo Nghị định này;",
+      "source_quote_sha256": "a3bdbcbe73048ec2ea0a29342a057ea21d5fbac1bb08d5ed813e7dd84a1ac49d",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T41",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"II\", \"replacement_appendix\": \"II\", \"kind\": \"appendix_scope_unclassified\", \"note\": \"Replacement scope verified; appendix content not classified as normative versus form in this task.\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "appendix_scope_unclassified",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "II",
+          "replacement_appendix": "II",
+          "kind": "appendix_scope_unclassified",
+          "note": "Replacement scope verified; appendix content not classified as normative versus form in this task."
+        }
+      ],
+      "source_quote": "b) Thay thế Phụ lục II kèm theo Nghị định số 165/2024/NĐ-CP bằng Phụ lục II kèm theo Nghị định này;",
+      "source_quote_sha256": "7cee86709587878dabe46f315e143d8c58070c6a552b0a8c56f16c7d3f368256",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    },
+    {
+      "event_id": "nd241-structured-ND241_A25_T42",
+      "original_target_label": "{\"operation\": \"replace\", \"document\": \"ND-165-2024\", \"appendix\": \"X\", \"replacement_appendix\": \"VII\", \"kind\": \"appendix_scope_unclassified\", \"note\": \"Replacement scope verified; appendix content not classified as normative versus form in this task.\"}",
+      "target_canonical_id": "ND-165-2024",
+      "normalized_scope": "appendix_scope_unclassified",
+      "normative_refs": [],
+      "special_targets": [
+        {
+          "operation": "replace",
+          "document": "ND-165-2024",
+          "appendix": "X",
+          "replacement_appendix": "VII",
+          "kind": "appendix_scope_unclassified",
+          "note": "Replacement scope verified; appendix content not classified as normative versus form in this task."
+        }
+      ],
+      "source_quote": "g) Thay thế Phụ lục X kèm theo Nghị định số 165/2024/NĐ-CP bằng Phụ lục VII kèm theo Nghị định này.",
+      "source_quote_sha256": "dd5e3be341f60a6620b1b461424ff76fcd1b8d276cc5cddaeca7a3b7b30d2291",
+      "source_page": 28,
+      "source_pdf_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "conditions_preserved": "Article28 conditional prior-dossier/project transitions must be evaluated separately.",
+      "effective_from_preserved": "2026-07-01",
+      "notes": [],
+      "normalization_status": "REVIEW_CANDIDATE_NO_ADMISSION",
+      "current_law_admitted": false
+    }
+  ],
+  "counts": {
+    "normative_refs": 27,
+    "whole_document_with_separate_start_exceptions": 2,
+    "whole_document": 13,
+    "conditional_subject_group": 13,
+    "normative_annex_scope_payload_unknown": 2,
+    "whole_document_repeal_with_conditional_preservation": 2,
+    "form_templates": 1,
+    "appendix_provision": 1,
+    "appendix_replacement": 1,
+    "form_template": 20,
+    "appendix_scope_unclassified": 2
+  },
+  "current_law_admitted": false,
+  "coverage_complete": false,
+  "unresolved": [
+    "Independentreview required beforeintegrating candidates.",
+    "Unknown scope staysUNKNOWN; compressedlabels not expandedwithoutreviewedsourcequote corroboration.",
+    "Conditionalgroups needpredicate-aware admission not numericref flattening."
+  ]
+}
