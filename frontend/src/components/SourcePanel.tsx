@@ -87,6 +87,7 @@ function SourceDetail({ citation }: { citation: Citation }) {
   return (
     <div className="source-detail" aria-label={`Chi tiết nguồn: ${display.compact}`}>
       <span className="state-chip">{sourceStatusLabel(citation.verifierStatus)}</span>
+      {citation.scopeLabel ? <span className="state-chip">{citation.scopeLabel}</span> : null}
       <dl>
         <div>
           <dt>Số hiệu</dt>

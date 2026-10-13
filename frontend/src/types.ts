@@ -39,12 +39,24 @@ export type Citation = {
   pdfUrl?: string
   pdfPageUrl?: string
   sourceUrl?: string
+  scopeLabel?: string
 }
 
 export type FeedbackRating = 'like' | 'dislike'
 export type FeedbackState = 'sending' | 'liked' | 'disliked' | 'detail_sending' | 'failed'
 export type FeedbackCategory = 'helpful' | 'incorrect' | 'outdated_law' | 'wrong_citation' | 'unclear' | 'irrelevant'
 export type ClarificationAction = 'answer' | 'cancel' | 'new_question'
+
+export type OutcomeCategory = 'refusal' | 'operational_error'
+
+export type PublicOutcome = {
+  category: OutcomeCategory
+  type: string
+  reason_code: string
+  retryable: boolean
+  user_action: string
+  user_message: string
+}
 
 export type ClarificationChoice = {
   value: string
@@ -74,6 +86,7 @@ export type AnswerPayload = {
     estimated_wait_seconds: number | null
   }
   result?: Record<string, unknown> | null
+  outcome?: PublicOutcome
   answer?: string
   clarification?: ClarificationPrompt
   citations?: Array<string | Citation>
@@ -86,7 +99,7 @@ export type AnswerPayload = {
     rollback_used?: boolean
     [key: string]: unknown
   }
-  error?: { class?: string; message?: string } | null
+  error?: { class?: string; subclass?: string; message?: string; user_message?: string } | null
 }
 
 export type ChatMessage = {
@@ -102,6 +115,8 @@ export type ChatMessage = {
   clarificationHandled?: boolean
   traceId?: string
   errorClass?: string
+  outcome?: PublicOutcome
+  animateResponse?: boolean
   feedbackState?: FeedbackState
   feedbackDetailOpen?: boolean
   feedbackCategories?: FeedbackCategory[]

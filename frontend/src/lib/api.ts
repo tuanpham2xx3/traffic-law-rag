@@ -682,11 +682,10 @@ export async function resolveCitations(citationIds: string[]): Promise<Citation[
   const response = await fetch(`${API_BASE}/v1/citations/resolve`, {
     method: 'POST',
     credentials: 'include',
-    headers: {
+    headers: demoIdentityHeaders({
       'content-type': 'application/json',
       accept: 'application/json',
-      ...(supabaseAccessToken ? { authorization: `Bearer ${supabaseAccessToken}` } : {}),
-    },
+    }),
     body: JSON.stringify({ citation_ids: uniqueIds }),
   })
   if (!response.ok) {
@@ -706,6 +705,7 @@ export function normalizeCitations(payload: AnswerPayload): Citation[] {
         title: display?.title ?? `Nguồn ${index + 1}`,
         provision: display?.provision ?? item,
         verifierStatus: payload.source_verdict,
+        scopeLabel: scopeLabelFromPayload(payload),
       }
     }
     const display = displayTextFromCitationId(item.id)
@@ -728,8 +728,18 @@ export function normalizeCitations(payload: AnswerPayload): Citation[] {
       corpusVersion: item.corpusVersion ?? field<string>(item, 'corpus_version'),
       corpusFingerprint: item.corpusFingerprint ?? field<string>(item, 'corpus_fingerprint'),
       sourceUnavailable: item.sourceUnavailable ?? field<boolean>(item, 'source_unavailable'),
+      scopeLabel: scopeLabelFromPayload(payload),
     }
   })
+}
+
+function scopeLabelFromPayload(payload: AnswerPayload): string | undefined {
+  const temporal = payload.meta?.temporal
+  if (!temporal || typeof temporal !== 'object') return undefined
+  const scope = (temporal as Record<string, unknown>).scope
+  return scope === 'reviewed_source_relative_only' || scope === 'reviewed_source_relative'
+    ? 'Nguồn đã rà soát · source-relative'
+    : undefined
 }
 
 export function mergeCitationDetails(citations: Citation[], details: Citation[]): Citation[] {
@@ -747,10 +757,12 @@ export function answerTextFromPayload(payload: AnswerPayload): string {
   if (payload.status === 'rejected') {
     return payload.answer || payload.error?.message || 'Yêu cầu bị từ chối trước khi xử lý. Vui lòng kiểm tra nội dung và thử lại.'
   }
-  const failed = payload.ok === false || payload.status === 'failed'
+  const failed = payload.status === 'failed' || (payload.ok === false && payload.status !== 'refused')
   const refused = payload.status === 'refused'
   return (
     payload.answer ||
+    payload.outcome?.user_message ||
+    payload.error?.user_message ||
     payload.error?.message ||
     (refused
       ? 'Hệ thống từ chối trả lời vì chưa đủ dữ liệu đã xác minh hoặc câu hỏi nằm ngoài phạm vi an toàn.'
@@ -1042,6 +1054,7 @@ function mapMessage(row: BackendMessage): ChatMessage {
     requestId: row.request_id,
     stage: normalizeStage(row.status) ?? (row.role === 'assistant' ? 'completed' : undefined),
     citations: (row.citation_ids ?? []).map((id) => ({ id, provision: id, verifierStatus: row.source_verdict })),
+    animateResponse: false,
   }
 }
 
