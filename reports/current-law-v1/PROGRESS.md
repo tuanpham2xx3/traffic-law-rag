@@ -20,8 +20,17 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
   **21/21 source-relative predicate cases**, not chatbot-answer accuracy or Gold.
 - The 12 later scanned decree files have OCR navigation, not automatic semantic
   acceptance. Higher-level operative exclusions are still independently checked.
-  Full system-Python regression launched to `full-regression-tt30-bound-nd89.log`
-  after OCR workers finished; do not claim its result before completion.
+  Full system-Python regression after OCR workers finished: **4129 passed,
+  5 subtests passed in 297.62s**, `full-regression-tt30-bound-nd89.log`.
+- Main reran the real bound experiment with frozen higher-level input
+  SHA-256 `b6755d08a15e0755c1114e2d2af65c31f5a046fb1b7f90e25c02ecdb7a5758de`:
+  21/21 predicate cases PASS; no legal-history closure or individual assurance.
+- Independent reviewer proposed replacing LAW146 Article1(37)(h)'s target
+  clause8 with clause6. Main re-rendered the original paragraph at5x and rejected
+  that misread: original is **8**. `law146-page14-main-adjudication.json` retains
+  the false repair proposal and exact image/source hashes. Correct source JSON
+  was not changed. Routine review failures are repaired in the audit, not by
+  automatically changing legal text.
 
 - Resumed the interrupted worker tasks; the previous worker usage-limit message
   is historical, not a blocker for this execution.
