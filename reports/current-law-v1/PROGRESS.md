@@ -4,6 +4,8 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+-TT30minimaltransitionreview source/date/predicatebound;9queries not claimedcompletehistory. Nextlockedaction datedissuer/GazetteenumerationJun15–cutoff, recordallpagination/candidates/accessalternatives. Continueexecution; no fabricatedSTOP orcertificatefromsilence.
+
 -Full postnormalization suite4074passed/5subtests in292.55s (`full-regression-scope-normalized.log`). LaterTT65overlay separatelyTDDverified2/2; fullcountnotinflated.
 -TT65 mixedchunk sourcephysical3/4 main independentlyviewed; exactspanoverlaycandidate2spans/bodychanges0/sourceheadingretainedasprovenance. Initial realfixturefailedbecause reviewedchildincludedrestoredheadingnotoriginalbytes; addedREDregression, correctedoverlayconservesoriginalbytes. No basecorpus/index/runtimepromotion.
 
