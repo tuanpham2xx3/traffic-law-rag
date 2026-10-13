@@ -4,6 +4,11 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- Bound10 main/independently image-reviewed Law118 Article8 full amendment groups. Graph now71 source-relative events, validator valid=true/errors=[], no current-law admission.
+- New importer tests executed RED (missing module) then GREEN2/2; focused full source suite57 passed in6.11s. Quote audit27 exact/44 unavailable/0 mismatch; unknown scan status remains non-admitting.
+- `nd238-reference-conflict-review.json` compares signed original and official Gazette: both print d at sourceArticle19(6), đ at Article7(2). No official correction identified; only exact disputed insertion is unknown, unrelated work continues.
+- Worker capacity failures interrupted Law118 Article7 and ND241 full mapping; resumed narrow tasks without repeating completed Art8/ND238 work. Latest full regression is running with durable log `full-regression-latest.log`; no result claimed until process completes.
+
 - G3 readiness ledger `closure-readiness.json`:18/18 identities have snapshots, **0 closed**, no admission/allowlist. This is a readiness artifact, not an execution STOP or coverage certificate.
 - Latest focused checks:55 passed in2.33s. `current_law_closure_ledger` rejects snapshot presence/model flags as legal closure.
 - Independent Law118 full-source review rejected four targets in prior Article8(8) navigation ledger; exact corrected scopes retained in `road-law-additional-incoming-independent-review.json`. Original rejected ledger remains for audit.
