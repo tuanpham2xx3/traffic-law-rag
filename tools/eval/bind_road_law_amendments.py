@@ -33,7 +33,7 @@ def build_events(review, root=ROOT):
                 source_url=document['source_url'], source_snapshot_sha256=document['sha256'],
                 coverage_cutoff='2026-10-13', coverage_complete=False,
                 review_status='reviewed_source_relative',
-                independent_review='worker transcribed original; main visually checked Law118 physical22-24/28; ND243 full clause still pending main visual review' if symbol == 'nd243' else
+                independent_review='worker and main visually inspected ND243 physical80; commencement verified physical85' if symbol == 'nd243' else
                     'worker and main visually inspected physical22-24/28'))
     return events
 
@@ -41,8 +41,6 @@ def build_events(review, root=ROOT):
 def main():
     directory = ROOT / 'reports/current-law-v1'
     review = json.loads((directory / 'road-law-additional-incoming-independent-review.json').read_text(encoding='utf-8'))
-    # Only main-reviewed Law118 is bound here. ND243 remains pending visual adjudication.
-    review['documents'] = [row for row in review['documents'] if row['source_doc'] == '118/2025/QH15']
     events = build_events(review)
     path = directory / 'event-graph-partial-v1.json'
     graph = json.loads(path.read_text(encoding='utf-8'))

@@ -4,6 +4,11 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- Durable full regression log completed: `py -m pytest -q > reports/current-law-v1/full-regression-latest.log 2>&1` → **4059 passed,5 subtests passed in298.11s**. Later added ND243 scope test separately verified; full-suite count is tied to that run, not inflated.
+- ND243 Article79 full quote visually checked physical80; bound only new ND165 Article51(3b), not whole-document replacement. Graph72 source-relative events; validator valid=true/errors=[], admission0.
+- Law118 Article7 source review artifact has23 groups; main inspected physical16-22/28. Mixed nested date group20 requires split event representation before import; no blanket early child-restraint date inferred.
+- ND24125/25 scopes /112 structured targets mapped. Full OCR bodies remain unverified and excluded from graph; delegated three independent visual quote batches1-8/9-16/17-25 to finish mandatory source review.
+
 - Bound10 main/independently image-reviewed Law118 Article8 full amendment groups. Graph now71 source-relative events, validator valid=true/errors=[], no current-law admission.
 - New importer tests executed RED (missing module) then GREEN2/2; focused full source suite57 passed in6.11s. Quote audit27 exact/44 unavailable/0 mismatch; unknown scan status remains non-admitting.
 - `nd238-reference-conflict-review.json` compares signed original and official Gazette: both print d at sourceArticle19(6), đ at Article7(2). No official correction identified; only exact disputed insertion is unknown, unrelated work continues.

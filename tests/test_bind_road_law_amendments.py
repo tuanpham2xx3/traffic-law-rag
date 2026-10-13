@@ -27,3 +27,17 @@ def test_changed_bytes_cannot_be_bound(tmp_path):
     (tmp_path / 'source.pdf').write_bytes(b'changed')
     with pytest.raises(ValueError, match='hash'):
         build_events(review, tmp_path)
+
+
+def test_nd243_insert_does_not_become_whole_document_replacement(tmp_path):
+    review = fixture(tmp_path)
+    doc = review['documents'][0]
+    doc['source_doc'] = '243/2025/NĐ-CP'
+    doc['effective_from'] = '2025-09-11'
+    amendment = doc['amendments'][0]
+    amendment.update(source_provision='Article79', target_doc='ND-165-2024',
+                     target_provisions=['Article51(3b)'], full_contiguous_quote='Điều 79. Bổ sung khoản 3b.')
+    event = build_events(review, tmp_path)[0]
+    assert event['kind'] == 'amend'
+    assert event['target_provisions'] == ['Article51(3b)']
+    assert event['effective_from'] == '2025-09-11'
