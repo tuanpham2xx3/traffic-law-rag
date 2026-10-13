@@ -8,7 +8,7 @@
   "supplemental_package_sha256": "8fcf5261b3c81c6d302b55cd73504b1eaebf355253dffe4589c2e97e1a4ca436",
   "independent_review": "reports/current-law-v1/tt30-supplemental-independent-review.json",
   "candidate_mapping": "reports/current-law-v1/tt30-candidate-mapping.json",
-  "candidate_mapping_sha256": "68dabb2eff1dbdc849d0ca1c37de12760af06931bae05ce1776053bcdc512705",
+  "candidate_mapping_sha256": "f0b4b59921fa292c0439f6e2006837eea83898b752e2d32a59911c3b24f95678",
   "mapping_review": {
     "status": "PASS_WITH_SCOPE_NOTE",
     "mapped_witnesses": 2,
@@ -19,5 +19,6 @@
   "reason": "Independent mapping is valid, but no corpus pin/release migration has been approved; current-law admission remains disabled.",
   "runtime_changed": false,
   "current_law_admitted": false,
-  "next_locked_action": "Normalize title metadata, recompute mapping hash, run release review, then decide whether to add supplemental witnesses to candidate corpus without changing production pin."
+  "next_locked_action": "Record UTF-8 adjudication and run bounded release review; keep supplemental witnesses non-admitted until G3 proof items are closed.",
+  "independent_review_sha256": "04c3b15289bc0044db7143dd0464d6564f536f43b987604b532ce89d859af8e9"
 }

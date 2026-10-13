@@ -26,6 +26,8 @@ def build(package_path: Path, review_path: Path, output_path: Path) -> dict:
             "target": "Article31" if "dieu_31" in chunk["chunk_id"] else "Article32(1)",
             "source_page": 35,
             "source_sha256": package["source_sha256"],
+            "content_hash": chunk["content_hash"],
+            "review_normalized_content_hash": next(f.get("normalized_content_hash") for f in review.get("findings", []) if f.get("chunk_id") == chunk["chunk_id"]),
             "review_status": "independently_source_relative",
             "admitted": False,
         })

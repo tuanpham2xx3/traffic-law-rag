@@ -1,0 +1,21 @@
+{
+  "schema": "tt30_mapping_integrity_review_v1",
+  "reviewed_on": "2026-10-13",
+  "package": "reports/current-law-v1/tt30-supplemental-witness-package.json",
+  "independent_review": "reports/current-law-v1/tt30-supplemental-independent-review.json",
+  "mapping": "reports/current-law-v1/tt30-candidate-mapping.json",
+  "command": "py -m tools.eval.verify_tt30_mapping_integrity reports/current-law-v1/tt30-supplemental-witness-package.json reports/current-law-v1/tt30-supplemental-independent-review.json reports/current-law-v1/tt30-candidate-mapping.json",
+  "result": {"valid": true, "mapping_count": 2, "errors": [], "admitted": false},
+  "checks": [
+    "package SHA bound to mapping",
+    "independent review SHA bound to mapping",
+    "chunk_id bound to reviewed finding",
+    "package content_hash preserved",
+    "review normalized hash preserved",
+    "source PDF SHA and physical page 35 preserved",
+    "review recomputation flag passed",
+    "current-law admission remains false"
+  ],
+  "verdict": "PASS_MAPPING_INTEGRITY_NON_ADMITTED",
+  "next_gate": "C2 proof reconciliation and C4 production boundary evidence"
+}

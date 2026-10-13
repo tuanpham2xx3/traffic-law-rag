@@ -42,7 +42,7 @@
     "all_chunks_source_hash_match": true,
     "all_chunks_source_relative": true,
     "all_chunks_not_admitted": true,
-    "title_encoding_issue": "Package title fields contain mojibake; this does not affect the verified article text, but should be normalized before corpus integration."
+    "title_encoding_issue": "RESOLVED_FALSE_POSITIVE: UTF-8 JSON decoding and Unicode-escape comparison confirm the title is correctly encoded; verified article text and package bytes are unchanged."
   },
   "independent_verdict": "PASS_WITH_SCOPE_NOTE",
   "certificate_issued": false,

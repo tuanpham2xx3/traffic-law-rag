@@ -388,3 +388,29 @@ fee chain; no runtime current-law event is admitted from this merge alone.
   history, TT13/TT76 repeal scope, or the fee-law dependency chain.
 
 Live BE/FE, corpus pins and temporal runtime are unchanged. G4–G7 are NOT_RUN, not passed.
+
+### Checkpoint 2026-10-13 — supplemental package encoding and mapping revalidation
+
+- Verified `tt30-supplemental-witness-package.json` with Python UTF-8 decoding and
+  Unicode-escape comparison. Both title fields are correctly encoded; the earlier
+  mojibake note was a display/decoding false positive. Article text, source PDF SHA
+  and package bytes remain unchanged.
+- Added `tt30-supplemental-encoding-adjudication.json` as the correction record.
+- Rebuilt the non-admitted candidate mapping so its independent-review SHA is current.
+- Package validator: **valid=true**, 2 chunks, source SHA
+  `e27ee19d327979354ece0e8d4205f0149bc5118d034038894fd1527b9dc9027a`.
+- Focused package/mapping/runtime regression: **27 passed in 2.94 seconds**.
+- G3 remains `NOT_READY_FOR_PINNED_CORPUS`; no runtime or pinned-corpus change.
+- Next checkpoint: bounded release review and explicit boundary evidence. If source
+  closure remains incomplete, retain `STOP_NOT_MET_SOURCE_COVERAGE` and do not run G4.
+
+### Checkpoint C2.1 — TT30 mapping integrity
+
+- Strengthened candidate mapping with package `content_hash` and the independent
+  review's normalized hash; mapping still carries `admitted=false`.
+- Added `tools/eval/verify_tt30_mapping_integrity.py` and ran it against the real
+  package, review and mapping. Result: **valid=true, 2 mappings, 0 errors**.
+- Stored the evidence in `tt30-mapping-integrity-review.json`.
+- Focused regression after the mapping change: **27 passed in 3.00 seconds**.
+- C2.1 PASS. G3 remains `NOT_READY_FOR_PINNED_CORPUS` because source closure and
+  production boundary evidence are still separate gates.
