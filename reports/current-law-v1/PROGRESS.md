@@ -426,3 +426,24 @@ Live BE/FE, corpus pins and temporal runtime are unchanged. G4–G7 are NOT_RUN,
   corpus admission or Gold run is authorized by this checkpoint.
 - Next locked action: one finite official alternative lookup for TT74, then the
   eight-requirement production boundary matrix.
+
+### Checkpoint C3 — finite TT74 identity lookup
+
+- Official search identified `74/2026/VBHN-TT-BXD` (a consolidated instrument on
+  speed and safe distance), while no exact `74/2026/TT-BXD` instrument was
+  confirmed in the bounded lookup. This corrects the identity gap without using
+  numeric-continuity inference.
+- Evidence and URLs are recorded in `tt30-scoped-coverage-dossier.json`.
+- C3 result: **SOURCE_OPEN_BOUNDED_IDENTITY_GAP**; no Article31 relation was
+  admitted and `current_law_admitted=false` remains unchanged.
+- Next checkpoint: C4 production boundary matrix.
+
+### Checkpoint C4 — production boundary matrix
+
+- Executed the existing adapter/integration suite: **27 passed in 3.00 seconds**.
+- Mapped all eight requirements in `tt30-production-boundary-matrix.json`.
+- Every focused safety property passes in synthetic/source-relative fixtures;
+  however, the suite does not provide live TT30 production-composition evidence.
+- C4 result: **C4_NOT_MET_PRODUCTION_BOUNDARY_EVIDENCE**. This is a controlled
+  promotion stop, not a code failure: current-law admission remains disabled and
+  G4–G7 stay NOT_RUN.

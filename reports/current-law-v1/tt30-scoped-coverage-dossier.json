@@ -1,0 +1,18 @@
+{
+  "schema": "tt30_scoped_coverage_dossier_v1",
+  "reviewed_on": "2026-10-13",
+  "scope": "TT30 Article31 transition only",
+  "queries": [
+    {"query": "74/2026/TT-BXD", "sources": ["https://moc.gov.vn/pl/pages/vanban.aspx", "https://congbao.chinhphu.vn/cong-bao/trang-3.htm"], "result": "no_exact_TT_symbol_confirmed"},
+    {"query": "74/2026/VBHN-TT-BXD", "sources": ["https://moc.gov.vn/pl/pages/vanban.aspx", "https://moc.gov.vn/vn/chuyen-muc/1196/gioi-thieu-van-ban-moi.aspx?page=1", "https://congbao.chinhphu.vn/cong-bao/trang-3.htm"], "result": "official_identity_confirmed"}
+  ],
+  "candidate_disposition": {
+    "exact_TT74_2026_TT_BXD": "UNRESOLVED_NONEXISTENCE_NOT_INFERRED",
+    "VBHN74_2026_VBHN_TT_BXD": "IDENTIFIED_DIFFERENT_INSTRUMENT; topic speed_and_safe_distance; no Article31 transition relation established"
+  },
+  "bounded_search": {"official_alternative_lookup_done": true, "additional_unbounded_search": false},
+  "decision": "SOURCE_OPEN_BOUNDED_IDENTITY_GAP",
+  "article31_effect": "No new incoming relation affecting the scoped Article31 witness was found in this finite identity check.",
+  "admission": "source_relative_only; current_law_admitted=false",
+  "next_locked_action": "C4 production boundary matrix; retain TT74 exact-symbol uncertainty as an explicit unknown in any certificate."
+}
