@@ -1,6 +1,16 @@
 # Checkpoint ledger — current-law coverage plan 2026-10-13
 
 Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
+
+## Latest verification checkpoint
+
+- Full suite command: `py -m pytest -q`; result: **4052 passed, 5 subtests passed in 320.67s**.
+- Latest generator/quote/source focused suite: **52 passed in 2.64s**, including stable TT30 event IDs, byte-level TT105 equivalence, empty-quote rejection and Road Law early commencement/conditional repeal.
+- Regenerated TT30 and TT105 observations: 49 total source-relative events; 0 current-law admissions.
+- `py -m tools.eval.audit_current_law_quote_integrity`: 27 exact text-layer matches, 22 text-layer unavailable, 0 mismatches. Unavailable text is not a pass.
+- `py tools/eval/validate_current_law_event_graph.py reports/current-law-v1/event-graph-partial-v1.json`: valid=true, errors=[], source coverage gate still not met.
+- G2 continues: independent full-clause verification of Law118/ND243 and ND238/ND241 delegated; no Gold or runtime promotion before closure.
+- Fee-price catalogue search has not established an access blocker or non-existence. An unlocated decision is recorded as unresolved, not used to invent execution completion.
 Baseline commit: `cb8fc6c` (plan), implementation baseline `662041f`.
 
 ## G0 — PASS
@@ -117,6 +127,38 @@ fee chain; no runtime current-law event is admitted from this merge alone.
 ## G2 relation update - TT79 registration chain
 
 ### Autonomous continuation checkpoint
+
+### Source-fidelity and missing-identity checkpoint
+
+- Collected 21 new official URLs: 0 transport errors. Merged only original
+  snapshot manifests (nested merged archives intentionally fail containment
+  validation). `snapshots-all-identities-manifest.json`: 82 sources with source
+  presence for 18/18 inventory identities, not 18/18 closed coverage dossiers.
+- Review UI: `coverage-all-identities.html`. All current-law admission remains
+  disabled; no live BE/FE or pinned corpus changes.
+- TT30 operative page 35 independently reviewed: TT47 repeal plus conditional
+  survival of already issued certificates/stamps. Five source-relative events.
+- TT105 remote signed bytes and TT13 Gazette bytes match the local originals.
+  Rejected worker quotes retained in `tt65-incoming-review-fail.json`; corrected
+  quotes preserve the automobile-only subject and deferred 2027 edition.
+- Registration quote audit repaired omitted text and removed omnibus TT51
+  false form-replacement wording. The retained TT51 event now covers Appendix02
+  only; other changes are explicitly still unresolved, not silently admitted.
+- ND89 shortened quotes restored to exact wording. TT238 start observation
+  narrowed to commencement; predecessor replacement needs its own event.
+- `quote-integrity-audit.json`: 49 events, 27 exact text-layer matches,
+  22 scan/text-unavailable cases, 0 text-layer mismatches. A scan unknown is not
+  an automatic pass; these source-relative events still have 0 admission.
+- Law35 physical69 reviewed by main and independent reviewer: separate early
+  start, conditional old-law repeal, two highway transitions.
+- Latest focused regression: 48 passed in 2.23 seconds; temporal regression
+  remains 151 passed in 11.64 seconds for this execution.
+- Additional source-scope artifacts: `tt13-outgoing-inventory.json`,
+  `nd238-nd241-scope-review.json`, `road-law-additional-incoming-review.json`.
+  Navigation headings are not claimed as fully reviewed provision closure.
+- Fee maximum-price dependency: 12 official discovery queries did not locate
+  an enacted decision; direct catalogue navigation is being checked before any
+  execution STOP. Search silence is not proof of non-enactment.
 
 - TT13 Article 12: extracted all 12 clauses from physical pages 26-28 and
   checked effective date on page 29. Independent visual review accepted 12/12.

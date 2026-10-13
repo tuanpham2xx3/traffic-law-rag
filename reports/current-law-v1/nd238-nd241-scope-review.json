@@ -1,0 +1,50 @@
+{
+  "schema": "current_law_scope_review_v1",
+  "reviewed_on": "2026-10-13",
+  "coverage_complete": false,
+  "event_admitted": false,
+  "method": "Old reviewed OCR used only for heading navigation because signed PDFs have no embedded text and local tesseract lacks vie.traineddata. Effective/exception/transition pages independently rendered and visually inspected from newly collected official raw bytes. Heading inventory remains navigation-only pending individual page visual review.",
+  "documents": [
+    {
+      "source_doc": "ND-238-2026",
+      "source_record_url": "https://vanban.chinhphu.vn/?docid=218613&pageid=27160&typegroupid=4",
+      "local_pdf": "reports/current-law-v1/snapshots-missing-identities/raw/nd238-original.bin",
+      "source_snapshot_sha256": "f132e2e941d4b0d704b9790b65dc451c8642062624030cfc24f7c8186f5d7d21",
+      "page_count": 14,
+      "target_doc": "ND-168-2024",
+      "heading_inventory_format": "source_article, physical_page, target_provision; navigation_only",
+      "heading_inventory": [[1,1,"Article3(3) points"],[2,2,"Article6 points/clauses"],[3,2,"Article13(8)(b)"],[4,2,"Article14(3)(b)"],[5,2,"Article17(2)(a)"],[6,2,"Article18(4)(a)"],[7,3,"Article20 points/clauses"],[8,4,"Article21 points/clauses"],[9,5,"Article26 points/clauses"],[10,6,"Article29 points/clauses"],[11,6,"Article32 points/clauses"],[12,7,"Article41 points/clauses"],[13,8,"Article42"],[14,8,"Article43"],[15,11,"Article44"],[16,11,"Article46(2)"],[17,12,"Article50 points/clauses"],[18,12,"Article53 new clauses3,4"],[19,12,"phrase additions/replacements/repeals continuing physicalp13"]],
+      "visually_reviewed_pages": [12,13,14],
+      "observations": [
+        {"source_provision":"Article20(1)","page":13,"effective_from":"2026-08-15","quote":"Nghị định này có hiệu lực thi hành từ ngày 15 tháng 8 năm 2026."},
+        {"source_provision":"Article18 adding ND168 Article53(3)","page":12,"effective_from":"2028-01-01","targets":"ND168 Article20(5)(đ), Article21(3)(b), Article32(9a)(b)","quote":"Quy định xử phạt vi phạm hành chính liên quan đến thiết bị ghi nhận hình ảnh người lái xe đối với xe ô tô kinh doanh vận tải hành khách dưới 08 chỗ (không kể chỗ của người lái xe), xe ô tô kinh doanh vận tải hàng hóa (trừ xe ô tô đầu kéo), xe vận tải nội bộ tại điểm đ khoản 5 Điều 20, điểm b khoản 3 Điều 21, điểm b khoản 9a Điều 32 của Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2028."},
+        {"source_provision":"Article18 adding ND168 Article53(4)","page":12,"effective_from":"2029-01-01","targets":"ND168 Article20(5)(n), Article26(7)(k),(l)","quote":"Quy định xử phạt vi phạm hành chính liên quan đến thiết bị ghi nhận hình ảnh khoang chở khách tại điểm n khoản 5 Điều 20; điểm k, điểm l khoản 7 Điều 26 của Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2029 và theo quy định của pháp luật về thiết bị ghi nhận hình ảnh khoang chở khách trên phương tiện giao thông đường bộ."},
+        {"source_provision":"Article21","page":14,"quote":"Trường hợp hành vi vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ xảy ra và kết thúc trước ngày Nghị định này có hiệu lực thi hành sau đó mới bị phát hiện hoặc đang xem xét giải quyết thì áp dụng nghị định đang có hiệu lực tại thời điểm thực hiện hành vi vi phạm để xử phạt."},
+        {"source_provision":"Article19(17)","page":13,"targets":"ND168 Article32(17)(d),(đ),(e),(g)","quote":"Bãi bỏ điểm d, điểm đ, điểm e, điểm g khoản 17 Điều 32."}
+      ],
+      "caveats":["Do not assign 2026-08-15 to delayed device sanctions effective2028/2029.","Transition uses date violation occurred AND ended, not detection date alone.","Article19 is a broad phrase-level change list: heading alone cannot map every affected corpus provision."]
+    },
+    {
+      "source_doc": "ND-241-2026",
+      "source_record_url": "https://vanban.chinhphu.vn/?classid=1&docid=218631&pageid=27160",
+      "local_pdf": "reports/current-law-v1/snapshots-missing-identities/raw/nd241-original.bin",
+      "source_snapshot_sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+      "page_count":77,
+      "target_doc":"ND-165-2024",
+      "heading_inventory_format":"source_article, physical_page, target_provision; navigation_only",
+      "heading_inventory":[[1,2,"Article4"],[2,5,"Article5"],[3,6,"Article7"],[4,7,"Article8 clauses"],[5,8,"Article10 clauses"],[6,9,"Article11(2)(a), new clause7"],[7,10,"Article17 clauses/points"],[8,11,"Article18 points/clauses"],[9,12,"Article20(2),(7)"],[10,13,"Article21 points/clauses"],[11,15,"Article24 clauses"],[12,16,"Article26 points/clauses"],[13,17,"Article27 clauses/points"],[14,19,"Article28 points/clauses"],[15,19,"Article29 points/clauses"],[16,21,"Article30(3)(c)"],[17,21,"Article31 points/clauses"],[18,22,"Article32 clauses/points"],[19,23,"Article46"],[20,24,"Article47"],[21,25,"new Article52a after52"],[22,26,"Article56(3)"],[23,27,"Article58(4),(5)"],[24,27,"Article64 clauses/points"],[25,28,"other provisions and appendices, continuingp29"]],
+      "visually_reviewed_pages":[29,30,31],
+      "observations":[
+        {"source_provision":"Article26(1)","page":29,"effective_from":"2026-07-01","quote":"Nghị định này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026."},
+        {"source_provision":"Article26(2)","page":29,"target_doc":"140/2025/NĐ-CP","target_provisions":"Article23 clauses2,3,4,5,6,7","quote":"Bãi bỏ các khoản 2, khoản 3, khoản 4, khoản 5, khoản 6, khoản 7 Điều 23 của Nghị định số 140/2025/NĐ-CP."},
+        {"source_provision":"Article25(5)","page":29,"target_provision":"ND165 Article17(1)(d)","quote":"Bãi bỏ điểm d khoản 1 Điều 17 Nghị định số 165/2024/NĐ-CP"},
+        {"source_provision":"Article28(1)","page":30,"quote":"Các cơ quan có thẩm quyền đã tiếp nhận hồ sơ đề nghị giải quyết thủ tục hành chính trước ngày Nghị định này có hiệu lực thi hành thì tiếp tục thực hiện theo quy định của Nghị định số 165/2024/NĐ-CP, Nghị định số 140/2025/NĐ-CP, Nghị định số 144/2025/NĐ-CP. Đối với trường hợp tiếp nhận hồ sơ đề nghị giải quyết thủ tục hành chính kể từ ngày Nghị định này có hiệu lực thi hành thì thực hiện theo quy định của Nghị định này."},
+        {"source_provision":"Article28(2)","page":30,"quote":"Đối với quốc lộ, đường cao tốc thuộc quy hoạch mạng lưới đường bộ đã được cấp có thẩm quyền giao Ủy ban nhân dân cấp tỉnh đầu tư, xây dựng, quản lý, vận hành, khai thác, bảo trì trước ngày Nghị định này có hiệu lực thi hành, Ủy ban nhân dân cấp tỉnh tiếp tục thực hiện theo văn bản giao."},
+        {"source_provision":"Article28(3)","page":30,"quote":"Đối với các dự án đầu tư xây dựng kết cấu hạ tầng đường bộ, sửa chữa kết cấu hạ tầng đường bộ đã được cấp có thẩm quyền giao chuẩn bị dự án, quyết định chủ trương đầu tư, phê duyệt dự án trước ngày Nghị định này có hiệu lực thi hành, thì tiếp tục thực hiện dự án theo quyết định, văn bản giao."},
+        {"source_provision":"Article28(4)","pages":[30,31],"target_provision":"ND165 Articles46,47 existing agreed expansion/upgrade expressway projects","conditional_branches":{"approved_before_start":"implement existing approved decision; subsequent steps under ND241","not_approved_before_start":"project approval/adjustment procedure, content and following steps under ND241"},"quote_b":"Trước ngày Nghị định này có hiệu lực thi hành nhưng chưa phê duyệt dự án, chưa phê duyệt điều chỉnh dự án, trình tự, thủ tục và nội dung phê duyệt, phê duyệt điều chỉnh dự án và việc triển khai các bước tiếp thực hiện theo quy định tại Nghị định này."}
+      ],
+      "caveats":["Appendices begin after signed operativep31; article-like form headings inside appendices are not new outgoing normative amendments.","Pre-start received dossiers retain old rules under Article28(1); do not globally apply new procedure from date alone.","Article25 includes additional terms and appendix replacements; full provision-level mapping remains required.","ND140/2025 and ND144/2025 are external transition dependencies requiring their own source-bound mapping."]
+    }
+  ],
+  "gate":"G2_SCOPE_NAVIGATION_AND_VISUAL_DATE_REVIEW_ONLY"
+}
