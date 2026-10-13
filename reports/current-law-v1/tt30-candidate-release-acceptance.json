@@ -1,0 +1,22 @@
+{
+  "schema": "tt30_candidate_release_acceptance_v1",
+  "reviewed_on": "2026-10-14",
+  "manifest": "reports/current-law-v1/tt30-candidate-release-manifest.json",
+  "verification": {
+    "focused_command": "py -m pytest tests/test_tt30_production_boundary.py tests/test_tt30_transition_predicate.py tests/test_temporal_runtime_adapter.py tests/test_temporal_runtime_integration.py -q",
+    "focused_result": "52 passed in 3.78 seconds",
+    "full_command": "py -m pytest -q",
+    "full_result": "4135 passed, 5 subtests passed in 365.26 seconds",
+    "boundary_execution": "8/8 truthful requirements, wrong_accept=0",
+    "package_validator": "valid=true",
+    "mapping_integrity": "valid=true"
+  },
+  "release_decision": "CANDIDATE_LOCAL_PASS_REVIEW_ONLY",
+  "current_law_admitted": false,
+  "pinned_corpus_integration": false,
+  "live_deployed": false,
+  "allowed_scope": "TT30 Article31 source-relative opt-in with citation and conditional facts",
+  "blocked_scope": "whole-document current-law certification, Gold current-law promotion and live canary",
+  "rollback": "Retain existing pinned release; candidate has no production mutation.",
+  "next_locked_action": "UI/runtime scope-label review and a separate Gold source-relative smoke set; do not call this production current-law acceptance."
+}

@@ -1,7 +1,7 @@
 {
   "schema": "tt30_candidate_release_manifest_v1",
   "created_on": "2026-10-14",
-  "release_status": "REVIEW_ONLY_NOT_RUNTIME_ADMITTED",
+  "release_status": "CANDIDATE_LOCAL_PASS_REVIEW_ONLY",
   "package": {
     "path": "reports/current-law-v1/tt30-supplemental-witness-package.json",
     "sha256": "8fcf5261b3c81c6d302b55cd73504b1eaebf355253dffe4589c2e97e1a4ca436",
@@ -29,5 +29,5 @@
   "pinned_corpus_integration": false,
   "certificate": null,
   "rollback": "No production mutation; discard candidate by retaining the current pinned release.",
-  "next_gate": "Independent review of Article31 opt-in and candidate UI scope label; pinned production promotion remains closed."
+  "next_gate": "UI/runtime scope-label review and source-relative smoke set; pinned production promotion remains closed."
 }

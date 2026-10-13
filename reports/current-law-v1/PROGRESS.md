@@ -472,3 +472,13 @@ Live BE/FE, corpus pins and temporal runtime are unchanged. G4–G7 are NOT_RUN,
   **8/8**, wrong_accept **0**.
 - Candidate manifest is review-only; pinned corpus and current-law admission stay
   unchanged because whole-document history closure is still unproven.
+
+### Checkpoint C6 — candidate local acceptance
+
+- Full repository regression: **4135 passed + 5 subtests in 365.26 seconds**.
+- Focused temporal/Article31 regression: **52 passed in 3.78 seconds**.
+- Package validator and mapping-integrity verifier both remain valid; boundary
+  execution is 8/8 with wrong_accept=0.
+- Candidate acceptance artifact: `tt30-candidate-release-acceptance.json`.
+- C6: **CANDIDATE_LOCAL_PASS_REVIEW_ONLY**. No production corpus mutation,
+  live deployment or whole-current-law claim is made.
