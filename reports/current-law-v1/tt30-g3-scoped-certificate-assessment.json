@@ -1,0 +1,79 @@
+{
+  "schema": "tt30_g3_scoped_certificate_assessment_v1",
+  "reviewed_on": "2026-10-13",
+  "reviewer": "independent_g3_scoped_certificate_audit",
+  "scope": "TT30 Article31 prior-issued inspection certificate/stamp transition, source-relative assessment only",
+  "plan": "docs/plans/current-law-coverage-and-promotion-2026-10-13.md",
+  "plan_requirements_checked": [
+    "G2 event requires authoritative source URL, snapshot/hash, exact target, complete quote, physical page, effective date, independent review",
+    "G3 closure requires reviewed start date and exceptions, all incoming amendment/repeal/suspension candidates through cutoff, exact provision mapping, no unresolved external relation, and facts/conditional handling for transitions",
+    "A scoped closure may allow only explicitly closed provisions; it must not become whole-document or whole-corpus current-law admission"
+  ],
+  "inputs": {
+    "reports/current-law-v1/tt30-dated-catalogue-enumeration.json": "0c119c149459fda63a9774df5485ce846c713d5c890e9687f6dd7e96733ec6c6",
+    "reports/current-law-v1/tt30-catalogue-independent-assessment.json": "42c3fbf161a7f0cc1010371747344c6b733d0ad36f5182c014509f983a3c1309",
+    "reports/current-law-v1/tt30-catalogue-gap-resolution.json": "b987725cda9d2dd7c9899ad97e0e52d54204222e8d4a4a19b7ef5644f98a6028",
+    "reports/current-law-v1/tt30-generic-scope-review.json": "7a98da23abfe23d6211496fd4b81198c0de1e35a92fa2ae28afaa1f3cc42acc2",
+    "reports/current-law-v1/tt30-higher-level-dependency-review.json": "b6755d08a15e0755c1114e2d2af65c31f5a046fb1b7f90e25ecdb7a5758de",
+    "reports/current-law-v1/tt30-higher-level-finite-exclusions.json": "968d3b760455ceca5057599f79e9e587b28965b18ae2ffb88b88ce927be71a68",
+    "reports/current-law-v1/tt30-higher-level-independent-verdict.json": "a5974df4a8741f9bbe8d1a2c6bb8ad21683f99170cc1e2497c5e08fe4d990e18",
+    "reports/current-law-v1/tt30-predicate-independent-assessment.json": "8aff5d0ee26c0ff82f9615cc215ef1b40e7645d5dc817ab562b72c4e5161c257",
+    "reports/current-law-v1/tt45-original-transition-scope-review.json": "fa6ce2eb6ac503cd7c73cdd769df3d6e326f70cc97786d0cc7305d57b4d294fc",
+    "reports/current-law-v1/tt73-independent-visual-review.json": "e03beb44a97d2f1d947a16d6a6fa6234936f2008744e3914a94ce8731051d65c",
+    "reports/current-law-v1/law146-page14-main-adjudication.json": "e764bd450aef8fa7ce98bf3edfd1b145fd22510c34d7635abcec35bf9a6da4a5",
+    "reports/current-law-v1/nd89-page7-main-visual-adjudication.json": "ca907195c7a8b53e9f245b7687a111c0a572feaec6644744cc8a7c7fae118777",
+    "reports/current-law-v1/tt30-minimal-transition-closure-review.json": "feb5a76f8d195ea1deda5d82783fe090eea6ca7d5df982e21012d7aad2e973e8"
+  },
+  "evidence_summary": {
+    "bounded_catalogue": "PASS_SOURCE_RELATIVE_ONLY",
+    "gazette_pages": 18,
+    "catalogue_rows": 180,
+    "in_range_unique_records": 143,
+    "downloaded_pdf_files": 70,
+    "archive_sha256_checks": 95,
+    "missing_archives": 0,
+    "hash_mismatches": 0,
+    "unscanned_consolidated_rows": 82,
+    "exact_74_2026_identity": "UNRESOLVED; search silence is not nonexistence",
+    "predicate_tests": "21/21 source-relative; 53 pytest cases pass",
+    "higher_level_review": "finite critical-scope exclusions pass, broader dependency review remains partial",
+    "runtime_changed": false
+  },
+  "decision": {
+    "gate": "NOT_MET_G3_SCOPED_CERTIFICATE",
+    "certificate_permitted": false,
+    "current_law_admitted": false,
+    "runtime_admission_permitted": false,
+    "source_relative_rule_permitted": true,
+    "reason": "The exact Article31 rule is bound and its predicate is tested, but G3 requires closure of incoming candidates and unresolved external relations. The evidence is a bounded search and finite exclusions, not a complete current-law certificate."
+  },
+  "missing_proof": [
+    {
+      "id": "UNRESOLVED_74_2026_TT_BXD",
+      "required": "Resolve authoritative register disposition or document a bounded, source-backed exclusion for the exact identity without numeric-continuity inference.",
+      "status": "OPEN"
+    },
+    {
+      "id": "GENERIC_AND_OMNIBUS_OPERATIVE_CLAUSES",
+      "required": "Complete selected title-risk body review (including TT42 and other inspection-adjacent candidates) and retain page/quote exclusion ledger for unnamed repeal or replacement clauses.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HIGHER_LEVEL_INCOMING_CHAIN",
+      "required": "Finish dated subject-specific reconciliation of incoming laws, decrees and superior-authority changes through cutoff; current finite exclusions do not prove universal absence.",
+      "status": "OPEN"
+    },
+    {
+      "id": "TT73_VISUAL_BOUND",
+      "required": "Bind an independent visual review or explicit scoped exclusion for TT73's commencement/exception material before relying on its future date.",
+      "status": "OPEN"
+    },
+    {
+      "id": "G3_RUNTIME_BOUNDARY_TESTS",
+      "required": "Keep the eight locked predicate/boundary/follow-up tests green in the production-adapter boundary; current synthetic/source-relative tests do not authorize admission.",
+      "status": "OPEN_FOR_PROMOTION"
+    }
+  ],
+  "permitted_conclusion": "As of 2026-10-13, explain only the source-relative Article31 transition: qualifying certificates/stamps issued before 2026-07-01 may continue until their printed expiry, subject to supplied issue/expiry/type and adverse-status facts. Missing facts must remain conditional/unknown. Do not state that TT30 or the document is generally current, and do not provide individual validity assurance.",
+  "next_locked_action": "Resolve the five proof items above, obtain an independent reassessment, and only then construct a scoped certificate. Keep current_law_admitted=false and runtime unchanged until that PASS."
+}
