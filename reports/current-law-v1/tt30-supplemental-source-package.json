@@ -1,0 +1,21 @@
+{
+  "schema": "tt30_supplemental_source_package_manifest_v1",
+  "created_on": "2026-10-13",
+  "purpose": "Prepare a separately indexed source package before any corpus or runtime admission",
+  "canonical_identity": "TT-30-2026-BXD",
+  "source_pdf": "reports/current-law-v1/relation-sources/tt30-operative.pdf",
+  "source_sha256": "e27ee19d327979354ece0e8d4205f0149bc5118d034038894fd1527b9dc9027a",
+  "physical_page_count": 131,
+  "source_relative_witnesses": [
+    {"event_id": "tt30-observation-3", "kind": "transition", "provision": "Article31", "physical_page": 35, "effective_from": "2026-07-01", "quote_binding": "tt30-minimal-transition-closure-review.json"},
+    {"event_id": "tt30-observation-1", "kind": "start", "provision": "Article32(1)", "physical_page": 35, "effective_from": "2026-07-01"},
+    {"event_id": "tt30-observation-2", "kind": "repeal", "provision": "TT47 regulations", "physical_page": 35, "effective_from": "2026-07-01"}
+  ],
+  "corpus_binding": {
+    "pinned_corpus_chunk_ids": [],
+    "status": "NOT_BOUND_TO_PINNED_CORPUS",
+    "reason": "G3 mapping audit found zero TT30 chunks; do not invent IDs or use this manifest as runtime evidence.",
+    "required_next": "Create deterministic supplemental chunks with source offsets/page metadata, hash them, then independently review mapping before G4."
+  },
+  "admission": {"current_law_admitted": false, "coverage_certificate": null, "runtime_admission_permitted": false, "gold_ready": false}
+}
