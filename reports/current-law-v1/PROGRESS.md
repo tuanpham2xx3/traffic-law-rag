@@ -74,6 +74,13 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
   exclusion review. Its PASS is limited to the reviewed critical scope; TT74
   and whole-corpus closure remain unresolved. No current-law certificate is
   authorized.
+- Independent G3 assessment `tt30-g3-scoped-certificate-assessment.json` is
+  explicitly **NOT_MET_G3_SCOPED_CERTIFICATE**. It permits only a conditional,
+  source-relative explanation and lists five locked proof items: TT74 identity,
+  generic/omnibus clauses, higher-level incoming chain, TT73 visual boundary,
+  and production-adapter boundary tests. It forbids runtime admission and
+  current-law certification; this is the correct controlled branch, not a test
+  failure.
 - Event validator rerun: 222 observations, valid=true, errors=[], admission=0.
   Runtime and pinned corpus are unchanged. Continue source reviews and bound
   experiment verification, then reassess scoped G3; G4-G7 remain NOT_RUN.
