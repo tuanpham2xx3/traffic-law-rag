@@ -54,3 +54,11 @@ def test_text_match_never_admits_legal_event(monkeypatch):
 
 def test_empty_quote_never_matches(monkeypatch):
     assert check(monkeypatch, 'x' * 120, '   ')['status'] == 'INVALID_QUOTE'
+
+
+def test_noncontiguous_pages_cannot_hide_quote_gap(monkeypatch):
+    monkeypatch.setattr(module.fitz, 'open', lambda path: FakePDF('x' * 120))
+    event = {'event_id': 'x', 'source_page': 1, 'source_pages': [1, 3],
+             'source_quote': 'x', 'source_snapshot_sha256': 'hash'}
+    result = module.audit({'events': [event]}, {'hash': module.ROOT / 'fake.pdf'})
+    assert result['events'][0]['status'] == 'PAGE_OUT_OF_RANGE'

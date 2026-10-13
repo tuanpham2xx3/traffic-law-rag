@@ -4,6 +4,12 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- Subsequent ND238/ND241 independent operative review: 12 additional events, total **61**, admission remains 0. Main inspected physical pages12-14 and29-31.
+- Delayed ND168 device sanction target corrected from Article20(5)(đ) to Article20(5)(l), verified against ND238 physical12; added regression test.
+- Latest focused suite after operative binding: **54 passed in 2.26s**. Quote audit:27 exact /34 text unavailable /0 mismatch. Multi-page quotes now require contiguous ordered physical pages.
+- Completed earlier source-binding checkpoint committed as `01406f13`; remaining independent amendment mappings continue, not execution completion.
+- Graphify AST update completed:17423 nodes/55874 edges/565 communities; SQL AST dependency unavailable (9 SQL files excluded), semantic document graph not refreshed by AST-only command.
+
 - Full suite command: `py -m pytest -q`; result: **4052 passed, 5 subtests passed in 320.67s**.
 - Latest generator/quote/source focused suite: **52 passed in 2.64s**, including stable TT30 event IDs, byte-level TT105 equivalence, empty-quote rejection and Road Law early commencement/conditional repeal.
 - Regenerated TT30 and TT105 observations: 49 total source-relative events; 0 current-law admissions.

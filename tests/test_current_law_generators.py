@@ -42,3 +42,14 @@ def test_road_law_graph_preserves_early_start_and_conditional_repeal():
     assert 'except' in repeal['target_provision']
     assert not repeal['coverage_complete']
     assert repeal['review_status'] == 'reviewed_source_relative'
+
+
+def test_nd238_delayed_device_target_is_l_not_d():
+    from tools.eval.bind_nd238_nd241_operative_events import build_events as build_nd
+    review = json.loads(Path('reports/current-law-v1/nd238-nd241-operative-event-candidates.json').read_text(encoding='utf-8'))
+    events = {row['event_id']: row for row in build_nd(review)}
+    delayed = events['nd-238-2026-operative-2']
+    assert 'Article20(5)(l)' in delayed['target_provision']
+    assert 'điểm l khoản 5 Điều 20' in delayed['source_quote']
+    assert delayed['effective_from'] == '2028-01-01'
+    assert not delayed['admitted']

@@ -25,11 +25,15 @@ def audit(graph, sources):
         if path:
             row['source_path'] = str(path.relative_to(ROOT))
             with fitz.open(path) as pdf:
-                number = event['source_page']
-                if number < 1 or number > len(pdf):
+                numbers = event.get('source_pages', [event['source_page']])
+                if (not isinstance(numbers, list) or not numbers or
+                        any(type(number) is not int or number < 1 or number > len(pdf) for number in numbers) or
+                        numbers != list(range(numbers[0], numbers[-1] + 1)) or
+                        numbers[0] != event['source_page']):
                     row['status'] = 'PAGE_OUT_OF_RANGE'
                 else:
-                    text = normalize(pdf[number - 1].get_text())
+                    row['source_pages'] = numbers
+                    text = normalize(' '.join(pdf[number - 1].get_text() for number in numbers))
                     quote = normalize(event['source_quote'])
                     row['text_layer_characters'] = len(text)
                     row['status'] = ('TEXT_LAYER_UNAVAILABLE' if len(text) < 100 else
