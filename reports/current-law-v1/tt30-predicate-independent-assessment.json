@@ -1,0 +1,33 @@
+{
+  "schema": "tt30-predicate-independent-assessment-v1",
+  "reviewer_scope": "Independent review of predicate/runner authored by another worker; not an independent second approval of my own TT45 and generic PDF classifications.",
+  "reviewed_on": "2026-10-13",
+  "gate": "PASS_SOURCE_RELATIVE_PREDICATE_AND_PINNED_ND89_BINDING_ONLY",
+  "historical_gate": "STOP_NOT_MET_REAL_SCANNED_DEPENDENCY_BINDING before explicit trusted visual adjudication support; failed native attempt retained below.",
+  "current_law_admitted": false,
+  "coverage_certificate": null,
+  "evidence": [
+    {"command": "Python312 -m pytest tests/test_run_tt30_transition_experiment.py tests/test_tt30_transition_predicate.py -q", "result": "53 passed in 2.10s", "earlier_results": ["43 passed in 1.20s", "45 passed in 1.23s"], "scope": "Includes forged TT30 quotes, native dependency integrity, negative-status semantics, missing/wrong trusted visual pin, visual source/page/quote/render mutations and inability to bypass a forged native quote. Synthetic fixtures only."},
+    {"command": "run_experiment('reports/current-law-v1/tt30-minimal-transition-closure-review.json', '.')", "result": "SOURCE_RELATIVE_PREDICATE_PASS 21/21", "dependency": "PENDING_ND89_REVIEW_NOT_VERIFIED_BY_THIS_RUN"},
+    {"command": "run_experiment('reports/current-law-v1/tt30-minimal-transition-closure-review.json', '.', 'reports/current-law-v1/tt30-higher-level-dependency-review.json')", "result": "ValueError: Dependency page7 native text unavailable", "historical": true, "meaning": "Safe fail-closed initial real run; resolved only by explicit independent trusted visual adjudication, not by weakening native matching."},
+    {"command": "run_experiment('reports/current-law-v1/tt30-minimal-transition-closure-review.json', '.', 'reports/current-law-v1/tt30-higher-level-dependency-review.json', 'reports/current-law-v1/nd89-page7-main-visual-adjudication.json', 'ca907195c7a8b53e9f245b7687a111c0a572feaec6644748cc8a7c7fae118777')", "result": "SOURCE_RELATIVE_PREDICATE_PASS 21/21", "quote_binding": "PINNED_VISUAL_ADJUDICATION_AND_DETERMINISTIC_RENDER", "invariants": "current_law_admitted=false; history_closed=false; all individual_validity_verified=false"},
+    {"verification": "Independent recomputation of trusted main visual artifact SHA256, ND89 source PDF SHA256, deterministic physical page7 render PNG SHA256", "result": "All three match"}
+  ],
+  "code_review": {
+    "tt30_quote_binding": "PASS: source PDF SHA256, exact physical page35, nonempty native body, NFC/whitespace exact excerpt matching for both operative and commencement quotes. Hash-alone forgery issue fixed.",
+    "admission_flags": "PASS: incoming current_law_admitted/coverage_complete fields cannot make experiment admit current law; output always current_law_admitted=false and individual_validity_verified=false.",
+    "date_semantics": "Strict ISO calendar dates; issued before 2026-07-01; printed expiry inclusive; malformed/missing/contradictory facts unknown; no universal expiry date inferred.",
+    "conversation_semantics": "Unknown returns explain_general_rule_and_request_facts; follow-up test supplies completed facts without mutating prior dictionary. Does not test a production session store.",
+    "negative_status_semantics": "not_eligible means outside this source-relative transition predicate, not necessarily an invalid document. Before-commencement and wrong certificate type must not be rendered as legal invalidity.",
+    "adverse_facts": "Known asserted adverse flags fail closed. Default false means no asserted fact, not a checked registry. Experiment must retain warning and never present eligible as an individual usability assurance.",
+    "dependency_issue": "Resolved for exact main-reviewed ND89 excerpts by external trusted artifact pin plus exact source identity/hash/page, deterministic render hash and excerpt equality. Native matching still mandatory when native text exists; supplying visual flags cannot bypass mismatched native quotes. The pin must remain trusted configuration, not caller-generated from arbitrary unreviewed JSON.",
+    "visual_scope": "Adjudication13(4) is only the introductory improper-issuance excerpt;13(5) full five adverse conditions. No assertion that13(4) full itemized list is encoded. No legal-history certificate inferred."
+  },
+  "reviewed_file_sha256": {
+    "tools/eval/tt30_transition_predicate.py": "52c581c8f46ac68a7a5f1b2dd7114356df8728469b0fb880884cc26b4c069a5a",
+    "tools/eval/run_tt30_transition_experiment.py": "2f7ce0d7360825ad7aa8fbdba1f3f28ca2861cfff61a2ca596cbeb91afc81f42",
+    "tests/test_run_tt30_transition_experiment.py": "33b4b242a2ad3c1a0162e49d9e391354e27e3562f56797d80a466a1641a13f36",
+    "tests/test_tt30_transition_predicate.py": "20d72be7aa26a9e0941938f37965c20c021c89a0e7be656fa5a830f21ca0aa19"
+  },
+  "next_locked_action": "Complete the finite higher-level incoming-source reconciliation and independent source exclusions before any scoped history certificate. This assessment approves only offline predicate behavior and exact source excerpt binding, not production promotion or individual legal assurance."
+}

@@ -6,6 +6,23 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ### Resumed TT30 bounded-coverage checkpoint
 
+- Independent main visual adjudication `nd89-page7-main-visual-adjudication.json`
+  now binds original PDF hash, physical page7 and deterministic render hash.
+  Article13(4) introduction is explicitly an excerpt; Article13(5) contains all
+  five substantive exclusions. Original 'tại 1 Điều43' reference anomaly is
+  preserved, not silently rewritten as legal text.
+- Guarded scan binding requires an explicit externally trusted adjudication hash;
+  malformed source/page/render/quote/pin is rejected. Visual fallback cannot
+  bypass a wrong quote when native text is available. Independent review:
+  `tt30-predicate-independent-assessment.json`; historical failed native run kept.
+- Latest main focused rerun: **88 passed in 3.08s**, comprising 53 experiment
+  tests plus 35 existing temporal/closure tests. Actual TT30+ND89 bound experiment:
+  **21/21 source-relative predicate cases**, not chatbot-answer accuracy or Gold.
+- The 12 later scanned decree files have OCR navigation, not automatic semantic
+  acceptance. Higher-level operative exclusions are still independently checked.
+  Full system-Python regression launched to `full-regression-tt30-bound-nd89.log`
+  after OCR workers finished; do not claim its result before completion.
+
 - Resumed the interrupted worker tasks; the previous worker usage-limit message
   is historical, not a blocker for this execution.
 - `tt30-dated-catalogue-enumeration.json`: 18 Gazette catalogue pages,
