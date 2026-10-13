@@ -4,6 +4,9 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+- Inspection chain independent source report `inspection-chain-source-review.json`:17 full amendment observations (TT71Articles40-54,TT24Articles8-9); main visually inspected TT71physical15-20/23 and TT24physical6/7/15. Relevant June1 procedural deadlines differ from previous edition; later TT30July1 repeal remains separate.
+- Full scan/operative review source work continues forND184 andLaw112; no provider capacity failure treated as completion. Current-law certification remains gated by incoming chain completeness and corpus target mapping, not by code test counts.
+
 - Latest entire suite after hash-bound ND241 review importer: **4066 passed,5 subtests passed in298.11s**; focused62 passed in3.40s. Runtime still unchanged.
 - Incoming history checks uncovered prior Law112 amendment, ND140/144 related changes and demonstrably incomplete ND165 history table (omits already knownND243/ND241). No false certificate issued from history silence.
 - Registration readiness has11 full scope quotes for TT51/TT37; eight TT51 groups and TT37 secondroadchange still need binding. `registration-chain-readiness.json` records exact unresolved targets rather than claiming graph completeness.
