@@ -4,6 +4,9 @@ Plan: `docs/plans/current-law-coverage-and-promotion-2026-10-13.md`.
 
 ## Latest verification checkpoint
 
+-Fresh temporalruntime regression151passed in12.54s; oldruntime/corpuspins unchanged. Full post-normalization suite running durablelog.
+-Expanded54misses triage:26external targets,25newinsertions,3metadata gaps. ND165two fixedonlyincandidate; TT65Article6(4) mergedinto3(e) needs span-awarerepair, not relabelwholemixedchunk. Source/repairdesign nextlockedaction.
+
 -84scope normalization reviewed82unchanged+2repaired, hashboundoverlayapplied; preservesconditionalgroups andold→replacementforms. Graph222eventsvalid/errors0/admission0. TestsREDmissingmodule→GREEN; focused70passin3.85s.
 -Afterrefexpansionlookup212matched/54absent/32unstructuredlabels. Countscompareexpandedtargetrows,notfixedquestiondenominator; cannotinterpretgrowthasnewcorpuserrors. Previous23missestriage remainshistoricalcheckpoint; expandedmissesretriage required.
 
