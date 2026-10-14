@@ -1701,6 +1701,8 @@ def create_app(
         await state.start_cleanup_loop()
         if state.runtime is None:
             state.runtime = create_runtime(config)
+            from traffic_rag.runtime.temporal_release_composition import compose_temporal_release
+            state.runtime = compose_temporal_release(state.runtime)
         if not state.runtime.ready:
             state.runtime.warm()
         state.configure_provider_budget_gate()
