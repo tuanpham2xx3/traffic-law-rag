@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_demo_retrieval_replay",
+  "scope": "30 legacy source-reviewed cases selected into bounded Gold60",
+  "not_fresh_live_run": true,
+  "source_artifact": "reports\\source-aware-retrieval-next-v1\\source-aware-result.json",
+  "arms": {
+    "baseline_pre_rerank": {
+      "cases": 30,
+      "recall10": 0.3333333333333333,
+      "recall20": 0.36666666666666664,
+      "all_hit10": 0.3,
+      "mrr10": 0.2733333333333333,
+      "ndcg10": 0.2882904104792486
+    },
+    "candidate_post_rerank": {
+      "cases": 30,
+      "recall10": 0.36666666666666664,
+      "recall20": 0.36666666666666664,
+      "all_hit10": 0.36666666666666664,
+      "mrr10": 0.36666666666666664,
+      "ndcg10": 0.36666666666666664
+    }
+  },
+  "temporal_30": "not scored by this legacy retrieval replay; evaluated by source-relative temporal gate",
+  "production_promotion": false
+}
