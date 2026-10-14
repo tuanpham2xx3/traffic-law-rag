@@ -1,0 +1,91 @@
+{
+  "baseline": {
+    "accepted": true,
+    "controlledRejection": false,
+    "httpStatus": 202,
+    "requestId": "a2611047-a862-4713-9dff-c55e89692a16",
+    "status": "completed",
+    "terminal": true,
+    "elapsedMs": 6659
+  },
+  "concurrency2": [
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "17c3be4b-4ae8-4e4f-bd25-00a70b97fb7d",
+      "status": "completed",
+      "terminal": true,
+      "elapsedMs": 5455
+    },
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "fe1cd3ac-7cef-4f6a-8fed-3c365e0c3ed4",
+      "status": "refused",
+      "terminal": true,
+      "elapsedMs": 9421
+    }
+  ],
+  "concurrency5": [
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "9c40d541-fd4c-4883-9320-ad5a8877e126",
+      "status": "completed",
+      "terminal": true,
+      "elapsedMs": 5868
+    },
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "1d35aca2-6e74-4022-9096-64ae8d344271",
+      "status": "completed",
+      "terminal": true,
+      "elapsedMs": 5395
+    },
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "07130f19-f537-4c5e-8809-0dce64db75c1",
+      "status": "completed",
+      "terminal": true,
+      "elapsedMs": 5394
+    },
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "afe93388-c6bf-447e-8a70-9bb51e219633",
+      "status": "completed",
+      "terminal": true,
+      "elapsedMs": 6114
+    },
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "ed17a8d9-7432-4f6b-a702-4caefdfa570a",
+      "status": "refused",
+      "terminal": true,
+      "elapsedMs": 7342
+    }
+  ],
+  "recovery": {
+    "accepted": true,
+    "controlledRejection": false,
+    "httpStatus": 202,
+    "requestId": "38fd6028-c61c-4367-b067-3edba6c071be",
+    "status": "completed",
+    "terminal": true,
+    "elapsedMs": 4856
+  },
+  "postBurstHealthStatus": 200,
+  "duplicateRequestIds": [],
+  "failures": [],
+  "note": "Controlled 429 responses are capacity signals, not transport failures."
+}

@@ -44,6 +44,8 @@ def main() -> None:
             expected = set(case.get("expected_doc_ids", []))
             if (
                 case.get("status") == "human_approved"
+                and case.get('answerable') is True
+                and bool(case.get('expected_citations') or case.get('relevant_chunk_ids'))
                 and expected
                 and expected <= corpus_docs
             ):
@@ -52,14 +54,18 @@ def main() -> None:
     chosen = []
     seen = set()
     family_order = ["TT-79-2024-BCA", "LAW-DUONGBO-2024", "TT-47-2024-BGTVT", "ND-168-2024", "TT-65-2024-BCA"]
-    for family in family_order:
-        for case in eligible:
-            if family in case.get("expected_doc_ids", []) and case["id"] not in seen:
-                chosen.append(case)
-                seen.add(case["id"])
-                if len(chosen) == 30:
+    while len(chosen) < 30:
+        before = len(chosen)
+        for family in family_order:
+            for case in eligible:
+                intent = case.get('intent_group_id') or case.get('intent_id') or case['question']
+                if family in case.get('expected_doc_ids', []) and intent not in seen:
+                    chosen.append(case)
+                    seen.add(intent)
                     break
-        if len(chosen) == 30:
+            if len(chosen) == 30:
+                break
+        if len(chosen) == before:
             break
     if len(chosen) != 30:
         raise SystemExit(f"legacy_selection_not_exact_30:{len(chosen)}")
@@ -78,10 +84,18 @@ def main() -> None:
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "cases.json").write_text(json.dumps(cases, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    safe = []
+    for case in cases:
+        safe.append({'id':case['id'], 'question':case['question'],
+            'split':case.get('split','bounded'), 'reasoning_type':case.get('reasoning_type',case.get('category')),
+            'answerable':case.get('answerable',case.get('expected_status')!='unknown_applicability')})
+    (OUT/'live-fixture.json').write_text(json.dumps({'cases':safe},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     manifest = {
         "schema_version": 1,
         "name": "bounded-demo-gold60",
-        "scope": "19 locked demo PDFs / pinned corpus only",
+        "scope": "20 hash-verified existing demo PDFs / pinned corpus only",
+        "pdf_inventory": "reports/current-law-v1/bounded-demo-pdf-inventory.json",
+        "scope_count_correction": "The earlier 19-PDF label was a counting error; source inventory confirms 20 existing distinct physical PDFs. No sources added by this correction.",
         "case_count": 60,
         "temporal_source_reviewed": 30,
         "legacy_human_approved_reused": 30,

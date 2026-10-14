@@ -1,14 +1,16 @@
 {
   "schema_version": 1,
   "name": "bounded-demo-gold60",
-  "scope": "19 locked demo PDFs / pinned corpus only",
+  "scope": "20 hash-verified existing demo PDFs / pinned corpus only",
+  "pdf_inventory": "reports/current-law-v1/bounded-demo-pdf-inventory.json",
+  "scope_count_correction": "The earlier 19-PDF label was a counting error; source inventory confirms 20 existing distinct physical PDFs. No sources added by this correction.",
   "case_count": 60,
   "temporal_source_reviewed": 30,
   "legacy_human_approved_reused": 30,
   "current_law_certified": false,
   "production_promotion": false,
   "corpus_sha256": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e",
-  "cases_sha256": "7c4ca4c5c14c0b5aac994b2f4e9c81d55dff9be6526695c3b59bd0bd5747cf86",
+  "cases_sha256": "acda9fc5a65ba7fd58746b88fbba7914a77cfd5ae77c3646e6d3ad3f0924ee3f",
   "inputs": {
     "temporal": "reports\\validity-current-v1\\temporal-gold-v2\\provisional-temporal-gold.json",
     "temporal_adjudication": "reports\\current-law-v1\\g4-source-relative-adjudication.json",

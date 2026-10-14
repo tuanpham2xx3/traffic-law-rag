@@ -2768,6 +2768,237 @@
     "current_law_certified": false
   },
   {
+    "id": "gqv2_ret_law_duongbo_road_components",
+    "intent_id": "legacy_theo_luat_uong_bo_uong_bo_bao_gom_nhung_gi",
+    "legacy_id": "ret_law_duongbo_road_components",
+    "legacy_dataset": "retrieval-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Theo Luật Đường bộ, đường bộ bao gồm những gì?",
+    "answerable": true,
+    "domain": "road_infrastructure",
+    "reasoning_type": "single_hop",
+    "difficulty": "easy",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "LAW-DUONGBO-2024"
+    ],
+    "relevant_chunk_ids": [
+      "LAW-DUONGBO-2024::dieu_2::khoan_2::0005"
+    ],
+    "expected_answer": "Đường bộ bao gồm: đường, cầu đường bộ, cống đường bộ, hầm đường bộ, bến phà đường bộ, cầu phao đường bộ, đường cứu nạn và các công trình phụ trợ gắn liền với đường bộ",
+    "required_facts": [
+      {
+        "text": "Đường bộ bao gồm: đường, cầu đường bộ, cống đường bộ, hầm đường bộ, bến phà đường bộ, cầu phao đường bộ, đường cứu nạn và các công trình phụ trợ gắn liền với đường bộ",
+        "supported_by": [
+          "LAW-DUONGBO-2024::dieu_2::khoan_2::0005"
+        ]
+      }
+    ],
+    "forbidden_claims": [],
+    "expected_citations": [
+      "LAW-DUONGBO-2024::dieu_2::khoan_2::0005"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "draft_checksum": "9d8e1948cbc447b9285cf53f63130dbc6d26961992681bfbbff6ee404a9ebe2e",
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_ret_tt47_motorbike_emission_over_5_years",
+    "intent_id": "legacy_xe_mo_to_tren_5_nam_thi_kiem_inh_khi_thai_can_mang_xe_va_xuat_trinh_giay",
+    "legacy_id": "ret_tt47_motorbike_emission_over_5_years",
+    "legacy_dataset": "retrieval-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Đối với xe mô tô, xe gắn máy có thời gian tính từ năm sản xuất trên 05 năm, chủ xe phải thực hiện kiểm định khí thải ở đâu và được xuất trình một trong những giấy tờ nào?",
+    "answerable": true,
+    "domain": "inspection",
+    "reasoning_type": "single_hop",
+    "difficulty": "hard",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "TT-47-2024-BGTVT"
+    ],
+    "relevant_chunk_ids": [
+      "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226",
+      "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0227"
+    ],
+    "expected_answer": "Chủ xe mô tô, xe gắn máy có thời gian tính từ năm sản xuất trên 05 năm phải mang xe đến cơ sở đăng kiểm để kiểm định khí thải. Chủ xe xuất trình một trong các giấy tờ: bản chính chứng nhận đăng ký xe; bản sao có chứng thực hoặc bản sao điện tử được chứng thực từ bản chính chứng nhận đăng ký xe; hoặc bản chính giấy hẹn cấp chứng nhận đăng ký xe. Nếu nộp hồ sơ trực tiếp, cơ sở đăng kiểm kiểm định ngay trong ngày nhận đủ hồ sơ. Nếu nộp qua hệ thống trực tuyến, cơ sở đăng kiểm xác nhận lịch hẹn, thông báo thời gian kiểm định và khi chủ xe đưa xe đến thì thực hiện theo quy trình trực tiếp.",
+    "required_facts": [
+      {
+        "text": "Xe mô tô, xe gắn máy trên 05 năm tính từ năm sản xuất phải mang đến cơ sở đăng kiểm để kiểm định khí thải.",
+        "supported_by": [
+          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226"
+        ]
+      },
+      {
+        "text": "Chủ xe xuất trình một trong ba loại giấy tờ: bản chính chứng nhận đăng ký xe; bản sao chứng thực hoặc bản sao điện tử chứng thực; hoặc bản chính giấy hẹn cấp chứng nhận đăng ký xe.",
+        "supported_by": [
+          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226"
+        ]
+      },
+      {
+        "text": "Nộp hồ sơ trực tiếp thì cơ sở đăng kiểm kiểm định khí thải ngay trong ngày nhận đủ hồ sơ.",
+        "supported_by": [
+          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226"
+        ]
+      },
+      {
+        "text": "Nộp hồ sơ trực tuyến thì cơ sở đăng kiểm xác nhận lịch hẹn, thông báo thời gian và khi chủ xe đưa xe đến thì thực hiện theo quy định tại điểm a.",
+        "supported_by": [
+          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0227"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Nộp online là được kiểm định hoàn toàn từ xa, không cần đưa xe đến cơ sở đăng kiểm.",
+      "Chủ xe phải xuất trình đồng thời tất cả giấy tờ được liệt kê.",
+      "Bản sao không chứng thực luôn được chấp nhận."
+    ],
+    "expected_citations": [
+      "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226",
+      "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0227"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "dedup-source-quality-polish-2026-06-26"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "draft_checksum": "8b5555d5933d20e830003514a3f00f21e8fbe386f5ba49a5d330c1d215fbcba7",
+    "case_version": 2,
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_ret_nd168_alcohol_over_80",
+    "intent_id": "legacy_o_to_co_nong_o_con_vuot_qua_80_mg_100_ml_mau_thi_muc_phat_tien_trong_ngu",
+    "legacy_id": "ret_nd168_alcohol_over_80",
+    "legacy_dataset": "retrieval-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô có nồng độ cồn vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở bị phạt tiền bao nhiêu?",
+    "answerable": true,
+    "domain": "sanctions",
+    "reasoning_type": "single_hop",
+    "difficulty": "medium",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "ND-168-2024"
+    ],
+    "relevant_chunk_ids": [
+      "ND-168-2024::dieu_6::khoan_11::diem_a::0115"
+    ],
+    "expected_answer": "Người điều khiển xe ô tô thực hiện hành vi này bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng.",
+    "required_facts": [
+      {
+        "text": "Ngưỡng vi phạm là nồng độ cồn vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở.",
+        "supported_by": [
+          "ND-168-2024::dieu_6::khoan_11::diem_a::0115"
+        ]
+      },
+      {
+        "text": "Mức phạt tiền đối với người điều khiển xe ô tô là từ 30.000.000 đồng đến 40.000.000 đồng.",
+        "supported_by": [
+          "ND-168-2024::dieu_6::khoan_11::diem_a::0115"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Mức phạt này áp dụng cho mọi loại phương tiện.",
+      "Nồng độ cồn đúng bằng 80 miligam/100 mililít máu thuộc trường hợp vượt quá 80 miligam."
+    ],
+    "expected_citations": [
+      "ND-168-2024::dieu_6::khoan_11::diem_a::0115"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "pilot-subagent-review-2026-06-24"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "draft_checksum": "f351561e421f46bfdd971011d905997948f09b535cd760e95e66051aca741eac",
+    "case_version": 2,
+    "intent_group_id": "alcohol_over_80_penalty",
+    "evaluation_layer": "retrieval",
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_ret_tt65_scope_restore_points",
+    "intent_id": "legacy_thong_tu_65_quy_inh_viec_gi_lien_quan_en_nguoi_bi_tru_het_iem_giay_phep_",
+    "legacy_id": "ret_tt65_scope_restore_points",
+    "legacy_dataset": "retrieval-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Thông tư 65 quy định việc gì liên quan đến người bị trừ hết điểm giấy phép lái xe?",
+    "answerable": true,
+    "domain": "license_points_recovery",
+    "reasoning_type": "single_hop",
+    "difficulty": "easy",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "TT-65-2024-BCA"
+    ],
+    "relevant_chunk_ids": [
+      "TT-65-2024-BCA::dieu_1::0002"
+    ],
+    "expected_answer": "quy định kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ đối với người có giấy phép lái xe bị trừ hết điểm để được phục hồi điểm giấy phép lái xe",
+    "required_facts": [
+      {
+        "text": "quy định kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ đối với người có giấy phép lái xe bị trừ hết điểm để được phục hồi điểm giấy phép lái xe",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_1::0002"
+        ]
+      }
+    ],
+    "forbidden_claims": [],
+    "expected_citations": [
+      "TT-65-2024-BCA::dieu_1::0002"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "draft_checksum": "08d74f4345595c8c96386e507235e800f873b015fd33e3e935a7575dacf62ad4",
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
     "id": "gqv2_ret_tt79_partial_online_plate_issue",
     "intent_id": "legacy_ang_ky_xe_truc_tuyen_mot_phan_thi_khi_nao_uoc_cap_bien_so",
     "legacy_id": "ret_tt79_partial_online_plate_issue",
@@ -2838,6 +3069,259 @@
     "current_law_certified": false
   },
   {
+    "id": "gqv2_ret_law_duongbo_infrastructure_protection",
+    "intent_id": "legacy_nguoi_quan_ly_su_dung_uong_bo_phai_lam_gi_khi_phat_hien_cong_trinh_hu_ho",
+    "legacy_id": "ret_law_duongbo_infrastructure_protection",
+    "legacy_dataset": "retrieval-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Người quản lý, sử dụng đường bộ phải làm gì khi phát hiện công trình hư hỏng có nguy cơ mất an toàn?",
+    "answerable": true,
+    "domain": "road_infrastructure",
+    "reasoning_type": "single_hop",
+    "difficulty": "medium",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "LAW-DUONGBO-2024"
+    ],
+    "relevant_chunk_ids": [
+      "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207"
+    ],
+    "expected_answer": "trường hợp phát hiện công trình bị hư hỏng, nguy cơ gây ra sự cố công trình, nguy cơ mất an toàn giao thông đường bộ thì phải xử lý, sửa chữa, khắc phục kịp thời",
+    "required_facts": [
+      {
+        "text": "trường hợp phát hiện công trình bị hư hỏng, nguy cơ gây ra sự cố công trình, nguy cơ mất an toàn giao thông đường bộ thì phải xử lý, sửa chữa, khắc phục kịp thời",
+        "supported_by": [
+          "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207"
+        ]
+      }
+    ],
+    "forbidden_claims": [],
+    "expected_citations": [
+      "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "draft_checksum": "e80a1ddd8dd8294de06b0e8cbff3546159cb74d3499f94cbcbc40bfdfb4de827",
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_rag_tt47_motorbike_emission_over_5_years",
+    "intent_id": "legacy_xe_mo_to_tren_5_nam_i_kiem_inh_khi_thai_thi_chu_xe_phai_xuat_trinh_giay_",
+    "legacy_id": "rag_tt47_motorbike_emission_over_5_years",
+    "legacy_dataset": "rag-answer-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Nếu chủ xe mô tô trên 05 năm nộp hồ sơ kiểm định khí thải qua hệ thống trực tuyến, cơ sở đăng kiểm phải phản hồi gì trước khi chủ xe đưa xe đến?",
+    "answerable": true,
+    "domain": "inspection",
+    "reasoning_type": "single_hop",
+    "difficulty": "hard",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "TT-47-2024-BGTVT"
+    ],
+    "relevant_chunk_ids": [
+      "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
+    ],
+    "expected_answer": "Trường hợp nộp hồ sơ qua hệ thống trực tuyến, cơ sở đăng kiểm xác nhận lịch hẹn kiểm định khí thải và đồng thời thông báo cho chủ xe về thời gian thực hiện kiểm định khí thải xe mô tô, xe gắn máy. Khi chủ xe đưa xe đến, cơ sở đăng kiểm thực hiện theo quy trình của trường hợp nộp hồ sơ trực tiếp.",
+    "required_facts": [
+      {
+        "text": "Quy định áp dụng trong trường hợp nộp hồ sơ kiểm định khí thải qua hệ thống trực tuyến.",
+        "supported_by": [
+          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
+        ]
+      },
+      {
+        "text": "Cơ sở đăng kiểm xác nhận lịch hẹn kiểm định khí thải.",
+        "supported_by": [
+          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
+        ]
+      },
+      {
+        "text": "Cơ sở đăng kiểm thông báo với chủ xe về thời gian thực hiện kiểm định khí thải.",
+        "supported_by": [
+          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
+        ]
+      },
+      {
+        "text": "Khi chủ xe đưa xe đến thì cơ sở đăng kiểm thực hiện theo quy định tại điểm a khoản này.",
+        "supported_by": [
+          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Nộp hồ sơ trực tuyến là được cấp chứng nhận mà không cần đưa xe đến.",
+      "Cơ sở đăng kiểm phải kiểm định ngay trong ngày nhận hồ sơ trực tuyến."
+    ],
+    "expected_citations": [
+      "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "dedup-quality-pass-2026-06-26"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "draft_checksum": "e24ecb1342667c935c530b0888476c5ff9eb0de7b15b6bf759effe6c9214fcea",
+    "evaluation_metadata": {
+      "intent_group": "tt47_motorbike_emission_over_5_years",
+      "evaluation_layer": "paraphrase",
+      "independent_intent_weight": 0
+    },
+    "case_version": 4,
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_ret_nd168_refuse_alcohol_test",
+    "intent_id": "legacy_khong_chap_hanh_yeu_cau_kiem_tra_nong_o_con_thi_tim_o_chunk_nao",
+    "legacy_id": "ret_nd168_refuse_alcohol_test",
+    "legacy_dataset": "retrieval-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô không chấp hành yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ bị phạt tiền bao nhiêu?",
+    "answerable": true,
+    "domain": "sanctions",
+    "reasoning_type": "single_hop",
+    "difficulty": "easy",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "ND-168-2024"
+    ],
+    "relevant_chunk_ids": [
+      "ND-168-2024::dieu_6::khoan_11::diem_b::0116"
+    ],
+    "expected_answer": "Người điều khiển xe ô tô không chấp hành yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng.",
+    "required_facts": [
+      {
+        "text": "Hành vi bị xử phạt là không chấp hành yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ.",
+        "supported_by": [
+          "ND-168-2024::dieu_6::khoan_11::diem_b::0116"
+        ]
+      },
+      {
+        "text": "Mức phạt tiền đối với người điều khiển xe ô tô là từ 30.000.000 đồng đến 40.000.000 đồng.",
+        "supported_by": [
+          "ND-168-2024::dieu_6::khoan_11::diem_b::0116"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Mức phạt này áp dụng cho mọi loại phương tiện.",
+      "Chỉ người đã được xác định có nồng độ cồn mới bị phạt khi từ chối kiểm tra."
+    ],
+    "expected_citations": [
+      "ND-168-2024::dieu_6::khoan_11::diem_b::0116"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "pilot-subagent-review-2026-06-24"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "draft_checksum": "d5f336fc1b5c1cb299df0b54b4f20a90029fcb15cbca1484dc316c03f9f0c9ec",
+    "case_version": 2,
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_ret_tt65_motorbike_restore_points",
+    "intent_id": "legacy_nguoi_co_gplx_mo_to_bi_tru_het_iem_can_at_noi_dung_nao_e_uoc_phuc_hoi_ie",
+    "legacy_id": "ret_tt65_motorbike_restore_points",
+    "legacy_dataset": "retrieval-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Người có GPLX mô tô bị trừ hết điểm cần đạt nội dung nào để được phục hồi điểm, và ngưỡng đạt lý thuyết tương ứng với hạng A1 hoặc hạng A/B1 là bao nhiêu?",
+    "answerable": true,
+    "domain": "license_points_recovery",
+    "reasoning_type": "single_hop",
+    "difficulty": "medium",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "TT-65-2024-BCA"
+    ],
+    "relevant_chunk_ids": [
+      "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023"
+    ],
+    "expected_answer": "GPLX mô tô bị trừ hết điểm được phục hồi khi có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu. Với hạng A1, bài lý thuyết 25 câu trong 19 phút, đạt từ 21/25 điểm trở lên và không sai câu điểm liệt. Với hạng A hoặc B1, bài lý thuyết 25 câu trong 19 phút, đạt từ 23/25 điểm trở lên và không sai câu điểm liệt.",
+    "required_facts": [
+      {
+        "text": "GPLX mô tô bị trừ hết điểm được phục hồi khi có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu.",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029"
+        ]
+      },
+      {
+        "text": "Hạng A1 làm bài 25 câu trong 19 phút, đạt từ 21/25 điểm trở lên và không sai câu điểm liệt.",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+        ]
+      },
+      {
+        "text": "Hạng A, B1 làm bài 25 câu trong 19 phút, đạt từ 23/25 điểm trở lên và không sai câu điểm liệt.",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "GPLX mô tô bắt buộc phải đạt bài kiểm tra mô phỏng.",
+      "Chỉ nói đạt lý thuyết chung chung mà không nêu ngưỡng điểm khi câu hỏi yêu cầu."
+    ],
+    "expected_citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "dedup-source-quality-polish-2026-06-26"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "draft_checksum": "b7a8a9a8de26544f76ca6cf0f19e29dee02502e84e766304d55aeffae4c6661e",
+    "intent_group_id": "motorbike_restore_points",
+    "evaluation_layer": "retrieval",
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
     "id": "gqv2_ret_tt79_registration_recall_procedure",
     "intent_id": "legacy_muon_thu_hoi_chung_nhan_ang_ky_xe_va_bien_so_thi_chu_xe_ke_khai_o_au",
     "legacy_id": "ret_tt79_registration_recall_procedure",
@@ -2893,764 +3377,6 @@
     },
     "draft_checksum": "e0e60fa2bb26bc8e55b2e3057a9974c2d90829111e436749f6767a372e05263c",
     "case_version": 2,
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_rag_tt79_online_registration_no_vehicle_check",
-    "intent_id": "legacy_ang_ky_xe_moi_online_toan_trinh_co_can_ua_xe_en_kiem_tra_khong",
-    "legacy_id": "rag_tt79_online_registration_no_vehicle_check",
-    "legacy_dataset": "rag-answer-gold-set",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Khi công dân Việt Nam đăng ký xe mới trực tuyến toàn trình, lúc nhận kết quả phải nộp giấy tờ chất lượng nào cho xe sản xuất lắp ráp và xe nhập khẩu; nếu không có bản giấy thì xử lý ra sao?",
-    "answerable": true,
-    "domain": "vehicle_registration",
-    "reasoning_type": "single_hop",
-    "difficulty": "medium",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "TT-79-2024-BCA"
-    ],
-    "relevant_chunk_ids": [
-      "TT-79-2024-BCA::dieu_6::khoan_3::0042"
-    ],
-    "expected_answer": "Khi nhận kết quả, chủ xe phải nộp giấy tờ chất lượng tương ứng có dán bản chà số máy, số khung và đóng dấu giáp lai: với xe sản xuất, lắp ráp là phiếu kiểm tra chất lượng xuất xưởng; với xe nhập khẩu là giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu. Nếu không có bản giấy thì nộp bản in từ hệ thống cơ sở dữ liệu điện tử theo quy định.",
-    "required_facts": [
-      {
-        "text": "Câu hỏi chỉ áp dụng cho trường hợp công dân Việt Nam cấp mới đăng ký, biển số xe sản xuất, lắp ráp hoặc xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_6::khoan_3::0042"
-        ]
-      },
-      {
-        "text": "Với xe sản xuất, lắp ráp, khi nhận kết quả phải nộp phiếu kiểm tra chất lượng xuất xưởng có dán bản chà số máy, số khung và đóng dấu giáp lai của cơ sở sản xuất xe.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_6::khoan_3::0042"
-        ]
-      },
-      {
-        "text": "Với xe nhập khẩu, khi nhận kết quả phải nộp giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu, có dán bản chà số máy, số khung và đóng dấu giáp lai của đơn vị nhập khẩu xe.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_6::khoan_3::0042"
-        ]
-      },
-      {
-        "text": "Nếu không có bản giấy thì nộp bản in từ hệ thống cơ sở dữ liệu điện tử theo quy định.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_6::khoan_3::0042"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Khi nhận kết quả đăng ký trực tuyến toàn trình thì không phải nộp giấy tờ chất lượng.",
-      "Xe sản xuất lắp ráp và xe nhập khẩu dùng cùng một loại giấy tờ chất lượng.",
-      "Bản chà số máy, số khung không cần dấu giáp lai."
-    ],
-    "expected_citations": [
-      "TT-79-2024-BCA::dieu_6::khoan_3::0042"
-    ],
-    "source_provenance": {
-      "origin": "legacy-migration",
-      "author": "legacy-fixture",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "dedup-quality-pass-2026-06-26"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "draft_checksum": "fa967c88a649e8224e25ac07e4bcd0fb4c480c19d345c26f7c09b809bf4c5859",
-    "case_version": 4,
-    "intent_group_id": "online_registration_no_vehicle_check",
-    "evaluation_layer": "answer",
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_val_tt79_effective_from_2025",
-    "intent_id": "legacy_thong_tu_79_2024_tt_bca_ve_ang_ky_xe_co_hieu_luc_tu_ngay_nao",
-    "legacy_id": "val_tt79_effective_from_2025",
-    "legacy_dataset": "validity-gold-set",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?",
-    "answerable": true,
-    "domain": "validity_effective_date",
-    "reasoning_type": "temporal",
-    "difficulty": "easy",
-    "as_of_date": "2025-01-02",
-    "expected_doc_ids": [
-      "TT-79-2024-BCA"
-    ],
-    "relevant_chunk_ids": [
-      "TT-79-2024-BCA::dieu_38::khoan_1::0314"
-    ],
-    "expected_answer": "Thông tư 79/2024/TT-BCA có hiệu lực thi hành từ ngày 01/01/2025.",
-    "required_facts": [
-      {
-        "text": "Ngày có hiệu lực của Thông tư 79/2024/TT-BCA là 01/01/2025.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_38::khoan_1::0314"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Thông tư có hiệu lực từ ngày ký.",
-      "Mọi điều khoản chuyển tiếp đều kết thúc ngày 01/01/2025."
-    ],
-    "expected_citations": [
-      "TT-79-2024-BCA::dieu_38::khoan_1::0314"
-    ],
-    "source_provenance": {
-      "origin": "legacy-migration",
-      "author": "legacy-fixture",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "batch-correction"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "expected_status_at_query_time": "active",
-    "expected_effective_date": "2025-01-01",
-    "draft_checksum": "88dfa2656ef4096b7152ff0c33ad0122600dd6adafbc375e2d7b236d18f063a5",
-    "evaluation_metadata": {
-      "intent_group": "tt79_effective_date",
-      "evaluation_layer": "atomic",
-      "independent_intent_weight": 1
-    },
-    "case_version": 2,
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_val_tt79_repeals_tt24_with_exception",
-    "intent_id": "legacy_thong_tu_79_2024_tt_bca_bai_bo_thong_tu_24_2023_tt_bca_nhu_the_nao",
-    "legacy_id": "val_tt79_repeals_tt24_with_exception",
-    "legacy_dataset": "validity-gold-set",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA với ngoại lệ chuyển tiếp nào cho xe máy chuyên dùng?",
-    "answerable": true,
-    "domain": "validity_repeal",
-    "reasoning_type": "temporal",
-    "difficulty": "medium",
-    "as_of_date": "2025-02-01",
-    "expected_doc_ids": [
-      "TT-79-2024-BCA"
-    ],
-    "relevant_chunk_ids": [
-      "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315",
-      "TT-79-2024-BCA::dieu_39::khoan_7::0324"
-    ],
-    "expected_answer": "Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA, trừ trường hợp tại khoản 7 Điều 39: chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành giao thông vận tải cấp trước 01/01/2025 được tiếp tục sử dụng đến hết 31/12/2026; từ 01/01/2027 phải dùng theo Thông tư 79.",
-    "required_facts": [
-      {
-        "text": "Thông tư 24/2023/TT-BCA bị bãi bỏ nhưng có ngoại lệ khoản 7 Điều 39.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315"
-        ]
-      },
-      {
-        "text": "Ngoại lệ áp dụng cho giấy và biển số xe máy chuyên dùng do ngành giao thông vận tải cấp trước 01/01/2025 đến hết 31/12/2026.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_39::khoan_7::0324"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Thông tư 24/2023/TT-BCA tiếp tục có hiệu lực toàn bộ.",
-      "Ngoại lệ áp dụng cho mọi xe đã đăng ký trước năm 2025."
-    ],
-    "expected_citations": [
-      "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315",
-      "TT-79-2024-BCA::dieu_39::khoan_7::0324"
-    ],
-    "source_provenance": {
-      "origin": "legacy-migration",
-      "author": "legacy-fixture",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "batch-correction"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "expected_status_at_query_time": "active",
-    "expected_relationships": [
-      {
-        "type": "repeals",
-        "source_doc_id": "TT-79-2024-BCA",
-        "target_doc_id": "TT-24-2023-BCA",
-        "exception": "Trừ khoản 7 Điều 39 Thông tư 24/2023/TT-BCA."
-      }
-    ],
-    "draft_checksum": "2ea77c3ee3dd566d3b87a21a723c8fb3214b75d3e90466076bb02dc70053ecac",
-    "evaluation_metadata": {
-      "intent_group": "tt79_special_machinery_transition",
-      "evaluation_layer": "legal_effect_relation",
-      "atomic_credit_weight": 0,
-      "composition_credit_weight": 1
-    },
-    "case_version": 2,
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_val_tt79_old_machine_registration_until_2026",
-    "intent_id": "legacy_giay_chung_nhan_ang_ky_xe_may_chuyen_dung_a_cap_truoc_01_01_2025_con_dun",
-    "legacy_id": "val_tt79_old_machine_registration_until_2026",
-    "legacy_dataset": "validity-gold-set",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước 01/01/2025 được sử dụng đến khi nào, và từ 01/01/2027 phải xử lý ra sao?",
-    "answerable": true,
-    "domain": "validity_transition",
-    "reasoning_type": "temporal",
-    "difficulty": "hard",
-    "as_of_date": "2025-06-01",
-    "expected_doc_ids": [
-      "TT-79-2024-BCA"
-    ],
-    "relevant_chunk_ids": [
-      "TT-79-2024-BCA::dieu_39::khoan_7::0324"
-    ],
-    "expected_answer": "Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước 01/01/2025 được tiếp tục sử dụng đến hết 31/12/2026. Từ 01/01/2027 phải sử dụng chứng nhận đăng ký xe và biển số xe theo quy định tại Thông tư 79/2024/TT-BCA.",
-    "required_facts": [
-      {
-        "text": "Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước 01/01/2025 được sử dụng đến hết 31/12/2026.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_39::khoan_7::0324"
-        ]
-      },
-      {
-        "text": "Từ 01/01/2027 phải sử dụng chứng nhận đăng ký xe và biển số xe theo quy định tại Thông tư 79/2024/TT-BCA.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_39::khoan_7::0324"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Giấy và biển số cũ được dùng vô thời hạn.",
-      "Quy tắc áp dụng cho xe do bất kỳ cơ quan nào cấp trước 01/01/2025."
-    ],
-    "expected_citations": [
-      "TT-79-2024-BCA::dieu_39::khoan_7::0324"
-    ],
-    "source_provenance": {
-      "origin": "legacy-migration",
-      "author": "legacy-fixture",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "batch-correction"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "expected_status_at_query_time": "transitional",
-    "expected_valid_until": "2026-12-31",
-    "draft_checksum": "3b3543109785deeb04c5ec951a135d7e317540dc3c64a346e610e111fd04ccdc",
-    "evaluation_metadata": {
-      "intent_group": "tt79_special_machinery_transition",
-      "evaluation_layer": "atomic_transition",
-      "independent_intent_weight": 1
-    },
-    "case_version": 3,
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_mh_vehicle_registration_expired_exchange",
-    "intent_id": "legacy_compare_reissue_certificate_and_plate_deadlines",
-    "legacy_id": "mh_vehicle_registration_expired_exchange",
-    "legacy_dataset": "multihop-gold-set",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Cấp lại chứng nhận đăng ký xe và cấp lại biển số xe có cùng quy trình thời hạn xác minh, cấp lại không?",
-    "answerable": true,
-    "domain": "vehicle_registration",
-    "reasoning_type": "multi_hop",
-    "difficulty": "hard",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "TT-79-2024-BCA"
-    ],
-    "relevant_chunk_ids": [
-      "TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0051",
-      "TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0054"
-    ],
-    "expected_answer": "Có. Cả hai trường hợp đều phải xác minh trong 30 ngày kể từ ngày nhận đủ hồ sơ hợp lệ; sau xác minh, nếu đủ điều kiện thì cấp lại trong 02 ngày làm việc.",
-    "required_facts": [
-      {
-        "text": "Cấp lại chứng nhận đăng ký xe có 30 ngày xác minh và 02 ngày làm việc để cấp sau khi đủ điều kiện.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0051"
-        ]
-      },
-      {
-        "text": "Cấp lại biển số xe có 30 ngày xác minh và 02 ngày làm việc để cấp sau khi đủ điều kiện.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0054"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Cả hai trường hợp đều được cấp ngay không cần xác minh.",
-      "Thời hạn 30 ngày tính từ khi nộp hồ sơ chưa hợp lệ."
-    ],
-    "expected_citations": [
-      "TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0051",
-      "TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0054"
-    ],
-    "source_provenance": {
-      "origin": "legacy-migration",
-      "author": "legacy-fixture",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "batch-correction"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "expected_hops": [
-      "Luật TTATGTĐB xác định chứng nhận đăng ký xe hoặc biển số xe hết hạn là trường hợp đổi.",
-      "Thông tư 79 quy định thời hạn 30 ngày để chủ xe làm thủ tục đổi hoặc thu hồi.",
-      "Thông tư 79 nêu đổi chứng nhận đăng ký xe khi chứng nhận hết hạn sử dụng."
-    ],
-    "draft_checksum": "89e40378371f6ca46a6ae61ab85907001eebc9d50e41969e207ed0f941823438",
-    "case_version": 2,
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_new_dev_004_tt79_repeals_tt28_article2",
-    "intent_id": "tt79_repeal_article2_tt28",
-    "backlog_slot_id": "gqv2_slot_004",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Thông tư 79/2024/TT-BCA có bãi bỏ Điều 2 Thông tư 28/2024/TT-BCA không?",
-    "answerable": true,
-    "domain": "validity_repeal",
-    "reasoning_type": "single_hop",
-    "difficulty": "easy",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "TT-79-2024-BCA"
-    ],
-    "relevant_chunk_ids": [
-      "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0316"
-    ],
-    "expected_answer": "Có. Khoản 2 Điều 38 Thông tư 79/2024/TT-BCA bãi bỏ Điều 2 Thông tư 28/2024/TT-BCA.",
-    "required_facts": [
-      {
-        "text": "Điều 2 Thông tư 28/2024/TT-BCA bị bãi bỏ.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0316"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Toàn bộ Thông tư 28/2024/TT-BCA bị bãi bỏ."
-    ],
-    "expected_citations": [
-      "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0316"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "A2-gold-question-author",
-      "verified_against": "corpus_v1",
-      "verified_at": null
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_new_dev_009_registration_submission_channels",
-    "intent_id": "vehicle_registration_submission_channels",
-    "backlog_slot_id": "gqv2_slot_009",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Hồ sơ đăng ký xe có thể kê khai, nộp qua những hình thức nào?",
-    "answerable": true,
-    "domain": "vehicle_registration",
-    "reasoning_type": "single_hop",
-    "difficulty": "easy",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "TT-79-2024-BCA"
-    ],
-    "relevant_chunk_ids": [
-      "TT-79-2024-BCA::dieu_3::khoan_4::diem_a::0014",
-      "TT-79-2024-BCA::dieu_3::khoan_4::diem_b::0015",
-      "TT-79-2024-BCA::dieu_3::khoan_4::diem_c::0016"
-    ],
-    "expected_answer": "Có thể qua cổng dịch vụ công, qua Ứng dụng định danh quốc gia hoặc trực tiếp tại cơ quan đăng ký xe.",
-    "required_facts": [
-      {
-        "text": "Hồ sơ có thể được kê khai, nộp qua cổng dịch vụ công, ứng dụng định danh quốc gia hoặc trực tiếp tại cơ quan đăng ký xe.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_3::khoan_4::diem_a::0014",
-          "TT-79-2024-BCA::dieu_3::khoan_4::diem_b::0015",
-          "TT-79-2024-BCA::dieu_3::khoan_4::diem_c::0016"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Chỉ được nộp trực tuyến.",
-      "Chỉ được nộp trực tiếp."
-    ],
-    "expected_citations": [
-      "TT-79-2024-BCA::dieu_3::khoan_4::diem_a::0014",
-      "TT-79-2024-BCA::dieu_3::khoan_4::diem_b::0015",
-      "TT-79-2024-BCA::dieu_3::khoan_4::diem_c::0016"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "A2-gold-question-author",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "2026-06-24"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "case_version": 2,
-    "draft_checksum": "45e75c0c92549a2149240d584a6dbda2d4114a1ba0cd3cf06abd29aeaaa3df05",
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_new_dev_015_unresolved_violation_registration",
-    "intent_id": "unresolved_traffic_violation_blocks_registration",
-    "backlog_slot_id": "gqv2_slot_015",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Chủ xe chưa thực hiện xong yêu cầu giải quyết vi phạm giao thông thì phương tiện vi phạm có được làm đăng ký không?",
-    "answerable": true,
-    "domain": "validity_action_required",
-    "reasoning_type": "single_hop",
-    "difficulty": "medium",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "TT-79-2024-BCA"
-    ],
-    "relevant_chunk_ids": [
-      "TT-79-2024-BCA::dieu_3::khoan_10::0022"
-    ],
-    "expected_answer": "Không được làm đăng ký cho phương tiện vi phạm cho đến khi tổ chức, cá nhân thực hiện xong yêu cầu của cơ quan có thẩm quyền về vụ việc vi phạm hành chính đó.",
-    "required_facts": [
-      {
-        "text": "Chưa hoàn tất yêu cầu giải quyết vi phạm thì chưa được giải quyết đăng ký chính phương tiện vi phạm.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_3::khoan_10::0022"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Bị cấm đăng ký vĩnh viễn.",
-      "Mọi phương tiện khác của chủ xe đều mặc nhiên bị cấm đăng ký."
-    ],
-    "expected_citations": [
-      "TT-79-2024-BCA::dieu_3::khoan_10::0022"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "A2-gold-question-author",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "human-rejection-fix-2026-06-26"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_new_dev_022_registration_fee_payment",
-    "intent_id": "vehicle_registration_fee_payment_methods",
-    "backlog_slot_id": "gqv2_slot_022",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Lệ phí đăng ký xe có thể nộp bằng những cách nào?",
-    "answerable": true,
-    "domain": "vehicle_registration",
-    "reasoning_type": "single_hop",
-    "difficulty": "easy",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "TT-79-2024-BCA"
-    ],
-    "relevant_chunk_ids": [
-      "TT-79-2024-BCA::dieu_3::khoan_5::0017"
-    ],
-    "expected_answer": "Có thể nộp qua ngân hàng hoặc trung gian thanh toán đã kết nối, tích hợp dịch vụ thanh toán trực tuyến trên cổng dịch vụ công, hoặc nộp trực tiếp tại cơ quan đăng ký xe.",
-    "required_facts": [
-      {
-        "text": "Có hình thức thanh toán trực tuyến qua đơn vị kết nối và hình thức nộp trực tiếp.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_3::khoan_5::0017"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Chỉ được trả tiền mặt.",
-      "Chỉ được thanh toán trực tuyến."
-    ],
-    "expected_citations": [
-      "TT-79-2024-BCA::dieu_3::khoan_5::0017"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "A2-gold-question-author",
-      "verified_against": "corpus_v1",
-      "verified_at": null
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_val_035_online_registration_vehicle_check",
-    "intent_id": "val_online_registration_general_rule_exception",
-    "split": "validation",
-    "status": "human_approved",
-    "question": "Quy tắc chung khi cấp mới đăng ký xe là phải đưa xe đến kiểm tra, vậy công dân Việt Nam đăng ký trực tuyến toàn trình cho xe sản xuất, lắp ráp hoặc nhập khẩu có ngoại lệ gì và khi nhận kết quả phải nộp gì?",
-    "answerable": true,
-    "domain": "vehicle_registration",
-    "reasoning_type": "multi_hop",
-    "difficulty": "hard",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "TT-79-2024-BCA"
-    ],
-    "relevant_chunk_ids": [
-      "TT-79-2024-BCA::dieu_6::khoan_2::0044",
-      "TT-79-2024-BCA::dieu_6::khoan_3::0045"
-    ],
-    "expected_answer": "Trường hợp trực tuyến toàn trình nêu trên được miễn đưa xe đến kiểm tra. Chủ xe dùng tài khoản định danh điện tử mức độ 2 để kê khai, nộp hồ sơ; khi nhận kết quả phải nộp giấy tờ chất lượng tương ứng có bản chà số máy, số khung đóng dấu giáp lai, hoặc bản in từ hệ thống dữ liệu điện tử nếu không có bản giấy.",
-    "required_facts": [
-      {
-        "text": "Quy tắc đưa xe đi kiểm tra có ngoại lệ đăng ký trực tuyến toàn trình.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_6::khoan_2::0044"
-        ]
-      },
-      {
-        "text": "Ngoại lệ có phạm vi, điều kiện tài khoản và nghĩa vụ nộp giấy tờ chất lượng khi nhận kết quả.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_6::khoan_3::0045"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Mọi chủ thể và mọi loại thủ tục trực tuyến đều được miễn kiểm tra xe.",
-      "Nhận kết quả không phải nộp giấy tờ chất lượng hoặc bản chà."
-    ],
-    "expected_citations": [
-      "TT-79-2024-BCA::dieu_6::khoan_2::0041",
-      "TT-79-2024-BCA::dieu_6::khoan_3::0042"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "validation-draft-agent",
-      "verified_against": "corpus_v1",
-      "verified_at": null
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_val_041_old_a1_optional_exchange",
-    "intent_id": "val_registration_actions_two_30_day_triggers",
-    "split": "validation",
-    "status": "human_approved",
-    "question": "Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu, và chủ xe phải thực hiện thủ tục gì trong từng trường hợp?",
-    "answerable": true,
-    "domain": "validity_action_required",
-    "reasoning_type": "multi_hop",
-    "difficulty": "hard",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "TT-79-2024-BCA"
-    ],
-    "relevant_chunk_ids": [
-      "TT-79-2024-BCA::dieu_6::khoan_4::0043",
-      "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0045"
-    ],
-    "expected_answer": "Với xe cải tạo hoặc thay đổi tên, số định danh chủ xe, hoặc khi đăng ký hết hạn, thời hạn 30 ngày tính từ ngày được cấp chứng nhận an toàn kỹ thuật và môi trường cho xe cải tạo hoặc từ ngày thay đổi thông tin hay hết hạn; chủ xe phải làm thủ tục đổi hoặc thu hồi theo quy định. Khi chuyển quyền sở hữu, thời hạn 30 ngày tính từ ngày lập giấy tờ chuyển quyền và chủ xe đứng tên phải làm thủ tục thu hồi.",
-    "required_facts": [
-      {
-        "text": "Mốc 30 ngày cho cải tạo, thay đổi thông tin hoặc đăng ký hết hạn gắn với sự kiện tương ứng và yêu cầu đổi hoặc thu hồi.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_6::khoan_4::0043"
-        ]
-      },
-      {
-        "text": "Mốc 30 ngày khi chuyển quyền tính từ ngày lập giấy tờ chuyển quyền và chủ xe đứng tên phải làm thủ tục thu hồi.",
-        "supported_by": [
-          "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0045"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Cả hai thời hạn đều tính từ ngày cơ quan đăng ký nhận hồ sơ.",
-      "Chuyển quyền sở hữu không cần làm thủ tục thu hồi."
-    ],
-    "expected_citations": [
-      "TT-79-2024-BCA::dieu_6::khoan_4::0043",
-      "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0045"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "validation-draft-agent",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "2026-06-24"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "case_version": 2,
-    "draft_checksum": "392e7ea951d2c8342c2f39eaddaa76d08dad3b74416c22e0d66040d186802b6f",
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_ret_law_duongbo_road_components",
-    "intent_id": "legacy_theo_luat_uong_bo_uong_bo_bao_gom_nhung_gi",
-    "legacy_id": "ret_law_duongbo_road_components",
-    "legacy_dataset": "retrieval-gold-set",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Theo Luật Đường bộ, đường bộ bao gồm những gì?",
-    "answerable": true,
-    "domain": "road_infrastructure",
-    "reasoning_type": "single_hop",
-    "difficulty": "easy",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "LAW-DUONGBO-2024"
-    ],
-    "relevant_chunk_ids": [
-      "LAW-DUONGBO-2024::dieu_2::khoan_2::0005"
-    ],
-    "expected_answer": "Đường bộ bao gồm: đường, cầu đường bộ, cống đường bộ, hầm đường bộ, bến phà đường bộ, cầu phao đường bộ, đường cứu nạn và các công trình phụ trợ gắn liền với đường bộ",
-    "required_facts": [
-      {
-        "text": "Đường bộ bao gồm: đường, cầu đường bộ, cống đường bộ, hầm đường bộ, bến phà đường bộ, cầu phao đường bộ, đường cứu nạn và các công trình phụ trợ gắn liền với đường bộ",
-        "supported_by": [
-          "LAW-DUONGBO-2024::dieu_2::khoan_2::0005"
-        ]
-      }
-    ],
-    "forbidden_claims": [],
-    "expected_citations": [
-      "LAW-DUONGBO-2024::dieu_2::khoan_2::0005"
-    ],
-    "source_provenance": {
-      "origin": "legacy-migration",
-      "author": "legacy-fixture",
-      "verified_against": "corpus_v1",
-      "verified_at": null
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "draft_checksum": "9d8e1948cbc447b9285cf53f63130dbc6d26961992681bfbbff6ee404a9ebe2e",
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_ret_law_duongbo_infrastructure_protection",
-    "intent_id": "legacy_nguoi_quan_ly_su_dung_uong_bo_phai_lam_gi_khi_phat_hien_cong_trinh_hu_ho",
-    "legacy_id": "ret_law_duongbo_infrastructure_protection",
-    "legacy_dataset": "retrieval-gold-set",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Người quản lý, sử dụng đường bộ phải làm gì khi phát hiện công trình hư hỏng có nguy cơ mất an toàn?",
-    "answerable": true,
-    "domain": "road_infrastructure",
-    "reasoning_type": "single_hop",
-    "difficulty": "medium",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "LAW-DUONGBO-2024"
-    ],
-    "relevant_chunk_ids": [
-      "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207"
-    ],
-    "expected_answer": "trường hợp phát hiện công trình bị hư hỏng, nguy cơ gây ra sự cố công trình, nguy cơ mất an toàn giao thông đường bộ thì phải xử lý, sửa chữa, khắc phục kịp thời",
-    "required_facts": [
-      {
-        "text": "trường hợp phát hiện công trình bị hư hỏng, nguy cơ gây ra sự cố công trình, nguy cơ mất an toàn giao thông đường bộ thì phải xử lý, sửa chữa, khắc phục kịp thời",
-        "supported_by": [
-          "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207"
-        ]
-      }
-    ],
-    "forbidden_claims": [],
-    "expected_citations": [
-      "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207"
-    ],
-    "source_provenance": {
-      "origin": "legacy-migration",
-      "author": "legacy-fixture",
-      "verified_against": "corpus_v1",
-      "verified_at": null
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "draft_checksum": "e80a1ddd8dd8294de06b0e8cbff3546159cb74d3499f94cbcbc40bfdfb4de827",
     "bounded_scope": "reviewed_corpus_demo",
     "current_law_certified": false
   },
@@ -3722,6 +3448,281 @@
       "reviewer": "Tuan"
     },
     "draft_checksum": "9e0b2bb036c3a4bc8f2cd6c6a1a9e32a7038530d884e2dbfaf94da7e34e9770e",
+    "case_version": 2,
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_val_tt47_replaces_tt16_from_2025",
+    "intent_id": "legacy_tt47_replaces_tt85_from_2025",
+    "legacy_id": "val_tt47_replaces_tt16_from_2025",
+    "legacy_dataset": "validity-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Từ ngày nào Thông tư 47/2024/TT-BGTVT thay thế Thông tư 85/2014/TT-BGTVT về cải tạo phương tiện cơ giới đường bộ?",
+    "answerable": true,
+    "domain": "validity_replacement",
+    "reasoning_type": "temporal",
+    "difficulty": "medium",
+    "as_of_date": "2025-01-02",
+    "expected_doc_ids": [
+      "TT-47-2024-BGTVT"
+    ],
+    "relevant_chunk_ids": [
+      "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_dd::0269"
+    ],
+    "expected_answer": "Thông tư 47/2024/TT-BGTVT thay thế Thông tư 85/2014/TT-BGTVT từ ngày 01/01/2025.",
+    "required_facts": [
+      {
+        "text": "Thông tư 47/2024/TT-BGTVT có hiệu lực và thay thế Thông tư 85/2014/TT-BGTVT từ ngày 01/01/2025.",
+        "supported_by": [
+          "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_dd::0269"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Việc thay thế có hiệu lực từ ngày ký Thông tư 47.",
+      "Chỉ Điều 2 Thông tư 85/2014/TT-BGTVT bị thay thế."
+    ],
+    "expected_citations": [
+      "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_dd::0269"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "batch-correction"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "expected_status_at_query_time": "active",
+    "expected_relationships": [
+      {
+        "type": "replaces",
+        "source_doc_id": "TT-47-2024-BGTVT",
+        "target_doc_id": "TT-16-2021-BGTVT",
+        "effective_date": "2025-01-01"
+      }
+    ],
+    "draft_checksum": "e67c2cd590bcedd22a17d4763b46b069e82680438a1ab719918be45006e1123c",
+    "case_version": 2,
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_ret_nd168_speed_20_to_35",
+    "intent_id": "legacy_chay_qua_toc_o_tren_20_km_h_en_35_km_h_theo_nghi_inh_168_bi_phat_khoang_",
+    "legacy_id": "ret_nd168_speed_20_to_35",
+    "legacy_dataset": "retrieval-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền bao nhiêu?",
+    "answerable": true,
+    "domain": "sanctions",
+    "reasoning_type": "single_hop",
+    "difficulty": "medium",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "ND-168-2024"
+    ],
+    "relevant_chunk_ids": [
+      "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+    ],
+    "expected_answer": "Người điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.",
+    "required_facts": [
+      {
+        "text": "Hành vi là điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h.",
+        "supported_by": [
+          "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+        ]
+      },
+      {
+        "text": "Mức phạt tiền là từ 6.000.000 đồng đến 8.000.000 đồng.",
+        "supported_by": [
+          "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Mức phạt này áp dụng cho mọi loại phương tiện.",
+      "Chạy quá đúng 20 km/h thuộc khoảng trên 20 km/h đến 35 km/h."
+    ],
+    "expected_citations": [
+      "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "pilot-subagent-review-2026-06-24"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "draft_checksum": "8af4bcdd551d8489c9e99950b9969b72a003f55dd81290a765815aff3c2f1e28",
+    "case_version": 2,
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_ret_tt65_car_restore_points",
+    "intent_id": "legacy_gplx_o_to_bi_tru_het_iem_thi_phai_at_nhung_noi_dung_kiem_tra_nao",
+    "legacy_id": "ret_tt65_car_restore_points",
+    "legacy_dataset": "retrieval-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "GPLX ô tô bị trừ hết điểm phải đạt những nội dung kiểm tra nào để phục hồi điểm, và các mốc đạt lý thuyết/mô phỏng được quy định ra sao?",
+    "answerable": true,
+    "domain": "license_points_recovery",
+    "reasoning_type": "single_hop",
+    "difficulty": "medium",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "TT-65-2024-BCA"
+    ],
+    "relevant_chunk_ids": [
+      "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+      "TT-65-2024-BCA::dieu_6::khoan_4::0028"
+    ],
+    "expected_answer": "GPLX ô tô bị trừ hết điểm phải đạt cả 02 nội dung: kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng. Lý thuyết: hạng B đạt từ 27/30; C1 đạt từ 32/35; C đạt từ 36/40; D1, D2, D, BE, C1E, CE, D1E, D2E, DE đạt từ 41/45; các trường hợp đều không được sai câu điểm liệt. Mô phỏng gồm 10 câu, tối đa 50 điểm, đạt từ 35/50 điểm trở lên.",
+    "required_facts": [
+      {
+        "text": "GPLX ô tô bị trừ hết điểm phải đạt cả lý thuyết kiến thức pháp luật và kiến thức pháp luật theo mô phỏng.",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030"
+        ]
+      },
+      {
+        "text": "Hạng B đạt lý thuyết từ 27/30 điểm trở lên và không sai câu điểm liệt.",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024"
+        ]
+      },
+      {
+        "text": "Hạng C1 đạt lý thuyết từ 32/35 điểm trở lên và không sai câu điểm liệt.",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025"
+        ]
+      },
+      {
+        "text": "Hạng C đạt lý thuyết từ 36/40 điểm trở lên và không sai câu điểm liệt.",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026"
+        ]
+      },
+      {
+        "text": "Các hạng D1, D2, D, BE, C1E, CE, D1E, D2E, DE đạt lý thuyết từ 41/45 điểm trở lên và không sai câu điểm liệt.",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      {
+        "text": "Bài mô phỏng gồm 10 câu, tối đa 50 điểm và đạt từ 35/50 điểm trở lên.",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_6::khoan_4::0028"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Chỉ cần đạt lý thuyết là được phục hồi điểm GPLX ô tô.",
+      "Bỏ qua bài mô phỏng hoặc mốc 35/50 điểm."
+    ],
+    "expected_citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+      "TT-65-2024-BCA::dieu_6::khoan_4::0028"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "dedup-source-quality-polish-2026-06-26"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "draft_checksum": "564a9b21e7a95738394a9334281cc2b7c34c1dd7b23d8ada240fa21031d8f3f9",
+    "intent_group_id": "car_restore_points",
+    "evaluation_layer": "retrieval",
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_val_tt79_effective_from_2025",
+    "intent_id": "legacy_thong_tu_79_2024_tt_bca_ve_ang_ky_xe_co_hieu_luc_tu_ngay_nao",
+    "legacy_id": "val_tt79_effective_from_2025",
+    "legacy_dataset": "validity-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?",
+    "answerable": true,
+    "domain": "validity_effective_date",
+    "reasoning_type": "temporal",
+    "difficulty": "easy",
+    "as_of_date": "2025-01-02",
+    "expected_doc_ids": [
+      "TT-79-2024-BCA"
+    ],
+    "relevant_chunk_ids": [
+      "TT-79-2024-BCA::dieu_38::khoan_1::0314"
+    ],
+    "expected_answer": "Thông tư 79/2024/TT-BCA có hiệu lực thi hành từ ngày 01/01/2025.",
+    "required_facts": [
+      {
+        "text": "Ngày có hiệu lực của Thông tư 79/2024/TT-BCA là 01/01/2025.",
+        "supported_by": [
+          "TT-79-2024-BCA::dieu_38::khoan_1::0314"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Thông tư có hiệu lực từ ngày ký.",
+      "Mọi điều khoản chuyển tiếp đều kết thúc ngày 01/01/2025."
+    ],
+    "expected_citations": [
+      "TT-79-2024-BCA::dieu_38::khoan_1::0314"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "batch-correction"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "expected_status_at_query_time": "active",
+    "expected_effective_date": "2025-01-01",
+    "draft_checksum": "88dfa2656ef4096b7152ff0c33ad0122600dd6adafbc375e2d7b236d18f063a5",
+    "evaluation_metadata": {
+      "intent_group": "tt79_effective_date",
+      "evaluation_layer": "atomic",
+      "independent_intent_weight": 1
+    },
     "case_version": 2,
     "bounded_scope": "reviewed_corpus_demo",
     "current_law_certified": false
@@ -3799,6 +3800,256 @@
       "independent_intent_weight": 0
     },
     "case_version": 4,
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_new_dev_006_inspection_any_center",
+    "intent_id": "inspection_at_any_center_nationwide",
+    "backlog_slot_id": "gqv2_slot_006",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Xe cơ giới có bắt buộc kiểm định tại cơ sở đăng kiểm ở nơi đăng ký xe không?",
+    "answerable": true,
+    "domain": "inspection",
+    "reasoning_type": "single_hop",
+    "difficulty": "easy",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "TT-47-2024-BGTVT"
+    ],
+    "relevant_chunk_ids": [
+      "TT-47-2024-BGTVT::dieu_4::khoan_1::0024"
+    ],
+    "expected_answer": "Không. Việc kiểm định hoặc miễn kiểm định lần đầu được thực hiện tại bất kỳ cơ sở đăng kiểm nào trên toàn quốc; kiểm định ngoài cơ sở phải đáp ứng khoản 2 Điều 4.",
+    "required_facts": [
+      {
+        "text": "Có thể thực hiện tại bất kỳ cơ sở đăng kiểm nào trên cả nước.",
+        "supported_by": [
+          "TT-47-2024-BGTVT::dieu_4::khoan_1::0024"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Chỉ được kiểm định tại địa phương đăng ký xe.",
+      "Mọi xe đều được kiểm định ngoài cơ sở không cần điều kiện."
+    ],
+    "expected_citations": [
+      "TT-47-2024-BGTVT::dieu_4::khoan_1::0024"
+    ],
+    "source_provenance": {
+      "origin": "synthetic-gap-fill",
+      "author": "A2-gold-question-author",
+      "verified_against": "corpus_v1",
+      "verified_at": null
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_rag_nd168_speed_20_to_35_penalty",
+    "intent_id": "legacy_chay_qua_toc_o_tren_20_km_h_en_35_km_h_thi_muc_phat_trong_nghi_inh_168_l",
+    "legacy_id": "rag_nd168_speed_20_to_35_penalty",
+    "legacy_dataset": "rag-answer-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Nếu ô tô chạy quá tốc độ đúng 20 km/h, có thể dùng điểm a khoản 6 Điều 6 Nghị định 168/2024/NĐ-CP cho khoảng trên 20 km/h đến 35 km/h không?",
+    "answerable": true,
+    "domain": "sanctions",
+    "reasoning_type": "single_hop",
+    "difficulty": "medium",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "ND-168-2024"
+    ],
+    "relevant_chunk_ids": [
+      "ND-168-2024::dieu_6::khoan_6::diem_a::0103"
+    ],
+    "expected_answer": "Không thể dùng căn cứ này chỉ từ dữ kiện đúng 20 km/h. Điểm a khoản 6 Điều 6 áp dụng cho hành vi điều khiển ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h; mức phạt của khoảng này là từ 6.000.000 đồng đến 8.000.000 đồng.",
+    "required_facts": [
+      {
+        "text": "Điểm a khoản 6 Điều 6 áp dụng cho hành vi chạy quá tốc độ quy định trên 20 km/h đến 35 km/h.",
+        "supported_by": [
+          "ND-168-2024::dieu_6::khoan_6::diem_a::0103"
+        ]
+      },
+      {
+        "text": "Mức phạt của khoảng trên 20 km/h đến 35 km/h là từ 6.000.000 đồng đến 8.000.000 đồng.",
+        "supported_by": [
+          "ND-168-2024::dieu_6::khoan_6::diem_a::0103"
+        ]
+      },
+      {
+        "text": "Dữ kiện đúng 20 km/h không phải là dữ kiện trên 20 km/h.",
+        "supported_by": [
+          "ND-168-2024::dieu_6::khoan_6::diem_a::0103"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Đúng 20 km/h chắc chắn thuộc khoảng trên 20 km/h đến 35 km/h.",
+      "Mức phạt này áp dụng cho mọi loại phương tiện."
+    ],
+    "expected_citations": [
+      "ND-168-2024::dieu_6::khoan_6::diem_a::0103"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "dedup-quality-pass-2026-06-26"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "draft_checksum": "f61014ac35945cad0c72d776e37266e4839a9318edce36eee930886eeb83035d",
+    "evaluation_metadata": {
+      "intent_group": "nd168_car_speed_20_to_35",
+      "evaluation_layer": "answer_completeness_paraphrase",
+      "independent_intent_weight": 0
+    },
+    "case_version": 4,
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_val_tt65_effective_from_2025",
+    "intent_id": "legacy_thong_tu_65_2024_tt_bca_bat_au_co_hieu_luc_tu_ngay_nao",
+    "legacy_id": "val_tt65_effective_from_2025",
+    "legacy_dataset": "validity-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Thông tư 65/2024/TT-BCA bắt đầu có hiệu lực từ ngày nào?",
+    "answerable": true,
+    "domain": "validity_effective_date",
+    "reasoning_type": "temporal",
+    "difficulty": "easy",
+    "as_of_date": "2025-01-02",
+    "expected_doc_ids": [
+      "TT-65-2024-BCA"
+    ],
+    "relevant_chunk_ids": [
+      "TT-65-2024-BCA::dieu_10::0049"
+    ],
+    "expected_answer": "Thông tư 65/2024/TT-BCA có hiệu lực thi hành từ ngày 01/01/2025.",
+    "required_facts": [
+      {
+        "text": "Ngày có hiệu lực của Thông tư 65/2024/TT-BCA là 01/01/2025.",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_10::0049"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Thông tư có hiệu lực từ ngày ký.",
+      "Thông tư có hiệu lực từ ngày 01/01/2026."
+    ],
+    "expected_citations": [
+      "TT-65-2024-BCA::dieu_10::0049"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "batch-correction"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "expected_status_at_query_time": "active",
+    "expected_effective_date": "2025-01-01",
+    "draft_checksum": "b48bf82f764402a1954fcb251d35307ddce3e861577006d2bddbc59ef3280aa2",
+    "case_version": 2,
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_val_tt79_repeals_tt24_with_exception",
+    "intent_id": "legacy_thong_tu_79_2024_tt_bca_bai_bo_thong_tu_24_2023_tt_bca_nhu_the_nao",
+    "legacy_id": "val_tt79_repeals_tt24_with_exception",
+    "legacy_dataset": "validity-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA với ngoại lệ chuyển tiếp nào cho xe máy chuyên dùng?",
+    "answerable": true,
+    "domain": "validity_repeal",
+    "reasoning_type": "temporal",
+    "difficulty": "medium",
+    "as_of_date": "2025-02-01",
+    "expected_doc_ids": [
+      "TT-79-2024-BCA"
+    ],
+    "relevant_chunk_ids": [
+      "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315",
+      "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+    ],
+    "expected_answer": "Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA, trừ trường hợp tại khoản 7 Điều 39: chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành giao thông vận tải cấp trước 01/01/2025 được tiếp tục sử dụng đến hết 31/12/2026; từ 01/01/2027 phải dùng theo Thông tư 79.",
+    "required_facts": [
+      {
+        "text": "Thông tư 24/2023/TT-BCA bị bãi bỏ nhưng có ngoại lệ khoản 7 Điều 39.",
+        "supported_by": [
+          "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315"
+        ]
+      },
+      {
+        "text": "Ngoại lệ áp dụng cho giấy và biển số xe máy chuyên dùng do ngành giao thông vận tải cấp trước 01/01/2025 đến hết 31/12/2026.",
+        "supported_by": [
+          "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Thông tư 24/2023/TT-BCA tiếp tục có hiệu lực toàn bộ.",
+      "Ngoại lệ áp dụng cho mọi xe đã đăng ký trước năm 2025."
+    ],
+    "expected_citations": [
+      "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315",
+      "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "batch-correction"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "expected_status_at_query_time": "active",
+    "expected_relationships": [
+      {
+        "type": "repeals",
+        "source_doc_id": "TT-79-2024-BCA",
+        "target_doc_id": "TT-24-2023-BCA",
+        "exception": "Trừ khoản 7 Điều 39 Thông tư 24/2023/TT-BCA."
+      }
+    ],
+    "draft_checksum": "2ea77c3ee3dd566d3b87a21a723c8fb3214b75d3e90466076bb02dc70053ecac",
+    "evaluation_metadata": {
+      "intent_group": "tt79_special_machinery_transition",
+      "evaluation_layer": "legal_effect_relation",
+      "atomic_credit_weight": 0,
+      "composition_credit_weight": 1
+    },
+    "case_version": 2,
     "bounded_scope": "reviewed_corpus_demo",
     "current_law_certified": false
   },
@@ -3886,6 +4137,242 @@
     "current_law_certified": false
   },
   {
+    "id": "gqv2_new_dev_019_first_inspection_exemption",
+    "intent_id": "unused_vehicle_first_inspection_exemption_conditions",
+    "backlog_slot_id": "gqv2_slot_019",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Xe chưa qua sử dụng cần điều kiện gì để được miễn kiểm định lần đầu, và trường hợp nào bị loại trừ?",
+    "answerable": true,
+    "domain": "inspection",
+    "reasoning_type": "single_hop",
+    "difficulty": "medium",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "TT-47-2024-BGTVT"
+    ],
+    "relevant_chunk_ids": [
+      "TT-47-2024-BGTVT::dieu_4::khoan_3::0029"
+    ],
+    "expected_answer": "Năm sản xuất đến năm nộp hồ sơ phải dưới 2 năm (năm sản xuất cộng 1 năm). Không áp dụng cho xe đã cải tạo hoặc xe không có trong cơ sở dữ liệu sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.",
+    "required_facts": [
+      {
+        "text": "Xe chưa sử dụng và khoảng thời gian là dưới hai năm theo cách tính quy định.",
+        "supported_by": [
+          "TT-47-2024-BGTVT::dieu_4::khoan_3::0029"
+        ]
+      },
+      {
+        "text": "Loại trừ xe cải tạo và xe không có trong cơ sở dữ liệu của Cục Đăng kiểm.",
+        "supported_by": [
+          "TT-47-2024-BGTVT::dieu_4::khoan_3::0029"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Mọi xe mới đều đương nhiên được miễn.",
+      "Xe đã cải tạo vẫn được miễn."
+    ],
+    "expected_citations": [
+      "TT-47-2024-BGTVT::dieu_4::khoan_3::0029"
+    ],
+    "source_provenance": {
+      "origin": "synthetic-gap-fill",
+      "author": "A2-gold-question-author",
+      "verified_against": "corpus_v1",
+      "verified_at": null
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_new_dev_011_expired_license_under_year_fine",
+    "intent_id": "car_license_expired_under_one_year_fine",
+    "backlog_slot_id": "gqv2_slot_011",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Lái ô tô với GPLX đã hết hạn dưới 01 năm bị phạt bao nhiêu theo Nghị định 168/2024/NĐ-CP?",
+    "answerable": true,
+    "domain": "sanctions",
+    "reasoning_type": "single_hop",
+    "difficulty": "easy",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "ND-168-2024"
+    ],
+    "relevant_chunk_ids": [
+      "ND-168-2024::dieu_18::khoan_8::diem_a::0403"
+    ],
+    "expected_answer": "Bị phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng.",
+    "required_facts": [
+      {
+        "text": "Mức phạt là 8 đến 10 triệu đồng cho trường hợp GPLX ô tô hết hạn dưới một năm.",
+        "supported_by": [
+          "ND-168-2024::dieu_18::khoan_8::diem_a::0403"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Mức phạt áp dụng cho GPLX hết hạn từ một năm trở lên.",
+      "Chỉ bị cảnh cáo."
+    ],
+    "expected_citations": [
+      "ND-168-2024::dieu_18::khoan_8::diem_a::0403"
+    ],
+    "source_provenance": {
+      "origin": "synthetic-gap-fill",
+      "author": "A2-gold-question-author",
+      "verified_against": "corpus_v1",
+      "verified_at": null
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_mh_license_points_restore_motorbike",
+    "intent_id": "legacy_compare_a1_and_d1_recovery_test",
+    "legacy_id": "mh_license_points_restore_motorbike",
+    "legacy_dataset": "multihop-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 khác bài cho hạng D1 thế nào về thời gian, số câu và ngưỡng đạt?",
+    "answerable": true,
+    "domain": "license_points_recovery",
+    "reasoning_type": "multi_hop",
+    "difficulty": "hard",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "TT-65-2024-BCA"
+    ],
+    "relevant_chunk_ids": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+    ],
+    "expected_answer": "Hạng A1 làm 25 câu trong 19 phút và đạt từ 21/25; hạng D1 làm 45 câu trong 26 phút và đạt từ 41/45. Cả hai đều không đạt nếu sai câu điểm liệt.",
+    "required_facts": [
+      {
+        "text": "Người dự kiểm tra có GPLX hạng A1 làm bài trong 19 phút gồm 25 câu, phải đạt từ 21/25 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+        ]
+      },
+      {
+        "text": "Người dự kiểm tra có GPLX hạng D1 làm bài trong 26 phút gồm 45 câu, phải đạt từ 41/45 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+        "supported_by": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "A1 và D1 có cùng thời gian, số câu và ngưỡng điểm.",
+      "Đủ tổng điểm thì vẫn đạt dù trả lời sai câu điểm liệt."
+    ],
+    "expected_citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "batch-correction"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "expected_hops": [
+      "Luật TTATGTĐB quy định người bị trừ hết điểm không được điều khiển phương tiện và sau ít nhất 06 tháng có thể kiểm tra để phục hồi điểm.",
+      "Thông tư 65 quy định phạm vi kiểm tra kiến thức để phục hồi điểm GPLX.",
+      "Với GPLX mô tô, người lái cần đạt kiểm tra lý thuyết kiến thức pháp luật."
+    ],
+    "draft_checksum": "deca23e5159e584e237a027638e7f0cd09504e6fba9c33e268bd7c36848d2c3d",
+    "case_version": 3,
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_val_tt79_old_machine_registration_until_2026",
+    "intent_id": "legacy_giay_chung_nhan_ang_ky_xe_may_chuyen_dung_a_cap_truoc_01_01_2025_con_dun",
+    "legacy_id": "val_tt79_old_machine_registration_until_2026",
+    "legacy_dataset": "validity-gold-set",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước 01/01/2025 được sử dụng đến khi nào, và từ 01/01/2027 phải xử lý ra sao?",
+    "answerable": true,
+    "domain": "validity_transition",
+    "reasoning_type": "temporal",
+    "difficulty": "hard",
+    "as_of_date": "2025-06-01",
+    "expected_doc_ids": [
+      "TT-79-2024-BCA"
+    ],
+    "relevant_chunk_ids": [
+      "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+    ],
+    "expected_answer": "Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước 01/01/2025 được tiếp tục sử dụng đến hết 31/12/2026. Từ 01/01/2027 phải sử dụng chứng nhận đăng ký xe và biển số xe theo quy định tại Thông tư 79/2024/TT-BCA.",
+    "required_facts": [
+      {
+        "text": "Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước 01/01/2025 được sử dụng đến hết 31/12/2026.",
+        "supported_by": [
+          "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+        ]
+      },
+      {
+        "text": "Từ 01/01/2027 phải sử dụng chứng nhận đăng ký xe và biển số xe theo quy định tại Thông tư 79/2024/TT-BCA.",
+        "supported_by": [
+          "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Giấy và biển số cũ được dùng vô thời hạn.",
+      "Quy tắc áp dụng cho xe do bất kỳ cơ quan nào cấp trước 01/01/2025."
+    ],
+    "expected_citations": [
+      "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+    ],
+    "source_provenance": {
+      "origin": "legacy-migration",
+      "author": "legacy-fixture",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
+      "last_correction": "batch-correction"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "expected_status_at_query_time": "transitional",
+    "expected_valid_until": "2026-12-31",
+    "draft_checksum": "3b3543109785deeb04c5ec951a135d7e317540dc3c64a346e610e111fd04ccdc",
+    "evaluation_metadata": {
+      "intent_group": "tt79_special_machinery_transition",
+      "evaluation_layer": "atomic_transition",
+      "independent_intent_weight": 1
+    },
+    "case_version": 3,
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
     "id": "gqv2_new_dev_001_rental_driver_license",
     "intent_id": "rental_self_drive_license_condition",
     "backlog_slot_id": "gqv2_slot_001",
@@ -3939,412 +4426,103 @@
     "current_law_certified": false
   },
   {
-    "id": "gqv2_new_dev_008_preapproved_expressway_project",
-    "intent_id": "transition_preapproved_expressway_project",
-    "backlog_slot_id": "gqv2_slot_008",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Dự án cao tốc đã được quyết định chủ trương đầu tư trước ngày Luật Đường bộ 2024 có hiệu lực nhưng chưa đáp ứng đủ yêu cầu mới thì có được tiếp tục không?",
-    "answerable": true,
-    "domain": "validity_transition",
-    "reasoning_type": "single_hop",
-    "difficulty": "medium",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "LAW-DUONGBO-2024"
-    ],
-    "relevant_chunk_ids": [
-      "LAW-DUONGBO-2024::dieu_86::khoan_1::0753"
-    ],
-    "expected_answer": "Có. Dự án được tiếp tục đầu tư theo quyết định chủ trương đầu tư đã được cấp có thẩm quyền phê duyệt.",
-    "required_facts": [
-      {
-        "text": "Dự án thuộc trường hợp chuyển tiếp được tiếp tục theo quyết định chủ trương đã phê duyệt.",
-        "supported_by": [
-          "LAW-DUONGBO-2024::dieu_86::khoan_1::0753"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Dự án bắt buộc dừng ngay.",
-      "Dự án đương nhiên được miễn mọi quy định về sau."
-    ],
-    "expected_citations": [
-      "LAW-DUONGBO-2024::dieu_86::khoan_1::0753"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "A2-gold-question-author",
-      "verified_against": "corpus_v1",
-      "verified_at": null
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_new_dev_010_road_infrastructure_components",
-    "intent_id": "road_infrastructure_component_definition",
-    "backlog_slot_id": "gqv2_slot_010",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Theo định nghĩa về kết cấu hạ tầng đường bộ, bến xe, bãi đỗ xe, trạm dừng nghỉ và hành lang an toàn đường bộ có được tính là thành phần của kết cấu hạ tầng đường bộ không?",
-    "answerable": true,
-    "domain": "road_infrastructure",
-    "reasoning_type": "single_hop",
-    "difficulty": "easy",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "LAW-DUONGBO-2024"
-    ],
-    "relevant_chunk_ids": [
-      "LAW-DUONGBO-2024::dieu_2::khoan_4::0007"
-    ],
-    "expected_answer": "Có. Kết cấu hạ tầng đường bộ gồm công trình đường bộ; bến xe; bãi đỗ xe; trạm dừng nghỉ; điểm dừng, đỗ xe; đất của đường bộ; hành lang an toàn đường bộ và các công trình phụ trợ phục vụ hoạt động đường bộ.",
-    "required_facts": [
-      {
-        "text": "Bến xe, bãi đỗ xe, trạm dừng nghỉ và hành lang an toàn đường bộ đều nằm trong định nghĩa kết cấu hạ tầng đường bộ.",
-        "supported_by": [
-          "LAW-DUONGBO-2024::dieu_2::khoan_4::0007"
-        ]
-      },
-      {
-        "text": "Định nghĩa còn gồm công trình đường bộ, điểm dừng/đỗ xe, đất của đường bộ và công trình phụ trợ phục vụ hoạt động đường bộ.",
-        "supported_by": [
-          "LAW-DUONGBO-2024::dieu_2::khoan_4::0007"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Kết cấu hạ tầng đường bộ chỉ gồm phần đường, cầu và hầm.",
-      "Bến xe hoặc bãi đỗ xe không thuộc kết cấu hạ tầng đường bộ."
-    ],
-    "expected_citations": [
-      "LAW-DUONGBO-2024::dieu_2::khoan_4::0007"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "A2-gold-question-author",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "dedup-source-quality-polish-2026-06-26"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_new_dev_013_road_law_effective_date",
-    "intent_id": "road_law_2024_general_effective_date",
-    "backlog_slot_id": "gqv2_slot_013",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Luật Đường bộ 2024 nhìn chung có hiệu lực từ ngày nào?",
-    "answerable": true,
-    "domain": "validity_effective_date",
-    "reasoning_type": "single_hop",
-    "difficulty": "easy",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "LAW-DUONGBO-2024"
-    ],
-    "relevant_chunk_ids": [
-      "LAW-DUONGBO-2024::dieu_85::khoan_1::0749"
-    ],
-    "expected_answer": "Luật có hiệu lực từ ngày 01/01/2025, trừ các trường hợp có ngày hiệu lực riêng tại khoản 2 Điều 85.",
-    "required_facts": [
-      {
-        "text": "Ngày hiệu lực chung là 01/01/2025 và có ngoại lệ tại khoản 2.",
-        "supported_by": [
-          "LAW-DUONGBO-2024::dieu_85::khoan_1::0749"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Toàn bộ Luật có hiệu lực từ 01/10/2024 không có ngoại lệ."
-    ],
-    "expected_citations": [
-      "LAW-DUONGBO-2024::dieu_85::khoan_1::0749"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "A2-gold-question-author",
-      "verified_against": "corpus_v1",
-      "verified_at": null
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_new_dev_017_old_road_law_expiry",
-    "intent_id": "old_road_traffic_law_expiry_with_transition_exception",
-    "backlog_slot_id": "gqv2_slot_017",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Luật Giao thông đường bộ 2008 hết hiệu lực khi nào theo Luật Đường bộ 2024, và có ngoại lệ không?",
-    "answerable": true,
-    "domain": "validity_repeal",
-    "reasoning_type": "single_hop",
-    "difficulty": "medium",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "LAW-DUONGBO-2024"
-    ],
-    "relevant_chunk_ids": [
-      "LAW-DUONGBO-2024::dieu_85::khoan_1::0749",
-      "LAW-DUONGBO-2024::dieu_85::khoan_3::0751"
-    ],
-    "expected_answer": "Luật Giao thông đường bộ 2008 cùng các sửa đổi nêu tại khoản 3 Điều 85 hết hiệu lực từ 01/01/2025, trừ trường hợp chuyển tiếp tại Điều 86.",
-    "required_facts": [
-      {
-        "text": "Luật Giao thông đường bộ 2008 hết hiệu lực khi Luật Đường bộ 2024 có hiệu lực, tức ngày 01/01/2025, trừ trường hợp quy định tại Điều 86.",
-        "supported_by": [
-          "LAW-DUONGBO-2024::dieu_85::khoan_1::0749",
-          "LAW-DUONGBO-2024::dieu_85::khoan_3::0751"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Luật cũ hết hiệu lực từ 01/10/2024.",
-      "Không có ngoại lệ chuyển tiếp."
-    ],
-    "expected_citations": [
-      "LAW-DUONGBO-2024::dieu_85::khoan_1::0749",
-      "LAW-DUONGBO-2024::dieu_85::khoan_3::0751"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "A2-gold-question-author",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "2026-06-24"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "case_version": 2,
-    "draft_checksum": "02925a21d07ea028928adbbe59b036392b2e614506da341828284b51afa13f29",
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_new_dev_021_existing_expressway_transition",
-    "intent_id": "transition_existing_noncompliant_expressway",
-    "backlog_slot_id": "gqv2_slot_021",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Cao tốc đã khai thác trước ngày Luật Đường bộ 2024 có hiệu lực nhưng chưa đáp ứng khoản 1 Điều 45 và khoản 2 Điều 47 thì xử lý theo lộ trình nào?",
-    "answerable": true,
-    "domain": "validity_transition",
-    "reasoning_type": "single_hop",
-    "difficulty": "medium",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "LAW-DUONGBO-2024"
-    ],
-    "relevant_chunk_ids": [
-      "LAW-DUONGBO-2024::dieu_86::khoan_2::0754"
-    ],
-    "expected_answer": "Lộ trình đầu tư xây dựng để đáp ứng các quy định đó được thực hiện theo quy định của Chính phủ.",
-    "required_facts": [
-      {
-        "text": "Lộ trình khắc phục để đáp ứng Luật do Chính phủ quy định.",
-        "supported_by": [
-          "LAW-DUONGBO-2024::dieu_86::khoan_2::0754"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Phải đóng tuyến ngay.",
-      "Được miễn đáp ứng vĩnh viễn."
-    ],
-    "expected_citations": [
-      "LAW-DUONGBO-2024::dieu_86::khoan_2::0754"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "A2-gold-question-author",
-      "verified_against": "corpus_v1",
-      "verified_at": null
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_new_dev_023_infrastructure_planning_period",
-    "intent_id": "road_infrastructure_planning_period_review",
-    "backlog_slot_id": "gqv2_slot_023",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Quy hoạch kết cấu hạ tầng đường bộ có thời kỳ và tầm nhìn bao lâu, định kỳ mấy năm rà soát?",
-    "answerable": true,
-    "domain": "road_infrastructure",
-    "reasoning_type": "single_hop",
-    "difficulty": "easy",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "LAW-DUONGBO-2024"
-    ],
-    "relevant_chunk_ids": [
-      "LAW-DUONGBO-2024::dieu_5::khoan_3::0029"
-    ],
-    "expected_answer": "Thời kỳ quy hoạch là 10 năm, tầm nhìn từ 20 đến 30 năm và được rà soát định kỳ 5 năm.",
-    "required_facts": [
-      {
-        "text": "Thời kỳ quy hoạch là 10 năm, tầm nhìn từ 20 đến 30 năm và chu kỳ rà soát là 05 năm.",
-        "supported_by": [
-          "LAW-DUONGBO-2024::dieu_5::khoan_3::0029"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Quy hoạch có thời kỳ 5 năm.",
-      "Không cần công bố công khai."
-    ],
-    "expected_citations": [
-      "LAW-DUONGBO-2024::dieu_5::khoan_3::0029"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "A2-gold-question-author",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "2026-06-24"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "case_version": 2,
-    "draft_checksum": "5425de38ffa6e5b52337dfb7baa9a396af886a64ca255ce575c42d956902ecdf",
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_new_dev_026_road_law_early_effective_provisions",
-    "intent_id": "road_law_provisions_effective_october_2024",
-    "backlog_slot_id": "gqv2_slot_026",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Những quy định nào của Luật Đường bộ 2024 có hiệu lực sớm từ ngày 01/10/2024?",
-    "answerable": true,
-    "domain": "validity_effective_date",
-    "reasoning_type": "single_hop",
-    "difficulty": "medium",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "LAW-DUONGBO-2024"
-    ],
-    "relevant_chunk_ids": [
-      "LAW-DUONGBO-2024::dieu_85::khoan_2::0750"
-    ],
-    "expected_answer": "Điểm a và b khoản 2 Điều 42, Điều 43, Điều 50 và khoản 1 Điều 84 có hiệu lực từ ngày 01/10/2024.",
-    "required_facts": [
-      {
-        "text": "Danh mục có hiệu lực từ 01/10/2024 gồm điểm a và điểm b khoản 2 Điều 42, Điều 43, Điều 50 và khoản 1 Điều 84.",
-        "supported_by": [
-          "LAW-DUONGBO-2024::dieu_85::khoan_2::0750"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Toàn bộ Luật có hiệu lực từ 01/10/2024.",
-      "Điều 85 có hiệu lực sớm theo khoản này."
-    ],
-    "expected_citations": [
-      "LAW-DUONGBO-2024::dieu_85::khoan_2::0750"
-    ],
-    "source_provenance": {
-      "origin": "synthetic-gap-fill",
-      "author": "A2-gold-question-author",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "2026-06-24"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "case_version": 2,
-    "draft_checksum": "ab585beddb353c6526b153ba4d048be04002e7b083d8e1ec40cdd5e1a948691e",
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_val_036_roadwork_no_permit_safety",
-    "intent_id": "val_roadwork_no_permit_emergency_and_equipment",
+    "id": "gqv2_val_030_roads_repeal_exception",
+    "intent_id": "val_tt47_replaces_two_vehicle_inspection_amendments",
     "split": "validation",
     "status": "human_approved",
-    "question": "Bảo hành, sửa chữa cấp bách do thiên tai và việc sửa chữa, thay thế thiết bị trong điều kiện nào thuộc các trường hợp thi công trên đường đang khai thác không phải cấp giấy phép?",
+    "question": "Từ ngày Thông tư 47/2024/TT-BGTVT có hiệu lực, Thông tư 08/2023/TT-BGTVT và Điều 2 Thông tư 42/2018/TT-BGTVT được xử lý thế nào?",
     "answerable": true,
-    "domain": "road_infrastructure",
+    "domain": "validity_repeal",
     "reasoning_type": "multi_hop",
     "difficulty": "hard",
     "as_of_date": "2026-06-24",
     "expected_doc_ids": [
-      "LAW-DUONGBO-2024"
+      "TT-47-2024-BGTVT"
     ],
     "relevant_chunk_ids": [
-      "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_dd::0341",
-      "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_e::0342"
+      "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267",
+      "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_e::0270"
     ],
-    "expected_answer": "Không phải cấp giấy phép đối với bảo hành, bảo dưỡng công trình; sửa chữa cấp bách để khắc phục thiên tai, bão, lũ; cứu hộ, cứu nạn giao thông và trường hợp cấp bách khác. Việc sửa chữa, thay thế bộ phận, hạng mục, thiết bị cũng được miễn khi đồng thời không đào, khoan, xẻ; không ảnh hưởng chất lượng, tải trọng, khổ giới hạn; không gây ùn tắc; không thu hẹp mặt đường và không phải điều chỉnh, phân luồng, phân làn.",
+    "expected_answer": "Từ ngày 01/01/2025, Thông tư 47/2024/TT-BGTVT thay thế Thông tư 08/2023/TT-BGTVT và thay thế Điều 2 Thông tư 42/2018/TT-BGTVT.",
     "required_facts": [
       {
-        "text": "Bảo hành, bảo dưỡng, sửa chữa cấp bách và cứu hộ, cứu nạn thuộc nhóm không phải cấp giấy phép.",
+        "text": "Thông tư 08/2023/TT-BGTVT bị thay thế từ ngày 01/01/2025.",
         "supported_by": [
-          "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_dd::0341"
+          "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267"
         ]
       },
       {
-        "text": "Sửa chữa hoặc thay thế thiết bị chỉ được miễn khi đồng thời thỏa toàn bộ điều kiện được liệt kê.",
+        "text": "Điều 2 Thông tư 42/2018/TT-BGTVT bị thay thế từ ngày 01/01/2025.",
         "supported_by": [
-          "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_e::0342"
+          "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_e::0270"
         ]
       }
     ],
     "forbidden_claims": [
-      "Chỉ cần thỏa một trong các điều kiện là được miễn giấy phép.",
-      "Mọi hoạt động sửa chữa trên đường đang khai thác đều được miễn giấy phép."
+      "Toàn bộ Thông tư 42/2018/TT-BGTVT bị thay thế.",
+      "Các quy định này chỉ bị thay thế từ ngày 01/01/2026."
     ],
     "expected_citations": [
-      "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_dd::0341",
-      "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_e::0342"
+      "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267",
+      "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_e::0270"
     ],
     "source_provenance": {
       "origin": "synthetic-gap-fill",
       "author": "validation-draft-agent",
       "verified_against": "corpus_v1",
       "verified_at": null,
+      "last_correction": "batch-correction"
+    },
+    "review": {
+      "devil_advocate_status": "passed",
+      "source_check_status": "passed",
+      "human_approval": "approved",
+      "reviewer": "Tuan"
+    },
+    "case_version": 3,
+    "draft_checksum": "9198f62e9742aaa2c1f60e7655d43a8d5cdda151e5c85eace08f955e74919bc1",
+    "bounded_scope": "reviewed_corpus_demo",
+    "current_law_certified": false
+  },
+  {
+    "id": "gqv2_new_dev_024_expired_license_one_year_fine",
+    "intent_id": "car_speeding_10_to_20_kmh_penalty",
+    "backlog_slot_id": "gqv2_slot_024",
+    "split": "dev",
+    "status": "human_approved",
+    "question": "Người điều khiển ô tô chạy quá tốc độ quy định từ 10 km/h đến 20 km/h bị phạt tiền bao nhiêu theo Nghị định 168/2024/NĐ-CP?",
+    "answerable": true,
+    "domain": "sanctions",
+    "reasoning_type": "single_hop",
+    "difficulty": "easy",
+    "as_of_date": "2026-06-24",
+    "expected_doc_ids": [
+      "ND-168-2024"
+    ],
+    "relevant_chunk_ids": [
+      "ND-168-2024::dieu_6::khoan_5::diem_dd::0095"
+    ],
+    "expected_answer": "Bị phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng.",
+    "required_facts": [
+      {
+        "text": "Mức phạt cho người điều khiển ô tô chạy quá tốc độ quy định từ 10 km/h đến 20 km/h là từ 4.000.000 đồng đến 6.000.000 đồng.",
+        "supported_by": [
+          "ND-168-2024::dieu_6::khoan_5::diem_dd::0095"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      "Mức phạt này áp dụng cho mọi mức vượt tốc độ.",
+      "Chỉ bị cảnh cáo."
+    ],
+    "expected_citations": [
+      "ND-168-2024::dieu_6::khoan_5::diem_dd::0095"
+    ],
+    "source_provenance": {
+      "origin": "synthetic-gap-fill",
+      "author": "A2-gold-question-author",
+      "verified_against": "corpus_v1",
+      "verified_at": null,
       "last_correction": "2026-06-24"
     },
     "review": {
@@ -4354,136 +4532,58 @@
       "reviewer": "Tuan"
     },
     "case_version": 2,
-    "draft_checksum": "7ef8321ed2809610339ea44a2206ab91adffa26bd352eb47f6083c9f26ad469d",
+    "draft_checksum": "fa99ed27534dba6153f0da72240832cb6dbcd0563f8c51eee3f01ee34ffad837",
     "bounded_scope": "reviewed_corpus_demo",
     "current_law_certified": false
   },
   {
-    "id": "gqv2_ret_tt47_motorbike_emission_over_5_years",
-    "intent_id": "legacy_xe_mo_to_tren_5_nam_thi_kiem_inh_khi_thai_can_mang_xe_va_xuat_trinh_giay",
-    "legacy_id": "ret_tt47_motorbike_emission_over_5_years",
-    "legacy_dataset": "retrieval-gold-set",
+    "id": "gqv2_mh_license_points_restore_car",
+    "intent_id": "legacy_compare_c1_and_c_recovery_test",
+    "legacy_id": "mh_license_points_restore_car",
+    "legacy_dataset": "multihop-gold-set",
     "split": "dev",
     "status": "human_approved",
-    "question": "Đối với xe mô tô, xe gắn máy có thời gian tính từ năm sản xuất trên 05 năm, chủ xe phải thực hiện kiểm định khí thải ở đâu và được xuất trình một trong những giấy tờ nào?",
+    "question": "Trong bài lý thuyết phục hồi điểm, người hạng C1 đạt 32/35 nhưng sai câu điểm liệt, còn người hạng C đạt 35/40 và không sai điểm liệt; ai đạt yêu cầu?",
     "answerable": true,
-    "domain": "inspection",
-    "reasoning_type": "single_hop",
+    "domain": "license_points_recovery",
+    "reasoning_type": "multi_hop",
     "difficulty": "hard",
     "as_of_date": "2026-06-24",
     "expected_doc_ids": [
-      "TT-47-2024-BGTVT"
+      "TT-65-2024-BCA"
     ],
     "relevant_chunk_ids": [
-      "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226",
-      "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0227"
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026"
     ],
-    "expected_answer": "Chủ xe mô tô, xe gắn máy có thời gian tính từ năm sản xuất trên 05 năm phải mang xe đến cơ sở đăng kiểm để kiểm định khí thải. Chủ xe xuất trình một trong các giấy tờ: bản chính chứng nhận đăng ký xe; bản sao có chứng thực hoặc bản sao điện tử được chứng thực từ bản chính chứng nhận đăng ký xe; hoặc bản chính giấy hẹn cấp chứng nhận đăng ký xe. Nếu nộp hồ sơ trực tiếp, cơ sở đăng kiểm kiểm định ngay trong ngày nhận đủ hồ sơ. Nếu nộp qua hệ thống trực tuyến, cơ sở đăng kiểm xác nhận lịch hẹn, thông báo thời gian kiểm định và khi chủ xe đưa xe đến thì thực hiện theo quy trình trực tiếp.",
+    "expected_answer": "Không ai đạt yêu cầu. Hạng C1 tuy đạt ngưỡng 32/35 nhưng nếu trả lời sai câu điểm liệt thì không đạt. Hạng C không sai câu điểm liệt nhưng chỉ đạt 35/40, thấp hơn ngưỡng phải đạt từ 36/40, nên cũng không đạt.",
     "required_facts": [
       {
-        "text": "Xe mô tô, xe gắn máy trên 05 năm tính từ năm sản xuất phải mang đến cơ sở đăng kiểm để kiểm định khí thải.",
+        "text": "Hạng C1 phải đạt từ 32/35 điểm trở lên, nhưng nếu trả lời sai câu điểm liệt thì không đạt yêu cầu.",
         "supported_by": [
-          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226"
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025"
         ]
       },
       {
-        "text": "Chủ xe xuất trình một trong ba loại giấy tờ: bản chính chứng nhận đăng ký xe; bản sao chứng thực hoặc bản sao điện tử chứng thực; hoặc bản chính giấy hẹn cấp chứng nhận đăng ký xe.",
+        "text": "Hạng C phải đạt từ 36/40 điểm trở lên.",
         "supported_by": [
-          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226"
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026"
         ]
       },
       {
-        "text": "Nộp hồ sơ trực tiếp thì cơ sở đăng kiểm kiểm định khí thải ngay trong ngày nhận đủ hồ sơ.",
+        "text": "Với hạng C, 35/40 điểm thấp hơn ngưỡng 36/40 nên không đạt.",
         "supported_by": [
-          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226"
-        ]
-      },
-      {
-        "text": "Nộp hồ sơ trực tuyến thì cơ sở đăng kiểm xác nhận lịch hẹn, thông báo thời gian và khi chủ xe đưa xe đến thì thực hiện theo quy định tại điểm a.",
-        "supported_by": [
-          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0227"
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026"
         ]
       }
     ],
     "forbidden_claims": [
-      "Nộp online là được kiểm định hoàn toàn từ xa, không cần đưa xe đến cơ sở đăng kiểm.",
-      "Chủ xe phải xuất trình đồng thời tất cả giấy tờ được liệt kê.",
-      "Bản sao không chứng thực luôn được chấp nhận."
+      "Hạng C1 đạt 32/35 thì luôn đạt dù sai câu điểm liệt.",
+      "Hạng C đạt 35/40 là đủ."
     ],
     "expected_citations": [
-      "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226",
-      "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0227"
-    ],
-    "source_provenance": {
-      "origin": "legacy-migration",
-      "author": "legacy-fixture",
-      "verified_against": "corpus_v1",
-      "verified_at": null,
-      "last_correction": "dedup-source-quality-polish-2026-06-26"
-    },
-    "review": {
-      "devil_advocate_status": "passed",
-      "source_check_status": "passed",
-      "human_approval": "approved",
-      "reviewer": "Tuan"
-    },
-    "draft_checksum": "8b5555d5933d20e830003514a3f00f21e8fbe386f5ba49a5d330c1d215fbcba7",
-    "case_version": 2,
-    "bounded_scope": "reviewed_corpus_demo",
-    "current_law_certified": false
-  },
-  {
-    "id": "gqv2_rag_tt47_motorbike_emission_over_5_years",
-    "intent_id": "legacy_xe_mo_to_tren_5_nam_i_kiem_inh_khi_thai_thi_chu_xe_phai_xuat_trinh_giay_",
-    "legacy_id": "rag_tt47_motorbike_emission_over_5_years",
-    "legacy_dataset": "rag-answer-gold-set",
-    "split": "dev",
-    "status": "human_approved",
-    "question": "Nếu chủ xe mô tô trên 05 năm nộp hồ sơ kiểm định khí thải qua hệ thống trực tuyến, cơ sở đăng kiểm phải phản hồi gì trước khi chủ xe đưa xe đến?",
-    "answerable": true,
-    "domain": "inspection",
-    "reasoning_type": "single_hop",
-    "difficulty": "hard",
-    "as_of_date": "2026-06-24",
-    "expected_doc_ids": [
-      "TT-47-2024-BGTVT"
-    ],
-    "relevant_chunk_ids": [
-      "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
-    ],
-    "expected_answer": "Trường hợp nộp hồ sơ qua hệ thống trực tuyến, cơ sở đăng kiểm xác nhận lịch hẹn kiểm định khí thải và đồng thời thông báo cho chủ xe về thời gian thực hiện kiểm định khí thải xe mô tô, xe gắn máy. Khi chủ xe đưa xe đến, cơ sở đăng kiểm thực hiện theo quy trình của trường hợp nộp hồ sơ trực tiếp.",
-    "required_facts": [
-      {
-        "text": "Quy định áp dụng trong trường hợp nộp hồ sơ kiểm định khí thải qua hệ thống trực tuyến.",
-        "supported_by": [
-          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
-        ]
-      },
-      {
-        "text": "Cơ sở đăng kiểm xác nhận lịch hẹn kiểm định khí thải.",
-        "supported_by": [
-          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
-        ]
-      },
-      {
-        "text": "Cơ sở đăng kiểm thông báo với chủ xe về thời gian thực hiện kiểm định khí thải.",
-        "supported_by": [
-          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
-        ]
-      },
-      {
-        "text": "Khi chủ xe đưa xe đến thì cơ sở đăng kiểm thực hiện theo quy định tại điểm a khoản này.",
-        "supported_by": [
-          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
-        ]
-      }
-    ],
-    "forbidden_claims": [
-      "Nộp hồ sơ trực tuyến là được cấp chứng nhận mà không cần đưa xe đến.",
-      "Cơ sở đăng kiểm phải kiểm định ngay trong ngày nhận hồ sơ trực tuyến."
-    ],
-    "expected_citations": [
-      "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026"
     ],
     "source_provenance": {
       "origin": "legacy-migration",
@@ -4498,13 +4598,13 @@
       "human_approval": "approved",
       "reviewer": "Tuan"
     },
-    "draft_checksum": "e24ecb1342667c935c530b0888476c5ff9eb0de7b15b6bf759effe6c9214fcea",
-    "evaluation_metadata": {
-      "intent_group": "tt47_motorbike_emission_over_5_years",
-      "evaluation_layer": "paraphrase",
-      "independent_intent_weight": 0
-    },
-    "case_version": 4,
+    "expected_hops": [
+      "Luật TTATGTĐB đặt điều kiện ít nhất 06 tháng và phải kiểm tra kiến thức pháp luật.",
+      "Thông tư 65 là văn bản quy định kiểm tra kiến thức đối với người có GPLX bị trừ hết điểm.",
+      "Với GPLX ô tô, phải đạt cả lý thuyết và kiến thức pháp luật theo mô phỏng."
+    ],
+    "draft_checksum": "bf92c17aeb2e49fd757e00d4a16ba9b7ce527f6a0ae76185cde00a8ae033e949",
+    "case_version": 5,
     "bounded_scope": "reviewed_corpus_demo",
     "current_law_certified": false
   }
