@@ -116,7 +116,54 @@ def _query_hints_cached(query: str) -> str:
     return json.dumps(hints, ensure_ascii=False, sort_keys=True)
 
 
-def parse_legal_location(query: str) -> dict[str, Any]:
+def resolve_explicit_symbol(query: str, documents: list[dict[str, Any]]) -> dict[str, Any]:
+    """Resolve numbered references from corpus identity metadata, never chunk text."""
+    folded = strip_vietnamese_accents(query)
+    references = list(re.finditer(r"(?<!\d)(\d{1,4})\s*/\s*(\d{4})(?:\s*/\s*((?:tt|nd|qh\d+)(?:-[a-z0-9]+)?))?\b", folded))
+    if not references:
+        return {"detected": False}
+    matches: set[str] = set()
+    detected = False
+    for reference in references:
+        number, year, suffix = reference.groups()
+        prefix = folded[max(0, reference.start() - 20):reference.start()]
+        kind = "tt" if "thong tu" in prefix else "nd" if "nghi dinh" in prefix else None
+        if suffix is None and kind is None:
+            continue
+        detected = True
+        reference_matches: set[str] = set()
+        for doc in documents:
+            symbol = strip_vietnamese_accents(str(doc.get("official_symbol") or ""))
+            doc_id = str(doc.get("doc_id") or "")
+            if not symbol:
+                parts = doc_id.lower().split("-")
+                if len(parts) >= 3 and parts[0] in {"tt", "nd"}:
+                    issuer = parts[3:]
+                    if issuer and issuer[0] == parts[0]:
+                        issuer = issuer[1:]
+                    symbol = f"{parts[1]}/{parts[2]}/{parts[0]}-" + ("-".join(issuer) if issuer else "cp")
+            match = re.fullmatch(r"(\d+)/(\d{4})/([a-z0-9-]+)", symbol)
+            if not match or (int(match[1]), match[2]) != (int(number), year):
+                continue
+            if suffix and match[3] != suffix:
+                continue
+            if kind and not match[3].startswith(kind + "-"):
+                continue
+            reference_matches.add(doc_id)
+        canonical_matches = {re.sub(r"(?:-P\d+|__phan\d+)$", "", value, flags=re.IGNORECASE) for value in reference_matches}
+        if len(canonical_matches) != 1:
+            return {"detected": True, "doc_id": None, "reason": "unknown_explicit_symbol" if not reference_matches else "ambiguous_explicit_symbol"}
+        matches.update(reference_matches)
+    if not detected:
+        return {"detected": False}
+    canonical_matches = {re.sub(r"(?:-P\d+|__phan\d+)$", "", value, flags=re.IGNORECASE) for value in matches}
+    resolved_id = next(iter(matches)) if len(matches) == 1 else next(iter(canonical_matches)) if len(canonical_matches) == 1 else None
+    return {"detected": True, "doc_id": resolved_id,
+            "doc_ids": sorted(matches),
+            "reason": "resolved_explicit_symbol" if len(canonical_matches) == 1 else "multiple_explicit_symbols"}
+
+
+def parse_legal_location(query: str, *, documents: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Parse a conservative legal citation lock from a query.
 
     This intentionally returns telemetry instead of raising so runtime callers can
@@ -124,6 +171,9 @@ def parse_legal_location(query: str) -> dict[str, Any]:
     """
     folded = strip_vietnamese_accents(query)
     hints = query_hints(query)
+    symbol = resolve_explicit_symbol(query, documents) if documents is not None else {"detected": False}
+    if symbol.get("detected"):
+        hints["doc_id"] = symbol.get("doc_id")
     validity_query = bool(hints.get("validity_query"))
     parsed_location = {
         "doc_id": hints.get("doc_id"),
@@ -131,6 +181,12 @@ def parse_legal_location(query: str) -> dict[str, Any]:
         "clause": hints.get("clause"),
         "point": hints.get("point"),
     }
+    if len(symbol.get("doc_ids", [])) > 1:
+        parsed_location["doc_ids"] = symbol["doc_ids"]
+    if symbol.get("detected") and not symbol.get("doc_id"):
+        return {"detected": True, "lockable": False, "ambiguous": True, "level": 0,
+                "confidence": "none", "parsed_location": parsed_location,
+                "validity_query": validity_query, "reason": symbol["reason"]}
     if hints.get("ambiguous_point"):
         return {
             "detected": True,
@@ -444,6 +500,7 @@ def build_bm25_index(chunks: list[dict[str, Any]], *, text_mode: str = "enriched
         doc = {
             "chunk_id": chunk["chunk_id"],
             "doc_id": chunk["doc_id"],
+            "official_symbol": chunk.get("official_symbol"),
             "topics": chunk.get("topics", []),
             "doc_role": chunk.get("doc_role"),
             "article": _article_number((chunk.get("article_path") or {}).get("article")),

@@ -846,7 +846,7 @@ def _search_validity_location_locked(
     top_k: int,
     query_date: str | None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    parsed = parse_legal_location(query)
+    parsed = parse_legal_location(query, documents=index.get("documents", []))
     location_lock = {
         "applied": False,
         "detected": bool(parsed.get("detected")),
@@ -869,8 +869,18 @@ def _search_validity_location_locked(
         "query_date": query_date,
         "location_lock": location_lock,
     }
+    split_doc_ids = (parsed.get("parsed_location") or {}).get("doc_ids", [])
+    if len(split_doc_ids) > 1 and parsed.get("validity_query") and not parsed.get("ambiguous"):
+        rows = [row for doc_id in split_doc_ids for row in _search_doc_only_validity_focus(
+            index, query, doc_id=doc_id, top_k=top_k, query_date=query_date)]
+        rows.sort(key=lambda row: (-float(row["score"]), str(row["chunk_id"])))
+        filters["fallback"] = "split_doc_validity_focus"
+        return rows[:top_k], filters
     if parsed.get("ambiguous"):
         location_lock["fallback_reason"] = str(parsed.get("reason") or "ambiguous_citation")
+        if parsed.get("reason") in {"unknown_explicit_symbol", "ambiguous_explicit_symbol", "multiple_explicit_symbols"}:
+            filters["fallback"] = "explicit_symbol_unresolved"
+            return [], filters
         if parsed.get("validity_query"):
             rows = _search_unresolved_validity_focus(index, query, top_k=top_k, query_date=query_date)
             filters["fallback"] = "validity_intent_unresolved_location"
