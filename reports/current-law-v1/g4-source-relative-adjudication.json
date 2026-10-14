@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "checkpoint": "G4_SOURCE_RELATIVE_ONLY",
+  "decision": "APPROVED_SOURCE_RELATIVE",
+  "checked_at": "2026-10-14",
+  "input": "reports/validity-current-v1/temporal-gold-v2/provisional-temporal-gold.json",
+  "source_review": "reports/validity-current-v1/temporal-gold-v2/temporal-source-review-report.json",
+  "independent_review": "reports/validity-current-v1/temporal-gold-v2/codex-review.json",
+  "case_count": 30,
+  "accepted_source_relative": 30,
+  "rejected": 0,
+  "pending": 0,
+  "scope": "supplied_source_only",
+  "approved_claims": [
+    "source quote matches the reviewed page evidence",
+    "article/clause/chunk citation binding is retained",
+    "date boundary classification is correct relative to the supplied source",
+    "unknown controls remain unknown when source coverage is incomplete"
+  ],
+  "explicit_limits": [
+    "This does not certify that any instrument is currently in force outside the supplied source.",
+    "This does not prove repeal/amendment closure for the whole corpus.",
+    "This does not unlock current-law Gold60 or production promotion.",
+    "The original provisional file is not mutated; this is an adjudication record."
+  ],
+  "gate": "PASS_SOURCE_RELATIVE_ONLY",
+  "next_locked_action": "Build a separately reviewed current-law Gold60 only after C5 whole-scope closure; retain this 30-case set as source-relative regression coverage."
+}
