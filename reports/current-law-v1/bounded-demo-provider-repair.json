@@ -1,0 +1,37 @@
+{
+  "schema": "bounded_demo_provider_repair_v1",
+  "reviewed_on": "2026-10-15",
+  "sandbox": "75d25fe0-ca13-4bcc-aa82-d00ab69ea1f7",
+  "root_cause": "Configured gemini-3.7-flash-medium alias returned HTTP404 through the gateway, despite being listed in models. This is not established as quota exhaustion or JSON schema failure.",
+  "probes": [
+    {"model": "gemini-3.7-flash-medium", "http_status": 404},
+    {"model": "gemini-3-flash", "http_status": 200, "choices_content_type": "str", "total_tokens": 39},
+    {"model": "gemini-3.8-flash-high", "http_status": 200, "choices_content_type": "str", "total_tokens": 77}
+  ],
+  "repair": {
+    "config": "/home/daytona/traffic-rag/secrets/runtime-antigravity.env",
+    "backup": "/home/daytona/traffic-rag/secrets/runtime-antigravity.env.pre-flash38-high-20261015",
+    "changed_setting": "GEMINI_PRIMARY_MODEL",
+    "old_value": "gemini-3.7-flash-medium",
+    "new_value": "gemini-3.8-flash-high",
+    "restart": "TERM verified API PID159397; existing run-api-loop restarted PID165222",
+    "startup": "application startup complete",
+    "parser_code_changed": false,
+    "local_health_routes": "404; local_main route does not establish public API readiness"
+  },
+  "commands": [
+    "py tools/deploy/daytona_exec.py --sandbox 75d25fe0-ca13-4bcc-aa82-d00ab69ea1f7 --command-file tmp/provider-safe-probe.sh",
+    "py tools/deploy/daytona_exec.py --sandbox 75d25fe0-ca13-4bcc-aa82-d00ab69ea1f7 --command-file tmp/provider-model-repair.sh"
+  ],
+  "verification_gate": "NOT_MET_PUBLIC_E2E_PROVIDER_RESTORATION",
+  "effective_process_recheck": {
+    "primary_model": "gemini-3.8-flash-high",
+    "provider": "antigravity",
+    "base_url": "http://127.0.0.1:8877/v1",
+    "config_override_detected": false,
+    "actual_direct_probe": "production-like max8192 request first HTTPError then HTTP200 with 227 total tokens; intermittent upstream failure remains",
+    "public_cases": "temporal001 provider_error; temporal004 source_verification_failed is a separate evidence failure",
+    "restoration_accepted": false
+  },
+  "next_locked_action": "Root runs two previously failing temporal cases; only after both provider paths complete resume fresh Gold60. Preserve original failed campaign."
+}
