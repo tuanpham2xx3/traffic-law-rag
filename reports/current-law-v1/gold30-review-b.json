@@ -1,0 +1,392 @@
+{
+  "review_id": "gold30-review-b",
+  "source_gold": "reports\\validity-current-v1\\temporal-gold-v2\\provisional-temporal-gold.json",
+  "scope": "cases 16-30",
+  "reviewer_mode": "independent local source/page/hash review; Gold not modified",
+  "summary": {
+    "case_count": 15,
+    "approved": 11,
+    "rejected": 4,
+    "pending": 0,
+    "schema_all_pass": true
+  },
+  "cases": [
+    {
+      "case_index": 16,
+      "id": "temporal_016",
+      "verdict": "approve",
+      "reason": "Source hash matches local LAW-TTATGTDB-2024__phan2.pdf; review image page 58 visibly contains ?i?u 88 kho?n 2 and the 01/01/2026 date. The expected not-yet-started result at 2025-12-31 is correct.",
+      "evidence": {
+        "doc_id": "LAW-TTATGTDB-2024-P2",
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+        "page_start": 58,
+        "page_end": 58,
+        "pdf_sha256": "55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/LAW-TTATGTDB-2024_bundle/LAW-TTATGTDB-2024__phan2.pdf#page=58",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c-p58.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 17,
+      "id": "temporal_017",
+      "verdict": "approve",
+      "reason": "Same verified ?i?u 88 kho?n 2 witness on page 58; boundary date 2026-01-01 is correctly classified as starts_by_date.",
+      "evidence": {
+        "doc_id": "LAW-TTATGTDB-2024-P2",
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+        "page_start": 58,
+        "page_end": 58,
+        "pdf_sha256": "55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/LAW-TTATGTDB-2024_bundle/LAW-TTATGTDB-2024__phan2.pdf#page=58",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c-p58.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 18,
+      "id": "temporal_018",
+      "verdict": "approve",
+      "reason": "Same verified witness on page 58; 2026-01-02 is after the stated start date and expected answer is supported.",
+      "evidence": {
+        "doc_id": "LAW-TTATGTDB-2024-P2",
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+        "page_start": 58,
+        "page_end": 58,
+        "pdf_sha256": "55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/LAW-TTATGTDB-2024_bundle/LAW-TTATGTDB-2024__phan2.pdf#page=58",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c-p58.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 19,
+      "id": "temporal_019",
+      "verdict": "approve",
+      "reason": "Source hash matches ND-166-2024.pdf; review image page 18 visibly shows ?i?u 27 kho?n 1 and the 31/12/2028 transition deadline.",
+      "evidence": {
+        "doc_id": "ND-166-2024",
+        "chunk_id": "ND-166-2024::dieu_27::khoan_1::0207",
+        "page_start": 18,
+        "page_end": 18,
+        "pdf_sha256": "64c50afe88122a43fd632955bc3b1a3bc15a235c5cf34157847c58b89099a557",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/LAW-TTATGTDB-2024_bundle/ND-166-2024.pdf#page=18",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\64c50afe88122a43fd632955bc3b1a3bc15a235c5cf34157847c58b89099a557-p18.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 20,
+      "id": "temporal_020",
+      "verdict": "approve",
+      "reason": "Source hash matches page 58; review image visibly shows ?i?u 88 kho?n 4, Ngh? quy?t 73/2022/QH15 repeal and the kho?n 7 ?i?u 89 exception.",
+      "evidence": {
+        "doc_id": "LAW-TTATGTDB-2024-P2",
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_4::0621",
+        "page_start": 58,
+        "page_end": 58,
+        "pdf_sha256": "55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/LAW-TTATGTDB-2024_bundle/LAW-TTATGTDB-2024__phan2.pdf#page=58",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c-p58.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 21,
+      "id": "temporal_021",
+      "verdict": "reject",
+      "reason": "Citation page mismatch: expected ?i?u 38 kho?n 2 ?i?m a, but source page 34 image shows the body of ?i?u 39/vehicle plate rules, not ?i?u 38 or the cited repeal text. A corrected source page is required.",
+      "evidence": {
+        "doc_id": "TT-79-2024-BCA",
+        "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0335",
+        "page_start": 34,
+        "page_end": 34,
+        "pdf_sha256": "3d7126e1b44e6f983e2352cabdebe513511b7d267cc4e125cad9afc8c5ee3e30",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/LAW-TTATGTDB-2024_bundle/TT-79-2024-BCA.pdf#page=34",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\3d7126e1b44e6f983e2352cabdebe513511b7d267cc4e125cad9afc8c5ee3e30-p34.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 22,
+      "id": "temporal_022",
+      "verdict": "approve",
+      "reason": "Source hash matches TT-51-2025-BCA.pdf; pages 1-2 visibly show ?i?u 1 kho?n 2 ?i?m b and the quoted amendment to kho?n 4 ?i?u 4.",
+      "evidence": {
+        "doc_id": "TT-51-2025-BCA",
+        "chunk_id": "TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0006",
+        "page_start": 1,
+        "page_end": 2,
+        "pdf_sha256": "aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/amendments/TT-51-2025-BCA.pdf#page=1",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3-p1.png",
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3-p2.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 23,
+      "id": "temporal_023",
+      "verdict": "approve",
+      "reason": "Source hash matches ND-166-2024.pdf; page 19 image visibly shows ?i?u 28 kho?n 1, both 01/01/2025 and the 01/01/2026 exception. The unknown-applicability caveat is appropriate.",
+      "evidence": {
+        "doc_id": "ND-166-2024",
+        "chunk_id": "ND-166-2024::dieu_28::khoan_1::0214",
+        "page_start": 19,
+        "page_end": 19,
+        "pdf_sha256": "64c50afe88122a43fd632955bc3b1a3bc15a235c5cf34157847c58b89099a557",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/LAW-TTATGTDB-2024_bundle/ND-166-2024.pdf#page=19",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\64c50afe88122a43fd632955bc3b1a3bc15a235c5cf34157847c58b89099a557-p19.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 24,
+      "id": "temporal_024",
+      "verdict": "reject",
+      "reason": "Evidence range is incomplete for the required effective date: page 3 image ends at ?t? ng?y 1? and does not show the full 15/06/2024 date. The Gold citation must include the continuation page (or corrected chunk/page range).",
+      "evidence": {
+        "doc_id": "TT-11-2024-BGTVT",
+        "chunk_id": "TT-11-2024-BGTVT::dieu_5::khoan_1::0017",
+        "page_start": 3,
+        "page_end": 3,
+        "pdf_sha256": "c1a4e03922df7fb76fb3f4341ee765d27ea62cf6550754c700bace59363a5642",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/fees/TT-11-2024-BGTVT.pdf#page=3",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\c1a4e03922df7fb76fb3f4341ee765d27ea62cf6550754c700bace59363a5642-p3.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 25,
+      "id": "temporal_025",
+      "verdict": "reject",
+      "reason": "Citation page mismatch: page 2 image does not show ?i?u 4 kho?n 1 or the complete stated replacement provision. Correct source page/chunk is required.",
+      "evidence": {
+        "doc_id": "TT-238-2016-TT-BTC",
+        "chunk_id": "TT-238-2016-TT-BTC::dieu_4::khoan_1::0011",
+        "page_start": 2,
+        "page_end": 2,
+        "pdf_sha256": "5a4887a8233b6545a5b38988c8f889e6d416258f52d60a8c91ba0ee93e6d69b5",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/fees/TT-238-2016-TT-BTC.pdf#page=2",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\5a4887a8233b6545a5b38988c8f889e6d416258f52d60a8c91ba0ee93e6d69b5-p2.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 26,
+      "id": "temporal_026",
+      "verdict": "reject",
+      "reason": "Citation page mismatch/incomplete witness: page 2 image shows the amendment text around ?i?u 1-2, not the complete ?i?u 3 kho?n 1 effective-date statement (08/10/2022). Correct page/chunk is required.",
+      "evidence": {
+        "doc_id": "TT-55-2022-TT-BTC",
+        "chunk_id": "TT-55-2022-TT-BTC::dieu_3::khoan_1::0006",
+        "page_start": 2,
+        "page_end": 2,
+        "pdf_sha256": "53e2fcf5c466ab98d4507ef4d3e5f300516d61a0ecddc5726cf98a74ab9ed11c",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/fees/TT-55-2022-TT-BTC.pdf#page=2",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\53e2fcf5c466ab98d4507ef4d3e5f300516d61a0ecddc5726cf98a74ab9ed11c-p2.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 27,
+      "id": "temporal_027",
+      "verdict": "approve",
+      "reason": "Source hash matches the local review image; page 3 visibly shows ?i?u 5 and the effective date 20/01/2026. The unknown-applicability caveat is appropriately conservative.",
+      "evidence": {
+        "doc_id": "TT-40-2025-BXD",
+        "chunk_id": "TT-40-2025-BXD::dieu_5::0021",
+        "page_start": 3,
+        "page_end": 3,
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/fees/TT-40-2025-BXD.pdf#page=3",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588-p3.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 28,
+      "id": "temporal_028",
+      "verdict": "approve",
+      "reason": "Source hash matches page 58; ?i?u 88 kho?n 2 and 01/01/2026 are visibly present. The answer correctly separates known start date from unknown later applicability.",
+      "evidence": {
+        "doc_id": "LAW-TTATGTDB-2024-P2",
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+        "page_start": 58,
+        "page_end": 58,
+        "pdf_sha256": "55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/LAW-TTATGTDB-2024_bundle/LAW-TTATGTDB-2024__phan2.pdf#page=58",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c-p58.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 29,
+      "id": "temporal_029",
+      "verdict": "approve",
+      "reason": "Review images pages 1-2 visibly show both component instruments and their effective dates (01/01/2017 and 08/10/2022). No-current-applicability conclusion is correctly conservative.",
+      "evidence": {
+        "doc_id": "08-VBHN-BTC-2023",
+        "chunk_id": "08-VBHN-BTC-2023::section_or_paragraph::0001",
+        "page_start": 1,
+        "page_end": 2,
+        "pdf_sha256": "24284b4b3080e62c6c805c033568a56b2437d95e135cfd6be07903f433216744",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/fees/08-VBHN-BTC-2023.pdf#page=1",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\24284b4b3080e62c6c805c033568a56b2437d95e135cfd6be07903f433216744-p1.png",
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\24284b4b3080e62c6c805c033568a56b2437d95e135cfd6be07903f433216744-p2.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    },
+    {
+      "case_index": 30,
+      "id": "temporal_030",
+      "verdict": "approve",
+      "reason": "Source hash matches ND-166-2024.pdf; page 19 visibly shows ?i?u 28 kho?n 1 and both effective dates. Unknown applicability at 12/10/2026 is correctly stated.",
+      "evidence": {
+        "doc_id": "ND-166-2024",
+        "chunk_id": "ND-166-2024::dieu_28::khoan_1::0214",
+        "page_start": 19,
+        "page_end": 19,
+        "pdf_sha256": "64c50afe88122a43fd632955bc3b1a3bc15a235c5cf34157847c58b89099a557",
+        "pdf_page_url": "https://pdf.tuanpq.com/laws/pdfs/LAW-TTATGTDB-2024_bundle/ND-166-2024.pdf#page=19",
+        "review_images": [
+          "reports\\validity-current-v1\\temporal-gold-v2\\review-page-images\\64c50afe88122a43fd632955bc3b1a3bc15a235c5cf34157847c58b89099a557-p19.png"
+        ]
+      },
+      "schema_checks": {
+        "id": true,
+        "question": true,
+        "expected_answer": true,
+        "required_facts_nonempty": true,
+        "expected_citation_ids_nonempty": true,
+        "as_of_valid_or_null": true
+      }
+    }
+  ]
+}
