@@ -1,0 +1,19 @@
+{
+  "checkpoint": "P1_profile_and_false_refusal_local",
+  "date": "2026-10-15",
+  "tests": {
+    "command": "py -m pytest tests/test_legal_evidence_profiles.py tests/production/test_clarification_gate.py tests/test_traffic_rag_runtime_api.py -q",
+    "passed": 79,
+    "failed": 0
+  },
+  "profiles_verified": [
+    "expired_license_car_under_one_year",
+    "speeding_car_10_to_20",
+    "rental_driver_license_conditions",
+    "alcohol_car_high",
+    "alcohol_car_test_refusal"
+  ],
+  "status": "PASS_LOCAL_ONLY",
+  "live_deployment": "BLOCKED_DEPLOY_TARGET_MISSING",
+  "note": "Gold60 live metrics are not rewritten by this local gate."
+}
