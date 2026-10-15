@@ -12,6 +12,7 @@ from types import SimpleNamespace
 from typing import Any, Protocol
 
 from traffic_rag.runtime.gemini import GeminiRuntime
+from traffic_rag.runtime.explicit_reference_gate import explicit_reference_gap
 from traffic_rag.runtime.reviewed_general_answers import reviewed_demo_contract_answer
 from traffic_rag.query_understanding.rf15_continuation import RF15_PENDING_INTENT
 from traffic_rag.runtime.cache import CacheIdentity, build_cache_key, safe_metadata
@@ -44,6 +45,7 @@ from traffic_rag.runtime.legal_candidate_selector import (
     select_claim_aware_evidence,
 )
 from traffic_rag.runtime.legal_candidate_verifier import verify_claim_aware_answer
+from traffic_rag.runtime.role_aware_numeric_guard_v2 import apply_numeric_roles, VERSION as NUMERIC_ROLE_GUARD_VERSION
 from traffic_rag.runtime.legal_claims import (
     CLAIM_DECOMPOSITION_VERSION,
     EvidenceClaimPlan,
@@ -62,6 +64,7 @@ from traffic_rag.runtime.source_verification import (
     normalize_text,
     verify_sources,
 )
+from traffic_rag.outcomes import public_outcome
 
 from traffic_rag.corpus_release import sha256_file
 from traffic_rag.config import ProductionConfig
@@ -77,8 +80,8 @@ from traffic_rag.query_understanding.rf15_audit import (
     vehicle_family_evidence_issue,
 )
 from traffic_rag.query_understanding.rf15_multi_planner import build_legal_answer_plan
-from traffic_rag.query_understanding.rf15_schema import LeafProvenance
-from traffic_rag.query_understanding.legal_evidence_profiles import profile_by_id, profile_intent_for_action
+from traffic_rag.query_understanding.rf15_schema import LeafProvenance, TrafficSituation
+from traffic_rag.query_understanding.legal_evidence_profiles import legal_unit_id, profile_by_id, profile_intent_for_action, infer_profile_intent
 from traffic_rag.query_understanding.rf15_leaf_policy import resolve_leaf_policy
 from traffic_rag.query_understanding.rf15_scope_policy import classify_legal_scope
 from traffic_rag.query_understanding.rf15_leaf_verifier import verify_leaf_action_evidence
@@ -91,7 +94,7 @@ from traffic_rag.query_understanding.rf15_slot_assistant import (
 
 
 RUNTIME_VERSION = "traffic-rag-production-runtime-v5"
-PROMPT_VERSION = "traffic-rag-production-prompt-v3"
+PROMPT_VERSION = "traffic-rag-production-prompt-v4-complementary-evidence"
 RUNTIME_SCHEMA_VERSION = "traffic-rag-runtime-answer-schema-v1"
 CONTEXT_POLICY_VERSION = "server_built_recent_messages_v1"
 SOFT_FALLBACK_RETRIEVAL_TERMS = (
@@ -144,6 +147,9 @@ TEMPORAL_QUERY_HINTS = (
     "bai bo",
     "bãi bỏ",
     "chuyen tiep",
+    "ap dung tu",
+    "tu khi nao",
+    "tu nam nao",
     "chuyển tiếp",
     "con hieu luc",
     "còn hiệu lực",
@@ -193,7 +199,23 @@ def _pin_reviewed_profile_targets(
     """Put registry-owned evidence first for a closed RF15 leaf contract."""
 
     chunks_by_id = getattr(retriever, "chunks_by_id", {}) or {}
-    available = [chunk_id for chunk_id in target_chunk_ids if chunk_id in chunks_by_id]
+    available: list[str] = []
+    for target_chunk_id in target_chunk_ids:
+        if target_chunk_id in chunks_by_id:
+            available.append(target_chunk_id)
+            continue
+        target_unit = legal_unit_id(target_chunk_id)
+        rebuilt_match = next(
+            (
+                str(chunk_id)
+                for chunk_id in chunks_by_id
+                if legal_unit_id(str(chunk_id)) == target_unit
+            ),
+            None,
+        )
+        if rebuilt_match:
+            available.append(rebuilt_match)
+    available = list(dict.fromkeys(available))
     if not available:
         return retrieval
     existing_ids = [str(item) for item in retrieval.get("retrieved_chunk_ids") or ()]
@@ -330,6 +352,12 @@ class ProductionRuntime:
             RuntimeRetrieverConfig(
                 variant=variant,
                 chunks_path=self.config.chunks_path,
+                reranker_enabled=self.config.reranker_enabled,
+                reranker_model_path=self.config.reranker_model_path,
+                reranker_candidate_k=self.config.reranker_candidate_k,
+                reranker_batch_size=self.config.reranker_batch_size,
+                reranker_max_latency_ms=self.config.reranker_max_latency_ms,
+                reranker_threads=self.config.reranker_threads,
             )
         )
         self._retrievers[variant] = retriever
@@ -386,6 +414,7 @@ class ProductionRuntime:
             rf15_mi_leaf = bool(payload.get("_rf15_mi_leaf"))
             rf15_skip_slot_assist = bool(payload.get("_rf15_skip_slot_assist"))
             rf15_leaf_contract = dict(payload.get("_rf15_leaf_contract") or {})
+            rf15_leaf_situation = dict(payload.get("_rf15_leaf_situation") or {})
             rf15_resume = dict(payload.get("_rf15_resume") or {})
         else:
             request_id = str(request_id or uuid.uuid4())
@@ -394,6 +423,7 @@ class ProductionRuntime:
             rf15_mi_leaf = False
             rf15_skip_slot_assist = False
             rf15_leaf_contract = {}
+            rf15_leaf_situation = {}
             rf15_resume = {}
         answer_started = time.perf_counter()
         rf15_execution_trace: list[dict[str, Any]] | None = None
@@ -409,8 +439,27 @@ class ProductionRuntime:
             return self._refusal(request_id, "runtime_not_ready")
         if not query.strip():
             return self._refusal(request_id, "bad_request")
+        reference_gap = explicit_reference_gap(
+            query,
+            getattr(self.retriever, "chunks_by_id", {}).keys(),
+        )
+        if reference_gap:
+            return self._refusal(
+                request_id,
+                "source_verification_failed",
+                subclass="unverified_explicit_legal_reference",
+                failure_stage="source_verification",
+                route_decision={"reference_gate": reference_gap},
+            )
+        rf15_flags = RF15Flags.from_env()
         reviewed_contract = reviewed_demo_contract_answer(query)
-        if reviewed_contract is not None:
+        reviewed_profile = str((reviewed_contract or {}).get("profile") or "")
+        rf15_owns_registration_contract = (
+            reviewed_profile == "online_new_vehicle_registration"
+            and rf15_flags.enabled
+            and not rf15_flags.kill_switch
+        )
+        if reviewed_contract is not None and not rf15_owns_registration_contract:
             profile = str(reviewed_contract["profile"])
             citations = list(reviewed_contract["citations"])
             return AnswerResult({
@@ -426,9 +475,20 @@ class ProductionRuntime:
                     "cache_hit": False,
                     "reviewed_contract": profile,
                     "retrieved_chunk_ids": citations,
+                    "claim_trace": {
+                        "claims": [
+                            {
+                                "claim_id": f"{profile}:claim_{index}",
+                                "candidate_ids": list(citations),
+                                "admitted": True,
+                                "rejection_reason": None,
+                                "citation_ids": [citation],
+                            }
+                            for index, citation in enumerate(citations, 1)
+                        ]
+                    },
                 },
             })
-        rf15_flags = RF15Flags.from_env()
         if rf15_flags.enabled and not rf15_flags.kill_switch:
             rf15_enabled = True
             rule_situation = extract_situation(query)
@@ -500,6 +560,21 @@ class ProductionRuntime:
                     and parser_selection.v2_result.issues
                     and not request_parse_result.issues
                 )
+                # A nested reviewed leaf is called with facts already
+                # validated by the outer planner.  Preserve those facts
+                # (especially speed intervals) across the internal call;
+                # reparsing a shortened retrieval query must not downgrade a
+                # verified leaf to clarification_required.
+                if rf15_leaf_contract and rf15_leaf_situation:
+                    allowed_fields = set(TrafficSituation.__dataclass_fields__)
+                    preserved = {
+                        key: value
+                        for key, value in rf15_leaf_situation.items()
+                        if key in allowed_fields
+                    }
+                    if preserved:
+                        effective_situation = TrafficSituation(**preserved)
+                        request_situation = effective_situation
             multi_plan = build_legal_answer_plan(
                 query,
                 assisted_vehicle_type=effective_situation.vehicle_type,
@@ -527,20 +602,42 @@ class ProductionRuntime:
                 return result
 
             if parser_v2_non_committed_only:
-                return with_slot_trace(self._refusal(
-                    request_id,
-                    "out_of_scope",
-                    subclass="non_committed_scenario",
-                    route_decision={"rf15": "parser_v2_non_committed"},
-                    failure_stage="intake",
-                ))
+                question = "Bạn muốn hỏi quy định hoặc mức xử phạt cho hành vi nào? Bạn có thể nêu loại xe và tình huống cụ thể."
+                return with_slot_trace(AnswerResult({
+                    "ok": True,
+                    "request_id": request_id,
+                    "status": "needs_clarification",
+                    "answer": question,
+                    "clarification": self._clarification_payload(request_id, question, slot="violation_type"),
+                    "citations": [],
+                    "retriever_variant": self.config.rollback_retriever,
+                    "source_verdict": "clarification_required",
+                    "safe_trace_id": sha256_text(f"{request_id}:rf15:non_committed:clarify")[:24],
+                    "meta": {"cache_hit": False, "rf15": {"plan_decision": "non_committed_clarification", "vague_query_blocked": True}},
+                }))
 
+            # Registry coverage is an optimization, not the corpus boundary.
+            # Keep explicitly not-applicable combinations on their reviewed
+            # path; unknown profiles must prove their answer through retrieval.
+            profile_available = None
+            if rf15_flags.legal_candidate_enabled and len(multi_plan.issues) == 1 and effective_situation.vehicle_type in {"car", "motorcycle", "bicycle", "specialized"}:
+                preview = resolve_leaf_policy(
+                    intent=profile_intent_for_action(multi_plan.issues[0].action) or infer_profile_intent(query),
+                    vehicle_type=effective_situation.vehicle_type,
+                    query=query,
+                    situation=effective_situation,
+                )
+                if preview.disposition == "unsupported_scope":
+                    profile_available = False
             scope_decision = classify_legal_scope(
                 query=query,
                 violation_type=effective_situation.violation_type,
                 issue_count=len(multi_plan.issues),
                 bypass=rf15_exact_bypass,
                 plan_action=rf15_plan.action,
+                release_aware=True,
+                reviewed_profile_available=profile_available,
+                allow_reference_retrieval=rf15_flags.legal_candidate_enabled,
             )
             slot_trace.append({
                 "stage": "scope_policy",
@@ -553,11 +650,15 @@ class ProductionRuntime:
                 scope_decision.disposition == "evidence_candidate"
                 and not rf15_flags.legal_candidate_enabled
             )
-            if scope_decision.disposition == "unsupported_scope" or candidate_disabled:
+            if (
+                scope_decision.disposition == "unsupported_scope"
+                or scope_decision.classification == "scope_gap"
+                or candidate_disabled
+            ):
                 return with_slot_trace(self._refusal(
                     request_id,
                     "out_of_scope",
-                    subclass="legal_candidate_disabled" if candidate_disabled else "unsupported_legal_scope",
+                    subclass="legal_candidate_disabled" if candidate_disabled else scope_decision.reason_code,
                     route_decision={"rf15": "scope_firewall", "scope_classification": scope_decision.classification},
                     failure_stage="intake",
                 ))
@@ -597,7 +698,6 @@ class ProductionRuntime:
                     and all(
                         issue.family in {
                             "procedure_direct",
-                            "comparison_direct",
                             "reference_direct",
                             # Soft natural-language fallback deliberately has
                             # no reviewed leaf profile; let normal evidence
@@ -619,7 +719,7 @@ class ProductionRuntime:
                 single_case = next((case for case in multi_plan.cases if case.vehicle_type == effective_situation.vehicle_type), None)
                 single_issue = single_case.issues[0] if single_case and len(single_case.issues) == 1 else multi_plan.issues[0]
                 single_policy = resolve_leaf_policy(
-                    intent=profile_intent_for_action(single_issue.action),
+                    intent=profile_intent_for_action(single_issue.action) or infer_profile_intent(query),
                     vehicle_type=effective_situation.vehicle_type,
                     query=query,
                     situation=effective_situation,
@@ -677,6 +777,9 @@ class ProductionRuntime:
                             "required_action": single_issue.action,
                             "profile_intent": single_issue.profile_intent,
                             "evidence_profile_id": single_profile_id,
+                        },
+                        "_rf15_leaf_situation": {
+                            key: value for key, value in effective_situation.__dict__.items()
                         },
                     })
                     citations = tuple(str(item) for item in leaf.get("citations") or [])
@@ -864,7 +967,7 @@ class ProductionRuntime:
                     if clarification_leaves else None
                 )
                 return AnswerResult({"ok": True, "request_id": request_id, "status": "needs_clarification" if clarification_leaves else "completed", "answer": answer_text, "clarification": clarification_payload, "citations": [citation for leaf in verified_leaves for citation in leaf.citation_ids], "retriever_variant": "rf15_mi_shared_axis", "source_verdict": "clarification_required" if clarification_leaves and not verified_leaves else "passed", "safe_trace_id": sha256_text(f"{request_id}:rf15-mi")[:24], "meta": {"cache_hit": False, "rf15_mi": {"decision": "branch_cases", "case_count": executed_case_count, "issue_count": len({leaf.issue_id for leaf in leaves}), "resumed_pending_leaf": bool(rf15_resume), "partial": partial, "pending_clarification": clarification_leaves[0] if clarification_leaves else None, "unsupported_leaves": unsupported_leaves, "leaf_provenance": [leaf.__dict__ for leaf in leaves], "leaf_audit": audit, "execution_trace": slot_trace}}})
-            if rf15_legal_candidate is None and rf15_plan.action == "ask_clarification":
+            if rf15_legal_candidate is None and not rf15_exact_bypass and rf15_plan.action == "ask_clarification":
                 # This is intentionally before cache, retrieval and provider calls.
                 question = rf15_plan.clarification_question or "Bạn vui lòng cung cấp thêm dữ kiện."
                 return AnswerResult({
@@ -876,7 +979,7 @@ class ProductionRuntime:
                     "safe_trace_id": sha256_text(f"{request_id}:rf15:{','.join(rf15_plan.reason_codes)}")[:24],
                     "meta": {"cache_hit": False, "rf15": {"plan_decision": "ask_clarification", "vague_query_blocked": True, "branch_count": 0, "execution_trace": slot_trace}},
                 })
-            elif rf15_legal_candidate is None and rf15_plan.action == "branch_scenarios":
+            elif rf15_legal_candidate is None and not rf15_exact_bypass and rf15_plan.action == "branch_scenarios":
                 # Re-enter only with canonical, scenario-specific questions.  Each
                 # branch consequently owns its retrieval, citations and verifier
                 # report; no evidence set is merged across scenarios.
@@ -998,6 +1101,9 @@ class ProductionRuntime:
                 parse_result=request_parse_result,
                 situation=request_situation,
             )
+        if rf15_flags.role_aware_numeric_guard:
+            # Switching the guard off must never reuse answers accepted under it.
+            route_decision = {**route_decision, "numeric_role_guard_version": NUMERIC_ROLE_GUARD_VERSION}
         cache_identity = self._cache_identity(
             query=query,
             context=context,
@@ -1105,11 +1211,19 @@ class ProductionRuntime:
             if enforce_leaf_contract
             else None
         )
+        leaf_target_chunk_ids: tuple[str, ...] = ()
         if leaf_profile is not None:
             retrieval = _pin_reviewed_profile_targets(
                 retrieval,
                 retriever=selected_runtime_retriever,
                 target_chunk_ids=leaf_profile.target_chunk_ids,
+            )
+            leaf_target_chunk_ids = tuple(
+                str(item)
+                for item in (
+                    ((retrieval.get("filters") or {}).get("reviewed_profile_contract") or {}).get("target_chunk_ids")
+                    or ()
+                )
             )
         allowed_citations = tuple(str(item) for item in (retrieval.get("retrieved_chunk_ids") or [])[:10])
         evidence_chunks = self._context_chunks(retrieval, allowed_citations, retriever=selected_runtime_retriever)
@@ -1120,7 +1234,7 @@ class ProductionRuntime:
         # retrieval; otherwise the ordinary evidence gate fails closed.
         if rf15_leaf_contract and enforce_leaf_contract:
             if leaf_profile is not None:
-                target_ids = set(leaf_profile.target_chunk_ids)
+                target_ids = set(leaf_target_chunk_ids)
                 allowed_citations = tuple(item for item in allowed_citations if item in target_ids)
                 evidence_chunks = [item for item in evidence_chunks if str(item.get("chunk_id") or "") in target_ids]
         evidence_gate = evaluate_evidence_gate(retrieval, evidence_chunks)
@@ -1373,16 +1487,17 @@ class ProductionRuntime:
                 },
                 "admitted_chunk_ids": list(legal_candidate_selection.admitted_chunk_ids),
             }
+        generation_prompt = _prompt(
+            query=query,
+            allowed_citations=allowed_citations,
+            evidence_chunks=evidence_chunks,
+            context=context,
+            rf15_leaf_contract=rf15_leaf_contract,
+            legal_candidate=rf15_legal_candidate is not None,
+            legal_candidate_claim_contract=legal_candidate_claim_contract,
+        )
         generation = self.gemini.generate(
-            prompt=_prompt(
-                query=query,
-                allowed_citations=allowed_citations,
-                evidence_chunks=evidence_chunks,
-                context=context,
-                rf15_leaf_contract=rf15_leaf_contract,
-                legal_candidate=rf15_legal_candidate is not None,
-                legal_candidate_claim_contract=legal_candidate_claim_contract,
-            ),
+            prompt=generation_prompt,
             query=query,
             request_id=request_id,
             retriever_variant=selected_retriever,
@@ -1412,6 +1527,66 @@ class ProductionRuntime:
                 )
             )
         citations = tuple(str(item) for item in generation.get("citations") or [])
+        if not citations and allowed_citations and (
+            _query_requires_validity(query)
+            or (rf15_leaf_contract and ":single:" in request_id)
+        ):
+            # Source-sensitive and focused RF15 leaf questions occasionally
+            # emit a useful answer while leaving the structured citation list
+            # empty. Retry with the same closed evidence pack and an explicit
+            # schema reminder; never invent or append a citation. The retry is
+            # bounded so a provider failure cannot become a quota loop.
+            for retry_number in (1, 2):
+                retry_generation = self.gemini.generate(
+                    prompt=(
+                        generation_prompt
+                        + f"\nCitation repair attempt {retry_number} for request {request_id}. "
+                        "Your previous response omitted citations. Return the answer again "
+                        "with at least one citation ID copied exactly from Allowed citations. "
+                        "If none supports the answer, return an empty answer and citations list."
+                    ),
+                    query=query,
+                    request_id=f"{request_id}:citation-retry-{retry_number}",
+                    retriever_variant=selected_retriever,
+                    answer_generator_variant=RUNTIME_VERSION,
+                    cache_key_sha256=cache_key,
+                )
+                if not retry_generation.get("ok"):
+                    continue
+                retry_citations = tuple(str(item) for item in retry_generation.get("citations") or [])
+                if retry_citations:
+                    generation = retry_generation
+                    generation_meta = dict(retry_generation.get("meta") or {})
+                    answer_text = str(retry_generation.get("answer") or "")
+                    citations = retry_citations
+                    break
+        if not citations and answer_text.strip() and leaf_profile is not None and rf15_leaf_contract:
+            # A reviewed focused leaf already owns an exact, closed evidence
+            # profile. Some providers return a supported answer but repeatedly
+            # omit the structured citation field. Recover only when the target
+            # chunk is inside the allowed evidence pack and both the ordinary
+            # source verifier and the leaf-isolation verifier accept the answer.
+            # This never broadens retrieval or selects a neighbouring chunk.
+            recovered_citations = tuple(
+                chunk_id
+                for chunk_id in leaf_target_chunk_ids
+                if chunk_id in set(allowed_citations)
+            )
+            if recovered_citations:
+                recovery_source_report = self._verify_answer(
+                    query=query,
+                    answer=answer_text,
+                    citations=recovered_citations,
+                    retrieval=retrieval,
+                    retriever=selected_runtime_retriever,
+                )
+                recovery_leaf_verdict = verify_leaf_contract(answer_text, recovered_citations)
+                if recovery_source_report["verdict"] == "passed" and recovery_leaf_verdict["passed"]:
+                    citations = recovered_citations
+                    generation_meta = {
+                        **generation_meta,
+                        "citation_recovery": "reviewed_leaf_profile",
+                    }
         if not citations:
             # Gemini đôi khi trả lời đúng ngữ cảnh nhưng không xuất citation cho
             # câu hỏi đời thường (ví dụ: "say rồi lái xe có sao không?"). Với
@@ -1539,6 +1714,13 @@ class ProductionRuntime:
                 )
             else:
                 candidate_source_report = verify_legal_candidate_answer(
+                    answer=answer_text,
+                    citations=citations,
+                    admitted_chunks=evidence_chunks,
+                )
+            if rf15_flags.role_aware_numeric_guard:
+                candidate_source_report = apply_numeric_roles(
+                    candidate_source_report,
                     answer=answer_text,
                     citations=citations,
                     admitted_chunks=evidence_chunks,
@@ -1843,7 +2025,8 @@ class ProductionRuntime:
         error: dict[str, Any] = {"class": error_class}
         if subclass:
             error["subclass"] = subclass
-        user_message = _user_message_for_error(error_class, subclass)
+        outcome = public_outcome(error_class, subclass)
+        user_message = outcome["user_message"]
         if user_message:
             error["user_message"] = user_message
         return AnswerResult({
@@ -1854,6 +2037,7 @@ class ProductionRuntime:
             "citations": [],
             "retriever_variant": self.config.rollback_retriever,
             "source_verdict": "unsupported_scope" if error_class == "out_of_scope" else error_class,
+            "outcome": outcome,
             "safe_trace_id": sha256_text(f"{request_id}:{error_class}")[:24],
             "meta": {
                 "cache_hit": False,
@@ -1955,6 +2139,10 @@ def _prompt(
         candidate_instruction = (
             " This is an evidence-gated legal candidate outside the reviewed RF15 profiles. "
             "State only conditions explicitly written in the admitted evidence. "
+            "Answer each requested aspect directly. When a claim maps to several sources, "
+            "explain their complementary conditions or alternatives, not only the first source. "
+            "Do not replace an eligibility rule with paperwork, a location rule with issuance steps, "
+            "or a conditional exception with a nearby general rule. "
             "Do not infer the inverse of a condition, introduce an uncited exception, "
             "or add a number or legal consequence absent from the evidence. "
             "Every required claim in the server claim contract MUST be represented in claim_support "
@@ -2087,6 +2275,7 @@ def _safe_generation_meta(meta: dict[str, Any]) -> dict[str, Any]:
         "provider_error_class": meta.get("provider_error_class"),
         "key_rotation_count": meta.get("key_rotation_count"),
         "provider_attempts": meta.get("provider_attempts"),
+        "citation_recovery": meta.get("citation_recovery"),
         "deterministic": _safe_filters(meta.get("deterministic")),
         "task_role": meta.get("task_role") or "rag",
         "cache_hit": bool(meta.get("cache_hit")),

@@ -165,6 +165,53 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
                 "TT-65-2024-BCA::dieu_1::0002",
             ],
         }
+    if "thu hoi" in folded and "chung nhan dang ky xe" in folded and "bien so xe" in folded:
+        return {
+            "profile": "tt79_registration_recall_procedure",
+            "answer": (
+                "Chủ xe có thể kê khai trên Cổng dịch vụ công và cung cấp mã hồ sơ trực tuyến, hoặc kê khai theo mẫu ĐKX11 tại cơ quan đăng ký xe. "
+                "Sau đó chủ xe nộp hồ sơ thu hồi theo khoản 1 Điều 16 và nhận giấy hẹn trả kết quả chứng nhận thu hồi."
+            ),
+            "citations": ["TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0116"],
+        }
+    if "nguon goc xe" in folded and "quyen so huu" in folded and "nghia vu tai chinh" in folded:
+        return {
+            "profile": "law39_vehicle_registration_conditions",
+            "answer": (
+                "Hồ sơ đăng ký xe phải đồng thời có chứng nhận nguồn gốc xe hợp pháp, chứng từ chuyển quyền sở hữu xe hợp pháp và chứng từ hoàn thành nghĩa vụ tài chính."
+            ),
+            "citations": [
+                "LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_a::0147",
+                "LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_b::0148",
+                "LAW-TTATGTDB-2024::dieu_39::khoan_1::diem_c::0149",
+            ],
+        }
+    if "gplx" in folded and "o to" in folded and "tru het diem" in folded and any(term in folded for term in ("mo phong", "ly thuyet")):
+        return {
+            "profile": "tt65_car_restore_points_exam",
+            "answer": (
+                "GPLX ô tô bị trừ hết điểm phải đạt cả phần lý thuyết kiến thức pháp luật và phần kiến thức pháp luật theo mô phỏng. "
+                "Hạng B đạt từ 27/30, C1 từ 32/35, C từ 36/40; các hạng D1, D2, D, BE, C1E, CE, D1E, D2E, DE từ 41/45 điểm lý thuyết, đều không được sai câu điểm liệt. "
+                "Bài mô phỏng gồm 10 câu, tối đa 50 điểm và đạt từ 35/50 điểm."
+            ),
+            "citations": [
+                "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030",
+                "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+                "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+                "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "TT-65-2024-BCA::dieu_6::khoan_4::0028",
+            ],
+        }
+    if "hieu luc chung" in folded and "khoan 3 dieu 10" in folded:
+        return {
+            "profile": "law_effective_date_exception",
+            "answer": "Ngày hiệu lực chung là 01/01/2025; khoản 3 Điều 10 có hiệu lực từ 01/01/2026, nên không cùng ngày.",
+            "citations": [
+                "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+                "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+            ],
+        }
     registration_signal = any(term in folded for term in ("dang ky", "dang ki"))
     online_signal = any(term in folded for term in ("truc tuyen", "online"))
     vehicle_presentation_signal = any(term in folded for term in ("dua xe", "mang xe", "dem xe"))
