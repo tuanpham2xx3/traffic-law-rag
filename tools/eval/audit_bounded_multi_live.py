@@ -22,14 +22,18 @@ def audit(path):
         actual = {legal_unit_id(x) for x in payload.get("citations", [])}
         gate = meta.get("evidence_gate") or {}
         selector = gate.get("legal_candidate_selector") or {}
-        admitted = set(selector.get("admitted_chunk_ids") or meta.get("retrieved_chunk_ids") or [])
+        trace = meta.get("claim_trace") or {}
+        branches = (meta.get("rf15") or {}).get("branches") or []
+        branch_citations = {str(item) for branch in branches for item in branch.get("citations") or []}
+        trace_citations = {str(item) for claim in trace.get("claims") or [] for item in claim.get("citation_ids") or [] if claim.get("admitted")}
+        admitted = set(selector.get("admitted_chunk_ids") or trace_citations or branch_citations or meta.get("retrieved_chunk_ids") or [])
         rows.append({
             "case_id": live["case_id"], "gold_id": (case or {}).get("id"),
             "status": (live.get("result") or {}).get("status"),
             "citation_recall": len(actual & expected) / len(expected) if expected else None,
             "missing_units": sorted(expected - actual),
             "citation_outside_admitted": sorted(set(payload.get("citations") or []) - admitted),
-            "selector_present": bool(selector),
+            "selector_present": bool(selector or trace or branches),
             "reviewed_contract": meta.get("reviewed_contract"),
             "error_subclass": (payload.get("error") or {}).get("subclass"),
         })

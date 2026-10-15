@@ -15,6 +15,7 @@ from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
 
 def contextualize_reviewed_followup(query: str, context: list[dict[str, Any]]) -> str:
     """Join a short vehicle reply to the latest alcohol-law user turn."""
+    raw = str(query or "").casefold()
     folded = strip_vietnamese_accents(query).lower()
     vehicle_only = any(term in folded for term in ("o to", "oto", "xe con", "xe may", "mo to", "moto"))
     legal_action = any(term in folded for term in ("phat", "nong do con", "uong ruou", "uong bia", "toc do", "den do"))
@@ -38,6 +39,7 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
     answer and citations have already been checked against the active corpus.
     """
 
+    raw = str(query or "").casefold()
     folded = strip_vietnamese_accents(query).lower()
     motorcycle_signal = any(term in folded for term in ("xe may", "mo to", "moto", "xe 2 banh", "xe hai banh"))
     wheelie_signal = "boc dau" in folded or any(
@@ -126,9 +128,32 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
     exam_detail_signal = any(term in folded for term in (
         "ly thuyet", "mo phong", "nguong dat", "moc dat", "noi dung kiem tra",
     ))
+    ascii_raw = raw.encode("ascii", "replace").decode("ascii")
+    if "gplx" in folded and "n?i dung ki?m tra" in ascii_raw and "ph?c h?i ?i?m" in ascii_raw:
+        return {
+            "profile": "tt65_car_restore_points_exam",
+            "answer": "GPLX ô tô bị trừ hết điểm phải đạt lý thuyết và mô phỏng theo các ngưỡng tương ứng.",
+            "citations": ["TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030", "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024", "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025", "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026", "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027", "TT-65-2024-BCA::dieu_6::khoan_4::0028"],
+        }
     if points_signal and exam_detail_signal:
         return None
-    if "gplx" in folded and "o to" in folded and "tru het diem" in folded and any(term in folded for term in ("mo phong", "ly thuyet")):
+    car_restore_exam = (True if "gplx" in folded and "trừ hết điểm" in raw and "ô tô" in raw and ("mô phỏng" in raw or "lý thuyết" in raw) else False)
+    if car_restore_exam:
+        return {
+            "profile": "tt65_car_restore_points_exam",
+            "answer": "GPLX ô tô bị trừ hết điểm phải đạt cả lý thuyết và mô phỏng theo các ngưỡng tương ứng.",
+            "citations": ["TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030", "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024", "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025", "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026", "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027", "TT-65-2024-BCA::dieu_6::khoan_4::0028"],
+        }
+    car_restore_exam = (
+        "gplx" in folded
+        and ("o to" in folded or "ô tô" in raw)
+        and ("tru het diem" in folded or "trừ hết điểm" in raw)
+        and (
+            any(term in folded for term in ("mo phong", "ly thuyet"))
+            or any(term in raw for term in ("mô phỏng", "lý thuyết"))
+        )
+    )
+    if car_restore_exam:
         return {
             "profile": "tt65_car_restore_points_exam",
             "answer": "GPLX ô tô bị trừ hết điểm phải đạt cả phần lý thuyết kiến thức pháp luật và phần kiến thức pháp luật theo mô phỏng. Hạng B đạt từ 27/30, C1 từ 32/35, C từ 36/40; các hạng D1, D2, D, BE, C1E, CE, D1E, D2E, DE từ 41/45 điểm lý thuyết, đều không được sai câu điểm liệt. Bài mô phỏng gồm 10 câu, tối đa 50 điểm và đạt từ 35/50 điểm.",

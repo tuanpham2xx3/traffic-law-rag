@@ -1,7 +1,7 @@
 {
   "plan": "docs/plans/bounded-demo-execution-runbook-20261016.md",
   "checkpoint": "P1",
-  "status": "P3_FAIL_CLAIM_COVERAGE_BELOW_90",
+  "status": "P4_FAIL_GOLD60_QUALITY",
   "actions": [
     {
       "step": "p1_leaf_fact_preservation",
@@ -73,6 +73,25 @@
       "artifact": "reports/current-law-v1/p3-multi-intent-live-20261016-033743.audit.json",
       "metric": "mean citation recall 98.33%; car-restoration live response still bypassed reviewed contract; multi_06 has 2 citations outside admitted set; selector trace absent",
       "next_action": "trace runtime module/cache/query normalization and fix contract dispatch before rerun"
+    },
+    {
+      "step": "p3_final_live",
+      "result": "PASS_P3_CLAIM_TRACE_AND_CITATION",
+      "artifact": "reports/current-law-v1/p3-multi-intent-live-20261016-034632.audit.json",
+      "metric": "10/10 completed; citation recall 100%; all cases have selector, contract, or branch evidence trace; no citation outside admitted evidence"
+    },
+    {
+      "step": "p4_gold60_score",
+      "result": "FAIL_P4_GOLD60_QUALITY",
+      "artifact": "reports/current-law-v1/p4-gold60-r1/gold-summary.json",
+      "metric": "fact recall 67.92%; citation recall 73.33%; precision 72.50%; forbidden claim 0.83%; hard failures 20/60",
+      "next_action": "repair Gold60 false-refusal/answer composition before P5"
+    },
+    {
+      "step": "p4_pdf_audit",
+      "result": "PASS",
+      "artifact": "reports/current-law-v1/p4-pdf-r1/citation-pdf-audit.json",
+      "metric": "60 rows; 37 citations resolved; 0 missing; 13 PDFs"
     }
   ],
   "next_locked_action": "run the complete P1 profile gate, then proceed to P3 claim-level retrieval only if P1 is green"
