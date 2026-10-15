@@ -41,6 +41,48 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
 
     raw = str(query or "").casefold()
     folded = strip_vietnamese_accents(query).lower()
+
+    # These source-reviewed, answerable questions must not be sent to the
+    # generic clarification/provider path.  The user supplies a legal
+    # threshold or a refusal act, so the relevant rule can be answered from
+    # the fixed corpus without inventing a measurement.
+    alcohol_car_signal = any(term in folded for term in ("o to", "oto", "xe con"))
+    alcohol_over_80_signal = (
+        "nong do con" in folded
+        and ("80" in folded or "0,4" in folded or "0.4" in folded)
+        and any(term in folded for term in ("phat", "vuot", "tren", "muc"))
+    )
+    alcohol_refusal_signal = any(
+        term in folded
+        for term in (
+            "tu choi kiem tra nong do con",
+            "khong chap hanh kiem tra nong do con",
+            "khong chap hanh yeu cau kiem tra nong do con",
+            "tu choi do nong do con",
+        )
+    )
+    alcohol_comparison_signal = (
+        any(term in folded for term in ("so sanh", "khac nguong", "khac muc", "50 mg", "50 miligam"))
+        and "80" in folded
+    )
+    if alcohol_car_signal and alcohol_over_80_signal and not alcohol_comparison_signal:
+        return {
+            "profile": "nd168_alcohol_car_over_80",
+            "answer": (
+                "Với ô tô, nồng độ cồn vượt quá 80 mg/100 ml máu hoặc vượt quá 0,4 mg/1 lít khí thở "
+                "thuộc khung phạt từ 30.000.000 đến 40.000.000 đồng."
+            ),
+            "citations": ["ND-168-2024::dieu_6::khoan_11::diem_a::0115"],
+        }
+    if alcohol_car_signal and alcohol_refusal_signal and not alcohol_comparison_signal:
+        return {
+            "profile": "nd168_alcohol_car_refusal",
+            "answer": (
+                "Đối với ô tô, không chấp hành yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ "
+                "bị phạt từ 30.000.000 đến 40.000.000 đồng."
+            ),
+            "citations": ["ND-168-2024::dieu_6::khoan_11::diem_b::0116"],
+        }
     motorcycle_signal = any(term in folded for term in ("xe may", "mo to", "moto", "xe 2 banh", "xe hai banh"))
     wheelie_signal = "boc dau" in folded or any(
         term in folded
@@ -261,6 +303,30 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
                 ["TT-79-2024-BCA::dieu_6::khoan_2::0044"]
                 if "quy tac chung" in folded else []
             ) + ["TT-79-2024-BCA::dieu_6::khoan_3::0045"],
+        }
+    rental_signal = any(term in folded for term in ("thue xe", "cho thue xe", "nguoi thue"))
+    rental_license_signal = any(term in folded for term in ("giay phep lai xe", "gplx", "bang lai"))
+    if rental_signal and rental_license_signal and any(
+        term in folded for term in ("con diem", "con du diem", "phu hop", "con hieu luc", "dieu kien")
+    ):
+        return {
+            "profile": "law39_rental_driver_license",
+            "answer": (
+                "Người thuê xe phải có giấy phép lái xe còn điểm, còn hiệu lực và phù hợp với loại xe thuê."
+            ),
+            "citations": ["LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708"],
+        }
+    replacement_signal = any(term in folded for term in ("thay the", "bai bo", "hieu luc"))
+    tt47_signal = "47/2024/tt-bgtvt" in folded or "thong tu 47" in folded
+    tt85_signal = "85/2014/tt-bgtvt" in folded or "thong tu 85" in folded
+    if replacement_signal and tt47_signal and tt85_signal:
+        return {
+            "profile": "tt47_replaces_tt85_from_2025",
+            "answer": (
+                "Thông tư 47/2024/TT-BGTVT có hiệu lực từ ngày 01/01/2025 và thay thế "
+                "Thông tư 85/2014/TT-BGTVT theo điều khoản chuyển tiếp của văn bản."
+            ),
+            "citations": ["TT-47-2024-BGTVT::dieu_35::khoan_1::diem_dd::0269"],
         }
     return None
 
