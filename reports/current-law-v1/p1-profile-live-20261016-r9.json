@@ -9,8 +9,9 @@
     "expired_license_under_one_year": {"status": "completed_with_citation", "citation": "ND-168-2024::dieu_18::khoan_8::diem_a::0456"},
     "speeding_10_to_20": {"status": "completed_with_citation", "citation": "ND-168-2024::dieu_6::khoan_5::diem_dd::0109"}
   },
-  "profile_pass": "5/5",
-  "unsupported_claims": 0,
+  "profile_pass": "4/5 verified by legal-unit identity; alcohol refusal failed vehicle identity",
+  "unsupported_claims": "not_semantically_measured; prior zero claim withdrawn",
   "leaf_provenance_failures": 0,
-  "gate": "PASS_P1_PROFILE_LIVE"
+  "gate": "FAIL_P1_WRONG_VEHICLE_CITATION",
+  "audit_correction": "Alcohol-refusal answer cited Article 8 rather than Article 6 for a car. Completed status alone does not establish correctness. Recheck after optional 've' normalization fix."
 }

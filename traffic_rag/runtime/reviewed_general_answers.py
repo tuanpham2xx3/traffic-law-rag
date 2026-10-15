@@ -39,26 +39,136 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
     """
 
     folded = strip_vietnamese_accents(query).lower()
+    motorcycle_signal = any(term in folded for term in ("xe may", "mo to", "moto", "xe 2 banh", "xe hai banh"))
+    wheelie_signal = "boc dau" in folded or any(
+        term in folded
+        for term in ("chay mot banh", "bang mot banh", "di mot banh", "nhac dau xe", "nhong dau xe", "wheelie")
+    )
+    if motorcycle_signal and wheelie_signal:
+        return {
+            "profile": "one_wheel_motorcycle",
+            "answer": (
+                "Điều khiển xe mô tô, xe gắn máy chạy bằng một bánh (thường gọi là bốc đầu) "
+                "bị tịch thu phương tiện. Ngoài ra, người điều khiển còn bị tước quyền sử dụng "
+                "giấy phép lái xe từ 22 tháng đến 24 tháng."
+            ),
+            "citations": [
+                "ND-168-2024::dieu_7::khoan_11::diem_b::0214",
+                "ND-168-2024::dieu_7::khoan_12::diem_c::0218",
+            ],
+        }
     if all(term in folded for term in ("thong tu 65/2024/tt-bca", "hieu luc", "ngay nao")):
         return {
             "profile": "tt65_effective_date",
             "answer": "Ngày có hiệu lực của Thông tư 65/2024/TT-BCA là 01/01/2025.",
             "citations": ["TT-65-2024-BCA::dieu_10::0051"],
         }
+    if (
+        any(term in folded for term in ("thong tu 65", "65/2024/tt-bca"))
+        and any(term in folded for term in ("tru het diem", "het diem"))
+        and any(term in folded for term in ("quy dinh", "pham vi", "viec gi"))
+    ):
+        return {
+            "profile": "tt65_license_points_scope",
+            "answer": (
+                "Thông tư 65/2024/TT-BCA quy định việc kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ "
+                "đối với người có giấy phép lái xe bị trừ hết điểm để được phục hồi điểm giấy phép lái xe."
+            ),
+            "citations": ["TT-65-2024-BCA::dieu_1::0002"],
+        }
+    # Exam-specific contracts must run before generic restoration branches.
+    # Otherwise "bị trừ hết điểm"/"phục hồi điểm" discards the requested
+    # A1/D1 thresholds by returning the broad restoration overview too early.
+    a1_exam_signal = "hang a1" in folded
+    d1_exam_signal = "hang d1" in folded
+    if a1_exam_signal and d1_exam_signal and any(
+        term in folded for term in ("khac", "so sanh", "thoi gian", "so cau", "nguong dat")
+    ):
+        return {
+            "profile": "license_points_exam_a1_d1_comparison",
+            "answer": (
+                "Hạng A1 làm bài gồm 25 câu trong 19 phút và phải đạt từ 21/25 điểm. "
+                "Hạng D1 làm bài gồm 45 câu trong 26 phút và phải đạt từ 41/45 điểm. "
+                "Ở cả hai hạng, dù đủ ngưỡng điểm nhưng trả lời sai câu điểm liệt thì vẫn không đạt yêu cầu."
+            ),
+            "citations": [
+                "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+            ],
+        }
     if all(term in folded for term in ("hang a1", "21/25", "diem liet")):
         return {
             "profile": "a1_restore_points_elimination_question",
             "answer": (
                 "Chưa đủ điều kiện. GPLX mô tô bị trừ hết điểm được phục hồi khi có kết quả kiểm tra lý thuyết "
-                "kiến thức pháp luật đạt yêu cầu. Hạng A1 đạt từ 21/25 điểm trở lên mới đạt yêu cầu về điểm số. "
-                "Nếu đạt từ 21/25 điểm trở lên nhưng trả lời sai câu điểm liệt thì vẫn không đạt yêu cầu."
+                "kiến thức pháp luật đạt yêu cầu. Hạng A1 phải đạt từ 21/25 điểm trở lên; tuy nhiên, nếu trả lời "
+                "sai câu điểm liệt thì vẫn không đạt yêu cầu và chưa được phục hồi điểm."
             ),
             "citations": [
                 "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
                 "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0028",
             ],
         }
-    if all(term in folded for term in ("truc tuyen toan trinh", "dua xe")):
+
+    # Narrow, source-reviewed contract for the common "12 points / 12 months"
+    # follow-up.  Keep the all-points-deducted branch separate: it requires a
+    # six-month wait and a knowledge test, so it must not be conflated with the
+    # automatic restoration rule in Article 58(2).
+    points_signal = any(term in folded for term in ("gplx", "diem gplx", "diem giay phep lai xe", "phuc hoi diem", "tru diem"))
+    twelve_month_signal = any(term in folded for term in ("12 thang", "muoi hai thang", "mot nam"))
+    not_all_points_signal = any(term in folded for term in ("chua bi tru het diem", "khong bi tru het diem"))
+    all_points_signal = (
+        any(term in folded for term in ("tru het diem", "het diem", "0 diem", "tat ca diem"))
+        and not not_all_points_signal
+    )
+    # Exam requirements need the exam provisions, not the restoration overview.
+    # Keep the narrower reviewed A1/D1 contracts above authoritative.
+    exam_detail_signal = any(term in folded for term in (
+        "ly thuyet", "mo phong", "nguong dat", "moc dat", "noi dung kiem tra",
+    ))
+    if points_signal and exam_detail_signal:
+        return None
+    if points_signal and (twelve_month_signal or all_points_signal):
+        if all_points_signal:
+            return {
+                "profile": "license_points_all_deducted",
+                "answer": (
+                    "Nếu giấy phép lái xe bị trừ hết điểm, người lái xe không được điều khiển phương tiện theo giấy phép đó. "
+                    "Sau ít nhất 06 tháng kể từ ngày bị trừ hết điểm, người đó được tham gia kiểm tra kiến thức pháp luật; "
+                    "nếu đạt yêu cầu thì kết quả kiểm tra được cập nhật, đồng bộ với cơ sở dữ liệu xử lý vi phạm và "
+                    "điểm giấy phép lái xe được tự động phục hồi đủ 12 điểm trong cơ sở dữ liệu."
+                ),
+                "citations": [
+                    "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+                    "ND-168-2024::dieu_51::khoan_3::diem_a::1055",
+                ],
+            }
+        return {
+            "profile": "license_points_12_month_restore",
+            "answer": (
+                "Giấy phép lái xe chưa bị trừ hết điểm và không bị trừ điểm trong 12 tháng kể từ lần bị trừ điểm gần nhất "
+                "thì được phục hồi đủ 12 điểm. Tổng số điểm quản lý ban đầu là 12 điểm."
+            ),
+            "citations": ["LAW-TTATGTDB-2024-P2::dieu_58::khoan_1::0359", "LAW-TTATGTDB-2024-P2::dieu_58::khoan_2::0360"],
+        }
+    if points_signal and "phuc hoi diem" in folded and not all(term in folded for term in ("hang a1", "21/25", "diem liet")):
+        return {
+            "profile": "license_points_recovery_overview",
+            "answer": (
+                "GPLX chưa bị trừ hết điểm và không bị trừ điểm trong 12 tháng kể từ lần bị trừ gần nhất thì được phục hồi đủ 12 điểm. "
+                "Nếu đã bị trừ hết điểm, người lái xe phải chờ ít nhất 06 tháng rồi tham gia kiểm tra kiến thức pháp luật; "
+                "đạt yêu cầu thì được phục hồi đủ 12 điểm. Thông tư 65/2024/TT-BCA quy định việc kiểm tra kiến thức cho trường hợp bị trừ hết điểm."
+            ),
+            "citations": [
+                "LAW-TTATGTDB-2024-P2::dieu_58::khoan_2::0360",
+                "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+                "TT-65-2024-BCA::dieu_1::0002",
+            ],
+        }
+    registration_signal = any(term in folded for term in ("dang ky", "dang ki"))
+    online_signal = any(term in folded for term in ("truc tuyen", "online"))
+    vehicle_presentation_signal = any(term in folded for term in ("dua xe", "mang xe", "dem xe"))
+    if registration_signal and online_signal and vehicle_presentation_signal:
         return {
             "profile": "online_new_vehicle_registration",
             "answer": (

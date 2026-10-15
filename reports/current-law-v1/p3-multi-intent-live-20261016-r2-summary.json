@@ -1,0 +1,15 @@
+{
+  "checkpoint": "P3",
+  "total": 10,
+  "completed": 9,
+  "refused": 1,
+  "mean_citation_recall": 0.6833333333333333,
+  "claim_trace_present": "partial",
+  "selector_wrong_evidence_cases": ["multi_04", "multi_09"],
+  "gate": "FAIL_P3_CLAIM_COVERAGE_BELOW_90",
+  "artifacts": [
+    "reports/current-law-v1/p3-multi-intent-live-20261016-031154.json",
+    "reports/current-law-v1/p3-multi-intent-live-20261016-r1.audit.json"
+  ],
+  "next_action": "fix claim-to-evidence allocation for procedure/registration claims and temporal effective-date refusal; rerun the same 10 cases"
+}

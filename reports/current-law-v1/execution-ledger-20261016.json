@@ -1,7 +1,7 @@
 {
   "plan": "docs/plans/bounded-demo-execution-runbook-20261016.md",
   "checkpoint": "P1",
-  "status": "P1_PASS_P3_IN_PROGRESS",
+  "status": "P3_FAIL_CLAIM_COVERAGE_BELOW_90",
   "actions": [
     {
       "step": "p1_leaf_fact_preservation",
@@ -45,6 +45,20 @@
       "result": "pass",
       "tests": "py -m pytest -q tests/test_rf15_claim_selector_rollout_gate.py tests/test_rf15_claim_selector_holdout_gate.py tests/test_rf15_legal_candidate_coverage_gate.py tests/test_rf15_execution_contract.py tests/test_rf15_citation_adapter.py tests/test_rf15_benchmark_decision_gate.py",
       "metric": "16 passed"
+    },
+    {
+      "step": "p3_live_multi_intent",
+      "result": "FAIL_P3_CLAIM_TRACE_MISSING",
+      "artifact": "reports/current-law-v1/p3-multi-intent-live-20261016-r1.json",
+      "metric": "9/10 completed; 0/10 claim traces; 0/10 evidence packs observed",
+      "next_action": "repair claim allocation/evidence trace and rerun same 10 cases"
+    },
+    {
+      "step": "p3_live_multi_intent_r2",
+      "result": "FAIL_P3_CLAIM_COVERAGE_BELOW_90",
+      "artifact": "reports/current-law-v1/p3-multi-intent-live-20261016-r2-summary.json",
+      "metric": "mean citation recall 68.33%; 9/10 completed; wrong evidence multi_04 and multi_09",
+      "next_action": "repair procedure/registration claim allocation and temporal refusal"
     }
   ],
   "next_locked_action": "run the complete P1 profile gate, then proceed to P3 claim-level retrieval only if P1 is green"
