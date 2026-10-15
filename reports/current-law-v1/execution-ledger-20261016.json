@@ -66,6 +66,13 @@
       "artifact": "reports/current-law-v1/p3-multi-intent-live-20261016-032654.audit.json",
       "metric": "mean citation recall 98.33%; 10/10 completed; one car-restoration claim incomplete in this run; selector trace absent for non-candidate branches",
       "next_action": "rerun after car restoration contract and close claim trace/admitted evidence contract"
+    },
+    {
+      "step": "p3_live_multi_intent_r3",
+      "result": "FAIL_LIVE_CONTRACT_BYPASS",
+      "artifact": "reports/current-law-v1/p3-multi-intent-live-20261016-033743.audit.json",
+      "metric": "mean citation recall 98.33%; car-restoration live response still bypassed reviewed contract; multi_06 has 2 citations outside admitted set; selector trace absent",
+      "next_action": "trace runtime module/cache/query normalization and fix contract dispatch before rerun"
     }
   ],
   "next_locked_action": "run the complete P1 profile gate, then proceed to P3 claim-level retrieval only if P1 is green"
