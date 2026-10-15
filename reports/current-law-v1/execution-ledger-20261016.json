@@ -1,0 +1,23 @@
+{
+  "plan": "docs/plans/bounded-demo-execution-runbook-20261016.md",
+  "checkpoint": "P1",
+  "status": "IN_PROGRESS",
+  "actions": [
+    {
+      "step": "p1_leaf_fact_preservation",
+      "result": "local_focused_pass",
+      "tests": "py -m pytest -q tests/test_traffic_rag_runtime_api.py -k \"reviewed_speed_10_to_20 or single_profiled_leaf or direct_issue_uses_policy_profile\"",
+      "metric": "3 passed, 52 deselected",
+      "artifact": "traffic_rag/runtime/__init__.py",
+      "note": "Nested reviewed leaf now receives the validated outer TrafficSituation, preserving speed intervals."
+    },
+    {
+      "step": "p1_live_deploy_health",
+      "result": "health_pass",
+      "deployment": "daytona:75d25fe0-ca13-4bcc-aa82-d00ab69ea1f7",
+      "health_status": 200,
+      "runtime_version": "traffic-rag-production-runtime-v5"
+    }
+  ],
+  "next_locked_action": "rerun p1 speed and expired-license live target cases; do not run Gold60 until P1 passes"
+}
