@@ -17,6 +17,15 @@ def test_rental_vehicle_license_conditions_have_reviewed_source() -> None:
     assert profile.profile_id == "rental_driver_license_conditions"
 
 
+def test_expired_license_query_maps_to_reviewed_expiry_profile() -> None:
+    profile = resolve_evidence_profile(
+        "no_driver_license", "car",
+        "Lái ô tô với GPLX đã hết hạn dưới 01 năm bị phạt bao nhiêu?",
+    )
+    assert profile is not None
+    assert profile.profile_id == "expired_license_car_under_one_year"
+
+
 def test_reviewed_profiles_have_unique_ids_and_target_citations() -> None:
     assert len({profile.profile_id for profile in PROFILES}) == len(PROFILES)
     assert all(profile.target_chunk_ids for profile in PROFILES)

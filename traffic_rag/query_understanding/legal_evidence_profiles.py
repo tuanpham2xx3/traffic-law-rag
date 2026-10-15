@@ -239,6 +239,8 @@ def resolve_evidence_profile(
 ) -> LegalEvidenceProfile | None:
     resolved_intent = intent or infer_profile_intent(query)
     folded = strip_vietnamese_accents(query)
+    if resolved_intent == "no_driver_license" and "het han" in folded:
+        resolved_intent = "expired_driver_license"
     if resolved_intent == "rental_driver_license":
         return profile_by_id("rental_driver_license_conditions")
     if resolved_intent == "alcohol_violation" and vehicle_type == "car":

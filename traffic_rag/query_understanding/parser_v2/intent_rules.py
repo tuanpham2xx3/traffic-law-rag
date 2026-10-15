@@ -38,7 +38,7 @@ INTENT_RULES: tuple[IntentRule, ...] = (
     IntentRule(Intent.RED_LIGHT, _patterns(r"\bvuot\s+(?:den do|tin hieu do)\b", r"\bkhong chap hanh.{0,25}(?:den|tin hieu)\b"), 0.97, "intent:red_light"),
     IntentRule(Intent.HELMET, _patterns(r"\bkhong\s+(?:doi|co)\s+mu(?: bao hiem)?\b"), 0.96, "intent:helmet", True),
     IntentRule(Intent.PASSENGER_LIMIT, _patterns(r"\bcho\s+(?:qua\s+)?(?:\d+|hai|ba|bon|nam|sau)\s+(?:nguoi|khach)\b"), 0.94, "intent:passenger"),
-    IntentRule(Intent.DRIVER_LICENSE, _patterns(r"\b(?:khong|chua)\s+co\s+(?:gplx|bang lai|giay phep lai xe)\b", r"\bmat\s+(?:gplx|bang lai)\b"), 0.96, "intent:license", True),
+    IntentRule(Intent.DRIVER_LICENSE, _patterns(r"\b(?:khong|chua)\s+co\s+(?:gplx|bang lai|giay phep lai xe)\b", r"\bmat\s+(?:gplx|bang lai)\b", r"\b(?:gplx|bang lai|giay phep lai xe)\s+(?:da\s+)?het\s+han\b"), 0.96, "intent:license", True),
     IntentRule(Intent.WRONG_WAY, _patterns(r"\bdi\s+nguoc\s+chieu\b"), 0.95, "intent:wrong_way"),
     IntentRule(Intent.TURN_SIGNAL, _patterns(r"\bkhong\s+(?:bat\s+)?(?:xi nhan|bao tin hieu)\b"), 0.95, "intent:turn_signal", True),
     IntentRule(Intent.EXPRESSWAY, _patterns(r"\b(?:vao|di tren|di vao).{0,15}\bcao toc\b", r"\bcao toc.{0,25}(?:cam|co duoc)\b"), 0.92, "intent:expressway"),

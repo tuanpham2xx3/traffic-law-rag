@@ -1,0 +1,20 @@
+{
+  "checkpoint": "P1_P2_live",
+  "deployment": "rag-v83-retention-pdf-map-v1",
+  "health": 200,
+  "relation_temporal": {"total": 4, "passed_transport_and_citation": 4},
+  "profiles": {
+    "alcohol_high": "completed_with_citation",
+    "alcohol_test_refusal": "completed_with_citation",
+    "rental_driver_license": "completed_with_citation",
+    "expired_license_under_one_year": "provider_expired",
+    "speeding_10_to_20": "scope_firewall_still_active"
+  },
+  "gate": "FAIL_P1_REQUIRES_REPAIR",
+  "artifacts": [
+    "reports/current-law-v1/p1-p2-target4-live/",
+    "reports/current-law-v1/p1-profile5-live/",
+    "reports/current-law-v1/p1-profile-r4/"
+  ],
+  "note": "No Gold or expected answer was changed. Remote runtime was restored from derived release-compatible source after an incompatible local runtime overlay was detected."
+}
