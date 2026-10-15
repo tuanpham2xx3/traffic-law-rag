@@ -111,7 +111,9 @@ def test_gold60_reviewed_penalty_bands_select_exact_profiles() -> None:
     speed = resolve_evidence_profile("speeding", "car", speed_query, situation=speed_plan.situation)
     assert speed is not None
     assert speed.profile_id == "speeding_car_10_to_20"
-    assert speed.target_chunk_ids == ("ND-168-2024::dieu_6::khoan_5::diem_dd::0095",)
+    # The active corpus build uses sequence 0109 for this legal unit.  The
+    # older 0095 id belonged to the pre-rebuild Gold snapshot.
+    assert speed.target_chunk_ids == ("ND-168-2024::dieu_6::khoan_5::diem_dd::0109",)
 
     expired = resolve_evidence_profile(
         "expired_driver_license",
@@ -120,7 +122,7 @@ def test_gold60_reviewed_penalty_bands_select_exact_profiles() -> None:
     )
     assert expired is not None
     assert expired.profile_id == "expired_license_car_under_one_year"
-    assert expired.target_chunk_ids == ("ND-168-2024::dieu_18::khoan_8::diem_a::0403",)
+    assert expired.target_chunk_ids == ("ND-168-2024::dieu_18::khoan_8::diem_a::0456",)
     assert resolve_evidence_profile(
         "expired_driver_license", "car", "GPLX ô tô hết hạn từ một năm trở lên"
     ) is None

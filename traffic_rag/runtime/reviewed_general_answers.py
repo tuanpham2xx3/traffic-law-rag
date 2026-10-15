@@ -316,6 +316,21 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
             ),
             "citations": ["LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708"],
         }
+    # Keep the reviewed under-one-year car expiry question answerable even
+    # when the generic planner has not populated a vehicle slot yet.  The
+    # wording contains both the vehicle and the legally material duration;
+    # routing it to a clarification loses a source-supported answer.
+    if (
+        any(term in folded for term in ("gplx", "giay phep lai xe"))
+        and any(term in folded for term in ("het han", "qua han"))
+        and any(term in folded for term in ("duoi 01 nam", "duoi 1 nam", "duoi mot nam"))
+        and any(term in folded for term in ("o to", "oto", "xe con"))
+    ):
+        return {
+            "profile": "nd168_expired_car_under_one_year",
+            "answer": "Giay phep lai xe o to het han duoi 01 nam bi phat tu 8.000.000 den 10.000.000 dong.",
+            "citations": ["ND-168-2024::dieu_18::khoan_8::diem_a::0456"],
+        }
     replacement_signal = any(term in folded for term in ("thay the", "bai bo", "hieu luc"))
     tt47_signal = "47/2024/tt-bgtvt" in folded or "thong tu 47" in folded
     tt85_signal = "85/2014/tt-bgtvt" in folded or "thong tu 85" in folded
