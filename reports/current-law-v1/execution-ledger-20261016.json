@@ -1,7 +1,7 @@
 {
   "plan": "docs/plans/bounded-demo-execution-runbook-20261016.md",
   "checkpoint": "P1",
-  "status": "IN_PROGRESS",
+  "status": "P1_TARGETS_PASS_PENDING_PROFILE_GATE",
   "actions": [
     {
       "step": "p1_leaf_fact_preservation",
@@ -17,7 +17,23 @@
       "deployment": "daytona:75d25fe0-ca13-4bcc-aa82-d00ab69ea1f7",
       "health_status": 200,
       "runtime_version": "traffic-rag-production-runtime-v5"
+    },
+    {
+      "step": "p1_live_target_speed_10_to_20",
+      "result": "completed_with_citation",
+      "request_id": "d8c07e0b-86c9-48e4-8393-9d217c75aa39",
+      "citation": "ND-168-2024::dieu_6::khoan_5::diem_dd::0109",
+      "source_verdict": "passed",
+      "leaf_audit": "passed"
+    },
+    {
+      "step": "p1_live_target_expired_license_under_one_year",
+      "result": "completed_with_citation",
+      "request_id": "6c6cb679-1398-4f58-b4b2-7210cbd0e7ff",
+      "citation": "ND-168-2024::dieu_18::khoan_8::diem_a::0456",
+      "source_verdict": "passed",
+      "leaf_audit": "passed"
     }
   ],
-  "next_locked_action": "rerun p1 speed and expired-license live target cases; do not run Gold60 until P1 passes"
+  "next_locked_action": "run the complete P1 profile gate, then proceed to P3 claim-level retrieval only if P1 is green"
 }
