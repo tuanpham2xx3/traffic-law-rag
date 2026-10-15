@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "artifact": "p4-failure-taxonomy",
+  "generated_at": "2026-10-16",
+  "source": "reports/current-law-v1/p4-gold60-r1/failures.jsonl",
+  "total_failures": 20,
+  "groups": {
+    "false_refusal_temporal": [
+      "temporal_025",
+      "temporal_028"
+    ],
+    "gold_source_alignment": [
+      "temporal_029"
+    ],
+    "citation_assembly": [
+      "gqv2_ret_tt47_motorbike_emission_over_5_years"
+    ],
+    "false_clarification_numeric": [
+      "gqv2_ret_nd168_alcohol_over_80"
+    ],
+    "multi_fact_composition": [
+      "gqv2_ret_tt79_partial_online_plate_issue",
+      "gqv2_ret_tt65_motorbike_restore_points",
+      "gqv2_ret_tt79_registration_recall_procedure",
+      "gqv2_ret_tt65_car_restore_points",
+      "gqv2_mh_license_points_restore_car"
+    ],
+    "false_clarification_intent": [
+      "gqv2_ret_nd168_refuse_alcohol_test"
+    ],
+    "false_refusal_relation": [
+      "gqv2_val_tt47_replaces_tt16_from_2025",
+      "gqv2_val_030_roads_repeal_exception"
+    ],
+    "guard_false_claim": [
+      "gqv2_val_tt79_effective_from_2025"
+    ],
+    "retrieval_source_mismatch": [
+      "gqv2_new_dev_006_inspection_any_center"
+    ],
+    "numeric_boundary": [
+      "gqv2_rag_nd168_speed_20_to_35_penalty"
+    ],
+    "citation_assembly_relation": [
+      "gqv2_val_tt79_repeals_tt24_with_exception"
+    ],
+    "false_refusal_profile": [
+      "gqv2_new_dev_011_expired_license_under_year_fine",
+      "gqv2_new_dev_001_rental_driver_license"
+    ],
+    "gold_label_mismatch": [
+      "gqv2_new_dev_024_expired_license_one_year_fine"
+    ]
+  },
+  "group_priority": [
+    "false_refusal_temporal",
+    "false_clarification_numeric",
+    "false_clarification_intent",
+    "false_refusal_profile",
+    "false_refusal_relation",
+    "multi_fact_composition",
+    "citation_assembly",
+    "numeric_boundary",
+    "retrieval_source_mismatch",
+    "guard_false_claim",
+    "gold_source_alignment",
+    "gold_label_mismatch"
+  ],
+  "cases": [
+    {
+      "case_id": "temporal_025",
+      "question": "Ng?y h?i ch?a x?c ??nh: ?i?u kho?n hi?u l?c c?a Th?ng t? 238/2016/TT-BTC c? hi?u l?c t? ng?y n?o?",
+      "status": "refused",
+      "hard_failures": [
+        "unexpected_status:refused",
+        "blank_answer",
+        "fact_recall_below_0_50",
+        "citation_incomplete",
+        "missing_current_applicability_uncertainty"
+      ],
+      "expected_citations": [
+        "TT-238-2016-TT-BTC::dieu_4::khoan_1::0011"
+      ],
+      "returned_citations": [],
+      "primary_group": "false_refusal_temporal",
+      "diagnosis": "Thi?u c?u tr? l?i bounded khi ng?y hi?n t?i ch?a ???c x?c ??nh; h? th?ng t? ch?i d? evidence hi?u l?c c? s?n.",
+      "required_regression": "Cho ph?p tr? m?c hi?u l?c ngu?n v? n?u r? ch?a k?t lu?n hi?n h?nh; test query kh?ng c? ng?y h?i."
+    },
+    {
+      "case_id": "temporal_028",
+      "question": "Kho?n 3 ?i?u 10 c?a Lu?t Tr?t t?, an to?n giao th?ng ???ng b? c? hi?u l?c t? ng?y n?o?",
+      "status": "refused",
+      "hard_failures": [
+        "unexpected_status:refused",
+        "blank_answer",
+        "fact_recall_below_0_50",
+        "citation_incomplete",
+        "missing_current_applicability_uncertainty"
+      ],
+      "expected_citations": [
+        "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619"
+      ],
+      "returned_citations": [],
+      "primary_group": "false_refusal_temporal",
+      "diagnosis": "T? ch?i tr??c khi tr?ch ?i?u kho?n hi?u l?c c? th?.",
+      "required_regression": "Route temporal effective-date profile; test exact date citation."
+    },
+    {
+      "case_id": "temporal_029",
+      "question": "V?n b?n v? ph? ki?m ??nh hi?n ?ang ?p d?ng th? n?o?",
+      "status": "completed",
+      "hard_failures": [
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "08-VBHN-BTC-2023::section_or_paragraph::0001"
+      ],
+      "returned_citations": [
+        "TT-238-2016-TT-BTC::dieu_4::khoan_1::0011",
+        "TT-55-2022-TT-BTC::dieu_3::khoan_1::0006"
+      ],
+      "primary_group": "gold_source_alignment",
+      "diagnosis": "Ngu?n tr? hai v?n b?n s?a ??i nh?ng Gold k? v?ng v?n b?n h?p nh?t; fact/citation scorer kh?ng ch?p nh?n alias.",
+      "required_regression": "Th?m citation alias/consolidated-source mapping; test equivalent source chain."
+    },
+    {
+      "case_id": "gqv2_ret_tt47_motorbike_emission_over_5_years",
+      "question": "??i v?i xe m? t?, xe g?n m?y c? th?i gian t?nh t? n?m s?n xu?t tr?n 05 n?m, ch? xe ph?i th?c hi?n ki?m ??nh kh? th?i ? ??u v? ???c xu?t tr?nh m?t trong nh?ng gi?y t? n?o?",
+      "status": "completed",
+      "hard_failures": [
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226",
+        "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0227"
+      ],
+      "returned_citations": [
+        "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226"
+      ],
+      "primary_group": "citation_assembly",
+      "diagnosis": "C? fact ch?nh v? m?t citation nh?ng b? citation cho nh?nh gi?y t? th? hai.",
+      "required_regression": "Multi-fact citation completeness test."
+    },
+    {
+      "case_id": "gqv2_ret_nd168_alcohol_over_80",
+      "question": "Theo Ngh? ??nh 168/2024/N?-CP, ng??i ?i?u khi?n xe ? t? c? n?ng ?? c?n v??t qu? 80 miligam/100 milil?t m?u ho?c v??t qu? 0,4 miligam/1 l?t kh? th? b? ph?t ti?n bao nhi?u?",
+      "status": "clarification_pending",
+      "hard_failures": [
+        "unexpected_status:clarification_pending",
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "ND-168-2024::dieu_6::khoan_11::diem_a::0115"
+      ],
+      "returned_citations": [],
+      "primary_group": "false_clarification_numeric",
+      "diagnosis": "?? n?u r? ? t? v? ng??ng c?n nh?ng parser y?u c?u th?m d? ki?n, kh?ng ch?y policy.",
+      "required_regression": "Alcohol threshold profile test with both units."
+    },
+    {
+      "case_id": "gqv2_ret_tt79_partial_online_plate_issue",
+      "question": "??ng k? xe tr?c tuy?n m?t ph?n th? khi n?o ???c c?p bi?n s??",
+      "status": "completed",
+      "hard_failures": [
+        "fact_recall_below_0_50"
+      ],
+      "expected_citations": [
+        "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098"
+      ],
+      "returned_citations": [
+        "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0106"
+      ],
+      "primary_group": "multi_fact_composition",
+      "diagnosis": "Tr? ?i?u ki?n c?p bi?n s? nh?ng b? c?c ?i?u ki?n ??nh danh/thu h?i v? h? s? b? sung.",
+      "required_regression": "Claim decomposition test for 4 facts."
+    },
+    {
+      "case_id": "gqv2_ret_nd168_refuse_alcohol_test",
+      "question": "Theo Ngh? ??nh 168/2024/N?-CP, ng??i ?i?u khi?n xe ? t? kh?ng ch?p h?nh y?u c?u ki?m tra n?ng ?? c?n c?a ng??i thi h?nh c?ng v? b? ph?t ti?n bao nhi?u?",
+      "status": "clarification_pending",
+      "hard_failures": [
+        "unexpected_status:clarification_pending",
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "ND-168-2024::dieu_6::khoan_11::diem_b::0116"
+      ],
+      "returned_citations": [],
+      "primary_group": "false_clarification_intent",
+      "diagnosis": "C?m ?kh?ng ch?p h?nh y?u c?u ki?m tra? ch?a ???c nh?n di?n l? h?nh vi t? ch?i; r?i v?o clarification.",
+      "required_regression": "Intent rule regression for refusal + vehicle + alcohol."
+    },
+    {
+      "case_id": "gqv2_ret_tt65_motorbike_restore_points",
+      "question": "Ng??i c? GPLX m? t? b? tr? h?t ?i?m c?n ??t n?i dung n?o ?? ???c ph?c h?i ?i?m, v? ng??ng ??t l? thuy?t t??ng ?ng v?i h?ng A1 ho?c h?ng A/B1 l? bao nhi?u?",
+      "status": "completed",
+      "hard_failures": [
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023"
+      ],
+      "returned_citations": [
+        "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+        "ND-168-2024::dieu_51::khoan_3::diem_a::1055"
+      ],
+      "primary_group": "multi_fact_composition",
+      "diagnosis": "Tr? m?t ph?n n?i dung ph?c h?i ?i?m, thi?u ng??ng A1/A/B1 v? citation t??ng ?ng.",
+      "required_regression": "Profile contract with thresholds and 3 citations."
+    },
+    {
+      "case_id": "gqv2_ret_tt79_registration_recall_procedure",
+      "question": "Khi l?m th? t?c thu h?i ch?ng nh?n ??ng k? xe v? bi?n s? xe, ch? xe c? th? k? khai ? ??u v? ph?i l?m g? ti?p theo?",
+      "status": "completed",
+      "hard_failures": [
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0116"
+      ],
+      "returned_citations": [
+        "TT-79-2024-BCA::dieu_6::khoan_4::0046"
+      ],
+      "primary_group": "multi_fact_composition",
+      "diagnosis": "Thi?u b??c ti?p theo sau k? khai thu h?i d? c?ng ?i?u kho?n.",
+      "required_regression": "Procedure sequence/next-step regression."
+    },
+    {
+      "case_id": "gqv2_val_tt47_replaces_tt16_from_2025",
+      "question": "T? ng?y n?o Th?ng t? 47/2024/TT-BGTVT thay th? Th?ng t? 85/2014/TT-BGTVT v? c?i t?o ph??ng ti?n c? gi?i ???ng b??",
+      "status": "refused",
+      "hard_failures": [
+        "unexpected_status:refused",
+        "blank_answer",
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_dd::0269"
+      ],
+      "returned_citations": [],
+      "primary_group": "false_refusal_relation",
+      "diagnosis": "Quan h? thay th? v?n b?n b? t? ch?i d? query c? r? v?n b?n v? th?i ?i?m.",
+      "required_regression": "Relation profile test replaces/effective date."
+    },
+    {
+      "case_id": "gqv2_ret_tt65_car_restore_points",
+      "question": "GPLX ? t? b? tr? h?t ?i?m ph?i ??t nh?ng n?i dung ki?m tra n?o ?? ph?c h?i ?i?m, v? c?c m?c ??t l? thuy?t/m? ph?ng ???c quy ??nh ra sao?",
+      "status": "completed",
+      "hard_failures": [
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "TT-65-2024-BCA::dieu_6::khoan_4::0028"
+      ],
+      "returned_citations": [
+        "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+        "ND-168-2024::dieu_51::khoan_3::diem_a::1055"
+      ],
+      "primary_group": "multi_fact_composition",
+      "diagnosis": "Sai ho?c thi?u nhi?u ng??ng ki?m tra; citation ch?a ?? 6 ngu?n c?n thi?t.",
+      "required_regression": "Car license-point contract with all thresholds."
+    },
+    {
+      "case_id": "gqv2_val_tt79_effective_from_2025",
+      "question": "Th?ng t? 79/2024/TT-BCA v? ??ng k? xe c? hi?u l?c t? ng?y n?o?",
+      "status": "completed",
+      "hard_failures": [
+        "forbidden_claim"
+      ],
+      "expected_citations": [
+        "TT-79-2024-BCA::dieu_38::khoan_1::0314"
+      ],
+      "returned_citations": [
+        "TT-79-2024-BCA::dieu_38::khoan_1::0334"
+      ],
+      "primary_group": "guard_false_claim",
+      "diagnosis": "C?u tr? l?i c? m?c ??ng nh?ng guard ??nh forbidden claim v? ?hi?u l?c t? ng?y k??.",
+      "required_regression": "Temporal polarity regression: effective date vs signing date."
+    },
+    {
+      "case_id": "gqv2_new_dev_006_inspection_any_center",
+      "question": "Xe c? gi?i c? b?t bu?c ki?m ??nh t?i c? s? ??ng ki?m ? n?i ??ng k? xe kh?ng?",
+      "status": "completed",
+      "hard_failures": [
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "TT-47-2024-BGTVT::dieu_4::khoan_1::0024"
+      ],
+      "returned_citations": [
+        "TT-47-2024-BGTVT::dieu_11::khoan_5::diem_b::0074"
+      ],
+      "primary_group": "retrieval_source_mismatch",
+      "diagnosis": "Ch?n chunk th? t?c kh?c v? tr? k?t lu?n kh?ng c? c? s?; expected ?i?u 4 ch?a ???c admitted.",
+      "required_regression": "Pinned source profile for any-center inspection."
+    },
+    {
+      "case_id": "gqv2_rag_nd168_speed_20_to_35_penalty",
+      "question": "N?u ? t? ch?y qu? t?c ?? ??ng 20 km/h, c? th? d?ng ?i?m a kho?n 6 ?i?u 6 Ngh? ??nh 168/2024/N?-CP cho kho?ng tr?n 20 km/h ??n 35 km/h kh?ng?",
+      "status": "completed",
+      "hard_failures": [
+        "fact_recall_below_0_50"
+      ],
+      "expected_citations": [
+        "ND-168-2024::dieu_6::khoan_6::diem_a::0103"
+      ],
+      "returned_citations": [
+        "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+      ],
+      "primary_group": "numeric_boundary",
+      "diagnosis": "Nh?n di?n ??ng ranh gi?i tr?n 20 nh?ng thi?u m?c ti?n ph?t/?i?u ki?n b?ng 20.",
+      "required_regression": "Boundary test exact 20 vs >20 with numeric facts."
+    },
+    {
+      "case_id": "gqv2_val_tt79_repeals_tt24_with_exception",
+      "question": "Th?ng t? 79/2024/TT-BCA b?i b? Th?ng t? 24/2023/TT-BCA v?i ngo?i l? chuy?n ti?p n?o cho xe m?y chuy?n d?ng?",
+      "status": "completed",
+      "hard_failures": [
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315",
+        "TT-79-2024-BCA::dieu_39::khoan_7::0324"
+      ],
+      "returned_citations": [
+        "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0335"
+      ],
+      "primary_group": "citation_assembly_relation",
+      "diagnosis": "N?u b?i b? nh?ng thi?u citation ?i?u kho?n chuy?n ti?p ngo?i l?.",
+      "required_regression": "Relation + exception two-citation test."
+    },
+    {
+      "case_id": "gqv2_new_dev_011_expired_license_under_year_fine",
+      "question": "L?i ? t? v?i GPLX ?? h?t h?n d??i 01 n?m b? ph?t bao nhi?u theo Ngh? ??nh 168/2024/N?-CP?",
+      "status": "refused",
+      "hard_failures": [
+        "unexpected_status:refused",
+        "blank_answer",
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "ND-168-2024::dieu_18::khoan_8::diem_a::0403"
+      ],
+      "returned_citations": [],
+      "primary_group": "false_refusal_profile",
+      "diagnosis": "Profile GPLX h?t h?n d??i m?t n?m ch?a route ???c khi ch?y Gold c?.",
+      "required_regression": "Expired-license-under-year live regression."
+    },
+    {
+      "case_id": "gqv2_new_dev_001_rental_driver_license",
+      "question": "??n v? cho thu? xe t? l?i ???c giao xe cho ng??i thu? khi gi?y ph?p l?i xe c?a h? ??p ?ng ?i?u ki?n g??",
+      "status": "refused",
+      "hard_failures": [
+        "unexpected_status:refused",
+        "blank_answer",
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708"
+      ],
+      "returned_citations": [],
+      "primary_group": "false_refusal_profile",
+      "diagnosis": "Profile ?i?u ki?n giao xe cho ng??i thu? ch?a route ???c trong Gold run.",
+      "required_regression": "Rental-license condition live regression."
+    },
+    {
+      "case_id": "gqv2_val_030_roads_repeal_exception",
+      "question": "T? ng?y Th?ng t? 47/2024/TT-BGTVT c? hi?u l?c, Th?ng t? 08/2023/TT-BGTVT v? ?i?u 2 Th?ng t? 42/2018/TT-BGTVT ???c x? l? th? n?o?",
+      "status": "refused",
+      "hard_failures": [
+        "unexpected_status:refused",
+        "blank_answer",
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267",
+        "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_e::0270"
+      ],
+      "returned_citations": [],
+      "primary_group": "false_refusal_relation",
+      "diagnosis": "Quan h? thay th?/b?i b? v?i ngo?i l? b? scope/refusal.",
+      "required_regression": "Roads repeal exception relation regression."
+    },
+    {
+      "case_id": "gqv2_new_dev_024_expired_license_one_year_fine",
+      "question": "Ng??i ?i?u khi?n ? t? ch?y qu? t?c ?? quy ??nh t? 10 km/h ??n 20 km/h b? ph?t ti?n bao nhi?u theo Ngh? ??nh 168/2024/N?-CP?",
+      "status": "refused",
+      "hard_failures": [
+        "unexpected_status:refused",
+        "blank_answer",
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "ND-168-2024::dieu_6::khoan_5::diem_dd::0095"
+      ],
+      "returned_citations": [],
+      "primary_group": "gold_label_mismatch",
+      "diagnosis": "ID/case name n?i GPLX h?t h?n nh?ng c?u h?i th?c t? l? t?c ?? 10?20; route sai profile v? b? t? ch?i.",
+      "required_regression": "Correct Gold case id/category, then speed profile regression."
+    },
+    {
+      "case_id": "gqv2_mh_license_points_restore_car",
+      "question": "Trong b?i l? thuy?t ph?c h?i ?i?m, ng??i h?ng C1 ??t 32/35 nh?ng sai c?u ?i?m li?t, c?n ng??i h?ng C ??t 35/40 v? kh?ng sai ?i?m li?t; ai ??t y?u c?u?",
+      "status": "completed",
+      "hard_failures": [
+        "fact_recall_below_0_50",
+        "citation_incomplete"
+      ],
+      "expected_citations": [
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026"
+      ],
+      "returned_citations": [
+        "LAW-TTATGTDB-2024-P2::dieu_58::khoan_2::0360",
+        "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+        "TT-65-2024-BCA::dieu_1::0002"
+      ],
+      "primary_group": "multi_fact_composition",
+      "diagnosis": "Tr? quy t?c chung nh?ng thi?u so s?nh C1/C v? c?c ng??ng ?i?m li?t.",
+      "required_regression": "Comparative multi-claim answer contract."
+    }
+  ],
+  "gate_recommendation": {
+    "next": "fix false refusal/clarification and Gold label mismatch first; then multi-fact citation contracts",
+    "rerun_after": [
+      "P1 profiles",
+      "10-case P3",
+      "Gold60"
+    ],
+    "do_not_promote_until": [
+      "fact_recall >= 0.80",
+      "citation_recall >= 0.90",
+      "forbidden_claim_rate == 0",
+      "hard_failures == 0"
+    ],
+    "notes": "Counts overlap by hard-failure flags; primary group is one actionable root per case."
+  }
+}
