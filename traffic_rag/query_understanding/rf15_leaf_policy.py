@@ -63,7 +63,7 @@ def _first_missing_material_slots(profiles: tuple[object, ...], query: str, *, s
     for profile in profiles:
         if getattr(profile, "minimum_speed_excess_kmh", None) is not None:
             if situation is not None:
-                has_speed = situation.has_speed_excess
+                has_speed = situation.has_speed_excess or _has_speed_excess(query)
             else:
                 has_speed = _has_speed_excess(query)
             if not has_speed:
