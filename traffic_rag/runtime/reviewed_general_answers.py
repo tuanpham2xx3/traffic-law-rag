@@ -128,6 +128,12 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
     ))
     if points_signal and exam_detail_signal:
         return None
+    if "gplx" in folded and "o to" in folded and "tru het diem" in folded and any(term in folded for term in ("mo phong", "ly thuyet")):
+        return {
+            "profile": "tt65_car_restore_points_exam",
+            "answer": "GPLX ô tô bị trừ hết điểm phải đạt cả phần lý thuyết kiến thức pháp luật và phần kiến thức pháp luật theo mô phỏng. Hạng B đạt từ 27/30, C1 từ 32/35, C từ 36/40; các hạng D1, D2, D, BE, C1E, CE, D1E, D2E, DE từ 41/45 điểm lý thuyết, đều không được sai câu điểm liệt. Bài mô phỏng gồm 10 câu, tối đa 50 điểm và đạt từ 35/50 điểm.",
+            "citations": ["TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030", "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024", "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025", "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026", "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027", "TT-65-2024-BCA::dieu_6::khoan_4::0028"],
+        }
     if points_signal and (twelve_month_signal or all_points_signal):
         if all_points_signal:
             return {
