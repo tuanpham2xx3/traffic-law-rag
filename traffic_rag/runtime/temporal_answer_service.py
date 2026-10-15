@@ -385,8 +385,24 @@ def _reviewed_entries(query, context, selected, corpus, registry, explicit_targe
             if scope:
                 chosen = [item for item in record.dates if item[1] == "provision_start" and (
                     item[2] == scope or (scope.startswith("::") and item[2].endswith(scope)))]
+                if (scope == "ambiguous_explicit_scope" and explicit_target is None
+                        and record.source_id == sid and record.governing_scope):
+                    # A question can name both the effectiveness witness and its
+                    # delayed target. Accept only that exact pair of reviewed
+                    # structural references, without dropping any extra target.
+                    references = _structural_references(query)
+                    governing = _path_reference(record.governing_scope)
+                    candidates = [item for item in record.dates if item[1] == "provision_start"
+                                  and _path_reference(item[2])
+                                  and _path_reference(item[2]) != governing
+                                  and references == governing | _path_reference(item[2])]
+                    if len(candidates) == 1:
+                        chosen = candidates
                 if (not chosen and explicit_target is None and scope == record.governing_scope
-                        and record.source_id == sid and re.search(r"căn\s+cứ|\btheo\b", query, re.I)):
+                        and record.source_id == sid):
+                    # An exact reference to the reviewed effectiveness clause
+                    # locates its document-level date regardless of lead-in wording.
+                    # It does not establish that provision's current applicability.
                     chosen = [item for item in record.dates if item[1] == "general_start"]
             else:
                 chosen = [item for item in record.dates if item[1] == "general_start"]

@@ -161,6 +161,20 @@ def test_governing_article_reference_can_locate_own_general_date(tmp_path):
     assert result["status"] == "date_only"
 
 
+def test_governing_source_reference_without_anchor_words_keeps_general_date_scope(tmp_path):
+    from traffic_rag.runtime.temporal_answer_service import answer_temporal_query, load_reviewed_date_registry
+    _, corpus, rp, sp = registry_fixture(tmp_path)
+    corpus["date"]["article_path"] = {"article": "Điều 9", "clause": "1", "point": None}
+    registry = load_reviewed_date_registry(corpus, rp, sp)
+    result = answer_temporal_query(
+        "Khoản 1 Điều 9 Thông tư 47/2024/TT-BGTVT có đủ chứng minh văn bản còn áp dụng không, và nguồn nêu ngày bắt đầu có hiệu lực là gì?",
+        "2026-10-12", [corpus["date"]], corpus, reviewed_dates=registry)
+    assert result["status"] == "date_only"
+    assert result["temporal_trace"]["entries"][0]["date_role"] == "general_start"
+    assert result["temporal_trace"]["current_applicability"] == "unknown"
+
+
+
 def test_ascii_decree_symbol_alias_matches_exact_official_symbol():
     from traffic_rag.runtime.temporal_answer_service import answer_temporal_query
     seed, corpus = fixture()
@@ -218,6 +232,27 @@ def test_specific_date_cannot_be_used_for_another_provision(tmp_path):
     result = answer_temporal_query("Khoản 2 Điều 10 của 47/2024/TT-BGTVT có hiệu lực từ ngày nào?",
                                   "2025-12-31", [corpus["date"]], corpus, reviewed_dates=registry)
     assert result["status"] == "unknown"
+
+
+def test_governing_witness_and_explicit_target_disambiguate_reviewed_provision_date(tmp_path):
+    from traffic_rag.runtime.temporal_answer_service import answer_temporal_query, load_reviewed_date_registry
+    body = "Khoản 3 Điều 10 của Thông tư này có hiệu lực từ ngày 01 tháng 01 năm 2026."
+    dates = [{"date": "2026-01-01", "role": "provision_start", "target": "TT-X::dieu_10::khoan_3"}]
+    _, corpus, rp, sp = registry_fixture(tmp_path, body, dates)
+    corpus["date"]["article_path"] = {"article": "Điều 88", "clause": "2", "point": None}
+    registry = load_reviewed_date_registry(corpus, rp, sp)
+    query = "Căn cứ khoản 2 Điều 88 của 47/2024/TT-BGTVT, khoản 3 Điều 10 có hiệu lực từ ngày nào?"
+    result = answer_temporal_query(query, "2026-10-12", [corpus["date"]], corpus, reviewed_dates=registry)
+    assert result["status"] == "date_only"
+    assert result["temporal_trace"]["entries"][0]["date_role"] == "provision_start"
+    assert result["temporal_trace"]["entries"][0]["date_target"] == "TT-X::dieu_10::khoan_3"
+    assert result["temporal_trace"]["entries"][0]["begins_on"] == "2026-01-01"
+    assert result["temporal_trace"]["current_applicability"] == "unknown"
+    for altered in (query.replace("khoản 3 Điều 10", "khoản 2 Điều 10"),
+                    query + " và khoản 1 Điều 11?",
+                    query.replace("khoản 2 Điều 88", "khoản 2 Điều 87")):
+        assert answer_temporal_query(altered, "2026-10-12", [corpus["date"]], corpus,
+                                     reviewed_dates=registry)["status"] == "unknown"
 
 
 def test_model_dict_cannot_forge_reviewed_registry():

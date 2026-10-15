@@ -123,6 +123,7 @@ def resolve_explicit_symbol(query: str, documents: list[dict[str, Any]]) -> dict
     if not references:
         return {"detected": False}
     matches: set[str] = set()
+    unresolved: list[str] = []
     detected = False
     for reference in references:
         number, year, suffix = reference.groups()
@@ -151,16 +152,33 @@ def resolve_explicit_symbol(query: str, documents: list[dict[str, Any]]) -> dict
                 continue
             reference_matches.add(doc_id)
         canonical_matches = {re.sub(r"(?:-P\d+|__phan\d+)$", "", value, flags=re.IGNORECASE) for value in reference_matches}
+        if not reference_matches:
+            unresolved.append(reference.group(0))
+            continue
         if len(canonical_matches) != 1:
-            return {"detected": True, "doc_id": None, "reason": "unknown_explicit_symbol" if not reference_matches else "ambiguous_explicit_symbol"}
+            return {"detected": True, "doc_id": None, "reason": "ambiguous_explicit_symbol"}
         matches.update(reference_matches)
     if not detected:
         return {"detected": False}
     canonical_matches = {re.sub(r"(?:-P\d+|__phan\d+)$", "", value, flags=re.IGNORECASE) for value in matches}
     resolved_id = next(iter(matches)) if len(matches) == 1 else next(iter(canonical_matches)) if len(canonical_matches) == 1 else None
+    if resolved_id is None and not matches:
+        return {"detected": True, "doc_id": None, "unresolved_symbols": unresolved, "reason": "unknown_explicit_symbol"}
+    relation_query = any(term in folded for term in (
+        "thay the", "bai bo", "sua doi", "bo sung", "duoc xu ly the nao",
+    ))
+    if unresolved and not relation_query:
+        return {"detected": True, "doc_id": None, "unresolved_symbols": unresolved, "reason": "unknown_explicit_symbol"}
     return {"detected": True, "doc_id": resolved_id,
             "doc_ids": sorted(matches),
-            "reason": "resolved_explicit_symbol" if len(canonical_matches) == 1 else "multiple_explicit_symbols"}
+            "unresolved_symbols": unresolved,
+            "reason": (
+                "resolved_with_unknown_related_symbols"
+                if resolved_id and unresolved
+                else "resolved_explicit_symbol"
+                if len(canonical_matches) == 1
+                else "multiple_explicit_symbols"
+            )}
 
 
 def parse_legal_location(query: str, *, documents: list[dict[str, Any]] | None = None) -> dict[str, Any]:

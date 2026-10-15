@@ -74,3 +74,33 @@ def test_repeated_type_in_legacy_document_identity_does_not_break_symbol_resolut
     index = make_index((("TT-238-2016-TT-BTC", ""),))
     parsed = parse_legal_location("238/2016/TT-BTC có hiệu lực khi nào?", documents=index["documents"])
     assert parsed["parsed_location"]["doc_id"] == "TT-238-2016-TT-BTC"
+
+
+def test_known_source_symbol_survives_unknown_relation_target():
+    index = make_index((("TT-47-2024-BGTVT", "47/2024/TT-BGTVT"),))
+    parsed = parse_legal_location(
+        "Thông tư 47/2024/TT-BGTVT thay thế Thông tư 85/2014/TT-BGTVT từ ngày nào?",
+        documents=index["documents"],
+    )
+    assert parsed["parsed_location"]["doc_id"] == "TT-47-2024-BGTVT"
+    assert not parsed["ambiguous"]
+
+
+def test_unknown_symbol_still_fails_closed_outside_relation_query():
+    index = make_index((("TT-47-2024-BGTVT", "47/2024/TT-BGTVT"),))
+    parsed = parse_legal_location(
+        "So sánh Thông tư 47/2024/TT-BGTVT và Thông tư 85/2014/TT-BGTVT",
+        documents=index["documents"],
+    )
+    assert parsed["parsed_location"]["doc_id"] is None
+    assert parsed["ambiguous"]
+
+
+def test_known_source_survives_implicit_relation_wording():
+    index = make_index((("TT-47-2024-BGTVT", "47/2024/TT-BGTVT"),))
+    parsed = parse_legal_location(
+        "Từ ngày Thông tư 47/2024/TT-BGTVT có hiệu lực, Thông tư 08/2023/TT-BGTVT và Điều 2 Thông tư 42/2018/TT-BGTVT được xử lý thế nào?",
+        documents=index["documents"],
+    )
+    assert parsed["parsed_location"]["doc_id"] == "TT-47-2024-BGTVT"
+    assert not parsed["ambiguous"]
