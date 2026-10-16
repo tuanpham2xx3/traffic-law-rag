@@ -1,0 +1,44 @@
+{
+  "schema": "temporal-029-source-coverage-audit-v1",
+  "case_id": "temporal_029",
+  "as_of": "2026-10-12",
+  "decision": "STOP_NOT_MET_SOURCE_COVERAGE",
+  "promote": false,
+  "claim": "08-VBHN-BTC-2023 is a candidate source for the temporal case, but it is not admitted to the bounded current corpus.",
+  "bounded_corpus": {
+    "manifest": "reports/production-candidate-20261010/P4/source-corpus.jsonl",
+    "sha256": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e",
+    "candidate_report_input_chunk_count": 5612,
+    "candidate_report_current_validity_certified": false,
+    "admitted_chunk_ids_for_doc": 0,
+    "admitted_citation_ids_for_case": 0
+  },
+  "candidate_evidence": {
+    "source_proposals": "reports/validity-current-v1/source-proposals.json",
+    "source_proposals_sha256": "d47dabcdc035eef4f8d728991fec9973ad4f64ddf8d306a331f9df85fed83131",
+    "candidate_rebuilt_report": "reports/validity-current-v1/candidate-rebuilt-verification/candidate-report.json",
+    "candidate_rebuilt_report_sha256": "4955ee14be44e3baee832d6410e40b8cfc6860fcb96cc0d6682ac772511f80e4",
+    "doc_id": "08-VBHN-BTC-2023",
+    "candidate_chunk_example": "08-VBHN-BTC-2023::section_or_paragraph::0001",
+    "candidate_source_role": "consolidation",
+    "effective_date_verified": false,
+    "source_pdf": null,
+    "review_status": "source_relative_proposal_requires_original_pdf_review"
+  },
+  "official_inventory_evidence": {
+    "inventory": "reports/current-law-v1/pdf-review-next/pdf-keyword-pages.json",
+    "inventory_sha256": "3d929eaf5fbca0214847a974b503f75cd72a731e27d7663273ef187d1e9c223e",
+    "source_id": "fee-vbhn08-2023-gazette-pdf",
+    "canonical_legal_id": "08-VBHN-BTC-2023",
+    "physical_page_count": 96,
+    "keyword_pages": [],
+    "review_status": "inventory_only"
+  },
+  "why_not_promote": [
+    "Candidate chunks are present in a rebuild report, but the bounded production corpus is pinned separately and has no admitted chunk/citation for this document.",
+    "The candidate proposal has no source PDF binding and explicitly requires original PDF review.",
+    "Current validity is uncertified; inventory presence is not evidence admission or a current-law certificate."
+  ],
+  "required_next_action": "Create a separately reviewed source package (PDF identity/hash, text/OCR provenance, page/chunk mapping, citation target and validity/coverage review), then rebuild a new bounded candidate and rerun temporal_029. Keep production pin unchanged until that gate passes.",
+  "gate": "STOP_NOT_MET_SOURCE_COVERAGE"
+}
