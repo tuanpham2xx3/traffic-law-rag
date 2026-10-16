@@ -50,7 +50,7 @@ PROFILES: tuple[LegalEvidenceProfile, ...] = (
     LegalEvidenceProfile("expired_license_car_under_one_year", "expired_driver_license", "car", ("ND-168-2024::dieu_18::khoan_8::diem_a::0456",), ("vehicle_type",)),
     LegalEvidenceProfile("rental_driver_license_conditions", "rental_driver_license", None, ("LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708",), ()),
     LegalEvidenceProfile("speeding_car_10_to_20", "speeding", "car", ("ND-168-2024::dieu_6::khoan_5::diem_dd::0109",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=10.0, maximum_speed_excess_kmh=20.0, minimum_speed_excess_inclusive=True, requires_speed_interval=True),
-    LegalEvidenceProfile("speeding_car_over_20_to_35", "speeding", "car", ("ND-168-2024::dieu_6::khoan_6::diem_a::0103",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=20.0, maximum_speed_excess_kmh=35.0),
+    LegalEvidenceProfile("speeding_car_over_20_to_35", "speeding", "car", ("ND-168-2024::dieu_6::khoan_6::diem_a::0121",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=20.0, maximum_speed_excess_kmh=35.0),
     LegalEvidenceProfile("speeding_motorcycle_over_20", "speeding", "motorcycle", ("ND-168-2024::dieu_7::khoan_8::diem_a::0167",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=20.0),
     LegalEvidenceProfile(
         "alcohol_car_low_high_comparison",

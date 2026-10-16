@@ -506,7 +506,7 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
         return {
             "profile": "nd168_speed_over_20_to_35",
             "answer": "Ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.",
-            "citations": ["ND-168-2024::dieu_6::khoan_6::diem_a::0103"],
+            "citations": ["ND-168-2024::dieu_6::khoan_6::diem_a::0121"],
         }
     if (
         ("47/2024/tt-bgtvt" in folded or "noi dang ky" in folded)
