@@ -1,7 +1,7 @@
 {
   "plan": "docs/plans/bounded-demo-execution-runbook-20261016.md",
   "checkpoint": "P4",
-  "status": "STOP_NOT_MET_CONTROLLED",
+  "status": "P4_REPLACEMENT_PASS_PENDING_GOLD60",
   "actions": [
     {
       "step": "p1_leaf_fact_preservation",
@@ -104,8 +104,8 @@
       "step": "p4_hard_fail_replay",
       "result": "STOP_NOT_MET_CONTROLLED",
       "artifact": "reports/current-law-v1/p4-failures-live-20261016-summary.json",
-      "metric": "13/20 initial hard-fail cases have expected citation overlap; relation, inspection, and Gold replacement repairs pass; 1 source blocker remains",
-      "next_action": "admit verified source package or replace temporal case, then replay and rerun Gold60"
+      "metric": "13/20 initial hard-fail cases have expected citation overlap; all 3 repair branches pass, including temporal bounded replacement",
+      "next_action": "rerun Gold60 before P5"
     },
     {
       "step": "p4_controlled_stops",
@@ -122,5 +122,5 @@
       "next_action": "add verified source package or safe replacement Gold case, then replay P4"
     }
   ],
-  "next_locked_action": "add verified 08-VBHN source package and curate a non-breaking Gold replacement ID, replay both cases, then rerun Gold60 before P5"
+  "next_locked_action": "rerun Gold60 with the bounded temporal replacement, then promote to P5 only if Gold60 gate passes"
 }
