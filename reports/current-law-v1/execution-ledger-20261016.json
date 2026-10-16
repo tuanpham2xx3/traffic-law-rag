@@ -104,8 +104,8 @@
       "step": "p4_hard_fail_replay",
       "result": "STOP_NOT_MET_CONTROLLED",
       "artifact": "reports/current-law-v1/p4-failures-live-20261016-summary.json",
-      "metric": "13/20 initial hard-fail cases have expected citation overlap; relation and inspection repairs pass; 2 cases remain as controlled stops",
-      "next_action": "promote/review missing source coverage and curate the Gold label mismatch, then replay the two stopped cases"
+      "metric": "13/20 initial hard-fail cases have expected citation overlap; relation, inspection, and Gold replacement repairs pass; 1 source blocker remains",
+      "next_action": "admit verified source package or replace temporal case, then replay and rerun Gold60"
     },
     {
       "step": "p4_controlled_stops",
