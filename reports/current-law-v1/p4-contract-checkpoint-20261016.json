@@ -1,0 +1,19 @@
+{
+  "checkpoint": "P4",
+  "status": "CONTRACT_FIX_PASS_PENDING_GOLD60_REPLAY",
+  "commits": ["32b605ea", "342686c2", "042b57e2", "85281061"],
+  "focused_metrics": {
+    "false_refusal_contracts": "30/30",
+    "multi_fact_contracts": "29/29",
+    "runtime_contract_suite": "81/81 before temporal/multifact integration; 33/33 after integration"
+  },
+  "changes": [
+    "temporal clause effective date contract",
+    "TT47 relation/repeal contracts",
+    "alcohol and rental false-refusal contracts",
+    "TT79 multi-fact registration contracts",
+    "TT65 motorcycle/car restoration contracts",
+    "claim trace and reviewed reference gate ordering"
+  ],
+  "next_locked_action": "replay the 20 P4 hard-fail Gold cases on the deployed Daytona runtime, then score Gold60"
+}

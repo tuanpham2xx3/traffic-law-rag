@@ -92,6 +92,13 @@
       "result": "PASS",
       "artifact": "reports/current-law-v1/p4-pdf-r1/citation-pdf-audit.json",
       "metric": "60 rows; 37 citations resolved; 0 missing; 13 PDFs"
+    },
+    {
+      "step": "p4_contract_repair_checkpoint",
+      "result": "PASS_FOCUSED_CONTRACTS_PENDING_GOLD60_REPLAY",
+      "artifact": "reports/current-law-v1/p4-contract-checkpoint-20261016.json",
+      "metric": "false-refusal 30/30; multi-fact 29/29; runtime contract suite 81/81 before final integration",
+      "next_action": "replay 20 P4 failures live and rescore Gold60"
     }
   ],
   "next_locked_action": "run the complete P1 profile gate, then proceed to P3 claim-level retrieval only if P1 is green"
