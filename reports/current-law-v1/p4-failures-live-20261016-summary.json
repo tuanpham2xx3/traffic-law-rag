@@ -1,0 +1,10 @@
+{
+  "checkpoint": "P4",
+  "artifact": "reports/current-law-v1/p4-failures-live-20261016.jsonl",
+  "total": 20,
+  "completed": 19,
+  "citation_expected_overlap": "13/20 cases complete",
+  "remaining": ["temporal_029", "gqv2_val_tt79_effective_from_2025", "gqv2_rag_nd168_speed_20_to_35_penalty", "gqv2_val_tt79_repeals_tt24_with_exception", "gqv2_new_dev_006_inspection_any_center", "gqv2_new_dev_011_expired_license_under_year_fine", "gqv2_new_dev_024_expired_license_one_year_fine"],
+  "gate": "FAIL_P4_REMAINING_7_CASES",
+  "next_action": "repair remaining seven cases, replay only those, then rerun Gold60 score"
+}

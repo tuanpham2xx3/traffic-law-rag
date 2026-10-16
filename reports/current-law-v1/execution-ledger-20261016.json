@@ -100,6 +100,13 @@
       "metric": "false-refusal 30/30; multi-fact 29/29; runtime contract suite 81/81 before final integration",
       "next_action": "replay 20 P4 failures live and rescore Gold60"
     }
+    {
+      "step": "p4_hard_fail_replay",
+      "result": "FAIL_P4_REMAINING_7_CASES",
+      "artifact": "reports/current-law-v1/p4-failures-live-20261016-summary.json",
+      "metric": "13/20 hard-fail cases now have expected citation overlap; 7 remain",
+      "next_action": "repair and replay remaining seven cases"
+    }
   ],
-  "next_locked_action": "run the complete P1 profile gate, then proceed to P3 claim-level retrieval only if P1 is green"
+  "next_locked_action": "repair the remaining seven P4 cases and replay them before rerunning Gold60"
 }
