@@ -1,25 +1,9 @@
 {
   "checkpoint": "P4",
-  "status": "STOP_NOT_MET_CONTROLLED",
-  "stops": [
-    {
-      "case_id": "temporal_029",
-      "code": "STOP_NOT_MET_SOURCE_COVERAGE",
-      "evidence": "08-VBHN-BTC-2023 exists only in historical/production inventory, not bounded current corpus",
-      "action": "promote and review source mapping before current-law claim",
-      "artifact": "reports/current-law-v1/temporal-029-source-coverage-audit-20261016.json",
-      "worker_commit": "4fc8f293"
-    },
-    {
-      "case_id": "gqv2_new_dev_024_expired_license_one_year_fine",
-      "code": "STOP_NOT_MET_GOLD_LABEL_MISMATCH",
-      "evidence": "question asks speed 10–20 km/h while Gold ID says expired license",
-      "action": "curate Gold label before using case in quality gate",
-      "artifact": "reports/gold-reconciliation/gqv2_new_dev_024_expired_license_one_year_fine.md",
-      "worker_commit": "985a640f"
-    }
-  ],
-  "focused_tests": "33/33 PASS",
-  "remaining_quality_cases": 2,
+  "status": "STOP_NOT_MET_SOURCE_COVERAGE",
+  "stops": [{"case_id":"temporal_029","code":"STOP_NOT_MET_SOURCE_COVERAGE","evidence":"08-VBHN-BTC-2023 is verified but not admitted to bounded corpus","action":"admit reviewed source package or replace with bounded source-relative case","artifact":"reports/current-law-v1/p4-temporal-029-source-package-20261016.json","worker_commit":"4fc8f293"}],
+  "resolved": [{"case_id":"gqv2_new_dev_024_car_speeding_10_to_20_kmh_penalty","code":"PASS_GOLD_REPLACEMENT","evidence":"canonical ID matches speed 10-20 km/h payload; legacy ID retained as alias","artifact":"reports/production-candidate-20261010/P4/gqv2_new_dev_024_gold_replacement.json","tests":"29 passed"}],
+  "focused_tests": "33/33 PASS; Gold replacement 29/29 PASS",
+  "remaining_quality_cases": 1,
   "production_promotion": false
 }

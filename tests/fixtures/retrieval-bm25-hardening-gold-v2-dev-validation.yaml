@@ -3578,7 +3578,7 @@ cases:
   reasoning_type: single_hop
   difficulty: easy
   migration_note: Exact citation case derived from Gold v2 relevant_chunk_ids; source gold files are unchanged.
-- id: gqv2_dev_gqv2_new_dev_024_expired_license_one_year_fine
+- id: gqv2_dev_gqv2_new_dev_024_car_speeding_10_to_20_kmh_penalty
   type: natural_scenario_lookup
   query: Người điều khiển ô tô chạy quá tốc độ quy định từ 10 km/h đến 20 km/h bị phạt tiền bao nhiêu theo Nghị định 168/2024/NĐ-CP?
   query_date: '2026-06-24'
@@ -3593,7 +3593,7 @@ cases:
   - gold_v2_dev
   - sanctions
   - single_hop
-  source_case_id: gqv2_new_dev_024_expired_license_one_year_fine
+  source_case_id: gqv2_new_dev_024_car_speeding_10_to_20_kmh_penalty
   source_split: dev
   source_path: evals\gold\dev.yaml
   domain: sanctions
@@ -3601,7 +3601,7 @@ cases:
   difficulty: easy
   migration_note: Derived from Gold v2 for OCR validity retrieval hardening; source gold files are unchanged.
   expected_chunk_id: ND-168-2024::dieu_6::khoan_5::diem_dd::0095
-- id: gqv2_dev_gqv2_new_dev_024_expired_license_one_year_fine__exact__ND-168-2024::dieu_6::khoan_5::diem_dd::0095
+- id: gqv2_dev_gqv2_new_dev_024_car_speeding_10_to_20_kmh_penalty__exact__ND-168-2024::dieu_6::khoan_5::diem_dd::0095
   type: exact_citation_lookup
   query: diem d khoan 5 Dieu 6 168/2024
   query_date: '2026-06-24'
@@ -3616,7 +3616,7 @@ cases:
   - exact_citation
   - sanctions
   - single_hop
-  source_case_id: gqv2_new_dev_024_expired_license_one_year_fine
+  source_case_id: gqv2_new_dev_024_car_speeding_10_to_20_kmh_penalty
   source_split: dev
   source_path: evals\gold\dev.yaml
   domain: sanctions
