@@ -112,8 +112,15 @@
       "result": "STOP_NOT_MET_CONTROLLED",
       "artifact": "reports/current-law-v1/p4-controlled-stops-20261016.json",
       "metric": "focused tests 33/33 PASS; source coverage and Gold integrity blockers remain",
-      "next_action": "resolve source/Gold blockers before Gold60 promotion; do not run P5/P6"
+      "next_action": "package/review the missing source and create a safe Gold replacement ID, then replay the two stopped cases; do not run P5/P6"
+    },
+    {
+      "step": "p4_worker_resolution",
+      "result": "STOP_NOT_MET_CONFIRMED",
+      "artifact": "reports/current-law-v1/p4-controlled-stops-20261016.json",
+      "metric": "2/2 blockers independently audited; source coverage and Gold identity mismatch confirmed",
+      "next_action": "add verified source package or safe replacement Gold case, then replay P4"
     }
   ],
-  "next_locked_action": "resolve the two controlled P4 blockers, replay them, then rerun Gold60 before P5"
+  "next_locked_action": "add verified 08-VBHN source package and curate a non-breaking Gold replacement ID, replay both cases, then rerun Gold60 before P5"
 }

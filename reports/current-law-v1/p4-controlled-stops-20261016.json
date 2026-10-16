@@ -6,13 +6,17 @@
       "case_id": "temporal_029",
       "code": "STOP_NOT_MET_SOURCE_COVERAGE",
       "evidence": "08-VBHN-BTC-2023 exists only in historical/production inventory, not bounded current corpus",
-      "action": "promote and review source mapping before current-law claim"
+      "action": "promote and review source mapping before current-law claim",
+      "artifact": "reports/current-law-v1/temporal-029-source-coverage-audit-20261016.json",
+      "worker_commit": "4fc8f293"
     },
     {
       "case_id": "gqv2_new_dev_024_expired_license_one_year_fine",
       "code": "STOP_NOT_MET_GOLD_LABEL_MISMATCH",
       "evidence": "question asks speed 10–20 km/h while Gold ID says expired license",
-      "action": "curate Gold label before using case in quality gate"
+      "action": "curate Gold label before using case in quality gate",
+      "artifact": "reports/gold-reconciliation/gqv2_new_dev_024_expired_license_one_year_fine.md",
+      "worker_commit": "985a640f"
     }
   ],
   "focused_tests": "33/33 PASS",
