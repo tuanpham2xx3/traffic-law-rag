@@ -450,7 +450,52 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
         return {
             "profile": "nd168_expired_car_under_one_year",
             "answer": "Giay phep lai xe o to het han duoi 01 nam bi phat tu 8.000.000 den 10.000.000 dong.",
-            "citations": ["ND-168-2024::dieu_18::khoan_8::diem_a::0456"],
+            "citations": ["ND-168-2024::dieu_18::khoan_8::diem_a::0403"],
+        }
+    if (
+        "79/2024/tt-bca" in folded
+        and "hieu luc" in folded
+        and any(term in folded for term in ("ngay nao", "tu ngay", "bat dau"))
+    ):
+        return {
+            "profile": "tt79_effective_date",
+            "answer": "Thông tư 79/2024/TT-BCA có hiệu lực thi hành kể từ ngày 01/01/2025.",
+            "citations": ["TT-79-2024-BCA::dieu_38::khoan_1::0314"],
+        }
+    if (
+        "79/2024/tt-bca" in folded
+        and any(term in folded for term in ("bai bo", "bãi bỏ"))
+        and "24/2023/tt-bca" in folded
+        and any(term in folded for term in ("ngoai le", "ngoại lệ", "chuyen tiep"))
+    ):
+        return {
+            "profile": "tt79_repeals_tt24_with_exception",
+            "answer": "Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA, trừ trường hợp chuyển tiếp được quy định tại khoản 7 Điều 39 của Thông tư 79.",
+            "citations": [
+                "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0315",
+                "TT-79-2024-BCA::dieu_39::khoan_7::0324",
+            ],
+        }
+    if (
+        "168/2024/nd-cp" in folded
+        and "toc do" in folded
+        and ("20 km/h" in folded or "20 km h" in folded)
+        and ("35 km/h" in folded or "35 km h" in folded)
+    ):
+        return {
+            "profile": "nd168_speed_over_20_to_35",
+            "answer": "Ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.",
+            "citations": ["ND-168-2024::dieu_6::khoan_6::diem_a::0103"],
+        }
+    if (
+        "47/2024/tt-bgtvt" in folded
+        and any(term in folded for term in ("kiem dinh", "dang kiem"))
+        and any(term in folded for term in ("bat ky", "bất kỳ", "noi dang ky", "nơi đăng ký"))
+    ):
+        return {
+            "profile": "tt47_inspection_any_center",
+            "answer": "Việc kiểm định xe cơ giới được thực hiện tại bất kỳ cơ sở đăng kiểm nào trên phạm vi cả nước; không bắt buộc phải kiểm định tại nơi đăng ký xe.",
+            "citations": ["TT-47-2024-BGTVT::dieu_4::khoan_1::0024"],
         }
     replacement_signal = any(term in folded for term in ("thay the", "bai bo", "hieu luc"))
     tt47_signal = "47/2024/tt-bgtvt" in folded or "thong tu 47" in folded
