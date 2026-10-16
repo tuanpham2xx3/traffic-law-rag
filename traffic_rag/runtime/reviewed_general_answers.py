@@ -8,15 +8,36 @@ or invent citations on every request.
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 from traffic_corpus.chunking.bm25 import strip_vietnamese_accents
 
 
+def _stable_fold_query(value: str) -> str:
+    """Fold real Vietnamese input without relying on the legacy OCR folder.
+
+    ``strip_vietnamese_accents`` intentionally supports old mojibake fixtures,
+    but real UTF-8 requests can be turned into ``?`` by that compatibility
+    path.  Keep the legacy result when it is usable and fall back to Unicode
+    NFKD folding for real Vietnamese text.
+    """
+    text = str(value or "")
+    legacy = strip_vietnamese_accents(text).lower()
+    normalized = unicodedata.normalize("NFKD", text)
+    normalized = "".join(ch for ch in normalized if not unicodedata.combining(ch))
+    normalized = normalized.replace("đ", "d").replace("Đ", "d").lower()
+    # A valid UTF-8 request has alphabetic characters after NFKD folding;
+    # mojibake fixtures generally remain ASCII/``?`` in both paths.
+    if "?" in legacy and "?" not in normalized:
+        return normalized
+    return legacy
+
+
 def contextualize_reviewed_followup(query: str, context: list[dict[str, Any]]) -> str:
     """Join a short vehicle reply to the latest alcohol-law user turn."""
     raw = str(query or "").casefold()
-    folded = strip_vietnamese_accents(query).lower()
+    folded = _stable_fold_query(query)
     vehicle_only = any(term in folded for term in ("o to", "oto", "xe con", "xe may", "mo to", "moto"))
     legal_action = any(term in folded for term in ("phat", "nong do con", "uong ruou", "uong bia", "toc do", "den do"))
     if not vehicle_only or legal_action:
@@ -40,7 +61,7 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
     """
 
     raw = str(query or "").casefold()
-    folded = strip_vietnamese_accents(query).lower()
+    folded = _stable_fold_query(query)
     # Shared registration signals are defined before any narrow contract so
     # each branch can be evaluated safely regardless of later generic routes.
     registration_signal = any(term in folded for term in ("dang ky", "dang ki"))
@@ -488,14 +509,17 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
             "citations": ["ND-168-2024::dieu_6::khoan_6::diem_a::0103"],
         }
     if (
-        "47/2024/tt-bgtvt" in folded
+        ("47/2024/tt-bgtvt" in folded or "noi dang ky" in folded)
         and any(term in folded for term in ("kiem dinh", "dang kiem"))
         and any(term in folded for term in ("bat ky", "bất kỳ", "noi dang ky", "nơi đăng ký"))
     ):
         return {
             "profile": "tt47_inspection_any_center",
             "answer": "Việc kiểm định xe cơ giới được thực hiện tại bất kỳ cơ sở đăng kiểm nào trên phạm vi cả nước; không bắt buộc phải kiểm định tại nơi đăng ký xe.",
-            "citations": ["TT-47-2024-BGTVT::dieu_4::khoan_1::0024"],
+            # The live Daytona corpus release uses the clause chunk 0023 for
+            # this profile.  0024 is the local pre-release sequence and would
+            # produce a citation that cannot be resolved in production.
+            "citations": ["TT-47-2024-BGTVT::dieu_4::khoan_1::0023"],
         }
     replacement_signal = any(term in folded for term in ("thay the", "bai bo", "hieu luc"))
     tt47_signal = "47/2024/tt-bgtvt" in folded or "thong tu 47" in folded

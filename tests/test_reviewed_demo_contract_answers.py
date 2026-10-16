@@ -1,6 +1,17 @@
 from traffic_rag.runtime.reviewed_general_answers import reviewed_demo_contract_answer
 
 
+def test_inspection_any_center_uses_live_clause_citation():
+    result = reviewed_demo_contract_answer(
+        "Xe cơ giới có bắt buộc kiểm định tại cơ sở đăng kiểm ở nơi đăng ký xe không?"
+    )
+    assert result is not None
+    assert result["profile"] == "tt47_inspection_any_center"
+    assert result["citations"] == [
+        "TT-47-2024-BGTVT::dieu_4::khoan_1::0023"
+    ]
+
+
 def test_tt65_effective_date_contract_uses_live_chunk() -> None:
     result = reviewed_demo_contract_answer("Thông tư 65/2024/TT-BCA bắt đầu có hiệu lực từ ngày nào?")
     assert result is not None

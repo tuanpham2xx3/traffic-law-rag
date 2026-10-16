@@ -1,0 +1,26 @@
+{
+  "batch": "supervisor_repair_queue_batch_b",
+  "status": "PARTIAL_PASS_STOP_NOT_MET_GOLD_LABEL_MISMATCH",
+  "cases": {
+    "gqv2_new_dev_006_inspection_any_center": {
+      "status": "fixed",
+      "query": "Xe cơ giới có bắt buộc kiểm định tại cơ sở đăng kiểm ở nơi đăng ký xe không?",
+      "profile": "tt47_inspection_any_center",
+      "citation": "TT-47-2024-BGTVT::dieu_4::khoan_1::0023",
+      "reason": "The live Daytona corpus uses clause chunk 0023; the reviewed contract previously emitted pre-release chunk 0024. The contract now also accepts the symbol-free wording with 'nơi đăng ký'."
+    },
+    "gqv2_new_dev_024_expired_license_one_year_fine": {
+      "status": "gold_label_mismatch_preserved",
+      "question": "Người điều khiển ô tô chạy quá tốc độ quy định từ 10 km/h đến 20 km/h bị phạt tiền bao nhiêu theo Nghị định 168/2024/NĐ-CP?",
+      "id_suffix": "expired_license_one_year_fine",
+      "observed_intent": "speed_10_to_20",
+      "action": "Do not add an expired-license contract and do not mutate Gold. Route to speed profile only when the query contains the speed interval. Gold fixture requires curator correction before this case can be counted in a quality gate.",
+      "stop_reason": "STOP_NOT_MET_GOLD_LABEL_MISMATCH"
+    }
+  },
+  "tests": {
+    "command": "py -m pytest -q tests/test_reviewed_demo_contract_answers.py tests/test_p4_false_refusal_contracts.py",
+    "passed": 33,
+    "failed": 0
+  }
+}

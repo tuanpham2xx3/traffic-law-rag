@@ -64,7 +64,7 @@ def test_speed_boundary_and_any_center_contracts_pin_expected_sources():
     inspection = _contract(
         "Xe cơ giới có bắt buộc kiểm định tại cơ sở đăng kiểm ở nơi đăng ký xe không theo Thông tư 47/2024/TT-BGTVT?"
     )
-    assert inspection["citations"] == ["TT-47-2024-BGTVT::dieu_4::khoan_1::0024"]
+    assert inspection["citations"] == ["TT-47-2024-BGTVT::dieu_4::khoan_1::0023"]
 
 
 def test_expired_license_contract_uses_active_corpus_chunk():
