@@ -182,3 +182,66 @@ def test_tt47_replacement_contract_is_answerable() -> None:
     assert result is not None
     assert result["profile"] == "tt47_replaces_tt85_from_2025"
     assert result["citations"] == ["TT-47-2024-BGTVT::dieu_35::khoan_1::diem_dd::0269"]
+
+
+def test_tt79_partial_online_plate_issue_pins_procedure_clause() -> None:
+    result = reviewed_demo_contract_answer(
+        "Đăng ký xe trực tuyến một phần thì khi nào được cấp biển số?"
+    )
+    assert result is not None
+    assert result["profile"] == "tt79_partial_online_plate_issue"
+    assert result["citations"] == [
+        "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098"
+    ]
+
+
+def test_tt79_registration_recall_contract_pins_next_step() -> None:
+    result = reviewed_demo_contract_answer(
+        "Khi làm thủ tục thu hồi chứng nhận đăng ký xe và biển số xe, chủ xe có thể kê khai ở đâu và phải làm gì tiếp theo?"
+    )
+    assert result is not None
+    assert result["profile"] == "tt79_registration_recall_procedure"
+    assert result["citations"] == [
+        "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0116"
+    ]
+
+
+def test_tt65_motorbike_restore_contract_contains_three_required_units() -> None:
+    result = reviewed_demo_contract_answer(
+        "Người có GPLX mô tô bị trừ hết điểm cần đạt nội dung nào để được phục hồi điểm, và ngưỡng đạt lý thuyết tương ứng với hạng A1 hoặc hạng A/B1 là bao nhiêu?"
+    )
+    assert result is not None
+    assert result["profile"] == "tt65_motorbike_restore_points_exam"
+    assert result["citations"] == [
+        "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023",
+    ]
+
+
+def test_tt65_car_restore_contract_contains_all_exam_threshold_units() -> None:
+    result = reviewed_demo_contract_answer(
+        "GPLX ô tô bị trừ hết điểm phải đạt những nội dung kiểm tra nào để phục hồi điểm, và các mức đạt lý thuyết/mô phỏng được quy định ra sao?"
+    )
+    assert result is not None
+    assert result["profile"] == "tt65_car_restore_points_exam"
+    assert result["citations"] == [
+        "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0030",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "TT-65-2024-BCA::dieu_6::khoan_4::0028",
+    ]
+
+
+def test_tt65_c1_c_comparison_contract_preserves_both_thresholds() -> None:
+    result = reviewed_demo_contract_answer(
+        "Trong bài lý thuyết phục hồi điểm, người hạng C1 đạt 32/35 nhưng sai câu điểm liệt, còn người hạng C đạt 35/40 và không sai điểm liệt; ai đạt yêu cầu?"
+    )
+    assert result is not None
+    assert result["profile"] == "tt65_license_points_c1_c_comparison"
+    assert result["citations"] == [
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+    ]
