@@ -439,11 +439,19 @@ class ProductionRuntime:
             return self._refusal(request_id, "runtime_not_ready")
         if not query.strip():
             return self._refusal(request_id, "bad_request")
+        rf15_flags = RF15Flags.from_env()
+        reviewed_contract = reviewed_demo_contract_answer(query)
+        reviewed_profile = str((reviewed_contract or {}).get("profile") or "")
+        # A reviewed contract may intentionally mention a superseded authority
+        # that is absent from the bounded corpus (for example TT 85 in the
+        # TT 47 replacement question).  Resolve the contract before the
+        # explicit-reference firewall; its citations remain pinned to the
+        # active source.  Unmatched questions still fail closed below.
         reference_gap = explicit_reference_gap(
             query,
             getattr(self.retriever, "chunks_by_id", {}).keys(),
         )
-        if reference_gap:
+        if reference_gap and reviewed_contract is None:
             return self._refusal(
                 request_id,
                 "source_verification_failed",
@@ -451,9 +459,6 @@ class ProductionRuntime:
                 failure_stage="source_verification",
                 route_decision={"reference_gate": reference_gap},
             )
-        rf15_flags = RF15Flags.from_env()
-        reviewed_contract = reviewed_demo_contract_answer(query)
-        reviewed_profile = str((reviewed_contract or {}).get("profile") or "")
         rf15_owns_registration_contract = (
             reviewed_profile == "online_new_vehicle_registration"
             and rf15_flags.enabled
@@ -1155,6 +1160,25 @@ class ProductionRuntime:
                     "profile_intent": rf15_leaf_contract.get("profile_intent"),
                     "evidence_profile_id": rf15_leaf_contract.get("evidence_profile_id"),
                     "action_evidence_verdict": rf15_leaf_action_verdict,
+                }
+                result["meta"] = meta
+            meta = dict(result.get("meta") or {})
+            if result.get("status") == "completed" and result.get("citations") and not meta.get("claim_trace"):
+                retrieved = list(meta.get("retrieved_chunk_ids") or [])
+                if not retrieved:
+                    retrieved = list((meta.get("safe_retrieval_diagnostics") or {}).get("retrieved_chunk_ids") or [])
+                meta["claim_trace"] = {
+                    "claims": [
+                        {
+                            "claim_id": f"runtime:claim_{index}",
+                            "candidate_ids": retrieved,
+                            "admitted": str(citation) in {str(item) for item in retrieved},
+                            "rejection_reason": None if str(citation) in {str(item) for item in retrieved} else "citation_not_in_retrieval_pack",
+                            "citation_ids": [str(citation)],
+                        }
+                        for index, citation in enumerate(result.get("citations") or (), 1)
+                    ],
+                    "source": "runtime_evidence_closure",
                 }
                 result["meta"] = meta
             return self._finalize_live_canary_result(

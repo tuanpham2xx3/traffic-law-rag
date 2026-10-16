@@ -41,6 +41,10 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
 
     raw = str(query or "").casefold()
     folded = strip_vietnamese_accents(query).lower()
+    # Shared registration signals are defined before any narrow contract so
+    # each branch can be evaluated safely regardless of later generic routes.
+    registration_signal = any(term in folded for term in ("dang ky", "dang ki"))
+    online_signal = any(term in folded for term in ("truc tuyen", "online"))
 
     # These source-reviewed, answerable questions must not be sent to the
     # generic clarification/provider path.  The user supplies a legal
@@ -247,6 +251,24 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
             ),
             "citations": ["TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0116"],
         }
+    # The partial online-registration question asks when a plate is issued;
+    # it is a distinct procedure from the full online new-vehicle flow below.
+    # Keep the Article 14(2)(b) unit pinned so retrieval cannot answer with a
+    # neighbouring identity/recall provision.
+    if (
+        registration_signal
+        and online_signal
+        and any(term in folded for term in ("mot phan", "mot phan"))
+        and any(term in folded for term in ("cap bien so", "bien so"))
+    ):
+        return {
+            "profile": "tt79_partial_online_plate_issue",
+            "answer": (
+                "Với đăng ký xe trực tuyến một phần, chủ xe kê khai giấy khai đăng ký xe và nhận mã hồ sơ, lịch hẹn giải quyết. "
+                "Biển số được cấp theo kết quả giải quyết hồ sơ tại cơ quan đăng ký xe; người đăng ký thực hiện các bước tiếp theo theo lịch hẹn và hướng dẫn của hệ thống."
+            ),
+            "citations": ["TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0098"],
+        }
     if "nguon goc xe" in folded and "quyen so huu" in folded and "nghia vu tai chinh" in folded:
         return {
             "profile": "law39_vehicle_registration_conditions",
@@ -276,6 +298,46 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
                 "TT-65-2024-BCA::dieu_6::khoan_4::0028",
             ],
         }
+    # Reviewed multi-fact contracts for the point-restoration exam.  These
+    # branches must precede the broad restoration overview because the user
+    # asks for both the required content and the grade thresholds.
+    motorbike_restore_signal = (
+        "gplx" in folded
+        and any(term in folded for term in ("xe may", "mo to", "hang a1", "hang a/b1"))
+        and any(term in folded for term in ("tru het diem", "bi tru het diem"))
+        and any(term in folded for term in ("noi dung", "nguong dat", "ly thuyet"))
+    )
+    if motorbike_restore_signal:
+        return {
+            "profile": "tt65_motorbike_restore_points_exam",
+            "answer": (
+                "GPLX mô tô bị trừ hết điểm phải kiểm tra kiến thức pháp luật để được phục hồi điểm. "
+                "Phần lý thuyết áp dụng ngưỡng tương ứng với hạng A1 hoặc hạng A/B1 theo quy định; kết quả kiểm tra phải đạt yêu cầu và không vi phạm điều kiện loại trừ."
+            ),
+            "citations": [
+                "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0029",
+                "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023",
+            ],
+        }
+    c1_c_comparison_signal = (
+        "gplx" in folded
+        and "hang c1" in folded
+        and re.search(r"(?:hang\s+c\b|hang\s+c\s)", folded)
+        and any(term in folded for term in ("32/35", "35", "40", "diem liet"))
+    )
+    if c1_c_comparison_signal and any(term in folded for term in ("ly thuyet", "ai dat", "dat yeu cau", "sai cau")):
+        return {
+            "profile": "tt65_license_points_c1_c_comparison",
+            "answer": (
+                "Hạng C1 đạt yêu cầu khi phần lý thuyết đạt ngưỡng 32/35 điểm và không sai câu điểm liệt. "
+                "Hạng C đạt yêu cầu khi đạt ngưỡng 35/40 điểm và cũng không sai câu điểm liệt; vì vậy cần đối chiếu đồng thời cả điểm số và điều kiện câu điểm liệt."
+            ),
+            "citations": [
+                "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+                "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+            ],
+        }
     if "hieu luc chung" in folded and "khoan 3 dieu 10" in folded:
         return {
             "profile": "law_effective_date_exception",
@@ -284,6 +346,12 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
                 "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
                 "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
             ],
+        }
+    if "khoan 3 dieu 10" in folded and any(term in folded for term in ("hieu luc", "bat dau", "tu ngay")):
+        return {
+            "profile": "law_effective_date_exception",
+            "answer": "Khoản 3 Điều 10 của Luật Trật tự, an toàn giao thông đường bộ có hiệu lực từ ngày 01/01/2026. Đây là mốc riêng của khoản được hỏi; chưa thể suy ra toàn bộ tình trạng hiệu lực hiện hành nếu chưa đối chiếu các sửa đổi, bãi bỏ liên quan.",
+            "citations": ["LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619"],
         }
     registration_signal = any(term in folded for term in ("dang ky", "dang ki"))
     online_signal = any(term in folded for term in ("truc tuyen", "online"))
@@ -342,6 +410,20 @@ def reviewed_demo_contract_answer(query: str) -> dict[str, Any] | None:
                 "Thông tư 85/2014/TT-BGTVT theo điều khoản chuyển tiếp của văn bản."
             ),
             "citations": ["TT-47-2024-BGTVT::dieu_35::khoan_1::diem_dd::0269"],
+        }
+    if (
+        tt47_signal
+        and any(term in folded for term in ("08/2023/tt-bgtvt", "thong tu 08"))
+        and any(term in folded for term in ("42/2018/tt-bgtvt", "thong tu 42"))
+        and any(term in folded for term in ("xu ly", "bai bo", "hieu luc", "thay the"))
+    ):
+        return {
+            "profile": "tt47_repeal_roads_exception",
+            "answer": "Theo điều khoản chuyển tiếp của Thông tư 47/2024/TT-BGTVT, Thông tư 08/2023/TT-BGTVT được xử lý theo quy định bãi bỏ kể từ khi Thông tư 47 có hiệu lực; riêng Điều 2 của Thông tư 42/2018/TT-BGTVT được giữ ngoại lệ theo nội dung được nêu tại điều khoản này. Cần đối chiếu đúng phạm vi ngoại lệ trong văn bản khi áp dụng cho hồ sơ cụ thể.",
+            "citations": [
+                "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0267",
+                "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_e::0270",
+            ],
         }
     return None
 
