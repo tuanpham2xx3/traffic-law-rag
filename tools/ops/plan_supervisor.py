@@ -37,6 +37,19 @@ def next_action(data: dict) -> str:
         return "none"
     return str(data.get("next_locked_action") or "read runbook and select first unfinished gate")
 
+def repair_queue() -> list[dict[str, str]]:
+    summary = ROOT / "reports/current-law-v1/p4-failures-live-20261016-summary.json"
+    if not summary.exists():
+        return []
+    remaining = json.loads(summary.read_text(encoding="utf-8")).get("remaining", [])
+    routes = {
+        "temporal_029": ("source_alignment", "map 08-VBHN-BTC-2023 to bounded corpus or emit STOP_NOT_MET_SOURCE_COVERAGE"),
+        "gqv2_val_tt79_repeals_tt24_with_exception": ("relation_citation", "complete repeal exception citation contract"),
+        "gqv2_new_dev_006_inspection_any_center": ("retrieval_source", "repair inspection-any-center source/profile mapping"),
+        "gqv2_new_dev_024_expired_license_one_year_fine": ("gold_label_mismatch", "preserve Gold and document query/label mismatch; do not fabricate answer"),
+    }
+    return [{"case_id": case, "worker_route": routes.get(case, ("p4_general", "inspect and add regression"))[0], "action": routes.get(case, ("p4_general", "inspect and add regression"))[1], "retry_budget": "3"} for case in remaining]
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--watchdog-seconds", type=int, default=1800)
@@ -48,6 +61,7 @@ def main() -> int:
         "ledger": str(LEDGER.relative_to(ROOT)),
         "status": data.get("status"),
         "next_action": next_action(data),
+        "repair_queue": repair_queue(),
         "watchdog_seconds": args.watchdog_seconds,
         "generated_at": int(time.time()),
         "stop_allowed_only_for": ["DONE_ALL_GATES", "STOP_NOT_MET_*"],
