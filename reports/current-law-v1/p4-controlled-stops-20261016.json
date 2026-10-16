@@ -1,0 +1,21 @@
+{
+  "checkpoint": "P4",
+  "status": "STOP_NOT_MET_CONTROLLED",
+  "stops": [
+    {
+      "case_id": "temporal_029",
+      "code": "STOP_NOT_MET_SOURCE_COVERAGE",
+      "evidence": "08-VBHN-BTC-2023 exists only in historical/production inventory, not bounded current corpus",
+      "action": "promote and review source mapping before current-law claim"
+    },
+    {
+      "case_id": "gqv2_new_dev_024_expired_license_one_year_fine",
+      "code": "STOP_NOT_MET_GOLD_LABEL_MISMATCH",
+      "evidence": "question asks speed 10–20 km/h while Gold ID says expired license",
+      "action": "curate Gold label before using case in quality gate"
+    }
+  ],
+  "focused_tests": "33/33 PASS",
+  "remaining_quality_cases": 2,
+  "production_promotion": false
+}

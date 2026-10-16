@@ -27,6 +27,8 @@ def checkpoint_state(data: dict) -> dict[str, str]:
 
 def next_action(data: dict) -> str:
     status = str(data.get("status") or "")
+    if status.startswith("STOP_NOT_MET"):
+        return "resolve controlled blocker(s) recorded in the ledger; do not promote or run later gates"
     if "P4" in status and "FAIL" in status:
         return "repair/replay remaining P4 hard-fail cases; do not run P5"
     if "P3" in status and "FAIL" in status:

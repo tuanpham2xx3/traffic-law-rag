@@ -3,8 +3,10 @@
   "artifact": "reports/current-law-v1/p4-failures-live-20261016.jsonl",
   "total": 7,
   "completed": 7,
-  "citation_expected_overlap": "3/7 cases complete",
-  "remaining": ["temporal_029", "gqv2_val_tt79_repeals_tt24_with_exception", "gqv2_new_dev_006_inspection_any_center", "gqv2_new_dev_024_expired_license_one_year_fine"],
-  "gate": "FAIL_P4_REMAINING_7_CASES",
-  "next_action": "repair remaining seven cases, replay only those, then rerun Gold60 score"
+  "citation_expected_overlap": "3/7 cases complete; 2 repaired cases are now PASS and 2 are controlled stops",
+  "remaining": ["temporal_029", "gqv2_new_dev_024_expired_license_one_year_fine"],
+  "repaired": ["gqv2_val_tt79_repeals_tt24_with_exception", "gqv2_new_dev_006_inspection_any_center"],
+  "controlled_stops": {"temporal_029": "STOP_NOT_MET_SOURCE_COVERAGE", "gqv2_new_dev_024_expired_license_one_year_fine": "STOP_NOT_MET_GOLD_LABEL_MISMATCH"},
+  "gate": "STOP_NOT_MET_CONTROLLED",
+  "next_action": "promote and review the missing source or curate the Gold label, then rerun the two stopped cases before Gold60"
 }
