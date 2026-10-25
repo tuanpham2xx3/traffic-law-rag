@@ -1,5 +1,29 @@
 ## graphify
 
+## Ghi nhớ trao đổi và thông báo sớm
+
+- Không coi lịch sử chat là bộ nhớ đầy đủ hoặc bảo đảm tự đọc được ở phiên sau. Khi người dùng chốt yêu cầu, sửa hiểu nhầm hoặc chỉ ra lỗi, cập nhật quy tắc bền vững vào AGENTS.md và kết quả/checkpoint vào plan đang dùng. Không lưu secret, API key hay token vào tài liệu.
+- Trước khi tiếp tục công việc, đọc AGENTS.md và plan/checkpoint mới nhất; đối chiếu artifact thực tế, không suy diễn rằng công việc trước đã hoàn thành.
+- Báo ngay khi phát hiện dữ liệu sai nhãn, thiếu tập đánh giá, hết budget hoặc gate không đạt: nêu lỗi, phạm vi ảnh hưởng, bước đang bị khóa và hướng xử lý. Không chờ người dùng hỏi, không chỉ báo sau khi đã tiêu tốn thêm tài nguyên. Thông báo không đồng nghĩa tự ngừng: tiếp tục phần việc độc lập đã được phép.
+- Dùng thuật ngữ dễ hiểu: candidate là đoạn ứng viên; positive là đoạn hỗ trợ đáp án; negative là đoạn không hỗ trợ đáp án. Phân biệt loại khỏi negative với loại khỏi toàn bộ dữ liệu.
+
+## Hợp đồng dữ liệu reranker — chốt ngày 2026-10-25
+
+Mỗi mẫu phải lưu câu hỏi tự nhiên, intent/topic/style, từng required fact cụ thể, các positive/partial/negative, mã văn bản và điều/khoản/điểm, chunk ID, trang PDF và URL nguồn khi xác minh được, phiên bản/hash nguồn, source group/split, verdict/lý do/người hoặc model duyệt và provenance. Không bịa metadata chưa xác minh.
+
+- Candidate chứa đáp án dùng được làm positive sau kiểm chứng; không được gán negative chỉ vì không phải chunk positive ban đầu. Một câu hỏi có thể có nhiều positive.
+- Đoạn hỗ trợ một phần phải giữ nhãn partial riêng; uncertain/quá ít context thì unlabeled. Chỉ nhận negative khi hỗ trợ 0 required facts, không mơ hồ, không cần thêm context, và có lý do đối chiếu cụ thể. Không tự coi chunk chưa có nhãn là negative.
+- Kiểm sự liên quan cả phần mở đầu/heading được kế thừa: candidate khác điểm/khoản vẫn có thể chứa đáp án trong phần mở đầu.
+- Mỗi fact phải có quote nguyên văn chứng minh. Fact chung chung như “quy định mức thu” không đủ: phải ghi mức thu, điều kiện và đối tượng thực tế cần trả lời.
+- Kiểm đúng query/passage mà runtime nhận, tokenizer và token limit theo manifest; hiện là pair 384 tokens với tokenizer v2. Evidence nằm ngoài vùng model thấy không đạt positive gate. Không giả query đã chuẩn hóa nếu chưa capture/kiểm chứng luồng live.
+- Tối thiểu 2 negative đã kiểm chứng/câu là gate local draft hiện tại; 4–6 là mục tiêu thử nghiệm, không phải kết quả đã đạt. Ghi rõ hard/easy và cách mining; không gọi TF-IDF diagnostic là production retrieval.
+- Không sửa số tiền, đối tượng hoặc điều khoản trong luật để bịa negative. Không nhận câu trùng ý chỉ để đủ số lượng; kiểm trùng và ghi hạn chế của phương pháp dedup.
+- Tách train/validation/test theo source group/quan hệ nguồn đã khóa. Không dùng Gold/heldout làm train positive hoặc negative; không sinh paraphrase để che thiếu độ phủ evaluation.
+- LLM judge PASS chỉ tạo nhãn Silver, không chứng nhận đúng 100%. Giữ raw response, packet/hash, reviewer và phiên bản; Codex duyệt phải ghi Codex, không giả kết quả Gemini/API.
+- Đủ 500 positive không đồng nghĩa train-ready. Chỉ mở train khi audit nhãn/nguồn/token/split đạt, có validation/test độc lập và baseline trên cùng giao thức đánh giá. Chỉ đưa model lên VPS sau khi validation, ONNX/INT8 parity và tài nguyên đạt gate; không thay production để thử dữ liệu chưa nghiệm thu.
+
+## graphify — hướng dẫn sử dụng
+
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
 
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
