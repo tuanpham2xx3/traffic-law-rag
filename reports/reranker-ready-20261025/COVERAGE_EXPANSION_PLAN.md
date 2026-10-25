@@ -1,0 +1,159 @@
+# Sinh bổ sung theo khoảng trống tri thức — kế hoạch thực thi và nghiệm thu
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans hoặc superpowers:subagent-driven-development. Đọc AGENTS.md và file này trước khi làm; đánh dấu checkpoint, ghi bằng chứng rồi đi tiếp, không hỏi lại lựa chọn đã khóa.
+
+**Ngày:** 2026-10-26. **Trạng thái:** PLAN_READY — chưa sinh câu mới trong lượt lập kế hoạch.
+
+**Goal:** Bổ sung câu train có nghiệp vụ mới và phân bố hợp lý, dựa trên khoảng trống đã kiểm chứng; không tăng số bằng paraphrase. Đưa ra bản khóa có độ phủ đo được, lý do loại và tiêu chí dừng rõ ràng.
+
+**Architecture / Tech Stack:** Corpus nguồn khóa → inventory fact có quote và điều kiện → backlog theo split/coverage → Gemini qua9router sinh và judge bằng request tách biệt → kiểm token/nguồn/dedup/negative → Codex đối soát → edition bất biến. Python/JSONL, tokenizer v2 pair384, công cụ audit hiện có. Không train/deploy hoặc sửa runtime trong plan này.
+
+**Spec:** Yêu cầu “sinh thêm để có độ rải đầy đủ”; hợp đồng dữ liệu trong AGENTS.md. File này là **plan chủ đạo của nhánh sinh bổ sung**, các plan cũ chỉ là lịch sử. Evidence baseline: `coverage-plan-baseline-20261026.json`, `semantic-audit-v1/REPORT.md`, `semantic-audit-v1/frozen-summary.json`, `eval-capacity.json`.
+
+## 1. Dữ kiện đầu vào và định nghĩa độ phủ
+
+| Đã xác minh | Số thực |
+|---|---:|
+| Bộ giữ hiện tại |378 câu Silver /1.098 negative|
+| Positive chunk đã dùng |280|
+| Article families của 378 câu |123|
+| Pool train qua bộ lọc cấu trúc cũ, gồm3 short additions |334 chunk /127 families|
+| Chunk trong pool cũ chưa làm positive |54|
+| Nhóm nguồn train / validation / test đã khóa |124 /21 /21|
+| Nhóm bị block bởi Gold inventory cũ |100|
+| Corpus tổng |5.612 chunk /20 doc_id|
+
+123/124 families trong báo cáo trước là mẫu số **bộ498 đầu vào**, không phải127 families của pool cấu trúc lớn hơn và không phải toàn bộ luật. Bốn family trong pool cũ chưa có câu giữ: ND165 Điều67, ND166 Điều22, ND238 Điều18, ND241 Điều22. Chưa xác nhận cả bốn đều có nghiệp vụ người dùng cần hỏi hoặc đủ context; không ép sinh để lấp số điều.
+
+20 doc_id không đồng nghĩa20 PDF: bản chia phần và alias phải quy về canonical PDF/source hash. Chưa dùng số file làm % kiến thức đã phủ.
+
+**Đơn vị coverage là fact/intent có nghĩa**, ví dụ `(quy tắc, chủ thể/phương tiện, hành vi/thủ tục, điều kiện/ngưỡng, ngoại lệ, kết quả, phiên bản nguồn)`. Một cách diễn đạt khác hoặc một chunk alias không tạo đơn vị mới. Số nguồn/điều/PDF chỉ là các trục thống kê phụ.
+
+Chỉ tính mẫu số là atom đã được rà, thuộc split train và đủ căn cứ trong passage runtime. Đồng thời công bố số atom/source chưa rà, bị block, không đủ context, bảng placeholder hoặc ngoài phạm vi để không làm đẹp tỷ lệ bằng cách bỏ mẫu số. **Không tuyên bố phủ toàn corpus nếu inventory chưa rà hết corpus.**
+
+## 2. Các quyết định đã khóa
+
+- Chọn **sinh theo coverage gap**. Không sinh ngẫu nhiên500 câu và không chia đều số câu theo số PDF. 378 câu hiện có và mọi raw/manifest cũ giữ nguyên.
+- Chạy pilot40 slot fact mới, rồi wave50 slot. **500 câu đạt tổng** là checkpoint dự kiến, không phải quota phải lấp. Có thể thử bổ sung100–200 câu khác nghiệp vụ trong campaign này nếu inventory có đủ nguồn. Không có căn cứ gọi500/1.000/2.000 là tối ưu trước learning curve.
+- Nếu inventory chỉ có70 atom mới thì chỉ đặt70 slot; nếu còn hơn200 atom sau campaign thì báo còn thiếu và STOP_NOT_MET cho yêu cầu full coverage, không tuyên bố đã đủ hoặc mở campaign vô hạn.
+- Train positive **và negative** không lấy nguồn validation/test/Gold. Không chuyển nhóm cũ để dễ đủ số. Nguồn mới chưa có split phải kiểm quan hệ bản tương đương/sửa đổi/bổ sung và lexical/semantic neighbor với heldout trước khi cấp group.
+- Tiếp tục source-relative, “theo nguồn đã rà soát”; không suy đoán luật hiện hành hay thời gian hiệu lực. Bảng/phụ lục có quy phạm được xét theo dữ kiện; biểu mẫu điền trống và nội dung mô tả form không trộn thành quy tắc xử phạt.
+- Dùng Gemini làm worker, Codex điều phối và kiểm ca nghi ngờ. Reviewer, prompt/model/source/tokenizer hashes và usage phải lưu thật. Khác request cùng model vẫn có lỗi tương quan, không gọi đó là chuyên gia độc lập.
+- Không sửa passage/tokenizer/384-token contract để làm mẫu pass. Cần bổ sung heading/chunking thực cho runtime thì đưa vào blocker riêng, không chèn heading ảo chỉ trong dữ liệu train.
+
+## 3. Review focus — các lỗi phải chặn
+
+1. Fact chỉ ghi tên chủ đề, hoặc bỏ số tiền/đơn vị/ngoại lệ trong khi quote có đủ.
+2. Passage thiếu chủ thể/ngưỡng/điều kiện, nhưng worker dùng heading ngoài runtime hoặc kiến thức nhớ sẵn để trả lời.
+3. Câu mới chỉ là paraphrase, hoặc cùng câu nhưng lấy bản sửa đổi/bản hợp nhất khác để tính thành coverage mới.
+4. Negative chứa câu trả lời trong phần mở đầu; partial bị gán0; khác phương tiện/biểu giá không được suy luận chỉ từ tên văn bản.
+5. Rò split, tái dùng verdict sau khi sửa fact/source, retry không giới hạn, timeout client bị nhầm với hết quota mọi account.
+
+## 4. File và interface để worker không phải đoán
+
+Giữ các công cụ cũ để truy vết. Các file dưới đây **sẽ tạo khi triển khai**, hiện chưa có trừ baseline/plan:
+
+- `tools/data/coverage_inventory.py`: phân loại nguồn và lập inventory/gap; không gọi author trong prepare.
+- `tools/data/coverage_expansion.py`: `prepare`, `pilot`, `wave`, `status`; slot/hash/checkpoint/resume/budget.
+- `tools/data/audit_coverage_expansion.py`: audit độc lập toàn edition và HTML/report/manifest.
+- `tests/test_coverage_inventory.py`, `tests/test_coverage_expansion.py`: source/split/atom/dedup/revision/provenance và budget fail-closed.
+- `reports/reranker-coverage-20261026/`: mọi output mới: input manifest, source inventory, excluded sources, atom inventory, coverage matrix, slots, raw author/judge, negative judgments, repairs, decisions, usage, review.html, final edition. Không ghi đè thư mục semantic-audit-v1.
+
+**SourceUnit:** `source_id, doc_id, canonical_pdf_id, source_pdf_hash, page_start/end, chunk_id, source_group, split, source_kind, source_revision, runtime_passage, passage_hash, qualification, qualification_reason`.
+
+**Atom:** `atom_id, source_ids, canonical_rule_id, subject/vehicle, action, conditions, threshold/unit, polarity, exceptions, outcome, exact_quote_spans, topic, subtopic, intent, risk, split, status, existing_question_ids, equivalent_atom_ids`. Nội dung không có trong nguồn phải là unknown, không bịa. Một atom có thể có nhiều nguồn tương đương.
+
+**Slot:** `slot_id, atom_ids, source_ids, split, style, priority, generation_reason, replaces_or_repairs, attempts, status`. Không tạo slot mới chỉ vì câu cũ bị duplicate nếu atom đã có câu đạt.
+
+**Sample:** dùng hợp đồng hiện tại: query nguyên bản, từng fact/quote cụ thể, positive(s), partial riêng, negative(s), PDF locator, hashes, fact revision, author/judge/reviewer, source group và split. Có `coverage_gain` và `augmentation_of`; augmentation không tăng novel coverage.
+
+**CoverageCell:** `axis, key, eligible_atoms, covered_atoms, missing_atom_ids, excluded_count, unresolved_count`; báo riêng theo topic/subtopic, phương tiện/chủ thể, điều kiện/ngưỡng/ngoại lệ, intent, canonical PDF, source group, style và risk. Topic không chỉ suy từ tên văn bản.
+
+## 5. Checkpoint và nhánh xử lý
+
+### P0 — Khóa đầu vào, kiểm nguồn và đo khoảng trống
+
+- [ ] Viết test fail trước: marker bảng không có số liệu không thể tạo atom giá; câu nhắc “Mẫu số” trong quy định thủ tục không tự bị loại như form; nguồn đủ quote nhưng thiếu chủ thể không qualified; source mới nối vào heldout không được train.
+- [ ] Chạy test RED, implement tối thiểu rồi GREEN. Lệnh dự kiến: `py -X utf8 -m unittest tests.test_coverage_inventory`.
+- [ ] `py -X utf8 -m tools.data.coverage_inventory prepare` khóa hash corpus,378 câu/negative, split/Gold/model/tokenizer và canonical PDF registry.
+- [ ] Inventory hai tầng: (A)334 nguồn cấu trúc cũ, ưu tiên54 chưa dùng; (B) nguồn ngắn/dài/bảng quy phạm khác bị bộ lọc ký tự cũ bỏ qua, nhưng chỉ cấp train sau qualification và kiểm relation/split. Không tự xem5612 chunk là5612 nguồn train.
+- [ ] Phân loại content + trang PDF/span: quy phạm, thủ tục, bảng quy phạm, form trống, mô tả form, boilerplate, placeholder, ngoài đường bộ hoặc thiếu context. Cờ `article_path.appendix/table` hiện không đủ tin: baseline phát hiện toàn bộ đều rỗng. “Mẫu số” chỉ là tín hiệu cần rà, không phải luật loại tuyệt đối.
+- [ ] Bảng chỉ nhận khi có dữ kiện thực, hàng/cột/tiêu đề/đơn vị/điều kiện rõ, truy được trang. Marker “bảng đã chuyển semantic” không có giá trị ô không được làm source giá. Sửa OCR/khôi phục bảng nếu cần là blocker riêng, không cho LLM bịa dữ liệu.
+- [ ] Gemini trích atom từ nguồn, không sinh question ở bước này. Judge qualification theo text thực tế runtime, đối chiếu atom hiện có và nguồn tương đương; Codex rà ca rủi ro.
+- [ ] Ghi coverage matrix **cả covered, missing, excluded, unresolved**. Xác minh phần chưa rà trước khi dùng từ “đầy đủ”.
+
+**Gate P0:** mọi source thuộc phạm vi đã chọn có disposition, inventory có hashes/quote/split,0 nguồn heldout bị nhập train; backlog atom mới có căn cứ. Nếu0 gap → bỏ bước gen, sang audit/freeze. Nếu nguồn không đủ → sửa qualification hoặc ghi blocked, không tăng paraphrase. Nếu inventory toàn corpus chưa xong → công bố scope từng tầng, không tự claim complete.
+
+### P1 — Chốt quota từ gap và chuẩn bị pilot40
+
+- [ ] Test fail cho slot trùng atom, atom đã covered, cap theo family và augmentation bị tính nhầm novel; implement rồi chạy `py -X utf8 -m unittest tests.test_coverage_expansion`.
+- [ ] `py -X utf8 -m tools.data.coverage_expansion prepare` xuất slots từ missing atoms đã qualified, tối đa40 pilot; có ít hơn thì dùng số thực.
+- [ ] Ưu tiên: nghiệp vụ thiếu có rủi ro nhầm điều kiện/phương tiện/ngưỡng/ngoại lệ → thủ tục người dân thường hỏi → nhóm topic còn thiếu theo mẫu số → nguồn ít đại diện. Tie-break deterministic và lưu lý do từng slot. Không kết luận fees17 hay GPLX15 là thiếu chỉ vì số nhỏ.
+- [ ] Một atom một câu chính. Giữ style tổng hợp gần50% tự nhiên,30% trực tiếp,10% đa ý,10% noisy nếu nội dung cho phép; cho lệch±5 điểm phần trăm, báo lệch thật, không sửa quota bằng paraphrase. Mỗi subtopic có atom đủ điều kiện cần có câu đại diện.
+- [ ] Giữ cap hiện tại3 câu/chunk,8/family như chống lặp. Nếu có hơn8 nghiệp vụ thật trong một điều, ghi capacity gap và chỉ nâng cap trong manifest mới sau bằng chứng atom khác nhau, không lách bằng đổi ID.
+- [ ] Multi-intent chỉ nhận khi các ý đều có evidence trong input đúng contract. Với binary reranker, positive partial không bị gán negative. Case cần nhiều chunk/hội thoại “còn ô tô?” đưa sidecar scenario, chưa giả là standalone train query nếu chưa xác minh runtime rewrite/context.
+
+**Gate P1:** mỗi slot tăng coverage thật, đúng source/split; tổng quota bằng số slot thật;0 slot dùng missing-context/placeholder hoặc atom đã covered.
+
+### P2 — Pilot, sửa có giới hạn, rồi mới sinh hàng loạt
+
+- [ ] `py -X utf8 -m tools.data.coverage_expansion pilot`: author batch3 slot, judge request khác, concurrency2 mặc định. Chỉ dùng source thực/384-token contract; yêu cầu answer và fact cụ thể, quote nguyên văn, đủ điều kiện/ngoại lệ/đơn vị.
+- [ ] Cửa cơ học: schema, số liệu, source/hash, quote, actual query–passage token visibility. Cửa semantic: hỏi được, đủ ý, đúng đối tượng, không suy luật hiện hành, không cần nguồn ngoài và distinct_from_existing/Gold.
+- [ ] Dedup với toàn378 + các wave mới + Gold: lexical chỉ là candidate screening. Semantic compare cùng atom/source-group và neighbor chéo family; ngưỡng thấp không chứng minh distinct. Nếu là duplicate hợp lệ, map về atom covered, không bắt author diễn đạt lại để lấy thêm một câu.
+- [ ] Codex đối soát mọi flag và tối thiểu10 case pilot phân tầng theo rủi ro; đây là kiểm chéo LLM, không chứng nhận chuyên gia. Nếu sampled false-accept xuất hiện → sửa validator/prompt/source và rà lại toàn pilot, không chỉ xóa case bị bắt.
+- [ ] Pilot yield mục tiêu>=80% slot thành mẫu đạt sau tối đa2 lượt sửa. Đây là **ngưỡng vận hành đề xuất**, không phải độ chính xác khoa học80%. Mọi mẫu được giữ vẫn phải qua toàn bộ gate. Nếu đạt → P3/P4; nếu không → sửa nguyên nhân, chỉ1 pilot sửa lại trong budget, sau đó STOP_NOT_MET.
+
+### P3 — Negative và nhãn của câu mới/câu sửa
+
+- [ ] Mine từ source train thật, ưu tiên candidate dễ nhầm theo hành vi, phương tiện, ngưỡng, cùng điều/bản tương đương, rồi thêm easy. Nếu chưa khóa được retriever/query live, ghi mining là diagnostic, không gọi production distribution.
+- [ ] Judge từng candidate với từng fact; full → candidate positive, partial giữ riêng, uncertain không nhận0. Positive thay thế chỉ nhập sau positive/token/split gate.
+- [ ] Ít nhất2 negative khác nội dung/câu; mục tiêu4 nếu có đủ nguồn thật, không bắt đủ6 bằng đoạn không liên quan. Cần ít nhất1 hard đã kiểm chứng khi tồn tại candidate confusable; nếu không có thì ghi lý do/exemption, không giả hard chỉ từ TF-IDF score.
+- [ ] Rà3 câu cũ chỉ có easy:0022,0265,0466. Chỉ cập nhật negative ở edition mới nếu kiểm chứng được, giữ bản378 gốc.
+- [ ] Sửa fact/query/source phải tăng revision, vô hiệu nhãn cũ và rejudge toàn cặp liên quan. Audit `required_facts`, fact hash, query, label, raw response và packet phải đồng bộ.
+
+**Gate P3:** toàn sample nhận có>=2 verified negative khác nội dung,0 partial/full/uncertain bị nhận0; hard coverage và exemption được báo thật. Không đủ → quarantine, không giả nguồn hoặc lấy heldout bù.
+
+### P4 — Wave50 đến khi hết gap trong scope/budget
+
+- [ ] `py -X utf8 -m tools.data.coverage_expansion wave --max-slots 50`; P2→P3→audit mỗi wave, cập nhật coverage matrix và checkpoint trước wave sau.
+- [ ] Chỉ chọn atom còn thiếu; tối đa2 attempt sửa/slot, tối đa2 wave liên tiếp không tăng novel coverage thì dừng nguyên nhân, không tiếp tục sinh kiểu cũ.
+- [ ] Codex rà mọi flag và ít nhất10% case được nhận của mỗi wave, ưu tiên lỗi subject/threshold/exceptions/table/multi-intent. False-accept phát hiện trong sample buộc rà lại toàn wave; không khẳng định0 lỗi toàn tập chỉ từ sampling.
+- [ ] Checkpoint500 câu tổng nếu đạt bằng nghiệp vụ mới. Chưa đạt500 mà backlog hết → chốt số thật. Đạt500 nhưng vẫn missing atom ưu tiên → tiếp tục trong scope/budget, không coi500 là DONE.
+- [ ] Campaign này tối đa200 câu chính mới được nhận. Nếu còn backlog sau mức đó → STOP_NOT_MET_FULL_COVERAGE với danh sách/ước lượng công việc, không tự chuyển sang mục tiêu2.000.
+
+### P5 — Audit toàn edition, khóa và báo cáo
+
+- [ ] `py -X utf8 -m tools.data.audit_coverage_expansion`: kiểm toàn old+new, source/split, fact/quote/token, dedup, negative/provenance/hash, coverage và mỗi slot có disposition. Bản378 không bị mất/đổi âm thầm; thay đổi/câu loại có before/after.
+- [ ] Reviewer độc lập kiểm code và artifact, xử lý finding rồi chạy lại audit/test. Đặc biệt raw manual phải có hash trong manifest như raw API;0 fake provider response/usage.
+- [ ] Xuất `coverage-matrix.json/csv`, `final-draft.jsonl`, `verified-negatives.jsonl`, `quarantine.json`, `uncovered-atoms.json`, `review.html`, `usage.json`, `manifest.json`, `REPORT.md`. HTML lọc theo PDF/trang, topic/atom, covered/missing/quarantine và mở đúng nguồn.
+- [ ] Báo novel questions vs augmentation, số fact covered/missing/blocked, per-topic/source/vehicle/intent/risk/style, hard/easy, pipeline yield, lỗi thực, uncertainty, usage/provider failure. Không thay các số này cho Recall/MRR/nDCG: chưa benchmark model thì không báo cải thiện chất lượng retrieval.
+- [ ] Chạy test mới +46 validator tests liên quan cũ, graphify update sau code, cập nhật checkpoint/bài học trong plan/AGENTS nếu cần, commit đúng file sở hữu.
+
+## 6. Budget, provider và resume
+
+- Budget campaign đề xuất: **tối đa400 request mới hoặc6 triệu reported token**, ngưỡng nào tới trước thì dừng gửi request mới. Request timeout có thể không trả usage, phải báo thiếu; không coi6M là billing cap tuyệt đối. Kiểm dự toán trước wave, budget không phải quota provider và không chỉnh quota tài khoản.
+- Batch author/judge3 query; dedup tối đa2 family hoặc6 cross-pairs/request; tối đa2 worker API đồng thời. Deadline600s cho audit khó sau bằng chứng upstream>150s; theo dõi latency, không mặc định600s là tốc độ mong muốn.
+- Retry tối đa1 cho transport/schema của cùng packet, cache tên có attempt/hash; không replay vô hạn cache lỗi. Ba lỗi provider liên tiếp → dừng queue, ghi raw/log/status và phân biệt quota/account/timeout. Account bị chặn không bị spam; không in secret.
+- Nếu còn account hoạt động và lỗi do batch/deadline được xác minh, cho1 recovery cấu hình trong budget, ghi ruling. Có thể Codex duyệt một số ca rõ với provenance thật; nếu fallback cần vượt40 sample/slot thì STOP_PROVIDER và báo phần còn thiếu, không ép pass hàng loạt để che provider.
+- Resume phải so input/model/prompt/tokenizer/slot hash và ID set. Không tái dùng verdict nếu bất kỳ packet/fact revision đã đổi. Đếm cả request cache phát sinh/in-flight vào budget và usage; commit checkpoint giữ nguyên nguồn cũ.
+
+## 7. Điều kiện kết thúc và cách tự điều phối
+
+**PASS_COVERAGE_SCOPE_COMPLETE:** mọi atom train đã qualified trong scope inventory có>=1 câu chính đạt,0 missing; unresolved/blocked có danh sách và lý do, toàn sample nhận đạt source/token/split/label/provenance gate, audit/test PASS, artifact/HTML/metric và commit có thật. Chỉ được nói “đủ trong scope đã rà”; còn nguồn chưa rà thì không gọi phủ toàn corpus.
+
+**STOP_NOT_MET:** hết budget/provider, pilot sửa lại vẫn không đạt, không tăng novel coverage2 wave, tới200 câu mới mà còn backlog, hoặc nguồn/rule vẫn thiếu context/row data. Báo chính xác đã đạt gì, thiếu gì, nguyên nhân và bước kế bị khóa; không đổi gate hoặc tự nhận full coverage.
+
+Agent được tự quyết việc thường lệ, đi liên tục qua checkpoint kế tiếp và sửa lỗi test thông thường. Không ngừng vì xong một batch, không hỏi lại quota/style/split đã khóa. Không đi sang training/deploy trong plan này.
+
+## 8. Evaluation và training — giữ riêng, không trộn train
+
+Validation/test vẫn21 nhóm mỗi tập. Capacity cũ chỉ là upper bound trước dedup:104/151, không phải số câu đã sẵn sàng; bỏ yêu cầu cứng200 mỗi tập. Sau inventory có thể thiết kế pilot khoảng60 validation/80 test **nếu đủ fact độc lập**, hoặc ít hơn có phân tầng và báo bất định. Đây là nhánh sau, không dùng train để lấp heldout và không dùng test cuối để điều chỉnh generation/hyperparameter.
+
+Chỉ khi train edition khóa + evaluation độc lập đủ + runtime query contract được xác minh mới baseline trên cùng candidate pool → Colab learning curve → validation/parity/resources → staging. **Nhiều câu hơn chưa phải bằng chứng model tốt hơn.**
+
+## Nhật ký lập plan
+
+- Đã đọc artifact audit và dùng graphify query định vị công cụ; chưa gọi author/Gemini, chưa train/deploy.
+- Preflight read-only baseline xác nhận334 nguồn cấu trúc,54 chưa dùng,127 families; các số khác với số family trong bộ498 được tách mẫu số rõ ràng.
+- Review độc lập chỉ ra metadata appendix/table rỗng, placeholder bảng không phải dữ kiện giá và quota source-count không đo novelty; đã đưa thành gate P0/P1. Chọn coverage-driven thay vì đếm đủ500 hoặc cân đều PDF.
+- Trạng thái hiện tại: PLAN_READY. Khi được yêu cầu triển khai, bắt đầu P0; chỉ tiếp tục P1 sau gate inventory, không chạy lại generator500 cũ ngay.

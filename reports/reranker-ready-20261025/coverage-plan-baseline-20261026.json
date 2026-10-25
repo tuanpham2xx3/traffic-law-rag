@@ -1,0 +1,191 @@
+{
+  "date": "2026-10-26",
+  "basis": "Read-only structural capacity audit, not semantic/legal coverage. Legacy eligibility reproduced; normatively useful tables and short/long clauses require separate qualification.",
+  "corpus_chunks": 5612,
+  "corpus_doc_ids": 20,
+  "eligible_train_chunks": 334,
+  "used_chunks": 280,
+  "unused_structural_train_chunks": 54,
+  "eligible_families": 127,
+  "used_families": 123,
+  "missing_families": [
+    "ND-165-2024::dieu_67",
+    "ND-166-2024::dieu_22",
+    "ND-238-2026::dieu_18",
+    "ND-241-2026::dieu_22"
+  ],
+  "kept_topics": {
+    "sanctions": 66,
+    "registration": 42,
+    "inspection": 46,
+    "traffic_rules": 76,
+    "road_infrastructure": 116,
+    "fees": 17,
+    "license_points": 15
+  },
+  "kept_styles": {
+    "natural_language": 185,
+    "direct": 116,
+    "multi_intent": 44,
+    "noisy": 33
+  },
+  "by_doc": {
+    "08-VBHN-BTC-2023": {
+      "structural_train_chunks": 6,
+      "used_positive_chunks": 2,
+      "kept_questions": 2
+    },
+    "LAW-DUONGBO-2024": {
+      "structural_train_chunks": 36,
+      "used_positive_chunks": 35,
+      "kept_questions": 40
+    },
+    "LAW-TTATGTDB-2024-P1": {
+      "structural_train_chunks": 4,
+      "used_positive_chunks": 4,
+      "kept_questions": 7
+    },
+    "LAW-TTATGTDB-2024-P2": {
+      "structural_train_chunks": 44,
+      "used_positive_chunks": 41,
+      "kept_questions": 65
+    },
+    "ND-165-2024": {
+      "structural_train_chunks": 64,
+      "used_positive_chunks": 51,
+      "kept_questions": 56
+    },
+    "ND-166-2024": {
+      "structural_train_chunks": 16,
+      "used_positive_chunks": 14,
+      "kept_questions": 21
+    },
+    "ND-168-2024": {
+      "structural_train_chunks": 58,
+      "used_positive_chunks": 42,
+      "kept_questions": 59
+    },
+    "ND-238-2026": {
+      "structural_train_chunks": 6,
+      "used_positive_chunks": 5,
+      "kept_questions": 7
+    },
+    "ND-241-2026": {
+      "structural_train_chunks": 20,
+      "used_positive_chunks": 19,
+      "kept_questions": 20
+    },
+    "TT-105-2026-BCA": {
+      "structural_train_chunks": 2,
+      "used_positive_chunks": 2,
+      "kept_questions": 2
+    },
+    "TT-11-2024-BGTVT": {
+      "structural_train_chunks": 5,
+      "used_positive_chunks": 5,
+      "kept_questions": 7
+    },
+    "TT-13-2025-BCA-P1": {
+      "structural_train_chunks": 8,
+      "used_positive_chunks": 8,
+      "kept_questions": 13
+    },
+    "TT-238-2016-TT-BTC": {
+      "structural_train_chunks": 6,
+      "used_positive_chunks": 4,
+      "kept_questions": 5
+    },
+    "TT-40-2025-BXD": {
+      "structural_train_chunks": 5,
+      "used_positive_chunks": 5,
+      "kept_questions": 7
+    },
+    "TT-47-2024-BGTVT": {
+      "structural_train_chunks": 9,
+      "used_positive_chunks": 9,
+      "kept_questions": 18
+    },
+    "TT-51-2025-BCA": {
+      "structural_train_chunks": 3,
+      "used_positive_chunks": 3,
+      "kept_questions": 5
+    },
+    "TT-55-2022-TT-BTC": {
+      "structural_train_chunks": 6,
+      "used_positive_chunks": 3,
+      "kept_questions": 3
+    },
+    "TT-65-2024-BCA": {
+      "structural_train_chunks": 3,
+      "used_positive_chunks": 3,
+      "kept_questions": 4
+    },
+    "TT-79-2024-BCA": {
+      "structural_train_chunks": 33,
+      "used_positive_chunks": 25,
+      "kept_questions": 37
+    }
+  },
+  "split_groups": {
+    "test": 21,
+    "train": 124,
+    "validation": 21
+  },
+  "unused_chunk_ids": [
+    "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_a::0016",
+    "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_b::0017",
+    "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_b::0023",
+    "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_c::0024",
+    "LAW-DUONGBO-2024::dieu_14::khoan_2::diem_d::0105",
+    "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_c::0309",
+    "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_g::0574",
+    "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_h::0575",
+    "ND-165-2024::dieu_27::khoan_3::diem_b::0266",
+    "ND-165-2024::dieu_27::khoan_5::diem_c::0274",
+    "ND-165-2024::dieu_27::khoan_7::0276",
+    "ND-165-2024::dieu_46::khoan_1::diem_d::0491",
+    "ND-165-2024::dieu_46::khoan_3::0496",
+    "ND-165-2024::dieu_47::khoan_1::0502",
+    "ND-165-2024::dieu_47::khoan_2::diem_d::0506",
+    "ND-165-2024::dieu_47::khoan_2::diem_dd::0507",
+    "ND-165-2024::dieu_47::khoan_4::diem_a::0510",
+    "ND-165-2024::dieu_47::khoan_5::diem_b::0513",
+    "ND-165-2024::dieu_54::khoan_2::diem_b::0563",
+    "ND-165-2024::dieu_56::khoan_3::diem_a::0575",
+    "ND-165-2024::dieu_67::khoan_1::0663",
+    "ND-166-2024::dieu_22::khoan_2::0164",
+    "ND-166-2024::dieu_24::khoan_3::diem_b::0180",
+    "ND-168-2024::dieu_17::0999",
+    "ND-168-2024::dieu_17::khoan_11::diem_a::1014",
+    "ND-168-2024::dieu_17::khoan_12::1017",
+    "ND-168-2024::dieu_17::khoan_6::diem_e::1006",
+    "ND-168-2024::dieu_17::khoan_9::1012",
+    "ND-168-2024::dieu_48::khoan_1::diem_a::1019",
+    "ND-168-2024::dieu_48::khoan_1::diem_c::1021",
+    "ND-168-2024::dieu_48::khoan_1::diem_dd::1022",
+    "ND-168-2024::dieu_48::khoan_1::diem_e::1024",
+    "ND-168-2024::dieu_48::khoan_1::diem_g::1025",
+    "ND-168-2024::dieu_48::khoan_1::diem_l::1029",
+    "ND-168-2024::dieu_48::khoan_3::diem_a::1034",
+    "ND-168-2024::dieu_48::khoan_3::diem_b::1035",
+    "ND-168-2024::dieu_48::khoan_3::diem_c::1036",
+    "ND-168-2024::dieu_48::khoan_3::diem_d::1037",
+    "ND-168-2024::dieu_48::khoan_4::1038",
+    "ND-238-2026::dieu_18::0110",
+    "ND-241-2026::dieu_22::0171",
+    "TT-238-2016-TT-BTC::dieu_4::khoan_2::diem_a::0019",
+    "TT-238-2016-TT-BTC::dieu_4::khoan_2::diem_c::0021",
+    "TT-55-2022-TT-BTC::dieu_3::khoan_2::diem_a::0010",
+    "TT-55-2022-TT-BTC::dieu_3::khoan_2::diem_b::0011",
+    "TT-55-2022-TT-BTC::dieu_3::khoan_2::diem_b::0017",
+    "TT-79-2024-BCA::dieu_33::khoan_15::diem_a::0270",
+    "TT-79-2024-BCA::dieu_33::khoan_16::diem_a::0274",
+    "TT-79-2024-BCA::dieu_33::khoan_17::0276",
+    "TT-79-2024-BCA::dieu_33::khoan_19::0278",
+    "TT-79-2024-BCA::dieu_33::khoan_1::diem_b::0239",
+    "TT-79-2024-BCA::dieu_33::khoan_6::0251",
+    "TT-79-2024-BCA::dieu_33::khoan_7::diem_d::0255",
+    "TT-79-2024-BCA::dieu_33::khoan_9::diem_a::0258"
+  ],
+  "generation_calls": 0
+}

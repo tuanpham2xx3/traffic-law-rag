@@ -1,5 +1,9 @@
 # Hoàn thiện dữ liệu reranker — điều phối nối tiếp
 
+## Plan kế tiếp đã viết — 2026-10-26
+
+`COVERAGE_EXPANSION_PLAN.md` là plan chủ đạo cho sinh bổ sung theo gap; `coverage-plan-baseline-20261026.json` là bằng chứng prepare read-only. Chưa gen câu mới. Bắt đầu inventory fact/source/split, pilot40 rồi wave50;500 tổng chỉ checkpoint, không bù paraphrase. Đọc gate/budget/STOP trong plan trước khi triển khai. Các đoạn “dừng trước gen” bên dưới là trạng thái kết thúc nhánh audit cũ, không cấm nhánh mới khi người dùng duyệt thực hiện.
+
 ## Trạng thái mới nhất: audit toàn bộ đã kết thúc
 
 Theo yêu cầu dừng trước sinh thêm, đã khóa `semantic-audit-v1/frozen-draft.jsonl`:378 câu Silver/1.098 negative. 498 câu đầu vào đều có review/disposition;120 quarantine (106 chỉ trùng nghĩa,12 positive/context,2 thiếu negative). Đã rejudge19 fact,18 positive đạt. Integrity PASS,46 tests PASS. Chưa train, chưa sinh validation/test hoặc câu bù. `semantic-audit-v1/REPORT.md` và frozen-summary.json thay thế các số checkpoint cũ. Bước tiếp theo cần một nhánh riêng cho thiết kế/gen dữ liệu mới và evaluation; không tự chạy trong scope hiện tại.
