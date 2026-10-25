@@ -1,0 +1,92 @@
+{
+  "planned": 38,
+  "generated": 38,
+  "deterministic_pass": 36,
+  "auto_pass": 34,
+  "quarantine": 4,
+  "train_admitted": 0,
+  "expected_docs": 20,
+  "planned_by_doc": {
+    "08-VBHN-BTC-2023": 2,
+    "LAW-DUONGBO-2024": 2,
+    "LAW-TTATGTDB-2024-P1": 2,
+    "LAW-TTATGTDB-2024-P2": 2,
+    "ND-165-2024": 2,
+    "ND-166-2024": 2,
+    "ND-168-2024": 2,
+    "ND-238-2026": 2,
+    "ND-241-2026": 2,
+    "TT-105-2026-BCA": 2,
+    "TT-11-2024-BGTVT": 2,
+    "TT-13-2025-BCA-P1": 2,
+    "TT-238-2016-TT-BTC": 2,
+    "TT-40-2025-BXD": 2,
+    "TT-47-2024-BGTVT": 2,
+    "TT-51-2025-BCA": 2,
+    "TT-55-2022-TT-BTC": 2,
+    "TT-65-2024-BCA": 2,
+    "TT-79-2024-BCA": 2
+  },
+  "passed_by_doc": {
+    "08-VBHN-BTC-2023": 2,
+    "LAW-DUONGBO-2024": 2,
+    "LAW-TTATGTDB-2024-P1": 2,
+    "LAW-TTATGTDB-2024-P2": 1,
+    "ND-165-2024": 2,
+    "ND-166-2024": 2,
+    "ND-168-2024": 1,
+    "ND-238-2026": 1,
+    "ND-241-2026": 2,
+    "TT-105-2026-BCA": 2,
+    "TT-11-2024-BGTVT": 2,
+    "TT-13-2025-BCA-P1": 2,
+    "TT-238-2016-TT-BTC": 1,
+    "TT-40-2025-BXD": 2,
+    "TT-47-2024-BGTVT": 2,
+    "TT-51-2025-BCA": 2,
+    "TT-55-2022-TT-BTC": 2,
+    "TT-65-2024-BCA": 2,
+    "TT-79-2024-BCA": 2
+  },
+  "passed_by_kind": {
+    "direct": 18,
+    "natural_language": 16
+  },
+  "missing_slots": [
+    {
+      "id": "sp_008",
+      "doc_id": "LAW-TTATGTDB-2024-P2",
+      "kind": "natural_language"
+    },
+    {
+      "id": "sp_014",
+      "doc_id": "ND-168-2024",
+      "kind": "natural_language"
+    },
+    {
+      "id": "sp_015",
+      "doc_id": "ND-238-2026",
+      "kind": "direct"
+    },
+    {
+      "id": "sp_026",
+      "doc_id": "TT-238-2016-TT-BTC",
+      "kind": "natural_language"
+    }
+  ],
+  "provider_calls": 20,
+  "failed_calls": 0,
+  "usage": {
+    "prompt_tokens": 184551,
+    "completion_tokens": 21126,
+    "total_tokens": 205677
+  },
+  "limitations": [
+    "Same model in separate calls; correlated errors remain.",
+    "No independent human legal approval.",
+    "No train/test leakage audit yet.",
+    "No retrieval back-check yet.",
+    "Document/style balance does not prove topic, provision or difficulty coverage.",
+    "No current-law certification."
+  ]
+}

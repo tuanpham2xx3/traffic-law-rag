@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "sp_001",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Câu hỏi được trả lời trực tiếp và đầy đủ từ nguồn chunk 08-VBHN-BTC-2023::dieu_4::khoan_2::0015.",
+          "Trích dẫn (quote) khớp chính xác từng từ trong văn bản nguồn.",
+          "Thông tin phản ánh kịp thời về Bộ Tài chính để nghiên cứu, hướng dẫn được thể hiện đầy đủ, không suy diễn ngoài nguồn, đúng phong cách direct."
+        ]
+      },
+      {
+        "id": "sp_002",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Câu hỏi được trả lời đầy đủ và chính xác từ nội dung Điều 3 của nguồn 08-VBHN-BTC-2023.",
+          "Các trích dẫn (quote) khớp từng từ trong văn bản nguồn và hỗ trợ đầy đủ các dữ kiện về thuế GTGT 10%, chi phí cấp Giấy chứng nhận và loại trừ chi phí phát sinh khi kiểm tra cách xa trên 100 km.",
+          "Đúng phong cách diễn đạt tự nhiên (natural_language), không vi phạm phạm vi nguồn."
+        ]
+      },
+      {
+        "id": "sp_003",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Câu hỏi trả lời chính xác mục đích sử dụng công trình kiểm soát tải trọng xe theo điểm c khoản 4 Điều 39 LAW-DUONGBO-2024.",
+          "Trích dẫn (quote) hoàn toàn nguyên văn và bao hàm đầy đủ các dữ kiện được nêu trong câu trả lời.",
+          "Phù hợp phong cách direct và nằm trọn vẹn trong phạm vi tài liệu."
+        ]
+      },
+      {
+        "id": "sp_004",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Câu hỏi diễn đạt tự nhiên phù hợp với nội dung khoản 3 Điều 13 LAW-DUONGBO-2024.",
+          "Đáp án trả lời đầy đủ trách nhiệm của cả hai chủ thể (chủ sở hữu bất động sản và người quản lý, sử dụng đường bộ).",
+          "Trích dẫn (quote) chính xác từng từ từ nguồn, không suy diễn luật ngoài nguồn."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8668,
+    "completion_tokens": 706,
+    "total_tokens": 9374,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3190
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 29.84
+}

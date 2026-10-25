@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "sp_037",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Nội dung câu hỏi được trả lời trực tiếp và đầy đủ từ điểm b khoản 1 Điều 23 của nguồn cung cấp.",
+          "Thông tin trích dẫn nguyên văn, phản ánh chính xác các bước xử lý của cơ quan đăng ký xe và chủ xe sau khi kiểm tra hồ sơ hợp lệ."
+        ]
+      },
+      {
+        "id": "sp_038",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Nội dung câu hỏi và câu trả lời hoàn toàn dựa trên điểm a khoản 6 Điều 37 của nguồn cung cấp.",
+          "Các dữ kiện trích dẫn đúng nguyên văn nguồn, đầy đủ đối tượng được cấp và đặc điểm phân biệt đối với xe của Đại sứ, Tổng Lãnh sự."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5438,
+    "completion_tokens": 297,
+    "total_tokens": 5735,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1899
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.97
+}

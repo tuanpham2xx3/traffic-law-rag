@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "sp_033",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Nội dung câu hỏi và câu trả lời hoàn toàn dựa trên nguồn trích đoạn.",
+          "Thông tin về các khoản chi phí bao gồm và không bao gồm được nêu đầy đủ, chính xác theo khoản 1 Điều 1.",
+          "Trích dẫn nguyên văn và hỗ trợ đầy đủ fact được đưa ra.",
+          "Đúng phong cách direct."
+        ]
+      },
+      {
+        "id": "sp_034",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Nội dung câu hỏi và câu trả lời được trả lời trực tiếp từ khoản 3 Điều 3 của nguồn trích dẫn.",
+          "Fact được trích dẫn chính xác nguyên văn, không suy diễn ngoài nguồn.",
+          "Đúng phong cách natural_language."
+        ]
+      },
+      {
+        "id": "sp_035",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Câu hỏi hỏi đúng hai ý và câu trả lời cung cấp đầy đủ cả hai ý từ khoản 3 Điều 11.",
+          "Các fact đều được hỗ trợ bởi các trích dẫn nguyên văn chính xác từ nguồn.",
+          "Không suy diễn hay viện dẫn quy định ngoài.",
+          "Đúng phong cách direct."
+        ]
+      },
+      {
+        "id": "sp_036",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Nội dung hoàn toàn có thể trả lời từ khoản 6 Điều 7 của nguồn trích dẫn.",
+          "Câu trả lời phản ánh đúng và đầy đủ quy định về đối tượng sử dụng người phiên dịch và trách nhiệm của người phiên dịch.",
+          "Fact được trích dẫn nguyên văn khớp hoàn toàn với nguồn trích đoạn.",
+          "Đúng phong cách natural_language."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7462,
+    "completion_tokens": 601,
+    "total_tokens": 8063,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2459
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 25.95
+}

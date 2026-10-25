@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "sp_009",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Câu hỏi có thể trả lời trực tiếp từ khoản 2 Điều 70.",
+          "Câu trả lời nêu đầy đủ, chính xác các chủ thể chịu trách nhiệm thi hành Nghị định theo nguồn trích dẫn.",
+          "Trích dẫn và fact hoàn toàn khớp với văn bản nguồn, không suy diễn ngoài nguồn."
+        ]
+      },
+      {
+        "id": "sp_010",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Câu hỏi được trả lời đầy đủ từ điểm a khoản 3 Điều 41 đối với trường hợp nộp trực tiếp.",
+          "Nội dung câu trả lời phản ánh chính xác cả 2 trường hợp: đúng quy định và không đủ thành phần hồ sơ.",
+          "Trích dẫn khớp chính xác nguyên văn nguồn, phù hợp phong cách diễn đạt tự nhiên."
+        ]
+      },
+      {
+        "id": "sp_011",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Câu hỏi tra cứu trực tiếp được giải đáp chính xác từ điểm a khoản 7 Điều 13.",
+          "Trả lời đầy đủ về mốc thời gian (từ ngày 15 đến 20 tháng cuối mỗi quý hoặc cấp bổ sung) và nơi gửi (Cổng dịch vụ công và hệ thống thông tin một cửa điện tử của Bộ GTVT).",
+          "Quote và fact khớp từng từ với văn bản gốc."
+        ]
+      },
+      {
+        "id": "sp_012",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Thông tin được trả lời đầy đủ từ nội dung khoản 2 Điều 22.",
+          "Câu trả lời tổng hợp đủ 3 nội dung công việc quy định trong điều khoản.",
+          "Các fact đều được đối chiếu chính xác với quote trong nguồn, đúng phong cách câu hỏi diễn đạt tự nhiên."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9412,
+    "completion_tokens": 620,
+    "total_tokens": 10032,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4522
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 38.83
+}

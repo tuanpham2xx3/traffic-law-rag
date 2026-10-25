@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "sp_021",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Câu hỏi được trả lời trực tiếp từ khoản 3 Điều 3 của văn bản nguồn.",
+          "Câu trả lời đầy đủ, chính xác theo định nghĩa tại nguồn.",
+          "Trích dẫn nguyên văn và fact phản ánh đúng nội dung nguồn.",
+          "Không suy diễn ngoài nguồn và đúng phong cách direct."
+        ]
+      },
+      {
+        "id": "sp_022",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Câu hỏi được trả lời đầy đủ từ khoản 2 Điều 3 của văn bản nguồn.",
+          "Nội dung câu trả lời nêu rõ ràng các công việc được quy định tại nguồn.",
+          "Trích dẫn chính xác từng từ trong nguồn, fact được hỗ trợ đầy đủ.",
+          "Không suy diễn luật hiện hành, đúng định dạng natural_language."
+        ]
+      },
+      {
+        "id": "sp_023",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Câu hỏi hoàn toàn trả lời được từ điểm a khoản 4 sửa đổi Điều 4 trong nguồn.",
+          "Câu trả lời nêu đầy đủ các loại xe và phạm vi ngoại lệ (trừ các loại xe quy định tại khoản 1, khoản 2 Điều này).",
+          "Fact và quote khớp chính xác với văn bản nguồn.",
+          "Đúng phong cách direct và phạm vi thông tin trong nguồn."
+        ]
+      },
+      {
+        "id": "sp_024",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "reasons": [
+          "Nội dung câu hỏi được giải đáp cụ thể từ điểm c khoản 5 sửa đổi Điều 4 trong nguồn.",
+          "Câu trả lời xác định đúng chủ thể được giao thực hiện đăng ký xe (Công an cấp xã khác thuộc địa bàn huyện).",
+          "Quote và fact khớp hoàn toàn với nguồn, không suy diễn ngoài văn bản.",
+          "Đúng phong cách natural_language."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9762,
+    "completion_tokens": 633,
+    "total_tokens": 10395,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4615
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 38.36
+}
