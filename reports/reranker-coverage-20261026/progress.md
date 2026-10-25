@@ -1,5 +1,15 @@
 # Coverage expansion — ledger
 
+2026-10-26 pilot checkpoint: author/judge kết thúc39/40 positive(97.5%) nhưng Codex fullreview40 phát hiện3 falseaccept scope,3 cần kiểm thêm,33 source-relative pass và1 duplicatequarantine. Vì vậy97.5% chỉ là yield judge ban đầu, không phải chất lượng/nghiệm thu. Wave bị khóa. Artifact `pilot-codex-review.json` có hashes và counterevidence; không sửa câu hỏi/fact cũ âm thầm. Thêm `coverage_scope_review` cho toàn bộ positives: fullpassage+sibling chỉ phát hiện thiếu phạm vi/ngoại lệ, evidence vẫn bắt buộc384visible. Finalaudit bắt buộc scope verdict/provenance. Đang chạy negative stage rồi scope review theo hàng đợi,max2API. Sau scope/dedup/negative và manualreview mới xétpilot>=80%; không đạt thì duy nhất1 repairpilot trongbudget rồiSTOP theoplan.
+
+Pilot negative PASS39/39>=2,121verifiednone trên133pairs;8full+4partialgiữunlabeled. ScopeAI37/39nhận nhưngCodexveto giữ6cầnsửa/loại; giao2review còn33/40=82.5%, chỉPASS_SCOPE_SUBGATE_ONLY,wavevẫnkhóađợidedup/hard/final. Riskrouter39→18manualflags,bắtđượccảlỗiAIbỏsót;finalauditđòihếtriskflagtrongsamplemanualids. Fullsuite19module134/134PASStrướcriskrouter;5testflagsvà13auditPASSsauđó. APIsemantic107deduppairs+lazyhardđangchạy,budgetgiữnguyên400/6M.
+
+HTML actualdata Playwright:1050cards=417queries(378base+39new)+633atoms; search ID35afe→1card;sourcehrefhttps://pdf.tuanpq.com/.../LAW-DUONGBO-2024.pdf#page=45,target_blank,noopener;desktop+390x844 mobile0horizontaloverflow. Local previewhttp://127.0.0.1:5526/review.html. Đây làinterimreview/auditSTOP_FINAL_REVIEWđúngvìsemanticartifactchưaxong,khôngphảieditionđãfreeze. Raw/hash/inputbaseline0lỗiquaaudit.
+
+NguồnA+B đã PASS428sources,633atoms(254new/305covered); capacity166slots(chưađủ172), chưa tựnângcap. PlanningA104slots đã archive `planning-v1-tier-a`, union+P1 giữ hashes; chưa có querycũ bị thay. Threelegacyhardrecheck9pairs:4full,2partial,3none nhưng0hardverified, khôngpromotevàkhôngđổi378baseline. Cácfull/partialkhônggán0. HelperindexbugđãRED→GREENregressiontesttrướckhichạyAPIthật.
+
+Checkpoint mới nhất: A328+B100=428 nguồn đã raw audit PASS, union633 atoms với254 qualified new/305 covered. Sau dedup/cap còn166 slots, chưa đủ172 mới cho550; không bù paraphrase. Pilot40 đã author đủ40,18 accepted_positive/22 pending tại lúc kiểm tra; chưa có negative/final approval nên chưa cộng vào frozen378. Phiên process cũ không còn, đã resume `coverage_expansion pilot` từ state/cache. Usage178 requests,3.019.300 reported tokens,0 failed responses tại checkpoint; chưa đạt pilot gate. Tiếp tục hoàn tất pilot, negative/dedup/manual sample rồi mới quyết định wave/capacity tiếp.
+
 Plan: reports/reranker-ready-20261025/COVERAGE_EXPANSION_PLAN.md
 
 2026-10-26: người dùng duyệt mốc550 trước,800 để sau khi có đánh giá. Bắt đầu P0, chưa gọi author/sinh câu. Base378 và split124/21/21 bất biến. Full corpus5612:1319 chunk thuộc train families,458 thuộc validation/test,3835 ngoài nhóm train hoặc Gold/unassigned. Inventory cấu trúc không phải qualification ngữ nghĩa.

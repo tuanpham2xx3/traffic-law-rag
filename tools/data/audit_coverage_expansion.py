@@ -5,7 +5,6 @@ response. Silver labels and source-relative coverage do not authorize training.
 """
 import csv
 import hashlib
-import html
 import json
 import math
 from collections import Counter,defaultdict
@@ -19,6 +18,7 @@ from tools.data.pilot_synthetic_questions import MODEL
 from tools.data.improve_synthetic_pilot import family,normalize
 from tools.data.repair_reranker_dataset import TOKENIZER,audit_pair
 from tools.data.verify_reranker_negatives import PROMPT,visible_passage
+from tools.data.coverage_review_html import render_review
 
 ROOT=campaign.ROOT
 BASE=campaign.BASE
@@ -149,7 +149,8 @@ def check_required_semantic_artifact(root,manual,positives,negatives):
         fixed=scope['fixed']
         expected={'base_sha256':sha(BASE/'frozen-draft.jsonl'),'corpus_sha256':sha(stage.CORPUS),
                   'tokenizer_sha256':sha(TOKENIZER),'model_requested':MODEL,
-                  'prompt_hashes':{k:textsha(v) for k,v in stage.PREFIXES.items()},'cross_neighbors_per_pool':2}
+                  'prompt_hashes':{k:textsha(v) for k,v in stage.PREFIXES.items()},'cross_neighbors_per_pool':2,'batch_sizes':stage.BATCH_SIZES,
+                  'hard_review_policy':'lazy_first_verified_negative_then_full_pool_v1'}
         if any(fixed.get(k)!=v for k,v in expected.items()):errors.append('semantic_fixed_input_changed')
         for item in fixed.get('gold_inputs',[]):
             if not Path(item['path']).exists() or sha(Path(item['path']))!=item['sha256']:errors.append('semantic_gold_input_changed')
@@ -300,12 +301,24 @@ def run():
         if not isinstance(references,dict):review_errors.append('invalid_final_review_references')
         else:review_errors.extend(verify_file_manifest(ROOT,references))
     tok=Tokenizer.from_file(str(TOKENIZER));quarantine=[];good=[];goodneg=[]
+    from tools.data.coverage_scope_review import verify_scope
+    scope_errors,scope_decisions=verify_scope(ROOT)
+    review_errors.extend(scope_errors)
+    if not scope_errors:
+        from tools.data.coverage_scope_flags import build_report
+        risk_report=build_report(read(ROOT/'scope-packets.json',{}),scope_decisions)
+        sampled=set((review or {}).get('sample_review_ids',[]))
+        if not set(risk_report['mandatory_manual_review_ids'])<=sampled:
+            review_errors.append('scope_flag_manual_review_incomplete')
     counts=Counter(p['id'] for p in positives);nc=Counter(n['id'] for n in negatives)
     query_seen={normalize(p['query']):p['id'] for p in base}
     atoms_byid={a['atom_id']:a for a in atoms}
     reviewed_rows={r['id']:r for r in (review or {}).get('judgments',[]) if isinstance(r,dict) and r.get('id')}
     for p in positives:
         errors=list(baseline_errors)
+        sd=scope_decisions.get(p['id'],{})
+        if sd.get('positive_sha256')!=campaign.digest(p) or sd.get('admitted') is not True:
+            errors.append('scope_review_not_admitted')
         if counts[p['id']]!=1:errors.append('duplicate_positive_id')
         if p['id'] in {b['id'] for b in base}:errors.append('positive_id_overwrites_baseline')
         norm=normalize(p.get('query',''))
@@ -390,17 +403,8 @@ def run():
                             'Subtopic, action, threshold, unit, polarity and outcome were not separately extracted; no coverage metric is claimed for those unavailable structured axes.',
                             'Baseline hard-negative exceptions0022/0265/0466 remain unchanged unless separately rejudged.']}
     campaign.write(ROOT/'audit-summary.json',summary)
-    body=['<!doctype html><meta charset="utf-8"><title>Coverage review</title><style>body{font:16px system-ui;max-width:1100px;margin:30px auto}article{border:1px solid #aaa;padding:18px;margin:15px 0}blockquote{white-space:pre-wrap}summary{cursor:pointer}</style>',
-          '<h1>Coverage expansion — source-relative review</h1><pre>'+html.escape(json.dumps(summary,ensure_ascii=False,indent=2))+'</pre>']
-    quarantined={q['id'] for q in quarantine if q['kind']=='positive'}
-    for p in positives:
-        loc=p.get('source_locator') or {};url=loc.get('pdf_url') or '';page=loc.get('page_start')
-        if url and page:url=url.split('#')[0]+'#page='+str(page)
-        body.append('<article><h2>'+html.escape(p['id'])+' — '+('QUARANTINE' if p['id'] in quarantined or review_errors or p0_errors or baseline_errors else 'AUDIT ACCEPTED')+'</h2><p>'+html.escape(p['query'])+'</p><p>'+html.escape(p.get('answer',''))+'</p>')
-        if url:body.append('<a target="_blank" rel="noopener" href="'+html.escape(url,quote=True)+'">PDF nguồn — trang '+html.escape(str(page))+'</a>')
-        for f in p['required_facts']:body.append('<p>'+html.escape(f['fact'])+'</p><blockquote>'+html.escape(f['quote'])+'</blockquote>')
-        body.append('<details><summary>Raw metadata / passage</summary><pre>'+html.escape(json.dumps(p,ensure_ascii=False,indent=2))+'</pre></details></article>')
-    (ROOT/'review.html').write_text(''.join(body),encoding='utf-8')
+    (ROOT/'review.html').write_text(render_review(summary,base+positives,atoms,inventory,
+        {p['id'] for p in final},newcovered,quarantine),encoding='utf-8')
     report='# Coverage expansion audit\n\n'+ '\n'.join('- '+k+': '+json.dumps(v,ensure_ascii=False) for k,v in summary.items())+'\n\nNext locked action: resolve reported integrity/final-review gates before training; independent validation/test and baseline remain mandatory.\n'
     (ROOT/'REPORT.md').write_text(report,encoding='utf-8')
     # Includes raw API, receipts and actual manual final-review bytes. Manifest

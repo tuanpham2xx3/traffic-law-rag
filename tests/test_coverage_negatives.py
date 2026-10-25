@@ -46,6 +46,12 @@ class CoverageNegativeTests(unittest.TestCase):
         self.assertLessEqual(len(selected),4)
         self.assertFalse({'11','10'} & {pool[i]['source_id'] for i,k in selected})
 
+    def test_replacement_keeps_one_easy_when_closest_passages_may_support_answer(self):
+        pool=candidate_pool([source(str(i),'different text'+str(i)) for i in range(8)])
+        chosen=select_candidates({'positive_chunk_id':'outside','passage':'outside'},pool,list(range(8)),replacement=True)
+        self.assertEqual(sum(kind=='easy_replacement_diagnostic' for i,kind in chosen),1)
+        self.assertEqual(len(chosen),4)
+
     def test_mock_judge_exports_only_distinct_verified_none(self):
         jobs=[]
         for index in range(4):

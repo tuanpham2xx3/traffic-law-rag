@@ -43,13 +43,12 @@ def select_candidates(positive,pool,scores,attempted=frozenset(),replacement=Fal
     ordered=[i for i in ordered if pool[i]['source_id'] not in excluded|set(attempted)
              and positive['positive_chunk_id'] not in pool[i].get('equivalent_source_ids',[])
              and text_hash(pool[i]['runtime_passage'])!=text_hash(positive['passage'])]
-    if replacement:return [(i,'hard_replacement_diagnostic') for i in ordered[:4]]
-    result=[(i,'hard_diagnostic') for i in ordered[:2]]
+    result=[(i,'hard_replacement_diagnostic' if replacement else 'hard_diagnostic') for i in ordered[:3 if replacement else 2]]
     # Prefer another legal source group for easy mining, still judge every pair.
     easy=next((i for i in reversed(ordered) if i not in {j for j,k in result}
                and pool[i]['source_group']!=positive.get('source_group')),None)
     if easy is None:easy=next((i for i in reversed(ordered) if i not in {j for j,k in result}),None)
-    if easy is not None:result.append((easy,'easy_diagnostic'))
+    if easy is not None:result.append((easy,'easy_replacement_diagnostic' if replacement else 'easy_diagnostic'))
     return result
 
 
@@ -184,7 +183,7 @@ def run():
     fixed={'inventory_sha256':hashlib.sha256(inventory_path.read_bytes()).hexdigest(),
            'corpus_sha256':hashlib.sha256(CORPUS.read_bytes()).hexdigest(),
            'tokenizer_sha256':hashlib.sha256(TOKENIZER.read_bytes()).hexdigest(),
-           'model_requested':MODEL,'prompt_sha256':text_hash(PROMPT),'policy':'diagnostic-2hard-1easy-then-max4-replacements-v1'}
+           'model_requested':MODEL,'prompt_sha256':text_hash(PROMPT),'policy':'diagnostic-2hard-1easy-then-3hard-1easy-replacements-v2'}
     hashes={p['id']:campaign.digest(p) for p in positives};manifest=ROOT/'negative-new-input.json'
     previous=json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else None
     validate_resume(previous,fixed,hashes);campaign.write(manifest,{'fixed':fixed,'positive_hashes':hashes})
@@ -209,7 +208,7 @@ def run():
             if counts[p['id']]>=2:continue
             attempted={e['job']['candidate_chunk_id'] for e in state['rows'].values() if e['job']['query_id']==p['id']}
             # Once reserved, replacement jobs never change on resume.
-            existing=[e['job'] for e in state['rows'].values() if e['job']['query_id']==p['id'] and e['job']['mining_kind']=='hard_replacement_diagnostic']
+            existing=[e['job'] for e in state['rows'].values() if e['job']['query_id']==p['id'] and e['job']['mining_kind'].endswith('_replacement_diagnostic')]
             extra.extend(existing or [build_job(p,pool[i],scores[p['id']][i],kind,tok) for i,kind in select_candidates(p,pool,scores[p['id']],attempted,True)])
         _execute(extra,state);summary,_=export(state,positives)
         campaign.write(path,state);print(json.dumps(summary,ensure_ascii=False),flush=True);return summary
