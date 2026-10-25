@@ -18,6 +18,8 @@ Mỗi mẫu phải lưu câu hỏi tự nhiên, intent/topic/style, từng requi
 - Đoạn hỗ trợ một phần phải giữ nhãn partial riêng; uncertain/quá ít context thì unlabeled. Chỉ nhận negative khi hỗ trợ 0 required facts, không mơ hồ, không cần thêm context, và có lý do đối chiếu cụ thể. Không tự coi chunk chưa có nhãn là negative.
 - Kiểm sự liên quan cả phần mở đầu/heading được kế thừa: candidate khác điểm/khoản vẫn có thể chứa đáp án trong phần mở đầu.
 - Mỗi fact phải có quote nguyên văn chứng minh. Fact chung chung như “quy định mức thu” không đủ: phải ghi mức thu, điều kiện và đối tượng thực tế cần trả lời.
+- Quote đúng và nhìn thấy không đủ chứng minh fact đúng: phải kiểm nội dung fact thực sự trả lời câu hỏi. Nếu câu hỏi nêu cơ quan/chủ thể cụ thể, passage runtime phải đủ căn cứ xác định chủ thể đó; không lấy kiến thức ngoài hoặc metadata chưa đưa vào runtime để lấp chỗ thiếu.
+- Sau khi sửa/tách fact, vô hiệu verdict cũ theo fact revision và rejudge các nhãn liên quan. Negative xuất ra phải chứa fact strings, query và fact hash của cùng revision với verdict mới. Đếm độ đa dạng negative theo nội dung, không chỉ chunk ID.
 - Kiểm đúng query/passage mà runtime nhận, tokenizer và token limit theo manifest; hiện là pair 384 tokens với tokenizer v2. Evidence nằm ngoài vùng model thấy không đạt positive gate. Không giả query đã chuẩn hóa nếu chưa capture/kiểm chứng luồng live.
 - Tối thiểu 2 negative đã kiểm chứng/câu là gate local draft hiện tại; 4–6 là mục tiêu thử nghiệm, không phải kết quả đã đạt. Ghi rõ hard/easy và cách mining; không gọi TF-IDF diagnostic là production retrieval.
 - Không sửa số tiền, đối tượng hoặc điều khoản trong luật để bịa negative. Không nhận câu trùng ý chỉ để đủ số lượng; kiểm trùng và ghi hạn chế của phương pháp dedup.
