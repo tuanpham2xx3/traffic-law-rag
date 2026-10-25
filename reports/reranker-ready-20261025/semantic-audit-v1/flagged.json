@@ -1,0 +1,1545 @@
+[
+  {
+    "id": "s500_0017",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0017::neg::6f0f5b496868",
+        "s500_0017::neg::c7ad498946de",
+        "s500_0017::neg::5d0eaafc3ed1"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0017",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": true,
+      "no_external_context": false,
+      "reason": "Văn bản nguồn bị khuyết chủ thể thực hiện trách nhiệm (chỉ ghi '2. Xây dựng, thống nhất quản lý... chia sẻ cơ sở dữ liệu...'). Cần có ngữ cảnh bên ngoài mới biết được quy định này là trách nhiệm của Cục Đăng kiểm Việt Nam.",
+      "negatives": [
+        {
+          "id": "s500_0017::neg::6f0f5b496868",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định việc người có thẩm quyền xử phạt thông báo cho cơ quan đăng kiểm khi quá thời hạn giải quyết vi phạm, không nói về trách nhiệm chia sẻ cơ sở dữ liệu phương tiện của Cục Đăng kiểm Việt Nam."
+        },
+        {
+          "id": "s500_0017::neg::c7ad498946de",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định trách nhiệm cấp phôi giấy chứng nhận kiểm định, tem kiểm định của Cục Đăng kiểm Việt Nam, không liên quan đến việc chia sẻ cơ sở dữ liệu đăng kiểm."
+        },
+        {
+          "id": "s500_0017::neg::5d0eaafc3ed1",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về phần đất bảo vệ, bảo trì hầm, bến phà, cầu phao, hoàn toàn không liên quan đến cơ sở dữ liệu đăng kiểm."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0031",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0031::neg::53eb8dea61bc",
+        "s500_0031::neg::3aef204c08e7",
+        "s500_0031::neg::49f3563d0f94"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0031",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": false,
+      "no_external_context": false,
+      "reason": "Văn bản trích dẫn (positive_visible) chỉ bắt đầu từ khoản 2 ('2. Xây dựng, thống nhất quản lý...') và hoàn toàn không nêu chủ thể thực hiện là ai; việc gán trách nhiệm này cho 'Cục Đăng kiểm Việt Nam' đòi hỏi phải sử dụng kiến thức/ngữ cảnh nằm ngoài đoạn trích.",
+      "negatives": [
+        {
+          "id": "s500_0031::neg::53eb8dea61bc",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích nêu mức giá dịch vụ kiểm định lại xe cơ giới, xe máy chuyên dùng khi kiểm định vào ngày khác, không đề cập đến việc chia sẻ cơ sở dữ liệu."
+        },
+        {
+          "id": "s500_0031::neg::3aef204c08e7",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích nêu mức giá dịch vụ kiểm định lại ngay trong ngày, không liên quan đến việc chia sẻ cơ sở dữ liệu đăng kiểm."
+        },
+        {
+          "id": "s500_0031::neg::49f3563d0f94",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích định nghĩa về hoạt động điều khiển giao thông đường bộ, không liên quan đến cơ sở dữ liệu kiểm định xe."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0089",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0089::neg::e38041aba7d5",
+        "s500_0089::neg::d6b1b409c04d",
+        "s500_0089::neg::6c82551d1b2e"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0089",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": false,
+      "no_external_context": true,
+      "reason": "Phần facts chỉ nêu tiêu đề/mô tả chủ đề ('Cơ sở thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ') mà không cung cấp nội dung cụ thể để trả lời câu hỏi (tuân thủ pháp luật Việt Nam, điều ước quốc tế có liên quan, tôn trọng nguyên tắc cơ bản của pháp luật quốc tế, bảo đảm độc lập chủ quyền...). Do đó, fact bị coi là unsupported và câu trả lời chưa hoàn thành.",
+      "negatives": [
+        {
+          "id": "s500_0089::neg::e38041aba7d5",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Văn bản quy định trách nhiệm của Bộ Công an trong việc chủ trì, phối hợp thực hiện hợp tác quốc tế, không nêu các cơ sở/nguyên tắc thực hiện hợp tác quốc tế."
+        },
+        {
+          "id": "s500_0089::neg::d6b1b409c04d",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Văn bản quy định về các hệ thống đèn tín hiệu, camera giám sát và cơ sở dữ liệu đường bộ, không liên quan đến hợp tác quốc tế."
+        },
+        {
+          "id": "s500_0089::neg::6c82551d1b2e",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Văn bản quy định về xử phạt vi phạm hành chính đối với thiết bị ghi nhận hình ảnh người lái xe, hoàn toàn không liên quan."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0090",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0090::neg::53703e93d5f8",
+        "s500_0090::neg::e02acc2f517f",
+        "s500_0090::neg::7aa985e4702d"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0090",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": false,
+      "no_external_context": true,
+      "reason": "Fact chỉ là một tiêu đề/mô tả chủ đề ('Các quy định pháp luật điều chỉnh nguồn tài chính cho kết cấu hạ tầng đường bộ') chứ không liệt kê câu trả lời cụ thể gồm các luật/quy định nào (pháp luật về ngân sách nhà nước, đầu tư, đầu tư công, PPP, quản lý sử dụng tài sản công...). Do đó fact không được hỗ trợ (unsupported) và không hoàn thành việc trả lời câu hỏi.",
+      "negatives": [
+        {
+          "id": "s500_0090::neg::53703e93d5f8",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Văn bản quy định về lập, thẩm định, phê duyệt và điều chỉnh quy hoạch kết cấu hạ tầng đường bộ theo luật quy hoạch, không nêu nguồn tài chính đầu tư bảo trì kết cấu hạ tầng đường bộ."
+        },
+        {
+          "id": "s500_0090::neg::e02acc2f517f",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Văn bản nói về mục đích thiết lập hệ thống quản lý giao thông thông minh (ITS), không đề cập đến nguồn tài chính hay các quy định pháp luật điều chỉnh nguồn tài chính."
+        },
+        {
+          "id": "s500_0090::neg::7aa985e4702d",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Văn bản quy định việc không trừ điểm giấy phép lái xe khi đang bị tước quyền sử dụng, hoàn toàn không liên quan đến tài chính cho hạ tầng đường bộ."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0111",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0111::neg::eb6a6312d131",
+        "s500_0111::neg::a99b13d948a8",
+        "s500_0111::neg::f8a2b448e8fa"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0111",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Đoạn văn nguồn có câu trả lời đầy đủ (tuần tra, kiểm tra và theo dõi tổ chức giao thông, tai nạn giao thông, tình trạng công trình đường cao tốc...), nhưng fact được cung cấp chỉ là một mô tả chủ đề ('Mục đích của công tác tuần đường của đơn vị khai thác, bảo trì') thay vì một câu trả lời cụ thể, do đó fact không được hỗ trợ và không trả lời hoàn chỉnh câu hỏi.",
+      "negatives": [
+        {
+          "id": "s500_0111::neg::eb6a6312d131",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định chung về công tác bảo trì công trình đường cao tốc, không đề cập đến công tác tuần đường hay mục đích của việc tuần đường."
+        },
+        {
+          "id": "s500_0111::neg::a99b13d948a8",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về việc tổ chức được giao bảo trì cung cấp thông tin cho trung tâm quản lý điều hành và Cảnh sát giao thông, không nêu mục đích của công tác tuần đường."
+        },
+        {
+          "id": "s500_0111::neg::f8a2b448e8fa",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về lưu hành xe ô tô có tay lái bên phải của người nước ngoài, hoàn toàn không liên quan đến tuần đường cao tốc."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0116",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0116::neg::218be6ad0015",
+        "s500_0116::neg::92310c3fa19f",
+        "s500_0116::neg::5d0eaafc3ed1"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0116",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": true,
+      "no_external_context": false,
+      "reason": "Văn bản nguồn visible không chứa chủ thể 'Sở Giao thông vận tải' (chỉ bắt đầu bằng '3. Thực hiện kiểm tra, đánh giá các điều kiện hoạt động đối với cơ sở đăng kiểm: a) Đối với cơ sở đăng kiểm xe cơ giới...'). Do thiếu bối cảnh về chủ thể có thẩm quyền/trách nhiệm, dữ liệu cần ngữ cảnh bên ngoài và không thể chứng minh chủ thể thực hiện là Sở Giao thông vận tải.",
+      "negatives": [
+        {
+          "id": "s500_0116::neg::218be6ad0015",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn quy định về cơ sở kiểm định khí thải xe mô tô, xe gắn máy, không hỗ trợ căn cứ kiểm tra đối với cơ sở đăng kiểm xe cơ giới."
+        },
+        {
+          "id": "s500_0116::neg::92310c3fa19f",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn quy định về trách nhiệm công bố danh sách cơ sở đăng kiểm, đăng kiểm viên trên Trang thông tin điện tử của Sở GTVT, không nêu căn cứ kiểm tra, đánh giá điều kiện hoạt động."
+        },
+        {
+          "id": "s500_0116::neg::5d0eaafc3ed1",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn quy định về phần đất bảo vệ, bảo trì hầm, bến phà, cầu phao đường bộ, hoàn toàn không liên quan đến câu hỏi."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0131",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0131::neg::a432cc5e26a6",
+        "s500_0131::neg::172d2380aa2f",
+        "s500_0131::neg::1948219104c2"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0131",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Nội dung fact chỉ là một tiêu đề/mô tả chủ đề ('Khái niệm và phương thức thực hiện hoạt động điều khiển giao thông đường bộ') chứ không cung cấp nội dung định nghĩa cụ thể để trả lời câu hỏi, do đó không được coi là câu trả lời hợp lệ.",
+      "negatives": [
+        {
+          "id": "s500_0131::neg::a432cc5e26a6",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn bản định nghĩa về hoạt động 'Chỉ huy giao thông đường bộ', không phải 'Điều khiển giao thông đường bộ'."
+        },
+        {
+          "id": "s500_0131::neg::172d2380aa2f",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn bản quy định trách nhiệm của cơ quan Cảnh sát giao thông khi phát hiện nguy cơ hư hỏng kết cấu hạ tầng, không đưa ra khái niệm điều khiển giao thông đường bộ là gì."
+        },
+        {
+          "id": "s500_0131::neg::1948219104c2",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn bản quy định về thời hạn hiệu lực của giấy chứng nhận đăng ký xe tạm thời, không liên quan đến câu hỏi."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0132",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0132::neg::2159cd80050c",
+        "s500_0132::neg::7aa985e4702d"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0132",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Fact chỉ nêu tiêu đề chủ đề ('Cơ sở xác định doanh thu của dự án qua từng năm') mà không nêu nội dung câu trả lời cụ thể (dựa trên dự báo nhu cầu; giá, phí sản phẩm, dịch vụ và các khoản thu khác...), vi phạm yêu cầu phải là câu trả lời cụ thể thay vì mô tả chủ đề.",
+      "negatives": [
+        {
+          "id": "s500_0132::neg::2159cd80050c",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn bản quy định về việc lựa chọn nhà đầu tư và lập phụ lục hợp đồng mở rộng, nâng cấp đường cao tốc theo Phụ lục VI, không đề cập nội dung xác định doanh thu tại Mục V.1 Phần D Mẫu số 01 Phụ lục III."
+        },
+        {
+          "id": "s500_0132::neg::7aa985e4702d",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn bản quy định về trừ điểm giấy phép lái xe, hoàn toàn không liên quan đến xác định doanh thu dự án PPP."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0135",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0135::neg::218be6ad0015",
+        "s500_0135::neg::40e2e63816f2",
+        "s500_0135::neg::f063c615c600"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0135",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        false,
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Cả hai fact chỉ là các tiêu đề mô tả chủ đề (topic description) chứ không đưa ra câu trả lời cụ thể (không nêu mức phạt tiền từ 16.000.000 đồng đến 20.000.000 đồng). Theo quy tắc, fact dạng mô tả chủ đề không được coi là supported và không trả lời được câu hỏi.",
+      "negatives": [
+        {
+          "id": "s500_0135::neg::218be6ad0015",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về việc kiểm tra, đánh giá điều kiện hoạt động của cơ sở đăng kiểm/kiểm định khí thải, không quy định mức phạt đối với cơ sở bảo dưỡng xe cơ giới."
+        },
+        {
+          "id": "s500_0135::neg::40e2e63816f2",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về cấp giấy chứng nhận kiểm định không cấp tem kiểm định đối với xe quá khổ, quá tải hoặc xe có hạn chế lưu hành, không đề cập mức phạt vi phạm đo lường khi xuất xưởng."
+        },
+        {
+          "id": "s500_0135::neg::f063c615c600",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định trách nhiệm lắp đặt báo hiệu đường bộ của chủ đầu tư dự án công trình đường bộ, không liên quan đến câu hỏi."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0136",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0136::neg::7aa985e4702d"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0136",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": false,
+      "no_external_context": false,
+      "reason": "Đoạn trích positive_visible chỉ nêu quy định chung tại khoản 3 mà không hề chứa ngữ cảnh/chủ thể 'mở rộng, nâng cấp đường cao tốc' như câu hỏi và fact đặt ra. Thiếu ngữ cảnh cần thiết nên không thể khẳng định nội dung trả lời đúng phạm vi nếu không có thông tin bên ngoài.",
+      "negatives": [
+        {
+          "id": "s500_0136::neg::2cf558da1ae3",
+          "support": "partial",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích cung cấp điều kiện mở đầu về phương án lập dự án đầu tư theo PPP để đấu thầu lựa chọn nhà đầu tư mở rộng, nâng cấp nhưng chỉ quy định về lập báo cáo tiền khả thi, khả thi chứ không quy định về việc lựa chọn nhà đầu tư và ký kết hợp đồng dự án PPP."
+        },
+        {
+          "id": "s500_0136::neg::7aa985e4702d",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về trừ điểm giấy phép lái xe, không liên quan đến đầu tư dự án PPP."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0137",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0137::neg::623f3c446427",
+        "s500_0137::neg::894c0b25801c",
+        "s500_0137::neg::512ef2e0350c"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0137",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Fact chỉ là một cụm từ mô tả chủ đề ('Thời hạn tiếp tục sử dụng các phôi...'), hoàn toàn không nêu câu trả lời cụ thể là thời điểm 'hết ngày 30 tháng 6 năm 2025'. Theo quy tắc, fact dạng mô tả chủ đề là unsupported.",
+      "negatives": [
+        {
+          "id": "s500_0137::neg::623f3c446427",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về thủ tục kiểm tra, lập biên bản hủy bỏ phôi giấy chứng nhận, tem kiểm định bị hỏng, không nêu thời hạn tiếp tục sử dụng phôi/tem mẫu cũ."
+        },
+        {
+          "id": "s500_0137::neg::894c0b25801c",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích mô tả loại phôi giấy chứng nhận, tem kiểm định màu xanh lá cây cho xe sử dụng năng lượng sạch, không đề cập thời hạn sử dụng các phôi/tem mẫu cũ đã sản xuất."
+        },
+        {
+          "id": "s500_0137::neg::512ef2e0350c",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích liệt kê các loại hình dịch vụ hỗ trợ vận tải đường bộ, không liên quan đến phôi giấy chứng nhận và tem kiểm định."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0138",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0138::neg::3a96a7a6c649",
+        "s500_0138::neg::9b5337c9262e",
+        "s500_0138::neg::af3e6e92fcd3"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0138",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Fact cung cấp chỉ là một cụm từ mô tả chủ đề ('Cơ quan tiếp nhận thông báo...'), không chứa nội dung khẳng định cụ thể là phải báo cho 'cơ quan Công an nơi gần nhất hoặc cơ quan quản lý đường bộ'. Do đó fact là unsupported và không trả lời được câu hỏi.",
+      "negatives": [
+        {
+          "id": "s500_0138::neg::3a96a7a6c649",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về thi công sửa chữa mặt cầu đường bộ đi chung với đường sắt, không liên quan đến cơ quan tiếp nhận tin báo tình huống đột xuất gây mất trật tự an toàn giao thông."
+        },
+        {
+          "id": "s500_0138::neg::9b5337c9262e",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định nội dung tổ chức giao thông đường bộ (số làn đường, tốc độ xe,...), không liên quan đến việc báo tin khi gặp tình huống đột xuất."
+        },
+        {
+          "id": "s500_0138::neg::af3e6e92fcd3",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích là biểu giá kiểm định xe cơ giới, xe máy chuyên dùng, không liên quan đến việc xử lý tình huống mất trật tự an toàn giao thông."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0156",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0156::neg::ab8bc7744d38",
+        "s500_0156::neg::258e73920915",
+        "s500_0156::neg::e38041aba7d5"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0156",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Mặc dù đoạn văn bản nguồn có nêu rõ danh sách các trang thiết bị, dụng cụ, dữ kiện fact lại chỉ là một tiêu đề/cụm mô tả chủ đề ('Các trang thiết bị và dụng cụ buộc phải lắp đặt trên xe theo đúng quy định') mà không liệt kê bất kỳ nội dung cụ thể nào để trả lời câu hỏi, do đó không được coi là câu trả lời hợp lệ.",
+      "negatives": [
+        {
+          "id": "s500_0156::neg::ab8bc7744d38",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về công tác phòng, chống, khắc phục hậu quả thiên tai trên đường bộ, không liên quan đến biện pháp khắc phục hậu quả buộc lắp đặt thiết bị trên phương tiện giao thông."
+        },
+        {
+          "id": "s500_0156::neg::258e73920915",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định trách nhiệm của cơ quan nhà nước đối với phòng, chống thiên tai, không liên quan đến trang thiết bị trên xe."
+        },
+        {
+          "id": "s500_0156::neg::e38041aba7d5",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định nhiệm vụ của Bộ Công an về hợp tác quốc tế trong lĩnh vực giao thông, không liên quan đến trang thiết bị bắt buộc trên xe."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0157",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0157::neg::3aef204c08e7",
+        "s500_0157::neg::53703e93d5f8",
+        "s500_0157::neg::a05f46b70672"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0157",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Đoạn nguồn có liệt kê các thủ tục đăng ký xe, nhưng dữ kiện fact chỉ là một cụm mô tả chủ đề ('Các thủ tục đăng ký xe cơ giới, xe máy chuyên dùng') mà hoàn toàn bỏ qua việc liệt kê các nội dung cụ thể được hỏi.",
+      "negatives": [
+        {
+          "id": "s500_0157::neg::3aef204c08e7",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định giá kiểm định lại đối với phương tiện không đạt tiêu chuẩn kiểm định, không liên quan đến thủ tục đăng ký xe."
+        },
+        {
+          "id": "s500_0157::neg::53703e93d5f8",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về trình tự, thủ tục lập quy hoạch kết cấu hạ tầng đường bộ, không liên quan đến đăng ký xe cơ giới, xe máy chuyên dùng."
+        },
+        {
+          "id": "s500_0157::neg::a05f46b70672",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về xác định đất bảo vệ, bảo trì đường bộ, không liên quan đến quy trình đăng ký xe."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0159",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0159::neg::a4265bb3598c",
+        "s500_0159::neg::0c77e13a990b",
+        "s500_0159::neg::144a749a9f1d"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0159",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Đoạn văn bản nguồn có câu trả lời đầy đủ (tạm thời đình chỉ hoạt động, kiến nghị cơ quan có thẩm quyền điều chỉnh phương án), tuy nhiên dữ kiện (fact) chỉ là tiêu đề mô tả chủ đề chứ không chứa nội dung trả lời cụ thể, do đó fact không được công nhận và chưa hoàn chỉnh.",
+      "negatives": [
+        {
+          "id": "s500_0159::neg::a4265bb3598c",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích nêu quy định về mục đích sử dụng lòng đường, vỉa hè và thủ tục xin phép sử dụng tạm thời, không đề cập đến trách nhiệm xử lý của CSGT khi việc sử dụng không bảo đảm an ninh, trật tự."
+        },
+        {
+          "id": "s500_0159::neg::0c77e13a990b",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định trách nhiệm gửi thông báo của cơ quan cấp phép vận chuyển hàng nguy hiểm cho CSGT, không liên quan đến việc sử dụng lòng đường, vỉa hè."
+        },
+        {
+          "id": "s500_0159::neg::144a749a9f1d",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về vị trí dán tem kiểm định trên xe cơ giới, không liên quan đến câu hỏi."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0160",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0160::neg::837c901be51d",
+        "s500_0160::neg::55d7e985146a",
+        "s500_0160::neg::552d7e86cc8e"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0160",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Nguồn văn bản có thông tin trả lời cụ thể về trách nhiệm của cơ quan chủ trì, nhưng câu fact chỉ là tiêu đề mô tả chủ đề, thiếu toàn bộ vị ngữ/nội dung hành động cụ thể nên không được hỗ trợ và không trả lời trọn vẹn câu hỏi.",
+      "negatives": [
+        {
+          "id": "s500_0160::neg::837c901be51d",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích nêu việc thỏa thuận điều chỉnh dự án đối tác công tư để mở rộng nâng cấp cao tốc, không đề cập đến trách nhiệm cơ quan chủ trì khi tách dự án thành các tiểu dự án."
+        },
+        {
+          "id": "s500_0160::neg::55d7e985146a",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích nói về điều kiện nhà đầu tư hiện hữu đề xuất nâng cấp cao tốc, không liên quan đến trách nhiệm khi tách tiểu dự án."
+        },
+        {
+          "id": "s500_0160::neg::552d7e86cc8e",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về hóa đơn chứng từ cung cấp dịch vụ của đơn vị đăng kiểm, không liên quan đến dự án cao tốc."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0161",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0161::neg::2e4eb482ebef",
+        "s500_0161::neg::3aef204c08e7"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0161",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Văn bản nguồn trả lời cụ thể rằng giá kiểm định lại sau 7 ngày được tính như kiểm định lần đầu. Tuy nhiên, fact được cung cấp chỉ là một cụm danh từ mô tả chủ đề mà không nêu kết quả tính giá, do đó fact không được hỗ trợ và không trả lời đầy đủ câu hỏi.",
+      "negatives": [
+        {
+          "id": "s500_0161::neg::2e4eb482ebef",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích nói về nguyên tắc hợp tác quốc tế về trật tự an toàn giao thông đường bộ, không liên quan đến giá dịch vụ kiểm định xe máy chuyên dùng."
+        },
+        {
+          "id": "s500_0161::neg::3aef204c08e7",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích chỉ quy định giá dịch vụ kiểm định lại đối với trường hợp kiểm định lại ngay trong ngày (tối đa bằng 50%), không quy định mức tính giá khi kiểm định lại sau 7 ngày."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0162",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0162::neg::1013326ca109",
+        "s500_0162::neg::4102038e783d",
+        "s500_0162::neg::6d8d186b13de"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0162",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Văn bản nguồn trả lời rõ điểm đạt yêu cầu phải bằng với điểm sát hạch lý thuyết đạt yêu cầu đối với từng hạng tương ứng. Tuy nhiên, fact đưa ra chỉ là tiêu đề chủ đề thiếu nội dung khẳng định mức điểm cụ thể, do đó không được hỗ trợ và không hoàn chỉnh.",
+      "negatives": [
+        {
+          "id": "s500_0162::neg::1013326ca109",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về thời gian kiểm tra và đề kiểm tra lý thuyết, không nêu mức điểm để kết quả kiểm tra kiến thức pháp luật được công nhận đạt yêu cầu."
+        },
+        {
+          "id": "s500_0162::neg::4102038e783d",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích chỉ liệt kê các nội dung kiểm tra (lý thuyết và mô phỏng tình huống), không quy định mức điểm chuẩn đạt yêu cầu."
+        },
+        {
+          "id": "s500_0162::neg::6d8d186b13de",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về trách nhiệm cung cấp thông tin của người gây tai nạn giao thông, hoàn toàn không liên quan đến điểm kiểm tra cấp lại giấy phép lái xe."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0255",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0255::neg::218be6ad0015",
+        "s500_0255::neg::01832328b016",
+        "s500_0255::neg::b828a0f6977b"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0255",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        true
+      ],
+      "scope_correct": false,
+      "conditions_correct": false,
+      "no_external_context": false,
+      "reason": "Câu hỏi chứa điều kiện dở dang/bị khuyết ngữ cảnh ('thuộc trường hợp phương tiện đăng ký hoạt động trong mà sử dụng...'). Đoạn trích chỉ nêu mức phạt chung tại khoản 1 và điểm b khoản 1 mà không có tên điều luật/phạm vi phương tiện hoạt động trong khu vực cụ thể (như Khu kinh tế - thương mại đặc biệt), do đó cần ngữ cảnh bên ngoài và không khớp điều kiện câu hỏi.",
+      "negatives": [
+        {
+          "id": "s500_0255::neg::218be6ad0015",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về việc kiểm tra, đánh giá điều kiện hoạt động của cơ sở kiểm định khí thải xe mô tô, xe gắn máy, không liên quan đến mức xử phạt người điều khiển xe dùng phù hiệu kiểm soát hết hạn."
+        },
+        {
+          "id": "s500_0255::neg::01832328b016",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định mức xử phạt 40.000.000 đến 50.000.000 đồng đối với hành vi chở quá tải trọng trên 50%, không liên quan đến phù hiệu kiểm soát của xe gắn máy."
+        },
+        {
+          "id": "s500_0255::neg::b828a0f6977b",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định thủ tục thu hồi giấy chấp thuận cơ sở kinh doanh đào tạo thẩm tra viên an toàn giao thông đường bộ, không liên quan đến nội dung câu hỏi."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0257",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0257::neg::3aef204c08e7",
+        "s500_0257::neg::53eb8dea61bc",
+        "s500_0257::neg::67dede6c777b"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0257",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": true,
+      "no_external_context": false,
+      "reason": "Đoạn trích được cung cấp bắt đầu bằng '2. Xây dựng...' mà không có chủ ngữ 'Cục Đăng kiểm Việt Nam' hay tiêu đề điều luật. Do thiếu chủ thể thực hiện trong văn bản, không thể khẳng định trách nhiệm này thuộc về Cục Đăng kiểm Việt Nam nếu không dùng ngữ cảnh bên ngoài nguồn.",
+      "negatives": [
+        {
+          "id": "s500_0257::neg::3aef204c08e7",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn quy định mức giá dịch vụ kiểm định lại trong ngày đối với xe cơ giới, xe máy chuyên dùng không đạt yêu cầu, không liên quan đến việc chia sẻ dữ liệu đăng kiểm."
+        },
+        {
+          "id": "s500_0257::neg::53eb8dea61bc",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn quy định giá dịch vụ kiểm định lại vào ngày khác hoặc bởi cơ sở đăng kiểm khác, không đề cập đến việc chia sẻ cơ sở dữ liệu đăng kiểm."
+        },
+        {
+          "id": "s500_0257::neg::67dede6c777b",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn quy định trách nhiệm hoàn trả và đền bù khi huy động người, phương tiện, thiết bị dân sự của Cảnh sát giao thông, hoàn toàn không liên quan đến chia sẻ cơ sở dữ liệu đăng kiểm."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0297",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0297::neg::ef3c9b875f4b",
+        "s500_0297::neg::92310c3fa19f",
+        "s500_0297::neg::5d0eaafc3ed1"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0297",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": true,
+      "no_external_context": false,
+      "reason": "Nguồn trích dẫn (positive_visible) chỉ liệt kê căn cứ kiểm tra, đánh giá tại điểm b khoản 3 mà lược bỏ hoàn toàn chủ thể thực hiện ('Sở Giao thông vận tải'). Do đó không thể khẳng định từ văn bản cung cấp rằng thẩm quyền này thuộc về Sở Giao thông vận tải nếu không có ngữ cảnh bên ngoài.",
+      "negatives": [
+        {
+          "id": "s500_0297::neg::ef3c9b875f4b",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về trách nhiệm ngừng hoạt động và nộp lại giấy chứng nhận cho Sở Giao thông vận tải khi bị thu hồi, không đề cập căn cứ kiểm tra, đánh giá điều kiện hoạt động của cơ sở kiểm định khí thải."
+        },
+        {
+          "id": "s500_0297::neg::92310c3fa19f",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về việc công bố danh sách các cơ sở đăng kiểm, kiểm định khí thải trên cổng thông tin điện tử của Sở Giao thông vận tải, không chứa căn cứ kiểm tra, đánh giá điều kiện hoạt động."
+        },
+        {
+          "id": "s500_0297::neg::5d0eaafc3ed1",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về phần đất để bảo vệ, bảo trì bến phà, cầu phao đường bộ, không liên quan đến kiểm định khí thải."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0302",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0302::neg::e32d8444dd0b",
+        "s500_0302::neg::ed6eb4eb5787",
+        "s500_0302::neg::12c26f7a2ecc"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0302",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Văn bản nguồn cung cấp đầy đủ định nghĩa về việc lập hồ sơ phương tiện đối với xe cơ giới được miễn kiểm định lần đầu. Tuy nhiên, nội dung fact chỉ nêu tiêu đề/mô tả chủ đề ('Khái niệm lập hồ sơ phương tiện...') mà không nêu nội dung định nghĩa cụ thể, do đó fact không được công nhận là câu trả lời cụ thể theo quy định kiểm tra.",
+      "negatives": [
+        {
+          "id": "s500_0302::neg::e32d8444dd0b",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về mức giá dịch vụ lập hồ sơ phương tiện và in lại giấy chứng nhận, tem kiểm định, không định nghĩa thế nào là lập hồ sơ phương tiện."
+        },
+        {
+          "id": "s500_0302::neg::ed6eb4eb5787",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích giải thích khái niệm xe cơ giới được miễn kiểm định lần đầu, không giải thích khái niệm lập hồ sơ phương tiện."
+        },
+        {
+          "id": "s500_0302::neg::12c26f7a2ecc",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về việc xây dựng, lắp đặt cột, móng cột biển quảng cáo trong hành lang an toàn đường bộ, không liên quan đến kiểm định xe."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0333",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": true,
+      "negative_ids": [
+        "s500_0333::neg::9a705dad00f8"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0333",
+      "answerable": true,
+      "complete": true,
+      "facts_supported": [
+        true
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Nguồn trích dẫn tại điểm c khoản 3 quy định trực tiếp điều kiện: xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải phải đi theo đoàn và có người, phương tiện hỗ trợ, hướng dẫn giao thông.",
+      "negatives": [
+        {
+          "id": "s500_0333::neg::095a5330e4b3",
+          "support": "partial",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn chứa điều khoản mở đầu và điểm a quy định một điều kiện lưu hành khác (chấp hành pháp luật về trật tự, an toàn giao thông đường bộ Việt Nam) đối với cùng đối tượng xe trong câu hỏi, trả lời một phần câu hỏi nhưng không hỗ trợ fact đã nêu (về việc đi theo đoàn và có phương tiện hỗ trợ)."
+        },
+        {
+          "id": "s500_0333::neg::9a705dad00f8",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn quy định về chuẩn bị dự án đầu tư nâng cấp, mở rộng đường bộ theo phương thức PPP, hoàn toàn không liên quan đến lưu hành xe ô tô tay lái bên phải."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0335",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": true,
+      "negative_ids": [
+        "s500_0335::neg::643ff69f6a69"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0335",
+      "answerable": true,
+      "complete": true,
+      "facts_supported": [
+        true
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Nguồn trích dẫn (điểm a khoản 3) nêu đầy đủ việc xử lý tại thời điểm kiểm tra: lập biên bản vi phạm hành chính đối với người điều khiển phương tiện và chủ phương tiện, đồng thời tạm giữ phương tiện theo quy định.",
+      "negatives": [
+        {
+          "id": "s500_0335::neg::83867ce489e1",
+          "support": "partial",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn kế thừa câu mở đầu của khoản 3 về trường hợp người điều khiển không xuất trình được giấy tờ tại thời điểm kiểm tra, nhưng điểm b quy định bước xử lý tiếp theo trong thời hạn hẹn giải quyết đối với phương tiện kinh doanh vận tải (ra quyết định xử phạt về hành vi không mang theo giấy tờ), hỗ trợ một phần ngữ cảnh xử lý của câu hỏi nhưng không hỗ trợ fact về biện pháp lập biên bản và tạm giữ phương tiện tại thời điểm kiểm tra."
+        },
+        {
+          "id": "s500_0335::neg::ac3c9d442fff",
+          "support": "partial",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn kế thừa câu mở đầu của khoản 3 và quy định bước xử lý tiếp theo tại thời hạn hẹn giải quyết đối với các trường hợp khác (không ra quyết định xử phạt vi phạm hành chính nếu xuất trình được giấy tờ), hỗ trợ một phần ngữ cảnh của câu hỏi nhưng không hỗ trợ fact xử lý tại thời điểm kiểm tra."
+        },
+        {
+          "id": "s500_0335::neg::643ff69f6a69",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn quy định nguyên tắc và mục tiêu bảo đảm trật tự, an toàn giao thông đường bộ, không liên quan đến việc xử lý khi không xuất trình được giấy tờ."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0342",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0342::neg::218be6ad0015",
+        "s500_0342::neg::92310c3fa19f",
+        "s500_0342::neg::f063c615c600"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0342",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        true,
+        true
+      ],
+      "scope_correct": false,
+      "conditions_correct": true,
+      "no_external_context": false,
+      "reason": "Đoạn trích trong positive_visible bị cắt bỏ phần chủ thể điều chỉnh (chỉ bắt đầu bằng '3. Thực hiện kiểm tra, đánh giá...'), không có từ ngữ nào xác định đây là thẩm quyền/trách nhiệm của 'Sở Giao thông vận tải' như câu hỏi yêu cầu, do đó không thể trả lời đầy đủ mà không bổ sung ngữ cảnh bên ngoài.",
+      "negatives": [
+        {
+          "id": "s500_0342::neg::218be6ad0015",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Quy định tại điểm b áp dụng đối với cơ sở kiểm định khí thải xe mô tô, xe gắn máy, không phải cơ sở đăng kiểm xe cơ giới theo nội dung câu hỏi."
+        },
+        {
+          "id": "s500_0342::neg::92310c3fa19f",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Quy định về việc công bố danh sách cơ sở đăng kiểm trên Trang thông tin điện tử của Sở GTVT, không nêu căn cứ kiểm tra, đánh giá điều kiện hoạt động."
+        },
+        {
+          "id": "s500_0342::neg::f063c615c600",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Quy định trách nhiệm lắp đặt báo hiệu đường bộ của chủ đầu tư dự án, không liên quan đến đăng kiểm xe."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0372",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0372::neg::1f7ae239a580"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0372",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        true
+      ],
+      "scope_correct": false,
+      "conditions_correct": false,
+      "no_external_context": false,
+      "reason": "Đoạn trích tích cực chỉ quy định việc căn cứ dự án điều chỉnh nói chung để xác định quy trình lựa chọn nhà đầu tư theo khoản 2 Điều 37 Nghị định số 35/2021/NĐ-CP, hoàn toàn không chứa điều kiện/phạm vi nêu trong câu hỏi là 'nhà đầu tư hiện hữu đề xuất điều chỉnh dự án mở rộng, nâng cấp đường cao tốc hoặc đường bộ đang khai thác nâng cấp thành đường cao tốc', do đó không thể trả lời đầy đủ nếu không có ngữ cảnh bổ sung bên ngoài.",
+      "negatives": [
+        {
+          "id": "s500_0372::neg::837c901be51d",
+          "support": "partial",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích chứa điều kiện tiền đề nêu trong câu hỏi (trường hợp nhà đầu tư đề xuất điều chỉnh dự án đầu tư để mở rộng, nâng cấp đường cao tốc hoặc đường bộ đang khai thác nâng cấp thành đường cao tốc), nhưng không chứa thông tin về quy trình lựa chọn nhà đầu tư thực hiện theo quy định nào."
+        },
+        {
+          "id": "s500_0372::neg::1f7ae239a580",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về việc lưu hành xe ô tô có tay lái bên phải của người nước ngoài, không liên quan đến lựa chọn nhà đầu tư dự án đường cao tốc."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0373",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0373::neg::a432cc5e26a6",
+        "s500_0373::neg::172d2380aa2f",
+        "s500_0373::neg::29cc4815d2d8"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0373",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Fact chỉ nêu tên chủ đề tóm tắt ('Định nghĩa và các phương thức thực hiện điều khiển giao thông đường bộ') chứ không phải là câu trả lời cụ thể cho nội dung câu hỏi ('được hiểu như thế nào và được thực hiện qua các hình thức nào'), theo tiêu chí đánh giá thì mô tả chủ đề thay vì câu trả lời cụ thể là không được hỗ trợ (unsupported).",
+      "negatives": [
+        {
+          "id": "s500_0373::neg::a432cc5e26a6",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích định nghĩa về chỉ huy giao thông đường bộ, không phải hoạt động điều khiển giao thông đường bộ."
+        },
+        {
+          "id": "s500_0373::neg::172d2380aa2f",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định trách nhiệm của cơ quan Cảnh sát giao thông khi phát hiện nguy cơ hư hỏng kết cấu hạ tầng giao thông, không định nghĩa hay nêu hình thức điều khiển giao thông đường bộ."
+        },
+        {
+          "id": "s500_0373::neg::29cc4815d2d8",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về hồ sơ đối với xe bị tịch thu, không liên quan đến hoạt động điều khiển giao thông đường bộ."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0401",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0401::neg::b026e58c0788",
+        "s500_0401::neg::115c6d35fe10",
+        "s500_0401::neg::6c82551d1b2e"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0401",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Fact chỉ nêu tên chủ đề tóm tắt ('Yêu cầu về số lượng và chuyên môn...') thay vì cung cấp câu trả lời cụ thể với số lượng và cơ cấu chuyên môn (ít nhất 10 người là thẩm tra viên; tối thiểu 04 kỹ sư công trình đường bộ, 01 kỹ sư hoặc cử nhân vận tải đường bộ, 01 người đủ điều kiện làm Chủ nhiệm thẩm tra). Theo tiêu chí, mô tả chủ đề không phải là câu trả lời cụ thể nên không được công nhận.",
+      "negatives": [
+        {
+          "id": "s500_0401::neg::b026e58c0788",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định điều kiện năng lực thẩm tra đối với 'dự án nhóm C và công trình đường bộ đang khai thác', không phải đối với dự án quan trọng quốc gia, dự án nhóm A và nhóm B."
+        },
+        {
+          "id": "s500_0401::neg::115c6d35fe10",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về trách nhiệm của tổ chức, cá nhân thẩm định an toàn giao thông đường bộ, không quy định về nhân sự của tổ chức tư vấn thẩm tra."
+        },
+        {
+          "id": "s500_0401::neg::6c82551d1b2e",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về xử phạt vi phạm hành chính liên quan đến thiết bị ghi nhận hình ảnh người lái xe, hoàn toàn không liên quan."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0423",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0423::neg::ef3c9b875f4b",
+        "s500_0423::neg::92310c3fa19f",
+        "s500_0423::neg::5d0eaafc3ed1"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0423",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": true,
+      "no_external_context": false,
+      "reason": "Văn bản nguồn bị khuyết chủ thể thẩm quyền; cụm từ 'Sở Giao thông vận tải' hoàn toàn không xuất hiện trong đoạn trích positive_visible nên không thể xác định trách nhiệm này thuộc về Sở Giao thông vận tải nếu không suy đoán từ ngữ cảnh bên ngoài.",
+      "negatives": [
+        {
+          "id": "s500_0423::neg::ef3c9b875f4b",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về trách nhiệm của cơ sở kiểm định khi bị tạm đình chỉ/thu hồi giấy chứng nhận phải nộp lại cho Sở GTVT, không quy định trách nhiệm kiểm tra, đánh giá của Sở GTVT."
+        },
+        {
+          "id": "s500_0423::neg::92310c3fa19f",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định trách nhiệm công bố thông tin trên Trang thông tin điện tử của Sở GTVT, không nói về trách nhiệm kiểm tra, đánh giá điều kiện hoạt động của cơ sở kiểm định."
+        },
+        {
+          "id": "s500_0423::neg::5d0eaafc3ed1",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Quy định về phần đất bảo vệ, bảo trì công trình hầm, bến phà, cầu phao đường bộ, không liên quan đến kiểm định khí thải."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0425",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0425::neg::d3378de3c1ca",
+        "s500_0425::neg::a9e1ed9a513d",
+        "s500_0425::neg::475e3edc688a"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0425",
+      "answerable": false,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": false,
+      "conditions_correct": true,
+      "no_external_context": false,
+      "reason": "Đoạn trích mở đầu bằng mệnh đề hành động 'Thanh tra, kiểm tra, xử lý...' nhưng không có chủ ngữ/chủ thể thẩm quyền để xác định đây là nhiệm vụ quyền hạn của 'Thanh tra đường bộ'. Việc gán nội dung này cho Thanh tra đường bộ đòi hỏi phải sử dụng ngữ cảnh ngoài văn bản.",
+      "negatives": [
+        {
+          "id": "s500_0425::neg::d3378de3c1ca",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Định nghĩa về giấy chứng nhận kiểm định, không đề cập đến thẩm quyền kiểm tra xử lý của Thanh tra đường bộ đối với xe quân sự."
+        },
+        {
+          "id": "s500_0425::neg::a9e1ed9a513d",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Quy định thủ tục đăng ký sang tên, di chuyển xe quân đội về Cục Xe - Máy, không liên quan đến kiểm tra an toàn kỹ thuật hay quyền hạn thanh tra."
+        },
+        {
+          "id": "s500_0425::neg::475e3edc688a",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Quy định về trường hợp chỉ có một người tham gia đấu giá biển số xe, hoàn toàn không liên quan."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0472",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0472::neg::d3378de3c1ca",
+        "s500_0472::neg::35ccd92e25ef"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0472",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        false
+      ],
+      "scope_correct": true,
+      "conditions_correct": false,
+      "no_external_context": true,
+      "reason": "Fact chỉ nêu tên chủ đề/tiêu đề ('Quy cách và yêu cầu bảo đảm an toàn khi vận chuyển hàng hóa...') thay vì đưa ra câu trả lời cụ thể về các yêu cầu sắp xếp và an toàn (sắp xếp gọn gàng, chằng buộc chắc chắn, không gây nguy hiểm, không cản trở tầm nhìn, không che khuất đèn, biển số xe). Do đó fact không được hỗ trợ và không hoàn thành câu trả lời.",
+      "negatives": [
+        {
+          "id": "s500_0472::neg::d3378de3c1ca",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn quy định về giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường, khí thải phương tiện, không liên quan đến yêu cầu xếp dỡ hàng hóa trên xe máy, xe thô sơ."
+        },
+        {
+          "id": "s500_0472::neg::35ccd92e25ef",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn văn quy định về hình thức xử phạt tước quyền sử dụng giấy phép, chứng chỉ hành nghề, không liên quan."
+        }
+      ]
+    }
+  },
+  {
+    "id": "s500_0497",
+    "decision": {
+      "schema_valid": true,
+      "positive_pass": false,
+      "negative_ids": [
+        "s500_0497::neg::3316d4494624",
+        "s500_0497::neg::3281ff96a1e3",
+        "s500_0497::neg::475e3edc688a"
+      ]
+    },
+    "verdict": {
+      "id": "s500_0497",
+      "answerable": true,
+      "complete": false,
+      "facts_supported": [
+        true
+      ],
+      "scope_correct": true,
+      "conditions_correct": true,
+      "no_external_context": true,
+      "reason": "Đoạn nguồn trả lời được câu hỏi (answerable: true) và nội dung fact được trích dẫn chính xác (facts_supported: [true]). Tuy nhiên, câu trả lời chưa đầy đủ (complete: false) do bỏ sót căn cứ pháp lý cốt lõi được nêu cụ thể ở đầu điều khoản: 'khoản 4 Điều 20, Điều 35, Điều 36 và Điều 37 của Luật Đường bộ' và 'quy định của Nghị định này'.",
+      "negatives": [
+        {
+          "id": "s500_0497::neg::3316d4494624",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định trách nhiệm phối hợp, thông báo sửa chữa công trình hạ tầng kỹ thuật sử dụng chung, không liệt kê các hệ thống quy định pháp luật điều chỉnh hoạt động quản lý, vận hành, bảo trì."
+        },
+        {
+          "id": "s500_0497::neg::3281ff96a1e3",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về nguồn tài chính cho kết cấu hạ tầng đường bộ nói chung, không đề cập đến công trình hạ tầng kỹ thuật sử dụng chung."
+        },
+        {
+          "id": "s500_0497::neg::475e3edc688a",
+          "support": "none",
+          "supported_fact_indices": [],
+          "uncertain": false,
+          "needs_external_context": false,
+          "reason": "Đoạn trích quy định về đấu giá biển số xe, hoàn toàn không liên quan đến hạ tầng kỹ thuật sử dụng chung đường bộ."
+        }
+      ]
+    }
+  }
+]

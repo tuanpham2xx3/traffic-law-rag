@@ -17,6 +17,9 @@ def main():
     original={p['id']:p for p in lines(PARENT/'corrected-v1/draft.jsonl')}
     out=lines(ROOT/'frozen-draft.jsonl');ns=lines(ROOT/'frozen-negatives.jsonl');state=read(ROOT/'state.json')
     effective=read(ROOT/'effective-reviews.json')
+    rawrefs={e['raw'] for e in effective.values()}|{e['raw'] for e in state['duplicates'].values()}
+    if (ROOT/'cross-state.json').exists():rawrefs|={e['raw'] for e in read(ROOT/'cross-state.json')['groups'].values()}
+    for name in rawrefs-set(manifest):errors.append('unlocked_raw_reference:'+name)
     patches={p['id']:p for p in read(ROOT/'approved-fact-repairs.json')} if (ROOT/'approved-fact-repairs.json').exists() else {}
     ds=read(ROOT/'dispositions.json');quarantine=read(ROOT/'quarantine.json')
     inputmanifest=read(ROOT/'input-manifest.json')

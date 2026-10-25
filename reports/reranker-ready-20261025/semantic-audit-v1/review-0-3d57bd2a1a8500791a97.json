@@ -1,0 +1,245 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0446",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu rõ trung tâm sát hạch lái xe phải chia sẻ ngay kết quả và dữ liệu giám sát quá trình sát hạch đến cơ quan quản lý đào tạo, sát hạch, cấp giấy phép lái xe và cơ quan quản lý về trật tự, an toàn giao thông đường bộ để giám sát.",
+        "negatives": [
+          {
+            "id": "s500_0446::neg::8a898981b2d3",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định mức phạt tiền đối với hành vi không có đủ hoặc không vận hành màn hình giám sát, không đề cập việc chia sẻ dữ liệu với cơ quan nào."
+          },
+          {
+            "id": "s500_0446::neg::a63e59b40719",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định mức phạt tiền đối với hành vi không lắp đủ hoặc không vận hành camera giám sát, không nhắc đến các cơ quan tiếp nhận dữ liệu chia sẻ."
+          },
+          {
+            "id": "s500_0446::neg::552d7e86cc8e",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về hóa đơn cung ứng dịch vụ của đơn vị đăng kiểm, hoàn toàn không liên quan đến sát hạch lái xe."
+          }
+        ]
+      },
+      {
+        "id": "s500_0447",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích Điều 71 liệt kê cụ thể các loại dịch vụ hỗ trợ vận tải đường bộ, trong đó bao gồm dịch vụ cho thuê phương tiện giao thông cơ giới đường bộ và dịch vụ cứu hộ giao thông đường bộ.",
+        "negatives": [
+          {
+            "id": "s500_0447::neg::513e9711acab",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về đối tượng bị áp dụng xử phạt như chủ phương tiện khi thuê phương tiện hoặc kinh doanh dịch vụ cứu hộ, không xác định các dịch vụ này có phải là dịch vụ hỗ trợ vận tải đường bộ hay không."
+          },
+          {
+            "id": "s500_0447::neg::b0f713b2f2ca",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định xử phạt vi phạm hành chính đối với hành vi điều khiển xe ô tô cứu hộ kéo theo xe không đúng đối tượng, không định nghĩa dịch vụ hỗ trợ vận tải đường bộ."
+          },
+          {
+            "id": "s500_0447::neg::c45176518886",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định thẩm quyền của Chính phủ về đào tạo lái xe và giấy phép xe tập lái, không liên quan đến dịch vụ hỗ trợ vận tải."
+          }
+        ]
+      },
+      {
+        "id": "s500_0448",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích quy định rõ trách nhiệm của cơ quan Cảnh sát giao thông tại điểm a là xử lý, khắc phục trong phạm vi quản lý hoặc kiến nghị cơ quan, người quản lý, sử dụng đường bộ xử lý, khắc phục kịp thời.",
+        "negatives": [
+          {
+            "id": "s500_0448::neg::172d2380aa2f",
+            "support": "partial",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích có cùng mệnh đề dẫn và quy định điểm b về trách nhiệm của cơ quan Cảnh sát giao thông trong cùng tình huống (thực hiện biện pháp chỉ huy, điều khiển giao thông hoặc tạm thời đình chỉ hoạt động tuyến đường khi cần thiết), do đó hỗ trợ một phần câu hỏi dù không chứa nội dung của fact 0 (điểm a)."
+          },
+          {
+            "id": "s500_0448::neg::94ec930c3fae",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về trách nhiệm của chủ đầu tư dự án khi thi công sửa chữa mặt cầu đường bộ đi chung với đường sắt, không đề cập trách nhiệm của Cảnh sát giao thông khi phát hiện sự cố hạ tầng."
+          },
+          {
+            "id": "s500_0448::neg::af3e6e92fcd3",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Biểu giá thu kiểm định phương tiện và xe máy chuyên dùng, không liên quan đến nội dung câu hỏi."
+          }
+        ]
+      },
+      {
+        "id": "s500_0449",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích cung cấp chính xác và đầy đủ con số quy định: mép dưới biển quảng cáo cách mặt đất tối thiểu là 2,0 mét.",
+        "negatives": [
+          {
+            "id": "s500_0449::neg::12c26f7a2ecc",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Nêu khoảng cách tối thiểu 1,0 mét từ móng, cột biển quảng cáo đến móng và mép ngoài rãnh đỉnh, tường chắn; không phải khoảng cách từ mép dưới biển quảng cáo đến mặt đất."
+          },
+          {
+            "id": "s500_0449::neg::c8490b6edc45",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về việc không đặt biển quảng cáo tại vị trí che lấp tượng đài, biển cổ động; không nêu số liệu khoảng cách đến mặt đất."
+          },
+          {
+            "id": "s500_0449::neg::b7a1af0702c1",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về thời hạn chứng nhận đăng ký xe của người nước ngoài, không liên quan đến biển quảng cáo."
+          }
+        ]
+      },
+      {
+        "id": "s500_0450",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích khẳng định rõ ràng mục đích sử dụng thông thường: lòng đường được sử dụng cho mục đích giao thông; vỉa hè được sử dụng cho người đi bộ.",
+        "negatives": [
+          {
+            "id": "s500_0450::neg::7c9f8a7e4e54",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định trách nhiệm xử lý của Cảnh sát giao thông khi việc sử dụng tạm thời lòng đường, vỉa hè không bảo đảm trật tự an toàn, không quy định mục đích sử dụng của lòng đường và vỉa hè."
+          },
+          {
+            "id": "s500_0450::neg::03d33696f0fb",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định việc cung cấp thông tin đường cao tốc, hoàn toàn không liên quan đến mục đích sử dụng lòng đường và vỉa hè."
+          },
+          {
+            "id": "s500_0450::neg::32eaad2e12bf",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định thẩm quyền phạt cảnh cáo của các chức danh Công an, không liên quan đến câu hỏi."
+          }
+        ]
+      },
+      {
+        "id": "s500_0451",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu cụ thể điều kiện để cấp quyết định đầu tư được phê duyệt, phê duyệt điều chỉnh tiểu dự án, dự án thành phần khi kinh phí thay đổi: không vượt sơ bộ tổng mức đầu tư của toàn bộ dự án đã được quyết định chủ trương đầu tư.",
+        "negatives": [
+          {
+            "id": "s500_0451::neg::df232dd77b14",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về việc nhà đầu tư hiện hữu lập hồ sơ điều chỉnh dự án khi mở rộng, nâng cấp theo phương thức đối tác công tư, không đề cập điều kiện phê duyệt điều chỉnh kinh phí tiểu dự án/dự án thành phần."
+          },
+          {
+            "id": "s500_0451::neg::2f70a92a0d6a",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Tương tự văn bản trước, quy định thủ tục điều chỉnh dự án khi thỏa thuận mở rộng, nâng cấp của nhà đầu tư hiện hữu, không trả lời điều kiện phê duyệt điều chỉnh tiểu dự án."
+          },
+          {
+            "id": "s500_0451::neg::bc99ea0b11a0",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định mức tiền phạt tối đa thuộc thẩm quyền xử phạt của một số chức danh Công an, không liên quan đến đầu tư dự án."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 20497,
+    "completion_tokens": 2997,
+    "total_tokens": 23494,
+    "completion_tokens_details": {
+      "reasoning_tokens": 13631
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 124.8
+}

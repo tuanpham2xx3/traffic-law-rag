@@ -1,0 +1,247 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0356",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu rõ trường hợp xe nhập khẩu theo hợp đồng thương mại không có dữ liệu hải quan điện tử thì chứng nhận nguồn gốc là Tờ khai nguồn gốc xe nhập khẩu theo quy định.",
+        "negatives": [
+          {
+            "id": "s500_0356::neg::101cae26d914",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích này hướng dẫn thủ tục khi xe chưa đăng ký bị mất giấy tờ, không quy định giấy tờ chứng nhận nguồn gốc đối với xe nhập khẩu không có dữ liệu hải quan điện tử theo hợp đồng thương mại."
+          },
+          {
+            "id": "s500_0356::neg::97dced2ff310",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích này quy định về tài liệu lưu trữ hồ sơ phương tiện trong đăng kiểm, không trả lời về giấy tờ chứng nhận nguồn gốc xe nhập khẩu trong hồ sơ đăng ký xe."
+          },
+          {
+            "id": "s500_0356::neg::deda337d54b2",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về nội dung tổ chức giao thông đường bộ, hoàn toàn không liên quan đến giấy tờ nguồn gốc xe nhập khẩu."
+          }
+        ]
+      },
+      {
+        "id": "s500_0357",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích cung cấp đầy đủ thông tin xử lý khi xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe: cấp tem kiểm định và giấy hẹn trả giấy chứng nhận kiểm định theo mẫu số 01 Phụ lục VI, đồng thời chỉ cấp giấy chứng nhận kiểm định sau khi chủ xe xuất trình giấy tờ về đăng ký xe.",
+        "negatives": [
+          {
+            "id": "s500_0357::neg::67caf8334008",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích đề cập đến trường hợp mất tem kiểm định hoặc mất cả tem và giấy chứng nhận kiểm định, không nói về trường hợp xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe."
+          },
+          {
+            "id": "s500_0357::neg::623f3c446427",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về quản lý, sử dụng và hủy bỏ phôi giấy chứng nhận kiểm định, tem kiểm định bị hỏng, không trả lời câu hỏi."
+          },
+          {
+            "id": "s500_0357::neg::26889589a885",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định thủ tục đổi chứng nhận đăng ký xe khi chủ xe chuyển trụ sở/nơi cư trú ngoài phạm vi cơ quan đăng ký, không liên quan đến việc cấp kiểm định khi có giấy hẹn."
+          }
+        ]
+      },
+      {
+        "id": "s500_0358",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu đầy đủ và trực tiếp các cơ sở thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ.",
+        "negatives": [
+          {
+            "id": "s500_0358::neg::54ef8ca45666",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nói về thẩm quyền phê duyệt điều chỉnh tiểu dự án, dự án thành phần đầu tư công, không liên quan đến hợp tác quốc tế."
+          },
+          {
+            "id": "s500_0358::neg::8a859936f997",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định hồ sơ đăng ký xe đối với xe có quyết định bán bảo đảm thi hành án hoặc thu hồi nợ, không liên quan đến hợp tác quốc tế."
+          },
+          {
+            "id": "s500_0358::neg::0c77e13a990b",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định trách nhiệm gửi thông báo của cơ quan cấp phép vận chuyển hàng nguy hiểm, không liên quan đến hợp tác quốc tế."
+          }
+        ]
+      },
+      {
+        "id": "s500_0359",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích quy định rõ chức năng của hệ thống quản lý, điều hành đường cao tốc là thu thập, xử lý, quyết định và truyền đạt thông tin, mệnh lệnh điều khiển tới các bộ phận quản lý và người tham gia giao thông.",
+        "negatives": [
+          {
+            "id": "s500_0359::neg::03d33696f0fb",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về trách nhiệm cung cấp thông tin của người quản lý, sử dụng đường cao tốc, không nêu các chức năng của hệ thống quản lý, điều hành giao thông đường cao tốc."
+          },
+          {
+            "id": "s500_0359::neg::d4c7d738133d",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định trách nhiệm cung cấp thông tin của Cảnh sát giao thông, không nêu chức năng của hệ thống quản lý, điều hành giao thông đường cao tốc."
+          },
+          {
+            "id": "s500_0359::neg::815ff850b70b",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về thỏa thuận đầu tư hạng mục trung tâm quản lý điều hành và trạm cân xe trong dự án PPP, không nêu chức năng của hệ thống."
+          }
+        ]
+      },
+      {
+        "id": "s500_0360",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích xác nhận Trưởng phòng Cảnh sát giao thông thuộc nhóm Trưởng phòng Công an cấp tỉnh có quyền phạt cảnh cáo.",
+        "negatives": [
+          {
+            "id": "s500_0360::neg::ddc99d3c38ee",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích này nêu thẩm quyền áp dụng biện pháp khắc phục hậu quả của Trưởng phòng Cảnh sát giao thông, không đề cập thẩm quyền phạt cảnh cáo."
+          },
+          {
+            "id": "s500_0360::neg::e8a253cdec9e",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích này nêu thẩm quyền tước quyền sử dụng giấy phép hoặc đình chỉ hoạt động có thời hạn, không nói về phạt cảnh cáo."
+          },
+          {
+            "id": "s500_0360::neg::b17fbfa09092",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nói về trách nhiệm cập nhật dữ liệu trừ điểm giấy phép lái xe của Trưởng phòng Cảnh sát giao thông, không đề cập quyền phạt cảnh cáo."
+          }
+        ]
+      },
+      {
+        "id": "s500_0361",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích chỉ rõ hồ sơ gồm Phiếu xuất kho của đơn vị lưu giữ bảo quản hàng hóa (01 bản chính) và riêng đối với xe thuộc danh mục cấm nhập khẩu thì phải có thêm quyết định tịch thu theo quy định.",
+        "negatives": [
+          {
+            "id": "s500_0361::neg::ee1a0aa7b7a3",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nêu về giấy tờ chứng nhận nguồn gốc xe nhập khẩu không có dữ liệu hải quan điện tử, không nói về hàng tồn đọng tại kho bãi hải quan thuộc danh mục cấm nhập khẩu."
+          },
+          {
+            "id": "s500_0361::neg::c706c92e558f",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định hồ sơ đối với xe dự trữ quốc gia, không liên quan đến xử lý hàng hóa tồn đọng cấm nhập khẩu tại kho bãi hải quan."
+          },
+          {
+            "id": "s500_0361::neg::475311eb3b40",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về chương trình đào tạo thẩm tra viên an toàn giao thông đường bộ, hoàn toàn không liên quan."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 10979,
+    "completion_tokens": 2974,
+    "total_tokens": 13953,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3707
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 63.69
+}

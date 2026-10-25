@@ -1,5 +1,9 @@
 # Hoàn thiện dữ liệu reranker — điều phối nối tiếp
 
+## Trạng thái mới nhất: audit toàn bộ đã kết thúc
+
+Theo yêu cầu dừng trước sinh thêm, đã khóa `semantic-audit-v1/frozen-draft.jsonl`:378 câu Silver/1.098 negative. 498 câu đầu vào đều có review/disposition;120 quarantine (106 chỉ trùng nghĩa,12 positive/context,2 thiếu negative). Đã rejudge19 fact,18 positive đạt. Integrity PASS,46 tests PASS. Chưa train, chưa sinh validation/test hoặc câu bù. `semantic-audit-v1/REPORT.md` và frozen-summary.json thay thế các số checkpoint cũ. Bước tiếp theo cần một nhánh riêng cho thiết kế/gen dữ liệu mới và evaluation; không tự chạy trong scope hiện tại.
+
 ## Checkpoint hiện hành — bước 1–2, 2026-10-25
 
 Tiếp nối sau yêu cầu sửa: `corrected-v1/REPORT.md` là trạng thái hiện hành. Đã sửa 7 fact và rejudge20 cặp; loại2 query trùng, chuyển1 cặp sang uncertain, dedup8 negative nội dung. Edition498 câu/1.439 negative/min2, targeted repair PASS và integrity PASS. Bản500 gốc giữ nguyên; số491 ở checkpoint trước là lịch sử. Vẫn train_ready=false, không sinh validation/test hay train trong scope này.

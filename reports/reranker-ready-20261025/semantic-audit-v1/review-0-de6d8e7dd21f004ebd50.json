@@ -1,0 +1,231 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0320",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nguồn nêu rõ mức phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với cơ sở đăng kiểm không duy trì việc bảo đảm về điều kiện, yêu cầu theo quy định về điều kiện kinh doanh dịch vụ kiểm định xe cơ giới.",
+        "negatives": [
+          {
+            "id": "s500_0320::neg::f819b54a5f28",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích chỉ quy định về quy trình tiếp nhận và kiểm tra hồ sơ đăng kiểm, không quy định về chế tài xử phạt hay mức phạt tiền đối với cơ sở đăng kiểm vi phạm."
+          },
+          {
+            "id": "s500_0320::neg::53eb8dea61bc",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích chỉ quy định về giá dịch vụ kiểm định lại phương tiện, hoàn toàn không đề cập đến mức phạt tiền hay hành vi vi phạm điều kiện kinh doanh kiểm định."
+          },
+          {
+            "id": "s500_0320::neg::f063c615c600",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về trách nhiệm lắp đặt báo hiệu đường bộ của chủ đầu tư, không liên quan đến cơ sở đăng kiểm hay mức phạt vi phạm điều kiện kinh doanh kiểm định."
+          }
+        ]
+      },
+      {
+        "id": "s500_0321",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nguồn nêu rõ trong trường hợp người đang sử dụng xe không có chứng từ chuyển quyền sở hữu của chủ xe và người bán cuối cùng khi làm thủ tục thu hồi thì cơ quan đăng ký xe cấp giấy hẹn có giá trị được sử dụng xe trong thời gian 30 ngày.",
+        "negatives": [
+          {
+            "id": "s500_0321::neg::c566b72b85a6",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định thủ tục thu hồi đối với trường hợp có chứng từ chuyển quyền sở hữu xe của chủ xe và người bán cuối cùng, không đề cập đến trường hợp không có chứng từ và thời hạn của giấy hẹn sử dụng xe."
+          },
+          {
+            "id": "s500_0321::neg::1948219104c2",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định thời hạn của chứng nhận đăng ký xe tạm thời (15 ngày), không liên quan đến thời hạn giá trị sử dụng xe của giấy hẹn cấp trong thủ tục thu hồi khi thiếu chứng từ chuyển quyền sở hữu."
+          },
+          {
+            "id": "s500_0321::neg::49f3563d0f94",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích giải thích khái niệm điều khiển giao thông đường bộ, hoàn toàn không liên quan đến thủ tục thu hồi đăng ký hay giấy hẹn sử dụng xe."
+          }
+        ]
+      },
+      {
+        "id": "s500_0322",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nguồn nêu rõ mốc thời gian cơ sở đăng kiểm phải rà soát và gửi báo cáo danh sách xe hết niên hạn sử dụng của năm liền kề trước đó là trước ngày 15 tháng 01 hằng năm.",
+        "negatives": [
+          {
+            "id": "s500_0322::neg::def367501cf1",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về thời hạn gửi đề nghị kiểm tra việc quản lý, sử dụng và hủy phôi giấy chứng nhận, tem kiểm định bị hỏng (trước ngày 30 tháng 01), không phải thời hạn báo cáo danh sách xe hết niên hạn sử dụng."
+          },
+          {
+            "id": "s500_0322::neg::bb1e228ebcec",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định mức xử phạt hành chính đối với hành vi không duy trì điều kiện kinh doanh, không đề cập đến thời hạn nộp báo cáo danh sách xe hết niên hạn sử dụng."
+          },
+          {
+            "id": "s500_0322::neg::e38041aba7d5",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về nhiệm vụ hợp tác quốc tế của Bộ Công an, hoàn toàn không liên quan đến báo cáo xe hết niên hạn sử dụng của cơ sở đăng kiểm."
+          }
+        ]
+      },
+      {
+        "id": "s500_0323",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích xác định rõ người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường có quyền huy động người, phương tiện, thiết bị dân sự trong trường hợp cấp bách.",
+        "negatives": [
+          {
+            "id": "s500_0323::neg::0c4515a2d9e5",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về trách nhiệm chấp hành của cơ quan/tổ chức được huy động và thẩm quyền đề nghị tổ chức, cá nhân nước ngoài hỗ trợ, chứ không quy định thẩm quyền huy động người và phương tiện, thiết bị dân sự."
+          },
+          {
+            "id": "s500_0323::neg::14431a3b5700",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định mức xử phạt vi phạm hành chính đối với cơ sở đào tạo lái xe sử dụng xe tập lái không đúng quy định, không liên quan đến quyền huy động người và phương tiện của Cảnh sát giao thông."
+          }
+        ]
+      },
+      {
+        "id": "s500_0324",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nguồn trả lời đầy đủ hai vế của câu hỏi: cơ quan có thẩm quyền căn cứ quyết định phê duyệt dự án điều chỉnh, thiết kế xây dựng sau thiết kế cơ sở, dự toán để lựa chọn nhà đầu tư; đồng thời xác định yêu cầu về năng lực, kinh nghiệm, tư cách hợp lệ đối với nhà đầu tư hiện hữu.",
+        "negatives": [
+          {
+            "id": "s500_0324::neg::df232dd77b14",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích chỉ quy định về việc lập hồ sơ điều chỉnh dự án và pháp luật áp dụng cho các bước điều chỉnh/phê duyệt, không nêu căn cứ lựa chọn nhà đầu tư cũng như các yêu cầu cần xác định đối với nhà đầu tư hiện hữu."
+          },
+          {
+            "id": "s500_0324::neg::894c0b25801c",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về phôi giấy chứng nhận kiểm định, tem kiểm định cho xe cơ giới, hoàn toàn không liên quan đến dự án đường cao tốc hay lựa chọn nhà đầu tư."
+          }
+        ]
+      },
+      {
+        "id": "s500_0325",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nguồn nêu rõ Trưởng Công an cấp huyện có thẩm quyền tước quyền sử dụng giấy phép, chứng chỉ hành nghề có thời hạn hoặc đình chỉ hoạt động có thời hạn.",
+        "negatives": [
+          {
+            "id": "s500_0325::neg::35ccd92e25ef",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định nguyên tắc áp dụng hình thức tước quyền sử dụng khi thời hạn sử dụng còn lại ít hơn thời hạn bị tước, không quy định về thẩm quyền cụ thể của Trưởng Công an cấp huyện."
+          },
+          {
+            "id": "s500_0325::neg::0d2f485fbe07",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về trình tự, thủ tục tước quyền sử dụng giấy phép và trường hợp vừa bị tước bằng lái vừa bị trừ điểm, không đề cập thẩm quyền của Trưởng Công an cấp huyện."
+          },
+          {
+            "id": "s500_0325::neg::512ef2e0350c",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích liệt kê các loại dịch vụ hỗ trợ vận tải đường bộ, không liên quan đến thẩm quyền xử phạt hay tước giấy phép của Trưởng Công an cấp huyện."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11580,
+    "completion_tokens": 2906,
+    "total_tokens": 14486,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4846
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 55.39
+}

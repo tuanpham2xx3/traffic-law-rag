@@ -25,7 +25,7 @@ def main():
     def request(batch):
         prompt=PROMPT+json.dumps(batch,ensure_ascii=False)
         digest=hashlib.sha256(prompt.encode()).hexdigest();name='repair-'+digest[:20]
-        return batch,name,digest,api.call(prompt,name)
+        return batch,name,digest,api.call(prompt,name,timeout_seconds=600)
     if batches:
         for batch,name,digest,raw in bounded_map(request,batches):
             result['calls'].append(name+'.json')

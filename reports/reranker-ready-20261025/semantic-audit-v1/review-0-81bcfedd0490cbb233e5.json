@@ -1,0 +1,246 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0422",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu rõ Trung đoàn trưởng Trung đoàn Cảnh sát cơ động có quyền phạt tiền đến 15.000.000 đồng, trả lời chính xác và đầy đủ câu hỏi.",
+        "negatives": [
+          {
+            "id": "s500_0422::neg::32eaad2e12bf",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nêu quyền phạt cảnh cáo của Trung đoàn trưởng Trung đoàn Cảnh sát cơ động, không chứa thông tin về thẩm quyền phạt tiền."
+          },
+          {
+            "id": "s500_0422::neg::e8a253cdec9e",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định quyền tước quyền sử dụng giấy phép, chứng chỉ hành nghề hoặc đình chỉ hoạt động, không chứa mức phạt tiền."
+          },
+          {
+            "id": "s500_0422::neg::c45176518886",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về thẩm quyền của Chính phủ trong đào tạo, sát hạch lái xe, hoàn toàn không liên quan đến thẩm quyền xử phạt của Trung đoàn trưởng."
+          }
+        ]
+      },
+      {
+        "id": "s500_0423",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": false,
+        "conditions_correct": true,
+        "no_external_context": false,
+        "reason": "Văn bản nguồn bị khuyết chủ thể thẩm quyền; cụm từ 'Sở Giao thông vận tải' hoàn toàn không xuất hiện trong đoạn trích positive_visible nên không thể xác định trách nhiệm này thuộc về Sở Giao thông vận tải nếu không suy đoán từ ngữ cảnh bên ngoài.",
+        "negatives": [
+          {
+            "id": "s500_0423::neg::ef3c9b875f4b",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về trách nhiệm của cơ sở kiểm định khi bị tạm đình chỉ/thu hồi giấy chứng nhận phải nộp lại cho Sở GTVT, không quy định trách nhiệm kiểm tra, đánh giá của Sở GTVT."
+          },
+          {
+            "id": "s500_0423::neg::92310c3fa19f",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định trách nhiệm công bố thông tin trên Trang thông tin điện tử của Sở GTVT, không nói về trách nhiệm kiểm tra, đánh giá điều kiện hoạt động của cơ sở kiểm định."
+          },
+          {
+            "id": "s500_0423::neg::5d0eaafc3ed1",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về phần đất bảo vệ, bảo trì công trình hầm, bến phà, cầu phao đường bộ, không liên quan đến kiểm định khí thải."
+          }
+        ]
+      },
+      {
+        "id": "s500_0424",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích trả lời trọn vẹn cả hai vế của câu hỏi: người gây tai nạn phải ở lại hiện trường cho đến khi người của cơ quan Công an đến, đồng thời liệt kê đầy đủ các trường hợp ngoại lệ được rời đi (đi cấp cứu, đưa người bị nạn đi cấp cứu, bị đe dọa tính mạng sức khỏe) cùng nghĩa vụ trình báo ngay sau đó.",
+        "negatives": [
+          {
+            "id": "s500_0424::neg::7eed1218dfc0",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về nội dung điều tra tai nạn giao thông (truy tìm phương tiện, người điều khiển), không quy định trách nhiệm ở lại hiện trường của người gây tai nạn."
+          },
+          {
+            "id": "s500_0424::neg::6d8d186b13de",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về trách nhiệm cung cấp thông tin danh tính và thông tin vụ tai nạn, không đề cập thời điểm phải ở lại hiện trường hay trường hợp ngoại lệ được rời đi."
+          },
+          {
+            "id": "s500_0424::neg::60c0e5fbc0b4",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Biểu giá kiểm định thiết bị, không liên quan đến tai nạn giao thông đường bộ."
+          }
+        ]
+      },
+      {
+        "id": "s500_0425",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": false,
+        "conditions_correct": true,
+        "no_external_context": false,
+        "reason": "Đoạn trích mở đầu bằng mệnh đề hành động 'Thanh tra, kiểm tra, xử lý...' nhưng không có chủ ngữ/chủ thể thẩm quyền để xác định đây là nhiệm vụ quyền hạn của 'Thanh tra đường bộ'. Việc gán nội dung này cho Thanh tra đường bộ đòi hỏi phải sử dụng ngữ cảnh ngoài văn bản.",
+        "negatives": [
+          {
+            "id": "s500_0425::neg::d3378de3c1ca",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Định nghĩa về giấy chứng nhận kiểm định, không đề cập đến thẩm quyền kiểm tra xử lý của Thanh tra đường bộ đối với xe quân sự."
+          },
+          {
+            "id": "s500_0425::neg::a9e1ed9a513d",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định thủ tục đăng ký sang tên, di chuyển xe quân đội về Cục Xe - Máy, không liên quan đến kiểm tra an toàn kỹ thuật hay quyền hạn thanh tra."
+          },
+          {
+            "id": "s500_0425::neg::475e3edc688a",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về trường hợp chỉ có một người tham gia đấu giá biển số xe, hoàn toàn không liên quan."
+          }
+        ]
+      },
+      {
+        "id": "s500_0426",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu chính xác mức phạt tiền từ 13.000.000 đồng đến 15.000.000 đồng đối với hành vi điều khiển xe vượt quá tải trọng cho phép của đường bộ trên 20% đến 50% (trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng).",
+        "negatives": [
+          {
+            "id": "s500_0426::neg::01832328b016",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nêu mức phạt từ 40.000.000 đồng đến 50.000.000 đồng đối với hành vi vượt tải trọng trên 50%, thuộc khung vi phạm khác với câu hỏi (trên 20% đến 50%)."
+          },
+          {
+            "id": "s500_0426::neg::b3c22d93abcf",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về mục đích sử dụng công trình kiểm soát tải trọng xe, không quy định mức phạt tiền."
+          },
+          {
+            "id": "s500_0426::neg::6a29d05f51a4",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định thỏa thuận hợp đồng dự án đầu tư mở rộng, nâng cấp công trình, không liên quan đến xử phạt quá tải trọng."
+          }
+        ]
+      },
+      {
+        "id": "s500_0427",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích cung cấp đầy đủ khái niệm: lập hồ sơ phương tiện đối với xe cơ giới được miễn kiểm định lần đầu là việc đơn vị đăng kiểm kiểm tra, đánh giá hồ sơ phương tiện để lập hồ sơ phương tiện, cấp Giấy chứng nhận kiểm định, Tem kiểm định.",
+        "negatives": [
+          {
+            "id": "s500_0427::neg::e32d8444dd0b",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích chỉ nêu mức giá dịch vụ lập hồ sơ phương tiện (46.000 đồng/xe) chứ không giải thích định nghĩa hay khái niệm của hành vi này."
+          },
+          {
+            "id": "s500_0427::neg::ed6eb4eb5787",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích định nghĩa 'Xe cơ giới được miễn kiểm định lần đầu', không phải định nghĩa về việc 'Lập hồ sơ phương tiện'."
+          },
+          {
+            "id": "s500_0427::neg::12c26f7a2ecc",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Quy định về vị trí lắp đặt cột, móng biển quảng cáo trong hành lang an toàn đường bộ, không liên quan đến kiểm định xe."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 17977,
+    "completion_tokens": 3041,
+    "total_tokens": 21018,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10824
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 97.5
+}

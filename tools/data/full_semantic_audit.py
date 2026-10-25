@@ -65,6 +65,19 @@ def request_cache_paths(root=ROOT):
     return sorted(set(paths))
 
 
+def duplicate_components(decisions):
+    parents={}
+    def find(x):
+        parents.setdefault(x,x)
+        if parents[x]!=x:parents[x]=find(parents[x])
+        return parents[x]
+    for d in decisions:
+        if d['decision']=='duplicate':parents[find(d['a'])]=find(d['b'])
+    groups={}
+    for qid in parents:groups.setdefault(find(qid),[]).append(qid)
+    return sorted(sorted(g) for g in groups.values() if len(g)>1)
+
+
 def bounded_map(request,batches):
     """Persist yielded failures before stopping; keep at most three in flight."""
     pending={};iterator=iter(batches);failures=0
@@ -167,7 +180,7 @@ def main():
         if not pending:break
     for attempt in range(2):
         pending=[g for g in groups if g['id'] not in state['duplicates']]
-        execute('dedup',[pending[i:i+6] for i in range(0,len(pending),6)],attempt)
+        execute('dedup',[pending[i:i+2] for i in range(0,len(pending),2)],attempt)
         if not pending:break
     flagged=[];removed_negatives=[]
     for job in jobs:

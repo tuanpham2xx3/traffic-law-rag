@@ -1,0 +1,247 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0098",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu rõ trường hợp khách hàng yêu cầu kiểm định ngoài giờ làm việc hoặc vào ngày nghỉ, ngày lễ thì phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công theo thời gian làm việc thực tế.",
+        "negatives": [
+          {
+            "id": "s500_0098::neg::4403494039d6",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích này quy định về chi phí phát sinh khi kiểm định ngoài cơ sở đăng kiểm (lưu trú, di chuyển, vận chuyển thiết bị...), không quy định về kiểm định ngoài giờ làm việc hoặc ngày nghỉ, lễ."
+          },
+          {
+            "id": "s500_0098::neg::3a96a7a6c649",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn văn quy định về thi công sửa chữa mặt cầu đường bộ đi chung với đường sắt, không liên quan đến chi phí kiểm định xe."
+          },
+          {
+            "id": "s500_0098::neg::a05f46b70672",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về chiều rộng phần đất bảo vệ, bảo trì đường bộ ngoài đô thị, hoàn toàn không liên quan đến kiểm định xe."
+          }
+        ]
+      },
+      {
+        "id": "s500_0099",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích dẫn rõ khoản 1 Điều 6 (sửa đổi Thông tư số 65/2024/TT-BCA) gồm hai nội dung kiểm tra: kiểm tra lý thuyết theo bộ câu hỏi của Cục Cảnh sát giao thông và kiểm tra mô phỏng tình huống trên máy tính do Bộ Công an phê duyệt.",
+        "negatives": [
+          {
+            "id": "s500_0099::neg::708bb79e8704",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nói về kinh phí tổ chức kiểm tra kiến thức pháp luật, không đề cập đến nội dung gồm các phần nào."
+          },
+          {
+            "id": "s500_0099::neg::1013326ca109",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về thời gian, đề kiểm tra và kết quả đạt yêu cầu, không nêu các phần cấu thành nội dung kiểm tra kiến thức pháp luật."
+          },
+          {
+            "id": "s500_0099::neg::dbf227539e98",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về thẩm quyền xử phạt vi phạm hành chính đối với cá nhân và tổ chức, không liên quan đến nội dung kiểm tra kiến thức pháp luật giao thông."
+          }
+        ]
+      },
+      {
+        "id": "s500_0100",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu cụ thể mức phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với cơ sở đào tạo lái xe có hành vi sử dụng biện pháp kỹ thuật, thiết bị ngoại vi hoặc biện pháp khác can thiệp làm sai lệch dữ liệu của thiết bị giám sát thời gian, quãng đường học thực hành.",
+        "negatives": [
+          {
+            "id": "s500_0100::neg::5f5b0c257e21",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định mức phạt 10.000.000 đến 20.000.000 đồng cho hành vi không có đủ thiết bị hoặc thiết bị không hoạt động, chứ không phải hành vi can thiệp làm sai lệch dữ liệu."
+          },
+          {
+            "id": "s500_0100::neg::14ca2d724634",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định thẩm quyền của Bộ trưởng Bộ Giao thông vận tải, Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an về đào tạo lái xe, không quy định mức phạt vi phạm hành chính."
+          },
+          {
+            "id": "s500_0100::neg::a0ba2c6a3256",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định việc quản lý, sử dụng và hủy bỏ phôi giấy chứng nhận, tem kiểm định xe, không liên quan đến xử phạt cơ sở đào tạo lái xe."
+          }
+        ]
+      },
+      {
+        "id": "s500_0101",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích xác định trực tiếp và đầy đủ: khi chuyển nơi cư trú ra ngoài phạm vi quản lý của cơ quan đã cấp đăng ký xe, chủ xe nộp chứng nhận đăng ký xe và đơn đề nghị xác nhận hồ sơ xe (mẫu ĐKX13) để được cấp giấy xác nhận hồ sơ xe.",
+        "negatives": [
+          {
+            "id": "s500_0101::neg::31f2e39c7f48",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định hồ sơ đăng ký đối với xe có quyết định bán để bảo đảm thi hành án hoặc thu hồi nợ, không liên quan đến thủ tục cấp giấy xác nhận hồ sơ xe khi chuyển nơi cư trú."
+          },
+          {
+            "id": "s500_0101::neg::05f8602b12c5",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về việc thu hồi chứng nhận đăng ký, biển số xe trong trường hợp cấp sai quy định hoặc hồ sơ bị làm giả, không liên quan đến câu hỏi."
+          },
+          {
+            "id": "s500_0101::neg::8ad165faeb1c",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn văn nêu chính sách phát triển kết cấu hạ tầng đường bộ, hoàn toàn không liên quan đến hồ sơ xe."
+          }
+        ]
+      },
+      {
+        "id": "s500_0102",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn văn bản liệt kê cụ thể các loại giấy chứng nhận kiểm định gồm: giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới; giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng; giấy chứng nhận kiểm định khí thải xe mô tô, xe gắn máy.",
+        "negatives": [
+          {
+            "id": "s500_0102::neg::894c0b25801c",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về phôi giấy chứng nhận kiểm định, tem kiểm định màu xanh lá cây cho xe sử dụng năng lượng sạch, không liệt kê các loại giấy chứng nhận kiểm định."
+          },
+          {
+            "id": "s500_0102::neg::a0ba2c6a3256",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nói về việc quản lý, hủy bỏ phôi và cắt góc giấy chứng nhận kiểm định khi không đạt, không liệt kê các loại giấy chứng nhận kiểm định."
+          },
+          {
+            "id": "s500_0102::neg::463d977b42fd",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định trách nhiệm lồng ghép kiến thức pháp luật về giao thông vào chương trình giảng dạy, không liên quan đến giấy chứng nhận kiểm định."
+          }
+        ]
+      },
+      {
+        "id": "s500_0103",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Nguồn văn bản quy định rõ ràng: đối với sát hạch lái xe cho lực lượng quân đội, công an làm nhiệm vụ quốc phòng, an ninh do Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an quy định.",
+        "negatives": [
+          {
+            "id": "s500_0103::neg::14ca2d724634",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích này quy định về cơ sở đào tạo, tổ chức 'đào tạo lái xe' cho lực lượng quân đội, công an, không phải quy định về 'sát hạch lái xe'."
+          },
+          {
+            "id": "s500_0103::neg::8cd5d115255d",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về thanh tra, kiểm tra xử lý vi phạm trong hoạt động đào tạo, sát hạch lái xe (trừ lực lượng Quân đội, Công an), không nêu cơ quan nào quy định việc sát hạch lái xe cho quân đội, công an."
+          },
+          {
+            "id": "s500_0103::neg::7fdec7192173",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích đề cập cấu thành của hệ thống quản lý giao thông thông minh, hoàn toàn không liên quan đến việc sát hạch lái xe."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11058,
+    "completion_tokens": 3146,
+    "total_tokens": 14204,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4081
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 53.16
+}

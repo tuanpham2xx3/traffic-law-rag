@@ -20,7 +20,7 @@ def save(name, data):
     (ROOT / name).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
 
 
-def call(prompt, name):
+def call(prompt, name, timeout_seconds=150):
     cache = ROOT / (name + '.json')
     if cache.exists():
         return json.loads(cache.read_text(encoding='utf-8'))
@@ -36,7 +36,7 @@ def call(prompt, name):
                                     headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
     start = time.monotonic()
     try:
-        with urllib.request.urlopen(request, timeout=150) as response:
+        with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
             wire = json.loads(response.read())
         content = wire['choices'][0]['message']['content']
         result = {'ok': True, 'response': json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', content.strip())),

@@ -1,0 +1,239 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0013",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu rõ trường hợp kiểm định lại xe máy chuyên dùng sau 7 ngày (không kể ngày nghỉ theo chế độ) kể từ ngày kiểm định lần đầu thì giá kiểm định được tính như kiểm định lần đầu, trả lời trọn vẹn câu hỏi.",
+        "negatives": [
+          {
+            "id": "s500_0013::neg::3aef204c08e7",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích chỉ quy định về giá kiểm định lại ngay trong ngày (tối đa bằng 50%), không đề cập đến trường hợp sau 7 ngày."
+          },
+          {
+            "id": "s500_0013::neg::2e4eb482ebef",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về nguyên tắc hợp tác quốc tế về trật tự, an toàn giao thông đường bộ, hoàn toàn không liên quan đến giá dịch vụ kiểm định xe."
+          }
+        ]
+      },
+      {
+        "id": "s500_0014",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích cung cấp đầy đủ thông tin: máy tính của người dự kiểm tra phải kết nối mạng WAN Bộ Công an đến máy chủ đặt tại Cục Cảnh sát giao thông, và phần mềm kiểm tra trên máy chủ do Bộ Công an phê duyệt.",
+        "negatives": [
+          {
+            "id": "s500_0014::neg::e95e14b9958e",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích chỉ quy định biện pháp xử lý khi máy tính tại nơi kiểm tra chưa có kết nối mạng WAN, không nêu cụ thể máy tính phải kết nối mạng WAN đến đâu hay cơ quan phê duyệt phần mềm máy chủ."
+          },
+          {
+            "id": "s500_0014::neg::4102038e783d",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về nội dung kiểm tra lý thuyết và mô phỏng tình huống giao thông, không nêu yêu cầu kết nối mạng của máy tính người dự kiểm tra hay phần mềm kiểm tra trên máy chủ."
+          },
+          {
+            "id": "s500_0014::neg::7aa985e4702d",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về việc không trừ điểm giấy phép lái xe khi đang bị tước quyền sử dụng, không liên quan đến thiết bị máy tính phục vụ kiểm tra."
+          }
+        ]
+      },
+      {
+        "id": "s500_0015",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích trả lời trực tiếp và đầy đủ: cá nhân vi phạm nhiều hành vi trong cùng một lần thì bị phạt tiền đối với từng hành vi, và nếu vừa có hành vi bị tước giấy phép lái xe vừa có hành vi bị trừ điểm thì chỉ áp dụng hình thức tước quyền sử dụng giấy phép lái xe.",
+        "negatives": [
+          {
+            "id": "s500_0015::neg::35ccd92e25ef",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về trường hợp thời hạn sử dụng còn lại của giấy phép ít hơn thời hạn bị tước, không đề cập đến trường hợp vi phạm nhiều lỗi vừa bị trừ điểm vừa bị tước."
+          },
+          {
+            "id": "s500_0015::neg::8c32804c5af3",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về hình thức tước giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, không liên quan đến xử lý vi phạm giao thông cá nhân có trừ điểm và tước bằng lái."
+          },
+          {
+            "id": "s500_0015::neg::5d0eaafc3ed1",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về phần đất bảo vệ, bảo trì công trình hầm, bến phà, cầu phao đường bộ, hoàn toàn không liên quan đến xử lý vi phạm hành chính đối với giấy phép lái xe."
+          }
+        ]
+      },
+      {
+        "id": "s500_0016",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu cụ thể các địa điểm tổ chức, cá nhân được lựa chọn đăng ký, cấp biển số trúng đấu giá: tại các cơ quan đăng ký xe trong tỉnh, thành phố nơi có trụ sở, cư trú hoặc tại Phòng Cảnh sát giao thông quản lý biển số xe trúng đấu giá đó.",
+        "negatives": [
+          {
+            "id": "s500_0016::neg::c0290e28b5e1",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về loại biển số xe đưa ra đấu giá và việc công khai biển số, không đề cập địa điểm đăng ký, cấp biển số sau khi trúng đấu giá."
+          },
+          {
+            "id": "s500_0016::neg::33dee890d51e",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về thủ tục chuyển quyền sở hữu xe kèm theo biển số xe trúng đấu giá, không trả lời về địa điểm đăng ký xe trúng đấu giá theo lựa chọn của người trúng đấu giá."
+          },
+          {
+            "id": "s500_0016::neg::7fdec7192173",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích mô tả cấu thành của hệ thống quản lý giao thông thông minh, không liên quan đến đăng ký biển số xe trúng đấu giá."
+          }
+        ]
+      },
+      {
+        "id": "s500_0017",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": false,
+        "conditions_correct": true,
+        "no_external_context": false,
+        "reason": "Văn bản nguồn bị khuyết chủ thể thực hiện trách nhiệm (chỉ ghi '2. Xây dựng, thống nhất quản lý... chia sẻ cơ sở dữ liệu...'). Cần có ngữ cảnh bên ngoài mới biết được quy định này là trách nhiệm của Cục Đăng kiểm Việt Nam.",
+        "negatives": [
+          {
+            "id": "s500_0017::neg::6f0f5b496868",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định việc người có thẩm quyền xử phạt thông báo cho cơ quan đăng kiểm khi quá thời hạn giải quyết vi phạm, không nói về trách nhiệm chia sẻ cơ sở dữ liệu phương tiện của Cục Đăng kiểm Việt Nam."
+          },
+          {
+            "id": "s500_0017::neg::c7ad498946de",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định trách nhiệm cấp phôi giấy chứng nhận kiểm định, tem kiểm định của Cục Đăng kiểm Việt Nam, không liên quan đến việc chia sẻ cơ sở dữ liệu đăng kiểm."
+          },
+          {
+            "id": "s500_0017::neg::5d0eaafc3ed1",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về phần đất bảo vệ, bảo trì hầm, bến phà, cầu phao, hoàn toàn không liên quan đến cơ sở dữ liệu đăng kiểm."
+          }
+        ]
+      },
+      {
+        "id": "s500_0018",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu rõ trong trường hợp cấp bách, người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường đề nghị tổ chức, cá nhân nước ngoài hỗ trợ, giúp đỡ để thực hiện nhiệm vụ theo quy định.",
+        "negatives": [
+          {
+            "id": "s500_0018::neg::c31544d2c28d",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về quyền 'huy động' người, phương tiện, thiết bị dân sự trong nước, không phải là 'đề nghị hỗ trợ, giúp đỡ' (áp dụng cho tổ chức, cá nhân nước ngoài)."
+          },
+          {
+            "id": "s500_0018::neg::a432cc5e26a6",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích định nghĩa khái niệm chỉ huy giao thông đường bộ, không quy định đối tượng được đề nghị hỗ trợ, giúp đỡ trong trường hợp cấp bách."
+          },
+          {
+            "id": "s500_0018::neg::b7a1af0702c1",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về thời hạn chứng nhận đăng ký xe của người nước ngoài, không liên quan đến việc đề nghị hỗ trợ thực hiện nhiệm vụ của Cảnh sát giao thông."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 19841,
+    "completion_tokens": 2991,
+    "total_tokens": 22832,
+    "completion_tokens_details": {
+      "reasoning_tokens": 13036
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 113.11
+}

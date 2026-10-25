@@ -1,0 +1,246 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0031",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": false,
+        "conditions_correct": false,
+        "no_external_context": false,
+        "reason": "Văn bản trích dẫn (positive_visible) chỉ bắt đầu từ khoản 2 ('2. Xây dựng, thống nhất quản lý...') và hoàn toàn không nêu chủ thể thực hiện là ai; việc gán trách nhiệm này cho 'Cục Đăng kiểm Việt Nam' đòi hỏi phải sử dụng kiến thức/ngữ cảnh nằm ngoài đoạn trích.",
+        "negatives": [
+          {
+            "id": "s500_0031::neg::53eb8dea61bc",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nêu mức giá dịch vụ kiểm định lại xe cơ giới, xe máy chuyên dùng khi kiểm định vào ngày khác, không đề cập đến việc chia sẻ cơ sở dữ liệu."
+          },
+          {
+            "id": "s500_0031::neg::3aef204c08e7",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nêu mức giá dịch vụ kiểm định lại ngay trong ngày, không liên quan đến việc chia sẻ cơ sở dữ liệu đăng kiểm."
+          },
+          {
+            "id": "s500_0031::neg::49f3563d0f94",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích định nghĩa về hoạt động điều khiển giao thông đường bộ, không liên quan đến cơ sở dữ liệu kiểm định xe."
+          }
+        ]
+      },
+      {
+        "id": "s500_0032",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Nội dung trích dẫn nêu cụ thể thẩm quyền của Cảnh sát giao thông khi tuần tra kiểm soát được dừng phương tiện để kiểm tra các nội dung: chấp hành quy tắc giao thông, điều kiện phương tiện, điều kiện người điều khiển và các quy định bảo đảm trật tự, an toàn giao thông đường bộ.",
+        "negatives": [
+          {
+            "id": "s500_0032::neg::ac3f1c1420b6",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích chỉ đề cập đến việc huy động các lực lượng khác trong Công an nhân dân phối hợp tuần tra kiểm soát, không nêu nội dung kiểm tra khi dừng phương tiện."
+          },
+          {
+            "id": "s500_0032::neg::2dbeb3d2eed3",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về trách nhiệm xây dựng kế hoạch tuần tra, kiểm soát, không đề cập đến các nội dung được kiểm tra khi dừng xe."
+          },
+          {
+            "id": "s500_0032::neg::14431a3b5700",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định mức xử phạt đối với cơ sở đào tạo lái xe sử dụng xe tập lái không có hoặc hết hạn giấy phép, không liên quan."
+          }
+        ]
+      },
+      {
+        "id": "s500_0033",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Nội dung trích dẫn nêu trực tiếp và đầy đủ những gì được bàn giao cho người quản lý, sử dụng đường chính (đoạn đường chính trong khu vực nút giao và 01 bộ bản vẽ hoàn công nút giao) cùng mục đích bàn giao (phục vụ quản lý, vận hành, khai thác và bảo trì nút giao đấu nối).",
+        "negatives": [
+          {
+            "id": "s500_0033::neg::eaeefb74772f",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về việc cho phép tồn tại nút giao hiện hữu khi chưa làm đường bên/đường gom, không đề cập đến việc bàn giao nút giao đấu nối."
+          },
+          {
+            "id": "s500_0033::neg::980eb38c63ea",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định điều kiện tồn tại và khắc phục an toàn giao thông cho nút giao hiện hữu, không đề cập đến nội dung bàn giao nút giao đấu nối."
+          },
+          {
+            "id": "s500_0033::neg::83ee0c4a8c70",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định xử phạt vi phạm hành chính đối với trung tâm sát hạch lái xe, hoàn toàn không liên quan đến việc bàn giao đường chính hay nút giao."
+          }
+        ]
+      },
+      {
+        "id": "s500_0034",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích trả lời trọn vẹn cả hai vế của câu hỏi: kiểm định mang tính giám định kỹ thuật theo yêu cầu thu không vượt quá 3 lần mức giá quy định tại Biểu 1, và thiết bị nâng nếu chỉ kiểm định phần di chuyển thì giá thu bằng 40% mức giá quy định tại Biểu 2.",
+        "negatives": [
+          {
+            "id": "s500_0034::neg::e37b03f67fa8",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định tiêu chuẩn của giảng viên đào tạo thẩm tra viên an toàn giao thông, không liên quan đến mức giá kiểm định."
+          },
+          {
+            "id": "s500_0034::neg::c1b4c5c2d6c1",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nêu mức giá kiểm định lại đối với thiết bị không đạt chuẩn sau 01 ngày và trong hạn 7 ngày (50% Biểu 2), không trả lời về giám định kỹ thuật theo yêu cầu hay tỷ lệ giá kiểm định phần di chuyển của thiết bị nâng."
+          },
+          {
+            "id": "s500_0034::neg::81dfd67c5b33",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về mức giá kiểm định lại thiết bị không đạt chuẩn trong thời hạn 07 ngày (50% Biểu 2), không hỗ trợ các nội dung được hỏi trong câu hỏi."
+          }
+        ]
+      },
+      {
+        "id": "s500_0035",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu rõ giải pháp khi máy tính chưa kết nối mạng WAN: cơ quan có thẩm quyền sử dụng thiết bị có chức năng lưu trữ thông tin bảo đảm an ninh, an toàn để lưu trữ thông tin người dự kiểm tra.",
+        "negatives": [
+          {
+            "id": "s500_0035::neg::77b415205e0e",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về phòng kiểm tra và yêu cầu máy tính có kết nối mạng WAN, không quy định cách xử lý lưu thông tin khi máy tính chưa có kết nối mạng WAN."
+          },
+          {
+            "id": "s500_0035::neg::69eb3ff4af41",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định việc xử lý đối với trường hợp quá thời hạn giải quyết vi phạm hành chính, không liên quan đến việc kiểm tra kiến thức hay mạng WAN."
+          },
+          {
+            "id": "s500_0035::neg::5d0eaafc3ed1",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về phần đất để bảo vệ, bảo trì bến phà đường bộ và cầu phao, hoàn toàn không liên quan."
+          }
+        ]
+      },
+      {
+        "id": "s500_0036",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích xác định trực tiếp mức phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với cơ sở đào tạo lái xe sử dụng xe tập lái không có giấy phép xe tập lái.",
+        "negatives": [
+          {
+            "id": "s500_0036::neg::0d2f485fbe07",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về thủ tục tước quyền sử dụng giấy phép và xử phạt nhiều hành vi vi phạm, không quy định mức phạt tiền đối với hành vi sử dụng xe tập lái không có giấy phép."
+          },
+          {
+            "id": "s500_0036::neg::c45176518886",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích giao Chính phủ quy định chi tiết về đào tạo lái xe và cấp/thu hồi giấy phép xe tập lái, không quy định chế tài xử phạt hành chính."
+          },
+          {
+            "id": "s500_0036::neg::5d0eaafc3ed1",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về đất bảo vệ bến phà, cầu phao đường bộ, không liên quan đến đào tạo lái xe."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 18039,
+    "completion_tokens": 3055,
+    "total_tokens": 21094,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10764
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 94.47
+}

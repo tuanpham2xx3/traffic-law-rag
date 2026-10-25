@@ -1,6 +1,6 @@
 import copy
 import unittest
-from tools.data.full_semantic_audit import adjudicate, review_matches, valid_duplicate_decision
+from tools.data.full_semantic_audit import adjudicate, review_matches, valid_duplicate_decision, duplicate_components
 
 
 class AuditContractTests(unittest.TestCase):
@@ -49,6 +49,11 @@ class AuditContractTests(unittest.TestCase):
         for field,value in [('remove','c'),('decision','maybe'),('keep','b'),('reason','')]:
             bad=dict(d);bad[field]=value
             self.assertFalse(valid_duplicate_decision(bad,{'a','b','c'}))
+
+    def test_duplicate_graph_resolves_transitive_edges_without_losing_member(self):
+        ds=[{'a':'b','b':'c','decision':'duplicate'}, {'a':'a','b':'c','decision':'duplicate'},
+            {'a':'d','b':'a','decision':'distinct'}]
+        self.assertEqual(duplicate_components(ds),[['a','b','c']])
 
 
 if __name__=='__main__':unittest.main()

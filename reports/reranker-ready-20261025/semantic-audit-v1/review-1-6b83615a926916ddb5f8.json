@@ -1,0 +1,238 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0158",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nguồn nêu rõ mức giá lập hồ sơ phương tiện đối với xe cơ giới được miễn kiểm định lần đầu là 46.000 đồng/xe và mức giá này chưa bao gồm thuế giá trị gia tăng.",
+        "negatives": [
+          {
+            "id": "s500_0158::neg::043d969d8e13",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích đề cập đến báo cáo thẩm định điều chỉnh báo cáo nghiên cứu khả thi dự án đầu tư, không liên quan đến giá lập hồ sơ kiểm định xe cơ giới."
+          },
+          {
+            "id": "s500_0158::neg::5be566e8f010",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về nội dung tư vấn thẩm tra an toàn giao thông đường bộ, không liên quan đến chi phí lập hồ sơ phương tiện miễn kiểm định."
+          },
+          {
+            "id": "s500_0158::neg::90113ca971a8",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về thoát nước từ công trình kết cấu hạ tầng đường bộ qua bất động sản liền kề, không liên quan đến giá dịch vụ đăng kiểm xe."
+          }
+        ]
+      },
+      {
+        "id": "s500_0159",
+        "answerable": true,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn văn bản nguồn có câu trả lời đầy đủ (tạm thời đình chỉ hoạt động, kiến nghị cơ quan có thẩm quyền điều chỉnh phương án), tuy nhiên dữ kiện (fact) chỉ là tiêu đề mô tả chủ đề chứ không chứa nội dung trả lời cụ thể, do đó fact không được công nhận và chưa hoàn chỉnh.",
+        "negatives": [
+          {
+            "id": "s500_0159::neg::a4265bb3598c",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nêu quy định về mục đích sử dụng lòng đường, vỉa hè và thủ tục xin phép sử dụng tạm thời, không đề cập đến trách nhiệm xử lý của CSGT khi việc sử dụng không bảo đảm an ninh, trật tự."
+          },
+          {
+            "id": "s500_0159::neg::0c77e13a990b",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định trách nhiệm gửi thông báo của cơ quan cấp phép vận chuyển hàng nguy hiểm cho CSGT, không liên quan đến việc sử dụng lòng đường, vỉa hè."
+          },
+          {
+            "id": "s500_0159::neg::144a749a9f1d",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về vị trí dán tem kiểm định trên xe cơ giới, không liên quan đến câu hỏi."
+          }
+        ]
+      },
+      {
+        "id": "s500_0160",
+        "answerable": true,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Nguồn văn bản có thông tin trả lời cụ thể về trách nhiệm của cơ quan chủ trì, nhưng câu fact chỉ là tiêu đề mô tả chủ đề, thiếu toàn bộ vị ngữ/nội dung hành động cụ thể nên không được hỗ trợ và không trả lời trọn vẹn câu hỏi.",
+        "negatives": [
+          {
+            "id": "s500_0160::neg::837c901be51d",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nêu việc thỏa thuận điều chỉnh dự án đối tác công tư để mở rộng nâng cấp cao tốc, không đề cập đến trách nhiệm cơ quan chủ trì khi tách dự án thành các tiểu dự án."
+          },
+          {
+            "id": "s500_0160::neg::55d7e985146a",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nói về điều kiện nhà đầu tư hiện hữu đề xuất nâng cấp cao tốc, không liên quan đến trách nhiệm khi tách tiểu dự án."
+          },
+          {
+            "id": "s500_0160::neg::552d7e86cc8e",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về hóa đơn chứng từ cung cấp dịch vụ của đơn vị đăng kiểm, không liên quan đến dự án cao tốc."
+          }
+        ]
+      },
+      {
+        "id": "s500_0161",
+        "answerable": true,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Văn bản nguồn trả lời cụ thể rằng giá kiểm định lại sau 7 ngày được tính như kiểm định lần đầu. Tuy nhiên, fact được cung cấp chỉ là một cụm danh từ mô tả chủ đề mà không nêu kết quả tính giá, do đó fact không được hỗ trợ và không trả lời đầy đủ câu hỏi.",
+        "negatives": [
+          {
+            "id": "s500_0161::neg::2e4eb482ebef",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nói về nguyên tắc hợp tác quốc tế về trật tự an toàn giao thông đường bộ, không liên quan đến giá dịch vụ kiểm định xe máy chuyên dùng."
+          },
+          {
+            "id": "s500_0161::neg::3aef204c08e7",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích chỉ quy định giá dịch vụ kiểm định lại đối với trường hợp kiểm định lại ngay trong ngày (tối đa bằng 50%), không quy định mức tính giá khi kiểm định lại sau 7 ngày."
+          }
+        ]
+      },
+      {
+        "id": "s500_0162",
+        "answerable": true,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Văn bản nguồn trả lời rõ điểm đạt yêu cầu phải bằng với điểm sát hạch lý thuyết đạt yêu cầu đối với từng hạng tương ứng. Tuy nhiên, fact đưa ra chỉ là tiêu đề chủ đề thiếu nội dung khẳng định mức điểm cụ thể, do đó không được hỗ trợ và không hoàn chỉnh.",
+        "negatives": [
+          {
+            "id": "s500_0162::neg::1013326ca109",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về thời gian kiểm tra và đề kiểm tra lý thuyết, không nêu mức điểm để kết quả kiểm tra kiến thức pháp luật được công nhận đạt yêu cầu."
+          },
+          {
+            "id": "s500_0162::neg::4102038e783d",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích chỉ liệt kê các nội dung kiểm tra (lý thuyết và mô phỏng tình huống), không quy định mức điểm chuẩn đạt yêu cầu."
+          },
+          {
+            "id": "s500_0162::neg::6d8d186b13de",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về trách nhiệm cung cấp thông tin của người gây tai nạn giao thông, hoàn toàn không liên quan đến điểm kiểm tra cấp lại giấy phép lái xe."
+          }
+        ]
+      },
+      {
+        "id": "s500_0163",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nguồn nêu rõ ràng và trực tiếp: khi Chủ tịch UBND cấp xã hoặc cấp tỉnh ra quyết định xử phạt vi phạm hành chính có trừ điểm GPLX thì Trưởng phòng Cảnh sát giao thông Công an cấp tỉnh chịu trách nhiệm cập nhật dữ liệu.",
+        "negatives": [
+          {
+            "id": "s500_0163::neg::b1b4d6b2ad8a",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về thủ tục giao UBND cấp tỉnh quản lý quốc lộ, không liên quan đến việc cập nhật dữ liệu trừ điểm giấy phép lái xe."
+          },
+          {
+            "id": "s500_0163::neg::57df00c392cf",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định trách nhiệm quản lý kết cấu hạ tầng đường bộ và mốc lộ giới hành lang an toàn, không liên quan đến trừ điểm GPLX."
+          },
+          {
+            "id": "s500_0163::neg::49f3563d0f94",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích định nghĩa về hoạt động điều khiển giao thông đường bộ, không liên quan đến việc cập nhật trừ điểm bằng lái."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15956,
+    "completion_tokens": 2910,
+    "total_tokens": 18866,
+    "completion_tokens_details": {
+      "reasoning_tokens": 9352
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 92.28
+}

@@ -1,0 +1,237 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0037",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nguồn nêu rõ các đặc điểm cơ bản cần ghi trong quyết định tịch thu cấp cho từng xe gồm: Nhãn hiệu, số loại, loại xe, số máy, số khung, dung tích xi lanh, năm sản xuất (đối với xe quy định niên hạn sử dụng).",
+        "negatives": [
+          {
+            "id": "s500_0037::neg::61e95d292186",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích đề cập đến hồ sơ xe thuộc diện tồn đọng tại kho bãi hải quan và dẫn chiếu chung tới quy định có quyết định tịch thu, không nêu các đặc điểm cơ bản phải ghi trong quyết định."
+          },
+          {
+            "id": "s500_0037::neg::d6a861d7018a",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích chỉ quy định về loại hóa đơn đối với trường hợp xe tịch thu theo quy định pháp luật, không đề cập nội dung ghi trên quyết định tịch thu."
+          },
+          {
+            "id": "s500_0037::neg::ddd8aefb2659",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về nội dung quy hoạch kết cấu hạ tầng giao thông đường bộ, cảng biển, đường sắt, không liên quan đến quyết định tịch thu phương tiện."
+          }
+        ]
+      },
+      {
+        "id": "s500_0038",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích nêu cụ thể đơn vị đăng kiểm sử dụng hóa đơn cung ứng dịch vụ theo Nghị định số 123/2020/NĐ-CP và Thông tư số 78/2021/TT-BTC.",
+        "negatives": [
+          {
+            "id": "s500_0038::neg::4b8a99e08194",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về điều tra, giải quyết tai nạn giao thông đường bộ, hoàn toàn không liên quan đến hóa đơn dịch vụ của đơn vị đăng kiểm."
+          },
+          {
+            "id": "s500_0038::neg::6d8d186b13de",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định trách nhiệm của người điều khiển phương tiện khi gây ra tai nạn giao thông, không liên quan đến câu hỏi."
+          },
+          {
+            "id": "s500_0038::neg::5d0eaafc3ed1",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về phần đất bảo vệ, bảo trì hầm, bến phà, cầu phao đường bộ, không liên quan đến hóa đơn của đơn vị đăng kiểm."
+          }
+        ]
+      },
+      {
+        "id": "s500_0039",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Nguồn cung cấp đầy đủ thông tin: trong trường hợp cần thiết khi thấy không bảo đảm trật tự, an toàn giao thông, Cảnh sát giao thông thực hiện các biện pháp chỉ huy, điều khiển giao thông đường bộ hoặc tạm thời đình chỉ hoạt động giao thông tuyến đường.",
+        "negatives": [
+          {
+            "id": "s500_0039::neg::5796ca09daa9",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích chỉ nêu điểm a khoản 1 về việc xử lý, khắc phục trong phạm vi quản lý hoặc kiến nghị cơ quan quản lý, không quy định biện pháp trong trường hợp cần thiết khi thấy không bảo đảm trật tự, an toàn giao thông (điểm b)."
+          },
+          {
+            "id": "s500_0039::neg::0c77e13a990b",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định trách nhiệm gửi thông báo của cơ quan cấp phép vận chuyển hàng hóa nguy hiểm, không liên quan đến tình huống trực tiếp phát hiện nguy cơ mất an toàn công trình đường bộ."
+          },
+          {
+            "id": "s500_0039::neg::33dee890d51e",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nói về thủ tục chuyển quyền sở hữu xe kèm biển số trúng đấu giá, không liên quan đến thẩm quyền của Cảnh sát giao thông đối với công trình đường bộ."
+          }
+        ]
+      },
+      {
+        "id": "s500_0040",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Nguồn quy định rõ: đối với trường hợp trước khi đưa đường bộ xây dựng mới, nâng cấp, cải tạo vào khai thác, bên thẩm định có trách nhiệm điều chỉnh, bổ sung các nội dung cần thiết nhằm bảo đảm an toàn giao thông trước khi đưa đường bộ vào khai thác; điều chỉnh bổ sung phương án tổ chức giao thông đường cao tốc trong quá trình lập, phê duyệt.",
+        "negatives": [
+          {
+            "id": "s500_0040::neg::da59a78c0a37",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích này nêu các công việc áp dụng cho giai đoạn 'đường bộ đang khai thác' (điểm b), không phải trường hợp 'trước khi đưa đường bộ xây dựng mới, nâng cấp, cải tạo vào khai thác' (điểm a)."
+          },
+          {
+            "id": "s500_0040::neg::277da88ee871",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về việc xây dựng đường gom, đường bên, đường nhánh trong dự án xây dựng đường bộ, không nêu trách nhiệm của bên thẩm định an toàn giao thông."
+          },
+          {
+            "id": "s500_0040::neg::92f532e60348",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích nói về diện tích tối thiểu của cơ sở kiểm định khí thải xe mô tô, xe gắn máy, không liên quan đến thẩm định an toàn giao thông đường bộ."
+          }
+        ]
+      },
+      {
+        "id": "s500_0041",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Nguồn nêu trực tiếp và đầy đủ: nếu việc kiểm định lại tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên thì miễn thu đối với lần 1 và 2; từ lần thứ 3 trở đi mỗi lần thu bằng 50% mức giá quy định tại Biểu 2.",
+        "negatives": [
+          {
+            "id": "s500_0041::neg::7fdec7192173",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về các cấu thành của hệ thống quản lý giao thông thông minh, không đề cập đến giá kiểm định xe máy chuyên dùng."
+          },
+          {
+            "id": "s500_0041::neg::fc4e95b3b4ec",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về mức giá khi kiểm định lại được tiến hành sau 7 ngày tính từ ngày kiểm định lần đầu (điểm c), chứ không phải trong cùng ngày cùng giờ làm việc (điểm a)."
+          }
+        ]
+      },
+      {
+        "id": "s500_0042",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Đoạn trích xác định rõ kinh phí tổ chức kiểm tra kiến thức được bố trí từ nguồn: khoản thu tiền xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và tiền đấu giá biển số xe sau khi nộp vào ngân sách nhà nước.",
+        "negatives": [
+          {
+            "id": "s500_0042::neg::4102038e783d",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về nội dung kiểm tra lý thuyết và mô phỏng, không đề cập đến nguồn kinh phí tổ chức kiểm tra."
+          },
+          {
+            "id": "s500_0042::neg::77b415205e0e",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về tiêu chuẩn cơ sở vật chất, thiết bị của phòng kiểm tra kiến thức, không đề cập đến nguồn kinh phí bố trí."
+          },
+          {
+            "id": "s500_0042::neg::7aa985e4702d",
+            "support": "none",
+            "supported_fact_indices": [],
+            "uncertain": false,
+            "needs_external_context": false,
+            "reason": "Đoạn trích quy định về việc không trừ điểm giấy phép lái xe khi đang bị tước quyền sử dụng, hoàn toàn không liên quan đến kinh phí kiểm tra kiến thức pháp luật."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 10430,
+    "completion_tokens": 2999,
+    "total_tokens": 13429,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3384
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 45.27
+}
