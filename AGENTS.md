@@ -26,6 +26,7 @@ Mỗi mẫu phải lưu câu hỏi tự nhiên, intent/topic/style, từng requi
 - Không sửa số tiền, đối tượng hoặc điều khoản trong luật để bịa negative. Không nhận câu trùng ý chỉ để đủ số lượng; kiểm trùng và ghi hạn chế của phương pháp dedup.
 - Tách train/validation/test theo source group/quan hệ nguồn đã khóa. Không dùng Gold/heldout làm train positive hoặc negative; không sinh paraphrase để che thiếu độ phủ evaluation.
 - LLM judge PASS chỉ tạo nhãn Silver, không chứng nhận đúng 100%. Giữ raw response, packet/hash, reviewer và phiên bản; Codex duyệt phải ghi Codex, không giả kết quả Gemini/API.
+- Khi resume/freeze, không tin riêng cờ `qualified`, `accepted` hoặc `PASS` trong file tổng hợp: dựng lại quyết định từ packet/raw, model/prompt/revision hiện hành và đầy đủ ID nguồn. Boolean phải đúng kiểu (`"false"` không phải false, boolean không được dùng làm index). Artifact duyệt semantic và split/registry phải được kiểm hash, không được bỏ qua bằng một ghi chú duyệt cuối chung chung. Bộ đếm lỗi provider phải sống qua restart; chỉ reset theo kết quả thành công thật hoặc recovery có ghi bằng chứng.
 - Đủ 500 positive không đồng nghĩa train-ready. Chỉ mở train khi audit nhãn/nguồn/token/split đạt, có validation/test độc lập và baseline trên cùng giao thức đánh giá. Chỉ đưa model lên VPS sau khi validation, ONNX/INT8 parity và tài nguyên đạt gate; không thay production để thử dữ liệu chưa nghiệm thu.
 
 ## graphify — hướng dẫn sử dụng

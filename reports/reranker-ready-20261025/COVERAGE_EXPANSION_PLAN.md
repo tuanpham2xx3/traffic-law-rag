@@ -2,7 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans hoặc superpowers:subagent-driven-development. Đọc AGENTS.md và file này trước khi làm; đánh dấu checkpoint, ghi bằng chứng rồi đi tiếp, không hỏi lại lựa chọn đã khóa.
 
-**Ngày:** 2026-10-26. **Trạng thái:** PLAN_READY — chưa sinh câu mới trong lượt lập kế hoạch.
+**Ngày:** 2026-10-26. **Trạng thái:** IN_PROGRESS — người dùng đã duyệt triển khai.
+
+**Chốt nối tiếp:** mốc train đầu tiên550 câu (378 cũ +tối đa172 câu mới đạt), nếu inventory đủ nghiệp vụ;800 chỉ xem xét sau evaluation/learning curve, không tự mở trong campaign này. Thực thi P0→pilot40→wave50→audit/freeze liên tục đến PASS/STOP. Giữ trần200 câu mới/budget như cơ chế an toàn; không dùng paraphrase để lấp550.
+
+**Điểm dừng theo chốt550:** Khi đủ550 mẫu đạt audit, khóa edition và báo phần atom còn thiếu; `PASS_TARGET550` không đồng nghĩa `PASS_COVERAGE_SCOPE_COMPLETE`. Không tự sinh lên578/800 để xóa backlog. Nếu thiếu nguồn hợp lệ hoặc hết budget thì chốt số thực và STOP_NOT_MET_TARGET550. Evaluation/training vẫn là nhánh sau.
 
 **Goal:** Bổ sung câu train có nghiệp vụ mới và phân bố hợp lý, dựa trên khoảng trống đã kiểm chứng; không tăng số bằng paraphrase. Đưa ra bản khóa có độ phủ đo được, lý do loại và tiêu chí dừng rõ ràng.
 
@@ -156,4 +160,4 @@ Chỉ khi train edition khóa + evaluation độc lập đủ + runtime query co
 - Đã đọc artifact audit và dùng graphify query định vị công cụ; chưa gọi author/Gemini, chưa train/deploy.
 - Preflight read-only baseline xác nhận334 nguồn cấu trúc,54 chưa dùng,127 families; các số khác với số family trong bộ498 được tách mẫu số rõ ràng.
 - Review độc lập chỉ ra metadata appendix/table rỗng, placeholder bảng không phải dữ kiện giá và quota source-count không đo novelty; đã đưa thành gate P0/P1. Chọn coverage-driven thay vì đếm đủ500 hoặc cân đều PDF.
-- Trạng thái hiện tại: PLAN_READY. Khi được yêu cầu triển khai, bắt đầu P0; chỉ tiếp tục P1 sau gate inventory, không chạy lại generator500 cũ ngay.
+- Trạng thái cập nhật 2026-10-26: IN_PROGRESS tại P0. Structural inventory đã tạo, atom extraction/judge đang chạy; chưa mở P1 hoặc sinh câu mới. Chi tiết lệnh, metric và kiểm thử ở `../reranker-coverage-20261026/progress.md`; không chạy lại generator500 cũ.
