@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0268",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi dạng noisy phù hợp với phong cách viết tắt/không dấu thường gặp.",
+          "Nội dung câu trả lời hoàn toàn chính xác và được trích xuất trực tiếp từ điểm b khoản 1 Điều 29 của nguồn."
+        ]
+      },
+      {
+        "id": "s500_0269",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": false,
+        "reasons": [
+          "Câu hỏi trùng lặp bản chất về ý định người dùng, phạm vi và thông tin cần trả lời với câu hỏi Gold pg100_046 (cùng hỏi về biện pháp xử lý khi kiểm định/kiểm tra lại hạng mục, thiết bị hạ tầng cao tốc mà không bảo đảm chất lượng và an toàn theo điểm b khoản 2 Điều 54 Nghị định 165/2024/NĐ-CP)."
+        ]
+      },
+      {
+        "id": "s500_0270",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi tự nhiên, rõ ràng về ngoại lệ đối với GPLX quốc tế do Việt Nam cấp.",
+          "Khác biệt hoàn toàn về mục đích và nội dung với các câu hỏi Gold lân cận (H3-006 hỏi về thời hạn tước, gqv2_val_029 hỏi về thời hạn và giấy tờ kèm theo khi lái xe).",
+          "Câu trả lời chuẩn xác theo điểm g khoản 1 Điều 5."
+        ]
+      },
+      {
+        "id": "s500_0271",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi và câu trả lời bám sát quy định tại điểm a khoản 2 Điều 1 Thông tư 51/2025/TT-BCA về các loại xe thuộc thẩm quyền đăng ký của Phòng Cảnh sát giao thông.",
+          "Thông tin đầy đủ, chính xác, không thừa thiếu so với nguồn trích."
+        ]
+      },
+      {
+        "id": "s500_0272",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi trực tiếp, xác định rõ đối tượng xe sản xuất, lắp ráp trong nước theo điểm c khoản 2 Điều 18 Thông tư 47/2024/TT-BGTVT.",
+          "Câu trả lời chính xác, đầy đủ và căn cứ chuẩn xác theo dữ liệu nguồn."
+        ]
+      },
+      {
+        "id": "s500_0273",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi tự nhiên và chuẩn xác về trách nhiệm ban hành quy chuẩn kỹ thuật quốc gia về thiết bị an toàn cho trẻ em của Bộ Giao thông vận tải theo khoản 3 Điều 87.",
+          "Phân biệt rõ ràng với câu hỏi Gold pg100_064 (về thẩm quyền của Bộ trưởng Bộ Công an liên quan đến thiết bị kiểm tra tải trọng)."
+        ]
+      },
+      {
+        "id": "s500_0274",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi multi_intent gồm đúng 2 vế hỏi rõ rệt (trách nhiệm lập hồ sơ của Cục Đường bộ Việt Nam và của Sở Xây dựng).",
+          "Câu trả lời đáp ứng đầy đủ cả 2 vế với 2 sự thật tương ứng được trích xuất chính xác từ khoản 3 Điều 3 Nghị định 241/2026/NĐ-CP."
+        ]
+      },
+      {
+        "id": "s500_0344",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Đã khắc phục lỗi trùng lặp ở vòng trước; nội dung câu hỏi mới tập trung vào 2 trường hợp loại trừ của dự án đầu tư trạm dừng nghỉ theo điểm d khoản 2 Điều 4 Nghị định 115/2024/NĐ-CP (được sửa đổi tại khoản 4 Điều 1).",
+          "Đảm bảo đúng yêu cầu multi_intent với 2 ý hỏi độc lập và 2 dữ kiện bắt buộc được hỗ trợ nguyên văn từ nguồn."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15457,
+    "completion_tokens": 1398,
+    "total_tokens": 16855,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5674
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 54.91
+}

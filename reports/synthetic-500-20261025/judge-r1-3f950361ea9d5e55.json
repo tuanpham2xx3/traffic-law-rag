@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0048",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi thuộc loại noisy (viết không dấu, viết tắt 'dc') nhưng rõ nghĩa, hoàn toàn có thể trả lời được dựa vào khoản 3 Điều 3.",
+          "Câu trả lời phản ánh chính xác và đầy đủ căn cứ xác định chi phí phát sinh thêm theo đúng nội dung điều luật quy định.",
+          "Không có câu hỏi trùng trong danh sách gold."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 3654,
+    "completion_tokens": 187,
+    "total_tokens": 3841,
+    "completion_tokens_details": {
+      "reasoning_tokens": 780
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 13.7
+}

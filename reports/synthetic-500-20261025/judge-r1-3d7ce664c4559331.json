@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0451",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi và câu trả lời hoàn toàn phù hợp với nội dung khoản 5 Điều 47 Luật Đường bộ 2024 về thẩm quyền và điều kiện phê duyệt điều chỉnh tiểu dự án, dự án thành phần.",
+          "Thông tin trích dẫn chính xác, đầy đủ và văn phong tự nhiên phù hợp thể loại."
+        ]
+      },
+      {
+        "id": "s500_0452",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi trực tiếp và câu trả lời bám sát quy định tại khoản 1 Điều 74 Luật Trật tự, an toàn giao thông đường bộ 2024.",
+          "Nội dung đầy đủ các chủ thể và phương thức thực hiện chỉ huy giao thông đường bộ."
+        ]
+      },
+      {
+        "id": "s500_0453",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi và câu trả lời được hỗ trợ trực tiếp từ khoản 1 Điều 44 Luật Đường bộ 2024 về khái niệm và phương tiện được phép tham gia trên đường cao tốc.",
+          "Trích dẫn và sự kiện yêu cầu khớp với văn bản nguồn."
+        ]
+      },
+      {
+        "id": "s500_0454",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Đúng định dạng multi_intent với hai ý hỏi rõ ràng (thời điểm phải ở lại hiện trường và nơi trình báo khi rời đi do bị đe dọa).",
+          "Cả hai sự kiện đều được trích dẫn chính xác từ điểm b khoản 1 Điều 80 Luật Trật tự, an toàn giao thông đường bộ 2024."
+        ]
+      },
+      {
+        "id": "s500_0455",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi và câu trả lời phù hợp với khoản 3 Điều 61 Luật Đường bộ 2024 về giấy tờ bắt buộc (giấy vận tải).",
+          "Khác biệt rõ rệt về nội dung và ý định với câu hỏi tương đồng H3-014."
+        ]
+      },
+      {
+        "id": "s500_0456",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi rõ ràng, câu trả lời chính xác theo khoản 1 Điều 37 Luật Trật tự, an toàn giao thông đường bộ 2024 về xử lý biển số xe không được lựa chọn đấu giá.",
+          "Thông tin đầy đủ và chuẩn xác theo nguồn."
+        ]
+      },
+      {
+        "id": "s500_0457",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Nội dung trả lời liệt kê chính xác các trường hợp loại trừ trong cơ sở dữ liệu về hoạt động vận tải ô tô căn cứ điểm đ khoản 1 Điều 6 Luật Đường bộ 2024.",
+          "Văn phong tự nhiên, trích dẫn chính xác."
+        ]
+      },
+      {
+        "id": "s500_0458",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi dạng noisy (viết tắt, không dấu) hợp lý và có thể hiểu được.",
+          "Câu trả lời và sự kiện trích dẫn đúng thẩm quyền của Chính phủ theo khoản 7 Điều 60 Luật Trật tự, an toàn giao thông đường bộ 2024.",
+          "Hoàn toàn phân biệt với câu hỏi gold đối sánh (line-198-5)."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13286,
+    "completion_tokens": 1275,
+    "total_tokens": 14561,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4385
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 41.42
+}

@@ -1,0 +1,108 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0484",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Nội dung câu hỏi và câu trả lời hoàn toàn phù hợp với điểm d khoản 3 Điều 55 Luật Trật tự, an toàn giao thông đường bộ năm 2024.",
+          "Đúng định dạng multi_intent với 2 ý hỏi độc lập (bố trí phương tiện gì và bảo đảm điều gì) kèm 2 required facts tương ứng."
+        ]
+      },
+      {
+        "id": "s500_0485",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời phản ánh chính xác quy định tại khoản 2 Điều 40 Luật Đường bộ năm 2024 về các cơ quan, tổ chức được kết nối, chia sẻ dữ liệu với hệ thống quản lý giao thông thông minh.",
+          "Văn phong tự nhiên, thông tin đầy đủ, chính xác so với trích đoạn."
+        ]
+      },
+      {
+        "id": "s500_0486",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời nêu đúng quy định tại khoản 4 Điều 37 Luật Trật tự, an toàn giao thông đường bộ năm 2024 khi chỉ có một người đăng ký tham gia đấu giá.",
+          "Phong cách hỏi trực tiếp rõ ràng, câu trả lời đầy đủ và chuẩn xác theo nguồn."
+        ]
+      },
+      {
+        "id": "s500_0487",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi và câu trả lời đúng quy định về thời hạn 07 ngày làm việc tại điểm b khoản 4 Điều 3 Nghị định số 241/2026/NĐ-CP (sửa đổi Điều 7).",
+          "Số liệu và điều kiện ban hành quyết định hoàn toàn khớp với văn bản nguồn."
+        ]
+      },
+      {
+        "id": "s500_0488",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời nêu đúng khái niệm và mục đích của điều khiển giao thông đường bộ theo khoản 2 Điều 74 Luật Trật tự, an toàn giao thông đường bộ năm 2024.",
+          "Câu hỏi có dạng không dấu/viết tắt hợp lý (noisy), khác biệt hoàn toàn với các câu gold lân cận."
+        ]
+      },
+      {
+        "id": "s500_0489",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời liệt kê đầy đủ các loại đường (đường gom, đường bên, đường nhánh đã xây dựng) theo điểm c khoản 4 Điều 27 Nghị định số 165/2024/NĐ-CP.",
+          "Thông tin chính xác, câu hỏi trực diện, phạm vi chuẩn xác."
+        ]
+      },
+      {
+        "id": "s500_0490",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời nêu đầy đủ 2 biện pháp xử lý của Cảnh sát giao thông (tạm thời đình chỉ hoạt động, kiến nghị cơ quan có thẩm quyền điều chỉnh phương án sử dụng) theo điểm c khoản 3 Điều 77 Luật Trật tự, an toàn giao thông đường bộ năm 2024.",
+          "Phân biệt rõ ràng với câu hỏi lân cận H1-B037 (về thời hạn bổ sung hồ sơ)."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11415,
+    "completion_tokens": 1181,
+    "total_tokens": 12596,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3505
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 36.51
+}

@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0354",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi thuộc dạng multi_intent với 2 ý hỏi rõ ràng (thỏa thuận với ai và thỏa thuận về nội dung gì), có đầy đủ 2 dữ kiện cần thiết.",
+          "Nội dung câu trả lời hoàn toàn chính xác và bám sát đoạn trích tại Điều 46 Nghị định 165/2024/NĐ-CP.",
+          "Khác biệt rõ rệt với câu gold pg100_022 vốn chỉ hỏi về đối tượng thỏa thuận."
+        ]
+      },
+      {
+        "id": "s500_0359",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi trực tiếp, rõ ràng về chức năng của hệ thống quản lý, điều hành giao thông đường cao tốc.",
+          "Câu trả lời bám sát toàn bộ nội dung chức năng được quy định tại khoản 1 Điều 66 Nghị định 165/2024/NĐ-CP.",
+          "Thông tin đầy đủ, chính xác và được trích nguồn hợp lệ."
+        ]
+      },
+      {
+        "id": "s500_0368",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi dạng noisy (không dấu) dễ hiểu, phản ánh đúng tình huống thực tế.",
+          "Câu trả lời khẳng định có và trích dẫn chuẩn xác căn cứ tại khoản 4 Điều 37 Luật TTATGTĐB 2024.",
+          "Dữ kiện hoàn toàn khớp với văn bản nguồn."
+        ]
+      },
+      {
+        "id": "s500_0422",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi trực tiếp về mức phạt tiền tối đa của Trung đoàn trưởng Trung đoàn Cảnh sát cơ động.",
+          "Câu trả lời nêu đúng mức phạt tiền đến 15.000.000 đồng theo quy định tại điểm b khoản 4 Điều 43 Nghị định 168/2024/NĐ-CP.",
+          "Dữ kiện chính xác, không thừa thiếu."
+        ]
+      },
+      {
+        "id": "s500_0425",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi tự nhiên về trường hợp ngoại trừ thẩm quyền của Thanh tra đường bộ.",
+          "Câu trả lời chuẩn xác dựa trên quy định loại trừ tại khoản 2 Điều 83 Luật Đường bộ 2024 (trừ xe của Quân đội nhân dân làm nhiệm vụ quốc phòng).",
+          "Dữ kiện và phạm vi hoàn toàn phù hợp."
+        ]
+      },
+      {
+        "id": "s500_0463",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi tự nhiên, rõ ràng về nghĩa vụ của chủ sở hữu đất khi có hệ thống thoát nước đường bộ đi qua.",
+          "Câu trả lời thể hiện đúng quy định không được cản trở, ngăn chặn và phải dành một lối thoát nước thích hợp theo khoản 3 Điều 13 Luật Đường bộ 2024.",
+          "Nội dung đầy đủ, chính xác tuyệt đối theo nguồn."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11593,
+    "completion_tokens": 1074,
+    "total_tokens": 12667,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3723
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 36.3
+}

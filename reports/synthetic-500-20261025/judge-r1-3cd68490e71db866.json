@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0227",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi và câu trả lời hoàn toàn phù hợp và được trích xuất chính xác từ khoản 1 Điều 3 Thông tư 11/2024/TT-BGTVT.",
+          "Thông tin phân biệt rõ ràng các loại xe cơ giới được miễn kiểm định lần đầu, khác biệt với câu hỏi gold đối chiếu."
+        ]
+      },
+      {
+        "id": "s500_0228",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi dạng noisy (viết tắt, không dấu) rõ nghĩa và trả lời chính xác, đầy đủ theo điểm c khoản 4 Điều 11 Thông tư 13/2025/TT-BCA.",
+          "Toàn bộ dữ liệu về thẩm quyền tuyến đường và báo cáo của Công an cấp xã được trích xuất chuẩn xác."
+        ]
+      },
+      {
+        "id": "s500_0229",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Nội dung trả lời trực tiếp, đầy đủ các cấu thành của hệ thống quản lý, điều hành giao thông đô thị theo điểm c khoản 2 Điều 24 Nghị định 241/2026/NĐ-CP.",
+          "Độc lập hoàn toàn với câu hỏi gold về kết cấu hạ tầng đường bộ chung."
+        ]
+      },
+      {
+        "id": "s500_0230",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Mức phạt tiền tối đa đến 15.000.000 đồng của Trưởng Công an cấp huyện được nêu chính xác theo điểm b khoản 4 Điều 43 Nghị định 168/2024/NĐ-CP.",
+          "Câu hỏi tự nhiên, câu trả lời súc tích và đúng trọng tâm."
+        ]
+      },
+      {
+        "id": "s500_0231",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Thẩm quyền của Giám đốc Công an cấp tỉnh được xác định chính xác theo khoản 1 Điều 5 Thông tư 79/2024/TT-BCA.",
+          "Câu hỏi và câu trả lời tự nhiên, chuẩn xác, đầy đủ điều kiện quy định."
+        ]
+      },
+      {
+        "id": "s500_0232",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Trả lời chuẩn xác các văn bản quy định việc sử dụng hóa đơn dịch vụ của đơn vị đăng kiểm căn cứ theo khoản 2 Điều 4 Thông tư 11/2024/TT-BGTVT.",
+          "Văn phong trực tiếp, không chứa thông tin suy đoán."
+        ]
+      },
+      {
+        "id": "s500_0233",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời phản ánh đầy đủ các căn cứ huy động lực lượng khác trong CAND phối hợp với CSGT theo điểm b khoản 3 Điều 65 Luật TTATGTĐB 2024.",
+          "Khác biệt về phạm vi và bản chất hỏi so với câu gold (vốn hỏi về trang thiết bị)."
+        ]
+      },
+      {
+        "id": "s500_0234",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Đạt chuẩn multi_intent với 2 ý hỏi rõ ràng (số năm kinh nghiệm và số lượng công trình tối thiểu) cùng 2 sự kiện bắt buộc được đáp ứng đầy đủ.",
+          "Nội dung bám sát từng câu chữ tại điểm c khoản 3 Điều 35 Nghị định 165/2024/NĐ-CP."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12725,
+    "completion_tokens": 1305,
+    "total_tokens": 14030,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3294
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 35.53
+}

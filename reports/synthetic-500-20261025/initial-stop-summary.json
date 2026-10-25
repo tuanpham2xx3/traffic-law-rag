@@ -1,0 +1,50 @@
+{
+  "outcome": "STOP_NOT_MET",
+  "reason": "Three attempts exhausted or no source capacity.",
+  "target": 500,
+  "accepted": 493,
+  "pending": 7,
+  "train_admitted": 0,
+  "quotas": {
+    "sanctions": 77,
+    "registration": 66,
+    "inspection": 80,
+    "traffic_rules": 107,
+    "road_infrastructure": 112,
+    "fees": 32,
+    "license_points": 26
+  },
+  "accepted_by_topic": {
+    "sanctions": 74,
+    "registration": 66,
+    "inspection": 80,
+    "traffic_rules": 107,
+    "road_infrastructure": 108,
+    "fees": 32,
+    "license_points": 26
+  },
+  "accepted_by_style": {
+    "natural_language": 247,
+    "direct": 147,
+    "multi_intent": 49,
+    "noisy": 50
+  },
+  "provider_calls": 142,
+  "provider_failures": 3,
+  "usage": {
+    "prompt_tokens": 1833177,
+    "completion_tokens": 215540,
+    "total_tokens": 2048717
+  },
+  "source_groups_reserved": {
+    "test": 21,
+    "train": 124,
+    "validation": 21
+  },
+  "no_training_executed": true,
+  "limitations": [
+    "Same-model judge; automatic Silver, not human Gold.",
+    "No hard negatives, production retrieval back-check or model training yet.",
+    "Lexical source/Gold screens are incomplete for semantic or historical contamination."
+  ]
+}

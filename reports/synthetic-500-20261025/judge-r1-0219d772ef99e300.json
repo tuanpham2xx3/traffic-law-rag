@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0052",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi rõ ràng, trực tiếp (direct); câu trả lời trích xuất chính xác và đầy đủ thẩm quyền của Giám đốc Công an cấp tỉnh theo khoản 1 Điều 5 Thông tư 79/2024/TT-BCA."
+        ]
+      },
+      {
+        "id": "s500_0053",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi tự nhiên (natural_language); câu trả lời xác định đúng thời hạn 05 ngày và các thủ tục kèm theo căn cứ điểm b khoản 9 Điều 13 Nghị định 166/2024/NĐ-CP."
+        ]
+      },
+      {
+        "id": "s500_0054",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi kép (multi_intent) hỏi rõ 2 ý: thời điểm ở lại hiện trường và nơi trình báo khi rời đi; câu trả lời phản ánh đầy đủ, chính xác cả 2 ý theo điểm b khoản 1 Điều 80 Luật TTATGTĐB 2024."
+        ]
+      },
+      {
+        "id": "s500_0055",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi tự nhiên; câu trả lời bám sát điểm b khoản 2 Điều 47 Nghị định 165/2024/NĐ-CP về căn cứ xây dựng dự thảo phụ lục hợp đồng mở rộng, nâng cấp đường cao tốc."
+        ]
+      },
+      {
+        "id": "s500_0056",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi trực tiếp (direct); câu trả lời nêu đúng mức thu 50% mức giá quy định tại Biểu 2 căn cứ điểm b khoản 2 Điều 4 Văn bản hợp nhất 08/VBHN-BTC."
+        ]
+      },
+      {
+        "id": "s500_0057",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi tự nhiên; câu trả lời phản ánh chính xác nội dung kiểm tra gồm lý thuyết và mô phỏng theo khoản 1 Điều 6 (sửa đổi) tại Thông tư 13/2025/TT-BCA; hoàn toàn phân biệt về đối tượng và nội dung hỏi so với các câu gold lân cận."
+        ]
+      },
+      {
+        "id": "s500_0058",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi có nhiễu (không dấu, cách viết tắt 'ak' - noisy); câu trả lời liệt kê đầy đủ, chính xác danh mục trang thiết bị, dụng cụ phải buộc lắp đặt theo điểm i khoản 1 Điều 1 Nghị định 238/2026/NĐ-CP."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12071,
+    "completion_tokens": 1066,
+    "total_tokens": 13137,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3419
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 33.44
+}

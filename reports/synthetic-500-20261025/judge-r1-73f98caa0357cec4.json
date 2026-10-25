@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0012",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi và câu trả lời hoàn toàn chính xác theo khoản 2 Điều 20 sửa đổi, bổ sung Điều 47 trong văn bản nguồn.",
+          "Thông tin đầy đủ, văn phong trực tiếp (direct) rõ ràng, đã khắc phục lỗi trùng lặp ở lượt trước."
+        ]
+      },
+      {
+        "id": "s500_0033",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi và câu trả lời phù hợp với điểm c khoản 3 Điều 30 được sửa đổi, bổ sung tại Điều 16 của văn bản nguồn.",
+          "Nội dung trả lời thể hiện đầy đủ đối tượng bàn giao và mục đích sử dụng, văn phong tự nhiên (natural_language)."
+        ]
+      },
+      {
+        "id": "s500_0034",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi đạt chuẩn multi_intent gồm 2 ý hỏi độc lập và đòi hỏi 2 sự kiện riêng biệt từ văn bản nguồn (khoản 4 Điều 4 và ghi chú ** tại Biểu 2).",
+          "Câu trả lời chuẩn xác số liệu và căn cứ từ nguồn."
+        ]
+      },
+      {
+        "id": "s500_0035",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Thông tin hỏi và trả lời được đối chiếu chính xác từ điểm c khoản 1 Điều 5 Thông tư 65/2024/TT-BCA.",
+          "Văn phong tự nhiên (natural_language), trả lời đầy đủ và trung thực."
+        ]
+      },
+      {
+        "id": "s500_0036",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi trực tiếp (direct), hỏi đúng hành vi và mức phạt tiền được nêu tại khoản 3 và điểm b khoản 3 Điều 39 Nghị định 168/2024/NĐ-CP (5.000.000 đồng đến 10.000.000 đồng).",
+          "Dữ liệu đầy đủ và chính xác."
+        ]
+      },
+      {
+        "id": "s500_0037",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi và câu trả lời bám sát điểm a khoản 3 Điều 11 Thông tư 79/2024/TT-BCA.",
+          "Liệt kê chính xác và đầy đủ các đặc điểm cơ bản phải ghi trong quyết định tịch thu theo nguồn trích dẫn."
+        ]
+      },
+      {
+        "id": "s500_0038",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Phong cách viết dạng noisy (không dấu) tự nhiên, dễ hiểu.",
+          "Câu trả lời dẫn đúng 2 văn bản quy định tại khoản 2 Điều 4 Thông tư 11/2024/TT-BGTVT (Nghị định số 123/2020/NĐ-CP và Thông tư số 78/2021/TT-BTC)."
+        ]
+      },
+      {
+        "id": "s500_0039",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Nội dung câu hỏi và câu trả lời hoàn toàn phù hợp với điểm b khoản 1 Điều 79 Luật TTATGTĐB 2024.",
+          "Khác biệt rõ ràng về chủ thể (Cảnh sát giao thông) và thẩm quyền chỉ huy/đình chỉ giao thông so với câu hỏi trong neighbors_gold."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13366,
+    "completion_tokens": 1292,
+    "total_tokens": 14658,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3516
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 36.72
+}

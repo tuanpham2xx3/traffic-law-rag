@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0307",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi và câu trả lời hoàn toàn phù hợp và được xác thực đầy đủ theo quy định tại điểm a khoản 1 Điều 10 Thông tư 47/2024/TT-BGTVT.",
+          "Thông tin về việc lập phiếu kiểm soát kiểm định (Phụ lục IV) và tiến hành kiểm tra, đánh giá xe chính xác theo nguồn.",
+          "Phong cách tự nhiên (natural_language) phù hợp và khác biệt với các câu gold lân cận."
+        ]
+      },
+      {
+        "id": "s500_0308",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi dạng noisy (viết tắt 'ko', không dấu 'e', 'cho e hoi') thực tế và dễ hiểu.",
+          "Nội dung trả lời chính xác, trích xuất đầy đủ từ khoản 3 Điều 81 Luật Trật tự, an toàn giao thông đường bộ 2024 về trách nhiệm bảo quản và chuyển mẫu máu khi không đủ điều kiện xét nghiệm."
+        ]
+      },
+      {
+        "id": "s500_0309",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi trực tiếp, rõ ràng.",
+          "Câu trả lời phản ánh đầy đủ nơi nhận và nơi công khai quyết định thu hồi giấy chấp thuận theo điểm a khoản 3 Điều 42 Nghị định 165/2024/NĐ-CP."
+        ]
+      },
+      {
+        "id": "s500_0310",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Nội dung trả lời đúng trọng tâm trường hợp chủ phương tiện là tổ chức không hợp tác và giải trình theo điểm b khoản 8 Điều 17 Nghị định 168/2024/NĐ-CP.",
+          "Bảo đảm đầy đủ ngoại lệ phương tiện bị chiếm đoạt hoặc sử dụng trái phép.",
+          "Văn phong tự nhiên phù hợp."
+        ]
+      },
+      {
+        "id": "s500_0311",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Căn cứ chính xác theo khoản 1 Điều 24 Thông tư 79/2024/TT-BCA về thời hạn (15 ngày) và điều kiện gia hạn (1 lần, tối đa không quá 15 ngày) của chứng nhận đăng ký xe tạm thời.",
+          "Khác biệt rõ ràng về mục đích so với câu gold lân cận."
+        ]
+      },
+      {
+        "id": "s500_0312",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi trực tiếp, mốc thời gian hết ngày 30 tháng 6 năm 2025 được xác thực chính xác theo khoản 6 Điều 27 Nghị định 166/2024/NĐ-CP."
+        ]
+      },
+      {
+        "id": "s500_0313",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời phản ánh đầy đủ các căn cứ giải quyết vụ việc tai nạn liên quan đến cơ quan ngoại giao theo điểm đ khoản 1 Điều 83 Luật Trật tự, an toàn giao thông đường bộ 2024."
+        ]
+      },
+      {
+        "id": "s500_0314",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Thỏa mãn đầy đủ tiêu chí multi_intent với 2 ý hỏi rõ ràng (nội dung phải thống nhất và trường hợp ngoại lệ).",
+          "Cả 2 ý đều có căn cứ và trích dẫn trực tiếp từ điểm a khoản 2 Điều 33 Luật Đường bộ 2024."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13899,
+    "completion_tokens": 1318,
+    "total_tokens": 15217,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4607
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 42.69
+}

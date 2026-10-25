@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0049",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi trực tiếp, rõ ràng; câu trả lời được trích xuất chính xác và đầy đủ từ điểm a khoản 3 Điều 1 (sửa đổi Điều 6); ý định hỏi khác biệt hoàn toàn so với các câu hỏi đối chiếu."
+        ]
+      },
+      {
+        "id": "s500_0050",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi tự nhiên, rõ ràng; câu trả lời khẳng định chính xác căn cứ theo quy định tại khoản 4 Điều 43 Nghị định 168/2024/NĐ-CP; thông tin hoàn toàn được hỗ trợ bởi văn bản nguồn."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5325,
+    "completion_tokens": 224,
+    "total_tokens": 5549,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1249
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 13.8
+}
