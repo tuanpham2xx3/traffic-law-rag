@@ -2,6 +2,9 @@
 
 ## Ghi nhớ trao đổi và thông báo sớm
 
+- Sau mỗi lần tổng kết/checkpoint, trước khi gửi báo cáo, tự đánh giá và lưu những ý quan trọng: quyết định đã chốt và lý do, yêu cầu/ràng buộc của người dùng, kết quả kèm bằng chứng, lỗi đã gặp và nguyên nhân được xác minh, bài học tránh tái diễn, blocker và hành động tiếp theo. Không cần chờ người dùng nhắc hoặc xin phép cho việc ghi chú thông thường.
+- Ghi quy tắc áp dụng lâu dài vào AGENTS.md; ghi trạng thái, lệnh, artifact, metric và việc tiếp theo vào plan đang dùng hoặc báo cáo liên quan. Ưu tiên cập nhật file hiện có, không tạo nhiều bản ghi trùng lặp hay chép nguyên lịch sử chat. Trước khi lưu, đối chiếu ghi chú cũ và sửa thông tin đã lỗi thời; giữ dấu vết thay đổi quyết định quan trọng.
+- Phân biệt rõ điều đã xác minh, giả thuyết và việc chưa kiểm tra. Không biến suy luận hoặc lời tổng kết trước thành sự thật nếu thiếu bằng chứng. Khi tiếp tục, dùng các ghi chú này để kiểm tra quyết định và ngăn lặp lỗi, không chỉ đọc rồi bỏ qua.
 - Không coi lịch sử chat là bộ nhớ đầy đủ hoặc bảo đảm tự đọc được ở phiên sau. Khi người dùng chốt yêu cầu, sửa hiểu nhầm hoặc chỉ ra lỗi, cập nhật quy tắc bền vững vào AGENTS.md và kết quả/checkpoint vào plan đang dùng. Không lưu secret, API key hay token vào tài liệu.
 - Trước khi tiếp tục công việc, đọc AGENTS.md và plan/checkpoint mới nhất; đối chiếu artifact thực tế, không suy diễn rằng công việc trước đã hoàn thành.
 - Báo ngay khi phát hiện dữ liệu sai nhãn, thiếu tập đánh giá, hết budget hoặc gate không đạt: nêu lỗi, phạm vi ảnh hưởng, bước đang bị khóa và hướng xử lý. Không chờ người dùng hỏi, không chỉ báo sau khi đã tiêu tốn thêm tài nguyên. Thông báo không đồng nghĩa tự ngừng: tiếp tục phần việc độc lập đã được phép.
