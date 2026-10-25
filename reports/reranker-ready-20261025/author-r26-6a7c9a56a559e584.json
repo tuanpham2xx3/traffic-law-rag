@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "s500_0182",
+        "question": "Chiều rộng phần đất để bảo vệ, bảo trì đường bộ ngoài đô thị đối với đường bộ có nền đào được xác định từ vị trí nào?",
+        "answer": "Đối với đường bộ có nền đào ngoài đô thị, phần đất để bảo vệ, bảo trì được xác định từ mép ngoài cùng của rãnh đỉnh ra bên ngoài. Trường hợp không xây dựng rãnh đỉnh thì xác định từ mép trên cùng đỉnh mái ta luy dương nền đường ra bên ngoài.",
+        "required_facts": [
+          {
+            "fact": "Đối với đường bộ có nền đào, phần đất để bảo vệ, bảo trì được xác định từ mép ngoài cùng của rãnh đỉnh ra bên ngoài, hoặc từ mép trên cùng đỉnh mái ta luy dương nền đường ra bên ngoài nếu không xây dựng rãnh đỉnh.",
+            "quote": "Đối với đường bộ có nền đào, phần đất để bảo vệ, bảo trì được xác định từ mép ngoài cùng của rãnh đỉnh ra bên ngoài; ở nơi không xây dựng rãnh đỉnh thì xác định từ mép trên cùng đỉnh mái ta luy dương nền đường ra bên ngoài;"
+          }
+        ]
+      },
+      {
+        "id": "s500_0231",
+        "question": "Cho tôi hỏi đối với đường bộ đang khai thác, tổ chức hoặc cá nhân thẩm định an toàn giao thông đường bộ có trách nhiệm thực hiện những công việc gì?",
+        "answer": "Đối với đường bộ đang khai thác, tổ chức, cá nhân thẩm định an toàn giao thông đường bộ có trách nhiệm: thực hiện giải pháp tăng cường bảo đảm an toàn giao thông thông suốt, an toàn; điều chỉnh, bổ sung tốc độ cho phép, phân làn, phân luồng; quy định chiều đi, thời gian đi tại nút giao có đèn tín hiệu; điều chỉnh điểm mở dải phân cách giữa; khắc phục điểm hay xảy ra tai nạn, điểm tiềm ẩn tai nạn, bất cập tổ chức giao thông; điều chỉnh phương án tổ chức giao thông đường cao tốc.",
+        "required_facts": [
+          {
+            "fact": "Đối với đường bộ đang khai thác, tổ chức, cá nhân thẩm định an toàn giao thông đường bộ phải thực hiện các giải pháp tăng cường an toàn, điều chỉnh tốc độ, phân làn, phân luồng, quy định chiều và thời gian đi tại nút giao đèn tín hiệu, điều chỉnh dải phân cách giữa, khắc phục điểm tai nạn, bất cập tổ chức giao thông và điều chỉnh phương án tổ chức giao thông đường cao tốc.",
+            "quote": "Đối với đường bộ đang khai thác: thực hiện các giải pháp tăng cường\nđiều kiện bảo đảm an toàn giao thông thông suốt, an toàn; điều chỉnh, bổ sung tốc độ cho phép tham gia giao thông, phân làn, phân luồng giao thông; quy định chiều đi, thời gian đi tại các nút giao thông điều khiển bằng đèn tín hiệu;\nđiều chỉnh điểm mở dải phân cách giữa; khắc phục điểm hay xảy ra tai nạn giao thông, điểm tiềm ẩn tai nạn giao thông, các bất cập về tổ chức giao thông ảnh hưởng đến trật tự, an toàn giao thông; điều chỉnh phương án tổ chức giao thông đường cao tốc trong quá trình khai thác."
+          }
+        ]
+      },
+      {
+        "id": "s500_0251",
+        "question": "Cho tôi hỏi theo quy định thì số hiệu đường đô thị gồm những thành phần nào?",
+        "answer": "Số hiệu đường đô thị bao gồm: chữ \"ĐĐT.\" sau đó là số tự nhiên của đường cần đặt, chữ cái nếu có.",
+        "required_facts": [
+          {
+            "fact": "Số hiệu đường đô thị bao gồm chữ \"ĐĐT.\" sau đó là số tự nhiên của đường cần đặt và chữ cái nếu có.",
+            "quote": "Số hiệu đường đô thị bao gồm: chữ \"ĐĐT.\" sau đó là số tự nhiên của đường cần đặt, chữ cái nếu có;"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7417,
+    "completion_tokens": 914,
+    "total_tokens": 8331,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3347
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 58.81
+}

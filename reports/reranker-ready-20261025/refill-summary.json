@@ -1,0 +1,29 @@
+{
+  "outcome": "PASS_POSITIVES",
+  "positives": 500,
+  "missing": [],
+  "refill_accepted": 56,
+  "refill_rejected_attempts": 35,
+  "refill_calls": 44,
+  "live_contract_verified": false,
+  "train_admitted": 0,
+  "limitations": [
+    "Queries remain standalone; live query preprocessing not verified.",
+    "Validation/test questions and verified negatives still required."
+  ],
+  "accepted_by_topic": {
+    "registration": 58,
+    "inspection": 73,
+    "road_infrastructure": 131,
+    "fees": 31,
+    "license_points": 23,
+    "sanctions": 76,
+    "traffic_rules": 108
+  },
+  "accepted_by_style": {
+    "direct": 150,
+    "natural_language": 250,
+    "noisy": 50,
+    "multi_intent": 50
+  }
+}

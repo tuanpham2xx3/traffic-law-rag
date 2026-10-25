@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "s500_0150",
+        "question": "Nếu xe nhập khẩu theo hợp đồng thương mại mà không có dữ liệu hải quan điện tử thì chứng nhận nguồn gốc xe là giấy tờ gì?",
+        "answer": "Chứng nhận nguồn gốc xe là Tờ khai nguồn gốc xe nhập khẩu theo quy định.",
+        "required_facts": [
+          {
+            "fact": "Đối với xe nhập khẩu theo hợp đồng thương mại không có dữ liệu hải quan điện tử, chứng nhận nguồn gốc là Tờ khai nguồn gốc xe nhập khẩu theo quy định.",
+            "quote": "Tờ khai nguồn gốc xe nhập khẩu theo quy định (đối với xe nhập khẩu theo hợp đồng thương mại)"
+          }
+        ]
+      },
+      {
+        "id": "s500_0163",
+        "question": "Trường hợp Chủ tịch Ủy ban nhân dân cấp xã hoặc cấp tỉnh ra quyết định xử phạt vi phạm có trừ điểm bằng lái thì ai phải cập nhật dữ liệu trừ điểm?",
+        "answer": "Trưởng phòng Cảnh sát giao thông Công an cấp tỉnh có trách nhiệm cập nhật dữ liệu trừ điểm giấy phép lái xe vào Cơ sở dữ liệu về xử lý vi phạm hành chính về trật tự, an toàn giao thông đường bộ.",
+        "required_facts": [
+          {
+            "fact": "Trưởng phòng Cảnh sát giao thông Công an cấp tỉnh có trách nhiệm cập nhật dữ liệu trừ điểm giấy phép lái xe khi Chủ tịch UBND cấp xã hoặc cấp tỉnh ra quyết định xử phạt có trừ điểm.",
+            "quote": "Trưởng phòng Cảnh sát giao thông Công an cấp tỉnh có trách nhiệm cập nhật dữ liệu trừ điểm giấy phép lái xe"
+          }
+        ]
+      },
+      {
+        "id": "s500_0169",
+        "question": "Cơ quan có thẩm quyền kiểm tra lưu trữ thông tin người dự kiểm tra bằng cách nào khi máy tính tại nơi kiểm tra chưa có kết nối mạng WAN?",
+        "answer": "Cơ quan có thẩm quyền kiểm tra sử dụng thiết bị có chức năng lưu trữ thông tin bảo đảm an ninh, an toàn để lưu trữ thông tin của người dự kiểm tra phục vụ việc tổ chức kiểm tra.",
+        "required_facts": [
+          {
+            "fact": "Khi máy tính tại nơi kiểm tra chưa có mạng WAN, cơ quan có thẩm quyền sử dụng thiết bị có chức năng lưu trữ bảo đảm an ninh, an toàn để lưu trữ thông tin người dự kiểm tra.",
+            "quote": "cơ quan có thẩm quyền kiểm tra sử dụng thiết bị có chức năng lưu trữ thông tin bảo đảm an ninh, an toàn để lưu trữ thông tin của người dự kiểm tra phục vụ việc tổ chức kiểm tra."
+          }
+        ]
+      },
+      {
+        "id": "s500_0170",
+        "question": "Trong trường hợp phạt tiền thì thẩm quyền xử phạt đối với tổ chức được tính như thế nào so với cá nhân?",
+        "answer": "Trong trường hợp phạt tiền, thẩm quyền xử phạt tổ chức gấp 02 lần thẩm quyền xử phạt cá nhân.",
+        "required_facts": [
+          {
+            "fact": "Trong trường hợp phạt tiền, thẩm quyền xử phạt tổ chức gấp 02 lần thẩm quyền xử phạt cá nhân.",
+            "quote": "trong trường hợp phạt tiền, thẩm quyền xử phạt tổ chức gấp 02 lần thẩm quyền xử phạt cá nhân."
+          }
+        ]
+      },
+      {
+        "id": "s500_0171",
+        "question": "Đối với xe làm thủ tục thu hồi để chuyển quyền sở hữu thì giấy chứng nhận đăng ký xe tạm thời có thời hạn sử dụng bao lâu và được gia hạn thế nào?",
+        "answer": "Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày và được gia hạn một lần tối đa không quá 15 ngày.",
+        "required_facts": [
+          {
+            "fact": "Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày và được gia hạn một lần tối đa không quá 15 ngày.",
+            "quote": "Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày; được gia hạn một lần tối đa không quá 15 ngày."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8039,
+    "completion_tokens": 977,
+    "total_tokens": 9016,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3014
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 28.17
+}

@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0477",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi tự nhiên, câu trả lời đầy đủ và chính xác theo điểm b khoản 1 Điều 35 Nghị định 165/2024/NĐ-CP về điều kiện thẩm tra viên đối với dự án nhóm C và công trình đường bộ đang khai thác, phân biệt rõ với các câu hỏi trong tập gold."
+        ]
+      },
+      {
+        "id": "s500_0484",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi đáp ứng đúng chuẩn multi-intent với hai ý hỏi rõ ràng (bố trí phương tiện gì và áp dụng khi nào); câu trả lời đối chiếu chuẩn xác với điểm d khoản 3 Điều 55 Luật Trật tự, an toàn giao thông đường bộ 2024."
+        ]
+      },
+      {
+        "id": "s500_0490",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời phản ánh đầy đủ, chính xác quy định tại khoản 2 Điều 83 Luật Trật tự, an toàn giao thông đường bộ 2024 về căn cứ pháp luật áp dụng khi tai nạn giao thông đường bộ có dấu hiệu tội phạm; văn phong tự nhiên phù hợp."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6974,
+    "completion_tokens": 483,
+    "total_tokens": 7457,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1773
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.8
+}

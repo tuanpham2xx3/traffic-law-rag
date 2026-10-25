@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0464",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi thuộc loại multi_intent với hai ý hỏi rõ ràng, nội dung câu trả lời hoàn toàn chuẩn xác và được chứng thực trực tiếp tại khoản 1 và điểm a khoản 1 Điều 79."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 3995,
+    "completion_tokens": 151,
+    "total_tokens": 4146,
+    "completion_tokens_details": {
+      "reasoning_tokens": 796
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 11.66
+}

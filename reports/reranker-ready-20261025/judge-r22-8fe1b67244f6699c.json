@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0193",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi tự nhiên, câu trả lời chính xác và phản ánh đầy đủ thẩm quyền của Chính phủ theo quy định tại khoản 7 Điều 60."
+        ]
+      },
+      {
+        "id": "s500_0244",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi multi-intent gồm hai ý rõ ràng (nội dung cần thống nhất và trường hợp ngoại lệ); câu trả lời đầy đủ, chuẩn xác theo điểm a khoản 2 Điều 33."
+        ]
+      },
+      {
+        "id": "s500_0293",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời đáp ứng đúng trọng tâm câu hỏi về đối tượng và phương tiện được huy động trong trường hợp cấp bách theo khoản 1 Điều 68."
+        ]
+      },
+      {
+        "id": "s500_0363",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời nêu đúng trách nhiệm của Phòng Cảnh sát giao thông khi Giám đốc Công an cấp tỉnh quyết định việc huy động theo khoản 3 Điều 11."
+        ]
+      },
+      {
+        "id": "s500_0449",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi trực tiếp, câu trả lời nêu chính xác khoảng cách tối thiểu 2,0 mét theo khoản 2 Điều 13, hoàn toàn khác biệt so với gold neighbor."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8821,
+    "completion_tokens": 649,
+    "total_tokens": 9470,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2312
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.16
+}

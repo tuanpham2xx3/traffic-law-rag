@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0046",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu hỏi và câu trả lời hoàn toàn chuẩn xác, được hỗ trợ đầy đủ và trực tiếp từ quy định tại Điều 83 khoản 2 điểm e."
+        ]
+      },
+      {
+        "id": "s500_0106",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Nội dung câu hỏi và câu trả lời được hỗ trợ hoàn toàn bởi đoạn văn bản nguồn (Điều 83 khoản 2) và hoàn toàn khác biệt với câu hỏi lân cận pg100_078."
+        ]
+      },
+      {
+        "id": "s500_0120",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời phản ánh đầy đủ thông tin về nội dung thông tin cung cấp và các đối tượng tiếp nhận theo đúng Điều 54 khoản 5 điểm b, phong cách tự nhiên phù hợp."
+        ]
+      },
+      {
+        "id": "s500_0136",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": false,
+        "reasons": [
+          "Câu hỏi trùng lặp bản chất, ý định và phạm vi thông tin yêu cầu với câu hỏi trong tập Gold (pg100_046), đều hỏi về biện pháp xử lý khi kiểm tra, kiểm định hạng mục/thiết bị kết cấu hạ tầng đường cao tốc không bảo đảm chất lượng và an toàn theo Điều 54 khoản 2 điểm b Nghị định 165/2024/NĐ-CP."
+        ]
+      },
+      {
+        "id": "s500_0150",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời đầy đủ, bám sát căn cứ tại Điều 23 khoản 8 điểm a, phong cách tự nhiên và khác biệt hoàn toàn với câu hỏi pg100_067."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 10168,
+    "completion_tokens": 726,
+    "total_tokens": 10894,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3572
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 59.53
+}

@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "s500_0464",
+        "question": "Khi trực tiếp phát hiện nguy cơ mất an toàn đối với công trình đường bộ, cơ quan Cảnh sát giao thông có trách nhiệm gì trong phạm vi quản lý, và trường hợp kiến nghị thì kiến nghị đến những chủ thể nào?",
+        "answer": "Khi trực tiếp phát hiện nguy cơ mất an toàn đối với công trình đường bộ, cơ quan Cảnh sát giao thông có trách nhiệm:\n- Xử lý, khắc phục trong phạm vi quản lý;\n- Hoặc kiến nghị cơ quan quản lý đường bộ, người quản lý, sử dụng đường bộ xử lý, khắc phục kịp thời.",
+        "required_facts": [
+          {
+            "fact": "Trong phạm vi quản lý, cơ quan Cảnh sát giao thông có trách nhiệm xử lý, khắc phục",
+            "quote": "Xử lý, khắc phục trong phạm vi quản lý"
+          },
+          {
+            "fact": "Trường hợp kiến nghị, cơ quan Cảnh sát giao thông kiến nghị cơ quan quản lý đường bộ, người quản lý, sử dụng đường bộ xử lý, khắc phục kịp thời",
+            "quote": "kiến nghị cơ quan quản lý đường bộ, người quản lý, sử dụng đường bộ xử lý, khắc phục kịp thời"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 4165,
+    "completion_tokens": 257,
+    "total_tokens": 4422,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1305
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.5
+}
