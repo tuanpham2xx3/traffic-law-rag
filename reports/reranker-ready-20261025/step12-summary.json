@@ -1,0 +1,82 @@
+{
+  "scope": "Steps 1-2 only; no new questions, training or deployment",
+  "gate": "STOP_NOT_MET_500_SEMANTIC_ACCEPTANCE",
+  "input_queries": 500,
+  "mechanical_positive_gate": "PASS",
+  "mechanical_negative_gate": "PASS",
+  "queries_min2": 500,
+  "negative_pairs": 1452,
+  "negative_kinds": {
+    "hard": 863,
+    "easy": 480,
+    "hard_replacement": 97,
+    "hard_codex_review": 5,
+    "manual_easy_replacement": 7
+  },
+  "negative_count_distribution": {
+    "3": 452,
+    "2": 48
+  },
+  "queries_without_hard_negative": [
+    "s500_0022",
+    "s500_0093",
+    "s500_0105",
+    "s500_0119",
+    "s500_0265",
+    "s500_0466",
+    "s500_0490"
+  ],
+  "full_candidates": 72,
+  "partial_candidates": 31,
+  "uncertain_candidates": 11,
+  "missing_verdicts": 72,
+  "unlabeled": 189,
+  "semantic_quarantine": 9,
+  "provisional_draft_rows": 491,
+  "coverage": {
+    "positive_set_gate": "PASS",
+    "count": 500,
+    "errors": [],
+    "near_pairs_ge_080": [],
+    "source_chunks": 297,
+    "source_families": 124,
+    "max_per_source": 3,
+    "max_per_family": 8,
+    "topics": {
+      "sanctions": 76,
+      "registration": 58,
+      "inspection": 73,
+      "traffic_rules": 108,
+      "road_infrastructure": 131,
+      "fees": 31,
+      "license_points": 23
+    },
+    "styles": {
+      "natural_language": 250,
+      "direct": 150,
+      "multi_intent": 50,
+      "noisy": 50
+    },
+    "sha256": "5ee13c566bf67d2a8df4ce9fea4f09ab7f6a55f043387bc8b4e4d3d14b78238f",
+    "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+    "train_ready": false,
+    "live_verified": false,
+    "scope": "Mechanical positive audit only; semantic dispositions in step12-summary.json override admission.",
+    "limitations": "Source-relative Silver; no exhaustive semantic certification. Live normalized query and independent validation/test pending. See negative-integrity.json for negative labels."
+  },
+  "api_usage": {
+    "prompt_tokens": 1211787,
+    "completion_tokens": 187137,
+    "total_tokens": 1398924
+  },
+  "manual_pairs": 19,
+  "train_ready": false,
+  "train_admitted": 0,
+  "limitations": [
+    "Semantic review is targeted, not an exhaustive expert review of all 500 answers.",
+    "Lexical dedup below 0.80 does not prove independent intents.",
+    "Full/partial are judge suggestions, not newly admitted positive labels.",
+    "Candidate pool is diagnostic TF-IDF, not production retrieval.",
+    "Validation/test deferred; no model training permitted."
+  ]
+}

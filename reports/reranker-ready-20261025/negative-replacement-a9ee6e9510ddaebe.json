@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0006::neg::ae46024e8b7c",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định mức giá kiểm định lại đối với thiết bị, xe máy chuyên dùng (áp dụng Biểu 2), không áp dụng cho xe cơ giới (Biểu 1)."
+      },
+      {
+        "id": "s500_0006::neg::81dfd67c5b33",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định về giá kiểm định lại cho thiết bị, xe máy chuyên dùng theo Biểu 2, không phải xe cơ giới."
+      },
+      {
+        "id": "s500_0022::neg::189002d3c495",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích trực tiếp nêu mục đích của việc tạm giữ phương tiện trước khi ra quyết định xử phạt là nhằm ngăn chặn ngay hành vi vi phạm hành chính."
+      },
+      {
+        "id": "s500_0022::neg::c19ede0daef1",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu rõ người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt nhằm ngăn chặn ngay hành vi vi phạm hành chính."
+      },
+      {
+        "id": "s500_0027::neg::39eb78731484",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định mức giá kiểm định lại đối với xe cơ giới (Biểu 1), không áp dụng đối với xe máy chuyên dùng."
+      },
+      {
+        "id": "s500_0027::neg::e9f324055795",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ điều chỉnh xe cơ giới (áp dụng Biểu 1), không quy định cho xe máy chuyên dùng."
+      },
+      {
+        "id": "s500_0034::neg::c1b4c5c2d6c1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ nói về mức giá kiểm định lại thiết bị, xe máy chuyên dùng từ 01 đến 07 ngày, không đề cập đến kiểm định mang tính giám định kỹ thuật hay kiểm định phần di chuyển của thiết bị nâng."
+      },
+      {
+        "id": "s500_0034::neg::81dfd67c5b33",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích không chứa thông tin về kiểm định mang tính giám định kỹ thuật theo yêu cầu cũng như việc kiểm định phần di chuyển của thiết bị nâng."
+      },
+      {
+        "id": "s500_0041::neg::fc4e95b3b4ec",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định về việc kiểm định lại sau 7 ngày, không có thông tin về mức giá khi kiểm định lại trong ngày cùng giờ làm việc với lần đầu."
+      },
+      {
+        "id": "s500_0041::neg::2081ff88f5a1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định trường hợp kiểm định lại sau 7 ngày, không đề cập trường hợp kiểm định lại ngay trong ngày cùng giờ làm việc."
+      },
+      {
+        "id": "s500_0063::neg::81dfd67c5b33",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích áp dụng đối với thiết bị, xe máy chuyên dùng (Biểu 2), không áp dụng cho xe cơ giới (Biểu 1)."
+      },
+      {
+        "id": "s500_0063::neg::ae46024e8b7c",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định giá kiểm định lại cho thiết bị, xe máy chuyên dùng (Biểu 2), không áp dụng cho xe cơ giới."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9842,
+    "completion_tokens": 1396,
+    "total_tokens": 11238,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4371
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 64.24
+}

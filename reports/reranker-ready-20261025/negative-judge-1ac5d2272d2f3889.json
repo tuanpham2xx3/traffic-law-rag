@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0021::neg::c0a5307f24eb",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về quản lý, sử dụng nguồn thu từ phí sử dụng đường cao tốc, không liên quan đến kinh phí tổ chức kiểm tra kiến thức pháp luật giao thông."
+      },
+      {
+        "id": "s500_0021::neg::4102038e783d",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định về nội dung kiểm tra lý thuyết và mô phỏng, không đề cập đến nguồn kinh phí tổ chức kiểm tra."
+      },
+      {
+        "id": "s500_0021::neg::475e3edc688a",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc xác định người trúng đấu giá biển số xe khi chỉ có một người tham gia, không đề cập đến việc bố trí nguồn kinh phí tổ chức kiểm tra."
+      },
+      {
+        "id": "s500_0022::neg::84a3b69965ca",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu rõ mục đích tạm giữ phương tiện trước khi ra quyết định xử phạt là 'Để ngăn chặn ngay hành vi vi phạm hành chính', hỗ trợ đầy đủ sự kiện được yêu cầu."
+      },
+      {
+        "id": "s500_0022::neg::27964f099830",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu rõ mục đích tạm giữ phương tiện trước khi ra quyết định xử phạt là 'Để ngăn chặn ngay hành vi vi phạm hành chính', đáp ứng trọn vẹn sự kiện được yêu cầu."
+      },
+      {
+        "id": "s500_0022::neg::c8490b6edc45",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về vị trí xây dựng biển quảng cáo trong hành lang an toàn đường bộ, không liên quan đến việc tạm giữ phương tiện."
+      },
+      {
+        "id": "s500_0023::neg::6cc90ccea135",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về chi phí phát sinh khi kiểm định xe ngoài giờ/ngày nghỉ tại cơ sở đăng kiểm, không liên quan đến thẩm quyền tổ chức tiếp nhận hồ sơ đăng ký xe."
+      },
+      {
+        "id": "s500_0023::neg::26889589a885",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thủ tục đổi chứng nhận đăng ký xe khi chuyển nơi cư trú, không đề cập thẩm quyền tiếp nhận hồ sơ ngoài giờ làm việc hay ngày nghỉ."
+      },
+      {
+        "id": "s500_0023::neg::9a705dad00f8",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về dự án đầu tư mở rộng, nâng cấp đường theo hình thức đối tác công tư, hoàn toàn không liên quan đến đăng ký xe."
+      },
+      {
+        "id": "s500_0024::neg::f819b54a5f28",
+        "support": "uncertain",
+        "supported_fact_indices": [],
+        "uncertain": true,
+        "needs_external_context": true,
+        "reason": "Đoạn trích bị cắt phần tiêu đề điều khoản nên cần ngữ cảnh bên ngoài để xác định phạm vi quy định này áp dụng cho kiểm định ngoài cơ sở đăng kiểm hay áp dụng riêng cho trường hợp khác (như miễn kiểm định lần đầu)."
+      },
+      {
+        "id": "s500_0024::neg::bd813dbaa807",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định thủ tục đối với 'Kiểm định tại cơ sở đăng kiểm', không áp dụng cho trường hợp kiểm định ngoài cơ sở đăng kiểm theo câu hỏi."
+      },
+      {
+        "id": "s500_0024::neg::ddd8aefb2659",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về nội dung quy hoạch kết cấu hạ tầng giao thông, cảng biển, đường sắt, không liên quan đến quy trình tiếp nhận hồ sơ kiểm định xe."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 18135,
+    "completion_tokens": 1440,
+    "total_tokens": 19575,
+    "completion_tokens_details": {
+      "reasoning_tokens": 12574
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 106.64
+}

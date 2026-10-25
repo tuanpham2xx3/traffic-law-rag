@@ -41,8 +41,9 @@ def main():
             'topics':dict(Counter(r['topic'] for r in rows)),'styles':dict(Counter(r['style'] for r in rows)),
             'sha256':hashlib.sha256((ROOT/'positive_candidates.jsonl').read_bytes()).hexdigest(),
             'tokenizer_sha256':hashlib.sha256(TOKENIZER.read_bytes()).hexdigest(),
-            'train_ready':False,'live_verified':False,'negative_labels':0,
-            'limitations':'Automatic source-relative Silver. Local contract only. No independent validation/test or verified negative labels yet.'}
+            'train_ready':False,'live_verified':False,
+            'scope':'Mechanical positive audit only; semantic dispositions in step12-summary.json override admission.',
+            'limitations':'Source-relative Silver; no exhaustive semantic certification. Live normalized query and independent validation/test pending. See negative-integrity.json for negative labels.'}
     (ROOT/'positive-integrity.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     links_path=ROOT.parent/'synthetic-500-20261025/citation-links.json'
     links=json.loads(links_path.read_text(encoding='utf-8'))['links']

@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0105::neg::d4eeafb5d872",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu đầy đủ quy định về mức tính giá kiểm định lại đối với thiết bị, xe máy chuyên dùng khi tiến hành cùng ngày (trong giờ làm việc) với lần đầu (miễn thu lần 1, 2; từ lần 3 thu 50% mức giá tại Biểu 2)."
+      },
+      {
+        "id": "s500_0105::neg::38d749686370",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích cung cấp chính xác và đầy đủ mức giá kiểm định lại trong cùng ngày (trong giờ làm việc) cho thiết bị, xe máy chuyên dùng."
+      },
+      {
+        "id": "s500_0105::neg::2e4eb482ebef",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về hợp tác quốc tế về trật tự, an toàn giao thông đường bộ, không liên quan đến giá kiểm định xe."
+      },
+      {
+        "id": "s500_0106::neg::4b8a99e08194",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ đề cập chung đến các hoạt động khác trong điều tra giải quyết tai nạn giao thông, không nêu đối tượng được ghi lời khai."
+      },
+      {
+        "id": "s500_0106::neg::7eed1218dfc0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc truy tìm phương tiện, người điều khiển phương tiện gây tai nạn, không liệt kê đối tượng ghi lời khai."
+      },
+      {
+        "id": "s500_0106::neg::7aa985e4702d",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trừ điểm giấy phép lái xe, hoàn toàn không liên quan đến việc ghi lời khai trong tai nạn giao thông."
+      },
+      {
+        "id": "s500_0107::neg::00ddbf681374",
+        "support": "uncertain",
+        "supported_fact_indices": [],
+        "uncertain": true,
+        "needs_external_context": true,
+        "reason": "Đoạn trích nêu mức phạt 5.000.000 đồng đến 10.000.000 đồng đối với xe ô tô cứu hộ nhưng bị ngắt và mới chỉ liệt kê điểm a (vượt quá khối lượng chuyên chở/kéo theo), cần ngữ cảnh bên ngoài để xác định xem hành vi 'kéo theo xe không đúng đối tượng' có nằm trong các điểm tiếp theo của khoản này hay không."
+      },
+      {
+        "id": "s500_0107::neg::513e9711acab",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích xác định chủ thể bị xử phạt đối với tổ chức, cá nhân kinh doanh dịch vụ cứu hộ, không quy định mức phạt đối với hành vi kéo xe không đúng đối tượng."
+      },
+      {
+        "id": "s500_0107::neg::6a29d05f51a4",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thỏa thuận hợp đồng đầu tư mở rộng, nâng cấp hạ tầng, không liên quan đến xử phạt xe cứu hộ."
+      },
+      {
+        "id": "s500_0108::neg::9b5337c9262e",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về tổ chức giao thông đường bộ, không liên quan đến thời hạn chứng nhận đăng ký xe tạm thời."
+      },
+      {
+        "id": "s500_0108::neg::8d382d486f98",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc tư vấn thẩm tra an toàn giao thông đường bộ lấy ý kiến, không liên quan đến đăng ký xe tạm thời."
+      },
+      {
+        "id": "s500_0108::neg::3281ff96a1e3",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về nguồn tài chính cho kết cấu hạ tầng đường bộ, hoàn toàn không liên quan đến đăng ký xe tạm thời."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 10600,
+    "completion_tokens": 1452,
+    "total_tokens": 12052,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5389
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 49.55
+}

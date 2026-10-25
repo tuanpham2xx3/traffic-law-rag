@@ -1,0 +1,115 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0485::neg::dfe85987ab0c",
+        "support": "partial",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu rõ Trung tâm quản lý hệ thống giao thông thông minh thực hiện kết nối, chia sẻ dữ liệu với Trung tâm Chỉ huy giao thông và các hệ thống chuyên ngành khác, hỗ trợ một phần nội dung câu hỏi."
+      },
+      {
+        "id": "s500_0485::neg::7fdec7192173",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ liệt kê các cấu thành của hệ thống quản lý giao thông thông minh, không đề cập đến việc kết nối và chia sẻ dữ liệu với cơ quan nào."
+      },
+      {
+        "id": "s500_0485::neg::7aa985e4702d",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trừ điểm giấy phép lái xe, không liên quan đến hệ thống quản lý giao thông thông minh."
+      },
+      {
+        "id": "s500_0486::neg::c0290e28b5e1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định về loại biển số xe đưa ra đấu giá và việc chuyển biển số không được chọn, không nêu quy định về trường hợp chỉ có một người đăng ký tham gia đấu giá."
+      },
+      {
+        "id": "s500_0486::neg::dc855d4aa058",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về địa điểm đăng ký, cấp biển số xe trúng đấu giá, không quy định về cách xác định người trúng đấu giá khi chỉ có một người đăng ký."
+      },
+      {
+        "id": "s500_0486::neg::bc99ea0b11a0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thẩm quyền xử phạt vi phạm hành chính, hoàn toàn không liên quan đến việc đấu giá biển số xe."
+      },
+      {
+        "id": "s500_0487::neg::048c17df8dc2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định trách nhiệm lập và thành phần hồ sơ đề nghị điều chỉnh đường bộ theo cấp quản lý, không quy định thời hạn làm việc để thẩm định và ban hành quyết định."
+      },
+      {
+        "id": "s500_0487::neg::232cd019395c",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định về thành phần hồ sơ đối với trường hợp xây dựng đường tránh, không nêu thời hạn thẩm định và ban hành quyết định điều chỉnh loại đường."
+      },
+      {
+        "id": "s500_0487::neg::475e3edc688a",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về xác định người trúng đấu giá biển số xe, không liên quan đến thủ tục điều chỉnh loại đường."
+      },
+      {
+        "id": "s500_0488::neg::043d969d8e13",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thẩm định báo cáo nghiên cứu khả thi dự án, không liên quan đến khái niệm hay mục đích của điều khiển giao thông đường bộ."
+      },
+      {
+        "id": "s500_0488::neg::7fdec7192173",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích đề cập đến cấu thành của hệ thống quản lý giao thông thông minh, không định nghĩa và nêu mục đích của hoạt động điều khiển giao thông đường bộ."
+      },
+      {
+        "id": "s500_0488::neg::af3e6e92fcd3",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về biểu giá kiểm định thiết bị, xe máy chuyên dùng, không liên quan đến hoạt động điều khiển giao thông đường bộ."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8671,
+    "completion_tokens": 1399,
+    "total_tokens": 10070,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3261
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 32.12
+}

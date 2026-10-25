@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0373::neg::a432cc5e26a6",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích định nghĩa về \"chỉ huy giao thông đường bộ\", không cung cấp định nghĩa và hình thức thực hiện của \"điều khiển giao thông đường bộ\"."
+      },
+      {
+        "id": "s500_0373::neg::172d2380aa2f",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ nhắc đến việc thực hiện các biện pháp điều khiển giao thông dẫn chiếu tới Điều 74, không chứa định nghĩa và các hình thức thực hiện."
+      },
+      {
+        "id": "s500_0373::neg::29cc4815d2d8",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về xe bị tịch thu theo quy định của pháp luật, không liên quan đến câu hỏi."
+      },
+      {
+        "id": "s500_0374::neg::9dbf6be0c9db",
+        "support": "partial",
+        "supported_fact_indices": [
+          1
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu rõ trường hợp Ủy ban nhân dân các cấp tổ chức xây dựng đường gom, đường bên (điểm c), nhưng không có nội dung về trách nhiệm của chủ đầu tư khu công nghiệp."
+      },
+      {
+        "id": "s500_0374::neg::04f4dab9ab90",
+        "support": "partial",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu trách nhiệm xây dựng đường gom của chủ đầu tư khu công nghiệp trừ các trường hợp ngoại lệ (điểm b), nhưng không có quy định về trách nhiệm của Ủy ban nhân dân các cấp."
+      },
+      {
+        "id": "s500_0374::neg::a21950bf7266",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về biện pháp buộc lắp đặt thiết bị giám sát hành trình và truyền dữ liệu, không liên quan đến xây dựng đường gom."
+      },
+      {
+        "id": "s500_0375::neg::6f0f5b496868",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định trách nhiệm tra cứu dữ liệu trước khi đăng kiểm, đăng ký, cấp giấy phép lái xe, không nêu quy định cơ quan có thẩm quyền sẽ xử lý như thế nào (tạm dừng giải quyết) khi phát hiện có thông tin vi phạm."
+      },
+      {
+        "id": "s500_0375::neg::53c2a43358c9",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định xử lý sau khi chủ phương tiện, người vi phạm đã giải quyết vi phạm xong, không nêu quy định về việc tạm dừng giải quyết khi phát hiện có thông tin vi phạm chưa chấp hành."
+      },
+      {
+        "id": "s500_0375::neg::378768846da5",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về chiều rộng phần đất bảo vệ, bảo trì đường bộ ngoài đô thị, không liên quan đến câu hỏi."
+      },
+      {
+        "id": "s500_0376::neg::a9e1ed9a513d",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ sau khi hoàn thành thủ tục di chuyển về Cục Xe - Máy, chủ xe được cấp chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe và hồ sơ gốc."
+      },
+      {
+        "id": "s500_0376::neg::cf8aaa67e624",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thủ tục đối với xe tạm nhập, xe của dự án chưa hết hạn chuyển nhượng, không liên quan đến việc di chuyển xe về Cục Xe - Máy, Bộ Quốc phòng."
+      },
+      {
+        "id": "s500_0376::neg::dbf227539e98",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thẩm quyền xử phạt vi phạm hành chính, hoàn toàn không liên quan đến câu hỏi."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9597,
+    "completion_tokens": 1435,
+    "total_tokens": 11032,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4020
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 40.17
+}

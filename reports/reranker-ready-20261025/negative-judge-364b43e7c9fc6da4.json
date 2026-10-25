@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0093::neg::84a3b69965ca",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu rõ mục đích tạm giữ phương tiện trước khi ra quyết định xử phạt là để ngăn chặn ngay hành vi vi phạm hành chính."
+      },
+      {
+        "id": "s500_0093::neg::27964f099830",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt để ngăn chặn ngay hành vi vi phạm hành chính."
+      },
+      {
+        "id": "s500_0093::neg::22ad2e1a1ab7",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về đấu nối kết nối các tuyến đường bộ hiện hữu với dự án xây dựng đường bộ, không liên quan đến mục đích tạm giữ phương tiện."
+      },
+      {
+        "id": "s500_0094::neg::8a859936f997",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trường hợp xe thế chấp do tổ chức tín dụng bán để thu hồi nợ, không quy định về xe do cơ quan Thi hành án bán để bảo đảm thi hành án."
+      },
+      {
+        "id": "s500_0094::neg::004aa5e2300b",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định chung về điều kiện tiếp nhận giải quyết đăng ký xe khi có hồ sơ gốc hợp lệ hoặc xử lý khi chưa rõ nguồn gốc, không nêu thành phần hồ sơ và giấy tờ thay thế khi mất chứng nhận đăng ký xe do cơ quan Thi hành án bán."
+      },
+      {
+        "id": "s500_0094::neg::e1d1e7fc78c8",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định trách nhiệm lắp đặt, bổ sung báo hiệu đường bộ, hoàn toàn không liên quan đến hồ sơ đăng ký xe do thi hành án bán."
+      },
+      {
+        "id": "s500_0095::neg::53eb8dea61bc",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về giá dịch vụ kiểm định lại xe cơ giới, không đề cập đến việc cắt góc giấy chứng nhận kiểm định."
+      },
+      {
+        "id": "s500_0095::neg::3aef204c08e7",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về giá dịch vụ kiểm định lại ngay trong ngày, không liên quan đến các khiếm khuyết dẫn đến việc cắt góc giấy chứng nhận kiểm định."
+      },
+      {
+        "id": "s500_0095::neg::0e72b0ab2304",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về bàn giao đoạn đường chính và nút giao đấu nối, hoàn toàn không liên quan đến kiểm định xe."
+      },
+      {
+        "id": "s500_0096::neg::0c77e13a990b",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trách nhiệm gửi thông báo cấp phép vận chuyển hàng hóa nguy hiểm, không quy định về các nội dung cần phòng ngừa theo nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ."
+      },
+      {
+        "id": "s500_0096::neg::1ac014c9ca24",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc gửi thông báo giấy phép lưu hành xe siêu trường, siêu trọng, không đề cập đến nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ."
+      },
+      {
+        "id": "s500_0096::neg::7aa985e4702d",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về trừ điểm giấy phép lái xe, không liên quan đến các nội dung cần phòng ngừa trong nguyên tắc an toàn giao thông."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8016,
+    "completion_tokens": 1420,
+    "total_tokens": 9436,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2621
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 31.88
+}

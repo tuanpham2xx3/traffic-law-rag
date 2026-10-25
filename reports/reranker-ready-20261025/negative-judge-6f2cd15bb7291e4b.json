@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0117::neg::dc855d4aa058",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản chỉ quy định về nơi đăng ký, cấp biển số xe của tổ chức, cá nhân trúng đấu giá, không nêu điều kiện xác định người trúng đấu giá khi chỉ có một người trả giá."
+      },
+      {
+        "id": "s500_0117::neg::c0290e28b5e1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản chỉ quy định về các loại biển số xe đưa ra đấu giá và xử lý biển số không có người đăng ký, không đề cập đến trường hợp xác định người trúng đấu giá."
+      },
+      {
+        "id": "s500_0117::neg::7fdec7192173",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Nội dung quy định về hệ thống quản lý giao thông thông minh, hoàn toàn không liên quan đến đấu giá biển số xe."
+      },
+      {
+        "id": "s500_0118::neg::27f93dc879a0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về điều tra tai nạn giao thông đường bộ, không liên quan đến phần đất bảo vệ, bảo trì đường bộ."
+      },
+      {
+        "id": "s500_0118::neg::7210031f4fbd",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về khám nghiệm hiện trường trong điều tra tai nạn giao thông, không liên quan đến đất bảo vệ, bảo trì đường bộ ngoài đô thị."
+      },
+      {
+        "id": "s500_0118::neg::6a352be263cc",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về thủ tục đăng ký sang tên xe của quân đội, hoàn toàn không liên quan đến đất bảo vệ, bảo trì đường bộ."
+      },
+      {
+        "id": "s500_0119::neg::458688e776c3",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ: nếu kiểm định lại tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên thì miễn thu lần 1 và 2; từ lần 3 trở đi thu 50% mức giá tại Biểu 1, hỗ trợ đầy đủ câu hỏi."
+      },
+      {
+        "id": "s500_0119::neg::c079d8ef0e07",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu đầy đủ và trực tiếp quy định tính giá kiểm định lại khi tiến hành cùng ngày trong giờ làm việc (miễn thu lần 1 và 2, từ lần 3 thu 50% mức giá Biểu 1)."
+      },
+      {
+        "id": "s500_0119::neg::9906952e5020",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô, không liên quan đến giá kiểm định xe cơ giới."
+      },
+      {
+        "id": "s500_0120::neg::03d33696f0fb",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định trách nhiệm cung cấp thông tin của người quản lý, sử dụng đường cao tốc cho Cảnh sát giao thông và các bên khác, chứ không quy định trách nhiệm cung cấp thông tin của Cảnh sát giao thông."
+      },
+      {
+        "id": "s500_0120::neg::a99b13d948a8",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định trách nhiệm cung cấp thông tin của tổ chức bảo trì đường cao tốc cho Cảnh sát giao thông, không nêu thông tin Cảnh sát giao thông phải cung cấp."
+      },
+      {
+        "id": "s500_0120::neg::475e3edc688a",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định về việc xác định người trúng đấu giá biển số xe, không liên quan đến thông tin liên quan đường cao tốc mà Cảnh sát giao thông phải cung cấp."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8237,
+    "completion_tokens": 1456,
+    "total_tokens": 9693,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2917
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 32.56
+}

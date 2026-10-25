@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0421::neg::7fdec7192173",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ liệt kê các thành phần của hệ thống quản lý, điều hành giao thông đô thị, không đề cập đến mục đích cung cấp thông tin, chỉ dẫn cho người tham gia giao thông."
+      },
+      {
+        "id": "s500_0421::neg::e02acc2f517f",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu mục đích chung khi thiết lập hệ thống theo Luật Đường bộ (tích hợp, lưu trữ, bảo trì...), không nêu mục đích phục vụ cung cấp thông tin, chỉ dẫn cho người tham gia giao thông trong công tác tổ chức giao thông."
+      },
+      {
+        "id": "s500_0421::neg::475e3edc688a",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về đấu giá biển số xe, hoàn toàn không liên quan đến hệ thống quản lý giao thông thông minh."
+      },
+      {
+        "id": "s500_0422::neg::32eaad2e12bf",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ nêu thẩm quyền phạt cảnh cáo của Trung đoàn trưởng Trung đoàn Cảnh sát cơ động, không nêu mức phạt tiền tối đa (15.000.000 đồng)."
+      },
+      {
+        "id": "s500_0422::neg::e8a253cdec9e",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ nêu thẩm quyền tước quyền sử dụng giấy phép hoặc đình chỉ hoạt động, không đề cập đến mức phạt tiền tối đa."
+      },
+      {
+        "id": "s500_0422::neg::c45176518886",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về đào tạo lái xe và giấy phép xe tập lái, không liên quan đến thẩm quyền xử phạt của Cảnh sát cơ động."
+      },
+      {
+        "id": "s500_0423::neg::ef3c9b875f4b",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về nghĩa vụ ngừng hoạt động và nộp lại giấy chứng nhận của cơ sở kiểm định, không quy định trách nhiệm của Sở Giao thông vận tải khi kiểm tra, đánh giá điều kiện."
+      },
+      {
+        "id": "s500_0423::neg::92310c3fa19f",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định trách nhiệm công bố danh sách cơ sở đăng kiểm trên Trang thông tin điện tử, không nêu trách nhiệm kiểm tra theo quy định, Quy chuẩn kỹ thuật quốc gia hay sử dụng kết quả kiểm định, hiệu chuẩn thiết bị đo."
+      },
+      {
+        "id": "s500_0423::neg::5d0eaafc3ed1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về đất bảo vệ, bảo trì bến phà, cầu phao, hoàn toàn không liên quan đến kiểm định khí thải xe mô tô, xe gắn máy."
+      },
+      {
+        "id": "s500_0424::neg::7eed1218dfc0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về nội dung điều tra, giải quyết tai nạn và truy tìm người gây tai nạn, không đề cập thời điểm phải ở lại hiện trường hay ngoại lệ được rời đi."
+      },
+      {
+        "id": "s500_0424::neg::6d8d186b13de",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định trách nhiệm cung cấp thông tin xác định danh tính, không đề cập đến việc người gây tai nạn phải ở lại hiện trường hoặc các trường hợp ngoại lệ được rời đi."
+      },
+      {
+        "id": "s500_0424::neg::60c0e5fbc0b4",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích là biểu giá dịch vụ kiểm định kỹ thuật của Bộ Tài chính, không liên quan đến trách nhiệm của người gây tai nạn giao thông."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8633,
+    "completion_tokens": 1444,
+    "total_tokens": 10077,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3207
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 35.14
+}

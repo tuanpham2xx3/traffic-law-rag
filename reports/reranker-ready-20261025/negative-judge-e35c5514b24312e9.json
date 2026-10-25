@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0069::neg::ab8bc7744d38",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ nêu chung về cơ quan, tổ chức, cá nhân có liên quan tham gia, không nêu Bộ Giao thông vận tải và Ủy ban nhân dân các cấp tổ chức thực hiện."
+      },
+      {
+        "id": "s500_0069::neg::e5ed58c5d27e",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định trách nhiệm của người quản lý, sử dụng đường bộ, không xác định cơ quan tổ chức thực hiện là Bộ Giao thông vận tải và Ủy ban nhân dân các cấp."
+      },
+      {
+        "id": "s500_0069::neg::475e3edc688a",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về đấu giá biển số xe, hoàn toàn không liên quan đến công tác phòng chống thiên tai đường bộ."
+      },
+      {
+        "id": "s500_0070::neg::2081ff88f5a1",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định trực tiếp và đầy đủ rằng nếu việc kiểm định lại tiến hành sau 7 ngày (không kể ngày nghỉ) thì giá kiểm định tính như kiểm định lần đầu."
+      },
+      {
+        "id": "s500_0070::neg::fc4e95b3b4ec",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ ràng rằng kiểm định lại tiến hành sau 7 ngày (không kể ngày nghỉ) tính từ ngày kiểm định lần đầu thì giá kiểm định được tính như kiểm định lần đầu."
+      },
+      {
+        "id": "s500_0070::neg::463d977b42fd",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích đề cập đến việc lồng ghép kiến thức trật tự, an toàn giao thông vào chương trình giảng dạy, không liên quan đến giá kiểm định xe máy chuyên dùng."
+      },
+      {
+        "id": "s500_0071::neg::3e1db0a040b4",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định thẩm quyền của Bộ trưởng Bộ GTVT, Bộ Quốc phòng, Bộ Công an trong việc quy định tiêu chuẩn sát hạch viên, không nêu chi tiết các tiêu chuẩn cụ thể của giấy phép lái xe."
+      },
+      {
+        "id": "s500_0071::neg::3f28341088b0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về điều kiện và hoạt động của trung tâm sát hạch lái xe, không đề cập tiêu chuẩn giấy phép lái xe của sát hạch viên."
+      },
+      {
+        "id": "s500_0071::neg::048c17df8dc2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về hồ sơ đề nghị điều chỉnh loại đường bộ theo cấp quản lý, không liên quan đến tiêu chuẩn sát hạch viên."
+      },
+      {
+        "id": "s500_0072::neg::53b5da1939cf",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định về tiêu chuẩn sức khỏe của người điều khiển phương tiện, không đề cập mức xử phạt vi phạm hành chính."
+      },
+      {
+        "id": "s500_0072::neg::ce036d0ff83b",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định mức phạt đối với người điều khiển xe mô tô, xe gắn máy vi phạm về phù hiệu kiểm soát, không liên quan đến người điều khiển xe máy chuyên dùng không có bằng/chứng chỉ."
+      },
+      {
+        "id": "s500_0072::neg::643ff69f6a69",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ nêu mục tiêu, nguyên tắc bảo đảm trật tự an toàn giao thông đường bộ, không quy định mức phạt vi phạm."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7756,
+    "completion_tokens": 1203,
+    "total_tokens": 8959,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2437
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 29.76
+}

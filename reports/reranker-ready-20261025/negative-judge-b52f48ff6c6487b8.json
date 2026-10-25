@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0025::neg::1ac014c9ca24",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về xe vận chuyển hàng siêu trường, siêu trọng, không quy định về vận chuyển hàng hóa nguy hiểm."
+      },
+      {
+        "id": "s500_0025::neg::6f0f5b496868",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về gửi thông báo khi quá thời hạn giải quyết vi phạm hành chính, không liên quan đến thông báo cấp phép vận chuyển hàng hóa nguy hiểm."
+      },
+      {
+        "id": "s500_0025::neg::dbf227539e98",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thẩm quyền xử phạt vi phạm hành chính, hoàn toàn không liên quan đến câu hỏi."
+      },
+      {
+        "id": "s500_0026::neg::f7e5c6f17da4",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu rõ các trường hợp loại trừ trách nhiệm xây dựng đường gom của chủ đầu tư khu công nghiệp, khu đô thị (đã có đường gom/đường bên đáp ứng lưu lượng, được phép đấu nối trực tiếp, hoặc các trường hợp khác không cần phải xây dựng đường gom)."
+      },
+      {
+        "id": "s500_0026::neg::7e5ce86ac96b",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc kết nối giao thông của các khu vực dân cư, cơ quan, tổ chức với đường cao tốc, quốc lộ, không quy định về trường hợp loại trừ trách nhiệm của chủ đầu tư khu công nghiệp, khu đô thị."
+      },
+      {
+        "id": "s500_0026::neg::a21950bf7266",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về biện pháp khắc phục hậu quả buộc lắp đặt, truyền dữ liệu từ thiết bị giám sát hành trình trên xe, không liên quan đến việc xây dựng đường gom."
+      },
+      {
+        "id": "s500_0027::neg::81dfd67c5b33",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích xác nhận nếu kiểm định lại xe máy chuyên dùng sau 01 ngày và trong thời hạn 07 ngày tính từ ngày kiểm định lần đầu thì mỗi lần thu bằng 50% mức giá quy định tại Biểu 2."
+      },
+      {
+        "id": "s500_0027::neg::c1b4c5c2d6c1",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích cung cấp đầy đủ quy định mức giá kiểm định lại đối với xe máy chuyên dùng sau 01 ngày và trong thời hạn 7 ngày là 50% mức giá tại Biểu 2."
+      },
+      {
+        "id": "s500_0027::neg::49f3563d0f94",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích giải thích khái niệm điều khiển giao thông đường bộ, không liên quan đến giá đăng kiểm xe máy chuyên dùng."
+      },
+      {
+        "id": "s500_0028::neg::1ac014c9ca24",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thông báo khi cấp phép lưu hành xe vận chuyển hàng siêu trường, siêu trọng, không liên quan đến kiểm tra kiến thức pháp luật đối với giấy phép lái xe."
+      },
+      {
+        "id": "s500_0028::neg::7e5ce86ac96b",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về kết nối giao thông với đường cao tốc, quốc lộ, không liên quan đến sát hạch, kiểm tra giấy phép lái xe."
+      },
+      {
+        "id": "s500_0028::neg::458688e776c3",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về giá kiểm định lại đối với xe cơ giới, không liên quan đến kết quả kiểm tra kiến thức pháp luật thi GPLX."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8134,
+    "completion_tokens": 1452,
+    "total_tokens": 9586,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2355
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 29.69
+}

@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0081::neg::218be6ad0015",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản chỉ quy định về việc kiểm tra, đánh giá điều kiện hoạt động của cơ sở kiểm định khí thải mà không quy định diện tích tối thiểu (15 m2) cho khu vực kiểm định."
+      },
+      {
+        "id": "s500_0081::neg::d3378de3c1ca",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ định nghĩa giấy chứng nhận kiểm định, hoàn toàn không đề cập đến diện tích tối thiểu của khu vực kiểm định khí thải."
+      },
+      {
+        "id": "s500_0081::neg::e38041aba7d5",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Nội dung quy định trách nhiệm của Bộ Công an trong hợp tác quốc tế, không liên quan đến diện tích khu vực kiểm định khí thải."
+      },
+      {
+        "id": "s500_0082::neg::0c77e13a990b",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định trách nhiệm thông báo của cơ quan cấp giấy phép vận chuyển hàng hóa nguy hiểm, không quy định cơ quan xây dựng kế hoạch tuần tra, kiểm soát khi Giám đốc Công an tỉnh huy động."
+      },
+      {
+        "id": "s500_0082::neg::ac3f1c1420b6",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ nêu lực lượng được huy động tham gia tuần tra, kiểm soát mà không đề cập cơ quan nào chịu trách nhiệm xây dựng kế hoạch khi Giám đốc Công an tỉnh quyết định huy động."
+      },
+      {
+        "id": "s500_0082::neg::7aa985e4702d",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc không trừ điểm giấy phép lái xe, hoàn toàn không liên quan đến kế hoạch tuần tra, kiểm soát giao thông."
+      },
+      {
+        "id": "s500_0083::neg::5af14d1db613",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ nêu nguyên tắc chung và quy định cụ thể số hiệu đối với đường cao tốc (chữ 'CT.'), không có nội dung quy định cấu tạo số hiệu đường xã ('ĐX.')."
+      },
+      {
+        "id": "s500_0083::neg::9b005af4f25d",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định cấu tạo số hiệu quốc lộ (chữ 'QL.'), không quy định thành phần số hiệu đường xã."
+      },
+      {
+        "id": "s500_0083::neg::7aa985e4702d",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản đề cập đến trừ điểm giấy phép lái xe, không liên quan đến cấu tạo số hiệu đường xã."
+      },
+      {
+        "id": "s500_0084::neg::37d2d5cb2e7c",
+        "support": "full",
+        "supported_fact_indices": [
+          0,
+          1
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định đầy đủ cả hai nội dung: thiết bị nâng chỉ kiểm định phần di chuyển thu 40%, phần nâng thu 60% mức giá Biểu 2; và thiết bị, xe máy chuyên dùng có nhiều tính năng chỉ tính theo tính năng có mức giá cao nhất."
+      },
+      {
+        "id": "s500_0084::neg::60c0e5fbc0b4",
+        "support": "full",
+        "supported_fact_indices": [
+          0,
+          1
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích cung cấp đầy đủ thông tin về tỷ lệ thu giá kiểm định phần di chuyển (40%) và phần nâng (60%) của thiết bị nâng theo Biểu 2, cũng như quy tắc tính giá theo tính năng có mức giá cao nhất đối với thiết bị có nhiều tính năng."
+      },
+      {
+        "id": "s500_0084::neg::bc99ea0b11a0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định thẩm quyền xử phạt tiền của một số chức danh trong Công an nhân dân, không liên quan đến mức giá kiểm định thiết bị nâng hay xe máy chuyên dùng."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8372,
+    "completion_tokens": 1471,
+    "total_tokens": 9843,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2805
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 33.75
+}

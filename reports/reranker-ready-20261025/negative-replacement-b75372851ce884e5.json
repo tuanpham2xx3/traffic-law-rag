@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0265::neg::c19ede0daef1",
+        "support": "partial",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích xác nhận mục đích tạm giữ phương tiện trước khi ra quyết định xử phạt là để ngăn chặn ngay hành vi vi phạm hành chính, nhưng không nêu các hành vi tại Điều 16."
+      },
+      {
+        "id": "s500_0265::neg::df37dfa1e9e8",
+        "support": "partial",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu rõ mục đích tạm giữ phương tiện trước khi ra quyết định xử phạt là để ngăn chặn ngay hành vi vi phạm hành chính, nhưng viện dẫn hành vi tại Điều 13 thay vì Điều 16."
+      },
+      {
+        "id": "s500_0327::neg::1540196b8fd1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thủ tục đổi chứng nhận đăng ký xe, biển số xe tại cơ quan đăng ký xe, không đề cập điều kiện lập phiếu kiểm soát kiểm định tại cơ sở đăng kiểm."
+      },
+      {
+        "id": "s500_0327::neg::65f62c6cce50",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về kiểm tra, đánh giá điều kiện hoạt động của cơ sở đăng kiểm, hoàn toàn không đề cập đến việc lập phiếu kiểm soát kiểm định cho xe."
+      },
+      {
+        "id": "s500_0357::neg::67caf8334008",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trường hợp mất tem kiểm định và cấp lại tem/giấy chứng nhận kiểm định, không đề cập trường hợp xe chỉ có giấy hẹn cấp đăng ký xe."
+      },
+      {
+        "id": "s500_0357::neg::623f3c446427",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc kiểm tra, hủy bỏ phôi giấy chứng nhận và tem kiểm định bị hỏng, không liên quan đến việc cấp phát khi xe có giấy hẹn đăng ký xe."
+      },
+      {
+        "id": "s500_0357::neg::26889589a885",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thủ tục đổi chứng nhận đăng ký xe khi chủ xe chuyển nơi cư trú, không liên quan đến việc đăng kiểm và cấp tem/giấy chứng nhận kiểm định."
+      },
+      {
+        "id": "s500_0358::neg::54ef8ca45666",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thẩm quyền phê duyệt tiểu dự án đầu tư xây dựng, không liên quan đến cơ sở hợp tác quốc tế về trật tự an toàn giao thông đường bộ."
+      },
+      {
+        "id": "s500_0358::neg::8a859936f997",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về hồ sơ đăng ký đối với xe thế chấp do tổ chức tín dụng bán để thu hồi nợ, hoàn toàn không liên quan đến hợp tác quốc tế."
+      },
+      {
+        "id": "s500_0358::neg::0c77e13a990b",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về trách nhiệm thông báo của cơ quan cấp phép vận chuyển hàng nguy hiểm cho CSGT, không đề cập đến hợp tác quốc tế về trật tự an toàn giao thông đường bộ."
+      },
+      {
+        "id": "s500_0359::neg::03d33696f0fb",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trách nhiệm cung cấp thông tin của người quản lý đường cao tốc, không nêu chức năng của hệ thống quản lý, điều hành giao thông đường cao tốc."
+      },
+      {
+        "id": "s500_0359::neg::d4c7d738133d",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc Cảnh sát giao thông cung cấp thông tin, không quy định về chức năng của hệ thống quản lý, điều hành giao thông đường cao tốc."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9725,
+    "completion_tokens": 1461,
+    "total_tokens": 11186,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4080
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 39.39
+}

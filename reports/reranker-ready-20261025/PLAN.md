@@ -1,5 +1,9 @@
 # Hoàn thiện dữ liệu reranker — điều phối nối tiếp
 
+## Checkpoint hiện hành — bước 1–2, 2026-10-25
+
+Người dùng giới hạn scope: audit nhãn và xuất thống kê/HTML; bước 3 sinh validation/test để sau. Kết quả và bằng chứng tại STEP12_REPORT.md và step12-summary.json: kiểm cơ học PASS, 500/500 min2 với 1.452 negative; semantic gate STOP_NOT_MET vì 9 câu quarantine (7 fact chung chung, 2 trùng ý), draft provisional 491. Không coi draft là đã chuyên gia duyệt. Full/partial/missing xuất riêng; chưa train/deploy. Hành động kế: sửa fact và rejudge nhãn liên quan, xử lý trùng nghĩa; không tự sinh bộ mới để bù số. Các ghi nhận account/blocker bên dưới là lịch sử; trạng thái live theo live-reranker-contract.json.
+
 ## Ghi nhớ để triển khai sau: learning curve và triển khai model
 
 Mục tiêu dự kiến 2.000 câu train đạt chuẩn + 200 validation + 200 test độc lập; đây là mốc thiết kế, chưa có bằng chứng là số lượng tối ưu. Các tập phải tách theo nhóm nguồn/intent/quan hệ văn bản, không random paraphrase. Chỉ sinh đủ từng mốc khi nguồn có nội dung mới, không nhân biến thể lấy số lượng.
@@ -11,6 +15,8 @@ Thứ tự: 500 positive hiện tại → kiểm định positive/negative và t
 VPS chỉ chạy inference/benchmark, không train. Trước hết có thể benchmark model hiện tại trên VPS đúng dự án để lấy baseline nếu xác nhận được môi trường. Model train từ Colab chỉ đưa lên staging VPS sau khi offline validation tốt, export ONNX/INT8 và kiểm parity. Đo MRR/nDCG/Recall/all-hit, P50/P95, CPU/RAM và concurrency; đạt gate mới thay bản demo, có manifest/rollback. Không deploy model mới chỉ vì đủ 500 câu.
 
 Blocker hiện tại: profile Daytona local chỉ nhìn thấy sandbox trống corpus_law_vps và sandbox dự án 2048; chưa xác định BE pháp luật. Không coi sandbox tên corpus_law_vps là đúng môi trường nếu chưa có code/process/config được xác minh.
+
+Cập nhật sau đăng nhập lại 2026-10-25: đã thấy đúng sandbox 75d25fe0-ca13-4bcc-aa82-d00ab69ea1f7. Read-only xác nhận live v83, reranker v2 INT8 bật, candidate_k=50, threads=4, max_length=384; hash tokenizer và onnx_reranker.py khớp local audit. Xem live-reranker-contract.json. Blocker tài khoản đã gỡ; còn kiểm query thực theo request và evaluation set. Không deploy/restart.
 
 Nguồn gốc: 500 Silver, sau dedup/token audit còn 444. Bản gốc bất biến.
 

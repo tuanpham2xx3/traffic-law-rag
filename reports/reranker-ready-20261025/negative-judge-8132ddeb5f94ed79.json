@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0005::neg::d4c7d738133d",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trách nhiệm cung cấp thông tin của Cảnh sát giao thông, không quy định về trách nhiệm cung cấp thông tin của người quản lý, sử dụng đường cao tốc."
+      },
+      {
+        "id": "s500_0005::neg::a99b13d948a8",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trách nhiệm cung cấp thông tin của tổ chức được giao bảo trì đường cao tốc, không phải người quản lý, sử dụng đường cao tốc."
+      },
+      {
+        "id": "s500_0005::neg::20e391b41823",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về quy tắc kéo xe ô tô, hoàn toàn không liên quan đến việc cung cấp thông tin đường cao tốc."
+      },
+      {
+        "id": "s500_0006::neg::e9f324055795",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu đầy đủ quy định: kiểm định lại sau 01 ngày và trong thời hạn 07 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu thì mỗi lần thu bằng 50% giá quy định tại Biểu 1."
+      },
+      {
+        "id": "s500_0006::neg::39eb78731484",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ việc kiểm định lại tiến hành sau 01 ngày và trong thời hạn 07 ngày tính từ ngày kiểm định lần đầu thì mỗi lần kiểm định lại thu bằng 50% giá quy định tại Biểu 1."
+      },
+      {
+        "id": "s500_0006::neg::e38041aba7d5",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về hợp tác quốc tế của Bộ Công an, không liên quan đến mức giá kiểm định lại xe cơ giới."
+      },
+      {
+        "id": "s500_0007::neg::d06c49415565",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định về kết quả kiểm tra kiến thức pháp luật đạt yêu cầu (số điểm đạt), không chứa quy định về thời gian và đề kiểm tra áp dụng tương tự quy định nào."
+      },
+      {
+        "id": "s500_0007::neg::4102038e783d",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về nội dung kiểm tra (lý thuyết và mô phỏng), không quy định về thời gian và đề kiểm tra áp dụng tương tự sát hạch lý thuyết theo quy định của Bộ trưởng Bộ Công an."
+      },
+      {
+        "id": "s500_0007::neg::871623b848e8",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trách nhiệm của người liên quan khi xảy ra tai nạn giao thông, không liên quan đến phục hồi điểm giấy phép lái xe."
+      },
+      {
+        "id": "s500_0008::neg::27f93dc879a0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về điều tra, giải quyết tai nạn giao thông đường bộ, không liên quan đến mức phạt tải trọng trục xe."
+      },
+      {
+        "id": "s500_0008::neg::eee6963249cf",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trách nhiệm của cơ sở khám chữa bệnh khi cấp cứu nạn nhân tai nạn giao thông, không liên quan đến mức phạt tải trọng."
+      },
+      {
+        "id": "s500_0008::neg::2e4eb482ebef",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về nguyên tắc hợp tác quốc tế về trật tự an toàn giao thông, không liên quan đến mức phạt vi phạm tải trọng trục xe."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8885,
+    "completion_tokens": 1453,
+    "total_tokens": 10338,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3334
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 36.72
+}

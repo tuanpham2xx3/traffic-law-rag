@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0325::neg::35ccd92e25ef",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thời hạn tước quyền sử dụng giấy phép, chứng chỉ hành nghề, không đề cập đến thẩm quyền của Trưởng Công an cấp huyện."
+      },
+      {
+        "id": "s500_0325::neg::0d2f485fbe07",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trình tự thủ tục tước quyền sử dụng giấy phép và xử phạt nhiều hành vi, không đề cập đến thẩm quyền xử phạt của Trưởng Công an cấp huyện."
+      },
+      {
+        "id": "s500_0325::neg::512ef2e0350c",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về các dịch vụ hỗ trợ vận tải đường bộ, không liên quan đến thẩm quyền của Trưởng Công an cấp huyện."
+      },
+      {
+        "id": "s500_0326::neg::29cc4815d2d8",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về hồ sơ đối với xe bị tịch thu, không nêu quy định cấm sử dụng tổng thành máy của các loại xe cụ thể khi cải tạo xe."
+      },
+      {
+        "id": "s500_0326::neg::e1d1e7fc78c8",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trách nhiệm lắp đặt, điều chỉnh, thay thế báo hiệu đường bộ, hoàn toàn không liên quan đến cải tạo xe."
+      },
+      {
+        "id": "s500_0326::neg::e38041aba7d5",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trách nhiệm hợp tác quốc tế của Bộ Công an, không liên quan đến quy định cải tạo xe."
+      },
+      {
+        "id": "s500_0327::neg::bd813dbaa807",
+        "support": "partial",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích xác nhận điều kiện lập phiếu kiểm soát kiểm định khi nhận hồ sơ trực tiếp tại cơ sở đăng kiểm là 'hồ sơ đầy đủ, xe không bị từ chối kiểm định', hỗ trợ một phần nội dung của sự thật cần chứng minh (thiếu chi tiết chưa được cấp miễn kiểm định lần đầu)."
+      },
+      {
+        "id": "s500_0327::neg::7088ee5ddce1",
+        "support": "partial",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu trường hợp nhận hồ sơ trực tiếp để kiểm định ngoài cơ sở có điều kiện 'hồ sơ đầy đủ, xe không bị từ chối kiểm định' để lập phiếu kiểm soát kiểm định, hỗ trợ một phần điều kiện trong sự thật cần chứng minh."
+      },
+      {
+        "id": "s500_0327::neg::e37b03f67fa8",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định tiêu chuẩn giảng viên đào tạo thẩm tra viên an toàn giao thông đường bộ, không liên quan đến kiểm định xe."
+      },
+      {
+        "id": "s500_0328::neg::043d969d8e13",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về báo cáo thẩm định điều chỉnh dự án đầu tư, không liên quan đến quyền dừng xe kiểm soát của Cảnh sát giao thông."
+      },
+      {
+        "id": "s500_0328::neg::40e2e63816f2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về cấp giấy chứng nhận kiểm định cho xe quá khổ, quá tải và xe không tham gia giao thông, không liên quan đến nội dung tuần tra kiểm soát của Cảnh sát giao thông."
+      },
+      {
+        "id": "s500_0328::neg::a05f46b70672",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về phần đất bảo vệ, bảo trì đường bộ, không liên quan đến thẩm quyền dừng xe kiểm tra của Cảnh sát giao thông."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9520,
+    "completion_tokens": 1440,
+    "total_tokens": 10960,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4073
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 42.62
+}
