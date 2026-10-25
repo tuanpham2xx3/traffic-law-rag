@@ -2,6 +2,8 @@
 
 ## Checkpoint hiện hành — bước 1–2, 2026-10-25
 
+Tiếp nối sau yêu cầu sửa: `corrected-v1/REPORT.md` là trạng thái hiện hành. Đã sửa 7 fact và rejudge20 cặp; loại2 query trùng, chuyển1 cặp sang uncertain, dedup8 negative nội dung. Edition498 câu/1.439 negative/min2, targeted repair PASS và integrity PASS. Bản500 gốc giữ nguyên; số491 ở checkpoint trước là lịch sử. Vẫn train_ready=false, không sinh validation/test hay train trong scope này.
+
 Người dùng giới hạn scope: audit nhãn và xuất thống kê/HTML; bước 3 sinh validation/test để sau. Kết quả và bằng chứng tại STEP12_REPORT.md và step12-summary.json: kiểm cơ học PASS, 500/500 min2 với 1.452 negative; semantic gate STOP_NOT_MET vì 9 câu quarantine (7 fact chung chung, 2 trùng ý), draft provisional 491. Không coi draft là đã chuyên gia duyệt. Full/partial/missing xuất riêng; chưa train/deploy. Hành động kế: sửa fact và rejudge nhãn liên quan, xử lý trùng nghĩa; không tự sinh bộ mới để bù số. Các ghi nhận account/blocker bên dưới là lịch sử; trạng thái live theo live-reranker-contract.json.
 
 ## Ghi nhớ để triển khai sau: learning curve và triển khai model

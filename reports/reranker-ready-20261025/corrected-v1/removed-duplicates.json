@@ -1,0 +1,88 @@
+[
+  {
+    "removed": {
+      "id": "s500_0093",
+      "query": "Người có thẩm quyền tạm giữ phương tiện trước khi ban hành quyết định xử phạt nhằm mục đích gì?",
+      "query_stage": "standalone_user_query_not_captured_runtime_query",
+      "positive_chunk_id": "ND-168-2024::dieu_48::khoan_1::diem_a::1019",
+      "passage": "1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\na) Điểm g khoản 5; điểm c khoản 6; điểm b khoản 7; điểm a khoản 9; điểm a, điểm b, điểm c, điểm d khoản 11; khoản 12; khoản 14 Điều 6;",
+      "source_group": "ND-168-2024::dieu_48",
+      "topic": "sanctions",
+      "style": "natural_language",
+      "required_facts": [
+        {
+          "fact": "Phương tiện được phép tạm giữ trước khi ra quyết định xử phạt nhằm ngăn chặn ngay hành vi vi phạm hành chính",
+          "quote": "Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt"
+        }
+      ],
+      "token_audit": {
+        "untruncated_pair_tokens": 147,
+        "encoded_pair_tokens": 147,
+        "passage_visible_char_end": 457,
+        "quote_checks": [
+          {
+            "quote": "Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_sha256": "190ce61a451e194cb60384ab6d0d21479cf7262e752370f8c810f931518365bb",
+      "train_admitted": false,
+      "rejection_reasons": [],
+      "duplicate_cluster": "s500_0093"
+    },
+    "keep_query_id": "s500_0022",
+    "alternate_positive_status": "pending_positive_validation"
+  },
+  {
+    "removed": {
+      "id": "s500_0490",
+      "query": "Trường hợp xảy ra tai nạn giao thông đường bộ mà có dấu hiệu tội phạm thì việc điều tra, giải quyết sẽ áp dụng theo quy định của những pháp luật nào vậy?",
+      "query_stage": "standalone_user_query_not_captured_runtime_query",
+      "positive_chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_h::0575",
+      "passage": "2. Đối với tai nạn giao thông đường bộ có dấu hiệu tội phạm, việc điều tra, giải quyết thực hiện theo quy định của pháp luật về hình sự và pháp luật về tố tụng hình sự. Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra, giải quyết tai nạn giao thông đường bộ bao gồm:\n\nh) Các hoạt động khác theo quy định của pháp luật.",
+      "source_group": "LAW-TTATGTDB-2024::dieu_83",
+      "topic": "traffic_rules",
+      "style": "natural_language",
+      "required_facts": [
+        {
+          "fact": "Điều tra, giải quyết tai nạn giao thông đường bộ có dấu hiệu tội phạm được thực hiện theo quy định của pháp luật về hình sự và pháp luật về tố tụng hình sự",
+          "quote": "Đối với tai nạn giao thông đường bộ có dấu hiệu tội phạm, việc điều tra, giải quyết thực hiện theo quy định của pháp luật về hình sự và pháp luật về tố tụng hình sự."
+        }
+      ],
+      "answer": "Đối với tai nạn giao thông đường bộ có dấu hiệu tội phạm, việc điều tra, giải quyết được thực hiện theo quy định của pháp luật về hình sự và pháp luật về tố tụng hình sự.",
+      "token_audit": {
+        "untruncated_pair_tokens": 129,
+        "encoded_pair_tokens": 129,
+        "passage_visible_char_end": 359,
+        "quote_checks": [
+          {
+            "quote": "Đối với tai nạn giao thông đường bộ có dấu hiệu tội phạm, việc điều tra, giải quyết thực hiện theo quy định của pháp luật về hình sự và pháp luật về tố tụng hình sự.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "judge": {
+        "id": "s500_0490",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": true,
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_gold": true,
+        "reasons": [
+          "Câu trả lời phản ánh đầy đủ, chính xác quy định tại khoản 2 Điều 83 Luật Trật tự, an toàn giao thông đường bộ 2024 về căn cứ pháp luật áp dụng khi tai nạn giao thông đường bộ có dấu hiệu tội phạm; văn phong tự nhiên phù hợp."
+        ]
+      },
+      "source_sha256": "c69659e1e915bfa710a079dad805cb9a6b97941a2c20877cd9dc60870f8c4c1a",
+      "train_admitted": false,
+      "replacement_for": "s500_0490"
+    },
+    "keep_query_id": "s500_0466",
+    "alternate_positive_status": "pending_positive_validation"
+  }
+]
