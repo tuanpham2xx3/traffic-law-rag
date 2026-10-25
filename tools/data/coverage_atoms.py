@@ -42,9 +42,9 @@ def valid_review(row,count,known):
     return True
 
 
-def verify_provenance(entry,response_key,expected):
+def verify_provenance(entry,response_key,expected,raw_root=None):
     """Cached state is usable only with the original successful API packet."""
-    rawpath=ROOT/entry['raw'];raw=json.loads(rawpath.read_text(encoding='utf-8'))
+    rawpath=(raw_root or ROOT)/entry['raw'];raw=json.loads(rawpath.read_text(encoding='utf-8'))
     receipt=json.loads(rawpath.with_suffix('.request.json').read_text(encoding='utf-8'))
     if (entry['model_requested']!=MODEL or not raw.get('ok') or raw.get('model')!=entry['model_requested']
             or receipt['model']!=entry['model_requested']
@@ -62,20 +62,48 @@ def verify_provenance(entry,response_key,expected):
 
 def audit_artifacts(root=ROOT):
     """Rebuild the derived atom export from actual locked packets, no API/writes."""
-    errors=[]
+    root=Path(root);errors=[]
     try:
-        if root!=ROOT:return ['atom_root_mismatch']
         manifest=json.loads((root/'atom-input.json').read_text(encoding='utf-8'))
+        scope=manifest.get('scope','Tier A').lower()
+        tier_b=scope.startswith('tier-b-') or scope.startswith('tier b')
+        if not tier_b and not scope.startswith('tier a'):errors.append('atom_unknown_scope')
+        raw_root=Path(manifest.get('raw_root',root))
+        inventory_path=Path(manifest.get('source_inventory_path',root/'source-inventory.jsonl'))
+        if tier_b:
+            if (not all(k in manifest for k in ('raw_root','source_inventory_path','selected_source_ids','model_requested'))
+                    or manifest.get('model_requested')!=MODEL):errors.append('atom_tier_b_manifest_incomplete_or_model_changed')
+            if raw_root.resolve()!=root.parent.resolve() or inventory_path.resolve()!=(raw_root/'source-inventory.jsonl').resolve():
+                errors.append('atom_tier_b_shared_path_mismatch')
+        elif raw_root.resolve()!=root.resolve() or inventory_path.resolve()!=(root/'source-inventory.jsonl').resolve():
+            errors.append('atom_tier_a_path_mismatch')
         prompts=json.loads((root/'atom-prompts.json').read_text(encoding='utf-8'))
         expected_prompts={'extract_sha256':hashlib.sha256(EXTRACT.encode()).hexdigest(),'judge_sha256':hashlib.sha256(JUDGE.encode()).hexdigest()}
         if prompts!=expected_prompts:errors.append('atom_prompt_revision_changed')
         for name,expected in manifest['files'].items():
             if hashlib.sha256(Path(name).read_bytes()).hexdigest()!=expected:errors.append('atom_input_changed:'+name)
-        jobs=readlines(root/'source-inventory.jsonl')
+        if tier_b and inventory_path.resolve() not in {Path(name).resolve() for name in manifest['files']}:
+            errors.append('atom_tier_b_inventory_not_locked')
+        jobs=readlines(inventory_path)
         inventory={j['source_id']:j for j in jobs}
-        eligible={j['source_id'] for j in jobs if j['status']=='structural_pending_semantic' and j.get('legacy_structural_pool')}
+        if len(inventory)!=len(jobs):errors.append('atom_inventory_duplicate_source_ids')
+        eligible={j['source_id'] for j in jobs if j['status']=='structural_pending_semantic'
+                  and j.get('split')=='train' and j.get('source_group')
+                  and (j.get('legacy_structural_pool') is False if tier_b else j.get('legacy_structural_pool') is True)}
+        selected=manifest.get('selected_source_ids')
+        if tier_b:
+            if (not isinstance(selected,list) or not selected or any(not isinstance(i,str) for i in selected)
+                    or len(set(selected))!=len(selected) or not set(selected)<=eligible):
+                errors.append('atom_tier_b_selection_invalid')
+                selected=[]
+            if type(manifest.get('limit')) is not int or not 1<=manifest['limit']<=100 or len(selected)>manifest['limit']:
+                errors.append('atom_tier_b_selection_limit_invalid')
+            eligible=set(selected)
+        elif selected is not None and (not isinstance(selected,list) or len(set(selected))!=len(selected) or set(selected)!=eligible):
+            errors.append('atom_tier_a_selection_incomplete')
         jobs=json.loads((root/'atom-jobs.json').read_text(encoding='utf-8'));byid={j['id']:j for j in jobs}
         if len(byid)!=len(jobs) or set(byid)!=eligible or digest(jobs)!=manifest['jobs_sha256']:errors.append('atom_jobs_revision_or_scope_changed')
+        if manifest.get('sources',len(jobs))!=len(jobs):errors.append('atom_source_count_changed')
         state=json.loads((root/'atom-state.json').read_text(encoding='utf-8'))
         if set(state['extracts'])!=set(byid) or set(state['reviews'])!=set(byid):errors.append('atom_review_scope_incomplete')
         expected=[]
@@ -86,8 +114,11 @@ def audit_artifacts(root=ROOT):
             known={q['id'] for q in job['existing_questions']}
             if not (type(r.get('source_complete')) is bool and type(r.get('needs_external_context')) is bool and type(r.get('more_atoms_possible')) is bool and isinstance(r.get('reason'),str) and r['reason'].strip() and isinstance(r.get('atoms'),list) and len(r['atoms'])<=4):errors.append('atom_extraction_schema:'+qid)
             if any(validate_atom(a,job['visible_passage'],known) for a in r['atoms']) or not valid_review(verdict,len(r['atoms']),known):errors.append('atom_verdict_schema:'+qid)
-            verify_provenance(ex,'extraction',job)
-            verify_provenance(entry,'verdict',{'id':qid,**ex})
+            for provenance in (ex,entry):
+                if not (raw_root/provenance['raw']).resolve().is_relative_to(raw_root.resolve()):
+                    raise ValueError('Atom raw provenance escapes the explicit raw root')
+            verify_provenance(ex,'extraction',job,raw_root)
+            verify_provenance(entry,'verdict',{'id':qid,**ex},raw_root)
             ok=source_qualified(r,verdict)
             for v in verdict['atoms']:
                 a=r['atoms'][v['index']]
@@ -127,20 +158,24 @@ def prepare():
     return jobs
 
 
-def main():
-    jobs=prepare();statepath=ROOT/'atom-state.json'
+def run_jobs(jobs,artifact_root,raw_root=None,source_inventory_path=None,scope_label='Tier A'):
+    ROOT=Path(artifact_root)
+    raw_root=Path(raw_root or ROOT)
+    source_inventory_path=Path(source_inventory_path or ROOT/'source-inventory.jsonl')
+    ROOT.mkdir(parents=True,exist_ok=True)
+    statepath=ROOT/'atom-state.json'
     state=json.loads(statepath.read_text(encoding='utf-8')) if statepath.exists() else {'extracts':{},'reviews':{}}
     byid={j['id']:j for j in jobs}
     if not set(state['extracts'])<=set(byid) or not set(state['reviews'])<=set(state['extracts']):
         raise ValueError('Unexpected cached source IDs')
     for qid,entry in state['extracts'].items():
         if entry['packet']!=byid[qid]:raise ValueError('Cached source changed: '+qid)
-        verify_provenance(entry,'extraction',byid[qid])
+        verify_provenance(entry,'extraction',byid[qid],raw_root)
         known={q['id'] for q in byid[qid]['existing_questions']}
         if any(validate_atom(a,byid[qid]['visible_passage'],known) for a in entry['extraction']['atoms']):
             raise ValueError('Cached atom schema invalid: '+qid)
     for qid,entry in state['reviews'].items():
-        verify_provenance(entry,'verdict',{'id':qid,**state['extracts'][qid]})
+        verify_provenance(entry,'verdict',{'id':qid,**state['extracts'][qid]},raw_root)
         if not valid_review(entry['verdict'],len(state['extracts'][qid]['extraction']['atoms']),{q['id'] for q in byid[qid]['existing_questions']}):
             raise ValueError('Invalid cached atom verdict: '+qid)
     def process_extract(batch):
@@ -208,8 +243,14 @@ def main():
             'atoms':len(atoms),'qualified_new':sum(a['qualified'] and a['coverage']=='new' for a in atoms),
             'qualified_covered':sum(a['qualified'] and a['coverage']=='covered' for a in atoms),
             'more_atoms_possible_sources':sum(e['extraction']['more_atoms_possible'] for e in state['extracts'].values()),
-            'broader_sources_not_reviewed':sum(s['status']=='structural_pending_semantic' and not s.get('legacy_structural_pool') for s in readlines(ROOT/'source-inventory.jsonl')),'new_questions_generated':0,'train_ready':False}
+            'broader_sources_not_reviewed':sum(s['status']=='structural_pending_semantic' and not s.get('legacy_structural_pool') and s['source_id'] not in byid for s in readlines(source_inventory_path)),
+            'scope':scope_label,'new_questions_generated':0,'train_ready':False}
     write(ROOT/'atom-summary.json',report);print(json.dumps(report),flush=True)
+    return report
+
+
+def main():
+    return run_jobs(prepare(),ROOT)
 
 
 if __name__=='__main__':main()

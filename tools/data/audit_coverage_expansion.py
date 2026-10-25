@@ -262,7 +262,9 @@ def jsonl(path,rows):path.write_text(''.join(json.dumps(r,ensure_ascii=False)+'\
 def run():
     ROOT.mkdir(parents=True,exist_ok=True)
     base=lines(BASE/'frozen-draft.jsonl');oldneg=lines(BASE/'frozen-negatives.jsonl')
-    positives=lines(ROOT/'positives-new.jsonl');negatives=lines(ROOT/'negative-new.jsonl');atoms=lines(ROOT/'atoms.jsonl')
+    combined=any((ROOT/name).exists() for name in ('combined-atoms.jsonl','combined-atom-summary.json','combined-scope.json'))
+    atom_path=ROOT/('combined-atoms.jsonl' if combined else 'atoms.jsonl')
+    positives=lines(ROOT/'positives-new.jsonl');negatives=lines(ROOT/'negative-new.jsonl');atoms=lines(atom_path)
     inventory={s['source_id']:s for s in lines(ROOT/'source-inventory.jsonl')}
     slots={s['slot_id']:s for s in read(ROOT/'slots.json',[])};state=read(ROOT/'generation-state.json',{})
     baseline_errors=verify_file_manifest(BASE,read(BASE/'frozen-manifest.json'))
@@ -275,9 +277,15 @@ def run():
     if not structural.get('hashes'):baseline_errors.append('missing_source_summary_input_hashes')
     else:baseline_errors.extend(verify_file_manifest(Path('.'),structural['hashes']))
     if structural.get('source_inventory_sha256')!=sha(ROOT/'source-inventory.jsonl'):baseline_errors.append('source_inventory_summary_hash_changed')
-    from tools.data.coverage_atoms import audit_artifacts
-    atomsummary=read(ROOT/'atom-summary.json',{})
-    p0_errors=check_p0_gate(atomsummary,audit_artifacts(ROOT))
+    if combined:
+        from tools.data.merge_coverage_atoms import audit_combined
+        atomsummary=read(ROOT/'combined-atom-summary.json',{})
+        atom_errors=audit_combined(ROOT)
+    else:
+        from tools.data.coverage_atoms import audit_artifacts
+        atomsummary=read(ROOT/'atom-summary.json',{})
+        atom_errors=audit_artifacts(ROOT)
+    p0_errors=check_p0_gate(atomsummary,atom_errors)
     scope={'baseline_sha256':sha(BASE/'frozen-draft.jsonl'),'baseline_negative_sha256':sha(BASE/'frozen-negatives.jsonl'),
            'positives_sha256':campaign.digest(positives),'negatives_sha256':campaign.digest(negatives),
            'atoms_sha256':campaign.digest(atoms),'slots_sha256':campaign.digest(list(slots.values()))}
@@ -361,7 +369,8 @@ def run():
     campaign.write(ROOT/'quarantine.json',quarantine)
     campaign.write(ROOT/'uncovered-atoms.json',[a for a in atoms if a.get('qualified') is True and a.get('coverage')=='new' and a['atom_id'] not in newcovered])
     usage=campaign.usage();campaign.write(ROOT/'usage.json',usage)
-    broader=sum(s.get('status')=='structural_pending_semantic' and not s.get('legacy_structural_pool') for s in inventory.values())
+    broader=(atomsummary['broader_sources_not_reviewed'] if combined and not p0_errors
+             else sum(s.get('status')=='structural_pending_semantic' and not s.get('legacy_structural_pool') for s in inventory.values()))
     gate=('STOP_NOT_MET_BASELINE_INTEGRITY' if baseline_errors else 'STOP_NOT_MET_P0' if p0_errors else 'STOP_NOT_MET_FINAL_REVIEW' if review_errors
           else 'PASS_TARGET550' if len(final)>=550 else 'STOP_NOT_MET_TARGET550')
     summary={'gate':gate,'baseline_retained':len(base),'new_candidates':len(positives),'new_audit_accepted':len(good),

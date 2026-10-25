@@ -35,7 +35,7 @@ class AtomArtifactAuditTests(unittest.TestCase):
         def write(name,value,jsonl=False):
             path=root/name;path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text((json.dumps(value,ensure_ascii=False)+'\n') if jsonl else json.dumps(value,ensure_ascii=False),encoding='utf-8')
-        source={'source_id':'s','status':'structural_pending_semantic','legacy_structural_pool':True,
+        source={'source_id':'s','status':'structural_pending_semantic','legacy_structural_pool':True,'split':'train',
                 'runtime_passage':'Thu 50%.','source_group':'g','doc_id':'d'}
         packet={'id':'s','full_passage':source['runtime_passage'],'visible_passage':source['runtime_passage'],
                 'source_group':'g','doc_id':'d','existing_questions':[],'passage_truncated':False}
@@ -70,8 +70,7 @@ class AtomArtifactAuditTests(unittest.TestCase):
     def test_matching_raw_consensus_export_passes(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);self.fixture(root)
-            with patch.object(atoms,'ROOT',root):
-                self.assertEqual(atoms.audit_artifacts(root),[])
+            self.assertEqual(atoms.audit_artifacts(root),[])
 
     def test_stale_qualified_export_cannot_override_extractor_context_veto(self):
         with tempfile.TemporaryDirectory() as d:
@@ -93,3 +92,55 @@ class AtomArtifactAuditTests(unittest.TestCase):
             root=Path(d);self.fixture(root,model='another-model')
             with patch.object(atoms,'ROOT',root):
                 self.assertIn('atom_artifact_invalid:ValueError',atoms.audit_artifacts(root))
+
+    def tier_b_fixture(self,parent):
+        self.fixture(parent)
+        root=parent/'tier-b-001';root.mkdir()
+        for name in ('atom-input.json','atom-prompts.json','atom-jobs.json','atom-state.json','atoms.jsonl','atom-source-dispositions.json'):
+            (root/name).write_bytes((parent/name).read_bytes())
+        source=json.loads((parent/'source-inventory.jsonl').read_text(encoding='utf-8'))
+        source['legacy_structural_pool']=False
+        (parent/'source-inventory.jsonl').write_text(json.dumps(source)+'\n',encoding='utf-8')
+        manifest=json.loads((root/'atom-input.json').read_text(encoding='utf-8'))
+        manifest.update(scope='tier-b-001 additional canonical train-only sources',raw_root=str(parent),
+                        source_inventory_path=str(parent/'source-inventory.jsonl'),selected_source_ids=['s'],
+                        model_requested=atoms.MODEL,limit=100,sources=1,
+                        files={str(parent/'source-inventory.jsonl'):hashlib.sha256((parent/'source-inventory.jsonl').read_bytes()).hexdigest()})
+        (root/'atom-input.json').write_text(json.dumps(manifest),encoding='utf-8')
+        return root,manifest
+
+    def test_explicit_tier_b_shared_raw_and_full_inventory_pass_without_global_patch(self):
+        with tempfile.TemporaryDirectory() as d:
+            root,_=self.tier_b_fixture(Path(d))
+            self.assertEqual(atoms.audit_artifacts(root),[])
+
+    def test_shared_engine_resumes_tier_b_without_replaying_api_or_writing_tier_a(self):
+        with tempfile.TemporaryDirectory() as d:
+            parent=Path(d);root,_=self.tier_b_fixture(parent)
+            before=(parent/'atom-state.json').read_bytes()
+            jobs=json.loads((root/'atom-jobs.json').read_text(encoding='utf-8'))
+            with patch.object(atoms,'request',side_effect=AssertionError('No API replay')):
+                report=atoms.run_jobs(jobs,root,parent,parent/'source-inventory.jsonl','tier-b fixture')
+            self.assertEqual(report['gate'],'PASS_ATOM_SCOPE')
+            self.assertEqual((parent/'atom-state.json').read_bytes(),before)
+            self.assertEqual(atoms.audit_artifacts(root),[])
+
+    def test_tier_b_cannot_select_legacy_or_heldout_source(self):
+        with tempfile.TemporaryDirectory() as d:
+            root,manifest=self.tier_b_fixture(Path(d))
+            source_path=Path(manifest['source_inventory_path'])
+            source=json.loads(source_path.read_text(encoding='utf-8'));source['split']='validation'
+            source_path.write_text(json.dumps(source)+'\n',encoding='utf-8')
+            manifest['files'][str(source_path)]=hashlib.sha256(source_path.read_bytes()).hexdigest()
+            (root/'atom-input.json').write_text(json.dumps(manifest),encoding='utf-8')
+            self.assertIn('atom_tier_b_selection_invalid',atoms.audit_artifacts(root))
+
+    def test_tier_b_paths_and_selected_scope_are_checked(self):
+        with tempfile.TemporaryDirectory() as d:
+            root,manifest=self.tier_b_fixture(Path(d))
+            manifest['raw_root']=str(root)
+            (root/'atom-input.json').write_text(json.dumps(manifest),encoding='utf-8')
+            self.assertIn('atom_tier_b_shared_path_mismatch',atoms.audit_artifacts(root))
+            manifest['raw_root']=str(root.parent);manifest['selected_source_ids']=['other']
+            (root/'atom-input.json').write_text(json.dumps(manifest),encoding='utf-8')
+            self.assertIn('atom_jobs_revision_or_scope_changed',atoms.audit_artifacts(root))

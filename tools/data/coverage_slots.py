@@ -132,9 +132,16 @@ def build_slots(atoms,inventory,base,gold,max_slots=200):
 
 
 def main():
-    summary=json.loads((ROOT/'atom-summary.json').read_text(encoding='utf-8'))
+    combined=any((ROOT/name).exists() for name in ('combined-atoms.jsonl','combined-atom-summary.json','combined-scope.json'))
+    if combined:
+        from tools.data.merge_coverage_atoms import audit_combined
+        errors=audit_combined(ROOT)
+        if errors:raise ValueError('Combined atom integrity failed: '+','.join(errors))
+    atom_path=ROOT/('combined-atoms.jsonl' if combined else 'atoms.jsonl')
+    summary_path=ROOT/('combined-atom-summary.json' if combined else 'atom-summary.json')
+    summary=json.loads(summary_path.read_text(encoding='utf-8'))
     if summary.get('gate')!='PASS_ATOM_SCOPE':raise ValueError('Atom source-scope qualification is not complete')
-    paths=[ROOT/'atoms.jsonl',ROOT/'source-inventory.jsonl',BASE/'frozen-draft.jsonl']
+    paths=[atom_path,ROOT/'source-inventory.jsonl',BASE/'frozen-draft.jsonl']
     atoms,inventory,base=[readlines(p) for p in paths]
     gold,_,gold_inputs=gold_inventory()
     manifest={'files':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
