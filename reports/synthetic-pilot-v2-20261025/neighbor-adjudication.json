@@ -1,0 +1,20 @@
+{
+  "reviewer": "Codex source-relative audit",
+  "scope": "Four lexical pairs involving six pilot questions; not an exhaustive semantic duplicate audit.",
+  "groups": [
+    {
+      "group_id": "equipment_inspection_price",
+      "case_ids": ["sp_001", "sp_025", "sp_034"],
+      "decision": "keep_same_split_group",
+      "reason": "sp_001 asks moving-part inspection at 40%; sp_034 asks lifting-part inspection at 60%; sp_025 asks both. These are overlapping or closely related requirements, not interchangeable positives for every question. Do not automatically label one as a hard negative for another."
+    },
+    {
+      "group_id": "inspection_fee_components",
+      "case_ids": ["sp_002", "sp_026", "sp_033"],
+      "decision": "keep_same_split_group_and_preserve_source_version",
+      "reason": "sp_002 and sp_033 overlap semantically. sp_026 has similar wording but its supplied source excludes certificate fees, whereas the other supplied sources include certificate cost. Preserve source/version provenance, do not merge answers or infer which rule is currently valid; do not automatically treat these as query-negative pairs."
+    }
+  ],
+  "train_admitted": false,
+  "next_gate": "Union these intent groups with source-family groups before splitting any future training and evaluation data. Review broader semantic neighbors separately."
+}

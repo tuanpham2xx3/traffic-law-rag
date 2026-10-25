@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "sp_031",
+        "question": "Những cụm từ nào bị bỏ tại các mẫu ĐKX07/79, ĐKX08/79, ĐKX09/79?",
+        "answer": "Các cụm từ bị bỏ tại các mẫu này là “trực thuộc TW” và “trực thuộc Trung ương”.",
+        "required_facts": [
+          {
+            "fact": "Bỏ cụm từ “trực thuộc TW”, “trực thuộc Trung ương” tại các mẫu ĐKX07/79, ĐKX08/79, ĐKX09/79.",
+            "quote": "Bỏ cụm từ “trực thuộc TW”, “trực thuộc Trung ương” tại các mẫu\nĐKX07/79, ĐKX08/79, ĐKX09/79"
+          }
+        ]
+      },
+      {
+        "id": "sp_034",
+        "question": "Cho mình hỏi, đối với các loại thiết bị nâng mà chỉ kiểm định phần nâng thì mức giá thu được tính bằng bao nhiêu phần trăm so với mức giá quy định tại Biểu 2?",
+        "answer": "Trường hợp chỉ kiểm định phần nâng đối với các loại thiết bị nâng thì giá thu bằng 60% mức giá quy định tại Biểu 2.",
+        "required_facts": [
+          {
+            "fact": "Đối với các loại thiết bị nâng, nếu chỉ kiểm định phần nâng thì giá thu bằng 60% mức giá quy định tại Biểu 2.",
+            "quote": "Đối với các loại thiết bị nâng, nếu chỉ kiểm định phần di chuyển thì giá thu bằng 40% mức giá quy định tại Biểu 2; nếu chỉ kiểm định phần nâng thì giá thu bằng 60% mức giá quy định tại Biểu 2;"
+          }
+        ]
+      },
+      {
+        "id": "sp_035",
+        "question": "Kinh phí tổ chức kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được bố trí từ các nguồn thu nào sau khi nộp vào ngân sách nhà nước?",
+        "answer": "Kinh phí tổ chức kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được bố trí từ khoản thu tiền xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và tiền đấu giá biển số xe sau khi nộp vào ngân sách nhà nước.",
+        "required_facts": [
+          {
+            "fact": "Kinh phí tổ chức kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được bố trí từ khoản thu tiền xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và tiền đấu giá biển số xe sau khi nộp vào ngân sách nhà nước.",
+            "quote": "Kinh phí tổ chức kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được bố trí từ khoản thu tiền xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và tiền đấu giá biển số xe sau khi nộp vào ngân sách nhà nước, được quản lý, sử dụng theo quy định của pháp luật."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6507,
+    "completion_tokens": 750,
+    "total_tokens": 7257,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2778
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 26.95
+}
