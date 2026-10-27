@@ -1,5 +1,11 @@
 # Coverage expansion — ledger
 
+## Source-remediation continuation2026-10-27
+
+FinalgateSTOP_NOT_MET_REJUDGE_PREFLIGHT:203testsPASS24.27s;candidate-v5content72/72diagnosticPASS. Rejudgepreflight465actualqueries→461uniquemappedquotesvisible384/4unresolved;1changedruntimepassage. Baseline378 needs126requests batch3 vs74remaining, all465min155 before1302negativepairs/dedup/retries. NoAPI/newbudgetreserved. Must open separatelybudgetednewrevision after4mapping+relation/splitgate; no increaseold400limit. Proof ../reranker-source-correction-20261027/candidate-v5/rejudge-preflight.json; reportedproxy796159rerankertokens notproviderbilling. Stopcontrolled, nottarget550done.
+
+User authorized continuation after sourceSTOP. Committed historical campaign56f4c278. Implemented parserboundaryfixes RED→GREEN, including barecommaarticle references, standaloneRomanchapter, sectionreset, numeralchapterguard and falsemarkedchapterreferences. PDF physical93/111 visuallyverified; diagnostic9barecommareferences/19normativefiles no longerheadings. Built isolated candidate-v5 (5616=5034normative+582exacttables); nooldsource/index/productionchange.58relatedtestsPASS2.15s. Fullsource/split/labels stillheld, do not treatparserfix as target550done. See ../reranker-source-correction-20261027/REPORT.md andcandidate-v5manifest. v1-v4 are historical intermediate candidates, not active editions. Next: contentmappingaudit, conservative splitrebind, thenlabelrejudgment onlyaftergates.
+
 ## Checkpoint 2026-10-27 — STOP_NOT_MET_SOURCE_INTEGRITY (supersedes running status below)
 
 - API worker stopped; source-integrity-hold.json is active. No generation, training or deployment admitted. Current root audit retains the historical378 unchanged and quarantines all87 new primary positives; train_admitted=0. This is a source/split integrity STOP, not provider exhaustion.

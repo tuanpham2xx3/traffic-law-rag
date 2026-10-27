@@ -8,6 +8,10 @@ Kết quả:89 lượt sinh,87 positive sơ bộ; checkpoint lịch sử429 khô
 
 ### Nhánh sửa nguồn kế tiếp — điều kiện mở lại generation
 
+**Đã tiếp tục sau yêu cầu người dùng:** parser sửa theo regression và tạo candidate-v5 tại `../reranker-source-correction-20261027/`. Bước1 (PDF Điều45 trang93) và bước2 đã có bằng chứng;58test liên quan PASS trước đối soát split. Bước3 đang đối soát mapping/content; bước4–6 chưa được coi đạt. Candidate mới không thay nguồn đang khóa, không tự kế thừa verdict/validity/split cũ. Tham chiếu `../reranker-source-correction-20261027/REPORT.md` để xem trạng thái mới nhất.
+
+**Checkpoint cuối nhánh sửa nguồn:**203testPASS24.27s; candidate-v5contentdiagnostic72/72 bảo toàn; splitrebind chỉ làreport (341baseline giữnhóm/37quarantine). `rejudge-preflight.json` kiểm465query,461mapped/4unresolved; giữbatch3 thì baselinecần126request tối thiểu, campaigncòn74. Chốt **STOP_NOT_MET_REJUDGE_PREFLIGHT**, không gửiAPI để chạy dở rồi thiếu budget. Để mở bước5 phải: xử lý4mapping vànear-relation/split gate, chuẩn bị budget/manifest rejudge mới bao gồmpositive+1302negativepairs+dedup+retry. Không được tựnângtrần400request cũ. Proxy tokenizer reranker không phải providerbilledtokens. Nhánh sinh550 vẫnkhóa; corpus/BE/FE productionkhôngđổi.
+
 1. Tạo edition nguồn/split mới với manifest riêng, không ghi đè baseline/corpus/split cũ. Ghi chính xác nguồn Markdown/PDF, hashes và code version; kiểm trực quan vị trí Điều45 liên quan trên PDF.
 2. Sửa recognizer trên nhánh mới: dòng dẫn chiếu “Điều42, Điều43…” không thành heading; heading Điều hợp lệ vẫn nhận. Regression phải gồm dòng dẫn chiếu, page break, heading OCR, dấu chấm/phẩy và các văn bản sửa đổi. Nếu fixture vẫn sai thì sửa tiếp, chưa rebuild dữ liệu train.
 3. Rebuild corpus mới; lập mapping ID/hash/article cũ→mới và rà toàn corpus các heading nghi ngờ. PASS khi không còn lỗi đã biết, không mất nội dung và citation/page/source được đối chiếu; ghi rõ phần chưa kiểm.

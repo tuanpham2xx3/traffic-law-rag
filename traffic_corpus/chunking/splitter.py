@@ -35,8 +35,20 @@ ARTICLE_WORD = (
     r"\u00c4\u0090i\u00e1\u00bb\u0081u|"
     r"\u00c3\u0084\u00c2\u0090i\u00c3\u00a1\u00c2\u00bb\u00c2\u0081u"
 )
-RE_ARTICLE = re.compile(rf"^(?:##\s+|[_\-\s]*)((?:{ARTICLE_WORD})\s+(\d+)[\.,]\s+.+)$", re.I)
+# A bare comma after an article number commonly begins a cross-reference
+# continued across a page. Comma OCR headings require explicit Markdown ##.
+RE_ARTICLE = re.compile(
+    rf"^(?![_\-\s]*(?:{ARTICLE_WORD})\s+\d+,\s)(?:##\s+|[_\-\s]*)((?:{ARTICLE_WORD})\s+(\d+)[\.,]\s+.+)$",
+    re.I,
+)
 RE_ARTICLE_NO = re.compile(rf"(?:{ARTICLE_WORD})\s+(\d+)", re.I)
+
+RE_CHAPTER = re.compile(
+    r"^(?:#\s+)?(?:Chương|Phần|ChÆ°Æ¡ng|Pháº§n|Chuong|Phan)\s+((?:[IVXLCDM]+|\d+)(?:\s+.*)?)$", re.I
+)
+RE_CHAPTER_REFERENCE = re.compile(
+    r"^#*\s*(?:Chương|Phần|Chuong|Phan)\s+(?:[IVXLCDM]+|\d+)\s+(?:của|này|và|được|quy định tại)\b", re.I
+)
 
 ARTICLE_WORD_LIMIT = 900
 CLAUSE_WORD_LIMIT = 500
@@ -272,8 +284,9 @@ def chunk_markdown_file(path: Path, *, repo_root: Path | None = None) -> tuple[l
         chapter_match = RE_CHAPTER.match(first)
         section_match = RE_SECTION.match(first)
         article_match = RE_ARTICLE.match(first)
-        if chapter_match:
+        if chapter_match and not RE_CHAPTER_REFERENCE.match(first):
             chapter = first.lstrip("# ").strip()
+            section = None
             continue
         if section_match:
             section = first.lstrip("# ").strip()

@@ -28,7 +28,7 @@ RE_PAGE_MARKER = re.compile(
     re.I,
 )
 RE_BARE_ARTICLE_BLOCK = re.compile(
-    r"^[\"'\u201c\u201d]?\s*(?:\u0110i\u1ec1u|\u0110iu|\u00d0iu|Diu|Dieu|DIEU|Di\u00e9u)\s+\d+[\.,]\s+",
+    r"^[\"'\u201c\u201d]?\s*(?:\u0110i\u1ec1u|\u0110iu|\u00d0iu|Diu|Dieu|DIEU|Di\u00e9u)\s+\d+\.\s+",
     re.I,
 )
 
@@ -113,13 +113,20 @@ def body_blocks_with_pages(body: str) -> list[BodyBlock]:
             if block is not None:
                 blocks.append(block)
             continue
+        if re.fullmatch(r"(?:Chương|Phần|Chuong|Phan)\s+(?:[IVXLCDM]+|\d+)", stripped, re.I):
+            flush_table()
+            flush_current()
+            block = make_block([line.rstrip()], [current_page])
+            if block is not None:
+                blocks.append(block)
+            continue
         if re.match(r"^\d+[\.\)]\s+", stripped) or re.match(r"^[a-zđ]\)\s+", stripped, re.I):
             flush_table()
             flush_current()
             append_current(line)
             continue
         if re.match(
-            r"^[\"“”']?\s*(?:Đii?ều|Điều|Dieu|Diéu|DIEU)\s+\d+[\.,]\s+",
+            r"^[\"“”']?\s*(?:Đii?ều|Điều|Dieu|Diéu|DIEU)\s+\d+\.\s+",
             stripped,
             re.I,
         ) or re.match(r"^(?:Chuong|Phan)\s+\S+", stripped, re.I):
