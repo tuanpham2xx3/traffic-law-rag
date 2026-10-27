@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_e35e80dcd225462b",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_e03f44cd32742243"
+        ],
+        "reasons": [
+          "Câu hỏi, câu trả lời và dữ kiện được hỗ trợ đầy đủ từ văn bản nguồn hiển thị; trích dẫn chính xác nguyên văn và có tính phân biệt với các ví dụ lân cận."
+        ]
+      },
+      {
+        "id": "coverage_861ab60ed0e98620",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": false,
+        "covered_atom_ids": [
+          "atom_3a2958a8bfaaf437"
+        ],
+        "reasons": [
+          "Đoạn nguồn hiển thị chỉ có cụm từ 'Luật này' mà không chứa tên 'Luật Trật tự, an toàn giao thông đường bộ', việc tự ý đưa tên luật vào nội dung fact vi phạm yêu cầu không được điền chủ thể khuyết từ kiến thức ngoài hay metadata; ngữ cảnh cần thiết để định danh luật bị thiếu trong nguồn hiển thị nên no_external_context là false và fact không được hỗ trợ hoàn toàn bởi trích dẫn."
+        ]
+      },
+      {
+        "id": "coverage_b674a73dd75ac79c",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": false,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_883f3664569ec12a"
+        ],
+        "reasons": [
+          "Câu hỏi trùng lặp hoàn toàn về ý định và điều kiện với câu hỏi lân cận coverage_1f126dc6012109bc (cùng hỏi cách tính giá dịch vụ kiểm định đối với các loại bình xi téc, bình nhiên liệu CNG, LPG có chu kỳ kiểm tra từ 01 năm trở lên)."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 26830,
+    "completion_tokens": 641,
+    "total_tokens": 27471,
+    "completion_tokens_details": {
+      "reasoning_tokens": 14696
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 109.24
+}

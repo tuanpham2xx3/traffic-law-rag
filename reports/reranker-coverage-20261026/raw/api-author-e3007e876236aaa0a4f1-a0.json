@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_34a47c9a9585cba7",
+        "query": "khi nop truc tiep ho so kiem dinh tai co so dang kiem ma ho so k day du thi co so dang kiem se xu ly the nao vay",
+        "answer": "Khi kiểm định tại cơ sở đăng kiểm mà hồ sơ nộp trực tiếp không đầy đủ, cơ sở đăng kiểm sẽ hướng dẫn chủ xe hoàn thiện hồ sơ.",
+        "required_facts": [
+          {
+            "fact": "Khi nhận hồ sơ trực tiếp kiểm định tại cơ sở đăng kiểm, trường hợp không đầy đủ thì cơ sở đăng kiểm hướng dẫn chủ xe hoàn thiện hồ sơ.",
+            "quote": "Kiểm định tại cơ sở đăng kiểm: trường hợp không đầy đủ thì hướng dẫn chủ xe hoàn thiện hồ sơ;"
+          }
+        ]
+      },
+      {
+        "id": "coverage_49a26dddc8b69a59",
+        "query": "Cho tôi hỏi việc đăng ký xe cơ giới và xe máy chuyên dùng do Bộ Quốc phòng quản lý có thuộc phạm vi điều chỉnh của Thông tư này hay không?",
+        "answer": "Không, Thông tư này không điều chỉnh đối với việc đăng ký xe cơ giới, xe máy chuyên dùng do Bộ Quốc phòng quản lý.",
+        "required_facts": [
+          {
+            "fact": "Thông tư này không điều chỉnh đối với việc đăng ký xe cơ giới, xe máy chuyên dùng do Bộ Quốc phòng quản lý.",
+            "quote": "Thông tư này không điều chỉnh đối với việc đăng ký xe cơ giới, xe máy chuyên dùng do Bộ Quốc phòng quản lý."
+          }
+        ]
+      },
+      {
+        "id": "coverage_7b4b19856145726f",
+        "query": "Bến xe phải được xây dựng tại những địa điểm nào để phục vụ mục đích gì?",
+        "answer": "Bến xe phải được xây dựng tại các đô thị là trung tâm hành chính cấp huyện trở lên và các khu vực cần thiết khác để phục vụ vận tải hành khách công cộng.",
+        "required_facts": [
+          {
+            "fact": "Bến xe phải được xây dựng tại các đô thị là trung tâm hành chính cấp huyện trở lên và các khu vực cần thiết khác để phục vụ vận tải hành khách công cộng.",
+            "quote": "Bến xe phải được xây dựng tại các đô thị là trung tâm hành chính cấp huyện trở lên và các khu vực cần thiết khác để phục vụ vận tải hành khách công cộng"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11477,
+    "completion_tokens": 599,
+    "total_tokens": 12076,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2373
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 25.16
+}

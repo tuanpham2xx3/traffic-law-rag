@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_4c2c344d123abc4fbb824789",
+        "relation": "distinct",
+        "reason": "The left query asks about the re-inspection fee calculation for special-use vehicles when tested after 1 to 7 days, whereas the right query asks what actions (maintenance/repair) must be taken when a special-use vehicle fails initial inspection to be re-inspected."
+      },
+      {
+        "id": "dedup_506aa6b5f3dd5a07a73b19e0",
+        "relation": "distinct",
+        "reason": "The left query asks about the price/rate for re-inspecting motor vehicles within 1 to 7 days of the initial test, while the right query asks what must be done (maintenance/repair) when a motor vehicle fails inspection."
+      },
+      {
+        "id": "dedup_50ee762a7a29074ab47367c5",
+        "relation": "distinct",
+        "reason": "The left query asks about the obligations of a property owner when road drainage must pass through their property, whereas the right query asks about the components that constitute road land within road infrastructure land."
+      },
+      {
+        "id": "dedup_512861b6b30c0305e5ce6c9d",
+        "relation": "distinct",
+        "reason": "The left query inquires about Article 18 of the Law on Road Traffic Order and Safety, whereas the right query concerns technical network connection and data security requirements for testing servers under Circular 65/2024/TT-BCA."
+      },
+      {
+        "id": "dedup_53fd77082df1fd8bd55949ca",
+        "relation": "distinct",
+        "reason": "The left query asks about the annual deadline for inspection centers to request Department of Transport review of blank certificates/stamps, while the right query asks about the constituent parts of an inspection certificate."
+      },
+      {
+        "id": "dedup_575ad9e580a2fdd785534a3d",
+        "relation": "distinct",
+        "reason": "The left query asks about fee calculation rules for lifting equipment and multi-purpose machinery, whereas the right query asks what motor vehicles failing technical inspection must do to undergo re-inspection."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7917,
+    "completion_tokens": 594,
+    "total_tokens": 8511,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1585
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.73
+}

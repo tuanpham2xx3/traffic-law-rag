@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_292579e392ad5a9e2bc0eb63",
+        "relation": "distinct",
+        "reason": "The left query asks about the effective date of transitional regulations, whereas the right query asks about the documentation a driver must carry when transporting goods by car."
+      },
+      {
+        "id": "dedup_32312fcc8d8b264c7e56bc6f",
+        "relation": "distinct",
+        "reason": "The left query asks whether bus stations, parking lots, and rest stops can incorporate commercial service activities, whereas the right query asks where bus stations must be located and what purpose they serve."
+      },
+      {
+        "id": "dedup_3c19b6b5a0a4a8637c34e7eb",
+        "relation": "distinct",
+        "reason": "The left query asks about the Minister of Transport's authority regarding national technical regulations and vehicle certification/inspector rules, whereas the right query asks how inspection facilities issue inspection documentation for specific categories of vehicles (e.g., domestic/imported requiring road authority permission or non-participating in traffic)."
+      },
+      {
+        "id": "dedup_42ceb1909ff1131fccaaff10",
+        "relation": "distinct",
+        "reason": "The left query asks about the general condition/licensing requirement for right-hand drive and foreign tourist vehicles to enter Vietnam, whereas the right query specifically asks whether right-hand drive vehicles must travel in a convoy with support personnel/vehicles."
+      },
+      {
+        "id": "dedup_430504b293598bfdc59cd18e",
+        "relation": "distinct",
+        "reason": "The left query asks which agencies must be notified upon the issuance of a transport permit for oversized/overweight goods, whereas the right query asks for the definition of dangerous goods."
+      },
+      {
+        "id": "dedup_4346ccec41cb90bcf533dbac",
+        "relation": "distinct",
+        "reason": "The left query asks about transitional procedures for vehicle transfers through multiple owners initiated prior to a new circular's effective date, whereas the right query asks about the revocation dossier rules for specific cases like tax-exempt imported vehicles, temporary imports, or engine removal under Circular 79/2024/TT-BCA."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7904,
+    "completion_tokens": 595,
+    "total_tokens": 8499,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1842
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.16
+}

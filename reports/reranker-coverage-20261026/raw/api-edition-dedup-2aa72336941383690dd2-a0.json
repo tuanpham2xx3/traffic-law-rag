@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_daefb23b866db7d3611eb804",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có nội dung và mục đích hoàn toàn khác nhau: bên trái hỏi về quy định chuyển tiếp áp dụng cho hồ sơ kiểm định nộp trước ngày quy định mới có hiệu lực nhưng bổ sung sau ngày đó; bên phải hỏi về hình thức và yêu cầu quản lý, lưu trữ hồ sơ phương tiện và hồ sơ kiểm định của cơ sở đăng kiểm."
+      },
+      {
+        "id": "dedup_db2aa4846c93f7e0f7be927f",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi xử phạt vi phạm hành chính đối với các đối tượng và hành vi hoàn toàn khác nhau: bên trái hỏi về mức phạt người điều khiển xe máy chuyên dùng không có chứng chỉ bồi dưỡng kiến thức pháp luật giao thông; bên phải hỏi về mức phạt người điều khiển xe mô tô, xe gắn máy sử dụng phù hiệu kiểm soát không do cơ quan có thẩm quyền cấp."
+      },
+      {
+        "id": "dedup_dd493325039d5e4459351ea8",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi về hai quy định khác nhau trong kiểm định xe: bên trái hỏi về vị trí dán/gắn tem kiểm định đối với rơ moóc, sơ mi rơ moóc và xe máy chuyên dùng; bên phải hỏi về việc cấp chứng từ kiểm định đối với xe có điều kiện đặc thù hoặc xe không tham gia giao thông (chỉ cấp giấy chứng nhận, không cấp tem kiểm định)."
+      },
+      {
+        "id": "dedup_dd7419404ce3797b50091d95",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi về hai quy trình khác nhau tại Điều 20 Thông tư 79/2024/TT-BCA: bên trái hỏi về các việc cần làm chung khi thực hiện thủ tục đổi chứng nhận đăng ký xe, biển số xe qua dịch vụ công trực tuyến một phần hoặc trực tiếp (khoản 1); bên phải hỏi cụ thể về giấy tờ kê khai và nộp tại nơi ở mới khi chuyển nơi cư trú ra ngoài phạm vi cơ quan đăng ký cũ (khoản 3b)."
+      },
+      {
+        "id": "dedup_e3383048ecd0a7eb935f577c",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hỏi về các chế định pháp lý hoàn toàn khác nhau: bên trái hỏi về thời hạn hiệu lực của giấy chứng nhận đăng ký xe máy chuyên dùng cấp trước 01/01/2025; bên phải hỏi về vị trí dán tem kiểm định đối với rơ moóc, sơ mi rơ moóc và xe máy chuyên dùng."
+      },
+      {
+        "id": "dedup_f04c8bd04e235b0b4e9018bf",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có nội dung và mục đích khác nhau: bên trái hỏi về hồ sơ cần nộp và kê khai khi đổi chứng nhận đăng ký xe do chuyển nơi cư trú ra ngoài phạm vi quản lý của cơ quan cũ (khoản 3b Điều 20); bên phải hỏi về quy định giữ nguyên biển số định danh khi làm thủ tục đổi chứng nhận đăng ký xe, biển số xe (khoản 2 Điều 20)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8583,
+    "completion_tokens": 846,
+    "total_tokens": 9429,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1500
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.58
+}

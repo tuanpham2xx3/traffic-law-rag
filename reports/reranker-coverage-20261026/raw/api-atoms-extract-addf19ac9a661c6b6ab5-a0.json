@@ -1,0 +1,267 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-241-2026::dieu_4::khoan_1::diem_d::0047",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản cung cấp quy định cụ thể về cấu tạo số hiệu đường bộ và số hiệu đường đô thị.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Số hiệu đường đô thị bao gồm chữ \"ĐĐT.\" sau đó là số tự nhiên của đường cần đặt và chữ cái nếu có.",
+            "quote": "Số hiệu đường đô thị bao gồm: chữ \"ĐĐT.\" sau đó là số tự nhiên của đường cần đặt, chữ cái nếu có;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0251"
+            ],
+            "topic": "road_infrastructure",
+            "intent": "quy định thành phần số hiệu đường đô thị",
+            "subject": "đường đô thị",
+            "vehicle": "unknown",
+            "conditions": "đặt số hiệu cho đường đô thị",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Trùng khớp nội dung với câu hỏi s500_0251"
+          },
+          {
+            "fact": "Số hiệu đường bộ bao gồm phần ký hiệu bằng chữ cái viết tắt của các loại đường, liền phía sau chữ cái là dấu chấm, số tự nhiên phía sau dấu chấm.",
+            "quote": "Số hiệu đường bộ bao gồm phần ký hiệu bằng chữ cái viết tắt của các loại đường, liền phía sau chữ cái là dấu chấm, số tự nhiên phía sau dấu chấm",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "quy định nguyên tắc cấu tạo chung của số hiệu đường bộ",
+            "subject": "đường bộ",
+            "vehicle": "unknown",
+            "conditions": "đặt số hiệu đường bộ đối với đường cao tốc, quốc lộ, đường tỉnh, đường đô thị và đường xã",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy tắc chung về cấu trúc số hiệu đường bộ chưa có câu hỏi nào trong danh sách khai thác"
+          }
+        ]
+      },
+      {
+        "id": "ND-241-2026::dieu_4::khoan_1::diem_dd::0048",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định thành phần số hiệu đường xã.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Số hiệu đường xã bao gồm chữ \"ĐX.\" sau đó là số tự nhiên của đường cần đặt và chữ cái nếu có.",
+            "quote": "Số hiệu đường xã bao gồm: chữ \"ĐX.\" sau đó là số tự nhiên của đường cần đặt, chữ cái nếu có.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0083"
+            ],
+            "topic": "road_infrastructure",
+            "intent": "quy định thành phần số hiệu đường xã",
+            "subject": "đường xã",
+            "vehicle": "unknown",
+            "conditions": "đặt số hiệu cho đường xã",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Trùng khớp hoàn toàn với câu hỏi s500_0083"
+          }
+        ]
+      },
+      {
+        "id": "ND-241-2026::dieu_4::khoan_4::0053",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng các trường hợp không bắt buộc đặt, đổi tên và số hiệu đường bộ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Không bắt buộc đặt số hiệu đường bộ đối với tuyến đường bộ đã có tên, trừ trường hợp đường bộ tham gia vào mạng lưới đường bộ quốc tế và trường hợp điều chỉnh loại đường theo cấp quản lý.",
+            "quote": "không bắt buộc đặt số hiệu đường bộ đối với tuyến đường bộ đã có tên, trừ trường hợp đường bộ tham gia vào mạng lưới đường bộ quốc tế và trường hợp điều chỉnh loại đường theo cấp quản lý.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0277"
+            ],
+            "topic": "road_infrastructure",
+            "intent": "miễn đặt số hiệu đường bộ cho tuyến đường đã có tên",
+            "subject": "tuyến đường bộ đã có tên",
+            "vehicle": "unknown",
+            "conditions": "tuyến đường bộ đã có tên",
+            "exceptions": "đường bộ tham gia vào mạng lưới đường bộ quốc tế và trường hợp điều chỉnh loại đường theo cấp quản lý",
+            "risk": "normal",
+            "reason": "Đã được bao phủ bởi câu hỏi s500_0277"
+          },
+          {
+            "fact": "Không bắt buộc đặt, đổi tên, số hiệu đường bộ đối với các trường hợp quy định tại khoản 3 Điều 11 Luật Đường bộ và các tuyến đường bộ có yêu cầu đặc biệt về bảo đảm quốc phòng, an ninh.",
+            "quote": "Không bắt buộc đặt, đổi tên, số hiệu đường bộ đối với các trường hợp quy định tại khoản 3 Điều 11 Luật Đường bộ và các tuyến đường bộ có yêu cầu đặc biệt về bảo đảm quốc phòng, an ninh;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "miễn đặt hoặc đổi tên, số hiệu đường bộ phục vụ an ninh quốc phòng",
+            "subject": "đoạn tuyến đường bộ",
+            "vehicle": "unknown",
+            "conditions": "các trường hợp quy định tại khoản 3 Điều 11 Luật Đường bộ hoặc có yêu cầu đặc biệt về bảo đảm quốc phòng, an ninh",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định miễn đặt, đổi tên/số hiệu đối với đường có yêu cầu quốc phòng, an ninh chưa có trong các câu hỏi"
+          }
+        ]
+      },
+      {
+        "id": "ND-241-2026::dieu_13::khoan_1::0118",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định về vị trí nút giao thông đường bộ kết nối các tuyến đường đã có trong quy hoạch.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Trường hợp quy chuẩn kỹ thuật quốc gia, tiêu chuẩn quốc gia có quy định về khoảng cách các nút giao đấu nối thì phải bảo đảm quy định này.",
+            "quote": "Trường hợp quy chuẩn kỹ thuật quốc gia, tiêu chuẩn quốc gia có quy định về khoảng cách các nút giao đấu nối thì phải bảo đảm quy định này.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0355"
+            ],
+            "topic": "road_infrastructure",
+            "intent": "tuân thủ khoảng cách nút giao đấu nối theo quy chuẩn, tiêu chuẩn",
+            "subject": "nút giao đấu nối",
+            "vehicle": "unknown",
+            "conditions": "quy chuẩn kỹ thuật quốc gia, tiêu chuẩn quốc gia có quy định về khoảng cách",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Nội dung này đã được hỏi tại s500_0355"
+          },
+          {
+            "fact": "Vị trí nút giao thông đường bộ (nút giao đấu nối) để kết nối các tuyến đường bộ với nhau mà các tuyến đường bộ đó được xác định trong các quy hoạch theo Luật Quy hoạch, Luật Quy hoạch đô thị và nông thôn được phê duyệt thì không phải thực hiện quy định tại Điều 29 Nghị định này.",
+            "quote": "Vị trí nút giao thông đường bộ (nút giao đấu nối) để kết nối các tuyến đường bộ với nhau mà các tuyến đường bộ đó được xác định trong các quy hoạch quy định tại Luật Quy hoạch, Luật Quy hoạch đô thị và nông thôn được cơ quan nhà nước có thẩm quyền phê duyệt thì không phải thực hiện quy định tại Điều 29 của Nghị định này.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "miễn thực hiện thủ tục theo Điều 29 đối với vị trí nút giao đấu nối đã có trong quy hoạch",
+            "subject": "nút giao thông đường bộ (nút giao đấu nối)",
+            "vehicle": "unknown",
+            "conditions": "kết nối các tuyến đường bộ được xác định trong quy hoạch quy định tại Luật Quy hoạch, Luật Quy hoạch đô thị và nông thôn được cơ quan nhà nước có thẩm quyền phê duyệt",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định miễn thủ tục Điều 29 cho nút giao đấu nối trong quy hoạch chưa được hỏi"
+          },
+          {
+            "fact": "Đối với việc đấu nối vào đường cao tốc đang khai thác thì thực hiện theo quy định tại Điều 28 Nghị định này.",
+            "quote": "Đối với việc đấu nối vào đường cao tốc đang khai thác thì thực hiện theo quy định tại Điều 28 Nghị định này.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "xác định căn cứ thực hiện việc đấu nối vào đường cao tốc đang khai thác",
+            "subject": "việc đấu nối vào đường cao tốc đang khai thác",
+            "vehicle": "unknown",
+            "conditions": "đấu nối vào đường cao tốc đang khai thác",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định áp dụng Điều 28 cho việc đấu nối vào cao tốc đang khai thác là quy định mới chưa được hỏi"
+          }
+        ]
+      },
+      {
+        "id": "ND-241-2026::dieu_13::khoan_2::diem_c::0119",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích bị cắt lửng ở cuối điểm c («không bảo đảm trật tự,»).",
+        "more_atoms_possible": true,
+        "atoms": [
+          {
+            "fact": "Chủ đầu tư các khu công nghiệp, khu chế xuất, khu kinh tế, khu chức năng, khu đô thị, cụm công nghiệp và chủ đầu tư các cơ sở sản xuất, kinh doanh có trách nhiệm xây dựng đường gom đi qua cơ sở của mình để kết nối với các hệ thống đường bộ trong khu vực, trừ các trường hợp đã có đường gom/bên đáp ứng thiết kế, được đấu nối trực tiếp hoặc trường hợp khác không cần xây dựng.",
+            "quote": "Chủ đầu tư các khu công nghiệp, khu chế xuất, khu kinh tế, khu chức năng, khu đô thị, cụm công nghiệp và chủ đầu tư các cơ sở sản xuất, kinh doanh có trách nhiệm xây dựng đường gom đi qua cơ sở của mình để kết nối với các hệ thống đường bộ trong khu vực, trừ trường hợp đã có đường gom, đường bên đáp ứng lưu lượng xe thiết kế của các cơ sở này hoặc trường hợp các cơ sở này được phép đấu nối trực tiếp vào đường bộ đi qua khu vực và các trường hợp khác không cần phải xây dựng đường gom, đường bên;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0374"
+            ],
+            "topic": "road_infrastructure",
+            "intent": "trách nhiệm xây dựng đường gom của chủ đầu tư khu công nghiệp, cụm công nghiệp, cơ sở sản xuất kinh doanh",
+            "subject": "chủ đầu tư các khu công nghiệp, khu chế xuất, khu kinh tế, khu chức năng, khu đô thị, cụm công nghiệp và cơ sở sản xuất kinh doanh",
+            "vehicle": "unknown",
+            "conditions": "có cơ sở nằm trong khu vực cần kết nối với hệ thống đường bộ",
+            "exceptions": "đã có đường gom/bên đáp ứng lưu lượng xe thiết kế; được phép đấu nối trực tiếp; các trường hợp khác không cần phải xây dựng đường gom, đường bên",
+            "risk": "normal",
+            "reason": "Đã được hỏi và bao phủ bởi s500_0374"
+          },
+          {
+            "fact": "Chủ đầu tư các dự án xây dựng đường bộ có trách nhiệm xây dựng đường bên, đường gom theo quy định tại khoản 6 Điều 28 Luật Đường bộ.",
+            "quote": "chủ đầu tư các dự án xây dựng đường bộ có trách nhiệm xây dựng đường bên, đường gom theo quy định tại khoản 6 Điều 28 Luật Đường bộ;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "trách nhiệm xây dựng đường bên, đường gom của chủ đầu tư dự án đường bộ",
+            "subject": "chủ đầu tư các dự án xây dựng đường bộ",
+            "vehicle": "unknown",
+            "conditions": "dự án xây dựng đường bộ",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Trách nhiệm riêng của chủ đầu tư dự án xây dựng đường bộ chưa có trong danh sách câu hỏi hiện tại"
+          },
+          {
+            "fact": "Ủy ban nhân dân các cấp tổ chức xây dựng đường gom, đường bên đối với các trường hợp không quy định tại điểm a và điểm b khoản này để kết nối giao thông khu vực, địa bàn với đường chính đi qua khu vực để bảo đảm trật tự, an toàn giao thông và đáp ứng nhu cầu phát triển kinh tế - xã hội, bảo đảm quốc phòng, an ninh trên địa bàn.",
+            "quote": "Ủy ban nhân dân các cấp tổ chức xây dựng đường gom, đường bên đối với các trường hợp không quy định tại điểm a và điểm b khoản này để kết nối giao thông khu vực, địa bàn với đường chính đi qua khu vực để bảo đảm trật tự, an toàn giao thông và đáp ứng nhu cầu phát triển kinh tế - xã hội, bảo đảm quốc phòng, an ninh trên địa bàn;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0374"
+            ],
+            "topic": "road_infrastructure",
+            "intent": "trách nhiệm tổ chức xây dựng đường gom, đường bên của Ủy ban nhân dân các cấp",
+            "subject": "Ủy ban nhân dân các cấp",
+            "vehicle": "unknown",
+            "conditions": "các trường hợp không quy định tại điểm a và điểm b khoản 5 Điều 13",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Nội dung này đã được phản ánh trong câu hỏi s500_0374"
+          }
+        ]
+      },
+      {
+        "id": "ND-241-2026::dieu_13::khoan_3::0120",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 6 quy định đầy đủ về nguyên tắc kết nối giao thông của các khu dân cư, cơ sở vào cao tốc, quốc lộ và đường chính.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Các khu vực dân cư, cơ quan, tổ chức, cơ sở dịch vụ, sản xuất kinh doanh, các địa điểm khác kết nối giao thông với đường cao tốc thông qua đường gom, đường bên, đường nhánh.",
+            "quote": "Các khu vực dân cư, cơ quan, tổ chức, cơ sở dịch vụ, sản xuất kinh doanh, các địa điểm khác kết nối giao thông với đường cao tốc thông qua đường gom, đường bên, đường nhánh;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0500"
+            ],
+            "topic": "road_infrastructure",
+            "intent": "kết nối giao thông của các khu vực dân cư, cơ sở với đường cao tốc",
+            "subject": "khu vực dân cư, cơ quan, tổ chức, cơ sở dịch vụ, sản xuất kinh doanh, các địa điểm khác",
+            "vehicle": "unknown",
+            "conditions": "kết nối giao thông với đường cao tốc",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Khớp chính xác với nội dung câu hỏi s500_0500"
+          },
+          {
+            "fact": "Các khu vực dân cư, cơ quan, tổ chức, cơ sở dịch vụ, sản xuất kinh doanh, các địa điểm khác kết nối giao thông với quốc lộ và các đường chính đi qua khu vực, địa bàn thông qua đường gom, đường bên, đường nhánh, trừ trường hợp được đấu nối trực tiếp hoặc chưa hoàn thành xây dựng đường bên, gom, nhánh.",
+            "quote": "kết nối giao thông với quốc lộ và các đường chính đi qua khu vực, địa bàn thông qua đường gom, đường bên, đường nhánh, trừ trường hợp các cơ sở này được đấu nối vào quốc lộ, đường chính đi qua khu vực và trường hợp chưa hoàn thành xây dựng đường bên, đường gom, đường nhánh theo quy định tại khoản 5 và khoản 7 Điều này.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "kết nối giao thông của các cơ sở với quốc lộ và đường chính",
+            "subject": "khu vực dân cư, cơ quan, tổ chức, cơ sở dịch vụ, sản xuất kinh doanh, các địa điểm khác",
+            "vehicle": "unknown",
+            "conditions": "kết nối giao thông với quốc lộ và các đường chính đi qua khu vực, địa bàn",
+            "exceptions": "trường hợp các cơ sở này được đấu nối vào quốc lộ, đường chính đi qua khu vực và trường hợp chưa hoàn thành xây dựng đường bên, đường gom, đường nhánh theo quy định tại khoản 5 và khoản 7 Điều này",
+            "risk": "normal",
+            "reason": "Quy tắc kết nối với quốc lộ và đường chính kèm các ngoại lệ chưa được hỏi ở s500_0500 (chỉ hỏi về cao tốc)"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13673,
+    "completion_tokens": 4290,
+    "total_tokens": 17963,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6220
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 72.34
+}

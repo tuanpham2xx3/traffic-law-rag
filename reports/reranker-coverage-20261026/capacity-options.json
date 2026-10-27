@@ -1,0 +1,880 @@
+{
+  "format_version": 1,
+  "reviewer": "Codex capacity branch audit, no API; advisory only",
+  "status": "CAPACITY_OPTIONS_NOT_ADMISSION",
+  "input_sha256": {
+    "reports\\reranker-coverage-20261026\\combined-atoms.jsonl": "2b70d693842903822d35a9a53337abf58e87a7222d57386887c9ea668cce6e7c",
+    "reports\\reranker-coverage-20261026\\source-inventory.jsonl": "ffbc5f310acde6c4c8d8f28f8377a81510637369b6703ec6e0b549d2538e2626",
+    "reports\\reranker-coverage-20261026\\slots-summary.json": "1e2434d0af0c7cf7b81018d1e438d748a30cec4f31aa7e3c7ddec1977dffeca9",
+    "reports\\reranker-coverage-20261026\\slots.json": "6f6cec57ce4a3ae0cf2e454e536cfb28e6b669342961a78048325802a8d2c525",
+    "reports\\reranker-ready-20261025\\semantic-audit-v1\\frozen-draft.jsonl": "de8a797584979c302956724670925e0b5cc1cbeae343166c43f4bfc736a00311"
+  },
+  "verified": {
+    "sources_in_scope": 428,
+    "atoms": 633,
+    "qualified_new": 254,
+    "qualified_covered": 305,
+    "slots": 166,
+    "pending_train_sources": 703,
+    "family_cap_blocked_atoms": 62,
+    "family_cap_groups": 14,
+    "families": [
+      {
+        "family": "LAW-DUONGBO-2024::dieu_14",
+        "family_cap_disposition_atoms": 1,
+        "baseline_questions_by_source_group": 5,
+        "planned_questions_by_source_group": 3,
+        "canonical_family_baseline_questions": 5,
+        "canonical_family_planned_questions": 3
+      },
+      {
+        "family": "LAW-TTATGTDB-2024::dieu_83",
+        "family_cap_disposition_atoms": 2,
+        "baseline_questions_by_source_group": 7,
+        "planned_questions_by_source_group": 1,
+        "canonical_family_baseline_questions": 7,
+        "canonical_family_planned_questions": 1
+      },
+      {
+        "family": "ND-165-2024::dieu_47",
+        "family_cap_disposition_atoms": 3,
+        "baseline_questions_by_source_group": 6,
+        "planned_questions_by_source_group": 6,
+        "canonical_family_baseline_questions": 4,
+        "canonical_family_planned_questions": 4
+      },
+      {
+        "family": "ND-168-2024::dieu_5",
+        "family_cap_disposition_atoms": 4,
+        "baseline_questions_by_source_group": 8,
+        "planned_questions_by_source_group": 0,
+        "canonical_family_baseline_questions": 8,
+        "canonical_family_planned_questions": 0
+      },
+      {
+        "family": "ND-168-2024::dieu_34",
+        "family_cap_disposition_atoms": 1,
+        "baseline_questions_by_source_group": 7,
+        "planned_questions_by_source_group": 1,
+        "canonical_family_baseline_questions": 7,
+        "canonical_family_planned_questions": 1
+      },
+      {
+        "family": "ND-168-2024::dieu_39",
+        "family_cap_disposition_atoms": 3,
+        "baseline_questions_by_source_group": 8,
+        "planned_questions_by_source_group": 0,
+        "canonical_family_baseline_questions": 8,
+        "canonical_family_planned_questions": 0
+      },
+      {
+        "family": "ND-168-2024::dieu_43",
+        "family_cap_disposition_atoms": 2,
+        "baseline_questions_by_source_group": 7,
+        "planned_questions_by_source_group": 1,
+        "canonical_family_baseline_questions": 7,
+        "canonical_family_planned_questions": 1
+      },
+      {
+        "family": "ND-168-2024::dieu_17",
+        "family_cap_disposition_atoms": 9,
+        "baseline_questions_by_source_group": 8,
+        "planned_questions_by_source_group": 0,
+        "canonical_family_baseline_questions": 8,
+        "canonical_family_planned_questions": 0
+      },
+      {
+        "family": "ND-168-2024::dieu_48",
+        "family_cap_disposition_atoms": 12,
+        "baseline_questions_by_source_group": 6,
+        "planned_questions_by_source_group": 2,
+        "canonical_family_baseline_questions": 6,
+        "canonical_family_planned_questions": 2
+      },
+      {
+        "family": "ND-241-2026::dieu_4",
+        "family_cap_disposition_atoms": 1,
+        "baseline_questions_by_source_group": 6,
+        "planned_questions_by_source_group": 2,
+        "canonical_family_baseline_questions": 6,
+        "canonical_family_planned_questions": 2
+      },
+      {
+        "family": "TT-13-2025-BCA::dieu_7",
+        "family_cap_disposition_atoms": 2,
+        "baseline_questions_by_source_group": 8,
+        "planned_questions_by_source_group": 0,
+        "canonical_family_baseline_questions": 8,
+        "canonical_family_planned_questions": 0
+      },
+      {
+        "family": "TT-40-2025-BXD::dieu_3",
+        "family_cap_disposition_atoms": 2,
+        "baseline_questions_by_source_group": 7,
+        "planned_questions_by_source_group": 1,
+        "canonical_family_baseline_questions": 7,
+        "canonical_family_planned_questions": 1
+      },
+      {
+        "family": "TT-79-2024-BCA::dieu_33",
+        "family_cap_disposition_atoms": 19,
+        "baseline_questions_by_source_group": 8,
+        "planned_questions_by_source_group": 0,
+        "canonical_family_baseline_questions": 8,
+        "canonical_family_planned_questions": 0
+      },
+      {
+        "family": "ND-168-2024::dieu_40",
+        "family_cap_disposition_atoms": 1,
+        "baseline_questions_by_source_group": 8,
+        "planned_questions_by_source_group": 0,
+        "canonical_family_baseline_questions": 8,
+        "canonical_family_planned_questions": 0
+      }
+    ],
+    "topic_slots": {
+      "fees": 11,
+      "inspection": 14,
+      "license_points": 2,
+      "registration": 19,
+      "road_infrastructure": 78,
+      "sanctions": 9,
+      "traffic_rules": 33
+    },
+    "topic_baseline": {
+      "sanctions": 66,
+      "registration": 42,
+      "inspection": 46,
+      "traffic_rules": 76,
+      "road_infrastructure": 116,
+      "fees": 17,
+      "license_points": 15
+    },
+    "canonical_family_cap_violations_in_planned_union": [],
+    "canonical_family_counts_for_proposed_revision": {
+      "LAW-TTATGTDB-2024::dieu_83": {
+        "baseline": 7,
+        "slots": 1
+      },
+      "TT-79-2024-BCA::dieu_33": {
+        "baseline": 8,
+        "slots": 0
+      },
+      "ND-168-2024::dieu_39": {
+        "baseline": 8,
+        "slots": 0
+      },
+      "ND-168-2024::dieu_40": {
+        "baseline": 8,
+        "slots": 0
+      }
+    }
+  },
+  "findings": [
+    {
+      "severity": "resolved_accounting_difference",
+      "fact": "Planner coverage_slots.py:39-47 and final audit audit_coverage_expansion.py:378-386 use canonical aliases and inventory.source_family, not sample.source_group. ND165article47 canonical baseline4+slots4=8; amended ND241article20 baseline2+slots2=4. Source_group total6+6=12 merges these different cap families; it is not a cap violation. No code bug established.",
+      "examples": [
+        "s500_0012 and s500_0379 have source_group ND165article47 but positive IDs ND241article20",
+        "coverage_13bc79f8e401a873 and coverage_3bd1055acdb74a06 likewise use ND241article20"
+      ]
+    },
+    {
+      "severity": "capacity_only",
+      "fact": "166 slots upper bound leaves6 below172 even at100% acceptance. Adding6 reaches172 capacity with no rejection margin; no promise of550."
+    },
+    {
+      "severity": "chunk_constraint",
+      "fact": "ND168 article39 source0815 already has2 baseline questions; chunk3 permits only1 additional question, even though2 new atoms from that source are family-capped."
+    }
+  ],
+  "distinct_evidence": [
+    {
+      "atom_id": "atom_bf1708f51858c3b7",
+      "source_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_b::0569",
+      "source_group": "LAW-TTATGTDB-2024::dieu_83",
+      "fact": "Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra, giải quyết bao gồm khám nghiệm hiện trường, phương tiện, tử thi, công trình đường bộ liên quan trực tiếp đến vụ tai nạn giao thông đường bộ; thu thập thông tin, dữ liệu; xác định hậu quả thiệt hại về người và tài sản do tai nạn giao thông đường bộ gây ra.",
+      "quote": "Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra, giải quyết tai nạn giao thông đường bộ bao gồm:\n\nb) Khám nghiệm hiện trường, phương tiện, tử thi, công trình đường bộ liên quan trực tiếp đến vụ tai nạn giao thông đường bộ; thu thập thông tin, dữ liệu; xác định hậu quả thiệt hại về người và tài sản do tai nạn giao thông đường bộ gây ra;",
+      "intent": "nội dung khám nghiệm và xác định thiệt hại khi điều tra tai nạn giao thông chưa xác định có dấu hiệu tội phạm",
+      "topic": "traffic_rules",
+      "split": "train",
+      "page": 54,
+      "quote_is_substring": true,
+      "existing_chunk_questions": 1,
+      "raw_review": "reports\\reranker-coverage-20261026\\raw\\api-atoms-judge-1ef73984cd749e04f681-a0.json",
+      "raw_sha256": "b7f35ef47bfd0e4aaf1268291e054188ba47bd022ae253dfdd5d9f8450ae9b6e",
+      "request_exists": true,
+      "baseline_group_questions": [
+        {
+          "id": "s500_0046",
+          "query": "Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra và giải quyết bao gồm hoạt động truy tìm đối tượng nào?",
+          "required_facts": [
+            {
+              "fact": "Điều tra, giải quyết tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm bao gồm truy tìm phương tiện, người điều khiển phương tiện tham gia giao thông đường bộ gây tai nạn.",
+              "quote": "Truy tìm phương tiện, người điều khiển phương tiện tham gia giao thông đường bộ gây tai nạn;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0068",
+          "query": "vu tngt chua xac dinh co dau hieu toi pham thi kiem tra nhung chat gi doi voi ng lai xe lien quan?",
+          "required_facts": [
+            {
+              "fact": "Kiểm tra nồng độ cồn, ma túy và chất kích thích bị cấm đối với người điều khiển phương tiện liên quan tai nạn khi chưa xác định dấu hiệu tội phạm.",
+              "quote": "Kiểm tra nồng độ cồn, chất ma túy, các chất kích thích khác mà pháp luật cấm sử dụng đối với người điều khiển phương tiện tham gia giao thông đường bộ liên quan đến tai nạn giao thông đường bộ;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0106",
+          "query": "Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, những người nào thuộc đối tượng được ghi lời khai theo quy định?",
+          "required_facts": [
+            {
+              "fact": "Đối tượng ghi lời khai trong vụ tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm là người điều khiển phương tiện tham gia giao thông đường bộ, người bị nạn, người làm chứng và người có liên quan khác",
+              "quote": "Ghi lời khai của những người điều khiển phương tiện tham gia giao thông đường bộ, người bị nạn, người làm chứng và những người có liên quan khác trong vụ tai nạn giao thông đường bộ;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0313",
+          "query": "Nếu xảy ra tai nạn giao thông liên quan đến người và xe của cơ quan đại diện ngoại giao thì việc điều tra, giải quyết phải tuân theo những căn cứ nào?",
+          "required_facts": [
+            {
+              "fact": "Tai nạn liên quan đến người, xe của cơ quan đại diện ngoại giao thực hiện theo Luật này, pháp luật về quyền ưu đãi, miễn trừ ngoại giao và điều ước quốc tế liên quan",
+              "quote": "Đối với vụ tai nạn giao thông đường bộ liên quan đến người và phương tiện của cơ quan đại diện ngoại giao, cơ quan lãnh sự, cơ quan đại diện của tổ chức quốc tế tại Việt Nam thì thực hiện theo quy định của Luật này, pháp luật về quyền ưu đãi, miễn trừ ngoại giao và điều ước quốc tế có liên quan mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên."
+            }
+          ]
+        },
+        {
+          "id": "s500_0437",
+          "query": "Nếu vụ tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm thì cơ quan chức năng có quyền tạm giữ những phương tiện, giấy tờ hay đồ vật nào?",
+          "required_facts": [
+            {
+              "fact": "Đối với vụ việc chưa xác định có dấu hiệu tội phạm, nội dung giải quyết bao gồm tạm giữ phương tiện, đồ vật, tài liệu, giấy phép, chứng chỉ hành nghề của người điều khiển phương tiện tham gia giao thông đường bộ.",
+              "quote": "Tạm giữ phương tiện, đồ vật, tài liệu, giấy phép, chứng chỉ hành nghề của người điều khiển phương tiện tham gia giao thông đường bộ;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0466",
+          "query": "Việc điều tra, giải quyết tai nạn giao thông đường bộ có dấu hiệu tội phạm được thực hiện theo quy định nào?",
+          "required_facts": [
+            {
+              "fact": "Đối với tai nạn giao thông đường bộ có dấu hiệu tội phạm, việc điều tra, giải quyết thực hiện theo quy định của pháp luật về hình sự và pháp luật về tố tụng hình sự.",
+              "quote": "Đối với tai nạn giao thông đường bộ có dấu hiệu tội phạm, việc điều tra, giải quyết thực hiện theo quy định của pháp luật về hình sự và pháp luật về tố tụng hình sự."
+            }
+          ]
+        },
+        {
+          "id": "s500_0492",
+          "query": "Trong quá trình điều tra, giải quyết tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, việc kiểm tra người, phương tiện và hàng hóa gồm những nội dung gì?",
+          "required_facts": [
+            {
+              "fact": "Nội dung điều tra bao gồm xem xét dấu vết người bị nạn, kiểm tra điều kiện phương tiện, người điều khiển và kiểm tra hành khách, hàng hóa, giấy tờ liên quan",
+              "quote": "Xem xét dấu vết trên thân thể người bị nạn; kiểm tra, xác minh điều kiện của phương tiện, người điều khiển phương tiện khi tham gia giao thông đường bộ; kiểm tra hành khách, hàng hóa vận chuyển và các loại giấy tờ khác có liên quan;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "atom_e4fd05206f2e44bc",
+      "source_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_g::0574",
+      "source_group": "LAW-TTATGTDB-2024::dieu_83",
+      "fact": "Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra, giải quyết tai nạn giao thông đường bộ bao gồm giám định chuyên môn và dựng lại hiện trường.",
+      "quote": "g) Giám định chuyên môn; dựng lại hiện trường;",
+      "intent": "xác định hoạt động giám định chuyên môn và dựng lại hiện trường khi điều tra giải quyết tai nạn giao thông chưa có dấu hiệu tội phạm",
+      "topic": "traffic_rules",
+      "split": "train",
+      "page": 54,
+      "quote_is_substring": true,
+      "existing_chunk_questions": 0,
+      "raw_review": "reports\\reranker-coverage-20261026\\raw\\api-atoms-judge-c1ab2462f45565e076e8-a0.json",
+      "raw_sha256": "2c9eb9a8a3786d9289a0f885243d23e8389faa17fe8fd569b76b1b0367243f0a",
+      "request_exists": true,
+      "baseline_group_questions": [
+        {
+          "id": "s500_0046",
+          "query": "Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra và giải quyết bao gồm hoạt động truy tìm đối tượng nào?",
+          "required_facts": [
+            {
+              "fact": "Điều tra, giải quyết tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm bao gồm truy tìm phương tiện, người điều khiển phương tiện tham gia giao thông đường bộ gây tai nạn.",
+              "quote": "Truy tìm phương tiện, người điều khiển phương tiện tham gia giao thông đường bộ gây tai nạn;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0068",
+          "query": "vu tngt chua xac dinh co dau hieu toi pham thi kiem tra nhung chat gi doi voi ng lai xe lien quan?",
+          "required_facts": [
+            {
+              "fact": "Kiểm tra nồng độ cồn, ma túy và chất kích thích bị cấm đối với người điều khiển phương tiện liên quan tai nạn khi chưa xác định dấu hiệu tội phạm.",
+              "quote": "Kiểm tra nồng độ cồn, chất ma túy, các chất kích thích khác mà pháp luật cấm sử dụng đối với người điều khiển phương tiện tham gia giao thông đường bộ liên quan đến tai nạn giao thông đường bộ;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0106",
+          "query": "Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, những người nào thuộc đối tượng được ghi lời khai theo quy định?",
+          "required_facts": [
+            {
+              "fact": "Đối tượng ghi lời khai trong vụ tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm là người điều khiển phương tiện tham gia giao thông đường bộ, người bị nạn, người làm chứng và người có liên quan khác",
+              "quote": "Ghi lời khai của những người điều khiển phương tiện tham gia giao thông đường bộ, người bị nạn, người làm chứng và những người có liên quan khác trong vụ tai nạn giao thông đường bộ;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0313",
+          "query": "Nếu xảy ra tai nạn giao thông liên quan đến người và xe của cơ quan đại diện ngoại giao thì việc điều tra, giải quyết phải tuân theo những căn cứ nào?",
+          "required_facts": [
+            {
+              "fact": "Tai nạn liên quan đến người, xe của cơ quan đại diện ngoại giao thực hiện theo Luật này, pháp luật về quyền ưu đãi, miễn trừ ngoại giao và điều ước quốc tế liên quan",
+              "quote": "Đối với vụ tai nạn giao thông đường bộ liên quan đến người và phương tiện của cơ quan đại diện ngoại giao, cơ quan lãnh sự, cơ quan đại diện của tổ chức quốc tế tại Việt Nam thì thực hiện theo quy định của Luật này, pháp luật về quyền ưu đãi, miễn trừ ngoại giao và điều ước quốc tế có liên quan mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên."
+            }
+          ]
+        },
+        {
+          "id": "s500_0437",
+          "query": "Nếu vụ tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm thì cơ quan chức năng có quyền tạm giữ những phương tiện, giấy tờ hay đồ vật nào?",
+          "required_facts": [
+            {
+              "fact": "Đối với vụ việc chưa xác định có dấu hiệu tội phạm, nội dung giải quyết bao gồm tạm giữ phương tiện, đồ vật, tài liệu, giấy phép, chứng chỉ hành nghề của người điều khiển phương tiện tham gia giao thông đường bộ.",
+              "quote": "Tạm giữ phương tiện, đồ vật, tài liệu, giấy phép, chứng chỉ hành nghề của người điều khiển phương tiện tham gia giao thông đường bộ;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0466",
+          "query": "Việc điều tra, giải quyết tai nạn giao thông đường bộ có dấu hiệu tội phạm được thực hiện theo quy định nào?",
+          "required_facts": [
+            {
+              "fact": "Đối với tai nạn giao thông đường bộ có dấu hiệu tội phạm, việc điều tra, giải quyết thực hiện theo quy định của pháp luật về hình sự và pháp luật về tố tụng hình sự.",
+              "quote": "Đối với tai nạn giao thông đường bộ có dấu hiệu tội phạm, việc điều tra, giải quyết thực hiện theo quy định của pháp luật về hình sự và pháp luật về tố tụng hình sự."
+            }
+          ]
+        },
+        {
+          "id": "s500_0492",
+          "query": "Trong quá trình điều tra, giải quyết tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, việc kiểm tra người, phương tiện và hàng hóa gồm những nội dung gì?",
+          "required_facts": [
+            {
+              "fact": "Nội dung điều tra bao gồm xem xét dấu vết người bị nạn, kiểm tra điều kiện phương tiện, người điều khiển và kiểm tra hành khách, hàng hóa, giấy tờ liên quan",
+              "quote": "Xem xét dấu vết trên thân thể người bị nạn; kiểm tra, xác minh điều kiện của phương tiện, người điều khiển phương tiện khi tham gia giao thông đường bộ; kiểm tra hành khách, hàng hóa vận chuyển và các loại giấy tờ khác có liên quan;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "atom_2a50eb5afd2910be",
+      "source_id": "TT-79-2024-BCA::dieu_33::khoan_6::0251",
+      "source_group": "TT-79-2024-BCA::dieu_33",
+      "fact": "Hồ sơ đăng ký xe dự trữ quốc gia phải kèm theo quyết định xuất bán hàng dự trữ quốc gia của Thủ trưởng cấp Bộ, ngành quản lý hàng dự trữ quốc gia (nhiều xe chung một quyết định xuất bán hàng thì sao cho mỗi xe 01 bản có xác nhận của bộ, ngành quản lý).",
+      "quote": "Xe dự trữ quốc gia thì hồ sơ theo quy định tại các điều 9, 10, 11 và Điều 13 Thông tư này, kèm theo quyết định xuất bán hàng dự trữ quốc gia của Thủ trưởng cấp Bộ, ngành quản lý hàng dự trữ quốc gia, trường hợp nhiều xe chung một quyết định xuất bán hàng thì phải sao cho mỗi xe 01 bản (bản sao có xác nhận của bộ, ngành quản lý hàng dự trữ quốc gia);",
+      "intent": "hồ sơ đăng ký xe đối với xe dự trữ quốc gia",
+      "topic": "registration",
+      "split": "train",
+      "page": 26,
+      "quote_is_substring": true,
+      "existing_chunk_questions": 0,
+      "raw_review": "reports\\reranker-coverage-20261026\\raw\\api-atoms-judge-a1d45db774cd75c50e5c-a0.json",
+      "raw_sha256": "349c5b348b9c6309b308a4c907de0a4bb056b98fce006eaaa25c8937edb2d59c",
+      "request_exists": true,
+      "baseline_group_questions": [
+        {
+          "id": "s500_0002",
+          "query": "Cơ quan có thẩm quyền xử lý thế nào khi giải quyết đăng ký đối với xe có quyết định bán để bảo đảm thi hành án hoặc thu hồi nợ mà xe chưa rõ nguồn gốc hoặc không có giấy tờ chứng minh quyền sở hữu hợp pháp của người bị xử lý tài sản?",
+          "required_facts": [
+            {
+              "fact": "Không tiếp nhận giải quyết đăng ký xe nếu xe chưa rõ nguồn gốc hoặc không có giấy tờ chứng minh quyền sở hữu hợp pháp của người bị xử lý tài sản và phải hướng dẫn chủ xe đến nơi đã ra quyết định bán đấu giá.",
+              "quote": "Trường hợp xe chưa rõ nguồn gốc hoặc không có giấy tờ chứng minh quyền sở hữu xe hợp pháp của người bị xử lý tài sản thì không tiếp nhận giải quyết đăng ký xe mà phải hướng dẫn chủ xe đến nơi đã ra quyết định bán đấu giá để giải quyết;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0094",
+          "query": "Xe do cơ quan Thi hành án có quyết định bán để bảo đảm thi hành án thì hồ sơ đăng ký xe gồm những gì, và nếu xe đã đăng ký nhưng không còn chứng nhận đăng ký xe thì cần giấy tờ gì?",
+          "required_facts": [
+            {
+              "fact": "Hồ sơ đăng ký xe có quyết định bán để bảo đảm thi hành án gồm bản sao quyết định của Tòa án hoặc trích lục bản án hoặc quyết định thi hành án, và giấy tờ thu tiền hoặc biên bản bàn giao tài sản",
+              "quote": "Bản sao quyết định của Toà án hoặc trích lục bản án hoặc quyết định thi hành án của cơ quan Thi hành án dân sự có thẩm quyền, giấy tờ thu tiền hoặc biên bản bàn giao tài sản."
+            },
+            {
+              "fact": "Trường hợp xe đã đăng ký mà không còn chứng nhận đăng ký xe thì phải có văn bản xác nhận của cơ quan thi hành án",
+              "quote": "nếu không còn\n\nchứng nhận đăng ký xe thì phải có văn bản xác nhận của cơ quan thi hành án"
+            }
+          ]
+        },
+        {
+          "id": "s500_0164",
+          "query": "Xe thế chấp do tổ chức tín dụng bán để thu hồi nợ thì hồ sơ đăng ký xe gồm những giấy tờ gì và trường hợp xe đã đăng ký nhưng không còn chứng nhận đăng ký xe thì phải có thêm giấy tờ gì?",
+          "required_facts": [
+            {
+              "fact": "Hồ sơ đăng ký xe gồm bản sao hợp đồng thế chấp/hợp đồng tín dụng/hợp đồng bảo đảm đề nghị vay vốn kiêm hợp đồng tín dụng do tổ chức tín dụng ký sao và hóa đơn",
+              "quote": "Xe thế chấp do tổ chức tín dụng bán để thu hồi nợ thì hồ sơ đăng ký xe gồm có: Bản sao hợp đồng thế chấp hoặc hợp đồng tín dụng hoặc hợp đồng bảo đảm đề nghị vay vốn kiêm hợp đồng tín dụng (do tổ chức tín dụng ký sao); hóa đơn theo quy định của pháp luật."
+            },
+            {
+              "fact": "Nếu không còn chứng nhận đăng ký xe thì phải có văn bản xác nhận của tổ chức tín dụng",
+              "quote": "(nếu không còn chứng nhận đăng ký xe thì phải có văn bản xác nhận của tổ chức tín dụng)"
+            }
+          ]
+        },
+        {
+          "id": "s500_0256",
+          "query": "Cán bộ đăng ký xe hướng dẫn chủ xe thực hiện thủ tục gì khi xe chưa đăng ký bị mất toàn bộ hoặc một phần giấy tờ của xe?",
+          "required_facts": [
+            {
+              "fact": "Cán bộ đăng ký xe hướng dẫn chủ xe liên hệ cơ quan đã cấp chứng từ đề nghị cấp lại bản sao khi xe chưa đăng ký bị mất toàn bộ hoặc một phần giấy tờ.",
+              "quote": "Cán bộ đăng ký xe hướng dẫn chủ xe liên hệ cơ quan đã cấp các chứng từ đó đề nghị cấp lại bản sao."
+            }
+          ]
+        },
+        {
+          "id": "s500_0291",
+          "query": "Khi làm thủ tục sang tên đối với xe đã đăng ký có quyết định xử lý tài sản nhà nước thu hồi từ dự án kết thúc theo hình thức điều chuyển thì hồ sơ cần kèm theo giấy tờ gì?",
+          "required_facts": [
+            {
+              "fact": "Trường hợp xử lý tài sản theo hình thức điều chuyển, hồ sơ đăng ký sang tên xe phải kèm theo biên bản bàn giao, tiếp nhận tài sản.",
+              "quote": "biên bản bàn giao, tiếp nhận tài sản trong trường hợp xử lý tài sản theo hình thức điều chuyển"
+            }
+          ]
+        },
+        {
+          "id": "s500_0326",
+          "query": "Khi cải tạo xe, quy định cấm sử dụng tổng thành máy của những loại xe nào để thay thế cho xe khác?",
+          "required_facts": [
+            {
+              "fact": "Không sử dụng tổng thành máy của xe hết niên hạn sử dụng, xe thải bỏ, xe không được phép lưu hành, xe miễn thuế, xe tạm nhập tái xuất ngoại giao để thay thế cho xe khác.",
+              "quote": "Không sử dụng tổng thành máy của xe hết niên hạn sử dụng, xe thải bỏ, xe không được phép lưu hành theo quy định của pháp luật, xe miễn thuế, xe tạm nhập, tái xuất của cơ quan đại diện ngoại giao, cơ quan lãnh sự, cơ quan đại diện của tổ chức quốc tế được hưởng quyền ưu đãi miễn trừ hoặc miễn trừ lãnh sự để thay thế cho xe khác;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0361",
+          "query": "Đối với xe thuộc diện xử lý hàng hóa tồn đọng tại kho bãi hải quan mà thuộc danh mục cấm nhập khẩu thì cần có thêm giấy tờ gì trong hồ sơ?",
+          "required_facts": [
+            {
+              "fact": "Hồ sơ kèm theo Phiếu xuất kho của đơn vị được giao lưu giữ, bảo quản hàng hóa (01 bản chính)",
+              "quote": "Phiếu xuất kho của đơn vị được giao lưu giữ, bảo quản hàng hóa (01 bản chính);"
+            },
+            {
+              "fact": "Xe thuộc danh mục cấm nhập khẩu phải có quyết định tịch thu",
+              "quote": "Riêng đối với xe thuộc danh mục cấm nhập khẩu theo quy định của Chính phủ thì phải có quyết định tịch thu theo quy định tại điểm a khoản 3 Điều 11\nThông tư này."
+            }
+          ]
+        },
+        {
+          "id": "s500_0376",
+          "query": "Khi làm thủ tục di chuyển xe về đăng ký tại Cục Xe - Máy, Bộ Quốc phòng, chủ xe được cơ quan Công an cấp những giấy tờ gì sau khi hoàn thành thủ tục?",
+          "required_facts": [
+            {
+              "fact": "Chủ xe được cấp chứng nhận thu hồi và hồ sơ gốc sau khi làm thủ tục chuyển về Cục Xe - Máy",
+              "quote": "sau khi làm thủ tục, chủ xe được cấp chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe và hồ sơ gốc;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "atom_abb97353bcd1d4ba",
+      "source_id": "TT-79-2024-BCA::dieu_33::khoan_6::0251",
+      "source_group": "TT-79-2024-BCA::dieu_33",
+      "fact": "Đối với xe dự trữ quốc gia không có chứng nhận nguồn gốc xe nhập khẩu thì phải có văn bản xác nhận của cơ quan hải quan (mỗi xe 1 bản chính) ghi rõ các đặc điểm của xe gồm: loại xe, nhãn hiệu, số loại, số máy, số khung, dung tích xi lanh, năm sản xuất.",
+      "quote": "Trường hợp không có chứng nhận nguồn gốc xe nhập khẩu thì phải có văn bản xác nhận của cơ quan hải quan (mỗi xe 1 bản chính) ghi rõ đặc điểm của xe:\nLoại xe, nhãn hiệu, số loại, số máy, số khung, dung tích xi lanh, năm sản xuất.",
+      "intent": "giấy tờ thay thế khi xe dự trữ quốc gia thiếu chứng nhận nguồn gốc xe nhập khẩu",
+      "topic": "registration",
+      "split": "train",
+      "page": 26,
+      "quote_is_substring": true,
+      "existing_chunk_questions": 0,
+      "raw_review": "reports\\reranker-coverage-20261026\\raw\\api-atoms-judge-a1d45db774cd75c50e5c-a0.json",
+      "raw_sha256": "349c5b348b9c6309b308a4c907de0a4bb056b98fce006eaaa25c8937edb2d59c",
+      "request_exists": true,
+      "baseline_group_questions": [
+        {
+          "id": "s500_0002",
+          "query": "Cơ quan có thẩm quyền xử lý thế nào khi giải quyết đăng ký đối với xe có quyết định bán để bảo đảm thi hành án hoặc thu hồi nợ mà xe chưa rõ nguồn gốc hoặc không có giấy tờ chứng minh quyền sở hữu hợp pháp của người bị xử lý tài sản?",
+          "required_facts": [
+            {
+              "fact": "Không tiếp nhận giải quyết đăng ký xe nếu xe chưa rõ nguồn gốc hoặc không có giấy tờ chứng minh quyền sở hữu hợp pháp của người bị xử lý tài sản và phải hướng dẫn chủ xe đến nơi đã ra quyết định bán đấu giá.",
+              "quote": "Trường hợp xe chưa rõ nguồn gốc hoặc không có giấy tờ chứng minh quyền sở hữu xe hợp pháp của người bị xử lý tài sản thì không tiếp nhận giải quyết đăng ký xe mà phải hướng dẫn chủ xe đến nơi đã ra quyết định bán đấu giá để giải quyết;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0094",
+          "query": "Xe do cơ quan Thi hành án có quyết định bán để bảo đảm thi hành án thì hồ sơ đăng ký xe gồm những gì, và nếu xe đã đăng ký nhưng không còn chứng nhận đăng ký xe thì cần giấy tờ gì?",
+          "required_facts": [
+            {
+              "fact": "Hồ sơ đăng ký xe có quyết định bán để bảo đảm thi hành án gồm bản sao quyết định của Tòa án hoặc trích lục bản án hoặc quyết định thi hành án, và giấy tờ thu tiền hoặc biên bản bàn giao tài sản",
+              "quote": "Bản sao quyết định của Toà án hoặc trích lục bản án hoặc quyết định thi hành án của cơ quan Thi hành án dân sự có thẩm quyền, giấy tờ thu tiền hoặc biên bản bàn giao tài sản."
+            },
+            {
+              "fact": "Trường hợp xe đã đăng ký mà không còn chứng nhận đăng ký xe thì phải có văn bản xác nhận của cơ quan thi hành án",
+              "quote": "nếu không còn\n\nchứng nhận đăng ký xe thì phải có văn bản xác nhận của cơ quan thi hành án"
+            }
+          ]
+        },
+        {
+          "id": "s500_0164",
+          "query": "Xe thế chấp do tổ chức tín dụng bán để thu hồi nợ thì hồ sơ đăng ký xe gồm những giấy tờ gì và trường hợp xe đã đăng ký nhưng không còn chứng nhận đăng ký xe thì phải có thêm giấy tờ gì?",
+          "required_facts": [
+            {
+              "fact": "Hồ sơ đăng ký xe gồm bản sao hợp đồng thế chấp/hợp đồng tín dụng/hợp đồng bảo đảm đề nghị vay vốn kiêm hợp đồng tín dụng do tổ chức tín dụng ký sao và hóa đơn",
+              "quote": "Xe thế chấp do tổ chức tín dụng bán để thu hồi nợ thì hồ sơ đăng ký xe gồm có: Bản sao hợp đồng thế chấp hoặc hợp đồng tín dụng hoặc hợp đồng bảo đảm đề nghị vay vốn kiêm hợp đồng tín dụng (do tổ chức tín dụng ký sao); hóa đơn theo quy định của pháp luật."
+            },
+            {
+              "fact": "Nếu không còn chứng nhận đăng ký xe thì phải có văn bản xác nhận của tổ chức tín dụng",
+              "quote": "(nếu không còn chứng nhận đăng ký xe thì phải có văn bản xác nhận của tổ chức tín dụng)"
+            }
+          ]
+        },
+        {
+          "id": "s500_0256",
+          "query": "Cán bộ đăng ký xe hướng dẫn chủ xe thực hiện thủ tục gì khi xe chưa đăng ký bị mất toàn bộ hoặc một phần giấy tờ của xe?",
+          "required_facts": [
+            {
+              "fact": "Cán bộ đăng ký xe hướng dẫn chủ xe liên hệ cơ quan đã cấp chứng từ đề nghị cấp lại bản sao khi xe chưa đăng ký bị mất toàn bộ hoặc một phần giấy tờ.",
+              "quote": "Cán bộ đăng ký xe hướng dẫn chủ xe liên hệ cơ quan đã cấp các chứng từ đó đề nghị cấp lại bản sao."
+            }
+          ]
+        },
+        {
+          "id": "s500_0291",
+          "query": "Khi làm thủ tục sang tên đối với xe đã đăng ký có quyết định xử lý tài sản nhà nước thu hồi từ dự án kết thúc theo hình thức điều chuyển thì hồ sơ cần kèm theo giấy tờ gì?",
+          "required_facts": [
+            {
+              "fact": "Trường hợp xử lý tài sản theo hình thức điều chuyển, hồ sơ đăng ký sang tên xe phải kèm theo biên bản bàn giao, tiếp nhận tài sản.",
+              "quote": "biên bản bàn giao, tiếp nhận tài sản trong trường hợp xử lý tài sản theo hình thức điều chuyển"
+            }
+          ]
+        },
+        {
+          "id": "s500_0326",
+          "query": "Khi cải tạo xe, quy định cấm sử dụng tổng thành máy của những loại xe nào để thay thế cho xe khác?",
+          "required_facts": [
+            {
+              "fact": "Không sử dụng tổng thành máy của xe hết niên hạn sử dụng, xe thải bỏ, xe không được phép lưu hành, xe miễn thuế, xe tạm nhập tái xuất ngoại giao để thay thế cho xe khác.",
+              "quote": "Không sử dụng tổng thành máy của xe hết niên hạn sử dụng, xe thải bỏ, xe không được phép lưu hành theo quy định của pháp luật, xe miễn thuế, xe tạm nhập, tái xuất của cơ quan đại diện ngoại giao, cơ quan lãnh sự, cơ quan đại diện của tổ chức quốc tế được hưởng quyền ưu đãi miễn trừ hoặc miễn trừ lãnh sự để thay thế cho xe khác;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0361",
+          "query": "Đối với xe thuộc diện xử lý hàng hóa tồn đọng tại kho bãi hải quan mà thuộc danh mục cấm nhập khẩu thì cần có thêm giấy tờ gì trong hồ sơ?",
+          "required_facts": [
+            {
+              "fact": "Hồ sơ kèm theo Phiếu xuất kho của đơn vị được giao lưu giữ, bảo quản hàng hóa (01 bản chính)",
+              "quote": "Phiếu xuất kho của đơn vị được giao lưu giữ, bảo quản hàng hóa (01 bản chính);"
+            },
+            {
+              "fact": "Xe thuộc danh mục cấm nhập khẩu phải có quyết định tịch thu",
+              "quote": "Riêng đối với xe thuộc danh mục cấm nhập khẩu theo quy định của Chính phủ thì phải có quyết định tịch thu theo quy định tại điểm a khoản 3 Điều 11\nThông tư này."
+            }
+          ]
+        },
+        {
+          "id": "s500_0376",
+          "query": "Khi làm thủ tục di chuyển xe về đăng ký tại Cục Xe - Máy, Bộ Quốc phòng, chủ xe được cơ quan Công an cấp những giấy tờ gì sau khi hoàn thành thủ tục?",
+          "required_facts": [
+            {
+              "fact": "Chủ xe được cấp chứng nhận thu hồi và hồ sơ gốc sau khi làm thủ tục chuyển về Cục Xe - Máy",
+              "quote": "sau khi làm thủ tục, chủ xe được cấp chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe và hồ sơ gốc;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "atom_b03159fd88700de8",
+      "source_id": "ND-168-2024::dieu_39::khoan_3::diem_b::0815",
+      "source_group": "ND-168-2024::dieu_39",
+      "fact": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với cơ sở đào tạo lái xe sử dụng xe tập lái không ghi tên cơ sở đào tạo, số điện thoại ở mặt ngoài hai bên cánh cửa hoặc hai bên thành xe theo quy định.",
+      "quote": "3. Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nb) Cơ sở đào tạo lái xe sử dụng xe tập lái không có giấy phép xe tập lái hoặc\ncó nhưng hết hạn, không gắn biển xe “Tập lái” trên xe theo quy định, không ghi tên cơ sở đào tạo, số điện thoại ở mặt ngoài hai bên cánh cửa hoặc hai bên thành xe theo quy định;",
+      "intent": "Xử phạt cơ sở đào tạo lái xe không ghi tên cơ sở đào tạo, số điện thoại trên xe tập lái theo quy định",
+      "topic": "sanctions",
+      "split": "train",
+      "page": 82,
+      "quote_is_substring": true,
+      "existing_chunk_questions": 2,
+      "raw_review": "reports\\reranker-coverage-20261026\\raw\\api-atoms-judge-112c0457a71ecfec7732-a0.json",
+      "raw_sha256": "ca3d8467892c5155162c4b0965b3d2ef805a152eca177e503fed89893329bd1b",
+      "request_exists": true,
+      "baseline_group_questions": [
+        {
+          "id": "s500_0036",
+          "query": "Cơ sở đào tạo lái xe có hành vi sử dụng xe tập lái không có giấy phép xe tập lái bị xử phạt vi phạm hành chính với mức tiền phạt là bao nhiêu?",
+          "required_facts": [
+            {
+              "fact": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với cơ sở đào tạo lái xe sử dụng xe tập lái không có giấy phép xe tập lái.",
+              "quote": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nb) Cơ sở đào tạo lái xe sử dụng xe tập lái không có giấy phép xe tập lái"
+            }
+          ]
+        },
+        {
+          "id": "s500_0100",
+          "query": "Cơ sở đào tạo lái xe mà can thiệp làm sai lệch dữ liệu của thiết bị giám sát thời gian và quãng đường học thực hành thì bị phạt bao nhiêu tiền?",
+          "required_facts": [
+            {
+              "fact": "Mức phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng áp dụng cho hành vi can thiệp làm sai lệch dữ liệu thiết bị giám sát đào tạo lái xe",
+              "quote": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với cơ sở đào tạo lái xe, trung tâm sát hạch lái xe thực hiện một trong các hành vi vi phạm sau đây:"
+            },
+            {
+              "fact": "Hành vi can thiệp làm sai lệch dữ liệu giám sát thời gian, quãng đường học lái xe",
+              "quote": "Cơ sở đào tạo lái xe sử dụng biện pháp kỹ thuật, trang thiết bị ngoại vi, các biện pháp khác để can thiệp vào quá trình hoạt động làm sai lệch dữ liệu của thiết bị giám sát thời gian học lý thuyết, thời gian, quãng đường học thực hành lái xe;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0208",
+          "query": "co so dao tao lai xe k co du thiet bi giam sat thoi gian hoc ly thuyet cua hoc vien thi bi phat bao nhieu tien?",
+          "required_facts": [
+            {
+              "fact": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với cơ sở đào tạo lái xe vi phạm",
+              "quote": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với cơ sở đào tạo lái xe, trung tâm sát hạch lái xe thực hiện một trong các hành vi vi phạm sau đây:"
+            },
+            {
+              "fact": "Hành vi không có đủ thiết bị giám sát thời gian học lý thuyết của học viên",
+              "quote": "Cơ sở đào tạo lái xe không có đủ thiết bị giám sát thời gian học lý thuyết, thời gian, quãng đường học thực hành lái xe của học viên hoặc có các thiết bị đó nhưng không hoạt động theo quy định;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0280",
+          "query": "Trung tâm sát hạch lái xe không có hệ thống âm thanh thông báo công khai lỗi vi phạm của thí sinh sát hạch lái xe trong hình theo quy định thì bị phạt bao nhiêu tiền?",
+          "required_facts": [
+            {
+              "fact": "Hành vi không có hệ thống âm thanh thông báo công khai lỗi vi phạm của thí sinh trong hình bị phạt từ 10.000.000 đồng đến 20.000.000 đồng.",
+              "quote": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với cơ sở đào tạo lái xe, trung tâm sát hạch lái xe thực hiện một trong các hành vi vi phạm sau đây:"
+            }
+          ]
+        },
+        {
+          "id": "s500_0315",
+          "query": "Trung tâm sát hạch lái xe không có đủ màn hình để công khai hình ảnh giám sát phòng sát hạch lý thuyết theo quy định thì bị phạt bao nhiêu tiền?",
+          "required_facts": [
+            {
+              "fact": "Mức phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng áp dụng đối với trung tâm sát hạch lái xe vi phạm quy định",
+              "quote": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với cơ sở đào tạo lái xe, trung tâm sát hạch lái xe thực hiện một trong các hành vi vi phạm sau đây:"
+            },
+            {
+              "fact": "Hành vi vi phạm là không có đủ màn hình để công khai hình ảnh giám sát phòng sát hạch lý thuyết theo quy định",
+              "quote": "Trung tâm sát hạch lái xe không có đủ màn hình để công khai hình ảnh giám sát phòng sát hạch lý thuyết, mô phỏng các tình huống giao thông, kết quả sát hạch lái xe theo quy định hoặc có đủ màn hình nhưng không hoạt động theo quy định trong quá trình sát hạch."
+            }
+          ]
+        },
+        {
+          "id": "s500_0345",
+          "query": "Trung tâm sát hạch lái xe không lắp đủ camera giám sát phòng thi lý thuyết hoặc có lắp nhưng không hoạt động thì bị phạt bao nhiêu tiền?",
+          "required_facts": [
+            {
+              "fact": "Hành vi vi phạm về camera giám sát phòng sát hạch bị phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng",
+              "quote": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với cơ sở đào tạo lái xe, trung tâm sát hạch lái xe thực hiện một trong các hành vi vi phạm sau đây:"
+            },
+            {
+              "fact": "Hành vi bao gồm không lắp đủ camera giám sát hoặc camera không hoạt động theo quy định",
+              "quote": "Trung tâm sát hạch lái xe không lắp đủ camera giám sát phòng sát hạch lý thuyết, mô phỏng các tình huống giao thông, sân sát hạch theo quy định hoặc có lắp camera giám sát nhưng không hoạt động theo quy định"
+            }
+          ]
+        },
+        {
+          "id": "s500_0380",
+          "query": "Cơ sở đào tạo lái xe mà sử dụng xe tập lái không gắn biển xe “Tập lái” trên xe theo quy định thì bị phạt tiền bao nhiêu?",
+          "required_facts": [
+            {
+              "fact": "Cơ sở đào tạo lái xe sử dụng xe tập lái không gắn biển xe “Tập lái” trên xe theo quy định bị phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng.",
+              "quote": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nb) Cơ sở đào tạo lái xe sử dụng xe tập lái không có giấy phép xe tập lái hoặc\ncó nhưng hết hạn, không gắn biển xe “Tập lái” trên xe theo quy định"
+            }
+          ]
+        },
+        {
+          "id": "s500_0410",
+          "query": "Cơ sở đào tạo lái xe can thiệp làm sai lệch dữ liệu của thiết bị giám sát thời gian học lý thuyết hoặc thực hành lái xe bị xử phạt mức tiền nào?",
+          "required_facts": [
+            {
+              "fact": "Mức phạt tiền là từ 20.000.000 đồng đến 30.000.000 đồng",
+              "quote": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với cơ sở đào tạo lái xe, trung tâm sát hạch lái xe thực hiện một trong các hành vi vi phạm sau đây:"
+            },
+            {
+              "fact": "Hành vi can thiệp làm sai lệch dữ liệu thiết bị giám sát đào tạo lái xe",
+              "quote": "Cơ sở đào tạo lái xe sử dụng biện pháp kỹ thuật, trang thiết bị ngoại vi, các biện pháp khác để can thiệp vào quá trình hoạt động làm sai lệch dữ liệu của thiết bị giám sát thời gian học lý thuyết, thời gian, quãng đường học thực hành lái xe;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "atom_71fb48ce85f90938",
+      "source_id": "ND-168-2024::dieu_40::khoan_1::diem_a::0855",
+      "source_group": "ND-168-2024::dieu_40",
+      "fact": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với cá nhân không tuân thủ đúng quy định tại các quy trình, quy chuẩn kỹ thuật có liên quan trong chứng nhận, kiểm định xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới.",
+      "quote": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với cá nhân thực hiện một trong các hành vi vi phạm sau đây:\n\na) Không tuân thủ đúng quy định tại các quy trình, quy chuẩn kỹ thuật có liên quan trong chứng nhận, kiểm định xe cơ giới, xe máy chuyên dùng, phụ tùng\nxe cơ giới;",
+      "intent": "xử phạt cá nhân không tuân thủ quy trình, quy chuẩn kỹ thuật trong chứng nhận, kiểm định phương tiện và phụ tùng",
+      "topic": "inspection",
+      "split": "train",
+      "page": 85,
+      "quote_is_substring": true,
+      "existing_chunk_questions": 0,
+      "raw_review": "reports\\reranker-coverage-20261026\\raw\\api-atoms-judge-9d970bd87fc70d0bebdd-a0.json",
+      "raw_sha256": "c0442353c8f39b7ad72914e35495646fdd94faac449a11342d53c188d1843fa8",
+      "request_exists": true,
+      "baseline_group_questions": [
+        {
+          "id": "s500_0043",
+          "query": "Cơ sở thử nghiệm xe cơ giới trong sản xuất, lắp ráp bị phạt bao nhiêu tiền nếu có từ 02 lượt đăng kiểm viên trở lên bị xử phạt theo quy định trong vòng 12 tháng tính từ lần phạt đầu?",
+          "required_facts": [
+            {
+              "fact": "Mức phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với cơ sở thử nghiệm, chứng nhận xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới trong sản xuất, lắp ráp và nhập khẩu",
+              "quote": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với cơ sở thử\nnghiệm, chứng nhận xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới trong sản\nxuất, lắp ráp và nhập khẩu"
+            },
+            {
+              "fact": "Hành vi vi phạm là có từ 02 lượt đăng kiểm viên trở lên bị xử phạt theo khoản 1 trong 12 tháng tính từ lần đầu",
+              "quote": "Có từ 02 lượt đăng kiểm viên trở lên bị xử phạt theo quy định tại khoản 1 Điều này trong thời hạn 12 tháng tính từ lần bị xử phạt đầu tiên;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0065",
+          "query": "Cho tôi hỏi cơ sở thử nghiệm, chứng nhận xe cơ giới, xe máy chuyên dùng và phụ tùng trong sản xuất, lắp ráp, nhập khẩu có từ 02 lượt đăng kiểm viên bị xử phạt trong vòng 12 tháng thì bị phạt bao nhiêu tiền?",
+          "required_facts": [
+            {
+              "fact": "Cơ sở thử nghiệm, chứng nhận xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới bị phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng nếu có từ 02 lượt đăng kiểm viên trở lên bị xử phạt theo quy định trong thời hạn 12 tháng tính từ lần đầu.",
+              "quote": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với cơ sở thử\nnghiệm, chứng nhận xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới trong sản\nxuất, lắp ráp và nhập khẩu thực hiện một trong các hành vi vi phạm sau đây:\n\nđ) Có từ 02 lượt đăng kiểm viên trở lên bị xử phạt theo quy định tại khoản 1 Điều này trong thời hạn 12 tháng tính từ lần bị xử phạt đầu tiên;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0135",
+          "query": "Cơ sở bảo dưỡng xe cơ giới dùng dụng cụ không bảo đảm quy định về đo lường để kiểm tra chất lượng xuất xưởng thì bị phạt bao nhiêu tiền?",
+          "required_facts": [
+            {
+              "fact": "Mức phạt tiền đối với cơ sở bảo dưỡng vi phạm: Phạt tiền từ 16.000.000 đồng đến 20.000.000 đồng đối với cơ sở sản xuất, lắp ráp, cơ sở nhập khẩu, cơ sở bảo hành, bảo dưỡng hoặc tổ chức, cá nhân được ủy quyền thực hiện một trong các hành vi vi phạm sau đây:",
+              "quote": "Phạt tiền từ 16.000.000 đồng đến 20.000.000 đồng đối với cơ sở sản xuất, lắp ráp, cơ sở nhập khẩu, cơ sở bảo hành, bảo dưỡng hoặc tổ chức, cá nhân được ủy quyền thực hiện một trong các hành vi vi phạm sau đây:"
+            },
+            {
+              "fact": "Hành vi sử dụng thiết bị, dụng cụ không bảo đảm đo lường để kiểm tra xuất xưởng: Sử dụng thiết bị, dụng cụ không đảm bảo theo quy định của pháp luật về đo lường để kiểm tra chất lượng xuất xưởng xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới.",
+              "quote": "Sử dụng thiết bị, dụng cụ không đảm bảo theo quy định của pháp luật về đo lường để kiểm tra chất lượng xuất xưởng xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới."
+            }
+          ]
+        },
+        {
+          "id": "s500_0220",
+          "query": "Cá nhân hay tổ chức thực hiện hành vi vi phạm quy định tại khoản 4 Điều 40 về hoạt động đăng kiểm xe cơ giới thì ngoài phạt tiền còn bị áp dụng hình thức xử phạt bổ sung nào?",
+          "required_facts": [
+            {
+              "fact": "Người vi phạm bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng.",
+              "quote": "bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng."
+            }
+          ]
+        },
+        {
+          "id": "s500_0285",
+          "query": "Cơ sở nhập khẩu sử dụng hồ sơ, tài liệu giả để thực hiện việc kiểm tra, chứng nhận nhưng chưa đến mức bị truy cứu trách nhiệm hình sự thì bị phạt bao nhiêu tiền?",
+          "required_facts": [
+            {
+              "fact": "Cơ sở nhập khẩu có hành vi sử dụng, cung cấp hồ sơ, tài liệu giả để kiểm tra, chứng nhận, thử nghiệm nhưng chưa đến mức bị truy cứu trách nhiệm hình sự thì bị phạt tiền từ 16.000.000 đồng đến 20.000.000 đồng.",
+              "quote": "Phạt tiền từ 16.000.000 đồng đến 20.000.000 đồng đối với cơ sở sản xuất, lắp ráp, cơ sở nhập khẩu, cơ sở bảo hành, bảo dưỡng hoặc tổ chức, cá nhân được ủy quyền thực hiện một trong các hành vi vi phạm sau đây:\n\na) Sử dụng, cung cấp hồ sơ, tài liệu giả để thực hiện việc kiểm tra, chứng nhận, thử nghiệm nhưng chưa đến mức bị truy cứu trách nhiệm hình sự;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0320",
+          "query": "Cơ sở đăng kiểm không duy trì việc bảo đảm về điều kiện, yêu cầu theo quy định về điều kiện kinh doanh dịch vụ kiểm định xe cơ giới thì bị phạt bao nhiêu tiền?",
+          "required_facts": [
+            {
+              "fact": "Khung phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng áp dụng cho cơ sở đăng kiểm",
+              "quote": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với cơ sở đăng kiểm thực hiện một trong các hành vi vi phạm sau đây:"
+            },
+            {
+              "fact": "Hành vi không duy trì việc bảo đảm về điều kiện, yêu cầu theo quy định",
+              "quote": "Không duy trì việc bảo đảm về điều kiện, yêu cầu theo quy định tại Nghị định của Chính phủ quy định về điều kiện kinh doanh dịch vụ kiểm định xe cơ giới; tổ chức, hoạt động của cơ sở đăng kiểm; niên hạn sử dụng của xe cơ giới;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0398",
+          "query": "co so sx lap rap ma dung thiet bi ko dam bao ve do luong de ktra xuat xuong xe co gioi thi bi phat bn tien vay?",
+          "required_facts": [
+            {
+              "fact": "Hành vi sử dụng thiết bị không đảm bảo quy định về đo lường kiểm tra xuất xưởng bị phạt từ 16.000.000 đồng đến 20.000.000 đồng",
+              "quote": "Phạt tiền từ 16.000.000 đồng đến 20.000.000 đồng đối với cơ sở sản xuất, lắp ráp, cơ sở nhập khẩu, cơ sở bảo hành, bảo dưỡng hoặc tổ chức, cá nhân được ủy quyền thực hiện một trong các hành vi vi phạm sau đây:"
+            }
+          ]
+        },
+        {
+          "id": "s500_0418",
+          "query": "cho hoi to chuc vi pham ve hoat dong dang kiem xe co gioi ma bi ap dung hinh thuc xu phat bo sung tuoc giay chung nhan du dieu kien hoat dong kiem dinh xe co gioi thi bi tuoc trong bao lau?",
+          "required_facts": [
+            {
+              "fact": "Hình thức xử phạt bổ sung là tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng.",
+              "quote": "bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "name": "minimal_per_family_manifest_revision",
+      "proposed_caps": {
+        "LAW-TTATGTDB-2024::dieu_83": 10,
+        "TT-79-2024-BCA::dieu_33": 10,
+        "ND-168-2024::dieu_39": 9,
+        "ND-168-2024::dieu_40": 9
+      },
+      "chunk_cap": 3,
+      "candidate_atom_ids": [
+        "atom_bf1708f51858c3b7",
+        "atom_e4fd05206f2e44bc",
+        "atom_2a50eb5afd2910be",
+        "atom_abb97353bcd1d4ba",
+        "atom_b03159fd88700de8",
+        "atom_71fb48ce85f90938"
+      ],
+      "estimated_added_slots_upper_bound": 6,
+      "estimated_total_slots_upper_bound": 172,
+      "new_api_for_inventory": 0,
+      "why": "Different investigated activities, national-reserve sale decision versus customs origin confirmation, omitted vehicle identification text, and inspection technical-rule breach. These are separate facts, not rewordings. Topic additions traffic_rules2 registration2 sanctions2 improve balance versus78/166 infrastructure slots.",
+      "conditions": [
+        "Retain planner/final-audit canonical alias and source_family counting; source_group counts alone are not cap proof",
+        "Validate six fact/quote/intent against full378 facts and current pilot/wave outputs; artifact preserves group neighbors for review",
+        "Generate narrow scoped questions: national reserve sale-document addition only, not full registration dossier; investigate specified activities only, not complete list",
+        "Keep every original split/source/hash/token/semantic/dedup/negative gate; new manifest only; do not overwrite old verdict",
+        "Chunk0815 must receive only1 new question; no multi-intent bundling to evade cap"
+      ],
+      "limitation": "Six distinct fact candidates supported by source passages and group-neighbor query review. This is not exhaustive cross-family semantic clearance or final accepted samples."
+    },
+    {
+      "name": "global_family_cap10_or12",
+      "recommended": false,
+      "reason": "Unnecessary broad relaxation;62 capped atoms include external-reference-only rules and likely overlap. No audited distinct proof for blanket increase; no verified capacity gain claimed."
+    },
+    {
+      "name": "TierB002_bounded_train_source_qualification",
+      "pending_train_sources_verified": 703,
+      "proposed_max_sources": 24,
+      "estimated_new_requests": 16,
+      "estimate_assumptions": "Extraction3sources/request plus judge3sources/request implies16minimum for24sources; reserve up to20 for retries/review. Actual scheduler batching may differ.",
+      "estimated_request_range": [
+        16,
+        20
+      ],
+      "estimated_tokens": null,
+      "why": "Can improve underrepresented topics with new sources while retaining caps; unreviewed source count does not prove novel facts. Select only existing frozen train relation groups with free family/chunk capacity.",
+      "selection_policy": "Prioritize inspection/fees/license_points or traffic/registration gaps; reject heldout/Gold/unassigned, placeholders, missing subject/context. No pending IDs promoted here.",
+      "budget_limit": "Parent-reported remaining~140requests/~2Mtokens is not independently verified here; reconcile usage+inflight before send; reserve wave author/judge/negative/dedup budget.",
+      "yield": "Unknown; prior TierB00175 qualified-new atoms/100 sources is historical and not an acceptance forecast."
+    }
+  ],
+  "recommendation": "Prefer bounded per-family revision only after six candidate checks; canonical accounting discrepancy is resolved. Do not lift blanket cap or assert550. If pilot attrition leaves further shortfall, consider TierB002 at24sources max only after full wave cost forecast fits remaining campaign budget; otherwise STOP_NOT_MET_TARGET550 with audited actual count.",
+  "constraints": [
+    "No labels/code/manifest changed by this audit",
+    "No API requests",
+    "No train/deploy",
+    "No split changes and no heldout selection",
+    "Pilot repair gate remains prerequisite for waves",
+    "Current proposal requires main integration decision",
+    "PDF hashes/URLs were not fetched or newly validated; source inventory locators retained honestly"
+  ]
+}

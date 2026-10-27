@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_5db5c36a9817543b69642096",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hướng đến hai đối tượng công trình đường bộ ngoài đô thị khác nhau với căn cứ xác định đất bảo vệ, bảo trì khác nhau: một bên hỏi về cầu, cống, rãnh, hố thu và các hạng mục công trình (tính từ mép ngoài bộ phận kết cấu ngoài cùng trở ra); bên kia hỏi về đường bộ có nền đắp (tính từ chân ta luy nền đường ra bên ngoài)."
+      },
+      {
+        "id": "dedup_5ec9769486d488a881b4aa1b",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi thuộc hai trường hợp xe khác nhau tại Điều 11 Thông tư 79/2024/TT-BCA: một bên hỏi về điều kiện quyết định tịch thu và tình trạng xe đối với xe bị tịch thu; bên kia hỏi về nguồn tiếp nhận dữ liệu hải quan điện tử đối với xe nhập khẩu."
+      },
+      {
+        "id": "dedup_605ab0f956f187106183638f",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi đề cập đến hai nội dung độc lập tại Điều 4 Thông tư 11/2024/TT-BGTVT: một bên hỏi về mức giá lập hồ sơ phương tiện đối với xe cơ giới được miễn kiểm định lần đầu; bên kia hỏi về quy định pháp luật điều chỉnh nghĩa vụ công khai thông tin và niêm yết giá của đơn vị đăng kiểm."
+      },
+      {
+        "id": "dedup_61f320b46f08a4dd67827634",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có mục đích yêu cầu thông tin khác nhau: một bên hỏi về mức giá tính cho các lần kiểm định lại xe máy chuyên dùng; bên kia hỏi về yêu cầu cần thực hiện (bảo dưỡng, sửa chữa hạng mục không đạt) khi xe không đạt tiêu chuẩn để được kiểm định lại."
+      },
+      {
+        "id": "dedup_6238ae224ca8266d73aee224",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hướng đến hai đối tượng phương tiện và nội dung giấy tờ nguồn gốc hoàn toàn khác nhau theo Điều 11 Thông tư 79/2024/TT-BCA: một bên hỏi về các loại văn bản được coi là quyết định tịch thu đối với xe bị tịch thu; bên kia hỏi về giấy tờ chứng nhận nguồn gốc của xe máy chuyên dùng nhập khẩu không có dữ liệu hải quan điện tử."
+      },
+      {
+        "id": "dedup_62b27918037be1480661bc2e",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi làm rõ hai khái niệm và đối tượng riêng biệt tại Điều 3 Nghị định 166/2024/NĐ-CP: một bên hỏi về định nghĩa 'Tem kiểm định'; bên kia hỏi về nội dung xác nhận của 'Giấy chứng nhận kiểm định'."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7683,
+    "completion_tokens": 683,
+    "total_tokens": 8366,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1165
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.92
+}

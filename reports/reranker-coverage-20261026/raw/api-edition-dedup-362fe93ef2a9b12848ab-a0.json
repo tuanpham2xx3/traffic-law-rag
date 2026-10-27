@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_b75e48e6e3716f2cf40dd293",
+        "relation": "distinct",
+        "reason": "The left query asks about the minimum age required to operate a moped, whereas the right query asks about administrative fines for operating a motorcycle/moped with an unauthorized control badge."
+      },
+      {
+        "id": "dedup_b87e1022771980e9d26179dc",
+        "relation": "distinct",
+        "reason": "The left query asks whether a motor vehicle must be inspected at the registration locality, whereas the right query asks about the procedure when an inspection stamp or certificate is lost."
+      },
+      {
+        "id": "dedup_ba224ebf3b3ffb89c33d4de1",
+        "relation": "distinct",
+        "reason": "The left query asks about the fine for carrying three or more people on a motorbike, whereas the right query asks about the minimum age to operate a moped."
+      },
+      {
+        "id": "dedup_bb2a5a38c18009e5700fa165",
+        "relation": "distinct",
+        "reason": "The left query asks about specific quality certification documents required in the vehicle record for domestically manufactured/assembled vehicles, while the right query asks about the form and general requirements for managing and storing vehicle and inspection records."
+      },
+      {
+        "id": "dedup_bfbd18a28f31980562e8d3da",
+        "relation": "distinct",
+        "reason": "The left query addresses the relationship between license points deduction and administrative monetary fines, whereas the right query asks for the specific fine amount for violating circulation permit provisions."
+      },
+      {
+        "id": "dedup_c103cec685a47acca40bc7aa",
+        "relation": "distinct",
+        "reason": "The left query asks about the definition and components of road infrastructure/roads under the Road Law, whereas the right query asks about the definition and purpose of intelligent transportation systems."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6617,
+    "completion_tokens": 529,
+    "total_tokens": 7146,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1092
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 16.38
+}

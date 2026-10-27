@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "coverage_96605bd6b4a2351e::neg::08bbb798467e6988",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu rõ: những xe cơ giới kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại, đáp ứng trọn vẹn yêu cầu."
+      },
+      {
+        "id": "coverage_96605bd6b4a2351e::neg::c079d8ef0e07c29f",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích khẳng định trực tiếp: những xe cơ giới kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại, đáp ứng đầy đủ nội dung câu hỏi."
+      },
+      {
+        "id": "coverage_96605bd6b4a2351e::neg::2081ff88f5a1465f",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định đối với 'thiết bị, xe máy chuyên dùng', không áp dụng và không cung cấp thông tin cho đối tượng 'xe cơ giới' được hỏi."
+      },
+      {
+        "id": "coverage_96605bd6b4a2351e::neg::a4fd39decf04f72a",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định về lưu trữ hồ sơ phương tiện, không liên quan đến việc kiểm định không đạt và kiểm định lại của xe cơ giới."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 4662,
+    "completion_tokens": 547,
+    "total_tokens": 5209,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1477
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.52
+}

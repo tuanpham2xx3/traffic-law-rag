@@ -1,0 +1,120 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_39::khoan_4::diem_h::0831",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ mức phạt và các trường hợp vi phạm đối với thiết bị giám sát của cơ sở đào tạo lái xe.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0208"
+            ],
+            "reason": "Nội dung atom phản ánh chính xác quy định. Câu hỏi s500_0208 chỉ đề cập hành vi không có đủ thiết bị giám sát thời gian học lý thuyết, chưa bao quát toàn bộ các nhánh hành vi còn lại."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_39::khoan_4::diem_i::0832",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản xác lập đầy đủ chế tài và hành vi vi phạm của trung tâm sát hạch lái xe liên quan đến hệ thống âm thanh thông báo lỗi.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0280"
+            ],
+            "reason": "Nội dung trích xuất chính xác. Câu hỏi s500_0280 chỉ bao quát hành vi không có hệ thống âm thanh thông báo, chưa bao hàm trường hợp có hệ thống nhưng không hoạt động theo quy định trong quá trình sát hạch."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_39::khoan_4::diem_k::0833",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và độc lập về mức phạt cùng hành vi vi phạm về màn hình công khai hình ảnh giám sát và kết quả sát hạch.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0315"
+            ],
+            "reason": "Nội dung atom chính xác theo văn bản. Câu hỏi s500_0315 chỉ hỏi về việc thiếu màn hình phòng lý thuyết, chưa bao hàm phòng mô phỏng tình huống giao thông, kết quả sát hạch và trường hợp có màn hình nhưng không hoạt động."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_39::khoan_5::diem_d::0837",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng chế tài phạt tiền và hành vi can thiệp làm sai lệch dữ liệu thiết bị giám sát đào tạo lái xe.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0410",
+              "s500_0100"
+            ],
+            "reason": "Nội dung atom trích xuất đầy đủ, chính xác và đã được bao hàm đầy đủ bởi câu hỏi s500_0410 và s500_0100."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_39::khoan_5::diem_dd::0838",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định trọn vẹn mức xử phạt và hành vi vi phạm về camera giám sát của trung tâm sát hạch lái xe.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0345"
+            ],
+            "reason": "Atom trích xuất chính xác theo điều khoản. Câu hỏi s500_0345 chỉ nêu camera phòng thi lý thuyết, chưa bao quát camera phòng mô phỏng tình huống giao thông và sân sát hạch."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_40::khoan_2::diem_a::0858",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định hoàn chỉnh mức phạt đối với cơ sở đăng kiểm không duy trì việc bảo đảm điều kiện hoạt động.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0320"
+            ],
+            "reason": "Nội dung atom trích xuất chuẩn xác và đã được câu hỏi s500_0320 phản ánh đầy đủ chế tài và hành vi vi phạm tương ứng."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 16609,
+    "completion_tokens": 1287,
+    "total_tokens": 17896,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2467
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 27.34
+}

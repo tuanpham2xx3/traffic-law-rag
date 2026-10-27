@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_861ab60ed0e98620",
+        "query": "Một xe ô tô chỉ được kéo theo một xe ô tô hoặc xe máy chuyên dùng khác khi nào?",
+        "answer": "Một xe ô tô chỉ được kéo theo một xe ô tô hoặc xe máy chuyên dùng khác khi xe được kéo không tự chạy được, trừ trường hợp quy định tại khoản 3 Điều 53 của Luật này.",
+        "required_facts": [
+          {
+            "fact": "Một xe ô tô chỉ được kéo theo một xe ô tô hoặc xe máy chuyên dùng khác khi xe được kéo không tự chạy được, trừ trường hợp quy định tại khoản 3 Điều 53 của Luật này.",
+            "quote": "Một xe ô tô chỉ được kéo theo một xe ô tô hoặc xe máy chuyên dùng khác khi xe được kéo không tự chạy được, trừ trường hợp quy định tại khoản 3 Điều 53 của Luật này"
+          }
+        ]
+      },
+      {
+        "id": "coverage_b674a73dd75ac79c",
+        "query": "Tôi đang tìm hiểu về phí kiểm định, không biết cách tính giá đối với các loại bình xi téc, bình nhiên liệu CNG, LPG có chu kỳ kiểm tra từ 01 năm trở lên được quy định ra sao?",
+        "answer": "Đối với các loại bình xi téc, bình nhiên liệu CNG, LPG có chu kỳ kiểm tra từ 01 năm trở lên, giá kiểm định được tính là mức giá định kỳ hàng năm nhân với số năm trong chu kỳ kiểm tra.",
+        "required_facts": [
+          {
+            "fact": "Đối với các loại bình xi téc, bình nhiên liệu CNG, LPG có chu kỳ kiểm tra từ 01 năm trở lên, giá được tính là mức giá định kỳ hàng năm nhân với số năm trong chu kỳ kiểm tra.",
+            "quote": "Đối với các loại bình xi téc, bình nhiên liệu CNG, LPG có chu kỳ kiểm tra từ 01 năm trở lên, giá được tính là mức giá định kỳ hàng năm nhân với số năm trong chu kỳ kiểm tra."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11698,
+    "completion_tokens": 503,
+    "total_tokens": 12201,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4166
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 34.91
+}

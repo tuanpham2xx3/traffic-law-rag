@@ -1,0 +1,128 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_c::0533",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và trực tiếp về trách nhiệm cung cấp thông tin của tổ chức được giao bảo trì đường cao tốc.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0405"
+            ],
+            "reason": "Trích dẫn chính xác điểm c khoản 5 Điều 54 về trách nhiệm cung cấp thông tin của tổ chức bảo trì đường cao tốc; nội dung đã được bao quát bởi s500_0405."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_61::khoan_3::0605",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ, trực tiếp yêu cầu phải có giấy vận tải khi thực hiện vận tải hàng hóa trên đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0200"
+            ],
+            "reason": "Trích dẫn chuẩn xác câu kết khoản 3 Điều 61 về yêu cầu phải có giấy vận tải; nội dung đã được phản ánh trọn vẹn trong s500_0200."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_64::khoan_2::diem_a::0626",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng các nghĩa vụ cụ thể của người thuê vận tải hàng hóa bằng xe ô tô.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0289",
+              "s500_0469"
+            ],
+            "reason": "Quy định nghĩa vụ chuẩn bị và cung cấp giấy tờ hàng hóa trước khi vận chuyển, đã được bao quát bởi s500_0289 và s500_0469."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trích dẫn chính xác nghĩa vụ đóng gói, ghi ký mã hiệu và giao hàng hóa đúng thỏa thuận; đây là nội dung mới chưa có trong existing_questions."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_71::0661",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Liệt kê đầy đủ danh mục các loại hình dịch vụ hỗ trợ vận tải đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0146",
+              "s500_0447"
+            ],
+            "reason": "Atom liệt kê đầy đủ toàn bộ danh mục dịch vụ theo Điều 71; các câu hỏi s500_0146 và s500_0447 chỉ hỏi về dịch vụ cứu hộ và cho thuê xe cơ giới nên chỉ bao quát được một phần."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_83::khoan_2::0740",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích thiếu tiêu đề Điều 83 để xác định rõ chủ thể thực hiện quyền hạn thanh tra, kiểm tra (Thanh tra đường bộ).",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0465"
+            ],
+            "reason": "Atom trích dẫn chính xác phạm vi thanh tra, kiểm tra và trường hợp loại trừ xe của Quân đội, Công an; s500_0465 chỉ hỏi riêng về trường hợp loại trừ nên chỉ bao quát một phần."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P1::dieu_3::khoan_2::0020",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Cần đối chiếu với tiêu đề Điều 3 để xác định đây là một trong các nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0096"
+            ],
+            "reason": "Trích dẫn chính xác yêu cầu phòng ngừa vi phạm, tai nạn và ùn tắc giao thông đường bộ; nội dung này đã được hỏi và trả lời trọn vẹn trong s500_0096."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14463,
+    "completion_tokens": 1344,
+    "total_tokens": 15807,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6039
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 50.28
+}

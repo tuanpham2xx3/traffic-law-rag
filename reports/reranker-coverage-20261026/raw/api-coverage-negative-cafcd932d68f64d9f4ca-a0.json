@@ -1,0 +1,115 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "coverage_459a387f4aa8b9c3::neg::d5f9205389029129",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ đề cập đến hóa đơn bán tài sản tịch thu, không nêu các loại văn bản được viết gọn là quyết định tịch thu."
+      },
+      {
+        "id": "coverage_459a387f4aa8b9c3::neg::54f27987f0bfe012",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích đề cập trường hợp quyết định tịch thu không ghi đặc điểm xe thì phải có biên bản tịch thu, không nêu các loại văn bản nào được viết gọn là quyết định tịch thu."
+      },
+      {
+        "id": "coverage_459a387f4aa8b9c3::neg::98212d6508a12144",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích sửa đổi từ ngữ về Ủy ban nhân dân, hoàn toàn không liên quan đến quy định về quyết định tịch thu phương tiện."
+      },
+      {
+        "id": "coverage_4eea6dbbd0a48fd2::neg::3a96a7a6c649b6d6",
+        "support": "partial",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích hỗ trợ một phần sự việc khi xác nhận việc thi công sửa chữa mặt cầu đi chung với đường sắt và nơi đường bộ giao cắt với đường sắt được cấp giấy phép xây dựng theo quy định của pháp luật về đường sắt."
+      },
+      {
+        "id": "coverage_4eea6dbbd0a48fd2::neg::2d3fe1ed07a15fca",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ nhắc đến việc bảo đảm an toàn giao thông đường sắt theo pháp luật về đường sắt, không đề cập đến việc cấp phép thi công."
+      },
+      {
+        "id": "coverage_4eea6dbbd0a48fd2::neg::e8df07a8f19a2619",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích về thủ tục tiếp nhận, kiểm tra hồ sơ và chà số máy xe, không liên quan đến thi công công trình đường bộ giao cắt đường sắt."
+      },
+      {
+        "id": "coverage_507ebb5fdcf18c62::neg::e487fab573dc396f",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ đề cập đến phương pháp làm bài trắc nghiệm trên máy tính qua phần mềm kiểm tra, không đề cập đến việc kết nối máy chủ hay bảo đảm an toàn dữ liệu."
+      },
+      {
+        "id": "coverage_507ebb5fdcf18c62::neg::708bb79e8704a353",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định về kinh phí tổ chức kiểm tra, không liên quan đến máy chủ phần mềm kiểm tra."
+      },
+      {
+        "id": "coverage_507ebb5fdcf18c62::neg::76ed6e15e92c9d51",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về hợp đồng thuê xe đối với ô tô chuyên dùng thuê nước ngoài, không liên quan đến câu hỏi."
+      },
+      {
+        "id": "coverage_55a973b0318e9c25::neg::e95e14b9958e7195",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về thiết bị lưu trữ thông tin khi chưa có kết nối mạng WAN, không đề cập đến yêu cầu đối với hệ thống camera giám sát."
+      },
+      {
+        "id": "coverage_55a973b0318e9c25::neg::77b415205e0e9e99",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trang bị máy tính, máy in, kết nối mạng WAN và máy chủ tại phòng kiểm tra, không đề cập đến hệ thống camera giám sát."
+      },
+      {
+        "id": "coverage_55a973b0318e9c25::neg::693f158e43f9a987",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về tiếp nhận và giải quyết hồ sơ đăng ký xe, hoàn toàn không liên quan đến camera phòng kiểm tra kiến thức giao thông."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8467,
+    "completion_tokens": 1515,
+    "total_tokens": 9982,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3167
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 35.36
+}

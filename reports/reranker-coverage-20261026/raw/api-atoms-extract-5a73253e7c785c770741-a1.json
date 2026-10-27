@@ -1,0 +1,290 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_a::0014",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ mức giá dịch vụ tối đa khi kiểm định lại xe cơ giới, xe máy chuyên dùng ngay trong ngày.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Trường hợp xe cơ giới, xe máy chuyên dùng có kết quả kiểm định không đạt được kiểm định lại ngay trong ngày thì giá dịch vụ mỗi lần kiểm định lại thu tối đa bằng 50% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm.",
+            "quote": "Trường hợp xe cơ giới, xe máy chuyên dùng được kiểm định lại ngay trong ngày: giá dịch vụ mỗi lần kiểm định lại xe cơ giới, xe máy chuyên dùng thu tối đa bằng 50% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0020",
+              "s500_0168"
+            ],
+            "topic": "fees",
+            "intent": "xác định giá dịch vụ kiểm định lại xe ngay trong ngày",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "xe cơ giới, xe máy chuyên dùng",
+            "conditions": "xe có kết quả kiểm định không đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường và được kiểm định lại ngay trong ngày",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được hỏi và bao quát đầy đủ bởi câu hỏi s500_0020 và s500_0168."
+          }
+        ]
+      },
+      {
+        "id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và độc lập về mức thu giá dịch vụ kiểm định lại vào ngày khác hoặc tại cơ sở đăng kiểm khác.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Trường hợp xe cơ giới, xe máy chuyên dùng kiểm định lại vào ngày khác hoặc bởi cơ sở đăng kiểm khác thì giá dịch vụ kiểm định thu bằng 100% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm.",
+            "quote": "Trường hợp xe cơ giới, xe máy chuyên dùng kiểm định lại vào ngày khác hoặc bởi cơ sở đăng kiểm khác thì giá dịch vụ kiểm định thu bằng 100% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0077"
+            ],
+            "topic": "fees",
+            "intent": "xác định mức giá dịch vụ khi kiểm định lại xe vào ngày khác hoặc ở cơ sở đăng kiểm khác",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "xe cơ giới, xe máy chuyên dùng",
+            "conditions": "xe có kết quả kiểm định không đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường và kiểm định lại vào ngày khác hoặc bởi cơ sở đăng kiểm khác",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm đầy đủ bởi câu hỏi s500_0077."
+          }
+        ]
+      },
+      {
+        "id": "TT-47-2024-BGTVT::dieu_6::khoan_2::diem_a::0036",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ quy trình kiểm tra hồ sơ đăng kiểm xe cơ giới khi nhận trực tiếp.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Khi nhận hồ sơ trực tiếp, nếu hồ sơ không đầy đủ thì cơ sở đăng kiểm hướng dẫn chủ xe hoàn thiện hồ sơ.",
+            "quote": "Trường hợp nhận hồ sơ trực tiếp: nếu không đầy đủ thì hướng dẫn chủ xe hoàn thiện hồ sơ;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0144",
+              "s500_0411"
+            ],
+            "topic": "inspection",
+            "intent": "hướng dẫn chủ xe hoàn thiện hồ sơ kiểm định khi nhận trực tiếp",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "xe cơ giới",
+            "conditions": "nhận hồ sơ trực tiếp và hồ sơ không đầy đủ",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được giải quyết bởi các câu hỏi s500_0144 và s500_0411."
+          },
+          {
+            "fact": "Trường hợp nhận hồ sơ trực tiếp, nếu xe thuộc trường hợp bị từ chối kiểm định hoặc đã được cấp miễn kiểm định lần đầu thì cơ sở đăng kiểm thông báo theo mẫu quy định tại Phụ lục I gửi trực tiếp cho chủ xe.",
+            "quote": "nếu xe thuộc trường hợp bị từ chối kiểm định theo quy định của\nNghị định về điều kiện kinh doanh dịch vụ kiểm định xe cơ giới; tổ chức, hoạt động của cơ sở đăng kiểm; niên hạn sử dụng của xe cơ giới (sau đây gọi là xe bị từ chối kiểm định) hoặc đã được cấp miễn kiểm định lần đầu, thông báo theo mẫu quy định tại Phụ lục I ban hành kèm theo Thông tư này gửi trực tiếp cho chủ xe.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "inspection",
+            "intent": "thông báo từ chối kiểm định hoặc đã miễn kiểm định lần đầu cho chủ xe",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "xe cơ giới",
+            "conditions": "nhận hồ sơ trực tiếp và xe thuộc trường hợp bị từ chối kiểm định hoặc đã được cấp miễn kiểm định lần đầu",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Chưa có câu hỏi nào trong danh sách đề cập đến quy định gửi thông báo theo mẫu Phụ lục I khi xe bị từ chối kiểm định hoặc đã được miễn kiểm định lần đầu."
+          },
+          {
+            "fact": "Cơ sở đăng kiểm lập phiếu kiểm soát kiểm định theo mẫu quy định tại Phụ lục IV khi nhận hồ sơ trực tiếp nếu hồ sơ đầy đủ, xe không bị từ chối kiểm định và xe chưa được cấp miễn kiểm định lần đầu.",
+            "quote": "Nếu hồ sơ đầy đủ, xe không bị từ chối kiểm định và xe chưa được cấp miễn kiểm định lần đầu, lập phiếu kiểm soát kiểm định theo mẫu quy định tại Phụ lục IV ban hành kèm theo Thông tư này.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0144",
+              "s500_0327"
+            ],
+            "topic": "inspection",
+            "intent": "xác định điều kiện lập phiếu kiểm soát kiểm định khi tiếp nhận hồ sơ trực tiếp",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "xe cơ giới",
+            "conditions": "nhận hồ sơ trực tiếp, hồ sơ đầy đủ, xe không bị từ chối kiểm định và xe chưa được cấp miễn kiểm định lần đầu",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Nội dung điều kiện lập phiếu kiểm soát kiểm định đã được bao quát trong s500_0144 và s500_0327."
+          }
+        ]
+      },
+      {
+        "id": "TT-47-2024-BGTVT::dieu_6::khoan_4::0039",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ thời hạn cấp giấy chứng nhận, tem kiểm định và thủ tục xử lý khi xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Cơ sở đăng kiểm cấp giấy chứng nhận kiểm định, tem kiểm định ngay trong ngày nhận đủ hồ sơ theo quy định tại Điều 17 của Thông tư 47/2024/TT-BGTVT.",
+            "quote": "Cơ sở đăng kiểm cấp giấy chứng nhận kiểm định, tem kiểm định ngay trong ngày nhận đủ hồ sơ theo quy định tại Điều 17 của Thông tư này.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "inspection",
+            "intent": "thời hạn cấp giấy chứng nhận kiểm định và tem kiểm định khi nhận đủ hồ sơ",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "xe cơ giới",
+            "conditions": "nhận đủ hồ sơ theo quy định tại Điều 17",
+            "exceptions": "Trường hợp xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe",
+            "risk": "normal",
+            "reason": "Quy định về thời hạn cấp ngay trong ngày nhận đủ hồ sơ chưa xuất hiện trong các câu hỏi hiện có."
+          },
+          {
+            "fact": "Trường hợp xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe, cơ sở đăng kiểm cấp tem kiểm định và giấy hẹn trả giấy chứng nhận kiểm định theo mẫu số 01 Phụ lục VI, và chỉ cấp giấy chứng nhận kiểm định sau khi chủ xe xuất trình giấy tờ về đăng ký xe.",
+            "quote": "Trường hợp xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe, cơ sở đăng kiểm cấp tem kiểm định và giấy hẹn trả giấy chứng nhận kiểm định cho chủ xe theo mẫu số 01 quy định tại Phụ lục VI ban hành kèm theo Thông tư này và chỉ thực hiện cấp giấy chứng nhận kiểm định sau khi chủ xe xuất trình giấy tờ về đăng ký xe.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0045"
+            ],
+            "topic": "inspection",
+            "intent": "xử lý cấp tem và giấy chứng nhận kiểm định khi xe chỉ có giấy hẹn cấp đăng ký",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "xe cơ giới",
+            "conditions": "xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao quát trọn vẹn bởi câu hỏi s500_0045."
+          }
+        ]
+      },
+      {
+        "id": "TT-47-2024-BGTVT::dieu_10::khoan_1::diem_a::0058",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định quy trình tiếp nhận hồ sơ trực tiếp kiểm định tại cơ sở đăng kiểm.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Trường hợp nhận hồ sơ trực tiếp, cơ sở đăng kiểm tiến hành kiểm tra, đánh giá hồ sơ ngay trong ngày nhận được hồ sơ.",
+            "quote": "Trường hợp nhận hồ sơ trực tiếp: cơ sở đăng kiểm tiến hành kiểm tra, đánh giá hồ sơ ngay trong ngày nhận được hồ sơ",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "inspection",
+            "intent": "xác định thời hạn kiểm tra, đánh giá hồ sơ khi nhận trực tiếp",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "unknown",
+            "conditions": "nhận hồ sơ trực tiếp",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định thời hạn kiểm tra, đánh giá hồ sơ ngay trong ngày chưa được bao quát bởi câu hỏi nào."
+          },
+          {
+            "fact": "Khi nhận hồ sơ trực tiếp kiểm định tại cơ sở đăng kiểm, trường hợp hồ sơ không đầy đủ thì cơ sở đăng kiểm hướng dẫn chủ xe hoàn thiện hồ sơ.",
+            "quote": "Kiểm định tại cơ sở đăng kiểm: trường hợp không đầy đủ thì hướng dẫn chủ xe hoàn thiện hồ sơ;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "inspection",
+            "intent": "xử lý hồ sơ không đầy đủ khi nhận trực tiếp tại cơ sở kiểm định theo Điều 10",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "unknown",
+            "conditions": "nhận hồ sơ trực tiếp kiểm định tại cơ sở đăng kiểm và hồ sơ không đầy đủ",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Câu hỏi s500_0411 áp dụng cho kiểm định xe cơ giới tại Điều 6; thủ tục kiểm định tại cơ sở theo Điều 10 khi hồ sơ không đầy đủ chưa được bao hàm."
+          },
+          {
+            "fact": "Trường hợp nhận hồ sơ trực tiếp kiểm định tại cơ sở đăng kiểm mà xe bị từ chối kiểm định thì cơ sở đăng kiểm lập thông báo theo mẫu quy định tại Phụ lục I gửi cho chủ xe.",
+            "quote": "trường hợp xe bị từ chối kiểm định thì lập thông báo theo mẫu quy định tại Phụ lục I ban hành kèm theo Thông tư này gửi cho chủ xe;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0252"
+            ],
+            "topic": "inspection",
+            "intent": "xử lý trường hợp xe bị từ chối kiểm định khi nộp hồ sơ trực tiếp tại cơ sở đăng kiểm",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "unknown",
+            "conditions": "nhận hồ sơ trực tiếp kiểm định tại cơ sở đăng kiểm và xe bị từ chối kiểm định",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được giải quyết bởi câu hỏi s500_0252."
+          },
+          {
+            "fact": "Khi nhận hồ sơ trực tiếp kiểm định tại cơ sở đăng kiểm, nếu hồ sơ đầy đủ và xe không bị từ chối kiểm định thì cơ sở đăng kiểm lập phiếu kiểm soát kiểm định theo mẫu Phụ lục IV và tiến hành kiểm tra, đánh giá xe.",
+            "quote": "trường hợp hồ sơ đầy đủ, xe không bị từ chối kiểm định thì lập phiếu kiểm soát kiểm định theo mẫu quy định tại Phụ lục IV ban hành kèm theo Thông tư này;\ntiến hành kiểm tra, đánh giá xe;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0130"
+            ],
+            "topic": "inspection",
+            "intent": "tiến hành kiểm tra đánh giá xe và lập phiếu kiểm soát khi hồ sơ đạt yêu cầu tại cơ sở",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "unknown",
+            "conditions": "nhận hồ sơ trực tiếp kiểm định tại cơ sở đăng kiểm, hồ sơ đầy đủ và xe không bị từ chối kiểm định",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi câu hỏi s500_0130."
+          }
+        ]
+      },
+      {
+        "id": "TT-47-2024-BGTVT::dieu_10::khoan_1::diem_b::0059",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định quy trình kiểm tra hồ sơ trực tiếp kiểm định ngoài cơ sở đăng kiểm.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Trường hợp nhận hồ sơ trực tiếp kiểm định ngoài cơ sở đăng kiểm, nếu hồ sơ không đầy đủ thì cơ sở đăng kiểm hướng dẫn chủ xe hoàn thiện hồ sơ.",
+            "quote": "Kiểm định ngoài cơ sở đăng kiểm: trường hợp không đầy đủ thì hướng dẫn chủ xe hoàn thiện hồ sơ;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0024"
+            ],
+            "topic": "inspection",
+            "intent": "hướng dẫn chủ xe hoàn thiện hồ sơ khi kiểm định ngoài cơ sở",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "unknown",
+            "conditions": "nhận hồ sơ trực tiếp kiểm định ngoài cơ sở đăng kiểm và hồ sơ không đầy đủ",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được hỏi và bao quát trong s500_0024."
+          },
+          {
+            "fact": "Khi nhận hồ sơ trực tiếp kiểm định ngoài cơ sở đăng kiểm, đối với xe bị từ chối kiểm định, xe không thuộc đối tượng kiểm định hoặc địa điểm kiểm định ngoài cơ sở không đáp ứng quy định tại điểm c khoản 2 Điều 4 thì lập thông báo theo mẫu quy định tại Phụ lục I gửi cho chủ xe.",
+            "quote": "đối với xe bị từ chối kiểm định, xe không thuộc đối tượng kiểm định, địa điểm kiểm định ngoài cơ sở đăng kiểm không đáp ứng quy định tại điểm c khoản 2 Điều 4 Thông tư này, lập thông báo theo mẫu quy định tại Phụ lục I ban hành kèm Thông tư này gửi cho chủ xe;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "inspection",
+            "intent": "thông báo không đủ điều kiện kiểm định ngoài cơ sở đăng kiểm",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "unknown",
+            "conditions": "nhận hồ sơ trực tiếp kiểm định ngoài cơ sở đăng kiểm và xe bị từ chối kiểm định, xe không thuộc đối tượng kiểm định, hoặc địa điểm kiểm định không đáp ứng quy định tại điểm c khoản 2 Điều 4",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Các câu hỏi s500_0024, s500_0242, s500_0362 chỉ hỏi về trường hợp hồ sơ thiếu hoặc đáp ứng điều kiện, chưa bao gồm trường hợp từ chối do không thuộc đối tượng hoặc địa điểm không đáp ứng."
+          },
+          {
+            "fact": "Trường hợp nhận hồ sơ trực tiếp kiểm định ngoài cơ sở đăng kiểm, nếu hồ sơ đầy đủ, xe không bị từ chối kiểm định, xe thuộc đối tượng và địa điểm đáp ứng quy định thì lập giấy hẹn lịch kiểm định theo mẫu số 03 Phụ lục VI, lập phiếu kiểm soát kiểm định theo mẫu Phụ lục IV và tiến hành kiểm tra, đánh giá xe theo lịch.",
+            "quote": "trường hợp hồ sơ đầy đủ, xe không bị từ chối kiểm định, xe thuộc đối tượng kiểm định ngoài cơ sở đăng kiểm, địa điểm kiểm định ngoài cơ sở đăng kiểm đáp ứng quy định, lập giấy hẹn lịch kiểm định theo mẫu số 03 quy định tại Phụ lục VI ban hành kèm Thông tư này gửi cho chủ xe; lập phiếu kiểm soát kiểm định theo mẫu quy định tại Phụ lục\nIV ban hành kèm theo Thông tư này; tiến hành kiểm tra, đánh giá xe theo lịch.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0024",
+              "s500_0242",
+              "s500_0362"
+            ],
+            "topic": "inspection",
+            "intent": "xử lý thủ tục và thực hiện kiểm tra đánh giá xe khi đủ điều kiện kiểm định ngoài cơ sở đăng kiểm",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "unknown",
+            "conditions": "nhận hồ sơ trực tiếp kiểm định ngoài cơ sở đăng kiểm, hồ sơ đầy đủ, xe không bị từ chối kiểm định, xe thuộc đối tượng và địa điểm kiểm định đáp ứng quy định",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi các câu hỏi s500_0024, s500_0242 và s500_0362."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 18985,
+    "completion_tokens": 4724,
+    "total_tokens": 23709,
+    "completion_tokens_details": {
+      "reasoning_tokens": 11143
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 104.42
+}

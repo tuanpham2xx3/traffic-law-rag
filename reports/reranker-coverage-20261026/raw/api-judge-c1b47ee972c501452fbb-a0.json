@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_1f126dc6012109bc",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_0ad6280b55f21987"
+        ],
+        "reasons": [
+          "Câu hỏi và câu trả lời hoàn toàn phù hợp với nội dung đoạn nguồn trích dẫn, trích dẫn chính xác nguyên văn và nội dung hoàn toàn mới mẻ, phân biệt với các láng giềng."
+        ]
+      },
+      {
+        "id": "coverage_96605bd6b4a2351e",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_bcacf7c023029746"
+        ],
+        "reasons": [
+          "Câu hỏi trả lời đầy đủ, chính xác dựa trên đoạn nguồn, trích dẫn nguyên văn không thêm bớt thông tin ngoài văn bản, phân biệt rõ ràng với các câu hỏi về mức giá hay thủ tục khác trong các láng giềng."
+        ]
+      },
+      {
+        "id": "coverage_507ebb5fdcf18c62",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_0f778de8500bb0a9"
+        ],
+        "reasons": [
+          "Nội dung câu hỏi và câu trả lời bám sát nguồn, trích dẫn chính xác từng từ trong đoạn văn bản nguồn, hỏi đúng khía cạnh kết nối và bảo đảm an ninh, an toàn dữ liệu của máy chủ, phân biệt với các láng giềng hỏi về máy tính của người dự kiểm tra."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14699,
+    "completion_tokens": 618,
+    "total_tokens": 15317,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2189
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 22.08
+}

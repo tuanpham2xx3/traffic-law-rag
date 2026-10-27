@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_d::0242",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và trực tiếp về quy tắc sắp xếp, chằng buộc hàng hóa khi vận chuyển bằng xe mô tô, xe gắn máy, xe thô sơ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0011",
+              "s500_0472"
+            ],
+            "reason": "Atom phản ánh chính xác nội dung khoản 1 điểm d, trích dẫn chuẩn xác và đã được bao hàm đầy đủ bởi câu hỏi s500_0011 và s500_0472."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_e::0244",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định rõ ràng, trọn vẹn yêu cầu báo hiệu khi chở hàng xếp vượt trước/sau đối với xe mô tô, xe gắn máy, xe thô sơ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0248",
+              "s500_0460"
+            ],
+            "reason": "Atom nêu chính xác quy định báo hiệu ngày và đêm khi hàng vượt trước sau xe; nội dung đã được bao hàm trong câu hỏi s500_0248 và s500_0460."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_dd::0256",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định đầy đủ về che đậy và giới hạn chiều cao hàng rời, vật liệu xây dựng, phế thải khi chở bằng ô tô.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0173",
+              "s500_0303"
+            ],
+            "reason": "Atom phản ánh chính xác yêu cầu che đậy và khoảng cách tối thiểu 10 cm so với mép trên thành thùng xe, đã được hỏi trọn vẹn tại s500_0303 và s500_0173."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_51::khoan_5::0270",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 5 quy định đầy đủ trách nhiệm gửi thông báo của cơ quan cấp phép vận chuyển hàng hóa nguy hiểm.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0025"
+            ],
+            "reason": "Atom phản ánh chính xác nghĩa vụ gửi thông báo ngay tới cơ quan CSGT Bộ Công an và cơ quan CSGT trên tuyến đường phương tiện đi qua, được bao hàm bởi câu hỏi s500_0025."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_53::khoan_5::0297",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 5 quy định đầy đủ trách nhiệm gửi thông báo của cơ quan cấp giấy phép lưu hành xe vận chuyển hàng siêu trường, siêu trọng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0263"
+            ],
+            "reason": "Atom phản ánh trung thực toàn bộ nội dung khoản 5 về cơ quan nhận thông báo lưu hành xe siêu trường, siêu trọng, được bao hàm bởi câu hỏi s500_0263."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_a::0307",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định trọn vẹn về nguyên tắc tuân thủ pháp luật Việt Nam và thứ tự áp dụng điều ước quốc tế đối với xe tay lái bên phải, xe du lịch nước ngoài.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0404"
+            ],
+            "reason": "Atom xác định chính xác quy tắc chấp hành pháp luật và ngoại lệ điều ước quốc tế từ đoạn văn bản; nội dung đã được bao hàm trong câu hỏi s500_0404."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12751,
+    "completion_tokens": 1346,
+    "total_tokens": 14097,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3124
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 31.91
+}

@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_2cda604b90c139e0",
+        "query": "Cho tôi hỏi việc tổ chức giao thông được thực hiện từ giai đoạn nào đến giai đoạn nào và nhằm mục đích gì?",
+        "answer": "Tổ chức giao thông được thực hiện từ giai đoạn quy hoạch, đầu tư, xây dựng đến giai đoạn quản lý, vận hành, khai thác, sử dụng, bảo trì kết cấu hạ tầng đường bộ nhằm bảo đảm giao thông thông suốt, an toàn và hiệu quả.",
+        "required_facts": [
+          {
+            "fact": "Tổ chức giao thông được thực hiện từ giai đoạn quy hoạch, đầu tư, xây dựng đến giai đoạn quản lý, vận hành, khai thác, sử dụng, bảo trì kết cấu hạ tầng đường bộ nhằm bảo đảm giao thông thông suốt, an toàn, hiệu quả.",
+            "quote": "Tổ chức giao thông được thực hiện từ giai đoạn quy hoạch, đầu tư, xây dựng đến giai đoạn quản lý, vận hành, khai thác, sử dụng, bảo trì kết cấu hạ tầng đường bộ nhằm bảo đảm giao thông thông suốt, an toàn, hiệu quả."
+          }
+        ]
+      },
+      {
+        "id": "coverage_8f8c6e21ddc1e5c5",
+        "query": "cho e hoi khoan phi su dung duong bo thu qua dau phuong tien doi voi loai xe nao la nguon thu nop ngan sach nha nuoc vay?",
+        "answer": "Khoản phí sử dụng đường bộ thu qua đầu phương tiện đối với xe ô tô là nguồn thu từ kết cấu hạ tầng đường bộ nộp vào ngân sách nhà nước.",
+        "required_facts": [
+          {
+            "fact": "Nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước bao gồm phí sử dụng đường bộ thu qua đầu phương tiện đối với xe ô tô.",
+            "quote": "Phí sử dụng đường bộ thu qua đầu phương tiện đối với xe ô tô;"
+          }
+        ]
+      },
+      {
+        "id": "coverage_55a973b0318e9c25",
+        "query": "Cho tôi hỏi cơ sở vật chất của cơ quan có thẩm quyền kiểm tra cần đáp ứng những yêu cầu gì đối với hệ thống camera giám sát phòng kiểm tra?",
+        "answer": "Phải có hệ thống camera giám sát được toàn bộ hình ảnh phòng kiểm tra, có thiết bị lưu trữ dữ liệu hình ảnh camera, đồng thời hệ thống phải bảo đảm tính bảo mật và ngăn chặn các truy cập trái phép từ bên ngoài.",
+        "required_facts": [
+          {
+            "fact": "Cơ quan có thẩm quyền kiểm tra phải có hệ thống camera giám sát được toàn bộ hình ảnh phòng kiểm tra, có thiết bị lưu trữ dữ liệu hình ảnh camera và bảo đảm tính bảo mật, ngăn chặn các truy cập trái phép từ bên ngoài.",
+            "quote": "Có hệ thống camera giám sát được toàn bộ hình ảnh phòng kiểm tra, có thiết bị lưu trữ dữ liệu hình ảnh camera. Hệ thống camera giám sát phải đảm bảo tính bảo mật, ngăn chặn các truy cập trái phép từ bên ngoài;"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13093,
+    "completion_tokens": 729,
+    "total_tokens": 13822,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2810
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 25.83
+}

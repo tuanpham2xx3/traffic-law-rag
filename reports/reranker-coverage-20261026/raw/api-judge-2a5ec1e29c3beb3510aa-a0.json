@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_1d5a59c816795db8",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_b1ccb3524d14e774"
+        ],
+        "reasons": [
+          "Câu hỏi được trả lời trực tiếp, chính xác và đầy đủ từ nguồn dữ liệu được cung cấp; trích dẫn hoàn toàn khớp với câu văn trong nguồn."
+        ]
+      },
+      {
+        "id": "coverage_623396fdcdc0c0e3",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_b2d62d7d6213a9aa"
+        ],
+        "reasons": [
+          "Nội dung câu hỏi và câu trả lời bám sát đúng nguồn, trích dẫn chính xác, phân biệt rõ với câu hỏi liên quan đến phí thu được trong thời gian thực hiện hợp đồng."
+        ]
+      },
+      {
+        "id": "coverage_23c2918a937a536f",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_d26932c1ecc066b2"
+        ],
+        "reasons": [
+          "Câu hỏi dạng không dấu (noisy) hợp lệ, câu trả lời và dữ kiện trích dẫn chuẩn xác từng từ theo nguồn được hiển thị, phân biệt rõ với các mục kiểm định khác."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13894,
+    "completion_tokens": 573,
+    "total_tokens": 14467,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2124
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 40.16
+}

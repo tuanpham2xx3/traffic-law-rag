@@ -6,9 +6,19 @@ from unittest.mock import patch
 from pathlib import Path
 from tools.data.audit_coverage_expansion import check_final_review, check_provider_record, verify_file_manifest, coverage_cells,audit_negative,check_semantic_decisions,check_required_semantic_artifact,check_p0_gate
 from tools.data.coverage_campaign import digest
+from tools.data.audit_coverage_expansion import check_prior_manual_veto
 
 
 class CoverageAuditTests(unittest.TestCase):
+    def test_final_review_cannot_erase_same_revision_manual_veto(self):
+        p={'id':'q','query':'broad question'}
+        prior={'decisions':[{'id':'q','positive_sha256':digest(p),'positive_supported':False}]}
+        manual={'judgments':[{'id':'q','positive_supported':True}]}
+        self.assertIn('prior_manual_veto_overridden:q',check_prior_manual_veto(manual,[p],[prior]))
+        changed={**p,'query':'explicitly narrow new revision'}
+        self.assertEqual(check_prior_manual_veto(manual,[changed],[prior]),[])
+        prior['decisions'][0].update(positive_supported=True,verdict='NEEDS_REVIEW_OR_REPAIR')
+        self.assertIn('prior_manual_veto_overridden:q',check_prior_manual_veto(manual,[p],[prior]))
     def test_missing_or_stale_final_review_never_admits(self):
         self.assertIn('missing_final_review',check_final_review(None,'scope',[{'id':'q'}],[])[0])
         review={'reviewer':'Codex','reviewer_type':'Codex_manual','scope_sha256':'old'}
@@ -123,3 +133,11 @@ class CoverageAuditTests(unittest.TestCase):
             self.assertEqual(result['gate'],'STOP_NOT_MET_P0')
             self.assertEqual(result['final_draft'],378)
             self.assertEqual(result['new_audit_accepted'],0)
+            write(root/'source-evidence.json',{'confirmed':'wrong article assignment'})
+            write(root/'source-integrity-hold.json',{'active':True,'evidence_artifact':'source-evidence.json','evidence_sha256':module.sha(root/'source-evidence.json')})
+            scopes={p['id']:{'admitted':True,'positive_sha256':digest(p)} for p in new}
+            with patch.object(module,'ROOT',root),patch.object(module,'BASE',base),patch.object(module,'audit_positive',return_value=[]),patch.object(module,'audit_negative',return_value=[]),patch.object(module,'check_final_review',return_value=([],ids)),patch.object(module,'check_required_semantic_artifact',return_value=([],ids)),patch('tools.data.coverage_atoms.audit_artifacts',return_value=[]),patch('tools.data.coverage_scope_review.verify_scope',return_value=([],scopes)),patch.object(module.Tokenizer,'from_file',return_value=object()),patch.object(module.campaign,'usage',return_value={}):
+                blocked=module.run()
+            self.assertEqual(blocked['gate'],'STOP_NOT_MET_SOURCE_INTEGRITY')
+            self.assertEqual(blocked['source_integrity_errors'],['active_source_integrity_hold_requires_new_edition'])
+            self.assertEqual(blocked['new_audit_accepted'],0)

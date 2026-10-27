@@ -1,0 +1,275 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-79-2024-BCA::dieu_25::khoan_3::0181",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về thẩm quyền và hình thức xử lý thu hồi đăng ký, biển số xe khi phát hiện cấp sai quy định, hồ sơ giả hoặc thay đổi trái phép số khung, số máy.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Cơ quan đăng ký xe ra Quyết định thu hồi chứng nhận đăng ký xe, biển số xe và thu lại chứng nhận đăng ký xe, biển số xe mà không phải có hồ sơ thu hồi trong trường hợp cấp sai quy định, hồ sơ xe bị làm giả hoặc có kết luận về việc thay đổi trái phép số khung, số máy.",
+            "quote": "Cơ quan đăng ký xe ra Quyết định thu hồi chứng nhận đăng ký xe, biển số xe của cơ quan đăng ký xe và thu lại chứng nhận đăng ký xe, biển số xe (không phải có hồ sơ thu hồi).",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0009",
+              "s500_0306"
+            ],
+            "topic": "registration",
+            "intent": "thu hồi chứng nhận đăng ký xe và biển số xe khi phát hiện vi phạm hồ sơ hoặc cấp sai",
+            "subject": "Cơ quan đăng ký xe",
+            "vehicle": "xe đã đăng ký hoặc được cấp chứng nhận đăng ký, biển số xe",
+            "conditions": "Trường hợp cấp chứng nhận đăng ký xe, cấp biển số xe không đúng quy định của pháp luật, xe đã đăng ký nhưng phát hiện hồ sơ xe bị làm giả hoặc có kết luận của cơ quan có thẩm quyền về việc thay đổi trái phép số khung, số máy theo quy định tại điểm c và điểm e khoản 6 Điều 39 Luật Trật tự, an toàn giao thông đường bộ",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi câu hỏi s500_0009 và s500_0306 về việc cơ quan đăng ký xe ra quyết định thu hồi không cần hồ sơ thu hồi."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_29::khoan_3::diem_b::0216",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định cụ thể yêu cầu chứng từ và quyền giữ biển số khi nhận chuyển quyền sở hữu xe kèm biển số trúng đấu giá.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Tổ chức, cá nhân nhận chuyển quyền sở hữu xe kèm theo biển số trúng đấu giá nộp hồ sơ, làm thủ tục đăng ký sang tên xe theo quy định, chứng từ chuyển quyền sở hữu phải thể hiện rõ nội dung chuyển quyền sở hữu xe kèm theo biển số trúng đấu giá và được đăng ký, giữ nguyên biển số xe trúng đấu giá.",
+            "quote": "Tổ chức, cá nhân nhận chuyển quyền sở hữu xe nộp hồ sơ, làm thủ tục đăng ký sang tên xe theo quy định tại khoản 2 Điều 16, khoản 2 Điều 17 Thông\ntư này (chứng từ chuyển quyền sở hữu phải thể hiện rõ nội dung chuyển quyền sở hữu xe kèm theo biển số trúng đấu giá) và được đăng ký, giữ nguyên biển số xe trúng đấu giá.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0143",
+              "s500_0226"
+            ],
+            "topic": "registration",
+            "intent": "quy định về thủ tục đăng ký sang tên và giữ nguyên biển số khi nhận chuyển nhượng xe kèm biển số trúng đấu giá",
+            "subject": "Tổ chức, cá nhân nhận chuyển quyền sở hữu xe",
+            "vehicle": "xe kèm theo biển số xe trúng đấu giá",
+            "conditions": "Chuyển quyền sở hữu xe kèm theo biển số xe trúng đấu giá",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm trong câu hỏi s500_0143 và s500_0226 về nội dung chứng từ và việc giữ nguyên biển số trúng đấu giá."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_32::khoan_3::diem_a::0233",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ về thời hạn lập biên bản xử phạt chủ xe, vai trò ký của người đang sử dụng xe và cấp chứng nhận thu hồi xe qua nhiều đời chủ có đủ chứng từ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Trong thời hạn 02 ngày làm việc kể từ ngày nhận đủ hồ sơ thu hồi xe có đủ chứng từ chuyển quyền sở hữu của chủ xe và người bán cuối cùng, người có thẩm quyền lập biên bản vi phạm hành chính đối với chủ xe và tiến hành xử phạt, sau đó giải quyết cấp chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe.",
+            "quote": "Trong thời hạn 02 ngày làm việc kể từ ngày cơ quan đăng ký xe làm thủ tục thu hồi nhận đủ hồ sơ thu hồi thì người có thẩm quyền lập biên bản vi phạm hành chính đối với chủ xe và tiến hành xử phạt theo quy định của pháp luật",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0122",
+              "s500_0281"
+            ],
+            "topic": "registration",
+            "intent": "thời hạn lập biên bản xử phạt chủ xe và giải quyết thủ tục thu hồi khi có đủ chứng từ mua bán",
+            "subject": "người có thẩm quyền lập biên bản vi phạm hành chính",
+            "vehicle": "xe đang sử dụng có chứng từ chuyển quyền sở hữu của chủ xe và người bán cuối cùng",
+            "conditions": "Trường hợp tổ chức, cá nhân đang sử dụng xe có chứng từ chuyển quyền sở hữu xe của chủ xe và chứng từ chuyển quyền sở hữu xe của người bán cuối cùng, sau khi cơ quan đăng ký xe nhận đủ hồ sơ thu hồi",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi câu hỏi s500_0122 và s500_0281."
+          },
+          {
+            "fact": "Khi làm thủ tục thu hồi xe qua nhiều đời chủ có chứng từ chuyển quyền sở hữu của chủ xe và người bán cuối cùng, tổ chức, cá nhân đang sử dụng xe ký vào biên bản vi phạm hành chính với tư cách là người chứng kiến và ký vào các giấy tờ có liên quan đến thủ tục thu hồi.",
+            "quote": "tổ chức, cá\nnhân đang sử dụng xe ký vào biên bản vi phạm hành chính với tư cách là người chứng kiến và ký vào các giấy tờ có liên quan đến thủ tục thu hồi",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0351"
+            ],
+            "topic": "registration",
+            "intent": "xác định tư cách ký biên bản và giấy tờ của người đang sử dụng xe khi thu hồi có đủ chứng từ",
+            "subject": "tổ chức, cá nhân đang sử dụng xe",
+            "vehicle": "xe đang sử dụng có chứng từ chuyển quyền sở hữu của chủ xe và người bán cuối cùng",
+            "conditions": "Trường hợp tổ chức, cá nhân đang sử dụng xe có chứng từ chuyển quyền sở hữu xe của chủ xe và chứng từ chuyển quyền sở hữu xe của người bán cuối cùng",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm đầy đủ bởi câu hỏi s500_0351."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_32::khoan_3::diem_b::0234",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định trình tự, thời hạn, trách nhiệm thông báo xác minh và xử lý cấp thu hồi đối với xe qua nhiều đời chủ không có chứng từ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Trường hợp tổ chức, cá nhân đang sử dụng xe không có chứng từ chuyển quyền sở hữu xe của chủ xe và người bán cuối cùng, cơ quan đăng ký xe cấp giấy hẹn có giá trị được sử dụng xe trong thời gian 30 ngày.",
+            "quote": "cơ quan đăng ký xe cấp giấy hẹn có giá trị được sử dụng xe trong thời gian 30 ngày.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0044",
+              "s500_0261"
+            ],
+            "topic": "registration",
+            "intent": "thời hạn có giá trị sử dụng xe của giấy hẹn khi làm thủ tục thu hồi xe không có chứng từ",
+            "subject": "cơ quan đăng ký xe",
+            "vehicle": "xe đang sử dụng không có chứng từ chuyển quyền sở hữu của chủ xe và người bán cuối cùng",
+            "conditions": "Trường hợp tổ chức, cá nhân đang sử dụng xe không có chứng từ chuyển quyền sở hữu xe của chủ xe và chứng từ chuyển quyền sở hữu xe của người bán cuối cùng sau khi nhận đủ hồ sơ thu hồi",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi câu hỏi s500_0044 và s500_0261."
+          },
+          {
+            "fact": "Trong thời hạn 02 ngày làm việc kể từ khi nhận đủ hồ sơ thu hồi xe không có chứng từ, cơ quan đăng ký xe phải gửi thông báo cho chủ xe, niêm yết công khai tại trụ sở cơ quan, tra cứu, xác minh tàng thư xe mất cắp và dữ liệu đăng ký xe.",
+            "quote": "Trong thời hạn 02 ngày làm việc, cơ quan đăng ký xe phải gửi thông báo cho chủ xe, niêm yết công khai tại trụ sở cơ quan, tra cứu, xác minh tàng thư xe mất cắp và dữ liệu đăng ký xe.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0044"
+            ],
+            "topic": "registration",
+            "intent": "thời hạn và trách nhiệm của cơ quan đăng ký xe trong việc thông báo, niêm yết và tra cứu xe không có chứng từ",
+            "subject": "cơ quan đăng ký xe",
+            "vehicle": "xe đang sử dụng không có chứng từ chuyển quyền sở hữu của chủ xe và người bán cuối cùng",
+            "conditions": "Sau khi nhận đủ hồ sơ thu hồi trong trường hợp không có chứng từ chuyển quyền sở hữu của chủ xe và người bán cuối cùng",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm trong câu hỏi s500_0044."
+          },
+          {
+            "fact": "Đối với trường hợp xe không có chứng từ chuyển quyền sở hữu của chủ xe và người bán cuối cùng, sau 30 ngày nếu không có tranh chấp, khiếu kiện thì người có thẩm quyền thực hiện thủ tục xử phạt vi phạm hành chính và sau đó giải quyết cấp chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe theo quy định.",
+            "quote": "Sau 30 ngày nếu không tranh chấp, khiếu kiện, người có thẩm quyền thực hiện thủ tục xử phạt vi phạm hành chính theo quy định;\nsau đó giải quyết cấp chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe theo quy định.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "điều kiện và thời điểm xử phạt, giải quyết cấp chứng nhận thu hồi đối với xe không có chứng từ sau 30 ngày",
+            "subject": "người có thẩm quyền",
+            "vehicle": "xe không có chứng từ chuyển quyền sở hữu của chủ xe và người bán cuối cùng",
+            "conditions": "Sau 30 ngày nếu không tranh chấp, khiếu kiện",
+            "exceptions": "có tranh chấp, khiếu kiện",
+            "risk": "normal",
+            "reason": "Quy định mới về điều kiện sau 30 ngày không tranh chấp khiếu kiện mới thực hiện xử phạt và cấp chứng nhận thu hồi, chưa có câu hỏi nào đề cập."
+          },
+          {
+            "fact": "Sau khi nhận đủ hồ sơ thu hồi xe không có chứng từ, người có thẩm quyền lập biên bản vi phạm hành chính đối với chủ xe và tiến hành xử phạt, người đang sử dụng xe ký vào biên bản vi phạm hành chính với tư cách người chứng kiến và ký giấy tờ liên quan.",
+            "quote": "Sau khi nhận đủ hồ sơ thu hồi thì người có thẩm quyền lập biên bản vi phạm hành chính đối với chủ xe và tiến hành xử phạt theo quy định của pháp luật, tổ chức, cá nhân đang sử dụng xe ký vào biên bản vi phạm hành chính với tư cách là người chứng kiến và ký vào các giấy tờ có liên quan đến thủ tục thu hồi",
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0351"
+            ],
+            "topic": "registration",
+            "intent": "lập biên bản vi phạm hành chính và tư cách người chứng kiến trong trường hợp thu hồi xe không có chứng từ",
+            "subject": "người có thẩm quyền, tổ chức hoặc cá nhân đang sử dụng xe",
+            "vehicle": "xe không có chứng từ chuyển quyền sở hữu của chủ xe và người bán cuối cùng",
+            "conditions": "Sau khi nhận đủ hồ sơ thu hồi trong trường hợp không có chứng từ chuyển quyền sở hữu của chủ xe và người bán cuối cùng",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Câu hỏi s500_0351 hỏi về tư cách người chứng kiến nhưng đặt trong bối cảnh xe có đủ chứng từ mua bán (điểm a), trong khi điểm b là trường hợp không có chứng từ."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_33::khoan_1::diem_b::0239",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng các loại hóa đơn chứng từ cụ thể đối với xe của doanh nghiệp, xe thanh lý, xe tịch thu và xe tổ chức tín dụng bán đấu giá.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Chứng từ đối với xe của doanh nghiệp, cơ sở kinh doanh là hóa đơn giá trị gia tăng hoặc hóa đơn bán hàng theo quy định của pháp luật.",
+            "quote": "Đối với xe của doanh nghiệp, cơ sở kinh doanh: Hoá đơn giá trị gia tăng, hoá đơn bán hàng theo quy định của pháp luật",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "xác định loại hóa đơn hợp lệ đối với xe của doanh nghiệp hoặc cơ sở kinh doanh",
+            "subject": "doanh nghiệp, cơ sở kinh doanh",
+            "vehicle": "xe của doanh nghiệp, cơ sở kinh doanh",
+            "conditions": "khi làm thủ tục đăng ký đối với xe của doanh nghiệp, cơ sở kinh doanh",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định mới về chứng từ hóa đơn cụ thể cho xe của doanh nghiệp, cơ sở kinh doanh."
+          },
+          {
+            "fact": "Chứng từ đối với trường hợp mua xe thanh lý của cơ quan Nhà nước là hóa đơn bán tài sản Nhà nước hoặc hóa đơn bán tài sản công.",
+            "quote": "trường hợp mua xe thanh lý của cơ quan Nhà nước: Hoá đơn bán tài sản Nhà nước hoặc hóa đơn bán tài sản công",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "xác định loại hóa đơn đối với xe mua thanh lý của cơ quan Nhà nước",
+            "subject": "người mua xe thanh lý của cơ quan Nhà nước",
+            "vehicle": "xe thanh lý của cơ quan Nhà nước",
+            "conditions": "trường hợp mua xe thanh lý của cơ quan Nhà nước",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định mới về loại hóa đơn tài sản nhà nước/tài sản công khi mua xe thanh lý từ cơ quan nhà nước."
+          },
+          {
+            "fact": "Trường hợp xe tịch thu theo quy định của pháp luật thì hóa đơn là hóa đơn bán tài sản tịch thu theo quy định của pháp luật hoặc hóa đơn bán tài sản nhà nước hoặc hóa đơn bán tài sản công (dưới dạng bản chính hoặc bản sao có công chứng, chứng thực hoặc xác nhận hợp lệ).",
+            "quote": "trường hợp xe tịch thu theo quy định của pháp luật: Hóa đơn bán tài sản tịch thu, theo quy định của pháp luật hoặc hoá đơn bán tài sản nhà nước hoặc hóa đơn bán tài sản công (bản chính hoặc bản sao có công chứng, chứng thực hoặc xác nhận hợp lệ)",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "xác định loại hóa đơn và quy cách bản sao hợp lệ đối với xe bị tịch thu",
+            "subject": "chủ sở hữu hoặc người đăng ký xe tịch thu",
+            "vehicle": "xe tịch thu theo quy định của pháp luật",
+            "conditions": "trường hợp xe tịch thu theo quy định của pháp luật",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định mới về hóa đơn đối với xe bị tịch thu và hình thức chấp nhận bản chính/bản sao."
+          },
+          {
+            "fact": "Đối với xe tổ chức tín dụng bán đấu giá thì chứng từ là hóa đơn theo quy định hoặc dữ liệu điện tử của các loại hóa đơn quy định.",
+            "quote": "xe tổ chức tín dụng bán đấu giá: Hóa đơn theo quy định hoặc dữ liệu điện tử của các loại hóa đơn trên",
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0164"
+            ],
+            "topic": "registration",
+            "intent": "quy định về chứng từ hóa đơn hoặc dữ liệu hóa đơn điện tử đối với xe do tổ chức tín dụng bán đấu giá",
+            "subject": "tổ chức tín dụng hoặc người mua xe bán đấu giá",
+            "vehicle": "xe do tổ chức tín dụng bán đấu giá",
+            "conditions": "xe tổ chức tín dụng bán đấu giá",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Câu hỏi s500_0164 chỉ liệt kê chung chung 'hóa đơn' trong thành phần hồ sơ mà chưa nêu quy định chấp nhận dữ liệu điện tử của các loại hóa đơn."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_33::khoan_2::diem_c::0243",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định điều cấm cụ thể về các loại xe không được lấy tổng thành máy để thay thế khi cải tạo xe.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Khi cải tạo xe, cấm sử dụng tổng thành máy của xe hết niên hạn sử dụng, xe thải bỏ, xe không được phép lưu hành theo quy định của pháp luật, xe miễn thuế, xe tạm nhập, tái xuất của cơ quan đại diện ngoại giao, cơ quan lãnh sự, cơ quan đại diện của tổ chức quốc tế được hưởng quyền ưu đãi miễn trừ hoặc miễn trừ lãnh sự để thay thế cho xe khác.",
+            "quote": "Không sử dụng tổng thành máy của xe hết niên hạn sử dụng, xe thải bỏ, xe không được phép lưu hành theo quy định của pháp luật, xe miễn thuế, xe tạm nhập, tái xuất của cơ quan đại diện ngoại giao, cơ quan lãnh sự, cơ quan đại diện của tổ chức quốc tế được hưởng quyền ưu đãi miễn trừ hoặc miễn trừ lãnh sự để thay thế cho xe khác",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0326"
+            ],
+            "topic": "registration",
+            "intent": "quy định cấm sử dụng tổng thành máy của các loại xe không đủ điều kiện khi cải tạo xe khác",
+            "subject": "chủ xe, cơ sở hoặc cá nhân thực hiện cải tạo xe",
+            "vehicle": "xe cải tạo",
+            "conditions": "Về xe cải tạo, khi thay thế tổng thành máy cho xe khác",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được phản ánh đầy đủ trong câu hỏi s500_0326 về danh mục xe bị cấm lấy tổng thành máy để cải tạo."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 17996,
+    "completion_tokens": 5033,
+    "total_tokens": 23029,
+    "completion_tokens_details": {
+      "reasoning_tokens": 9623
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 115.28
+}

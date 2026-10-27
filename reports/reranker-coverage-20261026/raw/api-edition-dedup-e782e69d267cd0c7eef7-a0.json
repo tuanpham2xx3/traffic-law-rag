@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_078ca459eb54d6a63259d633",
+        "relation": "distinct",
+        "reason": "The left query asks about the procedure a vehicle inspection station must follow when an inspection stamp or certificate is lost (under TT 47/2024/TT-BGTVT), whereas the right query asks about the basis for an inspection station to pay costs for printing and issuing blank certificates and stamps (under ND 166/2024/ND-CP)."
+      },
+      {
+        "id": "dedup_119edc0aeb8fcc37f3718ffe",
+        "relation": "distinct",
+        "reason": "The left query inquires about the dossier requirements for vehicle registration revocation under certain conditions pursuant to TT 79/2024/TT-BCA, while the right query inquires about which inspection documents are issued to certain imported or manufactured vehicles restricted from road traffic under TT 47/2024/TT-BGTVT."
+      },
+      {
+        "id": "dedup_1bf721c5df8f3b989197cf95",
+        "relation": "distinct",
+        "reason": "The left query asks what procedures/actions a vehicle owner must perform when applying to exchange a vehicle registration certificate and license plate, whereas the right query asks specifically whether the identification plate number is retained upon exchanging the registration certificate and plate."
+      },
+      {
+        "id": "dedup_1ca0df4c4167b78fff71c1d9",
+        "relation": "uncertain",
+        "reason": "The left gold query is generic ('Mức phạt là bao nhiêu?') with no context, subject, or facts provided, making it impossible to determine equivalence to the specific right query concerning penalties for using unauthorized control badges."
+      },
+      {
+        "id": "dedup_21f8d897499063ab017e1d49",
+        "relation": "distinct",
+        "reason": "The left query asks about the placement/position of the inspection stamp on the windshield, while the right query asks about the issuance rule for inspection documents (issuing only the certificate, not the stamp) for certain restricted/non-traffic vehicles."
+      },
+      {
+        "id": "dedup_26cf455046ff38cc51d46ba8",
+        "relation": "distinct",
+        "reason": "The left query asks for the fine for operating a vehicle with an axle load exceeding road capacity by over 50% without a permit (Clause 5, Article 34 of ND 168/2024/ND-CP), whereas the right query asks for the fine for failing to comply with provisions written in a circulation permit (Clause 1, Article 34 of ND 168/2024/ND-CP)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9349,
+    "completion_tokens": 707,
+    "total_tokens": 10056,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1964
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 24.39
+}

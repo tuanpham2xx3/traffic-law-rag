@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_2289eb6106698c7b",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_a1d6157ad028dd75"
+        ],
+        "reasons": [
+          "Nội dung câu hỏi được trả lời đầy đủ, chính xác dựa trên đoạn trích nguồn; trích dẫn hoàn toàn khớp với câu từ trong nguồn."
+        ]
+      },
+      {
+        "id": "coverage_c05366986f3b26a8",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_5cfba1c45b775439"
+        ],
+        "reasons": [
+          "Câu hỏi và câu trả lời hoàn toàn phù hợp với nội dung đoạn trích nguồn, trích dẫn chính xác nguyên văn và phân biệt rõ ràng với các câu hỏi lân cận."
+        ]
+      },
+      {
+        "id": "coverage_79fd41ef083731ed",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_ed19b655fbd324cd"
+        ],
+        "reasons": [
+          "Định nghĩa về tem kiểm định được trích dẫn chính xác từ văn bản nguồn, câu trả lời đầy đủ và đúng trọng tâm câu hỏi."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13822,
+    "completion_tokens": 556,
+    "total_tokens": 14378,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2052
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 21.22
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_3b51e2fd0c449f6de3289082",
+        "relation": "distinct",
+        "reason": "The left query asks about the validity period/expiry of special-use vehicle registration certificates issued before 01/01/2025, whereas the right query asks about what contents are confirmed by an inspection certificate for motor vehicles, specialized machines, and motorcycles under Decree 166/2024/NĐ-CP."
+      },
+      {
+        "id": "dedup_3cc79e88a596a5fd8f99819a",
+        "relation": "distinct",
+        "reason": "The left query asks about vehicle origin documentation and movement scenarios in temporary registration procedures under point a clause 3 Article 22 of Circular 79/2024/TT-BCA, while the right query asks about proof of origin for imported special-use vehicles lacking electronic customs data under clause 1 Article 11 of Circular 79/2024/TT-BCA."
+      },
+      {
+        "id": "dedup_3f932eb027fb7dd45aab5a67",
+        "relation": "distinct",
+        "reason": "The left query asks whether carried passengers and animal herders are considered road users, whereas the right query asks about the purpose and function of kilometer posts (cột Km) under Article 23 of the Road Law 2024."
+      },
+      {
+        "id": "dedup_3fb634ce9f7d7befbc97fbd7",
+        "relation": "distinct",
+        "reason": "The left query inquires about specific pricing percentages for inspecting lifting versus moving parts of lifting equipment, while the right query asks what must be done to get re-inspected when specialized machines/equipment fail technical safety and environmental protection inspection."
+      },
+      {
+        "id": "dedup_460b7d2f06c53b23c943024b",
+        "relation": "distinct",
+        "reason": "The left query asks about the conditions under which urgent repair or maintenance on operating roads is exempt from construction permits, whereas the right query asks which legal framework regulates permits for road construction/repairs at level crossings with railways under Article 33 of the Road Law 2024."
+      },
+      {
+        "id": "dedup_465851577b79ae922749373c",
+        "relation": "distinct",
+        "reason": "The left query asks which documents are collectively referred to as a confiscation decision for confiscated vehicles under clause 3 Article 11 of Circular 79/2024/TT-BCA, whereas the right query asks where the vehicle registration and management system receives electronic customs data for imported vehicles under clause 1 Article 11 of the same circular."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7172,
+    "completion_tokens": 709,
+    "total_tokens": 7881,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1023
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.76
+}

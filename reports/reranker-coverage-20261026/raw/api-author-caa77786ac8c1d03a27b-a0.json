@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_5bf3ebf277c48b86",
+        "query": "Chính sách phát triển kết cấu hạ tầng đường bộ ưu tiên loại kết cấu hạ tầng nào đối với các đối tượng dễ bị tổn thương, và việc ưu tiên hạ tầng đường bộ tại các đô thị nhằm mục đích gì?",
+        "answer": "Chính sách ưu tiên phát triển kết cấu hạ tầng đường bộ dễ tiếp cận và bảo đảm an toàn cho các đối tượng dễ bị tổn thương, đồng thời ưu tiên phát triển kết cấu hạ tầng đường bộ tại các đô thị để giảm ùn tắc giao thông.",
+        "required_facts": [
+          {
+            "fact": "Chính sách phát triển kết cấu hạ tầng đường bộ ưu tiên phát triển kết cấu hạ tầng đường bộ dễ tiếp cận và bảo đảm an toàn cho các đối tượng dễ bị tổn thương.",
+            "quote": "kết cấu hạ tầng đường bộ dễ tiếp cận và bảo đảm an toàn cho các đối tượng dễ bị tổn thương;"
+          },
+          {
+            "fact": "Chính sách phát triển kết cấu hạ tầng đường bộ ưu tiên phát triển kết cấu hạ tầng đường bộ tại các đô thị để giảm ùn tắc giao thông.",
+            "quote": "kết cấu hạ tầng đường bộ tại các đô thị để giảm ùn tắc giao thông;"
+          }
+        ]
+      },
+      {
+        "id": "coverage_165c8b1236bf8f8f",
+        "query": "Cho tôi hỏi, để ngăn chặn ngay hành vi vi phạm hành chính thì người có thẩm quyền được tạm giữ phương tiện trước khi ra quyết định xử phạt đối với những hành vi vi phạm nào tại Điều 6?",
+        "answer": "Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt đối với những hành vi vi phạm quy định tại điểm g khoản 5; điểm c khoản 6; điểm b khoản 7; điểm a khoản 9; điểm a, điểm b, điểm c, điểm d khoản 11; khoản 12; khoản 14 Điều 6.",
+        "required_facts": [
+          {
+            "fact": "Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt đối với những hành vi vi phạm quy định tại điểm g khoản 5; điểm c khoản 6; điểm b khoản 7; điểm a khoản 9; điểm a, điểm b, điểm c, điểm d khoản 11; khoản 12; khoản 14 Điều 6.",
+            "quote": "Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\na) Điểm g khoản 5; điểm c khoản 6; điểm b khoản 7; điểm a khoản 9; điểm a, điểm b, điểm c, điểm d khoản 11; khoản 12; khoản 14 Điều 6;"
+          }
+        ]
+      },
+      {
+        "id": "coverage_309dd7981b2d544d",
+        "query": "Ai có thẩm quyền quy định hình thức, nội dung, chương trình đào tạo lái xe, thời gian lái xe an toàn cho từng hạng giấy phép lái xe quy định tại khoản 4 Điều này?",
+        "answer": "Bộ trưởng Bộ Giao thông vận tải có thẩm quyền quy định hình thức, nội dung, chương trình đào tạo lái xe, thời gian lái xe an toàn cho từng hạng giấy phép lái xe quy định tại khoản 4 Điều này.",
+        "required_facts": [
+          {
+            "fact": "Bộ trưởng Bộ Giao thông vận tải quy định hình thức, nội dung, chương trình đào tạo lái xe, thời gian lái xe an toàn cho từng hạng giấy phép lái xe quy định tại khoản 4 Điều này.",
+            "quote": "Bộ trưởng Bộ Giao thông vận tải quy định hình thức, nội dung, chương trình đào tạo lái xe, thời gian lái xe an toàn cho từng hạng giấy phép lái xe quy định tại khoản 4 Điều này"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15084,
+    "completion_tokens": 1007,
+    "total_tokens": 16091,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4586
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 42.36
+}

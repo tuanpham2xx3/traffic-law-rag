@@ -4,6 +4,11 @@ from tools.data.coverage_review_html import render_review
 
 
 class CoverageReviewHtmlTests(unittest.TestCase):
+    def test_source_hold_never_shows_historical_queries_as_approved(self):
+        queries,atoms,inventory=self.fixture()
+        html=render_review({'dataset_admission':'BLOCKED_BY_SOURCE_INTEGRITY'},queries,atoms,inventory,{'q1'},{'a1'},[])
+        self.assertIn('ĐANG KHÓA DỮ LIỆU',html)
+        self.assertNotIn('data-status="accepted"',html)
     def fixture(self):
         source={'doc_id':'TT-47','pdf_url':'https://pdf.example/law.pdf#page=99','page_start':43,'canonical_pdf_id':'law.pdf'}
         queries=[{'id':'q1','query':'<script>alert(1)</script>','answer':'A & B','positive_chunk_id':'s',

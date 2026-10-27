@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_38::khoan_1::diem_b::0408",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ ràng tiêu chuẩn về trình độ chuyên môn và thời gian kinh nghiệm đối với giảng viên đào tạo thẩm tra viên an toàn giao thông đường bộ chuyên ngành giao thông đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0435"
+            ],
+            "reason": "Nội dung quy định về tiêu chuẩn trình độ đại học chuyên ngành giao thông đường bộ và 10 năm kinh nghiệm đã được bao quát hoàn toàn bởi câu hỏi s500_0435."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_38::khoan_2::diem_c::0411",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định đầy đủ hai nhánh điều kiện về trình độ chuyên môn và số năm kinh nghiệm đối với học viên tham gia đào tạo thẩm tra viên an toàn giao thông đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0062"
+            ],
+            "reason": "Điều kiện học viên có trình độ đại học chuyên ngành công trình đường bộ và kinh nghiệm thiết kế ít nhất 03 năm đã được hỏi tại s500_0062."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nhánh điều kiện có trình độ đại học trở lên và kinh nghiệm ít nhất 05 năm trong các lĩnh vực quản lý giao thông, vận tải, xây dựng, bảo trì đường bộ chưa xuất hiện trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_42::khoan_3::diem_a::0445",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định cụ thể việc ban hành, gửi và công khai quyết định thu hồi giấy chấp thuận cơ sở kinh doanh đào tạo thẩm tra viên an toàn giao thông đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0309"
+            ],
+            "reason": "Trách nhiệm gửi quyết định thu hồi cho các cơ quan liên quan và công khai trên Cổng thông tin điện tử đã được phản ánh đầy đủ trong câu hỏi s500_0309."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_43::khoan_1::diem_a::0448",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu chi tiết nội dung kiến thức pháp luật, quy chuẩn, kỹ năng cần bảo đảm trong chương trình và tài liệu giảng dạy đào tạo thẩm tra viên an toàn giao thông đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung yêu cầu hiểu rõ các văn bản quy phạm pháp luật (Luật Đường bộ, Luật TTATGTĐB, Nghị định số 165/2024/NĐ-CP...) và tiêu chuẩn, quy chuẩn kỹ thuật chưa được bao quát bởi câu hỏi nào trong danh sách."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0104",
+              "s500_0443"
+            ],
+            "reason": "Nội dung về trách nhiệm, nghĩa vụ, quyền hạn của thẩm tra viên, chủ nhiệm thẩm tra và các kỹ năng cần trang bị đã được hỏi đầy đủ ở s500_0104 và s500_0443."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_46::0487",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định nguyên tắc thỏa thuận giữa cơ quan ký kết hợp đồng và nhà đầu tư hiện hữu về mở rộng, nâng cấp đường cao tốc để đấu thầu lựa chọn nhà đầu tư PPP.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0354"
+            ],
+            "reason": "Quy định cơ quan ký kết hợp đồng thỏa thuận với nhà đầu tư hiện hữu về mở rộng, nâng cấp đường cao tốc để đấu thầu PPP đã được hỏi trực tiếp tại câu hỏi s500_0354."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12469,
+    "completion_tokens": 1319,
+    "total_tokens": 13788,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2806
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 29.75
+}

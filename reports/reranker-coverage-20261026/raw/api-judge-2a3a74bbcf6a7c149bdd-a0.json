@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_7775b4293ef99236",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_d7b5ae9d5d86f537"
+        ],
+        "reasons": [
+          "The query is directly answerable from the visible source text, the fact and quote are completely supported, and the item is distinct from neighbor queries."
+        ]
+      },
+      {
+        "id": "coverage_261d6b9cdff92f1f",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_e9968835d3725399"
+        ],
+        "reasons": [
+          "The question correctly asks about the service and the conditions/technical requirements of driving test centers; the answer and required fact are fully supported by an exact quote from the source text and distinct from existing neighbors."
+        ]
+      },
+      {
+        "id": "coverage_9e382e78488cb24d",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_2460a851dacc971b"
+        ],
+        "reasons": [
+          "The query correctly uses the noisy style (unaccented Vietnamese), is fully answerable from the visible source, the assigned fact matches verbatim, and it is distinct from neighbor items."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14228,
+    "completion_tokens": 565,
+    "total_tokens": 14793,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2470
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.56
+}

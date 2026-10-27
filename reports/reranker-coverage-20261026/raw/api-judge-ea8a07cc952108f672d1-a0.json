@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_7bf54ed5b3879ed2",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_b9749a7909a6dfeb"
+        ],
+        "reasons": [
+          "Nội dung câu hỏi, câu trả lời và dữ kiện được trích dẫn trực tiếp và đầy đủ từ nguồn cung cấp, văn phong tự nhiên phù hợp và không trùng lặp ý định với các câu hỏi lân cận."
+        ]
+      },
+      {
+        "id": "coverage_dad808d3b3a2329b",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_9af2eeac2ceb9863"
+        ],
+        "reasons": [
+          "Câu hỏi và câu trả lời hoàn toàn chính xác theo nguồn được cung cấp, văn phong trực tiếp rõ ràng, phân biệt rành mạch với câu s500_0442 về đối tượng và thẩm quyền ban hành quy định."
+        ]
+      },
+      {
+        "id": "coverage_b5ee6cfae733462f",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_d5b472f4624f48f8"
+        ],
+        "reasons": [
+          "Câu trả lời phản ánh đầy đủ các nghĩa vụ khi sử dụng tạm thời lòng đường, vỉa hè theo đúng đoạn trích dẫn, độc lập và khác biệt với các câu hỏi hiện có trong danh sách."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14047,
+    "completion_tokens": 595,
+    "total_tokens": 14642,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2385
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 22.62
+}

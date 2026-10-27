@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_2a6e2b2b9bbb1d82",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_e3d44a9db032b7ca"
+        ],
+        "reasons": [
+          "Câu hỏi được trả lời đầy đủ và chính xác dựa trên đoạn trích nguồn.",
+          "Trích dẫn và sự thật hoàn toàn trùng khớp với văn bản nguồn.",
+          "Nội dung câu hỏi phân biệt rõ với các câu hỏi lân cận về hệ thống giao thông thông minh."
+        ]
+      },
+      {
+        "id": "coverage_6847c98d45c75e9f",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_3eee459399e8b775"
+        ],
+        "reasons": [
+          "Câu hỏi trực tiếp, trả lời chính xác độ tuổi đủ 16 tuổi trở lên được điều khiển xe gắn máy theo nguồn.",
+          "Trích dẫn nguyên văn, chuẩn xác từ đoạn trích nguồn.",
+          "Ý định hỏi độc lập và khác biệt với các ví dụ lân cận."
+        ]
+      },
+      {
+        "id": "coverage_ac33062815e33899",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_7934ab75cfa73e64"
+        ],
+        "reasons": [
+          "Câu hỏi được trả lời đầy đủ về hình thức lưu trữ và yêu cầu lưu trữ hồ sơ của cơ sở đăng kiểm.",
+          "Trích dẫn nguyên văn chính xác từ nguồn hiển thị, sự thật được hỗ trợ đầy đủ.",
+          "Khác biệt với các câu hỏi lân cận về quy trình kiểm định và thành phần hồ sơ phương tiện."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13529,
+    "completion_tokens": 656,
+    "total_tokens": 14185,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2217
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.95
+}

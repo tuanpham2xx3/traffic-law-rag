@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_5::khoan_1::diem_a::0053",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Văn bản trích xuất trực tiếp quy định đầy đủ điểm a khoản 1 Điều 5 về việc phù hiệu cấp cho xe ô tô kinh doanh vận tải là loại giấy phép bị tước quyền sử dụng có thời hạn.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Xác minh chính xác: fact và quote phản ánh đúng điểm a khoản 1 Điều 5; chủ thể, điều kiện và không có ngoại lệ đều đúng với trích đoạn; nội dung chưa được đề cập trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-238-2026::dieu_10::khoan_2::0036",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích sửa đổi khoản 4 viện dẫn hành vi tại khoản 3 và khoản 3a Điều này nhưng không chứa nội dung cụ thể của các hành vi đó.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Xác minh chuẩn xác theo nguồn: fact và quote khớp hoàn toàn; chủ thể, điều kiện viện dẫn và hình thức trừ 02 điểm GPLX được giữ nguyên vẹn; nội dung mới chưa xuất hiện trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-241-2026::dieu_13::0117",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn văn bản chỉ là tiêu đề điều khoản sửa đổi, bổ sung Điều 27, không có nội dung quy phạm pháp luật cụ thể.",
+        "atoms": []
+      },
+      {
+        "id": "ND-241-2026::dieu_24::0175",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn văn bản chỉ là tiêu đề điều khoản sửa đổi, bổ sung Điều 64, không chứa quy tắc xử sự pháp lý cụ thể.",
+        "atoms": []
+      },
+      {
+        "id": "ND-241-2026::dieu_4::0043",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn văn bản chỉ là tiêu đề sửa đổi, bổ sung Điều 8, không chứa quy định pháp lý cụ thể.",
+        "atoms": []
+      },
+      {
+        "id": "TT-105-2026-BCA::dieu_1::0002",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích chỉ gồm tiêu đề sửa đổi Điều 6, chưa có nội dung quy phạm pháp luật cụ thể.",
+        "atoms": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 27766,
+    "completion_tokens": 819,
+    "total_tokens": 28585,
+    "completion_tokens_details": {
+      "reasoning_tokens": 20270
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 162.45
+}

@@ -1,0 +1,109 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-11-2024-BGTVT::dieu_3::0007",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ chứa tiêu đề và lời mở đầu của Điều 3 giải thích thuật ngữ, không chứa quy tắc pháp lý cụ thể.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "TT-11-2024-BGTVT::dieu_4::khoan_3::0014",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định nghĩa vụ niêm yết giá dịch vụ và thực hiện chính sách thuế của đơn vị đăng kiểm.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Đơn vị đăng kiểm có nghĩa vụ công khai thông tin và niêm yết giá dịch vụ theo quy định của pháp luật về giá.",
+            "quote": "Đơn vị đăng kiểm có nghĩa vụ công khai thông tin và niêm yết giá dịch vụ theo quy định pháp luật về giá",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "fees",
+            "intent": "nghĩa vụ công khai và niêm yết giá dịch vụ của đơn vị đăng kiểm",
+            "subject": "đơn vị đăng kiểm",
+            "vehicle": "unknown",
+            "conditions": "theo quy định pháp luật về giá",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định về nghĩa vụ công khai thông tin và niêm yết giá dịch vụ chưa được bao quát trong existing_questions."
+          },
+          {
+            "fact": "Đơn vị đăng kiểm có nghĩa vụ thực hiện chính sách thuế, nộp thuế theo quy định của pháp luật thuế và quản lý thuế hiện hành.",
+            "quote": "thực hiện chính sách thuế, nộp thuế theo quy định pháp luật thuế, quản lý thuế hiện hành.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "fees",
+            "intent": "nghĩa vụ thực hiện chính sách thuế và nộp thuế của đơn vị đăng kiểm",
+            "subject": "đơn vị đăng kiểm",
+            "vehicle": "unknown",
+            "conditions": "theo quy định pháp luật thuế, quản lý thuế hiện hành",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Nghĩa vụ thuế và quản lý thuế của đơn vị đăng kiểm chưa xuất hiện trong existing_questions."
+          }
+        ]
+      },
+      {
+        "id": "TT-13-2025-BCA-P1::dieu_10::0133",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ gồm tiêu đề Điều 10 về việc sửa đổi, bổ sung Thông tư số 72/2024/TT-BCA, không chứa quy phạm pháp luật cụ thể.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "TT-13-2025-BCA-P1::dieu_11::0145",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ gồm tiêu đề Điều 11 về việc sửa đổi, bổ sung Thông tư số 73/2024/TT-BCA, không chứa quy tắc pháp lý cụ thể.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "TT-13-2025-BCA-P1::dieu_7::0121",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ gồm tiêu đề Điều 7 về việc sửa đổi, bổ sung Thông tư số 66/2024/TT-BCA, không có nội dung quy phạm thực chất.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "TT-40-2025-BXD::dieu_3::khoan_1::0007",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định nguyên tắc định giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng do cơ sở đăng kiểm tự định giá nhưng không được cao hơn giá tối đa theo quyết định của Bộ trưởng Bộ Xây dựng.",
+            "quote": "Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe\n\nmáy chuyên dùng do cơ sở đăng kiểm tự định giá không cao hơn giá tối đa của giá dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng theo quyết định của Bộ trưởng Bộ Xây dựng.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "fees",
+            "intent": "nguyên tắc và thẩm quyền định giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "xe cơ giới, xe máy chuyên dùng",
+            "conditions": "không cao hơn giá tối đa theo quyết định của Bộ trưởng Bộ Xây dựng",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Thẩm quyền tự định giá cụ thể và trần giá tối đa theo quyết định của Bộ trưởng Bộ Xây dựng chưa được hỏi trong existing_questions."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13065,
+    "completion_tokens": 1436,
+    "total_tokens": 14501,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6794
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 57.44
+}

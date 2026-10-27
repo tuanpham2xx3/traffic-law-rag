@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_67c242075072fff8d28542e9",
+        "relation": "distinct",
+        "reason": "Left asks about conditions and exceptions for first-time inspection exemption for unused vehicles, while Right asks about the cost components included in the service fee for vehicle file creation and reprinting certificates/stamps for exempt vehicles."
+      },
+      {
+        "id": "dedup_6f12b7575cda3d056c47754c",
+        "relation": "distinct",
+        "reason": "Left asks how the inspection fee is calculated for tanks and CNG/LPG fuel containers with an inspection cycle of 1 year or more, while Right asks what a vehicle owner must do (maintenance/repair) when a vehicle fails technical safety inspection in order to be re-inspected."
+      },
+      {
+        "id": "dedup_7196917953679dd8e78a0048",
+        "relation": "distinct",
+        "reason": "Left asks about the timeline and submission channel for inspection facilities requesting inspection certificate and stamp blanks, while Right asks about the constituent parts of an inspection certificate for motor vehicles and special-use vehicles."
+      },
+      {
+        "id": "dedup_7682c81767786e9f7d4c0637",
+        "relation": "distinct",
+        "reason": "Left asks about the definition and role of a transport paper (giấy vận tải) in freight transport, whereas Right asks about the cargo hirer's obligations regarding packaging and handing over goods to the carrier."
+      },
+      {
+        "id": "dedup_7686b22b027937d306e43d1b",
+        "relation": "distinct",
+        "reason": "Left asks what lands constitute road land within land dedicated to road infrastructure, whereas Right asks about liability and compensation when road managers/users cause damage while constructing drainage systems through another's property."
+      },
+      {
+        "id": "dedup_7728399550c64cdc015167b9",
+        "relation": "distinct",
+        "reason": "Left is a general topic query regarding Decree 168 and vehicle registration, whereas Right asks specifically about the source from which the vehicle registration system receives electronic customs data for imported vehicles under Circular 79/2024/TT-BCA; merely sharing the general topic of vehicle registration is not duplicate."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13159,
+    "completion_tokens": 618,
+    "total_tokens": 13777,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7109
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 64.95
+}

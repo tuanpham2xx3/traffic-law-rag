@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_dee0358375be1b178e62d11d",
+        "relation": "distinct",
+        "reason": "Left asks which state-managed expressway types are subject to toll collection under public investment, while right asks where concession fees collected by concessionaires must be submitted."
+      },
+      {
+        "id": "dedup_dee56e330924fbc5b302e056",
+        "relation": "distinct",
+        "reason": "Left asks about the required vehicle details to be recorded in a confiscation decision for confiscated vehicles, while right asks where electronic customs data for imported vehicles is received from."
+      },
+      {
+        "id": "dedup_e40379e7f03a8d18e1d59ca4",
+        "relation": "distinct",
+        "reason": "Left asks for the definition of an inspection decal (tem kiểm định), whereas right asks what must be done with motor vehicles that fail inspection in order to be re-inspected."
+      },
+      {
+        "id": "dedup_e529fb0164ad2cd6bfa5994c",
+        "relation": "distinct",
+        "reason": "Left asks about the components that make up road infrastructure, while right asks about road use fees collected per vehicle for automobiles as a state budget revenue source."
+      },
+      {
+        "id": "dedup_e6585afb4efe2a7deb145f04",
+        "relation": "distinct",
+        "reason": "Left asks whether an adjacent property owner may obstruct natural water drainage from a road work, while right asks what constitutes the land of the road within land for road infrastructure."
+      },
+      {
+        "id": "dedup_e6643ccb942660efac4749dd",
+        "relation": "distinct",
+        "reason": "Left asks when transitional provisions take effect, while right asks what must be done for special-use machines/equipment failing technical inspection to be re-inspected."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6828,
+    "completion_tokens": 516,
+    "total_tokens": 7344,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1212
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 16.53
+}

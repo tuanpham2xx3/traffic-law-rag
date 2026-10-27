@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-79-2024-BCA::dieu_33::khoan_19::0278",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ, rõ ràng thủ tục và thời hạn ủy quyền kiểm tra thực tế xe của tổ chức cho thuê tài chính tại địa chỉ bên thuê.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trích dẫn chính xác nguyên văn, điều kiện và thời hạn đầy đủ, chưa xuất hiện trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_34::khoan_3::0300",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định cụ thể về thẩm quyền, địa điểm in bảo an, thủ tục đặt in và thanh quyết toán biểu mẫu đăng ký xe.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0241"
+            ],
+            "reason": "Thông tin về nơi in bảo an biểu mẫu đăng ký xe đã được bao hàm trong câu hỏi s500_0241."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trích dẫn chính xác quy định về trách nhiệm đặt in biểu mẫu của Cục Cảnh sát giao thông, chưa có trong danh sách câu hỏi."
+          },
+          {
+            "index": 2,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trích dẫn chính xác quy định về việc gửi văn bản đặt in và thanh quyết toán của Phòng CSGT, Công an cấp huyện, chưa có câu hỏi nào bao hàm."
+          },
+          {
+            "index": 3,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0073"
+            ],
+            "reason": "Thông tin về trách nhiệm đặt in biểu mẫu cho Công an cấp xã đã được hỏi trực tiếp tại câu hỏi s500_0073."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_35::khoan_2::0307",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định độc lập, đầy đủ về căn cứ xác định thời hạn ghi trên chứng nhận đăng ký xe của người nước ngoài.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định về thời hạn chứng nhận đăng ký xe của thành viên cơ quan đại diện ngoại giao, lãnh sự, tổ chức quốc tế trích dẫn chính xác và chưa có câu hỏi nào bao hàm."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0087"
+            ],
+            "reason": "Nội dung thời hạn đăng ký xe của người nước ngoài sinh sống và làm việc tại Việt Nam ghi theo thẻ thường trú, thẻ tạm trú đã được bao hàm trọn vẹn trong s500_0087."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9290,
+    "completion_tokens": 910,
+    "total_tokens": 10200,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2417
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 25.89
+}

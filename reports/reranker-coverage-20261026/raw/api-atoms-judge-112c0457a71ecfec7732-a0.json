@@ -1,0 +1,218 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_19::khoan_2::0466",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định rõ ràng mức xử phạt và các hành vi vi phạm độc lập của người điều khiển xe máy chuyên dùng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0072",
+              "s500_0214"
+            ],
+            "reason": "Nội dung xử phạt hành vi không có bằng hoặc chứng chỉ điều khiển xe máy chuyên dùng đã được hỏi đầy đủ trong s500_0072 và s500_0214."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0214"
+            ],
+            "reason": "Hành vi sử dụng giấy phép lái xe đã bị trừ hết điểm khi điều khiển xe máy chuyên dùng đã được hỏi trong s500_0214."
+          },
+          {
+            "index": 2,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Hành vi không có chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ chưa được bao phủ trong câu hỏi nào."
+          },
+          {
+            "index": 3,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Hành vi sử dụng giấy phép lái xe không do cơ quan thẩm quyền cấp, bị tẩy xóa hoặc không còn hiệu lực chưa có trong câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_34::khoan_3::diem_c::0759",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện đầy đủ chế tài và hành vi vi phạm kèm ngoại lệ có giấy phép lưu hành còn giá trị sử dụng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0225"
+            ],
+            "reason": "Hành vi chở hàng vượt quá kích thước giới hạn xếp hàng hóa của xe tham gia giao thông đã được bao phủ hoàn toàn trong s500_0225."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0365"
+            ],
+            "reason": "Hành vi chở hàng vượt khổ giới hạn của đường bộ đã được giải quyết cụ thể trong s500_0365."
+          },
+          {
+            "index": 2,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Hành vi điều khiển xe có kích thước bao ngoài vượt quá khổ giới hạn của đường bộ chưa được hỏi riêng biệt."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_34::khoan_4::diem_a::0761",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn quy định đầy đủ khung tiền phạt và các yếu tố cấu thành vi phạm vượt tải trọng từ trên 20% đến 50%.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0330",
+              "s500_0426"
+            ],
+            "reason": "Hành vi điều khiển xe có tổng trọng lượng vượt quá tải trọng đường bộ trên 20% đến 50% đã được bao phủ trong s500_0330 và s500_0426."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0170",
+              "s500_0426"
+            ],
+            "reason": "Hành vi điều khiển xe có tải trọng trục xe vượt quá tải trọng đường bộ trên 20% đến 50% đã được bao phủ trong s500_0170 và s500_0426."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_34::khoan_5::diem_a::0764",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích đầy đủ điều kiện, mức phạt và ngoại lệ đối với vi phạm vượt tải trọng trên 50%.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0008"
+            ],
+            "reason": "Hành vi điều khiển xe có tải trọng trục vượt tải trọng cho phép trên 50% đã được bao phủ trong s500_0008."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0402"
+            ],
+            "reason": "Hành vi điều khiển xe có tổng trọng lượng vượt tải trọng cho phép trên 50% đã được bao phủ trong s500_0402."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_38::khoan_1::diem_b::0798",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ chủ thể, đối tượng vi phạm và khung phạt tiền liên quan đến phù hiệu kiểm soát.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0149"
+            ],
+            "reason": "Hành vi điều khiển xe không có phù hiệu kiểm soát theo quy định đã được bao phủ trong s500_0149."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0177"
+            ],
+            "reason": "Hành vi có phù hiệu kiểm soát nhưng đã hết giá trị sử dụng đã được hỏi trong s500_0177."
+          },
+          {
+            "index": 2,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Hành vi sử dụng phù hiệu không do cơ quan có thẩm quyền cấp chưa xuất hiện trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_39::khoan_3::diem_b::0815",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ chủ thể là cơ sở đào tạo lái xe và các vi phạm cụ thể liên quan đến xe tập lái.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0036"
+            ],
+            "reason": "Hành vi sử dụng xe tập lái không có giấy phép xe tập lái đã được bao phủ trong s500_0036."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0380"
+            ],
+            "reason": "Hành vi sử dụng xe tập lái không gắn biển xe 'Tập lái' theo quy định đã được bao phủ trong s500_0380."
+          },
+          {
+            "index": 2,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Hành vi sử dụng xe tập lái có giấy phép nhưng hết hạn chưa được đề cập trong câu hỏi nào."
+          },
+          {
+            "index": 3,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Hành vi không ghi tên cơ sở đào tạo, số điện thoại ở mặt ngoài cánh cửa hoặc thành xe tập lái là nội dung mới."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 19129,
+    "completion_tokens": 2190,
+    "total_tokens": 21319,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3315
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 37.0
+}

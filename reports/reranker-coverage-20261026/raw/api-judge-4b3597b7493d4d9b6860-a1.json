@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_861ab60ed0e98620",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_3a2958a8bfaaf437"
+        ],
+        "reasons": [
+          "Câu hỏi được trả lời đầy đủ, chính xác kèm theo trường hợp ngoại lệ căn cứ theo đúng văn bản nguồn hiển thị.",
+          "Trích dẫn nguyên văn chuẩn xác từ nguồn.",
+          "Ý định hỏi khác biệt rõ ràng so với các câu hỏi lân cận (không trùng lặp với s500_0061 vốn hỏi về cách nối hai xe khi hệ thống hãm không còn hiệu lực)."
+        ]
+      },
+      {
+        "id": "coverage_b674a73dd75ac79c",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": false,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_883f3664569ec12a"
+        ],
+        "reasons": [
+          "Nội dung câu hỏi trùng lặp hoàn toàn về ý định và điều kiện với câu hỏi lân cận coverage_1f126dc6012109bc (cùng hỏi về cách tính giá kiểm định cho bình xi téc, bình nhiên liệu CNG, LPG có chu kỳ kiểm tra từ 01 năm trở lên).",
+          "Dù câu hỏi được hỗ trợ đầy đủ bởi nguồn và trích dẫn chính xác, việc trùng lặp ngữ nghĩa với mẫu có sẵn khiến câu hỏi không bảo đảm tính mới/độc lập."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12568,
+    "completion_tokens": 518,
+    "total_tokens": 13086,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3561
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 30.31
+}

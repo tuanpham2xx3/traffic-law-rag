@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_35afe46a001ac0e4",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_e2ecaaf7b6dd7ac6"
+        ],
+        "reasons": [
+          "Câu hỏi và câu trả lời hoàn toàn phù hợp với nội dung đoạn nguồn được cung cấp, câu trích dẫn hoàn toàn chính xác nguyên văn và phân biệt rõ ràng với các câu hỏi lân cận."
+        ]
+      },
+      {
+        "id": "coverage_16fe5047a20bdc0c",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_c67d655f083d82aa"
+        ],
+        "reasons": [
+          "Câu hỏi và câu trả lời được hỗ trợ đầy đủ bởi đoạn văn bản nguồn, trích dẫn chính xác nguyên văn, phong cách ngôn ngữ tự nhiên phù hợp, phân biệt rõ với neighbor s500_0010."
+        ]
+      },
+      {
+        "id": "coverage_03a185bfd2b35a96",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_d14a5dbf5e2c7bf9"
+        ],
+        "reasons": [
+          "Nội dung câu hỏi và câu trả lời khớp chính xác với điểm c khoản 1 của nguồn, trích dẫn chuẩn xác, phân biệt rõ với s500_0262 (hỏi về cầu cạn, cầu vượt trên cao) và s500_0182 (hỏi về nền đào)."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 16819,
+    "completion_tokens": 584,
+    "total_tokens": 17403,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3687
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 29.12
+}

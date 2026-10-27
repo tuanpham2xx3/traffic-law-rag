@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_f2513dc089faf9d4",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_2191d1edbddc0c35"
+        ],
+        "reasons": [
+          "Câu hỏi và câu trả lời hoàn toàn phù hợp và được trích xuất chính xác từ nguồn được cung cấp.",
+          "Nội dung phân biệt rõ ràng với các câu hỏi lân cận (hành vi sử dụng phù hiệu không do cơ quan có thẩm quyền cấp khác với hành vi không có phù hiệu hoặc phù hiệu hết hạn)."
+        ]
+      },
+      {
+        "id": "coverage_1e8412ebc8243c77",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_f71e0e63941c476e"
+        ],
+        "reasons": [
+          "Câu hỏi có thể trả lời trực tiếp từ trích đoạn.",
+          "Thông tin trong câu trả lời và dữ kiện hoàn toàn trùng khớp với nguồn, không cần ngữ cảnh bên ngoài."
+        ]
+      },
+      {
+        "id": "coverage_ef1d64f6dbc33daf",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_f163801d32e50bbc"
+        ],
+        "reasons": [
+          "Câu hỏi và câu trả lời bám sát nguồn, trích dẫn chính xác nguyên văn.",
+          "Khác biệt với câu hỏi s500_0074 vốn chỉ hỏi về trường hợp xe quá tải trọng, quá khổ và nội dung ghi chú."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14925,
+    "completion_tokens": 618,
+    "total_tokens": 15543,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2047
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 27.52
+}

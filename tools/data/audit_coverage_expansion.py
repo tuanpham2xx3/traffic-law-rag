@@ -105,6 +105,21 @@ def check_p0_gate(summary,integrity_errors):
     return errors
 
 
+def check_prior_manual_veto(manual,positives,prior_reviews):
+    """Appending a final review cannot silently erase a same-revision veto."""
+    current={p['id']:campaign.digest(p) for p in positives}
+    final={r['id']:r for r in (manual or {}).get('judgments',[]) if isinstance(r,dict) and r.get('id')}
+    errors=[]
+    for review in prior_reviews:
+        for row in (review or {}).get('decisions',[]):
+            qid=row.get('id')
+            if (qid in current and row.get('positive_sha256')==current[qid]
+                    and (row.get('positive_supported') is not True or row.get('verdict','PASS_SOURCE_RELATIVE')!='PASS_SOURCE_RELATIVE')
+                    and final.get(qid,{}).get('positive_supported') is True):
+                errors.append('prior_manual_veto_overridden:'+qid)
+    return errors
+
+
 def check_semantic_decisions(manual,rows,positives):
     """Manual approval cannot silently erase a rejected/disputed Silver verdict."""
     errors=[];allowed=set();byid={p['id']:p for p in positives}
@@ -287,6 +302,12 @@ def run():
         atomsummary=read(ROOT/'atom-summary.json',{})
         atom_errors=audit_artifacts(ROOT)
     p0_errors=check_p0_gate(atomsummary,atom_errors)
+    holdpath=ROOT/'source-integrity-hold.json';hold=read(holdpath,{})
+    source_errors=['active_source_integrity_hold_requires_new_edition'] if holdpath.exists() else []
+    if holdpath.exists():
+        evidence=ROOT/hold.get('evidence_artifact','missing-evidence.json')
+        if not evidence.resolve().is_relative_to(ROOT.resolve()) or not evidence.exists() or sha(evidence)!=hold.get('evidence_sha256'):
+            source_errors.append('source_integrity_evidence_missing_or_changed')
     scope={'baseline_sha256':sha(BASE/'frozen-draft.jsonl'),'baseline_negative_sha256':sha(BASE/'frozen-negatives.jsonl'),
            'positives_sha256':campaign.digest(positives),'negatives_sha256':campaign.digest(negatives),
            'atoms_sha256':campaign.digest(atoms),'slots_sha256':campaign.digest(list(slots.values()))}
@@ -294,6 +315,13 @@ def run():
             'required_review':'positive_supported, semantic_novelty vs378/new/Gold, concrete hard negative IDs or exemption perquery; true reviewer/provenance only.'}
     campaign.write(ROOT/'final-review-packet.json',packet)
     review=read(ROOT/'final-review.json');review_errors,reviewed=check_final_review(review,packet['scope_sha256'],positives,negatives)
+    prior_reviews=[]
+    for path in sorted(ROOT.glob('*-codex-review.json')):
+        name=path.name;prior=read(path)
+        if prior.get('reviewer_type')!='Codex_manual':review_errors.append('invalid_prior_manual_reviewer:'+name)
+        prior_reviews.append(prior)
+        if (review or {}).get('references',{}).get(name)!=sha(path):review_errors.append('missing_prior_manual_reference:'+name)
+    review_errors.extend(check_prior_manual_veto(review,positives,prior_reviews))
     semantic_errors,semantic_allowed=check_required_semantic_artifact(ROOT,review,positives,negatives)
     review_errors.extend(semantic_errors);reviewed.intersection_update(semantic_allowed)
     if review:
@@ -315,7 +343,7 @@ def run():
     atoms_byid={a['atom_id']:a for a in atoms}
     reviewed_rows={r['id']:r for r in (review or {}).get('judgments',[]) if isinstance(r,dict) and r.get('id')}
     for p in positives:
-        errors=list(baseline_errors)
+        errors=list(baseline_errors)+source_errors
         sd=scope_decisions.get(p['id'],{})
         if sd.get('positive_sha256')!=campaign.digest(p) or sd.get('admitted') is not True:
             errors.append('scope_review_not_admitted')
@@ -347,8 +375,8 @@ def run():
         else:good.append(p);goodneg.extend(ns)
     # Any global integrity/review error blocks a final freeze. Valid individual
     # subsets are diagnostic until the whole final-review scope has been resolved.
-    if review_errors or baseline_errors or p0_errors:
-        quarantine.extend({'id':p['id'],'kind':'positive','reasons':['global_audit_gate_blocked',*baseline_errors,*p0_errors,*review_errors]} for p in good)
+    if review_errors or baseline_errors or p0_errors or source_errors:
+        quarantine.extend({'id':p['id'],'kind':'positive','reasons':['global_audit_gate_blocked',*baseline_errors,*p0_errors,*source_errors,*review_errors]} for p in good)
         good=[];goodneg=[]
     # Preserve the first172 valid slots in their source-diverse planned order;
     # unused accepted candidates are explicitly held back instead of overshooting.
@@ -384,11 +412,15 @@ def run():
     usage=campaign.usage();campaign.write(ROOT/'usage.json',usage)
     broader=(atomsummary['broader_sources_not_reviewed'] if combined and not p0_errors
              else sum(s.get('status')=='structural_pending_semantic' and not s.get('legacy_structural_pool') for s in inventory.values()))
-    gate=('STOP_NOT_MET_BASELINE_INTEGRITY' if baseline_errors else 'STOP_NOT_MET_P0' if p0_errors else 'STOP_NOT_MET_FINAL_REVIEW' if review_errors
+    gate=('STOP_NOT_MET_SOURCE_INTEGRITY' if source_errors else 'STOP_NOT_MET_BASELINE_INTEGRITY' if baseline_errors else 'STOP_NOT_MET_P0' if p0_errors else 'STOP_NOT_MET_FINAL_REVIEW' if review_errors
           else 'PASS_TARGET550' if len(final)>=550 else 'STOP_NOT_MET_TARGET550')
     summary={'gate':gate,'baseline_retained':len(base),'new_candidates':len(positives),'new_audit_accepted':len(good),
              'final_draft':len(final),'verified_negatives':len(allneg),'quarantine_rows':len(quarantine),
              'baseline_errors':baseline_errors,'p0_errors':p0_errors,'final_review_errors':review_errors,'broader_sources_not_reviewed':broader,
+             'source_integrity_errors':source_errors,
+             'dataset_admission':'BLOCKED_BY_SOURCE_INTEGRITY' if source_errors else 'SOURCE_RELATIVE_DRAFT_ONLY',
+             'baseline_status':'RETAINED_IMMUTABLY_NOT_RECERTIFIED' if source_errors else 'FROZEN_PRIOR_PROTOCOL',
+             'source_integrity_hold_artifact':'source-integrity-hold.json' if source_errors else None,
              'more_atoms_possible_sources':atomsummary.get('more_atoms_possible_sources'),'atom_scope_gate':atomsummary.get('gate','NOT_RUN'),
              'new_topics':dict(Counter(p['topic'] for p in good)),
              'new_styles':dict(Counter(p['style'] for p in good)),
@@ -397,6 +429,10 @@ def run():
              'new_hard_exemptions':[{ 'id':p['id'],'reason':reviewed_rows[p['id']].get('hard_exemption_reason')} for p in good if not reviewed_rows[p['id']].get('hard_negative_ids')],
              'usage':usage,
              'train_ready':False,'train_admitted':0,'evaluation_ready':False,
+             'baseline_new_sibling_scope_reaudit':'NOT_RUN; frozen378 remains reviewed under the earlier protocol, not silently recertified by the new gate.',
+             'training_blockers':['Independent validation/test and same-protocol baseline remain required.',
+                                  'Capture deployed final reranker query/passage contract before training.',
+                                  'Reaudit frozen378 under the newly discovered scope/exception protocol before claiming all rows pass that protocol.'],
              'limitations':['Silver/source-relative only, not expert certification or present legal validity.',
                             'Candidate question counts and coverage are not Recall/MRR/nDCG measurements.',
                             'Broader pending sources and capped/truncated atom extraction prevent a whole-corpus coverage claim.',

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_27bdfb4e9dc859eab86e1ed7",
+        "relation": "distinct",
+        "reason": "The left query asks for the required distance between two consecutive milestone markers (cột Km), whereas the right query asks whether traffic signal lights are classified as road traffic signs/signals."
+      },
+      {
+        "id": "dedup_2b4cc58bccb066b8998aeff6",
+        "relation": "distinct",
+        "reason": "The left query concerns the origin document requirements for commercial imported vehicles without electronic customs data, whereas the right query concerns which documents constitute a confiscation decision for confiscated vehicles."
+      },
+      {
+        "id": "dedup_2e09a0b36d62ae6fe1fb23e2",
+        "relation": "distinct",
+        "reason": "The left query asks about the minimum starting price for auctioning an automobile license plate, whereas the right query asks about the rule for determining the winning bidder when multiple people register but only one person participates in the auction."
+      },
+      {
+        "id": "dedup_316b4aa9182c15a936ec9f07",
+        "relation": "distinct",
+        "reason": "The left query inquires about the responsibilities of road managers/users in protecting road infrastructure and handling violations under Decree 165/2024/NĐ-CP, whereas the right query specifically asks about compensation responsibilities when building drainage systems across another person's property under the 2024 Road Law."
+      },
+      {
+        "id": "dedup_38a7feb8cb8da69c028c0ab8",
+        "relation": "distinct",
+        "reason": "The left query is a keyword search concerning vehicle and license plate registration procedures, whereas the right query asks specifically about the minimum starting price for auctioning an automobile license plate."
+      },
+      {
+        "id": "dedup_392bd7d4f6abbbc9a0446102",
+        "relation": "distinct",
+        "reason": "The left query asks which vehicles qualify as priority vehicles, whereas the right query asks which documents qualify as a confiscation decision for confiscated vehicles."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6779,
+    "completion_tokens": 560,
+    "total_tokens": 7339,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1160
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 16.7
+}

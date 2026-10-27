@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_c05366986f3b26a8",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung câu trả lời được hỗ trợ trực tiếp và đầy đủ bởi source_visible (khoản 3 Điều 4 Thông tư 11/2024/BGTVT quy định nghĩa vụ theo pháp luật về giá).",
+        "defect": "none"
+      },
+      {
+        "id": "coverage_c42fb23f0b669b82",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Source_visible trực tiếp nêu trường hợp có nhiều người đăng ký tham gia đấu giá nhưng chỉ có một người tham gia đấu giá thì người đó được xác định là người trúng đấu giá biển số xe, hoàn toàn khớp với câu hỏi và câu trả lời.",
+        "defect": "none"
+      },
+      {
+        "id": "coverage_c9442ce6a235bad3",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Source_visible quy định rõ giá dịch vụ đã bao gồm chi phí tổ chức thu Lệ phí cấp giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe cơ giới nhưng chưa bao gồm thuế giá trị gia tăng.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7635,
+    "completion_tokens": 350,
+    "total_tokens": 7985,
+    "completion_tokens_details": {
+      "reasoning_tokens": 853
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 11.45
+}

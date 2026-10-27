@@ -1,0 +1,283 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_a::0016",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ mức giá kiểm định lại đối với xe cơ giới trong cùng ngày kiểm định đầu tiên.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Nếu việc kiểm định lại xe cơ giới được tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên thì miễn thu đối với lần 1 và 2; kiểm định lại từ lần thứ 3 trở đi mỗi lần thu bằng 50% mức giá quy định tại Biểu 1.",
+            "quote": "Nếu việc kiểm định lại được tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên thì: miễn thu đối với kiểm định lại lần 1 và 2; kiểm định lại từ lần thứ 3 trở đi mỗi lần kiểm định lại thu bằng 50% mức giá quy định tại Biểu 1.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0126"
+            ],
+            "topic": "fees",
+            "intent": "xác định mức giá kiểm định lại xe cơ giới cùng ngày với lần đầu",
+            "subject": "unknown",
+            "vehicle": "xe cơ giới",
+            "conditions": "kiểm định lại cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "covered by s500_0126"
+          },
+          {
+            "fact": "Những xe cơ giới kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại.",
+            "quote": "Những xe cơ giới kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "inspection",
+            "intent": "xác định yêu cầu bảo dưỡng sửa chữa đối với xe cơ giới kiểm định không đạt tiêu chuẩn",
+            "subject": "unknown",
+            "vehicle": "xe cơ giới",
+            "conditions": "kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "novel procedural rule on vehicle inspection failure"
+          }
+        ]
+      },
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_b::0017",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ về mức giá kiểm định lại xe cơ giới sau 01 ngày và trong 07 ngày kể từ lần đầu.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Nếu việc kiểm định lại xe cơ giới được tiến hành sau 01 ngày và trong thời hạn 07 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu, mỗi lần kiểm định lại thu bằng 50% giá quy định tại Biểu 1.",
+            "quote": "Nếu việc kiểm định lại được tiến hành sau 01 ngày và trong thời hạn 07 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu, mỗi lần kiểm định lại thu bằng 50% giá quy định tại Biểu 1.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0006"
+            ],
+            "topic": "fees",
+            "intent": "xác định mức giá kiểm định lại xe cơ giới từ sau 01 ngày đến 07 ngày",
+            "subject": "unknown",
+            "vehicle": "xe cơ giới",
+            "conditions": "kiểm định lại sau 01 ngày và trong thời hạn 07 ngày tính từ ngày kiểm định lần đầu",
+            "exceptions": "không kể ngày nghỉ theo chế độ",
+            "risk": "normal",
+            "reason": "covered by s500_0006"
+          }
+        ]
+      },
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_1::0021",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Ghi chú và các quy tắc phụ đính kèm Biểu 2 đầy đủ và độc lập về nguyên tắc tính giá.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Đối với các loại bình xi téc, bình nhiên liệu CNG, LPG có chu kỳ kiểm tra từ 1 năm trở lên, giá kiểm định được tính là mức giá định kỳ hàng năm nhân với số năm trong chu kỳ kiểm tra.",
+            "quote": "Đối với các loại bình xi téc, bình nhiên liệu CNG, LPG có chu kỳ kiểm tra từ 1 năm trở lên, giá được tính là mức giá định kỳ hàng năm nhân với số năm trong chu kỳ kiểm tra.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "fees",
+            "intent": "xác định cách tính giá kiểm định đối với bình xi téc, bình nhiên liệu CNG, LPG có chu kỳ kiểm tra từ 1 năm trở lên",
+            "subject": "unknown",
+            "vehicle": "bình xi téc, bình nhiên liệu CNG, LPG",
+            "conditions": "chu kỳ kiểm tra từ 1 năm trở lên",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "novel formula for multi-year inspection cycle fuel tanks"
+          },
+          {
+            "fact": "Thể tích gầu được tính là thể tích của gầu lớn nhất.",
+            "quote": "Thể tích gầu được tính là thể tích của gầu lớn nhất;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "fees",
+            "intent": "xác định căn cứ tính thể tích gầu để áp dụng giá kiểm định",
+            "subject": "unknown",
+            "vehicle": "unknown",
+            "conditions": "none",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "novel rule defining bucket volume calculation"
+          },
+          {
+            "fact": "Đối với các loại thiết bị nâng, nếu chỉ kiểm định phần di chuyển thì giá thu bằng 40% mức giá quy định tại Biểu 2; nếu chỉ kiểm định phần nâng thì giá thu bằng 60% mức giá quy định tại Biểu 2.",
+            "quote": "Đối với các loại thiết bị nâng, nếu chỉ kiểm định phần di chuyển thì giá thu bằng 40% mức giá quy định tại Biểu 2; nếu chỉ kiểm định phần nâng thì giá thu bằng 60% mức giá quy định tại Biểu 2;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0084",
+              "s500_0154"
+            ],
+            "topic": "fees",
+            "intent": "xác định giá kiểm định từng phần đối với thiết bị nâng",
+            "subject": "unknown",
+            "vehicle": "thiết bị nâng",
+            "conditions": "chỉ kiểm định phần di chuyển hoặc chỉ kiểm định phần nâng",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "covered by s500_0084 and s500_0154"
+          },
+          {
+            "fact": "Đối với loại thiết bị, xe máy chuyên dùng có nhiều tính năng thì giá chỉ tính đối với tính năng có mức giá cao nhất.",
+            "quote": "Đối với loại thiết bị, xe máy chuyên dùng có nhiều tính năng thì giá chỉ tính đối với tính năng có mức giá cao nhất.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0084"
+            ],
+            "topic": "fees",
+            "intent": "xác định giá kiểm định đối với thiết bị, xe máy chuyên dùng có nhiều tính năng",
+            "subject": "unknown",
+            "vehicle": "thiết bị, xe máy chuyên dùng",
+            "conditions": "có nhiều tính năng",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "covered by s500_0084"
+          }
+        ]
+      },
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_a::0022",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ về mức giá kiểm định lại cùng ngày đối với thiết bị, xe máy chuyên dùng.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Nếu việc kiểm định lại thiết bị, xe máy chuyên dùng được tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên thì miễn thu đối với kiểm định lại lần 1 và 2; kiểm định lại từ lần thứ 3 trở đi mỗi lần kiểm định lại thu bằng 50% mức giá quy định tại Biểu 2.",
+            "quote": "Nếu việc kiểm định lại được tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên thì: miễn thu đối với kiểm định lại lần 1 và 2; kiểm định lại từ lần thứ 3 trở đi mỗi lần kiểm định lại thu bằng 50% mức giá quy định tại Biểu 2.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0041",
+              "s500_0112"
+            ],
+            "topic": "fees",
+            "intent": "xác định giá kiểm định lại thiết bị, xe máy chuyên dùng trong cùng ngày",
+            "subject": "unknown",
+            "vehicle": "thiết bị, xe máy chuyên dùng",
+            "conditions": "tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "covered by s500_0041 and s500_0112"
+          },
+          {
+            "fact": "Những thiết bị, xe máy chuyên dùng kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại những hạng mục không đạt tiêu chuẩn.",
+            "quote": "Những thiết bị, xe máy chuyên dùng kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại những hạng mục không đạt tiêu chuẩn.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "inspection",
+            "intent": "xác định yêu cầu bảo dưỡng sửa chữa đối với thiết bị, xe máy chuyên dùng không đạt tiêu chuẩn kiểm định",
+            "subject": "unknown",
+            "vehicle": "thiết bị, xe máy chuyên dùng",
+            "conditions": "kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "novel requirement to repair specific failed items before reinspection"
+          }
+        ]
+      },
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_b::0023",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ về mức giá kiểm định lại thiết bị, xe máy chuyên dùng từ sau 01 ngày đến 07 ngày.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Nếu việc kiểm định lại thiết bị, xe máy chuyên dùng được tiến hành sau 01 ngày và trong thời hạn 07 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu thì mỗi lần kiểm định lại thu bằng 50% mức giá quy định tại Biểu 2.",
+            "quote": "Nếu việc kiểm định lại được tiến hành sau 01 ngày và trong thời hạn 07 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu thì mỗi lần kiểm định lại thu bằng 50% mức giá quy định tại Biểu 2.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0175"
+            ],
+            "topic": "fees",
+            "intent": "xác định mức giá kiểm định lại thiết bị, xe máy chuyên dùng sau 01 ngày và trong hạn 07 ngày",
+            "subject": "unknown",
+            "vehicle": "thiết bị, xe máy chuyên dùng",
+            "conditions": "kiểm định lại sau 01 ngày và trong thời hạn 07 ngày tính từ ngày kiểm định lần đầu",
+            "exceptions": "không kể ngày nghỉ theo chế độ",
+            "risk": "normal",
+            "reason": "covered by s500_0175"
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_4::khoan_1::diem_c::0019",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản quy định chi tiết các ưu tiên trong chính sách phát triển kết cấu hạ tầng đường bộ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Chính sách phát triển kết cấu hạ tầng đường bộ ưu tiên phát triển các tuyến đường tuần tra biên giới, đường ven biển để phục vụ mục tiêu kết hợp phát triển kinh tế - xã hội với bảo đảm quốc phòng, an ninh.",
+            "quote": "các tuyến đường tuần tra biên giới, đường ven biển để phục vụ mục tiêu kết hợp phát triển kinh tế - xã hội với bảo đảm quốc phòng, an ninh.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0239"
+            ],
+            "topic": "road_infrastructure",
+            "intent": "xác định mục tiêu ưu tiên phát triển tuyến đường tuần tra biên giới và đường ven biển",
+            "subject": "unknown",
+            "vehicle": "unknown",
+            "conditions": "none",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "covered by s500_0239"
+          },
+          {
+            "fact": "Chính sách phát triển kết cấu hạ tầng đường bộ ưu tiên phát triển các tuyến đường cao tốc, các công trình, dự án đường bộ trọng điểm kết nối vùng, khu vực, đô thị lớn, trung tâm trong nước và quốc tế; kết cấu hạ tầng đường bộ vùng đồng bào dân tộc thiểu số, miền núi, hải đảo, biên giới.",
+            "quote": "Ưu tiên phát triển các tuyến đường cao tốc, các công trình, dự án đường bộ trọng điểm kết nối vùng, khu vực, đô thị lớn, trung tâm trong nước và quốc tế; kết cấu hạ tầng đường bộ vùng đồng bào dân tộc thiểu số, miền núi, hải đảo, biên giới;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "xác định ưu tiên phát triển đường cao tốc, dự án trọng điểm và hạ tầng vùng đồng bào dân tộc thiểu số, miền núi, hải đảo, biên giới",
+            "subject": "unknown",
+            "vehicle": "unknown",
+            "conditions": "none",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "novel policy priority fact regarding expressways and key connectivity infrastructure"
+          },
+          {
+            "fact": "Chính sách phát triển kết cấu hạ tầng đường bộ ưu tiên phát triển kết cấu hạ tầng đường bộ tại các đô thị để giảm ùn tắc giao thông.",
+            "quote": "kết cấu hạ tầng đường bộ tại các đô thị để giảm ùn tắc giao thông;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "xác định mục tiêu ưu tiên phát triển hạ tầng đường bộ tại các đô thị",
+            "subject": "unknown",
+            "vehicle": "unknown",
+            "conditions": "none",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "novel policy priority fact regarding urban road infrastructure to reduce traffic congestion"
+          },
+          {
+            "fact": "Chính sách phát triển kết cấu hạ tầng đường bộ ưu tiên phát triển kết cấu hạ tầng đường bộ dễ tiếp cận và bảo đảm an toàn cho các đối tượng dễ bị tổn thương.",
+            "quote": "kết cấu hạ tầng đường bộ dễ tiếp cận và bảo đảm an toàn cho các đối tượng dễ bị tổn thương;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "xác định ưu tiên phát triển kết cấu hạ tầng đường bộ bảo đảm an toàn cho đối tượng dễ bị tổn thương",
+            "subject": "unknown",
+            "vehicle": "unknown",
+            "conditions": "none",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "novel policy priority fact regarding accessible and safe infrastructure for vulnerable groups"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 17466,
+    "completion_tokens": 4107,
+    "total_tokens": 21573,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7338
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 75.64
+}

@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_34a47c9a9585cba7",
+        "query": "e mang ho so truc tiep den kiem dinh tai co so dang kiem nhung nop thieu giay to thi ben dang kiem giai quyet the nao a",
+        "answer": "Khi kiểm định tại cơ sở đăng kiểm mà hồ sơ nhận trực tiếp không đầy đủ, cơ sở đăng kiểm sẽ hướng dẫn chủ xe hoàn thiện hồ sơ.",
+        "required_facts": [
+          {
+            "fact": "Khi nhận hồ sơ trực tiếp kiểm định tại cơ sở đăng kiểm, trường hợp hồ sơ không đầy đủ thì cơ sở đăng kiểm hướng dẫn chủ xe hoàn thiện hồ sơ.",
+            "quote": "Kiểm định tại cơ sở đăng kiểm: trường hợp không đầy đủ thì hướng dẫn chủ xe hoàn thiện hồ sơ;"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6861,
+    "completion_tokens": 216,
+    "total_tokens": 7077,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1943
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.33
+}

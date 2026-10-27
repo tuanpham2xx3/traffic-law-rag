@@ -1,8 +1,25 @@
 # Sinh bổ sung theo khoảng trống tri thức — kế hoạch thực thi và nghiệm thu
 
+## Trạng thái chốt 2026-10-27: STOP_NOT_MET_SOURCE_INTEGRITY
+
+Trạng thái IN_PROGRESS phía dưới là lịch sử. Campaign này dừng đúng gate toàn vẹn nguồn: đoạn Điều45 NĐ168 bị gán Điều42, làm sai canonical family/split; đã xác minh trên Markdown nguồn và tái hiện regex hiện tại. Không sửa corpus/split đã khóa tại chỗ. Bằng chứng: `../reranker-coverage-20261026/source-integrity-hold.json`, `source-integrity-source-verification.json`, `parser-source-integrity-repro.json`, `audit-summary.json` và `REPORT.md` cùng thư mục. Không tuyên bố OCR sai nội dung hoặc đã có heldout leakage khi chưa đủ bằng chứng.
+
+Kết quả:89 lượt sinh,87 positive sơ bộ; checkpoint lịch sử429 không còn được chứng nhận để train. Root audit giữ378 cũ bất biến, khóa87 mới, train_admitted=0. 145 test phần mềm PASS; không phải độ chính xác mô hình. 326 request/4.758.809 reported tokens, chưa hết budget nhưng không được tiêu thêm trên nguồn sai. Mục tiêu550 CHƯA ĐẠT.
+
+### Nhánh sửa nguồn kế tiếp — điều kiện mở lại generation
+
+1. Tạo edition nguồn/split mới với manifest riêng, không ghi đè baseline/corpus/split cũ. Ghi chính xác nguồn Markdown/PDF, hashes và code version; kiểm trực quan vị trí Điều45 liên quan trên PDF.
+2. Sửa recognizer trên nhánh mới: dòng dẫn chiếu “Điều42, Điều43…” không thành heading; heading Điều hợp lệ vẫn nhận. Regression phải gồm dòng dẫn chiếu, page break, heading OCR, dấu chấm/phẩy và các văn bản sửa đổi. Nếu fixture vẫn sai thì sửa tiếp, chưa rebuild dữ liệu train.
+3. Rebuild corpus mới; lập mapping ID/hash/article cũ→mới và rà toàn corpus các heading nghi ngờ. PASS khi không còn lỗi đã biết, không mất nội dung và citation/page/source được đối chiếu; ghi rõ phần chưa kiểm.
+4. Dựng lại source-group/split theo điều thực sự và quan hệ nguồn. Đối chiếu đầy đủ Gold/heldout registry, không tự chuyển nguồn sang train. Nếu đụng Gold/heldout thì loại khỏi train và ghi tác động; nếu chưa rõ thì quarantine.
+5. Rejudge dữ liệu ảnh hưởng và rà378 baseline theo scope/exception/token contract mới. Không tái sử dụng verdict chỉ vì fact text giống; kiểm query/passage384 thực tế. Wave002 chưa xong phải hoàn tất negative/semantic review từ raw hợp lệ sau khi mapping đạt.
+6. Chỉ mở campaign bổ sung mới khi nguồn/split/labels PASS, manifest mới khóa, budget mới nêu rõ và có bộ validation/test độc lập. Sau đó mới xét550 và learning curve; chưa tự train/deploy.
+
+Mỗi bước ghi command/artifact/hash/metric/gate vào ledger hiện có và tự chuyển bước khi PASS. FAIL thông thường thì sửa và chạy lại; STOP khi thiếu nguồn xác minh, mâu thuẫn split không giải được hoặc budget hết. Hold cũ chỉ được thay thế bằng quyết định có hash trỏ tới edition mới đã đạt, không được xóa để bỏ qua gate.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans hoặc superpowers:subagent-driven-development. Đọc AGENTS.md và file này trước khi làm; đánh dấu checkpoint, ghi bằng chứng rồi đi tiếp, không hỏi lại lựa chọn đã khóa.
 
-**Ngày:** 2026-10-26. **Trạng thái:** IN_PROGRESS — người dùng đã duyệt triển khai.
+**Ngày:** 2026-10-26. **Trạng thái:** IN_PROGRESS — cập nhật2026-10-27: P0/P1 đã khóa A328+B100; repairedpilot38/40 PASS, toàn49attemptgiữ38. Pilotfullaudit416câu/1213negative,0integrityerrors. ĐangP4wave00120câu trongbudget400request/6Mreportedtokens; chưatrain/chưađạt550. Ledger: `../reranker-coverage-20261026/progress.md`.
 
 **Chốt nối tiếp:** mốc train đầu tiên550 câu (378 cũ +tối đa172 câu mới đạt), nếu inventory đủ nghiệp vụ;800 chỉ xem xét sau evaluation/learning curve, không tự mở trong campaign này. Thực thi P0→pilot40→wave50→audit/freeze liên tục đến PASS/STOP. Giữ trần200 câu mới/budget như cơ chế an toàn; không dùng paraphrase để lấp550.
 
@@ -160,4 +177,4 @@ Chỉ khi train edition khóa + evaluation độc lập đủ + runtime query co
 - Đã đọc artifact audit và dùng graphify query định vị công cụ; chưa gọi author/Gemini, chưa train/deploy.
 - Preflight read-only baseline xác nhận334 nguồn cấu trúc,54 chưa dùng,127 families; các số khác với số family trong bộ498 được tách mẫu số rõ ràng.
 - Review độc lập chỉ ra metadata appendix/table rỗng, placeholder bảng không phải dữ kiện giá và quota source-count không đo novelty; đã đưa thành gate P0/P1. Chọn coverage-driven thay vì đếm đủ500 hoặc cân đều PDF.
-- Trạng thái cập nhật 2026-10-26: IN_PROGRESS tại P0. Structural inventory đã tạo, atom extraction/judge đang chạy; chưa mở P1 hoặc sinh câu mới. Chi tiết lệnh, metric và kiểm thử ở `../reranker-coverage-20261026/progress.md`; không chạy lại generator500 cũ.
+- Checkpoint2026-10-26P0 đã được thay thế bởi trạng thái2026-10-27 ở đầu file và ledger: P4wave001đangchạy; không chạy lại generator500 cũ. Mọi nguồn703chưarà và8more-atoms vẫn báo pending, không gọi phủ toàncorpus.

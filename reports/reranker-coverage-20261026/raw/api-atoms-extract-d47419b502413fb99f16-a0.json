@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_5::khoan_1::diem_a::0053",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và trực tiếp xác định phù hiệu cấp cho xe ô tô kinh doanh vận tải thuộc diện giấy phép, chứng chỉ hành nghề bị tước quyền sử dụng có thời hạn.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Phù hiệu cấp cho xe ô tô tham gia kinh doanh vận tải là một trong các giấy phép, chứng chỉ hành nghề bị tước quyền sử dụng có thời hạn trong Nghị định này.",
+            "quote": "Giấy phép, chứng chỉ hành nghề bị tước quyền sử dụng có thời hạn trong\nNghị định này gồm:\n\na) Phù hiệu cấp cho xe ô tô tham gia kinh doanh vận tải;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "sanctions",
+            "intent": "Xác định phù hiệu cấp cho xe ô tô tham gia kinh doanh vận tải có thuộc diện giấy phép bị tước quyền sử dụng có thời hạn không",
+            "subject": "phù hiệu cấp cho xe ô tô tham gia kinh doanh vận tải",
+            "vehicle": "xe ô tô tham gia kinh doanh vận tải",
+            "conditions": "trong Nghị định này",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định rõ loại giấy phép bị tước quyền sử dụng có thời hạn, chưa được đề cập trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-238-2026::dieu_10::khoan_2::0036",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Quy định viện dẫn hành vi tại khoản 3, khoản 3a Điều này nhưng không nêu rõ nội dung hành vi cụ thể trong đoạn trích.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Ngoài việc bị áp dụng hình thức xử phạt, người điều khiển phương tiện thực hiện hành vi quy định tại khoản 3, khoản 3a Điều này bị trừ 02 điểm giấy phép lái xe.",
+            "quote": "Ngoài việc bị áp dụng hình thức xử phạt, người điều khiển phương tiện thực hiện hành vi quy định tại khoản 3, khoản 3a Điều này bị trừ điểm giấy phép lái xe 02 điểm.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "license_points",
+            "intent": "Xác định mức trừ điểm giấy phép lái xe đối với hành vi quy định tại khoản 3 và khoản 3a Điều này",
+            "subject": "người điều khiển phương tiện",
+            "vehicle": "phương tiện",
+            "conditions": "thực hiện hành vi quy định tại khoản 3, khoản 3a Điều này",
+            "exceptions": "none",
+            "risk": "high",
+            "reason": "Quy định mới về việc trừ 02 điểm giấy phép lái xe, có điều kiện viện dẫn điều khoản chưa rõ trong đoạn trích."
+          }
+        ]
+      },
+      {
+        "id": "ND-241-2026::dieu_13::0117",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn văn bản chỉ là tiêu đề điều khoản sửa đổi, bổ sung, không chứa quy tắc pháp lý cụ thể.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "ND-241-2026::dieu_24::0175",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn văn bản chỉ là tiêu đề điều khoản sửa đổi, bổ sung, không chứa quy tắc pháp lý cụ thể.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "ND-241-2026::dieu_4::0043",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn văn bản chỉ là tiêu đề điều khoản sửa đổi, bổ sung, không chứa nội dung quy phạm pháp luật cụ thể.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "TT-105-2026-BCA::dieu_1::0002",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn văn bản chỉ gồm tiêu đề điều khoản sửa đổi, bổ sung, chưa có nội dung quy phạm pháp luật cụ thể.",
+        "more_atoms_possible": false,
+        "atoms": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13439,
+    "completion_tokens": 1210,
+    "total_tokens": 14649,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7808
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 65.58
+}

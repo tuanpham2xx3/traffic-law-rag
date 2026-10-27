@@ -1,10 +1,18 @@
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from tools.data.coverage_campaign import lock_json,validate_atom,trailing_failures,write
+from tools.data import coverage_campaign as campaign
 
 
 class CoverageSafetyTests(unittest.TestCase):
+    def test_source_integrity_hold_blocks_new_api_before_reservation(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);write(root/'source-integrity-hold.json',{'active':True})
+            with patch.object(campaign,'ROOT',root),patch.object(campaign,'_RESTORED',False),patch.object(campaign.api,'call',side_effect=AssertionError('Must not call API')):
+                with self.assertRaisesRegex(RuntimeError,'STOP_SOURCE_INTEGRITY'):campaign.request('probe','test')
+            self.assertEqual(list((root/'raw').glob('*.request.json')),[])
     def test_provider_failure_counter_survives_restart(self):
         with tempfile.TemporaryDirectory() as d:
             for i in range(3):write(Path(d)/f'api-{i}.json',{'ok':False})

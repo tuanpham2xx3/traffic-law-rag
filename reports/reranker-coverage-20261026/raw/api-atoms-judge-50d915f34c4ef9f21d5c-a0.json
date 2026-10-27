@@ -1,0 +1,120 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_17::khoan_8::diem_c::1011",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định rõ thẩm quyền và cơ quan chuyển kết quả thu thập từ phương tiện, thiết bị kỹ thuật nghiệp vụ theo quy định của Chính phủ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0114"
+            ],
+            "reason": "Nội dung chuyển kết quả cho người có thẩm quyền xử phạt theo quy định của Chính phủ đã được hỏi và phản ánh trọn vẹn trong câu hỏi s500_0114."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_17::khoan_9::1012",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ căn cứ sử dụng thông tin trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ để xác định vi phạm.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định quyền sử dụng Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ làm căn cứ xử phạt chưa được câu hỏi nào trong danh mục đề cập."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_17::khoan_11::diem_a::1014",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện trọn vẹn trách nhiệm gửi thông báo khi quá hạn giải quyết vi phạm và trách nhiệm tra cứu dữ liệu vi phạm của các cơ quan liên quan.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trách nhiệm gửi thông báo vi phạm quá hạn của người có thẩm quyền xử phạt cho cơ quan đăng kiểm, đăng ký xe, cấp GPLX là nội dung mới, chưa có câu hỏi nào kiểm tra."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nghĩa vụ tra cứu dữ liệu trước khi đăng kiểm, đăng ký xe, cấp đổi GPLX là quy định pháp lý độc lập, chưa được phản ánh trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_17::khoan_11::diem_b::1015",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và rõ ràng biện pháp chưa giải quyết thủ tục đăng kiểm, đăng ký và cấp đổi GPLX khi phát hiện thông tin vi phạm chưa giải quyết.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0375"
+            ],
+            "reason": "Quy định chưa giải quyết (tạm dừng) đăng kiểm, đăng ký xe và cấp, đổi giấy phép lái xe khi tra cứu thấy có thông tin vi phạm đã được hỏi chính xác tại câu s500_0375."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_17::khoan_11::diem_c::1016",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ nghĩa vụ gửi thông báo ngay sau khi đã giải quyết xong vụ việc vi phạm.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0275"
+            ],
+            "reason": "Trách nhiệm gửi thông báo ngay cho cơ quan đăng kiểm, cơ quan đăng ký xe, cơ quan cấp giấy phép lái xe sau khi giải quyết xong vụ việc đã được bao hàm đầy đủ tại câu hỏi s500_0275."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_17::khoan_12::1017",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định cụ thể các hình thức điện tử gửi quyết định xử phạt, quyết định tạm giữ và các biểu mẫu xử phạt.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định về việc gửi quyết định xử phạt, quyết định tạm giữ qua Cổng dịch vụ công, ứng dụng định danh quốc gia, ứng dụng giao thông là nội dung mới, chưa có câu hỏi nào đề cập."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 17440,
+    "completion_tokens": 1319,
+    "total_tokens": 18759,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2988
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 30.77
+}

@@ -1,0 +1,153 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-DUONGBO-2024::dieu_64::khoan_1::diem_a::0623",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và rõ ràng quyền từ chối xếp hàng của người thuê vận tải hàng hóa bằng xe ô tô khi phương tiện không đúng thỏa thuận.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền từ chối xếp hàng hóa lên phương tiện khi phương tiện đó không đúng thỏa thuận.",
+            "quote": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền sau đây:\n\na) Từ chối xếp hàng hóa lên phương tiện khi phương tiện đó không đúng thỏa thuận;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "traffic_rules",
+            "intent": "quyền từ chối xếp hàng của người thuê vận tải hàng hóa khi phương tiện không đúng thỏa thuận",
+            "subject": "người thuê vận tải hàng hóa bằng xe ô tô",
+            "vehicle": "xe ô tô",
+            "conditions": "khi phương tiện không đúng thỏa thuận",
+            "exceptions": "không có",
+            "risk": "normal",
+            "reason": "Các câu hỏi hiện có chỉ đề cập đến nghĩa vụ cung cấp giấy tờ hàng hóa, chưa đề cập đến quyền từ chối xếp hàng hóa lên phương tiện."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_83::0738",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích chỉ gồm tiêu đề điều luật và câu dẫn lửng, không có nội dung nhiệm vụ cụ thể.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_29::khoan_1::diem_a::0038",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định cụ thể điều kiện xe ô tô kéo xe khác và yêu cầu kỹ thuật đối với xe được kéo.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Một xe ô tô chỉ được kéo theo một xe ô tô hoặc xe máy chuyên dùng khác khi xe được kéo không tự chạy được, trừ trường hợp quy định tại khoản 3 Điều 53 của Luật Trật tự, an toàn giao thông đường bộ.",
+            "quote": "Một xe ô tô chỉ được kéo theo một xe ô tô hoặc xe máy chuyên dùng khác khi xe được kéo không tự chạy được, trừ trường hợp quy định tại khoản 3 Điều 53 của Luật này",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "traffic_rules",
+            "intent": "giới hạn số lượng và loại phương tiện mà một xe ô tô được phép kéo theo khi không tự chạy được",
+            "subject": "người điều khiển xe ô tô kéo xe",
+            "vehicle": "xe ô tô, xe máy chuyên dùng",
+            "conditions": "khi xe được kéo không tự chạy được",
+            "exceptions": "trường hợp quy định tại khoản 3 Điều 53 của Luật này",
+            "risk": "normal",
+            "reason": "Câu hỏi hiện có s500_0061 chỉ hỏi về loại nối cứng khi hệ thống hãm hỏng, chưa có câu hỏi về quy định số lượng và chủng loại xe được phép kéo theo."
+          },
+          {
+            "fact": "Khi xe ô tô kéo theo một xe khác, xe được kéo phải có người điều khiển và hệ thống lái của xe đó phải còn hiệu lực.",
+            "quote": "Xe được kéo phải có người điều khiển và hệ thống lái của xe đó phải còn hiệu lực;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "traffic_rules",
+            "intent": "điều kiện về người điều khiển và hệ thống lái của xe được kéo",
+            "subject": "xe được kéo",
+            "vehicle": "xe ô tô, xe máy chuyên dùng",
+            "conditions": "khi được xe ô tô khác kéo theo",
+            "exceptions": "không có",
+            "risk": "normal",
+            "reason": "Câu hỏi hiện có s500_0061 chỉ hỏi về việc nối thanh nối cứng khi hệ thống hãm mất hiệu lực, chưa hỏi về yêu cầu có người điều khiển và hệ thống lái còn hiệu lực."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P1::dieu_3::khoan_1::0019",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn văn bản chỉ nêu nguyên tắc chung mang tính định hướng, thiếu chủ ngữ xác định và tiêu đề bối cảnh.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_37::khoan_2::0130",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định mức giá khởi điểm tối thiểu khi đấu giá biển số xe ô tô, xe mô tô, xe gắn máy.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Giá khởi điểm của một biển số xe ô tô đưa ra đấu giá không thấp hơn 40 triệu đồng.",
+            "quote": "Giá khởi điểm của một biển số xe ô tô đưa ra đấu giá không thấp hơn 40 triệu đồng",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "mức giá khởi điểm tối thiểu khi đấu giá biển số xe ô tô",
+            "subject": "cơ quan, tổ chức đấu giá biển số xe",
+            "vehicle": "xe ô tô",
+            "conditions": "khi đưa biển số xe ô tô ra đấu giá",
+            "exceptions": "không có",
+            "risk": "normal",
+            "reason": "Các câu hỏi hiện tại chỉ hỏi về trường hợp chỉ có một người đăng ký/trả giá hoặc không ai đăng ký, chưa có câu hỏi nào về mức giá khởi điểm đấu giá biển số xe ô tô."
+          },
+          {
+            "fact": "Giá khởi điểm của một biển số xe mô tô, xe gắn máy đưa ra đấu giá không thấp hơn 05 triệu đồng.",
+            "quote": "giá khởi điểm một biển số xe mô tô, xe gắn máy đưa ra đấu giá không thấp hơn 05 triệu đồng.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "mức giá khởi điểm tối thiểu khi đấu giá biển số xe mô tô, xe gắn máy",
+            "subject": "cơ quan, tổ chức đấu giá biển số xe",
+            "vehicle": "xe mô tô, xe gắn máy",
+            "conditions": "khi đưa biển số xe mô tô, xe gắn máy ra đấu giá",
+            "exceptions": "không có",
+            "risk": "normal",
+            "reason": "Chưa có câu hỏi nào trong danh sách hỏi về giá khởi điểm tối thiểu khi đấu giá biển số xe mô tô, xe gắn máy."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_a::0239",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định điều kiện bắt buộc về kiểm tra an toàn phương tiện trước khi tham gia giao thông để chở người, chở hàng.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Việc sử dụng xe mô tô, xe gắn máy, xe thô sơ để vận chuyển hành khách, hàng hóa phải kiểm tra điều kiện bảo đảm an toàn của xe trước khi tham gia giao thông đường bộ.",
+            "quote": "Việc sử dụng xe mô tô, xe gắn máy, xe thô sơ để vận chuyển hành khách, hàng hóa phải thực hiện các quy định sau đây:\n\na) Kiểm tra điều kiện bảo đảm an toàn của xe trước khi tham gia giao thông đường bộ;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "traffic_rules",
+            "intent": "nghĩa vụ kiểm tra an toàn xe mô tô, xe gắn máy, xe thô sơ trước khi tham gia giao thông để vận chuyển hành khách, hàng hóa",
+            "subject": "người sử dụng xe mô tô, xe gắn máy, xe thô sơ vận chuyển hành khách, hàng hóa",
+            "vehicle": "xe mô tô, xe gắn máy, xe thô sơ",
+            "conditions": "trước khi tham gia giao thông đường bộ để vận chuyển hành khách, hàng hóa",
+            "exceptions": "không có",
+            "risk": "normal",
+            "reason": "Các câu hỏi hiện tại chỉ hỏi về quy cách xếp hàng, chằng buộc hoặc báo hiệu khi chở hàng vượt kích thước xe, chưa hỏi về nghĩa vụ kiểm tra an toàn của xe trước khi tham gia giao thông."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11204,
+    "completion_tokens": 2256,
+    "total_tokens": 13460,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6515
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 60.83
+}

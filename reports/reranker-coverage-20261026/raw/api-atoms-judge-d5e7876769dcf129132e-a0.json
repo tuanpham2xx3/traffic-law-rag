@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-65-2024-BCA::dieu_5::khoan_1::diem_b::0014",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ và độc lập về tiêu chuẩn bảo đảm hệ thống camera giám sát và lưu trữ hình ảnh tại phòng kiểm tra kiến thức.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung trích xuất chuẩn xác theo văn bản nguồn; các câu hỏi hiện có chỉ đề cập máy tính và mạng WAN, chưa bao quát yêu cầu về camera giám sát."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_1::khoan_2::0004",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định độc lập và rõ ràng về việc loại trừ xe cơ giới, xe máy chuyên dùng do Bộ Quốc phòng quản lý khỏi phạm vi điều chỉnh.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Thông tin chính xác theo câu chữ của văn bản nguồn; câu hỏi hiện có s500_0059 chỉ hỏi chung các loại phương tiện thuộc phạm vi áp dụng, chưa đề cập ngoại lệ phương tiện do Bộ Quốc phòng quản lý."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_11::khoan_1::diem_a::0084",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng, cụ thể về kênh tiếp nhận dữ liệu hải quan điện tử của hệ thống đăng ký, quản lý xe đối với xe nhập khẩu.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Atom phản ánh đúng nội dung điều khoản; câu hỏi hiện có s500_0356 chỉ đề cập trường hợp không có dữ liệu hải quan điện tử, chưa có câu hỏi về nguồn tiếp nhận dữ liệu này."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_20::khoan_3::diem_b::0151",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định cụ thể thủ tục chủ xe nộp hồ sơ đổi chứng nhận đăng ký xe tại cơ quan đăng ký xe địa chỉ mới.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung, điều kiện và chủ thể hoàn toàn chính xác theo văn bản nguồn; câu hỏi s500_0101 chỉ hỏi về thủ tục xin giấy xác nhận tại cơ quan cũ (điểm a), chưa bao gồm việc nộp tại cơ quan mới (điểm b)."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7935,
+    "completion_tokens": 831,
+    "total_tokens": 8766,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1690
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.69
+}

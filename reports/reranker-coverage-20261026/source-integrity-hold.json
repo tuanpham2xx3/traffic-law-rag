@@ -1,0 +1,167 @@
+{
+  "active": true,
+  "gate": "STOP_NOT_MET_SOURCE_INTEGRITY",
+  "verified_on": "2026-10-27",
+  "reason": "Internal canonical article/source-group inconsistency: actual Article45 continuation and clause3 labeled Article42/train; Article45 has no locked split assignment.",
+  "evidence_artifact": "wave-002-codex-review.json",
+  "evidence_sha256": "35d0714be42518212026d3113097b6f7be3b7262190341be3b5a3fcc679cb612",
+  "source_integrity_finding": {
+    "status": "CONFIRMED_LOCAL_SOURCE_CORPUS_GROUP_MISMATCH",
+    "description": "The stored corpus source_md path is absent locally. Available tmp markdown places the quoted continuation and following clause3 under Article45. Parser treated a line beginning Article42,Article43,Article44 as a new Article42 heading and reassigned subsequent text. This compromises family grouping and context selection. Root parser mechanism is inferred from the exact heading break; no code diagnosis performed.",
+    "claimed_source_md_path": "data/laws/workspace_v2/documents/normative/ND-168-2024.md",
+    "claimed_source_md_exists": false,
+    "actual_local_markdown": "tmp\\ND-168-2024.md",
+    "actual_local_markdown_sha256": "8a406afb7dd592d7da3b1899b91218342c4d18bfb885c14eefca3622fbaa087f",
+    "actual_lines": [
+      {
+        "line": 1689,
+        "text": "<!-- tc_page: 93 method: tesseract -->"
+      },
+      {
+        "line": 1690,
+        "text": ""
+      },
+      {
+        "line": 1691,
+        "text": "## Điều 45. Nguyên tắc xác định thẩm quyền xử phạt vi phạm hành chính và áp dụng biện pháp khắc phục hậu quả"
+      },
+      {
+        "line": 1692,
+        "text": "1. Nguyên tắc xác định thẩm quyền xử phạt vi phạm hành chính và áp dụng biện pháp khắc phục hậu quả về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ thực hiện theo quy định tại Điều 52 của Luật Xử lý vi phạm hành chính."
+      },
+      {
+        "line": 1693,
+        "text": "2. Thẩm quyền xử phạt vi phạm hành chính của các chức danh quy định tại"
+      },
+      {
+        "line": 1694,
+        "text": "Điều 42, Điều 43 và Điều 44 của Nghị định này là thẩm quyền áp dụng đối với một hành vi vi phạm hành chính của cá nhân; trong trường hợp phạt tiền, thẩm quyền xử phạt tổ chức gấp 02 lần thẩm quyền xử phạt cá nhân."
+      },
+      {
+        "line": 1695,
+        "text": "3. Trường hợp cá nhân, tổ chức thực hiện hành vi vi phạm quy định tại khoản 2, khoản 4 Điều 20; khoản 5, khoản 6 Điều 32 của Nghị định này, việc xác định mức tối thiểu và mức tối đa của khung tiền phạt đối với hành vi vi phạm được căn cứ vào mức tối thiểu và mức tối đa của khung tiền phạt quy định đối với mỗi người vượt quá quy định nhân với số người thực tế vượt quá quy định được phép chở của phương tiện."
+      },
+      {
+        "line": 1696,
+        "text": "## Điều 46. Thẩm quyền lập biên bản vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ"
+      }
+    ],
+    "corpus_metadata": [
+      {
+        "chunk_id": "ND-168-2024::dieu_45::khoan_2::0970",
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 45",
+          "chapter": "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+          "clause": "2",
+          "point": null,
+          "section": "Mục 1",
+          "table": null
+        },
+        "heading_chain": [
+          "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+          "Mục 1",
+          "Điều 45. Nguyên tắc xác định thẩm quyền xử phạt vi phạm hành chính và áp dụng biện pháp khắc phục hậu quả"
+        ],
+        "text": "2. Thẩm quyền xử phạt vi phạm hành chính của các chức danh quy định tại",
+        "source_md": "data/laws/workspace_v2/documents/normative/ND-168-2024.md"
+      },
+      {
+        "chunk_id": "ND-168-2024::dieu_42::0971",
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 42",
+          "chapter": "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+          "clause": null,
+          "point": null,
+          "section": "Mục 1",
+          "table": null
+        },
+        "heading_chain": [
+          "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+          "Mục 1",
+          "Điều 42, Điều 43 và Điều 44 của Nghị định này là thẩm quyền áp dụng đối với một hành vi vi phạm hành chính của cá nhân; trong trường hợp phạt tiền, thẩm quyền xử phạt tổ chức gấp 02 lần thẩm quyền xử phạt cá nhân."
+        ],
+        "text": "Điều 42, Điều 43 và Điều 44 của Nghị định này là thẩm quyền áp dụng đối với một hành vi vi phạm hành chính của cá nhân; trong trường hợp phạt tiền, thẩm quyền xử phạt tổ chức gấp 02 lần thẩm quyền xử phạt cá nhân.",
+        "source_md": "data/laws/workspace_v2/documents/normative/ND-168-2024.md"
+      },
+      {
+        "chunk_id": "ND-168-2024::dieu_42::khoan_3::0972",
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 42",
+          "chapter": "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+          "clause": "3",
+          "point": null,
+          "section": "Mục 1",
+          "table": null
+        },
+        "heading_chain": [
+          "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+          "Mục 1",
+          "Điều 42, Điều 43 và Điều 44 của Nghị định này là thẩm quyền áp dụng đối với một hành vi vi phạm hành chính của cá nhân; trong trường hợp phạt tiền, thẩm quyền xử phạt tổ chức gấp 02 lần thẩm quyền xử phạt cá nhân."
+        ],
+        "text": "3. Trường hợp cá nhân, tổ chức thực hiện hành vi vi phạm quy định tại khoản 2, khoản 4 Điều 20; khoản 5, khoản 6 Điều 32 của Nghị định này, việc xác định mức tối thiểu và mức tối đa của khung tiền phạt đối với hành vi vi phạm được căn cứ vào mức tối thiểu và mức tối đa của khung tiền phạt quy định đối với mỗi người vượt quá quy định nhân với số người thực tế vượt quá quy định được phép chở của phương tiện.",
+        "source_md": "data/laws/workspace_v2/documents/normative/ND-168-2024.md"
+      }
+    ],
+    "split_manifest_path": "reports\\synthetic-500-20261025\\split-manifest.json",
+    "split_manifest_sha256": "9313ee0302fcaf932624ef983bce0c5d5b24e8bd2f13bf6b39be8ab82ea491de",
+    "frozen_group_entries": [
+      {
+        "id": "ND-168-2024::dieu_42",
+        "split": "train",
+        "families": [
+          "ND-168-2024::dieu_42"
+        ],
+        "chunk_ids": [
+          "ND-168-2024::dieu_42::khoan_3::0972"
+        ]
+      }
+    ],
+    "inventory_dispositions": [
+      {
+        "chunk_id": "ND-168-2024::dieu_45::khoan_2::0970",
+        "source_family": "ND-168-2024::dieu_45",
+        "source_group": null,
+        "split": "unassigned_or_gold",
+        "status": "excluded_unassigned_or_gold",
+        "existing_question_ids": []
+      },
+      {
+        "chunk_id": "ND-168-2024::dieu_42::0971",
+        "source_family": "ND-168-2024::dieu_42",
+        "source_group": "ND-168-2024::dieu_42",
+        "split": "train",
+        "status": "structural_pending_semantic",
+        "existing_question_ids": [
+          "s500_0240"
+        ]
+      },
+      {
+        "chunk_id": "ND-168-2024::dieu_42::khoan_3::0972",
+        "source_family": "ND-168-2024::dieu_42",
+        "source_group": "ND-168-2024::dieu_42",
+        "split": "train",
+        "status": "structural_pending_semantic",
+        "existing_question_ids": [
+          "s500_0086",
+          "s500_0190"
+        ]
+      }
+    ],
+    "split_conclusion": "Labelled Article42 is train. Actual Article45 has no frozen group assignment; inventory marks its correctly labelled opening excluded_unassigned_or_gold. Mislabelled continuation0971 and clause3 0972 are assigned Article42/train and linked to retained baseline0240/0086/0190. This is a confirmed assignment inconsistency, not confirmed heldout leakage; unassigned_or_gold does not establish heldout membership. No repair or reassignment applied.",
+    "required_next_action": "Resolve actual Article45 source relation/split provenance and audit affected baseline/current sources before accepting corrected grouping or freezing edition."
+  },
+  "heldout_leakage": "NOT_CONFIRMED",
+  "baseline_must_remain_immutable": true,
+  "new_api_generation_allowed": false,
+  "train_ready": false,
+  "next_locked_action": "Correct canonical source segmentation and true-family split in a new edition; re-audit affected baseline, positives and negatives. No in-place change to the frozen source/split.",
+  "followup_verification": {
+    "source-integrity-source-verification.json": "fd4bae343cc7aa4225d931514e4cfc0489ba24cd6623b142485f6a78c8cc4407",
+    "parser-source-integrity-repro.json": "0cfd59d4b3f867f62b40fae6de621bddce0a750753078b5296d19ad7483caeb5",
+    "source-integrity-impact.json": "7687463bdd08ce1fa3914fd3682508f63959385bceb71d6a4c4c9867b8982637"
+  },
+  "followup_note": "Original embedded finding retained as witnessed. Canonical Markdown was subsequently found in the external GP-corpus-clean-v2 workspace, not GP-relative path; current regex reproduction now confirms a present heading recognition defect. Historical exact build invocation remains unverified."
+}

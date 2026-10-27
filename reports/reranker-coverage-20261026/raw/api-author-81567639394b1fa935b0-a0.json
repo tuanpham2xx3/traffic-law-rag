@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_459a387f4aa8b9c3",
+        "query": "Những loại văn bản nào được viết gọn là quyết định tịch thu đối với xe bị tịch thu theo quy định của pháp luật?",
+        "answer": "Các văn bản được viết gọn là quyết định tịch thu gồm: Quyết định tịch thu phương tiện hoặc quyết định xác lập quyền sở hữu toàn dân đối với xe bị tịch thu theo quy định của pháp luật hoặc trích lục bản án nội dung tịch thu phương tiện.",
+        "required_facts": [
+          {
+            "fact": "Quyết định tịch thu đối với xe bị tịch thu theo quy định của pháp luật bao gồm: Quyết định tịch thu phương tiện, quyết định xác lập quyền sở hữu toàn dân đối với xe bị tịch thu theo quy định của pháp luật hoặc trích lục bản án nội dung tịch thu phương tiện.",
+            "quote": "Quyết định tịch thu phương tiện hoặc quyết định xác lập quyền sở hữu\n\ntoàn dân đối với xe bị tịch thu theo quy định của pháp luật hoặc trích lục bản án nội dung tịch thu phương tiện"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6826,
+    "completion_tokens": 277,
+    "total_tokens": 7103,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1338
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.45
+}

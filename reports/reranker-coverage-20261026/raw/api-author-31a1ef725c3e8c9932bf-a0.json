@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_ac33062815e33899",
+        "query": "Cơ sở đăng kiểm có trách nhiệm quản lý, lưu trữ hồ sơ phương tiện và hồ sơ kiểm định dưới hình thức nào và việc lưu trữ phải đáp ứng các yêu cầu gì?",
+        "answer": "Cơ sở đăng kiểm phải quản lý, lưu trữ hồ sơ phương tiện và hồ sơ kiểm định ở dạng bản giấy hoặc bản điện tử, ảnh xe kiểm định; việc lưu trữ phải đầy đủ, khoa học, bảo quản an toàn và dễ dàng truy xuất.",
+        "required_facts": [
+          {
+            "fact": "Cơ sở đăng kiểm phải quản lý, lưu trữ hồ sơ phương tiện và hồ sơ kiểm định ở dạng bản giấy hoặc bản điện tử, ảnh xe kiểm định; việc lưu trữ phải đầy đủ, khoa học, bảo quản an toàn, dễ dàng truy xuất.",
+            "quote": "Cơ sở đăng kiểm phải quản lý, lưu trữ hồ sơ phương tiện và hồ sơ kiểm định ở dạng bản giấy hoặc bản điện tử, ảnh xe kiểm định. Việc lưu trữ phải đầy đủ, khoa học, bảo quản an toàn, dễ dàng truy xuất."
+          }
+        ]
+      },
+      {
+        "id": "coverage_443d08aaa3ce2340",
+        "query": "xe da co chung nhan chat luong an toan ky thuat va bao ve moi truong de di chuyen tu nha may den kho cang thi chung nhan dang ky xe tam thoi co gia tri bao lau va duoc gia han the nao",
+        "answer": "Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày và được gia hạn một lần tối đa không quá 15 ngày.",
+        "required_facts": [
+          {
+            "fact": "Đối với xe đã có chứng nhận chất lượng ATKT&BVMT, phiếu kiểm tra chất lượng xuất xưởng xe cơ giới, xe máy chuyên dùng để di chuyển từ nhà máy đến kho, cảng hoặc từ kho, cảng, nhà máy, đại lý bán xe đến nơi đăng ký xe hoặc về các đại lý, kho lưu trữ khác thì chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày và được gia hạn một lần tối đa không quá 15 ngày.",
+            "quote": "xe đã có chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường, phiếu kiểm tra chất lượng xuất xưởng xe cơ giới, xe máy chuyên dùng để di chuyển từ nhà máy đến kho, cảng hoặc từ kho, cảng, nhà máy, đại lý bán xe đến\n\nnơi đăng ký xe hoặc về các đại lý, kho lưu trữ khác: Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày; được gia hạn một lần tối đa không quá 15 ngày."
+          }
+        ]
+      },
+      {
+        "id": "coverage_586778d8dbd1c177",
+        "query": "Theo quy định, đường cao tốc có đặc điểm như thế nào về điểm ra, vào của phương tiện cũng như các trang thiết bị và hàng rào bảo vệ?",
+        "answer": "Đường cao tốc chỉ cho xe ra, vào ở những điểm nhất định, có hàng rào bảo vệ, trang thiết bị phục vụ, bảo đảm giao thông liên tục, an toàn, rút ngắn thời gian hành trình.",
+        "required_facts": [
+          {
+            "fact": "Đường cao tốc chỉ cho xe ra, vào ở những điểm nhất định, có hàng rào bảo vệ, trang thiết bị phục vụ, bảo đảm giao thông liên tục, an toàn, rút ngắn thời gian hành trình.",
+            "quote": "chỉ cho xe ra, vào ở những điểm nhất định, có hàng rào bảo vệ, trang thiết bị phục vụ, bảo đảm giao thông liên tục, an toàn, rút ngắn thời gian hành trình."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15005,
+    "completion_tokens": 894,
+    "total_tokens": 15899,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3821
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 39.47
+}

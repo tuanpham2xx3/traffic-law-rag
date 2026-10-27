@@ -1,0 +1,226 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-79-2024-BCA::dieu_33::khoan_4::diem_c::0248",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định cụ thể về thành phần hồ sơ đối với xe thuộc diện xử lý hàng hóa tồn đọng tại kho bãi hải quan.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Hồ sơ đăng ký xe đối với xe thuộc diện xử lý hàng hóa tồn đọng được lưu trữ tại khu vực cảng, kho, bãi thuộc địa bàn hoạt động hải quan phải kèm theo Phiếu xuất kho của đơn vị được giao lưu giữ, bảo quản hàng hóa (01 bản chính).",
+            "quote": "Phiếu xuất kho của đơn vị được giao lưu giữ, bảo quản hàng hóa (01 bản chính);",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0361"
+            ],
+            "topic": "registration",
+            "intent": "Quy định phiếu xuất kho trong hồ sơ xe xử lý hàng hóa tồn đọng tại kho bãi hải quan",
+            "subject": "chủ xe / người đăng ký xe",
+            "vehicle": "xe thuộc diện xử lý hàng hóa tồn đọng được lưu trữ tại cảng, kho, bãi hải quan",
+            "conditions": "xe thuộc diện xử lý hàng hóa tồn đọng được lưu trữ tại khu vực cảng, kho, bãi thuộc địa bàn hoạt động hải quan",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Nội dung này đã được hỏi và đáp ứng đầy đủ trong câu hỏi s500_0361."
+          },
+          {
+            "fact": "Đối với xe thuộc diện xử lý hàng hóa tồn đọng tại cảng, kho, bãi hải quan mà thuộc danh mục cấm nhập khẩu theo quy định của Chính phủ thì hồ sơ phải có quyết định tịch thu theo quy định tại điểm a khoản 3 Điều 11 Thông tư này.",
+            "quote": "Riêng đối với xe thuộc danh mục cấm nhập khẩu theo quy định của Chính phủ thì phải có quyết định tịch thu theo quy định tại điểm a khoản 3 Điều 11\nThông tư này.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0361"
+            ],
+            "topic": "registration",
+            "intent": "Quy định quyết định tịch thu đối với xe xử lý tồn đọng thuộc danh mục cấm nhập khẩu",
+            "subject": "chủ xe / người đăng ký xe",
+            "vehicle": "xe xử lý hàng tồn đọng thuộc danh mục cấm nhập khẩu",
+            "conditions": "xe thuộc danh mục cấm nhập khẩu theo quy định của Chính phủ",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Nội dung này đã được bao hàm trong câu hỏi s500_0361."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_33::khoan_6::0251",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về hồ sơ đăng ký đối với xe dự trữ quốc gia xuất bán.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Hồ sơ đăng ký xe dự trữ quốc gia phải kèm theo quyết định xuất bán hàng dự trữ quốc gia của Thủ trưởng cấp Bộ, ngành quản lý hàng dự trữ quốc gia; trường hợp nhiều xe chung một quyết định thì phải sao cho mỗi xe 01 bản (bản sao có xác nhận của bộ, ngành quản lý).",
+            "quote": "Xe dự trữ quốc gia thì hồ sơ theo quy định tại các điều 9, 10, 11 và Điều 13 Thông tư này, kèm theo quyết định xuất bán hàng dự trữ quốc gia của Thủ trưởng cấp Bộ, ngành quản lý hàng dự trữ quốc gia, trường hợp nhiều xe chung một quyết định xuất bán hàng thì phải sao cho mỗi xe 01 bản (bản sao có xác nhận của bộ, ngành quản lý hàng dự trữ quốc gia);",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "Quy định quyết định xuất bán kèm theo hồ sơ đăng ký xe dự trữ quốc gia",
+            "subject": "chủ xe / người mua xe dự trữ quốc gia",
+            "vehicle": "xe dự trữ quốc gia",
+            "conditions": "xe dự trữ quốc gia xuất bán",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Chưa có câu hỏi nào trong tập câu hỏi hiện tại đề cập đến hồ sơ xe dự trữ quốc gia."
+          },
+          {
+            "fact": "Đối với xe dự trữ quốc gia, trường hợp không có chứng nhận nguồn gốc xe nhập khẩu thì phải có văn bản xác nhận của cơ quan hải quan (mỗi xe 1 bản chính) ghi rõ đặc điểm của xe gồm: loại xe, nhãn hiệu, số loại, số máy, số khung, dung tích xi lanh, năm sản xuất.",
+            "quote": "Trường hợp không có chứng nhận nguồn gốc xe nhập khẩu thì phải có văn bản xác nhận của cơ quan hải quan (mỗi xe 1 bản chính) ghi rõ đặc điểm của xe:\nLoại xe, nhãn hiệu, số loại, số máy, số khung, dung tích xi lanh, năm sản xuất.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "Quy định văn bản xác nhận của cơ quan hải quan khi xe dự trữ quốc gia thiếu chứng nhận nguồn gốc",
+            "subject": "chủ xe / người làm thủ tục",
+            "vehicle": "xe dự trữ quốc gia nhập khẩu",
+            "conditions": "trường hợp không có chứng nhận nguồn gốc xe nhập khẩu",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định mới về xử lý thiếu chứng nhận nguồn gốc cho xe dự trữ quốc gia."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_33::khoan_7::diem_a::0252",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định nguyên tắc tiếp nhận và giải quyết đăng ký xe đối với xe có quyết định bán để bảo đảm thi hành án hoặc thu hồi nợ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Xe có quyết định bán để bảo đảm thi hành án hoặc thu hồi nợ có hồ sơ gốc hợp lệ, giấy tờ chứng minh quyền sở hữu xe hợp pháp của người có xe bị xử lý tài sản thì được giải quyết đăng ký xe.",
+            "quote": "Xe có hồ sơ gốc hợp lệ, giấy tờ chứng minh quyền sở hữu xe hợp pháp của người có xe bị xử lý tài sản thì giải quyết đăng ký xe.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "Điều kiện giải quyết đăng ký xe có quyết định bán bảo đảm thi hành án hoặc thu hồi nợ",
+            "subject": "cơ quan đăng ký xe / người có xe bị xử lý tài sản",
+            "vehicle": "xe có quyết định bán để bảo đảm thi hành án hoặc thu hồi nợ",
+            "conditions": "có hồ sơ gốc hợp lệ và giấy tờ chứng minh quyền sở hữu xe hợp pháp của người có xe bị xử lý tài sản",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Câu hỏi s500_0002 chỉ đề cập trường hợp xe chưa rõ nguồn gốc hoặc không có giấy tờ chứng minh, chưa có câu hỏi về điều kiện được chấp nhận giải quyết đăng ký."
+          },
+          {
+            "fact": "Đối với xe có quyết định bán để bảo đảm thi hành án hoặc thu hồi nợ, trường hợp xe chưa rõ nguồn gốc hoặc không có giấy tờ chứng minh quyền sở hữu xe hợp pháp của người bị xử lý tài sản thì cơ quan đăng ký xe không tiếp nhận giải quyết đăng ký xe mà phải hướng dẫn chủ xe đến nơi đã ra quyết định bán đấu giá để giải quyết.",
+            "quote": "Trường hợp xe chưa rõ nguồn gốc hoặc không có giấy tờ chứng minh quyền sở hữu xe hợp pháp của người bị xử lý tài sản thì không tiếp nhận giải quyết đăng ký xe mà phải hướng dẫn chủ xe đến nơi đã ra quyết định bán đấu giá để giải quyết;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0002"
+            ],
+            "topic": "registration",
+            "intent": "Xử lý khi xe thi hành án/thu hồi nợ chưa rõ nguồn gốc hoặc thiếu chứng từ quyền sở hữu",
+            "subject": "cơ quan đăng ký xe",
+            "vehicle": "xe có quyết định bán để bảo đảm thi hành án hoặc thu hồi nợ",
+            "conditions": "xe chưa rõ nguồn gốc hoặc không có giấy tờ chứng minh quyền sở hữu xe hợp pháp của người bị xử lý tài sản",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Nội dung này đã được phản ánh đầy đủ trong câu hỏi s500_0002."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_33::khoan_7::diem_b::0253",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định chi tiết hồ sơ đăng ký xe do cơ quan thi hành án bán bảo đảm thi hành án.",
+        "more_atoms_possible": true,
+        "atoms": [
+          {
+            "fact": "Xe do cơ quan Thi hành án có quyết định bán để bảo đảm thi hành án thì hồ sơ đăng ký xe gồm: Bản sao quyết định của Toà án hoặc trích lục bản án hoặc quyết định thi hành án của cơ quan Thi hành án dân sự có thẩm quyền, giấy tờ thu tiền hoặc biên bản bàn giao tài sản.",
+            "quote": "Xe do cơ quan Thi hành án có quyết định bán để bảo đảm thi hành án thì hồ sơ đăng ký xe gồm có: Bản sao quyết định của Toà án hoặc trích lục bản án hoặc quyết định thi hành án của cơ quan Thi hành án dân sự có thẩm quyền, giấy tờ thu tiền hoặc biên bản bàn giao tài sản.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0094"
+            ],
+            "topic": "registration",
+            "intent": "Quy định thành phần hồ sơ đăng ký xe do cơ quan Thi hành án bán",
+            "subject": "người mua xe / cơ quan Thi hành án dân sự",
+            "vehicle": "xe do cơ quan Thi hành án có quyết định bán để bảo đảm thi hành án",
+            "conditions": "xe do cơ quan Thi hành án có quyết định bán để bảo đảm thi hành án",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm trong câu hỏi s500_0094."
+          },
+          {
+            "fact": "Trường hợp xe do cơ quan Thi hành án có quyết định bán để bảo đảm thi hành án mà chưa đăng ký thì phải bổ sung hồ sơ đăng ký theo quy định tại Điều 8 Thông tư này.",
+            "quote": "Trường hợp xe chưa đăng ký thì bổ sung hồ sơ đăng ký theo quy định tại\nĐiều 8 Thông tư này.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "Hồ sơ bổ sung khi xe thi hành án bán chưa đăng ký",
+            "subject": "người mua xe",
+            "vehicle": "xe do cơ quan Thi hành án bán chưa đăng ký",
+            "conditions": "xe chưa đăng ký",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Câu hỏi s500_0094 chỉ hỏi trường hợp xe đã đăng ký nhưng mất chứng nhận đăng ký, không đề cập trường hợp xe chưa từng đăng ký."
+          },
+          {
+            "fact": "Trường hợp xe do cơ quan Thi hành án bán để bảo đảm thi hành án đã đăng ký mà không còn chứng nhận đăng ký xe thì phải có văn bản xác nhận của cơ quan thi hành án.",
+            "quote": "nếu không còn\n\nchứng nhận đăng ký xe thì phải có văn bản xác nhận của cơ quan thi hành án",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0094"
+            ],
+            "topic": "registration",
+            "intent": "Quy định giấy tờ thay thế khi mất chứng nhận đăng ký xe thi hành án",
+            "subject": "người mua xe / cơ quan thi hành án",
+            "vehicle": "xe đã đăng ký do cơ quan Thi hành án bán",
+            "conditions": "không còn chứng nhận đăng ký xe",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm trực tiếp trong ý thứ hai của câu hỏi s500_0094."
+          },
+          {
+            "fact": "Trường hợp xe do cơ quan Thi hành án bán để bảo đảm thi hành án đã đăng ký thì người mua nộp bổ sung hồ sơ đăng ký xe gồm: giấy khai đăng ký xe, giấy tờ của chủ xe theo quy định, chứng từ nộp lệ phí trước bạ xe theo quy định, chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe.",
+            "quote": "nộp bổ sung hồ sơ đăng ký xe gôm: giấy khai đăng ký xe, giấy tờ của chủ xe theo quy định tại Điều 10 Thông tư này, chứng từ nộp lệ phí trước bạ xe theo quy định, chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "Quy định hồ sơ bổ sung đăng ký khi mua xe thi hành án đã đăng ký",
+            "subject": "người mua xe",
+            "vehicle": "xe đã đăng ký do cơ quan Thi hành án bán",
+            "conditions": "xe đã đăng ký",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Câu hỏi s500_0094 chỉ hỏi giấy tờ xác nhận khi mất chứng nhận đăng ký, chưa hỏi danh mục giấy tờ nộp bổ sung này."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_33::khoan_7::diem_d::0255",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định cụ thể thành phần hồ sơ đăng ký đối với xe bị cưỡng chế kê biên trong lĩnh vực hải quan.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Đối với xe có quyết định cưỡng chế kê biên của cơ quan có thẩm quyền để bảo đảm việc thi hành thông báo tiền nợ và tiền chậm nộp trong lĩnh vực Hải quan thì hồ sơ theo quy định tại Điều 8 Thông tư này kèm theo: Bản sao quyết định cưỡng chế bằng biện pháp kê biên tài sản để bán đấu giá, biên bản bán đấu giá tài sản của cơ quan có thẩm quyền; hóa đơn theo quy định pháp luật.",
+            "quote": "Xe có quyết định cưỡng chế kê biên của cơ quan có thẩm quyền để bảo đảm việc thi hành thông báo tiền nợ và tiền chậm nộp theo quy định của pháp luật trong lĩnh vực Hải quan thì hồ sơ theo quy định tại Điều 8 Thông tư này, kèm theo: Bản sao quyết định cưỡng chế bằng biện pháp kê biên tài sản để bán đấu giá, biên bản bán đấu giá tài sản của cơ quan có thẩm quyền; hóa đơn theo quy định pháp luật.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "Hồ sơ đăng ký xe bị cưỡng chế kê biên thu hồi nợ trong lĩnh vực Hải quan",
+            "subject": "người mua xe / chủ xe",
+            "vehicle": "xe có quyết định cưỡng chế kê biên để bảo đảm thi hành thông báo tiền nợ và tiền chậm nộp hải quan",
+            "conditions": "xe có quyết định cưỡng chế kê biên để bảo đảm thi hành thông báo tiền nợ và tiền chậm nộp trong lĩnh vực Hải quan",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định mới hoàn toàn, chưa xuất hiện trong danh sách câu hỏi hiện tại."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 18898,
+    "completion_tokens": 3934,
+    "total_tokens": 22832,
+    "completion_tokens_details": {
+      "reasoning_tokens": 8498
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 79.17
+}

@@ -86,6 +86,8 @@ def request(prompt,stage,attempt=0):
             old=json.loads(receipt.read_text(encoding='utf-8'))
             if old['model']!=api.MODEL or old['prompt_sha256']!=provenance['prompt_sha256'] or old['prompt']!=prompt:raise ValueError('Cached request changed')
             return cached,provenance
+        if (ROOT/'source-integrity-hold.json').exists():
+            raise RuntimeError('STOP_SOURCE_INTEGRITY: frozen source/split requires a new corrected edition; cached evidence remains readable')
         if receipt.exists():return {'ok':False,'error':'interrupted_or_inflight_request','model':api.MODEL},provenance
         current=usage()
         if current['reserved_or_sent_requests']>=400 or current['reported_usage'].get('total_tokens',0)>=6000000:

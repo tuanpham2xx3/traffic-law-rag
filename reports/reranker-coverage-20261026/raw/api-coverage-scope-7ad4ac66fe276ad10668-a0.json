@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_459a387f4aa8b9c3",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung câu trả lời hoàn toàn chính xác và được trích xuất đầy đủ từ điểm a khoản 3 Điều 11 trong phần nguồn hiển thị (source_visible).",
+        "defect": "none"
+      },
+      {
+        "id": "coverage_4eea6dbbd0a48fd2",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung câu trả lời được hỗ trợ đầy đủ và trực tiếp từ khoản 1 Điều 33 trong phần văn bản hiển thị (source_visible), giải đáp đúng trọng tâm câu hỏi về loại quy định pháp luật được áp dụng để cấp phép.",
+        "defect": "none"
+      },
+      {
+        "id": "coverage_507ebb5fdcf18c62",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Câu trả lời nêu đầy đủ thông tin về kết nối và yêu cầu an ninh, an toàn dữ liệu của máy chủ, hoàn toàn khớp với nội dung tại điểm a khoản 1 Điều 5 trong source_visible.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8533,
+    "completion_tokens": 326,
+    "total_tokens": 8859,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1733
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 35.78
+}

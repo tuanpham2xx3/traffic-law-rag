@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_77dfd0e456924a01",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung câu trả lời phản ánh đầy đủ và chính xác đối tượng được đăng ký tham dự kỳ sát hạch lái xe căn cứ theo thông tin trong source_visible.",
+        "defect": "none"
+      },
+      {
+        "id": "coverage_7bf54ed5b3879ed2",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Câu hỏi xác nhận một nội dung cụ thể trong hoạt động tuần tra, kiểm soát; source_visible hỗ trợ trực tiếp và đầy đủ câu trả lời khẳng định này.",
+        "defect": "none"
+      },
+      {
+        "id": "coverage_81878643fda5d2e0",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung câu trả lời thể hiện trọn vẹn mục đích và điều kiện thực hiện việc mở rộng, nâng cấp đường cao tốc theo đúng thông tin tại source_visible.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7158,
+    "completion_tokens": 225,
+    "total_tokens": 7383,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1024
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 14.97
+}

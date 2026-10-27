@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_953180a2c7fedc68f2c026ca",
+        "relation": "distinct",
+        "reason": "Left asks about how inspection fees are calculated for tanker trucks, CNG, and LPG fuel tanks with a cycle of 1 year or more, whereas right asks what must be done to re-inspect specialized machinery/equipment that failed technical safety and environmental protection standards."
+      },
+      {
+        "id": "dedup_9737a74871b42906d2ec5736",
+        "relation": "distinct",
+        "reason": "Left asks whether oversized motor vehicles exceeding facility capacity can be inspected outside the inspection center and what equipment conditions must be met, whereas right asks under which decisions from competent authorities an inspection center must cease inspection operations."
+      },
+      {
+        "id": "dedup_9e951e85e4d37ed7c8693e73",
+        "relation": "distinct",
+        "reason": "Left asks which documents constitute proof of origin for imported specialized machinery when electronic customs data is absent, whereas right asks where the vehicle registration and management system receives electronic customs data from for imported vehicles."
+      },
+      {
+        "id": "dedup_a0d45468c04b80b46350c9cb",
+        "relation": "distinct",
+        "reason": "Left asks about the maximum agreed fee for requested technical assessment inspections and the fee percentage for inspecting only the moving part of lifting equipment, whereas right asks what must be done to re-inspect specialized equipment that failed inspection."
+      },
+      {
+        "id": "dedup_a0ed7acb96d41ea69e78018b",
+        "relation": "distinct",
+        "reason": "Left asks about conditions and equipment requirements for offsite inspection of oversized motor vehicles, whereas right asks about the basis for an inspection facility to pay fees for printing and issuing inspection certificate and stamp blanks."
+      },
+      {
+        "id": "dedup_a1f441527f2a6f4bd372a585",
+        "relation": "distinct",
+        "reason": "Left asks how many parts make up an inspection certificate for motor vehicles and specialized machinery and what those parts are, whereas right asks what actions must be taken to re-inspect specialized machinery that failed inspection."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7820,
+    "completion_tokens": 584,
+    "total_tokens": 8404,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1268
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.67
+}

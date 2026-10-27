@@ -8,7 +8,7 @@ from unittest.mock import patch
 from tokenizers import Tokenizer
 
 from tools.data.coverage_expansion import (
-    extract_unique, merge_slot_manifest, validate_case, validate_judgment, validate_source_slot,
+    extract_unique, merge_slot_manifest, validate_case, validate_judgment, validate_source_slot, author_packet,
 )
 from tools.data.repair_reranker_dataset import TOKENIZER
 from tools.data import coverage_expansion as module

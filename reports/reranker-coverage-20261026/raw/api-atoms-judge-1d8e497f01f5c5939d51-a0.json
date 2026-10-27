@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-79-2024-BCA::dieu_33::khoan_7::diem_c::0254",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện trọn vẹn quy định về hồ sơ đăng ký đối với xe thế chấp do tổ chức tín dụng bán thu hồi nợ (cho cả trường hợp xe đã đăng ký và xe chưa đăng ký).",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0164"
+            ],
+            "reason": "Trùng khớp với nội dung đã được hỏi và trả lời trong câu hỏi s500_0164 về thành phần hồ sơ đăng ký xe thế chấp do tổ chức tín dụng bán thu hồi nợ."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0164"
+            ],
+            "reason": "Trùng khớp với nội dung câu hỏi s500_0164 về giấy tờ thay thế (văn bản xác nhận của tổ chức tín dụng) khi xe đã đăng ký bị mất chứng nhận đăng ký xe."
+          },
+          {
+            "index": 2,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định đầy đủ và chính xác về trách nhiệm thu hồi và các thành phần hồ sơ bổ sung đối với xe đã đăng ký, chưa được bao quát bởi s500_0164."
+          },
+          {
+            "index": 3,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung trích dẫn chính xác quy định bổ sung hồ sơ đối với trường hợp xe chưa đăng ký, chưa có trong danh sách câu hỏi hiện tại."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6417,
+    "completion_tokens": 507,
+    "total_tokens": 6924,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1296
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.5
+}

@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_c42fb23f0b669b82",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_fb3537aa9598c294"
+        ],
+        "reasons": [
+          "Câu hỏi được trả lời đầy đủ và chính xác dựa trên đoạn trích nguồn được cung cấp.",
+          "Trích dẫn trong fact hoàn toàn khớp nguyên văn với nguồn.",
+          "Nội dung câu hỏi phân biệt rõ trường hợp 'nhiều người đăng ký nhưng chỉ có một người tham gia' so với các trường hợp ở các query lân cận (chỉ có một người đăng ký hoặc nhiều người tham gia nhưng chỉ có một người trả giá)."
+        ]
+      },
+      {
+        "id": "coverage_fee20a85036eb84e",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_edf93ad618572b23"
+        ],
+        "reasons": [
+          "Nội dung câu hỏi được trả lời chính xác, đầy đủ từ nguồn cung cấp.",
+          "Trích dẫn verbatim từ nguồn, đúng phong cách noisy theo yêu cầu.",
+          "Phân biệt rõ ràng với các câu hỏi lân cận hỏi về nền đào hoặc các trường hợp khác."
+        ]
+      },
+      {
+        "id": "coverage_e162e7e6014448d3",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_054d6eed657c4df6"
+        ],
+        "reasons": [
+          "Câu hỏi và câu trả lời hoàn toàn phù hợp với nội dung định nghĩa về giấy vận tải trong nguồn.",
+          "Trích dẫn nguyên văn chính xác từ nguồn hiển thị.",
+          "Khác biệt về mục đích so với câu hỏi lân cận s500_0200 (hỏi về loại giấy tờ phải mang theo khi vận chuyển)."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13968,
+    "completion_tokens": 688,
+    "total_tokens": 14656,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2354
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.62
+}

@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-166-2024::dieu_27::khoan_1::0207",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện trọn vẹn quy định chuyển tiếp về thời hạn hoạt động đối với cơ sở đăng kiểm chưa đáp ứng quy định tại khoản 1 Điều 5.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nguyên tử trích xuất chính xác quy định về thời hạn tiếp tục hoạt động đến hết 31/12/2028, trích dẫn chuẩn xác và nội dung này chưa xuất hiện trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_3::khoan_11::0022",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích định nghĩa hoàn chỉnh khái niệm và vai trò biểu trưng của tem kiểm định.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Khái niệm tem kiểm định được trích xuất chính xác theo nguyên văn, đầy đủ điều kiện và chưa có câu hỏi nào trong danh sách bao hàm."
+          }
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_7::0046",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Văn bản trích đoạn chỉ chứa tiêu đề điều khoản, không có nội dung quy phạm để tạo nguyên tử pháp lý.",
+        "atoms": []
+      },
+      {
+        "id": "ND-168-2024::dieu_17::khoan_10::1013",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định đầy đủ các biện pháp xác minh phát hiện hành vi vi phạm cụ thể.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nguyên tử phản ánh đúng và đủ các phương thức xác minh vi phạm theo visible_passage, trích dẫn chính xác và chưa được đề cập trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_19::0464",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Văn bản trích đoạn chỉ là tiêu đề điều khoản, không chứa quy tắc xử phạt cụ thể.",
+        "atoms": []
+      },
+      {
+        "id": "ND-168-2024::dieu_34::khoan_1::0755",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu đầy đủ chế tài và ngoại lệ đối với hành vi không thực hiện đúng quy định trong giấy phép lưu hành.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Mức phạt tiền và ngoại trừ hành vi được trích xuất chính xác từ nguồn, mang nội dung mới so với các câu hỏi xử phạt vi phạm quá tải/quá khổ không có giấy phép hiện hành."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11024,
+    "completion_tokens": 939,
+    "total_tokens": 11963,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2271
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 41.86
+}

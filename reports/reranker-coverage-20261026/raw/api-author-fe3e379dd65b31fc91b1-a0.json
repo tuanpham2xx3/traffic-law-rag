@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_f2513dc089faf9d4",
+        "query": "Người điều khiển xe mô tô, xe gắn máy hoặc các loại xe tương tự mà sử dụng phù hiệu kiểm soát không do cơ quan có thẩm quyền cấp thì bị xử phạt vi phạm hành chính với mức phạt tiền là bao nhiêu?",
+        "answer": "Người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và xe gắn máy sử dụng phù hiệu không do cơ quan có thẩm quyền cấp bị phạt tiền từ 500.000 đồng đến 1.000.000 đồng.",
+        "required_facts": [
+          {
+            "fact": "Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy sử dụng phù hiệu không do cơ quan có thẩm quyền cấp.",
+            "quote": "1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển\nxe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe không có phù hiệu kiểm soát theo quy định hoặc có nhưng đã hết giá trị sử dụng hoặc sử dụng phù hiệu không do cơ quan có thẩm quyền cấp."
+          }
+        ]
+      },
+      {
+        "id": "coverage_1e8412ebc8243c77",
+        "query": "Theo quy định, xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam và xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch cần đáp ứng điều kiện gì?",
+        "answer": "Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam và xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch phải được cơ quan có thẩm quyền cấp phép.",
+        "required_facts": [
+          {
+            "fact": "Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam và xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch phải được cơ quan có thẩm quyền cấp phép.",
+            "quote": "Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch phải được cơ quan có thẩm quyền cấp phép."
+          }
+        ]
+      },
+      {
+        "id": "coverage_ef1d64f6dbc33daf",
+        "query": "Cơ sở đăng kiểm cấp chứng từ kiểm định như thế nào đối với xe sản xuất, lắp ráp trong nước có phiếu kiểm tra chất lượng xuất xưởng hoặc xe nhập khẩu có giấy chứng nhận (hoặc Thông báo miễn kiểm tra) chất lượng an toàn kỹ thuật và bảo vệ môi trường có nội dung khi tham gia giao thông đường bộ phải được phép của cơ quan quản lý đường bộ có thẩm quyền hoặc xe không tham gia giao thông?",
+        "answer": "Cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định.",
+        "required_facts": [
+          {
+            "fact": "Đối với xe sản xuất, lắp ráp trong nước có phiếu kiểm tra chất lượng xuất xưởng hoặc xe nhập khẩu có giấy chứng nhận (hoặc Thông báo miễn kiểm tra) chất lượng an toàn kỹ thuật và bảo vệ môi trường có nội dung khi tham gia giao thông đường bộ phải được phép của cơ quan quản lý đường bộ có thẩm quyền hoặc xe không tham gia giao thông, cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định.",
+            "quote": "Xe sản xuất, lắp ráp trong nước có phiếu kiểm tra chất lượng xuất xưởng hoặc xe nhập khẩu có giấy chứng nhận (hoặc Thông báo miễn kiểm tra) chất lượng an toàn kỹ thuật và bảo vệ môi trường có nội dung khi tham gia giao thông đường bộ phải được phép của cơ quan quản lý đường bộ có thẩm quyền hoặc xe không tham gia giao thông; xe quá tải trọng, quá khổ theo quy định về tải trọng, khổ giới hạn của đường bộ, cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14608,
+    "completion_tokens": 1036,
+    "total_tokens": 15644,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3961
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 36.66
+}

@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-DUONGBO-2024::dieu_64::khoan_1::diem_a::0623",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và độc lập về quyền từ chối xếp hàng hóa của người thuê vận tải.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trích dẫn chính xác, đầy đủ chủ thể, điều kiện và quyền hạn; các câu hỏi hiện có chỉ hỏi về nghĩa vụ cung cấp giấy tờ."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_83::0738",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích chỉ gồm tiêu đề và câu dẫn lửng, không có nội dung nhiệm vụ cụ thể.",
+        "atoms": []
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_29::khoan_1::diem_a::0038",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về giới hạn kéo xe và điều kiện an toàn đối với xe được kéo.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Đầy đủ quy tắc về số lượng, loại xe được kéo và ngoại lệ; câu hỏi s500_0061 chỉ hỏi về thanh nối cứng khi hệ thống hãm hỏng."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Đầy đủ điều kiện về người điều khiển và hệ thống lái của xe được kéo; chưa được bao hàm trong câu hỏi s500_0061."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P1::dieu_3::khoan_1::0019",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn văn bản chỉ là một khoản nguyên tắc chung cụt lửng, thiếu tiêu đề và chủ ngữ ngữ cảnh.",
+        "atoms": []
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_37::khoan_2::0130",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định mức giá khởi điểm đấu giá biển số xe độc lập và trọn vẹn.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trích dẫn đúng mức giá tối thiểu đối với biển số ô tô; danh sách câu hỏi hiện tại chưa đề cập."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trích dẫn đúng mức giá tối thiểu đối với biển số xe mô tô, xe gắn máy; danh sách câu hỏi hiện tại chưa đề cập."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_a::0239",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ nghĩa vụ kiểm tra an toàn xe trước khi tham gia giao thông để kinh doanh/vận chuyển hành khách, hàng hóa.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Khẳng định nghĩa vụ kiểm tra điều kiện bảo đảm an toàn của xe trước khi tham gia giao thông; các câu hỏi hiện có chỉ tập trung vào quy cách xếp hàng, kích thước vượt giới hạn và báo hiệu."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9312,
+    "completion_tokens": 1096,
+    "total_tokens": 10408,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1828
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.58
+}

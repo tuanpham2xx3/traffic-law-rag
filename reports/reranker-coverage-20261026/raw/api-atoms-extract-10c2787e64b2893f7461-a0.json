@@ -1,0 +1,154 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_1::0027",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích chỉ gồm tiêu đề và danh mục biểu giá (Biểu 3a) mà không có mức thu hay quy tắc pháp lý hoàn chỉnh.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_13::khoan_1::diem_a::0092",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về các thành phần cấu thành đất của đường bộ trong đất dành cho kết cấu hạ tầng đường bộ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Đất của đường bộ thuộc đất dành cho kết cấu hạ tầng đường bộ gồm phần đất để xây dựng công trình đường bộ và phần đất để bảo vệ, bảo trì đường bộ.",
+            "quote": "Đất của đường bộ gồm phần đất để xây dựng công trình đường bộ và phần đất để bảo vệ, bảo trì đường bộ",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "Xác định các thành phần của đất của đường bộ",
+            "subject": "đất của đường bộ",
+            "vehicle": "unknown",
+            "conditions": "thuộc đất dành cho kết cấu hạ tầng đường bộ",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định cơ bản về thành phần đất của đường bộ, chưa xuất hiện trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_14::khoan_1::diem_a::0098",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định nguyên tắc xác định phạm vi đất để bảo vệ, bảo trì đối với đường bộ có nền đắp ngoài đô thị.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Đối với đường bộ ngoài đô thị có nền đắp, phần đất để bảo vệ, bảo trì được xác định từ chân ta luy nền đường ra bên ngoài.",
+            "quote": "Đối với đường bộ có nền đắp, phần đất để bảo vệ, bảo trì được xác định từ chân ta luy nền đường ra bên ngoài;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "Xác định ranh giới phần đất để bảo vệ, bảo trì đối với đường bộ có nền đắp ngoài đô thị",
+            "subject": "đường bộ có nền đắp ngoài đô thị",
+            "vehicle": "unknown",
+            "conditions": "đường bộ ngoài đô thị có nền đắp",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Các câu hỏi hiện có chỉ hỏi về nền đào, cầu cạn, bến phà, hoặc trường hợp không thuộc điểm a, b, c; chưa hỏi về đường bộ có nền đắp."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_23::khoan_1::diem_a::0223",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Xác định đèn tín hiệu giao thông thuộc danh mục báo hiệu đường bộ được lắp đặt.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Báo hiệu đường bộ được lắp đặt bao gồm đèn tín hiệu giao thông.",
+            "quote": "Báo hiệu đường bộ được lắp đặt bao gồm:\n\na) Đèn tín hiệu giao thông;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "traffic_rules",
+            "intent": "Xác định đèn tín hiệu giao thông là loại báo hiệu đường bộ được lắp đặt",
+            "subject": "báo hiệu đường bộ",
+            "vehicle": "unknown",
+            "conditions": "none",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Nội dung quy định đèn tín hiệu giao thông thuộc các loại báo hiệu đường bộ được lắp đặt chưa được hỏi trong danh sách câu hỏi."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_25::khoan_1::0262",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ về các giai đoạn thực hiện và mục đích của việc tổ chức giao thông.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Tổ chức giao thông được thực hiện từ giai đoạn quy hoạch, đầu tư, xây dựng đến giai đoạn quản lý, vận hành, khai thác, sử dụng, bảo trì kết cấu hạ tầng đường bộ nhằm bảo đảm giao thông thông suốt, an toàn, hiệu quả.",
+            "quote": "Tổ chức giao thông được thực hiện từ giai đoạn quy hoạch, đầu tư, xây dựng đến giai đoạn quản lý, vận hành, khai thác, sử dụng, bảo trì kết cấu hạ tầng đường bộ nhằm bảo đảm giao thông thông suốt, an toàn, hiệu quả.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "traffic_rules",
+            "intent": "Xác định các giai đoạn và mục đích thực hiện tổ chức giao thông",
+            "subject": "công tác tổ chức giao thông",
+            "vehicle": "unknown",
+            "conditions": "none",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định bao quát về phạm vi giai đoạn và mục đích của tổ chức giao thông, chưa có câu hỏi nào trong danh sách đề cập."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_33::khoan_1::0353",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định điều kiện cấp phép và tuân thủ pháp luật khi thi công, sửa chữa đường bộ ở vị trí giao nhau đồng mức hoặc đi chung với đường sắt.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Khi thi công xây dựng, sửa chữa đường bộ ở nơi giao nhau đồng mức với đường sắt hoặc sửa chữa mặt cầu đường bộ đi chung với đường sắt thì phải được cấp phép theo quy định của pháp luật về đường sắt.",
+            "quote": "Khi thi công xây dựng, sửa chữa đường bộ ở nơi giao nhau đồng mức với đường sắt, sửa chữa mặt cầu đường bộ đi chung với đường sắt phải được cấp phép theo quy định của pháp luật về đường sắt;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "Quy định về cấp phép khi thi công xây dựng, sửa chữa đường bộ giao nhau đồng mức hoặc đi chung với đường sắt",
+            "subject": "hoạt động thi công xây dựng, sửa chữa đường bộ",
+            "vehicle": "unknown",
+            "conditions": "thi công xây dựng, sửa chữa đường bộ ở nơi giao nhau đồng mức với đường sắt, sửa chữa mặt cầu đường bộ đi chung với đường sắt",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Các câu hỏi hiện tại chỉ khai thác khoản 2 và khoản 3 Điều 33, chưa khai thác nghĩa vụ cấp phép tại khoản 1."
+          },
+          {
+            "fact": "Trường hợp thi công xây dựng, sửa chữa đường bộ ở nơi giao nhau đồng mức hoặc đi chung với đường sắt mà thực hiện trên đường bộ đang khai thác thì còn phải thực hiện theo quy định tại Điều 32 của Luật Đường bộ.",
+            "quote": "trường hợp thi công xây dựng, sửa chữa trên đường bộ đang khai thác còn phải thực hiện theo quy định tại Điều 32 của Luật này.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "Nghĩa vụ áp dụng quy định thi công trên đường bộ đang khai thác đối với đoạn giao cắt hoặc đi chung với đường sắt",
+            "subject": "hoạt động thi công xây dựng, sửa chữa đường bộ",
+            "vehicle": "unknown",
+            "conditions": "thi công xây dựng, sửa chữa trên đường bộ đang khai thác",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định dẫn chiếu áp dụng Điều 32 khi thi công trên đường bộ đang khai thác chưa được câu hỏi nào đề cập."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12529,
+    "completion_tokens": 2154,
+    "total_tokens": 14683,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6365
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 57.67
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_0671a4813cb216073eb07e30",
+        "relation": "distinct",
+        "reason": "The queries address entirely different subjects: the left query asks about road traffic safety audits (who performs it and purpose of field inspection), whereas the right query asks about the phases and purpose of traffic organization under Article 25 of the Law on Road 2024."
+      },
+      {
+        "id": "dedup_0ae1a6ef2d11dd6e8817b7fa",
+        "relation": "distinct",
+        "reason": "The left query cites a specific provision of Decree 168 (point a, clause 2, Article 6), while the right query asks about the minimum starting price for auctioning a car license plate under Article 37 of the Law on Road Traffic Order and Safety 2024."
+      },
+      {
+        "id": "dedup_0d3dff0562846105275a1117",
+        "relation": "distinct",
+        "reason": "Although both relate to Article 11 of Circular 79/2024/TT-BCA, the left query concerns required vehicle specifications in confiscation decisions for confiscated vehicles, while the right query concerns origin certification documents for imported special-use machines lacking electronic customs data."
+      },
+      {
+        "id": "dedup_10f27f5d442c54a8d0c6b8e2",
+        "relation": "distinct",
+        "reason": "The left query asks whether motor vehicle inspection must take place where the vehicle is registered, whereas the right query asks under which competent authority decisions an inspection center must cease inspection activities pursuant to Decree 166/2024."
+      },
+      {
+        "id": "dedup_125ac02dcd059a19efe22f34",
+        "relation": "distinct",
+        "reason": "The left query searches for vehicle registration under Decree 168, while the right query asks what must be done to re-inspect special-use machines that failed inspection under Circular 08/VBHN-BTC-2023."
+      },
+      {
+        "id": "dedup_130bd194ebe013624683603b",
+        "relation": "distinct",
+        "reason": "Both reference Article 4 of Circular 08/VBHN-BTC-2023, but they ask for distinct legal rules: the left query asks about the service fee calculation rule when re-inspection occurs after 7 days, whereas the right query asks what actions (maintenance/repair) must be taken to qualify for re-inspection after failing."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7269,
+    "completion_tokens": 594,
+    "total_tokens": 7863,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1748
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.38
+}

@@ -1,0 +1,809 @@
+{
+  "reviewer": "Codex",
+  "reviewer_type": "Codex_manual",
+  "integration_mode": "Mechanical integration of actual per-query reviews; no fabricated manual or API verdict.",
+  "scope_sha256": "3185e832595071a6df0137ba903bda3f586f241487122efe7a6c0b9093af8df1",
+  "sample_review_ids": [
+    "coverage_019429c486407b3e",
+    "coverage_033cc31b3184e60e",
+    "coverage_03a185bfd2b35a96",
+    "coverage_0bfa062e9a96d187",
+    "coverage_16fe5047a20bdc0c",
+    "coverage_1d5a59c816795db8",
+    "coverage_1e8412ebc8243c77",
+    "coverage_1f126dc6012109bc",
+    "coverage_21c17635937871b7",
+    "coverage_2289eb6106698c7b",
+    "coverage_23c2918a937a536f",
+    "coverage_2a6e2b2b9bbb1d82",
+    "coverage_2af3b557d8571349",
+    "coverage_2bf63f8187612cc7",
+    "coverage_2cda604b90c139e0",
+    "coverage_35afe46a001ac0e4",
+    "coverage_397777a6706910ba",
+    "coverage_443d08aaa3ce2340",
+    "coverage_459a387f4aa8b9c3",
+    "coverage_49a26dddc8b69a59",
+    "coverage_4eea6dbbd0a48fd2",
+    "coverage_507ebb5fdcf18c62",
+    "coverage_55a973b0318e9c25",
+    "coverage_586778d8dbd1c177",
+    "coverage_623396fdcdc0c0e3",
+    "coverage_657572204361d3cd",
+    "coverage_6847c98d45c75e9f",
+    "coverage_7019616b3be6211a",
+    "coverage_70435219b46c8ff4",
+    "coverage_7693d9d003e094a7",
+    "coverage_773e0c81158df3ae",
+    "coverage_79fd41ef083731ed",
+    "coverage_7b4b19856145726f",
+    "coverage_7f206a59f1806268",
+    "coverage_80498d876ec1e88e",
+    "coverage_861ab60ed0e98620",
+    "coverage_8f8c6e21ddc1e5c5",
+    "coverage_90370ff70c8f1d0d",
+    "coverage_9077fcdc9923ae7b",
+    "coverage_92a922583fca3bbd",
+    "coverage_9354827f4f107409",
+    "coverage_96605bd6b4a2351e",
+    "coverage_96e1293efcf218b0",
+    "coverage_98d7e29531601f6a",
+    "coverage_a7df8ff4365a1ccd",
+    "coverage_ac33062815e33899",
+    "coverage_ac77a6f6c0493fc6",
+    "coverage_adaf33e211e0a68e",
+    "coverage_b1561018e573fc64",
+    "coverage_c0323fbb8aa1ea4c",
+    "coverage_c05366986f3b26a8",
+    "coverage_c42fb23f0b669b82",
+    "coverage_c9442ce6a235bad3",
+    "coverage_cedcdf33c2b2f6f5",
+    "coverage_d84ec382be8be1ac",
+    "coverage_de86b3698565d80f",
+    "coverage_e162e7e6014448d3",
+    "coverage_e35e80dcd225462b",
+    "coverage_e5011d79e583e973",
+    "coverage_e934374873f14360",
+    "coverage_ed5e74e476b02bd8",
+    "coverage_ef1d64f6dbc33daf",
+    "coverage_f05f25a52bbebb22",
+    "coverage_f2513dc089faf9d4",
+    "coverage_f2d1d5fb7b9aa988",
+    "coverage_f9c34cae6ebfa12f",
+    "coverage_fee20a85036eb84e"
+  ],
+  "judgments": [
+    {
+      "id": "coverage_019429c486407b3e",
+      "positive_sha256": "2fa6f700cbd97ffc13fab73ce9b295e31eddc4fe19d0652dc6a9b120d38580c7",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query asks authority for construction of driver/specialized-machine-operator health databases. The visible clause expressly assigns this to the Health Minister. Baseline questions ask health standards and examination authority, a different regulated activity despite the same authority.",
+      "hard_negative_ids": [
+        "coverage_019429c486407b3e::neg::17d55d76d8bdb3ad"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_033cc31b3184e60e",
+      "positive_sha256": "7385ee3aa86657baaf76ccfea6ae55a5b6d1595e0a75eba0f9f2674865e13907",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. A specific yes/no question about traffic signals can be answered by one list item; it does not request an exhaustive list of road signals.",
+      "hard_negative_ids": [
+        "coverage_033cc31b3184e60e::neg::d101217164014182"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_03a185bfd2b35a96",
+      "positive_sha256": "3c4b33740b41691e989a4a9b7fe8c96a407589b1d2e32d0a09cb65f199fe6fb0",
+      "positive_supported": false,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query includes bridges and other structures generally, but the answer omits the separate rule for viaducts/elevated bridges in the same runtime passage. The general fact is not complete for the requested scope.",
+      "hard_negative_ids": [
+        "coverage_03a185bfd2b35a96::neg::a14351118bfe1fda"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_0bfa062e9a96d187",
+      "positive_sha256": "657555d3e84405ef4df605eba26d334762db0a7e7665c56c5eae1d03e7c5ad64",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The transition condition and 31 December 2028 deadline match the source. This is source-relative only, not current-law verification. The phrase this Decree should be replaced by an explicit document name for standalone presentation.",
+      "hard_negative_ids": [
+        "coverage_0bfa062e9a96d187::neg::6e28b6f88fc2fe08"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_16fe5047a20bdc0c",
+      "positive_sha256": "634615c5234e3c2a2f915332e336a253dbf3cbc783384094f3c7d614a3403158",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The question asks which decisions require inspection operations to stop. Suspension/withdrawal and both certificates are included; the separate return procedure is not asked.",
+      "hard_negative_ids": [
+        "coverage_16fe5047a20bdc0c::neg::6e28b6f88fc2fe08"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_1d5a59c816795db8",
+      "positive_sha256": "28fab48edf880b9899d43cf9b9908ad59bb95ff5d2518f05ecb194e4250c9aba",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The road-freight hirer and right to reject loading when the vehicle differs from the agreement are explicit. The actor is not confused with the carrier.",
+      "hard_negative_ids": [
+        "coverage_1d5a59c816795db8::neg::977c8fdf78b87098"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_1e8412ebc8243c77",
+      "positive_sha256": "e93c2a00c946a4b957f73cc25aa204b17a8a44e724e102912d04ff38603aeaa0",
+      "positive_supported": false,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. FALSE_ACCEPT_INCOMPLETE: The broad query asks what conditions the two foreign-vehicle categories must meet. Permission is necessary but Article55 siblings also require Vietnamese-law/treaty compliance and permitted area/route/time; right-hand-drive cars require convoy/support. Runtime contains only permission. No query narrowing to the licensing requirement excludes those additional conditions. Siblings reveal incompleteness but cannot repair positive support.",
+      "hard_negative_ids": [
+        "coverage_1e8412ebc8243c77::neg::eb1cfffe86280ca9"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_1f126dc6012109bc",
+      "positive_sha256": "568378a5c81a6e3329e83eb1a36f63afcba5068ba572bd8d2958a6794b3f9edc",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The annual-rate-times-cycle-years formula explicitly applies to tank/CNG/LPG containers with cycles of at least one year. No missing price-table cells were invented. Distinct from prior retest and lifting-device questions.",
+      "hard_negative_ids": [],
+      "hard_exemption_reason": "Toàn bộ 7 ứng viên trong tập khai thác hữu hạn đã được kiểm tra: các đoạn hard_fd58ddb555ead27cbf59aa4c, hard_9710bcac38170ab4c2f077b8, hard_1703d40abaa70cfc5f4c4cc7, hard_a0e3bb2de8363549923a4ae3 và hard_042c04093910ccec7dbb2197 đều là negative dễ không liên quan đến giá kiểm định bình xi téc/CNG/LPG; hai đoạn hard_8f3f039ffc76092e68d9e1f5 và hard_1753e3fec690356637dabecf là tài liệu hỗ trợ đầy đủ (positive) chứ không phải negative. Do không tồn tại ứng viên nào là hard negative không hỗ trợ có khả năng gây nhầm lẫn, chấp thuận miễn trừ trong phạm vi khai thác hữu hạn này."
+    },
+    {
+      "id": "coverage_21c17635937871b7",
+      "positive_sha256": "a238f416dabf2e60913e65e5ab28b43429069d44b45e6c5f61d67d3ba3f044ce",
+      "positive_supported": false,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. Reject false acceptance. The broad question asks what the owner must do for the exchange procedure, but the answer/fact stops after declaration, dossier and fee. The same visible passage requires bringing modified or repainted vehicles for inspection. No query restriction excludes those vehicles. The omitted duty is relevant and baseline s500_0266 separately covers it. Visible quotes do not make this answer complete. Scope gate rejects this revision.",
+      "hard_negative_ids": [
+        "coverage_21c17635937871b7::neg::5ee9a73c7e9e57a1"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_2289eb6106698c7b",
+      "positive_sha256": "547f36f52d1220aefc379d556751dd0e48360e1261b1f10203d1a35e0ee5139d",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query asks which document types are signed, not all international-cooperation activities. Treaties and international agreements are explicitly supported.",
+      "hard_negative_ids": [
+        "coverage_2289eb6106698c7b::neg::3dc25f6dc1c586af"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_23c2918a937a536f",
+      "positive_sha256": "524d63c38d5146eec695a58a26938b0f77f5bdbf8f2654ff546a550493277355",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The two components, certificate and inspection stamp, apply to paper/electronic forms and are explicit. This is a component question rather than a certificate definition.",
+      "hard_negative_ids": [],
+      "hard_exemption_reason": "Cả 3 ứng viên trong tập khai thác hữu hạn đều đã được đánh giá chi tiết: hard_42d8e8d4d48292dd4399e685 và hard_51ad42acb4f631c1215f3a1c (quy định về xây dựng đường gom, đường nhánh), hard_550b65795a9c931ec3d981e1 (quản lý biểu mẫu đăng ký xe) đều là negative dễ, không chứa nội dung hay cấu trúc gây nhầm lẫn về thành phần giấy chứng nhận kiểm định xe. Đủ điều kiện cấp miễn trừ cho phạm vi khai thác hữu hạn này dù không bảo đảm trên toàn bộ kho tài liệu."
+    },
+    {
+      "id": "coverage_2a6e2b2b9bbb1d82",
+      "positive_sha256": "9523120905fa4a8464dc80faef8563d394155bb1c40e1fb53a8678baca3f18a7",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The question specifically asks the purposes of the intelligent traffic management system. All data integration/storage/analysis, infrastructure management, transport/electronic payment and intelligent-service purposes are visible. Data recipients in the final clause are a separate intent, already in baseline s500_0369.",
+      "hard_negative_ids": [
+        "coverage_2a6e2b2b9bbb1d82::neg::16a41b51953ead5f"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_2af3b557d8571349",
+      "positive_sha256": "e9833c28ab571bccc56018e535d5a0b34fa66ef9b5ccc305b19924a144ae3df2",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query explicitly concerns submission/declaration at the new-address registration office. Visible inherited scope establishes relocation outside the old office jurisdiction; point b gives declaration and file-confirmation submission. Point a concerns obtaining that confirmation from the former office, a different location/stage. Baseline covers the former-office stage and does not duplicate this intent.",
+      "hard_negative_ids": [
+        "coverage_2af3b557d8571349::neg::26889589a885dda2"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_2bf63f8187612cc7",
+      "positive_sha256": "bf9150e376052c4f34cbac3d6519b81617e2307241635f3c71bbd81767868eed",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The question targets the components of road land, not all infrastructure land. Both requested components appear in point a.",
+      "hard_negative_ids": [
+        "coverage_2bf63f8187612cc7::neg::76ca3c1b73c7c40c"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_2cda604b90c139e0",
+      "positive_sha256": "48c3f1998e7fd9bb784ce15ae3bff3989b1069a91e9a4e2b17e27f6a96324523",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. All requested stages and the three goals of continuity, safety and efficiency appear in the source. This differs from lane/speed organization details.",
+      "hard_negative_ids": [
+        "coverage_2cda604b90c139e0::neg::e696e48ffba9d451"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_35afe46a001ac0e4",
+      "positive_sha256": "a60dd17390f435f9ab08526ddad7e25b5f0691302364b8cd46218c3d25b80141",
+      "positive_supported": false,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query broadly asks which highway types attract state tolls, while the passage/answer covers only public-investment point a. Sibling point b adds other investment forms after contract completion and state handover. The passage cannot support the implied complete enumeration. Scope gate rejects this revision.",
+      "hard_negative_ids": [
+        "coverage_35afe46a001ac0e4::neg::788678e9c0b3ed4c"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_397777a6706910ba",
+      "positive_sha256": "ca395d9d8bc2c2535dff21293f4685804515a780aab32ae2a4e3950f21c620dd",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query asks the functions of kilometre markers. Management, incident location and distance identification are supported; installation spacing and its exceptions are not requested.",
+      "hard_negative_ids": [],
+      "hard_exemption_reason": "Trong phạm vi tập ứng viên hữu hạn được khai thác, cả 3 ứng viên đều đã được thẩm định và xác nhận là negative dễ, không có khả năng gây nhầm lẫn: hard_8fb2d5162431c8f03b046e10 (trách nhiệm sử dụng chứng chỉ thẩm tra viên), hard_e71687972a89e3d836e60584 (khái niệm trạm thu phí) và hard_7983e4346b313935cad61813 (kê khai đăng ký xe trực tiếp) hoàn toàn không đề cập đến mục đích hay tác dụng của cột Km. Miễn trừ được cấp dựa trên giới hạn tập khai thác đã cung cấp."
+    },
+    {
+      "id": "coverage_443d08aaa3ce2340",
+      "positive_sha256": "5385e859a90b595bbe7c646056472924e0c48a061c2cd0d5e0f660f9581ea603",
+      "positive_supported": false,
+      "semantic_novelty": false,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. NEEDS_SCOPE_REVIEW: Query mentions a quality/safety/environment certificate for factory-to-port travel but omits the factory quality-inspection document named alongside it in the source and fact. It is not established from this runtime alone whether those documents are alternatives by vehicle class or a combined qualifying condition. Do not silently assume equivalence or broaden the query. The15day term and one15day extension themselves are quoted correctly. Novelty remains unresolved or duplicated; not admitted.",
+      "hard_negative_ids": [],
+      "hard_exemption_reason": "Within the finite mined candidate pool for coverage_443d08aaa3ce2340, all candidates have zero support and do not constitute confusable hard negatives: hard_0aa1206eaeab9b9e6f9bc5cc governs driver license age requirements; hard_440b8ec876eb79e5786e9839 is a general instruction against altering printed form templates; and hard_c4be4513786635b73ba68579 specifies road marking classifications. None relate to the validity period or extension of temporary registration certificates for factory-to-port vehicle movements. Exemption is granted strictly within this finite pool without asserting an exhaustive corpus-wide absence."
+    },
+    {
+      "id": "coverage_459a387f4aa8b9c3",
+      "positive_sha256": "8590265602cb1f95cd10be21d9458c39ab76109284e3544213bf29a47bbf89d7",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query asks which documents are abbreviated as a confiscation decision. All three types are given; vehicle characteristics and intact-condition requirements are separate intents.",
+      "hard_negative_ids": [
+        "coverage_459a387f4aa8b9c3::neg::d5f9205389029129"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_49a26dddc8b69a59",
+      "positive_sha256": "9d35a04ad57b073e729207f376773de30ca26b249181f8685473922ce00a2519",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The source-relative query asks only whether Ministry of National Defence vehicles are excluded. The complete exclusion, both vehicle categories and ministry are explicit. Clause1 lists procedures rather than narrowing the exclusion. This is relative reading of this Circular, not independent identification or current-law verification.",
+      "hard_negative_ids": [
+        "coverage_49a26dddc8b69a59::neg::463027c40d7f92c6"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_4eea6dbbd0a48fd2",
+      "positive_sha256": "76e32ce526eacfc8cec42d41516295acab3188446e0e4d5afbc505c8b6198a9e",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. Railway law supports the requested permit-law question at level crossings. The required fact also includes shared bridges beyond the query; it should be narrowed during a fact revision.",
+      "hard_negative_ids": [
+        "coverage_4eea6dbbd0a48fd2::neg::2d3fe1ed07a15fca"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_507ebb5fdcf18c62",
+      "positive_sha256": "f025bb42f8f5436e80eb12a3da4950ddb1d5122b33ba2344ee61e6dede45a6c1",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The server connection, data security and connection/edit logs are supported. This differs from prior questions about examinee computers, WAN access and software approval.",
+      "hard_negative_ids": [
+        "coverage_507ebb5fdcf18c62::neg::e487fab573dc396f"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_55a973b0318e9c25",
+      "positive_sha256": "a2a7d19e9c3194c081f75b491f8063a81dcc4310c4a4c1bdf5e407731abc430e",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. Full room coverage, image storage, security and prevention of unauthorized access are supported. This differs from computer/WAN requirements.",
+      "hard_negative_ids": [
+        "coverage_55a973b0318e9c25::neg::e95e14b9958e7195"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_586778d8dbd1c177",
+      "positive_sha256": "e2e4c5d4ed754043bce370dedd97b7c2561aa6b6e708eac2dacdd36b49ad54e7",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query explicitly limits motorway characteristics to entry/exit points, equipment and protective fences. These are all visible together with continuity/safety/journey aims. It does not ask the full definition. Baseline separately asks median/grade separation and permitted vehicle categories.",
+      "hard_negative_ids": [],
+      "hard_exemption_reason": "Within the finite mined candidate pool for coverage_586778d8dbd1c177, all candidates were evaluated: hard_20261a0c20d77e1d38216779 is an empty heading ('6. Đường cao tốc.') lacking substantive text; hard_4ba453b8584afa809ab6e57d regulates online temporary vehicle registration declarations; and hard_5a334a45c083b88138b745c1 concerns vehicle inspection equipment placement. None provide partial support or present a confusable hard negative regarding expressway entry/exit points, safety fences, and operational equipment. Exemption is granted solely for this finite mining pool and does not preclude the existence of hard negatives in the wider unmined corpus."
+    },
+    {
+      "id": "coverage_623396fdcdc0c0e3",
+      "positive_sha256": "fd3fece2bda46bb8e0a1d164a04b87982245318d61c13b6b7bdd7ab08f33a233",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The concession payment must enter the state budget. It is correctly distinguished from fee revenue collected during the concession contract and its revenue-sharing exception.",
+      "hard_negative_ids": [
+        "coverage_623396fdcdc0c0e3::neg::5b63fad9a3c2d9b0"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_657572204361d3cd",
+      "positive_sha256": "a9ab96176b8d38e8e93a5e8996a2cb40bbfea70cea8c1a0f7ae4b3c227f7a999",
+      "positive_supported": false,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. NEEDS_SCOPE_REVIEW: The query is restricted to placement, so protective-layer construction is not automatically a requested fact. However, the visible source also expressly requires the front face of the stamp to point outward, which the answer omits. This is an installation/placement condition for the same vehicle types. Do not accept until the narrower scope and complete placement answer are adjudicated under a new revision if changed. The terminal query also uses point a of this clause without identifying the clause; its substantive excluded cab/windscreen vehicle category is absent from runtime. This adds unresolved scope context and prevents a self-contained PASS.",
+      "hard_negative_ids": [
+        "coverage_657572204361d3cd::neg::996b21256ee3631d"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_6847c98d45c75e9f",
+      "positive_sha256": "ee8008e31a2b0205a56f9e7a5946f21637a5b21ab4ef14693667b7592bc90eb7",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query asks the minimum age for a moped, not all eligibility or licence requirements. The visible point directly gives16years. Other age bands concern different vehicles/licence classes; health conditions are a separate intent. Same-group baseline concerns health-rule authority.",
+      "hard_negative_ids": [
+        "coverage_6847c98d45c75e9f::neg::8704441e79bf26e0"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_7019616b3be6211a",
+      "positive_sha256": "ed1738cfde5bec7ab1d1796d1efe947d0417a3f6fb58d9ad2de5c33d0ff8db29",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query singles out the check before entering road traffic. Point a states that timed duty and the vehicle/transport scope in the inherited introduction. Sibling points regulate documents, loading, securing and signals rather than changing this explicitly timed check. Baseline concerns loading and signals.",
+      "hard_negative_ids": [
+        "coverage_7019616b3be6211a::neg::b46ca9fcabeefbce"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_70435219b46c8ff4",
+      "positive_sha256": "c59f31ab448f6332769f1c9a265c874068b23791e113242938272c8658cb254c",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The permission to combine terminals, parking and rest stops with commercial-service investment is explicit. Charging duties in the same point and technical construction duties in siblings are different intents. Baseline charging question is not equivalent to this permission.",
+      "hard_negative_ids": [
+        "coverage_70435219b46c8ff4::neg::7510e52c23bac720"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_7693d9d003e094a7",
+      "positive_sha256": "7e8383c5e4a1b5f4b8759f92fdb57e30162b961ac00127147473fae279ae2fb7",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The Ministry of Public Security is explicitly the lead authority for implementing international cooperation. This differs from assisting the Government in treaty negotiation/signing.",
+      "hard_negative_ids": [
+        "coverage_7693d9d003e094a7::neg::a7afd60685aa521e"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_773e0c81158df3ae",
+      "positive_sha256": "07e1932559e6d28e7f36de6281accf7481a88e0ff50647fa8f794729b26a729e",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The training provider, noncompliance with the framework curriculum and withdrawal consequence are explicit. The form reference is normative, not fabricated filled-form data.",
+      "hard_negative_ids": [
+        "coverage_773e0c81158df3ae::neg::15d8ed0308aaf85d"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_79fd41ef083731ed",
+      "positive_sha256": "2684bf9dcec3ed62504052978f104decc6637627701bbe36a65dcc2223f79254",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The stamp definition as a road-participation symbol for certified vehicles is supported, distinct from certificate components or the certificate definition.",
+      "hard_negative_ids": [
+        "coverage_79fd41ef083731ed::neg::d3378de3c1ca57d6"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_7b4b19856145726f",
+      "positive_sha256": "10d253d21717b79607969c9517dceb1f89eab0c36093a7261583c7d45eaefabc",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The question asks location and purpose, not every technical construction condition. The visible point gives district-or-higher administrative urban centres, other necessary areas and public passenger transport. Technical standards and charging infrastructure in siblings are different intents. Baseline concerns charging, parking categories and load-control use.",
+      "hard_negative_ids": [
+        "coverage_7b4b19856145726f::neg::5342cd06df3d3e76"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_7f206a59f1806268",
+      "positive_sha256": "5cb8c18d5e1b0c88b4f14dbf84e18b29667099563a83adeda0b1386762a63fef",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The queried missing road-traffic-law training certificate is explicitly one disjunct of the visible 4,000,000-6,000,000 VND sanction. Other credentials are different offense conditions; the question does not ask for all offenses. Baseline questions ask missing operator qualifications or depleted licence points, not this training certificate.",
+      "hard_negative_ids": [
+        "coverage_7f206a59f1806268::neg::1d819ec217e3dd65"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_80498d876ec1e88e",
+      "positive_sha256": "697f17fc6d9233cb79c087e2a992d2e10ee00f4013f152bf5a28d573a8145dd6",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query specifically asks design/construction requirements. Clause1 supplies the full sustainable-design, climate, technical-standard, flood-drainage and disaster-prevention list. Clause2 siblings concern roads already in use. Same-group baseline concerns operating-road disaster response.",
+      "hard_negative_ids": [
+        "coverage_80498d876ec1e88e::neg::f063c615c6003d58"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_861ab60ed0e98620",
+      "positive_sha256": "3df1aa75509f1e0778b0ce0a4453233bcf7b8f0db7b958db432a476ed4f53b83",
+      "positive_supported": false,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The broad when-may-a-car-tow query requires complete conditions. The answer omits the towed-vehicle driver and effective steering condition in the same passage and later sibling conditions, while retaining an unresolved Article 53(3) exception. It is not source-complete for a standalone query.",
+      "hard_negative_ids": [
+        "coverage_861ab60ed0e98620::neg::d7ba37e9b6cdf6fa"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_8f8c6e21ddc1e5c5",
+      "positive_sha256": "7ef957e59422a0a932542bd74e883649fd266dc0df6da4211399e68a70075b63",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The inherited opening states state-budget revenue and point a specifies cars. The noisy query targets that vehicle class rather than all revenue sources.",
+      "hard_negative_ids": [],
+      "hard_exemption_reason": "Trong phạm vi khai thác hữu hạn đã cung cấp, tất cả 3 ứng viên đã được rà soát và đều là negative không gây nhầm lẫn: hard_672ed78c1043e51db9b52742 (báo cáo thẩm định tài chính dự án), hard_89592029647fbc4d04d86fe1 (quản lý biểu mẫu Công an) và hard_b30a4203d7747e445c883b76 (hồ sơ xe bị tịch thu) đều khác biệt hoàn toàn với quy định về phí sử dụng đường bộ đối với xe ô tô. Không có ứng viên zero-support confusable nào, chấp thuận miễn trừ cho tập khai thác cụ thể này."
+    },
+    {
+      "id": "coverage_90370ff70c8f1d0d",
+      "positive_sha256": "a4c26cf49c23d848b4ff0099e4c30de9864b0747a85eb347e6e901c6f240e39d",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query explicitly selects the adjoining-building condition. The boundary rule is fully stated and does not require resolving the preceding cross-reference.",
+      "hard_negative_ids": [
+        "coverage_90370ff70c8f1d0d::neg::5f9dd5645c5345a0"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_9077fcdc9923ae7b",
+      "positive_sha256": "d9e58446cd68f353ef84295a2ba12852db0c811cab9023055e75adcce5b768ef",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query specifically asks convoy and support, and the visible inherited scope plus point c directly requires convoy and people/vehicles providing support and traffic guidance. Licensing, routes and organizer duties in siblings are separate intents. It does not purport to answer all foreign-vehicle conditions.",
+      "hard_negative_ids": [
+        "coverage_9077fcdc9923ae7b::neg::4e9c205ef9f0650a"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_92a922583fca3bbd",
+      "positive_sha256": "06709591cb3b6b9b35bdba2971c3de3c3e727ed47d341328794001df7ab1f7ac",
+      "positive_supported": false,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. FALSE_ACCEPT: The question broadly asks how the inspection establishment must handle lost stamps or stamps plus certificates. The answer covers receipt and posting only. The same visible passage requires conditional reissue in the day when the owner returns after15days with the receipt and the stamp remains missing. The query does not restrict itself to initial receipt/posting. Baseline separately covers the15day condition; that does not make this broad answer complete.",
+      "hard_negative_ids": [
+        "coverage_92a922583fca3bbd::neg::a321ce3bc838f141"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_9354827f4f107409",
+      "positive_sha256": "425e79c78533d5b7bc0ecd493bd336f0588225cae305fd2cc34971eab7cdacc6",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The certificate definition distinguishes technical/environmental compliance for motor/specialized vehicles from emission compliance for motorcycles/mopeds. The actor categories are preserved.",
+      "hard_negative_ids": [
+        "coverage_9354827f4f107409::neg::9fb497aa8da42ef1"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_96605bd6b4a2351e",
+      "positive_sha256": "a703e3b600d4a34617eeb27282a2c26c14eeb0e1949aafa45765a3dc980053d2",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The question asks only what failed-inspection motor vehicles must do before retesting. Maintenance and repair are explicitly supported; later fee branches are outside the requested intent.",
+      "hard_negative_ids": [
+        "coverage_96605bd6b4a2351e::neg::2081ff88f5a1465f"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_96e1293efcf218b0",
+      "positive_sha256": "b83dc1ed2e1182ed6ea1c9c387406903b6681bf0e6cbae6d9c8cca0965089634",
+      "positive_supported": false,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The same branch lists origin declarations, temporary-import papers and specialized-vehicle certificates. The query asks all origin documents for specialized imported vehicles but the answer retains only the last category. The visible passage does not establish that the earlier papers are excluded for this actor. Narrow or review the query rather than infer exclusivity. Scope gate rejects this revision.",
+      "hard_negative_ids": [
+        "coverage_96e1293efcf218b0::neg::97138561949c9d27"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_98d7e29531601f6a",
+      "positive_sha256": "4fa62301c1b07f0aa28d937a9dfbf52cc79980ba05712d61cc3ccc679690e917",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The visible clause names the inspection establishment as price setter and the ministerial maximum as ceiling. Other clauses concern excluded costs, special requests and repeat inspections. Same-group baseline contains no equivalent price-setting intent.",
+      "hard_negative_ids": [
+        "coverage_98d7e29531601f6a::neg::712079039814a9be"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_a7df8ff4365a1ccd",
+      "positive_sha256": "b3b903368fb9d8b7341425d548e88f9ba1efb1b5cae6bb7839b033ae17a8ebe0",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query asks parking-facility locations. The visible point gives the complete urban, suburban, town, high-traffic-road and other-necessary-area list. Categories later in the point and technical standards in siblings are different intents. Baseline s500_0206 asks categories, not locations.",
+      "hard_negative_ids": [
+        "coverage_a7df8ff4365a1ccd::neg::a695cf3b42da572b"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_ac33062815e33899",
+      "positive_sha256": "1f2cce706d5678a2e20b68252c16ac9cbdb74355879b0aad792e6e55e75559ee",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The question asks storage forms and qualitative storage requirements. The visible clause includes paper/electronic records, inspection images, completeness, scientific organization, safety and retrieval. Sibling contents and retention periods are separate dimensions, not asked as a full dossier inventory or storage duration. Baseline only asks particular stored quality documents.",
+      "hard_negative_ids": [
+        "coverage_ac33062815e33899::neg::a4fd39decf04f72a"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_ac77a6f6c0493fc6",
+      "positive_sha256": "56b24e9d65d4de1bd5f4b750a791f1956a8bd4a737549bb61fb06e6e8db13394",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The question asks the document-carrying requirement, not a list of named papers or every cargo-transport duty. The inherited introduction identifies automobile cargo transport and driver, and point a directly requires carrying all legally required papers. Other points regulate safety checks, loading and signals. Baseline concerns bulk cargo covering/height.",
+      "hard_negative_ids": [
+        "coverage_ac77a6f6c0493fc6::neg::cb24464e76c2df83"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_adaf33e211e0a68e",
+      "positive_sha256": "3abeb88c310391f0dfe603a7be3d77b78af22fa340ecc2d97989348d888b4425",
+      "positive_supported": false,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. NEEDS_CONTEXT: Money and literal carve-out match, but this Article and excluded points are not identified substantively in the runtime text. The article heading restricts the regulated oversized/overweight/tracked-vehicle driver scope, absent from both query and runtime passage. Do not fill these restrictions from metadata or sibling text. Explicitly repeating an unresolved reference is not a verified self-contained scenario.",
+      "hard_negative_ids": [],
+      "hard_exemption_reason": "Within the finite mined candidate pool for coverage_adaf33e211e0a68e, all candidates were verified to have zero support and are non-confusable: hard_dec5f099a16bfe3aec19c7db addresses failure to inspect warned vehicles; hard_e7a838836e370b4739ddc3c6 regulates registration validity periods for diplomatic missions; and hard_a2d9e12766120a88ea67ce62 specifies supplementary penalties for driving test centers. None deal with fine amounts for non-compliance with circulation permit conditions. Exemption is granted for this finite pool, acknowledging this does not guarantee absence of hard negatives in the full corpus."
+    },
+    {
+      "id": "coverage_b1561018e573fc64",
+      "positive_sha256": "695134f91998a590a6f424fc5bffe375b131b4a37cb4eb88dba3382b631d8944",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The question explicitly asks which provision governs the dossier, not which documents exhaustively comprise it. The visible passage names Article16(1) for all listed categories. The diplomatic introduction-letter addition is a dossier-content requirement, not a different governing provision. This pass does not certify a complete diplomatic dossier answer or resolve the referenced provision outside runtime. Baseline asks that additional letter or other revocation cases.",
+      "hard_negative_ids": [
+        "coverage_b1561018e573fc64::neg::4a005856b400e836"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_c0323fbb8aa1ea4c",
+      "positive_sha256": "f7fd4b44f83c484c4a708fc065b20616ffcc44ca936772c9ad8e49f578c01272",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The minimum of 40 million applies explicitly to car plates. It is not confused with the 5 million threshold for motorcycle/moped plates.",
+      "hard_negative_ids": [],
+      "hard_exemption_reason": "Trong phạm vi tập ứng viên hữu hạn được cung cấp, tất cả 3 ứng viên đều đã được thẩm định và xác nhận là negative dễ (non-confusable, zero-support): hard_2bcd3d6dfb71f09472d16ca7 quy định về mang theo giấy chứng nhận kiểm định khi tham gia giao thông; hard_576009e3907a7579920743a0 quy định về theo dõi, quản lý biểu mẫu của công an; hard_f632265466469380352469f0 quy định về nội dung tư vấn thẩm tra an toàn giao thông đường bộ. Không có ứng viên nào có độ tương đồng gây nhầm lẫn (confusable) hoặc liên quan đến giá khởi điểm đấu giá biển số xe ô tô. Quyết định miễn trừ này áp dụng giới hạn trong phạm vi tập ứng viên hữu hạn đã khai thác và không chứng minh rằng toàn bộ kho dữ liệu không tồn tại hard negative."
+    },
+    {
+      "id": "coverage_c05366986f3b26a8",
+      "positive_sha256": "c8b670ea627071a9e9bf7747f52b4bca0b5a83c64e068d3b8bf459ec2c2d9b94",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query restricts the duty to disclosure and price posting, so price law answers it. Tax duties in the later clause are a different intent.",
+      "hard_negative_ids": [
+        "coverage_c05366986f3b26a8::neg::669781abbcb2de4f"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_c42fb23f0b669b82",
+      "positive_sha256": "14af6c60d95a947ae25e8cae047b2c05884d8e6429df90bd469a6398026484f5",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query preserves the branch with multiple registrants but only one actual participant, distinct from a single registrant or a single bidder in the baseline.",
+      "hard_negative_ids": [
+        "coverage_c42fb23f0b669b82::neg::c0290e28b5e132fd"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_c9442ce6a235bad3",
+      "positive_sha256": "91b8f41f3a48ea2f19d26e1a0f2aa1beec2aec41f8651afdc75a3777e3c13404",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The collection-administration cost is included and VAT is excluded in the source. The answer preserves the VAT qualification; the locked fact targets the included cost requested by the query.",
+      "hard_negative_ids": [
+        "coverage_c9442ce6a235bad3::neg::669781abbcb2de4f"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_cedcdf33c2b2f6f5",
+      "positive_sha256": "baa3d4b10098ec5f3bd9de63fb4d5025de157b7f436732665e459b570176dd2c",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The question asks preservation of an existing identification plate, not treatment of old three/four-digit plates or a complete exchange procedure. The visible clause directly states preservation. The color-change sentence concerns issuing or reissuing identification plates and does not establish loss of an existing identifier. Baseline asks legacy plates or physical inspection, not preservation.",
+      "hard_negative_ids": [
+        "coverage_cedcdf33c2b2f6f5::neg::76d2fdc978a74b5e"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_d84ec382be8be1ac",
+      "positive_sha256": "64bf105a24033e2728efff86914c11a71fda7e581a1b747539d45b293cebe43f",
+      "positive_supported": true,
+      "semantic_novelty": false,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The electronic-customs data intake channels are explicit, distinct from origin documentation when electronic customs data is absent. Novelty remains unresolved or duplicated; not admitted.",
+      "hard_negative_ids": [],
+      "hard_exemption_reason": "Tất cả 3 ứng viên trong phạm vi tập khai thác hữu hạn đã được đánh giá: hard_98ab52d97ed974db15fc3f8e (xe nước ngoài vào du lịch), hard_f0026622a0ecea0d4a789c4a (sổ theo dõi biểu mẫu đăng ký xe) và hard_86017b17f3d681e0f19381ed (các phần của giấy chứng nhận kiểm định) đều là negative dễ, hoàn toàn không đề cập đến việc tiếp nhận dữ liệu hải quan điện tử xe nhập khẩu. Không có hard negative hợp lệ nào xuất hiện trong phạm vi khai thác hữu hạn, chấp thuận miễn trừ."
+    },
+    {
+      "id": "coverage_de86b3698565d80f",
+      "positive_sha256": "42095a5a4177580213b8c222ae0c815c10fd825023a521f25ecdb0270cd30cc6",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query asks both definition and purpose of intelligent transport. The complete technology list, infrastructure efficiency objective and safe/continuous/effective/timely/convenient/environmental aims are visible. Data-system integration and sharing in clause2 are a different subject. Baseline only asks data recipients.",
+      "hard_negative_ids": [
+        "coverage_de86b3698565d80f::neg::d0e1b87d8049a622"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_e162e7e6014448d3",
+      "positive_sha256": "42bd6f92754272604ca3596eca90179763d76f8c16ca304b3c46730959b6cfa9",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The definition and evidentiary role of the waybill are explicit. This differs from the requirement to carry a waybill.",
+      "hard_negative_ids": [
+        "coverage_e162e7e6014448d3::neg::1cb9bdfd60033aaa"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_e35e80dcd225462b",
+      "positive_sha256": "7acaf630cff69b849454d30b4e43cf9a3723e44fd781b28dc6250fab04839eb3",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The shared fixed emission-inspection/repair area condition is preserved. Both vehicle movement and inspector operations must remain unobstructed.",
+      "hard_negative_ids": [
+        "coverage_e35e80dcd225462b::neg::efb4b7e004fd2141"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_e5011d79e583e973",
+      "positive_sha256": "1eff5310b3766d3a68acf8c43752da00b2d942b645f39640179c4e32750bbc70",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The query is restricted to packaging and delivery. Specification, markings and agreed time/place/content are preserved; the separate document obligation is outside the requested intent.",
+      "hard_negative_ids": [
+        "coverage_e5011d79e583e973::neg::794ff9d99045ef1a"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_e934374873f14360",
+      "positive_sha256": "73f380d2037983d250f2bf0d872154b2bac8de5a063baae0b1928dc6c3f0a013",
+      "positive_supported": false,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. Compensation is supported, but the query omits the source condition that natural location forces drainage through another property. Narrow the query to preserve that condition.",
+      "hard_negative_ids": [
+        "coverage_e934374873f14360::neg::3bd074acf2971dc1"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_ed5e74e476b02bd8",
+      "positive_sha256": "54117e1dce33460a3f1e19461175886e0f0de9a366bafd910d4c8a0918179441",
+      "positive_supported": false,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The beneficiary groups are supported, but there is substantial overlap with baseline s500_0400 about the corresponding educational institutions. Novelty needs separate review.",
+      "hard_negative_ids": [
+        "coverage_ed5e74e476b02bd8::neg::46a478be787bb9d4"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_ef1d64f6dbc33daf",
+      "positive_sha256": "209a95b2943256dc4c4cd4edb87dc3c0597b26bb83b7698a0845d51b5995e119",
+      "positive_supported": false,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. FALSE_ACCEPT_INCOMPLETE: The query broadly asks how the establishment issues inspection documents for the stated restricted-use vehicles. Answer only says certificate and no stamp. The same visible paragraph also mandates the road-authority-permission wording in the certificate notes. It is part of issuance for these very vehicles and is omitted. Query is not restricted to which document types are issued.",
+      "hard_negative_ids": [
+        "coverage_ef1d64f6dbc33daf::neg::97dced2ff3105405"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_f05f25a52bbebb22",
+      "positive_sha256": "626e6ac2b691f8e664a44abb0071b48f3f6db4a6ff881556d4fe88c150601fbe",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The equipment/specialized-vehicle scope and retesting of failed items are preserved. This differs from motor-vehicle retesting and fee questions.",
+      "hard_negative_ids": [],
+      "hard_exemption_reason": "Trong phạm vi tập ứng viên hữu hạn được khai thác, toàn bộ 3 ứng viên đã được rà soát đầy đủ và không có ứng viên nào là hard negative gây nhầm lẫn: hard_97394855eb1b633590a4224f (thẩm định dự án đầu tư), hard_6291d5862d17f779c4cc06a4 (độ tuổi cấp GPLX) và hard_472b4455410036303517cedc (biểu mẫu đăng ký xe) đều là easy negative, không liên quan đến quy trình khắc phục và kiểm định lại xe máy chuyên dùng. Chấp thuận miễn trừ cho phạm vi khai thác hữu hạn này dù không bảo đảm toàn bộ kho ngữ liệu không tồn tại hard negative."
+    },
+    {
+      "id": "coverage_f2513dc089faf9d4",
+      "positive_sha256": "ced4d8ce9577a98cc73db201a833366d7e35a132948d2b1b4f642c539c16f8ed",
+      "positive_supported": false,
+      "semantic_novelty": false,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. FALSE_ACCEPT_SCOPE: The article heading limits these sanctions to vehicles registered to operate in special trade economic zones or international border-gate economic zones. Neither query nor actual runtime passage states this scope. The query/fact applies to motorcycles generally. The heading is defect-detection evidence only; it cannot supply missing runtime context. Other points confirm return-to-zone remedies. Baseline already contains neighboring badge-offense conditions. Scope gate rejects this revision. Novelty remains unresolved or duplicated; not admitted.",
+      "hard_negative_ids": [
+        "coverage_f2513dc089faf9d4::neg::60caaaf7ac59b169"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_f2d1d5fb7b9aa988",
+      "positive_sha256": "bf1573138df460c5fbeda72c3936bdd71f316c45a60b5ab29ec4e786fde9223a",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The notification and issuing authority are explicit earlier in the passage. This differs from prior questions about request timing and channels.",
+      "hard_negative_ids": [
+        "coverage_f2d1d5fb7b9aa988::neg::d15ccb09d8499a78"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_f9c34cae6ebfa12f",
+      "positive_sha256": "4eb86dcbec17abeb534f6240bd1cc6f45f52ff9c889e87bc658808245d4125d2",
+      "positive_supported": true,
+      "semantic_novelty": true,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The complete definition and all enumerated harms are visible. Siblings regulate transport permits, marking, training and notifications rather than narrowing the definition. Baseline notification intents differ.",
+      "hard_negative_ids": [
+        "coverage_f9c34cae6ebfa12f::neg::79272051f4f97061"
+      ],
+      "hard_exemption_reason": null
+    },
+    {
+      "id": "coverage_fee20a85036eb84e",
+      "positive_sha256": "bff01644ef56574a60da664ce1d486addaa00da473407dd294175dbab21b466b",
+      "positive_supported": true,
+      "semantic_novelty": false,
+      "reason": "Integration of actual Codex reviews and Silver scope/semantic/negative evidence. The outside-urban, embankment-road scope and measurement from the slope foot outward are preserved. This differs from cut roads and elevated bridges. Novelty remains unresolved or duplicated; not admitted.",
+      "hard_negative_ids": [
+        "coverage_fee20a85036eb84e::neg::76cc5ba375e09021"
+      ],
+      "hard_exemption_reason": null
+    }
+  ],
+  "global_dedup": {
+    "completed": true,
+    "method": "Verified same-group/cross-neighbor/Gold pair judgments and exact prior query screens, reconciled with actual Codex source reviews.",
+    "limitations": "Finite neighbor scope and same-model Silver evidence; uncertain historical Gold comparisons stay excluded. Not expert/current-law certification."
+  },
+  "references": {
+    "pilot-codex-review.json": "ba25a66968b7cafe52d562bd9d803558f4d10503c2fa0931e46079ff01d77d3c",
+    "pilot-repair-codex-review.json": "612922362981f23138fdff752aa3402e9d9e7081bf6d3b179a7117d4cb999198",
+    "wave-001-codex-review.json": "fe13851b8ddeffa1d2fd3d952928190ab4e16f8ac891e6047e38c59a266a614a",
+    "scope-review.json": "e7c6c3bbc595afce89a37662d6b3bdf56c110736a1956f97fe96f1e11d5bede0",
+    "scope-risk-flags.json": "a8cfa702cf1663024792d36a0869185b2a494111eb93bcdaf192b6d30f0d0217",
+    "edition-semantic-review.json": "f7b244d7c71a0c830de2cc816f5f7d78c101de2e47a0782baf11465dd902f4bc",
+    "negative-new-summary.json": "20eba1b30fa1ae12c4d9c4f114cdac230b9dc0c6196d94406ec3782c5b9114e3",
+    "baseline-hard-review.json": "1f87c6bf365b18413e95bed9dcf29e3c554dde20362dfcf36209fa05b7a951f1"
+  }
+}

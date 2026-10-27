@@ -1,5 +1,7 @@
 ## graphify
 
+- Khi audit thấy dòng dẫn chiếu như “Điều42, Điều43…” bị nhận thành heading, phải kiểm canonical article/source-group/split và các mẫu đã dùng chunk đó; không chỉ sửa nhãn câu mới. Không khẳng định lỗi OCR nội dung nếu lỗi được xác minh là cấu trúc parser. Giữ edition cũ bất biến, tạo mapping/revision mới và rejudge dữ liệu ảnh hưởng trước khi bỏ khóa nguồn. Thiếu group không tự chứng minh heldout leakage: phải đối chiếu cả Gold-blocked registry.
+
 ## Ghi nhớ trao đổi và thông báo sớm
 
 - Sau mỗi lần tổng kết/checkpoint, trước khi gửi báo cáo, tự đánh giá và lưu những ý quan trọng: quyết định đã chốt và lý do, yêu cầu/ràng buộc của người dùng, kết quả kèm bằng chứng, lỗi đã gặp và nguyên nhân được xác minh, bài học tránh tái diễn, blocker và hành động tiếp theo. Không cần chờ người dùng nhắc hoặc xin phép cho việc ghi chú thông thường.
@@ -21,6 +23,7 @@ Mỗi mẫu phải lưu câu hỏi tự nhiên, intent/topic/style, từng requi
 - Mỗi fact phải có quote nguyên văn chứng minh. Fact chung chung như “quy định mức thu” không đủ: phải ghi mức thu, điều kiện và đối tượng thực tế cần trả lời.
 - Quote đúng và nhìn thấy không đủ chứng minh fact đúng: phải kiểm nội dung fact thực sự trả lời câu hỏi. Nếu câu hỏi nêu cơ quan/chủ thể cụ thể, passage runtime phải đủ căn cứ xác định chủ thể đó; không lấy kiến thức ngoài hoặc metadata chưa đưa vào runtime để lấp chỗ thiếu.
 - Câu hỏi liệt kê chung “những loại nào”, “điều kiện gì”, “hồ sơ gồm gì” không được nhận đáp án chỉ từ một điểm nếu còn điểm khác hoặc ngoại lệ được yêu cầu. Rà full passage và các đoạn lân cận để phát hiện thiếu phạm vi, nhưng chỉ dùng phần model thực sự nhìn thấy làm evidence. Qua raw/hash/token gate không chứng minh câu hỏi đã đầy đủ về ngữ nghĩa; phát hiện false-accept trong pilot phải khóa wave và rà toàn pilot trước khi tiếp tục.
+- Không mặc định `heading_chain` đầy đủ hoặc đã được đưa vào runtime. Khi thấy mất phạm vi/chủ thể, đối chiếu heading với đoạn cha hoặc markdown/PDF gốc đã xác minh; không nối metadata bị cắt rồi tuyên bố đã sửa context. Đổi cách ghép passage phải dùng edition/contract mới và kiểm lại token visibility. Gate ngữ nghĩa mới chưa chạy trên baseline cũ phải ghi rõ chưa rà lại, không tự chứng nhận lại baseline chỉ vì hash/token vẫn pass.
 - Sau khi sửa/tách fact, vô hiệu verdict cũ theo fact revision và rejudge các nhãn liên quan. Negative xuất ra phải chứa fact strings, query và fact hash của cùng revision với verdict mới. Đếm độ đa dạng negative theo nội dung, không chỉ chunk ID.
 - Kiểm đúng query/passage mà runtime nhận, tokenizer và token limit theo manifest; hiện là pair 384 tokens với tokenizer v2. Evidence nằm ngoài vùng model thấy không đạt positive gate. Không giả query đã chuẩn hóa nếu chưa capture/kiểm chứng luồng live.
 - Tối thiểu 2 negative đã kiểm chứng/câu là gate local draft hiện tại; 4–6 là mục tiêu thử nghiệm, không phải kết quả đã đạt. Ghi rõ hard/easy và cách mining; không gọi TF-IDF diagnostic là production retrieval.

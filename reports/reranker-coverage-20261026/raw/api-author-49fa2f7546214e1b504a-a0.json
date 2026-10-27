@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_80498d876ec1e88e",
+        "query": "Cho tôi hỏi khi triển khai dự án đầu tư xây dựng công trình đường bộ thì việc thiết kế và xây dựng phải đáp ứng các yêu cầu gì?",
+        "answer": "Dự án đầu tư xây dựng công trình đường bộ phải được thiết kế, xây dựng bền vững, thích ứng với biến đổi khí hậu, bảo đảm các quy chuẩn, tiêu chuẩn kỹ thuật, bảo đảm thoát lũ và các yêu cầu về phòng, chống thiên tai.",
+        "required_facts": [
+          {
+            "fact": "Dự án đầu tư xây dựng công trình đường bộ phải được thiết kế, xây dựng bền vững, thích ứng với biến đổi khí hậu, bảo đảm các quy chuẩn, tiêu chuẩn kỹ thuật, bảo đảm thoát lũ và các yêu cầu về phòng, chống thiên tai.",
+            "quote": "Dự án đầu tư xây dựng công trình đường bộ phải được thiết kế, xây dựng bền vững, thích ứng với biến đổi khí hậu, bảo đảm các quy chuẩn, tiêu chuẩn kỹ thuật, bảo đảm thoát lũ và các yêu cầu về phòng, chống thiên tai."
+          }
+        ]
+      },
+      {
+        "id": "coverage_7f206a59f1806268",
+        "query": "Người điều khiển xe máy chuyên dùng mà không có chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ thì bị xử phạt vi phạm hành chính với mức tiền bao nhiêu?",
+        "answer": "Người điều khiển xe máy chuyên dùng không có chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ bị phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng.",
+        "required_facts": [
+          {
+            "fact": "Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe máy chuyên dùng không có chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ.",
+            "quote": "Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe máy chuyên dùng không có bằng (hoặc chứng chỉ) điều khiển xe máy chuyên dùng, không có giấy phép lái xe (hoặc sử dụng giấy phép lái xe đã bị trừ hết điểm, giấy phép lái xe không do cơ quan có thẩm quyền cấp, giấy phép lái xe bị tẩy xóa, giấy phép lái xe không còn hiệu lực) hoặc không có chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ."
+          }
+        ]
+      },
+      {
+        "id": "coverage_98d7e29531601f6a",
+        "query": "Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng do ai định giá và bị giới hạn như thế nào?",
+        "answer": "Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng do cơ sở đăng kiểm tự định giá nhưng không được cao hơn giá tối đa theo quyết định của Bộ trưởng Bộ Xây dựng.",
+        "required_facts": [
+          {
+            "fact": "Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng do cơ sở đăng kiểm tự định giá nhưng không được cao hơn giá tối đa theo quyết định của Bộ trưởng Bộ Xây dựng.",
+            "quote": "Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe\n\nmáy chuyên dùng do cơ sở đăng kiểm tự định giá không cao hơn giá tối đa của giá dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng theo quyết định của Bộ trưởng Bộ Xây dựng."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15753,
+    "completion_tokens": 895,
+    "total_tokens": 16648,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4423
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 36.06
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_88d92eb07ae3272ee61efc69",
+        "relation": "distinct",
+        "reason": "Left asks about the definition/scope of vehicle operators participating in road traffic, whereas right asks about the safety inspection obligations before operating motorcycles, mopeds, or non-motorized vehicles for transport."
+      },
+      {
+        "id": "dedup_8cbbf228a36573455cb70d5d",
+        "relation": "distinct",
+        "reason": "Left asks about the specific additional costs customers must pay when requesting off-site inspection, whereas right asks who sets the inspection prices and the regulatory price ceiling."
+      },
+      {
+        "id": "dedup_947b8bd9dfaf29fceb305b8d",
+        "relation": "distinct",
+        "reason": "Left asks which law governs the licensing of road construction/repair at railway level crossings, whereas right asks about design and construction requirements for road investment projects."
+      },
+      {
+        "id": "dedup_a08e50a73af24398cf87ba5f",
+        "relation": "distinct",
+        "reason": "Left asks about the basis for determining additional costs for off-site vehicle inspection, whereas right asks who determines specific inspection prices and how they are limited."
+      },
+      {
+        "id": "dedup_a8c95f53016715f4ffaad8b4",
+        "relation": "distinct",
+        "reason": "Left asks about the authority responsible for road safety appraisal during project formulation and detailed design, whereas right asks about technical and environmental design/construction requirements for road projects."
+      },
+      {
+        "id": "dedup_ab018edad01c368d061a200f",
+        "relation": "distinct",
+        "reason": "Left asks what documents are required to obtain a vehicle file confirmation certificate when moving residence outside the registration authority's jurisdiction, whereas right asks about the general procedure for renewing vehicle registration/license plates in person or via partial online public services."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7378,
+    "completion_tokens": 418,
+    "total_tokens": 7796,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1495
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.3
+}

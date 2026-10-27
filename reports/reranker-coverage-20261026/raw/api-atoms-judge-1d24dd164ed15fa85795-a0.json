@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_40::khoan_3::diem_dd::0869",
+        "source_complete": true,
+        "needs_external_context": true,
+        "reason": "Quy định mức xử phạt có viện dẫn điều kiện hành vi tại khoản 1 cùng Điều (không nằm trong đoạn trích).",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0043",
+              "s500_0065"
+            ],
+            "reason": "Nội dung quy định xử phạt cơ sở thử nghiệm, chứng nhận đã được nêu đầy đủ trong các câu hỏi s500_0043 và s500_0065."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_40::khoan_5::diem_a::0874",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và trực tiếp chế tài đối với hành vi sử dụng, cung cấp hồ sơ, tài liệu giả để kiểm tra, chứng nhận, thử nghiệm.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0285"
+            ],
+            "reason": "Câu hỏi s500_0285 chỉ đề cập đến đối tượng là cơ sở nhập khẩu, chưa bao quát hết các chủ thể khác được quy định trong quy phạm."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_40::khoan_5::diem_b::0875",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định hoàn chỉnh mức phạt đối với hành vi sử dụng thiết bị, dụng cụ đo lường không bảo đảm để kiểm tra chất lượng xuất xưởng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0135",
+              "s500_0398"
+            ],
+            "reason": "Toàn bộ quy tắc pháp lý và danh sách chủ thể đã được bao quát đầy đủ trong facts của câu hỏi s500_0135."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_40::khoan_6::diem_b::0877",
+        "source_complete": true,
+        "needs_external_context": true,
+        "reason": "Quy định hình thức xử phạt bổ sung có dẫn chiếu tới các hành vi tại khoản 2 và khoản 4 cùng Điều.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0220",
+              "s500_0418"
+            ],
+            "reason": "Các câu hỏi hiện có chỉ đề cập đến hành vi tại khoản 4 hoặc hỏi chung chung về tước giấy chứng nhận, chưa bao quát các hành vi quy định tại điểm a, b, c, d, g khoản 2."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_43::khoan_4::diem_a::0933",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định thẩm quyền phạt cảnh cáo rõ ràng của nhóm chức danh chỉ huy trong Công an nhân dân.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0050",
+              "s500_0360"
+            ],
+            "reason": "Câu hỏi s500_0050 và s500_0360 chỉ hỏi phạm vi Trưởng Công an cấp huyện và Trưởng phòng CSGT, chưa bao quát toàn bộ các chức danh chỉ huy khác thuộc khoản 4."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_43::khoan_4::diem_b::0934",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về thẩm quyền và mức phạt tiền tối đa của các chức danh chỉ huy trong Công an nhân dân.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0230",
+              "s500_0422"
+            ],
+            "reason": "Câu hỏi s500_0230 và s500_0422 chỉ hỏi riêng Trưởng Công an huyện và Trung đoàn trưởng CSCĐ, chưa bao quát các Trưởng phòng nghiệp vụ thuộc Cục và Trưởng phòng Công an cấp tỉnh khác."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 17750,
+    "completion_tokens": 1356,
+    "total_tokens": 19106,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3524
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 34.91
+}

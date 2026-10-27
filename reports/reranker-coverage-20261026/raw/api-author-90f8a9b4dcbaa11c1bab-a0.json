@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_c0323fbb8aa1ea4c",
+        "query": "cho mjnh hoi gia khoi diem cua mot bien so xe o to dua ra dau gia khong duoc thap hon bao nhieu tien?",
+        "answer": "Giá khởi điểm của một biển số xe ô tô đưa ra đấu giá không thấp hơn 40 triệu đồng.",
+        "required_facts": [
+          {
+            "fact": "Giá khởi điểm của một biển số xe ô tô đưa ra đấu giá không thấp hơn 40 triệu đồng.",
+            "quote": "Giá khởi điểm của một biển số xe ô tô đưa ra đấu giá không thấp hơn 40 triệu đồng"
+          }
+        ]
+      },
+      {
+        "id": "coverage_2bf63f8187612cc7",
+        "query": "Cho mình hỏi theo quy định thì đất của đường bộ trong đất dành cho kết cấu hạ tầng đường bộ gồm những phần đất nào vậy?",
+        "answer": "Đất của đường bộ gồm phần đất để xây dựng công trình đường bộ và phần đất để bảo vệ, bảo trì đường bộ.",
+        "required_facts": [
+          {
+            "fact": "Đất của đường bộ thuộc đất dành cho kết cấu hạ tầng đường bộ gồm phần đất để xây dựng công trình đường bộ và phần đất để bảo vệ, bảo trì đường bộ.",
+            "quote": "Đất của đường bộ gồm phần đất để xây dựng công trình đường bộ và phần đất để bảo vệ, bảo trì đường bộ"
+          }
+        ]
+      },
+      {
+        "id": "coverage_773e0c81158df3ae",
+        "query": "Cơ sở kinh doanh đào tạo thẩm tra viên an toàn giao thông đường bộ nếu thực hiện đào tạo không theo chương trình khung ban hành theo Mẫu số 07 Phụ lục VIII thì có bị thu hồi giấy chấp thuận không?",
+        "answer": "Có, cơ sở đào tạo sẽ bị thu hồi giấy chấp thuận nếu đào tạo thẩm tra viên an toàn giao thông đường bộ không theo chương trình khung ban hành theo quy định tại Mẫu số 07 Phụ lục VIII.",
+        "required_facts": [
+          {
+            "fact": "Cơ sở kinh doanh đào tạo thực hiện đào tạo thẩm tra viên an toàn giao thông đường bộ không theo chương trình khung ban hành theo quy định tại Mẫu số 07 Phụ lục VIII kèm theo Nghị định này sẽ bị thu hồi giấy chấp thuận.",
+            "quote": "Thu hồi giấy chấp thuận đối với một trong các trường hợp sau đây:\n\na) Cơ sở kinh doanh đào tạo thực hiện đào tạo thẩm tra viên an toàn giao thông đường bộ không theo chương trình khung ban hành theo quy định tại Mẫu số 07 Phụ lục VIII kèm theo Nghị định này;"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12733,
+    "completion_tokens": 660,
+    "total_tokens": 13393,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3777
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 36.58
+}

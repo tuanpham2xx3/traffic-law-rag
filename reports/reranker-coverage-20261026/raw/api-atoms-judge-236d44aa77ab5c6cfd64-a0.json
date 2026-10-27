@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_7::khoan_1::diem_b::0044",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện trọn vẹn thẩm quyền của Bộ Giao thông vận tải và điều kiện điều chỉnh đường địa phương, đường bộ khác thành quốc lộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Atom trích xuất chính xác quy định tại điểm b khoản 1 Điều 7, đầy đủ chủ thể thẩm quyền và điều kiện áp dụng; nội dung mới chưa xuất hiện trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_11::khoan_11::0078",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích chỉ gồm khoản 11, khuyết chủ thể thực hiện quyền (nằm tại phần mở đầu Điều 11).",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": false,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Bác bỏ do khuyết chủ thể trong văn bản hiển thị (outside-visible subject), không tạo thành quy phạm độc lập trọn vẹn."
+          }
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_13::khoan_1::0096",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định độc lập, đầy đủ cấu tạo hai phần của Giấy chứng nhận kiểm định xe cơ giới, xe máy chuyên dùng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Atom phản ánh chính xác cấu tạo giấy chứng nhận kiểm định và tem kiểm định theo khoản 1 Điều 13; nội dung mới chưa có trong tập câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_22::khoan_10::0172",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích khuyết chủ thể thực hiện thẩm quyền chỉ định tổ chức đánh giá sự phù hợp (nằm tại phần mở đầu Điều 22).",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": false,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Bác bỏ do thiếu chủ thể thẩm quyền trong đoạn trích hiển thị (outside-visible subject)."
+          }
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_24::khoan_10::0187",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích khuyết chủ thể thực hiện nghĩa vụ báo cáo và thiếu nội dung dẫn chiếu tại khoản 1, khoản 2 cùng Điều.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": false,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Bác bỏ do thiếu chủ thể thực hiện (outside-visible subject) và thiếu nội dung dẫn chiếu ngoài khoản 1, khoản 2 Điều này (missing external reference)."
+          }
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_26::khoan_10::0204",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích khuyết chủ thể thực hiện quyền/hành vi đề nghị (nằm tại phần mở đầu Điều 26) và có viện dẫn ngoài đến khoản 10 Điều 22.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": false,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Bác bỏ do khuyết chủ thể thực hiện hành vi trong đoạn trích hiển thị (outside-visible subject)."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 18627,
+    "completion_tokens": 1131,
+    "total_tokens": 19758,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10086
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 86.31
+}

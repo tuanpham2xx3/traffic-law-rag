@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_de86b3698565d80f",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_271592e55305568d"
+        ],
+        "reasons": [
+          "The query is directly answerable from the source snippet, the required fact matches verbatim, style correctly reflects unaccented/noisy text, and the intent is distinct from existing neighbors."
+        ]
+      },
+      {
+        "id": "coverage_9077fcdc9923ae7b",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_368f0b5d7234834e"
+        ],
+        "reasons": [
+          "The query asks specifically whether right-hand drive cars registered abroad must travel in convoys with support/guides, which is answered completely by point c in the source text with an exact verbatim quote."
+        ]
+      },
+      {
+        "id": "coverage_2af3b557d8571349",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_2dab6ffc5dd7a130"
+        ],
+        "reasons": [
+          "The query focuses on what the vehicle owner must declare and submit at the registration authority at the new address, which is fully supported by point b with an exact quote and is clearly distinct from neighbor s500_0101 (which covers point a)."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15653,
+    "completion_tokens": 586,
+    "total_tokens": 16239,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2955
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 30.62
+}

@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_2af3b557d8571349",
+        "query": "Khi chuyển nơi cư trú đến địa chỉ mới ngoài phạm vi của cơ quan đã cấp đăng ký xe trước đây, chủ xe cần nộp và kê khai những gì cho cơ quan đăng ký xe tại nơi ở mới để đổi chứng nhận đăng ký xe?",
+        "answer": "Chủ xe phải kê khai giấy khai đăng ký xe và nộp giấy xác nhận hồ sơ xe cho cơ quan đăng ký xe tại địa chỉ mới để đổi chứng nhận đăng ký xe.",
+        "required_facts": [
+          {
+            "fact": "Khi đổi chứng nhận đăng ký xe do chủ xe thay đổi trụ sở, nơi cư trú đến địa chỉ mới ngoài phạm vi của cơ quan đăng ký xe đã cấp, chủ xe kê khai giấy khai đăng ký xe và nộp giấy xác nhận hồ sơ xe cho cơ quan đăng ký xe tại địa chỉ mới để đổi chứng nhận đăng ký xe.",
+            "quote": "Chủ xe kê khai giấy khai đăng ký xe và nộp giấy xác nhận hồ sơ xe cho cơ quan đăng ký xe tại địa chỉ mới theo quy định tại Điều 4 Thông tư này để đổi chứng nhận đăng ký xe."
+          }
+        ]
+      },
+      {
+        "id": "coverage_2a6e2b2b9bbb1d82",
+        "query": "Cho tôi hỏi hệ thống quản lý giao thông thông minh được thiết lập nhằm những mục đích gì đối với hạ tầng đường bộ và các hoạt động giao thông?",
+        "answer": "Hệ thống quản lý giao thông thông minh được thiết lập để tích hợp, lưu trữ, phân tích dữ liệu phục vụ quản lý, vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ; hỗ trợ hoạt động vận tải, thanh toán điện tử giao thông và cung cấp các dịch vụ giao thông thông minh.",
+        "required_facts": [
+          {
+            "fact": "Hệ thống quản lý giao thông thông minh được thiết lập để tích hợp, lưu trữ, phân tích dữ liệu phục vụ quản lý, vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ; hỗ trợ hoạt động vận tải, thanh toán điện tử giao thông; cung cấp các dịch vụ giao thông thông minh.",
+            "quote": "Hệ thống quản lý giao thông thông minh được thiết lập để tích hợp, lưu trữ, phân tích dữ liệu phục vụ quản lý, vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ; hỗ trợ hoạt động vận tải, thanh toán điện tử giao thông; cung cấp các dịch vụ giao thông thông minh"
+          }
+        ]
+      },
+      {
+        "id": "coverage_6847c98d45c75e9f",
+        "query": "Người bao nhiêu tuổi trở lên được điều khiển xe gắn máy?",
+        "answer": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy.",
+        "required_facts": [
+          {
+            "fact": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy.",
+            "quote": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12828,
+    "completion_tokens": 727,
+    "total_tokens": 13555,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2211
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 26.86
+}

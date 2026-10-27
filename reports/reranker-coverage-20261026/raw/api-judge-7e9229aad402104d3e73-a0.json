@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_459a387f4aa8b9c3",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_a3eb63d873f34a1e"
+        ],
+        "reasons": [
+          "Câu hỏi được trả lời đầy đủ và chính xác từ đoạn văn bản nguồn được cung cấp.",
+          "Trích dẫn nguyên văn và chính xác từ văn bản nguồn.",
+          "Nội dung câu hỏi phân biệt rõ ràng với các câu hỏi lân cận (không trùng lặp với s500_0215 hay s500_0037)."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7811,
+    "completion_tokens": 245,
+    "total_tokens": 8056,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1215
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.33
+}

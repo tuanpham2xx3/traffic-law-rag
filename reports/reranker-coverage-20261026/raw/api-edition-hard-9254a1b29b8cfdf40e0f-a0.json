@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "hard_c4be4513786635b73ba68579",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Văn bản quy định về vạch kẻ đường trong hệ thống báo hiệu đường bộ, hoàn toàn không liên quan đến thủ tục, điều kiện hay thời hạn chứng nhận đăng ký xe tạm thời, là văn bản không phù hợp hiển nhiên (easy negative)."
+      },
+      {
+        "id": "hard_d3850d65878d424ed0235a0a",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Đoạn trích cùng đề cập đến phương tiện tại Khu kinh tế thương mại đặc biệt, Khu kinh tế cửa khẩu quốc tế nhưng quy định về biện pháp khắc phục hậu quả buộc đưa phương tiện quay trở lại thay vì quy định về hồ sơ thu hồi xe, do đó hỗ trợ 0% sự kiện yêu cầu."
+      },
+      {
+        "id": "hard_dc5f585b8b1348c9160ed10d",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Văn bản chỉ liệt kê biểu mẫu phiếu hướng dẫn hồ sơ đăng ký xe, hoàn toàn không liên quan đến thẩm quyền xây dựng cơ sở dữ liệu về sức khỏe của người lái xe (easy negative)."
+      },
+      {
+        "id": "hard_e7a838836e370b4739ddc3c6",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Đoạn trích đề cập đến thời hạn chứng nhận đăng ký xe của cơ quan ngoại giao/lãnh sự, không liên quan đến mức xử phạt vi phạm quy định trong giấy phép lưu hành (easy negative)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5361,
+    "completion_tokens": 474,
+    "total_tokens": 5835,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1232
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 38.05
+}

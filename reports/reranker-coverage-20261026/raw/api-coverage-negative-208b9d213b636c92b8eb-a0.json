@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "coverage_033cc31b3184e60e::neg::d101217164014182",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ đề cập đến thiết bị âm thanh báo hiệu đường bộ, không chứa thông tin về đèn tín hiệu giao thông."
+      },
+      {
+        "id": "coverage_033cc31b3184e60e::neg::0dea48fc2a086490",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về nguyên tắc và thứ tự màu của đèn tín hiệu khi lắp đặt, không nêu quy định về danh mục báo hiệu đường bộ được lắp đặt."
+      },
+      {
+        "id": "coverage_033cc31b3184e60e::neg::e8df07a8f19a2619",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thủ tục tiếp nhận, kiểm tra hồ sơ và số hóa hồ sơ đăng ký xe, hoàn toàn không liên quan đến đèn tín hiệu giao thông."
+      },
+      {
+        "id": "coverage_03a185bfd2b35a96::neg::a14351118bfe1fda",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về phần đất bảo vệ, bảo trì của đường đô thị (dẫn chiếu điểm c khoản 1) chứ không trực tiếp nêu mốc xác định cho đường bộ ngoài đô thị."
+      },
+      {
+        "id": "coverage_03a185bfd2b35a96::neg::9c2a6fe56149bc62",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định phạm vi đất bảo vệ, bảo trì đối với đường bộ có nền đắp, không quy định đối với cầu, cống, rãnh, hố thu và các hạng mục công trình khác."
+      },
+      {
+        "id": "coverage_03a185bfd2b35a96::neg::eda9a448af2ee759",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích đề cập đến mức giá dịch vụ đánh giá, hiệu chuẩn thiết bị kiểm tra xe cơ giới, không liên quan đến đất bảo vệ, bảo trì đường bộ."
+      },
+      {
+        "id": "coverage_0bfa062e9a96d187::neg::6e28b6f88fc2fe08",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ định nghĩa cơ sở đăng kiểm xe cơ giới, không có thông tin về thời hạn được tiếp tục hoạt động chuyển tiếp."
+      },
+      {
+        "id": "coverage_0bfa062e9a96d187::neg::5d68f802c5f4a6b6",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc quy đổi tương đương hạng của đăng kiểm viên xe cơ giới, không quy định về cơ sở đăng kiểm xe cơ giới."
+      },
+      {
+        "id": "coverage_0bfa062e9a96d187::neg::a4fd39decf04f72a",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về lưu trữ hồ sơ phương tiện, hoàn toàn không liên quan đến thời hạn hoạt động của cơ sở đăng kiểm."
+      },
+      {
+        "id": "coverage_16fe5047a20bdc0c::neg::6e28b6f88fc2fe08",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ đưa ra khái niệm cơ sở đăng kiểm xe cơ giới, không chứa quy định về trường hợp hay quyết định phải ngừng hoạt động kiểm định."
+      },
+      {
+        "id": "coverage_16fe5047a20bdc0c::neg::8fd03d3e0009adce",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc cấp quyền khai thác thử nghiệm phần mềm quản lý kiểm định, không đề cập đến việc ngừng hoạt động kiểm định."
+      },
+      {
+        "id": "coverage_16fe5047a20bdc0c::neg::950ab3e016004b45",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích đề cập đến biểu mẫu tem nhận diện biển số xe thân thiện môi trường, hoàn toàn không liên quan đến việc ngừng hoạt động của cơ sở đăng kiểm."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8728,
+    "completion_tokens": 1521,
+    "total_tokens": 10249,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3934
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 38.64
+}

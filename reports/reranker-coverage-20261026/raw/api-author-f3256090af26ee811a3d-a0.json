@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_1d5a59c816795db8",
+        "query": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền từ chối xếp hàng hóa lên phương tiện trong trường hợp nào?",
+        "answer": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền từ chối xếp hàng hóa lên phương tiện khi phương tiện đó không đúng thỏa thuận.",
+        "required_facts": [
+          {
+            "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền từ chối xếp hàng hóa lên phương tiện khi phương tiện đó không đúng thỏa thuận.",
+            "quote": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền sau đây:\n\na) Từ chối xếp hàng hóa lên phương tiện khi phương tiện đó không đúng thỏa thuận;"
+          }
+        ]
+      },
+      {
+        "id": "coverage_623396fdcdc0c0e3",
+        "query": "Cho mình hỏi theo quy định, tổ chức nhận nhượng quyền thu phí, nhượng quyền kinh doanh - quản lý đường cao tốc phải nộp số tiền nhận nhượng quyền vào đâu?",
+        "answer": "Tổ chức nhận nhượng quyền thu phí, nhượng quyền kinh doanh - quản lý có trách nhiệm nộp số tiền nhận nhượng quyền vào ngân sách nhà nước.",
+        "required_facts": [
+          {
+            "fact": "Tổ chức nhận nhượng quyền thu phí, nhượng quyền kinh doanh - quản lý phải nộp số tiền nhận nhượng quyền vào ngân sách nhà nước.",
+            "quote": "Tổ chức nhận nhượng quyền thu phí, nhượng quyền kinh doanh - quản lý nộp số tiền nhận nhượng quyền vào ngân sách nhà nước;"
+          }
+        ]
+      },
+      {
+        "id": "coverage_23c2918a937a536f",
+        "query": "giay chung nhan kiem dinh xe co gioi, xe may chuyen dung gom co may phan va do la nhung phan nao?",
+        "answer": "Giấy chứng nhận kiểm định xe cơ giới, xe máy chuyên dùng (bản giấy hoặc bản điện tử) gồm hai phần là giấy chứng nhận kiểm định và tem kiểm định.",
+        "required_facts": [
+          {
+            "fact": "Giấy chứng nhận kiểm định xe cơ giới, xe máy chuyên dùng (bản giấy hoặc bản điện tử) gồm hai phần là giấy chứng nhận kiểm định và tem kiểm định.",
+            "quote": "Giấy chứng nhận kiểm định xe cơ giới, xe máy chuyên dùng (bản giấy hoặc bản điện tử) gồm hai phần: giấy chứng nhận kiểm định và tem kiểm định."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11450,
+    "completion_tokens": 633,
+    "total_tokens": 12083,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2084
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 40.06
+}

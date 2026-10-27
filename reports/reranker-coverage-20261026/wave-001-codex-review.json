@@ -1,0 +1,2655 @@
+{
+  "reviewer": "Codex",
+  "reviewer_type": "Codex_manual",
+  "review_scope": "All20 wave001 selected slots; noAPI manual review; siblings only for defect detection, visible runtime only for supporting facts.",
+  "reviewed_at_utc": "2026-10-27T09:50:40.009485+00:00",
+  "source_state_sha256": "800aa6fa7c1132bf2b6322e132044b20e73acbcf166b66021abdcb6afbd1d5d4",
+  "source_slot_sha256": "6f6cec57ce4a3ae0cf2e454e536cfb28e6b669342961a78048325802a8d2c525",
+  "input_hashes": {
+    "reports\\reranker-coverage-20261026\\wave-001-selection.json": "f33b18fa564280c6832af962458c4805afbd093557ff80c285e06d4d89fa440f",
+    "reports\\reranker-ready-20261025\\semantic-audit-v1\\frozen-draft.jsonl": "de8a797584979c302956724670925e0b5cc1cbeae343166c43f4bfc736a00311",
+    "reports\\production-candidate-20261010\\P4\\source-corpus.jsonl": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e"
+  },
+  "positive_hash_serialization": "sha256(json.dumps(positive, ensure_ascii=False, sort_keys=True).encode(utf-8))",
+  "reviewed_positive_hashes": {
+    "coverage_adaf33e211e0a68e": "3abeb88c310391f0dfe603a7be3d77b78af22fa340ecc2d97989348d888b4425",
+    "coverage_ac77a6f6c0493fc6": "56b24e9d65d4de1bd5f4b750a791f1956a8bd4a737549bb61fb06e6e8db13394",
+    "coverage_cedcdf33c2b2f6f5": "baa3d4b10098ec5f3bd9de63fb4d5025de157b7f436732665e459b570176dd2c",
+    "coverage_70435219b46c8ff4": "c59f31ab448f6332769f1c9a265c874068b23791e113242938272c8658cb254c",
+    "coverage_f9c34cae6ebfa12f": "4eb86dcbec17abeb534f6240bd1cc6f45f52ff9c889e87bc658808245d4125d2",
+    "coverage_92a922583fca3bbd": "06709591cb3b6b9b35bdba2971c3de3c3e727ed47d341328794001df7ab1f7ac",
+    "coverage_f2513dc089faf9d4": "ced4d8ce9577a98cc73db201a833366d7e35a132948d2b1b4f642c539c16f8ed",
+    "coverage_1e8412ebc8243c77": "e93c2a00c946a4b957f73cc25aa204b17a8a44e724e102912d04ff38603aeaa0",
+    "coverage_ef1d64f6dbc33daf": "209a95b2943256dc4c4cd4edb87dc3c0597b26bb83b7698a0845d51b5995e119",
+    "coverage_de86b3698565d80f": "42095a5a4177580213b8c222ae0c815c10fd825023a521f25ecdb0270cd30cc6",
+    "coverage_9077fcdc9923ae7b": "d9e58446cd68f353ef84295a2ba12852db0c811cab9023055e75adcce5b768ef",
+    "coverage_657572204361d3cd": "a9ab96176b8d38e8e93a5e8996a2cb40bbfea70cea8c1a0f7ae4b3c227f7a999",
+    "coverage_2af3b557d8571349": "e9833c28ab571bccc56018e535d5a0b34fa66ef9b5ccc305b19924a144ae3df2",
+    "coverage_2a6e2b2b9bbb1d82": "9523120905fa4a8464dc80faef8563d394155bb1c40e1fb53a8678baca3f18a7",
+    "coverage_6847c98d45c75e9f": "ee8008e31a2b0205a56f9e7a5946f21637a5b21ab4ef14693667b7592bc90eb7",
+    "coverage_ac33062815e33899": "1f2cce706d5678a2e20b68252c16ac9cbdb74355879b0aad792e6e55e75559ee",
+    "coverage_443d08aaa3ce2340": "5385e859a90b595bbe7c646056472924e0c48a061c2cd0d5e0f660f9581ea603",
+    "coverage_586778d8dbd1c177": "e2e4c5d4ed754043bce370dedd97b7c2561aa6b6e708eac2dacdd36b49ad54e7",
+    "coverage_019429c486407b3e": "2fa6f700cbd97ffc13fab73ce9b295e31eddc4fe19d0652dc6a9b120d38580c7",
+    "coverage_b1561018e573fc64": "695134f91998a590a6f424fc5bffe375b131b4a37cb4eb88dba3382b631d8944"
+  },
+  "record_count": 20,
+  "state_counts": {
+    "accepted_positive": 20
+  },
+  "counts": {
+    "NEEDS_CONTEXT_REVIEW": 1,
+    "PASS_SOURCE_RELATIVE": 13,
+    "FALSE_ACCEPT_INCOMPLETE_SCOPE": 3,
+    "FALSE_ACCEPT_MISSING_SUBJECT_SCOPE": 1,
+    "NEEDS_SCOPE_REVIEW": 2
+  },
+  "decisions": [
+    {
+      "id": "coverage_adaf33e211e0a68e",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "22a393a6f24582fe18dd9d450e6ad4c8dfdb3fc9d21473c3e904a9705b614213",
+      "positive_sha256": "3abeb88c310391f0dfe603a7be3d77b78af22fa340ecc2d97989348d888b4425",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "79ce075cf556b4da2419ba806c825455fb719d02db1a134ae68db7e40ee842a1",
+      "verdict": "NEEDS_CONTEXT_REVIEW",
+      "proposed_scope_verdict": "NEEDS_CONTEXT_REVIEW",
+      "positive_supported": false,
+      "decision": "uncertain",
+      "reason": "NEEDS_CONTEXT: Money and literal carve-out match, but this Article and excluded points are not identified substantively in the runtime text. The article heading restricts the regulated oversized/overweight/tracked-vehicle driver scope, absent from both query and runtime passage. Do not fill these restrictions from metadata or sibling text. Explicitly repeating an unresolved reference is not a verified self-contained scenario.",
+      "query": "Tôi muốn hỏi, hành vi không thực hiện đúng quy định trong giấy phép lưu hành (trừ các trường hợp vi phạm quy định tại điểm a, điểm b khoản 3; điểm b, điểm c khoản 4 Điều này) thì bị phạt tiền ở mức nào?",
+      "answer": "Hành vi không thực hiện đúng quy định trong giấy phép lưu hành bị phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng, trừ các trường hợp vi phạm quy định tại điểm a, điểm b khoản 3; điểm b, điểm c khoản 4 Điều này.",
+      "required_fact_quotes": [
+        "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi không thực hiện đúng quy định trong giấy phép lưu hành, trừ các hành vi vi phạm quy định tại điểm a, điểm b khoản 3; điểm b, điểm c khoản 4 Điều này."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "1. Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi không thực hiện đúng quy định trong giấy phép lưu hành, trừ các hành vi vi phạm quy định tại điểm a, điểm b khoản 3; điểm b, điểm c khoản 4 Điều này.",
+      "token_audit": {
+        "untruncated_pair_tokens": 113,
+        "encoded_pair_tokens": 113,
+        "passage_visible_char_end": 215,
+        "quote_checks": [
+          {
+            "quote": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi không thực hiện đúng quy định trong giấy phép lưu hành, trừ các hành vi vi phạm quy định tại điểm a, điểm b khoản 3; điểm b, điểm c khoản 4 Điều này.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "ND-168-2024::dieu_34::khoan_1::0755",
+      "source_group": "ND-168-2024::dieu_34",
+      "source_corpus_content_hash": "sha256:f0520b1e6f2d5b0608a9d6481c4c979166a460306f64e0908d4080a4ca54e3e5|validity:d4bc374050abe573",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "ND-168-2024::dieu_34::0754",
+          "text": "## Điều 34. Xử phạt, trừ điểm giấy phép lái xe của người điều khiển quá khổ giới hạn, xe quá tải trọng, xe bánh xích lưu hành đường bộ (kể cả xe ô tô chở hành khách)",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_1::0755",
+          "text": "1. Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi không thực hiện đúng quy định trong giấy phép lưu hành, trừ các hành vi vi phạm quy định tại điểm a, điểm b khoản 3; điểm b, điểm c khoản 4 Điều này.",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_2::0756",
+          "text": "2. Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với hành vi điều khiển xe mà tổng trọng lượng (khối lượng toàn bộ) của xe vượt quá tải trọng cho phép của đường bộ trên 10% đến 20%, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_3::diem_a::0757",
+          "text": "3. Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\na) Chở hàng vượt khổ giới hạn của xe hoặc của đường bộ ghi trong giấy phép lưu hành;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_3::diem_b::0758",
+          "text": "3. Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe bánh xích tham gia giao thông không có giấy phép lưu hành hoặc có giấy phép lưu hành nhưng không còn giá trị sử dụng theo quy định hoặc\nlưu thông trực tiếp trên đường mà không thực hiện biện pháp bảo vệ đường theo quy định;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_3::diem_c::0759",
+          "text": "3. Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nc) Điều khiển xe có kích thước bao ngoài vượt quá khổ giới hạn của đường bộ hoặc chở hàng vượt khổ giới hạn của đường bộ hoặc chở hàng vượt quá kích thước giới hạn xếp hàng hóa của xe tham gia giao thông, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_3::diem_d::0760",
+          "text": "3. Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nd) Điều khiển xe có kích thước bao ngoài vượt quá kích thước giới hạn cho phép của xe theo quy định, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_4::diem_a::0761",
+          "text": "4. Phạt tiền từ 13.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe mà tổng trọng lượng (khối lượng toàn bộ) của xe hoặc tải trọng trục xe (bao gồm cả hàng hóa xếp trên xe, người được chở trên xe) vượt quá tải trọng cho phép của đường bộ trên 20% đến 50%, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_4::diem_b::0762",
+          "text": "4. Phạt tiền từ 13.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe có giấy phép lưu hành còn giá trị sử dụng nhưng tổng trọng lượng (khối lượng toàn bộ) của xe hoặc tải trọng trục xe (bao gồm cả hàng hóa xếp trên xe nếu có) vượt quá quy định trong giấy phép lưu hành;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_4::diem_c::0763",
+          "text": "4. Phạt tiền từ 13.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nc) Điều khiển xe có giấy phép lưu hành còn giá trị sử dụng nhưng đi không đúng tuyến đường quy định trong giấy phép lưu hành.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_5::diem_a::0764",
+          "text": "5. Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe mà tổng trọng lượng (khối lượng toàn bộ) của xe hoặc tải trọng trục xe (bao gồm cả hàng hóa xếp trên xe, người được chở trên xe) vượt quá tải trọng cho phép của đường bộ trên 50%, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_5::diem_b::0765",
+          "text": "5. Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về trọng tải, tải trọng, khổ giới hạn xe, vận chuyển hàng siêu trường, siêu trọng của người thi hành công vụ; chuyển tải hoặc dùng các thủ đoạn khác để trốn tránh việc phát hiện xe chở quá tải, quá khổ.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_6::0766",
+          "text": "6. Ngoài việc bị áp dụng hình thức xử phạt, người điều khiển phương tiện thực hiện hành vi vi phạm quy định tại khoản 1, khoản 2, khoản 3, khoản 4, khoản 5 Điều này nếu gây hư hại cầu, đường còn bị áp dụng biện pháp khắc phục hậu quả buộc khôi phục lại tình trạng ban đầu đã bị thay đổi do vi phạm hành chính gây ra.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_7::diem_a::0767",
+          "text": "7. Ngoài việc bị áp dụng hình thức xử phạt, người điều khiển phương tiện thực hiện hành vi vi phạm còn bị trừ điểm giấy phép lái xe như sau:\n\na) Thực hiện hành vi quy định tại khoản 1, khoản 3, điểm a khoản 4 Điều này còn bị trừ điểm giấy phép lái xe 02 điểm;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_7::diem_b::0768",
+          "text": "7. Ngoài việc bị áp dụng hình thức xử phạt, người điều khiển phương tiện thực hiện hành vi vi phạm còn bị trừ điểm giấy phép lái xe như sau:\n\nb) Thực hiện hành vi quy định tại điểm b, điểm c khoản 4 Điều này còn bị trừ điểm giấy phép lái xe 03 điểm;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_7::diem_c::0769",
+          "text": "7. Ngoài việc bị áp dụng hình thức xử phạt, người điều khiển phương tiện thực hiện hành vi vi phạm còn bị trừ điểm giấy phép lái xe như sau:\n\nc) Thực hiện hành vi quy định tại điểm a khoản 5 Điều này còn bị trừ điểm giấy phép lái xe 04 điểm;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_34::khoan_7::diem_d::0770",
+          "text": "7. Ngoài việc bị áp dụng hình thức xử phạt, người điều khiển phương tiện thực hiện hành vi vi phạm còn bị trừ điểm giấy phép lái xe như sau:\n\nd) Thực hiện hành vi quy định tại điểm b khoản 5 Điều này còn bị trừ điểm giấy phép lái xe 10 điểm.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0008",
+          "query": "lai xe ma co tai trong truc xe vuot qua tai trong cho phep cua duong bo tren 50% ko co giay phep luu hanh thi bi phat bn tien?",
+          "required_facts": [
+            {
+              "fact": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng khi điều khiển xe có tải trọng trục xe vượt quá tải trọng cho phép của đường bộ trên 50%, trừ khi có giấy phép lưu hành còn hạn.",
+              "quote": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe mà tổng trọng lượng (khối lượng toàn bộ) của xe hoặc tải trọng trục xe (bao gồm cả hàng hóa xếp trên xe, người được chở trên xe) vượt quá tải trọng cho phép của đường bộ trên 50%, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0170",
+          "query": "Người điều khiển xe có tải trọng trục vượt quá tải trọng cho phép của đường bộ trên 20% đến 50% thì bị xử phạt ra sao?",
+          "required_facts": [
+            {
+              "fact": "Mức phạt tiền là từ 13.000.000 đồng đến 15.000.000 đồng",
+              "quote": "Phạt tiền từ 13.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi vi phạm sau đây:"
+            },
+            {
+              "fact": "Áp dụng đối với hành vi chở vượt tải trọng cho phép của đường bộ trên 20% đến 50%, trừ khi có giấy phép lưu hành còn hạn",
+              "quote": "vượt quá tải trọng cho phép của đường bộ trên 20% đến 50%, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0225",
+          "query": "Nếu tài xế điều khiển xe chở hàng vượt quá kích thước giới hạn xếp hàng hóa của xe tham gia giao thông mà không có giấy phép lưu hành còn giá trị thì bị phạt tiền ở mức bao nhiêu?",
+          "required_facts": [
+            {
+              "fact": "Mức phạt tiền áp dụng từ 8.000.000 đồng đến 10.000.000 đồng.",
+              "quote": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng"
+            }
+          ]
+        },
+        {
+          "id": "s500_0330",
+          "query": "Tài xế điều khiển xe mà có tổng trọng lượng xe vượt quá tải trọng cho phép của đường bộ từ trên 20% đến 50% thì bị xử phạt mức tiền nào?",
+          "required_facts": [
+            {
+              "fact": "Mức phạt tiền là từ 13.000.000 đồng đến 15.000.000 đồng đối với hành vi vượt quá tải trọng cho phép của đường bộ trên 20% đến 50%.",
+              "quote": "Phạt tiền từ 13.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi vi phạm sau đây:"
+            },
+            {
+              "fact": "Hành vi vi phạm là điều khiển xe vượt quá tải trọng cho phép của đường bộ trên 20% đến 50%, trừ trường hợp có giấy phép lưu hành còn giá trị.",
+              "quote": "Điều khiển xe mà tổng trọng lượng (khối lượng toàn bộ) của xe hoặc tải trọng trục xe (bao gồm cả hàng hóa xếp trên xe, người được chở trên xe) vượt quá tải trọng cho phép của đường bộ trên 20% đến 50%, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0365",
+          "query": "Người điều khiển xe có hành vi chở hàng vượt khổ giới hạn của đường bộ mà không có giấy phép lưu hành còn giá trị sử dụng thì bị phạt bao nhiêu tiền?",
+          "required_facts": [
+            {
+              "fact": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với người điều khiển xe chở hàng vượt khổ giới hạn của đường bộ, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng.",
+              "quote": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nc) Điều khiển xe có kích thước bao ngoài vượt quá khổ giới hạn của đường bộ hoặc chở hàng vượt khổ giới hạn của đường bộ hoặc chở hàng vượt quá kích thước giới hạn xếp hàng hóa của xe tham gia giao thông, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0402",
+          "query": "Người điều khiển xe có tổng trọng lượng vượt quá tải trọng cho phép của đường bộ trên 50% mà không có giấy phép lưu hành còn giá trị sử dụng bị phạt bao nhiêu tiền?",
+          "required_facts": [
+            {
+              "fact": "Khung tiền phạt từ 40.000.000 đồng đến 50.000.000 đồng",
+              "quote": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi vi phạm sau đây:"
+            },
+            {
+              "fact": "Hành vi vi phạm là xe vượt quá tải trọng cho phép của đường bộ trên 50%, trừ trường hợp có giấy phép lưu hành",
+              "quote": "Điều khiển xe mà tổng trọng lượng (khối lượng toàn bộ) của xe hoặc tải trọng trục xe (bao gồm cả hàng hóa xếp trên xe, người được chở trên xe) vượt quá tải trọng cho phép của đường bộ trên 50%, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0426",
+          "query": "Người điều khiển xe có tổng trọng lượng hoặc tải trọng trục xe vượt quá tải trọng cho phép của đường bộ từ trên 20% đến 50% bị phạt tiền bao nhiêu?",
+          "required_facts": [
+            {
+              "fact": "Hành vi điều khiển xe vượt quá tải trọng cho phép của đường bộ trên 20% đến 50% không có giấy phép lưu hành hợp lệ bị phạt tiền từ 13.000.000 đồng đến 15.000.000 đồng.",
+              "quote": "Phạt tiền từ 13.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe mà tổng trọng lượng (khối lượng toàn bộ) của xe hoặc tải trọng trục xe (bao gồm cả hàng hóa xếp trên xe, người được chở trên xe) vượt quá tải trọng cho phép của đường bộ trên 20% đến 50%, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;"
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-27a79897d574d4ef27d5-a0.request.json",
+        "request_sha256": "0149be0e24e1fd920b5642e91f4dcb1be0c8b4475ecc6488ebacde76f8d8dc26",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": true,
+      "counter_evidence": [
+        {
+          "chunk_id": "ND-168-2024::dieu_34::0754",
+          "quote": "## Điều 34. Xử phạt, trừ điểm giấy phép lái xe của người điều khiển quá khổ giới hạn, xe quá tải trọng, xe bánh xích lưu hành đường bộ (kể cả xe ô tô chở hành khách)",
+          "runtime_contains_counter_evidence": false
+        }
+      ]
+    },
+    {
+      "id": "coverage_ac77a6f6c0493fc6",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "7f0bb08c2951787feafb844370a87f76d8bb1f02710b6daab8081ad8625d5c27",
+      "positive_sha256": "56b24e9d65d4de1bd5f4b750a791f1956a8bd4a737549bb61fb06e6e8db13394",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "2aea44c472194a69acc81311c01b51204754bf5d9f1499f630656097dde32aeb",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The question asks the document-carrying requirement, not a list of named papers or every cargo-transport duty. The inherited introduction identifies automobile cargo transport and driver, and point a directly requires carrying all legally required papers. Other points regulate safety checks, loading and signals. Baseline concerns bulk cargo covering/height.",
+      "query": "cho toi hoi khi van chuyen hang hoa bang xe o to thi nguoi lai xe phai mang theo giay to nhu the nao",
+      "answer": "Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải mang đủ giấy tờ theo quy định của pháp luật.",
+      "required_fact_quotes": [
+        "Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải thực hiện các quy định sau đây:\n\na) Mang đủ giấy tờ theo quy định của pháp luật;"
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "1. Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải thực hiện các quy định sau đây:\n\na) Mang đủ giấy tờ theo quy định của pháp luật;",
+      "token_audit": {
+        "untruncated_pair_tokens": 69,
+        "encoded_pair_tokens": 69,
+        "passage_visible_char_end": 139,
+        "quote_checks": [
+          {
+            "quote": "Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải thực hiện các quy định sau đây:\n\na) Mang đủ giấy tờ theo quy định của pháp luật;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_a::0252",
+      "source_group": "LAW-TTATGTDB-2024::dieu_49",
+      "source_corpus_content_hash": "sha256:42e4317ab4c2bd17cc88467eb0a9a7bdaca44b36b706a1cdb883c4f37bfa0901|validity:4c08bf86f00122af",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::0251",
+          "text": "## Điều 49. Bảo đảm trật tự, an toàn giao thông đường bộ đối với xe ô tô vận chuyển hàng hóa",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_a::0252",
+          "text": "1. Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải thực hiện các quy định sau đây:\n\na) Mang đủ giấy tờ theo quy định của pháp luật;",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_b::0253",
+          "text": "1. Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải thực hiện các quy định sau đây:\n\nb) Kiểm tra các điều kiện bảo đảm an toàn của xe trước khi tham gia giao thông đường bộ;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_c::0254",
+          "text": "1. Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải thực hiện các quy định sau đây:\n\nc) Kiểm tra việc sắp xếp hàng hóa bảo đảm an toàn; không chở hàng hóa vượt quá khối lượng cho phép hoặc vượt quá khổ giới hạn của xe;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_d::0255",
+          "text": "1. Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải thực hiện các quy định sau đây:\n\nd) Hàng hóa vận chuyển trên xe phải được sắp xếp gọn gàng, chằng buộc chắc chắn, bảo đảm an toàn theo quy định của Bộ trưởng Bộ Giao thông vận tải;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_dd::0256",
+          "text": "1. Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải thực hiện các quy định sau đây:\n\nđ) Khi vận chuyển hàng rời, vật liệu xây dựng, phế thải phải che đậy kín, không để rơi vãi xuống đường, gây ra tiếng ồn hoặc bụi bẩn trong suốt quá trình vận chuyển trên đường và chiều cao tối đa của hàng hóa phải thấp hơn mép trên thành thùng xe tối thiểu 10 cm;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_e::0257",
+          "text": "1. Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải thực hiện các quy định sau đây:\n\ne) Khi vận chuyển hàng hóa xếp vượt phía trước và phía sau xe thì ban ngày phải có báo hiệu màu đỏ tại điểm đầu và điểm cuối cùng của hàng hóa, ban đêm hoặc khi trời tối phải có đèn hoặc báo hiệu cho người tham gia giao thông đường bộ để nhận biết.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_2::0258",
+          "text": "2. Lực lượng Cảnh sát giao thông chịu trách nhiệm tổ chức tuần tra, kiểm soát, xử lý vi phạm pháp luật về trật tự, an toàn giao thông đường bộ đối với xe ô tô vận chuyển hàng hóa quá tải lưu hành trên đường bộ.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0173",
+          "query": "Khi lái xe ô tô chở vật liệu xây dựng, hàng rời thì chiều cao tối đa của hàng hóa phải bảo đảm như thế nào so với thành thùng xe?",
+          "required_facts": [
+            {
+              "fact": "Chiều cao tối đa của hàng hóa phải thấp hơn mép trên thành thùng xe tối thiểu 10 cm.",
+              "quote": "chiều cao tối đa của hàng hóa phải thấp hơn mép trên thành thùng xe tối thiểu 10 cm;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0303",
+          "query": "Khi lái xe ô tô chở vật liệu xây dựng hoặc hàng rời, tài xế phải che đậy như thế nào và chiều cao tối đa của hàng hóa được quy định ra sao?",
+          "required_facts": [
+            {
+              "fact": "Khi vận chuyển hàng rời, vật liệu xây dựng, phế thải bằng ô tô phải che đậy kín, không để rơi vãi xuống đường, gây ra tiếng ồn hoặc bụi bẩn trong suốt quá trình vận chuyển.",
+              "quote": "Khi vận chuyển hàng rời, vật liệu xây dựng, phế thải phải che đậy kín, không để rơi vãi xuống đường, gây ra tiếng ồn hoặc bụi bẩn trong suốt quá trình vận chuyển trên đường và chiều cao tối đa của hàng hóa phải thấp hơn mép trên thành thùng xe tối thiểu 10 cm;"
+            },
+            {
+              "fact": "Chiều cao tối đa của hàng hóa phải thấp hơn mép trên thành thùng xe tối thiểu 10 cm.",
+              "quote": "Khi vận chuyển hàng rời, vật liệu xây dựng, phế thải phải che đậy kín, không để rơi vãi xuống đường, gây ra tiếng ồn hoặc bụi bẩn trong suốt quá trình vận chuyển trên đường và chiều cao tối đa của hàng hóa phải thấp hơn mép trên thành thùng xe tối thiểu 10 cm;"
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-27a79897d574d4ef27d5-a0.request.json",
+        "request_sha256": "0149be0e24e1fd920b5642e91f4dcb1be0c8b4475ecc6488ebacde76f8d8dc26",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    },
+    {
+      "id": "coverage_cedcdf33c2b2f6f5",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "3b637fb6cce2462beb6b1600856d936fde16c2139d6cb87a2d4a59bde1655a0a",
+      "positive_sha256": "baa3d4b10098ec5f3bd9de63fb4d5025de157b7f436732665e459b570176dd2c",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "9b8cdddf6b73b3aff657df168b65fea327581a2511bd32cf074e78b990433ce9",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The question asks preservation of an existing identification plate, not treatment of old three/four-digit plates or a complete exchange procedure. The visible clause directly states preservation. The color-change sentence concerns issuing or reissuing identification plates and does not establish loss of an existing identifier. Baseline asks legacy plates or physical inspection, not preservation.",
+      "query": "Cho tôi hỏi trong trường hợp làm thủ tục đổi chứng nhận đăng ký xe, biển số xe thì biển số định danh có được giữ nguyên không?",
+      "answer": "Trường hợp đổi chứng nhận đăng ký xe, biển số xe thì giữ nguyên biển số định danh.",
+      "required_fact_quotes": [
+        "Trường hợp đổi chứng nhận đăng ký xe, biển số xe giữ nguyên biển số định danh"
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "2. Sau khi kiểm tra hồ sơ xe đảm bảo hợp lệ, cơ quan đăng ký xe thực hiện đổi chứng nhận đăng ký xe, biển số xe theo quy định; chủ xe nhận kết quả đăng ký xe tại cơ quan đăng ký xe hoặc từ dịch vụ bưu chính công ích;\nTrường hợp đổi chứng nhận đăng ký xe, biển số xe giữ nguyên biển số định danh; đối với xe đã đăng ký biển 3 số hoặc biển 4 số thì cấp sang biển số định danh theo quy định (thu lại chứng nhận đăng ký xe, biển 3 số hoặc biển 4 số đó);\nTrường hợp đổi biển số xe từ nền màu trắng, chữ và số màu đen sang biển số xe nền màu vàng, chữ và số màu đen hoặc từ nền màu vàng, chữ và số màu đen sang biển số xe nền màu trắng, chữ và số màu đen thì cấp biển số định danh mới (trường hợp chưa có biển số xe định danh) hoặc cấp lại biển số định danh (trường hợp đã có biển số xe định danh).",
+      "token_audit": {
+        "untruncated_pair_tokens": 243,
+        "encoded_pair_tokens": 243,
+        "passage_visible_char_end": 792,
+        "quote_checks": [
+          {
+            "quote": "Trường hợp đổi chứng nhận đăng ký xe, biển số xe giữ nguyên biển số định danh",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "TT-79-2024-BCA::dieu_20::khoan_2::0149",
+      "source_group": "TT-79-2024-BCA::dieu_20",
+      "source_corpus_content_hash": "sha256:a1f663a6b273dd76b3dc812e1fcb61aec1d2f99a59d58f02d3f5d242312b3bb5|validity:887ab142b2776f0f",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_20::0147",
+          "text": "## Điều 20. Thủ tục đổi chứng nhận đăng ký xe, biển số xe",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_20::khoan_1::0148",
+          "text": "1. Thực hiện dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe: Chủ xe kê khai giấy khai đăng ký xe theo quy định tại\nĐiều 9 Thông tư này, nộp hồ sơ đổi chứng nhận đăng ký xe, biển số xe theo quy định tại Điều 19 Thông tư này và nộp lệ phí theo quy định. Trường hợp xe cải tạo, thay đổi màu sơn, chủ xe phải mang xe đến để kiểm tra.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_20::khoan_2::0149",
+          "text": "2. Sau khi kiểm tra hồ sơ xe đảm bảo hợp lệ, cơ quan đăng ký xe thực hiện đổi chứng nhận đăng ký xe, biển số xe theo quy định; chủ xe nhận kết quả đăng ký xe tại cơ quan đăng ký xe hoặc từ dịch vụ bưu chính công ích;\nTrường hợp đổi chứng nhận đăng ký xe, biển số xe giữ nguyên biển số định danh; đối với xe đã đăng ký biển 3 số hoặc biển 4 số thì cấp sang biển số định danh theo quy định (thu lại chứng nhận đăng ký xe, biển 3 số hoặc biển 4 số đó);\nTrường hợp đổi biển số xe từ nền màu trắng, chữ và số màu đen sang biển số xe nền màu vàng, chữ và số màu đen hoặc từ nền màu vàng, chữ và số màu đen sang biển số xe nền màu trắng, chữ và số màu đen thì cấp biển số định danh mới (trường hợp chưa có biển số xe định danh) hoặc cấp lại biển số định danh (trường hợp đã có biển số xe định danh).",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_20::khoan_3::diem_a::0150",
+          "text": "3. Đối với trường hợp đổi chứng nhận đăng ký xe khi chủ xe thay đổi trụ sở, nơi cư trú đến địa chỉ mới ngoài phạm vi của cơ quan đăng ký xe đã cấp chứng nhận đăng ký xe đó:\n\na) Chủ xe nộp chứng nhận đăng ký xe và đơn đề nghị xác nhận hồ sơ xe (theo mẫu ĐKX13 ban hành kèm theo Thông tư này) cho cơ quan đăng ký xe quản lý hồ sơ xe đó để được cấp giấy xác nhận hồ sơ xe;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_20::khoan_3::diem_b::0151",
+          "text": "3. Đối với trường hợp đổi chứng nhận đăng ký xe khi chủ xe thay đổi trụ sở, nơi cư trú đến địa chỉ mới ngoài phạm vi của cơ quan đăng ký xe đã cấp chứng nhận đăng ký xe đó:\n\nb) Chủ xe kê khai giấy khai đăng ký xe và nộp giấy xác nhận hồ sơ xe cho cơ quan đăng ký xe tại địa chỉ mới theo quy định tại Điều 4 Thông tư này để đổi chứng nhận đăng ký xe.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0101",
+          "query": "Chủ xe chuyển nơi cư trú ra ngoài phạm vi quản lý của cơ quan đã cấp đăng ký xe thì phải nộp những gì để xin cấp giấy xác nhận hồ sơ xe?",
+          "required_facts": [
+            {
+              "fact": "Chủ xe nộp chứng nhận đăng ký xe và đơn đề nghị theo mẫu ĐKX13 cho cơ quan quản lý hồ sơ xe",
+              "quote": "Chủ xe nộp chứng nhận đăng ký xe và đơn đề nghị xác nhận hồ sơ xe (theo mẫu ĐKX13 ban hành kèm theo Thông tư này) cho cơ quan đăng ký xe quản lý hồ sơ xe đó để được cấp giấy xác nhận hồ sơ xe;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0197",
+          "query": "Khi làm thủ tục đổi chứng nhận đăng ký xe, biển số xe thì trường hợp xe đang mang biển 3 số hoặc 4 số sẽ được xử lý như thế nào?",
+          "required_facts": [
+            {
+              "fact": "Xe đã đăng ký biển 3 số hoặc 4 số được cấp sang biển số định danh và bị thu lại chứng nhận đăng ký xe, biển 3 số hoặc 4 số cũ",
+              "quote": "đối với xe đã đăng ký biển 3 số hoặc biển 4 số thì cấp sang biển số định danh theo quy định (thu lại chứng nhận đăng ký xe, biển 3 số hoặc biển 4 số đó);"
+            }
+          ]
+        },
+        {
+          "id": "s500_0266",
+          "query": "Khi làm thủ tục đổi chứng nhận đăng ký xe, biển số xe, chủ xe phải mang xe đến để kiểm tra trong trường hợp nào?",
+          "required_facts": [
+            {
+              "fact": "Chủ xe phải mang xe đến để kiểm tra trong trường hợp xe cải tạo, thay đổi màu sơn.",
+              "quote": "Trường hợp xe cải tạo, thay đổi màu sơn, chủ xe phải mang xe đến để kiểm tra."
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-27a79897d574d4ef27d5-a0.request.json",
+        "request_sha256": "0149be0e24e1fd920b5642e91f4dcb1be0c8b4475ecc6488ebacde76f8d8dc26",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    },
+    {
+      "id": "coverage_70435219b46c8ff4",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "7c7801ec195611345ad385ad8a8cde89ab295fcdd5cbbfab542d0bddfcb99033",
+      "positive_sha256": "c59f31ab448f6332769f1c9a265c874068b23791e113242938272c8658cb254c",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "97dec92844a987215fb9d06b290ac048c8f7cfe0e22240353b07150dfbc6d0e6",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The permission to combine terminals, parking and rest stops with commercial-service investment is explicit. Charging duties in the same point and technical construction duties in siblings are different intents. Baseline charging question is not equivalent to this permission.",
+      "query": "Bến xe, bãi đỗ xe, trạm dừng nghỉ có được kết hợp đầu tư, xây dựng để thực hiện hoạt động dịch vụ thương mại không?",
+      "answer": "Có, bến xe, bãi đỗ xe, trạm dừng nghỉ được phép kết hợp đầu tư, xây dựng để thực hiện hoạt động dịch vụ thương mại.",
+      "required_fact_quotes": [
+        "Bến xe, bãi đỗ xe, trạm dừng nghỉ được kết hợp đầu tư, xây dựng để thực hiện hoạt động dịch vụ thương mại."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "1. Bến xe, bãi đỗ xe, trạm dừng nghỉ được quy định như sau:\n\nđ) Trạm dừng nghỉ, bến xe phải có hệ thống sạc điện cho phương tiện giao thông cơ giới sử dụng năng lượng điện theo quy định của pháp luật về tiêu chuẩn, quy chuẩn kỹ thuật. Ưu tiên bố trí hệ thống sạc điện cho phương tiện giao thông cơ\n\ngiới sử dụng năng lượng điện tại bãi đỗ xe. Bến xe, bãi đỗ xe, trạm dừng nghỉ được kết hợp đầu tư, xây dựng để thực hiện hoạt động dịch vụ thương mại.",
+      "token_audit": {
+        "untruncated_pair_tokens": 153,
+        "encoded_pair_tokens": 153,
+        "passage_visible_char_end": 449,
+        "quote_checks": [
+          {
+            "quote": "Bến xe, bãi đỗ xe, trạm dừng nghỉ được kết hợp đầu tư, xây dựng để thực hiện hoạt động dịch vụ thương mại.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_1::diem_dd::0418",
+      "source_group": "LAW-DUONGBO-2024::dieu_39",
+      "source_corpus_content_hash": "sha256:47c76b38806c31b3a7feace8dbba5d4f0a7e682290f3aa095571884c56c48a34|validity:5caa2f55fdaeb0a3",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::0413",
+          "text": "## Điều 39. Bến xe, bãi đỗ xe, trạm dừng nghỉ, điểm dừng xe, trạm thu phí đường bộ, công trình kiểm soát tải trọng xe trên đường bộ",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_1::diem_a::0414",
+          "text": "1. Bến xe, bãi đỗ xe, trạm dừng nghỉ được quy định như sau:\n\na) Bến xe phải được xây dựng tại các đô thị là trung tâm hành chính cấp huyện trở lên và các khu vực cần thiết khác để phục vụ vận tải hành khách công cộng;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_1::diem_b::0415",
+          "text": "1. Bến xe, bãi đỗ xe, trạm dừng nghỉ được quy định như sau:\n\nb) Bãi đỗ xe được xây dựng phù hợp với nhu cầu đỗ xe tại các khu vực trong đô thị, ngoại ô thành phố, thị xã, đường có lưu lượng vận tải lớn và các khu vực khác khi cần thiết để phục vụ đỗ xe, trông giữ xe. Bãi đỗ xe gồm: bãi đỗ xe tải; bãi đỗ xe khách, xe con; bãi đỗ xe dùng cho nhiều loại xe;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_1::diem_c::0416",
+          "text": "1. Bến xe, bãi đỗ xe, trạm dừng nghỉ được quy định như sau:\n\nc) Bến xe được đầu tư, xây dựng đáp ứng yêu cầu quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Giao thông vận tải ban hành. Đối với bãi đỗ xe đô thị thực hiện theo quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Xây dựng ban hành;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_1::diem_d::0417",
+          "text": "1. Bến xe, bãi đỗ xe, trạm dừng nghỉ được quy định như sau:\n\nd) Trạm dừng nghỉ phải xây dựng ngoài phạm vi hành lang an toàn đường bộ, bảo đảm quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Giao thông vận tải ban hành;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_1::diem_dd::0418",
+          "text": "1. Bến xe, bãi đỗ xe, trạm dừng nghỉ được quy định như sau:\n\nđ) Trạm dừng nghỉ, bến xe phải có hệ thống sạc điện cho phương tiện giao thông cơ giới sử dụng năng lượng điện theo quy định của pháp luật về tiêu chuẩn, quy chuẩn kỹ thuật. Ưu tiên bố trí hệ thống sạc điện cho phương tiện giao thông cơ\n\ngiới sử dụng năng lượng điện tại bãi đỗ xe. Bến xe, bãi đỗ xe, trạm dừng nghỉ được kết hợp đầu tư, xây dựng để thực hiện hoạt động dịch vụ thương mại.",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_2::diem_a::0419",
+          "text": "2. Điểm dừng xe được quy định như sau:\n\na) Điểm dừng xe trong đô thị và trong các khu dân cư, cơ quan, tổ chức nhằm đáp ứng nhu cầu dừng xe phục vụ giao thông đô thị và các khu vực, địa điểm này;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_2::diem_b::0420",
+          "text": "2. Điểm dừng xe được quy định như sau:\n\nb) Điểm dừng xe trong phạm vi đường bộ được bố trí tại một số vị trí nhất định dành cho xe ô tô để đón, trả khách;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_2::diem_c::0421",
+          "text": "2. Điểm dừng xe được quy định như sau:\n\nc) Đối với các đường ngoài đô thị được đầu tư, xây dựng mới hoặc nâng cấp, mở rộng, cải tạo thì điểm dừng xe phải được xây dựng ngoài phạm vi đường bộ.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_3::0422",
+          "text": "3. Trạm thu phí đường bộ là nơi thu tiền sử dụng đường bộ đối với phương tiện tham gia giao thông đường bộ.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_4::diem_a::0423",
+          "text": "4. Công trình kiểm soát tải trọng xe được quy định như sau:\n\na) Công trình kiểm soát tải trọng xe để xác định tải trọng trục xe, khối lượng toàn bộ của xe tham gia giao thông trên đường bộ, bảo đảm phù hợp với quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Giao thông vận tải ban hành;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_4::diem_b::0424",
+          "text": "4. Công trình kiểm soát tải trọng xe được quy định như sau:\n\nb) Bộ Giao thông vận tải, Ủy ban nhân dân cấp tỉnh quyết định vị trí xây dựng, lắp đặt công trình kiểm soát tải trọng xe trên đường bộ thuộc phạm vi quản lý;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_4::diem_c::0425",
+          "text": "4. Công trình kiểm soát tải trọng xe được quy định như sau:\n\nc) Cơ quan quản lý đường bộ, cơ quan chức năng có thẩm quyền, tổ chức được giao quản lý, vận hành, khai thác, bảo trì công trình đường bộ sử dụng công trình kiểm soát tải trọng xe để thực hiện việc thu thập, phân tích, đánh giá tác động của tải trọng trục xe, khối lượng toàn bộ của xe đến an toàn công trình, an toàn giao thông đường bộ; phát hiện vi phạm, xử lý theo quy định của pháp luật;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_4::diem_d::0426",
+          "text": "4. Công trình kiểm soát tải trọng xe được quy định như sau:\n\nd) Dữ liệu thu thập từ công trình kiểm soát tải trọng xe phải được kết nối, chia sẻ kịp thời với lực lượng Cảnh sát giao thông để xử lý vi phạm pháp luật.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_5::0427",
+          "text": "5. Bộ trưởng Bộ Giao thông vận tải quy định về hoạt động của bến xe, bãi đỗ xe, trạm dừng nghỉ, điểm dừng xe, trạm thu phí đường bộ, công trình kiểm soát tải trọng xe trên đường bộ; quy định trình tự, thủ tục đưa bến xe, trạm dừng nghỉ vào khai thác.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0169",
+          "query": "Những công trình nào bắt buộc phải có hệ thống sạc điện cho phương tiện giao thông cơ giới sử dụng năng lượng điện?",
+          "required_facts": [
+            {
+              "fact": "Trạm dừng nghỉ và bến xe phải có hệ thống sạc điện cho phương tiện giao thông cơ giới sử dụng năng lượng điện theo quy chuẩn, tiêu chuẩn kỹ thuật.",
+              "quote": "Trạm dừng nghỉ, bến xe phải có hệ thống sạc điện cho phương tiện giao thông cơ giới sử dụng năng lượng điện theo quy định của pháp luật về tiêu chuẩn, quy chuẩn kỹ thuật."
+            }
+          ]
+        },
+        {
+          "id": "s500_0206",
+          "query": "Bãi đỗ xe gồm có những loại nào?",
+          "required_facts": [
+            {
+              "fact": "Bãi đỗ xe gồm bãi đỗ xe tải, bãi đỗ xe khách, xe con và bãi đỗ xe dùng cho nhiều loại xe",
+              "quote": "Bãi đỗ xe gồm: bãi đỗ xe tải; bãi đỗ xe khách, xe con; bãi đỗ xe dùng cho nhiều loại xe;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0409",
+          "query": "Cơ quan, tổ chức có thẩm quyền sử dụng công trình kiểm soát tải trọng xe trên đường bộ để thực hiện những công việc gì?",
+          "required_facts": [
+            {
+              "fact": "Sử dụng để thu thập, đánh giá tác động tải trọng/khối lượng xe đến an toàn công trình, an toàn giao thông và phát hiện, xử lý vi phạm",
+              "quote": "thực hiện việc thu thập, phân tích, đánh giá tác động của tải trọng trục xe, khối lượng toàn bộ của xe đến an toàn công trình, an toàn giao thông đường bộ; phát hiện vi phạm, xử lý theo quy định của pháp luật;"
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-a0553ab579b7681ea6c3-a0.request.json",
+        "request_sha256": "a2785034231f086d137dccbf4d354877423d38515c8e04669a50d6c0dcd2eaee",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    },
+    {
+      "id": "coverage_f9c34cae6ebfa12f",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "0562408aff52dae2334dead734d6507f509d3a56c371c2267bd87f65cf8c7590",
+      "positive_sha256": "4eb86dcbec17abeb534f6240bd1cc6f45f52ff9c889e87bc658808245d4125d2",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "0caa5e6806ed7526f8b72f83b42288bb6b9adf8f9f3266f00f7635be4f625344",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The complete definition and all enumerated harms are visible. Siblings regulate transport permits, marking, training and notifications rather than narrowing the definition. Baseline notification intents differ.",
+      "query": "Xin hỏi theo quy định thì thế nào là hàng hóa nguy hiểm khi vận chuyển trên đường bộ?",
+      "answer": "Hàng hóa nguy hiểm là hàng hóa có chứa các chất hoặc vật phẩm nguy hiểm khi chở trên đường bộ có khả năng gây nguy hại tới tính mạng, sức khỏe con người, môi trường, an toàn và an ninh quốc gia.",
+      "required_fact_quotes": [
+        "Hàng hóa nguy hiểm là hàng hóa có chứa các chất hoặc vật phẩm nguy hiểm khi chở trên đường bộ có khả năng gây nguy hại tới tính mạng, sức khỏe con người, môi trường, an toàn và an ninh quốc gia."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "1. Hàng hóa nguy hiểm là hàng hóa có chứa các chất hoặc vật phẩm nguy hiểm khi chở trên đường bộ có khả năng gây nguy hại tới tính mạng, sức khỏe con người, môi trường, an toàn và an ninh quốc gia.",
+      "token_audit": {
+        "untruncated_pair_tokens": 72,
+        "encoded_pair_tokens": 72,
+        "passage_visible_char_end": 197,
+        "quote_checks": [
+          {
+            "quote": "Hàng hóa nguy hiểm là hàng hóa có chứa các chất hoặc vật phẩm nguy hiểm khi chở trên đường bộ có khả năng gây nguy hại tới tính mạng, sức khỏe con người, môi trường, an toàn và an ninh quốc gia.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "LAW-TTATGTDB-2024-P2::dieu_51::khoan_1::0266",
+      "source_group": "LAW-TTATGTDB-2024::dieu_51",
+      "source_corpus_content_hash": "sha256:49eb35b72ee21451f4376be0658ba0dcbb387a0b131835ee2b78a58efbe3b83e|validity:4c08bf86f00122af",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_51::0265",
+          "text": "## Điều 51. Bảo đảm trật tự, an toàn giao thông đường bộ đối với phương tiện giao thông đường bộ vận chuyển hàng hóa nguy hiểm",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_51::khoan_1::0266",
+          "text": "1. Hàng hóa nguy hiểm là hàng hóa có chứa các chất hoặc vật phẩm nguy hiểm khi chở trên đường bộ có khả năng gây nguy hại tới tính mạng, sức khỏe con người, môi trường, an toàn và an ninh quốc gia.",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_51::khoan_2::0267",
+          "text": "2. Việc vận chuyển hàng hóa nguy hiểm phải có giấy phép vận chuyển; trong trường hợp cần thiết, đơn vị vận chuyển hàng hóa nguy hiểm phải bố trí người áp tải để bảo đảm trật tự, an toàn giao thông đường bộ.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_51::khoan_3::0268",
+          "text": "3. Xe ô tô vận chuyển hàng hóa nguy hiểm phải dán biểu trưng nhận diện hàng hóa nguy hiểm; lắp đèn, tín hiệu cảnh báo.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_51::khoan_4::0269",
+          "text": "4. Người lái xe hoặc người áp tải vận chuyển hàng hóa nguy hiểm phải được tập huấn về vận chuyển hàng hóa nguy hiểm.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_51::khoan_5::0270",
+          "text": "5. Cơ quan cấp giấy phép vận chuyển hàng hóa nguy hiểm có trách nhiệm gửi thông báo ngay đến cơ quan Cảnh sát giao thông Bộ Công an và cơ quan Cảnh sát giao thông thực hiện nhiệm vụ bảo đảm trật tự, an toàn giao thông trên tuyến đường, đoạn đường mà phương tiện đi qua để chỉ huy, điều khiển giao thông đường bộ, kiểm tra, kiểm soát, xử lý vi phạm pháp luật, bảo đảm trật tự, an toàn giao thông đường bộ.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_51::khoan_6::0271",
+          "text": "6. Chính phủ quy định chi tiết Điều này.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0025",
+          "query": "Sau khi cấp giấy phép vận chuyển hàng hóa nguy hiểm, cơ quan cấp phép có trách nhiệm gửi thông báo ngay đến những cơ quan nào?",
+          "required_facts": [
+            {
+              "fact": "Cơ quan cấp phép có trách nhiệm gửi thông báo ngay đến cơ quan Cảnh sát giao thông Bộ Công an và cơ quan Cảnh sát giao thông làm nhiệm vụ bảo đảm trật tự, an toàn giao thông trên tuyến đường mà phương tiện đi qua.",
+              "quote": "Cơ quan cấp giấy phép vận chuyển hàng hóa nguy hiểm có trách nhiệm gửi thông báo ngay đến cơ quan Cảnh sát giao thông Bộ Công an và cơ quan Cảnh sát giao thông thực hiện nhiệm vụ bảo đảm trật tự, an toàn giao thông trên tuyến đường, đoạn đường mà phương tiện đi qua"
+            }
+          ]
+        },
+        {
+          "id": "s500_0263",
+          "query": "Khi cấp giấy phép lưu hành xe vận chuyển hàng siêu trường, siêu trọng, cơ quan cấp phép phải gửi thông báo ngay cho những cơ quan nào?",
+          "required_facts": [
+            {
+              "fact": "Cơ quan cấp phép có trách nhiệm gửi thông báo ngay cho cơ quan Cảnh sát giao thông Bộ Công an và cơ quan Cảnh sát giao thông trên tuyến, đoạn đường phương tiện đi qua.",
+              "quote": "Cơ quan cấp giấy phép lưu hành xe vận chuyển hàng siêu trường, siêu trọng có trách nhiệm gửi thông báo ngay cho cơ quan Cảnh sát giao thông Bộ Công an và cơ quan Cảnh sát giao thông thực hiện nhiệm vụ bảo đảm trật tự, an toàn giao thông trên tuyến đường, đoạn đường mà phương tiện đi qua"
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-a0553ab579b7681ea6c3-a0.request.json",
+        "request_sha256": "a2785034231f086d137dccbf4d354877423d38515c8e04669a50d6c0dcd2eaee",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    },
+    {
+      "id": "coverage_92a922583fca3bbd",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "49be9f468b3da458d0f255190fb544baa73b6afee9629250095ad555dc095d6d",
+      "positive_sha256": "06709591cb3b6b9b35bdba2971c3de3c3e727ed47d341328794001df7ab1f7ac",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "96d6643610c47c1403b47ee0f7179c28e72ac3a0519d736c8cf7ddb9d0604ab6",
+      "verdict": "FALSE_ACCEPT_INCOMPLETE_SCOPE",
+      "proposed_scope_verdict": "FALSE_ACCEPT_INCOMPLETE_SCOPE",
+      "positive_supported": false,
+      "decision": "reject",
+      "reason": "FALSE_ACCEPT: The question broadly asks how the inspection establishment must handle lost stamps or stamps plus certificates. The answer covers receipt and posting only. The same visible passage requires conditional reissue in the day when the owner returns after15days with the receipt and the stamp remains missing. The query does not restrict itself to initial receipt/posting. Baseline separately covers the15day condition; that does not make this broad answer complete.",
+      "query": "Khi tem kiểm định hoặc cả tem kiểm định và giấy chứng nhận bị mất, cơ sở đăng kiểm phải xử lý như thế nào?",
+      "answer": "Cơ sở đăng kiểm lập giấy tiếp nhận thông tin báo mất tem kiểm định theo mẫu số 02 quy định tại Phụ lục VI ban hành kèm theo Thông tư này và đăng tải thông tin báo mất trên phần mềm quản lý kiểm định.",
+      "required_fact_quotes": [
+        "Trường hợp tem kiểm định bị mất hoặc tem kiểm định và giấy chứng nhận bị mất, cơ sở đăng kiểm lập giấy tiếp nhận thông tin báo mất tem kiểm định theo mẫu số 02 quy định tại Phụ lục VI ban hành kèm theo Thông tư này, đăng tải thông tin báo mất trên phần mềm quản lý kiểm định."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "3. Trường hợp tem kiểm định bị mất hoặc tem kiểm định và giấy chứng nhận bị mất, cơ sở đăng kiểm lập giấy tiếp nhận thông tin báo mất tem kiểm định theo mẫu số 02 quy định tại Phụ lục VI ban hành kèm theo Thông tư này, đăng tải thông tin báo mất trên phần mềm quản lý kiểm định. Sau 15 ngày kể từ ngày đăng cảnh báo, nếu tem kiểm định không được tìm thấy, chủ xe mang theo giấy tiếp nhận thông tin báo mất tem kiểm định tới cơ sở đăng kiểm để được cấp lại giấy chứng nhận kiểm định và tem kiểm định trong ngày.\n\nCẬP NHẬT HỒ SƠ PHƯƠNG TIỆN CHO XE CƠ GIỚI, XE MÁY\nCHUYÊN DÙNG",
+      "token_audit": {
+        "untruncated_pair_tokens": 184,
+        "encoded_pair_tokens": 184,
+        "passage_visible_char_end": 573,
+        "quote_checks": [
+          {
+            "quote": "Trường hợp tem kiểm định bị mất hoặc tem kiểm định và giấy chứng nhận bị mất, cơ sở đăng kiểm lập giấy tiếp nhận thông tin báo mất tem kiểm định theo mẫu số 02 quy định tại Phụ lục VI ban hành kèm theo Thông tư này, đăng tải thông tin báo mất trên phần mềm quản lý kiểm định.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "TT-47-2024-BGTVT::dieu_15::khoan_3::0092",
+      "source_group": "TT-47-2024-BGTVT::dieu_15",
+      "source_corpus_content_hash": "sha256:88e8b8b7283053b7e1900f6389881c817443806251bbb3c47773f8ec6658d1f9|validity:acbe3d50ca101187",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_15::0089",
+          "text": "## Điều 15. Trình tự, thủ tục cấp lại\n\nChủ xe nộp 01 bộ hồ sơ theo quy định tại Điều 14 Thông tư này trực tiếp tại cơ sở đăng kiểm hoặc qua hệ thống trực tuyến để được cấp lại giấy chứng nhận kiểm định xe cơ giới, xe máy chuyên dùng. Trình tự, thủ tục cấp lại thực hiện như sau:",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_15::khoan_1::0090",
+          "text": "1. Trường hợp giấy chứng nhận kiểm định, tem kiểm định bị sai thông tin, cơ sở đăng kiểm cấp lại giấy chứng nhận kiểm định, tem kiểm định trong ngày kể từ khi nhận được hồ sơ đồng thời thu lại giấy chứng nhận kiểm định, tem kiểm định bị sai;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_15::khoan_2::0091",
+          "text": "2. Trường hợp tem kiểm định bị hỏng nhưng có đủ thông tin để xác định số sê ri hoặc biển số xe hoặc giấy chứng nhận kiểm định bị mất, bị hỏng, cơ sở đăng kiểm cấp lại giấy chứng nhận kiểm định, tem kiểm định trong ngày kể từ khi nhận được hồ sơ; đồng thời thu lại giấy chứng nhận kiểm định (trừ trường hợp giấy chứng nhận kiểm định bị mất);",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_15::khoan_3::0092",
+          "text": "3. Trường hợp tem kiểm định bị mất hoặc tem kiểm định và giấy chứng nhận bị mất, cơ sở đăng kiểm lập giấy tiếp nhận thông tin báo mất tem kiểm định theo mẫu số 02 quy định tại Phụ lục VI ban hành kèm theo Thông tư này, đăng tải thông tin báo mất trên phần mềm quản lý kiểm định. Sau 15 ngày kể từ ngày đăng cảnh báo, nếu tem kiểm định không được tìm thấy, chủ xe mang theo giấy tiếp nhận thông tin báo mất tem kiểm định tới cơ sở đăng kiểm để được cấp lại giấy chứng nhận kiểm định và tem kiểm định trong ngày.\n\nCẬP NHẬT HỒ SƠ PHƯƠNG TIỆN CHO XE CƠ GIỚI, XE MÁY\nCHUYÊN DÙNG",
+          "runtime_evidence_allowed": true
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0060",
+          "query": "Tôi bị mất tem kiểm định xe và cơ sở đăng kiểm đã đăng thông tin báo mất lên hệ thống, thì sau bao lâu nếu không tìm lại được tôi mới được cấp lại trong ngày?",
+          "required_facts": [
+            {
+              "fact": "Sau 15 ngày kể từ ngày đăng cảnh báo nếu không tìm thấy tem, chủ xe mang giấy tiếp nhận đến cơ sở đăng kiểm để được cấp lại trong ngày.",
+              "quote": "Sau 15 ngày kể từ ngày đăng cảnh báo, nếu tem kiểm định không được tìm thấy, chủ xe mang theo giấy tiếp nhận thông tin báo mất tem kiểm định tới cơ sở đăng kiểm để được cấp lại giấy chứng nhận kiểm định và tem kiểm định trong ngày."
+            }
+          ]
+        },
+        {
+          "id": "s500_0179",
+          "query": "Trường hợp tem kiểm định hoặc cả tem kiểm định và giấy chứng nhận bị mất, sau bao nhiêu ngày kể từ ngày đăng cảnh báo nếu không tìm thấy thì chủ xe được cấp lại?",
+          "required_facts": [
+            {
+              "fact": "Sau 15 ngày kể từ ngày đăng cảnh báo nếu không tìm thấy tem kiểm định, chủ xe mang giấy tiếp nhận thông tin báo mất tới cơ sở đăng kiểm để được cấp lại giấy chứng nhận và tem kiểm định trong ngày",
+              "quote": "Sau 15 ngày kể từ ngày đăng cảnh báo, nếu tem kiểm định không được tìm thấy, chủ xe mang theo giấy tiếp nhận thông tin báo mất tem kiểm định tới cơ sở đăng kiểm để được cấp lại giấy chứng nhận kiểm định và tem kiểm định trong ngày."
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-a0553ab579b7681ea6c3-a0.request.json",
+        "request_sha256": "a2785034231f086d137dccbf4d354877423d38515c8e04669a50d6c0dcd2eaee",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": true,
+      "counter_evidence": [
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_15::khoan_3::0092",
+          "quote": "3. Trường hợp tem kiểm định bị mất hoặc tem kiểm định và giấy chứng nhận bị mất, cơ sở đăng kiểm lập giấy tiếp nhận thông tin báo mất tem kiểm định theo mẫu số 02 quy định tại Phụ lục VI ban hành kèm theo Thông tư này, đăng tải thông tin báo mất trên phần mềm quản lý kiểm định. Sau 15 ngày kể từ ngày đăng cảnh báo, nếu tem kiểm định không được tìm thấy, chủ xe mang theo giấy tiếp nhận thông tin báo mất tem kiểm định tới cơ sở đăng kiểm để được cấp lại giấy chứng nhận kiểm định và tem kiểm định trong ngày.\n\nCẬP NHẬT HỒ SƠ PHƯƠNG TIỆN CHO XE CƠ GIỚI, XE MÁY\nCHUYÊN DÙNG",
+          "runtime_contains_counter_evidence": true
+        }
+      ]
+    },
+    {
+      "id": "coverage_f2513dc089faf9d4",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "0e1b0593d37f2f89c8d7f83c336124e897d1002417e7d28a3a0a8307ef0ee192",
+      "positive_sha256": "ced4d8ce9577a98cc73db201a833366d7e35a132948d2b1b4f642c539c16f8ed",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "a369118718fe4ab13744c436ac7f72d367d5dc31cf45e7e7ade831682b4c4515",
+      "verdict": "FALSE_ACCEPT_MISSING_SUBJECT_SCOPE",
+      "proposed_scope_verdict": "FALSE_ACCEPT_MISSING_SUBJECT_SCOPE",
+      "positive_supported": false,
+      "decision": "reject",
+      "reason": "FALSE_ACCEPT_SCOPE: The article heading limits these sanctions to vehicles registered to operate in special trade economic zones or international border-gate economic zones. Neither query nor actual runtime passage states this scope. The query/fact applies to motorcycles generally. The heading is defect-detection evidence only; it cannot supply missing runtime context. Other points confirm return-to-zone remedies. Baseline already contains neighboring badge-offense conditions.",
+      "query": "Người điều khiển xe mô tô, xe gắn máy hoặc các loại xe tương tự mà sử dụng phù hiệu kiểm soát không do cơ quan có thẩm quyền cấp thì bị xử phạt vi phạm hành chính với mức phạt tiền là bao nhiêu?",
+      "answer": "Người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và xe gắn máy sử dụng phù hiệu không do cơ quan có thẩm quyền cấp bị phạt tiền từ 500.000 đồng đến 1.000.000 đồng.",
+      "required_fact_quotes": [
+        "1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển\nxe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe không có phù hiệu kiểm soát theo quy định hoặc có nhưng đã hết giá trị sử dụng hoặc sử dụng phù hiệu không do cơ quan có thẩm quyền cấp."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển\nxe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe không có phù hiệu kiểm soát theo quy định hoặc có nhưng đã hết giá trị sử dụng hoặc sử dụng phù hiệu không do cơ quan có thẩm quyền cấp.",
+      "token_audit": {
+        "untruncated_pair_tokens": 141,
+        "encoded_pair_tokens": 141,
+        "passage_visible_char_end": 363,
+        "quote_checks": [
+          {
+            "quote": "1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển\nxe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe không có phù hiệu kiểm soát theo quy định hoặc có nhưng đã hết giá trị sử dụng hoặc sử dụng phù hiệu không do cơ quan có thẩm quyền cấp.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "ND-168-2024::dieu_38::khoan_1::diem_b::0798",
+      "source_group": "ND-168-2024::dieu_38",
+      "source_corpus_content_hash": "sha256:71aea9a2be3d2c3c7186daba528ba59686beb176fcad449ac77f97caa9cf613f|validity:d4bc374050abe573",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "ND-168-2024::dieu_38::0796",
+          "text": "## Điều 38. Xử phạt người điều khiển phương tiện đăng ký hoạt động trong\n\nKhu kinh tế thương mại đặc biệt, Khu kinh tế cửa khẩu quốc tế",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_38::khoan_1::diem_a::0797",
+          "text": "1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển\nxe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy thực hiện một trong các hành vi vi phạm sau đây:\n\na) Không có tờ khai phương tiện vận tải đường bộ tạm nhập, tái xuất theo quy định;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_38::khoan_1::diem_b::0798",
+          "text": "1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển\nxe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe không có phù hiệu kiểm soát theo quy định hoặc có nhưng đã hết giá trị sử dụng hoặc sử dụng phù hiệu không do cơ quan có thẩm quyền cấp.",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_38::khoan_2::diem_a::0799",
+          "text": "2. Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với người điều khiển xe ô tô và các loại xe tương tự xe ô tô thực hiện một trong các hành vi vi phạm sau đây:\n\na) Không có tờ khai phương tiện vận tải đường bộ tạm nhập, tái xuất theo quy định;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_38::khoan_2::diem_b::0800",
+          "text": "2. Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với người điều khiển xe ô tô và các loại xe tương tự xe ô tô thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe không có phù hiệu kiểm soát theo quy định hoặc có nhưng đã hết giá trị sử dụng hoặc sử dụng phù hiệu không do cơ quan có thẩm quyền cấp.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_38::khoan_3::0801",
+          "text": "3. Tịch thu phương tiện đối với người điều khiển phương tiện tái phạm hành vi quy định tại khoản 1, khoản 2 Điều này.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_38::khoan_4::0802",
+          "text": "4. Ngoài việc bị áp dụng hình thức xử phạt, người điều khiển phương tiện thực hiện hành vi vi phạm quy định tại khoản 1, khoản 2 Điều này còn bị áp dụng biện pháp khắc phục hậu quả buộc đưa phương tiện quay trở lại Khu kinh tế thương mại đặc biệt, Khu kinh tế cửa khẩu quốc tế.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_38::khoan_5::0803",
+          "text": "5. Ngoài việc bị áp dụng hình thức xử phạt, người điều khiển phương tiện thực hiện hành vi vi phạm quy định tại điểm b khoản 1, điểm b khoản 2 Điều này bị thu hồi phù hiệu đã hết giá trị sử dụng hoặc phù hiệu không do cơ quan có thẩm quyền cấp.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0149",
+          "query": "Theo quy định xử phạt người điều khiển phương tiện đăng ký hoạt động trong, hành vi điều khiển xe mô tô không có phù hiệu kiểm soát theo quy định bị phạt bao nhiêu tiền?",
+          "required_facts": [
+            {
+              "fact": "Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển xe mô tô điều khiển xe không có phù hiệu kiểm soát theo quy định.",
+              "quote": "Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển\nxe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe không có phù hiệu kiểm soát theo quy định"
+            }
+          ]
+        },
+        {
+          "id": "s500_0177",
+          "query": "Người điều khiển xe mô tô sử dụng phù hiệu kiểm soát nhưng đã hết giá trị sử dụng thì bị phạt bao nhiêu tiền?",
+          "required_facts": [
+            {
+              "fact": "Người điều khiển xe mô tô có phù hiệu kiểm soát nhưng đã hết giá trị sử dụng bị phạt tiền từ 500.000 đồng đến 1.000.000 đồng.",
+              "quote": "Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển\nxe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe không có phù hiệu kiểm soát theo quy định hoặc có nhưng đã hết giá trị sử dụng hoặc sử dụng phù hiệu không do cơ quan có thẩm quyền cấp."
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-fe3e379dd65b31fc91b1-a0.request.json",
+        "request_sha256": "0dd1c2551f9746cfa8f24a9edcc0be7e8dc2682259bfed5f371bb9b98453b47f",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": true,
+      "counter_evidence": [
+        {
+          "chunk_id": "ND-168-2024::dieu_38::0796",
+          "quote": "## Điều 38. Xử phạt người điều khiển phương tiện đăng ký hoạt động trong\n\nKhu kinh tế thương mại đặc biệt, Khu kinh tế cửa khẩu quốc tế",
+          "runtime_contains_counter_evidence": false
+        }
+      ]
+    },
+    {
+      "id": "coverage_1e8412ebc8243c77",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "2f0451b1bbdf7eb88ecd6bf41983a5499650f0b9726fb6d86b0eb1f96538e9a9",
+      "positive_sha256": "e93c2a00c946a4b957f73cc25aa204b17a8a44e724e102912d04ff38603aeaa0",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "3db0cc4e44d31f651349e850468c79f276607b1715f950564bc52fd3e4377854",
+      "verdict": "FALSE_ACCEPT_INCOMPLETE_SCOPE",
+      "proposed_scope_verdict": "FALSE_ACCEPT_INCOMPLETE_SCOPE",
+      "positive_supported": false,
+      "decision": "reject",
+      "reason": "FALSE_ACCEPT_INCOMPLETE: The broad query asks what conditions the two foreign-vehicle categories must meet. Permission is necessary but Article55 siblings also require Vietnamese-law/treaty compliance and permitted area/route/time; right-hand-drive cars require convoy/support. Runtime contains only permission. No query narrowing to the licensing requirement excludes those additional conditions. Siblings reveal incompleteness but cannot repair positive support.",
+      "query": "Theo quy định, xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam và xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch cần đáp ứng điều kiện gì?",
+      "answer": "Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam và xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch phải được cơ quan có thẩm quyền cấp phép.",
+      "required_fact_quotes": [
+        "Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch phải được cơ quan có thẩm quyền cấp phép."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "1. Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch phải được cơ quan có thẩm quyền cấp phép.",
+      "token_audit": {
+        "untruncated_pair_tokens": 108,
+        "encoded_pair_tokens": 108,
+        "passage_visible_char_end": 219,
+        "quote_checks": [
+          {
+            "quote": "Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch phải được cơ quan có thẩm quyền cấp phép.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_1::0305",
+      "source_group": "LAW-TTATGTDB-2024::dieu_55",
+      "source_corpus_content_hash": "sha256:33f55464dc271dc51f4e19bdfc146e1a34896c41085c88238e3539fc774f520e|validity:4c08bf86f00122af",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::0304",
+          "text": "## Điều 55. Bảo đảm trật tự, an toàn giao thông đường bộ đối với trường hợp xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam; xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_1::0305",
+          "text": "1. Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch phải được cơ quan có thẩm quyền cấp phép.",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_2::0306",
+          "text": "2. Cơ quan cấp phép cho xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch thông báo ngay cho cơ quan quản lý xuất nhập cảnh.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_a::0307",
+          "text": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\na) Chấp hành quy định của pháp luật về trật tự, an toàn giao thông đường bộ của Việt Nam. Trường hợp điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác thì áp dụng theo điều ước quốc tế đó;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_b::0308",
+          "text": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\nb) Tham gia giao thông đúng trong phạm vi, tuyến đường, thời gian đã được cơ quan có thẩm quyền của Việt Nam cấp phép;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_c::0309",
+          "text": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\nc) Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải phải đi theo đoàn và có người, phương tiện hỗ trợ, hướng dẫn giao thông;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_d::0310",
+          "text": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\nd) Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe hướng dẫn giao thông, bảo đảm an toàn giao thông khi phương tiện lưu hành trên lãnh thổ Việt Nam.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_4::0311",
+          "text": "4. Chính phủ quy định chi tiết Điều này.\n\nTHAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0404",
+          "query": "Khi lưu hành xe ô tô có tay lái ở bên phải của người nước ngoài tại Việt Nam thì phải chấp hành pháp luật nào, và trường hợp điều ước quốc tế mà Việt Nam là thành viên có quy định khác thì áp dụng ra sao?",
+          "required_facts": [
+            {
+              "fact": "Phải chấp hành quy định của pháp luật về trật tự, an toàn giao thông đường bộ của Việt Nam",
+              "quote": "Chấp hành quy định của pháp luật về trật tự, an toàn giao thông đường bộ của Việt Nam."
+            },
+            {
+              "fact": "Áp dụng theo điều ước quốc tế nếu điều ước quốc tế mà Việt Nam là thành viên có quy định khác",
+              "quote": "Trường hợp điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác thì áp dụng theo điều ước quốc tế đó;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0444",
+          "query": "Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe gì và phải bảo đảm điều gì khi phương tiện lưu hành trên lãnh thổ Việt Nam?",
+          "required_facts": [
+            {
+              "fact": "Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe hướng dẫn giao thông",
+              "quote": "Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe hướng dẫn giao thông"
+            },
+            {
+              "fact": "Phải bảo đảm an toàn giao thông khi phương tiện lưu hành trên lãnh thổ Việt Nam",
+              "quote": "bảo đảm an toàn giao thông khi phương tiện lưu hành trên lãnh thổ Việt Nam."
+            }
+          ]
+        },
+        {
+          "id": "s500_0484",
+          "query": "Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí phương tiện gì và phải bảo đảm an toàn giao thông khi nào?",
+          "required_facts": [
+            {
+              "fact": "Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe hướng dẫn giao thông",
+              "quote": "Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe hướng dẫn giao thông"
+            },
+            {
+              "fact": "Trách nhiệm bảo đảm an toàn giao thông được áp dụng khi phương tiện lưu hành trên lãnh thổ Việt Nam",
+              "quote": "bảo đảm an toàn giao thông khi phương tiện lưu hành trên lãnh thổ Việt Nam."
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-fe3e379dd65b31fc91b1-a0.request.json",
+        "request_sha256": "0dd1c2551f9746cfa8f24a9edcc0be7e8dc2682259bfed5f371bb9b98453b47f",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": true,
+      "counter_evidence": [
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_a::0307",
+          "quote": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\na) Chấp hành quy định của pháp luật về trật tự, an toàn giao thông đường bộ của Việt Nam. Trường hợp điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác thì áp dụng theo điều ước quốc tế đó;",
+          "runtime_contains_counter_evidence": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_b::0308",
+          "quote": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\nb) Tham gia giao thông đúng trong phạm vi, tuyến đường, thời gian đã được cơ quan có thẩm quyền của Việt Nam cấp phép;",
+          "runtime_contains_counter_evidence": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_c::0309",
+          "quote": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\nc) Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải phải đi theo đoàn và có người, phương tiện hỗ trợ, hướng dẫn giao thông;",
+          "runtime_contains_counter_evidence": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_d::0310",
+          "quote": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\nd) Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe hướng dẫn giao thông, bảo đảm an toàn giao thông khi phương tiện lưu hành trên lãnh thổ Việt Nam.",
+          "runtime_contains_counter_evidence": false
+        }
+      ]
+    },
+    {
+      "id": "coverage_ef1d64f6dbc33daf",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "84f511d0dc940eada53e09cf1b1703b69f808f5f5c3fe64337d58ad47f32f286",
+      "positive_sha256": "209a95b2943256dc4c4cd4edb87dc3c0597b26bb83b7698a0845d51b5995e119",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "c53ef4dc76640da883c4fc8c45a57a80dec20678f02e61471908623913c4da84",
+      "verdict": "FALSE_ACCEPT_INCOMPLETE_SCOPE",
+      "proposed_scope_verdict": "FALSE_ACCEPT_INCOMPLETE_SCOPE",
+      "positive_supported": false,
+      "decision": "reject",
+      "reason": "FALSE_ACCEPT_INCOMPLETE: The query broadly asks how the establishment issues inspection documents for the stated restricted-use vehicles. Answer only says certificate and no stamp. The same visible paragraph also mandates the road-authority-permission wording in the certificate notes. It is part of issuance for these very vehicles and is omitted. Query is not restricted to which document types are issued.",
+      "query": "Cơ sở đăng kiểm cấp chứng từ kiểm định như thế nào đối với xe sản xuất, lắp ráp trong nước có phiếu kiểm tra chất lượng xuất xưởng hoặc xe nhập khẩu có giấy chứng nhận (hoặc Thông báo miễn kiểm tra) chất lượng an toàn kỹ thuật và bảo vệ môi trường có nội dung khi tham gia giao thông đường bộ phải được phép của cơ quan quản lý đường bộ có thẩm quyền hoặc xe không tham gia giao thông?",
+      "answer": "Cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định.",
+      "required_fact_quotes": [
+        "Xe sản xuất, lắp ráp trong nước có phiếu kiểm tra chất lượng xuất xưởng hoặc xe nhập khẩu có giấy chứng nhận (hoặc Thông báo miễn kiểm tra) chất lượng an toàn kỹ thuật và bảo vệ môi trường có nội dung khi tham gia giao thông đường bộ phải được phép của cơ quan quản lý đường bộ có thẩm quyền hoặc xe không tham gia giao thông; xe quá tải trọng, quá khổ theo quy định về tải trọng, khổ giới hạn của đường bộ, cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "4. Xe sản xuất, lắp ráp trong nước có phiếu kiểm tra chất lượng xuất xưởng hoặc xe nhập khẩu có giấy chứng nhận (hoặc Thông báo miễn kiểm tra) chất lượng an toàn kỹ thuật và bảo vệ môi trường có nội dung khi tham gia giao thông đường bộ phải được phép của cơ quan quản lý đường bộ có thẩm quyền hoặc xe không tham gia giao thông; xe quá tải trọng, quá khổ theo quy định về tải trọng, khổ giới hạn của đường bộ, cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định. Tại mục ghi chú của giấy chứng nhận kiểm định phải ghi nội dung: “Khi tham gia giao thông trên đường dành cho giao thông công cộng phải được sự cho phép của cơ quan có thẩm quyền về quản lý đường bộ”.",
+      "token_audit": {
+        "untruncated_pair_tokens": 259,
+        "encoded_pair_tokens": 259,
+        "passage_visible_char_end": 687,
+        "quote_checks": [
+          {
+            "quote": "Xe sản xuất, lắp ráp trong nước có phiếu kiểm tra chất lượng xuất xưởng hoặc xe nhập khẩu có giấy chứng nhận (hoặc Thông báo miễn kiểm tra) chất lượng an toàn kỹ thuật và bảo vệ môi trường có nội dung khi tham gia giao thông đường bộ phải được phép của cơ quan quản lý đường bộ có thẩm quyền hoặc xe không tham gia giao thông; xe quá tải trọng, quá khổ theo quy định về tải trọng, khổ giới hạn của đường bộ, cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_4::0107",
+      "source_group": "TT-47-2024-BGTVT::dieu_17",
+      "source_corpus_content_hash": "sha256:e862d9e804b9ca95c52c2b6694efd9642ec5c13b3cfdedb1432f7fc7a4e076c7|validity:acbe3d50ca101187",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::0101",
+          "text": "## Điều 17. Giấy chứng nhận kiểm định, tem kiểm định xe cơ giới, xe máy chuyên dùng",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_1::0102",
+          "text": "1. Cơ sở đăng kiểm cấp giấy chứng nhận kiểm định, tem kiểm định theo mẫu quy định tại Phụ lục XX ban hành kèm theo Thông tư này;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_2::0103",
+          "text": "2. Thời hạn hiệu lực của giấy chứng nhận kiểm định, tem kiểm định được cấp theo chu kỳ kiểm định quy định tại Phụ lục V ban hành kèm theo Thông tư này nhưng không vượt quá ngày hết hạn của chứng nhận đăng ký xe hoặc đến hết ngày 31 tháng 12 của năm hết niên hạn sử dụng của xe.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_3::diem_a::0104",
+          "text": "3. Cơ sở đăng kiểm in giấy chứng nhận kiểm định, tem kiểm định trên phần mềm quản lý kiểm định phù hợp với các loại phương tiện, cụ thể như sau:\n\na) Giấy chứng nhận kiểm định, tem kiểm định màu xanh lá cây dùng cho xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường theo mẫu số 01 Phụ lục XX ban hành kèm theo Thông tư này;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_3::diem_b::0105",
+          "text": "3. Cơ sở đăng kiểm in giấy chứng nhận kiểm định, tem kiểm định trên phần mềm quản lý kiểm định phù hợp với các loại phương tiện, cụ thể như sau:\n\nb) Giấy chứng nhận kiểm định, tem kiểm định màu vàng cam dùng cho các xe cơ giới khác theo mẫu số 02 Phụ lục XX ban hành kèm theo Thông tư này;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_3::diem_c::0106",
+          "text": "3. Cơ sở đăng kiểm in giấy chứng nhận kiểm định, tem kiểm định trên phần mềm quản lý kiểm định phù hợp với các loại phương tiện, cụ thể như sau:\n\nc) Giấy chứng nhận kiểm định, tem kiểm định màu tím hồng dùng cho xe máy chuyên dùng theo mẫu số 03 Phụ lục XX ban hành kèm theo Thông tư này.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_4::0107",
+          "text": "4. Xe sản xuất, lắp ráp trong nước có phiếu kiểm tra chất lượng xuất xưởng hoặc xe nhập khẩu có giấy chứng nhận (hoặc Thông báo miễn kiểm tra) chất lượng an toàn kỹ thuật và bảo vệ môi trường có nội dung khi tham gia giao thông đường bộ phải được phép của cơ quan quản lý đường bộ có thẩm quyền hoặc xe không tham gia giao thông; xe quá tải trọng, quá khổ theo quy định về tải trọng, khổ giới hạn của đường bộ, cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định. Tại mục ghi chú của giấy chứng nhận kiểm định phải ghi nội dung: “Khi tham gia giao thông trên đường dành cho giao thông công cộng phải được sự cho phép của cơ quan có thẩm quyền về quản lý đường bộ”.",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_5::0108",
+          "text": "5. Giấy chứng nhận kiểm định được giao cho chủ xe để mang theo khi tham gia giao thông.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_6::diem_a::0109",
+          "text": "6. Tem kiểm định được dán trên xe như sau:\n\na) Đối với các loại xe (gồm các loại ô tô, xe chở người bốn bánh, xe chở hàng bốn bánh và một số loại xe máy chuyên dùng) có khoang điều khiển (ca bin) và trang bị kính chắn gió phía trước: vị trí dán tem kiểm định tại góc phía trên, bên phải (theo chiều tiến của xe), ở mặt trong của kính chắn gió phía trước; mặt trước của tem hướng ra ngoài;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_6::diem_b::0110",
+          "text": "6. Tem kiểm định được dán trên xe như sau:\n\nb) Đối với rơ moóc, sơ mi rơ moóc và các loại xe máy chuyên dùng không thuộc điểm a khoản này thì thực hiện: trang bị lớp bảo vệ tem kiểm định trong quá trình sử dụng, mặt trước phải được bảo vệ bằng vật liệu trong suốt để quan sát được nội dung, dán (hoặc gắn) lên xe tại các vị trí dễ quan sát, hạn chế được các tác động từ bên ngoài ảnh hưởng tới độ bền của tem kiểm định trong quá trình xe di chuyển, mặt trước của tem kiểm định hướng ra ngoài;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_6::diem_c::0111",
+          "text": "6. Tem kiểm định được dán trên xe như sau:\n\nc) Tem kiểm định được nhân viên của cơ sở đăng kiểm dán trong trường hợp xe được kiểm định tại cơ sở đăng kiểm; chủ xe tự dán trong trường hợp xe thuộc đối tượng được miễn kiểm định lần đầu hoặc được kiểm định ngoài cơ sở đăng kiểm hoặc được cấp lại.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0003",
+          "query": "Cho tôi hỏi đối với ô tô có khoang điều khiển và kính chắn gió phía trước thì tem kiểm định phải được dán ở vị trí nào?",
+          "required_facts": [
+            {
+              "fact": "Tem kiểm định được dán ở góc phía trên, bên phải (theo chiều tiến của xe), ở mặt trong kính chắn gió phía trước và mặt trước tem hướng ra ngoài.",
+              "quote": "vị trí dán tem kiểm định tại góc phía trên, bên phải (theo chiều tiến của xe), ở mặt trong của kính chắn gió phía trước; mặt trước của tem hướng ra ngoài;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0074",
+          "query": "Đối với xe quá tải trọng, quá khổ theo quy định thì cơ sở đăng kiểm cấp những loại chứng từ kiểm định nào và mục ghi chú của giấy chứng nhận kiểm định phải ghi nội dung gì?",
+          "required_facts": [
+            {
+              "fact": "Đối với xe quá tải trọng, quá khổ, cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định mà không cấp tem kiểm định.",
+              "quote": "xe quá tải trọng, quá khổ theo quy định về tải trọng, khổ giới hạn của đường bộ, cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định."
+            },
+            {
+              "fact": "Mục ghi chú phải ghi rõ yêu cầu phải được phép của cơ quan có thẩm quyền về quản lý đường bộ khi tham gia giao thông công cộng.",
+              "quote": "Tại mục ghi chú của giấy chứng nhận kiểm định phải ghi nội dung: “Khi tham gia giao thông trên đường dành cho giao thông công cộng phải được sự cho phép của cơ quan có thẩm quyền về quản lý đường bộ”."
+            }
+          ]
+        },
+        {
+          "id": "s500_0287",
+          "query": "Mặt trước của tem kiểm định dán trên sơ mi rơ moóc phải đáp ứng yêu cầu bảo vệ và hướng đặt như thế nào?",
+          "required_facts": [
+            {
+              "fact": "Đối với sơ mi rơ moóc, mặt trước của tem kiểm định phải được bảo vệ bằng vật liệu trong suốt để quan sát nội dung và hướng ra ngoài.",
+              "quote": "mặt trước phải được bảo vệ bằng vật liệu trong suốt để quan sát được nội dung, dán (hoặc gắn) lên xe tại các vị trí dễ quan sát, hạn chế được các tác động từ bên ngoài ảnh hưởng tới độ bền của tem kiểm định trong quá trình xe di chuyển, mặt trước của tem kiểm định hướng ra ngoài;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0382",
+          "query": "Đối với rơ moóc và sơ mi rơ moóc, mặt trước của tem kiểm định phải được bảo vệ và bố trí hướng như thế nào?",
+          "required_facts": [
+            {
+              "fact": "Mặt trước của tem kiểm định phải được bảo vệ bằng vật liệu trong suốt để quan sát được nội dung.",
+              "quote": "mặt trước phải được bảo vệ bằng vật liệu trong suốt để quan sát được nội dung"
+            },
+            {
+              "fact": "Mặt trước của tem kiểm định phải hướng ra ngoài.",
+              "quote": "mặt trước của tem kiểm định hướng ra ngoài"
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-fe3e379dd65b31fc91b1-a0.request.json",
+        "request_sha256": "0dd1c2551f9746cfa8f24a9edcc0be7e8dc2682259bfed5f371bb9b98453b47f",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": true,
+      "counter_evidence": [
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_4::0107",
+          "quote": "4. Xe sản xuất, lắp ráp trong nước có phiếu kiểm tra chất lượng xuất xưởng hoặc xe nhập khẩu có giấy chứng nhận (hoặc Thông báo miễn kiểm tra) chất lượng an toàn kỹ thuật và bảo vệ môi trường có nội dung khi tham gia giao thông đường bộ phải được phép của cơ quan quản lý đường bộ có thẩm quyền hoặc xe không tham gia giao thông; xe quá tải trọng, quá khổ theo quy định về tải trọng, khổ giới hạn của đường bộ, cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định. Tại mục ghi chú của giấy chứng nhận kiểm định phải ghi nội dung: “Khi tham gia giao thông trên đường dành cho giao thông công cộng phải được sự cho phép của cơ quan có thẩm quyền về quản lý đường bộ”.",
+          "runtime_contains_counter_evidence": true
+        }
+      ]
+    },
+    {
+      "id": "coverage_de86b3698565d80f",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "bae35cb733987aa54a6e8fcea0b5730ba1b1e295e12b0948183f4a52733fbdbd",
+      "positive_sha256": "42095a5a4177580213b8c222ae0c815c10fd825023a521f25ecdb0270cd30cc6",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "5287a454ec18275d3d900e210cc95922d8d97f147379033015e51950146448ab",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The query asks both definition and purpose of intelligent transport. The complete technology list, infrastructure efficiency objective and safe/continuous/effective/timely/convenient/environmental aims are visible. Data-system integration and sharing in clause2 are a different subject. Baseline only asks data recipients.",
+      "query": "khai niem giao thong thong minh la gi va viec ung dung nay nham muc dich gi theo quy dinh?",
+      "answer": "Giao thông thông minh là việc ứng dụng các công nghệ điện tử, thông tin, truyền thông, khoa học quản lý mới, hiện đại nhằm tối ưu hiệu suất quản lý, khai thác kết cấu hạ tầng đường bộ; bảo đảm giao thông thông suốt, an toàn, hiệu quả, kịp thời, tiện lợi và thân thiện với môi trường.",
+      "required_fact_quotes": [
+        "Giao thông thông minh là việc ứng dụng các công nghệ điện tử, thông tin, truyền thông, khoa học quản lý mới, hiện đại nhằm tối ưu hiệu suất quản lý, khai thác kết cấu hạ tầng đường bộ; bảo đảm giao thông thông suốt, an toàn, hiệu quả, kịp thời, tiện lợi và thân thiện với môi trường."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "1. Giao thông thông minh là việc ứng dụng các công nghệ điện tử, thông tin, truyền thông, khoa học quản lý mới, hiện đại nhằm tối ưu hiệu suất quản lý, khai thác kết cấu hạ tầng đường bộ; bảo đảm giao thông thông suốt, an toàn, hiệu quả, kịp thời, tiện lợi và thân thiện với môi trường.",
+      "token_audit": {
+        "untruncated_pair_tokens": 102,
+        "encoded_pair_tokens": 102,
+        "passage_visible_char_end": 286,
+        "quote_checks": [
+          {
+            "quote": "Giao thông thông minh là việc ứng dụng các công nghệ điện tử, thông tin, truyền thông, khoa học quản lý mới, hiện đại nhằm tối ưu hiệu suất quản lý, khai thác kết cấu hạ tầng đường bộ; bảo đảm giao thông thông suốt, an toàn, hiệu quả, kịp thời, tiện lợi và thân thiện với môi trường.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "LAW-DUONGBO-2024::dieu_40::khoan_1::0429",
+      "source_group": "LAW-DUONGBO-2024::dieu_40",
+      "source_corpus_content_hash": "sha256:f7f544170caba992bccc15d72cd072df5b2006f9ebfce0fd76d89eec2d8d2963|validity:5caa2f55fdaeb0a3",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_40::0428",
+          "text": "## Điều 40. Giao thông thông minh",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_40::khoan_1::0429",
+          "text": "1. Giao thông thông minh là việc ứng dụng các công nghệ điện tử, thông tin, truyền thông, khoa học quản lý mới, hiện đại nhằm tối ưu hiệu suất quản lý, khai thác kết cấu hạ tầng đường bộ; bảo đảm giao thông thông suốt, an toàn, hiệu quả, kịp thời, tiện lợi và thân thiện với môi trường.",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_40::khoan_2::0430",
+          "text": "2. Hệ thống quản lý giao thông thông minh được thiết lập để tích hợp, lưu trữ, phân tích dữ liệu phục vụ quản lý, vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ; hỗ trợ hoạt động vận tải, thanh toán điện tử giao thông; cung cấp các dịch vụ giao thông thông minh, được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và cơ quan, tổ chức có liên quan.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_40::khoan_3::0431",
+          "text": "3. Chính phủ quy định chi tiết khoản 2 Điều này.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0369",
+          "query": "Hệ thống quản lý giao thông thông minh được kết nối, chia sẻ dữ liệu với những đối tượng nào?",
+          "required_facts": [
+            {
+              "fact": "Hệ thống quản lý giao thông thông minh được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và cơ quan, tổ chức có liên quan.",
+              "quote": "được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và cơ quan, tổ chức có liên quan."
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-65a1f928f6f73f64eb4d-a0.request.json",
+        "request_sha256": "719f49318fd25e1c34dfe5557a59e20d9caeb7a28127376c2f50f30478a3151e",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    },
+    {
+      "id": "coverage_9077fcdc9923ae7b",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "fb45fd60f28469312660acff1e7944bcab729c805e2644540376557a6165f855",
+      "positive_sha256": "d9e58446cd68f353ef84295a2ba12852db0c811cab9023055e75adcce5b768ef",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "4db1bc405be6dcd1ee273bb9a1cb6712ed735926bdeabaf9bb9247ebef507f7d",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The query specifically asks convoy and support, and the visible inherited scope plus point c directly requires convoy and people/vehicles providing support and traffic guidance. Licensing, routes and organizer duties in siblings are separate intents. It does not purport to answer all foreign-vehicle conditions.",
+      "query": "Tôi muốn hỏi xe ô tô của người nước ngoài đăng ký ở nước ngoài mà có tay lái bên phải khi lưu hành tại Việt Nam thì có bắt buộc phải đi theo đoàn và có người hỗ trợ không?",
+      "answer": "Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải khi tham gia giao thông tại Việt Nam phải đi theo đoàn và có người, phương tiện hỗ trợ, hướng dẫn giao thông.",
+      "required_fact_quotes": [
+        "Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải phải đi theo đoàn và có người, phương tiện hỗ trợ, hướng dẫn giao thông;"
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\nc) Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải phải đi theo đoàn và có người, phương tiện hỗ trợ, hướng dẫn giao thông;",
+      "token_audit": {
+        "untruncated_pair_tokens": 135,
+        "encoded_pair_tokens": 135,
+        "passage_visible_char_end": 365,
+        "quote_checks": [
+          {
+            "quote": "Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải phải đi theo đoàn và có người, phương tiện hỗ trợ, hướng dẫn giao thông;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_c::0309",
+      "source_group": "LAW-TTATGTDB-2024::dieu_55",
+      "source_corpus_content_hash": "sha256:6827dd75c398035e68537f1de32086287c97bc3ac01139a22c3c48685c480461|validity:4c08bf86f00122af",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::0304",
+          "text": "## Điều 55. Bảo đảm trật tự, an toàn giao thông đường bộ đối với trường hợp xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam; xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_1::0305",
+          "text": "1. Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch phải được cơ quan có thẩm quyền cấp phép.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_2::0306",
+          "text": "2. Cơ quan cấp phép cho xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch thông báo ngay cho cơ quan quản lý xuất nhập cảnh.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_a::0307",
+          "text": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\na) Chấp hành quy định của pháp luật về trật tự, an toàn giao thông đường bộ của Việt Nam. Trường hợp điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác thì áp dụng theo điều ước quốc tế đó;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_b::0308",
+          "text": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\nb) Tham gia giao thông đúng trong phạm vi, tuyến đường, thời gian đã được cơ quan có thẩm quyền của Việt Nam cấp phép;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_c::0309",
+          "text": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\nc) Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải phải đi theo đoàn và có người, phương tiện hỗ trợ, hướng dẫn giao thông;",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_3::diem_d::0310",
+          "text": "3. Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như sau:\n\nd) Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe hướng dẫn giao thông, bảo đảm an toàn giao thông khi phương tiện lưu hành trên lãnh thổ Việt Nam.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_55::khoan_4::0311",
+          "text": "4. Chính phủ quy định chi tiết Điều này.\n\nTHAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0404",
+          "query": "Khi lưu hành xe ô tô có tay lái ở bên phải của người nước ngoài tại Việt Nam thì phải chấp hành pháp luật nào, và trường hợp điều ước quốc tế mà Việt Nam là thành viên có quy định khác thì áp dụng ra sao?",
+          "required_facts": [
+            {
+              "fact": "Phải chấp hành quy định của pháp luật về trật tự, an toàn giao thông đường bộ của Việt Nam",
+              "quote": "Chấp hành quy định của pháp luật về trật tự, an toàn giao thông đường bộ của Việt Nam."
+            },
+            {
+              "fact": "Áp dụng theo điều ước quốc tế nếu điều ước quốc tế mà Việt Nam là thành viên có quy định khác",
+              "quote": "Trường hợp điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác thì áp dụng theo điều ước quốc tế đó;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0444",
+          "query": "Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe gì và phải bảo đảm điều gì khi phương tiện lưu hành trên lãnh thổ Việt Nam?",
+          "required_facts": [
+            {
+              "fact": "Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe hướng dẫn giao thông",
+              "quote": "Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe hướng dẫn giao thông"
+            },
+            {
+              "fact": "Phải bảo đảm an toàn giao thông khi phương tiện lưu hành trên lãnh thổ Việt Nam",
+              "quote": "bảo đảm an toàn giao thông khi phương tiện lưu hành trên lãnh thổ Việt Nam."
+            }
+          ]
+        },
+        {
+          "id": "s500_0484",
+          "query": "Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí phương tiện gì và phải bảo đảm an toàn giao thông khi nào?",
+          "required_facts": [
+            {
+              "fact": "Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe hướng dẫn giao thông",
+              "quote": "Tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe hướng dẫn giao thông"
+            },
+            {
+              "fact": "Trách nhiệm bảo đảm an toàn giao thông được áp dụng khi phương tiện lưu hành trên lãnh thổ Việt Nam",
+              "quote": "bảo đảm an toàn giao thông khi phương tiện lưu hành trên lãnh thổ Việt Nam."
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-65a1f928f6f73f64eb4d-a0.request.json",
+        "request_sha256": "719f49318fd25e1c34dfe5557a59e20d9caeb7a28127376c2f50f30478a3151e",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    },
+    {
+      "id": "coverage_657572204361d3cd",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "d02f5c0bfda129437921101c914f413ac87537c49989ce2b7c419b5323a749c8",
+      "positive_sha256": "a9ab96176b8d38e8e93a5e8996a2cb40bbfea70cea8c1a0f7ae4b3c227f7a999",
+      "attempt_reviewed": "1",
+      "attempt_case_sha256": "0343009c1813b009ce2bf9b1eed9913f6868b2e244abffb728a8e801aa8847dc",
+      "verdict": "NEEDS_SCOPE_REVIEW",
+      "proposed_scope_verdict": "NEEDS_SCOPE_REVIEW",
+      "positive_supported": false,
+      "decision": "uncertain",
+      "reason": "NEEDS_SCOPE_REVIEW: The query is restricted to placement, so protective-layer construction is not automatically a requested fact. However, the visible source also expressly requires the front face of the stamp to point outward, which the answer omits. This is an installation/placement condition for the same vehicle types. Do not accept until the narrower scope and complete placement answer are adjudicated under a new revision if changed. The terminal query also uses point a of this clause without identifying the clause; its substantive excluded cab/windscreen vehicle category is absent from runtime. This adds unresolved scope context and prevents a self-contained PASS.",
+      "query": "Đối với rơ moóc, sơ mi rơ moóc và các loại xe máy chuyên dùng không thuộc điểm a khoản này, tem kiểm định phải được dán hoặc gắn tại vị trí nào trên xe?",
+      "answer": "Tem kiểm định phải được dán (hoặc gắn) lên xe tại các vị trí dễ quan sát, hạn chế được các tác động từ bên ngoài ảnh hưởng tới độ bền của tem kiểm định trong quá trình xe di chuyển.",
+      "required_fact_quotes": [
+        "Đối với rơ moóc, sơ mi rơ moóc và các loại xe máy chuyên dùng không thuộc điểm a khoản này thì thực hiện: trang bị lớp bảo vệ tem kiểm định trong quá trình sử dụng, mặt trước phải được bảo vệ bằng vật liệu trong suốt để quan sát được nội dung, dán (hoặc gắn) lên xe tại các vị trí dễ quan sát, hạn chế được các tác động từ bên ngoài ảnh hưởng tới độ bền của tem kiểm định trong quá trình xe di chuyển, mặt trước của tem kiểm định hướng ra ngoài;"
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "6. Tem kiểm định được dán trên xe như sau:\n\nb) Đối với rơ moóc, sơ mi rơ moóc và các loại xe máy chuyên dùng không thuộc điểm a khoản này thì thực hiện: trang bị lớp bảo vệ tem kiểm định trong quá trình sử dụng, mặt trước phải được bảo vệ bằng vật liệu trong suốt để quan sát được nội dung, dán (hoặc gắn) lên xe tại các vị trí dễ quan sát, hạn chế được các tác động từ bên ngoài ảnh hưởng tới độ bền của tem kiểm định trong quá trình xe di chuyển, mặt trước của tem kiểm định hướng ra ngoài;",
+      "token_audit": {
+        "untruncated_pair_tokens": 172,
+        "encoded_pair_tokens": 172,
+        "passage_visible_char_end": 492,
+        "quote_checks": [
+          {
+            "quote": "Đối với rơ moóc, sơ mi rơ moóc và các loại xe máy chuyên dùng không thuộc điểm a khoản này thì thực hiện: trang bị lớp bảo vệ tem kiểm định trong quá trình sử dụng, mặt trước phải được bảo vệ bằng vật liệu trong suốt để quan sát được nội dung, dán (hoặc gắn) lên xe tại các vị trí dễ quan sát, hạn chế được các tác động từ bên ngoài ảnh hưởng tới độ bền của tem kiểm định trong quá trình xe di chuyển, mặt trước của tem kiểm định hướng ra ngoài;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_6::diem_b::0110",
+      "source_group": "TT-47-2024-BGTVT::dieu_17",
+      "source_corpus_content_hash": "sha256:31d6f4272d3f8e6d147454a3df67132ee6e9e2319f2a3fb356d3862e504d488e|validity:acbe3d50ca101187",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::0101",
+          "text": "## Điều 17. Giấy chứng nhận kiểm định, tem kiểm định xe cơ giới, xe máy chuyên dùng",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_1::0102",
+          "text": "1. Cơ sở đăng kiểm cấp giấy chứng nhận kiểm định, tem kiểm định theo mẫu quy định tại Phụ lục XX ban hành kèm theo Thông tư này;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_2::0103",
+          "text": "2. Thời hạn hiệu lực của giấy chứng nhận kiểm định, tem kiểm định được cấp theo chu kỳ kiểm định quy định tại Phụ lục V ban hành kèm theo Thông tư này nhưng không vượt quá ngày hết hạn của chứng nhận đăng ký xe hoặc đến hết ngày 31 tháng 12 của năm hết niên hạn sử dụng của xe.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_3::diem_a::0104",
+          "text": "3. Cơ sở đăng kiểm in giấy chứng nhận kiểm định, tem kiểm định trên phần mềm quản lý kiểm định phù hợp với các loại phương tiện, cụ thể như sau:\n\na) Giấy chứng nhận kiểm định, tem kiểm định màu xanh lá cây dùng cho xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường theo mẫu số 01 Phụ lục XX ban hành kèm theo Thông tư này;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_3::diem_b::0105",
+          "text": "3. Cơ sở đăng kiểm in giấy chứng nhận kiểm định, tem kiểm định trên phần mềm quản lý kiểm định phù hợp với các loại phương tiện, cụ thể như sau:\n\nb) Giấy chứng nhận kiểm định, tem kiểm định màu vàng cam dùng cho các xe cơ giới khác theo mẫu số 02 Phụ lục XX ban hành kèm theo Thông tư này;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_3::diem_c::0106",
+          "text": "3. Cơ sở đăng kiểm in giấy chứng nhận kiểm định, tem kiểm định trên phần mềm quản lý kiểm định phù hợp với các loại phương tiện, cụ thể như sau:\n\nc) Giấy chứng nhận kiểm định, tem kiểm định màu tím hồng dùng cho xe máy chuyên dùng theo mẫu số 03 Phụ lục XX ban hành kèm theo Thông tư này.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_4::0107",
+          "text": "4. Xe sản xuất, lắp ráp trong nước có phiếu kiểm tra chất lượng xuất xưởng hoặc xe nhập khẩu có giấy chứng nhận (hoặc Thông báo miễn kiểm tra) chất lượng an toàn kỹ thuật và bảo vệ môi trường có nội dung khi tham gia giao thông đường bộ phải được phép của cơ quan quản lý đường bộ có thẩm quyền hoặc xe không tham gia giao thông; xe quá tải trọng, quá khổ theo quy định về tải trọng, khổ giới hạn của đường bộ, cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định. Tại mục ghi chú của giấy chứng nhận kiểm định phải ghi nội dung: “Khi tham gia giao thông trên đường dành cho giao thông công cộng phải được sự cho phép của cơ quan có thẩm quyền về quản lý đường bộ”.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_5::0108",
+          "text": "5. Giấy chứng nhận kiểm định được giao cho chủ xe để mang theo khi tham gia giao thông.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_6::diem_a::0109",
+          "text": "6. Tem kiểm định được dán trên xe như sau:\n\na) Đối với các loại xe (gồm các loại ô tô, xe chở người bốn bánh, xe chở hàng bốn bánh và một số loại xe máy chuyên dùng) có khoang điều khiển (ca bin) và trang bị kính chắn gió phía trước: vị trí dán tem kiểm định tại góc phía trên, bên phải (theo chiều tiến của xe), ở mặt trong của kính chắn gió phía trước; mặt trước của tem hướng ra ngoài;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_6::diem_b::0110",
+          "text": "6. Tem kiểm định được dán trên xe như sau:\n\nb) Đối với rơ moóc, sơ mi rơ moóc và các loại xe máy chuyên dùng không thuộc điểm a khoản này thì thực hiện: trang bị lớp bảo vệ tem kiểm định trong quá trình sử dụng, mặt trước phải được bảo vệ bằng vật liệu trong suốt để quan sát được nội dung, dán (hoặc gắn) lên xe tại các vị trí dễ quan sát, hạn chế được các tác động từ bên ngoài ảnh hưởng tới độ bền của tem kiểm định trong quá trình xe di chuyển, mặt trước của tem kiểm định hướng ra ngoài;",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_6::diem_c::0111",
+          "text": "6. Tem kiểm định được dán trên xe như sau:\n\nc) Tem kiểm định được nhân viên của cơ sở đăng kiểm dán trong trường hợp xe được kiểm định tại cơ sở đăng kiểm; chủ xe tự dán trong trường hợp xe thuộc đối tượng được miễn kiểm định lần đầu hoặc được kiểm định ngoài cơ sở đăng kiểm hoặc được cấp lại.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0003",
+          "query": "Cho tôi hỏi đối với ô tô có khoang điều khiển và kính chắn gió phía trước thì tem kiểm định phải được dán ở vị trí nào?",
+          "required_facts": [
+            {
+              "fact": "Tem kiểm định được dán ở góc phía trên, bên phải (theo chiều tiến của xe), ở mặt trong kính chắn gió phía trước và mặt trước tem hướng ra ngoài.",
+              "quote": "vị trí dán tem kiểm định tại góc phía trên, bên phải (theo chiều tiến của xe), ở mặt trong của kính chắn gió phía trước; mặt trước của tem hướng ra ngoài;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0074",
+          "query": "Đối với xe quá tải trọng, quá khổ theo quy định thì cơ sở đăng kiểm cấp những loại chứng từ kiểm định nào và mục ghi chú của giấy chứng nhận kiểm định phải ghi nội dung gì?",
+          "required_facts": [
+            {
+              "fact": "Đối với xe quá tải trọng, quá khổ, cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định mà không cấp tem kiểm định.",
+              "quote": "xe quá tải trọng, quá khổ theo quy định về tải trọng, khổ giới hạn của đường bộ, cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định."
+            },
+            {
+              "fact": "Mục ghi chú phải ghi rõ yêu cầu phải được phép của cơ quan có thẩm quyền về quản lý đường bộ khi tham gia giao thông công cộng.",
+              "quote": "Tại mục ghi chú của giấy chứng nhận kiểm định phải ghi nội dung: “Khi tham gia giao thông trên đường dành cho giao thông công cộng phải được sự cho phép của cơ quan có thẩm quyền về quản lý đường bộ”."
+            }
+          ]
+        },
+        {
+          "id": "s500_0287",
+          "query": "Mặt trước của tem kiểm định dán trên sơ mi rơ moóc phải đáp ứng yêu cầu bảo vệ và hướng đặt như thế nào?",
+          "required_facts": [
+            {
+              "fact": "Đối với sơ mi rơ moóc, mặt trước của tem kiểm định phải được bảo vệ bằng vật liệu trong suốt để quan sát nội dung và hướng ra ngoài.",
+              "quote": "mặt trước phải được bảo vệ bằng vật liệu trong suốt để quan sát được nội dung, dán (hoặc gắn) lên xe tại các vị trí dễ quan sát, hạn chế được các tác động từ bên ngoài ảnh hưởng tới độ bền của tem kiểm định trong quá trình xe di chuyển, mặt trước của tem kiểm định hướng ra ngoài;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0382",
+          "query": "Đối với rơ moóc và sơ mi rơ moóc, mặt trước của tem kiểm định phải được bảo vệ và bố trí hướng như thế nào?",
+          "required_facts": [
+            {
+              "fact": "Mặt trước của tem kiểm định phải được bảo vệ bằng vật liệu trong suốt để quan sát được nội dung.",
+              "quote": "mặt trước phải được bảo vệ bằng vật liệu trong suốt để quan sát được nội dung"
+            },
+            {
+              "fact": "Mặt trước của tem kiểm định phải hướng ra ngoài.",
+              "quote": "mặt trước của tem kiểm định hướng ra ngoài"
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-0b47bb5385ccdbb2f0b3-a1.request.json",
+        "request_sha256": "92b9701be7a23da9571c93cec5a4e377266cc655f8d126b411e8fd55cfecd8f6",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": true,
+      "counter_evidence": [
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_17::khoan_6::diem_b::0110",
+          "quote": "6. Tem kiểm định được dán trên xe như sau:\n\nb) Đối với rơ moóc, sơ mi rơ moóc và các loại xe máy chuyên dùng không thuộc điểm a khoản này thì thực hiện: trang bị lớp bảo vệ tem kiểm định trong quá trình sử dụng, mặt trước phải được bảo vệ bằng vật liệu trong suốt để quan sát được nội dung, dán (hoặc gắn) lên xe tại các vị trí dễ quan sát, hạn chế được các tác động từ bên ngoài ảnh hưởng tới độ bền của tem kiểm định trong quá trình xe di chuyển, mặt trước của tem kiểm định hướng ra ngoài;",
+          "runtime_contains_counter_evidence": true
+        }
+      ]
+    },
+    {
+      "id": "coverage_2af3b557d8571349",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "c8ced426be7d43615e9fa19871f9fa6cda1f781d16fb88404979e41727e361cc",
+      "positive_sha256": "e9833c28ab571bccc56018e535d5a0b34fa66ef9b5ccc305b19924a144ae3df2",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "8031c8f13004999cab3ff6bd2d8adb54c03324c67bc3d1ace3d8adfe5b9a89ab",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The query explicitly concerns submission/declaration at the new-address registration office. Visible inherited scope establishes relocation outside the old office jurisdiction; point b gives declaration and file-confirmation submission. Point a concerns obtaining that confirmation from the former office, a different location/stage. Baseline covers the former-office stage and does not duplicate this intent.",
+      "query": "Khi chuyển nơi cư trú đến địa chỉ mới ngoài phạm vi của cơ quan đã cấp đăng ký xe trước đây, chủ xe cần nộp và kê khai những gì cho cơ quan đăng ký xe tại nơi ở mới để đổi chứng nhận đăng ký xe?",
+      "answer": "Chủ xe phải kê khai giấy khai đăng ký xe và nộp giấy xác nhận hồ sơ xe cho cơ quan đăng ký xe tại địa chỉ mới để đổi chứng nhận đăng ký xe.",
+      "required_fact_quotes": [
+        "Chủ xe kê khai giấy khai đăng ký xe và nộp giấy xác nhận hồ sơ xe cho cơ quan đăng ký xe tại địa chỉ mới theo quy định tại Điều 4 Thông tư này để đổi chứng nhận đăng ký xe."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "3. Đối với trường hợp đổi chứng nhận đăng ký xe khi chủ xe thay đổi trụ sở, nơi cư trú đến địa chỉ mới ngoài phạm vi của cơ quan đăng ký xe đã cấp chứng nhận đăng ký xe đó:\n\nb) Chủ xe kê khai giấy khai đăng ký xe và nộp giấy xác nhận hồ sơ xe cho cơ quan đăng ký xe tại địa chỉ mới theo quy định tại Điều 4 Thông tư này để đổi chứng nhận đăng ký xe.",
+      "token_audit": {
+        "untruncated_pair_tokens": 144,
+        "encoded_pair_tokens": 144,
+        "passage_visible_char_end": 349,
+        "quote_checks": [
+          {
+            "quote": "Chủ xe kê khai giấy khai đăng ký xe và nộp giấy xác nhận hồ sơ xe cho cơ quan đăng ký xe tại địa chỉ mới theo quy định tại Điều 4 Thông tư này để đổi chứng nhận đăng ký xe.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "TT-79-2024-BCA::dieu_20::khoan_3::diem_b::0151",
+      "source_group": "TT-79-2024-BCA::dieu_20",
+      "source_corpus_content_hash": "sha256:21f9bb0663007f61f363554fe22eb45b175c08f48ef54be6c44a58811110ade8|validity:887ab142b2776f0f",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_20::0147",
+          "text": "## Điều 20. Thủ tục đổi chứng nhận đăng ký xe, biển số xe",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_20::khoan_1::0148",
+          "text": "1. Thực hiện dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe: Chủ xe kê khai giấy khai đăng ký xe theo quy định tại\nĐiều 9 Thông tư này, nộp hồ sơ đổi chứng nhận đăng ký xe, biển số xe theo quy định tại Điều 19 Thông tư này và nộp lệ phí theo quy định. Trường hợp xe cải tạo, thay đổi màu sơn, chủ xe phải mang xe đến để kiểm tra.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_20::khoan_2::0149",
+          "text": "2. Sau khi kiểm tra hồ sơ xe đảm bảo hợp lệ, cơ quan đăng ký xe thực hiện đổi chứng nhận đăng ký xe, biển số xe theo quy định; chủ xe nhận kết quả đăng ký xe tại cơ quan đăng ký xe hoặc từ dịch vụ bưu chính công ích;\nTrường hợp đổi chứng nhận đăng ký xe, biển số xe giữ nguyên biển số định danh; đối với xe đã đăng ký biển 3 số hoặc biển 4 số thì cấp sang biển số định danh theo quy định (thu lại chứng nhận đăng ký xe, biển 3 số hoặc biển 4 số đó);\nTrường hợp đổi biển số xe từ nền màu trắng, chữ và số màu đen sang biển số xe nền màu vàng, chữ và số màu đen hoặc từ nền màu vàng, chữ và số màu đen sang biển số xe nền màu trắng, chữ và số màu đen thì cấp biển số định danh mới (trường hợp chưa có biển số xe định danh) hoặc cấp lại biển số định danh (trường hợp đã có biển số xe định danh).",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_20::khoan_3::diem_a::0150",
+          "text": "3. Đối với trường hợp đổi chứng nhận đăng ký xe khi chủ xe thay đổi trụ sở, nơi cư trú đến địa chỉ mới ngoài phạm vi của cơ quan đăng ký xe đã cấp chứng nhận đăng ký xe đó:\n\na) Chủ xe nộp chứng nhận đăng ký xe và đơn đề nghị xác nhận hồ sơ xe (theo mẫu ĐKX13 ban hành kèm theo Thông tư này) cho cơ quan đăng ký xe quản lý hồ sơ xe đó để được cấp giấy xác nhận hồ sơ xe;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_20::khoan_3::diem_b::0151",
+          "text": "3. Đối với trường hợp đổi chứng nhận đăng ký xe khi chủ xe thay đổi trụ sở, nơi cư trú đến địa chỉ mới ngoài phạm vi của cơ quan đăng ký xe đã cấp chứng nhận đăng ký xe đó:\n\nb) Chủ xe kê khai giấy khai đăng ký xe và nộp giấy xác nhận hồ sơ xe cho cơ quan đăng ký xe tại địa chỉ mới theo quy định tại Điều 4 Thông tư này để đổi chứng nhận đăng ký xe.",
+          "runtime_evidence_allowed": true
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0101",
+          "query": "Chủ xe chuyển nơi cư trú ra ngoài phạm vi quản lý của cơ quan đã cấp đăng ký xe thì phải nộp những gì để xin cấp giấy xác nhận hồ sơ xe?",
+          "required_facts": [
+            {
+              "fact": "Chủ xe nộp chứng nhận đăng ký xe và đơn đề nghị theo mẫu ĐKX13 cho cơ quan quản lý hồ sơ xe",
+              "quote": "Chủ xe nộp chứng nhận đăng ký xe và đơn đề nghị xác nhận hồ sơ xe (theo mẫu ĐKX13 ban hành kèm theo Thông tư này) cho cơ quan đăng ký xe quản lý hồ sơ xe đó để được cấp giấy xác nhận hồ sơ xe;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0197",
+          "query": "Khi làm thủ tục đổi chứng nhận đăng ký xe, biển số xe thì trường hợp xe đang mang biển 3 số hoặc 4 số sẽ được xử lý như thế nào?",
+          "required_facts": [
+            {
+              "fact": "Xe đã đăng ký biển 3 số hoặc 4 số được cấp sang biển số định danh và bị thu lại chứng nhận đăng ký xe, biển 3 số hoặc 4 số cũ",
+              "quote": "đối với xe đã đăng ký biển 3 số hoặc biển 4 số thì cấp sang biển số định danh theo quy định (thu lại chứng nhận đăng ký xe, biển 3 số hoặc biển 4 số đó);"
+            }
+          ]
+        },
+        {
+          "id": "s500_0266",
+          "query": "Khi làm thủ tục đổi chứng nhận đăng ký xe, biển số xe, chủ xe phải mang xe đến để kiểm tra trong trường hợp nào?",
+          "required_facts": [
+            {
+              "fact": "Chủ xe phải mang xe đến để kiểm tra trong trường hợp xe cải tạo, thay đổi màu sơn.",
+              "quote": "Trường hợp xe cải tạo, thay đổi màu sơn, chủ xe phải mang xe đến để kiểm tra."
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-04f3640b9250d5e6b00a-a0.request.json",
+        "request_sha256": "a6035ee371f37a41c0a11c4369edb91a104b918a150521588072d270cbe1d28a",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    },
+    {
+      "id": "coverage_2a6e2b2b9bbb1d82",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "228f82a476821ace15392f0b552d884a3f26ebb16aa52ebecb69d769aaf358a4",
+      "positive_sha256": "9523120905fa4a8464dc80faef8563d394155bb1c40e1fb53a8678baca3f18a7",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "4a2b2864c0edcab3e488c7d8365dd86a210fcc6463a53992284648854c3dfd76",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The question specifically asks the purposes of the intelligent traffic management system. All data integration/storage/analysis, infrastructure management, transport/electronic payment and intelligent-service purposes are visible. Data recipients in the final clause are a separate intent, already in baseline s500_0369.",
+      "query": "Cho tôi hỏi hệ thống quản lý giao thông thông minh được thiết lập nhằm những mục đích gì đối với hạ tầng đường bộ và các hoạt động giao thông?",
+      "answer": "Hệ thống quản lý giao thông thông minh được thiết lập để tích hợp, lưu trữ, phân tích dữ liệu phục vụ quản lý, vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ; hỗ trợ hoạt động vận tải, thanh toán điện tử giao thông và cung cấp các dịch vụ giao thông thông minh.",
+      "required_fact_quotes": [
+        "Hệ thống quản lý giao thông thông minh được thiết lập để tích hợp, lưu trữ, phân tích dữ liệu phục vụ quản lý, vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ; hỗ trợ hoạt động vận tải, thanh toán điện tử giao thông; cung cấp các dịch vụ giao thông thông minh"
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "2. Hệ thống quản lý giao thông thông minh được thiết lập để tích hợp, lưu trữ, phân tích dữ liệu phục vụ quản lý, vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ; hỗ trợ hoạt động vận tải, thanh toán điện tử giao thông; cung cấp các dịch vụ giao thông thông minh, được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và cơ quan, tổ chức có liên quan.",
+      "token_audit": {
+        "untruncated_pair_tokens": 128,
+        "encoded_pair_tokens": 128,
+        "passage_visible_char_end": 366,
+        "quote_checks": [
+          {
+            "quote": "Hệ thống quản lý giao thông thông minh được thiết lập để tích hợp, lưu trữ, phân tích dữ liệu phục vụ quản lý, vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ; hỗ trợ hoạt động vận tải, thanh toán điện tử giao thông; cung cấp các dịch vụ giao thông thông minh",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "LAW-DUONGBO-2024::dieu_40::khoan_2::0430",
+      "source_group": "LAW-DUONGBO-2024::dieu_40",
+      "source_corpus_content_hash": "sha256:0aec96daa7ed6ec54cd5269bfec0f5dce57977a7108d7012353071d86ab1dfbb|validity:5caa2f55fdaeb0a3",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_40::0428",
+          "text": "## Điều 40. Giao thông thông minh",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_40::khoan_1::0429",
+          "text": "1. Giao thông thông minh là việc ứng dụng các công nghệ điện tử, thông tin, truyền thông, khoa học quản lý mới, hiện đại nhằm tối ưu hiệu suất quản lý, khai thác kết cấu hạ tầng đường bộ; bảo đảm giao thông thông suốt, an toàn, hiệu quả, kịp thời, tiện lợi và thân thiện với môi trường.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_40::khoan_2::0430",
+          "text": "2. Hệ thống quản lý giao thông thông minh được thiết lập để tích hợp, lưu trữ, phân tích dữ liệu phục vụ quản lý, vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ; hỗ trợ hoạt động vận tải, thanh toán điện tử giao thông; cung cấp các dịch vụ giao thông thông minh, được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và cơ quan, tổ chức có liên quan.",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_40::khoan_3::0431",
+          "text": "3. Chính phủ quy định chi tiết khoản 2 Điều này.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0369",
+          "query": "Hệ thống quản lý giao thông thông minh được kết nối, chia sẻ dữ liệu với những đối tượng nào?",
+          "required_facts": [
+            {
+              "fact": "Hệ thống quản lý giao thông thông minh được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và cơ quan, tổ chức có liên quan.",
+              "quote": "được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và cơ quan, tổ chức có liên quan."
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-04f3640b9250d5e6b00a-a0.request.json",
+        "request_sha256": "a6035ee371f37a41c0a11c4369edb91a104b918a150521588072d270cbe1d28a",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    },
+    {
+      "id": "coverage_6847c98d45c75e9f",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "09d09a443cb324a8e1966421a17bba5a8e36b18bdb77fd3103050475ca0c5876",
+      "positive_sha256": "ee8008e31a2b0205a56f9e7a5946f21637a5b21ab4ef14693667b7592bc90eb7",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "72ba6ea2d0f3c5bb7a79470645e4526658ad926c3eff0e6918b5b24101de6e72",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The query asks the minimum age for a moped, not all eligibility or licence requirements. The visible point directly gives16years. Other age bands concern different vehicles/licence classes; health conditions are a separate intent. Same-group baseline concerns health-rule authority.",
+      "query": "Người bao nhiêu tuổi trở lên được điều khiển xe gắn máy?",
+      "answer": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy.",
+      "required_fact_quotes": [
+        "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;"
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\na) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;",
+      "token_audit": {
+        "untruncated_pair_tokens": 53,
+        "encoded_pair_tokens": 53,
+        "passage_visible_char_end": 144,
+        "quote_checks": [
+          {
+            "quote": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+      "source_group": "LAW-TTATGTDB-2024::dieu_59",
+      "source_corpus_content_hash": "sha256:4f47ae4631c5a44cd382c9502e700ab6d176a7d6dcd5ce5e63d206364a2d1210|validity:4c08bf86f00122af",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::0365",
+          "text": "## Điều 59. Tuổi, sức khỏe của người điều khiển phương tiện tham gia giao thông đường bộ",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+          "text": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\na) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_b::0367",
+          "text": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\nb) Người đủ 18 tuổi trở lên được cấp giấy phép lái xe hạng A1, A, B1, B, C1, được cấp chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ để điều khiển xe máy chuyên dùng tham gia giao thông đường bộ;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_c::0368",
+          "text": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\nc) Người đủ 21 tuổi trở lên được cấp giấy phép lái xe hạng C, BE;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_d::0369",
+          "text": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\nd) Người đủ 24 tuổi trở lên được cấp giấy phép lái xe hạng D1, D2, C1E, CE;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_dd::0370",
+          "text": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\nđ) Người đủ 27 tuổi trở lên được cấp giấy phép lái xe hạng D, D1E, D2E, DE;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_e::0371",
+          "text": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\ne) Tuổi tối đa của người lái xe ô tô chở người (kể cả xe buýt) trên 29 chỗ (không kể chỗ của người lái xe), xe ô tô chở người giường nằm là đủ 57 tuổi đối với nam, đủ 55 tuổi đối với nữ.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_2::0372",
+          "text": "2. Người điều khiển phương tiện tham gia giao thông đường bộ phải bảo đảm\nđiều kiện sức khỏe phù hợp với từng loại phương tiện được phép điều khiển. Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe, việc khám sức khỏe đối với người lái xe, người điều khiển xe máy chuyên dùng; việc khám sức khỏe định kỳ đối với người hành nghề lái xe ô tô; xây dựng cơ sở dữ liệu về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_3::0373",
+          "text": "3. Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an quy định độ tuổi của người lái xe trong lực lượng quân đội, công an làm nhiệm vụ quốc phòng, an ninh.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0288",
+          "query": "ai quy dinh tieu chuan suc khoe va viec kham suc khoe dinh ky cho nguoi hanh nghe lai xe o to vay?",
+          "required_facts": [
+            {
+              "fact": "Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe và việc khám sức khỏe định kỳ đối với người hành nghề lái xe ô tô.",
+              "quote": "Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe, việc khám sức khỏe đối với người lái xe, người điều khiển xe máy chuyên dùng; việc khám sức khỏe định kỳ đối với người hành nghề lái xe ô tô;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0412",
+          "query": "Cơ quan nào có thẩm quyền quy định về tiêu chuẩn sức khỏe đối với người lái xe và người điều khiển xe máy chuyên dùng?",
+          "required_facts": [
+            {
+              "fact": "Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe, việc khám sức khỏe đối với người lái xe, người điều khiển xe máy chuyên dùng.",
+              "quote": "Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe, việc khám sức khỏe đối với người lái xe, người điều khiển xe máy chuyên dùng;"
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-04f3640b9250d5e6b00a-a0.request.json",
+        "request_sha256": "a6035ee371f37a41c0a11c4369edb91a104b918a150521588072d270cbe1d28a",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    },
+    {
+      "id": "coverage_ac33062815e33899",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "c001c5f01221a7ec9674d4072509eed894d815ca2ea39db88e564abfc65f351e",
+      "positive_sha256": "1f2cce706d5678a2e20b68252c16ac9cbdb74355879b0aad792e6e55e75559ee",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "5d91ec58a22878cc69b03c97180151019cbb2771ff0a5cad3b238e4a5ea4293d",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The question asks storage forms and qualitative storage requirements. The visible clause includes paper/electronic records, inspection images, completeness, scientific organization, safety and retrieval. Sibling contents and retention periods are separate dimensions, not asked as a full dossier inventory or storage duration. Baseline only asks particular stored quality documents.",
+      "query": "Cơ sở đăng kiểm có trách nhiệm quản lý, lưu trữ hồ sơ phương tiện và hồ sơ kiểm định dưới hình thức nào và việc lưu trữ phải đáp ứng các yêu cầu gì?",
+      "answer": "Cơ sở đăng kiểm phải quản lý, lưu trữ hồ sơ phương tiện và hồ sơ kiểm định ở dạng bản giấy hoặc bản điện tử, ảnh xe kiểm định; việc lưu trữ phải đầy đủ, khoa học, bảo quản an toàn và dễ dàng truy xuất.",
+      "required_fact_quotes": [
+        "Cơ sở đăng kiểm phải quản lý, lưu trữ hồ sơ phương tiện và hồ sơ kiểm định ở dạng bản giấy hoặc bản điện tử, ảnh xe kiểm định. Việc lưu trữ phải đầy đủ, khoa học, bảo quản an toàn, dễ dàng truy xuất."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "1. Cơ sở đăng kiểm phải quản lý, lưu trữ hồ sơ phương tiện và hồ sơ kiểm định ở dạng bản giấy hoặc bản điện tử, ảnh xe kiểm định. Việc lưu trữ phải đầy đủ, khoa học, bảo quản an toàn, dễ dàng truy xuất.",
+      "token_audit": {
+        "untruncated_pair_tokens": 95,
+        "encoded_pair_tokens": 95,
+        "passage_visible_char_end": 202,
+        "quote_checks": [
+          {
+            "quote": "Cơ sở đăng kiểm phải quản lý, lưu trữ hồ sơ phương tiện và hồ sơ kiểm định ở dạng bản giấy hoặc bản điện tử, ảnh xe kiểm định. Việc lưu trữ phải đầy đủ, khoa học, bảo quản an toàn, dễ dàng truy xuất.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_1::0113",
+      "source_group": "TT-47-2024-BGTVT::dieu_18",
+      "source_corpus_content_hash": "sha256:3b7d7c3fefc6134ff73fb07cf258ec938d4427edf57c4030043a4ee852571119|validity:acbe3d50ca101187",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::0112",
+          "text": "## Điều 18. Lưu trữ hồ sơ",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_1::0113",
+          "text": "1. Cơ sở đăng kiểm phải quản lý, lưu trữ hồ sơ phương tiện và hồ sơ kiểm định ở dạng bản giấy hoặc bản điện tử, ảnh xe kiểm định. Việc lưu trữ phải đầy đủ, khoa học, bảo quản an toàn, dễ dàng truy xuất.",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_2::diem_a::0114",
+          "text": "2. Lưu trữ hồ sơ phương tiện gồm các tài liệu sau:\n\na) Phiếu hồ sơ phương tiện;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_2::diem_b::0115",
+          "text": "2. Lưu trữ hồ sơ phương tiện gồm các tài liệu sau:\n\nb) Bản sao chứng nhận đăng ký xe (bao gồm các lần thay đổi trong quá trình sử dụng xe);",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_2::diem_c::0116",
+          "text": "2. Lưu trữ hồ sơ phương tiện gồm các tài liệu sau:\n\nc) Bản sao phiếu kiểm tra chất lượng xuất xưởng kèm theo bản sao giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe sản xuất, lắp ráp (đối với xe sản xuất, lắp ráp trong nước) hoặc bản in điện tử giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu (đối với xe nhập khẩu); bản xác nhận thông số kỹ thuật của xe theo mẫu quy định tại Phụ lục III ban hành kèm theo Thông tư này (kèm các tài liệu kỹ thuật liên quan);",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_2::diem_d::0117",
+          "text": "2. Lưu trữ hồ sơ phương tiện gồm các tài liệu sau:\n\nd) Bản chính các giấy chứng nhận cải tạo của các lần cải tạo;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_2::diem_dd::0118",
+          "text": "2. Lưu trữ hồ sơ phương tiện gồm các tài liệu sau:\n\nđ) Bản in 02 ảnh tổng thể xe khi lập hồ sơ phương tiện hoặc khi bổ sung thông số kỹ thuật sau lần miễn kiểm định (kể cả khi xe cải tạo);",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_2::diem_e::0119",
+          "text": "2. Lưu trữ hồ sơ phương tiện gồm các tài liệu sau:\n\ne) Các giấy tờ liên quan đến việc bổ sung, sửa đổi thông tin hành chính, thông số kỹ thuật trong quá trình sử dụng của xe;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_2::diem_g::0120",
+          "text": "2. Lưu trữ hồ sơ phương tiện gồm các tài liệu sau:\n\ng) Bản sao giấy chứng nhận kiểm định khi lập hồ sơ phương tiện, khi thay đổi thông tin của xe, thông số kỹ thuật.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_3::diem_a::0121",
+          "text": "3. Lưu trữ hồ sơ kiểm định gồm các tài liệu sau:\n\na) Phiếu kiểm soát kiểm định;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_3::diem_b::0122",
+          "text": "3. Lưu trữ hồ sơ kiểm định gồm các tài liệu sau:\n\nb) Phiếu kiểm định (đối với trường hợp kiểm định lại trong ngày làm việc thì các phiếu kiểm định lưu trong cùng một bộ hồ sơ kiểm định);",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_3::diem_c::0123",
+          "text": "3. Lưu trữ hồ sơ kiểm định gồm các tài liệu sau:\n\nc) Bản sao các giấy tờ: giấy tờ về đăng ký xe, giấy chứng nhận kiểm định, tem kiểm định cấp mới cho xe;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_3::diem_d::0124",
+          "text": "3. Lưu trữ hồ sơ kiểm định gồm các tài liệu sau:\n\nd) Phôi tem kiểm định (đối với trường hợp không cấp tem kiểm định);",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_3::diem_dd::0125",
+          "text": "3. Lưu trữ hồ sơ kiểm định gồm các tài liệu sau:\n\nđ) Các giấy tờ liên quan đến cập nhật hồ sơ phương tiện;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_3::diem_e::0126",
+          "text": "3. Lưu trữ hồ sơ kiểm định gồm các tài liệu sau:\n\ne) Bản in ảnh chụp khoang hành lý (hầm hàng); ảnh chụp khoang hành khách từ đầu xe và từ cuối xe đối với ô tô chở người trên 08 chỗ (không kể chỗ của người của lái xe).",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_4::diem_a::0127",
+          "text": "4. Hồ sơ cấp lại giấy chứng nhận kiểm định, tem kiểm định được lưu theo ngày cùng với hồ sơ kiểm định, gồm các tài liệu sau:\n\na) Đơn đề nghị cấp lại giấy chứng nhận kiểm định, tem kiểm định;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_4::diem_b::0128",
+          "text": "4. Hồ sơ cấp lại giấy chứng nhận kiểm định, tem kiểm định được lưu theo ngày cùng với hồ sơ kiểm định, gồm các tài liệu sau:\n\nb) Bản sao: giấy tờ về đăng ký xe, giấy chứng nhận kiểm định, tem kiểm định cấp mới cho xe;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_4::diem_c::0129",
+          "text": "4. Hồ sơ cấp lại giấy chứng nhận kiểm định, tem kiểm định được lưu theo ngày cùng với hồ sơ kiểm định, gồm các tài liệu sau:\n\nc) Giấy tiếp nhận thông tin báo mất tem kiểm định;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_4::diem_d::0130",
+          "text": "4. Hồ sơ cấp lại giấy chứng nhận kiểm định, tem kiểm định được lưu theo ngày cùng với hồ sơ kiểm định, gồm các tài liệu sau:\n\nd) Giấy chứng nhận kiểm định, tem kiểm định bị in sai, bị hỏng.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_5::diem_a::0131",
+          "text": "5. Các loại sổ (sổ giấy hoặc sổ điện tử) được lưu trữ tại cơ sở đăng kiểm gồm:\n\na) Sổ theo dõi cấp giấy chứng nhận kiểm định, tem kiểm định theo mẫu số 01, mẫu số 02 quy định tại Phụ lục X ban hành kèm theo Thông tư này;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_5::diem_b::0132",
+          "text": "5. Các loại sổ (sổ giấy hoặc sổ điện tử) được lưu trữ tại cơ sở đăng kiểm gồm:\n\nb) Sổ quản lý hồ sơ phương tiện theo mẫu số 04, mẫu số 05 quy định tại Phụ lục X ban hành kèm theo Thông tư này.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_6::diem_a::0133",
+          "text": "6. Thời gian, địa điểm lưu trữ\n\na) Hồ sơ phương tiện và sổ theo quy định tại điểm b khoản 5 Điều này được lưu tại cơ sở đăng kiểm lập hồ sơ phương tiện trong quá trình sử dụng của xe. Hồ sơ phương tiện của xe hết niên hạn sử dụng lưu trữ tối thiểu 12 tháng kể từ khi xe hết niên hạn sử dụng;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_6::diem_b::0134",
+          "text": "6. Thời gian, địa điểm lưu trữ\n\nb) Hồ sơ kiểm định và sổ theo quy định tại điểm a khoản 5 Điều này được lưu tại cơ sở đăng kiểm và hủy sau 42 tháng kể từ ngày kiểm định;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_6::diem_c::0135",
+          "text": "6. Thời gian, địa điểm lưu trữ\n\nc) Hồ sơ cấp lại giấy chứng nhận kiểm định, tem kiểm định và sổ theo quy định tại điểm a khoản 5 Điều này được lưu theo ngày cùng với hồ sơ kiểm định tại cơ sở đăng kiểm và hủy sau 42 tháng kể từ ngày kiểm định;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-47-2024-BGTVT::dieu_18::khoan_6::diem_d::0136",
+          "text": "6. Thời gian, địa điểm lưu trữ\n\nd) Ảnh chụp xe kiểm định được lưu với định dạng .JPEG theo ngày kiểm định tại cơ sở đăng kiểm trong thời gian tối thiểu 42 tháng kể từ ngày kiểm định.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0088",
+          "query": "doi voi xe sx lap rap trong nuoc thi ho so phuong tien can luu ban sao giay to chat luong nao?",
+          "required_facts": [
+            {
+              "fact": "Xe sản xuất lắp ráp trong nước lưu bản sao phiếu kiểm tra chất lượng xuất xưởng kèm bản sao giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường",
+              "quote": "Bản sao phiếu kiểm tra chất lượng xuất xưởng kèm theo bản sao giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe sản xuất, lắp ráp (đối với xe sản xuất, lắp ráp trong nước)"
+            }
+          ]
+        },
+        {
+          "id": "s500_0192",
+          "query": "Đối với xe nhập khẩu, tài liệu kiểm tra chất lượng nào được lưu trữ trong hồ sơ phương tiện?",
+          "required_facts": [
+            {
+              "fact": "Hồ sơ phương tiện của xe nhập khẩu lưu trữ bản in điện tử giấy chứng nhận hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường",
+              "quote": "bản in điện tử giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu (đối với xe nhập khẩu);"
+            }
+          ]
+        },
+        {
+          "id": "s500_0272",
+          "query": "Đối với xe sản xuất, lắp ráp trong nước, hồ sơ phương tiện lưu trữ bản sao phiếu kiểm tra chất lượng xuất xưởng kèm theo tài liệu gì?",
+          "required_facts": [
+            {
+              "fact": "Hồ sơ lưu trữ xe sản xuất, lắp ráp trong nước gồm bản sao phiếu kiểm tra chất lượng xuất xưởng kèm bản sao giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe sản xuất, lắp ráp.",
+              "quote": "Bản sao phiếu kiểm tra chất lượng xuất xưởng kèm theo bản sao giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe sản xuất, lắp ráp (đối với xe sản xuất, lắp ráp trong nước)"
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-31a1ef725c3e8c9932bf-a0.request.json",
+        "request_sha256": "e385c9d1a031e1a98953ced5e8dee3200e45779605cf828d9942a3f88e6f8b07",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    },
+    {
+      "id": "coverage_443d08aaa3ce2340",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "2ea8d81cb50b5249865f83b1e3176e04fe71e71c375614312793c089cc095108",
+      "positive_sha256": "5385e859a90b595bbe7c646056472924e0c48a061c2cd0d5e0f660f9581ea603",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "1540f13b4955f9aa2856a9dca843c8391b203457746fd4f640b70735976bb7de",
+      "verdict": "NEEDS_SCOPE_REVIEW",
+      "proposed_scope_verdict": "NEEDS_SCOPE_REVIEW",
+      "positive_supported": false,
+      "decision": "uncertain",
+      "reason": "NEEDS_SCOPE_REVIEW: Query mentions a quality/safety/environment certificate for factory-to-port travel but omits the factory quality-inspection document named alongside it in the source and fact. It is not established from this runtime alone whether those documents are alternatives by vehicle class or a combined qualifying condition. Do not silently assume equivalence or broaden the query. The15day term and one15day extension themselves are quoted correctly.",
+      "query": "xe da co chung nhan chat luong an toan ky thuat va bao ve moi truong de di chuyen tu nha may den kho cang thi chung nhan dang ky xe tam thoi co gia tri bao lau va duoc gia han the nao",
+      "answer": "Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày và được gia hạn một lần tối đa không quá 15 ngày.",
+      "required_fact_quotes": [
+        "xe đã có chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường, phiếu kiểm tra chất lượng xuất xưởng xe cơ giới, xe máy chuyên dùng để di chuyển từ nhà máy đến kho, cảng hoặc từ kho, cảng, nhà máy, đại lý bán xe đến\n\nnơi đăng ký xe hoặc về các đại lý, kho lưu trữ khác: Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày; được gia hạn một lần tối đa không quá 15 ngày."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "1. Trường hợp xe làm thủ tục thu hồi để tái xuất hoặc chuyển quyền sở hữu và xe đã có chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường, phiếu kiểm tra chất lượng xuất xưởng xe cơ giới, xe máy chuyên dùng để di chuyển từ nhà máy đến kho, cảng hoặc từ kho, cảng, nhà máy, đại lý bán xe đến\n\nnơi đăng ký xe hoặc về các đại lý, kho lưu trữ khác: Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày; được gia hạn một lần tối đa không quá 15 ngày.",
+      "token_audit": {
+        "untruncated_pair_tokens": 180,
+        "encoded_pair_tokens": 180,
+        "passage_visible_char_end": 458,
+        "quote_checks": [
+          {
+            "quote": "xe đã có chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường, phiếu kiểm tra chất lượng xuất xưởng xe cơ giới, xe máy chuyên dùng để di chuyển từ nhà máy đến kho, cảng hoặc từ kho, cảng, nhà máy, đại lý bán xe đến\n\nnơi đăng ký xe hoặc về các đại lý, kho lưu trữ khác: Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày; được gia hạn một lần tối đa không quá 15 ngày.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "TT-79-2024-BCA::dieu_24::khoan_1::0173",
+      "source_group": "TT-79-2024-BCA::dieu_24",
+      "source_corpus_content_hash": "sha256:475f85f3dfa5fb67f184d1ccf4f82322754ec457fe52a5eee033ba1edb3fdf4a|validity:887ab142b2776f0f",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_24::0172",
+          "text": "## Điều 24. Thời hạn có giá trị của chứng nhận đăng ký xe tạm thời",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_24::khoan_1::0173",
+          "text": "1. Trường hợp xe làm thủ tục thu hồi để tái xuất hoặc chuyển quyền sở hữu và xe đã có chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường, phiếu kiểm tra chất lượng xuất xưởng xe cơ giới, xe máy chuyên dùng để di chuyển từ nhà máy đến kho, cảng hoặc từ kho, cảng, nhà máy, đại lý bán xe đến\n\nnơi đăng ký xe hoặc về các đại lý, kho lưu trữ khác: Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày; được gia hạn một lần tối đa không quá 15 ngày.",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_24::khoan_2::0174",
+          "text": "2. Trường hợp xe phục vụ các sự kiện do Đảng, Nhà nước tổ chức; xe đăng ký ở nước ngoài được cơ quan thẩm quyền cho phép bao gồm cả xe có tay lái bên phải (tay lái nghịch) vào Việt Nam quá cảnh, tạm nhập, tái xuất có thời hạn để tham dự hội nghị, hội chợ, triển lãm, thể dục, thể thao, du lịch: Chứng nhận đăng ký xe tạm thời được ghi theo thời hạn mà cơ quan thẩm quyền cho phép để phục vụ các hoạt động đó.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_24::khoan_3::0175",
+          "text": "3. Trường hợp xe chạy thử nghiệm thuộc đối tượng nghiên cứu phát triển có nhu cầu tham gia giao thông đường bộ: Chứng nhận đăng ký xe tạm thời được ghi theo thời hạn đề nghị của cơ quan, tổ chức có xe chạy thử nghiệm, nhưng không quá 6 tháng, trường hợp cần thiết được gia hạn mỗi lần không quá 6 tháng.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_24::khoan_4::0176",
+          "text": "4. Khi thực hiện gia hạn, chủ xe kê khai giấy khai đăng ký xe tạm thời trên cổng dịch vụ công hoặc trực tiếp tại cơ quan đăng ký xe.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_24::khoan_5::0177",
+          "text": "5. Xe đăng ký tạm thời được phép tham gia giao thông theo thời hạn, tuyến đường và phạm vi hoạt động ghi trong chứng nhận đăng ký xe tạm thời.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0030",
+          "query": "Xe làm thủ tục thu hồi để chuyển quyền sở hữu được cấp chứng nhận đăng ký xe tạm thời có thời hạn sử dụng bao lâu và được gia hạn thế nào?",
+          "required_facts": [
+            {
+              "fact": "Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày.",
+              "quote": "Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày;"
+            },
+            {
+              "fact": "Được gia hạn một lần tối đa không quá 15 ngày.",
+              "quote": "được gia hạn một lần tối đa không quá 15 ngày."
+            }
+          ]
+        },
+        {
+          "id": "s500_0108",
+          "query": "thoi han chung nhan dang ky xe tam thoi cho xe dang ky o nuoc ngoai duoc phep vao vn de tham du hoi nghi duoc ghi nhu the nao vay?",
+          "required_facts": [
+            {
+              "fact": "Thời hạn ghi trên chứng nhận đăng ký xe tạm thời theo thời hạn cơ quan thẩm quyền cho phép",
+              "quote": "Chứng nhận đăng ký xe tạm thời được ghi theo thời hạn mà cơ quan thẩm quyền cho phép để phục vụ các hoạt động đó."
+            }
+          ]
+        },
+        {
+          "id": "s500_0341",
+          "query": "Thời hạn trên chứng nhận đăng ký xe tạm thời đối với xe phục vụ các sự kiện do Đảng, Nhà nước tổ chức được ghi như thế nào?",
+          "required_facts": [
+            {
+              "fact": "Chứng nhận đăng ký xe tạm thời được ghi theo thời hạn cơ quan có thẩm quyền cho phép để phục vụ hoạt động",
+              "quote": "Chứng nhận đăng ký xe tạm thời được ghi theo thời hạn mà cơ quan thẩm quyền cho phép để phục vụ các hoạt động đó."
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-31a1ef725c3e8c9932bf-a0.request.json",
+        "request_sha256": "e385c9d1a031e1a98953ced5e8dee3200e45779605cf828d9942a3f88e6f8b07",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": true
+    },
+    {
+      "id": "coverage_586778d8dbd1c177",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "ca98d6fcbd0f3f44784b5e941ff7ea638904c6995bb95009cb3f95b4cbba1f16",
+      "positive_sha256": "e2e4c5d4ed754043bce370dedd97b7c2561aa6b6e708eac2dacdd36b49ad54e7",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "83290c4c383e4865fa9c6fc850b22125eacb1154d5acfca15e2dd5274f9f0afe",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The query explicitly limits motorway characteristics to entry/exit points, equipment and protective fences. These are all visible together with continuity/safety/journey aims. It does not ask the full definition. Baseline separately asks median/grade separation and permitted vehicle categories.",
+      "query": "Theo quy định, đường cao tốc có đặc điểm như thế nào về điểm ra, vào của phương tiện cũng như các trang thiết bị và hàng rào bảo vệ?",
+      "answer": "Đường cao tốc chỉ cho xe ra, vào ở những điểm nhất định, có hàng rào bảo vệ, trang thiết bị phục vụ, bảo đảm giao thông liên tục, an toàn, rút ngắn thời gian hành trình.",
+      "required_fact_quotes": [
+        "chỉ cho xe ra, vào ở những điểm nhất định, có hàng rào bảo vệ, trang thiết bị phục vụ, bảo đảm giao thông liên tục, an toàn, rút ngắn thời gian hành trình."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "1. Đường bộ cao tốc (sau đây gọi là đường cao tốc) là một cấp kỹ thuật của đường bộ, chỉ dành cho một số loại xe cơ giới, xe máy chuyên dùng tham gia giao thông theo quy định của pháp luật, có dải phân cách phân chia hai chiều xe chạy riêng biệt, không giao nhau cùng mức với một hoặc các đường khác, chỉ cho xe ra, vào ở những điểm nhất định, có hàng rào bảo vệ, trang thiết bị phục vụ, bảo đảm giao thông liên tục, an toàn, rút ngắn thời gian hành trình.",
+      "token_audit": {
+        "untruncated_pair_tokens": 156,
+        "encoded_pair_tokens": 156,
+        "passage_visible_char_end": 456,
+        "quote_checks": [
+          {
+            "quote": "chỉ cho xe ra, vào ở những điểm nhất định, có hàng rào bảo vệ, trang thiết bị phục vụ, bảo đảm giao thông liên tục, an toàn, rút ngắn thời gian hành trình.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "LAW-DUONGBO-2024::dieu_44::khoan_1::0451",
+      "source_group": "LAW-DUONGBO-2024::dieu_44",
+      "source_corpus_content_hash": "sha256:f14cc6c6203b38f92139217afbe8628a33901d1078871e2561b47e557c492aa5|validity:5caa2f55fdaeb0a3",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_44::0450",
+          "text": "## Điều 44. Quy định chung đối với đường bộ cao tốc",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_44::khoan_1::0451",
+          "text": "1. Đường bộ cao tốc (sau đây gọi là đường cao tốc) là một cấp kỹ thuật của đường bộ, chỉ dành cho một số loại xe cơ giới, xe máy chuyên dùng tham gia giao thông theo quy định của pháp luật, có dải phân cách phân chia hai chiều xe chạy riêng biệt, không giao nhau cùng mức với một hoặc các đường khác, chỉ cho xe ra, vào ở những điểm nhất định, có hàng rào bảo vệ, trang thiết bị phục vụ, bảo đảm giao thông liên tục, an toàn, rút ngắn thời gian hành trình.",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_44::khoan_2::0452",
+          "text": "2. Đường cao tốc thuộc hệ thống quốc lộ, đường tỉnh, đường đô thị được xác định trong quy hoạch mạng lưới đường bộ, quy hoạch kết cấu hạ tầng đường bộ, quy hoạch vùng, quy hoạch tỉnh, quy hoạch đô thị hoặc quy hoạch đơn vị hành chính - kinh tế đặc biệt.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_44::khoan_3::diem_a::0453",
+          "text": "3. Đất để xây dựng kết cấu hạ tầng đường cao tốc bao gồm:\n\na) Đất quy định tại điểm a và điểm b khoản 1 Điều 13 của Luật này;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_44::khoan_3::diem_b::0454",
+          "text": "3. Đất để xây dựng kết cấu hạ tầng đường cao tốc bao gồm:\n\nb) Đất để xây dựng trung tâm quản lý, điều hành giao thông tuyến đường cao tốc.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0167",
+          "query": "Đường bộ cao tốc có những đặc điểm kỹ thuật gì về dải phân cách và việc giao nhau với các đường khác?",
+          "required_facts": [
+            {
+              "fact": "Đường cao tốc có dải phân cách phân chia hai chiều xe chạy riêng biệt và không giao nhau cùng mức với đường khác",
+              "quote": "có dải phân cách phân chia hai chiều xe chạy riêng biệt, không giao nhau cùng mức với một hoặc các đường khác"
+            }
+          ]
+        },
+        {
+          "id": "s500_0453",
+          "query": "Tôi muốn biết đường bộ cao tốc được hiểu thế nào và đường này chỉ cho phép những phương tiện giao thông nào chạy trên đó?",
+          "required_facts": [
+            {
+              "fact": "Đường bộ cao tốc là cấp kỹ thuật của đường bộ, chỉ dành cho một số loại xe cơ giới, xe máy chuyên dùng tham gia giao thông theo quy định pháp luật.",
+              "quote": "Đường bộ cao tốc (sau đây gọi là đường cao tốc) là một cấp kỹ thuật của đường bộ, chỉ dành cho một số loại xe cơ giới, xe máy chuyên dùng tham gia giao thông theo quy định của pháp luật, có dải phân cách phân chia hai chiều xe chạy riêng biệt, không giao nhau cùng mức với một hoặc các đường khác, chỉ cho xe ra, vào ở những điểm nhất định, có hàng rào bảo vệ, trang thiết bị phục vụ, bảo đảm giao thông liên tục, an toàn, rút ngắn thời gian hành trình."
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-31a1ef725c3e8c9932bf-a0.request.json",
+        "request_sha256": "e385c9d1a031e1a98953ced5e8dee3200e45779605cf828d9942a3f88e6f8b07",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    },
+    {
+      "id": "coverage_019429c486407b3e",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "be60404a334675cfb0d56b49609118ea5d3f586ebe80e2907098b96360d1a0c8",
+      "positive_sha256": "2fa6f700cbd97ffc13fab73ce9b295e31eddc4fe19d0652dc6a9b120d38580c7",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "781f20ba768d717368f7a238ef3d6f2692d0745f682c11f290c9b0826903dd85",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The query asks authority for construction of driver/specialized-machine-operator health databases. The visible clause expressly assigns this to the Health Minister. Baseline questions ask health standards and examination authority, a different regulated activity despite the same authority.",
+      "query": "Ai có thẩm quyền quy định việc xây dựng cơ sở dữ liệu về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng?",
+      "answer": "Bộ trưởng Bộ Y tế có thẩm quyền quy định việc xây dựng cơ sở dữ liệu về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng.",
+      "required_fact_quotes": [
+        "Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe, việc khám sức khỏe đối với người lái xe, người điều khiển xe máy chuyên dùng; việc khám sức khỏe định kỳ đối với người hành nghề lái xe ô tô; xây dựng cơ sở dữ liệu về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng."
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "2. Người điều khiển phương tiện tham gia giao thông đường bộ phải bảo đảm\nđiều kiện sức khỏe phù hợp với từng loại phương tiện được phép điều khiển. Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe, việc khám sức khỏe đối với người lái xe, người điều khiển xe máy chuyên dùng; việc khám sức khỏe định kỳ đối với người hành nghề lái xe ô tô; xây dựng cơ sở dữ liệu về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng.",
+      "token_audit": {
+        "untruncated_pair_tokens": 133,
+        "encoded_pair_tokens": 133,
+        "passage_visible_char_end": 431,
+        "quote_checks": [
+          {
+            "quote": "Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe, việc khám sức khỏe đối với người lái xe, người điều khiển xe máy chuyên dùng; việc khám sức khỏe định kỳ đối với người hành nghề lái xe ô tô; xây dựng cơ sở dữ liệu về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_2::0372",
+      "source_group": "LAW-TTATGTDB-2024::dieu_59",
+      "source_corpus_content_hash": "sha256:b3d54b44306c984b07121209bbe0d4bf576b2fdcf51317603348c8fb34207b16|validity:4c08bf86f00122af",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::0365",
+          "text": "## Điều 59. Tuổi, sức khỏe của người điều khiển phương tiện tham gia giao thông đường bộ",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+          "text": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\na) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_b::0367",
+          "text": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\nb) Người đủ 18 tuổi trở lên được cấp giấy phép lái xe hạng A1, A, B1, B, C1, được cấp chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ để điều khiển xe máy chuyên dùng tham gia giao thông đường bộ;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_c::0368",
+          "text": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\nc) Người đủ 21 tuổi trở lên được cấp giấy phép lái xe hạng C, BE;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_d::0369",
+          "text": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\nd) Người đủ 24 tuổi trở lên được cấp giấy phép lái xe hạng D1, D2, C1E, CE;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_dd::0370",
+          "text": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\nđ) Người đủ 27 tuổi trở lên được cấp giấy phép lái xe hạng D, D1E, D2E, DE;",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_e::0371",
+          "text": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\ne) Tuổi tối đa của người lái xe ô tô chở người (kể cả xe buýt) trên 29 chỗ (không kể chỗ của người lái xe), xe ô tô chở người giường nằm là đủ 57 tuổi đối với nam, đủ 55 tuổi đối với nữ.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_2::0372",
+          "text": "2. Người điều khiển phương tiện tham gia giao thông đường bộ phải bảo đảm\nđiều kiện sức khỏe phù hợp với từng loại phương tiện được phép điều khiển. Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe, việc khám sức khỏe đối với người lái xe, người điều khiển xe máy chuyên dùng; việc khám sức khỏe định kỳ đối với người hành nghề lái xe ô tô; xây dựng cơ sở dữ liệu về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng.",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_3::0373",
+          "text": "3. Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an quy định độ tuổi của người lái xe trong lực lượng quân đội, công an làm nhiệm vụ quốc phòng, an ninh.",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0288",
+          "query": "ai quy dinh tieu chuan suc khoe va viec kham suc khoe dinh ky cho nguoi hanh nghe lai xe o to vay?",
+          "required_facts": [
+            {
+              "fact": "Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe và việc khám sức khỏe định kỳ đối với người hành nghề lái xe ô tô.",
+              "quote": "Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe, việc khám sức khỏe đối với người lái xe, người điều khiển xe máy chuyên dùng; việc khám sức khỏe định kỳ đối với người hành nghề lái xe ô tô;"
+            }
+          ]
+        },
+        {
+          "id": "s500_0412",
+          "query": "Cơ quan nào có thẩm quyền quy định về tiêu chuẩn sức khỏe đối với người lái xe và người điều khiển xe máy chuyên dùng?",
+          "required_facts": [
+            {
+              "fact": "Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe, việc khám sức khỏe đối với người lái xe, người điều khiển xe máy chuyên dùng.",
+              "quote": "Bộ trưởng Bộ Y tế quy định về tiêu chuẩn sức khỏe, việc khám sức khỏe đối với người lái xe, người điều khiển xe máy chuyên dùng;"
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-075f2a060f040f89202d-a0.request.json",
+        "request_sha256": "e0b1c2a30fbec7abba891308c8d46eaf1de1487d6d1d18aa88429f02f36e27c5",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    },
+    {
+      "id": "coverage_b1561018e573fc64",
+      "reviewer": "Codex",
+      "reviewer_type": "Codex_manual",
+      "state_status": "accepted_positive",
+      "record_sha256": "159fb93478c7fdb4ec2a91ce539b4e1f42a474bbfcbefe240473607e9b338c1d",
+      "positive_sha256": "695134f91998a590a6f424fc5bffe375b131b4a37cb4eb88dba3382b631d8944",
+      "attempt_reviewed": "0",
+      "attempt_case_sha256": "69aa8de37efc8cbd2866bffb2ca4d97c8421f2a30f83095267c91e38b8305c54",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "proposed_scope_verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "decision": "pass",
+      "reason": "The question explicitly asks which provision governs the dossier, not which documents exhaustively comprise it. The visible passage names Article16(1) for all listed categories. The diplomatic introduction-letter addition is a dossier-content requirement, not a different governing provision. This pass does not certify a complete diplomatic dossier answer or resolve the referenced provision outside runtime. Baseline asks that additional letter or other revocation cases.",
+      "query": "Xin hỏi, hồ sơ thu hồi đối với xe nhập khẩu được miễn thuế hoặc xe tạm nhập của cơ quan, tổ chức, cá nhân nước ngoài mà tái xuất, chuyển quyền sở hữu hoặc tiêu hủy; xe hết thời hạn đăng ký tại các khu kinh tế - thương mại đặc biệt, khu kinh tế cửa khẩu quốc tế; xe tháo máy để đăng ký cho xe khác thì được thực hiện theo quy định nào?",
+      "answer": "Hồ sơ thu hồi đối với các trường hợp này được thực hiện theo quy định tại khoản 1 Điều 16 của Thông tư này.",
+      "required_fact_quotes": [
+        "xe nhập khẩu được miễn thuế hoặc xe tạm nhập của cơ quan, tổ chức, cá nhân nước ngoài mà tái xuất, chuyển quyền sở hữu hoặc tiêu hủy; xe hết thời hạn đăng ký tại các khu kinh tế - thương mại đặc biệt, khu kinh tế cửa khẩu quốc tế; xe tháo máy để đăng ký sử dụng cho xe khác theo quy định tại các điểm a, b và c khoản 6 Điều 39 Luật Trật tự, an toàn giao thông đường bộ: Hồ sơ thu hồi theo quy định tại khoản 1 Điều 16 Thông tư này;"
+      ],
+      "quote_visibility_verified": [
+        true
+      ],
+      "runtime_visible_passage": "1. Trường hợp chuyển quyền sở hữu xe; chuyển nhượng, trao đổi, tặng cho, để thừa kế xe gắn với biển số xe trúng đấu giá thì chỉ thu hồi chứng nhận đăng ký xe; xe nhập khẩu được miễn thuế hoặc xe tạm nhập của cơ quan, tổ chức, cá nhân nước ngoài mà tái xuất, chuyển quyền sở hữu hoặc tiêu hủy; xe hết thời hạn đăng ký tại các khu kinh tế - thương mại đặc biệt, khu kinh tế cửa khẩu quốc tế; xe tháo máy để đăng ký sử dụng cho xe khác theo quy định tại các điểm a, b và c khoản 6 Điều 39 Luật Trật tự, an toàn giao thông đường bộ: Hồ sơ thu hồi theo quy định tại khoản 1 Điều 16 Thông tư này;\nTrường hợp xe của cơ quan đại diện ngoại giao, cơ quan lãnh sự, cơ quan đại diện của tổ chức quốc tế tại Việt Nam hoặc cá nhân người nước ngoài là thành viên của các cơ quan, tổ chức đó thì phải có thêm Giấy giới thiệu của Cục Lễ tân\nNhà nước, Bộ Ngoại giao (đối với cơ quan đại diện ngoại giao, cơ quan đại diện của tổ chức quốc tế) hoặc Sở Ngoại vụ (đối với cơ quan lãnh sự).",
+      "token_audit": {
+        "untruncated_pair_tokens": 337,
+        "encoded_pair_tokens": 337,
+        "passage_visible_char_end": 968,
+        "quote_checks": [
+          {
+            "quote": "xe nhập khẩu được miễn thuế hoặc xe tạm nhập của cơ quan, tổ chức, cá nhân nước ngoài mà tái xuất, chuyển quyền sở hữu hoặc tiêu hủy; xe hết thời hạn đăng ký tại các khu kinh tế - thương mại đặc biệt, khu kinh tế cửa khẩu quốc tế; xe tháo máy để đăng ký sử dụng cho xe khác theo quy định tại các điểm a, b và c khoản 6 Điều 39 Luật Trật tự, an toàn giao thông đường bộ: Hồ sơ thu hồi theo quy định tại khoản 1 Điều 16 Thông tư này;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "source_chunk_id": "TT-79-2024-BCA::dieu_25::khoan_1::0179",
+      "source_group": "TT-79-2024-BCA::dieu_25",
+      "source_corpus_content_hash": "sha256:77141af767dc6d22a04bf119609e1195c547117e4f905df172503d52d58fbf9a|validity:887ab142b2776f0f",
+      "source_text_matches_slot": true,
+      "scope_sibling_evidence": [
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_25::0178",
+          "text": "## Điều 25. Hồ sơ thu hồi chứng nhận đăng ký xe, biển số xe",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_25::khoan_1::0179",
+          "text": "1. Trường hợp chuyển quyền sở hữu xe; chuyển nhượng, trao đổi, tặng cho, để thừa kế xe gắn với biển số xe trúng đấu giá thì chỉ thu hồi chứng nhận đăng ký xe; xe nhập khẩu được miễn thuế hoặc xe tạm nhập của cơ quan, tổ chức, cá nhân nước ngoài mà tái xuất, chuyển quyền sở hữu hoặc tiêu hủy; xe hết thời hạn đăng ký tại các khu kinh tế - thương mại đặc biệt, khu kinh tế cửa khẩu quốc tế; xe tháo máy để đăng ký sử dụng cho xe khác theo quy định tại các điểm a, b và c khoản 6 Điều 39 Luật Trật tự, an toàn giao thông đường bộ: Hồ sơ thu hồi theo quy định tại khoản 1 Điều 16 Thông tư này;\nTrường hợp xe của cơ quan đại diện ngoại giao, cơ quan lãnh sự, cơ quan đại diện của tổ chức quốc tế tại Việt Nam hoặc cá nhân người nước ngoài là thành viên của các cơ quan, tổ chức đó thì phải có thêm Giấy giới thiệu của Cục Lễ tân\nNhà nước, Bộ Ngoại giao (đối với cơ quan đại diện ngoại giao, cơ quan đại diện của tổ chức quốc tế) hoặc Sở Ngoại vụ (đối với cơ quan lãnh sự).",
+          "runtime_evidence_allowed": true
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_25::khoan_2::0180",
+          "text": "2. Trường hợp xe cơ giới hết niên hạn sử dụng, hư hỏng không sử dụng được; xe bị thải bỏ, bị mất không tìm được và chủ xe đề nghị thu hồi chứng nhận đăng ký xe, biển số xe theo quy định tại điểm d, điểm đ khoản 6 Điều 39 Luật\nTrật tự, an toàn giao thông đường bộ: Hồ sơ thu hồi theo quy định tại các điểm a, b và đ khoản 1 Điều 16 Thông tư này.",
+          "runtime_evidence_allowed": false
+        },
+        {
+          "chunk_id": "TT-79-2024-BCA::dieu_25::khoan_3::0181",
+          "text": "3. Trường hợp cấp chứng nhận đăng ký xe, cấp biển số xe không đúng quy\n\nđịnh của pháp luật, xe đã đăng ký nhưng phát hiện hồ sơ xe bị làm giả hoặc có kết luận của cơ quan có thẩm quyền về việc thay đổi trái phép số khung, số máy theo quy định tại điểm c và điểm e khoản 6 Điều 39 Luật Trật tự, an toàn giao thông đường bộ: Cơ quan đăng ký xe ra Quyết định thu hồi chứng nhận đăng ký xe, biển số xe của cơ quan đăng ký xe và thu lại chứng nhận đăng ký xe, biển số xe (không phải có hồ sơ thu hồi).",
+          "runtime_evidence_allowed": false
+        }
+      ],
+      "baseline_same_group": [
+        {
+          "id": "s500_0009",
+          "query": "Trường hợp phát hiện hồ sơ xe bị làm giả hoặc có kết luận về việc thay đổi trái phép số khung, số máy thì cơ quan đăng ký xe xử lý thế nào và có yêu cầu hồ sơ thu hồi không?",
+          "required_facts": [
+            {
+              "fact": "Cơ quan đăng ký xe ra quyết định thu hồi và thu lại chứng nhận đăng ký xe, biển số xe",
+              "quote": "Cơ quan đăng ký xe ra Quyết định thu hồi chứng nhận đăng ký xe, biển số xe của cơ quan đăng ký xe và thu lại chứng nhận đăng ký xe, biển số xe"
+            },
+            {
+              "fact": "Không yêu cầu phải có hồ sơ thu hồi",
+              "quote": "(không phải có hồ sơ thu hồi)"
+            }
+          ]
+        },
+        {
+          "id": "s500_0115",
+          "query": "Khi làm hồ sơ thu hồi đăng ký, biển số xe của cơ quan đại diện ngoại giao hoặc cơ quan lãnh sự tại Việt Nam thì cần phải có thêm giấy tờ gì?",
+          "required_facts": [
+            {
+              "fact": "Hồ sơ thu hồi xe của cơ quan đại diện ngoại giao hoặc cơ quan lãnh sự phải có thêm Giấy giới thiệu tương ứng từ Cục Lễ tân Nhà nước, Bộ Ngoại giao hoặc Sở Ngoại vụ",
+              "quote": "phải có thêm Giấy giới thiệu của Cục Lễ tân\nNhà nước, Bộ Ngoại giao (đối với cơ quan đại diện ngoại giao, cơ quan đại diện của tổ chức quốc tế) hoặc Sở Ngoại vụ (đối với cơ quan lãnh sự)."
+            }
+          ]
+        },
+        {
+          "id": "s500_0203",
+          "query": "Xe đã đăng ký nhưng sau đó bị phát hiện hồ sơ xe bị làm giả thì cơ quan đăng ký xe sẽ xử lý thế nào và có cần hồ sơ thu hồi không?",
+          "required_facts": [
+            {
+              "fact": "Khi phát hiện hồ sơ xe bị làm giả, cơ quan đăng ký xe ra quyết định thu hồi và thu lại chứng nhận đăng ký, biển số xe mà không phải có hồ sơ thu hồi",
+              "quote": "Cơ quan đăng ký xe ra Quyết định thu hồi chứng nhận đăng ký xe, biển số xe của cơ quan đăng ký xe và thu lại chứng nhận đăng ký xe, biển số xe (không phải có hồ sơ thu hồi)."
+            }
+          ]
+        },
+        {
+          "id": "s500_0276",
+          "query": "Trường hợp chuyển nhượng, trao đổi, tặng cho hoặc để thừa kế xe gắn với biển số xe trúng đấu giá thì cơ quan có thẩm quyền chỉ thu hồi loại giấy tờ nào?",
+          "required_facts": [
+            {
+              "fact": "Khi chuyển nhượng, trao đổi, tặng cho, để thừa kế xe gắn với biển số trúng đấu giá thì chỉ thực hiện thu hồi chứng nhận đăng ký xe.",
+              "quote": "chuyển quyền sở hữu xe; chuyển nhượng, trao đổi, tặng cho, để thừa kế xe gắn với biển số xe trúng đấu giá thì chỉ thu hồi chứng nhận đăng ký xe"
+            }
+          ]
+        },
+        {
+          "id": "s500_0306",
+          "query": "Cơ quan đăng ký xe xử lý như thế nào và có yêu cầu hồ sơ thu hồi không khi phát hiện cấp biển số sai quy định hoặc hồ sơ xe bị làm giả?",
+          "required_facts": [
+            {
+              "fact": "Cơ quan đăng ký xe ra quyết định thu hồi, thu lại biển số và đăng ký xe mà không cần hồ sơ thu hồi",
+              "quote": "Cơ quan đăng ký xe ra Quyết định thu hồi chứng nhận đăng ký xe, biển số xe của cơ quan đăng ký xe và thu lại chứng nhận đăng ký xe, biển số xe (không phải có hồ sơ thu hồi)."
+            }
+          ]
+        }
+      ],
+      "generation_scope_policy_evidence": {
+        "request_path": "reports\\reranker-coverage-20261026\\raw\\api-author-075f2a060f040f89202d-a0.request.json",
+        "request_sha256": "e0b1c2a30fbec7abba891308c8d46eaf1de1487d6d1d18aa88429f02f36e27c5",
+        "contains_pilot_lessons_v1": true,
+        "not_a_controlled_comparison": true
+      },
+      "requires_new_revision_and_rejudge": false
+    }
+  ],
+  "gate": "STOP_NOT_MET_WAVE_MANUAL_REVIEW",
+  "required_next_action": "Reconcile all20 decisions with terminal generation, independent semantic/negative audits. Exclude all FALSE_ACCEPT, NEEDS and pending records until resolved. Sampled false accepts require whole-wave review; this artifact covers all20. Do not open subsequent wave solely from positive flags.",
+  "limitations": [
+    "No provider API calls or state/fact/label changes.",
+    "No current-law/legal-expert certification.",
+    "Source-relative targeted questions do not establish a complete procedure or independent circular identity.",
+    "Same-group baseline review plus source-neighbor inspection is not exhaustive global/Gold dedup.",
+    "Stored token audit is not captured live normalized runtime.",
+    "Policy marker presence is provenance only; no causal improvement claim."
+  ]
+}

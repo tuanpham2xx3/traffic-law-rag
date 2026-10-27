@@ -1,0 +1,99 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_53::0551",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích chỉ gồm tiêu đề và câu dẫn dở dang kết thúc bằng 'và các quy định sau:', không chứa quy định pháp lý hoàn chỉnh để trích xuất atom.",
+        "atoms": []
+      },
+      {
+        "id": "ND-165-2024::dieu_55::khoan_1::diem_b::0566",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ thẩm quyền, điều kiện và căn cứ áp dụng đối với dự án cao tốc PPP chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung phản ánh chính xác quy định tại đoạn trích, điều kiện và thẩm quyền rõ ràng; các câu hỏi hiện có không bao hàm nội dung này."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_56::khoan_1::0573",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định nguyên tắc áp dụng đối với dự án đầu tư xây dựng trạm dừng nghỉ đã xác định hình thức đầu tư một cách trọn vẹn.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Atom trích xuất chính xác quy định nguyên tắc của khoản 1, trích dẫn chuẩn xác, không trùng với câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_59::khoan_1::diem_a::0595",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định một trong các hoạt động cấu thành việc xây dựng Cơ sở dữ liệu đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Atom phản ánh trung thực nội dung điểm a khoản 1, đầy đủ chủ thể và nội dung, chưa có trong tập câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_64::khoan_1::diem_a::0632",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định cụ thể về dịch vụ quản lý, giám sát, điều hành giao thông đường bộ do hệ thống quản lý giao thông thông minh cung cấp.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Atom nêu chính xác dịch vụ giao thông thông minh theo quy định tại điểm a khoản 1, không mâu thuẫn hay trùng lắp với các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_66::khoan_2::0661",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định trọn vẹn căn cứ thực hiện đối với Trung tâm quản lý, điều hành giao thông tuyến đường cao tốc.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Atom trích dẫn đầy đủ và chuẩn xác quy định dẫn chiếu tới Điều 53 Luật Đường bộ, chưa được đề cập trong các câu hỏi hiện có."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9198,
+    "completion_tokens": 1028,
+    "total_tokens": 10226,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2006
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 24.22
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_43f049adc03d521b708b88bc",
+        "relation": "distinct",
+        "reason": "Left asks about off-site inspection conditions and equipment requirements for oversized motor vehicles, whereas Right asks about the procedure when an inspection stamp or certificate is lost."
+      },
+      {
+        "id": "dedup_484303c59e9d60bc605a37f6",
+        "relation": "distinct",
+        "reason": "Left asks about the authority of the Minister of Transport regarding national technical standards and vehicle quality/inspector certificates, while Right asks about expressway characteristics regarding entry/exit points, safety fences, and equipment."
+      },
+      {
+        "id": "dedup_491ac76b0d1d9453f20f2c6f",
+        "relation": "distinct",
+        "reason": "Left asks about an exception, whereas Right asks for the definition and application purpose of intelligent transportation. The legal rules and subjects are completely different."
+      },
+      {
+        "id": "dedup_4fd1c5792827b8a1bd5b8b99",
+        "relation": "distinct",
+        "reason": "Left asks which authority regulates health standards and periodic checkups for professional car drivers, while Right asks about the minimum age required to drive a moped."
+      },
+      {
+        "id": "dedup_529c52803f379dd2a09738bd",
+        "relation": "distinct",
+        "reason": "Left asks how 3-digit or 4-digit plates are handled during renewal, whereas Right asks about the declaration and documentation required when changing residence outside the initial issuing authority's jurisdiction."
+      },
+      {
+        "id": "dedup_605f346cc97210093b1f221c",
+        "relation": "distinct",
+        "reason": "Left asks which document is revoked when transferring/inheriting a vehicle with an auctioned license plate, whereas Right asks which regulation governs the revocation dossier for tax-exempt/temporary foreign vehicles, expired economic zone vehicles, or dismantled engine vehicles."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 10780,
+    "completion_tokens": 434,
+    "total_tokens": 11214,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4418
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 45.8
+}

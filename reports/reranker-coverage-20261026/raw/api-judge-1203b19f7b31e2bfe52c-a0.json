@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_033cc31b3184e60e",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_1c9ef0f5a881f82b"
+        ],
+        "reasons": [
+          "Câu hỏi được trả lời đầy đủ và chính xác dựa trên đoạn trích nguồn.",
+          "Thông tin trích dẫn nguyên văn từ nguồn hiển thị, không suy đoán.",
+          "Khác biệt rõ ràng về ý định hỏi so với các câu hỏi lân cận."
+        ]
+      },
+      {
+        "id": "coverage_f05f25a52bbebb22",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_c0027cf60452762c"
+        ],
+        "reasons": [
+          "Câu hỏi dạng văn phong không dấu/noisy được trả lời chính xác, đầy đủ.",
+          "Fact và trích dẫn chuẩn xác từng từ theo nguồn được cung cấp.",
+          "Phân biệt với các câu hỏi về mức phí kiểm định lại ở danh sách lân cận."
+        ]
+      },
+      {
+        "id": "coverage_e934374873f14360",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_f8b1da7ada2bbf4f"
+        ],
+        "reasons": [
+          "Nội dung câu hỏi về trách nhiệm bồi thường thiệt hại của người quản lý, sử dụng đường bộ được nguồn nêu rõ ràng và trích dẫn khớp từng từ.",
+          "Khác biệt với các câu lân cận vốn chỉ hỏi về nghĩa vụ của chủ sở hữu bất động sản.",
+          "Không cần ngữ cảnh bên ngoài."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14654,
+    "completion_tokens": 644,
+    "total_tokens": 15298,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2338
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 25.99
+}

@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_21c17635937871b7",
+        "supported": true,
+        "complete_scope": false,
+        "reason": "Thông tin trong câu trả lời được trích xuất chính xác từ nguồn nhưng chưa đầy đủ phạm vi; nguồn quy định thêm điều kiện: trường hợp xe cải tạo, thay đổi màu sơn thì chủ xe phải mang xe đến để kiểm tra.",
+        "defect": "Thiếu nội dung: trường hợp xe cải tạo, thay đổi màu sơn, chủ xe phải mang xe đến để kiểm tra."
+      },
+      {
+        "id": "coverage_49a26dddc8b69a59",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Câu trả lời hoàn toàn chính xác, đầy đủ và được chứng minh trực tiếp bởi nội dung nguồn hiển thị.",
+        "defect": "none"
+      },
+      {
+        "id": "coverage_7019616b3be6211a",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Câu trả lời đúng trọng tâm câu hỏi về hành động phải làm trước khi tham gia giao thông đường bộ và được chứng minh trực tiếp đầy đủ bởi điểm a khoản 1 trong nguồn hiển thị.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9364,
+    "completion_tokens": 333,
+    "total_tokens": 9697,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2450
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 24.47
+}

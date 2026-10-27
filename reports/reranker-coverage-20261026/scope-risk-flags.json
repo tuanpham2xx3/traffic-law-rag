@@ -1,0 +1,1372 @@
+{
+  "policy": "scope-risk-manual-followup-v1",
+  "reviewer_type": "deterministic_risk_router",
+  "queries": {
+    "coverage_019429c486407b3e": {
+      "id": "coverage_019429c486407b3e",
+      "positive_sha256": "2fa6f700cbd97ffc13fab73ce9b295e31eddc4fe19d0652dc6a9b120d38580c7",
+      "packet_sha256": "490abae7cfc387b7945c8320eeae914525beec0deea549483cda3715b86a3bd3",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_033cc31b3184e60e": {
+      "id": "coverage_033cc31b3184e60e",
+      "positive_sha256": "7385ee3aa86657baaf76ccfea6ae55a5b6d1595e0a75eba0f9f2674865e13907",
+      "packet_sha256": "7165284c3b6c11679fdd94d05933fc730aa22a2c7c22b9364816d59dcdf2f948",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_03a185bfd2b35a96": {
+      "id": "coverage_03a185bfd2b35a96",
+      "positive_sha256": "3c4b33740b41691e989a4a9b7fe8c96a407589b1d2e32d0a09cb65f199fe6fb0",
+      "packet_sha256": "c914cc497fce71c0ef84463eff9148a9868e0f45a820bb9281c71c37867e211f",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "1. Chiều rộng phần đất để bảo vệ, bảo trì đường bộ ngoài đô thị phụ thuộc vào cấp kỹ thuật của đường bộ và được xác định theo nguyên tắc sau đây:\n\nc) Đối với cầu, cống, rãnh, hố thu và các hạng mục công trình của đường bộ thì phần đất để bảo vệ, bảo trì đường bộ được xác định từ mép ngoài bộ phận kết cấu ngoài cùng của công trình trở ra; đối với cầu cạn, cầu vượt trên cao, phạm vi\n\nđất để bảo vệ, bảo trì cầu được xác định từ mép ngoài trở ra của móng các hạng\nmục công trình mố, trụ, mép ngoài của kết cấu cầu;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_predicate_with_multiple_qualifiers",
+          "reason": "Câu hỏi rộng nhưng cùng passage có nhiều nhánh đối tượng/trường hợp; cần kiểm answer không bỏ nhánh áp dụng.",
+          "cue_evidence": "1. Chiều rộng phần đất để bảo vệ, bảo trì đường bộ ngoài đô thị phụ thuộc vào cấp kỹ thuật của đường bộ và được xác định theo nguyên tắc sau đây:\n\nc) Đối với cầu, cống, rãnh, hố thu và các hạng mục công trình của đường bộ thì phần đất để bảo vệ, bảo trì đường bộ được xác định từ mép ngoài bộ phận kết cấu ngoài cùng của công trình trở ra; đối với cầu cạn, cầu vượt trên cao, phạm vi\n\nđất để bảo vệ, bảo trì cầu được xác định từ mép ngoài trở ra của móng các hạng\nmục công trình mố, trụ, mép ngoài của kết cấu cầu;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 12,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "question_predicate_requires_clause_alignment",
+          "reason": "Nhiều mệnh đề nguồn so với answer ngắn: đối chiếu chủ ngữ–điều kiện–kết quả từng nhánh; đây chỉ là cảnh báo, không kết luận thiếu.",
+          "cue_evidence": "1. Chiều rộng phần đất để bảo vệ, bảo trì đường bộ ngoài đô thị phụ thuộc vào cấp kỹ thuật của đường bộ và được xác định theo nguyên tắc sau đây:\n\nc) Đối với cầu, cống, rãnh, hố thu và các hạng mục công trình của đường bộ thì phần đất để bảo vệ, bảo trì đường bộ được xác định từ mép ngoài bộ phận kết cấu ngoài cùng của công trình trở ra; đối với cầu cạn, cầu vượt trên cao, phạm vi\n\nđất để bảo vệ, bảo trì cầu được xác định từ mép ngoài trở ra của móng các hạng\nmục công trình mố, trụ, mép ngoài của kết cấu cầu;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_07b0de9f000fa84a": {
+      "id": "coverage_07b0de9f000fa84a",
+      "positive_sha256": "863832862ebde55fbc27815409210e1b7eb34c5c5d72a55dd1306b3495a43e92",
+      "packet_sha256": "fa2549b4322042e6fda725d031660a378445a7115b45be8c47345b76ddcf2fec",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "1. Đường bộ cao tốc (sau đây gọi là đường cao tốc) là một cấp kỹ thuật của đường bộ, chỉ dành cho một số loại xe cơ giới, xe máy chuyên dùng tham gia giao thông theo quy định của pháp luật, có dải phân cách phân chia hai chiều xe chạy riêng biệt, không giao nhau cùng mức với một hoặc các đường khác, chỉ cho xe ra, vào ở những điểm nhất định, có hàng rào bảo vệ, trang thiết bị phục vụ, bảo đảm giao thông liên tục, an toàn, rút ngắn thời gian hành trình.\n3. Đất để xây dựng kết cấu hạ tầng đường cao tốc bao gồm:\n\na) Đất quy định tại điểm a và điểm b khoản 1 Điều 13 của Luật này;\n## Điều 44. Quy định chung đối với đường bộ cao tốc\n3. Đất để xây dựng kết cấu hạ tầng đường cao tốc bao gồm:\n\nb) Đất để xây dựng trung tâm quản lý, điều hành giao thông tuyến đường cao tốc.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_0bfa062e9a96d187": {
+      "id": "coverage_0bfa062e9a96d187",
+      "positive_sha256": "657555d3e84405ef4df605eba26d334762db0a7e7665c56c5eae1d03e7c5ad64",
+      "packet_sha256": "0562eb17ccf36558f976c6ca14e9f8c09cb16ba5ee3791d7399dc614d05487b1",
+      "flags": [
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 3,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_14a86042384715a4": {
+      "id": "coverage_14a86042384715a4",
+      "positive_sha256": "cdfe7a7276c87f18c2eefbc1438d8b90c2ace0f58fb1c1700243cad11eeb03bf",
+      "packet_sha256": "1671efa7f72cff441c77ea76eb2a9b61e5ba1f5d07a91e112b7f3afc21fc7930",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\na) Điểm g khoản 5; điểm c khoản 6; điểm b khoản 7; điểm a khoản 9; điểm a, điểm b, điểm c, điểm d khoản 11; khoản 12; khoản 14 Điều 6;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\nc) Điểm c khoản 6; điểm a khoản 7; điểm b khoản 8; điểm a, điểm b, điểm c, điểm d khoản 9 Điều 8;\n## Điều 48. Tạm giữ phương tiện, giấy tờ có liên quan đến người điều khiển và phương tiện vi phạm\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\nđ) Điểm p khoản 1; điểm d khoản 3; điểm b, điểm c, điểm d (trong trường hợp người vi phạm là người dưới 16 tuổi và điều khiển phương tiện) khoản 4;\nkhoản 5 Điều 9;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\nđ) Khoản 10 (trong trường hợp người vi phạm là người điều khiển phương tiện); điểm a khoản 14 (trong trường hợp người vi phạm là người điều khiển phương tiện) Điều 12;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\ne) Điểm a khoản 4; điểm a, điểm b khoản 5; khoản 6; điểm b khoản 7; điểm a khoản 8; khoản 9 Điều 13;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\ng) Điểm a, điểm b khoản 2; điểm a khoản 3; khoản 4 Điều 14;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\nh) Điểm a, điểm đ khoản 1; điểm b, điểm c, điểm d, điểm đ khoản 2; khoản 3 Điều 16;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\ni) Khoản 1; điểm a khoản 4; khoản 5; khoản 6; khoản 7; khoản 8; khoản 9\nĐiều 18;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 11,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_165c8b1236bf8f8f": {
+      "id": "coverage_165c8b1236bf8f8f",
+      "positive_sha256": "92071e37e5d1c6aff264bb89015e535d5b5a38d13a708973a6302daf52a8c8a4",
+      "packet_sha256": "8a92fbb760108e80ad57521674a4cb391e6c287430a510046130798532f20d24",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "## Điều 48. Tạm giữ phương tiện, giấy tờ có liên quan đến người điều khiển và phương tiện vi phạm\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\nb) Điểm a khoản 6; điểm b khoản 7; điểm b khoản 8; điểm a, điểm b, điểm d, điểm đ, điểm e, điểm g, điểm h, điểm i, điểm k khoản 9; khoản 11 Điều 7;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\nc) Điểm c khoản 6; điểm a khoản 7; điểm b khoản 8; điểm a, điểm b, điểm c, điểm d khoản 9 Điều 8;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\nđ) Điểm p khoản 1; điểm d khoản 3; điểm b, điểm c, điểm d (trong trường hợp người vi phạm là người dưới 16 tuổi và điều khiển phương tiện) khoản 4;\nkhoản 5 Điều 9;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\nđ) Khoản 10 (trong trường hợp người vi phạm là người điều khiển phương tiện); điểm a khoản 14 (trong trường hợp người vi phạm là người điều khiển phương tiện) Điều 12;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\ne) Điểm a khoản 4; điểm a, điểm b khoản 5; khoản 6; điểm b khoản 7; điểm a khoản 8; khoản 9 Điều 13;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\ng) Điểm a, điểm b khoản 2; điểm a khoản 3; khoản 4 Điều 14;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\nh) Điểm a, điểm đ khoản 1; điểm b, điểm c, điểm d, điểm đ khoản 2; khoản 3 Điều 16;\n1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\ni) Khoản 1; điểm a khoản 4; khoản 5; khoản 6; khoản 7; khoản 8; khoản 9\nĐiều 18;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 11,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_16fe5047a20bdc0c": {
+      "id": "coverage_16fe5047a20bdc0c",
+      "positive_sha256": "634615c5234e3c2a2f915332e336a253dbf3cbc783384094f3c7d614a3403158",
+      "packet_sha256": "cc51dc2147e204517e71de0741d8afb138e3ba1d1b761eb2f983ddca900aa7d2",
+      "flags": [
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 10,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_1d5a59c816795db8": {
+      "id": "coverage_1d5a59c816795db8",
+      "positive_sha256": "28fab48edf880b9899d43cf9b9908ad59bb95ff5d2518f05ecb194e4250c9aba",
+      "packet_sha256": "0d19a8efedbae71f1c4a3633ef1e04590f0d1a14356c42830c189726dd7bbfb3",
+      "flags": [
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 4,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_1e8412ebc8243c77": {
+      "id": "coverage_1e8412ebc8243c77",
+      "positive_sha256": "e93c2a00c946a4b957f73cc25aa204b17a8a44e724e102912d04ff38603aeaa0",
+      "packet_sha256": "61077eee630ee7b3fb4622957c1db22501f7bbfb5998e2a17d62ae14ee3f54f8",
+      "flags": [
+        {
+          "code": "broad_condition_with_multiple_requirements",
+          "reason": "Câu hỏi khi nào/điều kiện cần kiểm tất cả mệnh đề phải/thì/chỉ được, không chỉ lấy một điểm thuận tiện.",
+          "cue_evidence": "1. Xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch phải được cơ quan có thẩm quyền cấp phép.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 4,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_1f126dc6012109bc": {
+      "id": "coverage_1f126dc6012109bc",
+      "positive_sha256": "568378a5c81a6e3329e83eb1a36f63afcba5068ba572bd8d2958a6794b3f9edc",
+      "packet_sha256": "104425246107a7dac6d980fa3624d66653585fbed231e4e61389ce5be0c76f6d",
+      "flags": [
+        {
+          "code": "broad_predicate_with_multiple_qualifiers",
+          "reason": "Câu hỏi rộng nhưng cùng passage có nhiều nhánh đối tượng/trường hợp; cần kiểm answer không bỏ nhánh áp dụng.",
+          "cue_evidence": "1. Biểu 2\n\nĐơn vị tính: 1.000 đồng/xe\n\n[Bảng tại PDF trang 6 đã được chuyển thành dữ kiện semantic đã kiểm chứng.]\n\n[Bảng tại PDF trang 7 đã được chuyển thành dữ kiện semantic đã kiểm chứng.]\n\n[Bảng tại PDF trang 8 đã được chuyển thành dữ kiện semantic đã kiểm chứng.]\n\n(*) Thể tích gầu được tính là thể tích của gầu lớn nhất;\n\n(**) Đối với các loại thiết bị nâng, nếu chỉ kiểm định phần di chuyển thì giá thu bằng 40% mức giá quy định tại Biểu 2; nếu chỉ kiểm định phần nâng thì giá thu bằng 60% mức giá quy định tại Biểu 2;\n\n(***) Đối với các loại bình xi téc, bình nhiên liệu CNG, LPG có chu kỳ kiểm tra từ 1 năm trở lên, giá được tính là mức giá định kỳ hàng năm nhân với số năm trong chu kỳ kiểm tra.\n\nGhi chú: Đối với loại thiết bị, xe máy chuyên dùng có nhiều tính năng thì giá chỉ tính đối với tính năng có mức giá cao nhất.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "4. Kiểm định mang tính giám định kỹ thuật, đánh giá chất lượng theo yêu cầu của tổ chức, cá nhân được thu với mức giá thỏa thuận nhưng không vượt quá 3 lần mức giá quy định tại Biểu 1.\n\n**II. Mức giá dịch vụ kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với thiết bị, xe máy chuyên dùng đang lưu hành**\n2. Những thiết bị, xe máy chuyên dùng kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại những hạng mục không đạt tiêu chuẩn. Giá các lần kiểm định lại được tính như sau:\n\na) Nếu việc kiểm định lại được tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên thì: miễn thu đối với kiểm định lại lần 1 và 2; kiểm định lại từ lần thứ 3 trở đi mỗi lần kiểm định lại thu bằng 50% mức giá quy định tại Biểu 2.\n3. Kiểm định xe cơ giới để cấp Giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường (có thời hạn không quá 15 ngày) thu bằng 100% giá quy định tại Biểu 1.\n2. Những thiết bị, xe máy chuyên dùng kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại những hạng mục không đạt tiêu chuẩn. Giá các lần kiểm định lại được tính như sau:\n\nb) Nếu việc kiểm định lại được tiến hành sau 01 ngày và trong thời hạn 07 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu thì mỗi lần kiểm định lại thu bằng 50% mức giá quy định tại Biểu 2.\n1. Biểu 3a\n\nĐơn vị tính: 1.000 đồng\n\nNội dung thẩm định thiết kế\nThẩm định thiết kế xe cơ giới, xe máy chuyên dùng cải tạo\nSoát xét hồ sơ cho phép thi công cải tạo lần tiếp theo đối với xe cơ giới, xe máy chuyên dùng\n1. Biểu 4\n\nĐơn vị tính: 1.000 đồng/xe\n\nNội dung công việc\nĐánh giá, hiệu chuẩn thiết bị kiểm tra xe cơ giới\n1. Thông tư này có hiệu lực thi hành kể từ ngày 08 tháng 10 năm 2022.\n1. Thông tư này có hiệu lực thi hành từ **ngày 01 tháng 01 năm 2017** và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định an toàn kỹ thuật và chất lượng linh kiện, xe cơ giới và các loại thiết bị, xe máy chuyên dùng và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định chất lượng an toàn kỹ thuật đối với xe đạp điện; phí kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe mô tô ba bánh và các loại xe tương tự đang lưu hành.\n\n___\n1 Điều 3 Thông tư số 55/2022/TT-BTC, có hiệu lực kể từ **ngày 08 tháng 10 năm 2022** quy định như sau:\n\n“Điều 3. Tổ chức thực hiện",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 12,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_21c17635937871b7": {
+      "id": "coverage_21c17635937871b7",
+      "positive_sha256": "a238f416dabf2e60913e65e5ab28b43429069d44b45e6c5f61d67d3ba3f044ce",
+      "packet_sha256": "511179ccf846eee8bc60d7678a69f3a0496defcae957a95daa8e82e42095758e",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": false
+    },
+    "coverage_2289eb6106698c7b": {
+      "id": "coverage_2289eb6106698c7b",
+      "positive_sha256": "547f36f52d1220aefc379d556751dd0e48360e1261b1f10203d1a35e0ee5139d",
+      "packet_sha256": "f4f4f80c1c621abbd8455d6f8ffcd66ba8af8ab99f0389d0e40a1883e26d8c79",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "1. Thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ trên cơ sở tuân thủ pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa\n\nxã hội chủ nghĩa Việt Nam là thành viên; tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế; bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc; bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.\n2. Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm:\n\nb) Trao đổi thông tin, chuyển giao công nghệ có liên quan đến trật tự, an toàn giao thông đường bộ;\n## Điều 8. Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ\n2. Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm:\n\nc) Đào tạo, tập huấn, nâng cao năng lực cho lực lượng bảo đảm trật tự, an toàn giao thông đường bộ;\n2. Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm:\n\nd) Tăng cường điều kiện vật chất để bảo đảm trật tự, an toàn giao thông đường bộ;\n2. Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm:\n\nđ) Giải quyết tai nạn giao thông đường bộ;\n2. Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm:\n\ne) Thực hiện nội dung hợp tác quốc tế khác theo quy định của pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 1,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_23c2918a937a536f": {
+      "id": "coverage_23c2918a937a536f",
+      "positive_sha256": "524d63c38d5146eec695a58a26938b0f77f5bdbf8f2654ff546a550493277355",
+      "packet_sha256": "35066ed9750ec40ad862937462cfd83e29b61359935c6fdc832bf922674c6830",
+      "flags": [
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 20,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_261d6b9cdff92f1f": {
+      "id": "coverage_261d6b9cdff92f1f",
+      "positive_sha256": "9de2f609a543d81760682bf53843e267eaf97a2d39b2c099d094fdd4f76766f3",
+      "packet_sha256": "9c4aeda8318b323d2192d4c6d6aafdeec542fa88548c3df43f17d911994cf2da",
+      "flags": [
+        {
+          "code": "broad_condition_with_multiple_requirements",
+          "reason": "Câu hỏi khi nào/điều kiện cần kiểm tất cả mệnh đề phải/thì/chỉ được, không chỉ lấy một điểm thuận tiện.",
+          "cue_evidence": "4. Trung tâm sát hạch lái xe là đơn vị cung cấp dịch vụ sát hạch lái xe; phải đáp ứng các điều kiện do Chính phủ quy định và đáp ứng yêu cầu kỹ thuật theo quy chuẩn kỹ thuật quốc gia về trung tâm sát hạch lái xe cơ giới đường bộ; phải sử dụng thiết bị ứng dụng công nghệ thông tin và phải chia sẻ ngay kết quả và dữ liệu giám sát quá trình sát hạch đến cơ quan quản lý đào tạo, sát hạch, cấp giấy phép lái xe, cơ quan quản lý về trật tự, an toàn giao thông đường bộ để giám sát.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 3,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "question_predicate_requires_clause_alignment",
+          "reason": "Nhiều mệnh đề nguồn so với answer ngắn: đối chiếu chủ ngữ–điều kiện–kết quả từng nhánh; đây chỉ là cảnh báo, không kết luận thiếu.",
+          "cue_evidence": "4. Trung tâm sát hạch lái xe là đơn vị cung cấp dịch vụ sát hạch lái xe; phải đáp ứng các điều kiện do Chính phủ quy định và đáp ứng yêu cầu kỹ thuật theo quy chuẩn kỹ thuật quốc gia về trung tâm sát hạch lái xe cơ giới đường bộ; phải sử dụng thiết bị ứng dụng công nghệ thông tin và phải chia sẻ ngay kết quả và dữ liệu giám sát quá trình sát hạch đến cơ quan quản lý đào tạo, sát hạch, cấp giấy phép lái xe, cơ quan quản lý về trật tự, an toàn giao thông đường bộ để giám sát.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_2a6e2b2b9bbb1d82": {
+      "id": "coverage_2a6e2b2b9bbb1d82",
+      "positive_sha256": "9523120905fa4a8464dc80faef8563d394155bb1c40e1fb53a8678baca3f18a7",
+      "packet_sha256": "57befcac2911ef943dbf0cc1de853f12e02768341603ada3990e8d2a6e7509a6",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "2. Hệ thống quản lý giao thông thông minh được thiết lập để tích hợp, lưu trữ, phân tích dữ liệu phục vụ quản lý, vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ; hỗ trợ hoạt động vận tải, thanh toán điện tử giao thông; cung cấp các dịch vụ giao thông thông minh, được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và cơ quan, tổ chức có liên quan.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_2af3b557d8571349": {
+      "id": "coverage_2af3b557d8571349",
+      "positive_sha256": "e9833c28ab571bccc56018e535d5a0b34fa66ef9b5ccc305b19924a144ae3df2",
+      "packet_sha256": "0a98cf9fa48e8dbfb6452fd9dfefc7a199ef8e9b9dbe40c85b2aa0396bc779a3",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "3. Đối với trường hợp đổi chứng nhận đăng ký xe khi chủ xe thay đổi trụ sở, nơi cư trú đến địa chỉ mới ngoài phạm vi của cơ quan đăng ký xe đã cấp chứng nhận đăng ký xe đó:\n\nb) Chủ xe kê khai giấy khai đăng ký xe và nộp giấy xác nhận hồ sơ xe cho cơ quan đăng ký xe tại địa chỉ mới theo quy định tại Điều 4 Thông tư này để đổi chứng nhận đăng ký xe.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_2bf63f8187612cc7": {
+      "id": "coverage_2bf63f8187612cc7",
+      "positive_sha256": "bf9150e376052c4f34cbac3d6519b81617e2307241635f3c71bbd81767868eed",
+      "packet_sha256": "52a10c969c29d9152b6297e5c8e0982469981e1df9a6f406241013073be92a57",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "## Điều 13. Đất dành cho kết cấu hạ tầng đường bộ\n1. Đất dành cho kết cấu hạ tầng đường bộ bao gồm:\n\nb) Đất để xây dựng bến xe; bãi đỗ xe; điểm dừng xe, đỗ xe; trạm dừng nghỉ;\ncác công trình phụ trợ phục vụ cho hoạt động đường bộ;\n1. Đất dành cho kết cấu hạ tầng đường bộ bao gồm:\n\nc) Hành lang an toàn đường bộ.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 2,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_2cda604b90c139e0": {
+      "id": "coverage_2cda604b90c139e0",
+      "positive_sha256": "48c3f1998e7fd9bb784ce15ae3bff3989b1069a91e9a4e2b17e27f6a96324523",
+      "packet_sha256": "77a4841599acbca7f13351694c28295ed275cd9b743b2afae9b905ddb8d188c0",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_309dd7981b2d544d": {
+      "id": "coverage_309dd7981b2d544d",
+      "positive_sha256": "b5db2f9a53b35c3b2d177e5367b38ac3797ce08a9707673102e954705c7ed063",
+      "packet_sha256": "571e11cec98252d699c3868e6127ca99354c548cc2f967000d77ab4c747e2ce0",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_35afe46a001ac0e4": {
+      "id": "coverage_35afe46a001ac0e4",
+      "positive_sha256": "a60dd17390f435f9ab08526ddad7e25b5f0691302364b8cd46218c3d25b80141",
+      "packet_sha256": "c2e84bb33243ba74d51974489111604b69bafc82d4031a35dcca393420063115",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "## Điều 50. Phí sử dụng đường cao tốc\n1. Nhà nước thu phí sử dụng đường cao tốc đối với phương tiện lưu thông trên đường cao tốc thuộc sở hữu toàn dân do Nhà nước đại diện chủ sở hữu và trực tiếp quản lý, khai thác, bao gồm:\n\nb) Đường cao tốc được đầu tư theo các hình thức khác khi kết thúc hợp đồng, chuyển giao cho Nhà nước.\n2. Quản lý, sử dụng các nguồn thu từ phí sử dụng đường cao tốc được quy định như sau:\n\na) Cơ quan quản lý đường bộ tổ chức khai thác tài sản nộp số phí thu được vào ngân sách nhà nước theo quy định của pháp luật về phí và lệ phí;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 2,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": false
+    },
+    "coverage_397777a6706910ba": {
+      "id": "coverage_397777a6706910ba",
+      "positive_sha256": "ca395d9d8bc2c2535dff21293f4685804515a780aab32ae2a4e3950f21c620dd",
+      "packet_sha256": "bcce433263cabcdef9abdc9c6fa9d126f5628a848c2a4eaa201d3898975980d2",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_3a9d52c22f5fd07f": {
+      "id": "coverage_3a9d52c22f5fd07f",
+      "positive_sha256": "5e21735698e4b06199acc4e72b64b65c81eb457d0227d8ebd6058a6fc7d5fe79",
+      "packet_sha256": "6386b8e49995ef2d11371d851611405cabc320c21d14498863a87e80a06b7956",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "3. Thủ tục thu hồi\n\nb) Trường hợp tổ chức, cá nhân đang sử dụng xe không có chứng từ chuyển quyền sở hữu xe của chủ xe và chứng từ chuyển quyền sở hữu xe của người bán cuối cùng: Sau khi nhận đủ hồ sơ thu hồi thì người có thẩm quyền lập biên bản vi phạm hành chính đối với chủ xe và tiến hành xử phạt theo quy định của pháp luật, tổ chức, cá nhân đang sử dụng xe ký vào biên bản vi phạm hành chính với tư cách là người chứng kiến và ký vào các giấy tờ có liên quan đến thủ tục thu hồi, cơ quan đăng ký xe cấp giấy hẹn có giá trị được sử dụng xe trong thời gian 30 ngày.\nTrong thời hạn 02 ngày làm việc, cơ quan đăng ký xe phải gửi thông báo cho chủ xe, niêm yết công khai tại trụ sở cơ quan, tra cứu, xác minh tàng thư xe mất cắp và dữ liệu đăng ký xe. Sau 30 ngày nếu không tranh chấp, khiếu kiện, người có thẩm quyền thực hiện thủ tục xử phạt vi phạm hành chính theo quy định;\nsau đó giải quyết cấp chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe theo quy định.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_443d08aaa3ce2340": {
+      "id": "coverage_443d08aaa3ce2340",
+      "positive_sha256": "5385e859a90b595bbe7c646056472924e0c48a061c2cd0d5e0f660f9581ea603",
+      "packet_sha256": "0d971c239675c05ee321dad555fb467fe219098c9aecc9478060fc57ad30ca1f",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "1. Trường hợp xe làm thủ tục thu hồi để tái xuất hoặc chuyển quyền sở hữu và xe đã có chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường, phiếu kiểm tra chất lượng xuất xưởng xe cơ giới, xe máy chuyên dùng để di chuyển từ nhà máy đến kho, cảng hoặc từ kho, cảng, nhà máy, đại lý bán xe đến\n\nnơi đăng ký xe hoặc về các đại lý, kho lưu trữ khác: Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày; được gia hạn một lần tối đa không quá 15 ngày.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_459a387f4aa8b9c3": {
+      "id": "coverage_459a387f4aa8b9c3",
+      "positive_sha256": "8590265602cb1f95cd10be21d9458c39ab76109284e3544213bf29a47bbf89d7",
+      "packet_sha256": "2de31a197e05590965c2bcb10f3e18559d3c30349e259d9c0dd3a7d30ef0a280",
+      "flags": [
+        {
+          "code": "broad_predicate_with_multiple_qualifiers",
+          "reason": "Câu hỏi rộng nhưng cùng passage có nhiều nhánh đối tượng/trường hợp; cần kiểm answer không bỏ nhánh áp dụng.",
+          "cue_evidence": "3. Đối với xe bị tịch thu theo quy định của pháp luật\n\na) Quyết định tịch thu phương tiện hoặc quyết định xác lập quyền sở hữu\n\ntoàn dân đối với xe bị tịch thu theo quy định của pháp luật hoặc trích lục bản án nội dung tịch thu phương tiện (sau đây viết gọn là quyết định tịch thu) là bản chính cấp cho từng xe, trong đó phải ghi đầy đủ đặc điểm cơ bản của xe: Nhãn hiệu, số loại, loại xe, số máy, số khung, dung tích xi lanh, năm sản xuất (đối với xe quy định niên hạn sử dụng). Xe phải nguyên chiếc, tổng thành máy, tổng thành khung cùng kiểu loại;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "2. Đối với xe sản xuất, lắp ráp\n\nc) Xe của lực lượng Công an nhân dân sản xuất, lắp ráp: Giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe cơ giới, xe máy chuyên dùng sản xuất, lắp ráp theo quy định.\n3. Đối với xe bị tịch thu theo quy định của pháp luật\n\nb) Hóa đơn bán tài sản công hoặc hóa đơn bán tài sản nhà nước hoặc hóa đơn bán tài sản tịch thu theo quy định của pháp luật.\n2. Đối với xe sản xuất, lắp ráp\n\nb) Trường hợp xe chưa có dữ liệu điện tử phiếu kiểm tra chất lượng xuất xưởng thì chứng nhận nguồn gốc xe là phiếu kiểm tra chất lượng xuất xưởng theo quy định (bản giấy);",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 4,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_47ddfd200ee160a0": {
+      "id": "coverage_47ddfd200ee160a0",
+      "positive_sha256": "014bae38c9ea251fa44308b19e58263dfe1aef3456ff5e43993afab2afaa969f",
+      "packet_sha256": "1f9c48e3d14aaf10a185ff9b8eef4d98a8807393028a289b215153f8d6a29872",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_4945a7611d55b21f": {
+      "id": "coverage_4945a7611d55b21f",
+      "positive_sha256": "b8146ab8013dfdb7fcc252fa9965d0cd92664b0da5ef0b8642c87d566d90225c",
+      "packet_sha256": "02ddcdb92133e4fa7260f3266f487463e41b930e8e9e50cd45b1e1fa0664c764",
+      "flags": [
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 3,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": false
+    },
+    "coverage_49a26dddc8b69a59": {
+      "id": "coverage_49a26dddc8b69a59",
+      "positive_sha256": "9d35a04ad57b073e729207f376773de30ca26b249181f8685473922ce00a2519",
+      "packet_sha256": "282a1d1386c6ea5192b0a5533968fc9768923c7254de3db22e6c73b6d8a9456f",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_4eea6dbbd0a48fd2": {
+      "id": "coverage_4eea6dbbd0a48fd2",
+      "positive_sha256": "76e32ce526eacfc8cec42d41516295acab3188446e0e4d5afbc505c8b6198a9e",
+      "packet_sha256": "310ff757261f3aa57123024fb2a64d81108f8b10e328c87d9fdfdb0d9295e822",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_4f1c38fc96a90eae": {
+      "id": "coverage_4f1c38fc96a90eae",
+      "positive_sha256": "6d495c13ad5cb5ce6200c234b19ef9b4d746963100317e46d653f14355107690",
+      "packet_sha256": "f8d70789c37b2c89be4ca3546300a99e38f910d825dcab3f07fbd58a91276f45",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_507ebb5fdcf18c62": {
+      "id": "coverage_507ebb5fdcf18c62",
+      "positive_sha256": "f025bb42f8f5436e80eb12a3da4950ddb1d5122b33ba2344ee61e6dede45a6c1",
+      "packet_sha256": "17fc896203c4e8da446311e4eb6db12ad9c4fab61d0e62a4366e41e35ae46588",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "1. Bảo đảm về cơ sở vật chất, thiết bị thuộc quyền sử dụng của cơ quan có thẩm quyền kiểm tra:\n\na) Có phòng kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ, được trang bị máy tính, máy in dùng cho cán bộ thực hiện nhiệm vụ kiểm tra và cơ sở vật chất, thiết bị cần thiết trực tiếp phục vụ việc kiểm tra; máy tính để người dự kiểm tra sử dụng có kết nối mạng WAN Bộ Công an đến máy chủ đặt tại Cục Cảnh sát giao thông;\nMáy chủ có cài đặt phần mềm kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được Bộ Công an phê duyệt được kết nối với máy tính tại các điểm kiểm tra và phải bảo đảm an ninh, an toàn dữ liệu các máy tính sử dụng để phục vụ kiểm tra, lưu trữ nhật ký kết nối, chỉnh sửa dữ liệu.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_55a973b0318e9c25": {
+      "id": "coverage_55a973b0318e9c25",
+      "positive_sha256": "a2a7d19e9c3194c081f75b491f8063a81dcc4310c4a4c1bdf5e407731abc430e",
+      "packet_sha256": "f6ad779fd5e8e7c410a35737fde3db5df4be11201b66c69ff34424df6f7eefd8",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "1. Bảo đảm về cơ sở vật chất, thiết bị thuộc quyền sử dụng của cơ quan có thẩm quyền kiểm tra:\n\nb) Có hệ thống camera giám sát được toàn bộ hình ảnh phòng kiểm tra, có thiết bị lưu trữ dữ liệu hình ảnh camera. Hệ thống camera giám sát phải đảm bảo tính bảo mật, ngăn chặn các truy cập trái phép từ bên ngoài;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_586778d8dbd1c177": {
+      "id": "coverage_586778d8dbd1c177",
+      "positive_sha256": "e2e4c5d4ed754043bce370dedd97b7c2561aa6b6e708eac2dacdd36b49ad54e7",
+      "packet_sha256": "073ddd33779e599a3853927b7c24b50471ab284d6e4ece48f1493d06f62bc5fe",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_59061252bcd15ca6": {
+      "id": "coverage_59061252bcd15ca6",
+      "positive_sha256": "e4729bc201229d4c0181eb517fcaf064ab74f61312f003fb9957a4b063e4e2c7",
+      "packet_sha256": "e01e672b45b3469d43763d19a864cf0d38e3d8de21b79a84acf53f6275e0c27b",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "## Điều 60. Đào tạo lái xe\n2. Người học lái xe phải được đào tạo tại các cơ sở đào tạo lái xe hoặc các hình thức đào tạo lái xe khác để cấp mới hoặc nâng hạng giấy phép lái xe.\n3. Việc đào tạo để nâng hạng giấy phép lái xe thực hiện đối với những đối tượng sau đây:\n\na) Nâng hạng giấy phép lái xe từ hạng B lên hạng C1 hoặc lên hạng C hoặc lên hạng D1 hoặc lên hạng D2;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 10,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_5bf3ebf277c48b86": {
+      "id": "coverage_5bf3ebf277c48b86",
+      "positive_sha256": "9535799cbcc0569671eb7c9120ce4ea0a30078353cb21aad0e7f00cef3d65621",
+      "packet_sha256": "9c6e832517a9628b08940d330d50c1087d8131264397411282a45557b64f2d98",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "1. Chính sách phát triển kết cấu hạ tầng đường bộ bao gồm:\n\nb) Xây dựng cơ chế đẩy mạnh huy động các nguồn lực xã hội, đa dạng các hình thức, phương thức đầu tư, xây dựng, quản lý, vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ;\n2. Phát triển hợp lý các loại hình kinh doanh vận tải; tạo môi trường cạnh tranh lành mạnh giữa các loại hình kinh doanh vận tải bằng xe ô tô; phát triển giao thông thông minh; ưu tiên phát triển vận tải hành khách công cộng bằng xe buýt và\ncác phương tiện vận tải khác.\n1. Chính sách phát triển kết cấu hạ tầng đường bộ bao gồm:\n\na) Tập trung các nguồn lực phát triển kết cấu hạ tầng đường bộ hiện đại, thích ứng với biến đổi khí hậu, thân thiện với môi trường; kết nối đồng bộ các tuyến đường bộ, các phương thức vận tải khác với vận tải đường bộ;\n3. Khuyến khích, tạo điều kiện cho tổ chức, cá nhân Việt Nam và nước ngoài đầu tư, kinh doanh khai thác kết cấu hạ tầng đường bộ và hoạt động vận tải đường bộ; nghiên cứu, ứng dụng khoa học, công nghệ tiên tiến, vật liệu bền vững, thân thiện với môi trường và đào tạo nguồn nhân lực trong lĩnh vực đường bộ.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 1,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_623396fdcdc0c0e3": {
+      "id": "coverage_623396fdcdc0c0e3",
+      "positive_sha256": "fd3fece2bda46bb8e0a1d164a04b87982245318d61c13b6b7bdd7ab08f33a233",
+      "packet_sha256": "8a8096a5e1f13abc1304cb555ce48c3cedbc9bae850b9044abc924f414adb225",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "2. Quản lý, sử dụng các nguồn thu từ phí sử dụng đường cao tốc được quy định như sau:\n\nb) Tổ chức nhận nhượng quyền thu phí, nhượng quyền kinh doanh - quản lý nộp số tiền nhận nhượng quyền vào ngân sách nhà nước; số tiền phí thu được trong thời gian thực hiện hợp đồng chuyển nhượng không phải nộp ngân sách nhà nước, trừ phần doanh thu phải chia sẻ cho Nhà nước theo quy định của pháp luật.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_657572204361d3cd": {
+      "id": "coverage_657572204361d3cd",
+      "positive_sha256": "a9ab96176b8d38e8e93a5e8996a2cb40bbfea70cea8c1a0f7ae4b3c227f7a999",
+      "packet_sha256": "3aaa00e5f751a6f30955c3aafd624930f1755cea462fc0426f5ded45e0369258",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "6. Tem kiểm định được dán trên xe như sau:\n\na) Đối với các loại xe (gồm các loại ô tô, xe chở người bốn bánh, xe chở hàng bốn bánh và một số loại xe máy chuyên dùng) có khoang điều khiển (ca bin) và trang bị kính chắn gió phía trước: vị trí dán tem kiểm định tại góc phía trên, bên phải (theo chiều tiến của xe), ở mặt trong của kính chắn gió phía trước; mặt trước của tem hướng ra ngoài;\n6. Tem kiểm định được dán trên xe như sau:\n\nc) Tem kiểm định được nhân viên của cơ sở đăng kiểm dán trong trường hợp xe được kiểm định tại cơ sở đăng kiểm; chủ xe tự dán trong trường hợp xe thuộc đối tượng được miễn kiểm định lần đầu hoặc được kiểm định ngoài cơ sở đăng kiểm hoặc được cấp lại.\n5. Giấy chứng nhận kiểm định được giao cho chủ xe để mang theo khi tham gia giao thông.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 7,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_6847c98d45c75e9f": {
+      "id": "coverage_6847c98d45c75e9f",
+      "positive_sha256": "ee8008e31a2b0205a56f9e7a5946f21637a5b21ab4ef14693667b7592bc90eb7",
+      "packet_sha256": "ef575d44eb58284b3fc42fc2d210eb271cb2735ebe1432dc4f10fecbcca731f9",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_7019616b3be6211a": {
+      "id": "coverage_7019616b3be6211a",
+      "positive_sha256": "ed1738cfde5bec7ab1d1796d1efe947d0417a3f6fb58d9ad2de5c33d0ff8db29",
+      "packet_sha256": "c75c98471bf7f462f8522f912a6fba72042536e78670ec81c57f93a89b32e362",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_70435219b46c8ff4": {
+      "id": "coverage_70435219b46c8ff4",
+      "positive_sha256": "c59f31ab448f6332769f1c9a265c874068b23791e113242938272c8658cb254c",
+      "packet_sha256": "e4015a25b68179e505445dad6bf1d511273551f3ef47bb9e22cb2347f5716ccc",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_7693d9d003e094a7": {
+      "id": "coverage_7693d9d003e094a7",
+      "positive_sha256": "7e8383c5e4a1b5f4b8759f92fdb57e30162b961ac00127147473fae279ae2fb7",
+      "packet_sha256": "7e857022b640ad2d19c2117a0b2d767cc90e56d2c04b08c51c6c58fd67e6d622",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_773e0c81158df3ae": {
+      "id": "coverage_773e0c81158df3ae",
+      "positive_sha256": "07e1932559e6d28e7f36de6281accf7481a88e0ff50647fa8f794729b26a729e",
+      "packet_sha256": "69e2bbfbf5781253257fb4073fa94e10ed94711ffdeba741c3e1eab312d43f80",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_7775b4293ef99236": {
+      "id": "coverage_7775b4293ef99236",
+      "positive_sha256": "39ab5b09105f4f2d9810d0714b5c60e1c2405ae93503aedccba77f63a97dceb5",
+      "packet_sha256": "4bf04e710969dc9d29e744f85148ced5e668b054e3b0bfb16009758dc65391cc",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "## Điều 54. Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc\n2. Thông tin cố định trên đường cao tốc bao gồm các thông tin trên các công trình báo hiệu đường bộ, trừ thông tin quy định tại điểm d khoản 3 Điều này.\n3. Thông tin thay đổi bao gồm:\n\na) Thông tin điều chỉnh tổ chức giao thông trong một thời gian nhất định phục vụ sửa chữa, bảo trì công trình; thực hiện bảo đảm trật tự, an toàn giao thông đường bộ;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 11,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_77dfd0e456924a01": {
+      "id": "coverage_77dfd0e456924a01",
+      "positive_sha256": "23711791ef5b7cb662e96b880cdbe707cfbb30ab714c957c1191d4ed969288c5",
+      "packet_sha256": "4c629ee71f358620e6e01d32cc581642c695803b3950f54cda5e4b2576d10660",
+      "flags": [
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 4,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_79fd41ef083731ed": {
+      "id": "coverage_79fd41ef083731ed",
+      "positive_sha256": "2684bf9dcec3ed62504052978f104decc6637627701bbe36a65dcc2223f79254",
+      "packet_sha256": "0f1013fb5f40555afbc58ba8882bd9f6c31c2adeca6c6fd594e6c3043e47c77a",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_7b4b19856145726f": {
+      "id": "coverage_7b4b19856145726f",
+      "positive_sha256": "10d253d21717b79607969c9517dceb1f89eab0c36093a7261583c7d45eaefabc",
+      "packet_sha256": "3b0f4781b96bdc2f52cc6ad1e9eea63b78e5f88f82ef979a0a6756fb4ffcf511",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "## Điều 39. Bến xe, bãi đỗ xe, trạm dừng nghỉ, điểm dừng xe, trạm thu phí đường bộ, công trình kiểm soát tải trọng xe trên đường bộ\n1. Bến xe, bãi đỗ xe, trạm dừng nghỉ được quy định như sau:\n\nb) Bãi đỗ xe được xây dựng phù hợp với nhu cầu đỗ xe tại các khu vực trong đô thị, ngoại ô thành phố, thị xã, đường có lưu lượng vận tải lớn và các khu vực khác khi cần thiết để phục vụ đỗ xe, trông giữ xe. Bãi đỗ xe gồm: bãi đỗ xe tải; bãi đỗ xe khách, xe con; bãi đỗ xe dùng cho nhiều loại xe;\n1. Bến xe, bãi đỗ xe, trạm dừng nghỉ được quy định như sau:\n\nc) Bến xe được đầu tư, xây dựng đáp ứng yêu cầu quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Giao thông vận tải ban hành. Đối với bãi đỗ xe đô thị thực hiện theo quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Xây dựng ban hành;\n1. Bến xe, bãi đỗ xe, trạm dừng nghỉ được quy định như sau:\n\nd) Trạm dừng nghỉ phải xây dựng ngoài phạm vi hành lang an toàn đường bộ, bảo đảm quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Giao thông vận tải ban hành;\n1. Bến xe, bãi đỗ xe, trạm dừng nghỉ được quy định như sau:\n\nđ) Trạm dừng nghỉ, bến xe phải có hệ thống sạc điện cho phương tiện giao thông cơ giới sử dụng năng lượng điện theo quy định của pháp luật về tiêu chuẩn, quy chuẩn kỹ thuật. Ưu tiên bố trí hệ thống sạc điện cho phương tiện giao thông cơ\n\ngiới sử dụng năng lượng điện tại bãi đỗ xe. Bến xe, bãi đỗ xe, trạm dừng nghỉ được kết hợp đầu tư, xây dựng để thực hiện hoạt động dịch vụ thương mại.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 9,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_7bf54ed5b3879ed2": {
+      "id": "coverage_7bf54ed5b3879ed2",
+      "positive_sha256": "f7a9a56e8294607f042c47aee6bc01b4c4ee76315240e20825d3040a08215b76",
+      "packet_sha256": "8a5742590a2d1a1d04f41400404a1ccf5ff652b27aeb0483f9d648893cf8b518",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_7f206a59f1806268": {
+      "id": "coverage_7f206a59f1806268",
+      "positive_sha256": "5cb8c18d5e1b0c88b4f14dbf84e18b29667099563a83adeda0b1386762a63fef",
+      "packet_sha256": "7e02e04583a54d8151ffc1639363c87bc2a4f42b36d0234bf6470031eeff4211",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "2. Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe máy chuyên dùng không có bằng (hoặc chứng chỉ) điều khiển xe máy chuyên dùng, không có giấy phép lái xe (hoặc sử dụng giấy phép lái xe đã bị trừ hết điểm, giấy phép lái xe không do cơ quan có thẩm quyền cấp, giấy phép lái xe bị tẩy xóa, giấy phép lái xe không còn hiệu lực) hoặc không có chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ.\n\nVI PHẠM QUY ĐỊNH VỀ BẢO ĐẢM TRẬT TỰ, AN TOÀN\nGIAO THÔNG ĐƯỜNG BỘ ĐỐI VỚI XE Ô TÔ VẬN CHUYỂN HÀNH\nKHÁCH, HÀNG HOÁ, HÀNG SIÊU TRƯỜNG, SIÊU TRỌNG, HÀNG\nHÓA NGUY HIỂM, CHỞ TRẺ EM MẦM NON, HỌC SINH; XE CHỞ\nNGƯỜI BỐN BÁNH CÓ GẮN ĐỘNG CƠ, XE CHỞ HÀNG BỐN BÁNH\nCÓ GẮN ĐỘNG CƠ; XE CỨU HỘ GIAO THÔNG ĐƯỜNG BỘ; XE VẬN\nCHUYỂN ĐỘNG VẬT SỐNG, THỰC PHẨM TƯƠI SỐNG;\nXE CỨU THƯƠNG",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_80498d876ec1e88e": {
+      "id": "coverage_80498d876ec1e88e",
+      "positive_sha256": "697f17fc6d9233cb79c087e2a992d2e10ee00f4013f152bf5a28d573a8145dd6",
+      "packet_sha256": "dc4d176ecadc266899684a8e65c0e116e27d56dec680eb9fd790d168166c2838",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_81878643fda5d2e0": {
+      "id": "coverage_81878643fda5d2e0",
+      "positive_sha256": "c5b16e723e08251d20b08ec522213aeee3ebaf1cde33793ca7dc6176e9e04ef3",
+      "packet_sha256": "532d217a55cc6b802186c6257c8a2faf414cbccf181d3c76d8e143645b072471",
+      "flags": [
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 3,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_83c0310c17dbc955": {
+      "id": "coverage_83c0310c17dbc955",
+      "positive_sha256": "1f59727bb32084bc3818a2df37f490d170cc74645f0986183d3739e407374799",
+      "packet_sha256": "51c85eebb758812043d38467cef9fae65de817a4e6bea28ee093112f9759e3b1",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_85d9145161926ff1": {
+      "id": "coverage_85d9145161926ff1",
+      "positive_sha256": "14313e6e6d21e23be64039497bd2d6f272336120bf275690b9bae6cea4a4a87f",
+      "packet_sha256": "10720ac89cfe1e5d073d7d0397981f3382362b4b3b0385af206e38e92267dc4c",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_861ab60ed0e98620": {
+      "id": "coverage_861ab60ed0e98620",
+      "positive_sha256": "3df1aa75509f1e0778b0ce0a4453233bcf7b8f0db7b958db432a476ed4f53b83",
+      "packet_sha256": "d03003be83ac6044cabfcd7a6c52de22cb3784e63c03799ffe3a5c278b178280",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "1. Một xe ô tô chỉ được kéo theo một xe ô tô hoặc xe máy chuyên dùng khác khi xe được kéo không tự chạy được, trừ trường hợp quy định tại khoản 3 Điều 53 của Luật này và phải bảo đảm các quy định sau đây:\n\na) Xe được kéo phải có người điều khiển và hệ thống lái của xe đó phải còn hiệu lực;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_condition_with_multiple_requirements",
+          "reason": "Câu hỏi khi nào/điều kiện cần kiểm tất cả mệnh đề phải/thì/chỉ được, không chỉ lấy một điểm thuận tiện.",
+          "cue_evidence": "1. Một xe ô tô chỉ được kéo theo một xe ô tô hoặc xe máy chuyên dùng khác khi xe được kéo không tự chạy được, trừ trường hợp quy định tại khoản 3 Điều 53 của Luật này và phải bảo đảm các quy định sau đây:\n\na) Xe được kéo phải có người điều khiển và hệ thống lái của xe đó phải còn hiệu lực;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 2,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "question_predicate_requires_clause_alignment",
+          "reason": "Nhiều mệnh đề nguồn so với answer ngắn: đối chiếu chủ ngữ–điều kiện–kết quả từng nhánh; đây chỉ là cảnh báo, không kết luận thiếu.",
+          "cue_evidence": "1. Một xe ô tô chỉ được kéo theo một xe ô tô hoặc xe máy chuyên dùng khác khi xe được kéo không tự chạy được, trừ trường hợp quy định tại khoản 3 Điều 53 của Luật này và phải bảo đảm các quy định sau đây:\n\na) Xe được kéo phải có người điều khiển và hệ thống lái của xe đó phải còn hiệu lực;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_8f8c6e21ddc1e5c5": {
+      "id": "coverage_8f8c6e21ddc1e5c5",
+      "positive_sha256": "7ef957e59422a0a932542bd74e883649fd266dc0df6da4211399e68a70075b63",
+      "packet_sha256": "c0654408424609667bb1b49a1314fee1fe6b5867bf46a88c11b356845ee732c4",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "1. Nguồn tài chính để đầu tư, xây dựng, quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ được thực hiện theo quy định của pháp luật về ngân sách nhà nước, pháp luật về đầu tư, pháp luật về đầu tư công, pháp luật về đầu tư theo phương thức đối tác công tư, pháp luật về quản lý, sử dụng tài sản công và quy định khác của pháp luật có liên quan.\n2. Nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước bao gồm:\n\nb) Phí sử dụng đường cao tốc thu đối với phương tiện lưu thông trên tuyến đường cao tốc do Nhà nước đầu tư, sở hữu, quản lý và khai thác;\n## Điều 42. Nguồn tài chính để đầu tư, xây dựng, quản lý, vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ và nguồn thu từ kết cấu hạ tầng đường bộ\n2. Nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước bao gồm:\n\nc) Nguồn thu của Nhà nước liên quan đến khai thác, sử dụng kết cấu hạ tầng đường bộ, nguồn thu từ khai thác, sử dụng công trình hạ tầng kỹ thuật sử dụng chung với đường bộ và các nguồn thu hợp pháp khác theo quy định của pháp luật.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 1,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_90370ff70c8f1d0d": {
+      "id": "coverage_90370ff70c8f1d0d",
+      "positive_sha256": "a4c26cf49c23d848b4ff0099e4c30de9864b0747a85eb347e6e901c6f240e39d",
+      "packet_sha256": "eb241655f63475b54bed664dfd5e0b3632cec37e8ada19469683b2e5bfc04e09",
+      "flags": [
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 11,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "question_predicate_requires_clause_alignment",
+          "reason": "Nhiều mệnh đề nguồn so với answer ngắn: đối chiếu chủ ngữ–điều kiện–kết quả từng nhánh; đây chỉ là cảnh báo, không kết luận thiếu.",
+          "cue_evidence": "2. Phần đất để bảo vệ, bảo trì đường đô thị được xác định theo nguyên tắc sau đây:\n\nd) Phần đất để bảo vệ, bảo trì cầu, cống, rãnh, hố thu và các hạng mục công trình của đường đô thị được xác định theo quy định tại điểm c khoản 1 Điều này.\nTrường hợp cầu, cống, rãnh, hố thu và các hạng mục công trình của đường đô thị nằm liền kề với công trình xây dựng khác thì phần đất để bảo vệ, bảo trì là ranh giới của các công trình.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_9077fcdc9923ae7b": {
+      "id": "coverage_9077fcdc9923ae7b",
+      "positive_sha256": "d9e58446cd68f353ef84295a2ba12852db0c811cab9023055e75adcce5b768ef",
+      "packet_sha256": "373b962e98ca655cdd13733903a2655253353841cbdead35edae03aa6fd8f5e1",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_92a922583fca3bbd": {
+      "id": "coverage_92a922583fca3bbd",
+      "positive_sha256": "06709591cb3b6b9b35bdba2971c3de3c3e727ed47d341328794001df7ab1f7ac",
+      "packet_sha256": "966a565f7dc381a3455fc664d34cbd15cf0a42dbb48a0d8faa9d060e97d6096c",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_9354827f4f107409": {
+      "id": "coverage_9354827f4f107409",
+      "positive_sha256": "425e79c78533d5b7bc0ecd493bd336f0588225cae305fd2cc34971eab7cdacc6",
+      "packet_sha256": "027e9a2aaab4fb893ef64e7170fc1e9ba6b0d94e1727eeeaefd295f108295d23",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_96605bd6b4a2351e": {
+      "id": "coverage_96605bd6b4a2351e",
+      "positive_sha256": "a703e3b600d4a34617eeb27282a2c26c14eeb0e1949aafa45765a3dc980053d2",
+      "packet_sha256": "c46c36328468e4245905f7830c68ad80295e20e339fb88e66b928967fd95bf58",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_96e1293efcf218b0": {
+      "id": "coverage_96e1293efcf218b0",
+      "positive_sha256": "b83dc1ed2e1182ed6ea1c9c387406903b6681bf0e6cbae6d9c8cca0965089634",
+      "packet_sha256": "579e390fff9458751b69f7bcf319d650042f3900e9724f3c27514a74105b0722",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "1. Đối với xe nhập khẩu\n\nb) Trường hợp xe không có dữ liệu hải quan điện tử thì chứng nhận nguồn gốc là: Tờ khai nguồn gốc xe nhập khẩu theo quy định (đối với xe nhập khẩu theo hợp đồng thương mại), Giấy tạm nhập khẩu xe theo quy định (đối với xe nhập khẩu theo chế độ tạm nhập, tái xuất của các đối tượng được hưởng quyền ưu đãi miễn trừ ngoại giao theo quy định của pháp luật hoặc theo Điều ước quốc tế mà\nViệt Nam là thành viên); Giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng nhập khẩu theo quy định.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_predicate_with_multiple_qualifiers",
+          "reason": "Câu hỏi rộng nhưng cùng passage có nhiều nhánh đối tượng/trường hợp; cần kiểm answer không bỏ nhánh áp dụng.",
+          "cue_evidence": "1. Đối với xe nhập khẩu\n\nb) Trường hợp xe không có dữ liệu hải quan điện tử thì chứng nhận nguồn gốc là: Tờ khai nguồn gốc xe nhập khẩu theo quy định (đối với xe nhập khẩu theo hợp đồng thương mại), Giấy tạm nhập khẩu xe theo quy định (đối với xe nhập khẩu theo chế độ tạm nhập, tái xuất của các đối tượng được hưởng quyền ưu đãi miễn trừ ngoại giao theo quy định của pháp luật hoặc theo Điều ước quốc tế mà\nViệt Nam là thành viên); Giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng nhập khẩu theo quy định.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "1. Đối với xe nhập khẩu\n\na) Dữ liệu hải quan điện tử được hệ thống đăng ký, quản lý xe tiếp nhận từ cổng dịch vụ công hoặc cơ sở dữ liệu của cơ quan hải quan;\n2. Đối với xe sản xuất, lắp ráp\n\na) Dữ liệu điện tử phiếu kiểm tra chất lượng xuất xưởng được hệ thống đăng ký, quản lý xe tiếp nhận từ cổng dịch vụ công hoặc cơ sở dữ liệu của cơ quan đăng kiểm;\n## Điều 11. Chứng nhận nguồn gốc xe\n2. Đối với xe sản xuất, lắp ráp\n\nb) Trường hợp xe chưa có dữ liệu điện tử phiếu kiểm tra chất lượng xuất xưởng thì chứng nhận nguồn gốc xe là phiếu kiểm tra chất lượng xuất xưởng theo quy định (bản giấy);",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 3,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": false
+    },
+    "coverage_98d7e29531601f6a": {
+      "id": "coverage_98d7e29531601f6a",
+      "positive_sha256": "4fa62301c1b07f0aa28d937a9dfbf52cc79980ba05712d61cc3ccc679690e917",
+      "packet_sha256": "29301e9a26735c62ee15ec7bcded245a0df081dc95d018393deef5389b523140",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_9e382e78488cb24d": {
+      "id": "coverage_9e382e78488cb24d",
+      "positive_sha256": "59e889b7c919bbc2a20f9368be8d52b0efc47a4f5c48329e6732ae8ced6daacb",
+      "packet_sha256": "ec647d908b0ee29e49318da93f43983440bd471de5939af52e0402c44e44586b",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_a7df8ff4365a1ccd": {
+      "id": "coverage_a7df8ff4365a1ccd",
+      "positive_sha256": "b3b903368fb9d8b7341425d548e88f9ba1efb1b5cae6bb7839b033ae17a8ebe0",
+      "packet_sha256": "927f10626401a560037a65c567835699c399e2b8856986206826ce7a67f7b156",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_ac33062815e33899": {
+      "id": "coverage_ac33062815e33899",
+      "positive_sha256": "1f2cce706d5678a2e20b68252c16ac9cbdb74355879b0aad792e6e55e75559ee",
+      "packet_sha256": "26ff1f36935d266d8196553c88f07d6bf907c45f71a810b311f5c976b2ec55de",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "1. Cơ sở đăng kiểm phải quản lý, lưu trữ hồ sơ phương tiện và hồ sơ kiểm định ở dạng bản giấy hoặc bản điện tử, ảnh xe kiểm định. Việc lưu trữ phải đầy đủ, khoa học, bảo quản an toàn, dễ dàng truy xuất.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_ac77a6f6c0493fc6": {
+      "id": "coverage_ac77a6f6c0493fc6",
+      "positive_sha256": "56b24e9d65d4de1bd5f4b750a791f1956a8bd4a737549bb61fb06e6e8db13394",
+      "packet_sha256": "4c3adff8913ddaf073fd22e110c3f1a3a64d8de224812372d76e47b7c4b061e0",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_adaf33e211e0a68e": {
+      "id": "coverage_adaf33e211e0a68e",
+      "positive_sha256": "3abeb88c310391f0dfe603a7be3d77b78af22fa340ecc2d97989348d888b4425",
+      "packet_sha256": "9f1d2d80cb203482e08b326635e7e3dc2cb416b7c3eecf7606ffba06d4ce8796",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "1. Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi không thực hiện đúng quy định trong giấy phép lưu hành, trừ các hành vi vi phạm quy định tại điểm a, điểm b khoản 3; điểm b, điểm c khoản 4 Điều này.",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_b1561018e573fc64": {
+      "id": "coverage_b1561018e573fc64",
+      "positive_sha256": "695134f91998a590a6f424fc5bffe375b131b4a37cb4eb88dba3382b631d8944",
+      "packet_sha256": "c440def8e5c94e75c35201d2005867c51a17a11e39fa414e316d6dc8470e7c88",
+      "flags": [
+        {
+          "code": "source_exception_requires_scope_check",
+          "reason": "Nguồn có ngoại lệ; đối chiếu riêng ngoại lệ với phạm vi câu hỏi, answer và từng fact, không tin AI PASS đơn lẻ.",
+          "cue_evidence": "1. Trường hợp chuyển quyền sở hữu xe; chuyển nhượng, trao đổi, tặng cho, để thừa kế xe gắn với biển số xe trúng đấu giá thì chỉ thu hồi chứng nhận đăng ký xe; xe nhập khẩu được miễn thuế hoặc xe tạm nhập của cơ quan, tổ chức, cá nhân nước ngoài mà tái xuất, chuyển quyền sở hữu hoặc tiêu hủy; xe hết thời hạn đăng ký tại các khu kinh tế - thương mại đặc biệt, khu kinh tế cửa khẩu quốc tế; xe tháo máy để đăng ký sử dụng cho xe khác theo quy định tại các điểm a, b và c khoản 6 Điều 39 Luật Trật tự, an toàn giao thông đường bộ: Hồ sơ thu hồi theo quy định tại khoản 1 Điều 16 Thông tư này;\nTrường hợp xe của cơ quan đại diện ngoại giao, cơ quan lãnh sự, cơ quan đại diện của tổ chức quốc tế tại Việt Nam hoặc cá nhân người nước ngoài là thành viên của các cơ quan, tổ chức đó thì phải có thêm Giấy giới thiệu của Cục Lễ tân\nNhà nước, Bộ Ngoại giao (đối với cơ quan đại diện ngoại giao, cơ quan đại diện của tổ chức quốc tế) hoặc Sở Ngoại vụ (đối với cơ quan lãnh sự).",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_b5ee6cfae733462f": {
+      "id": "coverage_b5ee6cfae733462f",
+      "positive_sha256": "b85fdad4935dfe4763a2e2b2e5444205db5d4da41bff6dc68020fce3323aa4de",
+      "packet_sha256": "a63af91999d0955fafaa0988853185daf1e213678057c816e3e24a84e37bff12",
+      "flags": [
+        {
+          "code": "broad_enumeration_with_sibling_items",
+          "reason": "Câu hỏi liệt kê cần so các mục lân cận; một mục a không chứng minh toàn bộ danh sách.",
+          "cue_evidence": "1. Lòng đường được sử dụng cho mục đích giao thông; vỉa hè được sử dụng cho người đi bộ. Trường hợp cần thiết sử dụng tạm thời lòng đường, vỉa hè phục vụ sự kiện chính trị, hoạt động văn hóa, thể thao và mục đích khác, cơ quan, tổ chức, cá nhân có nhu cầu sử dụng tạm thời lòng đường, vỉa hè phải có phương án sử dụng tạm thời lòng đường, vỉa hè và được cơ quan có thẩm quyền cho phép; cơ quan cho phép sử dụng tạm thời lòng đường, vỉa hè gửi thông báo ngay cho cơ quan Cảnh sát giao thông.\n3. Cơ quan Cảnh sát giao thông có trách nhiệm sau đây:\n\na) Xây dựng, tổ chức thực hiện phương án bảo đảm trật tự, an toàn giao thông đường bộ;\n## Điều 77. Bảo đảm trật tự, an toàn giao thông đường bộ đối với trường hợp sử dụng tạm thời lòng đường, vỉa hè vào mục đích khác\n3. Cơ quan Cảnh sát giao thông có trách nhiệm sau đây:\n\nb) Thông báo, thực hiện phương án phân luồng giao thông tạm thời;",
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        },
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 2,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_c0323fbb8aa1ea4c": {
+      "id": "coverage_c0323fbb8aa1ea4c",
+      "positive_sha256": "f7fd4b44f83c484c4a708fc065b20616ffcc44ca936772c9ad8e49f578c01272",
+      "packet_sha256": "5f737c2622d460c73c6dbd02b853f5bcebe85618a1996e86488ddf48f50b026a",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_c05366986f3b26a8": {
+      "id": "coverage_c05366986f3b26a8",
+      "positive_sha256": "c8b670ea627071a9e9bf7747f52b4bca0b5a83c64e068d3b8bf459ec2c2d9b94",
+      "packet_sha256": "352f4ff5cc975e5670f7667df1786d9516331411a78f51d6f7aa21153965e06f",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_c42fb23f0b669b82": {
+      "id": "coverage_c42fb23f0b669b82",
+      "positive_sha256": "14af6c60d95a947ae25e8cae047b2c05884d8e6429df90bd469a6398026484f5",
+      "packet_sha256": "2a1a96893f5444b7ff12bf22aae0605e22c0fd90160a6d6b1df716411e571ee3",
+      "flags": [
+        {
+          "code": "broad_scope_with_bounded_context",
+          "reason": "Context phát hiện lỗi có cắt/bỏ sibling; phải kiểm thủ công phần cần cho phạm vi, không suy luận phần bỏ qua không có quy định.",
+          "cue_evidence": {
+            "omitted_article_sibling_count": 3,
+            "context_truncated": false
+          },
+          "mandatory_manual_review": true,
+          "automatic_rejection": false
+        }
+      ],
+      "manual_review_required": true,
+      "ai_scope_admitted": true
+    },
+    "coverage_c9442ce6a235bad3": {
+      "id": "coverage_c9442ce6a235bad3",
+      "positive_sha256": "91b8f41f3a48ea2f19d26e1a0f2aa1beec2aec41f8651afdc75a3777e3c13404",
+      "packet_sha256": "7178d17349b92fed476076d5b6eec177d69add59a8cfbd678b92ddeb9500c3d5",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_cedcdf33c2b2f6f5": {
+      "id": "coverage_cedcdf33c2b2f6f5",
+      "positive_sha256": "baa3d4b10098ec5f3bd9de63fb4d5025de157b7f436732665e459b570176dd2c",
+      "packet_sha256": "8ba2076575e63b9ade7fa4552cd20ac1b0d2869056cfb378fa16b1739be87a54",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_d84ec382be8be1ac": {
+      "id": "coverage_d84ec382be8be1ac",
+      "positive_sha256": "64bf105a24033e2728efff86914c11a71fda7e581a1b747539d45b293cebe43f",
+      "packet_sha256": "98c6d026e033b4d1a48cd0b8367566c773b1b3c467911041edbbffc00a9daebc",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_dad808d3b3a2329b": {
+      "id": "coverage_dad808d3b3a2329b",
+      "positive_sha256": "349cf39615ee679bdd49bafa2de2ae21ad533b1b143878f7e6b8e239bb89a8af",
+      "packet_sha256": "c303321928b2b32bdd6b67ccea3c6244423a4e3a67db36f31b7dc9b03d833edf",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_de86b3698565d80f": {
+      "id": "coverage_de86b3698565d80f",
+      "positive_sha256": "42095a5a4177580213b8c222ae0c815c10fd825023a521f25ecdb0270cd30cc6",
+      "packet_sha256": "6f5f721f0a7a9fb7bf139a56a3e3d4b0ea4774826200eee57f53a72a94b684f9",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_e162e7e6014448d3": {
+      "id": "coverage_e162e7e6014448d3",
+      "positive_sha256": "42bd6f92754272604ca3596eca90179763d76f8c16ca304b3c46730959b6cfa9",
+      "packet_sha256": "a86a3ce241d2b88dfd285417287917ee42148c865e755d5bdfc45e48ab57331e",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_e35e80dcd225462b": {
+      "id": "coverage_e35e80dcd225462b",
+      "positive_sha256": "7acaf630cff69b849454d30b4e43cf9a3723e44fd781b28dc6250fab04839eb3",
+      "packet_sha256": "a778cdf35b7fe4815033f1343ab83d0a046259dc44c9961bee62e2c37a7bbef7",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_e5011d79e583e973": {
+      "id": "coverage_e5011d79e583e973",
+      "positive_sha256": "1eff5310b3766d3a68acf8c43752da00b2d942b645f39640179c4e32750bbc70",
+      "packet_sha256": "39fc0c713242ada5cf843ab35049ae08adb2e447af13cc234ed68b65e50cf376",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_e934374873f14360": {
+      "id": "coverage_e934374873f14360",
+      "positive_sha256": "73f380d2037983d250f2bf0d872154b2bac8de5a063baae0b1928dc6c3f0a013",
+      "packet_sha256": "0b7b722b1c7f3969e08c087e637948430fac287ef63a711956139376e414b7f2",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_ed5e74e476b02bd8": {
+      "id": "coverage_ed5e74e476b02bd8",
+      "positive_sha256": "54117e1dce33460a3f1e19461175886e0f0de9a366bafd910d4c8a0918179441",
+      "packet_sha256": "fc394e7af7396e2df94c7783ab179dd57e0f3c5b0d8ef9ebb82faaa5fd2e9448",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_ef1d64f6dbc33daf": {
+      "id": "coverage_ef1d64f6dbc33daf",
+      "positive_sha256": "209a95b2943256dc4c4cd4edb87dc3c0597b26bb83b7698a0845d51b5995e119",
+      "packet_sha256": "1051a51ae4c11dec7131139a8f2fc8e5fdafc12daa45ccec00d73ddd859e54f7",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_f05f25a52bbebb22": {
+      "id": "coverage_f05f25a52bbebb22",
+      "positive_sha256": "626e6ac2b691f8e664a44abb0071b48f3f6db4a6ff881556d4fe88c150601fbe",
+      "packet_sha256": "20ca41052ed16296a728308aea54c50705a8615ec1ff99433a3ddd05c4772ba2",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_f2513dc089faf9d4": {
+      "id": "coverage_f2513dc089faf9d4",
+      "positive_sha256": "ced4d8ce9577a98cc73db201a833366d7e35a132948d2b1b4f642c539c16f8ed",
+      "packet_sha256": "73f7a61e6f005bb315f625c2fb3c0b80b767298e3215f105efb270e6f76a5d02",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": false
+    },
+    "coverage_f2d1d5fb7b9aa988": {
+      "id": "coverage_f2d1d5fb7b9aa988",
+      "positive_sha256": "bf1573138df460c5fbeda72c3936bdd71f316c45a60b5ab29ec4e786fde9223a",
+      "packet_sha256": "9b733c6e0759812c2b7a6ed458bc67b9265f8df36eb666ccd47a79f1fa6fffd1",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_f9c34cae6ebfa12f": {
+      "id": "coverage_f9c34cae6ebfa12f",
+      "positive_sha256": "4eb86dcbec17abeb534f6240bd1cc6f45f52ff9c889e87bc658808245d4125d2",
+      "packet_sha256": "c937dcdc80e35c1e1da4db283571a3849a54d93d219b263b9e40a8ad1ad8c3c7",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    },
+    "coverage_fee20a85036eb84e": {
+      "id": "coverage_fee20a85036eb84e",
+      "positive_sha256": "bff01644ef56574a60da664ce1d486addaa00da473407dd294175dbab21b466b",
+      "packet_sha256": "0004c0a1de8f4958b8d65c3a50884d7f9cc6c2d2e24754a51fd5f8f986ee2c04",
+      "flags": [],
+      "manual_review_required": false,
+      "ai_scope_admitted": true
+    }
+  },
+  "query_count": 87,
+  "mandatory_manual_review_ids": [
+    "coverage_03a185bfd2b35a96",
+    "coverage_07b0de9f000fa84a",
+    "coverage_0bfa062e9a96d187",
+    "coverage_14a86042384715a4",
+    "coverage_165c8b1236bf8f8f",
+    "coverage_16fe5047a20bdc0c",
+    "coverage_1d5a59c816795db8",
+    "coverage_1e8412ebc8243c77",
+    "coverage_1f126dc6012109bc",
+    "coverage_2289eb6106698c7b",
+    "coverage_23c2918a937a536f",
+    "coverage_261d6b9cdff92f1f",
+    "coverage_2a6e2b2b9bbb1d82",
+    "coverage_2af3b557d8571349",
+    "coverage_2bf63f8187612cc7",
+    "coverage_35afe46a001ac0e4",
+    "coverage_3a9d52c22f5fd07f",
+    "coverage_443d08aaa3ce2340",
+    "coverage_459a387f4aa8b9c3",
+    "coverage_4945a7611d55b21f",
+    "coverage_507ebb5fdcf18c62",
+    "coverage_55a973b0318e9c25",
+    "coverage_59061252bcd15ca6",
+    "coverage_5bf3ebf277c48b86",
+    "coverage_623396fdcdc0c0e3",
+    "coverage_657572204361d3cd",
+    "coverage_7775b4293ef99236",
+    "coverage_77dfd0e456924a01",
+    "coverage_7b4b19856145726f",
+    "coverage_7f206a59f1806268",
+    "coverage_81878643fda5d2e0",
+    "coverage_861ab60ed0e98620",
+    "coverage_8f8c6e21ddc1e5c5",
+    "coverage_90370ff70c8f1d0d",
+    "coverage_96e1293efcf218b0",
+    "coverage_ac33062815e33899",
+    "coverage_adaf33e211e0a68e",
+    "coverage_b1561018e573fc64",
+    "coverage_b5ee6cfae733462f",
+    "coverage_c42fb23f0b669b82"
+  ],
+  "flag_counts": {
+    "source_exception_requires_scope_check": 14,
+    "broad_predicate_with_multiple_qualifiers": 4,
+    "broad_scope_with_bounded_context": 28,
+    "question_predicate_requires_clause_alignment": 4,
+    "broad_enumeration_with_sibling_items": 16,
+    "broad_condition_with_multiple_requirements": 3
+  },
+  "automatic_rejections": 0,
+  "unflagged_implies_supported": false,
+  "train_ready": false,
+  "limitations": [
+    "Cue flags are neither semantic rejection nor acceptance and can overflag ordinary legal phrasing.",
+    "Every flag requires recorded manual follow-up; retain the minimum10% stratified review for unflagged wave cases.",
+    "AI scope packets/verdicts are unchanged. This supplement cannot erase an earlier Codex veto or replace raw source review."
+  ],
+  "input_sha256": {
+    "reports\\reranker-coverage-20261026\\scope-packets.json": "3a36e3bb8d452cd1a2c2d226bae7be0c775e026968343e4018a3da3a2aa88f4e",
+    "reports\\reranker-coverage-20261026\\scope-review.json": "859392073ac85e4b4bf4dbf718aff89d058cd6a29334b6da9e04aad6d457dab9"
+  }
+}

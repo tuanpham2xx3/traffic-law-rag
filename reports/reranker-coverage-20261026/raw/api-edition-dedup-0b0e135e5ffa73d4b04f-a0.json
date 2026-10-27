@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_672a868135d4479d777e0966",
+        "relation": "distinct",
+        "reason": "Left asks which facilities are required to have EV charging systems, whereas right asks whether rest stops, bus stations, and parking lots can be combined with commercial service activities."
+      },
+      {
+        "id": "dedup_6812566c8957e899cc003cc1",
+        "relation": "distinct",
+        "reason": "Left inquires about the authority responsible for establishing a health database for drivers and specialized vehicle operators, while right asks about the minimum age required to ride mopeds."
+      },
+      {
+        "id": "dedup_6f75aaa1c9583d84d2e4282f",
+        "relation": "distinct",
+        "reason": "Left concerns the requirements for protecting and orienting the front of inspection stamps on trailers and semi-trailers, while right asks whether inspection certificates and/or stamps are issued for certain domestic/imported or out-of-gauge vehicles."
+      },
+      {
+        "id": "dedup_794e8e93b6304a2ef4e887c4",
+        "relation": "distinct",
+        "reason": "Left asks about procedures for revoking expired or unlawfully issued licenses and professional practice certificates, whereas right asks about administrative fines for operating motorbikes using unauthorized control badges."
+      },
+      {
+        "id": "dedup_799f3852656798c695431233",
+        "relation": "distinct",
+        "reason": "Left asks about who performs road traffic safety audits and the purpose of on-site inspections during such audits, whereas right asks about the purposes of establishing an intelligent transportation system (ITS)."
+      },
+      {
+        "id": "dedup_7c48d4909bdfd68b6ae24e9e",
+        "relation": "distinct",
+        "reason": "Left asks about the substantive traffic rule in point c, clause 4, Article 11 of the Law on Road Traffic Order and Safety, while right asks about the administrative fine for violating circulation permit conditions under Decree 168/2024."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7277,
+    "completion_tokens": 567,
+    "total_tokens": 7844,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1118
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.67
+}

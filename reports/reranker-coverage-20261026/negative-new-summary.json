@@ -1,0 +1,26 @@
+{
+  "gate": "PASS_LOCAL_NEGATIVES",
+  "queries": 67,
+  "queries_with_min2": 67,
+  "verified_negatives": 204,
+  "judged_pairs": 217,
+  "incomplete": [],
+  "support_counts": {
+    "none": 204,
+    "full": 8,
+    "partial": 5
+  },
+  "mining_counts": {
+    "hard_diagnostic": 123,
+    "easy_diagnostic": 67,
+    "hard_replacement_diagnostic": 10,
+    "easy_replacement_diagnostic": 4
+  },
+  "hardness_verified": 0,
+  "train_ready": false,
+  "train_admitted": 0,
+  "limitations": [
+    "TF-IDF diagnostic mining only; high lexical score does not verify hardness.",
+    "Same-model Silver judge; final edition audit and independent evaluation still required."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_c42fb23f0b669b82",
+        "query": "Trường hợp có nhiều người đăng ký tham gia đấu giá biển số xe nhưng đến khi đấu giá chỉ có một người tham gia thì việc xác định người trúng đấu giá sẽ như thế nào?",
+        "answer": "Khi hết thời hạn đăng ký tham gia đấu giá mà có nhiều người đăng ký nhưng thực tế chỉ có một người tham gia đấu giá thì người đó được xác định là người trúng đấu giá biển số xe.",
+        "required_facts": [
+          {
+            "fact": "Khi hết thời hạn đăng ký tham gia đấu giá mà có nhiều người đăng ký tham gia đấu giá nhưng chỉ có một người tham gia đấu giá thì người đó được xác định là người trúng đấu giá biển số xe.",
+            "quote": "Khi hết thời hạn đăng ký tham gia đấu giá mà chỉ có một người đăng ký tham gia đấu giá hoặc có nhiều người đăng ký tham gia đấu giá nhưng chỉ có một người tham gia đấu giá hoặc có nhiều người tham gia đấu giá nhưng chỉ có một người trả giá ít nhất bằng giá khởi điểm của một biển số xe đưa ra đấu giá thì người đó được xác định là người trúng đấu giá biển số xe."
+          }
+        ]
+      },
+      {
+        "id": "coverage_fee20a85036eb84e",
+        "query": "cho hoi voi duong bo ngoai do thi ma co nen dap thi phan dat de bao ve bao tri dc xac dinh tu vi tri nao vay?",
+        "answer": "Đối với đường bộ có nền đắp ngoài đô thị, phần đất để bảo vệ, bảo trì được tính từ chân ta luy nền đường ra bên ngoài.",
+        "required_facts": [
+          {
+            "fact": "Đối với đường bộ ngoài đô thị có nền đắp, phần đất để bảo vệ, bảo trì được xác định từ chân ta luy nền đường ra bên ngoài.",
+            "quote": "Đối với đường bộ có nền đắp, phần đất để bảo vệ, bảo trì được xác định từ chân ta luy nền đường ra bên ngoài;"
+          }
+        ]
+      },
+      {
+        "id": "coverage_e162e7e6014448d3",
+        "query": "Theo quy định pháp luật thì giấy vận tải có ý nghĩa và đóng vai trò gì trong hoạt động vận tải hàng hóa?",
+        "answer": "Giấy vận tải là giấy tờ xác nhận người lái xe đã nhận hàng hóa với số lượng, chủng loại, tình trạng để vận tải đến nơi trả hàng, đồng thời là bằng chứng của hợp đồng vận tải hàng hóa.",
+        "required_facts": [
+          {
+            "fact": "Giấy vận tải là giấy tờ để xác nhận việc người lái xe đã nhận hàng hóa với số lượng, chủng loại, tình trạng hàng hoá để vận tải đến nơi trả hàng và là bằng chứng của hợp đồng vận tải hàng hóa.",
+            "quote": "Giấy vận tải là giấy tờ để xác nhận việc người lái xe đã nhận hàng hóa với số lượng, chủng loại, tình trạng hàng hoá để vận tải đến nơi trả hàng; là bằng chứng của hợp đồng vận tải hàng hóa."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11548,
+    "completion_tokens": 741,
+    "total_tokens": 12289,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2233
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 24.16
+}

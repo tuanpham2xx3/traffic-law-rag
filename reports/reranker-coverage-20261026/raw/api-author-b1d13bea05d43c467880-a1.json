@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_4945a7611d55b21f",
+        "query": "khi nhan du ho so theo quy dinh tai Dieu 17 cua Thong tu nay thi co so dang kiem cap giay chung nhan kiem dinh va tem kiem dinh khi nao?",
+        "answer": "Cơ sở đăng kiểm cấp giấy chứng nhận kiểm định, tem kiểm định ngay trong ngày nhận đủ hồ sơ theo quy định tại Điều 17 của Thông tư này.",
+        "required_facts": [
+          {
+            "fact": "Cơ sở đăng kiểm cấp giấy chứng nhận kiểm định, tem kiểm định ngay trong ngày nhận đủ hồ sơ theo quy định tại Điều 17 của Thông tư này.",
+            "quote": "Cơ sở đăng kiểm cấp giấy chứng nhận kiểm định, tem kiểm định ngay trong ngày nhận đủ hồ sơ theo quy định tại Điều 17 của Thông tư này."
+          }
+        ]
+      },
+      {
+        "id": "coverage_47ddfd200ee160a0",
+        "query": "Cơ quan nào quy định chi tiết các hình thức đào tạo lái xe khác quy định tại khoản 2 Điều này?",
+        "answer": "Chính phủ quy định chi tiết các hình thức đào tạo lái xe khác quy định tại khoản 2 Điều này.",
+        "required_facts": [
+          {
+            "fact": "Chính phủ quy định chi tiết các hình thức đào tạo lái xe khác quy định tại khoản 2 Điều này.",
+            "quote": "Chính phủ quy định chi tiết các hình thức đào tạo lái xe khác quy định tại khoản 2 Điều này;"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11654,
+    "completion_tokens": 403,
+    "total_tokens": 12057,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3384
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 32.0
+}

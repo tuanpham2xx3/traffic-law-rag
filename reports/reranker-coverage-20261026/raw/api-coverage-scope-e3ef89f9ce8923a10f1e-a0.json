@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_2af3b557d8571349",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung câu trả lời được hỗ trợ đầy đủ và chính xác từ đoạn trích nguồn; giải đáp đúng phạm vi giấy tờ cần kê khai và nộp tại cơ quan đăng ký xe nơi ở mới.",
+        "defect": "none"
+      },
+      {
+        "id": "coverage_443d08aaa3ce2340",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung câu trả lời phản ánh đầy đủ và chính xác thời hạn hiệu lực (15 ngày) và quy định gia hạn (một lần tối đa không quá 15 ngày) theo đúng văn bản nguồn được cung cấp.",
+        "defect": "none"
+      },
+      {
+        "id": "coverage_586778d8dbd1c177",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Câu trả lời nêu đúng và đủ đặc điểm về điểm ra, vào cũng như hàng rào bảo vệ và trang thiết bị phục vụ của đường cao tốc dựa trên nguồn trích dẫn.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8081,
+    "completion_tokens": 324,
+    "total_tokens": 8405,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1486
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 37.97
+}

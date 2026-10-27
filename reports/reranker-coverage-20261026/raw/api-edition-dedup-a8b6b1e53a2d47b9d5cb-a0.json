@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_b5c24a56fb1446fa832b5922",
+        "relation": "distinct",
+        "reason": "The left query asks about the classification/types of parking lots, whereas the right query asks about the locations and purpose for constructing bus stations."
+      },
+      {
+        "id": "dedup_bdd4930bab69de0fd909bec3",
+        "relation": "distinct",
+        "reason": "The left query asks about the waiting time and conditions to restore points on a driving license, whereas the right query asks about the locations and purposes of constructing bus stations."
+      },
+      {
+        "id": "dedup_bf7a841d00f56cbb9205034c",
+        "relation": "distinct",
+        "reason": "The left query asks which facilities are required to have electric vehicle charging systems, whereas the right query asks where bus stations must be built and for what purpose."
+      },
+      {
+        "id": "dedup_cbe737112326a673bf2b6db9",
+        "relation": "distinct",
+        "reason": "The left query concerns who determines the specific price for inspection services and its ceiling limit, while the right query asks what components/costs are included in the price for vehicle record filing and document reprinting."
+      },
+      {
+        "id": "dedup_d86996f5a2f9e8e796f7e34b",
+        "relation": "distinct",
+        "reason": "The left query asks about the eligibility conditions for brand new cars to be exempted from initial inspection, whereas the right query asks who sets the specific prices for inspection/exemption services and the price ceiling."
+      },
+      {
+        "id": "dedup_eef7fde8310f77c3714415bd",
+        "relation": "distinct",
+        "reason": "The left query concerns general design and construction requirements for road construction investment projects, while the right query specifically concerns the locations where parking lots should be built."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7271,
+    "completion_tokens": 525,
+    "total_tokens": 7796,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1518
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.56
+}

@@ -1,0 +1,106 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_1::0027",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích chỉ bao gồm tiêu đề và tên các mục của biểu giá mà không có số liệu mức thu hay quy tắc pháp lý hoàn chỉnh.",
+        "atoms": []
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_13::khoan_1::diem_a::0092",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng và độc lập về các thành phần cấu thành đất của đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Thông tin pháp lý chính xác, trích dẫn đúng nguyên văn, xác định đầy đủ điều kiện và là nội dung mới chưa xuất hiện trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_14::khoan_1::diem_a::0098",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và rõ ràng nguyên tắc xác định đất bảo vệ, bảo trì đối với đường bộ có nền đắp ngoài đô thị.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung chuẩn xác theo đoạn trích, điều kiện đầy đủ và chưa có câu hỏi nào trong danh sách đề cập đến đường bộ có nền đắp."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_23::khoan_1::diem_a::0223",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Xác định rõ đèn tín hiệu giao thông là một loại báo hiệu đường bộ được lắp đặt.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trích xuất đúng sự thật pháp lý và câu chữ trong văn bản, chưa được khai thác trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_25::khoan_1::0262",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định hoàn chỉnh về các giai đoạn và mục đích của việc tổ chức giao thông đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định được trích dẫn chính xác, đầy đủ chủ thể và mục tiêu, hoàn toàn mới so với các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_33::khoan_1::0353",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về điều kiện cấp phép và tuân thủ Điều 32 khi thi công, sửa chữa đường bộ ở nơi giao cắt đồng mức hoặc đi chung với đường sắt.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung trích xuất chính xác nghĩa vụ phải được cấp phép theo pháp luật đường sắt, không bị trùng hoàn toàn với câu hỏi s500_0125 (chỉ hỏi về trách nhiệm cơ quan có thẩm quyền tại mặt cầu đi chung)."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung quy định tuân thủ Điều 32 khi thi công trên đường bộ đang khai thác được trích dẫn chuẩn xác, đầy đủ điều kiện và là quy định mới."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12430,
+    "completion_tokens": 1110,
+    "total_tokens": 13540,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3564
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 34.16
+}

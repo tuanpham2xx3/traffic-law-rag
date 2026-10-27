@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_0bfa062e9a96d187",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_bb800a9a6411fd9e"
+        ],
+        "reasons": [
+          "Nội dung câu hỏi được trả lời đầy đủ và chính xác từ nguồn được cung cấp.",
+          "Trích dẫn hoàn toàn khớp với câu chữ trong đoạn trích nguồn.",
+          "Câu hỏi phân biệt rõ ràng với các câu hỏi tương tự trong tập dữ liệu lân cận."
+        ]
+      },
+      {
+        "id": "coverage_ed5e74e476b02bd8",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_dda8241f0e840146"
+        ],
+        "reasons": [
+          "Nội dung câu hỏi trực tiếp hỏi về đối tượng được giáo dục kiến thức pháp luật và được nguồn trả lời cụ thể.",
+          "Trích dẫn khớp chính xác với nguồn.",
+          "Phân biệt với câu s500_0400 (hỏi về loại cơ sở giáo dục được tích hợp vào chương trình giảng dạy)."
+        ]
+      },
+      {
+        "id": "coverage_c9442ce6a235bad3",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_f68ecb663b952a15"
+        ],
+        "reasons": [
+          "Câu hỏi và câu trả lời hoàn toàn phù hợp và được chứng minh đầy đủ bởi nguồn cung cấp.",
+          "Trích dẫn khớp chính xác nguyên văn trong văn bản.",
+          "Ý định câu hỏi hỏi về chi phí đã bao gồm trong giá dịch vụ, phân biệt rõ ràng với các câu hỏi về mức thu cụ thể hay các khoản chưa bao gồm."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13649,
+    "completion_tokens": 664,
+    "total_tokens": 14313,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2635
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 25.83
+}

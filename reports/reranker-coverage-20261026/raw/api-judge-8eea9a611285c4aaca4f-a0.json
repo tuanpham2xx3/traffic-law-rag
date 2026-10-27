@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_7019616b3be6211a",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_66bb0b36737c9e70"
+        ],
+        "reasons": [
+          "Câu hỏi có thể được trả lời trọn vẹn từ nguồn được cung cấp.",
+          "Nội dung câu trả lời và sự kiện hoàn toàn khớp với câu chữ trong đoạn trích nguồn.",
+          "Phân biệt rõ ràng với các mục lân cận (s500_0472 và s500_0460 hỏi về cách sắp xếp/chằng buộc và báo hiệu hàng hóa)."
+        ]
+      },
+      {
+        "id": "coverage_21c17635937871b7",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_84cee9961436db39"
+        ],
+        "reasons": [
+          "Nội dung nguồn cung cấp đầy đủ các bước thực hiện chung của chủ xe khi đổi chứng nhận đăng ký, biển số xe qua dịch vụ công một phần hoặc trực tiếp.",
+          "Trích dẫn và sự kiện được hỗ trợ chính xác theo nguyên văn nguồn.",
+          "Phân biệt với mục s500_0266 (hỏi riêng trường hợp xe cải tạo, thay đổi màu sơn phải mang xe đến kiểm tra)."
+        ]
+      },
+      {
+        "id": "coverage_a7df8ff4365a1ccd",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_55819e5d8ed250a8"
+        ],
+        "reasons": [
+          "Câu hỏi được trả lời đầy đủ và trực tiếp từ nguồn trích dẫn.",
+          "Sự kiện có trích dẫn nguyên văn và nội dung được hỗ trợ chính xác.",
+          "Khác biệt rõ rệt với láng giềng s500_0206 (hỏi về các loại bãi đỗ xe thay vì các khu vực xây dựng bãi đỗ xe)."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14110,
+    "completion_tokens": 725,
+    "total_tokens": 14835,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2921
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 45.47
+}

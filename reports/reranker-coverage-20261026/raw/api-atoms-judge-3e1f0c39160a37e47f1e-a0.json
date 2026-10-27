@@ -1,0 +1,135 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-DUONGBO-2024::dieu_47::khoan_5::0473",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và độc lập về thẩm quyền phê duyệt điều chỉnh tiểu dự án và trách nhiệm của cơ quan chủ trì khi tách dự án.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0451"
+            ],
+            "reason": "Nội dung điều kiện cấp quyết định đầu tư được phê duyệt điều chỉnh tiểu dự án, dự án thành phần đã được trả lời chính xác tại s500_0451."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0160"
+            ],
+            "reason": "Nội dung trách nhiệm của cơ quan chủ trì khi quyết định tách dự án đã được bao quát trọn vẹn tại s500_0160."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_48::khoan_2::diem_a::0476",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ về phương án nhà đầu tư đề xuất điều chỉnh dự án đầu tư mở rộng, nâng cấp đường cao tốc đối với dự án PPP.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0397"
+            ],
+            "reason": "Trùng khớp hoàn toàn với câu hỏi và câu trả lời trong s500_0397 về phương án nhà đầu tư đề xuất điều chỉnh dự án."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_48::khoan_2::diem_b::0477",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ về phương án Nhà nước tổ chức lập dự án đầu tư mở rộng, nâng cấp đường cao tốc và ngoại lệ loại trừ trùng lặp.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0174"
+            ],
+            "reason": "Đã được bao hàm trọn vẹn cả về hình thức lập dự án lẫn trường hợp loại trừ trùng lặp tại s500_0174."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_50::khoan_2::diem_b::0491",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về quản lý nguồn thu từ nhượng quyền và tiền phí trong thời gian thực hiện hợp đồng chuyển nhượng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định về nghĩa vụ nộp số tiền nhận nhượng quyền vào ngân sách nhà nước chưa được đề cập trong câu hỏi hiện có nào."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0329"
+            ],
+            "reason": "Nội dung tiền phí thu được trong thời gian thực hiện hợp đồng chuyển nhượng không phải nộp ngân sách (kèm ngoại lệ) đã được hỏi và trả lời tại s500_0329."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_a::0531",
+        "source_complete": true,
+        "needs_external_context": true,
+        "reason": "Quy định có dẫn chiếu tới các nội dung thông tin tại khoản 2, điểm a, b, c khoản 3 và phương tiện truyền thông tại điểm a khoản 4 của Điều 54.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0005"
+            ],
+            "reason": "Trách nhiệm cung cấp thông tin của người quản lý, sử dụng đường cao tốc cho các đối tượng liên quan đã được trả lời tại s500_0005."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_b::0532",
+        "source_complete": true,
+        "needs_external_context": true,
+        "reason": "Quy định có dẫn chiếu đến phương tiện truyền thông quy định tại điểm a khoản 4 Điều 54.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0120"
+            ],
+            "reason": "Nội dung thông tin Cảnh sát giao thông phải cung cấp và các bên tiếp nhận đã được giải quyết đầy đủ tại s500_0120."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12546,
+    "completion_tokens": 1393,
+    "total_tokens": 13939,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2837
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 30.95
+}

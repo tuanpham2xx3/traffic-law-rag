@@ -143,6 +143,13 @@ def _request_batches(batches,stage,attempt,prompt_prefix):
 def _batches(rows):return [rows[i:i+3] for i in range(0,len(rows),3)]
 
 
+def author_packet(slot,record):
+    return {**slot,'id':slot['slot_id'],
+        'previous_attempt_errors':[a.get('errors',[]) for a in record['attempts'].values()],
+        'generation_scope_policy':{'version':'pilot-lessons-v1','partial_legal_item':'::diem_' in slot['source_id'],
+            'guidance':'Ask only the explicit scenario supported by assigned facts. A single legal item must not become a request for all types, all conditions or the entire procedure. Include relevant exceptions present in runtime_passage, or narrow the question explicitly. Unresolved references must not be represented as a complete answer. This is author guidance only, not extra runtime legal evidence.'}}
+
+
 def _export(state,selected,command):
     positives=[r['positive'] for r in state['records'].values() if r['status']=='accepted_positive']
     (ROOT/'positives-new.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in sorted(positives,key=lambda r:r['id'])),encoding='utf-8')
@@ -200,7 +207,7 @@ def run(command,max_slots=50):
             for slot in selected:
                 record=state['records'][slot['slot_id']]
                 if record['status']!='pending' or key in record['attempts']:continue
-                authors.append({**slot,'id':slot['slot_id'],'previous_attempt_errors':[a.get('errors',[]) for a in record['attempts'].values()]})
+                authors.append(author_packet(slot,record))
             for batch,raw,provenance in _request_batches(_batches(authors),'author',attempt,AUTHOR):
                 cases=extract_unique(raw.get('response',{}),'cases',{s['id'] for s in batch}) if raw.get('ok') else {}
                 for packet in batch:

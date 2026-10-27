@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_c0323fbb8aa1ea4c",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_03269ffad74d7437"
+        ],
+        "reasons": [
+          "Query is directly answerable from the visible source text.",
+          "The required fact is completely supported with an exact verbatim quote.",
+          "Style matches noisy formatting, distinct from existing neighbors, and covers the assigned atom."
+        ]
+      },
+      {
+        "id": "coverage_2bf63f8187612cc7",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_1034b678b2a835cc"
+        ],
+        "reasons": [
+          "Query is directly answerable from the visible source text.",
+          "The required fact is supported by an exact verbatim quote.",
+          "The answer is accurate and complete, style is natural language, and it is distinct from neighbor queries."
+        ]
+      },
+      {
+        "id": "coverage_773e0c81158df3ae",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_78dec75ab779ae06"
+        ],
+        "reasons": [
+          "The question is answerable directly from the visible text without external context.",
+          "The required fact is supported by an exact quote from the source.",
+          "Style is natural language, scope matches the assigned atom, and it is distinct from neighbor questions."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13567,
+    "completion_tokens": 598,
+    "total_tokens": 14165,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2225
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 22.55
+}
