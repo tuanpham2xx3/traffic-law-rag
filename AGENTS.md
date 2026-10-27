@@ -1,6 +1,7 @@
 ## graphify
 
 - Khi audit thấy dòng dẫn chiếu như “Điều42, Điều43…” bị nhận thành heading, phải kiểm canonical article/source-group/split và các mẫu đã dùng chunk đó; không chỉ sửa nhãn câu mới. Không khẳng định lỗi OCR nội dung nếu lỗi được xác minh là cấu trúc parser. Giữ edition cũ bất biến, tạo mapping/revision mới và rejudge dữ liệu ảnh hưởng trước khi bỏ khóa nguồn. Thiếu group không tự chứng minh heldout leakage: phải đối chiếu cả Gold-blocked registry.
+- Khi sửa nguồn làm một mẫu chuyển về family Gold/heldout, phải loại mẫu đó khỏi TRAIN dù quote vẫn đúng hoặc có thể tách nhiều positive. Bằng chứng xung đột family trong dataset không tự chứng minh model production đã được train bằng mẫu đó; phải kiểm lineage training riêng trước khi kết luận contamination của model. Không tái sử dụng tên/nhãn Điều cũ để giữ eligibility.
 
 ## Ghi nhớ trao đổi và thông báo sớm
 
@@ -32,6 +33,7 @@ Mỗi mẫu phải lưu câu hỏi tự nhiên, intent/topic/style, từng requi
 - LLM judge PASS chỉ tạo nhãn Silver, không chứng nhận đúng 100%. Giữ raw response, packet/hash, reviewer và phiên bản; Codex duyệt phải ghi Codex, không giả kết quả Gemini/API.
 - Khi resume/freeze, không tin riêng cờ `qualified`, `accepted` hoặc `PASS` trong file tổng hợp: dựng lại quyết định từ packet/raw, model/prompt/revision hiện hành và đầy đủ ID nguồn. Boolean phải đúng kiểu (`"false"` không phải false, boolean không được dùng làm index). Artifact duyệt semantic và split/registry phải được kiểm hash, không được bỏ qua bằng một ghi chú duyệt cuối chung chung. Bộ đếm lỗi provider phải sống qua restart; chỉ reset theo kết quả thành công thật hoặc recovery có ghi bằng chứng.
 - Đủ 500 positive không đồng nghĩa train-ready. Chỉ mở train khi audit nhãn/nguồn/token/split đạt, có validation/test độc lập và baseline trên cùng giao thức đánh giá. Chỉ đưa model lên VPS sau khi validation, ONNX/INT8 parity và tài nguyên đạt gate; không thay production để thử dữ liệu chưa nghiệm thu.
+- Phân biệt hợp đồng reranker với dữ liệu sinh câu trả lời: mẫu reranker có query + required facts/quotes + passage vẫn có thể hợp lệ khi thiếu prose `answer`. Reviewer phải kiểm query/facts/scope và không từ chối chỉ vì `answer=null`; nếu có answer thì vẫn kiểm đầy đủ. Trước chạy hàng loạt phải thống kê field thiếu và thử packet đại diện từng schema. Khi sửa prompt/hợp đồng, tạo revision mới, giữ raw cũ và tính chung budget đã dùng; không âm thầm sửa verdict hoặc bịa answer để lấp field.
 
 ## graphify — hướng dẫn sử dụng
 

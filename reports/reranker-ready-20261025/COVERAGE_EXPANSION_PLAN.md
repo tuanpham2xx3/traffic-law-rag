@@ -2,6 +2,18 @@
 
 ## Trạng thái chốt 2026-10-27: STOP_NOT_MET_SOURCE_INTEGRITY
 
+### Tiếp tục được người dùng giao sau checkpoint4bdd09dc — rejudge edition riêng
+
+Ruling: yêu cầu “làm đi” sau đề xuất mở lượt duyệt riêng cho phép thực thi revision mới; giữ budget400/6M vàsourcehold cũ nguyên vẹn. Revision `../reranker-rejudge-20261027` có trần riêng **1.000 request /12M reportedtokens**,2worker,600s/request,2attempt/packet,3providerfail liên tiếp thìSTOP. Đây là budget điều phối, không phải quota provider hay chi phí bảo đảm. Không tự tăng trần khi hết, không fake usage/response; pendingreceipts giữ reservation qua restart.
+
+Đã đóng4mapping:3đích duy nhất chờrejudge, s500_0394 nguồn thựcĐiều47 thuộcGold→loạiTRAIN. `relations-v2` kiểm70Goldhashes,142families,61exactlinks+230lexicallinks,giữoldgroupunions vàdomainTT13road-only. Chỉ280nguồn cấu trúc/phạm vi đủ đề xuấtrejudge; chưatrainadmitted. Các conflict/unknown/foreignorigin/heldout bịexclude/quarantine, không tựchuyểntrain.
+
+Queue thực tế354=326baseline+28mới;111/465quarantine với lýdo (97sourcegate,13priorCodexnonPASS,1Goldconflict), không coi111là111câu sai. Query/answer/facts khôngviếtlại; pair384/tokenizerv2 quotechecked, priorrecordhash vàsourceversionmới. CờscopePASS chỉSilver; khôngđèCodexveto.
+
+Luồng tự động: R1 scope354/packetbatch3 vàrawprovenanceaudit → R2 chỉscopeadmitted dùngsourcepool280 để rejudge mapped oldnegativepairs +mining thật bổ sungtối thiểu2distinctnone/query; partial/full/uncertain khôngnegative → R3finite semantic/Goldneighbor audit giữuncertainexcluded → R4freeze draft với hashes vàđếm đạtcácgate. Mọi bước FAIL thường thì sửa/retryđúng2attempt, xongchuyểnbước; STOP nếuprovider/budget/sourceintegrity thật. Khôngsinhcâu mới/train/deploy trongrevisionnày. Nếu cuối khôngđủ550 thì báo STOP_NOT_MET_TARGET550 và coverageworkload mới, khôngnhồi/paraphrase đểđủ số. Independentvalidation/test vàbaselinecùngprotocol vẫnkhóa train.
+
+Ruling contractfix: baseline reranker có290/354proseanswer null; đây không tự là lỗi facts. Đã dừng cấp request mới R1v1 khi thấy judge từchối chỉ vìanswerblank. Root `contract-stop.json` giữ nguyên raw/usage, khôngdùngverdictv1. Chạy R1v2 tại `reranker-rejudge-20261027/scope-v2` với prompt làm rõ proseansweroptional, query/facts/quotes vàsourcekhôngđổi. `billing.json` tính cảparent+child raw vào cùng1000/12M, khôngresetbudget hoặc bộđếmlỗiprovider. Chỉ3attempt tự ý khôngđược phép; sốattempt2 áp dụng từngpacket/promptrevision. Hợp đồngv2 phải qua packetrepresentative kiểm thủ công trước mở toànwave.
+
 Trạng thái IN_PROGRESS phía dưới là lịch sử. Campaign này dừng đúng gate toàn vẹn nguồn: đoạn Điều45 NĐ168 bị gán Điều42, làm sai canonical family/split; đã xác minh trên Markdown nguồn và tái hiện regex hiện tại. Không sửa corpus/split đã khóa tại chỗ. Bằng chứng: `../reranker-coverage-20261026/source-integrity-hold.json`, `source-integrity-source-verification.json`, `parser-source-integrity-repro.json`, `audit-summary.json` và `REPORT.md` cùng thư mục. Không tuyên bố OCR sai nội dung hoặc đã có heldout leakage khi chưa đủ bằng chứng.
 
 Kết quả:89 lượt sinh,87 positive sơ bộ; checkpoint lịch sử429 không còn được chứng nhận để train. Root audit giữ378 cũ bất biến, khóa87 mới, train_admitted=0. 145 test phần mềm PASS; không phải độ chính xác mô hình. 326 request/4.758.809 reported tokens, chưa hết budget nhưng không được tiêu thêm trên nguồn sai. Mục tiêu550 CHƯA ĐẠT.

@@ -188,12 +188,13 @@ def run():
     previous=json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else None
     validate_resume(previous,fixed,hashes);campaign.write(manifest,{'fixed':fixed,'positive_hashes':hashes})
     path=ROOT/'negative-new-state.json';state=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'rows':{}}
+    resume_tokenizer=Tokenizer.from_file(str(TOKENIZER))
     for entry in state['rows'].values():
         job=entry['job'];p=next((p for p in positives if p['id']==job['query_id']),None)
         if not p or job['query']!=p['query'] or job['fact_revision_sha256']!=p['fact_revision_sha256']:raise ValueError('Stale negative positive revision')
         s=byid.get(job['candidate_chunk_id'])
         if not s or s.get('split')!='train' or s.get('status')!='structural_pending_semantic':raise ValueError('Stale/nontrain negative source')
-        rebuilt=build_job(p,s,job['lexical_score'],job['mining_kind'],Tokenizer.from_file(str(TOKENIZER)))
+        rebuilt=build_job(p,s,job['lexical_score'],job['mining_kind'],resume_tokenizer)
         if campaign.digest(rebuilt)!=entry.get('job_sha256'):raise ValueError('Stale negative runtime/source packet')
     pool=candidate_pool(inventory)
     if not pool:raise ValueError('Empty train candidate pool')
