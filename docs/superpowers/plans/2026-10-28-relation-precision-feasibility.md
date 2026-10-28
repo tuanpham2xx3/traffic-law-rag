@@ -33,3 +33,26 @@ evidence. Gold bans and exact/near-duplicate constraints remain in force.
 - Provider/budget failure records its real status and locks further calls.
 - Completion of this checkpoint means evidence and a next action are recorded,
   not that the 350-unit/550-query dataset is train-ready.
+
+## Source-backed revision requirements
+
+The following cases were checked directly against candidate-v5 text by Codex:
+
+- `08-VBHN-BTC-2023::dieu_3::0007` says `Điều 1 Thông tư số
+  55/2022/TT-BTC`. Its current internal edge targets the consolidated document's
+  own Article 1; a revised resolver must identify TT55 as the named target.
+- `LAW-DUONGBO-2024::dieu_84::khoan_4::0748` says `Điều 51 của Luật
+  Điện lực số 28/2004/QH11`. Its current internal edge targets Road Law
+  Article 51; the named Electricity Law is outside this candidate inventory.
+  Record an external dependency and keep affected data quarantined.
+
+A new resolver must test explicit foreign-document scope before treating a
+number as a same-document reference. Repeated article numbers inside quoted
+amendment text require the enclosing amendment target, not the hosting law.
+Unresolved scope remains quarantined. Generic document mentions are advisory
+review candidates; their removal requires a reviewed, precise contract and a
+fresh split audit. Existing prior groups, explicit Gold bans, exact duplicates
+and verified amendment dependencies must remain preserved.
+
+No source/corpus text is changed by this revision proposal. This is a relation
+mapping issue, not a verified OCR-content defect.

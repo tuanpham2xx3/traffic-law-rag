@@ -81,3 +81,31 @@ source-backed exception feasibility revision; bulk generation remains blocked
 until its allocation target becomes feasible. Prefer Gemini workers for source
 reading and first-pass reviews, retain deterministic validation and independent
 review before admission.
+
+## Relation precision advisory checkpoint — completed
+
+Plan: `docs/superpowers/plans/2026-10-28-relation-precision-feasibility.md`.
+Artifacts: `P1-relation-precision-v1/` (packets, immutable receipts, raw
+author/judge responses, validation, summary and manifest).
+
+Actual 9router usage: 2 requests, 37,793 prompt + 3,288 completion =
+41,081 reported total tokens. Both separate same-model calls classify 11/12
+targeted witnesses generic/ambiguous and 1/12 a specific dependency; zero
+ID/schema/exact-quote validation errors and zero classification disagreements.
+This targeted sample is not a corpus precision estimate, and same-model
+judges may share mistakes. Cumulative completed pilots: 4 requests and
+79,526 reported tokens. No edge or eligibility was changed.
+
+Codex directly verified two wrong-target source references against raw text:
+08VBHN Article 3 mentions TT55 Article 1, and Road Law Article 84 mentions
+Electricity Law Article 51. The current regex assumes the hosting document.
+This verifies a relation-mapping defect, not an OCR-content defect.
+
+Gate: `SILVER_RELATION_PRECISION_ADVISORY`; the current allocation remains
+`STOP_NOT_MET_FEASIBILITY_DEFAULT_CAP`. The next locked implementation is a
+scoped reference resolver in a new relation edition: explicit foreign-document
+scope first, enclosing amendment target second, same-document resolution only
+with sufficient context; unknown targets quarantined. Retain Gold bans,
+verified amendment relations, exact/near duplicate controls and old group
+closures. No bulk authoring or train admission until the revised graph passes
+independent source/leakage review and feasibility is recomputed.

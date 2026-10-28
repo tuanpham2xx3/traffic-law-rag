@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "edge-5add730553a8c4fa6bda",
+        "classification": "generic_or_ambiguous",
+        "source_quote": "Điều 1 Thông tư số 55/2022/TT-BTC",
+        "reason": "The source references Điều 1 of external document Thông tư số 55/2022/TT-BTC rather than Điều 1 of the same document (08-VBHN-BTC-2023).",
+        "confidence": "high",
+        "advisory_only": true
+      },
+      {
+        "id": "edge-8f054f47e947ce3b0714",
+        "classification": "generic_or_ambiguous",
+        "source_quote": "Điều 51 của Luật\nĐiện lực số 28/2004/QH11",
+        "reason": "The source explicitly references Điều 51 of Luật Điện lực số 28/2004/QH11, not Điều 51 of LAW-DUONGBO-2024.",
+        "confidence": "high",
+        "advisory_only": true
+      },
+      {
+        "id": "edge-0594b4579da382f4b73c",
+        "classification": "generic_or_ambiguous",
+        "source_quote": "điểm b khoản 9 Điều 3 của Luật này",
+        "reason": "The reference to Điều 3 is situated within the amended text of Luật Đầu tư theo phương thức đối tác công tư ('của Luật này'), not Điều 3 of LAW-DUONGBO-2024.",
+        "confidence": "high",
+        "advisory_only": true
+      },
+      {
+        "id": "edge-068a657d127859b171b3",
+        "classification": "generic_or_ambiguous",
+        "source_quote": "Sửa đổi, bổ sung điểm b khoản 4 Điều 70",
+        "reason": "The source amends Điều 70 of Luật Đầu tư theo phương thức đối tác công tư, not Điều 70 of LAW-DUONGBO-2024.",
+        "confidence": "high",
+        "advisory_only": true
+      },
+      {
+        "id": "edge-3bdef868e39ee87eb65b",
+        "classification": "generic_or_ambiguous",
+        "source_quote": "Sửa đổi, bổ sung khoản 4 Điều 45",
+        "reason": "The source amends Điều 45 of Luật Đầu tư theo phương thức đối tác công tư, not Điều 45 of LAW-DUONGBO-2024.",
+        "confidence": "high",
+        "advisory_only": true
+      },
+      {
+        "id": "edge-fbb885aef4dd0d8737e0",
+        "classification": "generic_or_ambiguous",
+        "source_quote": "Sửa đổi, bổ sung điểm b khoản 4 Điều 52",
+        "reason": "The source amends Điều 52 of Luật Đầu tư theo phương thức đối tác công tư, not Điều 52 of LAW-DUONGBO-2024.",
+        "confidence": "high",
+        "advisory_only": true
+      },
+      {
+        "id": "edge-2fe6cbf16440fb8adaee",
+        "classification": "required_source_dependency",
+        "source_quote": "Khoản này được sửa đổi, bổ sung theo quy định tại Điều 1 Thông tư số 55/2022/TT-BTC, có hiệu lực kể từ ngày 08 tháng 10 năm 2022.",
+        "reason": "The source specifically identifies and relies upon Điều 1 of Thông tư số 55/2022/TT-BTC as the legal basis for amending this provision.",
+        "confidence": "high",
+        "advisory_only": true
+      },
+      {
+        "id": "edge-9a158a634c21dda8224c",
+        "classification": "generic_or_ambiguous",
+        "source_quote": "Thông tư số 238/2016/TT-BTC",
+        "reason": "The source text references Thông tư số 238/2016/TT-BTC as a whole in its explanatory notes without specifying Điều 1.",
+        "confidence": "high",
+        "advisory_only": true
+      },
+      {
+        "id": "edge-e6bc99821895c109cec3",
+        "classification": "generic_or_ambiguous",
+        "source_quote": "Thông tư số 13/2025/TT-BCA",
+        "reason": "The source references Thông tư số 13/2025/TT-BCA generally as a prior amending document without identifying or requiring Điều 1 of that Circular.",
+        "confidence": "high",
+        "advisory_only": true
+      },
+      {
+        "id": "edge-f902284b26a48a697f8c",
+        "classification": "generic_or_ambiguous",
+        "source_quote": "Thông tư số 79/2024/TT-BCA",
+        "reason": "The source only cites Thông tư số 79/2024/TT-BCA document-wide as the act being amended, with no specific mention of Điều 1.",
+        "confidence": "high",
+        "advisory_only": true
+      },
+      {
+        "id": "edge-4d760398558fa7dc78ac",
+        "classification": "generic_or_ambiguous",
+        "source_quote": "Thông tư số 79/2024/TT-BCA",
+        "reason": "The source chunk contains a general heading mentioning Thông tư số 79/2024/TT-BCA as a whole, providing insufficient context or specificity to establish a dependency on Điều 1.",
+        "confidence": "high",
+        "advisory_only": true
+      },
+      {
+        "id": "edge-3466ac653e4e8d0982f8",
+        "classification": "generic_or_ambiguous",
+        "source_quote": "Thông tư số 13/2025/TT-BCA",
+        "reason": "The source mentions Thông tư số 13/2025/TT-BCA at the document level without specifically pointing to or depending on Điều 1.",
+        "confidence": "high",
+        "advisory_only": true
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 18443,
+    "completion_tokens": 1644,
+    "total_tokens": 20087,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6361
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 55.69
+}
