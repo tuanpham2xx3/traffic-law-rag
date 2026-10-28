@@ -36,10 +36,10 @@
 
 **Interfaces:** `load_registry(path) -> PipelineRegistry`; `PipelineHarness.validate()`; `PipelineHarness.status()`; `PipelineHarness.run(resume: bool, max_stages: int | None) -> RunResult`.
 
-- [ ] Write failing behavior tests for schema/path safety, dependency order, atomic ledger, lock contention, PASS gate validation, pinned-input drift, timeout, and resume.
-- [ ] Run tests and verify failure because the engine does not exist.
-- [ ] Implement the minimum standard-library engine.
-- [ ] Run the focused tests and commit Task 1.
+- [x] Write failing behavior tests for schema/path safety, dependency order, atomic ledger, lock contention, PASS gate validation, pinned-input drift, timeout, and resume.
+- [x] Run tests and verify failure because the engine does not exist.
+- [x] Implement the minimum standard-library engine.
+- [x] Run the focused tests and commit Task 1.
 
 ### Task 2: Balanced-plan registry and CLI
 
