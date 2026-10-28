@@ -22,3 +22,12 @@ def test_recovery_rebuilds_completed_labels_from_actual_prior_raw():
     assert len(result['completed_families'])==19
     assert result['unprocessed_families']==40
     assert all(p['train_admitted'] is False for p in result['propositions'])
+
+
+def test_recursive_recovery_retains_all_judged_facts_and_unjudged_author():
+    from pathlib import Path
+    result=recover_completed(Path('reports/reranker-balanced-v1/P2-propositions-v5'))
+    assert len(result['propositions'])==287
+    assert len(result['completed_families'])==53
+    assert result['unprocessed_families']==6
+    assert len(result['pending_authors'])==0
