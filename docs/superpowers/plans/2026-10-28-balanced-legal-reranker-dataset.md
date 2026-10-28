@@ -10,6 +10,17 @@
 
 **Spec:** `docs/superpowers/specs/2026-10-28-balanced-legal-reranker-dataset-design.md`
 
+## Execution readiness checkpoint — 2026-10-28
+
+- Design/spec and task gates are implementation-ready.
+- The pipeline is **not yet unattended-run ready**: all nine plan-specific stage scripts are still to be implemented.
+- `tools/ops/plan_supervisor.py` belongs to the older bounded-demo flow and only reports the next ledger action; it does not execute commands, resume stages, enforce a process lock, or validate this plan's dependency hashes.
+- Existing reusable primitives already cover immutable request receipts, shared API budget locking, provider failure persistence, source-hash gates, and explicit `STOP_*` outcomes.
+- Before Task 1, bootstrap a plan-specific runner with: a machine-readable stage registry, dependency/hash preflight, single-process lock, atomic checkpoint ledger, PASS/STOP gate validation, resume semantics, and command/artifact/metric recording.
+- A supervisor may run implemented deterministic stages, but must not fabricate missing code, silently rewrite pinned artifacts, or turn an ordinary failure into PASS.
+
+**Readiness verdict:** `PASS_PLAN_DESIGN`; `STOP_NOT_MET_UNATTENDED_HARNESS` until the bootstrap runner and its tests pass.
+
 ## Global Constraints
 
 - Không ghi đè frozen299, candidate-v5, relations-v2 hoặc manifest đã pin.
