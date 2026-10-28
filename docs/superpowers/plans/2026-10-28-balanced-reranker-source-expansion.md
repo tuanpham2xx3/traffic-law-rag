@@ -178,6 +178,55 @@ valid packets; it does not reset counters. See PROGRESS.md and wave checkpoint
 for current status. Cleanup of normative text/forms/tables remains before S4;
 all new train admission remains locked.
 
+### Bounded line-binding recovery revision
+
+Wavev2 finished at188/211 valid image reviews. The23 missing pages mostly have
+free-form original strings that differ from the actual OCR input. Keep legacy
+raw responses and exact-quote verdicts unchanged. Try a separate line-binding
+contract only on those failed pages: model selects integer line ranges from a
+packet bound to PDF/text/image hashes; code derives the exact original span.
+Require document/page/packet identity, strict range types/bounds, no overlapping
+edits, raw receipts, and numeric-change warnings. Derived originals are labeled
+as packet-derived, never claimed as model quotations. A valid packet does not
+certify semantic correctness or cleanliness; manual source review stays locked.
+
+Carry all prior wave reservations forward, including unknown usage and
+above-reservation reported usage. The cumulative limit remains300 requests/3M
+token reservations. Target23 missing pages with at most one schema revision;
+do not regenerate the188 valid reviews. PASS permits review drafts only.
+Malformed/wrong-source packets remain blocked; budget exhaustion is a controlled
+STOP. No query/proposition generation or TRAIN admission is opened by this step.
+
+TT73 is now explicitly held as Gold-linked through TT13 Article11 and cannot
+count toward new TRAIN capacity under the frozen registry. Other sources need
+their own relation/duplicate/split audit; identity novelty alone is insufficient.
+
+### Remaining-source image-review tranche
+
+The line-bound recovery produced23/23 structurally valid proposals, with no
+source/packet identity bypass. This is not a cleanliness/semantic PASS. Preserve
+the legacy v1 prompt packets and validate them with their original version.
+Prompt v2 additionally directs removal of signature/stamp metadata, preservation
+of legal numbers/conditions and real tables, and non-spam blank-form placeholders.
+
+Proceed through the13 remaining physical PDFs/931 pages in S1-discovery-v4.
+Read-only preflight must verify all PDF hashes, actual page counts, unique raw
+source manifests, raw doc/page identities and931 raw-page bindings. New runner:
+`python -m tools.ops.run_remaining_source_ocr_wave` (preflight-only supported).
+Carry prior245 requests/2440000 reserved tokens forward. Enlarge the cumulative
+review-wave envelope to1500 requests/15M token reservations for this larger
+931-page scope; this is an internal reservation budget, not provider quota or
+an asserted invoice. The two initial pilot-document usages remain separately
+reported. Never reset prior reservations to make a restart pass.
+
+Use3 workers,160dpi,2 attempts per page, packet/raw response receipts and
+per-page checkpoints. Three consecutive provider HTTP401/403/429/503 or timeout
+failures open the circuit; only a real API success resets that counter. Provider
+unavailability does not establish exhausted quota. Source hashes/physical pages
+and pending manual review remain mandatory; outputs are proposals, not clean
+corpus admission. The next locked stage is residual/source/table/form cleanup,
+then a combined full manual-review edition, before S4 or any TRAIN admission.
+
 ## Explicitly deferred
 
 - Query generation, negative mining, reranker training and Colab export.

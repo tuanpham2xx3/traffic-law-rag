@@ -8,7 +8,7 @@ Status: discovery checkpoint; no source in this matrix is automatically train-el
 | Road-traffic safety rules | already covered plus expansion candidate | `36/2024/QH15` covered; `151/2024/NĐ-CP` lineage downloaded for implementing details |
 | Administrative sanctions and licence points | already covered / Gold-blocked | `168/2024/NĐ-CP`; do not reuse for TRAIN |
 | Registration and plates | already covered plus fee expansion | `79/2024/TT-BCA` Gold-blocked; `155/2025/TT-BTC` is a separate fee candidate |
-| Patrol, control and violation handling | independent expansion candidate | `73/2024/TT-BCA` |
+| Patrol, control and violation handling | Gold-linked amendment lineage, TRAIN blocked | `73/2024/TT-BCA` is explicitly amended by canonical TT13 Article11, whose14 chunks and frozen registry component are Gold-blocked; cleanup may continue, capacity may not count it |
 | Driving tests, licence issuance/exchange and international licences | independent expansion candidate | `12/2025/TT-BCA` downloaded |
 | Driver training and legal-knowledge certificates | independent expansion lineage | `14/2025/TT-BXD` + `17/2026/TT-BXD` downloaded |
 | Vehicle load, road-size limits and permits | independent expansion lineage | `12/2025/TT-BXD` + `19/2026/TT-BXD` downloaded |
@@ -22,3 +22,8 @@ Status: discovery checkpoint; no source in this matrix is automatically train-el
 | Public forms and appendices | separate supporting material | never count blank forms as normative proposition coverage |
 
 Official discovery evidence and dates are recorded in the two downloader configs and immutable source ledgers. Relation, duplicate, amendment and Gold closure still precede OCR and proposition authoring.
+
+2026-10-28 correction: TT73's initial candidate disposition was replaced after
+source/canonical-family/split/component-registry verification, recorded in
+`source-relation-dispositions-v1.json`. No TRAIN item had been admitted. OCR
+cleanup is a separate source-review activity; this does not release Gold bans.

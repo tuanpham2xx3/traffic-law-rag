@@ -299,3 +299,40 @@ failures, not confirmed quota exhaustion. The next action is to finish ND67,
 recover only missing pages with source-backed review, then clean remaining
 residuals/real tables/forms before the full manual-review edition. The2-file
 HTML is a pilot and must never be reported as all18 PDFs cleaned.
+
+### Page-review recovery checkpoint
+
+Wavev2 ended at ND15643/44, TT7338/41, ND67107/126:188/211 valid legacy image
+reviews. Twenty-three pages failed quote reproduction. A separate explicit
+line-binding contract was implemented and tested: source PDF/text/image hashes,
+strict document/page/packet identity and integer line bounds, no overlaps,
+exact packet-derived originals/offsets, numeric-change flags, manual review true
+and train admission zero. It does not weaken/relabel legacy quote failures.
+New proposal support is `packet_line_range`, deliberately not automatic image
+certification; the existing auto-patch policy leaves such proposals unresolved.
+
+`review-wave-v3-line-binding/checkpoint.json` reached
+`PASS_LINE_BINDING_PROPOSALS_PENDING_SOURCE_REVIEW`:23/23 valid proposals in26
+new calls, cumulative245 requests/2440000 token reservations. Main inspected
+four source images and representative proposals. Proposals can restore unwanted
+signer/stamp metadata, so protocol PASS must not be confused with clean text.
+Prompt v2 addresses that cleanup policy and retains explicit v1 compatibility.
+All211 pages now have review/proposal artifacts; only the2 pilot files were
+fully source-image checked and prepared for manual review.
+
+Read-only remaining-source preflight passed13 PDFs/931 pages/931 raw bindings;
+ledger hash626a50fae1a83051fbf8b61941aeb96e55567523964b65d38c5158603f8869ff.
+Remaining runner/tests and line-helper tests were independently implemented,
+then main read and integrated them. Fresh full focused run:156 tests passed.
+The next approved tranche raises the cumulative envelope to1500 requests/15M
+reservations, retains prior245/2440000, and runs only those13 PDFs. Per-page
+raw receipts, provider circuit and final REPORT.md preserve progress even if
+the chat is not being polled. No claim of all18 files clean is authorized.
+
+Canonical/source relation check also verified TT13 Article11 explicitly amends
+TT73. All14 related chunks join the frozen Gold-blocked component registry
+(component08-VBHN-BTC-2023::dieu_1;109 Gold members). This does not assert TT13
+Article11 itself is a direct Gold member or production contamination. TT73 is
+held from TRAIN; OCR cleanup may continue. Exact quote and all three input
+hashes were verified in `source-relation-dispositions-v1.json`. Other candidate
+sources remain subject to their own relation/duplicate/split audit.
