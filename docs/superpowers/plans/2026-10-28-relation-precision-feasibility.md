@@ -56,3 +56,27 @@ and verified amendment dependencies must remain preserved.
 
 No source/corpus text is changed by this revision proposal. This is a relation
 mapping issue, not a verified OCR-content defect.
+
+## Authorized implementation and harness continuation
+
+Execute the scoped resolver as revision v3 with regression tests for both
+verified wrong-target cases. Preserve all metadata amendment dependencies,
+prior groups and duplicate controls; generic document-scope closures remain
+conservative until separately reviewed. Do not use the twelve advisory labels
+as a global edge-removal rule.
+
+Use `tools/ops/balanced_dataset_pipeline_v3.json`, separate P0/P1-v3 outputs,
+and `execution-ledger-v3.json`. Run inventory -> split -> structural capacity
+preflight in one invocation. A new explicit capacity stage precedes proposition
+authoring. It consumes only verified split outputs and preserves the active
+cap policy. Gate `STOP_NOT_MET_FEASIBILITY_DEFAULT_CAP` is the controlled end
+of this branch if fewer than 350 slots can exist under unexcepted cap6; record
+the actual bound and do not redefine it as corpus semantic exhaustion.
+
+If the structural gate requires semantic assessment instead, keep authoring
+locked and run the already budgeted bounded source review. Only verified
+proposition evidence can justify cap exceptions. If capacity, source split,
+independent validation/test and budget all pass, continue the parent plan.
+
+Completion: independent code review, regressions, actual harness gate and
+artifact hashes recorded, changes committed. No smoke-only completion claim.

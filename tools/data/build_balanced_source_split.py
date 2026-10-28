@@ -21,6 +21,7 @@ if str(ROOT) not in sys.path:
 from tools.data.audit_corrected_source_relations import canonical_family, exact_body_edges, lexical_edges
 from tools.data.improve_synthetic_pilot import family
 from tools.data.synthetic_500 import tt13_roots
+from tools.data.legal_reference_scope import resolve_article_references
 
 CANDIDATE=Path('reports/reranker-source-correction-20261027/candidate-v5')
 SPLIT=Path('reports/synthetic-500-20261025/split-manifest.json')
@@ -67,7 +68,8 @@ def _normal_doc(doc):
     return re.sub(r'-P[12]$','',doc)
 
 
-def build_relation_graph(corpus, prior_groups, *, include_near=True,metadata_sources=()):
+def build_relation_graph(corpus, prior_groups, *, include_near=True,metadata_sources=(),reference_revision='v2'):
+    if reference_revision not in {'v2','v3'}:raise ValueError('invalid_reference_revision')
     current=[];dispositions=[];by_doc=defaultdict(set);symbols={}
     table_nodes=set();source_nodes=set();unresolved=[];quarantine_nodes=set()
     roots=tt13_roots(corpus)
@@ -121,7 +123,24 @@ def build_relation_graph(corpus, prior_groups, *, include_near=True,metadata_sou
                               'source_doc_id':doc,'interpretation':'table_source_group_not_canonical_article'})
     for row in current:
         text=row['text'];f=row['family'];own_doc=re.sub(r'-P[12]$','',row['doc_id'])
+        if reference_revision=='v3':
+            for ref in resolve_article_references(text,own_doc,symbols):
+                target=ref['target_family']
+                if (re.search(r'sửa đổi|bổ sung|bãi bỏ',text,re.I) and
+                        ref['scope'] in {'conservative_host_document','explicit_host_document'}
+                        and target!=f):
+                    unresolved.append({'kind':'ambiguous_enclosing_amendment_target',
+                        'source_node_id':f,'witness_chunk_id':row['chunk_id'],**ref})
+                    quarantine_nodes.add(f)
+                if target in known and target!=f:
+                    edges.append({'a':f,'b':target,'kind':'scoped_article_reference',
+                                  'witness_chunk_ids':[row['chunk_id']],**ref})
+                elif target not in known:
+                    unresolved.append({'kind':'unresolved_scoped_article_reference','source_node_id':f,
+                        'witness_chunk_id':row['chunk_id'],**ref})
+                    quarantine_nodes.add(f)
         for match in re.finditer(r'Điều\s+(\d+)\b',text,re.I):
+            if reference_revision=='v3':continue
             target=own_doc+'::dieu_'+match.group(1)
             if target in known and target!=f:
                 edges.append({'a':f,'b':target,'kind':'internal_article_reference',
@@ -243,7 +262,7 @@ def _jsonl(path,data):
     path.write_text(''.join(json.dumps(r,ensure_ascii=False,sort_keys=True)+'\n' for r in data),encoding='utf8')
 
 
-def run(output, execution_id, root=ROOT):
+def run(output, execution_id, root=ROOT,reference_revision='v2'):
     root=Path(root);output=Path(output)
     if not output.is_absolute():output=root/output
     if output.exists():raise FileExistsError('immutable_output_exists:'+str(output))
@@ -276,7 +295,7 @@ def run(output, execution_id, root=ROOT):
             f=canonical_family(by_id[cid])
             if f and f!=old_family:
                 corrected.add(f);witnesses.append({'old_id':m['old_id'],'new_id':cid,'new_family':f})
-    graph=build_relation_graph(corpus,split['groups'],metadata_sources=metadata_sources)
+    graph=build_relation_graph(corpus,split['groups'],metadata_sources=metadata_sources,reference_revision=reference_revision)
     result=assign_component_splits(graph,split['groups'],gold,corrected)
     counts=Counter(r['split'] for r in result['families'].values())
     unresolved=[{'kind':'quarantined_component',**r} for r in result['components'] if r['split']=='quarantine']
@@ -284,7 +303,7 @@ def run(output, execution_id, root=ROOT):
     if any(counts.get(s,0)==0 for s in ('train','validation','test')):
         blockers.append('independent_split_capacity_absent_after_conservative_closure')
     gate='STOP_NOT_MET_SPLIT' if blockers else 'PASS_SPLIT'
-    summary={'gate':gate,'execution_id':execution_id,'metrics':{
+    summary={'gate':gate,'execution_id':execution_id,'reference_revision':reference_revision,'metrics':{
         'candidate_rows':len(corpus),'canonical_families':len(graph['families']),
         'components':len(result['components']),'family_splits':dict(counts),
         'relation_edges':len(graph['edges']),'gold_inputs_verified':len(split['gold_inputs']),
@@ -311,10 +330,11 @@ def run(output, execution_id, root=ROOT):
         'corrected_origin_witnesses':witnesses,'blockers':blockers})
     _write(output/'summary.json',summary);_write(output/'gate.json',summary)
     verify_pins(pins,root)
-    _write(output/'manifest.json',{'edition':'balanced-source-split-v2','gate':gate,'execution_id':execution_id,
+    _write(output/'manifest.json',{'edition':'balanced-source-split-'+reference_revision,'gate':gate,'execution_id':execution_id,
         'inputs':pins,'code_sha256':sha(__file__),
         'code_dependencies':{str(p):sha(root/p) for p in [
             Path('tools/data/build_balanced_source_split.py'),
+            Path('tools/data/legal_reference_scope.py'),
             Path('tools/data/audit_corrected_source_relations.py'),
             Path('tools/data/improve_synthetic_pilot.py'),
             Path('tools/data/synthetic_500.py')]},
@@ -324,5 +344,6 @@ def run(output, execution_id, root=ROOT):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True)
-    parser.add_argument('--harness-execution-id',required=True);args=parser.parse_args()
-    print(json.dumps(run(args.output,args.harness_execution_id),ensure_ascii=True))
+    parser.add_argument('--harness-execution-id',required=True)
+    parser.add_argument('--reference-revision',choices=['v2','v3'],default='v2');args=parser.parse_args()
+    print(json.dumps(run(args.output,args.harness_execution_id,reference_revision=args.reference_revision),ensure_ascii=True))

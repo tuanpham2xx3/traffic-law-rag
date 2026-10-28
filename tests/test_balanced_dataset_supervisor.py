@@ -128,7 +128,9 @@ def test_default_cli_uses_corrected_registry_without_overwriting_v1() -> None:
     from tools.ops.balanced_dataset_supervisor import build_parser
     args = build_parser().parse_args(['status'])
     registry = load_registry(ROOT / args.registry, root=ROOT)
-    assert registry.edition == 'balanced-v2'
-    assert registry.ledger == 'reports/reranker-balanced-v1/execution-ledger-v2.json'
-    assert registry.stages[0].gate_path.endswith('/P0-inventory-v2/gate.json')
-    assert registry.stages[1].gate_path.endswith('/P1-split-v2/gate.json')
+    assert registry.edition == 'balanced-v3'
+    assert registry.ledger == 'reports/reranker-balanced-v1/execution-ledger-v3.json'
+    assert registry.stages[0].gate_path.endswith('/P0-inventory-v3/gate.json')
+    assert registry.stages[1].gate_path.endswith('/P1-split-v3/gate.json')
+    assert registry.stages[2].stage_id == 'task-3-capacity-preflight'
+    assert registry.stages[3].depends_on == ('task-3-capacity-preflight',)

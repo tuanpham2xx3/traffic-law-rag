@@ -21,7 +21,7 @@ from tools.ops.stage_harness import (  # noqa: E402
 )
 
 
-DEFAULT_REGISTRY = Path("tools/ops/balanced_dataset_pipeline_v2.json")
+DEFAULT_REGISTRY = Path("tools/ops/balanced_dataset_pipeline_v3.json")
 
 
 def _exit_code(status: str, *, informational: bool = False) -> int:
