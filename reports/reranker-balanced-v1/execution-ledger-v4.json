@@ -1,0 +1,264 @@
+{
+  "created_at": 1793170062.1833265,
+  "identity": {
+    "edition": "balanced-v4",
+    "pinned_inputs": {
+      "reports/reranker-ready-20261025/semantic-audit-v1/frozen-manifest.json": "903e18bb4930d50002c06ebac9cf118caa7d3a6d3c1021090171276b57fdf199",
+      "reports/reranker-source-correction-20261027/candidate-v5/manifest.json": "092b711b63ef5d6ef073c838feb1e0db978e0a234e3fe364bb8fae4b7928c15a",
+      "reports/reranker-source-correction-20261027/candidate-v5/source-corpus.candidate.jsonl": "515c0a7762a59693bf717d0167c983e55e5bd43394407e42a5e5eec3e1168702",
+      "reports/reranker-source-correction-20261027/relations-v2/manifest.json": "56eb05ac33890fb58c29e4a2eb9f13fe7996004c0992893ecd0da638fb19addf",
+      "reports/synthetic-500-20261025/split-manifest.json": "9313ee0302fcaf932624ef983bce0c5d5b24e8bd2f13bf6b39be8ab82ea491de"
+    },
+    "pipeline_id": "balanced-legal-reranker-dataset",
+    "plan_sha256": "9295654f88326975c3c3900dd8ca092ed18d5c09fedc570de84bc0fdccbc11d5",
+    "registry_sha256": "63ca88b5c0e800610044acb6ebb1df92c7b499ed186610e73e953a6adf0f3877",
+    "schema_version": 1,
+    "spec_sha256": "fe81214a417090a0b39b4a2d0b5e1bf8043dc53299728b9370ffac9de88a89a1"
+  },
+  "next_stage": "task-3-propositions",
+  "stages": {
+    "task-1-inventory": {
+      "artifact_sha256": {
+        "reports/reranker-balanced-v1/P0-inventory-v4/articles.jsonl": "e7dc1841c9040a667334b13fdd13f31ebe8186a3864193417a5930d8d2d4de36",
+        "reports/reranker-balanced-v1/P0-inventory-v4/gate.json": "53533d9a4b3551ce6fabf49f5dd400bd91834c071b8cde24662c1fa76336b475",
+        "reports/reranker-balanced-v1/P0-inventory-v4/legal-unit-candidates.jsonl": "4ef65566db8fcc709caf7bb6bf42861748c29c1d2fa72a7fc0f10203ea85e402",
+        "reports/reranker-balanced-v1/P0-inventory-v4/manifest.json": "676c540820dfb0e7bb3b7d92ba6e33393a340b0944ceb0c92fee42726e2bc7cb",
+        "reports/reranker-balanced-v1/P0-inventory-v4/row-dispositions.jsonl": "2b98860ccdec3f2c1b045298a2912be683cbd24ae1e6ecf5580510d7cb7c9266",
+        "reports/reranker-balanced-v1/P0-inventory-v4/summary.json": "2aa1a81d5837167091835ece9767020e5957c0d20d7a83ebb8b7b7560078d798"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "command": [
+            "C:\\Users\\phamt\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "tools/data/build_legal_proposition_inventory.py",
+            "--output",
+            "reports/reranker-balanced-v1/P0-inventory-v4",
+            "--harness-execution-id",
+            "d50c12ff965b4497bf1d00be9e14d6ef"
+          ],
+          "execution_id": "d50c12ff965b4497bf1d00be9e14d6ef",
+          "finished_at": 1793170063.5416696,
+          "log": "reports/reranker-balanced-v1/logs-v4/task-1-inventory-attempt-1.log",
+          "returncode": 0,
+          "started_at": 1793170062.2280843,
+          "timed_out": false
+        }
+      ],
+      "completed_at": 1793170063.6106827,
+      "gate": "PASS_INVENTORY",
+      "implementation_sha256": "78d0cbf62ac41376bde64aea4a228426768ec2312c3fd372a4fd9ce0a2d8a663",
+      "metrics": {
+        "all_candidate_rows": 5616,
+        "api_requests": 0,
+        "canonical_article_rows": 5015,
+        "canonical_families": 507,
+        "disposition_rows": 5616,
+        "dispositions": {
+          "canonical_article_candidate": 5015,
+          "context_without_canonical_article": 19,
+          "table_fact_pending_review": 582
+        },
+        "documents": {
+          "08-VBHN-BTC-2023": 94,
+          "LAW-DUONGBO-2024": 755,
+          "LAW-TTATGTDB-2024-P1": 228,
+          "LAW-TTATGTDB-2024-P2": 651,
+          "ND-165-2024": 684,
+          "ND-166-2024": 219,
+          "ND-168-2024": 1104,
+          "ND-238-2026": 134,
+          "ND-241-2026": 273,
+          "TT-105-2026-BCA": 35,
+          "TT-11-2024-BGTVT": 19,
+          "TT-13-2025-BCA-P1": 186,
+          "TT-13-2025-BCA-P2": 6,
+          "TT-238-2016-TT-BTC": 91,
+          "TT-40-2025-BXD": 21,
+          "TT-47-2024-BGTVT": 291,
+          "TT-51-2025-BCA": 52,
+          "TT-55-2022-TT-BTC": 84,
+          "TT-65-2024-BCA": 61,
+          "TT-79-2024-BCA": 628
+        },
+        "edition": "balanced-legal-unit-inventory-v1",
+        "legal_unit_candidates": 5597,
+        "limitations": [
+          "Structural inventory does not certify semantic source scope, validity, topic or train eligibility.",
+          "Prior relation decisions are references only; split is rebuilt in Task 2.",
+          "Source records and text are preserved verbatim; no missing PDF locator is invented.",
+          "Table facts and non-article context are accounted separately from canonical articles."
+        ],
+        "relations_references": 5616,
+        "semantic_propositions_counted": false,
+        "table_fact_rows": 582,
+        "token_visibility_gate": "deferred_until_query_passage_pairs_exist",
+        "train_admitted": 0
+      },
+      "status": "PASS"
+    },
+    "task-2-split": {
+      "artifact_sha256": {
+        "reports/reranker-balanced-v1/P1-assigned-v4/component-registry.json": "94a23098bf4394ccc0d9ee07be5e9888bd2e28566f2cacf8b98a41945e98e155",
+        "reports/reranker-balanced-v1/P1-assigned-v4/gate.json": "affdfde73bacedcb04001f58afafab2cd3126e862761bff425dbdb14bfdaf0ce",
+        "reports/reranker-balanced-v1/P1-assigned-v4/manifest.json": "0f7b496d101c520248a12de0e5863464a36c729fced52ffc1ff0ff2f282bf19c",
+        "reports/reranker-balanced-v1/P1-assigned-v4/relation-evidence.jsonl": "6e90127201a7e41125c241cb3886e2d3bc1804d3b1996de58cf1b24a4767ad57",
+        "reports/reranker-balanced-v1/P1-assigned-v4/split-decisions.json": "394089670b62d82a308f66d7a8f1b22cc8b8e19bee688af4ccb7ba0c11ab6a09",
+        "reports/reranker-balanced-v1/P1-assigned-v4/summary.json": "affdfde73bacedcb04001f58afafab2cd3126e862761bff425dbdb14bfdaf0ce",
+        "reports/reranker-balanced-v1/P1-assigned-v4/unresolved.json": "aa475d99f7a586230f3a204fccc79ff3da6ab8994edf5eb5e785acc404da9464"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "command": [
+            "C:\\Users\\phamt\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "tools/data/apply_unassigned_source_groups.py",
+            "--output",
+            "reports/reranker-balanced-v1/P1-assigned-v4",
+            "--harness-execution-id",
+            "8a9428bf8e9d4c6bb2a0a91137c16a8d"
+          ],
+          "execution_id": "8a9428bf8e9d4c6bb2a0a91137c16a8d",
+          "finished_at": 1793170064.665098,
+          "log": "reports/reranker-balanced-v1/logs-v4/task-2-split-attempt-1.log",
+          "returncode": 0,
+          "started_at": 1793170063.6174364,
+          "timed_out": false
+        }
+      ],
+      "completed_at": 1793170064.704022,
+      "gate": "PASS_SPLIT",
+      "implementation_sha256": "e65796476fb56168fe3a0021816f0c34b16c02b98610f18c3271bd52c27ddfac",
+      "metrics": {
+        "candidate_rows": 5616,
+        "canonical_families": 507,
+        "components": 110,
+        "corrected_origin_families": 32,
+        "family_splits": {
+          "gold_blocked": 408,
+          "quarantine": 11,
+          "test": 17,
+          "train": 59,
+          "validation": 12
+        },
+        "gold_families": 142,
+        "gold_inputs_verified": 70,
+        "newly_assigned_canonical_families": 65,
+        "newly_assigned_components": 54,
+        "relation_edges": 13484,
+        "table_rows_accounted": 582,
+        "table_source_groups": 41,
+        "unresolved_reference_witnesses": 1064
+      },
+      "status": "PASS"
+    },
+    "task-3-capacity-preflight": {
+      "artifact_sha256": {
+        "reports/reranker-balanced-v1/P2-default-cap-preflight-v4/gate.json": "f661f69b9749112604b349113e618b4aa6e8712ecaf7682acea619dce8f6da29",
+        "reports/reranker-balanced-v1/P2-default-cap-preflight-v4/manifest.json": "4488092fe21be9f1f0e7e1c04a8c68750c646c0803aa4632ec549d71cced71f2",
+        "reports/reranker-balanced-v1/P2-default-cap-preflight-v4/preflight.json": "cff03d2970179876c9c7a85ed9a91633e07a94cfa1063b993bea1497470d274f",
+        "reports/reranker-balanced-v1/P2-default-cap-preflight-v4/training-articles.jsonl": "6241a74d9e883f961c25b48fe1f166e71ad7fad72758b0d360486b3cb4a256e4",
+        "reports/reranker-balanced-v1/P2-default-cap-preflight-v4/training-table-groups.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "command": [
+            "C:\\Users\\phamt\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "tools/data/prepare_proposition_review.py",
+            "--split-root",
+            "reports/reranker-balanced-v1/P1-assigned-v4",
+            "--output",
+            "reports/reranker-balanced-v1/P2-default-cap-preflight-v4",
+            "--harness-execution-id",
+            "bbcea5b61d2f491a920c84d4a11601d4",
+            "--structural-gate"
+          ],
+          "execution_id": "bbcea5b61d2f491a920c84d4a11601d4",
+          "finished_at": 1793170064.9679642,
+          "log": "reports/reranker-balanced-v1/logs-v4/task-3-capacity-preflight-attempt-1.log",
+          "returncode": 0,
+          "started_at": 1793170064.7105439,
+          "timed_out": false
+        }
+      ],
+      "completed_at": 1793170064.9963312,
+      "gate": "PASS_STRUCTURAL_FEASIBILITY",
+      "implementation_sha256": "eb1620f03bc3839e31f7af65784b1ff88fd6d7333a38c8cd223fba1301ac4f46",
+      "metrics": {
+        "all_split_rows": 5616,
+        "default_cap_query_slots_upper_bound": 354,
+        "default_max_queries_per_article": 6,
+        "eligible_train_article_chunks": 402,
+        "eligible_train_canonical_families": 59,
+        "excluded_nonroad_train_chunks": 0,
+        "minimum_distinct_coverage_units": 350,
+        "minimum_training_queries_implied_by_coverage_units": 350,
+        "train_table_chunks": 0,
+        "train_table_groups": 0,
+        "unknown_train_node_chunks": 0
+      },
+      "status": "PASS"
+    },
+    "task-3-propositions": {
+      "artifact_sha256": {
+        "reports/reranker-balanced-v1/P2-propositions-v4/gate.json": "79526b79f32150115b11fe453c10ae6ec3b385d1df03fbed43471d9ff2abb51b",
+        "reports/reranker-balanced-v1/P2-propositions-v4/manifest.json": "48e4332ba0ff50d2df07bdc2814acbf1db155e6138184be2ccb7ac61fd0276cf",
+        "reports/reranker-balanced-v1/P2-propositions-v4/propositions.jsonl": "0ef8ab2d61fde9b88a1fcfab596cfc3e8e5d5851ac92de57c26e7af1b8bef4f0",
+        "reports/reranker-balanced-v1/P2-propositions-v4/review-provenance.jsonl": "b12ff68debb70671f56913606a1d12ea7ada9e0bec8b06c1c03d404e2340e57f",
+        "reports/reranker-balanced-v1/P2-propositions-v4/taxonomy-v1.json": "6ca35a699ab72ec3e17fe181ac32d434ad5f2325f339faf83d9625bb4f069911"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "command": [
+            "C:\\Users\\phamt\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "tools/data/run_proposition_review.py",
+            "--output",
+            "reports/reranker-balanced-v1/P2-propositions-v4",
+            "--harness-execution-id",
+            "b3535c13258742798ed9b5cbf0c0c05d",
+            "--split-root",
+            "reports/reranker-balanced-v1/P1-assigned-v4"
+          ],
+          "execution_id": "b3535c13258742798ed9b5cbf0c0c05d",
+          "finished_at": 1793171534.845886,
+          "log": "reports/reranker-balanced-v1/logs-v4/task-3-propositions-attempt-1.log",
+          "returncode": 0,
+          "started_at": 1793170065.0017378,
+          "timed_out": false
+        }
+      ],
+      "gate": "STOP_NOT_MET_PROPOSITION_WAVE",
+      "implementation_sha256": "84ee9167ee492117733579516a92a6716c3306da7ab4bf33e082243d8063c6e6",
+      "metrics": {
+        "pilot_articles": 4,
+        "pilot_passed": true,
+        "reviewed_proposals": 98,
+        "silver_propositions": 98,
+        "topic_counts": {
+          "fees": 6,
+          "inspection": 3,
+          "road_infrastructure": 55,
+          "sanctions": 1,
+          "traffic_rules": 33
+        },
+        "train_admitted": 0,
+        "train_articles_in_inventory": 59,
+        "training_queries_generated": 0,
+        "usage": {
+          "completed_requests": 14,
+          "reported_usage": {
+            "completion_tokens": 52410,
+            "prompt_tokens": 226650,
+            "total_tokens": 279060
+          },
+          "reserved_requests": 14
+        }
+      },
+      "status": "STOP_NOT_MET_PROPOSITION_WAVE"
+    }
+  },
+  "status": "STOP_NOT_MET_PROPOSITION_WAVE",
+  "updated_at": 1793171534.8758104
+}

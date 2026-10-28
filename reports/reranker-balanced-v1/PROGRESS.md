@@ -150,3 +150,22 @@ Verification before run:46 tests passed for source assignment, proposal,
 preflight, proposition schema, harness and CLI. Two Codex workers hit the
 product usage limit; main inspected/completed their files and verified tests
 before invoking stages. This was not a 9router quota failure.
+
+## End-to-end semantic campaign completed — controlled STOP
+
+See `SEMANTIC_CLOSEOUT.md` for actual commands, scope, usage and blockers.
+All59 train articles processed through actual9router author/judge. Raw-backed
+reconstruction:327 Silver /332 judged proposals,58 represented families,
+zero unprocessed articles. The output is not train-ready; default cap6 leaves
+254 units and registration2/licence-points0 remain major content gaps.
+
+v4 stopped on batch5 client timeout after98 accepted propositions; v5 retained
+raw and ran batch2/600s until the initial1M budget; v6 explicitly raised the
+cumulative limit to1.3M for the last6 articles and finished at
+`STOP_NOT_MET_FEASIBILITY_SEMANTIC`. Counters were never reset. Final54 requests,
+1,052,819 reported tokens plus58,115 unknown-usage reservation proxy.
+All143 stage output hashes match. No train/query/model/deploy mutation occurred.
+
+Next locked action requires a source/study-scope decision: independently
+reviewed non-Gold source expansion or an explicitly narrower study protocol.
+Do not claim the parent plan complete or fill counts by paraphrase.

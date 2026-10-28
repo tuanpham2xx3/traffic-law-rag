@@ -1,0 +1,296 @@
+{
+  "ok": true,
+  "response": {
+    "propositions": [
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_76::khoan_1",
+        "family": "LAW-TTATGTDB-2024::dieu_76",
+        "fact": "Tình huống đột xuất gây mất trật tự, an toàn giao thông trên đường bộ bao gồm ùn tắc giao thông; tai nạn giao thông đường bộ; hư hỏng kết cấu hạ tầng giao thông đường bộ; thiên tai, cháy, nổ gây mất an toàn giao thông đường bộ; tình huống phức tạp về an ninh, trật tự trên đường bộ.",
+        "actor": "Cơ quan, tổ chức, cá nhân",
+        "action": "xác định tình huống đột xuất gây mất trật tự, an toàn giao thông trên đường bộ",
+        "conditions": [],
+        "exceptions": [],
+        "outcome": "Được xác định gồm 05 nhóm tình huống: ùn tắc giao thông, tai nạn giao thông đường bộ, hư hỏng kết cấu hạ tầng giao thông đường bộ, thiên tai, cháy, nổ gây mất an toàn giao thông đường bộ, và tình huống phức tạp về an ninh, trật tự trên đường bộ",
+        "topic": "traffic_rules",
+        "intent": "Xác định các tình huống đột xuất gây mất trật tự, an toàn giao thông trên đường bộ",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_76::khoan_1::0514",
+            "quote": "Tình huống đột xuất gây mất trật tự, an toàn giao thông trên đường bộ bao gồm: ùn tắc giao thông; tai nạn giao thông đường bộ; hư hỏng kết cấu hạ tầng giao thông đường bộ; thiên tai, cháy, nổ gây mất an toàn giao thông đường bộ; tình huống phức tạp về an ninh, trật tự trên đường bộ."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_76::khoan_2::bao_tin_chung",
+        "family": "LAW-TTATGTDB-2024::dieu_76",
+        "fact": "Cơ quan, tổ chức, cá nhân khi phát hiện tình huống đột xuất gây mất trật tự, an toàn giao thông trên đường bộ quy định tại khoản 1 Điều 76 phải kịp thời báo cho cơ quan Công an nơi gần nhất hoặc cơ quan quản lý đường bộ.",
+        "actor": "Cơ quan, tổ chức, cá nhân",
+        "action": "kịp thời báo cho cơ quan Công an nơi gần nhất hoặc cơ quan quản lý đường bộ",
+        "conditions": [
+          "Khi phát hiện tình huống quy định tại khoản 1 Điều 76 của Luật Trật tự, an toàn giao thông đường bộ 2024"
+        ],
+        "exceptions": [],
+        "outcome": "Phải kịp thời thông báo cho cơ quan Công an nơi gần nhất hoặc cơ quan quản lý đường bộ",
+        "topic": "traffic_rules",
+        "intent": "Quy định trách nhiệm thông báo tình huống đột xuất gây mất trật tự, an toàn giao thông đường bộ",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_76::khoan_2::0515",
+            "quote": "Cơ quan, tổ chức, cá nhân khi phát hiện tình huống quy định tại khoản 1\nĐiều này kịp thời báo cho cơ quan Công an nơi gần nhất hoặc cơ quan quản lý đường bộ"
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_76::khoan_2::bao_tai_nan",
+        "family": "LAW-TTATGTDB-2024::dieu_76",
+        "fact": "Cơ quan, tổ chức, cá nhân khi phát hiện vụ tai nạn giao thông đường bộ phải báo ngay cho cơ quan, tổ chức quy định tại khoản 1 Điều 81 của Luật Trật tự, an toàn giao thông đường bộ 2024.",
+        "actor": "Cơ quan, tổ chức, cá nhân",
+        "action": "báo ngay cho cơ quan, tổ chức quy định tại khoản 1 Điều 81 của Luật này",
+        "conditions": [
+          "Khi phát hiện vụ tai nạn giao thông đường bộ"
+        ],
+        "exceptions": [],
+        "outcome": "Phải báo ngay cho cơ quan, tổ chức quy định tại khoản 1 Điều 81 của Luật này",
+        "topic": "traffic_rules",
+        "intent": "Quy định trách nhiệm báo cáo khi phát hiện tai nạn giao thông đường bộ",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_76::khoan_2::0515",
+            "quote": "trường hợp phát hiện vụ tai nạn giao thông đường bộ phải báo ngay cho\n\ncơ quan, tổ chức quy định tại khoản 1 Điều 81 của Luật này"
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_76::khoan_2::canh_bao_an_toan",
+        "family": "LAW-TTATGTDB-2024::dieu_76",
+        "fact": "Cơ quan, tổ chức, cá nhân khi phát hiện tình huống đột xuất có thể gây mất an toàn cho người, phương tiện tham gia giao thông đường bộ phải thực hiện biện pháp cảnh báo an toàn ngay cho người tham gia giao thông đường bộ biết.",
+        "actor": "Cơ quan, tổ chức, cá nhân",
+        "action": "thực hiện biện pháp cảnh báo an toàn ngay cho người tham gia giao thông đường bộ biết",
+        "conditions": [
+          "Trường hợp tình huống đột xuất có thể gây mất an toàn cho người, phương tiện tham gia giao thông đường bộ"
+        ],
+        "exceptions": [],
+        "outcome": "Bắt buộc thực hiện ngay biện pháp cảnh báo an toàn cho người tham gia giao thông đường bộ",
+        "topic": "traffic_rules",
+        "intent": "Quy định trách nhiệm cảnh báo an toàn khi xảy ra tình huống đột xuất nguy hiểm",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_76::khoan_2::0515",
+            "quote": "trường hợp tình huống đột xuất có thể gây mất an toàn cho người, phương tiện tham gia giao thông đường bộ phải thực hiện biện pháp cảnh báo an toàn ngay cho người tham gia giao thông đường bộ biết."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_76::khoan_3::diem_a",
+        "family": "LAW-TTATGTDB-2024::dieu_76",
+        "fact": "Cơ quan Công an, cơ quan quản lý đường bộ khi phát hiện hoặc tiếp nhận thông tin về tình huống đột xuất gây mất trật tự, an toàn giao thông trên đường bộ, theo chức năng, nhiệm vụ của mình, có trách nhiệm tổ chức ngay lực lượng đến nơi xảy ra tình huống đột xuất để bảo đảm trật tự, an toàn giao thông đường bộ tại nơi xảy ra tình huống.",
+        "actor": "Cơ quan Công an, cơ quan quản lý đường bộ",
+        "action": "tổ chức ngay lực lượng đến nơi xảy ra tình huống đột xuất để bảo đảm trật tự, an toàn giao thông đường bộ tại nơi xảy ra tình huống",
+        "conditions": [
+          "Khi phát hiện hoặc tiếp nhận thông tin về tình huống quy định tại khoản 1 Điều 76 của Luật này",
+          "Theo chức năng, nhiệm vụ của mình"
+        ],
+        "exceptions": [],
+        "outcome": "Phải tổ chức ngay lực lượng đến nơi xảy ra tình huống đột xuất để bảo đảm trật tự, an toàn giao thông đường bộ",
+        "topic": "traffic_rules",
+        "intent": "Quy định trách nhiệm bố trí lực lượng giải quyết tình huống đột xuất",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_76::khoan_3::diem_a::0516",
+            "quote": "Cơ quan Công an, cơ quan quản lý đường bộ khi phát hiện hoặc tiếp nhận thông tin về tình huống quy định tại khoản 1 Điều này, theo chức năng, nhiệm vụ của mình, có trách nhiệm sau đây:\n\na) Tổ chức ngay lực lượng đến nơi xảy ra tình huống đột xuất để bảo đảm trật tự, an toàn giao thông đường bộ tại nơi xảy ra tình huống;"
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_76::khoan_3::diem_b",
+        "family": "LAW-TTATGTDB-2024::dieu_76",
+        "fact": "Cơ quan Công an, cơ quan quản lý đường bộ khi phát hiện hoặc tiếp nhận thông tin về tình huống đột xuất gây mất trật tự, an toàn giao thông trên đường bộ, theo chức năng, nhiệm vụ của mình, có trách nhiệm thực hiện các biện pháp quy định tại khoản 2 Điều 74 của Luật Trật tự, an toàn giao thông đường bộ 2024.",
+        "actor": "Cơ quan Công an, cơ quan quản lý đường bộ",
+        "action": "thực hiện các biện pháp quy định tại khoản 2 Điều 74 của Luật này",
+        "conditions": [
+          "Khi phát hiện hoặc tiếp nhận thông tin về tình huống quy định tại khoản 1 Điều 76 của Luật này",
+          "Theo chức năng, nhiệm vụ của mình"
+        ],
+        "exceptions": [],
+        "outcome": "Áp dụng các biện pháp giải quyết tình huống theo quy định tại khoản 2 Điều 74",
+        "topic": "traffic_rules",
+        "intent": "Quy định trách nhiệm áp dụng các biện pháp xử lý sự cố giao thông theo Điều 74",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_76::khoan_3::diem_b::0517",
+            "quote": "Cơ quan Công an, cơ quan quản lý đường bộ khi phát hiện hoặc tiếp nhận thông tin về tình huống quy định tại khoản 1 Điều này, theo chức năng, nhiệm vụ của mình, có trách nhiệm sau đây:\n\nb) Thực hiện các biện pháp quy định tại khoản 2 Điều 74 của Luật này;"
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_76::khoan_3::diem_c",
+        "family": "LAW-TTATGTDB-2024::dieu_76",
+        "fact": "Cơ quan Công an, cơ quan quản lý đường bộ khi phát hiện hoặc tiếp nhận thông tin về tình huống đột xuất gây mất trật tự, an toàn giao thông trên đường bộ, theo chức năng, nhiệm vụ của mình, có trách nhiệm khắc phục kịp thời các hư hỏng về kết cấu hạ tầng giao thông đường bộ gây mất trật tự, an toàn giao thông đường bộ.",
+        "actor": "Cơ quan Công an, cơ quan quản lý đường bộ",
+        "action": "khắc phục kịp thời các hư hỏng về kết cấu hạ tầng giao thông đường bộ gây mất trật tự, an toàn giao thông đường bộ",
+        "conditions": [
+          "Khi phát hiện hoặc tiếp nhận thông tin về tình huống quy định tại khoản 1 Điều 76 của Luật này",
+          "Theo chức năng, nhiệm vụ của mình"
+        ],
+        "exceptions": [],
+        "outcome": "Phải kịp thời khắc phục hư hỏng kết cấu hạ tầng giao thông đường bộ gây mất trật tự, an toàn giao thông",
+        "topic": "road_infrastructure",
+        "intent": "Quy định trách nhiệm khắc phục sự cố hư hỏng kết cấu hạ tầng giao thông",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_76::khoan_3::diem_c::0518",
+            "quote": "Cơ quan Công an, cơ quan quản lý đường bộ khi phát hiện hoặc tiếp nhận thông tin về tình huống quy định tại khoản 1 Điều này, theo chức năng, nhiệm vụ của mình, có trách nhiệm sau đây:\n\nc) Khắc phục kịp thời các hư hỏng về kết cấu hạ tầng giao thông đường bộ gây mất trật tự, an toàn giao thông đường bộ;"
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_76::khoan_3::diem_d",
+        "family": "LAW-TTATGTDB-2024::dieu_76",
+        "fact": "Cơ quan Công an, cơ quan quản lý đường bộ khi phát hiện hoặc tiếp nhận thông tin về tình huống đột xuất quy định tại khoản 1 Điều 76, trong trường hợp tình huống vượt quá khả năng, thẩm quyền, chức năng, nhiệm vụ của mình, phải kịp thời thông báo cho cơ quan có thẩm quyền để giải quyết.",
+        "actor": "Cơ quan Công an, cơ quan quản lý đường bộ",
+        "action": "kịp thời thông báo cho cơ quan có thẩm quyền để giải quyết",
+        "conditions": [
+          "Khi phát hiện hoặc tiếp nhận thông tin về tình huống quy định tại khoản 1 Điều 76 của Luật này",
+          "Trường hợp vượt quá khả năng, thẩm quyền, chức năng, nhiệm vụ"
+        ],
+        "exceptions": [],
+        "outcome": "Phải kịp thời thông báo cho cơ quan có thẩm quyền để giải quyết tình huống",
+        "topic": "traffic_rules",
+        "intent": "Quy định trách nhiệm báo cáo vượt cấp khi sự cố vượt thẩm quyền giải quyết",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_76::khoan_3::diem_d::0519",
+            "quote": "Cơ quan Công an, cơ quan quản lý đường bộ khi phát hiện hoặc tiếp nhận thông tin về tình huống quy định tại khoản 1 Điều này, theo chức năng, nhiệm vụ của mình, có trách nhiệm sau đây:\n\nd) Trường hợp vượt quá khả năng, thẩm quyền, chức năng, nhiệm vụ phải kịp thời thông báo cho cơ quan có thẩm quyền để giải quyết;"
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_76::khoan_3::diem_dd",
+        "family": "LAW-TTATGTDB-2024::dieu_76",
+        "fact": "Cơ quan Công an, cơ quan quản lý đường bộ khi phát hiện hoặc tiếp nhận thông tin về tình huống quy định tại khoản 1 Điều 76, theo chức năng, nhiệm vụ của mình, có trách nhiệm thực hiện các biện pháp khác theo quy định của pháp luật.",
+        "actor": "Cơ quan Công an, cơ quan quản lý đường bộ",
+        "action": "thực hiện các biện pháp khác theo quy định của pháp luật",
+        "conditions": [
+          "Khi phát hiện hoặc tiếp nhận thông tin về tình huống quy định tại khoản 1 Điều 76 của Luật này",
+          "Theo chức năng, nhiệm vụ của mình"
+        ],
+        "exceptions": [],
+        "outcome": "Áp dụng các biện pháp khác phù hợp theo quy định pháp luật",
+        "topic": "traffic_rules",
+        "intent": "Quy định trách nhiệm thực hiện các biện pháp khác theo quy định pháp luật khi xử lý tình huống đột xuất",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_76::khoan_3::diem_dd::0520",
+            "quote": "Cơ quan Công an, cơ quan quản lý đường bộ khi phát hiện hoặc tiếp nhận thông tin về tình huống quy định tại khoản 1 Điều này, theo chức năng, nhiệm vụ của mình, có trách nhiệm sau đây:\n\nđ) Thực hiện các biện pháp khác theo quy định của pháp luật."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_78::khoan_1",
+        "family": "LAW-TTATGTDB-2024::dieu_78",
+        "fact": "Khi xảy ra tình huống đột xuất ùn tắc giao thông, Cảnh sát giao thông phải tiến hành các biện pháp giải quyết theo quy định tại khoản 3 Điều 76 của Luật Trật tự, an toàn giao thông đường bộ 2024.",
+        "actor": "Cảnh sát giao thông",
+        "action": "tiến hành các biện pháp giải quyết theo quy định tại khoản 3 Điều 76 của Luật này",
+        "conditions": [
+          "Khi xảy ra tình huống đột xuất ùn tắc giao thông"
+        ],
+        "exceptions": [],
+        "outcome": "Phải tiến hành các biện pháp giải quyết tình huống theo khoản 3 Điều 76",
+        "topic": "traffic_rules",
+        "intent": "Quy định trách nhiệm của Cảnh sát giao thông khi xảy ra ùn tắc giao thông đột xuất",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_78::khoan_1::0529",
+            "quote": "Khi xảy ra tình huống đột xuất ùn tắc giao thông, Cảnh sát giao thông phải tiến hành các biện pháp giải quyết theo quy định tại khoản 3 Điều 76 của Luật này."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_78::khoan_2::diem_a",
+        "family": "LAW-TTATGTDB-2024::dieu_78",
+        "fact": "Khi xuất hiện ùn tắc giao thông, cơ quan Cảnh sát giao thông phải có phương án chỉ huy, điều khiển giao thông đường bộ; xử lý vi phạm pháp luật về trật tự, an toàn giao thông đường bộ; kiến nghị cơ quan có thẩm quyền giải quyết, phòng ngừa ùn tắc giao thông.",
+        "actor": "Cơ quan Cảnh sát giao thông",
+        "action": "có phương án chỉ huy, điều khiển giao thông đường bộ; xử lý vi phạm pháp luật về trật tự, an toàn giao thông đường bộ; kiến nghị cơ quan có thẩm quyền giải quyết, phòng ngừa ùn tắc giao thông",
+        "conditions": [
+          "Khi xuất hiện ùn tắc giao thông"
+        ],
+        "exceptions": [],
+        "outcome": "Thực hiện phương án chỉ huy, điều khiển giao thông, xử lý vi phạm và kiến nghị giải quyết, phòng ngừa ùn tắc",
+        "topic": "traffic_rules",
+        "intent": "Quy định biện pháp của cơ quan Cảnh sát giao thông khi xuất hiện ùn tắc giao thông",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_78::khoan_2::diem_a::0530",
+            "quote": "Khi xuất hiện ùn tắc giao thông, phải tiến hành các biện pháp sau đây:\n\na) Cơ quan Cảnh sát giao thông có phương án chỉ huy, điều khiển giao thông đường bộ; xử lý vi phạm pháp luật về trật tự, an toàn giao thông đường bộ; kiến nghị cơ quan có thẩm quyền giải quyết, phòng ngừa ùn tắc giao thông;"
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_78::khoan_2::diem_b",
+        "family": "LAW-TTATGTDB-2024::dieu_78",
+        "fact": "Khi xuất hiện ùn tắc giao thông, cơ quan quản lý đường bộ chủ trì, phối hợp với cơ quan, tổ chức, cá nhân có liên quan xác định nguyên nhân của ùn tắc giao thông; có biện pháp giải quyết theo thẩm quyền hoặc kiến nghị cấp có thẩm quyền giải quyết.",
+        "actor": "Cơ quan quản lý đường bộ",
+        "action": "chủ trì, phối hợp với cơ quan, tổ chức, cá nhân có liên quan xác định nguyên nhân của ùn tắc giao thông; có biện pháp giải quyết theo thẩm quyền hoặc kiến nghị cấp có thẩm quyền giải quyết",
+        "conditions": [
+          "Khi xuất hiện ùn tắc giao thông"
+        ],
+        "exceptions": [],
+        "outcome": "Xác định nguyên nhân ùn tắc và thực hiện hoặc kiến nghị biện pháp giải quyết theo thẩm quyền",
+        "topic": "traffic_rules",
+        "intent": "Quy định trách nhiệm chủ trì của cơ quan quản lý đường bộ trong việc xác định nguyên nhân và giải quyết ùn tắc giao thông",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_78::khoan_2::diem_b::0531",
+            "quote": "Khi xuất hiện ùn tắc giao thông, phải tiến hành các biện pháp sau đây:\n\nb) Cơ quan quản lý đường bộ chủ trì, phối hợp với cơ quan, tổ chức, cá nhân có liên quan xác định nguyên nhân của ùn tắc giao thông; có biện pháp giải quyết theo thẩm quyền hoặc kiến nghị cấp có thẩm quyền giải quyết;"
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_78::khoan_2::diem_c",
+        "family": "LAW-TTATGTDB-2024::dieu_78",
+        "fact": "Khi xuất hiện ùn tắc giao thông, cơ quan, tổ chức, cá nhân có liên quan có trách nhiệm phối hợp với cơ quan Cảnh sát giao thông, cơ quan quản lý đường bộ thực hiện các biện pháp phòng ngừa, giải quyết, khắc phục ùn tắc giao thông.",
+        "actor": "Cơ quan, tổ chức, cá nhân có liên quan",
+        "action": "phối hợp với cơ quan Cảnh sát giao thông, cơ quan quản lý đường bộ thực hiện các biện pháp phòng ngừa, giải quyết, khắc phục ùn tắc giao thông",
+        "conditions": [
+          "Khi xuất hiện ùn tắc giao thông"
+        ],
+        "exceptions": [],
+        "outcome": "Bắt buộc phối hợp thực hiện các biện pháp phòng ngừa, giải quyết, khắc phục ùn tắc giao thông",
+        "topic": "traffic_rules",
+        "intent": "Quy định trách nhiệm phối hợp của cơ quan, tổ chức, cá nhân có liên quan trong phòng ngừa, khắc phục ùn tắc giao thông",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_78::khoan_2::diem_c::0532",
+            "quote": "Khi xuất hiện ùn tắc giao thông, phải tiến hành các biện pháp sau đây:\n\nc) Cơ quan, tổ chức, cá nhân có liên quan có trách nhiệm phối hợp với cơ quan\nCảnh sát giao thông, cơ quan quản lý đường bộ thực hiện các biện pháp phòng ngừa, giải quyết, khắc phục ùn tắc giao thông."
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Nội dung cụ thể của khoản 2 Điều 74 và khoản 1 Điều 81 của Luật này không được cung cấp trong phạm vi nguồn trích dẫn."
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11718,
+    "completion_tokens": 5775,
+    "total_tokens": 17493,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6016
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 79.91
+}

@@ -1,0 +1,75 @@
+{
+  "created_at": 1793171713.327101,
+  "identity": {
+    "edition": "recovery-v5",
+    "pinned_inputs": {
+      "reports/reranker-balanced-v1/P2-propositions-v4/manifest.json": "48e4332ba0ff50d2df07bdc2814acbf1db155e6138184be2ccb7ac61fd0276cf"
+    },
+    "pipeline_id": "balanced-proposition-recovery",
+    "plan_sha256": "2f0924f0600079b17e5e870f7381d9f83c1351bb9d0998dd72a56292326da8ed",
+    "registry_sha256": "8b675ee604c93cd39d7faeedff3a4cc7b78d733bea79fa3729c8248a67d29b96",
+    "schema_version": 1,
+    "spec_sha256": "fe81214a417090a0b39b4a2d0b5e1bf8043dc53299728b9370ffac9de88a89a1"
+  },
+  "next_stage": "recover-propositions",
+  "stages": {
+    "recover-propositions": {
+      "artifact_sha256": {
+        "reports/reranker-balanced-v1/P2-propositions-v5/gate.json": "9edd630c604b88ecb522f895be2297a0ce026b0bcaab023e621bf17f9574ac99",
+        "reports/reranker-balanced-v1/P2-propositions-v5/manifest.json": "a67dfa9a76a9ef4558676986a9bb2d2e7b9e25fb45650655343b2c64a5bdef69",
+        "reports/reranker-balanced-v1/P2-propositions-v5/propositions.jsonl": "17e43e94cf772f01cb6a1f36d8678c4f33cf638f3ac6c5db8f85ad795f0632cd",
+        "reports/reranker-balanced-v1/P2-propositions-v5/review-provenance.jsonl": "9fa55b0b4ebef5d04a8933449e66e8ac3929827e7f175397ce0a4d49d34fa4c6",
+        "reports/reranker-balanced-v1/P2-propositions-v5/taxonomy-v1.json": "4e4189a52feaa29d87fb77c796fa15c877c66e2545de5c10f31e9e068fbb1ef8"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "command": [
+            "C:\\Users\\phamt\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "tools/data/resume_proposition_review.py",
+            "--output",
+            "reports/reranker-balanced-v1/P2-propositions-v5",
+            "--harness-execution-id",
+            "44d00b3545a040609d17bb0574da091e"
+          ],
+          "execution_id": "44d00b3545a040609d17bb0574da091e",
+          "finished_at": 1793174747.1973565,
+          "log": "reports/reranker-balanced-v1/recovery-logs-v5/recover-propositions-attempt-1.log",
+          "returncode": 0,
+          "started_at": 1793171713.3321698,
+          "timed_out": false
+        }
+      ],
+      "gate": "STOP_NOT_MET_PROVIDER_BUDGET",
+      "implementation_sha256": "a28c3597ff6a586aeccf49d601f8f11ec37eed8fd92c4a6c2c57941cfe8f11c2",
+      "metrics": {
+        "reviewed_proposals": 291,
+        "silver_propositions": 287,
+        "topic_counts": {
+          "fees": 6,
+          "inspection": 23,
+          "registration": 2,
+          "road_infrastructure": 77,
+          "sanctions": 6,
+          "traffic_rules": 173
+        },
+        "train_admitted": 0,
+        "training_queries_generated": 0,
+        "usage": {
+          "completed_requests": 48,
+          "consecutive_failures": 0,
+          "reported_usage": {
+            "completion_tokens": 160201,
+            "prompt_tokens": 766245,
+            "total_tokens": 926446
+          },
+          "reserved_requests": 48,
+          "unknown_usage_reservation_proxy": 58115
+        }
+      },
+      "status": "STOP_NOT_MET_PROVIDER_BUDGET"
+    }
+  },
+  "status": "STOP_NOT_MET_PROVIDER_BUDGET",
+  "updated_at": 1793174747.2137573
+}

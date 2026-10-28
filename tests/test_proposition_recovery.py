@@ -31,3 +31,13 @@ def test_recursive_recovery_retains_all_judged_facts_and_unjudged_author():
     assert len(result['completed_families'])==53
     assert result['unprocessed_families']==6
     assert len(result['pending_authors'])==0
+
+
+def test_completed_wave_reconstructs_all59_articles_without_train_admission():
+    from pathlib import Path
+    result=recover_completed(Path('reports/reranker-balanced-v1/P2-propositions-v6'))
+    assert len(result['completed_families'])==59
+    assert result['unprocessed_families']==0
+    assert len(result['propositions'])==327
+    assert all(p['review_status']=='silver' and p['train_admitted'] is False and
+               p['pair_384_visibility_verified'] is False for p in result['propositions'])

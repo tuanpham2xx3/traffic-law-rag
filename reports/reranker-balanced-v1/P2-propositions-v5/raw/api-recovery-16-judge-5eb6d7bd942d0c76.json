@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "ND-166-2024::dieu_21::p1",
+        "supported": true,
+        "scope_complete": true,
+        "distinct": true,
+        "topic_supported": true,
+        "wrong_source": false,
+        "reasons": [
+          "Nội dung mệnh đề phản ánh đầy đủ và chính xác toàn văn Điều 21 về trách nhiệm của Bộ Khoa học và Công nghệ.",
+          "Chủ thể, hành vi, điều kiện và phạm vi áp dụng được hỗ trợ đầy đủ từ nguồn trích dẫn.",
+          "Chủ đề 'inspection' bám sát nội dung kiểm định, hiệu chuẩn phương tiện đo và thanh tra, kiểm tra phương tiện đo trong hoạt động kiểm định."
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_23::khoan_1::p1",
+        "supported": true,
+        "scope_complete": true,
+        "distinct": true,
+        "topic_supported": false,
+        "wrong_source": false,
+        "reasons": [
+          "Nội dung fact được trích dẫn chính xác từ tiêu đề Điều 23 và Khoản 1 Điều 23 về trách nhiệm phối hợp triển khai thực hiện Nghị định.",
+          "Chủ đề 'inspection' không phản ánh nội dung cụ thể của fact (chỉ nói về phối hợp triển khai thực hiện Nghị định, không nhắc tới kiểm định), mà được gán dựa trên định danh của văn bản (Nghị định về kiểm định), vi phạm yêu cầu chủ đề phải theo nội dung của fact."
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_23::khoan_2::p1",
+        "supported": true,
+        "scope_complete": true,
+        "distinct": true,
+        "topic_supported": true,
+        "wrong_source": false,
+        "reasons": [
+          "Nội dung fact phản ánh đầy đủ và chính xác quy định tại tiêu đề Điều 23 kết hợp Khoản 2 Điều 23.",
+          "Chủ thể, hành vi chỉ đạo quản lý nhà nước tại địa phương được hỗ trợ chính xác bởi nguồn.",
+          "Chủ đề 'inspection' bám sát nội dung quản lý nhà nước đối với hoạt động kiểm định xe cơ giới, xe máy chuyên dùng, kiểm định khí thải xe mô tô, xe gắn máy."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11325,
+    "completion_tokens": 591,
+    "total_tokens": 11916,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6945
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 65.81
+}

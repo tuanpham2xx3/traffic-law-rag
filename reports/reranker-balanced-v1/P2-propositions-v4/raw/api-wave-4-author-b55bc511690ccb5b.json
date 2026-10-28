@@ -1,0 +1,183 @@
+{
+  "ok": true,
+  "response": {
+    "propositions": [
+      {
+        "id": "LAW-DUONGBO-2024::dieu_71::prop_1",
+        "family": "LAW-DUONGBO-2024::dieu_71",
+        "fact": "Dịch vụ hỗ trợ vận tải đường bộ bao gồm kinh doanh dịch vụ bến xe, trạm dừng nghỉ, bãi đỗ xe, đại lý vận tải hàng hóa, đại lý bán vé, dịch vụ thu gom hàng, dịch vụ chuyển tải, dịch vụ kho bãi hàng hoá, dịch vụ xếp, dỡ hàng hoá trên phương tiện tham gia giao thông đường bộ, dịch vụ cho thuê phương tiện giao thông cơ giới đường bộ, dịch vụ cứu hộ giao thông đường bộ, dịch vụ phần mềm hỗ trợ kết nối vận tải bằng xe ô tô.",
+        "actor": "Tổ chức, cá nhân kinh doanh dịch vụ hỗ trợ vận tải đường bộ",
+        "action": "kinh doanh dịch vụ hỗ trợ vận tải đường bộ",
+        "conditions": [],
+        "exceptions": [],
+        "outcome": "Dịch vụ hỗ trợ vận tải đường bộ được xác định gồm các dịch vụ luật định nêu trên",
+        "topic": "traffic_rules",
+        "intent": "definition",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-DUONGBO-2024::dieu_71::0661",
+            "quote": "Dịch vụ hỗ trợ vận tải đường bộ bao gồm: kinh doanh dịch vụ bến xe, trạm dừng nghỉ, bãi đỗ xe, đại lý vận tải hàng hóa, đại lý bán vé, dịch vụ thu gom hàng, dịch vụ chuyển tải, dịch vụ kho bãi hàng hoá, dịch vụ xếp, dỡ hàng hoá trên phương tiện tham gia giao thông đường bộ, dịch vụ cho thuê phương tiện giao thông cơ giới đường bộ, dịch vụ cứu hộ giao thông đường bộ, dịch vụ phần mềm hỗ trợ kết nối vận tải bằng xe ô tô."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_79::khoan_1::diem_a::prop_1",
+        "family": "LAW-DUONGBO-2024::dieu_79",
+        "fact": "Tổ chức, cá nhân kinh doanh dịch vụ cứu hộ giao thông đường bộ phải được thành lập theo quy định của pháp luật về doanh nghiệp, pháp luật về hợp tác xã.",
+        "actor": "Tổ chức, cá nhân kinh doanh dịch vụ cứu hộ giao thông đường bộ",
+        "action": "thành lập",
+        "conditions": [
+          "Kinh doanh dịch vụ cứu hộ giao thông đường bộ"
+        ],
+        "exceptions": [],
+        "outcome": "Phải được thành lập theo quy định của pháp luật về doanh nghiệp, pháp luật về hợp tác xã",
+        "topic": "traffic_rules",
+        "intent": "compliance_requirement",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-DUONGBO-2024::dieu_79::khoan_1::diem_a::0716",
+            "quote": "1. Tổ chức, cá nhân kinh doanh dịch vụ cứu hộ giao thông đường bộ phải đáp ứng các yêu cầu sau đây:\n\na) Được thành lập theo quy định của pháp luật về doanh nghiệp, pháp luật về hợp tác xã;"
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_79::khoan_1::diem_b::prop_1",
+        "family": "LAW-DUONGBO-2024::dieu_79",
+        "fact": "Tổ chức, cá nhân kinh doanh dịch vụ cứu hộ giao thông đường bộ phải bảo đảm an toàn giao thông, an toàn lao động trong quá trình thực hiện cứu hộ.",
+        "actor": "Tổ chức, cá nhân kinh doanh dịch vụ cứu hộ giao thông đường bộ",
+        "action": "bảo đảm an toàn giao thông, an toàn lao động",
+        "conditions": [
+          "Trong quá trình thực hiện cứu hộ"
+        ],
+        "exceptions": [],
+        "outcome": "Bắt buộc phải bảo đảm an toàn giao thông và an toàn lao động",
+        "topic": "traffic_rules",
+        "intent": "compliance_requirement",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-DUONGBO-2024::dieu_79::khoan_1::diem_b::0717",
+            "quote": "1. Tổ chức, cá nhân kinh doanh dịch vụ cứu hộ giao thông đường bộ phải đáp ứng các yêu cầu sau đây:\n\nb) Phải bảo đảm an toàn giao thông, an toàn lao động trong quá trình thực hiện cứu hộ;"
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_79::khoan_1::diem_c::prop_1",
+        "family": "LAW-DUONGBO-2024::dieu_79",
+        "fact": "Tổ chức, cá nhân kinh doanh dịch vụ cứu hộ giao thông đường bộ không được sử dụng xe cứu hộ để kinh doanh vận tải hàng hoá bằng xe ô tô.",
+        "actor": "Tổ chức, cá nhân kinh doanh dịch vụ cứu hộ giao thông đường bộ",
+        "action": "sử dụng xe cứu hộ để kinh doanh vận tải hàng hoá bằng xe ô tô",
+        "conditions": [
+          "Kinh doanh dịch vụ cứu hộ giao thông đường bộ"
+        ],
+        "exceptions": [],
+        "outcome": "Không được phép sử dụng xe cứu hộ để kinh doanh vận tải hàng hoá bằng xe ô tô",
+        "topic": "traffic_rules",
+        "intent": "prohibition",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-DUONGBO-2024::dieu_79::khoan_1::diem_c::0718",
+            "quote": "1. Tổ chức, cá nhân kinh doanh dịch vụ cứu hộ giao thông đường bộ phải đáp ứng các yêu cầu sau đây:\n\nc) Không được sử dụng xe cứu hộ để kinh doanh vận tải hàng hoá bằng xe ô tô."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_79::khoan_2::prop_1",
+        "family": "LAW-DUONGBO-2024::dieu_79",
+        "fact": "Tổ chức, cá nhân kinh doanh dịch vụ cứu hộ giao thông đường bộ có trách nhiệm thực hiện quy định của pháp luật về trật tự, an toàn giao thông đường bộ.",
+        "actor": "Tổ chức, cá nhân kinh doanh dịch vụ cứu hộ giao thông đường bộ",
+        "action": "thực hiện quy định của pháp luật về trật tự, an toàn giao thông đường bộ",
+        "conditions": [],
+        "exceptions": [],
+        "outcome": "Có trách nhiệm tuân thủ và thực hiện quy định của pháp luật về trật tự, an toàn giao thông đường bộ",
+        "topic": "traffic_rules",
+        "intent": "compliance_requirement",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-DUONGBO-2024::dieu_79::khoan_2::0719",
+            "quote": "2. Tổ chức, cá nhân kinh doanh dịch vụ cứu hộ giao thông đường bộ có trách nhiệm thực hiện quy định của pháp luật về trật tự, an toàn giao thông đường bộ."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_80::khoan_1::prop_1",
+        "family": "LAW-DUONGBO-2024::dieu_80",
+        "fact": "Phần mềm hỗ trợ kết nối vận tải bằng xe ô tô là giao thức kết nối giữa đơn vị kinh doanh vận tải, người lái xe với hành khách hoặc người thuê vận tải diễn ra trong môi trường điện tử.",
+        "actor": "Đơn vị kinh doanh vận tải, người lái xe, hành khách hoặc người thuê vận tải",
+        "action": "kết nối thông qua phần mềm trong môi trường điện tử",
+        "conditions": [],
+        "exceptions": [],
+        "outcome": "Xác định định nghĩa pháp lý của phần mềm hỗ trợ kết nối vận tải bằng xe ô tô",
+        "topic": "traffic_rules",
+        "intent": "definition",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-DUONGBO-2024::dieu_80::khoan_1::0721",
+            "quote": "1. Phần mềm hỗ trợ kết nối vận tải bằng xe ô tô là giao thức kết nối giữa đơn vị kinh doanh vận tải, người lái xe với hành khách hoặc người thuê vận tải diễn ra trong môi trường điện tử."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_80::khoan_2::prop_1",
+        "family": "LAW-DUONGBO-2024::dieu_80",
+        "fact": "Tổ chức, cá nhân kinh doanh vận tải bằng xe ô tô sử dụng phần mềm hỗ trợ kết nối vận tải bằng xe ô tô phải tuân thủ các quy định về kinh doanh, điều kiện kinh doanh vận tải bằng xe ô tô, pháp luật về giao dịch điện tử và quy định khác của pháp luật có liên quan.",
+        "actor": "Tổ chức, cá nhân kinh doanh vận tải bằng xe ô tô",
+        "action": "sử dụng phần mềm hỗ trợ kết nối vận tải bằng xe ô tô",
+        "conditions": [
+          "Sử dụng phần mềm hỗ trợ kết nối vận tải bằng xe ô tô"
+        ],
+        "exceptions": [],
+        "outcome": "Phải tuân thủ các quy định về kinh doanh, điều kiện kinh doanh vận tải bằng xe ô tô, pháp luật về giao dịch điện tử và quy định khác của pháp luật có liên quan",
+        "topic": "traffic_rules",
+        "intent": "compliance_requirement",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-DUONGBO-2024::dieu_80::khoan_2::0722",
+            "quote": "2. Tổ chức, cá nhân kinh doanh vận tải bằng xe ô tô sử dụng phần mềm hỗ trợ kết nối vận tải bằng xe ô tô phải tuân thủ các quy định về kinh doanh, điều kiện kinh doanh vận tải bằng xe ô tô, pháp luật về giao dịch điện tử và quy định khác của pháp luật có liên quan."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_80::khoan_3::prop_1",
+        "family": "LAW-DUONGBO-2024::dieu_80",
+        "fact": "Tổ chức, cá nhân cung cấp dịch vụ phần mềm hỗ trợ kết nối vận tải bằng xe ô tô cho các đơn vị kinh doanh vận tải bằng xe ô tô phải tuân thủ quy định của pháp luật về thương mại điện tử, pháp luật về giao dịch điện tử và quy định khác của pháp luật có liên quan.",
+        "actor": "Tổ chức, cá nhân cung cấp dịch vụ phần mềm hỗ trợ kết nối vận tải bằng xe ô tô",
+        "action": "cung cấp dịch vụ phần mềm hỗ trợ kết nối vận tải bằng xe ô tô cho các đơn vị kinh doanh vận tải bằng xe ô tô",
+        "conditions": [
+          "Cung cấp dịch vụ phần mềm hỗ trợ kết nối vận tải bằng xe ô tô cho các đơn vị kinh doanh vận tải bằng xe ô tô"
+        ],
+        "exceptions": [],
+        "outcome": "Phải tuân thủ quy định của pháp luật về thương mại điện tử, pháp luật về giao dịch điện tử và quy định khác của pháp luật có liên quan",
+        "topic": "traffic_rules",
+        "intent": "compliance_requirement",
+        "validity_status": "source_relative",
+        "supports": [
+          {
+            "chunk_id": "LAW-DUONGBO-2024::dieu_80::khoan_3::0723",
+            "quote": "3. Tổ chức, cá nhân cung cấp dịch vụ phần mềm hỗ trợ kết nối vận tải bằng xe ô tô cho các đơn vị kinh doanh vận tải bằng xe ô tô phải tuân thủ quy định của pháp luật về thương mại điện tử, pháp luật về giao dịch điện tử và quy định khác của pháp luật có liên quan."
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Chunk LAW-DUONGBO-2024::dieu_79::0715 contains only the section heading '## Điều 79. Dịch vụ cứu hộ giao thông đường bộ' and conveys no independent substantive legal proposition.",
+      "Chunk LAW-DUONGBO-2024::dieu_80::0720 contains only the section heading '## Điều 80. Dịch vụ phần mềm hỗ trợ kết nối vận tải bằng xe ô tô' and conveys no independent substantive legal proposition."
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9893,
+    "completion_tokens": 3177,
+    "total_tokens": 13070,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5363
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 63.14
+}
