@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_39::khoan_4::diem_h::0831",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ mức phạt tiền đối với hành vi không có đủ thiết bị giám sát thời gian, quãng đường học thực hành lái xe của học viên.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với cơ sở đào tạo lái xe không có đủ thiết bị giám sát thời gian, quãng đường học thực hành lái xe của học viên.",
+            "quote": "4. Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với cơ sở đào tạo lái xe, trung tâm sát hạch lái xe thực hiện một trong các hành vi vi phạm sau đây:\n\nh) Cơ sở đào tạo lái xe không có đủ thiết bị giám sát thời gian học lý thuyết, thời gian, quãng đường học thực hành lái xe của học viên",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "sanctions",
+            "intent": "mức phạt đối với cơ sở đào tạo lái xe không có đủ thiết bị giám sát thời gian quãng đường học thực hành lái xe",
+            "subject": "cơ sở đào tạo lái xe",
+            "vehicle": "unknown",
+            "conditions": "không có đủ thiết bị giám sát thời gian, quãng đường học thực hành lái xe của học viên",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định mức phạt cụ thể cho vi phạm thiếu thiết bị giám sát thời gian, quãng đường học thực hành lái xe, phân biệt với thiết bị giám sát lý thuyết và tình huống thiết bị không hoạt động."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_5::khoan_5::0065",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Các quy định về tước giấy phép khi thời hạn còn lại ít hơn thời hạn tước và quy định cấm cấp mới, đổi, cấp lại trong thời gian bị tước đã được bao hàm đầy đủ bởi atom_60704a8631c2c179 và câu hỏi s500_0121.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "ND-168-2024::dieu_5::khoan_6::0066",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Các nội dung về tước quyền sử dụng phần giấy phép tương ứng trên giấy phép tích hợp và quyền cấp, đổi phần giấy phép không bị tước đã được đại diện đầy đủ bởi atom_73094570a41ea331 và các câu hỏi s500_0305, s500_0414.",
+        "more_atoms_possible": false,
+        "atoms": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 28800,
+    "completion_tokens": 797,
+    "total_tokens": 29597,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10631
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 65.7
+}

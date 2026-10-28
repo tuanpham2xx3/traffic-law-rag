@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-241-2026::dieu_16::0141",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản trọn vẹn, không bị cắt lửng. Toàn bộ nội dung quy định về bàn giao đường chính, đường nhánh và hồ sơ hoàn công tại nút giao đấu nối đã được phản ánh đầy đủ trong các câu hỏi và atom trước (s500_0033, s500_0438, prior_atom:atom_b2cf44532a93ae4f), không còn atom mới.",
+        "atoms": []
+      },
+      {
+        "id": "ND-241-2026::dieu_22::0174",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Văn bản bị cắt lửng ở cuối điểm a ('tham khảo dự án tại địa điểm gần địa điểm thực...'), thiếu vế sau và điểm b của khoản 3.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung quy định yêu cầu nhà đầu tư PPP đầu tư xây dựng, vận hành khai thác trạm dừng nghỉ phải bảo đảm phù hợp với quy chuẩn kỹ thuật quốc gia, tiêu chuẩn quốc gia đối với trạm dừng nghỉ có căn cứ trích dẫn nguyên văn đầy đủ từ đoạn hiển thị, chủ thể rõ ràng và mang ý định pháp lý mới chưa xuất hiện trong các câu hỏi và atom trước đó."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13476,
+    "completion_tokens": 420,
+    "total_tokens": 13896,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2770
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.84
+}

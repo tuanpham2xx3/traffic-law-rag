@@ -1,0 +1,42 @@
+[
+  {
+    "id": "coverage_7f859b14a42f80df",
+    "facts": [
+      {
+        "fact": "Khi xe ô tô kéo theo một xe ô tô hoặc xe máy chuyên dùng khác thì việc nối xe kéo với xe được kéo phải bảo đảm chắc chắn, an toàn.",
+        "quote": "Việc nối xe kéo với xe được kéo phải bảo đảm chắc chắn, an toàn;"
+      }
+    ],
+    "reason": "Câu hỏi hỏi yêu cầu nối xe kéo với xe được kéo nói chung nhưng answer/fact chỉ giữ chắc chắn, an toàn, bỏ điều kiện nối cứng khi hệ thống hãm xe được kéo mất hiệu lực ngay trong cùng passage."
+  },
+  {
+    "id": "coverage_955be4c574e3eb95",
+    "facts": [
+      {
+        "fact": "Chính sách phát triển kết cấu hạ tầng đường bộ ưu tiên phát triển các tuyến đường cao tốc, các công trình, dự án đường bộ trọng điểm kết nối vùng, khu vực, đô thị lớn, trung tâm trong nước và quốc tế; kết cấu hạ tầng đường bộ vùng đồng bào dân tộc thiểu số, miền núi, hải đảo, biên giới.",
+        "quote": "Ưu tiên phát triển các tuyến đường cao tốc, các công trình, dự án đường bộ trọng điểm kết nối vùng, khu vực, đô thị lớn, trung tâm trong nước và quốc tế; kết cấu hạ tầng đường bộ vùng đồng bào dân tộc thiểu số, miền núi, hải đảo, biên giới;"
+      }
+    ],
+    "reason": "Câu hỏi dùng những tuyến đường, công trình trọng điểm kết nối và khu vực nào được ưu tiên phát triển; answer chỉ chép nửa đầu điểm c và bỏ các nhóm hạ tầng/đường được ưu tiên còn lại ngay cùng point. Chưa có giới hạn câu hỏi loại các nhóm sau."
+  },
+  {
+    "id": "coverage_08555e7f6b8a879a",
+    "facts": [
+      {
+        "fact": "Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra, giải quyết tai nạn giao thông đường bộ bao gồm giám định chuyên môn và dựng lại hiện trường.",
+        "quote": "Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra, giải quyết tai nạn giao thông đường bộ bao gồm:\n\ng) Giám định chuyên môn; dựng lại hiện trường;"
+      }
+    ],
+    "reason": "Câu hỏi hỏi các biện pháp chuyên môn và hiện trường trong nội dung điều tra/giải quyết nhưng answer chỉ điểmg giám định/dựng lại. Điểmb cùng khoản có khám nghiệm hiện trường và các hoạt động chuyên môn liên quan; câu hỏi không giới hạn rõ chỉ điểmg, do đó thiếu phạm vi."
+  },
+  {
+    "id": "coverage_4992e9b642cc6abf",
+    "facts": [
+      {
+        "fact": "Xe của quân đội, doanh nghiệp quân đội đã đăng ký tại cơ quan Công an nay di chuyển về đăng ký tại Cục Xe - Máy, Bộ Quốc phòng thì hồ sơ thu hồi thực hiện theo quy định tại khoản 1 Điều 16 Thông tư số 79/2024/TT-BCA và giấy giới thiệu điều chuyển xe về đăng ký tại Cục Xe - Máy, Bộ Quốc phòng.",
+        "quote": "Xe của quân đội, doanh nghiệp quân đội đã đăng ký tại cơ quan Công an, nay di chuyển về đăng ký tại Cục Xe - Máy, Bộ Quốc phòng thì hồ sơ thu hồi theo quy định tại khoản 1 Điều 16 Thông tư này và giấy giới thiệu điều chuyển xe về đăng ký tại Cục Xe - Máy, Bộ Quốc phòng;"
+      }
+    ],
+    "reason": "Câu hỏi hồ sơ thu hồi gồm những gì yêu cầu nội dung hồ sơ, nhưng passage chỉ dẫn khoản1Điều16 và giấy giới thiệu bổ sung. Không có danh sách thành phần Điều16 trong own384; không thể lấy hiểu biết luật ngoài để bổ sung. Giữ quarantine hoặc revision hỏi giấy bổ sung/căn cứ, không sửa mẫu này tại chỗ."
+  }
+]

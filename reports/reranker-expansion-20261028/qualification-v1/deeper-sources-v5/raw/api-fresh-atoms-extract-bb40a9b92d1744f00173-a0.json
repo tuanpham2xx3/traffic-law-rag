@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-65-2024-BCA::dieu_5::khoan_1::diem_a::0013",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Toàn bộ các quy định về trang bị phòng kiểm tra, kết nối mạng WAN của máy tính người dự kiểm tra và yêu cầu kỹ thuật, an toàn dữ liệu đối với máy chủ đã được trích xuất hoặc bao phủ đầy đủ.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_11::khoan_1::diem_b::0085",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Toàn bộ các trường hợp chứng nhận nguồn gốc xe nhập khẩu không có dữ liệu hải quan điện tử (đối với xe theo hợp đồng thương mại, xe tạm nhập tái xuất của đối tượng ưu đãi ngoại giao, và xe máy chuyên dùng nhập khẩu) đều đã được trích xuất và bao phủ bởi các câu hỏi trước đó.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_20::khoan_2::0149",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Trích xuất quy định về hình thức nhận kết quả đổi chứng nhận đăng ký xe, biển số xe; các quy định còn lại về giữ nguyên biển số định danh, chuyển đổi biển 3/4 số và chuyển đổi màu nền biển số xe đã được bao phủ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Sau khi kiểm tra hồ sơ xe đảm bảo hợp lệ và cơ quan đăng ký xe thực hiện đổi chứng nhận đăng ký xe, biển số xe theo quy định, chủ xe nhận kết quả đăng ký xe tại cơ quan đăng ký xe hoặc từ dịch vụ bưu chính công ích.",
+            "quote": "Sau khi kiểm tra hồ sơ xe đảm bảo hợp lệ, cơ quan đăng ký xe thực hiện đổi chứng nhận đăng ký xe, biển số xe theo quy định; chủ xe nhận kết quả đăng ký xe tại cơ quan đăng ký xe hoặc từ dịch vụ bưu chính công ích;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "xác định hình thức nhận kết quả đăng ký xe khi thực hiện thủ tục đổi chứng nhận đăng ký xe, biển số xe",
+            "subject": "chủ xe",
+            "vehicle": "xe",
+            "conditions": "sau khi kiểm tra hồ sơ xe đảm bảo hợp lệ, cơ quan đăng ký xe thực hiện đổi chứng nhận đăng ký xe, biển số xe theo quy định",
+            "exceptions": "không có",
+            "risk": "normal",
+            "reason": "Quy định về việc chủ xe có thể nhận kết quả đăng ký xe trực tiếp tại cơ quan đăng ký xe hoặc từ dịch vụ bưu chính công ích là quy định thủ tục cụ thể chưa được bao phủ bởi các câu hỏi và atom trước đó."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 22382,
+    "completion_tokens": 776,
+    "total_tokens": 23158,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7098
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 52.66
+}

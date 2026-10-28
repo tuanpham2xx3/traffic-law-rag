@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-166-2024::dieu_7::khoan_1::0047",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Các nội dung về diện tích tối thiểu đối với cơ sở kiểm định khí thải cố định và điều kiện khi sử dụng chung diện tích kiểm định với hoạt động bảo dưỡng, sửa chữa đã được trích xuất và bao phủ đầy đủ.",
+        "atoms": []
+      },
+      {
+        "id": "ND-168-2024::dieu_39::khoan_3::diem_b::0815",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Toàn bộ các hành vi vi phạm độc lập được quy định tại điểm b khoản 3 Điều 39 đã được trích xuất và bao phủ đầy đủ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Hành vi cơ sở đào tạo lái xe sử dụng xe tập lái có giấy phép xe tập lái nhưng hết hạn được quy định trực tiếp trong đoạn trích, có chủ thể, điều kiện vi phạm và mức phạt cụ thể, chưa bị trùng lặp với các câu hỏi hoặc atom trước đó."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14634,
+    "completion_tokens": 352,
+    "total_tokens": 14986,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2127
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.77
+}

@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-238-2016-TT-BTC::dieu_4::khoan_4::0018",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Các quy định về giá giám định kỹ thuật theo yêu cầu, thể tích gầu, tỷ lệ giá kiểm định thiết bị nâng, chu kỳ kiểm định xi téc/CNG/LPG và thiết bị nhiều tính năng đã được trích xuất đầy đủ, không còn dữ kiện mới hợp lệ.",
+        "atoms": []
+      },
+      {
+        "id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 2 Điều 3 đã được trích xuất hoàn tất các khoản chi phí loại trừ trong cơ cấu giá dịch vụ kiểm định.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Dữ kiện bám sát nguyên văn Khoản 2 Điều 3, xác định cụ thể các khoản chi phí lưu trú, di chuyển, vận chuyển thiết bị, làm việc ngoài giờ/ngày nghỉ theo yêu cầu khách hàng chưa tính trong giá tối đa/cụ thể, độc lập và chưa bị bao phủ bởi atom_2c8faa5aad4dba5a hay các câu hỏi trước."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 18462,
+    "completion_tokens": 384,
+    "total_tokens": 18846,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1947
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.09
+}

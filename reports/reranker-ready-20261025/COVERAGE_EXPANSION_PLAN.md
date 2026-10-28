@@ -1,6 +1,16 @@
 # Sinh bổ sung theo khoảng trống tri thức — kế hoạch thực thi và nghiệm thu
 
-## Trạng thái chốt 2026-10-27: STOP_NOT_MET_SOURCE_INTEGRITY
+## Trạng thái hiện tại 2026-10-28: STOP_NOT_MET_CURRENT_POOL_CAPACITY
+
+- Lượt sâu49 nguồn đã hoàn tất49extract/49judge:12fact,10qualifiednew và2uncertain/rejected. Không sinh câu mới trong qualification.
+- Ba lượt tổng387atoms/101qualifiednew. Frozen vẫn299câu/1467negative, thiếu251để550. Fact mới chưa phải câu đạt.
+- Audit raw-backed final-capacity-v2:52prioritynonveto+16backlog→trần367ứngviên kèm299baseline; kể cả bỏdedup/caps trần400<550. Một nguồn sâu cònmorepossible; không khẳng định toàncorpus đã cạn.
+- Budget chung283/1600requests,5,624,824/20Mreportedtokens,0pending,0providerfail liên tiếp. Lượt sâu dùng42requests/833,923reportedtokens. Không hếtquota.
+- STOP theo điều kiện sourcecapacity của plan. Không đạt550, khôngtrain/deploy, không nớiGold/split/caps. Existing68candidateintents còn cần sinh/scope/negative/semanticgates, không tính thànhaccepted.
+- Muốn550 cần revision nguồn/context có capacity đủ trước khi sinh thêm. Toolprepareuniongeneration đã cótest, chưaactivate.
+- Lệnh: py -X utf8 -m tools.data.run_deeper_coverage; py -X utf8 -m tools.data.audit_deeper_expansion_capacity. Evidence: ../reranker-expansion-20261028/qualification-v1/capacity-stop-checkpoint.json. Codecommit34b5b344, finalcommit xemgitlog.
+
+### Lịch sử checkpoint nguồn2026-10-27
 
 ### Tiếp tục được người dùng giao sau checkpoint4bdd09dc — rejudge edition riêng
 

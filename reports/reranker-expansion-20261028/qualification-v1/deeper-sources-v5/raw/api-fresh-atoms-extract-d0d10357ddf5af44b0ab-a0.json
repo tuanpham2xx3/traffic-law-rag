@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_61::khoan_4::0392",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 4 gồm hai quy định chính: quy chế pháp lý và điều kiện quy chuẩn của trung tâm sát hạch lái xe (đã có trong coverage_261d6b9cdff92f1f) và trách nhiệm ứng dụng CNTT, chia sẻ dữ liệu giám sát kết quả sát hạch (đã có trong atom_07a35dc0b0ea8799 và s500_0187). Không còn ý định pháp lý mới chưa được khai thác.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_61::khoan_7::0395",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Trích xuất thêm thẩm quyền của Bộ trưởng Bộ Giao thông vận tải về quy định điều kiện, tiêu chuẩn sát hạch viên, tổ chức tập huấn và cấp thẻ sát hạch viên chưa được đại diện bởi các câu hỏi trước.",
+        "more_atoms_possible": true,
+        "atoms": [
+          {
+            "fact": "Bộ trưởng Bộ Giao thông vận tải quy định điều kiện, tiêu chuẩn sát hạch viên, tổ chức tập huấn, cấp thẻ sát hạch viên.",
+            "quote": "Bộ trưởng Bộ Giao thông vận tải quy định hình thức, nội dung, quy trình sát hạch để cấp giấy phép lái xe; điều kiện, tiêu chuẩn sát hạch viên, tổ chức tập huấn, cấp thẻ sát hạch viên;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "traffic_rules",
+            "intent": "thẩm quyền quy định điều kiện tiêu chuẩn tập huấn và cấp thẻ sát hạch viên",
+            "subject": "Bộ trưởng Bộ Giao thông vận tải",
+            "vehicle": "unknown",
+            "conditions": "sát hạch để cấp giấy phép lái xe",
+            "exceptions": "đối với sát hạch lái xe cho lực lượng quân đội, công an làm nhiệm vụ quốc phòng, an ninh do Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an quy định",
+            "risk": "normal",
+            "reason": "Quy định thẩm quyền cụ thể của Bộ trưởng Bộ Giao thông vận tải về điều kiện, tiêu chuẩn sát hạch viên, tổ chức tập huấn, cấp thẻ sát hạch viên; chưa bị bao hàm bởi các câu hỏi về quy chuẩn trung tâm hay quy trình sát hạch chung."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_65::khoan_8::0448",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 8 chỉ gồm 2 quy định: nghĩa vụ chấp hành kiểm tra, kiểm soát của xe quân sự và người điều khiển (đã được đại diện trong s500_0442) và thẩm quyền của Bộ trưởng Bộ Quốc phòng về hoạt động kiểm tra điều lệnh nội vụ, chấp hành pháp luật của lực lượng kiểm soát quân sự (đã được trích xuất trong atom_76ea5cd02a74bdb3 và coverage_dad808d3b3a2329b). Không còn ý định pháp lý mới.",
+        "more_atoms_possible": false,
+        "atoms": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 21994,
+    "completion_tokens": 872,
+    "total_tokens": 22866,
+    "completion_tokens_details": {
+      "reasoning_tokens": 8501
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 61.52
+}

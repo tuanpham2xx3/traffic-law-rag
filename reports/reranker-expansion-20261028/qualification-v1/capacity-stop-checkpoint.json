@@ -1,0 +1,89 @@
+{
+  "gate": "STOP_NOT_MET_CURRENT_POOL_CAPACITY",
+  "date": "2026-10-28",
+  "accepted_frozen_queries": 299,
+  "verified_negative_pairs": 1467,
+  "target": 550,
+  "remaining_accepted_gap": 251,
+  "deeper_qualification": {
+    "gate": "PASS_FRESH_ATOM_SCOPE",
+    "sources": 49,
+    "extracted_sources": 49,
+    "reviewed_sources": 49,
+    "atoms": 12,
+    "qualified_new": 10,
+    "qualified_covered": 0,
+    "uncertain_or_rejected": 2,
+    "reviewer": "ag/gemini-3.8-flash-high",
+    "reviewer_type": "Gemini_Silver",
+    "old_qualified_flags_inherited": false,
+    "new_questions_generated": 0,
+    "train_admitted": 0,
+    "train_ready": false,
+    "usage": {
+      "reserved_or_sent_requests": 283,
+      "reported_usage": {
+        "prompt_tokens": 5353999,
+        "completion_tokens": 270825,
+        "total_tokens": 5624824
+      },
+      "pending_or_interrupted_requests": 0,
+      "pending_token_reservation_proxy": 0,
+      "consecutive_completed_failures": 0,
+      "request_limit": 1600,
+      "reported_token_limit": 20000000
+    },
+    "limits": [
+      "Silver/source-relative only, not expert or current-law certification.",
+      "Sibling/full context only detects defects. Each later authored query requires actual384 evidence audit.",
+      "Atom scope completion is not accepted question count or proof target550 can be reached."
+    ]
+  },
+  "capacity_summary": {
+    "gate": "STOP_NOT_MET_CURRENT_POOL_CAPACITY",
+    "baseline_queries": 299,
+    "target": 550,
+    "raw_atoms": 387,
+    "deeper_atoms": 12,
+    "prior_attempted_queries": 465,
+    "qualified_new_atoms": 101,
+    "exact_unique_admissible_atoms": 100,
+    "priority_slots": 56,
+    "pilot_veto": 4,
+    "old_priority_nonveto_slots": 52,
+    "new_union_backlog": 16,
+    "protocol_fixed_backlog_candidate_upper": 367,
+    "relaxed_one_intent_per_qualified_atom_upper": 400,
+    "more_atoms_possible_sources": 49,
+    "deeper_more_atoms_possible_sources": 1,
+    "source_cap": 3,
+    "family_cap": 8,
+    "api_calls": 0,
+    "train_admitted": 0,
+    "limits": [
+      "Finite bounded extraction, not corpus exhaustion; candidates are not accepted questions.",
+      "Exact normalized fact/quote dedup is not exhaustive semantic novelty review.",
+      "Generated questions still require scope, actual pair384, negative and independent evaluation gates."
+    ],
+    "next_locked_action": "No train/deploy; complete semantic generation gates or version further source/context/extraction work."
+  },
+  "shared_usage": {
+    "reserved_or_sent_requests": 283,
+    "reported_usage": {
+      "prompt_tokens": 5353999,
+      "completion_tokens": 270825,
+      "total_tokens": 5624824
+    },
+    "pending_or_interrupted_requests": 0,
+    "pending_token_reservation_proxy": 0,
+    "consecutive_completed_failures": 0,
+    "request_limit": 1600,
+    "reported_token_limit": 20000000
+  },
+  "inputs": {
+    "reports\\reranker-expansion-20261028\\qualification-v1\\final-capacity-v2\\manifest.json": "c2f699421bf0749761b352d91ae707b87d5c0c0e158bc1b49d4fdea5c8663748",
+    "reports\\reranker-expansion-20261028\\qualification-v1\\deeper-sources-v5\\qualification-manifest.json": "23d8b53b36375728703c80eaae9fe0d27cba606d8fae36b457bce1aeaf42d29b"
+  },
+  "decision": "Finite current source/extraction protocol cannot supply550 even before semantic attrition. Stop API on this direction rather than inflate facts or relax Gold exclusions. New union generation tool remains unactivated.",
+  "next_locked_action": "A new source/context capacity revision is needed for550. Existing68nonveto candidate intents may first pass generation+scope+negative+semantic gates for a smaller dataset; no claim of train-ready."
+}

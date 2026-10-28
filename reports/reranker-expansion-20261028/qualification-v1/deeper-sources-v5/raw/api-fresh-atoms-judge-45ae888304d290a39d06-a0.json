@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-TTATGTDB-2024-P1::dieu_3::khoan_2::0020",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Nội dung điều khoản đã được khai thác đầy đủ; các phần khác của khoản 2 đã được trích xuất ở các nguyên tử trước, phần mục tiêu bảo vệ tính mạng, sức khỏe, tài sản hoàn tất toàn bộ nội dung của khoản này.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Dữ kiện được trích xuất hoàn toàn chính xác từ văn bản hiển thị, trích dẫn chuẩn xác, mục tiêu độc lập với các dữ kiện và câu hỏi đã có."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_3::0065",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Các nội dung quy định tại khoản 3 Điều 8 về trách nhiệm của Bộ Công an trong việc đàm phán, ký kết điều ước/thỏa thuận quốc tế và thực hiện hợp tác quốc tế đã được bao quát hoàn toàn bởi atom_30df6db43ebf34d9, s500_0253 và coverage_7693d9d003e094a7; không còn dữ kiện mới.",
+        "atoms": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11947,
+    "completion_tokens": 402,
+    "total_tokens": 12349,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1654
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.7
+}

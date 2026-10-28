@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-13-2025-BCA-P1::dieu_11::khoan_4::0148",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Toàn bộ các nội dung quy phạm về tuyến đường tuần tra kiểm soát, danh mục vi phạm của mô tô/xe gắn máy/xe thô sơ được xử lý và thẩm quyền xử lý vi phạm khác khi không có CSGT đã được trích xuất tại atom_0409e170d532d28b và bao phủ trong s500_0004, s500_0228.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "TT-238-2016-TT-BTC::dieu_4::khoan_4::0018",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Các quy định về giá giám định kỹ thuật theo yêu cầu, thể tích gầu, tỷ lệ giá kiểm định thiết bị nâng, chu kỳ kiểm định xi téc/CNG/LPG và thiết bị nhiều tính năng đã được trích xuất đầy đủ trong atom_6765ed4a6151da4d, atom_44c3dfdf8be38a5f, atom_cc9de5fd56718cfb, atom_91e131c3fbbdd950 và các câu hỏi đối chiếu.",
+        "more_atoms_possible": false,
+        "atoms": []
+      },
+      {
+        "id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Trích xuất phần quy định loại trừ các chi phí lưu trú, di chuyển, vận chuyển thiết bị, làm việc ngoài giờ/ngày nghỉ phục vụ kiểm định theo yêu cầu khách hàng chưa được bao phủ bởi atom_2c8faa5aad4dba5a.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Giá tối đa, giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng chưa bao gồm chi phí lưu trú, di chuyển, thông tin liên lạc, chi phí vận chuyển thiết bị kiểm tra, thuê bãi đỗ, chi phí tháo lắp thiết bị, tiền lương làm việc ngoài giờ, làm việc vào các ngày nghỉ theo quy định pháp luật của đăng kiểm viên, nhân viên nghiệp vụ để thực hiện dịch vụ kiểm định theo yêu cầu của khách hàng.",
+            "quote": "Giá tối đa, giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng chưa bao gồm: thuế giá trị gia tăng; lệ phí cấp giấy chứng nhận kiểm định; chi phí lưu trú, di chuyển, thông tin liên lạc, chi phí vận chuyển thiết bị kiểm tra, thuê bãi đỗ, chi phí tháo lắp thiết bị, tiền lương làm việc ngoài giờ, làm việc vào các ngày nghỉ theo quy định pháp luật của đăng kiểm viên, nhân viên nghiệp vụ để thực hiện dịch vụ kiểm định theo yêu cầu của khách hàng.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "fees",
+            "intent": "xác định các chi phí phát sinh khi kiểm định theo yêu cầu của khách hàng chưa bao gồm trong giá dịch vụ kiểm định",
+            "subject": "cơ sở đăng kiểm, khách hàng",
+            "vehicle": "xe cơ giới, xe máy chuyên dùng",
+            "conditions": "thực hiện dịch vụ kiểm định theo yêu cầu của khách hàng",
+            "exceptions": "không có",
+            "risk": "normal",
+            "reason": "Quy định rõ các chi phí đi lại, bến bãi, vận chuyển thiết bị và tiền lương ngoài giờ/ngày nghỉ của nhân viên đăng kiểm theo yêu cầu khách hàng chưa nằm trong giá dịch vụ kiểm định, độc lập với phần thuế và lệ phí đã trích xuất tại atom_2c8faa5aad4dba5a."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 29514,
+    "completion_tokens": 1000,
+    "total_tokens": 30514,
+    "completion_tokens_details": {
+      "reasoning_tokens": 8786
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 66.3
+}

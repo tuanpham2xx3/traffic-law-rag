@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-79-2024-BCA::dieu_20::khoan_2::0149",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định về hình thức và địa điểm nhận kết quả đăng ký xe đã được trích xuất chính xác; các nội dung khác về giữ nguyên biển định danh, chuyển đổi biển 3/4 số và chuyển đổi màu nền biển số xe đã được bao phủ bởi các câu hỏi và atom trước đó.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung phản ánh chính xác câu chữ tại đoạn 1 khoản 2 về việc chủ xe nhận kết quả tại cơ quan đăng ký xe hoặc qua dịch vụ bưu chính công ích, có đầy đủ điều kiện và chủ thể, chưa bị trùng lặp với các câu hỏi trước đó."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_24::khoan_1::0173",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Toàn bộ quy định về thời hạn có giá trị (15 ngày) và số lần gia hạn (một lần tối đa 15 ngày) của chứng nhận đăng ký xe tạm thời cho cả 2 nhóm trường hợp nêu tại khoản 1 đã được bao phủ đầy đủ bởi coverage_443d08aaa3ce2340, atom_26b308dde8073dee và s500_0030.",
+        "atoms": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13474,
+    "completion_tokens": 431,
+    "total_tokens": 13905,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1669
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 16.91
+}
