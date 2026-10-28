@@ -58,3 +58,26 @@ authoring any proposition.
   Codex coordinates source checks and reviews. A bounded two-article pilot may
   investigate whether cap exceptions have actual evidence; it cannot lift the
   whole-edition feasibility gate by itself.
+
+## 9router feasibility pilot — completed
+
+`P2-feasibility-pilot-v1/summary.json` records two actual requests through
+9router Antigravity, model `ag/gemini-3.8-flash-high`: author and separate judge.
+Author proposed 8 propositions/article (16 total); deterministic quote/schema
+checks found zero errors. The article-level judge accepted the proposal for
+LAW-DUONGBO Article 39 and rejected TTATGTDB Article 83 for missing inherited
+conditions and fragmentation of a cumulative list. Individual proposition
+acceptance was not requested and is not inferred.
+
+Reported usage: 34,515 prompt + 3,930 completion = 38,445 total tokens,
+2/4 request budget used. Nested reasoning usage remains raw; it is not added
+again because provider accounting overlap is unspecified. Cap exceptions
+approved: 0. Train samples admitted: 0. This is a two-article Silver pilot,
+not full-corpus semantic validation. Both calls use the same model, so judge
+errors may correlate. Source-default feasibility STOP remains active.
+
+Next locked action: a separate bounded relation/split precision review and
+source-backed exception feasibility revision; bulk generation remains blocked
+until its allocation target becomes feasible. Prefer Gemini workers for source
+reading and first-pass reviews, retain deterministic validation and independent
+review before admission.

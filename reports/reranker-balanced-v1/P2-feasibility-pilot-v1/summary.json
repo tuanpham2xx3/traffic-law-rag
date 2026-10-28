@@ -1,0 +1,70 @@
+{
+  "gate": "SILVER_FEASIBILITY_PILOT_ONLY",
+  "families": [
+    "LAW-TTATGTDB-2024::dieu_83",
+    "LAW-DUONGBO-2024::dieu_39"
+  ],
+  "proposition_counts": {
+    "LAW-TTATGTDB-2024::dieu_83": 8,
+    "LAW-DUONGBO-2024::dieu_39": 8
+  },
+  "deterministic_errors": [],
+  "judge_schema_errors": [],
+  "judge_ok": true,
+  "judge_article_accept_count": 1,
+  "judge_article_reject_count": 1,
+  "judge_proposition_level_accept_count": null,
+  "judge_review_granularity": "article-level; no individual proposition accept count was requested or inferred",
+  "usage_interpretation": "Reported total_tokens=38445; nested reasoning_tokens are retained raw and not added again because provider accounting overlap is unspecified.",
+  "reported_nested_reasoning_tokens_sum": 13451,
+  "cap_exceptions_approved": 0,
+  "dataset_readiness_certified": false,
+  "judge_reviews": [
+    {
+      "family": "LAW-TTATGTDB-2024::dieu_83",
+      "all_quotes_exact": true,
+      "facts_supported": false,
+      "distinct_units": false,
+      "scope_complete": false,
+      "over_six_justified": false,
+      "reasons": [
+        "Trích dẫn tại p4, p5, p6 chỉ trích rút câu chữ của từng điểm lẻ (a, c, e) mà thiếu phần dẫn nhập quy định điều kiện và phạm vi áp dụng tại đoạn đầu Khoản 2 ('Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra, giải quyết tai nạn giao thông đường bộ bao gồm:'), khiến trích dẫn không độc lập mang đầy đủ chủ thể/điều kiện để chứng minh trọn vẹn cho fact.",
+        "Khoản 2 quy định tập hợp các hoạt động điều tra, giải quyết đối với tai nạn chưa có dấu hiệu tội phạm; việc chọn riêng 3 điểm (a, c, e) để tách thành 3 mệnh đề trong khi bỏ qua các điểm còn lại (b, d, đ, g, h) tạo ra sự phân mảnh không tương xứng về mặt đơn vị quy phạm.",
+        "Đánh giá thận trọng cho thấy Điều 83 không cần thiết vượt quá 6 mệnh đề vì nội dung Khoản 2 có thể được khái quát hoặc cấu trúc hợp lý trong giới hạn chuẩn mà không làm mất tính hoàn chỉnh của quy định."
+      ]
+    },
+    {
+      "family": "LAW-DUONGBO-2024::dieu_39",
+      "all_quotes_exact": true,
+      "facts_supported": true,
+      "distinct_units": true,
+      "scope_complete": true,
+      "over_six_justified": true,
+      "reasons": [
+        "Toàn bộ 8 trích dẫn đều khớp chính xác từng ký tự với các chunk văn bản nguồn.",
+        "Các mệnh đề phản ánh trung thực, đầy đủ chủ thể, điều kiện và quy tắc pháp lý tương ứng mà không bị suy diễn hay thiếu hụt ngoại lệ.",
+        "Mỗi mệnh đề giải quyết một chế định pháp lý riêng biệt: vị trí đặt bến xe, thẩm quyền ban hành quy chuẩn giữa Bộ GTVT và Bộ Xây dựng, hành lang an toàn của trạm dừng nghỉ, nghĩa vụ bắt buộc hạ tầng sạc điện, giới hạn vị trí điểm dừng xe ngoài đô thị, thẩm quyền quyết định trạm kiểm soát tải trọng, cơ chế kết nối dữ liệu bắt buộc với Cảnh sát giao thông, và thẩm quyền khai thác của Bộ GTVT.",
+        "Điều 39 có phạm vi điều chỉnh rộng gồm 5 khoản bao quát 6 loại công trình đường bộ phụ trợ trọng yếu, do đó việc đề xuất 8 mệnh đề độc lập là hoàn toàn thỏa đáng và đáp ứng nguyên tắc đánh giá thận trọng."
+      ]
+    }
+  ],
+  "usage": {
+    "reserved_or_sent_requests": 2,
+    "completed": 2,
+    "reported_usage": {
+      "prompt_tokens": 34515,
+      "completion_tokens": 3930,
+      "total_tokens": 38445
+    },
+    "request_limit": 4,
+    "reported_token_limit": 50000
+  },
+  "train_admitted": 0,
+  "api_provider": "9router Antigravity",
+  "model": "ag/gemini-3.8-flash-high",
+  "limitations": [
+    "Same model separate calls; correlated judge error possible.",
+    "Pilot only two selected train articles; no all-corpus semantic capacity conclusion.",
+    "No training queries generated; no cap exception approved automatically."
+  ]
+}
