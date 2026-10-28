@@ -14,6 +14,7 @@ import re
 
 SCHEMA_VERSION = 'ocr-line-review-v1'
 PROMPT_VERSION = 'ocr-line-review-vi-v2'
+VALIDATION_REVISION = 'ocr-line-validation-v2'
 
 
 def _hash(data):
@@ -110,7 +111,10 @@ def validate_line_review(response, packet):
         start, end = packet['lines'][first-1]['start'], packet['lines'][last-1]['end']
         text = packet['text']; original = text[start:end]
         ending = re.search(r'(\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029])$', original)
-        if ending and not replacement.endswith(ending.group()):
+        # A selected range contains complete lines. Deleting it entirely leaves
+        # the preceding line's terminator intact; only a nonempty replacement
+        # needs its own final terminator to avoid merging the next source line.
+        if replacement and ending and not replacement.endswith(ending.group()):
             raise ValueError('Replacement must preserve final source line boundary')
         issues.append(dict(start_line=first, end_line=last, start=start, end=end,
                            original=original, suggestion=replacement, replacement=replacement,
@@ -118,6 +122,7 @@ def validate_line_review(response, packet):
                            source_support='packet_line_range', original_derivation='packet_line_range',
                            protected_change=re.findall(r'\d+',original) != re.findall(r'\d+',replacement),
                            manual_review_required=True, train_admitted=0, type='source_review_proposal'))
-    return dict(schema_version=SCHEMA_VERSION, packet_id=packet['packet_id'], doc_id=packet['doc_id'],
+    return dict(schema_version=SCHEMA_VERSION, validation_revision=VALIDATION_REVISION,
+                packet_id=packet['packet_id'], doc_id=packet['doc_id'],
                 page=packet['page'], verdict=verdict, issues=issues,
                 manual_review_required=True, train_admitted=0)

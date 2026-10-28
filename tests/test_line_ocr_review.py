@@ -22,6 +22,23 @@ def test_new_prompt_removes_signature_noise_without_rewriting_law():
     assert 'giá trị số' in prompt
 
 
+def test_empty_replacement_deletes_whole_line_without_merging_neighbors():
+    p=packet(); r=response(p)
+    r['issues']=[dict(start_line=2,end_line=2,replacement='',confidence=.99)]
+    result=validate_line_review(r,p)
+    issue=result['issues'][0]
+    output=p['text'][:issue['start']]+issue['suggestion']+p['text'][issue['end']:]
+    assert output=='first\r\nlast'
+    assert result['validation_revision']=='ocr-line-validation-v2'
+
+
+def test_nonempty_missing_terminator_still_cannot_merge_next_line():
+    p=packet(); r=response(p)
+    r['issues']=[dict(start_line=2,end_line=2,replacement='changed',confidence=.99)]
+    with pytest.raises(ValueError,match='line boundary'):
+        validate_line_review(r,p)
+
+
 def response(p, **changes):
     return dict(packet_id=p['packet_id'], doc_id='doc', page=2, verdict='issues_found',
                 issues=[dict(start_line=2, end_line=3, replacement='Điều 13\ncuối', confidence=.99)], **changes)

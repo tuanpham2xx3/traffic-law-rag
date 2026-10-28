@@ -227,6 +227,24 @@ and pending manual review remain mandatory; outputs are proposals, not clean
 corpus admission. The next locked stage is residual/source/table/form cleanup,
 then a combined full manual-review edition, before S4 or any TRAIN admission.
 
+### Verified recovery and legacy provenance gap
+
+V3 failed at Windows checkpoint replacement (WinError5), not at a proven
+provider quota limit. Preserve its receipts and interruption evidence. Use
+bounded atomic replacement retries with regression tests; resume v4 with
+975 requests/9745225 reserved tokens carried forward. Never overwrite v3.
+
+The prior211-page review set mixes151 legacy raw-response-backed reviews,
+37 legacy cache-only reviews without original provider response, and23
+line-bound recoveries. A mixed adapter must retain contracts/provenance.
+The37 cache-only pages cannot be certified via raw-response revalidation;
+derive their exact identity set and perform new source-image review with raw
+receipts after v4 completes, within the same1500/15M cumulative envelope.
+Do not relabel legacy parsed caches as new line-bound provider responses.
+Final source cleanup requires all18 PDFs/1154 physical pages accounted for,
+explicit blocked/unresolved ledger, numerical/table/form review and a single
+manual-review edition. Structural validator PASS alone cannot open S4.
+
 ## Explicitly deferred
 
 - Query generation, negative mining, reranker training and Colab export.

@@ -336,3 +336,82 @@ Article11 itself is a direct Gold member or production contamination. TT73 is
 held from TRAIN; OCR cleanup may continue. Exact quote and all three input
 hashes were verified in `source-relation-dispositions-v1.json`. Other candidate
 sources remain subject to their own relation/duplicate/split audit.
+
+### Live status verification — 2026-10-28
+
+Read-only checkpoint inspection found remaining-image-review-v2 at271/931
+completed pages,270 valid structural proposals,529 cumulative reserved requests
+and5280000 reserved tokens; provider_consecutive_errors=0. The checkpoint still
+says RUNNING, but Win32_Process confirms execution_pid21672 is absent and no
+remaining OCR worker is alive. This is an interrupted/stale checkpoint, not an
+active run or evidence of quota exhaustion. Together with the prior211 pages,
+482/1154 pages have review attempts recorded; only12 pilot pages have received
+the main reviewer's full source-image check. Next action: preserve interruption
+provenance, reconcile receipts and safely resume into a new output revision;
+then finish residual/table/form checks and the combined manual-review HTML.
+
+Resume command: `python -m tools.ops.run_remaining_source_ocr_wave --resume-from
+remaining-image-review-v2 --output-name remaining-image-review-v3`. Confirmed
+new PID24100 alive, only one OCR worker. Initial checkpoint reused160 pages
+with fresh validation and no additional API calls (529 requests/5280000
+reservations unchanged). Focused helper/resume/budget regression suite:46/46
+passed. V2 interruption evidence is preserved beside its unchanged checkpoint.
+Independent agents monitor execution and inspect prior blocked proposals;
+neither structural validation nor cache reuse grants source-clean admission.
+
+Subsequent live check: v3 PID24100 remains active at637/931 completed,
+636 structurally valid proposals,907 cumulative requests/9065225 reserved
+tokens and0 consecutive provider errors. Broad OCR/ingestion/source/resume
+regression suite passed161/161 tests. ND158 PART1 physical page106 returned
+empty content with finish_reason=recitation in both v2 attempts; this is not
+an OCR schema or proven quota failure. Independent Codex image transcription
+and PDF/raw hash provenance are preserved in `codex-page-proposals-v1`,
+pending user review, with0 train admission. A create-only draft assembler is
+being prepared independently; line proposals remain distinct from confirmed
+source-image edits and do not grant clean status.
+
+Draft assembler implemented in `tools/data/build_line_review_drafts.py`; root
+independently reran assembler+line-helper tests:42/42 passed (9 new cases).
+It rebuilds exact packets against PDF rendering and raw/hash bindings,
+revalidates raw responses, retains blocked/uncertain pages and original text,
+and emits only BLOCKED unapproved drafts. Supervisor is authorized to execute
+it as `line-proposal-drafts-v1` after v3 finishes, never against active inputs.
+Commit attempted but blocked by `.git/index.lock`; Git processes are present
+and ownership was not safely established, so no lock/process was removed.
+No unrelated files were staged. Commit remains pending; source review worker
+is unaffected. Graphify AST update invoked via explicit Python312 Scripts
+executable because graphify is absent from shell PATH.
+
+V3 exit cause confirmed from session23373 traceback: WinError5 replacing
+checkpoint.tmp in review finally block. All446 new request receipts had
+responses;975/9745225 carried unchanged to v4. New checkpoint writer uses
+same-directory unique temp, flush/fsync/close, bounded retries only for access
+or sharing errors, and preserves old bytes on permanent failure. Root relevant
+suite174/174 passed plus residual-audit4/4 separately. V4 PID37120 resumed;
+latest check648 pages revalidated/processed,977 requests/9765225 reservations.
+Residual p54 TT14 has contradictory JSON objects/prose, not a safe mechanical
+JSON repair. Separate Codex image proposal preserves all22 raw lines and DAT
+30-second/5-minute rules, pending manual review.
+
+Prior211-page audit exposed37 ND156 legacy cache-only pages without raw
+provider responses.151 other legacy pages have raw response receipts and23
+failed pages have line recoveries. Exact missing37 selection and mixed adapter
+are being implemented; new API revalidation must carry v4's final counters,
+not reset the budget. No source cleanup or training admission claimed.
+
+Mixed211-page draft export completed at `../prior-mixed-drafts-v1`; full source
+and receipt checks passed with37 cache-only pages explicitly blocked. Selection
+v2 rederived from full211-page validation and missing receipts (not cache_hit
+alone), SHA256 b3f37c7694623f5ef605551e828156beb6a47fbf4a59d10f05a489ed37636f48.
+Residual audit v2 fixed Vietnamese uppercase false positives in mojibake
+heuristic;926 flags remain (486 numerical edits,177 unresolved issues,117
+unresolved/blocked pages,61 repeated-character and85 placeholder flags).
+These are review flags, not926 proven OCR defects. Original v1 audit preserved.
+Root latest combined implementation suite:88/88 passed. Separate broader OCR
+suite previously174/174 passed. Root source-image review caught an inferred
+word 'thì' in ND158p106 proposal; corrected v2 preserves v1 and provenance.
+
+Git lock recovery: repeated inspection eventually confirmed zero active Git
+processes and an old zero-byte lock; archived recoverably as
+`.git/index.lock.ocr-recovery-v4-20261028`, without deleting or killing processes.
+Targeted commit can now proceed; no unrelated artifacts should be staged.
