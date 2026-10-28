@@ -204,3 +204,15 @@ Chỉ khi train edition khóa + evaluation độc lập đủ + runtime query co
 - Preflight read-only baseline xác nhận334 nguồn cấu trúc,54 chưa dùng,127 families; các số khác với số family trong bộ498 được tách mẫu số rõ ràng.
 - Review độc lập chỉ ra metadata appendix/table rỗng, placeholder bảng không phải dữ kiện giá và quota source-count không đo novelty; đã đưa thành gate P0/P1. Chọn coverage-driven thay vì đếm đủ500 hoặc cân đều PDF.
 - Checkpoint2026-10-26P0 đã được thay thế bởi trạng thái2026-10-27 ở đầu file và ledger: P4wave001đangchạy; không chạy lại generator500 cũ. Mọi nguồn703chưarà và8more-atoms vẫn báo pending, không gọi phủ toàncorpus.
+
+### Checkpoint trạng thái 2026-10-28 — kiểm trực tiếp artifact
+- Freeze hiện tại: 299 câu Silver draft, 1467 đoạn không hỗ trợ đáp án đã kiểm chứng; chưa train-ready, mục tiêu 550 còn thiếu 251.
+- Hai lượt qualification: 375 fact được trích, 91 fact được đánh giá là mới; chưa tính thành câu đã nghiệm thu. Pilot 20 câu có 16 được Codex chấp nhận, 4 bị loại; chưa cộng vào freeze.
+- deeper-sources-v5 đã prepare 49 job, revision DEEPER-FACT-EXTRACTION-v1; summary ghi api_requests=0 và chưa có tiến trình Python qualification/deeper đang chạy tại thời điểm kiểm. Không báo đang chạy Gemini.
+- Tiếp theo: kiểm runner/activation và chạy extraction sâu 49 nguồn trong budget chung, sau đó generation và gate scope/negative/dedup. Không dùng paraphrase để bù số lượng.
+
+### Deeper49 activation checkpoint
+- Command: py -X utf8 -m tools.data.run_deeper_coverage; active session34781. Prepared manifest verified before activation; shared billing parent1600requests/20Mreportedtokens unchanged.
+- Independent Codex review verified20slot hashes and4veto refs against generation prepared manifest; no actual drift. Added supplemental admission bindings for billing/clientcode/slots-all/parentbudgetlock, without changing prepared manifest or existing expected hashes.
+- Tests:34 passed (deeper+capacity+generation+gates), diffcheck pass. Latest observed12sources extracted; qualification still pending, baseline remains299.
+- Read-only final-capacity-v2 tool added; run only after49 extraction+judge complete. Version context restores old worker globals; do not run original writer audit on parent.
