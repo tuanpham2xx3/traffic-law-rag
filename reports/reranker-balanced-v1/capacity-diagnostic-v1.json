@@ -1,0 +1,504 @@
+{
+  "gate": "DIAGNOSTIC_ONLY_NO_ADMISSION",
+  "source_manifest_sha256": "d44c7c1e6a05c78840eb7637817546d8a0210548dae2d595fed38fbca3afdf05",
+  "scenarios": [
+    {
+      "label": "baseline_v3",
+      "removed_kinds": [],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "gold_blocked": 408,
+        "quarantine": 76,
+        "train": 18,
+        "validation": 2,
+        "test": 3
+      },
+      "table_group_splits": {
+        "gold_blocked": 41
+      },
+      "components": 110,
+      "default_cap_train_query_bound": 108,
+      "not_an_approved_split": false
+    },
+    {
+      "label": "remove_cross_document_symbol_reference_conservative",
+      "removed_kinds": [
+        "cross_document_symbol_reference_conservative"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "gold_blocked": 408,
+        "quarantine": 76,
+        "train": 18,
+        "validation": 2,
+        "test": 3
+      },
+      "table_group_splits": {
+        "gold_blocked": 41
+      },
+      "components": 110,
+      "default_cap_train_query_bound": 108,
+      "not_an_approved_split": true
+    },
+    {
+      "label": "remove_exact_normalized_body",
+      "removed_kinds": [
+        "exact_normalized_body"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "gold_blocked": 408,
+        "quarantine": 76,
+        "train": 18,
+        "validation": 2,
+        "test": 3
+      },
+      "table_group_splits": {
+        "gold_blocked": 41
+      },
+      "components": 110,
+      "default_cap_train_query_bound": 108,
+      "not_an_approved_split": true
+    },
+    {
+      "label": "remove_locked_prior_group",
+      "removed_kinds": [
+        "locked_prior_group"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "gold_blocked": 408,
+        "quarantine": 76,
+        "train": 18,
+        "validation": 2,
+        "test": 3
+      },
+      "table_group_splits": {
+        "gold_blocked": 41
+      },
+      "components": 110,
+      "default_cap_train_query_bound": 108,
+      "not_an_approved_split": true
+    },
+    {
+      "label": "remove_pinned_metadata_document_relation",
+      "removed_kinds": [
+        "pinned_metadata_document_relation"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "gold_blocked": 404,
+        "quarantine": 79,
+        "train": 19,
+        "validation": 2,
+        "test": 3
+      },
+      "table_group_splits": {
+        "gold_blocked": 40,
+        "quarantine": 1
+      },
+      "components": 117,
+      "default_cap_train_query_bound": 114,
+      "not_an_approved_split": true
+    },
+    {
+      "label": "remove_pinned_metadata_related_chunk",
+      "removed_kinds": [
+        "pinned_metadata_related_chunk"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "gold_blocked": 408,
+        "quarantine": 76,
+        "train": 18,
+        "validation": 2,
+        "test": 3
+      },
+      "table_group_splits": {
+        "gold_blocked": 41
+      },
+      "components": 110,
+      "default_cap_train_query_bound": 108,
+      "not_an_approved_split": true
+    },
+    {
+      "label": "remove_scoped_article_reference",
+      "removed_kinds": [
+        "scoped_article_reference"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "gold_blocked": 374,
+        "quarantine": 84,
+        "train": 40,
+        "validation": 5,
+        "test": 4
+      },
+      "table_group_splits": {
+        "gold_blocked": 41
+      },
+      "components": 177,
+      "default_cap_train_query_bound": 240,
+      "not_an_approved_split": true
+    },
+    {
+      "label": "remove_table_document_scope_conservative",
+      "removed_kinds": [
+        "table_document_scope_conservative"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "gold_blocked": 400,
+        "quarantine": 84,
+        "train": 18,
+        "validation": 2,
+        "test": 3
+      },
+      "table_group_splits": {
+        "gold_blocked": 34,
+        "quarantine": 7
+      },
+      "components": 128,
+      "default_cap_train_query_bound": 108,
+      "not_an_approved_split": true
+    },
+    {
+      "label": "remove_tfidf_char_3_5_cosine_ge_0.85",
+      "removed_kinds": [
+        "tfidf_char_3_5_cosine_ge_0.85"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "gold_blocked": 401,
+        "quarantine": 80,
+        "validation": 3,
+        "test": 4,
+        "train": 19
+      },
+      "table_group_splits": {
+        "gold_blocked": 41
+      },
+      "components": 125,
+      "default_cap_train_query_bound": 114,
+      "not_an_approved_split": true
+    },
+    {
+      "label": "remove_generic_document_and_table",
+      "removed_kinds": [
+        "cross_document_symbol_reference_conservative",
+        "table_document_scope_conservative"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "quarantine": 93,
+        "gold_blocked": 391,
+        "train": 18,
+        "validation": 2,
+        "test": 3
+      },
+      "table_group_splits": {
+        "gold_blocked": 24,
+        "quarantine": 17
+      },
+      "components": 140,
+      "default_cap_train_query_bound": 108,
+      "not_an_approved_split": true
+    },
+    {
+      "label": "remove_generic_and_metadata_document_closure",
+      "removed_kinds": [
+        "cross_document_symbol_reference_conservative",
+        "table_document_scope_conservative",
+        "pinned_metadata_document_relation"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "quarantine": 121,
+        "gold_blocked": 350,
+        "train": 27,
+        "validation": 4,
+        "test": 5
+      },
+      "table_group_splits": {
+        "quarantine": 41
+      },
+      "components": 216,
+      "default_cap_train_query_bound": 162,
+      "not_an_approved_split": true
+    },
+    {
+      "label": "only_prior_and_exact_constraints",
+      "removed_kinds": [
+        "cross_document_symbol_reference_conservative",
+        "pinned_metadata_document_relation",
+        "pinned_metadata_related_chunk",
+        "scoped_article_reference",
+        "table_document_scope_conservative",
+        "tfidf_char_3_5_cosine_ge_0.85"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "quarantine": 257,
+        "gold_blocked": 163,
+        "validation": 13,
+        "train": 64,
+        "test": 10
+      },
+      "table_group_splits": {
+        "quarantine": 41
+      },
+      "components": 508,
+      "default_cap_train_query_bound": 384,
+      "not_an_approved_split": true
+    },
+    {
+      "label": "all_graph_edges_removed_prior_still_locked",
+      "removed_kinds": [
+        "cross_document_symbol_reference_conservative",
+        "exact_normalized_body",
+        "locked_prior_group",
+        "pinned_metadata_document_relation",
+        "pinned_metadata_related_chunk",
+        "scoped_article_reference",
+        "table_document_scope_conservative",
+        "tfidf_char_3_5_cosine_ge_0.85"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": true,
+      "canonical_family_splits": {
+        "quarantine": 273,
+        "validation": 14,
+        "train": 68,
+        "gold_blocked": 142,
+        "test": 10
+      },
+      "table_group_splits": {
+        "quarantine": 41
+      },
+      "components": 538,
+      "default_cap_train_query_bound": 408,
+      "not_an_approved_split": true
+    },
+    {
+      "label": "all_graph_edges_and_reference_quarantine_removed_prior_locked",
+      "removed_kinds": [
+        "cross_document_symbol_reference_conservative",
+        "exact_normalized_body",
+        "locked_prior_group",
+        "pinned_metadata_document_relation",
+        "pinned_metadata_related_chunk",
+        "scoped_article_reference",
+        "table_document_scope_conservative",
+        "tfidf_char_3_5_cosine_ge_0.85"
+      ],
+      "prior_groups_retained": true,
+      "unresolved_quarantine_retained": false,
+      "canonical_family_splits": {
+        "quarantine": 200,
+        "test": 24,
+        "train": 123,
+        "validation": 18,
+        "gold_blocked": 142
+      },
+      "table_group_splits": {
+        "quarantine": 41
+      },
+      "components": 538,
+      "default_cap_train_query_bound": 738,
+      "not_an_approved_split": true
+    }
+  ],
+  "old_group_counts": {
+    "test": 21,
+    "train": 124,
+    "validation": 21
+  },
+  "old_active_family_assignments": {
+    "train": 130,
+    "validation": 20,
+    "test": 26
+  },
+  "canonical_families": 507,
+  "explicit_gold_families": 142,
+  "active_explicit_gold_families": 142,
+  "unassigned_active_families": 331,
+  "quarantined_reference_nodes": 213,
+  "largest_component": {
+    "component_id": "08-VBHN-BTC-2023::dieu_1",
+    "split": "gold_blocked",
+    "prior_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "reasons": [
+      "explicit_gold_component"
+    ],
+    "gold_members": [
+      "LAW-DUONGBO-2024::dieu_15",
+      "LAW-DUONGBO-2024::dieu_17",
+      "LAW-DUONGBO-2024::dieu_2",
+      "LAW-DUONGBO-2024::dieu_20",
+      "LAW-DUONGBO-2024::dieu_21",
+      "LAW-DUONGBO-2024::dieu_28",
+      "LAW-DUONGBO-2024::dieu_29",
+      "LAW-DUONGBO-2024::dieu_32",
+      "LAW-DUONGBO-2024::dieu_34",
+      "LAW-DUONGBO-2024::dieu_35",
+      "LAW-DUONGBO-2024::dieu_37",
+      "LAW-DUONGBO-2024::dieu_43",
+      "LAW-DUONGBO-2024::dieu_56",
+      "LAW-DUONGBO-2024::dieu_57",
+      "LAW-DUONGBO-2024::dieu_85",
+      "LAW-DUONGBO-2024::dieu_86",
+      "LAW-TTATGTDB-2024::dieu_36",
+      "LAW-TTATGTDB-2024::dieu_38",
+      "LAW-TTATGTDB-2024::dieu_39",
+      "LAW-TTATGTDB-2024::dieu_42",
+      "LAW-TTATGTDB-2024::dieu_46",
+      "LAW-TTATGTDB-2024::dieu_57",
+      "LAW-TTATGTDB-2024::dieu_62",
+      "LAW-TTATGTDB-2024::dieu_88",
+      "LAW-TTATGTDB-2024::dieu_89",
+      "LAW-TTATGTDB-2024::dieu_9",
+      "ND-165-2024::dieu_10",
+      "ND-165-2024::dieu_11",
+      "ND-165-2024::dieu_14",
+      "ND-165-2024::dieu_15",
+      "ND-165-2024::dieu_16",
+      "ND-165-2024::dieu_17",
+      "ND-165-2024::dieu_18",
+      "ND-165-2024::dieu_20",
+      "ND-165-2024::dieu_21",
+      "ND-165-2024::dieu_23",
+      "ND-165-2024::dieu_24",
+      "ND-165-2024::dieu_25",
+      "ND-165-2024::dieu_30",
+      "ND-165-2024::dieu_31",
+      "ND-165-2024::dieu_32",
+      "ND-165-2024::dieu_33",
+      "ND-165-2024::dieu_39",
+      "ND-165-2024::dieu_40",
+      "ND-165-2024::dieu_41",
+      "ND-165-2024::dieu_68",
+      "ND-165-2024::dieu_69",
+      "ND-165-2024::dieu_9",
+      "ND-168-2024::dieu_1",
+      "ND-168-2024::dieu_18",
+      "ND-168-2024::dieu_26",
+      "ND-168-2024::dieu_27",
+      "ND-168-2024::dieu_3",
+      "ND-168-2024::dieu_32",
+      "ND-168-2024::dieu_4",
+      "ND-168-2024::dieu_47",
+      "ND-168-2024::dieu_50",
+      "ND-168-2024::dieu_51",
+      "ND-168-2024::dieu_52",
+      "ND-168-2024::dieu_53",
+      "ND-168-2024::dieu_54",
+      "ND-168-2024::dieu_6",
+      "ND-168-2024::dieu_7",
+      "ND-238-2026::dieu_12",
+      "ND-238-2026::dieu_19",
+      "ND-238-2026::dieu_21",
+      "ND-241-2026::dieu_1",
+      "ND-241-2026::dieu_14",
+      "ND-241-2026::dieu_18",
+      "ND-241-2026::dieu_19",
+      "ND-241-2026::dieu_2",
+      "ND-241-2026::dieu_21",
+      "ND-241-2026::dieu_23",
+      "ND-241-2026::dieu_25",
+      "ND-241-2026::dieu_6",
+      "TT-105-2026-BCA::dieu_2",
+      "TT-105-2026-BCA::dieu_7",
+      "TT-47-2024-BGTVT::dieu_16",
+      "TT-47-2024-BGTVT::dieu_2",
+      "TT-47-2024-BGTVT::dieu_20",
+      "TT-47-2024-BGTVT::dieu_21",
+      "TT-47-2024-BGTVT::dieu_23",
+      "TT-47-2024-BGTVT::dieu_24",
+      "TT-47-2024-BGTVT::dieu_27",
+      "TT-47-2024-BGTVT::dieu_34",
+      "TT-47-2024-BGTVT::dieu_35",
+      "TT-47-2024-BGTVT::dieu_4",
+      "TT-65-2024-BCA::dieu_1",
+      "TT-65-2024-BCA::dieu_10",
+      "TT-65-2024-BCA::dieu_11",
+      "TT-65-2024-BCA::dieu_3",
+      "TT-65-2024-BCA::dieu_4",
+      "TT-65-2024-BCA::dieu_6",
+      "TT-65-2024-BCA::dieu_7",
+      "TT-79-2024-BCA::dieu_14",
+      "TT-79-2024-BCA::dieu_15",
+      "TT-79-2024-BCA::dieu_17",
+      "TT-79-2024-BCA::dieu_18",
+      "TT-79-2024-BCA::dieu_19",
+      "TT-79-2024-BCA::dieu_22",
+      "TT-79-2024-BCA::dieu_26",
+      "TT-79-2024-BCA::dieu_3",
+      "TT-79-2024-BCA::dieu_31",
+      "TT-79-2024-BCA::dieu_37",
+      "TT-79-2024-BCA::dieu_38",
+      "TT-79-2024-BCA::dieu_39",
+      "TT-79-2024-BCA::dieu_40",
+      "TT-79-2024-BCA::dieu_6",
+      "TT-79-2024-BCA::dieu_7"
+    ],
+    "corrected_origin_members": [
+      "LAW-DUONGBO-2024::dieu_14",
+      "LAW-DUONGBO-2024::dieu_15",
+      "LAW-DUONGBO-2024::dieu_19",
+      "LAW-DUONGBO-2024::dieu_20",
+      "LAW-DUONGBO-2024::dieu_25",
+      "LAW-DUONGBO-2024::dieu_29",
+      "LAW-DUONGBO-2024::dieu_36",
+      "LAW-DUONGBO-2024::dieu_38",
+      "LAW-DUONGBO-2024::dieu_43",
+      "LAW-DUONGBO-2024::dieu_49",
+      "LAW-TTATGTDB-2024::dieu_40",
+      "LAW-TTATGTDB-2024::dieu_77",
+      "ND-165-2024::dieu_20",
+      "ND-165-2024::dieu_67",
+      "ND-168-2024::dieu_41",
+      "ND-168-2024::dieu_45",
+      "ND-168-2024::dieu_47",
+      "ND-168-2024::dieu_6",
+      "ND-168-2024::dieu_8",
+      "ND-238-2026::dieu_18",
+      "ND-241-2026::dieu_9",
+      "TT-13-2025-BCA::dieu_1",
+      "TT-47-2024-BGTVT::dieu_19",
+      "TT-47-2024-BGTVT::dieu_21",
+      "TT-47-2024-BGTVT::dieu_22",
+      "TT-47-2024-BGTVT::dieu_25",
+      "TT-47-2024-BGTVT::dieu_7",
+      "TT-47-2024-BGTVT::dieu_8",
+      "TT-51-2025-BCA::dieu_1",
+      "TT-79-2024-BCA::dieu_19",
+      "TT-79-2024-BCA::dieu_22",
+      "TT-79-2024-BCA::dieu_8"
+    ],
+    "train_admitted": false
+  },
+  "largest_component_nodes": 405,
+  "source_or_eligibility_modified": false,
+  "limitations": [
+    "Ablations are counterfactual diagnostics, not acceptable leakage policies.",
+    "Article counts/query cap bounds are not semantic proposition counts.",
+    "Gold bans and prior group assignments are retained in every scenario.",
+    "Removing locked_prior_group edge entries does not remove locked group unions, which the assigner always enforces."
+  ]
+}

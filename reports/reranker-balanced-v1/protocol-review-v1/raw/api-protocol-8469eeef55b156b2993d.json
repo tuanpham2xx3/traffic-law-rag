@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "response": {
+    "assessment": {
+      "current_policy_feasible": false,
+      "reason": "Under current v3 family dispositions and conservative document-level transitive closures, only 18 families are allocated to train, resulting in a default bound of 108 queries (at 6 queries per article). This is mathematically insufficient to reach the target of 550 training queries and cannot provide the minimum 350 distinct semantic coverage units when only 18 train families exist and 408 families are gold-blocked with 76 quarantined.",
+      "uncertainties": [
+        "The exact granular mapping between canonical families, individual articles, and distinct semantic coverage units.",
+        "The proportion of the 76 quarantined families and 41 table groups that possess proposition-level independence from explicit Gold families.",
+        "The exact semantic overlap boundaries between the old frozen benchmark (train: 124, validation: 21, test: 21) and a potential new independently source-heldout validation/test set."
+      ]
+    },
+    "options": [
+      {
+        "id": "opt_proposition_dependency_audit",
+        "proposal": "Evaluate shifting from coarse document-level amendment transitive closure to fine-grained proposition/semantic dependency closure for non-gold families, distinguishing the old frozen benchmark from a new independently source-heldout validation/test set.",
+        "policy_changes": [
+          "Replace document-level blanket blocking with proposition-level semantic dependency isolation for non-explicit-gold families.",
+          "Formalize separate validation/test accounting for the old frozen benchmark versus new independently source-heldout sets."
+        ],
+        "must_preserve": [
+          "All 142 explicit Gold/heldout families must remain strictly excluded from training (both positive and negative).",
+          "Original/amendment relationship constraints and exact/near duplicate controls.",
+          "Preservation of the old frozen benchmark splits without silent modification.",
+          "Mandatory logging of raw responses and provenance for all Silver LLM judge annotations.",
+          "No claim of model contamination without concrete empirical evidence."
+        ],
+        "validation_gates": [
+          "Zero-leakage verification: Proposition-level bidirectional containment test confirming zero semantic overlap with explicit Gold families.",
+          "Near-duplicate threshold gate: Quantitative lexical and embedding similarity below threshold across splits.",
+          "Coverage accounting: Minimum 350 verifiable, distinct semantic coverage units identified outside heldout closures."
+        ],
+        "risks": [
+          "Higher annotation and verification complexity in tracking proposition-level dependencies compared to document-level closures.",
+          "Risk of residual semantic leakage if proposition dependency boundaries are incomplete or imperfectly mapped."
+        ],
+        "bounded_experiment": "Execute an offline dependency mapping on the 76 quarantined families and non-gold partitions to measure candidate distinct semantic coverage units recoverable under proposition-level closure, without modifying production splits."
+      },
+      {
+        "id": "opt_table_group_isolation_review",
+        "proposal": "Conduct a targeted review of the 41 table groups and their table-to-article closures to establish whether specific tabular units can be independently partitioned without generic-document over-closure.",
+        "policy_changes": [
+          "Refine conservative table-to-all-article/generic-document closures to targeted dependency mapping where strict independence can be demonstrated."
+        ],
+        "must_preserve": [
+          "Absolute exclusion of explicit Gold families from train.",
+          "No release of sources merely to meet query volume quotas.",
+          "Existing frozen benchmark integrity and Silver judge provenance requirements."
+        ],
+        "validation_gates": [
+          "Graph connectivity verification ensuring table groups do not link transitively to explicit Gold or heldout evaluation units.",
+          "Reranker leakage gate verifying no cross-contamination between newly partitioned table items and evaluation targets."
+        ],
+        "risks": [
+          "Tabular structures may carry cross-cutting domain references that are difficult to fully isolate.",
+          "May yield limited additional distinct semantic units if tables are deeply coupled with blocked documents."
+        ],
+        "bounded_experiment": "Audit the 41 table groups to determine how many were blocked solely by generic-document rules, quantifying potential training query yield under rigorous isolation gates."
+      }
+    ],
+    "recommended_next": "Maintain all current splits and strict Gold protections while running an offline dependency audit on the 76 quarantined families to measure actual proposition-level independence against both the old frozen benchmark and proposed new heldout sets.",
+    "advisory_only": true
+  },
+  "usage": {
+    "prompt_tokens": 4703,
+    "completion_tokens": 995,
+    "total_tokens": 5698,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2181
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 33.38
+}
