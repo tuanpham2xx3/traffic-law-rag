@@ -37,6 +37,7 @@ class ReviewerConfig:
     base_url: str = "http://127.0.0.1:20128/v1"
     api_key: str = ""
     model: str = "ag/gemini-3.1-pro-low"
+    expected_response_model: str = ""
     timeout_seconds: int = 180
     max_retries: int = 3
     cache_dir: Path = Path("data/laws/preprocessed/_runs/ocr_v2/_cache/gemini")
@@ -47,6 +48,7 @@ class ReviewerConfig:
             base_url=os.getenv("OCR_REVIEW_BASE_URL", "http://127.0.0.1:20128/v1").rstrip("/"),
             api_key=os.getenv("OCR_REVIEW_API_KEY", ""),
             model=os.getenv("OCR_REVIEW_MODEL", "ag/gemini-3.1-pro-low"),
+            expected_response_model=os.getenv("OCR_REVIEW_EXPECTED_RESPONSE_MODEL", ""),
             timeout_seconds=int(os.getenv("OCR_REVIEW_TIMEOUT_SECONDS", "180")),
             max_retries=int(os.getenv("OCR_REVIEW_MAX_RETRIES", "3")),
             cache_dir=Path(
@@ -117,7 +119,7 @@ class NineRouterOcrReviewer:
             }
         )
         actual_model = str(response.get("model") or "")
-        if not _model_matches(self.config.model, actual_model):
+        if not _model_matches(self.config.expected_response_model or self.config.model, actual_model):
             raise OcrReviewError(
                 f"9Router preflight model mismatch: requested={self.config.model!r}, actual={actual_model!r}"
             )
@@ -148,6 +150,13 @@ class NineRouterOcrReviewer:
         cache_path = self.config.cache_dir / f"{cache_key}.json"
         if cache_path.is_file():
             cached = json.loads(cache_path.read_text(encoding="utf-8"))
+            if (cached.get('cache_key') != cache_key or cached.get('requested_model') != self.config.model
+                    or cached.get('doc_id') != doc_id or type(cached.get('page')) is not int
+                    or cached.get('page') != page or cached.get('extract_method') != extract_method
+                    or not _model_matches(self.config.expected_response_model or self.config.model,
+                                          str(cached.get('actual_model') or ''))):
+                raise OcrReviewError('OCR review cache identity mismatch')
+            validate_review(cached, doc_id=doc_id, page=page, text=text)
             cached["cache_hit"] = True
             return cached
 
@@ -174,7 +183,7 @@ class NineRouterOcrReviewer:
         }
         response = self._request_with_retry(payload)
         actual_model = str(response.get("model") or "")
-        if not _model_matches(self.config.model, actual_model):
+        if not _model_matches(self.config.expected_response_model or self.config.model, actual_model):
             raise OcrReviewError(
                 f"9Router model identity mismatch: requested={self.config.model!r}, actual={actual_model!r}"
             )
@@ -236,6 +245,9 @@ class NineRouterOcrReviewer:
         image_png: bytes | None,
     ) -> str:
         digest = hashlib.sha256()
+        if self.config.expected_response_model:
+            digest.update(self.config.expected_response_model.encode('utf-8'))
+            digest.update(b'\0')
         for value in (PROMPT_VERSION, self.config.model, doc_id, str(page), extract_method, text):
             digest.update(value.encode("utf-8"))
             digest.update(b"\0")

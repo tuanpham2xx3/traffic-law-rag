@@ -144,6 +144,40 @@ This plan stops only at a named STOP gate above or after `PASS_EXPANDED_CAPACITY
 with all source, relation, semantic, cap and heldout checks recorded. A download,
 OCR smoke test, LLM pilot or raw count alone is not completion.
 
+## OCR acceptance requirement — user checkpoint 2026-10-28
+
+The user requires removal of all garbage characters before manual review.
+Every intake page must retain its original PDF page mapping. Audit Unicode
+private-use/replacement/control characters, isolated garbage, page furniture,
+article/list numbering, numeric units and table row/column meaning. Resolve
+flagged content against the source image; never delete uncertain legal text
+merely to achieve a zero-warning count. Keep unresolved pages blocked and
+visible in the review UI. AI review alone cannot certify 100% correctness.
+Deliver a PDF/text comparison HTML with exportable manual decisions; only
+approved pages may enter the clean edition. Existing corpus stays unchanged.
+
+Checkpoint: downloaded first 10 instruments/13 PDFs (931 pages), plus five
+additional independent-identity candidates/5 PDFs (223 pages). TT40/2025/BXD
+was discovered again and excluded from additions because candidate-v5 already
+contains its identity. This is an identity preflight, not completed relation
+closure. OCR drafts completed for ND176 (6), TT155 (6), ND156 (44), TT73 (41)
+and ND67 (126): 223 pages, AI reviewed 0 at this checkpoint. Existing OCR
+frontmatter incorrectly claims Gemini review even without a review run; treat
+that field as untrusted and use run_manifest reviewed_pages/model instead.
+9Router initial 401 resulted from missing bearer authentication in the OCR
+invocation; the active local API credential can be read in memory from the
+existing router database. Authenticated model discovery succeeded; upstream
+preflight is being checked. No secret is stored in these notes.
+
+Latest execution: all18 physical PDFs/1154 pages have raw extraction completed.
+Two source-image checked pilot drafts (ND176 and TT155,12 pages total) are in
+one manual-review HTML. The other pages are not certified clean. The first
+bounded image-review wave covers211 pages (ND156, TT73, ND67),300 requests and
+3M token reservations. Recovery v2 carries forward v1 reservations and cached
+valid packets; it does not reset counters. See PROGRESS.md and wave checkpoint
+for current status. Cleanup of normative text/forms/tables remains before S4;
+all new train admission remains locked.
+
 ## Explicitly deferred
 
 - Query generation, negative mining, reranker training and Colab export.

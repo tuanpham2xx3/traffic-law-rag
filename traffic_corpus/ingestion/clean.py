@@ -27,7 +27,7 @@ RE_PAGE_NUM = re.compile(r"^(Trang\s+)?\d+(\s*/\s*\d+)?\s*$", re.MULTILINE)
 RE_STANDALONE_MARGIN_NUM = re.compile(r"^-?\d{1,3}\s*$")
 RE_DOTS = re.compile(r"\.{5,}")
 RE_DATE_LINE = re.compile(
-    r"(ng\xe0y\s+\d+\s+th\xe1ng\s+\d+\s+n\u0103m\s+\d{4})",
+    r"(?:\*\*)*(ng\xe0y\s+\d+\s+th\xe1ng\s+\d+\s+n\u0103m\s+\d{4})(?:\*\*)*",
     re.IGNORECASE,
 )
 RE_CHECKBOX = re.compile(r"[\u2610\u2611\u25A1\u25A0]")

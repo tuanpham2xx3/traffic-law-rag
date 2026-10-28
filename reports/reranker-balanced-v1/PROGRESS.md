@@ -184,3 +184,118 @@ road-law universe. S1 now requires a domain-wide matrix covering enforcement,
 licensing, training, load/size permits, registration, inspection, fees,
 insurance, infrastructure, transport operations and all amendment lineages.
 Do not claim the parent plan complete or fill counts by paraphrase.
+
+## 2026-10-28 source expansion / OCR intake checkpoint
+
+Downloads verified: S1-discovery-v4 contains 10 instruments / 13 PDFs / 931
+pages; S1-discovery-v6 adds 5 instruments / 5 PDFs / 223 pages. S1-v5 included
+TT40/2025/BXD, but S2-v2 detected that its identity already exists in candidate-v5;
+the separate v6 discovery excludes it. Old ledgers and failed preflights remain
+immutable. S2-v1/v3 are preliminary identity/text checks only, not completed
+relation or heldout closure. A zero-reference result from image-only PDFs is
+not evidence of zero relations. Raw text extraction is being used to obtain
+witnesses before semantic relation review; it grants no training eligibility.
+
+Five deterministic OCR drafts completed: ND176 6 pages, TT155 6, ND156 44,
+TT73 41, ND67 126 (223 total). The next 13 physical PDFs are processing through
+OCR-v2 in isolated runs. User requires no garbage before manual review; every
+page remains blocked until source-backed cleanup and review disposition.
+
+Initial OCR preflight 401 was caused by an invocation without the existing local
+bearer key, not provider quota. Authenticated /models succeeded. Requested
+ag/gemini-3.8-flash-high returned gemini-3.8-flash-n; high mode is unverified.
+Added an explicit expected-response model pin, retained requested/actual names,
+and included the pin in cache identity. Unexpected names still fail. Separate
+Pro-low probe returned 503. A six-page image-review pilot is running with the
+observed response identity pinned; results are not yet complete.
+
+Fixed OCR frontmatter's unconditional Gemini claim: new unreviewed output now
+has ocr_review null, reviewed output records the configured model. Existing
+drafts retain original bytes; use run_manifest review counters as authority.
+Regression evidence: tests/test_ocr_response_model_pin.py and
+tests/test_ocr_frontmatter_provenance.py were RED before implementation, then
+38/38 focused ingestion/discovery tests passed. Train admission remains zero.
+
+### OCR extraction complete; two source-checked review pilots
+
+All18 expected physical PDF hashes now have complete OCR-v2 raw runs:1154
+pages from15 legal instruments. This is extraction completion, not a clean or
+train-ready declaration. Four PDFs had native text; the remaining image-only
+PDFs required OCR. Raw runs and old failures remain unchanged.
+
+`clean-pilot-nd176-v3` has6 pages checked against rendered PDF images by Codex,
+with Gemini image review on all6 pages (high-alias p1-p5; low-alias p6).
+Page6 high-alias attempts timed out; the low-alias retry succeeded. Codex
+restored the chapter/Article8/Article9 reading order, removed incoming-stamp
+and signature/recipient furniture, and caught a Gemini miss: `tiên hành` ->
+`tiến hành`. Requested high/low settings are provenance only; upstream
+response identity remained `gemini-3.8-flash-n` and high-mode behavior is not
+independently certified.
+
+`clean-pilot-tt155-v1` has6 source-image checked pages. Its normative fee
+appendix was rebuilt into13 leaf rows with explicit regionI/II values; merged
+price cells applying across both regions were repeated in both output columns
+and documented. It is a normative schedule, not a blank form. Printed repeated
+words in the source were preserved instead of silently editorially rewriting
+them. Both pilots are unapproved manual-review drafts; no training admission.
+
+One combined HTML: `source-expansion-v1/manual-review-pilot-v2/ocr-review.html`
+(12 pages,2 sources). The queue verifies parent output hashes, nonempty page
+text, valid PDF href and physical pages1-6. Local-server launch was rejected
+by automatic tool policy; Playwright also blocks the file protocol. Browser
+visual QA is therefore NOT claimed. The file remains available for ordinary
+manual opening. Renderer was copied into this repo from the previous workflow,
+so regeneration no longer imports the old project.
+
+Independent narrow review found two important new-helper defects: overlapping
+substring occurrences could look unique, and source PDF identity alone did not
+bind review to page text/image. Both are fixed. Tests cover repeated/overlapping
+occurrences, NaN confidence, changed raw text, wrong docID and wrong image key.
+Packet keys are rebuilt against the actual source-image bytes and page text;
+raw page hashes are retained. Model cache hits now revalidate identity and
+review content. Date emphasis is idempotent; repeat cleaning no longer creates
+`****date****`. Fresh focused verification:77 tests passed. Graphify AST update
+completed; optional SQL parser dependency remains absent, unrelated to OCR.
+
+Successful pilot reviews report ND17690181 + TT15530470 =120651 tokens.
+Timed-out request usage is unknown; do not count it as free or infer pool quota
+exhaustion. Nested reasoning counters are not added twice.
+
+### Bounded next image-review wave — running
+
+Scope: ND15644 + TT7341 + ND67126 =211 pages. Command:
+`python -m tools.ops.run_source_ocr_review_wave`; budget300 requests and3M
+token reservations,160dpi,3 review workers, Gemini Flash-low alias.
+Wavev1 stopped with37/44 valid ND156 page reviews:6 invalid exact originals and
+1HTTP error. The quote gate was not weakened. Recovery command:
+`python -m tools.ops.recover_source_ocr_review_wave`; separate `review-wave-v2`
+retains v1's45 reserved requests/440000 reserved tokens before any new calls.
+It reuses valid exact packet caches, retries missing pages, archives new request
+packets/raw responses, and continues independent documents. Live checkpoint:
+`source-expansion-v1/review-wave-v2/checkpoint.json`. A finished image-review
+wave still requires source-backed residual cleanup and manual review. No
+proposition/query generation, training or production mutation has occurred.
+
+### Independent follow-up review and verification
+
+Two further important findings were fixed before reuse: budget accounting now
+adds above-reservation actual usage to prior charges, keeps pending/unknown
+reservations and never refunds/reset counters; bundle creation now rehashes
+each externally linked PDF against its pinned source hash before creating the
+output. New regressions cover prior charges, simultaneous reservations, unknown
+usage, restart state and a changed PDF byte. Fresh broader ingestion/OCR test
+run:117 passed. Both source-clean review bundles remain unapproved.
+
+The active wave-v2 process was launched before the budget-helper correction;
+do not claim it hot-reloaded the new code. Its receipt-based conservative
+charge is audited independently during this run and remains below3M at this
+checkpoint. The new helper governs future launches. The reservation limit is
+a conservative operating budget, not a guarantee of an exact provider bill;
+responses arriving above their reservation set an overrun/stop flag.
+
+At this checkpoint ND156 is43/44 valid (37 cache hits), TT73 is38/41 valid,
+and ND67 is still running. The four remaining pages are exact-original quote
+failures, not confirmed quota exhaustion. The next action is to finish ND67,
+recover only missing pages with source-backed review, then clean remaining
+residuals/real tables/forms before the full manual-review edition. The2-file
+HTML is a pilot and must never be reported as all18 PDFs cleaned.

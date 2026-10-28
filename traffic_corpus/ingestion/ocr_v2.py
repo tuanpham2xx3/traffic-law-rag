@@ -139,7 +139,7 @@ def _page_png(pdf_path: Path, page_number: int, *, dpi: int) -> bytes:
         return pix.tobytes("png")
 
 
-def _frontmatter(entry: ManifestEntry, pdf_path: Path, page_count: int) -> dict[str, Any]:
+def _frontmatter(entry: ManifestEntry, pdf_path: Path, page_count: int, *, review_model: str | None = None) -> dict[str, Any]:
     return {
         "doc_id": entry.doc_id,
         "official_symbol": entry.official_symbol or None,
@@ -152,7 +152,7 @@ def _frontmatter(entry: ManifestEntry, pdf_path: Path, page_count: int) -> dict[
         "source_pdf": entry.relative_path.replace("\\", "/"),
         "extract_method": "page_auto",
         "page_count": page_count,
-        "ocr_review": "gemini-3.1-pro-via-9router",
+        "ocr_review": review_model,
     }
 
 
@@ -417,7 +417,8 @@ def process_pdf_candidate(
     candidate_path = run_dir / "candidate" / entry.doc_id / f"{pdf_path.stem}.md"
     candidate_path.parent.mkdir(parents=True, exist_ok=True)
     candidate_path.write_text(
-        build_markdown_file(_frontmatter(entry, pdf_path, len(final_blocks)), body),
+        build_markdown_file(_frontmatter(entry, pdf_path, len(final_blocks),
+                                        review_model=reviewer.config.model if reviewer else None), body),
         encoding="utf-8",
     )
 

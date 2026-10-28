@@ -5,6 +5,8 @@
 
 ## Ghi nhớ trao đổi và thông báo sớm
 
+- OCR intake: người dùng yêu cầu loại hết ký tự rác và kiểm lỗi Điều/khoản/số liệu/bảng trước khi giao HTML đối chiếu PDF–text để duyệt. Không xóa nội dung pháp luật chỉ để hết warning; trang chưa xác minh phải giữ blocked. Không gọi bản OCR thô là sạch 100%, và không ghi model review vào frontmatter nếu chưa thực sự review. Chỉ promote edition sau duyệt thủ công theo yêu cầu này.
+
 - Không gọi audit có side effect ghi/export lại manifest của stage đã bị downstream pin. Việc thêm thư mục con có thể làm recursive manifest đổi hash dù nhãn không đổi. Dùng verifier chỉ đọc để dựng lại raw/labels và so hash; nếu cần export mới thì tạo revision riêng. Khi khôi phục artifact bị ghi nhầm, chỉ phục hồi khi bytes dựng lại khớp hash đã pin trước sự cố; giữ bản bị ghi nhầm và provenance, không sửa hash downstream để bỏ gate.
 
 - Sau mỗi lần tổng kết/checkpoint, trước khi gửi báo cáo, tự đánh giá và lưu những ý quan trọng: quyết định đã chốt và lý do, yêu cầu/ràng buộc của người dùng, kết quả kèm bằng chứng, lỗi đã gặp và nguyên nhân được xác minh, bài học tránh tái diễn, blocker và hành động tiếp theo. Không cần chờ người dùng nhắc hoặc xin phép cho việc ghi chú thông thường.

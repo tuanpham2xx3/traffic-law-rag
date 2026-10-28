@@ -1,0 +1,83 @@
+{
+  "schema": "road-law-source-expansion-config-v1",
+  "parent_gate_path": "reports/reranker-balanced-v1/P2-propositions-v6/gate.json",
+  "parent_gate_sha256": "f1dd0d809466de1bfa7bdb0b31d4df6329ffe1c911a33185cd71aacbaacd6c56",
+  "gold_registry_path": "reports/reranker-balanced-v1/P1-assigned-v4/split-decisions.json",
+  "gold_registry_sha256": "394089670b62d82a308f66d7a8f1b22cc8b8e19bee688af4ccb7ba0c11ab6a09",
+  "max_pdf_bytes": 100000000,
+  "existing_pdf_roots": ["data/laws/raw"],
+  "sources": [
+    {
+      "source_id": "tt-73-2024-bca",
+      "official_symbol": "73/2024/TT-BCA",
+      "title": "Quy định công tác tuần tra, kiểm soát, xử lý vi phạm pháp luật về trật tự, an toàn giao thông đường bộ của Cảnh sát giao thông",
+      "issuer": "Bộ Công an",
+      "issue_date": "2024-11-15",
+      "effective_date": "2025-01-01",
+      "landing_url": "https://vanban.chinhphu.vn/?docid=211864&pageid=27160",
+      "lineage_id": "tt73-traffic-patrol-enforcement",
+      "lineage_role": "base",
+      "product_domains": ["traffic_enforcement", "patrol_control", "violation_handling"]
+    },
+    {
+      "source_id": "nd-156-2024",
+      "official_symbol": "156/2024/NĐ-CP",
+      "title": "Quy định về đấu giá biển số xe",
+      "issuer": "Chính phủ",
+      "issue_date": "2024-12-10",
+      "effective_date": "2025-01-01",
+      "landing_url": "https://vanban.chinhphu.vn/?classid=0&docid=211979&pageid=27160",
+      "lineage_id": "nd156-plate-auctions",
+      "lineage_role": "base",
+      "product_domains": ["plate_auction", "vehicle_registration"]
+    },
+    {
+      "source_id": "nd-176-2024",
+      "official_symbol": "176/2024/NĐ-CP",
+      "title": "Quản lý, sử dụng kinh phí thu từ xử phạt giao thông đường bộ và đấu giá biển số xe",
+      "issuer": "Chính phủ",
+      "issue_date": "2024-12-30",
+      "effective_date": "2025-01-01",
+      "landing_url": "https://vanban.chinhphu.vn/?classid=1&docid=212165&orggroupid=2&pageid=27160",
+      "lineage_id": "nd176-sanction-auction-funds",
+      "lineage_role": "base",
+      "product_domains": ["sanction_funds", "plate_auction_funds"]
+    },
+    {
+      "source_id": "nd-67-2023",
+      "official_symbol": "67/2023/NĐ-CP",
+      "title": "Quy định về bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới và các bảo hiểm bắt buộc khác",
+      "issuer": "Chính phủ",
+      "issue_date": "2023-09-06",
+      "effective_date": "2023-09-06",
+      "landing_url": "https://vanban.chinhphu.vn/?classid=1&docid=208599&orggroupid=2&pageid=27160",
+      "lineage_id": "nd67-motor-liability-insurance",
+      "lineage_role": "base",
+      "product_domains": ["compulsory_motor_insurance", "insurance_compensation"]
+    },
+    {
+      "source_id": "tt-155-2025-btc",
+      "official_symbol": "155/2025/TT-BTC",
+      "title": "Quy định mức thu, chế độ thu, nộp, miễn lệ phí đăng ký, cấp biển phương tiện giao thông",
+      "issuer": "Bộ Tài chính",
+      "issue_date": "2025-12-31",
+      "effective_date": "2026-01-01",
+      "landing_url": "https://vanban.chinhphu.vn/?docid=216546&pageid=27160",
+      "lineage_id": "tt155-registration-plate-fees",
+      "lineage_role": "base",
+      "product_domains": ["vehicle_registration_fees", "plate_fees"]
+    },
+    {
+      "source_id": "tt-40-2025-bxd",
+      "official_symbol": "40/2025/TT-BXD",
+      "title": "Quy định cơ chế, chính sách quản lý giá dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng",
+      "issuer": "Bộ Xây dựng",
+      "issue_date": "2025-11-28",
+      "effective_date": "2026-01-20",
+      "landing_url": "https://vanban.chinhphu.vn/?classid=1&docid=216144&pageid=27160&typegroupid=6",
+      "lineage_id": "tt40-inspection-service-prices",
+      "lineage_role": "base",
+      "product_domains": ["vehicle_inspection_prices", "first_inspection_exemption"]
+    }
+  ]
+}
