@@ -179,4 +179,8 @@ components, seeking at least 110 accepted additions and at least 96 additions
 that survive cap6. Official documents found during discovery are candidates
 only; relation/duplicate/Gold closure precedes OCR and LLM use. In particular,
 consolidated fee text is a control witness rather than presumed train data.
+The five documents initially recorded are discovery seeds, not the complete
+road-law universe. S1 now requires a domain-wide matrix covering enforcement,
+licensing, training, load/size permits, registration, inspection, fees,
+insurance, infrastructure, transport operations and all amendment lineages.
 Do not claim the parent plan complete or fill counts by paraphrase.

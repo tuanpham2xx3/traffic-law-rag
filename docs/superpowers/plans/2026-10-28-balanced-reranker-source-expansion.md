@@ -30,7 +30,9 @@ then run exact/near-duplicate, amendment/repeal/reference and Gold-registry
 closure. Consolidations or amendments that reproduce a Gold source remain
 blocked with that source group.
 
-Initial official discovery set, still **unapproved for train**:
+The road-law universe is larger than the locked demo corpus. The following is
+only an initial discovery seed, still **unapproved for train**, and must not be
+treated as an exhaustive document list:
 
 - `12/2025/TT-BCA`: driving tests, issuance and international driving licences.
 - `156/2024/ND-CP`: licence-plate auctions and related registration procedures.
@@ -41,6 +43,26 @@ Initial official discovery set, still **unapproved for train**:
 - `26/VBHN-BTC-2025`: registration/plate fees; use first as a duplicate and
   relation-control witness because a consolidation may belong to a blocked
   source component.
+
+S1 must also search and disposition every relevant source family, including:
+
+- patrol/control and administrative enforcement (`73/2024/TT-BCA` lineage);
+- driving tests, licence issuance/exchange and international licences
+  (`12/2025/TT-BCA` lineage);
+- driver training and legal-knowledge certificates (`14/2025/TT-BXD` lineage);
+- vehicle load, road-size limits, oversized/overweight vehicles and permits
+  (`12/2025/TT-BXD` lineage);
+- plate auctions (`156/2024/ND-CP` lineage);
+- compulsory motor-vehicle insurance (`67/2023/ND-CP` lineage);
+- registration, inspection, fees, road infrastructure, transport operations,
+  sanctions, licence points, traffic control and their amendments,
+  consolidations, replacements and effective-date changes.
+
+Each discovered document receives one disposition: already covered,
+independent expansion candidate, Gold/heldout-linked, duplicate/consolidation,
+out of product scope, superseded/historical, or unresolved. S1 is not complete
+until the domain matrix records searched official source, query/date and a
+reason for every disposition; it cannot stop after processing the seed list.
 
 Official discovery pages:
 
