@@ -20,6 +20,10 @@
 
 Mỗi mẫu phải lưu câu hỏi tự nhiên, intent/topic/style, từng required fact cụ thể, các positive/partial/negative, mã văn bản và điều/khoản/điểm, chunk ID, trang PDF và URL nguồn khi xác minh được, phiên bản/hash nguồn, source group/split, verdict/lý do/người hoặc model duyệt và provenance. Không bịa metadata chưa xác minh.
 
+- Không dùng `doc_id`, tên văn bản hoặc số lượng chunk làm nhãn topic ngữ nghĩa hay bằng chứng dataset đại diện. Trước khi đặt quota phải kiểm kê toàn corpus ở cấp proposition/answer unit, freeze taxonomy và báo riêng coverage units với query variants. Topic round-robin chỉ là thứ tự chọn, không chứng minh cân bằng toàn dataset.
+- Không chia đều máy móc theo Điều. Ưu tiên phủ mỗi Điều có nội dung hữu ích trước, sau đó cấp thêm theo số proposition độc lập, độ phức tạp và nhu cầu đã đo. Paraphrase không tạo coverage mới; mốc số lượng phải qua feasibility gate và learning curve.
+- Đánh giá tách candidate retrieval, conditional reranking và end-to-end. Positive không vào candidate pool là retrieval miss, không được ghi thành reranker miss. Validation dùng chọn model; test khóa đến đánh giá cuối và không dùng để sửa tiếp cùng edition.
+
 - Candidate chứa đáp án dùng được làm positive sau kiểm chứng; không được gán negative chỉ vì không phải chunk positive ban đầu. Một câu hỏi có thể có nhiều positive.
 - Đoạn hỗ trợ một phần phải giữ nhãn partial riêng; uncertain/quá ít context thì unlabeled. Chỉ nhận negative khi hỗ trợ 0 required facts, không mơ hồ, không cần thêm context, và có lý do đối chiếu cụ thể. Không tự coi chunk chưa có nhãn là negative.
 - Kiểm sự liên quan cả phần mở đầu/heading được kế thừa: candidate khác điểm/khoản vẫn có thể chứa đáp án trong phần mở đầu.

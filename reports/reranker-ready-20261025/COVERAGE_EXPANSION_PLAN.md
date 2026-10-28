@@ -1,4 +1,6 @@
-# Sinh bổ sung theo khoảng trống tri thức — kế hoạch thực thi và nghiệm thu
+# Sinh bổ sung theo khoảng trống tri thức — kế hoạch lịch sử
+
+> **Đã được thay thế:** công việc kế tiếp dùng `docs/superpowers/specs/2026-10-28-balanced-legal-reranker-dataset-design.md` và `docs/superpowers/plans/2026-10-28-balanced-legal-reranker-dataset.md`. File này chỉ giữ lịch sử và artifact cũ; không dùng topic heuristic hoặc quota bên dưới để sinh edition mới.
 
 ## Trạng thái hiện tại 2026-10-28: STOP_NOT_MET_CURRENT_POOL_CAPACITY
 
