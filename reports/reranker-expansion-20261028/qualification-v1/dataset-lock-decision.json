@@ -1,0 +1,45 @@
+{
+  "decision": "USER_ACCEPTS_BOUNDED299_DRAFT_FREEZE_NOT_FULL_COVERAGE",
+  "date": "2026-10-28",
+  "distribution": {
+    "queries": 299,
+    "topics": {
+      "inspection": 40,
+      "traffic_rules": 66,
+      "road_infrastructure": 92,
+      "fees": 17,
+      "license_points": 13,
+      "sanctions": 39,
+      "registration": 32
+    },
+    "documents": {
+      "TT-47-2024-BGTVT": 15,
+      "TT-13-2025-BCA-P1": 11,
+      "LAW-DUONGBO-2024": 34,
+      "TT-238-2016-TT-BTC": 4,
+      "TT-105-2026-BCA": 2,
+      "ND-168-2024": 35,
+      "TT-79-2024-BCA": 31,
+      "ND-166-2024": 18,
+      "LAW-TTATGTDB-2024-P2": 55,
+      "ND-241-2026": 20,
+      "TT-55-2022-TT-BTC": 3,
+      "TT-65-2024-BCA": 4,
+      "TT-40-2025-BXD": 5,
+      "ND-165-2024": 40,
+      "TT-11-2024-BGTVT": 7,
+      "ND-238-2026": 4,
+      "08-VBHN-BTC-2023": 4,
+      "LAW-TTATGTDB-2024-P1": 7
+    },
+    "source_groups": 102,
+    "positive_chunks": 220
+  },
+  "artifacts": {
+    "reports\\reranker-rejudge-20261027\\scope-v2\\freeze-v1\\frozen-draft.jsonl": "109497bdb0c1fae1a568fe48b2a12714a0514dc21c513affc7dd12be4a584825",
+    "reports\\reranker-rejudge-20261027\\scope-v2\\freeze-v1\\frozen-negatives.jsonl": "89ce4afe28cb3313442a682d8495627d5a17c1f65ed87a3c9ac0c7adbcc19223",
+    "reports\\reranker-rejudge-20261027\\scope-v2\\freeze-v1\\manifest.json": "1e1c1901d18bb2fe7ada9a22f19fae89c06eb095f6d4275c07d8e497e6a1c2d8"
+  },
+  "scope": "Frozen Silver reranker draft; no assertion of exhaustive corpus/legal coverage or balanced distribution. No train admission.",
+  "next": "Prepare independent validation/test distribution and same-protocol baseline; assess per-topic gaps before Colab training."
+}

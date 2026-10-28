@@ -226,3 +226,6 @@ Chỉ khi train edition khóa + evaluation độc lập đủ + runtime query co
 - Independent Codex review verified20slot hashes and4veto refs against generation prepared manifest; no actual drift. Added supplemental admission bindings for billing/clientcode/slots-all/parentbudgetlock, without changing prepared manifest or existing expected hashes.
 - Tests:34 passed (deeper+capacity+generation+gates), diffcheck pass. Latest observed12sources extracted; qualification still pending, baseline remains299.
 - Read-only final-capacity-v2 tool added; run only after49 extraction+judge complete. Version context restores old worker globals; do not run original writer audit on parent.
+
+### User decision 2026-10-28: freeze bounded299
+User accepts locking current299 draft instead of forcing550. Distribution and immutable hashes saved in qualification-v1/dataset-lock-decision.json. Do not claim full corpus coverage or train-ready; independent validation/test and baseline remain next gates.
