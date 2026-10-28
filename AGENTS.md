@@ -5,6 +5,8 @@
 
 ## Ghi nhớ trao đổi và thông báo sớm
 
+- Không gọi audit có side effect ghi/export lại manifest của stage đã bị downstream pin. Việc thêm thư mục con có thể làm recursive manifest đổi hash dù nhãn không đổi. Dùng verifier chỉ đọc để dựng lại raw/labels và so hash; nếu cần export mới thì tạo revision riêng. Khi khôi phục artifact bị ghi nhầm, chỉ phục hồi khi bytes dựng lại khớp hash đã pin trước sự cố; giữ bản bị ghi nhầm và provenance, không sửa hash downstream để bỏ gate.
+
 - Sau mỗi lần tổng kết/checkpoint, trước khi gửi báo cáo, tự đánh giá và lưu những ý quan trọng: quyết định đã chốt và lý do, yêu cầu/ràng buộc của người dùng, kết quả kèm bằng chứng, lỗi đã gặp và nguyên nhân được xác minh, bài học tránh tái diễn, blocker và hành động tiếp theo. Không cần chờ người dùng nhắc hoặc xin phép cho việc ghi chú thông thường.
 - Ghi quy tắc áp dụng lâu dài vào AGENTS.md; ghi trạng thái, lệnh, artifact, metric và việc tiếp theo vào plan đang dùng hoặc báo cáo liên quan. Ưu tiên cập nhật file hiện có, không tạo nhiều bản ghi trùng lặp hay chép nguyên lịch sử chat. Trước khi lưu, đối chiếu ghi chú cũ và sửa thông tin đã lỗi thời; giữ dấu vết thay đổi quyết định quan trọng.
 - Phân biệt rõ điều đã xác minh, giả thuyết và việc chưa kiểm tra. Không biến suy luận hoặc lời tổng kết trước thành sự thật nếu thiếu bằng chứng. Khi tiếp tục, dùng các ghi chú này để kiểm tra quyết định và ngăn lặp lỗi, không chỉ đọc rồi bỏ qua.
