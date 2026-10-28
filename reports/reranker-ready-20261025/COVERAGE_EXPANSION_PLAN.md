@@ -229,3 +229,6 @@ Chỉ khi train edition khóa + evaluation độc lập đủ + runtime query co
 
 ### User decision 2026-10-28: freeze bounded299
 User accepts locking current299 draft instead of forcing550. Distribution and immutable hashes saved in qualification-v1/dataset-lock-decision.json. Do not claim full corpus coverage or train-ready; independent validation/test and baseline remain next gates.
+
+### Correction after distribution challenge
+All7topics present does NOT establish sufficient/balanced content coverage. Before354 infrastructure103(29.10%), after299 infrastructure92(30.77%); new56slots infrastructure31(55.36%). Existing round-robin only orders available atoms and does not control final distribution across inherited baseline. Keep frozen bytes as audited pool, withdraw representativeness/training-selection approval pending usage-oriented topic/intent inventory, feasibility targets and heldout-independent assessment. Do not remove correct infrastructure rows or inflate weak-topic paraphrases to fake balance.

@@ -41,5 +41,23 @@
     "reports\\reranker-rejudge-20261027\\scope-v2\\freeze-v1\\manifest.json": "1e1c1901d18bb2fe7ada9a22f19fae89c06eb095f6d4275c07d8e497e6a1c2d8"
   },
   "scope": "Frozen Silver reranker draft; no assertion of exhaustive corpus/legal coverage or balanced distribution. No train admission.",
-  "next": "Prepare independent validation/test distribution and same-protocol baseline; assess per-topic gaps before Colab training."
+  "next": "Prepare independent validation/test distribution and same-protocol baseline; assess per-topic gaps before Colab training.",
+  "representativeness_status": "NOT_ESTABLISHED_USER_CHALLENGED_DISTRIBUTION",
+  "correction": "Presence of all7topic labels is not adequate coverage or suitability for intended chatbot usage. Frozen bytes remain valid; representative training selection is not approved.",
+  "diagnosis": {
+    "pre_rejudge_354_topics": {
+      "registration": 39,
+      "inspection": 51,
+      "traffic_rules": 77,
+      "road_infrastructure": 103,
+      "fees": 21,
+      "license_points": 16,
+      "sanctions": 47
+    },
+    "infrastructure_before_pct": 29.1,
+    "infrastructure_after_pct": 30.77,
+    "new56slots_infrastructure": 31,
+    "confirmed_mechanism": "Eligibility/source-family caps and new-atom novelty dominate; topic round-robin orders available additions but no final whole-dataset topic target/acceptance gate exists. Rejudge filter preserves inherited skew.",
+    "not_verified": "Topic semantic labeling, real traffic demand weights and per-intent coverage not yet audited."
+  }
 }
