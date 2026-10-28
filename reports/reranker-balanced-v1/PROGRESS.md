@@ -109,3 +109,12 @@ with sufficient context; unknown targets quarantined. Retain Gold bans,
 verified amendment relations, exact/near duplicate controls and old group
 closures. No bulk authoring or train admission until the revised graph passes
 independent source/leakage review and feasibility is recomputed.
+
+## V3 branch closeout
+
+Harness v3 completed inventory PASS -> split PASS ->
+`STOP_NOT_MET_FEASIBILITY_DEFAULT_CAP`. Actual bound 108 queries (18 eligible
+articles, cap6), zero train table groups. Target350 units remains unmet.
+58 relevant tests pass; independent review residuals had RED->GREEN fixes;
+all15 declared stage output hashes verified. Details and locked next action:
+`V3_CLOSEOUT.md`. No new API request, training or deployment in this branch.
