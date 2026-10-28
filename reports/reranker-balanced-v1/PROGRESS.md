@@ -168,4 +168,15 @@ All143 stage output hashes match. No train/query/model/deploy mutation occurred.
 
 Next locked action requires a source/study-scope decision: independently
 reviewed non-Gold source expansion or an explicitly narrower study protocol.
+
+## 2026-10-28 next direction after semantic feasibility STOP
+
+The next locked action is a separate source-expansion feasibility edition,
+specified in `docs/superpowers/plans/2026-10-28-balanced-reranker-source-expansion.md`.
+Do not continue query authoring or train from v6. The expansion target is at
+least 140 raw propositions from at least three independently eligible source
+components, seeking at least 110 accepted additions and at least 96 additions
+that survive cap6. Official documents found during discovery are candidates
+only; relation/duplicate/Gold closure precedes OCR and LLM use. In particular,
+consolidated fee text is a control witness rather than presumed train data.
 Do not claim the parent plan complete or fill counts by paraphrase.

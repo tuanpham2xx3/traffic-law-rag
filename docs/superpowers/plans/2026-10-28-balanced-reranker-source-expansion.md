@@ -1,0 +1,130 @@
+# Balanced reranker source-expansion plan
+
+**Status:** approved next direction after `STOP_NOT_MET_FEASIBILITY_SEMANTIC`.
+
+**Parent edition:** `P2-propositions-v6` remains immutable. It contains 327
+accepted Silver propositions from all 59 eligible train families, but only 254
+remain under the default cap of six units per article. No query or training
+pair has been admitted.
+
+## Decision
+
+Do not train, paraphrase-fill, release Gold families, or raise the per-article
+cap on the current edition. Open a separate source-expansion feasibility
+edition. The immediate target is at least 140 independently supported raw
+propositions from new source components. This gives enough buffer to seek at
+least 350 accepted units after semantic review, deduplication and cap checks.
+
+The gap is structural rather than an authoring failure. All current families
+from `ND-168-2024`, `TT-65-2024-BCA` and `TT-79-2024-BCA` are Gold-blocked,
+while the accepted train propositions contain only registration 2, sanctions
+6 and licence-points 0. Reusing those Gold sources would invalidate the heldout
+protocol.
+
+## Candidate-source policy
+
+Only official, independently retrievable documents enter discovery. A document
+is not train-eligible merely because it is new to the folder. Before OCR or LLM
+authoring, verify symbol, issuer, issue/effective dates, source URL and PDF hash;
+then run exact/near-duplicate, amendment/repeal/reference and Gold-registry
+closure. Consolidations or amendments that reproduce a Gold source remain
+blocked with that source group.
+
+Initial official discovery set, still **unapproved for train**:
+
+- `12/2025/TT-BCA`: driving tests, issuance and international driving licences.
+- `156/2024/ND-CP`: licence-plate auctions and related registration procedures.
+- `176/2024/ND-CP`: management of proceeds from road-traffic sanctions and
+  licence-plate auctions.
+- `67/2023/ND-CP` plus its current amendment lineage: compulsory motor-vehicle
+  civil-liability insurance.
+- `26/VBHN-BTC-2025`: registration/plate fees; use first as a duplicate and
+  relation-control witness because a consolidation may belong to a blocked
+  source component.
+
+Official discovery pages:
+
+- https://vanban.chinhphu.vn/?docid=213022&pageid=27160
+- https://vanban.chinhphu.vn/?classid=0&docid=211979&pageid=27160
+- https://vanban.chinhphu.vn/?classid=1&docid=212165&orggroupid=2&pageid=27160
+- https://vanban.chinhphu.vn/?classid=1&docid=208599&orggroupid=2&pageid=27160
+- https://vanban.chinhphu.vn/?classid=2629&docid=214901&pageid=27160
+
+## Execution flow and gates
+
+### S0 — Freeze and reproducibility
+
+Pin the v6 manifest/gate hashes, Gold-blocked registry and current source split.
+Use read-only verification; do not regenerate any pinned manifest. Gate:
+`PASS_PARENT_PIN` or `STOP_SOURCE_IDENTITY_MISMATCH`.
+
+### S1 — Official-source discovery
+
+Build a source ledger with official URL, symbol, issuer, dates, document type,
+PDF URL/hash, amendment lineage and proposed product intent. Exclude expired or
+unverifiable candidates. Discovery itself grants no train eligibility. Gate:
+`PASS_DISCOVERY_VERIFIED` or `STOP_NO_VERIFIED_SOURCES`.
+
+### S2 — Relation and leakage audit before OCR/LLM
+
+Run document-symbol relations, amendment/repeal closure, exact body hashes,
+near-duplicate witnesses and the Gold registry. Assign whole components only.
+Any candidate linked to Gold remains Gold-blocked. Gate requires at least three
+new independent components and zero Gold/validation/test overlap; otherwise
+`STOP_NOT_MET_INDEPENDENT_SOURCE_BREADTH`.
+
+### S3 — Clean corpus intake
+
+Download/copy approved PDFs into a new immutable raw edition, extract text with
+the existing OCR-v2 policy, preserve page mapping, separate normative text from
+forms/appendices and produce review warnings. No automatic “100% clean” claim.
+Gate: all source/page/hash/provenance checks pass and every high-risk page has a
+review disposition.
+
+### S4 — Proposition inventory and taxonomy-v2 feasibility
+
+Enumerate proposition candidates before query generation. Derive topics from
+fact content and compare them with product intents. Do not force the old seven
+topic labels if the verified source inventory does not support them; any change
+requires an explicit taxonomy-v2 report and leaves v1 untouched.
+
+Capacity gate:
+
+- at least 140 new raw distinct proposition candidates;
+- projected at least 110 accepted units after a conservative 20% loss reserve;
+- at least 96 accepted units must survive the six-per-article cap, because the
+  current capped edition has 254;
+- breadth over at least three independent source components;
+- no topic represented only by paraphrases of one proposition.
+
+Failure is `STOP_NOT_MET_SOURCE_EXPANSION_CAPACITY`, followed by either another
+source-discovery revision or a separately approved narrower research scope.
+
+### S5 — Bounded semantic pilot
+
+Author/judge a source-diverse pilot first: at least two articles per component,
+including numeric, exception, multi-condition and cross-reference cases. PASS
+requires at least 90% accepted, zero wrong-source accept and zero incomplete
+broad-list accept. One prompt/schema revision is allowed. A second failure is
+`STOP_NOT_MET_EXPANSION_PILOT`.
+
+### S6 — Full semantic wave and allocation
+
+Run within an explicit request/token budget and preserve raw responses. Merge by
+new revision, perform independent semantic novelty review, pair-384 visibility
+audit and constrained allocation. PASS requires at least 350 accepted capped
+coverage units total and an independently feasible validation/test allocation.
+Only then may Task 5 query authoring resume from the parent plan.
+
+## Conditions for stopping
+
+This plan stops only at a named STOP gate above or after `PASS_EXPANDED_CAPACITY`
+with all source, relation, semantic, cap and heldout checks recorded. A download,
+OCR smoke test, LLM pilot or raw count alone is not completion.
+
+## Explicitly deferred
+
+- Query generation, negative mining, reranker training and Colab export.
+- Changing the Gold set or using Gold passages as train positives/negatives.
+- Declaring current-law completeness; validity timeline remains a separate gate.
+- Promoting any model or changing the live demo.
