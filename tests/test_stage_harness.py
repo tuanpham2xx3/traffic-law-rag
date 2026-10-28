@@ -132,6 +132,19 @@ def test_zero_exit_with_wrong_gate_stops_fail_closed(tmp_path: Path) -> None:
     assert ledger["stages"]["s1"]["status"] == "STOP_NOT_MET_GATE"
 
 
+def test_stage_controlled_stop_preserves_reason_and_blocks_downstream(tmp_path: Path) -> None:
+    stage = _stage("s1")
+    stage["command"][3] = "STOP_NOT_MET_SPLIT"
+    path = _registry(tmp_path, [stage, _stage("s2", depends_on=["s1"])])
+    result = PipelineHarness(load_registry(path, root=tmp_path)).run(resume=False)
+    assert result.status == "STOP_NOT_MET_SPLIT"
+    assert result.next_stage == "s1"
+    assert (tmp_path / "counter.txt").read_text(encoding="utf-8").splitlines() == ["s1"]
+    ledger = json.loads((tmp_path / "reports/ledger.json").read_text(encoding="utf-8"))
+    assert ledger["stages"]["s1"]["gate"] == "STOP_NOT_MET_SPLIT"
+    assert ledger["stages"]["s1"]["artifact_sha256"]
+
+
 def test_zero_exit_cannot_reuse_stale_gate_and_outputs(tmp_path: Path) -> None:
     stage = _stage("s1")
     stage["command"] = ["{python}", "noop.py", "{execution_id}"]

@@ -18,7 +18,11 @@
 - `validate` intentionally reports every missing stage implementation without writing the ledger. `run` executes the implemented prefix and stops at the first missing stage, so each task can be added and resumed without weakening later gates.
 - A supervisor may run implemented deterministic stages, but must not fabricate missing code, silently rewrite pinned artifacts, or turn an ordinary failure into PASS.
 
-**Readiness verdict:** `PASS_HARNESS`; pipeline execution is currently `STOP_NOT_MET_STAGE_IMPLEMENTATION` at Task 1 until its builder is implemented.
+**Readiness verdict:** `PASS_HARNESS`; Task 1 and Task 2 implementations are present.
+Live task results are recorded in `reports/reranker-balanced-v1/PROGRESS.md` and
+`execution-ledger.json`. This plan is an execution identity input: after the
+first run, append checkpoints to that progress file instead of rewriting this
+plan and invalidating the edition identity.
 
 ## Global Constraints
 

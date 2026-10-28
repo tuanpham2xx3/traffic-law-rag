@@ -602,6 +602,15 @@ class PipelineHarness:
                     gate = json.loads((self.registry.root / stage.gate_path).read_text(encoding="utf-8"))
                 except (OSError, json.JSONDecodeError) as exc:
                     gate = {"gate": None, "error": str(exc)}
+                if (isinstance(gate, dict) and isinstance(gate.get("gate"), str)
+                        and gate["gate"].startswith("STOP_NOT_MET_")
+                        and gate.get("execution_id") == execution_id):
+                    state.update(status=gate["gate"], gate=gate["gate"],
+                                 metrics=gate.get("metrics", {}),
+                                 artifact_sha256=artifact_hashes)
+                    ledger.update(status=state["status"], next_stage=stage_id)
+                    self._write_ledger(ledger)
+                    return self._result(ledger)
                 if not isinstance(gate, dict) or gate.get("gate") not in stage.pass_gates:
                     state.update(status="STOP_NOT_MET_GATE", gate=gate.get("gate") if isinstance(gate, dict) else None,
                                  artifact_sha256=artifact_hashes)
