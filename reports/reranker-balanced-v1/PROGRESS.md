@@ -503,3 +503,18 @@ Source legibility/layout blockers prevent S3 PASS; manual source review or
 better source PDFs are needed for those pages. All18PDF/1154pages retained.
 Obsolete v4 manifest preflight PID12584 was stopped after exact command/output
 absence checks; no output was created. Preparing review-only v5 manifest.
+
+Review-only publication completed: `../full-source-review-input-v2/`
+manifest SHA2566f99aaf74f33b137478e6810bdd88462104f748b52c186de3e4509fb434260a8,
+18 sources/1154 physical pages, TRAIN0. HTML at
+`../full-source-manual-review-v1/ocr-review.html` (11863801 bytes),1154 page
+cards and1154 PDF links. Playwright loaded actual HTTP page at127.0.0.1:5508,
+verified18 document options,1154 navigation items, reviewer/raw/draft panels,
+iframe and source link page1. One console error remains unclassified; no
+claim of exhaustive browser QA. File navigation was browser-blocked, so a
+localhost-only Python HTTP server session54705 serves the review.
+Review queue reports24 unresolved issue units across15 blocked physical pages;
+757 high-priority pages include numerical-edit flags, not757 proven defects.
+Source promotion remains STOP_NOT_MET_SOURCE_LEGIBILITY_AND_LAYOUT.
+Completed implementation commits176bf8ed,0609f151,d87fd588,34ef8803; final
+source dispositions committed separately. No extra provider calls after1415.
