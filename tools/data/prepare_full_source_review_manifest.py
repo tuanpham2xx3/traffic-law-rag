@@ -9,6 +9,8 @@ from pathlib import Path
 from scripts.build_source_ocr_review_html import _read_pages
 from tools.data.overlay_ocr_review_drafts import load_drafts,verify_file
 from tools.data.build_full_source_review_html import preflight
+from tools.data.overlay_current_ocr_cleanup import prepare_cleanup_page
+from tools.ops.run_ocr_draft_cleanup import text_sha
 from traffic_corpus.ingestion.gemini_ocr_review import OcrReviewError,_parse_json_content,validate_review
 from traffic_corpus.ingestion.line_ocr_review import validate_line_review
 
@@ -19,6 +21,40 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def reviewer_record(row):
     record={key:row[key] for key in ('reviewer','provenance','reviewer_provenance','response_path','provenance_path') if key in row}
+    # Explicit current-draft provenance takes priority over inherited historical
+    # pilot metadata. Its packet is not an original-raw packet.
+    if row.get('provenance')=='current_draft_cleanup_raw_response':
+        required=('cleanup_binding_path','cleanup_packet_path','response_path','cleanup_checkpoint_path')
+        paths={}
+        for key in required:
+            path=row.get(key)
+            if type(path) is not str or path not in row.get('inputs',{}):
+                raise ValueError('Current-draft cleanup provenance is not pinned')
+            paths[key]=verify_file(path,row['inputs'][path]).resolve()
+        if len({paths[key].parent for key in required[:3]})!=1:
+            raise ValueError('Current-draft cleanup receipt directory mismatch')
+        checkpoint=read(paths['cleanup_checkpoint_path'])
+        if (checkpoint.get('schema_version')!='ocr-current-draft-cleanup-v1'
+                or checkpoint.get('gate') not in ('PASS_CLEANUP_PROPOSALS_PENDING_SOURCE_REVIEW','STOP_NOT_MET_CLEANUP_PROTOCOL','STOP_TRANCHE_LIMIT')):
+            raise ValueError('Current-draft cleanup checkpoint is not final')
+        result=prepare_cleanup_page(paths['cleanup_binding_path'].parent)
+        if (type(row.get('page')) is not int or row.get('page')!=result['page'] or row.get('doc_id')!=result['doc_id']
+                or row.get('raw_text')!=result['original_raw_text'] or row.get('text')!=result['proposed_text']
+                or row.get('source_sha256')!=result['source_sha256']
+                or Path(row.get('source_pdf','')).resolve()!=Path(result['source_pdf']).resolve()
+                or row.get('issues_offset_role')!='prior_current_draft'
+                or row.get('issues_source_text_sha256')!=result['current_draft_sha256']
+                or row.get('cleanup_proposed_text_sha256')!=text_sha(result['proposed_text'])
+                or result['status']!='proposal_pending_source_review' or result['unresolved']!=0):
+            raise ValueError('Current-draft cleanup row/packet/proposal mismatch')
+        receipt=result['receipt_provenance']
+        for key,name in (('cleanup_binding_path','binding'),('cleanup_packet_path','packet'),('response_path','response')):
+            if paths[key]!=Path(receipt[name+'_path']).resolve() or row['inputs'][row[key]]!=receipt[name+'_sha256']:
+                raise ValueError('Current-draft cleanup receipt selection mismatch')
+        record.update({key:row[key] for key in required},actual_model=result['actual_model'],
+            response_sha256=receipt['response_sha256'],packet_prompt_version=result['packet_prompt_version'],
+            packet_text_role=result['packet_text_role'],issues_offset_role=row['issues_offset_role'])
+        return 'Gemini current-draft cleanup raw receipt: '+result['actual_model'],record
     if row.get('reviewer_provenance'):
         return str(row.get('reviewer') or 'Historical pilot provenance; see pinned page record'),record
     if row.get('reviewer') and str(row.get('reviewer')).startswith('Codex'):
@@ -79,27 +115,41 @@ def assemble(specs,output,*,expected_documents=18,expected_pages=1154):
     if len(specs)!=3 or len({str(Path(s['root']).resolve()) for s in specs})!=3:
         raise ValueError('Exactly three distinct uniform roots required')
     sources=[];inputs={};seen=set()
+    # Invocation-local only: repeated per-page provenance must not rehash the
+    # same immutable bytes thousands of times. Conflicting pins fail before
+    # they can overwrite the aggregate chain. Publication still rehashes all.
+    verified={}
+    def pin(path,expected):
+        resolved=Path(path).resolve();key=str(resolved)
+        if key in inputs and inputs[key]!=expected:
+            raise ValueError('Conflicting expected hash for '+key)
+        inputs[key]=expected
+        if key not in verified:
+            verify_file(resolved,expected)
+            verified[key]=expected
+        elif verified[key]!=expected:
+            raise ValueError('Conflicting expected hash for '+key)
+        return resolved
     for spec in specs:
         root=Path(spec['root']).resolve()
         if output.is_relative_to(root) or root.is_relative_to(output):raise ValueError('Output overlaps inputs')
         manifest,docs=load_drafts(root,spec['root_manifest_sha256'])
-        inputs[str(root/'manifest.json')]=spec['root_manifest_sha256']
-        inputs.update({str((root/p).resolve()):sha for p,sha in manifest['outputs'].items()})
-        inputs.update(manifest['inputs'])
-        audit_path=verify_file(spec['audit_manifest'],spec['audit_manifest_sha256']).resolve()
+        pin(root/'manifest.json',spec['root_manifest_sha256'])
+        for name,sha in manifest['outputs'].items():pin(root/name,sha)
+        for path,sha in manifest['inputs'].items():pin(path,sha)
+        audit_path=pin(spec['audit_manifest'],spec['audit_manifest_sha256'])
         audit=read(audit_path)
         audit_inputs={str(Path(p).resolve()):sha for p,sha in audit['inputs'].items()}
         expected_audit_inputs={str(p.resolve()) for p in root.rglob('*') if p.is_file() and (p.suffix=='.md' or p.name=='page-ledger.jsonl')}
         if set(audit_inputs)!=expected_audit_inputs:raise ValueError('Residual audit missing/extra draft inputs')
-        for path,sha in audit_inputs.items():verify_file(path,sha)
+        for path,sha in audit_inputs.items():pin(path,sha)
         findings_path=audit_path.parent/'findings.jsonl'
         findings_sha=spec.get('audit_findings_sha256') or audit.get('outputs',{}).get('findings.jsonl')
         if not findings_sha:raise ValueError('Pinned residual findings hash required')
-        verify_file(findings_path,findings_sha)
+        pin(findings_path,findings_sha)
         findings=[json.loads(line) for line in findings_path.read_text(encoding='utf-8').splitlines() if line.strip()]
         if type(audit.get('findings')) is not int or audit['findings']!=len(findings):
             raise ValueError('Residual finding count mismatch')
-        inputs.update({str(audit_path):spec['audit_manifest_sha256'],str(findings_path):findings_sha})
         for flag in findings:
             if str(Path(flag['source']).resolve()) not in audit_inputs or flag.get('page') is not None and type(flag['page']) is not int:
                 raise ValueError('Residual finding source/page invalid')
@@ -114,7 +164,7 @@ def assemble(specs,output,*,expected_documents=18,expected_pages=1154):
             meta,pages=_read_pages(md)
             if len({(r['source_pdf'],r['source_sha256']) for r in rows})!=1:raise ValueError('Mixed physical PDF rows')
             for row in rows:
-                for path,sha in row['inputs'].items():verify_file(path,sha);inputs[path]=sha
+                for path,sha in row['inputs'].items():pin(path,sha)
             page_rows=[]
             for row in rows:
                 reviewer,record=reviewer_record(row)

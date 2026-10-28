@@ -461,3 +461,45 @@ examples may use them. Root broader regression suite245/245 passed.
 Next: targeted image review of current draft on exact170 unresolved pages,
 retaining original raw/draft/source hashes and remaining258-request envelope.
 No corpus/train promotion or all-clean certification has occurred.
+
+Cleanup pilot3 used3 new calls, cumulative1245/12445225;2 valid proposals and
+1 low-confidence form correction kept blocked. Independent image review
+confirmed ND67p1 2019->2015 is source-correct; TT12BCAp40 restores contents but
+still has malformed table separators/tabs, ND158p108 remains noisy. Separate
+Codex pilot proposals preserve original receipts. Do not scale generic v2
+prompt blindly; opt-in cleanup prompt-v3/table contract is being tested.
+
+Empty-page inventory identified13 empty draft pages. Final full-size image
+audit corrected the initial collage interpretation: ten ND158 pages and
+TT73p34 are blank/metadata-only; TT73p39 is a rotated cover form andp40 a
+rotated17-column table. Only those two TT73 pages lost source content.
+All13 now have source-image proposals/dispositions in
+`codex-empty-page-review-v1`, overlaid into draft-v4 revisions. The initial
+TT73p34 appendix-heading inference was incorrect and is superseded here.
+
+Current-draft cleanup final:170/170 reviewed,141 resolved proposals and29
+low-confidence/uncertain,1415 cumulative requests/14145225 reservations,
+0 provider errors.141 resolved pages were overlaid in new-v3 roots; source
+Codex quality/blank-page corrections were then overlaid in-v4 roots. No
+clean or TRAIN admission. Remaining29 source-legibility audit resumed as
+three independent tracks (12ND158,11BCA/ND236,6other); previous unfinished
+Markdown files without provenance are not accepted as verified artifacts.
+
+Final29 source audit complete:14 source-verified corrections overlaid in
+`../remaining-source-drafts-v5` (13) and `../prior-mixed-drafts-v5` (1).
+Fifteen remain blocked: ND158p162/164/166/168/170/172/174 watermarked/occluded;
+TT12BCAp53/57 mirrored damaged scans andp113–116 small security facsimiles;
+TT14BXDp19/21 calendar group/cell mapping pending. Source dispositions and
+source/crop hashes are in codex-final-unresolved-{nd158,bca,other}-v1;
+other/source-dispositions-v2.json supersedes initial layout eligibility.
+No additional API calls; cumulative1415/14145225 remains unchanged.
+
+Post-v5 residual reports retain3318+337 heuristic flags:1266 numerical edit
+flags (not proven errors),2045 repeated-character flags,253 placeholder flags,
+65 table-layout flags and26 unresolved-page/issue flags. These counts may
+overlap and include legitimate form furniture; zero Unicode warnings is not
+proof of clean semantic content. The corpus is NOT certified100% clean.
+Source legibility/layout blockers prevent S3 PASS; manual source review or
+better source PDFs are needed for those pages. All18PDF/1154pages retained.
+Obsolete v4 manifest preflight PID12584 was stopped after exact command/output
+absence checks; no output was created. Preparing review-only v5 manifest.

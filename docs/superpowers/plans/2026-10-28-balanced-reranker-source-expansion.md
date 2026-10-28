@@ -245,6 +245,32 @@ Final source cleanup requires all18 PDFs/1154 physical pages accounted for,
 explicit blocked/unresolved ledger, numerical/table/form review and a single
 manual-review edition. Structural validator PASS alone cannot open S4.
 
+### Current-draft cleanup execution — 2026-10-29
+
+Freeze the verified18-PDF draft roots separately from raw OCR. Select170
+unresolved physical pages (88 remaining-source,82 prior-source); packets must
+carry current-draft text while preserving original raw text/hash separately.
+Do not apply current-draft offsets to raw OCR. Carry cumulative1242 requests/
+12415225 token reservations from the37-page review, including all receipts.
+
+Pilot v2 prompt produced2/3 resolved proposals, with a low-confidence form
+kept blocked. Opt-in prompt-v3 strengthens table leaf columns/list grouping
+and blank-form rules; oldv1/v2 packets stay immutable. Second3-page pilot
+produced3 structurally valid proposals; independent source review still found
+presentation issues. Full170-page wave is authorized as proposal generation
+only, max240 new requests within the original1500/15M envelope, no automatic
+clean admission. Numerical fidelity/content gains do not certify layout.
+Source-image Codex revisions supersede difficult form proposals explicitly.
+
+After final wave: verify raw responses and current-draft bindings, overlay
+resolved pages into new revisions, retain unresolved pages, apply source-checked
+Codex corrections and account for13 formerly empty pages (11 blank/metadata,
+2 rotated TT73 forms restored). Re-audit all roots and publish only a clearly
+unapproved review artifact with remaining risks; S3 PASS requires high-risk
+source dispositions and user manual approval, not merely an empty warning list.
+If the existing envelope is exhausted, record STOP_REVIEW_WAVE_BUDGET with
+exact remaining pages; do not silently raise the limit or claim all-clean.
+
 ## Explicitly deferred
 
 - Query generation, negative mining, reranker training and Colab export.
