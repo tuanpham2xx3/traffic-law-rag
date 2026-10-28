@@ -4,6 +4,15 @@ from pathlib import Path
 
 import pytest
 
+
+def test_explicit_structural_gate_can_pass_without_claiming_semantic_coverage(tmp_path):
+    from tools.data.prepare_proposition_review import inspect_preflight
+    root = fixture(tmp_path, families=59)
+    result = inspect_preflight(root, structural_gate=True)
+    assert result['gate'] == 'PASS_STRUCTURAL_FEASIBILITY'
+    assert result['semantic_capacity_verified'] is False
+    assert result['metrics']['default_cap_query_slots_upper_bound'] == 354
+
 from tools.data.prepare_proposition_review import export_preflight, inspect_preflight
 
 

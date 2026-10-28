@@ -35,7 +35,8 @@ def _positive_int(value: Any, label: str) -> int:
 
 def inspect_preflight(split_root: Path | str, *, max_queries_per_article: int = 6,
                       minimum_coverage_units: int = 350,
-                      cap_exceptions: tuple[dict[str, Any], ...] | None = ()) -> dict[str, Any]:
+                      cap_exceptions: tuple[dict[str, Any], ...] | None = (),
+                      structural_gate: bool = False) -> dict[str, Any]:
     """Verify manifest outputs before parsing decisions, then inspect train scope.
 
     ``cap_exceptions=()`` applies the approved default cap without exceptions;
@@ -116,6 +117,8 @@ def inspect_preflight(split_root: Path | str, *, max_queries_per_article: int = 
     else:
         gate = 'REQUIRE_SEMANTIC_FEASIBILITY'
         if not reasons:
+            if structural_gate:
+                gate = 'PASS_STRUCTURAL_FEASIBILITY'
             reasons.append('structural_query_upper_bound_does_not_verify_semantic_coverage')
     return {
         'gate': gate,
@@ -187,8 +190,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--split-root', type=Path, required=True)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--harness-execution-id')
+    parser.add_argument('--structural-gate', action='store_true')
     args = parser.parse_args(argv)
-    result = inspect_preflight(args.split_root)
+    result = inspect_preflight(args.split_root, structural_gate=args.structural_gate)
     if args.output is not None:
         if not args.harness_execution_id:
             parser.error('--output requires --harness-execution-id')
