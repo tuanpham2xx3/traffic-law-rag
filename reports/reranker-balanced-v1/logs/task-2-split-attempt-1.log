@@ -1,0 +1,19 @@
+COMMAND: ["C:\\Users\\phamt\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "tools/data/build_balanced_source_split.py", "--output", "reports/reranker-balanced-v1/P1-split", "--harness-execution-id", "9f20e7c4ae2646ecaabbd99ef9e15858"]
+STDOUT:
+
+STDERR:
+Traceback (most recent call last):
+  File "C:\PROJECT\GP\tools\data\build_balanced_source_split.py", line 226, in <module>
+    print(json.dumps(run(args.output,args.harness_execution_id),ensure_ascii=True))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PROJECT\GP\tools\data\build_balanced_source_split.py", line 169, in run
+    raw=(root/row['path']).read_text(encoding='utf8-sig')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\phamt\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\phamt\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+LookupError: unknown encoding: utf8-sig
+
