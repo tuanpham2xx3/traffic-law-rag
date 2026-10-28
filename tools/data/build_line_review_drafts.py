@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 from traffic_corpus.ingestion.frontmatter import build_markdown_file
-from traffic_corpus.ingestion.gemini_ocr_review import _parse_json_content
+from traffic_corpus.ingestion.gemini_ocr_review import OcrReviewError, _parse_json_content
 from traffic_corpus.ingestion.line_ocr_review import make_packet, validate_line_review
 from traffic_corpus.ingestion.ocr_v2 import _page_png
 
@@ -61,7 +61,7 @@ def prepare_page(folder: Path):
                 raise ValueError('Response model mismatch')
             valid = validate_line_review(_parse_json_content(response['choices'][0]['message']['content']), packet)
             break
-        except (ValueError, KeyError, TypeError, IndexError) as error:
+        except (OcrReviewError, ValueError, KeyError, TypeError, IndexError) as error:
             rejected.append(dict(path=str(path.resolve()), error_type=type(error).__name__))
     text = raw['text']
     ledger = []

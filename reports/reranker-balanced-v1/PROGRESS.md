@@ -415,3 +415,49 @@ Git lock recovery: repeated inspection eventually confirmed zero active Git
 processes and an old zero-byte lock; archived recoverably as
 `.git/index.lock.ocr-recovery-v4-20261028`, without deleting or killing processes.
 Targeted commit can now proceed; no unrelated artifacts should be staged.
+
+Commit560e2234 records recovery/provenance implementation. Pilot normalization
+completed12 pages in `../pilot-source-drafts-v1`; root tests pilots+overlay18/18.
+Root inspected synthetic full-review HTML screenshot: visible OCR/draft panels,
+PDF frame and reviewer/unresolved provenance. Actual full-source export remains
+locked pending cleanup; synthetic screenshot is not real1154-page QA.
+
+Independent6-page source-image pilot found specific semantic/layout defects
+despite structural valid/unresolved0: ND151p40 incorrect diacritics and dotted
+blank filler; TT12BCAp120 nine header cells vs17 leaf columns; TT12BCAp54 loses
+three-column list grouping. Other three checked pages had no substantive
+mismatch found; this sample is not a corpus-wide accuracy estimate. User
+notified immediately. Separate Codex proposals are being prepared; extend
+table/form source checks before clean admission or final manual-review bundle.
+
+V4 reached final `STOP_NOT_MET_LINE_PROTOCOL`:931/931 completed,927 valid,
+4 blocked,1205 cumulative requests/12045225 reservations,0 provider errors.
+Four failures: ND158p106 recitation, TT14p54 conflicting malformed JSON,
+TT12BXDp20 invalid line range andp25 recitation. Separate Codex proposals
+restore source text/tables, including p25 omitted legal-basis paragraph and
+two missing field rows; p20/p25 continuations require adjacent-page checks.
+Never reinterpret this final protocol STOP as clean PASS.
+
+Root launched37 new image reviews with selection-v2 pin and v4 final budget,
+session72950, output `legacy-source-image-revalidation-v1`. Prior failed-page
+list/gate remain recorded and aggregate source review stays BLOCKED. Concurrent
+read-only create-only assembly of931 page proposals is permitted; no parallel
+API tranche or reset of prior reservations. Root reviewed TT12BCAp120 source
+image and confirmed17 leaf columns and7 printed blank/report rows.
+
+### Resume — 2026-10-29
+
+Verified actual artifacts before resuming: legacy37 final37/37 structurally
+valid at1242 requests/12415225 reservations; full931-page line draft exists.
+Root assembled `../remaining-source-drafts-v2` with11 source-image Codex
+overlays, preserving prior revision and history. Together with prior-v2 and
+pilot roots there are18 PDFs/1154 pages. Independent verifier checked all
+input/output hashes for line/prior/pilot roots, no mismatch. Source cleanup
+remains blocked:88 remaining-root pages and82 prior-root pages unresolved.
+Residual remaining-root report records3696 heuristic flags, including2108
+repeat runs (2094 periods,13 ellipses,1 dash), not3696 proven garbage errors.
+Never globally delete ellipses: legal lists, table placeholders and literal
+examples may use them. Root broader regression suite245/245 passed.
+Next: targeted image review of current draft on exact170 unresolved pages,
+retaining original raw/draft/source hashes and remaining258-request envelope.
+No corpus/train promotion or all-clean certification has occurred.

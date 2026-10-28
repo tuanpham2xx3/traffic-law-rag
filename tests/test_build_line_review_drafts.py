@@ -103,3 +103,15 @@ def test_missing_page_rejected_before_export(source,tmp_path):
     out=tmp_path/'out'
     with pytest.raises(ValueError,match='Missing or duplicate'):mod.build_drafts(root,out)
     assert not out.exists()
+
+
+@pytest.mark.parametrize('content',['','{broken'])
+def test_malformed_response_preserves_blocked_raw_page(source,tmp_path,content):
+    root,folder,*_=source
+    write(folder/'attempt-1.response.json',dict(model='gemini-3.8-flash-n',choices=[dict(message=dict(content=content))]))
+    summary=mod.build_drafts(root,tmp_path/'out')
+    row=json.loads((tmp_path/'out/D/page-ledger.jsonl').read_text(encoding='utf-8'))
+    assert summary['pages']==1 and summary['train_admitted']==0
+    assert row['status']=='blocked_no_valid_response' and row['text']==row['raw_text']
+    assert row['issues']==[] and row['verdict'] is None and row['unresolved']==1
+    assert row['rejected_responses'][0]['error_type']=='OcrReviewError'

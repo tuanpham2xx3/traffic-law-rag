@@ -30,6 +30,9 @@ def preflight(manifest_path,manifest_sha256,*,expected_files=18,expected_pages=1
         if digest(path)!=sha:raise ValueError('Pinned input hash mismatch: '+str(path))
         inputs[str(path)]=sha
         return path
+    if type(manifest.get('inputs')) is not dict:
+        raise ValueError('Top-level pinned inputs required')
+    for path,sha in manifest['inputs'].items():pin(path,sha)
     for source in sources:
         md=pin(source['draft_path'],source['draft_sha256'])
         pdf=pin(source['source_pdf'],source['source_sha256'])
@@ -63,11 +66,28 @@ def preflight(manifest_path,manifest_sha256,*,expected_files=18,expected_pages=1
             seen.add(identity)
             if type(row.get('reviewer')) is not str or not row['reviewer'].strip() or type(row.get('unresolved')) is not int or row['unresolved']<0:
                 raise ValueError('Per-page reviewer/unresolved required')
+            if row.get('risk') not in ('high','medium','low') or type(row.get('risk')) is not str:
+                raise ValueError('Per-page risk must be high/medium/low')
+            flag_summary=row.get('flag_summary',[])
+            reason=row.get('reason','')
+            if type(flag_summary) is not list or any(type(flag) is not str for flag in flag_summary) or type(reason) is not str:
+                raise ValueError('Invalid per-page reason/flag summary')
             if not pages[page]['text'].strip():raise ValueError('Empty review page')
+            current=pages[page]['text']
+            raw=row.get('raw_text')
+            if raw is not None:
+                if type(raw) is not str or not raw.strip() or hashlib.sha256(raw.encode('utf-8')).hexdigest()!=row.get('raw_text_sha256'):
+                    raise ValueError('Raw page text hash required')
+                original=raw
+                raw_note='Raw OCR supplied and hash verified.'
+            else:
+                original=current
+                raw_note='Original raw OCR not supplied; left panel repeats the current draft, not an independent raw source.'
             total_unresolved+=row['unresolved']
-            queue.append(dict(source_md=str(md),doc_id=source['doc_id'],page=page,type='page_review',original='',suggestion='',
-                              status='pending_manual_review',reviewer=row['reviewer'],unresolved=row['unresolved'],
-                              reason=f"Reviewer: {row['reviewer']}; unresolved: {row['unresolved']}. Full-page source review required."))
+            queue.append(dict(source_md=str(md),doc_id=source['doc_id'],page=page,type='page_review',original=original,suggestion=current,
+                              status='pending_manual_review',reviewer=row['reviewer'],unresolved=row['unresolved'],raw_available=raw is not None,
+                              risk=row['risk'],flag_summary=flag_summary,
+                              reason=f"Reviewer: {row['reviewer']}; unresolved: {row['unresolved']}. Flags: {', '.join(flag_summary)}. {reason} {raw_note} Risk is review priority only, not a clean verdict. Full-page source review required."))
     if len(queue)!=expected_pages:raise ValueError('Total physical page count mismatch')
     return queue,inputs,total_unresolved
 
@@ -76,7 +96,10 @@ def build_html(manifest_path,manifest_sha256,output,*,expected_files=18,expected
     output=Path(output).resolve();manifest_path=Path(manifest_path).resolve()
     if output.exists():raise ValueError('Create-only output exists')
     queue,inputs,unresolved=preflight(manifest_path,manifest_sha256,expected_files=expected_files,expected_pages=expected_pages)
-    if any(Path(path).is_relative_to(output) or output.is_relative_to(Path(path).parent) for path in inputs if Path(path)!=manifest_path):
+    source_specs=read(manifest_path)['sources']
+    protected_roots=[Path(s['draft_path']).resolve().parent for s in source_specs]+[Path(s['audit_manifest']).resolve().parent for s in source_specs]
+    protected_roots += [Path(s['page_ledger']).resolve().parent.parent for s in source_specs if s.get('page_ledger')]
+    if any(Path(path).is_relative_to(output) for path in inputs) or any(output.is_relative_to(root) for root in protected_roots):
         raise ValueError('Output must be separate from draft/audit/PDF inputs')
     output.mkdir(parents=True,exist_ok=False)
     queue_path=output/'review-queue.jsonl'
@@ -91,9 +114,18 @@ def build_html(manifest_path,manifest_sha256,output,*,expected_files=18,expected
     provenance={(row['doc_id'],row['page']):row for row in queue}
     for issue in payload['issues']:
         row=provenance[(issue['doc_id'],issue['page'])]
-        issue.update(reviewer=row['reviewer'],unresolved=row['unresolved'])
-    template=HTML_TEMPLATE.replace('Gemini đề xuất','Đề xuất chỉnh sửa').replace('Các đề xuất của Gemini/9Router chỉ là gợi ý.','Các đề xuất chỉnh sửa chỉ là gợi ý; bản đối chiếu này chưa được duyệt và chưa chứng nhận sạch.')
+        issue.update(reviewer=row['reviewer'],unresolved=row['unresolved'],raw_available=row['raw_available'],risk=row['risk'],flag_summary=row['flag_summary'])
+    payload['stats']['high_risk_issues']=sum(issue['risk']=='high' for issue in payload['issues'])
+    payload['stats']['high_risk_pages']=len({issue['page_key'] for issue in payload['issues'] if issue['risk']=='high'})
+    template=HTML_TEMPLATE.replace('Gemini đề xuất','Bản đang duyệt').replace('OCR hiện tại','Bản nguồn OCR').replace('Các đề xuất của Gemini/9Router chỉ là gợi ý.','Các đề xuất chỉnh sửa chỉ là gợi ý; bản đối chiếu này chưa được duyệt và chưa chứng nhận sạch.')
+    template=template.replace('const pageSize = 30;','const pageSize = 1;')
+    template=template.replace('<h3>Bản nguồn OCR</h3>','<h3>${issue.raw_available?"Bản nguồn OCR":"Chưa cung cấp OCR gốc — lặp bản đang duyệt"}</h3>')
+    template=template.replace('${esc(issue.folder)} · confidence','Reviewer: ${esc(issue.reviewer)} · unresolved: ${esc(issue.unresolved)} · ${esc(issue.folder)} · confidence')
+    template=template.replace('<div class="reason">Lý do giữ lại:', '<div class="pdf-preview">${page.pdf_href?`<iframe src="${esc(page.pdf_href)}" title="PDF nguồn trang ${esc(issue.page)}" loading="lazy"></iframe>`:""}</div><div class="reason">Lý do giữ lại:')
+    template=template.replace('</style>','.pdf-preview iframe { width:100%; height:720px; border:1px solid #c9d6d2; margin-top:12px; } .box pre { max-height:560px; } </style>')
     encoded=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
+    for path,sha in inputs.items():
+        if digest(path)!=sha:raise ValueError('Pinned input changed before HTML publication')
     html.write_text(template.replace('/*DATA*/',encoded),encoding='utf-8')
     return summary
 

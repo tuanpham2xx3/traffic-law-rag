@@ -51,3 +51,20 @@ def test_natural_vietnamese_uppercase_not_mojibake():
     assert not [f for f in scan_text(text,'draft.md') if f['reason']=='possible_mojibake']
     broken='Tr\u00c6\u00b0\u00e1\u00bb\u009dng \u00c3\u00a0'
     assert [f for f in scan_text(broken,'draft.md') if f['reason']=='possible_mojibake']
+
+
+def test_merged_header_leaf_count_requires_image_review_not_deletion():
+    text='<!-- tc_page: 120 method: ocr -->\n| Group1 | Group2 |\n| --- | --- | --- |\n| a | b | c |\n'
+    flags=scan_text(text,'draft.md')
+    assert any(f['reason']=='table_header_vs_separator_leaf_count_requires_image_review' and f['page']==120 for f in flags)
+
+
+def test_layout_inventory_cues_and_ledger_only_are_not_clean_certification(tmp_path):
+    root=tmp_path/'draft';root.mkdir()
+    (root/'review.md').write_text('<!-- tc_page: 54 method: ocr -->\nDanh sách học viên\nTên: ..........\n',encoding='utf-8')
+    (root/'page-ledger.jsonl').write_text(json.dumps(dict(doc_id='D',page=40,flags=dict(table=False,form=True)))+'\n',encoding='utf-8')
+    out=tmp_path/'report';result=audit_drafts(root,out)
+    rows=[json.loads(line) for line in (out/'layout-review-inventory.jsonl').read_text(encoding='utf-8').splitlines()]
+    assert {r['page'] for r in rows}=={40,54}
+    assert all(r['manual_review_required'] and r['train_admitted']==0 for r in rows)
+    assert result['clean_certified'] is False and 'absence does not establish' in result['layout_inventory_coverage']
