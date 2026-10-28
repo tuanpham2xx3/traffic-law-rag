@@ -20,7 +20,10 @@
 
 **Readiness verdict:** `PASS_HARNESS`; Task 1 and Task 2 implementations are present.
 Live task results are recorded in `reports/reranker-balanced-v1/PROGRESS.md` and
-`execution-ledger.json`. This plan is an execution identity input: after the
+the active edition ledger. The active corrected registry is
+`tools/ops/balanced_dataset_pipeline_v2.json` (ledger `execution-ledger-v2.json`):
+P1 v1 is preserved but held after independent review found a missing amendment
+edge and omitted table source nodes. This plan is an execution identity input: after the
 first run, append checkpoints to that progress file instead of rewriting this
 plan and invalidating the edition identity.
 
