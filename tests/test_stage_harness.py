@@ -31,6 +31,8 @@ if behavior == "timeout":
     time.sleep(2)
 if behavior == "mutate-pinned":
     (root / "pinned.txt").write_text("changed", encoding="utf-8")
+if behavior == "mutate-plan":
+    (root / "plan.md").write_text("changed", encoding="utf-8")
 artifact = root / "artifacts" / f"{stage}.txt"
 gate = root / "gates" / f"{stage}.json"
 artifact.parent.mkdir(parents=True, exist_ok=True)
@@ -90,6 +92,22 @@ def test_registry_rejects_paths_outside_repository(tmp_path: Path) -> None:
         load_registry(path, root=tmp_path)
 
 
+def test_registry_rejects_external_stage_script_and_secret_overrides(tmp_path: Path) -> None:
+    path = _registry(tmp_path, [_stage("s1")])
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["stages"][0]["command"][1] = "../outside.py"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(HarnessConfigError, match="outside_repository"):
+        load_registry(path, root=tmp_path)
+
+    path = _registry(tmp_path, [_stage("s1")])
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["stages"][0]["env"] = {"API_KEY": "secret"}
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(HarnessConfigError, match="stage_environment_not_allowed"):
+        load_registry(path, root=tmp_path)
+
+
 def test_dependency_order_is_topological_not_registry_order(tmp_path: Path) -> None:
     path = _registry(tmp_path, [_stage("s2", depends_on=["s1"]), _stage("s1")])
     result = PipelineHarness(load_registry(path, root=tmp_path)).run(resume=False)
@@ -111,6 +129,12 @@ def test_pinned_input_drift_is_detected_after_stage(tmp_path: Path) -> None:
     result = PipelineHarness(load_registry(path, root=tmp_path)).run(resume=False)
     assert result.status == "STOP_SOURCE_INTEGRITY"
     assert json.loads((tmp_path / "reports/ledger.json").read_text(encoding="utf-8"))["status"] == "STOP_SOURCE_INTEGRITY"
+
+
+def test_plan_drift_during_stage_is_detected(tmp_path: Path) -> None:
+    path = _registry(tmp_path, [_stage("s1", behavior="mutate-plan")])
+    result = PipelineHarness(load_registry(path, root=tmp_path)).run(resume=False)
+    assert result.status == "STOP_CONFIG_CHANGED"
 
 
 def test_resume_skips_passed_stage_and_retries_first_unfinished(tmp_path: Path) -> None:
@@ -165,3 +189,19 @@ def test_resume_rejects_registry_identity_drift(tmp_path: Path) -> None:
     path.write_text(json.dumps(data), encoding="utf-8")
     result = PipelineHarness(load_registry(path, root=tmp_path)).run(resume=True)
     assert result.status == "STOP_CONFIG_CHANGED"
+
+
+def test_run_executes_implemented_prefix_then_stops_at_missing_stage(tmp_path: Path) -> None:
+    missing = _stage("s2", depends_on=["s1"])
+    missing["command"][1] = "missing_stage.py"
+    path = _registry(tmp_path, [_stage("s1"), missing])
+    harness = PipelineHarness(load_registry(path, root=tmp_path))
+    assert harness.validate().status == "STOP_NOT_MET_STAGE_IMPLEMENTATION"
+
+    result = harness.run(resume=False)
+
+    assert result.status == "STOP_NOT_MET_STAGE_IMPLEMENTATION"
+    assert result.next_stage == "s2"
+    assert (tmp_path / "counter.txt").read_text(encoding="utf-8").splitlines() == ["s1"]
+    ledger = json.loads((tmp_path / "reports/ledger.json").read_text(encoding="utf-8"))
+    assert ledger["stages"]["s1"]["status"] == "PASS"

@@ -186,6 +186,12 @@ def load_registry(path: Path | str, *, root: Path | str | None = None) -> Pipeli
             raise HarnessConfigError(f"invalid_command:{stage_id}")
         if command[0] != "{python}":
             raise HarnessConfigError(f"unsafe_executable:{stage_id}")
+        if "env" in item:
+            raise HarnessConfigError(f"stage_environment_not_allowed:{stage_id}")
+        if len(command) < 2 or not command[1].endswith(".py"):
+            raise HarnessConfigError(f"invalid_stage_script:{stage_id}")
+        normalized_command = list(command)
+        normalized_command[1] = _safe_path(repository_root, command[1], f"stage_script:{stage_id}")
         if not isinstance(pass_gates, list) or not pass_gates or not all(isinstance(value, str) and value.startswith("PASS_") for value in pass_gates):
             raise HarnessConfigError(f"invalid_pass_gates:{stage_id}")
         if not isinstance(outputs, list) or not outputs:
@@ -196,7 +202,7 @@ def load_registry(path: Path | str, *, root: Path | str | None = None) -> Pipeli
             raise HarnessConfigError(f"gate_not_declared_output:{stage_id}")
         if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or timeout <= 0:
             raise HarnessConfigError(f"invalid_timeout:{stage_id}")
-        stages.append(StageSpec(stage_id, tuple(dependencies), tuple(command), gate_path,
+        stages.append(StageSpec(stage_id, tuple(dependencies), tuple(normalized_command), gate_path,
                                 tuple(pass_gates), safe_outputs, float(timeout)))
     stage_tuple = tuple(stages)
     _topological_order(stage_tuple)
@@ -324,14 +330,34 @@ class PipelineHarness:
                 errors.append(f"pinned_input_changed:{relative}")
         return errors
 
+    def _identity_file_errors(self) -> list[str]:
+        checks = (
+            (self.registry.path, self.registry.registry_sha256, "registry"),
+            (self.registry.root / self.registry.plan, self.registry.plan_sha256, "plan"),
+            (self.registry.root / self.registry.spec, self.registry.spec_sha256, "spec"),
+        )
+        errors: list[str] = []
+        for path, expected, label in checks:
+            if not path.is_file():
+                errors.append(f"missing_identity_file:{label}:{path}")
+            elif sha256_file(path) != expected:
+                errors.append(f"identity_file_changed:{label}:{path}")
+        return errors
+
     def _implementation_errors(self) -> list[str]:
         errors: list[str] = []
         for stage in self.registry.stages:
-            if len(stage.command) >= 2 and stage.command[1].endswith(".py"):
-                script = self.registry.root / stage.command[1]
-                if not script.is_file():
-                    errors.append(f"missing_stage_implementation:{stage.stage_id}:{stage.command[1]}")
+            error = self._stage_implementation_error(stage)
+            if error:
+                errors.append(error)
         return errors
+
+    def _stage_implementation_error(self, stage: StageSpec) -> str | None:
+        if len(stage.command) >= 2 and stage.command[1].endswith(".py"):
+            script = self.registry.root / stage.command[1]
+            if not script.is_file():
+                return f"missing_stage_implementation:{stage.stage_id}:{stage.command[1]}"
+        return None
 
     def validate(self) -> ValidationResult:
         errors = self._pinned_errors() + self._implementation_errors()
@@ -441,15 +467,21 @@ class PipelineHarness:
                 ledger = self._new_ledger()
                 self._write_ledger(ledger)
 
-            validation = self.validate()
-            if validation.status != "PASS_HARNESS_PREFLIGHT":
-                ledger.update(status=validation.status, blocker_errors=list(validation.errors), next_stage=None)
+            identity_errors = self._identity_file_errors()
+            if identity_errors:
+                ledger.update(status="STOP_CONFIG_CHANGED", blocker_errors=identity_errors, next_stage=None)
+                self._write_ledger(ledger)
+                return self._result(ledger)
+            pinned_errors = self._pinned_errors()
+            if pinned_errors:
+                ledger.update(status="STOP_SOURCE_INTEGRITY", blocker_errors=pinned_errors, next_stage=None)
                 self._write_ledger(ledger)
                 return self._result(ledger)
 
+            stage_order = _topological_order(self.registry.stages)
             completed_this_call = 0
             stage_map = self.registry.stage_map
-            for index, stage_id in enumerate(validation.stage_order):
+            for index, stage_id in enumerate(stage_order):
                 stage = stage_map[stage_id]
                 state = ledger["stages"].get(stage_id, {})
                 if state.get("status") == "PASS":
@@ -458,6 +490,12 @@ class PipelineHarness:
                         self._write_ledger(ledger)
                         return self._result(ledger)
                     continue
+                implementation_error = self._stage_implementation_error(stage)
+                if implementation_error:
+                    ledger.update(status="STOP_NOT_MET_STAGE_IMPLEMENTATION",
+                                  blocker_errors=[implementation_error], next_stage=stage_id)
+                    self._write_ledger(ledger)
+                    return self._result(ledger)
                 if not all(ledger["stages"].get(dependency, {}).get("status") == "PASS" for dependency in stage.depends_on):
                     ledger.update(status="STOP_NOT_MET_DEPENDENCY", next_stage=stage_id)
                     self._write_ledger(ledger)
@@ -511,6 +549,12 @@ class PipelineHarness:
                     ledger.update(status=state["status"], next_stage=stage_id)
                     self._write_ledger(ledger)
                     return self._result(ledger)
+                identity_errors = self._identity_file_errors()
+                if identity_errors:
+                    state.update(status="STOP_CONFIG_CHANGED", errors=identity_errors)
+                    ledger.update(status=state["status"], blocker_errors=identity_errors, next_stage=stage_id)
+                    self._write_ledger(ledger)
+                    return self._result(ledger)
                 pinned_errors = self._pinned_errors()
                 if pinned_errors:
                     state.update(status="STOP_SOURCE_INTEGRITY", errors=pinned_errors)
@@ -536,7 +580,7 @@ class PipelineHarness:
                 state.update(status="PASS", gate=gate["gate"], metrics=gate.get("metrics", {}),
                              artifact_sha256=artifact_hashes, completed_at=time.time())
                 completed_this_call += 1
-                next_stage = validation.stage_order[index + 1] if index + 1 < len(validation.stage_order) else None
+                next_stage = stage_order[index + 1] if index + 1 < len(stage_order) else None
                 ledger.update(status="RUNNING" if next_stage else "PASS_PIPELINE", next_stage=next_stage)
                 self._write_ledger(ledger)
                 if max_stages is not None and completed_this_call >= max_stages and next_stage is not None:

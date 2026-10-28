@@ -51,10 +51,10 @@
 
 **Interfaces:** CLI subcommands `validate`, `status`, `run`, `resume`; default ledger `reports/reranker-balanced-v1/execution-ledger.json`.
 
-- [ ] Write failing CLI/integration tests with a temporary registry and fake stages.
-- [ ] Run tests and verify failure because the CLI/registry do not exist.
-- [ ] Implement CLI and Tasks 1-9 registry; record exact readiness semantics in the parent plan.
-- [ ] Run focused tests, then the relevant operations test set.
+- [x] Write failing CLI/integration tests with a temporary registry and fake stages.
+- [x] Run tests and verify failure because the CLI/registry do not exist.
+- [x] Implement CLI and Tasks 1-9 registry; record exact readiness semantics in the parent plan.
+- [x] Run focused tests, then the relevant operations test set.
 - [ ] Run `graphify update .`, inspect the diff, commit, and request one fresh final review.
 
 ## Completion gate

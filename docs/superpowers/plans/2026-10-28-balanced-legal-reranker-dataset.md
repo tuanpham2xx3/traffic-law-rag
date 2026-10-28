@@ -13,13 +13,12 @@
 ## Execution readiness checkpoint — 2026-10-28
 
 - Design/spec and task gates are implementation-ready.
-- The pipeline is **not yet unattended-run ready**: all nine plan-specific stage scripts are still to be implemented.
-- `tools/ops/plan_supervisor.py` belongs to the older bounded-demo flow and only reports the next ledger action; it does not execute commands, resume stages, enforce a process lock, or validate this plan's dependency hashes.
-- Existing reusable primitives already cover immutable request receipts, shared API budget locking, provider failure persistence, source-hash gates, and explicit `STOP_*` outcomes.
-- Before Task 1, bootstrap a plan-specific runner with: a machine-readable stage registry, dependency/hash preflight, single-process lock, atomic checkpoint ledger, PASS/STOP gate validation, resume semantics, and command/artifact/metric recording.
+- The plan-specific harness is implemented in `tools/ops/stage_harness.py`, `tools/ops/balanced_dataset_supervisor.py`, and `tools/ops/balanced_dataset_pipeline.json`.
+- It provides a machine-readable stage registry, dependency/hash preflight, single-process lock, atomic checkpoint ledger, PASS/STOP gate validation, resume semantics, implemented-prefix execution, and command/artifact/metric recording.
+- `validate` intentionally reports every missing stage implementation without writing the ledger. `run` executes the implemented prefix and stops at the first missing stage, so each task can be added and resumed without weakening later gates.
 - A supervisor may run implemented deterministic stages, but must not fabricate missing code, silently rewrite pinned artifacts, or turn an ordinary failure into PASS.
 
-**Readiness verdict:** `PASS_PLAN_DESIGN`; `STOP_NOT_MET_UNATTENDED_HARNESS` until the bootstrap runner and its tests pass.
+**Readiness verdict:** `PASS_HARNESS`; pipeline execution is currently `STOP_NOT_MET_STAGE_IMPLEMENTATION` at Task 1 until its builder is implemented.
 
 ## Global Constraints
 
@@ -173,6 +172,7 @@
 ### Task 9: Independent closeout
 
 **Files:**
+- Create: `tools/ops/close_balanced_reranker_dataset.py`
 - Create: `reports/reranker-balanced-v1/FINAL_REPORT.md`
 - Update: `reports/reranker-ready-20261025/COVERAGE_EXPANSION_PLAN.md` chỉ bằng link/trạng thái.
 
