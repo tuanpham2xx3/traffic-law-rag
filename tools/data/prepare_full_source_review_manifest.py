@@ -109,6 +109,27 @@ def page_priority(row,flags):
     return risk,sorted(set(reasons))
 
 
+def index_findings(findings):
+    """Resolve source paths once; retain every occurrence's original index."""
+    indexed={}
+    for index,flag in enumerate(findings):
+        page=flag.get('page')
+        if page is not None and type(page) is not int:
+            raise ValueError('Residual finding source/page invalid')
+        source=str(Path(flag['source']).resolve())
+        indexed.setdefault((source,page),[]).append((index,flag))
+    return indexed
+
+
+def page_findings(indexed,md,ledger,page):
+    """Paths are already resolved by the per-document caller, not per flag."""
+    items=[]
+    for source in (str(md),str(ledger)):
+        items.extend(indexed.get((source,None),()))
+        items.extend(indexed.get((source,page),()))
+    return sorted(items,key=lambda item:item[0])
+
+
 def assemble(specs,output,*,expected_documents=18,expected_pages=1154):
     output=Path(output).resolve()
     if output.exists():raise ValueError('Create-only output exists')
@@ -150,17 +171,23 @@ def assemble(specs,output,*,expected_documents=18,expected_pages=1154):
         findings=[json.loads(line) for line in findings_path.read_text(encoding='utf-8').splitlines() if line.strip()]
         if type(audit.get('findings')) is not int or audit['findings']!=len(findings):
             raise ValueError('Residual finding count mismatch')
-        for flag in findings:
-            if str(Path(flag['source']).resolve()) not in audit_inputs or flag.get('page') is not None and type(flag['page']) is not int:
+        finding_index=index_findings(findings)
+        source_documents={str((root/doc/name).resolve()):(doc,len(rows))
+            for doc,rows in docs.items() for name in ('review-draft.md','page-ledger.jsonl')}
+        for (source,page),items in finding_index.items():
+            if source not in audit_inputs:
                 raise ValueError('Residual finding source/page invalid')
-            matching=[(doc,rows) for doc,rows in docs.items() if Path(flag['source']).resolve().parent==root/doc]
-            if len(matching)!=1 or flag.get('page') is not None and not 1<=flag['page']<=len(matching[0][1]):
+            if source not in source_documents:
                 raise ValueError('Residual finding outside physical page inventory')
-            if flag.get('doc_id') is not None and flag['doc_id']!=matching[0][0]:
-                raise ValueError('Residual finding document mismatch')
+            source_doc,page_count=source_documents[source]
+            if page is not None and not 1<=page<=page_count:
+                raise ValueError('Residual finding outside physical page inventory')
+            for _,flag in items:
+                if flag.get('doc_id') is not None and flag['doc_id']!=source_doc:
+                    raise ValueError('Residual finding document mismatch')
         for doc,rows in docs.items():
             if doc in seen:raise ValueError('Duplicate source document')
-            seen.add(doc);md=root/doc/'review-draft.md';ledger=root/doc/'page-ledger.jsonl'
+            seen.add(doc);md=(root/doc/'review-draft.md').resolve();ledger=(root/doc/'page-ledger.jsonl').resolve()
             meta,pages=_read_pages(md)
             if len({(r['source_pdf'],r['source_sha256']) for r in rows})!=1:raise ValueError('Mixed physical PDF rows')
             for row in rows:
@@ -168,12 +195,13 @@ def assemble(specs,output,*,expected_documents=18,expected_pages=1154):
             page_rows=[]
             for row in rows:
                 reviewer,record=reviewer_record(row)
-                flags=[f for f in findings if Path(f['source']).resolve() in (md.resolve(),ledger.resolve()) and f.get('page') in (None,row['page'])]
+                indexed_flags=page_findings(finding_index,md,ledger,row['page'])
+                flags=[flag for _,flag in indexed_flags]
                 risk,reasons=page_priority(row,flags)
                 page_rows.append(dict(page=row['page'],reviewer=reviewer,reviewer_provenance=record,unresolved=row['unresolved'],risk=risk,
                     flag_summary=reasons,reason='Priority only; source cleanup and user manual review remain required.',
                     raw_text=row['raw_text'],raw_text_sha256=hashlib.sha256(row['raw_text'].encode('utf-8')).hexdigest(),
-                    audit_refs=[dict(path=str(findings_path),sha256=findings_sha,index=findings.index(f)) for f in flags]))
+                    audit_refs=[dict(path=str(findings_path),sha256=findings_sha,index=index) for index,_ in indexed_flags]))
             sources.append(dict(doc_id=doc,draft_path=str(md),draft_sha256=digest(md),source_pdf=rows[0]['source_pdf'],
                 source_sha256=rows[0]['source_sha256'],page_count=len(rows),pages=page_rows,
                 audit_manifest=str(audit_path),audit_manifest_sha256=spec['audit_manifest_sha256'],

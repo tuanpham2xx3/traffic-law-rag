@@ -101,6 +101,43 @@ def test_conflicting_expected_pins_cannot_overwrite_prior_hash(roots,tmp_path,mo
     assert not (tmp_path/'out').exists()
 
 
+def test_finding_index_keeps_original_order_none_scope_and_duplicate_indices(roots,tmp_path):
+    from pathlib import Path
+    spec=roots[0];root=Path(spec['root']);md=root/'D0/review-draft.md';ledger=root/'D0/page-ledger.jsonl'
+    flags=[dict(source=str(md),page=1,reason='layout_first'),
+           dict(source=str(ledger),page=None,doc_id='D0',reason='all_pages'),
+           dict(source=str(md),page=1,reason='layout_first')]
+    audit=Path(spec['audit_manifest']);findings=audit.parent/'findings.jsonl'
+    findings.write_text(''.join(json.dumps(f)+'\n' for f in flags),encoding='utf-8')
+    data=mod.read(audit);data['findings']=3;write(audit,data)
+    spec['audit_manifest_sha256']=mod.digest(audit);spec['audit_findings_sha256']=mod.digest(findings)
+    result=mod.assemble(roots,tmp_path/'out',expected_documents=3,expected_pages=3)
+    row=mod.read(result['path'])['sources'][0]['pages'][0]
+    assert [r['index'] for r in row['audit_refs']]==[0,1,2]
+    assert row['flag_summary']==['all_pages','layout_first']
+    indexed=mod.index_findings(flags)
+    assert [i for i,_ in mod.page_findings(indexed,md.resolve(),ledger.resolve(),2)]==[1]
+    assert [i for i,_ in mod.page_findings(indexed,md.resolve(),ledger.resolve(),99)]==[1]
+
+
+def test_finding_index_does_not_resolve_paths_for_every_page(roots,tmp_path,monkeypatch):
+    from pathlib import Path
+    original=Path.resolve;calls=[]
+    target=(Path(roots[0]['root'])/'D0/review-draft.md')
+    # The helper index itself resolves each finding once and each source query
+    # once; it never re-resolves every finding while iterating page rows.
+    flags=[dict(source=str(target),page=1,reason='x') for _ in range(40)]
+    def resolve(path,*args,**kwargs):
+        if str(path)==str(target):calls.append(path)
+        return original(path,*args,**kwargs)
+    monkeypatch.setattr(Path,'resolve',resolve)
+    indexed=mod.index_findings(flags)
+    before=len(calls)
+    for page in range(1,101):mod.page_findings(indexed,target,target.parent/'page-ledger.jsonl',page)
+    assert before==40
+    assert len(calls)<=240
+
+
 def test_changed_findings_fail_before_output(roots,tmp_path):
     from pathlib import Path
     (Path(roots[0]['audit_manifest']).parent/'findings.jsonl').write_text('{}\n',encoding='utf-8')
