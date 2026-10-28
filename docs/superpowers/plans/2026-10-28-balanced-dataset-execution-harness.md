@@ -55,7 +55,7 @@
 - [x] Run tests and verify failure because the CLI/registry do not exist.
 - [x] Implement CLI and Tasks 1-9 registry; record exact readiness semantics in the parent plan.
 - [x] Run focused tests, then the relevant operations test set.
-- [ ] Run `graphify update .`, inspect the diff, commit, and request one fresh final review.
+- [x] Run `graphify update .`, inspect the diff, commit, and request one fresh final review.
 
 ## Completion gate
 

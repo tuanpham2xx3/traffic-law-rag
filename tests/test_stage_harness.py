@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -21,7 +22,7 @@ FAKE_STAGE = r'''from __future__ import annotations
 import json, sys, time
 from pathlib import Path
 
-stage, gate_name, behavior = sys.argv[1:4]
+stage, gate_name, behavior, execution_id = sys.argv[1:5]
 root = Path.cwd()
 counter = root / "counter.txt"
 counter.write_text(counter.read_text(encoding="utf-8") + stage + "\n" if counter.exists() else stage + "\n", encoding="utf-8")
@@ -38,7 +39,7 @@ gate = root / "gates" / f"{stage}.json"
 artifact.parent.mkdir(parents=True, exist_ok=True)
 gate.parent.mkdir(parents=True, exist_ok=True)
 artifact.write_text(stage, encoding="utf-8")
-gate.write_text(json.dumps({"gate": gate_name, "metrics": {"rows": 1}}), encoding="utf-8")
+gate.write_text(json.dumps({"gate": gate_name, "execution_id": execution_id, "metrics": {"rows": 1}}), encoding="utf-8")
 '''
 
 
@@ -53,7 +54,7 @@ def _stage(stage_id: str, *, depends_on: list[str] | None = None,
     return {
         "id": stage_id,
         "depends_on": depends_on or [],
-        "command": ["{python}", "fake_stage.py", stage_id, expected, behavior],
+        "command": ["{python}", "fake_stage.py", stage_id, expected, behavior, "{execution_id}"],
         "gate_path": f"gates/{stage_id}.json",
         "pass_gates": [expected],
         "outputs": [f"artifacts/{stage_id}.txt", f"gates/{stage_id}.json"],
@@ -107,6 +108,13 @@ def test_registry_rejects_external_stage_script_and_secret_overrides(tmp_path: P
     with pytest.raises(HarnessConfigError, match="stage_environment_not_allowed"):
         load_registry(path, root=tmp_path)
 
+    path = _registry(tmp_path, [_stage("s1")])
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["stages"][0]["command"].remove("{execution_id}")
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(HarnessConfigError, match="missing_execution_id_placeholder"):
+        load_registry(path, root=tmp_path)
+
 
 def test_dependency_order_is_topological_not_registry_order(tmp_path: Path) -> None:
     path = _registry(tmp_path, [_stage("s2", depends_on=["s1"]), _stage("s1")])
@@ -122,6 +130,21 @@ def test_zero_exit_with_wrong_gate_stops_fail_closed(tmp_path: Path) -> None:
     assert result.status == "STOP_NOT_MET_GATE"
     ledger = json.loads((tmp_path / "reports/ledger.json").read_text(encoding="utf-8"))
     assert ledger["stages"]["s1"]["status"] == "STOP_NOT_MET_GATE"
+
+
+def test_zero_exit_cannot_reuse_stale_gate_and_outputs(tmp_path: Path) -> None:
+    stage = _stage("s1")
+    stage["command"] = ["{python}", "noop.py", "{execution_id}"]
+    path = _registry(tmp_path, [stage])
+    (tmp_path / "noop.py").write_text("raise SystemExit(0)\n", encoding="utf-8")
+    (tmp_path / "artifacts").mkdir()
+    (tmp_path / "gates").mkdir()
+    (tmp_path / "artifacts/s1.txt").write_text("old", encoding="utf-8")
+    (tmp_path / "gates/s1.json").write_text(
+        json.dumps({"gate": "PASS_S1", "execution_id": "old-attempt"}), encoding="utf-8"
+    )
+    result = PipelineHarness(load_registry(path, root=tmp_path)).run(resume=False)
+    assert result.status == "STOP_NOT_MET_GATE_PROVENANCE"
 
 
 def test_pinned_input_drift_is_detected_after_stage(tmp_path: Path) -> None:
@@ -149,6 +172,35 @@ def test_resume_skips_passed_stage_and_retries_first_unfinished(tmp_path: Path) 
     second = harness.run(resume=True)
     assert second.status == "PASS_PIPELINE"
     assert (tmp_path / "counter.txt").read_text(encoding="utf-8").splitlines() == ["s1", "s2", "s2"]
+
+
+def test_interrupted_attempt_is_reserved_before_launch_and_resume_does_not_replay(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = _registry(tmp_path, [_stage("s1")])
+    harness = PipelineHarness(load_registry(path, root=tmp_path))
+
+    def interrupt(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr("tools.ops.stage_harness.subprocess.run", interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        harness.run(resume=False)
+    ledger = json.loads((tmp_path / "reports/ledger.json").read_text(encoding="utf-8"))
+    assert ledger["stages"]["s1"]["status"] == "RUNNING"
+    assert ledger["stages"]["s1"]["attempts"][0]["execution_id"]
+
+    resumed = PipelineHarness(load_registry(path, root=tmp_path)).run(resume=True)
+    assert resumed.status == "STOP_NOT_MET_INTERRUPTED_ATTEMPT"
+
+
+def test_resume_rejects_stale_pass_after_stage_code_changes(tmp_path: Path) -> None:
+    path = _registry(tmp_path, [_stage("s1")])
+    harness = PipelineHarness(load_registry(path, root=tmp_path))
+    assert harness.run(resume=False).status == "PASS_PIPELINE"
+    (tmp_path / "fake_stage.py").write_text(FAKE_STAGE + "\n# changed\n", encoding="utf-8")
+    result = PipelineHarness(load_registry(path, root=tmp_path)).run(resume=True)
+    assert result.status == "STOP_IMPLEMENTATION_INTEGRITY"
 
 
 def test_timeout_is_a_controlled_stop(tmp_path: Path) -> None:

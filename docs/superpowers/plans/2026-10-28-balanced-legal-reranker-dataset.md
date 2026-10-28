@@ -31,6 +31,9 @@
 - Mỗi API stage phải có budget manifest và request/token upper bound sau khi biết packet count.
 - Review Codex/Gemini chỉ chứng nhận source consistency Silver, không phải expert legal certification.
 - Mỗi checkpoint ghi command, hash, metric, gate và commit; train/deploy đóng tới Task 8.
+- Mỗi stage CLI nhận đúng một `--harness-execution-id`; `gate.json` phải echo
+  `execution_id` đó. Mọi artifact dữ liệu chính trong Interfaces phải được khai
+  báo ở pipeline registry, không chỉ `summary/manifest/gate`.
 
 ## Review Focus
 

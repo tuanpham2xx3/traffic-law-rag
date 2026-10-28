@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -192,6 +193,8 @@ def load_registry(path: Path | str, *, root: Path | str | None = None) -> Pipeli
             raise HarnessConfigError(f"invalid_stage_script:{stage_id}")
         normalized_command = list(command)
         normalized_command[1] = _safe_path(repository_root, command[1], f"stage_script:{stage_id}")
+        if normalized_command.count("{execution_id}") != 1:
+            raise HarnessConfigError(f"missing_execution_id_placeholder:{stage_id}")
         if not isinstance(pass_gates, list) or not pass_gates or not all(isinstance(value, str) and value.startswith("PASS_") for value in pass_gates):
             raise HarnessConfigError(f"invalid_pass_gates:{stage_id}")
         if not isinstance(outputs, list) or not outputs:
@@ -417,9 +420,13 @@ class PipelineHarness:
             "preflight_errors": list(validation.errors),
         }
 
-    def _expanded_command(self, stage: StageSpec) -> list[str]:
+    def _expanded_command(self, stage: StageSpec, execution_id: str) -> list[str]:
         return [value.replace("{python}", sys.executable).replace("{root}", str(self.registry.root))
+                .replace("{execution_id}", execution_id)
                 for value in stage.command]
+
+    def _stage_script_sha256(self, stage: StageSpec) -> str:
+        return sha256_file(self.registry.root / stage.command[1])
 
     def _artifact_hashes(self, stage: StageSpec) -> tuple[dict[str, str], list[str]]:
         hashes: dict[str, str] = {}
@@ -485,11 +492,22 @@ class PipelineHarness:
                 stage = stage_map[stage_id]
                 state = ledger["stages"].get(stage_id, {})
                 if state.get("status") == "PASS":
+                    implementation_error = self._stage_implementation_error(stage)
+                    if implementation_error or state.get("implementation_sha256") != self._stage_script_sha256(stage):
+                        errors = [implementation_error] if implementation_error else [f"stage_implementation_changed:{stage_id}"]
+                        ledger.update(status="STOP_IMPLEMENTATION_INTEGRITY",
+                                      blocker_errors=errors, next_stage=stage_id)
+                        self._write_ledger(ledger)
+                        return self._result(ledger)
                     if not self._passed_artifacts_are_current(stage, state):
                         ledger.update(status="STOP_ARTIFACT_INTEGRITY", next_stage=stage_id)
                         self._write_ledger(ledger)
                         return self._result(ledger)
                     continue
+                if state.get("status") == "RUNNING":
+                    ledger.update(status="STOP_NOT_MET_INTERRUPTED_ATTEMPT", next_stage=stage_id)
+                    self._write_ledger(ledger)
+                    return self._result(ledger)
                 implementation_error = self._stage_implementation_error(stage)
                 if implementation_error:
                     ledger.update(status="STOP_NOT_MET_STAGE_IMPLEMENTATION",
@@ -503,10 +521,28 @@ class PipelineHarness:
 
                 attempts = list(state.get("attempts", []))
                 attempt_number = len(attempts) + 1
+                execution_id = uuid.uuid4().hex
                 log_relative = f"{self.registry.logs}/{stage_id}-attempt-{attempt_number}.log"
                 log_path = self.registry.root / log_relative
-                command = self._expanded_command(stage)
+                command = self._expanded_command(stage, execution_id)
                 started = time.time()
+                implementation_sha256 = self._stage_script_sha256(stage)
+                attempt = {
+                    "attempt": attempt_number,
+                    "execution_id": execution_id,
+                    "command": command,
+                    "started_at": started,
+                    "finished_at": None,
+                    "returncode": None,
+                    "timed_out": False,
+                    "log": log_relative,
+                }
+                attempts.append(attempt)
+                state = {"status": "RUNNING", "attempts": attempts,
+                         "implementation_sha256": implementation_sha256}
+                ledger["stages"][stage_id] = state
+                ledger.update(status="RUNNING", next_stage=stage_id)
+                self._write_ledger(ledger)
                 try:
                     process = subprocess.run(
                         command,
@@ -527,18 +563,7 @@ class PipelineHarness:
                     returncode = None
                     timed_out = True
                 _atomic_write_text(log_path, f"COMMAND: {json.dumps(command, ensure_ascii=False)}\nSTDOUT:\n{stdout}\nSTDERR:\n{stderr}\n")
-                attempt = {
-                    "attempt": attempt_number,
-                    "command": command,
-                    "started_at": started,
-                    "finished_at": time.time(),
-                    "returncode": returncode,
-                    "timed_out": timed_out,
-                    "log": log_relative,
-                }
-                attempts.append(attempt)
-                state = {"status": "RUNNING", "attempts": attempts}
-                ledger["stages"][stage_id] = state
+                attempt.update(finished_at=time.time(), returncode=returncode, timed_out=timed_out)
                 if timed_out:
                     state["status"] = "STOP_NOT_MET_TIMEOUT"
                     ledger.update(status=state["status"], next_stage=stage_id)
@@ -553,6 +578,12 @@ class PipelineHarness:
                 if identity_errors:
                     state.update(status="STOP_CONFIG_CHANGED", errors=identity_errors)
                     ledger.update(status=state["status"], blocker_errors=identity_errors, next_stage=stage_id)
+                    self._write_ledger(ledger)
+                    return self._result(ledger)
+                if self._stage_script_sha256(stage) != implementation_sha256:
+                    state.update(status="STOP_IMPLEMENTATION_INTEGRITY",
+                                 errors=[f"stage_implementation_changed_during_run:{stage_id}"])
+                    ledger.update(status=state["status"], blocker_errors=state["errors"], next_stage=stage_id)
                     self._write_ledger(ledger)
                     return self._result(ledger)
                 pinned_errors = self._pinned_errors()
@@ -574,6 +605,13 @@ class PipelineHarness:
                 if not isinstance(gate, dict) or gate.get("gate") not in stage.pass_gates:
                     state.update(status="STOP_NOT_MET_GATE", gate=gate.get("gate") if isinstance(gate, dict) else None,
                                  artifact_sha256=artifact_hashes)
+                    ledger.update(status=state["status"], next_stage=stage_id)
+                    self._write_ledger(ledger)
+                    return self._result(ledger)
+                if gate.get("execution_id") != execution_id:
+                    state.update(status="STOP_NOT_MET_GATE_PROVENANCE", gate=gate.get("gate"),
+                                 artifact_sha256=artifact_hashes,
+                                 errors=["gate_execution_id_mismatch"])
                     ledger.update(status=state["status"], next_stage=stage_id)
                     self._write_ledger(ledger)
                     return self._result(ledger)

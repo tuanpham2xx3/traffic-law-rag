@@ -46,6 +46,8 @@ can execute it without editing the supervisor.
 - `status`: emit registry identity, ledger state, next stage, and blocker.
 - `run`: start a new edition ledger; reject an incompatible existing ledger.
 - `resume`: require matching registry/plan/spec hashes and continue after PASS.
+- Every command receives one harness-issued execution ID; its gate must echo
+  the same ID so stale outputs cannot satisfy a new attempt.
 - Exit 0 means requested harness operation completed; controlled pipeline stops
   use exit 2; invalid configuration or integrity failures use exit 3.
 
@@ -55,6 +57,8 @@ can execute it without editing the supervisor.
 - Environment overrides are explicit and secret-looking keys are rejected.
 - Logs may contain stdout/stderr but never the parent process environment.
 - PASS stages are immutable within an edition.
+- An interrupted `RUNNING` attempt is not replayed automatically; it stops for
+  artifact/provider reconciliation. Each PASS pins its stage script hash.
 - A changed registry, plan, spec, or pinned input requires a new edition or a
   corrected registry; downstream hashes are never silently updated.
 

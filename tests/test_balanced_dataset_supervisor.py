@@ -26,7 +26,7 @@ def _fixture_registry(tmp_path: Path) -> Path:
         """import json, sys
 from pathlib import Path
 
-stage = sys.argv[1]
+stage, execution_id = sys.argv[1:3]
 root = Path.cwd()
 counter = root / "counter.txt"
 counter.write_text((counter.read_text() if counter.exists() else "") + stage + "\\n")
@@ -34,7 +34,7 @@ counter.write_text((counter.read_text() if counter.exists() else "") + stage + "
 (root / "gates").mkdir(exist_ok=True)
 (root / "artifacts" / f"{stage}.txt").write_text(stage)
 (root / "gates" / f"{stage}.json").write_text(
-    json.dumps({"gate": f"PASS_{stage.upper()}", "metrics": {"rows": 1}})
+    json.dumps({"gate": f"PASS_{stage.upper()}", "execution_id": execution_id, "metrics": {"rows": 1}})
 )
 """,
         encoding="utf-8",
@@ -44,7 +44,7 @@ counter.write_text((counter.read_text() if counter.exists() else "") + stage + "
         stages.append({
             "id": stage_id,
             "depends_on": [] if index == 0 else ["s1"],
-            "command": ["{python}", "stage.py", stage_id],
+            "command": ["{python}", "stage.py", stage_id, "{execution_id}"],
             "gate_path": f"gates/{stage_id}.json",
             "pass_gates": [f"PASS_{stage_id.upper()}"],
             "outputs": [f"artifacts/{stage_id}.txt", f"gates/{stage_id}.json"],
@@ -109,3 +109,16 @@ def test_real_registry_declares_all_nine_plan_tasks() -> None:
         "task-7-freeze", "task-8-learning-curve", "task-9-closeout",
     ]
     assert registry.pipeline_id == "balanced-legal-reranker-dataset"
+    required = {
+        "task-1-inventory": {"articles.jsonl", "legal-unit-candidates.jsonl", "row-dispositions.jsonl"},
+        "task-2-split": {"relation-evidence.jsonl", "component-registry.json", "split-decisions.json"},
+        "task-3-propositions": {"propositions.jsonl", "taxonomy-v1.json", "review-provenance.jsonl"},
+        "task-4-allocation": {"slots-150.json", "slots-300.json", "slots-450.json", "slots-550.json"},
+        "task-5-authoring": {"train-queries.jsonl", "validation-queries.jsonl", "test-queries.jsonl"},
+        "task-6-pairs": {"pairs.jsonl", "candidate-verdicts.jsonl"},
+        "task-7-freeze": {"train-150.jsonl", "train-300.jsonl", "train-450.jsonl", "train-550.jsonl"},
+        "task-8-learning-curve": {"baseline.json", "metrics.json", "model-hashes.json", "resources.json"},
+        "task-9-closeout": {"FINAL_REPORT.md", "closeout-manifest.json"},
+    }
+    for stage in registry.stages:
+        assert required[stage.stage_id].issubset({Path(value).name for value in stage.outputs})
