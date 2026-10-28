@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "pipeline_id": "balanced-proposition-recovery",
+  "edition": "recovery-v5",
+  "plan": "docs/superpowers/plans/2026-10-28-relation-precision-feasibility.md",
+  "spec": "docs/superpowers/specs/2026-10-28-balanced-legal-reranker-dataset-design.md",
+  "ledger": "reports/reranker-balanced-v1/proposition-recovery-ledger-v5.json",
+  "lock": "reports/reranker-balanced-v1/proposition-recovery-v5.lock",
+  "logs": "reports/reranker-balanced-v1/recovery-logs-v5",
+  "pinned_inputs": {
+    "reports/reranker-balanced-v1/P2-propositions-v4/manifest.json": "48e4332ba0ff50d2df07bdc2814acbf1db155e6138184be2ccb7ac61fd0276cf"
+  },
+  "stages": [
+    {
+      "id": "recover-propositions",
+      "depends_on": [],
+      "command": [
+        "{python}",
+        "tools/data/resume_proposition_review.py",
+        "--output",
+        "reports/reranker-balanced-v1/P2-propositions-v5",
+        "--harness-execution-id",
+        "{execution_id}"
+      ],
+      "gate_path": "reports/reranker-balanced-v1/P2-propositions-v5/gate.json",
+      "pass_gates": [
+        "PASS_PROPOSITIONS"
+      ],
+      "outputs": [
+        "reports/reranker-balanced-v1/P2-propositions-v5/propositions.jsonl",
+        "reports/reranker-balanced-v1/P2-propositions-v5/review-provenance.jsonl",
+        "reports/reranker-balanced-v1/P2-propositions-v5/taxonomy-v1.json",
+        "reports/reranker-balanced-v1/P2-propositions-v5/manifest.json",
+        "reports/reranker-balanced-v1/P2-propositions-v5/gate.json"
+      ],
+      "timeout_seconds": 86400
+    }
+  ]
+}

@@ -118,3 +118,35 @@ articles, cap6), zero train table groups. Target350 units remains unmet.
 58 relevant tests pass; independent review residuals had RED->GREEN fixes;
 all15 declared stage output hashes verified. Details and locked next action:
 `V3_CLOSEOUT.md`. No new API request, training or deployment in this branch.
+
+## V4 continuation — source assignment and semantic campaign
+
+The user requested continued end-to-end execution beyond the v3 structural
+STOP. Read-only ablations proved removing generic document/table edges alone
+does not improve the 108-slot bound. The next action therefore resolved
+unassigned components under Task 2 instead of weakening dependency/Gold bans.
+
+`source-assignment-feasibility-v1.json` recomputed all source pins and verified
+54 components / 65 families have only a missing assignment, with no explicit
+Gold, corrected-origin or unresolved-reference node. Three components with
+prior train assignments remain train. Whole-component allocation preserves
+every old split and achieves train59 / validation12 / test17 families.
+Independent source review confirmed all379 affected rows are canonical and
+road-domain allowed; all13484 edge endpoints stay within their components.
+
+Implemented apply stage rechecks the proposal by exact deterministic rebuild,
+then exports a separate assigned-v4 edition and identical relation edge bytes.
+Structural feasibility is explicitly separated from semantic capacity:
+`PASS_STRUCTURAL_FEASIBILITY` permits proposition review, never training.
+
+Harness: `tools/ops/balanced_dataset_pipeline_v4.json`, ledger
+`execution-ledger-v4.json`. Invocation: Python3.12
+`tools/ops/balanced_dataset_supervisor.py run --json`. It passed inventory,
+source assignment and structural preflight and entered the actual 9router
+author/judge pilot. Budget64 requests/1M reported tokens,180s/request,
+one pilot revision; sources are train-only, no heldout prompt examples.
+
+Verification before run:46 tests passed for source assignment, proposal,
+preflight, proposition schema, harness and CLI. Two Codex workers hit the
+product usage limit; main inspected/completed their files and verified tests
+before invoking stages. This was not a 9router quota failure.
