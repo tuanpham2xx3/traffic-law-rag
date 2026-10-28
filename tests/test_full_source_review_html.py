@@ -62,6 +62,31 @@ def test_default_18_sources_required(manifest,tmp_path):
     with pytest.raises(ValueError,match='source count'):mod.build_html(path,mod.digest(path),tmp_path/'out')
 
 
+def test_preflight_repeated_pin_hashed_once_per_invocation(manifest,monkeypatch):
+    from pathlib import Path
+    path,source=manifest
+    data=mod.read(path);data['inputs']={source['draft_path']:source['draft_sha256']}
+    write(path,data)
+    original_digest=mod.digest;calls=[]
+    def counted(pin):
+        if Path(pin).resolve()==Path(source['draft_path']).resolve():calls.append(str(pin))
+        return original_digest(pin)
+    monkeypatch.setattr(mod,'digest',counted)
+    mod.preflight(path,original_digest(path),expected_files=1,expected_pages=1)
+    assert len(calls)==1
+    mod.preflight(path,original_digest(path),expected_files=1,expected_pages=1)
+    assert len(calls)==2  # no cross-invocation cache
+
+
+def test_preflight_conflicting_repeat_pin_rejected(manifest):
+    path,source=manifest
+    data=mod.read(path);data['inputs']={source['draft_path']:source['draft_sha256']}
+    data['sources'][0]['draft_sha256']='a'*64
+    write(path,data)
+    with pytest.raises(ValueError,match='Conflicting expected hash'):
+        mod.preflight(path,mod.digest(path),expected_files=1,expected_pages=1)
+
+
 def test_no_page_reviewer_or_bool_unresolved(manifest,tmp_path):
     path,source=manifest;source['pages'][0]['unresolved']=True
     write(path,dict(stage='unapproved_source_review',train_admitted=0,sources=[source]))

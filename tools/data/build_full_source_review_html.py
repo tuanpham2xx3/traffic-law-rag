@@ -25,10 +25,21 @@ def preflight(manifest_path,manifest_sha256,*,expected_files=18,expected_pages=1
     sources=manifest.get('sources')
     if type(sources) is not list or len(sources)!=expected_files:raise ValueError('Physical source count mismatch')
     inputs={str(manifest_path):manifest_sha256};queue=[];seen=set();pdfs=set();total_unresolved=0
+    # Scoped to this preflight only. The same root audit is referenced by many
+    # documents; do not rehash its full input chain once per source. The builder
+    # still independently rehashes every unique pin immediately before publish.
+    verified={str(manifest_path):manifest_sha256}
     def pin(path,sha):
         path=Path(path).resolve()
-        if digest(path)!=sha:raise ValueError('Pinned input hash mismatch: '+str(path))
-        inputs[str(path)]=sha
+        key=str(path)
+        if key in inputs and inputs[key]!=sha:
+            raise ValueError('Conflicting expected hash for '+key)
+        if key not in verified:
+            if digest(path)!=sha:raise ValueError('Pinned input hash mismatch: '+key)
+            verified[key]=sha
+        elif verified[key]!=sha:
+            raise ValueError('Conflicting expected hash for '+key)
+        inputs[key]=sha
         return path
     if type(manifest.get('inputs')) is not dict:
         raise ValueError('Top-level pinned inputs required')
