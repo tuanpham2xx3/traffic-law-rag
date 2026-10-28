@@ -3,6 +3,16 @@ import json
 import fitz
 import pytest
 
+
+def test_empty_raw_is_hash_bound_not_a_blank_pdf_claim(manifest):
+    import hashlib
+    path,source=manifest
+    source['pages'][0].update(raw_text='',raw_text_sha256=hashlib.sha256(b'').hexdigest())
+    value=mod.read(path);value['sources']=[source];write(path,value)
+    queue,_,_=mod.preflight(path,mod.digest(path),expected_files=1,expected_pages=1)
+    assert queue[0]['original']=='' and queue[0]['raw_available'] is True
+    assert 'does not establish' in queue[0]['reason']
+
 from tools.data import build_full_source_review_html as mod
 from traffic_corpus.ingestion.frontmatter import build_markdown_file
 

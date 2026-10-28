@@ -87,10 +87,10 @@ def preflight(manifest_path,manifest_sha256,*,expected_files=18,expected_pages=1
             current=pages[page]['text']
             raw=row.get('raw_text')
             if raw is not None:
-                if type(raw) is not str or not raw.strip() or hashlib.sha256(raw.encode('utf-8')).hexdigest()!=row.get('raw_text_sha256'):
+                if type(raw) is not str or hashlib.sha256(raw.encode('utf-8')).hexdigest()!=row.get('raw_text_sha256'):
                     raise ValueError('Raw page text hash required')
                 original=raw
-                raw_note='Raw OCR supplied and hash verified.'
+                raw_note='Raw OCR supplied and hash verified.' if raw.strip() else 'Original raw OCR is empty; hash verified. This does not establish that the PDF page is blank.'
             else:
                 original=current
                 raw_note='Original raw OCR not supplied; left panel repeats the current draft, not an independent raw source.'
