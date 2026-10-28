@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_28d68b48670145d814c1b6ed",
+        "relation": "distinct",
+        "reason": "Left asks whom the CSGT field commander can request assistance from in urgent situations and the legal basis, whereas Right asks about compensation responsibility and return timeline for mobilized civilian equipment/vehicles."
+      },
+      {
+        "id": "dedup_29a28500c7081bb3c6d937d8",
+        "relation": "distinct",
+        "reason": "Left concerns additional fees payable by customers for vehicle inspection outside registration facilities, whereas Right concerns which forces are authorized to inspect drivers of military motor vehicles."
+      },
+      {
+        "id": "dedup_29acb045f5e6fa0062e8a26f",
+        "relation": "distinct",
+        "reason": "Left asks about other cases requiring construction of service/frontage roads, whereas Right asks about exemption conditions and spacing standards for planned road junction connections."
+      },
+      {
+        "id": "dedup_29b6048cb711ee89775de18c",
+        "relation": "distinct",
+        "reason": "Left asks about offsite inspection conditions for oversized vehicles, whereas Right asks about fee proportions for inspecting moving vs. lifting parts of lifting equipment."
+      },
+      {
+        "id": "dedup_29b62aa7b8e9f305aa127518",
+        "relation": "distinct",
+        "reason": "Left asks about the naming/numbering components of provincial road numbers ('ĐT.'), whereas Right asks about expressway numbers ('CT.')."
+      },
+      {
+        "id": "dedup_29d516244d741c5c0cedeaa7",
+        "relation": "distinct",
+        "reason": "Left is an open question asking what measures CSGT must take upon discovering safety hazards (traffic command/control or temporary suspension), whereas Right is a specific yes/no inquiry regarding the authority to temporarily suspend road traffic."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8616,
+    "completion_tokens": 418,
+    "total_tokens": 9034,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1921
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 42.73
+}

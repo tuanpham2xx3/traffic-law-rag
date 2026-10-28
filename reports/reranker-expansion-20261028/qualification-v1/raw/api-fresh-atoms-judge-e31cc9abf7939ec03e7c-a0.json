@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_79::khoan_1::diem_a::0534",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và rõ ràng trách nhiệm của cơ quan Cảnh sát giao thông khi tiếp nhận thông tin hoặc trực tiếp phát hiện nguy cơ mất an toàn đối với công trình đường bộ, bất hợp lý về tổ chức giao thông.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0199",
+              "s500_0448",
+              "s500_0464"
+            ],
+            "reason": "Trách nhiệm xử lý trong phạm vi quản lý hoặc kiến nghị cơ quan, người quản lý, sử dụng đường bộ xử lý kịp thời đã được bao hàm đầy đủ trong các câu hỏi s500_0199, s500_0448 và s500_0464."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_a::0539",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ, khép kín về trách nhiệm dừng xe, cảnh báo, giữ nguyên hiện trường, trợ giúp người bị nạn và báo tin khi xảy ra tai nạn giao thông đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0494"
+            ],
+            "reason": "Nghĩa vụ xử lý tại hiện trường và báo tin cho cơ quan có thẩm quyền/cơ sở y tế của người điều khiển phương tiện gây tai nạn và người liên quan đã được bao phủ toàn diện tại câu hỏi s500_0494."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13361,
+    "completion_tokens": 541,
+    "total_tokens": 13902,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2575
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 28.48
+}

@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0291",
+        "supported": false,
+        "complete_scope": false,
+        "reason": "Nguồn source_visible chỉ chứa điểm b quy định về 'biên bản bàn giao, tiếp nhận tài sản', trong khi theo khoản 11 Điều 33 (thể hiện ở ngữ cảnh điểm a tại sibling_context), hồ sơ đăng ký sang tên xe còn phải kèm theo cả 'Quyết định xử lý tài sản của cấp có thẩm quyền'. Do câu hỏi hỏi chung hồ sơ cần kèm theo giấy tờ gì nên việc thiếu điểm a khiến nguồn trích dẫn không đủ căn cứ trả lời trọn vẹn.",
+        "defect": "missing_context"
+      },
+      {
+        "id": "s500_0292",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible cung cấp đầy đủ và trực tiếp thời hạn là trong 03 ngày làm việc kể từ ngày nhận được văn bản đề nghị để Cục Đăng kiểm Việt Nam thông báo số lượng phôi giấy chứng nhận kiểm định, tem kiểm định cấp cho cơ sở đăng kiểm, hoàn toàn khớp với câu hỏi và required_fact.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0293",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Câu trả lời và required_fact hoàn toàn được chứng minh bởi source_visible; nguồn nêu rõ quyền huy động người, phương tiện, thiết bị dân sự và người đang sử dụng, điều khiển phương tiện, thiết bị đó trong trường hợp cấp bách.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12817,
+    "completion_tokens": 407,
+    "total_tokens": 13224,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5532
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 46.62
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_fac38c444a16829e5451ca58",
+        "relation": "distinct",
+        "reason": "Left asks about the entities or means through which road traffic command activities are conducted, whereas Right asks about the legal regulations governing the management, operation, exploitation, and maintenance of shared technical infrastructure works with roads."
+      },
+      {
+        "id": "dedup_fac67c64f3c260d53486db5b",
+        "relation": "uncertain",
+        "reason": "Left query ('hieu luc ngay nao') is too vague and lacks sufficient context or facts to determine if it is equivalent to Right."
+      },
+      {
+        "id": "dedup_fac7138371a516ca66a055a3",
+        "relation": "distinct",
+        "reason": "Left inquires about procedures for registering vehicles sold for judgment enforcement or debt recovery lacking clear origin or proof of ownership, whereas Right inquires about valid proof of origin for imported vehicles without electronic customs data under commercial contracts."
+      },
+      {
+        "id": "dedup_fadf6846423cc0baad25238b",
+        "relation": "distinct",
+        "reason": "Left specifically asks about the exception to adjusting unplanned national highways into local roads (defense and security requirements), while Right asks broadly for all cases in which national highways are adjusted into local roads."
+      },
+      {
+        "id": "dedup_faef5613ae6af34e4221153e",
+        "relation": "distinct",
+        "reason": "Left asks what motor vehicles that fail inspection must do to be re-inspected (maintenance and repair), while Right asks for the specific fee calculation for re-inspection conducted after 1 day and within 7 days."
+      },
+      {
+        "id": "dedup_fb036c8a6462e7a4a78ba733",
+        "relation": "distinct",
+        "reason": "Left asks where motorbikes older than 5 years must undergo emission testing and what documents may be presented, while Right asks until when previously printed inspection certificates and stamps under old forms may continue to be used."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7871,
+    "completion_tokens": 443,
+    "total_tokens": 8314,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1623
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.91
+}

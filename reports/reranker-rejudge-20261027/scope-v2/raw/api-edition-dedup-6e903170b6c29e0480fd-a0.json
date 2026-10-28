@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_1b0e0a216f6c2de6b1717014",
+        "reason": "Hai câu hỏi liên quan đến hai điều khoản và chế tài khác nhau trong Nghị định 168/2024/NĐ-CP: một bên hỏi về hình thức xử phạt bổ sung đối với vi phạm đăng kiểm tại khoản 4 Điều 40, bên kia hỏi về điều kiện tạm giữ phương tiện theo Điều 48.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_1b1913267915d294eb080532",
+        "reason": "Hai câu hỏi thuộc Thông tư 11/2024/TT-BGTVT nhưng có nội dung khác nhau: một bên hỏi về đối tượng được in lại Giấy chứng nhận và Tem kiểm định (Điều 3), bên còn lại hỏi về mức giá dịch vụ in lại (Điều 4).",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_1b21460141a6f64da9f16368",
+        "reason": "Hai câu hỏi có phạm vi và mục đích khác nhau trong Nghị định 165/2024/NĐ-CP: một bên hỏi về trách nhiệm bảo vệ kết cấu hạ tầng đường bộ của người quản lý, sử dụng đường bộ, bên kia hỏi về cơ quan có thẩm quyền lập hồ sơ điều chỉnh loại đường liên quan đến quốc lộ (Điều 7).",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_1b6007158e84f289fbec34f6",
+        "reason": "Hai câu hỏi đề cập đến hai nội dung độc lập trong Nghị định 166/2024/NĐ-CP: một bên hỏi về thời hạn kiểm tra và lập biên bản hủy phôi hỏng (Điều 13), bên còn lại hỏi về quy định chuyển tiếp đối với hồ sơ cấp giấy chứng nhận đã nộp trước ngày Nghị định có hiệu lực (Điều 27).",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_1baa09a32b196156d728c26c",
+        "reason": "Cả hai câu hỏi cùng thuộc khoản 2 Điều 83 Luật Trật tự, an toàn giao thông đường bộ 2024 nhưng hỏi về hai nội dung tác nghiệp điều tra khác nhau: một bên hỏi về đối tượng cần truy tìm (điểm e), bên kia hỏi về đối tượng được ghi lời khai (điểm d).",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_1bae57182b2664e0dc942cf9",
+        "reason": "Hai câu hỏi thuộc hai văn bản luật khác nhau và hỏi về nội dung hoàn toàn khác biệt: một bên hỏi về việc xếp loại dịch vụ cứu hộ giao thông đường bộ (Luật Đường bộ 2024), bên kia hỏi về thẩm quyền đề nghị hỗ trợ của Cảnh sát giao thông trong trường hợp cấp bách (Luật Trật tự, an toàn giao thông đường bộ 2024).",
+        "relation": "distinct"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8193,
+    "completion_tokens": 681,
+    "total_tokens": 8874,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1601
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.3
+}

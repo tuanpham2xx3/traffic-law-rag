@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_315e9596c22135e13004bf2c",
+        "relation": "distinct",
+        "reason": "Left asks about the re-inspection fee for special-use vehicles when re-tested on the same day during working hours, whereas right asks about the fee rate when only inspecting the lifting mechanism of lifting equipment."
+      },
+      {
+        "id": "dedup_31a3b7e6b0e873c928aa90b0",
+        "relation": "distinct",
+        "reason": "Left inquires about the penalty for driving test centers lacking sufficient screens for theory room monitoring, whereas right inquires about the penalty for driving training institutions using training vehicles without 'Tập lái' plates."
+      },
+      {
+        "id": "dedup_31c51ff265ade43e0af2c82d",
+        "relation": "distinct",
+        "reason": "Left asks about the entities/means through which road traffic command (chỉ huy giao thông) is conducted, whereas right asks about the definition and forms of road traffic control (điều khiển giao thông)."
+      },
+      {
+        "id": "dedup_31d6f395ca6280f8398f2015",
+        "relation": "distinct",
+        "reason": "Left asks which agency is responsible for reviewing and preparing the dossier proposing road classification adjustments involving national highways, whereas right asks about the time limit for processing and issuing the decision after receiving complete dossiers."
+      },
+      {
+        "id": "dedup_32058d1595eca46336d57881",
+        "relation": "distinct",
+        "reason": "Left inquires about the effective date of transitional provisions, whereas right inquires about substance testing required for drivers involved in traffic accidents not yet determined to show signs of crime."
+      },
+      {
+        "id": "dedup_3217124543bc90305fa1de3c",
+        "relation": "distinct",
+        "reason": "Left asks about responsibilities under Decree 165/2024 regarding road infrastructure protection, whereas right asks about entities to whom expressway information must be provided under the Law on Road 2024."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7477,
+    "completion_tokens": 457,
+    "total_tokens": 7934,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1120
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.45
+}

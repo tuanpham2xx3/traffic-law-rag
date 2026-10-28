@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_348ef6f5a7f031f4d47c8a64",
+        "relation": "distinct",
+        "reason": "Left asks about the composition of commune road numbers (đường xã), whereas Right asks about urban road numbers (đường đô thị)."
+      },
+      {
+        "id": "dedup_34ae2dcbd8a349c496ac93de",
+        "relation": "distinct",
+        "reason": "Left concerns the responsibilities of road infrastructure managers/users regarding road signage, whereas Right concerns the responsibilities of the Traffic Police when detecting safety hazards in road infrastructure."
+      },
+      {
+        "id": "dedup_34b869edef1748016ea93caa",
+        "relation": "distinct",
+        "reason": "Left asks about which agencies road traffic accidents must be notified to, while Right asks about the duties of vehicle drivers involved in an accident regarding staying at the scene and reporting if forced to leave."
+      },
+      {
+        "id": "dedup_34d5dc5fd2c464b7c8f429f6",
+        "relation": "distinct",
+        "reason": "Left addresses inspection pricing for tanker bodies/fuel tanks (CNG, LPG) with inspection cycles of one year or more, while Right addresses re-inspection pricing for special-use vehicles conducted between 1 and 7 days from the initial inspection."
+      },
+      {
+        "id": "dedup_34dec41e1439d49ebf470c5f",
+        "relation": "distinct",
+        "reason": "Left asks which authority leads international cooperation regarding road traffic order and safety, whereas Right asks about the fundamental principles governing that international cooperation."
+      },
+      {
+        "id": "dedup_3505e7c4a39d981616549c4a",
+        "relation": "distinct",
+        "reason": "Left asks about the information the Traffic Police must provide regarding expressways, while Right asks about the identification and accident information drivers and parties involved in an accident must provide to authorities."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7763,
+    "completion_tokens": 534,
+    "total_tokens": 8297,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1150
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 14.67
+}

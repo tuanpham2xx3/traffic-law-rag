@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0115",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Source visible provides explicit regulations that for vehicles belonging to diplomatic missions, consular posts, or representative offices of international organizations (or their foreign members), the revocation dossier must include an introductory letter from the State Protocol Department under the Ministry of Foreign Affairs (for diplomatic missions/international organizations) or the Department of Foreign Affairs (for consular posts). The required fact is fully supported.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0117",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Clause 4 in source visible directly answers the query: when multiple people participate in the auction but only one bids at least equal to the starting price of the vehicle license plate, that person is determined as the auction winner. The required fact matches the source precisely.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0120",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Source visible directly supports both what information Traffic Police must provide (road traffic accidents situation, traffic command and management) and to whom (the expressway traffic management and operation center; the expressway manager and user; and media outlets specified by regulation). The answer and required fact are fully supported and within complete scope.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9363,
+    "completion_tokens": 358,
+    "total_tokens": 9721,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2033
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 22.14
+}

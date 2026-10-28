@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_331b4d394a49a2c7760e0324",
+        "relation": "distinct",
+        "reason": "Left asks about registration dossiers for mortgaged vehicles sold by credit institutions to recover debt under Điều 33 Thông tư 79/2024/TT-BCA, while Right asks about handling cases where registered vehicle dossiers are found to be forged under Điều 25 Thông tư 79/2024/TT-BCA."
+      },
+      {
+        "id": "dedup_335ae3c21266f5e4f3748016",
+        "relation": "duplicate",
+        "reason": "Both questions ask about the vehicle documentation storage requirement for domestically manufactured and assembled vehicles regarding quality certificates (bản sao phiếu kiểm tra chất lượng xuất xưởng kèm theo bản sao giấy chứng nhận chất lượng ATKT&BVMT) under Điều 18 khoản 2 điểm c Thông tư 47/2024/TT-BGTVT."
+      },
+      {
+        "id": "dedup_3391ddc62b10df72e78b1bf1",
+        "relation": "distinct",
+        "reason": "Left asks about the obligations of goods transport hirers regarding packaging and handing over goods under Điều 64 Luật Đường bộ 2024, whereas Right asks about mandatory documents carried when transporting goods by automobile under Điều 61 Luật Đường bộ 2024."
+      },
+      {
+        "id": "dedup_339d6e11bdd1d601dbb118cf",
+        "relation": "distinct",
+        "reason": "Left asks about measures applied when a violator obstructs or fails to comply with inspection/control requests, while Right asks about the authority regulating internal order inspection and law enforcement inspection by military control forces."
+      },
+      {
+        "id": "dedup_339f8276b15847ae94cfebdc",
+        "relation": "distinct",
+        "reason": "Left inquires about the scope of application of inspection procedures under Thông tư 47/2024/TT-BGTVT for vehicles under the Ministry of National Defense/Ministry of Public Security, whereas Right asks about the maximum fee for same-day re-inspection."
+      },
+      {
+        "id": "dedup_340a59764aefe0a9a018da55",
+        "relation": "distinct",
+        "reason": "Left asks about required vehicle specifications stated in a confiscation decision under Điều 11 Thông tư 79/2024/TT-BCA, while Right asks about inspection certificates and required notes for overloaded/oversized vehicles under Điều 17 Thông tư 47/2024/TT-BGTVT."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8272,
+    "completion_tokens": 694,
+    "total_tokens": 8966,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1905
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 24.06
+}

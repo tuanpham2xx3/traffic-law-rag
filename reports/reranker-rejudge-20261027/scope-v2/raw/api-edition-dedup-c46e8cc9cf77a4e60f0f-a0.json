@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_fb09ecd0ca9d7d92bb8c7ff7",
+        "relation": "distinct",
+        "reason": "The left query asks about handling multiple concurrent violations involving both license suspension and points deduction under clause 2, Article 5 of Decree 168/2024. The right query asks about license suspension on integrated driving licenses and renewing non-suspended licenses under clause 6, Article 5 of Decree 168/2024."
+      },
+      {
+        "id": "dedup_fb3cca41ce7e8e2eba38e8c9",
+        "relation": "distinct",
+        "reason": "The left query asks about the purposes of establishing intelligent transportation systems (ITS) under Article 40 of the Road Law 2024. The right query asks about the purpose of establishing expressway management and operation systems under Article 66 of Decree 165/2024."
+      },
+      {
+        "id": "dedup_fb53c43d31cad36d554c45cc",
+        "relation": "distinct",
+        "reason": "Although originating from the same clause (Article 60, clause 8 of the Law on Road Traffic Order and Safety 2024), the left query asks about the authority regulating training institutions for military and police personnel (Minister of National Defense, Minister of Public Security), whereas the right query asks about the authority regulating standards for motorcycle driver training institutions (Minister of Transport)."
+      },
+      {
+        "id": "dedup_fb570268b8fdceeca907d669",
+        "relation": "distinct",
+        "reason": "The left query asks about using drivers whose license points are exhausted and employer compensation liability for damages during goods transport. The right query asks about mandatory documents required when transporting goods by automobile (giấy vận tải)."
+      },
+      {
+        "id": "dedup_fb5f3cbc590e2aa9a5814285",
+        "relation": "distinct",
+        "reason": "The left query asks about offsite vehicle inspection conditions for oversized motor vehicles. The right query asks about conditions for issuing an inspection control sheet upon in-person dossier submission under Circular 47/2024/TT-BGTVT."
+      },
+      {
+        "id": "dedup_fb752fc0950e6311521ab297",
+        "relation": "distinct",
+        "reason": "The left query concerns vehicle license plates under Article 37 of Circular 79, while the right query asks for the legal definition of road traffic control/direction under Article 74 of the Law on Road Traffic Order and Safety 2024."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7406,
+    "completion_tokens": 667,
+    "total_tokens": 8073,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1315
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.97
+}

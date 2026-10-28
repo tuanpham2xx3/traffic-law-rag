@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_b5728a07c660710686aa81cc",
+        "relation": "distinct",
+        "reason": "Left query asks about the general purpose of impounding vehicles prior to a penalty decision, whereas right query asks which specific violations under Article 18 are subject to vehicle impoundment."
+      },
+      {
+        "id": "dedup_b58829fc74b5eaea9104577a",
+        "relation": "distinct",
+        "reason": "Left query asks about the functions of the traffic command center, whereas right query asks who an on-scene traffic police commander can request support from in urgent situations under Article 68."
+      },
+      {
+        "id": "dedup_b58d9d93d89ba07b421ca42c",
+        "relation": "distinct",
+        "reason": "Left query asks who has the authority to mobilize civilian persons and vehicles in emergencies (Khoan 1 Dieu 68), whereas right query asks who the commander can request support from and what legal basis governs that support (Khoan 3 Dieu 68 regarding foreign entities/individuals)."
+      },
+      {
+        "id": "dedup_b5b8c8dff2adb5db36b6d558",
+        "relation": "distinct",
+        "reason": "Left query has a dual intent asking about both the network connection of the test computer and the authority approving the server software, whereas right query only asks about the network connection details."
+      },
+      {
+        "id": "dedup_b5c8140a2962d08e78c77dc8",
+        "relation": "distinct",
+        "reason": "Left query asks about the deadline for a vehicle owner to complete revocation procedures after selling a vehicle, whereas right query asks about the administrative processing timeframe for the authority to issue the revocation certificate for current vehicle users possessing transfer documents."
+      },
+      {
+        "id": "dedup_b5f232e58d885352fe77974e",
+        "relation": "distinct",
+        "reason": "Left query asks whether a single bidder among multiple participants is determined to be the auction winner, whereas right query asks what happens to license plates that no one registers to bid on."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8037,
+    "completion_tokens": 463,
+    "total_tokens": 8500,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1754
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.84
+}

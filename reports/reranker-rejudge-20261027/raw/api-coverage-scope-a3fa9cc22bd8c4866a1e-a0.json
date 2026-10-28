@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0002",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung tại source_visible hỗ trợ đầy đủ và chính xác câu hỏi hẹp về cách xử lý khi xe có quyết định bán để bảo đảm thi hành án hoặc thu hồi nợ mà chưa rõ nguồn gốc hoặc không có giấy tờ chứng minh quyền sở hữu hợp pháp (không tiếp nhận giải quyết đăng ký và hướng dẫn đến nơi đã ra quyết định bán đấu giá).",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0003",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible cung cấp đầy đủ và trực tiếp vị trí dán tem kiểm định đối với ô tô có khoang điều khiển và kính chắn gió phía trước theo đúng câu hỏi và required_facts.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0004",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Câu trả lời phản ánh chính xác và đầy đủ hai nội dung được hỏi theo quy định tại source_visible: phạm vi tuyến đường tuần tra khi không có CSGT đi cùng và hướng xử lý khi phát hiện hành vi vi phạm khác vượt quá thẩm quyền xử phạt.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12370,
+    "completion_tokens": 347,
+    "total_tokens": 12717,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3683
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 33.56
+}

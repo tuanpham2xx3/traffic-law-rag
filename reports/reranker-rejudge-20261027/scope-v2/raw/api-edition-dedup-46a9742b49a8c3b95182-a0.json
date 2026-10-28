@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_9b574b0be3abfb80b93d638d",
+        "relation": "distinct",
+        "reason": "The left query asks about the re-inspection fee rate for motor vehicles when conducted after 1 day and within 7 days, whereas the right query asks about inspection fees for lifting equipment specifically for moving parts versus lifting parts."
+      },
+      {
+        "id": "dedup_9b5b0ff6dcd42187168d4748",
+        "relation": "distinct",
+        "reason": "The left query asks who the direct commander of traffic police at the scene can request assistance from in urgent cases, while the right query asks what information safety audit consultants need to collect at the scene to identify safety hazards."
+      },
+      {
+        "id": "dedup_9b835c5f9016743d5382219c",
+        "relation": "distinct",
+        "reason": "The left query asks how 3-digit or 4-digit license plates are handled when changing registration certificates and plates, while the right query asks about the time limit for resolving vehicle registration and plate revocation procedures when having transfer documentation."
+      },
+      {
+        "id": "dedup_9b867bbac268c09a9f69448e",
+        "relation": "distinct",
+        "reason": "The left query is a general topic query about driver license point deductions, whereas the right query asks for the specific fine amount for driving an overloaded vehicle with axle load exceeding 50% without a permit."
+      },
+      {
+        "id": "dedup_9b99c68ce4dd814836b2e46e",
+        "relation": "distinct",
+        "reason": "The left query asks whether an individual can renew or re-issue a license/practice certificate while stripped of the right to use it, whereas the right query asks whether the competent authority still issues a revocation decision when the remaining validity is shorter than the penalty period."
+      },
+      {
+        "id": "dedup_9ba8ed738d5c0995f4f8c495",
+        "relation": "distinct",
+        "reason": "The left query asks which entity is responsible for preparing the project adjustment dossier under the adjustment proposal option, whereas the right query asks what proposal options the investor has when negotiating expressway expansion/upgrading under a PPP contract."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8267,
+    "completion_tokens": 601,
+    "total_tokens": 8868,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1501
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.58
+}

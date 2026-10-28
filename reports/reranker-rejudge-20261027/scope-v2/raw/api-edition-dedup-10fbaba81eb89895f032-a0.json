@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_7692f40dab59649157924a17",
+        "relation": "distinct",
+        "reason": "The left query asks about the physical or structural components of a road, while the right query asks about the specific components that make up the route number/designation of an expressway."
+      },
+      {
+        "id": "dedup_7693fbba8fed2c69ac927145",
+        "relation": "distinct",
+        "reason": "The left query concerns the principles and basis for international cooperation in road traffic order and safety, whereas the right query concerns legal regulations governing the management, operation, and maintenance of shared technical infrastructure with roads."
+      },
+      {
+        "id": "dedup_76d372d7f610aba170aef4d7",
+        "relation": "distinct",
+        "reason": "The left query asks about the handling procedure when registering a vehicle sold for debt recovery/judgment enforcement with unclear origin or missing ownership proof, while the right query asks about the required registration dossier and additional documents needed when a mortgaged vehicle sold by a credit institution no longer has a registration certificate."
+      },
+      {
+        "id": "dedup_76dac2da1f36ac8b1c3ce63f",
+        "relation": "distinct",
+        "reason": "The left query asks about the administrative fine for using a driver training vehicle without a permit, whereas the right query asks about the fine for lacking sufficient equipment to monitor students' theory study time."
+      },
+      {
+        "id": "dedup_770a3715c83063c68735081b",
+        "relation": "distinct",
+        "reason": "The left query asks about the minimum area requirement per emission measuring device at a stationary motorcycle emission inspection facility, whereas the right query asks about the types of defects requiring an inspection center to cut the corner of an inspection certificate."
+      },
+      {
+        "id": "dedup_776c1dda03935a205d2ad740",
+        "relation": "distinct",
+        "reason": "The left query asks about the investor's liabilities/risks if a project adjustment dossier is not approved, whereas the right query asks about the basis and requirements for selecting an existing investor proposing an expressway expansion project adjustment."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7851,
+    "completion_tokens": 583,
+    "total_tokens": 8434,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1182
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.14
+}

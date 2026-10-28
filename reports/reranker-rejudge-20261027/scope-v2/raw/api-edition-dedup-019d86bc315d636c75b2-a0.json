@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_c8f5a2029fc8baddb7669dff",
+        "relation": "distinct",
+        "reason": "The queries address different re-inspection conditions and pricing rules: the left query asks about re-inspection on the same day during working hours (exempt for rounds 1-2, 50% from round 3), whereas the right query asks about re-inspection on a different day or at another inspection center (charged at 100%)."
+      },
+      {
+        "id": "dedup_c90bf9fa4ecd1f05e5859b75",
+        "relation": "distinct",
+        "reason": "The left query asks about dossier handling and document issuance for regular inspection at an inspection center under Article 6 of TT 47/2024/TT-BGTVT, while the right query specifically concerns the procedural steps following valid dossier receipt for inspection outside the inspection center under Article 10."
+      },
+      {
+        "id": "dedup_c932198ce3c8c07b5a1df7df",
+        "relation": "distinct",
+        "reason": "The left query asks about the re-inspection pricing rule on the same day for specialized machinery, whereas the right query asks about the pricing proportion for inspecting only the moving part versus only the lifting part of lifting equipment."
+      },
+      {
+        "id": "dedup_c98b38e03bc1cae44c82d808",
+        "relation": "distinct",
+        "reason": "The left query asks about installing gas pipelines in tunnels and high-voltage power lines on bridges, while the right query asks about road numbering requirements for roads that already have names."
+      },
+      {
+        "id": "dedup_c98fed52df1685789b97566c",
+        "relation": "distinct",
+        "reason": "The left query asks whether motor vehicles must be inspected in their place of registration, whereas the right query asks about the annual deadline for inspection centers to request inspections of certificate and stamp inventory management."
+      },
+      {
+        "id": "dedup_c99209ddc9d7fca2564784dd",
+        "relation": "distinct",
+        "reason": "The left query asks about advance notice requirements (timeframe and channels) for driver's license point recovery tests, while the right query asks about data storage methods when computers at the test location lack a WAN connection."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8008,
+    "completion_tokens": 616,
+    "total_tokens": 8624,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1655
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 22.69
+}

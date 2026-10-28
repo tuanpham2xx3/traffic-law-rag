@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_231fea7afcedc2e2af7425f2",
+        "relation": "distinct",
+        "reason": "The two questions ask about different violation thresholds and penalties under Article 34 of Decree 168/2024/ND-CP: exceeding the axle load limit by over 50% versus exceeding total weight by over 20% to 50%."
+      },
+      {
+        "id": "dedup_23283c0905acc0119b8125c1",
+        "relation": "distinct",
+        "reason": "The queries address completely different subjects: one asks about expressway technical characteristics and access points, while the other asks about mandatory information required on confiscation decisions for confiscated vehicles."
+      },
+      {
+        "id": "dedup_2343e6fa6912066f858f808e",
+        "relation": "distinct",
+        "reason": "The queries pertain to distinct violations with different penalty ranges under Article 39 of Decree 168/2024/ND-CP: lack of an audio notification system for yard test errors (10-20 million VND) versus lack of functional surveillance cameras in the theory examination room (20-30 million VND)."
+      },
+      {
+        "id": "dedup_23476b467fc57eda9577038c",
+        "relation": "distinct",
+        "reason": "The queries concern different matters: one asks about the destination of concession fees for expressway toll collection/management, while the other asks about the types of connecting roads linking residential and business areas to expressways."
+      },
+      {
+        "id": "dedup_2350b95b6479443bc92fc3d4",
+        "relation": "distinct",
+        "reason": "The queries have different intents: one asks whether oversized vehicles can be inspected offsite and equipment requirements, whereas the other asks about procedural steps taken by the testing center upon receiving a complete direct application for offsite inspection."
+      },
+      {
+        "id": "dedup_23526062ccd7669bc83c9257",
+        "relation": "distinct",
+        "reason": "The queries address unrelated subjects: one concerns the scope of inspection when Traffic Police stop vehicles during patrol, while the other concerns permitting and inspection duties during road-rail bridge repairs."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8300,
+    "completion_tokens": 524,
+    "total_tokens": 8824,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1474
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.16
+}

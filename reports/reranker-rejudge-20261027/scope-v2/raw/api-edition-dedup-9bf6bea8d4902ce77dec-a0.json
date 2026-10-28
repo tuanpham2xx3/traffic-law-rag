@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_796d5ce1190593d1713238ed",
+        "relation": "distinct",
+        "reason": "Left asks whether brand new unregistered vehicles can be registered via full online public services, whereas right asks about the procedure for submitting the vehicle registration application form when using partial online public services without a digital signature."
+      },
+      {
+        "id": "dedup_797e3d72b137e41f44847f94",
+        "relation": "distinct",
+        "reason": "Left asks broadly about all lists that the Department of Transport must publish on its website (including inspection centers and personnel), whereas right specifically targets only the lists related to inspectors and professional staff."
+      },
+      {
+        "id": "dedup_799f3852656798c695431233",
+        "relation": "distinct",
+        "reason": "Left asks about the entity performing road traffic safety audits and the purpose of field inspections, whereas right asks about the purpose of establishing intelligent transportation systems (ITS)."
+      },
+      {
+        "id": "dedup_79b43b00fa3f3a9a3adabd98",
+        "relation": "distinct",
+        "reason": "Left asks about eligibility and equipment requirements for conducting off-site vehicle inspections on oversized vehicles, whereas right asks about the paperwork to be issued upon receiving an in-person application for off-site inspection."
+      },
+      {
+        "id": "dedup_79c763da8c9d7426554038b1",
+        "relation": "distinct",
+        "reason": "Left inquires about the impoundment of vehicles prior to sanctioning decisions specifically for violations under Article 16, whereas right asks about the conditions for pre-sanction impoundment regarding other violations."
+      },
+      {
+        "id": "dedup_79e794b65a19c35189d88d2b",
+        "relation": "distinct",
+        "reason": "Left inquires about whom an investor of a newly built school must coordinate with to arrange parking/stopping points, whereas right asks about the designated areas suitable for building parking lots."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7167,
+    "completion_tokens": 448,
+    "total_tokens": 7615,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1299
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.97
+}

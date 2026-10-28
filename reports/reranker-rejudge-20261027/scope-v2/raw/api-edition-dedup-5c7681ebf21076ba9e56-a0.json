@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_87617e17b655bc537d252d74",
+        "relation": "distinct",
+        "reason": "Left asks about the basis for determining additional costs incurred when requesting inspection outside the inspection center, whereas Right asks which taxes and fees are excluded from the maximum and specific price of motor vehicle inspection services."
+      },
+      {
+        "id": "dedup_878fc7ff01014e8233eb479a",
+        "relation": "distinct",
+        "reason": "Left addresses the vehicle owner's obligation to request adjustments when vehicle registration certificate information is incorrect due to declaration, while Right inquires about the specific lists regarding inspectors and professional staff that the Department of Transport must publish on its website."
+      },
+      {
+        "id": "dedup_87e69ec5e921d916578d86c2",
+        "relation": "distinct",
+        "reason": "Left asks whether road traffic rescue services are classified as road transport support services under the Road Law, while Right asks about the responsibilities/tasks of road safety assessment organizations/individuals for operating roads."
+      },
+      {
+        "id": "dedup_87ef15b7ff27cb9516776b33",
+        "relation": "distinct",
+        "reason": "Left asks for the fine amount for driving training establishments tampering with data on practice tracking devices, while Right asks which legal document governs the management system of journey monitoring and driver image recording device data."
+      },
+      {
+        "id": "dedup_8800345dd9084815876590fc",
+        "relation": "distinct",
+        "reason": "Left is a multi-part query asking about price calculation for inspecting either the moving or lifting parts of lifting equipment as well as multi-feature equipment, whereas Right is narrowly focused on the price calculation specifically when inspecting only the lifting part of lifting equipment."
+      },
+      {
+        "id": "dedup_880a27fdd9fe06fd67c4bcbb",
+        "relation": "distinct",
+        "reason": "Left asks about the location and documentation required for emissions testing of motorcycles/mopeds over 5 years old, while Right inquires about safety and arrangement requirements for transporting goods on motorcycles, mopeds, and rudimentary vehicles."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8270,
+    "completion_tokens": 472,
+    "total_tokens": 8742,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1474
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.3
+}

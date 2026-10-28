@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-238-2016-TT-BTC::dieu_4::khoan_2::diem_a::0014",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện đầy đủ quy định về yêu cầu sửa chữa xe không đạt tiêu chuẩn và mức giá kiểm định lại trong cùng ngày làm việc.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_96605bd6b4a2351e"
+            ],
+            "reason": "Quy định xe cơ giới kiểm định không đạt phải bảo dưỡng sửa chữa để kiểm định lại hoàn toàn trùng khớp với câu hỏi coverage_96605bd6b4a2351e."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0126"
+            ],
+            "reason": "Quy định miễn thu lần 1, 2 và thu 50% từ lần thứ 3 trở đi khi kiểm định lại trong cùng ngày hoàn toàn trùng khớp với câu hỏi s500_0126."
+          }
+        ]
+      },
+      {
+        "id": "TT-238-2016-TT-BTC::dieu_4::khoan_2::diem_b::0015",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích xác lập đầy đủ nghĩa vụ bảo dưỡng sửa chữa và mức giá kiểm định lại xe cơ giới trong thời hạn từ sau 01 ngày đến 07 ngày.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0006"
+            ],
+            "reason": "Mức giá kiểm định lại bằng 50% giá quy định tại Biểu 1 nếu tiến hành sau 01 ngày và trong thời hạn 07 ngày hoàn toàn trùng khớp với câu hỏi s500_0006."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_96605bd6b4a2351e"
+            ],
+            "reason": "Quy định xe cơ giới kiểm định không đạt phải bảo dưỡng sửa chữa để kiểm định lại hoàn toàn trùng khớp với câu hỏi coverage_96605bd6b4a2351e."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15749,
+    "completion_tokens": 669,
+    "total_tokens": 16418,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1618
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.23
+}

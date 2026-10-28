@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-79-2024-BCA::dieu_24::khoan_1::0173",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 1 quy định cụ thể, rõ ràng về thời hạn và việc gia hạn chứng nhận đăng ký xe tạm thời cho xe làm thủ tục thu hồi để tái xuất hoặc chuyển quyền sở hữu.",
+        "more_atoms_possible": true,
+        "atoms": [
+          {
+            "fact": "Đối với xe làm thủ tục thu hồi để tái xuất hoặc chuyển quyền sở hữu, chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày và được gia hạn một lần tối đa không quá 15 ngày.",
+            "quote": "Trường hợp xe làm thủ tục thu hồi để tái xuất hoặc chuyển quyền sở hữu và xe đã có chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường, phiếu kiểm tra chất lượng xuất xưởng xe cơ giới, xe máy chuyên dùng để di chuyển từ nhà máy đến kho, cảng hoặc từ kho, cảng, nhà máy, đại lý bán xe đến\n\nnơi đăng ký xe hoặc về các đại lý, kho lưu trữ khác: Chứng nhận đăng ký xe tạm thời có giá trị sử dụng 15 ngày; được gia hạn một lần tối đa không quá 15 ngày.",
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0030"
+            ],
+            "topic": "registration",
+            "intent": "thời hạn và việc gia hạn chứng nhận đăng ký xe tạm thời đối với xe làm thủ tục thu hồi để tái xuất hoặc chuyển quyền sở hữu",
+            "subject": "xe làm thủ tục thu hồi để tái xuất hoặc chuyển quyền sở hữu",
+            "vehicle": "xe làm thủ tục thu hồi để tái xuất hoặc chuyển quyền sở hữu",
+            "conditions": "xe làm thủ tục thu hồi để tái xuất hoặc chuyển quyền sở hữu",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "s500_0030 đã bao phủ quy định thời hạn và gia hạn cho xe làm thủ tục thu hồi để chuyển quyền sở hữu nhưng chưa bao hàm trường hợp xe làm thủ tục thu hồi để tái xuất, nên mức độ bao phủ là uncertain."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_24::khoan_2::0174",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 2 quy định đầy đủ về nguyên tắc ghi thời hạn chứng nhận đăng ký xe tạm thời đối với xe phục vụ sự kiện của Đảng, Nhà nước.",
+        "more_atoms_possible": true,
+        "atoms": [
+          {
+            "fact": "Đối với xe phục vụ các sự kiện do Đảng, Nhà nước tổ chức, chứng nhận đăng ký xe tạm thời được ghi theo thời hạn mà cơ quan thẩm quyền cho phép để phục vụ các hoạt động đó.",
+            "quote": "Trường hợp xe phục vụ các sự kiện do Đảng, Nhà nước tổ chức; xe đăng ký ở nước ngoài được cơ quan thẩm quyền cho phép bao gồm cả xe có tay lái bên phải (tay lái nghịch) vào Việt Nam quá cảnh, tạm nhập, tái xuất có thời hạn để tham dự hội nghị, hội chợ, triển lãm, thể dục, thể thao, du lịch: Chứng nhận đăng ký xe tạm thời được ghi theo thời hạn mà cơ quan thẩm quyền cho phép để phục vụ các hoạt động đó.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0341"
+            ],
+            "topic": "registration",
+            "intent": "ghi thời hạn chứng nhận đăng ký xe tạm thời đối với xe phục vụ sự kiện Đảng, Nhà nước",
+            "subject": "xe phục vụ các sự kiện do Đảng, Nhà nước tổ chức",
+            "vehicle": "xe phục vụ các sự kiện do Đảng, Nhà nước tổ chức",
+            "conditions": "xe phục vụ các sự kiện do Đảng, Nhà nước tổ chức",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao phủ trọn vẹn bởi câu hỏi s500_0341 về việc chứng nhận đăng ký xe tạm thời đối với xe phục vụ sự kiện của Đảng, Nhà nước được ghi theo thời hạn cơ quan có thẩm quyền cho phép."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_29::khoan_3::diem_b::0216",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điểm b quy định hoàn chỉnh về thủ tục sang tên, yêu cầu đối với chứng từ chuyển quyền và việc giữ nguyên biển số xe trúng đấu giá cho bên nhận chuyển quyền.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Tổ chức, cá nhân nhận chuyển quyền sở hữu xe nộp hồ sơ, làm thủ tục đăng ký sang tên xe theo quy định, chứng từ chuyển quyền sở hữu phải thể hiện rõ nội dung chuyển quyền sở hữu xe kèm theo biển số trúng đấu giá và được đăng ký, giữ nguyên biển số xe trúng đấu giá.",
+            "quote": "Tổ chức, cá nhân nhận chuyển quyền sở hữu xe nộp hồ sơ, làm thủ tục đăng ký sang tên xe theo quy định tại khoản 2 Điều 16, khoản 2 Điều 17 Thông\ntư này (chứng từ chuyển quyền sở hữu phải thể hiện rõ nội dung chuyển quyền sở hữu xe kèm theo biển số trúng đấu giá) và được đăng ký, giữ nguyên biển số xe trúng đấu giá.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0143",
+              "s500_0226"
+            ],
+            "topic": "registration",
+            "intent": "thủ tục đăng ký sang tên, yêu cầu chứng từ và việc giữ nguyên biển số khi nhận chuyển quyền sở hữu xe kèm biển số trúng đấu giá",
+            "subject": "tổ chức, cá nhân nhận chuyển quyền sở hữu xe",
+            "vehicle": "xe kèm theo biển số xe trúng đấu giá",
+            "conditions": "nhận chuyển quyền sở hữu xe kèm theo biển số xe trúng đấu giá",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao phủ bởi câu hỏi s500_0143 và s500_0226 về nội dung phải thể hiện trên chứng từ chuyển quyền và quyền được giữ nguyên biển số trúng đấu giá."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 38491,
+    "completion_tokens": 1581,
+    "total_tokens": 40072,
+    "completion_tokens_details": {
+      "reasoning_tokens": 25727
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 187.31
+}

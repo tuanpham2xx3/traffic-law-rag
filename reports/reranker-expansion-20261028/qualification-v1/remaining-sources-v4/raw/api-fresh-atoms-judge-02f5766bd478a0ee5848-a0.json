@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-47-2024-BGTVT::dieu_18::khoan_2::diem_c::0116",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng, cụ thể thành phần tài liệu lưu trữ trong hồ sơ phương tiện gồm bản xác nhận thông số kỹ thuật của xe theo mẫu tại Phụ lục III.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Dữ kiện quy định về việc lưu trữ bản xác nhận thông số kỹ thuật của xe theo Phụ lục III kèm tài liệu kỹ thuật liên quan là chính xác theo văn bản và chưa được hỏi trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "TT-55-2022-TT-BTC::dieu_3::khoan_1::0015",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Các ghi chú hướng dẫn cách tính giá kiểm định thiết bị nâng và bình xi téc/nhiên liệu theo Biểu 2 đầy đủ và rõ ràng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_1f126dc6012109bc"
+            ],
+            "reason": "Dữ kiện về cách tính giá kiểm định bình xi téc, bình nhiên liệu CNG, LPG có chu kỳ kiểm tra từ 1 năm trở lên đã được bao phủ hoàn toàn bởi câu hỏi coverage_1f126dc6012109bc."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0154",
+              "s500_0084"
+            ],
+            "reason": "Dữ kiện về tỷ lệ thu giá kiểm định khi chỉ kiểm định phần di chuyển (40%) hoặc phần nâng (60%) của thiết bị nâng đã được bao phủ bởi câu hỏi s500_0154 và s500_0084."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14505,
+    "completion_tokens": 590,
+    "total_tokens": 15095,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2164
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 22.2
+}

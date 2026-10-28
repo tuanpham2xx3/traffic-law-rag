@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_1165d7bf7626ba6ed0747d17",
+        "relation": "distinct",
+        "reason": "The left query asks about the rights and compensation for mobilized civilian vehicles if damaged, whereas the right query asks about the authority of the traffic police commander to mobilize people and equipment in urgent situations."
+      },
+      {
+        "id": "dedup_11b8ac3671cb16dc73c6452c",
+        "relation": "distinct",
+        "reason": "The left query asks what information the vehicle driver and related persons must provide to authorities following an accident, whereas the right query asks about the requirement and exceptions regarding remaining at the accident scene."
+      },
+      {
+        "id": "dedup_11bc3ae5c8ce0fe62ba87daa",
+        "relation": "distinct",
+        "reason": "The left query asks about administrative fines for vehicle maintenance facilities using non-compliant measurement equipment, whereas the right query asks about the documentation stored in vehicle files for domestically assembled vehicles."
+      },
+      {
+        "id": "dedup_11cabdc2995fbf71b7469859",
+        "relation": "distinct",
+        "reason": "The left query asks which agency is responsible for promulgating national technical regulations on child safety equipment, whereas the right query asks about spacing compliance for road junctions under national standards/regulations."
+      },
+      {
+        "id": "dedup_11cf575bf06b42118be9b9b6",
+        "relation": "distinct",
+        "reason": "The left query asks what motor vehicles failing technical inspection must do to be re-inspected, whereas the right query asks about the specific fee percentage rates for inspecting lifting equipment."
+      },
+      {
+        "id": "dedup_1235a2924570aa3082fff41a",
+        "relation": "distinct",
+        "reason": "The left query asks specifically about the deadline for drawing up an administrative violation report against the vehicle owner, whereas the right query asks about the time limit to resolve the overall procedure for issuing the certificate of revocation of registration and license plate."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9367,
+    "completion_tokens": 545,
+    "total_tokens": 9912,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2301
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 46.27
+}

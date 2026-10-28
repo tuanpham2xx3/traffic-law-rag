@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_11f9f038b67cfbcf",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_9d133b4fb6eb99b3"
+        ],
+        "reasons": [
+          "The query is directly answerable from the visible source text. The quote is an exact match and fully supports the fact and answer. The query is distinct from neighbor s500_0082, which concerns the decision by Giám đốc Công an cấp tỉnh rather than Bộ trưởng Bộ Công an."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7530,
+    "completion_tokens": 225,
+    "total_tokens": 7755,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1114
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 11.67
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_67701bb846e90b9bb5e61b2a",
+        "relation": "distinct",
+        "reason": "Left asks about administrative fines for driving schools using training vehicles without permits (Article 39), whereas Right asks about fines for operating special-use vehicles without a license/certificate or with depleted license points (Article 19)."
+      },
+      {
+        "id": "dedup_677e5e7d40b994aec894c63c",
+        "relation": "distinct",
+        "reason": "Left inquires about time limits for suspending an international driving permit, while Right asks about how concurrent violations resulting in both license suspension and point deduction are handled."
+      },
+      {
+        "id": "dedup_67c242075072fff8d28542e9",
+        "relation": "distinct",
+        "reason": "Left asks about vehicle eligibility and exceptions for first-time inspection exemption, whereas Right asks about the fee structure and included costs for dossier creation and reprinting of inspection certificates."
+      },
+      {
+        "id": "dedup_67d4ed66e988127f1a88ae53",
+        "relation": "distinct",
+        "reason": "Left asks about equipment and gear provided to Traffic Police and coordinating forces during patrols, whereas Right asks about routes commune police are permitted to inspect without Traffic Police and the procedure when handling violations exceeding their authority."
+      },
+      {
+        "id": "dedup_6820de479cdbf623edebda7b",
+        "relation": "distinct",
+        "reason": "Left asks whether a motor vehicle must be inspected in its registration locality, whereas Right asks about conditions for creating an inspection control sheet upon direct submission of inspection documents."
+      },
+      {
+        "id": "dedup_68341c0a59b4dac8efc960b6",
+        "relation": "duplicate",
+        "reason": "Both queries request the exact same legal rule and fact under Clause 3, Article 87 of the Law on Road Traffic Order and Safety 2024 regarding the Ministry of Transport's duty to promulgate national technical regulations on child safety equipment."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8547,
+    "completion_tokens": 447,
+    "total_tokens": 8994,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2243
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 26.81
+}

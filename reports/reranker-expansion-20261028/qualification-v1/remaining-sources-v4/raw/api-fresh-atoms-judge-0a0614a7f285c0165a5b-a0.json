@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-241-2026::dieu_24::khoan_2::diem_c::0184",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định đầy đủ, rõ ràng về các thành phần cấu thành hệ thống quản lý, điều hành giao thông đô thị.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0229"
+            ],
+            "reason": "Thông tin về các thành phần của hệ thống quản lý, điều hành giao thông đô thị đã được bao hàm đầy đủ trong câu hỏi s500_0229."
+          }
+        ]
+      },
+      {
+        "id": "ND-241-2026::dieu_3::khoan_4::diem_b::0040",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng, cụ thể về thời hạn thẩm định và ban hành quyết định điều chỉnh loại đường theo cấp quản lý.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0487"
+            ],
+            "reason": "Quy định về thời hạn 07 ngày làm việc để thẩm định và ban hành Quyết định điều chỉnh loại đường đã được phản ánh chính xác trong câu hỏi s500_0487."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12638,
+    "completion_tokens": 418,
+    "total_tokens": 13056,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1280
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 14.33
+}

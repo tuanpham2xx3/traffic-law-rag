@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0489",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible quy định trực tiếp và đầy đủ rằng trường hợp đấu nối trực tiếp đường hiện hữu đang khai thác vào dự án xây dựng đường bộ nhưng không bảo đảm trật tự, an toàn giao thông thì việc kết nối phải thông qua đường gom, đường bên, đường nhánh đã xây dựng.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0491",
+        "supported": false,
+        "complete_scope": false,
+        "reason": "source_visible chỉ nêu quy định chung về dự án điều chỉnh và bổ sung công trình mở rộng, nâng cấp theo pháp luật PPP mà hoàn toàn không có thông tin về chủ thể 'đường cao tốc' cũng như điều kiện 'nhà đầu tư hiện hữu đề xuất điều chỉnh dự án'. Ngữ cảnh này nằm ngoài source_visible.",
+        "defect": "source_visible lacks the subject 'đường cao tốc' and condition 'nhà đầu tư hiện hữu đề xuất điều chỉnh dự án'"
+      },
+      {
+        "id": "s500_0492",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible tại điểm đ khoản 2 quy định đầy đủ các nội dung xem xét dấu vết thân thể người bị nạn, kiểm tra điều kiện phương tiện và người điều khiển, kiểm tra hành khách, hàng hóa vận chuyển và giấy tờ liên quan đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 19673,
+    "completion_tokens": 399,
+    "total_tokens": 20072,
+    "completion_tokens_details": {
+      "reasoning_tokens": 11079
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 87.27
+}

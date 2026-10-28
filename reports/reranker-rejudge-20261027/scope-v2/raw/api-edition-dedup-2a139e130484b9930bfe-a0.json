@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_48a4e50577733effe2ca4cd0",
+        "relation": "distinct",
+        "reason": "Left only asks about the periodic time frame for submitting the request for blank inspection certificates and stamps, whereas Right is a multi-intent question asking both about the timing and the channel/method of submission."
+      },
+      {
+        "id": "dedup_48bc7a5e429db5bcb554ceaa",
+        "relation": "distinct",
+        "reason": "Left asks about the placement of the inspection stamp on vehicles with a cabin and windshield, whereas Right asks about the types of inspection documents issued and specific note requirements for overloaded/oversized vehicles."
+      },
+      {
+        "id": "dedup_48d3a064d279ea8f818fb974",
+        "relation": "distinct",
+        "reason": "Left asks about offsite inspection eligibility for oversized vehicles and equipment requirements, whereas Right asks about the administrative process of handling incomplete dossiers and document issuance when receiving dossiers directly for offsite inspection."
+      },
+      {
+        "id": "dedup_48f27ce8b482c602ae65f77d",
+        "relation": "distinct",
+        "reason": "Left concerns fee calculation for re-inspection conducted on the same day during working hours, whereas Right concerns fee calculation for re-inspection conducted after 1 day and within 7 days."
+      },
+      {
+        "id": "dedup_490b67eb1ea388b17fa229b2",
+        "relation": "distinct",
+        "reason": "Left concerns inspection and handling of expressway infrastructure components before expiration or over-frequency usage, while Right asks about the functions of the expressway management and operation system."
+      },
+      {
+        "id": "dedup_492c9f48cd21786484aa184f",
+        "relation": "distinct",
+        "reason": "Left asks about the stamp pasting location for vehicles equipped with a cabin and windshield, whereas Right asks about the protection and orientation of the inspection stamp specifically for trailers and semi-trailers."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7781,
+    "completion_tokens": 431,
+    "total_tokens": 8212,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1385
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 21.45
+}

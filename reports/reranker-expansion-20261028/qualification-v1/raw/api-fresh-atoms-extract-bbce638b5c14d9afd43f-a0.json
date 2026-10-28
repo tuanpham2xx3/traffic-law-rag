@@ -1,0 +1,140 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-47-2024-BGTVT::dieu_6::khoan_4::0039",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn quy định rõ ràng về thời hạn cấp giấy chứng nhận, tem kiểm định và thủ tục khi xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Cơ sở đăng kiểm cấp giấy chứng nhận kiểm định, tem kiểm định ngay trong ngày nhận đủ hồ sơ theo quy định tại Điều 17 của Thông tư này.",
+            "quote": "Cơ sở đăng kiểm cấp giấy chứng nhận kiểm định, tem kiểm định ngay trong ngày nhận đủ hồ sơ theo quy định tại Điều 17 của Thông tư này.",
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_4945a7611d55b21f"
+            ],
+            "topic": "inspection",
+            "intent": "thời hạn cấp giấy chứng nhận kiểm định và tem kiểm định khi nhận đủ hồ sơ",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "unknown",
+            "conditions": "nhận đủ hồ sơ theo quy định tại Điều 17 của Thông tư này",
+            "exceptions": "Trường hợp xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe",
+            "risk": "normal",
+            "reason": "Quy tắc cấp ngay trong ngày khi nhận đủ hồ sơ đã được hỏi tại câu coverage_4945a7611d55b21f."
+          },
+          {
+            "fact": "Trường hợp xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe, cơ sở đăng kiểm cấp tem kiểm định và giấy hẹn trả giấy chứng nhận kiểm định cho chủ xe theo mẫu số 01 quy định tại Phụ lục VI ban hành kèm theo Thông tư này và chỉ thực hiện cấp giấy chứng nhận kiểm định sau khi chủ xe xuất trình giấy tờ về đăng ký xe.",
+            "quote": "Trường hợp xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe, cơ sở đăng kiểm cấp tem kiểm định và giấy hẹn trả giấy chứng nhận kiểm định cho chủ xe theo mẫu số 01 quy định tại Phụ lục VI ban hành kèm theo Thông tư này và chỉ thực hiện cấp giấy chứng nhận kiểm định sau khi chủ xe xuất trình giấy tờ về đăng ký xe.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0045"
+            ],
+            "topic": "inspection",
+            "intent": "cấp tem kiểm định và giấy hẹn trả giấy chứng nhận kiểm định khi xe chỉ có giấy hẹn đăng ký",
+            "subject": "cơ sở đăng kiểm",
+            "vehicle": "xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe",
+            "conditions": "xe chỉ có giấy hẹn cấp chứng nhận đăng ký xe",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định về việc cấp tem và giấy hẹn khi xe chỉ có giấy hẹn đăng ký xe đã được hỏi tại s500_0045."
+          }
+        ]
+      },
+      {
+        "id": "TT-55-2022-TT-BTC::dieu_3::khoan_2::diem_a::0010",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn quy định đầy đủ nghĩa vụ sửa chữa xe không đạt tiêu chuẩn và mức giá kiểm định lại cùng ngày.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Những xe cơ giới kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại.",
+            "quote": "Những xe cơ giới kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại.",
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_96605bd6b4a2351e"
+            ],
+            "topic": "inspection",
+            "intent": "yêu cầu bảo dưỡng sửa chữa đối với xe cơ giới kiểm định không đạt tiêu chuẩn",
+            "subject": "xe cơ giới",
+            "vehicle": "xe cơ giới",
+            "conditions": "kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Nội dung yêu cầu bảo dưỡng sửa chữa đối với xe cơ giới không đạt kiểm định đã có trong coverage_96605bd6b4a2351e."
+          },
+          {
+            "fact": "Nếu việc kiểm định lại xe cơ giới được tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên thì được miễn thu đối với kiểm định lại lần 1 và 2; kiểm định lại từ lần thứ 3 trở đi mỗi lần kiểm định lại thu bằng 50% mức giá quy định tại Biểu 1.",
+            "quote": "Nếu việc kiểm định lại được tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên thì: miễn thu đối với kiểm định lại lần 1 và 2; kiểm định lại từ lần thứ 3 trở đi mỗi lần kiểm định lại thu bằng 50% mức giá quy định tại Biểu 1.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0126"
+            ],
+            "topic": "fees",
+            "intent": "giá kiểm định lại xe cơ giới cùng ngày trong giờ làm việc",
+            "subject": "xe cơ giới",
+            "vehicle": "xe cơ giới",
+            "conditions": "kiểm định lại được tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Mức giá kiểm định lại xe cơ giới cùng ngày trong giờ làm việc đã được hỏi đầy đủ tại s500_0126."
+          }
+        ]
+      },
+      {
+        "id": "TT-55-2022-TT-BTC::dieu_3::khoan_2::diem_b::0011",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn quy định đầy đủ nghĩa vụ sửa chữa xe không đạt tiêu chuẩn và mức giá kiểm định lại sau 01 ngày đến 07 ngày.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Những xe cơ giới kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại.",
+            "quote": "Những xe cơ giới kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại.",
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_96605bd6b4a2351e"
+            ],
+            "topic": "inspection",
+            "intent": "yêu cầu bảo dưỡng sửa chữa đối với xe cơ giới kiểm định không đạt tiêu chuẩn",
+            "subject": "xe cơ giới",
+            "vehicle": "xe cơ giới",
+            "conditions": "kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Nội dung yêu cầu bảo dưỡng sửa chữa đối với xe cơ giới không đạt kiểm định đã có trong coverage_96605bd6b4a2351e."
+          },
+          {
+            "fact": "Nếu việc kiểm định lại xe cơ giới được tiến hành sau 01 ngày và trong thời hạn 07 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu, mỗi lần kiểm định lại thu bằng 50% giá quy định tại Biểu 1.",
+            "quote": "Nếu việc kiểm định lại được tiến hành sau 01 ngày và trong thời hạn 07 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu, mỗi lần kiểm định lại thu bằng 50% giá quy định tại Biểu 1.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0006"
+            ],
+            "topic": "fees",
+            "intent": "giá kiểm định lại xe cơ giới sau 01 ngày và trong thời hạn 07 ngày từ lần kiểm định đầu",
+            "subject": "xe cơ giới",
+            "vehicle": "xe cơ giới",
+            "conditions": "tiến hành sau 01 ngày và trong thời hạn 07 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Mức giá thu kiểm định lại sau 01 ngày và trong thời hạn 07 ngày đối với xe cơ giới đã được hỏi tại s500_0006."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 20126,
+    "completion_tokens": 2160,
+    "total_tokens": 22286,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4733
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 46.56
+}

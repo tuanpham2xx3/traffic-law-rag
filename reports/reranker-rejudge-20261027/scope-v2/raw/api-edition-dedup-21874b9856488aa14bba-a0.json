@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_3bcd442dd1b06858ddb72dd7",
+        "relation": "distinct",
+        "reason": "The queries address entirely different subjects: the left asks about types of priority vehicles under the Law on Road Traffic Order and Safety, whereas the right asks about types of parking lots under the Road Law."
+      },
+      {
+        "id": "dedup_3c0f9d8ae0821fcf91fcc3aa",
+        "relation": "distinct",
+        "reason": "The queries have different intents and legal topics: the left pertains to eligibility to take a test to restore driving license points, while the right pertains to the principles/bases for international cooperation in road traffic order and safety."
+      },
+      {
+        "id": "dedup_3c284f71e6e07fb3fcf2ed0f",
+        "relation": "distinct",
+        "reason": "The queries ask about completely different service fees and items: the left inquires about inspection fees for lifting equipment (moving part vs. lifting part under Circular/VBHN 08-VBHN-BTC-2023), whereas the right asks about the fee for reprinting inspection certificates and inspection stamps for motor vehicles (under Circular 11/2024/TT-BGTVT)."
+      },
+      {
+        "id": "dedup_3c70addcd498b2aa5336d2e3",
+        "relation": "distinct",
+        "reason": "The queries refer to entirely different legal provisions and subjects: the left asks about Article 53 Clause 2 of Decree 168, while the right asks about the authority to regulate driver training forms under Article 60 of the Law on Road Traffic Order and Safety 2024."
+      },
+      {
+        "id": "dedup_3cc645e7e8e9054a02d62670",
+        "relation": "distinct",
+        "reason": "The two queries address distinct technical distance requirements: the left asks about the vertical clearance requirement for overhead telecommunication lines above road surfaces, whereas the right asks about the minimum distance from advertising billboard foundations/columns to crest ditches and retaining walls."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7032,
+    "completion_tokens": 545,
+    "total_tokens": 7577,
+    "completion_tokens_details": {
+      "reasoning_tokens": 932
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 16.73
+}

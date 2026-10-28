@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_eabfb1711b24d0a84c47374d",
+        "relation": "distinct",
+        "reason": "Left asks about the procedure when a vehicle is rejected during direct receipt of inspection dossiers at the inspection facility, whereas right asks about the documents issued when an inspection dossier outside the facility is complete and meets all conditions."
+      },
+      {
+        "id": "dedup_eac4ab98762a0b6553d4a6db",
+        "relation": "distinct",
+        "reason": "Left asks about compensation and rights when mobilized civilian vehicles are damaged in urgent situations, whereas right asks about the authority of the on-scene traffic police commander to request assistance from foreign organizations/individuals and the applicable legal basis."
+      },
+      {
+        "id": "dedup_eacbbd72093471f78a280282",
+        "relation": "distinct",
+        "reason": "Left asks about the handling procedure when a vehicle is rejected for inspection, whereas right asks about what happens when a submitted inspection dossier is incomplete."
+      },
+      {
+        "id": "dedup_eae72b0f300446fb9609bf1c",
+        "relation": "distinct",
+        "reason": "Left asks about the categories of priority vehicles, whereas right asks about what issues must be prevented according to principles of ensuring road traffic order and safety."
+      },
+      {
+        "id": "dedup_eaebc6d34ecd2c6f4e87d8e5",
+        "relation": "distinct",
+        "reason": "Left asks about the subjects whose statements must be taken when investigating traffic accidents without criminal signs, whereas right asks about the legal framework governing traffic accidents with signs of crime."
+      },
+      {
+        "id": "dedup_eb05c299bb7b3a62ecdba3e2",
+        "relation": "distinct",
+        "reason": "Left asks about the time limit for issuing or exchanging vehicle registration certificates, whereas right asks about the waiting period before re-issuing a lost vehicle inspection stamp/certificate."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8020,
+    "completion_tokens": 420,
+    "total_tokens": 8440,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1764
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.09
+}

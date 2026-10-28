@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_1c854bb77ca40d8a8a327528",
+        "relation": "distinct",
+        "reason": "The left query asks about the conditions/accident increase thresholds triggering road safety audits/inspections on operational roads, whereas the right query asks about the identification and accident details that drivers and involved parties must provide to authorities after an accident."
+      },
+      {
+        "id": "dedup_1caedfa235a23e6c23aca870",
+        "relation": "distinct",
+        "reason": "The left query concerns which quality certificates must be submitted upon receiving results in full online vehicle registration, while the right query specifically asks about the proof-of-origin document for imported vehicles without electronic customs data under commercial contracts."
+      },
+      {
+        "id": "dedup_1cd80c551e81cb3c7eaac6a4",
+        "relation": "distinct",
+        "reason": "The left query focuses on transitional procedures and handover for ongoing projects under Clause 5, Article 69 of Decree 165/2024/ND-CP, whereas the right query asks about the bases and criteria for selecting existing investors for expressway expansion adjustments under Article 47."
+      },
+      {
+        "id": "dedup_1d0c2b2693af3ff63698b44e",
+        "relation": "distinct",
+        "reason": "The left query asks for the legal definition and activities comprising road traffic control, while the right query asks which types of roads connect residential/business areas to expressways."
+      },
+      {
+        "id": "dedup_1d38f353cd17881c016907af",
+        "relation": "distinct",
+        "reason": "The left query asks for the minimum vertical clearance of telecommunication lines above roads, whereas the right query asks for the required distance between two consecutive kilometer posts."
+      },
+      {
+        "id": "dedup_1d5a33c0ba1b7389e49c7c54",
+        "relation": "distinct",
+        "reason": "The left query asks which authority has competence to organize tests for restoring driving license points, whereas the right query asks how testing authorities must store candidate data when computers at the test site lack a WAN connection."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7059,
+    "completion_tokens": 581,
+    "total_tokens": 7640,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1370
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.47
+}

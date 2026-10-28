@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_45a349fe7c5d5ee482b9dfcd",
+        "relation": "uncertain",
+        "reason": "Gold query 'Xe bị phạt bao nhiêu?' is completely underspecified and lacks the scenario or specific violation context, making it insufficient to determine equivalence with the right query concerning penalties for maintenance facilities using non-compliant measuring equipment."
+      },
+      {
+        "id": "dedup_45be594e4578153e878dbde8",
+        "relation": "distinct",
+        "reason": "Left asks about general laws and regulations governing road data exploitation, whereas Right asks who is subject to statement-taking during traffic accident investigations lacking signs of crime."
+      },
+      {
+        "id": "dedup_45ccfc2f9e39e9129398bf78",
+        "relation": "distinct",
+        "reason": "Left asks about the scope of vehicle types exempt from initial inspection under Clause 1 Điều 3 TT 11/2024-BGTVT, whereas Right asks who inspection certificates and stamps are reprinted for under Clause 3 Điều 3 TT 11/2024-BGTVT."
+      },
+      {
+        "id": "dedup_45e88fa3d35e11a4cbab84e8",
+        "relation": "distinct",
+        "reason": "Left asks what actions motor vehicles failing inspection must take to be reinspected (maintenance and repair), while Right asks about the pricing rule for specialized machinery reinspected more than 7 days after the initial inspection."
+      },
+      {
+        "id": "dedup_45f0e5b2031ba4e839503bd7",
+        "relation": "distinct",
+        "reason": "Left asks how inspection stamps and certificates are issued when only an appointment paper for vehicle registration is available (Clause 4 Điều 6 TT 47/2024-BGTVT), while Right asks for the conditions to issue an inspection control sheet when submitting dossiers directly (Clause 2a Điều 6 TT 47/2024-BGTVT)."
+      },
+      {
+        "id": "dedup_45f768e397a1fddebce3ef60",
+        "relation": "distinct",
+        "reason": "Left asks about the specific placement location of inspection stamps on automobiles with a cabin and front windshield (point a Clause 6 Điều 17 TT 47/2024-BGTVT), whereas Right asks about the protection and orientation requirements for stamps placed on semi-trailers (point b Clause 6 Điều 17 TT 47/2024-BGTVT)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 10709,
+    "completion_tokens": 664,
+    "total_tokens": 11373,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4415
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 48.42
+}

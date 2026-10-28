@@ -1,0 +1,104 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_38::khoan_2::diem_c::0410",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Đoạn trích chỉ quy định điều kiện của 'học viên' mà không có tiêu đề Điều 38 để xác định cụ thể loại hình đào tạo là đào tạo thẩm tra viên an toàn giao thông đường bộ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Học viên phải có trình độ từ đại học trở lên về chuyên ngành công trình đường bộ và có thời gian làm việc về thiết kế công trình đường bộ ít nhất 03 năm.",
+            "quote": "Có trình độ từ đại học trở lên về chuyên ngành công trình đường bộ và\ncó thời gian làm việc về thiết kế công trình đường bộ ít nhất 03 năm",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0062"
+            ],
+            "topic": "road_infrastructure",
+            "intent": "Xác định điều kiện về trình độ chuyên ngành công trình đường bộ và kinh nghiệm thiết kế đối với học viên",
+            "subject": "học viên",
+            "vehicle": "unknown",
+            "conditions": "học viên có trình độ từ đại học trở lên về chuyên ngành công trình đường bộ",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao phủ bởi câu hỏi s500_0062."
+          },
+          {
+            "fact": "Học viên có trình độ từ đại học trở lên phải có thời gian ít nhất 05 năm tham gia hoạt động trong các lĩnh vực: quản lý giao thông, vận tải đường bộ, xây dựng đường bộ, bảo trì đường bộ.",
+            "quote": "có trình độ từ đại học trở lên và có thời gian ít nhất 05 năm tham gia hoạt động trong các lĩnh vực: quản lý giao thông, vận tải đường bộ, xây dựng đường bộ, bảo trì đường bộ.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "Xác định điều kiện về trình độ đại học và thời gian kinh nghiệm trong các lĩnh vực đường bộ khác đối với học viên",
+            "subject": "học viên",
+            "vehicle": "unknown",
+            "conditions": "học viên có trình độ từ đại học trở lên",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định điều kiện kinh nghiệm ít nhất 05 năm trong các lĩnh vực đường bộ khác đối với học viên có trình độ đại học trở lên chưa được bao phủ bởi câu hỏi hiện có nào."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_43::khoan_1::diem_a::0447",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu đầy đủ chủ thể và nội dung chương trình, tài liệu đào tạo thẩm tra viên an toàn giao thông đường bộ.",
+        "more_atoms_possible": true,
+        "atoms": [
+          {
+            "fact": "Chương trình và tài liệu giảng dạy đào tạo thẩm tra viên an toàn giao thông đường bộ phải bảo đảm cho học viên hiểu rõ quy định của Luật Đường bộ, Luật Trật tự, an toàn giao thông đường bộ, các quy định của Nghị định này, các quy chuẩn, tiêu chuẩn kỹ thuật về thiết kế công trình đường bộ, báo hiệu đường bộ, các văn bản quy phạm pháp luật về tổ chức giao thông.",
+            "quote": "Chương trình và tài liệu giảng dạy bảo đảm cho học viên hiểu rõ được các quy định sau: quy định của Luật Đường bộ, Luật Trật tự, an toàn giao thông đường bộ, các quy định của Nghị định này, các quy chuẩn, tiêu chuẩn kỹ thuật về thiết kế công trình đường bộ, báo hiệu đường bộ, các văn bản quy phạm pháp luật về tổ chức giao thông;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "road_infrastructure",
+            "intent": "Xác định các quy định pháp luật và quy chuẩn, tiêu chuẩn kỹ thuật mà chương trình và tài liệu giảng dạy đào tạo thẩm tra viên an toàn giao thông đường bộ phải bảo đảm cho học viên hiểu rõ",
+            "subject": "chương trình và tài liệu giảng dạy đào tạo thẩm tra viên an toàn giao thông đường bộ",
+            "vehicle": "unknown",
+            "conditions": "none",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Quy định về việc bảo đảm cho học viên hiểu rõ hệ thống văn bản pháp luật và tiêu chuẩn kỹ thuật chưa được bao phủ (câu hỏi s500_0104 và s500_0443 chỉ bao phủ trách nhiệm, quyền hạn và kỹ năng lập báo cáo, kiểm tra hiện trường)."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_45::khoan_2::diem_b::0476",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ ràng trách nhiệm của cơ sở kinh doanh đào tạo thẩm tra viên an toàn giao thông đường bộ về việc bố trí người phụ trách khóa học và giảng viên.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Cơ sở kinh doanh đào tạo thẩm tra viên an toàn giao thông đường bộ có trách nhiệm bố trí người phụ trách khóa học có kinh nghiệm trong việc tổ chức các khóa đào tạo chuyên môn, nghiệp vụ về các lĩnh vực giao thông vận tải; bố trí giảng viên có trình độ chuyên môn, kinh nghiệm công tác phù hợp với chuyên đề giảng dạy và bảo đảm đủ điều kiện.",
+            "quote": "Bố trí người phụ trách khóa học có kinh nghiệm trong việc tổ chức các khóa đào tạo chuyên môn, nghiệp vụ về các lĩnh vực giao thông vận tải; bố trí giảng viên có trình độ chuyên môn, kinh nghiệm công tác phù hợp với chuyên đề giảng dạy và bảo đảm đủ điều kiện;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0339"
+            ],
+            "topic": "road_infrastructure",
+            "intent": "Xác định trách nhiệm của cơ sở kinh doanh đào tạo thẩm tra viên an toàn giao thông đường bộ về việc bố trí người phụ trách khóa học và giảng viên",
+            "subject": "cơ sở kinh doanh đào tạo thẩm tra viên an toàn giao thông đường bộ",
+            "vehicle": "unknown",
+            "conditions": "none",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao phủ toàn bộ bởi câu hỏi s500_0339."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 34729,
+    "completion_tokens": 1641,
+    "total_tokens": 36370,
+    "completion_tokens_details": {
+      "reasoning_tokens": 21350
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 158.38
+}

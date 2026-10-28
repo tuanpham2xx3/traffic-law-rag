@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_e7e20ba3a720034ed0a19757",
+        "relation": "distinct",
+        "reason": "The queries address completely different subjects and legal rules: one asks about expressway managers providing information, whereas the other asks about road managers' responsibilities regarding road signs."
+      },
+      {
+        "id": "dedup_e7e7526dbe3827bd9c4648c0",
+        "relation": "distinct",
+        "reason": "The queries have different intents and subjects: one asks what traffic police can check when stopping vehicles, while the other asks which authorities military vehicle operators must comply with during inspections."
+      },
+      {
+        "id": "dedup_e84b07c0c3c98002b788a030",
+        "relation": "distinct",
+        "reason": "The queries concern different matters: one asks about documents abbreviated as confiscation decisions for vehicles, while the other asks about the legal basis of the dashcam and driver monitoring data management system."
+      },
+      {
+        "id": "dedup_e861a3e95a82e831f8b410ba",
+        "relation": "distinct",
+        "reason": "The queries address entirely different topics: one relates to patrol forces using data storage devices, while the other concerns quality inspection documents kept in imported vehicle dossiers."
+      },
+      {
+        "id": "dedup_e864b54e82ec875758517ad7",
+        "relation": "distinct",
+        "reason": "Although citing the same legal provision, the queries ask for different information: the left query asks what items the main road manager receives and for what purpose, while the right query specifically asks how many sets of as-built drawings must be handed over and to whom."
+      },
+      {
+        "id": "dedup_e8a6efc4800fc98a5f01ef3d",
+        "relation": "distinct",
+        "reason": "The queries target different circumstances and legal questions: one asks which subjects are traced in traffic accidents without identified signs of crime, whereas the other asks which regulations govern the investigation of traffic accidents with signs of crime."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7993,
+    "completion_tokens": 557,
+    "total_tokens": 8550,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1470
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 40.5
+}

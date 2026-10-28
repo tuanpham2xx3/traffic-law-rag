@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_06fd949178de0df1f8ff2456",
+        "relation": "distinct",
+        "reason": "The right query is a multi-intent question asking both who the commander can request assistance from and the legal basis/framework governing that assistance, whereas the left query only asks about the entity requested."
+      },
+      {
+        "id": "dedup_07102b3f613adda1a09f925d",
+        "relation": "distinct",
+        "reason": "The left query asks about the sources of funding for conducting traffic law knowledge tests under Circular 65/2024/TT-BCA, while the right query asks about whether expressway toll revenues collected by concessionaires must be remitted to the state budget under the 2024 Law on Road."
+      },
+      {
+        "id": "dedup_0743002be42ea07ec908e9ba",
+        "relation": "distinct",
+        "reason": "The left query asks who is responsible for updating driving license penalty points when a commune/provincial People's Committee Chairperson issues the fine, whereas the right query asks about the principle of handling multiple violations where one entails license suspension and another entails point deduction."
+      },
+      {
+        "id": "dedup_07bdd3a7d8feaf007675dba7",
+        "relation": "distinct",
+        "reason": "The left query asks about the general conditions for connecting an existing operating road into a road construction project under point b, clause 4, Article 27 of Decree 165/2024/ND-CP, while the right query asks for the specific alternative connection types required when direct connection cannot ensure safety under point c of the same clause."
+      },
+      {
+        "id": "dedup_07d214480064a4f6de23df5f",
+        "relation": "distinct",
+        "reason": "The left query asks about the authority to regulate driver training institutions for military and police personnel, whereas the right query asks about the monetary fine for a driver training facility using practice vehicles without the required 'Tập lái' sign."
+      },
+      {
+        "id": "dedup_08323e90937166a827144952",
+        "relation": "distinct",
+        "reason": "The left query asks about the vehicle owner's time limit to carry out certificate/plate revocation after notice that a vehicle's useful life has expired, while the right query asks about the deadline for authorities to draw up an administrative violation report during the revocation procedure for multi-owner transferred vehicles."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9298,
+    "completion_tokens": 653,
+    "total_tokens": 9951,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2966
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 31.39
+}

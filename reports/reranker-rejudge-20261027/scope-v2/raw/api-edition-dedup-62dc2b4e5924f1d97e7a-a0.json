@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_d4911e587fcc483a6c9fe644",
+        "relation": "distinct",
+        "reason": "The left query asks broadly about vehicle and license plate registration procedures, whereas the right query specifically asks about the validity period stated on a temporary registration certificate for foreign vehicles entering Vietnam for conferences."
+      },
+      {
+        "id": "dedup_d4f715d99ac9144312924a07",
+        "relation": "distinct",
+        "reason": "The left query asks about driving test examiner standards and authority to issue examiner cards, while the right query asks about license exchange for police officers leaving security duty."
+      },
+      {
+        "id": "dedup_d4f81152b7a3233a11985dd4",
+        "relation": "distinct",
+        "reason": "The left query inquires about which vehicles use green inspection certificates and stamps, whereas the right query asks about the quarterly time window for inspection centers to request blank certificates and stamps."
+      },
+      {
+        "id": "dedup_d51cf8f5e0ff3b7b4c456a48",
+        "relation": "distinct",
+        "reason": "The left query asks about traffic accident rate thresholds triggering road safety audits on operating roads, whereas the right query asks which local authorities must be notified when traffic accidents occur."
+      },
+      {
+        "id": "dedup_d56f6ca8dbdbc8974cf12e79",
+        "relation": "distinct",
+        "reason": "The left query concerns instructor experience criteria to teach road safety auditor training, whereas the right query asks about the required skills that must be equipped in the curriculum for trainees."
+      },
+      {
+        "id": "dedup_d59042733d0baf62ee7b3721",
+        "relation": "distinct",
+        "reason": "The left query is a multi-intent question asking how incomplete dossiers are handled and what documents are issued when conditions are met, whereas the right query only asks what documents are issued when conditions are met."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8841,
+    "completion_tokens": 537,
+    "total_tokens": 9378,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2571
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 28.53
+}

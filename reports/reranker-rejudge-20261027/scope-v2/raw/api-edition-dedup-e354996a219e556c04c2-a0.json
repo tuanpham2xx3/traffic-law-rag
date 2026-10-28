@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_be05a64247ebd666444d555d",
+        "relation": "distinct",
+        "reason": "The left query asks about the time limit for issuing a new, changed, or renewed vehicle registration certificate, whereas the right query asks about the time limit for revoking a vehicle registration certificate and license plate in a specific transfer ownership scenario."
+      },
+      {
+        "id": "dedup_be88b71921769f0a3781f020",
+        "relation": "distinct",
+        "reason": "The left query asks about the purpose and specific violations under Article 16 that permit temporary vehicle impoundment, while the right query asks about the conditions for impounding vehicles for violations under Article 12."
+      },
+      {
+        "id": "dedup_bee5cd0b072d028b4cfda07a",
+        "relation": "distinct",
+        "reason": "The left query asks about the basis for determining additional costs when inspecting vehicles outside the testing facility, whereas the right query asks about the service pricing calculation for re-inspection on a different day or at another facility."
+      },
+      {
+        "id": "dedup_beec67d327362fc7eb92a0d8",
+        "relation": "distinct",
+        "reason": "The left query asks about administrative penalties for driving schools failing to attach 'Tập lái' signs on practice vehicles, while the right query asks about the authority to prescribe standards for motorcycle driver training facilities."
+      },
+      {
+        "id": "dedup_bf38c05b1758143601a1cc6b",
+        "relation": "distinct",
+        "reason": "The left query is a general keyword search on deducting driving license points, whereas the right query asks about what substances must be tested on drivers involved in traffic accidents without criminal signs."
+      },
+      {
+        "id": "dedup_bf5c649995d2c5a19b00ad3f",
+        "relation": "distinct",
+        "reason": "The left query concerns when police officers/soldiers can exchange their People's Public Security driver's license, whereas the right query concerns whether individuals can renew or re-issue licenses/certificates while their right to use is revoked/deprived."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7144,
+    "completion_tokens": 580,
+    "total_tokens": 7724,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1142
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.5
+}

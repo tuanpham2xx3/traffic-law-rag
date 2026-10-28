@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_1efc2730a8ff58550b9568b9",
+        "relation": "distinct",
+        "reason": "The left query asks about handling and instructions when registering an enforcement/debt-recovery vehicle that has unclear origin or lacks legal ownership documents (point a, clause 7, Article 33). The right query asks about the required dossier for registering a vehicle sold by an enforcement agency and the required document if the registration certificate is missing (point b, clause 7, Article 33)."
+      },
+      {
+        "id": "dedup_1f0ced204f36f7c9d79b00e3",
+        "relation": "duplicate",
+        "reason": "Both queries ask about the legal rule and obligations of a property owner when road drainage must pass through their property due to natural position under clause 3, Article 13 of LAW-DUONGBO-2024 (must provide an appropriate drainage passage and must not obstruct or block drainage)."
+      },
+      {
+        "id": "dedup_1f224f801bed705b2c248098",
+        "relation": "distinct",
+        "reason": "The left query asks about the purpose of impounding a vehicle prior to issuing a penalty decision under clause 1, Article 48 of Decree 168/2024. The right query asks about the purpose of impounding vehicles/documents under clause 2, Article 48 and the penalty for continuing to drive past the appointment date."
+      },
+      {
+        "id": "dedup_1f241082ad5db85beb7d41e3",
+        "relation": "distinct",
+        "reason": "The left query pertains to technical and emission inspection rules for motorcycles/mopeds, while the right query asks about the safety and loading requirements for carrying goods on motorcycles, mopeds, and primitive vehicles under Article 47 of LAW-TTATGTDB-2024."
+      },
+      {
+        "id": "dedup_1f7c1aa6f1cb6a4af58c3158",
+        "relation": "distinct",
+        "reason": "The left query addresses emission inspections for motorcycles and mopeds, whereas the right query concerns daytime signaling requirements when carrying cargo projecting beyond the front and rear of motorcycles, mopeds, or primitive vehicles."
+      },
+      {
+        "id": "dedup_1fb9f674569b869daad9dcc0",
+        "relation": "distinct",
+        "reason": "The left query concerns the revocation dossier for duty-free, temporarily imported, special zone vehicles or disassembled engines under clause 1, Article 25 of Circular 79/2024/TT-BCA. The right query concerns the handling and dossier requirement when a vehicle's registration dossier is found to be forged under clause 3, Article 25."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8680,
+    "completion_tokens": 709,
+    "total_tokens": 9389,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1923
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.03
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_6f79293c55357dbea2968eab",
+        "relation": "distinct",
+        "reason": "Left asks about the procedure and place of declaration for vehicle registration certificate and license plate recall, while Right asks about handling 3-digit or 4-digit license plates when undergoing license plate and registration certificate renewal/exchange."
+      },
+      {
+        "id": "dedup_6f7e2ffbbaa15a5d88de8f60",
+        "relation": "distinct",
+        "reason": "Left asks about the penalty for a driving training facility using practice vehicles without a practice vehicle permit, whereas Right asks about the penalty for tampering with data of practice time and distance monitoring devices."
+      },
+      {
+        "id": "dedup_6f881e3a4b363a0157211149",
+        "relation": "distinct",
+        "reason": "Left concerns the conditions and equipment required for off-site inspection of oversized motor vehicles, whereas Right asks about the deadline for the Department of Transport to verify and record the disposal of damaged certificate and stamp forms."
+      },
+      {
+        "id": "dedup_6fa3824ba6be3d4e72563da3",
+        "relation": "distinct",
+        "reason": "Left is a specific inquiry asking whether a specific inspection certificate has been received, while Right asks about the legal definition and eligible recipients for re-printing vehicle inspection certificates and stamps."
+      },
+      {
+        "id": "dedup_6fa69d5f7528d892583a4c9c",
+        "relation": "distinct",
+        "reason": "Left addresses the investor's responsibility to hand over project items and as-built drawings for connecting intersections, while Right addresses whether planned connecting intersections must follow Article 29 and how technical standards on intersection distances apply."
+      },
+      {
+        "id": "dedup_6fe17f0c5f98c9a1a1a823a1",
+        "relation": "distinct",
+        "reason": "Left asks about what must be done to re-inspect special-use vehicles/equipment that fail technical and environmental standards, whereas Right asks about the basis for determining extra costs when requesting off-site inspection."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7631,
+    "completion_tokens": 570,
+    "total_tokens": 8201,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1513
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.41
+}

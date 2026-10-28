@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_27388fc392430237547b43bc",
+        "relation": "uncertain",
+        "reason": "Left is a broad gold query merely referencing 'Điều 18 Luật Trật tự, an toàn giao thông đường bộ' without substantive factual context or provided source text. Without using remembered law, there is insufficient information to determine whether it overlaps with Right's query regarding connecting existing roads to road construction projects under Decree 165/2024."
+      },
+      {
+        "id": "dedup_274f482fbe2b04f094cf01b2",
+        "relation": "distinct",
+        "reason": "Left asks about how inspection fees are calculated for tanker and CNG/LPG fuel tanks having inspection cycles of 1 year or more, whereas Right asks about the basis for determining additional costs incurred when inspecting vehicles outside of the inspection station."
+      },
+      {
+        "id": "dedup_2762ff48cf271b753f4b44dc",
+        "relation": "distinct",
+        "reason": "Left asks about the responsibilities of a road safety audit consulting organization (tổ chức tư vấn thẩm tra) when carrying out an audit, whereas Right asks about the responsibilities of the road safety assessment entity (tổ chức/cá nhân thẩm định) specifically for operating roads."
+      },
+      {
+        "id": "dedup_2785bb32734420a1304afa12",
+        "relation": "distinct",
+        "reason": "Left asks about the fee rate for re-inspection conducted between 1 and 7 days after the initial inspection, whereas Right asks about the maximum service fee for re-inspection conducted on the same day."
+      },
+      {
+        "id": "dedup_278dad525a9988eacc96bdd0",
+        "relation": "distinct",
+        "reason": "Left addresses penalties for a motorbike running a red light without a driver's license, whereas Right addresses the administrative fine for a driver training center falsifying data on monitoring devices."
+      },
+      {
+        "id": "dedup_27c03bb51db20ecaf2818535",
+        "relation": "distinct",
+        "reason": "Left asks about the scope and subjects of mobilization (who and what vehicles/equipment the commander can mobilize) in urgent circumstances, whereas Right asks about the timing of returning mobilized assets and responsibility for compensating damages."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9501,
+    "completion_tokens": 615,
+    "total_tokens": 10116,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3211
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 35.94
+}

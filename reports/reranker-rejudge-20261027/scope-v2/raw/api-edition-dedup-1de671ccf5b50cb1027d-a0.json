@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_e52a5593947fb6a277fd786c",
+        "reason": "The left query asks which vehicle categories use green inspection certificates and stamps, while the right query asks for the fee for reprinting inspection certificates and stamps.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_e567a9fd20dc521c4e990622",
+        "reason": "The left query inquires about the reference regulations for exam duration and question sets for driver's license point recovery, whereas the right query asks about network connection requirements for computers used during the test.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_e57313b480e8047075ab1dfc",
+        "reason": "The left query concerns the inspection agency's required response for online emission inspection applications of motorcycles over 5 years old, whereas the right query concerns procedures for direct (in-person) inspection dossiers when incomplete or valid.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_e573740ee369461ea5d10940",
+        "reason": "The left query asks generally about Article 18 of the Law on Road Traffic Order and Safety, whereas the right query asks about the types of educational institutions integrating traffic law knowledge into their curricula (Article 6).",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_e57a3383e46fac3dce43d076",
+        "reason": "The left query asks about the purposes of establishing the intelligent transportation management system, while the right query asks about the functions of the intelligent transportation system management center regarding traffic coordination and road databases.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_e6643ccb942660efac4749dd",
+        "reason": "The left query asks about the effective timing of transitional provisions, while the right query asks about re-inspection requirements for special-use vehicles and equipment that fail inspection.",
+        "relation": "distinct"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6971,
+    "completion_tokens": 442,
+    "total_tokens": 7413,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1068
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.17
+}

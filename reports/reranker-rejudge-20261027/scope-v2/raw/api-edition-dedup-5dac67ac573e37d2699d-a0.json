@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_ff7fc839a63f771a5adeca6f",
+        "relation": "distinct",
+        "reason": "The left query asks for the basis used to determine additional costs incurred when requesting inspection outside the facility (actual costs and current regulations), whereas the right query asks for the specific list of additional costs that must be paid (accommodation, travel, equipment transport, etc.)."
+      },
+      {
+        "id": "dedup_ffa50d8e29adae8ae981ba0c",
+        "relation": "duplicate",
+        "reason": "Both queries ask for the fine amount imposed on a driver training institution for tampering with/falsifying data of the learner monitoring device under the same legal provision (from 20,000,000 to 30,000,000 VND)."
+      },
+      {
+        "id": "dedup_fff087ddd020c3dc4118f515",
+        "relation": "distinct",
+        "reason": "The queries address different factual cases and legal rules under Article 32: the left query asks about the procedure and resolution after 30 days when documentation of transfer is missing (Point b), whereas the right query asks about the time limit to draw up an administrative violation record when full transfer documentation is present (Point a)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6047,
+    "completion_tokens": 339,
+    "total_tokens": 6386,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1185
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.61
+}

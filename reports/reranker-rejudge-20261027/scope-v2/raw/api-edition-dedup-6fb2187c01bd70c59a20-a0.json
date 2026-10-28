@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_9e7835526dab7952a9aa480c",
+        "relation": "distinct",
+        "reason": "The left query asks about the types of information collected by traffic surveillance cameras and their purposes, whereas the right query asks about the information traffic police must provide regarding expressways and to which parties."
+      },
+      {
+        "id": "dedup_9e819b4b8cf73b84c2c1b5a8",
+        "relation": "distinct",
+        "reason": "The left query asks about the classification/types of parking lots, while the right query asks about the purposes/tasks for which competent authorities use vehicle weight control facilities on roads."
+      },
+      {
+        "id": "dedup_9eaf0cf4b337e7b8bdb54bd4",
+        "relation": "distinct",
+        "reason": "The left query asks about the starting point of two 30-day time limits and corresponding required procedures for vehicle info changes or ownership transfer, whereas the right query asks specifically about the required content of the ownership transfer document when selling a vehicle with an auctioned license plate."
+      },
+      {
+        "id": "dedup_9eb2d55d60142e7f9f20f865",
+        "relation": "distinct",
+        "reason": "Although citing the same legal provision (Clause 3, Article 32, Circular 79/2024/TT-BCA), the left query asks for the time limit to draw up an administrative violation record, while the right query asks about the capacity in which the current vehicle user signs that record."
+      },
+      {
+        "id": "dedup_9ed59a1a4831f45ab2eaf1b9",
+        "relation": "distinct",
+        "reason": "The left query concerns additional labor cost surcharges for requesting vehicle inspection outside working hours or on holidays, while the right query asks for the specific price of creating vehicle records for vehicles exempt from first-time inspection."
+      },
+      {
+        "id": "dedup_9edc6c2f46b49ebd520f0c0c",
+        "relation": "distinct",
+        "reason": "The left query asks which taxes and fees are excluded from the maximum and specific motor vehicle inspection service prices, whereas the right query asks for the exact service price of reprinting inspection certificates and stamps."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7568,
+    "completion_tokens": 598,
+    "total_tokens": 8166,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1613
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 21.61
+}

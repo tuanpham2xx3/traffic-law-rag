@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_7000cfa61cf708d6cedfaa59",
+        "relation": "distinct",
+        "reason": "The left query asks about the basis for an inspection center to pay costs related to printing and issuing inspection blanks, while the right query asks about the timing and submission channel for requesting those blanks."
+      },
+      {
+        "id": "dedup_701af46b8a8920173431b0a7",
+        "relation": "distinct",
+        "reason": "The left query asks whether a vehicle must be inspected at its place of registration, whereas the right query asks about the administrative fine imposed on an inspection center that fails to maintain required business conditions."
+      },
+      {
+        "id": "dedup_70282a1b7b1e3caa76a7d569",
+        "relation": "distinct",
+        "reason": "The left query inquires about which regulation applies to the revocation dossier for specific categories of vehicles, whereas the right query asks about the validity period and extension rules for temporary registration certificates during revocation."
+      },
+      {
+        "id": "dedup_703940b178fef590f565d217",
+        "relation": "distinct",
+        "reason": "The left query asks which legal documents regulate the invoices used by inspection units, while the right query asks for the specific service price of re-issuing inspection certificates and stamps."
+      },
+      {
+        "id": "dedup_7055500513856f4853730158",
+        "relation": "distinct",
+        "reason": "The left query asks about the deadline for a vehicle owner to complete registration and license plate revocation upon selling a vehicle, whereas the right query asks about additional documents required when revoking registration for diplomatic/consular vehicles."
+      },
+      {
+        "id": "dedup_706b7c482425189326075bd3",
+        "relation": "distinct",
+        "reason": "The left query asks about the applicable legal system and international treaties for foreign right-hand drive vehicles, while the right query asks about the requirement to arrange guide vehicles and ensure safety for such vehicles."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8537,
+    "completion_tokens": 561,
+    "total_tokens": 9098,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1690
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.28
+}

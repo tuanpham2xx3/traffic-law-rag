@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_48::khoan_1::diem_b::1026",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ, rõ ràng về thẩm quyền, mục đích và danh mục cụ thể các điểm, khoản tại Điều 7 được phép tạm giữ phương tiện trước khi ra quyết định xử phạt.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_14a86042384715a4"
+            ],
+            "reason": "Nội dung atom trích dẫn chính xác, đầy đủ chủ thể, mục đích và điều kiện từ đoạn văn bản; đã được bao quát hoàn toàn bởi câu hỏi coverage_14a86042384715a4."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_48::khoan_1::diem_dd::1029",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về thẩm quyền, mục đích tạm giữ phương tiện trước khi ra quyết định xử phạt đối với các hành vi vi phạm tại Điều 12 kèm điều kiện cụ thể.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0406"
+            ],
+            "reason": "Atom trích xuất chính xác theo nội dung văn bản nguồn, điều kiện tạm giữ đối với vi phạm tại Điều 12 đã được bao quát bởi câu hỏi s500_0406."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 18200,
+    "completion_tokens": 462,
+    "total_tokens": 18662,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2145
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.67
+}

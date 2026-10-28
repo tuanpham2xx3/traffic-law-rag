@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_db29aa60d3fb0c5cad1360ff",
+        "relation": "distinct",
+        "reason": "The left question asks for the definition/concept of reprinting vehicle inspection certificates and stamps, whereas the right question asks for the specific service fee/cost for this reprinting."
+      },
+      {
+        "id": "dedup_db5c38d3069a9eaea3bbfc23",
+        "relation": "distinct",
+        "reason": "The left question asks whether the identification license plate is retained during vehicle registration/plate exchange procedures, while the right question asks for the time limit to resolve vehicle registration/plate revocation procedures when holding transfer documents from the owner and last seller."
+      },
+      {
+        "id": "dedup_db63aae8252b4c6a2e3cb8bc",
+        "relation": "distinct",
+        "reason": "The left question concerns the responsibilities of road managers/users upon detecting damage and what maintenance consists of, whereas the right question concerns the responsibilities of traffic police upon detecting safety risks to road works."
+      },
+      {
+        "id": "dedup_db8d1b56d968b6e0edea40d7",
+        "relation": "distinct",
+        "reason": "The questions address different time conditions and legal pricing rules: the left asks for the fee when re-inspecting after 7 days from the initial test (100% initial fee), while the right asks for the fee when re-inspecting after 1 day and within 7 days (50% fee)."
+      },
+      {
+        "id": "dedup_dba0a98f34ee1c84d3655b12",
+        "relation": "distinct",
+        "reason": "The left question asks for the administrative fine for driving test centers lacking functional surveillance cameras, whereas the right question asks which authority is competent to promulgate national technical regulations for driving test centers."
+      },
+      {
+        "id": "dedup_dba88efb19434c99e50878c4",
+        "relation": "distinct",
+        "reason": "The left question addresses the purpose of temporary detention of vehicles/papers in administrative violations and penalties for driving past the settlement deadline, whereas the right question asks what items can be temporarily detained when investigating a road traffic accident without criminal signs."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8219,
+    "completion_tokens": 586,
+    "total_tokens": 8805,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1441
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.31
+}

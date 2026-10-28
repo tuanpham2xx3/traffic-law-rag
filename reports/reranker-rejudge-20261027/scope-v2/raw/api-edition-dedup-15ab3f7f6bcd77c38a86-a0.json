@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_084dc421015068f26dc29176",
+        "relation": "distinct",
+        "reason": "The left query asks about the handling and dossier requirement when a vehicle's registration dossier is found to be forged, whereas the right query asks which document is recalled upon the transfer of a vehicle with an auctioned license plate."
+      },
+      {
+        "id": "dedup_087185dfcbc173c22ed4742f",
+        "relation": "distinct",
+        "reason": "The left query concerns the responsibilities of the road safety appraisal entity after receiving an inspection report before bringing a road into operation, while the right query concerns the safety audit consultant consulting local residents on traffic order/safety."
+      },
+      {
+        "id": "dedup_089f3fc9edb248837a595443",
+        "relation": "distinct",
+        "reason": "The left query asks about the basis for an inspection facility paying costs related to printing/issuing inspection certificates and stamps, whereas the right query asks about extra fees paid by clients when requesting off-site motor vehicle inspection."
+      },
+      {
+        "id": "dedup_08acb4f84e096d84c9d81485",
+        "relation": "distinct",
+        "reason": "The left query asks about the components that make up a road under the Road Law, while the right query asks about actions required regarding the scene and deceased body in a fatal road traffic accident."
+      },
+      {
+        "id": "dedup_08f1f5c36c1d6f1fed8a0e6d",
+        "relation": "distinct",
+        "reason": "The left query asks about handover procedures for intersection construction items and as-built drawings, whereas the right query asks about exceptions to the frontage road construction obligations of industrial and urban developers."
+      },
+      {
+        "id": "dedup_090a3237a74ebcc5de027d09",
+        "relation": "distinct",
+        "reason": "The left query concerns penalties for operating a motorcycle without a driver's license, whereas the right query concerns penalties for transporting cargo exceeding size limits without a valid circulation permit."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7123,
+    "completion_tokens": 566,
+    "total_tokens": 7689,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1167
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.39
+}

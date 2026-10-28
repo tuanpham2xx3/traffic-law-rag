@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0464",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible đầy đủ thông tin để trả lời cả hai nội dung được hỏi: trong phạm vi quản lý thì Cảnh sát giao thông có trách nhiệm xử lý, khắc phục; trường hợp kiến nghị thì kiến nghị cơ quan quản lý đường bộ, người quản lý, sử dụng đường bộ xử lý, khắc phục kịp thời. Câu trả lời chính xác và bám sát phạm vi câu hỏi.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0465",
+        "supported": false,
+        "complete_scope": false,
+        "reason": "source_visible bắt đầu bằng khoản 2 quy định nhiệm vụ 'Thanh tra, kiểm tra, xử lý vi phạm pháp luật...' nhưng hoàn toàn thiếu chủ thể 'Thanh tra đường bộ'. Chủ thể này chỉ xuất hiện ở phần mở đầu của Điều 83 nằm ngoài source_visible (trong sibling context). Do đó source_visible một mình không đủ căn cứ xác định chủ thể được hỏi.",
+        "defect": "Thiếu chủ thể Thanh tra đường bộ trong source_visible"
+      },
+      {
+        "id": "s500_0466",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible quy định rõ ràng và trực tiếp: 'Đối với tai nạn giao thông đường bộ có dấu hiệu tội phạm, việc điều tra, giải quyết thực hiện theo quy định của pháp luật về hình sự và pháp luật về tố tụng hình sự.' Nội dung này đầy đủ và độc lập với các điểm quy định về trường hợp chưa xác định có dấu hiệu tội phạm.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12031,
+    "completion_tokens": 427,
+    "total_tokens": 12458,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3858
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 33.74
+}

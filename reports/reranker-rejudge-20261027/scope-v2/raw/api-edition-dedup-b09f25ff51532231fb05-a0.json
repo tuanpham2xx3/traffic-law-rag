@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_e044f124c516805525088b46",
+        "relation": "distinct",
+        "reason": "Left query asks about administrative fines for motor vehicle inspection centers failing to maintain required business conditions (Nghị định 168/2024/NĐ-CP), while right query asks about the service fee for re-issuing an inspection certificate and stamp (Thông tư 11/2024/TT-BGTVT)."
+      },
+      {
+        "id": "dedup_e058686b0f84cfac7abc7908",
+        "relation": "distinct",
+        "reason": "Left query asks about what constitutes 'road' under the Road Law, while right query asks about the authority of traffic police to temporarily suspend traffic on a road under the Law on Road Traffic Order and Safety."
+      },
+      {
+        "id": "dedup_e0649885e224a4d8a1474ea9",
+        "relation": "distinct",
+        "reason": "Both cite Article 25 of Circular 79/2024/TT-BCA, but left query asks about handling cases of forged dossiers or illegally modified engine/chassis numbers (Clause 3), whereas right query asks about additional required documents when revoking registration/plates for diplomatic or consular missions (Clause 1)."
+      },
+      {
+        "id": "dedup_e075361e9f6cb64d4acd90dc",
+        "relation": "distinct",
+        "reason": "Left query asks for the legal definition of 'road traffic vehicle operators', whereas right query asks about the legal obligation and exceptions for an operator involved in an accident to remain at the scene."
+      },
+      {
+        "id": "dedup_e0a2803b50a5ccbbe2b325f2",
+        "relation": "distinct",
+        "reason": "Left query asks about the effective time of transitional provisions, while right query asks about the compensation and return procedures for mobilized civilian vehicles and equipment under Article 68 of the Law on Road Traffic Order and Safety."
+      },
+      {
+        "id": "dedup_e0aa3198341729e971cd83b5",
+        "relation": "distinct",
+        "reason": "Both cite Article 3 of Circular 11/2024/TT-BGTVT, but left query asks which vehicle categories fall under 'motor vehicles exempt from first inspection' (Clause 1), whereas right query asks for the definition of 'establishing vehicle dossiers' for such vehicles (Clause 2)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7397,
+    "completion_tokens": 543,
+    "total_tokens": 7940,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1223
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.14
+}

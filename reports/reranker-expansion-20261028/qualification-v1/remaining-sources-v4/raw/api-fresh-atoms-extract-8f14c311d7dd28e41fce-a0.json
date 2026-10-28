@@ -1,0 +1,108 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-65-2024-BCA::dieu_5::khoan_1::diem_c::0015",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng biện pháp lưu trữ thông tin người dự kiểm tra khi nơi kiểm tra chưa có kết nối mạng WAN.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Trường hợp máy tính tại nơi kiểm tra chưa có kết nối mạng WAN theo quy định thì cơ quan có thẩm quyền kiểm tra sử dụng thiết bị có chức năng lưu trữ thông tin bảo đảm an ninh, an toàn để lưu trữ thông tin của người dự kiểm tra phục vụ việc tổ chức kiểm tra.",
+            "quote": "Trường hợp máy tính tại nơi kiểm tra chưa có kết nối mạng WAN theo quy định tại điểm a khoản 1 Điều này thì cơ quan có thẩm quyền kiểm tra sử dụng thiết bị có chức năng lưu trữ thông tin bảo đảm an ninh, an toàn để lưu trữ thông tin của người dự kiểm tra phục vụ việc tổ chức kiểm tra.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0035"
+            ],
+            "topic": "license_points",
+            "intent": "xác định phương án lưu trữ thông tin người dự kiểm tra khi máy tính tại nơi kiểm tra chưa có kết nối mạng WAN",
+            "subject": "cơ quan có thẩm quyền kiểm tra",
+            "vehicle": "unknown",
+            "conditions": "máy tính tại nơi kiểm tra chưa có kết nối mạng WAN theo quy định",
+            "exceptions": "unknown",
+            "risk": "normal",
+            "reason": "Nội dung quy định đã được phản ánh đầy đủ trong câu hỏi s500_0035."
+          }
+        ]
+      },
+      {
+        "id": "TT-65-2024-BCA::dieu_9::0050",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định cụ thể nguồn kinh phí tổ chức kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Kinh phí tổ chức kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được bố trí từ khoản thu tiền xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và tiền đấu giá biển số xe sau khi nộp vào ngân sách nhà nước, được quản lý, sử dụng theo quy định của pháp luật.",
+            "quote": "Kinh phí tổ chức kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được bố trí từ khoản thu tiền xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và tiền đấu giá biển số xe sau khi nộp vào ngân sách nhà nước, được quản lý, sử dụng theo quy định của pháp luật.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0021"
+            ],
+            "topic": "fees",
+            "intent": "xác định nguồn kinh phí tổ chức kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ",
+            "subject": "unknown",
+            "vehicle": "unknown",
+            "conditions": "sau khi nộp vào ngân sách nhà nước",
+            "exceptions": "unknown",
+            "risk": "normal",
+            "reason": "Nguồn bố trí kinh phí từ tiền phạt và đấu giá biển số xe đã được bao quát tại câu hỏi s500_0021."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_20::khoan_1::0148",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định cụ thể các bước thực hiện dịch vụ công trực tuyến một phần/trực tiếp để đổi chứng nhận đăng ký, biển số xe và trường hợp bắt buộc mang xe đến kiểm tra.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Khi thực hiện dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe để đổi chứng nhận đăng ký xe, biển số xe, chủ xe kê khai giấy khai đăng ký xe theo quy định tại Điều 9, nộp hồ sơ đổi theo quy định tại Điều 19 và nộp lệ phí theo quy định.",
+            "quote": "Thực hiện dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe: Chủ xe kê khai giấy khai đăng ký xe theo quy định tại\nĐiều 9 Thông tư này, nộp hồ sơ đổi chứng nhận đăng ký xe, biển số xe theo quy định tại Điều 19 Thông tư này và nộp lệ phí theo quy định.",
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_21c17635937871b7"
+            ],
+            "topic": "registration",
+            "intent": "thực hiện thủ tục đổi chứng nhận đăng ký xe, biển số xe theo hình thức dịch vụ công trực tuyến một phần hoặc trực tiếp",
+            "subject": "chủ xe",
+            "vehicle": "unknown",
+            "conditions": "thực hiện dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe",
+            "exceptions": "unknown",
+            "risk": "normal",
+            "reason": "Nội dung thủ tục nộp hồ sơ, kê khai và nộp lệ phí đã được bao quát trong câu hỏi coverage_21c17635937871b7."
+          },
+          {
+            "fact": "Khi làm thủ tục đổi chứng nhận đăng ký xe, biển số xe, trường hợp xe cải tạo, thay đổi màu sơn thì chủ xe phải mang xe đến để kiểm tra.",
+            "quote": "Trường hợp xe cải tạo, thay đổi màu sơn, chủ xe phải mang xe đến để kiểm tra.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0266"
+            ],
+            "topic": "registration",
+            "intent": "xác định trường hợp chủ xe phải mang xe đến kiểm tra khi làm thủ tục đổi chứng nhận đăng ký xe, biển số xe",
+            "subject": "chủ xe",
+            "vehicle": "xe cải tạo, xe thay đổi màu sơn",
+            "conditions": "xe cải tạo, thay đổi màu sơn",
+            "exceptions": "unknown",
+            "risk": "normal",
+            "reason": "Trường hợp xe cải tạo, đổi màu sơn phải mang xe đến kiểm tra đã được bao quát trong câu hỏi s500_0266."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14592,
+    "completion_tokens": 1628,
+    "total_tokens": 16220,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2643
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 31.12
+}

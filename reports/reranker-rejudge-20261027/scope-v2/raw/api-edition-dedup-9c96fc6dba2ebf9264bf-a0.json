@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_9073505690015bb29d621e62",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có đối tượng và nội dung điều chỉnh hoàn toàn khác nhau: bên trái hỏi về tài liệu kiểm tra chất lượng lưu trữ trong hồ sơ phương tiện nhập khẩu, bên phải hỏi về mức phạt tiền đối với cơ sở nhập khẩu sử dụng tài liệu giả trong kiểm tra, chứng nhận."
+      },
+      {
+        "id": "dedup_908018d3566088734447b5a5",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi đề cập đến điều kiện nhân sự thẩm tra viên cho các loại dự án khác nhau: bên trái áp dụng cho dự án quan trọng quốc gia, dự án nhóm A và nhóm B (tối thiểu 10 người), bên phải áp dụng cho dự án nhóm C và công trình đường bộ đang khai thác (tối thiểu 05 người)."
+      },
+      {
+        "id": "dedup_909fb1c952d32e1b9b0e22a1",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hướng tới hai hành vi vi phạm và mức phạt khác nhau: bên trái hỏi về lỗi chở hàng vượt quá kích thước giới hạn xếp hàng hóa (phạt từ 8 - 10 triệu đồng), bên phải hỏi về lỗi quá tải trọng đường bộ từ trên 20% đến 50% (phạt từ 13 - 15 triệu đồng)."
+      },
+      {
+        "id": "dedup_90eea054291446dcc2b3c358",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hỏi về các nội dung pháp lý khác nhau trong giải quyết tai nạn giao thông: bên trái hỏi về cơ quan có thẩm quyền cần thông báo vụ tai nạn, bên phải hỏi về các loại giấy tờ, phương tiện, đồ vật được tạm giữ khi chưa có dấu hiệu tội phạm."
+      },
+      {
+        "id": "dedup_9136c49ff971487e6f717471",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hỏi về hai quy định khác nhau tại Điều 27 Nghị định 165/2024/NĐ-CP: bên trái hỏi về trường hợp loại trừ trách nhiệm xây dựng đường gom của chủ đầu tư khu công nghiệp/khu đô thị, bên phải hỏi về việc áp dụng quy định đối với nút giao đấu nối đã có trong quy hoạch."
+      },
+      {
+        "id": "dedup_9149a3fe3ec143acf0e8eee4",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hỏi về hai quy trình hoàn toàn khác nhau của cơ sở đăng kiểm: bên trái hỏi về các loại khiếm khuyết dẫn đến việc phải cắt góc giấy chứng nhận kiểm định, bên phải hỏi về thời gian gửi văn bản đề nghị cấp định kỳ phôi giấy chứng nhận và tem kiểm định."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8197,
+    "completion_tokens": 750,
+    "total_tokens": 8947,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1298
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.72
+}

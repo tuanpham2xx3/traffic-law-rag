@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-DUONGBO-2024::dieu_23::khoan_8::diem_b::0249",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ trách nhiệm của người quản lý, sử dụng công trình đường bộ đối với hệ thống báo hiệu đường bộ trong phạm vi được giao quản lý.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0432"
+            ],
+            "reason": "Nội dung trách nhiệm quản lý, sử dụng, rà soát, điều chỉnh, bổ sung, thay thế báo hiệu đường bộ được trích xuất chính xác theo đoạn văn và đã được bao hàm trọn vẹn trong câu hỏi s500_0432."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_33::khoan_2::diem_c::0356",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về trách nhiệm và thẩm quyền của cơ quan có thẩm quyền khi thi công sửa chữa mặt cầu đường bộ đi chung hoặc giao cắt với đường sắt.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0125"
+            ],
+            "reason": "Atom trích xuất đầy đủ, chính xác điều kiện và thẩm quyền cấp phép, hướng dẫn, kiểm tra thi công bảo đảm an toàn; nội dung này đã được hỏi và trả lời đầy đủ tại câu hỏi s500_0125."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11501,
+    "completion_tokens": 464,
+    "total_tokens": 11965,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1597
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 16.34
+}

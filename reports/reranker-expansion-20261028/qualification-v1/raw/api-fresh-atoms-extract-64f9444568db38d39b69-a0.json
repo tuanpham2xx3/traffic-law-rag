@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_a::0539",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ, rõ ràng về chủ thể và trách nhiệm xử lý tại hiện trường cùng nghĩa vụ báo tin khi xảy ra tai nạn giao thông đường bộ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm dừng ngay phương tiện, cảnh báo nguy hiểm, giữ nguyên hiện trường, trợ giúp người bị nạn và báo tin cho cơ quan Công an, cơ sở khám bệnh, chữa bệnh hoặc Ủy ban nhân dân nơi gần nhất.",
+            "quote": "1. Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm sau đây:\n\na) Dừng ngay phương tiện, cảnh báo nguy hiểm, giữ nguyên hiện trường, trợ giúp người bị nạn và báo tin cho cơ quan Công an, cơ sở khám bệnh, chữa bệnh hoặc Ủy ban nhân dân nơi gần nhất;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0494"
+            ],
+            "topic": "traffic_rules",
+            "intent": "trách nhiệm xử lý tại hiện trường và báo tin của người gây tai nạn hoặc người liên quan đến vụ tai nạn giao thông",
+            "subject": "người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ",
+            "vehicle": "phương tiện tham gia giao thông đường bộ",
+            "conditions": "khi gây ra tai nạn giao thông đường bộ hoặc là người liên quan đến vụ tai nạn giao thông đường bộ",
+            "exceptions": "không có",
+            "risk": "normal",
+            "reason": "Đã được bao phủ bởi câu hỏi s500_0494 về trách nhiệm dừng phương tiện, cảnh báo nguy hiểm, giữ nguyên hiện trường, trợ giúp người bị nạn và báo tin cho cơ quan Công an, cơ sở y tế hoặc UBND nơi gần nhất."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_c::0541",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ trách nhiệm cung cấp thông tin của người điều khiển phương tiện gây tai nạn và người liên quan cho cơ quan có thẩm quyền.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm cung cấp thông tin xác định danh tính về bản thân, người liên quan đến vụ tai nạn giao thông đường bộ và thông tin liên quan của vụ tai nạn giao thông đường bộ cho cơ quan có thẩm quyền.",
+            "quote": "1. Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm sau đây:\n\nc) Cung cấp thông tin xác định danh tính về bản thân, người liên quan đến vụ tai nạn giao thông đường bộ và thông tin liên quan của vụ tai nạn giao thông đường bộ cho cơ quan có thẩm quyền.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0211"
+            ],
+            "topic": "traffic_rules",
+            "intent": "trách nhiệm cung cấp thông tin danh tính và thông tin vụ việc cho cơ quan có thẩm quyền khi xảy ra tai nạn giao thông",
+            "subject": "người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ",
+            "vehicle": "phương tiện tham gia giao thông đường bộ",
+            "conditions": "khi xảy ra vụ tai nạn giao thông đường bộ",
+            "exceptions": "không có",
+            "risk": "normal",
+            "reason": "Đã được bao phủ bởi câu hỏi s500_0211 về thông tin xác định danh tính và thông tin liên quan vụ tai nạn mà người gây tai nạn và người liên quan phải cung cấp cho cơ quan có thẩm quyền."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_81::khoan_3::0552",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 3 quy định rõ ràng trách nhiệm của cơ sở khám bệnh, chữa bệnh khi tiếp nhận cấp cứu ban đầu người bị tai nạn giao thông đường bộ.",
+        "more_atoms_possible": true,
+        "atoms": [
+          {
+            "fact": "Cơ sở khám bệnh, chữa bệnh cấp cứu ban đầu người bị tai nạn do tai nạn giao thông đường bộ có trách nhiệm thực hiện xét nghiệm nồng độ cồn, chất ma túy hoặc các chất kích thích khác trong máu của người điều khiển phương tiện tham gia giao thông đường bộ.",
+            "quote": "thực hiện xét nghiệm nồng độ cồn, chất ma túy hoặc các chất kích thích khác trong máu của người điều khiển phương tiện tham gia giao thông đường bộ.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "traffic_rules",
+            "intent": "nghĩa vụ xét nghiệm cồn và ma túy trong máu người lái xe tại cơ sở y tế cấp cứu ban đầu",
+            "subject": "cơ sở khám bệnh, chữa bệnh cấp cứu ban đầu người bị tai nạn do tai nạn giao thông đường bộ",
+            "vehicle": "phương tiện tham gia giao thông đường bộ",
+            "conditions": "khi cấp cứu ban đầu người bị tai nạn do tai nạn giao thông đường bộ",
+            "exceptions": "cơ sở khám bệnh, chữa bệnh không đủ điều kiện xét nghiệm thì phải lấy mẫu máu bảo quản và chuyển mẫu máu theo đúng quy định đến cơ sở xét nghiệm",
+            "risk": "normal",
+            "reason": "Quy định về nghĩa vụ thực hiện xét nghiệm nồng độ cồn, ma túy hoặc chất kích thích khác trong máu người lái xe của cơ sở y tế cấp cứu ban đầu là quy tắc mới, chưa được bao phủ bởi các câu hỏi hiện có (s500_0180 và s500_0308 chỉ đề cập trường hợp cơ sở không đủ điều kiện xét nghiệm)."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 42319,
+    "completion_tokens": 1613,
+    "total_tokens": 43932,
+    "completion_tokens_details": {
+      "reasoning_tokens": 29144
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 221.05
+}

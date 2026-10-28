@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_47::khoan_1::0501",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định cụ thể trách nhiệm lập hồ sơ điều chỉnh dự án của nhà đầu tư hiện hữu và căn cứ pháp luật điều chỉnh chủ trương đầu tư, dự án, thiết kế, dự toán.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0379"
+            ],
+            "reason": "Nội dung trách nhiệm lập hồ sơ điều chỉnh dự án của nhà đầu tư hiện hữu đã được bao hàm đầy đủ trong câu hỏi s500_0379."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định về việc áp dụng pháp luật PPP và pháp luật về xây dựng cho việc điều chỉnh chủ trương đầu tư, dự án, phê duyệt thiết kế, dự toán chưa có trong danh sách câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_47::khoan_2::diem_a::0502",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích xác định rõ căn cứ tổ chức lựa chọn nhà đầu tư và yêu cầu cụ thể về năng lực, kinh nghiệm đối với nhà đầu tư hiện hữu.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0324"
+            ],
+            "reason": "Căn cứ lựa chọn nhà đầu tư theo phê duyệt dự án điều chỉnh, thiết kế, dự toán đã được bao hàm bởi câu hỏi s500_0324."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0324"
+            ],
+            "reason": "Yêu cầu về năng lực, kinh nghiệm, tư cách hợp lệ đối với nhà đầu tư hiện hữu đã được bao hàm đầy đủ trong câu hỏi s500_0324."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14883,
+    "completion_tokens": 613,
+    "total_tokens": 15496,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2156
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.92
+}

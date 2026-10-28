@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_b3b71d2befd73cbfd700c2a0",
+        "relation": "distinct",
+        "reason": "Left asks about the responsibilities of a traffic safety audit consulting organization, while right asks about the specific skills a training curriculum must equip road traffic safety auditors with."
+      },
+      {
+        "id": "dedup_b3d1a7f58552abf347270164",
+        "relation": "distinct",
+        "reason": "Left addresses the method of storing candidate data when computers at a testing site lack WAN connection, while right concerns consulting local residents during a road traffic safety audit."
+      },
+      {
+        "id": "dedup_b4105d7d82e57be8ec02d04e",
+        "relation": "distinct",
+        "reason": "Left inquires about legal documents governing service invoices for vehicle inspection units, whereas right asks for the specific price of vehicle file creation for vehicles exempt from initial inspection."
+      },
+      {
+        "id": "dedup_b4539b0ffd24b5653807dd4d",
+        "relation": "distinct",
+        "reason": "Left inquires about who is eligible to take traffic safety legal knowledge tests to restore license points, whereas right asks about inter-ministerial coordination to integrate traffic safety knowledge into educational curricula."
+      },
+      {
+        "id": "dedup_b468550cecf0465830e2ca38",
+        "relation": "distinct",
+        "reason": "Left asks about required vehicle and documentation procedures for emission testing of motorcycles over 5 years old, whereas right asks about minimum facility area standards per measuring equipment at fixed emission inspection stations."
+      },
+      {
+        "id": "dedup_b4d30531e2cf2496f06a8228",
+        "relation": "distinct",
+        "reason": "Left asks about administrative fines for operating an overloaded vehicle exceeding road limits by over 50%, whereas right inquires about rules for suspending integrated driver's licenses when operating motorcycles."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7171,
+    "completion_tokens": 421,
+    "total_tokens": 7592,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1073
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.64
+}

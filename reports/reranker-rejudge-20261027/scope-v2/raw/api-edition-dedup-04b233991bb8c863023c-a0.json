@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_1887cb102624de8c629575ba",
+        "relation": "distinct",
+        "reason": "Left asks about the purpose and function of kilometre posts (cột Km) on roads (khoản 5 Điều 23 Luật Đường bộ), while Right asks about the scope of responsibility of project investors in designing and installing road signs (khoản 8 Điều 23 Luật Đường bộ)."
+      },
+      {
+        "id": "dedup_1889f4bdf7adcbb4b5a1d138",
+        "relation": "distinct",
+        "reason": "Left asks about when traffic police can temporarily suspend traffic on a road due to safety risks (Điều 79 Luật Trật tự, an toàn giao thông đường bộ), while Right asks about on-site information collection required by traffic safety inspection consultants (Điều 34 Nghị định 165/2024/NĐ-CP)."
+      },
+      {
+        "id": "dedup_188decab7cb2e43272db828e",
+        "relation": "distinct",
+        "reason": "Although both relate to the validity period of temporary vehicle registration under khoản 2 Điều 24 Thông tư 79/2024/TT-BCA, they target distinct vehicle categories: Left asks about foreign-registered vehicles permitted into Vietnam to attend conferences, whereas Right asks about vehicles serving events organized by the Party or State."
+      },
+      {
+        "id": "dedup_18a9ff458cf8ad9e7b7fa47f",
+        "relation": "distinct",
+        "reason": "Left inquires about the contents of traffic management plans during road construction on operating routes, while Right inquires about compensation and return procedures when mobilized civilian equipment is damaged under Điều 68 Luật Trật tự, an toàn giao thông đường bộ."
+      },
+      {
+        "id": "dedup_18aa82e8fd591f2a1f4c1fca",
+        "relation": "distinct",
+        "reason": "Left asks about exceptions to the obligation of developers to build frontage roads (khoản 5 điểm b Điều 27 Nghị định 165/2024/NĐ-CP), whereas Right asks about which roads must be used for connection when direct connection to a road project is unsafe (khoản 4 điểm c Điều 27 Nghị định 165/2024/NĐ-CP)."
+      },
+      {
+        "id": "dedup_18ab5bd72060b09c8ab4a7f5",
+        "relation": "distinct",
+        "reason": "Left asks about using drivers whose licenses have run out of points and employer liability for damages, whereas Right asks about the cargo hirer's obligations regarding packaging and handover under Điều 64 Luật Đường bộ."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8175,
+    "completion_tokens": 699,
+    "total_tokens": 8874,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2162
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 25.25
+}

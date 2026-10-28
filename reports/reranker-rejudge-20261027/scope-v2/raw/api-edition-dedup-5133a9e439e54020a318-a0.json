@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_4e23976cc44891cf6901f698",
+        "relation": "distinct",
+        "reason": "The queries target completely different violations and legal provisions: Left asks about penalties for operating specialized machines without a license/certificate or with a point-exhausted license under Điều 19 Nghị định 168/2024/NĐ-CP, whereas Right asks about penalties for carrying oversized cargo exceeding road clearance without a valid permit under Điều 34 Nghị định 168/2024/NĐ-CP."
+      },
+      {
+        "id": "dedup_4e24f05d3fb77669414ee1d7",
+        "relation": "distinct",
+        "reason": "Although both queries reference Điều 25 khoản 3 Thông tư 79/2024/TT-BCA, they specify different combinations of conditional triggers: Left asks about fraudulent vehicle dossiers or illegally altered chassis/engine numbers, whereas Right asks about improperly issued license plates or fraudulent vehicle dossiers."
+      },
+      {
+        "id": "dedup_4e5a1eac3012131023f70a1b",
+        "relation": "distinct",
+        "reason": "The queries address entirely different legal matters: Left asks about the maximum time limit to issue or exchange a vehicle registration certificate, while Right asks about specific circumstances where the vehicle must be physically brought in for inspection during an exchange procedure."
+      },
+      {
+        "id": "dedup_4e652212c16eddd4b93a57ca",
+        "relation": "distinct",
+        "reason": "The queries differ in subject vehicle, timeframe, and applicable fee: Left concerns motor vehicles re-inspected between 1 and 7 days (50% fee), whereas Right concerns specialized machinery re-inspected after more than 7 days (100% initial fee)."
+      },
+      {
+        "id": "dedup_4ea16845776549d333b14522",
+        "relation": "distinct",
+        "reason": "The queries ask about different provisions of Điều 27 Nghị định 165/2024/NĐ-CP: Left asks about exceptions to the responsibility of industrial/urban zone developers to build frontage roads (khoản 5b), while Right asks about other circumstances and purposes requiring road construction projects to build frontage, side, or branch roads (khoản 3c)."
+      },
+      {
+        "id": "dedup_4ee1a0edef974f262c2aaf38",
+        "relation": "distinct",
+        "reason": "The queries address completely different subjects: Left asks about the statutory responsibilities of safety audit consulting organizations during audits, whereas Right asks about the required curriculum content and skills to be trained under auditor training programs pursuant to Điều 43 khoản 1 Nghị định 165/2024/NĐ-CP."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 10952,
+    "completion_tokens": 727,
+    "total_tokens": 11679,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4530
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 42.44
+}

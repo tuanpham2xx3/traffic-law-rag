@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_ed839acedaef048f7e776f8a",
+        "relation": "distinct",
+        "reason": "Left asks about the validity period of special-use vehicle registration certificates issued before 01/01/2025, whereas right asks about the administrative fine for operating a special-use vehicle without a certificate or driving license."
+      },
+      {
+        "id": "dedup_ed998cb50c9fb0d94c1875aa",
+        "relation": "distinct",
+        "reason": "Left asks about the revocation procedure for expired or unauthorized professional licenses/certificates, whereas right asks about the fee calculation for inspecting only the lifting component of lifting equipment."
+      },
+      {
+        "id": "dedup_eda48e55a06b6f05dded40d3",
+        "relation": "distinct",
+        "reason": "Left addresses concurrent administrative violations entailing both license suspension and point deduction, whereas right addresses whether a suspension decision is still issued when the remaining license validity is shorter than the suspension period."
+      },
+      {
+        "id": "dedup_edac73cf7c623432f3cc9faf",
+        "relation": "distinct",
+        "reason": "Left asks about the principles and documentation for re-stamping engine and chassis numbers of confiscated vehicles, whereas right asks about the form of the confiscation decision and vehicle condition requirements for proof of origin."
+      },
+      {
+        "id": "dedup_edaf572cd16a67fee5c012c9",
+        "relation": "distinct",
+        "reason": "Left focuses on how the testing server is connected and its data security requirements, whereas right focuses on how examinees' computers are connected to the network and which authority approves the testing software."
+      },
+      {
+        "id": "dedup_edc3a306a3cc4019388db0f0",
+        "relation": "distinct",
+        "reason": "Left asks about dossier requirements and submission forms for connecting to expressways, whereas right asks which agency prepares the dossier for reclassifying roads related to national highways."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7788,
+    "completion_tokens": 428,
+    "total_tokens": 8216,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1477
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.56
+}

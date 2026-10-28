@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0444",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung điểm d khoản 3 Điều 55 trong source_visible nêu rõ tổ chức, cá nhân đưa xe có tay lái ở bên phải vào Việt Nam có trách nhiệm bố trí xe hướng dẫn giao thông và bảo đảm an toàn giao thông khi phương tiện lưu hành trên lãnh thổ Việt Nam, đáp ứng đầy đủ và chính xác câu hỏi.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0447",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Điều 71 trong source_visible liệt kê rõ dịch vụ cho thuê phương tiện giao thông cơ giới đường bộ và dịch vụ cứu hộ giao thông đường bộ thuộc các dịch vụ hỗ trợ vận tải đường bộ, trả lời trọn vẹn câu hỏi.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0448",
+        "supported": true,
+        "complete_scope": false,
+        "reason": "Câu hỏi hỏi chung về trách nhiệm của CSGT khi tiếp nhận thông tin hoặc phát hiện nguy cơ. Source_visible chỉ cung cấp điểm a (xử lý, khắc phục trong phạm vi quản lý hoặc kiến nghị). Tuy nhiên, khoản 1 Điều 79 còn có điểm b quy định trường hợp cần thiết thực hiện biện pháp chỉ huy, điều khiển giao thông hoặc tạm thời đình chỉ hoạt động giao thông tuyến đường, do đó phạm vi chưa đầy đủ.",
+        "defect": "omits điểm b khoản 1 Điều 79 quy định trách nhiệm thực hiện các biện pháp chỉ huy, điều khiển giao thông đường bộ hoặc tạm thời đình chỉ hoạt động giao thông tuyến đường khi cần thiết"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 19886,
+    "completion_tokens": 435,
+    "total_tokens": 20321,
+    "completion_tokens_details": {
+      "reasoning_tokens": 13678
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 114.78
+}

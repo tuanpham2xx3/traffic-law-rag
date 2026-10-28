@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_fc80763efb30b230e2ceba8f",
+        "relation": "distinct",
+        "reason": "The queries address completely different legal subjects: one is about offsite vehicle inspection conditions for oversized vehicles, while the other is about where the Department of Transport publishes lists of inspection centers and suspended inspectors."
+      },
+      {
+        "id": "dedup_fc8e6c00d16fe3faa62bddfb",
+        "relation": "distinct",
+        "reason": "The queries have different subjects and intents: one refers broadly to Decree 168 on vehicle registration, while the other asks about legal documents governing invoice usage by motor vehicle inspection units."
+      },
+      {
+        "id": "dedup_fcdbbc4da49470f8019ad4a3",
+        "relation": "distinct",
+        "reason": "The queries address distinct obligations: the left query asks about circumstances where People's Committees must close connection points, whereas the right query asks about the responsibilities of industrial zone investors and People's Committees regarding the construction of frontage and side roads."
+      },
+      {
+        "id": "dedup_fd0307fefed7dbba9280bc28",
+        "relation": "distinct",
+        "reason": "The queries differ in scope and intent: the left query broadly asks how items and as-built drawings are handed over to all managing parties (main and branch roads), while the right query specifically focuses on what the manager of the main road receives and for what purpose."
+      },
+      {
+        "id": "dedup_fd644642919c69c078aed94c",
+        "relation": "distinct",
+        "reason": "The two queries address opposite factual scenarios and ask different rules: one applies to cases without transfer documents and asks about the validity period of the appointment slip, whereas the other applies to cases with full transfer documents and asks about the time limit for processing revocation."
+      },
+      {
+        "id": "dedup_fd6ba2dc8163110c85792a19",
+        "relation": "distinct",
+        "reason": "The left query is a multi-intent question asking both whose responsibilities/duties/powers must be understood and what skills are equipped, whereas the right query only asks what skills are equipped."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8147,
+    "completion_tokens": 581,
+    "total_tokens": 8728,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1737
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 21.42
+}

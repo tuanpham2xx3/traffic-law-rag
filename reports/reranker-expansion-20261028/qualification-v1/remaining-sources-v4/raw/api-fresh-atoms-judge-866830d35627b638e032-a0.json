@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-13-2025-BCA-P1::dieu_7::khoan_5::0125",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện trọn vẹn quy định sửa đổi, bổ sung điểm a khoản 1 Điều 36 về các trường hợp đổi Giấy phép lái xe hết hạn dưới 03 tháng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung quy định về việc có đơn trình bày lý do công tác và xác nhận của cơ quan để được xem xét đổi Giấy phép lái xe hết hạn dưới 03 tháng là chính xác theo văn bản và chưa được bao hàm trong danh sách câu hỏi hiện có."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0176",
+              "s500_0085"
+            ],
+            "reason": "Nội dung trường hợp không có đơn thì phải sát hạch lại lý thuyết mới được đổi Giấy phép lái xe đã được hỏi và trả lời tại s500_0176 và s500_0085."
+          }
+        ]
+      },
+      {
+        "id": "TT-13-2025-BCA-P1::dieu_7::khoan_6::0126",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích đầy đủ nội dung sửa đổi, bổ sung khoản 7 Điều 36 về việc đổi Giấy phép lái xe của cán bộ, chiến sĩ CAND khi thôi làm nhiệm vụ an ninh.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0183",
+              "s500_0113"
+            ],
+            "reason": "Quy định về việc đổi Giấy phép lái xe của cán bộ, chiến sĩ Công an nhân dân khi thôi làm nhiệm vụ an ninh đã được bao quát hoàn toàn bởi s500_0183 và s500_0113."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12359,
+    "completion_tokens": 612,
+    "total_tokens": 12971,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1802
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.28
+}

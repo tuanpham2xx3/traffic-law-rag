@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "hard_35669f9175e41433ca538675",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Plausibly confusable as it mentions police driver licenses and regulations issued by the Minister of Public Security, but only addresses license replacement when leaving security duties rather than the authority to regulate driver testing for military and police forces on defense and security duties."
+      },
+      {
+        "id": "hard_35795a8bdf4ded1682279de2",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Plausibly confusable as it touches upon driver training and licensing regarding military and police forces on defense and security duties, but strictly deals with inspection and oversight exclusions rather than police officers' entitlement to exchange driver licenses upon leaving security duty."
+      },
+      {
+        "id": "hard_35c2b901e29e00a59277d827",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Unrelated easy text; discusses driver training regulations, practice vehicle permits, and instructor standards, which is entirely distinct from prohibited engine assemblies during vehicle modification."
+      },
+      {
+        "id": "hard_36017cc92062bb86286e59ac",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Plausibly confusable as it prescribes administrative fines against driver training facilities, but penalizes tampering with data on training monitoring equipment rather than failing to attach the 'Tập lái' sign."
+      },
+      {
+        "id": "hard_360b71532caee3c06ec620d2",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Highly confusable as it specifies service fee calculation for re-inspection of special-use vehicles, but specifies the fee for re-inspection within 7 days (50%) rather than after 7 days."
+      },
+      {
+        "id": "hard_364858c3887b9e24e8481d03",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Plausibly confusable as it covers the management, use, and destruction of inspection certificates and stamps, but omits the 5-day deadline and the specific verification and reporting procedure by the Department of Transport."
+      },
+      {
+        "id": "hard_3658c4d02fe5c79c2db096d3",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "The text suffers from missing context due to being truncated mid-sentence at the end ('...an toàn giao thông và') and does not address the permissible existence or safety conditions for existing direct intersections."
+      },
+      {
+        "id": "hard_3684d577dc2c7e56d336c5f0",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Plausibly confusable as it specifically concerns right-hand drive vehicles entering Vietnam, but only mandates general compliance with traffic safety laws and international treaties, providing zero support regarding escort vehicle requirements or the timing of safety obligations."
+      },
+      {
+        "id": "hard_36c354475ed19c6cc55e0c98",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Unrelated easy text; details responsibilities of drivers when involved in traffic accidents rather than signaling requirements for cargo protruding from motorcycles and mopeds."
+      },
+      {
+        "id": "hard_36fb020c036309d54a15e4e6",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Plausibly confusable as it regulates road connectivity via service roads (đường gom) for industrial zones and businesses, but governs connections to main roads currently in operation rather than connections to expressways."
+      },
+      {
+        "id": "hard_371484ee78c046a8398a8cec",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Plausibly confusable as it lists applicable legislation for infrastructure management, operation, and maintenance, but applies specifically to shared technical infrastructure works rather than the financial sources for road infrastructure."
+      },
+      {
+        "id": "hard_375131b9fd30dd5a91465fdb",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Unrelated easy text; concerns administrative investment arrangements and deadlines for traffic management centers and weigh stations under PPP expressway projects, lacking any relevance to technical specifications of medians or grade-separated intersections."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 16883,
+    "completion_tokens": 1236,
+    "total_tokens": 18119,
+    "completion_tokens_details": {
+      "reasoning_tokens": 8595
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 78.98
+}

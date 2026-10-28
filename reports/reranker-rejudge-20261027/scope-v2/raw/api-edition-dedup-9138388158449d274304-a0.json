@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_49cb6d4402bff9de96d8fca1",
+        "relation": "distinct",
+        "reason": "Left asks about the inspection fee rate for lifting equipment when only inspecting the lifting mechanism, whereas Right asks about the fee rate for re-inspecting specialized machinery on the same day."
+      },
+      {
+        "id": "dedup_49f1de6b29729ce1e8897b1e",
+        "relation": "distinct",
+        "reason": "Left asks about the vehicle owner's obligation when a vehicle registration certificate expires, whereas Right asks about the registration authority's procedure when vehicle documents are forged or chassis/engine numbers are illegally altered."
+      },
+      {
+        "id": "dedup_4a2d478821e1d717fa54690e",
+        "relation": "distinct",
+        "reason": "Left asks about the components of an urban traffic management and operation system, whereas Right asks about the purpose of establishing an expressway management and operation system."
+      },
+      {
+        "id": "dedup_4a3a7279147af390ac92c0aa",
+        "relation": "distinct",
+        "reason": "Left is a personal query about an individual's driving test score, whereas Right asks about administrative fines imposed on a driving testing center for lacking surveillance screens."
+      },
+      {
+        "id": "dedup_4a489ce2d667f9d8c75f00ab",
+        "relation": "distinct",
+        "reason": "Left inquires about the agency responsible for preparing the dossier proposing adjustments related to national highways, whereas Right asks about the specific conditions under which national highways are adjusted into local roads."
+      },
+      {
+        "id": "dedup_4a5de13495e17441ca265735",
+        "relation": "distinct",
+        "reason": "Left asks about the maximum fee percentage for same-day re-inspection of motor vehicles, whereas Right asks about the duration of additional administrative penalties (suspension/revocation of operation certificate) against vehicle inspection organizations."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7750,
+    "completion_tokens": 540,
+    "total_tokens": 8290,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1411
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.23
+}

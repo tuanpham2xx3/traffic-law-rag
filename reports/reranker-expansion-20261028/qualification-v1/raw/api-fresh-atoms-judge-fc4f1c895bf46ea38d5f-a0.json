@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-238-2026::dieu_10::khoan_1::diem_a::0034",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định đầy đủ khung phạt tiền đối với các hành vi vi phạm cụ thể của người điều khiển xe ô tô cứu hộ giao thông đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Hành vi điều khiển xe ô tô cứu hộ kéo theo xe được cứu hộ vượt quá khối lượng cho phép kéo theo chưa được hỏi trong các câu hỏi hiện có."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0142"
+            ],
+            "reason": "Hành vi điều khiển xe ô tô cứu hộ chở xe được cứu hộ vượt quá khối lượng cho phép chuyên chở đã được bao phủ đầy đủ trong câu hỏi s500_0142."
+          }
+        ]
+      },
+      {
+        "id": "ND-241-2026::dieu_13::khoan_1::0121",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn quy định nêu rõ trường hợp miễn áp dụng quy định tại Điều 29 và căn cứ áp dụng đối với việc đấu nối vào đường cao tốc đang khai thác.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0304"
+            ],
+            "reason": "Quy định vị trí nút giao đấu nối nằm trong quy hoạch không phải thực hiện theo Điều 29 đã được hỏi trực tiếp tại câu hỏi s500_0304."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định việc đấu nối vào đường cao tốc đang khai thác phải thực hiện theo Điều 28 chưa xuất hiện trong các câu hỏi hiện có."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14492,
+    "completion_tokens": 593,
+    "total_tokens": 15085,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2611
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.75
+}

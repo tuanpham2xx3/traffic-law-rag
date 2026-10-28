@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_f148dbb845a6b0e3",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_cf36bef36f0ba094"
+        ],
+        "reasons": [
+          "Câu hỏi theo phong cách noisy (không dấu, viết tắt dc) được trả lời trực tiếp và chính xác dựa trên đoạn trích nguồn; trích dẫn hoàn toàn khớp với văn bản nguồn; câu hỏi khác biệt về đối tượng so với s500_0169 (hỏi về bến xe/trạm dừng nghỉ bắt buộc sạc điện, trong khi câu này hỏi về việc ưu tiên bố trí tại bãi đỗ xe)."
+        ]
+      },
+      {
+        "id": "coverage_4a0f91b63f18d8eb",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_a66ffddc40af471d"
+        ],
+        "reasons": [
+          "Câu hỏi rõ ràng, câu trả lời nêu chính xác mức phạt và điều kiện loại trừ từ văn bản nguồn; trích dẫn chính xác tuyệt đối; phân biệt rõ với các hành vi khác cùng khoản ở các câu láng giềng (s500_0365 hỏi về chở hàng vượt khổ giới hạn của đường bộ, s500_0225 hỏi về chở hàng vượt quá kích thước giới hạn xếp hàng hóa của xe)."
+        ]
+      },
+      {
+        "id": "coverage_7f859b14a42f80df",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_e64eb32c0e419a10"
+        ],
+        "reasons": [
+          "Câu hỏi hỏi về yêu cầu đối với việc nối xe kéo và xe được kéo nói chung, được trả lời chính xác và đầy đủ theo nguồn; trích dẫn chuẩn xác; câu hỏi phân biệt với s500_0061 (hỏi về trường hợp hệ thống hãm không còn hiệu lực) và coverage_861ab60ed0e98620 (hỏi về điều kiện khi nào được kéo)."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 17277,
+    "completion_tokens": 740,
+    "total_tokens": 18017,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3251
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 30.06
+}

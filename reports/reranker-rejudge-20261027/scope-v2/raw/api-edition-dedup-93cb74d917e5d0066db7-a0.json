@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_47d2d6d02e169eadfdcc91a7",
+        "relation": "distinct",
+        "reason": "The left query asks about a fine/penalty amount (mức phạt), whereas the right query asks about the maximum service fee for vehicle reinspection on the same day (mức giá dịch vụ kiểm định lại)."
+      },
+      {
+        "id": "dedup_47efa914d72840193212525f",
+        "relation": "distinct",
+        "reason": "The left query asks about the truck driver's right to refuse driving based on vehicle/cargo conditions, while the right query asks about requirements for covering bulk cargo/construction materials and the maximum cargo height limit."
+      },
+      {
+        "id": "dedup_483c93b1e6a20aa361c118d1",
+        "relation": "distinct",
+        "reason": "The left query asks about administrative penalties for vehicle inspection centers failing to maintain business conditions under Article 40 Clause 2(a) of Decree 168/2024, whereas the right query asks about penalties for manufacturing/assembling facilities using non-compliant measurement equipment under Article 40 Clause 5(b)."
+      },
+      {
+        "id": "dedup_484303c59e9d60bc605a37f6",
+        "relation": "distinct",
+        "reason": "The left query asks about the regulatory authority of the Minister of Transport regarding national technical standards and vehicle inspector certificates, whereas the right query asks about the technical characteristics and access control of expressways."
+      },
+      {
+        "id": "dedup_484534b413f5c7c480dce6ce",
+        "relation": "distinct",
+        "reason": "While both derive from Article 79 Clause 1 of the 2024 Road Traffic Safety and Order Law, the left query focuses on emergency measures in case of necessity under Point b (traffic direction or temporary route closure), whereas the right query asks about responsibilities within management scope and entities to recommend for handling under Point a."
+      },
+      {
+        "id": "dedup_489df444b0870c9349b5ecb7",
+        "relation": "distinct",
+        "reason": "The left query asks which authority sets regulations on driving instructor standards and learner vehicle permits (the Government under Article 60 Clause 7), while the right query asks who regulates driver training for military and police forces (the Minister of National Defense and Minister of Public Security under Article 60 Clause 8)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8474,
+    "completion_tokens": 650,
+    "total_tokens": 9124,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2462
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 27.91
+}

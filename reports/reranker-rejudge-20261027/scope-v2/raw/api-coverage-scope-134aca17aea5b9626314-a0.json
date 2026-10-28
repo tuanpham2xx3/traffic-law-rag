@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0432",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible quy định rõ ràng trách nhiệm của người quản lý, sử dụng công trình đường bộ đối với báo hiệu đường bộ trong phạm vi đường bộ được giao quản lý.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0435",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible cung cấp đầy đủ điều kiện về kinh nghiệm đối với người có trình độ từ đại học trở lên về chuyên ngành giao thông đường bộ khi tham gia giảng dạy đào tạo thẩm tra viên an toàn giao thông đường bộ (ít nhất 10 năm thuộc các lĩnh vực quy định).",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0436",
+        "supported": false,
+        "complete_scope": false,
+        "reason": "source_visible chỉ nêu nội dung thực hiện kiểm tra, đánh giá nhưng thiếu hoàn toàn chủ thể thực hiện là 'Sở Giao thông vận tải', do đó không đủ căn cứ để xác nhận đây là thẩm quyền hay trách nhiệm của Sở Giao thông vận tải.",
+        "defect": "missing_subject"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9675,
+    "completion_tokens": 250,
+    "total_tokens": 9925,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3059
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 62.14
+}

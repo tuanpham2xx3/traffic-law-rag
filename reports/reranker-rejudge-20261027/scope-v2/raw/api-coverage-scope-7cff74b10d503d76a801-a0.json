@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0373",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible fully provides both the definition of traffic control and all the forms through which it is carried out, matching the query and required fact completely.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0374",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible explicitly specifies the responsibilities and exceptions for industrial zone investors in building frontage roads (point b) and the cases where People's Committees organize construction of frontage and side roads (point c), fully satisfying the query and required facts.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0376",
+        "supported": false,
+        "complete_scope": false,
+        "reason": "The query broadly asks about papers issued when moving vehicles to Cục Xe - Máy, Bộ Quốc phòng, but source_visible only covers a specific conditional category (point c: vehicles of organizations/individuals transferring ownership to military units/enterprises). Sibling context reveals point a covers another category (military/military enterprise vehicles moving to Cục Xe - Máy). Missing this limiting context means source_visible cannot support the generalized query and required fact.",
+        "defect": "source_visible only covers point c (xe của tổ chức, cá nhân chuyển quyền sở hữu cho quân đội) and omits point a (xe của quân đội, doanh nghiệp quân đội di chuyển về Cục Xe - Máy), making it insufficient to support the broad query about moving vehicles to Cục Xe - Máy"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 21554,
+    "completion_tokens": 404,
+    "total_tokens": 21958,
+    "completion_tokens_details": {
+      "reasoning_tokens": 13513
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 102.02
+}

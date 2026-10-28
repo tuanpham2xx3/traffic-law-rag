@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_8945e628b27222d883a49992",
+        "relation": "distinct",
+        "reason": "The left query asks about the validity period of the appointment slip and the notification time limit for multi-owner vehicle deregistration lacking transfer documents, whereas the right query asks about the capacity in which the user signs the administrative violation record when having all transfer documents."
+      },
+      {
+        "id": "dedup_894be3773616b24ce19a4c0c",
+        "relation": "distinct",
+        "reason": "The left query asks about the operational purpose and managing agency of the tracking and driver camera data management system under the Law on Road Traffic Order and Safety 2024, while the right query asks about administrative remedial measures related to data management from these devices under a penalty decree."
+      },
+      {
+        "id": "dedup_89608be26e8acbad5ef74f93",
+        "relation": "distinct",
+        "reason": "The left query asks about the specific increase criteria of traffic accidents triggering safety audits/inspections on operating roads, whereas the right query asks which legal regulations govern the investigation and handling of road traffic accidents with signs of crime."
+      },
+      {
+        "id": "dedup_896ead8215ec39cf0c7151df",
+        "relation": "distinct",
+        "reason": "The left query asks about the competent authority to administer knowledge tests for driving license point restoration, while the right query asks about the authority regulating driving tests for military and police personnel performing national defense and security missions."
+      },
+      {
+        "id": "dedup_897ea4f450fcc84d026f45b7",
+        "relation": "distinct",
+        "reason": "The left query inquires about reserving an application for a driving license point restoration test when absent, whereas the right query concerns how inspection stamps on trailers and semi-trailers must be protected and oriented."
+      },
+      {
+        "id": "dedup_898534c999e22378e078df7c",
+        "relation": "distinct",
+        "reason": "The left query asks what actions Traffic Police must take when discovering hazards to road infrastructure, while the right query asks what elements must be prevented under the general principles of ensuring road traffic order and safety."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7343,
+    "completion_tokens": 598,
+    "total_tokens": 7941,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1410
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.72
+}

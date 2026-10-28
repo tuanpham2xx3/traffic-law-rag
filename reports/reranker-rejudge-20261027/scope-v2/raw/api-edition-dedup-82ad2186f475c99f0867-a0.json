@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_ecae5a123222167f41429b4b",
+        "relation": "distinct",
+        "reason": "The queries address entirely different legal rules: the left asks about the time limit for suspending an international driving license in Vietnam, whereas the right asks whether an individual can apply for license re-issuance or exchange during a suspension period."
+      },
+      {
+        "id": "dedup_ecba7842ab204f71e094efd9",
+        "relation": "distinct",
+        "reason": "The queries differ in scope and intent: the left asks what steps are taken after a valid dossier is received and not rejected, while the right is a multi-intent query asking how incomplete dossiers are handled and what specific form is prepared for valid dossiers."
+      },
+      {
+        "id": "dedup_ece75058fcbeacd839c60144",
+        "relation": "distinct",
+        "reason": "The left query asks whether vehicle inspection must be conducted at the place of vehicle registration, while the right asks for the basis on which an inspection center pays costs for certificate and stamp blanks."
+      },
+      {
+        "id": "dedup_ed29cbb03ab3e4062e42b0ed",
+        "relation": "distinct",
+        "reason": "The queries target different components of road safety auditing: the left asks about the entity conducting the audit and the purpose of field inspections, whereas the right asks about the standards used for comparison and the purpose of analyzing data."
+      },
+      {
+        "id": "dedup_ed305fd9191c7d4e91c0f693",
+        "relation": "distinct",
+        "reason": "The two queries address distinct factual scenarios under registration regulations: the left covers vehicles sold for judgment enforcement or debt recovery lacking origin/ownership documents, whereas the right covers lost documents for unregistered vehicles."
+      },
+      {
+        "id": "dedup_ed49c5d1e08b613a4ad9691b",
+        "relation": "distinct",
+        "reason": "The left query pertains generally to vehicle registration under Decree 168, while the right query specifically concerns the determination of extra costs incurred when inspecting vehicles outside of inspection centers."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7588,
+    "completion_tokens": 570,
+    "total_tokens": 8158,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1786
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 25.59
+}

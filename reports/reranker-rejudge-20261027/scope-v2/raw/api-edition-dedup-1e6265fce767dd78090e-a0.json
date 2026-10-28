@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_f516b608cfee5da3ec91bbe9",
+        "relation": "distinct",
+        "reason": "The left query asks which authority sets standards for driving instructors and licensing practice vehicles (Government), while the right query asks which authority sets health standards for drivers and specialized vehicle operators (Minister of Health)."
+      },
+      {
+        "id": "dedup_f51f23f39c4c2e36eb18b799",
+        "relation": "distinct",
+        "reason": "The left query asks about the Minister of Public Security's authority regarding technical standards for vehicle weight inspection equipment, whereas the right query asks about inspection, assessment, and maintenance safety requirements for expressways."
+      },
+      {
+        "id": "dedup_f52228c6c661116d35c981fb",
+        "relation": "distinct",
+        "reason": "The left query inquires about point tracking on driving licenses issued before the point system took effect, whereas the right query inquires about towing connection requirements when a towed vehicle's brakes fail."
+      },
+      {
+        "id": "dedup_f54f27bc5efffba62d2dc757",
+        "relation": "distinct",
+        "reason": "The left query asks about reinspection fees for motor vehicles/specialized machinery inspected on a different day or at another facility (100% fee), whereas the right query asks about the reinspection fee for specialized machinery inspected within 1 to 7 days from the first inspection (50% fee)."
+      },
+      {
+        "id": "dedup_f55c7b3f618506237b686a20",
+        "relation": "distinct",
+        "reason": "Both are multi-intent questions that share one sub-question (how long to stay at the scene), but diverge on the second: the left query asks what exceptions permit leaving the accident scene, while the right query asks where to report if leaving due to a threat to life."
+      },
+      {
+        "id": "dedup_f5640b735f2ce13b53748475",
+        "relation": "distinct",
+        "reason": "The left query asks about maximum validity duration and required accompanying documents for Vienna Convention IDP holders driving in Vietnam, whereas the right query asks about which IDP type is excluded from temporary deprivation of driving license rights under Decree 168/2024."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8062,
+    "completion_tokens": 615,
+    "total_tokens": 8677,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2328
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 27.09
+}

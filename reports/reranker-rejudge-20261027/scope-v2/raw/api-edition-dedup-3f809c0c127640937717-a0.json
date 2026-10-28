@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_8d5a90b77d92b451cf68d0e2",
+        "relation": "distinct",
+        "reason": "Left specifically addresses vehicle inspection outside the inspection station (Điều 10) requiring an appointment slip and an inspection control sheet, whereas Right addresses general inspection record processing at the station (Điều 6) and only asks about the inspection control sheet."
+      },
+      {
+        "id": "dedup_8d671896ab6ed20a0babe435",
+        "relation": "distinct",
+        "reason": "Left asks about procedures for revoking expired or unauthorized practice certificates/licenses, whereas Right asks whether a person whose license is suspended/deprived may apply for re-issuance or renewal."
+      },
+      {
+        "id": "dedup_8dbbb9b77ea23e11dff51e1b",
+        "relation": "distinct",
+        "reason": "Left asks about the validity period and accompanying documentation for foreign IDP holders driving in Vietnam, whereas Right asks about qualifications and card-issuing authority for driving test examiners."
+      },
+      {
+        "id": "dedup_8deea31ac7600c2912a881b3",
+        "relation": "distinct",
+        "reason": "Left concerns the disclosure of road project information and infrastructure sharing costs, whereas Right concerns escort vehicle requirements and safety duties for right-hand drive vehicles brought into Vietnam."
+      },
+      {
+        "id": "dedup_8e3f611624e8846fb5d7f68c",
+        "relation": "distinct",
+        "reason": "Left inquires about the legal basis for mobilizing other forces within the People's Public Security to coordinate traffic patrols (Clause 3b, Article 65), whereas Right asks which forces drivers of military vehicles must comply with during traffic inspections (Clause 8, Article 65)."
+      },
+      {
+        "id": "dedup_8e44168f7f71731b07c33efb",
+        "relation": "distinct",
+        "reason": "Left addresses handling vehicle registration for vehicles sold to enforce judgments or debt recovery lacking origin/ownership proof, whereas Right addresses restrictions on using engine assemblies from specific vehicle categories during vehicle modification."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7681,
+    "completion_tokens": 574,
+    "total_tokens": 8255,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1433
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 37.94
+}

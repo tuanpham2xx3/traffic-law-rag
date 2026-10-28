@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_0f11d2121868bd03f14f65a5",
+        "relation": "distinct",
+        "reason": "Left asks about required quality documents retained in vehicle records for domestically manufactured/assembled vehicles, whereas Right asks about quality inspection documents retained for imported vehicles."
+      },
+      {
+        "id": "dedup_0f9f702dc308d26ba8e9c95d",
+        "relation": "distinct",
+        "reason": "Left pertains to procedures for direct application for inspection conducted outside the inspection facility (under Article 10) and has multiple intents (handling incomplete dossiers and documents issued upon eligibility), while Right concerns incomplete dossiers directly submitted at the inspection facility (under Article 6)."
+      },
+      {
+        "id": "dedup_0feead1dd8c32f22490e9231",
+        "relation": "distinct",
+        "reason": "Left asks about conditions, purposes, and safety measures for the relocation and dismantling of shared technical infrastructure works, while Right asks about the governing legal basis for managing, operating, exploiting, and maintaining shared technical infrastructure."
+      },
+      {
+        "id": "dedup_0ff1303b0aa13ab45abcebeb",
+        "relation": "distinct",
+        "reason": "Left asks about the monetary fine for testing and certification facilities having two or more inspectors penalized within 12 months, whereas Right asks about the duration of the supplementary penalty (deprivation of the certificate of eligibility for inspection operations)."
+      },
+      {
+        "id": "dedup_0fff1398fabf1478fe51a244",
+        "relation": "distinct",
+        "reason": "Left addresses competent entities conducting traffic safety audits during project and design appraisal, while Right asks about the investment deadline for traffic management centers and weigh-in-motion stations on PPP expressways."
+      },
+      {
+        "id": "dedup_1001f8ab3500fe4d5da67f4b",
+        "relation": "distinct",
+        "reason": "Left asks about the rights and responsibilities of provincial authorities regarding investment and construction once decentralized national highway management, whereas Right asks about the procedural steps and agencies involved in proposing the transfer of national highway management to the Prime Minister."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7891,
+    "completion_tokens": 568,
+    "total_tokens": 8459,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1428
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.14
+}

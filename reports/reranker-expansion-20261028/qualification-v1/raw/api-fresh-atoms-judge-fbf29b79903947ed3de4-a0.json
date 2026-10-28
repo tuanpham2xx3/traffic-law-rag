@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_b::0023",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ ràng về nghĩa vụ sửa chữa và mức tính giá kiểm định lại đối với thiết bị, xe máy chuyên dùng khi kiểm định lại sau 01 ngày đến 07 ngày.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_f05f25a52bbebb22"
+            ],
+            "reason": "Nội dung quy định nghĩa vụ bảo dưỡng sửa chữa thiết bị, xe máy chuyên dùng để kiểm định lại đã được bao quát hoàn toàn bởi câu hỏi coverage_f05f25a52bbebb22."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0175"
+            ],
+            "reason": "Quy định mức giá kiểm định lại bằng 50% Biểu 2 nếu tiến hành sau 01 ngày và trong thời hạn 07 ngày đã được bao quát bởi câu hỏi s500_0175."
+          }
+        ]
+      },
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_c::0024",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích xác định đầy đủ đối tượng thiết bị, xe máy chuyên dùng và nguyên tắc tính giá kiểm định lại sau 7 ngày.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_f05f25a52bbebb22"
+            ],
+            "reason": "Quy định nghĩa vụ bảo dưỡng sửa chữa thiết bị, xe máy chuyên dùng không đạt để kiểm định lại đã được bao quát bởi coverage_f05f25a52bbebb22."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0013"
+            ],
+            "reason": "Quy định kiểm định lại sau 7 ngày tính giá như kiểm định lần đầu đã được bao quát hoàn toàn bởi câu hỏi s500_0013."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15956,
+    "completion_tokens": 654,
+    "total_tokens": 16610,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1626
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.19
+}

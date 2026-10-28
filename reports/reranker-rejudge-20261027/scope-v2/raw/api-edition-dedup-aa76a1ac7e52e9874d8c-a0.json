@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_635359fa03d07aa2c9177e58",
+        "relation": "distinct",
+        "reason": "The left query asks about vehicle registration certificate and license plate revocation procedures when forged records or altered chassis/engine numbers are found, whereas the right query asks about handling procedures and required documents during outside-facility vehicle inspection."
+      },
+      {
+        "id": "dedup_637a1372fbae282b76cac6ee",
+        "relation": "distinct",
+        "reason": "The left query asks about the pricing formula for inspecting tanks and CNG/LPG fuel containers with inspection cycles of 1 year or more, while the right query asks about inspection prices for lifting equipment (moving vs. lifting components) and multi-functional specialized equipment."
+      },
+      {
+        "id": "dedup_63cb7d3f83280fcd511b1578",
+        "relation": "distinct",
+        "reason": "The left query inquires about the types of vehicles that use green inspection certificates and inspection stamps, whereas the right query asks about the annual deadline for an inspection center to request the Department of Transport to inspect blank management and usage."
+      },
+      {
+        "id": "dedup_63ead4e781c55bd4abb7b4b8",
+        "relation": "distinct",
+        "reason": "The left query asks what specific costs are included in the service fee for vehicle file creation and certificate reprinting, whereas the right query asks for the legal definition of creating vehicle records for first-time inspection-exempt vehicles."
+      },
+      {
+        "id": "dedup_640654c8a9712fa07f943958",
+        "relation": "distinct",
+        "reason": "The left query asks which agency creates road traffic patrol and control plans upon provincial police director mobilization decisions, while the right query asks which ministry leads in assisting the Government to negotiate and sign international treaties on road traffic."
+      },
+      {
+        "id": "dedup_6483561e133cff8a4e824847",
+        "relation": "distinct",
+        "reason": "The left query asks about driver's license requirements and the card-issuing authority for driving test examiners (sát hạch viên), whereas the right query asks which authority regulates standards for driving instructors (giáo viên dạy lái xe) and driving training licenses."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8534,
+    "completion_tokens": 605,
+    "total_tokens": 9139,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1379
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.17
+}

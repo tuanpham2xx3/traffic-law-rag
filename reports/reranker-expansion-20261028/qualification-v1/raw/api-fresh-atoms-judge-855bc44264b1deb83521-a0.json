@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_74::khoan_1::0497",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 1 quy định độc lập, đầy đủ về định nghĩa và phương thức thực hiện chỉ huy giao thông đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Khái niệm chỉ huy giao thông đường bộ trích dẫn chính xác từ văn bản và chưa được bao phủ bởi câu hỏi nào."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0223"
+            ],
+            "reason": "Quy định về phương thức thực hiện chỉ huy giao thông đường bộ đã được bao phủ hoàn toàn bởi câu hỏi s500_0223."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_76::khoan_2::0515",
+        "source_complete": true,
+        "needs_external_context": true,
+        "reason": "Điều khoản có dẫn chiếu đến tình huống tại khoản 1 Điều này và cơ quan quy định tại khoản 1 Điều 81.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nghĩa vụ báo cho cơ quan Công an nơi gần nhất hoặc cơ quan quản lý đường bộ khi phát hiện tình huống quy định tại khoản 1 Điều 76 chưa có trong câu hỏi hiện có."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trách nhiệm báo ngay cho cơ quan, tổ chức quy định tại khoản 1 Điều 81 khi phát hiện tai nạn giao thông đường bộ chưa được bao phủ bởi câu hỏi hiện có."
+          },
+          {
+            "index": 2,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0283"
+            ],
+            "reason": "Nghĩa vụ thực hiện biện pháp cảnh báo an toàn ngay đã được bao phủ trực tiếp bởi câu hỏi s500_0283."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13224,
+    "completion_tokens": 649,
+    "total_tokens": 13873,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2131
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 24.44
+}

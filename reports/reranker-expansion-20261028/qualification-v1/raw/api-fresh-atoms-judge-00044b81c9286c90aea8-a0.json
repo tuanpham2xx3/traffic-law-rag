@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_35::khoan_1::diem_b::0383",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng, trọn vẹn về điều kiện số lượng và cơ cấu chuyên môn của thẩm tra viên đối với dự án nhóm C và công trình đường bộ đang khai thác.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0477"
+            ],
+            "reason": "Nội dung quy định về số lượng tối thiểu 05 thẩm tra viên và cơ cấu chuyên môn cụ thể đã được phản ánh đầy đủ trong câu hỏi s500_0477."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_35::khoan_3::diem_c::0387",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và độc lập các tiêu chí về trình độ, thời gian hoạt động và kinh nghiệm công trình đối với Chủ nhiệm thẩm tra an toàn giao thông theo điểm c khoản 3 Điều 35.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Thông tin về yêu cầu trình độ từ đại học trở lên chuyên ngành giao thông đường bộ đối với Chủ nhiệm thẩm tra theo điểm c khoản 3 chưa được hỏi trong các câu hỏi hiện có."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0234"
+            ],
+            "reason": "Yêu cầu có ít nhất 10 năm tham gia hoạt động trong các lĩnh vực chuyên ngành và tham gia dự án của ít nhất 03 công trình an toàn giao thông đường bộ đã được bao phủ bởi câu hỏi s500_0234."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12918,
+    "completion_tokens": 558,
+    "total_tokens": 13476,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1684
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.5
+}

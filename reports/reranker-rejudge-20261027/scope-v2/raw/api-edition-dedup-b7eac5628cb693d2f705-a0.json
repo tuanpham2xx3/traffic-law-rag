@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_5fc00c481a1576bf3733be1a",
+        "relation": "distinct",
+        "reason": "Left asks about fines related to vehicles, while Right asks specifically about penalties imposed on driving test centers for surveillance camera violations."
+      },
+      {
+        "id": "dedup_5fce0a872a4defda5f008258",
+        "relation": "distinct",
+        "reason": "Left asks about network connection requirements and software approval authority for driving test computers, while Right asks about the test components/content (theory and simulation)."
+      },
+      {
+        "id": "dedup_5fd395be1cd6a7cc71358fc5",
+        "relation": "distinct",
+        "reason": "Left inquires about the maximum fee for re-inspection on the same day after failing, while Right asks about additional wage-difference costs when requesting inspection outside working hours or on holidays."
+      },
+      {
+        "id": "dedup_6000797c820725f6f55a8f28",
+        "relation": "distinct",
+        "reason": "Left asks which individual officer has the power to mobilize civilian persons and vehicles in emergencies, while Right asks about the deadline for returning mobilized property and who pays compensation for damages."
+      },
+      {
+        "id": "dedup_600782dcf7fa27925434191a",
+        "relation": "distinct",
+        "reason": "Left asks whom the contracting agency must negotiate/agree with when expanding or upgrading an expressway under PPP, whereas Right asks what specific proposal options the investor has when negotiating such expansion/upgrades."
+      },
+      {
+        "id": "dedup_60c4cdb2ea12126d3fd59b25",
+        "relation": "distinct",
+        "reason": "Left asks whether a vehicle must be inspected at its place of registration, whereas Right asks about the procedure an inspection center must follow when refusing vehicle inspection."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8030,
+    "completion_tokens": 405,
+    "total_tokens": 8435,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2009
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.8
+}

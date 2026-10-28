@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_fe2967fdeacc06a9d5dd203c",
+        "relation": "distinct",
+        "reason": "Left asks about the legal definition and components of road infrastructure under the Law on Roads, whereas Right asks about the fine amount for driving a vehicle with axle load exceeding the permitted limit by over 50% without a permit under Decree 168/2024/ND-CP."
+      },
+      {
+        "id": "dedup_fe2c485318583cb195688f67",
+        "relation": "distinct",
+        "reason": "Left is a broad query concerning general vehicle registration regulations, while Right asks specifically about which agency is responsible for ordering the printing of vehicle registration forms for Commune-level Police under Circular 79/2024/TT-BCA. Merely sharing the broad topic of vehicle registration is not duplicate."
+      },
+      {
+        "id": "dedup_fe307bb437080783ce83d960",
+        "relation": "distinct",
+        "reason": "Left asks about the authority to promulgate regulations on driving tests for the armed forces performing defense/security duties (clause 7, Article 61 of LAW-TTATGTDB-2024), whereas Right asks about the obligation of driving test centers to share monitoring data and test results with supervisory agencies (clause 4, Article 61)."
+      },
+      {
+        "id": "dedup_fe5d9cbf0105928908d07a83",
+        "relation": "distinct",
+        "reason": "Left asks about registration documents for vehicles sold under judgment enforcement decisions (point b, clause 7, Article 33 of Circular 79/2024/TT-BCA), whereas Right asks about registration documents for mortgaged vehicles sold by credit institutions to recover debt (point c, clause 7, Article 33). The subjects, required documents, and certifying bodies differ."
+      },
+      {
+        "id": "dedup_ff1b10d45fdadac5a7a5c66d",
+        "relation": "distinct",
+        "reason": "Left asks about the state budget revenue sources allocated to fund the organization of traffic law knowledge tests (Article 9 of Circular 65/2024/TT-BCA), whereas Right asks about the specific test content (theory and simulation) required to recover driving license points (Article 6 of Circular 13/2025/TT-BCA)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13812,
+    "completion_tokens": 623,
+    "total_tokens": 14435,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7092
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 69.89
+}

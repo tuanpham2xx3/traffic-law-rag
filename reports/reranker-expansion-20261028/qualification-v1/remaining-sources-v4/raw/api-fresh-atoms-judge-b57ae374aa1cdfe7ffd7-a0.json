@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_a::0014",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định trọn vẹn và rõ ràng nghĩa vụ kiểm định lại khi không đạt yêu cầu cùng mức giá dịch vụ kiểm định lại ngay trong ngày.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung quy định nguyên tắc bắt buộc kiểm định lại đối với xe cơ giới, xe máy chuyên dùng không đạt yêu cầu được trích xuất chính xác từ nguồn và chưa có câu hỏi nào bao quát."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0020",
+              "s500_0168"
+            ],
+            "reason": "Quy định mức thu tối đa 50% giá cụ thể khi kiểm định lại ngay trong ngày được trích xuất chính xác và đã được bao quát trọn vẹn bởi các câu hỏi s500_0020 và s500_0168."
+          }
+        ]
+      },
+      {
+        "id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định đầy đủ, độc lập mức thu giá dịch vụ khi kiểm định lại xe cơ giới, xe máy chuyên dùng vào ngày khác hoặc tại cơ sở đăng kiểm khác.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0077"
+            ],
+            "reason": "Quy định thu 100% giá cụ thể khi kiểm định lại vào ngày khác hoặc tại cơ sở đăng kiểm khác phản ánh chính xác nguồn và đã được bao quát bởi câu hỏi s500_0077."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12049,
+    "completion_tokens": 579,
+    "total_tokens": 12628,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1636
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.44
+}

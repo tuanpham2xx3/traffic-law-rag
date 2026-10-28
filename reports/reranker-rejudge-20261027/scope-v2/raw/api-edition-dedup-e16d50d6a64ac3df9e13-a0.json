@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_b6626cbd800cc079a0cc0b8d",
+        "relation": "distinct",
+        "reason": "The queries target different provisions and subjects: one asks about the calculation of inspection fees for CNG/LPG fuel tanks/cisterns with inspection cycles of 1 year or more, while the other asks about inspection fee percentages for lifting equipment regarding its moving parts and lifting parts."
+      },
+      {
+        "id": "dedup_b678ccd9f7bde08ea7263009",
+        "relation": "distinct",
+        "reason": "The queries ask about entirely different entities and subjects: one concerns the responsibilities of road traffic safety audit consultancy organizations when conducting an audit, whereas the other concerns the responsibilities of training institutions for road traffic safety auditors regarding staffing course coordinators and lecturers."
+      },
+      {
+        "id": "dedup_b67c03ae17ffec8d6aa2c05f",
+        "relation": "distinct",
+        "reason": "The queries address completely different legal subjects: one is about what happens to auction license plates when no one registers to participate, while the other is about medical facilities handling blood samples when unable to test blood alcohol or drug levels for accident victims."
+      },
+      {
+        "id": "dedup_b6bf83f305d6f989f3b1f9d3",
+        "relation": "distinct",
+        "reason": "The queries ask about different legal requirements under Decree 166/2024: one concerns the basis for vehicle inspection centers to pay costs associated with printing/issuing inspection certificate forms and stamps, while the other concerns the annual deadline to submit a request to the Department of Transport to inspect the management/use of those forms and stamps from the previous year."
+      },
+      {
+        "id": "dedup_b6e2a5468c711c70c095a054",
+        "relation": "distinct",
+        "reason": "The queries focus on different subjects: one asks about the operational functions of the expressway traffic management and operation system, whereas the other asks which parties must be provided traffic/incident information by expressway maintenance organizations."
+      },
+      {
+        "id": "dedup_b6e6a36b3f7bcfbb4490251a",
+        "relation": "distinct",
+        "reason": "The queries ask about different aspects of road traffic accident response: one asks about the identification and accident information that drivers/parties involved must provide, while the other asks about what vehicles, documents, or property competent authorities may temporarily seize when no criminal signs have been identified."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7721,
+    "completion_tokens": 645,
+    "total_tokens": 8366,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1152
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 16.77
+}

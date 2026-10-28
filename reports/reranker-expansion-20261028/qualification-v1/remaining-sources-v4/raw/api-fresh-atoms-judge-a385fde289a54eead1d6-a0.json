@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_39::khoan_5::diem_dd::0838",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ mức phạt tiền và hành vi vi phạm đối với trung tâm sát hạch lái xe liên quan đến camera giám sát.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0345"
+            ],
+            "reason": "Nội dung atom phản ánh chính xác quy định tại điểm đ khoản 5 Điều 39; câu hỏi s500_0345 chỉ hỏi về phòng lý thuyết nên chỉ bao phủ một phần hành vi (uncertain)."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_40::khoan_2::diem_a::0858",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định rõ mức xử phạt và hành vi vi phạm của cơ sở đăng kiểm về việc duy trì điều kiện, yêu cầu hoạt động.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0320"
+            ],
+            "reason": "Nội dung atom trích dẫn chính xác, đầy đủ quy định tại điểm a khoản 2 Điều 40 và đã được giải quyết trọn vẹn bởi câu hỏi s500_0320."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13986,
+    "completion_tokens": 436,
+    "total_tokens": 14422,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1338
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 16.44
+}

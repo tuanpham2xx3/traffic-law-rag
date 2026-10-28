@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_cccbaa60e42247bab819673a",
+        "relation": "distinct",
+        "reason": "Left asks specifically about the required handling of the scene and the body when a road traffic accident involves a fatality, whereas right asks about the general responsibilities of the driver causing an accident regarding on-scene actions and who to notify."
+      },
+      {
+        "id": "dedup_cd238d9de95de7b1f9d42b7d",
+        "relation": "distinct",
+        "reason": "Left addresses the responsibilities of the Department of Roads of Vietnam and the Department of Construction in road classification adjustment dossiers, while right addresses requirements for operating right-hand drive foreign vehicles in Vietnam."
+      },
+      {
+        "id": "dedup_cd3c057b0fe7f7fb37d3b79f",
+        "relation": "distinct",
+        "reason": "Left asks about the regulations governing service invoices used by inspection facilities, whereas right asks about the basis for determining additional costs for off-site vehicle inspection."
+      },
+      {
+        "id": "dedup_cd504ae88c6a454a43f7f59e",
+        "relation": "distinct",
+        "reason": "Left asks about the time limit within which a vehicle owner must perform registration/plate revocation upon vehicle sale, whereas right asks about the validity period of the temporary vehicle use permit (giấy hẹn) when revoking registration for a multi-owner vehicle lacking transfer documentation."
+      },
+      {
+        "id": "dedup_cd5b2aaf0a73138968619301",
+        "relation": "distinct",
+        "reason": "Left asks whether the non-suspended class of an integrated driving license can be issued or exchanged while the other class is suspended, while right asks how concurrent sanctions are handled when one violation entails license suspension and another entails demerit point deduction."
+      },
+      {
+        "id": "dedup_cd62e50fb4fdd429fe72b85f",
+        "relation": "distinct",
+        "reason": "Left addresses the restoration of driving license points after passing a knowledge re-test, whereas right addresses data exclusions in the automobile transport database under the road database framework."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8259,
+    "completion_tokens": 567,
+    "total_tokens": 8826,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1928
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 42.52
+}

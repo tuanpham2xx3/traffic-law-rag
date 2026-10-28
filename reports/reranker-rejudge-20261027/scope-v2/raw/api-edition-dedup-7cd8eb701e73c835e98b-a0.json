@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_e30c6063c2481871a266e270",
+        "relation": "distinct",
+        "reason": "The queries address completely different legal subjects: one concerns the scope of vehicles exempt from initial motor vehicle inspection under Circular 11/2024/TT-BGTVT, while the other concerns prohibited sources of engine assemblies when modifying vehicles under Circular 79/2024/TT-BCA."
+      },
+      {
+        "id": "dedup_e30f52a4d3fff49a53750bcb",
+        "relation": "distinct",
+        "reason": "The left query asks what actions must be taken when special-use vehicles/machinery fail technical and environmental inspection (maintenance and repair of failing items), whereas the right query asks about the fee calculation for same-day re-inspection of motor vehicles."
+      },
+      {
+        "id": "dedup_e351f77ec7f9f15490d0c2ef",
+        "relation": "distinct",
+        "reason": "The left query asks about the investor's proposal options to adjust a project for expressway expansion under Article 48 of the Law on Road Traffic, whereas the right query asks about how the contracting authority handles failure to reach an agreement with the investor under Article 49 of Decree 165/2024/ND-CP."
+      },
+      {
+        "id": "dedup_e35704b6c0ad28c2778410e1",
+        "relation": "distinct",
+        "reason": "The queries ask about penalties for distinct administrative traffic violations: exceeding road dimensional limits without a valid permit (8 to 10 million VND) versus exceeding allowable axle/gross weight by 20% to 50% (13 to 15 million VND)."
+      },
+      {
+        "id": "dedup_e3622e8dba5c151785cd4161",
+        "relation": "distinct",
+        "reason": "The left query asks about the exceptions to reclassifying national highways not included in road master plans into local roads, whereas the right query asks which legal regulations govern the process and procedures for preparing, appraising, approving, and adjusting road infrastructure planning."
+      },
+      {
+        "id": "dedup_e3732d2157c5d9fc787b51be",
+        "relation": "distinct",
+        "reason": "The left query asks who is eligible to take the legal knowledge test to restore driving license points, whereas the right query concerns technical requirements regarding computer network connectivity and test software approval for conducting the examination."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8033,
+    "completion_tokens": 658,
+    "total_tokens": 8691,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1521
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 21.02
+}

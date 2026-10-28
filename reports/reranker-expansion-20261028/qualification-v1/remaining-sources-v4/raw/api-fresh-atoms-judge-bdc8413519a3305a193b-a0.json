@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-166-2024::dieu_27::khoan_5::0211",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản chuyển tiếp đối với hồ sơ nộp trước ngày Nghị định có hiệu lực được nêu đầy đủ, trọn vẹn trong khoản 5.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0367",
+              "s500_0067"
+            ],
+            "reason": "Quy định chuyển tiếp giải quyết hồ sơ đề nghị cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định nộp trước ngày hiệu lực đã được hỏi đầy đủ trong s500_0367 và s500_0067."
+          }
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_3::khoan_10::0021",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khái niệm và các loại giấy chứng nhận kiểm định được quy định độc lập, đầy đủ tại khoản 10.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_9354827f4f107409",
+              "s500_0102"
+            ],
+            "reason": "Định nghĩa giấy chứng nhận kiểm định và danh mục các loại giấy chứng nhận kiểm định đã được bao phủ bởi coverage_9354827f4f107409 và s500_0102."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12221,
+    "completion_tokens": 464,
+    "total_tokens": 12685,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1776
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.06
+}

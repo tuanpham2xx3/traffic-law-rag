@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_b6fade535776ce37e66820a5",
+        "relation": "distinct",
+        "reason": "Left asks about Article 18 of the Law on Road Traffic Order and Safety (stopping/parking rules), whereas Right asks about the agency responsible for developing patrol and control plans when mobilized by the Provincial Police Director under Circular 13/2025/TT-BCA."
+      },
+      {
+        "id": "dedup_b703c7ed56b7169111af070a",
+        "relation": "distinct",
+        "reason": "Left is a multi-intent question asking both what the transfer document must state and whether the transferee retains the auction license plate, whereas Right only asks what the transfer document must state. Sharing only one fact of a multi-intent question is not a duplicate."
+      },
+      {
+        "id": "dedup_b7070d59cb4478122eb6477f",
+        "relation": "distinct",
+        "reason": "Left asks about the architecture design requirements for the road database system under Decree 165/2024/ND-CP, whereas Right asks about the agencies responsible for integrating traffic safety education into school curricula under the Law on Road Traffic Order and Safety 2024."
+      },
+      {
+        "id": "dedup_b71803f0f57ee6b0e58a6818",
+        "relation": "distinct",
+        "reason": "Left asks about the general prohibition on renewing or reissuing licenses/practice certificates during suspension, whereas Right asks about the specific exception permitting issuance/renewal of the non-suspended category for integrated driver's licenses."
+      },
+      {
+        "id": "dedup_b73fa844f1961d6e81729d8b",
+        "relation": "distinct",
+        "reason": "Left asks about inspection documentation and mandatory notes for overloaded/oversized vehicles under Circular 47/2024/TT-BGTVT, whereas Right asks about the general categories included in the definition of an inspection certificate under Decree 166/2024/ND-CP."
+      },
+      {
+        "id": "dedup_b75837f36004f25b05e7b197",
+        "relation": "distinct",
+        "reason": "Left asks about the price calculation for re-inspection of motor vehicles within 1 to 7 days, whereas Right asks about vehicle types categorized as exempt from initial inspection."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8976,
+    "completion_tokens": 526,
+    "total_tokens": 9502,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2655
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 29.59
+}

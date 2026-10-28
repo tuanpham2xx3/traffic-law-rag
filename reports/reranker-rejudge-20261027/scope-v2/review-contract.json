@@ -1,0 +1,5 @@
+{
+  "revision": "optional-prose-answer-facts-authoritative-v2",
+  "optional_prose_answer": true,
+  "reason": "Reranker labels need query/facts/quotes but not generated prose answer. Previous protocol ambiguity caused spurious rejection of null answers; oldraw retained, oldverdicts not reused."
+}

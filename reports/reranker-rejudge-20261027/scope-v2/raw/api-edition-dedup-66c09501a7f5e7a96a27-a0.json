@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_3785a9f60f24280c170cd054",
+        "relation": "distinct",
+        "reason": "Left asks about the time conditions and refund/processing of paid amounts when a license plate auction winner dies, whereas right asks about whether a sole bidder among multiple auction participants is recognized as the winning bidder."
+      },
+      {
+        "id": "dedup_37b4c4a4af878aed2e04ff46",
+        "relation": "distinct",
+        "reason": "Left asks about the conditions for impounding vehicles for 'other violations' under point o, clause 1, Article 48 of Decree 168/2024/ND-CP, while right asks about the impoundment condition specifically for violations under clause 10 and point a clause 14 of Article 12."
+      },
+      {
+        "id": "dedup_37b97ee6a22c7e1927321e18",
+        "relation": "distinct",
+        "reason": "Left asks about how the inspection center handles a vehicle that is rejected for inspection, while right asks about the specific conditions required to issue an inspection control sheet."
+      },
+      {
+        "id": "dedup_37d04c154d0f4337014acece",
+        "relation": "distinct",
+        "reason": "Left asks about the categories of persons whose statements are taken during investigation of non-criminal traffic accidents under Article 83, while right asks about the identity and accident information that drivers and involved parties must provide under Article 80."
+      },
+      {
+        "id": "dedup_37fab8f3e60c00e859522924",
+        "relation": "distinct",
+        "reason": "Left asks about the provisions of Article 18 of the Law on Road Traffic Order and Safety, whereas right asks about the agency responsible for leading negotiations and concluding international treaties under Article 8."
+      },
+      {
+        "id": "dedup_380da977f98dae5288b10c2b",
+        "relation": "distinct",
+        "reason": "Left asks about the categories of priority vehicles under the Law on Road Traffic Order and Safety, whereas right asks about the purpose of prioritizing border patrol and coastal roads under Article 4 of the Law on Roads."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7843,
+    "completion_tokens": 599,
+    "total_tokens": 8442,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2090
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 26.47
+}

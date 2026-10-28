@@ -1,0 +1,982 @@
+{
+  "reviewer": "Codex",
+  "reviewer_type": "Codex_manual",
+  "review_scope": "All20 final pilot positives, own actualquery/passage384, full own passage and relevant sibling defect scans; noAPI.",
+  "input_hashes": {
+    "reports\\reranker-expansion-20261028\\qualification-v1\\generation-stage\\generation-state.json": "2f55c77f6ed9a09bf13b87c066eab7e3223c441f4a3e2ddde308a3917dd9fd13",
+    "reports\\reranker-expansion-20261028\\qualification-v1\\generation-stage\\slots-all.json": "fe866b6798d6d6fa783af0fbf4047e3c90d8147730bd058323218b4b52af442a",
+    "reports\\reranker-expansion-20261028\\qualification-v1\\generation-stage\\positives-new.jsonl": "33a5a656e74484ea6397ed82e26f540a91bdb303f313fb6501238611bde69028",
+    "reports\\reranker-source-correction-20261027\\candidate-v5\\source-corpus.candidate.jsonl": "515c0a7762a59693bf717d0167c983e55e5bd43394407e42a5e5eec3e1168702",
+    "C:\\PROJECT\\GP-corpus-clean-v2\\models\\legal-reranker-v2-int8\\tokenizer.json": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7"
+  },
+  "record_count": 20,
+  "counts": {
+    "PASS_SOURCE_RELATIVE": 16,
+    "FALSE_ACCEPT": 3,
+    "NEEDS": 1
+  },
+  "decisions": [
+    {
+      "id": "coverage_775e6bc9655b0c39",
+      "slot_sha256": "5901a1b591ec8100b27e4099a6228ef6f8253f4a9faec973472e058ef1ac826e",
+      "positive_sha256": "ddb4ec63140bd6820d79c414bece416b9deec05baa3e57688599a2a94786e0c9",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Câu hỏi chỉ hỏi cách xác định thể tích gầu của Biểu2. Own passage ghi trực tiếp thể tích gầu lớn nhất; không yêu cầu toàn bảng giá hay các ghi chú khác.",
+      "counterevidence": null,
+      "source_id": "08-VBHN-BTC-2023::dieu_4::khoan_1::0021",
+      "source_sha256": "9918230bcff980814c873f38b01f44e25feebebb12461b031cfa3028d8565ba1",
+      "token_audit": {
+        "untruncated_pair_tokens": 245,
+        "encoded_pair_tokens": 245,
+        "passage_visible_char_end": 832,
+        "quote_checks": [
+          {
+            "quote": "Thể tích gầu được tính là thể tích của gầu lớn nhất;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0084",
+          "s500_0041",
+          "s500_0175",
+          "s500_0126",
+          "s500_0154",
+          "s500_0020",
+          "s500_0006",
+          "s500_0077",
+          "s500_0403",
+          "s500_0091",
+          "s500_0140",
+          "s500_0117",
+          "s500_0013",
+          "s500_0034",
+          "s500_0112",
+          "coverage_1f126dc6012109bc",
+          "coverage_96605bd6b4a2351e",
+          "coverage_f05f25a52bbebb22"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_93440338ca9ef50e",
+      "slot_sha256": "36081e5122a3db3977fc822f643ab2780bcab09099c14586d9cef2a0dced8e0b",
+      "positive_sha256": "849a5d43e21c2adbc8148c78e7cfb2a002f7a6a92095d6c65b486c433c77faf3",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Own passage nêu rõ cơ sở kiểm định khí thải mô tô/xe gắn máy và cả hai thành phần kiểm tra điều kiện theo Nghị định/QCVN và dùng kết quả kiểm định/hiệu chuẩn phương tiện đo. Không tự diễn giải các điều kiện bên ngoài.",
+      "counterevidence": null,
+      "source_id": "ND-166-2024::dieu_24::khoan_3::diem_b::0180",
+      "source_sha256": "5260afe5142bebfcc2b91ef1b2334d89e1a378b25c58b8122a60bcafb710fab0",
+      "token_audit": {
+        "untruncated_pair_tokens": 128,
+        "encoded_pair_tokens": 128,
+        "passage_visible_char_end": 358,
+        "quote_checks": [
+          {
+            "quote": "Đối với cơ sở kiểm định khí thải xe mô tô, xe gắn máy: kiểm tra, đánh giá các điều kiện theo quy định tại Nghị định này và Quy chuẩn kỹ thuật quốc gia về cơ sở đăng kiểm; sử dụng kết quả kiểm định, hiệu chuẩn phương tiện đo khí thải theo quy định của pháp luật về đo lường.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0081",
+          "coverage_9354827f4f107409",
+          "gqv2_mh_motorbike_emission_over_5_years",
+          "coverage_e35e80dcd225462b",
+          "s500_0242",
+          "gqv2_ret_tt47_motorbike_emission_over_5_years",
+          "s500_0130",
+          "s500_0362",
+          "rag_tt47_motorbike_emission_over_5_years",
+          "s500_0024",
+          "s500_0294",
+          "ret_tt47_motorbike_emission_over_5_years",
+          "s500_0172",
+          "s500_0216",
+          "s500_0387",
+          "s500_0436"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_7f681791b7322611",
+      "slot_sha256": "8463ce4bf7d5fba291429fe0126c52fdb27d209548c83ac0c7fe9e9dcbb8977a",
+      "positive_sha256": "9fa23b825d43030acadc095320bae575455970ce0f4f219f7e4fc35eef5bd5bd",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Khoản1 liệt kê đủ ô tô, mô tô, gắn máy cùng mục đích công khai để tổ chức/cá nhân lựa chọn đăng ký đấu giá. Câu trả lời giữ dẫn chiếu c/d Điều36 nhưng không đoán nội dung các điểm đó.",
+      "counterevidence": null,
+      "source_id": "LAW-TTATGTDB-2024-P2::dieu_37::khoan_1::0129",
+      "source_sha256": "2a994e945c4a5739bc374ff64362b2b429578cfba8989ef7c1c7c2690cc558d7",
+      "token_audit": {
+        "untruncated_pair_tokens": 125,
+        "encoded_pair_tokens": 125,
+        "passage_visible_char_end": 365,
+        "quote_checks": [
+          {
+            "quote": "Biển số xe đưa ra đấu giá là biển số xe ô tô, xe mô tô, xe gắn máy được quy định tại điểm c và điểm d khoản 2 Điều 36 của Luật này, được công khai để tổ chức, cá nhân lựa chọn đăng ký tham gia đấu giá.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0486",
+          "coverage_c42fb23f0b669b82",
+          "s500_0117",
+          "s500_0238",
+          "gqv2_mh_tt79_transition_special_machinery_registration",
+          "gqv2_slot_074",
+          "gqv2_slot_074",
+          "s500_0276",
+          "s500_0143",
+          "gqv2_mh_motorbike_emission_over_5_years",
+          "coverage_cedcdf33c2b2f6f5",
+          "s500_0021",
+          "coverage_c0323fbb8aa1ea4c"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_f148dbb845a6b0e3",
+      "slot_sha256": "da95f69027bfe876f651dae350b4c13a4b079c651dd39e892b96b6fae3ff3739",
+      "positive_sha256": "9a58cf936507f00523279b2924c9a2e01949874ba75dd57ffab57e2701833efc",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Câu hỏi khoanh bãi đỗ xe nên câu trả lời ưu tiên bố trí sạc điện đúng phần thứ hai của own passage; không nhầm thành nghĩa vụ bắt buộc của bến xe/trạm dừng nghỉ.",
+      "counterevidence": null,
+      "source_id": "LAW-DUONGBO-2024::dieu_39::khoan_1::diem_dd::0418",
+      "source_sha256": "3c4b7f20d32390e81835a5fa6e58407bb87bc6594d837d73951bebf77ade8e47",
+      "token_audit": {
+        "untruncated_pair_tokens": 163,
+        "encoded_pair_tokens": 163,
+        "passage_visible_char_end": 449,
+        "quote_checks": [
+          {
+            "quote": "Ưu tiên bố trí hệ thống sạc điện cho phương tiện giao thông cơ\n\ngiới sử dụng năng lượng điện tại bãi đỗ xe.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0169",
+          "s500_0206",
+          "s500_0229",
+          "s500_0481",
+          "coverage_a7df8ff4365a1ccd",
+          "s500_0216",
+          "H3-024",
+          "s500_0123",
+          "s500_0196",
+          "s500_0387",
+          "s500_0172",
+          "s500_0359",
+          "s500_0409",
+          "coverage_70435219b46c8ff4",
+          "coverage_7b4b19856145726f"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_4a0f91b63f18d8eb",
+      "slot_sha256": "190a4e39b829a68781140b043ea631dfa39e3e58f6bf4b5f8e8c25710e0018e6",
+      "positive_sha256": "5eb7ca342588032efc3c97871b143ba1f011cfe60a3bdaca029d842a63af26f4",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Câu hỏi chỉ nêu xe có kích thước bao ngoài vượt khổ đường bộ không có giấy phép còn giá trị; own heading+pointc cung cấp mức8–10triệu và ngoại lệ. Các hành vi chở hàng khác cùng điểm không được hỏi.",
+      "counterevidence": null,
+      "source_id": "ND-168-2024::dieu_34::khoan_3::diem_c::0759",
+      "source_sha256": "acab92221f088c877405f7e6e00e882fcf2d2830d7ad29b1335b0454ff608dc7",
+      "token_audit": {
+        "untruncated_pair_tokens": 125,
+        "encoded_pair_tokens": 125,
+        "passage_visible_char_end": 361,
+        "quote_checks": [
+          {
+            "quote": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nc) Điều khiển xe có kích thước bao ngoài vượt quá khổ giới hạn của đường bộ hoặc chở hàng vượt khổ giới hạn của đường bộ hoặc chở hàng vượt quá kích thước giới hạn xếp hàng hóa của xe tham gia giao thông, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0365",
+          "s500_0225",
+          "s500_0402",
+          "s500_0330",
+          "s500_0170",
+          "s500_0214",
+          "s500_0008",
+          "s500_0072",
+          "s500_0036",
+          "coverage_7f206a59f1806268",
+          "s500_0320",
+          "s500_0208",
+          "s500_0426",
+          "coverage_adaf33e211e0a68e"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_7f859b14a42f80df",
+      "slot_sha256": "9d0c1703dac1df0028924e547f7791c6b5a4425bc4dda1782ea8693aa94bd458",
+      "positive_sha256": "1253bc259201c448d28530ebeb8bea825176222e9ba83c722f55a50fd2e40525",
+      "reviewer": "Codex",
+      "verdict": "FALSE_ACCEPT",
+      "positive_supported": false,
+      "reason": "Câu hỏi hỏi yêu cầu nối xe kéo với xe được kéo nói chung nhưng answer/fact chỉ giữ chắc chắn, an toàn, bỏ điều kiện nối cứng khi hệ thống hãm xe được kéo mất hiệu lực ngay trong cùng passage.",
+      "counterevidence": {
+        "source_id": "LAW-TTATGTDB-2024-P2::dieu_29::khoan_1::diem_b::0039",
+        "quote": "trường hợp hệ thống hãm của xe được kéo không còn hiệu lực thì xe kéo nhau phải nối bằng thanh nối cứng;",
+        "body_sha256": "5ec6d375bb5176f6c16f442e887b74cc3c2da6c153fcfb46a0bf480f7b7f9c78"
+      },
+      "source_id": "LAW-TTATGTDB-2024-P2::dieu_29::khoan_1::diem_b::0039",
+      "source_sha256": "5ec6d375bb5176f6c16f442e887b74cc3c2da6c153fcfb46a0bf480f7b7f9c78",
+      "token_audit": {
+        "untruncated_pair_tokens": 132,
+        "encoded_pair_tokens": 132,
+        "passage_visible_char_end": 378,
+        "quote_checks": [
+          {
+            "quote": "Việc nối xe kéo với xe được kéo phải bảo đảm chắc chắn, an toàn;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0061",
+          "s500_0109",
+          "coverage_9354827f4f107409",
+          "s500_0214",
+          "s500_0011",
+          "s500_0412",
+          "s500_0072",
+          "gqv2_mh_tt79_transition_special_machinery_registration",
+          "coverage_019429c486407b3e",
+          "coverage_507ebb5fdcf18c62",
+          "val_tt79_old_machine_registration_until_2026",
+          "rf2_draft_047_chu_xe_o_to_khong_khai_bao_truoc_khi_cai_tao_xe_bi_phat_the_nao",
+          "coverage_861ab60ed0e98620"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_9aea50f840079256",
+      "slot_sha256": "33e10249c2a655a9c2a6ce66afdd5312f38137f00ee05dfb2f99dcf98df9b7d8",
+      "positive_sha256": "816cc65872ee04edd3a3885275960c53091ceed51ce6b4453f31c57578d3fcdd",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Câu hỏi chỉ chọn trường hợp xe tạm nhập/tái xuất hưởng ưu đãi miễn trừ ngoại giao và không có dữ liệu hải quan điện tử; own passage đủ nhánh Giấy tạm nhập khẩu xe. Không bỏ giấy tờ của nhánh thương mại hay xe máy chuyên dùng vì không được hỏi.",
+      "counterevidence": null,
+      "source_id": "TT-79-2024-BCA::dieu_11::khoan_1::diem_b::0085",
+      "source_sha256": "cf92d70afd11042e20b73bf8c38816ec38f40cda8c86cf7efe2347f82d904cdc",
+      "token_audit": {
+        "untruncated_pair_tokens": 217,
+        "encoded_pair_tokens": 217,
+        "passage_visible_char_end": 648,
+        "quote_checks": [
+          {
+            "quote": "Giấy tạm nhập khẩu xe theo quy định (đối với xe nhập khẩu theo chế độ tạm nhập, tái xuất của các đối tượng được hưởng quyền ưu đãi miễn trừ ngoại giao theo quy định của pháp luật hoặc theo Điều ước quốc tế mà\nViệt Nam là thành viên)",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0356",
+          "coverage_b1561018e573fc64",
+          "s500_0404",
+          "s500_0192",
+          "s500_0313",
+          "pg100_009",
+          "s500_0326",
+          "s500_0440",
+          "gqv2_rag_tt79_online_registration_no_vehicle_check",
+          "gqv2_ret_tt79_online_new_vehicle_registration",
+          "s500_0196",
+          "gqv2_rag_tt79_online_registration_no_vehicle_check",
+          "s500_0037",
+          "s500_0215",
+          "coverage_459a387f4aa8b9c3",
+          "coverage_96e1293efcf218b0",
+          "coverage_d84ec382be8be1ac"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_955be4c574e3eb95",
+      "slot_sha256": "d81b676f6e0a19d11fc2f6726f40aaf72176f47ad42c4857b78559b3c636518c",
+      "positive_sha256": "e4f7c8d95d3515e2cbc5c16db013c793972262f01138acf35e4afeb423faa560",
+      "reviewer": "Codex",
+      "verdict": "FALSE_ACCEPT",
+      "positive_supported": false,
+      "reason": "Câu hỏi dùng những tuyến đường, công trình trọng điểm kết nối và khu vực nào được ưu tiên phát triển; answer chỉ chép nửa đầu điểm c và bỏ các nhóm hạ tầng/đường được ưu tiên còn lại ngay cùng point. Chưa có giới hạn câu hỏi loại các nhóm sau.",
+      "counterevidence": {
+        "source_id": "LAW-DUONGBO-2024::dieu_4::khoan_1::diem_c::0019",
+        "quote": "kết cấu hạ tầng đường bộ dễ tiếp cận và bảo đảm an toàn cho các đối tượng dễ bị tổn thương; kết cấu hạ tầng đường bộ tại các đô thị để giảm ùn tắc giao thông; các tuyến đường tuần tra biên giới, đường ven biển",
+        "body_sha256": "ed27f125d2e40cfc3b89b5f26907c3e23eb3dcd9dc4e6c1f11aafa6eb6161a6e"
+      },
+      "source_id": "LAW-DUONGBO-2024::dieu_4::khoan_1::diem_c::0019",
+      "source_sha256": "ed27f125d2e40cfc3b89b5f26907c3e23eb3dcd9dc4e6c1f11aafa6eb6161a6e",
+      "token_audit": {
+        "untruncated_pair_tokens": 190,
+        "encoded_pair_tokens": 190,
+        "passage_visible_char_end": 603,
+        "quote_checks": [
+          {
+            "quote": "Ưu tiên phát triển các tuyến đường cao tốc, các công trình, dự án đường bộ trọng điểm kết nối vùng, khu vực, đô thị lớn, trung tâm trong nước và quốc tế; kết cấu hạ tầng đường bộ vùng đồng bào dân tộc thiểu số, miền núi, hải đảo, biên giới;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "coverage_5bf3ebf277c48b86",
+          "s500_0239",
+          "pg100_046",
+          "gqv2_new_dev_010_road_infrastructure_components",
+          "line-108-11",
+          "gqv2_mh_road_damage_and_maintenance_actions",
+          "ret_nd165_maintenance_actions",
+          "pg100_068",
+          "gqv2_ret_law_duongbo_maintenance_actions",
+          "pg100_061",
+          "s500_0171",
+          "s500_0153",
+          "coverage_85d9145161926ff1"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_2da75f376bc05482",
+      "slot_sha256": "19e0122131298f9769dbc2b34ee40cf50f4d5e2f55c3cc4984e083ecf4fb6ad0",
+      "positive_sha256": "0ab62ca74084336489517d8c1b2df4d3938c0a70ef6faaea1d33155d61456d71",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Hiểu ở mức định danh các điểm/khoản của Điều8 được dẫn chiếu: own passage cho danh sách đầy đủ và mục đích ngăn chặn ngay. Không chứng nhận passage mô tả nội dung thực tế của các hành vi ở Điều8; downstream không được suy diễn các hành vi đó.",
+      "counterevidence": null,
+      "source_id": "ND-168-2024::dieu_48::khoan_1::diem_c::1027",
+      "source_sha256": "6a90ee0131acedd42fddbe767d9e53ac1daff5ff561609bcfa5b33b4cf817acb",
+      "token_audit": {
+        "untruncated_pair_tokens": 159,
+        "encoded_pair_tokens": 159,
+        "passage_visible_char_end": 420,
+        "quote_checks": [
+          {
+            "quote": "Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\nc) Điểm c khoản 6; điểm a khoản 7; điểm b khoản 8; điểm a, điểm b, điểm c, điểm d khoản 9 Điều 8;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0265",
+          "s500_0300",
+          "s500_0022",
+          "s500_0370",
+          "s500_0406",
+          "s500_0184",
+          "pg100_013",
+          "s500_0004",
+          "s500_0220",
+          "s500_0437",
+          "H1-B014",
+          "s500_0250",
+          "coverage_14a86042384715a4",
+          "coverage_165c8b1236bf8f8f"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_52dee022347dc2b7",
+      "slot_sha256": "fdc8e4dce56ebff49e6d7c2ffab4c12da334e95031533853b7b711449de3f62e",
+      "positive_sha256": "79a4ce768c124a86ff3b44479a37587e22375dab9fca6867dd2f3f6aea0b844e",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Câu hỏi chỉ yêu cầu định nghĩa hoạt động và mục đích; own passage có thu thập/phân tích/đánh giá và điều hành trật tự/an toàn/thông suốt. Không hỏi kênh thực hiện ở phần sau.",
+      "counterevidence": null,
+      "source_id": "LAW-TTATGTDB-2024-P2::dieu_74::khoan_1::0497",
+      "source_sha256": "f93b2b3309e75395503ec9aed0863a55b17e170fba04c25a1124da98dcf11e77",
+      "token_audit": {
+        "untruncated_pair_tokens": 123,
+        "encoded_pair_tokens": 123,
+        "passage_visible_char_end": 367,
+        "quote_checks": [
+          {
+            "quote": "Chỉ huy giao thông đường bộ là tổng hợp các hoạt động thu thập, phân tích, đánh giá các yếu tố có liên quan để đưa ra các giải pháp điều hành hoạt động giao thông đường bộ trật tự, an toàn, thông suốt",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0223",
+          "s500_0131",
+          "s500_0039",
+          "s500_0294",
+          "s500_0488",
+          "s500_0435",
+          "s500_0120",
+          "coverage_2a6e2b2b9bbb1d82",
+          "s500_0231",
+          "s500_0348",
+          "line-45-2",
+          "s500_0040",
+          "s500_0373"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_52660547304fb751",
+      "slot_sha256": "d8d3b05be385f1b9c90b7067ce456a3deeafda7d4f372fc5982222571a83301e",
+      "positive_sha256": "c16d75697030de69f968d4107681b2b979755c28061301763e9e4a7aa8415beb",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Câu hỏi khoanh đổi màu trắng↔vàng chữ đen; own passage trực tiếp quy định cấp mới khi chưa có định danh/cấp lại khi đã có. Không cần liệt kê toàn thủ tục đổi đăng ký.",
+      "counterevidence": null,
+      "source_id": "TT-79-2024-BCA::dieu_20::khoan_2::0149",
+      "source_sha256": "a7b25008af8eabba98ec2294c5edc191fa2a29b990016dfe348902475e2b5af0",
+      "token_audit": {
+        "untruncated_pair_tokens": 248,
+        "encoded_pair_tokens": 248,
+        "passage_visible_char_end": 792,
+        "quote_checks": [
+          {
+            "quote": "Trường hợp đổi biển số xe từ nền màu trắng, chữ và số màu đen sang biển số xe nền màu vàng, chữ và số màu đen hoặc từ nền màu vàng, chữ và số màu đen sang biển số xe nền màu trắng, chữ và số màu đen thì cấp biển số định danh mới (trường hợp chưa có biển số xe định danh) hoặc cấp lại biển số định danh (trường hợp đã có biển số xe định danh).",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "coverage_cedcdf33c2b2f6f5",
+          "rf2_draft_020_ban_xe_phai_thu_hoi_dang_ky_bien_so_va_bien_so_dinh_danh_duoc_quan_ly_th",
+          "s500_0197",
+          "line-268-27",
+          "gqv2_val_vehicle_registration_expired_exchange",
+          "gqv2_slot_074",
+          "s500_0266",
+          "gqv2_mh_tt79_transition_special_machinery_registration",
+          "line-38-4",
+          "s500_0143",
+          "gqv2_mh_vehicle_registration_expired_exchange",
+          "H1-B003",
+          "s500_0101",
+          "coverage_21c17635937871b7",
+          "coverage_2af3b557d8571349"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_c2eef72ee6bedecf",
+      "slot_sha256": "0582f809d4a4942306f697655493870bffaf12f0cba918e896e4ecdd66ef1529",
+      "positive_sha256": "c37d292bbd4f83f808896eaead5d9dffd4b8a82ffa0aed7e3d4e324abd403be3",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Câu hỏi khoanh các tác động/cản trở/che khuất do kích thước biển quảng cáo; answer liệt kê đủ các đối tượng trong câu đầu. Chiều cao mép dưới2m thuộc yêu cầu khác không được hỏi.",
+      "counterevidence": null,
+      "source_id": "ND-165-2024::dieu_13::khoan_2::0107",
+      "source_sha256": "f9ae2512e87117ad0dc294a960633c8ebe5a88f63024dd7c4ff840f0b110ea87",
+      "token_audit": {
+        "untruncated_pair_tokens": 156,
+        "encoded_pair_tokens": 156,
+        "passage_visible_char_end": 462,
+        "quote_checks": [
+          {
+            "quote": "Kích thước biển quảng cáo không được: ảnh hưởng, che khuất báo hiệu đường bộ, che khuất tầm nhìn người điều khiển phương tiện khi tham gia giao thông đường bộ, gây cản trở hoạt động vận hành, khai thác, bảo trì kết cấu hạ tầng đường bộ; che lấp tượng, tượng đài và biển quảng cáo khác, biển thông tin cổ động, tuyên truyền chính trị đã xây dựng, lắp đặt trong phạm vi bảo vệ kết cấu hạ tầng đường bộ.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0449",
+          "pg100_046",
+          "pg100_068",
+          "s500_0131",
+          "coverage_5bf3ebf277c48b86",
+          "s500_0047",
+          "coverage_2a6e2b2b9bbb1d82",
+          "ret_nd165_maintenance_actions",
+          "pg100_001",
+          "gqv2_mh_road_damage_and_maintenance_actions",
+          "coverage_397777a6706910ba",
+          "gqv2_ret_law_duongbo_maintenance_actions",
+          "s500_0417"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_dcd514ad8d8c191f",
+      "slot_sha256": "d4abdaebc15d560541e96b1f6fa30f407553ccea45d403705afad3fc65e101a0",
+      "positive_sha256": "bf471dce25451d98ac44c5349a712b3a0168d334e788d4b805b4efaee1ad4bab",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Ở mức định danh điểm/khoản tại Điều9, own passage cung cấp đủ danh sách và giữ điều kiện dưới16tuổi+điều khiển phương tiện cho nhóm b/c/d khoản4. Không tự giải nghĩa các hành vi được dẫn chiếu.",
+      "counterevidence": null,
+      "source_id": "ND-168-2024::dieu_48::khoan_1::diem_dd::1028",
+      "source_sha256": "c42bf163f604ce737623dd2605e4f987b3cf5ab034cb66b207d74effa791db57",
+      "token_audit": {
+        "untruncated_pair_tokens": 170,
+        "encoded_pair_tokens": 170,
+        "passage_visible_char_end": 486,
+        "quote_checks": [
+          {
+            "quote": "Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\nđ) Điểm p khoản 1; điểm d khoản 3; điểm b, điểm c, điểm d (trong trường hợp người vi phạm là người dưới 16 tuổi và điều khiển phương tiện) khoản 4;\nkhoản 5 Điều 9;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0265",
+          "s500_0300",
+          "s500_0406",
+          "s500_0022",
+          "s500_0370",
+          "s500_0184",
+          "pg100_013",
+          "s500_0437",
+          "s500_0004",
+          "s500_0220",
+          "coverage_3a9d52c22f5fd07f",
+          "gqv2_new_dev_015_unresolved_violation_registration",
+          "coverage_14a86042384715a4",
+          "coverage_165c8b1236bf8f8f"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_812e4c42e9ef6a24",
+      "slot_sha256": "754aaae12c348ae18836e4ad7c0ecb596920b40d20464288386ff348a3554f05",
+      "positive_sha256": "929c1e8cf959adba86035d51b5757633922b60362ece70f51d4770227117e3e7",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Câu hỏi hỏi loại xét nghiệm; own passage chỉ rõ nồng độ cồn, ma túy hoặc chất kích thích khác trong máu người điều khiển phương tiện. Câu này không hỏi cách xử lý khi cơ sở thiếu điều kiện; fallback chuyển mẫu vẫn tồn tại và không bị phủ định.",
+      "counterevidence": null,
+      "source_id": "LAW-TTATGTDB-2024-P2::dieu_81::khoan_3::0552",
+      "source_sha256": "4cfa967cebc5d30549cc4e0b8c006ce385a86670858a3061ed99a755053969bc",
+      "token_audit": {
+        "untruncated_pair_tokens": 147,
+        "encoded_pair_tokens": 147,
+        "passage_visible_char_end": 451,
+        "quote_checks": [
+          {
+            "quote": "thực hiện xét nghiệm nồng độ cồn, chất ma túy hoặc các chất kích thích khác trong máu của người điều khiển phương tiện tham gia giao thông đường bộ.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0180",
+          "s500_0494",
+          "s500_0068",
+          "s500_0106",
+          "pg100_087",
+          "s500_0424",
+          "s500_0054",
+          "s500_0046",
+          "gqv2_new_dev_007_who_is_vehicle_operator",
+          "s500_0211",
+          "s500_0131",
+          "s500_0166",
+          "s500_0308"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_b02dcd6cc8251831",
+      "slot_sha256": "7262da9b92389231e9112a43cf46f398d525bd2378618433794059f8689acc78",
+      "positive_sha256": "6070193f4b13d35d1b851288bd32bd0447b5cdbbad05970a83d67c2cc54869b4",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Câu hỏi chỉ hỏi giấy tờ kèm thêm cho nhánh bán/thanh lý; own heading khoản11 vàpointb đủ xác định chủ thể, điều kiện và hóa đơn nhà nước/công. Không phải hỏi toàn hồ sơ Điều16 hay nhánh điều chuyển.",
+      "counterevidence": null,
+      "source_id": "TT-79-2024-BCA::dieu_33::khoan_11::diem_b::0263",
+      "source_sha256": "3b21070bc7078a7dad0deaa296d677f959c331256f1fa14ffae312fcab016369",
+      "token_audit": {
+        "untruncated_pair_tokens": 172,
+        "encoded_pair_tokens": 172,
+        "passage_visible_char_end": 474,
+        "quote_checks": [
+          {
+            "quote": "Hóa đơn bán tài sản nhà nước hoặc hóa đơn bán tài sản công do cơ quan\nNhà nước có thẩm quyền phát hành trong trường hợp xử lý tài sản theo hình thức bán, thanh lý;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "unknown",
+          "H1-B001",
+          "s500_0203",
+          "s500_0090",
+          "s500_0261",
+          "s500_0329",
+          "s500_0009",
+          "s500_0341",
+          "s500_0164",
+          "s500_0174",
+          "gqv2_new_dev_009_registration_submission_channels",
+          "rf2_draft_048_chu_xe_khi_ban_xe_bao_lau_phai_lam_thu_tuc_thu_hoi_dang_ky_bien_so",
+          "s500_0002",
+          "s500_0094",
+          "s500_0256",
+          "s500_0291",
+          "s500_0326",
+          "s500_0361",
+          "s500_0376"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_5b3de60501a06568",
+      "slot_sha256": "45ae82b600f2ad22c0ee363e5b250f25c53485b291f3ab94484f043995d80a4e",
+      "positive_sha256": "c62e7079a47f416a750487e12d2c0ed56e16096f849d7bbe94ccfbb97288a3df",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Own passage có đầy đủ tình huống dự án cắt cơ sở hiện hữu không cho đấu nối trực tiếp và cả hai tuyến gom/bên/nhánh trước kết nối. Câu hỏi giữ dẫn chiếu cơ sở khoản3Điều9, không tự thêm định nghĩa cơ sở ngoài source.",
+      "counterevidence": null,
+      "source_id": "ND-165-2024::dieu_27::khoan_3::diem_b::0265",
+      "source_sha256": "4d1c386632c63869b1ef74c2cc11ae876f9c71b83235cc17a4265a1b1182f1e5",
+      "token_audit": {
+        "untruncated_pair_tokens": 238,
+        "encoded_pair_tokens": 238,
+        "passage_visible_char_end": 723,
+        "quote_checks": [
+          {
+            "quote": "Khi dự án xây dựng đường bộ cắt qua các cơ sở hiện hữu quy định tại khoản 3 Điều 9 Luật Đường bộ mà không cho phép các cơ sở này đấu nối trực tiếp vào tuyến đường thuộc dự án xây dựng đường bộ thì dự án xây dựng đường bộ phải xây dựng đường gom, đường bên, đường nhánh để gom các phương tiện tham gia giao thông từ các cơ sở này đi trên đường gom, đường bên trước khi kết nối vào nút giao với dự án xây dựng đường bộ, hoặc đi trên đường gom, đường bên sau đó đi vào đường nhánh trước khi kết nối vào dự án xây dựng đường bộ;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0171",
+          "s500_0374",
+          "s500_0026",
+          "s500_0194",
+          "s500_0500",
+          "s500_0386",
+          "pg100_048",
+          "s500_0040",
+          "gqv2_ret_law_duongbo_road_components",
+          "pg100_076",
+          "s500_0277",
+          "coverage_397777a6706910ba",
+          "s500_0304",
+          "s500_0489"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_08555e7f6b8a879a",
+      "slot_sha256": "9cea4910b0903a10ac03b996dd29c37cf181c318a01fa9bc79fa8fcb6dc35a33",
+      "positive_sha256": "2c27c414e70ceacc28653b2f41fc8da5f9af42171b8b25d10fb77dc9437ad5d4",
+      "reviewer": "Codex",
+      "verdict": "FALSE_ACCEPT",
+      "positive_supported": false,
+      "reason": "Câu hỏi hỏi các biện pháp chuyên môn và hiện trường trong nội dung điều tra/giải quyết nhưng answer chỉ điểmg giám định/dựng lại. Điểmb cùng khoản có khám nghiệm hiện trường và các hoạt động chuyên môn liên quan; câu hỏi không giới hạn rõ chỉ điểmg, do đó thiếu phạm vi.",
+      "counterevidence": {
+        "source_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_b::0569",
+        "quote": "Khám nghiệm hiện trường, phương tiện, tử thi, công trình đường bộ liên quan trực tiếp đến vụ tai nạn giao thông đường bộ; thu thập thông tin, dữ liệu; xác định hậu quả thiệt hại về người và tài sản",
+        "body_sha256": "2e928a62ab3632633620ed6daf4e064afad1d83842dad8fb855ee951c8826fcf"
+      },
+      "source_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_g::0574",
+      "source_sha256": "965eaae184b786240896869a4b1b0ce450ac5522b34598a77cedb40307d4d284",
+      "token_audit": {
+        "untruncated_pair_tokens": 127,
+        "encoded_pair_tokens": 127,
+        "passage_visible_char_end": 355,
+        "quote_checks": [
+          {
+            "quote": "Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra, giải quyết tai nạn giao thông đường bộ bao gồm:\n\ng) Giám định chuyên môn; dựng lại hiện trường;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0046",
+          "s500_0466",
+          "s500_0106",
+          "s500_0492",
+          "s500_0437",
+          "s500_0166",
+          "s500_0318",
+          "pg100_078",
+          "s500_0494",
+          "s500_0424",
+          "s500_0313",
+          "s500_0120",
+          "s500_0068"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_4992e9b642cc6abf",
+      "slot_sha256": "c73829f4dcd251b99727ceb6106a78005c52d56ebf3f7a3abb8c90f74570daf7",
+      "positive_sha256": "d7c89c2228baf9ac32afd70196be369f6282c91cf505ceb1aaa6fb2a5f16277e",
+      "reviewer": "Codex",
+      "verdict": "NEEDS",
+      "positive_supported": false,
+      "reason": "Câu hỏi hồ sơ thu hồi gồm những gì yêu cầu nội dung hồ sơ, nhưng passage chỉ dẫn khoản1Điều16 và giấy giới thiệu bổ sung. Không có danh sách thành phần Điều16 trong own384; không thể lấy hiểu biết luật ngoài để bổ sung. Giữ quarantine hoặc revision hỏi giấy bổ sung/căn cứ, không sửa mẫu này tại chỗ.",
+      "counterevidence": {
+        "source_id": "TT-79-2024-BCA::dieu_33::khoan_15::diem_a::0270",
+        "quote": "thì hồ sơ thu hồi theo quy định tại khoản 1 Điều 16 Thông tư này và giấy giới thiệu điều chuyển xe",
+        "body_sha256": "81fa6cc0271a01097d3c35d6747ca7e668616819fc058c96b9c7c11f3d07731c"
+      },
+      "source_id": "TT-79-2024-BCA::dieu_33::khoan_15::diem_a::0270",
+      "source_sha256": "81fa6cc0271a01097d3c35d6747ca7e668616819fc058c96b9c7c11f3d07731c",
+      "token_audit": {
+        "untruncated_pair_tokens": 173,
+        "encoded_pair_tokens": 173,
+        "passage_visible_char_end": 449,
+        "quote_checks": [
+          {
+            "quote": "Xe của quân đội, doanh nghiệp quân đội đã đăng ký tại cơ quan Công an, nay di chuyển về đăng ký tại Cục Xe - Máy, Bộ Quốc phòng thì hồ sơ thu hồi theo quy định tại khoản 1 Điều 16 Thông tư này và giấy giới thiệu điều chuyển xe về đăng ký tại Cục Xe - Máy, Bộ Quốc phòng;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0103",
+          "s500_0343",
+          "s500_0203",
+          "gqv2_val_tt79_effective_from_2025",
+          "coverage_b1561018e573fc64",
+          "s500_0009",
+          "pg100_009",
+          "coverage_dad808d3b3a2329b",
+          "s500_0115",
+          "gqv2_slot_071",
+          "H1-B032",
+          "s500_0442",
+          "s500_0002",
+          "s500_0094",
+          "s500_0164",
+          "s500_0256",
+          "s500_0291",
+          "s500_0326",
+          "s500_0361",
+          "s500_0376"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_1f39a3f11cbfbdd1",
+      "slot_sha256": "e8941944c849fc06975728aff2b403a7a66ac9715cf1ee7d6f83f06662a21baa",
+      "positive_sha256": "e0db668f0c2f0d17cfd2f69dcfdd84bebf94ce3eada03c470c158e3f2219982e",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Câu hỏi chỉ hỏi nội dung phản ánh/đề xuất cần nghiên cứu: nhu cầu phương tiện, thời gian, đấu nối và thông tin khác; own heading xác định tư vấn thẩm tra. Không chứng nhận lấy ý kiến là bắt buộc mọi trường hợp: source vẫn có Trường hợp cần thiết/(nếu có).",
+      "counterevidence": null,
+      "source_id": "ND-165-2024::dieu_34::khoan_1::diem_d::0368",
+      "source_sha256": "6b9ded0cce49b27f625ab8793e327dd8ff59a7760a35f731f6345ba73a432751",
+      "token_audit": {
+        "untruncated_pair_tokens": 143,
+        "encoded_pair_tokens": 143,
+        "passage_visible_char_end": 421,
+        "quote_checks": [
+          {
+            "quote": "nghiên cứu các phản ánh, đề xuất về nhu cầu các phương tiện, thời gian cho phép các phương tiện tham gia giao thông, nhu cầu đấu nối vào đường bộ và các thông tin khác;",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0294",
+          "s500_0032",
+          "s500_0283",
+          "gqv2_new_dev_007_who_is_vehicle_operator",
+          "s500_0131",
+          "pg100_079",
+          "s500_0437",
+          "s500_0120",
+          "s500_0231",
+          "s500_0435",
+          "s500_0323",
+          "s500_0447",
+          "s500_0040",
+          "s500_0311",
+          "s500_0498"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_11f9f038b67cfbcf",
+      "slot_sha256": "14de0e1996c7694e2069eaf2023eb0c25f3e4d0c7ad68e28584c35885d7a4711",
+      "positive_sha256": "7b325f3223b0e12c56a39180abf96121f6e8e6358df4b3fc83d76cd4d5f494e9",
+      "reviewer": "Codex",
+      "verdict": "PASS_SOURCE_RELATIVE",
+      "positive_supported": true,
+      "reason": "Own passage nêu đúng trường hợp Bộ trưởng quyết định huy động và CụcCSGT xây dựng kế hoạch; khác nhánh Giám đốcCAtỉnh/PhòngCSGT trong neighbor. Không dùng metadata ngoài để xác định cơ quan.",
+      "counterevidence": null,
+      "source_id": "TT-13-2025-BCA-P1::dieu_11::khoan_3::0147",
+      "source_sha256": "c33ed4b99c6f28597c57646f4a1b71fd31c9c67868f526ef8a3d632235929a14",
+      "token_audit": {
+        "untruncated_pair_tokens": 133,
+        "encoded_pair_tokens": 133,
+        "passage_visible_char_end": 377,
+        "quote_checks": [
+          {
+            "quote": "Trường hợp Bộ trưởng Bộ Công an quyết định việc huy động thì Cục Cảnh sát giao thông có trách nhiệm xây dựng kế hoạch.",
+            "visible": true,
+            "reason": null
+          }
+        ],
+        "all_evidence_visible": true
+      },
+      "neighbor_screening": {
+        "method": "Manual query/fact comparison against supplied slot existing_neighbors (all prior465 retrieval-neighbor selection plus relevant same-group questions); finite screening, not exhaustive semantic dedup.",
+        "neighbor_ids": [
+          "s500_0082",
+          "s500_0032",
+          "pg100_064",
+          "s500_0103",
+          "s500_0039",
+          "s500_0233",
+          "s500_0057",
+          "pg100_018",
+          "pg100_062",
+          "s500_0343",
+          "s500_0040",
+          "s500_0171",
+          "s500_0004",
+          "s500_0228"
+        ],
+        "equivalence_detected": false
+      },
+      "train_admitted": false
+    }
+  ],
+  "gate": "FULL_PILOT_MANUAL_DISPOSITIONS_COMPLETE",
+  "api_calls": 0,
+  "train_admitted": 0,
+  "limitations": [
+    "Source-relative Silver pipeline manual review, not current-law/expert certification.",
+    "Visible exact quotes alone do not prove complete question scope.",
+    "Neighbor review finite; R3 semantic/Gold checks remain mandatory.",
+    "Reference-only questions at8/9 are admitted only at legal clause-index level, not as descriptions of the referenced prohibited acts."
+  ],
+  "required_next_action": "Veto FALSE_ACCEPT/NEEDS revisions; do not rewrite their query/facts/answer silently. Integrator may evaluate16/20=80% pilot gate, but must retain4 vetoes downstream."
+}

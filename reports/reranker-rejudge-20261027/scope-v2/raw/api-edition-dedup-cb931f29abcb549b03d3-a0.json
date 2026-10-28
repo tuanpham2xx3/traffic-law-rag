@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_5dbdee1ced3befd572b25f39",
+        "relation": "distinct",
+        "reason": "Left asks about the responsibility of investors/operators regarding public-invested expressways not meeting technical standards, whereas Right asks about the responsibility of road infrastructure managers regarding road signaling."
+      },
+      {
+        "id": "dedup_5dd8bd88169c4e02c65167da",
+        "relation": "distinct",
+        "reason": "Left asks whether specific facilities are components of road infrastructure, whereas Right asks about exceptions when adjusting unplanned national highways into local roads."
+      },
+      {
+        "id": "dedup_5ddc5e7431ee4e3e0599bf2d",
+        "relation": "distinct",
+        "reason": "Left asks about road infrastructure maintenance activities under Decree 165, whereas Right asks about trace/search targets in road traffic accident investigations without signs of crime."
+      },
+      {
+        "id": "dedup_5df9d7aeb217d6c491082556",
+        "relation": "distinct",
+        "reason": "Left asks about overtaking rules and signaling conditions, whereas Right asks about the placement location of vehicle inspection decals."
+      },
+      {
+        "id": "dedup_5e0298dec4db301f6863abc8",
+        "relation": "distinct",
+        "reason": "Left asks which types of vehicles use green inspection certificates and stamps, whereas Right asks who is eligible to receive reprinted vehicle inspection certificates and stamps."
+      },
+      {
+        "id": "dedup_5e2b7c041506681cf5dad77f",
+        "relation": "distinct",
+        "reason": "Left asks about what happens to license plates when nobody selects/registers them for auction (handled under Clause 1, Article 37), whereas Right asks how a winner is determined when only one person registers to participate in the auction (handled under Clause 4, Article 37)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6794,
+    "completion_tokens": 517,
+    "total_tokens": 7311,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1188
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.88
+}

@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_39::khoan_4::diem_h::0831",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng chế tài xử phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với cơ sở đào tạo lái xe vi phạm quy định về thiết bị giám sát.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0208"
+            ],
+            "reason": "Trùng khớp với câu hỏi s500_0208 về mức phạt đối với cơ sở đào tạo lái xe không có đủ thiết bị giám sát thời gian học lý thuyết của học viên."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định đầy đủ chủ thể, điều kiện và mức phạt tiền đối với hành vi có thiết bị giám sát đào tạo lái xe nhưng không hoạt động theo quy định; chưa có trong danh sách câu hỏi."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_39::khoan_4::diem_i::0832",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ hành vi vi phạm và mức phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với trung tâm sát hạch lái xe liên quan đến hệ thống âm thanh thông báo lỗi vi phạm.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0280"
+            ],
+            "reason": "Đã được hỏi trực tiếp tại s500_0280 về mức phạt khi trung tâm sát hạch lái xe không có hệ thống âm thanh thông báo công khai lỗi vi phạm của thí sinh trong hình."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trích dẫn chính xác, đầy đủ chủ thể, điều kiện và chế tài phạt tiền đối với hành vi có hệ thống âm thanh thông báo nhưng không hoạt động theo quy định trong quá trình sát hạch; chưa có câu hỏi nào bao hàm."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15698,
+    "completion_tokens": 664,
+    "total_tokens": 16362,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2319
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.02
+}

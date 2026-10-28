@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0060",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible quy định cụ thể trường hợp tem kiểm định bị mất và đã đăng thông tin báo mất thì sau 15 ngày kể từ ngày đăng cảnh báo, nếu không tìm thấy, chủ xe mang giấy tiếp nhận đến cơ sở đăng kiểm để được cấp lại trong ngày.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0061",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible quy định rõ việc nối xe kéo với xe được kéo phải bảo đảm chắc chắn, an toàn và trường hợp hệ thống hãm của xe được kéo không còn hiệu lực thì xe kéo nhau phải nối bằng thanh nối cứng.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0062",
+        "supported": false,
+        "complete_scope": false,
+        "reason": "source_visible chỉ nêu điều kiện chung của 'Học viên' mà không có thông tin xác định chủ thể/chương trình là 'đào tạo thẩm tra viên an toàn giao thông đường bộ'; ngữ cảnh đối tượng nằm ngoài source_visible.",
+        "defect": "Thiếu chủ thể/ngữ cảnh 'đào tạo thẩm tra viên an toàn giao thông đường bộ' trong source_visible"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11327,
+    "completion_tokens": 356,
+    "total_tokens": 11683,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5029
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 45.06
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_7d24b3231d3fdef686920540",
+        "relation": "distinct",
+        "reason": "The queries address different subjects and conditions under driver license renewal regulations: one asks when police officers can exchange their police driver's licenses upon leaving security duty, whereas the other asks about the conditions (theory retest) to renew an expired license (under 3 months) when lacking an official business explanatory letter."
+      },
+      {
+        "id": "dedup_7d37ede58b9feb886dd21bad",
+        "relation": "distinct",
+        "reason": "The queries ask about completely different legal procedures: one asks about the retention period and handling of identification license plates upon vehicle expiry or transfer, while the other asks about the validity period and extension of temporary vehicle registration certificates."
+      },
+      {
+        "id": "dedup_7d6e302fb004d59c7a4dc7a6",
+        "relation": "distinct",
+        "reason": "The queries have different intents: one asks about the general statutory purpose of temporarily impounding vehicles before issuing a sanction decision (to immediately prevent administrative violations), while the other asks about the specific condition for impounding vehicles for particular violations under Article 12 (when the violator is the vehicle operator)."
+      },
+      {
+        "id": "dedup_7d6fd999084f71a3aee5b986",
+        "relation": "distinct",
+        "reason": "The queries target different components of non-criminal traffic accident investigation under Article 83: one asks about items, vehicles, and documents subject to temporary seizure (point c), while the other asks about the scope and content of inspecting victims, vehicles, passengers, and cargo (point đ)."
+      },
+      {
+        "id": "dedup_7d8f6a5a3535c0bddc7fba31",
+        "relation": "distinct",
+        "reason": "The queries address different legal matters: one asks about administrative penalties and fine amounts for exceeding axle weight limits by 20% to 50%, whereas the other asks about the authorized duties performed using vehicle weight inspection facilities."
+      },
+      {
+        "id": "dedup_7daa88a9fa9712112a00d9a6",
+        "relation": "distinct",
+        "reason": "The queries concern different documents under different regulations: one asks about quality inspection documents retained in the vehicle technical dossier under Circular 47/2024/TT-BGTVT, while the other asks about proof of origin documentation for vehicle registration when electronic customs data is absent under Circular 79/2024/TT-BCA."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7714,
+    "completion_tokens": 662,
+    "total_tokens": 8376,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1591
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 22.61
+}

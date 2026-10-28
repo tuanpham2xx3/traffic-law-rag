@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_b::0569",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chứa đầy đủ điều kiện và nội dung cụ thể về khám nghiệm hiện trường, phương tiện, tử thi, công trình đường bộ và xác định thiệt hại khi điều tra tai nạn giao thông chưa xác định có dấu hiệu tội phạm.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định cụ thể về khám nghiệm hiện trường, phương tiện, tử thi, công trình đường bộ, thu thập thông tin dữ liệu và xác định thiệt hại đối với vụ tai nạn chưa xác định có dấu hiệu tội phạm chưa được bao phủ bởi các câu hỏi hiện có."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0466"
+            ],
+            "reason": "Nội dung điều tra, giải quyết tai nạn giao thông có dấu hiệu tội phạm theo pháp luật hình sự và tố tụng hình sự đã được hỏi đầy đủ trong s500_0466."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_c::0570",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích đầy đủ ngữ cảnh quy định về tạm giữ phương tiện, đồ vật, giấy tờ khi điều tra tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0437"
+            ],
+            "reason": "Nội dung tạm giữ phương tiện, đồ vật, tài liệu, giấy phép, chứng chỉ hành nghề khi chưa xác định dấu hiệu tội phạm đã được bao hàm chính xác trong câu hỏi s500_0437."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0466"
+            ],
+            "reason": "Quy định về căn cứ điều tra vụ tai nạn có dấu hiệu tội phạm đã được bao phủ trọn vẹn bởi câu hỏi s500_0466."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14277,
+    "completion_tokens": 681,
+    "total_tokens": 14958,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1654
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 36.67
+}

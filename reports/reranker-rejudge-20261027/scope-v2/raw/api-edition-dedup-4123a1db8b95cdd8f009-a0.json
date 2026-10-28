@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_d1c231c6e94dd61e04ba4b82",
+        "relation": "distinct",
+        "reason": "Left asks about the specific components that make up an urban road number, whereas right asks whether named roads are required to have a road number and the exceptions to this requirement."
+      },
+      {
+        "id": "dedup_d211aba5382eabb73befe337",
+        "relation": "distinct",
+        "reason": "Left inquires whether motor vehicle inspection must take place at the registry center in the vehicle's registration location, while right inquires about the procedure/next step taken by the registry center when a directly submitted inspection dossier is valid and not rejected."
+      },
+      {
+        "id": "dedup_d25bb0e5ecf596753b079363",
+        "relation": "duplicate",
+        "reason": "Both questions ask about the time period required following the posted loss warning (15 days) before a vehicle owner can be reissued an inspection stamp/certificate if it is not found."
+      },
+      {
+        "id": "dedup_d2d95560922f2d68e9a092b7",
+        "relation": "distinct",
+        "reason": "Left asks about the fine amount for driving training institutions using practice driving vehicles without a permit, whereas right asks about the fine amount for tampering with data of student monitoring devices."
+      },
+      {
+        "id": "dedup_d2f06905cd9020123091875b",
+        "relation": "distinct",
+        "reason": "Left asks which agency is responsible for ordering vehicle registration forms for commune-level police, whereas right asks where the secured vehicle registration forms are printed."
+      },
+      {
+        "id": "dedup_d2f2d60c6c68dfa436b38381",
+        "relation": "distinct",
+        "reason": "Left asks about the Minister of Public Security's authority regarding national technical regulations and vehicle load inspection equipment, while right asks who holds the authority to regulate driver training institutions and training organization for military and police forces."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7284,
+    "completion_tokens": 554,
+    "total_tokens": 7838,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1174
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 16.97
+}

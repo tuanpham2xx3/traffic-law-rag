@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_c77662756ef325c4a9c82fed",
+        "relation": "distinct",
+        "reason": "Left asks about conditions under which police officers are allowed to exchange their police driving license, whereas Right asks whether a person with an integrated driving license can be issued or exchanged the non-suspended license portion during a suspension period."
+      },
+      {
+        "id": "dedup_c7a73296429bf6ba7c81d8f8",
+        "relation": "distinct",
+        "reason": "Left asks about the validity and extension limits of a temporary registration certificate for a vehicle undergoing title transfer revocation, whereas Right asks about the validity of the appointment slip and notification timeframe for multi-owner vehicle revocation without ownership documents."
+      },
+      {
+        "id": "dedup_c7c0d3c67099e6dcb89c3403",
+        "relation": "distinct",
+        "reason": "Left asks which substances must be tested on drivers in a traffic accident not yet showing signs of crime, whereas Right asks about the legal bases governing the investigation and settlement of accidents involving diplomatic vehicles and personnel."
+      },
+      {
+        "id": "dedup_c80d23d9d749cef7bddb7a24",
+        "relation": "distinct",
+        "reason": "Left asks about the maximum service fee when re-inspection occurs on the same day, whereas Right asks about the fee calculation when re-inspection of specialized machinery occurs after 1 day and within 7 days."
+      },
+      {
+        "id": "dedup_c81d0561ace4c1137aaaab65",
+        "relation": "distinct",
+        "reason": "Left asks about the physical/infrastructure components comprising a road (đường bộ), whereas Right asks about the constituent parts of an urban road identification number/code (số hiệu đường đô thị)."
+      },
+      {
+        "id": "dedup_c83f67570dec6d075728c069",
+        "relation": "distinct",
+        "reason": "Left asks about the authority of the Minister of Public Security concerning national technical regulations and vehicle weighing equipment, whereas Right asks who has the authority to regulate standards for motorcycle driving training institutions."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7571,
+    "completion_tokens": 568,
+    "total_tokens": 8139,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1405
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.61
+}

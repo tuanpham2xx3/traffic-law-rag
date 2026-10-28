@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_e71d9056cb7ba8b700558d45",
+        "relation": "distinct",
+        "reason": "The left query asks about additional costs for inspection conducted outside working hours or on holidays (clause 7, Article 3 of TT 40/2025/TT-BXD), whereas the right query asks about additional costs incurred when inspection is conducted outside the inspection facility (clause 3, Article 3)."
+      },
+      {
+        "id": "dedup_e75ece55b00ace98d66211b9",
+        "relation": "distinct",
+        "reason": "The left query asks where pedestrians are permitted to cross the road, whereas the right query asks about the responsibilities of a driver involved in an accident regarding staying at the scene and reporting if threatened."
+      },
+      {
+        "id": "dedup_e78b35521549f22edb92261b",
+        "relation": "distinct",
+        "reason": "The left query asks about the conditions for connecting existing operational roads to road construction projects under Decree 165/2024/ND-CP, while the right query asks about conditions for temporary impoundment of vehicles under Decree 168/2024/ND-CP."
+      },
+      {
+        "id": "dedup_e7c0859bd2b67861c9c5046d",
+        "relation": "distinct",
+        "reason": "The left query asks about the time required to restore 12 driving license points when points are not fully deducted, whereas the right query asks how penalties are applied when an individual commits multiple violations resulting in both license suspension and points deduction."
+      },
+      {
+        "id": "dedup_e7c3c7d86e01e751c6f6034a",
+        "relation": "distinct",
+        "reason": "The left query concerns components of road infrastructure, whereas the right query concerns administrative fines for manufacturing/assembling facilities using uncalibrated/non-compliant measuring equipment."
+      },
+      {
+        "id": "dedup_e7c8c9c38c83ba1a3723f090",
+        "relation": "distinct",
+        "reason": "The left query asks about the procedure for issuing inspection stamps and certificates when the vehicle owner only has an appointment slip for vehicle registration, while the right query asks about the definition and types of documents classified as inspection certificates."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7294,
+    "completion_tokens": 621,
+    "total_tokens": 7915,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1387
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.36
+}

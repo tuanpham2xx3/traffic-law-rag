@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_4bfa2cba84ea2fe359a4d83d",
+        "relation": "distinct",
+        "reason": "Vế trái là câu hỏi chủ đề chung chung về đăng ký xe, trong khi vế phải hỏi cụ thể về thủ tục/hướng dẫn của cán bộ khi xe chưa đăng ký bị mất toàn bộ hoặc một phần giấy tờ theo Thông tư 79/2024/TT-BCA; chỉ trùng chủ đề chung nên không phải trùng lặp."
+      },
+      {
+        "id": "dedup_4c0bb497367a48ddadc327e3",
+        "relation": "distinct",
+        "reason": "Vế trái hỏi về mức xử phạt vi phạm hành chính đối với hành vi làm sai lệch dữ liệu thiết bị giám sát đào tạo lái xe theo Nghị định 168/2024/NĐ-CP, vế phải hỏi về thẩm quyền quy định tiêu chuẩn cơ sở đào tạo lái xe mô tô theo Luật Trật tự, an toàn giao thông đường bộ 2024."
+      },
+      {
+        "id": "dedup_4c23879834f062f7f735b8b4",
+        "relation": "distinct",
+        "reason": "Vế trái hỏi về giấy tờ chất lượng cần nộp khi đăng ký xe mới trực tuyến toàn trình theo Thông tư 79/2024/TT-BCA, trong khi vế phải hỏi về thành phần tài liệu lưu trữ hồ sơ phương tiện kiểm định của xe sản xuất lắp ráp theo Thông tư 47/2024/TT-BGTVT."
+      },
+      {
+        "id": "dedup_512861b6b30c0305e5ce6c9d",
+        "relation": "distinct",
+        "reason": "Vế trái hỏi về nội dung Điều 18 Luật Trật tự, an toàn giao thông đường bộ 2024, trong khi vế phải hỏi về yêu cầu kết nối và bảo đảm an toàn dữ liệu máy chủ kiểm tra kiến thức pháp luật theo Thông tư 65/2024/TT-BCA."
+      },
+      {
+        "id": "dedup_513bf5fceced5973c54c7bb2",
+        "relation": "distinct",
+        "reason": "Vế trái hỏi về biện pháp khắc phục hậu quả buộc nộp lại các loại giấy tờ bị tẩy xóa, sửa chữa trong xử phạt vi phạm hành chính, trong khi vế phải hỏi về trách nhiệm nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định cho Sở GTVT khi bị thu hồi theo Nghị định 166/2024/NĐ-CP."
+      },
+      {
+        "id": "dedup_514faf260240e638c891f4dd",
+        "relation": "distinct",
+        "reason": "Vế trái hỏi về khái niệm/nội dung xác nhận của giấy chứng nhận kiểm định theo khoản 10 Điều 3 Nghị định 166/2024/NĐ-CP, vế phải hỏi về diện tích tối thiểu cho 01 phương tiện đo tại khu vực kiểm định khí thải theo khoản 1 Điều 7 Nghị định 166/2024/NĐ-CP."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9301,
+    "completion_tokens": 809,
+    "total_tokens": 10110,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3534
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 38.51
+}

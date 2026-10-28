@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_1d62272176b0c3ff0c96669a",
+        "relation": "distinct",
+        "reason": "Left asks about revocation dossier procedures for specific categories of vehicles (tax-exempt/temporarily imported vehicles, vehicles in special economic zones, dismantled engines under clause 1 Điều 25/clause 1 Điều 16 Thông tư 79/2024/TT-BCA), whereas Right asks about procedures when fake dossiers or illegal engine/chassis number alterations are detected under clause 3 Điều 25 (revocation decision issued without requiring a dossier)."
+      },
+      {
+        "id": "dedup_1db27a96b38908ec8015a0d1",
+        "relation": "distinct",
+        "reason": "Left inquires about exceptions to turn signal penalties for motorcycles, whereas Right inquires about the obligations of vehicle operators involved in an accident to remain at the scene and exceptions permitting them to leave under Điều 80 Luật Trật tự, an toàn giao thông đường bộ 2024."
+      },
+      {
+        "id": "dedup_1dc870e2d94a4db378e7938b",
+        "relation": "distinct",
+        "reason": "Left asks about classifications of billboards and conditions for billboard installation at intersections with a diameter greater than twice the safety corridor width, whereas Right asks whether billboard poles/foundations may be erected at positions obscuring existing monuments under point c clause 1 Điều 13 Nghị định 165/2024/NĐ-CP."
+      },
+      {
+        "id": "dedup_1dd5ced9eb2a3fe60560b407",
+        "relation": "uncertain",
+        "reason": "Gold question on the left does not provide source text and asks generally about which dossier rules apply when an inspection dossier submitted before the effective date is requested to be supplemented afterwards. Right specifically asks about transitional legal documents governing dossiers for licensing motor vehicle inspection centers submitted prior to effective date under clause 5 Điều 27 Nghị định 166/2024/NĐ-CP. The missing context and ambiguous scope in Left make equivalence uncertain."
+      },
+      {
+        "id": "dedup_1e0b8f7a5328ddcc9324ce45",
+        "relation": "distinct",
+        "reason": "Both cite clause 1 Điều 44 Luật Đường bộ 2024 but request different legal aspects: Left asks about specific physical/operational characteristics (designated entry/exit points, safety equipment, and protective fences), whereas Right asks for the definition of expressway and which vehicle types are permitted to travel on it."
+      },
+      {
+        "id": "dedup_1e0e0c8900b9f62796451549",
+        "relation": "distinct",
+        "reason": "Right is a multi-subject question covering both motor vehicle rental services and road traffic rescue services, whereas Left only asks about road traffic rescue services. Under the guidelines, sharing only one fact of a multi-intent question is not duplicate."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13297,
+    "completion_tokens": 755,
+    "total_tokens": 14052,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6662
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 63.17
+}

@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-65-2024-BCA::dieu_9::0050",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ, rõ ràng về nguồn kinh phí tổ chức kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0021"
+            ],
+            "reason": "Nội dung quy định về nguồn kinh phí trích từ xử phạt hành chính và tiền đấu giá biển số xe nộp vào ngân sách nhà nước đã được bao quát đầy đủ bởi câu hỏi s500_0021."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_20::khoan_1::0148",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và độc lập về thủ tục nộp hồ sơ, kê khai lệ phí và yêu cầu mang xe kiểm tra khi đổi chứng nhận đăng ký xe, biển số xe trực tiếp hoặc dịch vụ công một phần.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_21c17635937871b7"
+            ],
+            "reason": "Trình tự kê khai giấy khai đăng ký xe, nộp hồ sơ và lệ phí khi làm thủ tục trực tiếp hoặc dịch vụ công trực tuyến một phần đã được hỏi tại câu hỏi coverage_21c17635937871b7."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0266"
+            ],
+            "reason": "Trường hợp xe cải tạo, thay đổi màu sơn phải mang xe đến để kiểm tra đã được bao quát hoàn toàn bởi câu hỏi s500_0266."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11424,
+    "completion_tokens": 554,
+    "total_tokens": 11978,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1550
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 16.94
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_864c9986f99757e3ab30027a",
+        "relation": "distinct",
+        "reason": "Left asks about the penalty for riding a motorbike without a driving license, while right asks about the fine for driving a vehicle exceeding road weight capacity by over 50% without a circulation permit."
+      },
+      {
+        "id": "dedup_869ec75bd263d07700d06de7",
+        "relation": "distinct",
+        "reason": "Left asks about the duties of organizations/individuals conducting road safety assessment for operational roads, whereas right asks what information road safety audit consultants need to collect at the scene."
+      },
+      {
+        "id": "dedup_86c6325999f80c68c07a8fbb",
+        "relation": "distinct",
+        "reason": "Left asks about criteria and exclusions for first inspection exemption for unused vehicles, while right asks about the fee schedule for re-inspecting specialized machinery on the same day."
+      },
+      {
+        "id": "dedup_86cd59a83e07cf966f73d572",
+        "relation": "distinct",
+        "reason": "Left concerns the penalty for axle overload exceeding road capacity by over 50% without a circulation permit, while right concerns the penalty for carrying cargo exceeding vehicle dimension limits without a permit."
+      },
+      {
+        "id": "dedup_87450e410807bee433065fcd",
+        "relation": "distinct",
+        "reason": "Left asks about conditions for new unused cars to be exempt from initial inspection, whereas right asks about the re-inspection fee rate for motor vehicles when re-inspected between 1 and 7 days."
+      },
+      {
+        "id": "dedup_8750ffe8ee66e6f8c224b632",
+        "relation": "distinct",
+        "reason": "Left addresses compensation and rights when mobilized civilian vehicles are damaged in urgent situations, whereas right addresses the circumstances under which authorities may temporarily impound vehicles before issuing a sanction decision."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7902,
+    "completion_tokens": 545,
+    "total_tokens": 8447,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1620
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.25
+}

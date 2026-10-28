@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_649766bebf4dd80b211fd53b",
+        "relation": "distinct",
+        "reason": "The left query asks about where project developers must disclose road project information and the costs borne for shared technical infrastructure, whereas the right query asks about investor liability and risks when a project adjustment dossier is rejected."
+      },
+      {
+        "id": "dedup_64c6308bfbe0f607a4752c06",
+        "relation": "distinct",
+        "reason": "The left query concerns administrative penalties for driving a car without a driver's license, while the right query addresses the exchange of police driving licenses when personnel cease security duties."
+      },
+      {
+        "id": "dedup_64c7cdf183f4aaba44f99a8a",
+        "relation": "distinct",
+        "reason": "The left query asks about the authority responsible for road traffic safety audits during project formulation and design stages, whereas the right query asks about the authority to organize vehicle registration outside normal working hours or on holidays."
+      },
+      {
+        "id": "dedup_64d038f2871009ae6ef4467b",
+        "relation": "distinct",
+        "reason": "The left query concerns the scope of responsibilities for designing and installing road signs in road projects, whereas the right query concerns the obligations of developers/managers of public expressway projects that do not meet technical standards."
+      },
+      {
+        "id": "dedup_650b95ce6092ba606f1ae5c1",
+        "relation": "distinct",
+        "reason": "The left query asks why motorcycles do not undergo full safety inspection and the form of their emission certificate, while the right query asks what motor vehicles failing technical safety and environmental protection inspections must do to qualify for re-inspection."
+      },
+      {
+        "id": "dedup_650b96927fb4c4b9662871c0",
+        "relation": "distinct",
+        "reason": "The left query asks about administrative fines for operating special-use vehicles without a certificate of road traffic legal knowledge, whereas the right query asks about penalties for operating vehicles exceeding permissible axle load limits by 20% to 50%."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7178,
+    "completion_tokens": 572,
+    "total_tokens": 7750,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1269
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.19
+}

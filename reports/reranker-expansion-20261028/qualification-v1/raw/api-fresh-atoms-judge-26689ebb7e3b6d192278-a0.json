@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_49::0528",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều 49 quy định trọn vẹn và độc lập về việc xử lý trong trường hợp không thỏa thuận được với nhà đầu tư về mở rộng, nâng cấp đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0479",
+              "s500_0254"
+            ],
+            "reason": "Nội dung quy định về cơ quan ký kết hợp đồng báo cáo cấp có thẩm quyền chấm dứt hợp đồng theo Luật PPP và Nghị định 35/2021/NĐ-CP đã được hỏi đầy đủ tại s500_0479 và s500_0254."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_53::khoan_1::0551",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 1 quy định rõ ràng, độc lập về công tác tuần đường và ứng dụng giao thông thông minh của đơn vị khai thác, bảo trì kết cấu hạ tầng đường cao tốc.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0111"
+            ],
+            "reason": "Nội dung về mục đích thực hiện công tác tuần đường của đơn vị khai thác, bảo trì đường cao tốc đã được hỏi chính xác tại s500_0111."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định về việc đơn vị khai thác, bảo trì ứng dụng giao thông thông minh để phát hiện kịp thời hư hỏng, hành vi xâm phạm, lấn chiếm, sử dụng trái phép đất và hành lang an toàn đường cao tốc để xử lý hoặc báo cáo cấp có thẩm quyền là quy định mới, trích xuất chính xác và chưa được bao phủ trong danh sách câu hỏi."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12517,
+    "completion_tokens": 583,
+    "total_tokens": 13100,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1927
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.74
+}

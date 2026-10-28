@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_0cf1d15bd43ccbd35fa7432f",
+        "relation": "distinct",
+        "reason": "Left asks about conditions and equipment requirements for inspecting oversized vehicles outside an inspection station, whereas right asks about the fee calculation for vehicle re-inspection when performed on another day or at a different facility."
+      },
+      {
+        "id": "dedup_0cf9d7520f8f32ea3eea4a9c",
+        "relation": "distinct",
+        "reason": "Left inquires about the procedure and handover of ongoing highway investment and repair projects under Decree 165/2024/ND-CP Article 69 Clause 5 Point c, while right inquires about the investment completion deadline for traffic management centers and weigh stations under Article 55 Clause 3 Point b."
+      },
+      {
+        "id": "dedup_0d06240b8420c0e56aa2892f",
+        "relation": "distinct",
+        "reason": "Left asks about sanctioning titles and inspection locations under Articles 26 and 32, whereas right asks about temporary impoundment of vehicles and its purpose for specific violations under Article 16 pursuant to Article 48."
+      },
+      {
+        "id": "dedup_0d356d31ba63ebd2d009895c",
+        "relation": "distinct",
+        "reason": "Both derive from Article 48 Clause 2 of the 2024 Law on Road, but left concerns Point b (State project formulation methods and non-duplication rules) while right concerns Point a (investor proposal option to adjust the project)."
+      },
+      {
+        "id": "dedup_0d9b681658ca7886afb72783",
+        "relation": "distinct",
+        "reason": "Left inquires about rules and documentation requirements for re-stamping engine and chassis numbers of confiscated vehicles, whereas right asks which documents are abbreviated as a 'confiscation decision' under Article 11 Clause 3 Point a of Circular 79/2024/TT-BCA."
+      },
+      {
+        "id": "dedup_0db264b49081002acc8b53f0",
+        "relation": "distinct",
+        "reason": "Left is an underspecified general question asking how much a vehicle is fined, whereas right specifically asks about the fine amount for a motor vehicle testing facility when multiple inspectors are penalized within 12 months under Decree 168/2024/ND-CP."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7182,
+    "completion_tokens": 647,
+    "total_tokens": 7829,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1443
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.2
+}

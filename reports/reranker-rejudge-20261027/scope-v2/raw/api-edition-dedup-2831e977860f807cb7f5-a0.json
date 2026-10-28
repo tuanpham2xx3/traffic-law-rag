@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_4a87263815ff917cfcfc0cc4",
+        "relation": "distinct",
+        "reason": "Left asks about experience and project participation requirements for the head of road safety audit (Điều 35), whereas right asks about what issues the audit consultant may solicit public feedback on during a safety audit (Điều 34)."
+      },
+      {
+        "id": "dedup_4abba0ccd5ac4538a8f3ab29",
+        "relation": "distinct",
+        "reason": "Left asks about handling vehicle registration when vehicle ownership documents are missing in debt recovery/enforcement sales (Thông tư 79/2024/TT-BCA), while right asks about the purpose of administrative impoundment of vehicles/documents and penalties for driving past the summons date (Nghị định 168/2024/NĐ-CP)."
+      },
+      {
+        "id": "dedup_4ada287d6f5d1d393170a54a",
+        "relation": "distinct",
+        "reason": "Left asks about the content of Clause 3 Article 4 of Circular 47, whereas right asks about the procedure when agreement cannot be reached with an investor on expressway expansion under Decree 165/2024/NĐ-CP."
+      },
+      {
+        "id": "dedup_4aff2e27ab4a3ce6dc72296c",
+        "relation": "distinct",
+        "reason": "Left asks about the declaration procedure and steps for revocation/surrender of vehicle registration and license plates, whereas right asks whether identification license plates are retained when renewing/exchanging registration and license plates."
+      },
+      {
+        "id": "dedup_4b078f5f10be70b704ce4a10",
+        "relation": "distinct",
+        "reason": "Left asks who the contracting authority must negotiate with when planning to expand or upgrade an expressway under PPP, whereas right asks what authority to report to and on what grounds when negotiations with the investor fail under Article 49 of Decree 165/2024/NĐ-CP."
+      },
+      {
+        "id": "dedup_4b3feb58a7821bdbd55e4204",
+        "relation": "distinct",
+        "reason": "Left asks about the fine for a driving training institution using training vehicles without a valid permit, while right asks about the fine for a driving test center failing to properly install or operate surveillance cameras in the theory testing room."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8198,
+    "completion_tokens": 635,
+    "total_tokens": 8833,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1577
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 21.12
+}

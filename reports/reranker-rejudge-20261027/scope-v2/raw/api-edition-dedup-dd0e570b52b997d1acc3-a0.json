@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_41ea40e35d99567702513b54",
+        "relation": "distinct",
+        "reason": "Left asks about whether road numbering is mandatory for roads that already have a name and its exceptions, while Right asks about the structural components of a provincial road code (ĐT.)."
+      },
+      {
+        "id": "dedup_4240c48171fd3f9beb48f370",
+        "relation": "distinct",
+        "reason": "Left asks about how long a driver causing an accident must stay at the scene and where to report if leaving due to a threat to life/health (point b, clause 1, Article 80), whereas Right asks about immediate actions at the scene (stopping, placing warnings, preserving the scene, aiding victims) and notifying authorities (point a, clause 1, Article 80)."
+      },
+      {
+        "id": "dedup_424413631acd129abfefaafb",
+        "relation": "distinct",
+        "reason": "Left asks about the process and system updates for revoking or detaining electronic/data message licenses and practice certificates, while Right asks about revocation rules and renewal eligibility for integrated physical driving licenses when riding a motorcycle."
+      },
+      {
+        "id": "dedup_425a26398dde2a57ffdf29e5",
+        "relation": "distinct",
+        "reason": "Left asks about the obligations of road management/operating entities upon discovering damaged infrastructure, whereas Right asks about the duties and recommendations of Traffic Police when detecting traffic safety risks."
+      },
+      {
+        "id": "dedup_4297cbc91029ff53aa5811ca",
+        "relation": "distinct",
+        "reason": "Left asks about service fee calculation for re-inspection of special-use vehicles conducted after more than 7 days, whereas Right asks about fee percentages for inspecting the moving versus lifting mechanisms of lifting equipment."
+      },
+      {
+        "id": "dedup_42a570c7ae8051c6c024f211",
+        "relation": "distinct",
+        "reason": "Left asks for the overall sequence/procedure for revoking and transferring registration of a used car, whereas Right asks specifically about the legal capacity (witness) in which the current user signs the administrative violation record during revocation for vehicles through multiple owners."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8117,
+    "completion_tokens": 487,
+    "total_tokens": 8604,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1632
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.69
+}

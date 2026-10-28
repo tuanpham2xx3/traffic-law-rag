@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_79ebada52b062fc8af304174",
+        "relation": "distinct",
+        "reason": "The left query asks broadly about Article 18 of the Law on Road Traffic Order and Safety, whereas the right query specifically asks about the legal bases for international cooperation in road traffic order and safety under Article 8."
+      },
+      {
+        "id": "dedup_79ec698ad0e3bf09c29c5b24",
+        "relation": "distinct",
+        "reason": "The left query inquires about the effective time of transitional provisions, while the right query asks about the competent authority that prescribes health standards and periodic health examinations for professional automobile drivers."
+      },
+      {
+        "id": "dedup_79fb07d5b7973bdfd865b6d2",
+        "relation": "distinct",
+        "reason": "The left query concerns transitional application of vehicle registration regulations, whereas the right query asks about the applicable legal documents for motor vehicle inspection center eligibility applications submitted before the new decree's effective date."
+      },
+      {
+        "id": "dedup_7a283db56c740b48f7afc675",
+        "relation": "duplicate",
+        "reason": "Both queries seek the same legal rule under clause 3, Article 87 of the Law on Road Traffic Order and Safety 2024 regarding the Ministry of Transport's responsibility to issue national technical regulations on child safety equipment."
+      },
+      {
+        "id": "dedup_7a2c4f13401d8e522e0e3f63",
+        "relation": "distinct",
+        "reason": "The left query asks which police bodies road traffic accidents must be reported to under Circular 13/2025/TT-BCA, while the right query asks about the duties of a driver involved in an accident at the scene under Article 80 of the Law on Road Traffic Order and Safety 2024."
+      },
+      {
+        "id": "dedup_7a6fbe9f80b6fbc1382d0976",
+        "relation": "distinct",
+        "reason": "The left query asks about when a parking lot service operator can refuse service to vehicle owners, whereas the right query asks whether motor vehicle rental and rescue services are classified as road transport support services under Article 71 of the Law on Roadways 2024."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8238,
+    "completion_tokens": 614,
+    "total_tokens": 8852,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2507
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 28.92
+}

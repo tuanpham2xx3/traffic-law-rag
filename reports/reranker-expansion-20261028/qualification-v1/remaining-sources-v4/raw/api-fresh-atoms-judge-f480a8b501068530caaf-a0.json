@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-79-2024-BCA::dieu_33::khoan_18::0277",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 18 Điều 33 quy định rõ ràng, đầy đủ về việc hướng dẫn giải quyết khi xe chưa đăng ký bị mất giấy tờ và trách nhiệm cấp lại phiếu kiểm tra chất lượng xuất xưởng của cơ sở sản xuất, lắp ráp.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0256"
+            ],
+            "reason": "Quy định về việc cán bộ đăng ký xe hướng dẫn chủ xe liên hệ cơ quan đã cấp chứng từ đề nghị cấp lại bản sao khi xe chưa đăng ký bị mất giấy tờ đã được phản ánh đầy đủ trong câu hỏi s500_0256."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định về trách nhiệm của cơ sở sản xuất, lắp ráp phải cấp lại phiếu kiểm tra chất lượng xuất xưởng (bản giấy nếu chưa có dữ liệu điện tử) khi xe chưa đăng ký bị mất giấy tờ là chính xác theo văn bản và chưa xuất hiện trong tập câu hỏi trước."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_33::khoan_2::diem_c::0243",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điểm c khoản 2 Điều 33 quy định hoàn chỉnh, độc lập về các trường hợp bị cấm sử dụng tổng thành máy để thay thế cho xe khác khi cải tạo xe.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0326"
+            ],
+            "reason": "Nội dung cấm sử dụng tổng thành máy của các loại xe hết niên hạn, xe thải bỏ, xe không được phép lưu hành, xe miễn thuế, xe tạm nhập tái xuất ngoại giao để thay thế cho xe khác đã được bao quát hoàn toàn trong câu hỏi s500_0326."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 19666,
+    "completion_tokens": 600,
+    "total_tokens": 20266,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1887
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.89
+}

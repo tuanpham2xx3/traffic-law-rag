@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_c1a1e900bada609ee68f283f",
+        "relation": "distinct",
+        "reason": "The two queries address different administrative violations: one asks about penalties for driver training centers lacking theory monitoring equipment (ND-168-2024::dieu_39), while the other asks about penalties for vehicle manufacturers using non-compliant measuring equipment for quality inspection (ND-168-2024::dieu_40)."
+      },
+      {
+        "id": "dedup_c1b80055183cf43f4a4bd3d4",
+        "relation": "distinct",
+        "reason": "Although both relate to Article 47 of Decree 165/2024, the left query asks which agency agrees/negotiates with the existing investor to adjust the expressway project, whereas the right query asks which entity is responsible for preparing the project adjustment dossier."
+      },
+      {
+        "id": "dedup_c1edc7b688abb75b659c87b0",
+        "relation": "distinct",
+        "reason": "The left query asks whether an expired driver's license remains effective, while the right query asks about the conditions for renewing a driver's license expired under 3 months without an official letter explaining work-related reasons."
+      },
+      {
+        "id": "dedup_c2141893a9276726c6cd19a6",
+        "relation": "distinct",
+        "reason": "Both inquiries concern responsibilities of a driver causing a traffic accident under Article 80 of the 2024 Law on Road Traffic Order and Safety, but target distinct duties: the left asks about staying at the scene and where to report if leaving due to emergencies (point b, clause 1), whereas the right asks about immediate on-scene handling (stopping vehicle, preserving scene, assisting victims) and notification recipients (point a, clause 1)."
+      },
+      {
+        "id": "dedup_c25ff2a66d26ff701ce57f55",
+        "relation": "distinct",
+        "reason": "The left query asks about the administrative fine for operating a motorcycle without a driver's license, whereas the right query asks about procedures for police officers to convert their driver's license upon ceasing security duties."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8014,
+    "completion_tokens": 584,
+    "total_tokens": 8598,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1820
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 22.44
+}

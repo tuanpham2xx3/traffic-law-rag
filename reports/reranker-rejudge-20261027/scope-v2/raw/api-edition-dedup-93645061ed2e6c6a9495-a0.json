@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_89b1981a57b1b115f32772b2",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có chủ thể và nội dung điều chỉnh khác nhau: bên trái hỏi về loại giấy tờ bắt buộc phải có khi thực hiện vận tải hàng hóa bằng xe ô tô (giấy vận tải), trong khi bên phải hỏi về nghĩa vụ cung cấp giấy tờ hàng hóa của người thuê vận tải cho đơn vị kinh doanh vận tải."
+      },
+      {
+        "id": "dedup_89d63d69ce732657cb3de76a",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có mục đích hoàn toàn khác biệt: bên trái hỏi về các cơ quan tiếp nhận dữ liệu giám sát và kết quả sát hạch từ trung tâm sát hạch lái xe, còn bên phải hỏi về mức phạt vi phạm hành chính đối với trung tâm sát hạch khi không có hệ thống âm thanh thông báo lỗi vi phạm trong hình."
+      },
+      {
+        "id": "dedup_89f04311581abc25a497e207",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hướng tới các tình huống và đối tượng thời hạn khác nhau: bên trái áp dụng cho trường hợp không có chứng từ (hỏi về thời hạn sử dụng xe của giấy hẹn và thời hạn gửi thông báo cho chủ xe), bên phải áp dụng cho trường hợp có đủ chứng từ (hỏi về thời hạn lập biên bản vi phạm hành chính đối với chủ xe)."
+      },
+      {
+        "id": "dedup_89fecee562e6cd98a5fc7089",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi thuộc hai văn bản và nội dung pháp lý khác nhau hoàn toàn: bên trái hỏi về quy trình xử lý để được kiểm định lại xe máy chuyên dùng không đạt tiêu chuẩn, bên phải hỏi về danh mục thiết bị, dụng cụ áp dụng biện pháp khắc phục hậu quả buộc lắp đặt trên xe."
+      },
+      {
+        "id": "dedup_8a22064573a2842366d75619",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi về hai hành vi vi phạm hành chính hoàn toàn khác nhau: bên trái hỏi mức phạt đối với người điều khiển xe máy chuyên dùng không có bằng/chứng chỉ điều khiển, bên phải hỏi mức phạt vi phạm tải trọng đường bộ vượt quá từ trên 20% đến 50%."
+      },
+      {
+        "id": "dedup_8a4768582b9b7aaa20b44f08",
+        "relation": "distinct",
+        "reason": "Dù cùng đề cập đến trường hợp thu hồi xe qua nhiều đời chủ không có chứng từ, hai câu hỏi nhắm đến các tình tiết pháp lý khác nhau: bên trái hỏi về quy trình lập/ký biên bản vi phạm hành chính và việc giải quyết sau 30 ngày không khiếu kiện; bên phải hỏi về thời hạn có giá trị sử dụng xe của giấy hẹn."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9133,
+    "completion_tokens": 756,
+    "total_tokens": 9889,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1611
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.03
+}

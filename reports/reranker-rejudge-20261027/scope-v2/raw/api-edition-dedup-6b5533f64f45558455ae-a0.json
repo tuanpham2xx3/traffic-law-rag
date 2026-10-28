@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_0953ecf29ab3925f0f6842b5",
+        "relation": "distinct",
+        "reason": "The left query asks about the definition and rules of stopping a vehicle, whereas the right query asks about the basic principles of international cooperation regarding road traffic safety and order."
+      },
+      {
+        "id": "dedup_09ffa4e95a2013c5d5900ae5",
+        "relation": "distinct",
+        "reason": "The left query asks whether bus stations, parking lots, rest stops, and safety corridors are considered components of road infrastructure, while the right query asks whether bus stations, parking lots, and rest stops can be combined with commercial service activities."
+      },
+      {
+        "id": "dedup_0a2d31d911d4180b6775634f",
+        "relation": "distinct",
+        "reason": "The left query inquires about penalties for driving training institutions operating vehicles without practice vehicle permits, whereas the right query inquires about penalties for drivers carrying cargo exceeding road dimension limits without a valid circulation permit."
+      },
+      {
+        "id": "dedup_0a3674c1c8b43a1734e22e4f",
+        "relation": "distinct",
+        "reason": "The left query asks about the deadline for a winning bidder to register a vehicle after winning a license plate auction, whereas the right query asks about the procedure for determining the winner when only one person registers for the auction."
+      },
+      {
+        "id": "dedup_0a40b47bb795dab1c8050d41",
+        "relation": "distinct",
+        "reason": "The left query asks about re-inspection pricing for special-use vehicles when re-inspected after more than 7 days, whereas the right query asks about re-inspection pricing for motor vehicles re-inspected on the same day."
+      },
+      {
+        "id": "dedup_0a6724397a33fbf251bb3fb4",
+        "relation": "distinct",
+        "reason": "The left query asks about the scope of road infrastructure maintenance activities under Decree 165, while the right query asks about the obligations of a property owner regarding drainage from road infrastructure works under the Law on Roads."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6869,
+    "completion_tokens": 579,
+    "total_tokens": 7448,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1299
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.12
+}

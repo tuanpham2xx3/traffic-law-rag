@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_68::khoan_1::0463",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ, rõ ràng về thẩm quyền, hoàn cảnh và đối tượng được huy động trong trường hợp cấp bách.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0293",
+              "s500_0323"
+            ],
+            "reason": "Nội dung quy định về quyền huy động người, phương tiện, thiết bị dân sự của người chỉ huy trực tiếp CSGT tại hiện trường đã được hỏi đầy đủ trong s500_0293 và s500_0323."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_68::khoan_2::0464",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định đầy đủ và trọn vẹn trách nhiệm hoàn trả cũng như giải quyết đền bù khi huy động người, phương tiện, thiết bị dân sự.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0468"
+            ],
+            "reason": "Trách nhiệm và thời điểm hoàn trả phương tiện, thiết bị dân sự của người chỉ huy trực tiếp CSGT tại hiện trường sau khi tình huống cấp bách chấm dứt đã được bao hàm trong câu hỏi s500_0468."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11901,
+    "completion_tokens": 464,
+    "total_tokens": 12365,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1517
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.0
+}

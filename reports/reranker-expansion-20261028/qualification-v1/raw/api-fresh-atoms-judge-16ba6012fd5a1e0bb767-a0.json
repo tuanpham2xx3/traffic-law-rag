@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_h::0575",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản đầy đủ; phần mở đầu chứa quy tắc điều tra tai nạn có dấu hiệu tội phạm, điểm h là điều khoản quét không phát sinh thêm quy tắc độc lập.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0466"
+            ],
+            "reason": "Sự kiện trích dẫn đúng theo nội dung hiển thị; quy định về điều tra, giải quyết vụ tai nạn giao thông có dấu hiệu tội phạm đã được bao phủ toàn diện bởi câu hỏi s500_0466."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_13::khoan_1::diem_c::0106",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản hiển thị đầy đủ chủ thể, điều kiện và quy định cấm đặt móng, cột biển quảng cáo che lấp công trình hiện hữu.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0417"
+            ],
+            "reason": "Nội dung quy phạm trích dẫn chính xác, đầy đủ; câu hỏi s500_0417 mới chỉ đề cập đến việc che lấp tượng đài, chưa bao quát toàn diện các đối tượng khác như biển quảng cáo khác, biển thông tin cổ động, tuyên truyền chính trị."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13410,
+    "completion_tokens": 485,
+    "total_tokens": 13895,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1848
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 22.62
+}

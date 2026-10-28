@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_83a8b43ecb92a1066a723593",
+        "relation": "distinct",
+        "reason": "Left asks about the procedure and issuance of an inspection stamp and certificate when only having an appointment paper for vehicle registration, whereas Right asks about the handling when an inspection dossier submitted directly is incomplete."
+      },
+      {
+        "id": "dedup_83b9446bf47fb0cfbf5275c5",
+        "relation": "distinct",
+        "reason": "Left asks about the exceptions allowing a motorcycle to carry two passengers, whereas Right asks about the authority of the traffic police commander to mobilize people and civilian vehicles in urgent situations."
+      },
+      {
+        "id": "dedup_83e40118d405f050518b68c6",
+        "relation": "distinct",
+        "reason": "Left inquires about the general purpose of impounding a vehicle prior to issuing a sanction decision, whereas Right asks about the specific conditions under which 'other violations' warrant vehicle impoundment."
+      },
+      {
+        "id": "dedup_83ef261e4587a1e096340d18",
+        "relation": "distinct",
+        "reason": "Left asks which authority regulates other driver training forms under the road traffic safety law, whereas Right asks where certain vehicle registration forms are security-printed."
+      },
+      {
+        "id": "dedup_83efe69cbe1fa7e691373f8c",
+        "relation": "distinct",
+        "reason": "Left asks about quality certificates to be submitted when receiving vehicle registration results via full-process online service, whereas Right asks which quality inspection documents are archived in the vehicle inspection dossier for imported vehicles."
+      },
+      {
+        "id": "dedup_840e8f881ae74eef295ff4c8",
+        "relation": "distinct",
+        "reason": "Left asks about inspection documentation and note content for oversized/overloaded vehicles, whereas Right asks about the placement and protection requirements for the inspection stamp on semi-trailers."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7773,
+    "completion_tokens": 428,
+    "total_tokens": 8201,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1543
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.12
+}

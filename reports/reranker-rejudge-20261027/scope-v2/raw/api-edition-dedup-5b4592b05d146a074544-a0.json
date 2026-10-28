@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_62e63607adf2004441322fac",
+        "relation": "distinct",
+        "reason": "Left asks about the legal components of a road ('đường bộ'), whereas right asks about the composition of a national highway's route number ('số hiệu của quốc lộ')."
+      },
+      {
+        "id": "dedup_62e88e47f9722cbae8ea1502",
+        "relation": "distinct",
+        "reason": "Left asks about the penalty principles when an individual commits multiple violations concurrently (license suspension vs point deduction), whereas right asks about the specific fine amount for a driving test center lacking an audio notification system."
+      },
+      {
+        "id": "dedup_62f01d4531bea754c1071949",
+        "relation": "distinct",
+        "reason": "Left asks about the Ministry of Transport's responsibilities regarding child safety equipment, whereas right asks about information provision requirements by the Traffic Police concerning expressways."
+      },
+      {
+        "id": "dedup_631c112e6f580f682f2b6b3f",
+        "relation": "distinct",
+        "reason": "Left asks about the other circumstances and purposes requiring the construction of frontage, side, or branch roads under Clause 3(c) of Article 27, whereas right asks about the conditions for connecting existing operational roads to a road project under Clause 4(b) of Article 27."
+      },
+      {
+        "id": "dedup_633614efe5855c41423a3f50",
+        "relation": "distinct",
+        "reason": "Left asks about the components of road infrastructure, whereas right asks about the state authority responsible for international cooperation regarding road traffic order and safety."
+      },
+      {
+        "id": "dedup_6351c4897a146cc71ea2647a",
+        "relation": "distinct",
+        "reason": "Left asks about the agency responsible for international treaties on road traffic safety (Ministry of Public Security), whereas right asks about the agency responsible for issuing technical regulations on child safety equipment (Ministry of Transport)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7284,
+    "completion_tokens": 448,
+    "total_tokens": 7732,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1313
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 16.59
+}

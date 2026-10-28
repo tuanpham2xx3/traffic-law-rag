@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_44c4497a654371c38acd7fe2",
+        "relation": "distinct",
+        "reason": "Left asks for the definition and scope of vehicle operators participating in road traffic, whereas Right asks for the specific information to be provided by the operator and involved parties in the event of a traffic accident."
+      },
+      {
+        "id": "dedup_44c7a170048e4ce1b8ab6fb6",
+        "relation": "distinct",
+        "reason": "Left asks about the re-issuance/re-printing of inspection certificates and stamps for motor vehicles, whereas Right asks about the concept and methods of traffic control."
+      },
+      {
+        "id": "dedup_44d72355dd9f377ea8be5e8d",
+        "relation": "distinct",
+        "reason": "Left asks about transitional provisions for motor vehicle inspection qualification applications submitted prior to the decree's effective date, whereas Right asks about the legal basis for investigating road traffic accidents showing signs of criminal offenses."
+      },
+      {
+        "id": "dedup_45260c8a705fb8b3cf971446",
+        "relation": "distinct",
+        "reason": "Left asks about inspection and maintenance requirements for traffic safety components on expressways, whereas Right asks about the standards and evaluation objectives used by road safety audit consultants."
+      },
+      {
+        "id": "dedup_456cb58da385784677b473a4",
+        "relation": "distinct",
+        "reason": "Although drawn from the same clause, Left asks which state agencies are responsible for presiding over the curriculum integration, whereas Right asks which types of educational institutions must integrate road safety knowledge into their curricula."
+      },
+      {
+        "id": "dedup_4590d731dd6f83a8b52ee4c9",
+        "relation": "distinct",
+        "reason": "Left asks about the physical and technical roadway characteristics of expressways regarding medians and intersections, whereas Right asks about the functions of expressway management and operational systems."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7785,
+    "completion_tokens": 426,
+    "total_tokens": 8211,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1243
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.23
+}

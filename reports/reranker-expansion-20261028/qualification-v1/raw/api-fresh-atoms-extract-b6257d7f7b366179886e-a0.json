@@ -1,0 +1,154 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_34::khoan_3::diem_c::0759",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định mức phạt tiền cụ thể đối với các hành vi vi phạm về kích thước và xếp hàng hóa vượt quá giới hạn cho phép.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với hành vi điều khiển xe có kích thước bao ngoài vượt quá khổ giới hạn của đường bộ, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng.",
+            "quote": "3. Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nc) Điều khiển xe có kích thước bao ngoài vượt quá khổ giới hạn của đường bộ hoặc chở hàng vượt khổ giới hạn của đường bộ hoặc chở hàng vượt quá kích thước giới hạn xếp hàng hóa của xe tham gia giao thông, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "sanctions",
+            "intent": "Xử phạt hành vi điều khiển xe có kích thước bao ngoài vượt quá khổ giới hạn của đường bộ",
+            "subject": "người điều khiển xe",
+            "vehicle": "xe",
+            "conditions": "không có giấy phép lưu hành còn giá trị sử dụng",
+            "exceptions": "có giấy phép lưu hành còn giá trị sử dụng",
+            "risk": "normal",
+            "reason": "Các câu hỏi hiện có mới chỉ bao quát hành vi chở hàng vượt khổ giới hạn (s500_0365) hoặc chở hàng vượt kích thước giới hạn xếp hàng (s500_0225), chưa có câu hỏi xử phạt hành vi điều khiển xe có kích thước bao ngoài vượt quá khổ giới hạn đường bộ."
+          },
+          {
+            "fact": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với hành vi chở hàng vượt khổ giới hạn của đường bộ, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng.",
+            "quote": "3. Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nc) Điều khiển xe có kích thước bao ngoài vượt quá khổ giới hạn của đường bộ hoặc chở hàng vượt khổ giới hạn của đường bộ hoặc chở hàng vượt quá kích thước giới hạn xếp hàng hóa của xe tham gia giao thông, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0365"
+            ],
+            "topic": "sanctions",
+            "intent": "Xử phạt hành vi chở hàng vượt khổ giới hạn của đường bộ",
+            "subject": "người điều khiển xe",
+            "vehicle": "xe",
+            "conditions": "không có giấy phép lưu hành còn giá trị sử dụng",
+            "exceptions": "có giấy phép lưu hành còn giá trị sử dụng",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi câu hỏi s500_0365."
+          },
+          {
+            "fact": "Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với hành vi chở hàng vượt quá kích thước giới hạn xếp hàng hóa của xe tham gia giao thông, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng.",
+            "quote": "3. Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n\nc) Điều khiển xe có kích thước bao ngoài vượt quá khổ giới hạn của đường bộ hoặc chở hàng vượt khổ giới hạn của đường bộ hoặc chở hàng vượt quá kích thước giới hạn xếp hàng hóa của xe tham gia giao thông, trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0225"
+            ],
+            "topic": "sanctions",
+            "intent": "Xử phạt hành vi chở hàng vượt quá kích thước giới hạn xếp hàng hóa của xe tham gia giao thông",
+            "subject": "người điều khiển xe",
+            "vehicle": "xe tham gia giao thông",
+            "conditions": "không có giấy phép lưu hành còn giá trị sử dụng",
+            "exceptions": "có giấy phép lưu hành còn giá trị sử dụng",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi câu hỏi s500_0225."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_38::khoan_1::diem_b::0798",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định đầy đủ khung tiền phạt, chủ thể, phương tiện và các hành vi vi phạm về phù hiệu kiểm soát.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy điều khiển xe không có phù hiệu kiểm soát theo quy định.",
+            "quote": "1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển\nxe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe không có phù hiệu kiểm soát theo quy định",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0149"
+            ],
+            "topic": "sanctions",
+            "intent": "Xử phạt người điều khiển xe mô tô, xe gắn máy không có phù hiệu kiểm soát theo quy định",
+            "subject": "người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy",
+            "vehicle": "xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy",
+            "conditions": "không có phù hiệu kiểm soát theo quy định",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được quy định trong câu hỏi s500_0149."
+          },
+          {
+            "fact": "Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy điều khiển xe có phù hiệu kiểm soát nhưng đã hết giá trị sử dụng.",
+            "quote": "1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển\nxe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe không có phù hiệu kiểm soát theo quy định hoặc có nhưng đã hết giá trị sử dụng",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0177"
+            ],
+            "topic": "sanctions",
+            "intent": "Xử phạt người điều khiển xe mô tô, xe gắn máy có phù hiệu kiểm soát nhưng đã hết giá trị sử dụng",
+            "subject": "người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy",
+            "vehicle": "xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy",
+            "conditions": "có phù hiệu kiểm soát nhưng đã hết giá trị sử dụng",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được quy định trong câu hỏi s500_0177."
+          },
+          {
+            "fact": "Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy sử dụng phù hiệu không do cơ quan có thẩm quyền cấp.",
+            "quote": "1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người điều khiển\nxe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Điều khiển xe không có phù hiệu kiểm soát theo quy định hoặc có nhưng đã hết giá trị sử dụng hoặc sử dụng phù hiệu không do cơ quan có thẩm quyền cấp.",
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_f2513dc089faf9d4"
+            ],
+            "topic": "sanctions",
+            "intent": "Xử phạt người điều khiển xe mô tô, xe gắn máy sử dụng phù hiệu không do cơ quan có thẩm quyền cấp",
+            "subject": "người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy",
+            "vehicle": "xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy",
+            "conditions": "sử dụng phù hiệu không do cơ quan có thẩm quyền cấp",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được quy định trong câu hỏi coverage_f2513dc089faf9d4."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_48::khoan_1::diem_a::1025",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định thẩm quyền, mục đích và danh mục các hành vi tại Điều 6 được phép tạm giữ phương tiện trước khi ra quyết định xử phạt.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt đối với những hành vi vi phạm quy định tại điểm g khoản 5; điểm c khoản 6; điểm b khoản 7; điểm a khoản 9; điểm a, điểm b, điểm c, điểm d khoản 11; khoản 12; khoản 14 Điều 6.",
+            "quote": "1. Để ngăn chặn ngay hành vi vi phạm hành chính, người có thẩm quyền được phép tạm giữ phương tiện trước khi ra quyết định xử phạt theo quy định tại điểm b khoản 1, khoản 2, khoản 8 Điều 125 của Luật Xử lý vi phạm hành chính đối với những hành vi vi phạm được quy định tại các điều, khoản, điểm sau đây của Nghị định này:\n\na) Điểm g khoản 5; điểm c khoản 6; điểm b khoản 7; điểm a khoản 9; điểm a, điểm b, điểm c, điểm d khoản 11; khoản 12; khoản 14 Điều 6;",
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_165c8b1236bf8f8f"
+            ],
+            "topic": "sanctions",
+            "intent": "Quy định về tạm giữ phương tiện trước khi ra quyết định xử phạt đối với các hành vi vi phạm tại Điều 6",
+            "subject": "người có thẩm quyền",
+            "vehicle": "phương tiện",
+            "conditions": "để ngăn chặn ngay hành vi vi phạm hành chính",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm đầy đủ bởi câu hỏi coverage_165c8b1236bf8f8f."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 42832,
+    "completion_tokens": 3027,
+    "total_tokens": 45859,
+    "completion_tokens_details": {
+      "reasoning_tokens": 27780
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 194.05
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_3ed2279a005397211620a13e",
+        "relation": "distinct",
+        "reason": "The left query asks about the authority to regulate the building of a health database for drivers and special-use vehicle operators, whereas the right query asks about the authority to regulate health standards for them."
+      },
+      {
+        "id": "dedup_3efa558abec5bc749c7591ec",
+        "relation": "distinct",
+        "reason": "The left query asks for the minimum distance between the billboard's foundation/pole and drainage ditches/retaining walls (1.0 meter), while the right query asks for the minimum height clearance from the bottom edge of the billboard to the ground (2.0 meters)."
+      },
+      {
+        "id": "dedup_3f4925b40edbf6fbacaa549a",
+        "relation": "distinct",
+        "reason": "The left query asks about the components that constitute a road under the Road Law, while the right query asks about fines for vehicle manufacturing/assembly facilities using non-compliant measurement equipment."
+      },
+      {
+        "id": "dedup_3f554260984c6ac073ee7945",
+        "relation": "distinct",
+        "reason": "The left query inquires about additional circumstances and purposes requiring the construction of frontage, side, or branch roads in road construction projects, whereas the right query asks which types of roads are used to connect existing roads when direct connection does not ensure traffic safety."
+      },
+      {
+        "id": "dedup_3f64f9f58dcffc932556a2b3",
+        "relation": "distinct",
+        "reason": "The left query asks about traffic accident increase thresholds triggering road safety audit and appraisal for roads in operation, whereas the right query asks about the responsibilities of the road safety appraisal entity prior to putting newly built, upgraded, or renovated roads into operation."
+      },
+      {
+        "id": "dedup_3f8000b5a905480873b4941f",
+        "relation": "distinct",
+        "reason": "The left query asks about the responsibilities of road safety audit consulting organizations when conducting audits, while the right query asks about the required personnel count and professional qualification composition for consulting organizations performing audits on national important, group A, and group B projects."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7700,
+    "completion_tokens": 603,
+    "total_tokens": 8303,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1819
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 21.34
+}

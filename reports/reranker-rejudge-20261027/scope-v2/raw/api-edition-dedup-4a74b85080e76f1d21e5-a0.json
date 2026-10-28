@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_aae4719e7db2c034cac7b5c7",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi đề cập đến hai nội dung pháp lý hoàn toàn khác nhau: định nghĩa giấy chứng nhận kiểm định và quy định báo hiệu khi chở hàng vượt kích thước vào ban ngày."
+      },
+      {
+        "id": "dedup_aaf22d812b88a10d36660695",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi đề cập đến hai đối tượng và hai hành vi vi phạm khác nhau: cơ sở đào tạo lái xe thiếu thiết bị giám sát thời gian học lý thuyết và trung tâm sát hạch lái xe thiếu màn hình công khai hình ảnh giám sát phòng sát hạch."
+      },
+      {
+        "id": "dedup_ab2929abce577ada51911f31",
+        "relation": "duplicate",
+        "reason": "Cả hai câu hỏi đều hỏi về mức giá/chi phí kiểm định lại đối với xe máy chuyên dùng được thực hiện cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên theo cùng căn cứ pháp lý."
+      },
+      {
+        "id": "dedup_ab853257bd542c5e5f704fec",
+        "relation": "distinct",
+        "reason": "Một bên hỏi về tiêu chuẩn giấy phép lái xe của sát hạch viên thuộc lực lượng CSGT, bên còn lại hỏi về việc đổi giấy phép lái xe của cán bộ, chiến sĩ CAND khi thôi làm nhiệm vụ an ninh."
+      },
+      {
+        "id": "dedup_ac017c83052e3ca5b145a314",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi áp dụng hai điều kiện thời gian kiểm định lại khác nhau (kiểm định lại cùng ngày trong giờ làm việc theo điểm a so với sau 01 ngày và trong thời hạn 7 ngày theo điểm b)."
+      },
+      {
+        "id": "dedup_ac191f534b1b82a69f050e84",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hướng đến hai thủ tục và tình huống pháp lý hoàn toàn khác nhau: thời điểm cấp biển số khi đăng ký trực tuyến một phần và thủ tục xử lý khi xe chưa đăng ký bị mất giấy tờ."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7785,
+    "completion_tokens": 492,
+    "total_tokens": 8277,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1326
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 16.88
+}

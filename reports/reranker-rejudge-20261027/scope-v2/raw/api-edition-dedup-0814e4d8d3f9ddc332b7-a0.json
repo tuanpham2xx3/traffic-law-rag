@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_aa1cc87bd55ad1aa567db0f3",
+        "relation": "distinct",
+        "reason": "The left question asks about the fine for driving a car without a driver's license, whereas the right question asks about the fine for a driving training facility failing to display the 'Tập lái' sign on training vehicles."
+      },
+      {
+        "id": "dedup_aa6c63d7131de13cc2517283",
+        "relation": "distinct",
+        "reason": "The left question asks about the authority of the Vietnam Road Administration regarding infrastructure approval procedures on national highways, while the right question asks about the cases in which the Ministry of Construction decides to adjust national highways into local roads."
+      },
+      {
+        "id": "dedup_aa8ff4ed018c2f5a80ea4751",
+        "relation": "distinct",
+        "reason": "The left query asks about the limit of the suspension period for international driving permits, whereas the right query asks whether a suspension decision is issued when the remaining validity of a license/certificate is less than the suspension term."
+      },
+      {
+        "id": "dedup_aa921170c11fb36dd7479fb9",
+        "relation": "distinct",
+        "reason": "The left query asks about the validity duration of the appointment slip when vehicle ownership documents are missing, while the right query asks about the legal capacity in which the user signs the violation record when full transfer documents are present."
+      },
+      {
+        "id": "dedup_aa9c4562b71f909d430a8509",
+        "relation": "distinct",
+        "reason": "The left query concerns the driver's license standards required for traffic police test examiners, whereas the right query concerns conditions for license renewal when expired under 3 months without an explanatory work request."
+      },
+      {
+        "id": "dedup_aabd2f84771468a8488998f5",
+        "relation": "distinct",
+        "reason": "The left question deals with procedures for roadside rest stop expansion after failed negotiations under Decree 241/2026, while the right question concerns the basis and requirements for selecting an existing investor to expand an expressway under Decree 165/2024."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7503,
+    "completion_tokens": 589,
+    "total_tokens": 8092,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1501
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.72
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_7ef2e1735c81d959a6b8b34e",
+        "relation": "distinct",
+        "reason": "Left asks about regulations on installing gas pipelines in road tunnels and high-voltage power lines on bridges, while right asks about the project investor's scope of responsibility for installing road signs."
+      },
+      {
+        "id": "dedup_7ef4ed8403e048502dd310a8",
+        "relation": "distinct",
+        "reason": "Left inquires about conflict-of-rules principles and applicable articles for sanctioning violations of vehicle plates/registration by owners, whereas right asks what vehicle characteristics must be stated in a vehicle confiscation decision."
+      },
+      {
+        "id": "dedup_7f0cf0039ba1eed0bc6ae43a",
+        "relation": "distinct",
+        "reason": "Left asks about the types of certificates included within inspection certificates, whereas right asks about the definition and meaning of re-issuing/re-printing inspection certificates and inspection stamps."
+      },
+      {
+        "id": "dedup_7f3f7273ed75fc80c7b5cb65",
+        "relation": "distinct",
+        "reason": "The two questions target different axle load violation brackets and penalties: left targets overloading over 50%, while right targets overloading over 20% to 50%."
+      },
+      {
+        "id": "dedup_7f66679042263e67aad26ec1",
+        "relation": "distinct",
+        "reason": "Left asks about convoy and escort requirements for foreign right-hand drive vehicles operating in Vietnam, while right asks whether named roads must also have route numbers and the exceptions."
+      },
+      {
+        "id": "dedup_7f96cf603b16be833a1107cd",
+        "relation": "distinct",
+        "reason": "Left asks about the required content on ownership transfer documents when transferring a vehicle with an auctioned license plate, whereas right asks about the time limit for resolving registration revocation when transferring through successive owners."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7481,
+    "completion_tokens": 540,
+    "total_tokens": 8021,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1222
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 33.36
+}

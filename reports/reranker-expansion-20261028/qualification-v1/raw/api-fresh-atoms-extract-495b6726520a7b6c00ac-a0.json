@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-13-2025-BCA-P1::dieu_7::khoan_4::0124",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định nguyên tắc đổi hạng giấy phép lái xe trong CAND và đổi bằng lái hạng CX của Bộ Quốc phòng sang hạng C trong CAND độc lập, rõ ràng.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Hạng Giấy phép lái xe trong Công an nhân dân sau khi được đổi tương ứng với hạng Giấy phép lái xe được cấp trước đó; riêng Giấy phép lái xe hạng CX do Bộ Quốc phòng cấp được đổi sang Giấy phép lái xe trong Công an nhân dân hạng C.",
+            "quote": "Hạng Giấy phép lái xe trong\nCông an nhân dân sau khi được đổi tương ứng với hạng Giấy phép lái xe được cấp trước đó. Đối với Giấy phép lái xe hạng CX do Bộ Quốc phòng cấp được đổi sang\nGiấy phép lái xe trong Công an nhân dân hạng C theo quy định tại điểm e khoản 1\nĐiều 31 Thông tư này.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0134"
+            ],
+            "topic": "registration",
+            "intent": "xác định hạng Giấy phép lái xe trong CAND sau khi đổi",
+            "subject": "cán bộ, chiến sĩ Công an nhân dân",
+            "vehicle": "unknown",
+            "conditions": "đổi Giấy phép lái xe trong Công an nhân dân",
+            "exceptions": "Giấy phép lái xe hạng CX do Bộ Quốc phòng cấp được đổi sang hạng C",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi câu hỏi s500_0134"
+          }
+        ]
+      },
+      {
+        "id": "TT-238-2016-TT-BTC::dieu_4::khoan_2::diem_a::0019",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định đầy đủ nghĩa vụ sửa chữa khi kiểm định không đạt và mức giá kiểm định lại trong cùng ngày làm việc đối với thiết bị, xe máy chuyên dùng.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Đối với thiết bị, xe máy chuyên dùng kiểm định không đạt, nếu kiểm định lại cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên thì miễn thu đối với kiểm định lại lần 1 và 2; kiểm định lại từ lần thứ 3 trở đi mỗi lần thu bằng 50% mức giá quy định tại Biểu 2.",
+            "quote": "Nếu việc kiểm định lại được tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên thì: miễn thu đối với kiểm định lại lần 1 và 2; kiểm định lại từ lần thứ 3 trở đi mỗi lần kiểm định lại thu bằng 50% mức giá quy định tại Biểu 2;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0041",
+              "s500_0112"
+            ],
+            "topic": "fees",
+            "intent": "xác định giá kiểm định lại thiết bị, xe máy chuyên dùng trong cùng ngày làm việc",
+            "subject": "tổ chức, cá nhân có thiết bị, xe máy chuyên dùng kiểm định lại",
+            "vehicle": "thiết bị, xe máy chuyên dùng",
+            "conditions": "kiểm định lại tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm đầy đủ bởi câu hỏi s500_0041 và s500_0112"
+          },
+          {
+            "fact": "Những thiết bị, xe máy chuyên dùng kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại những hạng mục không đạt tiêu chuẩn.",
+            "quote": "Những thiết bị, xe máy chuyên dùng kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại những hạng mục không đạt tiêu chuẩn.",
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_f05f25a52bbebb22"
+            ],
+            "topic": "inspection",
+            "intent": "yêu cầu bảo dưỡng sửa chữa thiết bị, xe máy chuyên dùng khi kiểm định không đạt",
+            "subject": "tổ chức, cá nhân quản lý, sử dụng thiết bị, xe máy chuyên dùng",
+            "vehicle": "thiết bị, xe máy chuyên dùng",
+            "conditions": "kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi câu hỏi coverage_f05f25a52bbebb22"
+          }
+        ]
+      },
+      {
+        "id": "TT-238-2016-TT-BTC::dieu_4::khoan_2::diem_c::0021",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định đầy đủ nghĩa vụ sửa chữa khi kiểm định không đạt và mức giá kiểm định lại sau 7 ngày đối với thiết bị, xe máy chuyên dùng.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Đối với thiết bị, xe máy chuyên dùng kiểm định không đạt, nếu kiểm định lại tiến hành sau 7 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu thì giá kiểm định được tính như kiểm định lần đầu.",
+            "quote": "Nếu việc kiểm định lại được tiến hành sau 7 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu thì giá kiểm định được tính như kiểm định lần đầu.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0013"
+            ],
+            "topic": "fees",
+            "intent": "xác định giá kiểm định lại thiết bị, xe máy chuyên dùng sau 7 ngày",
+            "subject": "tổ chức, cá nhân có thiết bị, xe máy chuyên dùng kiểm định lại",
+            "vehicle": "thiết bị, xe máy chuyên dùng",
+            "conditions": "kiểm định lại tiến hành sau 7 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu",
+            "exceptions": "không kể ngày nghỉ theo chế độ",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi câu hỏi s500_0013"
+          },
+          {
+            "fact": "Những thiết bị, xe máy chuyên dùng kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại những hạng mục không đạt tiêu chuẩn.",
+            "quote": "Những thiết bị, xe máy chuyên dùng kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại những hạng mục không đạt tiêu chuẩn.",
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_f05f25a52bbebb22"
+            ],
+            "topic": "inspection",
+            "intent": "yêu cầu bảo dưỡng sửa chữa thiết bị, xe máy chuyên dùng khi kiểm định không đạt",
+            "subject": "tổ chức, cá nhân quản lý, sử dụng thiết bị, xe máy chuyên dùng",
+            "vehicle": "thiết bị, xe máy chuyên dùng",
+            "conditions": "kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi câu hỏi coverage_f05f25a52bbebb22"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 23934,
+    "completion_tokens": 1933,
+    "total_tokens": 25867,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7267
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 62.19
+}

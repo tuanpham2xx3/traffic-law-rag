@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_f44fddb133f9f5971b053744",
+        "relation": "distinct",
+        "reason": "Left asks about the validity period and renewal of temporary vehicle registration certificates under Article 24 of Circular 79/2024/TT-BCA, while Right asks about the validity period of the appointment slip (giấy hẹn) for multi-owner vehicle revocation without ownership documents under Article 32."
+      },
+      {
+        "id": "dedup_f454c2f2032314e4b553b8eb",
+        "relation": "distinct",
+        "reason": "Left asks for the conditions under which unused new cars are exempt from initial inspection, whereas Right asks for the statutory definition of establishing a vehicle record for exempt motor vehicles under Circular 11/2024/TT-BGTVT."
+      },
+      {
+        "id": "dedup_f47e83032605ed8b057f83a2",
+        "relation": "distinct",
+        "reason": "Left asks about the scope of inspection when Traffic Police stop vehicles during patrol/control (Article 65), whereas Right asks about safety warning measures upon discovering unexpected hazardous traffic situations (Article 76)."
+      },
+      {
+        "id": "dedup_f4cff5f15560d226c009bdac",
+        "relation": "distinct",
+        "reason": "Right is a multi-intent question asking both who is responsible for compensation and when the commander must return the mobilized vehicle/equipment, whereas Left only inquires about compensation rights for damaged mobilized property."
+      },
+      {
+        "id": "dedup_f4d3838ca557143ceb9ce028",
+        "relation": "distinct",
+        "reason": "Left asks broadly about Article 18 of the Law on Road Traffic Order and Safety 2024, whereas Right asks about principles of international cooperation under Article 8."
+      },
+      {
+        "id": "dedup_f4ef6395cf96d995136a8a8e",
+        "relation": "distinct",
+        "reason": "Left asks whether an identification plate is retained when changing vehicle registration/license plates (Clause 2, Article 20 of Circular 79/2024/TT-BCA), while Right asks about the required dossier to obtain a vehicle record confirmation when changing residence out of jurisdiction (Clause 3, Article 20)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8208,
+    "completion_tokens": 629,
+    "total_tokens": 8837,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1924
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.19
+}

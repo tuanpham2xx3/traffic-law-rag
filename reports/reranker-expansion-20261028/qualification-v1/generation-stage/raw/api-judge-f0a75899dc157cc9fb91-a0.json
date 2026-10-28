@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_dcd514ad8d8c191f",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_cd1ab9b7d08faf1f"
+        ],
+        "reasons": [
+          "Query is directly answerable from the visible source passage.",
+          "The answer accurately and completely lists the violations under Article 9 subject to temporary vehicle impoundment.",
+          "The required fact is fully supported with an exact verbatim quote from the text.",
+          "Distinct from existing neighbors, which ask about other articles (Articles 6, 7, 16, 18)."
+        ]
+      },
+      {
+        "id": "coverage_812e4c42e9ef6a24",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_7bdea84a0242fdf2"
+        ],
+        "reasons": [
+          "Query is fully answerable from the visible passage.",
+          "The answer specifically specifies the required tests (blood alcohol concentration, narcotics, or other stimulants).",
+          "The required fact is supported by the source text with an exact quote.",
+          "Distinct from existing neighbors that ask about procedures when facilities lack test capability (s500_0180, s500_0308) or other investigation duties."
+        ]
+      },
+      {
+        "id": "coverage_b02dcd6cc8251831",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_814fb70b95150837"
+        ],
+        "reasons": [
+          "Query is fully answerable from the visible text without external context.",
+          "The answer accurately states the required invoice for disposal by sale or liquidation.",
+          "The fact is fully supported with an exact quote from point b clause 11.",
+          "Distinct from neighbor s500_0291, which asks about the transfer (điều chuyển) case rather than sale/liquidation (bán, thanh lý)."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 17046,
+    "completion_tokens": 716,
+    "total_tokens": 17762,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3308
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 28.16
+}

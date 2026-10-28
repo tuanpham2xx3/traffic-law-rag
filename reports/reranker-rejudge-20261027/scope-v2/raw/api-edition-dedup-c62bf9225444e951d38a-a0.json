@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_30ef44e131361c17511186e8",
+        "relation": "distinct",
+        "reason": "Left asks broadly about vehicle registration under Decree 168, whereas Right asks specifically about the handling of unselected vehicle license plates put up for auction under Article 37 of the 2024 Law on Road Traffic Order and Safety."
+      },
+      {
+        "id": "dedup_30f3b9604533a21702457f97",
+        "relation": "distinct",
+        "reason": "Left addresses subsequent procedures when direct application for inspection outside the registry unit is complete under Article 10 of Circular 47/2024/TT-BGTVT, while Right addresses how incomplete dossiers submitted directly at the registry unit are handled under Article 6 of Circular 47/2024/TT-BGTVT."
+      },
+      {
+        "id": "dedup_310254512968aacbb8e1f6f7",
+        "relation": "distinct",
+        "reason": "Left inquires about supplementary documentation required when revoking vehicle registration and license plates of diplomatic missions under Circular 79/2024/TT-BCA, while Right concerns escort vehicle and safety obligations for bringing right-hand drive vehicles into Vietnam under the 2024 Law on Road Traffic Order and Safety."
+      },
+      {
+        "id": "dedup_3105e49670e5264d2ce50c19",
+        "relation": "distinct",
+        "reason": "Left asks about quality certificates required in vehicle records for domestically manufactured/assembled vehicles under Circular 47/2024/TT-BGTVT, whereas Right asks about administrative fines for manufacturing facilities using non-compliant measurement equipment under Decree 168/2024/ND-CP."
+      },
+      {
+        "id": "dedup_310942c337f65d91b7d7620a",
+        "relation": "distinct",
+        "reason": "Left focuses on Circular 65 regulations regarding drivers whose license points are exhausted, whereas Right asks about information traffic police must provide regarding expressways under the 2024 Road Law."
+      },
+      {
+        "id": "dedup_3138d0177ee94044a9fd199b",
+        "relation": "distinct",
+        "reason": "Left asks about fines for driving schools lacking theory study monitoring equipment under Decree 168/2024/ND-CP, while Right concerns compensation and return conditions when civilian vehicles are mobilized by traffic police under the 2024 Law on Road Traffic Order and Safety."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7619,
+    "completion_tokens": 681,
+    "total_tokens": 8300,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1194
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.39
+}

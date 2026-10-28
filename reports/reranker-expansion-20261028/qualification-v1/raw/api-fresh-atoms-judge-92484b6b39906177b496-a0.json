@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_1::0021",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng nguyên tắc xác định thể tích gầu đối với thiết bị, xe máy chuyên dùng khi áp dụng giá kiểm định theo Biểu 2.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Căn cứ tính thể tích gầu là thể tích của gầu lớn nhất chưa từng xuất hiện trong tập câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_a::0016",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ về nghĩa vụ bảo dưỡng sửa chữa và mức giá kiểm định lại xe cơ giới trong cùng ngày làm việc.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0126"
+            ],
+            "reason": "Mức giá kiểm định lại xe cơ giới trong cùng ngày đã được giải quyết trọn vẹn trong câu hỏi s500_0126."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_96605bd6b4a2351e"
+            ],
+            "reason": "Nghĩa vụ bảo dưỡng sửa chữa xe cơ giới không đạt tiêu chuẩn để kiểm định lại đã được bao phủ bởi câu hỏi coverage_96605bd6b4a2351e."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15319,
+    "completion_tokens": 508,
+    "total_tokens": 15827,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1475
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.89
+}

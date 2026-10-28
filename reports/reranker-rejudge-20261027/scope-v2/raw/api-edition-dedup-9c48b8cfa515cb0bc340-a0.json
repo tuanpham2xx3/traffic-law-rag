@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_a6856eed14f2fc8ed11ca98a",
+        "reason": "Một câu hỏi về thời hạn cấp, đổi chứng nhận đăng ký xe; câu hỏi còn lại về thời hạn Sở Giao thông vận tải kiểm tra và hủy bỏ phôi giấy chứng nhận, tem kiểm định bị hỏng.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_a6a8d15ca1930c64b5e08ab6",
+        "reason": "Một câu hỏi về thẩm quyền của Bộ trưởng Bộ Công an liên quan đến thiết bị kiểm tra tải trọng xe; câu hỏi còn lại về thẩm quyền của Chính phủ quy định tiêu chuẩn giáo viên dạy lái xe và cấp giấy phép xe tập lái.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_a6c012f88f3abe902d28bb07",
+        "reason": "Một câu hỏi về việc có bắt buộc kiểm định xe tại nơi đăng ký xe không; câu hỏi còn lại về thủ tục xử lý hồ sơ kiểm định ngoài cơ sở đăng kiểm khi nhận trực tiếp.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_a6dc6790a7d20071cf748c58",
+        "reason": "Một câu hỏi về việc trừ điểm giấy phép lái xe tích hợp khi vi phạm; câu hỏi còn lại về việc áp dụng hình thức tước quyền sử dụng giấy phép lái xe tích hợp và quyền cấp, đổi giấy phép lái xe không bị tước.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_a6ea55f0dceb46203d5dcb43",
+        "reason": "Một câu hỏi về thành phần kết cấu đường bộ theo Luật Đường bộ; câu hỏi còn lại về thành phần giấy tờ chất lượng cần lưu trong hồ sơ phương tiện xe sản xuất, lắp ráp trong nước.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_a73b320fa7de0f669debf52f",
+        "reason": "Một câu hỏi về đối tượng được miễn kiểm định lần đầu đối với xe cơ giới chưa qua sử dụng; câu hỏi còn lại về mức giá kiểm định lại xe máy chuyên dùng.",
+        "relation": "distinct"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6851,
+    "completion_tokens": 480,
+    "total_tokens": 7331,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1157
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.14
+}

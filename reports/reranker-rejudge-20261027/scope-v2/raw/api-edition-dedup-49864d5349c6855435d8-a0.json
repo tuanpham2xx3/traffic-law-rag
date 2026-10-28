@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_843872af22ccb8ab257081ed",
+        "relation": "distinct",
+        "reason": "Left asks about the required vehicle specifications in a confiscation decision, while Right asks about proof-of-origin documentation for imported commercial vehicles lacking electronic customs data."
+      },
+      {
+        "id": "dedup_8446558fae4364c064ecd593",
+        "relation": "distinct",
+        "reason": "Left asks about circumstances under which a parking service business can refuse service, whereas Right asks about compensation rights when civilian vehicles mobilized in emergencies suffer damage."
+      },
+      {
+        "id": "dedup_84554916651c4dc20d4a40ca",
+        "relation": "distinct",
+        "reason": "Left asks about the legal framework governing financial sources for road infrastructure investment and maintenance, while Right asks about the minimum clearance height for billboards within road infrastructure protection areas."
+      },
+      {
+        "id": "dedup_8467dea0cc676541e5d853d0",
+        "relation": "distinct",
+        "reason": "Left asks about the purposes and functions for which authorities use road weight control stations, whereas Right asks about the administrative fine for driving an overloaded vehicle between 20% and 50%."
+      },
+      {
+        "id": "dedup_8491a932adafe6251e833df4",
+        "relation": "distinct",
+        "reason": "Left asks about the fine for operating specialized machinery without a road traffic legal knowledge training certificate, while Right asks about the fine for carrying cargo exceeding vehicle dimensional limits without a valid permit."
+      },
+      {
+        "id": "dedup_84a11bf6e602c9700a1f1f71",
+        "relation": "distinct",
+        "reason": "Left asks about the maximum service price for each same-day re-inspection under TT-40-2025-BXD (capped at 50% per re-inspection), whereas Right asks how same-day re-inspection fees are calculated under 08-VBHN-BTC-2023 (free for the 1st and 2nd re-inspections, 50% from the 3rd onward)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8832,
+    "completion_tokens": 476,
+    "total_tokens": 9308,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2216
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 24.49
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_77ba0629bd734bce6f085335",
+        "relation": "distinct",
+        "reason": "Left only inquires about the maximum height requirement of bulk cargo/construction materials relative to the truck bed sides, whereas Right is a multi-intent question inquiring about both covering requirements (che đậy) and height limitations."
+      },
+      {
+        "id": "dedup_77d62a5db05ff85bf1b1a328",
+        "relation": "distinct",
+        "reason": "Left asks about which entities a traffic police commander can request support from in urgent circumstances (foreign organizations/individuals), while Right asks about compensation rights when mobilized civilian property suffers damage."
+      },
+      {
+        "id": "dedup_77ea39e20e8fb6884a138261",
+        "relation": "uncertain",
+        "reason": "Left is a fragmentary keyword search query ('Nghi dinh 168 dang ky xe') without specific legal conditions or scope, making it insufficient to determine equivalence with Right's specific question regarding temporary registration validity for foreign vehicles."
+      },
+      {
+        "id": "dedup_7815b46a14a36405abb7f74c",
+        "relation": "distinct",
+        "reason": "Left asks about which authority organizes road safety appraisal (thẩm định an toàn giao thông), while Right asks about personnel and qualification requirements for consulting firms performing road safety audit (thẩm tra an toàn giao thông)."
+      },
+      {
+        "id": "dedup_781ca7e851329a4b5caeadb2",
+        "relation": "distinct",
+        "reason": "Left asks what subjects and vehicles/equipment can be mobilized by the commander, whereas Right asks who within the traffic police force holds the authority to mobilize civilian persons and vehicles."
+      },
+      {
+        "id": "dedup_7831b2123f972655f84fed47",
+        "relation": "distinct",
+        "reason": "Left is a multi-intent question asking about inspection fees for separate parts of lifting equipment as well as multi-feature special-use vehicles, while Right only asks about separate parts of lifting equipment."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 10046,
+    "completion_tokens": 565,
+    "total_tokens": 10611,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3435
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 35.41
+}

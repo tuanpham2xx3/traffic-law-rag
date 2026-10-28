@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_0db93f9676ba3249c38209c9",
+        "reason": "The queries ask about different subjects and legal rules under TT 13/2025/BCA (responsibility for patrol planning upon mobilization by Provincial Police Director vs. commune police inspection authority and reporting when not accompanied by traffic police).",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_0dd3f26fa84df2b3435f5d75",
+        "reason": "The queries concern different violations and penalty provisions under ND 168/2024 (driving special-use vehicles without driving certificates/permits under Điều 19 vs. exceeding road gross weight/axle weight limits over 50% under Điều 34).",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_0de304951b260d372bd68988",
+        "reason": "The queries ask about completely different legal procedures under ND 165/2024 (application and appraisal process for re-issuance of road safety auditor certificate vs. destination and public disclosure of decision revoking approval of training establishments).",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_0de6767c4e98f280dbcb3bfb",
+        "reason": "The queries seek different legal rules (general authority to issue technical regulations and vehicle/inspector certification under road transport law vs. specific agency responsible for issuing national technical regulations on child safety equipment).",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_0e0f9ee91f282e666c56e314",
+        "reason": "Both queries address the exact same situation and legal rule under Điều 49 Nghị định 165/2024/NĐ-CP (how the contracting authority handles failure to reach agreement with the investor on expansion/upgrading: reporting to the competent authority to terminate the contract for national interests/defense/security reasons under PPP law).",
+        "relation": "duplicate"
+      },
+      {
+        "id": "dedup_0e17b9d334229332f70bfaf3",
+        "reason": "The queries address unrelated legal questions (conditions and equipment for offsite vehicle inspection vs. where inspection centers must return revoked certificates of eligibility).",
+        "relation": "distinct"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8875,
+    "completion_tokens": 507,
+    "total_tokens": 9382,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2076
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.62
+}

@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0155",
+        "supported": false,
+        "complete_scope": false,
+        "reason": "The query asks broadly about the required standards for driving test examiners in general. However, sibling context (chunk 0120) reveals that this provision specifically governs driving tests within the People's Public Security force ('trong Công an nhân dân'). This essential limiting context falls outside source_visible, making the text insufficient to answer the query for driving examiners generally.",
+        "defect": "missing limiting context (regulation applies strictly 'trong Công an nhân dân' as shown in sibling chunk 0120, but this context is missing from source_visible)"
+      },
+      {
+        "id": "s500_0158",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible directly and fully states the exact fee for creating a vehicle dossier for motor vehicles exempt from initial inspection (46.000 đồng/xe) and specifies that this price does not include VAT. All required facts and query conditions are satisfied.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0160",
+        "supported": false,
+        "complete_scope": false,
+        "reason": "The query specifically asks about expressway projects ('dự án cao tốc'). However, source_visible only refers generically to 'dự án' and 'tiểu dự án, dự án thành phần' without any mention of expressways ('cao tốc' / 'đường cao tốc'). Because the subject context is outside source_visible, it cannot be verified from source_visible alone.",
+        "defect": "missing source subject ('dự án cao tốc' is absent from source_visible, which only mentions generic 'dự án')"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 19469,
+    "completion_tokens": 432,
+    "total_tokens": 19901,
+    "completion_tokens_details": {
+      "reasoning_tokens": 12774
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 99.73
+}

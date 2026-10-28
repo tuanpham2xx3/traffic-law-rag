@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_e45eee5f5aaac57115db9ed0",
+        "reason": "The left question asks about circumstances allowing a parking lot operator to refuse service, while the right question asks about the types/classifications of parking lots.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_e464f2e9c2360e3e692c121c",
+        "reason": "The left query asks for signaling requirements both during daytime and nighttime, whereas the right query specifically asks only for daytime signaling requirements.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_e465cc2cfcb9d6966ab4fd98",
+        "reason": "The two questions inquire about penalties for completely different violations under Decree 168/2024 (failure to maintain exam surveillance cameras vs. failure to attach 'Tập lái' plates on training vehicles).",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_e47f98896a6f0543269be666",
+        "reason": "The left question concerns registration documents for vehicles sold under judgment enforcement, whereas the right question concerns procedures when an unregistered vehicle loses its documents.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_e494981595a6d429f8f0af41",
+        "reason": "The left question asks about inspection fees for tanks and CNG/LPG fuel containers with cycles of 1 year or more, while the right question asks about re-inspection fee rates for motor vehicles between 1 and 7 days.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_e50dad049ee5f0c833b5f67e",
+        "reason": "The left question asks for the fine for exceeding vehicle cargo loading dimension limits, whereas the right question asks for the fine for exceeding road weight capacity by 20% to 50%.",
+        "relation": "distinct"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8298,
+    "completion_tokens": 425,
+    "total_tokens": 8723,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1620
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.95
+}

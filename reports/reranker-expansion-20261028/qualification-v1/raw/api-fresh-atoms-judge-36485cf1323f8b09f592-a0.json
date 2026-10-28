@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-13-2025-BCA-P1::dieu_7::khoan_1::0121",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ, trực tiếp và rõ ràng các tiêu chuẩn đối với sát hạch viên sát hạch lái xe.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0155",
+              "s500_0064"
+            ],
+            "reason": "Trích dẫn chính xác, đầy đủ điều kiện đối với sát hạch viên; nội dung này đã được bao quát đầy đủ trong câu hỏi s500_0155 và s500_0064."
+          }
+        ]
+      },
+      {
+        "id": "TT-13-2025-BCA-P1::dieu_7::khoan_4::0124",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và độc lập về nguyên tắc xác định hạng Giấy phép lái xe trong Công an nhân dân sau khi đổi và việc chuyển đổi Giấy phép lái xe hạng CX do Bộ Quốc phòng cấp.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0134"
+            ],
+            "reason": "Nội dung trích dẫn chính xác với nguyên bản quy định; quy tắc đổi hạng giấy phép lái xe và chuyển đổi hạng CX sang hạng C đã được giải quyết trọn vẹn trong câu hỏi s500_0134."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12278,
+    "completion_tokens": 460,
+    "total_tokens": 12738,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1281
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.52
+}

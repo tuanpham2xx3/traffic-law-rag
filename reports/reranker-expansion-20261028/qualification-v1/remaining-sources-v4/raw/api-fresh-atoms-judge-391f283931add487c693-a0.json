@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-65-2024-BCA::dieu_5::khoan_1::diem_a::0013",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện đầy đủ quy định về yêu cầu cơ sở vật chất, trang thiết bị của phòng kiểm tra thuộc quyền sử dụng của cơ quan có thẩm quyền kiểm tra.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định cụ thể về việc trang bị máy tính, máy in cho cán bộ thực hiện nhiệm vụ kiểm tra và cơ sở vật chất trực tiếp phục vụ kiểm tra; nội dung này chưa được hỏi trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "TT-65-2024-BCA::dieu_5::khoan_1::diem_c::0015",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ ràng phương án lưu trữ thông tin khi máy tính tại nơi kiểm tra chưa kết nối mạng WAN.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0035"
+            ],
+            "reason": "Nội dung quy định về việc sử dụng thiết bị lưu trữ thông tin bảo đảm an ninh, an toàn khi chưa có mạng WAN đã được hỏi trực tiếp tại câu hỏi s500_0035."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11116,
+    "completion_tokens": 439,
+    "total_tokens": 11555,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1233
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.73
+}

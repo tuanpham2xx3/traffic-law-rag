@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0077",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible fully supports the query and the required fact, clearly stating that re-inspections on a different day or by another inspection facility are charged at 100% of the specific service fee of the inspection facility.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0080",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible directly supports the required fact and answers the query: when registering partially online without a digital signature, the vehicle owner prints the declaration form from the public service portal, signs, states full name, and stamps if it is an agency or organization.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0081",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible explicitly supports the required fact, confirming that at a fixed emissions inspection facility, the inspection area for motorcycles/mopeds must have a minimum area of 15 m² corresponding to 1 emissions measuring device.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7610,
+    "completion_tokens": 317,
+    "total_tokens": 7927,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1567
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.08
+}

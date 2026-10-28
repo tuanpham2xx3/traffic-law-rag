@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_c99f2d7e9e3ff44a5ba587f1",
+        "relation": "distinct",
+        "reason": "The left query asks about the conversion of driver's license classes in the People's Public Security and class CX from the Ministry of National Defense, whereas the right query asks about the suspension of integrated driver's licenses when operating a motorcycle."
+      },
+      {
+        "id": "dedup_c9ad40f9de4517fdd6889490",
+        "relation": "distinct",
+        "reason": "The left query asks about the time limit for vehicle revocation procedures for end-of-life/unauthorized vehicles following notification, while the right query asks about handling procedures when a vehicle registration dossier is found to be forged."
+      },
+      {
+        "id": "dedup_c9b7c5b70530baf6785d269c",
+        "relation": "distinct",
+        "reason": "The left query asks about the definition/vehicles used for cargo transport business by automobile, while the right query asks about the specific obligations of the cargo hirer regarding packaging and handing over goods."
+      },
+      {
+        "id": "dedup_c9c3b3309d4b020c80cd67f9",
+        "relation": "distinct",
+        "reason": "The left query concerns substances to be tested for drivers involved in traffic accidents without criminal signs, whereas the right query concerns service fees for re-inspection of motor vehicles on the same day."
+      },
+      {
+        "id": "dedup_ca283d108ad4a7507a6a06f2",
+        "relation": "distinct",
+        "reason": "The left query inquires about safety audit responsibilities before putting newly constructed, upgraded, or renovated roads into operation, whereas the right query asks about responsibilities for roads already in operation."
+      },
+      {
+        "id": "dedup_ca319655dfaed746bd880094",
+        "relation": "distinct",
+        "reason": "The left query asks about the fine amount for importers using fake documents for vehicle inspection/certification, while the right query asks about the duration of the supplementary sanction of revoking the certificate of eligibility for motor vehicle inspection operations."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8121,
+    "completion_tokens": 577,
+    "total_tokens": 8698,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1374
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.74
+}

@@ -1,0 +1,35 @@
+{
+  "reviewer": "Codex",
+  "scope": "3 actual null-answer packets inspected; not fullqueue certification or Silver accuracy",
+  "decisions": [
+    {
+      "id": "s500_0002",
+      "packet_sha256": "09fb649d31009a62b5abe33fb3afa01e90a8f4aeb770ce3e4d8804e4de613f82",
+      "reviewer": "Codex",
+      "verdict": "PASS_SCOPE_SAMPLE",
+      "reason": "Source_visible itself contains vehicle sale-for-debt heading and rejects unclear origin/ownership with referral to auction-decision authority; one narrow requested scenario is fully supported.",
+      "prose_answer_missing_is_not_failure": true,
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0003",
+      "packet_sha256": "e14e79fbf49560602efd17c237c3c16ce2bde4c62df405b07e0c1f85ef82d743",
+      "reviewer": "Codex",
+      "verdict": "PASS_SCOPE_SAMPLE",
+      "reason": "Own passage explicitly names cabin/windscreen vehicles and all requested temposition/orientation; sibling othervehiclecases not requested.",
+      "prose_answer_missing_is_not_failure": true,
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0004",
+      "packet_sha256": "a1c869f323abae667430aaa4835d95ae7893fb13423f1e6bc17dd97bcc853ad4",
+      "reviewer": "Codex",
+      "verdict": "PASS_SCOPE_SAMPLE",
+      "reason": "Own passage names absence of CSGT, commune police managedroads/approvedplan and report/lapbienban beyond authority; both requested asks supported. No listing of all sanctionable behaviors requested.",
+      "prose_answer_missing_is_not_failure": false,
+      "train_admitted": false
+    }
+  ],
+  "gate": "PASS_OPTIONAL_ANSWER_SAMPLE",
+  "remaining_queries_require_model_and_raw_audit": true
+}

@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-166-2024::dieu_24::khoan_3::diem_a::0179",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điểm a khoản 3 Điều 24 quy định đầy đủ nội dung kiểm tra, đánh giá điều kiện hoạt động đối với cơ sở đăng kiểm xe cơ giới, có kèm câu dẫn của khoản 3.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0436"
+            ],
+            "reason": "Atom trích dẫn chính xác quy định tại điểm a khoản 3 Điều 24. Câu hỏi s500_0436 đã khai thác nội dung về việc sử dụng kết quả chứng nhận của Tổ chức đánh giá sự phù hợp nhưng chưa bao quát toàn bộ căn cứ kiểm tra, đánh giá theo Nghị định và Quy chuẩn kỹ thuật quốc gia."
+          }
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_24::khoan_3::diem_b::0180",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điểm b khoản 3 Điều 24 quy định đầy đủ nội dung kiểm tra, đánh giá điều kiện hoạt động đối với cơ sở kiểm định khí thải xe mô tô, xe gắn máy, có kèm câu dẫn của khoản 3.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Atom trích dẫn chính xác nguyên văn quy định, xác định đúng điều kiện và đối tượng áp dụng. Nội dung kiểm tra, đánh giá và sử dụng kết quả đo lường đối với cơ sở kiểm định khí thải xe mô tô, xe gắn máy chưa xuất hiện trong các câu hỏi hiện có."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14008,
+    "completion_tokens": 508,
+    "total_tokens": 14516,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3045
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 30.34
+}

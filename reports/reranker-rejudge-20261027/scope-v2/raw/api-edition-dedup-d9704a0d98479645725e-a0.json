@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_a821a321e8d907a55c772b3c",
+        "relation": "distinct",
+        "reason": "Left asks what motor vehicles must do after failing technical safety and environmental protection inspection in order to be re-inspected (maintenance and repair), while Right asks about the fee/pricing for re-inspection of special-use vehicles on the same day for specific attempt counts."
+      },
+      {
+        "id": "dedup_a833c3b53d7e9375de9397bc",
+        "relation": "distinct",
+        "reason": "Left asks what regulations govern the time limit and test questions for point recovery testing, while Right asks about the content structure (theory test and computer simulation test) of the point recovery testing."
+      },
+      {
+        "id": "dedup_a85ce7931c0d34fd65aff249",
+        "relation": "distinct",
+        "reason": "Left asks about time limit and scoring criteria for driver license point recovery tests for classes A and B1, while Right asks about experience and project requirements for a road safety audit lead under Decree 165/2024/ND-CP."
+      },
+      {
+        "id": "dedup_a86d000e40f1d8717b943351",
+        "relation": "distinct",
+        "reason": "Left asks about the content of Point b Clause 2 Article 32 of Decree 168/2024/ND-CP, while Right asks about the location where vehicle registration forms are securely printed under Circular 79/2024/TT-BCA."
+      },
+      {
+        "id": "dedup_a881c810ba637760416a23e8",
+        "relation": "distinct",
+        "reason": "Left asks for the definition and execution methods of road traffic control under Article 74 of the Law on Road Traffic Order and Safety 2024, while Right asks about the components of urban road numbers under Decree 241/2026/ND-CP."
+      },
+      {
+        "id": "dedup_a882fcd869a28484e32475d0",
+        "relation": "distinct",
+        "reason": "Left asks about how suspension or revocation of electronic licenses/certificates is executed and updated under Decree 168/2024/ND-CP, while Right asks about the entities and tools through which road traffic command is performed under the Law on Road Traffic Order and Safety 2024."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7714,
+    "completion_tokens": 544,
+    "total_tokens": 8258,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1175
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.09
+}

@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_3f91147592f6d9f2d6825342",
+        "relation": "distinct",
+        "reason": "Left asks about the subjects and means through which traffic command (chỉ huy giao thông) is executed under Clause 1, Điều 74, whereas right asks about the definition and objectives of traffic control (điều khiển giao thông) under Clause 2, Điều 74."
+      },
+      {
+        "id": "dedup_3f92eb15c3ba65089e7d3de4",
+        "relation": "distinct",
+        "reason": "Left asks about the responsibility of Traffic Police under Point a, Clause 1, Điều 79 (remedying or recommending remedy for safety risks), while right asks about the conditions for temporarily suspending traffic on a route under Point b, Clause 1, Điều 79."
+      },
+      {
+        "id": "dedup_3f932eb027fb7dd45aab5a67",
+        "relation": "distinct",
+        "reason": "Left inquires whether passengers and animal herders are considered road users, whereas right asks about the purpose and function of kilometer markers (cột Km)."
+      },
+      {
+        "id": "dedup_3faac827f261e14e9116e41d",
+        "relation": "distinct",
+        "reason": "Left asks for the fine for driving a car with a blood/breath alcohol concentration exceeding the highest legal threshold, while right asks for the fine for driving an overloaded vehicle exceeding road limits by 20% to 50%."
+      },
+      {
+        "id": "dedup_3ff9ec65b92a960aed80f704",
+        "relation": "distinct",
+        "reason": "Left asks about the authority regulating periodic health checks for professional car drivers, whereas right asks about the authority establishing health standards for drivers and special-use vehicle operators."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8143,
+    "completion_tokens": 499,
+    "total_tokens": 8642,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2085
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 41.05
+}

@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0361",
+        "supported": false,
+        "complete_scope": false,
+        "reason": "Câu hỏi hỏi các giấy tờ cần thêm trong hồ sơ đối với xe thuộc diện xử lý hàng hóa tồn đọng tại cảng/kho/bãi hải quan thuộc danh mục cấm nhập khẩu. Tuy nhiên, source_visible chỉ có điểm c (Phiếu xuất kho) và quyết định tịch thu; đối chiếu ngữ cảnh khoản 4 Điều 33 còn có điểm a (Hóa đơn bán tài sản Nhà nước/công) và điểm b (Hợp đồng mua bán tài sản đấu giá) nằm ngoài source_visible.",
+        "defect": "missing enumeration items (điểm a và điểm b khoản 4 Điều 33 Thông tư 79/2024/TT-BCA)"
+      },
+      {
+        "id": "s500_0362",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Source_visible quy định đầy đủ và chính xác các giấy tờ cơ sở đăng kiểm phải lập khi tiếp nhận hồ sơ trực tiếp kiểm định ngoài cơ sở đăng kiểm nếu hồ sơ đầy đủ và đáp ứng điều kiện (giấy hẹn lịch kiểm định theo mẫu số 03 Phụ lục VI và phiếu kiểm soát kiểm định theo mẫu Phụ lục IV).",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0365",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Source_visible xác định rõ mức phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng đối với hành vi chở hàng vượt khổ giới hạn của đường bộ mà không có giấy phép lưu hành còn giá trị sử dụng, khớp toàn bộ nội dung câu hỏi và required fact.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14698,
+    "completion_tokens": 460,
+    "total_tokens": 15158,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6947
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 56.31
+}

@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_56::khoan_3::diem_a::0574",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Văn bản hiển thị bị cắt cụt giữa câu ở cuối đoạn ('trường hợp không có dự án được thực'), thiếu quy định xử lý khi không có dự án tương tự trên cùng địa bàn và phương thức nộp giá trị nhận nhượng quyền.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Xác nhận nguyên văn và điều kiện đầy đủ về thời hạn các bên phải thống nhất phương án đầu tư xây dựng trạm dừng nghỉ trước ngày 30/6/2025; chưa có câu hỏi hiện hữu bao phủ."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Căn cứ nguyên văn đầy đủ về việc không tính chi phí xây dựng vào phương án tài chính và công thức tính giá trị nhận nhượng quyền trạm dừng nghỉ; chưa có câu hỏi hiện hữu bao phủ."
+          },
+          {
+            "index": 2,
+            "accepted": false,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định bị cắt dở ở cuối đoạn hiển thị ('trường hợp không có dự án được thực'); nội dung ngoại lệ trong nguyên tử lấy từ dữ liệu ngoài đoạn hiển thị (outside-visible)."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_56::khoan_3::diem_b::0575",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích đầy đủ phần mở đầu của khoản 3 và toàn bộ điểm b Điều 56, không bị khuyết điều kiện hay cắt cụt câu.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Căn cứ trích dẫn đầy đủ về thời hạn thỏa thuận thống nhất phương án trước ngày 30 tháng 6 năm 2025; chưa có câu hỏi hiện hữu bao phủ."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0224"
+            ],
+            "reason": "Quy định về trách nhiệm chi phí hoàn trả của nhà đầu tư trạm dừng nghỉ và trách nhiệm phối hợp của nhà đầu tư PPP đã được bao phủ đầy đủ bởi câu hỏi s500_0224."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 21795,
+    "completion_tokens": 720,
+    "total_tokens": 22515,
+    "completion_tokens_details": {
+      "reasoning_tokens": 8427
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 63.67
+}

@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_53::khoan_4::diem_a::0557",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và rõ ràng về trách nhiệm của chủ đầu tư xây dựng đối với phần đất đã giải phóng mặt bằng trong trường hợp đường cao tốc phân kỳ đầu tư.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0413"
+            ],
+            "reason": "Quy định về trách nhiệm của chủ đầu tư xây dựng trong việc quản lý, bảo vệ và bàn giao phần đất đã giải phóng mặt bằng đã được bao hàm đầy đủ bởi câu hỏi s500_0413."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_54::khoan_1::0560",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 1 quy định độc lập, trọn vẹn về các căn cứ thực hiện công tác bảo trì công trình đường cao tốc và yêu cầu kiểm tra, đánh giá, khắc phục các hạng mục an toàn.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Căn cứ pháp lý và kỹ thuật để thực hiện công tác bảo trì công trình đường cao tốc là quy định pháp lý độc lập, chính xác theo đoạn văn bản và chưa xuất hiện trong danh sách câu hỏi hiện có."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0259"
+            ],
+            "reason": "Yêu cầu kiểm tra đánh giá thường xuyên, định kỳ và sửa chữa, khắc phục kịp thời các hạng mục liên quan đến an toàn xe chạy trên đường cao tốc đã được phản ánh trong câu hỏi s500_0259."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12837,
+    "completion_tokens": 546,
+    "total_tokens": 13383,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2497
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 24.69
+}

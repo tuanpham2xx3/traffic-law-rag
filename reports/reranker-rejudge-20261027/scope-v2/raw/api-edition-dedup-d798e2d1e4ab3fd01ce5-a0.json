@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_a3ff689192c0e4d1de9ab457",
+        "relation": "distinct",
+        "reason": "The left query asks for the definition of vehicle record creation for motor vehicles exempted from initial inspection, whereas the right query asks about the recipients/beneficiaries for whom the registry unit re-issues inspection certificates and inspection stamps."
+      },
+      {
+        "id": "dedup_a433989927c0096f92cedc4a",
+        "relation": "distinct",
+        "reason": "The left query asks about the time limit (number of days after notice) to re-issue lost inspection stamps/certificates, whereas the right query asks about the fee/service price for reprinting inspection certificates and stamps."
+      },
+      {
+        "id": "dedup_a4364590e7083f59f51d154f",
+        "relation": "distinct",
+        "reason": "The left query inquires about the rules applied to the duration and paper/content of the legal knowledge exam for restoring driving license points, while the right query inquires about the score/passing conditions required for the exam result to be recognized as satisfactory."
+      },
+      {
+        "id": "dedup_a44e685437069b710f64f6d1",
+        "relation": "distinct",
+        "reason": "The left query concerns commune police jurisdiction and procedures when patrolling without traffic police, whereas the right query concerns the authority and scope of inspection of traffic police when stopping vehicles."
+      },
+      {
+        "id": "dedup_a46c76da5ff77f27634940e4",
+        "relation": "distinct",
+        "reason": "The left query asks about the administrative appraisal procedure for temporary connection intersections under Decree 165/2024/ND-CP, whereas the right query asks about the legal basis for investigating road traffic accidents with signs of criminal conduct."
+      },
+      {
+        "id": "dedup_a49b333e2e89fa497a31335f",
+        "relation": "distinct",
+        "reason": "The left query concerns the time limit and resolution of procedures for approving construction works within road infrastructure protection scope, whereas the right query asks about the minimum height requirement from the ground to the lower edge of billboards."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7958,
+    "completion_tokens": 595,
+    "total_tokens": 8553,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1236
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.55
+}

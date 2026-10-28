@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_27::khoan_4::diem_c::0269",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện đầy đủ quy định về việc kết nối đường bộ hiện hữu vào dự án xây dựng đường bộ thông qua đường gom, đường bên, đường nhánh khi việc đấu nối trực tiếp không bảo đảm trật tự, an toàn giao thông.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0489"
+            ],
+            "reason": "Quy định này đã được hỏi và trả lời trọn vẹn trong câu hỏi s500_0489."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_27::khoan_5::diem_b::0272",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định cụ thể và đầy đủ trách nhiệm xây dựng đường gom của chủ đầu tư khu công nghiệp, khu đô thị, cơ sở sản xuất kinh doanh kèm điều kiện loại trừ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0026",
+              "s500_0374"
+            ],
+            "reason": "Toàn bộ nghĩa vụ và trường hợp loại trừ trách nhiệm xây dựng đường gom của chủ đầu tư đã được bao quát bởi các câu hỏi s500_0026 và s500_0374."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12656,
+    "completion_tokens": 477,
+    "total_tokens": 13133,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1757
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.95
+}

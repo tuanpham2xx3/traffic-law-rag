@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_5f48e2bd4368ff839edfbb30",
+        "relation": "distinct",
+        "reason": "Both questions concern reinspection fees for specialized motor vehicles under Điều 4 Thông tư 08-VBHN-BTC-2023, but they apply to completely different timeframes and conditions: the left asks about reinspection after more than 7 days (point c), while the right asks about reinspection on the same day during working hours (point a)."
+      },
+      {
+        "id": "dedup_5f52f861f393ff8be0b5a4c5",
+        "relation": "distinct",
+        "reason": "The left query asks about when a construction owner must submit a dossier for re-approval of construction/installation under khoản 4 Điều 18 Nghị định 165/2024/NĐ-CP, whereas the right query asks about the responsibilities of the Vietnam Road Administration and the Department of Construction in proposing road classification adjustments under Điều 7 Nghị định 165/2024/NĐ-CP."
+      },
+      {
+        "id": "dedup_5f5ee7aab0768fdcbca5fed9",
+        "relation": "distinct",
+        "reason": "Although both relate to khoản 7 Điều 36 (amended by Thông tư 13/2025/TT-BCA), they have different intents: the left query asks for the qualifying condition/case in which an officer may exchange their police driver's license, whereas the right query already specifies the condition (leaving security duties) and asks whether they are permitted to exchange it for another template."
+      },
+      {
+        "id": "dedup_5f65c75d5b064624107c69c2",
+        "relation": "distinct",
+        "reason": "The left query asks about the exception to adjusting national highways not in planning into local roads under Nghị định 165/2024/NĐ-CP, whereas the right query asks about distance requirements for road junction connections under Nghị định 241/2026/NĐ-CP."
+      },
+      {
+        "id": "dedup_5f72d46d86298ca662a79f11",
+        "relation": "distinct",
+        "reason": "Both derive from điểm a khoản 2 Điều 64 Luật Đường bộ 2024, but they query separate obligations: the left asks about rules for packaging and handing over goods, while the right asks about the timing for providing legal documents concerning the goods."
+      },
+      {
+        "id": "dedup_5fbc757a71fa9750aaba6f5e",
+        "relation": "distinct",
+        "reason": "The left query asks about vehicle registration deadlines and procedures (calculating the 30-day thresholds for vehicle information modification and transfer of ownership), whereas the right query asks about reporting termination of PPP road expansion contracts under Điều 49 Nghị định 165/2024/NĐ-CP."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11788,
+    "completion_tokens": 757,
+    "total_tokens": 12545,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5561
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 53.42
+}

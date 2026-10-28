@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_c::0541",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chứa đầy đủ chủ ngữ tại phần dẫn khoản 1 và nội dung trách nhiệm tại điểm c, đủ căn cứ xác lập nghĩa vụ pháp lý độc lập.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0211"
+            ],
+            "reason": "Quy định về trách nhiệm cung cấp thông tin định danh và thông tin vụ tai nạn của người gây tai nạn và người liên quan đã được bao phủ hoàn toàn bởi câu hỏi s500_0211."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_81::khoan_3::0552",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 3 quy định trọn vẹn trách nhiệm của cơ sở khám chữa bệnh cấp cứu ban đầu khi xảy ra tai nạn giao thông đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nghĩa vụ xét nghiệm nồng độ cồn, chất ma túy hoặc chất kích thích khác trong máu của người điều khiển phương tiện tại cơ sở cấp cứu ban đầu là quy phạm mới, chưa được bao phủ bởi các câu hỏi hiện có (s500_0180 và s500_0308 chỉ hỏi về trường hợp không đủ điều kiện xét nghiệm)."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12554,
+    "completion_tokens": 478,
+    "total_tokens": 13032,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1717
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.09
+}

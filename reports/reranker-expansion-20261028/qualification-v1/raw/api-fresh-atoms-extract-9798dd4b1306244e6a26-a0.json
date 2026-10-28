@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-166-2024::dieu_26::khoan_3::0197",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Chủ thể thực hiện các trách nhiệm (cơ sở đăng kiểm) không xuất hiện trực tiếp trong visible_passage mà nằm ở tên Điều 26.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Cắt góc giấy chứng nhận kiểm định đối với trường hợp phương tiện có kết quả kiểm định không đạt do khiếm khuyết, hư hỏng quan trọng (MaD) hoặc khiếm khuyết, hư hỏng nguy hiểm (DD).",
+            "quote": "cắt góc giấy chứng nhận kiểm định đối với trường hợp phương tiện có kết quả kiểm định không đạt do: khiếm khuyết, hư hỏng quan trọng (MaD); khiếm khuyết, hư hỏng nguy hiểm (DD).",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0095"
+            ],
+            "topic": "inspection",
+            "intent": "cắt góc giấy chứng nhận kiểm định khi phương tiện có kết quả kiểm định không đạt",
+            "subject": "unknown",
+            "vehicle": "phương tiện",
+            "conditions": "phương tiện có kết quả kiểm định không đạt do: khiếm khuyết, hư hỏng quan trọng (MaD); khiếm khuyết, hư hỏng nguy hiểm (DD)",
+            "exceptions": "không có",
+            "risk": "normal",
+            "reason": "Quy định cắt góc giấy chứng nhận kiểm định khi phương tiện không đạt do MaD hoặc DD đã được hỏi đầy đủ trong s500_0095."
+          },
+          {
+            "fact": "Quản lý, sử dụng phôi giấy chứng nhận kiểm định, tem kiểm định; hủy bỏ giấy chứng nhận kiểm định, tem kiểm định theo quy định tại khoản 8, khoản 9 Điều 13 của Nghị định này.",
+            "quote": "Quản lý, sử dụng phôi giấy chứng nhận kiểm định, tem kiểm định; hủy bỏ giấy chứng nhận kiểm định, tem kiểm định theo quy định tại khoản 8, khoản 9 Điều 13 của Nghị định này",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "inspection",
+            "intent": "quản lý, sử dụng và hủy bỏ phôi giấy chứng nhận, tem kiểm định",
+            "subject": "unknown",
+            "vehicle": "unknown",
+            "conditions": "theo quy định tại khoản 8, khoản 9 Điều 13 của Nghị định này",
+            "exceptions": "không có",
+            "risk": "high",
+            "reason": "Quy định viện dẫn khoản 8, khoản 9 Điều 13 về quản lý, sử dụng, hủy bỏ phôi chưa được câu hỏi nào bao phủ; chủ thể bị thiếu trong đoạn trích."
+          }
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_26::khoan_5::0199",
+        "source_complete": false,
+        "needs_external_context": true,
+        "reason": "Chủ thể thực hiện việc rà soát, gửi báo cáo và truyền số liệu (cơ sở đăng kiểm) không xuất hiện trực tiếp trong visible_passage mà nằm ở tên Điều 26.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Trước ngày 15 tháng 01 hằng năm, rà soát và gửi báo cáo (bản giấy hoặc dữ liệu điện tử) danh sách xe hết niên hạn sử dụng của năm liền kề trước đó theo mẫu quy định tại Phụ lục XI kèm theo Nghị định này đến Cục Đăng kiểm Việt Nam, Sở Giao thông vận tải và Phòng Cảnh sát giao thông địa phương.",
+            "quote": "Trước ngày 15 tháng 01 hằng năm, rà soát và gửi báo cáo (bản giấy hoặc dữ liệu điện tử) danh sách xe hết niên hạn sử dụng của năm liền kề trước đó theo mẫu quy định tại Phụ lục XI kèm theo Nghị định này đến Cục Đăng kiểm Việt Nam, Sở Giao thông vận tải và Phòng Cảnh sát giao thông địa phương",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0165",
+              "s500_0322",
+              "s500_0407"
+            ],
+            "topic": "inspection",
+            "intent": "báo cáo danh sách xe hết niên hạn sử dụng hằng năm",
+            "subject": "unknown",
+            "vehicle": "xe hết niên hạn sử dụng",
+            "conditions": "trước ngày 15 tháng 01 hằng năm",
+            "exceptions": "không có",
+            "risk": "normal",
+            "reason": "Quy định về thời hạn và cơ quan tiếp nhận báo cáo danh sách xe hết niên hạn sử dụng đã được bao phủ bởi các câu hỏi s500_0165, s500_0322, s500_0407."
+          },
+          {
+            "fact": "Thực hiện việc truyền số liệu, báo cáo theo quy định của Bộ Giao thông vận tải.",
+            "quote": "thực hiện việc truyền số liệu, báo cáo theo quy định của Bộ Giao thông vận tải.",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "inspection",
+            "intent": "truyền số liệu và báo cáo theo quy định của Bộ Giao thông vận tải",
+            "subject": "unknown",
+            "vehicle": "unknown",
+            "conditions": "theo quy định của Bộ Giao thông vận tải",
+            "exceptions": "không có",
+            "risk": "high",
+            "reason": "Nghĩa vụ truyền số liệu, báo cáo theo quy định của Bộ Giao thông vận tải là quy định mới chưa có câu hỏi nào bao phủ; chủ thể bị thiếu trong đoạn trích."
+          }
+        ]
+      },
+      {
+        "id": "ND-166-2024::dieu_27::khoan_6::0212",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định chuyển tiếp về thời hạn sử dụng các phôi giấy chứng nhận và tem kiểm định đã sản xuất theo các Thông tư cũ là đầy đủ, độc lập và rõ ràng.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Các phôi giấy chứng nhận kiểm định và tem kiểm định theo mẫu tại Thông tư số 16/2021/TT-BGTVT, Thông tư số 16/2014/TT-BGTVT, Thông tư số 86/2014/TT-BGTVT, Thông tư số 89/2015/TT-BGTVT đã sản xuất thì được tiếp tục sử dụng đến hết ngày 30 tháng 6 năm 2025.",
+            "quote": "Các phôi giấy chứng nhận kiểm định và tem kiểm định theo mẫu tại Thông tư số 16/2021/TT-BGTVT ngày 12 tháng 8 năm 2021 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm định an toàn kỹ thuật và bảo vệ môi trường phương tiện giao thông cơ giới đường bộ, Thông tư số 16/2014/TT-BGTVT ngày 13 tháng 5 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở hàng bốn bánh có gắn động cơ và người điều khiển tham gia giao thông đường bộ, Thông tư số 86/2014/TT-BGTVT ngày 31 tháng 12 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở người bốn bánh có gắn động cơ và người điều khiển tham gia giao thông trong phạm vi hạn chế, Thông tư số 89/2015/TT-BGTVT ngày 31 tháng 12 năm 2015 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng đã sản xuất thì được tiếp tục sử dụng đến hết ngày 30 tháng 6 năm 2025.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0137",
+              "s500_0399"
+            ],
+            "topic": "inspection",
+            "intent": "thời hạn tiếp tục sử dụng phôi giấy chứng nhận kiểm định và tem kiểm định đã sản xuất theo mẫu cũ",
+            "subject": "phôi giấy chứng nhận kiểm định và tem kiểm định theo mẫu tại Thông tư số 16/2021/TT-BGTVT, Thông tư số 16/2014/TT-BGTVT, Thông tư số 86/2014/TT-BGTVT, Thông tư số 89/2015/TT-BGTVT",
+            "vehicle": "phương tiện giao thông cơ giới đường bộ, xe chở hàng bốn bánh có gắn động cơ, xe chở người bốn bánh có gắn động cơ, xe máy chuyên dùng",
+            "conditions": "đã sản xuất trước đó",
+            "exceptions": "không có",
+            "risk": "normal",
+            "reason": "Đã được bao phủ bởi câu hỏi s500_0137 (cho mẫu cũ nói chung) và s500_0399 (cho Thông tư 16/2021/TT-BGTVT)."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 28776,
+    "completion_tokens": 2301,
+    "total_tokens": 31077,
+    "completion_tokens_details": {
+      "reasoning_tokens": 15083
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 117.53
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_102450ae834d9b72e44df5d4",
+        "relation": "distinct",
+        "reason": "Although both queries reference the vehicle revocation process under Clause 3, Article 32 of Circular 79/2024/TT-BCA, they ask for entirely different aspects of the procedure: the left query asks about drawing up/signing the administrative violation record and handling after 30 days without dispute, whereas the right query asks about the validity period of the appointment slip and the deadline for notifying the vehicle owner."
+      },
+      {
+        "id": "dedup_106d86a0c204f1867cd726a9",
+        "relation": "distinct",
+        "reason": "The queries target two different violations and entities under Article 40 of Decree 168/2024/ND-CP: the left query concerns fines for motor vehicle testing facilities having two or more penalized inspectors within 12 months (clause 3), while the right query concerns fines for inspection centers failing to maintain required business conditions (clause 2)."
+      },
+      {
+        "id": "dedup_107141e15ffb944568d7d861",
+        "relation": "distinct",
+        "reason": "The queries address distinct safety provisions under Clause 1, Article 47 of the Law on Road Traffic Order and Safety 2024: the left query focuses on daytime warning signals for protruding cargo (point e), whereas the right query asks for general cargo arrangement and securing requirements (point d)."
+      },
+      {
+        "id": "dedup_107d4c02cca7c1a4ac09caee",
+        "relation": "distinct",
+        "reason": "The queries address completely different subjects and legal bases: the left query asks about the definition/contents of inspection certificates under Decree 166/2024/ND-CP, while the right query asks about safety requirements for loading cargo on motorcycles/specialized vehicles under the Law on Road Traffic Order and Safety 2024."
+      },
+      {
+        "id": "dedup_10f34b6c1d53f434730f190e",
+        "relation": "distinct",
+        "reason": "The queries address completely different legal subjects under the Road Law 2024: the left query asks about relocation/demolition of shared technical infrastructure facilities, whereas the right query asks about licensing, guidance, and inspection when repairing the surface of bridges shared between roads and railways (Article 33)."
+      },
+      {
+        "id": "dedup_1138c82f50052a35e1744e09",
+        "relation": "distinct",
+        "reason": "The two queries address different questions and violations under Article 40 of Decree 168/2024/ND-CP: the left query asks about supplementary penalties for violations under clause 4, while the right query asks about monetary fines for manufacturing/assembly facilities using non-compliant measuring equipment under clause 5."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8838,
+    "completion_tokens": 754,
+    "total_tokens": 9592,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1583
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 21.41
+}

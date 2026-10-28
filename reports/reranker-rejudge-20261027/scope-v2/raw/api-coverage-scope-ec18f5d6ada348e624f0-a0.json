@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0412",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible fully supports the query and required fact, stating that the Minister of Health (Bộ trưởng Bộ Y tế) has the authority to regulate health standards for drivers and special-use vehicle operators.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0413",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible directly and completely states the responsibilities of the construction investor regarding cleared land: managing and protecting it during construction, and handing it over to the expressway manager/user upon completion.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0414",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible directly covers both parts of the query: stripping the non-fixed-term license when riding a motorbike, and allowing the issuance/exchange of the unstripped license during the suspension period.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8790,
+    "completion_tokens": 291,
+    "total_tokens": 9081,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1889
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.09
+}

@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-DUONGBO-2024::dieu_42::khoan_1::0440",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về các căn cứ pháp luật điều chỉnh nguồn tài chính cho kết cấu hạ tầng đường bộ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Nguồn tài chính để đầu tư, xây dựng, quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ được thực hiện theo quy định của pháp luật về ngân sách nhà nước, pháp luật về đầu tư, pháp luật về đầu tư công, pháp luật về đầu tư theo phương thức đối tác công tư, pháp luật về quản lý, sử dụng tài sản công và quy định khác của pháp luật có liên quan.",
+            "quote": "Nguồn tài chính để đầu tư, xây dựng, quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ được thực hiện theo quy định của pháp luật về ngân sách nhà nước, pháp luật về đầu tư, pháp luật về đầu tư công, pháp luật về đầu tư theo phương thức đối tác công tư, pháp luật về quản lý, sử dụng tài sản công và quy định khác của pháp luật có liên quan.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0090"
+            ],
+            "topic": "road_infrastructure",
+            "intent": "căn cứ pháp luật thực hiện nguồn tài chính cho kết cấu hạ tầng đường bộ",
+            "subject": "kết cấu hạ tầng đường bộ",
+            "vehicle": "unknown",
+            "conditions": "khi thực hiện đầu tư, xây dựng, quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm đầy đủ bởi câu hỏi s500_0090"
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_50::khoan_2::diem_b::0491",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về quản lý, nộp số tiền phí thu được từ nhượng quyền đường cao tốc.",
+        "more_atoms_possible": true,
+        "atoms": [
+          {
+            "fact": "Số tiền phí thu được trong thời gian thực hiện hợp đồng chuyển nhượng không phải nộp ngân sách nhà nước, trừ phần doanh thu phải chia sẻ cho Nhà nước theo quy định của pháp luật.",
+            "quote": "số tiền phí thu được trong thời gian thực hiện hợp đồng chuyển nhượng không phải nộp ngân sách nhà nước, trừ phần doanh thu phải chia sẻ cho Nhà nước theo quy định của pháp luật.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0329"
+            ],
+            "topic": "fees",
+            "intent": "nghĩa vụ nộp ngân sách đối với số tiền phí thu được trong thời gian thực hiện hợp đồng chuyển nhượng thu phí đường cao tốc",
+            "subject": "tổ chức nhận nhượng quyền thu phí, nhượng quyền kinh doanh - quản lý",
+            "vehicle": "unknown",
+            "conditions": "trong thời gian thực hiện hợp đồng chuyển nhượng",
+            "exceptions": "phần doanh thu phải chia sẻ cho Nhà nước theo quy định của pháp luật",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi câu hỏi s500_0329"
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_a::0531",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ trách nhiệm của người quản lý, sử dụng đường cao tốc trong việc cung cấp thông tin.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Người quản lý, sử dụng đường cao tốc có trách nhiệm cung cấp các thông tin quy định tại khoản 2, các điểm a, b và c khoản 3 Điều 54 cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông và các phương tiện truyền thông quy định tại điểm a khoản 4 Điều 54.",
+            "quote": "Người quản lý, sử dụng đường cao tốc có trách nhiệm cung cấp các thông tin quy định tại khoản 2, các điểm a, b và c khoản 3 Điều này cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông và các phương tiện truyền thông quy định tại điểm a khoản 4 Điều này",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0005"
+            ],
+            "topic": "road_infrastructure",
+            "intent": "các đối tượng tiếp nhận thông tin từ người quản lý, sử dụng đường cao tốc",
+            "subject": "người quản lý, sử dụng đường cao tốc",
+            "vehicle": "unknown",
+            "conditions": "khi thực hiện cung cấp thông tin quản lý, khai thác đường cao tốc",
+            "exceptions": "none",
+            "risk": "normal",
+            "reason": "Đã được bao hàm bởi câu hỏi s500_0005"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 19010,
+    "completion_tokens": 1054,
+    "total_tokens": 20064,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6718
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 49.48
+}

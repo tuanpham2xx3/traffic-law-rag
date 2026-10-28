@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0206::neg::512ef2e0350cb561",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ liệt kê kinh doanh dịch vụ bãi đỗ xe là một loại dịch vụ hỗ trợ vận tải đường bộ, không nêu thông tin về việc bãi đỗ xe gồm những loại nào."
+      },
+      {
+        "id": "s500_0206::neg::643ff69f6a69d929",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định về mục tiêu bảo đảm trật tự, an toàn giao thông đường bộ, hoàn toàn không đề cập đến các loại bãi đỗ xe."
+      },
+      {
+        "id": "s500_0208::neg::31eabf9e6d394fe1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thời hạn chứng nhận đăng ký xe tạm thời, không liên quan đến xử phạt cơ sở đào tạo lái xe thiếu thiết bị giám sát."
+      },
+      {
+        "id": "s500_0208::neg::1013326ca109e621",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc kiểm tra kiến thức pháp luật để phục hồi điểm giấy phép lái xe, không đề cập đến mức phạt tiền đối với cơ sở đào tạo lái xe."
+      },
+      {
+        "id": "s500_0208::neg::90113ca971a84e69",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thoát nước của công trình hạ tầng giao thông đường bộ qua bất động sản khác, không liên quan đến cơ sở đào tạo lái xe hay xử phạt vi phạm."
+      },
+      {
+        "id": "s500_0211::neg::ad2e5e1f857a6b7e",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định trách nhiệm dừng xe, cảnh báo, giữ hiện trường, cứu giúp nạn nhân và báo tin, không nêu quy định về những thông tin cụ thể phải cung cấp cho cơ quan có thẩm quyền."
+      },
+      {
+        "id": "s500_0211::neg::871623b848e8d70c",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc ở lại hiện trường vụ tai nạn giao thông, không quy định về các nội dung thông tin cần cung cấp cho cơ quan có thẩm quyền."
+      },
+      {
+        "id": "s500_0211::neg::60c0e5fbc0b44700",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về giá kiểm định xe máy chuyên dùng, hoàn toàn không liên quan đến trách nhiệm cung cấp thông tin khi xảy ra tai nạn giao thông."
+      },
+      {
+        "id": "s500_0212::neg::1771edcc940a789b",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về yêu cầu kỹ thuật đối với thiết kế cấu trúc hệ thống cơ sở dữ liệu đường bộ, không nêu loại dữ liệu bị loại trừ trong hoạt động vận tải bằng xe ô tô."
+      },
+      {
+        "id": "s500_0212::neg::a0ba2c6a3256beec",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về quản lý, sử dụng phôi giấy chứng nhận kiểm định và tem kiểm định, không liên quan đến dữ liệu bị loại trừ trong cơ sở dữ liệu đường bộ."
+      },
+      {
+        "id": "s500_0214::neg::0d2f485fbe0776f6",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về nguyên tắc tước quyền sử dụng giấy phép và trừ điểm giấy phép lái xe khi vi phạm nhiều hành vi, không quy định mức phạt tiền đối với hành vi không có bằng hoặc dùng bằng đã bị trừ hết điểm khi lái xe máy chuyên dùng."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8523,
+    "completion_tokens": 1383,
+    "total_tokens": 9906,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3161
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 59.3
+}

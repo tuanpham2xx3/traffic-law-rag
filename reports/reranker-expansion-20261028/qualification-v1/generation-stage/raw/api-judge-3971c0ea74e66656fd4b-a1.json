@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_4992e9b642cc6abf",
+        "answerable": true,
+        "answer_complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "style_correct": true,
+        "distinct_from_existing": true,
+        "no_external_context": true,
+        "covered_atom_ids": [
+          "atom_512bafcfa598a78a"
+        ],
+        "reasons": [
+          "Query is directly answerable from the visible source text.",
+          "The required fact is fully supported with an exact verbatim quote from the source.",
+          "Query matches the requested 'noisy' style (unaccented Vietnamese text).",
+          "Distinct from neighbor s500_0376 which asks about papers issued to the vehicle owner upon completion, whereas this query asks about the revocation dossier components."
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9456,
+    "completion_tokens": 248,
+    "total_tokens": 9704,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1599
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.78
+}

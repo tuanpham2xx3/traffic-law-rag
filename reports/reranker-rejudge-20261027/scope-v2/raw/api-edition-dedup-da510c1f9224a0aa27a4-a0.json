@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_99f6a220eb24bfc609099029",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có nội dung và mục đích khác nhau: một bên hỏi về điều kiện lái xe hợp pháp tại Việt Nam của người nước ngoài có giấy phép lái xe nước ngoài cấp, trong khi bên còn lại hỏi về quy định pháp luật và điều ước quốc tế áp dụng khi lưu hành ô tô tay lái bên phải của người nước ngoài."
+      },
+      {
+        "id": "dedup_99f8d49f8f6535eb7a7af185",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi đề cập đến hai hành vi vi phạm khác nhau của trung tâm sát hạch lái xe theo Điều 39 Nghị định 168/2024/NĐ-CP: một bên hỏi về hành vi không có hệ thống âm thanh thông báo lỗi sát hạch trong hình (điểm i), bên còn lại hỏi về hành vi không có đủ màn hình công khai hình ảnh giám sát phòng sát hạch lý thuyết (điểm k)."
+      },
+      {
+        "id": "dedup_9a584afb4804da3270eee45d",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hỏi về các căn cứ tạm giữ phương tiện khác nhau tại Điều 48 Nghị định 168/2024/NĐ-CP: một bên hỏi về các hành vi vi phạm cụ thể tại Điều 18 (điểm i), bên còn lại hỏi về điều kiện áp dụng đối với các hành vi vi phạm khác trong trường hợp thật cần thiết (điểm o)."
+      },
+      {
+        "id": "dedup_9a655b23ae3fa2c824fe5483",
+        "relation": "distinct",
+        "reason": "Cùng thuộc nội dung điều tra tai nạn giao thông chưa xác định có dấu hiệu tội phạm theo Điều 83 Luật Trật tự, an toàn giao thông đường bộ 2024, nhưng một bên hỏi về đối tượng truy tìm (điểm e), còn bên kia hỏi về các chất phải kiểm tra đối với người lái xe (điểm a)."
+      },
+      {
+        "id": "dedup_9a814c4cedd5061f58ac1008",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có đối tượng hoàn toàn khác nhau: một bên hỏi về các thành phần của hệ thống quản lý, điều hành giao thông đô thị (Điều 24 Nghị định 241/2026/NĐ-CP), bên còn lại hỏi về thành phần cấu thành số hiệu của đường cao tốc (Điều 4 Nghị định 241/2026/NĐ-CP)."
+      },
+      {
+        "id": "dedup_9b257ffce33c07fca395e745",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi khác nhau về số lượng nội dung yêu cầu trả lời: câu hỏi bên trái chỉ hỏi về thời điểm cung cấp giấy tờ, trong khi câu hỏi bên phải là câu hỏi đa mục đích yêu cầu xác định cả loại giấy tờ phải cung cấp và thời điểm cung cấp."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9276,
+    "completion_tokens": 796,
+    "total_tokens": 10072,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3156
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 33.42
+}

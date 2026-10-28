@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_d7947dd5fb62c8352078a845",
+        "relation": "distinct",
+        "reason": "Left asks about the responsibilities of a road safety audit consulting organization during the audit, whereas Right asks about the personnel qualifications/conditions for auditors in group C projects and operating roads."
+      },
+      {
+        "id": "dedup_d7965b348c0bb4d3f8946400",
+        "relation": "distinct",
+        "reason": "Left only asks who to notify when shared technical infrastructure is damaged, whereas Right is a multi-intent question that also asks about the purpose of information exchange between parties."
+      },
+      {
+        "id": "dedup_d7a62609da4a8c31bc73459d",
+        "relation": "distinct",
+        "reason": "Left asks about the penalty for driving an automobile without a driving license, whereas Right asks about penalties for operators of specialized machinery (xe máy chuyên dùng) without a license/certificate or with an exhausted-point license."
+      },
+      {
+        "id": "dedup_d7c7e4656002a4d4bb2634c1",
+        "relation": "distinct",
+        "reason": "Left inquires about conditions and timeframe for the existence and rectification of existing connection intersections directly on national highways, whereas Right inquires about the obligations of industrial zone investors and People's Committees regarding frontage road construction."
+      },
+      {
+        "id": "dedup_d7d12020f789d2a271f546e0",
+        "relation": "distinct",
+        "reason": "Left asks about the applicable regulation governing the revocation dossier for certain categories of vehicles, whereas Right asks about the document proving vehicle origin for imported vehicles lacking electronic customs data."
+      },
+      {
+        "id": "dedup_d7dd8c6589fe264d92803198",
+        "relation": "distinct",
+        "reason": "Left asks about the components of road infrastructure/roads in general, whereas Right specifically asks about the components of the urban traffic management and operation system."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8363,
+    "completion_tokens": 438,
+    "total_tokens": 8801,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1154
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.39
+}

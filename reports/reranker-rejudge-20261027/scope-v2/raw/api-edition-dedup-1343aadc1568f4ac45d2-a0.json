@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_2abe41109ca6ca59798f93b1",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có đối tượng và căn cứ pháp lý hoàn toàn khác nhau: một câu hỏi về quy định của Thông tư 65 liên quan đến người bị trừ hết điểm giấy phép lái xe, trong khi câu kia hỏi về căn cứ điều tra, giải quyết tai nạn giao thông liên quan đến cơ quan đại diện ngoại giao theo Luật TTATGTĐB 2024."
+      },
+      {
+        "id": "dedup_2acd51261ad5cf9a88198ae5",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi đề cập đến hai nội dung pháp lý khác nhau tại Điều 7 Nghị định 165/2024/NĐ-CP: một câu hỏi về trường hợp ngoại trừ khi điều chỉnh quốc lộ thành đường địa phương (yêu cầu đặc biệt về quốc phòng, an ninh), còn câu kia hỏi về thời hạn thẩm định và ban hành quyết định điều chỉnh loại đường (07 ngày làm việc)."
+      },
+      {
+        "id": "dedup_2ade7014f7b0a39816283346",
+        "relation": "distinct",
+        "reason": "Cả hai câu hỏi đều căn cứ Điều 5 Nghị định 168/2024/NĐ-CP nhưng hỏi về hai quy định riêng biệt: một bên hỏi về trường hợp giấy phép lái xe quốc tế được loại trừ không bị tước quyền sử dụng có thời hạn (khoản 1 điểm g), bên còn lại hỏi về quy tắc tước quyền sử dụng và việc cấp đổi đối với giấy phép lái xe tích hợp (khoản 6)."
+      },
+      {
+        "id": "dedup_2af50f02cbc5e8fd0c530370",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hỏi về các mức giá kiểm định trong các trường hợp khác nhau theo Điều 4 VBHN 08/VBHN-BTC: một bên hỏi về giá kiểm định lại xe cơ giới sau 01 ngày đến 07 ngày (50% Biểu 1), bên còn lại hỏi về giá kiểm định chỉ phần nâng của thiết bị nâng (60% Biểu 2)."
+      },
+      {
+        "id": "dedup_2b1ec9124f9221eb79eda243",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi thuộc hai thủ tục và điều khoản khác nhau trong Thông tư 79/2024/TT-BCA: một câu hỏi về việc giữ nguyên biển số định danh khi làm thủ tục đổi chứng nhận đăng ký xe, biển số xe (Điều 20), trong khi câu kia hỏi về thủ tục và chứng từ khi chuyển quyền sở hữu xe kèm biển số trúng đấu giá (Điều 29)."
+      },
+      {
+        "id": "dedup_2b5cf18c60ddc716ef466672",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hỏi về hai quy định kỹ thuật khác nhau tại khoản 1 Điều 5 Thông tư 65/2024/TT-BCA: một bên hỏi về yêu cầu kết nối mạng WAN của máy tính thi (điểm a), bên còn lại hỏi về biện pháp lưu trữ thông tin khi chưa có kết nối mạng WAN (điểm c)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8128,
+    "completion_tokens": 841,
+    "total_tokens": 8969,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1532
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 22.0
+}

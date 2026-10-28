@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_85a93f3837095963e589a994",
+        "relation": "distinct",
+        "reason": "The left query asks about documents proving vehicle origin in temporary vehicle registration dossiers and applicable route conditions under Article 22(3)(a) of Circular 79/2024/TT-BCA, whereas the right query asks about vehicle origin documentation for imported commercial contract vehicles lacking electronic customs data under Article 11."
+      },
+      {
+        "id": "dedup_85b7077b2c8d19ccdb9052cf",
+        "relation": "distinct",
+        "reason": "The left query asks about healthcare facilities' obligation to handle blood samples when unqualified to test for alcohol/drugs in traffic accident emergency cases, whereas the right query asks about the suspension period of motor vehicle inspection certificates for inspection center violations under Decree 168/2024."
+      },
+      {
+        "id": "dedup_85d6d14a77ddecebba4c8bb8",
+        "relation": "duplicate",
+        "reason": "Both queries ask for the legal requirement/procedure regarding blood samples when an emergency healthcare facility treating a road traffic accident victim is unqualified to perform alcohol or drug testing under Article 81(3) of the Law on Road Traffic Order and Safety 2024."
+      },
+      {
+        "id": "dedup_85f6dc79a6dfea8d91a256b7",
+        "relation": "distinct",
+        "reason": "The left query asks about the authority to restore driving license points under Decree 168, whereas the right query asks about the authority to prescribe standards for motorcycle driver training facilities under Article 60 of the Law on Road Traffic Order and Safety 2024."
+      },
+      {
+        "id": "dedup_86109d7d3afea3eaa11037f0",
+        "relation": "distinct",
+        "reason": "The left query asks about design drawing distance specifications in dossiers applying for shared technical infrastructure approval, whereas the right query asks about the reporting obligations upon discovering damage to shared technical infrastructure works under Decree 165/2024."
+      },
+      {
+        "id": "dedup_86356fc8bd21b8dc97ec9a07",
+        "relation": "distinct",
+        "reason": "The left query asks about deadlines and required documents for vehicle registration revocation when a vehicle reaches the end of its useful life or is discarded, whereas the right query asks about the waiting period to re-issue lost vehicle inspection decals/certificates under Circular 47/2024/TT-BGTVT."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6823,
+    "completion_tokens": 666,
+    "total_tokens": 7489,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1190
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.61
+}

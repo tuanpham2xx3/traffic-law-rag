@@ -1,0 +1,34 @@
+{
+  "gate": "PASS_FRESH_ATOM_SCOPE",
+  "sources": 152,
+  "extracted_sources": 152,
+  "reviewed_sources": 152,
+  "atoms": 227,
+  "qualified_new": 77,
+  "qualified_covered": 123,
+  "uncertain_or_rejected": 27,
+  "reviewer": "ag/gemini-3.8-flash-high",
+  "reviewer_type": "Gemini_Silver",
+  "old_qualified_flags_inherited": false,
+  "new_questions_generated": 0,
+  "train_admitted": 0,
+  "train_ready": false,
+  "usage": {
+    "reserved_or_sent_requests": 128,
+    "reported_usage": {
+      "prompt_tokens": 2520049,
+      "completion_tokens": 138709,
+      "total_tokens": 2658758
+    },
+    "pending_or_interrupted_requests": 0,
+    "pending_token_reservation_proxy": 0,
+    "consecutive_completed_failures": 0,
+    "request_limit": 1600,
+    "reported_token_limit": 20000000
+  },
+  "limits": [
+    "Silver/source-relative only, not expert or current-law certification.",
+    "Sibling/full context only detects defects. Each later authored query requires actual384 evidence audit.",
+    "Atom scope completion is not accepted question count or proof target550 can be reached."
+  ]
+}

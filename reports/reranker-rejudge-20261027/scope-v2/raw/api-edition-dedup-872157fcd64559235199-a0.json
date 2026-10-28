@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_cfcc6a19210b24638a95b3d6",
+        "relation": "distinct",
+        "reason": "Left asks about service fee calculation when special-use vehicles are re-inspected after more than 7 days, whereas right asks about fee rules when re-inspected on the same day during working hours."
+      },
+      {
+        "id": "dedup_d0180ca34eb1ad2b6baea8a8",
+        "relation": "distinct",
+        "reason": "Left asks about inspection and handling of expressway infrastructure components nearing end of lifespan or exceeding usage frequency, while right asks about routine and periodic inspection and handling of items directly related to vehicle running safety."
+      },
+      {
+        "id": "dedup_d07802c0d190177c64b31be7",
+        "relation": "distinct",
+        "reason": "Left asks about required daytime and nighttime warning signals for motorcycles carrying protruding cargo, while right asks about handing over as-built drawings and road sections at connection junctions."
+      },
+      {
+        "id": "dedup_d0b251442948276d5117bd92",
+        "relation": "distinct",
+        "reason": "Left asks about the definition/components of a road under the Law on Roads, while right asks about central-to-local management requirements for the road database structural design."
+      },
+      {
+        "id": "dedup_d0d81fb41f01f08815ca2ae4",
+        "relation": "distinct",
+        "reason": "Left asks about actions traffic police must take when detecting road infrastructure safety risks, while right asks about types of roads to be used when direct connection of an existing road to a project does not ensure safety."
+      },
+      {
+        "id": "dedup_d0db6bd4c4f5a637a461bb9e",
+        "relation": "distinct",
+        "reason": "Left asks about the obligations of a vehicle operator involved in a traffic accident regarding staying at the scene and reporting, while right asks about the authority of a traffic police commander to mobilize civilian resources in urgent situations."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7409,
+    "completion_tokens": 553,
+    "total_tokens": 7962,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1358
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.45
+}

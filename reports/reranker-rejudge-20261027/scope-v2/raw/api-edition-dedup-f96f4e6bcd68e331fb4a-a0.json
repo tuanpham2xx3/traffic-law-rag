@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_9bacaab2ca72a1aa0eab8075",
+        "relation": "distinct",
+        "reason": "Left asks about the persons whose statements/testimonies must be taken during a traffic accident investigation without criminal signs, whereas Right asks about the agencies to which traffic accidents must be reported."
+      },
+      {
+        "id": "dedup_9bae7298c37b6841738fc0a2",
+        "relation": "distinct",
+        "reason": "Left asks solely for the general purpose of impounding vehicles prior to issuing a sanction decision, while Right is a multi-intent question asking both for the purpose and the specific violations under Article 16."
+      },
+      {
+        "id": "dedup_9bffa9463dc24c2d6fa90eaa",
+        "relation": "distinct",
+        "reason": "Left asks about driving license standards for driving examiners and the authority issuing examiner cards, whereas Right asks about the authority issuing national technical regulations on motor vehicle driving test centers."
+      },
+      {
+        "id": "dedup_9c05f584ea4c4bfa5e17e10b",
+        "relation": "distinct",
+        "reason": "Left asks whether right-hand drive foreign vehicles must travel in a convoy with support personnel, whereas Right asks about the general applicable law and international treaty precedence for such vehicles."
+      },
+      {
+        "id": "dedup_9c23a52e6b19321f1b19a146",
+        "relation": "distinct",
+        "reason": "Left asks about the fine for using fake documents/dossiers for inspection and certification, whereas Right asks about the fine for using equipment failing measurement standards to inspect factory release quality."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8208,
+    "completion_tokens": 450,
+    "total_tokens": 8658,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1368
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.3
+}

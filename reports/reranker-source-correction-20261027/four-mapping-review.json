@@ -1,0 +1,622 @@
+{
+  "gate": "FOUR_MAPPING_DISPOSITIONS_COMPLETE_NOT_TRAIN_ADMITTED",
+  "reviewer": "Codex",
+  "reviewer_type": "Codex_manual_source_mapping_review",
+  "api_calls": 0,
+  "counts": {
+    "cases_reviewed": 4,
+    "single_destination_proposals": 3,
+    "queries_excluded_from_train_frozen_gold_family_conflict": 1,
+    "queries_with_multi_fact_split_evidence": 1,
+    "train_admitted": 0
+  },
+  "records": [
+    {
+      "id": "s500_0153",
+      "reviewer": "Codex",
+      "query": "Trình tự, thủ tục lập, thẩm định, phê duyệt và điều chỉnh quy hoạch kết cấu hạ tầng đường bộ được thực hiện theo quy định nào?",
+      "query_sha256": "f29b867a8814152d6bb9daa77e85246ed4320d2f46b5f76a5de8f0a712ab64bb",
+      "query_stage": "standalone_user_query_not_captured_runtime_query",
+      "required_facts_unchanged": [
+        {
+          "fact": "Nội dung, trình tự, thủ tục liên quan đến quy hoạch kết cấu hạ tầng đường bộ thực hiện theo quy định của pháp luật về quy hoạch.",
+          "quote": "Nội dung, trình tự, thủ tục lập, thẩm định, phê duyệt và điều chỉnh quy hoạch kết cấu hạ tầng đường bộ thực hiện theo quy định của pháp luật về quy hoạch."
+        }
+      ],
+      "old_positive_chunk_id": "ND-165-2024::dieu_3::0012",
+      "old_canonical_family": "ND-165-2024::dieu_3",
+      "old_article_path": {
+        "appendix": null,
+        "article": "Điều 3",
+        "chapter": "Chương I QUY ĐỊNH CHUNG",
+        "clause": null,
+        "point": null,
+        "section": null,
+        "table": null
+      },
+      "old_pages": [
+        2,
+        2
+      ],
+      "old_body_sha256": "62f46bc393c1b9f4758aff49160918623e557f4626037d0ea033c5b355d25e63",
+      "old_passage_sha256": "62f46bc393c1b9f4758aff49160918623e557f4626037d0ea033c5b355d25e63",
+      "original_mapping_status": "unmatched",
+      "old_frozen_groups": [
+        {
+          "id": "ND-165-2024::dieu_3",
+          "split": "train",
+          "families": [
+            "ND-165-2024::dieu_3"
+          ],
+          "chunk_ids": [
+            "ND-165-2024::dieu_3::0012"
+          ]
+        }
+      ],
+      "mapping_review_status": "PROPOSE_SINGLE_DESTINATION_PENDING_SEMANTIC_REJUDGE",
+      "reason": "Only a standalone next-chapter marker was removed from this old positive body and retained as structural metadata. Required legal evidence remains verbatim in the unique corrected same-document passage, same article/clause/point and physical page span. Same ID was not trusted: body hashes differ and actual query/passages/quotes were checked.",
+      "proposed_destinations": [
+        {
+          "chunk_id": "ND-165-2024::dieu_3::0012",
+          "canonical_family": "ND-165-2024::dieu_3",
+          "body_sha256": "caa3b86308dbc799c45cf594c52deab0508123f72be6064034957721ad7cbb71",
+          "runtime_passage_sha256": "caa3b86308dbc799c45cf594c52deab0508123f72be6064034957721ad7cbb71",
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 3",
+            "chapter": "Chương I QUY ĐỊNH CHUNG",
+            "clause": null,
+            "point": null,
+            "section": null,
+            "table": null
+          },
+          "page_start": 2,
+          "page_end": 2,
+          "runtime_passage": "## Điều 3. Nội dung, trình tự, thủ tục lập, thẩm định, phê duyệt và điều chỉnh quy hoạch kết cấu hạ tầng đường bộ\n\nNội dung, trình tự, thủ tục lập, thẩm định, phê duyệt và điều chỉnh quy hoạch kết cấu hạ tầng đường bộ thực hiện theo quy định của pháp luật về quy hoạch.\n\nPHÂN CẤP, PHÂN LOẠI VÀ TRÁCH NHIỆM QUẢN LÝ,\nVẬN HÀNH, KHAI THÁC, BẢO TRÌ ĐƯỜNG BỘ",
+          "same_id_as_old": true,
+          "exact_body_same_as_old": false,
+          "fact_indices_with_exact_quote": [
+            0
+          ],
+          "all_fact_quote_token_audit": {
+            "untruncated_pair_tokens": 146,
+            "encoded_pair_tokens": 146,
+            "passage_visible_char_end": 352,
+            "quote_checks": [
+              {
+                "quote": "Nội dung, trình tự, thủ tục lập, thẩm định, phê duyệt và điều chỉnh quy hoạch kết cấu hạ tầng đường bộ thực hiện theo quy định của pháp luật về quy hoạch.",
+                "visible": true,
+                "reason": null
+              }
+            ],
+            "all_evidence_visible": true
+          },
+          "own_fact_quote_token_audit": {
+            "untruncated_pair_tokens": 146,
+            "encoded_pair_tokens": 146,
+            "passage_visible_char_end": 352,
+            "quote_checks": [
+              {
+                "quote": "Nội dung, trình tự, thủ tục lập, thẩm định, phê duyệt và điều chỉnh quy hoạch kết cấu hạ tầng đường bộ thực hiện theo quy định của pháp luật về quy hoạch.",
+                "visible": true,
+                "reason": null
+              }
+            ],
+            "all_evidence_visible": true
+          },
+          "not_a_fresh_semantic_verdict": true,
+          "train_admitted": false
+        }
+      ],
+      "canonical_markdown": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\ND-165-2024.md",
+      "canonical_markdown_sha256": "f80ee4238a93f52c9fb6fd80c625c3a037113e2b766155abe6c2d52549ee0d78",
+      "quote_source_lines": [
+        {
+          "line": 55,
+          "text": "Nội dung, trình tự, thủ tục lập, thẩm định, phê duyệt và điều chỉnh quy hoạch kết cấu hạ tầng đường bộ thực hiện theo quy định của pháp luật về quy hoạch."
+        }
+      ],
+      "pdf_locator": {
+        "doc_id": "ND-165-2024",
+        "page_start": 2,
+        "page_end": 2,
+        "pdf_url": "https://pdf.tuanpq.com/laws/pdfs/ND-165-2024/ND-165-2024.pdf#page=2",
+        "verified_scope": "Copied corpus metadata; HTTP endpoint not revalidated in this audit."
+      },
+      "pdf_validation_note": "Page spans compared between old corpus and corrected candidate; canonical Markdown checked. This review did not re-render/revalidate PDF or HTTP endpoint.",
+      "semantic_rejudge_required": true,
+      "split_rebind_required": true,
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0220",
+      "reviewer": "Codex",
+      "query": "Cá nhân hay tổ chức thực hiện hành vi vi phạm quy định tại khoản 4 Điều 40 về hoạt động đăng kiểm xe cơ giới thì ngoài phạt tiền còn bị áp dụng hình thức xử phạt bổ sung nào?",
+      "query_sha256": "a0a7bf800f01ec4ecc4543190466c4ead2620f89b64f4466643bdaa7b1c1fc2d",
+      "query_stage": "standalone_user_query_not_captured_runtime_query",
+      "required_facts_unchanged": [
+        {
+          "fact": "Người vi phạm bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng.",
+          "quote": "bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng."
+        }
+      ],
+      "old_positive_chunk_id": "ND-168-2024::dieu_40::khoan_6::diem_b::0877",
+      "old_canonical_family": "ND-168-2024::dieu_40",
+      "old_article_path": {
+        "appendix": null,
+        "article": "Điều 40",
+        "chapter": "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+        "clause": "6",
+        "point": "b",
+        "section": "Mục 5 CÁC VI PHẠM KHÁC LIÊN QUAN ĐẾN TRẬT TỰ, AN TOÀN",
+        "table": null
+      },
+      "old_pages": [
+        86,
+        87
+      ],
+      "old_body_sha256": "28ef81590f09d658372f65b8f7e87733af66885d5fbb297ace8909960acde7df",
+      "old_passage_sha256": "28ef81590f09d658372f65b8f7e87733af66885d5fbb297ace8909960acde7df",
+      "original_mapping_status": "unmatched",
+      "old_frozen_groups": [
+        {
+          "id": "ND-168-2024::dieu_40",
+          "split": "train",
+          "families": [
+            "ND-168-2024::dieu_40"
+          ],
+          "chunk_ids": [
+            "ND-168-2024::dieu_40::khoan_2::diem_a::0858",
+            "ND-168-2024::dieu_40::khoan_3::diem_dd::0869",
+            "ND-168-2024::dieu_40::khoan_5::diem_a::0874",
+            "ND-168-2024::dieu_40::khoan_5::diem_b::0875",
+            "ND-168-2024::dieu_40::khoan_6::diem_b::0877"
+          ]
+        }
+      ],
+      "mapping_review_status": "PROPOSE_SINGLE_DESTINATION_PENDING_SEMANTIC_REJUDGE",
+      "reason": "Only a standalone next-chapter marker was removed from this old positive body and retained as structural metadata. Required legal evidence remains verbatim in the unique corrected same-document passage, same article/clause/point and physical page span. Same ID was not trusted: body hashes differ and actual query/passages/quotes were checked.",
+      "proposed_destinations": [
+        {
+          "chunk_id": "ND-168-2024::dieu_40::khoan_6::diem_b::0877",
+          "canonical_family": "ND-168-2024::dieu_40",
+          "body_sha256": "3cbfa144377d6cb111afb6671ff3777b6ff21f875bf9cba4a26e53baf5d285a2",
+          "runtime_passage_sha256": "3cbfa144377d6cb111afb6671ff3777b6ff21f875bf9cba4a26e53baf5d285a2",
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 40",
+            "chapter": "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+            "clause": "6",
+            "point": "b",
+            "section": "Mục 5 CÁC VI PHẠM KHÁC LIÊN QUAN ĐẾN TRẬT TỰ, AN TOÀN",
+            "table": null
+          },
+          "page_start": 86,
+          "page_end": 87,
+          "runtime_passage": "6. Ngoài việc bị phạt tiền, cá nhân, tổ chức thực hiện hành vi vi phạm còn bị áp dụng hình thức xử phạt bổ sung sau đây:\n\nb) Thực hiện hành vi quy định tại điểm a, điểm b, điểm c, điểm d, điểm g khoản 2; khoản 4 Điều này bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng.\n\nTHẨM QUYỀN, THỦ TỤC XỬ PHẠT, TRỪ ĐIỂM,\nPHỤC HỒI ĐIỂM GIẤY PHÉP LÁI XE\n\nTHẨM QUYỀN XỬ PHẠT",
+          "same_id_as_old": true,
+          "exact_body_same_as_old": false,
+          "fact_indices_with_exact_quote": [
+            0
+          ],
+          "all_fact_quote_token_audit": {
+            "untruncated_pair_tokens": 191,
+            "encoded_pair_tokens": 191,
+            "passage_visible_char_end": 419,
+            "quote_checks": [
+              {
+                "quote": "bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng.",
+                "visible": true,
+                "reason": null
+              }
+            ],
+            "all_evidence_visible": true
+          },
+          "own_fact_quote_token_audit": {
+            "untruncated_pair_tokens": 191,
+            "encoded_pair_tokens": 191,
+            "passage_visible_char_end": 419,
+            "quote_checks": [
+              {
+                "quote": "bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng.",
+                "visible": true,
+                "reason": null
+              }
+            ],
+            "all_evidence_visible": true
+          },
+          "not_a_fresh_semantic_verdict": true,
+          "train_admitted": false
+        }
+      ],
+      "canonical_markdown": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\ND-168-2024.md",
+      "canonical_markdown_sha256": "788e024aaaf9e332552b811466cd9e7b64a34cec8bf00ae9a7f322deb14e33b9",
+      "quote_source_lines": [
+        {
+          "line": 1456,
+          "text": "b) Thực hiện hành vi quy định tại điểm a, điểm b, điểm c, điểm d, điểm g khoản 2; khoản 4 Điều này bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng."
+        }
+      ],
+      "pdf_locator": {
+        "doc_id": "ND-168-2024",
+        "page_start": 86,
+        "page_end": 87,
+        "pdf_url": "https://pdf.tuanpq.com/laws/pdfs/LAW-TTATGTDB-2024_bundle/ND-168-2024.pdf#page=86",
+        "verified_scope": "Copied corpus metadata; HTTP endpoint not revalidated in this audit."
+      },
+      "pdf_validation_note": "Page spans compared between old corpus and corrected candidate; canonical Markdown checked. This review did not re-render/revalidate PDF or HTTP endpoint.",
+      "semantic_rejudge_required": true,
+      "split_rebind_required": true,
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0394",
+      "reviewer": "Codex",
+      "query": "Người thực hiện hành vi vi phạm tại khoản 2 Điều 20 buộc phải áp dụng biện pháp khắc phục hậu quả gì, và người vi phạm khoản 1 Điều 21 buộc áp dụng những biện pháp nào?",
+      "query_sha256": "26bb599da2226cda4647c7875b7a2052a11280326d53086a161faa376931aa63",
+      "query_stage": "standalone_user_query_not_captured_runtime_query",
+      "required_facts_unchanged": [
+        {
+          "fact": "Buộc bố trí phương tiện khác chở khách vượt quy định đối với vi phạm tại khoản 2 Điều 20",
+          "quote": "buộc bố trí phương tiện khác để chở số hành khách vượt quá quy định được phép chở của phương tiện;"
+        },
+        {
+          "fact": "Buộc chằng buộc hàng hóa, dỡ hàng trên nóc buồng lái, chốt cửa thùng xe, dùng khóa hãm công-ten-nơ đối với vi phạm tại khoản 1 Điều 21",
+          "quote": "buộc chằng buộc hàng hóa theo quy định; buộc dỡ hàng hóa trên nóc buồng lái; buộc chốt, đóng (cố định) cửa sau, cửa bên thùng xe; buộc sử dụng cơ cấu khóa hãm công-ten-nơ theo quy định."
+        }
+      ],
+      "old_positive_chunk_id": "ND-168-2024::dieu_17::1000",
+      "old_canonical_family": "ND-168-2024::dieu_17",
+      "old_article_path": {
+        "appendix": null,
+        "article": "Điều 17",
+        "chapter": "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+        "clause": null,
+        "point": null,
+        "section": "Mục 1",
+        "table": null
+      },
+      "old_pages": [
+        97,
+        98
+      ],
+      "old_body_sha256": "e15720f1f5c51f439d9eae81defb47c08260583e651c0af2857a4d5b086e77a6",
+      "old_passage_sha256": "e15720f1f5c51f439d9eae81defb47c08260583e651c0af2857a4d5b086e77a6",
+      "original_mapping_status": "unmatched",
+      "old_frozen_groups": [
+        {
+          "id": "ND-168-2024::dieu_17",
+          "split": "train",
+          "families": [
+            "ND-168-2024::dieu_17"
+          ],
+          "chunk_ids": [
+            "ND-168-2024::dieu_17::0999",
+            "ND-168-2024::dieu_17::1000",
+            "ND-168-2024::dieu_17::khoan_6::diem_dd::1005",
+            "ND-168-2024::dieu_17::khoan_6::diem_e::1006",
+            "ND-168-2024::dieu_17::khoan_6::diem_g::1007",
+            "ND-168-2024::dieu_17::khoan_8::diem_a::1009",
+            "ND-168-2024::dieu_17::khoan_8::diem_b::1010",
+            "ND-168-2024::dieu_17::khoan_8::diem_c::1011",
+            "ND-168-2024::dieu_17::khoan_9::1012",
+            "ND-168-2024::dieu_17::khoan_11::diem_a::1014",
+            "ND-168-2024::dieu_17::khoan_11::diem_b::1015",
+            "ND-168-2024::dieu_17::khoan_11::diem_c::1016",
+            "ND-168-2024::dieu_17::khoan_12::1017"
+          ]
+        }
+      ],
+      "mapping_review_status": "EXCLUDE_FROM_TRAIN_FROZEN_GOLD_FAMILY_CONFLICT",
+      "reason": "Old positive was wrongly labeled Article17 and combined different point fragments. Its two required facts now live separately in Article47 clause5 pointsg/h. Each destination supports only one required fact, so neither is a full positive for the unchanged two-fact query under the current single-positive contract. Correct canonical family Article47 is explicitly reserved by frozen Gold, therefore exclude this sample from TRAIN regardless of potential future multi-positive support.",
+      "proposed_destinations": [
+        {
+          "chunk_id": "ND-168-2024::dieu_47::khoan_5::diem_g::1005",
+          "canonical_family": "ND-168-2024::dieu_47",
+          "body_sha256": "8cf15ff13d56ee535751f1a93400443c9370c493c03269a0eeed07974785faed",
+          "runtime_passage_sha256": "8cf15ff13d56ee535751f1a93400443c9370c493c03269a0eeed07974785faed",
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 47",
+            "chapter": "Chương III",
+            "clause": "5",
+            "point": "g",
+            "section": "Mục 1",
+            "table": null
+          },
+          "page_start": 97,
+          "page_end": 98,
+          "runtime_passage": "5. Đối với các hành vi vi phạm quy định về sử dụng lòng đường, vỉa hè vào mục đích khác, bảo vệ môi trường, chở người vượt quá quy định được phép chở của phương tiện, vi phạm quy định về tải trọng, khổ giới hạn của phương tiện, của đường bộ vi phạm về chằng buộc vận chuyển hàng hóa quy định tại Điều 12,\nĐiều 17, Điều 20, Điều 21, Điều 26, Điều 32, Điều 34 của Nghị định này, người\nđiều khiển phương tiện, chủ phương tiện, đơn vị kinh doanh vận tải, dịch vụ hỗ trợ vận tải, cá nhân, tổ chức vi phạm, xếp hàng lên xe ô tô thì buộc chấm dứt hành vi vi phạm theo quy định cụ thể sau đây:\n\ng) Thực hiện hành vi vi phạm quy định tại khoản 2, khoản 4 Điều 20; khoản 5, khoản 6, các điểm d, đ khoản 17 Điều 32 thì buộc bố trí phương tiện khác để chở số hành khách vượt quá quy định được phép chở của phương tiện;",
+          "same_id_as_old": false,
+          "exact_body_same_as_old": false,
+          "fact_indices_with_exact_quote": [
+            0
+          ],
+          "all_fact_quote_token_audit": {
+            "untruncated_pair_tokens": 251,
+            "encoded_pair_tokens": 251,
+            "passage_visible_char_end": 806,
+            "quote_checks": [
+              {
+                "quote": "buộc bố trí phương tiện khác để chở số hành khách vượt quá quy định được phép chở của phương tiện;",
+                "visible": true,
+                "reason": null
+              },
+              {
+                "quote": "buộc chằng buộc hàng hóa theo quy định; buộc dỡ hàng hóa trên nóc buồng lái; buộc chốt, đóng (cố định) cửa sau, cửa bên thùng xe; buộc sử dụng cơ cấu khóa hãm công-ten-nơ theo quy định.",
+                "visible": false,
+                "reason": "quote_absent_from_runtime_passage"
+              }
+            ],
+            "all_evidence_visible": false
+          },
+          "own_fact_quote_token_audit": {
+            "untruncated_pair_tokens": 251,
+            "encoded_pair_tokens": 251,
+            "passage_visible_char_end": 806,
+            "quote_checks": [
+              {
+                "quote": "buộc bố trí phương tiện khác để chở số hành khách vượt quá quy định được phép chở của phương tiện;",
+                "visible": true,
+                "reason": null
+              }
+            ],
+            "all_evidence_visible": true
+          },
+          "not_a_fresh_semantic_verdict": true,
+          "train_admitted": false
+        },
+        {
+          "chunk_id": "ND-168-2024::dieu_47::khoan_5::diem_h::1006",
+          "canonical_family": "ND-168-2024::dieu_47",
+          "body_sha256": "2304dcc5bbd660b249e4067f3bc859c58b3fe87beeef29baa605392d5c1ffe49",
+          "runtime_passage_sha256": "2304dcc5bbd660b249e4067f3bc859c58b3fe87beeef29baa605392d5c1ffe49",
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 47",
+            "chapter": "Chương III",
+            "clause": "5",
+            "point": "h",
+            "section": "Mục 1",
+            "table": null
+          },
+          "page_start": 97,
+          "page_end": 98,
+          "runtime_passage": "5. Đối với các hành vi vi phạm quy định về sử dụng lòng đường, vỉa hè vào mục đích khác, bảo vệ môi trường, chở người vượt quá quy định được phép chở của phương tiện, vi phạm quy định về tải trọng, khổ giới hạn của phương tiện, của đường bộ vi phạm về chằng buộc vận chuyển hàng hóa quy định tại Điều 12,\nĐiều 17, Điều 20, Điều 21, Điều 26, Điều 32, Điều 34 của Nghị định này, người\nđiều khiển phương tiện, chủ phương tiện, đơn vị kinh doanh vận tải, dịch vụ hỗ trợ vận tải, cá nhân, tổ chức vi phạm, xếp hàng lên xe ô tô thì buộc chấm dứt hành vi vi phạm theo quy định cụ thể sau đây:\n\nh) Thực hiện hành vi vi phạm quy định tại khoản 1, điểm đ khoản 8, khoản 10 Điều 21 thì buộc chằng buộc hàng hóa theo quy định; buộc dỡ hàng hóa trên nóc buồng lái; buộc chốt, đóng (cố định) cửa sau, cửa bên thùng xe; buộc sử dụng cơ cấu khóa hãm công-ten-nơ theo quy định.",
+          "same_id_as_old": false,
+          "exact_body_same_as_old": false,
+          "fact_indices_with_exact_quote": [
+            1
+          ],
+          "all_fact_quote_token_audit": {
+            "untruncated_pair_tokens": 278,
+            "encoded_pair_tokens": 278,
+            "passage_visible_char_end": 860,
+            "quote_checks": [
+              {
+                "quote": "buộc bố trí phương tiện khác để chở số hành khách vượt quá quy định được phép chở của phương tiện;",
+                "visible": false,
+                "reason": "quote_absent_from_runtime_passage"
+              },
+              {
+                "quote": "buộc chằng buộc hàng hóa theo quy định; buộc dỡ hàng hóa trên nóc buồng lái; buộc chốt, đóng (cố định) cửa sau, cửa bên thùng xe; buộc sử dụng cơ cấu khóa hãm công-ten-nơ theo quy định.",
+                "visible": true,
+                "reason": null
+              }
+            ],
+            "all_evidence_visible": false
+          },
+          "own_fact_quote_token_audit": {
+            "untruncated_pair_tokens": 278,
+            "encoded_pair_tokens": 278,
+            "passage_visible_char_end": 860,
+            "quote_checks": [
+              {
+                "quote": "buộc chằng buộc hàng hóa theo quy định; buộc dỡ hàng hóa trên nóc buồng lái; buộc chốt, đóng (cố định) cửa sau, cửa bên thùng xe; buộc sử dụng cơ cấu khóa hãm công-ten-nơ theo quy định.",
+                "visible": true,
+                "reason": null
+              }
+            ],
+            "all_evidence_visible": true
+          },
+          "not_a_fresh_semantic_verdict": true,
+          "train_admitted": false
+        }
+      ],
+      "canonical_markdown": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\ND-168-2024.md",
+      "canonical_markdown_sha256": "788e024aaaf9e332552b811466cd9e7b64a34cec8bf00ae9a7f322deb14e33b9",
+      "quote_source_lines": [
+        {
+          "line": 1682,
+          "text": "g) Thực hiện hành vi vi phạm quy định tại khoản 2, khoản 4 Điều 20; khoản 5, khoản 6, các điểm d, đ khoản 17 Điều 32 thì buộc bố trí phương tiện khác để chở số hành khách vượt quá quy định được phép chở của phương tiện;"
+        },
+        {
+          "line": 1683,
+          "text": "h) Thực hiện hành vi vi phạm quy định tại khoản 1, điểm đ khoản 8, khoản 10 Điều 21 thì buộc chằng buộc hàng hóa theo quy định; buộc dỡ hàng hóa trên nóc buồng lái; buộc chốt, đóng (cố định) cửa sau, cửa bên thùng xe; buộc sử dụng cơ cấu khóa hãm công-ten-nơ theo quy định."
+        }
+      ],
+      "pdf_locator": {
+        "doc_id": "ND-168-2024",
+        "page_start": 97,
+        "page_end": 98,
+        "pdf_url": "https://pdf.tuanpq.com/laws/pdfs/LAW-TTATGTDB-2024_bundle/ND-168-2024.pdf#page=97",
+        "verified_scope": "Copied corpus metadata; HTTP endpoint not revalidated in this audit."
+      },
+      "pdf_validation_note": "Page spans compared between old corpus and corrected candidate; canonical Markdown checked. This review did not re-render/revalidate PDF or HTTP endpoint.",
+      "semantic_rejudge_required": true,
+      "split_rebind_required": true,
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0418",
+      "reviewer": "Codex",
+      "query": "cho hoi to chuc vi pham ve hoat dong dang kiem xe co gioi ma bi ap dung hinh thuc xu phat bo sung tuoc giay chung nhan du dieu kien hoat dong kiem dinh xe co gioi thi bi tuoc trong bao lau?",
+      "query_sha256": "4b461aaeb7b951e19fd548a66c74839aba0c0c55a4d049e252e3e6bccdad71b7",
+      "query_stage": "standalone_user_query_not_captured_runtime_query",
+      "required_facts_unchanged": [
+        {
+          "fact": "Hình thức xử phạt bổ sung là tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng.",
+          "quote": "bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng."
+        }
+      ],
+      "old_positive_chunk_id": "ND-168-2024::dieu_40::khoan_6::diem_b::0877",
+      "old_canonical_family": "ND-168-2024::dieu_40",
+      "old_article_path": {
+        "appendix": null,
+        "article": "Điều 40",
+        "chapter": "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+        "clause": "6",
+        "point": "b",
+        "section": "Mục 5 CÁC VI PHẠM KHÁC LIÊN QUAN ĐẾN TRẬT TỰ, AN TOÀN",
+        "table": null
+      },
+      "old_pages": [
+        86,
+        87
+      ],
+      "old_body_sha256": "28ef81590f09d658372f65b8f7e87733af66885d5fbb297ace8909960acde7df",
+      "old_passage_sha256": "28ef81590f09d658372f65b8f7e87733af66885d5fbb297ace8909960acde7df",
+      "original_mapping_status": "unmatched",
+      "old_frozen_groups": [
+        {
+          "id": "ND-168-2024::dieu_40",
+          "split": "train",
+          "families": [
+            "ND-168-2024::dieu_40"
+          ],
+          "chunk_ids": [
+            "ND-168-2024::dieu_40::khoan_2::diem_a::0858",
+            "ND-168-2024::dieu_40::khoan_3::diem_dd::0869",
+            "ND-168-2024::dieu_40::khoan_5::diem_a::0874",
+            "ND-168-2024::dieu_40::khoan_5::diem_b::0875",
+            "ND-168-2024::dieu_40::khoan_6::diem_b::0877"
+          ]
+        }
+      ],
+      "mapping_review_status": "PROPOSE_SINGLE_DESTINATION_PENDING_SEMANTIC_REJUDGE",
+      "reason": "Only a standalone next-chapter marker was removed from this old positive body and retained as structural metadata. Required legal evidence remains verbatim in the unique corrected same-document passage, same article/clause/point and physical page span. Same ID was not trusted: body hashes differ and actual query/passages/quotes were checked.",
+      "proposed_destinations": [
+        {
+          "chunk_id": "ND-168-2024::dieu_40::khoan_6::diem_b::0877",
+          "canonical_family": "ND-168-2024::dieu_40",
+          "body_sha256": "3cbfa144377d6cb111afb6671ff3777b6ff21f875bf9cba4a26e53baf5d285a2",
+          "runtime_passage_sha256": "3cbfa144377d6cb111afb6671ff3777b6ff21f875bf9cba4a26e53baf5d285a2",
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 40",
+            "chapter": "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+            "clause": "6",
+            "point": "b",
+            "section": "Mục 5 CÁC VI PHẠM KHÁC LIÊN QUAN ĐẾN TRẬT TỰ, AN TOÀN",
+            "table": null
+          },
+          "page_start": 86,
+          "page_end": 87,
+          "runtime_passage": "6. Ngoài việc bị phạt tiền, cá nhân, tổ chức thực hiện hành vi vi phạm còn bị áp dụng hình thức xử phạt bổ sung sau đây:\n\nb) Thực hiện hành vi quy định tại điểm a, điểm b, điểm c, điểm d, điểm g khoản 2; khoản 4 Điều này bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng.\n\nTHẨM QUYỀN, THỦ TỤC XỬ PHẠT, TRỪ ĐIỂM,\nPHỤC HỒI ĐIỂM GIẤY PHÉP LÁI XE\n\nTHẨM QUYỀN XỬ PHẠT",
+          "same_id_as_old": true,
+          "exact_body_same_as_old": false,
+          "fact_indices_with_exact_quote": [
+            0
+          ],
+          "all_fact_quote_token_audit": {
+            "untruncated_pair_tokens": 217,
+            "encoded_pair_tokens": 217,
+            "passage_visible_char_end": 419,
+            "quote_checks": [
+              {
+                "quote": "bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng.",
+                "visible": true,
+                "reason": null
+              }
+            ],
+            "all_evidence_visible": true
+          },
+          "own_fact_quote_token_audit": {
+            "untruncated_pair_tokens": 217,
+            "encoded_pair_tokens": 217,
+            "passage_visible_char_end": 419,
+            "quote_checks": [
+              {
+                "quote": "bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng.",
+                "visible": true,
+                "reason": null
+              }
+            ],
+            "all_evidence_visible": true
+          },
+          "not_a_fresh_semantic_verdict": true,
+          "train_admitted": false
+        }
+      ],
+      "canonical_markdown": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\ND-168-2024.md",
+      "canonical_markdown_sha256": "788e024aaaf9e332552b811466cd9e7b64a34cec8bf00ae9a7f322deb14e33b9",
+      "quote_source_lines": [
+        {
+          "line": 1456,
+          "text": "b) Thực hiện hành vi quy định tại điểm a, điểm b, điểm c, điểm d, điểm g khoản 2; khoản 4 Điều này bị tước quyền sử dụng giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới từ 01 tháng đến 03 tháng."
+        }
+      ],
+      "pdf_locator": {
+        "doc_id": "ND-168-2024",
+        "page_start": 86,
+        "page_end": 87,
+        "pdf_url": "https://pdf.tuanpq.com/laws/pdfs/LAW-TTATGTDB-2024_bundle/ND-168-2024.pdf#page=86",
+        "verified_scope": "Copied corpus metadata; HTTP endpoint not revalidated in this audit."
+      },
+      "pdf_validation_note": "Page spans compared between old corpus and corrected candidate; canonical Markdown checked. This review did not re-render/revalidate PDF or HTTP endpoint.",
+      "semantic_rejudge_required": true,
+      "split_rebind_required": true,
+      "train_admitted": false
+    }
+  ],
+  "gold_family_conflict": {
+    "query_id": "s500_0394",
+    "canonical_family": "ND-168-2024::dieu_47",
+    "frozen_gold_input": "reports\\production-candidate-20261010\\P4\\demo-query-v1\\provisional-gold100.json",
+    "sha256": "aaa86ac5e658860ab55218c23dea8107c5cc17fe76e01899423850caee8802fb",
+    "exact_frozen_manifest_hash_matches": true,
+    "witness": [
+      {
+        "line": 918,
+        "text": "      \"chunk_id\": \"ND-168-2024::dieu_47::khoan_3::diem_a::0979\","
+      },
+      {
+        "line": 929,
+        "text": "      \"split_family\": \"ND-168-2024::dieu_47\","
+      },
+      {
+        "line": 948,
+        "text": "          \"ND-168-2024::dieu_47::khoan_3::diem_a::0979\""
+      },
+      {
+        "line": 957,
+        "text": "          \"ND-168-2024::dieu_47::khoan_3::diem_a::0979\""
+      },
+      {
+        "line": 962,
+        "text": "      \"ND-168-2024::dieu_47::khoan_3::diem_a::0979\""
+      }
+    ],
+    "conclusion": "Confirmed canonical source-family overlap of an existing train-draft sample with a frozen Gold family after correcting wrong Article17 metadata. Exclude from training; no claim that any deployed/trained model used this sample."
+  },
+  "inputs": {
+    "reports\\reranker-ready-20261025\\semantic-audit-v1\\frozen-draft.jsonl": "de8a797584979c302956724670925e0b5cc1cbeae343166c43f4bfc736a00311",
+    "reports\\production-candidate-20261010\\P4\\source-corpus.jsonl": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e",
+    "reports\\reranker-source-correction-20261027\\candidate-v5\\source-corpus.candidate.jsonl": "515c0a7762a59693bf717d0167c983e55e5bd43394407e42a5e5eec3e1168702",
+    "reports\\reranker-source-correction-20261027\\candidate-v5\\chunk-mapping.json": "6dff176374af64b7123f38941ed5befa404b9361fea2c531073769dfe72dbd36",
+    "reports\\synthetic-500-20261025\\split-manifest.json": "9313ee0302fcaf932624ef983bce0c5d5b24e8bd2f13bf6b39be8ab82ea491de",
+    "reports\\reranker-source-correction-20261027\\candidate-v5\\rejudge-preflight.json": "b2a0dd5b3b98d280301ac5694672030c550f13ee2cd70311de1be39285171426",
+    "reports\\production-candidate-20261010\\P4\\demo-query-v1\\provisional-gold100.json": "aaa86ac5e658860ab55218c23dea8107c5cc17fe76e01899423850caee8802fb",
+    "C:\\PROJECT\\GP-corpus-clean-v2\\models\\legal-reranker-v2-int8\\tokenizer.json": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+    "tools\\data\\repair_reranker_dataset.py": "66db9646c6f2a8f473e530f27daf533f373255db8da50d5277c50a922bd3c6c7",
+    "traffic_rag\\runtime\\onnx_reranker.py": "d5e3c0d351f7846b02ef614d4984401ea1928b89718da49d8a9ab19416fec586"
+  },
+  "limitations": [
+    "No corpus, query, fact, split, previous verdict or source hold modified.",
+    "Mapping proposals do not transfer old semantic verdicts; scope/conditions and new revision negatives must be rejudged.",
+    "Exact quote visibility does not prove complete legal scope.",
+    "Only local stored query with current candidate_text and pair384 tokenizer was checked; deployed runtime query was not captured.",
+    "Chapter title text still appears in some corrected bodies; this review did not clean that text or certify corpus completeness.",
+    "s500_0394 legal wording needs review: source47k5 describes cessation of violations; question calls these remedial measures. No silent rewrite."
+  ]
+}

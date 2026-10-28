@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0154::neg::af3e6e92fcd302d1",
+        "support": "full",
+        "supported_fact_indices": [
+          0,
+          1
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu rõ: đối với thiết bị nâng, nếu chỉ kiểm định phần di chuyển thì giá thu bằng 40% mức giá quy định tại Biểu 2; nếu chỉ kiểm định phần nâng thì giá thu bằng 60% mức giá quy định tại Biểu 2."
+      },
+      {
+        "id": "s500_0154::neg::60c0e5fbc0b44700",
+        "support": "full",
+        "supported_fact_indices": [
+          0,
+          1
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích cung cấp đầy đủ thông tin: kiểm định phần di chuyển bằng 40% mức giá tại Biểu 2, kiểm định phần nâng bằng 60% mức giá tại Biểu 2."
+      },
+      {
+        "id": "s500_0154::neg::cdd5326de7a9e7e6",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về kích thước và vị trí đặt biển quảng cáo đường bộ, không liên quan đến giá kiểm định thiết bị nâng."
+      },
+      {
+        "id": "s500_0158::neg::8a859936f997d99e",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về hồ sơ đăng ký xe thế chấp do tổ chức tín dụng bán để thu hồi nợ, không liên quan đến giá lập hồ sơ phương tiện khi miễn kiểm định."
+      },
+      {
+        "id": "s500_0158::neg::31f2e39c7f4841a8",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về đăng ký xe do cơ quan thi hành án bán đấu giá, hoàn toàn không đề cập đến giá lập hồ sơ kiểm định xe."
+      },
+      {
+        "id": "s500_0158::neg::a49c98c7ca251b13",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về việc in ấn biểu mẫu bảo an của Bộ Công an, không liên quan đến chi phí lập hồ sơ phương tiện miễn kiểm định lần đầu."
+      },
+      {
+        "id": "s500_0163::neg::9f374f1bb94a9d28",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thủ tục đăng ký sang tên xe dự án viện trợ nước ngoài hết hạn, không liên quan đến việc cập nhật dữ liệu trừ điểm giấy phép lái xe."
+      },
+      {
+        "id": "s500_0163::neg::0519f2288e94096d",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích đề cập đến thẩm quyền tạm giữ phương tiện để ngăn chặn vi phạm hành chính, không đề cập đến trách nhiệm cập nhật dữ liệu trừ điểm bằng lái."
+      },
+      {
+        "id": "s500_0163::neg::b7a1af0702c1f4d3",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định thời hạn chứng nhận đăng ký xe của người nước ngoài, không liên quan đến việc trừ điểm bằng lái."
+      },
+      {
+        "id": "s500_0164::neg::004aa5e2300b76dc",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định điều kiện tiếp nhận chung đối với xe có hồ sơ gốc hợp lệ tại điểm a, không nêu thành phần hồ sơ và văn bản xác nhận của tổ chức tín dụng như câu hỏi yêu cầu."
+      },
+      {
+        "id": "s500_0164::neg::16b795d2339741ef",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về xử lý vi phạm khi người điều khiển không xuất trình được giấy tờ xe tại thời điểm kiểm tra, không liên quan đến thủ tục đăng ký xe thế chấp bán thu hồi nợ."
+      },
+      {
+        "id": "s500_0164::neg::b1b4d6b2ad8aa4f4",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc giao UBND cấp tỉnh quản lý các tuyến quốc lộ, không liên quan đến hồ sơ đăng ký xe thế chấp."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9336,
+    "completion_tokens": 1496,
+    "total_tokens": 10832,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2977
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 39.48
+}

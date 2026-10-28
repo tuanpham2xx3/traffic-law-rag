@@ -1,0 +1,148 @@
+{
+  "reviewer": "Codex",
+  "gate": "PASS_PILOT_FULL_REVIEW",
+  "decisions": [
+    {
+      "id": "coverage_775e6bc9655b0c39",
+      "slot_sha256": "5901a1b591ec8100b27e4099a6228ef6f8253f4a9faec973472e058ef1ac826e",
+      "positive_sha256": "ddb4ec63140bd6820d79c414bece416b9deec05baa3e57688599a2a94786e0c9",
+      "reason": "Câu hỏi chỉ hỏi cách xác định thể tích gầu của Biểu2. Own passage ghi trực tiếp thể tích gầu lớn nhất; không yêu cầu toàn bảng giá hay các ghi chú khác.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_93440338ca9ef50e",
+      "slot_sha256": "36081e5122a3db3977fc822f643ab2780bcab09099c14586d9cef2a0dced8e0b",
+      "positive_sha256": "849a5d43e21c2adbc8148c78e7cfb2a002f7a6a92095d6c65b486c433c77faf3",
+      "reason": "Own passage nêu rõ cơ sở kiểm định khí thải mô tô/xe gắn máy và cả hai thành phần kiểm tra điều kiện theo Nghị định/QCVN và dùng kết quả kiểm định/hiệu chuẩn phương tiện đo. Không tự diễn giải các điều kiện bên ngoài.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_7f681791b7322611",
+      "slot_sha256": "8463ce4bf7d5fba291429fe0126c52fdb27d209548c83ac0c7fe9e9dcbb8977a",
+      "positive_sha256": "9fa23b825d43030acadc095320bae575455970ce0f4f219f7e4fc35eef5bd5bd",
+      "reason": "Khoản1 liệt kê đủ ô tô, mô tô, gắn máy cùng mục đích công khai để tổ chức/cá nhân lựa chọn đăng ký đấu giá. Câu trả lời giữ dẫn chiếu c/d Điều36 nhưng không đoán nội dung các điểm đó.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_f148dbb845a6b0e3",
+      "slot_sha256": "da95f69027bfe876f651dae350b4c13a4b079c651dd39e892b96b6fae3ff3739",
+      "positive_sha256": "9a58cf936507f00523279b2924c9a2e01949874ba75dd57ffab57e2701833efc",
+      "reason": "Câu hỏi khoanh bãi đỗ xe nên câu trả lời ưu tiên bố trí sạc điện đúng phần thứ hai của own passage; không nhầm thành nghĩa vụ bắt buộc của bến xe/trạm dừng nghỉ.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_4a0f91b63f18d8eb",
+      "slot_sha256": "190a4e39b829a68781140b043ea631dfa39e3e58f6bf4b5f8e8c25710e0018e6",
+      "positive_sha256": "5eb7ca342588032efc3c97871b143ba1f011cfe60a3bdaca029d842a63af26f4",
+      "reason": "Câu hỏi chỉ nêu xe có kích thước bao ngoài vượt khổ đường bộ không có giấy phép còn giá trị; own heading+pointc cung cấp mức8–10triệu và ngoại lệ. Các hành vi chở hàng khác cùng điểm không được hỏi.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_7f859b14a42f80df",
+      "slot_sha256": "9d0c1703dac1df0028924e547f7791c6b5a4425bc4dda1782ea8693aa94bd458",
+      "positive_sha256": "1253bc259201c448d28530ebeb8bea825176222e9ba83c722f55a50fd2e40525",
+      "reason": "Câu hỏi hỏi yêu cầu nối xe kéo với xe được kéo nói chung nhưng answer/fact chỉ giữ chắc chắn, an toàn, bỏ điều kiện nối cứng khi hệ thống hãm xe được kéo mất hiệu lực ngay trong cùng passage.",
+      "accepted": false
+    },
+    {
+      "id": "coverage_9aea50f840079256",
+      "slot_sha256": "33e10249c2a655a9c2a6ce66afdd5312f38137f00ee05dfb2f99dcf98df9b7d8",
+      "positive_sha256": "816cc65872ee04edd3a3885275960c53091ceed51ce6b4453f31c57578d3fcdd",
+      "reason": "Câu hỏi chỉ chọn trường hợp xe tạm nhập/tái xuất hưởng ưu đãi miễn trừ ngoại giao và không có dữ liệu hải quan điện tử; own passage đủ nhánh Giấy tạm nhập khẩu xe. Không bỏ giấy tờ của nhánh thương mại hay xe máy chuyên dùng vì không được hỏi.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_955be4c574e3eb95",
+      "slot_sha256": "d81b676f6e0a19d11fc2f6726f40aaf72176f47ad42c4857b78559b3c636518c",
+      "positive_sha256": "e4f7c8d95d3515e2cbc5c16db013c793972262f01138acf35e4afeb423faa560",
+      "reason": "Câu hỏi dùng những tuyến đường, công trình trọng điểm kết nối và khu vực nào được ưu tiên phát triển; answer chỉ chép nửa đầu điểm c và bỏ các nhóm hạ tầng/đường được ưu tiên còn lại ngay cùng point. Chưa có giới hạn câu hỏi loại các nhóm sau.",
+      "accepted": false
+    },
+    {
+      "id": "coverage_2da75f376bc05482",
+      "slot_sha256": "19e0122131298f9769dbc2b34ee40cf50f4d5e2f55c3cc4984e083ecf4fb6ad0",
+      "positive_sha256": "0ab62ca74084336489517d8c1b2df4d3938c0a70ef6faaea1d33155d61456d71",
+      "reason": "Hiểu ở mức định danh các điểm/khoản của Điều8 được dẫn chiếu: own passage cho danh sách đầy đủ và mục đích ngăn chặn ngay. Không chứng nhận passage mô tả nội dung thực tế của các hành vi ở Điều8; downstream không được suy diễn các hành vi đó.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_52dee022347dc2b7",
+      "slot_sha256": "fdc8e4dce56ebff49e6d7c2ffab4c12da334e95031533853b7b711449de3f62e",
+      "positive_sha256": "79a4ce768c124a86ff3b44479a37587e22375dab9fca6867dd2f3f6aea0b844e",
+      "reason": "Câu hỏi chỉ yêu cầu định nghĩa hoạt động và mục đích; own passage có thu thập/phân tích/đánh giá và điều hành trật tự/an toàn/thông suốt. Không hỏi kênh thực hiện ở phần sau.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_52660547304fb751",
+      "slot_sha256": "d8d3b05be385f1b9c90b7067ce456a3deeafda7d4f372fc5982222571a83301e",
+      "positive_sha256": "c16d75697030de69f968d4107681b2b979755c28061301763e9e4a7aa8415beb",
+      "reason": "Câu hỏi khoanh đổi màu trắng↔vàng chữ đen; own passage trực tiếp quy định cấp mới khi chưa có định danh/cấp lại khi đã có. Không cần liệt kê toàn thủ tục đổi đăng ký.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_c2eef72ee6bedecf",
+      "slot_sha256": "0582f809d4a4942306f697655493870bffaf12f0cba918e896e4ecdd66ef1529",
+      "positive_sha256": "c37d292bbd4f83f808896eaead5d9dffd4b8a82ffa0aed7e3d4e324abd403be3",
+      "reason": "Câu hỏi khoanh các tác động/cản trở/che khuất do kích thước biển quảng cáo; answer liệt kê đủ các đối tượng trong câu đầu. Chiều cao mép dưới2m thuộc yêu cầu khác không được hỏi.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_dcd514ad8d8c191f",
+      "slot_sha256": "d4abdaebc15d560541e96b1f6fa30f407553ccea45d403705afad3fc65e101a0",
+      "positive_sha256": "bf471dce25451d98ac44c5349a712b3a0168d334e788d4b805b4efaee1ad4bab",
+      "reason": "Ở mức định danh điểm/khoản tại Điều9, own passage cung cấp đủ danh sách và giữ điều kiện dưới16tuổi+điều khiển phương tiện cho nhóm b/c/d khoản4. Không tự giải nghĩa các hành vi được dẫn chiếu.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_812e4c42e9ef6a24",
+      "slot_sha256": "754aaae12c348ae18836e4ad7c0ecb596920b40d20464288386ff348a3554f05",
+      "positive_sha256": "929c1e8cf959adba86035d51b5757633922b60362ece70f51d4770227117e3e7",
+      "reason": "Câu hỏi hỏi loại xét nghiệm; own passage chỉ rõ nồng độ cồn, ma túy hoặc chất kích thích khác trong máu người điều khiển phương tiện. Câu này không hỏi cách xử lý khi cơ sở thiếu điều kiện; fallback chuyển mẫu vẫn tồn tại và không bị phủ định.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_b02dcd6cc8251831",
+      "slot_sha256": "7262da9b92389231e9112a43cf46f398d525bd2378618433794059f8689acc78",
+      "positive_sha256": "6070193f4b13d35d1b851288bd32bd0447b5cdbbad05970a83d67c2cc54869b4",
+      "reason": "Câu hỏi chỉ hỏi giấy tờ kèm thêm cho nhánh bán/thanh lý; own heading khoản11 vàpointb đủ xác định chủ thể, điều kiện và hóa đơn nhà nước/công. Không phải hỏi toàn hồ sơ Điều16 hay nhánh điều chuyển.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_5b3de60501a06568",
+      "slot_sha256": "45ae82b600f2ad22c0ee363e5b250f25c53485b291f3ab94484f043995d80a4e",
+      "positive_sha256": "c62e7079a47f416a750487e12d2c0ed56e16096f849d7bbe94ccfbb97288a3df",
+      "reason": "Own passage có đầy đủ tình huống dự án cắt cơ sở hiện hữu không cho đấu nối trực tiếp và cả hai tuyến gom/bên/nhánh trước kết nối. Câu hỏi giữ dẫn chiếu cơ sở khoản3Điều9, không tự thêm định nghĩa cơ sở ngoài source.",
+      "accepted": true
+    },
+    {
+      "id": "coverage_08555e7f6b8a879a",
+      "slot_sha256": "9cea4910b0903a10ac03b996dd29c37cf181c318a01fa9bc79fa8fcb6dc35a33",
+      "positive_sha256": "2c27c414e70ceacc28653b2f41fc8da5f9af42171b8b25d10fb77dc9437ad5d4",
+      "reason": "Câu hỏi hỏi các biện pháp chuyên môn và hiện trường trong nội dung điều tra/giải quyết nhưng answer chỉ điểmg giám định/dựng lại. Điểmb cùng khoản có khám nghiệm hiện trường và các hoạt động chuyên môn liên quan; câu hỏi không giới hạn rõ chỉ điểmg, do đó thiếu phạm vi.",
+      "accepted": false
+    },
+    {
+      "id": "coverage_4992e9b642cc6abf",
+      "slot_sha256": "c73829f4dcd251b99727ceb6106a78005c52d56ebf3f7a3abb8c90f74570daf7",
+      "positive_sha256": "d7c89c2228baf9ac32afd70196be369f6282c91cf505ceb1aaa6fb2a5f16277e",
+      "reason": "Câu hỏi hồ sơ thu hồi gồm những gì yêu cầu nội dung hồ sơ, nhưng passage chỉ dẫn khoản1Điều16 và giấy giới thiệu bổ sung. Không có danh sách thành phần Điều16 trong own384; không thể lấy hiểu biết luật ngoài để bổ sung. Giữ quarantine hoặc revision hỏi giấy bổ sung/căn cứ, không sửa mẫu này tại chỗ.",
+      "accepted": false
+    },
+    {
+      "id": "coverage_1f39a3f11cbfbdd1",
+      "slot_sha256": "e8941944c849fc06975728aff2b403a7a66ac9715cf1ee7d6f83f06662a21baa",
+      "positive_sha256": "e0db668f0c2f0d17cfd2f69dcfdd84bebf94ce3eada03c470c158e3f2219982e",
+      "reason": "Câu hỏi chỉ hỏi nội dung phản ánh/đề xuất cần nghiên cứu: nhu cầu phương tiện, thời gian, đấu nối và thông tin khác; own heading xác định tư vấn thẩm tra. Không chứng nhận lấy ý kiến là bắt buộc mọi trường hợp: source vẫn có Trường hợp cần thiết/(nếu có).",
+      "accepted": true
+    },
+    {
+      "id": "coverage_11f9f038b67cfbcf",
+      "slot_sha256": "14de0e1996c7694e2069eaf2023eb0c25f3e4d0c7ad68e28584c35885d7a4711",
+      "positive_sha256": "7b325f3223b0e12c56a39180abf96121f6e8e6358df4b3fc83d76cd4d5f494e9",
+      "reason": "Own passage nêu đúng trường hợp Bộ trưởng quyết định huy động và CụcCSGT xây dựng kế hoạch; khác nhánh Giám đốcCAtỉnh/PhòngCSGT trong neighbor. Không dùng metadata ngoài để xác định cơ quan.",
+      "accepted": true
+    }
+  ],
+  "detailed_review_sha256": "60ef1fbc41d5881fabc8c541b98aefa9e61f81b82312e2c975ac4716b0b5fd66",
+  "limitations": "16/20 actual manual source-relative passes, not modelaccuracy.4veto persists downstream. Allnewwaves stillscope/negative/semanticgates."
+}

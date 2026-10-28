@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0091::neg::af3e6e92fcd302d1",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu rõ: đối với các loại thiết bị nâng, nếu chỉ kiểm định phần nâng thì giá thu bằng 60% mức giá quy định tại Biểu 2."
+      },
+      {
+        "id": "s500_0091::neg::37d2d5cb2e7cea8e",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ ràng rằng đối với thiết bị nâng, nếu chỉ kiểm định phần nâng thì giá thu bằng 60% mức giá quy định tại Biểu 2."
+      },
+      {
+        "id": "s500_0091::neg::cdd5326de7a9e7e6",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về kích thước biển quảng cáo trong phạm vi bảo vệ kết cấu hạ tầng đường bộ, không liên quan đến giá kiểm định thiết bị nâng."
+      },
+      {
+        "id": "s500_0092::neg::e95e14b9958e7195",
+        "support": "uncertain",
+        "supported_fact_indices": [],
+        "uncertain": true,
+        "needs_external_context": true,
+        "reason": "Đoạn văn có đề cập đến việc máy tính kiểm tra kết nối mạng WAN nhưng dẫn chiếu đến điểm a khoản 1 Điều này, không nêu rõ mạng WAN của ai và kết nối đến đâu."
+      },
+      {
+        "id": "s500_0092::neg::1013326ca109e621",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thời gian và đề kiểm tra kiến thức pháp luật để phục hồi điểm giấy phép lái xe, không đề cập đến kết nối mạng của máy tính."
+      },
+      {
+        "id": "s500_0092::neg::33dee890d51e32e2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc chuyển quyền sở hữu xe kèm theo biển số xe trúng đấu giá, hoàn toàn không liên quan đến câu hỏi."
+      },
+      {
+        "id": "s500_0094::neg::05f8602b12c52f8a",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thu hồi chứng nhận đăng ký xe khi cấp sai quy định hoặc hồ sơ bị làm giả, không nêu hồ sơ đăng ký xe do cơ quan thi hành án bán."
+      },
+      {
+        "id": "s500_0094::neg::e7d18b51553d3549",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về xe có quyết định cưỡng chế kê biên trong lĩnh vực Hải quan, không nêu về xe do cơ quan Thi hành án bán hoặc trường hợp mất chứng nhận đăng ký xe thi hành án."
+      },
+      {
+        "id": "s500_0094::neg::e3f2fb5d85c8e232",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về tiêu chuẩn giảng viên đào tạo thẩm tra viên an toàn giao thông đường bộ, hoàn toàn không liên quan đến hồ sơ đăng ký xe."
+      },
+      {
+        "id": "s500_0095::neg::55a7c5fb19e04a6f",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ đề cập đến việc cấp giấy chứng nhận kiểm định, tem kiểm định và giấy hẹn khi chưa có chứng nhận đăng ký, không nói về việc cắt góc giấy chứng nhận kiểm định."
+      },
+      {
+        "id": "s500_0095::neg::c7ad498946de313f",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thủ tục cấp phôi giấy chứng nhận kiểm định, tem kiểm định của Cục Đăng kiểm, không đề cập đến việc cắt góc giấy chứng nhận khi không đạt."
+      },
+      {
+        "id": "s500_0095::neg::89f7b7af5bdd239b",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nói về hệ thống quản lý giao thông thông minh, hoàn toàn không liên quan đến quy định kiểm định hay cắt góc giấy chứng nhận kiểm định."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9626,
+    "completion_tokens": 1476,
+    "total_tokens": 11102,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3746
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 40.38
+}

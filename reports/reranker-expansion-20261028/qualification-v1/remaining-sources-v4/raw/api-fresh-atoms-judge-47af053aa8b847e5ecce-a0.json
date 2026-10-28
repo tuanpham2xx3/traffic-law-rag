@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-47-2024-BGTVT::dieu_15::khoan_3::0092",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về quy trình xử lý của cơ sở đăng kiểm khi nhận tin báo mất tem/giấy chứng nhận kiểm định và thời hạn cấp lại cho chủ xe.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_92a922583fca3bbd"
+            ],
+            "reason": "Nội dung quy định về trách nhiệm tiếp nhận báo mất và đăng tải cảnh báo của cơ sở đăng kiểm đã được hỏi đầy đủ trong câu hỏi coverage_92a922583fca3bbd."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0179",
+              "s500_0060"
+            ],
+            "reason": "Nội dung thời hạn 15 ngày và thủ tục cấp lại trong ngày đã được hỏi chi tiết trong các câu hỏi s500_0179 và s500_0060."
+          }
+        ]
+      },
+      {
+        "id": "TT-47-2024-BGTVT::dieu_17::khoan_6::diem_b::0110",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định đầy đủ vị trí và yêu cầu bảo vệ khi dán hoặc gắn tem kiểm định đối với rơ moóc, sơ mi rơ moóc và xe máy chuyên dùng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_657572204361d3cd"
+            ],
+            "reason": "Nội dung về vị trí dán hoặc gắn tem kiểm định đảm bảo dễ quan sát và hạn chế tác động bên ngoài đã được bao phủ hoàn toàn bởi câu hỏi coverage_657572204361d3cd."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0382"
+            ],
+            "reason": "Yêu cầu trang bị lớp bảo vệ bằng vật liệu trong suốt ở mặt trước tem kiểm định đã được bao quát tại câu hỏi s500_0382."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12080,
+    "completion_tokens": 700,
+    "total_tokens": 12780,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2008
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.05
+}

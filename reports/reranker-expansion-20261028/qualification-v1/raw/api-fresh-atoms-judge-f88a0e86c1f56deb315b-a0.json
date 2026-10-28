@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_54::khoan_2::diem_a::0561",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích cung cấp đầy đủ điều kiện kiểm tra, kiểm định và hướng xử lý cho phép tiếp tục sử dụng khi công trình, thiết bị đạt chất lượng, an toàn.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trách nhiệm của người quản lý, sử dụng đường cao tốc phải tổ chức kiểm tra, kiểm định lại trước khi hết hạn hoặc khi vượt tần suất khai thác chưa được hỏi trong các câu hỏi hiện có."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0279"
+            ],
+            "reason": "Nội dung cho phép tiếp tục sử dụng công trình, thiết bị khi kiểm định đạt chất lượng và an toàn đã được bao quát hoàn toàn bởi câu hỏi s500_0279."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_54::khoan_2::diem_b::0562",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu đầy đủ điều kiện và phương án xử lý sửa chữa, thay thế khi kết quả kiểm tra, kiểm định không bảo đảm chất lượng và an toàn.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định bắt buộc phải có phương án sửa chữa, thay thế đối với công trình, thiết bị không bảo đảm an toàn sau kiểm định là nội dung mới, chưa được hỏi trong danh sách câu hỏi hiện tại."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11921,
+    "completion_tokens": 520,
+    "total_tokens": 12441,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1637
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.45
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_6bda64f67189f54a49e15d08",
+        "relation": "distinct",
+        "reason": "Left asks about the duration required to stay at the scene of an accident and exceptions to leave, whereas right asks about the immediate duties at the scene (stopping, assisting, preserving scene) and reporting entities."
+      },
+      {
+        "id": "dedup_6bea995efb6338473298383b",
+        "relation": "distinct",
+        "reason": "Right contains a multi-intent question inquiring both which license type is revoked when riding a motorbike and whether the remaining license can be renewed, whereas left only inquires about renewing/reissuing the non-revoked license."
+      },
+      {
+        "id": "dedup_6c05ff3ef63a6181e345baa4",
+        "relation": "distinct",
+        "reason": "Left addresses the determination of the winning bidder in a vehicle license plate auction when only one participant attends, while right addresses the revocation of vehicle registration documents during the transfer/inheritance of a vehicle with a winning auction plate."
+      },
+      {
+        "id": "dedup_6c46baf6a8d03cdcbdc37fe9",
+        "relation": "distinct",
+        "reason": "Left asks which entities (foreign organizations/individuals) the traffic police commander may request for assistance in urgent cases, while right asks which traffic police officer has the authority to mobilize civilian persons and vehicles."
+      },
+      {
+        "id": "dedup_6c7c0eeaebe62eefcb32b816",
+        "relation": "distinct",
+        "reason": "Left asks about items and documents that can be temporarily seized in traffic accidents without signs of crime, whereas right asks which legal framework governs traffic accidents showing signs of criminal offenses."
+      },
+      {
+        "id": "dedup_6c7f38c0e344068b2d866970",
+        "relation": "distinct",
+        "reason": "Left asks about procedures for foreigners to convert driver licenses in Vietnam, whereas right asks about convoy and escort requirements for foreign right-hand drive vehicles operating in Vietnam."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8051,
+    "completion_tokens": 446,
+    "total_tokens": 8497,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1446
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 21.19
+}

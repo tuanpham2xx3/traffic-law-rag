@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_f577b946763eefefea77526e",
+        "relation": "distinct",
+        "reason": "Both questions concern investigating traffic accidents without signs of crime under Article 83 of the Law on Road Traffic Order and Safety 2024, but they ask about completely different contents: the left asks who is subject to taking statements (point d), while the right asks what the inspection of victims, vehicles, and cargo entails (point đ)."
+      },
+      {
+        "id": "dedup_f59a4a8056d59a885daac6f8",
+        "relation": "distinct",
+        "reason": "The questions address different issues regarding partial online vehicle registration: the left asks about the timing of license plate issuance, whereas the right asks about the procedure for submitting the vehicle registration declaration when the applicant lacks a digital signature."
+      },
+      {
+        "id": "dedup_f59ae4cffb1dfbf65e8cd31f",
+        "relation": "distinct",
+        "reason": "The questions have entirely different legal subjects and rules: the left asks about administrative penalties for using non-compliant measurement equipment during vehicle factory-gate inspection under Decree 168/2024, while the right asks about return timing and compensation for mobilized civilian vehicles/equipment under Article 68 of the Law on Road Traffic Order and Safety 2024."
+      },
+      {
+        "id": "dedup_f5b733733f06a04d12237b0f",
+        "relation": "distinct",
+        "reason": "Both questions derive from point b, clause 1, Article 80 of the Law on Road Traffic Order and Safety 2024 and share the question of how long the driver must remain at the scene. However, their second intent differs: the left asks where to report if leaving the scene, whereas the right asks what specific exception circumstances permit leaving the scene."
+      },
+      {
+        "id": "dedup_f5faa29fe915959bfb8cf887",
+        "relation": "distinct",
+        "reason": "The questions address entirely different legal regulations: the left asks who has the authority to decide on receiving vehicle registration dossiers outside working hours/holidays under Circular 79/2024/TT-BCA, while the right asks about the time limit for issuing a decision to adjust road classification under Decree 165/2024/ND-CP."
+      },
+      {
+        "id": "dedup_f6118b17d86a9d43e339d452",
+        "relation": "distinct",
+        "reason": "Although both questions relate to the authority of the Government under clause 7, Article 60 of the Law on Road Traffic Order and Safety 2024, they ask about different subject matters: the left inquires about detailed regulations on other forms of driver training, while the right inquires about regulations on driving instructor standards and licensing of practice vehicles."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8757,
+    "completion_tokens": 738,
+    "total_tokens": 9495,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2509
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 29.11
+}

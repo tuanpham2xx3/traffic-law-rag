@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_ebf7b9a80b3c34a82b5b8a0e",
+        "relation": "distinct",
+        "reason": "The left query asks which authority agrees with the existing investor to adjust the project for expanding/upgrading expressways (contracting authority), whereas the right query asks what proposal option the investor has under a PPP contract (proposing project adjustment)."
+      },
+      {
+        "id": "dedup_ec287a31bc1736c8eecf96d1",
+        "relation": "distinct",
+        "reason": "The left query asks about conditions and feasibility of off-site inspection for oversized motor vehicles, whereas the right query asks about the annual deadline for inspection centers to request inspection of blank certificates and inspection stamps."
+      },
+      {
+        "id": "dedup_ec2bf55afab39f2f6a56f662",
+        "relation": "distinct",
+        "reason": "The left query concerns the validity period of machine registration certificates issued before 01/01/2025, while the right query concerns service pricing for re-inspection of special-use machines conducted more than 7 days after the first inspection."
+      },
+      {
+        "id": "dedup_ec3f187b76d611faa1acb65c",
+        "relation": "distinct",
+        "reason": "The left query asks about the administrative fine for driving an automobile without a driver's license, whereas the right query asks about the fine imposed on a driver training institution for using practice vehicles without a practice vehicle permit."
+      },
+      {
+        "id": "dedup_ec5098f6e868fa0f0bc25384",
+        "relation": "distinct",
+        "reason": "The left query asks about the fine amount imposed on a driving testing center lacking an audio system to announce candidate errors, whereas the right query asks which agency has the authority to issue national technical regulations on driving testing centers."
+      },
+      {
+        "id": "dedup_ec7f7ca702a4af36fe682dea",
+        "relation": "distinct",
+        "reason": "The left query addresses the pricing rule for re-inspection of special-use vehicles conducted on the same day during working hours, whereas the right query addresses the pricing percentages for lifting equipment when inspecting only the moving part or only the lifting part."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7651,
+    "completion_tokens": 594,
+    "total_tokens": 8245,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1604
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.16
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_666c05c6dc4a58746eeeb944",
+        "relation": "distinct",
+        "reason": "The two questions concern different subjects and fee schedules: the left query asks about re-inspection fees for 'xe máy chuyên dùng' (regulated under Biểu 2), whereas the right query asks about re-inspection fees for 'xe cơ giới' (regulated under Biểu 1)."
+      },
+      {
+        "id": "dedup_668343c6b6d36945b4d9fb9b",
+        "relation": "distinct",
+        "reason": "The queries address completely different subjects and legal bases: the left query asks about the authority of the Minister of Public Security concerning national technical regulations on vehicle axle load testing equipment, while the right query asks about distance requirements for road connection junctions under planning regulations."
+      },
+      {
+        "id": "dedup_66d9d4fd6971777eb5a7aa4e",
+        "relation": "distinct",
+        "reason": "The left query asks what action must be taken to qualify for re-inspection after failing an initial inspection (maintenance and repair of failing items), whereas the right query asks about the specific re-inspection fee schedule for re-inspections conducted on the same day."
+      },
+      {
+        "id": "dedup_66ff8e7c643e54e365ebb257",
+        "relation": "distinct",
+        "reason": "The left query asks about the specific circumstances under which the Ministry of Construction decides to adjust a national highway into a local road, whereas the right query asks about the procedure and responsible agency for a provincial People's Committee requesting management of a national highway section."
+      },
+      {
+        "id": "dedup_6730baa34b9547af802faf1d",
+        "relation": "distinct",
+        "reason": "The queries have different intents and subject matter: the left query asks about the rationale for motorcycle emission testing scope and certificate formats, whereas the right query asks about facility requirements when a fixed motorcycle emission testing station shares space with maintenance/repair operations."
+      },
+      {
+        "id": "dedup_674799e7da3a4e8b1b1153c5",
+        "relation": "distinct",
+        "reason": "Although both acts are penalized under the same clause of Article 39, they address separate and distinct violations: the left query asks about the fine for using a training vehicle without a permit, while the right query asks about the fine for failing to display the 'Tập lái' sign on the vehicle."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8792,
+    "completion_tokens": 641,
+    "total_tokens": 9433,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2436
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 26.73
+}

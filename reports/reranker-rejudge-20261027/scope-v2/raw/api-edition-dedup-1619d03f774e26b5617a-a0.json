@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_39335595fd0a86bed6226bb1",
+        "relation": "distinct",
+        "reason": "Left asks about required distance details in design drawings for approval dossiers of shared infrastructure, while Right asks about legal bases governing the management, operation, exploitation, and maintenance of shared infrastructure."
+      },
+      {
+        "id": "dedup_39905881a29470f2e1b317cb",
+        "relation": "distinct",
+        "reason": "Left inquires about driving license standards for traffic police driving test examiners, whereas Right asks about rules for converting driver's licenses within the People's Public Security and military CX class conversion."
+      },
+      {
+        "id": "dedup_39bea2765fd71ef937e246f4",
+        "relation": "distinct",
+        "reason": "Left asks about the re-inspection fee cap under Circular 40/2025/TT-BXD (capped at 50% for each re-test), whereas Right asks about the re-inspection fee structure under 08/VBHN-BTC-2023 (free for 1st and 2nd re-tests on the same day, 50% from the 3rd). They target different legal rules and calculation schemes."
+      },
+      {
+        "id": "dedup_39fdd21c45ab233900a86f54",
+        "relation": "distinct",
+        "reason": "Left asks who has the authority to regulate internal order inspection and law compliance inspection of military control forces, whereas Right asks which forces a military vehicle driver must submit to for inspection."
+      },
+      {
+        "id": "dedup_39feed89621828ce06e71feb",
+        "relation": "distinct",
+        "reason": "Left asks about the monetary fine for vehicle maintenance facilities using non-compliant measurement tools for factory release inspection, whereas Right asks about the duration of certificate suspension as a supplementary penalty for motor vehicle inspection violations."
+      },
+      {
+        "id": "dedup_3a4a360fd6f8af90ca043222",
+        "relation": "distinct",
+        "reason": "Left asks about the actions required when discovering damaged road works posing safety hazards, while Right asks about the responsibilities of road managers regarding road traffic signs/signals."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9178,
+    "completion_tokens": 601,
+    "total_tokens": 9779,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2676
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 31.97
+}

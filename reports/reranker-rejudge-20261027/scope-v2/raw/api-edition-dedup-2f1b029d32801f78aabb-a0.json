@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_8a5089146ecfb6ba7bfc06e8",
+        "relation": "distinct",
+        "reason": "Left asks whether bus stations, parking lots, and rest stops can combine investment and construction for commercial service activities under point đ clause 1 Article 39, whereas Right asks about the areas where parking lots are built to satisfy parking demand under point b clause 1 Article 39."
+      },
+      {
+        "id": "dedup_8a7a7f471e594d42aa3b6567",
+        "relation": "distinct",
+        "reason": "Left inquires about the responsible authority when either the commune-level or provincial-level People's Committee Chairman issues a penalty with driving license point deduction, whereas Right specifically restricts the condition to the commune-level People's Committee Chairman only. Because the subject conditions differ in scope, they are not semantic duplicates."
+      },
+      {
+        "id": "dedup_8af092f71e580ec4f485a279",
+        "relation": "distinct",
+        "reason": "Left asks broadly about how a driver is penalized (\"xử phạt ra sao\") specifically for exceeding axle load limits by over 20% to 50%, whereas Right specifically asks for the fine amount (\"phạt tiền bao nhiêu\") for exceeding either total vehicle weight or axle load limits by over 20% to 50%."
+      },
+      {
+        "id": "dedup_8b059b22cd51354062f7385f",
+        "relation": "distinct",
+        "reason": "Left asks about the orientation and protection requirements for inspection stamps on trailers and semi-trailers under Circular 47/2024/TT-BGTVT, while Right asks about the statutory service fee for reprinting inspection certificates and stamps under Circular 11/2024/TT-BGTVT."
+      },
+      {
+        "id": "dedup_8b1fa46dd7c8307f8451e606",
+        "relation": "distinct",
+        "reason": "Left asks about inspection, testing, and handling procedures for expressway infrastructure components not ensuring quality and safety under Decree 165/2024/NĐ-CP, whereas Right asks which road types connect residential areas, agencies, or businesses to expressways under Decree 241/2026/NĐ-CP."
+      },
+      {
+        "id": "dedup_8b303f50f86f517ba0c28a31",
+        "relation": "distinct",
+        "reason": "Left inquires whether a vehicle owner is obliged to request correction when registration certificate errors arise from their own declaration, whereas Right inquires about the registration authority's revocation process when license plates were issued improperly or dossiers were forged."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 27030,
+    "completion_tokens": 591,
+    "total_tokens": 27621,
+    "completion_tokens_details": {
+      "reasoning_tokens": 20695
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 169.61
+}

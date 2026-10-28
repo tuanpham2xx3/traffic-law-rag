@@ -1,0 +1,32 @@
+{
+  "gate": "PLANNING_ONLY_NOT_ALLOCATED",
+  "baseline": {
+    "provisional": true,
+    "path": "reports\\reranker-rejudge-20261027\\scope-v2\\negative-stage\\positives-new.jsonl",
+    "sha256": "7be29e6262849ce2e423ae6819273bcebfc711628bfa9935dfdf9e0a9728ebad",
+    "allocation_locked": false
+  },
+  "baseline_queries": 333,
+  "target": 550,
+  "remaining_minimum": 217,
+  "qualification_jobs": 148,
+  "fresh_unused_source_jobs": 54,
+  "legacy_requalification_source_jobs": 94,
+  "legacy_unverified_hint_atoms": 133,
+  "preview_truncated_sources": 3,
+  "source_cap": 3,
+  "family_cap": 8,
+  "prior_attempted_queries": 465,
+  "qualified_atoms": 0,
+  "api_requests": 0,
+  "train_admitted": 0,
+  "generation_allowed": false,
+  "execution_allowed": false,
+  "next": "If planning-only, wait for R4 baseline and prepare a new immutable qualification edition with recalculated caps; do not run these planning packets. Fresh extract+independent review precede question generation.",
+  "limits": [
+    "No old qualified/coverage flags inherited. Legacy atoms are unverified hints only.",
+    "Gold/heldout/unknown/conflicted/corrected-origin exclusions remain from relations-v2.",
+    "Full/sibling text only detects defects; actual positive evidence must fit visible384.",
+    "Structural headroom and source count are not guaranteed novel semantic sample capacity."
+  ]
+}

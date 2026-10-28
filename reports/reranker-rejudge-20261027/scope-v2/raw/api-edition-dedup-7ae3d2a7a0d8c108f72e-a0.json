@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_159e990f5cc0dd39dc9994e1",
+        "relation": "distinct",
+        "reason": "The left query asks about the procedure for revoking expired or unauthorized practicing certificates/licenses, whereas the right query asks about handling vehicle registration for vehicles sold to enforce judgments or recover debts when origin or lawful ownership documents are lacking."
+      },
+      {
+        "id": "dedup_159f36da88a0a1455bab7d79",
+        "relation": "distinct",
+        "reason": "The left query asks about the passenger categories covered under internal passenger transport by automobile, whereas the right query asks about the purposes for which authorities use weigh-in-motion/vehicle load control facilities."
+      },
+      {
+        "id": "dedup_15b99094d70e69d17b2622af",
+        "relation": "distinct",
+        "reason": "The left query asks about the conditions and exceptions for first-time inspection exemption for unused vehicles, whereas the right query asks for the definition of creating vehicle records (lập hồ sơ phương tiện) for vehicles exempt from first inspection."
+      },
+      {
+        "id": "dedup_16088030561be89d9707935e",
+        "relation": "distinct",
+        "reason": "The left query asks about contract termination reporting procedures and grounds when negotiations with an investor fail under Decree 165/2024, whereas the right query asks about options an investor can propose when negotiating expansion or upgrading of an expressway project under Article 48 of the Law on Road."
+      },
+      {
+        "id": "dedup_16114bc5d5f2e76de8c04165",
+        "relation": "distinct",
+        "reason": "The left query asks about equipment and gear issued to traffic police and coordinating police forces, whereas the right query asks who is authorized to mobilize civilian persons and vehicles in urgent situations at the scene."
+      },
+      {
+        "id": "dedup_16196ba0c63da2fac6b63c6d",
+        "relation": "distinct",
+        "reason": "The left query asks about payment methods for vehicle registration fees, whereas the right query asks which taxes and fees are excluded from the maximum and specific price of motor vehicle inspection services."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6695,
+    "completion_tokens": 590,
+    "total_tokens": 7285,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1146
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.69
+}

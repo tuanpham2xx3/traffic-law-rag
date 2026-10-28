@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_48::khoan_1::diem_h::1032",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện đầy đủ quy định về thẩm quyền, mục đích và các trường hợp vi phạm tại Điều 16 được tạm giữ phương tiện trước khi ra quyết định xử phạt.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0265"
+            ],
+            "reason": "Thông tin chính xác, trích dẫn đúng nguyên văn từ visible passage và đã được bao phủ đầy đủ bởi câu hỏi s500_0265."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_48::khoan_1::diem_i::1033",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện đầy đủ quy định về thẩm quyền, mục đích và các trường hợp vi phạm tại Điều 18 được tạm giữ phương tiện trước khi ra quyết định xử phạt.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0300"
+            ],
+            "reason": "Thông tin chính xác, trích dẫn chuẩn xác từ visible passage và đã được bao phủ đầy đủ bởi câu hỏi s500_0300."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 16655,
+    "completion_tokens": 430,
+    "total_tokens": 17085,
+    "completion_tokens_details": {
+      "reasoning_tokens": 921
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 11.45
+}

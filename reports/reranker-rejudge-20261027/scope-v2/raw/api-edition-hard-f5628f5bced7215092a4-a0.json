@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "hard_4ceda537f5ccf05313b75384",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Đoạn trích nói về việc điều tra, giải quyết tai nạn giao thông đường bộ, hoàn toàn không liên quan đến quy định về hóa đơn cung ứng dịch vụ của đơn vị đăng kiểm (unrelated easy negative)."
+      },
+      {
+        "id": "hard_4de8053b6e773ed8ef3efe0f",
+        "confusable": false,
+        "none_support_confirmed": false,
+        "reason": "Đoạn trích trực tiếp cung cấp đầy đủ thông tin (hỗ trợ toàn bộ) về tỷ lệ giá kiểm định đối với phần di chuyển (40%) và phần nâng (60%) của thiết bị nâng, không phải negative."
+      },
+      {
+        "id": "hard_4ee805ed59551f2db6d33573",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Đoạn trích quy định về mức xử phạt đối với người điều khiển xe máy chuyên dùng không có chứng chỉ/giấy phép, chỉ trùng một số từ khóa chứ không có nội dung nào liên quan hay gây nhầm lẫn về thẩm quyền ban hành tiêu chuẩn sức khỏe."
+      },
+      {
+        "id": "hard_4f52c217da299f4ae7f895b6",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Đoạn trích quy định chặt chẽ về cùng hành vi/phương tiện (sắp xếp, chằng buộc hàng hóa khi vận chuyển bằng xe mô tô, xe gắn máy, xe thô sơ) nhưng chỉ nêu quy định về che khuất đèn, biển số mà không có quy định về báo hiệu màu đỏ vào ban ngày khi hàng vượt kích thước, do đó hỗ trợ 0 dữ kiện nhưng có tính gây nhiễu cao."
+      },
+      {
+        "id": "hard_4fcdcdbb3af87641a7a518b5",
+        "confusable": false,
+        "none_support_confirmed": false,
+        "reason": "Đoạn trích hỗ trợ một phần dữ kiện yêu cầu (trường hợp UBND các cấp tổ chức xây dựng đường gom, đường bên ngoài điểm a và điểm b), do đó không thể coi là hard negative."
+      },
+      {
+        "id": "hard_4ff4f1e3a90cbe51d2aa122c",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Đoạn trích giải thích định nghĩa giấy chứng nhận kiểm định, hoàn toàn không liên quan đến quy định xếp dỡ, chằng buộc hàng hóa an toàn trên xe mô tô, xe gắn máy (unrelated text)."
+      },
+      {
+        "id": "hard_5074c3e6f54cd1552fd21c9d",
+        "confusable": false,
+        "none_support_confirmed": false,
+        "reason": "Đoạn trích bị cắt đoạn (chỉ có điểm a, thiếu điểm quy định về việc che lấp tượng đài), dẫn đến tình trạng không xác định (uncertain) và cần ngữ cảnh bên ngoài."
+      },
+      {
+        "id": "hard_51bc27c351a27781023b4077",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Đoạn trích có cùng bối cảnh sửa chữa mặt cầu đường bộ đi chung với đường sắt nhưng chỉ nêu trách nhiệm thống nhất phương án của chủ đầu tư, không chứa thông tin về thẩm quyền cấp phép hay hướng dẫn, kiểm tra của cơ quan nhà nước; hỗ trợ 0 dữ kiện nhưng rất dễ gây nhầm lẫn."
+      },
+      {
+        "id": "hard_51d858be5478f21287d9fc32",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Đoạn trích nói về hệ thống quản lý giao thông thông minh, hoàn toàn không liên quan đến thời hạn thủ tục thu hồi chứng nhận đăng ký, biển số xe."
+      },
+      {
+        "id": "hard_5280516e4ae37d4129f2913f",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Đoạn trích nói về thủ tục đăng ký xe trực tuyến một phần, không liên quan đến quyền hạn đình chỉ hoạt động giao thông của Cảnh sát giao thông (easy negative)."
+      },
+      {
+        "id": "hard_576a75259b0e5b88f9c265f4",
+        "confusable": false,
+        "none_support_confirmed": false,
+        "reason": "Đoạn trích hỗ trợ đầy đủ cả hai dữ kiện yêu cầu về việc hướng dẫn hoàn thiện hồ sơ chưa đủ và lập phiếu kiểm soát kiểm định khi hồ sơ hợp lệ, do đó không phải negative."
+      },
+      {
+        "id": "hard_5885075a5afa6738a11cc464",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Đoạn trích quy định về thẩm định điều chỉnh báo cáo nghiên cứu khả thi dự án đầu tư, hoàn toàn không liên quan đến mức xử phạt vi phạm thiết bị đo lường kiểm tra xuất xưởng xe cơ giới."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14522,
+    "completion_tokens": 1375,
+    "total_tokens": 15897,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6041
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 57.98
+}

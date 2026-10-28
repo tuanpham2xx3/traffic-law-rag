@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_517607520e49ecad22e8541f",
+        "relation": "distinct",
+        "reason": "Left query asks about the penalty for a driver training facility lacking devices to monitor students' theory study time (khoản 4 Điều 39 Nghị định 168/2024/NĐ-CP). Right query asks about the penalty for a driving test center lacking surveillance cameras in the theory exam room (khoản 5 Điều 39 Nghị định 168/2024/NĐ-CP). The subjects, violations, and penalty brackets are different."
+      },
+      {
+        "id": "dedup_518843168eda4fcd647c75e4",
+        "relation": "distinct",
+        "reason": "Left query asks about a driving test center not installing or operating surveillance cameras in the test room (điểm đ khoản 5 Điều 39 Nghị định 168/2024/NĐ-CP). Right query asks about a driver training facility tampering with monitoring device data (điểm d khoản 5 Điều 39 Nghị định 168/2024/NĐ-CP). These are two distinct violations and subjects."
+      },
+      {
+        "id": "dedup_518a882cc1af0c777f126283",
+        "relation": "distinct",
+        "reason": "Left query concerns the definition of road infrastructure under Article 2 of the Law on Road. Right query asks about procedures for handling blood samples when testing traffic accident victims at a medical facility under Article 81 of the Law on Road Traffic Order and Safety."
+      },
+      {
+        "id": "dedup_9c74f11e9a27b16b22d1e420",
+        "relation": "distinct",
+        "reason": "Left query addresses the procedure when a dossier is complete and eligible for inspection outside the registry facility (điểm b khoản 1 Điều 10 Thông tư 47/2024/TT-BGTVT). Right query addresses handling when a vehicle is refused inspection during on-site inspection at the registry facility (điểm a khoản 1 Điều 10 Thông tư 47/2024/TT-BGTVT)."
+      },
+      {
+        "id": "dedup_c228c6dc3560c1e443591db3",
+        "relation": "distinct",
+        "reason": "Left query asks about minimum distance requirements for billboard columns/foundations in the road safety corridor under Nghị định 165/2024/NĐ-CP. Right query asks about the required distance between two consecutive kilometer posts under Điều 23 Luật Đường bộ 2024."
+      },
+      {
+        "id": "dedup_fe69cb425cec3aa674e64b1d",
+        "relation": "distinct",
+        "reason": "Left query concerns traffic police powers and scope of inspection when stopping vehicles during patrol/control under Điều 65 Luật TTATGTĐB 2024. Right query concerns the content of inspection of persons, vehicles, and goods during traffic accident investigation under Điều 83 Luật TTATGTĐB 2024."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8415,
+    "completion_tokens": 688,
+    "total_tokens": 9103,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1563
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.17
+}

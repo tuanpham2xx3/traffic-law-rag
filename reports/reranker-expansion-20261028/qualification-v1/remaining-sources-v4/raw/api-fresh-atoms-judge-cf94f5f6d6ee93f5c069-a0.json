@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_3::0547",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện đầy đủ toàn bộ khoản 3 Điều 80 về điều kiện sử dụng phương tiện liên quan đến tai nạn để cấp cứu nạn nhân và nghĩa vụ bảo vệ hiện trường, thi thể khi có người chết.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định về điều kiện chỉ được sử dụng phương tiện liên quan đến tai nạn giao thông để đưa nạn nhân đi cấp cứu khi không có phương tiện khác, kèm nghĩa vụ xác định vị trí phương tiện, nạn nhân và không làm thay đổi, mất dấu vết là quy tắc mới, chính xác theo văn bản và chưa được bao hàm bởi câu hỏi nào trong danh sách."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0318"
+            ],
+            "reason": "Quy định trường hợp có người chết phải giữ nguyên hiện trường và che đậy thi thể đã được bao hàm trực tiếp và đầy đủ bởi câu hỏi s500_0318."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_1::diem_dd::0567",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích trọn vẹn điểm đ khoản 1 Điều 83, quy định nguyên tắc áp dụng pháp luật khi điều tra, giải quyết tai nạn giao thông liên quan đến cơ quan đại diện ngoại giao, lãnh sự và tổ chức quốc tế.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0313"
+            ],
+            "reason": "Căn cứ điều tra, giải quyết tai nạn giao thông liên quan đến người và phương tiện của cơ quan đại diện ngoại giao theo Luật này, pháp luật về quyền ưu đãi, miễn trừ ngoại giao và điều ước quốc tế liên quan đã được bao hàm trọn vẹn bởi câu hỏi s500_0313."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 19798,
+    "completion_tokens": 631,
+    "total_tokens": 20429,
+    "completion_tokens_details": {
+      "reasoning_tokens": 8999
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 76.0
+}

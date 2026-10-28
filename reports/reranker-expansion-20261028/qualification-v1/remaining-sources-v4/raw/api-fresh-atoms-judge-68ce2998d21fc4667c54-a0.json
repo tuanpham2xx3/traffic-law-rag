@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_68::khoan_3::0465",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện đầy đủ quy định về trách nhiệm chấp hành của cơ quan, tổ chức, cá nhân khi được huy động và thẩm quyền đề nghị hỗ trợ từ nước ngoài.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định rõ ràng nghĩa vụ chấp hành quyết định, yêu cầu của Cảnh sát giao thông đối với chủ thể được huy động; nội dung trích dẫn chính xác từ văn bản và chưa xuất hiện trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "LAW-TTATGTDB-2024-P2::dieu_74::khoan_2::0498",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định trọn vẹn định nghĩa và các phương thức thực hiện điều khiển giao thông đường bộ mà không cần dẫn chiếu bên ngoài.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0131",
+              "s500_0373"
+            ],
+            "reason": "Nội dung định nghĩa và phương thức thực hiện điều khiển giao thông đường bộ đã được bao hàm đầy đủ và chính xác bởi các câu hỏi s500_0131 và s500_0373."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11638,
+    "completion_tokens": 458,
+    "total_tokens": 12096,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2192
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.08
+}

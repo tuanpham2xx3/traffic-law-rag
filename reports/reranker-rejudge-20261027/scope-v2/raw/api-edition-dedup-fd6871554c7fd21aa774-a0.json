@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_f825848076bf0c9de9f8396e",
+        "relation": "distinct",
+        "reason": "Left query asks about the inspection documents and notes required for overweight/oversized vehicles, while right query asks about the procedure for rejecting an inspection upon receiving an application directly."
+      },
+      {
+        "id": "dedup_f82b2cfb2ed2aca9cbf8601b",
+        "relation": "distinct",
+        "reason": "Left query asks what must be done when special-use equipment/vehicles fail inspection, while right query asks about the fee calculation for lifting equipment and multi-function special-use machinery."
+      },
+      {
+        "id": "dedup_f82d8da931b8d167fdebc722",
+        "relation": "distinct",
+        "reason": "Left query asks which taxes and fees are excluded from the inspection fee, while right query asks about the re-inspection fee rate when conducted on the same day."
+      },
+      {
+        "id": "dedup_f87e045aa74deffdad75e183",
+        "relation": "distinct",
+        "reason": "Left query concerns re-inspection fees for motor vehicles (xe cơ giới) referencing Biểu 1, whereas right query concerns re-inspection fees for special-use machinery (xe máy chuyên dùng) referencing Biểu 2."
+      },
+      {
+        "id": "dedup_f8bf0c0f0429665334b28301",
+        "relation": "distinct",
+        "reason": "Left query asks about the conditions and timeline for existing direct intersections on national highways when frontage roads are absent, while right query asks how existing operating roads connect to a road construction project when direct connection is unsafe."
+      },
+      {
+        "id": "dedup_f8debf5d5899d57dbabb8e8f",
+        "relation": "distinct",
+        "reason": "Left query asks about the obligation to repair/maintain vehicles after failing inspection, whereas right query asks about the fee calculation for same-day re-inspections."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8456,
+    "completion_tokens": 432,
+    "total_tokens": 8888,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1709
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.41
+}

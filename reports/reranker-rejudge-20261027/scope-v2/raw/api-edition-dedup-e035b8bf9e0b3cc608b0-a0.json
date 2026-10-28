@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_052eaad7090cf4f8e045169c",
+        "relation": "distinct",
+        "reason": "The left question asks for the definition of an expressway and the types of vehicles permitted on it, whereas the right question asks about the duties and reporting obligations of a driver involved in a traffic accident."
+      },
+      {
+        "id": "dedup_052f551a69de604d3245444f",
+        "relation": "uncertain",
+        "reason": "The left query 'Ngoai le la gi?' is completely devoid of context and background facts, making it insufficient to determine whether it refers to the same legal rule or subject matter as the right question regarding extra fees for off-hours vehicle inspections."
+      },
+      {
+        "id": "dedup_05869717363e12ea085a5094",
+        "relation": "distinct",
+        "reason": "The left question asks about the specific monetary penalty for drivers exceeding road axle/weight capacity by 20% to 50%, while the right question asks about the duties and authority of agencies using vehicle weight control stations."
+      },
+      {
+        "id": "dedup_0591a3ea1fb19fd0605b832e",
+        "relation": "distinct",
+        "reason": "The left question concerns timeframes and handling of payments when an auction winner dies before or after receiving confirmation, whereas the right question concerns determining the winning bidder when multiple people register but only one attends the auction."
+      },
+      {
+        "id": "dedup_05bd88db8b4ac66bfc97a3e4",
+        "relation": "distinct",
+        "reason": "The left question asks about the validity and extension limit of a temporary vehicle registration certificate, whereas the right question asks about the processing time limit for the registering agency to revoke vehicle registration and license plates."
+      },
+      {
+        "id": "dedup_05bf81d32b9036d284cf875d",
+        "relation": "distinct",
+        "reason": "The left question concerns the responsibilities of a traffic safety inspection consulting organization (thẩm tra), while the right question concerns the duties of the traffic safety appraisal entity (thẩm định) upon receiving an inspection report before putting a road into operation."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8210,
+    "completion_tokens": 589,
+    "total_tokens": 8799,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2118
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 26.16
+}

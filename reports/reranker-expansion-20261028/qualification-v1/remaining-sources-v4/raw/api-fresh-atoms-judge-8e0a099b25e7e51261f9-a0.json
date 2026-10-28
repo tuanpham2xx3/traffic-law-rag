@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-55-2022-TT-BTC::dieu_3::khoan_2::diem_a::0016",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện đầy đủ quy định về yêu cầu bảo dưỡng sửa chữa và mức giá kiểm định lại trong ngày đối với thiết bị, xe máy chuyên dùng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0041",
+              "s500_0112"
+            ],
+            "reason": "Nội dung giá kiểm định lại thiết bị, xe máy chuyên dùng cùng ngày (trong giờ làm việc) đã được phản ánh đầy đủ trong câu hỏi s500_0041 và s500_0112."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_f05f25a52bbebb22"
+            ],
+            "reason": "Nội dung nghĩa vụ bảo dưỡng sửa chữa đối với thiết bị, xe máy chuyên dùng kiểm định không đạt tiêu chuẩn đã được hỏi tại coverage_f05f25a52bbebb22."
+          }
+        ]
+      },
+      {
+        "id": "TT-55-2022-TT-BTC::dieu_3::khoan_2::diem_c::0018",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện đầy đủ quy định về yêu cầu bảo dưỡng sửa chữa và cách tính giá kiểm định lại sau 7 ngày đối với thiết bị, xe máy chuyên dùng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0013"
+            ],
+            "reason": "Nội dung cách tính giá kiểm định lại thiết bị, xe máy chuyên dùng sau 7 ngày đã được bao phủ bởi câu hỏi s500_0013."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_f05f25a52bbebb22"
+            ],
+            "reason": "Nội dung nghĩa vụ bảo dưỡng sửa chữa đối với thiết bị, xe máy chuyên dùng kiểm định không đạt tiêu chuẩn đã được bao phủ bởi câu hỏi coverage_f05f25a52bbebb22."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15438,
+    "completion_tokens": 668,
+    "total_tokens": 16106,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1582
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.03
+}

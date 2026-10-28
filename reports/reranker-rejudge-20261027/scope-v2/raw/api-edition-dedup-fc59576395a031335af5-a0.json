@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_381847f5d3004f2a51873e9f",
+        "relation": "distinct",
+        "reason": "The queries address completely different legal subjects: left asks about procedures for inspecting, testing, and handling substandard expressway infrastructure components under Decree 165/2024/NĐ-CP, while right asks whether expressway toll revenue collected under concession contracts must be remitted to the state budget under the Law on Roads 2024."
+      },
+      {
+        "id": "dedup_381f20293600ad8554a46328",
+        "relation": "distinct",
+        "reason": "The queries pertain to different articles and subjects of the Law on Road Traffic Order and Safety: left inquires about Article 18, whereas right asks about inter-ministerial coordination (MOET, MOLISA, and Ministry of Public Security) to integrate traffic safety into curricula under Article 6."
+      },
+      {
+        "id": "dedup_3850fd52fdb0c130895777d0",
+        "relation": "distinct",
+        "reason": "While both involve integrated driving licenses (giấy phép lái xe tích hợp), left asks about the rules governing point deduction across license categories, whereas right asks whether the non-suspended category can be issued or exchanged during suspension under Decree 168/2024/NĐ-CP."
+      },
+      {
+        "id": "dedup_38ab902c651878782fbeca94",
+        "relation": "distinct",
+        "reason": "The queries address entirely different subjects: left concerns legal regulations governing service invoices used by inspection centers, while right asks which authority sets health standards and periodic checkups for commercial drivers."
+      },
+      {
+        "id": "dedup_392bbb9b0b41b9af90f50199",
+        "relation": "distinct",
+        "reason": "The queries cover separate matters: left asks about operational rules for foreign-registered right-hand drive cars traveling in Vietnam (convoy and escort requirements), while right asks about the validity period recorded on registration certificates for foreigners residing in Vietnam."
+      },
+      {
+        "id": "dedup_392bd7d4f6abbbc9a0446102",
+        "relation": "distinct",
+        "reason": "The queries are completely unrelated: left inquires about priority vehicle classifications, while right asks about the types of documents designated as confiscation decisions for vehicle registration dossiers under Circular 79/2024/TT-BCA."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7200,
+    "completion_tokens": 647,
+    "total_tokens": 7847,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1479
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 21.62
+}

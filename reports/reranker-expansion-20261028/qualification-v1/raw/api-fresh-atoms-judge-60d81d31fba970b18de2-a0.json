@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-166-2024::dieu_27::khoan_6::0212",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định chuyển tiếp đầy đủ và rõ ràng về thời hạn tiếp tục sử dụng phôi giấy chứng nhận kiểm định và tem kiểm định đã sản xuất theo các mẫu Thông tư cũ đến hết ngày 30 tháng 6 năm 2025.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0137",
+              "s500_0399"
+            ],
+            "reason": "Quy định về thời hạn tiếp tục sử dụng phôi giấy chứng nhận và tem kiểm định đã sản xuất theo các mẫu Thông tư cũ đã được hỏi và bao quát bởi câu hỏi s500_0137 và s500_0399."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_34::khoan_3::diem_c::0759",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định khung tiền phạt cụ thể đối với các hành vi vi phạm về kích thước bao ngoài và xếp hàng hóa vượt quá giới hạn cùng trường hợp loại trừ giấy phép lưu hành còn giá trị sử dụng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Hành vi điều khiển xe có kích thước bao ngoài vượt quá khổ giới hạn của đường bộ chưa được hỏi trong các câu hỏi hiện có."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0365"
+            ],
+            "reason": "Hành vi người điều khiển xe chở hàng vượt khổ giới hạn của đường bộ đã được bao quát chính xác bởi câu hỏi s500_0365."
+          },
+          {
+            "index": 2,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0225"
+            ],
+            "reason": "Hành vi chở hàng vượt quá kích thước giới hạn xếp hàng hóa của xe tham gia giao thông đã được bao quát chính xác bởi câu hỏi s500_0225."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 16966,
+    "completion_tokens": 638,
+    "total_tokens": 17604,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4417
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 38.05
+}

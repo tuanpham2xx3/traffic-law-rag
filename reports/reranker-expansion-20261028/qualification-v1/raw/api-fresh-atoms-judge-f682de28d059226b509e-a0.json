@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-11-2024-BGTVT::dieu_3::khoan_1::0008",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản giải thích trọn vẹn khái niệm và phạm vi xe cơ giới được miễn kiểm định lần đầu.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0109"
+            ],
+            "reason": "Nội dung atom trích xuất chính xác theo visible_passage, định nghĩa các loại xe cơ giới được miễn kiểm định lần đầu; đã được bao hàm đầy đủ bởi câu hỏi s500_0109."
+          }
+        ]
+      },
+      {
+        "id": "TT-11-2024-BGTVT::dieu_3::khoan_2::0009",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Điều khoản quy định đầy đủ khái niệm lập hồ sơ phương tiện đối với xe cơ giới được miễn kiểm định lần đầu.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0302"
+            ],
+            "reason": "Nội dung atom trích xuất đầy đủ và chính xác định nghĩa từ visible_passage; câu hỏi s500_0302 đã hỏi và bao hàm trọn vẹn quy định này."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12917,
+    "completion_tokens": 413,
+    "total_tokens": 13330,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1531
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 34.12
+}

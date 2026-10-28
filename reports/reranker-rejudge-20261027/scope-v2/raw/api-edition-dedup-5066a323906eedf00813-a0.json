@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_8e6fea1d7e684c3241ab6e05",
+        "relation": "distinct",
+        "reason": "The queries ask about penalties for two completely different violations: alcohol concentration over 80 mg/100 ml blood (or 0.4 mg/l breath) versus vehicle axle load exceeding the permitted limit by 20% to 50%."
+      },
+      {
+        "id": "dedup_8e800f6e7be45d19a8b1c9ea",
+        "relation": "distinct",
+        "reason": "The queries address unrelated legal questions: whether losing a driver's license is penalized versus how concurrent penalties involving both license suspension and demerit points are resolved."
+      },
+      {
+        "id": "dedup_8e8b95ef460b201ab23ca6fc",
+        "relation": "distinct",
+        "reason": "The left query asks broadly about the first-time issuance of vehicle registration certificates, whereas the right query asks about the procedure of vehicle inspection centers issuing stickers and inspection certificates when only an appointment slip for registration is presented."
+      },
+      {
+        "id": "dedup_8ea4f9d18dcd12c7e09c6fdd",
+        "relation": "distinct",
+        "reason": "While both derive from Article 8 of the Law on Road Traffic Order and Safety 2024, the left query asks which agency presides over negotiating and signing international treaties, whereas the right query asks about the fundamental principles governing international cooperation."
+      },
+      {
+        "id": "dedup_8ed7ffab8ca91bf5ed44d47c",
+        "relation": "distinct",
+        "reason": "Both questions relate to Article 34 of Decree 165/2024/ND-CP, but they focus on distinct duties: the left asks about technical standards for comparison and the purpose of data analysis, while the right asks about the contents for consulting local residents when necessary."
+      },
+      {
+        "id": "dedup_8f42f2d48de3244db54e6893",
+        "relation": "distinct",
+        "reason": "The left query concerns the conditions and equipment required for off-site inspection of oversized motor vehicles, while the right query concerns the procedure for handling a vehicle refused for inspection during direct document submission at the testing facility."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7333,
+    "completion_tokens": 602,
+    "total_tokens": 7935,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1361
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.03
+}

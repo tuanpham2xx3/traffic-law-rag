@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-47-2024-BGTVT::dieu_17::khoan_4::0107",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích cung cấp đầy đủ quy định về loại chứng từ kiểm định được cấp và nội dung ghi chú bắt buộc trên giấy chứng nhận kiểm định đối với xe quá tải trọng, quá khổ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0074"
+            ],
+            "reason": "Thông tin về việc cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định và nội dung bắt buộc tại mục ghi chú đối với xe quá tải trọng, quá khổ đã được hỏi và trả lời đầy đủ trong câu hỏi s500_0074."
+          }
+        ]
+      },
+      {
+        "id": "TT-47-2024-BGTVT::dieu_17::khoan_6::diem_a::0109",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định cụ thể và đầy đủ vị trí, cách thức dán tem kiểm định đối với xe có khoang điều khiển và trang bị kính chắn gió phía trước.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0003"
+            ],
+            "reason": "Quy tắc dán tem kiểm định ở góc phía trên bên phải mặt trong kính chắn gió phía trước và mặt trước hướng ra ngoài đã được bao hàm bởi câu hỏi s500_0003."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13952,
+    "completion_tokens": 467,
+    "total_tokens": 14419,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2362
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.16
+}

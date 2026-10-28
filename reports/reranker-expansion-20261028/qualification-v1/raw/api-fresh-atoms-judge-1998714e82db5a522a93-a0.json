@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-238-2016-TT-BTC::dieu_4::khoan_2::diem_a::0019",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện đầy đủ quy định về yêu cầu sửa chữa khi kiểm định không đạt và cách tính giá kiểm định lại trong cùng ngày đối với thiết bị, xe máy chuyên dùng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0041",
+              "s500_0112"
+            ],
+            "reason": "Quy định về giá kiểm định lại trong cùng ngày (trong giờ làm việc) đối với thiết bị, xe máy chuyên dùng đã được hỏi và trả lời đầy đủ tại câu hỏi s500_0041 và s500_0112."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_f05f25a52bbebb22"
+            ],
+            "reason": "Quy định về việc bảo dưỡng sửa chữa để kiểm định lại những hạng mục không đạt tiêu chuẩn đối với thiết bị, xe máy chuyên dùng đã được bao hàm trong câu hỏi coverage_f05f25a52bbebb22."
+          }
+        ]
+      },
+      {
+        "id": "TT-238-2016-TT-BTC::dieu_4::khoan_2::diem_c::0021",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích đầy đủ điều kiện và mức giá kiểm định lại sau 7 ngày đối với thiết bị, xe máy chuyên dùng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0013"
+            ],
+            "reason": "Quy định về giá kiểm định lại sau 7 ngày (không kể ngày nghỉ theo chế độ) tính như kiểm định lần đầu đã được bao hàm trong câu hỏi s500_0013."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_f05f25a52bbebb22"
+            ],
+            "reason": "Quy định về việc bảo dưỡng sửa chữa để kiểm định lại những hạng mục không đạt tiêu chuẩn đối với thiết bị, xe máy chuyên dùng đã được bao hàm trong câu hỏi coverage_f05f25a52bbebb22."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15812,
+    "completion_tokens": 691,
+    "total_tokens": 16503,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1759
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.58
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_18df5a2c92f36889b3caeeb7",
+        "relation": "distinct",
+        "reason": "Left asks about determining driving license categories when converting licenses in the People's Public Security and conversion of military CX category licenses, whereas right asks about issuing or exchanging unaffected categories of an integrated driving license during a suspension."
+      },
+      {
+        "id": "dedup_18e4bc24de0fc8977de668ac",
+        "relation": "distinct",
+        "reason": "Left asks about the time limit for the Department of Transport to inspect and record the disposal of damaged blank certificates/inspection stamps, whereas right asks about the time limit for the Vietnam Register to notify the quota of blank certificates/stamps issued to an inspection center."
+      },
+      {
+        "id": "dedup_191d722672c11b1583d0ed24",
+        "relation": "distinct",
+        "reason": "Left concerns the fine amount imposed on driver training centers using training vehicles without permits under Article 39, whereas right concerns the temporary impoundment of vehicles to prevent violations under Article 18."
+      },
+      {
+        "id": "dedup_192d7bdfcfe5b401d083a9c3",
+        "relation": "distinct",
+        "reason": "Left asks broadly about actions upon discovering damaged road works and what road maintenance encompasses, whereas right specifically queries the statutory responsibilities of the Traffic Police under Article 79, clause 1, point a of the Law on Road Traffic Order and Safety 2024."
+      },
+      {
+        "id": "dedup_19a5c6f61672fd02c1eaf4e1",
+        "relation": "distinct",
+        "reason": "Left asks for the monetary fine for vehicle maintenance facilities using non-compliant measurement tools under Article 40 clause 5, whereas right asks about additional penalties applied for violations specified in Article 40 clause 4."
+      },
+      {
+        "id": "dedup_19b3c0186111f07a085c15a7",
+        "relation": "distinct",
+        "reason": "Left asks what constitutes a road under the Road Law, while right asks what site data a road safety audit consultant must collect to identify safety risk factors."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7971,
+    "completion_tokens": 591,
+    "total_tokens": 8562,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1467
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.62
+}

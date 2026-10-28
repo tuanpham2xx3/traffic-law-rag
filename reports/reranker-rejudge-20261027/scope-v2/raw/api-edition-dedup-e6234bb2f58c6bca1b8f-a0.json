@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_7dda9d04326564583a22f6b7",
+        "relation": "distinct",
+        "reason": "The left query asks about the subject and purpose of site inspections in road safety audits, whereas the right query asks about the purpose of road patrolling by expressway operation and maintenance units."
+      },
+      {
+        "id": "dedup_7e35a60a40d6d0b9acfb0598",
+        "relation": "distinct",
+        "reason": "The left query asks about administrative penalties for operating special-use vehicles without a permit or with a zeroed-out driving license, while the right query asks about the competent authority regulating health standards for drivers."
+      },
+      {
+        "id": "dedup_7e422ea0a478e44879dd0ca8",
+        "relation": "distinct",
+        "reason": "The left query concerns whether one can apply for reissuance or exchange of a license/practice certificate during a suspension period, whereas the right query asks about which international driving permits under the 1968 Convention are excluded from the scope of license suspension."
+      },
+      {
+        "id": "dedup_7e57079cbe42adde361acb2f",
+        "relation": "distinct",
+        "reason": "The left query asks where to report damaged road signboards when road jurisdiction is unknown, whereas the right query asks which agencies must be notified upon the occurrence of road traffic accidents."
+      },
+      {
+        "id": "dedup_7e63cee18714e686b019e5c9",
+        "relation": "distinct",
+        "reason": "The left query is a keyword search concerning driving license point deduction, whereas the right query asks about required quality documentation in vehicle records for domestically assembled vehicles."
+      },
+      {
+        "id": "dedup_7e6cb29f43e61a1b079c607d",
+        "relation": "distinct",
+        "reason": "The left query asks about the specific information that must be provided to competent authorities following a traffic accident, whereas the right query asks about duties regarding the scene and the body when a traffic accident results in death."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7305,
+    "completion_tokens": 560,
+    "total_tokens": 7865,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1325
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.56
+}

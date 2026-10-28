@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_34::khoan_1::diem_d::0368",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ ràng, đầy đủ các nội dung tư vấn thẩm tra an toàn giao thông đường bộ thực hiện khi lấy ý kiến và nghiên cứu phản ánh, đề xuất.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "uncertain",
+            "covered_by": [
+              "s500_0311"
+            ],
+            "reason": "Thông tin chính xác theo trích đoạn; câu hỏi s500_0311 đã bao phủ việc lấy ý kiến người dân khu vực đoạn tuyến nhưng chưa bao quát việc lấy ý kiến cơ quan, tổ chức có liên quan."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định về việc nghiên cứu phản ánh, đề xuất về nhu cầu phương tiện, thời gian cho phép tham gia giao thông và nhu cầu đấu nối vào đường bộ trích dẫn chính xác, đầy đủ chủ thể và chưa được bao phủ trong danh sách câu hỏi."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_35::khoan_1::diem_a::0382",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện trọn vẹn điều kiện năng lực về số lượng và cơ cấu chuyên môn của thẩm tra viên đối với dự án quan trọng quốc gia, nhóm A và nhóm B.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0401"
+            ],
+            "reason": "Quy định về số lượng tối thiểu 10 thẩm tra viên cùng cơ cấu chuyên môn đối với dự án quan trọng quốc gia, nhóm A và B đã được câu hỏi s500_0401 bao phủ đầy đủ."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13679,
+    "completion_tokens": 561,
+    "total_tokens": 14240,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2375
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 24.31
+}

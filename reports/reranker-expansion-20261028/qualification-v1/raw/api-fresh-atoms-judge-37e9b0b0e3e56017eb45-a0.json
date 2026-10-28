@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_a::0022",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và rõ ràng về nghĩa vụ khắc phục và mức giá kiểm định lại trong cùng ngày đối với thiết bị, xe máy chuyên dùng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0041",
+              "s500_0112"
+            ],
+            "reason": "Trích dẫn chính xác, đầy đủ điều kiện và mức thu giá kiểm định lại trong cùng ngày đối với thiết bị, xe máy chuyên dùng; nội dung đã được bao phủ bởi các câu hỏi s500_0041 và s500_0112."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_f05f25a52bbebb22"
+            ],
+            "reason": "Trích dẫn nguyên văn câu mở đầu khoản 2 về nghĩa vụ bảo dưỡng sửa chữa để kiểm định lại đối với thiết bị, xe máy chuyên dùng; nội dung đã được bao phủ bởi câu hỏi coverage_f05f25a52bbebb22."
+          }
+        ]
+      },
+      {
+        "id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_b::0017",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng, trọn vẹn về nghĩa vụ bảo dưỡng sửa chữa và mức giá kiểm định lại xe cơ giới trong thời hạn từ sau 01 ngày đến 07 ngày.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "coverage_96605bd6b4a2351e"
+            ],
+            "reason": "Trích dẫn chính xác quy định về nghĩa vụ bảo dưỡng sửa chữa để kiểm định lại của xe cơ giới; đã được bao phủ bởi câu hỏi coverage_96605bd6b4a2351e."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0006"
+            ],
+            "reason": "Trích dẫn đầy đủ điều kiện thời gian và mức giá thu kiểm định lại xe cơ giới (50% Biểu 1); đã được bao phủ hoàn toàn bởi câu hỏi s500_0006."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 16910,
+    "completion_tokens": 727,
+    "total_tokens": 17637,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2107
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 24.94
+}

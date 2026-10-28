@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_69a72cdfb06b06c09cc7545c",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi đề cập đến hai quy định và điều kiện kiểm định lại khác nhau: một bên hỏi về mức giá khi kiểm định lại sau 01 ngày và trong hạn 07 ngày theo 08-VBHN-BTC-2023 (thu 50%), bên còn lại hỏi về giá khi kiểm định lại vào ngày khác hoặc tại cơ sở khác theo TT-40-2025-BXD (thu 100%)."
+      },
+      {
+        "id": "dedup_69ccfdd1d67a27beea6e9637",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có điều kiện vi phạm khác nhau: một bên hỏi về hành vi vượt tải trọng trục xe trên 20% đến 50%, bên còn lại hỏi về hành vi vượt tổng trọng lượng (khối lượng toàn bộ) của xe trên 20% đến 50%."
+      },
+      {
+        "id": "dedup_69daea1fafe519beadb29083",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hoàn toàn khác nhau về chủ đề và căn cứ pháp lý: một bên hỏi về nội dung kiểm tra phục hồi điểm giấy phép lái xe (TT-13-2025-BCA), bên còn lại hỏi về cấu thành số hiệu đường tỉnh (ND-241-2026)."
+      },
+      {
+        "id": "dedup_69e8eeb9d71c928585f2b69b",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi thuộc hai thủ tục và văn bản pháp luật khác nhau: một bên hỏi về thời hạn Sở GTVT kiểm tra và lập biên bản hủy phôi tem/giấy chứng nhận kiểm định bị hỏng (ND-166-2024), bên còn lại hỏi về thời hạn lập biên bản vi phạm hành chính trong thủ tục thu hồi đăng ký xe qua nhiều đời chủ (TT-79-2024-BCA)."
+      },
+      {
+        "id": "dedup_69fb451f5f7cc3113b96c301",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có nội dung và mục đích khác biệt hoàn toàn: một bên hỏi về thời hạn cấp biển số trúng đấu giá, bên còn lại hỏi về loại giấy tờ bị thu hồi khi chuyển nhượng xe gắn biển số trúng đấu giá theo Thông tư 79/2024/TT-BCA."
+      },
+      {
+        "id": "dedup_6a19e6506b071c32cd7a8d1b",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hỏi về các nội dung khác nhau tại Điều 39 Luật Đường bộ 2024: một bên hỏi về các công trình bắt buộc phải có hệ thống sạc điện, bên còn lại hỏi về phân loại các loại bãi đỗ xe."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 10208,
+    "completion_tokens": 775,
+    "total_tokens": 10983,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3537
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 54.25
+}

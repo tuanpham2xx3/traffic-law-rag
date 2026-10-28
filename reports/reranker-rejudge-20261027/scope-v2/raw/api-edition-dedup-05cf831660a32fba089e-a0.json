@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_6865ec1481314a4f0bb92c63",
+        "relation": "distinct",
+        "reason": "The left query asks for the basis on which an inspection facility makes payments for printing and issuing certificates/stamps, whereas the right query asks for the time limit within which the Vietnam Register must issue the notification."
+      },
+      {
+        "id": "dedup_68e90656afcaf6e737ba9f62",
+        "relation": "distinct",
+        "reason": "The queries ask about two different scenarios under Article 37 Clause 4: the left concerns multiple participants but only one bidder, while the right concerns the case where only one person registered to participate in the auction."
+      },
+      {
+        "id": "dedup_6931edad59140f3397604992",
+        "relation": "distinct",
+        "reason": "The queries address completely different subjects: the left concerns qualification standards and licensing authority for driving test examiners, while the right concerns license conversion rules for Ministry of Public Security and Ministry of National Defence driving licenses."
+      },
+      {
+        "id": "dedup_695177655df8ed388992f84f",
+        "relation": "distinct",
+        "reason": "The left query asks about the Minister of Transport's authority regarding technical standards and vehicle inspector certificates, whereas the right query asks about the authority responsible for driving instructor standards and driving training licensing."
+      },
+      {
+        "id": "dedup_69687af01298f3595d43952f",
+        "relation": "distinct",
+        "reason": "The left query is a multi-intent question asking both how incomplete dossiers are handled and what form is generated when a dossier is valid, whereas the right query only asks how incomplete dossiers submitted in person are handled."
+      },
+      {
+        "id": "dedup_698ac72e6cef3c2f0215729c",
+        "relation": "distinct",
+        "reason": "The left query asks generally about penalties involving a vehicle, whereas the right query specifically asks about the administrative fine imposed on an import facility using fraudulent documents during inspection/certification."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9374,
+    "completion_tokens": 565,
+    "total_tokens": 9939,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3025
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 49.64
+}

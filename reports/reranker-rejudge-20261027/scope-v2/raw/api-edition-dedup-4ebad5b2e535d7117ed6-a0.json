@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_f2f7f147de61776c7d854d09",
+        "relation": "distinct",
+        "reason": "Left asks about the funding sources for administering traffic law knowledge tests, whereas right asks which educational institutions integrate traffic safety knowledge into their curricula."
+      },
+      {
+        "id": "dedup_f31649e7863a2f365b50e6cb",
+        "relation": "distinct",
+        "reason": "Left asks which specific costs are included within the service fee for vehicle records and reprinting certificates/stickers, whereas right asks for the specific monetary price of creating the record for exempt vehicles."
+      },
+      {
+        "id": "dedup_f31c4c1edab5d3773d5fbba3",
+        "relation": "distinct",
+        "reason": "Left asks about the required contents of transfer documents and retention of auctioned plates upon vehicle transfer, whereas right asks about the processing time limit for registration and plate revocation."
+      },
+      {
+        "id": "dedup_f322c1713959d6bdbebd2ac1",
+        "relation": "distinct",
+        "reason": "Left asks about the fine for vehicle weight exceeding road capacity by over 50%, whereas right asks about the fine for overloading between over 20% and 50%."
+      },
+      {
+        "id": "dedup_f34838efe79d10a736cfb06b",
+        "relation": "distinct",
+        "reason": "Left asks who has the competence to restore driving license points, whereas right asks what sections are included in the driving law knowledge test."
+      },
+      {
+        "id": "dedup_f3556b763949d580c7a7ca8c",
+        "relation": "distinct",
+        "reason": "Left asks a personal question about an individual driving exam score, whereas right asks about the administrative fine for driving test centers lacking a violation announcement audio system."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7885,
+    "completion_tokens": 406,
+    "total_tokens": 8291,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1344
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.14
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_7848261ac070b4ec47fc88e5",
+        "relation": "distinct",
+        "reason": "Left asks about the requirements for re-inspection of motor vehicles (xe cơ giới), while Right asks about equipment and specialized motorcycles (thiết bị, xe máy chuyên dùng)."
+      },
+      {
+        "id": "dedup_7888a0c577b7cfec67bd0ad3",
+        "relation": "distinct",
+        "reason": "Left asks about legal documents abrogating a circular clause, while Right asks about handover procedures and completion drawings for main road junction connections."
+      },
+      {
+        "id": "dedup_78fb13bd9ae0c25fa5faa32b",
+        "relation": "distinct",
+        "reason": "Left asks whether named roads are required to have route numbers and exceptions, while Right asks about the specific components of expressway route numbers."
+      },
+      {
+        "id": "dedup_792166cc9512f0517f557889",
+        "relation": "distinct",
+        "reason": "Left asks which basic vehicle characteristics must be stated in a confiscation decision, whereas Right asks about the required format of the confiscation document and the condition of the vehicle (original intact unit)."
+      },
+      {
+        "id": "dedup_793eeb5e1f63eb56b08ac04f",
+        "relation": "distinct",
+        "reason": "Left asks about the service fee calculation for re-inspection on a different day or at a different facility, while Right asks about what taxes and fees are excluded from the maximum and specific inspection prices."
+      },
+      {
+        "id": "dedup_795d28b0468b84a6269360c4",
+        "relation": "distinct",
+        "reason": "Left asks for the definition of road traffic control, while Right asks for the definition of re-printing vehicle inspection certificates and inspection stamps."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7717,
+    "completion_tokens": 404,
+    "total_tokens": 8121,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1493
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.03
+}

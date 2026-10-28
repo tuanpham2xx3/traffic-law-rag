@@ -1,0 +1,1453 @@
+{
+  "records": {
+    "s500_0002": {
+      "packet_sha256": "09fb649d31009a62b5abe33fb3afa01e90a8f4aeb770ce3e4d8804e4de613f82",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0002",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nội dung tại source_visible hỗ trợ đầy đủ và chính xác câu hỏi hẹp về cách xử lý khi xe có quyết định bán để bảo đảm thi hành án hoặc thu hồi nợ mà chưa rõ nguồn gốc hoặc không có giấy tờ chứng minh quyền sở hữu hợp pháp (không tiếp nhận giải quyết đăng ký và hướng dẫn đến nơi đã ra quyết định bán đấu giá).",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-a3fa9cc22bd8c4866a1e-a0.json",
+            "prompt_sha256": "a3fa9cc22bd8c4866a1e29e63842397f4ed48abff55a8027fa41bc6773db2a9d",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "a5256ec73a8ee9395ea0e29c2c876f99ee3e5312aed51721a31d2e383cf6e4a2"
+        }
+      }
+    },
+    "s500_0003": {
+      "packet_sha256": "e14e79fbf49560602efd17c237c3c16ce2bde4c62df405b07e0c1f85ef82d743",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0003",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible cung cấp đầy đủ và trực tiếp vị trí dán tem kiểm định đối với ô tô có khoang điều khiển và kính chắn gió phía trước theo đúng câu hỏi và required_facts.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-a3fa9cc22bd8c4866a1e-a0.json",
+            "prompt_sha256": "a3fa9cc22bd8c4866a1e29e63842397f4ed48abff55a8027fa41bc6773db2a9d",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "a5256ec73a8ee9395ea0e29c2c876f99ee3e5312aed51721a31d2e383cf6e4a2"
+        }
+      }
+    },
+    "s500_0004": {
+      "packet_sha256": "a1c869f323abae667430aaa4835d95ae7893fb13423f1e6bc17dd97bcc853ad4",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0004",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Câu trả lời phản ánh chính xác và đầy đủ hai nội dung được hỏi theo quy định tại source_visible: phạm vi tuyến đường tuần tra khi không có CSGT đi cùng và hướng xử lý khi phát hiện hành vi vi phạm khác vượt quá thẩm quyền xử phạt.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-a3fa9cc22bd8c4866a1e-a0.json",
+            "prompt_sha256": "a3fa9cc22bd8c4866a1e29e63842397f4ed48abff55a8027fa41bc6773db2a9d",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "a5256ec73a8ee9395ea0e29c2c876f99ee3e5312aed51721a31d2e383cf6e4a2"
+        }
+      }
+    },
+    "s500_0005": {
+      "packet_sha256": "18652161d0febe1ff49fe28f20dec405c85d81bf6337083742af94c261b13194",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0005",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nguồn trích dẫn trực tiếp nêu rõ người quản lý, sử dụng đường cao tốc có trách nhiệm cung cấp thông tin cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông và các phương tiện truyền thông theo quy định tại điểm a khoản 4 Điều này.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-1842a58b29780869edbb-a0.json",
+            "prompt_sha256": "1842a58b29780869edbb6786c4787a9615fcd8bd7f0f5087f6e5f3a55a4dbd5c",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "f0e59f30b9d91ef21ea3e12d57acda8a7ec2ea633ae9eabcce9e55f8e1ffc55b"
+        }
+      }
+    },
+    "s500_0006": {
+      "packet_sha256": "950ac291eb1f7da30f5fae43d5be90223fa7a161840feade0c13d14f4aadb9c5",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0006",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nguồn trích dẫn tại điểm b khoản 2 quy định đầy đủ mức giá kiểm định lại xe cơ giới sau 01 ngày và trong thời hạn 07 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu là mỗi lần kiểm định lại thu bằng 50% giá quy định tại Biểu 1.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-1842a58b29780869edbb-a0.json",
+            "prompt_sha256": "1842a58b29780869edbb6786c4787a9615fcd8bd7f0f5087f6e5f3a55a4dbd5c",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "f0e59f30b9d91ef21ea3e12d57acda8a7ec2ea633ae9eabcce9e55f8e1ffc55b"
+        }
+      }
+    },
+    "s500_0007": {
+      "packet_sha256": "313f581f92589caa14b041bebdf2be666e53e29aafde6ee44e50e48b35f6d8df",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0007",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nguồn trích dẫn tại điểm a khoản 3 quy định trực tiếp thời gian và đề kiểm tra kiến thức pháp luật để phục hồi điểm giấy phép lái xe từng hạng được thực hiện tương tự thời gian sát hạch lý thuyết và đề sát hạch lý thuyết của từng hạng tương ứng theo quy định của Bộ trưởng Bộ Công an.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-1842a58b29780869edbb-a0.json",
+            "prompt_sha256": "1842a58b29780869edbb6786c4787a9615fcd8bd7f0f5087f6e5f3a55a4dbd5c",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "f0e59f30b9d91ef21ea3e12d57acda8a7ec2ea633ae9eabcce9e55f8e1ffc55b"
+        }
+      }
+    },
+    "s500_0011": {
+      "packet_sha256": "026f28bda580ae48a56d0e0afd1f3432152c545d0c360c9ae7cb6695d4b8d7ca",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0011",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible quy định cụ thể và đầy đủ các yêu cầu an toàn đối với việc sắp xếp gọn gàng và chằng buộc chắc chắn hàng hóa trên xe mô tô, xe gắn máy, bao gồm bảo đảm không gây nguy hiểm, không cản trở tầm nhìn và không che khuất đèn, biển số xe.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-3fff8781dfc003536ab6-a0.json",
+            "prompt_sha256": "3fff8781dfc003536ab6b236973e468dcd7a7a6187e187ae010d9f977ab5aef8",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "0046968454b29db7da6350b13a1b1ba41410f38161b94eed47de130a128a20e2"
+        }
+      }
+    },
+    "s500_0012": {
+      "packet_sha256": "530114f7bd04e1d08547b1ce651f5bd6c3f494046dfa03dfd3f6566fa6008520",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0012",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible quy định trực tiếp và đầy đủ trách nhiệm của nhà đầu tư là phải chịu mọi chi phí, rủi ro trong trường hợp hồ sơ điều chỉnh dự án không được cơ quan có thẩm quyền phê duyệt.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-3fff8781dfc003536ab6-a0.json",
+            "prompt_sha256": "3fff8781dfc003536ab6b236973e468dcd7a7a6187e187ae010d9f977ab5aef8",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "0046968454b29db7da6350b13a1b1ba41410f38161b94eed47de130a128a20e2"
+        }
+      }
+    },
+    "s500_0013": {
+      "packet_sha256": "ce31eaf9e624590b21eb03fbba75ccbd38377acdcea1ee8e69245e57dbb06ed7",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0013",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible quy định rõ ràng rằng đối với xe máy chuyên dùng, nếu việc kiểm định lại tiến hành sau 7 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu thì giá kiểm định được tính như kiểm định lần đầu.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-3fff8781dfc003536ab6-a0.json",
+            "prompt_sha256": "3fff8781dfc003536ab6b236973e468dcd7a7a6187e187ae010d9f977ab5aef8",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "0046968454b29db7da6350b13a1b1ba41410f38161b94eed47de130a128a20e2"
+        }
+      }
+    },
+    "s500_0014": {
+      "packet_sha256": "8fd43939222876d1bba4a031d6c58bd6d619810c64e1200eec404952f4cd01ae",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0014",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Đoạn nguồn hiển thị nêu rõ máy tính của người dự kiểm tra phải kết nối mạng WAN Bộ Công an đến máy chủ đặt tại Cục Cảnh sát giao thông và phần mềm kiểm tra trên máy chủ do Bộ Công an phê duyệt.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-4d432d6d6a32c86a04af-a0.json",
+            "prompt_sha256": "4d432d6d6a32c86a04afef7bf7e03b597c271667daa0b5baef9fa81d1daf276c",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "edd58d8aa670e585a8a68b70a32f5df4407a1710b43a17cd4312757861ae7b89"
+        }
+      }
+    },
+    "s500_0015": {
+      "packet_sha256": "425b18749380d312c8e529fccfd10ec43e964856f010fa69c9b6792f94ef8709",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0015",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Đoạn nguồn hiển thị cung cấp đầy đủ căn cứ: bị phạt tiền đối với từng hành vi vi phạm, và nếu vừa có hành vi bị tước quyền sử dụng giấy phép lái xe vừa có hành vi bị trừ điểm thì chỉ áp dụng hình thức tước quyền sử dụng giấy phép lái xe.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-4d432d6d6a32c86a04af-a0.json",
+            "prompt_sha256": "4d432d6d6a32c86a04afef7bf7e03b597c271667daa0b5baef9fa81d1daf276c",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "edd58d8aa670e585a8a68b70a32f5df4407a1710b43a17cd4312757861ae7b89"
+        }
+      }
+    },
+    "s500_0018": {
+      "packet_sha256": "65bd87e06e55f32dcf4ffa3c0ffb70f9da0b8ebc1d3759c64f34fada4d7ce2ad",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0018",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Đoạn nguồn hiển thị quy định rõ trong trường hợp cấp bách, người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường đề nghị tổ chức, cá nhân nước ngoài hỗ trợ, giúp đỡ để thực hiện nhiệm vụ.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-4d432d6d6a32c86a04af-a0.json",
+            "prompt_sha256": "4d432d6d6a32c86a04afef7bf7e03b597c271667daa0b5baef9fa81d1daf276c",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "edd58d8aa670e585a8a68b70a32f5df4407a1710b43a17cd4312757861ae7b89"
+        }
+      }
+    },
+    "s500_0008": {
+      "packet_sha256": "da644063ff2467e0628eff6c8314b92624f30c965235c337c68ed8bae65a0230",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0008",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nội dung tại điểm a khoản 5 quy định rõ mức phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với hành vi điều khiển xe có tải trọng trục xe vượt quá tải trọng cho phép của đường bộ trên 50% (trừ trường hợp có giấy phép lưu hành còn giá trị sử dụng), đáp ứng chính xác và đầy đủ phạm vi câu hỏi hẹp cũng như required_facts.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-37c1fe676a7ea0827f05-a0.json",
+            "prompt_sha256": "37c1fe676a7ea0827f05232a67e2a49996c099fb8a372281fd384f377df59a26",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "f2346efb0fde35e8e82674f50d7a6767a0211651601d59ffbfa8443bd99e1787"
+        }
+      }
+    },
+    "s500_0009": {
+      "packet_sha256": "fab1e5ede6918ecd39a12cc27fc9170636236e4ba2cd3c532d1dfa80a2736678",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0009",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Khoản 3 cung cấp đầy đủ căn cứ xử lý cho trường hợp phát hiện hồ sơ xe bị làm giả hoặc có kết luận thay đổi trái phép số khung, số máy: cơ quan đăng ký xe ra quyết định thu hồi và thu lại chứng nhận đăng ký xe, biển số xe, đồng thời quy định rõ không phải có hồ sơ thu hồi.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-37c1fe676a7ea0827f05-a0.json",
+            "prompt_sha256": "37c1fe676a7ea0827f05232a67e2a49996c099fb8a372281fd384f377df59a26",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "f2346efb0fde35e8e82674f50d7a6767a0211651601d59ffbfa8443bd99e1787"
+        }
+      }
+    },
+    "s500_0010": {
+      "packet_sha256": "8d261390d43f545536632a536054547486b0f443e569d77d4201d226d7f8d55b",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0010",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Khoản 10 quy định rõ cơ sở đăng kiểm phải nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định cho Sở Giao thông vận tải trong trường hợp bị thu hồi. Câu trả lời phản ánh chính xác, đầy đủ và được hỗ trợ trọn vẹn bởi source_visible.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-37c1fe676a7ea0827f05-a0.json",
+            "prompt_sha256": "37c1fe676a7ea0827f05232a67e2a49996c099fb8a372281fd384f377df59a26",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "f2346efb0fde35e8e82674f50d7a6767a0211651601d59ffbfa8443bd99e1787"
+        }
+      }
+    },
+    "s500_0019": {
+      "packet_sha256": "8dde97fc48c47c6d80ce224c7dc832c0397b77b5aeb7b8a1edf25921c4ca0168",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0019",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible nêu rõ Cục Đường bộ Việt Nam có trách nhiệm rà soát, lập 01 bộ hồ sơ đề nghị điều chỉnh loại đường liên quan đến quốc lộ, đáp ứng đầy đủ câu hỏi.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-025cca9a7c9ef6a290df-a0.json",
+            "prompt_sha256": "025cca9a7c9ef6a290df16e487fff8becc2f2b4943eaaf86381f6309d61271f6",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "b863d85f76cb1f4a0c9ed9c9e2c9784042450b3e985d39c33d47c72b4d52ba80"
+        }
+      }
+    },
+    "s500_0020": {
+      "packet_sha256": "5535c7e090f75c90821edfb5c2bc354fb68e043f312651529b855cca63be9444",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0020",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible quy định cụ thể trường hợp kiểm định lại ngay trong ngày thì giá dịch vụ mỗi lần kiểm định lại thu tối đa bằng 50% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm, đáp ứng trọn vẹn câu hỏi.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-025cca9a7c9ef6a290df-a0.json",
+            "prompt_sha256": "025cca9a7c9ef6a290df16e487fff8becc2f2b4943eaaf86381f6309d61271f6",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "b863d85f76cb1f4a0c9ed9c9e2c9784042450b3e985d39c33d47c72b4d52ba80"
+        }
+      }
+    },
+    "s500_0021": {
+      "packet_sha256": "5e561ce56b2b890cd1171e1f72c85f6443fc3d554f2a76228573c4c68ad6ce27",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0021",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible tại Điều 9 nêu đầy đủ các nguồn thu sau khi nộp vào ngân sách nhà nước gồm khoản thu tiền xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và tiền đấu giá biển số xe.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-025cca9a7c9ef6a290df-a0.json",
+            "prompt_sha256": "025cca9a7c9ef6a290df16e487fff8becc2f2b4943eaaf86381f6309d61271f6",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "b863d85f76cb1f4a0c9ed9c9e2c9784042450b3e985d39c33d47c72b4d52ba80"
+        }
+      }
+    },
+    "s500_0022": {
+      "packet_sha256": "258c2411bd7a43a56e9d2eb3e89d1131add6d518094e28c151fd44ab80395d9f",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0022",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nội dung source_visible nêu rõ mục đích tạm giữ phương tiện trước khi ra quyết định xử phạt là để ngăn chặn ngay hành vi vi phạm hành chính, hoàn toàn đáp ứng yêu cầu của câu hỏi và required_facts.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-2500d19015a79db811b8-a0.json",
+            "prompt_sha256": "2500d19015a79db811b83aa8a2aa3ee0494145d4d362c9ead2abbf0de2297ce1",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "96ba46857abd2de2dd8285e484c84c67c553dabe76adf870b51416c2d80c820e"
+        }
+      }
+    },
+    "s500_0023": {
+      "packet_sha256": "3f75ed9cad6bfb7964e48f2472d9056d0275da8dd2ddb5e3f3518e122d828afa",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0023",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible quy định rõ ràng rằng trong trường hợp cần thiết, Giám đốc Công an cấp tỉnh quyết định và thông báo công khai việc tổ chức tiếp nhận đăng ký xe ngoài giờ làm việc, ngày nghỉ, ngày lễ. Câu trả lời chính xác và đầy đủ.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-2500d19015a79db811b8-a0.json",
+            "prompt_sha256": "2500d19015a79db811b83aa8a2aa3ee0494145d4d362c9ead2abbf0de2297ce1",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "96ba46857abd2de2dd8285e484c84c67c553dabe76adf870b51416c2d80c820e"
+        }
+      }
+    },
+    "s500_0024": {
+      "packet_sha256": "15395ec2ccffb6d0d478fb9454c72087007415925ad5bf296cb4425c9b7da143",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0024",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nội dung tại điểm b khoản 1 trong source_visible nêu rõ: trường hợp không đầy đủ thì hướng dẫn chủ xe hoàn thiện hồ sơ; trường hợp hồ sơ và các điều kiện đáp ứng thì lập giấy hẹn lịch kiểm định gửi cho chủ xe và lập phiếu kiểm soát kiểm định. Mọi nội dung yêu cầu đều được hỗ trợ đầy đủ.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-2500d19015a79db811b8-a0.json",
+            "prompt_sha256": "2500d19015a79db811b83aa8a2aa3ee0494145d4d362c9ead2abbf0de2297ce1",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "96ba46857abd2de2dd8285e484c84c67c553dabe76adf870b51416c2d80c820e"
+        }
+      }
+    },
+    "s500_0026": {
+      "packet_sha256": "1dd227b0198adad660f13976cbaac0f30695b2d20d39dddd5ba76ee80ddacb78",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0026",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible cung cấp đầy đủ và trực tiếp trường hợp loại trừ trách nhiệm xây dựng đường gom của chủ đầu tư khu công nghiệp, khu đô thị (đã có đường gom, đường bên đáp ứng lưu lượng xe thiết kế hoặc không cần phải xây dựng đường gom).",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-a8f5d5bf50a2e7630e3a-a0.json",
+            "prompt_sha256": "a8f5d5bf50a2e7630e3af31465bf9591dd62089fa7b4b693d7e16be3494221a7",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "ac7a042d0828b22ec73afeda46c1c415477b6ff95e35bdf701f105dc110af3cc"
+        }
+      }
+    },
+    "s500_0028": {
+      "packet_sha256": "2e6a60b4018540b576023ab5202bf5b8c1b93616712544766c377f1d7e83f7b7",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0028",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible quy định cụ thể và đầy đủ điều kiện để kết quả kiểm tra kiến thức pháp luật đối với từng hạng GPLX được công nhận đạt yêu cầu (có số điểm bằng với điểm sát hạch lý thuyết đạt yêu cầu tương ứng theo quy định của Bộ trưởng Bộ Công an).",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-a8f5d5bf50a2e7630e3a-a0.json",
+            "prompt_sha256": "a8f5d5bf50a2e7630e3af31465bf9591dd62089fa7b4b693d7e16be3494221a7",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "ac7a042d0828b22ec73afeda46c1c415477b6ff95e35bdf701f105dc110af3cc"
+        }
+      }
+    },
+    "s500_0030": {
+      "packet_sha256": "fde1707fafe9aaf46b390d20d94887754d1d849ee0f300e79984afddcbfc96bd",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0030",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible nêu rõ thời hạn có giá trị của chứng nhận đăng ký xe tạm thời (15 ngày) và điều kiện gia hạn (được gia hạn một lần tối đa không quá 15 ngày) đối với trường hợp xe làm thủ tục thu hồi để chuyển quyền sở hữu.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-a8f5d5bf50a2e7630e3a-a0.json",
+            "prompt_sha256": "a8f5d5bf50a2e7630e3af31465bf9591dd62089fa7b4b693d7e16be3494221a7",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "ac7a042d0828b22ec73afeda46c1c415477b6ff95e35bdf701f105dc110af3cc"
+        }
+      }
+    },
+    "s500_0032": {
+      "packet_sha256": "b8b2c6fd8091b68933b9242d1c26e4ef1fb48b9488bd8cbe8ee94795edbb77a4",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0032",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Câu trả lời nêu đầy đủ và chính xác tất cả các nội dung Cảnh sát giao thông có quyền dừng phương tiện để kiểm tra căn cứ theo điểm a khoản 5 Điều 65 trong source_visible.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-2fab8195e038c96779ce-a0.json",
+            "prompt_sha256": "2fab8195e038c96779cea92b26692dce314956d90bb4aea7ab4d6d7f04b63e8d",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "3e284aaf440726aadee7243aa16e767e435d429d51df9be9132cdfef156f5779"
+        }
+      }
+    },
+    "s500_0033": {
+      "packet_sha256": "0178bb12aa2f7bac27ee9a2a4192a1ddb2e98b240e337c9ae29ebfe2c8e3d75d",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0033",
+            "supported": false,
+            "complete_scope": false,
+            "reason": "Không có nội dung câu trả lời (answer nhận giá trị null) để đáp ứng các thông tin được hỏi trong query.",
+            "defect": "Câu trả lời bị bỏ trống (null)"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-2fab8195e038c96779ce-a0.json",
+            "prompt_sha256": "2fab8195e038c96779cea92b26692dce314956d90bb4aea7ab4d6d7f04b63e8d",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "3e284aaf440726aadee7243aa16e767e435d429d51df9be9132cdfef156f5779"
+        }
+      }
+    },
+    "s500_0034": {
+      "packet_sha256": "47fd5410fdeefbb63255436c93ae965bed5c56c736cd2b86fd35d1e4453c96ed",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0034",
+            "supported": false,
+            "complete_scope": false,
+            "reason": "Không có nội dung câu trả lời (answer nhận giá trị null) để đáp ứng các thông tin được hỏi trong query.",
+            "defect": "Câu trả lời bị bỏ trống (null)"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-2fab8195e038c96779ce-a0.json",
+            "prompt_sha256": "2fab8195e038c96779cea92b26692dce314956d90bb4aea7ab4d6d7f04b63e8d",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "3e284aaf440726aadee7243aa16e767e435d429d51df9be9132cdfef156f5779"
+        }
+      }
+    },
+    "s500_0035": {
+      "packet_sha256": "d508421bf4edb6ed88c3368b33a183d9353fcbce716d1d0577c7e2127297e095",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0035",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nội dung source_visible quy định rõ ràng và đầy đủ rằng khi máy tính tại nơi kiểm tra chưa kết nối mạng WAN, cơ quan có thẩm quyền kiểm tra sử dụng thiết bị có chức năng lưu trữ thông tin bảo đảm an ninh, an toàn để lưu trữ thông tin của người dự kiểm tra.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-99473b676400bf169da0-a0.json",
+            "prompt_sha256": "99473b676400bf169da0750894571ba37b97bb63cd983218201a3bff05d20f5c",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "18ab53cfe3e4f575fea9eecf68ec88c8ba5cdb8a664469c51019efbb20d73143"
+        }
+      }
+    },
+    "s500_0036": {
+      "packet_sha256": "bfc764a8e39d6c943d9db23c1bdc6de2e6db8c1444c42890deb0193c62068dfc",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0036",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nội dung source_visible nêu rõ mức phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với cơ sở đào tạo lái xe sử dụng xe tập lái không có giấy phép xe tập lái.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-99473b676400bf169da0-a0.json",
+            "prompt_sha256": "99473b676400bf169da0750894571ba37b97bb63cd983218201a3bff05d20f5c",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "18ab53cfe3e4f575fea9eecf68ec88c8ba5cdb8a664469c51019efbb20d73143"
+        }
+      }
+    },
+    "s500_0037": {
+      "packet_sha256": "128b0c05e2d3d5a0a79ae0ea9d8afd126f16410045840ad3060b598e650bf33c",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0037",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nội dung source_visible liệt kê đầy đủ các đặc điểm cơ bản của xe cần ghi trong quyết định tịch thu: Nhãn hiệu, số loại, loại xe, số máy, số khung, dung tích xi lanh, năm sản xuất (đối với xe quy định niên hạn sử dụng).",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-99473b676400bf169da0-a0.json",
+            "prompt_sha256": "99473b676400bf169da0750894571ba37b97bb63cd983218201a3bff05d20f5c",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "18ab53cfe3e4f575fea9eecf68ec88c8ba5cdb8a664469c51019efbb20d73143"
+        }
+      }
+    },
+    "s500_0038": {
+      "packet_sha256": "d72313c31ea964e5cfa4fc1bee8f2af16e5c5bd516773888aee438579043f788",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0038",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nguồn hiển thị quy định rõ đơn vị đăng kiểm sử dụng hóa đơn cung ứng dịch vụ theo Nghị định số 123/2020/NĐ-CP và Thông tư số 78/2021/TT-BTC, đáp ứng đầy đủ nội dung câu hỏi.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-17f15b505fbc8a51831a-a0.json",
+            "prompt_sha256": "17f15b505fbc8a51831a6b75f5e59e2503e3cd949659b55f8f45033261dec522",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "872c19c8832bc6cd74c1bee74a322e4448063c7cc56b3e875b25765ed041c86d"
+        }
+      }
+    },
+    "s500_0039": {
+      "packet_sha256": "898cc5447233f65448bc53e9668c425704b954c39a5324c8dec7716894058f46",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0039",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nguồn hiển thị nêu rõ trong trường hợp cần thiết, cơ quan Cảnh sát giao thông thực hiện các biện pháp chỉ huy, điều khiển giao thông đường bộ quy định tại Điều 74 hoặc tạm thời đình chỉ hoạt động giao thông tuyến đường nếu thấy không bảo đảm trật tự, an toàn giao thông đường bộ.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-17f15b505fbc8a51831a-a0.json",
+            "prompt_sha256": "17f15b505fbc8a51831a6b75f5e59e2503e3cd949659b55f8f45033261dec522",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "872c19c8832bc6cd74c1bee74a322e4448063c7cc56b3e875b25765ed041c86d"
+        }
+      }
+    },
+    "s500_0040": {
+      "packet_sha256": "abeb026e6fc92473fd0443b337ebee2abd794ac9b34421762cb7e17505b7cfad",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0040",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nguồn hiển thị tại điểm a khoản 3 nêu đầy đủ các công việc tổ chức, cá nhân thẩm định an toàn giao thông đường bộ phải thực hiện sau khi nhận báo cáo thẩm tra trước khi đưa đường bộ xây dựng mới, nâng cấp, cải tạo vào khai thác.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-17f15b505fbc8a51831a-a0.json",
+            "prompt_sha256": "17f15b505fbc8a51831a6b75f5e59e2503e3cd949659b55f8f45033261dec522",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "872c19c8832bc6cd74c1bee74a322e4448063c7cc56b3e875b25765ed041c86d"
+        }
+      }
+    },
+    "s500_0041": {
+      "packet_sha256": "d9d8b632bddc9903b24a1b38890e04055d2d6e44bd95c5cccd53127a581e1bb2",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0041",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible nêu rõ quy định đối với xe máy chuyên dùng kiểm định không đạt tiêu chuẩn khi kiểm định lại cùng ngày (trong giờ làm việc) với lần đầu: miễn thu đối với lần 1 và 2; từ lần thứ 3 trở đi thu bằng 50% mức giá quy định tại Biểu 2.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-42a7644985d20a522b8f-a0.json",
+            "prompt_sha256": "42a7644985d20a522b8fb076783adea69d66f59c279a0a7722086c28d680eac6",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "c2693033ac979e82aee619ee50236aaa2f8a040810c6e173f7ad1acf5a319c5b"
+        }
+      }
+    },
+    "s500_0043": {
+      "packet_sha256": "d641af7cdddc7f91a4afa860377b6c94d6fe80d132a0f837c17bdd851c39d752",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0043",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible cung cấp đầy đủ và chính xác mức phạt từ 10.000.000 đồng đến 15.000.000 đồng đối với cơ sở thử nghiệm khi có từ 02 lượt đăng kiểm viên trở lên bị xử phạt theo quy định trong thời hạn 12 tháng tính từ lần bị xử phạt đầu tiên.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-42a7644985d20a522b8f-a0.json",
+            "prompt_sha256": "42a7644985d20a522b8fb076783adea69d66f59c279a0a7722086c28d680eac6",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "c2693033ac979e82aee619ee50236aaa2f8a040810c6e173f7ad1acf5a319c5b"
+        }
+      }
+    },
+    "s500_0044": {
+      "packet_sha256": "c031b135dc79661e27ef9b3714bb9e69a0953391b4d9e832a94e4a6d4005a259",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0044",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible quy định rõ ràng cả hai nội dung được hỏi: giấy hẹn cấp cho người đang sử dụng xe có giá trị trong 30 ngày và cơ quan đăng ký xe phải gửi thông báo cho chủ xe trong thời hạn 02 ngày làm việc.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-42a7644985d20a522b8f-a0.json",
+            "prompt_sha256": "42a7644985d20a522b8fb076783adea69d66f59c279a0a7722086c28d680eac6",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "c2693033ac979e82aee619ee50236aaa2f8a040810c6e173f7ad1acf5a319c5b"
+        }
+      }
+    },
+    "s500_0048": {
+      "packet_sha256": "2237f9b92aaee982f92041fd4427b8339de0255917f702edc6b4938dfd92cacd",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0048",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nội dung đoạn trích nêu rõ các chi phí phát sinh thêm khi kiểm định ngoài cơ sở đăng kiểm được xác định trên cơ sở chi phí phát sinh thực tế của cơ sở đăng kiểm, phù hợp với quy định hiện hành.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-40f32e0b0ddb3c3a0bd3-a0.json",
+            "prompt_sha256": "40f32e0b0ddb3c3a0bd3b411065ae904be8818b484801d09b310b8957e18ccec",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "b21588311b6fac17de6d13f047221dfbbf7358ca34b7281c6417dafdfca8c8b8"
+        }
+      }
+    },
+    "s500_0053": {
+      "packet_sha256": "1e6debeda5015e78ba502658b5dd56850cebf87c98d66eeff5e7b1b88e84b6e0",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0053",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Đoạn trích quy định rõ trong vòng 05 ngày kể từ ngày nhận được đề nghị của cơ sở đăng kiểm, Sở Giao thông vận tải tiến hành kiểm tra và lập biên bản hủy bỏ theo mẫu quy định.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-40f32e0b0ddb3c3a0bd3-a0.json",
+            "prompt_sha256": "40f32e0b0ddb3c3a0bd3b411065ae904be8818b484801d09b310b8957e18ccec",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "b21588311b6fac17de6d13f047221dfbbf7358ca34b7281c6417dafdfca8c8b8"
+        }
+      }
+    },
+    "s500_0054": {
+      "packet_sha256": "2f66c886aae231a5c499784c8e0da3aed452325cb21ee87b24bf7755167a3c88",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0054",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Đoạn trích thể hiện đầy đủ quy định người điều khiển phương tiện gây tai nạn phải ở lại hiện trường cho đến khi người của cơ quan Công an đến, và nếu thuộc trường hợp rời đi do cấp cứu hoặc bị đe dọa thì phải đến trình báo ngay cơ quan Công an hoặc Ủy ban nhân dân nơi gần nhất.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-40f32e0b0ddb3c3a0bd3-a0.json",
+            "prompt_sha256": "40f32e0b0ddb3c3a0bd3b411065ae904be8818b484801d09b310b8957e18ccec",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "b21588311b6fac17de6d13f047221dfbbf7358ca34b7281c6417dafdfca8c8b8"
+        }
+      }
+    },
+    "s500_0045": {
+      "packet_sha256": "e0481aacf4db3e091a7848695d00c92178a9f60dc86994556b27b8010545b34b",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0045",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Source visible directly and fully supports all required facts for the specific case where a vehicle only has an appointment paper for registration, detailing that the inspection station issues the inspection stamp and an appointment paper (Form 01, Appendix VI) and only issues the inspection certificate upon presentation of vehicle registration documents.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-89e470049244ada1f0d3-a0.json",
+            "prompt_sha256": "89e470049244ada1f0d3dadfa49e5145fd88a8934a68d1a0a9c25ede375bcb7e",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "a1ebaad79cb1567951da84e2c314806fcd8fa15c3fb0e40155c2c9646866807b"
+        }
+      }
+    },
+    "s500_0046": {
+      "packet_sha256": "0d1592a60b8cbc8e5a75d873c7cd6f5f44fdf6c73d7b7fe810447130d9ffd2ed",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0046",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Source visible explicitly supports point e stating that investigation and resolution of traffic accidents without suspected criminal signs includes tracing the vehicles and drivers involved in causing the accident. The answer accurately covers the scope of the question.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-89e470049244ada1f0d3-a0.json",
+            "prompt_sha256": "89e470049244ada1f0d3dadfa49e5145fd88a8934a68d1a0a9c25ede375bcb7e",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "a1ebaad79cb1567951da84e2c314806fcd8fa15c3fb0e40155c2c9646866807b"
+        }
+      }
+    },
+    "s500_0047": {
+      "packet_sha256": "ac24a0d3815b55a0f79774d9e49e1d0b91c9dc94f9a56e2176cfb8c8e956ee15",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0047",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Source visible explicitly specifies the minimum distance requirement of 1.0 meter from the foundation/outer edge of crest ditches or retaining walls when constructing/installing billboards within the road safety corridor.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-89e470049244ada1f0d3-a0.json",
+            "prompt_sha256": "89e470049244ada1f0d3dadfa49e5145fd88a8934a68d1a0a9c25ede375bcb7e",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "a1ebaad79cb1567951da84e2c314806fcd8fa15c3fb0e40155c2c9646866807b"
+        }
+      }
+    },
+    "s500_0060": {
+      "packet_sha256": "b675ffa25c319a97c3d17fd86170c60b190d19b49f014b97d15fb2c245e8a375",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0060",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible nêu rõ trường hợp tem kiểm định bị mất và đã được đăng thông tin báo mất trên phần mềm, sau 15 ngày kể từ ngày đăng cảnh báo nếu không tìm thấy thì chủ xe mang giấy tiếp nhận đến cơ sở đăng kiểm để được cấp lại giấy chứng nhận và tem kiểm định trong ngày.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-19c9f707acb8863a45bb-a0.json",
+            "prompt_sha256": "19c9f707acb8863a45bb340d32d4edc33d653506a55f8f5338bc14987451b250",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "ebd52f3d9c677175ed357dbc8dc85c1ce5545a29e49b18fc34ff718e19510697"
+        }
+      }
+    },
+    "s500_0061": {
+      "packet_sha256": "3ec311fd456eaf3139b0c6c49421fd12275c6f8485ad473f380de2bef394a019",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0061",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible quy định cụ thể việc nối xe kéo với xe được kéo phải bảo đảm chắc chắn, an toàn; trường hợp hệ thống hãm của xe được kéo không còn hiệu lực thì xe kéo nhau phải nối bằng thanh nối cứng.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-19c9f707acb8863a45bb-a0.json",
+            "prompt_sha256": "19c9f707acb8863a45bb340d32d4edc33d653506a55f8f5338bc14987451b250",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "ebd52f3d9c677175ed357dbc8dc85c1ce5545a29e49b18fc34ff718e19510697"
+        }
+      }
+    },
+    "s500_0062": {
+      "packet_sha256": "b877573c1525c1afcbf77173ce31c9544adf16d8bb38eedd6232db0c03bdcf41",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0062",
+            "supported": false,
+            "complete_scope": false,
+            "reason": "source_visible chỉ đề cập điều kiện đối với 'Học viên' một cách chung chung, hoàn toàn không chứa cụm từ hoặc bối cảnh chứng minh quy định này áp dụng cho 'đào tạo thẩm tra viên an toàn giao thông đường bộ'. Bối cảnh bắt buộc nằm ngoài source_visible.",
+            "defect": "Thiếu bối cảnh/chủ thể áp dụng trong source_visible: không có căn cứ thể hiện quy định áp dụng cho học viên tham gia đào tạo thẩm tra viên an toàn giao thông đường bộ."
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-19c9f707acb8863a45bb-a0.json",
+            "prompt_sha256": "19c9f707acb8863a45bb340d32d4edc33d653506a55f8f5338bc14987451b250",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "ebd52f3d9c677175ed357dbc8dc85c1ce5545a29e49b18fc34ff718e19510697"
+        }
+      }
+    },
+    "s500_0055": {
+      "packet_sha256": "9ff363255fd03f72bbc800bcd4611cfe55ab6e4f16f0fc5a91415dc100ea69b8",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0055",
+            "supported": false,
+            "complete_scope": false,
+            "reason": "Điều kiện/ngữ cảnh 'khi nhà đầu tư hiện hữu đề xuất điều chỉnh dự án' được quy định tại khoản 1 Điều 47 (nằm ở sibling_context), không xuất hiện trong source_visible nên không đủ căn cứ để khẳng định quy định tại điểm b khoản 2 áp dụng cho trường hợp này.",
+            "defect": "Thiếu ngữ cảnh điều kiện 'nhà đầu tư hiện hữu đề xuất điều chỉnh dự án' do nội dung này nằm ngoài source_visible (ở khoản 1 Điều 47)."
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-c93b5052a8b55b921b93-a0.json",
+            "prompt_sha256": "c93b5052a8b55b921b933efbcde36f265ab13d1c38d1f2953a73d376e8ca6e82",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "b3a631f182b6a8ecbf2c1e8c958baed420e7de0c2613a2ee090f04bc29227591"
+        }
+      }
+    },
+    "s500_0057": {
+      "packet_sha256": "0025a28de5dfcd4c5f8e23367e9d3612bd3fad89da28a7e33d693af88bb4153b",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0057",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible cung cấp đầy đủ cả phạm vi ngữ cảnh và nội dung gồm 2 phần kiểm tra kiến thức pháp luật để phục hồi điểm giấy phép lái xe: kiểm tra lý thuyết và kiểm tra mô phỏng các tình huống giao thông trên máy tính.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-c93b5052a8b55b921b93-a0.json",
+            "prompt_sha256": "c93b5052a8b55b921b933efbcde36f265ab13d1c38d1f2953a73d376e8ca6e82",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "b3a631f182b6a8ecbf2c1e8c958baed420e7de0c2613a2ee090f04bc29227591"
+        }
+      }
+    },
+    "s500_0058": {
+      "packet_sha256": "98268a16ef212b9e2283ed25d9b2485fb1578626316043072ac3ebc2035386e7",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0058",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible tại điểm i liệt kê đầy đủ toàn bộ các thiết bị, dụng cụ thuộc phạm vi áp dụng biện pháp buộc lắp đặt trên xe theo đúng quy định.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-c93b5052a8b55b921b93-a0.json",
+            "prompt_sha256": "c93b5052a8b55b921b933efbcde36f265ab13d1c38d1f2953a73d376e8ca6e82",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "b3a631f182b6a8ecbf2c1e8c958baed420e7de0c2613a2ee090f04bc29227591"
+        }
+      }
+    },
+    "s500_0064": {
+      "packet_sha256": "b115016b32309ec33673a5d44fecd23ef648f3c0f9cba3957e3fc632a061158d",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0064",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nội dung câu trả lời hoàn toàn chính xác và đầy đủ theo source_visible: tiêu chuẩn về Giấy phép lái xe (tương ứng với hạng xe sát hạch từ 03 năm trở lên kể từ ngày cấp, còn điểm, còn thời hạn sử dụng) và cơ quan có thẩm quyền cấp thẻ sát hạch viên (Cục Cảnh sát giao thông sau khi tham gia tập huấn nghiệp vụ).",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-aea130c18e628919bad3-a0.json",
+            "prompt_sha256": "aea130c18e628919bad34694c2f8ad04868afb66afed932ac7a52d9631289f2f",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "6aa34ca99b37e35c3bf9d2244c66eacd7eca3ded9ef1006b08d5c7a209990d2e"
+        }
+      }
+    },
+    "s500_0065": {
+      "packet_sha256": "a8fe042b2c43c1a32e859b76b6b4b017b1cbf63e22a2a90716ac7ba65ee96c2d",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0065",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nội dung câu trả lời khớp chính xác với source_visible tại khoản 3 điểm đ Điều 40: mức phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với cơ sở thử nghiệm, chứng nhận có từ 02 lượt đăng kiểm viên trở lên bị xử phạt trong 12 tháng tính từ lần đầu tiên.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-aea130c18e628919bad3-a0.json",
+            "prompt_sha256": "aea130c18e628919bad34694c2f8ad04868afb66afed932ac7a52d9631289f2f",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "6aa34ca99b37e35c3bf9d2244c66eacd7eca3ded9ef1006b08d5c7a209990d2e"
+        }
+      }
+    },
+    "s500_0067": {
+      "packet_sha256": "ecf81cdb6b59410400a1148530c0182eb68808fcfff8b7c2baa31a1e6323924f",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0067",
+            "supported": false,
+            "complete_scope": false,
+            "reason": "Câu trả lời không có nội dung (null) dù source_visible đã nêu rõ quy định giải quyết đối với hồ sơ đã nộp tại Sở Giao thông vận tải trước ngày Nghị định có hiệu lực là thực hiện theo Nghị định số 139/2018/NĐ-CP (được sửa đổi, bổ sung bởi Nghị định 30/2023/NĐ-CP và Nghị định 121/2024/NĐ-CP).",
+            "defect": "Câu trả lời bị bỏ trống (null), không đáp ứng yêu cầu câu hỏi."
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-aea130c18e628919bad3-a0.json",
+            "prompt_sha256": "aea130c18e628919bad34694c2f8ad04868afb66afed932ac7a52d9631289f2f",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "6aa34ca99b37e35c3bf9d2244c66eacd7eca3ded9ef1006b08d5c7a209990d2e"
+        }
+      }
+    },
+    "s500_0073": {
+      "packet_sha256": "e73174d740ec679307bae63ee35a97bc799c53b414770af7923ba3bd88d99edf",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0073",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nguồn trích dẫn quy định trực tiếp và đầy đủ rằng Công an cấp huyện có trách nhiệm đặt in biểu mẫu cho Công an cấp xã.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-35e22681ef940cb80474-a0.json",
+            "prompt_sha256": "35e22681ef940cb80474e5be6509af0d4453075279e51dff17737cf6f79f68b4",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "076b55dce87601c1bacf7cd05be0b14ffe626b45d725991c5a0928ad7c865a1d"
+        }
+      }
+    },
+    "s500_0074": {
+      "packet_sha256": "bad087f6a9351c4ff7e51bbeafc54307cf0b15c6aaa4b96c3c61311ec466633c",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0074",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nguồn trích dẫn nêu rõ đối với xe quá tải trọng, quá khổ thì cơ sở đăng kiểm chỉ cấp giấy chứng nhận kiểm định, không cấp tem kiểm định; đồng thời nêu cụ thể nội dung phải ghi tại mục ghi chú của giấy chứng nhận kiểm định.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-35e22681ef940cb80474-a0.json",
+            "prompt_sha256": "35e22681ef940cb80474e5be6509af0d4453075279e51dff17737cf6f79f68b4",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "076b55dce87601c1bacf7cd05be0b14ffe626b45d725991c5a0928ad7c865a1d"
+        }
+      }
+    },
+    "s500_0075": {
+      "packet_sha256": "d76e56ae1c7cb101b1f1d277d8454377a74b6a47e9a706b95510d11a381ad38e",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0075",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Nguồn trích dẫn thể hiện rõ trách nhiệm của Bộ Giao thông vận tải liên quan đến thiết bị an toàn cho trẻ em là ban hành quy chuẩn kỹ thuật quốc gia về thiết bị an toàn cho trẻ em quy định tại khoản 3 Điều 10 của Luật.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-35e22681ef940cb80474-a0.json",
+            "prompt_sha256": "35e22681ef940cb80474e5be6509af0d4453075279e51dff17737cf6f79f68b4",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "076b55dce87601c1bacf7cd05be0b14ffe626b45d725991c5a0928ad7c865a1d"
+        }
+      }
+    },
+    "s500_0068": {
+      "packet_sha256": "6423168a7ff8f0b4cd49da80a29dff22e32c8b54634cb86100927c783c5e864f",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0068",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible nêu rõ đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm thì kiểm tra nồng độ cồn, chất ma túy, các chất kích thích khác mà pháp luật cấm sử dụng đối với người điều khiển phương tiện liên quan.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-1976b93200c995bb18da-a0.json",
+            "prompt_sha256": "1976b93200c995bb18da495ce54bc6198dc0b7547c2306ce4dcf13fef7a8288c",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "624172d42f8a6c5c5219741123f93d0b74f00713a5f393b9aec20ba535f34fe9"
+        }
+      }
+    },
+    "s500_0071": {
+      "packet_sha256": "241f16a447354cbb0692c09dbdce6064cb8ebd6c85da0f3c22f389bda5363347",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0071",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible cung cấp đầy đủ tiêu chuẩn về Giấy phép lái xe của sát hạch viên thuộc Cảnh sát giao thông gồm: tương ứng với hạng xe sát hạch từ 03 năm trở lên kể từ ngày cấp, còn điểm, còn thời hạn sử dụng.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-1976b93200c995bb18da-a0.json",
+            "prompt_sha256": "1976b93200c995bb18da495ce54bc6198dc0b7547c2306ce4dcf13fef7a8288c",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "624172d42f8a6c5c5219741123f93d0b74f00713a5f393b9aec20ba535f34fe9"
+        }
+      }
+    },
+    "s500_0072": {
+      "packet_sha256": "adeea73e7bde75a88254bd776ee9dda721428a5e82ab3c4e9b40618c6eb0eaa7",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0072",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible quy định cụ thể mức phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người điều khiển xe máy chuyên dùng không có bằng (hoặc chứng chỉ) điều khiển xe máy chuyên dùng.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-1976b93200c995bb18da-a0.json",
+            "prompt_sha256": "1976b93200c995bb18da495ce54bc6198dc0b7547c2306ce4dcf13fef7a8288c",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "624172d42f8a6c5c5219741123f93d0b74f00713a5f393b9aec20ba535f34fe9"
+        }
+      }
+    },
+    "s500_0082": {
+      "packet_sha256": "49ce06fe55ab9892c5209e09269e06d2fbf9f030e1a6adfc43144f81615c389d",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0082",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Văn bản hiển thị quy định rõ ràng rằng trong trường hợp Giám đốc Công an cấp tỉnh quyết định việc huy động thì Phòng Cảnh sát giao thông có trách nhiệm xây dựng kế hoạch tuần tra, kiểm soát.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-3e0e380acb39dda88b64-a0.json",
+            "prompt_sha256": "3e0e380acb39dda88b6449fbe9599853abb4f846fd7d4d995f5169edf3d6c26b",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "7a05e155f81e35a0081bb21f1a36cda276e3b53aa800f469458207e1c474a97a"
+        }
+      }
+    },
+    "s500_0083": {
+      "packet_sha256": "8a3ca3b77ce0e8125ff2c2f9f6e77f55ab3ea03046c58be0bf89e69168ab5c5b",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0083",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Văn bản hiển thị cung cấp đầy đủ các thành phần cấu tạo nên số hiệu đường xã, bao gồm chữ 'ĐX.', tiếp theo là số tự nhiên của đường cần đặt và chữ cái nếu có.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-3e0e380acb39dda88b64-a0.json",
+            "prompt_sha256": "3e0e380acb39dda88b6449fbe9599853abb4f846fd7d4d995f5169edf3d6c26b",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "7a05e155f81e35a0081bb21f1a36cda276e3b53aa800f469458207e1c474a97a"
+        }
+      }
+    },
+    "s500_0084": {
+      "packet_sha256": "d23464c23d8db5c8f089fbd8a82c0bf341b43a7d803d8f1076c5ae0270887c82",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0084",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Văn bản hiển thị cung cấp đầy đủ căn cứ xác định mức giá kiểm định cho cả hai trường hợp: kiểm định riêng phần di chuyển (40%) hoặc phần nâng (60%) của thiết bị nâng theo Biểu 2, và cách tính giá đối với thiết bị, xe máy chuyên dùng có nhiều tính năng (tính theo tính năng có mức giá cao nhất).",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-3e0e380acb39dda88b64-a0.json",
+            "prompt_sha256": "3e0e380acb39dda88b6449fbe9599853abb4f846fd7d4d995f5169edf3d6c26b",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "7a05e155f81e35a0081bb21f1a36cda276e3b53aa800f469458207e1c474a97a"
+        }
+      }
+    },
+    "s500_0077": {
+      "packet_sha256": "8987f6d681bdcb91e0f83746957ea89cf00f37fdf97ba9f1804d566695e8a670",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0077",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Đoạn văn bản source_visible cung cấp đầy đủ và trực tiếp quy định tại điểm b khoản 8 Điều 3 rằng trường hợp xe cơ giới kiểm định lại vào ngày khác hoặc bởi cơ sở đăng kiểm khác thì giá dịch vụ kiểm định thu bằng 100% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-0203d2104ce84041732e-a0.json",
+            "prompt_sha256": "0203d2104ce84041732e39cc74ea3c9cb9435dba6373a8b16ea8c26e92fa37ff",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "decffca3371f8a0d0d45dcd1f61bb5804952d46b70e208ec15c4dd4940be387a"
+        }
+      }
+    },
+    "s500_0080": {
+      "packet_sha256": "1f36df7b4a21ee797fdbf334d2e7094076d9007c3067f0a68d4b335c3c537042",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0080",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Khoản 1 Điều 9 trong source_visible nêu rõ: trường hợp thực hiện đăng ký xe bằng dịch vụ công trực tuyến một phần mà không có ký số thì chủ xe in giấy khai đăng ký xe từ cổng dịch vụ công, ký, ghi rõ họ, tên và đóng dấu (nếu là cơ quan, tổ chức). Toàn bộ nội dung trả lời câu hỏi đều có sẵn.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-0203d2104ce84041732e-a0.json",
+            "prompt_sha256": "0203d2104ce84041732e39cc74ea3c9cb9435dba6373a8b16ea8c26e92fa37ff",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "decffca3371f8a0d0d45dcd1f61bb5804952d46b70e208ec15c4dd4940be387a"
+        }
+      }
+    },
+    "s500_0081": {
+      "packet_sha256": "d4ee7beb9e362c4b2649dca9a87ac04a8433db612007a3509c39efd2b33f5684",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0081",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "Khoản 1 Điều 7 trong source_visible xác định rõ ràng diện tích tối thiểu của khu vực kiểm định khí thải xe mô tô, xe gắn máy đối với cơ sở kiểm định cố định là 15 m² tương ứng với 01 phương tiện đo khí thải.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-0203d2104ce84041732e-a0.json",
+            "prompt_sha256": "0203d2104ce84041732e39cc74ea3c9cb9435dba6373a8b16ea8c26e92fa37ff",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "decffca3371f8a0d0d45dcd1f61bb5804952d46b70e208ec15c4dd4940be387a"
+        }
+      }
+    },
+    "s500_0089": {
+      "packet_sha256": "2512ac8f73b68a55a5d5c7e7251734516a99182931ecb1baaad919ca4e677147",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0089",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible cung cấp đầy đủ và trực tiếp các cơ sở thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ theo quy định tại khoản 1 Điều 8.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-76c114494b9c649213dc-a0.json",
+            "prompt_sha256": "76c114494b9c649213dc2dc3b423d4215a83386403969b0d2da2fb66a31b2d10",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "cd7acd803d3eccb0f1988ecf11b746157ce34777a256d1897e1b11b63f0a2701"
+        }
+      }
+    },
+    "s500_0090": {
+      "packet_sha256": "337ca23fc43b442f8660049a96c284e815f17854b1f328ed327d755ed2c240e7",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0090",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible nêu đầy đủ các quy định của pháp luật điều chỉnh nguồn tài chính để đầu tư, xây dựng, quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-76c114494b9c649213dc-a0.json",
+            "prompt_sha256": "76c114494b9c649213dc2dc3b423d4215a83386403969b0d2da2fb66a31b2d10",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "cd7acd803d3eccb0f1988ecf11b746157ce34777a256d1897e1b11b63f0a2701"
+        }
+      }
+    },
+    "s500_0091": {
+      "packet_sha256": "e814faf396fe80564a177ccd32617315572e564d0ff80ffa6036c14694ca1455",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0091",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible nêu rõ ràng đối với các loại thiết bị nâng, nếu chỉ kiểm định phần nâng thì giá thu bằng 60% mức giá quy định tại Biểu 2, trả lời chính xác và trọn vẹn câu hỏi.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-76c114494b9c649213dc-a0.json",
+            "prompt_sha256": "76c114494b9c649213dc2dc3b423d4215a83386403969b0d2da2fb66a31b2d10",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "cd7acd803d3eccb0f1988ecf11b746157ce34777a256d1897e1b11b63f0a2701"
+        }
+      }
+    },
+    "s500_0092": {
+      "packet_sha256": "f58ea097983c987c0e821f3bb1011806ed765f7857c7ff75a8c4f55ea0f3b041",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0092",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible nêu rõ máy tính để người dự kiểm tra sử dụng có kết nối mạng WAN Bộ Công an đến máy chủ đặt tại Cục Cảnh sát giao thông, đáp ứng đầy đủ yêu cầu của câu hỏi.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-a8df5a994f5418de1666-a0.json",
+            "prompt_sha256": "a8df5a994f5418de1666473c630c20b7b6409c3f0a05e24be277ddd1bddd47a6",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "24d8909272fa028a961e358fc7424907edc34cc6537f5406da47a9c6e69f8493"
+        }
+      }
+    },
+    "s500_0094": {
+      "packet_sha256": "da8a5e2e8e174fbff087f8f0bfff4363b8e3f08ed6a6e59a7c411ae42227dde0",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0094",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible cung cấp đầy đủ thông tin về thành phần hồ sơ đăng ký xe do cơ quan Thi hành án có quyết định bán để bảo đảm thi hành án và giấy tờ cần thiết (văn bản xác nhận của cơ quan thi hành án) khi xe đã đăng ký nhưng không còn chứng nhận đăng ký xe.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-a8df5a994f5418de1666-a0.json",
+            "prompt_sha256": "a8df5a994f5418de1666473c630c20b7b6409c3f0a05e24be277ddd1bddd47a6",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "24d8909272fa028a961e358fc7424907edc34cc6537f5406da47a9c6e69f8493"
+        }
+      }
+    },
+    "s500_0095": {
+      "packet_sha256": "c69ed220ec843ca3336c7c0d33e15a99c579e5b388d0d311ffbaf83785361fe6",
+      "attempts": {
+        "0": {
+          "verdict": {
+            "id": "s500_0095",
+            "supported": true,
+            "complete_scope": true,
+            "reason": "source_visible nêu cụ thể trường hợp cắt góc giấy chứng nhận kiểm định khi phương tiện không đạt do: khiếm khuyết, hư hỏng quan trọng (MaD) hoặc khiếm khuyết, hư hỏng nguy hiểm (DD), bao quát trọn vẹn câu hỏi.",
+            "defect": "none"
+          },
+          "valid": true,
+          "provenance": {
+            "raw": "raw/api-coverage-scope-a8df5a994f5418de1666-a0.json",
+            "prompt_sha256": "a8df5a994f5418de1666473c630c20b7b6409c3f0a05e24be277ddd1bddd47a6",
+            "model_requested": "ag/gemini-3.8-flash-high"
+          },
+          "raw_sha256": "24d8909272fa028a961e358fc7424907edc34cc6537f5406da47a9c6e69f8493"
+        }
+      }
+    }
+  }
+}

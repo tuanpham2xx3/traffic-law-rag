@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_bb9b4b9ebbdd41ccb131b2c6",
+        "relation": "distinct",
+        "reason": "The queries address different legal issues under Điều 4 Thông tư 08-VBHN-BTC-2023: one asks what must be done to re-inspect a vehicle that failed inspection (maintenance and repair), while the other asks about the fee calculation if re-inspection occurs more than 7 days later."
+      },
+      {
+        "id": "dedup_bbac62cf9915cae08741f735",
+        "relation": "distinct",
+        "reason": "The queries target different clauses of Điều 7 Nghị định 165/2024/NĐ-CP: one asks about the cases in which the Ministry of Construction decides to adjust national highways to local roads, while the other asks about the responsibilities of specific agencies (Cục Đường bộ Việt Nam and Sở Xây dựng) in preparing adjustment dossiers."
+      },
+      {
+        "id": "dedup_bc192514d3022e23b52b5e46",
+        "relation": "distinct",
+        "reason": "The queries address completely different subjects: one asks about safety/emission inspection of motorbikes, while the other asks about the procedure for temporarily seizing and suspending electronic licenses/certificates."
+      },
+      {
+        "id": "dedup_bc40953cf859f82534691be8",
+        "relation": "distinct",
+        "reason": "The queries involve different cases and rules under Điều 25 Thông tư 79/2024/TT-BCA: one concerns the applicable dossier regulations for specific categories of vehicles being revoked (tax-exempt, temporary import, zone expiration, etc.), whereas the other asks about the handling procedure and dossier exemption when vehicle registration/plates were issued illegally or with forged records."
+      },
+      {
+        "id": "dedup_bc68ecad8ab470ce36fa8791",
+        "relation": "distinct",
+        "reason": "The queries ask about different provisions of Điều 39 Luật Đường bộ 2024: one concerns mandatory EV charging facilities at rest stops and bus stations, while the other concerns the authorized purposes for using vehicle load control facilities."
+      },
+      {
+        "id": "dedup_bcb042ec62f04db198d69ffb",
+        "relation": "distinct",
+        "reason": "The queries cover distinct legal requirements under different laws: one addresses the cargo height limit relative to the truck bed when transporting bulk goods, whereas the other addresses the timing obligation for the cargo hirer to supply legal cargo documents to the carrier."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7739,
+    "completion_tokens": 666,
+    "total_tokens": 8405,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1041
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.98
+}

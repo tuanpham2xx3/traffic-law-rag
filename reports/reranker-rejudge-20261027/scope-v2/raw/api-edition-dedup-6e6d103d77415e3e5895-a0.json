@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_e259efea5aef29ffd3f8e88c",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi yêu cầu các nội dung khác nhau trong hoạt động điều tra, giải quyết tai nạn giao thông chưa xác định có dấu hiệu tội phạm theo Điều 83 Luật TTATGTĐB 2024: một bên hỏi về đối tượng bị truy tìm (điểm e khoản 2), bên còn lại hỏi về các đối tượng/giấy tờ/phương tiện bị tạm giữ (điểm c khoản 2)."
+      },
+      {
+        "id": "dedup_e26ace4f13a3a87788bda2df",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hướng đến hai chủ thể và nội dung công việc khác nhau theo Điều 34 Nghị định 165/2024/NĐ-CP: một bên hỏi về trách nhiệm của tổ chức, cá nhân thẩm định an toàn giao thông trên đường đang khai thác (khoản 3 điểm b), bên còn lại hỏi về nội dung so sánh tiêu chuẩn và mục đích phân tích dữ liệu của tư vấn thẩm tra an toàn giao thông (khoản 1 điểm b)."
+      },
+      {
+        "id": "dedup_e2709a12ec4f549d6bfb1a9c",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi điều chỉnh hai thủ tục và nội dung pháp lý hoàn toàn khác nhau theo Thông tư 79/2024/TT-BCA: một bên hỏi về trường hợp phải mang xe đến kiểm tra khi đổi đăng ký, biển số xe (Điều 20), bên còn lại hỏi về thời hạn giải quyết cấp chứng nhận thu hồi khi người đang sử dụng xe có chứng từ chuyển quyền sở hữu (Điều 32)."
+      },
+      {
+        "id": "dedup_e2a98f1cc5704546bfdf3ed6",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có nội dung và phạm vi hỏi hoàn toàn khác nhau: một bên hỏi về loại phương tiện được sử dụng trong kinh doanh vận tải hàng hóa bằng xe ô tô, bên còn lại hỏi về loại giấy tờ bắt buộc phải mang theo khi vận tải hàng hóa trên đường bộ bằng xe ô tô (khoản 3 Điều 61 Luật Đường bộ 2024)."
+      },
+      {
+        "id": "dedup_e3030d20c3c06bd839f0d92f",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi đề cập đến hai trường hợp và quy định giải quyết khác nhau tại Điều 25 Thông tư 79/2024/TT-BCA: một bên hỏi về giấy tờ bổ sung trong hồ sơ thu hồi của cơ quan đại diện ngoại giao/lãnh sự (khoản 1), bên còn lại hỏi về cách xử lý và việc có cần hồ sơ thu hồi không khi phát hiện cấp sai quy định hoặc làm giả hồ sơ xe (khoản 3)."
+      },
+      {
+        "id": "dedup_e307e04b059d79714a2e8b5f",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi về hai vấn đề hoàn toàn khác nhau trong Luật Đường bộ 2024: một bên hỏi về công trình bắt buộc phải có hệ thống sạc điện cho xe điện (Điều 39), bên còn lại hỏi về nội dung thống nhất và ngoại lệ khi thi công sửa chữa mặt cầu đường bộ đi chung với đường sắt (Điều 33)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8395,
+    "completion_tokens": 873,
+    "total_tokens": 9268,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1677
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 22.3
+}

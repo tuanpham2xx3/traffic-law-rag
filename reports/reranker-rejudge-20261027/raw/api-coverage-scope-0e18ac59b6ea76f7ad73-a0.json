@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0085",
+        "supported": false,
+        "complete_scope": false,
+        "reason": "Ngữ cảnh từ các khoản lân cận (khoản 3, 4, 6 Điều 7) cho thấy quy định này áp dụng riêng đối với Giấy phép lái xe trong Công an nhân dân/cán bộ, chiến sĩ, không phải giấy phép lái xe nói chung. Giới hạn phạm vi điều chỉnh thiết yếu này không nằm trong source_visible.",
+        "defect": "missing limiting context: quy định chỉ áp dụng cho giấy phép lái xe trong Công an nhân dân nhưng phạm vi này nằm ngoài source_visible"
+      },
+      {
+        "id": "s500_0087",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible nêu rõ ràng và đầy đủ: xe của người nước ngoài sinh sống và làm việc tại Việt Nam ghi thời hạn chứng nhận đăng ký xe theo thời hạn trên thẻ thường trú, thẻ tạm trú.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0088",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible quy định cụ thể đối với xe sản xuất, lắp ráp trong nước thì hồ sơ phương tiện cần lưu bản sao phiếu kiểm tra chất lượng xuất xưởng kèm theo bản sao giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe sản xuất, lắp ráp.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13278,
+    "completion_tokens": 380,
+    "total_tokens": 13658,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6049
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 53.05
+}

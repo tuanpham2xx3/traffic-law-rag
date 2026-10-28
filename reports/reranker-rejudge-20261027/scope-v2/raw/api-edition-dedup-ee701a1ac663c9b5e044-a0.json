@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_eb182c35eaca0f6b39b22f67",
+        "relation": "distinct",
+        "reason": "The left query asks whether bus stations, parking areas, and rest stops can combine investment/construction with commercial service activities under Article 39 of the Road Law 2024, whereas the right query asks whether vehicle rental and road traffic rescue services are classified as road transport support services under Article 71."
+      },
+      {
+        "id": "dedup_eb284a27990a959431f25d7a",
+        "relation": "distinct",
+        "reason": "The left query asks about the monetary fine for manufacturing/assembly facilities using non-compliant measurement equipment to inspect vehicles before dispatch, whereas the right query asks about the duration of the supplementary penalty of certificate revocation for motor vehicle inspection centers."
+      },
+      {
+        "id": "dedup_eb5bae4b3d58b33538f762ef",
+        "relation": "distinct",
+        "reason": "The left query inquires about which defects (MaD, DD) require an inspection center to cut the corner of an inspection certificate, while the right query inquires about the handling of expressway infrastructure components after safety and quality re-inspection."
+      },
+      {
+        "id": "dedup_eb6bb815ac0154406ad55c3c",
+        "relation": "distinct",
+        "reason": "The left query asks what contents an inspection certificate certifies for vehicles under Decree 166/2024/ND-CP, whereas the right query asks about origin documentation format and physical conditions for registering confiscated vehicles under Circular 79/2024/TT-BCA."
+      },
+      {
+        "id": "dedup_eb74781126160a6960c7dacf",
+        "relation": "distinct",
+        "reason": "The left query concerns the price rate applied when re-inspecting a vehicle on another day or at a different inspection facility, whereas the right query concerns the extra costs customers must pay when requesting vehicle inspection outside an inspection center."
+      },
+      {
+        "id": "dedup_ebf122fc54fc6d6fb71564c9",
+        "relation": "distinct",
+        "reason": "The left query asks about the regulated distance between adjacent kilometer posts under the Road Law 2024, whereas the right query asks whether advertising billboards may be installed at positions blocking monuments within the road safety corridor under Decree 165/2024/ND-CP."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7931,
+    "completion_tokens": 643,
+    "total_tokens": 8574,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1376
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.62
+}

@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0024::neg::f819b54a5f282992",
+        "support": "partial",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích xác nhận nếu hồ sơ không đầy đủ thì hướng dẫn chủ xe hoàn thiện (suy ra sự hỗ trợ cho sự kiện 0). Đối với sự kiện 1, đoạn trích chỉ nêu lập phiếu kiểm soát kiểm định mà không có thông tin về việc lập giấy hẹn lịch kiểm định."
+      },
+      {
+        "id": "s500_0024::neg::55a7c5fb19e04a6f",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc cấp giấy chứng nhận kiểm định và tem kiểm định, không đề cập đến việc xử lý hồ sơ chưa đầy đủ hoặc lập giấy hẹn, phiếu kiểm soát kiểm định khi nhận hồ sơ ngoài cơ sở."
+      },
+      {
+        "id": "s500_0024::neg::c8490b6edc459686",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về vị trí xây dựng biển quảng cáo trên hành lang an toàn đường bộ, không liên quan đến kiểm định xe."
+      },
+      {
+        "id": "s500_0026::neg::30d4cf9f421b8ddb",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích nêu rõ các trường hợp loại trừ trách nhiệm xây dựng đường gom bao gồm khi đã có đường gom/đường bên đáp ứng lưu lượng xe thiết kế hoặc trường hợp khác không cần phải xây dựng đường gom, đường bên."
+      },
+      {
+        "id": "s500_0026::neg::1f2f53d5108449f6",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ quy định về trách nhiệm của Ủy ban nhân dân các cấp trong việc tổ chức xây dựng đường gom, đường bên, không nêu trường hợp loại trừ trách nhiệm của chủ đầu tư khu công nghiệp, khu đô thị."
+      },
+      {
+        "id": "s500_0026::neg::c451765188863f38",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về đào tạo lái xe và giấy phép xe tập lái, không liên quan đến việc xây dựng đường gom."
+      },
+      {
+        "id": "s500_0028::neg::90113ca971a84e69",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về việc thoát nước công trình hạ tầng giao thông qua bất động sản liền kề, hoàn toàn không liên quan đến kiểm tra kiến thức pháp luật để cấp GPLX."
+      },
+      {
+        "id": "s500_0028::neg::369051972f07c01f",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về xây dựng đường gom, đường bên trong các dự án đường bộ, không liên quan đến sát hạch GPLX."
+      },
+      {
+        "id": "s500_0028::neg::ad0ce38d40c10dc8",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về đăng ký xe trực tuyến một phần, không liên quan đến kiểm tra lý thuyết hay kiến thức pháp luật đối với GPLX."
+      },
+      {
+        "id": "s500_0030::neg::4ffd0de8a047e73a",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thủ tục thu hồi đối với xe thiếu chứng từ chuyển quyền sở hữu và giấy hẹn sử dụng xe 30 ngày, không đề cập đến thời hạn 15 ngày và việc gia hạn đăng ký xe tạm thời."
+      },
+      {
+        "id": "s500_0030::neg::cf8aaa67e6247cac",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chỉ đề cập thủ tục thu hồi đối với xe tạm nhập, chuyển nhượng tại Việt Nam, không có quy định về thời hạn và việc gia hạn của chứng nhận đăng ký xe tạm thời."
+      },
+      {
+        "id": "s500_0030::neg::15af6a7e49c0f050",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về kế hoạch tuần tra kiểm soát giao thông đường bộ, hoàn toàn không liên quan đến thời hạn đăng ký xe tạm thời."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 10408,
+    "completion_tokens": 1516,
+    "total_tokens": 11924,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4532
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 46.27
+}

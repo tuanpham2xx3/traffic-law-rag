@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_64::khoan_3::0642",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 3 quy định rõ căn cứ pháp lý thực hiện các hệ thống thiết bị kiểm tra tải trọng, hệ thống giám sát an ninh trật tự ATGT và hệ thống quản lý CSDL TTATGT đường bộ theo Luật Trật tự, an toàn giao thông đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Quy định đầy đủ và chính xác căn cứ pháp lý thực hiện đối với 3 hệ thống nêu trên trực tiếp từ câu trích dẫn; nội dung này chưa được bao hàm trong các câu hỏi hiện có."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_7::khoan_1::diem_a::0043",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 1 điểm a quy định đầy đủ về thẩm quyền của Bộ Giao thông vận tải và các trường hợp cụ thể điều chỉnh quốc lộ thành đường địa phương.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Xác định chính xác thẩm quyền của Bộ Giao thông vận tải đối với việc điều chỉnh quốc lộ thành đường địa phương từ đoạn văn bản; nội dung này chưa được câu hỏi hiện có nào khai thác độc lập."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0221"
+            ],
+            "reason": "Nội dung quy định về các trường hợp điều chỉnh quốc lộ thành đường địa phương đã được bao hàm đầy đủ trong câu hỏi s500_0221."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12779,
+    "completion_tokens": 533,
+    "total_tokens": 13312,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1858
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 20.69
+}

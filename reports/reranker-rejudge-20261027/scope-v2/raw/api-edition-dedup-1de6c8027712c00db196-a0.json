@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_9d4f5be5680e756f0c97a320",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hướng đến hai chủ thể và hành vi vi phạm khác nhau (sử dụng xe tập lái không có giấy phép xe tập lái tại cơ sở đào tạo lái xe so với không có hệ thống âm thanh thông báo lỗi tại trung tâm sát hạch lái xe)."
+      },
+      {
+        "id": "dedup_9d6ca58eb1b67cfe59359617",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hoàn toàn khác nhau về chủ đề: một bên hỏi về xử lý tiền đấu giá biển số xe khi người trúng đấu giá qua đời, một bên hỏi về thủ tục nộp giấy tờ xin xác nhận hồ sơ xe khi chuyển nơi cư trú."
+      },
+      {
+        "id": "dedup_9d85c7b8d1aec51192c8afae",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi đề cập đến hai khung vi phạm quá tải khác nhau với mức phạt khác nhau: vượt quá tải trọng trên 20% đến 50% so với vượt quá tải trọng trên 50%."
+      },
+      {
+        "id": "dedup_9d956bd9be923536f45d1d9b",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi có nội dung và phạm vi khác nhau: một bên hỏi về điều khoản quy định áp dụng hồ sơ thu hồi cho nhóm xe miễn thuế/tạm nhập/khu kinh tế, bên kia hỏi về giấy tờ bổ sung cần có trong hồ sơ thu hồi xe ngoại giao/lãnh sự."
+      },
+      {
+        "id": "dedup_9dc546bc5f3ddd065d5e68d8",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi thuộc hai lĩnh vực khác nhau: một bên hỏi về cơ quan đặt in biểu mẫu đăng ký xe cho Công an cấp xã, bên kia hỏi về cơ quan lập kế hoạch tuần tra kiểm soát khi có quyết định huy động."
+      },
+      {
+        "id": "dedup_9ddef07ccdd8363c50a103f5",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi khác nhau về quy trình và tình huống: một bên hỏi về điều kiện kiểm định ngoài cơ sở đối với xe quá khổ, bên kia hỏi về bước tiếp theo khi tiếp nhận hồ sơ kiểm định trực tiếp hợp lệ tại cơ sở."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7794,
+    "completion_tokens": 532,
+    "total_tokens": 8326,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1141
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.42
+}

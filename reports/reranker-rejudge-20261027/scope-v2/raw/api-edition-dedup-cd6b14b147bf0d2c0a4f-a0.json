@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_bab7c1593e02b77d86381908",
+        "relation": "distinct",
+        "reason": "Left asks about the content of licensing, guidance, and inspection when repairing road bridge decks shared with railways, whereas right asks about the authorized uses of vehicle weight control stations on roads."
+      },
+      {
+        "id": "dedup_bae4c701fac86b55909a1f16",
+        "relation": "distinct",
+        "reason": "Left asks about the statutory time limit for issuing or changing vehicle registration certificates, while right asks how vehicle inspection centers issue stamps and inspection certificates when the vehicle owner only holds an appointment slip for registration."
+      },
+      {
+        "id": "dedup_bb036ed41bf969043e090e5a",
+        "relation": "distinct",
+        "reason": "Left inquires where the Department of Transport publishes lists of motor vehicle inspection centers and suspended inspectors, whereas right asks which legal documents govern applications for inspection center certificates submitted before the new decree's effective date."
+      },
+      {
+        "id": "dedup_bb46744f24e1e54ff126813e",
+        "relation": "distinct",
+        "reason": "Left asks about the time limit for the Department of Transport to inspect and record the destruction of damaged blank inspection certificates and inspection stickers, whereas right asks about the schedule and channel for an inspection center to apply for blank certificates and inspection stickers."
+      },
+      {
+        "id": "dedup_bb5d9d7f6f172cf4257e6784",
+        "relation": "distinct",
+        "reason": "Left asks whether a vehicle owner must change their license plate upon moving residence to another province, whereas right asks what documents must be submitted to obtain a vehicle record confirmation certificate when moving residence outside the managing authority's jurisdiction."
+      },
+      {
+        "id": "dedup_bb83d769472f25d1f6ca7936",
+        "relation": "distinct",
+        "reason": "Left asks about additional documentation needed when revoking registration and license plates for diplomatic/consular vehicles, whereas right asks about applicable laws and treaty precedence for foreign right-hand drive cars operating in Vietnam."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8150,
+    "completion_tokens": 462,
+    "total_tokens": 8612,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1614
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 37.45
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_7368dee53dac0843cdd78b92",
+        "relation": "distinct",
+        "reason": "Left asks about the authority of the Minister of Public Security regarding national technical regulations and vehicle load inspection equipment under the 2024 Road Traffic Order and Safety Law, whereas Right asks which agency is responsible for issuing technical regulations on child safety devices."
+      },
+      {
+        "id": "dedup_73aa855d48a6de13922592ba",
+        "relation": "distinct",
+        "reason": "Left asks about the price calculation for re-inspection of specialized machinery after more than 7 days, whereas Right asks about price calculations for lifting equipment (moving part vs. lifting part) and multi-feature specialized machinery."
+      },
+      {
+        "id": "dedup_73ac2494cdd8ea8d4b760cce",
+        "relation": "distinct",
+        "reason": "Left addresses driver's license point depletion and restoration conditions, whereas Right addresses conditions for existing intersections connecting directly to national highways without frontage roads."
+      },
+      {
+        "id": "dedup_73d9fcfd7ee65b5ca8ae05ec",
+        "relation": "distinct",
+        "reason": "Left asks about the maximum fee for same-day re-inspection of motor vehicles/specialized machinery, whereas Right asks about additional costs payable when requesting inspection outside the inspection facility."
+      },
+      {
+        "id": "dedup_73dd7bc8649d849aceedea4e",
+        "relation": "distinct",
+        "reason": "Left inquires about the service price for creating vehicle records for first-time inspection exempt motor vehicles, whereas Right asks about administrative penalties for vehicle manufacturing/assembly facilities using non-compliant measurement equipment."
+      },
+      {
+        "id": "dedup_73f529a2c29ba54f054277f7",
+        "relation": "distinct",
+        "reason": "Left asks what constitutes road infrastructure under the Road Law, whereas Right asks about the definition and objectives of road traffic control under the Law on Road Traffic Order and Safety."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7251,
+    "completion_tokens": 436,
+    "total_tokens": 7687,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1258
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.06
+}

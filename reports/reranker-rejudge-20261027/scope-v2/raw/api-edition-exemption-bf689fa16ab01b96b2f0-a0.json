@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "exemption_0194cd914bed0a0f97c8465d",
+        "no_hard_exemption": true,
+        "reason": "Trong phạm vi khai thác hữu hạn được cung cấp, toàn bộ 5 ứng viên đã được rà soát: hard_7f6858f8f85a5cee388fb039, hard_f3b69e6b34c529bd50503ba7 và hard_134ff3fe8275a826b6fb8d60 là các đoạn trích không liên quan về giáo dục ATGT và thủ tục đăng ký xe (easy negative, confusable=false); trong khi hard_5bb41512d5e5d2a349fd3d1b và hard_9e760787b53d3e0ee765df5b cung cấp hỗ trợ đầy đủ (support=full) cho câu hỏi nên không phải negative. Do không có ứng viên confusable zero-support nào trong tập hữu hạn này, chấp thuận miễn trừ hard negative nhưng ghi nhận đây là giới hạn của tập dữ liệu khai thác hữu hạn, không bảo đảm toàn bộ kho dữ liệu."
+      },
+      {
+        "id": "exemption_05171d99ab8f8a4f7341e576",
+        "no_hard_exemption": true,
+        "reason": "Trong phạm vi khai thác hữu hạn được cung cấp, toàn bộ 6 ứng viên đã được rà soát đầy đủ: hard_d1c374a630f89e1bb5f2d411, hard_05f6645bd16671c4ee07478f và hard_60fc51a9e6e9b7032ba42320 là biểu giá kiểm định xe cơ giới; hard_e7624c11f6456f6ad28072ee quy định đăng ký xe thế chấp; hard_c6e60d2069ad98e9300bed97 về thoát nước đường bộ; hard_fcf9661fa904b3c843ebb0e2 về xử phạt lái xe không có chứng chỉ bồi dưỡng kiến thức. Tất cả đều là easy negative, không chứa ứng viên confusable zero-support. Chấp thuận miễn trừ với ghi nhận giới hạn phạm vi của tập ứng viên được khai thác."
+      },
+      {
+        "id": "exemption_05d5521fd55c19d3b3d5b836",
+        "no_hard_exemption": true,
+        "reason": "Trong phạm vi khai thác hữu hạn được cung cấp, toàn bộ 5 ứng viên đã được kiểm tra: hard_1815ef583c0064a390721b42 (xe dự án viện trợ), hard_dc6800ec817531b232b0145f (viện dẫn điều khoản tạm giữ phương tiện), hard_c12cd613256490b52b5048b0 (khái niệm điều khiển giao thông), hard_8738ee52750d9fb75049758b (phân cấp quản lý quốc lộ) và hard_3cf099e3ddbef403a50e220b (thời hạn đăng ký xe người nước ngoài). Tất cả đều là văn bản dễ phân biệt, hoàn toàn không liên quan đến thẩm quyền cập nhật dữ liệu trừ điểm giấy phép lái xe, không có ứng viên confusable zero-support. Chấp thuận miễn trừ, thừa nhận hạn chế của tập khai thác hữu hạn."
+      },
+      {
+        "id": "exemption_0ad0f69804b178d456f4a33c",
+        "no_hard_exemption": true,
+        "reason": "Trong phạm vi khai thác hữu hạn được cung cấp, cả 3 ứng viên đã được đánh giá: hard_2edb6b134f36e9247a7f40ff (quyền hạn tuần tra dừng xe của CSGT), hard_1869471d34ea1c7f60383681 (vận tải hàng hóa bằng ô tô) và hard_5cd5357d69bbd20d643585e3 (tước giấy chứng nhận đăng kiểm xe) đều là easy negative thuộc các chủ đề khác, không liên quan đến nguyên tắc và nội dung cần phòng ngừa trong trật tự ATGT đường bộ, confusable=false. Không có ứng viên confusable zero-support nào tồn tại trong tập này. Chấp thuận miễn trừ với ghi nhận đây là giới hạn của tập khai thác."
+      },
+      {
+        "id": "exemption_2ee332282f75af2cbffa4ddd",
+        "no_hard_exemption": true,
+        "reason": "Trong phạm vi khai thác hữu hạn được cung cấp, toàn bộ 4 ứng viên đã được đánh giá chi tiết: hard_7ed2a746eb3ba2335e09c346 (trách nhiệm người gây tai nạn), hard_9aea2e78425d040050fea8f4 (chi phí chưa bao gồm trong giá kiểm định xe), hard_4230b97c727ef412f73e2aaa (tước GPLX tích hợp) và hard_7bcfa8c52d78131bc8000fa1 (báo cáo xe hết niên hạn) đều là các đoạn trích không liên quan đến trách nhiệm công bố danh sách đăng kiểm viên của Sở GTVT (easy negative, confusable=false). Không có ứng viên confusable zero-support nào trong tập. Chấp thuận miễn trừ có kèm ghi nhận giới hạn khai thác hữu hạn."
+      },
+      {
+        "id": "exemption_2f3bc9df6749bf4434398df4",
+        "no_hard_exemption": true,
+        "reason": "Trong phạm vi khai thác hữu hạn được cung cấp, cả 5 ứng viên đã được xem xét: hard_64e0c0bd60607575dba735a5 (đăng ký xe trực tuyến), hard_5023fc6295890aaffc6f2897 (cấp kiểm định không cấp tem cho xe quá khổ), hard_bb984cbcfa5fdbc3be7d24c9 (thẩm định báo cáo dự án PPP), hard_ce51c3e51bde0b9002936f27 (kế hoạch tuần tra của CSGT) và hard_24f2a14278d671b628c7ddf6 (quy định sát hạch cấp GPLX) đều là các văn bản không liên quan đến biện pháp buộc lắp đặt thiết bị/dụng cụ bảo đảm an toàn trên xe (easy negative, confusable=false). Không có ứng viên confusable zero-support nào trong tập khai thác. Chấp thuận miễn trừ và ghi nhận giới hạn của tập hữu hạn."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 27184,
+    "completion_tokens": 1742,
+    "total_tokens": 28926,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5400
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 51.12
+}

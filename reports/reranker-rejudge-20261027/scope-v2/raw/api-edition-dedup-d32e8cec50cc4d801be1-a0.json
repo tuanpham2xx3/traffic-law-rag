@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_8288a03190e2c32de5331645",
+        "relation": "distinct",
+        "reason": "Left asks about the components of road infrastructure, whereas right asks about the structural components of a commune road's route number."
+      },
+      {
+        "id": "dedup_82c49f88cfd40e24a3b28391",
+        "relation": "distinct",
+        "reason": "Left asks whether bus stations, parking lots, and rest stops can combine investment/construction for commercial services, while right asks which facilities are required to have EV charging systems."
+      },
+      {
+        "id": "dedup_82da908d1d6bd68d3c195dd7",
+        "relation": "distinct",
+        "reason": "Left inquires about driver's license category conversion rules in the People's Public Security and the CX category conversion, whereas right inquires about requirements for renewing a driver's license that has been expired for less than 3 months without an official duty letter."
+      },
+      {
+        "id": "dedup_82dd09c3970e6fd760c2cf2f",
+        "relation": "distinct",
+        "reason": "Left asks about the suitable locations/areas for constructing parking lots, while right asks which facilities must have EV charging stations."
+      },
+      {
+        "id": "dedup_82f1dcce71a61324286b28c6",
+        "relation": "distinct",
+        "reason": "Left asks about additional costs for vehicle inspection outside working hours/on holidays, while right asks about the duration of certificate suspension as an additional sanction for inspection violations."
+      },
+      {
+        "id": "dedup_8310c60a4566d74f316febf0",
+        "relation": "distinct",
+        "reason": "Left is a query regarding Decree 168 and vehicle registration, whereas right asks who has the authority to regulate health standards and periodic health examinations for professional automobile drivers."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7087,
+    "completion_tokens": 420,
+    "total_tokens": 7507,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1095
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.28
+}

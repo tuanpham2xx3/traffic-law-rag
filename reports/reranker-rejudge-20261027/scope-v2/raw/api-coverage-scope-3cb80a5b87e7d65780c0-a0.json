@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0303",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung trong source_visible quy định cụ thể việc vận chuyển hàng rời, vật liệu xây dựng bằng ô tô phải che đậy kín, không để rơi vãi, gây ồn hoặc bụi bẩn, và chiều cao tối đa của hàng hóa phải thấp hơn mép trên thành thùng xe tối thiểu 10 cm. Các required_facts và câu hỏi đều được hỗ trợ đầy đủ.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0304",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible nêu rõ nút giao đấu nối kết nối các tuyến đường đã được xác định trong các quy hoạch được phê duyệt thì không phải thực hiện quy định tại Điều 29; đồng thời quy định trường hợp có quy chuẩn kỹ thuật quốc gia, tiêu chuẩn kỹ thuật về khoảng cách các nút giao đấu nối thì phải bảo đảm quy định này, đáp ứng trọn vẹn câu hỏi và required_facts.",
+        "defect": "none"
+      },
+      {
+        "id": "s500_0305",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "source_visible quy định rõ ràng: trong thời gian bị tước quyền sử dụng, người có giấy phép lái xe tích hợp được cấp, đổi giấy phép lái xe đối với giấy phép lái xe không bị tước quyền sử dụng, hoàn toàn đáp ứng câu hỏi và required_fact.",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 9902,
+    "completion_tokens": 399,
+    "total_tokens": 10301,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2111
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 22.44
+}

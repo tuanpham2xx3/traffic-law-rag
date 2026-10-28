@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-168-2024::dieu_5::khoan_1::diem_g::0059",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích chứa câu dẫn khoản 1 và điểm g quy định các loại giấy phép lái xe bị tước quyền sử dụng có thời hạn cùng trường hợp loại trừ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0270"
+            ],
+            "reason": "Quy định về việc loại trừ giấy phép lái xe quốc tế do Việt Nam cấp khỏi diện bị tước quyền sử dụng có thời hạn được trích dẫn chính xác và đã được bao phủ bởi câu hỏi s500_0270."
+          },
+          {
+            "index": 1,
+            "accepted": false,
+            "coverage": "uncertain",
+            "covered_by": [],
+            "reason": "Khái quát hóa không chính xác phạm vi từ đoạn trích giới hạn: điểm g chỉ liệt kê các loại giấy phép lái xe, trong khi khoản 1 Điều 5 gồm nhiều điểm (a đến g) quy định các loại giấy phép, chứng chỉ khác; việc diễn đạt toàn bộ giấy phép, chứng chỉ hành nghề bị tước chỉ gồm các loại tại điểm g là không chuẩn xác, trích dẫn thiếu câu dẫn và xác định novelty không chính xác."
+          }
+        ]
+      },
+      {
+        "id": "ND-168-2024::dieu_5::khoan_2::0060",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ nguyên tắc xử phạt khi cá nhân thực hiện nhiều hành vi vi phạm hành chính trong cùng một lần vừa có hành vi bị tước giấy phép lái xe vừa có hành vi bị trừ điểm.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0015",
+              "s500_0350"
+            ],
+            "reason": "Nguyên tắc phạt tiền từng hành vi và chỉ áp dụng hình thức tước quyền sử dụng giấy phép lái xe khi đồng thời có hành vi bị trừ điểm được trích dẫn đầy đủ, chính xác và đã được bao phủ bởi s500_0015 và s500_0350."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 23096,
+    "completion_tokens": 627,
+    "total_tokens": 23723,
+    "completion_tokens_details": {
+      "reasoning_tokens": 11504
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 87.0
+}

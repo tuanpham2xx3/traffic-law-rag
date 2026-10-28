@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_da6580ae8d2febdcea28597f",
+        "relation": "distinct",
+        "reason": "The queries address completely different legal subjects and rules: one concerns exceptions to the obligation to build frontage roads for industrial/urban park investors under Decree 165/2024/ND-CP, whereas the other concerns the authority responsible for drafting traffic patrol plans upon mobilization under Circular 13/2025/TT-BCA."
+      },
+      {
+        "id": "dedup_da7360a29bceab0817fca9c8",
+        "relation": "distinct",
+        "reason": "The queries target different regulatory powers under different provisions: one asks about the Government's authority regarding driving instructor standards and training licenses (Article 60), while the other asks about the Minister of Transport's authority regarding national technical regulations for driving test centers (Article 61)."
+      },
+      {
+        "id": "dedup_da80784f07e4583cffa1bb1e",
+        "relation": "distinct",
+        "reason": "The queries ask about completely different enforcement mechanisms and legal provisions: one concerns supplementary penalties for motor vehicle inspection violations under Article 40, while the other concerns temporary vehicle seizure for traffic violations under Article 18 / Article 48."
+      },
+      {
+        "id": "dedup_da875b0e53ee8bed69432301",
+        "relation": "distinct",
+        "reason": "Although both questions cite the same legal provision (clause 3, Article 64 of Decree 165/2024/ND-CP), they inquire about entirely different subjects from that provision: one asks about journey monitoring devices and in-cabin cameras, while the other asks about road traffic signal lights and route surveillance camera systems."
+      },
+      {
+        "id": "dedup_dacbda53111b4697941a7ef5",
+        "relation": "distinct",
+        "reason": "The queries concern different stages and scenarios under Decree 165/2024/ND-CP: one relates to negotiating expressway expansion/upgrading proposals under Article 47, while the other concerns reporting and terminating contracts when negotiations fail under Article 49."
+      },
+      {
+        "id": "dedup_db0a610a04a8ea40b78e1efd",
+        "relation": "distinct",
+        "reason": "The queries cover distinct topics under Circular 79/2024/TT-BCA: one asks about vehicle registration dossiers for vehicles sold under judgment enforcement, whereas the other asks about restrictions on engine assembly replacement during vehicle modification."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8707,
+    "completion_tokens": 667,
+    "total_tokens": 9374,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1803
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.47
+}

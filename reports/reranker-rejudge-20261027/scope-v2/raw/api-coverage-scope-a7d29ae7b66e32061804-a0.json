@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_b1561018e573fc64",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung câu trả lời được hỗ trợ trực tiếp và đầy đủ từ source_visible (khoản 1 Điều 25): hồ sơ thu hồi đối với các trường hợp nêu trong câu hỏi được thực hiện theo quy định tại khoản 1 Điều 16 của Thông tư.",
+        "defect": "none"
+      },
+      {
+        "id": "coverage_c42fb23f0b669b82",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung câu trả lời được trích xuất chính xác và đầy đủ từ khoản 4 Điều 37 trong source_visible đối với trường hợp có nhiều người đăng ký nhưng chỉ có một người tham gia đấu giá.",
+        "defect": "none"
+      },
+      {
+        "id": "coverage_c9442ce6a235bad3",
+        "supported": true,
+        "complete_scope": true,
+        "reason": "Nội dung trả lời hoàn toàn phù hợp và được chứng minh đầy đủ bởi đoạn 2 khoản 1 Điều 4 trong source_visible: giá dịch vụ đã bao gồm chi phí tổ chức thu Lệ phí cấp giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe cơ giới (chưa bao gồm thuế GTGT).",
+        "defect": "none"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 16313,
+    "completion_tokens": 373,
+    "total_tokens": 16686,
+    "completion_tokens_details": {
+      "reasoning_tokens": 8910
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 73.69
+}

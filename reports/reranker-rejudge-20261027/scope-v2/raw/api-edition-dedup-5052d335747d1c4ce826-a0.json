@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_e9128d712e1ea18adadd1dde",
+        "relation": "distinct",
+        "reason": "The left query asks for the purposes of establishing the intelligent traffic management system, whereas the right query asks about the entities with which the system connects and shares data."
+      },
+      {
+        "id": "dedup_e94bc6889308a7207c9b363d",
+        "relation": "distinct",
+        "reason": "The left query asks whether technical infrastructure can be combined with road construction in industrial parks or urban areas, while the right query asks about the exemptions from the obligation to build frontage/service roads (đường gom) for investors of industrial parks and urban areas."
+      },
+      {
+        "id": "dedup_e98247243097248f86d27cbf",
+        "relation": "distinct",
+        "reason": "The left query asks about the authority responsible for detailing other forms of driver training, while the right query asks about the prohibited vehicle types whose engine assemblies cannot be used for vehicle modification."
+      },
+      {
+        "id": "dedup_e99593d4c29218862bbf8c38",
+        "relation": "distinct",
+        "reason": "The left query asks about documents that must be returned when altered or erased and to whom they must be transferred, while the right query asks about the purpose of temporary seizure of vehicles/papers and penalties for continuing to drive past the appointment deadline."
+      },
+      {
+        "id": "dedup_e99820cfda9b44028c88c326",
+        "relation": "distinct",
+        "reason": "The left query asks about supplementary penalties applicable to violations under Clause 4 Article 40 of Decree 168/2024, whereas the right query asks for the specific fine amount for failing to maintain business conditions under Clause 2 Article 40."
+      },
+      {
+        "id": "dedup_e9ab264ae72160e10ffbd69a",
+        "relation": "distinct",
+        "reason": "The left query inquires about the vehicles used in automobile freight transport business, whereas the right query inquires about the maximum height requirement for transporting bulk materials compared to the vehicle cargo bed sides."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7107,
+    "completion_tokens": 586,
+    "total_tokens": 7693,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1168
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 33.34
+}

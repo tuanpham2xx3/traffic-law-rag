@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "hard_8f2959e02bbc75458eb31d85",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Easy negative. The candidate is about vehicle inspection re-testing fees, which is completely distinct from the passing criteria for legal knowledge tests for driver licenses."
+      },
+      {
+        "id": "hard_8f974ada1cd9d911ef0c4b3f",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Plausibly confusable because it addresses expressway PPP contracts, concessions, and revenue remittance to the state budget for rest stops, but contains zero information on whether highway toll fees collected by a concessionaire must be paid into the state budget."
+      },
+      {
+        "id": "hard_92239f3ce9ecc935407ad242",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Easy negative. The candidate covers investor selection procedures for PPP projects, completely unrelated to vehicle towing requirements on roads."
+      },
+      {
+        "id": "hard_937506390bfef429a427a5c7",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Easy negative. The passage deals with inspecting and repairing expressway infrastructure components upon reaching operational limits, completely unrelated to obligations of adjacent property owners concerning drainage."
+      },
+      {
+        "id": "hard_93c6ca7ef5147953a3ac1817",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Highly confusable as it details the exact procedure and timelines for revoking vehicle registration and plates for current users, but specifically applies to cases where users do NOT have transfer documents rather than when they do, providing zero support for the requested fact."
+      },
+      {
+        "id": "hard_951404409ec7e9dba856b50c",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Easy negative. The text governs partial online vehicle registration procedures, having no relation to road safety audit field data collection."
+      },
+      {
+        "id": "hard_9738c9228aa787ca3e3b0141",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Easy negative. The candidate is about determining the winning bidder in vehicle license plate auctions, completely unrelated to road infrastructure policies for vulnerable road users or urban traffic."
+      },
+      {
+        "id": "hard_976421fe6652270a5d5bde8e",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Easy negative. The candidate concerns extra costs incurred when conducting vehicle inspections outside inspection centers, completely unrelated to traffic police suspension powers."
+      },
+      {
+        "id": "hard_9841f21bf90f6fed686bb5b4",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Confusable hard negative as it belongs to the same article on vehicle license plate auctions and describes registration and plate selection, but lacks any rule determining the winner when only one participant attends the auction."
+      },
+      {
+        "id": "hard_991ef3f0b2a1491f49635e6f",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Easy negative. The candidate regulates road connection designs to expressways and national highways via service/frontage roads, completely unrelated to driver testing."
+      },
+      {
+        "id": "hard_9936cf62b9c0f8de152f9d9e",
+        "confusable": true,
+        "none_support_confirmed": true,
+        "reason": "Plausibly confusable because it deals with road classification adjustments under approved road infrastructure master plans, yet provides zero support regarding which body of law governs the procedural steps for formulating, appraising, approving, and adjusting road infrastructure planning."
+      },
+      {
+        "id": "hard_9cd38c674adb3c2c2616f5c7",
+        "confusable": false,
+        "none_support_confirmed": true,
+        "reason": "Easy negative. The text covers driver training administration and driving school vehicle permits, completely unrelated to the classification of vehicle rental and rescue as transport support services."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 14049,
+    "completion_tokens": 1149,
+    "total_tokens": 15198,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5556
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 51.38
+}

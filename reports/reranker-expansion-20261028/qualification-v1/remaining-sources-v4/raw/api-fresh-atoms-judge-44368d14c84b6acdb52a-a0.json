@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_27::khoan_1::0262",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn quy định đầy đủ về việc miễn áp dụng quy định tại Điều 29 và yêu cầu tuân thủ quy chuẩn, tiêu chuẩn kỹ thuật về khoảng cách các nút giao đấu nối.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0304"
+            ],
+            "reason": "Nội dung miễn áp dụng quy định Điều 29 đối với vị trí nút giao đấu nối đã được xác định trong quy hoạch phê duyệt hoàn toàn chính xác theo trích dẫn và đã được giải quyết tại câu hỏi s500_0304."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0304",
+              "s500_0355"
+            ],
+            "reason": "Nội dung yêu cầu bảo đảm quy định về khoảng cách nút giao nếu có quy chuẩn, tiêu chuẩn kỹ thuật quy định phản ánh trung thực câu chữ và đã được giải quyết tại s500_0304 và s500_0355."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_27::khoan_3::diem_c::0266",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn quy định hoàn chỉnh về các trường hợp khác dự án xây dựng đường bộ phải xây dựng đường gom, đường bên, đường nhánh.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0171"
+            ],
+            "reason": "Nội dung về việc xây dựng đường gom, đường bên, đường nhánh trong các trường hợp khác để bảo đảm an toàn giao thông, kinh tế - xã hội, quốc phòng, an ninh phản ánh chính xác nội dung trích dẫn và đã được bao hàm trong câu hỏi s500_0171."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13169,
+    "completion_tokens": 589,
+    "total_tokens": 13758,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1748
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.2
+}

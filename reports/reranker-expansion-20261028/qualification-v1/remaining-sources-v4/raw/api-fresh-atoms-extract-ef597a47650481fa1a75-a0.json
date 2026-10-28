@@ -1,0 +1,108 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-79-2024-BCA::dieu_20::khoan_3::diem_a::0150",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng thủ tục nộp giấy tờ để xin cấp giấy xác nhận hồ sơ xe khi đổi chứng nhận đăng ký xe do thay đổi nơi cư trú ra ngoài phạm vi quản lý của cơ quan đăng ký xe cũ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Khi đổi chứng nhận đăng ký xe do chủ xe thay đổi trụ sở, nơi cư trú đến địa chỉ mới ngoài phạm vi của cơ quan đăng ký xe đã cấp, chủ xe nộp chứng nhận đăng ký xe và đơn đề nghị xác nhận hồ sơ xe (theo mẫu ĐKX13) cho cơ quan đăng ký xe quản lý hồ sơ xe đó để được cấp giấy xác nhận hồ sơ xe.",
+            "quote": "Chủ xe nộp chứng nhận đăng ký xe và đơn đề nghị xác nhận hồ sơ xe (theo mẫu ĐKX13 ban hành kèm theo Thông tư này) cho cơ quan đăng ký xe quản lý hồ sơ xe đó để được cấp giấy xác nhận hồ sơ xe;",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0101"
+            ],
+            "topic": "registration",
+            "intent": "thủ tục xin cấp giấy xác nhận hồ sơ xe khi đổi chứng nhận đăng ký do chuyển trụ sở hoặc nơi cư trú ra ngoài phạm vi cơ quan đăng ký cũ",
+            "subject": "chủ xe",
+            "vehicle": "xe",
+            "conditions": "đổi chứng nhận đăng ký xe khi chủ xe thay đổi trụ sở, nơi cư trú đến địa chỉ mới ngoài phạm vi của cơ quan đăng ký xe đã cấp chứng nhận đăng ký xe đó",
+            "exceptions": null,
+            "risk": "normal",
+            "reason": "Nội dung quy tắc đã được bao hàm bởi câu hỏi s500_0101."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_25::khoan_3::0181",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ thẩm quyền và thủ tục ra quyết định thu hồi chứng nhận đăng ký và biển số xe khi cấp sai, phát hiện hồ sơ giả hoặc thay đổi trái phép số khung, số máy.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Trường hợp cấp chứng nhận đăng ký xe, cấp biển số xe không đúng quy định của pháp luật, xe đã đăng ký nhưng phát hiện hồ sơ xe bị làm giả hoặc có kết luận của cơ quan có thẩm quyền về việc thay đổi trái phép số khung, số máy thì cơ quan đăng ký xe ra Quyết định thu hồi và thu lại chứng nhận đăng ký xe, biển số xe mà không phải có hồ sơ thu hồi.",
+            "quote": "Trường hợp cấp chứng nhận đăng ký xe, cấp biển số xe không đúng quy\n\nđịnh của pháp luật, xe đã đăng ký nhưng phát hiện hồ sơ xe bị làm giả hoặc có kết luận của cơ quan có thẩm quyền về việc thay đổi trái phép số khung, số máy theo quy định tại điểm c và điểm e khoản 6 Điều 39 Luật Trật tự, an toàn giao thông đường bộ: Cơ quan đăng ký xe ra Quyết định thu hồi chứng nhận đăng ký xe, biển số xe của cơ quan đăng ký xe và thu lại chứng nhận đăng ký xe, biển số xe (không phải có hồ sơ thu hồi).",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0009",
+              "s500_0203",
+              "s500_0306"
+            ],
+            "topic": "registration",
+            "intent": "xử lý thu hồi chứng nhận đăng ký xe và biển số xe khi cấp sai quy định, hồ sơ giả hoặc thay đổi trái phép số khung, số máy",
+            "subject": "cơ quan đăng ký xe",
+            "vehicle": "xe đã đăng ký",
+            "conditions": "cấp chứng nhận đăng ký xe, cấp biển số xe không đúng quy định của pháp luật, xe đã đăng ký nhưng phát hiện hồ sơ xe bị làm giả hoặc có kết luận của cơ quan có thẩm quyền về việc thay đổi trái phép số khung, số máy",
+            "exceptions": "không phải có hồ sơ thu hồi",
+            "risk": "normal",
+            "reason": "Nội dung và điều kiện áp dụng đã được bao hàm bởi các câu hỏi s500_0009, s500_0203 và s500_0306."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_33::khoan_18::0277",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định trọn vẹn về trách nhiệm hướng dẫn xin cấp lại bản sao giấy tờ và nghĩa vụ cấp lại phiếu kiểm tra chất lượng xuất xưởng khi xe chưa đăng ký bị mất giấy tờ.",
+        "more_atoms_possible": false,
+        "atoms": [
+          {
+            "fact": "Khi xe chưa đăng ký bị mất toàn bộ giấy tờ của xe hoặc mất một phần giấy tờ của xe (chứng từ chuyển quyền sở hữu, chứng từ nộp lệ phí trước bạ xe, chứng nhận nguồn gốc của xe), cán bộ đăng ký xe hướng dẫn chủ xe liên hệ cơ quan đã cấp các chứng từ đó đề nghị cấp lại bản sao.",
+            "quote": "Xe chưa đăng ký bị mất toàn bộ giấy tờ của xe hoặc mất một phần giấy tờ của xe (chứng từ chuyển quyền sở hữu, chứng từ nộp lệ phí trước bạ xe, chứng nhận nguồn gốc của xe): Cán bộ đăng ký xe hướng dẫn chủ xe liên hệ cơ quan đã cấp các chứng từ đó đề nghị cấp lại bản sao.",
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0256"
+            ],
+            "topic": "registration",
+            "intent": "hướng dẫn xử lý khi xe chưa đăng ký bị mất toàn bộ hoặc một phần giấy tờ xe",
+            "subject": "cán bộ đăng ký xe",
+            "vehicle": "xe chưa đăng ký",
+            "conditions": "xe chưa đăng ký bị mất toàn bộ giấy tờ của xe hoặc mất một phần giấy tờ của xe (chứng từ chuyển quyền sở hữu, chứng từ nộp lệ phí trước bạ xe, chứng nhận nguồn gốc của xe)",
+            "exceptions": null,
+            "risk": "normal",
+            "reason": "Quy tắc hướng dẫn cấp lại bản sao khi xe chưa đăng ký bị mất giấy tờ đã được bao hàm bởi câu hỏi s500_0256."
+          },
+          {
+            "fact": "Đối với xe sản xuất, lắp ráp chưa đăng ký bị mất toàn bộ hoặc mất một phần giấy tờ của xe, cơ sở sản xuất, lắp ráp phải cấp lại phiếu kiểm tra chất lượng xuất xưởng (bản giấy đối với trường hợp chưa có dữ liệu điện tử).",
+            "quote": "Đối với xe sản xuất, lắp ráp thì cơ sở sản xuất, lắp ráp phải cấp lại phiếu kiểm tra chất lượng xuất xưởng (bản giấy đối với trường hợp chưa có dữ liệu điện tử).",
+            "coverage": "new",
+            "covered_by": [],
+            "topic": "registration",
+            "intent": "trách nhiệm của cơ sở sản xuất, lắp ráp cấp lại phiếu kiểm tra chất lượng xuất xưởng khi xe chưa đăng ký bị mất giấy tờ",
+            "subject": "cơ sở sản xuất, lắp ráp",
+            "vehicle": "xe sản xuất, lắp ráp chưa đăng ký",
+            "conditions": "xe sản xuất, lắp ráp chưa đăng ký bị mất toàn bộ hoặc mất một phần giấy tờ của xe",
+            "exceptions": "cấp bản giấy đối với trường hợp chưa có dữ liệu điện tử",
+            "risk": "normal",
+            "reason": "Quy định độc lập về nghĩa vụ cấp lại phiếu kiểm tra chất lượng xuất xưởng của cơ sở sản xuất, lắp ráp khi xe chưa đăng ký bị mất giấy tờ, chưa có câu hỏi nào khai thác."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 24297,
+    "completion_tokens": 1953,
+    "total_tokens": 26250,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7806
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 80.17
+}

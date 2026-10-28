@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_b086072854087080098ee657",
+        "relation": "distinct",
+        "reason": "Left inquires about the types of vehicles used in freight transport business by automobile, whereas Right asks about the timing for the consignor to provide legal documents of goods to the carrier."
+      },
+      {
+        "id": "dedup_b0968192652019418468850f",
+        "relation": "distinct",
+        "reason": "Left asks about the validity period of special-use vehicle registration certificates issued before 01/01/2025, whereas Right asks about the fee calculation for re-inspection of special-use vehicles within 1 to 7 days."
+      },
+      {
+        "id": "dedup_b0992eedfff53231a730b1ad",
+        "relation": "distinct",
+        "reason": "Left asks about the bases and criteria for the competent authority to select an existing investor for expressway expansion under Clause 2 Article 47 of Decree 165/2024/ND-CP, whereas Right asks which entity is responsible for preparing the project adjustment dossier under Clause 1 Article 47."
+      },
+      {
+        "id": "dedup_b0a87d44770000f73765f13b",
+        "relation": "distinct",
+        "reason": "Left concerns transitional provisions regarding ongoing traffic violations when Decree 168/2024/ND-CP takes effect, whereas Right asks about additional penalties for motor vehicle inspection violations under Clause 4 Article 40 of Decree 168/2024/ND-CP."
+      },
+      {
+        "id": "dedup_b0caeed74ca9a2c0656fb3a8",
+        "relation": "distinct",
+        "reason": "Left asks about conditions for off-site inspection of oversized motor vehicles, whereas Right asks about the required waiting period before reissuing a lost vehicle inspection stamp."
+      },
+      {
+        "id": "dedup_b0e80c4677a8e506702d94ee",
+        "relation": "distinct",
+        "reason": "Left asks what additional sanction applies to violations under Clause 4 Article 40 of Decree 168/2024/ND-CP, whereas Right asks for the duration of the suspension when an organization's certificate of eligibility for vehicle inspection is revoked as an additional sanction."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8574,
+    "completion_tokens": 522,
+    "total_tokens": 9096,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2758
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 26.94
+}

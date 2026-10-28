@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_a4bdaf6d5ed2df121da538c7",
+        "relation": "distinct",
+        "reason": "The queries address completely different legal issues: left asks about the condition to renew a driving license expired under 3 months without an explanatory letter, whereas right asks about the issuance or renewal of the remaining unrevoked category of an integrated driving license."
+      },
+      {
+        "id": "dedup_a5017c7d968e687ace88739e",
+        "relation": "distinct",
+        "reason": "The queries target different situations under Article 20: left asks whether identification license plates are retained upon renewal, whereas right asks about the specific handling of existing 3-digit or 4-digit license plates."
+      },
+      {
+        "id": "dedup_a506b89407753495accca684",
+        "relation": "distinct",
+        "reason": "Although from the same provision, the queries request different responsibilities: left asks about implementing international cooperation on road traffic order and safety, whereas right asks about helping the Government negotiate and sign international treaties."
+      },
+      {
+        "id": "dedup_a514047e6e112ba8e221a9aa",
+        "relation": "distinct",
+        "reason": "The queries cover distinct provisions of Article 48: left asks about the purpose of temporary detention of vehicles/papers and penalties for continuing to drive past the appointment date (clause 2), whereas right asks about specific Article 18 violations subject to temporary detention to prevent infractions (clause 1)."
+      },
+      {
+        "id": "dedup_a52b6cac120186469a551095",
+        "relation": "distinct",
+        "reason": "The queries address different procedures under Article 13: left inquires about the time limit for the Department of Transport to verify and destroy damaged blank certificates/stickers, while right inquires about the quarterly time window for inspection centers to request blank certificates/stickers."
+      },
+      {
+        "id": "dedup_a5609a1f642d8f92497f7a40",
+        "relation": "distinct",
+        "reason": "Left is a multi-intent question asking both for driving license standards and the authority issuing examiner cards, whereas right only asks for driving license standards; sharing only one fact of a multi-intent question constitutes distinct queries."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8941,
+    "completion_tokens": 615,
+    "total_tokens": 9556,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2046
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 23.03
+}

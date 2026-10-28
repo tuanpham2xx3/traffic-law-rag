@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_5511906278f58122def59367",
+        "relation": "distinct",
+        "reason": "Left asks about the dossier and documents required for road safety audits on operating roads, whereas Right asks about the skills to be equipped for trainees in road safety auditor training programs."
+      },
+      {
+        "id": "dedup_552f140b3e82d54bd2a7916e",
+        "relation": "distinct",
+        "reason": "Left asks about the penalty for tampering with/falsifying monitoring device data (Clause 5 Article 39), whereas Right asks about the penalty for not having sufficient theoretical study monitoring devices (Clause 4 Article 39)."
+      },
+      {
+        "id": "dedup_55922b55378f1f8425bf60d7",
+        "relation": "distinct",
+        "reason": "Left asks about the obligations regarding packaging and handing over goods, while Right specifically asks about providing legal documents and the timing for doing so."
+      },
+      {
+        "id": "dedup_55cb4e94534d4704fd71b79b",
+        "relation": "distinct",
+        "reason": "Left asks about the routes commune police may inspect without traffic police and how they handle violations exceeding their authority, while Right asks about which agency formulates the patrol plan when mobilization is decided by the Provincial Police Director."
+      },
+      {
+        "id": "dedup_560a604d236f079317654085",
+        "relation": "distinct",
+        "reason": "Left asks about provisions concerning individuals who have all driving license points deducted under Circular 65, while Right asks about the Ministry of Transport's responsibilities regarding child safety devices under the Road Traffic Safety and Order Law."
+      },
+      {
+        "id": "dedup_562a2b0fb21f9f804a7264f1",
+        "relation": "duplicate",
+        "reason": "Both questions ask for the fine amount imposed on a driver operating a vehicle exceeding the permissible road weight/axle limit by over 20% to 50% under point a clause 4 Article 34 of Decree 168/2024."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7757,
+    "completion_tokens": 473,
+    "total_tokens": 8230,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1172
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 34.3
+}

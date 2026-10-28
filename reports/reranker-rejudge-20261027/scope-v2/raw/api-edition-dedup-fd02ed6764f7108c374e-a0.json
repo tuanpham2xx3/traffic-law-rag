@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_f741abf567afbc64079f9eb5",
+        "relation": "distinct",
+        "reason": "Left asks about periodic inspection and repair handling for traffic safety items under clause 1 Article 54 of Decree 165/2024, while Right asks about handling items whose operational life is expiring but pass safety inspection under clause 2 Article 54."
+      },
+      {
+        "id": "dedup_f751ab086ee1bac2ed3c0718",
+        "relation": "distinct",
+        "reason": "Left asks about the subsequent operational steps performed by the registry center when a dossier is valid under Article 10, whereas Right asks about the specific conditions required to issue an inspection control sheet under Article 6."
+      },
+      {
+        "id": "dedup_f76df82b28508eb334e7cbf2",
+        "relation": "distinct",
+        "reason": "Left asks about the composition of road infrastructure under the Road Law, while Right asks about the jurisdiction and reporting duties of commune police when patrolling without traffic police."
+      },
+      {
+        "id": "dedup_f76e73af4a3ae8b07a1b9bb8",
+        "relation": "distinct",
+        "reason": "Left concerns the registry center's response for online submissions regarding motorcycle emission testing, whereas Right concerns the handling of incomplete in-person motor vehicle inspection dossiers."
+      },
+      {
+        "id": "dedup_f77822be6bc99f7d06bad28a",
+        "relation": "distinct",
+        "reason": "Left addresses the responsibility of People's Committees to close road connection points, whereas Right addresses the responsibility for updating driving license demerit points when a People's Committee Chairperson issues a penalty."
+      },
+      {
+        "id": "dedup_f7d94c9754f875c51e982099",
+        "relation": "distinct",
+        "reason": "Left asks who must be notified when damage to shared technical infrastructure is detected under Article 19, whereas Right asks about the duties of road traffic safety appraisal entities for operational roads under Article 34 of Decree 165/2024."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7654,
+    "completion_tokens": 573,
+    "total_tokens": 8227,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1311
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.67
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_2e033241fe086fe53a08e5ed",
+        "reason": "Left asks about the action required to get re-inspected when failing inspection (maintenance/repair), whereas right asks about the fee calculation rules for same-day re-inspection.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_2e064a924b6d68e86367d9c5",
+        "reason": "Left asks about vehicle registration revocation procedures for vehicles without transfer documents, while right asks about the time limit for road classification decisions.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_2e066803b43fedd54c4df7fd",
+        "reason": "Left asks about remedial measures for vehicle journey monitoring and camera data, while right asks about inspection and maintenance of expressway traffic safety items.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_2e0fcb358a1fec3f916bb191",
+        "reason": "Left is a multi-intent question asking how incomplete dossiers are handled in addition to which documents are issued when complete, whereas right only asks for the subsequent steps when the dossier is complete and conditions are met.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_2e79bacaaf86fd9d4fc4f29a",
+        "reason": "Left asks about penalties for failing to declare vehicle renovation, while right asks about prohibited engine assemblies used for replacement during vehicle renovation.",
+        "relation": "distinct"
+      },
+      {
+        "id": "dedup_2e9308142e0268324f0dd415",
+        "reason": "Left asks about the components of road infrastructure, while right asks about the composition of provincial road route numbers.",
+        "relation": "distinct"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8221,
+    "completion_tokens": 389,
+    "total_tokens": 8610,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1467
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.14
+}

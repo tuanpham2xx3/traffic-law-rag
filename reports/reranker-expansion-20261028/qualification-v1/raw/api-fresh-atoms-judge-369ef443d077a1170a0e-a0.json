@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "LAW-DUONGBO-2024::dieu_48::khoan_2::diem_b::0477",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện đầy đủ điều kiện, nội dung phương án Nhà nước lập dự án đầu tư mở rộng, nâng cấp đường cao tốc đang thực hiện hợp đồng PPP và các trường hợp loại trừ trùng lặp.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0174"
+            ],
+            "reason": "Nội dung phương thức lập dự án (PPP hoặc đầu tư công) và trường hợp loại trừ trùng lặp đã được hỏi và trả lời trọn vẹn trong câu hỏi s500_0174."
+          }
+        ]
+      },
+      {
+        "id": "LAW-DUONGBO-2024::dieu_4::khoan_1::diem_c::0019",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định rõ ràng chính sách ưu tiên phát triển kết cấu hạ tầng đường bộ đối với các đối tượng, khu vực cụ thể mà không cần ngữ cảnh bổ sung.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Thông tin chính sách ưu tiên phát triển đường cao tốc, công trình trọng điểm kết nối và hạ tầng giao thông vùng dân tộc thiểu số, miền núi, hải đảo, biên giới chuẩn xác theo văn bản và chưa xuất hiện trong các câu hỏi hiện có."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12926,
+    "completion_tokens": 463,
+    "total_tokens": 13389,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1806
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.89
+}

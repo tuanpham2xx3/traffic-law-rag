@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_bd170e4a8c59e0073c94f581",
+        "relation": "distinct",
+        "reason": "Left query asks who is responsible for updating demerit point data when a commune-level or provincial-level People's Committee Chairperson penalizes an infraction; right query asks under what circumstances an authorized person may temporarily seize vehicles before issuing a sanction for other violations."
+      },
+      {
+        "id": "dedup_bd1b380bcdbe5d04823bc7ba",
+        "relation": "distinct",
+        "reason": "Left query asks about the physical placement of the inspection sticker on vehicles with a cabin and windshield; right query asks about the fee calculation when inspecting only the lifting mechanism of lifting equipment."
+      },
+      {
+        "id": "dedup_bd50c519688b59e4cb50c9d3",
+        "relation": "distinct",
+        "reason": "Left query asks which agencies must be notified when a road traffic accident occurs; right query asks what legal frameworks govern the investigation and handling of traffic accidents showing signs of criminal offenses."
+      },
+      {
+        "id": "dedup_bd783b206f3fb470d9086096",
+        "relation": "distinct",
+        "reason": "Left query concerns the functions of the expressway traffic management and operation system under Decree 165/2024; right query concerns the specific functions of the Intelligent Transport System Management Center regarding regional traffic coordination and the central road database under Decree 241/2026."
+      },
+      {
+        "id": "dedup_bddeb3b335c0717c55736ebc",
+        "relation": "distinct",
+        "reason": "Left query asks what constitutes 'road' under the Road Law; right query asks which ministry leads international cooperation on road traffic order and safety under the Law on Road Traffic Order and Safety."
+      },
+      {
+        "id": "dedup_bdfffd386b472191be7c41db",
+        "relation": "distinct",
+        "reason": "Left query asks about the validity period and extension of temporary vehicle registration when revoking to transfer ownership (Article 24, Circular 79/2024/TT-BCA); right query asks about the time limit to draw up an administrative violation record for vehicle owners in multi-owner transfer revocation procedures (Article 32, Circular 79/2024/TT-BCA)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7929,
+    "completion_tokens": 626,
+    "total_tokens": 8555,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1616
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 19.47
+}

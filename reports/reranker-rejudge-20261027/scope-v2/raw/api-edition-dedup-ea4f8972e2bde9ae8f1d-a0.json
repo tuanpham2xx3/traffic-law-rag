@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_bf5d61e46423cbd8582758a3",
+        "relation": "distinct",
+        "reason": "Two completely different topics: the left query asks about the effective time of transitional provisions, while the right query asks about the calculation of inspection fees for tank containers and CNG/LPG fuel containers."
+      },
+      {
+        "id": "dedup_bf8c229989139b27c30f56e9",
+        "relation": "distinct",
+        "reason": "The left query asks about distance specifications in design drawings for dossiers seeking approval of shared technical infrastructure, whereas the right query asks about reporting obligations and the purpose of info sharing when shared technical infrastructure is damaged."
+      },
+      {
+        "id": "dedup_bfe1c842f8bd95532968f4bd",
+        "relation": "distinct",
+        "reason": "The left query concerns the conditions to issue an inspection control sheet for direct submission at the inspection center (Article 6), whereas the right query asks which documents are issued upon receiving valid direct applications for inspection outside the inspection center (Article 10)."
+      },
+      {
+        "id": "dedup_bfe97dbd100f3e332ea6700a",
+        "relation": "distinct",
+        "reason": "The left query asks about rules for changing lanes on multi-lane roads, while the right query asks about the maximum height of bulk cargo/construction materials relative to the truck bed side."
+      },
+      {
+        "id": "dedup_c013985287d6ea4e24f2112a",
+        "relation": "distinct",
+        "reason": "Both concern vehicle revocation procedures through multiple owners under Circular 79/2024, but left asks about the deadline for recording administrative violations when transfer documents are present, whereas right asks about the validity duration of the temporary vehicle use appointment slip when transfer documents are missing."
+      },
+      {
+        "id": "dedup_c019bc775c579bc6143f43fc",
+        "relation": "distinct",
+        "reason": "The left query asks what constitutes a road under the Law on Roads, while the right query asks under what circumstances traffic police may temporarily suspend traffic on a route due to safety risks to road works."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7360,
+    "completion_tokens": 476,
+    "total_tokens": 7836,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1255
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.8
+}

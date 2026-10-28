@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_1fce212069793ca7c20e4f90",
+        "relation": "distinct",
+        "reason": "The queries address entirely different matters: the left asks about the objectives of an intelligent transport system under the Road Law, while the right asks which law governs traffic lights and camera systems on roads."
+      },
+      {
+        "id": "dedup_1fe03c9190ec721782d71d84",
+        "relation": "distinct",
+        "reason": "The queries target different violations and sanction levels under Decree 168/2024/ND-CP: the left concerns penalties for testing facilities having registered inspectors sanctioned multiple times within 12 months, whereas the right concerns penalties for import facilities using fraudulent documents."
+      },
+      {
+        "id": "dedup_20510dbf44868dfdd33ee436",
+        "relation": "distinct",
+        "reason": "The queries involve different legal procedures under Circular 79/2024/TT-BCA: the left concerns the 30-day procedure for deregistering vehicles lacking title transfer documentation, whereas the right concerns the time limit when the user possesses proper title transfer documents."
+      },
+      {
+        "id": "dedup_2063b5482b5071fc2cdcf27b",
+        "relation": "distinct",
+        "reason": "The two questions ask for definitions of different terms under Circular 11/2024/TT-BGTVT: reprinting inspection certificates/stamps versus establishing vehicle records for vehicles exempt from first inspection."
+      },
+      {
+        "id": "dedup_207f487f36fd89ea8e9aa559",
+        "relation": "distinct",
+        "reason": "The two questions request different legal rules: the left asks about handling damaged road works and road maintenance activities, whereas the right asks about the obligations of property owners regarding natural drainage from road infrastructure."
+      },
+      {
+        "id": "dedup_20883362ea4cdab84fc6f47b",
+        "relation": "distinct",
+        "reason": "The queries ask about different aspects of road safety audit under Decree 165/2024/ND-CP: the left concerns the content of public consultation when necessary, while the right concerns qualification and staffing requirements for consulting organizations for national/group A/B projects."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8622,
+    "completion_tokens": 613,
+    "total_tokens": 9235,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1338
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 17.98
+}

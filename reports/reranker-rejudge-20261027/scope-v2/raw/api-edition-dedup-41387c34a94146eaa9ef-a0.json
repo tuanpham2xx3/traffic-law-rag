@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_ee01725303cfd42a9948a018",
+        "relation": "distinct",
+        "reason": "Left asks about the constituent components of road infrastructure, whereas right asks about specific development policy priorities for vulnerable road users and urban areas."
+      },
+      {
+        "id": "dedup_ee28c265983bd43adf0549ac",
+        "relation": "distinct",
+        "reason": "Left concerns the legal basis for international cooperation in road traffic order and safety, while right concerns the basis for mobilizing other forces within the People's Public Security to coordinate patrol and control duties."
+      },
+      {
+        "id": "dedup_ee9bfe84e2b8c74640bb3173",
+        "relation": "distinct",
+        "reason": "Left asks about the definition of road infrastructure under the Road Law, while right asks about passing conditions for the traffic law knowledge test for driving licenses."
+      },
+      {
+        "id": "dedup_eeef718fc87a3fbd7c4075d6",
+        "relation": "distinct",
+        "reason": "Left pertains to procedures for vehicle registration and license plates, while right asks for the specific fee/price for creating vehicle documentation for vehicles exempt from initial inspection."
+      },
+      {
+        "id": "dedup_ef217ccb201f9c7192127cc7",
+        "relation": "distinct",
+        "reason": "Left asks about the deadline for public investment highway projects to invest in vehicle weight control stations, whereas right asks about day and night signaling requirements for motorcycles carrying protruding cargo."
+      },
+      {
+        "id": "dedup_ef4577d970ae8e33f372ba7c",
+        "relation": "distinct",
+        "reason": "Left inquires about the equipment provided to traffic police and coordinating public security forces during patrol and control, whereas right asks about the legal and operational basis for mobilizing other public security forces to participate in coordination."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 6736,
+    "completion_tokens": 518,
+    "total_tokens": 7254,
+    "completion_tokens_details": {
+      "reasoning_tokens": 973
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 14.88
+}

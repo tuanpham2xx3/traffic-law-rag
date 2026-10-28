@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_8b3e4682a9739c2cd38ae7ba",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hỏi về hai mức giá dịch vụ khác nhau trong cùng một điều khoản: giá lập hồ sơ phương tiện đối với xe cơ giới được miễn kiểm định lần đầu (46.000 đồng/xe) và giá in lại Giấy chứng nhận và Tem kiểm định (23.000 đồng/lần/xe)."
+      },
+      {
+        "id": "dedup_8b6b0e7f0cd991de2f26004d",
+        "relation": "distinct",
+        "reason": "Một bên hỏi về thẩm quyền tuần tra, kiểm soát, báo cáo của Công an cấp xã khi không có CSGT đi cùng theo Thông tư 13/2025/TT-BCA; một bên hỏi về trường hợp CSGT tạm thời đình chỉ hoạt động giao thông tuyến đường theo Luật TTATGTĐB 2024."
+      },
+      {
+        "id": "dedup_8b7361ac2c4ac995941783b3",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi đề cập đến hai hành vi vi phạm hành chính và mức xử phạt khác nhau tại Điều 39 Nghị định 168/2024/NĐ-CP (lỗi về hệ thống âm thanh thông báo của trung tâm sát hạch vs lỗi không gắn biển 'Tập lái' của cơ sở đào tạo lái xe)."
+      },
+      {
+        "id": "dedup_8b77ed25b893ab54d5832cb2",
+        "relation": "distinct",
+        "reason": "Một bên hỏi về trách nhiệm giữ nguyên hiện trường và che đậy thi thể khi xảy ra TNGT có người chết theo Luật TTATGTĐB 2024; một bên hỏi về việc thu thập dữ liệu hiện trường của tư vấn thẩm tra ATGT theo Nghị định 165/2024/NĐ-CP."
+      },
+      {
+        "id": "dedup_8b841625b120499fdeef6034",
+        "relation": "distinct",
+        "reason": "Một câu hỏi về việc số điểm GPLX có bị tính lại từ đầu khi đổi/cấp lại/nâng hạng hay không; câu hỏi còn lại về việc cấp/đổi GPLX tích hợp đối với loại giấy phép không bị tước quyền sử dụng theo Nghị định 168/2024/NĐ-CP."
+      },
+      {
+        "id": "dedup_8b9511571a5fa4ff324ca402",
+        "relation": "distinct",
+        "reason": "Một bên hỏi về yêu cầu kỹ thuật, kết nối và an ninh dữ liệu của máy chủ thi (Điều 5 TT 65/2024/TT-BCA); một bên hỏi về nguồn kinh phí tổ chức kiểm tra kiến thức pháp luật (Điều 9 TT 65/2024/TT-BCA)."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7900,
+    "completion_tokens": 765,
+    "total_tokens": 8665,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1139
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.22
+}

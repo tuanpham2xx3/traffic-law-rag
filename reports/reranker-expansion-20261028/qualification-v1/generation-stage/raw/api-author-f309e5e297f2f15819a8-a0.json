@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "response": {
+    "cases": [
+      {
+        "id": "coverage_775e6bc9655b0c39",
+        "query": "Khi tính giá kiểm định theo Biểu 2, thể tích gầu được xác định như thế nào?",
+        "answer": "Thể tích gầu được tính là thể tích của gầu lớn nhất.",
+        "required_facts": [
+          {
+            "fact": "Thể tích gầu được tính là thể tích của gầu lớn nhất.",
+            "quote": "Thể tích gầu được tính là thể tích của gầu lớn nhất;"
+          }
+        ]
+      },
+      {
+        "id": "coverage_93440338ca9ef50e",
+        "query": "Việc kiểm tra, đánh giá các điều kiện hoạt động đối với cơ sở kiểm định khí thải xe mô tô, xe gắn máy được thực hiện như thế nào?",
+        "answer": "Đối với cơ sở kiểm định khí thải xe mô tô, xe gắn máy, việc kiểm tra, đánh giá các điều kiện được thực hiện theo quy định tại Nghị định và Quy chuẩn kỹ thuật quốc gia về cơ sở đăng kiểm; đồng thời sử dụng kết quả kiểm định, hiệu chuẩn phương tiện đo khí thải theo quy định của pháp luật về đo lường.",
+        "required_facts": [
+          {
+            "fact": "Đối với cơ sở kiểm định khí thải xe mô tô, xe gắn máy, kiểm tra, đánh giá các điều kiện theo quy định tại Nghị định này và Quy chuẩn kỹ thuật quốc gia về cơ sở đăng kiểm; sử dụng kết quả kiểm định, hiệu chuẩn phương tiện đo khí thải theo quy định của pháp luật về đo lường.",
+            "quote": "Đối với cơ sở kiểm định khí thải xe mô tô, xe gắn máy: kiểm tra, đánh giá các điều kiện theo quy định tại Nghị định này và Quy chuẩn kỹ thuật quốc gia về cơ sở đăng kiểm; sử dụng kết quả kiểm định, hiệu chuẩn phương tiện đo khí thải theo quy định của pháp luật về đo lường."
+          }
+        ]
+      },
+      {
+        "id": "coverage_7f681791b7322611",
+        "query": "Biển số xe đưa ra đấu giá được quy định gồm những loại xe nào và được công khai nhằm mục đích gì?",
+        "answer": "Biển số xe đưa ra đấu giá là biển số xe ô tô, xe mô tô, xe gắn máy được quy định tại điểm c và điểm d khoản 2 Điều 36 của Luật này, được công khai để tổ chức, cá nhân lựa chọn đăng ký tham gia đấu giá.",
+        "required_facts": [
+          {
+            "fact": "Biển số xe đưa ra đấu giá là biển số xe ô tô, xe mô tô, xe gắn máy được quy định tại điểm c và điểm d khoản 2 Điều 36 của Luật này, được công khai để tổ chức, cá nhân lựa chọn đăng ký tham gia đấu giá.",
+            "quote": "Biển số xe đưa ra đấu giá là biển số xe ô tô, xe mô tô, xe gắn máy được quy định tại điểm c và điểm d khoản 2 Điều 36 của Luật này, được công khai để tổ chức, cá nhân lựa chọn đăng ký tham gia đấu giá."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15413,
+    "completion_tokens": 748,
+    "total_tokens": 16161,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3451
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 49.09
+}

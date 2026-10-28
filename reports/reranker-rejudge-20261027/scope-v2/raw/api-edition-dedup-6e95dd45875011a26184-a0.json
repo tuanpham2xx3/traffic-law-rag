@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_1237fc2e871508db122e2852",
+        "relation": "distinct",
+        "reason": "Left asks about the monetary fine for a vehicle inspection center failing to maintain required conditions, while right asks about the duration of the additional sanction of certificate revocation for violating inspection centers."
+      },
+      {
+        "id": "dedup_1245f01d24b0fa75f31c2946",
+        "relation": "distinct",
+        "reason": "Left asks about the effective date/applicability of a new vehicle registration regulation to previously submitted dossiers, whereas right asks about signaling requirements when motorcycles/mopeds carry protruding cargo."
+      },
+      {
+        "id": "dedup_125570281e270f75a78e8ef7",
+        "relation": "distinct",
+        "reason": "Left asks about the validity period of special-use vehicle registration certificates issued before 01/01/2025, whereas right asks about re-inspection fees for special-use vehicles conducted on the same day."
+      },
+      {
+        "id": "dedup_1255abdbc412d87ab7afd455",
+        "relation": "distinct",
+        "reason": "Left asks about the purpose of temporary vehicle impoundment prior to issuing a sanction decision, whereas right asks whether authorities still issue a license revocation decision if the remaining validity period is shorter than the revocation duration."
+      },
+      {
+        "id": "dedup_125ac02dcd059a19efe22f34",
+        "relation": "distinct",
+        "reason": "Left is a general query about vehicle registration under Decree 168, whereas right asks what must be done to re-inspect special-use vehicles that failed initial technical safety and environmental protection inspections."
+      },
+      {
+        "id": "dedup_128dbd1fdbd0bbd07cd36014",
+        "relation": "distinct",
+        "reason": "Left inquires about the handover of junction works to the main road manager under road management regulations, while right inquires about temporary vehicle seizure for violations under Article 16 of Decree 168/2024."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7358,
+    "completion_tokens": 567,
+    "total_tokens": 7925,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1370
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 37.45
+}

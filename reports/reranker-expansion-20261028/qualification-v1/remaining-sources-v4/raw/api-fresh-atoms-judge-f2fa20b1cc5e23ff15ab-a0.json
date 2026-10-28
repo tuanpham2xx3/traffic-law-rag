@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-241-2026::dieu_4::khoan_1::diem_b::0045",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện trọn vẹn quy định chung về cấu trúc số hiệu đường bộ và quy định cụ thể đối với số hiệu của quốc lộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0439"
+            ],
+            "reason": "Quy định về thành phần cấu tạo số hiệu của quốc lộ đã được bao hàm đầy đủ bởi câu hỏi s500_0439."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "prior_atom:atom_7b7ae9eef5f4c8eb",
+              "prior_atom:atom_beb20657651e3215"
+            ],
+            "reason": "Quy định về cấu trúc chung của số hiệu đường bộ đã được bao hàm bởi prior_atom:atom_7b7ae9eef5f4c8eb và prior_atom:atom_beb20657651e3215."
+          }
+        ]
+      },
+      {
+        "id": "ND-241-2026::dieu_4::khoan_1::diem_c::0046",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Đoạn trích thể hiện trọn vẹn quy định chung về cấu trúc số hiệu đường bộ và quy định cụ thể đối với số hiệu đường tỉnh.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0389"
+            ],
+            "reason": "Quy định về thành phần cấu tạo số hiệu đường tỉnh đã được bao hàm đầy đủ bởi câu hỏi s500_0389."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "prior_atom:atom_7b7ae9eef5f4c8eb",
+              "prior_atom:atom_beb20657651e3215"
+            ],
+            "reason": "Quy định về cấu trúc chung của số hiệu đường bộ đã được bao hàm bởi prior_atom:atom_7b7ae9eef5f4c8eb và prior_atom:atom_beb20657651e3215."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11632,
+    "completion_tokens": 695,
+    "total_tokens": 12327,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1566
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 15.88
+}

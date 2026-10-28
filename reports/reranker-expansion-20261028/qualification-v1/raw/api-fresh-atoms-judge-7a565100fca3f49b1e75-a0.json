@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "TT-79-2024-BCA::dieu_11::khoan_1::diem_b::0085",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định rõ ràng về các loại giấy tờ chứng nhận nguồn gốc xe nhập khẩu không có dữ liệu hải quan điện tử.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Nội dung trích đúng câu chữ trong đoạn trích; điều kiện và đối tượng rõ ràng; chưa có câu hỏi nào trong danh sách existing_questions đề cập đến chứng nhận nguồn gốc là Giấy tạm nhập khẩu xe đối với xe tạm nhập tái xuất ngoại giao khi thiếu dữ liệu hải quan điện tử."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0356"
+            ],
+            "reason": "Quy định về Tờ khai nguồn gốc xe nhập khẩu theo quy định đối với xe nhập khẩu theo hợp đồng thương mại khi thiếu dữ liệu hải quan điện tử đã được bao quát hoàn toàn bởi câu hỏi s500_0356."
+          }
+        ]
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_20::khoan_2::0149",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và trực tiếp về việc xử lý cấp biển số định danh mới hoặc cấp lại khi đổi màu nền biển số xe giữa trắng và vàng.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trích dẫn chính xác nguyên văn; đầy đủ điều kiện đổi màu nền biển số (trắng sang vàng hoặc vàng sang trắng) và hệ quả cấp mới/cấp lại biển số định danh; chưa có câu hỏi nào trong danh sách existing_questions khai thác quy định này."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13456,
+    "completion_tokens": 546,
+    "total_tokens": 14002,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1712
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.77
+}

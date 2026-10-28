@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_ad41fa0cc4fc85b906172b37",
+        "relation": "distinct",
+        "reason": "The queries ask about penalties for two different violations under Decree 168/2024: one concerns driving test centers lacking a sound system to announce test errors, while the other concerns driving training centers tampering with data on theory/practical monitoring equipment."
+      },
+      {
+        "id": "dedup_ad45df97ecb7491691007552",
+        "relation": "distinct",
+        "reason": "The left query asks about server connectivity and data security requirements for the traffic law testing software, whereas the right query asks how candidate information is stored when the testing room computer lacks a WAN connection."
+      },
+      {
+        "id": "dedup_ad4a12163e2e13b54b303631",
+        "relation": "distinct",
+        "reason": "The left query asks about the definition/components of roads under the Road Law, whereas the right query asks about the authority responsible for integrating traffic safety education into preschool and general education curricula."
+      },
+      {
+        "id": "dedup_ad4fdf95aaa9809a6b839ab5",
+        "relation": "distinct",
+        "reason": "The left query asks about the fee rate for re-inspecting motor vehicles within 1 to 7 days, while the right query asks for the definition of establishing vehicle records for vehicles exempt from first-time inspection."
+      },
+      {
+        "id": "dedup_ad6069d22b62435447601a33",
+        "relation": "distinct",
+        "reason": "The left query asks about the components of an urban traffic management and operation system, whereas the right query asks about the components constituting the route number/code of a national highway."
+      },
+      {
+        "id": "dedup_ad9c385dcb7db00cce6a090a",
+        "relation": "distinct",
+        "reason": "The left query addresses the authority of the Minister of Transport regarding technical regulations for vehicle quality certification and registry inspector certificates, while the right query addresses which agency regulates driving instructor standards and practice vehicle licensing."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7663,
+    "completion_tokens": 568,
+    "total_tokens": 8231,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1350
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.69
+}

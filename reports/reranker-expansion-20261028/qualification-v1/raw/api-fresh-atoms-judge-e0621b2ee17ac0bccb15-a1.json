@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "response": {
+    "sources": [
+      {
+        "id": "ND-165-2024::dieu_59::khoan_2::0602",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Quy định đầy đủ và độc lập về các yêu cầu kỹ thuật, tính tương thích, khả năng tích hợp, mở rộng và nguyên tắc quản lý trong thiết kế cấu trúc hệ thống CSDL đường bộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "new",
+            "covered_by": [],
+            "reason": "Trích dẫn chính xác từ văn bản, phản ánh đầy đủ các yêu cầu chuẩn CSDL, kỹ thuật CNTT, tính tương thích và khả năng mở rộng; chưa có câu hỏi nào bao phủ nội dung này."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0218"
+            ],
+            "reason": "Nội dung yêu cầu cấu trúc hệ thống bảo đảm quản lý tập trung, thống nhất từ trung ương đến địa phương đã được hỏi và trả lời trọn vẹn tại câu hỏi s500_0218."
+          }
+        ]
+      },
+      {
+        "id": "ND-165-2024::dieu_5::khoan_1::0030",
+        "source_complete": true,
+        "needs_external_context": false,
+        "reason": "Khoản 1 Điều 5 quy định rõ ràng về căn cứ, thủ tục đề nghị của UBND cấp tỉnh và quy trình rà soát, trình Thủ tướng Chính phủ của Bộ Giao thông vận tải khi giao quản lý quốc lộ.",
+        "atoms": [
+          {
+            "index": 0,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0244"
+            ],
+            "reason": "Quy định về việc UBND cấp tỉnh đề nghị Bộ Giao thông vận tải báo cáo Thủ tướng Chính phủ giao quản lý tuyến, đoạn tuyến quốc lộ đã được bao phủ bởi câu hỏi s500_0244."
+          },
+          {
+            "index": 1,
+            "accepted": true,
+            "coverage": "covered",
+            "covered_by": [
+              "s500_0244"
+            ],
+            "reason": "Quy định về việc Bộ Giao thông vận tải rà soát, trình Thủ tướng Chính phủ kèm theo dự thảo quyết định theo Phụ lục I đã được bao phủ trong vế trả lời thứ hai của câu hỏi s500_0244."
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 12171,
+    "completion_tokens": 671,
+    "total_tokens": 12842,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1969
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 18.55
+}

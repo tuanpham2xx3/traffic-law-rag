@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "dedup_58b503b3b1dfb6747477224f",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hướng đến hai đối tượng và chủ đề hoàn toàn khác nhau: trách nhiệm của tổ chức tư vấn thẩm tra an toàn giao thông đường bộ so với trách nhiệm, rủi ro của nhà đầu tư khi hồ sơ điều chỉnh dự án không được phê duyệt."
+      },
+      {
+        "id": "dedup_58c65cd8caeb577a477c40ae",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi đề cập đến hai đối tượng và quy định tính giá dịch vụ kiểm định khác nhau: giá kiểm định lại đối với xe cơ giới vào ngày khác/cơ sở khác so với giá kiểm định đối với từng phần (di chuyển/nâng) của thiết bị nâng."
+      },
+      {
+        "id": "dedup_58ccba1b0164c02ba4f0eacc",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi hỏi về các đối tượng và quy định hoàn toàn khác nhau: thông tin thu thập và mục đích của camera giám sát giao thông so với nội dung và mục đích bàn giao khi bàn giao nút giao đấu nối cho người quản lý đường chính."
+      },
+      {
+        "id": "dedup_58e16c9e4850e6607c9bee50",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi thuộc hai lĩnh vực và tình huống pháp lý hoàn toàn khác nhau: yêu cầu đối với cơ sở kiểm định khí thải cố định dùng chung diện tích với hoạt động sửa chữa/bảo dưỡng so với quy tắc báo hiệu khi xe mô tô/xe gắn máy/xe thô sơ chở hàng vượt quá kích thước vào ban ngày."
+      },
+      {
+        "id": "dedup_58e23ec53b53292a635460e7",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi giải quyết hai tình huống pháp lý khác nhau về đổi giấy phép lái xe: quyền đổi mẫu giấy phép lái xe của cán bộ, chiến sĩ Công an nhân dân khi thôi làm nhiệm vụ an ninh so với quyền cấp, đổi giấy phép lái xe còn lại của người có giấy phép lái xe tích hợp đang bị tước một loại giấy phép."
+      },
+      {
+        "id": "dedup_590ce4ad5fa23da05f58eb7f",
+        "relation": "distinct",
+        "reason": "Hai câu hỏi đề cập đến hai hành vi vi phạm hành chính và mức xử phạt khác nhau tại Điều 39 Nghị định 168/2024: can thiệp làm sai lệch dữ liệu thiết bị giám sát thời gian, quãng đường học thực hành của cơ sở đào tạo lái xe so với việc trung tâm sát hạch lái xe không có hệ thống âm thanh thông báo lỗi của thí sinh."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 7810,
+    "completion_tokens": 608,
+    "total_tokens": 8418,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1397
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 21.66
+}
