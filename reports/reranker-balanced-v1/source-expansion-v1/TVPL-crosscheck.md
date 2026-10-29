@@ -96,3 +96,69 @@ access counts, not semantic or language verification. ND158 snapshot is English
 and must be replaced by verified Vietnamese text; ND151 DOM contains mixed
 language anchors requiring section isolation. Therefore no full OCR diff or
 relation closure PASS yet. All original18 PDF/draft hashes verified unchanged.
+
+User explicitly requested persistent login profile. Opened headed CloakBrowser
+using LOCALAPPDATA/GP/tvpl-browser-profile-v1, session93565, waiting on context
+close without automatic timeout. User can log in directly; no credentials are
+requested or captured. Keep this session open. Initial native launch with CDP
+was rejected by execution policy; standard persistent-context launch succeeded.
+
+User reports TVPL login completed in session93565; process check confirms the
+browser context remains open. Authenticated account state has not been
+independently inspected. Preserve the live profile and do not launch another
+browser concurrently against it. Current launcher waits for close; automated
+control attachment remains pending. Existing snapshots support independent
+OCR comparison. BXD101/101 articles and ND21839/39, ND15629/29, ND1769/9,
+ND6778/78 are aligned diagnostically, not certified semantically.
+
+### Resume checkpoint: language binding and verified omission
+
+Derived `tvpl-crosscheck-v1/vietnamese-bodies-v1` from original full pageHTML:
+15/15 unique Vietnamese `.content1` sections,1682153 characters,209 markers.
+ND158 Vietnamese content was already present beside English in the savedDOM;
+the previous body-only English rejection remains preserved, now superseded by
+this language-bound revision. No extra site request or logged-in profile change.
+
+Codex directly inspected ND184 officialPDF physicalpage34. Confirmed missing
+reference chain in OCR Article20(28)d: Articles54,55,56,60 and the leading
+clause of85. Verdict/quote/source hashes saved in
+`bca/nd184-article20-source-verdict-v1.json`. Revision and manual review required;
+original edition unchanged. Other numeric differences remain unverified.
+
+All three delegated follow-up turns returned actual usage-limit errors before
+completion. Do not treat unfinished agent tasks as completed or infer Gemini
+quota exhaustion. Parent continued deterministic language derivation and direct
+source-image review. Full semantic diff, relation closure and source promotion
+remain locked; next is source-bound correction revision plus remaining numeric
+image review and official relation mapping.
+
+User clarification: TVPL text is accepted for OCR cross-check/correction
+proposals. Official source remains necessary when edition, legal-number/scope
+conflicts or table structure cannot be resolved from TVPL. Do not require an
+official quote for every orthographic cleanup. Record TVPL-derived provenance
+honestly; manual promotion and current-law timeline remain separate gates.
+
+### Full15-document OCR versus TVPL comparison
+
+Command `python tools/data/compare_all_tvpl_ocr.py` completed into create-only
+`tvpl-crosscheck-v1/all-document-comparison-v1`. All492TVPL article anchors
+aligned with OCR across15instruments.248articles exactly match after formatting
+normalization;244retain3449difference spans. These are diagnostic counts, not
+3449confirmed OCR errors; table order, signatures, edition and paragraph
+boundaries still require classification. Per-document JSON includes quote
+hashes, OCR/PDF binding, physical starting page, both difference texts and
+contexts. One combined `review.html` shows document/article-level differences.
+
+`tools/data/build_tvpl_correction_review.py` produced correction-review-v2:
+18PDF/1154page draft revision with22source-reviewed corrections (21page-header
+number removals and one ND184Article20 reference-chain restoration). Original
+draft/PDF hashes and page marker sequences were verified unchanged. V1 failed
+before completion because findings offsets were newline-normalized while raw
+bytes contained CRLF; preserved incomplete v1, fixed coordinate contract to
+read_text normalization and reran as v2. Never apply normalized offsets to raw
+bytes. Correction13 l/1 remains unmodified pending individual review.
+
+Review publication is not full semantic/relationship completion. Remaining
+244article differences, appendix/table fidelity and relation queue are explicit;
+TRAIN/source promotion stays false. Continue classification before marking
+the full plan PASS.

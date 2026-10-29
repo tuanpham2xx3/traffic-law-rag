@@ -5,6 +5,15 @@
 
 ## Ghi nhớ trao đổi và thông báo sớm
 
+- TVPL browser: người dùng yêu cầu giữ profile cố định để tự đăng nhập/xác minh.
+  Dùng profile dự án ngoài repo tại LOCALAPPDATA/GP/tvpl-browser-profile-v1;
+  không tự đóng cửa sổ đang chờ đăng nhập, không tạo profile tạm thay phiên đã
+  xác minh, không đưa cookies/token/profile vào Git hoặc báo cáo.
+- TVPL OCR cross-check: người dùng chấp nhận dùng text TVPL làm căn cứ đối
+  chiếu và đề xuất sửa OCR. Ghi rõ nguồn TVPL và edition; không bắt mọi sửa
+  chính tả phải có thêm official quote. Khác biệt edition/số liệu/điều khoản,
+  bảng chưa rõ vẫn cần xác minh; việc này không tự chứng nhận hiệu lực hiện hành.
+
 - OCR intake: người dùng yêu cầu loại hết ký tự rác và kiểm lỗi Điều/khoản/số liệu/bảng trước khi giao HTML đối chiếu PDF–text để duyệt. Không xóa nội dung pháp luật chỉ để hết warning; trang chưa xác minh phải giữ blocked. Không gọi bản OCR thô là sạch 100%, và không ghi model review vào frontmatter nếu chưa thực sự review. Chỉ promote edition sau duyệt thủ công theo yêu cầu này.
 - Trang OCR/draft rỗng phải đối chiếu ảnh PDF trước khi ghi là trang trắng; đặc biệt kiểm chữ xoay ngang, trang bìa phụ lục và bảng. Verdict clean hoặc thao tác xóa toàn trang của model không chứng minh nguồn không có nội dung. Ghi disposition nguồn/hash/trang thật, khôi phục nội dung mất bằng revision mới.
 

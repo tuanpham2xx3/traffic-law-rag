@@ -39,13 +39,14 @@ def main():
                 body=page.locator('#divContentDoc')
                 try: body.wait_for(state='attached',timeout=15000)
                 except Exception: pass
-                html=page.content()
-                text=body.inner_text() if body.count() else None
-                markers=page.locator('a[data-type]').evaluate_all('els=>els.map(a=>({anchor:a.name,data_type:a.dataset.type,data_action:a.dataset.action,text:a.innerText,outer_html:a.outerHTML}))')
+                snapshot=page.evaluate('''()=>{const b=document.querySelector('#divContentDoc');return {html:document.documentElement.outerHTML,body_text:b?.innerText??null,body_html:b?.outerHTML??null,markers:[...document.querySelectorAll('a[data-type]')].map(a=>({anchor:a.name,data_type:a.dataset.type,data_action:a.dataset.action,text:a.innerText,outer_html:a.outerHTML}))};}''')
+                html=snapshot['html']
+                text=snapshot['body_text']
+                markers=snapshot['markers']
                 (folder/'page.html').write_text(html,encoding='utf-8')
                 if text:
                     (folder/'legal-body.txt').write_text(text,encoding='utf-8')
-                    (folder/'legal-body.html').write_text(body.evaluate('(e)=>e.outerHTML'),encoding='utf-8')
+                    (folder/'legal-body.html').write_text(snapshot['body_html'],encoding='utf-8')
                 (folder/'markers.json').write_text(json.dumps(markers,ensure_ascii=False,indent=2),encoding='utf-8')
                 record.update(initial_status=response.status if response else None,title=page.title(),body_characters=len(text or ''),html_sha256=hashlib.sha256(html.encode()).hexdigest(),body_sha256=hashlib.sha256(text.encode()).hexdigest() if text else None,amend_guidance_count=sum(x['data_type']=='amend-guidance' for x in markers),body_accessible=bool(text))
             except Exception as exc: record.update(error=str(exc),body_accessible=False)
