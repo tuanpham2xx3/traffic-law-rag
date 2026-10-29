@@ -44,3 +44,43 @@ edition-aware OCR diff, provenance hashes, and Gold-blocked/component gates.
 The skill includes a dependency-free marker extractor and artifact schema.
 Validation passed against the supplied `data-type="amend-guidance"` example.
 This checkpoint creates no corpus, Gold, TRAIN, or OCR-edition mutation.
+
+## Approved full intake execution — 2026-10-29
+
+Scope: all 15 new legal instruments represented by 18 physical PDFs and 1154
+pages in `full-source-review-input-v2/full-source-review-manifest.json`.
+Execution artifacts: `tvpl-crosscheck-v1/`, split into BCA, BXD and decree
+tracks. Existing source editions and their manual-review gate stay immutable.
+
+Checkpoints, in order:
+1. Pin all 18 OCR draft/PDF hashes against the existing review manifest.
+2. Search all 15 instruments on TVPL; record query/results/disposition.
+3. Save accessible HTML, text and amendment/guidance marker inventory per
+   instrument, distinguishing unavailable pages and edition uncertainty.
+4. Trace markers through operative amendment/guidance clauses and official
+   sources; retain unverified relation edges and queued searches explicitly.
+5. Compare aligned legal articles against OCR, preserving original page map;
+   proposed corrections require official evidence and a new revision.
+6. Aggregate all tracks, verify saved hashes and report per-instrument gates.
+
+PASS requires every instrument's required gates and source verification to be
+complete. STOP_NOT_MET_EXTERNAL_SOURCE_ACCESS applies only after public search,
+direct fetch and browser alternatives have been tried and inaccessible source
+content prevents verification; record exact URLs/errors and remaining work.
+Source legibility/manual approval remains a separate S3 STOP and cannot be
+cleared by web text alone. A partial lookup is not full completion.
+
+### CloakBrowser bounded test
+
+Installed cloakbrowser0.6.4 in isolated `.venv-cloak-test`, using the available
+free Chromium146 binary; latest155 requires GitHub login/free key and was not
+tested. Command: `.venv-cloak-test/Scripts/python.exe tools/ops/test_cloak_tvpl.py`.
+Evidence: `tvpl-crosscheck-v1/cloak-test-v1/result.json` plus per-document HTML,
+text and marker snapshots/hashes. Headless default/no proxy test:2/3 bodies
+retrieved. TT14BXD197147 characters/33amend-guidance markers; TT12BCA79348
+characters/0observed markers; ND184 remained challenge with no legal body.
+TT14 initial HTTP403 was followed by successful DOM content; record initial
+status separately from final DOM availability. Zero observed markers does not
+certify complete relation closure. No corpus corrections/promotions performed.
+Next: use successful snapshots for comparison; keep failed-source browser
+retry/manual verification separate. This sample does not prove universal access.
