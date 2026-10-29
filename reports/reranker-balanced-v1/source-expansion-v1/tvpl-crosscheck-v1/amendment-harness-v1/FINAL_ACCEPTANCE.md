@@ -2,10 +2,15 @@
 
 ## Kết quả giao duyệt
 
-Mở `final-acceptance-v2/review.html` qua server local cổng5508. Mặc định chỉ
+Mở `final-acceptance-v6/review.html` qua server local cổng5508. Mặc định chỉ
 hiện risk cao. Có51 mục lựa chọn thuộc10 nhóm văn bản; mâu thuẫn dẫn chiếu
 NĐ236 được trình bày riêng. Chọn kết quả, ghi chú nếu cần, rồi tải
 `amendment-review-decisions.json`. Lựa chọn được lưu trong trình duyệt.
+
+Giao diện mới có ba phần OCR, TVPL và PDF gốc nhúng ngay cạnh. Trên điện thoại
+ba phần xếp dọc. PDF chỉ tải khi mở mục; có thể chọn nguồn PDF khác hoặc mở tab
+riêng. Mục thiếu TVPL/chưa căn chỉnh được ghi rõ, không gắn nhãn giả cho text
+PDF hoặc điều khoản sửa đổi. Giữ các lựa chọn đã lưu từ bản UI trước.
 
 Đây là nghiệm thu **lượt rà soát có giới hạn nguồn**, chưa chứng nhận toàn bộ
 chuỗi pháp luật hiện hành và chưa mở khóa corpus/TRAIN. Các mức risk là đề xuất

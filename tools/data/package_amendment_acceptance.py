@@ -7,8 +7,10 @@ from pathlib import Path
 from urllib.parse import quote
 
 from tools.data.run_amendment_final_review import BASE, OUT, load, validate
+from tools.data.amendment_review_columns import render_columns, VIEWER_SCRIPT, VIEWER_CSS, BODY_ROOT
+from tools.data.verify_amendment_targets import original_article_sections
 
-OUTPUT = BASE / 'final-acceptance-v2'
+OUTPUT = BASE / 'final-acceptance-v6'
 
 
 def source_link(path, page=None):
@@ -100,6 +102,12 @@ def main():
             url = source_link(evidence['snapshot_path'], (edge.get('physical_pages') or [None])[0])
             if url:
                 links.append({'label': 'Nguồn điều khoản sửa đổi', 'url': url})
+        viewer_pdf = BASE / 'pdf-viewer-sources-v1' / packet['document'] / 'official.pdf'
+        if viewer_pdf.exists():
+            binding = load(viewer_pdf.with_name('binding.json'))
+            if hashlib.sha256(viewer_pdf.read_bytes()).hexdigest() != binding['snapshot_sha256']:
+                raise ValueError('viewer_pdf_drift')
+            links.append({'label': 'PDF chính thức — chưa xác minh trang của mẫu', 'url': source_link(viewer_pdf)})
         row = {'packet': packet, 'review': review, 'links': links,
             'disposition': 'human_high_risk_review' if review['risk'] == 'high' else
                 'agent_reviewed_advisory_no_source_mutation',
@@ -155,19 +163,29 @@ def main():
             packet, review = row['packet'], row['review']
             links = ' · '.join(f'<a target="_blank" href="{html.escape(link["url"])}">{html.escape(link["label"])}</a>' for link in row['links'])
             decision = ('<div class="decision" data-id="' + html.escape(packet['id'], quote=True) + '"><label>Kết quả kiểm: <select><option value="">Chưa duyệt</option><option value="source_confirmed_keep">Đã kiểm — giữ nguồn</option><option value="needs_fix">Cần sửa</option><option value="uncertain_keep_blocked">Chưa rõ — giữ khóa</option></select></label><textarea placeholder="Ghi chú nếu cần"></textarea></div>') if risk == 'high' else ''
-            items.append('<details><summary>' + html.escape(packet['provision']) + '</summary>' + decision + '<p>' +
+            items.append('<details class="review-case"><summary>' + html.escape(packet['provision']) + '</summary>' + decision + '<p>' +
                 html.escape(review['reason']) + '</p><p>Bước cần kiểm: ' + html.escape(review.get('next_check', '')) +
-                '</p><p>' + links + '</p><div class="pair"><section><h4>Điều khoản/đoạn TVPL</h4><pre>' +
-                html.escape(packet['source_text']) + '</pre></section><section><h4>Ngữ cảnh OCR (có thể chỉ là trích đoạn)</h4><pre>' +
-                html.escape(packet['comparison_text']) + '</pre></section></div></details>')
+                '</p><p>' + links + '</p>' + render_columns(packet, row['links']) +
+                '<details><summary>Điều khoản/đoạn đã gửi cho lượt rà</summary><pre>' + html.escape(packet['source_text']) + '</pre></details></details>')
         cards.append(f'<details class="group" data-risk="{risk}" ' + ('open' if risk == 'high' else '') +
             '><summary>' + html.escape(doc) + f' · {risk.upper()} · {len(rows)} mục</summary>' + ''.join(items) + '</details>')
     conflict_html = ''
     for conflict in conflicts:
         link = source_link(conflict['snapshot_path'], conflict['physical_pages'][0])
-        conflict_html += ('<section class="conflict"><h2>Risk cao: ' + html.escape(conflict['conflict_id']) +
-            '</h2><p>PDF chính thức và TVPL cùng giữ dẫn chiếu này. Không tự sửa Điều hoặc ngày hiệu lực.</p><a target="_blank" href="' +
-            html.escape(link or '#') + '">Mở PDF đúng trang</a><pre>' + html.escape(conflict['quote']) + '</pre></section>')
+        source_manifest = load(Path('reports/reranker-balanced-v1/full-source-review-input-v2/full-source-review-manifest.json'))
+        conflict_ocr = []
+        for source in source_manifest['sources']:
+            if source['doc_id'] == conflict['source_doc']:
+                raw = Path(source['draft_path']).read_bytes()
+                if hashlib.sha256(raw).hexdigest() != source['draft_sha256']:
+                    raise ValueError('conflict_ocr_source_drift')
+                conflict_ocr.extend(original_article_sections(raw.decode('utf8')).get('18', []))
+        conflict_packet = {'document': conflict['source_doc'], 'kind': 'source_internal_reference_conflict',
+            'source_text': conflict['quote'], 'comparison_text': conflict_ocr[0] if len(conflict_ocr) == 1 else '',
+            'provision': 'Điều18/khoản3'}
+        conflict_html += ('<details class="conflict review-case"><summary>Risk cao: ' + html.escape(conflict['conflict_id']) +
+            '</summary><p>PDF chính thức và TVPL cùng giữ dẫn chiếu này. Không tự sửa Điều hoặc ngày hiệu lực.</p>' +
+            render_columns(conflict_packet, [{'url': link, 'label': 'PDF chính thức — trang14 đã xác minh'}]) + '</details>')
     page = '<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nghiệm thu sửa đổi — risk cao</title><style>*{box-sizing:border-box;overflow-wrap:anywhere}body{font:16px system-ui;max-width:1400px;margin:auto;padding:24px;color:#142b32;background:#f4f8f8}details,.conflict{background:white;border:1px solid #ccd8da;padding:14px;margin:12px 0;border-radius:8px}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;font:14px/1.65 system-ui}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.pair>section{min-width:0}a{color:#006c78}button{padding:10px;margin:8px}body.high-only .group:not([data-risk=high]){display:none}@media(max-width:800px){.pair{grid-template-columns:minmax(0,1fr)}}</style><body class="high-only"><h1>Nghiệm thu cuối — chỉ risk cao</h1><p>Đây là bản rà soát có giới hạn nguồn, chưa phải chứng nhận luật hiện hành hay bản corpus đã được promote. Thiếu ngữ cảnh không đồng nghĩa OCR sai.</p><pre>' + html.escape(json.dumps(summary, ensure_ascii=False, indent=2)) + '</pre><button onclick="document.body.classList.toggle(\'high-only\')">Hiện/ẩn mục thấp và trung bình</button>' + conflict_html + ''.join(cards) + '</body></html>'
     (output / 'review.html').write_text(page, encoding='utf8')
     decision_ui = '''<button id="export-decisions">Tải quyết định nghiệm thu JSON</button><p id="decision-count"></p><script>
@@ -177,9 +195,10 @@ function collect(){let rows=[...document.querySelectorAll('.decision')].map(e=>(
 document.querySelectorAll('.decision').forEach(e=>{let row=saved[e.dataset.id];if(row){e.querySelector('select').value=row.decision||'';e.querySelector('textarea').value=row.note||''}e.addEventListener('change',collect);e.addEventListener('input',collect)});
 document.querySelector('#export-decisions').onclick=()=>{let blob=new Blob([JSON.stringify({schema:'amendment-final-acceptance-v2',source_promoted:false,reviewed_at:new Date().toISOString(),decisions:collect()},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='amendment-review-decisions.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};collect();
 </script>'''
-    page = page.replace('</body>', decision_ui + '</body>')
+    page = page.replace('</style>', VIEWER_CSS + '</style>')
+    page = page.replace('</body>', decision_ui + VIEWER_SCRIPT + '</body>')
     (output / 'review.html').write_text(page, encoding='utf8')
-    save('manifest.json', {'inputs': [{'path': str(path), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in [*sorted(OUT.glob('*.json')), BASE / 'integrated-v10/audit/normalized-registry.json', BASE / 'acceptance-dependencies-v1/review.json']],
+    save('manifest.json', {'inputs': [{'path': str(path), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in [*sorted(OUT.glob('*.json')), *sorted(BODY_ROOT.glob('*/body.txt')), *sorted((BASE / 'pdf-viewer-sources-v1').rglob('*.*')), BASE / 'integrated-v10/audit/normalized-registry.json', BASE / 'acceptance-dependencies-v1/review.json']],
         'outputs': {p.relative_to(output).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in output.rglob('*') if p.is_file()}})
     print(json.dumps(summary, ensure_ascii=False))
 

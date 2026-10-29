@@ -10,6 +10,10 @@
   không đẩy toàn bộ warning vào hàng chờ thủ công. Mâu thuẫn số liệu, phạm vi,
   dẫn chiếu/hiệu lực hoặc bảng không xác minh được phải giữ blocked và gom riêng.
   Chấp thuận review không biến mâu thuẫn nguồn thành một sửa luật được xác minh.
+- HTML nghiệm thu phải có ba phần OCR, TVPL và PDF gốc nhúng ngay trong mục.
+  Không gắn nhãn điều khoản sửa đổi hay text trích PDF là TVPL/OCR nếu không
+  đúng nguồn. Thiếu TVPL hoặc chưa căn chỉnh thì ghi rõ; vị trí PDF ứng viên
+  không được gọi là trang điều khoản đã xác minh. Giữ lựa chọn duyệt qua bản UI mới.
 
 - TVPL browser: người dùng yêu cầu giữ profile cố định để tự đăng nhập/xác minh.
   Dùng profile dự án ngoài repo tại LOCALAPPDATA/GP/tvpl-browser-profile-v1;

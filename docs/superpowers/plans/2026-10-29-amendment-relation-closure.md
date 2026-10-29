@@ -200,6 +200,20 @@ an OCR error. Final evidence and gate will be appended to this checkpoint.
 
 ### Final acceptance campaign — user authorized all remaining review
 
+UI superseded by `final-acceptance-v6/review.html`: three explicit source
+columns OCR / saved TVPL / embedded original PDF. All177 review cases (including
+the source conflict) have PDF frames. Source-role labels corrected: amendment
+directives are separate from TVPL payload text; missing TVPL snapshots and
+unmatched/truncated scopes are explicit. ND105 text extracted from PDF is not
+called reviewed OCR. Exact vs candidate PDF pages remain labelled distinctly.
+Official ND220 PDF captured separately for viewer-only use:37 physical pages,
+identity/article chain checked, bytes pinned; no corpus admission. Choices use
+the existing v2 storage key/schema so prior selections carry forward.
+QA:6 focused tests PASS,754 link/frame destinations and16 PDFs checked, zero
+missing paths/page-bound errors/hash drift. Desktop1600 has3 columns; mobile390
+has1, no horizontal overflow. PDF lazy activation/unload verified. The risk
+inventory and51 selectable decisions are unchanged; no new model API calls.
+
 Campaign COMPLETE for final human-review handoff:175/175 advisory packets now
 have validated IDs/quotes after36 bounded requests. Counts61low/64medium/50high;
 add one ND105 appendix visual check =51 selectable HIGH-risk items in10document
