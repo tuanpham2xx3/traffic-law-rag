@@ -199,3 +199,34 @@ The reported examples `t à ng`, `N ế u` and the hidden TVPL comment payload n
 longer occur in review output. This fixes HTML serialization only; the remaining
 254 spans still require semantic/table/edition classification and no source has
 been promoted to TRAIN.
+
+### Amendment relation harness baseline
+
+Plan: `docs/superpowers/plans/2026-10-29-amendment-relation-closure.md`.
+Implemented offline, create-only harness in
+`tools/data/amendment_relation_harness.py`, deliberately separate from runtime
+`source_relation_obligations` because that module is citation-advisory and does
+not prove inter-instrument legal amendment truth.
+
+The harness normalizes the current BCA, BXD/BTC and ND review schemas; pins 18
+input artifacts; verifies hashes, quote provenance, strict booleans, atomic
+source/target identity, evidence mode, dates, transition shape, appendix/table
+obligations, marker disposition, queue closure and Gold/split state. Its case
+matrix covers amend, add, replace, repeal, phrase, appendix, whole-instrument
+status, guidance, correction and reference edges. It fails closed on mixed or
+multi-target edges and does not admit data.
+
+`amendment-harness-v1/baseline-v3` is the current baseline. It accounts for all
+27 structured relations and 209 markers: 4 edges retain source/scope-verified
+provenance, 23 are discovery-blocked, but 0/27 pass full closure because
+atomization, temporal closure and Gold/split impact remain unfinished. All 209
+markers remain undisposed and the explicit queue has 11 items. Gate is
+`STOP_NOT_MET_RELATION_CLOSURE`; integrity errors are zero. The first baseline
+revision exposed a newline-sensitive text-hash contract mismatch and is
+superseded by v2, which validates the recorded normalized UTF-8 text hash.
+
+Regression: 23 harness tests plus the existing relation/current-law/temporal
+suite pass (204 tests in the final combined run after adding the inventory
+test). Baseline v1 failed the normalized-text hash contract and v2 was the
+corrected run; v3 adds explicit verified-scope/discovery counts without changing
+the legal gate. This establishes the harness, not amendment closure completion.
