@@ -1,0 +1,63 @@
+"""Display-only cosmetic-normalized content differences; never alters source."""
+import difflib
+import html
+import re
+import unicodedata
+
+from tools.data.triage_amendment_targets import cosmetic_key
+
+
+def display_excerpt(raw, key_start, key_end, context=45):
+    """Map cosmetic-key character spans to readable source text for UI only."""
+    raw = unicodedata.normalize('NFC', raw)
+    offsets = []
+    for match in re.finditer(r'\S+|\s+', raw):
+        part = match.group()
+        if part.isspace():
+            if match.start() and match.end() < len(raw) and raw[match.start()-1].isdigit() and raw[match.end()].isdigit():
+                offsets.append(match.start())
+        else:
+            offsets.extend(match.start()+i for i, char in enumerate(part) if char not in '“”‘’"\'')
+    if not offsets:
+        return '', '', ''
+    start = offsets[min(key_start, len(offsets)-1)] if key_start < len(offsets) else len(raw)
+    end = offsets[min(key_end-1, len(offsets)-1)]+1 if key_end > key_start else start
+    clean = lambda text: re.sub(r'\s+', ' ', text)
+    return clean(raw[max(0,start-context):start]), clean(raw[start:end]), clean(raw[end:end+context])
+
+
+def content_diff(ocr, web, *, aligned=False, allow_context=False):
+    if not aligned or not ocr or not web:
+        return {'status': 'unaligned', 'hunks': [], 'normalization': 'cosmetic_key-v1'}
+    left, right = cosmetic_key(ocr), cosmetic_key(web)
+    if left == right or (allow_context and right in left):
+        return {'status': 'equivalent_in_compared_scope', 'hunks': [], 'normalization': 'cosmetic_key-v1'}
+    matcher = difflib.SequenceMatcher(None, left, right, autojunk=False)
+    if matcher.ratio() < .45:
+        return {'status': 'unaligned', 'hunks': [], 'normalization': 'cosmetic_key-v1'}
+    hunks = []
+    for operation, a, b, c, d in matcher.get_opcodes():
+        if operation == 'equal':
+            continue
+        # Outside a target segment is surrounding context, not an OCR omission.
+        if allow_context and operation == 'delete' and (c == 0 or c == len(right)):
+            continue
+        hunks.append({'ocr': left[a:b], 'tvpl': right[c:d],
+            'before': right[max(0, c - 45):c], 'after': right[d:d + 45],
+            'ocr_display': display_excerpt(ocr, a, b), 'tvpl_display': display_excerpt(web, c, d)})
+    return {'status': 'content_difference_candidates' if hunks else 'equivalent_in_compared_scope',
+            'hunks': hunks, 'normalization': 'cosmetic_key-v1'}
+
+
+def render_diff(result, side):
+    if result['status'] == 'equivalent_in_compared_scope':
+        return '<p class="diff-same">Không phát hiện khác nội dung trong phạm vi so sánh; đã bỏ khác biệt hình thức.</p>'
+    if result['status'] == 'unaligned':
+        return '<p class="diff-unknown">Chưa căn chỉnh đủ cùng phạm vi/nguồn; chưa thể kết luận khác nội dung. Không đưa toàn văn chưa ghép thành danh sách lỗi.</p>'
+    output = []
+    for i, h in enumerate(result['hunks'], 1):
+        before, changed, after = h[side + '_display']
+        output.append('<div class="diff-hunk"><small>Khác biệt ' + str(i) + '</small><p>' +
+            html.escape(before) + '<mark>' + html.escape(changed or '[không có]') + '</mark>' +
+            html.escape(after) + '</p></div>')
+    return ''.join(output)

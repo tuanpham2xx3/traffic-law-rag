@@ -3,6 +3,7 @@ import html
 import re
 from functools import lru_cache
 from pathlib import Path
+from tools.data.amendment_content_diff import content_diff, render_diff
 
 BODY_ROOT = Path('reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/vietnamese-bodies-v3')
 
@@ -59,6 +60,10 @@ def tvpl_panel(packet):
 
 def render_columns(packet, links):
     tvpl, note = tvpl_panel(packet)
+    kind = packet.get('kind')
+    diff = content_diff(packet['comparison_text'], tvpl,
+        aligned=kind in {'target_edition_difference', 'source_internal_reference_conflict'},
+        allow_context=kind == 'target_edition_difference')
     ocr_note = 'Ngữ cảnh OCR đã lưu; có thể là trích đoạn.'
     if packet.get('comparison_source_note'):
         ocr_note = packet['comparison_source_note']
@@ -76,12 +81,26 @@ def render_columns(packet, links):
             '<iframe class="source-pdf" title="Văn bản PDF gốc" src="about:blank" data-src="' + first + '" loading="lazy"></iframe>')
     else:
         pdf = '<p>Chưa có PDF đã gắn cho mục này. Các link nguồn bên trên vẫn được giữ; không nhúng DOCX như PDF.</p>'
-    return ('<div class="three-source"><section><h3>1. OCR</h3><p class="source-note">' + html.escape(ocr_note) + '</p><pre>' +
-        html.escape(packet['comparison_text']) + '</pre></section><section><h3>2. TVPL</h3><p class="source-note">' +
-        html.escape(note) + '</p><pre>' + html.escape(tvpl) + '</pre></section><section class="pdf-column"><h3>3. Văn bản gốc (PDF)</h3>' + pdf + '</section></div>')
+    return ('<div class="three-source" data-content-status="' + diff['status'] + '"><section><h3>1. OCR — phần khác nội dung</h3><p class="source-note">' + html.escape(ocr_note) + '</p>' +
+        render_diff(diff, 'ocr') + '<details><summary>Xem toàn đoạn OCR / text nguồn</summary><pre>' +
+        html.escape(packet['comparison_text']) + '</pre></details></section><section><h3>2. TVPL — phần khác nội dung</h3><p class="source-note">' +
+        html.escape(note) + '</p>' + render_diff(diff, 'tvpl') + '<details><summary>Xem toàn đoạn TVPL</summary><pre>' + html.escape(tvpl) +
+        '</pre></details></section><section class="pdf-column"><h3>3. Văn bản gốc (PDF)</h3>' + pdf + '</section></div>')
 
 
 VIEWER_SCRIPT = '''<script>
+document.body.classList.add('hide-equivalent');
+const diffToggle=document.createElement('button');
+diffToggle.textContent='Hiện/ẩn mục chỉ khác hình thức hoặc đã khớp nội dung';
+diffToggle.onclick=()=>document.body.classList.toggle('hide-equivalent');
+document.querySelector('h1').after(diffToggle);
+document.querySelectorAll('.review-case').forEach(item=>{
+  const panel=item.querySelector('.three-source');
+  if(panel?.dataset.contentStatus==='equivalent_in_compared_scope'&&!item.classList.contains('conflict')){
+    item.classList.add('content-equivalent');
+    item.querySelector('summary').append(' · Không khác nội dung trong phạm vi đối chiếu');
+  }
+});
 document.querySelectorAll('.review-case').forEach(item=>{
   const frame=item.querySelector('.source-pdf'),choice=item.querySelector('.pdf-choice');
   if(!frame)return;

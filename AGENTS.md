@@ -14,6 +14,10 @@
   Không gắn nhãn điều khoản sửa đổi hay text trích PDF là TVPL/OCR nếu không
   đúng nguồn. Thiếu TVPL hoặc chưa căn chỉnh thì ghi rõ; vị trí PDF ứng viên
   không được gọi là trang điều khoản đã xác minh. Giữ lựa chọn duyệt qua bản UI mới.
+- UI đối chiếu chỉ hiện trích đoạn khác nội dung, tô phần khác; toàn đoạn thu gọn.
+  Khác xuống dòng/whitespace/hoá-hóa/ngoặc kép trang trí không phải lỗi nội dung.
+  Cảnh báo logic dẫn chiếu trong nguồn phải tách rõ khỏi chênh lệch OCR–TVPL.
+  Chưa căn chỉnh cùng phạm vi thì ghi chưa so sánh, không coi toàn đoạn là lỗi.
 
 - TVPL browser: người dùng yêu cầu giữ profile cố định để tự đăng nhập/xác minh.
   Dùng profile dự án ngoài repo tại LOCALAPPDATA/GP/tvpl-browser-profile-v1;

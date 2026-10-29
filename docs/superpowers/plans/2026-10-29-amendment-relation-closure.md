@@ -200,6 +200,19 @@ an OCR error. Final evidence and gate will be appended to this checkpoint.
 
 ### Final acceptance campaign — user authorized all remaining review
 
+Content-only UI revision `final-acceptance-v10`: normalized display diff uses
+existing conservative cosmetic_key (keeps digit separators, numbers, units,
+operators and negation); shows changed spans with readable source context,
+raw full panels collapsed. No sources/verdicts/decisions changed. ND236 conflict
+panel has0content hunks and explicit equivalent-in-compared-scope status;
+its reference logic warning is separately labelled, not OCR error. Current177
+panels:1equivalent,61content-difference candidates,115not aligned for comparison.
+The115 are not declared equal or content errors. Appendix contexts are not
+aligned payload pairs, so no fake table diff is generated. Nine focused tests
+PASS including numeric, polarity, operator and digit-separator regressions.
+Browser desktop: no overflow,51decision controls preserved. Gemini not called
+for deterministic formatting diff; no extra provider spend required.
+
 Six empty panel investigation: TT13 replacement forms01/73,02/73,03/73,05/73
 are absent from the18-source expansion manifest, not absent from all local OCR.
 Historical `tmp/appendix-before/TT-13-2025-BCA-P1.clean.md` has unique form

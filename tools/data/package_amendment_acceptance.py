@@ -10,7 +10,7 @@ from tools.data.run_amendment_final_review import BASE, OUT, load, validate
 from tools.data.amendment_review_columns import render_columns, VIEWER_SCRIPT, VIEWER_CSS, BODY_ROOT, same_source_document
 from tools.data.verify_amendment_targets import original_article_sections
 
-OUTPUT = BASE / 'final-acceptance-v8'
+OUTPUT = BASE / 'final-acceptance-v10'
 
 
 def source_link(path, page=None):
@@ -218,7 +218,7 @@ def main():
             'source_text': conflict['quote'], 'comparison_text': conflict_ocr[0] if len(conflict_ocr) == 1 else '',
             'provision': 'Điều18/khoản3'}
         conflict_html += ('<details class="conflict review-case"><summary>Risk cao: ' + html.escape(conflict['conflict_id']) +
-            '</summary><p>PDF chính thức và TVPL cùng giữ dẫn chiếu này. Không tự sửa Điều hoặc ngày hiệu lực.</p>' +
+            '</summary><p><strong>Cảnh báo logic dẫn chiếu của nguồn — không phải báo lỗi OCR khác TVPL.</strong> PDF chính thức và TVPL cùng giữ dẫn chiếu này. Không tự sửa Điều hoặc ngày hiệu lực.</p>' +
             render_columns(conflict_packet, [{'url': link, 'label': 'PDF chính thức — trang14 đã xác minh'}]) + '</details>')
     page = '<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nghiệm thu sửa đổi — risk cao</title><style>*{box-sizing:border-box;overflow-wrap:anywhere}body{font:16px system-ui;max-width:1400px;margin:auto;padding:24px;color:#142b32;background:#f4f8f8}details,.conflict{background:white;border:1px solid #ccd8da;padding:14px;margin:12px 0;border-radius:8px}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;font:14px/1.65 system-ui}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.pair>section{min-width:0}a{color:#006c78}button{padding:10px;margin:8px}body.high-only .group:not([data-risk=high]){display:none}@media(max-width:800px){.pair{grid-template-columns:minmax(0,1fr)}}</style><body class="high-only"><h1>Nghiệm thu cuối — chỉ risk cao</h1><p>Đây là bản rà soát có giới hạn nguồn, chưa phải chứng nhận luật hiện hành hay bản corpus đã được promote. Thiếu ngữ cảnh không đồng nghĩa OCR sai.</p><pre>' + html.escape(json.dumps(summary, ensure_ascii=False, indent=2)) + '</pre><button onclick="document.body.classList.toggle(\'high-only\')">Hiện/ẩn mục thấp và trung bình</button>' + conflict_html + ''.join(cards) + '</body></html>'
     (output / 'review.html').write_text(page, encoding='utf8')
@@ -229,7 +229,7 @@ function collect(){let rows=[...document.querySelectorAll('.decision')].map(e=>(
 document.querySelectorAll('.decision').forEach(e=>{let row=saved[e.dataset.id];if(row){e.querySelector('select').value=row.decision||'';e.querySelector('textarea').value=row.note||''}e.addEventListener('change',collect);e.addEventListener('input',collect)});
 document.querySelector('#export-decisions').onclick=()=>{let blob=new Blob([JSON.stringify({schema:'amendment-final-acceptance-v2',source_promoted:false,reviewed_at:new Date().toISOString(),decisions:collect()},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='amendment-review-decisions.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};collect();
 </script>'''
-    page = page.replace('</style>', VIEWER_CSS + '</style>')
+    page = page.replace('</style>', VIEWER_CSS + 'body.hide-equivalent .content-equivalent{display:none}.diff-hunk{border-bottom:1px solid #ddd;padding:8px 0}.diff-hunk mark{background:#ffe58a;color:#492f00}.diff-same{color:#17664e}.diff-unknown{color:#835b20}' + '</style>')
     page = page.replace('</body>', decision_ui + VIEWER_SCRIPT + '</body>')
     (output / 'review.html').write_text(page, encoding='utf8')
     save('manifest.json', {'inputs': [{'path': str(path), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in [*sorted(OUT.glob('*.json')), *sorted(BODY_ROOT.glob('*/body.txt')), *sorted((BASE / 'pdf-viewer-sources-v1').rglob('*.*')), BASE / 'integrated-v10/audit/normalized-registry.json', BASE / 'acceptance-dependencies-v1/review.json']],
