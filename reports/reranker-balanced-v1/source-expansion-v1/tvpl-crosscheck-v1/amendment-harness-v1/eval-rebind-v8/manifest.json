@@ -1,0 +1,16 @@
+{
+  "schema": "amendment-eval-candidates-manifest-v8",
+  "parent": {
+    "path": "reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\eval-rebind-v7",
+    "manifest_sha256": "b4890071ddd3622c260f89bb575eba5c7d40f90ac986b8e980e6cee5da3de22c"
+  },
+  "audit_correction": "non-overlap applies to mined distractors; multiple exact positives may share one canonical family",
+  "outputs": {
+    "candidate-pairs.jsonl": "63d74c01d645e3da03e144ee0ae2890b87e9d1172e3a4b36876ff1b663cc13a9",
+    "pair384-audit.jsonl": "1300a8b28403f12c3a43d3ab421c0183f58f02262c5e682b06099f969f1a3843",
+    "unresolved.json": "41be2b3a377c9313c6ee2e145ed11057124a8bc75173650d2b3d7acf6d706de5",
+    "summary.json": "82f32e52650da03675c5e867cca88ef10ce3449c98b7dea477bb219c97111d76"
+  },
+  "gate": "PASS_EVAL_CANDIDATES",
+  "train_admitted": false
+}

@@ -49,6 +49,10 @@
   tách chữ và dấu chấm/ngoặc kép trang trí. Giữ raw diff để truy vết; không đẩy
   chúng vào hàng chờ người dùng. Không lọc thay đổi số, toán tử, đơn vị hoặc
   từ phủ định bằng cách xóa hết dấu/khoảng trắng một cách mù quáng.
+- Quyết định nguồn NĐ236 (2026-10-30): khi PDF chính thức và snapshot TVPL
+  cùng ghi một dẫn chiếu thì giữ nguyên đúng văn bản, không tự sửa theo suy
+  luận về chủ đề điều khoản. Nghi vấn nội tại không được một mình khóa nguồn
+  hoặc bị gọi là lỗi OCR; vẫn phải tách riêng việc xác minh hiệu lực hiện hành.
 
 - OCR intake: người dùng yêu cầu loại hết ký tự rác và kiểm lỗi Điều/khoản/số liệu/bảng trước khi giao HTML đối chiếu PDF–text để duyệt. Không xóa nội dung pháp luật chỉ để hết warning; trang chưa xác minh phải giữ blocked. Không gọi bản OCR thô là sạch 100%, và không ghi model review vào frontmatter nếu chưa thực sự review. Chỉ promote edition sau duyệt thủ công theo yêu cầu này.
 - Trang OCR/draft rỗng phải đối chiếu ảnh PDF trước khi ghi là trang trắng; đặc biệt kiểm chữ xoay ngang, trang bìa phụ lục và bảng. Verdict clean hoặc thao tác xóa toàn trang của model không chứng minh nguồn không có nội dung. Ghi disposition nguồn/hash/trang thật, khôi phục nội dung mất bằng revision mới.

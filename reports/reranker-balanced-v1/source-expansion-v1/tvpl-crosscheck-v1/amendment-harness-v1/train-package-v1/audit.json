@@ -1,0 +1,23 @@
+{
+  "schema": "amendment-reranker-train-package-audit-v1",
+  "gate": "PASS_TRAIN_PACKAGE",
+  "passed": true,
+  "eligible_queries_expected": 58,
+  "train_queries": 58,
+  "existing_negatives_retained": 101,
+  "repaired_negatives_added": 60,
+  "verified_negatives_total": 161,
+  "min_verified_negatives_per_query": 2,
+  "max_verified_negatives_per_query": 5,
+  "non_train_rows": 0,
+  "validation_rows": 0,
+  "test_rows": 0,
+  "partial_coerced_to_negative": 0,
+  "unlabeled_coerced_to_negative": 0,
+  "max_length": 384,
+  "pair_mode": "query_passage",
+  "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+  "issues": [],
+  "train_admitted": false,
+  "scope": "TRAIN only; validation and test are intentionally excluded"
+}

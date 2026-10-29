@@ -1,0 +1,37 @@
+{
+  "schema": "amendment-dataset-contract-stage-v1",
+  "gate": "PASS_DATASET_CONTRACT",
+  "passed": true,
+  "metrics": {
+    "train_rows": 58,
+    "validation_rows": 20,
+    "test_rows": 30,
+    "queries_with_lt2": 0,
+    "partial_coerced": 0,
+    "unlabeled_coerced": 0,
+    "train_family_count": 17,
+    "eval_family_count": 126,
+    "family_overlap_count": 0,
+    "family_overlap": []
+  },
+  "baseline_recorded": true,
+  "manifest_reproducible": true,
+  "pinned_hashes_match": true,
+  "issues": [],
+  "train_admitted": false,
+  "manifest_issues": [],
+  "pinned_manifests": {
+    "train-package-v1": "25acdc9872319784112482bc440a47443789a3eef499d156346bf45bbcfa4353",
+    "baseline-package-v1": "a5a241a9eefc37437c2123adbb82e205d83b96dfacc4800116acdaf620d6eb00",
+    "eval-rebind-v8": "15f65b44ee3d64071e27a3727bd2e227424eaa3ef132f759ef82869bc110e194",
+    "unfinetuned-baseline-v1": "591fbe2477ed2124e528f9318347de8cf4d2e929da9b3116c039e66242881372"
+  },
+  "train_rows": 58,
+  "validation_rows": 20,
+  "test_rows": 30,
+  "queries_with_lt2_verified_negatives": 0,
+  "partial_coerced": 0,
+  "unlabeled_coerced": 0,
+  "expansion_train_rows": 0,
+  "scope_note": "Mechanical core package passes; 18-source expansion contributes zero admitted TRAIN queries."
+}

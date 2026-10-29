@@ -1,0 +1,30 @@
+{
+  "schema": "amendment-train-label-stage-v1",
+  "gate": "PASS_LABEL_REJUDGE",
+  "passed": true,
+  "required_affected_ids": [
+    "bca_76bb461586977c736e1136d5",
+    "bca_876767002af65aff051a8b09",
+    "bca_d8db1d9d526a1202b453262e"
+  ],
+  "rejudged_ids": [
+    "bca_76bb461586977c736e1136d5",
+    "bca_876767002af65aff051a8b09",
+    "bca_d8db1d9d526a1202b453262e"
+  ],
+  "stale_verdicts": 0,
+  "fact_revision_mismatches": 0,
+  "unlabeled_as_negative": 0,
+  "frozen_reranker_rows_scanned": 299,
+  "frozen_reranker_hits": [],
+  "dataset_row_relabels": 0,
+  "relation_only_rejudge": true,
+  "zero_fact_counters_reason": "No frozen reranker row directly references ND151 or the three affected relation IDs.",
+  "input_bindings": {
+    "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/train-readiness-composition-v1/relation-rejudge.json": "7283832ad094f6b2365d762dafb1dc35f8c50972c8eddd582321f610f359fa63",
+    "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/train-readiness-label-v1/affected-labels.json": "3929280334f04c4b5666098eb40ba665dab93f4b2a2fd92d53cfc4ea12f3a55f"
+  },
+  "issues": [],
+  "train_admitted": 0,
+  "provenance": "Adapted from hash-pinned target composition and independent frozen299 lineage scan."
+}
