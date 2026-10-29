@@ -25,6 +25,10 @@
   ở một trang riêng. Agent tự duyệt/ghi disposition toàn bộ mục còn lại, kể cả
   giữ nguyên và khóa khi chưa đủ chứng cứ; không chuyển chúng lại thành việc
   người dùng phải duyệt. Giữ khóa không đồng nghĩa dữ liệu đã được sửa/clean.
+- Người dùng đã chốt điểm d tại NĐ151 Điều12 khoản8 và duyệt pass toàn bộ phụ
+  lục trong lượt nghiệm thu này. Không hỏi/đưa lại hàng chờ đó. Lưu approval
+  nguồn user, tách khỏi chứng nhận fidelity bằng máy hay hiệu lực pháp luật;
+  agent tiếp tục chịu trách nhiệm các quyết định khác và downstream provenance.
 
 - TVPL browser: người dùng yêu cầu giữ profile cố định để tự đăng nhập/xác minh.
   Dùng profile dự án ngoài repo tại LOCALAPPDATA/GP/tvpl-browser-profile-v1;

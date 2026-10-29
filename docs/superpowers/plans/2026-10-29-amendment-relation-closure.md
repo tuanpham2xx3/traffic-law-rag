@@ -200,6 +200,25 @@ an OCR error. Final evidence and gate will be appended to this checkpoint.
 
 ### Final acceptance campaign — user authorized all remaining review
 
+Human acceptance closed: `human-acceptance-v1` records explicit user PASS for
+all79appendix-scope relation records (not79unique tables). This is human
+acceptance provenance, not independent machine-certified layout/current law.
+User chose d for ND151 Article12(8). New source revision changes exactly one
+unique anchored phrase; inverse patch reconstructs original bytes. All18pinned
+PDF/draft pairs rehashed unchanged. Manual-review gate PASS_USER_REVIEW_COMPLETE;
+zero pending user requests. Sixteen focused tests PASS. Other598historical
+hunk/alignment dispositions stay agent-owned, including preserve-and-block
+where evidence is absent. No production/TRAIN change. Next agent-only action:
+bind revised source/affected labels and continue legal closure when provider
+recovers; prior upstream404 evidence remains controlled blocker for Gemini work.
+ND236 conflicting reference remains unchanged and isolated from human approval.
+
+ND151 d/đ manual item location verified visually: original signed PDF physical
+page14 (printed14), Article12 clause8, immediately above clause9. Rendered
+tmp/nd151-page14-review.png from original source; PDF is image-only for this
+search so text search alone returned no match. Human review location is no
+longer unknown. User can open original PDF with #page=14.
+
 User corrected allocation: ONLY legal locator d/đ is manual. New dedicated
 `dd-only-review-v1/review.html` has1unique case (3affected source packets),
 ND151 điểm d/đ khoản5. All other retained raw hunk records and unaligned payload
