@@ -7,10 +7,10 @@ from pathlib import Path
 from urllib.parse import quote
 
 from tools.data.run_amendment_final_review import BASE, OUT, load, validate
-from tools.data.amendment_review_columns import render_columns, VIEWER_SCRIPT, VIEWER_CSS, BODY_ROOT
+from tools.data.amendment_review_columns import render_columns, VIEWER_SCRIPT, VIEWER_CSS, BODY_ROOT, same_source_document
 from tools.data.verify_amendment_targets import original_article_sections
 
-OUTPUT = BASE / 'final-acceptance-v6'
+OUTPUT = BASE / 'final-acceptance-v7'
 
 
 def source_link(path, page=None):
@@ -175,7 +175,7 @@ def main():
         source_manifest = load(Path('reports/reranker-balanced-v1/full-source-review-input-v2/full-source-review-manifest.json'))
         conflict_ocr = []
         for source in source_manifest['sources']:
-            if source['doc_id'] == conflict['source_doc']:
+            if same_source_document(source['doc_id'], conflict['source_doc']):
                 raw = Path(source['draft_path']).read_bytes()
                 if hashlib.sha256(raw).hexdigest() != source['draft_sha256']:
                     raise ValueError('conflict_ocr_source_drift')

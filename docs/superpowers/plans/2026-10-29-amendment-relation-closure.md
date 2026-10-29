@@ -200,6 +200,19 @@ an OCR error. Final evidence and gate will be appended to this checkpoint.
 
 ### Final acceptance campaign — user authorized all remaining review
 
+OCR viewer correction: final-acceptance-v7 supersedes v6. ND236 conflict panel
+was empty because manifest ID ND-236-2026-PART1 did not equal base symbol.
+Exact base-ID matching now strips only a terminal -PART<number>, with regression
+test. Browser confirmed811 OCR characters, Article18 and clause3 present from
+the pinned original draft; no TVPL substitution. Seven focused tests PASS.
+All-panel scan still finds6 absent bound OCR excerpts (four TT13 replacement
+forms, two ND220 appendix items); these remain explicitly missing/blocked,
+not called repaired or verified. All51 review selections retain existing key.
+
+Restart recovery: server relaunched on127.0.0.1:5508 after machine restart;
+v6 review verified HTTP200. Default-browser shell launch was blocked by tool
+policy; browser automation used instead. No source regeneration/provider call.
+
 UI superseded by `final-acceptance-v6/review.html`: three explicit source
 columns OCR / saved TVPL / embedded original PDF. All177 review cases (including
 the source conflict) have PDF frames. Source-role labels corrected: amendment

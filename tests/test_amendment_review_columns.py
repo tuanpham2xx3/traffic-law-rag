@@ -1,6 +1,12 @@
 from tools.data import amendment_review_columns as view
 
 
+def test_source_document_matches_part_files_without_matching_other_symbols():
+    assert view.same_source_document('ND-236-2026-PART1', 'ND-236-2026')
+    assert view.same_source_document('ND-236-2026', 'ND-236-2026')
+    assert not view.same_source_document('ND-236-20260-PART1', 'ND-236-2026')
+
+
 def test_directive_is_not_relabelled_as_tvpl_when_snapshot_missing(monkeypatch):
     monkeypatch.setattr(view, 'saved_tvpl', lambda doc: None)
     text, note = view.tvpl_panel({'document': 'missing', 'provision': 'Mẫu số01',

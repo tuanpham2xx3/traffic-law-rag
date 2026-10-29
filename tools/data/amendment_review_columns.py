@@ -7,6 +7,10 @@ from pathlib import Path
 BODY_ROOT = Path('reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/vietnamese-bodies-v3')
 
 
+def same_source_document(source_id, document_id):
+    return re.sub(r'-PART\d+$', '', source_id) == document_id
+
+
 @lru_cache(maxsize=None)
 def saved_tvpl(doc):
     path = BODY_ROOT / doc / 'body.txt'
