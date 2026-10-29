@@ -10,7 +10,7 @@ from tools.data.run_amendment_final_review import BASE, OUT, load, validate
 from tools.data.amendment_review_columns import render_columns, VIEWER_SCRIPT, VIEWER_CSS, BODY_ROOT, same_source_document
 from tools.data.verify_amendment_targets import original_article_sections
 
-OUTPUT = BASE / 'final-acceptance-v7'
+OUTPUT = BASE / 'final-acceptance-v8'
 
 
 def source_link(path, page=None):
@@ -32,6 +32,39 @@ def main():
     output = OUTPUT
     output.mkdir(exist_ok=False)
     packets = load(OUT / 'packets.json')
+    display_bindings = []
+    for packet in packets:
+        if packet['comparison_text']:
+            continue
+        if packet['document'] == 'TT-13-2025-BCA':
+            source = Path('tmp/appendix-before/TT-13-2025-BCA-P1.clean.md')
+            text = source.read_text(encoding='utf8')
+            import re
+            number = re.search(r'(\d+)/73', packet['provision'])[1]
+            matches = list(re.finditer(r'(?m)^Mẫu số\s+' + number + r'/73\b', text))
+            if len(matches) != 1:
+                raise ValueError('tt13_historical_form_not_unique')
+            start = matches[0].start()
+            after = re.search(r'(?m)^Mẫu số\s+', text[matches[0].end():])
+            end = matches[0].end() + after.start() if after else len(text)
+            packet['comparison_text'] = text[start:end]
+            packet['comparison_source_note'] = 'OCR lịch sử trước đợt sửa phụ lục, ngoài manifest hiện tại; chỉ để đối chiếu, chưa nghiệm thu lại. Không phải bản clean đã chốt.'
+        elif packet['document'] == 'ND-220-2026':
+            source = BASE.parent / 'nd/official-ND-220-2026/official-text.txt'
+            text = source.read_text(encoding='utf8')
+            packet['comparison_text'] = text
+            packet['comparison_source_note'] = 'Chưa có OCR được gắn trong manifest. Đây là toàn văn text trích DOCX chính thức để tra cứu, chưa căn chỉnh riêng phụ lục/mẫu; không phải OCR.'
+        else:
+            continue
+        raw = source.read_bytes()
+        folder = output / 'display-source-snapshots'
+        folder.mkdir(exist_ok=True)
+        copy_path = folder / (hashlib.sha256(raw).hexdigest()[:16] + source.suffix)
+        if not copy_path.exists():
+            copy_path.write_bytes(raw)
+        display_bindings.append({'packet_id': packet['id'], 'original_path': str(source),
+            'snapshot_path': str(copy_path), 'sha256': hashlib.sha256(raw).hexdigest(),
+            'note': packet['comparison_source_note'], 'used_for_model_review': False, 'admitted': False})
     registry = load(BASE / 'integrated-v10/audit/normalized-registry.json')
     edges = {e['edge_id']: e for e in registry['edges']}
     target_packets = {p['edge_id']: p for p in load(BASE / 'target-diff-triage-v1/diff-triage.json')}
@@ -147,6 +180,7 @@ def main():
     def save(name, value):
         (output / name).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf8')
     save('summary.json', summary)
+    save('display-source-bindings.json', display_bindings)
     save('queue-dispositions.json', queue)
     save('all-edge-dispositions.json', [{'edge_id': e['edge_id'], 'source_doc': e['source_doc'],
         'source_provision': e['source_provision'], 'target_doc': e['target_doc'],

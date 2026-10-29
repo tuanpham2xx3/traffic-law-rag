@@ -200,6 +200,18 @@ an OCR error. Final evidence and gate will be appended to this checkpoint.
 
 ### Final acceptance campaign — user authorized all remaining review
 
+Six empty panel investigation: TT13 replacement forms01/73,02/73,03/73,05/73
+are absent from the18-source expansion manifest, not absent from all local OCR.
+Historical `tmp/appendix-before/TT-13-2025-BCA-P1.clean.md` has unique form
+headings. v8 copies/hash-pins that historical snapshot for DISPLAY ONLY, labels
+it pre-clean/unadmitted, and extracts each form until next form heading.
+ND220 appendixIII/form3appendixX had no OCR draft in this manifest; official
+DOCX extracted text exists, now displayed explicitly as whole-document text,
+not OCR and not an aligned payload. New display data never changes prior Gemini
+packets or verdicts. v8 display-source-bindings.json records all6 mappings.
+Browser scan:0empty comparison panels,4historical OCR labels,2DOCX-not-OCR
+labels,51decisions unchanged;4focused testsPASS. Existing legal gates unchanged.
+
 OCR viewer correction: final-acceptance-v7 supersedes v6. ND236 conflict panel
 was empty because manifest ID ND-236-2026-PART1 did not equal base symbol.
 Exact base-ID matching now strips only a terminal -PART<number>, with regression

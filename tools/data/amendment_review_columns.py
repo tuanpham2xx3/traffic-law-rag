@@ -60,6 +60,8 @@ def tvpl_panel(packet):
 def render_columns(packet, links):
     tvpl, note = tvpl_panel(packet)
     ocr_note = 'Ngữ cảnh OCR đã lưu; có thể là trích đoạn.'
+    if packet.get('comparison_source_note'):
+        ocr_note = packet['comparison_source_note']
     if not packet['comparison_text']:
         ocr_note = 'Chưa ghép được duy nhất đoạn OCR của mục này.'
     if packet.get('id') == 'gap_ef93ff753bba502c18894a51':
