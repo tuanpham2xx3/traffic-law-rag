@@ -200,6 +200,25 @@ an OCR error. Final evidence and gate will be appended to this checkpoint.
 
 ### Final acceptance campaign — user authorized all remaining review
 
+Whole-view formatting sweep: final-acceptance-v12 is current. Reviewed all176
+pair items plus separate ND236 source-reference warning. Two-end text anchors
+trim full-article context for display diff; numeric/polarity/operator tests stay
+green. Legacy packets had flattened Markdown table rows into single lines;
+explicit separator-row recognition now removes presentation pipes while keeping
+column boundaries as spaces (1|2 never becomes12). Diff spans fell527to147;
+not a claim that147source errors remain. Browser177panels:2equivalent,
+101content-difference candidates,74not aligned. No source/hash/verdict changes.
+Twelve focused tests PASS;51 decisions retained; desktop no overflow.
+
+Gemini attempt is BLOCKED_PROVIDER_UPSTREAM_404:10requests to3.8-medium failed,
+one small3.7-high probe also404; router log confirms upstream generateContent
+404, not proven quota exhaustion. No successful new Gemini review or reported
+token usage. Do not call these cases Gemini-approved. Original raw responses
+remain content-audit-v1; deterministic next revision supersedes only display
+normalization. Remaining semantic/source-alignment review stays blocked rather
+than being suppressed by guessed equivalence. Next action: provider recovery
+then bounded59unique-hunk-group review, without replaying failed whole batches.
+
 Content-only UI revision `final-acceptance-v10`: normalized display diff uses
 existing conservative cosmetic_key (keeps digit separators, numbers, units,
 operators and negation); shows changed spans with readable source context,

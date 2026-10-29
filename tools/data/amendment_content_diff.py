@@ -7,6 +7,23 @@ import unicodedata
 from tools.data.triage_amendment_targets import cosmetic_key
 
 
+def strip_markdown_table_markup(text):
+    # Legacy article packets have already collapsed line breaks. A Markdown
+    # alignment row is explicit evidence that their pipes are table syntax.
+    if re.search(r'\|(?:\s*:?-{3,}:?\s*\|){2,}', text):
+        text = re.sub(r'\|(?:\s*:?-{3,}:?\s*\|){2,}', ' ', text)
+        text = text.replace('|', ' ')
+    lines = []
+    for line in text.splitlines(keepends=True):
+        if re.match(r'^\s*\|.*\|\s*$', line):
+            if re.fullmatch(r'\s*\|(?:\s*:?-+:?\s*\|){2,}\s*', line):
+                continue
+            # Keep column boundaries as spaces: 1 | 2 must not become 12.
+            line = line.replace('|', ' ')
+        lines.append(line)
+    return ''.join(lines)
+
+
 def display_excerpt(raw, key_start, key_end, context=45):
     """Map cosmetic-key character spans to readable source text for UI only."""
     raw = unicodedata.normalize('NFC', raw)
@@ -29,10 +46,31 @@ def display_excerpt(raw, key_start, key_end, context=45):
 def content_diff(ocr, web, *, aligned=False, allow_context=False):
     if not aligned or not ocr or not web:
         return {'status': 'unaligned', 'hunks': [], 'normalization': 'cosmetic_key-v1'}
+    ocr, web = strip_markdown_table_markup(ocr), strip_markdown_table_markup(web)
     left, right = cosmetic_key(ocr), cosmetic_key(web)
     if left == right or (allow_context and right in left):
         return {'status': 'equivalent_in_compared_scope', 'hunks': [], 'normalization': 'cosmetic_key-v1'}
     matcher = difflib.SequenceMatcher(None, left, right, autojunk=False)
+    if allow_context:
+        blocks = [block for block in matcher.get_matching_blocks() if block.size >= 12]
+        if blocks and blocks[0].b <= 20 and blocks[-1].b + blocks[-1].size >= len(right) - 20:
+            first, last = blocks[0], blocks[-1]
+            start = max(0, first.a - first.b)
+            end = min(len(left), last.a + last.size + len(right) - last.b - last.size)
+            # Keep the raw full source for provenance; align only the display
+            # span when both ends of the target have independent text anchors.
+            offsets = []
+            for match in re.finditer(r'\S+|\s+', unicodedata.normalize('NFC', ocr)):
+                if match.group().isspace():
+                    if match.start() and match.end() < len(ocr) and ocr[match.start()-1].isdigit() and ocr[match.end()].isdigit():
+                        offsets.append(match.start())
+                else:
+                    offsets.extend(match.start()+i for i,ch in enumerate(match.group()) if ch not in '“”‘’"\'')
+            normalized_ocr = unicodedata.normalize('NFC', ocr)
+            if offsets and end > start and end <= len(offsets):
+                ocr = normalized_ocr[offsets[start]:offsets[end-1]+1]
+                left = cosmetic_key(ocr)
+                matcher = difflib.SequenceMatcher(None, left, right, autojunk=False)
     if matcher.ratio() < .45:
         return {'status': 'unaligned', 'hunks': [], 'normalization': 'cosmetic_key-v1'}
     hunks = []

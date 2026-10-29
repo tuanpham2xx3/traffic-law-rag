@@ -10,7 +10,7 @@ from tools.data.run_amendment_final_review import BASE, OUT, load, validate
 from tools.data.amendment_review_columns import render_columns, VIEWER_SCRIPT, VIEWER_CSS, BODY_ROOT, same_source_document
 from tools.data.verify_amendment_targets import original_article_sections
 
-OUTPUT = BASE / 'final-acceptance-v10'
+OUTPUT = BASE / 'final-acceptance-v12'
 
 
 def source_link(path, page=None):

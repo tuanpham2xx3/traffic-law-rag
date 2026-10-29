@@ -24,3 +24,24 @@ def test_target_segment_does_not_require_whole_article_equality():
 
 def test_digit_separators_are_not_removed_to_hide_number_change():
     assert content_diff('Mức 1 2 đồng', 'Mức 12 đồng', aligned=True)['hunks']
+
+
+def test_long_parent_context_does_not_swamp_target_comparison():
+    prefix = 'Điều khoản khác không thuộc phạm vi so sánh. ' * 60
+    suffix = 'Nội dung khoản tiếp theo. ' * 60
+    result = content_diff(prefix + 'Chủ xe nộp hồ sơ với mức phí 100 đồng tại cơ quan đăng ký.' + suffix,
+                          'Chủ xe nộp hồ sơ với mức phí 200 đồng tại cơ quan đăng ký.',
+                          aligned=True, allow_context=True)
+    assert result['status'] == 'content_difference_candidates'
+    assert any(h['ocr'] == '1' and h['tvpl'] == '2' for h in result['hunks'])
+
+
+def test_readable_display_keeps_word_boundaries():
+    result = content_diff('mức phí 100 đồng tại cơ quan', 'mức phí 200 đồng tại cơ quan', aligned=True)
+    assert 'mức phí ' in result['hunks'][0]['ocr_display'][0]
+
+
+def test_markdown_column_syntax_is_formatting_but_numbers_remain_separate():
+    assert not content_diff('| Mức phí | 100 đồng |\n| --- | --- |\n', 'Mức phí 100 đồng', aligned=True)['hunks']
+    assert content_diff('| 1 | 2 |', '12', aligned=True)['status'] != 'equivalent_in_compared_scope'
+    assert not content_diff('Mức phí: | 100 | đồng | |---|---|', 'Mức phí: 100 đồng', aligned=True)['hunks']
