@@ -274,3 +274,99 @@ can be controlled in this session.
 - Next action: run notebook on the user's Colab GPU. Read `selection.json` and
   `learning_curve.json` from Drive output, then execute final regression only
   if validation qualifies. No training metrics exist yet for this edition.
+
+### Correction after comparison with the earlier corpus workflow
+
+- User clarified that amendment/replacement/repeal documents must remain
+  usable and asked how the previous corpus handled them. Earlier validity
+  code stores `amends`, `amended_by`, `replaces`, `repeals` and scoped validity
+  metadata; these relation types are not a blanket content exclusion.
+- Actual eligibility audit breakdown: 421 expansion families are blocked by
+  `relation_edge_not_admitted`; 33 by relation to a protected component; direct
+  protected-family overlap is zero. Do not conflate those reasons.
+- All 533 consumed relation records carry `blocked_no_source_promotion` and
+  `admitted=false`. The current authoring eligibility script propagates this
+  source-promotion disposition to all articles of each related document.
+  That proves a broad gate exists; it does not prove 421 articles have bad OCR,
+  incorrect content, or TRAIN/evaluation conflicts.
+- Earlier P1-split-v3 also intentionally over-connects document-symbol and
+  metadata edges as leakage guards (explicit limitation in its summary).
+  Reusing that policy without examining edge scope is not evidence that each
+  source amendment relationship forbids training.
+- Next dataset action is an evidence-bound review of those two block reasons
+  and article-level relation scope before further authoring expansion. Do not
+  remove protected registry exclusions or reopen historical frozen editions.
+  The uploaded 96-row notebook remains an optional bounded pipeline pilot;
+  training is not a prerequisite for resolving source relations or authoring
+  additional questions.
+
+## Active amendment authoring correction — approved 2026-10-30
+
+User approved repairing eligibility first, then authoring questions only after
+the corrected source gates pass. Amendment, replacement and repeal content
+must remain usable. Distinguish source-relative questions from an assembled
+current-law answer and from final TRAIN admission.
+
+- [x] Reconstruct accepted source hashes, edge scope and outstanding source
+  quarantine. Retain Gold/heldout protection and block only justified scope;
+  a legacy `blocked_no_source_promotion` flag is not itself corrupted content.
+- [x] Implement a separate revision of source-relative authoring eligibility
+  with regression coverage. Preserve historical decisions and editions.
+- [x] Create diverse question packets from eligible exact answer units; exclude
+  ambiguous parser boundaries, unresolved source spans and protected families.
+- [x] Attempt 9router for a bounded 12-question author/judge pilot with real raw
+  responses, exact evidence, model/provenance and persistent retry budget.
+  No optional prose answer is required for reranker drafts.
+- [x] Independently inspect pilot scope/facts/quote visibility. A false accept
+  blocks batch continuation until the pilot is revised and fully rechecked.
+- [x] Record actual counts, dispositions, tests and next action; commit exact
+  code and artifacts. Generated questions remain Silver drafts pending the
+  existing negative/split/admission gates.
+
+Completion: corrected eligibility audit plus independently verified pilot,
+or a recorded STOP_NOT_MET for missing source evidence/provider budget.
+Do not train or deploy a new model as part of this correction.
+
+### Execution findings before authoring
+
+- New scoped eligibility revision v2 passes: 422 eligible/492, 70 blocked.
+  The blocked set retains 33 protected-component families and 37 additional
+  source/payload article scopes. All 129 quarantine records were mapped;
+  accepted document hashes were reverified. Authoring eligibility does not
+  change final TRAIN admission or certify current law.
+- First provider call to `ag/gemini-3.8-flash-high` returned HTTP404. Router
+  discovery lists `ag/gemini-3.7-flash-high`; retain the failed receipt and count
+  it toward the campaign budget of 24 requests, then use a new model revision.
+- Source-byte binding caught inherited-context chunks whose concatenated
+  text skips intervening source points. This is passage assembly structure,
+  not evidence of incorrect OCR. Pilot selects exact contiguous source spans
+  with adequate visible context. Noncontiguous inherited passages require a
+  future explicit assembly mapping; they are not silently rewritten/deleted.
+
+### Final correction checkpoint — PASS bounded authoring pilot
+
+- Source-relative authoring eligibility v2: 422 eligible, 70 blocked (33
+  protected-component families plus 37 additional scoped source issues).
+  Reopened 384 families beyond the previous safe set of 38. Final TRAIN
+  admission is still a distinct gate; the existing 96-row package is unchanged.
+- 9router returned HTTP404 for high3.8, high3.7 and medium3.8. Three generation
+  requests plus one root diagnostic were used, within budget24; successful
+  Gemini generation=0. No quota exhaustion was proven. Receipts and disposition
+  are preserved; no model usage or Gemini review is fabricated.
+- Codex authored 12 source-relative questions at
+  `source-relative-question-codex-v1/questions.jsonl`, readable in `QUESTIONS.md`.
+  Repaired one pilot selection from construction insurance to motor insurance
+  (NĐ67 Điều6 khoản1). The old selection remains preserved in pilot-v2.
+- Independent Codex subagent semantic review passes12/12, with explicit
+  reasons, exact row/fact/source hashes and scoped exceptions. Root acceptance
+  rechecks pinned manifests, exact quotes, pair384 and every independent verdict:
+  `source-relative-question-acceptance-v1` = PASS_SOURCE_RELATIVE_QUESTION_PILOT.
+- These are reviewed question drafts, not newly admitted TRAIN rows. They have
+  no reviewed negative pool yet. They support what the cited source states,
+  including amendment/repeal/expiry provisions, without claiming consolidated
+  current-law completeness. Q7 retains an irrelevant distribution/signature
+  tail; any trimming must use a later passage revision.
+- Next dataset action: author further source-relative questions from the
+  reopened families using semantic/domain coverage allocation, and mine/review
+  negatives before final split/admission. Provider recovery is needed for
+  efficient bulk Gemini work; do not start model training to resolve this.

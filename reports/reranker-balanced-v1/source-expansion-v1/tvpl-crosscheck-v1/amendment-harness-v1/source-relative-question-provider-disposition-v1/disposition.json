@@ -1,0 +1,20 @@
+{
+  "status": "STOP_PROVIDER_GENERATION_USE_CODEX_FALLBACK",
+  "successful_gemini_generation_requests": 0,
+  "failed_recorded_generation_requests": 3,
+  "additional_root_diagnostic_requests": 1,
+  "campaign_request_budget": 24,
+  "requests_used": 4,
+  "models_failed_http404": [
+    "ag/gemini-3.8-flash-high",
+    "ag/gemini-3.7-flash-high",
+    "ag/gemini-3.8-flash-medium"
+  ],
+  "diagnostic_response": "antigravity/gemini-3.7-flash-high: Requested entity was not found",
+  "quota_exhausted_verified": false,
+  "provider_usage_unknown_on_errors": true,
+  "fallback_author": "Codex",
+  "fallback_revision": "source-relative-question-codex-v1",
+  "historical_failed_receipts_preserved": true,
+  "train_admitted": false
+}

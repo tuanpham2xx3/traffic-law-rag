@@ -112,6 +112,18 @@ Rules:
 
 ## Sub-agent delegation
 
+- Amendment authoring correction (2026-10-30): sửa đổi, bổ sung, thay thế và
+  bãi bỏ là nội dung corpus cần dùng, không phải lý do tự loại toàn văn bản.
+  Tách gate soạn câu hỏi theo nguyên văn nguồn, gate hợp nhất/hiệu lực hiện
+  hành và gate TRAIN/Gold/test. Cờ quan hệ `blocked_no_source_promotion` không
+  tự chứng minh mọi Điều của hai văn bản không dùng được; đối chiếu phạm vi
+  Điều và quarantine thật trước khi khóa. Vẫn giữ bảo vệ Gold/heldout.
+- Khi chọn câu hỏi từ văn bản đa lĩnh vực, kiểm nội dung proposition có thuộc
+  giao thông đường bộ; một câu/văn bản không tự chứng minh phủ đúng domain.
+  Ví dụ NĐ67 có cả bảo hiểm công trình, không lấy phần đó thay cho bảo hiểm
+  xe cơ giới chỉ để đạt diversity. Model có tên trong `/v1/models` chưa chứng
+  minh upstream gọi được; lỗi 404 không được gọi là hết quota.
+
 For every non-trivial task, always consider whether the work can be split into
 independent tracks and delegated to sub-agents before executing a long
 sequential workflow. Prefer delegation for parallel investigation, test
