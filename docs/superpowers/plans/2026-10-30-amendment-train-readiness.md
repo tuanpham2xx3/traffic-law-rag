@@ -517,3 +517,25 @@ No modeltraining, Colab upload or productionpromotion in this checkpoint.
 - Next action is corpus coverage planning beyond this bounded132, or a new
   Colab bundle from132 when training is chosen. Existing Drive notebook still
   contains96 and must not be described as updated. This wave's plan is done.
+
+### Question-count clarification — whole authoring campaign
+
+User asked total questions, not only TRAIN-admitted rows. Actual JSONL census:
+synthetic500 accepted records500; coverage expansion positives87; current
+TRAIN132 overlaps those sets by51 and7 IDs respectively, with zero overlap
+between500 and87. Thus132 includes58 historical questions and74 added here.
+Union across these three authoring collections is661 question IDs; taking the
+latest current row perID yields661 normalized distinct query texts. Historical
+revisions can have changed query text, so counting raw text across editions
+would wrongly give668. This661 is the authoring-pool total, not all project
+Gold/benchmark/control cases. Only132 are currently admitted TRAIN; remaining
+529 are historical/excluded/heldout/quarantine or not yet admitted under the
+current protocol. Do not report132 as total questions or add500+87+132 blindly.
+
+## Active plan handoff
+
+The bounded132 wave is complete. The next authoritative execution plan is
+`docs/superpowers/plans/2026-10-30-question-pool-reconciliation.md`; use its
+Task2 and `reports/question-pool-reconciliation-v2` census after reading its
+checkpoint. Reconcile existing661 before any new generation. This oldplan
+remains historical evidence, not a competing active workqueue.
