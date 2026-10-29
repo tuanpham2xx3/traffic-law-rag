@@ -182,6 +182,11 @@ two issues; regressiontests now reproduce and block both. Actual init/status:
 132 retainedTRAIN and529 pendingreconciliation. Outputs and inputhashes verify.
 Prototype censusv1 remains preserved; downstream work must use finalv2.
 
+Git byte-fidelity check: initial staging normalized CRLF in the new reportfolder.
+Added `.gitattributes` rule preserving exact artifactbytes, restaged without
+changing pinned workingcopy bytes, and verified every staged outputblob SHA256
+against manifest. All matched. Combined harness/adjacent regression suite21 PASS.
+
 No9router calls were needed for plan/controller creation. Optional worker
 budget, sourceconflict and review handling remain governed by the execution
 rules above. Next action is Task2, starting with the529 unadmitted rows; do not
